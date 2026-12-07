@@ -928,7 +928,7 @@ function paaSec(lv, ang, zc = 0) {
 }
 const kuori = (pts) => hull(pts.map((p) => ({ p }))).map((q) => q.p);
 function rigAlueet(Tm, ilme, laaj) {   // palauttaa [pään ääriviiva (laajennettu viivan verran), rigin kaula] Tm-koordinaatein
-  const jaw = clamp(ilme.leukaAlas || 0, -0.3, 1), LT = clamp(ilme.leuanTyonto || 0, 0, 1);
+  const jaw = clamp(ilme.leukaAlas || 0, -0.3, 1) + 0.6 * clamp(ilme.huuto || 0, 0, 1), LT = clamp(ilme.leuanTyonto || 0, 0, 1);
   const dy = (y) => y + jaw * 0.17 * sstep(0.38, 0.8, y);
   const pp = [], kp = [];
   for (let y = -1; y <= 1.0001; y += 0.04) {

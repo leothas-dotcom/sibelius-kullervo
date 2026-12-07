@@ -70,6 +70,11 @@ kohtauksessa (paitsi K01) puoli- tai lähikuva.
 **3.7 Vuosi kulkee:** heinäkuu K01–K03 · elokuu K04–K06 · ruska K07 · kaamos ja marraskuu K08–K12 · ensilumi K13 · joulukuu K14–K17 ·
 6.12. ilta K18–K21.
 
+**3.8 Viimeistely** (Niko 7.12., tuotanto.md P25): jokainen liike on luonteva ja tarkoituksellinen: jokaisesta eleestä voi sanoa, mitä hän
+sillä tarkoittaa ja miksi hän tekee sen. Hän ei ole paikallaan. **Kääntyminen animoidaan** (vartalo, pää ja jalat kääntyvät vaiheittain);
+kuvan peilaus yhdessä ruudussa on kielletty. Sama koskee kaikkea muuta liikkuvaa (eläimet, vesi, ajoneuvot, esineet). Jokainen kuva on
+kaunis suomalainen luontokuva, jossa on syvyyttä: etuala, keskiala, tausta ja ilmaperspektiivi. Kuva reagoi jokaiseen musiikin asiaan.
+
 ## 4. Kohtaukset
 Muoto: aikaväli ja rajacuet · SOI (kantava soitin, kuunteluopas §6.6; *arvio* = ajan sovitus epävarma) · haluaa / tekee / este / tunne ·
 tapahtumat cueittain · kuva.
