@@ -744,3 +744,10 @@ Päätökset:
 - Avoimet: pilvet ovat pehmeiden läikkien jonoja (ei kauniita), järvessä tasaisia vaakakaistoja, halkeamaviivat jäykät.
 - YHTEINEN VIKA (tuottaja): pilvet ovat heikkoja kaikissa kohtauksissa (kupolit K10–K12, läikkäjonot K13). Tehdään yksi yhteinen pilvien
   piirto `kortti.js`:ään ja otetaan käyttöön kaikissa: oma tehtävänsä, kun rakentajakierros on ohi.
+
+### K11 v4 (tuottaja katsoi 7.12.: kontaktiarkki 311–319 s, t313.8, t310.5) – HYVÄKSYTTY perusta
+- Korjattu ja nähty: bussi ajaa hänen TAKANAAN katoksen lasin läpi, käsi ylhäällä ja kasvot näkyvät koko ohituksen ajan (t313.8 toimii);
+  istuu katoksen penkillä; kääntyminen animoitu 1,6 s kahdella askeleella; katto varjostaa lampun keilan; mänty pois pään takaa.
+- Avoimet (viimeistelykierrokseen): kortin kuivaus hihaan ei lue (kädet suorina edessä, t310.5); lampun keila on kovareunainen kiila;
+  etualan jalkakäytävä tyhjä; käden nosto voisi olla suurempi ja epätoivoisempi (kaksi kättä, askel bussin perään).
+- `data.js` ei lataa `melodia_f0`, `fraasi_vaihe`, `urkupiste` -kanavia (AVOIN, tuottaja).
