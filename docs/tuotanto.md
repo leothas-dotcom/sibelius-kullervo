@@ -815,3 +815,6 @@ Päätökset:
 
 ### K14 v6 (tuottajan tarkastus 7.12.): HYVÄKSYTTY
 - Vakiokävely palautettu (sama kuin K15), omat huivin päät pois. Tiheä sarja 427,5–429,5: luonteva kävely profiilissa, ei hyppelyä. Still 434,6 on ohitusruutu lähikuvassa (jalat päällekkäin, vartalo 3/4): yksittäisenä kuvana kömpelö, liikkeenä kunnossa. Auki viimeistelyyn: lähikuvan ohitusasento (keho.js), huivin päät eivät elä tuulessa (keho.js, koskee kaikkia talvikohtauksia).
+
+### K17 v3 (tuottajan tarkastus 7.12.): EI HYVÄKSYTTY
+- Rakenne ja ankkurit kunnossa (kahlaus iskuissa, aihe_F_1–3 nousut, t13 kortti ja kaupunki, pudotus_004), korttirituaali luettava. Mutta: huipentuma laimea (kävelee tasaisella, huuto kävelyasennossa, kaupunki on talorivi samalla tasolla eikä valot alhaalla laaksossa), myrsky on muutama nauha, lumi ohutta, lumilippoja ei näy, kyykky 598 s liikkumaton 2 s, porot pöydän muotoisia laatikoita, kuva kalpea ja litteä. Korjauskierros samalle agentille (v4), viisi kohtaa.
