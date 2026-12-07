@@ -1190,3 +1190,10 @@ Liikkeenä katsomatta (arkit vain 1,5 fps; vedos 2).
   lähellä), maa ja varjo näkyvät koko jakson, valkoinen soikio himmennetty, kortin varjo kuun suunnasta (rakentaja ei varmistanut silmin). EI vielä hyvä: kohtauksen
   lopussa (arkki_05 rivit 2–3, n. 4 s) puolikuva, jossa kortin kuvapuoli on selvästi katsojaan päin rinnan edessä: vastoin 3.2a:ta (kortti näytetään vain K01:ssä).
   Tilattu: kamera kasvoihin, kortti taskuun tai selkäpuoli katsojaan.
+
+### K18 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k18p27/arkki_03, arkki_05, t640.0.png): POHJA HYVÄKSYTTY, jatko tilattu
+Nähty: kävely tasaista (rakentajan mittaus: suurin nopeushyppy 21 → 6,8 px/s ruutujen välillä, max kiihtyvyys 631 → 205 px/s²); jalanjäljet ovat kengänpohjan muotoisia,
+vuorotellen vasen ja oikea, ja syntyvät askeleen kohdalla (`katu.js` `jaljet`, uusi export `JALJET_D`; K20 ja K21 testattu stilleillä); kortin lähikuva ja peukalo poissa,
+kortti vain pieni esine kädessä; lumi viidessä syvyystasossa, tuuli integroituna (hyppimisen syy: tuuli kerrottiin koko ajalla, joten suunnan vaihtuessa joka
+hiutale hyppäsi). EI vielä hyvä: koputtaessa (t640) hän seisoo sivuttain ja nyrkki on ilmassa ovesta poispäin, ovi on hänen takanaan; vertailussa (arkki_05) hän
+seisoo korttia koholla pitäen n. 6 s lähes liikkumatta, osan ajasta pienenä leveässä kuvassa. Liikkeenä katsomatta (vedos 2).

@@ -1,6 +1,6 @@
-// k18 "Puutalokatu 6.12." – versio 3 (käsikirjoitus v3 K18, §3.2 korttirituaali, §3.8). Kirjasto: kortti.js + katu.js + kortti_esine.js.
+// k18 "Puutalokatu 6.12." – versio 4 (käsikirjoitus v3 K18, §3.2a: kortti vain pienenä esineenä kädessä, ei lähikuvaa; Nikon katselupalaute 7.12.). Kirjasto: kortti.js + katu.js + kortti_esine.js.
 // t14 614,87 -> subito_f_024 672,72. Itsenäisyyspäivän ilta: kaksi kynttilää joka ikkunassa, paitsi kortin talossa (T4, ikkuna Wk).
-// HÄN HALUAA löytää kortin talon · TEKEE: katsoo korttia (rituaali: kortti koholla, peukalo kotikuvan valoisaan ikkunaan), kävelee katua
+// HÄN HALUAA löytää kortin talon · TEKEE: katsoo kädessään olevaa korttia, kävelee katua
 //   ja vertaa korttia taloihin (katse kortista ikkunaan), nopeuttaa ja juoksee avointa ovea kohti, kortin talon ikkunan edessä vertaa
 //   korttia ja oikeaa taloa rinnakkain, koputtaa, odottaa, polvistuu portaille ja painaa pään ·
 // ESTE: T3:n ovi sulkeutuu juuri ennen häntä (A_051), kortin talon ikkuna on pimeä ja ovi pysyy kiinni · TUNNE: toivo -> epäusko -> suru.
@@ -10,12 +10,12 @@
 //
 // ANKKURITAULUKKO (CLAUDE.md 1; kuvan tapahtuma | cue / kanava | aikavakio)
 //   -- KERROS 1 PULSSI JA RYTMI --
-//   kävely: yksi askel per isku (hidas: askel kahden iskun välein), askelvaihe = kuljettu matka / askelen pituus (jalat eivät liu'u)
-//                                                       | S.ev.iskut aksentti_A_050 .. aksentti_A_051 (Hermite-askelkertymä) | hidas 0.5 askelta/isku; nopeutus 4 iskua + 2 iskua; juoksu 2 askelta/isku
-//   nopeutus alkaa kun T3:n ovi avautuu                  | kooda_aihe_2.alku (= isku)                   | nopeutus 4 isk., sitten 2 isk.
-//   jarrutus oven eteen (askel pysähtyy kontaktiin)       | aksentti_A_051 .. +0.75 s                    | Hermite, vauhti -> 0
-//   toinen kävely: askel per isku, hidastuu ritardandossa | fermaatti_042.loppu (isku) .. ritardando_011 | askeleet iskuissa 643.4 .. 647.92, pysähtyy ennen fermaatti_043:a
-//   hidas lähestyminen portaille (ei iskuja)              | fermaatti_043.loppu .. aksentti_A_052 - 0.5  | smoothstep, pysähtyy ennen koputusta
+//   kävely 1: nopeusprofiili (askelta/s) -> askelmäärä integraalina -> x; askelvaihe = askelmäärä (jalka osuu maahan kokonaisluvuilla, ei liu'u)
+//                                                       | S.ev.iskut aksentti_A_050 .. aksentti_A_051 (iskuväli Tb) | hidas 0.5/Tb; kiihtyy iskuista bi[kA-9..kA-5] (1/Tb) ja bi[kA-3..kA-1] (2/Tb) quintic-käyrällä
+//   nopeutus alkaa kun T3:n ovi avautuu                  | kooda_aihe_2.alku (= isku bi[kA-9])           | 3.0 s + 1.5 s (quintic: nopeus ja kiihtyvyys jatkuvia)
+//   jarrutus oven eteen, pysähtyy kontaktiin             | aksentti_A_051 - 0.35 .. + 0.95 s            | quintic 1.3 s, vauhti -> 0 (max 205 px/s2)
+//   toinen kävely: 3 askelta, hidastuu ritardandossa     | fermaatti_042.loppu .. fermaatti_043.alku    | quintic 7.9 s; sitten tarkastelu paikallaan (katse kortista ikkunaan)
+//   kolmas kävely portaille: 5 askelta                   | fermaatti_043.loppu .. aksentti_A_052 - 0.5  | quintic, pysähtyy ennen koputusta
 //   hengitys (olkapäät, höyry): hengitysaika tau          | AT.tau = kulkee kuten t, pysähtyy hiljaisuus_002–007:ssä | jakso 3.4 s
 //   -- KERROS 2 MELODIA (katse / pää) --
 //   katse kortista ikkunaan, ikkunapari syttyy             | aksentti_A_050 (W0), aksentti_B (W1–W7, kooda_aihe_1:n 7 voimakkainta) | ennen 0.3 s, jälkeen 1.0 s, kortti nousee mukana
@@ -24,17 +24,15 @@
 //   1c: kädet valahtavat, pää painuu                       | fermaatti_042 (alku .. loppu)                | 0.9 s sisään, 1.0 s ulos
 //   katse kortista ikkunaan (vertailu), epäusko            | ritardando_011.alku, fermaatti_043           | 1.2 s
 //   -- KERROS 3 BASSO / MAA --
-//   lumisade ja tuuli, kuusen huojunta                     | orkesteri_aanekkyys S.voima / S.pehmea       | massa 2 kitka 1.5 / 0.4–2.0 s
+//   tuuli: lumi, hiutaleiden sivuhuojunta, hahmon tukka    | orkesteri_aanekkyys S.pehmea (taso) / S.voima (lumiAika) | integraali; pehmennys 0.4–2.0 s; 5 syvyystasoa, parallaksi kameran kuljetusta matkaa
+//   jalanjälki syntyy jalan osuessa maahan                | askelvaihe = askelmäärä (kokonaisluku = kontakti)  | painuma 0.15 s; vasen/oikea vuorotellen; valo kuu/lyhty (etäisyys)
+//   hiutaleet kirkastuvat ikkunoiden ja lyhdyn keilassa     | ikkunoiden syttyminen (aksentti_A_050, aksentti_B) + lyhdyn liekki | etäisyys valonlähteestä (Gauss)
 //   liekkien lepatus                                       | kooda_aihe_2 (väli) x orkesteri_aanekkyys    | lepatusvaihe S.voima
 //   katulyhdyn liekki (etualan lyhty)                      | sama lepatusvaihe                            | amplitudi 4 %
 //   -- KERROS 4 SOITIN: jouset = lumi, tuuli, lippu (orkesteri_aanekkyys); kayratorvet/pizz: ei omaa tapahtumaa; muut vain pehmeä jatkuva modulaatio
 //   -- KERROS 5 PIDETYT JA SISÄÄNTULOT --
-//   kortti koholla + peukalo kotikuvan ikkunaan (lähikuva) | pudotus_004 .. aksentti_A_050; tauko_003 liike; aksentti_B_208 painallus | peukalo liukuu 1.1 s tauko_003:ssa
-//   kortti laskee, kuva leikkaa kadulle                    | aksentti_A_050                               | lasku 0.8 s päättyy cueen
 //   ovi avautuu T3:ssa (toivon merkki)                     | kooda_aihe_2.alku                            | 0.9 s
-//   hän pitää korttia koholla, nostaa katseen              | ritardando_011 .. fermaatti_043              | 1.2 s
-//   kortti + oikea talo rinnakkain (lähikuva)              | fermaatti_043 (alku .. loppu)                | nousu 0.9 s päättyy A:ään, lasku päättyy loppuun
-//   peukalo kortin valoisaan ikkunaan, pimeä ikkuna oikealla | fermaatti_043.alku + 0.2 .. + 1.4          | smoothstep, painallus 0.3 s
+//   hän pitää pientä korttia kädessään koholla, vertaa taloon (puolikuva) | ritardando_011 .. fermaatti_043 | 1.2 s
 //   -- cuet --
 //   ensimmäisen ikkunan kaksi kynttilää syttyy             | aksentti_A_050 (W0)                          | 0.5 s (2. liekki viiveellä)
 //   kynttiläpari W1..W7 vasemmalta oikealle                | kooda_aihe_1:n 7 voimakkainta aksentti_B:tä  | 0.5 s kukin
@@ -57,30 +55,18 @@
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, kavely, sekoitaAsento, TOIMINNOT } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
-import { piirraKatu, aikataulu, HAHMO, HOR, VR, KIVI, yS, ASKEL, TALOT } from './katu.js';
-import { piirraKorttiEsine, piirraKortinKadet, korttiKuvaKehoon, ruudunKeski, KORTTI_SUHDE } from './kortti_esine.js';
+import { piirraKatu, aikataulu, HAHMO, HOR, VR, KIVI, yS, ASKEL, TALOT, IKKUNAT, JALJET_D } from './katu.js';
+import { korttiKuvaKehoon } from './kortti_esine.js';   // vain kädessä pidettävä pieni kortti (§3.2a: ei lähikuvaa, POV:ta, peukaloa)
 
-const KORTTI_D = 0.0124;                         // kortin lähikuvataso (ruututaso, kirjasto ohittaa nakyy-tarkistuksen)
 const VALO = { kohti: [-0.85, -0.35], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.45, savy: 0.3 };
 const X_OVI1 = 925;                              // pysähtymiskohta T3:n oven edessä (kuvan x, syvyys HAHMO.D)
 const X_PORTAAT = HAHMO.xPortaat;
 const X_ISTUIN = 1385;                           // istumapaikka ylimmällä portaalla (hahmotason x, hahmon origo; kasvot oveen päin; K19 jatkaa tästä)
-const PIT = 0.75;                                // jarrutus (s)
+const JALKA_DX = 34;                             // jalanjäljen keskikohta hahmon x:stä kontaktihetkellä (1.4 pään mittaa eteen)
 const LIIKE_D = HAHMO.D;
 const GROUND = yS(HAHMO.D);                      // hahmon jalkojen y
 const HK = HAHMO.korkeus;
 
-// monotoninen Hermite-käyrä solmuista (ts, ss, ms = ds/dt); ulkopuolella lineaarinen jatko (ms)
-function hermite(ts, ss, ms) {
-  const n = ts.length;
-  return (t) => {
-    if (t <= ts[0]) return ss[0] + ms[0] * (t - ts[0]);
-    if (t >= ts[n - 1]) return ss[n - 1] + ms[n - 1] * (t - ts[n - 1]);
-    let k = 0; while (t > ts[k + 1]) k++;
-    const h = ts[k + 1] - ts[k], u = (t - ts[k]) / h, u2 = u * u, u3 = u2 * u;
-    return (2 * u3 - 3 * u2 + 1) * ss[k] + (u3 - 2 * u2 + u) * h * ms[k] + (-2 * u3 + 3 * u2) * ss[k + 1] + (u3 - u2) * h * ms[k + 1];
-  };
-}
 const il = (nimi, yli = {}) => ({ ...ILMEET[nimi], ...yli });
 const E = {   // ilmeet (hahmo.js ILMEET + säädöt)
   kortti: il('lepo', { luomiAukko: 0.38, katseX: 0.1, katseY: 0.6, kulmaSisa: 0.3, suuKaari: 0.0, nyokkays: 0.3 }),
@@ -94,6 +80,8 @@ const E = {   // ilmeet (hahmo.js ILMEET + säädöt)
   uupumus: ILMEET.uupumus,
 };
 
+const s5 = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * x * (x * (6 * x - 15) + 10); };   // quintic: nopeus ja kiihtyvyys jatkuvia päistä
+
 function valmistele(S) {
   const c = (id) => S.cue(id), ta = (id) => { const q = c(id); return q.t ?? q.alku; };
   const AT = aikataulu(S);
@@ -103,12 +91,11 @@ function valmistele(S) {
   const lepatus = S.voima((t) => 0.4 + 2.5 * sis2(t) * (0.3 + A(t)), { massa: 0.5, kitka: 1 });
   const lippuV = S.voima((t) => 0.3 + 1.2 * sis2(t) + A(t), { massa: 1, kitka: 1 });
   const lumiAika = S.voima((t) => 0.3 + 1.2 * A(t), { massa: 2, kitka: 1.5 });
-  const tuuliV = S.voima((t) => A(t) - 0.5, { massa: 2, kitka: 1.5, jousi: 1 });
   const taso = S.pehmea('orkesteri_aanekkyys', 0.4, 2.0);
-  const f42 = c('fermaatti_042'), f43 = c('fermaatti_043'), rit = c('ritardando_011'), tauko = c('tauko_003');
-  const tB208 = ta('aksentti_B_208'), h6 = c('hiljaisuus_006');
+  const f42 = c('fermaatti_042'), f43 = c('fermaatti_043'), rit = c('ritardando_011');
+  const h6 = c('hiljaisuus_006');
   const V = {
-    AT, k2, A, sis2, lepatus, lippuV, lumiAika, tuuliV, taso, f42, f43, rit, tauko, tB208, h6,
+    AT, k2, A, sis2, lepatus, lippuV, lumiAika, taso, f42, f43, rit, h6,
     tA: ta('pudotus_004'), tSis: ta('aksentti_A_050'), tA051: ta('aksentti_A_051'), tA052: ta('aksentti_A_052'),
     tB1: ta('aksentti_B_237'), tB2: ta('aksentti_B_238'), tB3: ta('aksentti_B_239'), tPP: ta('tasanne_pp_002'), tLoppu: ta('subito_f_024'),
     tDoor: k2.alku,
@@ -121,48 +108,51 @@ function valmistele(S) {
     turnA: [V.h4.loppu - 0.1, V.h5.loppu - 0.05], turnB: [V.h5.loppu, h6.alku + 0.9], hands: [h6.loppu - 0.05, V.h7.alku + 0.4],
   };
   V.pocket = [V.tB235 - 0.15, V.tB236 + 0.15];   // kortti taskuun (aksentti_B_235 .. _236)
-  // ---------- kävely 1: yksi askel per isku ----------
+  // ---------- kävely: nopeusprofiili (askelta/s) -> askelmäärä integraalina -> paikka; ei nopeushyppyjä ----------
+  // Askelvaihe = askelmäärä (jalka osuu maahan jokaisella kokonaisluvulla), askelpituus kiinteä: jalat eivät liu'u.
+  // 1) kävely 1: hidas (0.5 askelta/isku) -> 1/isku (alkaa kun T3:n ovi avautuu) -> 2/isku (juoksu); jarrutus oven eteen A_051:n ympärillä
   const bi = S.ev.iskut.filter((x) => x >= V.tSis - 0.2 && x <= V.tA051 + 0.2);
-  const kA = bi.length - 1;
-  const rr = (k) => {   // askelta per isku
-    const u = kA - k;
-    if (u >= 9) return 0.5;
-    if (u >= 5) return lerp(0.5, 1, smooth(0, 1, (9 - u) / 4));
-    if (u >= 3) return 1;
-    if (u >= 1) return lerp(1, 2, smooth(0, 1, (3 - u) / 2));
-    return 2;
-  };
-  const s1 = [0];
-  for (let k = 0; k < kA; k++) { let a = 0; for (let j = 0; j < 20; j++) a += rr(k + (j + 0.5) / 20) / 20; s1.push(s1[k] + a); }
-  const ts = bi.slice(), ss = s1.slice(), ms = bi.map((x, k) => rr(k) / (k === 0 ? bi[1] - bi[0] : k === kA ? bi[kA] - bi[kA - 1] : (bi[k + 1] - bi[k - 1]) / 2));
-  ts.push(bi[kA] + PIT); ss.push(s1[kA] + 1.0); ms.push(0);
-  const fs1 = hermite(ts, ss, ms);
-  const sStop = ss[ss.length - 1];
-  const X0 = X_OVI1 - sStop * ASKEL;
-  // ---------- kävely 2: iskuissa, hidastuu; pysähtyy ennen fermaatti_043:a ----------
-  const b2 = S.ev.iskut.filter((x) => x >= f42.loppu - 0.02 && x <= f43.alku + 0.02);   // 643.4, 644.86, 646.42, 647.92, 649.52, 651.26
-  const fs2raw = hermite([b2[0], b2[1], b2[2], b2[3], b2[4]], [0, 1, 2, 3, 3.2], [0.0, 0.62, 0.58, 0.3, 0]);
-  const fs2 = (t) => (t <= b2[0] ? 0 : fs2raw(t));
-  // ---------- kävely 3: portaille (ei iskuja), smoothstep ----------
+  const kA = bi.length - 1, Tb = (bi[kA] - bi[0]) / kA;                   // iskuväli (s)
+  const vA = 0.5 / Tb, vB = 1.0 / Tb, vC = 2.0 / Tb;                      // askelta/s
+  const r1 = [bi[kA - 9], bi[kA - 5]], r2 = [bi[kA - 3], bi[kA - 1]];     // kiihdytykset iskuista (4 iskua, 2 iskua)
+  const tb0 = V.tA051 - 0.35, tb1 = V.tA051 + 0.95;                        // jarrutus: ovi alkaa sulkeutua .. pysähdys kontaktiin
+  const v1 = (t) => (vA + (vB - vA) * s5(r1[0], r1[1], t) + (vC - vB) * s5(r2[0], r2[1], t)) * (1 - s5(tb0, tb1, t));
+  const DT = 1 / 240, tT0 = V.tSis - 30, nT = Math.ceil((tb1 + 1 - tT0) / DT), cum = new Float64Array(nT + 1);
+  for (let i = 1; i <= nT; i++) cum[i] = cum[i - 1] + 0.5 * (v1(tT0 + (i - 1) * DT) + v1(tT0 + i * DT)) * DT;
+  const N1 = cum[nT];
+  const s1 = (t) => { const f = (t - tT0) / DT; if (f <= 0) return vA * (t - tT0) - N1; if (f >= nT) return 0; const i = Math.floor(f); return cum[i] + (cum[i + 1] - cum[i]) * (f - i) - N1; };   // päättyy kokonaislukuun (0)
+  // 2) kävely 2: kolme askelta fermaatti_042:n lopusta fermaatti_043:n alkuun (hidastuu ritardandossa), sitten tarkastelu paikallaan
+  const s2 = (t) => 3 * s5(f42.loppu, f43.alku, t);
+  // 3) kävely 3: viisi askelta portaille fermaatti_043:n lopusta koputusta edeltävään hetkeen
   const tF0 = f43.loppu, tF1 = V.tA052 - 0.5;
-  const sF = (X_PORTAAT - (X_OVI1 + 3.2 * ASKEL)) / ASKEL;
-  const sTot = (t) => fs1(t) + fs2(t) + sF * smooth(tF0, tF1, t);
-  V.X0 = X0; V.sTot = sTot;
-  V.X = (t) => X0 + ASKEL * sTot(t);
-  V.nopeus = (t) => (sTot(t + 0.04) - sTot(t - 0.04)) / 0.08;      // askelta / s
+  const L3 = (X_PORTAAT - (X_OVI1 + 3 * ASKEL)) / 5;                       // askelpituus portaille (hieman lyhyempi kuin ASKEL)
+  const s3 = (t) => 5 * s5(tF0, tF1, t);
+  V.X0 = X_OVI1 + ASKEL * s1(tT0);
+  V.stepN = (t) => s1(t) + s2(t) + s3(t);                                 // askelmäärä (jalan kontakti = kokonaisluku)
+  V.X = (t) => X_OVI1 + ASKEL * (s1(t) + s2(t)) + L3 * s3(t);
+  V.nopeus = (t) => (V.stepN(t + 0.04) - V.stepN(t - 0.04)) / 0.08;      // askelta / s
   V.kA = kA; V.bi = bi;
+  // jalan kontaktihetket: jokainen jälki syntyy kun jalka osuu maahan (stepN ylittää kokonaisluvun; parillinen = lähijalka, pariton = kaukojalka)
+  V.askeleet = [];
+  { let tp = tT0, sp = V.stepN(tT0); const tEnd = V.tPP;
+    for (let t = tT0 + 1 / 120; t <= tEnd; t += 1 / 120) {
+      const sn = V.stepN(t);
+      for (let n = Math.floor(sp) + 1; n <= Math.floor(sn); n++) {
+        let a = tp, b = t; for (let j = 0; j < 30; j++) { const m = 0.5 * (a + b); if (V.stepN(m) < n) a = m; else b = m; }
+        V.askeleet.push({ n, t: b, x: V.X(b) + JALKA_DX, puoli: ((n % 2) + 2) % 2 });
+      }
+      tp = t; sp = sn;
+    } }
   // ikkunoiden syttymishetket (katseen ankkurit)
   V.valoAjat = ['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'].map((id) => AT.syttyy[id]);
-  // kortin lähikuva: vertailu (fermaatti_043)
-  V.v0 = f43.alku - 0.9; V.v1 = f43.loppu;
   // loppuvaiheiden mitat (0..1)
   const sm = (w, t) => smooth(w[0], w[1], t), ph = V.ph;
   V.f = {
     palm: (t) => sm(ph.palm, t), fore: (t) => sm(ph.fore, t), slide: (t) => sm(ph.slide, t),
     tA: (t) => sm(ph.turnA, t), tB: (t) => sm(ph.turnB, t), hands: (t) => sm(ph.hands, t),
   };
-  // hahmon x: polvet siirtyvät oven luo (otsa oveen), sitten istumapaikalle ylimmälle portaalle
-  V.xH = (t) => V.X(t) + 28 * V.f.fore(t) + (X_ISTUIN - (X_PORTAAT + 28)) * V.f.tB(t);
+  // hahmon x: polvet siirtyvät oven luo (otsa oveen; liuku h2.alku .. h3.alku + 0.4: pehmeä, ei nykäystä), sitten istumapaikalle ylimmälle portaalle
+  V.xH = (t) => V.X(t) + 28 * smooth(V.h2.alku, V.h3.alku + 0.4, t) + (X_ISTUIN - (X_PORTAAT + 28)) * V.f.tB(t);
   V.dir = () => 1;                                                // hän ei käänny: katse oveen päin koko ajan
   // hengitys hidastuu ja lyhenee surun myötä (aksentti_B_239 -> loppu): hengitysaika kulkee puolella nopeudella
   const tH0 = V.tB3, hRate = (u) => 1 - 0.5 * smooth(tH0, V.tPP, u);
@@ -186,9 +176,9 @@ function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 r
   return l;
 }
 function asento(t, V, S) {
-  const x = V.X(t), v = V.nopeus(t);
-  const liike = smooth(0.05, 0.6, v);
-  const cyc = (x - V.X0) / (2 * ASKEL);
+  const v = V.nopeus(t);
+  const liike = smooth(0.04, 0.35, v);                                    // vasta lähes pysähtyneenä siirrytään seisoma-asentoon (jalat eivät liu'u kävellessä)
+  const cyc = V.stepN(t) / 2;                                              // askelvaihe = askelmäärä (kontakti = kokonaisluku)
   const walk = sekoitaAsento(ASENNOT.seisoo, kavely(cyc), liike);
   const jog = V.juoksu(t);
   const lift = nostoK(t, V);
@@ -318,8 +308,8 @@ function kamera(t, S, V) {
     { t0: V.f42.loppu - 0.4, t1: V.f42.loppu + 1.6, f: () => { const [x, y] = keskus(hx + 130, GROUND - HK * 0.55); return { z: 2.1, x, y }; } },
     // lähikuva kasvoista: katse kortista ikkunaan (ritardando)
     { t0: V.rit.alku + 0.5, t1: V.rit.alku + 2.3, f: () => { const [x, y] = hp(8, 3); return { z: 4.6, x, y }; } },
-    // kortti ja oikea talo rinnakkain (hahmo piilossa, kortti kuvan vasemmalla puolella)
-    { t0: V.v0 - 0.1, t1: V.v0 + 1.0, f: () => ({ z: 1.5, x: 962, y: 650 }) },
+    // vertailu puolikuvassa (§3.2a): hän pitää pientä korttia kädessään kortin talon vieressä; kamera hänen edellään, talo oikealla
+    { t0: V.f43.alku - 1.4, t1: V.f43.alku + 0.4, f: () => { const [x, y] = keskus(V.X(t) + 170, GROUND - HK * 0.55); return { z: 2.1, x, y }; } },
     // lähikuva: epäusko hänen kulkiessaan portaille
     { t0: V.f43.loppu - 0.9, t1: V.f43.loppu + 1.4, f: () => { const [x, y] = hp(10, 2); return { z: 4.8, x, y }; } },
     // puolikuva: koputus
@@ -366,66 +356,6 @@ function lyhty(K, t, V) {
     const g = c.createRadialGradient(x, ly - 28 + 14, 4, x, ly - 28 + 14, 170 * f);
     g.addColorStop(0, 'rgba(255,214,130,0.5)'); g.addColorStop(0.35, 'rgba(255,200,110,0.18)'); g.addColorStop(1, 'rgba(255,200,110,0)');
     c.fillStyle = g; c.beginPath(); c.arc(x, ly - 28 + 14, 170 * f, 0, 2 * Math.PI); c.fill();
-  });
-}
-
-
-// peukalo kortin reunalla: oikea käsi pitää kortin oikeaa reunaa, peukalo osoittaa kotikuvan valoisaan ikkunaan (ei kosketa); lyhyt, käden mittainen
-function peukalo(c, o, W, Hk, ikk, e, puri) {
-  const IHO = '#E7B592', IHO_V = '#C48E6D', KYNSI = '#F6DCC8';
-  const bx = W / 2 - W * 0.012, by = Hk * 0.36;
-  let dx0 = -1, dy0 = 0.05;
-  let dx1 = ikk[0] - bx, dy1 = ikk[1] - by; const l1 = Math.hypot(dx1, dy1); dx1 /= l1; dy1 /= l1;
-  let dx = lerp(dx0, dx1, e), dy = lerp(dy0, dy1, e); const ld = Math.hypot(dx, dy); dx /= ld; dy /= ld;
-  const L = W * (0.2 + 0.02 * puri), w0 = W * 0.04, w1 = W * 0.026, nx = -dy, ny = dx;
-  const tx = bx + dx * L, ty = by + dy * L;
-  c.save(); c.translate(o.x, o.y); c.rotate(o.kulma);
-  c.fillStyle = 'rgba(20,14,24,0.22)'; c.beginPath(); c.moveTo(bx + nx * w0 + 4, by + ny * w0 + 5); c.lineTo(tx + nx * w1 + 4, ty + ny * w1 + 5); c.lineTo(tx - nx * w1 + 4, ty - ny * w1 + 5); c.lineTo(bx - nx * w0 + 4, by - ny * w0 + 5); c.fill();
-  c.fillStyle = IHO_V; c.beginPath(); c.moveTo(bx + nx * w0, by + ny * w0); c.lineTo(tx + nx * w1, ty + ny * w1); c.arc(tx, ty, w1, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true); c.lineTo(bx - nx * w0, by - ny * w0); c.closePath(); c.fill();
-  c.fillStyle = IHO; c.beginPath(); c.moveTo(bx + nx * w0 * 0.75, by + ny * w0 * 0.75); c.lineTo(tx + nx * w1 * 0.7, ty + ny * w1 * 0.7); c.arc(tx - dx * 1.5, ty - dy * 1.5, w1 * 0.7, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true); c.lineTo(bx - nx * w0 * 0.75, by - ny * w0 * 0.75); c.closePath(); c.fill();
-  c.fillStyle = KYNSI; c.beginPath(); c.ellipse(tx - dx * w1 * 0.9, ty - dy * w1 * 0.9, w1 * 0.55, w1 * 0.4, Math.atan2(dy, dx), 0, 2 * Math.PI); c.fill();
-  c.restore();
-}
-
-// ---------------- kortti ja oikea talo rinnakkain (ruututaso) ----------------
-function vertailu(K, t, V, S) {
-  const env = smooth(V.v0, V.v0 + 0.9, t) * (1 - smooth(V.v1 - 0.85, V.v1, t));
-  if (env <= 0) return;
-  if (!K._korttiPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === KORTTI_D || n0(D); K._korttiPatch = true; }
-  K.maailma(KORTTI_D, (c) => {
-    const el = V.tuuliV.paikka(t), W = 860, Hk = W / KORTTI_SUHDE;
-    const o = { x: 560 + 5 * Math.sin(el * 2), y: 620 + (1 - env) * 780 + 3 * Math.sin(el * 1.6 + 1), leveys: W, kulma: -0.012 + 0.006 * Math.sin(el * 1.4),
-      valittu: 0, kaydyt: [1, 2, 3, 4, 5, 6, 7], kuluma: 0.7, puristus: 0, vari: 'talvi' };
-    piirraKortinKadet(c, { ...o, vaihe: 'taka' });
-    piirraKorttiEsine(c, { ...o, kuluma: 0 });
-    c.save(); c.translate(o.x, o.y); c.rotate(o.kulma); c.beginPath(); c.roundRect(-W / 2, -Hk / 2, W, Hk, W * 0.012); c.clip();
-    piirraKorttiEsine(c, { ...o, x: 0, y: 0, kulma: 0 }); c.restore();   // kuluma ja huurre vain kortin sisällä
-    // vasen peukalo levossa kirjaston piirtäjällä (oikea puoli leikataan pois); oikea peukalo osoittaa kotikuvan valoisaa ikkunaa
-    c.save(); c.beginPath(); c.rect(o.x - 8000, -4000, 8000, 8000); c.clip(); piirraKortinKadet(c, { ...o, vaihe: 'etu' }); c.restore();
-    const e = smooth(V.f43.alku + 0.2, V.f43.alku + 1.4, t), puri = smooth(V.f43.alku + 1.5, V.f43.alku + 1.8, t) * (1 - smooth(V.f43.alku + 1.8, V.f43.alku + 2.3, t));
-    const j0 = ruudunKeski(0, W), ikk = [j0[0] + 0.0374 * W, j0[1] + 0.0756 * Hk];
-    peukalo(c, o, W, Hk, ikk, e, puri);
-  });
-}
-
-// ---------------- rituaali 1: lähikuva käsistä ja kortista (kortti koholla, peukalo kotikuvan ikkunaan) ----------------
-function rituaali(K, t, V) {
-  const env = 1 - smooth(V.tSis - 0.8, V.tSis, t);
-  if (env <= 0) return;
-  if (!K._korttiPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === KORTTI_D || n0(D); K._korttiPatch = true; }
-  K.maailma(KORTTI_D, (c) => {
-    const el = V.tuuliV.paikka(t), W = 1000, Hk = W / KORTTI_SUHDE;
-    const o = { x: 1000 + 5 * Math.sin(el * 2), y: 600 + (1 - env) * 780 + 3 * Math.sin(el * 1.6 + 1), leveys: W, kulma: 0.012 + 0.006 * Math.sin(el * 1.4),
-      valittu: 0, kaydyt: [1, 2, 3, 4, 5, 6, 7], kuluma: 0.7, puristus: 0, vari: 'talvi' };
-    piirraKortinKadet(c, { ...o, vaihe: 'taka' });
-    piirraKorttiEsine(c, { ...o, kuluma: 0 });
-    c.save(); c.translate(o.x, o.y); c.rotate(o.kulma); c.beginPath(); c.roundRect(-W / 2, -Hk / 2, W, Hk, W * 0.012); c.clip();
-    piirraKorttiEsine(c, { ...o, x: 0, y: 0, kulma: 0 }); c.restore();
-    c.save(); c.beginPath(); c.rect(o.x - 8000, -4000, 8000, 8000); c.clip(); piirraKortinKadet(c, { ...o, vaihe: 'etu' }); c.restore();
-    // oikea peukalo: ruudusta 7 (tauko_003: liike jatkuu kitkalla) kotikuvan valoisan ikkunan alle; painallus aksentti_B_208:ssa
-    const e = smooth(V.tauko.alku + 0.3, V.tauko.alku + 1.4, t), puri = smooth(V.tB208 - 0.1, V.tB208 + 0.15, t) * (1 - smooth(V.tB208 + 0.15, V.tB208 + 0.6, t));
-    const j0 = ruudunKeski(0, W), ikk = [j0[0] + 0.0374 * W, j0[1] + 0.0756 * Hk];
-    peukalo(c, o, W, Hk, ikk, e, puri);
   });
 }
 
@@ -506,24 +436,92 @@ function lyhdynValo(K, t, V) {
     kohti: [lerp(VALO.kohti[0], kx / kl, w), lerp(VALO.kohti[1], ky / kl, w)] };
 }
 
+// valo jalanjäljen kohdalla (lyhty D 0.97, x 330 lähin ja vahvin valo valopiirissään; muualla kuu): kohti = suunta valoa kohti (ruudun suunta), w = lyhdyn osuus
+function jalanValo(K, x) {
+  const pl = K.nakyma(LYHTY_X, 0, 0.97), pp = K.nakyma(x, 0, HAHMO.D);
+  const dn = (pp[0] - pl[0]) / (HK * pp[2]), w = 1 - smooth(0.8, 3.2, Math.abs(dn));
+  const lx = -clamp(dn / 1.2, -1, 1), ly = -0.6, ll = Math.hypot(lx, ly);
+  const k = [lerp(VALO.kohti[0], lx / ll, w), lerp(VALO.kohti[1], ly / ll, w)], kl = Math.hypot(k[0], k[1]);
+  return { kohti: [k[0] / kl, k[1] / kl], w };
+}
+
+// ---------------- lumisade: viisi syvyystasoa, tuuli yhdestä kanavasta (orkesteri_aanekkyys) ----------------
+// Vikoja vanhassa (K.lumi): (1) x = a*W + tuuli*v*t, eli tuulen muuttuessa jokaisen hiutaleen paikka hyppäsi (tuuli kerrottuna koko ajalla);
+// (2) putoamisnopeus ja huojunta kulkivat äänekkyyden mukaan; (3) vain kaksi tasoa, lähin D 0.7 katosi kun kamera lähestyi (D < zoom);
+// (4) hiutaleet eivät reagoineet valoon eivätkä kameran liikkeeseen (ei parallaksia). Nyt: hiutale = (siemen, taso); paikka =
+// kiinteä pohja + putoaminen (vakio) + tuulen integraali (inertia) - kameran kuljettu matka x tason parallaksi; sivuhuojunta vaiheella lumiAika.
+const LUMITASOT = [
+  { r: 4.0, D: 1.5, n: 230, rad: 0.9, vf: 34, tuuli: 0.55, a: 0.55 },        // kaukana, talojen takana: pieniä ja hitaita
+  { r: 2.2, D: 1.15, n: 160, rad: 1.3, vf: 52, tuuli: 0.7, a: 0.65 },
+  { r: 1.35, D: 0.96, n: 110, rad: 1.9, vf: 78, tuuli: 0.85, a: 0.78, valo: 1 },   // talojen edessä, hahmon takana
+  { r: 0.62, dh: 0.6, n: 66, rad: 2.8, vf: 115, tuuli: 1.0, a: 0.85, valo: 1 },    // hahmon edessä
+  { r: 0.38, dh: 0.35, n: 24, rad: 5.2, vf: 175, tuuli: 1.15, a: 0.5, valo: 1, pehmea: 1 },   // lähimpänä: isoja, pehmeitä, nopeita
+];
+const LTILE_W = 2400, LTILE_H = 1400;
+function lumiTaulu(V) {   // kameran kuljettu matka ja tuulen integraali (puhtaita t:n funktioita, taulukoitu kerran)
+  if (V._lumiT) return V._lumiT;
+  const t0 = V.tSis - 4, dt = 1 / 60, n = Math.ceil((V.tLoppu + 1 - t0) / dt);
+  const cx = LUMITASOT.map(() => new Float64Array(n + 1)), cy = LUMITASOT.map(() => new Float64Array(n + 1)), wi = new Float64Array(n + 1);
+  let prev = kamera(t0, null, V);
+  for (let i = 1; i <= n; i++) {
+    const t = t0 + i * dt, cm = kamera(t, null, V), s = 1 - 1 / cm.zoom, dh = Math.max(HAHMO.D - s, 0.06);
+    LUMITASOT.forEach((L, j) => { const g = Math.min(1 / L.r, 1.8) / dh; cx[j][i] = cx[j][i - 1] + g * (cm.x - prev.x); cy[j][i] = cy[j][i - 1] + g * (cm.y - prev.y); });
+    wi[i] = wi[i - 1] + (0.3 + 0.5 * V.taso(t)) * dt;
+    prev = cm;
+  }
+  V._lumiT = { t0, dt, n, cx, cy, wi };
+  return V._lumiT;
+}
+function lumisade(K, t, V) {
+  const T = lumiTaulu(V), f = clamp((t - T.t0) / T.dt, 0, T.n - 1e-6), i = Math.floor(f), u = f - i, ip = (a) => a[i] + (a[i + 1] - a[i]) * u;
+  const W = ip(T.wi), ph = V.lumiAika.paikka(t);
+  // valonlähteet ruutukoordinaateissa: palavat ikkunat (talojen taso D 1) ja etualan lyhty
+  const lah = [];
+  const pa = V.AT.ikkunat(t), sc1 = K.nakyma(0, 0, 1)[2];
+  for (const I of IKKUNAT) { const p = pa[I.id] ? pa[I.id].pala : 0; if (p > 0.02) { const q = K.nakyma(I.x, I.yAla - 46, 1); lah.push([q[0], q[1], p, 210 * sc1, 0]); } }
+  { const q = K.nakyma(LYHTY_X, yS(0.97) - 264, 0.97); lah.push([q[0], q[1], 0.95, 230 * q[2], 1]); }
+  LUMITASOT.forEach((L, j) => {
+    const D = L.dh ? K.s + L.dh * (HAHMO.D - K.s) : L.D;
+    if (!K.nakyy(D)) return;
+    K.maailma(D, (c) => {
+      c.save();
+      for (let k = 0; k < L.n; k++) {
+        const h1 = hash(k * 1.37 + j * 41.7), h2 = hash(k * 2.91 + j * 13.3 + 5), h3 = hash(k * 4.13 + j * 7.9 + 9), vf = L.vf * (0.8 + 0.4 * h3);
+        const sway = (4 + 7 * h3) * Math.sin(1.9 * ph + 6.28 * h1 * 3);
+        let x = h1 * LTILE_W + 55 * L.tuuli * W - ip(T.cx[j]) + sway, y = h2 * LTILE_H + vf * t - ip(T.cy[j]);
+        x = ((x % LTILE_W) + LTILE_W) % LTILE_W - 240; y = ((y % LTILE_H) + LTILE_H) % LTILE_H - 160;
+        if (x < -20 || x > 1940 || y < -20 || y > 1100) continue;
+        let b = 0;
+        for (const q of lah) { if (q[4] === 0 && !L.valo) continue; const dx = x - q[0], dy = y - q[1], r2 = (dx * dx + dy * dy) / (q[3] * q[3]); if (r2 < 4) b += q[2] * Math.exp(-2.2 * r2); }
+        b = Math.min(b, 1);
+        const rad = L.rad * (0.7 + 0.6 * h2) * (1 + 0.25 * b), a = Math.min(1, L.a * (0.8 + 0.4 * h1) + 0.4 * b);
+        const col = b > 0.02 ? `rgb(${Math.round(lerp(196, 255, b))},${Math.round(lerp(210, 232, b))},${Math.round(lerp(236, 176, b))})` : '#C4D2EC';
+        if (L.pehmea) { c.globalAlpha = a * 0.35; c.fillStyle = col; c.beginPath(); c.arc(x, y, rad * 1.9, 0, 6.2832); c.fill(); }
+        c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(x, y, rad, 0, 6.2832); c.fill();
+      }
+      c.restore();
+    });
+  });
+}
+
 function piirra(K, t, S, V) {
   const cam = kamera(t, S, V);
+  lumisade(K, t, V);
   const pulssi = (u, lasku = 0.7) => (u < 0 ? 0 : (1 - Math.exp(-u / 0.05)) * Math.exp(-u / lasku));
-  const piilossa = (t >= V.v0 + 0.45 && t < V.v1 - 0.4) || t < V.tSis - 0.4;   // lähikuva: kortti peittää / hahmo ei kuvassa
   const ovi = smooth(V.tDoor, V.tDoor + 0.9, t) * (1 - smooth(V.tA051 - 0.5, V.tA051, t));
   const T = {
     ikkunat: V.AT.ikkunat(t), liekki: V.lepatus.paikka(t), painuma: {}, ovi, luukku: pulssi(t - V.tA052, 0.5),
     raystas: [],
     lippu: { tuuli: 0.22 + 0.25 * V.sis2(t) * V.taso(t), vaihe: V.lippuV.paikka(t), isku: 0 },
     savu: V.lepatus.paikka(t) * 0.3, tuuli: 0.3 + 0.5 * V.taso(t),
-    lumisade: { t: V.lumiAika.paikka(t), tuuli: 0.2 + 0.8 * V.taso(t) },
-    jaljet: [{ x0: V.X0, x1: V.X(t) - 20 }],
+    jaljet: [{ askeleet: V.askeleet.filter((a) => a.t <= t).map((a) => ({ x: a.x, puoli: a.puoli, u: clamp((t - a.t) / 0.15, 0, 1) })), valo: (x) => jalanValo(K, x) }],
     hoyry: { tau: V.tauH(t), voima: V.hoyryVoima(t), pehmea: true },
   };
   const lahi = clamp((cam.zoom - 2.6) / 2.2, 0, 1);
-  const w = -(0.15 + 0.3 * V.taso(t));
-  if (!piilossa) T.hahmo = {
+  const w = clamp(0.5 * (0.3 + 0.5 * V.taso(t)) - 0.5 * clamp(V.nopeus(t) / 2.0, 0, 1.2), -1, 1);   // tuuli (sama kanava kuin lumi, lippu, savu: oikealle) miinus kävelyn vastatuuli
+  T.hahmo = {
     x: V.xH(t), y: GROUND, D: HAHMO.D, korkeus: HK, suunta: V.dir(t), asento: asento(t, V, S),
+    kontakti: 0,                                    // ei tummaa ellipsiä jalkojen alle (13b): varjo vain nimetystä valonlähteestä (kuu / lyhty) heittovarjona
     korttiKuva: korttiKuvaKehoon({ valittu: 0, kaydyt: [1, 2, 3, 4, 5, 6, 7], kuluma: 0.7, vari: 'talvi' }),
     tuuli: w, tuuliTukka: w, tuuliHelma: w, tuuliEdesta: 0,
     // valo on looginen: kuu ylhäällä vasemmalla -> kuun viileä valo vasemmalta; ei lämmintä hehkua ilman lähdettä
@@ -543,24 +541,25 @@ function piirra(K, t, S, V) {
         try { f(c, KK); } finally { Object.assign(v, vanha); }
       });
     } else taso0.call(K, D, f);
-    if (D === 0.93) { lyhty(K, t, V); lumikuorma(K, t, V); }
+    if (D === JALJET_D) { lyhty(K, t, V); lumikuorma(K, t, V); }   // jälkitason jälkeen: talojen (D 1) päälle, hahmon taakse
   };
   try { piirraKatu(K, t, T); } finally { K.taso = taso0; }
-  vertailu(K, t, V, S);
-  rituaali(K, t, V);
 }
+
+function teeV(S) {
+  const V = valmistele(S);
+  // katseen ja juoksun apufunktiot (tarvitsevat V:n)
+  V.ylos = (t) => S.ennakoi(V.valoAjat, t, { ennen: 0.3, jalkeen: 1.0, muoto: 'kosini' }) * (1 - smooth(V.tA051 - 0.2, V.tA051 + 0.2, t)) * (1 - V.juoksu(t));
+  V.juoksu = (t) => smooth(1.5, 2.4, V.nopeus(t)) * (1 - smooth(V.tA051 + 0.1, V.tA051 + 0.7, t));
+  V.vertKatse = (t) => Math.max(S.ennakoi([V.rit.alku + 2.0, V.f43.alku + 1.5, V.tA052 - 2.2], t, { ennen: 0.5, jalkeen: 1.3, muoto: 'kosini' }) * smooth(V.f42.loppu, V.f42.loppu + 0.5, t) * (1 - smooth(V.tA052 - 0.3, V.tA052 + 0.2, t)), 0);
+  return V;
+}
+export { teeV };   // mittauskäyttö (nopeusprofiili)
 
 const kortti = teeKortti({
   id: 'k18', otsikko: '6.12. · kello 18', paletti: { tausta: '#0B1022' },
   valo: VALO, horisontti: HOR, vesiraja: VR,
-  valmistele(S) {
-    const V = valmistele(S);
-    // katseen ja juoksun apufunktiot (tarvitsevat V:n)
-    V.ylos = (t) => S.ennakoi(V.valoAjat, t, { ennen: 0.3, jalkeen: 1.0, muoto: 'kosini' }) * (1 - smooth(V.tA051 - 0.2, V.tA051 + 0.2, t)) * (1 - V.juoksu(t));
-    V.juoksu = (t) => smooth(1.5, 2.4, V.nopeus(t)) * (1 - smooth(V.tA051 + 0.1, V.tA051 + 0.7, t));
-    V.vertKatse = (t) => Math.max(S.ennakoi([V.rit.alku + 2.0, V.f43.alku + 1.5, V.tA052 - 2.2], t, { ennen: 0.5, jalkeen: 1.3, muoto: 'kosini' }) * smooth(V.f42.loppu, V.f42.loppu + 0.5, t) * (1 - smooth(V.tA052 - 0.3, V.tA052 + 0.2, t)), 0);
-    return V;
-  },
+  valmistele: teeV,
   kamera, piirra,
 });
 export const { id, frag, alusta, uniformit, laatu } = kortti;

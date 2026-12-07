@@ -507,28 +507,50 @@ export function hoyry(c, suu, tau, suunta, h, voima = 1, vari = P.hoyry, pehmea 
   c.globalAlpha = 1;
 }
 
-// jalanjäljet lumessa: polut [{x0, x1}] syvyydellä HAHMO.D, askelväli
+// jalanjäljet lumessa. polut: [{x0, x1}] = jäljet tasavälein (ASKEL), vuorotellen vasen/oikea kulkulinjan eri puolin;
+// tai [{askeleet: [{x, puoli (0 lähijalka, 1 kaukojalka), u (0..1 painauman syvyys: jälki syntyy kun jalka osuu maahan)}], valo: (x) => ({kohti, w})}].
+// Jälki = kengänpohjan muotoinen painauma (kantapää, kaari, päkiä, kärki kulkusuuntaan), perspektiivissä litistynyt:
+// varjoseinämä valonlähteen puolella, vaalea seinämä ja reuna vastapuolella (valonlähde: kuu = K.valo.kohti, lyhty p.valo:lla).
 export const ASKEL = HAHMO.korkeus * 0.29;
-function jaljet(c, polut, T) {
-  const y = yS(HAHMO.D) + 3;
+export const JALJET_D = HAHMO.D + 0.0003;      // jälkitaso: hahmon tason takana, ei samaa D:tä (K19/K20 kääräisevät hahmon tason)
+const KENKA = [[0, 0], [0.03, 0.46], [0.11, 0.7], [0.24, 0.76], [0.4, 0.66], [0.52, 0.62], [0.66, 0.86], [0.8, 0.96], [0.92, 0.78], [0.985, 0.38], [1, 0]];   // [u kantapäästä kärkeen, puoliLeveys]
+const JALKA_L = 32, JALKA_W = 14, LITISTYS = 0.42;                      // pituus ja leveys (maatason px), perspektiivin litistys (y)
+const KENKA_PTS = [...KENKA.map(([a, w]) => [(a - 0.5) * JALKA_L, -w * JALKA_W / 2]), ...KENKA.slice(1, -1).reverse().map(([a, w]) => [(a - 0.5) * JALKA_L, w * JALKA_W / 2])];
+function jalki(c, T, x, y, rot, l, u, lampo) {
+  const cr = Math.cos(rot), sr = Math.sin(rot), mid = (p, r) => [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2];
+  const muoto = (ox, oy) => {   // lisää suljetun pehmeän kengänpohjan nykyiseen polkuun (siirros ox, oy)
+    const q = KENKA_PTS.map(([a, b]) => [x + ox + a * cr - b * sr, y + oy + (a * sr + b * cr) * LITISTYS]), n = q.length, m0 = mid(q[n - 1], q[0]);
+    c.moveTo(m0[0], m0[1]);
+    for (let i = 0; i < n; i++) { const m1 = mid(q[i], q[(i + 1) % n]); c.quadraticCurveTo(q[i][0], q[i][1], m1[0], m1[1]); }
+    c.closePath();
+  };
+  const V = (a) => valaise(lampo > 0 ? sek(a, '#FFD9A0', 0.5 * lampo) : a, T);
+  const valoisa = V(P.lumiValo), lattia = V(sek(P.lumi, P.lumiV, 0.5)), varjo = V(sek(P.lumiV, P.lumiT, 0.6)), seina = V(sek(P.lumiValo, P.lumi, 0.2));
+  const d = 2.8 * u, e = 1.6 * u;                                        // varjon leveys (valosta poispäin) ja valoseinämän leveys
+  // vaalea reuna painauman valosta poispäin olevalla puolella
+  c.globalAlpha = 0.9 * u; c.fillStyle = valoisa; c.beginPath(); muoto(-l[0] * 1.5, -l[1] * 1.5); c.fill(); c.globalAlpha = 1;
+  c.fillStyle = lattia; c.beginPath(); muoto(0, 0); c.fill();
+  c.save(); c.beginPath(); muoto(0, 0); c.clip();
+  c.globalAlpha = 0.95 * u; c.fillStyle = varjo; c.fillRect(x - 30, y - 12, 60, 24);      // koko pohja varjossa ...
+  c.globalAlpha = 1; c.fillStyle = lattia; c.beginPath(); muoto(-l[0] * d, -l[1] * d); c.fill();   // ... paitsi osa, johon valo yltää reunan yli
+  c.globalAlpha = 0.9 * u; c.fillStyle = seina;                                           // valoa kohti kallistuva seinämä: vaalea kaista vastapuolella
+  c.beginPath(); c.rect(x - 30, y - 12, 60, 24); muoto(l[0] * e, l[1] * e); c.fill('evenodd'); c.globalAlpha = 1;
+  c.strokeStyle = varjo; c.globalAlpha = 0.28 * u; c.lineWidth = 0.7;                      // kengän kuviointi: kolme matalaa uraa päkiässä
+  for (const a of [0.7, 0.79, 0.88]) { const ax = (a - 0.5) * JALKA_L, bw = JALKA_W * 0.3; c.beginPath(); c.moveTo(x + ax * cr + bw * sr, y + (ax * sr - bw * cr) * LITISTYS); c.lineTo(x + ax * cr - bw * sr, y + (ax * sr + bw * cr) * LITISTYS); c.stroke(); }
+  c.globalAlpha = 1; c.restore();
+}
+function jaljet(c, polut, T, K) {
+  const y0 = yS(HAHMO.D) + 2, kuu = (K && K.valo ? K.valo.kohti : [-0.85, -0.35]);
+  const poly = [];
   for (const p of polut || []) {
+    if (p.askeleet) { for (const a of p.askeleet) poly.push({ x: a.x, puoli: a.puoli, u: a.u ?? 1, valo: p.valo }); continue; }
     const a = Math.min(p.x0, p.x1), b = Math.max(p.x0, p.x1);
-    for (let x = Math.ceil(a / ASKEL) * ASKEL; x <= b; x += ASKEL) {
-      const i = Math.round(x / ASKEL), dy = i % 2 ? 4 : -3;
-      // jälki = kengänpohjan muotoinen painauma hangessa; kuu vasemmalta ylhäältä:
-      // vasen/ylä-sisäseinämä (valosta poispäin) ohut sininen varjo, oikea/ala-seinämä valossa (lunta vaaleampi), pohja vain aavistuksen tummempi
-      const sy = p.tumma ? 1.25 : 1, rot = (i % 2 ? 0.05 : -0.04), rx = (p.tumma ? 12 : 10.5), ry = (p.tumma ? 3.8 : 3.3), cy = y + dy;
-      c.save(); c.translate(x, cy); c.rotate(rot);
-      // kengänpohja: pyöreä kantapää vasemmalla, leveämpi etuosa ja kapea kärki oikealla (kävelysuunta)
-      const kenka = (cx, cyy, ax, ay) => { c.beginPath(); c.moveTo(cx - ax, cyy); c.bezierCurveTo(cx - ax, cyy - ay * 0.9, cx - ax * 0.55, cyy - ay * 0.8, cx - ax * 0.2, cyy - ay * 0.75); c.bezierCurveTo(cx + ax * 0.35, cyy - ay * 1.15, cx + ax * 0.85, cyy - ay * 0.95, cx + ax, cyy - ay * 0.1); c.bezierCurveTo(cx + ax * 0.9, cyy + ay * 0.8, cx + ax * 0.4, cyy + ay * 1.1, cx - ax * 0.1, cyy + ay * 0.8); c.bezierCurveTo(cx - ax * 0.6, cyy + ay * 0.75, cx - ax, cyy + ay * 0.9, cx - ax, cyy); c.closePath(); };
-      // valoisa reunus (lumen tasoa vaaleampi) alaoikealla, ulkopuolella
-      c.fillStyle = valaise(P.lumiValo, T); c.globalAlpha = 0.9; kenka(1.2, 1.3, rx + 0.8, ry + 0.9); c.fill();
-      // painauman sisä: clip kengän muotoon
-      c.globalAlpha = 1; kenka(0, 0, rx, ry); c.save(); c.clip();
-      c.fillStyle = valaise(p.tumma ? '#7F93BE' : P.lumiV, T); c.fillRect(-rx - 1, -ry - 1, 2 * rx + 2, 2 * ry + 2);   // varjoseinämä
-      c.fillStyle = valaise(p.tumma ? '#B2C1DF' : '#B4C2DE', T); kenka(1.7, 1.1, rx - 1.6, ry - 1.2 * sy); c.fill();   // pohja, lunta aavistuksen tummempi
-      c.restore(); c.restore();
-    }
+    for (let x = Math.ceil(a / ASKEL) * ASKEL; x <= b; x += ASKEL) poly.push({ x, puoli: Math.round(x / ASKEL) & 1, u: 1 });
+  }
+  for (const a of poly) {
+    const v = a.valo ? a.valo(a.x) : { kohti: kuu, w: 0 };
+    // vuorotellen kulkulinjan eri puolilla (lähijalka alempana kuvassa), kärki hieman ulospäin
+    jalki(c, T, a.x, y0 + (a.puoli ? -3 : 3), a.puoli ? -0.07 : 0.07, v.kohti, a.u, v.w);
   }
 }
 
@@ -652,7 +674,7 @@ export function piirraKatu(K, t, T) {
   });
   // portaat (T3 ja kortin talo)
   K.taso(0.965, (c) => { for (const H of TALOT) if (H.ovi) portaat(c, H.ovi, T); });
-  K.taso(0.93, (c) => jaljet(c, T.jaljet, T));
+  K.taso(JALJET_D, (c) => jaljet(c, T.jaljet, T, K));   // hahmon syvyydellä (juuri hahmon takana): jälki pysyy jalan alla kameran liikkuessa
   // lumisade (jouset): kaksi syvyyttä
   if (T.lumisade) {
     K.taso(1.4, (c) => K.lumi(c, { t: T.lumisade.t, n: 70, siemen: 3, tuuli: T.lumisade.tuuli, nopeus: 22, koko: 1.6, x0: -400, x1: 2400, y0: -100, y1: 1100, vari: valaise(P.lumiValo, T) }));
