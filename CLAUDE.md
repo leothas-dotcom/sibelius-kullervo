@@ -63,7 +63,7 @@ varit_kuvasto) · `docs/references/` (kuvaviitteet ja ladatut lähteet: PDF:t ei
 **Mittausdata (yksi tiedosto per laji):** `annotations/ankkurit_kullervo1.json` (rakenteen ankkurit) · `teemat_kullervo1.json` +
 `teemarajat_kullervo1.md` (teemaesiintymät) · `cuet_kullervo1.json` (cue-id:t) · `tapahtumat_kullervo1.json` (aksentit + soitinlaji, iskut,
 fermaatit …) · `soitinryhmat_kullervo1.json` (soitinryhmät JA rytmikuviot). Kanavat `build/kullervo1/`: `ohjaus`, `melodia`, `soitin` (.f32 + .json).
-**Koodi:** `analysis/` (`putki.py`, `cuet.py`, `soittimet_rytmi.py`, `kortit.py`, `kellot.py`, `kuuntele.py`) · `render/` (`lukittu.mjs` aina) ·
+**Koodi:** `analysis/` (`putki.py`, `cuet.py`, `jaksot.py` + `teemat.py` + `cuet2.py` (tuottavat ankkurit, teemat ja cuet; siirretty `runs/analyysi/`:sta 7.12.), `soittimet_rytmi.py`, `kortit.py`, `kellot.py`, `kuuntele.py`) · `render/` (`lukittu.mjs` aina) ·
 `visual/` (`index.html`, `runko.js`, `data.js`, `kortti.js`, `keho.js`, `hahmo.js`, `aikajana.js`; kohtaukset `kohtaukset/k01…k21.js`,
 yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
 **Työtulosteet (saa syntyä vapaasti, ei pysyvää tietoa):** `runs/kortit/KNN.md` (cue-kortit) · `runs/kortti/<id>/` (stillit, pätkät) ·
