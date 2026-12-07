@@ -456,7 +456,7 @@ function piirra(K, t, S, V) {
     const x = 960 + V.hx(t), y = VR;
     const w = (d) => clamp(0.4 + 0.6 * V.tuuliH(t - d) + 0.5 * puuskaLisa(d), 0, 1);
     const kuvaa = asento(V, t, S);
-    K.hahmo(c, { x, y, korkeus: HK, suunta: -1, asento: kuvaa, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: 0.28 });
+    K.hahmo(c, { x, y, korkeus: HK, suunta: -1, asento: kuvaa, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: 0.1 });   // pyry: ei terävää heittovarjoa (saannot 13b)
     // uloshengityshöyry: yksi per tahdin alku (polvillaan per isku). Syntyy suusta: ensin eteenpäin (ulospuhallus), sitten
     // tuuli (oikealle) ja lämpö (ylös) kuljettavat sen pään ja selän yli; häipyy. Sijainti jää maailmaan (hän kävelee pois).
     for (const tb of V.hengit) {

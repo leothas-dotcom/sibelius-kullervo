@@ -835,3 +835,20 @@ Päätökset:
 ### K16 v4 (tuottajan tarkastus 7.12., arkki runs/kortti/k16v4/arkki.jpg): HYVÄKSYTTY
 - Ulkokuva on nyt kaunis talvi-ilta (kajo, kuuset, laituri, jää), siirtymät oviaukon pimeän ja valon kautta ilman haamukuvaa, puhallus ilman palloja, vartalo vaihtelee (polvelta, kumartuu puhaltamaan, hätkähtää, istuu tulen eteen), loppukuvassa savu ja ikkunan valo lumella.
 - Auki: valon logiikka ulkona (aurinko saunan takana, mutta katsojan puoleinen seinä on vaalea; tähdet ja aurinko yhtä aikaa; halkopinolla ja laiturilla ei varjoa) → valotarkastukseen. Ankkuritaulukko tiedoston alussa päivittämättä (oven siirtymät, vartalon rivit). Koko sauna ei mahdu loppukuvaan.
+
+### Valotarkastus K01–K16 (kriitikko 7.12., stillit runs/kortti/valo/kNN/; [K] = nähty kuvasta, [P] = päätelty koodista)
+Pääjohtopäätös: hahmon varjon suunta on lähes kaikkialla oikea [K]; ympäristön esineet eivät heitä varjoa lähes missään [K] (`valo.heitto`a lukee vain kortti.js:n piirraHahmo [P]); lisäksi kohtauskohtaisia virheitä. Korjauslista tärkeysjärjestyksessä:
+1. Yhteinen esinevarjo-apuri kortti.js:ään (käyttää `valo.heitto`a, katoaa pilvessä/yöllä). Kutsutaan: K02 pyörä ja paalu; K03 pyörä, runkojen tyvet; K05 sauna, pöytä, koivu; K06 pölkky, halot, kivet, kirves, vaja, tolpat; K07 poroille siluetti soikion tilalle; K12 joutsenet, kaislat, laudat; K13 kuuset; K14 männyt ja paalut; K15 mökki ja kuuset; K16 halot, pesä.
+2. K08: kuvassa ei ole kuuta eikä muuta valonlähdettä, vaikka on pitkä terävä varjo ja valkoinen reunaviiva harjanteessa. Piirrä kuu vasemmalle (`valo.kohti` [-0.95,-0.22]). Maan tummat soikiot ilman heittäjää pois tai selitettävä.
+3. K03: aurinko kulkee ruudun poikki, `valo.kohti` on kiinteä: 59,3 s aurinko on hahmon takana vasemmalla, reunavalo oikealla (k03.js:206, 470).
+4. K11: kaksi lamppua (katulamppu k11.js:55 ja katoksen lamppu k11.js:396), varjo vain katulampusta; ilmoitustaulu (k11.js:389, #C9CCC8) on kuvan kirkkain pinta ilman lähdettä; tummia soikioita maassa ilman heittäjää.
+5. K15: pyryssä kova varjo (tuottaja korjasi: varjoAlfa 0,28 → 0,1; ei vielä nähty kuvasta). Tummia soikioita jäällä ilman heittäjää.
+6. K12: hahmon varjo ei näy lainkaan, vaikka aurinko on matalalla (varjoAlfa 0,45 päällä, k12.js:393; syy todennäköisesti piirtojärjestys tai leike [P]).
+7. K12 joutsenet: ei varjoa, ei heijastusta, vastavalossa täysin valkoiset.
+8. K05: sauna vastavalossa mutta seinä tasaisen vaalea; hahmolla `varjoAlfa:0` laiturilla (k05.js:595, 598); ikkunan hehku kova soikio.
+9. K16: `valo` kopioitu K05:n ulkoauringosta (k16.js:141) vaikka sisällä valo on tuli; reppu varjopuolella kirkkaampi kuin etupuoli; hahmon varjo seinälle puuttuu.
+10. K01 2,1 s: kädet ja kortti täyskirkkaat lämpimässä valossa ennen kuin aurinko näkyy.
+11. K09: keilassa valaistut rungot eivät heitä varjoa keilan suuntaan; hahmon runko näkyy täysin, vaikka ainoa valo on oma otsalamppu.
+12. K14, K08, K11, K15: tummat soikiot maassa/jäällä luetaan varjoiksi ilman heittäjää (K14:ssä tarkoitettu "mustaa jäätä", k14.js:297–304): epäsäännöllinen muoto ja eri sävy kuin varjo, tai pois.
+Muut havainnot: K02 pyörä tasaisen valoisa vaikka aurinko takana; K06 kasvot tasaisen kirkkaat vastavalossa, veneen heijastus suorakulmio; K07 porojen varjot soikioita ja lyhyitä; K10 musta vesi ei heijasta taivasta. K04 ja K13: ei virheitä. Ei tarkastettu: K04 asemakohtaus, K13 joutsen, K17–K21.
+Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti K06), samaan aikaan K08 kuu ja K11 lamput omilla agenteilla; sitten kohtaus kerrallaan apurin käyttöön.
