@@ -1419,3 +1419,8 @@ kuvan vaihtuessa; korttivilkaisu on vain ylävartalon ele kävelyn päällä. N�
 **P43/14 tehty (pitkospuut, K10).** Syy: lähemmän lankun "limitetty jatkos" ulottui puoli lankkua naapurijaksoon, ja naapurin kaukolankku piirtyi sen
 päälle. Korjaus `k10.js`: molemmat lankut päättyvät samalle aluspuulle. Nähty täysikokoisista 285 s ja 296 s (`runs/kortti/p43f/`).
 Avoin havainto: 296 s hänen päälakensa leikkautuu kuvan yläreunaan (kameran rajaus), käsien peukalot kuuluvat kohtaan P43/2.
+
+**P43/1 ja 11 tehty (K16 sauna ja puupino).** Sauna: vanha katto oli vino levy, jonka lape nousi päädyn suuntaan ja jatkui vaakana pitkän seinän yllä
+(kaksi suuntaa). Nyt harjakatto: päätykolmio oven yllä, harja pitkän seinän suuntaan, lähempi lape lumessa, räystäät, piippu harjan takaa; varjo ja
+reunavalo seuraavat uutta muotoa. Puupino: ympyröiden tilalla halkaistut koivuhalot (kiilan muotoinen pää, vuosirenkaat, tuohikaari), pinon sivu ja
+lumen peittämä yläpinta syvyyteen, sisus varjossa. Nähty rajauksista 485,5 s (`runs/kortti/p43g/sauna.png`, `pino.png`).

@@ -141,6 +141,31 @@ function liekki(c, x, y, w, h, sway, kerros) {      // yksi lieko: ulko-, keski-
   }
   c.globalAlpha = 1;
 }
+// puupino ulkona (Niko P43/11: ei 2D-ympyröitä): halkaistut koivuhalot päät katsojaan päin (kiilan muotoinen pää, tuohikaari), pino jatkuu syvyyteen (sivu + lumen peittämä yläpinta)
+const PINO = { sx: 46, sy: 24 };                         // syvyyden siirtymä kuvassa (oikealle ylös)
+function puupino(c, YG) {
+  const x0 = 80, x1 = 250, rivit = 5, per = 7, dy = 24, dx = (x1 - x0) / per, yT = YG - 4 - rivit * dy, { sx, sy } = PINO;
+  c.fillStyle = '#3F342B'; c.fillRect(70 + sx, YG - 126 - sy, 7, 126); c.fillRect(251 + sx, YG - 126 - sy, 7, 126);                       // takatolpat
+  // sivu (oikea): halkojen kyljet syvyyteen, varjossa
+  for (let r = 0; r < rivit; r++) { const y = YG - 4 - r * dy; c.fillStyle = r % 2 ? '#8E8676' : '#A39A88'; c.beginPath(); c.moveTo(x1, y); c.lineTo(x1 + sx, y - sy); c.lineTo(x1 + sx, y - sy - dy + 2); c.lineTo(x1, y - dy + 2); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(40,36,32,0.55)'; c.lineWidth = 1.2; for (let m = 0; m < 3; m++) { const u = 0.2 + 0.3 * m + 0.1 * hash(r * 3.1 + m); c.beginPath(); c.moveTo(x1 + sx * u, y - sy * u - 5 - 9 * hash(r + m * 2.3)); c.lineTo(x1 + sx * u + 7, y - sy * u - 9 - 9 * hash(r + m * 2.3)); c.stroke(); } }
+  // päät: kiila (halkaisupinnat) + tuohikaari; jokainen eri asennossa
+  c.fillStyle = '#3A322B'; c.fillRect(x0 - 3, yT + 6, x1 - x0 + 6, rivit * dy - 2);   // halkojen välit: pinon sisus on varjossa
+  for (let r = 0; r < rivit; r++) for (let q = 0; q < per; q++) {
+    const h1 = hash(r * 7.3 + q * 3.1), h2 = hash(r * 2.9 + q * 5.7 + 1), cx = x0 + (q + 0.5) * dx + (r % 2 ? 5 : -5) * (h1 - 0.5), cy = YG - 4 - (r + 0.5) * dy, R0 = 11.5;
+    const a0 = h1 * 6.2832, kul = 1.9 + 1.5 * h2;                                                                                        // kiilan kärkikulma 110..195 astetta (neljännes tai puolikas)
+    const kx = cx - 0.45 * R0 * Math.cos(a0 + kul / 2), ky = cy - 0.45 * R0 * Math.sin(a0 + kul / 2);                                    // kärki (pölkyn ydin)
+    c.fillStyle = h2 > 0.5 ? '#E3D3AE' : '#D2BF96'; c.beginPath(); c.moveTo(kx, ky); c.arc(kx, ky, R0 * 1.35, a0, a0 + kul); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(120,96,62,0.55)'; c.lineWidth = 1; c.beginPath(); c.arc(kx, ky, R0 * 0.55, a0 + 0.15, a0 + kul - 0.15); c.stroke(); c.beginPath(); c.arc(kx, ky, R0 * 0.95, a0 + 0.1, a0 + kul - 0.1); c.stroke();   // vuosirenkaat
+    c.strokeStyle = '#F4F1E8'; c.lineWidth = 3; c.beginPath(); c.arc(kx, ky, R0 * 1.35, a0, a0 + kul); c.stroke();                         // tuohi
+    c.strokeStyle = '#2B2622'; c.lineWidth = 1.4; for (let m = 0; m < 3; m++) { const am = a0 + kul * (0.2 + 0.3 * m); c.beginPath(); c.arc(kx, ky, R0 * 1.35, am, am + 0.12); c.stroke(); }   // tuohen mustat viirut
+    c.strokeStyle = 'rgba(60,48,36,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(kx + R0 * 1.35 * Math.cos(a0), ky + R0 * 1.35 * Math.sin(a0)); c.lineTo(kx, ky); c.lineTo(kx + R0 * 1.35 * Math.cos(a0 + kul), ky + R0 * 1.35 * Math.sin(a0 + kul)); c.stroke();   // halkaisupintojen särmät
+  }
+  // lumi pinon päällä: yläpinta syvyyteen + etureunan paksuus
+  c.fillStyle = '#C3D3E1'; c.beginPath(); c.moveTo(x0 - 14, yT + 2); c.lineTo(x1 + 12, yT + 2); c.lineTo(x1 + 12 + sx, yT + 2 - sy); c.lineTo(x1 + 12 + sx, yT + 13 - sy); c.lineTo(x1 + 12, yT + 13); c.lineTo(x0 - 14, yT + 13); c.closePath(); c.fill();
+  c.fillStyle = '#EEF4F8'; c.beginPath(); c.moveTo(x0 - 14, yT + 2); c.quadraticCurveTo((x0 + x1) / 2, yT - 9, x1 + 12, yT + 2); c.lineTo(x1 + 12 + sx, yT + 2 - sy); c.quadraticCurveTo((x0 + x1) / 2 + sx, yT - 9 - sy, x0 - 14 + sx, yT + 2 - sy); c.closePath(); c.fill();
+  c.fillStyle = '#55463A'; c.fillRect(70, YG - 126, 7, 126); c.fillRect(251, YG - 126, 7, 126);                                         // etutolpat
+}
 // halko: halkaistu koivuhalko, kolmiulotteinen kiila. Pinnat: halkaisupinta (vaalea kiila ylhäällä), tuohikylki (valkoinen, mustat viirut), päätykolmio (renkaat).
 // (x, y) = keskipiste, l = pituus, r = puolipaksuus, kulma (rad), paa = +1 | -1 (kummassa päässä kolmio näkyy), s = siemen, himmea 0..1 (vastavalo)
 function halko(c, x, y, l, r, kulma, paa = 1, s = 1, himmea = 0) {
@@ -535,26 +560,26 @@ const kortti = teeKortti({
       c.fillStyle = 'rgba(120,150,180,0.22)'; c.beginPath(); c.ellipse(560, YG + 8, 1500, 14, 0, 0, 7); c.fill();              // tallattu polku
       for (let i = 0; i < 7; i++) { c.fillStyle = 'rgba(110,140,170,0.14)'; const hs = hash(i * 4.1); c.fillRect(-1200 + hs * 3800, YG + 30 + i * 22, 220 + 260 * hs, 3); }
       // pino ja hakkuupölkky vasemmalla
-      c.fillStyle = '#55463A'; c.fillRect(70, YG - 120, 8, 120); c.fillRect(250, YG - 120, 8, 120);
-      for (let r = 0; r < 4; r++) for (let q = 0; q < 6; q++) { const hh = hash(r * 7 + q * 3.1); if (r === 3 && q > 3) continue;
-        c.fillStyle = hh > 0.5 ? '#CFC6B2' : '#8A7154'; c.beginPath(); c.ellipse(96 + q * 26, YG - 14 - r * 24, 11, 11, 0, 0, 7); c.fill(); c.fillStyle = '#E8DFC9'; c.beginPath(); c.ellipse(96 + q * 26, YG - 14 - r * 24, 5, 5, 0, 0, 7); c.fill(); }
-      c.fillStyle = '#EEF4F8'; c.fillRect(64, YG - 134, 200, 14); c.fillStyle = '#B5C7D8'; c.fillRect(64, YG - 124, 200, 3);
+      puupino(c, YG);
       // sauna: päätyseinä (varjo), pitkä seinä, katto, piippu, ikkuna, ovi
       const { g0, g1, katto, seina } = SAUNA_X;
       c.fillStyle = P.saunaV; c.fillRect(g0, seina, g1 - g0, YG - seina);
-      c.beginPath(); c.moveTo(g0, seina); c.lineTo(g1, seina - 40); c.lineTo(g1, seina); c.closePath(); c.fillStyle = P.saunaV; c.fill();
+      const gm = (g0 + g1) / 2, hA = [gm, katto + 6], e0 = [g0 - 18, seina + 8], e1 = [g1 + 18, seina + 8];   // harjakatto: harja pitkän seinän suuntaan, pääty (ovi) vasemmalla (Niko P43/1: katon geometria)
+      c.beginPath(); c.moveTo(g0, seina + 2); c.lineTo(gm, katto + 18); c.lineTo(g1, seina + 2); c.closePath(); c.fillStyle = P.saunaV; c.fill();   // päätykolmio
       c.fillStyle = P.sauna; c.fillRect(g1, seina, 1500, YG - seina);
       c.fillStyle = P.saunaV; for (let i = 1; i < 6; i++) c.fillRect(g1, seina + i * (YG - seina) / 6, 1500, 2.5);
       for (let i = 1; i < 6; i++) c.fillRect(g0, seina + i * (YG - seina) / 6, g1 - g0, 2);
-      c.fillStyle = P.katto; c.beginPath(); c.moveTo(g0 - 22, seina + 6); c.lineTo(g1 - 20, katto + 6); c.lineTo(g1 + 1500, katto + 6); c.lineTo(g1 + 1500, seina + 6); c.closePath(); c.fill();
-      c.fillStyle = P.kattoV; c.beginPath(); c.moveTo(g0 - 22, seina + 6); c.lineTo(g1 - 20, katto + 6); c.lineTo(g1 - 20, katto + 22); c.lineTo(g0 - 22, seina + 22); c.closePath(); c.fill();
-      c.fillRect(g1 - 20, seina - 8, 1500, 14);
-      c.fillStyle = P.saunaV; c.fillRect(1700, katto - 88, 34, 100); c.fillStyle = P.katto; c.fillRect(1696, katto - 96, 42, 12);
+      c.fillStyle = P.saunaV; c.fillRect(1700, katto - 60, 34, 100); c.fillStyle = P.katto; c.fillRect(1696, katto - 68, 42, 12);   // piippu harjan takaa
+      c.fillStyle = P.katto; c.beginPath(); c.moveTo(hA[0], hA[1]); c.lineTo(hA[0] + 1700, hA[1]); c.lineTo(e1[0] + 1700, e1[1]); c.lineTo(e1[0], e1[1]); c.closePath(); c.fill();   // lähempi lape (lumi)
+      c.fillStyle = P.kattoV; c.fillRect(e1[0], e1[1], 1700, 13);                                                                       // räystään otsa
+      c.beginPath(); c.moveTo(hA[0], hA[1]); c.lineTo(e1[0], e1[1]); c.lineTo(e1[0], e1[1] + 13); c.lineTo(hA[0], hA[1] + 15); c.closePath(); c.fill();   // päädyn räystäs, oikea lape
+      c.beginPath(); c.moveTo(hA[0], hA[1]); c.lineTo(e0[0], e0[1]); c.lineTo(e0[0], e0[1] + 13); c.lineTo(hA[0], hA[1] + 15); c.closePath(); c.fill();   // päädyn räystäs, vasen lape (lape itse jää taakse)
+      c.strokeStyle = P.katto; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(e0[0], e0[1] - 2); c.lineTo(hA[0], hA[1] - 2); c.stroke();   // lumi vasemman lappeen reunalla
       // vastavalo: aurinko on rakennuksen takana, joten seinät ovat varjossa (sininen tummennus, räystään alla tummin), ohut reunavalo katonharjalla auringon kohdalla
       c.fillStyle = 'rgba(28,44,72,0.4)'; c.fillRect(g0, seina + 6, g1 - g0, YG - seina - 6); c.fillRect(g1, seina + 6, 1500, YG - seina - 6);
       { const ga = c.createLinearGradient(0, seina, 0, seina + 70); ga.addColorStop(0, 'rgba(18,30,52,0.5)'); ga.addColorStop(1, 'rgba(18,30,52,0)'); c.fillStyle = ga; c.fillRect(g0, seina + 6, g1 - g0 + 1500, 70);
         const rg = c.createLinearGradient(SUN.x - 520, 0, SUN.x + 520, 0); rg.addColorStop(0, 'rgba(255,226,170,0)'); rg.addColorStop(0.5, 'rgba(255,232,180,0.95)'); rg.addColorStop(1, 'rgba(255,226,170,0)');
-        c.strokeStyle = rg; c.lineWidth = 3; c.beginPath(); c.moveTo(g0 - 22, seina + 6); c.lineTo(g1 - 20, katto + 6); c.lineTo(g1 + 1500, katto + 6); c.stroke(); }
+        c.strokeStyle = rg; c.lineWidth = 3; c.beginPath(); c.moveTo(e0[0], e0[1] - 4); c.lineTo(hA[0], hA[1] - 4); c.lineTo(hA[0] + 1700, hA[1] - 1); c.stroke(); }
       // ikkuna (lämmin valo +2..6 s ritardando_007:stä)
       const wx = 1440, wy = 565, ww = 112, wh = 88;
       c.fillStyle = lamp > 0 ? `rgb(${Math.round(lerp(35, 242, lamp))},${Math.round(lerp(44, 179, lamp))},${Math.round(lerp(54, 90, lamp))})` : P.ikkuna; c.fillRect(wx, wy, ww, wh);
@@ -574,9 +599,9 @@ const kortti = teeKortti({
       // heittovarjot lumelle (13b): sama suunta kuin hahmolla (valo.heitto), sinertävä (valo.varjo), vain maalle; rakennus, puupino
       const lumi = (cc) => cc.rect(-4000, YG - 6, 9000, 1400);
       K.heittoVarjo(c, { x: g0, y: YG - 2, kehys: [g0 - 30, katto - 100, g1 + 1500, YG], voima: 0.55, pituus: 0.45, leike: lumi }, (b) => {
-        b.beginPath(); b.moveTo(g0 - 22, seina + 6); b.lineTo(g1 - 20, katto + 6); b.lineTo(g1 + 1500, katto + 6); b.lineTo(g1 + 1500, YG); b.lineTo(g0, YG); b.closePath(); b.fill(); b.fillRect(1700, katto - 88, 34, 100);
+        b.beginPath(); b.moveTo(e0[0], e0[1]); b.lineTo(hA[0], hA[1]); b.lineTo(g1 + 1500, katto + 6); b.lineTo(g1 + 1500, YG); b.lineTo(g0, YG); b.lineTo(g0, e0[1]); b.closePath(); b.fill(); b.fillRect(1700, katto - 60, 34, 70);
       });
-      K.heittoVarjo(c, { x: 160, y: YG, kehys: [60, YG - 140, 270, YG], voima: 0.7, leike: lumi }, (b) => { b.fillRect(70, YG - 120, 8, 120); b.fillRect(250, YG - 120, 8, 120); b.fillRect(64, YG - 134, 200, 14); b.fillRect(80, YG - 120, 170, 120); });
+      K.heittoVarjo(c, { x: 160, y: YG, kehys: [60, YG - 140, 270, YG], voima: 0.7, leike: lumi }, (b) => { b.beginPath(); b.moveTo(70, YG); b.lineTo(70, YG - 126); b.lineTo(70 + PINO.sx, YG - 126 - PINO.sy); b.lineTo(258 + PINO.sx, YG - 126 - PINO.sy); b.lineTo(258 + PINO.sx, YG - PINO.sy); b.lineTo(258, YG); b.closePath(); b.fill(); });
       c.save(); c.globalCompositeOperation = 'lighter';
       if (ovi > 0.05 && tuli > 0.02) { c.save(); c.globalAlpha = 0.3 * tuli * ovi; c.fillStyle = '#F5A850'; c.beginPath(); c.moveTo(dx, YG - 2); c.lineTo(dx + dw * 0.6, YG - 2); c.lineTo(dx - 150, YG + 44); c.lineTo(dx - 420, YG + 44); c.closePath(); c.fill(); c.restore(); }
       if (ovi > 0.05 && tuli > 0.02) { const g = c.createRadialGradient(dx - 20, YG + 6, 2, dx - 20, YG + 6, 300); g.addColorStop(0, `rgba(255,170,70,${0.55 * tuli * ovi})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.save(); c.translate(dx - 20, YG + 6); c.scale(1, 0.18); c.translate(-(dx - 20), -(YG + 6)); c.fillRect(dx - 330, YG - 300, 660, 600); c.restore(); }
@@ -594,7 +619,7 @@ const kortti = teeKortti({
         c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(xa - 14, ya - 5, 30, 1.6); c.fillStyle = 'rgba(255,244,226,0.5)'; c.fillRect(xa + 8, ya + 1, 9, 1.6);   // oikea reuna valossa
       });
       // savu piipusta (K05:n savuLiike)
-      { const sx = 1717, sy = katto - 98, phS = V.savu.paikka(t), cv = hexRgb(P.savu).join(','), cs = hexRgb(P.savuV).join(',');
+      { const sx = 1717, sy = katto - 70, phS = V.savu.paikka(t), cv = hexRgb(P.savu).join(','), cs = hexRgb(P.savuV).join(',');
         if (savuMaara > 0.01) for (let i = 0; i < 30; i++) {
           const u = (((phS * 0.16 + i / 30) % 1) + 1) % 1, tw = tuuliK(0.3);
           const y = sy - 310 * u, x = sx + 10 * Math.sin(u * 5 + i * 2.1) - 190 * Math.pow(u, 1.3) * (0.35 + 0.65 * tw);
