@@ -110,7 +110,7 @@ function valmistele(S) {
   V.w2a = V.f8 + 0.85; V.w2b = V.a8 - 0.55;             // kävely veneelle
   V.sit0 = V.a8 - 1.15;                                 // istuutumisen siirtymä alkaa (0,6 s)
   V.tG = V.a12 + 8.0;                                   // vene koskettaa rantaa (ajelu-kanavan integraali päättyy)
-  V.tSt = V.a12 + 4.8;                                  // hän nousee seisomaan veneessä
+  V.tSt = V.tG - 0.5;                                   // hän nousee vasta, kun vene on ajelehtinut rantaan (P41: ei kävele veneestä keskellä vettä)
   V.w3a = V.tSt + 1.1;                                  // kävely veneen poikki ja maihin
   V.tLand = V.a12 + 10.5;                               // saapuu rantaan (seisoo xL:ssä)
   // veneen vedot: yksi veto per isku, pituus = iskun voima01 (diminuutiossa vedot lyhenevät ja tihenevät)

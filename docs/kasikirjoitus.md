@@ -134,7 +134,7 @@ pasuunoilla; lopussa dramaattinen tauko tahtiviivan yli (*arvio* n. 150–162 s)
 Haluaa maksaa yösijan työllä · hakkaa puut, soutaa · kaikki hajoaa käsiin · häpeä.
 `aksentti_A_006`: isku, halko JA pölkky halkeavat. `007`: kirveen varsi katkeaa. `fermaatti_007–010`: kirves koholla / katsoo tynkää /
 latoo pinoa, pino kaatuu. Veneelle (diminuutio = lyhyemmät, hätäisemmät vedot). `008`: hanka murtuu. `009`: airo. `010`: toinen airo.
-`011`: tuhto. `012`: laita, vettä veneessä. `013`: vetää veneen maihin, köli raapii. `014`: laiturin tolppa katkeaa. Pasuunat (pääteeman
+`011`: tuhto. `012`: laita, vettä veneessä. Vene ajelehtii rantaan, hän istuu siinä airon tynkä kädessä ja nousee vasta, kun keula osuu rantakiviin (Niko P41: ei kävele veneestä kesken matkan). `013`: polvillaan rannalla, kokoaa palat. `014`: laiturin tolppa katkeaa. Pasuunat (pääteeman
 ydin): hän suoristuu hetkeksi täyteen mittaansa rikkinäisen veneen vieressä. Tauko: hän seisoo kädet auki, mikään ei liiku.
 Lopuksi asettaa airon palat vierekkäin, kortin kulmaan on tullut halkeama, ja lähtee ennen aamua. HYVÄKSYTTY perusta (Niko: paras kohtaus).
 

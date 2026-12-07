@@ -1352,3 +1352,10 @@ Tarkastettu 1,5x-rajauksista 110,0 / 110,7 / 112,1 / 114,5 s: kädet ovat nyrkki
 
 Tuottajan tulkinta: kyse on K21:n tauoista (mitattu 731,7–735,6 / 741,7–745,7 / 752,0–753,9 s), joissa käsikirjoitus käskee "tauoissa mikään ei liiku paitsi hänen höyrynsä" ja koodi pysäyttää hengitysajan. Sama periaate K18:ssa (hiljaisuus_002–007).
 Ehdotus Nikolle (ei vielä toteutettu, odottaa vastausta): tauossa musiikki pysähtyy, aika ei. Tauossa ei näytetä häntä kokonaisena, vaan se, mitä hän katsoo tai minkä hän jättää; kamera kulkee tauon läpi pysähtymättä.
+
+### P41 (Niko 7.12.2026, K06)
+> "Vene hajoaa, kullervo vaan kävelee pois veneestä? onko looginen?"
+
+Ei ollut: hän nousi seisomaan 3 s ennen kuin vene oli rannassa ja käveli veneen yli sen vielä liikkuessa. Korjaus: `V.tSt = V.tG - 0.5`, eli hän istuu rikkinäisessä
+veneessä, kunnes keula osuu rantakiviin, nousee ja astuu keulan yli maihin. Tarkastettu: pätkä 142–154,6 s kontaktiarkista (2 ruutua/s) ja neljä täysikokoista rajausta nousun ja astumisen kohdalta.
+Auki: istuessaan 142–150 s hän vain keinuu mainingissa tynkä kädessä; reaktio veneen hajoamiseen (katse laitaan, veteen) puuttuu.
