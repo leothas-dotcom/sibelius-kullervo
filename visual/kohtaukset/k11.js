@@ -170,7 +170,7 @@ function hanen(V, t) {
   const stepsFromSeat = (ISTUIN.X - X) / ASKEL;
   const D = t < V.tLahto ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 3.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(0.15, 1.0, stepsFromSeat));   // sisään vasemman pilarin ohi pientareelta; ulos avoimesta etupuolesta ennen pilaria
   const istuu = smooth(V.tR, V.tR + 1.4, t) * (1 - smooth(V.tMs + 0.15, V.tMs + 1.15, t));
-  const nost = smooth(V.tMs + 0.9, V.tBus, t) * (1 - smooth(V.tBus + 0.5, V.tBus + 2.1, t));          // käsi ylös, huippu täsmälleen A_033
+  const nost = smooth(V.tMs + 0.1, V.tBus - 0.6, t) * (1 - smooth(V.tTail + 0.05, V.tTail + 1.25, t));   // käsi ylös ENNEN autoa (huippu 0.6 s ennen A_033), laskee heti kun auton perä on ohi (A_033 + pituus/vauhti)
   const kuiv = smooth(V.tKortti + 0.5, V.tKortti + 0.9, t) * (1 - smooth(V.tM - 0.9, V.tM - 0.45, t));
   const tasku = smooth(V.tLahto - 1.0, V.tLahto - 0.5, t);
   const ylos = smooth(V.tKortti - 0.2, V.tKortti + 1.0, t);
@@ -415,12 +415,13 @@ function piirra(K, t, S, V) {
   });
 
   // ---- penkki (rigin istuinkorkeudella, selkänoja) ja katoksen oma heikko valo ----
-  K.maailma(PENKKI.D, (c) => {
-    const p = (X, Y) => K.p3(X, Y, PENKKI.D), q = (a, b, cc, d, vari) => quad(c, [p(a, b), p(cc, b), p(cc, d), p(a, d)], vari);
-    // (katoksen sisälamppu poistettu: yksi päävalo, katulamppu)
-    q(PENKKI.x0, PENKKI.y, PENKKI.x1, PENKKI.y - 9, '#4A4F55');
-    q(PENKKI.x0 + 12, PENKKI.y - 9, PENKKI.x0 + 22, 0, P.runko); q(PENKKI.x1 - 22, PENKKI.y - 9, PENKKI.x1 - 12, 0, P.runko);
-    q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, PENKKI.y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 190, 120, '#4A4F55');
+  K.maailma(PENKKI.D, (c) => {   // penkki: istuinlauta on kolmiulotteinen (syvyys 1.12..1.19), hän istuu sen keskellä (D 1.15); selkänoja takana
+    const Df = 1.12, Db = 1.19, y = PENKKI.y, P3 = (X, Y, D) => K.p3(X, Y, D), pt = (v) => [v[0], v[1]];
+    quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y, Db), P3(PENKKI.x0, y, Db)].map(pt), '#565C63');            // istuinlaudan yläpinta
+    quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y - 9, Df), P3(PENKKI.x0, y - 9, Df)].map(pt), '#3F454B');     // etureuna
+    for (const X of [PENKKI.x0 + 15, PENKKI.x1 - 15]) { for (const D of [Df + 0.01, Db - 0.01]) { const a = P3(X - 5, y - 9, D), b = P3(X + 5, 0, D); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); } }
+    const q = (a2, b2, c2, d2, vari) => { const p = (X, Y) => P3(X, Y, Db); quad(c, [p(a2, b2), p(c2, b2), p(c2, d2), p(a2, d2)].map(pt), vari); };
+    q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 190, 120, '#4A4F55');
   });
   K.maailma(1.125, ransta(1.1, 1.2, 1.5, 0.28));
 
@@ -429,6 +430,7 @@ function piirra(K, t, S, V) {
     const [x, y] = K.tasolle(K.p3(h.X, 0, h.D), h.D);
     let as = { ...asento(S, V, t, h), korttiKuva, talvi: 0.6, istuinLaji: 'ei' };
     if (h.kav > 0.001) as = { ...sekoitaAsento(as, kavely(h.sykli), h.kav), korttiKuva, talvi: 0.6, kortti: 0, istuinLaji: 'ei' };
+    if (h.kav > 0.001) { as.s1 = (as.s1 || 0) + 7 * h.kav; as.s2 = (as.s2 || 0) + 9 * h.kav; as.kaula = (as.kaula || 0) + 8 * h.kav; as.paa = (as.paa || 0) + 16 * h.kav; }   // kävely: vartalo etukenoon räntää vasten, pää painuksissa
     as.kortti = h.kortti && h.kav < 0.5 && h.sisaan < 0.5 ? 1 : 0;
     const jaa = clamp(h.leuka, 0, 1);
     const il0 = typeof as.ilme === 'object' ? as.ilme : (ILMEET[as.ilme] || ILMEET.lepo);
@@ -530,13 +532,14 @@ function piirra(K, t, S, V) {
       if (!visSide(sg)) continue;
       const v = hw * sg, shade = sg > 0 ? P.bussi : P.bussiV;
       kuori.push(Q(0, L, 28, Hh, v));
-      taytto(c, Q(0, L, 28, Hh, v), shade);
+      taytto(c, Q(0, L, 28, 205, v), shade);                                   // runko vain ikkunoiden alla ja yllä: ikkunarivi (205..350) jää läpinäkyväksi
+      taytto(c, Q(0, L, 350, Hh, v), shade);
       taytto(c, Q(0, L, 28, 118, v), P.bussiAla);
       taytto(c, Q(0, L, 150, 188, v), P.raita);
       taytto(c, Q(0, L, Hh - 20, Hh, v), P.bussiAla);
       // ikkunarivi (tummat lasit, himmeä lämmin sisävalo) ja pilarit
-      taytto(c, Q(L * 0.05, L * 0.975, 205, 350, v), P.ikkuna);
-      c.save(); c.globalAlpha = 0.28 * bAlfa; taytto(c, Q(L * 0.05, L * 0.975, 205, 350, v), P.ikkunaSisa); c.restore();
+      taytto(c, Q(L * 0.05, L * 0.975, 205, 350, v), 'rgba(37,44,49,0.26)');                       // läpinäkyvä lasi: hänet näkee ikkunoiden läpi
+      c.save(); c.globalAlpha = 0.09 * bAlfa; taytto(c, Q(L * 0.05, L * 0.975, 205, 350, v), P.ikkunaSisa); c.restore();
       for (let i = 0; i <= 9; i++) { const u = L * 0.05 + (L * 0.925) * i / 9; taytto(c, Q(u - 7, u + 7, 205, 350, v), shade); }
       taytto(c, Q(L * 0.05, L * 0.975, 340, 352, v), shade);
       // kuljettajan lasi (oviakseli ei tällä sivulla: ovet ovat pysäkin puolella)
@@ -553,7 +556,7 @@ function piirra(K, t, S, V) {
       const pts = QF(-hw, hw, 28, Hh); kuori.push(pts);
       taytto(c, pts, P.bussiV);
       taytto(c, QF(-hw, hw, 28, 135), P.bussiAla);
-      taytto(c, QF(-hw + 14, hw - 14, 160, 352), P.ikkuna);
+      taytto(c, QF(-hw + 14, hw - 14, 160, 352), 'rgba(37,44,49,0.3)');
       c.save(); c.globalAlpha = 0.18; taytto(c, QF(-hw + 14, -hw * 0.2, 160, 352), '#C9D3D8'); c.restore();
       taytto(c, QF(-hw + 30, hw - 30, 362, 392), '#F3C96A');                          // määränpäänäyttö (lämmin keltainen)
       taytto(c, QF(-hw + 48, hw - 48, 372, 382), '#3C3318');

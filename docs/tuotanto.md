@@ -1056,3 +1056,6 @@ musta ellipsi jalkojen alla) on K21-rakentajan työn alla.
 Korjattu ja nähty: kortin/postimerkin lähikuva poissa; räntä sataa koko kuvassa ja kirkastuu keilassa; katos avoin puoli tielle, tie kameran puolella;
 reitti pilarin ohi sisään ja avoimesta etupuolesta ulos. Jää (tilattu samalta rakentajalta): auto peittää hänet juuri käden nostossa (A_033);
 istuessa hän näyttää leijuvan penkin edessä; 321 s kävely takakenossa.
+- **K11 jatko (runs/kortti/k11p27/a033_arkki.jpg, sheet2.jpg; tuottaja katsoi):** käden nosto näkyy nyt ennen autoa ja lasku heti sen jälkeen: HYVÄ. EI vielä hyvä:
+  istuessa hän on edelleen kyykyssä ilmassa penkin etupuolella (takamus ei ole laudalla); auto on haalea ja puoliläpinäkyvä kuin haamu (koko kori kuultaa);
+  ikkunoiden läpi hän näkyy vain pisteenä. Tilattu kolmas kierros.
