@@ -1424,3 +1424,8 @@ Avoin havainto: 296 s hänen päälakensa leikkautuu kuvan yläreunaan (kameran 
 (kaksi suuntaa). Nyt harjakatto: päätykolmio oven yllä, harja pitkän seinän suuntaan, lähempi lape lumessa, räystäät, piippu harjan takaa; varjo ja
 reunavalo seuraavat uutta muotoa. Puupino: ympyröiden tilalla halkaistut koivuhalot (kiilan muotoinen pää, vuosirenkaat, tuohikaari), pinon sivu ja
 lumen peittämä yläpinta syvyyteen, sisus varjossa. Nähty rajauksista 485,5 s (`runs/kortti/p43g/sauna.png`, `pino.png`).
+
+**P43/4 tehty (K21 kortti luukkuun).** Syy: käsi vei kortin ennen työntöä 0,3 pään mittaa aukon reunan ohi; kun kortti vaihtui luukun tasoon
+(leikkaus aukon reunaan), suurin osa siitä katosi kerralla ja kädet "työnsivät" tyhjää 1,2 s. Korjaus `k21.js`: ei esilähestymistä, leikkausraja on
+kortin etureuna pitopaikassa ja työntö (aksentti_B_256 −0,5 … subito_f_029 +0,2) vie koko kortin (0,70 > kortin leveys 0,64) rajan taa. Nähty rajaussarjasta
+744,5–746,0 s (`runs/kortti/p43h/b.png`): kortti lyhenee tasaisesti käden mukana. Kädet itse kuuluvat kohtaan P43/2.

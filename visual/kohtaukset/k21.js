@@ -130,7 +130,7 @@ const SEIS = { ...ASENNOT.seisoo, s1: 2, s2: 5, kaula: 12, paa: 14, olkaEteen: 0
 // kortin ja kynän tilat (pään mittoja hahmon origosta)
 const KUL = 80, KUL_LAP = 30;   // sylissä pitävä käsi tukee korttia ALHAALTA (kämmen reidellä, sormet ylös-eteen), jotta kädet eivät ole päällekkäin (Niko P31)
 const ANG = { lap: 120, luku: 95, yla: 100 };                     // kämmenen kulma; kortin pitkä sivu = ang - 100 (lap: -30 astetta, oikea reuna alhaalla polvella)
-const KC = { lap: [1.2, 2.65], luku: [0.95, 4.85], yla: [LUUKKU[0] + 0.17, LUUKKU[1]], sis: [LUUKKU[0] + 0.82, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
+const KC = { lap: [1.2, 2.65], luku: [0.95, 4.85], yla: [LUUKKU[0] + 0.17, LUUKKU[1]], sis: [LUUKKU[0] + 0.87, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
 const KW_ = (n) => ranneKortille(KC[n], ANG[n === 'sis' ? 'yla' : n], n === 'lap' ? KUL_LAP : KUL);
 const PEN_H = 42, PEN_P = 16, PEN_L = 0.72;                    // kirjoituskäsi: kämmenen kulma, kynän akseli, kynän pituus
 const TASKU_E = [0.55, 3.1], TASKU_T = [0.66, 3.18], TASKU_P = [0.12, 3.5], TASKU_A = 238;   // TASKU_P/_A: tauon kynänhaku, käsi povella sormet kohti rintaa   // kynäkäsi rintataskulla: ranne rinnan edessä, sormet kohti rintaa (ei kämmen auki koholla)
@@ -261,7 +261,7 @@ function pose(t, V) {
     Wn = mix2(Wn, KW_('lap'), eSyliin);
     Wn = mix2(Wn, KW_('luku'), nStand);                  // nousu: kortti luettavaksi kasvojen eteen
     Wn = mix2(Wn, KW_('yla'), nSlot);                    // nostaa kortin luukun eteen
-    Wn = [Wn[0] + 0.3 * e(V.tauko6.loppu, V.tLuukku - 0.5), Wn[1]];       // hidas lähestyminen luukulle
+    meta.Wn0 = [Wn[0], Wn[1]];                           // pitopaikka luukun edessä: kortin etureuna on tässä aukon reunalla; kortti katoaa vasta työnnön mukana (Niko P43/4)
     Wn = mix2(Wn, KW_('sis'), nPush);                    // työntää kortin luukkuun
     angE = lerp(190, ANG.lap, e(V.mC - 0.6, V.mC + 0.4));
     angE = lerp(angE, ANG.luku, nStand); angE = lerp(angE, ANG.yla, nSlot);
@@ -457,7 +457,8 @@ function piirraLuukkuTaso(c, K, Hm, meta, t, V) {
     const gm = korttiGeom(meta.Wn, meta.angE, meta.kul);
     const P = (u, w) => px(gm.Q(u, w));
     c.save();
-    c.beginPath(); c.rect(-4000, -4000, hx(OR) + 4000, 12000); c.clip();
+    const g0 = korttiGeom(meta.Wn0 || meta.Wn, meta.angE, meta.kul), raja = Math.max(px(g0.Q(KW, 0))[0], px(g0.Q(KW, KH))[0]);   // leikkausraja = kortin etureuna pitopaikassa: työntö vie kortin rajan taa
+    c.beginPath(); c.rect(-4000, -4000, raja + 4000, 12000); c.clip();
     const A = P(0, 0), B = P(KW, 0), C = P(KW, KH), Dd = P(0, KH);
     c.fillStyle = '#F4F0E6'; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...C); c.lineTo(...Dd); c.closePath(); c.fill();
     c.strokeStyle = '#D6CFBF'; c.lineWidth = 1.2; c.stroke();
