@@ -1164,3 +1164,16 @@ arkkeja 3–4 eikä mitannut pysähdysten pituutta. Liikkeenä katsomatta (vedos
   ja laituri liukuu ohi; nousu veneessä 1,35 s; välkkeet soikeita. EI vielä hyvä: soutajan paidan päällä on suuria valkoisia soikioita (roiskepisarat piirtyvät hahmon
   päälle, t143); vedessä pitkät vaaleat suorakaidepalkit ennallaan; polvistuessa (t158) hän on takakenossa ilmassa polvet koukussa, kädet roikkuen, jalat pölkyn
   takana: näyttää leijuvan. Kolmas kierros tilattu.
+
+### Valvontakierros 7.12. klo 19.12 (tuottaja)
+Hyväksytty edellisen kierroksen jälkeen: K19. Pohja hyväksytty, jatko työn alla: K06 (3. kierros), K08, K09. Ensimmäinen kierros työn alla: K07, K10, K13–K14, K15, K16,
+K17, K18 (myös katu.js:n jalanjäljet). Jokainen on muokannut tiedostoaan tai tuottanut tulosteita viimeisen 10 min sisällä; tilakyselyjä ei tarvittu. Pullonkaula on
+yksi yhteinen renderi (yhdeksän node-prosessia jonossa).
+
+### K16 uusi kiuaskohtaus, P27 (tuottaja katsoi 7.12.: runs/kortti/k16p27/arkki_02, 03, 04, f_30.jpg): POHJA HYVÄKSYTTY, pieni jatko tilattu
+Nähty: halot ovat halkaistuja koivuhalkoja (halkaisupinta, tuohikylki), kiuas on peltirunkoinen puukiuas, jonka luukku aukeaa saranasta sivulle, kivet lepäävät
+korissa kiukaan päällä, tuhkaluukku ja piippu; hän laskee halot lattialle, polvistuu luukun viereen, avaa luukun, työntää halot pää edellä kädet ulkopuolella,
+raapaisee tikun kolmesti (fermaatti_029/030/031), puhaltaa, liekki pysyy pesän sisällä, ja hän lämmittelee kämmenet auki etäältä. Kasvolähikuva kun tuli syttyy.
+Kameran vetäytyminen ennallaan. Nikon rivit: [x] puut, [x] kädet liekissä, [x] puut loogisesti, [x] tuli ja luukku, [x] kivet, [x] lämmittely. Jää: epäonnistuneiden
+tikkujen hehku valaisee koko kiukaan kuin täysi tuli (arkki_03 rivit 1–2); lopun lämmittelyssä n. 4 s lähes sama asento (arkki_04 rivit 3–4); haamureuna n. 518 s
+(rakentajan havainto); sormet pienessä koossa pelkistetyt. Liikkeenä katsomatta (vedos 2).
