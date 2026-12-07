@@ -1059,3 +1059,9 @@ istuessa hän näyttää leijuvan penkin edessä; 321 s kävely takakenossa.
 - **K11 jatko (runs/kortti/k11p27/a033_arkki.jpg, sheet2.jpg; tuottaja katsoi):** käden nosto näkyy nyt ennen autoa ja lasku heti sen jälkeen: HYVÄ. EI vielä hyvä:
   istuessa hän on edelleen kyykyssä ilmassa penkin etupuolella (takamus ei ole laudalla); auto on haalea ja puoliläpinäkyvä kuin haamu (koko kori kuultaa);
   ikkunoiden läpi hän näkyy vain pisteenä. Tilattu kolmas kierros.
+
+### K02 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k02p27/c/m.png, arkki_04.jpg): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: koko ruudun kortti poissa, tilalla kasvolähikuva (hän katsoo pientä korttia kädessään ja nostaa katseen); kortti otetaan taskusta ja viedään
+taskuun eleellä; yksi pyörä koko kohtauksen ajan; roiske laiturin takana; pyörä hänen edessään, ei vartalon läpi. EI vielä hyvä: pyörä seisoo poikittain
+kapean laiturin päässä ja molemmat renkaat ovat laiturin reunojen yli veden päällä (sama vika kuin "puoliksi ilmassa"); n. 19–23 s hän seisoo käsi ojossa
+samassa asennossa yli 2 s; 25–27 s kamera hyppää lähi- ja kokokuvan välillä neljännessekunnissa; roiske jäi pieneksi.
