@@ -1,7 +1,7 @@
 // k05 "Savusauna · elokuun ilta" – versio 4 (käsikirjoitus v3, K05). Kirjasto: visual/kortti.js, kortti: visual/kohtaukset/kortti_esine.js.
 // Rakennin teeSauna(M) palvelee myös k16:ta (sama rajaus talvella; talvihaara on ennallaan). Käyttö: visual/index.html?kohtaus=k05
-// Miljöö, värit ja hahmon perusanimaatio ennallaan. Kesä, tapahtumajärjestys (ei uintia): korttirituaali (ruutu 3 = savusauna) -> hän kävelee
-// laiturin päähän (askel per jousiaksentti) -> polvistuu, kauhoo vettä kasvoille kahdesti ja pudistaa päätä -> istuu reunalle jalat reunan yli ->
+// Miljöö, värit ja hahmon perusanimaatio ennallaan. Kesä (P27: ei korttia lainkaan, ei nopeutettua kävelyä): hän on kuvassa heti jo kävelemässä ->
+// kävelee laiturin päähän (vakionopeus, askel = matka) -> polvistuu, kauhoo vettä kasvoille kahdesti ja pudistaa päätä -> istuu reunalle jalat reunan yli ->
 // LAULAA (käyrätorvi = hänen äänensä: pää ylhäällä, suu auki torvikanavan mukaan, rinta nousee fraasin alussa, pitkällä sävelellä keinahdus) ->
 // terssin horjunta = vastarannan valo lämpö <-> kylmä ja pään kallistus -> subito_f = löylypilvi saunan ovesta -> neljä aksenttia = neljä
 // pisaraa märästä tukasta veteen ja neljä rengasta -> subito_p_001: ikkunaan syttyy valo, hän vaikenee, kääntää päänsä ja näkee penkin (leipä,
@@ -12,11 +12,11 @@
 //
 // ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4), jokainen liike omalla rivillään: liike | cue/kanava | muoto.
 //  KERROS 1 PULSSI JA RYTMI
-//   askel kohti laiturin päätä (3 askelta, kontakti aksentin hetkellä) | S.ev.aksentit jousiaksentti 91.01, 91.32 + pizz_ehdokas_003 | smooth 0.3 s ennen kontaktia
+//   kävely laiturin päähän (kohtaus alkaa kävelystä; vakionopeus + smoothstep-hidastus, askel = matka, 3 askelta) | t02 (alku) .. jousiaksentti pizz_ehdokas_002:n jälkeen (91.01) | ramppi 0.6 s
 //   pään nyökkäys ja jalan heilahdus laulun aikana              | S.ev.iskut (tSing..subito_p_001)            | ennen 0.1, jälkeen 0.5 s, kosini
 //   höyryn värinän taajuus ja amplitudi                         | soitin.rytmi_tiheys (integroitu vaihe, taso)| S.voima massa 1 kitka 2; amp 0.3/0.8 s
-//   askel kohti penkkiä (3 askelta)                             | jousiaksentit subito_p_001:n jälkeen (106.72, 108.05, 108.44) | smooth 0.3 s
-//   pyyhkeen ote ja nosto                                       | fermaatti_005 (kiinni), fermaatti_006 (tukalle) | 0.5 s ennen .. +0.35 s
+//   kävely penkille (3 askelta, yksi sileä smoothstep-nopeus, huippu n. 2 askelta/s) | nousun kääntö valmis (subito_p_001 +0.82) .. fermaatti_005 -0.5 s | smoothstep 2.25 s
+//   pyyhe: ote, toinen käsi mukaan, nosto päähän, hankaus, harteille | fermaatti_005 (ote), +0.35..+1.15 (kaukokäsi), fermaatti_006-1.4..fermaatti_006 (nosto), jousiaksentti >fermaatti_006 (hankaus alkaa; vaihe = 34 x rytmi_tiheys-integraali), pizz_ehdokas_006..+1.15 (harteille) | smoothstep; kangas viivästyy kädestä 0.16 s
 //  KERROS 2 MELODIA
 //   suun aukon leveys ja laulu                                  | soitin.kayratorvet (mitattu 93-104.5 s)     | pehmennys 0.05/0.25 s; katkeaa subito_p_001 +0.4 s
 //   suun aukko nuotin korkeuden mukaan                          | melodia_f0 (MIDI), luotettavuus > 0.6       | 0.1/0.3 s
@@ -31,14 +31,13 @@
 //   vesi laantuu, savu suoristuu                                | dim_aalto_009 / pudotus_001 / matala_pois_002 | S.voima + S.pehmea 0.6/2.5
 //  KERROS 4 SOITIN (kuka liikkuu)
 //   käyrätorvi = hän (suu, rinta, keinahdus, valo vastarannalla)| soitin.kayratorvet                          | ks. yllä
-//   kaksi kauhaisua kasvoille (kämmen vedessä -> kasvoilla)     | jousiaksentit pizz_ehdokas_004 (92.33) ja 92.75 | kasvoilla aksentin hetkellä; avaimet smoothstep
-//   päänpudistus + pisarat lentävät                             | jousiaksentti 92.95                         | vaimeneva värähtely 0.3 s, ballistiset pisarat g=1680
+//   kämmenet kupiksi veteen, nosto kasvoille, pesu (yksi veto), tippuu kämmenistä ja leuasta | pizz_ehdokas_003 (vedessä), jousiaksentti 92.33 (kasvoilla), 92.95 (pudistus); tipat nostovälin ja pesuvälin jakopisteissä | smoothstep >= 0.6 s
+//   päänpudistus + pisarat lentävät tukasta | jousiaksentti 92.95 | vaimeneva värähtely 2.3 Hz, ballistiset pisarat g=1680
 //   hiusten sipaisu (yksi, fraasien välissä)                    | S.ev.aksentit vaski-sforzato 96.79 (torvi hiljenee +0.2 s) | ennen 0.18, jälkeen 0.5 s
 //   höyry värisee (tremolo)                                     | soitin.rytmi_tiheys (alkaa dim_aalto_009)   | ks. kerros 1
 //  KERROS 5 PITKÄT SÄVELET JA SISÄÄNTULOT
 //   keinahdus eteen (joka kerta samoin)                         | fermaatit + pitkat (torvi >0.5)             | ennen 0.7, jälkeen 1.4 s, kosini
-//   kortti nousee, peukalo ruudussa 3, kortti keinahtaa         | pudotus_001 (nousu), tauko_001, fermaatti_003 | lasku tauko_001.loppu +0.55 s
-//   polvistuminen ja istumaan meno                              | pizz_ehdokas_003 (polvistuu) .. jousiaksentti 92.95 +0.1 (istuu) | smoothstep 0.5 s
+//   polvistuminen (kävely hidastuu, polvi maahan) ja istumaan meno | jousiaksentti 91.01 .. pizz_ehdokas_003 (polvi maassa); istuminen jousiaksentti 92.95 +0.1 .. +0.95 | smoothstep
 //   löylypilvi saunan ovesta                                    | subito_f_001, subito_f_002                  | kasvu 0.9 s, häipyy 1.8..6.5 s
 //   neljä pisaraa + neljä rengasta                              | S.ev.aksentit selva, subito_f_002+1 .. subito_p_001 (103.17, 103.68, 104.08, 104.89) | putoaminen g=1680, rengas 1.8 s
 //   pisara + rengas (tai roiske laiturille)                     | pizz_ehdokas_005 (109.44), _006 (113.25)    | kuten yllä
@@ -53,9 +52,8 @@
 //   (talvi/k16) savu ja ikkunan valo                            | ritardando_007                              | savu +0..4 s, valo +2..6 s
 //   (talvi/k16) lopussa taakse laajaksi                         | tasanne_028 .. loppu                        | integroitu eteneminen
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho, kavely } from '../keho.js';
+import { ASENNOT, sekoitaAsento, piirraKeho, kavely, KEHOVARIT } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
-import { piirraKortinKadet, piirraKorttiEsine } from './kortti_esine.js';
 
 const HOR = 500;
 const FIG = { x: 700, h: 300 };
@@ -65,7 +63,6 @@ const DECK = YF - 1.55 * H;            // laiturin kannen yläpinta (istuinkorke
 const ZOOM_LAHI = (0.27 * 1080) / H;   // pää (hiuksineen) n. 40 % kuvan korkeudesta
 const AURINKO = [1150, 482];
 const SAUNA = { x: 1440, w: 300, h: 140, D: 3.2 };
-const KORTTI_D = 0.0124;               // kortin päällyskerros (sisäkuva)
 const G_PX = 1680;                     // painovoima px/s2 (300 px = 1,75 m)
 const GX = 360;                        // lahjan (penkki, leipä, pyyhe) paikka laiturin tyvellä (hänen selkänsä takana)
 const BENCH = 2.0;                     // penkin korkeus pään mittoina
@@ -200,7 +197,7 @@ export function teeSauna(M) {
       tSurf: S.cue('pizz_ehdokas_003').t, tIn2: S.cue('cresc_aalto_010').t, tF2: S.cue('subito_f_002').t,
       tGrab: S.cue('fermaatti_005').t, tF6: S.cue('fermaatti_006').t, tD9: S.cue('dim_aalto_009').t,
     });
-    V.tH = V.tRit + 0.3;
+    V.tH = t0;                                  // hän on kuvassa heti kohtauksen alusta, jo kävelyssä (ei korttia, ei seisomista)
     const tVaik = V.tVaikenee;
     let tSing = tIn + 2; for (let t = tIn + 0.5; t < tIn + 8; t += 1 / 120) if (kay(t) > 0.5) { tSing = t; break; }
     V.tSing = tSing;
@@ -227,25 +224,39 @@ export function teeSauna(M) {
     // aksentit
     const aks = (S.ev.aksentit || []).filter((x) => x.selva);
     const jouset = aks.filter((x) => x.soitinlaji === 'jousiaksentti').map((x) => x.t);
-    // 1) kävely laiturin päähän: yksi askel per jousiaksentti (kontakti aksentin hetkellä), viimeinen = pizz_ehdokas_003
-    const askeleet = jouset.filter((x) => x > V.tH + 0.1 && x < V.tSurf - 0.1).concat([V.tSurf]).slice(-3);
-    V.askeleet = askeleet;
-    V.x0 = XE - STEP * askeleet.length;
-    const nSum = (list, t) => list.reduce((s, c) => s + smooth(c - 0.3, c, t), 0);
-    V.N1 = (t) => nSum(askeleet, t);
-    // 2) kaksi kauhaisua (jousiaksentit pizz_004 ja sen jälkeinen) ja päänpudistus (kolmas)
+    // 1) kävely laiturin päähän: kohtaus alkaa hänen ollessaan jo kävelyssä; vakionopeus + sileä hidastus (smoothstep-ramppi) perille pizz_ehdokas_002:ta seuraavaan jousiaksenttiin;
+    //    askelen pituus = kuljettu matka (kavely-vaihe = matka / askel), ei liukumista
+    V.tArr = jouset.find((x) => x > V.pizz[0].t + 0.1) ?? V.tSurf - 0.6;
+    V.nAskel = 3; V.x0 = XE - STEP * V.nAskel; V.rOut = 0.6;
+    const totW = (V.tArr - t0) - V.rOut / 2;
+    V.prof = (t) => {
+      const u = clamp(t, t0, V.tArr) - t0, r = V.rOut, d = (V.tArr - r) - t0;
+      const w = u - d; const s0 = u <= d ? u : d + (w - (w * w * w / (r * r) - w * w * w * w / (2 * r * r * r)));
+      return clamp(s0 / totW, 0, 1);
+    };
+    V.N1 = (t) => V.nAskel * V.prof(t);
+    V.vKavely = (STEP * V.nAskel) / totW;     // px/s vakiovaiheessa (mittaus)
+    // 2) yksi kunnon kauhaisu: polvi laskeutuu pizz_ehdokas_003:ssa ja kädet kupissa veteen; nosto kasvoille jousiaksentissa (a1); kasvojen pesu a1..tPud; päänpudistus tPud
     const kk = jouset.filter((x) => x > V.tSurf + 0.3 && x < tSing - 0.2);
-    V.kauhat = kk.slice(0, 2); V.tPud = kk.length > 2 ? kk[2] : kk[kk.length - 1] + 0.3;
-    V.tIstu0 = V.tPud + 0.1; V.tIstu1 = Math.max(V.tPud + 0.55, tSing + 0.25);
-    // kämmenten korkeus: 0 lepo (polvilla), 1 vedessä, 2 kasvoilla (kasvoilla juuri aksentin hetkellä)
-    const [a1, a2] = V.kauhat;
-    const avaimet = [[a1 - 0.8, 0], [a1 - 0.4, 1], [a1, 2], [a2 - 0.2, 1], [a2, 2], [a2 + 0.45, 0]];
+    V.kauhat = kk.slice(0, 1); V.tPud = kk.length > 2 ? kk[2] : kk[kk.length - 1] + 0.3;
+    V.tIstu0 = V.tPud + 0.1; V.tIstu1 = V.tIstu0 + 0.85;
+    // kämmenten korkeus: 0 lepo, 1 vedessä (polvi alhaalla), 2 kasvoilla; laskeutuminen ja nosto vähintään 0.5 s
+    const [a1] = V.kauhat;
+    const avaimet = [[V.tArr, 0], [V.tSurf, 1], [a1, 2], [V.tPud, 2], [V.tPud + 0.6, 0]];
     V.kauho = (t) => {
       if (t <= avaimet[0][0]) return 0; if (t >= avaimet[avaimet.length - 1][0]) return 0;
       for (let i = 0; i < avaimet.length - 1; i++) { const [ta0, h0] = avaimet[i], [tb0, h1] = avaimet[i + 1]; if (t < tb0) return lerp(h0, h1, smooth(ta0, tb0, t)); }
       return 0;
     };
-    V.pudotus = (t) => { const u = t - V.tPud; return u < -0.05 ? 0 : smooth(-0.05, 0, u) * Math.exp(-Math.max(u, 0) / 0.3) * Math.sin(2 * Math.PI * 3.4 * Math.max(u, 0)); };
+    V.hankaus = (t) => Math.sin(2 * Math.PI * clamp((t - a1) / (V.tPud - a1), 0, 1)) * smooth(a1, a1 + 0.1, t) * (1 - smooth(V.tPud - 0.1, V.tPud, t));   // kasvojen pesu: yksi edestakainen veto
+    // valuva vesi: kämmenistä nostovälillä, leuasta pesun aikana ja sen jälkeen (jakopisteet cue-välien suhteina), tukasta pudistuksessa
+    V.tipat = [
+      ...[0.4, 0.55, 0.7, 0.85].map((f) => ({ t: V.tSurf + (a1 - V.tSurf) * f, lahde: 'kasi' })),
+      ...[0.3, 0.65].map((f) => ({ t: a1 + (V.tPud - a1) * f, lahde: 'leuka' })),
+      { t: V.tPud + 0.4 * (V.tIstu1 - V.tPud), lahde: 'leuka' },
+    ];
+    V.roiskeet = [{ t: V.tPud, laji: 1 }];
+    V.pudotus = (t) => { const u = t - V.tPud; return u < -0.1 ? 0 : smooth(-0.1, 0.05, u) * Math.exp(-Math.max(u, 0) / 0.45) * Math.sin(2 * Math.PI * 2.3 * Math.max(u, 0)); };
     // 3) hiustenkuivaus: vaski-sforzato vain fraasien välissä (torvi vaikenee +0.2 s päästä)
     V.huisk = aks.filter((x) => x.soitinlaji === 'vaski-sforzato' && x.t > tSing + 0.5 && x.t < tVaik && kay(x.t + 0.2) < 0.5).map((x) => x.t).slice(0, 1);
     V.huiskuP = (t) => S.ennakoi(V.huisk, t, { ennen: 0.18, jalkeen: 0.5, muoto: 'kosini' });
@@ -254,14 +265,21 @@ export function teeSauna(M) {
     V.markaa = (t) => smooth(a1 - 0.05, a1 + 0.35, t) * (1 - 0.15 * V.huisk.reduce((s, x) => s + smooth(x - 0.1, x + 0.5, t), 0) - 0.25 * smooth(V.tGrab + 0.5, V.tF6, t));
     // pisarat märästä tukasta (kauhaisujen jälkeen): pizz_ehdokas-cuet ja neljä aksenttia
     V.pisarat = [...V.pizz.filter((c) => c.t > V.tPud + 0.3).map((c) => c.t), ...V.nelja].sort((x, y) => x - y);
-    // 4) paluukävely penkille: askel per jousiaksentti subito_p_001:n jälkeen, viimeinen kontakti ennen fermaatti_005:ttä
-    const cb = jouset.filter((x) => x > tVaik + 0.9 && x < V.tGrab - 0.3).slice(0, 3);
-    V.paluu = cb; V.Nb = (t) => nSum(cb, t);
-    // nousu: alkaa 0.25 s ennen subito_p_001:tä (paino eteen, käsi laiturille), pystyssä ennen ensimmäistä askelta (jousiaksentti cb[0]) ~1.2 s
-    V.tNousu0 = tVaik - 0.25; V.tNousu1 = (cb.length ? cb[0] : tVaik + 1.5) - 0.15;
+    // 4) paluukävely penkille: nousu (subito_p_001 -0.25 s .. +0.95 s), kääntyminen nousun aikana, sitten yksi sileä kävely (smoothstep-nopeus) perille fermaatti_005 -0.5 s;
+    //    askelen pituus = kuljettu matka (3 askelta), ei jousiaksenttiin sidottuja askelia (väli 1.3 s / 0.4 s oli nykivä)
+    V.tNousu0 = tVaik - 0.25; V.tNousu1 = tVaik + 0.95;
     V.tKaanto = V.tNousu0 + 0.9 * (V.tNousu1 - V.tNousu0);       // suunnan vaihto (kaanto on silloin jo kiertynyt)
+    V.tB0 = V.tKaanto; V.tB1 = V.tGrab - 0.5;
+    V.nB = 3; V.Nb = (t) => V.nB * smooth(V.tB0, V.tB1, t);
     V.xPaluu = (t) => FIG.x - STEP * V.Nb(t);
-    V.xe = FIG.x - STEP * cb.length;
+    V.xe = FIG.x - STEP * V.nB;
+    // pyyhe: ote fermaatti_005:ssä, toinen käsi mukaan, nosto päälle fermaatti_006:een, hankaus jousiaksentista tremolon vaiheella, harteille pizz_ehdokas_006:sta
+    V.tChest = V.tGrab + 0.6; V.tFar0 = V.tGrab + 0.35; V.tFar1 = V.tGrab + 1.15;
+    V.tUp0 = V.tF6 - 1.4;
+    V.tRub0 = jouset.find((x) => x > V.tF6) ?? V.tF6 + 0.12;
+    V.tDr0 = (V.pizz.find((c) => c.t > V.tF6 + 0.5) || { t: V.tF6 + 1.4 }).t; V.tDr1 = V.tDr0 + 1.15;
+    V.rubAmp = (t) => smooth(V.tRub0, V.tRub0 + 0.4, t) * (1 - smooth(V.tDr0 - 0.3, V.tDr0 + 0.3, t));
+    V.rubPh = (t) => 34 * V.varinaV.paikka(t);
     // keinahdus: fermaatit + pitkät sävelet, joiden aikana torvi soi
     const keinuL = S.cuet('fermaatti').filter((c) => c.t >= t0 && c.t <= t1).map((c) => c.t);
     for (const p of S.ev.pitkat || []) {
@@ -272,8 +290,6 @@ export function teeSauna(M) {
     V.iskuL = (S.ev.iskut || []).filter((x) => x >= tSing && x <= tVaik);
     V.pulssi = (t) => (V.iskuL.length ? S.ennakoi(V.iskuL, t, { ennen: 0.1, jalkeen: 0.5, muoto: 'kosini' }) : 0);
     V.dabP = (t) => S.ennakoi([V.pizz[V.pizz.length - 1].t], t, { ennen: 0.35, jalkeen: 0.9, muoto: 'kosini' });
-    V.cF3k = (t) => S.ennakoi([V.cF3], t, { ennen: 0.4, jalkeen: 1.3, muoto: 'kosini' });
-    V.roiskeet = [...V.kauhat.map((x) => ({ t: x, laji: 0 })), { t: V.tPud, laji: 1 }];
   }
 
   // ---- hahmon tila (kesä): paikka, suunta, asento ----
@@ -292,9 +308,9 @@ export function teeSauna(M) {
     const mx = (a, c, k) => a.map((x, i) => x + (c[i] - x) * k);
     const pick = (r, d, f) => (h <= 1 ? mx(r, d, h) : mx(d, f, h - 1));
     return { ...b, kaanto: 0.62, istuinLaji: 'ei', talvi: 0,
-      s1: b.s1 + 52 * dip + 5 * pd, s2: b.s2 + 58 * dip, kaula: b.kaula + 24 * dip - 8 * up, paa: b.paa + 10 * dip - 14 * up + 4 * Math.abs(pd), kallistus: 16 * pd,
+      s1: b.s1 + 52 * dip + 5 * pd, s2: b.s2 + 58 * dip, kaula: b.kaula + 24 * dip - 8 * up, paa: b.paa + 10 * dip + 6 * up + 4 * Math.abs(pd), kallistus: 16 * pd,
       ilme: { ...ILMEET.lepo, luomiAukko: 0.5 - 0.42 * up * smooth(V.kauhat[0] - 0.3, V.kauhat[0], t) + 0.02, suuAukko: 0.03 },
-      ikE: pick([0.6, 2.1, 62, 1], [1.75, -0.65, 85, 1], [0.95, 4.95, 70, 1]), ikT: pick([0.95, 1.95, 62, 1], [2.0, -0.75, 85, 1], [1.2, 4.8, 70, 1]), kE: 3.2, kT: 3.2 };
+      ikE: pick([0.6, 2.1, 62, 1], [1.75, -0.65, 85, 1], [0.95, 3.85 + 0.3 * V.hankaus(t), 70, 1]), ikT: pick([0.95, 1.95, 62, 1], [2.0, -0.75, 85, 1], [1.2, 3.7 + 0.3 * V.hankaus(t), 70, 1]), kE: 3.2, kT: 3.2 };
   }
 
   // istuu laiturin päässä, jalat reunan yli (kengät vedenpinnan yläpuolella), laulaa: pää ylhäällä, suu auki torven mukaan, rinta nousee fraasin alussa
@@ -315,42 +331,50 @@ export function teeSauna(M) {
     return p;
   }
 
-  // seisoo penkin luona (selin järveen): kurottuu pyyhkeeseen (fermaatti_005), pyyhe tukalle, silmät kiinni (fermaatti_006)
+  // seisoo penkin luona (selin järveen): kurottuu pyyhkeeseen (fermaatti_005), nostaa sen kahdella kädellä, kuivaa tukkaa hankaavin liikkein, jättää sen harteille
+  function ulottu(V) {
+    return (t) => smooth(V.tGrab - 0.55, V.tGrab - 0.05, t);
+  }
   function standPose(V, t) {
-    const b = ASENNOT.seisoo, silmat = 1 - smooth(V.tSilmat + 0.8, V.tSilmat + 2.8, t), reach = V.ulotu(t), toL = smooth(V.tGrab + 0.35, V.tF6, t);
+    const b = ASENNOT.seisoo, silmat = 1 - smooth(V.tSilmat + 0.8, V.tSilmat + 2.8, t), reach = V.ulotu(t), h = V.hengitys(t);
     const lean = reach * (1 - smooth(V.tGrab + 0.2, V.tGrab + 1.2, t));
-    const p = { ...b, talvi: 0, s1: b.s1 + 26 * lean, s2: b.s2 + 28 * lean, kaula: b.kaula + 6 * lean, paa: b.paa + 4 * lean + 4 * toL,
+    const rub = V.rubAmp(t), rs = Math.sin(V.rubPh(t)), rc = Math.cos(V.rubPh(t));
+    const kuiva = smooth(V.tUp0, V.tF6, t) * (1 - smooth(V.tDr0, V.tDr1, t));          // hän kumartuu hieman tukkaa kuivatessaan
+    const p = { ...b, talvi: 0, s1: b.s1 + 26 * lean + 3 * kuiva + 0.6 * h, s2: b.s2 + 28 * lean + 9 * kuiva * (1 + 0.1 * rs * rub) + 1.2 * h, kaula: b.kaula + 6 * lean + 1 * kuiva,
+      paa: b.paa + 4 * lean + 1 * kuiva + 3 * rub * rs, ly: b.ly - 0.04 * h,
       ilme: { ...ILMEET.lepo, luomiAukko: 0.5 * silmat + 0.02, suuAukko: 0.03, katseY: 0.2 } };
-    const gq = [(V.xe - (GX + 20)) / H, (DECK - 2 - (BENTOP - 8)) / H, -115, 1];
-    let ik = [0, 0, 0, 0], kE = 0;
-    if (reach > 0.001) { ik = mix4(ik, gq, reach); kE = lerp(4, 2, smooth(V.tGrab - 0.25, V.tGrab + 0.05, t)) * smooth(0, 0.15, reach); }
-    if (toL > 0.001) { ik = mix4(ik, [0.05 + 0.12 * V.dabP(t), 7.55 + 0.1 * V.dabP(t), 25, 1], toL); kE = 2; }
-    p.ikE = ik; p.kE = kE;
+    if (reach < 0.001) return p;
+    const k0 = kehoK(0, 0, 1, p), hd = (f, u) => [k0.N[0] + k0.hf[0] * f + k0.hu[0] * u, k0.N[1] + k0.hf[1] * f + k0.hu[1] * u];
+    const bench = [(V.xe - (GX + 30)) / H, (DECK - 2 - (BENTOP - 8)) / H, -115];
+    const chE = [1.15, 4.75, 75], chT = [0.2, 4.6, 70];
+    const hE = hd(0.0, 0.2), hT = hd(-0.6, 0.25), drE = [1.0, 4.2, 70], drT = [0.45, 4.15, 70];
+    const hankE = [0.32 * rs * k0.hf[0] + 0.1 * rc * k0.hu[0], 0.32 * rs * k0.hf[1] + 0.1 * rc * k0.hu[1]];
+    const mixv = (a, c, k) => a.map((x, i) => lerp(x, c[i], k));
+    const sC = smooth(V.tGrab, V.tChest, t), sH = smooth(V.tUp0, V.tF6, t), sD = smooth(V.tDr0, V.tDr1, t);
+    // lähikäsi: penkki -> rinta -> pää (hankaus) -> rinta (harteille)
+    let e = mixv(bench, chE, sC); e = mixv(e, [hE[0] + rub * hankE[0], hE[1] + rub * hankE[1], 170], sH); e = mixv(e, drE, sD);
+    // kaukokäsi liittyy rintaan fermaatti_005:n jälkeen, sitten samaan tapaan
+    let f = mixv(chT, [hT[0] + rub * hankE[0], hT[1] + rub * hankE[1], 190], sH); f = mixv(f, drT, sD);
+    const wT = smooth(V.tFar0, V.tFar1, t);
+    p.ikE = [e[0], e[1], e[2], reach]; p.kE = lerp(4, 2, smooth(V.tGrab - 0.25, V.tGrab + 0.05, t));
+    p.ikT = [f[0], f[1], f[2], wT]; p.kT = lerp(0.3, 2, wT);
     return p;
   }
 
-  // ulottuminen pyyhkeeseen: tahdin alusta kiinni fermaatti_005:een, pyyhe nousee tukalle fermaatti_006:een mennessä
-  function ulottu(V) {
-    return (t) => smooth(V.tGrab - 0.55, V.tGrab - 0.05, t) * (1 - smooth(V.tGrab + 0.35, V.tF6, t));
-  }
-
-  // hahmon kulku: kävely laiturin päähän (askel per jousiaksentti) -> polvistuu, kauhoo (2 x) ja pudistaa päätä -> istuu, laulaa -> nousee, kääntyy,
-  // kävelee penkille (askel per jousiaksentti) -> pyyhe
-  function heroTila(t, V) {
-    if (t < V.tH) return null;
+  // hahmon kulku: kävely laiturin päähän (vakionopeus + sileä hidastus, askel = matka) -> polvistuu, kauhoo, pesee kasvot, pudistaa päätä -> istuu, laulaa -> nousee,
+  // kääntyy, kävelee penkille (sileä nopeus, askel = matka) -> pyyhe
+  function heroTila(t0_, V) {
+    const t = Math.max(t0_, V.tH);
     const yD = DECK - 2;
     if (t < V.tIstu1) {
-      const cl = V.askeleet[V.askeleet.length - 1], N = V.N1(t), x = V.x0 + STEP * N;
-      const kav = { ...kavely(0.5 * N), kaanto: 0.62, talvi: 0 };
-      const w0 = smooth(V.askeleet[0] - 0.65, V.askeleet[0] - 0.3, t);
-      let pose = sekoitaAsento(seisoPose(), kav, w0);
-      pose = sekoitaAsento(pose, polviPose(V, t), smooth(cl, cl + 0.5, t));
+      const N = V.N1(t), x = V.x0 + STEP * N;
+      let pose = { ...kavely(0.5 * N), kaanto: 0.62, talvi: 0 };
+      pose = sekoitaAsento(pose, polviPose(V, t), smooth(V.tArr - 0.15, V.tSurf, t));          // polvistuminen: kävely hidastuu perille, polvi laskeutuu pizz_ehdokas_003:ssa
       const e2 = smooth(V.tIstu0, V.tIstu1, t);
       if (e2 > 0) pose = sekoitaAsento(pose, sitPose(V, t), e2);
       return { x: lerp(x, FIG.x, e2), y: lerp(yD, YF, Math.pow(e2, 1.15)), suunta: 1, pose };
     }
     if (t < V.tNousu0) return { x: FIG.x, y: YF, suunta: 1, pose: sitPose(V, t) };
-    const cb = V.paluu, cl = cb.length ? cb[cb.length - 1] : V.tNousu1;
     if (t < V.tNousu1) {                                          // nousu: paino eteen, käsi tukee, jalat alle, ojentuu; kääntyminen kesken nousun
       const f = clamp((t - V.tNousu0) / (V.tNousu1 - V.tNousu0), 0, 1);
       const sit = sitPose(V, t), st = standPose(V, t);
@@ -368,13 +392,13 @@ export function teeSauna(M) {
       const y = lerp(YF, yD, ey), x = V.xPaluu(t);
       const kaanto = lerp(sit.kaanto, -0.62, smooth(0.15, 0.9, f));   // kiertyy koko ojentumisen ajan (~0.9 s)
       if (t < V.tKaanto) return { x, y, suunta: 1, pose: { ...p, kaanto } };
-      const w = smooth(V.tKaanto, cb.length ? cb[0] - 0.1 : V.tNousu1, t);
+      const w = smooth(V.tKaanto, V.tKaanto + 0.6, t);
       return { x, y, suunta: -1, pose: { ...sekoitaAsento(p, { ...kavely(0.5 * V.Nb(t)), talvi: 0 }, w), kaanto: 0.62 } };
     }
     const N = V.Nb(t);
-    const kav = { ...kavely(0.5 * N), kaanto: 0.62, talvi: 0 };
-    const w = cb.length ? smooth(V.tKaanto, cb[0] - 0.1, t) * (1 - smooth(cl, cl + 0.5, t)) : 0;
-    return { x: V.xPaluu(t), y: yD, suunta: -1, pose: { ...sekoitaAsento(standPose(V, t), kav, w), kaanto: 0.62 } };
+    const w = smooth(V.tKaanto, V.tKaanto + 0.6, t) * (1 - smooth(V.tB1 - 0.1, V.tB1 + 0.45, t));
+    const st = standPose(V, t);
+    return { x: V.xPaluu(t), y: yD, suunta: -1, pose: { ...sekoitaAsento(st, { ...kavely(0.5 * N), talvi: 0 }, w), kaanto: 0.62, ilme: st.ilme } };
   }
 
   // asento talvelle (k16): ennallaan
@@ -520,11 +544,67 @@ export function teeSauna(M) {
     c.fillStyle = '#8D6137'; c.beginPath(); c.ellipse(bx - 4, yb - 8, 18, 7, 0, Math.PI, 0); c.fill();
     c.strokeStyle = '#4A2F19'; c.lineWidth = 1.6; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(bx + i * 9 - 3, yb - 14); c.lineTo(bx + i * 9 + 3, yb - 2); c.stroke(); }
   }
-  function pyyhe(c, x, y, kulma) {   // taiteltu pyyhe: kerma, sininen raita, ei punaista
-    c.save(); c.translate(x, y); c.rotate(kulma);
-    c.fillStyle = '#B9B39B'; c.fillRect(-19, -2, 38, 8); c.fillStyle = '#EDE6D2'; c.fillRect(-19, -6, 38, 8);
-    c.fillStyle = '#3F6AA6'; c.fillRect(-19, -4, 38, 2.5); c.fillStyle = '#C9C2AB'; c.fillRect(-19, 0, 38, 1.5);
+  function pyyheKasa(c, x, y) {   // taiteltu pyyhe penkillä: kolme kerrosta, sininen reunajuova, pää roikkuu penkin reunan yli (painovoima, laskos)
+    const yt = y, xr = GX + 52;     // y = penkin pinta
+    c.save();
+    c.fillStyle = '#B9B39B'; c.beginPath(); c.moveTo(x - 20, yt); c.lineTo(xr, yt); c.quadraticCurveTo(xr + 7, yt + 2, xr + 6, yt + 16); c.quadraticCurveTo(xr + 2, yt + 22, xr - 3, yt + 20); c.lineTo(xr - 4, yt + 6); c.lineTo(x - 20, yt + 2); c.closePath(); c.fill();
+    c.fillStyle = '#EDE6D2'; c.fillRect(x - 20, yt - 5, xr - x + 20, 5);
+    c.fillStyle = '#E2DAC3'; c.fillRect(x - 17, yt - 9, xr - x + 12, 4);
+    c.fillStyle = '#F4EEDC'; c.fillRect(x - 14, yt - 12, xr - x + 4, 3);
+    c.fillStyle = '#3F6AA6'; c.fillRect(x - 20, yt - 4, xr - x + 20, 2.2); c.fillRect(xr - 6, yt + 6, 11, 2.2);
     c.restore();
+  }
+
+  // pyyhe kädessä / päässä / harteilla: kangas, jonka muoto seuraa käsiä (roikkuu painon mukaan), muuttuu päälle vedettäväksi ja lopuksi harteille.
+  // Kolme avainmuotoa 12 pisteellä: HB (käsistä roikkuva), CAP (pään päällä), STOLE (harteilla); morffaus cue-aikojen mukaan.
+  const HB_HEM = [6, 7, 8, 9, 10];
+  const CAPQ = [[0.3, 0.98], [0.2, 1.22], [-0.15, 1.28], [-0.55, 1.12], [-0.78, 0.8], [-0.82, 0.1], [-0.8, -0.55], [-0.58, -0.62], [-0.4, -0.58], [-0.25, -0.5], [-0.12, -0.05], [0.0, 0.62]];
+  const STOQ = [[-0.6, 0.12], [-0.2, 0.28], [0.2, 0.22], [0.55, 0.0], [0.78, -0.8], [0.9, -1.6], [0.95, -2.1], [0.78, -2.2], [0.6, -2.15], [0.45, -2.2], [0.3, -2.1], [-0.3, -0.35]];
+  function pyyheKangas(c, T, V, t, tuuli) {
+    const k = kehoK(T.x, T.y, T.suunta, T.pose);
+    const fist = (kk) => piste(T, [kk.W[0] + kk.hx[0] * 0.3, kk.W[1] + kk.hx[1] * 0.3]);
+    const G1 = fist(k.kE), G2r = fist(k.kT);
+    const wFar = smooth(V.tFar0, V.tFar1, t), sg = T.suunta;
+    const G2 = [lerp(G1[0] - sg * 0.55 * H, G2r[0], wFar), lerp(G1[1] + 0.1 * H, G2r[1], wFar)];
+    // painon viive: kangas jää käden liikkeestä jälkeen
+    const Tp = heroTila(t - 0.16, V), kp = kehoK(Tp.x, Tp.y, Tp.suunta, Tp.pose), G1p = piste(Tp, [kp.kE.W[0] + kp.kE.hx[0] * 0.3, kp.kE.W[1] + kp.kE.hx[1] * 0.3]);
+    const sw = clamp((G1p[0] - G1[0]) * 1.4, -0.7 * H, 0.7 * H) + 0.1 * H * tuuli;
+    const rub = V.rubAmp(t), ph = V.rubPh(t);
+    const L = 2.5 * H, mid = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], wd = Math.hypot(G2[0] - G1[0], G2[1] - G1[1]);
+    let ax = (G2[0] - G1[0]), ay = (G2[1] - G1[1]); const al = Math.hypot(ax, ay) || 1; ax /= al; ay /= al;
+    const hw = Math.max(wd / 2, 0.62 * H), BL = [mid[0] - ax * hw + sw, mid[1] - ay * hw + L], BR = [mid[0] + ax * hw + sw, mid[1] + ay * hw + L];
+    const wave = (u) => (0.05 * H + 0.1 * H * rub) * Math.sin(2 * Math.PI * u * 1.3 + ph * 0.6 + 1.7);
+    const sag = 0.14 * wd, top = (u) => [lerp(G1[0], G2[0], u), lerp(G1[1], G2[1], u) + sag * Math.sin(Math.PI * u)];
+    const HB = [G1, top(0.25), top(0.5), top(0.75), G2, [lerp(G2[0], BR[0], 0.5) + 0.04 * H, lerp(G2[1], BR[1], 0.5)], BR,
+      ...[0.25, 0.5, 0.75].map((u) => [lerp(BR[0], BL[0], u), lerp(BR[1], BL[1], u) + wave(u)]), BL, [lerp(G1[0], BL[0], 0.5) - 0.04 * H, lerp(G1[1], BL[1], 0.5)]];
+    const nk = k.N, hf = k.hf, hu = k.hu, rb = 0.12 * rub * Math.sin(ph);
+    const CAP = CAPQ.map(([f, u], i) => piste(T, [nk[0] + hf[0] * (f + rb) + hu[0] * u, nk[1] + hf[1] * (f + rb) + hu[1] * u + 0.02 * wave(i / 12) / H]));
+    const STO = STOQ.map(([x, y]) => piste(T, [nk[0] + x + 0.0, nk[1] + y]));
+    const wCap = smooth(V.tUp0 + 0.3, V.tF6, t), wSt = smooth(V.tDr0 + 0.2, V.tDr1, t);
+    const mix2 = (A, B, w) => A.map((p, i) => [lerp(p[0], B[i][0], w), lerp(p[1], B[i][1], w)]);
+    const poly = mix2(mix2(HB, CAP, wCap), STO, wSt);
+    const yMin = Math.min(...poly.map((p) => p[1])), yMax = Math.max(...poly.map((p) => p[1]));
+    const sm = (P) => { const n = P.length, md = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; c.beginPath(); const m0 = md(P[n - 1], P[0]); c.moveTo(m0[0], m0[1]); for (let i = 0; i < n; i++) { const m1 = md(P[i], P[(i + 1) % n]); c.quadraticCurveTo(P[i][0], P[i][1], m1[0], m1[1]); } c.closePath(); };
+    c.save();
+    const gr = c.createLinearGradient(0, yMin, 0, yMax); gr.addColorStop(0, '#F4EEDC'); gr.addColorStop(1, '#CFC7AF');
+    sm(poly); c.fillStyle = gr; c.fill(); c.lineWidth = 1.6; c.strokeStyle = 'rgba(70,62,48,0.8)'; c.stroke();
+    c.save(); sm(poly); c.clip();
+    // laskokset: kolme pystysuuntaista varjoviivaa
+    c.strokeStyle = 'rgba(120,110,88,0.35)'; c.lineWidth = 2;
+    for (const u of [0.25, 0.5, 0.75]) { const a = [lerp(poly[0][0], poly[4][0], u), lerp(poly[0][1], poly[4][1], u)], b = [lerp(poly[10][0], poly[6][0], u), lerp(poly[10][1], poly[6][1], u)]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 5 * Math.sin(u * 7), (a[1] + b[1]) / 2, b[0], b[1]); c.stroke(); }
+    // sininen reunajuova helmassa
+    const cx0 = poly.reduce((s0, p) => s0 + p[0], 0) / poly.length, cy0 = poly.reduce((s0, p) => s0 + p[1], 0) / poly.length;
+    for (const [ins, lw] of [[0.1, 0.2 * H], [0.28, 0.07 * H]]) {
+      c.strokeStyle = '#3F6AA6'; c.lineWidth = lw; c.beginPath();
+      HB_HEM.forEach((i, n) => { const p = poly[i], q = [lerp(p[0], cx0, ins), lerp(p[1], cy0, ins)]; if (n) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
+    }
+    c.restore(); c.restore();
+    // nyrkit kankaan päällä (ote)
+    const iho = KEHOVARIT.iho;
+    for (const [G, on] of [[G1, 1], [G2, wFar]]) {
+      if (on < 0.5) continue;
+      c.fillStyle = iho; c.strokeStyle = 'rgba(60,40,30,0.9)'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(G[0], G[1], 0.2 * H, 0.17 * H, 0, 0, 7); c.fill(); c.stroke();
+    }
   }
 
   function piirra(K, t, S, V) {
@@ -654,8 +734,7 @@ export function teeSauna(M) {
       if (W) { c.fillStyle = P.lumi; c.fillRect(kX - 10, DECK - 30, 14, 8); }
       if (!W) {
         lahja(c, t, V, K);
-        const grabbed = t >= V.tGrab - 0.02;
-        if (!grabbed) pyyhe(c, GX + 20, BENTOP - 8, 0.04);
+        if (t < V.tGrab - 0.02) pyyheKasa(c, GX + 12, BENTOP - 3);
       }
     });
     K.taso(1, (c) => {
@@ -711,13 +790,26 @@ export function teeSauna(M) {
             else if (u < 0.5) { c.fillStyle = P.pisara; c.globalAlpha = 1 - u / 0.5; for (const d of [-1, 1]) c.fillRect(R.x + d * (3 + 14 * u) - 1, R.yw - 2 - 14 * u * (1 - u), 2, 2.4); c.globalAlpha = 1; }
           }
         });
-        // roiske kasvoille (kauhaisu) ja pisarat lentävät päänpudistuksesta: ballistiset pisarat lähtöhetkestä, painovoima, laskeutuvat veteen tai laiturille
+        // valuva vesi: kämmenistä (kauhaisun nosto), leuasta (pesun aikana ja sen jälkeen); kaikki putoavat suoraan alas painovoimalla (g) laiturille tai veteen
+        const lahdePiste = (T0, k0, lahde) => {
+          if (lahde === 'kasi') { const kk = k0.kE; return piste(T0, [kk.W[0] + kk.hx[0] * 0.3, kk.W[1] + kk.hx[1] * 0.3 - 0.15]); }
+          if (lahde === 'leuka') return piste(T0, [k0.N[0] + k0.hf[0] * 0.3 + k0.hu[0] * 0.1, k0.N[1] + k0.hf[1] * 0.3 + k0.hu[1] * 0.1]);
+          return piste(T0, [k0.N[0] + k0.hu[0] * 0.75 + k0.hf[0] * 0.05, k0.N[1] + k0.hu[1] * 0.75 + k0.hf[1] * 0.05]);
+        };
+        for (const r of V.tipat) {
+          const u = t - r.t; if (u < 0 || u > 1.2) continue;
+          const T0 = heroTila(r.t, V), k0 = kehoK(T0.x, T0.y, T0.suunta, T0.pose), o = lahdePiste(T0, k0, r.lahde);
+          const gy = o[0] > kX ? VR + 6 : DECK - 2, y = o[1] + 0.5 * G_PX * u * u;
+          if (y > gy) { const v = u - Math.sqrt(2 * Math.max(gy - o[1], 1) / G_PX); if (v > 0 && v < 0.35 && gy === DECK - 2) { c.fillStyle = P.pisara; c.globalAlpha = 0.8 * (1 - v / 0.35); for (const d of [-1, 1]) c.fillRect(o[0] + d * (2 + 20 * v) - 1, gy - 2 - 9 * v * (1 - v / 0.35), 2, 2.4); c.globalAlpha = 1; } continue; }
+          c.fillStyle = P.pisara; c.globalAlpha = 0.9; c.beginPath(); c.ellipse(o[0] + 3 * u, y, 2, 2.6 + 0.004 * G_PX * u, 0, 0, 7); c.fill(); c.globalAlpha = 1;
+        }
+        // päänpudistus (jousiaksentti tPud): pisarat lentävät tukasta sivuille ja putoavat
         for (const r of V.roiskeet) {
           const u = t - r.t; if (u < 0 || u > 1.3) continue;
-          const T0 = heroTila(r.t, V), k0 = kehoK(T0.x, T0.y, T0.suunta, T0.pose), o = piste(T0, [k0.N[0] + k0.hu[0] * 0.5 + k0.hf[0] * 0.5, k0.N[1] + k0.hu[1] * 0.5 + k0.hf[1] * 0.5]);
-          for (let i = 0; i < (r.laji ? 10 : 7); i++) {
+          const T0 = heroTila(r.t, V), k0 = kehoK(T0.x, T0.y, T0.suunta, T0.pose), o = lahdePiste(T0, k0, 'tukka');
+          for (let i = 0; i < 10; i++) {
             const hx = hash(i * 3.1 + r.t), hy = hash(i * 7.7 + r.t * 1.7);
-            const vx = (hx - 0.5) * (r.laji ? 520 : 260), vy = -(40 + 220 * hy) * (r.laji ? 0.7 : 1);
+            const vx = (hx - 0.5) * 520, vy = -(40 + 220 * hy) * 0.7;
             const x = o[0] + vx * u, y = o[1] + vy * u + 0.5 * G_PX * u * u, gy = x > kX ? VR + 6 : DECK - 2;
             if (y > gy) continue;
             c.fillStyle = P.pisara; c.globalAlpha = 0.9; c.beginPath(); c.ellipse(x, y, 2, 2.6 + 0.004 * Math.abs(vy + G_PX * u), 0, 0, 7); c.fill(); c.globalAlpha = 1;
@@ -737,23 +829,8 @@ export function teeSauna(M) {
         }
       }
     });
-    // pyyhe kädessä (fermaatti_005 -> )
-    if (!W && T && t >= V.tGrab - 0.02) K.taso(1, (c) => {
-      const k = kehoK(T.x, T.y, T.suunta, T.pose), kk = k.kE, hx = kk.hx;
-      const G = piste(T, [kk.W[0] + hx[0] * 0.3, kk.W[1] + hx[1] * 0.3]);
-      pyyhe(c, G[0], G[1] + 3, T.suunta * (Math.atan2(-hx[1], hx[0]) * 0.5));
-    });
-
-    // korttirituaali (V2.5): lähikuva käsistä ja kortista, ruutu 3 (savusauna) = sama sommitelma kuin oikea maisema; kortti keinahtaa fermaatti_003:ssa
-    if (!W) {
-      if (!K._korttiPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === KORTTI_D || n0(D); K._korttiPatch = true; }
-      if (t >= V.t0 - 0.01 && t < V.tRit + 0.6) K.maailma(KORTTI_D, (c) => {
-        const el = V.tuuliV.paikka(t), nous = smooth(V.t0, V.cF3, t), lasku = smooth(V.tRit, V.tRit + 0.55, t), kf = V.cF3k(t);
-        const o = { x: 860 + 4 * Math.sin(el * 2), y: 600 + (1 - nous) * 780 + lasku * 800 - 14 * kf + 3 * Math.sin(el * 1.6 + 1), leveys: 1000 * (1 + 0.03 * kf), kulma: 0.01 + 0.006 * Math.sin(el * 1.4) + 0.012 * kf, valittu: 3, kaydyt: [1, 2], kuluma: 0.1,
-          puristus: smooth(V.cTauko, V.cTauko + 0.3, t) * (1 - smooth(V.tRit - 0.25, V.tRit, t)) };
-        piirraKortinKadet(c, { ...o, vaihe: 'taka' }); piirraKorttiEsine(c, o); piirraKortinKadet(c, { ...o, vaihe: 'etu' });
-      });
-    }
+    // pyyhe kädessä, päässä ja harteilla (fermaatti_005 -> kohtauksen loppu)
+    if (!W && T && t >= V.tGrab - 0.02) K.taso(1, (c) => pyyheKangas(c, T, V, t, tuuliK(0.3)));
 
     // etuala: mänty vasemmalla, kaislat reunoissa; talvella lumihiutaleet
     K.taso(0.42, (c) => K.manty(c, { x: 60, y: 1180, h: 1300, siemen: 6, tuuli: tuuliK(0.5) * 0.5, vari: P.manty, valoVari: P.metsaV, valo: 0.04 }));

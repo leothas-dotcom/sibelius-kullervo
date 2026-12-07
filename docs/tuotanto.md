@@ -1078,3 +1078,10 @@ Korjattu ja nähty: K20 kääntyy animoidusti ja kävelee etuperin portaille; K2
 loppu ilman reunusta ja tekstiä, lapsen ikkuna jää palamaan. EI vielä hyvä: n. 730–735 s hän istuu kämmen ojossa tekemättä mitään; luukulla hän seisoo kumarassa
 kortti oven edessä n. 6 s lähes liikkumatta, kuva on kaukaa eikä luukku ja liuku erotu (tarinan kriittinen ele ei lue); lopussa hän haihtuu läpinäkyväksi haamuksi
 valaistun talon edessä, ja katu on sen jälkeen tyhjä n. 20 s.
+
+### K04 loppu ja K05 P27-korjaus (tuottaja renderöi itse 84–115,3 s ja katsoi arkit runs/kortti/k05p27/tark_01..04): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: K04:n kortin POV-lähikuva poissa; K05:n kortti poissa kokonaan; kävely laiturin päähän ja takaisin luonnollista tahtia (mitattu 1,7 ja 2,0 askelta/s,
+ennen 3,3); hän kauhoo vettä kasvoille polvillaan; pyyhe on kädessä selvä laskostuva pyyhe sinisellä raidalla. EI vielä hyvä: hän istuu polvia halaten n. 11 s
+(n. 94–105 s) lähes liikkumatta (Nikon "paikallaan useamman sekunnin" on yhä totta); nousussa n. 106 s näkyy läpikuultava haamuhahmo (ristihäivytys, kielletty);
+K04:n ovella hän ilmestyy puoliläpinäkyvänä; pään päällä pyyhe on valkoinen möykky ja nyrkit kaksi palloa; lopussa pyyhe on jäykkä laatta selässä repun päällä;
+hahmo on leveissä kuvissa pieni. Kortin aito kääntö K04:ssä odottaa keho.js-parametria (työn alla).
