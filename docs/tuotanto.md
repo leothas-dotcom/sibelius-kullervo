@@ -1197,3 +1197,7 @@ vuorotellen vasen ja oikea, ja syntyvät askeleen kohdalla (`katu.js` `jaljet`, 
 kortti vain pieni esine kädessä; lumi viidessä syvyystasossa, tuuli integroituna (hyppimisen syy: tuuli kerrottiin koko ajalla, joten suunnan vaihtuessa joka
 hiutale hyppäsi). EI vielä hyvä: koputtaessa (t640) hän seisoo sivuttain ja nyrkki on ilmassa ovesta poispäin, ovi on hänen takanaan; vertailussa (arkki_05) hän
 seisoo korttia koholla pitäen n. 6 s lähes liikkumatta, osan ajasta pienenä leveässä kuvassa. Liikkeenä katsomatta (vedos 2).
+
+**K08 viimeinen korjaus – tuottajan arvio (7.12. ilta, arkki `runs/kortti/k08p27/arkki_loppu_01.jpg` + `puolikuva_still.png` katsottu itse):**
+Kortin kuvapuoli ei enää näy katsojalle: hän nostaa kortin, katsojalle näkyy vain selkäpuoli (6.12., merkki, osoiterivit), puolikuva kasvoista (hymy, katse korttiin), kortti rintataskuun, käsi laskee. K08:n rivit [x].
+Tarkistettava täydellä nopeudella vedoksessa 2: polvillaan koivun juurella n. 4 s lähes sama asento (arkin rivit 4–5); tiedoston alun ankkuritaulukon kommentit eivät ole ajan tasalla tämän kierroksen osalta.
