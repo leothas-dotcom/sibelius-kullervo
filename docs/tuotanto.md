@@ -822,3 +822,8 @@ Päätökset:
 ### K16 v3 (tuottajan tarkastus 7.12., omat stillit runs/kortti/k16v3c): HYVÄKSYTTY POHJAKSI
 - Toimii: kantaa halot, polvistuu pesän ääreen, tikku syttyy ja sammuu fermaateissa, puhaltaa, tuli syttyy `ritardando_007`, valo kasvoilla tulee tulesta, lämmittelee käsiä, lopussa ikkuna ja ovi lämpiminä. Selvä teko ja tunne.
 - Viat: ulkokuva on tyhjä valkoinen taso (ei K05:n rantaa, järveä, laituria eikä metsää; lintumaiset pilviviivat), siirtymät ovessa ovat ristihäivytyksiä joissa haamukuva, puhallus on pinottuja valkoisia palloja, loppukuvassa savu ei näy, sisällä sama polviasento noin 35 s. Korjauskierros tuoreelle agentille (v4).
+
+### P26 (Niko 7.12., sanatarkasti): valo ja varjot
+"Miksi kullervonalla on musta pallo, jos hänellä on varjo? Mikä se musta pallo on hänen allaan? Mietipä muutenkin tarkalleen kaikki tämmöiset asiat, että miten valo kulkee, mitkä asiat tekee varjot ja mitkä asiat valaistuu mistäkin."
+- Vastaus: musta pallo oli `kortti.js`:n `piirraHahmo`n "kontaktivarjo": kiinteä tumma soikio (alfa 0,7) hahmon alla heittovarjon lisäksi, joka kohtauksessa. Virhe: kaksi varjoa yhdestä valosta. Tuottaja korjasi: tilalla pehmeä reunaton tummentuma (alfa 0,34, sulaa heittovarjon tyveen), nähty kuvasta `runs/kortti/varjo/t423.9.png`. Koskee kaikkia kohtauksia, koska piirto on yhteinen.
+- Uusi sääntö `docs/saannot.md` 13b (valo on looginen). Kriitikko tekee valotarkastuksen kaikista kohtauksista.

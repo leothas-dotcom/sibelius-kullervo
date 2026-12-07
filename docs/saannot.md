@@ -39,6 +39,11 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     maailman muutoksena inertialla, ei koko ruudun välähdyksenä.
 12. **`seek(t)` on puhdas aikafunktio.** Ei tilaa ruutujen välillä, ei `Math.random`, ei `Date`. Sama t = sama kuva.
 13. **Kamera siirtää, ei pyöri;** enintään 20 °/s. Syvyys ja parallaksi aina. Mikään ei ole täysin paikallaan.
+13b. **Valo on looginen** (Niko 7.12., `tuotanto.md` P26). Jokaisessa kuvassa on nimetty valonlähde (aurinko, kuu, tuli, ikkuna, lyhty) ja
+    sen paikka. Kaikki varjot lankeavat siitä poispäin samaan suuntaan ja samalla pituudella (matala valo = pitkä varjo, pilvinen tai pyry = ei
+    terävää heittovarjoa, vain pehmeä tummentuma kosketuskohdassa). Varjon heittää vain se, mikä on valon ja pinnan välissä, ja jokainen
+    maassa oleva esine heittää varjon samalla säännöllä kuin hahmo. Valaistu puoli on valon puolella; vastavalossa hahmo ja esineet ovat
+    tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
 14. "Postikortteja Suomesta" (Nikon suunnanmuutos 7.12., `tuotanto.md` P19): sisältö `docs/kasikirjoitus.md`, tyyli
