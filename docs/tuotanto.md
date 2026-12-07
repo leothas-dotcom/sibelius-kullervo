@@ -735,3 +735,12 @@ Päätökset:
   kasvojen suojaus puuskissa, etualan kivet ja varvut.
 - Viat (tuottaja): yön tulo on kova vaakapyyhkäisy (oranssi kaista alareunassa t190.2); t196.4 kortti hänen polviensa päällä, vaikka hän
   vasta hiipii sitä kohti; 215–217 seisoo käsi ojossa.
+
+### K13 v4 (tuottaja katsoi 7.12.: kontaktiarkki 404–415 s, t399.2, t409.9) – HYVÄKSYTTY
+- Korjattu ja nähty: varjo seuraa aurinkoa (pilven alla vain kosketusvarjo), huivi, hengityshöyry tahdin aluissa, kädet heiluvat kävellessä,
+  kortin lähikuva jossa peukalo ruudulle 7, uusi teko: polvistuu ja koskettaa jäätä, se halkeaa. t399.2 (hiutale kämmenellä, hymy) on kaunis kuva.
+- Halkeama on sidottu `rytmi_vaihto`-kanavan huippuun (~409,5), kaukorannan jää `matala_askel_021`:een. HUOM: kanava muuttui soitinkanavien
+  v2-ajossa 324 s:n jälkeen: ajoitus tarkistettava uudella datalla (AVOIN).
+- Avoimet: pilvet ovat pehmeiden läikkien jonoja (ei kauniita), järvessä tasaisia vaakakaistoja, halkeamaviivat jäykät.
+- YHTEINEN VIKA (tuottaja): pilvet ovat heikkoja kaikissa kohtauksissa (kupolit K10–K12, läikkäjonot K13). Tehdään yksi yhteinen pilvien
+  piirto `kortti.js`:ään ja otetaan käyttöön kaikissa: oma tehtävänsä, kun rakentajakierros on ohi.
