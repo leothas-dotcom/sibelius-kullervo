@@ -344,6 +344,7 @@ const kortti = teeKortti({
     const SCARFE = [0.5, 3.25, 130, 1, 2];
     const POCKET = [0.5, 2.7, 100, 1, 2], BOXHOLD = rn(BOXP, 100, 2);
     const cupP = (te) => rn([HOLEP[0] - 10, HOLEP[1] + 12], 105, 3);
+    V.BOXFL = [PILEc[0] + 62, PILEc[1] + 6]; V.BOXPL = [PILEc[0] - 22, PILEc[1] - 51]; V.tPick = tLog2 + 0.65;
     V.kE = kf([
       [t0 - 6, CE], [tArr + 0.1, CE], [tLay, LAYE], [tLay + 0.25, LAYE],
       [tKnee, HANDLE], [tD1, HANDLE],
@@ -354,15 +355,15 @@ const kortti = teeKortti({
       [tLog1 + 0.55, rn([PILEc[0] + PINO[3][0] - 10, PILEc[1] + PINO[3][1] - 16], 80, 2)],
       [tLog1 + 0.9, (t) => { const s = V.halko(3, t); return rn([s.Pb[0] - 8, s.Pb[1] - 4], 85, 2); }],
       [tLog2, (t) => { const s = V.halko(3, t); return rn([s.Pb[0] - 9, s.Pb[1] - 3], 85, 2); }],
-      [tLog2 + 0.3, KE([XH + 0.7 * HH, 790], 70, 0)],
+      [tLog2 + 0.4, rn([V.BOXPL[0] - 6, V.BOXPL[1] - 6], 80, 2)], [V.tPick, rn([V.BOXPL[0] - 6, V.BOXPL[1] - 6], 80, 2)],
       [tBox, KE([BOXP[0] - 6, BOXP[1] + 6], 90, 2)],
       [tStick, KE([BOXP[0] - 10, BOXP[1] - 6], 85, 2)],
       [tF1 - 0.4, KE(STRIKE_BACK, 80, 2)], [tF1, KE(STRIKE_HIT, 80, 2)],
       [tF1 + 0.6, holeE], [tF1e - 0.2, holeE],
-      [tF1e + 0.55, KE([BOXP[0] - 6, BOXP[1] + 6], 90, 2)], [tF2 - 0.4, KE(STRIKE_BACK, 80, 2)], [tF2, KE(STRIKE_HIT, 80, 2)],
+      [tF1e + 0.1, KE([BOXP[0] - 6, BOXP[1] + 6], 90, 2)], [tF2 - 0.3, KE(STRIKE_BACK, 80, 2)], [tF2, KE(STRIKE_HIT, 80, 2)],
       [tF2 + 0.6, holeE], [tF2e - 0.2, holeE],
-      [tF2e + 0.4, KE([BOXP[0] - 6, BOXP[1] + 6], 90, 2)], [tF3 - 0.4, KE(STRIKE_BACK, 80, 2)], [tF3, KE(STRIKE_HIT, 80, 2)],
-      [tF3 + 0.6, holeE], [tF3e - 0.35, holeE],
+      [tF2e + 0.1, KE([BOXP[0] - 6, BOXP[1] + 6], 90, 2)], [tF3 - 0.3, KE(STRIKE_BACK, 80, 2)], [tF3, KE(STRIKE_HIT, 80, 2)],
+      [tF3 + 0.6, holeE], [tF3 + 1.15, holeE],
       [tF3e + 0.5, FLOORE], [tRit + 0.5, FLOORE], [tRit + 1.8, RESTE],
       [tPalm - 0.1, palmE], [tClose - 1.4, palmE], [tClose - 0.9, HANDLE], [tClose, HANDLE], [tClose + 0.8, palmE],
       [tHands - 0.1, palmE], [tHands + 0.8, cupE], [tT27 - 0.3, cupE], [tT27 + 0.9, palmE],
@@ -388,8 +389,9 @@ const kortti = teeKortti({
     const ikk = (a, b, t) => smooth(a, a + 0.6, t) * (1 - smooth(b - 0.5, b, t));
     V.hankaus = (t) => ikk(tPalm + 0.9, tClose - 1.4, t) + ikk(tClose + 1.6, tHands - 0.3, t) + ikk(tT27 + 1.5, tScarf - 0.7, t) + smooth(tScarf + 2.4, tScarf + 3.0, t);
     // vartalo: eteen nojaus (0..1), kantapäille (0..1), kumartuminen puhaltamaan (0..1)
+    const tPick = V.tPick;
     V.lean = seq1([
-      [t0 - 6, 0.12], [tArr, 0.12], [tLay - 0.2, 0.85], [tLay + 0.4, 0.8], [tKnee, 0.5], [tOpenEnd, 0.55], [tLog1, 0.55], [tLog2, 0.55], [tTuohi, 0.5], [tBox, 0.35],
+      [t0 - 6, 0.12], [tArr, 0.12], [tLay - 0.2, 0.85], [tLay + 0.4, 0.8], [tKnee, 0.5], [tOpenEnd, 0.55], [tLog1, 0.55], [tLog2, 0.55], [tLog2 + 0.4, 0.85], [tPick, 0.85], [tBox - 0.1, 0.45], [tBox, 0.35],
       [tF1 - 0.3, 0.3], [tF1 + 0.6, 0.5], [tF1e, 0.5], [tF2 - 0.3, 0.3], [tF2 + 0.6, 0.5], [tF2e, 0.5], [tF3 - 0.3, 0.3], [tF3 + 0.6, 0.5], [tF3e - 0.2, 0.5],
       [tF3e + 0.9, 0.85], [tRit - 0.1, 0.9], [tRit + 0.6, -0.15], [tRit + 1.7, 0.0], [tPalm, 0.08], [tClose - 1.0, 0.1], [tClose - 0.3, 0.45], [tClose + 0.6, 0.1], [tHands, 0.1], [tScarf, 0.0], [tT28 + 10, 0.06],
     ]);
@@ -412,6 +414,8 @@ const kortti = teeKortti({
     };
     V.ovi = (t) => smooth(tIn + 0.08, tIn + 1.0, t);                    // oven aukeaminen
     V.tikkuUlos = [tF1e, tF2e];
+    // tulitikkurasia ja tikut: rasia on halkopinon päällä (kulkee kantamuksen mukana), käsi nostaa sen (tPick), tikku nousee rasiasta käteen (a, d), palanut tikku pudotetaan pesään (rel) ja jää makaamaan
+    V.stk = [{ a: tBox + 0.1, d: 0.5, rel: tF1e - 0.2, tf: tF1, dx: 5, dy: 28, ang: 0.5 }, { a: tF1e + 0.15, d: 0.28, rel: tF2e - 0.2, tf: tF2, dx: 16, dy: 26, ang: -0.35 }, { a: tF2e + 0.1, d: 0.28, rel: tF3 + 1.15, tf: tF3, dx: 8, dy: 18, ang: 0.2 }];
     // siirtymät ovessa ilman kaksoiskuvaa: sisään kamera ajaa pimeään oviaukkoon, musta täyttää kuvan ja sisäkuva nousee pimeästä (silmä tottuu);
     // ulos sisäkuva sulaa oviaukon lämpimään valoon, jonka läpi ulkokuva (ajettuna oviaukkoon) avautuu. Ei ristihäivytystä kahden kuvan välillä.
     const poisKaikki = (t) => 1 - smooth(tT28 + 0.2, tT28 + 0.3, t);
@@ -694,6 +698,16 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   const esVarjo = (o, piirra) => { const h0 = K.valo.heitto; K.valo.heitto = heittoPois(o.x); K.heittoVarjo(g, { ...o, voima: (o.voima ?? 1) * (0.2 + 0.8 * warm) }, piirra); K.valo.heitto = h0; };
   const Q = (pts, fill, line, lw = 1.6) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = lw; g.stroke(); } };
   const kehoPos = kehoK(HI, 1, T.pose), GE = [T.x + kehoPos.otteet.E[0], T.y + kehoPos.otteet.E[1]], GT = [T.x + kehoPos.otteet.T[0], T.y + kehoPos.otteet.T[1]];
+  // tulitikut: rasia nousee pinon päältä käteen (tPick), siirtyy kaukokäteen (tBox), tikku nousee rasiasta käteen, palanut tikku putoaa pesään (ballistinen) ja jää makaamaan
+  const boxP = (() => { const u = smooth(V.tBox - 0.1, V.tBox + 0.35, t); return [lerp(GE[0] + 3, GT[0], u), lerp(GE[1] + 4, GT[1], u)]; })();
+  const stkN = V.stk.reduce((n, s, i) => (t >= s.a ? i : n), -1);
+  const stkG = 2400, stkH = V.LS * 0.5 + 2;
+  const stkFall = (s) => { const u = t - s.rel, uL = Math.sqrt(2 * s.dy / stkG), k = Math.min(1, u / uL); return { c: [HOLEP[0] - V.dS[0] * V.LS * 0.5 + s.dx * k, HOLEP[1] - V.dS[1] * V.LS * 0.5 + 0.5 * stkG * Math.min(u, uL) ** 2], ang: -0.12 + (s.ang + 0.12) * k }; };
+  const stkLine = (c, ang, brn) => { const d = [Math.cos(ang), Math.sin(ang)], p0 = [c[0] - d[0] * stkH, c[1] - d[1] * stkH], p1 = [c[0] + d[0] * stkH, c[1] + d[1] * stkH];
+    g.strokeStyle = brn ? '#3A2C20' : '#D9C594'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
+    g.fillStyle = brn ? '#3A2C20' : '#B0392C'; g.beginPath(); g.arc(p1[0], p1[1], 3.3, 0, 7); g.fill(); return p1; };
+  const stkFlame = (tp) => { if (tik > 0.01) { liekki(g, tp[0], tp[1] - 2, 0.13 * HH * (0.7 + 0.3 * tik), 0.38 * HH * tik * (1 + 0.1 * Math.sin(phV * 3)), 2 * Math.sin(phV * 2.1), 1); V._tikkuP = [tp[0], tp[1] - 8]; } };
+  V._tikkuP = null;
   // --- taustataso (parallaksi 0.78): seinä, ikkuna, penkit ---
   cam(0.78);
   g.fillStyle = '#586B80'; g.fillRect(-800, -600, 3600, 1700);
@@ -783,6 +797,11 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
     const cur = clamp(tlk * 3.3 + kf, 0, 1), tx = tu.c[0], ty = tu.c[1];
     g.save(); g.translate(tx, ty); g.rotate(-0.1 - 0.5 * cur); tuohiRulla(g, cur);
     g.restore(); } }
+  V.stk.forEach((s, i) => {                                              // palaneet tikut: putoavat pesään ja jäävät makaamaan halkojen päälle
+    if (t < s.rel) return;
+    const f = stkFall(s), tp = stkLine(f.c, f.ang, true);
+    if (i === stkN) stkFlame(tp);
+  });
   if (tlk > 0.01) { const tu = V.tuohi(t); liekki(g, tu.c[0] + 2, tu.c[1] + 2, 12 * (0.6 + tlk), 26 * (tlk / 0.3) * (1 + 0.15 * Math.sin(phV * 2)), 2 * Math.sin(phV * 1.3), clamp(tlk * 3, 0, 1)); }
   if (kf > 0.01) {
     const n = 5;
@@ -826,18 +845,20 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
     halko(g, (s.Pb[0] + s.Pt[0]) / 2 + sh[0], (s.Pb[1] + s.Pt[1]) / 2 + sh[1], LLpx, 0.045 * ZP, Math.atan2(s.Pt[1] - s.Pb[1], s.Pt[0] - s.Pb[0]), -1, k + 1, 0);
   }
   { const tu = V.tuohi(t); if (!tu.sisalla) { g.save(); g.translate(tu.c[0] + sh[0], tu.c[1] + sh[1]); g.rotate(-0.1); tuohiRulla(g, 0); g.restore(); } }
-  // tulitikkurasia: kaukokädessä rinnan edessä (tBox .. fermaatti_031:n loppu), sen jälkeen lattialla pinon vieressä
-  if (t >= V.tBox - 0.2 && t < V.tF3e + 0.35) {
-    g.save(); g.translate(GT[0], GT[1]); g.rotate(-0.15); g.fillStyle = '#C9A55A'; g.fillRect(-11, -7, 23, 15); g.fillStyle = '#6B4A2A'; g.fillRect(-11, -2, 23, 4); g.fillStyle = '#E8D7A0'; g.fillRect(-11, 5, 23, 2); g.restore();
-  } else if (t >= V.tF3e + 0.35) { const bx = V.PILEc[0] + 62, by = V.PILEc[1] + 6; g.fillStyle = '#C9A55A'; g.fillRect(bx - 11, by - 8, 23, 12); g.fillStyle = '#6B4A2A'; g.fillRect(bx - 11, by - 4, 23, 3); }
-  // tikku (kädessä): kolme tikkua; liekki syttyy raapaisun hetkellä
-  const tikkuNak = (t >= V.tBox + 0.3 && t < V.tF1e + 0.4) || (t >= V.tF1e + 0.7 && t < V.tF2e + 0.4) || (t >= V.tF2e + 0.55 && t < V.tF3 + 1.2);
-  V._tikkuP = null;
-  if (tikkuNak) {
-    const tip = [GE[0] + V.dS[0] * V.LS, GE[1] + V.dS[1] * V.LS], poltettu = tik > 0.01 || t > V.tF1e - 0.4;
-    g.strokeStyle = poltettu ? '#3A2C20' : '#D9C594'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(GE[0] - 4 * V.dS[0], GE[1] - 4 * V.dS[1]); g.lineTo(tip[0], tip[1]); g.stroke();
-    g.fillStyle = tik > 0.01 ? '#3A2C20' : '#B0392C'; g.beginPath(); g.arc(tip[0], tip[1], 3.3, 0, 7); g.fill();
-    if (tik > 0.01) { liekki(g, tip[0], tip[1] - 2, 0.13 * HH * (0.7 + 0.3 * tik), 0.38 * HH * tik * (1 + 0.1 * Math.sin(phV * 3)), 2 * Math.sin(phV * 2.1), 1); V._tikkuP = [tip[0], tip[1] - 8]; }
+  // tulitikkurasia: lattialla pinon vieressä (sisäkuvan alusta tPick:iin, käsi nostaa sen), sitten kädessä (etukerros hahmon jälkeen), lopuksi lattialla
+  if (t >= V.tIn + 1.6 && t < V.tPick) { const bx = V.BOXPL[0] + sh[0], by = V.BOXPL[1] + sh[1]; g.fillStyle = '#C9A55A'; g.fillRect(bx - 11, by - 6, 23, 12); g.fillStyle = '#6B4A2A'; g.fillRect(bx - 11, by - 2, 23, 3); }
+  if (t >= V.tF3e + 0.35) { const bx = V.BOXFL[0], by = V.BOXFL[1]; g.fillStyle = '#C9A55A'; g.fillRect(bx - 11, by - 8, 23, 12); g.fillStyle = '#6B4A2A'; g.fillRect(bx - 11, by - 4, 23, 3); }
+  // tikku (kädessä, kun se on noussut rasiasta): liekki syttyy raapaisun hetkellä; ennen sitä tikku nousee rasiasta etukerroksessa (hahmon jälkeen)
+  V._stkEmerge = null;
+  if (stkN >= 0 && t < V.stk[stkN].rel) {
+    const s = V.stk[stkN], ue = smooth(s.a, s.a + s.d, t);
+    if (ue < 1) V._stkEmerge = { grip: [lerp(boxP[0] - V.dS[0] * V.LS, GE[0], ue), lerp(boxP[1] - V.dS[1] * V.LS - 4, GE[1], ue)], brn: false };
+    else {
+      const tip = [GE[0] + V.dS[0] * V.LS, GE[1] + V.dS[1] * V.LS], poltettu = t >= s.tf + 0.02;
+      g.strokeStyle = poltettu ? '#3A2C20' : '#D9C594'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(GE[0] - 4 * V.dS[0], GE[1] - 4 * V.dS[1]); g.lineTo(tip[0], tip[1]); g.stroke();
+      g.fillStyle = poltettu ? '#3A2C20' : '#B0392C'; g.beginPath(); g.arc(tip[0], tip[1], 3.3, 0, 7); g.fill();
+      stkFlame(tip);
+    }
   }
   // hahmo
   // hahmo omalle kanvaalle: tulen vastainen puoli (selkä, reppu) tummuu etäisyyden mukaan, tulen puoli lämpenee (valo vain pesän suulta)
@@ -853,6 +874,11 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
     const wm = hg.createRadialGradient(q[0], q[1], 0, q[0], q[1], 420 * hm.a); wm.addColorStop(0, `rgba(255,170,90,${0.2 * warm})`); wm.addColorStop(1, 'rgba(255,170,90,0)');
     hg.fillStyle = wm; hg.fillRect(0, 0, W, Hh); hg.globalCompositeOperation = 'source-over'; }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(IC.h, 0, 0); g.restore();
+  // etukerros: rasia kädessä (nostettu lattialta tPick, siirtyy kaukokäteen tBox) ja tikku, joka nousee rasiasta
+  if (V._stkEmerge) { const e = V._stkEmerge, c = [e.grip[0] + V.dS[0] * (V.LS * 0.5 - 2), e.grip[1] + V.dS[1] * (V.LS * 0.5 - 2)]; stkLine(c, -0.12, false); }
+  if (t >= V.tPick && t < V.tF3e + 0.35) {
+    g.save(); g.translate(boxP[0], boxP[1]); g.rotate(-0.15); g.fillStyle = '#C9A55A'; g.fillRect(-11, -7, 23, 15); g.fillStyle = '#6B4A2A'; g.fillRect(-11, -2, 23, 4); g.fillStyle = '#E8D7A0'; g.fillRect(-11, 5, 23, 2); g.restore();
+  }
   Object.assign(K.valo, v0);
   const suu = [T.x + kehoPos.suuKuva[0], T.y + kehoPos.suuKuva[1]];
   // valot: kerrotaan viileä sisäilma, lisätään lämmin pesästä ja tikusta
