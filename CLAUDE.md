@@ -71,3 +71,8 @@ yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.
 
 ## Ympäristö
 Windows 11, PowerShell. Python `.venv\Scripts\python.exe` (uv), Node, ffmpeg. Yksi renderi kerrallaan (yhteinen näytönohjain).
+
+## Git (Niko 7.12.2026: repo estää tiedon katoamisen)
+Paikallinen repo, haara `main`. Tuottaja commitoi jokaisen vaiheen jälkeen: ennen kuin agentti saa muokata tiedostoja, kun agentin työ on
+tarkastettu, ja ennen jokaista yhdistämistä, siirtoa tai poistoa. Agentit eivät commitoi. Ei pushia ilman Nikon pyyntöä.
+Varmuuskopiotiedostoja ei tehdä: vanha versio haetaan gitistä.
