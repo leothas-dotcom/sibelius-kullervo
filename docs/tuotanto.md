@@ -600,3 +600,9 @@ Tuottajan päätös ja toteutus (7.12.2026):
 - Kuunteluopas 6.6: Peattie 1996 luku 3 luettu kokonaan, soittimet jaksoittain. Tutkija 2 (Tawaststjerna, Tarasti, Goss) kesken.
 - Avainkohtaus: K01 hyväksytty stilleistä. K02 v2 HYLÄTTY (kävelee pyörän läpi, vene laiturin vieressä, kortti kuvaikkunana, ei naurua, käsi lanteella). Uusi lavastus annettu: huitoo etääntyvälle veneelle, korttilähikuva maiseman edessä, nauru aallossa, käsi tangolla (stillit runs/kortti/k02v3).
 - AUKI: käsikirjoitus yhdeksi puhtaaksi versioksi + soitintiedot (6.6) kohtauksiin; muut 19 kohtausta odottavat K02:n hyväksyntää.
+
+### Valvontakierros 3 (7.12.2026, tuottaja)
+- **Käsikirjoitus puhtaaksi: TEHTY.** `docs/kasikirjoitus.md` versio 3 "Kortti kotoa" on ainoa versio (commit 5be16c1). Joka kohtauksessa rivi SOI (kuunteluopas §6.6) ja haluaa · tekee · este · tunne.
+- **Tutkija 2: TEHTY**, kuunteluopas §6.7. Uutta: klarinettikaanon ja oboen triolit/sekstolit kehittelyn alussa (Tarasti, Barnett), lopun fanfaari puupuhaltimilla ja vaskilla (Tawaststjerna s. 112). Ristiriidat kirjattu ratkaisematta. Esteet: Tawaststjerna I vaatii archive.org-lainauksen (kirjautuminen: Nikon asia), Goss 2003 ja core.ac.uk Cloudflare-varmennuksen takana (ei kierretä). Patarummuista ja tahtilajista ei tietoa missään luetussa lähteessä.
+- **K02 v3 (stillit `runs/kortti/k02v3`, tuottaja katsonut):** huitominen veneelle ja koko ruudun korttikuva maiseman edessä TOIMIVAT (peukalo ruudussa 1, ruutu = sama maisema). Viat: (a) käsi–tanko-lähikuva on karkea (laatikkokäsi, jättihiha) → korvataan puolikuvalla, jossa hän tarttuu pyörään; (b) aallon roiske on hiekanvärinen kasa → veden väri ja muoto; (c) nauru on hymy. Liike katsottu vain kontaktiarkista.
+- **Seuraavaksi:** rakentajat kohtaus kerrallaan käsikirjoitus v3:n mukaan, kolme rinnakkain, eri tiedostot. Ensin K03, K04, K05 ja K02:n korjaukset.
