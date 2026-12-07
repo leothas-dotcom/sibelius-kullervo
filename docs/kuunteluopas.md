@@ -281,6 +281,22 @@ Ei löytynyt mistään luetusta lähteestä: patarummut ja trumpetit I osassa (T
 - Ondine/Segerstam-vihko (Murtomäki), Ondine/Lintu-vihko, LSO Live (Davis): luettu, mutta I osan soitinnuksesta vain yleiskuvaus (ei tahtinumeroita).
 - Tutkijan 2 lataamat tiedostot: vain väliaikaisia tekstejä `build/t2/` (vihot ja Ercsey-Ravasz); ei lisäyksiä `docs/references/`-kansioon.
 
+**Tawaststjerna I s. 107–114 luettu kokonaan (tuottaja 7.12.2026, archive.org-laina Nikon tunnuksella; aiemmin vain katkelmat).**
+Yllä olevat Tawaststjerna-rivit pitävät. Kokonaan luettuna tarkentuu:
+- **Lopun fanfaari kuuluu koodaan, ei kertauksen alkuun.** Teksti kulkee järjestyksessä: C-duuri (puupuhaltimet) → E-duuri (puupuhaltimet)
+  → modulaatio e-molliin ja kertaus alkaa → "osan lopussa" pääteema fanfaarimaisesti PUUPUHALTIMILLA JA VASKILLA (s. 112). Siis §6.1:n
+  "vasket ja puupuhaltimet" koskee koodaa (meillä K19, `subito_f_024` →), ja kertauksen alku on Peattien mukainen (kuten esittely).
+  **Ristiriita ratkaistu.**
+- **Torvikutsu palaa kertauksessa yksinkertaisempana ja majesteettisempana, runosävelmän tapaan**; nuottiesimerkin merkintä on 1. viulut,
+  mf cantabile; sävellaji e-molli, mutta painopiste vajoaa suuren sekunnin D:lle (s. 111). Täsmää Peattieen (sivuteema e-mollissa
+  jousilla kertauksessa) → K16–K17: torven laulu on nyt jousilla, leveämpi ja rauhallisempi.
+- **Kehittelyn kaanon käyttää vain pääteeman alkuaihetta**, ei sen jatkoa (s. 111, vertaa Brucknerin 3. sinfoniaan).
+- **Sibeliuksen oma kuvaus I osasta** (Tawaststjernan referoimana, s. 110): yleiskuva Kullervosta leveillä siveltimenvedoilla,
+  ilman dramaattisia yksityiskohtia. Kalevalan Kullervolla on "sinisukat" ja kultainen tukka (s. 109): hahmomme siniset sukat ja keltainen tukka ovat lähteessä.
+- **Yleispiirteet** (s. 108): ostinatot, pitkät urkupisteet, modaalinen sävy, tumma sointiväri, huippujen eeppinen luonne.
+- **Ei ratkennut:** torven painotusten määrä (kaksi vai neljä) ja päätösteeman soitin: Tawaststjerna ei käsittele kumpaakaan.
+  Patarumpuja, trumpetteja tai tahtilajia I osassa ei mainita.
+
 ## 7. Teemakirja (teemat 0–9: motiivi, tunne, kuvan vastine; entinen docs/kuunteluopas.md §7)
 Lähtökohta on Sibeliuksen musiikki ja sitä koskeva tutkimus (`docs/tutkimus/teemat_kirjallisuus.md`,
 `teemat_paluut.md`), ei yksittäinen Kalevalan säe. Kalevala (runot 31–36, luettu kokonaan) on tässä vain todiste
