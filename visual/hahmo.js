@@ -119,7 +119,7 @@ export function piirraKasvot(ctx, o = {}) {
   if (hu > 0) {   // huuto vetaa myos kulmat, posket ja sieraimet mukaan (yksi parametri); ilmeen omat arvot jaavat, jos ne ovat voimakkaampia
     e.kulmaSisa = lerp(e.kulmaSisa, Math.min(e.kulmaSisa, -0.75), hu);
     e.kulmaKurtistus = Math.max(e.kulmaKurtistus, 0.85 * hu);
-    e.poskiJannitys = Math.max(e.poskiJannitys, 0.6 * hu);
+    // posken ryppyviivaa ei pakoteta (vanhensi kasvot huudossa, tuottaja 7.12.2026): ilmeen oma poskiJannitys jää voimaan
     e.alaluomiJannitys = Math.max(e.alaluomiJannitys, 0.5 * hu);
     e.sieraimet = Math.max(e.sieraimet, 0.6 * hu);
     e.ylahuuliNosto = Math.max(e.ylahuuliNosto, 0.5 * hu);

@@ -51,10 +51,10 @@ const HAHMO_H = 220, PH = HAHMO_H / 7.5;                   // hahmon korkeus vii
 const REITTI = { x0: 2000, x1: LAKI.x + 10 };             // nousu oikealta rinteeltä laelle
 const ZOOM = { juoksu0: 1.2, juoksu1: 1.7, keski: 2.6, puoli: 7.0, yli: 2.0, loppu: 1.75 };
 const PORO = { h: 46, n: 30, nopeus: 55, kohde: [560, 700, 830], pysahdys: 0.9, paa: 0.35 };
-const HUUTO_ILME = { ...ILMEET.paatos, huuto: 1, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35, suuKaari: 0.35, kulmaKurtistus: 0.2, kulmaSisa: 0.1, luomiAukko: 0.62, katseY: -0.45, poskiJannitys: 0.7 };
+const HUUTO_ILME = { ...ILMEET.paatos, huuto: 0.8, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35, suuKaari: 0.35, kulmaKurtistus: 0.1, kulmaSisa: 0.1, luomiAukko: 0.7, katseY: -0.1, poskiJannitys: 0, alaluomiJannitys: 0, leuanTyonto: 0, nyokkays: 0 };
 const JUOKSU_ILME = { ...ILMEET.paatos, suuAukko: 0.22, suuKaari: 0.2, kulmaKurtistus: 0.1, katseY: -0.15 };
 const LINTU = { kupu: '#F1E7D4', kupuV: '#C9B79B', selka: '#6B4A38', selkaV: '#4A3329', pyrsto: '#2E2428', nokka: '#2A2228', silma: '#1E1A20' };
-const KAIKU = { kesto: 1.6, nopeus: 20, r0: 2.5 };         // renkaan lähtösäde ja nopeus (viitetason px/s; puolikuvassa zoom ~7)
+const KAIKU = { kesto: 1.6, nopeus: 26, r0: 4 };         // renkaan lähtösäde ja nopeus (viitetason px/s; puolikuvassa zoom ~7)
 const SIIPI = { kerroin: 65, kulma0: 175, ala: 240, ylos: 110 };   // siiven suunta asteina: lepo 175 (taakse), ylös 110, alas 240
 
 // ---------------- juoksusykli (keho.js:n kavely ei riitä: ei lentovaihetta, kädet suorina) ----------------
@@ -237,13 +237,15 @@ function piirra(K, t, S, V) {
       for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT', 'zE']) a[k] = base[k];
     }
     // rinta aukeaa (ennakko) ja huuto huipussa
-    const nousu = smooth(V.ff.alku + 0.4, V.tH, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + 1.2, t));
+    // henkäys (ennakko): rinta nousee, pää taakse; sitten ylävartalo eteen huutoon, molemmat kädet torveksi suun ympärille
+    const henk = smooth(V.ff.alku + 0.4, V.tH - 0.9, t) * (1 - smooth(V.tH - 0.9, V.tH - 0.25, t));
     const huuto = smooth(V.tH - HUUTO.sisaan, V.tH, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + HUUTO.ulos, t));
+    const kadet = smooth(V.tH - 1.0, V.tH - 0.3, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + 1.0, t));
     const hk = 0.03 * V.henki(t);
-    // rinta aukeaa: keho.js:n 'nousu'-muuntimen luvut suoraan (muunnin korvaisi myös ilmeen, joten huudon ilme jäisi pois)
-    { const q = nousu; a = { ...a, s1: a.s1 + q, s2: a.s2 - 9 * q, kaula: a.kaula - 8 * q, paa: a.paa - 14 * q, olkaEteen: (a.olkaEteen || 0) - 0.1 * q, olat: (a.olat || 0) - 0.04 * q,
-      lx: a.lx + 0.16 * q, ly: a.ly + 0.06 * q, vE: [a.vE[0] - 12 * q, a.vE[1] - 10 * q, a.vE[2]], vT: [a.vT[0] + 7 * q, a.vT[1] - 6 * q, a.vT[2]], kE: lerp(a.kE, 0, q), kT: lerp(a.kT, 0, q) }; }
-    if (kLev > 0.5) a = { ...a, paa: a.paa - 14 * huuto, kaula: a.kaula - 6 * huuto, s2: a.s2 - 6 * huuto - 40 * hk };
+    { const q = henk; a = { ...a, s1: a.s1 + q, s2: a.s2 - 9 * q, kaula: a.kaula - 8 * q, paa: a.paa - 14 * q, olkaEteen: (a.olkaEteen || 0) - 0.1 * q, olat: (a.olat || 0) - 0.04 * q,
+      lx: a.lx + 0.16 * q, ly: a.ly + 0.06 * q }; }
+    if (kLev > 0.5) a = { ...a, s1: a.s1 + 8 * huuto, s2: a.s2 + 14 * huuto - 40 * hk, kaula: a.kaula + 2 * huuto, paa: a.paa + 4 * huuto, lx: a.lx + 0.2 * huuto };
+    if (kadet > 0.001) a = { ...a, ikE: [0.5 + 0.1 * huuto, 6.0 - 0.1 * huuto, 95, kadet], ikT: [0.72 + 0.1 * huuto, 6.2 - 0.1 * huuto, 100, kadet], kE: lerp(a.kE, 4, kadet), kT: lerp(a.kT, 4, kadet) };
     if (huuto > 0.01) a = { ...a, ilme: sekoitaIlme(typeof a.ilme === 'string' ? ILMEET[a.ilme] : a.ilme, HUUTO_ILME, huuto) };
     // katse alas tokkaan, nyökkäys kutakin poroa kohti, katse aurinkoon
     const alas = smooth(V.ff.loppu + 0.5, V.poroT[0] - 0.35, t) * (1 - smooth(V.poroT[2] + 0.2, V.poroT[2] + 1.4, t));
@@ -259,8 +261,8 @@ function piirra(K, t, S, V) {
       const u = (t - te) / KAIKU.kesto;
       if (u < 0 || u > 1) return;
       const rad = KAIKU.r0 + KAIKU.nopeus * (t - te);
-      c.save(); c.translate(r.suu[0] - 0.5, r.suu[1]); c.globalAlpha = 0.9 * (1 - u) * smooth(0, 0.08, u);
-      c.strokeStyle = '#FFF2D2'; c.lineCap = 'round'; c.lineWidth = Math.max(0.15, 0.7 * (1 - u));
+      c.save(); c.translate(r.suu[0] - 0.5, r.suu[1]); c.globalAlpha = 1.0 * (1 - u) * smooth(0, 0.08, u);
+      c.strokeStyle = '#FFF2D2'; c.lineCap = 'round'; c.lineWidth = Math.max(0.3, 1.6 * (1 - u));
       c.beginPath(); c.arc(0, 0, rad, Math.PI - 0.62, Math.PI + 0.55); c.stroke(); c.restore();
     });
   });
