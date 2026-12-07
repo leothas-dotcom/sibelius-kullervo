@@ -54,7 +54,7 @@ const LEV = 40, PAK = 8, YK = 20;                        // lankun leveys, paksu
 const ASKEL = 4.4 * HK / 7.5;                            // kävelysyklin (2 askelta) pituus
 const STEP = ASKEL / 2;                                  // yksi askel (u-yksikköä)
 const PAA = HK / 7.5;                                    // pään mitta
-const ZOOM = { laaja: 1.35, kulku: 2.1, puoli: 4.4, matala: 3.4, ponnistus: 5.0, loppu: 4.0 };   // jalat tai kädet aina rajauksessa (Niko 7.12.)
+const ZOOM = { laaja: 1.35, kulku: 2.1, puoli: 3.8, matala: 3.4, ponnistus: 5.0, loppu: 4.0 };   // jalat tai kädet aina rajauksessa (Niko 7.12.)
 const POLKU = [[-2600, 0.50], [420, 1.05], [640, 1.3], [820, 2.0], [1000, 3.5], [1180, 6], [1350, 10], [1500, 17]];   // kulkee vinosti syvyyteen: lankut kapenevat
 const TYYPIT = ['halkeaa', 'keikahtaa', 'uppoaa', 'ponnahtaa', 'katkeaa', 'kelluu'];
 const HORJ = [-0.8, 1, 0.7, -1, 0.9, -0.6];              // horjahduksen suunta (+ eteen) lankun tavan mukaan
