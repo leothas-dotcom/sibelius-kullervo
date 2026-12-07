@@ -1330,3 +1330,12 @@ Korjattu (tuottaja itse, `k03.js`): tähystys (65,0–67,8 s) tehty suorilla niv
 ### P37 – Niko (7.12. yö, sanatarkasti; kuva: K04 hahmo astuu junan ovesta, puolet vartalosta oven mustan suorakulmion takana, jalka ilmassa pyörien edessä)
 "Junasta ulos astuminen on rikki. Tarvitaanko sitä?"
 Päätös ja korjaus (tuottaja, `k04.js`): ulosastumista ei tarvita → poistettu (`ULOS_LAITURILLE = false`). Hän nousee ja kävelee ovelle ikkunoiden takana, laaja kuva päättyy seisovaan junaan ja tyhjään laituriin (heinä ja lanka värisevät). Käsikirjoitus K04 päivitetty. Katsottu `runs/kortti/p30/k04_loppu.jpg` (2 ruutua/s, 83–88,9 s).
+
+### P38 (Niko 7.12.2026, kuvakaappaus K05: istuu laiturin reunalla, käsi ojossa kämmen ylös)
+> "Miksi jalat on vedessä? Onko hän uimassa? Mitä hän tekee? ei selviä. Olisiko parempi istua penkillä?"
+
+Syy: vesiraja on y 700 ja jalkataso y 722, eli kengät olivat oikeasti 22 px vedenpinnan alla (kommentti väitti muuta). Ojennettu kämmen näytti tarjottimelta, ei laululta.
+Päätös (tuottaja): kyllä, penkki. Laiturin päähän selkänojaton lankkupenkki; hän pesee kasvot polvillaan penkin edessä, istuu taakse penkille jalat kannella ja laulaa.
+Käsi nousee polvelta vain vähän melodian mukana. Neljä aksentoitua terssiä ovat nyt neljä laulettua aksenttia (suu, rinta, pää, käsi), eivät pisaroita veteen:
+penkiltä pisara putoaisi syliin. Nousu penkiltä: jalat ovat jo kannella, käsi tukee penkkiin. Paluukävely 2 askelta (oli 3). Käsikirjoitus K05 päivitetty.
+Tarkastettu: pätkä 92,6–107,4 s kontaktiarkista (2,5 ruutua/s) ja yksi ruutu täysikokoisena (103,6 s). Talvi (K16) ennallaan, ei tarkastettu tässä.
