@@ -1346,3 +1346,9 @@ Tarkastettu: pätkä 92,6–107,4 s kontaktiarkista (2,5 ruutua/s) ja yksi ruutu
 Syy: K05 piirsi pyyhkeen päälle omat irtokätensä (lapio + neljä tikkua, peukalo molemmissa samalla puolella), eivät hahmon käsiä.
 Korjaus: pyyhekädet piirretään nyt keho.js:n `piirraKasi`-funktiolla (sama käsi kuin hahmolla, ote-muoto, peukalot vastakkaisilla puolilla, ranne hihan päässä).
 Tarkastettu 1,5x-rajauksista 110,0 / 110,7 / 112,1 / 114,5 s: kädet ovat nyrkkiotteessa pyyhkeen reunalla. Auki: nyrkit ovat vähän kookkaat ja kulmikkaat; kuuluu käsien uudelleensuunnitteluun.
+
+### P40 (Niko 7.12.2026)
+> "Kullervo on edelleen paikallaan kenraalipaussin aikana? Mieti, mitä dramaturgisesti kenraalipaussin aikana voisi tapahtua? Mitä kamera tekee? Tarvitseeko häntä näyttää?"
+
+Tuottajan tulkinta: kyse on K21:n tauoista (mitattu 731,7–735,6 / 741,7–745,7 / 752,0–753,9 s), joissa käsikirjoitus käskee "tauoissa mikään ei liiku paitsi hänen höyrynsä" ja koodi pysäyttää hengitysajan. Sama periaate K18:ssa (hiljaisuus_002–007).
+Ehdotus Nikolle (ei vielä toteutettu, odottaa vastausta): tauossa musiikki pysähtyy, aika ei. Tauossa ei näytetä häntä kokonaisena, vaan se, mitä hän katsoo tai minkä hän jättää; kamera kulkee tauon läpi pysähtymättä.
