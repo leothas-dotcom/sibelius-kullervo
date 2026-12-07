@@ -221,7 +221,8 @@ const kortti = teeJarviKortti({
   lisaEtu(K, t, S, V) {
     // kädet ja kortti ruututasolla
     if (!K._korttiPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === KORTTI_D || n0(D); K._korttiPatch = true; }
-    const u = smooth(V.lasku0, V.lasku1, t);                                   // 0 = kortti kädessä, 1 = lasketttu alas
+    const u = smooth(V.lasku0, V.lasku1, t);                                   // 0 = kortti kädessä, 1 = lasketttu alas (kuva-ala tyhjä)
+    const sl = clamp((t - V.lasku0) / (V.lasku1 - V.lasku0), 0, 1);            // lineaarinen aika: lasku kiihtyy nollasta yhtenä liikkeenä
     if (u >= 1) return;
     const isku = S.ennakoi([V.tuuliA], t, { ennen: 0.12, jalkeen: 1.1, muoto: 'kosini' });
     const puri = S.ennakoi([V.tuuliA], t, { ennen: 0.05, jalkeen: 0.6, muoto: 'kosini' });
@@ -229,8 +230,8 @@ const kortti = teeJarviKortti({
     K.maailma(KORTTI_D, (c) => {
       const harso = 0.84 * (1 - smooth(0.05, 0.8, u));
       c.fillStyle = '#0D1524'; c.globalAlpha = harso; c.fillRect(-10, -10, 1940, 1100); c.globalAlpha = 1;
-      const nosto = u * u * (3 - 2 * u);
-      const o = { x: KORTTI_KESKI[0] + 16 * isku + 3 * Math.sin(el * 2.1), y: KORTTI_KESKI[1] - 10 * isku + 2.5 * Math.sin(el * 1.7 + 1) + nosto * 820,
+      const nosto = sl * sl;                                                    // paikka = aika^2: ei pysähdy, ulkona ennen u = 1 (kortti+kädet 1150 px alas)
+      const o = { x: KORTTI_KESKI[0] + 16 * isku + 3 * Math.sin(el * 2.1), y: KORTTI_KESKI[1] - 10 * isku + 2.5 * Math.sin(el * 1.7 + 1) + nosto * 1150,
         leveys: KORTTI_LEVEYS, kulma: -0.012 + 0.055 * isku + 0.004 * Math.sin(el * 1.3), valittu: 1, puristus: puri };
       // Valo kädessä ja kortissa = sama määrä kuin maiseman harsossa (Lv = 1 - harso/0,84): ennen valoa viileä ja tumma (luettava),
       // valon noustessa lämpenee ja kirkastuu valon puolelta (valo.kohti = vasen ylä). Piirto omaan puskuriin, sävy vain niiden päälle.
@@ -240,9 +241,9 @@ const kortti = teeJarviKortti({
       const b = BUFK.getContext('2d');
       b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, BUFK.width, BUFK.height);
       b.setTransform(m);
-      piirraKortinKadet(b, { ...o, vaihe: 'taka' });
+      piirraKortinKadet(b, { ...o, vaihe: 'taka', v3: true });
       piirraKorttiEsine(b, o);
-      piirraKortinKadet(b, { ...o, vaihe: 'etu' });
+      piirraKortinKadet(b, { ...o, vaihe: 'etu', v3: true });
       b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop';
       const Lk = K.valo.kohti, R = 0.5 * KORTTI_LEVEYS * m.a;
       const px = m.a * KORTTI_KESKI[0] + m.c * KORTTI_KESKI[1] + m.e, py = m.b * KORTTI_KESKI[0] + m.d * KORTTI_KESKI[1] + m.f;

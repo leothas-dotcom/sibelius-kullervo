@@ -281,6 +281,7 @@ export function piirraKortinKadet(c, o) {
   const { x = 0, y = 0, leveys: W = 600, kulma = 0, valittu = 0, puristus = 0, vaihe = 'taka' } = o;
   const L = asettelu(W), H = L.H;
   c.save(); c.translate(x, y); c.rotate(kulma);
+  if (o.v3) { kadetV3(c, W, H, vaihe, puristus); c.restore(); return; }   // K01: kädet v3 (muut kohtaukset käyttävät alla olevaa vanhaa piirtoa)
   const sivu = (s) => {   // s = -1 vasen käsi, +1 oikea käsi (katsojan vasen/oikea)
     const rx = s * (W / 2 + W * 0.015), ry = H * 0.30;            // kämmenen kohta kortin sivureunalla
     if (vaihe === 'taka') {
@@ -320,4 +321,76 @@ export function piirraKortinKadet(c, o) {
   };
   sivu(-1); sivu(1);
   c.restore();
+}
+
+// K01-kädet v3 (o.v3): kortin edessä näkyy vain peukalo + peukalonhanka/kämmenen reuna kortin reunan ulkopuolella, ranne jatkuu hihaan.
+// Koordinaatit (d, y): d = etäisyys kortin sivureunasta ulospäin, y alas, origo kortin keskellä; s peilaa vasemman/oikean käden.
+function kadetV3(c, W, H, vaihe, puristus) {
+  const E = W / 2, T = Math.tan(0.16);
+  for (const s of [-1, 1]) {
+    const P = (d, y) => [s * (E + d), y];
+    if (vaihe === 'taka') {   // hiha ja kyynärvarsi kortin takana (kuten ennen); iho piirretään vasta kortin päälle
+      const rx = s * (E + W * 0.015), ry = H * 0.30;
+      c.save(); c.translate(rx - s * W * 0.03, ry); c.rotate(s * 0.16);
+      c.fillStyle = HIHA_V; c.beginPath(); c.roundRect(-W * 0.115, W * 0.06, W * 0.23, W * 1.5, W * 0.03); c.fill();
+      c.fillStyle = HIHA; c.beginPath(); c.roundRect(-W * 0.115 - (s < 0 ? W * 0.012 : 0), W * 0.06, W * 0.2, W * 1.5, W * 0.03); c.fill();
+      c.fillStyle = HIHA_Y; c.fillRect(-W * 0.09, W * 0.2, W * 0.03, W * 1.3);
+      c.fillStyle = HIHA_V; c.fillRect(-W * 0.12, W * 0.04, W * 0.24, W * 0.05);
+      c.restore();
+      continue;
+    }
+    // peukalon selkäranka: tyvi B, nivel S1, kärki S2 (kaksi jaksoa, kärki kaartuu hieman ylöspäin)
+    const Lp = 0.23 * H, puri = puristus * W * 0.012, a1 = 22 * PI / 180, a2 = 34 * PI / 180;
+    const B = [34 - puri, 208], S1 = [B[0] - 0.55 * Lp * cos(a1), B[1] - 0.55 * Lp * sin(a1)], S2 = [S1[0] - 0.45 * Lp * cos(a2), S1[1] - 0.45 * Lp * sin(a2)];
+    const w0 = 0.35 * Lp, w1 = 0.29 * Lp, w2 = 0.2 * Lp;
+    const d1 = [-cos(a1), -sin(a1)], d2 = [-cos(a2), -sin(a2)], dm = [d1[0] + d2[0], d1[1] + d2[1]], lm = Math.hypot(dm[0], dm[1]);
+    const nrm = (d) => [d[1], -d[0]];                              // normaali (kasvava = alas/ulos)
+    const n1 = nrm(d1), nm = nrm([dm[0] / lm, dm[1] / lm]), n2 = nrm(d2);
+    const sivuPts = (k, sh) => {                                   // k = leveyskerroin, sh = sivusiirto (valopuoli)
+      const f = (S, n, w, e) => [S[0] + n[0] * (w * k / 2 * e + sh), S[1] + n[1] * (w * k / 2 * e + sh)];
+      return { ylos: [f(B, n1, w0, -1), f(S1, nm, w1, -1.06), f(S2, n2, w2, -1)], alas: [f(B, n1, w0, 1), f(S1, nm, w1, 1.0), f(S2, n2, w2, 1)] };
+    };
+    const peukaloPolku = (k, sh, dx, dy) => {
+      const q = sivuPts(k, sh), M = (p) => P(p[0] + dx, p[1] + dy);
+      const [u0, u1, u2] = q.ylos.map(M), [l0, l1, l2] = q.alas.map(M), tip = M(S2), r = w2 * k / 2;
+      c.beginPath(); c.moveTo(...u0);
+      c.quadraticCurveTo(u1[0], u1[1], u2[0], u2[1]);
+      const fx = s * d2[0] * r * 1.33, fy = d2[1] * r * 1.33;      // pyöreä kärki: kuutiokäyrä eteenpäin
+      c.bezierCurveTo(u2[0] + fx, u2[1] + fy, l2[0] + fx, l2[1] + fy, l2[0], l2[1]);
+      c.quadraticCurveTo(l1[0], l1[1], l0[0], l0[1]);
+      c.closePath();
+    };
+    const hanka = (dx, dy) => {                                    // peukalonhanka + kämmenen reuna + ranne (kortin ulkopuolella)
+      c.beginPath(); c.moveTo(...P(-6, 100 + dy));
+      const q = (a, b, e, f2, g, h) => c.bezierCurveTo(...P(a + dx, b + dy), ...P(e + dx, f2 + dy), ...P(g + dx, h + dy));
+      q(32, 94, 60, 120, 68, 160); q(74, 190, 72, 214, 64, 234 + 0);
+      c.lineTo(...P(-6, 222 + (-6 + 13.5) * T + 2)); c.closePath();
+    };
+    const iho = (v, dx, dy) => {
+      c.fillStyle = v;
+      c.save(); c.beginPath(); c.rect(s > 0 ? E : -E - 1200, -1200, 1200, 3600); c.clip(); hanka(dx, dy); c.fill(); c.restore();
+      peukaloPolku(1, 0, dx, dy); c.fill();
+    };
+    // varjo kortille (valo vasemmalta ylhäältä): vain kortin päälle
+    c.save(); c.beginPath(); c.rect(-E, -H / 2, W, H); c.clip();
+    c.fillStyle = 'rgba(20,14,24,0.24)'; peukaloPolku(1, 0, 6, 8); c.fill(); c.restore();
+    iho(IHO_V, 0, 3.5);                                            // alareuna tummempi
+    iho(IHO, 0, 0);
+    // valo yläpuolella: kapea vaaleampi kaista peukalon selässä (valopuoli = ylös)
+    c.fillStyle = 'rgba(250,214,184,0.55)'; peukaloPolku(0.42, -w1 * 0.20, 0, 0); c.fill();
+    // nivelen taite
+    c.strokeStyle = 'rgba(150,100,76,0.65)'; c.lineWidth = max(1.6, W * 0.0026); c.lineCap = 'round';
+    const j0 = P(S1[0] + nm[0] * w1 * 0.34, S1[1] + nm[1] * w1 * 0.34), j1 = P(S1[0] - nm[0] * w1 * 0.34, S1[1] - nm[1] * w1 * 0.34), jm = P(S1[0] + d1[0] * -3, S1[1] + d1[1] * -3);
+    c.beginPath(); c.moveTo(...j0); c.quadraticCurveTo(jm[0] + s * 3, jm[1], ...j1); c.stroke();
+    // kynsi kärjessä, peukalon sisällä
+    const nl = w2 * 1.0, nw = w2 * 0.6;
+    c.save(); c.translate(...P(S2[0], S2[1])); c.rotate(Math.atan2(d2[1], s * d2[0]));
+    c.fillStyle = '#F8E2D0'; c.beginPath(); c.roundRect(-nl * 0.78, -nw / 2, nl, nw, nw * 0.35); c.fill();
+    c.strokeStyle = 'rgba(160,110,84,0.55)'; c.lineWidth = max(1, W * 0.0017); c.stroke();
+    c.restore();
+    // kämmenen/peukalonhangan taite
+    c.strokeStyle = 'rgba(150,100,76,0.40)'; c.lineWidth = max(1.4, W * 0.0022);
+    c.save(); c.beginPath(); c.rect(s > 0 ? E : -E - 1200, -1200, 1200, 3600); c.clip();
+    c.beginPath(); c.moveTo(...P(14, 168)); c.quadraticCurveTo(...P(44, 190), ...P(48, 228)); c.stroke(); c.restore();
+  }
 }

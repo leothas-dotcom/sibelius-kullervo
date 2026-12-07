@@ -1258,3 +1258,22 @@ Käynnissä (pienet tarkat tehtävät, hyväksymisehdot kirjoitettu briefiin): K
 Tuottajan havainto (katsottu itse `runs/vedos1/v2katselu/k05_pyyhe.jpg`, 109–114 s): pyyhkeen aikana kädet ovat vaaleammat, isommat ja sormet harallaan erillisinä viivoina. Syy koodissa: `k05.js` r. ~580 piirtää pyyhkeen päälle OMAT kätensä keho.js:n ohi. Korjaus: keho.js:n käsiagentti vie yhden käden piirtofunktion; sen jälkeen K05 (ja muut omia käsiään piirtävät kohtaukset) vaihdetaan käyttämään sitä. Yksi käden muoto koko videossa.
 
 **Valvontakierros 7.12. klo 19.52:** vedos 2 renderöityy (14400/23226, n. 10 min). Käynnissä n. 5 min: K01 (peukalot, kortin poistuminen), K02 (soutaja, kala, käsivarret), K03 (jalat/runko, helma), keho.js käden muoto + vietävä funktio; kriitikot 0–200 s ja 200–400 s ovat purkaneet 100 täysikokoista kuvaa kumpikin. Kukaan ei ole vielä raportoinut; ei arvioitavaa. Seuraavaksi: kun käsiagentti on valmis → K05 käyttämään yhteistä kättä; kun renderi on valmis → kriitikko ajalle 400 s →.
+
+### P29 – Nikon ohje työtavasta (7.12. klo n. 22.40, sanatarkasti)
+"Eli jatkossa, rajaat subagenteille menevät promptit siten, että ne tekevät korkeintaan yhden asian kerrallaan. Sinä johdat kokonaisuuksia, ja aliagentit tekevät vain yhden (esim pienen koodimuutoksen) kerrallaan. Agentit sekoilevat nyt aivan omiaan. Sinun pitää johtaa tätä tehtävää. Rajaa prompti pienempään asiaan, ja itse sinä päätät mitä tehdään.
+
+Tarkista uudelleen minun antama palautelista, ja korjaa kaikki löydökset."
+Tila klo 22.41: käyttöraja katkaisi klo ~19.55 kaikki neljä rakentajaa ja kriitikon 0–200 s kesken; työpuussa keskeneräiset, tarkastamattomat muutokset (keho.js, k01.js, k02.js, kortti_esine.js). Kriitikko 200–400 s ehti raportoida. Vedos 2:n renderi teki kaikki osat, mutta kaatui lopun siivoukseen (EBUSY osa016).
+
+**Tuottajan tarkastus keskeneräisistä (7.12. klo 22.55, katsottu itse 100 % rajauksista `runs/kortti/tuottaja/`):**
+- K01 peukalot (`k01_kadet.png`): peukalot ovat nyt kapenevia, kaksinivelisiä, kynsi kärjessä, peukalonhanka kortin reunan ulkopuolella, muut sormet piilossa. HYVÄKSYTTY.
+- K01 kortin lasku (`k01_lasku_arkki.jpg`, 5,5–9 s, 8 kuvaa/s): kortti on kokonaan ulkona kuvasta 5,6 s:ssa eikä jää puoliksi näkyviin; kuva on tyhjä kortista yli 3 s ennen leikkausta. HYVÄKSYTTY.
+- keho.js käden muoto (`k13_kasi.png`, `k02_kadet.png`): käsi on yhtenäinen muoto, sormet nippuna, peukalo oikealla puolella. Stillit k03, k05, k10, k13, k16, k18 piirtyvät virheettä. HYVÄKSYTTY pohjaksi; otteet ja K05:n omat kädet vielä auki.
+- K02: agentin keskeneräinen muutos (vain otsikko ja vakio, koodi puuttui → olisi kaatunut) PERUTTU gitistä.
+Työtapa P29:n mukaan: tästä eteenpäin yksi agentti = yksi muutos yhteen tiedostoon; tuottaja katsoo tuloksen 100 % rajauksesta ennen seuraavaa.
+
+### Yksi korjauslista (P27-jäänteet + P28 + kriitikko 200–400 s); [x] = tuottaja nähnyt kuvasta
+P28: [x] K01 peukalot · [x] K01 kortin lasku · [x] käden muoto (keho.js) · [ ] K02 soutaja · [ ] K02 roiske → kala · [ ] K02 käsivarsien lepoasento · [ ] K03 jalat/rungon putki · [ ] K03 helma · [ ] K05 pyyhekädet samaksi kädeksi
+P27-jäänteet: [ ] K16 tikun valon koko · [ ] K16 loppulämmittely elää · [ ] K16 haamureuna ~518 s · [ ] K17 sauma lumessa · [ ] K17 jalka ilmassa · [ ] K17 seisoo fermaatti_034 · [ ] K18 kääntyy oveen koputtaessa · [ ] K18 vertailu puolikuvana · [ ] K07 koko kohtaus katsomatta (kasvokuva, pororeaktiot) · [ ] K08 etukivet siniseksi saumassa · [ ] K15 lumen liike katsomatta · [ ] K09 valo vaimea
+Kriitikko 200–400 s (tuottaja katsoo jokaisen itse ennen korjausta): K08 kortti isona 223,7 s · K09 oranssi suorakulmio hahmon läpi 264–268 s · K10 putoamisen roiske kapseleina, läpikuultava hahmo · K10/K12 kädet suorina sivuille pitkään · K09 pöllö sumea möykky · K11 bussi (yksi pyörä, ei ikkunoita) · K12 joutsenet pään läpi, tikkujalat · K08 eriväriset kengät polvistuessa · K13 seisoo 392–402 s
+Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
