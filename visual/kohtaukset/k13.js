@@ -6,6 +6,7 @@
 // jäätyy reunoilta. Kortti (ruutu 7): lähikuvaleikkaus käsiin, peukalo siirtyy ruudusta 6 ruutuun 7; sitten hän kävelee pois.
 // VARJO lasketaan auringosta ja hahmon paikasta joka ruudussa; pituus ja voimakkuus seuraavat auringon näkyvyyttä (pilven alla vain kosketusvarjo).
 // Asu jatkuu: villahuivi (talvi 0.6 kuten K11) ja hengityshöyry tahdinalkujen tahtiin.
+// VALONLÄHDE: matala aamuaurinko AURINKO (430,400) kuvassa vasemmalla horisontin tuntumassa; varjot lankeavat siitä poispäin (oikealle, katsojaa kohti) ja heikkenevät pilven alla (sunVis).
 // Käyttö: visual/index.html?kohtaus=k13
 //
 // ANKKURITAULUKKO (CLAUDE.md 1)
@@ -255,6 +256,8 @@ function piirra(K, t, S, V) {
   const jaa = V.jaa(t);
   const sunVis = clamp(aurinkoNakyy * lit(80), 0, 1);                    // auringon näkyvyys: ohjaa varjon pituutta ja voimakkuutta
   const hxN = V.hx(t);
+  const vAlfa = sunVis * sunVis;                                         // esinevarjojen voimakkuus = hahmon varjon voimakkuus
+  const heittoXlle = (x) => { const dxs = x - AURINKO[0], nn = Math.hypot(dxs, ZS); K.valo.heitto = [VARJO_PIT * dxs / nn, VARJO_PIT * 0.32 * ZS / nn]; };   // suunta auringon ruutupaikasta esineen x:llä
 
   K.taso(100, (c) => {
     const l = lit(100), T = P.taivas.map((v, i) => mixV(P.harmaa.taivas[i], v, l));
@@ -340,8 +343,14 @@ function piirra(K, t, S, V) {
   });
   // vastaranta: lumen peittämä havumetsä, sen päällä sumuvyö (ilmaperspektiivi)
   K.taso(7, (c) => K.vaara(c, { x0: -2500, x1: 5000, y: yS(7) + 2, h: 70, siemen: 4, vari: mixV(P.harmaa.harju, P.harju, lit(7)), valoVari: mixV(P.harmaa.harju, P.metsaLumi, lit(7)), valo: 3, alas: 2 }));
-  K.taso(6, (c) => (c.beginPath(), c.rect(-9e3, -9e3, 3e4, 9e3 + yS(6) + 2), c.clip(),
-    K.metsanreuna(c, { x0: -2500, x1: 5000, y: yS(6) + 2, h: 64, siemen: 9, vari: mixV(P.harmaa.metsa, P.metsa, lit(6)), valoVari: mixV(P.harmaa.metsa, P.metsaLumi, lit(6)), valo: 4, tiheys: 1.3 })));
+  K.taso(6, (c) => {
+    // metsän heittovarjo jäälle (13b): sama aurinko kuin hahmolla; matala aurinko metsän takana -> varjo kohti katsojaa, vain jään puolelle
+    heittoXlle(960);
+    K.heittoVarjo(c, { x: 0, y: yS(6) + 2, voima: vAlfa, alfa: 0.3, kehys: [-2500, yS(6) - 80, 5000, yS(6) + 6], leike: (cc) => cc.rect(-9e3, yS(6) + 2, 3e4, 600) },
+      (b) => K.metsanreuna(b, { x0: -2500, x1: 5000, y: yS(6) + 2, h: 64, siemen: 9, vari: '#000', valoVari: '#000', valo: 0, tiheys: 1.3 }));
+    c.beginPath(); c.rect(-9e3, -9e3, 3e4, 9e3 + yS(6) + 2); c.clip();
+    K.metsanreuna(c, { x0: -2500, x1: 5000, y: yS(6) + 2, h: 64, siemen: 9, vari: mixV(P.harmaa.metsa, P.metsa, lit(6)), valoVari: mixV(P.harmaa.metsa, P.metsaLumi, lit(6)), valo: 4, tiheys: 1.3 });
+  });
   K.taso(5.5, (c) => {
     const y1 = yS(6) + 3, g = c.createLinearGradient(0, y1 - 80, 0, y1), hv = mixV('#9AA3AD', '#F6F0E0', lit(6));
     g.addColorStop(0, hv + '00'); g.addColorStop(1, hv + '88'); c.fillStyle = g; c.fillRect(-3000, y1 - 80, 8000, 80);
@@ -461,7 +470,13 @@ function piirra(K, t, S, V) {
   // etuala: huurteisia heiniä ja lumikumpuja kahdella syvyydellä (parallaksi), lähilumi, kaislat (tumma kehysmassa)
   const heinat = (c, D, aF, rivit) => {
     const a = 1 - smooth(aF[0], aF[1], K.s); if (a < 0.01) return;
-    const l = lit(D); c.globalAlpha = a;
+    const l = lit(D); c.globalAlpha = 1;
+    for (const [x, y, w, h, n, s] of rivit) {   // huurteisten heinien heittovarjot lumelle (13b), ennen tuppoja; vain korret (lumikumpu läpinäkyvä)
+      heittoXlle(x);
+      K.heittoVarjo(c, { x, y, voima: vAlfa * a, alfa: 0.4, kehys: [x - w, y - h - 4, x + w * 1.1, y + h * 0.1] },
+        (b) => heinaTuppo(b, { x, y, w, h, n, siemen: s, taipuma: 0.25 * Math.sin(vaihe * 0.6 + s), vari: '#000', huurre: '#000', lumi: 'rgba(0,0,0,0)', lumiV: 'rgba(0,0,0,0)' }));
+    }
+    c.globalAlpha = a;
     for (const [x, y, w, h, n, s] of rivit) heinaTuppo(c, { x, y, w, h, n, siemen: s, taipuma: 0.25 * Math.sin(vaihe * 0.6 + s), vari: mixV('#6C6350', P.ruoho, l), huurre: mixV('#DDE4EA', '#FFFFFF', l), lumi: mixV(P.harmaa.lumi, P.lumi, l), lumiV: mixV('#9AA3AD', P.lumiV, l) });
     c.globalAlpha = 1;
   };

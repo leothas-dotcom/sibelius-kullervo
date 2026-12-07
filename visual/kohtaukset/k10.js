@@ -4,6 +4,7 @@
 // fermaateissa jalka on ilmassa ja hän koettaa seuraavaa lankkua varpaalla; viimeisessä (fermaatti_023) lankku katkeaa, hän putoaa
 // polvia myöten suohon ja vetää itsensä käsillään ylös seuraavalle lankulle; kortti kastuu. Urkupiste (fis) = suon pinta mustaksi
 // ja täysin tasaiseksi horisonttiin; kaanon = hänen peilikuvansa vedessä puoli askelta (puoli iskuväliä) jäljessä. Ei komediaa.
+// VALO/VESI: ei näkyvää aurinkoa; aamuvalo hajanaista oikealta horisontin vaaleasta kaistasta (valo.kohti oikealle) -> allikot peilaavat taivaan, ei sun-siltaa.
 // Käyttö: visual/index.html?kohtaus=k10
 //
 // ANKKURITAULUKKO (CLAUDE.md 1, saannot §9). Viisi musiikkikerrosta (käsikirjoitus §3.4) kukin omalla rivillään:
@@ -385,6 +386,18 @@ function piirra(K, t, S, V) {
       const D = 0.55 + 9 * hash(i * 3.17) ** 1.7, X = -2400 + 4800 * hash(i * 7.31), R = (60 + 260 * hash(i * 1.9)) * (0.6 + 0.25 * D);
       if (urku > 0.999) continue;
       allikko(c, X, D, R, P.vesi);
+      if (K.nakyy(D)) {   // veden pinta = taivaan pystypeilaus (hieman tummennettuna): kaukoreuna heijastaa horisontin vaaleaa kaistaa, lähireuna ylempää taivasta; kaukorannan metsä tumma, pehmeä reuna, väre jousten (vaihe) mukana
+        const [px, py, pk] = K.p3(X, 0, D), rx = Math.max(R * pk, 0.1), ry = Math.max(R * pk * (VR - HOR) / (F * D), 0.1);
+        c.save(); c.globalAlpha = 1 - urku; c.beginPath(); c.ellipse(px, py, rx, ry, 0, 0, 2 * Math.PI); c.clip();
+        const gs = c.createLinearGradient(0, py - ry, 0, py + ry);
+        gs.addColorStop(0, lerpVari(P.taivas[3], P.vesi, 0.36)); gs.addColorStop(0.55, lerpVari(P.taivas[2], P.vesi, 0.44)); gs.addColorStop(1, lerpVari(P.taivas[1], P.vesi, 0.52));
+        c.fillStyle = gs; c.fillRect(px - rx, py - ry, 2 * rx, 2 * ry);
+        const gm = c.createLinearGradient(0, py - ry, 0, py + ry * 0.2); gm.addColorStop(0, lerpVari(P.metsa2, P.vesi, 0.45)); gm.addColorStop(1, 'rgba(37,43,48,0)');
+        c.fillStyle = gm; c.beginPath(); c.moveTo(px - rx, py - ry);
+        for (let j = 0; j <= 16; j++) c.lineTo(px - rx + 2 * rx * j / 16 + 1.6 * pk * Math.sin(vaihe * 0.9 + j * 1.3 + i), py - ry + ry * (0.3 + 0.5 * hash(i * 3.1 + j * 1.7)) * (j % 2 ? 1 : 0.55));
+        c.lineTo(px + rx, py - ry); c.closePath(); c.fill();
+        c.restore();
+      }
       // taivaan heijastus allikossa: vaalea viiva, väre kulkee jousten mukana (urkupisteessä pinta on tasainen)
       if (!K.nakyy(D)) continue;
       const [x, y, k] = K.p3(X + 18 * Math.sin(vaihe * 0.7 + i), 0, D), l = R * k * (0.5 + 0.3 * Math.sin(vaihe * 0.5 + i * 1.3));

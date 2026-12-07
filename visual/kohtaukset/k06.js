@@ -27,7 +27,7 @@
 //   kädet avautuvat täysin                          | aksentti_B_052                         | kämmen 3 -> 4 (0.8 s)
 //   vesi, kaislat, savu, ruoho elävät               | orkesteri_aanekkyys (voima, taso)      | S.voima massa 1.5 kitka 1
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento } from '../keho.js';
+import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho } from '../keho.js';
 
 const HOR = 500, VR = 720;
 const FIGH = 250, H = FIGH / 7.5;
@@ -358,7 +358,6 @@ function piirra(K, t, S, V) {
       rot(b, teraB.x, teraB.y, teraB.a, (cc) => { cc.beginPath(); cc.moveTo(-10, -12); cc.lineTo(8, -14); cc.lineTo(24, 9); cc.lineTo(-4, 11); cc.closePath(); cc.fill(); });
       rot(b, varsiB.x, varsiB.y, varsiB.a, (cc) => { cc.beginPath(); cc.moveTo(-26, -3); cc.lineTo(24, -4); cc.lineTo(20, 4); cc.lineTo(-30, 3); cc.closePath(); cc.fill(); });
     });
-    c.fillStyle = 'rgba(30,24,16,0.35)'; c.beginPath(); c.ellipse(BX - 0.15 * H, yBase + 1, sw * 1.1, 5, 0, 0, 7); c.fill();
     for (const side of [-1, 1]) {
       rot(c, BX + side * 0.02, yBase, side * 0.075 * e, (cc) => {
         cc.beginPath(); if (side < 0) { cc.moveTo(-sw, 0); cc.lineTo(-sw * 0.96, -stump); cc.lineTo(0, -stump); cc.lineTo(0, 0); } else { cc.moveTo(0, 0); cc.lineTo(0, -stump); cc.lineTo(sw * 0.96, -stump); cc.lineTo(sw, 0); } cc.closePath();
@@ -456,6 +455,16 @@ function piirra(K, t, S, V) {
     c.stroke();
     c.restore();
   };
+  const veneMuoto = (cc) => {   // rungon ääriviiva tason koordinaatteina (path; kallistus mukana)
+    cc.save(); cc.translate(bx, yB); cc.rotate(tilt); cc.moveTo(-L / 2, gy(-L / 2));
+    for (let x = -L / 2; x <= L / 2 + 0.1; x += 20) cc.lineTo(x, gy(x));
+    cc.lineTo(L * 0.44, 2); cc.quadraticCurveTo(0, 26, -L * 0.43, 2); cc.closePath(); cc.restore();
+  };
+  const veneYla = (cc) => {   // rungon vedenpäällinen osa (laidasta vesiviivaan): sinne hahmon varjo voi langeta
+    cc.save(); cc.translate(bx, yB); cc.rotate(tilt); cc.moveTo(-L / 2, gy(-L / 2));
+    for (let x = -L / 2; x <= L / 2 + 0.1; x += 20) cc.lineTo(x, gy(x));
+    cc.lineTo(L * 0.44, 1); cc.lineTo(-L * 0.43, 1); cc.closePath(); cc.restore();
+  };
   const bt = (lx, ly) => { const cs = Math.cos(tilt), sn = Math.sin(tilt); return [bx + lx * cs - ly * sn, yB + lx * sn + ly * cs]; };
   // airot
   const seatX = veneessa ? hh.x : boatX(t, V) + 5;
@@ -540,6 +549,8 @@ function piirra(K, t, S, V) {
     if (u11 > 0 && u11 < 0.8) { c.fillStyle = '#E2C58D'; for (let i = 0; i < 5; i++) c.fillRect(seatX - 0.2 * H + (i - 2) * 4 + (i - 2) * u11 * 30, istuuY - 1.08 * H - 10 * u11 * (1 + hash(i)) + 40 * u11 * u11, 4, 2); }
   });
   K.taso(1, (c) => {
+    // vastavalo: aurinko on hänen takanaan ja alempana kuin pää (kuva-y 484), joten kasvot ja etupuoli ovat varjossa ja valo kulkee vain reunaa pitkin valon (oikealle) puolelle
+    K.valo.kohti = [0.97, 0.26]; K.valo.vari = '#E3CC98'; K.valo.savy = 0.29; K.valo.reuna = 0.95;
     if (hh.kuva === 'soutu') {
       const e = 1;
       K.hahmo(c, { x: hh.x, y: istuuY, korkeus: FIGH, suunta: hh.s, asento: hh.ase, tuuli: 0.05 + 0.1 * amp, tuuliHelma: 0.05, tuuliTukka: 0.08, varjoAlfa: 0 });
@@ -558,11 +569,21 @@ function piirra(K, t, S, V) {
       c.lineTo(L * 0.44, 2); c.quadraticCurveTo(0, 26, -L * 0.43, 2); c.closePath();
       c.fillStyle = P.vene; c.fill(); c.clip(); c.fillStyle = P.veneV; c.beginPath(); c.moveTo(-L, -8); c.lineTo(L, -2); c.lineTo(L, 60); c.lineTo(-L, 60); c.closePath(); c.fill();
       c.restore(); c.restore();
-      c.fillStyle = 'rgba(52,104,108,0.55)'; c.fillRect(bx - L / 2 - 12, yB + 2 + (tilt * 0), L + 24, 40); c.fillStyle = 'rgba(255,244,205,0.5)'; c.fillRect(bx - L * 0.43, yB + 1, L * 0.86, 2);
+      // vesi peittää rungon pinnanalaisen osan (vain rungon muoto, ei suorakaidetta) ja veneen peilikuva vedessä (13b): rungon pystypeilaus vesiviivan ympäri,
+      // 8 kaistaa joiden vaakasiirto väreilee (vaihe = sama kanava kuin muu vesi), himmenee syvemmälle
+      c.save(); c.beginPath(); c.rect(bx - L, yB + 2, 2 * L, 200); c.clip();
+      c.fillStyle = 'rgba(52,104,108,0.55)'; c.beginPath(); veneMuoto(c); c.fill(); c.restore();
+      for (let i = 0; i < 8; i++) {
+        c.save(); c.beginPath(); c.rect(bx - L / 2 - 40, yB + 2 + i * 6, L + 80, 6); c.clip();
+        c.globalAlpha = 0.34 * (1 - 0.1 * i); c.translate(2.2 * Math.sin(vaihe * 0.8 + i * 1.7) * (0.6 + 0.25 * i), 2 * (yB + 2)); c.scale(1, -1);
+        veneRunko(c); c.restore();
+      }
+      c.fillStyle = 'rgba(255,244,205,0.5)'; c.fillRect(bx - L * 0.43, yB + 1, L * 0.86, 2);
       // lähilaidan lauta uudestaan
       c.save(); c.translate(bx, yB); c.rotate(tilt); c.strokeStyle = P.laita; c.lineWidth = 7; c.beginPath(); let pen = false;
       for (let x = -L / 2; x <= L / 2 + 0.1; x += 20) { if (laitaRikki && x > GAP[0] && x < GAP[1]) { pen = false; continue; } if (!pen) { c.moveTo(x, gy(x) + 1); pen = true; } else c.lineTo(x, gy(x) + 1); }
       c.stroke(); c.restore();
+      // soutajan varjo lankeaa veneen SISÄÄN (ei näy sivukuvassa): ulkokylkeen ei piirretä varjoa, koska kylki on itse poispäin auringosta (13b, tuottaja 7.12.)
       if (veneessa) { hanka(c, 'E'); const { gE } = rowState(); airo(c, gE, [lockX, bt(lockX - bx, gy(lockX - bx))[1] - 8], 'E', V.a9, false); }
       // laita: pudonnut lauta ja suihkut
       if (laitaRikki) {
