@@ -534,9 +534,11 @@ function piirra(K, t, S, V) {
       if (!K.nakyy(D)) return;
       const [x, y, k] = K.p3(Xf, 0, D), a = 0.62 * (1 - smooth(0, JALKI_T, age));
       // jalanjälki = painauma hangessa: varjopuoli (vasen seinämä, valosta poispäin) sininen, oikea seinämä valossa (ei tummaa soikiota)
-      c.save(); c.globalAlpha = a; c.beginPath(); c.ellipse(x, y + 1.5 * k, 23 * k, 5.2 * k, 0, 0, 6.2832); c.clip();
-      c.fillStyle = 'rgba(128,148,170,0.8)'; c.fillRect(x - 25 * k, y - 5 * k, 50 * k, 14 * k);
-      c.fillStyle = 'rgba(214,221,226,0.95)'; c.beginPath(); c.ellipse(x + 5 * k, y + 1.7 * k, 19 * k, 4.2 * k, 0, 0, 6.2832); c.fill();
+      // kengänpohjan muoto (päkiä + kanta, kärki kulkusuuntaan vasemmalle), ei soikiota: Niko P43/7 "jäähän reikä?"
+      c.save(); c.globalAlpha = a;
+      const pohja = (dx, dy) => { const X = (u) => x + dx + u * 21 * k, Y = (v) => y + 1.6 * k + dy + v * 4.2 * k; c.beginPath(); c.moveTo(X(-1), Y(0)); c.bezierCurveTo(X(-1), Y(-1.1), X(-0.2), Y(-1.05), X(0.15), Y(-0.55)); c.bezierCurveTo(X(0.4), Y(-0.75), X(1), Y(-0.8), X(1), Y(0)); c.bezierCurveTo(X(1), Y(0.8), X(0.4), Y(0.75), X(0.15), Y(0.6)); c.bezierCurveTo(X(-0.2), Y(1.05), X(-1), Y(1.1), X(-1), Y(0)); c.fill(); };   // yhtenäinen pohja: leveä päkiä, kapea kaari, kanta
+      c.fillStyle = 'rgba(244,246,246,0.9)'; pohja(1.6 * k, 0.9 * k);       // valon puoleinen reuna
+      c.fillStyle = 'rgba(150,166,184,0.75)'; pohja(0, 0);                  // painauma
       c.restore();
       if (age < PUUSKU_T) {   // lumi sinkoaa askeleesta tuulen mukana oikealle
         const e = age / PUUSKU_T;

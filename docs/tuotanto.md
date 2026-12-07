@@ -1402,3 +1402,6 @@ pimeän kerroksen oksat piirretään näkyvällä sävyllä, jotta naavasäikeet
 (a) lisää tuulen voimaa (viirut pitenevät), (b) tuo lisähiukkaset sisään (kaukokerros 3×, keskiviirut 4×), (c) sakeuttaa verhon vastarannan eteen ja
 (d) tuo kaksi uutta lumikerrosta hahmon ETEEN (vain myrskyssä). Nähty täysikokoisista ruuduista 466 / 469 / 476 s (`runs/kortti/p43c/`): 466 s rauhallinen
 lumisade, 469 s ja 476 s vaakasuora pyry, vastaranta lähes peitossa, kasvot luettavissa. Liikkeessä katsomatta (vedos 3).
+
+**P43/7 tehty (K15 "jäähän reikä").** Vaaleat soikiot olivat jalanjälkiä; soikio luki reikänä. Nyt jälki on kengänpohjan muotoinen (päkiä, kaari, kanta,
+kärki kulkusuuntaan). Nähty rajauksesta 468,6 s (`runs/kortti/p43c/jalki.png`).
