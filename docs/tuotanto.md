@@ -706,3 +706,9 @@ Päätökset:
 - Viat (tuottaja): tuulipuuskat ovat vaakaviivalaatikoita (näyttää virheeltä); kortti hehkuu kuin lamppu (ei valonlähde);
   194.4 seisoo tyhjäkäynnillä; 193.4 ja 215.5 kortti ei kuvassa; askellus sekamuotoa; ilmaperspektiivi kevyt.
 - Tuottaja korjasi itse `kortti_esine.js`: ryppyviivat leikataan kortin sisään (vika näkyi K08:ssa, K11:ssä ja K12:ssa).
+
+### K12 v4 (tuottaja katsoi 7.12.: kontaktiarkki 360–375 s, t342.7, t366.0) – HYVÄKSYTTY
+- Kortin lähikuva puhdas: peukalo ja korostus selvästi joutsenruudulla 6, ei irtoviivoja. Kädet elävät (lyövät parven tahdissa,
+  laskevat fermaateissa), huivi mukana (jatkuvuus K11:stä), etualalla heinät ja kaislat, roiskerengas pienempi. t366.0 on kaunis kuva.
+- Avoimet (pienet): katse ei seuraa yksittäistä joutsenta; mättäät litteitä soikioita; huivin päät eivät liehu (vaatisi keho.js:n
+  muutoksen, tuottajan listalla); peukalon siirtoa 5→6 ei nähty liikkeenä.
