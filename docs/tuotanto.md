@@ -692,3 +692,10 @@ Päätökset:
   eikä katoksen penkillä; kääntymisen välivaihe litistynyt; lampun keila menee katoksen katon läpi; maisema tasaisia kaistoja.
 - Rakentajan huomio: `data.js` ei lataa `melodia_f0`-, `fraasi_vaihe`- eikä `urkupiste`-kanavia (AVOIN, tuottaja); `kortti_esine.js`:n
   ryppyviivat ylittävät kortin reunan suurella `kuluma`-arvolla (AVOIN, sama vika näkyi K12:ssa).
+
+### K13 v3 (tuottaja katsoi 7.12.: kontaktiarkki 408,5–415 s, t414.9) – HYVÄKSYTTY perusta, korjauskierros annettu
+- Toteutuu: kasvot aurinkoon, kämmen ojossa pidetyllä soinnulla, hiutaleet pizzicatoissa, pilvi peittää auringon, lampi jäätyy,
+  kortti (ruutu 7), lähtee kävellen; varjo lasketaan auringosta (vanha vika korjattu).
+- Viat (tuottaja): varjo pitkä ja terävä, vaikka aurinko on pilvessä; kuva litteä (vaakakaistat, kupolipilvet); huivi puuttuu
+  (K11:ssä on: jatkuvuus); kädet ristissä lantion edessä kävellessä; ruutu 7 käden alla; 406,5–409,5 ilman omaa tekoa.
+- Annettu lisäteko: koskettaa riitettä, se halkeaa `matala_askel_021`:ssä.
