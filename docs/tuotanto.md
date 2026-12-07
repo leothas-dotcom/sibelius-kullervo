@@ -1461,3 +1461,9 @@ Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa l�
 - "Käden asento? Mistä nämä tippuu? Tyhjästä?"
 - Tehty: pisaroiden lähteeksi näkyvä naavainen oksa valokeilassa (ohut rihma pois), tarkastettu rajauksesta `runs/kortti/p45/pisara.png`.
 - AVOIN: käden asento työnnön alussa (243,5 s kyynärvarsi rinnan korkeudella, ei oksalla).
+
+### Työjono aamuun: tila 8.12. (valvontakierros P45:n aikana)
+- Ei rakentaja-agentteja käynnissä. Ohjaaja valmis (K21 kirjoitusjakso: suositus kasvolähikuva, kortti rajauksen alla); kriitikko arvioi ehdotusta.
+- K21 kirjoitusjakso: EI toteuteta ennen kriitikon tuomiota ja tuottajan päätöstä (Niko P45: työjärjestys). Koodissa vain zT-muutos, ei hyväksytty.
+- Tehty ja pushattu: K09 pisaroiden oksa (c790f20).
+- Avoinna: K09 käsi työnnön alussa · P43/2 kädet yleisesti (keho.js) · K08 haamukuva 195,0 s · K06 reaktio veneeseen · K10 pää rajautuu 296 s · K05 pyyhenyrkit · K16 talvi laiturin reunalla · K19 möykky · K04 täplä · P40 K21 tauot · vedos 3 renderöimättä, mitään ei ole tarkastettu liikkeessä.
