@@ -1051,3 +1051,8 @@ koko siluetin täyttö käännetyssä päässä. Rajapinta ennallaan. Näin itse
 profiilissa ja 3/4-kuvassa. Jää: sormien välien tummat viirut näyttävät läheltä kynsiltä; "eteen, kämmen ylös" -muodossa peukalo sojottaa pystyyn;
 K01:n korttia pitelevät kädet ovat kohtauskoodia eivätkä muuttuneet; `suunta` -1 tarkastamatta. K21:n kirjoitusasento (kynä kasvojen korkeudella,
 musta ellipsi jalkojen alla) on K21-rakentajan työn alla.
+
+### K11 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k11p27/sheet.jpg, t321.0.png): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: kortin/postimerkin lähikuva poissa; räntä sataa koko kuvassa ja kirkastuu keilassa; katos avoin puoli tielle, tie kameran puolella;
+reitti pilarin ohi sisään ja avoimesta etupuolesta ulos. Jää (tilattu samalta rakentajalta): auto peittää hänet juuri käden nostossa (A_033);
+istuessa hän näyttää leijuvan penkin edessä; 321 s kävely takakenossa.

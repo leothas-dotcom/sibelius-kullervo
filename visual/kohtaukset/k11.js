@@ -1,8 +1,9 @@
 // k11 "Linja-autopysäkki · marraskuu" – versio 3 (käsikirjoitus v3 K11, c-molli, pianissimo). Kirjasto: visual/kortti.js.
-// Suon laidassa tie, yksinäinen pysäkkikatos ja yksi katulamppu lyijyisen pilvikaton alla. RÄNTÄ NÄKYY VAIN VALOKEILASSA (lampun ja
-// linja-auton ajovalojen keilat), vaakasuoraan, tiheänä ja hienona. Lampun keila on kortin ainoa lämmin väri (ei punaista).
+// Suon laidassa tie (kameran puolella), sen takapientareella katos (avoin etupuoli tielle, umpinainen takaseinä metsään, päädyt avoimet)
+// ja katulamppu lyijyisen pilvikaton alla. RÄNTÄ SATAA KOKO KUVASSA (kaikki syvyyskerrokset, himmeänä), keiloissa (lamppu, ajovalot) se näkyy
+// kirkkaampana; sama tuuli kaikkialla. Auto ajaa tiellä (oikea kaista), katoksen ja hänen edessä. Lampun keila on kortin ainoa lämmin väri (ei punaista).
 // Hän tulee vasemmalta (K10:n suunta, oikealle), istuu katoksen penkille, ottaa märän kortin taskusta, kuivaa sen hihaan, pitää sitä
-// lampun valossa (lähikuva kortista: ison kotikuvan ikkunassa kaksi kynttilää). Kaukaa tien päästä lähestyvät valot (ritardando_005).
+// lampun valossa pienenä kädessään (kortin lähikuvaa ei ole; vapautunut aika = lähikuva hänen kasvoistaan). Kaukaa tien päästä lähestyvät valot (ritardando_005).
 // Hän nousee ja nostaa kätensä; linja-auto ajaa ohi pysähtymättä (aksentti_A_033), valot pyyhkivät hänen ylitseen, räntä pyörteilee
 // perässä. Käsi laskee hitaasti, leuka tiukkana. Kortti taskuun, hän kävelee tien vartta samaan suuntaan kuin auto (vasemmalle).
 // Käyttö: visual/index.html?kohtaus=k11
@@ -33,7 +34,10 @@
 //   tila kasvaa (kamera vetäytyy)                     | cresc_kaari_006 .. ritardando_005                | sama integraali
 //   istuutuu                                          | ritardando_005.alku                              | 1.4 s
 //   ottaa kortin taskusta                             | aksentti_B_108                                   | 1.2 s
-//   lähikuva kortista (sisäkuva, kaksi kynttilää)     | matala_askel_018 (huippu täsmälleen cuessa, peukalo puristaa) | sisään 0.7 s, ulos 0.9 s matala_sisaan_011:stä
+//   kasvojen lähikuva (kamera pysyy kasvoissa, ei kortin sisäkuvaa) | ritardando_005 .. matala_sisaan_011 (zoom lahi)  | integroitu orkesteri
+//   räntä koko kuvassa (4 syvyyskerrosta, himmeä)     | soitin (puu+jouset) tiheys + orkesteri_aanekkyys vauhti | sama kuin keilassa
+//   reitti: pientare -> vasen pilari ohi -> penkki; ulos avoimen etupuolen kautta | iskut (fas, ulosFas) / dim_aalto_026 | D-siirtymä 3 askelta sisään, ~1 askel ulos
+//   auto tiellä, katoksen ja hänen edessä (D 0.99)     | aksentti_A_033 (nokka hänen kohdallaan), BUSSI.v    | tasainen nopeus
 //   kamera väljenee keskikuvaan, hän nousee           | matala_sisaan_011 .. aksentti_A_033              | nousu 1.0 s
 //   käsi ylös (tien suuntaan, kämmen auki)            | huippu täsmälleen aksentti_A_033                 | 0.9 s
 //   linja-auton keula hänen kohdallaan                | aksentti_A_033 (paikka = tasainen nopeus, XH ratkaistu kameran näkymästä) | BUSSI.v
@@ -51,14 +55,14 @@ import { ILMEET } from '../hahmo.js';
 
 const HOR = 560, VR = 790, F = 4000, CXk = 960, CYk = 540;
 const HK = 230, ASKEL = 4.4 * HK / 7.5;
-const KATOS = { x0: -340, x1: 40, etu: 1.09, taka: 1.16, kork: 300 };
-const LAMPPU = { X: 390, D: 1.07, kork: 640, varsi: 230 };   // lamppu katoksen oikealla puolella, pää (X=160) katoksen reunan ulkopuolella
-const PENKKI = { y: 47.5, x0: -300, x1: -20, D: 1.13 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
-const ISTUIN = { X: -150, D: 1.125, DKAT: 1.07 };
-const TIE = { lahi: 560, kauko: -400, piennar: -700, keski: 60 };   // etäisyys auton reitistä kameraa kohti (+)
-const BUSSI = { L: 1500, hw: 165, H: 400, v: 1700, Zc: 5400 };
+const KATOS = { x0: -340, x1: 40, etu: 1.1, taka: 1.2, kork: 300 };   // katos seisoo tien TAKAPIENTAREELLA: avoin etupuoli (etu) tielle ja kameraan päin, umpinainen takaseinä (taka) metsään päin; päädyt avoimet
+const LAMPPU = { X: 390, D: 1.12, kork: 640, varsi: 230 };   // lamppu katoksen oikealla puolella, pää (X=160) katoksen reunan ulkopuolella
+const PENKKI = { y: 47.5, x0: -300, x1: -20, D: 1.165 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
+const ISTUIN = { X: -150, D: 1.15, DKAT: 1.085 };   // DKAT = pientare katoksen edessä (tien ja katoksen välissä)
+const TIE = { lahi: 420, kauko: -300, piennar: -900, keski: 185 };   // etäisyys auton reitistä kameraa kohti (+); tie on KAMERAN ja katoksen välissä; auto ajaa kauempana (oikea) kaistalla, keskiviiva sen kameran puolella
+const BUSSI = { L: 1500, hw: 165, H: 400, v: 2100, Zc: 3950 };
 const REITTI = { Xk: 1000, R: 1800, kaltevuus: 0.2 };                // kaukainen tie tulee oikealta takaa, kaartuu kaistalle
-const ZOOM = { tele: 1.9, laaja: 1.12, lahi: 3.1, bussi: 2.4 };
+const ZOOM = { tele: 1.9, laaja: 1.12, lahi: 4.4, bussi: 1.7 };
 const KORTTI_KOKO = 440;
 
 const P = {   // paletti: lyijy, asfaltti ja katos (sinertävä harmaa), suon oliivinharmaa, räntä, katulampun lämmin (ainoa valonlähde; katoksessa ei toista lamppua)
@@ -164,7 +168,7 @@ function hanen(V, t) {
   else if (t < V.tLahto) { X = ISTUIN.X; sykli = V.fas(V.tStop) / 2; kav = 1 - smooth(V.tStop, V.tStop + 0.5, t); }
   else { const u = V.ulosFas(t); X = ISTUIN.X - ASKEL * u; sykli = u / 2; kav = smooth(V.tLahto, V.tLahto + 0.8, t); }
   const stepsFromSeat = (ISTUIN.X - X) / ASKEL;
-  const D = t < V.tLahto ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 2.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(0.3, 2.3, stepsFromSeat));
+  const D = t < V.tLahto ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 3.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(0.15, 1.0, stepsFromSeat));   // sisään vasemman pilarin ohi pientareelta; ulos avoimesta etupuolesta ennen pilaria
   const istuu = smooth(V.tR, V.tR + 1.4, t) * (1 - smooth(V.tMs + 0.15, V.tMs + 1.15, t));
   const nost = smooth(V.tMs + 0.9, V.tBus, t) * (1 - smooth(V.tBus + 0.5, V.tBus + 2.1, t));          // käsi ylös, huippu täsmälleen A_033
   const kuiv = smooth(V.tKortti + 0.5, V.tKortti + 0.9, t) * (1 - smooth(V.tM - 0.9, V.tM - 0.45, t));
@@ -176,7 +180,7 @@ function hanen(V, t) {
   const kortti = (t > V.tKortti - 0.1 && t < V.tLahto - 0.35) ? 1 : 0;
   const kaan = smooth(V.tT0, V.tT1, t), suunta = kaan < 0.5 ? 1 : -1;
   const leuka = smooth(V.tBus + 0.3, V.tBus + 1.2, t);
-  const sisaan = smooth(V.tM - 0.7, V.tM, t) * (1 - smooth(V.tMs, V.tMs + 0.9, t));                     // sisäkuva kortista
+  const sisaan = 0;                                                                                       // kortin lähikuvaa ei näytetä (tuotanto P27, käsikirjoitus 3.2a)
   return { X, D, kav, sykli, istuu, nost, kuiv, e, kortti, suunta, kaan, leuka, sisaan };
 }
 
@@ -293,7 +297,7 @@ function piirra(K, t, S, V) {
     const c0 = Wp(-120, 0, 200), nm = Wp(BUSSI.L / 2, 0, 200);
     return { aw, cx: c0[0], cy: c0[1], mx: nm[0], span: Math.abs(noseV[0] - tailV[0]) };
   })();
-  const ransta = (dMin, dMax, lw) => (c) => {
+  const ransta = (dMin, dMax, lw, perus) => (c) => {   // perus = räntä koko kuvassa (himmeä, pimeässä tumma); keilassa sama räntä näkyy kirkkaampana
     const polys = [];
     for (const f of [1, 0.75, 0.52, 0.32]) for (const e of [-34, 0, 34]) polys.push({ p: keilaF(f), klip: true, e, vari: `rgba(255,238,200,${0.1 * lampKirk})` });   // pehmeä reuna: sisäkkäiset keilat, räntä tihenee keskustaa kohti
     if (keilaIlma) polys.push({ p: keilaIlma, vari: `rgba(232,240,246,${0.7 * bKeila})` });
@@ -312,6 +316,9 @@ function piirra(K, t, S, V) {
       }
       sx.push(x); sy.push(y); sk.push(q[2]); si.push(i);
     }
+    c.save(); c.strokeStyle = `rgba(176,188,198,${perus})`; c.lineCap = 'round'; c.lineWidth = lw; c.beginPath();   // koko kuvan räntä: sama tuuli ja samat hiukkaset kuin keilassa
+    for (let j = 0; j < sx.length; j++) { const l = (9 + 14 * V.rv[si[j]]) * Math.sqrt(sk[j]) * (0.9 + 0.3 * (rv > 0 ? 1 : 0)); c.moveTo(sx[j], sy[j]); c.lineTo(sx[j] + l, sy[j] - l * 0.13); }
+    c.stroke(); c.restore();
     for (const pl of polys) {
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const q of pl.p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
@@ -345,7 +352,7 @@ function piirra(K, t, S, V) {
   K.taso(14, (c) => (c.beginPath(), c.rect(-9e3, -9e3, 3e4, 9e3 + yS(14) + 2), c.clip(), K.metsanreuna(c, { x0: -2000, x1: 4000, y: yS(14) + 2, h: 34, siemen: 6, vari: P.metsa, valoVari: P.metsaValo, valo: 1.5, tiheys: 1.5 })));
   K.taso(5, (c) => { for (const [x, hh, s] of [[1300, 70, 3], [1640, 64, 5], [70, 92, 7]]) K.manty(c, { x, y: yS(5) + 2, h: hh, siemen: s, tuuli: tuuliK(1) * 0.4, vari: P.metsa, valoVari: P.metsaValo }); });
   // räntä taustalla (katoksen takana; näkyy keilassa)
-  K.maailma(1.46, ransta(1.38, 1.9, 1.2));
+  K.maailma(1.46, ransta(1.2, 1.9, 1.2, 0.2));
 
   // ---- tie: kaista (vasen) + kaarre + kaukainen suora oikealle takaa ----
   K.maailma(1.5, (c) => {
@@ -365,7 +372,7 @@ function piirra(K, t, S, V) {
     kaista(TIE.piennar, TIE.kauko, P.piennar);
     kaista(TIE.lahi, TIE.kauko, P.asfaltti);
     kaista(TIE.lahi + 18, TIE.lahi, P.piennar);
-    kaista(TIE.lahi + 2300, TIE.lahi + 18, '#4B4C47');      // jalkakäytävä katoksen edessä (märkä, heijastaa lampun)
+    kaista(TIE.lahi + 1000, TIE.lahi + 18, '#4B4C47');      // tien kameran puoleinen pientare (märkä sora)
     // keskiviivan katkot reitin suuntaan
     for (let s = -8400; s < sMax; s += 320) {
       const pts = [];
@@ -391,29 +398,31 @@ function piirra(K, t, S, V) {
         c.fillStyle = `rgba(${Math.round(112 + 120 * near)},${Math.round(122 + 80 * near)},${Math.round(130 + 10 * near)},${0.14 + 0.2 * near})`;
         c.beginPath(); c.ellipse(x, y + 3 * k, R * k, Math.max(2, R * k * 0.09), 0, 0, 2 * Math.PI); c.fill();
       }
-      c.fillStyle = '#6B6B62'; c.fillRect(-400, K.p3(0, 0, 1.2)[1] + 1, 3000, 2);   // reunakivi
+      { const ky = K.p3(0, 0, (BUSSI.Zc - TIE.kauko) / F)[1]; c.fillStyle = '#6B6B62'; c.fillRect(-400, ky - 1, 3000, 2);   // tien takareunan reunakivi (tien ja katoksen välissä)
+        const [sx0, sy0] = K.p3(KATOS.x0 - 20, 0, KATOS.etu), [sx1, , sk1] = K.p3(KATOS.x1 + 20, 0, KATOS.etu), [, sy1] = K.p3(0, 0, KATOS.taka);
+        c.fillStyle = '#55564F'; c.fillRect(sx0, sy1, sx1 - sx0, sy0 - sy1 + 2 * sk1); }   // katoksen betonilaatta
     }
   });
 
-  // ---- katos: takaseinä, katto, lasiset päätyseinät ----
+  // ---- katos: umpinainen takaseinä (metsään päin) ja katon alapinta; päädyt avoimet, avoin etupuoli tielle ----
   K.maailma(KATOS.taka, (c) => {
     const p = (X, Y, D) => K.p3(X, Y, D);
-    quad(c, [p(KATOS.x0, 0, KATOS.taka), p(KATOS.x1, 0, KATOS.taka), p(KATOS.x1, KATOS.kork, KATOS.taka), p(KATOS.x0, KATOS.kork, KATOS.taka)], 'rgba(150,168,178,0.13)');   // lasinen takaseinä (tie ja auto näkyvät läpi)
-    quad(c, [p(KATOS.x0, 0, KATOS.taka), p(KATOS.x1, 0, KATOS.taka), p(KATOS.x1, 38, KATOS.taka), p(KATOS.x0, 38, KATOS.taka)], 'rgba(63,68,74,0.9)');
-    quad(c, [p(KATOS.x0, KATOS.kork - 14, KATOS.taka), p(KATOS.x1, KATOS.kork - 14, KATOS.taka), p(KATOS.x1, KATOS.kork, KATOS.taka), p(KATOS.x0, KATOS.kork, KATOS.taka)], P.katosV);
-    quad(c, [p(KATOS.x1 - 110, 150, KATOS.taka), p(KATOS.x1 - 40, 150, KATOS.taka), p(KATOS.x1 - 40, 240, KATOS.taka), p(KATOS.x1 - 110, 240, KATOS.taka)], '#3C4249');   // katon varjossa, ei lampun valoa: tumma
-    for (const X of [KATOS.x0, KATOS.x1]) quad(c, [p(X, 0, KATOS.etu), p(X, 0, KATOS.taka), p(X, KATOS.kork, KATOS.taka), p(X, KATOS.kork, KATOS.etu)], P.lasi);
+    quad(c, [p(KATOS.x0, 0, KATOS.taka), p(KATOS.x1, 0, KATOS.taka), p(KATOS.x1, KATOS.kork, KATOS.taka), p(KATOS.x0, KATOS.kork, KATOS.taka)], '#4B5158');          // umpinainen takaseinä
+    quad(c, [p(KATOS.x0 + 14, 120, KATOS.taka), p(KATOS.x1 - 14, 120, KATOS.taka), p(KATOS.x1 - 14, KATOS.kork - 30, KATOS.taka), p(KATOS.x0 + 14, KATOS.kork - 30, KATOS.taka)], '#59616A');   // himmeä ikkunaruutu
+    quad(c, [p(KATOS.x0, 0, KATOS.taka), p(KATOS.x1, 0, KATOS.taka), p(KATOS.x1, 38, KATOS.taka), p(KATOS.x0, 38, KATOS.taka)], 'rgba(30,34,38,0.55)');
+    quad(c, [p(KATOS.x1 - 110, 150, KATOS.taka), p(KATOS.x1 - 40, 150, KATOS.taka), p(KATOS.x1 - 40, 240, KATOS.taka), p(KATOS.x1 - 110, 240, KATOS.taka)], '#3C4249');   // aikataulukaappi, katon varjossa
+    quad(c, [p(KATOS.x0 - 20, KATOS.kork, KATOS.etu), p(KATOS.x1 + 20, KATOS.kork, KATOS.etu), p(KATOS.x1 + 20, KATOS.kork, KATOS.taka), p(KATOS.x0 - 20, KATOS.kork, KATOS.taka)], P.katosV);   // katon alapinta
   });
 
   // ---- penkki (rigin istuinkorkeudella, selkänoja) ja katoksen oma heikko valo ----
-  K.maailma(1.14, (c) => {
+  K.maailma(PENKKI.D, (c) => {
     const p = (X, Y) => K.p3(X, Y, PENKKI.D), q = (a, b, cc, d, vari) => quad(c, [p(a, b), p(cc, b), p(cc, d), p(a, d)], vari);
     // (katoksen sisälamppu poistettu: yksi päävalo, katulamppu)
     q(PENKKI.x0, PENKKI.y, PENKKI.x1, PENKKI.y - 9, '#4A4F55');
     q(PENKKI.x0 + 12, PENKKI.y - 9, PENKKI.x0 + 22, 0, P.runko); q(PENKKI.x1 - 22, PENKKI.y - 9, PENKKI.x1 - 12, 0, P.runko);
     q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, PENKKI.y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 190, 120, '#4A4F55');
   });
-  K.maailma(1.2, ransta(1.18, 1.38, 1.5));
+  K.maailma(1.125, ransta(1.1, 1.2, 1.5, 0.28));
 
   // ---- Kullervo ----
   K.taso(h.D, (c) => {
@@ -460,7 +469,7 @@ function piirra(K, t, S, V) {
   });
 
   // ---- räntä katoksen edessä (keskitaso), auton valon pyyhkäisy hänen ja katoksen ylitse ----
-  K.maailma(1.1, ransta(1.02, 1.18, 1.7));
+  K.maailma(1.05, ransta(1.0, 1.1, 1.7, 0.32));
   K.maailma(1.09, (c) => {
     if (!bussiPaikalla) return;
     return;   // kova suorakulmainen valokaista poistettu: auton valon pyyhkäisy hoituu ajovalojen hehkulla ja keilalla
@@ -485,7 +494,7 @@ function piirra(K, t, S, V) {
     c.restore();
     quad(c, [p(KATOS.x0 - 20, KATOS.kork, KATOS.etu - 0.01), p(KATOS.x1 + 20, KATOS.kork, KATOS.etu - 0.01), p(KATOS.x1 + 20, KATOS.kork + 30, KATOS.etu - 0.01), p(KATOS.x0 - 20, KATOS.kork + 30, KATOS.etu - 0.01)], P.runko);
     for (const X of [KATOS.x0, KATOS.x1]) quad(c, [p(X - 7, 0, KATOS.etu), p(X + 7, 0, KATOS.etu), p(X + 7, KATOS.kork, KATOS.etu), p(X - 7, KATOS.kork, KATOS.etu)], P.runko);
-    const a = p(KATOS.x0 - 70, 0, KATOS.etu - 0.02), b = p(KATOS.x0 - 70, 330, KATOS.etu - 0.02);
+    const SX = KATOS.x1 + 240, a = p(SX, 0, KATOS.etu - 0.02), b = p(SX, 330, KATOS.etu - 0.02);   // pysäkkikyltti katoksen oikealla puolella (hän ei kävele sen kautta)
     c.fillStyle = P.runko; c.fillRect(a[0] - 2.5 * a[2], b[1], 5 * a[2], a[1] - b[1]);
     c.fillStyle = P.kyltti; c.fillRect(b[0] - 34 * b[2], b[1] - 2, 68 * b[2], 52 * b[2]);
     c.fillStyle = '#7F868C'; c.fillRect(b[0] - 22 * b[2], b[1] + 14 * b[2], 44 * b[2], 18 * b[2]); c.fillStyle = P.kyltti; c.fillRect(b[0] - 18 * b[2], b[1] + 17 * b[2], 30 * b[2], 7 * b[2]);
@@ -505,7 +514,7 @@ function piirra(K, t, S, V) {
   });
 
   // ---- linja-auto ----
-  K.maailma(1.4, (c) => {
+  K.maailma(0.99, (c) => {   // auto ajaa tiellä, joka on kameran ja katoksen välissä: piirretään katoksen, penkin ja hänen päälle
     if (!bussiPaikalla) return;
     const hw = BUSSI.hw, L = BUSSI.L, Hh = BUSSI.H;
     c.save();
@@ -556,7 +565,7 @@ function piirra(K, t, S, V) {
     if (kuori.length) {
       c.save(); c.beginPath(); for (const q of kuori) { q.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); } c.clip();
       c.save(); klipLamppu(c); taytto(c, keilaLamppu, `rgba(246,214,150,${0.22 * lampKirk})`); c.restore();
-      const haze = clamp((nose[1] / F - 1.25) * 0.3, 0, 0.75);   // kaukana auto on usvan ja yön peitossa
+      const haze = clamp((nose[1] / F - 0.95) * 0.4, 0, 0.75);   // kaukana auto on usvan ja yön peitossa
       if (haze > 0.01) taytto(c, [[-500, -500], [2600, -500], [2600, 1600], [-500, 1600]], `rgba(40,45,52,${haze})`);
       c.restore();
     }
@@ -571,31 +580,11 @@ function piirra(K, t, S, V) {
     c.restore();
   });
   // ---- etualan räntä, sara ----
-  K.maailma(0.93, ransta(0.84, 1.02, 2.4));
+  K.maailma(0.93, ransta(0.84, 1.0, 2.4, 0.4));
   K.taso(0.62, (c) => { K.kaislat(c, { x0: -300, x1: 2300, y: 1150, h: 210, n: 90, siemen: 4, taipuma: tuuliK(0.4) - 0.5 * gust, vari: P.sara2 }); });
   K.taso(0.45, (c) => {
     K.kaislat(c, { x0: -200, x1: 520, y: 1220, h: 420, n: 40, siemen: 8, taipuma: tuuliK(0.3) - 0.5 * gust, vari: P.sara });
     K.kaislat(c, { x0: 1550, x1: 2300, y: 1220, h: 360, n: 34, siemen: 12, taipuma: tuuliK(0.35) - 0.5 * gust, vari: P.sara });
-  });
-
-  // ---- sisäkuva kortista (matala_askel_018: huippu täsmälleen cuessa) ----
-  K.maailma(0.9, (c) => {
-    const e = h.sisaan; if (e <= 0.002) return;
-    c.save();
-    { const g = c.createLinearGradient(0, 380, 0, 760); g.addColorStop(0, `rgba(14,13,16,${0.12 * e})`); g.addColorStop(1, `rgba(14,13,16,${0.78 * e})`); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); }
-    const nousu = 1 - e, cx = 960 + 18 * Math.sin(1.2 * e), cy = 800 + 380 * nousu * nousu, W = KORTTI_KOKO * (0.7 + 0.3 * e);
-    const kul = -0.05 + 0.1 * nousu;
-    const puri = S.ennakoi([V.tM], t, { ennen: 0.35, jalkeen: 0.8 });
-    const o = { x: cx, y: cy, leveys: W, kulma: kul, valittu: 0, puristus: puri };
-    c.globalAlpha = Math.min(1, e * 1.4);
-    piirraKortinKadet(c, { ...o, vaihe: 'taka' });
-    c.save(); c.translate(cx, cy); c.rotate(kul); c.beginPath(); c.rect(-W / 2 - 6, -W / 2.9 - 6, W + W * 0.014 + 12, W / 1.45 + W * 0.024 + 12); c.clip();
-    piirraKorttiEsine(c, { x: 0, y: 0, leveys: W, kulma: 0, kaydyt: [1, 2, 3, 4, 5], kuluma: 0.7 }); c.restore();
-    c.save(); c.translate(cx, cy); c.rotate(kul);   // lampun valo ylhäältä: lämmin sävy kortille
-    const gr = c.createLinearGradient(0, -W / 2.9, 0, W / 2.9); gr.addColorStop(0, 'rgba(255,205,130,0.20)'); gr.addColorStop(1, 'rgba(255,205,130,0.02)');
-    c.fillStyle = gr; c.beginPath(); c.roundRect(-W / 2, -W / 2.9, W, W / 1.45, W * 0.012); c.fill(); c.restore();
-    piirraKortinKadet(c, { ...o, vaihe: 'etu' });
-    c.restore();
   });
 }
 
