@@ -1122,3 +1122,15 @@ eikä lävistä häntä, tie nousee ja laskee (rakentajan mittaus: tien korkeude
 polkimilla. Kortti vain pienenä esineenä kädessä taluttaessa. EI vielä hyvä: lopussa (arkki_05 rivit 2–4, n. 8 s) pyörä on tasaisella tiellä n. 40° takakenossa
 etupyörä ilmassa ja hahmo pieni ja lähes liikkumaton; tiessä näkyy porras (arkki_05 rivi 2 kuva 2); metsäosuudella etualan rungot peittävät hänet toistuvasti
 ja alareunassa on rosoinen tumma kaista; K02:n lopun roosa aamu vaihtuu yhdellä ruudulla siniseen päivään. Liikkeenä katsomatta (vedos 2).
+
+### Valvontakierros 7.12. klo 18.48 (tuottaja)
+Hyväksytty pohja ja jatko tilattu: K03, K06, K21 (jatkot työn alla, tiedostot muuttuneet). Työn alla, tulosteita viimeisen 15 min sisällä: K07 (ennen-kuvat),
+K08 (arkit syntyneet, raportti tulematta), K10 (renderi käynnissä), K13–K14 (k14.js muuttunut), K16 (stillit 18.37, k16.js vielä ennallaan). K09 aloitettu 18.35,
+ei vielä tulosteita. Jakamatta: K15, K17, K18, K19 (jaetaan, kun renderijono vapautuu; nyt yhdeksän rakentajaa jonottaa yhtä renderiä).
+
+### K08 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k08p27/arkki_02, 03, zoom1.png, tiheä_käännös.jpg): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: kääntyminen kiertyy vartalon kautta (ei peilausta, ei beigeä aukkoa); polvilleen meno ja nousu jatkuvia (1,0 s alas, 0,85 s ylös; ennen 0,5 s
+pudotus = Nikon "nykii maata kohden"); varjo lähtee jaloista kuusta poispäin ja seuraa rinnettä, mustaa ellipsiä ei ole. Kortin lento ennallaan.
+EI vielä hyvä: arkki_03 rivit 2–3 hän seisoo n. 3,5 s lähes samassa asennossa kortin lentäessä yllä; samassa jaksossa maa on kuvan alareunan alla tai musta,
+joten hän seisoo tyhjän päällä ilman varjoa; yksi kirkkaan valkoinen soikio maassa (tiheä_käännös oikea reuna) näyttää lautaselta; kortin pyöreä varjo ei
+seuraa kuun suuntaa; ankkuritaulukon kommentit vanhat. Liikkeenä katsomatta (vedos 2).

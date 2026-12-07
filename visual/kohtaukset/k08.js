@@ -194,7 +194,8 @@ function valmistele(S) {
     [f[2] + 0.45, 945], [f[2] + 1.6, 945],                                    // kurottaa ja kaatuu polvilleen kortin taakse (väli näkyy)
     [f[2] + 2.35, 945], [f[2] + 2.95, 1000], [f[2] + 3.55, 1090], [200.0, 1130],   // nousee, hölkkää, hiipimisen alku
     [201.2, 1195], [f[3] - 0.27, 1255],                                       // hiipii käsi ojossa; kortti (1345) edessä
-    [f[3] + 0.5, 1255], [f[3] + 0.95, 1310], [f[3] + 1.35, 1342], [f[4] + 1.6, 1342],   // koivu: ojentaa kätensä, horjahtaa f_010:ssä
+    [f[3] + 0.5, 1255], [f[3] + 0.95, 1310], [f[3] + 1.35, 1342], [f[4] + 0.15, 1342], [f[4] + 1.0, 1320], [f[4] + 1.7, 1320],   // koivu: ojentaa kätensä; f_010 horjauttaa askeleen taakse
+    [f[4] + 2.4, 1334], [f[4] + 3.5, 1334], [f[4] + 4.2, 1342],               // varovaiset askeleet takaisin (ei paikallaan > 1.5 s)
     [T.p[1] + 0.45, 1342], [210.8, 1420], [211.6, 1470], [212.35, 1495], [T.f[5] + 0.0, 1495],   // seinän jälkeen hiipii kortin laskeutumispaikalle
     [T.f[5] + 0.2, 1495], [T.f[5] + 0.8, 1510], [T.f[5] + 1.3, 1520], [T.tw0, X0],   // f_011: lyhyt loikka perään, pysähtyy
     [T.tw1, XK], [T.tEnd + 1.5, XK],                                          // kaksi varovaista askelta (isku 2 -> isku 4), polvistuu kortin viereen, nousee paikallaan
@@ -206,7 +207,7 @@ function valmistele(S) {
   const runW = (t) => Math.max(win(f[0], f[0] + 0.3, f[1] + 0.1, f[1] + 0.4, t), win(f[2] + 2.4, f[2] + 2.7, f[2] + 3.5, f[2] + 3.9, t), win(f[5] - 0.1, f[5] + 0.15, f[5] + 1.2, f[5] + 1.5, t));
   let snap = false;
   const psi = taulu(t0, t1, (t, i) => { if (!snap && t >= T.tw0 - 0.2) { psiI = Math.ceil(psiI); snap = true; } if (i > 0) { const s = nop(t), D = lerp(D_KAVELY, D_JUOKSU, runW(t)) * (t > T.tw0 - 0.3 && t < T.tw1 + 0.3 ? (XK - X0) / D_KAVELY : 1); psiI += s * DT / D; } return psiI; });
-  const flip0 = f[1] + 1.3, flip1 = f[1] + 1.8;
+  const flip0 = f[1] + 1.15, flip1 = f[1] + 1.95;   // kierto 0.8 s (f_007 + 1.15 .. 1.95); suunta vaihtuu frontaalissa (kaanto 0)
 
   const V = { runW, T, A, tuuliH, tuuliV, tuike, henki, matala, puhal, calmSoft, wall, pf, ws, Xw, Yw, wsT, hx, nop, psi, flip0, flip1, mag,
     kayra: { x0: 0, y0: 0 } };
@@ -432,7 +433,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
   a.s1 += 24 * lean; a.s2 += 28 * lean; a.kaula += 6 * lean; a.paa -= 16 * lean; a.ly -= 0.5 * lean; a.lx += 0.3 * lean;
   // polvilleen: f_008 jälkeen (kurottaa, kaatuu, nousee)
   const kn2 = win(T.tw1, T.tK1, T.tL0, T.tF12 - 0.1, t);   // kyykistys kortin viereen (isku 4 -> 6), ylös nostossa (tL0 -> fermaatti_012)
-  const kn = smooth(f[2] + 0.12, f[2] + 0.62, t) * (1 - smooth(f[2] + 1.6, f[2] + 2.4, t));
+  const kn = smooth(f[2] + 0.12, f[2] + 1.15, t) * (1 - smooth(f[2] + 1.75, f[2] + 2.6, t));   // alas 1.0 s (ei nytkähdä), ylös 0.85 s
   const knP = Math.max(kn, 0.95 * kn2);
   if (knP > 0.001) { const b0 = a; a = sekoitaAsento(a, { ...ASENNOT.polvi }, knP); a.kallistus = 0; }
   // käsi painuu kortille: selkä taipuu syvemmälle kortin laskeutuessa (isku 6 -> A_025), nousee nostossa
@@ -477,7 +478,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
   a.lx -= 0.35 * g[4];
   // käännös vaiheittain: vartalo ja pää kääntyvät selin-asennon kautta, suunta vaihtuu selin kohdalla (f_007 + 1.3 .. 1.8)
   const selW = sin(PI * kFlip);
-  if (selW > 0.001) { const b0 = a, sa = { ...ASENNOT.selin }; a = sekoitaAsento(a, sa, selW); a.ikE = b0.ikE; a.ikT = b0.ikT; a.kE = b0.kE; a.kT = b0.kT; a.jE = b0.jE; a.jT = b0.jT; a.ly = b0.ly; }
+  // (ei selin-asentoa eikä ristihäivytystä: vartalo kiertyy kaanto-kanavalla frontaaliin, suunta vaihtuu vasta kun kierto on valmis, kuten k05/k06)
   // tyven: kuuntelee (pää kallistuu); kaksi seinää: pysähtyy kuin seinään
   a.kallistus = (a.kallistus || 0) + 7 * calm * (1 - sneak); a.paa -= 5 * calm * (1 - sneak) + 4 * wallv * (1 - sneak);
   // katse olan yli auringon suuntaan (lähikuva 1)
@@ -512,6 +513,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
   il = sekoitaIlme(il, HELPOTUS, smooth(T.tF12 + 0.15, T.tF12 + 0.9, t));
   il = sekoitaIlme(il, { ...il, katseY: lerp(il.katseY, -0.2, clamp((hk - 0.4) * 2, -1, 1) * 0.5 + 0.5) }, 0.0);
   il = sekoitaIlme(il, { ...il, katseY: 0.5, katseX: 0 }, 0.85 * ala);   // katse kortissa
+  a.kaanto *= abs(1 - 2 * kFlip);   // kierto: katsesuunta -> frontaali (kFlip 0.5, suunta vaihtuu) -> uusi katsesuunta
   a.ilme = il;
   return { a, suunta, sxFlip, fs, x, y, spd, g, kFlip };
 }
