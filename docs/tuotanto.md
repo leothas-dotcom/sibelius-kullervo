@@ -903,3 +903,9 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 - **K03 lisäys**: 66,5 s:n tumma viiva on takapyörän jarrutusura (ankkuri fermaatti_002), ei varjo: K03 HYVÄKSYTTY.
 - **K01** (runs/kortti/k01valo t002.1, t004.4): HYVÄKSYTTY. Kädet ja kortti seuraavat samaa valon määrää kuin maiseman harso (viileät ja tummat ennen valoa, kortti silti luettava).
 - **K07** (runs/kortti/k07valo t162.0, t185.5): HYVÄKSYTTY. Porot ja pensaat heittävät siluettivarjon auringosta poispäin; tunturin tummat laikut nollattu k07:n kutsussa. Auki: tunturi.js piirtää hahmon alle tumman soikion (rivi ~137) ja metsänrajan puilla ei ole varjoa: yhteinen korjaus tunturi.js:ään, kun K08 ja K17 eivät ole työn alla.
+
+### Valoerä 2: K08, K09, K15 ja tunturi.js (tuottajan tarkastus 7.12.)
+- **tunturi.js hahmoX** (tuottajan oma korjaus): kova tumma kontaktikiekko (alfa 0.7) hahmon alla korvattu samalla pehmeällä liukumalla kuin kortti.js:ssä (parametri `kontakti`). Sama "musta pallo", josta Niko kysyi (P26), oli siis myös K07, K08, K09 ja K17:ssä. Nähty: runs/kortti/k08valo2/t216.0 (kiekko poissa).
+- **K08** (k08valo t188.9, k08valo2 t216.0): HYVÄKSYTTY. Kivet, vaivaiskoivu ja varvut heittävät varjon auringon/kuun mukaan; hahmon varjo lukee yöllä rinteellä; tummat laikut pois. Auki: maassa vaaleita harmaita soikioita ja yhden kiven päällä valkoinen soikio (188,9 s); puiden varjot eivät erotu tummalla rinteellä.
+- **K09** (k09valo t245.0, t264.0): HYVÄKSYTTY. Keilassa olevat rungot heittävät varjokaistan lampusta poispäin, hahmo tumma ja viileä lampun takana. Auki: kaatunut runko on litteä oranssi lankku (264 s, viimeistelylistalle); t245 katsottu ennen viimeistä tummennusta.
+- **K15** (k15valo t462.0, t471.4): HYVÄKSYTTY. Jalanjäljet hangen painaumina (ei tummia soikioita), kuusten ja kinosten varjot, hahmon varjo sinertävä, hengityshöyry vaalea. Auki: mökin, veneen ja pyörän varjot näkemättä.

@@ -134,8 +134,15 @@ export function hahmoX(c, K, o) {
   nt(c, 0, 0); c.transform(1, 0, -sx, -sy, 0, 0);
   piirraKeho(c, { ...ko, siluetti: V.varjo });
   c.restore();
-  c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = V.varjo; c.globalAlpha = 0.7;
-  c.beginPath(); c.ellipse(x + sx * h * 0.02, y + h * 0.004, h * 0.16, h * 0.022, 0, 0, 2 * PI); c.fill(); c.restore();
+  // pehmeä kontaktitummennus (ei kovaa kiekkoa: sääntö 13b), sama kuin kortti.js piirraHahmo
+  const ka = (o.kontakti ?? 1) * 0.34;
+  if (ka > 0.005) {
+    c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = ka;
+    c.translate(x + sx * h * 0.03, y + h * 0.003); c.scale(1, 0.16);
+    const kr = h * 0.12, kg = c.createRadialGradient(0, 0, 0, 0, 0, kr);
+    kg.addColorStop(0, V.varjo); kg.addColorStop(0.45, V.varjo); kg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = kg; c.beginPath(); c.arc(0, 0, kr, 0, 2 * PI); c.fill(); c.restore();
+  }
   const kul = [[x - 0.75 * h, y - 1.1 * h], [x + 0.75 * h, y - 1.1 * h], [x - 0.75 * h, y + 0.05 * h], [x + 0.75 * h, y + 0.05 * h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
   const bx = max(0, floor(min(...kul.map((q) => q[0])))), by = max(0, floor(min(...kul.map((q) => q[1]))));
   const ex = min(W, Math.ceil(max(...kul.map((q) => q[0])))), ey = min(H, Math.ceil(max(...kul.map((q) => q[1]))));

@@ -58,7 +58,7 @@ import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 import { piirraKorttiEsine } from './kortti_esine.js';
-import { maisema, hahmoX, pensas, kivi, lakiY, LAKI, ruutuLeike, ruudussa, PAL_RUSKA, PAL_KAAMOS as P } from './tunturi.js';
+import { maisema, hahmoX, pensas, kivi, lakiY, LAKI, RINNE_D, ruutuLeike, ruudussa, PAL_RUSKA, PAL_KAAMOS as P } from './tunturi.js';
 
 const { sin, cos, exp, abs, min, max, PI, floor, atan2, hypot, pow } = Math;
 const DR = PI / 180, TAU2 = 2 * PI;
@@ -71,6 +71,8 @@ const D_KAVELY = 157, D_JUOKSU = 196;                         // px per sykli (k
 const L = { l1: 812, l2: 1011, l3: 1345, kx: 1428, l5: 1578, l6: 1655, hover: 125 };   // kortin paikat (viitetason x); kiven kylki = kortti vasten kiveä
 const KIVI = { x: 1050, r: 20 }, KOIVU = { x: 1430, D: 0.95 };
 const LISAKIVET = [[1745, 17, 31]];                           // lisäkivi (K08: ei muuteta tunturi.js:n listaa)
+const TUNTURI_KIVET = [[1050, 20, 1], [1440, 14, 2], [760, 26, 3], [1620, 22, 4]];   // sama lista kuin tunturi.js:n lakikivissä (D 1)
+const maaLeike = (cc) => { cc.moveTo(-1500, 3000); for (let X = -1500; X <= 3400; X += 10) cc.lineTo(X, lakiY(X) + 4); cc.lineTo(3400, 3000); cc.closePath(); };   // varjo vain maahan
 const smooth01 = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const G = lakiY;
 const DT = 1 / 120;
@@ -569,12 +571,32 @@ function piirra(K, t, S, V) {
   // vastavalo yöllä: kuu vasemmalla matalalla -> etupuoli tummempi ja sinisempi, selkään kylmä reunavalo, pitkä varjo oikealle (päivä = lähtöarvot)
   { const V0 = (K.valo0 = K.valo0 || { ...K.valo, heitto: [...K.valo.heitto] }), n = kuuNak;
     K.valo.savy = lerp(V0.savy, 0.62, n); K.valo.reuna = lerp(V0.reuna, 0.85, n);
-    K.valo.heitto = [lerp(V0.heitto[0], 1.1, n), lerp(V0.heitto[1], 0.2, n)]; K.valo.varjo = n > 0.5 ? '#070B1E' : V0.varjo; }
-  const himmenna = (s) => { const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec(s); return m ? `rgba(${m[1]},${m[2]},${m[3]},${(+m[4] * (1 - yo)).toFixed(3)})` : s; };
-  // keksimättömät tummat soikiot (varvikko-/laikkukaistaleet ilman heittäjää) himmenevät pois yön tullessa; tilalle kuun mukaiset painanteet (laki-kerros)
-  const palK = yo > 0 ? { ...pal, lakiLaikku: himmenna(pal.lakiLaikku), rinneLaikku: himmenna(pal.rinneLaikku) } : pal;
+    K.valo.heitto = [lerp(V0.heitto[0], 1.1, n), lerp(V0.heitto[1], 0.2, n)]; K.valo.varjo = sekoitaVari(V0.varjo, '#070B1E', n); }   // varjon väri liukuu jatkuvasti yön mukana
+  // esinevarjot (13b): kivet, vaivaiskoivu ja etualan varvut heittävät varjon samalla valolla kuin hahmo (K.valo.heitto: päivä = aurinko vasemmalla, yö = kuu vasemmalla).
+  // Kuunvalossa varjo on sininen ja himmeämpi kuin päivällä; väri ja voima liukuvat samalla yo-kanavalla kuin muu yö.
+  const objVarjo = sekoitaVari(K.valo0.varjo, '#16215A', kuuNak), objVoima = lerp(0.65, 0.5, kuuNak);
+  const esineVarjo = (c, o, piirraSil) => { const s = K.valo.varjo; K.valo.varjo = objVarjo; K.heittoVarjo(c, { voima: objVoima, leike: maaLeike, ...o }, piirraSil); K.valo.varjo = s; };
+  const koivuTaipuma = clamp(0.5 * clamp(wsV(0.3), -1, 1) + 1.0 * g[3], -1.2, 1.2);
+  // keksimättömät tummat soikiot (varvikko-/laikkukaistaleet ilman heittäjää) luetaan toiseksi varjoksi: pois koko kohtauksesta (13b, Niko 7.12.)
+  const palK = { ...pal, lakiLaikku: 'rgba(0,0,0,0)', rinneLaikku: 'rgba(0,0,0,0)' };
   maisema(K, t, palK, { tahdet, tuike: V.tuike(t), tuuli: clamp(wsV(0.6), -1, 1), ...(t < f[0] + 0.05 ? { aurinko: { x: 430, y: 592 + 140 * uS * uS, r: 46 } } : {}),
+    // metsänrajan kuusten ja koivujen heittovarjot (tunturi.js piirtää puut tasolla 1.15, rinteen/maan takana): varjo rinteen tasolle PUIDEN ALLE, puiden paikka muunnettu tasolta 1.15 tasolle RINNE_D
+    tokka: (c, KK) => {
+      const tw = clamp(wsV(0.6), -1, 1), D1 = 1.15;
+      const p0 = K.tasolle(K.nakyma(0, 0, D1), RINNE_D), px = K.tasolle(K.nakyma(1, 0, D1), RINNE_D), py = K.tasolle(K.nakyma(0, 1, D1), RINNE_D);
+      c.save(); c.transform(px[0] - p0[0], 0, 0, py[1] - p0[1], p0[0], p0[1]);
+      for (let i = 0; i < 14; i++) {
+        const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb = lakiY(x) + 40 + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7), koivu = hash(i * 9.1) < 0.35;
+        esineVarjo(c, { x, y: yb, leike: null, kehys: [x - h * 0.3, yb - h, x + h * 0.3, yb] }, (b) => {
+          if (koivu) K.koivu(b, { x, y: yb, h: h * 0.9, siemen: i + 3, tuuli: tw * 0.5, runko: '#000', runkoV: '#000', laikku: '#000', lehti: '#000', lehtiValo: '#000' });
+          else K.kuusi(b, { x, y: yb, h, siemen: i + 1, tuuli: tw * 0.4, vari: '#000', leveys: 0.3 });
+        });
+      }
+      c.restore();
+    },
     laki: (c, KK) => {
+      // kivien heittovarjot (tunturi.js:n lakikivet ja lisäkivi)
+      for (const [x, r, s] of [...TUNTURI_KIVET, ...LISAKIVET]) esineVarjo(c, { x, y: G(x) + 6, kehys: [x - r * 1.4, G(x) + 6 - r * 1.2, x + r * 1.4, G(x) + 6] }, (b) => kivi(b, KK, { x, y: G(x) + 6, r, vari: '#000', siemen: s }));
       // lisäkivi (kortti vierii kiveltä kiville)
       for (const [x, r, s] of LISAKIVET) kivi(c, K, { x, y: G(x) + 6, r, vari: P.kivi, valoVari: P.kiviV, lumi: P.kiviLumi, siemen: s });
       // maan pinnan lumiliehu: matala-kaista ja tuulen integraali (basso = maa)
@@ -586,17 +608,6 @@ function piirra(K, t, S, V) {
         c.globalAlpha = clamp(0.5 * mm + 0.1, 0, 0.55) * (1 - 0.9 * V.wall(t)); c.beginPath(); c.ellipse(x, y, len / 2, 1.6, 0, 0, TAU2); c.fill();
       }
       c.globalAlpha = 1;
-      // maaston painanteet: epäsäännöllinen muoto; kuun puoleinen (vasen) laita varjossa, vastakkainen seinämä kuun valossa
-      if (kuuNak > 0.01) {
-        for (let i = 0; i < 7; i++) {
-          const x = 420 + i * 230 + 90 * hash(i * 4.1), y = G(x) + 30 + 150 * hash(i * 2.9) ** 1.4, w = 60 + 70 * hash(i * 3.3), h = 7 + 8 * hash(i * 5.5);
-          const blob = (cc, dx) => { const P2 = []; for (let j = 0; j < 8; j++) { const a = TAU2 * j / 8, rr = 0.7 + 0.5 * hash(i * 7.3 + j * 1.7); P2.push([x + dx + Math.cos(a) * w * rr * 0.5, y + Math.sin(a) * h * rr]); } cc.beginPath(); const n2 = P2.length, m0 = [(P2[0][0] + P2[n2 - 1][0]) / 2, (P2[0][1] + P2[n2 - 1][1]) / 2]; cc.moveTo(m0[0], m0[1]); for (let j = 0; j < n2; j++) { const q = P2[j], r2 = P2[(j + 1) % n2]; cc.quadraticCurveTo(q[0], q[1], (q[0] + r2[0]) / 2, (q[1] + r2[1]) / 2); } cc.closePath(); };
-          c.save(); c.globalAlpha = kuuNak;
-          blob(c, 0); c.fillStyle = 'rgba(8,12,28,0.36)'; c.fill();
-          c.clip(); blob(c, w * 0.17); c.fillStyle = 'rgba(160,174,214,0.30)'; c.fill();
-          c.restore();
-        }
-      }
       // lumijuova kivestä (puuska 3): lumilakki kiven päällä, irtoaa ja lentää oikealle ylös
       const yk = G(KIVI.x) + 6, u = t - f[2];
       if (u < 0.05) { c.fillStyle = P.lumijuova; c.beginPath(); c.ellipse(KIVI.x - 2, yk - KIVI.r * 0.95, KIVI.r * 1.1, KIVI.r * 0.3, 0, 0, TAU2); c.fill(); }
@@ -628,6 +639,8 @@ function piirra(K, t, S, V) {
   // vaivaiskoivu (puuska 4); lehdet irti ja kulkevat tuulen mukana, pysähtyvät seinässä ja putoavat
   K.taso(KOIVU.D, (c, KK) => {
     const u = t - f[3];
+    esineVarjo(c, { x: KOIVU.x, y: G(KOIVU.x) + 14, kehys: [KOIVU.x - 90, G(KOIVU.x) + 14 - 80, KOIVU.x + 90, G(KOIVU.x) + 14] },   // vaivaiskoivun heittovarjo (sama muoto ja taipuma kuin pensaalla)
+      (b) => pensas(b, KK, { x: KOIVU.x, y: G(KOIVU.x) + 14, w: 110, h: 46, siemen: 5, taipuma: koivuTaipuma, vari: '#000', oksa: '#000', irti: 0.5 * smooth(f[3] - 0.05, f[3] + 0.3, t) }));
     pensas(c, KK, { x: KOIVU.x, y: G(KOIVU.x) + 14, w: 110, h: 46, siemen: 5, taipuma: clamp(0.5 * clamp(wsV(0.3), -1, 1) + 1.0 * g[3], -1.2, 1.2), vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, irti: 0.5 * smooth(f[3] - 0.05, f[3] + 0.3, t) });
     if (u > -0.05) {
       const dX = V.Xw.at(t) - V.Xw.at(f[3]), dY = V.Yw.at(t) - V.Yw.at(f[3]);
@@ -655,7 +668,7 @@ function piirra(K, t, S, V) {
     c.save(); c.translate(h.x, 0); c.scale(max(abs(h.sxFlip), 0.04), 1); c.translate(-h.x, 0);
     const w = (d) => clamp(wsV(d), -1, 1) * -h.suunta;           // suhteessa katseen suuntaan
     const r = hahmoX(c, KK, { x: h.x, y: h.y, korkeus: HAHMO_H, suunta: h.suunta, asento: h.a, tuuli: w(0),
-      tuuliHelma: clamp(w(0.55) + 0.9 * g[0] * -h.suunta * -DIR[0] * 0 + 0.0, -1, 1), tuuliTukka: clamp(w(0.2), -1, 1), varjoAlfa: 0.35 * (0.3 + 0.7 * kuuNak), varjoPituus: 0.55 + 0.45 * kuuNak,
+      tuuliHelma: clamp(w(0.55) + 0.9 * g[0] * -h.suunta * -DIR[0] * 0 + 0.0, -1, 1), tuuliTukka: clamp(w(0.2), -1, 1), varjoAlfa: lerp(0.105, 0.55, kuuNak), varjoPituus: 0.55 + 0.45 * kuuNak,
       varjoLeike: (cc) => { const s0 = max(abs(h.sxFlip), 0.04), U = (X) => h.x + (X - h.x) / s0; cc.moveTo(U(-1500), 3000); for (let X = -1500; X <= 3400; X += 10) cc.lineTo(U(X), G(X) + 4); cc.lineTo(U(3400), 3000); cc.closePath(); } });
     c.restore();
     // kortti
@@ -691,6 +704,8 @@ function piirra(K, t, S, V) {
     const tw = clamp(wsV(0.3), -1, 1);
     for (let i = 0; i < 12; i++) {
       const x = 640 + 150 * i + 40 * hash(i * 3.3), yy = G(x) + 190 + 40 * hash(i * 5.1);
+      if (i % 3 === 0) esineVarjo(c, { x, y: yy, leike: null, kehys: [x - 60, yy - 60, x + 60, yy + 4] }, (b) => kivi(b, KK, { x, y: yy, r: 20 + 14 * hash(i * 1.7), vari: '#000', siemen: i + 30 }));
+      else esineVarjo(c, { x, y: yy, leike: null, kehys: [x - 100, yy - 90, x + 100, yy + 4] }, (b) => pensas(b, KK, { x, y: yy, w: 80 + 40 * hash(i), h: 30 + 18 * hash(i * 2.1), siemen: i + 40, taipuma: clamp(0.7 * tw + 0.5 * gAll0 * (tw < 0 ? -1 : 1), -1.2, 1.2), vari: '#000', oksa: '#000' }));
       if (i % 3 === 0) kivi(c, KK, { x, y: yy, r: 20 + 14 * hash(i * 1.7), vari: P.etu, valoVari: P.etuV, lumi: P.kiviLumi, siemen: i + 30 });
       else pensas(c, KK, { x, y: yy, w: 80 + 40 * hash(i), h: 30 + 18 * hash(i * 2.1), siemen: i + 40, taipuma: clamp(0.7 * tw + 0.5 * gAll0 * (tw < 0 ? -1 : 1), -1.2, 1.2), vari: P.etuPensas, valoVari: P.etuPensasV, oksa: P.etu });
     }

@@ -1,4 +1,5 @@
 // k09 "Korpi yöllä" – versio 3 (käsikirjoitus v3 K09). Kirjasto: visual/kortti.js (+ tunturi.js: hahmo, ruutuleike, kortti_esine.js: kortti).
+// VALONLÄHDE (13b): vain hänen otsalamppunsa (linssi pään edessä, keila th kulkusuuntaan oikealle); rungot heittävät varjon säteittäin lampusta poispäin, hahmo on lampun takana: tumma, vain keilan takaisinheijastus kajastaa lampun puolta.
 // Ikikuusikko yöllä, naavaa. Hänen otsalamppunsa keila on kuvan ainoa valo: leveä vaakasuora kiila kulkusuuntaan paljastaa rungot
 // ja naavan lämpiminä väripintoina, muu on lähes musta-sinistä siluettimetsää. Haluaa oikaista metsän läpi · kulkee otsalampun
 // kanssa, raivaa oksia · pöllö; runko murtuu käsiin · eksynyt. Ei reunusta (kehys = 0).
@@ -57,6 +58,7 @@ const P = {
   kaarna: '#7A5C3E', kaarnaV: '#BC9160', naava: '#D2CFA2', sammal: '#6B6A38', maaValo: '#5E5238', keila: '#F6E7C4',
   pollo: '#B49A78', polloV: '#E3CFA8', polloT: '#141A2C', silma: '#EADFC0',
   // kaiku (toinen ääni): kylmä sininen valo kaukana metsässä
+  varjoV: '#05070F',
   kaiku: '#9EB8E6', kaikuKaarna: '#2E3C60', kaikuV: '#51678F', kaikuOksa: '#222E4A', kaikuNaava: '#7388B0',
   hoyhen: '#EFE6D0', hoyhenT: '#1B2238', pisara: '#DDEBF5',
 };
@@ -315,13 +317,53 @@ function piirra(K, t, S, V) {
     cc.moveTo(oE[0], oE[1]); cc.lineTo(oE[0] + L * Math.cos(thE - a), oE[1] + L * Math.sin(thE - a)); cc.lineTo(oE[0] + L * Math.cos(thE + a), oE[1] + L * Math.sin(thE + a)); cc.closePath();
   };
 
+  // rungon heittovarjo (13b): keilassa oleva runko pimentää taakseen (lampusta poispäin) kaistan; suunta lasketaan lampun (o) ja rungon ruutupaikasta joka hetki.
+  // Latvapisteet projisoituvat säteittäin lampusta, tyvi lampun maapisteestä. Rungon lampun puoli on vaalea (runko() valoVari), vastapuoli tummuu.
+  const gy = K.nakyma(0, G, 1)[1];
+  const hull = (pts) => {
+    pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const lo = [], up = [];
+    for (const p of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of pts.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  };
+  const runkoVarjot = (D, lista, yb) => {
+    if (I <= 0.01) return;
+    K.taso(D, (c) => {
+      c.save(); ruutuLeike(c, K, D, (cc) => kiila(cc));
+      ruudussa(c, K, D, (cc) => {
+        cc.globalCompositeOperation = 'multiply'; cc.fillStyle = P.varjoV;
+        const poly = (pts) => { cc.beginPath(); pts.forEach((p, i) => (i ? cc.lineTo(p[0], p[1]) : cc.moveTo(p[0], p[1]))); cc.closePath(); cc.fill(); };
+        for (const [rx, h, rw, sm] of lista) {
+          const [xs, ys, sc] = K.nakyma(rx, yb + 20 * hash(sm), D);
+          if (xs < o[0] + 30 || xs > 2500 || ys < 0 || ys - h * sc > 1080) continue;
+          const bw = 0.6 * rw * sc, tw = 0.25 * rw * sc, top = ys - h * sc;
+          const R = [[xs - tw, top], [xs + tw, top], [xs + bw, ys], [xs - bw, ys]];
+          // varjokaistan pituus ~ 2,6 rungon leveyttä (lähellä lamppua lyhyt, kaukana pidempi säteittäinen levennys)
+          const tK = clamp(2.6 * bw / Math.max(xs - o[0], 80), 0.04, 0.6);
+          for (const [k, a] of [[1, 0.26], [0.62, 0.26], [0.3, 0.26]]) {
+            cc.globalAlpha = a * clamp(I, 0, 1);
+            const t = tK * k, S2 = R.map(([px, py], i) => [px + t * (px - o[0]), py + t * (py - (i < 2 ? o[1] : gy))]);
+            poly(hull(R.concat(S2)));
+          }
+          // rungon vastapuoli (lampusta poispäin) tummuu
+          cc.globalAlpha = 0.55 * clamp(I, 0, 1);
+          poly([[xs + tw * 0.1, top], [xs + tw, top], [xs + bw, ys], [xs + bw * 0.1, ys]]);
+        }
+      });
+      c.restore();
+    });
+  };
+
   // taivas latvojen välissä ja kaukainen kuusiseinä
   K.taso(30, (c) => K.taivas(c, { kaistat: [{ y: 0, vari: P.taivas[0] }, { y: 200, vari: P.taivas[1] }, { y: 380, vari: P.taivas[2] }] }));
   K.taso(8, (c) => K.metsanreuna(c, { x0: -2000, x1: 6000, y: 760, h: 520, siemen: 3, vari: P.kauko, valoVari: P.kaukoV, valo: 3, tiheys: 1.6 }));
   // runkotasot: pimeä siluetti + keilassa lämmin väripinta
   for (const { D, lista, yb } of TASOT) {
     K.taso(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: D > 3 ? P.keski : P.runko, valoVari: D > 3 ? P.keskiV : P.runkoV, oksa: D > 3 ? P.keski : P.runko, naava: P.naavaT, siemen: sm, heilu }); });
-    valaise(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: P.kaarna, valoVari: P.kaarnaV, oksa: P.sammal, naava: P.naava, siemen: sm, heilu, valoLeveys: 0.35 }); });
+    valaise(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: P.kaarna, valoVari: P.kaarnaV, oksa: P.sammal, naava: P.naava, siemen: sm, heilu, valoLeveys: 0.5 }); });
+    runkoVarjot(D, lista, yb);
   }
   // kaiku: kaukaiset rungot kylmässä valossa vain kaiun keilassa
   if (IE > 0.01) {
@@ -438,7 +480,13 @@ function piirra(K, t, S, V) {
     if (eC > 0.001) ilme = { ...sekoitaKasvot(ilme, { ...ILMEET.lepo, luomiAukko: 0.4, katseY: 0.6, kulmaSisa: 0.35, suuKaari: -0.1 }, eC) };
     ilme = sekoitaKasvot(ilme, ILMEET.tyhja, smooth(V.f18, V.f18 + 0.8, t));
     a = { ...a, ilme, lasku: 0.9 * smooth(V.f18, V.f18 + 1.0, t), paa: (a.paa || 0) + paaKulma - 9 * sp };   // fermaatti_018: kädet laskeutuvat, seisoo
-    hahmoX(c, KK, { x, y: G, korkeus: H, suunta: 1, asento: a, varjoAlfa: 0.3 });
+    // hahmon valo (13b): ainoa valo lähtee hänestä poispäin -> hahmo viileä ja tumma; vain keilan takaisinheijastus kajastaa lampun puolta (edessä); ei heittovarjoa omasta lampusta
+    const v0 = { ...K.valo }, iL = clamp(I, 0, 1);
+    const mixH = (p, q, u) => { const ca = [1, 3, 5].map((i) => parseInt(p.slice(i, i + 2), 16)), cb = [1, 3, 5].map((i) => parseInt(q.slice(i, i + 2), 16)); return '#' + ca.map((v, i) => Math.round(lerp(v, cb[i], u)).toString(16).padStart(2, '0')).join(''); };
+    K.valo.kohti = [0.95, -0.1]; K.valo.vari = mixH('#2A3656', '#6E5A3A', iL); K.valo.varjo = '#0A1022';
+    K.valo.savy = 0.8; K.valo.reuna = 0.25 + 0.4 * iL;
+    hahmoX(c, KK, { x, y: G, korkeus: H, suunta: 1, asento: a, varjoAlfa: 0 });
+    Object.assign(K.valo, v0);
     {   // panta pään ympäri + lamppu otsalla (näkyy aina; linssi hohtaa vasta kun lamppu syttyy)
       const [bx, by] = lampA.body, [lx, ly] = lampA.lens, al = paaKulma * Math.PI / 180;
       c.save(); c.strokeStyle = '#1B2236'; c.lineCap = 'round'; c.lineWidth = 0.085 * Hh;
