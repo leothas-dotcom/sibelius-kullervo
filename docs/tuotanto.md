@@ -1481,3 +1481,18 @@ Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa l�
 - "NO EIHÄN NUO NYT TOIMI. MITÄ HELVETTIÄ"
 - Tehty (KESKEN, EI HYVÄKSYTTY): keho.js: kynäote ja kynä käden osana (kynaT), ranteen taittoraja käyttöön (ranneKulma oli määritelty mutta ei koskaan kutsuttu; raja 70 astetta, KOSKEE KAIKKIA KOHTAUKSIA, muut kohtaukset tarkastamatta), peukaloPiilo, olkaTx (kokeilu, ei käytössä: Niko hylkäsi päällekkäiset hartiat). k21.js: kortti reidellä, kumara asento, kynä sivutaskusta, tauolla kädet kortilla ja kasvolähikuva (CF), katse ylös ennen hiljaisuus_009:ää, aksentti_B_255 = huokaus.
 - Tuottajan arvio: asento on rakenteeltaan oikein (ei ristissä, kynä otteessa, kärki rivillä, hartiat puolisivuttain), mutta rigin käsi itse on lapanen: sormet yhtenä nippuna, peukalo läppänä. Se ei korjaannu asennolla. Tarvitaan käden uusi piirros keho.js:ään (sormet nivelineen, peukalo tyvestään). Virhe työtavassa: hain asentoa kokeilemalla ja Niko näki jokaisen välivaiheen.
+
+### P45 loppu ja SIIRTO UUTEEN ISTUNTOON (Niko 8.12.2026, sanatarkasti)
+- "VITTU SIIS MIETI NYT NIIDEN KÄSIEN ASENTO, KUN KIRJOITETAAN KIRJETTÄ. OLET FRONTIER MALLI"
+- "EI SIIS MITÄ HELVETTIÄ???? MEILLÄ OLI GLOBAALI KÄSIRIGI- ET SAA SÄVELTÄÄ YHTEEN KOHTAUKSEEN JOTAIN UUTTA. MITÄ VITTUA NYT??? MIETI NYT VÄHÄN"
+- "Jaa. On kai aika aloittaa uusi istunto. Olet ihan pihalla"
+
+**Tila levyllä (HEAD):** commit 60cbcf1 on merkitty KESKEN eikä ole hyväksytty. Siinä K21:n kirjoitusasento on tehty kohtauksen omalla koodilla (kaukokäsi kirjoittaa lähikäden päällä): Niko hylkäsi. Työpuu on puhdas; kokeilu yhteisestä toiminnosta peruttiin testaamattomana.
+
+**Mitä seuraavan istunnon pitää tietää:**
+1. Kädet ja asennot kuuluvat yhteiseen rigiin (`visual/keho.js`, ohje `visual/KEHO_ASENNOT.md`): toiminnot ovat `TOIMINNOT.x(vaihe)`, kohtaus antaa vain vaiheen äänestä. K21 on ainoa kohtaus, joka rakentaa käsien IK-paikat omassa koodissaan (`pose()`): se on vian juuri. Kohtaukseen ei sävelletä omia käsiasentoja.
+2. Kirjoitusasennon logiikka (oikeakätinen, nähtynä oikealta): kortti lähemmän reiden päällä; LÄHIKÄSI kirjoittaa (kyynärpää kyljessä, kyynärvarsi reittä pitkin, kämmenselkä katsojaan, kynä sormien takana); KAUKOKÄSI pitää korttia yläkulmasta sormenpäillä. Kädet eri paikoissa, eivät päällekkäin eivätkä ristissä. Hartiat puolisivuttain (kaukaisempi olka edessä): niitä ei siirretä päällekkäin.
+3. HEADissa olevat rigin muutokset, jotka koskevat KAIKKIA kohtauksia ja ovat TARKASTAMATTA muissa kohtauksissa: ranteen taittoraja 70 astetta (`ranneKulma` oli määritelty mutta ei koskaan kutsuttu), `kynaT`-kynäote, `peukaloPiiloE/T`, `olkaTx` (hylätty kokeilu, poistettava).
+4. Rigin käsi on litteä (neljä sormea yhtenä nippuna, peukalo läppänä). Niko: peukalot väärin. Tämä on P43/2:n ydin ja yhä tekemättä.
+5. Päätetty K21:een (ohjaaja + kriitikko + Niko): kädet toimimaan JA kasvolähikuva tauolle (hiljaisuus_009); ei lähikuvaa kortista (P27).
+6. Työtapa, joka petti tässä istunnossa: asentoa haettiin kokeilemalla renderi kerrallaan ja Niko näki välivaiheet. Oikea järjestys: lue rigin ohje, mieti asento loppuun, tee se rigin yhteisenä toimintona, tarkasta erillisellä asentoarkilla, vasta sitten kohtaukseen.
