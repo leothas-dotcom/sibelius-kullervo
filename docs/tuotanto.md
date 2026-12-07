@@ -773,3 +773,11 @@ Päätökset:
   `melodia_huippu_100` 479,4; `fraasi_alku_111` 482,63; `taso_askel_137` 484,24), 664–672,6 s kuusi. Harmonia ei mitattuna vaihdu
   kahdessa jälkimmäisessä (ei keksittyjä cueja). Uusia cueja ei ole kuunneltu: `fraasi_alku` ja `melodia_huippu` osin ehdokkaita
   (luotettavuus alle 0,3) → kohtauskoodi suodattaa voiman mukaan; kelpaavat pehmeisiin eleisiin, eivät iskuihin.
+
+### Valvontakierros 9 (7.12. klo 13.00)
+- Tämän kierroksen aikana hyväksytty: K11 v4 (perusta), K13 v4, K08 v5 (perusta). Tehty: soitinkanavat v2, melodiakanavat data.js:ään,
+  putkiketju gittiin, 683 uutta cueta.
+- Työn alla, ei vielä tuotoksia levyllä (kaikki käynnistetty alle 15 min sitten, ei tilakyselyjä): K08 kiinniotto (v6), K14, K15.
+- Työjono: K01–K05, K07–K13 uusittu · K06 vanha perusta · K14, K15 rakenteilla · K16–K21 odottavat.
+- Tuottajan oma lista: cue-kohtainen läpikäynti, pätkät videona, synkan ja kameran mittaus, yhteiset pilvet, huivin liehunta (keho.js),
+  K03:n huuto, K05:n kääntyminen (peilaus), `rytmi_vaihto`-ajoituksen tarkistus K13:ssa, putki uudelle äänitteelle.
