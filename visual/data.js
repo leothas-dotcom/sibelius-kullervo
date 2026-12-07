@@ -47,6 +47,18 @@ export async function lataa(dataPolku) {
   if (f32.length !== K * N) throw new Error(`ohjaus.f32: ${f32.length} != ${K}*${N}`);
   const idx = new Map(meta.kanavat.map((k, i) => [k.nimi, i]));
   const kesto = meta.kesto_s;
+  // Soitinkanavat (valinnainen, analysis/soittimet_rytmi.py): jouset_arco, jouset_pizz, puupuhaltimet, kayratorvet, muut_vasket,
+  // patarummut, rytmi_*. Luetaan S.kanava(nimi, t):llä kuten ohjauskanavat. Luotettavuus: docs/kuunteluopas.md §6.5.
+  const sMeta = await haeJson(`/${data}/soitin.json`, true);
+  let sF32 = null, sIdx = new Map();
+  if (sMeta) {
+    const r = await fetch(`/${data}/soitin.f32`);
+    if (r.ok) {
+      sF32 = new Float32Array(await r.arrayBuffer());
+      if (sF32.length !== sMeta.kanavia * sMeta.frames) throw new Error(`soitin.f32: ${sF32.length} != ${sMeta.kanavia}*${sMeta.frames}`);
+      sIdx = new Map(sMeta.kanavat.map((k, i) => [k.nimi ?? k, i]));
+    }
+  }
 
   // Tapahtumatiedosto: docs/tyokalut.md §3: annotations/; tehtävänannossa build/<data>/. Kokeillaan molemmat, ensin todellinen.
   const ehdokkaat = [`/annotations/tapahtumat_${nimi}.json`, `/${data}/tapahtumat_${nimi}.json`];
@@ -102,7 +114,14 @@ export async function lataa(dataPolku) {
   // ---- kanavat ----
   function kanava(nimiK, t) {
     const c = idx.get(nimiK);
-    if (c === undefined) throw new Error(`tuntematon kanava: ${nimiK}`);
+    if (c === undefined) {
+      const sc = sIdx.get(nimiK);
+      if (sc === undefined) throw new Error(`tuntematon kanava: ${nimiK}`);
+      const SK = sMeta.kanavia, SN = sMeta.frames;
+      const sx = clamp(t * sMeta.fps, 0, SN - 1);
+      const si = Math.min(Math.floor(sx), SN - 2), sfr = sx - si;
+      return sF32[si * SK + sc] * (1 - sfr) + sF32[(si + 1) * SK + sc] * sfr;
+    }
     const x = clamp(t * FPS, 0, N - 1);
     const i = Math.min(Math.floor(x), N - 2), fr = x - i;
     return f32[i * K + c] * (1 - fr) + f32[(i + 1) * K + c] * fr;
@@ -260,7 +279,7 @@ export async function lataa(dataPolku) {
 
   const S = {
     meta: { ...meta, paketti: nimi, tapahtumatLahde: evLahde, ankkureita: Object.keys(ankkurit).length, cueita: cueKaikki.length, johdettuNasta: NASTA },
-    ev, ankkurit, jaksot, kanava, kanavat: meta.kanavat.map((k) => k.nimi),
+    ev, ankkurit, jaksot, kanava, kanavat: [...meta.kanavat.map((k) => k.nimi), ...sIdx.keys()],
     viimeisin, seuraava, aikaAnkkurista, jakso,
     pehmea, voima, isku, ennakoi, rnd, hash1, hash2, hash32,
     cuet, cue, seuraavaCue, viimeisinCue, teemat, teemaEsiintymat, kerros, kerrokset,
