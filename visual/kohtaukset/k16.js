@@ -5,6 +5,8 @@
 // avoimesta ovesta, tikusta ja pesän tulesta. ritardando_007: tuli syttyy; savu piipusta ja ikkunaan valo (+0..4 s, +2..6 s). tasanne_028: kamera
 // vetäytyy oviaukosta ulos laajaksi: jäljet lumessa, savu, ikkunan valo, avoimesta ovesta lämmin valo.
 // HUOM tuottajalle: k05.js ei exporttaa saunan piirtoa (sauna()), vain PALETIT ja teeSauna; ulkokuvan sauna on piirretty tässä K05:n muodoilla ja värein.
+// VALONLÄHDE ulko: matala aurinko (SUN) saunan katon takana, valo oikealta ja takaa: varjot vasemmalle ja alas (heitto), seinät vastavalossa tummat, reunavalo katonharjalla. Hämärä: ei tähtiä (valkoiset pisteet ovat lumihiutaleita).
+// VALONLÄHDE sisä: ei aurinkoa; vain pesän tuli ja tikku (MC): hahmo valaistu tulen puolelta, varjot tulesta poispäin lattialle ja penkin esineet seinälle; ennen tulta vain himmeä kylmä ikkuna- ja ovivalo (heikko varjo).
 //
 // ANKKURITAULUKKO (CLAUDE.md 1). liike | cue/kanava | muoto
 //  KERROS 1 PULSSI JA RYTMI
@@ -405,6 +407,7 @@ const kortti = teeKortti({
       K.vaara(c, { x0: -700, x1: 3200, y: 800, h: 26, siemen: 2, vari: '#D3DFEA', valoVari: '#FFFFFF', valo: 4, alas: 80 });
       for (const [x, h, sn] of [[-200, 360, 4], [-40, 270, 8], [140, 430, 13], [300, 300, 6], [470, 220, 10], [620, 340, 15]]) tykkyKuusi(c, K, { x, y: 804, h, siemen: sn, vari: '#2C4254', tuuli: tuuliK(1) * 0.3 });
       // laituri: lumikattoinen, tolpat jäässä
+      K.heittoVarjo(c, { x: 540, y: 850, kehys: [280, 785, 800, 880], voima: 0.6 }, (b) => { for (let x = 340; x < 760; x += 120) b.fillRect(x - 6, 806, 12, 44); b.fillRect(300, 790, 480, 20); });   // laiturin varjo jäälle (13b)
       c.fillStyle = '#4A3F34'; for (let x = 340; x < 760; x += 120) c.fillRect(x - 6, 806, 12, 44);
       c.fillStyle = '#6E5C49'; c.fillRect(300, 796, 480, 12); c.fillStyle = '#43372C'; c.fillRect(300, 806, 480, 4);
       c.fillStyle = '#EEF4F8'; c.fillRect(300, 790, 480, 8); c.fillStyle = '#B4C6D6'; c.fillRect(300, 797, 480, 2.5);
@@ -436,6 +439,11 @@ const kortti = teeKortti({
       c.fillStyle = P.kattoV; c.beginPath(); c.moveTo(g0 - 22, seina + 6); c.lineTo(g1 - 20, katto + 6); c.lineTo(g1 - 20, katto + 22); c.lineTo(g0 - 22, seina + 22); c.closePath(); c.fill();
       c.fillRect(g1 - 20, seina - 8, 1500, 14);
       c.fillStyle = P.saunaV; c.fillRect(1700, katto - 88, 34, 100); c.fillStyle = P.katto; c.fillRect(1696, katto - 96, 42, 12);
+      // vastavalo: aurinko on rakennuksen takana, joten seinät ovat varjossa (sininen tummennus, räystään alla tummin), ohut reunavalo katonharjalla auringon kohdalla
+      c.fillStyle = 'rgba(28,44,72,0.4)'; c.fillRect(g0, seina + 6, g1 - g0, YG - seina - 6); c.fillRect(g1, seina + 6, 1500, YG - seina - 6);
+      { const ga = c.createLinearGradient(0, seina, 0, seina + 70); ga.addColorStop(0, 'rgba(18,30,52,0.5)'); ga.addColorStop(1, 'rgba(18,30,52,0)'); c.fillStyle = ga; c.fillRect(g0, seina + 6, g1 - g0 + 1500, 70);
+        const rg = c.createLinearGradient(SUN.x - 520, 0, SUN.x + 520, 0); rg.addColorStop(0, 'rgba(255,226,170,0)'); rg.addColorStop(0.5, 'rgba(255,232,180,0.95)'); rg.addColorStop(1, 'rgba(255,226,170,0)');
+        c.strokeStyle = rg; c.lineWidth = 3; c.beginPath(); c.moveTo(g0 - 22, seina + 6); c.lineTo(g1 - 20, katto + 6); c.lineTo(g1 + 1500, katto + 6); c.stroke(); }
       // ikkuna (lämmin valo +2..6 s ritardando_007:stä)
       const wx = 1440, wy = 565, ww = 112, wh = 88;
       c.fillStyle = lamp > 0 ? `rgb(${Math.round(lerp(35, 242, lamp))},${Math.round(lerp(44, 179, lamp))},${Math.round(lerp(54, 90, lamp))})` : P.ikkuna; c.fillRect(wx, wy, ww, wh);
@@ -452,7 +460,12 @@ const kortti = teeKortti({
       c.fillStyle = '#EEF4F8'; c.fillRect(dx - 4, dy - 8, dw + 8, 8);
       kinos(c, g0 - 30, YG - 2, 1800);
       // varjo ja valot lumella
-      c.fillStyle = 'rgba(60,84,112,0.22)'; c.beginPath(); c.moveTo(g0, YG - 2); c.lineTo(g0 - 40, YG + 20); c.lineTo(g1 + 20, YG + 20); c.lineTo(g1, YG - 2); c.closePath(); c.fill();
+      // heittovarjot lumelle (13b): sama suunta kuin hahmolla (valo.heitto), sinertävä (valo.varjo), vain maalle; rakennus, puupino
+      const lumi = (cc) => cc.rect(-4000, YG - 6, 9000, 1400);
+      K.heittoVarjo(c, { x: g0, y: YG - 2, kehys: [g0 - 30, katto - 100, g1 + 1500, YG], voima: 0.55, pituus: 0.45, leike: lumi }, (b) => {
+        b.beginPath(); b.moveTo(g0 - 22, seina + 6); b.lineTo(g1 - 20, katto + 6); b.lineTo(g1 + 1500, katto + 6); b.lineTo(g1 + 1500, YG); b.lineTo(g0, YG); b.closePath(); b.fill(); b.fillRect(1700, katto - 88, 34, 100);
+      });
+      K.heittoVarjo(c, { x: 160, y: YG, kehys: [60, YG - 140, 270, YG], voima: 0.7, leike: lumi }, (b) => { b.fillRect(70, YG - 120, 8, 120); b.fillRect(250, YG - 120, 8, 120); b.fillRect(64, YG - 134, 200, 14); b.fillRect(80, YG - 120, 170, 120); });
       c.save(); c.globalCompositeOperation = 'lighter';
       if (ovi > 0.05 && tuli > 0.02) { c.save(); c.globalAlpha = 0.3 * tuli * ovi; c.fillStyle = '#F5A850'; c.beginPath(); c.moveTo(dx, YG - 2); c.lineTo(dx + dw * 0.6, YG - 2); c.lineTo(dx - 150, YG + 44); c.lineTo(dx - 420, YG + 44); c.closePath(); c.fill(); c.restore(); }
       if (ovi > 0.05 && tuli > 0.02) { const g = c.createRadialGradient(dx - 20, YG + 6, 2, dx - 20, YG + 6, 300); g.addColorStop(0, `rgba(255,170,70,${0.55 * tuli * ovi})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.save(); c.translate(dx - 20, YG + 6); c.scale(1, 0.18); c.translate(-(dx - 20), -(YG + 6)); c.fillRect(dx - 330, YG - 300, 660, 600); c.restore(); }
@@ -466,8 +479,8 @@ const kortti = teeKortti({
       V.iskuU.forEach((tc, i) => {
         if (t < tc) return;
         const xa = V.xu0 + STEP_U * i + (i % 2 ? 0.9 : -0.2) * HE, ya = YG + 4 + (i % 2 ? 3 : 0);
-        c.fillStyle = 'rgba(86,114,146,0.55)'; c.beginPath(); c.ellipse(xa, ya, 17, 5, 0, 0, 7); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(xa - 15, ya - 5, 30, 1.6);
+        c.fillStyle = 'rgba(112,140,174,0.34)'; c.beginPath(); c.ellipse(xa, ya, 17, 5, 0, 0, 7); c.fill();                              // jälki: vasen reuna (poispäin valosta) varjossa
+        c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(xa - 14, ya - 5, 30, 1.6); c.fillStyle = 'rgba(255,244,226,0.5)'; c.fillRect(xa + 8, ya + 1, 9, 1.6);   // oikea reuna valossa
       });
       // savu piipusta (K05:n savuLiike)
       { const sx = 1717, sy = katto - 98, phS = V.savu.paikka(t), cv = hexRgb(P.savu).join(','), cs = hexRgb(P.savuV).join(',');
@@ -532,6 +545,16 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   const tik = V.tikku(t), hiil = V.hiillos(t), tulenKoko = tuli;
   const varina = V.varina(t), phV = 18 * V.varinaV.paikka(t);
   const sisKylma = [178, 188, 208];
+  // valo sisällä (13b): lähde on pesän tuli ja tikku (MC). Kohti = hahmosta tuleen (oikealle), heitto = tulesta poispäin (vasemmalle lattialle).
+  // Varjon vahvuus kasvaa lämmönlähteen mukana; ennen tulta vain heikko, hajanainen kylmä ikkuna- ja ovivalo.
+  const kl = clamp(tuli, 0, 1), kv = Math.min(kl, 0.72);   // kl: liekin koko; kv: valon määrä (ei ylivalotusta)
+  const warm = clamp(kv * 1.3 + tik * 1.1, 0, 1);
+  const T = V.hahmoI(t);
+  const v0 = { ...K.valo };
+  K.valo.kohti = [0.97, -0.12]; K.valo.vari = rgb(mix3([205, 224, 242], [255, 188, 112], clamp(kv * 1.2 + tik, 0, 1))); K.valo.varjo = '#16202E';
+  K.valo.savy = 0.12 + 0.2 * clamp(kv + tik * 0.6, 0, 1); K.valo.reuna = 0.4 + 0.4 * clamp(kv + tik * 0.6, 0, 1); K.valo.heitto = [-0.85, 0.06];
+  const heittoPois = (x) => [0.85 * (x < MC[0] ? -1 : 1), 0.06];   // varjo aina pesästä poispäin
+  const esVarjo = (o, piirra) => { const h0 = K.valo.heitto; K.valo.heitto = heittoPois(o.x); K.heittoVarjo(g, { ...o, voima: (o.voima ?? 1) * (0.2 + 0.8 * warm) }, piirra); K.valo.heitto = h0; };
   // --- taustataso (parallaksi 0.78): seinä, ikkuna, penkit, ovi ---
   cam(0.78);
   g.fillStyle = '#586B80'; g.fillRect(-800, -600, 3600, 1700);
@@ -543,7 +566,8 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   // lauteet
   g.fillStyle = '#8A7058'; g.fillRect(1400, 540, 800, 22); g.fillStyle = '#6A5441'; g.fillRect(1400, 562, 800, 14); g.fillRect(1440, 576, 14, 200); g.fillRect(2000, 576, 14, 200);
   g.fillStyle = '#8A7058'; g.fillRect(1350, 740, 850, 20); g.fillStyle = '#6A5441'; g.fillRect(1350, 760, 850, 12); g.fillRect(1390, 772, 14, 130);
-  // sanko ja kauha
+  // sanko ja kauha (varjo seinälle pesästä poispäin, oikealle; vain kun tuli valaisee)
+  esVarjo({ x: 1808, y: 740, kehys: [1740, 600, 1960, 760], alfa: 0.45 }, (b) => { b.fillRect(1760, 672, 96, 68); b.fillRect(1880, 706, 5, 36); b.fillRect(1873, 700, 20, 8); });
   g.fillStyle = '#6A5037'; g.fillRect(1760, 672, 96, 68); g.fillStyle = '#4C3A29'; g.fillRect(1760, 700, 96, 6); g.fillRect(1760, 724, 96, 6);
   g.strokeStyle = '#2A2118'; g.lineWidth = 3; g.beginPath(); g.moveTo(1766, 672); g.quadraticCurveTo(1808, 640, 1850, 672); g.stroke();
   g.fillStyle = '#8A7050'; g.fillRect(1880, 706, 5, 36); g.fillRect(1873, 700, 20, 8);
@@ -589,15 +613,24 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   // lattialla: halkopino (kasa lattialle eD:ssä) ja tulitikkurasia
   const pinoN = t < V.eD ? 0 : 3 - (t >= V.tLog3 ? 1 : 0) - (t >= V.tTutti ? 1 : 0);
   const pxl = XH + 1.15 * HH, pyl = YF - 0.22 * HH;
+  const pino = (gg) => { for (let i = 0; i < pinoN; i++) halko(gg, pxl + 12 * (i % 2 ? 1 : -1) + 6, pyl - 17 * (i === 2 ? 1.9 : i % 2 ? 0 : 0.1), 66, 12, i * 0.06 - 0.05, ['#E6DECB', '#B9B19F', '#38332E'], '#CDBB95'); };
+  if (pinoN > 0) esVarjo({ x: pxl, y: YF, kehys: [pxl - 60, pyl - 60, pxl + 60, YF], alfa: 0.55, leike: (cc) => cc.rect(-800, YF - 4, 3600, 700) }, pino);
+  if (t >= V.tF3e + 0.4) esVarjo({ x: XH + 2.3 * HH + 12, y: YF + 4, kehys: [XH + 2.3 * HH - 6, YF - 14, XH + 2.3 * HH + 40, YF + 6], alfa: 0.5, leike: (cc) => cc.rect(-800, YF - 4, 3600, 700) }, (b) => b.fillRect(XH + 2.3 * HH, YF - 8, 24, 12));
   for (let i = 0; i < pinoN; i++) halko(g, pxl + 12 * (i % 2 ? 1 : -1) + 6, pyl - 17 * (i === 2 ? 1.9 : i % 2 ? 0 : 0.1), 66, 12, i * 0.06 - 0.05, i % 2 ? ['#9A7B58', '#6E563C', null] : ['#E6DECB', '#B9B19F', '#38332E'], '#CDBB95');
   // hahmo
-  const T = V.hahmoI(t);
-  const kl = clamp(tuli, 0, 1), kv = Math.min(kl, 0.72);   // kl: liekin koko; kv: valon määrä (ei ylivalotusta)
-  const v0 = { ...K.valo };
-  K.valo.kohti = [0.9, -0.1]; K.valo.vari = rgb(mix3([205, 224, 242], [255, 188, 112], clamp(kv * 1.2 + tik, 0, 1))); K.valo.varjo = '#16202E';
-  K.valo.savy = 0.12 + 0.2 * clamp(kv + tik * 0.6, 0, 1); K.valo.reuna = 0.4 + 0.4 * clamp(kv + tik * 0.6, 0, 1); K.valo.heitto = [-0.45, 0.06];
+  // hahmo omalle kanvaalle: tulen vastainen puoli (selkä, reppu) tummuu etäisyyden mukaan, tulen puoli lämpenee (valo vain pesän suulta)
   cam(1.0);
-  K.hahmo(g, { x: T.x, y: T.y, korkeus: HI, suunta: 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0.25 });
+  if (!IC.h || IC.h.width !== W || IC.h.height !== Hh) IC.h = new OffscreenCanvas(W, Hh);
+  const hg = IC.h.getContext('2d'), hm = g.getTransform();
+  hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, W, Hh); hg.setTransform(hm);
+  K.hahmo(hg, { x: T.x, y: T.y, korkeus: HI, suunta: 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0.1 + 0.3 * warm });
+  { const q = [hm.a * MC[0] + hm.c * MC[1] + hm.e, hm.b * MC[0] + hm.d * MC[1] + hm.f], Lz = 300 * hm.a;
+    hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-atop';
+    const sh = hg.createLinearGradient(q[0], 0, q[0] - Lz, 0); sh.addColorStop(0, 'rgba(18,26,42,0)'); sh.addColorStop(1, `rgba(18,26,42,${0.3 + 0.35 * warm})`);
+    hg.fillStyle = sh; hg.fillRect(0, 0, W, Hh);
+    const wm = hg.createRadialGradient(q[0], q[1], 0, q[0], q[1], 420 * hm.a); wm.addColorStop(0, `rgba(255,170,90,${0.2 * warm})`); wm.addColorStop(1, 'rgba(255,170,90,0)');
+    hg.fillStyle = wm; hg.fillRect(0, 0, W, Hh); hg.globalCompositeOperation = 'source-over'; }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(IC.h, 0, 0); g.restore();
   Object.assign(K.valo, v0);
   const kk = kehoK(HI, 1, T.pose), GE = [T.x + kk.otteet.E[0], T.y + kk.otteet.E[1]], GT = [T.x + kk.otteet.T[0], T.y + kk.otteet.T[1]];
   const suu = [T.x + kk.suuKuva[0], T.y + kk.suuKuva[1]];

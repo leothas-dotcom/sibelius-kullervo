@@ -880,3 +880,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K05 valo (tuottajan tarkastus 7.12., runs/kortti/k05valo t091.0, t107.5): POHJA HYVÄKSYTTY, jatkokorjaus
 - Hyvää: saunan seinä tummempi vastavalossa, ikkunan hehku pehmeä ja vain kun valo palaa, hahmolla varjo laiturin kannella, pöydällä ja tolpalla varjo.
 - Vika: aurinko on kuvassa hahmon oikealla mutta saunan VASEMMALLA puolella; yksi suuntavalo ei riitä. Saunan reunavalo on väärällä (oikealla) reunalla ja saunan, kuusten ja koivun varjot lankeavat väärään suuntaan. Korjaus: valon suunta lasketaan esinekohtaisesti auringon ruutupaikasta (paikkavalo).
+
+### K16 valo (tuottajan tarkastus 7.12., runs/kortti/k16valo t487.0, t514.0): HYVÄKSYTTY
+- Ulko: matala aurinko katon takana, seinä varjossa, hahmon, puupinon, laiturin ja rakennuksen varjot lumella samaan suuntaan (sinertävät). Sisä: ainoa valo pesän tuli; hahmo lämmin tulen puolelta, selkä ja reppu tummat, varjo lattialla tulesta poispäin. Sisäkuva on nyt kohtauksen kaunein.
+- Auki: tykkykuusilla ei varjoa lumella; ankkuritaulukko päivittämättä; hahmon seinävarjoa ei tehdä (ei tarpeen).
