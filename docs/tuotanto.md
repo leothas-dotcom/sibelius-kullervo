@@ -1376,3 +1376,21 @@ P42 tarkennus (Niko lähetti kuvan: K08, n. 207 s, hän kurottaa korttia kohti l
 Syy: K08 antoi varjolle maaleikkeen (`varjoLeike`), mutta `tunturi.js`:n `hahmoX` ei lukenut sitä lainkaan. Korjaus: `hahmoX` leikkaa nyt varjon annettuun maahan (laen pinta).
 Tarkastettu kahdeksasta ruudusta 191–221 s (puolikoossa) ja 207,0 s täysikokoisena: varjo päättyy laen reunaan. K07 käyttää omaa maavarjoaan (ei muuttunut).
 Uusi löydös, EI korjattu: K08:ssa 195,0 s kääntymisen keskikohdassa yhdessä ruudussa näkyy kaksoishahmo (renderin alinäytteet osuvat suunnanvaihdon eri puolille, asento ei ole symmetrinen vaihtohetkellä).
+
+### P43 (Niko 7.12.2026): perille tulemattomat viestit, saatu kuvakaappauksina (sanatarkasti, järjestyksessä)
+1. (kuva: K16 talvisauna) > "Sauna on väärän näköinen, katto rikki? menee eri suuntiin? On myös geometrialtaan outo"
+2. > "Siis ylipäänsä, käsiin sinun pitää laittaa paljon paukkuja. Ne on melkein yhtä tärkeässä osassa kuin kasvot. Ranteet ei voi pyöriä niveltensä ympäri 360 astetta. Ei ole kahta vasenta kättä. On peukalo oikein."
+3. > "Ja nuo "taustahahmot" pitää katsoa. Ei voi olla yhtäkkiä musta tikku-ukko, jolla on ovaalipää."
+4. > "Kirje ei mene luukusta oikein sisään. Se on mennyt jo, ennenkuin ele tapahtuu."
+5. (kuva: K01 kortti käsissä, uudet peukalot) > "Siis oikeasti, katsoitko näitä käsiä ja olit sitä mieltä että "hyvin menee"... Sinun piti olla tässä hommassa hallussa. Eli tästä eteenpäin tosiaan pienet tehtävät agenteille. Lyhyet promptit, tarkistat, korjaat."
+6. > "Joutsenkohtauksen lopussa, pizzicatot ei näy mitenkään. Ja sitten ne hiljenee - miten tämä näkyy? Ei mitenkään"
+7. (kuva: polvillaan jäällä, vaalea soikio maassa) > "Maahan tulee mikä? Jäähän reikä? Maassa? Mikä logiikka?"
+8. > "06:55 - Kohtauksen taitteessa kävely nykii: liikkeelle. pysähtyy. liikkeelle? miksi"
+9. > "7:50 eteenpäin, on huippukohta! Miksi tämä ei näy mitenkään????"
+10. > "tai 7:48 noin lautasten iskun jälkeen"
+11. (kuva: K16 puupino) > "puut edelleen vain 2d-ympyröitä"
+12. (kuva: K09 oksa keilassa) > "Ei kiinni rungossa siis tuo oksa" (sama kuin erikseen saapunut: "Mikä tämä on? Se näyttää olevan irralalan rungosta, jos sen pitäisi olla oksa")
+13. (kuva: K09 hahmo, käsi ojossa) > "Käden asento? Mistä nämä tippuu? Tyhjästä?" > "Lumet siis"
+14. (kuva: pitkospuut) > "Pitkospuut väärin, menevät toistensa päälle epäloogisesti"
+
+Työjono näistä (tila päivitetään tähän): 12–13 K09 · 9–10 huippukohta 468–470 s · 6 joutsenten pizzicatot · 8 kävely 415 s · 7 jään soikio · 14 pitkospuut · 1 ja 11 K16 sauna ja pino · 4 K21 luukku · 3 taustahahmot · 2 ja 5 kädet (K01 ja yleinen).
