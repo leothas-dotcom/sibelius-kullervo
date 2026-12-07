@@ -1094,3 +1094,8 @@ heijastuspylvään välähdys ja kaislojen painuminen iskuilla näkemättä; kii
 - **keho.js lisäykset (runs/kortti/kehopeili/koe/t001.0.png, zoom.png; tuottaja katsoi):** HYVÄKSYTTY. `kPeiliE`/`kPeiliT` (0..1) peilaa käden, peukalon puoli vaihtuu;
   `korttiKierto` (astetta) kääntää kortin esineenä, yli 90° näkyy takapuoli. Oletusarvoilla kuva MD5-identtinen (K13 t=400, K19 t=690). Käyttöön: K12 (siivet), K04 (kortin kääntö).
 - **K12 peukalot (runs/kortti/k12p27/peili/c365.png; tuottaja katsoi):** HYVÄKSYTTY. Siipiasennossa kummankin käden peukalo on yläreunalla, kämmenet alaspäin, kädet toistensa peilikuvat. Korjauslistan K12-rivit [x] (lautaset: epävarma kohdistus, ks. yllä).
+- **K04–K05 jatko (runs/kortti/k05p27/v2_02.jpg, v2_04.jpg, t112.3.png; tuottaja katsoi):** HYVÄKSYTTY. Laulu on nyt näkyvä teko: lähikuva kasvoista suu auki fraasissa,
+  käsi elehtii melodian mukaan, jalat heiluvat laiturin yli; haamu nousussa poissa (syy: asentojen sekoitus vaihtoi istuinlajia kesken); K04:n ovella ei alfaa;
+  pyyhe pään päällä niin että kasvot näkyvät ja kädet ovat käsiä; lopussa pyyhe niskan ympäri; K04:n kortti kääntyy esineenä (`korttiKierto`).
+  Jää pientä: harteilla näkyy selvästi vain toinen pyyhkeen pää; kortin takapuolella ei "6.12."; pesussa yksi kauhaisu; k04.js:n ankkuririvit oven leikkauksesta puuttuvat.
+  Korjauslistan K04- ja K05-rivit [x]. Koko pätkää en katsonut täydellä nopeudella (vedos 2).

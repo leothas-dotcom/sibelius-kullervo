@@ -12,6 +12,12 @@
 //
 // ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4), jokainen liike omalla rivillään: liike | cue/kanava | muoto.
 //  KERROS 1 PULSSI JA RYTMI
+//   jalkojen heilutus laiturin reunan yli (V.jalkaE/T)           | S.ev.iskut, parilliset/parittomat vuorotellen | ennen .15, jälkeen .65, kosini
+//   vapaan käden ele polvelta (g)                                | soitin melodia_f0 (V.nuotti) + laulun fraasi  | smooth(0.25,0.55)
+//   vartalon/pään käännös kaukorannan valoon                     | V.paaKall (kolmas lampo)                       | kosini
+//   laulun lähikuva (zoom sisään/ulos)                           | tahdin_alut: V.tZ0..tZ3 (sisään >=1.5 s, ulos >=1 s) | smooth
+//   nousun käännös (suunta flip frontaalissa)                    | V.tTurn = nousun keskikohta (tNousu0..1)       | kaanto -> 0 -> kaanto
+//   pyyhe: kädet -> pää (CAP) -> hartiat (STOLE)                 | V.tUp0, tF6, tDr0, tDr1 (aksentti/fermaatti-cuet) | smooth-morfi
 //   kävely laiturin päähän (kohtaus alkaa kävelystä; vakionopeus + smoothstep-hidastus, askel = matka, 3 askelta) | t02 (alku) .. jousiaksentti pizz_ehdokas_002:n jälkeen (91.01) | ramppi 0.6 s
 //   pään nyökkäys ja jalan heilahdus laulun aikana              | S.ev.iskut (tSing..subito_p_001)            | ennen 0.1, jälkeen 0.5 s, kosini
 //   höyryn värinän taajuus ja amplitudi                         | soitin.rytmi_tiheys (integroitu vaihe, taso)| S.voima massa 1 kitka 2; amp 0.3/0.8 s
@@ -69,6 +75,7 @@ const BENCH = 2.0;                     // penkin korkeus pään mittoina
 const STEP = 2.2 * H;                  // yksi askel (kavely()-sykli = kaksi askelta)
 const DECK_REL = 1.62;                 // laiturin kannen korkeus istuvan hahmon jalkatasosta (pään mittoina), käden tuki nousussa
 const XE = 672;                       // polvistumispaikka laiturin päässä
+const ZOOM_KASVO = (0.38 * 1080) / H;  // lähikuva laulusta: pää n. 38 % kuvan korkeudesta
 const ZOOM_PUOLI = 4.6;                // kesän laulukuva: puolikuva (kasvot + rinta)
 const LAMMIN = [255, 210, 122], KYLMA = [140, 196, 222];
 
@@ -268,6 +275,8 @@ export function teeSauna(M) {
     // 4) paluukävely penkille: nousu (subito_p_001 -0.25 s .. +0.95 s), kääntyminen nousun aikana, sitten yksi sileä kävely (smoothstep-nopeus) perille fermaatti_005 -0.5 s;
     //    askelen pituus = kuljettu matka (3 askelta), ei jousiaksenttiin sidottuja askelia (väli 1.3 s / 0.4 s oli nykivä)
     V.tNousu0 = tVaik - 0.25; V.tNousu1 = tVaik + 0.95;
+    V.tTurn = V.tNousu0 + 0.5 * (V.tNousu1 - V.tNousu0);          // suunnan vaihto vasta kun vartalo on kiertynyt etuasentoon (kaanto 0): peilaus ei näy
+    { const th = (S.ev.tahdin_alut || []); V.tZ0 = th.find((x) => x > tSing + 2.5) ?? tSing + 3; V.tZ1 = th.find((x) => x > V.tZ0 + 1.5) ?? V.tZ0 + 1.8; V.tZ2 = th.find((x) => x > V.tZ1 + 2.0) ?? V.tZ1 + 2.5; V.tZ3 = th.find((x) => x > V.tZ2 + 1.0) ?? V.tZ2 + 1.3; }   // lähikuva: sisään tZ0..tZ1, ulos tZ2..tZ3
     V.tKaanto = V.tNousu0 + 0.9 * (V.tNousu1 - V.tNousu0);       // suunnan vaihto (kaanto on silloin jo kiertynyt)
     V.tB0 = V.tKaanto; V.tB1 = V.tGrab - 0.5;
     V.nB = 3; V.Nb = (t) => V.nB * smooth(V.tB0, V.tB1, t);
@@ -288,6 +297,8 @@ export function teeSauna(M) {
     V.keinuL = keinuL;
     V.keinu = (t) => S.ennakoi(keinuL.filter((x) => x >= tSing - 0.3), t, { ennen: 0.7, jalkeen: 1.4, muoto: 'kosini' });
     V.iskuL = (S.ev.iskut || []).filter((x) => x >= tSing && x <= tVaik);
+    V.jalkaE = (t) => { const l = V.iskuL.filter((_, i) => i % 2 === 0); return l.length ? S.ennakoi(l, t, { ennen: 0.15, jalkeen: 0.65, muoto: 'kosini' }) : 0; };   // jalat heiluvat reunan yli vuorotellen iskuissa
+    V.jalkaT = (t) => { const l = V.iskuL.filter((_, i) => i % 2 === 1); return l.length ? S.ennakoi(l, t, { ennen: 0.15, jalkeen: 0.65, muoto: 'kosini' }) : 0; };
     V.pulssi = (t) => (V.iskuL.length ? S.ennakoi(V.iskuL, t, { ennen: 0.1, jalkeen: 0.5, muoto: 'kosini' }) : 0);
     V.dabP = (t) => S.ennakoi([V.pizz[V.pizz.length - 1].t], t, { ennen: 0.35, jalkeen: 0.9, muoto: 'kosini' });
   }
@@ -315,17 +326,20 @@ export function teeSauna(M) {
 
   // istuu laiturin päässä, jalat reunan yli (kengät vedenpinnan yläpuolella), laulaa: pää ylhäällä, suu auki torven mukaan, rinta nousee fraasin alussa
   function sitPose(V, t) {
-    const b = ASENNOT.laulaa, k = V.keinu(t), h = V.hengitys(t), laulu = V.laulu(t), lp = V.lauluP(t), rin = V.rinta(t), nod = V.pulssi(t), look = V.katse(t);
+    const b = ASENNOT.laulaa, k = V.keinu(t), h = V.hengitys(t), laulu = V.laulu(t), lp = V.lauluP(t), rin = V.rinta(t), nod = V.pulssi(t), look = V.katse(t), swE = V.jalkaE(t), swT = V.jalkaT(t), pk = V.paaKall(t);
     const silmat = 1 - smooth(V.tSilmat + 0.8, V.tSilmat + 2.8, t);
     const p = { ...b, istuinLaji: 'ei', talvi: 0,
       s1: b.s1 + 9 * k + 0.6 * h - 7 * rin * lp, s2: b.s2 + 12 * k + 1.2 * h - 9 * rin * lp, kaula: b.kaula + 10 * k - 16 * lp,
       paa: b.paa + 11 * k + 1.6 * nod * laulu - 40 * lp + 8 * look, olat: b.olat + 0.35 * rin * lp,
-      kallistus: b.kallistus + 7 * V.paaKall(t) - 4 * look, kaanto: b.kaanto - 0.34 * lp - 0.5 * look, ly: b.ly - 0.04 * h + 0.06 * rin * lp,
+      kallistus: b.kallistus + 7 * V.paaKall(t) - 4 * look, kaanto: b.kaanto - 0.34 * lp - 0.5 * look + 0.22 * pk * lp, ly: b.ly - 0.04 * h + 0.06 * rin * lp,
       ilme: { ...b.ilme, suuAukko: 0.05 + 0.85 * laulu * (0.75 + 0.25 * V.nuotti(t)), luomiAukko: (0.3 + 0.25 * lp + 0.1 * look) * silmat + 0.02, katseX: b.ilme.katseX + 0.5 * lp - 0.9 * look, katseY: b.ilme.katseY - 0.35 * lp + 0.2 * look },
-      jE: [1.05 + 0.04 * nod, 0.95 + 0.1 * nod, -5 * nod], jT: [0.72 + 0.03 * nod, 0.8 + 0.06 * nod, -4 * nod] };
+      jE: [1.05 + 0.04 * nod + 0.3 * swE, 0.95 + 0.1 * nod + 0.18 * swE, -5 * nod - 16 * swE], jT: [0.72 + 0.03 * nod + 0.3 * swT, 0.8 + 0.06 * nod + 0.18 * swT, -4 * nod - 16 * swT] };
     // kädet polvilla; hiustenkuivaus fraasien välissä
     let ik = b.ikE.slice(), kE = 0;
     const rW = V.huiskuW(t);
+    const g = lp * (1 - rW) * smooth(0.25, 0.55, V.nuotti(t) + 0.2);                  // vapaa käsi irti polvelta: korkeus = melodia_f0 (nuotti), vain laulun aikana
+    if (g > 0.001) { ik = mix4(ik, [0.95 + 0.25 * V.nuotti(t), 2.45 + 2.0 * V.nuotti(t), 100 - 30 * V.nuotti(t), 1], g); kE = 4 * g; }
+    p.s2 += 3 * pk * lp;
     if (rW > 0.001) { const pl = V.huiskuP(t); ik = mix4(ik, [0.55 - 0.85 * pl, 4.8 + 0.1 * pl, 30 + 40 * pl, 1], rW); kE = 4 * rW; }
     p.ikE = ik; p.kE = kE;
     return p;
@@ -354,7 +368,7 @@ export function teeSauna(M) {
     // lähikäsi: penkki -> rinta -> pää (hankaus) -> rinta (harteille)
     let e = mixv(bench, chE, sC); e = mixv(e, [hE[0] + rub * hankE[0], hE[1] + rub * hankE[1], 170], sH); e = mixv(e, drE, sD);
     // kaukokäsi liittyy rintaan fermaatti_005:n jälkeen, sitten samaan tapaan
-    let f = mixv(chT, [hT[0] + rub * hankE[0], hT[1] + rub * hankE[1], 190], sH); f = mixv(f, drT, sD);
+    let f = mixv(chT, [hT[0] - rub * hankE[0], hT[1] - rub * hankE[1], 190], sH); f = mixv(f, drT, sD);
     const wT = smooth(V.tFar0, V.tFar1, t);
     p.ikE = [e[0], e[1], e[2], reach]; p.kE = lerp(4, 2, smooth(V.tGrab - 0.25, V.tGrab + 0.05, t));
     p.ikT = [f[0], f[1], f[2], wT]; p.kT = lerp(0.3, 2, wT);
@@ -380,7 +394,7 @@ export function teeSauna(M) {
       const sit = sitPose(V, t), st = standPose(V, t);
       const g = smooth(0.35, 0.95, f), ey = smooth(0.15, 0.5, f), ex = smooth(0.36, 0.62, f), ez = smooth(0.5, 1, f);
       const a = smooth(0, 0.38, f) * (1 - smooth(0.5, 0.9, f));   // eteenkallistus
-      const p = sekoitaAsento(sit, st, g);
+      const p = sekoitaAsento(sit, st, g); p.istuinLaji = 'ei';      // (merkkijonon sekoitus toi mättään näkyviin = 'haamu')
       p.lx = lerp(sit.lx, st.lx, smooth(0.3, 0.8, f)) + 0.45 * a;
       p.ly = lerp(sit.ly, st.ly, ez);
       p.s1 = lerp(sit.s1, st.s1, g) + 30 * a; p.s2 = lerp(sit.s2, st.s2, g) + 40 * a; p.kaula = lerp(sit.kaula, st.kaula, g) + 18 * a;
@@ -390,10 +404,9 @@ export function teeSauna(M) {
       const tuki = [0.15, DECK_REL - 1.55 * ey, 0, 1], rel = smooth(0.4, 0.62, f);
       p.ikE = mix4(mix4(sit.ikE, tuki, smooth(0, 0.3, f)), st.ikE, rel); p.kE = lerp(sit.kE, st.kE, rel);
       const y = lerp(YF, yD, ey), x = V.xPaluu(t);
-      const kaanto = lerp(sit.kaanto, -0.62, smooth(0.15, 0.9, f));   // kiertyy koko ojentumisen ajan (~0.9 s)
-      if (t < V.tKaanto) return { x, y, suunta: 1, pose: { ...p, kaanto } };
-      const w = smooth(V.tKaanto, V.tKaanto + 0.6, t);
-      return { x, y, suunta: -1, pose: { ...sekoitaAsento(p, { ...kavely(0.5 * V.Nb(t)), talvi: 0 }, w), kaanto: 0.62 } };
+      if (t < V.tTurn) return { x: V.xPaluu(t), y: lerp(YF, yD, ey), suunta: 1, pose: { ...p, kaanto: lerp(sit.kaanto, 0, smooth(V.tNousu0 + 0.05, V.tTurn, t)) } };   // kiertyy etuasentoon
+      const w = smooth(V.tKaanto, V.tKaanto + 0.6, t);                // suunta vaihtuu etuasennossa (kaanto 0): ei peilausharppausta, ei haamua
+      return { x: V.xPaluu(t), y: lerp(YF, yD, ey), suunta: -1, pose: { ...sekoitaAsento(p, { ...kavely(0.5 * V.Nb(t)), talvi: 0 }, w), kaanto: lerp(0, 0.62, smooth(V.tTurn, V.tNousu1, t)) } };
     }
     const N = V.Nb(t);
     const w = smooth(V.tKaanto, V.tKaanto + 0.6, t) * (1 - smooth(V.tB1 - 0.1, V.tB1 + 0.45, t));
@@ -436,6 +449,8 @@ export function teeSauna(M) {
       if (t > V.tLahi) zoom = ZL * (1 + 0.03 * V.osuus(V.tLahi, V.tIn2, t));
       if (t > V.tIn2) { const z0 = ZL * 1.03; zoom = lz(z0, ZM, eC); x = lerp(PL[0], CM[0], eC); y = lerp(PL[1], CM[1], eC); }
       if (t > nelja0) zoom = ZM * (1 + 0.04 * V.osuus(nelja0, V.t1, t));
+      const eZ = smooth(V.tZ0, V.tZ1, t) * (1 - smooth(V.tZ2, V.tZ3, t));       // lähikuva kasvoista (pää >= 35 % kuvan korkeudesta) fraasin ajan: hidas sisäänajo ja ulosveto (>= 1.2 s)
+      if (eZ > 0) { zoom = lz(zoom, ZOOM_KASVO, eZ); x = lerp(x, FIG.x + 6, eZ); y = lerp(y, YF - 4.75 * H, eZ); }
       const eW = smooth(V.tVaikenee, V.tVaikenee + 1.8, t);                      // subito_p_001: ikkuna ja penkki samaan kuvaan
       if (eW > 0) { zoom = lz(zoom, 1.5, eW); x = lerp(x, 935, eW); y = lerp(y, 590, eW); }
       const eF = smooth(V.tGrab - 1.2, V.tGrab + 2.4, t);                        // seuraa häntä penkille
@@ -558,16 +573,34 @@ export function teeSauna(M) {
   // pyyhe kädessä / päässä / harteilla: kangas, jonka muoto seuraa käsiä (roikkuu painon mukaan), muuttuu päälle vedettäväksi ja lopuksi harteille.
   // Kolme avainmuotoa 12 pisteellä: HB (käsistä roikkuva), CAP (pään päällä), STOLE (harteilla); morffaus cue-aikojen mukaan.
   const HB_HEM = [6, 7, 8, 9, 10];
-  const CAPQ = [[0.3, 0.98], [0.2, 1.22], [-0.15, 1.28], [-0.55, 1.12], [-0.78, 0.8], [-0.82, 0.1], [-0.8, -0.55], [-0.58, -0.62], [-0.4, -0.58], [-0.25, -0.5], [-0.12, -0.05], [0.0, 0.62]];
-  const STOQ = [[-0.6, 0.12], [-0.2, 0.28], [0.2, 0.22], [0.55, 0.0], [0.78, -0.8], [0.9, -1.6], [0.95, -2.1], [0.78, -2.2], [0.6, -2.15], [0.45, -2.2], [0.3, -2.1], [-0.3, -0.35]];
+  // pään päällä: tukan päällä ja niskaan (otsa ja silmät vapaina); harteilla: niskan ympäri, kaksi päätä rinnan edessä
+  const CAPQ = [[0.38, 0.88], [0.3, 1.12], [0.0, 1.25], [-0.4, 1.2], [-0.72, 0.9], [-0.85, 0.3], [-0.88, -0.55], [-0.7, -0.78], [-0.5, -0.82], [-0.32, -0.7], [-0.28, -0.3], [-0.2, 0.35]];
+  const STOQ = [[-0.55, 0.05], [-0.25, 0.28], [0.15, 0.3], [0.5, 0.1], [0.72, -0.7], [0.82, -1.5], [0.86, -2.2], [0.7, -2.3], [0.55, -2.25], [0.42, -2.3], [0.3, -2.2], [0.12, -0.3]];
+  const STO2 = [[0.42, 0.02], [0.7, -0.5], [0.95, -1.5], [1.0, -2.0], [0.84, -2.1], [0.66, -2.05], [0.52, -1.4]];   // toinen pää (kaukopuoli), kasvaa niskasta
+  // käsi (kehon värit, ääriviiva): kämmen + neljä sormea + peukalo; d = sormien suunta (px)
+  function piirraKasi(c, G, d, spread) {
+    const n = [-d[1], d[0]], iho = KEHOVARIT.iho, rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+    const seg = [];
+    seg.push([G[0] - d[0] * 0.14 * H, G[1] - d[1] * 0.14 * H, G[0] + d[0] * 0.13 * H, G[1] + d[1] * 0.13 * H, 0.34 * H]);
+    for (let i = -1.5; i <= 1.5; i += 1) {
+      const b0 = [G[0] + d[0] * 0.1 * H + n[0] * i * 0.085 * H, G[1] + d[1] * 0.1 * H + n[1] * i * 0.085 * H], dv = rot(d, i * spread), L = (0.3 - 0.03 * Math.abs(i - 0.2)) * H;
+      seg.push([b0[0], b0[1], b0[0] + dv[0] * L, b0[1] + dv[1] * L, 0.075 * H]);
+    }
+    const tb = [G[0] + n[0] * 0.15 * H, G[1] + n[1] * 0.15 * H], tv = rot(d, 1.0);
+    seg.push([tb[0], tb[1], tb[0] + tv[0] * 0.22 * H, tb[1] + tv[1] * 0.22 * H, 0.08 * H]);
+    c.save(); c.lineCap = 'round';
+    for (const [col, ex] of [['rgba(60,40,30,0.9)', 0.035 * H], [iho, 0]]) { c.strokeStyle = col; for (const [x0, y0, x1, y1, w] of seg) { c.lineWidth = w + ex; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); } }
+    c.restore();
+  }
   function pyyheKangas(c, T, V, t, tuuli) {
     const k = kehoK(T.x, T.y, T.suunta, T.pose);
-    const fist = (kk) => piste(T, [kk.W[0] + kk.hx[0] * 0.3, kk.W[1] + kk.hx[1] * 0.3]);
+    const fist = (kk) => piste(T, [kk.W[0] + kk.hx[0] * 0.25, kk.W[1] + kk.hx[1] * 0.25]);
+    const dir = (kk) => { const dx = T.suunta * kk.hx[0], dy = -kk.hx[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
     const G1 = fist(k.kE), G2r = fist(k.kT);
     const wFar = smooth(V.tFar0, V.tFar1, t), sg = T.suunta;
     const G2 = [lerp(G1[0] - sg * 0.55 * H, G2r[0], wFar), lerp(G1[1] + 0.1 * H, G2r[1], wFar)];
     // painon viive: kangas jää käden liikkeestä jälkeen
-    const Tp = heroTila(t - 0.16, V), kp = kehoK(Tp.x, Tp.y, Tp.suunta, Tp.pose), G1p = piste(Tp, [kp.kE.W[0] + kp.kE.hx[0] * 0.3, kp.kE.W[1] + kp.kE.hx[1] * 0.3]);
+    const Tp = heroTila(t - 0.16, V), kp = kehoK(Tp.x, Tp.y, Tp.suunta, Tp.pose), G1p = piste(Tp, [kp.kE.W[0] + kp.kE.hx[0] * 0.25, kp.kE.W[1] + kp.kE.hx[1] * 0.25]);
     const sw = clamp((G1p[0] - G1[0]) * 1.4, -0.7 * H, 0.7 * H) + 0.1 * H * tuuli;
     const rub = V.rubAmp(t), ph = V.rubPh(t);
     const L = 2.5 * H, mid = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2], wd = Math.hypot(G2[0] - G1[0], G2[1] - G1[1]);
@@ -577,34 +610,41 @@ export function teeSauna(M) {
     const sag = 0.14 * wd, top = (u) => [lerp(G1[0], G2[0], u), lerp(G1[1], G2[1], u) + sag * Math.sin(Math.PI * u)];
     const HB = [G1, top(0.25), top(0.5), top(0.75), G2, [lerp(G2[0], BR[0], 0.5) + 0.04 * H, lerp(G2[1], BR[1], 0.5)], BR,
       ...[0.25, 0.5, 0.75].map((u) => [lerp(BR[0], BL[0], u), lerp(BR[1], BL[1], u) + wave(u)]), BL, [lerp(G1[0], BL[0], 0.5) - 0.04 * H, lerp(G1[1], BL[1], 0.5)]];
-    const nk = k.N, hf = k.hf, hu = k.hu, rb = 0.12 * rub * Math.sin(ph);
-    const CAP = CAPQ.map(([f, u], i) => piste(T, [nk[0] + hf[0] * (f + rb) + hu[0] * u, nk[1] + hf[1] * (f + rb) + hu[1] * u + 0.02 * wave(i / 12) / H]));
-    const STO = STOQ.map(([x, y]) => piste(T, [nk[0] + x + 0.0, nk[1] + y]));
+    const nk = k.N, hf = k.hf, hu = k.hu, rb = 0.1 * rub * Math.sin(ph);
+    const CAP = CAPQ.map(([f, u]) => piste(T, [nk[0] + hf[0] * (f + rb) + hu[0] * u, nk[1] + hf[1] * (f + rb) + hu[1] * u]));
+    for (let i = 5; i <= 10; i++) { const m = (i - 4) / 6; CAP[i][0] += (0.5 * sw + 0.1 * H * rub * Math.sin(ph * 0.8 + i)) * m; CAP[i][1] += 0.05 * H * rub * Math.cos(ph * 0.8 + i) * m; }
+    const STO = STOQ.map(([x, y]) => piste(T, [nk[0] + x, nk[1] + y]));
     const wCap = smooth(V.tUp0 + 0.3, V.tF6, t), wSt = smooth(V.tDr0 + 0.2, V.tDr1, t);
     const mix2 = (A, B, w) => A.map((p, i) => [lerp(p[0], B[i][0], w), lerp(p[1], B[i][1], w)]);
     const poly = mix2(mix2(HB, CAP, wCap), STO, wSt);
-    const yMin = Math.min(...poly.map((p) => p[1])), yMax = Math.max(...poly.map((p) => p[1]));
+    for (let i = 5; i <= 10; i++) poly[i][0] += (0.5 * sw + 0.03 * H * tuuli) * wSt * (i - 4) / 6;     // helmat heiluvat painon mukaan
     const sm = (P) => { const n = P.length, md = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; c.beginPath(); const m0 = md(P[n - 1], P[0]); c.moveTo(m0[0], m0[1]); for (let i = 0; i < n; i++) { const m1 = md(P[i], P[(i + 1) % n]); c.quadraticCurveTo(P[i][0], P[i][1], m1[0], m1[1]); } c.closePath(); };
-    c.save();
-    const gr = c.createLinearGradient(0, yMin, 0, yMax); gr.addColorStop(0, '#F4EEDC'); gr.addColorStop(1, '#CFC7AF');
-    sm(poly); c.fillStyle = gr; c.fill(); c.lineWidth = 1.6; c.strokeStyle = 'rgba(70,62,48,0.8)'; c.stroke();
-    c.save(); sm(poly); c.clip();
-    // laskokset: kolme pystysuuntaista varjoviivaa
-    c.strokeStyle = 'rgba(120,110,88,0.35)'; c.lineWidth = 2;
-    for (const u of [0.25, 0.5, 0.75]) { const a = [lerp(poly[0][0], poly[4][0], u), lerp(poly[0][1], poly[4][1], u)], b = [lerp(poly[10][0], poly[6][0], u), lerp(poly[10][1], poly[6][1], u)]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 5 * Math.sin(u * 7), (a[1] + b[1]) / 2, b[0], b[1]); c.stroke(); }
-    // sininen reunajuova helmassa
-    const cx0 = poly.reduce((s0, p) => s0 + p[0], 0) / poly.length, cy0 = poly.reduce((s0, p) => s0 + p[1], 0) / poly.length;
-    for (const [ins, lw] of [[0.1, 0.2 * H], [0.28, 0.07 * H]]) {
-      c.strokeStyle = '#3F6AA6'; c.lineWidth = lw; c.beginPath();
-      HB_HEM.forEach((i, n) => { const p = poly[i], q = [lerp(p[0], cx0, ins), lerp(p[1], cy0, ins)]; if (n) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
+    const kangasPala = (P, hem, folds) => {
+      const yMin = Math.min(...P.map((q) => q[1])), yMax = Math.max(...P.map((q) => q[1]));
+      c.save();
+      const gr = c.createLinearGradient(0, yMin, 0, yMax); gr.addColorStop(0, '#F4EEDC'); gr.addColorStop(1, '#CFC7AF');
+      sm(P); c.fillStyle = gr; c.fill(); c.lineWidth = 1.6; c.strokeStyle = 'rgba(70,62,48,0.8)'; c.stroke();
+      c.save(); sm(P); c.clip();
+      c.strokeStyle = 'rgba(120,110,88,0.35)'; c.lineWidth = 2;
+      for (const [a, b] of folds) { c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 4, (a[1] + b[1]) / 2, b[0], b[1]); c.stroke(); }
+      const cx0 = P.reduce((s0, q) => s0 + q[0], 0) / P.length, cy0 = P.reduce((s0, q) => s0 + q[1], 0) / P.length;
+      for (const [ins, lw] of [[0.1, 0.2 * H], [0.28, 0.07 * H]]) {
+        c.strokeStyle = '#3F6AA6'; c.lineWidth = lw; c.beginPath();
+        hem.forEach((i, n) => { const q = P[i], r = [lerp(q[0], cx0, ins), lerp(q[1], cy0, ins)]; if (n) c.lineTo(r[0], r[1]); else c.moveTo(r[0], r[1]); }); c.stroke();
+      }
+      c.restore(); c.restore();
+    };
+    // toinen pää (harteilla): kasvaa niskasta, piirretään ensin (taakse)
+    if (wSt > 0.01) {
+      const n0 = piste(T, [nk[0] + STO2[0][0], nk[1] + STO2[0][1]]);
+      const P2 = STO2.map(([x, y], i) => { const q = piste(T, [nk[0] + x, nk[1] + y]); const r = [lerp(n0[0], q[0], wSt), lerp(n0[1], q[1], wSt)]; if (i >= 3) r[0] += (0.5 * sw + 0.03 * H * tuuli) * wSt * 0.8; return r; });
+      kangasPala(P2, [3, 4, 5], [[P2[0], P2[3]], [P2[1], P2[4]]]);
     }
-    c.restore(); c.restore();
-    // nyrkit kankaan päällä (ote)
-    const iho = KEHOVARIT.iho;
-    for (const [G, on] of [[G1, 1], [G2, wFar]]) {
-      if (on < 0.5) continue;
-      c.fillStyle = iho; c.strokeStyle = 'rgba(60,40,30,0.9)'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(G[0], G[1], 0.2 * H, 0.17 * H, 0, 0, 7); c.fill(); c.stroke();
-    }
+    const folds = [0.25, 0.5, 0.75].map((u) => [[lerp(poly[0][0], poly[4][0], u), lerp(poly[0][1], poly[4][1], u)], [lerp(poly[10][0], poly[6][0], u), lerp(poly[10][1], poly[6][1], u)]]);
+    kangasPala(poly, HB_HEM, folds);
+    // kädet kankaan päällä (kämmen ja sormet)
+    piirraKasi(c, G1, dir(k.kE), 0.14);
+    if (wFar > 0.5) piirraKasi(c, G2r, dir(k.kT), 0.14);
   }
 
   function piirra(K, t, S, V) {
@@ -745,7 +785,7 @@ export function teeSauna(M) {
         // heittovarjo laiturin kanteen (maa = kannen pinta, myös istuessa; jalat reunan yli eivät heitä varjoa kanteen); ei kontaktikiekkoa veden päälle
         const ph = valoPaikalle(K, T.x);   // hahmon valo ja varjo auringon paikasta hänen x:llään (kävellessä jatkuva)
         K.heittoVarjo(c, { x: T.x, y: DECK - 2, kehys: [T.x - 330, DECK - 2 - 1.4 * FIG.h, T.x + 330, DECK - 2 + 4 * H], leike: laituriMaa }, (b) => piirraKeho(b, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0, maa: false, talvi: 0, siluetti: '#000' }));
-        K.hahmo(c, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0.06 + 0.12 * amp, tuuliHelma: 0.05, tuuliTukka: (0.04 + 0.1 * amp) * (0.15 + 0.85 * kuiva), varjoAlfa: 0, kontakti: clamp(1 - (T.y - (DECK - 2)) / 8, 0, 1) });
+        K.hahmo(c, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0.06 + 0.12 * amp, tuuliHelma: 0.05, tuuliTukka: (0.04 + 0.1 * amp) * (0.15 + 0.85 * kuiva) + 0.22 * smooth(V.tUp0, V.tDr0, t), varjoAlfa: 0, kontakti: clamp(1 - (T.y - (DECK - 2)) / 8, 0, 1) });
         ph();
       }
       c.restore();

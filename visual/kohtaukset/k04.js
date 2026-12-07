@@ -19,7 +19,7 @@
 //   junan vauhti -> kaikkien kerrosten vieritys       | S.voima((0.45 + orkesteri_aanekkyys) * (1 - ritardando_002)) | massa 2, kitka 1.1
 //   käsi nousee kortille (kortti taskusta käteen)     | aksentti_B_027 -> aksentti_B_028 (huippu cuessa) | smoothstep 2.4 s ennen
 //   kortti pienenä kädessä, puolikuva (ei POV)         | aksentti_B_029 .. cresc_aalto_008              | kamera zoom 5.6
-//   kortin KÄÄNTÖ: ranne kiertää koko korttia (esine kallistuu 52 astetta), kuva vaihtuu huipulla | tahdin_alut >= B_029+0.5 .. seuraava tahdin_alut | smoothstep, sin(pi*flip)
+//   kortin KÄÄNTÖ: korttiKierto 0 -> 180 astetta (keho.js) | tahdin_alut >= B_029+0.5 .. seuraava tahdin_alut | smoothstep
 //   pää painuu lasia kohti, silmät kiinni, kortti valuu | cresc_aalto_008.alku .. aksentti_A_004 - 0.3    | smoothstep
 //   vastaantuleva juna ikkunan takana                 | aksentti_A_004                                 | etureuna ikkunan reunassa täsmälleen cuessa; ohitus 0.8 s ennen .. 2.6 s jälkeen (1800 px/s)
 //   vastaantulevan junan valot pyyhkivät hänen yli    | aksentti_A_004 (sama sijainti kuin kirkkaat ikkunat taustalla) | kuten juna
@@ -80,9 +80,9 @@ function valmistele(S) {
   };
   V.b28L = [V.b28];
   V.flip0 = tahdit.find((x) => x >= V.b29 + 0.5); V.flip1 = tahdit.find((x) => x > V.flip0 + 0.5);
-  V.tasku = tahdit.find((x) => x >= V.a4 + 1.0); V.nojaa0 = tahdit.find((x) => x >= V.kis - 1.6);
+  V.tasku = tahdit.find((x) => x >= V.a4 + 1.0); V.nojaa0 = Math.min(tahdit.find((x) => x >= V.kis - 1.6), V.kis - 1.7);
   // nousu ja kävely: nousu päättyy cueen kis, kävely alkaa 0.25 s ennen sitä; ovi (laiturille astuminen) = dim_aalto_007.alku + 0.2; nopeus sileä ramppi + vakio
-  V.tUp0 = V.kis - 0.9; V.tW0 = V.kis - 0.25; V.tDoor = V.dim7 + 0.2; V.rW = 0.5;
+  V.tUp0 = V.kis - 1.4; V.tUp1 = V.kis - 0.4; V.tFl = V.kis - 0.95; V.tW0 = V.kis - 0.5; V.tDoor = V.dim7 - 0.1; V.rW = 0.5;
   V.x0 = WX + 0.6 * H; V.v0 = (OVI - V.x0) / ((V.tDoor - V.tW0) - V.rW / 2);          // px/s (vakionopeus ramppin jälkeen)
   V.matka = (t) => { const u = t - V.tW0, r = V.rW; if (u <= 0) return 0; return V.v0 * (u >= r ? u - r / 2 : u * u * u / (r * r) - u * u * u * u / (2 * r * r * r)); };
   V.d0 = juna.paikka(tA); V.dL = juna.paikka(dim7);        // dL: paikka kun juna on pysähtynyt (asema ja laituri ankkuroituvat siihen)
@@ -103,13 +103,8 @@ function kamera(t, S, V) {
 }
 
 // kortti hahmon kädessä: etupuoli (kaydyt 1-2, seuraava ruutu 3) ja takapuoli ("6.12."); käännös = leveys cos(phi), takapuoli oikein päin
-const KORTTI_ETU = korttiKuvaKehoon({ kaydyt: [1, 2], valittu: 3 }), KORTTI_TAKA = korttiKuvaKehoon({ takapuoli: true });
-function korttiKaanto(phi) {   // kuva vaihtuu vasta kun koko kortti on ranteen kierron huipulla (kallellaan), ei ole leveydeltään skaalautuva kuva
-  const m = smooth(0.42, 0.58, phi);
-  if (m <= 0.001) return KORTTI_ETU;
-  if (m >= 0.999) return KORTTI_TAKA;
-  return (cx, w, h) => { KORTTI_ETU(cx, w, h); cx.globalAlpha = m; KORTTI_TAKA(cx, w, h); cx.globalAlpha = 1; };
-}
+// kortti hahmon kädessä: etupuoli (kaydyt 1-2, seuraava ruutu 3); käännös = keho.js:n korttiKierto (koko kortti kääntyy pystyakselin ympäri, takapuoli keho.js:stä)
+const KORTTI_ETU = korttiKuvaKehoon({ kaydyt: [1, 2], valittu: 3 });
 
 // sähkölanka: riippuva käyrä + poikittaisvärinä (perusmuoto + toinen harmoninen), ph = vaihe, amp = px
 function lanka(c, xa, ya, xb, yb, sag, amp, ph) {
@@ -257,8 +252,9 @@ function piirra(K, t, S, V) {
       K.kaislat(c, { x0: x0 + 30, x1: x1 - 20, y: VR + 92, h: h * 0.7, n: Math.round(n * 0.6), siemen: sm + 40, taipuma: 0.6 * vib * Math.sin(fv * 1.13 + sm + 1.7), vari: '#8B8F4E', paksuus: 1.3 });
     }
   });
-  if (t > V.tDoor - 0.25) K.taso(LAITURI_D - 0.005, (c) => {
-    // sama hahmo jatkaa laiturille: paikka ja koko ovella samat kuin sisällä (näkymäpistettä vasten), sen jälkeen laiturin maassa (jatkuva nopeus, ei hyppyä)
+  if (t > V.tDoor - 0.7) K.taso(LAITURI_D - 0.005, (c) => {
+    // sama hahmo jatkaa laiturille: paikka ja koko ovella samat kuin sisällä (näkymäpistettä vasten), sen jälkeen laiturin maassa (jatkuva nopeus, ei hyppyä).
+    // Täysin peittävä: oviaukon oikea reuna leikkaa hahmon, kunnes hän on ulkona (ei alfaa).
     const LD = LAITURI_D - 0.005, sc = (D) => K.nakyma(0, 0, D)[2], suhde = sc(1.01) / sc(LD);
     const tj = Math.min(t, V.tDoor), dj = V.matka(tj);
     const nv = K.nakyma(V.x0 + dj, VR - 70, 1.01), L0 = K.tasolle(nv, LD);             // ovipisteen paikka laiturin tasolla
@@ -267,10 +263,10 @@ function piirra(K, t, S, V) {
     const ulos = Math.max(0, t - V.tDoor);
     const x = t <= V.tDoor ? K.tasolle(K.nakyma(V.x0 + V.matka(t), VR - 70, 1.01), LD)[0] : xP + off + V.v0 * suhde * ulos;
     const y = lerp(L0[1], VR - 4, smooth(V.tDoor, V.tDoor + 0.55, t));            // astuu alas junan lattiasta laiturille
-    const alfa = smooth(V.tDoor - 0.25, V.tDoor + 0.05, t);
-    c.globalAlpha = alfa;
-    K.hahmo(c, { x, y, korkeus: KH / suhde, suunta: st.suunta, asento: st.a, tuuli: 0.1 + 0.15 * tuuli, varjoAlfa: 0.35 * alfa });
-    c.globalAlpha = 1;
+    const ovi = K.tasolle(K.nakyma(OVI + 31, VR - 70, 1.0), LD)[0];                 // oviaukon oikea reuna (laiturin tason koordinaatti)
+    c.save(); c.beginPath(); c.rect(ovi, -5000, 10000, 10000); c.clip();
+    K.hahmo(c, { x, y, korkeus: KH / suhde, suunta: st.suunta, asento: st.a, tuuli: 0.1 + 0.15 * tuuli, varjoAlfa: 0.35 });
+    c.restore();
   });
   // etuala: pylväät ohi (lähin kerros), lopussa pysähtyneinä
   K.taso(0.45, (c) => {
@@ -282,7 +278,7 @@ function piirra(K, t, S, V) {
 // hänen tilansa: istuu ikkunassa -> ottaa kortin -> kääntää -> nukahtaa -> säpsähtää ja nappaa -> kortti taskuun -> nojaa -> nousee (kääntyy vaiheittain)
 // -> kävelee ovelle (askelen pituus = kuljettu matka, nopeus sileä) -> astuu ovesta laiturille samalla nopeudella ja samalla asennolla
 function hahmo(t, S, V) {
-  const nojaa = smooth(V.nojaa0, V.tUp0, t), nouse = smooth(V.tUp0, V.kis, t);
+  const nojaa = smooth(V.nojaa0, V.tUp0, t), nouse = smooth(V.tUp0, V.tUp1, t);
   const vauhti = clamp(V.juna.vauhti(t), 0, 1.2);
   const jolt = S.ennakoi([V.a4], t, { ennen: 0.12, jalkeen: 0.8 });                          // säpsähdys (A-aksentti)
   const uni = smooth(V.c8, V.a4 - 0.3, t) * (1 - smooth(V.a4 - 0.12, V.a4 + 0.05, t));      // nukahtaminen, päättyy säpsähdykseen
@@ -290,19 +286,18 @@ function hahmo(t, S, V) {
   const ylos = smooth(V.tasku, V.tasku + 0.7, t);
   const keinu = S.ennakoi(V.iskutL, t, { ennen: 0.05, jalkeen: 0.28, muoto: 'kosini' }) * vauhti * (1 - nouse);   // vaunun keinahdus kiskonsaumassa
   const flip = smooth(V.flip0, V.flip1, t);
-  let a = { ...TOIMINNOT.kortti(vaihe, { istuu: 1 - nouse }), istuinLaji: 'ei', korttiKuva: korttiKaanto(flip) };
-  a.korttiKulma = (a.korttiKulma || 0) + 52 * Math.sin(Math.PI * flip);       // ranne kiertää: koko kortti (esine) kääntyy käden mukana
+  let a = { ...TOIMINNOT.kortti(vaihe, { istuu: 1 - nouse }), istuinLaji: 'ei', korttiKuva: KORTTI_ETU, korttiKierto: 180 * flip };     // kortti (esine) kääntyy: leveys ~ |cos|, yli 90 astetta takapuoli
   if (vaihe < 0.02) a.kortti = 0;
   let ilme = sekoitaIlme(a.ilme, ILMEET.uupumus, 0.8 * uni);
   ilme = sekoitaIlme(ilme, ILMEET.ihmetys, 0.85 * jolt);
   a = { ...a, ilme, s1: a.s1 + 10 * nojaa * (1 - nouse), s2: a.s2 + 8 * nojaa * (1 - nouse), kallistus: (a.kallistus || 0) + 9 * uni,
     paa: a.paa + 15 * uni - 24 * jolt - 11 * ylos * (1 - nojaa) + 1.3 * keinu, olat: (a.olat || 0) + 0.05 * keinu };
   // kääntyminen: kaanto kiertyy 0.6 -> -0.62 (katse ja vartalo ovelle) nousun aikana; suunta vaihtuu vasta kun kierto on valmis (kuvat samannäköiset)
-  const kier = smooth(V.kis - 0.8, V.kis - 0.1, t), suunta = t < V.kis - 0.12 ? -1 : 1;
+  const suunta = t < V.tFl ? -1 : 1;
   const dist = V.matka(t), w = smooth(V.tW0, V.tW0 + 0.6, t);
   const kav = { ...kavely(dist / (2 * STEP_K)), kortti: 0 };
   if (w > 0) a = { ...sekoitaAsento(a, kav, w), kortti: 0, ilme: a.ilme };
-  a.kaanto = suunta < 0 ? lerp(0.6, -0.62, kier) : 0.62;
+  a.kaanto = suunta < 0 ? lerp(0.6, 0, smooth(V.tFl - 0.4, V.tFl, t)) : lerp(0, 0.62, smooth(V.tFl, V.tUp1, t));   // kiertyy etuasentoon, suunta vaihtuu siellä (ei peilausharppausta)
   return { x: V.x0 + dist, a, suunta, dist };
 }
 
