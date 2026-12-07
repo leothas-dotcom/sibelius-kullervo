@@ -827,3 +827,7 @@ Päätökset:
 "Miksi kullervonalla on musta pallo, jos hänellä on varjo? Mikä se musta pallo on hänen allaan? Mietipä muutenkin tarkalleen kaikki tämmöiset asiat, että miten valo kulkee, mitkä asiat tekee varjot ja mitkä asiat valaistuu mistäkin."
 - Vastaus: musta pallo oli `kortti.js`:n `piirraHahmo`n "kontaktivarjo": kiinteä tumma soikio (alfa 0,7) hahmon alla heittovarjon lisäksi, joka kohtauksessa. Virhe: kaksi varjoa yhdestä valosta. Tuottaja korjasi: tilalla pehmeä reunaton tummentuma (alfa 0,34, sulaa heittovarjon tyveen), nähty kuvasta `runs/kortti/varjo/t423.9.png`. Koskee kaikkia kohtauksia, koska piirto on yhteinen.
 - Uusi sääntö `docs/saannot.md` 13b (valo on looginen). Kriitikko tekee valotarkastuksen kaikista kohtauksista.
+
+### K17 v4 (tuottajan tarkastus 7.12.): hyväksytty POHJAKSI, ei valmis
+- Parempi: laki, laakso ja kaupungin valot alhaalla katuverkkona, kortti rinnastuu, huudossa leveä asento, lämmin valo pilven raosta t13:ssa, porot pois.
+- Viat: laen reuna on pyöreä "pilleri" keltaisella ääriviivalla ja näkyy alkukuvissa läpikuultavana haamuna; lumilipat ovat kaukaisen harjan päällä kupolimaisia lautasia; myrsky on pieniä kiemuroita, alkupää (540–600) kalpea; huutoasento nuorallatanssijan (kädet vaakasuorassa), ei uhmaa; hahmolla ei varjoa vaikka aurinko näkyy. Tuore agentti (v5).
