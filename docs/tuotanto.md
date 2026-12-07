@@ -915,3 +915,8 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K17 v6 (tuottajan tarkastus 7.12., runs/kortti/k17v6 t589.8, t609.5, t613.6): HYVÄKSYTTY
 - Harjanne on nyt maastoa (läpinäkymätön rinne hänen oikealla puolellaan), leijuva laatta ja läpikuultavat suorakaiteet ja kiilat poissa; laen reuna yksi selkeä lumikallio; aurinko kalpea lämmin talviaurinko, valon puoli lämmin ja varjot siniset; hahmon pää ja nyrkki taivasta vasten huudossa. 613,6 on nyt taulu.
 - Auki (viimeistelylista): 589,8 s:ssa lohjenneet lipat näkyvät rinteessä kirjainmaisina valkoisina kaarina; harjanteen muoto vielä graafinen; metsänrajan koivut ja kuuset tönkköjä (tunturi.js).
+
+### K18 v5 (tuottajan tarkastus 7.12., runs/kortti/k18v5 tihea.jpg, t625.0, t672.5): HYVÄKSYTTY
+- Käännös poistettu (suunta ei vaihdu missään ruudussa): otsa oveen, käsi liukuu, polvet pettävät, istuu ylimmälle portaalle samaan suuntaan, pää käsiin. Loppukuva lukee suruksi. Lyhdyn valopiirissä varjo lankeaa lyhdystä poispäin.
+- Loppuasento K19:lle: xH 1385, suunta +1 (profiili oikealle, oveen päin), istuu kortin talon ylimmällä portaalla, kämmenet kasvoilla; kamera x = xH+22, zoom 4.9.
+- Auki: polvillaan-asennosta portaalle siirtymä on nopea (n. 670,1 s; katsottava liikkeenä); räystäslumen uudet muodot näkemättä; lyhdyn lämmin reuna hahmossa heikko.
