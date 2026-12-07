@@ -34,7 +34,12 @@ nuotta), runo 36 (palaa ja löytää kodin tyhjänä).
 ## 3. Säännöt, jotka koskevat jokaista kohtausta
 **3.1 Ei reunuksia.** Kohtaukset alkavat suoraan kuvassa. Postikortti on esine hänen kädessään, ei kuvan kehys. Ainoa reunus on K21:n loppu.
 
-**3.2 Kortti on kartta (yksi yhteinen piirtäjä `visual/kohtaukset/kortti_esine.js`).** Ruudut: 1 järvi ja laituri · 2 harjutie ·
+**3.2a KORTTI NÄYTETÄÄN KATSOJALLE VAIN K01:SSÄ (Niko 7.12.2026, tuotanto.md P27; KUMOAA alla olevan rituaalin ja kaikki kohtausten
+"korttirituaali"-maininnat).** K01:n jälkeen kortti on vain esine hänen kädessään: hän saa ottaa sen esiin ja katsoa sitä (puoli- tai
+kokokuvassa, kortti pienenä kädessä), mutta lähikuvaa kortista, POV-näkymää, koko ruudun korttia, peukaloa ruudulla ja postimerkkiä EI
+näytetä. Kun kortti liikkuu (tuuli K08), itse esine kääntyy, ei sen kuva. K21 päättyy ilman reunusta ja ilman tekstiä.
+
+**3.2 (kumottu rituaalin osalta, ks. 3.2a) Kortti on kartta (yksi yhteinen piirtäjä `visual/kohtaukset/kortti_esine.js`).** Ruudut: 1 järvi ja laituri · 2 harjutie ·
 3 savusauna · 4 tunturi · 5 korpi ja suo · 6 joutsenlampi · 7 jäinen järvi. Iso kuva = koti. Rituaali, aina cuessa, 2–4 s:
 (1) lähikuva käsistä ja kortista, peukalo siirtyy seuraavaan ruutuun; (2) kortti koholla oikean maiseman edessä: ruudun kuva ja maisema
 ovat sama sommitelma; (3) kortti taskuun ja TEKO. Kortti kuluu matkalla (K06 halkeama, K08 ryppy, K10 märkä, talvella huurre); iso

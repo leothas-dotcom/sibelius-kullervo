@@ -1007,3 +1007,40 @@ No niin, aloitetaanpas katselu. Eli painan tässä nyt play-nappia, niin voit ar
 No niin, tossa jäätiin kohtaa 9.55. Mä jatkan nyt sanelua eteenpäin. Kohdasta 9.55. Ja siis eli muutenkin voisi miettiä näitä kamerakulmia sillä tavalla, että kysy vaikka ohjaajan mielipidettä siitä, että mikä on hyvä. Ja sitten näytettiin taas kirjettä ihan turhaan. Se riittää, että hän katsoo sitä. No, huuto on hyvä. Taas näytetään kirjettä ihan turhaan. Ja tämä on hyvä, kun hän niin kuin nyt tunnelma muuttuu tämmöiseksi iloiseksi ja odottavaksi. Tämä on hyvä, että nyt ollaan menossa tänne kotiin tavallaan. Tän on vihdoin päässyt perille. Mutta ton kävelyn nopeus muuttuu jotenkin tollain epäuskottavasti nopeasti. Ja tässä on tosi hyvät ilmeet. Mä tykkään tästä nyt, että hänen ilmeet toimii hienosti. Nuo jalanjäljet lumessa ei oikein näyttänyt hyvältä. Ja taas näytetään kirjettä. Miksi? Tämä on ihan naurettavaa. Ja katso siis ylipäänsä kaikki nuo animoinnit, että siinä ei tapahdu mitään niin kuin yllättäviä vauhdinmuutoksia. Ja tässä kohtauksessa mun mielestä olisi että toi lumi ei toiminut oikein. Ja joo, tää on tosi hieno tää revontulikohtaus, mutta onkohan nuo puhelinlinjat vähän turhia tossa noin. Mieti sitä, että olisiko se parempi, että jos joku toinen asia reagoisi noihin ääniin. Ja sitten toi huudon aukaisu ei oikein osoittunut oikein, jos olisit halunnut, että se olisi osunut siihen fortissimoon, niin se tuli vähän liian aikaisin. Tää on nyt, esimerkiksi tässä on nyt näytetty tosi hyvin mun mielestä tunnetta, ja just mä halusin, eli tämä niin kuin tunne näkyy tästä hahmosta, ja siinä sä oot onnistunut tosi hyvin. Mutta jostain syystä hän kävelee nyt yhtäkkiä takaperin. Eli miksi hän kävelee takaperin? Olisiko se loogisempi, että hän kävelisi eteenpäin? Ja tämä kirjeen kirjoitus on erittäin koominen, koska jos katsot, miten nuo kädet menee, niin nehän nyt ei mene ollenkaan niin kuin kädet oikeasti menee, että ollaan tosi syvällä jossakin AI-hallusinointi maassa. Ja sitten se kirje yhtäkkiä katoaa hänen kädestänsä tuonne postiluukkuun. Se ehkä voisi olla jotenkin parempi ele. Se on kuitenkin aika niin kuin kriittinen ele tämän tarinan kannalta. Ja sitten nämä kädet on edelleen jotenkin todella oudot. Mutta siis enemmän vaan, ja sitten ei tarvitse tätä kirjettä tähän loppuun. Ei tarvitse lukea, että itsenäisyyspäivä. Kaikki ymmärtää sen kyllä. Kaikki ymmärtää sen kyllä, että nyt on itsenäisyyspäivä, jotka tätä katsoo. Mutta siis todella hyvä ylipäänsä tuo tarina ja nimenomaan tuon hahmon niin kuin tunteet ja eleet oli mun mielestä uskottavia ja aitoja. Pois lukien nämä mun kommentit, mitä mä tuossa aikaisemmin sanoin. Erittäin hyvää työtä sen kanssa. Vielä korjaat noi mun palautteet kuntoon, niin sitten tulee hyvä."
 
 Tuottajan vastaus ensimmäiseen kysymykseen (rehellisesti): en katsonut koko videota liikkeenä ennen toimitusta. Katsoin stillejä ja tiheitä arkkeja kohtaus kerrallaan; kriitikkokierrokset liikkeestä olivat kesken. Vedos 1 lähti Nikon kiirepyynnöstä tietoisesti keskeneräisenä, mutta sanoin sen liian heikosti. Virhe on minun.
+
+### Korjauslista vedokseen 2 (tuottajan jako P27:stä kohtauksittain, 7.12.; jokainen rivi on Nikon huomio)
+Tila: [ ] avoin, [x] tuottaja nähnyt korjattuna. Säilytetään (Niko kehui): tunnetilat, kasvojen animaatio, K03 ajo, K04 leikkaus, K07 ja K17 huuto,
+K08 kortin lento, K09 lintu, K10 kaanon/peilikuva, K12 joutsenet ja matkiminen, K13 vaihdos ja hiutaleen katsominen, K15 kävely, K16 kameran
+vetäytyminen, K17 nousu ja tuisku, K18 ilmeet ja kotiintulon tunnelma, K19 revontulet ja tunne, tarina.
+- **YHTEISET:** [ ] kädet rumat eivätkä toimi (keho.js/hahmo.js) · [ ] nenä piirtyy kokonaan kaikissa asennoissa · [ ] kortti näkyy katsojalle
+  vain K01:ssä (kasikirjoitus 3.2a) · [ ] ei yllättäviä vauhdinmuutoksia missään animaatiossa · [ ] ei paikallaan seisomista (ei edes
+  kenraalipaussissa) · [ ] mikään ei mene minkään läpi · [ ] ei mustaa ellipsiä hahmon alla; varjo seuraa maan muotoa · [ ] tapahtumat
+  tiukemmin ääneen · [ ] enemmän lähikuvia kasvoista; kamerakulmat ohjaajalta.
+- **K01–K02:** [ ] kortti katoaa kesken puolikuvan · [ ] pyörä puoliksi ilmassa · [ ] kortti ponnahtaa uudelleen ruutuun, leikkaus ei toimi ·
+  [ ] vesi läiskähtää laiturin läpi · [ ] pyörä lävistää hänet taluttaessa.
+- **K03:** [ ] ylös–alas-liike paremmin musiikin mukaan · [ ] puut kasvavat vedestä · [ ] saaret epäloogiset.
+- **K04:** [ ] ei POV-korttia · [ ] kortti ei käänny esineenä (vain kuva kääntyy) · [ ] tulee junasta ulos oudosti.
+- **K05:** [ ] liikkuu juomaan aivan liian nopeasti (koominen) · [ ] kortti turhaan · [ ] itkeekö vai hikoileeko: epäselvä · [ ] nykii ·
+  [ ] valkosininen juttu päähän: ei saa selvää (pyyhe) · [ ] paikallaan useita sekunteja.
+- **K06:** [ ] pölkyt kaksiulotteisia · [ ] liikkuu eri vauhtia ja nykien · [ ] vene kiinni laiturissa eikä liiku · [ ] naru, joka kiinnittyy
+  häneen · [ ] maassa kiviä, jotka näyttävät savulta · [ ] laituri menee rikki. "Kauniin näköinen, mutta ei toimi."
+- **K07:** [ ] varjo ei kiinni maassa · [ ] peukalo venyy koomisen pitkäksi, kortti koko kuvalla pois · [ ] porot reagoivat viulujen iskuihin ·
+  [ ] siirtymä yöhön nykähtää: parempi häivytys, elementit eivät liikahda.
+- **K08:** [ ] varjot · [ ] nykii oudosti maata kohden.
+- **K09:** [ ] otsalampun valo ei ole kiinni päässä eikä reagoi kävelyyn · [ ] valonsäde liian jyrkkä, vähennä · [ ] tapahtumat ääneen.
+- **K10:** [ ] puolikuvassa liikkuva asia jää kuvan ulkopuolelle · [ ] pitkospuut eivät näytä oikeilta · [ ] hajoaminen ei osu kovaan ääneen.
+- **K11:** [ ] postimerkki turhaan · [ ] sataa vain valonsäteessä · [ ] pysäkki väärinpäin tiehen nähden · [ ] kävelee pysäkin seinän läpi.
+- **K12:** [ ] kävelee pitkospuiden takana, ei päällä · [ ] kortti turhaan · [ ] kädet väärinpäin matkiessa · [ ] linnut ilmestyvät tyhjästä ·
+  [ ] lautasten iskut eivät näy (esim. veden pinnassa) · [ ] kiihtyminen.
+- **K13:** [ ] hieman liian pitkään paikallaan · [ ] onko taustalla vesi: epäselvä; lumi veteen ei tee tuollaista · [ ] kortti turhaan.
+- **K14:** [ ] jää ei halkea oikein · [ ] musta ellipsi alla · [ ] varjo ei seuraa mäkeä.
+- **K15:** [ ] lumi elää vielä paremmin sellojen mukana · [ ] lumi liikkuu epäuskottavasti vasemmalta oikealle hyppien.
+- **K16:** [ ] puut kaksiulotteisia palloja · [ ] kiuas: kädet liekkiin, puut eivät mene loogisesti, tuli ja luukku väärin, kivet ilmassa,
+  kukaan ei lämmittele noin (näyttää itsetuholta) → kohtaus mietittävä uudelleen.
+- **K17:** [ ] lumessa epäjatkuvuusreuna · [ ] kinos seuraa häntä · [ ] sama ilme koko ajan, lähikuvia · [ ] jalka jää oudosti ilmaan ·
+  [ ] kortti turhaan (kahdesti).
+- **K18:** [ ] kävelyn nopeus muuttuu epäuskottavasti · [ ] jalanjäljet eivät näytä hyviltä · [ ] kortti turhaan · [ ] lumi ei toimi.
+- **K19:** [ ] puhelinlinjat turhia: jokin muu reagoimaan ääniin · [ ] huudon avaus liian aikaisin fortissimoon nähden.
+- **K20:** [ ] kävelee takaperin: eteenpäin.
+- **K21:** [ ] kirjoittaminen koominen (kädet) · [ ] kortti katoaa luukkuun: parempi ele (tarinan kriittinen ele) · [ ] ei korttia/reunusta
+  loppuun, ei "itsenäisyyspäivä"-tekstiä.
