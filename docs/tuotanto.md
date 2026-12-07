@@ -911,3 +911,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 - **K15** (k15valo t462.0, t471.4): HYVÄKSYTTY. Jalanjäljet hangen painaumina (ei tummia soikioita), kuusten ja kinosten varjot, hahmon varjo sinertävä, hengityshöyry vaalea. Auki: mökin, veneen ja pyörän varjot näkemättä.
 - **K14** (k14valo t423.9, t434.6): HYVÄKSYTTY. Tummat soikiot jäällä pois, tilalla vaaleita lumilaikkuja ja kirkkaan jään heijastusta; saarten männyt ja saaret heittävät varjon auringosta poispäin (suunta auringon ruutupaikasta), laiturin tolpat samoin. Auki: 434,6 s:n ohitusasento yhä kömpelö (keho.js), kaulahuivin päät eivät liehu.
 - Valotarkastuksen tila: K01–K03, K05–K09, K11, K12, K14–K16 tehty ja nähty. Tekemättä: K06 jäännökset, K10 (vesi ei heijasta taivasta), K13 (kuusten varjot), K04 (ei virheitä). K17 v6, K18 v5, K20 v2 ja K21 v2 agenteilla; K19 odottaa K18:n loppuasentoa.
+
+### K17 v6 (tuottajan tarkastus 7.12., runs/kortti/k17v6 t589.8, t609.5, t613.6): HYVÄKSYTTY
+- Harjanne on nyt maastoa (läpinäkymätön rinne hänen oikealla puolellaan), leijuva laatta ja läpikuultavat suorakaiteet ja kiilat poissa; laen reuna yksi selkeä lumikallio; aurinko kalpea lämmin talviaurinko, valon puoli lämmin ja varjot siniset; hahmon pää ja nyrkki taivasta vasten huudossa. 613,6 on nyt taulu.
+- Auki (viimeistelylista): 589,8 s:ssa lohjenneet lipat näkyvät rinteessä kirjainmaisina valkoisina kaarina; harjanteen muoto vielä graafinen; metsänrajan koivut ja kuuset tönkköjä (tunturi.js).
