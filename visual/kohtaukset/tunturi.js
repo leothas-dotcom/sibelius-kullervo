@@ -197,7 +197,8 @@ export function kivi(c, K, { x, y, r, vari, valoVari, lumi, siemen = 1 }) {
   if (lumi) { c.save(); c.beginPath(); polku(c); c.clip(); c.fillStyle = lumi; c.beginPath(); c.ellipse(x - r * 0.1, y - r * 0.95, r * 1.2, r * 0.35, 0, 0, 2 * PI); c.fill(); c.restore(); }
 }
 // vaivaiskoivu / varvikko: matala pensas pieninä pyöreinä lehtiryppäinä; taipuma -1..1
-export function pensas(c, K, { x, y, w, h, siemen = 1, taipuma = 0, vari, valoVari, oksa, n = 9, irti = 0 }) {
+// varina 0..1 (K07): lehtiryppäät väristävät pieniä kaaria; vaihe = väreen kulma (kohtaus johtaa sen kanavasta). Oletus 0 = ei muutosta.
+export function pensas(c, K, { x, y, w, h, siemen = 1, taipuma = 0, vari, valoVari, oksa, n = 9, irti = 0, varina = 0, vaihe = 0 }) {
   c.strokeStyle = oksa; c.lineWidth = max(1, h * 0.05); c.lineCap = 'round';
   for (let i = 0; i < 5; i++) {
     const bx = x + (hash(siemen + i) - 0.5) * w * 0.5, tx = bx + (hash(siemen * 3 + i) - 0.5) * w * 0.6 + taipuma * h * 0.5;
@@ -206,7 +207,8 @@ export function pensas(c, K, { x, y, w, h, siemen = 1, taipuma = 0, vari, valoVa
   for (let i = 0; i < n; i++) {
     if (hash(siemen * 13 + i) < irti) continue;   // irronneet lehtiryppäät
     const u = hash(siemen * 11 + i), v = hash(siemen * 17 + i);
-    const lx = x + (u - 0.5) * w + taipuma * h * 0.45 * v, ly = y - h * (0.35 + 0.6 * v) + abs(taipuma) * h * 0.1, r = h * (0.16 + 0.1 * hash(i + siemen));
+    const vf = vaihe + 6.3 * hash(i * 3 + siemen);
+    const lx = x + (u - 0.5) * w + taipuma * h * 0.45 * v + (varina ? varina * h * 0.07 * sin(vf * 1.0) : 0), ly = y - h * (0.35 + 0.6 * v) + abs(taipuma) * h * 0.1 + (varina ? varina * h * 0.05 * sin(vf * 1.37 + 1) : 0), r = h * (0.16 + 0.1 * hash(i + siemen));
     kaksi(c, K, (cc) => cc.ellipse(lx, ly, r * 1.25, r, taipuma * 0.4, 0, 2 * PI), vari, valoVari, r * 0.35);
   }
 }
