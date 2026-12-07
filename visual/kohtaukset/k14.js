@@ -41,11 +41,10 @@
 //   kaislat taipuvat maininkin saapuessa               | maininki.ohitus(D = 0.42) (S.ennakoi)                     | 0.3 s ennen, 1.2 s jälkeen
 //   v4: murtoviivahalkeamat haarautuvat, ohenevat, rintama etenee | aksentti_A_042 (pää, 0.5 s) / jousiaksentit (hius, 0.45 s)  | rintama hidastuu
 //   v4: ajolumi jään pinnalla, kiiltopolun välke               | S.voima(orkesteri_aanekkyys) integroitu (lumiA); pituus taso | massa 2 kitka 2
-//   v4: huivin päät                                            | tuuliH / lumiA viiveellä 0.35 / 0.7 s (tasanne_022)         | viive
 //   v4: lähikuva työntyy ruutuun 7                             | osuus(leikkaus .. aksentti_B_134 + 0.3), G-integraali       | smoothstep osuus
 // Pisin väli ilman tekoa: noin 1.5 s (kävely, kantapääkokeet, katse, hengitys ja höyry jatkuvat koko ajan).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { TOIMINNOT, piirraKeho, ASENNOT, sekoitaAsento } from '../keho.js';
+import { TOIMINNOT, piirraKeho, kavely, sekoitaAsento } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKortinKadet, piirraKorttiEsine, korttiKuvaKehoon, ruudunKeski } from './kortti_esine.js';
 
@@ -88,25 +87,14 @@ function hermite(KT, KV, loppuKulma) {   // v(t): alku nopeudesta 0; loppu: jatk
   };
 }
 
-// kävelysykli (v 0..1 = kaksi askelta): keho.js:n avaimet, mutta ohituksessa heilahtava jalka ei roiku kantajalan kohdalla pinossa,
-// vaan kulkee sen ohi edestä (nilkka 0.34 pään mittaa edellä, korkeus matala): jalat eivät mene ristiin eivätkä päällekkäin.
-const KAV = ['kavely_kontakti', 'kavely_alas', 'kavely_ohitus', 'kavely_ylos'].map((n) => ASENNOT[n]);
-KAV[1] = { ...KAV[1], jT: [-0.86, 0.7, 50] };
-KAV[2] = { ...KAV[2], jE: [-0.2, 0.28, 0], jT: [0.3, 1.1, 18] };
-const peilaaJalat = (a) => ({ ...a, jE: a.jT, jT: a.jE, vE: a.vT, vT: a.vE, kE: a.kT, kT: a.kE });
-function kavelyK(v) {
-  const w = (((v % 1) + 1) % 1) * 8, i = Math.floor(w), f = w - i;
-  const key = (j) => { const jj = j % 8; return jj < 4 ? KAV[jj] : peilaaJalat(KAV[jj - 4]); };
-  return sekoitaAsento(key(i), key(i + 1), f);
-}
-
 // halkeamapuu: murtoviiva (terävät kulmat), joka haarautuu; pts = [[X, D], ...]
-function murto(Xs, Ds, n, kx, s) {
-  const pts = [[Xs, Ds]]; let x = Xs, d = Ds;
+function murto(Xs, Ds, n, kx, s) {   // loivasti mutkitteleva, epäsäännöllinen murtoviiva (ei siksak)
+  const pts = [[Xs, Ds]]; let x = Xs, d = Ds, lat = 0;
+  const ph = 6 * hash(s * 0.37), ph2 = 6 * hash(s * 0.73 + 2);
   for (let j = 0; j < n; j++) {
-    const dd = (0.035 + 0.075 * hash(s + j * 3.7)) * (1 + 0.45 * d);
-    const zig = (j % 2 ? 1 : -1) * (14 + 34 * hash(s * 1.7 + j * 5.1)) * (1 + 0.25 * d);
-    d += dd; x += kx * dd * (0.4 + 1.2 * hash(s * 2.3 + j * 1.3)) + zig; pts.push([x, d]);
+    const dd = (0.05 + 0.09 * hash(s + j * 3.7)) * (1 + 0.45 * d);
+    lat = lat * 0.5 + (Math.sin(j * 0.55 + ph) * 30 + Math.sin(j * 1.5 + ph2) * 12 + 14 * (hash(s * 1.7 + j * 5.1) - 0.5)) * (1 + 0.25 * d);
+    d += dd; x += kx * dd * (0.3 + 1.4 * hash(s * 2.3 + j * 1.3)) + lat; pts.push([x, d]);
   }
   return pts;
 }
@@ -136,15 +124,16 @@ function valmistele(S) {
   const LL = Math.log(MAIN.Dkauko / MAIN.Dlahi);
   const mainingit = [c38, c39].map((c) => ({ t0: c.alku, T: c.loppu - c.alku, ohitus: (D) => c.alku + (c.loppu - c.alku) * Math.log(MAIN.Dkauko / D) / LL }));
   // jään vastaukset: jousiaksentit iskujen välissä (hänen askeleensa ovat iskuilla)
-  const vast = (S.ev.aksentit || []).filter((a) => a.t > tA42 + 0.5 && a.t < tEnd && a.voima01 >= 0.5 && a.selva && a.soitinlaji === 'jousiaksentti'
+  const vastKaikki = (S.ev.aksentit || []).filter((a) => a.t > tA42 + 0.5 && a.t < tEnd && a.voima01 >= 0.5 && a.selva && a.soitinlaji === 'jousiaksentti'
     && (a.kaista === 'matala' || a.kaista === 'keski_matala') && a.paikka === 'iskujen_valissa').map((a, i) => {
     const Xc = X(a.t) + lerp(-520, 60, hash(i * 3.1 + 0.7)), D = 1.2 + 1.8 * hash(i * 5.7 + 1.3) ** 1.4;
     const sivu = hash(i * 9.1 + 0.4) < 0.5 ? -1 : 1;
-    return { t0: a.t, puu: halkeamaPuu(Xc, D, 9 + Math.floor(5 * hash(i * 2.2)), -90 - 80 * hash(i * 4.4), 3 + i * 13.7, [[3 + Math.floor(3 * hash(i * 6.6)), sivu, 6, 170]], 1.1) };
+    return { t0: a.t, puu: halkeamaPuu(Xc, D, 7 + Math.floor(4 * hash(i * 2.2)), -90 - 80 * hash(i * 4.4), 3 + i * 13.7, [[3 + Math.floor(2 * hash(i * 6.6)), sivu, 5, 150]], 1.1) };
   });
+  const vast = [0, 1, 2].map((k) => vastKaikki[Math.floor((k + 0.5) * vastKaikki.length / 3)]).filter(Boolean);   // enintään 3 hiushalkeamaa
   // pääsyöte halkeamalle (aksentti_A_042): kantapää (etujalka 1.2 pään mittaa edessä) -> selälle
   const Xh = X(tA42) - 1.2 * U;
-  const paa = halkeamaPuu(Xh, 1.0, 40, -160, 5.3, [[7, 1, 10, 230], [14, -1, 9, 200], [21, 1, 10, 260], [28, -1, 8, 180]], 3.0);
+  const paa = halkeamaPuu(Xh, 1.0, 24, -160, 5.3, [[7, 1, 8, 170], [13, -1, 8, 150], [19, 1, 6, 170]], 3.0);
   const tuuliV = S.voima((t) => A(t) - 0.5, { massa: 2, kitka: 1.5, jousi: 1 });
   const taso = S.pehmea('orkesteri_aanekkyys', 0.6, 2.5), tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
   const lumiA = S.voima((t) => 0.25 + A(t), { massa: 2, kitka: 2 });
@@ -174,7 +163,7 @@ function asento(V, S, t) {
   a.korttiKuva = KORTTI_KUVA;
   // kävely: ensimmäinen askel b0:ssa, sitten seisahdus laiturin päässä (v1 = 1.5, etujalka kantapäällä), painonsiirto (v2), jäällä kävely
   const w1 = smooth(V.b0 - 0.6, V.b0, t);
-  const walk = t < V.tSh ? kavelyK(v1) : kavelyK(V.v2(t));
+  const walk = t < V.tSh ? kavely(v1) : kavely(V.v2(t));
   if (w1 > 0.001) { const keep = { kortti: a.kortti, korttiKuva: a.korttiKuva }; a = sekoitaAsento(a, walk, w1); Object.assign(a, keep); a.kortti = kk > 0.12 ? 1 : 0; }
   // kantapääkoe: etujalka (T) ojentuu kannen reunan yli, hovaa jään yläpuolella ja lyö kantapään jäähän (S.ennakoi); jää on kannen alla deckLeft px
   const reach = smooth(V.tStop, V.tStop + 0.5, t), ext = smooth(V.tStop, V.tStop + 0.4, t) * (1 - smooth(V.tSh, V.tSh + 0.35, t));
@@ -205,7 +194,7 @@ function asento(V, S, t) {
   const virne = smooth(V.tA42 + 0.4, V.tA42 + 1.2, t);
   il = sekoitaIlme(il, { ...ILMEET.uhma, suuKaari: 0.42, luomiAukko: 0.6, katseY: -0.1, kulmaKurtistus: 0.2, leuanTyonto: 0.5, epasymmetria: 0.4 }, 0.85 * virne * (1 - far));
   il = sekoitaIlme(il, { ...ILMEET.paatos, katseY: -0.55, luomiAukko: 0.85, suuKaari: 0.1, kulmaSisa: 0.45, kulmaUlko: 0.3 }, 0.8 * far);
-  a.ilme = il; a.talvi = 1;
+  a.ilme = il; a.talvi = 0.6;
   return a;
 }
 
@@ -441,18 +430,6 @@ function piirra(K, t, S, V) {
         c.fillStyle = P.hoyry; c.globalAlpha = al; c.beginPath(); c.ellipse(sx - 10 + 46 * a * (0.5 + V.tuuliH(t)), sy - 26 * a, r, r * 0.8, 0, 0, 6.2832); c.fill();
         c.beginPath(); c.ellipse(sx - 4 + 70 * a * (0.5 + V.tuuliH(t)), sy - 34 * a - 4, r * 0.7, r * 0.55, 0, 0, 6.2832); c.fill();
       }
-      // huivin päät: kaksi kapenevaa nauhaa niskasta tuulen mukana, tuuli viiveellä (tukka 0.2 s, helma 0.55 s)
-      { const nx = mx + 1.3 * U, ny = my + 1.05 * U;
-        [[0.0, 0.85, 0.35, 2.6], [0.5, 0.65, 0.7, 2.0]].forEach(([dy, kuv, d, pit], q) => {
-          const w1 = 0.3 + 0.6 * V.tuuliH(t - d), L = pit * U, wav = (a) => Math.sin(V.lumiA.paikka(t - d) * 1.3 + q * 2 + a * 4) * (0.12 + 0.3 * w1) * U;
-          const pts = []; for (let i = 0; i <= 8; i++) { const a = i / 8; pts.push([nx + L * a * (0.55 + 0.6 * w1), ny + dy * U * 0.6 + 0.9 * U * a * (1.2 - w1) * (1 - 0.3 * a) + wav(a) * a]); }
-          for (const [dx, col, wd] of [[0, '#8E8C88', kuv * 0.5], [0.8, '#6B6966', kuv * 0.2]]) {
-            c.globalAlpha = 1; c.fillStyle = col; c.beginPath();
-            pts.forEach(([x, y], i) => { const wi = wd * U * 0.34 * (1 - 0.65 * (i / 8)); i ? c.lineTo(x + dx, y - wi) : c.moveTo(x + dx, y - wi); });
-            for (let i = 8; i >= 0; i--) { const wi = wd * U * 0.34 * (1 - 0.65 * (i / 8)); c.lineTo(pts[i][0] + dx, pts[i][1] + wi); }
-            c.closePath(); c.fill();
-          }
-        }); }
       c.globalAlpha = 1; void mx; void my;
     });
   }

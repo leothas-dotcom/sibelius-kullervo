@@ -812,3 +812,6 @@ Päätökset:
 - Polvijakso on nyt tarina (kontaktiarkki 464–479 s): kaatuu, tunnustelee jäätä, varjostaa silmiä ja katsoo valoon, yrittää nousta, puuska painaa alas, nousee ja puskee. Halkeama ohut ja loiva, viirut ja kiekot pois.
 - Tuottajan oma korjaus: hengityshöyry oli tumma laikku pään yllä (oma tilaukseni "tummempi" meni yli), vaalensin sävyn (178,192,204). Ei vielä nähty kuvasta.
 - Auki viimeistelyyn: varjostava käsi on kämmen ylöspäin otsan vieressä (ei aivan varjosta), alasmeno 471,4–472 nopea.
+
+### K14 v6 (tuottajan tarkastus 7.12.): HYVÄKSYTTY
+- Vakiokävely palautettu (sama kuin K15), omat huivin päät pois. Tiheä sarja 427,5–429,5: luonteva kävely profiilissa, ei hyppelyä. Still 434,6 on ohitusruutu lähikuvassa (jalat päällekkäin, vartalo 3/4): yksittäisenä kuvana kömpelö, liikkeenä kunnossa. Auki viimeistelyyn: lähikuvan ohitusasento (keho.js), huivin päät eivät elä tuulessa (keho.js, koskee kaikkia talvikohtauksia).
