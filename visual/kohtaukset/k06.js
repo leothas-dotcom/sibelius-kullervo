@@ -189,7 +189,9 @@ function hahmo(t, V) {
     const w = lask * 3, i = Math.min(2, Math.floor(w)), k = w - i;
     ase = sekoitaAsento(seg[i], seg[i + 1], k);
     ase.ikE = ik(seg[i], seg[i + 1], k, 'ikE'); ase.ikT = ik(seg[i], seg[i + 1], k, 'ikT');
-    suunta = w < 2 ? 1 : -1;
+    // kääntyminen: vartalon kierto (kaanto) kiertyy ensin vastakkaiseksi (>= 0,5 s), suunta vaihtuu vasta kun kierto on valmis (kuten k05)
+    const kf = smooth(0.25, 0.68, lask), kb = ase.kaanto;
+    if (lask < 0.68) { ase.kaanto = lerp(kb, -kb, kf); suunta = 1; } else { suunta = -1; }
   } else if (nous <= 0) ase = kum;
   else if (nous >= 1) ase = pysty;
   else {
