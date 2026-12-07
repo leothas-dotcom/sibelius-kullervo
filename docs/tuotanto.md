@@ -1443,3 +1443,8 @@ täysikokoisina (`runs/kortti/p43j/`).
 **P43-jonon tila 8.12.:** tehty 12–13, 9–10, 7, 6, 8, 14, 1, 11, 4, 3, 5. **Tekemättä: P43/2 käsien yleiskorjaus** (`keho.js` piirraKasi: ranteen
 kiertorajat, vasen/oikea käsi, peukalon puoli) kaikissa kohtauksissa; tunnetut kohdat: K21 luukun kädet (744–746 s), K10 levitetyt kädet (285–296 s),
 K05 pyyhkeen nyrkit. Tulkinnat, jotka Nikon pitää vahvistaa: P43/6 (pizzicatot = K13 388–398 s) ja P43/3 (taustahahmo = K21:n ikkunan lapsi).
+
+**P44 (Niko 8.12., kuva K09:stä):** "Ei kiinni rungossa siis tuo oksa"
+Syy: P43:n korjauksen jälkeenkin oksan tyvi oli rungossa 9 pään mitan korkeudella eli keilan yläpuolella pimeässä; keilassa näkyi vain oksan kärki,
+joka luki irrallisena kiilana. Korjaus `k09.js`: oksan tyvi 7,5 pään mitan korkeudelle, jolloin tyvi, liitos ja runko ovat samassa valossa kuin kärki.
+Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa lähtee valaistusta rungosta ja käsi työntää sitä.

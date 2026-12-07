@@ -333,7 +333,7 @@ function piirra(K, t, S, V) {
   const iskuL = V.iskuL;
   // oksat, jotka hän raivaa (maailmassa kiinni; käsi työntää kärkeä, jousi palauttaa): [juuri, kärki lepo, kulma]
   const puskut = V.oksat.map((ok) => {
-    const rx = ok.x, ry = G - 9.0 * Hh, kx0 = ok.x - 1.05 * Hh, ky0 = G - 6.8 * Hh;   // kärki keilan korkeudella: käsi ja oksa näkyvät valossa (P43)
+    const rx = ok.x, ry = G - 7.5 * Hh, kx0 = ok.x - 1.05 * Hh, ky0 = G - 6.8 * Hh;   // kärki keilan korkeudella: käsi ja oksa näkyvät valossa (P43)
     const fi = clamp(3.4 * ok.jousi.paikka(t), -1.3, 1.3);
     const dx = kx0 - rx, dy = ky0 - ry;
     const kx = rx + dx * Math.cos(fi) + dy * Math.sin(fi), ky = ry - dx * Math.sin(fi) + dy * Math.cos(fi);
