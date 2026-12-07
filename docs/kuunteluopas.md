@@ -195,6 +195,58 @@ malli vaatisi latauksen (ei ladattu, vaatii Nikon luvan).
 Aiempi spektripohjainen soitinryhmäjako (59 jaksoa, varma 12 %) korvattiin 7.12.2026; sen arvot näkyvät cue-korttien `runs/kortit/KNN.md`
 soitinryhmäsarakkeessa.
 
+### 6.6 Soittimet ja tekstuuri jaksoittain: Peattie 1996, luku 3 (luettu kokonaan 7.12.2026)
+Lähde: Thomas Peattie, *Jean Sibelius's Kullervo and the rise of Finnish national culture*, MA-tutkielma, University of Calgary 1996,
+s. 18–34 (I osan analyysi; viittaa Tawaststjernaan ja Tarastiin). Tiedosto: `docs/references/Peattie_1996_Kullervo_thesis.pdf`
+(ei gitissä), teksti `build/peattie.txt`. Peattie antaa tahtinumerot ja harjoituskirjaimet, EI aikoja. Sarake "meidän aikamme" on
+tuottajan sovitus ankkureihin (`annotations/ankkurit_kullervo1.json`) ja mittauksiin: **varma** = sävellaji tai tapahtuma täsmää
+mittaukseen, **arvio** = päätelty tahtimääristä. Mittasuhteet: esittely 171 tahtia, kehittely 162, kertaus 160, kooda 66.
+Tämä on tarkin tieto, mitä soittimista on; se voittaa §6.1:n ja §6.5:n, missä ne eroavat.
+
+| Peattie (tahti / kirjain) | mitä soi | meidän aikamme | sovitus |
+|---|---|---|---|
+| t. 1–4 johdanto | Vain JOUSET matalassa rekisterissä, tumma ja täyteläinen. Urkupiste E ja ostinato: 1. sellot, alttoviulut ja 2. viulut painottavat tahdin ykköstä, kontrabassot ja 2. sellot iskujen väliä → rytminen jännite, joka työntää kohti teemaa. ("Humina" on siis urkupiste + ristiin painotettu ostinato, ei tremolo.) | 0,0–7,1 (`alku` → `paateema_0`) | varma |
+| t. 5– pääteeman 1. fraasi | SOOLOKLARINETTI, KÄYRÄTORVET piirtävät melodian karkean ääriviivan; alla tonikaurkupiste E | 7,1 → n. 21 | varma (alku), arvio (loppu) |
+| t. 13 kohotahdista 2. fraasi | Väri kirkastuu äkkiä: 2 OBOETA unisonossa + 2 KLARINETTIA oktaavia alempaa; urkupiste vaihtuu liikkuvaksi harmoniaksi → äkillinen liikkeen tuntu | n. 21 → 29,6 | arvio |
+| kirjain A | Teeman ensimmäinen TÄYSI esitys JOUSILLA (yli 30 tahtia); tukena ensin PASUUNAT JA TUUBA, seuraavassa fraasissa PUUPUHALTIMET JA TORVET | 29,6 / 31,75 (`t01`, `paateema_1`) → 72,0 | varma |
+| kirjain B, 13 tahtia | Silta sivuteemaan, saumaton teemasta | 72,0 → n. 84 (`siirtyma1`) | varma (alku) |
+| 4 tahtia ennen t. 70 | Liike pysähtyy: tekstuuri ohenee SELLOJEN JA KONTRABASSOJEN hiljaiseksi TREMOLOKSI (h-mollin dominantti ilman terssiä) | n. 84 → 88,9 (`pudotus_001`) | arvio |
+| t. 70–85 sivuteeman 1. osa | KÄYRÄTORVI: horjuu suuren ja pienen terssin välillä; toistossa horjuva sävel on kvintti; lopuksi suuri terssi NELJÄSTI aksentoituna | 88,9 → n. 105 (`t02`) | varma (torvi osuu mittaukseen 93–105 s) |
+| 4 tahtia | Sama sello- ja bassotremolo uudestaan = toinen sauma | n. 105 → 115,4 | arvio |
+| n. t. 90 sivuteeman 2. osa | "Orkesterivärin roihu": uusi aihe ja odotettu kadenssi H-MOLLIIN (suom. h = engl. B minor). Sitten 8 tahtia 1. osaa, ja teema uudestaan laajennettuna, alku diminuutiona | 115,4 → (`t03`, isku 119,8) | varma (isku hiljaisuuden jälkeen) |
+| t. 117– | Lyhyt käynti fis-mollissa → pääteeman alkuydin PASUUNOILLA → dramaattinen tauko tahtiviivan yli (Brucknerin tapaan), 4 tahtia ennen kirjainta I; gis-mollikadenssi jää purkamatta | n. 150 → 162,0 | arvio |
+| t. 129–152 päätösteema 1 | Kahdesti peräkkäin, jyrkkä värikontrasti: (1) kevyt: HUILU + FAGOTTI kahden oktaavin päässä, 1. ja 2. viulujen hento TREMOLO; (2) tumma: SELLOT, tukena fagottien, torvien ja YHDEN TRUMPETIN pitkät äänet | 162,0 → (`paatos`) | varma (alku) |
+| päätösteema 2 | SOOLOJOUSET; siirtymä tähän poikkeuksellisesti ilman katkoa ja lähes ilman värinvaihtoa (tumma sointi säilyy) | `paatos`-jakson sisällä | arvio |
+| esittelyn loppu | Kolme teemaa käänteisessä järjestyksessä, kukin omalla värillään: päätösteema 1 (HUILU), sivuteema 1 (OBOE), pääteema (KLARINETTI); H-duuri vahvistuu | n. 189 → (`keh_a`, mitattu H-duuri) | varma |
+| siirtymä kehittelyyn | Ostinato KATKEAA kahdesti; TORVET pitävät Dis-duurisointua 4 tahtia; 1. VIULUT tulevat sisään 1,5 tahtia ennen kehittelyä | → 224 | arvio |
+| kirjain K, kehittely | Pääteema KAANONISSA, es-molli | 224 (`keh_b`, mitattu es-molli r = 0,92) | varma |
+| t. 188 | Musiikki "jauhaa paikallaan" 3 tahtia: YKSI TOISTUVA SÄVEL (soinnun kvintti), tekstuuri ohenee: 2 HUILUA + 2 OBOETA. Sitten lyhyt kadenssi ja toinen katko: LASKEVA OBOEKUVIO moduloi fis-molliin | `keh_b`:n sisällä, n. 245–268 | arvio |
+| kaanon | Pääteema kaanonissa 21 tahdin FIS-URKUPISTEEN päällä | n. 268 → 302 (`keh_c`) | arvio |
+| augmentaatio | Pääteema augmentoituna PIANISSIMO; nousee esiin HUILUJEN JA YLÄJOUSTEN tiheistä, hienosti kuvioiduista säestyskuvioista; c-molli | 302 → 329 (`keh_d`, mitattu c-molli) | varma |
+| kirjain O, 46 tahtia | c-molli → C-duuri (as-mollin kautta; viimeinen viittaus sivuteeman 1. osaan). PUUPUHALTIMILLA pääteeman muunnos, joka kuulostaa uudelta teemalta. Uuden sävellajin DOMINANTTIURKUPISTE (G): kehittelyn SUURIN JÄNNITE; tekstuuri käy yhä levottomammaksi, pääteeman katkelman PURKAUKSET yhä kiihkeämpiä | 329 → 388 (`keh_e`; mitattu G = urkupiste) | varma |
+| purkaus | LASKEVA MOLLISOINTUJEN KETJU vajoaa toonikaan, joka onkin E-DUURI; sointu pidetään 14 TAHTIA | 388,0 → (`aksentti_A_039`, `keh_f`) | varma |
+| kirjain S | Pääteema duurissa, epäröiden, PUUPUHALTIMILLA (kirkas, paksu yläpuhallinten yhdistelmä) | n. 400 → | arvio |
+| 8 tahtia ennen T | Tumma, raskas: MATALAT JOUSET + FAGOTIT, pääteema oikeassa sävellajissa mutta väärällä asteella = "väärä alku", joka palauttaa alun soinnin | → 415,1 | arvio |
+| kirjain T, kertaus | Alkaa poikkeuksellisen selvästi, ilman katkoa. Alku rakenteeltaan ja soitinnukseltaan lähes sama kuin esittelyssä teeman huippuun (t. 356) asti | 415,1 (`subito_f_020`) | arvio (vaihtoehto: 437,8 `t11`) |
+| t. 356 jälkeen | 8 tahdin laajennus = siltamateriaali augmentoituna; sitten silta ja sivuteeman 1. osa YHTÄ AIKAA E:n dominantilla | kertauksen keskellä | arvio |
+| sivuteeman 2. osa | e-molli, JOUSET; alku peittyy, koska YLÄPUUPUHALTIMET jatkavat siltamateriaalia augmentoituna | → `tasanne_ff_004` 536,5? | arvio |
+| t. 494 kooda | Pääteema augmentoituna, vahvistaa toonikan voimalla ja dramaattisesti | 614,9 (`t14`) tai 672,7 (`subito_f_024`) | arvio |
+| viimeiset tahdit | Päätösteema 2 KOLMESTI; toistojen välissä 4 TAHDIN TAUKO ja 3 tahdin pidetty e-MOLLISOINTU. Koodan avannut kuvio päättää osan hiljaa ja tasaisesti | 721,9 → 774 (`hiljaisuus_008`–, `subito_f_025–031`) | varma (tauot ja soinnut mitattu) |
+
+**Yleistä (Peattie):** Sibelius esittää teemat Brucknerin tapaan erillisinä "sointilohkoina": väri vaihtuu fraasista toiseen ja toimii
+rakenteen merkkinä. Saumat näytetään tahallaan: ennen uutta teemaa musiikki pysähtyy (tremolo, pidetty sointu, tauko). Pitkät
+urkupisteet ja ostinatot kantavat. Tarasti puhuu alun "eeppisestä tilavaikutelmasta" ja rinnastaa sen Gallen-Kallelan erämaamaisemiin.
+
+**Korjaukset aiempaan:**
+- Sivuteeman h-molli (engl. B minor) on nyt lähteellä vahvistettu; §6.1:n huomautus "oma tulkintamme" poistuu. Meidän mittauksemme
+  "b-molli" (suom. b = B♭) on eri asia: Peattien mukaan torviteema liikkuu h-mollin dominantilla, kadenssi h-molliin tulee 2. osassa.
+- Kertauksen alku on Peattien mukaan soitinnukseltaan lähes sama kuin esittely (klarinetti ja torvet, sitten jouset), ei "vasket ja
+  puupuhaltimet" kuten yksi lähde §6.1:ssä sanoo. Ristiriita: merkitään epävarmaksi, kunnes kuultu.
+- Alun "humina" = urkupiste + ostinato, jossa ykkönen ja iskujen väli painottuvat ristiin (rytmianalyysin "synkooppiosuus 0,42" sopii tähän).
+
+**Yhä auki:** kertauksen ja koodan tarkat ajat (kaksi vaihtoehtoa), patarummut ja trumpetit (Peattie mainitsee vain yhden trumpetin
+päätösteemassa), tahtilaji. Tawaststjerna I (s. 109–112) ja Tarasti, *Myth and Music* (s. 237–240) käsittelevät samoja kohtia: ei luettu.
+
 ## 7. Teemakirja (teemat 0–9: motiivi, tunne, kuvan vastine; entinen docs/kuunteluopas.md §7)
 Lähtökohta on Sibeliuksen musiikki ja sitä koskeva tutkimus (`docs/tutkimus/teemat_kirjallisuus.md`,
 `teemat_paluut.md`), ei yksittäinen Kalevalan säe. Kalevala (runot 31–36, luettu kokonaan) on tässä vain todiste
