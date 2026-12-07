@@ -856,3 +856,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K18 v3 (tuottajan tarkastus 7.12., arkki ja liike_kontakti runs/kortti/k18v3/): HYVÄKSYTTY POHJAKSI
 - Tarina lukee: kynttilät syttyvät pareittain, hän kulkee kortti kädessä, ovi sulkeutuu edestä, kortti ja oikea talo rinnakkain (kortissa valo, talossa pimeä ikkuna), koputus, vajoaa portaille käsi ovella. Kaunis puutalokatu, kuu, lippu, ei punaista.
 - Viat: (1) lopun lähikuvassa käsivarsi liukuu sinisestä oranssinkeltaiseksi (hiha hehkuu ilman lähdettä); (2) alussa 616–640 hän on pieni ja osin kuusen/lyhdyn takana; (3) loppuasento pitkään sama (käsi ojossa ovella); (4) korttilähikuvassa sormi on pitkä tikku; (5) räystäslumi kovia valkoisia palloja; (6) kortti 659 s leijuu taskun luona. Korjauskierros samalle agentille (v4).
+
+### K11 v5 valo (tuottajan tarkastus 7.12., arkki runs/kortti/k11v5/arkki.jpg): hyväksytty, kaksi jatkokorjausta
+- Yksi päävalo (katulamppu), katoksen lamppu pois, ilmoitustaulu ja kyltti tummia keilan ulkopuolella, keila pehmeä ja räntä vain keilassa, allikot heijastavat taivasta, hahmon varjo lasketaan lampun paikasta.
+- Auki: hahmo on yhtä kirkas pimeässä kaukana lampusta kuin keilassa; lampun alla nurmella pystysuora valopylväs (heijastus kuivalla maalla); katon varjokiila kovareunainen. Jatko samalle agentille.
