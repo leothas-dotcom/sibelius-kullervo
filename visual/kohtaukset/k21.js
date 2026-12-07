@@ -394,7 +394,7 @@ function hahmoTila(t, V, S) {
   const dk = 0.5 * smooth(1500, 2300, x), al = 1;                // ei läpinäkyvyyttä: kaukana vain hieman tummempi ilmaperspektiivi
   const Hm = {
     x, y: G, D, korkeus: HK, suunta: 1, asento: P.a, tuuli: -(0.3 + 0.6 * taso) * 0.5,
-    varjo: true, varjoAlfa: 0.4 * al, kontakti: al,
+    varjo: true, varjoAlfa: 0.4 * al, kontakti: 0,
     savyKohti: [-1.0, -0.45], savyValo: sek(sek('#B4C8EE', '#FFC27A', 0.28 * (0.35 + 0.65 * palavat)), '#1B2650', dk), savyVarjo: sek('#2C3A6A', '#141C3C', dk),
     savy: lerp(0.28, 0.7, dk), jako: 0.2, jakoX: 0.2, jakoY: 0, reunaVari: sek('#C9D8F0', '#3A4C86', dk),
     korttiKuva: korttiKuva(P.meta.kuva.rivi ?? 0),

@@ -220,7 +220,7 @@ function piirra(K, t, S, V) {
   // hahmon valo: verho = pehmeä, laaja valo ylhäältä edestä (jako 0.3); verhon sammuttua kuu vasemmalta (selkävalo) ja lämmin kynttiläsävy
   T.hahmo = {
     x, y: G, D, korkeus: HK, suunta: V.kierto(t).s, asento: asento(t, S, V), tuuli: w,
-    varjo: sammuu > 0.001, varjoAlfa: 0.4 * sammuu, kontakti: sammuu,
+    varjo: sammuu > 0.001, varjoAlfa: 0.4 * sammuu, kontakti: 0,
     savyKohti: [lerp(-1.0, lerp(-0.85, 0.9, 0.92 * (1 - 0.4 * kasaan)), valo), -0.45],
     savyValo: sek(sek('#B4C8EE', '#FFC27A', 0.28 * sammuu), sek('#F0604C', '#B8E070', gP), valo),
     savyVarjo: sek('#2C3A6A', sek('#2A1C4A', '#1E3A3A', gP), valo),

@@ -511,7 +511,7 @@ function piirraHahmo(c, o, K) {
   // 2. kontaktivarjo
   // (Niko 7.12., P26: "musta pallo" hänen allaan pois.) Kontaktivarjo on vain pehmeä tummentuma siinä, missä jalat peittävät
   // taivaan valon maasta: reunaton liukuma, joka sulaa heittovarjon tyveen. Ei kovaa kiekkoa. o.kontakti 0..1 (0 = ilmassa).
-  const ka = (o.kontakti ?? 1) * 0.34;
+  const ka = (o.kontakti ?? 0) * 0.34;   // oletus 0 (Niko P27: ei tummaa ellipsiä hahmon alla); kohtaus voi pyytää erikseen
   if (ka > 0.005) {
     c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = ka;
     c.translate(x + sx * h * 0.03, y + h * 0.003); c.scale(1, 0.16);

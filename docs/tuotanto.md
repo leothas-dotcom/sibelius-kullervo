@@ -1177,3 +1177,12 @@ raapaisee tikun kolmesti (fermaatti_029/030/031), puhaltaa, liekki pysyy pesän 
 Kameran vetäytyminen ennallaan. Nikon rivit: [x] puut, [x] kädet liekissä, [x] puut loogisesti, [x] tuli ja luukku, [x] kivet, [x] lämmittely. Jää: epäonnistuneiden
 tikkujen hehku valaisee koko kiukaan kuin täysi tuli (arkki_03 rivit 1–2); lopun lämmittelyssä n. 4 s lähes sama asento (arkki_04 rivit 3–4); haamureuna n. 518 s
 (rakentajan havainto); sormet pienessä koossa pelkistetyt. Liikkeenä katsomatta (vedos 2).
+
+### K13–K14 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k1314p27/arkki13_01, arkki14_01, a1/t399.0.png, b1/t424.6.png): POHJA HYVÄKSYTTY, jatko tilattu
+K13 nähty: lampi lukee nyt vedeksi (vastarannan metsän heijastus, auringon silta, kaislat vedessä, lumireuna); kortin lähikuva poissa (vilkaisee pientä korttia kädessä);
+hiutale kämmenellä ja puhallus; varjo seuraa pengertä. K14 nähty: mustaa ellipsiä ei ole, varjo lähtee jaloista ja putoaa laiturilta jäälle; halkeama lähtee kantapään
+alta ja etenee horisonttiin; korttirituaali poissa. EI vielä hyvä: K13:n alussa hän on n. 8 s pienenä leveässä kuvassa käsi ojossa (arkki rivit 1–2), ja puolikuvassa
+toinen käsi sojottaa alas eteen irrallisena (t399); K14:n halkeama on yksi paksu musta siksakviiva, joka näyttää langalta eikä jään säröltä.
+Liikkeenä katsomatta (arkit vain 1,5 fps; vedos 2).
+- **Tuottajan päätös, yhteiset tiedostot:** mustan ellipsin lähde on `kortti.js`:n ja `tunturi.js`:n kontaktivarjo (oletus 0,34). Oletus muutettu nollaksi molemmissa,
+  ja K20:n ja K21:n erillinen kontakti nollattu. K05 jätetty (hyväksytty, laiturilla). Vaikutus kaikkiin kohtauksiin tarkistetaan vedoksesta 2 (leijuuko joku ilman heittovarjoa).

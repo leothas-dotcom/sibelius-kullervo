@@ -135,7 +135,7 @@ export function hahmoX(c, K, o) {
   piirraKeho(c, { ...ko, siluetti: V.varjo });
   c.restore();
   // pehmeä kontaktitummennus (ei kovaa kiekkoa: sääntö 13b), sama kuin kortti.js piirraHahmo
-  const ka = (o.kontakti ?? 1) * 0.34;
+  const ka = (o.kontakti ?? 0) * 0.34;   // oletus 0 (Niko P27: ei tummaa ellipsiä hahmon alla)
   if (ka > 0.005) {
     c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = ka;
     c.translate(x + sx * h * 0.03, y + h * 0.003); c.scale(1, 0.16);
