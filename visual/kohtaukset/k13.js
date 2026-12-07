@@ -93,6 +93,11 @@ function valmistele(S) {
   const sb = S.teemaEsiintymat('sivuteema_b').find((e) => e.id === 'sivuteema_b_3');
   const pk = (S.ev.pitkat || []).find((p) => p.midi === 59 && p.kesto > 10 && Math.abs(p.alku - tA) < 2) || { alku: tA + 0.7, loppu: tA40 };
   const pizz = S.cuet('aksentti_B').filter((c) => c.aika > tA && c.aika < tLoppu).map((c) => c.aika).concat([ta('subito_f_019')]).sort((a, b) => a - b);
+  // pidetyn soinnun pizzicatot (Niko P43/6: eivät näkyneet, eikä niiden hiljeneminen): mitatut jousiaksentit A_039 .. fermaatti_028, väli ≥ 0,25 s; voima01 = renkaan koko ja kirkkaus
+  const pizzM = [];
+  for (const x of (S.ev.aksentit || []).filter((x) => x.selva && x.soitinlaji === 'jousiaksentti' && x.t > tA + 0.3 && x.t < f28.alku).sort((p, q) => p.t - q.t)) {
+    if (!pizzM.length || x.t - pizzM[pizzM.length - 1].t >= 0.25) pizzM.push({ t: x.t, v: x.voima01 });
+  }
   // rytmin vaihto: rytmi_vaihto-kanavan huippu A_040:n jälkeen
   let tV = tA40, aV = -1;
   for (let x = tA40; x <= tLoppu; x += 0.02) { const a = S.kanava('rytmi_vaihto', x); if (a > aV) { aV = a; tV = x; } }
@@ -129,7 +134,7 @@ function valmistele(S) {
     tB129: c('aksentti_B_129'), tB130: c('aksentti_B_130'), tB131: c('aksentti_B_131'), tB132: c('aksentti_B_132'), tCresc: S.cue('cresc_kaari_007').alku, tC36: S.cue('cresc_aalto_036').alku };
     // maan muoto: rannan penger (lumikinos) nousee oikealle; hän kävelee rinnettä alas vasemmalle (viitetaso-x -> korkeus px, + ylös)
   const maa = (x) => 20 * smooth(1010, 1290, x);
-  return { tA, tIn, tT20, tT21, f27, f28, tA40, tLoppu, dim, tMatala, pk, vPre, sbA: sb ? sb.alku : tA + 4.7, pizz, tV, b1, b2, b3, hx, vk, G, osuus, tahditKaikki, N, maa, vaihe0: vaihe,
+  return { tA, tIn, tT20, tT21, f27, f28, tA40, tLoppu, dim, tMatala, pk, vPre, sbA: sb ? sb.alku : tA + 4.7, pizz, pizzM, tV, b1, b2, b3, hx, vk, G, osuus, tahditKaikki, N, maa, vaihe0: vaihe,
     pilviP: (t) => osuusP(dim.alku, tLoppu, t), jaa: (t) => Math.pow(osuusP(tT21, tLoppu, t), 2), lumiV, vaihe, hengitys, valke };
 }
 
@@ -455,6 +460,14 @@ function piirra(K, t, S, V) {
       if (gl > 0.01) { c.fillStyle = 'rgba(255,255,255,' + (0.9 * gl).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y, 2.4 * k, 1.0 * k, 0, 0, 6.2832); c.fill(); }
     };
     V.pizz.forEach((tt, i) => { const [X, D] = RENGAS_PAIKAT[i % RENGAS_PAIKAT.length]; osuma(X, D, tt, 1, false); });
+    V.pizzM.forEach((pz, i) => {   // yksi rengas per mitattu pizzicato: heikompi pizzicato = pienempi ja himmeämpi rengas (hiljeneminen näkyy)
+      const a = t - pz.t; if (a < 0 || a > 2.2) return;
+      const X = -600 + 560 * hash(i * 3.7 + 0.4), D = 1.18 + 0.75 * hash(i * 5.3 + 1.9); if (!K.nakyy(D) || D < jaaD(X, pz.t) - 0.02) return;
+      const [x, y, k] = K.p3(X, 0, D), v = a / 2.2, e = 1 - (1 - v) * (1 - v), vo = 0.25 + 0.75 * pz.v * pz.v;
+      for (let j = 0; j < 2; j++) { const r = (8 + (150 - 60 * j) * e) * k * vo; if (j && a < 0.25) continue;
+        c.strokeStyle = 'rgba(255,250,236,' + ((0.2 + 0.8 * pz.v) * (1 - v) * (j ? 0.6 : 1)).toFixed(3) + ')'; c.lineWidth = Math.max(1.2, 3.2 * k * (1 - 0.5 * v)); c.beginPath(); c.ellipse(x, y, r, r * 0.26, 0, 0, 6.2832); c.stroke(); }
+      const gl = 1 - smooth(0, 0.3, a); if (gl > 0.01) { c.fillStyle = 'rgba(255,255,255,' + (0.95 * gl).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, y, 9 * k * vo, 3 * k * vo, 0, 0, 6.2832); c.fill(); }
+    });
     osuma(-80, 1.5, V.f28.alku, 1.1, true);   // sulka (kelluu)
   });
   // kaislat rannan vedessä (heijastuksineen): lammen reuna luettavaksi

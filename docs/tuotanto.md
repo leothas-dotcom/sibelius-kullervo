@@ -1405,3 +1405,9 @@ lumisade, 469 s ja 476 s vaakasuora pyry, vastaranta lähes peitossa, kasvot lue
 
 **P43/7 tehty (K15 "jäähän reikä").** Vaaleat soikiot olivat jalanjälkiä; soikio luki reikänä. Nyt jälki on kengänpohjan muotoinen (päkiä, kaari, kanta,
 kärki kulkusuuntaan). Nähty rajauksesta 468,6 s (`runs/kortti/p43c/jalki.png`).
+
+**P43/6 tehty (pizzicatot ja niiden hiljeneminen).** Tulkinta (tuottajan, varmistettava Nikolta): pizzicatot ovat pidetyn E-duurisoinnun aikana 388–398 s,
+eli K13:n alussa samalla lammella. Syy: K13 käytti vain kahta cueta (aksentti_B_129/130, 399–400 s) ja renkaat olivat lähes näkymättömiä. Korjaus `k13.js`:
+jokainen mitattu jousiaksentti välillä aksentti_A_039 … fermaatti_028 (tapahtumat: selvä, jousiaksentti, väli ≥ 0,25 s) tekee renkaan veteen; renkaan koko ja
+kirkkaus = aksentin voima01, joten hiljeneminen näkyy renkaiden pienenemisenä ja himmenemisenä. Nähty täysikokoisista 389,6 s (selvä rengas) ja 397,5 s
+(heikot renkaat), `runs/kortti/p43d/`. Liikkeessä katsomatta.
