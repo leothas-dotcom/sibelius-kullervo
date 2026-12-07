@@ -1115,3 +1115,10 @@ vene kelluu laiturin EDESSÄ omalla vesiviivallaan; laiturista katkeaa yksi tolp
 max 156 px/s, ennen 506). EI vielä hyvä: veden valoläiskät ovat suuria kermanvärisiä suorakaiteita (lähikuvassa palikoita); vene etenee soutaessa vain vähän
 ja kamera seuraa sitä, joten se näyttää yhä seisovan rannan vieressä; istumasta seisomaan n. 0,3 s (arkki_05 rivi 1 → 2); kantopölkyn kohdalla jalat ja
 pölkky samassa tasossa. Liikkeenä katsomatta (vedos 2).
+
+### K03 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k03p27/arkki_01, 02, 03, 05): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: puut seisovat maalla (tyvet ja varvikko), saaret ovat kaukana horisontissa heijastuksineen eivätkä kellu, pyörä kulkee hänen vieressään
+eikä lävistä häntä, tie nousee ja laskee (rakentajan mittaus: tien korkeuden ja melodian korrelaatio ajo-osuudella 0,95, ennen −0,23), nousussa hän seisoo
+polkimilla. Kortti vain pienenä esineenä kädessä taluttaessa. EI vielä hyvä: lopussa (arkki_05 rivit 2–4, n. 8 s) pyörä on tasaisella tiellä n. 40° takakenossa
+etupyörä ilmassa ja hahmo pieni ja lähes liikkumaton; tiessä näkyy porras (arkki_05 rivi 2 kuva 2); metsäosuudella etualan rungot peittävät hänet toistuvasti
+ja alareunassa on rosoinen tumma kaista; K02:n lopun roosa aamu vaihtuu yhdellä ruudulla siniseen päivään. Liikkeenä katsomatta (vedos 2).
