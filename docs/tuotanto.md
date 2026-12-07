@@ -1305,3 +1305,12 @@ Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
 - "Leuka menee Kullervon läpi": pään kumarrus kertyi (kirjoitus 48° + lisät 14/16/14) yli 60 asteeseen, jolloin leuka painui huivin ja rinnan sisään. Nyt kumarrus on pehmeästi rajattu 38 asteeseen (tanh, ei nykäystä).
 - Luukulla läppäkäsi oli korttikäden päällä: nyt se tulee ylhäältä läpän yläreunalle (`angF` 20).
 - Tuottajan virhe: katsoin P31:ssä vain kädet enkä koko hahmoa samasta ruudusta. Jatkossa jokaisesta ruudusta käydään läpi koko hahmo: pää, kädet, esineet, peittojärjestys.
+
+### P33 – Niko (7.12. yö, sanatarkasti; kuva: K21 seisoo oven edessä kädet riippuen)
+"Kullervolla on kaksi vasenta kättä, jossa on peukalo väärällä puolella kämmentä????"
+
+**P33 korjattu + valvontakierros (tuottaja itse), katsottu 100 % rajauksista `runs/kortti/p30/k21t/` (kadet.png, suu.jpg) ja `k21_tauko_arkki.png`:**
+- "Kaksi vasenta kättä": (1) `keho.js` piirsi peukalon aina kämmenen PÄÄLLE, joten lähikäsi (hahmon oikea, nähdään kämmenselän puolelta) näytti kämmenpuolelta. Nyt rennossa kädessä (muoto 0) peukalo piirretään käden taakse silloin, kun käsi nähdään selkäpuolelta (`selkaPuoli`: E ja ym>0, tai T ja ym<0); kaukokädessä peukalo pysyy päällä. (2) K21:ssä kädet jäivät luukun jälkeen ote-muotoon (kE/kT = 2) riippuessaan; nyt ne rentoutuvat muotoon 0.
+- K21 tauko: kynä haetaan povitaskusta (käsi rinnalla sormet kohti rintaa, `TASKU_P`), puhalluskäsi on suun korkeudella eikä peitä silmiä.
+- AUKI K21: alun "kortti ja kynä esiin" (725–728 s): molemmat kädet nousevat kämmenet auki rinnan eteen ennen kuin kortti ja kynä näkyvät → seuraava yksittäinen korjaus. AUKI yleinen: muissa kohtauksissa voi olla sama "ote-muoto jää riippuvaan käteen" → tarkistettava kohtaus kerrallaan.
+- Työjonon tila: agentteja ei ole käynnissä. Jono: K21 alku → K02 airot ja kala → K03 helma ja vaihto → K05 pyyhekädet (`piirraKasi`) → K16–K18 jäänteet → kriitikot 0–200 s ja 400–773 s → vedos 3.

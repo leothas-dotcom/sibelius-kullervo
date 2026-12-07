@@ -826,6 +826,11 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
   const massa = kayra(km.m.map(H2), true, 6);
   const peukalo = kayra(km.p.map(H2), true, 6);
   const muoto = [olka, varsi, massa];
+  // Rento käsi (muoto 0): lähikäsi (E = hahmon oikea käsi) nähdään kämmenselän puolelta, kun peukalo on +hy-puolella; silloin peukalo jää käden TAAKSE
+  // ja vain sen etureuna näkyy. Kaukokäsi (T = vasen) nähdään samassa asennossa kämmenen puolelta: peukalo päällä. Peilattuna päinvastoin.
+  // (Niko P33: molemmissa peukalo kämmenen päällä = "kaksi vasenta kättä".)
+  const selkaPuoli = muotoK < 0.5 && ((puoli === 'E') === (ym > 0));
+  const peukaloOsa = { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true };
   const ax = nrm(sub(E, S)), n = perp(ax), L = len(sub(E, S));
   const P = (s, w) => add(S, add(mul(ax, s * L), mul(n, w)));
   const HS = 0.8;   // hihansuu (käärity) kyynärpään yläpuolella
@@ -849,17 +854,17 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
     const hiha = [nelio(S, E, -0.6, 1.05, 0.4), nelio(E, W, -0.2, 0.985, 0.4)];
     const hv = [viiva([P2(0.86, 0.16), P2(0.88, 0), P2(0.86, -0.15)], 0.013, KV.takkiV, 0.4)];
     if (lod > 0.5) hv.push(viiva([P(0.82, 0.12), P(0.92, 0.02), P(0.98, -0.12)], 0.011, KV.takkiV, 0.3));
-    return [
+    const osatM = [
       { muoto: mo, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
       { muoto: mo, alue: hiha, vari: KV.takki, varjo: KV.takkiV, valo: KV.takkiValo, siirto: 0.16, viivat: hv },
-      { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true },
     ];
+    return selkaPuoli ? [peukaloOsa, ...osatM] : [...osatM, peukaloOsa];
   }
-  return [
+  const osat = [
     { muoto, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
     { muoto, alue: hihaAlue, vari: KV.paita, varjo: KV.paitaV, siirto: 0.16, viivat: suu },
-    { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true },
   ];
+  return selkaPuoli ? [peukaloOsa, ...osat] : [...osat, peukaloOsa];
 }
 
 function torviOsat(M, d, lod, mitta = 1, kaari = 0.0) {   // M suukappale, d suunta; kartio + tuohiraidat

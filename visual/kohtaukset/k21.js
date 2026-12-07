@@ -133,7 +133,7 @@ const ANG = { lap: 120, luku: 95, yla: 100 };                     // kämmenen k
 const KC = { lap: [1.2, 2.65], luku: [0.95, 4.85], yla: [LUUKKU[0] + 0.17, LUUKKU[1]], sis: [LUUKKU[0] + 0.82, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
 const KW_ = (n) => ranneKortille(KC[n], ANG[n === 'sis' ? 'yla' : n], n === 'lap' ? KUL_LAP : KUL);
 const PEN_H = 42, PEN_P = 16, PEN_L = 0.72;                    // kirjoituskäsi: kämmenen kulma, kynän akseli, kynän pituus
-const TASKU_E = [0.55, 3.1], TASKU_T = [0.66, 3.18];
+const TASKU_E = [0.55, 3.1], TASKU_T = [0.66, 3.18], TASKU_P = [0.12, 3.5], TASKU_A = 238;   // TASKU_P/_A: tauon kynänhaku, käsi povella sormet kohti rintaa   // kynäkäsi rintataskulla: ranne rinnan edessä, sormet kohti rintaa (ei kämmen auki koholla)
 const U0 = 0.36, U1 = 0.62;                                         // rivin alku ja loppu kortilla (vapaa käsi peittää vasemman reunan u < 0.27)
 
 function valmistele(S) {
@@ -295,15 +295,15 @@ function pose(t, V) {
     const Wkirj = ranneKynalle(tipRanne, PEN_H, PEN_P);
     const fKorttiin = e(V.mC, V.fF.loppu + 0.2);
     Wt = mix2(Wt, Wkirj, fKorttiin);
-    angT = lerp(150, PEN_H, fKorttiin);
+    angT = lerp(angT, PEN_H, fKorttiin);
     const fTaskuun2 = e(V.h5m + 0.1, V.h5m + 0.9);
     Wt = mix2(Wt, [0.7, 3.15], fTaskuun2); angT = lerp(angT, 150, fTaskuun2);
     wT = e(V.t025 + 0.1, V.t025 + 0.6) * (1 - e(V.h5m + 0.9, V.h5m + 1.6));
     meta.kynaA = e(V.mC, V.mC + 0.2) * (1 - e(V.h5m + 0.75, V.h5m + 0.95)) * (1 - pen0);
     // tauko: kynä taskuun, käsi suulle (puhallus), sivelee korttia, kynä takaisin (q(f) = osuus tauosta pudotus_006 .. subito_f_027)
     {
-      const MOUTH = [0.52, 3.88], SA = [0.78, 3.12], SB = [1.0, 2.98];   // sively ylhäältä (kämmen alas-eteen), ei pitävän käden päältä (P31)
-      const kf = [[0.14, TASKU_T, 150, 3], [0.18, TASKU_T, 150, 3], [0.36, MOUTH, 160, 4], [0.58, MOUTH, 160, 4], [0.72, TASKU_T, 150, 3], [0.8, TASKU_T, 150, 3], [0.86, TASKU_T, 150, 3], [0.9, TASKU_T, 150, 2]];
+      const MOUTH = [0.62, 3.52], SA = [0.78, 3.12], SB = [1.0, 2.98];   // sively ylhäältä (kämmen alas-eteen), ei pitävän käden päältä (P31)
+      const kf = [[0.14, TASKU_P, TASKU_A, 2], [0.18, TASKU_P, TASKU_A, 2], [0.36, MOUTH, 160, 4], [0.58, MOUTH, 160, 4], [0.72, TASKU_P, TASKU_A, 2], [0.8, TASKU_P, TASKU_A, 2], [0.86, TASKU_P, TASKU_A, 2], [0.9, TASKU_P, TASKU_A, 2]];
       let i = 0; while (i < kf.length - 2 && t >= q(kf[i + 1][0])) i++;
       const A_ = kf[i], B_ = kf[i + 1], u = clamp((t - q(A_[0])) / (q(B_[0]) - q(A_[0])), 0, 1), us = u * u * (3 - 2 * u);
       const Wp = mix2(A_[1], B_[1], us);
@@ -332,7 +332,8 @@ function pose(t, V) {
     kT = lerp(kT, kPm, pm);
   }
   a.ikE = [Wn[0], Wn[1], angE, wE]; a.ikT = [Wt[0], Wt[1], angT, wT];
-  a.kE = kE; a.kT = kT;
+  // kun kädet laskeutuvat luukulta, ne rentoutuvat (muoto 0): ote-muoto riippuvassa kädessä näytti peukalolta kämmenen väärällä puolella (Niko P33)
+  a.kE = lerp(kE, 0, e(V.t029 + 1.1, V.t029 + 2.2)); a.kT = lerp(kT, 0, e(V.t029 + 0.5, V.t029 + 1.4));
   a.kortti = meta.kortti ? 1 : 0; a.korttiKulma = kul;
   { const pen = e(V.mC - 0.3, V.mC) * (1 - e(V.h5m + 0.9, V.h5m + 1.4)); a.zT = lerp(1, 9.6, pen); }
   a.zE = 9;
