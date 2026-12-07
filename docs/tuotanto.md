@@ -796,3 +796,7 @@ Päätökset:
 - **K14 v3: hyväksytty pohjaksi.** Kaunis saaristokuva, matala aurinko, kävelee laiturilta jäälle profiilissa, halkeamat aksenteista. Viat: jalat ristissä ja päällekkäin 429,4 ja 434,6 (näin itse 434,6), hiushalkeamat suoria tikkuja, korttirituaalia ei ole nähty kuvasta.
 - **K15 v3: hyväksytty pohjaksi, yksi logiikkavirhe.** Kävely pyryä vastaan, kaatuu polvelle `aksentti_A_044`, nousee `aksentti_A_045`. Tuottajan päätös: hän kävelee jäällä, ei laiturilla (käsikirjoitus voittaa cue-kortin). VIKA: mökin valo on hänen SELKÄNSÄ takana oikealla, vaikka 1b:ssä hän "näkee vastarannan valon" ja kulkee vasemmalle: valon pitää olla edessä. Muut: polvillaan noin 10 s lähes liikkumatta, hengityshöyry rinnan päällä, kupolipilvet, kalpea ja litteä maisema, laiturin tolpat jään läpi.
 - Seuraavaksi: korjauskierros K14 ja K15 (tuoreet agentit), rakentajat K16 ja K17.
+
+### K14 v4 (tuottajan tarkastus 7.12.)
+- Korttirituaali nähty (417,6): kortti luettava, ruutu 7 korostettu, kädet pitävät kortista. HYVÄ.
+- Ei vielä kunnossa: (1) ohitusasento on marssimainen ja polvi nousee liikaa, ja 434,6:ssa kengät ovat yhä pinossa ja jalat ristissä; (2) huivin päät ovat kaksi vartalon mittaista vaakasuoraa lonkeroa; (3) halkeamia on liikaa rinnakkain ja ne ovat salamamaista sahalaitaa. Korjauskierros samalle agentille.
