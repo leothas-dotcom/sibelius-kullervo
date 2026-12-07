@@ -21,11 +21,11 @@
 //   sisäänhengitys, hartiat nousevat, pää taakse           | tasanne_ff_012 .. tasanne_ff_013             | hidas
 //   huuto (huuto-ilmeparametri), tukka ja höyry            | tasanne_ff_013.alku -0.35 .. +3.8 s          | smoothstep
 //   isku nyrkillä aitaan (ennakointi + lumi aidasta)       | aksentti_A_065                               | 0.6 s ennen, 0.9 s jälkeen
-//   hengitys raskas (höyry, rinta)                         | AT.tau (kulkee, ei hiljaisuuksia)            | jakso 3.4 s
+//   hengitys raskas (höyry, rinta)                         | AT.tau 3.4 s jaksoa aksentti_A_067:ään; sen jälkeen huohotus (alla), höyry V.hTau | jatkuva vaihe
 //   pää laskee ikkunoihin, nyrkit pysyvät kiinni           | aksentti_A_066 +0.6 .. aksentti_A_068 +0.6   | smoothstep
 //   nyrkkien värinä                                        | tremolo_ehdokas_012 / _013 (S.voima-vaihe)   | massa 0.2 kitka 1
 //   2-3 raskasta askelta keskelle katua (matka 2.4 x ASKEL)  | aksentti_A_066 +0.2 .. aksentti_A_067          | smoothstep, kävely keho.js
-//   pysähtyy pystyyn, rinta ja hartiat hengittävät isosti   | aksentti_A_067 .. kooda_c, AT.tau (3.4 s)    | hidas
+//   pysähtyy pystyyn, HUOHOTUS: rinta/hartiat nousevat sisään, vartalo eteen ulos, höyry uloshengityksen alussa | aksentti_A_067 .. kooda_c; tahti 0.46 -> 0.23 jaksoa/s dim_aalto_044:n mukana, syvyys x(0.85..1.15) orkesteri_aanekkyys, amplitudi 0 kooda_c:ssä | S.voima massa 1.2 kitka 1
 //   kamera seuraa askelia (hahmo kuvassa 25 % -> 42 %)      | aksentti_A_066 .. aksentti_A_067             | smoothstep, zoom vakio 2.4
 //   nyrkit aukeavat hitaasti (kE/kT 1 -> 2.3)               | dim_aalto_044                                | smoothstep
 //   paino siirtyy jalalta toiselle                          | aksentti_A_067 +0.4 .. A_068, A_068 +0.2 .. A_069 | smoothstep
@@ -97,6 +97,11 @@ function valmistele(S) {
   const trEnv = (t) => Math.max(0, ...V.trem.map((q) => smooth(q.a, q.a + 0.6, t) * (1 - smooth(q.b - 0.7, q.b, t))));
   V.trEnv = trEnv;
   V.trFaasi = S.voima((t) => trEnv(t) * (1 + 3 * A(t)), { massa: 0.2, kitka: 1 });
+  // huohotus pysähtymisen jälkeen: oma hengitysvaihe (jaksoa/s), tihenee iskun jälkeen ja hidastuu dim_aalto_044:n ja kanavan mukana; F = ma
+  V.hSw = V.tI['067'];
+  V.hVoima = S.voima((t) => { const pd = smooth(V.dim.t, V.dim.loppu, t); return lerp(1 / 3.4, 0.46 * lerp(1, 0.5, pd) * (0.85 + 0.3 * clamp(A(t), 0, 1)), smooth(V.hSw, V.hSw + 1.5, t)); }, { massa: 1.2, kitka: 1 });
+  V.hPh = (t) => (t < V.hSw ? V.AT.tau(t) / 3.4 : V.AT.tau(V.hSw) / 3.4 + V.hVoima.paikka(t) - V.hVoima.paikka(V.hSw));   // vaihe 1.0 = täysi keuhko, uloshengitys alkaa (höyry)
+  V.hTau = (t) => V.hPh(t) * 3.4;
   // rintaman eteneminen (0..1): hidastuva
   V.etu = (t) => { const u = clamp((t - V.tA) / (V.tI['054'] - V.tA), 0, 1); return t < V.tA ? 0 : 1 - (1 - u) ** 3; };
   // nousun osuudet accelerando_011:stä
@@ -196,9 +201,16 @@ function asento(t, V, R, S) {
   if (tr > 0) { a.vE = [a.vE[0] + 3.2 * tr * Math.sin(ph * 9), a.vE[1] + 4 * tr * Math.sin(ph * 7.3 + 1), a.vE[2]]; a.vT = [a.vT[0] - 3.2 * tr * Math.sin(ph * 8.1), a.vT[1] + 4 * tr * Math.sin(ph * 6.7), a.vT[2]]; }
   // hengitys (hengitysaika), raskas isku jälkeen
   const hen = 0.5 - 0.5 * Math.cos(2 * Math.PI * V.AT.tau(t) / 3.4), raskas = lerp(1, 1.9, smooth(t65, t65 + 1.5, t));
-  const pys = smooth(V.tW2b - 0.5, V.tW2b + 1, t); a.s2 += (2.2 + 2.2 * pys) * hen * raskas * smooth(V.tA + 1, V.tA + 3, t); a.olat = (a.olat ?? 0) + (0.3 + 0.5 * pys) * hen * (raskas - 1) / 0.9 + 0.5 * pys * hen; a.ly = (a.ly ?? 4) + 0.3 * pys * (hen - 0.5); a.paa -= 9 * pys * (hen - 0.5);
-  a.s1 += 4 * pys * (hen - 0.5); a.vE = [a.vE[0] - 12 * pys * (hen - 0.5), a.vE[1], a.vE[2]]; a.vT = [a.vT[0] - 12 * pys * (hen - 0.5), a.vT[1], a.vT[2]];   // rinta ja käsivarret nousevat hengityksen mukana
-  a.lx = (a.lx ?? 0) + 0.12 * pys * Math.sin(2 * Math.PI * V.AT.tau(t) / 6.8);   // paino keinuu hitaasti a.paa -= 0.8 * hen * raskas * pW;
+  const pys = smooth(V.tW2b - 0.5, V.tW2b + 1, t), vanha = 1 - pys;
+  a.s2 += 2.2 * hen * raskas * smooth(V.tA + 1, V.tA + 3, t) * vanha; a.olat = (a.olat ?? 0) + 0.3 * hen * (raskas - 1) / 0.9 * vanha;
+  // huohotus (pys): sisäänhengitys = rintakehä laajenee, hartiat ja käsivarret nousevat, selkä suoristuu; uloshengitys = vartalo painuu eteen, höyry
+  const pd = smooth(V.dim.t, V.dim.loppu, t), hPh = V.hPh(t), fn = 0.5 + 0.5 * Math.cos(2 * Math.PI * hPh), hc = fn - 0.5;
+  const env = pys * lerp(1, 0.5, pd) * (0.85 + 0.3 * clamp(V.A(t), 0, 1)) * (1 - smooth(V.tLoppu - 1.4, V.tLoppu, t));   // 0 kohdassa kooda_c: lepokohta K20:lle
+  a.olat += 1.5 * env * hc; a.olkaEteen = (a.olkaEteen ?? 0) + 0.2 * env * hc;
+  a.s1 += 13 * env * -hc; a.s2 += 10 * env * -hc + 3 * env * 0.5; a.paa += 10 * env * -hc; a.kaula += 6 * env * -hc;   // eteen uloshengityksessä
+  a.ly = (a.ly ?? 4) + 0.5 * env * hc;
+  a.vE = [a.vE[0] - 22 * env * hc, a.vE[1] + 14 * env * hc, a.vE[2]]; a.vT = [a.vT[0] - 22 * env * hc, a.vT[1] + 14 * env * hc, a.vT[2]];
+  a.lx = (a.lx ?? 0) + 0.14 * env * Math.sin(Math.PI * hPh);   // paino keinuu hitaasti (puolijakso)
   a.talvi = 0.6; a.tuuliEdesta = 0; a.selin = 0; a.istuinLaji = 'ei';
   a.ilme = ilme(t, V);
   return a;
@@ -270,7 +282,7 @@ function piirra(K, t, S, V) {
     lumisade: { t, tuuli: 0.6 + 1.2 * V.taso(t) },
     verho: { uusi: true, etu: etuTaivas, alfa: etu > 0 ? 1 : 0, vaihe: V.vaihe.paikka(t) * 0.5, laskos },
     jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: x - 18 }],
-    hoyry: { tau: V.AT.tau(t), voima: lerp(0.8, 1.0, smooth(V.ff13.t - 1, V.ff13.t + 1, t)), pehmea: true },
+    hoyry: { tau: V.hTau(t), voima: lerp(0.8, 1.0, smooth(V.ff13.t - 1, V.ff13.t + 1, t)), pehmea: true },
   };
   const w = -(0.3 + 0.6 * V.taso(t));   // tuuli takaa vasemmalle (hän katsoo oikealle): tukka ei lyö kasvoille
   T.hahmo = {
