@@ -49,3 +49,5 @@ Thumbs.db
 
 # Cue-kortit ovat pysyvää työtä: versioidaan
 !runs/kortit/*.md
+
+.claude/
