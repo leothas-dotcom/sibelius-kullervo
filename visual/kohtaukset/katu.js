@@ -677,7 +677,7 @@ export function piirraKatu(K, t, T) {
   K.taso(JALJET_D, (c) => jaljet(c, T.jaljet, T, K));   // hahmon syvyydellä (juuri hahmon takana): jälki pysyy jalan alla kameran liikkuessa
   // lumisade (jouset): kaksi syvyyttä
   if (T.lumisade) {
-    K.taso(1.4, (c) => K.lumi(c, { t: T.lumisade.t, n: 70, siemen: 3, tuuli: T.lumisade.tuuli, nopeus: 22, koko: 1.6, x0: -400, x1: 2400, y0: -100, y1: 1100, vari: valaise(P.lumiValo, T) }));
+    K.taso(1.4, (c) => K.lumi(c, { t: T.lumisade.t, n: 70, siemen: 3, tuuli: T.lumisade.tuuli, tuuliMatka: T.lumisade.tuuliMatka, nopeus: 22, koko: 1.6, x0: -400, x1: 2400, y0: -100, y1: 1100, vari: valaise(P.lumiValo, T) }));
   }
   // Kullervo (tai sitten ei)
   if (T.hahmo) {
@@ -692,7 +692,7 @@ export function piirraKatu(K, t, T) {
       }
     });
   }
-  if (T.lumisade) K.taso(0.7, (c) => K.lumi(c, { t: T.lumisade.t, n: 45, siemen: 9, tuuli: T.lumisade.tuuli, nopeus: 34, koko: 2.4, x0: -400, x1: 2400, y0: -100, y1: 1150, vari: valaise(P.lumiValo, T) }));
+  if (T.lumisade) K.taso(0.7, (c) => K.lumi(c, { t: T.lumisade.t, n: 45, siemen: 9, tuuli: T.lumisade.tuuli, tuuliMatka: T.lumisade.tuuliMatka, nopeus: 34, koko: 2.4, x0: -400, x1: 2400, y0: -100, y1: 1150, vari: valaise(P.lumiValo, T) }));
   // etuala: lumipenkka ja tumma kuusi vasemmassa reunassa (kehysmassa)
   K.taso(0.5, (c) => {
     const y = yS(0.5) + 30, v = valaise(P.lumiV, T);

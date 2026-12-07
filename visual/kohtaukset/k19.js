@@ -95,6 +95,7 @@ function valmistele(S) {
   V.vaihe = S.voima((t) => 0.2 + A(t), { massa: 1.5, kitka: 1 });
   V.lepatus = S.voima((t) => 0.6 + 2 * A(t), { massa: 0.5, kitka: 1 });
   V.taso = S.pehmea('orkesteri_aanekkyys', 0.2, 1.2);
+  V.lumiTuuli = S.voima((t) => 0.6 + 1.2 * A(t), { massa: 1.5, kitka: 1 });   // lumen sivumatka = tuulen integraali (ei tuuli * t: se heitti hiutaleet edestakaisin)
   // tremolo-ikkunat (nyrkkien värinä)
   V.trem = S.cuet('tremolo_ehdokas').filter((q) => q.t > V.tA && q.t < V.tLoppu).map((q) => ({ a: q.t, b: q.loppu ?? q.t + (q.kesto || 3) }));
   const trEnv = (t) => Math.max(0, ...V.trem.map((q) => smooth(q.a, q.a + 0.6, t) * (1 - smooth(q.b - 0.7, q.b, t))));
@@ -160,7 +161,8 @@ function asento(t, V, R, S) {
   a = sekoitaAsento(a, CROUCH, pP1);
   a = sekoitaAsento(a, STAND, pP2);
   // askeleet: vakiokävely (jalat eivät liu'u: syklivaihe = matka / (2 x ASKEL))
-  const liike = smooth(0.08, 0.7, V.nopeus(t)), cyc = (V.xH(t) - X_ISTUIN) / (2 * ASKEL);
+  const ikk = (u) => smooth(0, 0.12, u) * (1 - smooth(0.88, 1, u));   // kävely on täysin päällä koko matkan (osuus matkasta, ei vauhdista): puolittainen sekoitus leveään asentoon sai jalat liukumaan ja leijumaan (Niko P30: "moonwalk ilmassa")
+  const liike = Math.max(ikk(smooth(V.tW0, V.tW1, t)), ikk(smooth(V.tW2a, V.tW2b, t))), cyc = (V.xH(t) - X_ISTUIN) / (2 * ASKEL);
   if (liike > 0) {
     const w = { ...kavely(cyc), kE: 1, kT: 1, istuinLaji: 'ei', paa: -22, kaula: -2, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
     a = sekoitaAsento(a, w, liike);
@@ -292,7 +294,7 @@ function piirra(K, t, S, V) {
     ikkunat: V.AT.ikkunat(t), liekki: V.lepatus.paikka(t), painuma: { ...R.liekit }, luukku: R.luukku, raystas,
     lippu: { tuuli: 0.5 + 0.4 * V.taso(t), vaihe: V.vaihe.paikka(t) * 1.6, isku: R.lippu },
     savu: V.vaihe.paikka(t) * 0.5, tuuli: 0.6 + 0.4 * V.taso(t), punainen: pun,
-    lumisade: { t, tuuli: 0.6 + 1.2 * V.taso(t) },
+    lumisade: { t, tuuliMatka: V.lumiTuuli.paikka(t) },
     verho: { uusi: true, etu: etuTaivas, alfa: etu > 0 ? 1 : 0, vaihe: V.vaihe.paikka(t) * 0.5, laskos },
     jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: x - 18 }],
     hoyry: { tau: V.hTau(t), voima: lerp(0.8, 1.0, smooth(V.ff13.t - 1, V.ff13.t + 1, t)), pehmea: true },

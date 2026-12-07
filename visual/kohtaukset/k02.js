@@ -34,7 +34,8 @@
 //   aalto lähestyy laiturin päätä            | aksentti_A_002 (ennen)                               | 0.9 s ennen
 //   roiskeverho nousee hänen eteensä, putoaa | aksentti_A_002                                       | nousu 0.35 s, koko 1.2 s
 //   vene kolahtaa laituria vasten, keinahtaa | aksentti_B_002                                       | S.ennakoi kosini 0.15 / 1.0 s
-//   kaislatupas veneen vieressä nytkähtää    | aksentti_B_003                                       | 0.15 / 0.9 s
+//   soutajan nojaus (ylävartalo kiertyy lantiosta) | fas(t)/2 = sama vaihe kuin airojen lavat | ei pystyliikettä veneeseen nähden
+//   kaislatupas veneen vieressä nytkähtää    | aksentti_B_003                                      | 0.15 / 0.9 s
 //   rengas nousee veteen hänen taakseen      | aksentti_B_004                                       | rengas 1.8 s cuesta
 //   yksi harjun mänty huojahtaa              | aksentti_B_005 (joka 6. mänty)                       | 0.1 / 1.0 s
 //   takin helma ja tukka läpsähtävät         | aksentti_B_006                                       | 0.1 / 0.6 s
@@ -311,15 +312,28 @@ function piirra(K, t, S, V) {
     const y = yS(3.2) + 8, kolhu = en(Q.b2, 0.12, 1.1), bx = 700 - 12 * (t - V.tA);
     const keinu = 0.03 * Math.sin(vaihe * 0.9) * (0.5 + amp) + 0.05 * kolhu * Math.sin(10 * (t - Q.b2));
     const vp = V.fas(t) / 2, veto = Math.sin(Math.PI * vp);                       // yksi veto per kaksi iskua
+    const nojaus = -0.30 + (0.28 + 0.30) * veto;                                   // lerp(-0.30, 0.28, veto)
     // veneen varjo veteen samalla heitolla (ei tummaa soikiota): runko ja soutaja siluettina
     K.heittoVarjo(c, { x: bx, y: y + 4, alfa: 0.3, kehys: [bx - 70, y - 50, bx + 70, y + 6] }, (b) => {
       b.save(); b.translate(bx, y); b.rotate(keinu); b.beginPath(); b.moveTo(-50, -3); b.quadraticCurveTo(0, 12, 50, -3); b.closePath(); b.fill();
-      b.fillRect(-5, -34 + 6 * veto, 11, 20); b.beginPath(); b.arc(0, -39 + 6 * veto, 5.5, 0, 2 * Math.PI); b.fill(); b.restore();
+      b.save(); b.translate(0, -16); b.rotate(nojaus); b.fillRect(-5, -19, 10, 19); b.beginPath(); b.ellipse(0, -26, 4.6, 5.2, 0, 0, 2 * Math.PI); b.fill(); b.restore(); b.restore();
     });
-    // soutaja litteänä: runko, pää, kaksi airoa (lavat liikkuvat vedossa)
+    // soutaja: lantio kiinteä (0,-16), ylävartalo nojaa lantiosta (ei pystyliikettä); kädet airojen kahvoissa
     c.save(); c.translate(bx, y); c.rotate(keinu);
-    c.fillStyle = '#2E2A3A'; c.beginPath(); c.roundRect(-5, -34 + 6 * veto, 11, 20, 4); c.fill(); c.beginPath(); c.arc(0, -39 + 6 * veto, 5.5, 0, 2 * Math.PI); c.fill();
-    c.strokeStyle = '#2E2A3A'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -26); c.lineTo(10 - 6 * veto, -20); c.stroke();
+    c.save(); c.translate(0, -16); c.rotate(nojaus);
+    const pol = (pts, vari) => { c.fillStyle = vari; c.strokeStyle = vari; c.lineWidth = 1.6; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.closePath(); c.fill(); c.stroke(); };
+    pol([[-4.5, 0], [4.5, 0], [6, -19], [-6, -19]], '#A8524A');
+    pol([[-4.5, 0], [-2.5, 0], [-4, -19], [-6, -19]], '#C97A63');
+    c.fillStyle = '#D9A27E'; c.fillRect(-1.5, -22, 3, 3);
+    c.beginPath(); c.ellipse(0, -26, 4.6, 5.2, 0, 0, 2 * Math.PI); c.fill();
+    c.fillStyle = '#3A3550'; c.beginPath(); c.ellipse(0, -26.6, 4.9, 4.6, 0, Math.PI, 2 * Math.PI); c.fill();
+    c.beginPath(); c.ellipse(-4.6, -26.4, 2.8, 1, 0, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = '#A8524A'; c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const s2 of [-1, 1]) {
+      const hx = s2 * 18 * Math.cos(nojaus), hy = -s2 * 18 * Math.sin(nojaus), sx = s2 * 5, sy = -17;   // kahva = airon sisäpää (s2*18, -16) veneen koordinaatistossa
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo((sx + hx) / 2 + s2 * 1, (sy + hy) / 2 + 3.5); c.lineTo(hx, hy); c.stroke();
+    }
+    c.restore();
     for (const s2 of [-1, 1]) { const a = (0.35 + 0.5 * veto) * s2, ox = s2 * 22; c.strokeStyle = '#8E5E5A'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(ox - s2 * 4, -16); c.lineTo(ox + Math.cos(a) * 0 + s2 * 30 * Math.cos(0.5 - 0.3 * veto), -16 + 14 + 10 * veto * 0 + 8 * (1 - veto)); c.stroke(); }
     c.restore();
     K.vene(c, { x: bx, y: y + 3, l: 100, keinu, vari: P.vene, variV: P.veneV, sisa: P.veneSisa });

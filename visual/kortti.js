@@ -308,16 +308,17 @@ const PALIKAT = {
       }
     }
   },
-  // lumi: hiutaleet siemenestä ja ajasta (deterministinen). t = aika (s), tuuli = sivuttaisvauhti
+  // lumi: hiutaleet siemenestä ja ajasta (deterministinen). t = aika (s), tuuli = sivuttaisvauhti (VAIN VAKIO: tuuli * t hyppää, jos tuuli muuttuu).
+  // Muuttuva tuuli annetaan kuljettuna matkana tuuliMatka = tuulen integraali (S.voima(...).paikka(t)); silloin tuuli-kenttää ei käytetä.
   lumi(c, o) {
-    const { t = 0, n = 200, siemen = 1, tuuli = 0, nopeus = 60, x0 = 0, x1 = KUVA_W, y0 = 0, y1 = KUVA_H, koko = 3, vari = '#fff' } = o;
+    const { t = 0, n = 200, siemen = 1, tuuli = 0, tuuliMatka = null, nopeus = 60, x0 = 0, x1 = KUVA_W, y0 = 0, y1 = KUVA_H, koko = 3, vari = '#fff' } = o;
     c.fillStyle = vari;
     const W = x1 - x0, H = y1 - y0;
     for (let i = 0; i < n; i++) {
       const a = hash(siemen + i * 1.7), b = hash(siemen * 3 + i * 2.3), sz = koko * (0.5 + hash(i * 5.1 + siemen));
       const v = nopeus * (0.6 + 0.8 * a) * (sz / koko);
       const yy = y0 + ((((b * H + v * t) % H) + H) % H);
-      const xx = x0 + ((((a * W + tuuli * v * t + 12 * sin(t * (0.5 + a) + i)) % W) + W) % W);
+      const xx = x0 + ((((a * W + (tuuliMatka == null ? tuuli * v * t : v * tuuliMatka) + 12 * sin(t * (0.5 + a) + i)) % W) + W) % W);
       c.beginPath(); ellipsi(c, xx, yy, sz, sz); c.fill();
     }
   },

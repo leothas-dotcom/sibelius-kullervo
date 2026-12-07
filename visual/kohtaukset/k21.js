@@ -488,9 +488,9 @@ function piirra(K, t, S, V) {
   };
   piirraKatu(K, t, T);
   // lumisade: sama kuin K20:ssä (kaksi kevyttä kerrosta)
-  const lv = valaise(PALETTI.lumiValo, T), lt = { t: V.lumiAika.paikka(t), tuuli: 0.3 + 0.8 * V.taso(t) };
-  K.taso(1.4, (c) => K.lumi(c, { t: lt.t, n: 70, siemen: 3, tuuli: lt.tuuli, nopeus: 22, koko: 1.6, x0: -400, x1: 2400, y0: -100, y1: 1100, vari: lv }));
-  K.taso(0.85, (c) => K.lumi(c, { t: lt.t, n: 30, siemen: 9, tuuli: lt.tuuli, nopeus: 34, koko: 1.3, x0: -400, x1: 2400, y0: -100, y1: 1150, vari: lv }));
+  const lv = valaise(PALETTI.lumiValo, T), lt = { t: V.lumiAika.paikka(t), tuuliMatka: 0.7 * V.lumiAika.paikka(t) };   // sivumatka = saman voiman integraali (tuuli * t hyppäsi)
+  K.taso(1.4, (c) => K.lumi(c, { t: lt.t, n: 70, siemen: 3, tuuliMatka: lt.tuuliMatka, nopeus: 22, koko: 1.6, x0: -400, x1: 2400, y0: -100, y1: 1100, vari: lv }));
+  K.taso(0.85, (c) => K.lumi(c, { t: lt.t, n: 30, siemen: 9, tuuliMatka: lt.tuuliMatka, nopeus: 34, koko: 1.3, x0: -400, x1: 2400, y0: -100, y1: 1150, vari: lv }));
   K.taso(D + 0.0002, (c) => piirraLuukkuTaso(c, K, Hm, meta, t, V));
   K.taso(D, (c, KK) => piirraHahmo(c, KK, Hm, meta, t, V));
 }

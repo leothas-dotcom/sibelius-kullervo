@@ -893,7 +893,8 @@ function piirraYksikko(ctx, u, Y) {
   const osat = u.osat.map((o) => ({ ...o, muoto: o.muoto.map(V), alue: o.alue ? o.alue.map(V) : null, viivat: (o.viivat || []).map((v) => ({ ...v, pts: V(v.pts) })),
     varjoLisa: o.varjoLisa ? o.varjoLisa.map(V) : null, liitos: o.liitos ? { runko: V(o.liitos.runko), S: V([o.liitos.S])[0], r: o.liitos.r } : null }));
   if (Y.siluetti) { ctx.fillStyle = Y.siluetti; for (const o of osat) if (!o.alue) { polut(ctx, o.muoto); ctx.fill(); } return; }
-  ctx.fillStyle = KV.viiva;
+  const VIIVA = Y.viiva || KV.viiva;
+  ctx.fillStyle = VIIVA;
   if (u.halo !== false) for (const o of osat) if (!o.alue) {
     const reuna = () => { ctx.beginPath(); for (const p of o.muoto) polku(ctx, suunnista(laajenna(p, Y.L, Y.lw))); };
     if (o.liitos) {
@@ -904,15 +905,15 @@ function piirraYksikko(ctx, u, Y) {
       reuna(); ctx.fill(); ctx.restore();
       ctx.save(); polut(ctx, [runko]); ctx.clip();
       const g = ctx.createRadialGradient(S[0], S[1], r * 0.7, S[0], S[1], r * 1.3);
-      g.addColorStop(0, 'rgba(46,38,32,0)'); g.addColorStop(1, KV.viiva);
-      ctx.fillStyle = g; reuna(); ctx.fill(); ctx.restore(); ctx.fillStyle = KV.viiva;
+      g.addColorStop(0, 'rgba(46,38,32,0)'); g.addColorStop(1, VIIVA);
+      ctx.fillStyle = g; reuna(); ctx.fill(); ctx.restore(); ctx.fillStyle = VIIVA;
     } else { reuna(); ctx.fill(); }
   }
   for (const o of osat) {
     ctx.save();
     if (o.alue) { polut(ctx, o.muoto); ctx.clip(); }
     const R = o.alue || o.muoto;
-    if (o.oma) { ctx.fillStyle = KV.viiva; ctx.beginPath(); for (const p of R) polku(ctx, suunnista(laajenna(p, Y.L, Y.lw))); ctx.fill(); }
+    if (o.oma) { ctx.fillStyle = VIIVA; ctx.beginPath(); for (const p of R) polku(ctx, suunnista(laajenna(p, Y.L, Y.lw))); ctx.fill(); }
     polut(ctx, R); ctx.clip();
     const varj = o.varjo && o.siirto;
     ctx.fillStyle = varj ? o.varjo : o.vari; TAYTTO(ctx);
@@ -1184,6 +1185,28 @@ export function piirraKeho(ctx, o) {
   const ot = (kk) => { const q = vp(add(kk.W, add(mul(kk.hx, 0.38 * KS), mul(kk.hy, 0.03 * KS)))); return [o.x + s * q[0] * Hpx, o.y - q[1] * Hpx]; };
   k.otteet = { E: ot(k.kE), T: ot(k.kT) };
   return k;
+}
+
+// Yksittäinen käsi kohtauksen omaan piirtoon (esim. K05: pyyhkeen päälle). Sama muoto, sama ääriviiva ja samat värit kuin hahmon oma käsi.
+// o: ranne [x, y] (kuvakoordinaatit, canvasin nykyisessä muunnoksessa), suunta [dx, dy] (yksikkövektori ranteesta sormenpäihin),
+// H (pään mitta px, sama kuin hahmon korkeus / 7,5), peili 1 | -1 (peukalon puoli), ote 0..1 (0 rento käsi, 1 sormet kiertyneet otteeseen),
+// varit { iho, ihoVarjo, viiva } (oletus: KEHOVARIT iho, ihoV, viiva).
+export function piirraKasi(c, o) {
+  const { ranne, suunta, H, peili = 1, ote = 0, varit = {} } = o;
+  const iho = varit.iho || KV.iho, ihoV = varit.ihoVarjo || KV.ihoV, viivaV = varit.viiva || KV.viiva;
+  const f = clamp(ote, 0, 1), a = KADET[0], b = KADET[2];
+  const L = (p, q) => p.map((v, n) => [lerp(v[0], q[n][0], f), lerp(v[1], q[n][1], f), f < 0.5 ? v[2] : q[n][2]]);
+  const km = { m: L(a.m, b.m), p: L(a.p, b.p), s: a.s.map((v, n) => L(v, b.s[n])) };
+  const hx = nrm([suunta[0], -suunta[1]]), hy = perp(hx);   // maailmaksi (y ylös), kuten hahmon omassa piirrossa
+  const P = kasiPolyt(km, [0, 0], hx, hy, peili >= 0 ? 1 : -1);
+  const sormet = P.sormet.map((v) => ({ ...v, vari: ihoV }));
+  const Y = { L: [-0.53, 0.85], lw: max(1.1, 0.0075 * H) / H, siluetti: null, vaanna: (ps) => ps, viiva: viivaV };
+  c.save(); c.translate(ranne[0], ranne[1]); c.scale(H, -H);
+  piirraYksikko(c, { z: 0, osat: [
+    { muoto: [P.massa], vari: iho, varjo: ihoV, siirto: 0.12, viivat: sormet },
+    { muoto: [P.peukalo], vari: iho, varjo: ihoV, siirto: 0.05, oma: true },
+  ] }, Y);
+  c.restore();
 }
 
 // k7: polkupyörä ilman ajajaa (samat x, y, korkeus, suunta, alhaalta kuin piirraKeho; x = keskiön kohta maassa).

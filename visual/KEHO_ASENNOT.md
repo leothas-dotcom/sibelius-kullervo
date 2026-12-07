@@ -32,3 +32,10 @@ Iso avoin suu: pyöreähkö suuaukko, suupielet taakse (profiilissa syvä kiila)
 ## Käden peilaus ja kortin kierto (valinnaisia; oletuksella kuva on pikselilleen entinen)
 - `kPeiliE` / `kPeiliT` (0..1, lähi- / kaukokäsi; asennon avain kuten `kE`/`kT`): käden muoto peilataan pituusakselinsa yli, peukalon puoli vaihtuu. 0 = nyt, 1 = peilattu; välillä (0,5) käsi kiertyy ohueksi sivuprofiiliksi (leveys ~ |cos|, ei veny; alaraja 0,2). `sekoitaAsento` sekoittaa arvon.
 - `korttiKierto` (astetta, asennon avain; vaatii `kortti: 1`): kortti kääntyy pystyakselinsa ympäri, leveys ~ |cos| (pohja, reunus ja kuva yhdessä). 90 ° = reunatysten, yli 90 ° näkyy takapuoli (vaalea pahvi, jakoviiva, osoiteviivat, postimerkin kehys; ei tekstiä). 180 ° = takapuoli täysleveänä.
+
+## piirraKasi(c, o): yksittäinen käsi kohtauksen omaan piirtoon (keho.js)
+Sama käsi kuin hahmon oma (samat `kasiMuoto`/`kasiPolyt`, sama ääriviiva ja varjostus); käytä, kun käsi pitää piirtää esineen (esim. K05:n pyyhkeen) päälle.
+`o`: `ranne [x,y]` ranteen paikka kuvakoordinaateissa (canvasin nykyisessä muunnoksessa) · `suunta [dx,dy]` yksikkövektori ranteesta sormenpäihin (kuva-y alas) ·
+`H` pään mitta px (= hahmon korkeus / 7,5; käden koko KS x H) · `peili` 1 | -1 (peukalon puoli) · `ote` 0..1 (0 rento käsi = KADET[0], 1 puristusote = KADET[2], lineaarinen sekoitus) ·
+`varit` { iho, ihoVarjo, viiva } (oletus KEHOVARIT.iho, .ihoV, .viiva).
+Esim.: `piirraKasi(ctx, { ranne: [x, y], suunta: [Math.cos(a), Math.sin(a)], H: korkeus / 7.5, peili: -1, ote: 0.4 });`
