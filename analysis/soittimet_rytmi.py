@@ -1,7 +1,7 @@
 """Soitinryhmät (PANNs + spektri), rytmikuviot ja aksenttilajit. Ajo:
     .venv\\Scripts\\python.exe -I analysis\\soittimet_rytmi.py kullervo1 [--uusi]
-Lukee build/<p>/soundtrack.wav, annotations/tapahtumat_<p>.json. Kirjoittaa (uudet tiedostot):
-    annotations/soittimet_<p>.json, rytmi_<p>.json, aksenttilajit_<p>.json, build/<p>/soitin.f32 + soitin.json
+Lukee build/<p>/soundtrack.wav, annotations/tapahtumat_<p>.json. Kirjoittaa:
+    annotations/soitinryhmat_<p>.json (ryhmät + rytmikuviot), tapahtumat_<p>.json (lisää aksenteille soitinlajin), build/<p>/soitin.f32 + soitin.json
 Välitulokset (raskaat, kerran): build/<p>/panns_kehykset.npz, build/<p>/soitin_piirteet.npz (--uusi laskee uudelleen).
 Ei kosketa sävellaji/duuri-molli-analyysiin, visual/, docs/, vanhoihin annotations-tiedostoihin eikä melodia.*:aan.
 """

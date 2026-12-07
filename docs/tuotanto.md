@@ -761,3 +761,15 @@ Päätökset:
 - EI kunnossa (t218.4): kortin kiinniotto rinteessä. Hän on polvillaan rinteen reunan päällä kuin ilmassa, kortti on pieni viiva
   kaksi pään mittaa alempana, käsi ei osu siihen. Annettu uudelle rakentajalle rajattuna tehtävänä (jakso 214–225 s).
 - Avoin: tähdet syttyvät yhtä aikaa (yksi kerrallaan vaatisi tunturi.js:n muutoksen).
+
+### Putkiketju gittiin ja cue-aukot täytetty (analysaattori 7.12.; tuottaja varmisti itse: vanhat 985 cueta identtiset, id:t uniikkeja)
+- `jaksot.py`, `teemat.py`, `cuet2.py` ovat nyt `analysis/`:ssa ja gitissä. Ketju uudesta paikasta tuottaa saman datan (ankkurit, cuet,
+  melodia tavuidenttisiä; teemat vasta kun käsin tehdyt lisäykset `paateema_0` ja `kooda_aihe` vietiin skriptiin `lisaykset()`).
+  Oikea ketju on `docs/tyokalut.md` §3b:ssä; vanha `--cuet`-ohje korjattu (se olisi hävittänyt soitinlajit).
+- RAJOITE lopulliselle levytykselle: `jaksot.py`:n jaksoajat, `teemat.py`:n kyselyikkunat ja `lisaykset()` ovat kovakoodattu tälle
+  työäänitteelle. Ketju ei ole automaattinen uudelle äänitteelle (AVOIN, iso: ratkaistava ennen Nikon levytystä).
+- Uudet cuelajit (683 kpl, vanhojen perässä): `taso_askel` 201, `fraasi_alku` 178, `melodia_huippu` 158, `harmonia_vaihto` 146.
+  Aukot: 438–447 s kuusi cueta (mm. `harmonia_vaihto_091` 441,99; `fraasi_alku_102` 442,8), 474,8–486,1 s neljä (`fraasi_alku_110` 478,5;
+  `melodia_huippu_100` 479,4; `fraasi_alku_111` 482,63; `taso_askel_137` 484,24), 664–672,6 s kuusi. Harmonia ei mitattuna vaihdu
+  kahdessa jälkimmäisessä (ei keksittyjä cueja). Uusia cueja ei ole kuunneltu: `fraasi_alku` ja `melodia_huippu` osin ehdokkaita
+  (luotettavuus alle 0,3) → kohtauskoodi suodattaa voiman mukaan; kelpaavat pehmeisiin eleisiin, eivät iskuihin.

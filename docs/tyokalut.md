@@ -19,6 +19,10 @@ Projektin nimi `sibelius-kullervo` (pyproject, package.json, uv.lock). `faster-w
 |---|---|
 | `analysis/putki.py` | koko analyysi yhdellä komennolla (ks. §3) |
 | `analysis/cuet.py` | cue-vaihe (putki kutsuu): iskut, tempo, dynamiikka, tekstuuri, kanavat 28-39 + listat |
+| `analysis/soittimet_rytmi.py` | soitinryhmät (PANNs), rytmikuviot, aksenttien soitinlaji (§3b) |
+| `analysis/jaksot.py` | rakenneankkurit `ankkurit_kullervo1.json` (jaksorajat kovakoodattu tälle levytykselle) |
+| `analysis/teemat.py` | melodia, teemaesiintymät, sävellajit -> `teemat_kullervo1.json`, `melodia.*` |
+| `analysis/cuet2.py` | täysi cue-luettelo `cuet_kullervo1.json` (kohtauskoodin cue-id:t); oma STFT äänestä |
 | `analysis/fetch_models.py` | mallipainot `models/` manifestin `analysis/models.json` mukaan (`--check` = tarkistus) |
 | `analysis/kuuntele.py` | klikkiraidat + kartat `runs/cuet/` (kuuntelu- ja silmätarkistus) |
 | `analysis/kellot.py` | videon ääni vs soundtrack.wav (ristikorrelaatio, raja 20 ms) |
@@ -44,7 +48,10 @@ Vaiheet: ffmpeg -> `soundtrack.wav` (kuuntelukopio: 48 kHz stereo 24 bit, ajan t
 -> beat_this (iskut, tahdin alut) -> torchcrepe (laulu 55-700 Hz, basso 40-300 Hz) -> STFT/onset/chroma 30 fps -> cuet.py -> JSON.
 Mitattu: 40 s pätkä (`--start 60 --duration 40`) 28 s kokonaan (Demucs ~8 s); koko 13-15 min arviolta 6-10 min.
 Älä käytä `--whisper` (laulun sanat; Kullervon I osassa ei laulua). Laulustemmi ja `laulu_*`-kanavat ovat orkesterilla lähes tyhjiä:
-älä tulkitse niitä. Pelkkä cue-vaihe valmiista buildista: `... putki.py kullervo1 --cuet` (~1 min, ei Demucsia).
+älä tulkitse niitä.
+**`putki.py kullervo1 --cuet` EI tuota `cuet_kullervo1.json`:ia**: se ajaa vain vanhan `cuet.py`:n, korvaa aksentit ja kanavat 28-39 ja kirjoittaa
+`tapahtumat_kullervo1.json`:in ja `ohjaus.*`:n uusiksi (soitinlajit häviävät). Kohtauskoodin cue-id:t tulevat `analysis/cuet2.py`:stä (§3b).
+Älä aja `--cuet`:iä putken jälkeen; jos ajat, aja heti `soittimet_rytmi.py` uudelleen.
 
 Syntyvät tiedostot:
 - `build/kullervo1/soundtrack.wav`, `ohjaus.f32`, `ohjaus.json`, `stems/{vocals,other,bass,drums}.wav` (other+bass+drums = orkesteri), `mono44.wav`
@@ -53,6 +60,22 @@ Syntyvät tiedostot:
   `hiipumiset`, `aallot`, `pudotukset`, `pyyhkaisyt`, `pitkat` (>2 s pidetyt sävelet), `sisaantulot`, `triolit`, `hiljaisuudet`, `huiput`,
   `laulu_fraasit`, `laulu_nuotit`, `_cuet`. Ajat sekunteina soundtrack.wav:n alusta.
 Tarkistus: `analysis\kuuntele.py kullervo1` (klikkiraita `runs/cuet/kullervo1_klikit.wav` + kartat; kuuntele ja katso ennen kuin ankkuroit kuvaa).
+
+## 3b. Lopullisen levytyksen ketju (todistettu 7.12.2026: vaiheet 3-5 tuottivat nykyisen datan identtisenä)
+Kaikki `.venv\Scripts\python.exe -I analysis\<skripti>` projektin juuresta, tässä järjestyksessä. Polut johdetaan skriptin sijainnista.
+| # | komento | lukee | tuottaa | kesto |
+|---|---|---|---|---|
+| 1 | `putki.py kullervo1 audio\vertailu\<wav>` | äänitiedosto | `build/kullervo1/*` (soundtrack, stemmit, ohjaus), `tapahtumat_kullervo1.json` | 6-10 min (arvio; Demucs GPU) |
+| 2 | `soittimet_rytmi.py kullervo1` | soundtrack.wav, tapahtumat | `soitinryhmat_kullervo1.json`, `soitin.*`, soitinlaji tapahtumiin | ~1 min (`--uusi` = välitulokset uudelleen) |
+| 3 | `jaksot.py piirteet`, sitten `jaksot.py valmis` | soundtrack.wav, ohjaus.* | `runs/analyysi/cache.npz`, `ankkurit_kullervo1.json` | 4 s + 2 s |
+| 4 | `teemat.py cqt`, `crepe` (GPU), `melodia`, sitten `teemat.py valmis wav` | soundtrack.wav, ankkurit, ohjaus.* | välimuistit `runs/analyysi/{cqt,mel,teemat_crepe_cache}.npz`; `teemat_kullervo1.json` (+ `lisaykset()`: paateema_0, kooda_aihe), `melodia.f32/json`, `teemakartta.png`, `teemat_kuuntelu.wav` | cqt/crepe/melodia ei mitattu (ajettu aiemmin, välimuistit tallessa); `valmis wav` 18 s |
+| 5 | `cuet2.py` | soundtrack.wav, ohjaus.*, tapahtumat, ankkurit, teemat | `cuet_kullervo1.json`, `runs/analyysi/{raportti_cuet.md,cuekartta_*.png,klikit_*.wav}`; välimuistit `cuet2_cache.npz`, `cuet2_kroma_cache.npz` | 5-10 s |
+Todistus (sama äänite): `ankkurit` ja `teemat` JSON-identtiset (teemat myös tavuittain), `melodia.f32` tavuidentti, `cuet` 985 vanhaa cueta identtistä (myös ilman `cuet2_cache.npz`:ää).
+**Uusi levytys: vaiheet 1-2 sellaisenaan; 3-5 vaativat käsityötä.** `jaksot.py` JAKSOT-taulukko (jaksorajat sekunteina), `teemat.py` kyselyikkunat (teemojen siemenaikaikkunat,
+sointuikkunat) ja `lisaykset()` ovat kovakoodattu Spano/Atlanta-levytykselle: tarkista ne uuden äänen ajoilla ennen ajoa ja kuuntele klikkiraidoilla (`kuuntele.py`).
+Cue-id:t numeroidaan ajan mukaan lajeittain, joten uudella levytyksellä ne eivät vastaa vanhoja.
+Uudet lajit `fraasi_alku`, `harmonia_vaihto`, `taso_askel`, `melodia_huippu` (683 kpl) ovat luettelon LOPUSSA omalla numeroinnillaan (vanhat id:t ja ajat ennallaan); fraasi_alku ja melodia_huippu
+lukevat `teemat_kullervo1.json`:in fraasit, joten vaihe 4 ennen vaihetta 5.
 
 ## 4. ohjaus.f32 + ohjaus.json (kanavasopimus)
 `ohjaus.json`: `fps` (30), `frames`, `kesto_s`, `kanavia` (40), `kanavat[]` = {nimi, min, max, kuvaus} järjestyksessä.
