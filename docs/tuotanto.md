@@ -1186,3 +1186,7 @@ toinen käsi sojottaa alas eteen irrallisena (t399); K14:n halkeama on yksi paks
 Liikkeenä katsomatta (arkit vain 1,5 fps; vedos 2).
 - **Tuottajan päätös, yhteiset tiedostot:** mustan ellipsin lähde on `kortti.js`:n ja `tunturi.js`:n kontaktivarjo (oletus 0,34). Oletus muutettu nollaksi molemmissa,
   ja K20:n ja K21:n erillinen kontakti nollattu. K05 jätetty (hyväksytty, laiturilla). Vaikutus kaikkiin kohtauksiin tarkistetaan vedoksesta 2 (leijuuko joku ilman heittovarjoa).
+- **K08 jatko (runs/kortti/k08p27/arkki_03, arkki_05; tuottaja katsoi):** hän seuraa nyt korttia (pää ja katse kortin radan mukaan, kävelee perässä, kurottaa kun kortti on
+  lähellä), maa ja varjo näkyvät koko jakson, valkoinen soikio himmennetty, kortin varjo kuun suunnasta (rakentaja ei varmistanut silmin). EI vielä hyvä: kohtauksen
+  lopussa (arkki_05 rivit 2–3, n. 4 s) puolikuva, jossa kortin kuvapuoli on selvästi katsojaan päin rinnan edessä: vastoin 3.2a:ta (kortti näytetään vain K01:ssä).
+  Tilattu: kamera kasvoihin, kortti taskuun tai selkäpuoli katsojaan.
