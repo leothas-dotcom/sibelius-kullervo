@@ -257,7 +257,7 @@ function pose(t, V) {
   const kul = lerp(KUL_LAP, KUL, nStand);
   meta.Wn = Wn; meta.angE = angE; meta.kul = kul;
   // kaukokäsi (T): toiminnon ote (pitää korttia reidellä) -> myöhemmin läpän nosto
-  let Wt = [akt.ikT[0], akt.ikT[1]], angT = akt.ikT[2], wT = akt.ikT[3];
+  let Wt = [akt.ikT[0], akt.ikT[1]], angT = akt.ikT[2], wT = akt.ikT[3] * (1 - nStand);   // irrottaa kortista noustessa
   // luukun läppä: toinen käsi nostaa sitä (aksentti_B_256 -0.9 .. -0.2 käsi, -0.4 .. 0 läppä), läppä putoaa kiinni subito_f_029 +0.15 .. +0.45
   const fFl = e(V.tLuukku - 0.9, V.tLuukku - 0.5), uCl = clamp((t - (V.t029 + 0.3)) / 0.3, 0, 1);
   const avaus = e(V.tLuukku - 0.6, V.tLuukku - 0.2) * (1 - uCl * uCl);

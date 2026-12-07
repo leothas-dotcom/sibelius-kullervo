@@ -350,16 +350,18 @@ function korttiAsento(vaihe = 1, p = {}) {
 //   pois   kynä takaisin taskuun ja kortti lähikäteen (kaukokäsi irrottaa)
 const KORTTI_W = 0.64, KORTTI_H = 0.44;
 const sst = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
-const RIVI_U0 = 0.13, RIVI_U1 = 0.52, RIVI_V0 = 0.82, RIVI_DV = 0.15, RIVI_K = 0.86, RIVEJA = 5;
-// kynän kärki kortilla (u pitkin korttia 0..1, v lähireunasta kaukoreunaan 0..1) ja nosto (0..1) rivinvaihdossa
+// Kirjoittajan näkökulma (Niko P47b: "kirjoittaa alhaalta ylöspäin"): hän istuu sivuttain, joten HÄNEN vasemmalta oikealle = kortin kaukoreunasta lähireunaan (v laskee)
+// ja HÄNEN ylhäältä alas = polvesta vartaloa kohti (u laskee). Rivi kulkee siis v-suuntaan, ja seuraava rivi on aina lähempänä vartaloa.
+const RIVI_U0 = 0.5, RIVI_DU = 0.085, RIVI_V0 = 0.84, RIVI_V1 = 0.2, RIVI_K = 0.86, RIVEJA = 5;
+// kynän kärki kortilla (u pitkin korttia 0..1 lonkasta polveen, v lähireunasta kaukoreunaan 0..1) ja nosto (0..1) rivinvaihdossa
 export function kirjoitusKarki(rivi) {
   const ph = clamp(rivi, 0, RIVEJA - 0.14), r = Math.floor(ph), f = ph - r;
   if (f <= RIVI_K) {
-    const q = f / RIVI_K;
-    return { u: RIVI_U0 + (RIVI_U1 - RIVI_U0) * q + 0.01 * sin(2 * PI * 7 * q + r), v: RIVI_V0 - RIVI_DV * r - 0.05 * abs(sin(2 * PI * 7 * q + 1.3 * r)) * (0.6 + 0.4 * sin(5 * q + 2 * r)), nosto: 0 };
+    const q = f / RIVI_K;   // kirjaimet nousevat rivin yläpuolelle (kirjoittajan ylös = +u)
+    return { u: RIVI_U0 - RIVI_DU * r + 0.03 * abs(sin(2 * PI * 7 * q + 1.3 * r)) * (0.6 + 0.4 * sin(5 * q + 2 * r)), v: lerp(RIVI_V0, RIVI_V1, q) + 0.012 * sin(2 * PI * 7 * q + r), nosto: 0 };
   }
   const s = sst(RIVI_K, 1, f);
-  return { u: lerp(RIVI_U1, RIVI_U0, s), v: RIVI_V0 - RIVI_DV * (r + s), nosto: sin(PI * s) };
+  return { u: RIVI_U0 - RIVI_DU * (r + s), v: lerp(RIVI_V1, RIVI_V0, s), nosto: sin(PI * s) };
 }
 // tähän asti kirjoitettu jälki murtoviivoina [[u, v], ...] (sama funktio kuin kynän kärjellä: muste on kärjen jälki)
 export function kirjoitusRivit(rivi) {
@@ -406,7 +408,7 @@ function kirjoitus(p = {}) {
   if (e2 > 0) E = e2 < 0.45 ? L(pito, { ...tasku, pen: sst(0.3, 0.45, e2) }, sst(0, 0.45, e2)) : L({ ...taskuK, mitta: sst(0.45, 0.8, e2) }, kirj, sst(0.45, 1, e2));
   if (e3 > 0) E = e3 < 0.5 ? L({ ...kirj, mitta: 1 - sst(0.25, 0.5, e3) }, taskuK, sst(0, 0.5, e3)) : L({ ...tasku, pen: 1 - sst(0.5, 0.6, e3) }, pito, sst(0.5, 1, e3));
   // ---- kaukokäsi (T): sormenpäät kortin etummaisessa kaukokulmassa, käsi nähdään peukalon puolelta ----
-  const wT = sst(0.62, 1, e1) * (1 - sst(0.55, 0.95, e3));
+  const wT = sst(0.62, 1, e1);   // kaukokäsi pysyy kortilla, kunnes kohtaus vie asennon eteenpäin (ei palaa lepoasentoon välillä)
   const sT = sovita(k0.ST, add(Qc(1.0, 1.0), mul(n, 0.03)), rot(ax, -4 * D), kasiPisteet(6, 'T', 90).karjet[1]), WT = sT.W;   // käsi lepää reittä pitkin kortin TAKANA, sormet kaukoreunalla
   b.ikE = [E.W[0], E.W[1], E.ang, E.w]; b.kE = E.m; b.kKiertoE = E.kierto; b.kynaE = E.pen; b.kynaMitta = E.mitta;
   b.ikT = [WT[0], WT[1], kulmaA(sT.hx), wT]; b.kT = lerp(b.kT, 6, wT); b.kKiertoT = 90 * wT;

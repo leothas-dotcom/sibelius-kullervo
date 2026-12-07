@@ -220,7 +220,8 @@ function valmistele(S) {
   const runW = (t) => Math.max(win(f[0], f[0] + 0.3, f[1] + 0.1, f[1] + 0.4, t), win(f[2] + 2.4, f[2] + 2.7, f[2] + 3.5, f[2] + 3.9, t), win(f[5] - 0.1, f[5] + 0.15, f[5] + 1.2, f[5] + 1.5, t));
   let snap = false;
   const psi = taulu(t0, t1, (t, i) => { if (!snap && t >= T.tw0 - 0.2) { psiI = Math.ceil(psiI); snap = true; } if (i > 0) { const s = nop(t), D = lerp(D_KAVELY, D_JUOKSU, runW(t)) * (t > T.tw0 - 0.3 && t < T.tw1 + 0.3 ? (XK - X0) / D_KAVELY : 1); psiI += s * DT / D; } return psiI; });
-  const flip0 = f[1] + 1.15, flip1 = f[1] + 1.95;   // kierto 0.8 s (f_007 + 1.15 .. 1.95); suunta vaihtuu frontaalissa (kaanto 0)
+  // suunnan vaihto (kierron keskikohta) osuu kahden ruudun väliin (30 r/s): muuten sulkimen alinäytteet osuvat vaihdon eri puolille ja ruudussa näkyy kaksoishahmo (P42, 195,0 s)
+  const flipK = (Math.floor((f[1] + 1.55) * 30) + 0.5) / 30, flip0 = flipK - 0.4, flip1 = flipK + 0.4;   // kierto 0.8 s (f_007 + 1.15 .. 1.95); suunta vaihtuu frontaalissa (kaanto 0)
 
   const V = { runW, T, A, tuuliH, tuuliV, tuike, henki, matala, puhal, calmSoft, wall, pf, ws, Xw, Yw, wsT, hx, nop, psi, flip0, flip1, mag,
     kayra: { x0: 0, y0: 0 } };

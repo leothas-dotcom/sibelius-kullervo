@@ -34,8 +34,18 @@ Iso avoin suu: pyöreähkö suuaukko, suupielet taakse (profiilissa syvä kiila)
 - `korttiKierto` (astetta, asennon avain; vaatii `kortti: 1`): kortti kääntyy pystyakselinsa ympäri, leveys ~ |cos| (pohja, reunus ja kuva yhdessä). 90 ° = reunatysten, yli 90 ° näkyy takapuoli (vaalea pahvi, jakoviiva, osoiteviivat, postimerkin kehys; ei tekstiä). 180 ° = takapuoli täysleveänä.
 
 ## piirraKasi(c, o): yksittäinen käsi kohtauksen omaan piirtoon (keho.js)
-Sama käsi kuin hahmon oma (samat `kasiMuoto`/`kasiPolyt`, sama ääriviiva ja varjostus); käytä, kun käsi pitää piirtää esineen (esim. K05:n pyyhkeen) päälle.
+Sama käsi kuin hahmon oma (sama käsi v3, sama ääriviiva ja varjostus); käytä, kun käsi pitää piirtää esineen (esim. K05:n pyyhkeen) päälle.
 `o`: `ranne [x,y]` ranteen paikka kuvakoordinaateissa (canvasin nykyisessä muunnoksessa) · `suunta [dx,dy]` yksikkövektori ranteesta sormenpäihin (kuva-y alas) ·
 `H` pään mitta px (= hahmon korkeus / 7,5; käden koko KS x H) · `peili` 1 | -1 (peukalon puoli) · `ote` 0..1 (0 rento käsi = KADET[0], 1 puristusote = KADET[2], lineaarinen sekoitus) ·
 `varit` { iho, ihoVarjo, viiva } (oletus KEHOVARIT.iho, .ihoV, .viiva).
 Esim.: `piirraKasi(ctx, { ranne: [x, y], suunta: [Math.cos(a), Math.sin(a)], H: korkeus / 7.5, peili: -1, ote: 0.4 });`
+
+## Käsi v3 (P46, 8.12.2026): sormet nivelineen, sama käsi kaikissa kohtauksissa
+- Muodot `kE` / `kT`: 0 rento · 1 nyrkki · 2 ote · 3 kantaa · 4 auki · 5 lattea · 6 sormenpäät (tukee esinettä kärjillä). Väliarvot sekoittuvat.
+- `kKiertoE` / `kKiertoT` (astetta): käsi kiertyy pituusakselinsa ympäri (3D-projektio; näkyvä puoli vaihtuu oikein). `kPeiliE/T` 0..1 = puoli kierrosta (vanha avain toimii).
+- `kynaE` / `kynaT` 0..1: kynäote ja kynä käden osana; `kynaMitta` skaalaa kynän pituutta. Kohtaus ei piirrä kynää itse.
+- Ranteen taittoraja 70 astetta (`ranneKulma`) on voimassa joka asennossa: IK-kohde, joka vaatisi enemmän, jää vajaaksi.
+- Kortti irti kädestä: `korttiVapaa` 0..1, `korttiO` (lähikulma), `korttiAx` (pitkä sivu), `korttiSy` (lyhyt sivu, lyhentynyt).
+- `zT` / `zE`: käsivarren piirtojärjestys. **Kaukokäsivarsi on vartalon takana (`zT = 1`), ellei kohtauksen asia vaadi muuta: se ei kulje rinnan tai huivin edestä (Niko P46).**
+- `TOIMINNOT.kirjoitus({pohja, esiin, kyna, rivi, irti, katse, pois})`: istuen kirjoittaminen. `esiin` kortti povitaskusta reidelle, `kyna` kynä sivutaskusta käteen, `rivi` kirjoitettu määrä riveinä (0..5), `irti` kärki irti paperista, `katse` katse ylös, `pois` kynä taskuun ja kortti käteen. Lähikäsi kirjoittaa, kaukokäsi tukee korttia sormenpäillä. Kortin jälki: `kirjoitusRivit(rivi)`, kärjen paikka `kirjoitusKarki(rivi)`.
+- `piirraKasi`: lisävalinnat `muoto` (0..6), `kierto` (astetta), `puoli` ('E' | 'T'), `kyna`.
