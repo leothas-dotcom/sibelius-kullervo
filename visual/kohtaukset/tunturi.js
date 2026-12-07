@@ -130,6 +130,7 @@ export function hahmoX(c, K, o) {
     maa: false, alhaalta: o.alhaalta || 0, talvi: o.talvi ?? 0 };
   const pit = o.varjoPituus ?? 1, sx = V.heitto[0] * pit, sy = V.heitto[1] * pit;
   c.save();
+  if (o.varjoLeike) { c.beginPath(); o.varjoLeike(c, K); c.clip(); }   // varjo vain maahan (P42: K08:n varjo jatkui laen reunan yli ilmaan)
   c.globalCompositeOperation = 'multiply'; c.globalAlpha = o.varjoAlfa ?? 0.55;
   nt(c, 0, 0); c.transform(1, 0, -sx, -sy, 0, 0);
   piirraKeho(c, { ...ko, siluetti: V.varjo });

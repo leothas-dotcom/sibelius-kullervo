@@ -1371,3 +1371,8 @@ silloin, kun hän astuu veneestä (jalat eivät ole maassa). K05:ssä sama asia 
 P42 jatko (tuottaja, valvontakierros): K06:n varjot korjattu. Jokaisen esineen ja hahmon varjon suunta lasketaan nyt sen paikasta kuvassa näkyvään aurinkoon nähden (`heittoX`, `varjoX`; aurinko x 1000):
 auringon oikealla puolella varjo lankeaa oikealle eteen, vasemmalla vasemmalle eteen. Hahmon varjo syttyy vasta, kun hän on astunut veneestä maahan. Tarkastettu täysikokoisista rajauksista 121,0 / 134,0 / 152,6 / 158,0 s:
 hahmon varjo lähtee kengistä, pölkyn, halon ja vajan varjot samaan suuntaan. Muiden kohtausten varjoja ei tarkastettu tällä kierroksella. Agentteja ei ole käynnissä. K21:n taukojen ehdotus (P40) odottaa Nikon vastausta.
+
+P42 tarkennus (Niko lähetti kuvan: K08, n. 207 s, hän kurottaa korttia kohti laen reunalla): varjo jatkui laen reunan yli ja makasi ilmassa laakson päällä.
+Syy: K08 antoi varjolle maaleikkeen (`varjoLeike`), mutta `tunturi.js`:n `hahmoX` ei lukenut sitä lainkaan. Korjaus: `hahmoX` leikkaa nyt varjon annettuun maahan (laen pinta).
+Tarkastettu kahdeksasta ruudusta 191–221 s (puolikoossa) ja 207,0 s täysikokoisena: varjo päättyy laen reunaan. K07 käyttää omaa maavarjoaan (ei muuttunut).
+Uusi löydös, EI korjattu: K08:ssa 195,0 s kääntymisen keskikohdassa yhdessä ruudussa näkyy kaksoishahmo (renderin alinäytteet osuvat suunnanvaihdon eri puolille, asento ei ole symmetrinen vaihtohetkellä).
