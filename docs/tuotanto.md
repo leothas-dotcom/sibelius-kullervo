@@ -1149,3 +1149,14 @@ Nähty: puhelinlangat ja tolpat poissa (ohitettu k19.js:ssä; katu.js ennallaan)
 aksentti_A_061 → lippu paukahtaa. Huuto: suu on täysin auki `tasanne_ff_013.alku`ssa (695,25 s; ennen 695,50 s, ja avautuminen alkoi jo 694,90 s), sitä ennen
 sisäänhengitys ja vartalon lataus taakse. Revontulet, punainen ja ilmeet ennallaan. Korjauslistan K19-rivit [x]. Tarkistettava täydellä nopeudella vedoksesta 2:
 arkki_02 rivit 2–3 hän on ovella leveässä kuvassa n. 4–5 s pienin liikkein.
+
+### Valvontakierros 7.12. klo 19.00 (tuottaja)
+Hyväksytty edellisen kierroksen jälkeen: K03, K19, K21 (+ katu.js:n postiluukku). Pohja hyväksytty, jatko työn alla: K06, K08. Ensimmäinen kierros työn alla,
+kooditiedosto muuttunut viimeisen 10 min sisällä: K07, K09, K10, K13–K14, K16, K18. Juuri aloitettu: K15, K17. Kaikki kohtaukset on jaettu; tilakyselyjä ei tarvittu.
+
+### K09 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k09p27/arkki_02, arkki_04, still_25.3.png): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: lamppu on otsalla ja keilan kärki linssissä joka ruudussa (lasketaan pään todellisesta asennosta), keila on lähes vaakasuora ja kapeampi
+(puolikulma 0,24 → 0,15 rad), keila keinuu askeleen mukana; kortin zoom poistettu. Uusia sidoksia: pizzicatot ja vahvat aksentit → pölyhiukkanen keilassa,
+paisutukset → keila levenee, triolit → naavan säie. EI vielä hyvä: valaistut rungot näkyvät porrastettuina oransseina suorakaiteina (kolme kiilaa päällekkäin),
+kuva näyttää palkkikuviolta eikä metsältä; keilan sumu on katkonainen; hahmo ja maa ovat lähes mustia, ilme ei erotu leveässä kuvassa. Rakentaja ei katsonut
+arkkeja 3–4 eikä mitannut pysähdysten pituutta. Liikkeenä katsomatta (vedos 2).
