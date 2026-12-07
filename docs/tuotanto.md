@@ -751,3 +751,7 @@ Päätökset:
 - Avoimet (viimeistelykierrokseen): kortin kuivaus hihaan ei lue (kädet suorina edessä, t310.5); lampun keila on kovareunainen kiila;
   etualan jalkakäytävä tyhjä; käden nosto voisi olla suurempi ja epätoivoisempi (kaksi kättä, askel bussin perään).
 - `data.js` ei lataa `melodia_f0`, `fraasi_vaihe`, `urkupiste` -kanavia (AVOIN, tuottaja).
+- Tuottaja 7.12.: `visual/data.js` lataa nyt myös melodiakanavat (`melodia_f0`, `basso_f0`, `teema_paa_lasna`, `teema_sivu_lasna`,
+  `fraasi_vaihe`, `fraasi_alku`, `savellaji_*`, `urkupiste` …) samalla `S.kanava(nimi, t)`:llä. Tarkistettu: sivu latautuu ja renderöi
+  (testistilli K13 399,2 s); yksittäisen melodiakanavan arvoa ei vielä luettu kohtauksesta. Rakentajat voivat nyt sitoa melodian ja
+  urkupisteen mitattuun kanavaan sijaisten (`keski`, `korkea`) tilalle: K08, K10, K11 päivitetään viimeistelykierroksessa.
