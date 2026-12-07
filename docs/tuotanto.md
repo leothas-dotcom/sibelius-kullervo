@@ -1467,3 +1467,8 @@ Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa l�
 - K21 kirjoitusjakso: EI toteuteta ennen kriitikon tuomiota ja tuottajan päätöstä (Niko P45: työjärjestys). Koodissa vain zT-muutos, ei hyväksytty.
 - Tehty ja pushattu: K09 pisaroiden oksa (c790f20).
 - Avoinna: K09 käsi työnnön alussa · P43/2 kädet yleisesti (keho.js) · K08 haamukuva 195,0 s · K06 reaktio veneeseen · K10 pää rajautuu 296 s · K05 pyyhenyrkit · K16 talvi laiturin reunalla · K19 möykky · K04 täplä · P40 K21 tauot · vedos 3 renderöimättä, mitään ei ole tarkastettu liikkeessä.
+
+### P45 · K21 kirjoitusjakso: ohjaaja, kriitikko ja tuottajan ehdotus (8.12., odottaa Nikon kyllä/ei)
+- Ohjaaja: hetken asia = "hän on perillä, talo on pimeä, ja hän päättää jättää viestin; hiljaisuudessa suru muuttuu päätökseksi". Suositus: kasvolähikuva, kortti rajauksen alla.
+- Kriitikko: kelpaa ehdoin. Pelkästä kasvosta ei ymmärrä kirjoittamista (kortin kulma ja kynän kärki näkyviin); käsien rajaaminen pois = piilotettu vika; käsi vain keho.js:stä (saannot 17); tauossa kamera ja kynä paikallaan, vain höyry.
+- Tuottajan ehdotus: (1) kirjoittaessa puolilähikuva (pää–polvi), lähempi käsi kirjoittaa ja on kokonaan vartalon edessä, kaukaisempi pitää korttia takareunasta (näkyy vain sormet), kynä on rigin käden otteessa (keho.js) ja kärki kortilla; (2) kamera työntyy kasvoihin pudotus_006:n aikana ja on perillä ennen hiljaisuus_009:ää; hiljaisuudessa katse on jo ikkunassa, vain höyry liikkuu; (3) subito_f_027: katse laskee, kuva palaa puolilähikuvaan, kirjoitus loppuun; (4) ei lähikuvaa kortista (P27 pysyy). Järjestys: ensin kynäote keho.js:ään (yksi tehtävä, iso käsikuva tarkastukseen), sitten asento, sitten kamera.
