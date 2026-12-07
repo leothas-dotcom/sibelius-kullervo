@@ -68,7 +68,7 @@ const WC = 34, HC = WC / 1.45;                               // kortin leveys ja
 const PUUSKA = { ennen: 0.12, jalkeen: 1.0, muoto: 'gauss' };
 const DIR = [-1, 1, 1, 1, 1, 1];                              // puuskan suunta (ruudulla: -1 oikealta vasemmalle, +1 vasemmalta oikealle)
 const D_KAVELY = 157, D_JUOKSU = 196;                         // px per sykli (kaksi askelta)
-const L = { l1: 812, l2: 1011, l3: 1345, kx: 1428, l5: 1578, l6: 1815, hover: 125 };   // kortin paikat (viitetason x); kiven kylki = kortti vasten kiveä
+const L = { l1: 812, l2: 1011, l3: 1345, kx: 1428, l5: 1578, l6: 1655, hover: 125 };   // kortin paikat (viitetason x); kiven kylki = kortti vasten kiveä
 const KIVI = { x: 1050, r: 20 }, KOIVU = { x: 1430, D: 0.95 };
 const LISAKIVET = [[1745, 17, 31]];                           // lisäkivi (K08: ei muuteta tunturi.js:n listaa)
 const smooth01 = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -150,6 +150,10 @@ function valmistele(S) {
     tA25: c('aksentti_A_025').t, tF12: c('fermaatti_012').alku, tEnd: c('cresc_kaari_004').alku,
     fer11: c('fermaatti_011'), cr15: c('cresc_aalto_015'), cr16: c('cresc_aalto_016').loppu, cr18: c('cresc_aalto_018').loppu,
   };
+  // kortin kiinniotto (p_004 -> fermaatti_012): vaiheet sidottu pulssi-iskuihin (S.ev.iskut, ~0.65 s välein)
+  { const ik = S.ev.iskut, ap = ik.filter((x) => x > T.p[2]);
+    T.tw0 = ap[1]; T.tw1 = ap[3]; T.tK1 = ap[5];            // kaksi askelta: isku 2 -> isku 4; polvistuminen valmis isku 6
+    T.tL0 = ik.find((x) => x >= T.p[3] + 0.5); }             // nosto alkaa ensimmäisestä iskusta pitkat 219.93 jälkeen
   const A = (t) => S.kanava('orkesteri_aanekkyys', t);
   const tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
   const tuuliV = S.voima((t) => A(t) - 0.5, { massa: 2, kitka: 1.5, jousi: 1 });
@@ -179,7 +183,7 @@ function valmistele(S) {
   const wsT = taulu(t0, t1, (t) => ws(t));
 
   // ---- hänen paikkansa: waypointit (t, x) cue-aikoihin; ankkurit kommenteissa ----
-  const f = T.f, p = T.p;
+  const f = T.f, p = T.p, XK = L.l6 - 54, X0 = 1520;
   const hw = [
     [T.tP, 1250], [f[0] + 0.5, 1250],                                         // seisoo, vetää kortin, puuska repii; lähtee juoksuun f_006 + 0.5
     [191.7, 1210], [192.3, 1090], [192.9, 975], [f[1], 905],                  // juoksu vasemmalle kortin perään (kortti laskeutuu 812 f_007:ssä)
@@ -190,16 +194,16 @@ function valmistele(S) {
     [201.2, 1195], [f[3] - 0.27, 1255],                                       // hiipii käsi ojossa; kortti (1345) edessä
     [f[3] + 0.5, 1255], [f[3] + 0.95, 1310], [f[3] + 1.35, 1342], [f[4] + 1.6, 1342],   // koivu: ojentaa kätensä, horjahtaa f_010:ssä
     [T.p[1] + 0.45, 1342], [210.8, 1420], [211.6, 1470], [212.35, 1495], [T.f[5] + 0.0, 1495],   // seinän jälkeen hiipii kortin laskeutumispaikalle
-    [T.f[5] + 0.2, 1495], [T.f[5] + 0.8, 1545], [T.f[5] + 1.3, 1560], [T.p[2] + 0.1, 1560],   // f_011: loikka perään
-    [T.p[2] + 1.3, 1645], [T.p[2] + 2.4, 1722], [T.p[2] + 3.3, 1770], [T.tA25, 1770],          // kaksi varovaista askelta, kyykistyy kortin eteen (kortti 1815)
-    [T.tA25 + 0.85, 1787], [T.tEnd + 1.5, 1787],                              // nousee kortin mukana (pitkat 219.93: seisoo)
+    [T.f[5] + 0.2, 1495], [T.f[5] + 0.8, 1510], [T.f[5] + 1.3, 1520], [T.tw0, X0],   // f_011: lyhyt loikka perään, pysähtyy
+    [T.tw1, XK], [T.tEnd + 1.5, XK],                                          // kaksi varovaista askelta (isku 2 -> isku 4), polvistuu kortin viereen, nousee paikallaan
   ];
   const hx = pchip(hw);
   const nop = (t) => abs(hx(t + 0.02) - hx(t - 0.02)) / 0.04;
   let psiI = 0;
   // juoksu vain puuskissa (subito f), hiipiminen/kävely hiljaisissa (subito p); vaihto animoituu liukuvasti
   const runW = (t) => Math.max(win(f[0], f[0] + 0.3, f[1] + 0.1, f[1] + 0.4, t), win(f[2] + 2.4, f[2] + 2.7, f[2] + 3.5, f[2] + 3.9, t), win(f[5] - 0.1, f[5] + 0.15, f[5] + 1.2, f[5] + 1.5, t));
-  const psi = taulu(t0, t1, (t, i) => { if (i > 0) { const s = nop(t), D = lerp(D_KAVELY, D_JUOKSU, runW(t)); psiI += s * DT / D; } return psiI; });
+  let snap = false;
+  const psi = taulu(t0, t1, (t, i) => { if (!snap && t >= T.tw0 - 0.2) { psiI = Math.ceil(psiI); snap = true; } if (i > 0) { const s = nop(t), D = lerp(D_KAVELY, D_JUOKSU, runW(t)) * (t > T.tw0 - 0.3 && t < T.tw1 + 0.3 ? (XK - X0) / D_KAVELY : 1); psiI += s * DT / D; } return psiI; });
   const flip0 = f[1] + 1.3, flip1 = f[1] + 1.8;
 
   const V = { runW, T, A, tuuliH, tuuliV, tuike, henki, matala, puhal, calmSoft, wall, pf, ws, Xw, Yw, wsT, hx, nop, psi, flip0, flip1, mag,
@@ -255,7 +259,7 @@ function valmisteleKortti(V, S) {
   const yH = G(L.l6 + 6) - L.hover;
 
   function tila(t) {
-    const r = (x, y, rho, thx, sq, extra = {}) => ({ x, y, rho, thx, sx: cos(thx), sq, kulu: 0.35, tila: 'ilma', ...extra });
+    const r = (x, y, rho, thx, sq, extra = {}) => ({ x, y, rho, thx, sx: cos(thx), sq, kulu: 0.35, tila: 'ilma', tilt: 0, ...extra });
     if (t < f[0]) return r(hold.x, hold.y, 0.25, 0, 1, { tila: 'kasi' });
     if (t < f[1]) {   // huilu: korkealla ilmassa, pyörii, kaari
       const u = (t - f[0]) / tLento, e = smooth01(pow(u, 0.7));
@@ -308,18 +312,19 @@ function valmisteleKortti(V, S) {
       const y = yRest(x) - halfExt(rho) * sq - hop(x, 1620, 40, 66);
       return r(x, y, rho, 0, sq, { tila: 'maa' });
     }
-    if (t < T.tA25) {   // makaa (tuuli kasvaa: hapuilee)
-      const w = V.mag(t);
-      return r(L.l6, yRest(L.l6) - HC * 0.5 * 0.4 - 1.5 * w * abs(sin(2.2 * fl(t))), 0.06 * sin(1.9 * fl(t)) * w, 0, 0.4, { tila: 'maa' });
-    }
-    if (t < T.p[3]) {   // A_025: tuuli nostaa kortin
-      const u = (t - T.tA25) / (T.p[3] - T.tA25), e = smooth01(pow(u, 0.75));
-      const y0 = yRest(L.l6) - HC * 0.5 * 0.4;
-      return r(L.l6 + 6 * e, lerp(y0, yH, e), lerp(0, -0.1, e), 0.4 * sin(PI * e), lerp(0.4, 1, e));
-    }
-    // torvien sointu: kortti leijuu (pitkat 219.93 ->): hidas vajoaminen ja keinahdus tuulikanavan mukaan
-    const dt = t - T.p[3], sway = V.tuuliV.paikka(t), kor = 6 * (V.henki(t) - 0.4);
-    return r(L.l6 + 6 + 2 * sin(1.1 * sway), yH + 7 * dt - kor, -0.1 + 0.13 * sin(1.3 * sway), 0.22 * sin(0.9 * sway + 1), 1, { tila: 'leijuu' });
+    // kortti makaa loivassa kohdassa maan pinnan suuntaisesti (kuvapuoli ylöspäin); tuuli hapuilee. A_025: käsi painaa sen maata vasten
+    // (tuulen hapuilu loppuu), tauko, nosto alkaa iskusta tL0 ja päättyy fermaatti_012:een: kortti rinnalla.
+    const sl = (x) => atan2(G(x + 17) - G(x - 17), 34), ls = (tt) => lerp(0.4, 0.62, smooth(T.cr18, T.cr18 + 0.5, tt));
+    const lyz = (sq, tl) => yRest(L.l6) - (HC / 2) * sq / cos(tl);
+    const lie = (tt) => {
+      const w = V.mag(tt) * (1 - smooth(T.tA25 - 0.02, T.tA25 + 0.1, tt)), sq = ls(tt), tl = sl(L.l6) * smooth(T.cr18, T.cr18 + 0.5, tt);
+      const pr = smooth(T.tA25, T.tA25 + 0.14, tt);
+      return r(L.l6, lyz(sq, tl) - 1.5 * w * abs(sin(2.2 * fl(tt))) + 1.6 * pr, 0.06 * sin(1.9 * fl(tt)) * w, 0, sq * (1 - 0.03 * pr), { tila: 'maa', tilt: tl });
+    };
+    if (t < T.tL0) return lie(t);
+    const l0 = lie(T.tL0), xH = V.hx(T.tF12), eX = xH + 30, eY = G(xH + 40) - 126;
+    const u = smooth01((t - T.tL0) / (T.tF12 - T.tL0));
+    return r(lerp(l0.x, eX, u), lerp(l0.y, eY, u), lerp(l0.rho, 0.06, u), 0, lerp(l0.sq, 1, u), { tila: 'nosto', tilt: lerp(l0.tilt, 0.05, u) });
   }
   return { tila, tLand, yH, hold };
 }
@@ -345,7 +350,7 @@ function valmisteleKamera(V, S) {
     if (cu1 > 0) { const fc = face(t); x = lerp(x, 0.6 * fc[0] + 0.4 * kt.x + 10, cu1); y = lerp(y, 0.6 * fc[1] + 0.4 * min(kt.y, G(kt.x)) + 4, cu1); z = exp(lerp(Math.log(z), Math.log(3.4), cu1)); }
     // A_025 -> p_005: kamera vetäytyy taakse ja ylös
     const pu = smooth(T.tA25, T.tA25 + 0.9, t) * (1 - smooth(T.tF12 - 0.2, T.tF12 + 0.3, t));
-    if (pu > 0) { y -= 60 * pu; z = z * (1 - 0.18 * pu); }
+    if (pu > 0) { y -= 18 * pu; z = z * (1 - 0.05 * pu); }
     // fermaatti_012: lähikuva kortista rinnalla, sitten kasvoihin
     const cu2 = smooth(T.tF12 + 0.1, T.tF12 + 0.7, t);
     if (cu2 > 0) { const c2 = chest(t), fc = face(t), k3 = smooth(T.tF12 + 1.0, T.tF12 + 1.7, t);
@@ -380,7 +385,8 @@ const kamera = (t, S, V) => ({ ...V.kam(t), kehys: 0 });
 // ---------------- hahmon asento ----------------
 function heroAsento(t, V, S, kt, opt = {}) {
   const T = V.T, f = T.f, p = T.p;
-  const x = V.hx(t), y = G(x), spd = V.nop(t), psi = V.psi.at(t);
+  const x = V.hx(t), spd = V.nop(t), psi = V.psi.at(t);
+  const y = G(x + 40 * smooth(T.tw0, T.tw1, t));   // rinteessä jalat osuvat pintaan: lähestyessä y luetaan etujalan kohdasta
   const kFlip = smooth01((t - V.flip0) / (V.flip1 - V.flip0));
   const sxFlip = 1, fs = kFlip < 0.5 ? -1 : 1, suunta = fs;       // fs: -1 = vasemmalle, +1 = oikealle; käännös selin-asennon kautta (ei peilausta)
   const g = [0, 1, 2, 3, 4, 5].map((i) => V.pf(i, t));
@@ -418,15 +424,17 @@ function heroAsento(t, V, S, kt, opt = {}) {
   const sneak = Math.max(
     smooth(199.9, 200.9, t) * (1 - smooth(f[3] + 0.0, f[3] + 0.4, t)),
     smooth(T.p[1] + 0.35, T.p[1] + 1.0, t) * (1 - smooth(f[5] + 0.0, f[5] + 0.35, t)),
-    smooth(p[2] + 1.2, p[2] + 2.2, t) * (1 - smooth(T.tF12 - 0.4, T.tF12 + 0.4, t)));
+    smooth(T.tw0 - 0.3, T.tw0 + 0.3, t) * (1 - smooth(T.tL0, T.tF12 - 0.1, t)));
   const kauas = clamp(spd / 80, 0, 1);
   const lean = Math.max(0.85 * sneak, 0);
   a.s1 += 24 * lean; a.s2 += 28 * lean; a.kaula += 6 * lean; a.paa -= 16 * lean; a.ly -= 0.5 * lean; a.lx += 0.3 * lean;
   // polvilleen: f_008 jälkeen (kurottaa, kaatuu, nousee)
-  const kn2 = win(p[2] + 2.8, p[2] + 3.5, T.tA25 - 0.3, T.tA25 + 0.25, t);   // toinen kyykistys: käsi laskeutuu kortille hitaasti
+  const kn2 = win(T.tw1, T.tK1, T.tL0, T.tF12 - 0.1, t);   // kyykistys kortin viereen (isku 4 -> 6), ylös nostossa (tL0 -> fermaatti_012)
   const kn = smooth(f[2] + 0.12, f[2] + 0.62, t) * (1 - smooth(f[2] + 1.6, f[2] + 2.4, t));
-  const knP = Math.max(kn, 0.7 * kn2);
+  const knP = Math.max(kn, 0.95 * kn2);
   if (knP > 0.001) { const b0 = a; a = sekoitaAsento(a, { ...ASENNOT.polvi }, knP); a.kallistus = 0; }
+  // käsi painuu kortille: selkä taipuu syvemmälle kortin laskeutuessa (isku 6 -> A_025), nousee nostossa
+  { const bow = smooth(T.tK1 - 0.3, T.tA25, t) * (1 - smooth(T.tL0, T.tF12 - 0.1, t)); a.s1 += 32 * bow; a.s2 += 16 * bow; a.paa += 10 * bow; a.lx += 0.2 * bow; a.ly -= 0.7 * bow; }
   // kurotus: käsi korttia kohti (kt = kortin tila); ei ennen f_006
   let reach = 0;
   if (!opt.ohitaReach && kt) {
@@ -439,18 +447,22 @@ function heroAsento(t, V, S, kt, opt = {}) {
       win(f[3] + 0.0, f[3] + 0.3, f[4] + 1.5, f[4] + 2.2),                  // koivu
       win(p[1] + 0.5, p[1] + 1.0, p[1] + 3.2, f[5] + 0.3) * 0.7,           // seinän jälkeen kortti putoaa
       win(f[5] + 0.0, f[5] + 0.3, f[5] + 0.9, f[5] + 1.5),
-      0.9 * win(p[2] + 0.0, p[2] + 0.5, T.tA25 - 0.2, T.tA25 + 0.1),     // käsi ojossa kohti korttia koko lähestymisen ajan, laskeutuu kortille                 // puuska 6
+      0.95 * win(p[2] + 0.0, p[2] + 0.5, T.tF12 - 0.15, T.tF12 + 0.1),   // käsi ojossa kohti korttia: lähestyminen, laskeutuu kortille (A_025), painaa, nostaa
       smooth(T.p[3], T.p[3] + 0.8, t) * (1 - smooth(T.tF12 + 0.0, T.tF12 + 0.25, t)) * 0.95);   // kortti leijuu
     reach *= (1 - kn * 0.8);
     if (reach > 0.001) {
       let tx = fs * (kt.x - x) / PH, ty = (y - kt.y) / PH;
       if (kt.tila === 'maa' || kt.tila === 'ilma') { /* kortin keskipisteeseen */ }
-      const laskee = t > p[2] + 2.5 && t < T.tA25;                                    // viimeinen lähestyminen: käsi laskeutuu hitaasti kortille ja painaa sen maata vasten
-      if (sneak > 0.3 && kt.tila === 'maa') ty += laskee ? 1.0 * (1 - smooth(p[2] + 3.4, p[2] + 4.3, t)) + 0.1 : 1.0;                        // käsi ojossa kortin yläpuolella
+      if (kt.tila === 'maa' && t < p[2]) { if (sneak > 0.3) ty += 1.0; }                                       // (hyväksytty jakso ennallaan)
+      else if (kt.tila === 'maa') ty += 0.1 + 1.1 * (1 - smooth(T.tK1, T.tA25, t));   // käsi kortin yläpuolella, laskeutuu hitaasti ja osuu A_025:ssä
+      else if (kt.tila === 'nosto') ty += 0.12;
       const len = hypot(tx, ty) || 1, d = atan2(tx / len, -ty / len) / DR;
-      const wx = tx - sin(d * DR) * 0.38 * KS, wy = ty + cos(d * DR) * 0.38 * KS;
+      const cont = (kt.tila === 'maa' || kt.tila === 'nosto') ? smooth(T.tK1, T.tA25, t) : 0, dd = lerp(d, 72, cont);   // kämmen tasaisena kortin päällä
+      const wx = tx - sin(dd * DR) * 0.38 * KS, wy = ty + cos(dd * DR) * 0.38 * KS;
       const tre = 0.04 * V.puhal(t) * sin(37 * t) ;                          // puupuhaltimet: käden väre (puhaltimet-kanava)
-      a.ikE = [wx, wy + tre, d, clamp(reach, 0, 1)]; a.kE = lerp(a.kE, 4, clamp(reach * 1.4, 0, 1));
+      a.ikE = [wx, wy + tre, dd, clamp(reach, 0, 1)];
+      const kEt = (kt.tila === 'maa' || kt.tila === 'nosto') ? lerp(lerp(4, 5, smooth(T.tK1, T.tA25, t)), 2, smooth(T.tL0 - 0.1, T.tL0 + 0.25, t)) : 4;   // auki -> lattea (paine) -> ote (nosto)
+      a.kE = lerp(a.kE, kEt, clamp(reach * 1.4, 0, 1));
       const ley = reach * (kt.y > y - 80 ? 1 : 0.5);
       a.s1 += 8 * ley; a.s2 += 10 * ley; a.lx += 0.12 * ley;
     }
@@ -504,7 +516,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
 
 // ---------------- piirto ----------------
 function korttiPiirto(c, k, Wc = WC) {
-  c.save(); c.translate(k.x, k.y); c.scale(1, k.sq); c.rotate(k.rho); c.scale(max(abs(k.sx), 0.04), 1);
+  c.save(); c.translate(k.x, k.y); c.rotate(k.tilt || 0); c.scale(1, k.sq); c.rotate(k.rho); c.scale(max(abs(k.sx), 0.04), 1);
   piirraKorttiEsine(c, { x: 0, y: 0, leveys: Wc, kulma: 0, valittu: 0, kaydyt: [1, 2, 3], kuluma: k.kulu, takapuoli: k.sx < 0 });
   if (k.ryppy > 0.01) ryppy(c, Wc, k.ryppy);
   { // kuun/tähtien valo (vasemmalta) osuu vaaleaan korttiin: viileä valo reunalla, kortti = yön vaalein pinta
@@ -609,6 +621,9 @@ function piirra(K, t, S, V) {
   // Kullervo ja kortti (sama taso: sama parallaksi)
   K.taso(1, (c, KK) => {
     const h = HA;
+    // kortti makaa/nousee käden alla: piirretään ennen hahmoa (kämmen kortin päällä), nostossa (tL0) liukuu hahmon eteen
+    const under = t >= T.cr18 && t < T.tL0 + 0.3;
+    if (under) korttiPiirto(c, kt);
     // kortin paikka kädessä: ote (hahmoX palauttaa otteet tason koordinaateissa)
     c.save(); c.translate(h.x, 0); c.scale(max(abs(h.sxFlip), 0.04), 1); c.translate(-h.x, 0);
     const w = (d) => clamp(wsV(d), -1, 1) * -h.suunta;           // suhteessa katseen suuntaan
@@ -638,7 +653,8 @@ function piirra(K, t, S, V) {
           k.ryppy = pr; k.kulu = 0.5;
         }
       }
-      korttiPiirto(c, k);
+      const aU = under ? smooth(T.tL0, T.tL0 + 0.3, t) : 1;
+      if (aU > 0.001) { c.globalAlpha = aU; korttiPiirto(c, k); c.globalAlpha = 1; }
     }
   });
 

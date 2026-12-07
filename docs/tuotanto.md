@@ -790,3 +790,9 @@ Päätökset:
   kiihdytys ja jarrutus), huivi ei liiku lainkaan.
 - Menetelmä otetaan käyttöön: jokaisesta hyväksyttävästä kohtauksesta tuottaja katsoo vähintään yhden 2 s:n tiheän ruutusarjan
   vilkkaimmasta liikkeestä ennen hyväksyntää (stilli ja 1 ruutu/s -kontaktiarkki eivät paljasta näitä).
+
+### K14 v3, K15 v3, K08 v6 (tuottajan tarkastus 7.12. iltapäivä)
+- **K08 v6: hyväksytty pohjaksi.** Kortin kiinniotto 214–225 s: kaksi askelta, polvistuu loivaan kohtaan, kämmen kortilla `aksentti_A_025`, nosto rinnalle `fermaatti_012`:een. Kortti makaa rinteen suuntaisesti ja on luettava. Auki: asento kortilla on ahdas (lähes nelinkontin, pää työntyy eteen), takajalka painuu rinteen sisään.
+- **K14 v3: hyväksytty pohjaksi.** Kaunis saaristokuva, matala aurinko, kävelee laiturilta jäälle profiilissa, halkeamat aksenteista. Viat: jalat ristissä ja päällekkäin 429,4 ja 434,6 (näin itse 434,6), hiushalkeamat suoria tikkuja, korttirituaalia ei ole nähty kuvasta.
+- **K15 v3: hyväksytty pohjaksi, yksi logiikkavirhe.** Kävely pyryä vastaan, kaatuu polvelle `aksentti_A_044`, nousee `aksentti_A_045`. Tuottajan päätös: hän kävelee jäällä, ei laiturilla (käsikirjoitus voittaa cue-kortin). VIKA: mökin valo on hänen SELKÄNSÄ takana oikealla, vaikka 1b:ssä hän "näkee vastarannan valon" ja kulkee vasemmalle: valon pitää olla edessä. Muut: polvillaan noin 10 s lähes liikkumatta, hengityshöyry rinnan päällä, kupolipilvet, kalpea ja litteä maisema, laiturin tolpat jään läpi.
+- Seuraavaksi: korjauskierros K14 ja K15 (tuoreet agentit), rakentajat K16 ja K17.

@@ -1,37 +1,57 @@
-// k15 "Laituri · joulukuu" – postikortti 15 (pääteeman kertaus, teema 8). K02:n sommitelma ja kamerareitti (k02.js kopioituna),
-// talvena: laituri lumessa, vene kumollaan lumen alla, polkupyörä hangessa, lumipyry, kova kylmä valo. Sama muotokuva, kovempi.
+// k15 "Jää, lumipyry" – versio 3 (käsikirjoitus v3 K15, §3.8). Kirjasto: visual/kortti.js. Teema 8 (pääteeman kertaus), t11 -> kertaus_b.
+// HAN HALUAA pysya pystyssa ja suunnassa · TEKEE: puskee lumipyrya vastaan jaan yli (yksi askel per isku, askeleet jattavat jaljet hankeen),
+// 1a kumarassa, 1b nostaa paan ja nakee vastarannan valon (mokin ikkuna), 1c laskee paan ja puskee · ESTE: pyry lyo (aksentti_A_043),
+// jaa paukkuu hanen alta (aksentti_A_044) ja hän kaatuu polvilleen, pyry sulkee vastarannan (aksentti_A_045) ja han nousee · TUNNE: kovuus.
+// Sama muotokuva kuin K02 (kamerareitti, 1a/1b/1c-eleet), kovempana. Kaantyminen ei ole: han kulkee vasemmalle koko ajan (ei peilausta).
+// Asu: joulukuu, talvi 0.6 (huivi) kuten K13. Ei punaista. Kaikki koodilla.
 // Käyttö: visual/index.html?kohtaus=k15
 //
-// ANKKURITAULUKKO (CLAUDE.md 1)
-//   näkyvä asia / liike                      | cue / kanava                                        | aikavakio
-//   kortti reunuksineen, sitten sisään       | t11 (alku) + pito                                   | pito 1.5 s, häivytys 2.2 s
-//   kamera laituria pitkin -> 45 %           | t11+pito .. paateema_hyppy_4.loppu (1c alku)        | eteneminen = integroitu orkesteri_aanekkyys
-//   kamera pysyy 1c:ssä (hidas lähestyminen) | 1c alku .. tasanne_023.loppu (1c pidempi kuin K02)  |   (S.voima massa 3, kitka 1.5, pohja 0.3)
-//   kamera -> puolikuva kasvoista            | tasanne_023.loppu .. cresc_aalto_041.alku           |   normitettu ankkurien väliin, smoothstep
-//   puolikuva, hidas ajo                     | cresc_aalto_041.alku ->                             | +6 % zoom / sama matka kuin edellinen väli
-//   ele 1a paino (nyrkit, leuka lukossa)     | paateema_alkuaihe_4                                 | sisään 0.25+0.8 s, ulos 0.3+0.5 s
-//   ele 1b nousu                             | paateema_hyppy_4.alku .. .loppu                     | sisään 0.3+0.7 s
-//   ele 1c lasku (pidempi)                   | paateema_hyppy_4.loppu .. tasanne_023.loppu         | sisään 0.25+0.8 s, ulos +0.3..+2.5 s
-//   pyry lyö häntä vasten: lumirintama vaakaan| aksentti_A_043                                      | rintama ylittää hänet 1.3 s; tuulen lisä ennakoi 0.15/1.5 s
-//   hän nojaa tuuleen                        | tasanne_ff_003                                      | sisään 1.0 s, ulos 2.0 s
-//   jää paukkuu laiturin alla (halkeama)     | aksentti_A_044                                      | halkeama etenee 0.35 s, pöly 1.2 s
-//   pyry sulkee vastarannan                  | aksentti_A_045                                      | verho nousee 2.5 s
-//   lumipyry (hiutaleiden kulku ja nopeus)   | integroitu orkesteri_aanekkyys (S.voima massa 2 kitka 1.5) | –
-//   lumiviirut jäällä                        | orkesteri_aanekkyys voimana / tasona                 | S.voima massa 1.5 kitka 1 / S.pehmea 0.6, 2.5
-//   tuuli hahmossa (helma, tukka, huivi)     | orkesteri_aanekkyys                                 | S.pehmea 0.3 / 1.2; viive helma 0.55, tukka 0.2 s
-//   kaislat, koivun oksat                    | orkesteri_aanekkyys (-0.5) voimana, jousi            | S.voima massa 2, kitka 1.5, jousi 1
+// ANKKURITAULUKKO (CLAUDE.md 1; kuvan tapahtuma | cue / kanava | aikavakio)
+//   -- viisi musiikkikerrosta --
+//   1 PULSSI: yksi askel per isku (kavely-vaihe = integraali S.ev.iskut-Hermite)    | S.ev.iskut (tA-2.5 ..)                     | C1, alku nopeudesta jatkuva
+//     askelen jalki hankeen + lumipuuska jalan juuressa                              | S.ev.iskut (kun ei polvillaan)             | jalki haipuu 7 s, puuska 0.7 s
+//     uloshengityshoyry: yksi per tahdin alku, polvillaan hengitys per isku         | tahdin_alut, iskut (kun polvillaan)        | 2.0 s
+//   2 MELODIA: pää/katse: kumarassa -> ylös valoon -> alas ja puskee                | paateema_alkuaihe_4 / paateema_hyppy_4.alku / .loppu | 1a 0.25+0.8 s, 1b 0.3+0.7 s, 1c 0.25+0.8 s
+//   3 BASSO/maa: pyryn rintama kulkee, jään halkeaa, verho nousee                   | tasanne_023, tasanne_ff_003 (alla)         | –
+//   4 SOITIN: jouset = lumi ja tuuli (orkesteri_aanekkyys); tutti = han ja maa tormaavat (aksentit A) | orkesteri_aanekkyys, kuunteluopas §6 (7:44 tutti) | S.voima / S.pehmea (alla)
+//             puupuhaltimet/vaskikanavat: ei kaytossa (arvauksia)
+//   5 PIDETYT: 1c pitkä lasku (leuka lukossa, puskee)                                | tasanne_023 (alku..loppu)                  | paino 0.85 -> 0.55 loppu+2.5 s
+//              hän nojaa tuuleen                                                     | tasanne_ff_003 (alku..loppu)               | sisään 1.0 s, ulos 2.0 s
+//   -- kamera --
+//   kamera seuraa häntä, laaja -> 45 %                                               | t11+pito .. paateema_hyppy_4.loppu         | integroitu orkesteri_aanekkyys (S.voima massa 3, kitka 1.5, pohja 0.3)
+//   45 % hidas lähestyminen                                                          | paateema_hyppy_4.loppu .. tasanne_023.loppu | sama integraali
+//   -> puolikuva kasvoista                                                           | tasanne_023.loppu .. cresc_aalto_041.alku  | smoothstep, sama integraali
+//   puolikuva, hidas ajo (+6 %)                                                      | cresc_aalto_041.alku ->                    | sama integraali
+//   kamera vetäytyy näyttämään jään ja polvillaan olevan hänet                        | aksentti_A_044 (0.45 s ennen) .. aksentti_A_045 + 1..3 s | 0.55 + 2.0 s (K02:n aallon vetäytymisen malli)
+//   -- cuet --
+//   pyry lyö: lumirintama vaakaan hänen ylitseen; huivi ja tukka repeävät; ei väisty  | aksentti_A_043                             | rintama ylittää 1.3 s; tuulen lisä ennakoi 0.15/1.5 s; nojaus +0.25 s
+//   jää paukkuu: halkeama hänen jalkojensa alta, kaksi haaraa, lumipöly; hän pysähtyy | aksentti_A_044                             | halkeama etenee 0.35 s, pöly 1.2 s; pysähdys + polvilleen 0.9 s
+//   hän polvillaan, käsi jäällä, katse halkeamaan, sitten ylös                         | aksentti_A_044 .. aksentti_A_045            | polvilleen 0.9 s; nousu alkaa A_045 − 0.1 s, kestää 1.5 s
+//   pyry sulkee vastarannan (valo kätkeytyy): lumiverho nousee                        | aksentti_A_045                             | verho nousee 2.5 s
+//   vastarannan valo (mökin ikkuna) näkyy selvimmin, kun pyry heikkenee                | dim_aalto_034 (taso) -> orkesteri_aanekkyys S.pehmea 0.6 / 2.5 | verhon läpikuultavuus
+//   lumipyry (hiutaleiden kulku)                                                       | integroitu orkesteri_aanekkyys (S.voima massa 2 kitka 1.5) | –
+//   lumiviirut jäällä                                                                  | orkesteri_aanekkyys voimana / tasona        | S.voima massa 1.5 kitka 1 / S.pehmea 0.6, 2.5
+//   tuuli hahmossa (helma, tukka, huivi)                                               | orkesteri_aanekkyys                         | S.pehmea 0.3 / 1.2; viive helma 0.55, tukka 0.2 s
+//   puiden oksat, kinosten lumi ei liiku itse (maailma pysyy)                          | –                                           | –
+// Pisin väli ilman tekoa: noin 1.4 s (askel per isku; polvillaan käsi painaa jäätä, katse, hengitys per isku; nousu).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, piirraPyora } from '../keho.js';
+import { ASENNOT, kavely, sekoitaAsento, piirraKeho, piirraPyora } from '../keho.js';
+import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 
-const PITO = 1.5, HAIVYTYS = 2.2;
+const PITO = 1.5;
 const HOR = 560, VR = 720;
-const HAHMO = { X: 220, D: 1, korkeus: 240 };
-const LAITURI = { korkeus: 40, leveys: 150, keski: [[236, 1.07], [-10, 0.32], [-70, 0.16]] };
+const HK = 240;                                  // hahmon korkeus viitetasolla
+const ASKEL = 4.4 * HK / 7.5;                    // kävelysykli (kaksi askelta) px: jalat eivät liu'u
+const X0 = 70;                                   // lähtö: heti laiturin vasemmalla puolella (maailman X, D = 1)
+const LAITURI = { korkeus: 40, leveys: 150, keski: [[236, 1.07], [150, 0.55]] };
 const ZOOM = { c1: 0.45, puoli: 7.0 };
 const PUUSKA = { kesto: 1.3, D: 0.97 };
 const HALKEAMA = { kesto: 0.35, poly: 1.2 };
 const VERHO = { nousu: 2.5, pohja: 0.22, taysi: 0.78 };
 const NOJA = { sisaan: 1.0, ulos: 2.0 };
+const JALKI_T = 7.0, PUUSKU_T = 0.7, HOYRY_T = 2.0;
+const TALVI = 0.6;
+const PER = 2800;                                // jään viirujen ja kinosten toistojakso (maailman X)
 
 const P = {   // paletti: lumivalkoinen, jäänharmaa, teräksensininen varjo, musta havu, kuivan kaislan khaki
   tausta: '#0F1317',
@@ -41,14 +61,16 @@ const P = {   // paletti: lumivalkoinen, jäänharmaa, teräksensininen varjo, m
   jaa: ['#3B444C', '#C8D0D4', '#D6DCDF', '#E2E7E8', '#ECEFEF'], viiruValo: 'rgba(255,255,255,0.75)', viiruTumma: 'rgba(80,95,108,0.35)',
   kansi: '#EDF0EF', kansiV: '#AAB4BA', kylki: '#252B31', tolppa: '#1B2025', rako: '#B9C2C7',
   vene: '#3A444E', veneV: '#252C33', veneP: '#2B3239', lumi: '#F5F7F6', lumiV: '#B7C2C8',
-  koivu: '#E7EBE9', koivuV: '#97A2A9', laikku: '#1D2227', tyhja: 'rgba(0,0,0,0)',
   kaisla: '#262B2F', kaisla2: '#716D5F', verho: '#E2E6E7', halkeama: '#0A0D10',
+  mokki: '#59626A', mokkiV: '#38414A', mokkiKatto: '#EDF1F1', mokkiKattoV: '#AEB8BE', mokkiNurkka: '#C5CCD0',
 };
 
 function valmistele(S) {
+  const ta = (id) => { const c = S.cue(id); return c.t ?? c.alku; };
   const ala = S.teemaEsiintymat('paateema_alkuaihe').find((e) => e.id === 'paateema_alkuaihe_4');
   const hyp = S.teemaEsiintymat('paateema_hyppy').find((e) => e.id === 'paateema_hyppy_4');
   const tA = S.aikaAnkkurista('t11');
+  const tKertaus = S.aikaAnkkurista('kertaus_b');
   const t1a = ala.alku, t1b = hyp.alku, t1c = hyp.loppu, tLoppu = S.cue('tasanne_023').loppu;
   const tC = S.cue('cresc_aalto_041').alku;
   const puuska = S.cue('aksentti_A_043'), jaa = S.cue('aksentti_A_044'), sulkee = S.cue('aksentti_A_045'), ff = S.cue('tasanne_ff_003');
@@ -61,37 +83,104 @@ function valmistele(S) {
   const tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
   const F = (t) => eteneminen.paikka(t);
   const osuus = (a, b, t) => clamp((F(t) - F(a)) / Math.max(F(b) - F(a), 1e-6), 0, 1);
-  return { tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, F, osuus, tuuliV, vaihe, lumiAika, taso, tuuliH };
+
+  // --- kävely: yksi askel per isku. fas(t) = iskujen lukumäärä (C1-Hermite kaikkien iskujen läpi, vauhti jatkuva) ---
+  const bi = (S.ev.iskut || []).filter((x) => x >= tA - 2.5 && x <= tKertaus + 2.5);
+  const bsl = bi.map((x, k) => (k === 0 ? 1 / (bi[1] - bi[0]) : k === bi.length - 1 ? 1 / (x - bi[k - 1]) : 2 / (bi[k + 1] - bi[k - 1])));
+  const fas = (t) => {
+    const n = bi.length;
+    if (t <= bi[0]) return (t - bi[0]) * bsl[0];
+    if (t >= bi[n - 1]) return n - 1 + (t - bi[n - 1]) * bsl[n - 1];
+    let k = 0; while (t > bi[k + 1]) k++;
+    const h = bi[k + 1] - bi[k], u = (t - bi[k]) / h, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * k + (u3 - 2 * u2 + u) * h * bsl[k] + (-2 * u3 + 3 * u2) * (k + 1) + (u3 - u2) * h * bsl[k + 1];
+  };
+  // polvillaan-vaihe 0..1: halkeaman isku pysäyttää, nousu A_045:ssä
+  const polvi = (t) => smooth(jaa.t, jaa.t + 0.9, t) * (1 - smooth(sulkee.t - 0.1, sulkee.t + 1.4, t));
+  // askelvaihe (sykliä): kulku kertyy vain kun ei polvillaan (inertia: vauhti hiipuu lineaarisesti polvi-vaiheen mukana)
+  const NF = 120, t0 = tA - 3, tE = tKertaus + 2, n = Math.ceil((tE - t0) * NF) + 2, Ft = new Float32Array(n);
+  for (let i = 1; i < n; i++) { const tt = t0 + i / NF; Ft[i] = Ft[i - 1] + 0.5 * (fas(tt) - fas(tt - 1 / NF)) * (1 - polvi(tt)); }
+  const Fx = (t) => { const x = clamp((t - t0) * NF, 0, n - 1.001), i = Math.floor(x); return lerp(Ft[i], Ft[i + 1], x - i); };
+  // nousun jälkeen jalkojen vaihe tahdistetaan takaisin iskuihin (korjaus tehdään polvillaan, kun jalat eivät näy kävelevän)
+  const te = sulkee.t + 1.6, lost = 0.5 * (fas(te) - fas(t0)) - Fx(te), cEnd = Math.round(lost / 0.5) * 0.5;
+  const tc0 = jaa.t + 1.0, tc1 = jaa.t + 2.0;
+  const faasi = (t) => Fx(t) + cEnd * smooth(tc0, tc1, t);             // jalkojen vaihe (sykliä)
+  const hx = (t) => X0 - ASKEL * (Fx(t) - Fx(tA));                      // kuljettu matka = vaiheen integraali (jalat eivät liu'u)
+  const hxc = (t) => { let s = 0; for (let k = -6; k <= 6; k++) s += hx(t + k * 0.15); return s / 13; };   // kamera: askelväreet tasoitettu
+  const iskut = bi.filter((x) => x >= tA - 0.5);
+  const jalkiAjat = iskut.filter((x) => polvi(x) < 0.05);
+  const hengit = (S.ev.tahdin_alut || []).filter((x) => x >= tA - 1 && x <= tKertaus).concat(iskut.filter((x) => x > jaa.t + 0.9 && x < sulkee.t)).sort((a, b) => a - b);
+  return { tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, lumiAika, taso, tuuliH,
+    fas, polvi, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t) };
 }
 
-function kansiLeike(c, K) {
-  const [[Xa, Da], [Xb, Db]] = LAITURI.keski, pts = [];
-  for (const sx of [1, -1]) for (let i = 0; i <= 12; i++) {
-    const v = sx > 0 ? i / 12 : 1 - i / 12, D = lerp(Da, Db, v);
-    if (!K.nakyy(D)) continue;
-    pts.push(K.tasolle(K.p3(lerp(Xa, Xb, v) + sx * LAITURI.leveys / 2, LAITURI.korkeus, D), HAHMO.D));
+// ---- hahmon asento: puhdas t:n funktio ----
+function asento(V, t, S) {
+  const a0 = kavely(V.faasi(t));
+  const kn = V.polvi(t), amp = clamp((V.taso(t) - 0.4) / 0.4, 0, 1);
+  const puu = S.ennakoi([V.puuska.t], t, { ennen: 0.1, jalkeen: 1.6, muoto: 'kosini' });   // lyönti: nojaa lujemmin (ei väisty)
+  const noja = smooth(V.ff.alku, V.ff.alku + NOJA.sisaan, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + NOJA.ulos, t));
+  // pää/ylävartalo: kumarassa (1a) -> ylös valoon (1b) -> alas ja puskee (1c) -> puskee (tasanne)
+  const dn = 0.45 + 0.55 * smooth(V.t1a - 0.25, V.t1a + 0.8, t) - 1.6 * smooth(V.t1b - 0.3, V.t1b + 0.7, t)
+    + 1.45 * smooth(V.t1c - 0.25, V.t1c + 0.8, t) - 0.3 * smooth(V.tLoppu, V.tLoppu + 2.5, t);
+  const lean = 0.6 + 0.4 * amp + 0.25 * puu + 0.9 * noja;
+  const a = { ...a0, tuuliEdesta: 1, helmaTuuli: 1.7, talvi: TALVI };
+  a.s1 = a0.s1 + 16 * lean + 3 * dn + 5 * noja;
+  a.s2 = a0.s2 + 14 * lean + 16 * dn + 3 * noja;
+  a.kaula = a0.kaula + 20 * dn + 4 * noja;
+  a.paa = a0.paa + 30 * dn + 3 * noja;
+  a.lk = (a0.lk || 0) + 10 * lean;                       // koko vartalo nojaa eteen nilkoista (puskee)
+  a.olat = (a0.olat || 0) - 0.12 * dn;
+  a.olkaEteen = (a0.olkaEteen || 0) + 0.1 * dn;
+  a.kE = lerp(a0.kE, 1, 0.9); a.kT = lerp(a0.kT, 1, 0.9);
+  // polvilleen: kaatuu A_044:ssa, käsi jäällä, nousee A_045:ssä
+  if (kn > 0.001) {
+    const k = sekoitaAsento({ ...a, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, { ...ASENNOT.polvi, tuuliEdesta: 1, helmaTuuli: 1.7, talvi: TALVI }, kn);
+    k.ikT = [1.62, 0.36, 58, smooth(0.3, 0.85, kn)];
+    k.ikE = [1.4, 2.2, 70, smooth(0.5, 0.95, kn)];
+    Object.assign(a, k);
   }
-  pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
-  c.closePath();
+  // hengitys: hartiat nousevat polvillaan jokaisella iskulla (polvi-vaihe)
+  if (kn > 0.6) a.s2 += 2.5 * kn * S.ennakoi(V.iskut, t, { ennen: 0.25, jalkeen: 0.45, muoto: 'kosini' });
+  // ilme: kovuus (uhma) -> 1b ikävä valoon -> uhma; halkeaman isku = ihmetys -> polvillaan suru -> nousussa uhma
+  let il = sekoitaIlme(ILMEET.uhma, ILMEET.paatos, 0.25);
+  il = { ...il, luomiAukko: lerp(0.5, 0.36, smooth(V.t1a - 0.25, V.t1a + 0.8, t) * (1 - smooth(V.t1b - 0.3, V.t1b + 0.5, t))), katseY: 0.25 * dn };
+  const ylos = smooth(V.t1b - 0.3, V.t1b + 0.7, t) * (1 - smooth(V.t1c - 0.25, V.t1c + 0.5, t));   // 1b: katse ylös vastarannan valoon
+  il = sekoitaIlme(il, { ...ILMEET.paatos, katseY: -0.45, katseX: 0.2, luomiAukko: 0.85, kulmaSisa: 0.45, kulmaKurtistus: 0.1, suuKaari: -0.1, leuanTyonto: 0.2 }, 0.9 * ylos);
+  const ihm = smooth(V.jaa.t - 0.05, V.jaa.t + 0.5, t) * (1 - smooth(V.jaa.t + 0.9, V.jaa.t + 1.8, t));
+  il = sekoitaIlme(il, ILMEET.ihmetys, 0.85 * ihm);
+  const suru = smooth(V.jaa.t + 0.8, V.jaa.t + 1.8, t) * (1 - smooth(V.sulkee.t - 0.5, V.sulkee.t + 0.4, t));
+  il = sekoitaIlme(il, { ...ILMEET.suru, katseY: 0.35, luomiAukko: 0.35, kulmaKurtistus: 0.45 }, 0.55 * suru);
+  const nous = smooth(V.sulkee.t - 0.4, V.sulkee.t + 0.5, t) * (1 - smooth(V.sulkee.t + 1.4, V.sulkee.t + 3.0, t));
+  il = sekoitaIlme(il, { ...ILMEET.uhma, katseY: -0.2, luomiAukko: 0.62 }, 0.8 * nous);
+  a.ilme = il;
+  return a;
 }
-const jalat = (K) => [960 + HAHMO.X, K.horisontti + (K.vesiraja - K.horisontti - LAITURI.korkeus)];
 
-function kamera(t, S, V) {   // k02:n reitti, K15:n ankkurit
-  const h = HAHMO.korkeus, yJ = VR - LAITURI.korkeus, xJ = 960 + HAHMO.X;
+let MITTA = null;
+function luut(V, t, S) {   // suun kohta (viitetason kuvakoordinaatit): piirretään pieneen kanvakseen näkymättä
+  MITTA = MITTA || new OffscreenCanvas(4, 4).getContext('2d');
+  MITTA.setTransform(1, 0, 0, 1, -5000, -5000);
+  return piirraKeho(MITTA, { x: 960 + V.hx(t), y: VR, korkeus: HK, suunta: -1, asento: asento(V, t, S) });
+}
+
+function kamera(t, S, V) {
+  const h = HK, yJ = VR, xJ = 960 + V.hxc(t);
   const z1 = (ZOOM.c1 * 1080) / h, z2 = z1 * 1.06, z3 = ZOOM.puoli;
-  const P0 = [960, 540], P1 = [xJ - 70, yJ - h * 0.5], P3 = [xJ - 18, yJ - h * 0.78];
   const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
   const tAlku = V.tA + PITO;
   const e1 = smooth(0, 1, V.osuus(tAlku, V.t1c, t));
   const e2 = V.osuus(V.t1c, V.tLoppu, t);
   const e3 = smooth(0, 1, V.osuus(V.tLoppu, V.tC, t));
   const e4 = (V.F(t) - V.F(V.tC)) / Math.max(V.F(V.tC) - V.F(V.tLoppu), 1e-6);
-  let zoom = lz(1, z1, e1), x = lerp(P0[0], P1[0], e1), y = lerp(P0[1], P1[1], e1);
+  let zoom = lz(1, z1, e1), off = lerp(70, 110, e1), y = lerp(540, yJ - h * 0.5, e1);
   if (t > V.t1c) zoom = lz(z1, z2, e2);
-  if (t > V.tLoppu) { zoom = lz(z2, z3, e3); x = lerp(P1[0], P3[0], e3); y = lerp(P1[1], P3[1], e3); }
+  if (t > V.tLoppu) { zoom = lz(z2, z3, e3); off = lerp(110, 40, e3); y = lerp(yJ - h * 0.5, yJ - h * 0.78, e3); }
   if (t > V.tC) zoom = z3 * (1 + 0.06 * clamp(e4, 0, 1.5));
-  const kehys = 1 - smooth(tAlku, tAlku + HAIVYTYS, t);
-  return { x, y, zoom, kehys };
+  // halkeama: kuva vetäytyy näyttämään jään ja hänet polvillaan (K02:n aallon vetäytymisen malli)
+  const dip = smooth(V.jaa.t - 0.45, V.jaa.t + 0.1, t) * (1 - smooth(V.sulkee.t + 1.0, V.sulkee.t + 3.0, t));
+  if (dip > 0.001) { zoom *= 1 - 0.55 * dip; y = lerp(y, yJ - 100, dip); off = lerp(off, 70, dip); }
+  return { x: xJ - off, y, zoom, kehys: 0 };
 }
 
 function piirra(K, t, S, V) {
@@ -101,7 +190,25 @@ function piirra(K, t, S, V) {
   const aurinko = [520, 520];
   const lumiT = V.lumiAika.paikka(t);
   const puuskaLisa = (d) => S.ennakoi([V.puuska.t], t - d, { ennen: 0.15, jalkeen: 1.5 });
-  const lumi = (D, n, siemen, koko, nopeus) => K.taso(D, (c) => K.lumi(c, { t: lumiT, n, siemen, tuuli: 2.2, nopeus, koko, vari: P.lumi, x0: -400, x1: 2400, y0: -150, y1: 1200 }));
+  const camX = K.P[0] - 960;
+  // lumihiutaleet: maailmaan ankkuroitu jaksollinen kenttä (kaksi laattaa), ei kameran mukana
+  const lumi = (D, n, siemen, koko, nopeus) => K.taso(D, (c) => {
+    const xc = 960 + (K.P[0] - 960) / D, W = 2800, a0 = Math.floor((xc - 960) / W) * W;
+    for (let k = 0; k < 2; k++) K.lumi(c, { t: lumiT, n, siemen, tuuli: 2.2, nopeus, koko, vari: P.lumi, x0: a0 + k * W, x1: a0 + (k + 1) * W, y0: -150, y1: 1200 });
+  });
+
+  // tuulen vetämät lumiviirut (pyry): maailmaan ankkuroitu jaksollinen kenttä; pituus ja määrä seuraavat orkesteria
+  const raidat = (D, n, siemen, pit, nopeus, paks) => K.taso(D, (c) => {
+    const xc = 960 + (K.P[0] - 960) / D, W = 2800, a0 = Math.floor((xc - 960) / W) * W, H = 1350, voima = 0.45 + 0.75 * amp;
+    c.fillStyle = P.lumi;
+    for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) {
+      const a = hash(siemen + i * 1.7), b = hash(siemen * 3 + i * 2.3), h2 = hash(siemen * 7 + i * 5.1);
+      const x = a0 + k * W + (((a * W + 2.2 * nopeus * (0.6 + 0.8 * h2) * lumiT) % W) + W) % W, y = -150 + (((b * H + 0.3 * nopeus * (0.6 + 0.8 * h2) * lumiT) % H) + H) % H;
+      const l = pit * (0.4 + 0.9 * h2) * voima;
+      c.globalAlpha = 0.5 * (0.4 + 0.6 * h2); c.fillRect(x - l, y, l, paks * (0.6 + 0.8 * a));
+    }
+    c.globalAlpha = 1;
+  });
 
   K.taso(40, (c) => {
     K.taivas(c, { kaistat: [{ y: 0, vari: P.taivas[0] }, { y: 270, vari: P.taivas[1] }, { y: 430, vari: P.taivas[2] }] });
@@ -110,7 +217,7 @@ function piirra(K, t, S, V) {
   });
   K.taso(30, (c) => K.kiekko(c, { x: aurinko[0], y: aurinko[1], r: 30, vari: P.aurinko, kehat: [{ r: 2.2, vari: P.kehat[0] }, { r: 3.8, vari: P.kehat[1] }] }));
 
-  // jäätynyt järvi: kaukana musta avovesi, lähempänä lumen peittämä jää; lumiviirut kulkevat tuulessa
+  // jäätynyt järvi: kaukana musta avovesi, lähempänä lumen peittämä jää; lumiviirut kulkevat tuulessa (jaksollinen maailman X:ssä)
   K.maailma(9, (c) => {
     const rajat = [[60, P.jaa[0]], [3.2, P.jaa[1]], [1.6, P.jaa[2]], [0.85, P.jaa[3]], [0.45, P.jaa[4]]];
     for (const [D, vari] of rajat) { const y = D > 50 ? K.p3(0, 0, 1e4)[1] : K.p3(0, 0, D)[1]; c.fillStyle = vari; c.fillRect(-2000, y, 6000, 4000); }
@@ -122,9 +229,10 @@ function piirra(K, t, S, V) {
       const pak = Math.max(1.2, 2.4 * k);
       for (let j = 0; j < 4; j++) {
         const hs = hash(i * 7.1 + j * 3.3);
-        let X = -1400 + 2800 * hash(i * 3.7 + j * 11.1) + vaihe * (60 + 60 * hs);
-        X = ((X + 1400) % 2800 + 2800) % 2800 - 1400;
-        const x = K.p3(X, 0, D)[0], l = (60 + 140 * hs) * (0.5 + 0.7 * amp) * k;
+        const X = -PER / 2 + PER * hash(i * 3.7 + j * 11.1) + vaihe * (60 + 60 * hs);
+        const Xm = ((X + PER / 2) % PER + PER) % PER - PER / 2;
+        const kier = Math.round((camX - Xm) / PER);
+        const x = K.p3(Xm + PER * kier, 0, D)[0], l = (60 + 140 * hs) * (0.5 + 0.7 * amp) * k;
         c.fillStyle = j % 2 ? P.viiruTumma : P.viiruValo; c.fillRect(x - l / 2, y - pak / 2, l, pak);
       }
       const hw = (20 + 30 / D) * Math.min(k, 3) * 0.5;
@@ -135,31 +243,41 @@ function piirra(K, t, S, V) {
   });
 
   // vastaranta lumessa
-  K.taso(7, (c) => K.vaara(c, { x0: -1200, x1: 3200, y: yS(7) + 2, h: 46, siemen: 2, vari: P.kauko, valoVari: P.kaukoV, valo: 4, alas: 2 }));
-  K.taso(5.5, (c) => K.vaara(c, { x0: 1000, x1: 3400, y: yS(5.5) + 2, h: 190, siemen: 5, vari: P.harju2, valoVari: P.harjuValo, valo: 4, alas: 2,
+  K.taso(7, (c) => K.vaara(c, { x0: -4000, x1: 4200, y: yS(7) + 2, h: 46, siemen: 2, vari: P.kauko, valoVari: P.kaukoV, valo: 4, alas: 2 }));
+  K.taso(5.5, (c) => K.vaara(c, { x0: -3000, x1: 3400, y: yS(5.5) + 2, h: 190, siemen: 5, vari: P.harju2, valoVari: P.harjuValo, valo: 4, alas: 2,
     profiili: (x) => smooth(1000, 1700, x) * (0.75 + 0.25 * Math.cos(x * 0.004)) + 0.05 }));
   K.taso(4, (c) => {
     const yb = yS(4) + 2;
     const f = (x) => 0.06 + smooth(560, 1350, x) * (0.62 + 0.22 * Math.cos(x * 0.0052 + 1) + 0.12 * Math.cos(x * 0.013));
-    K.vaara(c, { x0: -2000, x1: 3400, y: yb, h: 210, vari: P.harju, valoVari: P.harjuValo, valo: 4, profiili: f, alas: 2 });
+    K.vaara(c, { x0: -3000, x1: 3400, y: yb, h: 210, vari: P.harju, valoVari: P.harjuValo, valo: 4, profiili: f, alas: 2 });
     for (let i = 0; i < 40; i++) {
       const x = 660 + i * 52 + 40 * (hash(i * 3.3) - 0.5), hh = 210 * f(x);
       if (hh < 25 || hash(i * 9.1) < 0.18) continue;
       K.manty(c, { x, y: yb - hh + 18, h: 60 + 95 * hash(i * 5.7) ** 0.7, siemen: i + 1, tuuli: tuuliK(1.0) * 0.6, vari: P.manty, valoVari: P.harjuValo, valo: 0.05 });
     }
   });
-  lumi(3.6, 700, 3, 1.9, 90);
-  // pyryverho vastarannan edessä: ohut koko ajan, aksentti_A_045 sulkee vastarannan
+  // vastarannan valo: mökki, jonka ikkunassa palaa kaksi kynttilää (lähde: kynttilät; vain pieni ikkuna, ei hehkua)
+  K.taso(3.6, (c) => {
+    const yb = yS(3.6) + 2;
+    K.vaara(c, { x0: -300, x1: 1300, y: yb + 1, h: 26, siemen: 31, vari: P.kauko, valoVari: P.kaukoV, valo: 3, alas: 2 });
+    K.mokki(c, { x: 500, y: yb - 4, w: 130, h: 56, vari: P.mokki, variV: P.mokkiV, nurkka: P.mokkiNurkka, katto: P.mokkiKatto, kattoV: P.mokkiKattoV, ikkuna: true, liekki: 0 });
+    for (const [x, h] of [[395, 52], [440, 72], [610, 66], [660, 48]]) K.kuusi(c, { x, y: yb, h, siemen: x, tuuli: tuuliK(1.0) * 0.4, vari: P.manty, valoVari: P.harjuValo, valo: 0.05 });
+  });
+  lumi(3.6, 600, 3, 1.9, 90);
+  raidat(3.6, 70, 41, 70, 160, 1.6);
+  // pyryverho vastarannan edessä: ohut koko ajan (heikkenee dim_aalto_034:ssä), aksentti_A_045 sulkee vastarannan
   K.taso(3.5, (c) => {
-    const a = lerp(VERHO.pohja, VERHO.taysi, smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t)) * (0.85 + 0.15 * amp);
-    c.globalAlpha = a; c.fillStyle = P.verho; c.fillRect(-4000, -4000, 12000, 8000);
-    c.globalAlpha = 1;
+    const a = VERHO.pohja * (0.55 + 0.6 * amp) + (VERHO.taysi - VERHO.pohja) * smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t);
+    const g = c.createLinearGradient(0, 380, 0, 900);
+    g.addColorStop(0, `rgba(226,230,231,${clamp(a, 0, 0.92)})`); g.addColorStop(0.45, `rgba(226,230,231,${clamp(a, 0, 0.92) * 0.9})`); g.addColorStop(1, 'rgba(226,230,231,0)');
+    c.fillStyle = g; c.fillRect(-9000, -4000, 18000, 4900);
   });
 
-  // jään halkeama (aksentti_A_044): laiturin päästä selälle, kaksi haaraa
+  // jään halkeama (aksentti_A_044): hänen jalkojensa alta selälle, kaksi haaraa
   K.maailma(1.6, (c) => {
     const u = smooth(V.jaa.t, V.jaa.t + HALKEAMA.kesto, t);
     if (u <= 0) return;
+    const Xh = V.xHalk;
     const haara = (Xa, Da, Xb, Db, n, s, osa) => {
       const pts = [];
       for (let i = 0; i <= n; i++) {
@@ -168,21 +286,23 @@ function piirra(K, t, S, V) {
         if (K.nakyy(D)) pts.push(K.p3(X, 0, D));
       }
       if (pts.length < 2) return;
-      c.lineJoin = 'round';
-      c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 4; c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1] - 1.5) : c.moveTo(q[0], q[1] - 1.5))); c.stroke();
-      c.strokeStyle = P.halkeama; c.lineWidth = 2.2; c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke();
+      c.lineJoin = 'round'; c.lineCap = 'round';
+      for (let i = 1; i < pts.length; i++) {   // leveys kasvaa lähempänä (perspektiivi)
+        const q0 = pts[i - 1], q1 = pts[i], kk = (q0[2] + q1[2]) / 2;
+        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = Math.max(3, 7 * kk); c.beginPath(); c.moveTo(q0[0], q0[1] - 1.5); c.lineTo(q1[0], q1[1] - 1.5); c.stroke();
+        c.strokeStyle = P.halkeama; c.lineWidth = Math.max(1.8, 3.8 * kk); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke();
+      }
     };
-    haara(300, 1.1, 1500, 3.4, 18, 1, u);
-    haara(300, 1.1, -900, 2.6, 16, 7, smooth(0.2, 1, u));
-    // lumipöly nousee halkeamasta
+    haara(Xh - 20, 1.02, Xh - 1100, 3.4, 18, 1, u);
+    haara(Xh + 10, 1.02, Xh + 900, 2.6, 16, 7, smooth(0.2, 1, u));
     const w = t - V.jaa.t;
-    if (w < HALKEAMA.poly) {
+    if (w < HALKEAMA.poly) {   // lumipöly nousee halkeamasta
       const a = (1 - w / HALKEAMA.poly) * 0.8;
       c.fillStyle = P.lumi; c.globalAlpha = a;
       for (let i = 0; i < 26; i++) {
-        const v = hash(i * 2.9) * Math.min(1, u * 1.2), D = Math.exp(lerp(Math.log(1.1), Math.log(3.4), v));
+        const v = hash(i * 2.9) * Math.min(1, u * 1.2), D = Math.exp(lerp(Math.log(1.02), Math.log(3.0), v));
         if (!K.nakyy(D)) continue;
-        const [x, y, k] = K.p3(lerp(300, 1500, v), 0, D);
+        const [x, y, k] = K.p3(lerp(Xh, Xh - 1000, v), 0, D);
         const r = (3 + 4 * hash(i * 5.3)) * k * (1 + w);
         c.beginPath(); c.ellipse(x + 30 * w * k, y - 25 * w * k * (0.5 + hash(i)), r * 1.6, r, 0, 0, 6.2832); c.fill();
       }
@@ -190,23 +310,20 @@ function piirra(K, t, S, V) {
     }
   });
 
-  // laituri lumessa
+  // laituri lumessa (jää taakse) ja vene kumollaan lumen alla
   K.maailma(1.2, (c) => K.laituri(c, { keski: LAITURI.keski, leveys: LAITURI.leveys, korkeus: LAITURI.korkeus, kansi: P.kansi, kansiV: P.kansiV, kylki: P.kylki, tolppa: P.tolppa, rako: P.rako, lankut: 34 }));
-  // vene kumollaan lumen alla laiturin vieressä
-  // vene kumollaan lumen alla laiturin vieressä: reelinki maata vasten, köli ylhäällä, keula kaartuu oikealle, peräpeili vasemmalla
   K.taso(0.78, (c) => {
-    const x = 870, y = yS(0.78) + 6, l = 260, k = 58;
+    const x = 1400, y = yS(0.78) + 6, l = 260, k = 58;
     const kolI = (u) => y - k * (0.92 - 0.5 * u ** 3);                     // kölilinja u 0 (perä) .. 1 (keula)
     c.fillStyle = P.vene; c.beginPath(); c.moveTo(x - l / 2, y - k * 0.05);
     c.lineTo(x - l / 2 + 6, kolI(0));
     for (let i = 1; i <= 12; i++) { const u = i / 12; c.lineTo(x - l / 2 + 6 + (l - 6) * u, kolI(u)); }
     c.quadraticCurveTo(x + l / 2 + 10, y - k * 0.2, x + l / 2 - 4, y - k * 0.12);   // keulan kaari
     c.quadraticCurveTo(x, y + k * 0.06, x - l / 2, y - k * 0.05); c.closePath(); c.fill();
-    c.strokeStyle = P.veneV; c.lineWidth = 2.5;                              // laudoitus (lankkujen saumat)
+    c.strokeStyle = P.veneV; c.lineWidth = 2.5;                              // laudoitus
     for (const f of [0.35, 0.62]) { c.beginPath(); c.moveTo(x - l / 2 + 4, lerp(y, kolI(0), f)); for (let i = 1; i <= 12; i++) { const u = i / 12; c.lineTo(x - l / 2 + (l - 10) * u, lerp(y - k * 0.06 * u, kolI(u), f) - 2 * u); } c.stroke(); }
     c.fillStyle = P.veneP; c.fillRect(x - l / 2, kolI(0), 8, y - kolI(0) - k * 0.05);   // peräpeili
-    // lumi kölin päällä (paksu, reunasta valuva) ja kinos reelingin juurella
-    c.fillStyle = P.lumi; c.beginPath(); c.moveTo(x - l / 2 - 8, kolI(0) + 8);
+    c.fillStyle = P.lumi; c.beginPath(); c.moveTo(x - l / 2 - 8, kolI(0) + 8);   // lumi kölin päällä ja kinos reelingin juurella
     for (let i = 0; i <= 12; i++) { const u = i / 12; c.lineTo(x - l / 2 + (l - 6) * u, kolI(u) - k * 0.32 * (1 - 0.6 * u ** 2)); }
     for (let i = 12; i >= 0; i--) { const u = i / 12; c.lineTo(x - l / 2 + (l - 6) * u, kolI(u) + 6 + 5 * Math.sin(u * 19)); }
     c.closePath(); c.fill();
@@ -214,59 +331,98 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.lumi; c.beginPath(); c.ellipse(x - l * 0.08, y + 2, l * 0.6, 9, 0, 0, 6.2832); c.fill();
   });
   lumi(1.3, 380, 7, 2.4, 150);
-  lumi(0.95, 280, 13, 0.45, 25);
+  raidat(1.6, 90, 43, 120, 230, 2.2);
 
-  // Kullervo laiturin päässä: eleet kovempina, talvi
-  K.taso(HAHMO.D, (c) => {
-    const [x, y] = jalat(K);
-    const paino = smooth(V.t1a - 0.25, V.t1a + 0.8, t) * (1 - smooth(V.t1b - 0.3, V.t1b + 0.5, t));
-    const nousu = smooth(V.t1b - 0.3, V.t1b + 0.7, t) * (1 - smooth(V.t1c - 0.25, V.t1c + 0.5, t));
-    const lasku = smooth(V.t1c - 0.25, V.t1c + 0.8, t) * (1 - smooth(V.tLoppu + 0.3, V.tLoppu + 2.5, t));
-    const noja = smooth(V.ff.alku, V.ff.alku + NOJA.sisaan, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + NOJA.ulos, t));
-    const w = (d) => clamp(0.4 + 0.6 * V.tuuliH(t - d) + 0.5 * puuskaLisa(d), 0, 1);
-    const b = ASENNOT.tuulessa;
-    const asento = { ...b, kE: 1, kT: 1, ilme: 'uhma', talvi: 1, paino, nousu, lasku, s1: b.s1 + 8 * noja, s2: b.s2 + 3 * noja, kaula: b.kaula + 4 * noja };
-    K.hahmo(c, { x, y, korkeus: HAHMO.korkeus, suunta: -1, asento, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoLeike: kansiLeike });
+  // jäljet hangessa: yksi jalanjälki per isku (kantapää kontaktissa), haipuu tuulessa; lumipuuska jalan juuressa
+  K.maailma(1.02, (c) => {
+    V.jalkiAjat.forEach((ts, i) => {
+      const age = t - ts; if (age < 0 || age > JALKI_T) return;
+      const Xf = V.hx(ts) - 1.2 * HK / 7.5 + 14, D = i % 2 ? 0.985 : 1.015;
+      if (!K.nakyy(D)) return;
+      const [x, y, k] = K.p3(Xf, 0, D), a = 0.62 * (1 - smooth(0, JALKI_T, age));
+      c.globalAlpha = a; c.fillStyle = P.lumiV; c.beginPath(); c.ellipse(x, y + 1.5 * k, 23 * k, 5.2 * k, 0, 0, 6.2832); c.fill();
+      c.fillStyle = 'rgba(90,108,124,0.55)'; c.beginPath(); c.ellipse(x + 3 * k, y + 2.4 * k, 19 * k, 3.4 * k, 0, 0, 6.2832); c.fill();
+      c.globalAlpha = 1;
+      if (age < PUUSKU_T) {   // lumi sinkoaa askeleesta tuulen mukana oikealle
+        const e = age / PUUSKU_T;
+        c.fillStyle = P.lumi; c.globalAlpha = 0.8 * (1 - e);
+        for (let j = 0; j < 5; j++) { const hj = hash(i * 5.3 + j * 1.9); c.beginPath(); c.ellipse(x + (10 + 60 * e * (0.5 + hj)) * k, y - (6 + 24 * e * (0.4 + hj)) * k, (3 + 3 * hj) * k, (2.2 + 2 * hj) * k, 0, 0, 6.2832); c.fill(); }
+        c.globalAlpha = 1;
+      }
+    });
   });
 
-  // puuska (aksentti_A_043): lumirintama pyyhkäisee vaakasuoraan vasemmalta hänen ylitseen (verho + viirut)
+  // Kullervo jäällä: puskee vasemmalle pyryä vastaan
+  K.taso(1, (c) => {
+    const x = 960 + V.hx(t), y = VR;
+    const w = (d) => clamp(0.4 + 0.6 * V.tuuliH(t - d) + 0.5 * puuskaLisa(d), 0, 1);
+    const kuvaa = asento(V, t, S);
+    K.hahmo(c, { x, y, korkeus: HK, suunta: -1, asento: kuvaa, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: 0.28 });
+    // uloshengityshöyry: yksi per tahdin alku (polvillaan per isku), syntyy suulle, tuuli vie taakse (oikealle) ja ylös
+    for (const tb of V.hengit) {
+      const ag = t - tb; if (ag < 0 || ag > HOYRY_T) continue;
+      const m0 = luut(V, tb, S).suuKuva; if (!m0) continue;
+      const e = ag / HOYRY_T, al = 0.6 * (1 - e) * smooth(0, 0.1, e);
+      for (let j = 0; j < 3; j++) {
+        const px = m0[0] + 8 + (50 + 26 * j) * ag + 4 * j, py = m0[1] + 2 - (10 + 5 * j) * ag * (0.7 + 0.3 * Math.sin(vaihe + j)), r = 4 + (10 + 4 * j) * ag;
+        const g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(248,250,252,' + al.toFixed(3) + ')'); g.addColorStop(1, 'rgba(248,250,252,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 6.2832); c.fill();
+      }
+    }
+  });
+
+  // puuska (aksentti_A_043): lumirintama pyyhkäisee vaakasuoraan vasemmalta hänen ylitseen (ohut verho + viirut)
   const u = (t - V.puuska.t) / PUUSKA.kesto;
   if (u > -0.4 && u < 1.3) K.taso(PUUSKA.D, (c) => {
-    const [xJ, yJ] = jalat(K), h = HAHMO.korkeus;
+    const xJ = 960 + V.hx(t), yJ = VR, h = HK;
     const xf = xJ - 650 + 1250 * u, a = smooth(-0.4, 0.05, u) * (1 - smooth(0.8, 1.3, u)), lev = 560;
     const y0 = yJ - h * 1.45, y1 = yJ + 30;
-    c.fillStyle = P.verho; c.globalAlpha = 0.6 * a; c.beginPath(); c.moveTo(xf - lev - 300, y0 + 40);   // verho: repaleinen etureuna
+    c.fillStyle = P.verho; c.globalAlpha = 0.32 * a; c.beginPath(); c.moveTo(xf - lev - 300, y0 + 40);   // verho: repaleinen etureuna
     for (let i = 0; i <= 14; i++) { const yy = lerp(y0, y1, i / 14); c.lineTo(xf - 60 * hash(i * 3.7) - 30 * Math.sin(i * 1.3 + u * 6), yy); }
     c.lineTo(xf - lev - 300, y1); c.closePath(); c.fill();
-    c.fillStyle = P.lumi; c.globalAlpha = 0.95 * a;
-    for (let i = 0; i < 220; i++) {
-      const hx = hash(i * 1.7 + 0.3), hy = hash(i * 3.9 + 0.7);
-      const x = xf + 40 - (lev + 200) * hx ** 0.7, yy = lerp(y0, y1, hy);
+    c.fillStyle = P.lumi; c.globalAlpha = 0.9 * a;
+    for (let i = 0; i < 200; i++) {
+      const hx2 = hash(i * 1.7 + 0.3), hy = hash(i * 3.9 + 0.7);
+      const x = xf + 40 - (lev + 200) * hx2 ** 0.7, yy = lerp(y0, y1, hy);
       const l = 20 + 60 * hash(i * 5.1), r = 1.5 + 2.5 * hash(i * 7.3);
       c.fillRect(x - l, yy - r / 2, l, r);
     }
     c.globalAlpha = 1;
   });
 
-  // etuala: paljas koivu, kuivat kaislat lumessa, polkupyörä hangessa
-  K.taso(0.7, (c) => {   // polkupyörä hangessa: kallellaan, alaosa kinoksen alla
-    const y = yS(0.7) + 14, x = 420, k = 0.7;
+  // etuala: lumikinokset jäällä (tuulen muotoilemat, varjopuoli oikealla), toistuvat maailman X:ssä; kuivia kaisloja rannan puolella lähdössä
+  const kinokset = (D, n, siemen, kork, lev) => K.maailma(D, (c) => {
+    for (let tile = -1; tile <= 1; tile++) for (let i = 0; i < n; i++) {
+      const X = -PER / 2 + PER * hash(siemen + i * 2.3) + PER * (tile + Math.round((camX) / PER));
+      if (!K.nakyy(D)) return;
+      const [x, y, k] = K.p3(X, 0, D);
+      if (x < -500 || x > 2420) continue;
+      const rx = (lev * (0.7 + 0.6 * hash(siemen + i * 4.1))) * k, ry = kork * (0.6 + 0.8 * hash(siemen + i * 6.7)) * k;
+      c.fillStyle = P.lumiV; c.beginPath(); c.ellipse(x + rx * 0.08, y + ry * 0.12, rx, ry, 0, Math.PI, 2 * Math.PI); c.fill();
+      c.fillStyle = P.lumi; c.beginPath(); c.ellipse(x - rx * 0.1, y + ry * 0.08, rx * 0.9, ry * 0.85, 0, Math.PI, 2 * Math.PI); c.fill();
+    }
+  });
+  kinokset(0.92, 5, 11, 14, 90);
+  kinokset(0.85, 4, 23, 22, 140);
+  K.maailma(0.85, (c) => {   // rannan kuivat kaislat lumessa lähtökohdassa (maailman X 380..700)
+    for (let i = 0; i < 6; i++) {
+      const X = 380 + 60 * i, [x, y, k] = K.p3(X, 0, 0.85);
+      if (!K.nakyy(0.85) || x < -300 || x > 2300) continue;
+      K.kaislat(c, { x0: x - 40 * k, x1: x + 40 * k, y: y + 10 * k, h: (46 + 22 * hash(i * 5.1)) * k, n: 8, siemen: 40 + i, taipuma: tuuliK(0.25 + 0.2 * hash(i)), vari: P.kaisla, paksuus: 0.9 * k });
+    }
+  });
+  K.taso(0.7, (c) => {   // polkupyörä hangessa rannan puolella: jäi taakse
+    const y = yS(0.7) + 14, x = 1700, k = 0.7;
     c.save(); c.translate(x, y); c.rotate(-0.12); piirraPyora(c, { x: 0, y: 0, korkeus: 240 / k, suunta: 1, vaihe: 0.3 }); c.restore();
     c.fillStyle = P.lumiV; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 120, y - 110, x + 40, y - 88); c.quadraticCurveTo(x + 200, y - 70, x + 260, y + 30); c.closePath(); c.fill();
     c.fillStyle = P.lumi; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 130, y - 116, x + 30, y - 94); c.quadraticCurveTo(x + 110, y - 82, x + 160, y - 50); c.quadraticCurveTo(x + 20, y - 44, x - 260, y + 30); c.fill();
   });
-  K.taso(0.42, (c) => K.koivu(c, { x: 105, y: 1180, h: 1250, siemen: 4, tuuli: tuuliK(0.5) * 0.7, runko: P.koivu, runkoV: P.koivuV, laikku: P.laikku, lehti: P.tyhja, lehtiValo: P.tyhja }));
-  K.taso(0.34, (c) => {
-    K.kaislat(c, { x0: 1480, x1: 2000, y: 1100, h: 300, n: 34, siemen: 2, taipuma: tuuliK(0.3), vari: P.kaisla });
-    K.kaislat(c, { x0: -40, x1: 360, y: 1100, h: 230, n: 26, siemen: 9, taipuma: tuuliK(0.4), vari: P.kaisla });
-    c.fillStyle = P.lumi; c.beginPath(); c.moveTo(1400, 1100); c.quadraticCurveTo(1700, 1010, 2100, 1040); c.lineTo(2100, 1200); c.lineTo(1400, 1200); c.fill();
-  });
-  K.taso(0.3, (c) => K.kaislat(c, { x0: 1620, x1: 2050, y: 1110, h: 380, n: 16, siemen: 5, taipuma: tuuliK(0.2), vari: P.kaisla2, paksuus: 1.3 }));
   lumi(0.6, 110, 11, 4.2, 260);
+  raidat(0.62, 26, 45, 260, 360, 3.6);
 }
 
 const kortti = teeKortti({
-  id: 'k15', otsikko: 'Laituri · joulukuu', paletti: P,
+  id: 'k15', otsikko: 'Jää, lumipyry', paletti: P,
   valo: { kohti: [-0.85, -0.4], vari: '#F7F5EE', varjo: '#2A3848', heitto: [0.6, 0.2], reuna: 0.6, savy: 0.12 },
   horisontti: HOR, vesiraja: VR,
   valmistele, kamera, piirra,
