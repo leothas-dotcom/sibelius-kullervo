@@ -1286,3 +1286,13 @@ Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
 - **Moonwalk (K19, 685–688 s ja 700–704 s)**: kävelyasento sekoitettiin vauhdin mukaan vain osittain leveään seisonta-asentoon, joten jalat tekivät puolikasta kävelyä ilmassa samalla kun vartalo liukui. Korjaus: kävely on täysin päällä koko matkan (paino matkan osuudesta, ei vauhdista). Tarkastettu jalkojen rajauksesta 8 ruutua/s: askeleet osuvat maahan.
 - K02 soutaja (agentti): ihminen (paita, pää, lakki), nojaa lantiosta, ei pystypomppua: hyväksytty rajauksesta. JÄÄ: airot näkyvät veneen alla kuin jalat → seuraava yksittäinen tehtävä. K03 jalkojen järjestys: agentin mukaan ajossa jo oikein (kauempi jalka rungon takana); vika on kävely→ajo-ristihäivytyksessä, katsottava itse. keho.js `piirraKasi` viety (K05:n pyyhekädet seuraavaksi).
 - AUKI: K19:n hahmon alla on yhä pehmeä tumma läikkä (P27: ei kiekkoa) · peukalot: kysytään Nikolta, mitä kuvaa hän tarkoittaa.
+
+### P31 – Niko (7.12. yö, sanatarkasti; kuva: K18 istuu portaalla ja kirjoittaa korttia)
+"Kädet menee kirjettä kirjottaessa edelleen väärin. Ne on nyt ristissä. Toistensa päällä. Tämä on kaikista isoin virhe tällä hetkellä"
+
+**P31 korjattu (tuottaja itse, `visual/kohtaukset/k21.js`), katsottu 100 % rajauksista `runs/kortti/p30/k21/kadet.png` ja `k21_tauko_arkki.png`:**
+- Kohtaus on K21 (ei K18). Syy: pitävän käden ranne (kortti kiinni kämmenessä, kämmen alas-eteen) ja kynäkäden ranne (kärjestä 0,6 pään mittaa taakse) osuivat samaan kohtaan kortin vasemmalle puolelle → kädet päällekkäin.
+- Nyt: pitävä käsi tukee korttia ALHAALTA (kämmen reidellä, sormet ylös-eteen: `ANG.lap` 120, `KUL_LAP` 30), kortti laskettu reidelle (`KC.lap` y 2,65), kynäkäsi tulee YLHÄÄLTÄ (`PEN_H` 42, `PEN_P` 16), rivit pysyvät kortin yläosassa (`vK`), jotta käsi ei laskeudu toisen päälle.
+- Tauko: kynä oli jäänyt käteen kasvojen eteen (`pen0` luettiin ennen kuin se laskettiin) → korjattu; kortin sively poistettu (käsi meni siinä uudelleen pitävän käden päälle).
+- JÄÄ (nähty samalla): tauon "taskuasennossa" käsi on koholla kämmen auki rinnan edessä eikä taskulla · nousun jälkeen (noin 741–745 s) käsi on vyötäröllä ilman korttia: tarkistettava, missä kortti silloin on.
+- K01 peukalot (agentti, `kortti_esine.js` v3): lyhyet, lähes pystyssä, nivelen taite, peukalonhanka kortin reunan ulkopuolella, ranne hihassa. Hyväksytty rajauksesta `runs/kortti/p30/kadet.png`.
