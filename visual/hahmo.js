@@ -19,6 +19,7 @@ const V = VARIT;
 export const ILMEOLETUS = {
   kulmaSisa: 0, kulmaUlko: 0, kulmaKurtistus: 0, luomiAukko: 0.55, alaluomiJannitys: 0.1, katseX: 0, katseY: 0,
   suuKaari: 0, suuAukko: 0, suuLeveys: 0, ylahuuliNosto: 0, leukaAlas: 0, sieraimet: 0, poskiJannitys: 0,
+  huuto: 0,   // 0..1: iso avoin suu (leuka laskee lisaa, pyoreahko suuaukko, hampaat, kulmat alas/yhteen); 0 = ei vaikutusta
   // paan asento ilmeen osana
   nyokkays: 0, kallistus: 0, leuanTyonto: 0, epasymmetria: 0, huppu: 0,
 };
@@ -114,6 +115,15 @@ const kaulaA = (y) => 0.33 + 0.035 * sstep(0.9, 1.6, y);
 export function piirraKasvot(ctx, o = {}) {
   const opt = { x: 960, y: 540, koko: 800, kaanto: 0, kallistus: 0, nyokkays: 0, katse: 0.75, tukkaTuuli: { x: 0, y: 0 }, siemen: 1, ilme: ILMEET.lepo, ...o };
   const e = { ...ILMEOLETUS, ...(typeof opt.ilme === 'string' ? ILMEET[opt.ilme] : opt.ilme) };
+  const hu = clamp(e.huuto, 0, 1);
+  if (hu > 0) {   // huuto vetaa myos kulmat, posket ja sieraimet mukaan (yksi parametri); ilmeen omat arvot jaavat, jos ne ovat voimakkaampia
+    e.kulmaSisa = lerp(e.kulmaSisa, Math.min(e.kulmaSisa, -0.75), hu);
+    e.kulmaKurtistus = Math.max(e.kulmaKurtistus, 0.85 * hu);
+    e.poskiJannitys = Math.max(e.poskiJannitys, 0.6 * hu);
+    e.alaluomiJannitys = Math.max(e.alaluomiJannitys, 0.5 * hu);
+    e.sieraimet = Math.max(e.sieraimet, 0.6 * hu);
+    e.ylahuuliNosto = Math.max(e.ylahuuliNosto, 0.5 * hu);
+  }
   const seed = opt.siemen | 0;
   const u = opt.koko / 2;
   LT = clamp(e.leuanTyonto, 0, 1);
@@ -122,7 +132,7 @@ export function piirraKasvot(ctx, o = {}) {
   const roll = opt.kallistus + e.kallistus;
   const ro = roll * 0.4, cr = Math.cos(ro), sr = Math.sin(ro);
   const wind = opt.tukkaTuuli || { x: 0, y: 0 };
-  const jaw = clamp(e.leukaAlas, -0.3, 1);
+  const jaw = clamp(e.leukaAlas, -0.3, 1) + 0.6 * hu;
   const dy = (y) => y + jaw * 0.17 * sstep(0.38, 0.80, y);
   const pyr = Math.min(1, 160 / u);   // pienella paalla viivat paksummiksi (luettavuus)
   const lwMin = 1.1;
@@ -431,16 +441,18 @@ export function piirraKasvot(ctx, o = {}) {
 
   // ================= 8. SUU =================
   {
-    const open = clamp(e.suuAukko, 0, 1), sn = clamp(e.ylahuuliNosto, 0, 1);
-    const openH = 0.14 * open + 0.03 * sn;
-    const ym = 0.64, hw = 0.20 * (1 + 0.55 * e.suuLeveys) * (1 + 0.1 * sn);
+    const open = Math.max(clamp(e.suuAukko, 0, 1), hu), sn = clamp(e.ylahuuliNosto, 0, 1);
+    const openH = 0.14 * open + 0.03 * sn + 0.13 * hu;
+    const ym = 0.64, hw = 0.20 * (1 + 0.55 * e.suuLeveys) * (1 + 0.1 * sn) * (1 - 0.22 * hu);
     const ec = e.epasymmetria;
     const yc = (sx) => ym - 0.095 * e.suuKaari + 0.3 * openH + (sx > 0 ? 0 : 0) - sx * 0.035 * ec * (e.suuKaari < 0 ? 1 : 0.4);   // uhmassa toinen suupieli kireämmin
     const ts = []; for (let i = 0; i <= 14; i++) ts.push(-1 + i / 7);
     const expo = 1.6 + 3.4 * clamp(open * 1.5, 0, 1);
-    const yU = (t) => lerp(ym - 0.025 * sn, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo));
-    const yL = (t) => lerp(ym + openH, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo * 1.1));
-    const off = (t) => 0.07 * Math.pow(Math.max(0, 1 - t * t), 0.5);
+    const gR = (t) => Math.pow(Math.max(0, 1 - t * t), 0.6);   // huuto: pyoreahko suuaukko (puoliellipsi), kulmat pysyvat yc:ssa
+    const yU = (t) => { const a = lerp(ym - 0.025 * sn, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo)); return hu > 0 ? lerp(a, yc(Math.sign(t) || 1) + (ym - 0.025 * sn - yc(Math.sign(t) || 1)) * gR(t), hu) : a; };
+    const yL = (t) => { const a = lerp(ym + openH, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo * 1.1)); return hu > 0 ? lerp(a, yc(Math.sign(t) || 1) + (ym + openH - yc(Math.sign(t) || 1)) * gR(t), hu) : a; };
+    // huudossa suupielet vetaytyvat taakse (profiilissa suu nakyy syvana kiilana, ei kapeana viirona)
+    const off = (t) => 0.07 * Math.pow(Math.max(0, 1 - t * t), 0.5) - 0.17 * hu * t * t;
     const pU = ts.map((t) => P(t * hw, yU(t), off(t)));
     const pL = ts.map((t) => P(t * hw, yL(t), off(t)));
     // ylahuuli: varjosävy-kaari
@@ -455,7 +467,12 @@ export function piirraKasvot(ctx, o = {}) {
       ctx.save(); ctx.beginPath(); ctx.moveTo(inner[0][0], inner[0][1]); for (const q of inner) ctx.lineTo(q[0], q[1]); ctx.closePath(); ctx.clip();
       poly(inner, V.suuSisa);
       // hampaat yhtena vaaleana kaistana
-      const tU = Math.min(openH * 0.7, 0.05 + 0.025 * sn);
+      const tU = hu > 0 ? Math.min(openH * lerp(0.7, 0.26, hu), 0.05 + 0.025 * sn) : Math.min(openH * 0.7, 0.05 + 0.025 * sn);
+      if (hu > 0.3) {   // kieli: tumma ruskea muoto alaleuan sisapuolella
+        const tg = ts.map((t) => P(t * hw * 0.85, yL(t) - 0.55 * (yL(t) - yU(t)) * Math.pow(Math.max(0, 1 - t * t), 0.7) * 0.8, off(t) - 0.02));
+        const tl = ts.map((t) => P(t * hw * 0.85, yL(t) + 0.02, off(t) - 0.02));
+        poly(tg.concat(tl.slice().reverse()), V.ihoSyva);
+      }
       if (open > 0.3 || sn > 0.3) {
         const tb = ts.map((t) => P(t * hw * 0.93, yU(t), off(t) - 0.005));
         const tt = ts.map((t) => P(t * hw * 0.93, Math.min(yU(t) + tU * (1 - Math.pow(Math.abs(t), 3)), yL(t)), off(t) - 0.005));
@@ -804,14 +821,16 @@ function vedos(c) {
 
   // ---------------- 10. SUU ----------------
   {
-    const open = clamp(e.suuAukko, 0, 1), sn = clamp(e.ylahuuliNosto, 0, 1), openH = 0.14 * open + 0.03 * sn;
-    const ym = 0.64, hw = 0.20 * (1 + 0.55 * e.suuLeveys) * (1 + 0.1 * sn), ec = e.epasymmetria;
+    const hu = clamp(e.huuto, 0, 1);
+    const open = Math.max(clamp(e.suuAukko, 0, 1), hu), sn = clamp(e.ylahuuliNosto, 0, 1), openH = 0.14 * open + 0.03 * sn + 0.13 * hu;
+    const ym = 0.64, hw = 0.20 * (1 + 0.55 * e.suuLeveys) * (1 + 0.1 * sn) * (1 - 0.22 * hu), ec = e.epasymmetria;
     const yc = (sx) => ym - 0.095 * e.suuKaari + 0.3 * openH - sx * 0.035 * ec * (e.suuKaari < 0 ? 1 : 0.4);
     const ts = []; for (let i = 0; i <= 14; i++) ts.push(-1 + i / 7);
     const expo = 1.6 + 3.4 * clamp(open * 1.5, 0, 1);
-    const yU = (t) => lerp(ym - 0.025 * sn, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo));
-    const yL = (t) => lerp(ym + openH, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo * 1.1));
-    const off = (t) => 0.07 * Math.pow(Math.max(0, 1 - t * t), 0.5);
+    const gR = (t) => Math.pow(Math.max(0, 1 - t * t), 0.6);
+    const yU = (t) => { const a = lerp(ym - 0.025 * sn, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo)); return hu > 0 ? lerp(a, yc(Math.sign(t) || 1) + (ym - 0.025 * sn - yc(Math.sign(t) || 1)) * gR(t), hu) : a; };
+    const yL = (t) => { const a = lerp(ym + openH, yc(Math.sign(t) || 1), Math.pow(Math.abs(t), expo * 1.1)); return hu > 0 ? lerp(a, yc(Math.sign(t) || 1) + (ym + openH - yc(Math.sign(t) || 1)) * gR(t), hu) : a; };
+    const off = (t) => 0.07 * Math.pow(Math.max(0, 1 - t * t), 0.5) - 0.17 * hu * t * t;
     const pU = ts.map((t) => P(t * hw, yU(t), off(t))), pL = ts.map((t) => P(t * hw, yL(t), off(t)));
     if (openH > 0.008) {
       const inner = pU.concat(pL.slice().reverse());

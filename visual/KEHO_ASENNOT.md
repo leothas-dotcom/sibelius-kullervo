@@ -25,3 +25,6 @@ puhtaita funktioita (ei tilaa): vaihe 0..1 ajetaan cuesta tai kanavasta. Asu on 
 `k = piirraKeho(...)`: `k.suuKuva` (suu, px), `k.otteet.E / .T` (lähi- ja kaukokäden otekohdat, px: airot, köydet).
 Piirtojärjestys: kaukojalka < pyörä < lähijalka < runko < pää < lähikäsi; kirves rungon edessä, kortti lähikäden alla.
 Arkit: `runs/keho/k7/t019.0.png` ... `t025.0.png`, `t009.0.png`.
+
+## Huuto (ilmeparametri `huuto` 0..1, hahmo.js)
+Iso avoin suu: pyöreähkö suuaukko, suupielet taakse (profiilissa syvä kiila), leuka laskee lisää (+0,6 leukaAlas-yksikköä), tumma sisus + kieli + hampaat, kulmat alas/yhteen, posket kireälle. Silmät: aseta `luomiAukko` itse (0,3 sirrissä / 0,9 auki). Arvolla 0 piirto on pikselintarkasti entinen. Kutsu: `il.huuto = huuto;` (ilmeobjektissa, `sekoitaIlme` sekoittaa sen). HUOM: leuka katkeaa kaulan leikkaukseen ellei `keho.js` rigAlueet (rivi 931) saa samaa lisäystä: `const jaw = clamp(ilme.leukaAlas || 0, -0.3, 1) + 0.6 * clamp(ilme.huuto || 0, 0, 1)`.

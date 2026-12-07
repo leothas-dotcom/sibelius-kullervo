@@ -112,7 +112,7 @@ tuottajan päätös 7.12.); tremolo = heinä ja sähkölanka värisevät, kaikki
 **K05 · Savusauna · `t02` 88,94 – `t03` 115,4 · teema 3**
 SOI: käyrätorvi (mitattu ja lähteellä vahvistettu). Sävel horjuu suuren ja pienen terssin välillä; toistossa horjuu kvintti; lopuksi
 suuri terssi neljästi aksentoituna. Sitten sama sello- ja bassotremolo kuin ennen teemaa (*arvio* n. 105–115 s).
-Haluaa yösijan · ui, nousee laiturille, kuivaa tukkaa, laulaa · huomaa lahjan eikä tiedä, miten ottaa sen · kiitollisuus, ujous.
+Haluaa yösijan · pesee kasvonsa ja tukkansa laiturin päässä (ei ui: vaatteet päällä, tuottaja 7.12.), kuivaa tukkaa, laulaa · huomaa lahjan eikä tiedä, miten ottaa sen · kiitollisuus, ujous.
 Korttirituaali (ruutu 3). Torvi on hänen laulunsa: suu auki fraasin ajan, pitkällä sävelellä keinahdus. Terssin horjunta = valo
 vastarannalla vaihtuu lämpimästä kylmään ja takaisin (duuri/molli), hän kallistaa päätään sen mukana. `subito_f_001/002`: löylypilvi
 saunan ovesta. Neljä aksentoitua terssiä: neljä pisaraa tukasta veteen, neljä rengasta. `subito_p_001`: talon ikkunaan syttyy valo,
