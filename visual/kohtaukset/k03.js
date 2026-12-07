@@ -314,7 +314,7 @@ function piirra(K, t, S, V) {
     // --- voimat ja vaiheet (kaikki cuesta tai kanavasta) ---
     const m = smooth(V.tM, V.tA3, t) * (1 - smooth(V.tB1, V.tB1 + 1.0, t));                      // ajossa: nousee pyörälle / astuu pois
     const irti = smooth(V.k5.t - 1.0, V.k5.t, t) * (1 - smooth(V.dim6.alku - 0.9, V.dim6.alku + 0.2, t));   // 1 täsmälleen korkea_askel_005:ssä
-    const huuto = smooth(V.k5.t - 0.15, V.k5.t + 0.25, t) * (1 - smooth(V.tas5.alku - 0.2, V.tas5.alku + 0.8, t));
+    const huuto = smooth(V.k5.t - 0.15, V.k5.t + 0.35, t) * (1 - smooth(V.tas5.alku + 0.9, V.tas5.alku + 1.9, t));
     const seisten = smooth(V.tSeiso - 0.2, V.tSeiso + 0.7, t) * (1 - smooth(V.tIstu - 0.3, V.tIstu + 0.6, t));
     const jarru = smooth(V.f2.alku - 0.1, V.f2.alku + 0.5, t) * (1 - smooth(V.f2.loppu, V.f2.loppu + 0.7, t));
     const kortti = smooth(V.f1.alku, V.f1.loppu, t) * (1 - smooth(V.tDn0, V.b8.t, t));
@@ -348,12 +348,13 @@ function piirra(K, t, S, V) {
     ajaa.s1 += -7 * seisten + 5 * seisten * poljinFaasi - 14 * jarru;
     ajaa.s2 += -16 * seisten - 10 * jarru;
     ajaa.kaula += -14 * seisten;
-    ajaa.paa += 4 * seisten + paaMel - 8 * huuto;
+    ajaa.paa += 4 * seisten + paaMel - 12 * huuto;
+    ajaa.nousu = 0.6 * huuto;   // rintakehä auki
     ajaa.ilme = ilmeMix(ajaa.ilme, 'uhma', 0.45 * seisten);
     if (huuto > 0.001) {
       const il = { ...ajaa.ilme };
-      il.suuAukko = lerp(il.suuAukko, 1.0, huuto); il.suuLeveys = lerp(il.suuLeveys, 0.7, huuto); il.leukaAlas = lerp(il.leukaAlas ?? 0, 0.85, huuto);
-      il.suuKaari = lerp(il.suuKaari, 0.2, huuto); il.luomiAukko = lerp(il.luomiAukko, 0.9, huuto); il.kulmaSisa = lerp(il.kulmaSisa, 0.3, huuto);
+      il.suuAukko = lerp(il.suuAukko, 1.0, huuto); il.suuLeveys = lerp(il.suuLeveys, -0.1, huuto); il.ylahuuliNosto = lerp(il.ylahuuliNosto ?? 0, 0.6, huuto); il.leukaAlas = lerp(il.leukaAlas ?? 0, 0.85, huuto);
+      il.suuKaari = lerp(il.suuKaari, -0.05, huuto); il.luomiAukko = lerp(il.luomiAukko, 0.9, huuto); il.kulmaSisa = lerp(il.kulmaSisa, 0.3, huuto);
       ajaa.ilme = il;
     }
     if (irti > 0.001) { ajaa.vT = [lerp(ajaa.vT[0], 80, irti), lerp(ajaa.vT[1], 8, irti), ajaa.vT[2]]; ajaa.vE = [lerp(ajaa.vE[0], -96, irti), lerp(ajaa.vE[1], 18, irti), ajaa.vE[2]]; }
@@ -453,11 +454,11 @@ function piirra(K, t, S, V) {
     K.kaislat(c, { x0: x0v, x1: x1v, y: yt + 70, h: 190, n: Math.round((x1v - x0v) / 28), siemen: 14, taipuma: tuuliK(0.4) * 0.6, vari: P.kaisla });
   });
   // lähirungot vilahtavat ohi
-  for (const [D, vali, sd] of [[0.85, 160, 11], [0.74, 230, 17]]) K.taso(D, (c) => {
+  for (const [D, vali, sd, tod] of [[0.85, 520, 11, 0.8], [0.74, 640, 17, 0.7]]) K.taso(D, (c) => {
     const [x0v, x1v] = nakyva(D, 200), yb = yS(0.92) + 60;
     for (let i = Math.floor(x0v / vali); i <= Math.ceil(x1v / vali); i++) {
       const x = i * vali + vali * 0.7 * (hash(i * 2.3 + sd) - 0.5);
-      if (!metsassa(x, D) || hash(i * 4.9 + sd) > 0.75) continue;
+      if (!metsassa(x, D) || hash(i * 4.9 + sd) > tod) continue;
       runko(c, x, yb, 1400, 26 + 16 * hash(i * 6.1 + sd), 6 * tuuliK(0.5));
     }
   });
