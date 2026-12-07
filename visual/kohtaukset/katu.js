@@ -192,7 +192,23 @@ function talo(c, H, T) {
     const px = H.x + H.w * 0.18, py = yH + 8;
     suorak(c, px - 13, py - 42, 26, 50, valaise(P.kivi, T)); suorak(c, px - 16, py - 46, 32, 8, valaise(P.lumi, T));
     const s = T.savu || 0;
-    for (let i = 0; i < 6; i++) {
+    const vSavu = Math.max(punaVoima(TS), TS.verho && TS.verho.alfa > 0 ? TS.verho.alfa : 0);
+    if (vSavu > 0) {   // verho päällä: pehmeä, tuulen venyttämä huntu (radiaaligradientit, ei erillisiä kiekkoja), yläreuna värjäytyy verhon valosta
+      const vs = valoSavy(TS), tuu = T.tuuli ?? 0.6, rc = rgb(valaise(P.savu, T));
+      for (let i = 0; i < 14; i++) {
+        const u = ((s * 0.22 + i / 14 + hash(H.x + i)) % 1);
+        const sx = px + u * 100 * tuu + 6 * Math.sin(u * 6 + i), sy = py - 50 - u * 130, r = 12 + 34 * u;
+        const a = 0.3 * Math.min(1, u * 6) * (1 - u) * (1 - u);
+        c.save(); c.translate(sx, sy); c.scale(1 + 1.6 * tuu * u, 0.7);
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+        g.addColorStop(0, `rgba(${rc[0]},${rc[1]},${rc[2]},${a})`); g.addColorStop(1, `rgba(${rc[0]},${rc[1]},${rc[2]},0)`);
+        c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
+        const g2 = c.createRadialGradient(0, -r * 0.45, 0, 0, -r * 0.45, r * 0.8);   // verhon valo yläreunassa
+        g2.addColorStop(0, `rgba(${vs.valo},${a * 0.9 * vSavu})`); g2.addColorStop(1, `rgba(${vs.valo},0)`);
+        c.fillStyle = g2; c.fillRect(-r, -r * 1.3, 2 * r, 2 * r);
+        c.restore();
+      }
+    } else for (let i = 0; i < 6; i++) {
       const u = ((s * 0.22 + i / 6 + hash(H.x + i)) % 1);
       const sx = px + u * 90 * (T.tuuli ?? 0.6) + 6 * Math.sin(u * 6 + i), sy = py - 50 - u * 150, r = 10 + 26 * u;
       c.globalAlpha = 0.35 * (1 - u); c.fillStyle = valaise(P.savu, T); c.beginPath(); c.ellipse(sx, sy, r, r * 0.7, 0, 0, 2 * Math.PI); c.fill();
@@ -537,7 +553,18 @@ export function piirraKatu(K, t, T) {
     K.taivas(c, { kaistat: kai });
     K.tahdet(c, { n: 160, siemen: 4, x0: -300, x1: 2220, y0: -250, y1: 560, vari: P.tahti, tuike: T.tuike || 0 });
   });
-  K.taso(32, (c) => K.kiekko(c, { x: 330, y: 160, r: 30, vari: P.kuu, kehat: [{ r: 3.2, vari: P.kuuKeha[0] }, { r: 2.0, vari: P.kuuKeha[1] }] }));
+  K.taso(32, (c) => {
+    // verho himmentää kuun tasaisesti (sama arvo kuin verhon voimakkuus); kuu jää verhon taakse pehmeäksi valoksi, kehä häipyy
+    const vk = clamp(Math.max(punaVoima(T), T.verho && T.verho.alfa > 0 ? T.verho.alfa : 0), 0, 1);
+    if (vk <= 0) { K.kiekko(c, { x: 330, y: 160, r: 30, vari: P.kuu, kehat: [{ r: 3.2, vari: P.kuuKeha[0] }, { r: 2.0, vari: P.kuuKeha[1] }] }); return; }
+    const h = 1 - vk, q = rgb(P.kuu), a0 = c.globalAlpha;
+    if (h > 0.01) {
+      c.globalAlpha = a0 * h * h; K.kiekko(c, { x: 330, y: 160, r: 30, vari: P.kuu, kehat: [{ r: 3.2, vari: P.kuuKeha[0] }, { r: 2.0, vari: P.kuuKeha[1] }] });
+    }
+    const g = c.createRadialGradient(330, 160, 0, 330, 160, 70);
+    g.addColorStop(0, `rgba(${q[0]},${q[1]},${q[2]},${0.5 * vk})`); g.addColorStop(0.4, `rgba(${q[0]},${q[1]},${q[2]},${0.22 * vk})`); g.addColorStop(1, `rgba(${q[0]},${q[1]},${q[2]},0)`);
+    c.globalAlpha = a0; c.fillStyle = g; c.fillRect(230, 60, 200, 200);
+  });
   K.taso(30, (c) => (T.verho && T.verho.uusi ? verhot : verho)(c, T));
   // kaukainen metsä ja kirkontorni
   K.taso(8, (c) => K.metsanreuna(c, { x0: -1500, x1: 3400, y: yS(8) + 4, h: 70, siemen: 3, vari: valaise(P.kauko, T), valoVari: valaise('#2C3E72', T), valo: 3 }));
