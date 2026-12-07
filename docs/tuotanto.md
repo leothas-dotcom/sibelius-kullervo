@@ -818,3 +818,7 @@ Päätökset:
 
 ### K17 v3 (tuottajan tarkastus 7.12.): EI HYVÄKSYTTY
 - Rakenne ja ankkurit kunnossa (kahlaus iskuissa, aihe_F_1–3 nousut, t13 kortti ja kaupunki, pudotus_004), korttirituaali luettava. Mutta: huipentuma laimea (kävelee tasaisella, huuto kävelyasennossa, kaupunki on talorivi samalla tasolla eikä valot alhaalla laaksossa), myrsky on muutama nauha, lumi ohutta, lumilippoja ei näy, kyykky 598 s liikkumaton 2 s, porot pöydän muotoisia laatikoita, kuva kalpea ja litteä. Korjauskierros samalle agentille (v4), viisi kohtaa.
+
+### K16 v3 (tuottajan tarkastus 7.12., omat stillit runs/kortti/k16v3c): HYVÄKSYTTY POHJAKSI
+- Toimii: kantaa halot, polvistuu pesän ääreen, tikku syttyy ja sammuu fermaateissa, puhaltaa, tuli syttyy `ritardando_007`, valo kasvoilla tulee tulesta, lämmittelee käsiä, lopussa ikkuna ja ovi lämpiminä. Selvä teko ja tunne.
+- Viat: ulkokuva on tyhjä valkoinen taso (ei K05:n rantaa, järveä, laituria eikä metsää; lintumaiset pilviviivat), siirtymät ovessa ovat ristihäivytyksiä joissa haamukuva, puhallus on pinottuja valkoisia palloja, loppukuvassa savu ei näy, sisällä sama polviasento noin 35 s. Korjauskierros tuoreelle agentille (v4).
