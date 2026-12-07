@@ -43,6 +43,9 @@
 //   neljä pisaraa + neljä rengasta                              | S.ev.aksentit selva, subito_f_002+1 .. subito_p_001 (103.17, 103.68, 104.08, 104.89) | putoaminen g=1680, rengas 1.8 s
 //   pisara + rengas (tai roiske laiturille)                     | pizz_ehdokas_005 (109.44), _006 (113.25)    | kuten yllä
 //   ikkunaan syttyy valo, valo veteen                           | subito_p_001                                | 0.35 s nousu
+//   nousu istumasta (paino eteen, käsi tukee, jalat laiturin kannelle, ojentuu) | subito_p_001 -0.25 s .. cb[0] (1. paluuaskeleen jousiaksentti) -0.15 s | smooth-vaiheet, 1.2 s
+//   kääntyminen (kaanto kiertyy nousun aikana, suunta vaihtuu 90 % kohdalla)    | sama väli, 0.15..0.9 osuus; kävelysekoitus sen jälkeen cb[0]-0.1 s:ään | smooth
+//   ensimmäinen askel paluukävelyssä                                            | jousiaksentti cb[0] (106.72)                    | smooth 0.3 s ennen kontaktia
 //   hän vaikenee, suu sulkeutuu                                 | subito_p_001                                | 0.4 s
 //   silmät kiinni lopussa                                       | fermaatti_006 (8 s)                         | 0.8 s sisään, 2 s sulkeutuminen
 //   (tempo_epavarma_003/004, korkea_askel_009, aksentti_B_033/034: kiilto ja kaislat orkesterikanavasta, ei omaa esinettä)
@@ -256,7 +259,7 @@ export function teeSauna(M) {
     V.paluu = cb; V.Nb = (t) => nSum(cb, t);
     // nousu: alkaa 0.25 s ennen subito_p_001:tä (paino eteen, käsi laiturille), pystyssä ennen ensimmäistä askelta (jousiaksentti cb[0]) ~1.2 s
     V.tNousu0 = tVaik - 0.25; V.tNousu1 = (cb.length ? cb[0] : tVaik + 1.5) - 0.15;
-    V.tKaanto = V.tNousu0 + 0.78 * (V.tNousu1 - V.tNousu0);       // suunnan vaihto (kaanto on silloin jo kiertynyt)
+    V.tKaanto = V.tNousu0 + 0.9 * (V.tNousu1 - V.tNousu0);       // suunnan vaihto (kaanto on silloin jo kiertynyt)
     V.xPaluu = (t) => FIG.x - STEP * V.Nb(t);
     V.xe = FIG.x - STEP * cb.length;
     // keinahdus: fermaatit + pitkät sävelet, joiden aikana torvi soi
@@ -351,19 +354,19 @@ export function teeSauna(M) {
     if (t < V.tNousu1) {                                          // nousu: paino eteen, käsi tukee, jalat alle, ojentuu; kääntyminen kesken nousun
       const f = clamp((t - V.tNousu0) / (V.tNousu1 - V.tNousu0), 0, 1);
       const sit = sitPose(V, t), st = standPose(V, t);
-      const g = smooth(0.35, 0.95, f), ey = smooth(0.2, 0.6, f), ex = smooth(0.45, 0.7, f), ez = smooth(0.5, 1, f);
+      const g = smooth(0.35, 0.95, f), ey = smooth(0.15, 0.5, f), ex = smooth(0.36, 0.62, f), ez = smooth(0.5, 1, f);
       const a = smooth(0, 0.38, f) * (1 - smooth(0.5, 0.9, f));   // eteenkallistus
       const p = sekoitaAsento(sit, st, g);
       p.lx = lerp(sit.lx, st.lx, smooth(0.3, 0.8, f)) + 0.45 * a;
       p.ly = lerp(sit.ly, st.ly, ez);
       p.s1 = lerp(sit.s1, st.s1, g) + 30 * a; p.s2 = lerp(sit.s2, st.s2, g) + 40 * a; p.kaula = lerp(sit.kaula, st.kaula, g) + 18 * a;
       const lift = 0.55 * Math.sin(Math.PI * ex);                  // jalat nostetaan laiturin reunan yli ja tuodaan alle
-      p.jE = sit.jE.map((v, i) => lerp(v, st.jE[i], ex) + (i === 1 ? lift : 0)); p.jT = sit.jT.map((v, i) => lerp(v, st.jT[i], ex) + (i === 1 ? lift * 0.8 : 0));
+      p.jE = sit.jE.map((v, i) => lerp(v, st.jE[i], ex) + (i === 1 ? lift : 0) - (i === 0 ? 0.7 * Math.sin(Math.PI * ex) : 0)); p.jT = sit.jT.map((v, i) => lerp(v, st.jT[i], ex) + (i === 1 ? lift * 0.8 : 0) - (i === 0 ? 0.7 * Math.sin(Math.PI * ex) : 0));
       // lähikäsi tukee laiturin kanteen (kansi pysyy paikallaan: kämmenen y laskee kehon noustessa), irtoaa kun jalat ovat alla
       const tuki = [0.15, DECK_REL - 1.55 * ey, 0, 1], rel = smooth(0.4, 0.62, f);
       p.ikE = mix4(mix4(sit.ikE, tuki, smooth(0, 0.3, f)), st.ikE, rel); p.kE = lerp(sit.kE, st.kE, rel);
       const y = lerp(YF, yD, ey), x = V.xPaluu(t);
-      const kaanto = lerp(sit.kaanto, -0.62, smooth(0.35, 0.78, f));
+      const kaanto = lerp(sit.kaanto, -0.62, smooth(0.15, 0.9, f));   // kiertyy koko ojentumisen ajan (~0.9 s)
       if (t < V.tKaanto) return { x, y, suunta: 1, pose: { ...p, kaanto } };
       const w = smooth(V.tKaanto, cb.length ? cb[0] - 0.1 : V.tNousu1, t);
       return { x, y, suunta: -1, pose: { ...sekoitaAsento(p, { ...kavely(0.5 * V.Nb(t)), talvi: 0 }, w), kaanto: 0.62 } };
