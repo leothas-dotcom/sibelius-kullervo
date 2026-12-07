@@ -1434,3 +1434,12 @@ kortin etureuna pitopaikassa ja työntö (aksentti_B_256 −0,5 … subito_f_029
 soikio + hartiat + 6 px:n viivakäsi). Nyt oikea pieni hahmo: tukka, kasvot (silmät, hymy joka kasvaa käden noustessa), villapaita kauluksineen, hiha ja
 kämmen neljällä sormella ja peukalolla, huoneen lämmin reunavalo poskella; pää kynttilän yläpuolella ja puitteen vieressä. Nähty rajauksesta 758 s
 (`runs/kortti/p43i/lapsi.png`). Muita taustahahmoja: K02:n soutaja on värillinen (ei muutettu).
+
+**P43/5 tehty (K01 kortin kädet).** Syy: peukalo oli pystyssä kortin reunan VIERESSÄ (kärki ei yltänyt kortille), joten käsi ei pitänyt korttia.
+Korjaus `kortti_esine.js` (kadetV3): peukalo lähtee kämmenen reunalta kortin ulkopuolelta ja lepää viistosti (50–66°) kortin päällä, vasen ruudun 1
+päällä (käsikirjoitus: "peukalo puristaa ruutua 1"); peukalo 1,4× leveämpi ja pidempi suhteessa hihaan; peukalonhanka seuraa. Nähty 2,0 s ja 3,4 s
+täysikokoisina (`runs/kortti/p43j/`).
+
+**P43-jonon tila 8.12.:** tehty 12–13, 9–10, 7, 6, 8, 14, 1, 11, 4, 3, 5. **Tekemättä: P43/2 käsien yleiskorjaus** (`keho.js` piirraKasi: ranteen
+kiertorajat, vasen/oikea käsi, peukalon puoli) kaikissa kohtauksissa; tunnetut kohdat: K21 luukun kädet (744–746 s), K10 levitetyt kädet (285–296 s),
+K05 pyyhkeen nyrkit. Tulkinnat, jotka Nikon pitää vahvistaa: P43/6 (pizzicatot = K13 388–398 s) ja P43/3 (taustahahmo = K21:n ikkunan lapsi).

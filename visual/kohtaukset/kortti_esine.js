@@ -341,11 +341,11 @@ function kadetV3(c, W, H, vaihe, puristus) {
     if (vaihe === 'taka') { hiha(); continue; }
     // peukalo: pysty, kallistuu 15-25 astetta kortin keskelle päin; yksi nivel (kärkijakso kääntyy 10 astetta lisää sisäänpäin).
     // vasen ja oikea eivät ole identtisiä: kulma +5 astetta ja pituus -5 % oikealla.
-    const rad = PI / 180, th1 = (s < 0 ? 14 : 19) * rad, th2 = th1 + 10 * rad, Lt = s < 0 ? 82 : 82 * 0.95, puri = puristus * W * 0.012;
-    const B = [28 - puri, 190];                                    // tyvi (peukalon juuri kämmenen reunalla, kortin ulkopuolella)
+    const rad = PI / 180, th1 = (s < 0 ? 50 : 54) * rad, th2 = th1 + 12 * rad, Lt = s < 0 ? 132 : 132 * 0.95, puri = puristus * W * 0.012;
+    const B = [40 - puri, 240];   // (Niko P43/5: peukalo lepää KORTIN PÄÄLLÄ viistosti sisään-ylös, ei kortin reunan vieressä)                                    // tyvi (peukalon juuri kämmenen reunalla, kortin ulkopuolella)
     const d1 = [-sin(th1), -cos(th1)], d2 = [-sin(th2), -cos(th2)];  // (d, y): sisäänpäin ja ylös
     const S1 = [B[0] + d1[0] * 0.55 * Lt, B[1] + d1[1] * 0.55 * Lt], S2 = [S1[0] + d2[0] * 0.45 * Lt, S1[1] + d2[1] * 0.45 * Lt];
-    const w0 = 36, w1 = 32, w2 = 29;                               // tyvi : kärki = 1,24
+    const w0 = 52, w1 = 46, w2 = 41;                               // tyvi : kärki = 1,24
     const dm = [d1[0] + d2[0], d1[1] + d2[1]], lm = Math.hypot(dm[0], dm[1]);
     const nrm = (d) => [d[1], -d[0]];
     const n1 = nrm(d1), nm = nrm([dm[0] / lm, dm[1] / lm]), n2 = nrm(d2);
@@ -365,11 +365,11 @@ function kadetV3(c, W, H, vaihe, puristus) {
     };
     const hanka = (dx, dy) => {                                    // peukalonhanka -> pehmeä kaari kämmenen ulkoreunaan -> kapenee ranteeseen (hihan alle)
       const u = sivuPts(1, 0).ylos[0], p = (a, b) => P(a + dx, b + dy);
-      c.beginPath(); c.moveTo(...P(-10, 148));
-      c.lineTo(...p(30, 150)); c.lineTo(...p(u[0], u[1]));
-      c.bezierCurveTo(...p(u[0] + 7, u[1] + 20), ...p(76, 200), ...p(76, 222));
-      c.bezierCurveTo(...p(76, 238), ...p(66, 246), ...p(58, 252));
-      c.lineTo(...p(50, 310)); c.lineTo(...P(-10, 310)); c.closePath();
+      c.beginPath(); c.moveTo(...P(-10, 188));
+      c.lineTo(...p(30, 190)); c.lineTo(...p(u[0], u[1]));
+      c.bezierCurveTo(...p(u[0] + 12, u[1] + 6), ...p(78, 232), ...p(78, 258));
+      c.bezierCurveTo(...p(78, 276), ...p(68, 286), ...p(60, 292));
+      c.lineTo(...p(52, 350)); c.lineTo(...P(-10, 350)); c.closePath();
     };
     const iho = (v, dx, dy) => {
       c.fillStyle = v;
@@ -398,6 +398,6 @@ function kadetV3(c, W, H, vaihe, puristus) {
     // kämmenen/peukalonhangan taite
     c.strokeStyle = 'rgba(150,100,76,0.40)'; c.lineWidth = max(1.4, W * 0.0022);
     c.save(); c.beginPath(); c.rect(s > 0 ? E : -E - 1200, -1200, 1200, 3600); c.clip();
-    c.beginPath(); c.moveTo(...P(8, 178)); c.quadraticCurveTo(...P(40, 196), ...P(54, 232)); c.stroke(); c.restore();
+    c.beginPath(); c.moveTo(...P(8, 226)); c.quadraticCurveTo(...P(38, 240), ...P(54, 276)); c.stroke(); c.restore();
   }
 }
