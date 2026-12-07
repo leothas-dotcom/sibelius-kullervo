@@ -1214,3 +1214,7 @@ Hyvää: varjo alkaa jaloista ja seuraa rinnettä, ei mustaa ellipsiä; koko ruu
 Puutteet → pieni jatko: (1) lauma häipyy läpinäkyväksi (alfa) – porot eivät saa haihtua, niiden pitää kävellä pois; (2) saumassa K08:n sininen vaivaiskoivu, kivet ja tuuliviirut ilmestyvät tyhjästä päivänvaloon; (3) koko kohtauksen arkkeja 161–191 s ei ole tehty eikä katsottu (kasvolähikuva, porojen reaktiot 22 iskuun tarkastamatta kuvista); (4) ankkuritaulukosta puuttuu rivejä.
 K08-agentille sauman vastapuoli (kamerasuodin tP:stä, aurinko ja paletti jatkavat K07:n lopusta, uudet elementit eivät pomppaa).
 Pohja commitoitu ennen jatkoa.
+
+**K08 alkusauma – tuottajan arvio (7.12. klo 19.50; `runs/kortti/k08p27/arkki_alku_01.jpg`, 21 ruutua, katsottu itse):**
+Hyväksytty K08:n puolelta: ensikuva on K07:n loppukamera, aurinko laskee ja paletti liukuu portaattomasti yöhön, pensaat ovat ruskan värissä päivänvalossa ja sinistyvät yön mukana, lumi ja tuuliviirut alkavat vähitellen. Ankkuritaulukko päivitetty.
+Tarkistettava, kun K07:n jatko on valmis: K07:n viimeinen ruutu vastaan K08:n ensimmäinen (esineiden paikat), ja liikkeessä ruutujen 12→13 kohta (maan valoreuna ja puut oikealla).
