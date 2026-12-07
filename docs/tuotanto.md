@@ -800,3 +800,7 @@ Päätökset:
 ### K14 v4 (tuottajan tarkastus 7.12.)
 - Korttirituaali nähty (417,6): kortti luettava, ruutu 7 korostettu, kädet pitävät kortista. HYVÄ.
 - Ei vielä kunnossa: (1) ohitusasento on marssimainen ja polvi nousee liikaa, ja 434,6:ssa kengät ovat yhä pinossa ja jalat ristissä; (2) huivin päät ovat kaksi vartalon mittaista vaakasuoraa lonkeroa; (3) halkeamia on liikaa rinnakkain ja ne ovat salamamaista sahalaitaa. Korjauskierros samalle agentille.
+
+### K15 v4 (tuottajan tarkastus 7.12.)
+- Korjattu ja nähty: vastarannan valo on nyt kulkusuunnassa vasemmalla (448,6 ja 470,0), kupolipilvet pois, pehmeät pilvikerrokset, keskialan saaret ja kuuset, laituri pois. Hyväksytty pohjaksi.
+- Auki: (1) polvillaan ele on yhä pieni: tiheässä sarjassa 2 s näyttää lähes samalta, pää pysyy alhaalla eikä katse nouse valoon näkyvästi; (2) halkeama on paksu musta sarjakuvaviiva; (3) suorakulmaiset lumiviirut ja isot kaksoisympyrä-hiutaleet hahmon vieressä; (4) hengityshöyry ei erotu.
