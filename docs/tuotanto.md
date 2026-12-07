@@ -636,3 +636,11 @@ Tuottajan päätös ja toteutus (7.12.2026):
 - Pöllö: keilassa selvä ja peittävä (t259.4). Keilan ulkopuolella tumma tummalla; silmät näkyvät neljänä pisteenä (t259.7), syy
   todennäköisesti aliruutujen (ali=2) kaksoisvalotus nopeassa lennossa. Avoin: tarkistetaan liikkeestä, himmennetään silmät lennossa jos häiritsee.
 - Liikettä ei ole katsottu videona. Ennallaan: laskevan oboen cue on välitys (`dim_aalto_020`), oksat karkeita.
+
+### K10 v3 (tuottaja katsoi 7.12.: kontaktiarkki 268–288 s, t286.7, t298.5, t301.9) – HYVÄKSYTTY perusta
+- Toteutuu: tasapainoilu lankuilla kädet levällään, suo muuttuu mustaksi peiliksi urkupisteellä, peilikuva myöhässä (kaanon),
+  lankut pettävät subito f -cueissa kuudella eri tavalla, putoaa polvia myöten ja ponnistaa ylös, märkä kortti esiin lopussa.
+- Avoimet (tuottajan näkemät): puolikuva 280,5–284 s on lähes paikallaan (T-asento kuudessa peräkkäisessä ruudussa: lähellä kuollutta
+  hetkeä, tarvitsee näkyvän teon, esim. horjahdus ja katse alas fermaateilla); t286.7 jalat menevät ristiin lankun kanssa;
+  kortti lopussa pieni ja rinnalla (ei rituaalia peukalolla); lankkua 6 (kelluu pois) ei ole nähty; liikettä ei katsottu videona.
+- Data: soitinkanavat tuttissa nollassa → sidottu cueihin; melodiakerros arvio.
