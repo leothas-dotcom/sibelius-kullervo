@@ -807,3 +807,8 @@ Päätökset:
 
 ### K14 v5 (tuottajan tarkastus 7.12.): kävely ja huivi HYLÄTTY
 - Halkeamat nyt hyvät (yksi päähalkeama, loivat mutkat). Oma kävelyfunktio `kavelyK` teki kävelystä varpaillaan hyppelyä ja huivin päistä jäykkiä pikselilevyjä repun päälle. Päätös: oma kävely ja omat huivin päät pois, tilalle keho.js:n vakiokävely täsmälleen kuten K15:ssä (hyväksytty). Tuore agentti (v6). Oppi: jalkojen päällekkäisyys ohitushetkellä profiilissa ei ole vika; älä tilaa siihen korjausta.
+
+### K15 v5 (tuottajan tarkastus 7.12.): HYVÄKSYTTY
+- Polvijakso on nyt tarina (kontaktiarkki 464–479 s): kaatuu, tunnustelee jäätä, varjostaa silmiä ja katsoo valoon, yrittää nousta, puuska painaa alas, nousee ja puskee. Halkeama ohut ja loiva, viirut ja kiekot pois.
+- Tuottajan oma korjaus: hengityshöyry oli tumma laikku pään yllä (oma tilaukseni "tummempi" meni yli), vaalensin sävyn (178,192,204). Ei vielä nähty kuvasta.
+- Auki viimeistelyyn: varjostava käsi on kämmen ylöspäin otsan vieressä (ei aivan varjosta), alasmeno 471,4–472 nopea.

@@ -52,6 +52,21 @@ const JALKI_T = 7.0, PUUSKU_T = 0.7, HOYRY_T = 2.0;
 const TALVI = 0.6;
 const PER = 2800;                                // jään viirujen ja kinosten toistojakso (maailman X)
 
+function lens(c, x, y, l, h) { c.beginPath(); c.moveTo(x - l / 2, y); c.quadraticCurveTo(x, y - h, x + l / 2, y); c.quadraticCurveTo(x, y + h, x - l / 2, y); c.fill(); }   // kapeneva viiru
+// pehmeät hiutaleet (K.lumi piirtää kovareunaisia kiekkoja): isot hiutaleet sumeina, pienet pisteinä; deterministinen
+function lumiPehmea(c, o) {
+  const { t = 0, n = 200, siemen = 1, tuuli = 0, nopeus = 60, x0 = 0, x1 = 1920, y0 = 0, y1 = 1080, koko = 3, vari } = o;
+  const W = x1 - x0, H = y1 - y0, sc = c.getTransform().a;
+  for (let i = 0; i < n; i++) {
+    const a = hash(siemen + i * 1.7), b = hash(siemen * 3 + i * 2.3), sz = koko * (0.5 + hash(i * 5.1 + siemen));
+    const v = nopeus * (0.6 + 0.8 * a) * (sz / koko);
+    const yy = y0 + ((((b * H + v * t) % H) + H) % H), xx = x0 + ((((a * W + tuuli * v * t + 12 * Math.sin(t * (0.5 + a) + i)) % W) + W) % W);
+    if (sz * sc > 5) {
+      const r = sz * 1.5, g = c.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, 'rgba(245,247,246,0.55)'); g.addColorStop(1, 'rgba(245,247,246,0)'); c.fillStyle = g; c.fillRect(xx - r, yy - r, 2 * r, 2 * r);
+    } else { c.fillStyle = vari; c.beginPath(); c.arc(xx, yy, sz, 0, 6.2832); c.fill(); }
+  }
+}
 const P = {   // paletti: lumivalkoinen, jäänharmaa, teräksensininen varjo, musta havu, kuivan kaislan khaki
   tausta: '#0F1317',
   taivas: ['#AEBAC2', '#CFD6DA', '#E9EAE5'], aurinko: '#FFFDF6', kehat: ['#F1F1EC', '#E5E8E5'],
@@ -62,7 +77,7 @@ const P = {   // paletti: lumivalkoinen, jäänharmaa, teräksensininen varjo, m
   jaa: ['#4A545D', '#B3BEC5', '#C6CED3', '#DAE0E2', '#EAEDEE'], viiruValo: 'rgba(255,255,255,0.75)', viiruTumma: 'rgba(80,95,108,0.35)',
   kansi: '#EDF0EF', kansiV: '#AAB4BA', kylki: '#252B31', tolppa: '#1B2025', rako: '#B9C2C7',
   vene: '#3A444E', veneV: '#252C33', veneP: '#2B3239', lumi: '#F5F7F6', lumiV: '#B7C2C8',
-  kaisla: '#262B2F', kaisla2: '#716D5F', verho: '#E2E6E7', halkeama: '#0A0D10',
+  kaisla: '#262B2F', kaisla2: '#716D5F', verho: '#E2E6E7', halkeama: '#3A4752',
   mokki: '#59626A', mokkiV: '#38414A', mokkiKatto: '#EDF1F1', mokkiKattoV: '#AEB8BE', mokkiNurkka: '#C5CCD0',
 };
 
@@ -117,13 +132,13 @@ function valmistele(S) {
   const dim = S.cue('dim_kaari_002');                                   // diminuendo: pyry heikkenee -> katse nousee valoon
   const gust = b(6);                                                    // isku ennen A_045:tä: puuska painaa hänet takaisin
   const yritys = (t) => smooth(b(5) - 0.05, b(5) + 0.6, t) * (1 - smooth(gust - 0.05, gust + 0.55, t));   // yksi nousuyritys
-  const polviK = (t) => polvi(t) * (1 - 0.5 * yritys(t));              // asennon polvi-vaihe (liike käyttää polvi:ta)
+  const polviK = (t) => polvi(t) * (1 - 0.58 * yritys(t));              // asennon polvi-vaihe (liike käyttää polvi:ta)
   const katse = (t) => smooth(dim.alku, dim.alku + 0.9, t) * (1 - smooth(gust, gust + 0.7, t));   // pää ylös vastarannan valoon
   const tunnusteluSiirto = [-0.2, 0.1, -0.15, 0.05];                    // käden otekohta halkeamaa pitkin per isku (kuvan x, pään mittoina)
   const kasiX = (t) => 1.62 + tunnusteluSiirto.reduce((s, d, i) => s + (d - (i ? tunnusteluSiirto[i - 1] : 0)) * smooth(b(1 + i) - 0.1, b(1 + i) + 0.45, t), 0);
   const kasiPaine = (t) => S.ennakoi([b(1), b(2), b(3), b(4)], t, { ennen: 0.15, jalkeen: 0.35, muoto: 'kosini' });
   const xShore = hx(tKertaus) - 960;                                    // vastaranta on kulkusuunnan päässä (maailman X)
-  return { tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, lumiAika, taso, tuuliH,
+  return { katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, lumiAika, taso, tuuliH,
     fas, polvi, polviK, katse, kasiX, kasiPaine, yritys, gust, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t), xShore };
 }
 
@@ -155,7 +170,12 @@ function asento(V, t, S) {
     Object.assign(a, k);
     // katse nousee valoon (dim_kaari_002): pää ja kaula suoristuvat, rinta aukeaa
     const ka = V.katse(t) * smooth(0.2, 0.6, kn);
-    a.paa -= 30 * ka; a.kaula -= 34 * ka; a.s2 -= 14 * ka; a.s1 -= 5 * ka;
+    a.paa -= 56 * ka; a.kaula -= 64 * ka; a.s2 -= 66 * ka; a.s1 -= 30 * ka; a.lx = (a.lx || 0) - 0.2 * ka;
+    // käsi irtoaa polvelta ja varjostaa silmiä pyryltä (katseen ajan), nojaa sitten jäähän nousuyrityksessä
+    const pr0 = smooth(V.katse0 + 0.5, V.gust, t) * ka;   // koko katseen ajan hidas kohoaminen: selkä suoristuu vielä, käsi etenee valoa kohti
+    a.s2 -= 8 * pr0; a.s1 -= 3 * pr0; a.paa -= 4 * pr0; a.lx -= 0.15 * pr0; a.ly = (a.ly || 0) + 0.25 * pr0;
+    const sh = ka * (1 - V.yritys(t));
+    a.ikE = [lerp(1.4, 0.95, sh), lerp(2.2, 5.0 - 0.7 * pr0, sh), lerp(70, 105, sh), smooth(0.5, 0.95, kn)];
     // pyry painaa: tuulen taso painaa hartioita; puuska (isku ennen A_045:tä) lyö takaisin alas ja horjauttaa
     const pr = S.ennakoi([V.gust], t, { ennen: 0.1, jalkeen: 0.9, muoto: 'kosini' });
     a.s2 += 6 * kn * clamp(V.tuuliH(t), 0, 1) + 12 * kn * pr; a.paa += 10 * pr * kn; a.kaula += 8 * pr * kn;
@@ -221,7 +241,7 @@ function piirra(K, t, S, V) {
   // lumihiutaleet: maailmaan ankkuroitu jaksollinen kenttä (kaksi laattaa), ei kameran mukana
   const lumi = (D, n, siemen, koko, nopeus) => K.taso(D, (c) => {
     const xc = 960 + (K.P[0] - 960) / D, W = 2800, a0 = Math.floor((xc - 960) / W) * W;
-    for (let k = 0; k < 2; k++) K.lumi(c, { t: lumiT, n, siemen, tuuli: 2.2, nopeus, koko, vari: P.lumi, x0: a0 + k * W, x1: a0 + (k + 1) * W, y0: -150, y1: 1200 });
+    for (let k = 0; k < 2; k++) lumiPehmea(c, { t: lumiT, n, siemen, tuuli: 2.2, nopeus, koko, vari: P.lumi, x0: a0 + k * W, x1: a0 + (k + 1) * W, y0: -150, y1: 1200 });
   });
 
   // tuulen vetämät lumiviirut (pyry): maailmaan ankkuroitu jaksollinen kenttä; pituus ja määrä seuraavat orkesteria
@@ -277,12 +297,12 @@ function piirra(K, t, S, V) {
         const Xm = ((X + PER / 2) % PER + PER) % PER - PER / 2;
         const kier = Math.round((camX - Xm) / PER);
         const x = K.p3(Xm + PER * kier, 0, D)[0], l = (60 + 140 * hs) * (0.5 + 0.7 * amp) * k;
-        c.fillStyle = j % 2 ? P.viiruTumma : P.viiruValo; c.fillRect(x - l / 2, y - pak / 2, l, pak);
+        c.fillStyle = j % 2 ? P.viiruTumma : P.viiruValo; lens(c, x, y, l, pak * 1.4);
       }
       const hw = (20 + 30 / D) * Math.min(k, 3) * 0.5;
       const hs = hash(i * 13.3);
       c.fillStyle = P.aurinko; c.globalAlpha = 0.45;
-      c.fillRect(sx + (hs - 0.5) * hw - hw * 0.4, y - pak * 0.6, hw * 0.8, pak * 1.2); c.globalAlpha = 1;
+      lens(c, sx + (hs - 0.5) * hw, y, hw * 0.8, pak * 1.4); c.globalAlpha = 1;
     }
   });
 
@@ -360,19 +380,21 @@ function piirra(K, t, S, V) {
       const pts = [];
       for (let i = 0; i <= n; i++) {
         const v = i / n; if (v > osa) break;
-        const D = Math.exp(lerp(Math.log(Da), Math.log(Db), v)), X = lerp(Xa, Xb, v) + 70 * (hash(i * 3.1 + s) - 0.5) * (i ? 1 : 0);
-        if (K.nakyy(D)) pts.push(K.p3(X, 0, D));
+        const D = Math.exp(lerp(Math.log(Da), Math.log(Db), v));
+        // loivat epäsäännölliset mutkat (hitaat siniaallot), ei kulmikasta sahaa
+        const X = lerp(Xa, Xb, v) + 38 * (Math.sin(v * 7 + s) * 0.6 + Math.sin(v * 17 + s * 2.3) * 0.28) * Math.min(1, v * 6);
+        if (K.nakyy(D)) pts.push([...K.p3(X, 0, D), v]);
       }
       if (pts.length < 2) return;
       c.lineJoin = 'round'; c.lineCap = 'round';
-      for (let i = 1; i < pts.length; i++) {   // leveys kasvaa lähempänä (perspektiivi)
-        const q0 = pts[i - 1], q1 = pts[i], kk = (q0[2] + q1[2]) / 2;
-        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = Math.max(3, 7 * kk); c.beginPath(); c.moveTo(q0[0], q0[1] - 1.5); c.lineTo(q1[0], q1[1] - 1.5); c.stroke();
-        c.strokeStyle = P.halkeama; c.lineWidth = Math.max(1.8, 3.8 * kk); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke();
-      }
+      const lev = (q0, q1) => ((q0[2] + q1[2]) / 2) * (1 - 0.82 * Math.pow((q0[3] + q1[3]) / 2, 0.9));   // kapenee kärkeä kohti
+      c.strokeStyle = 'rgba(255,255,255,0.55)';   // vaalea reunus ensin kaikille osille (ei katkoja)
+      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.lineWidth = Math.max(1.6, 5.2 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1] - 1.2); c.lineTo(q1[0], q1[1] - 1.2); c.stroke(); }
+      c.strokeStyle = P.halkeama;
+      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.lineWidth = Math.max(0.8, 2.6 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
     };
-    haara(Xh - 20, 1.02, Xh - 1100, 3.4, 18, 1, u);
-    haara(Xh + 10, 1.02, Xh + 900, 2.6, 16, 7, smooth(0.2, 1, u));
+    haara(Xh - 20, 1.02, Xh - 1100, 3.4, 40, 1, u);
+    haara(Xh + 10, 1.02, Xh + 900, 2.6, 36, 7, smooth(0.2, 1, u));
     const w = t - V.jaa.t;
     if (w < HALKEAMA.poly) {   // lumipöly nousee halkeamasta
       const a = (1 - w / HALKEAMA.poly) * 0.8;
@@ -444,8 +466,8 @@ function piirra(K, t, S, V) {
       for (let j = 0; j < 3; j++) {
         const ag2 = Math.max(0, ag - 0.07 * j), ex = 1 - Math.exp(-ag2 / 0.3), tu = 1 - Math.exp(-ag2 / 0.6);
         const px = m0[0] - 2 - 40 * ex + 90 * (ag2 - 0.6 * tu) + 5 * j * ag2;
-        const py = m0[1] + 1 - 26 * ex - (46 + 8 * j) * ag2 * (0.85 + 0.15 * Math.sin(vaihe + j)) - 20 * ag2 * ag2, r = 4 + (9 + 4 * j) * ag2;
-        const g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(248,250,252,' + (al * (1 - 0.15 * j)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(248,250,252,0)');
+        const py = m0[1] + 1 - 26 * ex - (28 + 6 * j) * ag2 * (0.85 + 0.15 * Math.sin(vaihe + j)) - 10 * ag2 * ag2, r = 4 + (9 + 4 * j) * ag2;
+        const g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(178,192,204,' + (0.75 * al * (1 - 0.15 * j)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(178,192,204,0)');
         c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 6.2832); c.fill();
       }
     }
