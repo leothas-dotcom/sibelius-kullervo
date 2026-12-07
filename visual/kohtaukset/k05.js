@@ -1,52 +1,53 @@
-// k05 "Savusauna · elokuun ilta" – versio 3 (käsikirjoitus v3, K05). Kirjasto: visual/kortti.js, kortti: visual/kohtaukset/kortti_esine.js.
+// k05 "Savusauna · elokuun ilta" – versio 4 (käsikirjoitus v3, K05). Kirjasto: visual/kortti.js, kortti: visual/kohtaukset/kortti_esine.js.
 // Rakennin teeSauna(M) palvelee myös k16:ta (sama rajaus talvella; talvihaara on ennallaan). Käyttö: visual/index.html?kohtaus=k05
-// Miljöö, värit ja hahmon perusanimaatio ennallaan. Uutta (kesä): korttirituaali (ruutu 3), hän ui, sukeltaa ja nousee laiturille, huiskuttaa
-// tukkaa, LAULAA (käyrätorvi = hänen äänensä: suu auki torvikanavan ajan, pitkällä sävelellä keinahdus), terssin horjunta = vastarannan valo
-// lämpimästä kylmään ja takaisin ja pään kallistus, subito_f = löylypilvi saunan ovesta, neljä aksentoitua terssiä = neljä pisaraa tukasta
-// veteen ja neljä rengasta, subito_p_001 = ikkunaan syttyy valo, hän vaikenee ja huomaa lahjan (leipä ja pyyhe portailla), tremolo = höyry
-// värisee, hän ottaa pyyhkeen varovasti. Torvikanava ja melodia_f0 luetaan build/<data>/soitin.f32 ja melodia.f32 (alusta() lataa kerran;
-// seek pysyy puhtaana aikafunktiona).
+// Miljöö, värit ja hahmon perusanimaatio ennallaan. Kesä, tapahtumajärjestys (ei uintia): korttirituaali (ruutu 3 = savusauna) -> hän kävelee
+// laiturin päähän (askel per jousiaksentti) -> polvistuu, kauhoo vettä kasvoille kahdesti ja pudistaa päätä -> istuu reunalle jalat reunan yli ->
+// LAULAA (käyrätorvi = hänen äänensä: pää ylhäällä, suu auki torvikanavan mukaan, rinta nousee fraasin alussa, pitkällä sävelellä keinahdus) ->
+// terssin horjunta = vastarannan valo lämpö <-> kylmä ja pään kallistus -> subito_f = löylypilvi saunan ovesta -> neljä aksenttia = neljä
+// pisaraa märästä tukasta veteen ja neljä rengasta -> subito_p_001: ikkunaan syttyy valo, hän vaikenee, kääntää päänsä ja näkee penkin (leipä,
+// pyyhe; ne ovat selän takana alusta asti) -> nousee, kävelee penkille (askel per jousiaksentti), ottaa pyyhkeen varovasti (fermaatti_005),
+// tremolo = höyry värisee. Höyry ja löylypilvi ovat pehmeitä läpikuultavia kasoja (säteittäinen liukuväri), taipuvat samaan tuuleen kuin savu.
+// Torvikanava: S.kanava('kayratorvet'); melodia_f0 luetaan build/<data>/melodia.f32 (alusta() lataa kerran; seek pysyy puhtaana aikafunktiona).
 //
-// ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4) omilla riveillään:
+// ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4), jokainen liike omalla rivillään: liike | cue/kanava | muoto.
 //  KERROS 1 PULSSI JA RYTMI
-//   pää nyökkää ja alajalka heilahtaa, yksi per isku       | S.ev.iskut (laulun aikana tSing..subito_p_001)  | ennen 0.1, jälkeen 0.5 s, kosini
-//   höyryn värinän taajuus ja amplitudi                    | soitin.rytmi_tiheys (integroitu vaihe, taso)    | S.voima massa 1 kitka 2; amp 0.3/0.8 s
-//   uimarin vedon vaihe                                    | orkesteri_aanekkyys (V.vaihe, integroitu)       | S.voima massa 1.5 kitka 1
-//   pyyhkeen ote ja nosto alkavat                          | tahdin_alut (ensimmäinen >= dim_aalto_009)      | tulo -> fermaatti_005
+//   askel kohti laiturin päätä (3 askelta, kontakti aksentin hetkellä) | S.ev.aksentit jousiaksentti 91.01, 91.32 + pizz_ehdokas_003 | smooth 0.3 s ennen kontaktia
+//   pään nyökkäys ja jalan heilahdus laulun aikana              | S.ev.iskut (tSing..subito_p_001)            | ennen 0.1, jälkeen 0.5 s, kosini
+//   höyryn värinän taajuus ja amplitudi                         | soitin.rytmi_tiheys (integroitu vaihe, taso)| S.voima massa 1 kitka 2; amp 0.3/0.8 s
+//   askel kohti penkkiä (3 askelta)                             | jousiaksentit subito_p_001:n jälkeen (106.72, 108.05, 108.44) | smooth 0.3 s
+//   pyyhkeen ote ja nosto                                       | fermaatti_005 (kiinni), fermaatti_006 (tukalle) | 0.5 s ennen .. +0.35 s
 //  KERROS 2 MELODIA
-//   suun aukon leveys ja laulu                             | soitin.kayratorvet (torvi, mitattu 93-104 s)    | pehmennys 0.05/0.25 s; katkeaa subito_p_001 +0.4 s
-//   suun aukko nuotin korkeuden mukaan                     | melodia_f0 (MIDI), luotettavuus > 0.6           | 0.1/0.3 s
-//   vastarannan valo lämmin <-> kylmä (terssin horjunta)   | melodia_f0 (>=58 lämmin, <=57 kylmä; torven ollessa)| 0.12/0.5 s
-//   pään kallistus terssin mukana                          | melodia_f0 (sama), hitaampi                     | 0.25/0.7 s
-//   vastarannan valon kirkkaus + kaiku                     | soitin.kayratorvet (kaiku viive 0.6 s)          | 0.1/0.5 s
-//   katse lahjaan (pää kääntyy, silmät alas)               | subito_p_001 (alku)                             | smoothstep 1.0 s
+//   suun aukon leveys ja laulu                                  | soitin.kayratorvet (mitattu 93-104.5 s)     | pehmennys 0.05/0.25 s; katkeaa subito_p_001 +0.4 s
+//   suun aukko nuotin korkeuden mukaan                          | melodia_f0 (MIDI), luotettavuus > 0.6       | 0.1/0.3 s
+//   pää ylhäällä fraasien välissäkin                            | soitin.kayratorvet                          | 0.35/1.3 s
+//   rintakehä nousee fraasin alussa                             | torven nousu yli 0.5 (fraasiAlut)           | ennen 0.35, jälkeen 1.3 s, kosini
+//   vastarannan valo lämmin <-> kylmä, pään kallistus           | melodia_f0 (>=58 lämmin, <=57 kylmä)        | 0.12/0.5 s ja 0.25/0.7 s
+//   vastarannan valon kirkkaus + kaiku                          | soitin.kayratorvet (viive 0.6 s)            | 0.1/0.5 s
+//   katse penkille (pää kääntyy)                                | subito_p_001 (alku)                         | smoothstep 0.8 s
 //  KERROS 3 BASSO JA MAA
-//   vesi, kaislat, auringonsilta, savu piipusta            | orkesteri_aanekkyys (voima / taso)              | S.voima massa 1.5 kitka 1; kaislat jousi
-//   kamera tulee sisään ja vetäytyy                        | cresc_aalto_009 .. horn_alku .. dim_aalto_008 .. cresc_aalto_010 .. 1. aksentti | integroitu orkesteri_aanekkyys (massa 3 kitka 1.5)
-//   vesi laantuu, savu suoristuu, aallot vaimenevat        | dim_aalto_009 / pudotus_001 / matala_pois_002   | S.voima + S.pehmea 0.6/2.5
+//   vesi, kaislat, auringonsilta, savu piipusta                 | orkesteri_aanekkyys (voima / taso)          | S.voima massa 1.5 kitka 1; kaislat jousi
+//   kamera sisään, puolikuva, vetäytyy, laaja, seuraa penkille  | cresc_aalto_009 .. horn .. dim_aalto_008 .. cresc_aalto_010 .. 1. aksentti .. subito_p_001 .. fermaatti_005 | integroitu orkesteri_aanekkyys (massa 3 kitka 1.5)
+//   vesi laantuu, savu suoristuu                                | dim_aalto_009 / pudotus_001 / matala_pois_002 | S.voima + S.pehmea 0.6/2.5
 //  KERROS 4 SOITIN (kuka liikkuu)
-//   käyrätorvi = hän (suu, keinahdus, valo vastarannalla)  | soitin.kayratorvet                              | ks. yllä
-//   vaski-sforzato = kolme hiussivelyä (kuivaa tukkaa)     | S.ev.aksentit soitinlaji vaski-sforzato (3 ensimmäistä, väli >= 0.8 s) | ennen 0.18, jälkeen 0.55 s
-//   jouset = maa (vesi, kaislat) ja pisarat                 | orkesteri_aanekkyys; pizz_ehdokas_002..006      | ks. kerros 5
-//   höyry värisee (sello-/bassotremolo ~ nopea figuraatio)  | soitin.rytmi_tiheys (alkaa dim_aalto_009)       | ks. kerros 1
+//   käyrätorvi = hän (suu, rinta, keinahdus, valo vastarannalla)| soitin.kayratorvet                          | ks. yllä
+//   kaksi kauhaisua kasvoille (kämmen vedessä -> kasvoilla)     | jousiaksentit pizz_ehdokas_004 (92.33) ja 92.75 | kasvoilla aksentin hetkellä; avaimet smoothstep
+//   päänpudistus + pisarat lentävät                             | jousiaksentti 92.95                         | vaimeneva värähtely 0.3 s, ballistiset pisarat g=1680
+//   hiusten sipaisu (yksi, fraasien välissä)                    | S.ev.aksentit vaski-sforzato 96.79 (torvi hiljenee +0.2 s) | ennen 0.18, jälkeen 0.5 s
+//   höyry värisee (tremolo)                                     | soitin.rytmi_tiheys (alkaa dim_aalto_009)   | ks. kerros 1
 //  KERROS 5 PITKÄT SÄVELET JA SISÄÄNTULOT
-//   keinahdus eteen (joka kerta samoin)                    | fermaatit + pitkat (torvi >0.5)                 | ennen 0.7, jälkeen 1.4 s, kosini
-//   kortti nousee, peukalo ruudussa 3, kortti keinahtaa    | pudotus_001 (nousu), tauko_001, fermaatti_003   | nousu -> fermaatti_003; lasku tauko_001.loppu +0.55 s
-//   hän nousee pintaan, pisara tukasta                     | pizz_ehdokas_003 (91.6), _002, _004             | pisara 0.2 s ennen, rengas 1.8 s (painovoima g=1680 px/s2)
-//   sukellus (kääntö veden alla) alkaa                     | cresc_aalto_009 (alku)                          | kesto -> pizz_ehdokas_003
-//   nousu laiturille päättyy, laulu alkaa                  | soitin.kayratorvet (ensimmäinen > 0.5)          | smoothstep
-//   löylypilvi saunan ovesta                               | subito_f_001, subito_f_002 (+ aksentti_A_005)   | kasvu tau 0.45 s, häipyy 2.5..6 s
-//   neljä pisaraa + neljä rengasta                         | S.ev.aksentit selva, subito_f_002+1 .. subito_p_001 (103.17, 103.68, 104.08, 104.89) | 0.2 s putoaminen, rengas 1.8 s
-//   ikkunaan syttyy valo, valo veteen                      | subito_p_001                                    | 0.35 s nousu
-//   hän vaikenee, suu sulkeutuu                            | subito_p_001                                    | 0.4 s
-//   pyyhkeen ottaminen (ote)                               | fermaatti_005 (kiinni), fermaatti_006 (rinnalle)| 0.3 s .. fermaatti_006
-//   pisara + rengas                                        | pizz_ehdokas_005 (109.4), pizz_ehdokas_006 (113.3) | kuten yllä
-//   silmät kiinni lopussa                                  | fermaatti_006 (viimeinen, 8 s)                  | 0.8 s sisään, 2 s sulkeutuminen
-//   (tempo_epavarma_003/004, pintarytmi_tiheys_003, korkea_askel_009, aksentti_B_033/034: ks. alla)
-//   korkea_askel_009 / aksentti_B_033: kiilto ja kaislat orkesterikanavasta (ei omaa esinettä)
-//   (talvi/k16) höyry: yksi puuska per lause               | fermaatit rajaavat lauseet; kanava keski        | puuska 2.6 s, syntyy vain kun keski > 0.25
-//   (talvi/k16) savu ja ikkunan valo                       | ritardando_007                                  | savu +0..4 s, valo +2..6 s
-//   (talvi/k16) lopussa taakse laajaksi                    | tasanne_028 .. loppu                            | integroitu eteneminen
+//   keinahdus eteen (joka kerta samoin)                         | fermaatit + pitkat (torvi >0.5)             | ennen 0.7, jälkeen 1.4 s, kosini
+//   kortti nousee, peukalo ruudussa 3, kortti keinahtaa         | pudotus_001 (nousu), tauko_001, fermaatti_003 | lasku tauko_001.loppu +0.55 s
+//   polvistuminen ja istumaan meno                              | pizz_ehdokas_003 (polvistuu) .. jousiaksentti 92.95 +0.1 (istuu) | smoothstep 0.5 s
+//   löylypilvi saunan ovesta                                    | subito_f_001, subito_f_002                  | kasvu 0.9 s, häipyy 1.8..6.5 s
+//   neljä pisaraa + neljä rengasta                              | S.ev.aksentit selva, subito_f_002+1 .. subito_p_001 (103.17, 103.68, 104.08, 104.89) | putoaminen g=1680, rengas 1.8 s
+//   pisara + rengas (tai roiske laiturille)                     | pizz_ehdokas_005 (109.44), _006 (113.25)    | kuten yllä
+//   ikkunaan syttyy valo, valo veteen                           | subito_p_001                                | 0.35 s nousu
+//   hän vaikenee, suu sulkeutuu                                 | subito_p_001                                | 0.4 s
+//   silmät kiinni lopussa                                       | fermaatti_006 (8 s)                         | 0.8 s sisään, 2 s sulkeutuminen
+//   (tempo_epavarma_003/004, korkea_askel_009, aksentti_B_033/034: kiilto ja kaislat orkesterikanavasta, ei omaa esinettä)
+//   (talvi/k16) höyry: yksi puuska per lause                    | fermaatit rajaavat lauseet; kanava keski    | puuska 2.6 s, syntyy vain kun keski > 0.25
+//   (talvi/k16) savu ja ikkunan valo                            | ritardando_007                              | savu +0..4 s, valo +2..6 s
+//   (talvi/k16) lopussa taakse laajaksi                         | tasanne_028 .. loppu                        | integroitu eteneminen
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, sekoitaAsento, piirraKeho, kavely } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
@@ -293,7 +294,7 @@ export function teeSauna(M) {
     // kädet polvilla; hiustenkuivaus fraasien välissä
     let ik = b.ikE.slice(), kE = 0;
     const rW = V.huiskuW(t);
-    if (rW > 0.001) { const pl = V.huiskuP(t); ik = mix4(ik, [0.1 + 0.9 * pl, 5.35 + 0.35 * pl, 20 + 50 * pl, 1], rW); kE = 4 * rW; }
+    if (rW > 0.001) { const pl = V.huiskuP(t); ik = mix4(ik, [0.55 - 0.85 * pl, 4.8 + 0.1 * pl, 30 + 40 * pl, 1], rW); kE = 4 * rW; }
     p.ikE = ik; p.kE = kE;
     return p;
   }
