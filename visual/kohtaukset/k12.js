@@ -442,6 +442,7 @@ function piirra(K, t, S, V) {
       // ranne: kämmen jatkaa käsivartta ja laskeutuu siiven lyönnin mukana (alaslyönnissä kämmen taakse/ylös, noston aikana alas): peukalo osoittaa aina eteen/alas, ei taakse
       const rE = lerp(asento.vE[2], 22 + 26 * w1, juoksu * env), rT = lerp(asento.vT[2], -(22 + 26 * w2), juoksu * env);
       asento = { ...asento, vE: [lerp(asento.vE[0], aE, juoksu), asento.vE[1], rE], vT: [lerp(asento.vT[0], aT, juoksu), asento.vT[1], rT],
+        kPeiliE: juoksu * env,   // lähikäsi (taakse osoittava) peilataan samalla rampilla kuin käsien nousu: peukalo ylös/eteen, kämmen alas; kaukokäsi on jo oikein päin
         s1: asento.s1 + 7 * vn * juoksu - 3 * env * (1 - w1), s2: asento.s2 + 4 * vn * juoksu };
     }
     if (seis > 0) {

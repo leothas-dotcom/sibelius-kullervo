@@ -1093,3 +1093,4 @@ Jää: peukaloiden suunta siipiasennossa odottaa keho.js:n käden peilausta (ty�
 heijastuspylvään välähdys ja kaislojen painuminen iskuilla näkemättä; kiihtyminen näkemättä liikkeenä täydellä nopeudella.
 - **keho.js lisäykset (runs/kortti/kehopeili/koe/t001.0.png, zoom.png; tuottaja katsoi):** HYVÄKSYTTY. `kPeiliE`/`kPeiliT` (0..1) peilaa käden, peukalon puoli vaihtuu;
   `korttiKierto` (astetta) kääntää kortin esineenä, yli 90° näkyy takapuoli. Oletusarvoilla kuva MD5-identtinen (K13 t=400, K19 t=690). Käyttöön: K12 (siivet), K04 (kortin kääntö).
+- **K12 peukalot (runs/kortti/k12p27/peili/c365.png; tuottaja katsoi):** HYVÄKSYTTY. Siipiasennossa kummankin käden peukalo on yläreunalla, kämmenet alaspäin, kädet toistensa peilikuvat. Korjauslistan K12-rivit [x] (lautaset: epävarma kohdistus, ks. yllä).
