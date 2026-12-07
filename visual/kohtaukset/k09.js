@@ -528,27 +528,52 @@ function piirra(K, t, S, V) {
   });
   valaise(1.02, (c) => { maaPolku(c); c.fillStyle = P.maaValo; c.fill(); c.fillStyle = P.sammal; for (let i = 0; i < 160; i++) { const xx = -1000 + i * 60 + 30 * hash(i); c.beginPath(); c.ellipse(xx, G + 8 + 60 * hash(i * 3), 20 + 30 * hash(i * 5), 4, 0, 0, 2 * Math.PI); c.fill(); } });
 
-  // kaatunut runko (hahmon takana, kädet sen päällä); keilassa lämmin
-  K.taso(1.01, (c) => {
-    const R = Rk, lev = 0.75 * Hh;
-    const pala = (p0, p1, piv, k, vari, valoVari) => {
+  // kaatunut runko (hahmon takana): pyöreä kaarnainen runko kuten muutkin rungot. Pimeä versio (sininen siluetti) aina; lämmin kaarnaväri vain otsalampun keilassa
+  // (valaise = sama pehmeä keilamaski kuin muilla rungoilla, ei väriloikkaa). Tuki: tyvi (B) maassa juurineen, latva (A) nojaa pystyrunkoon.
+  const tukki = (c, lit) => {
+    const R = Rk, [vari, valoV, kaV, oksa, naava] = lit ? [P.kaarna, P.kaarnaV, '#2A1D12', P.sammal, P.naava] : [P.runko, P.runkoV, '#0B1330', P.runkoV, P.naavaT];
+    const wA = 0.64 * Hh, wB = 0.92 * Hh, pt = (u) => [lerp(R.A[0], R.B[0], u), lerp(R.A[1], R.B[1], u)], wd = (u) => lerp(wA, wB, u);
+    const dx = R.B[0] - R.A[0], dy = R.B[1] - R.A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;   // -n = yläreuna (lampun puoli)
+    // pystyrunko, johon latva nojaa (sama runko()-piirto kuin muilla rungoilla)
+    runko(c, { x: R.A[0] - 0.5 * 40 + 8, y: G + 14, h: 1500, w: 40, vari: lit ? P.kaarna : P.runko, valoVari: lit ? P.kaarnaV : P.runkoV, pyorea: kaV, oksa, naava, siemen: 521, heilu, valoLeveys: 0.5 });
+    // tyven juuret ja sammal (tyvi on maassa)
+    c.fillStyle = vari;
+    for (const [s, l] of [[-1, 0.9], [-0.35, 0.7], [0.45, 0.8], [1, 1.0]]) {
+      c.beginPath(); c.moveTo(R.B[0] + s * 0.25 * Hh, R.B[1] - 0.3 * Hh); c.quadraticCurveTo(R.B[0] + s * 0.55 * Hh, G - 0.2 * Hh, R.B[0] + s * l * 1.05 * Hh, G + 0.12 * Hh);
+      c.lineTo(R.B[0] + s * 0.3 * Hh, G + 0.1 * Hh); c.closePath(); c.fill();
+    }
+    c.fillStyle = lit ? P.sammal : P.maaSammal; c.beginPath(); c.ellipse(R.B[0] + 0.2 * Hh, G + 0.1 * Hh, 1.3 * Hh, 0.2 * Hh, 0, 0, 2 * PI); c.fill();
+    // runkopalat: tyvestä (u) toiseen, kartiomainen, säleinen murtopää (jag) kummallakin puolella samalla piirteellä
+    const pala = (u0, u1, piv, k, jag0, jag1) => {
       c.save(); c.translate(piv[0], piv[1]); c.rotate(k); c.translate(-piv[0], -piv[1]);
-      const dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy), nx = -dy / l * lev / 2, ny = dx / l * lev / 2;
-      c.fillStyle = vari; c.beginPath(); c.moveTo(p0[0] + nx, p0[1] + ny); c.lineTo(p1[0] + nx, p1[1] + ny); c.lineTo(p1[0] - nx, p1[1] - ny); c.lineTo(p0[0] - nx, p0[1] - ny); c.closePath(); c.fill();
-      c.fillStyle = valoVari; c.beginPath(); c.moveTo(p0[0] - nx, p0[1] - ny); c.lineTo(p1[0] - nx, p1[1] - ny); c.lineTo(p1[0] - nx * 0.3, p1[1] - ny * 0.3); c.lineTo(p0[0] - nx * 0.3, p0[1] - ny * 0.3); c.closePath(); c.fill();
+      const p0 = pt(u0), p1 = pt(u1), w0 = wd(u0) / 2, w1 = wd(u1) / 2, pts = [];
+      pts.push([p0[0] - nx * w0, p0[1] - ny * w0], [p1[0] - nx * w1, p1[1] - ny * w1]);
+      for (let i = 1; i < 6; i++) { const f = i / 6, j = jag1 ? (hash(i * 3.7) - 0.3) * 0.5 * wd(u1) : 0; pts.push([p1[0] + nx * w1 * (2 * f - 1) + ux * j, p1[1] + ny * w1 * (2 * f - 1) + uy * j]); }
+      pts.push([p1[0] + nx * w1, p1[1] + ny * w1], [p0[0] + nx * w0, p0[1] + ny * w0]);
+      for (let i = 5; i >= 1; i--) { const f = i / 6, j = jag0 ? (hash(i * 3.7) - 0.3) * 0.5 * wd(u0) : 0; pts.push([p0[0] + nx * w0 * (1 - 2 * f) + ux * j, p0[1] + ny * w0 * (1 - 2 * f) + uy * j]); }
+      c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath();
+      const pm = pt((u0 + u1) / 2), hw = wd((u0 + u1) / 2) / 2, g = c.createLinearGradient(pm[0] - nx * hw, pm[1] - ny * hw, pm[0] + nx * hw, pm[1] + ny * hw);
+      g.addColorStop(0, valoV); g.addColorStop(0.4, vari); g.addColorStop(1, kaV); c.fillStyle = g; c.fill();
+      c.save(); c.clip(); c.strokeStyle = kaV; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, 0.07 * Hh);
+      for (let q = 0; q < 8; q++) { const f = -0.8 + 0.23 * q + 0.08 * (hash(q * 2.3 + u0 * 5) - 0.5); c.globalAlpha = 0.55; c.beginPath(); c.moveTo(p0[0] + nx * f * w0, p0[1] + ny * f * w0); c.lineTo(p1[0] + nx * f * w1, p1[1] + ny * f * w1); c.stroke(); }
+      c.restore();
       c.restore();
     };
-    const lit = I * kG > 0.2 || I > 0.3 && t > V.tB90 - 1;
-    const [v1, v2] = lit ? [P.kaarna, P.kaarnaV] : [P.runko, P.runkoV];
-    if (R.murt < 0.5) pala(R.A, R.B, R.A, 0, v1, v2);
-    else { pala(R.A, R.M, R.A, R.k1, v1, v2); pala(R.M, R.B, R.B, R.k2, v1, v2); }
+    // kaksi tyvioksan tynkää (kuolleet oksat) rungon yläpinnalla
+    const kantoOksa = (u, l) => { const q = pt(u), w = wd(u) / 2; c.strokeStyle = vari; c.lineCap = 'round'; c.lineWidth = 0.09 * Hh; c.beginPath(); c.moveTo(q[0] - nx * w * 0.8, q[1] - ny * w * 0.8); c.lineTo(q[0] - nx * (w + l * Hh) - ux * 0.15 * Hh, q[1] - ny * (w + l * Hh) - uy * 0.15 * Hh); c.stroke(); };
+    if (R.murt < 0.5) { pala(0, 1, R.A, 0, false, false); kantoOksa(0.62, 0.45); kantoOksa(0.82, 0.35); }
+    else { pala(0, MURTUMA, R.A, R.k1, false, true); pala(MURTUMA, 1, R.B, R.k2, true, false); }
+  };
+  K.taso(1.01, (c) => {
+    tukki(c, false);
     const u = t - V.tA27;
     if (u > 0 && u < 0.9) for (let i = 0; i < 14; i++) {
-      const hv = hash(i * 2.9), vx = (hash(i * 4.1) - 0.5) * 520, vy = -260 - 380 * hv;
+      const R = Rk, hv = hash(i * 2.9), vx = (hash(i * 4.1) - 0.5) * 520, vy = -260 - 380 * hv;
       const sx = R.M[0] + vx * u, sy = R.M[1] + vy * u + 900 * u * u;
       c.save(); c.translate(sx, sy); c.rotate(u * 12 * (hv - 0.5)); c.globalAlpha = 1 - u / 0.9; c.fillStyle = P.naava; c.fillRect(-6, -1.5, 12, 3); c.restore();
     }
   });
+  valaise(1.01, (c) => tukki(c, true));
 
   K.taso(1.003, (c) => {
     for (const p of puskut) {

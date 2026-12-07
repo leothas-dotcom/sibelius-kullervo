@@ -30,9 +30,9 @@
 //   -- yksittäiset --
 //   nousu laelle, jarrutus (nopeus jatkuva)       | integroitu orkesteri_aanekkyys, normitettu paatos .. matala_askel_009 | g(): loppu 20 % hidastuu nollaan
 //   juoksu -> leveä asento                         | matala_askel_009                                  | 1.2 s
-//   kortti nousee taskusta rintaan (kädessä)      | aksentti_B_053 (ennen)                            | 0.9 s päättyy 0.2 s ennen
+//   käsi ottaa kortin povitaskusta rintaan (TOIMINNOT.korttiTaskuun 1->0) | aksentti_B_053 (ennen)           | smoothstep 1.1 s, päättyy 0.2 s ennen
 //   kamera lähestyy korttia hiljalleen            | aksentti_B_053 .. aksentti_B_055                  | smoothstep
-//   kortti laskee taskuun                         | aksentti_B_054 .. aksentti_B_055                  | smoothstep
+//   käsi panee kortin povitaskuun, käsi palaa (korttiTaskuun 0->1) | aksentti_B_054-0.2 s .. aksentti_B_055 | smoothstep 1.08 s
 //   kamera lähestyy kasvoja (lähikuva)            | aksentti_B_055 .. huippu                          | smoothstep, zoom 3.1 -> 7.0
 //   rinta aukeaa, leuka ylös (ennakko)            | tasanne_ff_001.alku+0.4 .. huippu                  | smoothstep; ulos tasanteen lopussa 1.2 s
 //   huuto: suu auki, pää taakse                   | huippu (ennakko 0.5 s) .. tasanne_ff_001.loppu    | sisään 0.5 s, ulos 0.9 s
@@ -437,12 +437,12 @@ function piirra(K, t, S, V) {
     a = { ...a, s1: a.s1 + 12 * rinne, s2: a.s2 + 8 * rinne, ly: a.ly - 0.45 * rinne, ilme: sekoitaIlme(ILMEET.lepo, JUOKSU_ILME, smooth(25, 140, spd)) };
     if (kLev > 0) a = sekoitaAsento(a, ASENNOT.leveasti, kLev);
     a = jalatMaahan(a, h);
-    // kortti taskusta rintaan (aksentti_B_053), pienenä esineenä kädessä; taskuun aksentti_B_054 -> aksentti_B_055
-    const kk = smooth(V.tB - 1.1, V.tB - 0.2, t) * (1 - smooth(V.tUp, V.tCE, t));
+    // kortti otetaan povitaskusta rintaan (aksentti_B_053) ja pannaan takaisin taskuun (aksentti_B_054 -> aksentti_B_055): rigin TOIMINNOT.korttiTaskuun, vaihe 1 -> 0 -> 1
+    const kv = 1 - smooth(V.tB - 1.3, V.tB - 0.2, t) * (1 - smooth(V.tUp - 0.2, V.tCE, t)), kk = 1 - kv;
     if (kk > 0.001) {
-      const base = a, kp = { ...TOIMINNOT.kortti(1), nousu: 0, paino: 0 };
-      a = sekoitaAsento(a, kp, kk);
-      for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT', 'zE']) a[k] = base[k];
+      const kp = TOIMINNOT.kortti(1), pa = { ...a, kaula: lerp(a.kaula, kp.kaula, kk), paa: lerp(a.paa, kp.paa, kk) };
+      a = { ...TOIMINNOT.korttiTaskuun(pa, kv), ilme: sekoitaIlme(a.ilme, kp.ilme, kk) };
+      for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) a[k] = pa[k];
     }
     // henkäys (ennakko): rinta nousee, pää taakse; sitten ylävartalo eteen huutoon, molemmat kädet torveksi suun ympärille
     const henk = smooth(V.ff.alku + 0.4, V.tH - 0.9, t) * (1 - smooth(V.tH - 0.9, V.tH - 0.25, t));

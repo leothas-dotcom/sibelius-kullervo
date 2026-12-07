@@ -5,6 +5,12 @@
 //   näkyvä asia / vastaanottaja                     | cue / kanava                          | aikavakio
 //   kortti reunuksineen, sitten sisään              | cresc_aalto_011                        | häivytys 2.2 s
 //   kirves nousee ja iskee (vaihe huippu = isku)    | aksentti_A_006, aksentti_A_007         | ennakoi 0.34 s, paluu 0.7 s
+//   tauko (a): terä halolla, mittaa iskun           | pizz_ehdokas_007                       | 1.3 s (nousee ja palaa)
+//   tauko (a): kirves nousee jatkuvana liikkeenä     | pizz_ehdokas_008 .. aksentti_A_006-0.36 | smoothstep^2, ei pysähdystä
+//   tauko (b): suoristuu, tynkä katseen eteen        | aksentti_A_007+0.4 .. dim_aalto_010+1.4 | smoothstep
+//   tauko (b): katse terään maassa ja takaisin       | fermaatti_007 alku -0.3 .. +2.1        | 0.8 s kumpaankin suuntaan
+//   tauko (b): kädet laskevat                        | fermaatti_007 loppu -1.1 .. loppu      | smoothstep
+//   kamera ajaa hitaasti kohti hakkuupaikkaa         | t03 .. cresc_aalto_011                 | smoothstep
 //   [pieni] 006: HALKO halkeaa kahtia + PÖLKKY      | aksentti_A_006                         | puoliskot ballistisesti, lastut 12 kpl
 //           (kantopölkky) halkeaa V:ksi
 //   [pieni] 007: VARSI katkeaa, terä lentää maahan  | aksentti_A_007                         | terä ja varren pää ballistisesti
@@ -90,6 +96,7 @@ function valmistele(S) {
   const V = {
     t0: S.aikaAnkkurista('t03'), t1: S.aikaAnkkurista('paatos'),
     tIn: c('cresc_aalto_011'), t6: c('aksentti_A_006'), t7: c('aksentti_A_007'),
+    pz7: c('pizz_ehdokas_007'), pz8: c('pizz_ehdokas_008'), pz9: c('pizz_ehdokas_009'), d10: c('dim_aalto_010'),
     f7: c('fermaatti_007'), f8: c('fermaatti_008'), f9: c('fermaatti_009'), f10: c('fermaatti_010'),
     a8: c('aksentti_A_008'), a9: c('aksentti_A_009'), a10: c('aksentti_A_010'), a11: c('aksentti_A_011'), a12: c('aksentti_A_012'),
     a13: c('aksentti_A_013'), a14: c('aksentti_A_014'), d12: c('dim_aalto_012'), k15: c('korkea_askel_015'), b52: c('aksentti_B_052'),
@@ -126,7 +133,7 @@ function valmistele(S) {
   const HAND = [XC + 1190 - 1128 + 70, GY - 3.4 * H];
   V.avaimet = [
     { t: V.t0, P: [960, 540], z: 1 },
-    { t: V.tIn, P: [960, 540], z: 1, viive: 0 },
+    { t: V.tIn, P: [lerp(960, XC + 55, 0.35), lerp(540, GY - 2.2 * H, 0.35)], z: 1.45, viive: 0 },   // tauossa kamera kulkee: hidas ajo kohti hakkuupaikkaa alusta asti (P40, P47)
     { t: V.t7, P: [XC + 55, GY - 2.2 * H], z: 3.0, viive: 0.0 },
     { t: V.f7, P: [XC + 40, GY - 4.2 * H], z: 4.6, viive: 0.4 },
     { t: V.f8, P: [1330, GY - 2.6 * H], z: 2.4, viive: 1.0 },
@@ -183,8 +190,24 @@ function hahmo(t, V) {
   const swell = clamp((V.main.paikka(t) - V.mainM) / V.mainS, -1.5, 1.5);   // maininki (matala-kanava) keinuttaa soutajaa
   // 1. hakkaus ja tynkä
   const chopV = Math.max(puls(t, V.t6, 0.34, 0.7), puls(t, V.t7, 0.34, 0.7));
-  const tynkaVaihe = lerp(chopV, 0.92, smooth(V.t7 + 0.6, V.t7 + 2.0, t));
-  if (t < V.w1a - 0.2) return { x: XC, y: yG, s: 1, ase: TOIMINNOT.kirves(tynkaVaihe, { katkennut: t >= V.t7 ? 1 : 0 }), varjo: 0.55, kuva: 'kirves' };
+  // TAUOT (käsikirjoitus K06 tauot, P47; Niko: "ei voi olla paikallaan kenraalipaussin ajan, kirves kädessä"):
+  // (a) ennen iskua terä lepää halon päällä; pizz_ehdokas_007: hän mittaa iskun (terä nousee halolta ja palaa); pizz_ehdokas_008: paino taakse ja
+  //     kirves lähtee nousemaan YHTENÄ jatkuvana liikkeenä (ei pysähdystä huipulle), huippu juuri ennen iskua aksentti_A_006.
+  // (b) varren katkettua hän jää hetkeksi lyönnin loppuun, suoristuu dim_aalto_010:ssa ja nostaa tyngän katseensa eteen, katsoo fermaatti_007:n
+  //     alussa maahan jäänyttä terää ja takaisin tynkään, ja laskee kädet fermaatin loppuun mennessä (tynkä putoaa, hän lähtee pinolle).
+  const mitta = 0.9 - 0.2 * Math.sin(Math.PI * smooth(V.pz7, V.pz7 + 1.3, t)) + 0.012 * (hengi - 0.5);
+  const nosto = smooth(V.pz8, V.t6 - 0.36, t);
+  const ennen = mitta * (1 - nosto * nosto * (3 - 2 * nosto));
+  // tynkä pysyy hänen EDESSÄÄN rinnan korkeudella (vaihe ~0.7: ei nouse pään päälle) ja liike jatkuu koko fermaatin: nousee katseen eteen, vajoaa hitaasti
+  const jalkeen = lerp(lerp(lerp(1, 0.68, smooth(V.t7 + 0.4, V.d10 + 1.4, t)), 0.8, smooth(V.d10 + 1.4, V.f7e - 1.1, t)), 0.92, smooth(V.f7e - 1.1, V.f7e - 0.05, t)) + 0.02 * (hengi - 0.5);
+  const tynkaVaihe = t >= V.t7 ? jalkeen : Math.max(ennen, chopV);
+  if (t < V.w1a - 0.2) {
+    const ase = TOIMINNOT.kirves(tynkaVaihe, { katkennut: t >= V.t7 ? 1 : 0 });
+    const tera = smooth(V.f7 - 0.3, V.f7 + 0.5, t) * (1 - smooth(V.f7 + 1.3, V.f7 + 2.1, t));   // katse terään maassa ja takaisin tynkään
+    ase.paa += 14 * tera; ase.kaula += 6 * tera;
+    ase.ilme = { ...ase.ilme, katseX: lerp(ase.ilme.katseX || 0, 0.8, tera), katseY: lerp(ase.ilme.katseY || 0, 0.5, tera) };
+    return { x: XC, y: yG, s: 1, ase, varjo: 0.55, kuva: 'kirves' };
+  }
   const chopH = TOIMINNOT.kirves(0.92, { katkennut: 1 });
   // 2. tynkä pudotetaan, kävely pinolle, kurotus, kääntyminen, kävely veneelle, istuutuminen (yksi jatkuva nopeusprofiili per osuus)
   if (t < V.w2b) {

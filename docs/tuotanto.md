@@ -1609,3 +1609,8 @@ Kolme ohjaajaa (yksi kohtaus kukin) ja yksi kriitikko. Tuomio kaikista: HYVÄKSY
 - K14: kansi korkealle jään yläpuolelle, hän istuutuu reunalle ja koettaa jäätä kantapäällä, vasta sitten päästää irti. Uudet asennot rigiin.
 - K06: (a) hän valmistelee iskun (halko pölkylle, kirves irti pölkystä, jatkuva nosto), kamera liikkeessä alusta; (b) horjahdus, suoristuu, katsoo terää ja tynkää, kääntää tynkää kädessään.
 - Toteutusjärjestys (kriitikko): K06 (a), K06 (b), K13, K14.
+
+### P48 · Budjetti tiukalla: viisi pahinta ja renderi (Niko 8.12.2026, sanatarkasti)
+> "En haluaisi aiheuttaa paniikkia, mutta nyt on menossa viikon budjetti tosi tiukalle. Eli päätä mitkä korjaukset laitetaan vielä sisään, ja sitten tehdään renderi. Pahimmat on korjattu nyt, eikö niin? Tee vaikka viisi pahinta korjausta, ja käytä mahdollisimman vähän krediittejä. Nyt ei saa tuhlata enää yhtään. Pitää tulla valmis rendi vielä korjauksista. Käytä mahdollisimman kevyitä malleja loppukorjauksiin, mutta ilman että tulee uusia virheitä. Mieti tarkasti mikä on kevyt ja mikä on raskas korjaus. Ei ole varaa enää isoihin korjauksiin"
+
+Tuottajan päätös: uusia agentteja ei käynnistetä. Vedokseen 4 tulevat jo tehdyt (K21 kirjoitussuunta, K08 kaksoishahmo, K05 laulun kaula, K06 tauot, kortti taskuun K14/K07/K18) ja viisi käynnissä olevaa kevyttä korjausta, jos kuva kestää tarkastuksen: K11 penkki ja pilari · K09 palkki · K16 tikku · K15 läpinäkyvä hahmo · K02 taustan soutaja. RASKAAT jäävät seuraavaan viikkoon (kirjattu käsikirjoitukseen ja yllä oleviin listoihin): K13 jäätyminen (lavaste ja kamera uusiksi), K14 laituri (uudet rigiasennot), K01 peukalot, K05 pyyhe, siirtymät, loput esineiden jatkuvuudesta.

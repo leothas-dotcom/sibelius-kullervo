@@ -36,7 +36,7 @@
 //   ottaa kortin taskusta                             | aksentti_B_108                                   | 1.2 s
 //   kasvojen lähikuva (kamera pysyy kasvoissa, ei kortin sisäkuvaa) | ritardando_005 .. matala_sisaan_011 (zoom lahi)  | integroitu orkesteri
 //   räntä koko kuvassa (4 syvyyskerrosta, himmeä)     | soitin (puu+jouset) tiheys + orkesteri_aanekkyys vauhti | sama kuin keilassa
-//   reitti: pientare -> vasen pilari ohi -> penkki; ulos avoimen etupuolen kautta | iskut (fas, ulosFas) / dim_aalto_026 | D-siirtymä 3 askelta sisään, ~1 askel ulos
+//   reitti: pientare (D DKAT, pilarin ja penkin edessä) -> viimeinen askel penkille; nousu -> astuu penkin edestä DKAT:iin, ulos | iskut (fas, ulosFas) / matala_sisaan_011 (nousu) | D-siirtymä viimeinen askel sisään, nousun 1.0 s ulos
 //   auto tiellä, katoksen ja hänen edessä (D 0.99)     | aksentti_A_033 (nokka hänen kohdallaan), BUSSI.v    | tasainen nopeus
 //   kamera väljenee keskikuvaan, hän nousee           | matala_sisaan_011 .. aksentti_A_033              | nousu 1.0 s
 //   käsi ylös (tien suuntaan, kämmen auki)            | huippu täsmälleen aksentti_A_033                 | 0.9 s
@@ -168,7 +168,7 @@ function hanen(V, t) {
   else if (t < V.tLahto) { X = ISTUIN.X; sykli = V.fas(V.tStop) / 2; kav = 1 - smooth(V.tStop, V.tStop + 0.5, t); }
   else { const u = V.ulosFas(t); X = ISTUIN.X - ASKEL * u; sykli = u / 2; kav = smooth(V.tLahto, V.tLahto + 0.8, t); }
   const stepsFromSeat = (ISTUIN.X - X) / ASKEL;
-  const D = t < V.tLahto ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 3.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(0.15, 1.0, stepsFromSeat));   // sisään vasemman pilarin ohi pientareelta; ulos avoimesta etupuolesta ennen pilaria
+  const D = t < V.tMs ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 1.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(V.tMs + 0.15, V.tMs + 1.15, t));   // sisään pilarin ja penkin editse tasolla DKAT (ne piirtyvät hänen takanaan), viimeisellä askeleella penkille (D 1.15); nousun yhteydessä (istuu laskee) astuu penkin edestä tasolle DKAT ja kävelee ulos sitä pitkin
   const istuu = smooth(V.tR, V.tR + 1.4, t) * (1 - smooth(V.tMs + 0.15, V.tMs + 1.15, t));
   const nost = smooth(V.tMs + 0.1, V.tBus - 0.6, t) * (1 - smooth(V.tTail + 0.05, V.tTail + 1.25, t));   // käsi ylös ENNEN autoa (huippu 0.6 s ennen A_033), laskee heti kun auton perä on ohi (A_033 + pituus/vauhti)
   const kuiv = smooth(V.tKortti + 0.5, V.tKortti + 0.9, t) * (1 - smooth(V.tM - 0.9, V.tM - 0.45, t));

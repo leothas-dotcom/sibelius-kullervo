@@ -25,7 +25,7 @@
 //   puolikuva, hidas ajo (+6 %)                                                      | cresc_aalto_041.alku ->                    | sama integraali
 //   kamera vetäytyy näyttämään jään ja polvillaan olevan hänet                        | aksentti_A_044 (0.45 s ennen) .. aksentti_A_045 + 1..3 s | 0.55 + 2.0 s (K02:n aallon vetäytymisen malli)
 //   -- cuet --
-//   pyry lyö: lumirintama vaakaan hänen ylitseen; huivi ja tukka repeävät; ei väisty  | aksentti_A_043                             | rintama ylittää 1.3 s; tuulen lisä ennakoi 0.15/1.5 s; nojaus +0.25 s
+//   pyry lyö: lumirintama vaakaan hänen ylitseen; huivi ja tukka repeävät; ei väisty  | aksentti_A_043                             | rintama ylittää 1.3 s (sumuverho hahmon takana, viirut editse); tuulen lisä ennakoi 0.15/1.5 s; nojaus +0.25 s
 //   jää paukkuu: halkeama hänen jalkojensa alta, kaksi haaraa, lumipöly; hän pysähtyy | aksentti_A_044                             | halkeama etenee 0.35 s, pöly 1.2 s; pysähdys + polvilleen 0.9 s
 //   hän polvillaan, käsi jäällä, katse halkeamaan, sitten ylös                         | aksentti_A_044 .. aksentti_A_045            | polvilleen 0.9 s; nousu alkaa A_045 − 0.1 s, kestää 1.5 s
 //   pyry sulkee vastarannan (valo kätkeytyy): lumiverho nousee                        | aksentti_A_045                             | verho nousee 2.5 s
@@ -48,7 +48,7 @@ const HK = 240;                                  // hahmon korkeus viitetasolla
 const ASKEL = 4.4 * HK / 7.5;                    // kävelysykli (kaksi askelta) px: jalat eivät liu'u
 const X0 = 70;                                   // lähtö: heti laiturin vasemmalla puolella (maailman X, D = 1)
 const ZOOM = { c1: 0.45, puoli: 7.0 };
-const PUUSKA = { kesto: 1.3, D: 0.97 };
+const PUUSKA = { kesto: 1.3, D: 0.97, DV: 1.03 };   // D: viirut hahmon editse; DV: sumuverho hahmon TAKANA (hahmo pysyy peittävänä, ei läpikuultava)
 const HALKEAMA = { kesto: 0.35, poly: 1.2 };
 const VERHO = { nousu: 2.5, pohja: 0.22, taysi: 0.78 };
 const NOJA = { sisaan: 1.0, ulos: 2.0 };
@@ -573,10 +573,9 @@ function piirra(K, t, S, V) {
 
   // puuska (aksentti_A_043): lumirintama pyyhkäisee vaakasuoraan vasemmalta hänen ylitseen (ohut verho + viirut)
   const u = (t - V.puuska.t) / PUUSKA.kesto;
-  if (u > -0.4 && u < 1.3) K.taso(PUUSKA.D, (c) => {
-    const xJ = 960 + V.hx(t), yJ = VR, h = HK;
-    const xf = xJ - 650 + 1250 * u, a = smooth(-0.4, 0.05, u) * (1 - smooth(0.8, 1.3, u)), lev = 560;
-    const y0 = yJ - h * 1.45, y1 = yJ + 30;
+  const puuskaGeom = () => { const xJ = 960 + V.hx(t), yJ = VR, h = HK; return { xf: xJ - 650 + 1250 * u, a: smooth(-0.4, 0.05, u) * (1 - smooth(0.8, 1.3, u)), lev: 560, y0: yJ - h * 1.45, y1: yJ + 30 }; };
+  if (u > -0.4 && u < 1.3) K.taso(PUUSKA.DV, (c) => {   // sumuverho hahmon takana
+    const { xf, a, y0, y1 } = puuskaGeom();
     // verho: pehmeä etureuna ja häntä, päällekkäisiä sumeita pusseja (ei kulmikasta reunaa)
     for (let col = 0; col < 3; col++) for (let i = 0; i < 12; i++) {
       const hy = (i + 0.5) / 12, yy = lerp(y0, y1, hy) + 14 * Math.sin(i * 1.9 + u * 5 + col), rx = 190 + 110 * hash(i * 3.7 + col * 5.1), ry = ((y1 - y0) / 12) * (1.1 + 0.5 * hash(i * 2.3 + col));
@@ -586,6 +585,9 @@ function piirra(K, t, S, V) {
       g.addColorStop(0, `rgba(226,230,231,${(0.34 * a).toFixed(3)})`); g.addColorStop(0.6, `rgba(226,230,231,${(0.17 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(226,230,231,0)');
       c.fillStyle = g; c.fillRect(-rx, -rx, 2 * rx, 2 * rx); c.restore();
     }
+  });
+  if (u > -0.4 && u < 1.3) K.taso(PUUSKA.D, (c) => {   // viirut hahmon editse
+    const { xf, a, lev, y0, y1 } = puuskaGeom();
     c.fillStyle = P.lumi; c.globalAlpha = 0.75 * a;
     for (let i = 0; i < 200; i++) {
       const hx2 = hash(i * 1.7 + 0.3), hy = hash(i * 3.9 + 0.7);

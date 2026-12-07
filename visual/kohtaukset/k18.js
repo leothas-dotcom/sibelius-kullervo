@@ -38,7 +38,7 @@
 //   kynttiläpari W1..W7 vasemmalta oikealle                | kooda_aihe_1:n 7 voimakkainta aksentti_B:tä  | 0.5 s kukin
 //   T3:n ovi sulkeutuu iskussa kiinni; lumi putoaa räystäältä | aksentti_A_051                            | ovi 0.5 s ennen; lumi painovoima 2.2 s
 //   hän vaipuu oven eteen: kädet, pää                      | fermaatti_042 .. +0.9 / 1.0 s                | 1c
-//   kortti taskuun (käsi vie kortin takkiin)                | aksentti_B_235 .. aksentti_B_236             | 0.8 s nosto, 0.55 s lasku
+//   kortti taskuun (TOIMINNOT.korttiTaskuun, vaihe 0..1)    | aksentti_B_235 .. aksentti_B_236 (+-0.15 s)  | 1.1 s
 //   hän nostaa käden koputtamaan T3:n oveen ja jättää sen kesken | fermaatti_042.alku .. loppu - 1.4 s   | nosto 0.9 s, lasku 1.0 s
 //   hän koputtaa (nyrkki oveen), postiluukku kolahtaa       | aksentti_A_052                               | 0.3 s vastaliike, 0.35 s jälkeen; luukku 0.5 s
 //   polvet maahan / kantapäille / pää alas                  | aksentti_B_237 / _238 / _239                 | 0.7 / 0.7 / 0.9 s
@@ -184,7 +184,6 @@ function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 r
   l = lerp(l, 0.15, smooth(V.f42.loppu + 0.3, V.f42.loppu + 2.3, t));      // uusi toivo: kortti taas rinnalle
   l = lerp(l, 0.95, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti koholla, vertailu
   l = lerp(l, 0.1, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
-  l = lerp(l, -1, smooth(V.pocket[0] - 0.8, V.pocket[0] + 0.1, t));       // käsi vie kortin takkiin (aksentti_B_235)
   return l;
 }
 function asento(t, V, S) {
@@ -195,11 +194,10 @@ function asento(t, V, S) {
   const jog = V.juoksu(t);
   const lift = nostoK(t, V);
   // kortti lähikädessä (IK), muu keho kävelystä
-  const pk = smooth(V.pocket[0] + 0.1, V.pocket[1], t) * (1 - smooth(V.pocket[1] + 0.1, V.pocket[1] + 0.6, t));   // käsi taskussa
-  const kp = { ...KP, ikE: [KP.ikE[0] + 0.15 * lift - 0.25 * jog - 0.55 * pk, KP.ikE[1] + (lift > 0 ? 1.0 : 1.7) * lift, 160 - 14 * lift, 1 - smooth(V.pocket[1] + 0.2, V.pocket[1] + 0.8, t)] };
+  const kp = { ...KP, ikE: [KP.ikE[0] + 0.15 * lift - 0.25 * jog, KP.ikE[1] + (lift > 0 ? 1.0 : 1.7) * lift, 160 - 14 * lift, 1] };
   let a = sekoitaAsento(walk, kp, 1);
   for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT', 'zE', 'vT', 'kT']) a[k] = walk[k];
-  a.kortti = t < V.pocket[1] ? 1 : 0; a.korttiKulma = 26 + 10 * lift; a.zE = pk > 0.001 ? 3.2 : walk.zE;
+  a.kortti = 1; a.korttiKulma = 26 + 10 * lift; a.zE = walk.zE;
   // katse: kortti (alas) <-> ikkuna/talo (eteen ylös)
   const ylos = V.ylos(t), vert = V.vertKatse(t);
   const katse = Math.max(ylos, vert);
@@ -211,6 +209,11 @@ function asento(t, V, S) {
   // ihmetys: A_051 olkapäät taakse, pää ylös
   const isk = S.ennakoi([V.tA051], t, { ennen: 0.25, jalkeen: 1.0, muoto: 'kosini' });
   a.s1 -= 9 * isk; a.s2 -= 7 * isk; a.paa -= 14 * isk; a.kaula -= 8 * isk;
+  // kortti viedään näkyvästi povitaskuun (rigin toiminto; vaihe 0 = kortti rinnan edessä .. 1 = taskussa, käsi palannut): aksentti_B_235 .. aksentti_B_236
+  if (t >= V.pocket[0]) {
+    const vaihe = clamp((t - V.pocket[0]) / (V.pocket[1] - V.pocket[0]), 0, 1);
+    a = TOIMINNOT.korttiTaskuun({ ...a, ikE: [0, 0, 0, 0], kE: walk.kE, kortti: 0 }, vaihe, { pito: kp.ikE, kulma: 26 + 10 * lift });
+  }
   // T3: käsi koholla koputtamaan, jää kesken (fermaatti_042)
   const f = V.f42;
   const ovi = smooth(f.alku - 0.2, f.alku + 0.7, t) * (1 - smooth(f.loppu - 1.5, f.loppu - 0.6, t));
