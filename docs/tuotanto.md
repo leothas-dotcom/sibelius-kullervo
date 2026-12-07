@@ -860,3 +860,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K11 v5 valo (tuottajan tarkastus 7.12., arkki runs/kortti/k11v5/arkki.jpg): hyväksytty, kaksi jatkokorjausta
 - Yksi päävalo (katulamppu), katoksen lamppu pois, ilmoitustaulu ja kyltti tummia keilan ulkopuolella, keila pehmeä ja räntä vain keilassa, allikot heijastavat taivasta, hahmon varjo lasketaan lampun paikasta.
 - Auki: hahmo on yhtä kirkas pimeässä kaukana lampusta kuin keilassa; lampun alla nurmella pystysuora valopylväs (heijastus kuivalla maalla); katon varjokiila kovareunainen. Jatko samalle agentille.
+
+### K08 v8 valo (tuottajan tarkastus 7.12., runs/kortti/k08v8/t218.4.png): HYVÄKSYTTY
+- Kuu taivaalla vasemmalla horisontin yllä (nousee yön tulon mukana), yöllä hahmon etupuoli tummempi ja selkäpuolella reunavalo, varjo oikealle kuusta poispäin (heitto yöllä [1.1, 0.2]), tunturi.js:n tummat laikut himmenevät yöllä ja tilalla maaston painanteet. Kortin kiinniotto ennallaan.
+- Auki: pensaiden, puiden ja kivien varjot (odottaa K.heittoVarjo-apuria); varjo heikko tummaa rinnettä vasten; tunturi.js:n laikut (rivit 238–241, 260–264) vaativat päätöksen myös K07:ssä ja K17:ssä.

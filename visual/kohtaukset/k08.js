@@ -557,7 +557,23 @@ function piirra(K, t, S, V) {
   const kt = V.kortti.tila(t);
   const HA = heroAsento(t, V, S, kt);
 
-  maisema(K, t, pal, { tahdet, tuike: V.tuike(t), tuuli: clamp(wsV(0.6), -1, 1), ...(t < f[0] + 0.05 ? { aurinko: { x: 430, y: 592 + 140 * uS * uS, r: 46 } } : {}),
+  // kuu: valonlähde (valo.kohti = vasemmalla, matalalla). Nousee tunturien takaa samaa yön tulo -muuttujaa (yo) seuraten; kirkastuu kun yö saapuu.
+  // Ohut kehä + pehmeä halo, ei hehkupalloa. kuuNak 0..1 = kuinka voimakkaasti kuu valaisee (ohjaa varjon alfaa ja pituutta, painanteita)
+  const kuuNak = smooth(0.35, 0.95, yo);
+  if (kuuNak > 0.005) K.taso(30, (c) => {
+    const kx = 520, ky = 760 - 520 * smooth(0, 1, yo);   // nousu tunturijonon taakse -> kuu vasemmalla matalalla
+    c.save(); c.globalAlpha = kuuNak;
+    K.kiekko(c, { x: kx, y: ky, r: 24, vari: '#D3D9EC', kehat: [{ r: 3.4, vari: 'rgba(96,112,168,0.07)' }, { r: 2.2, vari: 'rgba(126,142,196,0.12)' }, { r: 1.45, vari: 'rgba(170,184,224,0.30)' }] });
+    c.restore();
+  });
+  // vastavalo yöllä: kuu vasemmalla matalalla -> etupuoli tummempi ja sinisempi, selkään kylmä reunavalo, pitkä varjo oikealle (päivä = lähtöarvot)
+  { const V0 = (K.valo0 = K.valo0 || { ...K.valo, heitto: [...K.valo.heitto] }), n = kuuNak;
+    K.valo.savy = lerp(V0.savy, 0.62, n); K.valo.reuna = lerp(V0.reuna, 0.85, n);
+    K.valo.heitto = [lerp(V0.heitto[0], 1.1, n), lerp(V0.heitto[1], 0.2, n)]; K.valo.varjo = n > 0.5 ? '#070B1E' : V0.varjo; }
+  const himmenna = (s) => { const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec(s); return m ? `rgba(${m[1]},${m[2]},${m[3]},${(+m[4] * (1 - yo)).toFixed(3)})` : s; };
+  // keksimättömät tummat soikiot (varvikko-/laikkukaistaleet ilman heittäjää) himmenevät pois yön tullessa; tilalle kuun mukaiset painanteet (laki-kerros)
+  const palK = yo > 0 ? { ...pal, lakiLaikku: himmenna(pal.lakiLaikku), rinneLaikku: himmenna(pal.rinneLaikku) } : pal;
+  maisema(K, t, palK, { tahdet, tuike: V.tuike(t), tuuli: clamp(wsV(0.6), -1, 1), ...(t < f[0] + 0.05 ? { aurinko: { x: 430, y: 592 + 140 * uS * uS, r: 46 } } : {}),
     laki: (c, KK) => {
       // lisäkivi (kortti vierii kiveltä kiville)
       for (const [x, r, s] of LISAKIVET) kivi(c, K, { x, y: G(x) + 6, r, vari: P.kivi, valoVari: P.kiviV, lumi: P.kiviLumi, siemen: s });
@@ -570,6 +586,17 @@ function piirra(K, t, S, V) {
         c.globalAlpha = clamp(0.5 * mm + 0.1, 0, 0.55) * (1 - 0.9 * V.wall(t)); c.beginPath(); c.ellipse(x, y, len / 2, 1.6, 0, 0, TAU2); c.fill();
       }
       c.globalAlpha = 1;
+      // maaston painanteet: epäsäännöllinen muoto; kuun puoleinen (vasen) laita varjossa, vastakkainen seinämä kuun valossa
+      if (kuuNak > 0.01) {
+        for (let i = 0; i < 7; i++) {
+          const x = 420 + i * 230 + 90 * hash(i * 4.1), y = G(x) + 30 + 150 * hash(i * 2.9) ** 1.4, w = 60 + 70 * hash(i * 3.3), h = 7 + 8 * hash(i * 5.5);
+          const blob = (cc, dx) => { const P2 = []; for (let j = 0; j < 8; j++) { const a = TAU2 * j / 8, rr = 0.7 + 0.5 * hash(i * 7.3 + j * 1.7); P2.push([x + dx + Math.cos(a) * w * rr * 0.5, y + Math.sin(a) * h * rr]); } cc.beginPath(); const n2 = P2.length, m0 = [(P2[0][0] + P2[n2 - 1][0]) / 2, (P2[0][1] + P2[n2 - 1][1]) / 2]; cc.moveTo(m0[0], m0[1]); for (let j = 0; j < n2; j++) { const q = P2[j], r2 = P2[(j + 1) % n2]; cc.quadraticCurveTo(q[0], q[1], (q[0] + r2[0]) / 2, (q[1] + r2[1]) / 2); } cc.closePath(); };
+          c.save(); c.globalAlpha = kuuNak;
+          blob(c, 0); c.fillStyle = 'rgba(8,12,28,0.36)'; c.fill();
+          c.clip(); blob(c, w * 0.17); c.fillStyle = 'rgba(160,174,214,0.30)'; c.fill();
+          c.restore();
+        }
+      }
       // lumijuova kivestä (puuska 3): lumilakki kiven päällä, irtoaa ja lentää oikealle ylös
       const yk = G(KIVI.x) + 6, u = t - f[2];
       if (u < 0.05) { c.fillStyle = P.lumijuova; c.beginPath(); c.ellipse(KIVI.x - 2, yk - KIVI.r * 0.95, KIVI.r * 1.1, KIVI.r * 0.3, 0, 0, TAU2); c.fill(); }
@@ -628,7 +655,8 @@ function piirra(K, t, S, V) {
     c.save(); c.translate(h.x, 0); c.scale(max(abs(h.sxFlip), 0.04), 1); c.translate(-h.x, 0);
     const w = (d) => clamp(wsV(d), -1, 1) * -h.suunta;           // suhteessa katseen suuntaan
     const r = hahmoX(c, KK, { x: h.x, y: h.y, korkeus: HAHMO_H, suunta: h.suunta, asento: h.a, tuuli: w(0),
-      tuuliHelma: clamp(w(0.55) + 0.9 * g[0] * -h.suunta * -DIR[0] * 0 + 0.0, -1, 1), tuuliTukka: clamp(w(0.2), -1, 1), varjoAlfa: 0.35 });
+      tuuliHelma: clamp(w(0.55) + 0.9 * g[0] * -h.suunta * -DIR[0] * 0 + 0.0, -1, 1), tuuliTukka: clamp(w(0.2), -1, 1), varjoAlfa: 0.35 * (0.3 + 0.7 * kuuNak), varjoPituus: 0.55 + 0.45 * kuuNak,
+      varjoLeike: (cc) => { const s0 = max(abs(h.sxFlip), 0.04), U = (X) => h.x + (X - h.x) / s0; cc.moveTo(U(-1500), 3000); for (let X = -1500; X <= 3400; X += 10) cc.lineTo(U(X), G(X) + 4); cc.lineTo(U(3400), 3000); cc.closePath(); } });
     c.restore();
     // kortti
     let k = { ...kt };
