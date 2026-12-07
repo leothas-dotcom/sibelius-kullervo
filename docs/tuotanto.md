@@ -1108,3 +1108,10 @@ Katsoin itse: `runs/kortti/k2021p27/luukku_sheet.jpg`, `b_02.jpg`, `d_01.jpg`.
 - VIKA: messinkilevy on istumakuvassa (722–738 s) suhteessa oveen suurempi kuin puolikuvassa (lähes oven levyinen, hänen päänsä
   vieressä). Levyn pitää olla sama esine samassa mittasuhteessa oveen joka kuvassa, eikä se saa hypätä K20→K21-saumassa.
 - Täyden nopeuden katselu vedos 2:n yhteydessä.
+
+### K06 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k06p27/arkki_01, 03, 05): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: pino, kantopölkky ja halot ovat tilavuuksia (vuosirenkaat, kaarna, valo oikealta); kivet kovareunaisia erillisiä kiviä; naru poissa;
+vene kelluu laiturin EDESSÄ omalla vesiviivallaan; laiturista katkeaa yksi tolppa eikä koko laituri hajoa; kävely pinolta veneelle tasaista (rakentajan mittaus:
+max 156 px/s, ennen 506). EI vielä hyvä: veden valoläiskät ovat suuria kermanvärisiä suorakaiteita (lähikuvassa palikoita); vene etenee soutaessa vain vähän
+ja kamera seuraa sitä, joten se näyttää yhä seisovan rannan vieressä; istumasta seisomaan n. 0,3 s (arkki_05 rivi 1 → 2); kantopölkyn kohdalla jalat ja
+pölkky samassa tasossa. Liikkeenä katsomatta (vedos 2).
