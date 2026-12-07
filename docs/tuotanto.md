@@ -1326,3 +1326,7 @@ Korjattu (tuottaja itse, `k03.js`): käsien levityksessä (`irti`) molemmat käd
 ### P36 – Niko (7.12. yö, sanatarkasti; kuva: K03 seisoo pyörän vieressä käsi otsalla)
 "Kädet hunosti. Jos hän yrittää katsoa kauaksi (?) kyynerpään pitää olla ulkona"
 Korjattu (tuottaja itse, `k03.js`): tähystys (65,0–67,8 s) tehty suorilla nivelkulmilla (`OTSA_VE` = [215, −100, −20]) IK:n sijaan: kyynärpää ULKONA takana ohimon korkeudella, kyynärvarsi vaakaan otsalle, lattea käsi silmien yläpuolella, kasvot kokonaan näkyvissä. (IK taivutti kyynärpään aina alas kasvojen eteen; kyynärpää edessä peitti kasvot → hylätty kaksi koetta.) Siirtymässä käsi on rento ja muuttuu latteaksi vasta otsalla. Katsottu `runs/kortti/p30/k03/valit.png`, `otsa_z.png` (kolminkertainen suurennos).
+
+### P37 – Niko (7.12. yö, sanatarkasti; kuva: K04 hahmo astuu junan ovesta, puolet vartalosta oven mustan suorakulmion takana, jalka ilmassa pyörien edessä)
+"Junasta ulos astuminen on rikki. Tarvitaanko sitä?"
+Päätös ja korjaus (tuottaja, `k04.js`): ulosastumista ei tarvita → poistettu (`ULOS_LAITURILLE = false`). Hän nousee ja kävelee ovelle ikkunoiden takana, laaja kuva päättyy seisovaan junaan ja tyhjään laituriin (heinä ja lanka värisevät). Käsikirjoitus K04 päivitetty. Katsottu `runs/kortti/p30/k04_loppu.jpg` (2 ruutua/s, 83–88,9 s).

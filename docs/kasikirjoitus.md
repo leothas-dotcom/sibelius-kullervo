@@ -116,8 +116,8 @@ SOI: 13 tahdin silta, saumaton teemasta; lopussa liike pysähtyy sellojen ja kon
 Haluaa perille nopeammin · istuu ikkunassa, kääntää kortin ("6.12."), nukahtaa, herää · rata loppuu väliasemalle · yksin laiturilla.
 Maisema juoksee kerroksina jousista, kiskonsaumat `iskut`-iskuissa. Hän kääntää kortin: takana "6.12." Pää painuu lasia vasten.
 `aksentti_A_004`: vastaantuleva juna lyö ikkunan ohi, hän säpsähtää hereille ja nappaa kortin. `ritardando_002`: jarrut.
-`dim_aalto_007` + tremolo: hän astuu ulos pienen aseman laiturille, juna seisoo hänen takanaan (ei ehdi lähteä ennen `pudotus_001`:tä;
-tuottajan päätös 7.12.); tremolo = heinä ja sähkölanka värisevät, kaikki muu hiljaa. HYVÄKSYTTY perusta (`runs/kortti/k04v3`).
+`dim_aalto_007` + tremolo: hän nousee ja kävelee ovelle ikkunoiden takana; laaja kuva: juna seisoo pienen aseman tyhjän laiturin
+ääressä (ulosastumista ei näytetä: Niko P37 7.12. "rikki, tarvitaanko sitä?", tuottaja: ei tarvita); tremolo = heinä ja sähkölanka värisevät, kaikki muu hiljaa. HYVÄKSYTTY perusta (`runs/kortti/k04v3`).
 
 **K05 · Savusauna · `t02` 88,94 – `t03` 115,4 · teema 3**
 SOI: käyrätorvi (mitattu ja lähteellä vahvistettu). Sävel horjuu suuren ja pienen terssin välillä; toistossa horjuu kvintti; lopuksi

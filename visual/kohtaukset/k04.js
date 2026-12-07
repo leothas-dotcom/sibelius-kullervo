@@ -252,7 +252,10 @@ function piirra(K, t, S, V) {
       K.kaislat(c, { x0: x0 + 30, x1: x1 - 20, y: VR + 92, h: h * 0.7, n: Math.round(n * 0.6), siemen: sm + 40, taipuma: 0.6 * vib * Math.sin(fv * 1.13 + sm + 1.7), vari: '#8B8F4E', paksuus: 1.3 });
     }
   });
-  if (t > V.tDoor - 0.7) K.taso(LAITURI_D - 0.005, (c) => {
+  // ULOSASTUMINEN POISTETTU (Niko P37 7.12.: "Junasta ulos astuminen on rikki. Tarvitaanko sitä?" Tuottaja: ei tarvita). Hän nousee ja kävelee ovelle ikkunoiden takana;
+  // laaja kuva näyttää seisovan junan ja tyhjän laiturin, jossa heinä ja lanka värisevät. Lohko jää talteen, jos ovi rakennetaan myöhemmin kunnolla.
+  const ULOS_LAITURILLE = false;
+  if (ULOS_LAITURILLE && t > V.tDoor - 0.7) K.taso(LAITURI_D - 0.005, (c) => {
     // sama hahmo jatkaa laiturille: paikka ja koko ovella samat kuin sisällä (näkymäpistettä vasten), sen jälkeen laiturin maassa (jatkuva nopeus, ei hyppyä).
     // Täysin peittävä: oviaukon oikea reuna leikkaa hahmon, kunnes hän on ulkona (ei alfaa).
     const LD = LAITURI_D - 0.005, sc = (D) => K.nakyma(0, 0, D)[2], suhde = sc(1.01) / sc(LD);
