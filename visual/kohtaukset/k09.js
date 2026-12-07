@@ -559,7 +559,9 @@ function piirra(K, t, S, V) {
     // naavan pisara per sävel (toistuva sävel): naavan säie ja sen kärki keilassa
     const xs = V.xH0, ys = G - 7.5 * Hh;
     c.strokeStyle = '#4A5C8C'; c.lineWidth = 3; c.lineCap = 'round'; const sw = clamp(30 * V.triJ.paikka(t), -40, 40);   // triolit: säie heilahtaa (jousi)
-    c.beginPath(); c.moveTo(xs, G - 15 * Hh); c.quadraticCurveTo(xs + sw * 0.2, G - 11 * Hh, xs + sw, ys); c.stroke();
+    // (Niko P43/13: "mistä nämä tippuu? tyhjästä?") pisara putoaa näkyvän naavaoksan kärjestä: oma runko ja oksa keilan korkeudella
+    runko(c, { x: xs + 1.05 * Hh + 16, y: G + 14, h: 1500, w: 36, vari: P.runko, valoVari: P.runkoV, pyorea: '#0B1330', oksa: P.runkoV, naava: P.naavaT, siemen: 399, heilu });
+    oksaPiirto(c, xs + 1.05 * Hh, G - 8.0 * Hh, xs - 34 + sw * 0.3, ys - 4, '#24376E', null, 34);
   });
   valaise(1.003, (c) => {
     c.save();
@@ -569,7 +571,8 @@ function piirra(K, t, S, V) {
       oksaPiirto(c, p.rx, p.ry, p.kx, p.ky, P.sammal, P.naava, 34);
     }
     const swL = clamp(30 * V.triJ.paikka(t), -40, 40);
-    c.strokeStyle = P.naava; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(V.xH0, G - 15 * Hh); c.quadraticCurveTo(V.xH0 + swL * 0.2, G - 11 * Hh, V.xH0 + swL, G - 7.5 * Hh); c.stroke();
+    runko(c, { x: V.xH0 + 1.05 * Hh + 16, y: G + 14, h: 1500, w: 36, vari: P.kaarna, valoVari: P.kaarnaV, pyorea: '#2A1D12', oksa: P.sammal, naava: P.naava, siemen: 399, heilu, valoLeveys: 0.5 });
+    oksaPiirto(c, V.xH0 + 1.05 * Hh, G - 8.0 * Hh, V.xH0 - 34 + swL * 0.3, G - 7.5 * Hh - 4, P.sammal, P.naava, 34);
     c.restore();
   });
 

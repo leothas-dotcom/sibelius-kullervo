@@ -1448,3 +1448,16 @@ K05 pyyhkeen nyrkit. Tulkinnat, jotka Nikon pitää vahvistaa: P43/6 (pizzicatot
 Syy: P43:n korjauksen jälkeenkin oksan tyvi oli rungossa 9 pään mitan korkeudella eli keilan yläpuolella pimeässä; keilassa näkyi vain oksan kärki,
 joka luki irrallisena kiilana. Korjaus `k09.js`: oksan tyvi 7,5 pään mitan korkeudelle, jolloin tyvi, liitos ja runko ovat samassa valossa kuin kärki.
 Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa lähtee valaistusta rungosta ja käsi työntää sitä.
+
+### P45 · K21 kirjoitusasento (Niko 8.12.2026, sanatarkasti)
+- "Korjasitko sen kirjeenkirjoitusasennon. Se oli kaikista ison virhe. Kädet menivät ihan ristiin"
+- "Niin siis miten meinasit korjata nuo kädet?"
+- "Korjaa ne nyt vain niin että homma toimii. Tiedät miten kädet toimii. Nyt nuo peukalot on missä sattuu, käden asennot väärät. Kynä ei kädessä. Ei osu kirjeeseen. Olisiko sittenkin lähikuva kirjeestä parempi? Vai mitä olet mieltä? Sitten naamasta kun hän miettii? Jos tämä on siis liian vaikea tehtävä? Saatko toimimaan?"
+- "TÄMÄ OLI EHDOTUS. ÄLÄ ALA SUORAAN TOTEUTTAA. MIETI MIKÄ TOIMII PARHAITEN OHJAAJAN KANSSA. KATSO TYYLIDOKUMENTTIA, MITÄ YRITÄMMME VÄLITTÄÄ TÄLLÄ? ET VOI VAAN ALKAA TEHDÄ: MIETI MIKÄ OLI MEIDÄN TYÖJÄRJESTYS?????"
+- Tuottajan virhe: aloin toteuttaa lähikuvaa suoraan Nikon kysymyksestä. Työjärjestys on: omat tiedostot ensin (käsikirjoitus, tyyli, säännöt) → ohjaaja ehdottaa → kriitikko arvioi → tuottaja päättää ja kirjaa käsikirjoitukseen → vasta sitten rakentaja, yksi pieni tehtävä kerrallaan.
+- Huomio omista tiedostoista: käsikirjoitus 3.2a (Niko P27) kieltää lähikuvan kortista ja K21 sanoo "kirjoittaa korttiin (ei näytetä)"; saannot 17: kohtaus ei piirrä omaa hahmoa tai kättä, vain rigit.
+
+### P44b · K09 pisarat ja käsi (Niko 8.12.2026, sanatarkasti, kuvakaappaus K09)
+- "Käden asento? Mistä nämä tippuu? Tyhjästä?"
+- Tehty: pisaroiden lähteeksi näkyvä naavainen oksa valokeilassa (ohut rihma pois), tarkastettu rajauksesta `runs/kortti/p45/pisara.png`.
+- AVOIN: käden asento työnnön alussa (243,5 s kyynärvarsi rinnan korkeudella, ei oksalla).
