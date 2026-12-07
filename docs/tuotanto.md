@@ -920,3 +920,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 - Käännös poistettu (suunta ei vaihdu missään ruudussa): otsa oveen, käsi liukuu, polvet pettävät, istuu ylimmälle portaalle samaan suuntaan, pää käsiin. Loppukuva lukee suruksi. Lyhdyn valopiirissä varjo lankeaa lyhdystä poispäin.
 - Loppuasento K19:lle: xH 1385, suunta +1 (profiili oikealle, oveen päin), istuu kortin talon ylimmällä portaalla, kämmenet kasvoilla; kamera x = xH+22, zoom 4.9.
 - Auki: polvillaan-asennosta portaalle siirtymä on nopea (n. 670,1 s; katsottava liikkeenä); räystäslumen uudet muodot näkemättä; lyhdyn lämmin reuna hahmossa heikko.
+
+### K21 v2 (tuottajan tarkastus 7.12., runs/kortti/k21v2/arkki.jpg: 723, 730, 737, 741, 744.7, 764, 768, 774.1): POHJA HYVÄKSYTTY
+- Loppu toimii ajatuksena: hän ottaa kortin taskusta, pudottaa sen postiluukkuun, kynttilät sammuvat soinnuilla (aksentti_A_072–078), kamera vetäytyy, katu muuttuu postikortiksi ja hän kävelee reunuksen yli ulos; lapsen ikkuna jää palamaan. Viimeinen kuva on hiljainen kortti.
+- Auki (v3, kun K19 ja K20 ovat valmiit): alkuasento 723 s on kyyry ilman istuinta (sovitettava K20:n loppuun); lähikuvissa jalanjäljet yhä sinisiä soikioita; 757–765 s pelkkää hidasta kävelyä (teko puuttuu: esim. katse taakse lapsen ikkunaan, käsi nousee); "kirjoittaminen" vain heilahdus; hahmo korttikuvassa n. 9 % korkeudesta; liike 722–745 ja 757–774 katsomatta.
