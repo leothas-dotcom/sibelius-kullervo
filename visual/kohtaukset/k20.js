@@ -4,7 +4,7 @@
 // verhon kasaantumista ja vajoaa istumaan ylimmälle portaalle, kämmenet auki sylissä · ESTE: ote ei herpoa heti (nyrkit kiristyvät, kun kädet jo laskevat),
 // verho vie mukanaan sen, mitä hän huusi · TUNNE: uhma -> helpotus -> ihmetys -> tyhjyys.
 // Punainen (K19:n säästetty väri) on tässä vain jäännösvaloa: se kääntyy kellanvihreäksi #A6E878 accelerando_013:ssa eikä palaa.
-// Alku = K19:n loppu täsmälleen (hahmo x = XP + 2.4 x ASKEL, kamera 1634.6 / 653 / 2.4, T.punainen 0.92); loppu = istuu x 1385 (K18:n loppu, K21:n alku).
+// Alku = K19:n loppu täsmälleen (hahmo x = XP + 2.4 x ASKEL, kamera K19:n KAM_LOPPU (zoom 2.75, hahmo 42 %, jalat 93 %), T.punainen 0.92); loppu = istuu x 1385 (K18:n loppu, K21:n alku).
 // Ei reunusta. Ei käännöksiä, ei peilausta: hän katsoo koko ajan oikealle. Kirjasto: kortti.js + katu.js.
 // Käyttö: visual/index.html?kohtaus=k20
 //
@@ -19,7 +19,7 @@
 //   putoavat, kädet laskeutuvat uhmasta, nyrkit kiristyvät| accelerando_013.alku .. fermaatti_049.alku      | smoothstep 1.1 s
 //   nyrkit aukeavat: lähikäsi, kaukokäsi +0.35 s          | fermaatti_049.alku +0.2 .. +1.1 / +1.45          | smoothstep (kämmenmuoto 1 -> 4 -> 3)
 //   kämmenet nousevat eteen, katse käsissä (pää alas)     | fermaatti_049.alku .. fermaatti_049.loppu +0.4   | smoothstep
-//   kamera työntyy käsiin ja kasvoihin (lähikuva)         | accelerando_013.alku .. fermaatti_049.alku +0.2  | smoothstep, zoom logaritmisesti 2.4 -> 3.0
+//   kamera työntyy käsiin ja kasvoihin (lähikuva)         | accelerando_013.alku .. fermaatti_049.alku +0.2  | smoothstep, zoom logaritmisesti 2.75 (= K19:n loppu) -> 3.0
 //   kamera vetäytyy leveämmäksi, katse nousee taivaaseen  | fermaatti_049.loppu +0.3 .. accelerando_013.loppu | smoothstep
 //   punainen -> kellanvihreä raja valuu ylhäältä          | accelerando_013 (alku .. loppu)                  | smoothstep, raja kulkee näkyvän taivaan yli
 //   lumi, katot, talot ja hahmon valo vihreiksi           | accelerando_013 +0.8 s .. loppu +0.5 s           | smoothstep
@@ -40,7 +40,7 @@ import { teeKortti, clamp, lerp, smooth } from '../kortti.js';
 import { ASENNOT, sekoitaAsento, kavely } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKatu, aikataulu, HAHMO, HOR, VR, yS, LASKOKSET, sek, valaise, PALETTI, ASKEL } from './katu.js';
-import { UHMA } from './k19.js';
+import { KAM_LOPPU, loppuAsento } from './k19.js';
 
 const VALO = { kohti: [-0.85, -0.35], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.5, savy: 0.3 };
 export const ISTUU = { ...ASENNOT.esine, esine: 0, istuinLaji: 'ei', ilme: 'tyhja', s1: 16, s2: 27, kaula: 34, paa: 40, vE: [22, 60, 4], vT: [26, 58, 0], zE: 9, kE: 3, kT: 3 };
@@ -52,7 +52,7 @@ const CAM6 = { z: 2.4, x: 1625, y: 653 }, AITA_X = 1480, REACH = 2.2;
 const sxK = (Dd, X, cam) => { const s = 1 - 1 / cam.z; return 960 + (Dd * (X - 960) - (cam.x - 960)) / (Dd - s); };
 const XP = (() => { const s = 1 - 1 / CAM6.z, sxF = sxK(1.01, AITA_X, CAM6); return 960 + ((sxF - 960) * (D - s) + (CAM6.x - 960)) / D - REACH * H; })();
 const X_ALKU = XP + 2.4 * ASKEL;                          // hahmo K19:n lopussa
-const KAM_ALKU = { z: 2.4, fx: 0.42 };                    // K19:n loppukamera: hahmo kuvan 42 %:ssa, y 653
+const KAM_ALKU = KAM_LOPPU;                               // K19:n loppukamera (z, fx, fy): sama lauseke, ei hyppyä leikkauksessa
 
 const il = (nimi, yli = {}) => ({ ...ILMEET[nimi], ...yli });
 const E = {
@@ -80,7 +80,8 @@ function valmistele(S) {
   const xH = (t) => X_ALKU - matka * smooth(tW0, tW1, t);
   const cyc = (t) => n + (xH(t) - X_ALKU) / (2 * ASKEL);
   const nopeus = (t) => Math.abs(xH(t + 0.04) - xH(t - 0.04)) / 0.08 / ASKEL;   // askelta / s
-  return { AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tW0, tW1, matka, xH, cyc, nopeus };
+  const UH0 = loppuAsento(S);                            // K19:n piirtämä asento hetkellä kooda_c (sama funktio, ei kopiota)
+  return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tW0, tW1, matka, xH, cyc, nopeus };
 }
 
 // kamera hahmoon: hahmotason piste (hahmon x, korkeus hk) kuvan paikkaan (fx, fy) zoomilla z (sama projektio kuin K19:n loppukamerassa)
@@ -88,12 +89,11 @@ function kamHahmoon(xw, hk, z, fx, fy) {
   const s = 1 - 1 / z;
   return { x: 960 + D * (xw - 960) - (fx * 1920 - 960) * (D - s), y: 540 + D * (G - hk * HK - 540) - (fy * 1080 - 540) * (D - s), z };
 }
-const FY0 = (() => { const s = 1 - 1 / 2.4; return (540 + (540 + D * (G - 540) - 653) / (D - s)) / 1080; })();   // K19:n loppukameran y 653 -> jalat kuvan 97 %:ssa
 
 function kamera(t, S, V) {
   const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
   const x = V.xH(t), f = V.f49;
-  const S0 = kamHahmoon(x, 0, KAM_ALKU.z, KAM_ALKU.fx, FY0);
+  const S0 = kamHahmoon(x, 0, KAM_ALKU.z, KAM_ALKU.fx, KAM_ALKU.fy);
   const S1 = kamHahmoon(x, 0.62, 3.0, 0.4, 0.56);              // kämmenet ja kasvot lähikuvassa
   const S2 = kamHahmoon(x, 0, 2.3, 0.46, 0.975);              // leveämpi, taivasta enemmän
   const S3 = kamHahmoon(x, 0, 2.3, 0.57, 0.975);              // peruutus: tilaa taakse (vasemmalle)
@@ -104,20 +104,9 @@ function kamera(t, S, V) {
   return { x: k.x, y: k.y, zoom: k.z, kehys: 0 };
 }
 
-// K19:n loppuasento (ilman hengitystä): sama kuin k19.js asento() hetkellä kooda_c; hengitys lisätään erikseen (raskas -> tasainen)
-const UH0 = (() => {
-  const a = { ...UHMA, istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
-  const sw = 0.2;                                      // paino-siirto (k19: sw), lopussa 0.2
-  a.lx = (a.lx ?? 0) - 0.35 * sw; a.ly = (a.ly ?? 4) - 0.12 * sw;
-  a.s1 = 2; a.s2 = 2 + 4; a.kaula = 8; a.ly = 3.75; a.lx = lerp(a.lx, 0, 0.7);
-  a.jE = [0.8, a.jE[1], a.jE[2]]; a.jT = [-0.75, a.jT[1], a.jT[2]];
-  a.kE = 2.3; a.kT = 2.3; a.paa = 8;
-  return a;
-})();
-
 function asento(t, S, V) {
   const e = (a, b) => smooth(a, b, t);
-  const f = V.f49;
+  const f = V.f49, UH0 = V.UH0;
   const luovu = e(V.acc.t, f.t);                         // kädet alas, hartiat putoavat
   const kamm = e(f.t, f.loppu + 0.4);                    // kämmenet eteen ylös, katse niissä
   const nosta = e(V.acc.loppu - 1.3, V.acc.loppu);       // katse taivaalle
@@ -168,7 +157,7 @@ function asento(t, S, V) {
 
 function ilme(t, V) {
   const e = (a, b) => smooth(a, b, t), f = V.f49;
-  let x = sekoitaIlme(E.uhma, E.helpotus, e(V.acc.t + 0.1, V.acc.t + 1.0));
+  let x = sekoitaIlme(V.UH0.ilme, E.helpotus, e(V.acc.t + 0.1, V.acc.t + 1.0));
   x = sekoitaIlme(x, E.kammenet, e(f.t - 0.2, f.t + 0.8));
   x = sekoitaIlme(x, E.taivas, e(V.acc.loppu - 1.3, V.acc.loppu - 0.3));
   x = sekoitaIlme(x, E.tyhja, e(V.tB252 + 0.3, V.tB253 + 1.2));

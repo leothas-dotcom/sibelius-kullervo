@@ -26,7 +26,8 @@
 //   nyrkkien värinä                                        | tremolo_ehdokas_012 / _013 (S.voima-vaihe)   | massa 0.2 kitka 1
 //   2-3 raskasta askelta keskelle katua (matka 2.4 x ASKEL)  | aksentti_A_066 +0.2 .. aksentti_A_067          | smoothstep, kävely keho.js
 //   pysähtyy pystyyn, HUOHOTUS: rinta/hartiat nousevat sisään, vartalo eteen ulos, höyry uloshengityksen alussa | aksentti_A_067 .. kooda_c; tahti 0.46 -> 0.23 jaksoa/s dim_aalto_044:n mukana, syvyys x(0.85..1.15) orkesteri_aanekkyys, amplitudi 0 kooda_c:ssä | S.voima massa 1.2 kitka 1
-//   kamera seuraa askelia (hahmo kuvassa 25 % -> 42 %)      | aksentti_A_066 .. aksentti_A_067             | smoothstep, zoom vakio 2.4
+//   kamera seuraa askelia (hahmo kuvassa 25 % -> 42 %)      | aksentti_A_066 .. aksentti_A_067             | smoothstep, zoom 2.4
+//   kamera työntyy hitaasti lähemmäs (zoom 2.4 -> 2.75, hahmo 44 % -> 52 % kuvan korkeudesta, jalat 93 %) | aksentti_A_067 .. aksentti_A_070 | smoothstep, zoom logaritmisesti; K20 alkaa tästä
 //   nyrkit aukeavat hitaasti (kE/kT 1 -> 2.3)               | dim_aalto_044                                | smoothstep
 //   paino siirtyy jalalta toiselle                          | aksentti_A_067 +0.4 .. A_068, A_068 +0.2 .. A_069 | smoothstep
 //   pää laskee ikkunoihin, sitten käsiin                    | A_066 +0.6 .. A_068 +0.6; A_068 +0.6 .. A_070 | smoothstep
@@ -65,6 +66,8 @@ const REACH = 2.2;                                       // nyrkin kantama pää
 const KATTO = { T3: [720, 1030], T4: [1100, 1440], T5: [1510, 1870] };
 const VALO = { kohti: [-0.85, -0.35], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.5, savy: 0.3 };
 const CAM6 = { z: 2.4, x: 1625, y: 653 };               // iskun kuva (kamera kiinteä, jotta nyrkki osuu aitaan kuvassa)
+// loppukamera (A_067 .. A_070 työntö): hahmo kuvan 42 %:ssa, jalat 93 %:ssa, hahmo n. 52 % kuvan korkeudesta; K20 alkaa täsmälleen tästä
+export const KAM_LOPPU = { z: 2.75, fx: 0.42, fy: 0.93 };
 const AITA_X = 1480;                                     // aita T4:n ja T5:n välissä (syvyys 1.01)
 const DB = 0.26, XB = 900, YB = yS(DB), HB = HK * D / DB;   // huipun lähihahmo (matala kuva): syvyys DB, taivas näkyy hänen takanaan
 const heroPB = (x, y) => [960 + (x - 960) * DB, 540 + (y - 540) * DB];
@@ -230,15 +233,24 @@ function ilme(t, V) {
   return e;
 }
 
+// K19:n piirtämä asento ja ilme täsmälleen hetkellä kooda_c (K20 aloittaa tästä, ei kopiota)
+export function loppuAsento(S) {
+  const V = valmistele(S);
+  return asento(V.tLoppu, V, vastaanotot(V.tLoppu, V), S);
+}
+
 // ---------------- kamera ----------------
 function kamera(t, S, V) {
   const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
   const x = V.xH(t), tI = V.tI;
   if (t >= tI['064']) {   // kova leikkaus kadun tasolle: iskun kuva (CAM6), sitten puolikuva ikkunoihin
-    // iskun jälkeen kamera seuraa askelia: hahmo siirtyy kuvan vaaka-akselilla f0 -> 0.42 (A_066 .. A_067), zoom vakio (hahmo >= 45 % kuvan korkeudesta)
-    const s = 1 - 1 / CAM6.z, f0 = sx(D, XP, CAM6) / 1920, fr = lerp(f0, 0.42, smooth(tI['066'], tI['067'], t));
+    // iskun jälkeen kamera seuraa askelia: hahmo siirtyy kuvan vaaka-akselilla f0 -> 0.42 (A_066 .. A_067); pysähdyksen jälkeen hidas työntö
+    // (A_067 .. A_070, smoothstep): zoom 2.4 -> KAM_LOPPU.z, jalat kuvan 97 % -> 93 %, hahmo vaakasuunnassa 42 %
+    const f0 = sx(D, XP, CAM6) / 1920, fr = lerp(f0, KAM_LOPPU.fx, smooth(tI['066'], tI['067'], t));
+    const p = smooth(tI['067'], tI['070'], t), zc = lz(CAM6.z, KAM_LOPPU.z, p), s = 1 - 1 / zc;
+    const yE = 540 + D * (G - 540) - (KAM_LOPPU.fy * 1080 - 540) * (D - (1 - 1 / KAM_LOPPU.z));
     const cx = t < tI['066'] ? CAM6.x : 960 + D * (x - 960) - (fr * 1920 - 960) * (D - s);
-    return { x: cx, y: CAM6.y, zoom: CAM6.z, kehys: 0 };
+    return { x: cx, y: lerp(CAM6.y, yE, p), zoom: zc, kehys: 0 };
   }
   if (t >= V.ff12.t) {   // kova leikkaus matalaan leveään kuvaan: lähihahmo, taivas takana; työntö kasvoihin
     const eP = smooth(V.ff12.loppu, V.ff13.t + 0.8, t), [x0, y0] = heroPB(XB - 40, YB - 0.74 * HB), [x1, y1] = heroPB(XB + 6, YB - 0.72 * HB);
