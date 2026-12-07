@@ -1396,3 +1396,9 @@ Uusi löydös, EI korjattu: K08:ssa 195,0 s kääntymisen keskikohdassa yhdessä
 Työjono näistä (tila päivitetään tähän): 12–13 K09 · 9–10 huippukohta 468–470 s · 6 joutsenten pizzicatot · 8 kävely 415 s · 7 jään soikio · 14 pitkospuut · 1 ja 11 K16 sauna ja pino · 4 K21 luukku · 3 taustahahmot · 2 ja 5 kädet (K01 ja yleinen).
 P43/12–13 K09 tehty: raivattavat oksat kasvavat nyt omasta rungostaan (ennen juuri oli ilmassa); oksan kärki on keilan korkeudella ja käsi työntää sitä avoimella kämmenellä valossa (ennen nyrkki rinnan korkeudella pimeässä);
 pimeän kerroksen oksat piirretään näkyvällä sävyllä, jotta naavasäikeet eivät roiku tyhjästä; pisaran säie on kirkkaampi. Tarkastettu rajauksista 243,0 / 243,3 / 243,7 s (täysi koko) ja 9 ruudun arkista.
+
+**P43/9–10 tehty (K15 huippukohta 467–482 s).** Syy: pyryn voima tuli vain matalista kaistoista (sellot), ei orkesterin äänekkyydestä, joten tutissa
+(orkesteri_aanekkyys 0,88–0,97) lunta satoi yhtä rauhallisesti kuin ennen sitä. Korjaus `k15.js`: myrskyn taso = clamp((äänekkyys − 0,84)/0,1), joka
+(a) lisää tuulen voimaa (viirut pitenevät), (b) tuo lisähiukkaset sisään (kaukokerros 3×, keskiviirut 4×), (c) sakeuttaa verhon vastarannan eteen ja
+(d) tuo kaksi uutta lumikerrosta hahmon ETEEN (vain myrskyssä). Nähty täysikokoisista ruuduista 466 / 469 / 476 s (`runs/kortti/p43c/`): 466 s rauhallinen
+lumisade, 469 s ja 476 s vaakasuora pyry, vastaranta lähes peitossa, kasvot luettavissa. Liikkeessä katsomatta (vedos 3).

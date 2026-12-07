@@ -63,17 +63,21 @@ function lens(c, x, y, l, h) { c.beginPath(); c.moveTo(x - l / 2, y); c.quadrati
 //   U = tuulen paikka (S.voima: voima = sellojen äänekkyys, inertia ja kitka), Tc = kameran kulku kerrottuna syvyyden parallaksilla (katto 1,4),
 //   nosto = sellojen sävelkorkeuden nousu/lasku (voima), puuskat = yksi pehmeä impulssi per matalan jousiaksentti, paikallinen (≈380 × 240 px).
 // Kääre (mod) tapahtuu aina kuvan ulkopuolella (marginaali + viirun pituus), joten mikään ei hyppää ruudusta toiseen.
+const TIHEYS = 3;                                // myrskyssä (tutti) lunta on enimmillään kolminkertaisesti: lisähiukkaset häipyvät sisään myrskyn tason mukana
 const KM = 200;                                  // marginaali kuvan ulkopuolella (kääre)
 const NT = 120;                                  // kameran taulukon näytetaajuus
 const PUUSKA_T = { ennen: 0.3, aika: 0.4, sigX: 380, sigY: 240 };
 const KENTAT = [   // laji, syvyys D (järjestys säilyy), lukumäärä (koko kenttä, ei vain näkyvä), siemen, koko/pituus/paksuus, putoaminen px/s, tuuli px/s (U=1), puuskan siirtymä px
   { id: 'lumi_kauko', laji: 'lumi', D: 3.6, n: 750, siemen: 3, koko: 1.9, pudotus: 45, tuuli: 220, puuska: 90 },
   { id: 'viiru_kauko', laji: 'viiru', D: 3.6, n: 90, siemen: 41, pit: 70, paks: 1.6, pudotus: 14, tuuli: 200, puuska: 90 },
-  { id: 'viiru_keski', laji: 'viiru', D: 1.6, n: 75, siemen: 43, pit: 120, paks: 2.2, pudotus: 25, tuuli: 290, puuska: 150 },
+  { id: 'viiru_keski', laji: 'viiru', D: 1.6, n: 75, nM: 300, siemen: 43, pit: 120, paks: 2.2, pudotus: 25, tuuli: 290, puuska: 150 },
   { id: 'lumi_keski', laji: 'lumi', D: 1.3, n: 250, siemen: 7, koko: 2.4, pudotus: 85, tuuli: 260, puuska: 120 },
-  { id: 'viiru_lahi', laji: 'viiru', D: 0.62, n: 5, siemen: 45, pit: 260, paks: 3.6, pudotus: 40, tuuli: 320, puuska: 180 },
-  { id: 'lumi_lahi', laji: 'lumi', D: 0.6, n: 10, siemen: 11, koko: 4.2, pudotus: 170, tuuli: 300, puuska: 170 },
+  { id: 'viiru_lahi', laji: 'viiru', D: 0.62, n: 5, nM: 40, siemen: 45, pit: 260, paks: 3.6, pudotus: 40, tuuli: 320, puuska: 180 },
+  { id: 'lumi_lahi', laji: 'lumi', D: 0.6, n: 10, nM: 70, siemen: 11, koko: 4.2, pudotus: 170, tuuli: 300, puuska: 170 },
+  { id: 'viiru_etu', laji: 'viiru', D: 0.96, n: 0, nM: 50, alfa: 0.55, siemen: 47, pit: 80, paks: 1.5, pudotus: 30, tuuli: 300, puuska: 160 },   // vain myrskyssä (tutti): lumi kulkee hahmon editse
+  { id: 'lumi_etu', laji: 'lumi', D: 0.95, n: 0, nM: 260, siemen: 13, koko: 2.6, pudotus: 100, tuuli: 280, puuska: 130 },
 ];
+const nMyrsky = (L) => L.nM || L.n * TIHEYS;
 function hiukkanen(L, i) {   // deterministinen hiukkasen laji (ei tilaa)
   const a = hash(L.siemen + i * 1.7), b = hash(L.siemen * 3 + i * 2.3), g = hash(i * 5.1 + L.siemen), h2 = hash(L.siemen * 7 + i * 5.1);
   const viiru = L.laji === 'viiru';
@@ -126,7 +130,8 @@ function valmistele(S) {
   const vaihe = S.voima((t) => 0.15 + A(t), { massa: 1.5, kitka: 1 });
   // lumen tuuli: voima = sellojen linja (ei omaa sellokanavaa: matala 20-150 Hz + keski_matala 150-500 Hz = sellot ja kontrabassot, kuunteluopas §6.5)
   const sello = (t) => 0.5 * (S.kanava('matala', t) + S.kanava('keski_matala', t));
-  const tuuli = S.voima((t) => 0.12 + 1.5 * clamp((sello(t) - 0.62) / 0.28, 0, 1.15), { massa: 0.9, kitka: 1.5 });     // rauhallinen 0,12 -> kova 1,85; aikavakio m/c = 0,6 s
+  const myrskyV = (t) => clamp((A(t) - 0.84) / 0.1, 0, 1);                                                          // tutti (orkesteri_aanekkyys > 0,84): myrskyn voima (Niko P43/9: huippukohta näkyviin)
+  const tuuli = S.voima((t) => 0.12 + 1.5 * Math.max(clamp((sello(t) - 0.62) / 0.28, 0, 1.15), 1.9 * myrskyV(t)), { massa: 0.9, kitka: 1.5 });     // rauhallinen 0,12 -> kova 1,85; aikavakio m/c = 0,6 s
   const bf = S.pehmea('basso_f0', 0.5, 0.5), bs = S.pehmea('basso_f0', 3, 3);                                       // sellojen/bassojen sävelkorkeus: nopea ja hidas keskiarvo
   const nosto = S.voima((t) => clamp((bf(t) - bs(t)) / 4, -1, 1), { massa: 0.8, kitka: 1.5 });                       // nousu = lumi nousee, lasku = lumi putoaa (inertia 0,5 s)
   const puuskat = [];                                                                                               // yksi puuska per matalan jousiaksentti (≥ 0,4 s välein)
@@ -135,6 +140,7 @@ function valmistele(S) {
   }
   const taso = S.pehmea('orkesteri_aanekkyys', 0.6, 2.5);
   const tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
+  const myrsky = (t) => clamp((taso(t) - 0.84) / 0.1, 0, 1);                                                        // myrskyn taso 0..1 (pehmennetty äänekkyys): lumen tiheys, viirut, verho
   const F = (t) => eteneminen.paikka(t);
   const osuus = (a, b, t) => clamp((F(t) - F(a)) / Math.max(F(b) - F(a), 1e-6), 0, 1);
 
@@ -176,7 +182,7 @@ function valmistele(S) {
   const kasiX = (t) => 1.62 + tunnusteluSiirto.reduce((s, d, i) => s + (d - (i ? tunnusteluSiirto[i - 1] : 0)) * smooth(b(1 + i) - 0.1, b(1 + i) + 0.45, t), 0);
   const kasiPaine = (t) => S.ennakoi([b(1), b(2), b(3), b(4)], t, { ennen: 0.15, jalkeen: 0.35, muoto: 'kosini' });
   const xShore = hx(tKertaus) - 960;                                    // vastaranta on kulkusuunnan päässä (maailman X)
-  const Vo = { katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, tuuli, nosto, puuskat, taso, tuuliH,
+  const Vo = { katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, tuuli, nosto, puuskat, taso, tuuliH, myrsky,
     fas, polvi, polviK, katse, kasiX, kasiPaine, yritys, gust, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t), xShore };
   // kameran kulku kerrottuna syvyyden parallaksilla (katto 1,4) taulukkona: hiukkasten kameran aiheuttama liike on sen integraali, ei suoraan paikka
   const nc = Math.ceil((tKertaus + 4 - (tA - 4)) * NT) + 2, ka = [];
@@ -189,8 +195,8 @@ function valmistele(S) {
   }
   // puuskien paikalliset painot (jokaisella hiukkasella: kuinka lähellä puuskan keskusta se oli puuskan hetkellä; puuskat eivät muuta toisiaan)
   for (const L of KENTAT) {
-    const w = new Float32Array(L.n * puuskat.length);
-    for (let i = 0; i < L.n; i++) {
+    const w = new Float32Array(nMyrsky(L) * puuskat.length);
+    for (let i = 0; i < nMyrsky(L); i++) {
       const f = hiukkanen(L, i);
       puuskat.forEach((g, k) => {
         const U = tuuli.paikka(g.t);
@@ -297,34 +303,37 @@ function piirra(K, t, S, V) {
   const yS = (D) => K.horisontti + (K.vesiraja - K.horisontti) / D;
   const aurinko = [520, 520];
   const lumiT = V.tuuli.paikka(t);                                                  // tuulen paikka (integraali): pilvet, kinosten tuisku ja jään viirut kulkevat sen mukana
-  const uN = clamp(V.tuuli.vauhti(t), 0, 1.4);                                      // tuulen nopeus (sellojen voima, inertialla): viirujen pituus
+  const uN = clamp(V.tuuli.vauhti(t), 0, 2.6), M = V.myrsky(t);                                      // tuulen nopeus (sellojen voima, inertialla): viirujen pituus
   const puuskaLisa = (d) => Math.max(S.ennakoi([V.puuska.t], t - d, { ennen: 0.15, jalkeen: 1.5 }), 0.8 * S.ennakoi([V.gust], t - d, { ennen: 0.15, jalkeen: 1.2 }));   // A_043 ja polvillaan-jakso: puuska
   const camX = K.P[0] - 960;
   // lumi ja viirut: kuvaruudun kenttä (K.maailma = ruutukoordinaatit), hiukkasen paikka = nopeuden integraali (ks. KENTAT)
   const kentta = (L) => K.maailma(L.D, (c) => {
     const kRaw = L.D / Math.max(L.D - K.s, 1e-3), sf = Math.min(kRaw, 8);
-    const fade = L.D < 1 ? 1 - smooth(12, 20, kRaw) : 1;                             // lähikerros häipyy ennen kuin K.nakyy sulkee sen (ei poksahdusta)
+    const fade = L.D < 0.9 ? 1 - smooth(12, 20, kRaw) : 1;                             // lähikerros häipyy ennen kuin K.nakyy sulkee sen (ei poksahdusta)
     if (fade <= 0.003) return;
     const dtb = 1 / 60;                                                              // suljinaika: raita = paikka nyt -> paikka 1/60 s sitten
-    for (let i = 0; i < L.n; i++) {
+    const nM = M > 0.004 ? nMyrsky(L) : L.n;
+    for (let i = 0; i < nM; i++) {
+      const lisa = i < L.n ? 1 : smooth(0, 0.25, M - 0.75 * (i - L.n) / (nMyrsky(L) - L.n));   // lisähiukkanen: oma kynnys myrskyn tasolla
+      if (lisa <= 0.003) continue;
       const f = hiukkanen(L, i), [x1, y1] = ajoiksi(V, L, f, t), [x0, y0] = ajoiksi(V, L, f, t - dtb);
       const x = kaare(x1, f.Px, KM), y = kaare(y1, f.Py, KM), dx = x1 - x0, dy = y1 - y0;
       if (L.laji === 'lumi') {
         const r = f.sz * sf, ws = smooth(3.5, 6.5, r);
         if (x < -r * 2 || x > 1920 + r * 2 || y < -r * 2 || y > 1080 + r * 2) continue;
         if (ws < 0.999) {                                                            // pieni hiutale: piste, jossa suljinraita
-          c.globalAlpha = (1 - ws) * fade; c.strokeStyle = P.lumi; c.lineCap = 'round'; c.lineWidth = Math.max(1, 2 * Math.min(r, 3.2));
+          c.globalAlpha = (1 - ws) * fade * lisa; c.strokeStyle = P.lumi; c.lineCap = 'round'; c.lineWidth = Math.max(1, 2 * Math.min(r, 3.2));
           c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x, y); c.stroke();
         }
         if (ws > 0.001) {                                                            // iso hiutale: pehmeä sumu
           const R = r * 1.5, g = c.createRadialGradient(x, y, 0, x, y, R);
           g.addColorStop(0, 'rgba(245,247,246,0.55)'); g.addColorStop(1, 'rgba(245,247,246,0)');
-          c.globalAlpha = ws * fade; c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R);
+          c.globalAlpha = ws * fade * lisa; c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R);
         }
       } else {                                                                       // viiru: kapeneva, pituus seuraa tuulen nopeutta
         const l = f.pit * (0.4 + 0.8 * uN) * Math.min(sf, 3.5), pk = L.paks * (0.6 + 0.8 * f.a) * Math.min(sf, 3.5);
         if (x < -20 || x - l > 1920 || y < -pk * 2 || y > 1080 + pk * 2) continue;
-        c.globalAlpha = 0.5 * (0.4 + 0.6 * f.h2) * fade; c.fillStyle = P.lumi;
+        c.globalAlpha = (0.5 + 0.3 * M) * (L.alfa || 1) * (0.4 + 0.6 * f.h2) * fade * lisa; c.fillStyle = P.lumi;
         c.beginPath(); c.moveTo(x - l, y + pk * 0.4); c.quadraticCurveTo(x - l * 0.3, y - pk * 0.3, x, y + pk * 0.4); c.quadraticCurveTo(x - l * 0.3, y + pk * 1.1, x - l, y + pk * 0.4); c.fill();   // kapeneva viiru
       }
     }
@@ -427,7 +436,7 @@ function piirra(K, t, S, V) {
   kentta(KENTAT[0]); kentta(KENTAT[1]);
   // pyryverho vastarannan edessä: ohut koko ajan (heikkenee dim_aalto_034:ssä), aksentti_A_045 sulkee vastarannan
   K.taso(3.5, (c) => {
-    const a = VERHO.pohja * (0.55 + 0.6 * amp) + (VERHO.taysi - VERHO.pohja) * smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t);
+    const a = VERHO.pohja * (0.55 + 0.6 * amp) + 0.4 * M + (VERHO.taysi - VERHO.pohja) * smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t);
     const g = c.createLinearGradient(0, 380, 0, 900);
     g.addColorStop(0, `rgba(226,230,231,${clamp(a, 0, 0.92)})`); g.addColorStop(0.45, `rgba(226,230,231,${clamp(a, 0, 0.92) * 0.9})`); g.addColorStop(1, 'rgba(226,230,231,0)');
     c.fillStyle = g; c.fillRect(-9000, -4000, 18000, 4900);
@@ -625,7 +634,7 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.lumiV; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 120, y - 110, x + 40, y - 88); c.quadraticCurveTo(x + 200, y - 70, x + 260, y + 30); c.closePath(); c.fill();
     c.fillStyle = P.lumi; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 130, y - 116, x + 30, y - 94); c.quadraticCurveTo(x + 110, y - 82, x + 160, y - 50); c.quadraticCurveTo(x + 20, y - 44, x - 260, y + 30); c.fill();
   });
-  kentta(KENTAT[4]); kentta(KENTAT[5]);
+  kentta(KENTAT[6]); kentta(KENTAT[7]); kentta(KENTAT[4]); kentta(KENTAT[5]);
 }
 
 const kortti = teeKortti({
