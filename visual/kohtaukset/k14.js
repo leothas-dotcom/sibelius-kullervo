@@ -79,7 +79,7 @@ const P = {
   aurinko: '#FBF8EE', kehat: ['#F4EAD6', '#E8E2D4'],
   kauko: '#7F8FA0', kaukoV: '#EEF1F0', saari2: '#7C8EA1', saari3: '#5C6F83', saari: '#3A4959', saariValo: '#F4F6F4', manty: '#1B2630',
   jaa: ['#E3EAEC', '#D3DEE3', '#BDCBD4', '#A5B7C3', '#8EA3B2'], jaaTumma: '#3F5266', lumi: '#F4F6F5', lumiV: '#C5D0D8', viiva: '#F7F5EA',
-  halkeama: '#0A0D10', halkeamaHehku: '#BFDDF0', harja: '#EDF3F5',
+  halkeama: '#0A0D10', halkeamaHehku: '#86B2D0', harja: '#EDF3F5',
   kansi: '#E9EDEC', kansiV: '#B5C0C6', kylki: '#2A3138', tolppa: '#1D2329', rako: '#AAB6BD',
   kallio: '#2B323A', kallioValo: '#F2F4F2', kataja: '#161C21', kaisla: '#22272B', kaisla2: '#6E6C60',
   hoyry: '#F4F6F5',
@@ -99,23 +99,31 @@ function hermite(KT, KV, loppuKulma) {   // v(t): alku nopeudesta 0; loppu: jatk
   };
 }
 
-// halkeamapuu: kulmikas murtoviiva (suunta vaihtuu usein: terävät kulmat), josta lähtee lyhyitä sivuhaaroja. Pisteet [X, D] maailmassa;
-// askel dD kasvaa syvyyden mukana, joten viiva tihenee ja kapenee horisonttia kohti
-function murto(Xs, Ds, n, g, kx, zig, s) {
+// halkeamapuu: jääsärö = lähes suora jänne, joka taittuu terävästi harvoin; iskukohdasta lähtee useita säröjä eri suuntiin (pääsärö pisin, kohti horisonttia),
+// ja niistä haarautuu lyhyitä sivusäröjä terävässä kulmassa. Pisteet [X, D] maailmassa; askel dD kasvaa syvyyden mukana (viiva tihenee ja kapenee horisonttia kohti)
+function murto(Xs, Ds, n, g, kx, zig, s, kink = 0.14) {
   const pts = [[Xs, Ds]]; let x = Xs, d = Ds, sg = hash(s) < 0.5 ? -1 : 1;
   for (let j = 0; j < n; j++) {
-    const dd = d * (Math.exp(g * (0.55 + 0.9 * hash(s + j * 3.7))) - 1);
-    if (hash(s * 1.9 + j * 5.3) < 0.7) sg = -sg;
-    x += dd * (kx * (0.6 + 0.8 * hash(s * 2.3 + j * 1.3)) + sg * zig * (0.5 + hash(s * 4.1 + j * 0.9)));
+    const dd = d * (Math.exp(g * (0.7 + 0.6 * hash(s + j * 3.7))) - 1), kn = hash(s * 1.9 + j * 5.3) < kink;
+    if (kn) sg = -sg;
+    x += dd * (kx * (0.88 + 0.24 * hash(s * 2.3 + j * 1.3)) + (kn ? sg * zig : sg * zig * 0.07));
     d += dd; pts.push([x, d]);
   }
   return pts;
 }
-// haarat: [kohta pääsärössä, sivu (-1|1), pituus (pistettä), g]
+// o: {n, g, kx, zig, s, lev, haarat: [[kohta, sivu, pituus, g]], radiaalit: [{n, g, kx, lev, v, haarat}]}
 function halkeamaPuu(Xs, Ds, o) {
-  const { n, g, kx, zig, s, haarat, lev } = o, main = murto(Xs, Ds, n, g, kx, zig, s), osat = [{ pts: main, alku: 0, lev }];
-  haarat.forEach(([at, sivu, n2, g2], i) => { const [x, d] = main[at]; osat.push({ pts: murto(x, d, n2, g2, kx * 0.2 + sivu * Math.abs(kx) * 1.25, zig * 1.1, s + 11 + i * 7), alku: at, lev: lev * 0.6, haara: true }); });
-  return { osat, Ftot: Math.max(...osat.map((q) => q.alku + (q.haara ? 0.6 : 1) * (q.pts.length - 1))) };
+  const { n, g, kx, zig, s, haarat, lev } = o, main = murto(Xs, Ds, n, g, kx, zig, s), osat = [{ pts: main, alku: 0, lev, v: 1 }];
+  const lisaa = (pts, alku, haarat2, kx2, lev2, zig2, s2) => haarat2.forEach(([at, sivu, n2, g2], i) => {
+    const [x, d] = pts[at]; osat.push({ pts: murto(x, d, n2, g2, kx2 * 0.2 + sivu * Math.abs(kx2) * 1.25, zig2 * 1.1, s2 + 11 + i * 7, 0.3), alku: alku + at, lev: lev2 * 0.55, haara: true, v: 1.7 });
+  });
+  lisaa(main, 0, haarat || [], kx, lev, zig, s);
+  (o.radiaalit || []).forEach((r, k) => {
+    const pts = murto(Xs, Ds, r.n, r.g, r.kx, zig, s + 31 + k * 9);
+    osat.push({ pts, alku: 0, lev: r.lev ?? lev * 0.7, v: r.v ?? 0.6 });
+    lisaa(pts, 0, r.haarat || [], r.kx, r.lev ?? lev * 0.7, zig, s + 57 + k * 5);
+  });
+  return { osat, Ftot: n };
 }
 
 function valmistele(S) {
@@ -144,12 +152,13 @@ function valmistele(S) {
     && a.paikka === 'iskujen_valissa').map((a, i) => {
     const Xc = X(a.t) - U * (0.1 + 2.2 * hash(i * 3.1 + 0.7)), D = 1.0 + 0.55 * hash(i * 5.7 + 1.3);
     const sivu = hash(i * 9.1 + 0.4) < 0.5 ? -1 : 1;
-    return { t0: a.t, puu: halkeamaPuu(Xc, D, { n: 6, g: 0.07, kx: -50, zig: 150, s: 3 + i * 13.7, haarat: [[2 + Math.floor(2 * hash(i * 6.6)), sivu, 3, 0.05]], lev: 1.5 }) };
+    return { t0: a.t, puu: halkeamaPuu(Xc, D, { n: 6, g: 0.07, kx: -50, zig: 150, s: 3 + i * 13.7, haarat: [[2 + Math.floor(2 * hash(i * 6.6)), sivu, 3, 0.05]], lev: 2.2 }) };
   });
   const vast = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => vastKaikki[Math.floor((k + 0.5) * vastKaikki.length / 8)]).filter((v, i, arr) => v && arr.indexOf(v) === i);   // enintään 8 sivusäröä
   // pääsyöte halkeamalle (aksentti_A_042): kantapää (etujalka 1.2 pään mittaa edessä) -> selälle; kulmikas, haarautuva, kapenee ja tihenee horisonttiin
   const Xh = X(tA42) - 1.2 * U;
-  const paa = halkeamaPuu(Xh, 1.0, { n: 26, g: 0.13, kx: -210, zig: 190, s: 5.3, haarat: [[3, -1, 5, 0.1], [5, 1, 4, 0.1], [8, -1, 5, 0.09], [11, 1, 5, 0.09], [14, -1, 4, 0.08], [17, 1, 4, 0.08], [20, -1, 3, 0.07]], lev: 9 });
+  const paa = halkeamaPuu(Xh, 1.0, { n: 26, g: 0.13, kx: -210, zig: 170, s: 5.3, lev: 10, haarat: [[4, -1, 4, 0.08], [9, 1, 4, 0.08], [14, -1, 3, 0.07], [19, 1, 3, 0.07]],
+    radiaalit: [{ n: 13, g: 0.1, kx: 90, v: 0.6, haarat: [[5, 1, 3, 0.06]] }, { n: 8, g: 0.08, kx: -520, v: 0.55, haarat: [[4, -1, 3, 0.06]] }, { n: 6, g: -0.05, kx: -150, v: 0.5, lev: 4.5 }] });
   const tuuliV = S.voima((t) => A(t) - 0.5, { massa: 2, kitka: 1.5, jousi: 1 });
   const taso = S.pehmea('orkesteri_aanekkyys', 0.6, 2.5), tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
   const lumiA = S.voima((t) => 0.25 + A(t), { massa: 2, kitka: 2 });
@@ -273,11 +282,13 @@ function halkeamaViiva(c, K, pts, u, lev) {
   const q = out.filter(([, D]) => K.nakyy(D)).map(([X, D, r]) => { const p = K.p3(X, 0, D); return [p[0], p[1], p[2], r / uu]; });
   if (q.length < 2) return;
   c.lineJoin = 'miter'; c.miterLimit = 6; c.lineCap = 'butt';
-  const lw = (i) => Math.max(0.7, lev * (q[i][2] + q[i - 1][2]) / 2 * (1 - 0.65 * clamp((q[i][3] + q[i - 1][3]) / 2, 0, 1)));
-  for (const [vari, kerr, al] of [[P.halkeamaHehku, 3.0, 0.55], [P.viiva, 1.7, 1], [P.halkeama, 0.5, 1]]) {
+  const lw = (i) => Math.max(0.7, lev * (q[i][2] + q[i - 1][2]) / 2 * (1 - 0.8 * clamp((q[i][3] + q[i - 1][3]) / 2, 0, 1)));
+  for (const [vari, kerr, al] of [[P.halkeamaHehku, 2.6, 0.6], ['#F4FAFF', 1.25, 0.95]]) {
     c.strokeStyle = vari; c.globalAlpha = al;
     for (let i = 1; i < q.length; i++) { c.lineWidth = lw(i) * kerr; c.beginPath(); c.moveTo(q[i - 1][0], q[i - 1][1]); c.lineTo(q[i][0], q[i][1]); c.stroke(); }
   }
+  c.strokeStyle = '#18222D';   // ohut tumma ydin vain lähimpänä kameraa
+  for (let i = 1; i < q.length; i++) { const k = (q[i][2] + q[i - 1][2]) / 2, a = clamp((k - 0.7) / 1.4, 0, 1) * 0.85; if (a < 0.02) continue; c.globalAlpha = a; c.lineWidth = Math.max(0.6, lw(i) * 0.3); c.beginPath(); c.moveTo(q[i - 1][0], q[i - 1][1]); c.lineTo(q[i][0], q[i][1]); c.stroke(); }
   c.globalAlpha = 1;
 }
 // puu: haarat alkavat kasvaa, kun rintama saavuttaa haarakohdan (ja kasvavat pääsäröä nopeammin); rintama kiitää alussa ja hidastuu
@@ -285,20 +296,20 @@ const RINTAMA = 2.4;
 const rintama = (x) => 1 - (1 - clamp(x, 0, 1)) ** RINTAMA;
 function piirraPuu(c, K, puu, x) {
   const F = rintama(x) * puu.Ftot;
-  for (const o of puu.osat) { const n = o.pts.length - 1, u = clamp((F - o.alku) * (o.haara ? 1.7 : 1) / n, 0, 1); if (u > 0) halkeamaViiva(c, K, o.pts, u, o.lev); }
+  for (const o of puu.osat) { const n = o.pts.length - 1, u = clamp((F - o.alku) * (o.v || 1) / n, 0, 1); if (u > 0) halkeamaViiva(c, K, o.pts, u, o.lev); }
 }
-// lumi pöllähtää särön kohdalta (aksentti_A_042): joka toisesta pääsärön pisteestä, kun rintama ohittaa sen (rintaman käänteisfunktio)
+// lumi ja jäähile pöllähtää särön kohdalta (aksentti_A_042): iskukohdasta ja joka toisesta pääsärön pisteestä, kun rintama ohittaa sen; kulmikkaita siruja
 function sarkyvaLumi(c, K, puu, t0, kesto, t, tuuli) {
   const pts = puu.osat[0].pts, nn = pts.length - 1;
-  for (let i = 1; i <= nn; i += 2) {
-    const xi = 1 - Math.pow(1 - i / puu.Ftot, 1 / RINTAMA), ti = t0 + xi * kesto, a = t - ti;
+  for (let i = 0; i <= nn; i += 2) {
+    const xi = i === 0 ? 0 : 1 - Math.pow(1 - i / puu.Ftot, 1 / RINTAMA), ti = t0 + xi * kesto, a = t - ti;
     if (!(i / puu.Ftot < 1) || a < 0 || a > 0.9 || !K.nakyy(pts[i][1])) continue;
-    const [px, py, k] = K.p3(pts[i][0], 0, pts[i][1]), e = a / 0.9;
-    c.fillStyle = P.lumi;
-    for (let j = 0; j < 7; j++) {
-      const hs = hash(i * 3.3 + j * 1.7), hv = hash(i * 5.1 + j * 2.9), r = (2.2 + 3.2 * hv) * Math.min(k, 2.5) * (0.5 + e * 0.8);
-      const x = px + ((hs - 0.5) * 46 + 26 * tuuli * e) * Math.min(k, 3) * Math.sqrt(e + 0.05), y = py - (10 + 46 * hv) * Math.min(k, 3) * Math.sqrt(e);
-      c.globalAlpha = 0.9 * (1 - e) * smooth(0, 0.08, e); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+    const [px, py, k] = K.p3(pts[i][0], 0, pts[i][1]), e = a / 0.9, kk = Math.min(k, 3);
+    for (let j = 0; j < 9; j++) {
+      const hs = hash(i * 3.3 + j * 1.7), hv = hash(i * 5.1 + j * 2.9), r = (2.4 + 4.2 * hv) * Math.min(k, 2.5) * (1 - 0.5 * e);
+      const x = px + ((hs - 0.5) * 60 + 30 * tuuli * e) * kk * Math.sqrt(e + 0.05), y = py - (8 + 54 * hv) * kk * Math.sqrt(e) + 90 * kk * e * e * hv, rot = hs * 6.28 + 3 * e * (hv - 0.5);
+      c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = 0.95 * (1 - e) * smooth(0, 0.06, e);
+      c.fillStyle = j % 3 === 0 ? '#CFE6F4' : P.lumi; c.beginPath(); c.moveTo(r, 0); c.lineTo(-r * 0.45, r * 0.8); c.lineTo(-r * 0.7, -r * 0.35); c.closePath(); c.fill(); c.restore();
     }
   }
   c.globalAlpha = 1;

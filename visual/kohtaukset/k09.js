@@ -55,7 +55,7 @@ const FAASI0 = 1.0;   // askelsyklin alkusiirto (pään mittoina): pysähdykset 
 const P = {
   tausta: '#05070F',
   taivas: ['#0A0F24', '#0F1630', '#141C3C'],
-  kauko: '#0E1530', kaukoV: '#131B38', keski: '#0B1126', keskiV: '#10172E', runko: '#080C1B', runkoV: '#0E1428', naavaT: '#161E36', maa: '#090D1C', etu: '#0A1124', etuR: '#101A34',
+  kauko: '#16224C', kaukoV: '#1D2C5C', keski: '#111C42', keskiV: '#1A2856', runko: '#101B40', runkoV: '#1B2B5C', naavaT: '#27355F', maa: '#0F1A3C', etu: '#0C1534', etuR: '#142245', maaVarvikko: '#1B2C5E', maaSammal: '#172653',
   kaarna: '#7A5C3E', kaarnaV: '#BC9160', naava: '#D2CFA2', sammal: '#6B6A38', maaValo: '#5E5238', keila: '#F6E7C4',
   pollo: '#B49A78', polloV: '#E3CFA8', polloT: '#141A2C', silma: '#EADFC0',
   // kaiku (toinen ääni): kylmä sininen valo kaukana metsässä
@@ -182,9 +182,14 @@ function kamera(t, S, V) {
 function runko(c, o) {
   const { x, y, h, w, vari, valoVari, oksa, naava, siemen, heilu = 0, valoLeveys = 0.25 } = o;
   const X = (u) => x + (hash(siemen) - 0.5) * 0.02 * h * u;
-  c.fillStyle = vari;
+  if (o.pyorea) { const g = c.createLinearGradient(x - w * 0.6, 0, x + w * 0.6, 0); g.addColorStop(0, valoVari); g.addColorStop(0.5, vari); g.addColorStop(1, o.pyorea); c.fillStyle = g; } else c.fillStyle = vari;
   c.beginPath(); c.moveTo(X(0) - w * 0.6, y); c.lineTo(X(1) - w * 0.25, y - h); c.lineTo(X(1) + w * 0.25, y - h); c.lineTo(X(0) + w * 0.6, y); c.closePath(); c.fill();
-  if (valoVari) { c.fillStyle = valoVari; c.beginPath(); c.moveTo(X(0) - w * 0.6, y); c.lineTo(X(1) - w * 0.25, y - h); c.lineTo(X(1) - w * (0.25 - valoLeveys * 0.5), y - h); c.lineTo(X(0) - w * (0.6 - valoLeveys), y); c.closePath(); c.fill(); }
+  if (o.pyorea) {   // kaarnan viitteet: pitkät pystyviivat rungon pinnalla (leikattu runkoon)
+    c.save(); c.clip(); c.strokeStyle = o.pyorea; c.lineCap = 'round'; c.lineWidth = Math.max(1, w * 0.035);
+    for (let k = 0; k < 7; k++) { const f = -0.45 + 0.15 * k + 0.05 * (hash(siemen + k) - 0.5); c.globalAlpha = 0.55; c.beginPath(); c.moveTo(X(0) + f * w * 1.1, y); c.lineTo(X(1) + f * w * 0.5 + 3 * (hash(siemen * 3 + k) - 0.5), y - h); c.stroke(); }
+    c.restore();
+  }
+  if (valoVari && !o.pyorea) { c.fillStyle = valoVari; c.beginPath(); c.moveTo(X(0) - w * 0.6, y); c.lineTo(X(1) - w * 0.25, y - h); c.lineTo(X(1) - w * (0.25 - valoLeveys * 0.5), y - h); c.lineTo(X(0) - w * (0.6 - valoLeveys), y); c.closePath(); c.fill(); }
   for (let i = 0; i < 16; i++) {
     const u = 0.2 + 0.05 * i + 0.03 * hash(siemen * 5 + i), side = i % 2 ? 1 : -1, by = y - u * h, bx = X(u) + side * w * 0.3;
     const l = w * (1.6 + 1.8 * hash(siemen * 7 + i)) * (1.1 - 0.5 * u);
@@ -304,6 +309,12 @@ function paaGeom(a0, x) {
   return { lens, ang, sivu: W(-0.62, -0.6, 0.1), taka: W(-0.3, -0.5, -0.75) };
 }
 
+let OB = null;   // apupuskuri valon maskaukseen (sama koko kuin piirtopinta)
+function puskuriOb(w, h) {
+  if (!OB || OB.width !== w || OB.height !== h) { OB = document.createElement('canvas'); OB.width = w; OB.height = h; }
+  return OB.getContext('2d');
+}
+
 function piirra(K, t, S, V) {
   const x = V.X(t);
   const lamppu = smooth(V.tLamppu, V.tLamppu + SYTTYY, t);
@@ -343,6 +354,11 @@ function piirra(K, t, S, V) {
   // runko: keila laskee rungolle, mutta loivasti (katto KULMA_MAX)
   const Rk = rungonPalat(t, V), mP = K.nakyma(Rk.M[0], Rk.M[1], 1.01);
   th = lerp(th, Math.min(Math.atan2(mP[1] - o[1], mP[0] - o[0]) + 0.08, KULMA_MAX), kG);
+  // fermaatit: hän kuuntelee ja kääntää pään ja keilan kohti ääntä (kaiku-lamppu kaukana), sitten etsii hitaasti sivuttain; ei seiso jähmeänä
+  for (const f of V.ferm) {
+    const wf = smooth(f.alku, f.alku + 0.5, t) * (1 - smooth(f.loppu - 0.6, f.loppu, t)), u = (t - f.alku) / Math.max(f.loppu - f.alku, 0.5);
+    if (wf > 0.001) th = lerp(th, KEILA.perus + Math.min(Math.max(Math.atan2(560 - o[1], 1010 - o[0]), -0.1), 0.12) + 0.05 * Math.sin(2 * PI * 2.5 * u), wf);
+  }
   const raja = 26 + 22 * eC;
   const nyok = V.toistoW(t) * S.ennakoi(V.tahdit, t, { ennen: 0.04, jalkeen: 0.3, muoto: 'gauss' });   // toistuva sävel: pää kääntyy asteen verran ääntä kohti
   const paaKulma = clamp((th - KEILA.perus) * 180 / Math.PI * 1.2, -raja, raja) + 2.5 * nyok + 3 * clamp(V.korvaW(t), 0, 1);   // pään nyökkäys asteina (aikomus: iskut, pöllö, runko)
@@ -403,11 +419,31 @@ function piirra(K, t, S, V) {
     const a = KEILA.puoli * kerroin * (1 + 0.15 * pais);
     cc.moveTo(o[0], o[1]); cc.arc(o[0], o[1], L, th - a, th + a); cc.closePath();
   };
-  // pehmeä reuna ja himmeneminen etäisyyden mukaan: kolme sisäkkäistä kiilaa (leveys, pituus), peittävyys kasvaa kohti lamppua ja keskiakselia
-  const KERR = [[1.0, 2600], [0.66, 1500], [0.38, 800]];
-  const kerrA = (D) => 1 - Math.pow(1 - clamp(I / (1 + 0.12 * Math.max(D - 1, 0)), 0, 0.97), 1 / KERR.length);
-  const valaise = (D, f) => { if (I > 0.01) K.taso(D, (c) => { for (const [k, Lk] of KERR) { c.save(); ruutuLeike(c, K, D, (cc) => kiila(cc, k, Lk)); c.globalAlpha = kerrA(D); f(c); c.restore(); } }); };
-
+  // Portaaton valo: sisältö (f) piirretään apupuskuriin ja kerrotaan jatkuvalla maskilla: kulmaprofiili keilan akselista (pehmeä reuna, alaspäin heikko
+  // lamppu-lohko, joka osuu maahan kauempana edessä) ja etäisyys lampusta (himmenee). Maski lasketaan joka ruutu o:sta ja th:sta.
+  const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  const wK = 1 + 0.15 * pais;
+  const profLit = (d) => { const ad = Math.abs(d) / wK, core = 1 - ss(0.06, 0.27, ad); return d > 0 ? 0.65 * core + 0.35 * (1 - ss(0.12, 0.6, d / wK)) : core; };
+  const profSumu = (d) => Math.exp(-((d / wK / 0.11) ** 2));
+  const radLit = [[0, 1], [0.3, 0.97], [0.6, 0.75], [0.85, 0.35], [1, 0]], radSumu = [[0, 1], [0.1, 0.8], [0.4, 0.42], [0.75, 0.14], [1, 0]];
+  const maski = (c, D, f, prof, rad, alpha, mode) => {
+    const m = c.getTransform(), W = c.canvas.width, Hc = c.canvas.height;
+    const g = puskuriOb(W, Hc);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, Hc);
+    g.setTransform(m); f(g);
+    let Sm = null; ruudussa(c, K, D, (cc) => { Sm = cc.getTransform(); });
+    g.setTransform(Sm); g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1;
+    const co = g.createConicGradient(th - PI, o[0], o[1]);
+    co.addColorStop(0, 'rgba(0,0,0,0)');
+    for (let d = -0.45; d <= 0.75; d += 0.025) co.addColorStop(clamp((d + PI) / (2 * PI), 0, 1), 'rgba(0,0,0,' + prof(d).toFixed(3) + ')');
+    co.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = co; g.fillRect(-3000, -3000, 9000, 9000);
+    const L = 2300, ra = g.createRadialGradient(o[0], o[1], 0, o[0], o[1], L);
+    for (const [p, a] of rad) ra.addColorStop(p, 'rgba(0,0,0,' + a + ')');
+    g.fillStyle = ra; g.fillRect(-3000, -3000, 9000, 9000);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = clamp(alpha, 0, 1); if (mode) c.globalCompositeOperation = mode; c.drawImage(g.canvas, 0, 0); c.restore();
+  };
+  const valaise = (D, f, mode) => { if (I > 0.01) K.taso(D, (c) => maski(c, D, f, profLit, radLit, I / (1 + 0.12 * Math.max(D - 1, 0)), mode)); };
 
   // kaiku: sama keilan käänne viiveellä TAU syvemmällä metsässä (kylmä valo)
   const tE = t - V.TAU, lampE = smooth(V.tLamppu, V.tLamppu + SYTTYY, tE);
@@ -432,8 +468,8 @@ function piirra(K, t, S, V) {
   };
   const runkoVarjot = (D, lista, yb) => {
     if (I <= 0.01) return;
-    K.taso(D, (c) => {
-      c.save(); ruutuLeike(c, K, D, (cc) => kiila(cc));
+    valaise(D, (c) => {
+      c.save();
       ruudussa(c, K, D, (cc) => {
         cc.globalCompositeOperation = 'multiply'; cc.fillStyle = P.varjoV;
         const poly = (pts) => { cc.beginPath(); pts.forEach((p, i) => (i ? cc.lineTo(p[0], p[1]) : cc.moveTo(p[0], p[1]))); cc.closePath(); cc.fill(); };
@@ -455,7 +491,7 @@ function piirra(K, t, S, V) {
         }
       });
       c.restore();
-    });
+    }, 'multiply');
   };
 
   // taivas latvojen välissä ja kaukainen kuusiseinä
@@ -463,8 +499,8 @@ function piirra(K, t, S, V) {
   K.taso(8, (c) => K.metsanreuna(c, { x0: -2000, x1: 6000, y: 760, h: 520, siemen: 3, vari: P.kauko, valoVari: P.kaukoV, valo: 3, tiheys: 1.6 }));
   // runkotasot: pimeä siluetti + keilassa lämmin väripinta
   for (const { D, lista, yb } of TASOT) {
-    K.taso(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: D > 3 ? P.keski : P.runko, valoVari: D > 3 ? P.keskiV : P.runkoV, oksa: D > 3 ? P.keski : P.runko, naava: P.naavaT, siemen: sm, heilu }); });
-    valaise(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: P.kaarna, valoVari: P.kaarnaV, oksa: P.sammal, naava: P.naava, siemen: sm, heilu, valoLeveys: 0.5 }); });
+    K.taso(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: D > 3 ? P.keski : P.runko, valoVari: D > 3 ? P.keskiV : P.runkoV, pyorea: D > 3 ? '#0A1230' : '#0B1330', oksa: D > 3 ? P.keski : P.runko, naava: P.naavaT, siemen: sm, heilu }); });
+    valaise(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: P.kaarna, valoVari: P.kaarnaV, pyorea: '#2A1D12', oksa: P.sammal, naava: P.naava, siemen: sm, heilu, valoLeveys: 0.5 }); });
     runkoVarjot(D, lista, yb);
   }
   // kaiku: kaukaiset rungot kylmässä valossa vain kaiun keilassa
@@ -485,7 +521,11 @@ function piirra(K, t, S, V) {
   valaise(OWL.D + 0.001, (c) => owlRunko(c, P.kaarna, P.kaarnaV, P.sammal, P.naava));
   // maa (polku) ja sen valaistu osa
   const maaPolku = (c) => { c.beginPath(); c.moveTo(-3000, 3000); for (let xx = -3000; xx <= 9000; xx += 40) c.lineTo(xx, G - 8 + 6 * Math.sin(xx * 0.01)); c.lineTo(9000, 3000); c.closePath(); };
-  K.taso(1.02, (c) => { maaPolku(c); c.fillStyle = P.maa; c.fill(); });
+  K.taso(1.02, (c) => {   // maa yön sinisessä: himmeä sammal ja varvikko erottuvat keilan ulkopuolellakin
+    maaPolku(c); c.fillStyle = P.maa; c.fill();
+    for (let i = 0; i < 160; i++) { const xx = -1000 + i * 60 + 30 * hash(i), yy = G + 8 + 60 * hash(i * 3), rx = 20 + 30 * hash(i * 5); c.fillStyle = P.maaSammal; c.beginPath(); c.ellipse(xx, yy, rx, 4, 0, 0, 2 * PI); c.fill();
+      c.strokeStyle = P.maaVarvikko; c.lineWidth = 2; c.lineCap = 'round'; for (let j = 0; j < 3; j++) { const bx = xx + (j - 1) * rx * 0.5; c.beginPath(); c.moveTo(bx, yy); c.lineTo(bx + 5 * (hash(i + j) - 0.5), yy - 8 - 10 * hash(i * 7 + j)); c.stroke(); } }
+  });
   valaise(1.02, (c) => { maaPolku(c); c.fillStyle = P.maaValo; c.fill(); c.fillStyle = P.sammal; for (let i = 0; i < 160; i++) { const xx = -1000 + i * 60 + 30 * hash(i); c.beginPath(); c.ellipse(xx, G + 8 + 60 * hash(i * 3), 20 + 30 * hash(i * 5), 4, 0, 0, 2 * Math.PI); c.fill(); } });
 
   // kaatunut runko (hahmon takana, kädet sen päällä); keilassa lämmin
@@ -520,8 +560,8 @@ function piirra(K, t, S, V) {
     c.strokeStyle = P.naavaT; c.lineWidth = 3; c.lineCap = 'round'; const sw = clamp(30 * V.triJ.paikka(t), -40, 40);   // triolit: säie heilahtaa (jousi)
     c.beginPath(); c.moveTo(xs, G - 15 * Hh); c.quadraticCurveTo(xs + sw * 0.2, G - 11 * Hh, xs + sw, ys); c.stroke();
   });
-  if (I > 0.01) K.taso(1.003, (c) => {
-    c.save(); ruutuLeike(c, K, 1.003, (cc) => kiila(cc, 2.2)); c.globalAlpha = clamp(I, 0, 1);   // lähellä lampun hajavalo on leveämpi
+  valaise(1.003, (c) => {
+    c.save();
     for (const p of puskut) {
       if (p.rx < x - 600 || p.rx > x + 900) continue;
       oksaPiirto(c, p.rx, p.ry, p.kx, p.ky, P.sammal, P.naava, 34);
@@ -536,9 +576,19 @@ function piirra(K, t, S, V) {
     // hahmon valo (13b): ainoa valo lähtee hänestä poispäin -> hahmo viileä ja tumma; vain keilan takaisinheijastus kajastaa lampun puolta (edessä); ei heittovarjoa omasta lampusta
     const v0 = { ...K.valo }, iL = clamp(I, 0, 1);
     const mixH = (p, q, u) => { const ca = [1, 3, 5].map((i) => parseInt(p.slice(i, i + 2), 16)), cb = [1, 3, 5].map((i) => parseInt(q.slice(i, i + 2), 16)); return '#' + ca.map((v, i) => Math.round(lerp(v, cb[i], u)).toString(16).padStart(2, '0')).join(''); };
-    K.valo.kohti = [0.95, -0.1]; K.valo.vari = mixH('#2A3656', '#6E5A3A', iL); K.valo.varjo = '#0A1022';
+    K.valo.kohti = [0.95, -0.1]; K.valo.vari = mixH('#38487A', '#7A6240', iL); K.valo.varjo = '#0A1022';
     K.valo.savy = 0.8; K.valo.reuna = 0.25 + 0.4 * iL;
-    hahmoX(c, KK, { x, y: G, korkeus: H, suunta: 1, asento: a, varjoAlfa: 0, kontakti: 0 });   // ei tummaa ellipsiä jalkojen alle (13b)
+    {   // hahmo apupuskuriin: lampun hajavalo kajastaa pehmeästi kasvoja ja hartioita (vain hahmon pikseleille), ei tummaa ellipsiä jalkojen alle (13b)
+      const m = c.getTransform(), g = puskuriOb(c.canvas.width, c.canvas.height);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, c.canvas.width, c.canvas.height);
+      g.setTransform(m);
+      hahmoX(g, KK, { x, y: G, korkeus: H, suunta: 1, asento: a, varjoAlfa: 0, kontakti: 0 });
+      const gx = hg.lens[0] - 0.15 * Hh, gy2 = hg.lens[1] + 0.7 * Hh, gr = g.createRadialGradient(gx, gy2, 0, gx, gy2, 2.6 * Hh);
+      gr.addColorStop(0, 'rgba(255,226,170,' + (0.55 * iL).toFixed(3) + ')'); gr.addColorStop(0.45, 'rgba(255,214,150,' + (0.25 * iL).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,200,140,0)');
+      g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(gx - 3 * Hh, gy2 - 3 * Hh, 6 * Hh, 6 * Hh);
+      g.globalCompositeOperation = 'source-over'; g.setTransform(1, 0, 0, 1, 0, 0);
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(g.canvas, 0, 0); c.restore();
+    }
     Object.assign(K.valo, v0);
     {   // panta pään ympäri + lamppu otsalla: paikka ja kulma samasta asennosta kuin hahmo (paaGeom); linssi on keilan kärki
       const [lx, ly] = hg.lens, [sx, sy] = hg.sivu, [tx, ty] = hg.taka, al = hg.ang, ca = Math.cos(al), sa = Math.sin(al);
@@ -555,14 +605,10 @@ function piirra(K, t, S, V) {
     }
   });
 
-  // keila itse: pehmeä läpikuultava kiila, joka himmenee etäisyyden mukaan (viisi sisäkkäistä kiilaa, liukuväri lampusta poispäin) ja pöly keilassa
-  if (I > 0.01) K.taso(0.98, (c) => ruudussa(c, K, 0.98, (cc) => {
-    const dx = Math.cos(th), dy = Math.sin(th), Lf = KEILA.pituus * 0.7, rgb = '246,231,196';
-    for (const [k, a] of [[1, 0.04], [0.8, 0.045], [0.6, 0.05], [0.4, 0.06], [0.2, 0.07]]) {
-      const g = cc.createLinearGradient(o[0], o[1], o[0] + Lf * dx, o[1] + Lf * dy);
-      g.addColorStop(0, 'rgba(' + rgb + ',' + (a * I * 1.6) + ')'); g.addColorStop(0.3, 'rgba(' + rgb + ',' + (a * I * 0.8) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
-      cc.fillStyle = g; cc.beginPath(); kiila(cc, k); cc.fill();
-    }
+  // keila itse: yksi pehmeä sumukartio lampusta (kirkkain akselilla ja linssin lähellä, himmenee tasaisesti) ja pöly keilassa
+  if (I > 0.01) K.taso(0.98, (c) => {
+    maski(c, 0.98, (g) => ruudussa(g, K, 0.98, (gg) => { gg.fillStyle = P.keila; gg.fillRect(-200, -200, 2400, 1500); }), profSumu, radSumu, 0.55 * I);
+    ruudussa(c, K, 0.98, (cc) => {
     cc.save(); cc.beginPath(); kiila(cc); cc.clip(); cc.fillStyle = P.keila;
     const aW = KEILA.puoli * (1 + 0.15 * pais);
     for (let i = 0; i < 80; i++) { const d = 80 + 1500 * hash(i * 3.3), aa = th + (hash(i * 5.7) - 0.5) * 2 * aW; cc.globalAlpha = 0.5 * I * (1 - d / 1700); cc.fillRect(o[0] + d * Math.cos(aa) + 8 * Math.sin(heilu * 3 + i), o[1] + d * Math.sin(aa) + 6 * Math.sin(heilu * 2 + i * 2), 2, 2); }
@@ -575,7 +621,8 @@ function piirra(K, t, S, V) {
       cc.globalAlpha = 0.18 * env * I; cc.beginPath(); cc.ellipse(px, py, 9 * env + 2, 9 * env + 2, 0, 0, 2 * PI); cc.fill();
     }
     cc.restore(); cc.globalAlpha = 1;
-  }));
+    });
+  });
   // kaiku: kylmä keila kaukana (kerroksittain, ei liukuväriä) ja linssi
   if (IE > 0.01) K.taso(3.2, (c) => ruudussa(c, K, 3.2, (cc) => {
     for (const [k, a] of [[1, 0.07], [0.6, 0.08]]) { cc.globalAlpha = a * IE; cc.fillStyle = P.kaiku; cc.beginPath(); kiilaE(cc, k); cc.fill(); }
@@ -619,7 +666,7 @@ function piirra(K, t, S, V) {
       c.restore();
     };
     K.taso(0.985, (c) => { c.globalAlpha = 0.35; hoyhen(c, P.hoyhenT, '#2C3556'); c.globalAlpha = 1; });
-    if (I > 0.01) K.taso(0.985, (c) => { c.save(); ruutuLeike(c, K, 0.985, (cc) => kiila(cc)); c.globalAlpha = clamp(I, 0, 1); hoyhen(c, P.hoyhen, '#BFB08C'); c.restore(); });
+    valaise(0.985, (c) => { hoyhen(c, P.hoyhen, '#BFB08C'); });
   }
 
   // pöllö: silmät kahtena valopisteenä (pimeässä), keilan osuessa runko tulee näkyviin; lentää keilan läpi kohti kameraa ja sen yli
@@ -632,10 +679,10 @@ function piirra(K, t, S, V) {
         c.save(); c.globalAlpha = runkoA;
         pollo(c, { x: xx, y: yy, r: 26, lento, lyonti, vari: '#262D4A', valoVari: '#343C5E', tumma: '#0A0E1C', silma: P.polloT });
         c.restore();
-        if (I > 0.01) { c.save(); ruutuLeike(c, K, Dpollo, (cc) => kiila(cc)); c.globalAlpha = runkoA * clamp(I, 0, 1); pollo(c, { x: xx, y: yy, r: 26, lento, lyonti, vari: P.pollo, valoVari: P.polloV, tumma: P.polloT, silma: P.silma }); c.restore(); }
       }
-      silmat(c, xx, yy, 26, uO > 0 ? 1 : silmaA);
     });
+    if (runkoA > 0.01) valaise(Dpollo, (c) => { c.globalAlpha = runkoA; pollo(c, { x: xx, y: yy, r: 26, lento, lyonti, vari: P.pollo, valoVari: P.polloV, tumma: P.polloT, silma: P.silma }); });
+    K.taso(Dpollo, (c) => silmat(c, xx, yy, 26, uO > 0 ? 1 : silmaA));
   }
 
   // etuala: lähimmät rungot kehyksenä (pimeät)

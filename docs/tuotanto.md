@@ -1225,3 +1225,13 @@ Levyn siivous: poistettu `runs/kortti/`:sta kaikki vanhat kierrokset (jäljellä
 
 **K06 jatko – tuottajan arvio (tiheät arkit `tiheä_polvistuminen.jpg`, `tiheä_polkyn_ohi.jpg` katsottu itse):** kenkä on irti pölkystä, kävely kulkee pölkyn editse. K06 [x]. Jäi: polvillaan liike on pieni (kädet laskevat hitaasti), katsotaan liikkeessä.
 **K16 jatko:** agentti ei ehtinyt toteuttaa mitään (tikun valon koko, loppulämmittelyn eloisuus, haamureuna ~518 s); k16.js on commitoitu pohja 1b2eb3a. Nämä kolme jäävät auki vedokseen 2.
+
+**Lopetuskierros ennen vedosta 2 – tuottajan arvio (7.12. ilta; kuvat katsottu itse siltä osin kuin mainittu):**
+- **K07 jatko:** porot eivät enää haihdu alfalla vaan laskeutuvat harjanteen taa; K08:n kiinteät esineet piirretään K07:n loppuun ruskan väreissä (`runs/kortti/k07p28/saum.png` katsottu: koivu ja kivi paikallaan, poroista näkyy sarvia harjanteen takaa). Koko kohtauksen arkkeja ei ole: kasvolähikuva, 22 iskun pororeaktiot, tungos 183,9 s ja pensaiden poistuminen TARKASTAMATTA. K08:n etukivet/varvut voivat vielä hypätä siniseksi ensikuvassa (k08.js r. 749–750, 632).
+- **K09 jatko:** valo on portaaton ja leikattu runkoihin, sumu yksi kartio, metsä ja hahmo näkyvät pimeässä (`arkki_02.jpg` katsottu). Arkit 01, 03–06 katsomatta; valo vielä vaimea.
+- **K13–K14 jatko:** toinen käsi kupiksi, K14:n halkeama vaaleina haarautuvina säröinä ja kulmikkaat jäähileet (`halkeama_still.png` katsottu, hyvä). Leveä alkukuva jäi agentilta pitkäksi → tuottaja korjasi itse: `ZOOM.keski` 2.1 → 3.1 ja hidas hiipivä ajo melodia_huippu_081 → tasanne_020 (still 393 s katsottu: puolikuva, kasvot näkyvät). K13 400 s jälkeen ja K14 paksunnetulla säröllä katsomatta.
+- **K15:** lumi rakennettu uudelleen (paikka = nopeuden integraali, ei käärehyppyjä; tuuli sidottu matala+keski_matala-kanaviin, puuskat aksentteihin). Vain yksi still katsottu agentin toimesta; liike TARKASTAMATTA.
+- **K16:** ei muutoksia tällä kierroksella (tikun valo, loppulämmittely, haamureuna ~518 s auki).
+- **K18 jatko kesken:** askel taakse ja katseen vaihtelu vertailussa tehty; kääntyminen oveen päin koputukseen EI tehty, puolikuva vertailuun EI tehty.
+- **K10, K17:** agentit eivät ehtineet raportoida ennen renderiä; tiedostot menevät `node --check`:stä ja otetaan mukaan sellaisenaan, TARKASTAMATTA.
+Kaikki 21 kohtaustiedostoa läpäisevät `node --check`:n. Tila commitoidaan ja vedos 2 renderöidään tästä.

@@ -44,13 +44,18 @@
 //   katse nousee aurinkoon                        | aksentti_A_017 .. pudotus_002                      | smoothstep
 //   aurinko laskee kohti tunturijonoa             | paatos .. tasanne_ff_001.loppu .. pudotus_002      | lineaarinen, sitten Hermite-spline (nopeus jatkuva, loppu 0 = K08:n alku)
 //   valo (väri, savy, reuna, heitto, varjo) -> K08:n alku | aksentti_A_017 .. pudotus_002                | smoothstep 2.3 s
+//   SAUMA kamera -> K08:n alkukamera (1093,606,1.75)| aksentti_A_015 .. pudotus_002 (SAUMA.kamera)       | smoothstep; K08:n suodatin alkaa 0.5 s ennen pudotus_002:ta, siksi ei P0
+//   porot kävelevät harjanteen taa (ei alfaa)     | aksentti_A_017+0.3 (+0.45*hash viive) .. pudotus_002-0.2 | smoothstep, lasku 2.9 * poron korkeus (F=ma: lähtö nollasta)
+//   K08:n esineet (vaivaiskoivu 1430, kivi 1745, etukivet ja -varvut D 0.72) ruskan väreissä | tulevat kuvaan, kun ulkona ruudusta ja D-s >= 0.18 (ulkonaAika) | ei alfaa; varjo liukuu dusk-arvolla
+//   K07:n omat pensaat                            | poistuvat kun ruudun ulkopuolella (tB .. tasanne_ff_001.loppu+0.5) | ei alfaa; jos ei koskaan ulkona, poistettu kokonaan
+//   jalat maahan rinteessä, lonkka alas rinteessä | lakiY(h.x) (nilkka +-0.6 pään korkeutta), ly -0.45*rinne | jatkuva; varjon pituus lyhenee jyrkässä alamäessä: sx/(1+1.5*Gs)
 //   tuuli: tukka, helma, pensaat, koivut          | orkesteri_aanekkyys (S.pehmea, S.voima jousi)      | viive helma 0.55, tukka 0.2 s
 // Kamera liikkuu koko ajan (yksikään jakso > 2 s paikallaan); hän hengittää (korkea-kanava) ja heilahtaa (tuuliV).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 import { korttiKuvaKehoon } from './kortti_esine.js';
-import { maisema, poro, hahmoX, pensas, lakiY, tokkaY, LAKI, RINNE_D, CX, CY, sekoitaVari, PAL_RUSKA as P } from './tunturi.js';
+import { maisema, poro, hahmoX, pensas, kivi, lakiY, tokkaY, LAKI, RINNE_D, CX, CY, sekoitaVari, PAL_RUSKA as P } from './tunturi.js';
 
 const LEVEA = 1.2, HUUTO = { sisaan: 0.5, ulos: 0.9 };
 const HAHMO_H = 220, PH = HAHMO_H / 7.5;                   // hahmon korkeus viitetasolla; pään mitta px
@@ -61,7 +66,7 @@ const PORO = { h: 46, n: 30, nopeus: 55, kohde: [560, 700, 830], hidastus: 0.5 }
 const REA = { kynnys: 0.7, yhdista: 0.45, paaTau: 0.045, paaPito: 0.75, paaPalaa: 0.55, hyppyKesto: 0.30, hyppyKorkeus: 0.2, jalkaAmp: 0.35, jalkaJakso: 0.18, jalkaTau: 0.25,
   aalto: 900, aaltoAmp: 0.3, aaltoMatka: 520, ikkuna: 4.5, kuuluu: [140, 1780, 260, 1010] };
 const FR = [0.5, 0.28, 0.74, 0.4, 0.62, 0.18, 0.84, 0.34, 0.68];     // kohdeslotit ruudun leveydestä: reagoivat porot hajaantuvat kuvaan
-const SAUMA = { kamera: [1093, 606], pois: 1.6 };   // K08:n ensimmäisestä ruudusta mitattu kamera (K08:n kameran suodatin alkaa 0.5 s ennen tP), tokan ja pensaiden häivytys pudotus_002:een
+const SAUMA = { kamera: [1093, 606] };   // K08:n ensimmäisestä ruudusta mitattu kamera (K08:n kameran suodatin alkaa 0.5 s ennen tP), tokan ja pensaiden häivytys pudotus_002:een
 const VALO08 = { kohti: [-0.95, -0.22], vari: '#B4BEDD', varjo: '#0D1126', heitto: [0.55, 0.08], reuna: 0.45, savy: 0.38, varjoAlfa: 0.105, varjoPit: 0.55, esineVoima: 0.65 };   // K08:n alkuvalo
 const HUUTO_ILME = { ...ILMEET.paatos, huuto: 0.8, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35, suuKaari: 0.35, kulmaKurtistus: 0.1, kulmaSisa: 0.1, luomiAukko: 0.7, katseY: -0.1, poskiJannitys: 0, alaluomiJannitys: 0, leuanTyonto: 0, nyokkays: 0 };
 const JUOKSU_ILME = { ...ILMEET.paatos, suuAukko: 0.22, suuKaari: 0.2, kulmaKurtistus: 0.1, katseY: -0.15 };
@@ -110,6 +115,21 @@ function rea(dt, a) {
 }
 // kuvan (1920x1080) piste syvyystason D koordinaateista kameran jälkeen (sama kaava kuin K.nakyma)
 function nayttoPiste(x, y, D, cam) { const s = 1 - 1 / cam.zoom, d = Math.max(D - s, 1e-3); return [CX + ((x - CX) * D - (cam.x - CX)) / d, CY + ((y - CY) * D - (cam.y - CY)) / d]; }
+
+// ensimmäinen hetki [t1, t2]:ssa (askel 0.02 s), jolloin laatikko box = [x0, y0, x1, y1] (tason D koordinaatit) on kokonaan kuvan ulkopuolella; vain kun D - s >= minD
+function ulkonaAika(V, S, box, D, t1, t2, minD = 0) {
+  for (let t = t1; t <= t2; t += 0.02) {
+    const cam = kamera(t, S, V); if (D - (1 - 1 / cam.zoom) < minD) continue;
+    const a = nayttoPiste(box[0], box[1], D, cam), b = nayttoPiste(box[2], box[3], D, cam);
+    if (b[0] < -40 || a[0] > 1960 || b[1] < -40 || a[1] > 1120) return t;
+  }
+  return null;
+}
+// K07:n omat pensaat (laki D 1, kaksi muuta erikseen): jäävät vain jos ne ovat K08:n alkukuvan ulkopuolella; muuten ne poistuvat kuvasta sillä hetkellä, kun ne ovat lähikuvassa ruudun ulkopuolella
+const PENSAAT = [[880, 120, 34, 1], [1560, 140, 40, 2], [1000, 80, 26, 3], [1380, 110, 34, 4], [1730, 130, 38, 5], [1950, 120, 36, 6]];
+// K08:n kiinteät esineet (paikat k08.js:stä): vaivaiskoivu (D 0.95), lisäkivi x 1745, etualan kivet ja varvut (D 0.72)
+const KOIVU08 = { x: 1430, D: 0.95 }, KIVI08 = [1745, 17, 31];
+const ETU08 = Array.from({ length: 12 }, (_, i) => { const x = 640 + 150 * i + 40 * hash(i * 3.3); return { i, x, yy: lakiY(x) + 190 + 40 * hash(i * 5.1), kivi: i % 3 === 0, r: 20 + 14 * hash(i * 1.7), w: 80 + 40 * hash(i), h: 30 + 18 * hash(i * 2.1) }; });
 
 function valmistele(S) {
   const ta = (id) => { const c = S.cue(id); return c.t ?? c.alku; };
@@ -161,6 +181,17 @@ function valmistele(S) {
     const i = paras >= 0 ? paras : vara; viimeksi.push(i); if (viimeksi.length > 4) viimeksi.shift();
     return { t: v.t, a, foc: -1, i, x: tokkaPoro(i, flow).x };
   });
+  // saumaesineet: K08:n esineet ilmestyvät kuvaan vasta kun ne ovat ruudun ulkopuolella (ja kamera tarpeeksi kaukana), K07:n pensaat poistuvat kun ne ovat ulkona
+  const nakyy = (box, D) => ulkonaAika(V, S, box, D, V.ff.loppu, V.tLoppu, 0.18) ?? ulkonaAika(V, S, [1e9, 1e9, 1e9 + 1, 1e9 + 1], D, V.ff.loppu, V.tLoppu, 0.18) ?? V.ff.loppu;
+  V.uudet = {
+    koivu: nakyy([KOIVU08.x - 130, lakiY(KOIVU08.x) - 80, KOIVU08.x + 130, lakiY(KOIVU08.x) + 20], KOIVU08.D),
+    kivi: nakyy([KIVI08[0] - 30, lakiY(KIVI08[0]) - 40, KIVI08[0] + 30, lakiY(KIVI08[0]) + 12], 1),
+    etu: ETU08.map((o) => nakyy(o.kivi ? [o.x - 60, o.yy - 60, o.x + 60, o.yy + 4] : [o.x - 100, o.yy - 90, o.x + 100, o.yy + 4], 0.72)),
+  };
+  const pois = (x, y, w, h, D) => ulkonaAika(V, S, [x - w, y - 1.5 * h, x + w, y + 8], D, V.tB, V.ff.loppu + 0.5) ?? -1e9;   // pensas piirretään vain t < tämä
+  V.pensasT = PENSAAT.map(([x, w, h]) => pois(x, lakiY(x) + 8, w, h, 1));
+  V.pensasT.push(pois(V.linnunX + 10, lakiY(V.linnunX + 10) + 10, 90, 34, 1));
+  V.pensasT.push(pois(1150, lakiY(1150) + 16, 120, 40, 0.9));
   return V;
 }
 
@@ -305,7 +336,8 @@ function piirra(K, t, S, V) {
     v.reuna = lerp(v.reuna, VALO08.reuna, dusk); v.savy = lerp(v.savy, VALO08.savy, dusk);
     v.vari = sekoitaVari(v.vari, VALO08.vari, dusk); v.varjo = sekoitaVari(v.varjo, VALO08.varjo, dusk); }
   const objV = lerp(0.8, VALO08.esineVoima, dusk);
-  const pois = 1 - smooth(V.tLoppu - SAUMA.pois, V.tLoppu, t);                           // K07:n omat tokka ja pensaat häipyvät (K08:ssa niitä ei ole)
+  // tokka ei häivy alfalla: porot kävelevät harjanteen taa (laskeutuvat sen taakse) A_017:n jälkeen ja ovat poissa ennen tLoppua; lähtö tasaisesti kiihtyen (smoothstep), porokohtainen viive
+  const lasku = (i, h) => 2.9 * h * smooth(V.poroT[2] + 0.3 + 0.45 * hash(i * 6.1 + 2), V.tLoppu - 0.2, t);
 
   // porojen reaktiot viulun iskuihin: yhdistetty reaktio avaimelle (tokan jäsen i >= 0, erikoisporo -(k+1)); x = poron nykyinen paikka (aallon suunta ja viive)
   const aktiiviset = V.rea.filter((r) => t >= r.t && t - r.t < REA.ikkuna + 4);
@@ -339,23 +371,24 @@ function piirra(K, t, S, V) {
         c.restore(); }
       // jokainen poro heittää oman siluettivarjonsa; reaktion hyppy nostaa poron, ei varjon kosketuspistettä
       const MU = '#000';
-      const poroVarjolla = (o, R) => {
+      const poroVarjolla = (o0, R, ind) => {
+        const o = { ...o0, y: o0.y + lasku(ind, o0.h) };
         const hop = R.hyppy * o.h * REA.hyppyKorkeus;
         const q = { ...o, y: o.y - hop, paa: lerp(o.paa, 1, clamp(R.paa, 0, 1)), vaihe: o.vaihe + R.jalka, liike: Math.max(o.liike ?? 1, R.liike) };
-        K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV * pois, kehys: [o.x - 1.4 * o.h, o.y - 2.9 * o.h, o.x + 1.4 * o.h, o.y + 2] },
+        K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV, kehys: [o.x - 1.4 * o.h, o.y - 2.9 * o.h, o.x + 1.4 * o.h, o.y + 2] },
           (b) => poro(b, KK, { ...q, vari: MU, valoVari: MU, kaulus: MU, sarvi: MU, sorkka: MU }));
-        if (pois > 0.002) { c.globalAlpha = pois; poro(c, KK, q); if (R.korva > 0.02) korvaPiirto(c, q, R.korva); c.globalAlpha = 1; }
+        poro(c, KK, q); if (R.korva > 0.02) korvaPiirto(c, q, R.korva);
       };
       // tokka: virtaa oikealle, osa laiduntaa; jokaisella oma reaktio
       for (let i = 0; i < PORO.n; i++) {
         const p = tokkaPoro(i, flow);
-        poroVarjolla({ ...p, vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka }, reaktiot(i, p.x));
+        poroVarjolla({ ...p, vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka }, reaktiot(i, p.x), i);
       }
       // kolme etualan poroa: kävelevät iskuun asti, reagoivat iskun hetkellä, pysähtyvät sen jälkeen ja jäävät valppaiksi
       V.poroT.forEach((ts, i) => {
         const tt = V.tau(t, ts), x = V.x0P[i] + PORO.nopeus * V.tokka.paikka(tt);
         poroVarjolla({ x, y: tokkaY(x) + 22 + 10 * i, h: PORO.h * 1.1, suunta: 1, vaihe: V.tokka.paikka(tt) * 0.9 + 0.3 * i, liike: 1 - smooth(ts, ts + PORO.hidastus, t),
-          paa: lerp(0.3, 0.8, smooth(ts + 0.6, ts + 1.4, t)), vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka }, reaktiot(-(i + 1), x));
+          paa: lerp(0.3, 0.8, smooth(ts + 0.6, ts + 1.4, t)), vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka }, reaktiot(-(i + 1), x), 100 + i);
       });
     },
     laki: (c, KK) => {
@@ -377,13 +410,20 @@ function piirra(K, t, S, V) {
         K.heittoVarjo(c, { x, y: yk + 2, voima: objV, kehys: [x - 2 * r, yk - 1.2 * r, x + 2 * r, yk + 3] }, (b) => { b.beginPath(); b.ellipse(x, yk + 2, r * 1.3, r * 0.8, 0, Math.PI, 2 * Math.PI); b.closePath(); b.fill(); });
       }
       const MU = '#000';
-      const pensasVarjolla = (o) => {
-        K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV * pois, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] },
+      const pensasVarjolla = (o, tOff) => {
+        if (!(t < tOff)) return;
+        K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] },
           (b) => pensas(b, KK, { ...o, vari: MU, valoVari: MU, oksa: MU }));
-        if (pois > 0.002) { c.globalAlpha = pois; pensas(c, KK, o); c.globalAlpha = 1; }
+        pensas(c, KK, o);
       };
-      for (const [x, w, hh, s] of [[880, 120, 34, 1], [1560, 140, 40, 2], [1000, 80, 26, 3], [1380, 110, 34, 4], [1730, 130, 38, 5], [1950, 120, 36, 6]]) pensasVarjolla({ x, y: lakiY(x) + 8, w, h: hh, siemen: s, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
-      pensasVarjolla({ x: xr + 10, y: lakiY(xr + 10) + 10, w: 90, h: 34, siemen: 8, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
+      PENSAAT.forEach(([x, w, hh, s], j) => pensasVarjolla({ x, y: lakiY(x) + 8, w, h: hh, siemen: s, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe }, V.pensasT[j]));
+      pensasVarjolla({ x: xr + 10, y: lakiY(xr + 10) + 10, w: 90, h: 34, siemen: 8, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe }, V.pensasT[PENSAAT.length]);
+      // K08:n lisäkivi x 1745 (ruskan väreissä; K08 jatkaa samasta)
+      if (t >= V.uudet.kivi) {
+        const [x, r, s2] = KIVI08, yk = lakiY(x) + 6;
+        K.heittoVarjo(c, { x, y: yk, voima: objV, kehys: [x - r * 1.4, yk - r * 1.2, x + r * 1.4, yk] }, (b) => kivi(b, KK, { x, y: yk, r, vari: '#000', siemen: s2 }));
+        kivi(c, K, { x, y: yk, r, vari: P.kivi, valoVari: P.kiviV, lumi: P.kiviLumi, siemen: s2 });
+      }
     },
   });
 
@@ -442,9 +482,31 @@ function piirra(K, t, S, V) {
   });
   // lähin pensas hänen edessään (syvyys 0.9)
   K.taso(0.9, (c, KK) => {
+    if (!(t < V.pensasT[PENSAAT.length + 1])) return;
     const o = { x: 1150, y: lakiY(1150) + 16, w: 120, h: 40, siemen: 7, taipuma: tuuliK(0.3), vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa };
-    K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV * pois, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] }, (b) => pensas(b, KK, { ...o, vari: '#000', valoVari: '#000', oksa: '#000' }));
-    if (pois > 0.002) { c.globalAlpha = pois; pensas(c, KK, o); c.globalAlpha = 1; }
+    K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] }, (b) => pensas(b, KK, { ...o, vari: '#000', valoVari: '#000', oksa: '#000' }));
+    pensas(c, KK, o);
+  });
+  // K08:n kiinteät esineet ruskan väreissä, samat paikat ja koot: vaivaiskoivu (D 0.95) ja etualan kivet ja varvut (D 0.72); ne tulevat kuvaan vasta ruudun ulkopuolelta ja liukuvat yöhön saman valon (dusk) mukana
+  K.taso(KOIVU08.D, (c, KK) => {
+    if (!(t >= V.uudet.koivu)) return;
+    const o = { x: KOIVU08.x, y: lakiY(KOIVU08.x) + 14, w: 110, h: 46, siemen: 5, taipuma: tuuliK(0.3) * 0.5 };
+    K.heittoVarjo(c, { x: o.x, y: o.y, voima: objV, kehys: [o.x - 90, o.y - 80, o.x + 90, o.y] }, (b) => pensas(b, KK, { ...o, vari: '#000', valoVari: '#000', oksa: '#000' }));
+    pensas(c, KK, { ...o, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa });
+  });
+  K.taso(0.72, (c, KK) => {
+    const tw = clamp(tuuliK(0.3), -1, 1);
+    for (const o of ETU08) {
+      if (!(t >= V.uudet.etu[o.i])) continue;
+      if (o.kivi) {
+        K.heittoVarjo(c, { x: o.x, y: o.yy, voima: objV, kehys: [o.x - 60, o.yy - 60, o.x + 60, o.yy + 4] }, (b) => kivi(b, KK, { x: o.x, y: o.yy, r: o.r, vari: '#000', siemen: o.i + 30 }));
+        kivi(c, KK, { x: o.x, y: o.yy, r: o.r, vari: P.etu, valoVari: P.etuV, lumi: P.kiviLumi, siemen: o.i + 30 });
+      } else {
+        const q = { x: o.x, y: o.yy, w: o.w, h: o.h, siemen: o.i + 40, taipuma: clamp(0.7 * tw, -1.2, 1.2) };
+        K.heittoVarjo(c, { x: o.x, y: o.yy, voima: objV, kehys: [o.x - 100, o.yy - 90, o.x + 100, o.yy + 4] }, (b) => pensas(b, KK, { ...q, vari: '#000', oksa: '#000' }));
+        pensas(c, KK, { ...q, vari: P.etuPensas, valoVari: P.etuPensasV, oksa: P.etu });
+      }
+    }
   });
 }
 

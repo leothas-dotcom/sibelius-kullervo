@@ -64,7 +64,7 @@ import { korttiKuvaKehoon } from './kortti_esine.js';
 const HOR = 520, VR = 780;
 const HK = 240, HX = 260;                       // hahmo rannalla (viitetaso), kasvot vasemmalle aurinkoa kohti
 const ASKEL = 4.4 * HK / 7.5;                   // kävelysykli (kaksi askelta) px: jalat eivät liu'u
-const ZOOM = { keski: 2.1, lahi: 5.4, puoli: 2.7, kavely: 2.2 };
+const ZOOM = { keski: 3.1, lahi: 5.4, puoli: 2.7, kavely: 2.2 };
 const VALO = 0.9;                               // valon reunan kulku kaukaa lähelle (s)
 const AURINKO = [430, 400];
 const ZS = 900, VARJO_PIT = 1.6;                // auringon etäisyys taakse (maan tasossa) ja varjon pituus korkeutta kohti
@@ -109,7 +109,9 @@ function valmistele(S) {
     const h = KT[i + 1] - KT[i], u = (t - KT[i]) / h, u2 = u * u, u3 = u2 * u;
     return (2 * u3 - 3 * u2 + 1) * KV[i] + (u3 - 2 * u2 + u) * h * KM[i] + (-2 * u3 + 3 * u2) * KV[i + 1] + (u3 - u2) * h * KM[i + 1];
   };
-  const hx = (t) => 960 + HX - vk(t) * ASKEL;
+  // alkukävely: hän tulee leveässä kuvassa kävellen ja pysähtyy täsmälleen korkea_askel_042:ssa (inertia: nopeus laskee nollaan); 2 askelta (v 0..VP)
+  const VP = 1.0, sP = (t) => clamp((t - tA) / (tIn - tA), 0, 1), vPre = (t) => VP * (1 - (1 - sP(t)) * (1 - sP(t)));
+  const hx = (t) => 960 + HX - vk(t) * ASKEL + ASKEL * VP * (1 - sP(t)) * (1 - sP(t));
   const A = (t) => S.kanava('orkesteri_aanekkyys', t);
   const et = S.voima((t) => 0.3 + A(t), { massa: 3, kitka: 1.5 });
   const G = (t) => et.paikka(t);
@@ -127,7 +129,7 @@ function valmistele(S) {
     tB129: c('aksentti_B_129'), tB130: c('aksentti_B_130'), tB131: c('aksentti_B_131'), tB132: c('aksentti_B_132'), tCresc: S.cue('cresc_kaari_007').alku, tC36: S.cue('cresc_aalto_036').alku };
     // maan muoto: rannan penger (lumikinos) nousee oikealle; hän kävelee rinnettä alas vasemmalle (viitetaso-x -> korkeus px, + ylös)
   const maa = (x) => 20 * smooth(1010, 1290, x);
-  return { tA, tIn, tT20, tT21, f27, f28, tA40, tLoppu, dim, tMatala, pk, sbA: sb ? sb.alku : tA + 4.7, pizz, tV, b1, b2, b3, hx, vk, G, osuus, tahditKaikki, N, maa, vaihe0: vaihe,
+  return { tA, tIn, tT20, tT21, f27, f28, tA40, tLoppu, dim, tMatala, pk, vPre, sbA: sb ? sb.alku : tA + 4.7, pizz, tV, b1, b2, b3, hx, vk, G, osuus, tahditKaikki, N, maa, vaihe0: vaihe,
     pilviP: (t) => osuusP(dim.alku, tLoppu, t), jaa: (t) => Math.pow(osuusP(tT21, tLoppu, t), 2), lumiV, vaihe, hengitys, valke };
 }
 
@@ -163,12 +165,12 @@ function elava(V) {
 // hahmon asento (puhdas t:n funktio)
 function asento(V, t) {
   const N = V.N, E = elava(V);
-  const kv = smooth(V.tIn, N.m81, t) * (1 - smooth(V.pk.loppu, V.pk.loppu + 2.0, t));   // kämmen ojentuu kohti ensimmäistä hiutaletta, pysyy ojossa pidetyn soinnun ajan
+  const kv = smooth(V.tIn + 1.0, N.m81 + 0.3, t) * (1 - smooth(V.pk.loppu, V.pk.loppu + 2.0, t));   // kämmen ojentuu kohti ensimmäistä hiutaletta, pysyy ojossa pidetyn soinnun ajan
   const base = TOIMINNOT.kammen(kv);
   let a = base;
   const h = V.hengitys(t), sw = Math.sin(V.vaihe0.paikka(t) * 1.3);                       // hengitys (korkea) ja hidas painonsiirto (orkesterin äänekkyyden integraali)
-  const alas0 = 1 - smooth(V.tA, V.tA + 1.4, t);                                         // ennen valoa pää painuksissa
-  const ylos = smooth(V.tA, V.tA + 1.4, t) * (1 - smooth(V.tIn, V.tIn + 1.4, t));         // kasvot aurinkoon, sitten ensimmäiseen hiutaleeseen
+  const alas0 = 1 - smooth(V.tIn - 0.9, V.tIn + 0.2, t);   // kävellessä katse maassa, pysähdyksessä nousee                                         // ennen valoa pää painuksissa
+  const ylos = smooth(V.tIn - 0.5, V.tIn + 0.5, t) * (1 - smooth(V.tIn + 1.6, V.tIn + 2.6, t));         // kasvot aurinkoon, sitten ensimmäiseen hiutaleeseen
   const joutsen = smooth(V.tA40, V.tA40 + 0.7, t) * (1 - smooth(V.tA40 + 0.9, V.tA40 + 1.7, t));  // katse seuraa joutsenta
   const lookB = ikkuna(V.tIn + 0.2, V.tIn + 1.2, N.tPois + 0.2, N.tPois + 1.2, t);        // seuraa ohi lipuvaa hiutaletta ylös
   const lookA = ikkuna(N.t114 - 0.3, N.t114 + 0.5, V.f28.alku, V.f28.alku + 0.4, t);       // seuraa laskeutuvaa hiutaletta
@@ -177,13 +179,18 @@ function asento(V, t) {
   a.kaula = base.kaula - 4 * ylos - 5 * lookB - 4 * joutsen + 1.5 * sw;
   a.olat = (a.olat || 0) + 0.06 * (h - 0.5);
   a.s1 += 1.5 * sw; a.s2 += 2 * (h - 0.5) + 2.5 * puhal;
+  const wp = 1 - smooth(V.tIn - 0.6, V.tIn, t);   // alkukävely loppuu pysähdykseen
+  if (wp > 0.001) { const keepA = { paa: a.paa, kaula: a.kaula }; a = sekoitaAsento(a, kavely(V.vPre(t)), wp); a.paa = keepA.paa; a.kaula = keepA.kaula; }
   a.lx = (a.lx || 0) + E.lx(t); a.lk = (a.lk || 0) + E.lk(t);
   if (kv > 0.01 && a.ikE) {   // kämmen elää: nousee hiutaletta kohti, tulee naamalle, kallistuu
     a.ikE = [a.ikE[0] + E.hx(t) * kv, a.ikE[1] + E.hy(t) * kv, a.ikE[2] + E.hr(t) * kv, a.ikE[3]];
   }
   // toinen käsi nousee suojaamaan hiutaletta tuulelta ja laskee, kun hän puhaltaa
-  const kasi2 = ikkuna(V.f28.alku + 0.2, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t) * 0.85 + 0.1 * Math.sin(V.vaihe0.paikka(t) * 1.7) * ikkuna(V.f28.alku, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t);
-  if (kasi2 > 0.001) { a.vT = [lerp(a.vT[0], 34, kasi2), lerp(a.vT[1], 120, kasi2), lerp(a.vT[2], 8, kasi2)]; a.kT = lerp(a.kT || 0, 3, kasi2 > 0.5 ? 1 : 0); }
+  const kasi2 = ikkuna(V.f28.alku + 0.2, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t);
+  if (kasi2 > 0.001 && a.ikE) {   // kaukokäsi nousee kupiksi hiutalekämmenen alle ja taakse (kädet lähekkäin rinnan korkeudella); ei puolivälin asentoa: paino nousee 0 -> 1 ja kämmen avautuu
+    a.ikT = [a.ikE[0] - 0.3, a.ikE[1] - 0.34 + 0.015 * Math.sin(V.vaihe0.paikka(t) * 1.7), a.ikE[2] - 8, kasi2];
+    a.kT = lerp(a.kT || 0, 3, smooth(0, 0.6, kasi2));
+  }
   // polvistuu ja koskettaa jäätä; säpsähtää ja nousee rytmin vaihdossa
   const kc = smooth(V.tA40 + 0.9, V.tA40 + 2.3, t) * (1 - smooth(V.tV + 0.05, V.tV + 1.0, t));
   if (kc > 0.001) {
@@ -255,11 +262,11 @@ function kamera(t, S, V) {
   const mix = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), zoom: lz(a.zoom, b.zoom, e) });
   const mid = [(suu[0] + kam[0]) / 2, (suu[1] + kam[1]) / 2];
   const st0 = { x: 960, y: 540, zoom: 1 };
-  const st1 = { x: 960 + HX - 60, y: VR - HK * 0.55, zoom: ZOOM.keski };
+  const st1 = { x: 960 + HX - 60, y: VR - HK * 0.55, zoom: ZOOM.keski * (1 + 0.12 * V.osuus(V.N.m81, V.tT20, t)) };   // ajo ei pysähdy: hidas hiipivä lähestyminen melodia_huippu_081 → tasanne_020
   const st2 = { x: mid[0] - 20, y: mid[1] - 10, zoom: ZOOM.lahi * (1 + 0.05 * V.osuus(V.f28.alku, V.tA40, t)) };
   const st3 = { x: hx - 30, y: VR - HK * 0.5, zoom: ZOOM.puoli };
   const st5 = { x: hx - 120, y: VR - HK * 0.55, zoom: ZOOM.kavely };
-  let c = mix(st0, st1, smooth(0, 1, V.osuus(V.tIn, V.tT20, t)));
+  let c = mix(st0, st1, smooth(V.tA + 0.3, V.N.m81, t));   // yksi hidas ajo leveästä puolikuvaan: alkaa heti ensimmäisestä iskusta
   c = mix(c, st2, smooth(0, 1, V.osuus(V.tT20, V.f28.alku, t)));
   c = mix(c, st3, smooth(0, 1, V.osuus(V.tA40 + 0.6, V.tV, t)));
   c = mix(c, st5, smooth(V.b2, V.b2 + 1.4, t));

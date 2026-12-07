@@ -122,11 +122,13 @@ function valmistele(S) {
   const N1 = cum[nT];
   const s1 = (t) => { const f = (t - tT0) / DT; if (f <= 0) return vA * (t - tT0) - N1; if (f >= nT) return 0; const i = Math.floor(f); return cum[i] + (cum[i + 1] - cum[i]) * (f - i) - N1; };   // päättyy kokonaislukuun (0)
   // 2) kävely 2: kolme askelta fermaatti_042:n lopusta fermaatti_043:n alkuun (hidastuu ritardandossa), sitten tarkastelu paikallaan
-  const s2 = (t) => 3 * s5(f42.loppu, f43.alku, t);
-  // 3) kävely 3: viisi askelta portaille fermaatti_043:n lopusta koputusta edeltävään hetkeen
+  //    vertailussa (fermaatti_043) yksi askel taakse: f43.alku + 0.45 .. + 1.5, jotta talo näkyy räystääseen asti
+  V.tBack = [f43.alku + 0.45, f43.alku + 1.5];
+  const s2 = (t) => 3 * s5(f42.loppu, f43.alku, t) - s5(V.tBack[0], V.tBack[1], t);
+  // 3) kävely 3: kuusi askelta portaille fermaatti_043:n lopusta koputusta edeltävään hetkeen
   const tF0 = f43.loppu, tF1 = V.tA052 - 0.5;
-  const L3 = (X_PORTAAT - (X_OVI1 + 3 * ASKEL)) / 5;                       // askelpituus portaille (hieman lyhyempi kuin ASKEL)
-  const s3 = (t) => 5 * s5(tF0, tF1, t);
+  const L3 = (X_PORTAAT - (X_OVI1 + 2 * ASKEL)) / 6;                       // askelpituus portaille (hieman lyhyempi kuin ASKEL)
+  const s3 = (t) => 6 * s5(tF0, tF1, t);
   V.X0 = X_OVI1 + ASKEL * s1(tT0);
   V.stepN = (t) => s1(t) + s2(t) + s3(t);                                 // askelmäärä (jalan kontakti = kokonaisluku)
   V.X = (t) => X_OVI1 + ASKEL * (s1(t) + s2(t)) + L3 * s3(t);
@@ -134,15 +136,22 @@ function valmistele(S) {
   V.kA = kA; V.bi = bi;
   // jalan kontaktihetket: jokainen jälki syntyy kun jalka osuu maahan (stepN ylittää kokonaisluvun; parillinen = lähijalka, pariton = kaukojalka)
   V.askeleet = [];
-  { let tp = tT0, sp = V.stepN(tT0); const tEnd = V.tPP;
+  { const sE = (t) => V.stepN(t) + 1e-6, sD = (t) => V.stepN(t) - 1e-6;                                   // epsilon: levossa liukuluvun virhe ei tee väärää ylitystä
+    let tp = tT0, sp = sE(tT0), spD = sD(tT0); const tEnd = V.tPP;
     for (let t = tT0 + 1 / 120; t <= tEnd; t += 1 / 120) {
-      const sn = V.stepN(t);
-      for (let n = Math.floor(sp) + 1; n <= Math.floor(sn); n++) {
-        let a = tp, b = t; for (let j = 0; j < 30; j++) { const m = 0.5 * (a + b); if (V.stepN(m) < n) a = m; else b = m; }
+      const sn = sE(t), snD = sD(t);
+      for (let n = Math.floor(sp) + 1; n <= Math.floor(sn); n++) {        // eteenpäin: etujalka osuu maahan eteen
+        let a = tp, b = t; for (let j = 0; j < 30; j++) { const m = 0.5 * (a + b); if (sE(m) < n) a = m; else b = m; }
         V.askeleet.push({ n, t: b, x: V.X(b) + JALKA_DX, puoli: ((n % 2) + 2) % 2 });
       }
-      tp = t; sp = sn;
+      for (let n = Math.ceil(spD) - 1; n >= Math.floor(snD) + 1; n--) {   // taaksepäin: takajalka osuu maahan kun askelvaihe saavuttaa kokonaisluvun alhaalta
+        if (!(snD < n && n <= spD)) continue;
+        let a = tp, b = t; for (let j = 0; j < 30; j++) { const m = 0.5 * (a + b); if (sD(m) >= n) a = m; else b = m; }
+        V.askeleet.push({ n, t: b, x: V.X(b) + JALKA_DX - ASKEL, puoli: ((n % 2) + 2) % 2 });
+      }
+      tp = t; sp = sn; spD = snD;
     } }
+  V.askeleet.sort((p, q) => p.t - q.t);
   // ikkunoiden syttymishetket (katseen ankkurit)
   V.valoAjat = ['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'].map((id) => AT.syttyy[id]);
   // loppuvaiheiden mitat (0..1)
@@ -153,6 +162,9 @@ function valmistele(S) {
   };
   // hahmon x: polvet siirtyvät oven luo (otsa oveen; liuku h2.alku .. h3.alku + 0.4: pehmeä, ei nykäystä), sitten istumapaikalle ylimmälle portaalle
   V.xH = (t) => V.X(t) + 28 * smooth(V.h2.alku, V.h3.alku + 0.4, t) + (X_ISTUIN - (X_PORTAAT + 28)) * V.f.tB(t);
+  // kääntyminen OVEEN päin (selin-asento, 0..1): T3: jarrutuksen jälkeen oveen (0.8 s), takaisin kadulle ennen f42.loppu:n kävelyä;
+  // T4: portaille tulon lopussa ovea kohti, koputuksen jälkeen takaisin (aksentti_B_237 aikaan)
+  V.kaantyma = (t) => smooth(tb1, tb1 + 0.8, t) - smooth(f42.loppu - 0.8, f42.loppu - 0.1, t) + smooth(tF1 - 0.8, tF1 - 0.2, t) - smooth(V.tA052 + 0.35, V.tA052 + 0.9, t);
   V.dir = () => 1;                                                // hän ei käänny: katse oveen päin koko ajan
   // hengitys hidastuu ja lyhenee surun myötä (aksentti_B_239 -> loppu): hengitysaika kulkee puolella nopeudella
   const tH0 = V.tB3, hRate = (u) => 1 - 0.5 * smooth(tH0, V.tPP, u);
@@ -171,7 +183,7 @@ function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 r
   l = lerp(l, -1, smooth(V.tA051 - 0.1, V.tA051 + 0.9, t));               // ovi sulkeutui: käsi laskee
   l = lerp(l, 0.15, smooth(V.f42.loppu + 0.3, V.f42.loppu + 2.3, t));      // uusi toivo: kortti taas rinnalle
   l = lerp(l, 0.95, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti koholla, vertailu
-  l = lerp(l, 0.1, smooth(V.f43.loppu, V.f43.loppu + 1.4, t));            // vertailu ohi
+  l = lerp(l, 0.1, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
   l = lerp(l, -1, smooth(V.pocket[0] - 0.8, V.pocket[0] + 0.1, t));       // käsi vie kortin takkiin (aksentti_B_235)
   return l;
 }
@@ -551,7 +563,8 @@ function teeV(S) {
   // katseen ja juoksun apufunktiot (tarvitsevat V:n)
   V.ylos = (t) => S.ennakoi(V.valoAjat, t, { ennen: 0.3, jalkeen: 1.0, muoto: 'kosini' }) * (1 - smooth(V.tA051 - 0.2, V.tA051 + 0.2, t)) * (1 - V.juoksu(t));
   V.juoksu = (t) => smooth(1.5, 2.4, V.nopeus(t)) * (1 - smooth(V.tA051 + 0.1, V.tA051 + 0.7, t));
-  V.vertKatse = (t) => Math.max(S.ennakoi([V.rit.alku + 2.0, V.f43.alku + 1.5, V.tA052 - 2.2], t, { ennen: 0.5, jalkeen: 1.3, muoto: 'kosini' }) * smooth(V.f42.loppu, V.f42.loppu + 0.5, t) * (1 - smooth(V.tA052 - 0.3, V.tA052 + 0.2, t)), 0);
+  const kIsk = S.ev.iskut.filter((x) => x >= V.rit.alku + 0.5 && x <= V.f43.alku + 0.1);   // iskut vertailun aikana
+  V.vertKatse = (t) => Math.max(S.ennakoi([...kIsk.slice(-3), V.f43.alku + 0.9, V.tA052 - 2.2], t, { ennen: 0.4, jalkeen: 0.9, muoto: 'kosini' }) * smooth(V.f42.loppu, V.f42.loppu + 0.5, t) * (1 - smooth(V.tA052 - 0.3, V.tA052 + 0.2, t)), 0);
   return V;
 }
 export { teeV };   // mittauskäyttö (nopeusprofiili)
