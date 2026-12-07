@@ -831,3 +831,7 @@ Päätökset:
 ### K17 v4 (tuottajan tarkastus 7.12.): hyväksytty POHJAKSI, ei valmis
 - Parempi: laki, laakso ja kaupungin valot alhaalla katuverkkona, kortti rinnastuu, huudossa leveä asento, lämmin valo pilven raosta t13:ssa, porot pois.
 - Viat: laen reuna on pyöreä "pilleri" keltaisella ääriviivalla ja näkyy alkukuvissa läpikuultavana haamuna; lumilipat ovat kaukaisen harjan päällä kupolimaisia lautasia; myrsky on pieniä kiemuroita, alkupää (540–600) kalpea; huutoasento nuorallatanssijan (kädet vaakasuorassa), ei uhmaa; hahmolla ei varjoa vaikka aurinko näkyy. Tuore agentti (v5).
+
+### K16 v4 (tuottajan tarkastus 7.12., arkki runs/kortti/k16v4/arkki.jpg): HYVÄKSYTTY
+- Ulkokuva on nyt kaunis talvi-ilta (kajo, kuuset, laituri, jää), siirtymät oviaukon pimeän ja valon kautta ilman haamukuvaa, puhallus ilman palloja, vartalo vaihtelee (polvelta, kumartuu puhaltamaan, hätkähtää, istuu tulen eteen), loppukuvassa savu ja ikkunan valo lumella.
+- Auki: valon logiikka ulkona (aurinko saunan takana, mutta katsojan puoleinen seinä on vaalea; tähdet ja aurinko yhtä aikaa; halkopinolla ja laiturilla ei varjoa) → valotarkastukseen. Ankkuritaulukko tiedoston alussa päivittämättä (oven siirtymät, vartalon rivit). Koko sauna ei mahdu loppukuvaan.
