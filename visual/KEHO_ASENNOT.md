@@ -28,3 +28,7 @@ Arkit: `runs/keho/k7/t019.0.png` ... `t025.0.png`, `t009.0.png`.
 
 ## Huuto (ilmeparametri `huuto` 0..1, hahmo.js)
 Iso avoin suu: pyöreähkö suuaukko, suupielet taakse (profiilissa syvä kiila), leuka laskee lisää (+0,6 leukaAlas-yksikköä), tumma sisus + kieli + hampaat, kulmat alas/yhteen, posket kireälle. Silmät: aseta `luomiAukko` itse (0,3 sirrissä / 0,9 auki). Arvolla 0 piirto on pikselintarkasti entinen. Kutsu: `il.huuto = huuto;` (ilmeobjektissa, `sekoitaIlme` sekoittaa sen). HUOM: leuka katkeaa kaulan leikkaukseen ellei `keho.js` rigAlueet (rivi 931) saa samaa lisäystä: `const jaw = clamp(ilme.leukaAlas || 0, -0.3, 1) + 0.6 * clamp(ilme.huuto || 0, 0, 1)`.
+
+## Käden peilaus ja kortin kierto (valinnaisia; oletuksella kuva on pikselilleen entinen)
+- `kPeiliE` / `kPeiliT` (0..1, lähi- / kaukokäsi; asennon avain kuten `kE`/`kT`): käden muoto peilataan pituusakselinsa yli, peukalon puoli vaihtuu. 0 = nyt, 1 = peilattu; välillä (0,5) käsi kiertyy ohueksi sivuprofiiliksi (leveys ~ |cos|, ei veny; alaraja 0,2). `sekoitaAsento` sekoittaa arvon.
+- `korttiKierto` (astetta, asennon avain; vaatii `kortti: 1`): kortti kääntyy pystyakselinsa ympäri, leveys ~ |cos| (pohja, reunus ja kuva yhdessä). 90 ° = reunatysten, yli 90 ° näkyy takapuoli (vaalea pahvi, jakoviiva, osoiteviivat, postimerkin kehys; ei tekstiä). 180 ° = takapuoli täysleveänä.

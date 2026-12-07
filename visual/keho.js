@@ -86,6 +86,7 @@ const ilma = (x, y, kulma) => [x, y, kulma];
 const OLETUS = {
   lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, kaula: 6, paa: 0, kallistus: 0, olat: 0, olkaEteen: 0, kaanto: 0.62, ilme: 'lepo',
   vE: [0, 8, 0], vT: [0, 8, 0], kE: 0, kT: 0, jE: tasa(0.15), jT: tasa(-0.15), ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0],
+  kPeiliE: 0, kPeiliT: 0, korttiKierto: 0,
   torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
   paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
 };
@@ -798,7 +799,9 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
   const olka = putki(S, E, [[0.0, 0.2, -0.22], [0.12, 0.25, -0.27], [0.4, 0.235, -0.235], [0.72, 0.215, -0.215], [0.9, 0.2, -0.2], [1.0, 0.18, -0.19]], [0.7, 0.85]);
   const varsi = putki(E, W, [[0.0, 0.175, -0.185], [0.2, 0.21, -0.195], [0.52, 0.17, -0.15], [0.88, 0.115, -0.105], [1.0, 0.105, -0.1]], [0.85, 0.4]);
   const km = kammen(muotoK);
-  const H2 = ([x, y, t]) => [...add(W, add(mul(hx, x * KS), mul(hy, y * KS))), t];
+  // kPeiliE / kPeiliT 0..1: käden peilaus pituusakselin yli (peukalon puoli vaihtuu); välillä käsi kiertyy sivuprofiiliksi (cos), ei veny
+  const pk = clamp((puoli === 'E' ? a.kPeiliE : a.kPeiliT) || 0, 0, 1), ym = pk ? (cos(PI * pk) < 0 ? -1 : 1) * max(0.2, abs(cos(PI * pk))) : 1;
+  const H2 = ([x, y, t]) => [...add(W, add(mul(hx, x * KS), mul(hy, y * ym * KS))), t];
   const massa = kayra(km.m.map(H2), true, 6);
   const peukalo = kayra(km.p.map(H2), true, 6);
   const muoto = [olka, varsi, massa];
@@ -1038,18 +1041,25 @@ export function piirraKeho(ctx, o) {
   if (a.kortti > 0.5) {   // k7: postikortti lähikädessä (reunus + kuva-ala omalla piirtofunktiolla, kuva ei peilaudu)
     const kk = k.kE, G = add(kk.W, add(mul(kk.hx, 0.42 * KS), mul(kk.hy, 0.02 * KS)));
     const up = rot(kk.hx, (a.korttiKulma || 0) * D), rt = [up[1], -up[0]], KW = 0.64, KH = 0.44, R = 0.035;
+    // korttiKierto (astetta): kortti kääntyy pystyakselinsa ympäri; leveys ~ |cos|, yli 90 ° näkyy takapuoli
+    const kc = a.korttiKierto ? cos(a.korttiKierto * D) : 1, taka = kc < 0, ac = a.korttiKierto ? max(0.025, abs(kc)) : 1;
     const c0 = add(G, add(mul(rt, -0.22 * KW), mul(up, -0.07)));
-    const Q = (x, y) => add(c0, add(mul(rt, x), mul(up, y)));
-    U(a.zE - 0.5, [{ muoto: [[Q(0, 0), Q(KW, 0), Q(KW, KH), Q(0, KH)]], vari: KV.kortti, varjo: KV.korttiV, siirto: 0.012 }]);
-    const kuva = o.korttiKuva || a.korttiKuva || ((c2, w, h) => {
+    const Q = (x, y) => add(c0, add(mul(rt, ac === 1 ? x : KW / 2 + (x - KW / 2) * ac), mul(up, y)));
+    U(a.zE - 0.5, [{ muoto: [[Q(0, 0), Q(KW, 0), Q(KW, KH), Q(0, KH)]], vari: taka ? '#E9E1CB' : KV.kortti, varjo: taka ? '#C9BFA4' : KV.korttiV, siirto: 0.012 }]);
+    const kuva = taka ? ((c2, w, h) => {   // takapuoli: jakoviiva, osoiteviivat, postimerkin kehys
+      c2.strokeStyle = '#8A8068'; c2.lineWidth = max(0.8, 0.012 * h); c2.lineCap = 'round';
+      c2.beginPath(); c2.moveTo(0.5 * w, 0.08 * h); c2.lineTo(0.5 * w, 0.92 * h);
+      for (const fy of [0.5, 0.64, 0.78]) { c2.moveTo(0.58 * w, fy * h); c2.lineTo(0.92 * w, fy * h); }
+      c2.stroke(); c2.strokeRect(0.78 * w, 0.1 * h, 0.14 * w, 0.22 * h);
+    }) : (o.korttiKuva || a.korttiKuva || ((c2, w, h) => {
       c2.fillStyle = '#2F4C7E'; c2.fillRect(0, 0, w, h); c2.fillStyle = '#F2C94C';
       for (const fx of [0.42, 0.58]) { c2.beginPath(); c2.arc(fx * w, 0.55 * h, max(0.6, 0.065 * h), 0, 2 * PI); c2.fill(); }
-    });
+    }));
     U(a.zE - 0.45, [], { piirra: (cx, Yy) => {
       let [TL, TR, BL] = [Q(R, KH - R), Q(KW - R, KH - R), Q(R, R)];
       if (s < 0) [TL, TR, BL] = [TR, TL, Q(KW - R, R)];
       [TL, TR, BL] = Yy.vaanna([TL, TR, BL]);
-      const X = sub(TR, TL), Yd = sub(BL, TL), w = len(X) * Hpx, h = len(Yd) * Hpx;
+      const X = sub(TR, TL), Yd = sub(BL, TL), h = len(Yd) * Hpx, w = len(X) * Hpx / ac;   // w = täysi leveys, kuva puristuu muunnoksessa
       cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
       cx.transform(X[0] / w, X[1] / w, Yd[0] / h, Yd[1] / h, TL[0], TL[1]); kuva(cx, w, h); cx.restore();
     } });

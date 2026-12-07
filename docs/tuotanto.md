@@ -1091,3 +1091,5 @@ Korjattu ja nähty: hän kävelee pitkospuiden päällä; kortti poissa; jokaine
 radalla, häivytys poistettu; renkaat vedessä iskuilla `korkea_isku_ehdokas_016…022` (datassa ei ole nimettyä lautasluokkaa: epävarma, ovatko juuri nämä lautaset).
 Jää: peukaloiden suunta siipiasennossa odottaa keho.js:n käden peilausta (työn alla), sitten pieni asetus k12:een; alun leveässä kuvassa hahmo on pieni n. 25 s;
 heijastuspylvään välähdys ja kaislojen painuminen iskuilla näkemättä; kiihtyminen näkemättä liikkeenä täydellä nopeudella.
+- **keho.js lisäykset (runs/kortti/kehopeili/koe/t001.0.png, zoom.png; tuottaja katsoi):** HYVÄKSYTTY. `kPeiliE`/`kPeiliT` (0..1) peilaa käden, peukalon puoli vaihtuu;
+  `korttiKierto` (astetta) kääntää kortin esineenä, yli 90° näkyy takapuoli. Oletusarvoilla kuva MD5-identtinen (K13 t=400, K19 t=690). Käyttöön: K12 (siivet), K04 (kortin kääntö).
