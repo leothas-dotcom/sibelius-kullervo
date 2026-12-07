@@ -331,10 +331,10 @@ export function teeSauna(M) {
   function sitPose(V, t) {
     const b = ASENNOT.laulaa, ak = V.neljaP(t), k = V.keinu(t), h = V.hengitys(t), laulu = V.laulu(t), lp = V.lauluP(t), rin = V.rinta(t), nod = V.pulssi(t), look = V.katse(t), swE = V.jalkaE(t), swT = V.jalkaT(t), pk = V.paaKall(t);
     const silmat = 1 - smooth(V.tSilmat + 0.8, V.tSilmat + 2.8, t);
-    const p = { ...b, istuinLaji: 'ei', talvi: 0,
-      s1: b.s1 + 9 * k + 0.6 * h - 7 * rin * lp + 3 * ak, s2: b.s2 + 12 * k + 1.2 * h - 9 * rin * lp + 6 * ak, kaula: b.kaula + 10 * k - 16 * lp,
-      paa: b.paa + 11 * k + 1.6 * nod * laulu - 40 * lp + 8 * look + 7 * ak, olat: b.olat + 0.35 * rin * lp,
-      kallistus: b.kallistus + 7 * V.paaKall(t) - 4 * look, kaanto: b.kaanto - 0.34 * lp - 0.5 * look + 0.22 * pk * lp, ly: b.ly - 0.04 * h + 0.06 * rin * lp,
+    const p = { ...b, istuinLaji: 'ei', talvi: 0, paaAlas: 0.22,
+      s1: b.s1 + 9 * k + 0.6 * h - 7 * rin * lp + 3 * ak, s2: b.s2 + 12 * k + 1.2 * h - 9 * rin * lp + 6 * ak, kaula: b.kaula - 6 + 10 * k - 3 * lp,
+      paa: b.paa - 6 + 11 * k + 1.6 * nod * laulu - 7 * lp + 8 * look + 7 * ak, olat: b.olat + 0.35 * rin * lp,
+      kallistus: b.kallistus - 9 + 4 * V.paaKall(t) - 3 * look, kaanto: b.kaanto - 0.34 * lp - 0.5 * look + 0.22 * pk * lp, ly: b.ly - 0.04 * h + 0.06 * rin * lp,
       ilme: { ...b.ilme, suuAukko: Math.min(1, 0.05 + 0.85 * laulu * (0.75 + 0.25 * V.nuotti(t)) + 0.25 * ak * laulu), luomiAukko: (0.3 + 0.25 * lp + 0.1 * look) * silmat + 0.02, katseX: b.ilme.katseX + 0.5 * lp - 0.9 * look, katseY: b.ilme.katseY - 0.35 * lp + 0.2 * look },
       jE: [1.4 + 0.04 * nod + 0.12 * swE, 0.14 * swE, -5 * nod - 14 * swE], jT: [1.12 + 0.03 * nod + 0.12 * swT, 0.14 * swT, -4 * nod - 14 * swT] };   // jalat kannella penkin edessä; isku = kantapää pysyy, kärki nousee
     // kädet polvilla; hiustenkuivaus fraasien välissä

@@ -1527,3 +1527,67 @@ Työjonoon: (10) K01 alkukuvan kädet, uusi versio: peukalot oikean näköisiksi
 > "Sitten tavarat vähän katoilee ja hyppii Kullervon käteen. Eli jos hän laittaa sen tavaran pois, niin sitten hän laittaa sen tavaran pois, mutta ei tavara voi vaan kadota. Sitten toi soutaja tuolla taustalla ei oikein näytä oikein soutavan tuota venettä. Se on jotenkin koominen siellä. Voihan se olla tietysti keventävä, mutta ehkä me nyt ei haeta sellaista."
 
 Työjonoon: (11) esineiden jatkuvuus: mikään ei ilmesty käteen eikä katoa; jokainen esine otetaan jostakin ja pannaan johonkin näkyvästi (kortti, kynä, airo, kirves, pyyhe, tikku, otsalamppu, reppu) · (12) taustan soutaja ei souda uskottavasti (koominen): korjataan tai poistetaan.
+
+> "Tuossa kohtaa, missä kullervo laulaa, niin hänen pää on vähän liian korkealla, että se kaula katkee."
+
+> "Ja toi, niin kuin toi pyyhkeällä ton pään pyyhkiminen on ilmeisesti kanssa hieman haastavaa, koska se näyttää, että nyt pyyhkeet ja kädet menee ihan miten sattuu solmuun siinä."
+
+> "Ja Kullervo edelleen on paikallaan tuossa kenraalipaussin ajan. Mä oon siitä sanonut varmaan 3 kertaa, että ei voi olla tuollaista. Miksi hän on siis niin kuin seisoo ihan paikallaan siinä?"
+
+> "Kirve kädessä siis."
+
+Työjonoon: (13) laulukohta: pää liian korkealla, kaula katkeaa · (14) K05 pään kuivaus pyyhkeellä: pyyhe ja kädet solmussa · (15) kenraalipaussi kirves kädessä: hän seisoo paikallaan (sanottu jo P40 ja aiemmin) → tauossa pitää tapahtua jotain.
+
+> "Tuossa metsässä, kun hän on siellä yöllä, se palkinvalaistus ei toimi nyt oikein. Se on niin kuitenkin ylivalaistu tai jotain. Se palkki, jonka Kullervo hajottaa."
+
+Työjonoon: (16) K09: kaatunut runko ("palkki"), jonka hän murtaa, on ylivalottunut → valaistus samaan maailmaan kuin muut rungot.
+
+> "Niin siis, miten se meidän työvuo nyt meni? Eli taustamateriaalista katsot, visuaalisen ilmeen pitää tyydyttyä ja sitten kysyt ohjaajalta, että ohjaa tämä kohtaus kuvakäsikirjoitukseen oikein. Se täytyy käydä myös kriitikolla."
+
+Tuottajan virhe (toistui): aloin kirjoittaa K06:n taukojen sisältöä suoraan koodiin. Muutos peruttu. Sisältökysymykset (K06 tauot, K13 jäätyminen, K14 laituri ja jää, K05 pyyhe, siirtymät) kulkevat: taustamateriaali + visuaalinen tyyli → ohjaaja → kriitikko → tuottajan päätös käsikirjoitukseen → rakentaja. Suoraan korjataan vain tekniset viat (kaula, kaksoiskuva, läpi kävely, esineen katoaminen).
+
+### P47 · Kriitikoiden löydöt vedos 3:sta (todistekuvat `runs/kortti/v3/kr1…kr4/`; tuottaja tarkastaa jokaisen itse ennen korjausta)
+Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
+**400–616 s (kr3):**
+- [ ] (o) K13 405–410: kämmen lumeen → sinertävä ellipsi ja säteittäiset halkeamat lumessa (Nikon "jääreikä"). Ohjaajan ehdotus saatu, kriitikolla.
+- [ ] K14 415,3–416,4: kortti katoaa kädestä kesken kävelyn (ei taskuun panoa).
+- [ ] (o) K14 421,2–424: kävelee laiturin päästä jäälle pysähtymättä; kansi ja jää samalla korkeudella. Ohjaajan ehdotus saatu, kriitikolla.
+- [ ] K15 448,7–449,4: hahmo läpinäkyvä n. 0,6 s (taustan mäki näkyy läpi).
+- [ ] K15 443,5–444: valkoinen vaakaviiva hahmon rinnan yli.
+- [ ] K15 467,5→468: kamera hyppää lähikuvasta laajaan 0,5 s:ssa ja polvistuminen tapahtuu hypyssä.
+- [ ] K15 470,5–473,5: polvi → seisoo → polvi → seisoo (asento hyppii).
+- [ ] K15 467–469,5: jään halkeamaviiva kulkee polvistuneen jalan päältä.
+- [ ] K16 484: kohtaus alkaa halot jo sylissä (ottoa pinosta ei näy) · 492,2–492,6 halot ilmestyvät lattialle · 494,8 halko hyppää uuniin · 496,0 tuohi ilmestyy · 497,2 tikku ilmestyy sormiin · 500–501 tikku syttyy uudelleen samalla silmukalla · 504,4 tikku katoaa.
+- [ ] K16 530,5–536,4: hahmo ei näy tulevan ulos; loppu ilman häntä.
+- [ ] K17 609–614: nyrkki ilmassa ilman korttia → K18 alkaa kortti kädessä.
+- [ ] Rajat 437,8 (mittakaava ja sää hyppäävät), 484,0 (ristihäivytys pyrystä saunapihaan), 536,5 (saunasta myrskyyn ilman häntä), 614,87: heikkoja → siirtymätyö (o).
+**610–774 s (kr4):**
+- [ ] K18 639,5–641,5: koputus suoralla jäykällä kädellä, nyrkki ei osu oveen; kortti lepää avoimella kämmenellä ilman otetta.
+- [ ] K18 641,5–643: kädet roikkuvat sormet haarallaan.
+- [ ] K18 657,6–657,8: KORTTI KATOAA kädestä (ei taskuun, ei pudotusta), poissa 659–672.
+- [ ] K18→K19 672,6–673,6: torso puoliläpinäkyvä valopalkin kohdalla.
+- [ ] K19 698,5: leikkaus huudon lähikuvasta laajaan, valkoinen välähdys kädessä.
+- [ ] K20 714–718: avoimet kädet lapiomaiset.
+- [ ] K20→K21: todellinen vaihto 720,3–720,7, istuminen 0,5 s:ssa (liian nopea).
+- [ ] K21 720,5–727: postiluukun levy kasvojen kohdalla (sommittelu).
+- [ ] K21 725,8: kortti ilmestyy sormiin yhdessä ruudussa · 727,5–728,1: KYNÄ ilmestyy nyrkkiin (ei taskusta) · 742,0–742,3: KYNÄ katoaa.
+- [ ] K21 727–729: roikkuva nyrkki kapea "hanska", sormet puuttuvat.
+- [ ] K21 733–739: kädet ja kortti rajautuvat kuvan alle (kasvolähikuva): kirjoitus ei näy.
+- [ ] K21 744,4: käsi hyppää paikasta toiseen · 745–749: luukun kädet "jalkamaiset", peukalo ei erotu, kaukokäsivarsi rinnan edestä, käsi peittää nupin, ranne 45 astetta · 749,3 äkkipysähdys.
+**188–400 s (kr2):**
+- [ ] K08 193,5–196: kaukokäsi pitkä puoliläpinäkyvä "hiha" pään yläpuolelle, lähikäsi sumea möykky; käsivarret heilahtavat ilman väliasentoa (käännös; kaksoishahmon korjaus tehty 195,0, tarkastettava uudelleen).
+- [ ] K08 223,3–224,8: kortti leijuu vatsan korkeudella ilman otetta → K09 alkaa kortti rinnalla.
+- [ ] K09 225,9–226,3: kortti katoaa kädestä lantiolla (ei taskua).
+- [ ] K09 229,5–233,3: otsalamppu on päässä jo alussa; käsi litteänä kasvojen päällä 4 s (ei tartu lamppuun) · 231,1 valkoinen kiekko koko pään päällä yhdessä ruudussa · 233,5–234,2 kamerahyppy, kaksi hahmoa päällekkäin.
+- [ ] K09 243,3–245: käsi "työntää" tyhjää ilmaa, oksa ei ole käden kohdalla (Niko P44b).
+- [ ] K09 262–267,9: "palkki" (Niko P47): viiva muuttuu oranssiksi lankuksi yhdessä ruudussa, seisoo ilmassa, kädet eivät koske, pala jää selkään reppua vasten, toinen maahan ja jalka kulkee sen läpi; ylivalottunut.
+- [ ] K09→K10 267,98: lankun palat katoavat.
+- [ ] K10 295,4–300,3: hiukset leikkautuvat kuvan yläreunaan.
+- [ ] K10 300,8–301,0: kortti ilmestyy käteen suosta noustessa.
+- [ ] K11 306,6–307,2 ja 319,2–319,8: katoksen vasen pilari piirtyy hänen EDESSÄÄN, jalat samassa tasossa (kävelee pilarin läpi).
+- [ ] K11 307,2–308,3, 315,6–316,4, 316,8–319: penkki leikkaa sääriä; lähtiessä kävelee penkin läpi (Niko P47).
+- [ ] K11 309,5–309,8: kortti ilmestyy syliin · 316,4–316,8: käännös peilaamalla + ristihäivytys (kaksoishahmo), kortti katoaa.
+- [ ] K12 360,4: käsi viiden kopion viuhkana (liike-epäterävyys).
+- [ ] K13 388,0–388,4: tausta eri kolmessa ensimmäisessä ruudussa (harmaa jää, vino horisontti), hyppää valkoiseksi.
+- [ ] Rajat 224,87 (kortti ja lamppu), 267,98 (lankku), 302,24 (ele kesken), 388,02 (huippu katkeaa kesken, uusi alkaa kävelynä): heikkoja → siirtymätyö (o).
+- OK: K10 kädet levällään, K11 kortin ote ja käden nosto bussille, K13 kämmen ja hiutale.

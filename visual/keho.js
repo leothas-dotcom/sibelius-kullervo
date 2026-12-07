@@ -1313,7 +1313,7 @@ export function piirraKeho(ctx, o) {
   const kall = (s * (a.kaula + a.kallistus) * D) / 0.4;
   const koko = Hpx * sc(k.N[1]);
   const Tm = paaMuunnos({ koko, kaanto, nyokkays: nyok, kallistus: kall, lt: clamp(ilme.leuanTyonto || 0, 0, 1) });
-  const ank = Tm(0, 1.3, -0.12);
+  const ank = Tm(0, 1.3 - (a.paaAlas || 0), -0.12);   // paaAlas: pää istuu syvemmällä hartioissa (kaula lyhyempi), esim. laulun lähikuvassa (Niko P47: "kaula katkee")
 
   const piirto = (cx) => {
     cx.save(); cx.translate(o.x, o.y); cx.scale(s * Hpx, -Hpx);
