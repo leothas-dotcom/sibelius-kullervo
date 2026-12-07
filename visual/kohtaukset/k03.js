@@ -576,7 +576,10 @@ function piirra(K, t, S, V) {
       il.suuKaari = lerp(il.suuKaari, -0.05, huuto); il.luomiAukko = lerp(il.luomiAukko, 0.9, huuto); il.kulmaSisa = lerp(il.kulmaSisa, 0.3, huuto);
       ajaa.ilme = il;
     }
-    if (irti > 0.001) { ajaa.vT = [lerp(ajaa.vT[0], 80, irti), lerp(ajaa.vT[1], 8, irti), ajaa.vT[2]]; ajaa.vE = [lerp(ajaa.vE[0], -96, irti), lerp(ajaa.vE[1], 18, irti), ajaa.vE[2]]; }
+    if (irti > 0.001) { ajaa.vT = [lerp(ajaa.vT[0], 80, irti), lerp(ajaa.vT[1], 8, irti), ajaa.vT[2]]; ajaa.vE = [lerp(ajaa.vE[0], -96, irti), lerp(ajaa.vE[1], 18, irti), ajaa.vE[2]];
+      // molemmat kämmenet ALASPÄIN (Niko P35): latteat kädet (muoto 5) nähdään hieman ylhäältä kämmenselän puolelta, peukalo lähempänä katsojaa = alareunassa.
+      // Kaukokäsi (T) peilataan (peukalo ylhäältä alas), kumpikin litistetään 0,6:een (matala katselukulma).
+      ajaa.kE = lerp(ajaa.kE ?? 0, 5, irti); ajaa.kT = lerp(ajaa.kT ?? 0, 5, irti); ajaa.kPeiliE = 0.295 * irti; ajaa.kPeiliT = 0.705 * irti; }
     let asento = m < 0.001 ? vieressa : m > 0.999 ? ajaa : sekoitaAsento(vieressa, ajaa, smooth(0.0, 1.0, m));
     asento = { ...asento, poljin: kierros };
 

@@ -1318,3 +1318,7 @@ Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
 ### P34 – Niko (7.12. yö, sanatarkasti; kuva vedos 2:sta: K21 tauko, käsi kasvoilla ja kynä pystyssä kasvojen edessä)
 "Minulla on sama ilme kuin Kullervolla kun katson tätä"
 Tuottaja: kuva on vedos 2:sta (renderöity ennen P31–P33-korjauksia). Tämä kohta on korjattu commiteissa d2ecaf5 ja 5b061cc (kynä taskussa tauon ajan, käsi suun korkeudella). Niko katsoo vanhaa vedosta → renderöidään K21 nykytilassa hänelle heti.
+
+### P35 – Niko (7.12. yö, sanatarkasti; kuva: K03 pyörällä kädet levällään)
+"Tämä olisi todella hieno, jos kullervolla olisi molemmat kämmenet alaspäin. Kädet pitää suunnitella uudelleen"
+Korjattu (tuottaja itse, `k03.js`): käsien levityksessä (`irti`) molemmat kädet latteiksi (muoto 5), kaukokäsi peilattu ja kumpikin litistetty 0,6:een → kämmenselät ylös, peukalot alareunassa, symmetriset. Katsottu `runs/kortti/p30/k03/kadet.png` (kolminkertainen suurennos) ja koko ruutu 59,0 s. Käsien yleinen uudelleensuunnittelu ("Kädet pitää suunnitella uudelleen") on AUKI: tehdään omana työnään (käden muodot, peukalon pituus, näkyvä puoli joka asennossa), yksi muoto kerrallaan.
