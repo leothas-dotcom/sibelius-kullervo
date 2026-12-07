@@ -65,6 +65,8 @@ const X_STOP = 1530;                              // pysähtyy lapsen ikkunan et
 const X_P = 1700;                                 // pysähtyy katsomaan ylös ja taakse (lapsen ikkuna)
 const X_EXIT = 2420;                              // kadun pää: hän poistuu kuvasta hiljaisuus_013.loppu -3.6 s
 const SIT_KAM = { z: 3.1 };                       // K20:n loppukamera
+const SLOT = { x: POSTILUUKKU.x + 4, y: POSTILUUKKU.y - 2 };     // messinkilevyn keskipiste oven yksiköissä (peittää katu.js:n pienen levyn; oven keskilinja 1385, leveys 64)
+const PLEVY = 38;                                                   // levyn leveys oven yksiköissä = 59 % oven leveydestä (sama joka kameran etäisyydellä)
 const LUUKKU = [0.75, 4.5];                        // luukun paikka hahmon tasolla (pään mittoina, hahmon origosta); kamera asettaa sen tähän
 
 const sOf = (z) => 1 - 1 / z;
@@ -82,7 +84,7 @@ function kamTaso(xw, yw, z, fx, fy) {
 // kamera niin, että luukku (syvyys 1) on hahmon (x = X0, maa G) kohdalla paikassa (wx, wy) pään mittoina
 function kamLuukku(z, wx, wy) {
   const s = sOf(z), r = (D - s) / (1 - s), Xp = X0 + wx * H, Yp = G - wy * H;
-  return { x: CX + ((Xp - CX) * D - (POSTILUUKKU.x - CX) * r) / (1 - r), y: CY + ((Yp - CY) * D - (POSTILUUKKU.y - CY) * r) / (1 - r), zoom: z };
+  return { x: CX + ((Xp - CX) * D - (SLOT.x - CX) * r) / (1 - r), y: CY + ((Yp - CY) * D - (SLOT.y - CY) * r) / (1 - r), zoom: z };
 }
 // kortin geometria (keho.js piirraKeho: kortti lähikädessä): ranteen paikka W, kämmenen kulma ang, kortin kulma kulma (astetta)
 // kortin pitkä sivu on kulmassa (ang - 100) vaakatasosta (kulma = 80)
@@ -426,11 +428,15 @@ function piirraHahmo(c, KK, Hm, meta, t, V) {
 // levy 1.6 x 0.8, aukko 1.2 x 0.52, läppä saranoitu aukon yläreunasta ja avautuu sisäänpäin (lyhenee ylös). Kortti liukuu vaakasuoraan aukkoon ja
 // leikkautuu aukon oikeaan reunaan (menee levyn oikean kehyksen alle); sama kuva koko kohtauksen ajan (ei ilmestymistä).
 function piirraLuukkuTaso(c, K, Hm, meta, t, V) {
-  const v = K.nakyma(POSTILUUKKU.x, POSTILUUKKU.y, 1), p = K.tasolle([v[0], v[1]], D);
-  const px = (q) => [Hm.x + q[0] * H, Hm.y - q[1] * H];
+  const v = K.nakyma(SLOT.x, SLOT.y, 1), kk = v[2] / K.nakyma(0, 0, D)[2];   // kk: oven yksikkö -> hahmotason px
+  // sauma K20:een: katu.js piirtää saman levyn samassa koossa ja paikassa (38 x 19, keskipiste POSTILUUKKU + (4, -2)); levy ei kasva
+  const mm = 1, p0 = K.tasolle([v[0], v[1]], D);
+  const p = [p0[0] - 4 * kk * (1 - mm), p0[1] + 2 * kk * (1 - mm)], sx = lerp(30 / 38, 1, mm), sy = lerp(8 / 19, 1, mm);
+  const px = (q) => [Hm.x + q[0] * HK / 7.5, Hm.y - q[1] * HK / 7.5];
+  const H = PLEVY / 1.6 * kk;                                       // levyn mitta (1.6 H = levyn leveys) skaalautuu oven mukana
   const hx = (u) => p[0] + u * H, hy = (w) => p[1] - w * H;      // u, w: pään mittoja luukun keskeltä
   const OL = -0.6, OR = 0.6, OT = 0.26, OB = -0.26;
-  c.save();
+  c.save(); c.translate(p[0], p[1]); c.scale(sx, sy); c.translate(-p[0], -p[1]);
   // levy: messinki, vino reunavalo ylhäällä vasemmalla (kuu), varjo alhaalla oikealla
   const g = c.createLinearGradient(hx(-0.8), hy(0.4), hx(0.8), hy(-0.4));
   g.addColorStop(0, '#D9BC72'); g.addColorStop(0.5, '#BFA05A'); g.addColorStop(1, '#8F7440');

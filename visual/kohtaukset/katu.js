@@ -235,9 +235,15 @@ function ovi(c, H, T) {
     c.strokeRect(x - w / 2 + lw * 0.14, y0 + 12, lw * 0.72, h * 0.36); c.strokeRect(x - w / 2 + lw * 0.14, y0 + h * 0.52, lw * 0.72, h * 0.4);
   }
   if (H.kortin) {   // postiluukku messinkiä
-    suorak(c, POSTILUUKKU.x - 15, POSTILUUKKU.y - 4, 30, 8, P.messinki);
-    const lapa = clamp(T.luukku || 0, 0, 1);
-    suorak(c, POSTILUUKKU.x - 15, POSTILUUKKU.y - 4 - 3 * lapa, 30, 3, sek(P.messinki, '#7C6638', lapa));
+    // sama esine kuin K21:n lähikuvan levy (k21.js piirraLuukkuTaso): levy 38 x 19 oven yksikköä, keskipiste POSTILUUKKU + (4, -2), aukko ja läppä
+    const lx = POSTILUUKKU.x + 4, ly = POSTILUUKKU.y - 2, LH = 38 / 1.6;
+    const lg = c.createLinearGradient(lx - 19, ly - 9.5, lx + 19, ly + 9.5);
+    lg.addColorStop(0, '#D9BC72'); lg.addColorStop(0.5, '#BFA05A'); lg.addColorStop(1, '#8F7440');
+    c.fillStyle = lg; c.fillRect(lx - 19, ly - 9.5, 38, 19);
+    const lapa = clamp(T.luukku || 0, 0, 1), aw = 1.2 * LH, ah = 0.52 * LH;
+    suorak(c, lx - aw / 2, ly - ah / 2, aw, ah, '#10142A');
+    suorak(c, lx - aw / 2, ly - ah / 2, aw, ah * (1 - 0.86 * lapa), '#C5A760');
+    suorak(c, lx - aw / 2, ly - ah / 2, aw, 0.03 * LH, '#7A6334');
   }
   if (!auki) { c.fillStyle = P.messinki; c.beginPath(); c.arc(x + w / 2 - 10, y0 + h * 0.52, 3.5, 0, 6.3); c.fill(); }
 }

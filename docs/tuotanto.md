@@ -1134,3 +1134,7 @@ pudotus = Nikon "nykii maata kohden"); varjo lähtee jaloista kuusta poispäin j
 EI vielä hyvä: arkki_03 rivit 2–3 hän seisoo n. 3,5 s lähes samassa asennossa kortin lentäessä yllä; samassa jaksossa maa on kuvan alareunan alla tai musta,
 joten hän seisoo tyhjän päällä ilman varjoa; yksi kirkkaan valkoinen soikio maassa (tiheä_käännös oikea reuna) näyttää lautaselta; kortin pyöreä varjo ei
 seuraa kuun suuntaa; ankkuritaulukon kommentit vanhat. Liikkeenä katsomatta (vedos 2).
+- **K21 postiluukku, sauma (tuottaja korjasi itse ja katsoi runs/kortti/k2021p27/levy3_nelja.jpg):** rakentajan ratkaisu (levy kasvaa 7 s aikana) hylätty: esine ei saa
+  kasvaa. `katu.js` piirtää nyt saman messinkilevyn (38 x 19 oven yksikköä, aukko ja läppä) samaan paikkaan kuin `k21.js`:n lähikuvataso; K20:n viimeinen ja K21:n
+  ensimmäinen kuva ovat levyn osalta samat, ja suhde oveen on sama istumakuvassa ja luukulla. Vaikuttaa myös K18–K19:n oveen (sama levy). K21:n rivit [x] kirjoittaminen,
+  [x] luukkuele, [x] ei reunusta/tekstiä. Liikkeenä katsomatta (vedos 2).
