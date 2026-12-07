@@ -1143,3 +1143,9 @@ seuraa kuun suuntaa; ankkuritaulukon kommentit vanhat. Liikkeenä katsomatta (ve
   loppuun asti, tie jatkuva, etualan rungot poissa (hän ei peity), väri liukuu K02:n roosasta päivään usean sekunnin aikana, lopussa hän jarruttaa, laskee jalan,
   varjostaa silmiään ja taluttaa pyörän K04-saumaan. Jää pientä: loppu n. 63–68 s rauhallinen ja hahmo n. 1/3 kuvasta; auringon ajelehtiminen. Korjauslistan
   K03-rivit [x]. Liikkeenä katsomatta (vedos 2).
+
+### K19 P27-korjaus (tuottaja katsoi 7.12.: runs/kortti/k19p27/arkki_02, huuto_tiheä.jpg, still_huuto_ff013.png): HYVÄKSYTTY
+Nähty: puhelinlangat ja tolpat poissa (ohitettu k19.js:ssä; katu.js ennallaan); entiset lankacuet siirretty: aksentti_A_058 → ylimmän revontuliverhon laskos syttyy,
+aksentti_A_061 → lippu paukahtaa. Huuto: suu on täysin auki `tasanne_ff_013.alku`ssa (695,25 s; ennen 695,50 s, ja avautuminen alkoi jo 694,90 s), sitä ennen
+sisäänhengitys ja vartalon lataus taakse. Revontulet, punainen ja ilmeet ennallaan. Korjauslistan K19-rivit [x]. Tarkistettava täydellä nopeudella vedoksesta 2:
+arkki_02 rivit 2–3 hän on ovella leveässä kuvassa n. 4–5 s pienin liikkein.
