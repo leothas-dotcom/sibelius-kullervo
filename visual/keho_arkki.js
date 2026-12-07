@@ -8,11 +8,12 @@
 //    (ympyrä = palautettu suun kohta)
 //    k7 toiminta-asennot, kaksi vaihetta vierekkäin: 19 pyöräily, 20 kirves, 21 soutu, 22 tasapaino, 23 kämmen, 24 kortti,
 //    25 pyöräilyn poljinkierros 8 vaihetta pienenä + pyörä ilman ajajaa
-import { piirraKeho, ASENNOT, kavely, KEHOVARIT, TOIMINNOT, piirraPyora } from './keho.js';
+//    26 käsiarkki (v3): muodot 0..6 + kynäote neljästä suunnasta, 27 sama pienenä hahmon koossa, 28-30 kirjoitus (K21) vaiheittain
+import { piirraKeho, ASENNOT, kavely, KEHOVARIT, TOIMINNOT, piirraPyora, piirraKasi, kirjoitusRivit } from './keho.js';
 
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-window.duration = 26;
+window.duration = 32;
 window.contextOk = () => true;
 const TAUSTA = KEHOVARIT.tausta, MUSTE = KEHOVARIT.viiva;
 
@@ -184,6 +185,32 @@ function arkkiPoljin() {
   piirraKeho(ctx, { x: 1400, y: 980, korkeus: 400, asento: T.pyoraily(0.6, { irti: 0.5 }), suunta: -1 });
   label('suunta -1, irti 0,5', 1400, 1040, 22);
 }
+// käsiarkki: sarakkeet = muodot 0..6 + kynäote, rivit = lähikäsi (oikea) kämmenselkä / pikkusormen puoli / peukalon puoli / kämmen
+function arkkiKadet(Hk) {
+  const nimet = ['0 rento', '1 nyrkki', '2 ote', '3 kantaa', '4 auki', '5 lattea', '6 sormenpäät', 'kynäote'];
+  const rivit = [[0, 'kämmenselkä (kierto 0)'], [-90, 'pikkusormen puoli (-90)'], [-60, 'kirjoitus (-60)'], [90, 'peukalon puoli (90)'], [180, 'kämmen (180)']];
+  rivit.forEach(([kierto, rn], r) => {
+    nimet.forEach((nm, i) => {
+      const x = 60 + i * 232, y = 150 + r * 200;
+      piirraKasi(ctx, { ranne: [x, y], suunta: [1, 0], H: Hk, muoto: i < 7 ? i : 0, kyna: i === 7 ? 1 : 0, kierto, puoli: 'E' });
+      if (r === 0) label(nm, x + 80, 40, 20);
+    });
+    label(rn, 1790, 150 + r * 200 + 70, 15);
+  });
+}
+function korttiKuvaArkki(rivi) {
+  return (cx, w, h) => {
+    cx.fillStyle = '#F5F0E6'; cx.fillRect(0, 0, w, h);
+    cx.strokeStyle = 'rgba(70,86,128,0.7)'; cx.lineWidth = Math.max(0.8, h * 0.035); cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (const pts of kirjoitusRivit(rivi)) { cx.beginPath(); pts.forEach(([u, v], i) => { const xx = u * w, yy = (1 - v) * h; if (i) cx.lineTo(xx, yy); else cx.moveTo(xx, yy); }); cx.stroke(); }
+  };
+}
+function arkkiKirjoitus(r, kor = 900, y0 = 1040) {
+  r.forEach(([p, t, cx]) => {
+    piirraKeho(ctx, { x: cx, y: y0, korkeus: kor, asento: TOIMINNOT.kirjoitus(p), suunta: 1, talvi: 1, korttiKuva: korttiKuvaArkki(p.rivi || 0) });
+    label(t, cx + 60, 40, 22);
+  });
+}
 window.seek = (t) => {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const n = Math.floor(t);
@@ -213,6 +240,12 @@ window.seek = (t) => {
   else if (n === 23) arkkiToiminta([[T.kammen(0.4), 'kämmen vaihe 0,4', 620], [T.kammen(1), 'kämmen vaihe 1', 1300]]);
   else if (n === 24) arkkiToiminta([[T.kortti(1), 'kortti seisoo', 520], [T.kortti(1, { istuu: 1 }), 'kortti istuu', 1400]]);
   else if (n === 25) arkkiPoljin();
+  else if (n === 26) arkkiKadet(190);
+  else if (n === 27) arkkiKadet(46);
+  else if (n === 28) arkkiKirjoitus([[{ esiin: 0 }, 'esiin 0', 180], [{ esiin: 0.42 }, 'esiin 0,42 (povi)', 620], [{ esiin: 0.75 }, 'esiin 0,75', 1060], [{ esiin: 1, kyna: 0 }, 'esiin 1', 1500]], 700, 1000);
+  else if (n === 29) arkkiKirjoitus([[{ kyna: 0.45 }, 'kynä 0,45 (tasku)', 180], [{ kyna: 0.75 }, 'kynä 0,75', 620], [{ kyna: 1, rivi: 0.1 }, 'rivi 0,1', 1060], [{ kyna: 1, rivi: 2.7 }, 'rivi 2,7', 1500]], 700, 1000);
+  else if (n === 30) arkkiKirjoitus([[{ rivi: 1.4 }, 'kirjoittaa, rivi 1,4', 200], [{ rivi: 3.2, katse: 1, irti: 1 }, 'katse ylös, kärki irti', 1150]], 1300, 1250);
+  else if (n === 31) arkkiKirjoitus([[{ rivi: 4.6, pois: 0.5 }, 'pois 0,5 (tasku)', 180], [{ rivi: 4.6, pois: 0.8 }, 'pois 0,8', 620], [{ rivi: 4.6, pois: 1 }, 'pois 1', 1060], [{ rivi: 0.6 }, 'rivi 0,6', 1500]], 700, 1000);
   else arkkiA({ luut: true });
   return true;
 };

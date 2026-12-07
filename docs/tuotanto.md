@@ -1496,3 +1496,14 @@ Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa l�
 4. Rigin käsi on litteä (neljä sormea yhtenä nippuna, peukalo läppänä). Niko: peukalot väärin. Tämä on P43/2:n ydin ja yhä tekemättä.
 5. Päätetty K21:een (ohjaaja + kriitikko + Niko): kädet toimimaan JA kasvolähikuva tauolle (hiljaisuus_009); ei lähikuvaa kortista (P27).
 6. Työtapa, joka petti tässä istunnossa: asentoa haettiin kokeilemalla renderi kerrallaan ja Niko näki välivaiheet. Oikea järjestys: lue rigin ohje, mieti asento loppuun, tee se rigin yhteisenä toimintona, tarkasta erillisellä asentoarkilla, vasta sitten kohtaukseen.
+
+### P46 · K21 kirjoitus: käsi rigiin, vasen käsivarsi (Niko 8.12.2026, sanatarkasti, työn aikana)
+- "Olemme tuskailleet kirjeenkirjoituskohtauksen kanssa. Katso viimeisistä rendereistä, mikä siinä on vikana ja korjaa. Sitten katso projektin muut tiedostot, mun antama palaute, ja katso onko ne kunnossa. Sitten kun ne on korjattu, tehdään viimeistelty vedos. Haluaisin että tämä postikortti-teema saataisiin aamulla julkaistavaan kuntoon [...] ongelmatapauksissa lue uudelleen taustamateriaali, ja kysy ohjaajan mielipidettä"
+- "Siis ei. Miten tuo vasen käsi on edelleen kaiken päällä?"
+- "EI SIIS KÄSIVARSI!!! MITEN ET VOI TAJUTA ETTÄ TUO NÄYTTÄÄ IHAN KAUHEALTA"
+- "Suomeksi käsi= hand + arm"
+- "sinä mietit vaan handia. minä puhun ARMISTA eli KÄSIVARRESTA!!!!"
+- Oppi: kun Niko sanoo "käsi", hän tarkoittaa koko raajaa (käsivarsi + kämmen). Kaukaisempi käsivarsi kuuluu vartalon TAAKSE (zT pieni), ei rinnan ja huivin eteen.
+- Tehty `keho.js` (yhteinen rigi, koskee kaikkia kohtauksia): (1) käsi v3: kolmiulotteinen käsi (neljä sormea, kolme niveltä kussakin, peukalo hangasta), piirretään projektiona, joten kämmenselkä, kämmen ja sivuprofiili ovat sama käsi ja peukalo on aina oikealla puolella (P43/2); pienessä koossa sormien omat viivat häipyvät ja käsi on yksi siluetti. Uudet avaimet `kKiertoE/T` (astetta), `kynaMitta`, muoto 6 (sormenpäät); `olkaTx` ja `peukaloPiilo` poistettu. (2) `TOIMINNOT.kirjoitus({pohja, esiin, kyna, rivi, irti, katse, pois})`: kortti lähemmällä reidellä, lähikäsi kirjoittaa kynä otteessa, kaukokäsi pitää korttia kaukoreunasta ja sen käsivarsi on vartalon takana; `kirjoitusRivit(rivi)` antaa saman jäljen kortin kuvaan. (3) vapaa kortti (`korttiVapaa`, `korttiO/Ax/Sy`).
+- Tehty `k21.js`: kohtaus ei enää rakenna kirjoituskäsiä itse, vaan antaa toiminnolle vaiheet cueista (esiin ja kynä aihe_F_4:n aikana, rivit äänekkyydestä portin läpi, pois paateema_hyppy_5:n puolivälistä). Arkit: `keho_arkki` t 26–31 (`runs/kortti/p46/`).
+- "NONIIN!!! KIITOS! MITEN TÄMÄ OLI NÄIN VAIKEAA?" (vasen käsivarsi vartalon takana: HYVÄKSYTTY suunta, `runs/kortti/p46/z2.png`)
