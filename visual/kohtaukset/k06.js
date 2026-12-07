@@ -165,13 +165,32 @@ function hahmo(t, V) {
     const e = smooth(tOut, tLand, t), x = lerp(boatX(tOut, V) + 5, 1215, e);
     return { x, y: lerp(WL - 2, GY - 8, smooth(tOut + 1.2, tLand - 0.5, t)), s: 1, ase: kavely((x - XB0) / STRIDE), varjo: 0.5 * smooth(tLand - 1.5, tLand, t), kuva: 'kavely', koysi: true };
   }
-  // 7. vetää viimeiset, tolppa, katsoo käsiään (kammen), kumartuu, asettaa, nousee, kämmenet
+  // 7. polvillaan (pieni teko: kädet vetävät kappaleita itseään kohti a13..a14), nousu a14 -> d12+0.3 (>= 1,2 s, jatkuva), sitten käsi ojoon, kämmenet
   const xL = 1215;
-  const oja = smooth(V.a14 + 0.2, V.a14 + 1.0, t);                   // 0 -> 1 kämmenet
-  const kumpu = smooth(V.a14 + 0.9, V.d12 - 0.05, t) * (1 - smooth(V.k15 + 0.3, V.k15 + 1.8, t));   // kumartuminen
-  const kammen = TOIMINNOT.kammen(Math.max(oja * (1 - kumpu), smooth(V.k15 + 0.8, V.k15 + 2.2, t)));
-  const kum = ASENNOT.kumartuu;
-  let ase = kumpu > 0.001 ? sekoitaAsento(kammen, kum, kumpu) : kammen;
+  const tUp0 = V.a14, tUp1 = V.d12 + 0.3;                              // nousun alku (tolppa katkeaa) ja loppu (seisoo)
+  const nous = smooth(tUp0, tUp1, t);                                  // 0 -> 1, S-käyrä: lähtee hitaasti ja pysähtyy pehmeästi
+  const kokoa = smooth(V.a13 + 0.15, V.a14 - 0.1, t);                  // kädet kokoavat (a13 -> a14)
+  const hengi = clamp((V.taso(t) - 0.4) / 0.4, 0, 1);                  // hengitys: orkesteri_aanekkyys
+  const kum = { ...ASENNOT.kumartuu, ikE: [lerp(1.0, 0.72, kokoa), 0.12, 92, 1], ikT: [lerp(1.15, 0.88, kokoa), 0.12, 92, 1],
+    s1: ASENNOT.kumartuu.s1 + 5 * hengi - 6 * kokoa, paa: ASENNOT.kumartuu.paa - 8 * kokoa };
+  const oja = Math.max(smooth(tUp1 - 0.15, tUp1 + 0.75, t), smooth(V.k15 + 0.8, V.k15 + 2.2, t));   // käsi ojoon vasta seisten
+  const pysty = TOIMINNOT.kammen(oja);
+  let ase;
+  if (nous <= 0) ase = kum;
+  else if (nous >= 1) ase = pysty;
+  else {
+    // kumartuu -> kantapäillä -> polvillaan -> pysty (paloittain lineaarinen, globaali S-käyrä antaa inertian)
+    const ik = (a, b2, k, key) => {
+      const ia = a[key], ib = b2[key];
+      if (ia[3] >= 1 && ib[3] >= 1) return ia.map((v, i) => lerp(v, ib[i], k));
+      const base = ia[3] >= ib[3] ? ia : ib;
+      return [base[0], base[1], base[2], lerp(ia[3], ib[3], k)];
+    };
+    const seg = [kum, ASENNOT.kantapailla, ASENNOT.polvillaan, pysty];
+    const w = nous * 3, i = Math.min(2, Math.floor(w)), k = w - i;
+    ase = sekoitaAsento(seg[i], seg[i + 1], k);
+    ase.ikE = ik(seg[i], seg[i + 1], k, 'ikE'); ase.ikT = ik(seg[i], seg[i + 1], k, 'ikT');
+  }
   const k5 = smooth(V.b52 - 0.2, V.b52 + 0.8, t);
   if (k5 > 0) ase = { ...ase, kE: lerp(ase.kE, 4, k5) };
   return { x: xL, y: GY - 8, s: -1, ase, varjo: 0.55, kuva: 'kammen' };
