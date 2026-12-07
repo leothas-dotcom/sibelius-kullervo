@@ -132,6 +132,14 @@ const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 
 const rgba = (a, b, k, al) => `rgba(${Math.round(lerp(a[0], b[0], k))},${Math.round(lerp(a[1], b[1], k))},${Math.round(lerp(a[2], b[2], k))},${al})`;
 
 // pehmeä läpikuultava höyry- tai savukasa: säteittäinen liukuväri (matala alfa, reunat häipyvät), vaakasuora/pystysuora venytys
+// valo esinekohtaisesti auringon paikasta (13b): esine auringon vasemmalla -> varjo vasemmalle alas, oikealla -> oikealle alas, suoraan alla -> suoraan alas (kohti katsojaa).
+// x = esineen kuvakoordinaatti (oletuskameralla sama kuin ruutu-x, joten ei riipu kamerasta). Palauttaa palautusfunktion; käyttö: const pala = valoPaikalle(K, x); ...; pala();
+function valoPaikalle(K, x) {
+  const s = clamp((AURINKO[0] - x) / 450, -1, 1), v = K.valo, vanha = { kohti: v.kohti, heitto: v.heitto };
+  const l = Math.hypot(0.88 * s, -0.42);
+  v.kohti = [0.88 * s / l, -0.42 / l]; v.heitto = [-0.45 * s, 0.22];
+  return () => { v.kohti = vanha.kohti; v.heitto = vanha.heitto; };
+}
 function pehmeaPilvi(c, x, y, rx, ry, vari, a) {
   if (a < 0.004 || rx < 1) return;
   c.save(); c.translate(x, y); c.scale(1, ry / rx);
@@ -402,20 +410,23 @@ export function teeSauna(M) {
 
   function sauna(c, K, t, V, o) {
     const { x, w, h } = SAUNA, yb = o.yb;
+    const rs = AURINKO[0] < x ? -1 : 1;   // aurinko saunan vasemmalla (-1): reunavalo vasempaan reunaan ja vasempaan lappeeseen
+    const pala = W ? null : valoPaikalle(K, x);
     if (!W) K.heittoVarjo(c, { x, y: yb, voima: 0.8, kehys: [x - w / 2 - 20, yb - h - 100, x + w / 2 + 20, yb], leike: (cc) => cc.rect(-3000, yb - 1000, 9000, 1010) }, (b) => {   // heittovarjo rannan maahan (ei veteen), ennen saunaa
       b.fillRect(x - w / 2, yb - h, w, h);
       b.beginPath(); b.moveTo(x - w / 2 - 14, yb - h + 4); b.lineTo(x - w * 0.18, yb - h - 46); b.lineTo(x + w * 0.18, yb - h - 46); b.lineTo(x + w / 2 + 14, yb - h + 4); b.closePath(); b.fill();
       b.fillRect(x + w * 0.02, yb - h - 94, 28, 56);
     });
+    if (pala) pala();
     // heijastus
     c.save(); c.globalAlpha = 0.22; c.fillStyle = P.saunaV; c.fillRect(x - w / 2, yb + 2, w, h * 0.5); c.restore();
     // seinä (varjopuoli vasemmalla: aurinko oikealla), ovi, ikkuna
     c.fillStyle = P.sauna; c.fillRect(x - w / 2, yb - h, w, h);
-    c.fillStyle = P.saunaV; c.fillRect(x - w / 2, yb - h, w * 0.18, h);
+    c.fillStyle = P.saunaV; if (!W && rs < 0) c.fillRect(x + w / 2 - w * 0.18, yb - h, w * 0.18, h); else c.fillRect(x - w / 2, yb - h, w * 0.18, h);   // varjopuoli auringosta poispäin
     c.fillStyle = P.saunaV; for (let i = 1; i < 6; i++) c.fillRect(x - w / 2, yb - h + i * h / 6, w, 2);
     if (!W) {   // vastavalo: aurinko on saunan takana, katsojaan päin oleva seinä on varjossa; ohut lämmin reunavalo auringon puolella (oikea reuna)
       c.fillStyle = 'rgba(35,64,63,0.38)'; c.fillRect(x - w / 2, yb - h, w, h);
-      c.fillStyle = 'rgba(255,214,140,0.7)'; c.fillRect(x + w / 2 - 3, yb - h, 3, h);
+      c.fillStyle = 'rgba(255,214,140,0.7)'; c.fillRect(rs < 0 ? x - w / 2 : x + w / 2 - 3, yb - h, 3, h);
     }
     c.fillStyle = P.ovi; c.fillRect(o.ovi[0] - 17, yb - 78, 34, 78);
     const lamp = o.lamp ?? 0;
@@ -426,7 +437,11 @@ export function teeSauna(M) {
     // katto
     c.fillStyle = P.katto; c.beginPath(); c.moveTo(x - w / 2 - 14, yb - h + 4); c.lineTo(x - w * 0.18, yb - h - 46); c.lineTo(x + w * 0.18, yb - h - 46); c.lineTo(x + w / 2 + 14, yb - h + 4); c.closePath(); c.fill();
     c.fillStyle = P.kattoV; c.beginPath(); c.moveTo(x + w * 0.18, yb - h - 46); c.lineTo(x + w / 2 + 14, yb - h + 4); c.lineTo(x + w * 0.3, yb - h + 4); c.lineTo(x + w * 0.1, yb - h - 46); c.closePath(); c.fill();
-    if (!W) { c.strokeStyle = 'rgba(255,214,140,0.75)'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + w * 0.18, yb - h - 46); c.lineTo(x + w / 2 + 14, yb - h + 4); c.stroke(); }   // reunavalo katon auringon puolella
+    if (!W && rs < 0) {   // aurinko vasemmalla: vasen lappe valoisa, oikea tumma
+      c.fillStyle = P.katto; c.beginPath(); c.moveTo(x + w * 0.18, yb - h - 46); c.lineTo(x + w / 2 + 14, yb - h + 4); c.lineTo(x + w * 0.3, yb - h + 4); c.lineTo(x + w * 0.1, yb - h - 46); c.closePath(); c.fill();
+      c.fillStyle = P.kattoV; c.beginPath(); c.moveTo(x - w * 0.18, yb - h - 46); c.lineTo(x - w / 2 - 14, yb - h + 4); c.lineTo(x - w * 0.3 - 6, yb - h + 4); c.lineTo(x - w * 0.1, yb - h - 46); c.closePath(); c.fill();
+    }
+    if (!W) { c.strokeStyle = 'rgba(255,214,140,0.75)'; c.lineWidth = 2.4; c.beginPath(); if (rs < 0) { c.moveTo(x - w * 0.18, yb - h - 46); c.lineTo(x - w / 2 - 14, yb - h + 4); } else { c.moveTo(x + w * 0.18, yb - h - 46); c.lineTo(x + w / 2 + 14, yb - h + 4); } c.stroke(); }   // reunavalo katon auringon puolella
     // piippu
     c.fillStyle = P.saunaV; c.fillRect(x + w * 0.02, yb - h - 90, 22, 56);
     c.fillStyle = P.katto; c.fillRect(x + w * 0.02 - 3, yb - h - 94, 28, 7);
@@ -469,10 +484,12 @@ export function teeSauna(M) {
 
   function lahja(c, t, V, K) {    // penkki laiturin tyvellä: leipä ja pyyhe (hänen selkänsä takana alusta asti)
     const top = BENTOP, yb = top - 5;
+    const pg = valoPaikalle(K, GX);
     K.heittoVarjo(c, { x: GX, y: DECK - 2, voima: 0.8, kehys: [GX - 60, top - 14, GX + 60, DECK - 2], leike: laituriMaa }, (b) => {   // penkin varjo laiturin kanteen (ei veteen), ennen penkkiä
       b.fillRect(GX - 52, top - 3, 104, 11); b.fillRect(GX - 42, top + 4, 6, DECK - 2 - top - 4); b.fillRect(GX + 36, top + 4, 6, DECK - 2 - top - 4);
       b.beginPath(); b.ellipse(GX - 16, yb - 6, 22, 11, 0, Math.PI, 0); b.lineTo(GX + 6, yb + 2); b.lineTo(GX - 38, yb + 2); b.closePath(); b.fill();
     });
+    pg();
     c.fillStyle = P.tolppa; c.fillRect(GX - 42, top + 4, 6, DECK - 2 - top - 4); c.fillRect(GX + 36, top + 4, 6, DECK - 2 - top - 4);
     c.fillRect(GX - 42, DECK - 2 - 0.7 * H, 84, 4);
     c.fillStyle = P.sivu; c.fillRect(GX - 52, top, 104, 8); c.fillStyle = P.kansi; c.fillRect(GX - 52, top - 3, 104, 5); c.fillStyle = P.kansiV; c.fillRect(GX - 52, top + 4, 104, 2);
@@ -541,18 +558,22 @@ export function teeSauna(M) {
         c.save(); c.globalAlpha = 0.5 * hehku; c.fillStyle = rgb(KYLMA, LAMMIN, kl); c.beginPath(); c.ellipse(1250, yb + 10, 250, 15, 0, 0, 7); c.fill();
         c.globalAlpha = 0.3 * hehku; c.beginPath(); c.ellipse(1250, yb + 6, 130, 8, 0, 0, 7); c.fill(); c.restore();
       }
-      if (!W) {   // heittovarjot rannan maahan ennen puita (13b): kuuset kolmioina, koivun runko ja lehtilohkot
+      const valoKuusi = (tx) => (W ? () => {} : valoPaikalle(K, tx));
+      if (!W) {   // heittovarjot rannan maahan ennen puita (13b): kuuset kolmioina, koivun runko ja lehtilohkot; valo puukohtaisesti auringon paikasta
         const maaR = (cc) => cc.rect(-3000, yb - 1000, 9000, 1010);
-        for (const [tx, th] of [[1160, 160], [1225, 118]]) K.heittoVarjo(c, { x: tx, y: yb + 2, voima: 0.8, kehys: [tx - th * 0.2, yb - th - 4, tx + th * 0.2, yb + 2], leike: maaR }, (b) => { b.beginPath(); b.moveTo(tx, yb + 2 - th); b.lineTo(tx + th * 0.16, yb + 2 - th * 0.08); b.lineTo(tx - th * 0.16, yb + 2 - th * 0.08); b.closePath(); b.fill(); });
+        for (const [tx, th] of [[1160, 160], [1225, 118]]) { const pv = valoPaikalle(K, tx); K.heittoVarjo(c, { x: tx, y: yb + 2, voima: 0.8, kehys: [tx - th * 0.2, yb - th - 4, tx + th * 0.2, yb + 2], leike: maaR }, (b) => { b.beginPath(); b.moveTo(tx, yb + 2 - th); b.lineTo(tx + th * 0.16, yb + 2 - th * 0.08); b.lineTo(tx - th * 0.16, yb + 2 - th * 0.08); b.closePath(); b.fill(); }); pv(); }
         const bh = 250, bk = (hash(2) - 0.5) * 0.1 * bh, btw = tuuliK(0.7) * 0.5 * 0.03 * bh, brw = bh * 0.028, bX = (u) => 1700 + bk * Math.sin(u * 2.2) + btw * u * u;
+        const pvB = valoPaikalle(K, 1700);
         K.heittoVarjo(c, { x: 1700, y: yb + 2, voima: 0.8, kehys: [1700 - 90, yb - bh - 30, 1700 + 90, yb + 2], leike: maaR }, (b) => {
           b.beginPath(); b.moveTo(bX(0) - brw, yb + 2); for (let u = 0; u <= 1.001; u += 0.1) b.lineTo(bX(u) - brw * (1 - 0.7 * u), yb + 2 - u * bh); for (let u = 1; u >= -0.001; u -= 0.1) b.lineTo(bX(u) + brw * (1 - 0.7 * u), yb + 2 - u * bh); b.closePath(); b.fill();
           for (let i = 0; i < 16; i++) { const u = 0.42 + 0.58 * hash(2 * 17 + i), sd = i % 2 ? 1 : -1, l = bh * (0.07 + 0.08 * hash(2 * 19 + i)), ex = bX(u) + sd * l, ey = yb + 2 - u * bh + l * 0.55; b.beginPath(); b.ellipse(ex, ey, l * 0.32, l * 0.45, 0, 0, 7); b.fill(); }
         });
+        pvB();
       }
-      K.kuusi(c, { x: 1160, y: yb + 2, h: 160, siemen: 5, vari: P.metsa, valoVari: P.metsaV, tuuli: tuuliK(1) * 0.3 });
-      K.kuusi(c, { x: 1225, y: yb + 2, h: 118, siemen: 7, vari: P.metsa, valoVari: P.metsaV, tuuli: tuuliK(1.2) * 0.3 });
-      K.koivu(c, { x: 1700, y: yb + 2, h: 250, siemen: 2, tuuli: tuuliK(0.7) * 0.5, runko: P.koivu, runkoV: P.koivuV, laikku: P.laikku, lehti: P.lehti, lehtiValo: P.lehtiValo });
+      { const p1 = valoKuusi(1160); K.kuusi(c, { x: 1160, y: yb + 2, h: 160, siemen: 5, vari: P.metsa, valoVari: P.metsaV, tuuli: tuuliK(1) * 0.3 }); p1(); }
+      { const p2 = valoKuusi(1225); K.kuusi(c, { x: 1225, y: yb + 2, h: 118, siemen: 7, vari: P.metsa, valoVari: P.metsaV, tuuli: tuuliK(1.2) * 0.3 }); p2(); }
+      const p3 = valoKuusi(1700);
+      K.koivu(c, { x: 1700, y: yb + 2, h: 250, siemen: 2, tuuli: tuuliK(0.7) * 0.5, runko: P.koivu, runkoV: P.koivuV, laikku: P.laikku, lehti: P.lehti, lehtiValo: P.lehtiValo }); p3();
       const lamp = W ? smooth(V.tSytty + 2, V.tSytty + 6, t) : smooth(V.tVaikenee, V.tVaikenee + 0.35, t);
       const ovi = [SAUNA.x - SAUNA.w * 0.28, 0];
       const piippu = sauna(c, K, t, V, { yb, ovi, lamp });
@@ -607,7 +628,7 @@ export function teeSauna(M) {
       c.fillStyle = P.kansiV; c.fillRect(x0, DECK + 6, kX - x0, 3);
       if (W) { c.fillStyle = P.lumi; c.fillRect(x0, DECK - 6, kX - x0, 6); c.fillStyle = P.lumiV; c.fillRect(x0, DECK - 1, kX - x0, 2); }
       // laiturin pään tolppa ja köysi
-      if (!W) K.heittoVarjo(c, { x: kX, y: DECK - 2, voima: 0.8, kehys: [kX - 40, DECK - 30, kX + 10, DECK - 2], leike: laituriMaa }, (b) => b.fillRect(kX - 9, DECK - 24, 12, 22));   // tolpan varjo laiturin kanteen
+      if (!W) { const pk = valoPaikalle(K, kX); K.heittoVarjo(c, { x: kX, y: DECK - 2, voima: 0.8, kehys: [kX - 40, DECK - 30, kX + 10, DECK - 2], leike: laituriMaa }, (b) => b.fillRect(kX - 9, DECK - 24, 12, 22)); pk(); }   // tolpan varjo laiturin kanteen
       c.fillStyle = P.tolppa; c.fillRect(kX - 9, DECK - 24, 12, 44);
       if (W) { c.fillStyle = P.lumi; c.fillRect(kX - 10, DECK - 30, 14, 8); }
       if (!W) {
@@ -622,8 +643,10 @@ export function teeSauna(M) {
       else if (T) {
         const kuiva = 1 - 0.85 * V.markaa(t);
         // heittovarjo laiturin kanteen (maa = kannen pinta, myös istuessa; jalat reunan yli eivät heitä varjoa kanteen); ei kontaktikiekkoa veden päälle
+        const ph = valoPaikalle(K, T.x);   // hahmon valo ja varjo auringon paikasta hänen x:llään (kävellessä jatkuva)
         K.heittoVarjo(c, { x: T.x, y: DECK - 2, kehys: [T.x - 330, DECK - 2 - 1.4 * FIG.h, T.x + 330, DECK - 2 + 4 * H], leike: laituriMaa }, (b) => piirraKeho(b, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0, maa: false, talvi: 0, siluetti: '#000' }));
         K.hahmo(c, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0.06 + 0.12 * amp, tuuliHelma: 0.05, tuuliTukka: (0.04 + 0.1 * amp) * (0.15 + 0.85 * kuiva), varjoAlfa: 0, kontakti: clamp(1 - (T.y - (DECK - 2)) / 8, 0, 1) });
+        ph();
       }
       c.restore();
     });

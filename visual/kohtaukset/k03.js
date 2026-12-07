@@ -4,6 +4,7 @@
 // polkimille, kun rytmi muuttuu raskaaksi (tie nousee) -> istuu -> päästää kädet irti ja huutaa, kaiku vastaa -> jarruttaa fermaatissa
 // (takapyörän ura soraan) -> astuu pois pyörältä, varjostaa silmiä -> taluttaa pyörää eteenpäin. Ei reunuksia.
 // Käyttö: visual/index.html?kohtaus=k03
+// VALO (13b): matala aurinko järven yllä, kaukotasolla D=30 paikassa [1250,420]; valo.kohti ja valo.heitto lasketaan joka kuvassa auringon ruutupaikasta hahmoon (piirra alku).
 //
 // ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4) omilla riveillään; ankkuriton liike on poistettu.
 //   KERROS 1 PULSSI JA RYTMI                     | cue / kanava                                   | aikavakio
@@ -49,7 +50,8 @@ const ZOOM = { alku: 1.15, puoli: 7.0, kavely: 3.4, ajo: 2.0, auki: 1.85, laaja:
 const VETO = 1.6, AUKI_KESTO = 2.5, NOUSU = 4.5, SORA = 0.7, KAV_SIIRTO = 2.4, ASKEL_NOUSU = 0.9;
 const AJO_X = 760;                                            // hänen paikkansa ruudulla ajon aikana (tilaa edessä)
 const HARJU = 150;                                            // harjun korkeus (viitetaso px)
-const PUFF = 1.4, SKID = 16;                                   // pölyn ikä (s), takapään liuku (px) jarrutuksessa
+const VALO_AZ = 450, VALO_PIT = 0.707, VALO_LYHENNYS = 0.36;  // auringon sivuetäisyys (px) joka vastaa 45 asteen azimuttia; varjon maapituus; pystylyhennys (heitto [-0.5, 0.18] kun azimutti 45)
+const PUFF = 1.4, SKID = 16;                                 // pölyn ikä (s), takapään liuku (px) jarrutuksessa
 const sekoitaVari = (a, b, k) => {   // kaksi hex-väriä -> rgb-merkkijono
   const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
   return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`;
@@ -204,6 +206,15 @@ function piirra(K, t, S, V) {
   const metsaAlku = 1150;
   const metsassa = (x, D) => x > metsaAlku && x < reuna(D);
   const aurinko = [1250, 420];
+  // VALO (13b): kohti = hahmosta auringon todelliseen ruutupaikkaan (kamera huomioiden); heitto = maan tasossa auringosta poispäin
+  // (suunta = auringon asema hahmoon nähden sivusuunnassa, pituus vakio, pystysuunta lyhentynyt). Jatkuva, joka kuvassa.
+  {
+    const xb0 = V.X(t), gy0 = YT - V.E(xb0) + V.skid(t);
+    const jalat = K.nakyma(xb0, gy0, 1), rinta = K.nakyma(xb0, gy0 - HAHMO.korkeus * 0.6, 1), au = K.nakyma(aurinko[0], aurinko[1], 30);
+    const kx = au[0] - rinta[0], ky = au[1] - rinta[1], kl = Math.hypot(kx, ky) || 1, az = Math.atan2(au[0] - jalat[0], VALO_AZ);
+    K.valo.kohti = [kx / kl, ky / kl];
+    K.valo.heitto = [-VALO_PIT * Math.sin(az), VALO_PIT * Math.cos(az) * VALO_LYHENNYS];
+  }
 
   // taivas ja aurinko
   K.taso(40, (c) => {
@@ -277,13 +288,29 @@ function piirra(K, t, S, V) {
     kaista(-14, -6, P.ruohoV); kaista(-7, 19, P.tie); kaista(15, 20, P.tieV); kaista(19, 900, P.ruohoV);
     c.fillStyle = P.sora;
     for (let i = Math.floor(x0v / 23); i <= x1v / 23; i++) { const x = i * 23 + 15 * hash(i * 1.3); c.fillRect(x, yr(x) - 4 + 18 * hash(i * 2.9), 2 + 2 * hash(i), 1.5); }
-    // runkojen varjot tiellä (aurinko takaoikealla): vinot raidat metsässä
-    c.fillStyle = `rgba(46,58,68,${0.22 + 0.2 * clamp(V.jousetP(t), 0, 1)})`;
-    for (let i = Math.floor(x0v / 120) - 1; i <= Math.ceil(x1v / 120) + 1; i++) {
-      const x = i * 120 + 96 * (hash(i * 1.7 + 3) - 0.5);
-      if (!metsassa(x, 1.28) || hash(i * 5.3 + 3) > 0.9) continue;
-      const y0 = yr(x);
-      c.beginPath(); c.moveTo(x, y0 - 7); c.lineTo(x + 26, y0 - 7); c.lineTo(x - 50, y0 + 19); c.lineTo(x - 82, y0 + 19); c.fill();
+    // runkojen heittovarjot (13b): sama valo (K.valo.heitto) kuin hahmolla; kaksi lähintä männikköä (D 1,7 ja 1,28), runko tyvestä (u 0..0.62),
+    // tyvi tasolta D tien tasolle (K.nakyma + K.tasolle); vain tien ja ruohon päälle; tummuus = jouset (kuten ennen)
+    for (const [D, vali, korkeus, sd] of [[1.7, 95, 760, 2], [1.28, 120, 900, 3]]) {
+      const yb = yS(D) + 2, [a0, a1] = nakyva(D, 300), kk = (D / (D - s)) / (1.0001 / (1.0001 - s)), uPit = 0.62;
+      const tie1 = (xx) => K.tasolle(K.nakyma(xx, yb, D), 1.0001), yG = tie1(0)[1], pu = [];
+      for (let i = Math.floor(a0 / vali); i <= Math.ceil(a1 / vali); i++) {
+        const x = i * vali + vali * 0.8 * (hash(i * 1.7 + sd) - 0.5);
+        if (hash(i * 5.3 + sd) > (metsassa(x, D) ? 1 : (x < metsaAlku ? 0.12 : 0.18))) continue;
+        const hh = korkeus * (0.75 + 0.35 * hash(i * 9.1 + sd)) * kk, gx = tie1(x)[0];
+        if (gx < -400 || gx > 5e4 || !K.nakyy(D)) continue;
+        pu.push({ gx, hh, rw: hh * 0.016, kal: (hash(i + sd * 100) - 0.5) * 0.12 * hh });
+      }
+      if (!pu.length) continue;
+      const gmin = Math.min(...pu.map((p) => p.gx)) - 80, gmax = Math.max(...pu.map((p) => p.gx)) + 80, hmax = Math.max(...pu.map((p) => p.hh)) * uPit;
+      K.heittoVarjo(c, {
+        x: 0, y: yG, kehys: [gmin, yG - hmax - 4, gmax, yG], alfa: 0.42, voima: 0.55 + 0.45 * clamp(V.jousetP(t), 0, 1),
+        leike: (cc) => { cc.moveTo(xs, yr(xs) - 14); for (let x = xs; x <= x1v + dx; x += dx) cc.lineTo(x, yr(x) - 14); cc.lineTo(x1v + dx, 4000); cc.lineTo(xs, 4000); cc.closePath(); },
+      }, (b) => {
+        for (const p of pu) {
+          b.beginPath(); b.moveTo(p.gx - p.rw, yG); b.lineTo(p.gx + p.kal * uPit - p.rw * 0.63, yG - p.hh * uPit);
+          b.lineTo(p.gx + p.kal * uPit + p.rw * 0.63, yG - p.hh * uPit); b.lineTo(p.gx + p.rw, yG); b.closePath(); b.fill();
+        }
+      });
     }
     // takapyörän ura (fermaatti_002): takapyörän todellinen reitti jarrutuksen alusta tähän hetkeen
     if (t > V.f2.alku) {
@@ -364,7 +391,7 @@ function piirra(K, t, S, V) {
     // --- piirto: harjun kaltevuus kallistaa pyörää ja ajajaa kosketuskohdan ympäri ---
     const kalt = -Math.atan(V.dE(xb));
     c.save(); c.translate(xb, yr); c.rotate(kalt);
-    K.hahmo(c, { x: 0, y: 0, korkeus: h, suunta: 1, asento, tuuli: -w(0), tuuliHelma: -w(0.55), tuuliTukka: -w(0.2) });
+    K.hahmo(c, { x: 0, y: 0, korkeus: h, suunta: 1, asento, kontakti: 0, tuuli: -w(0), tuuliHelma: -w(0.55), tuuliTukka: -w(0.2) });
     c.restore();
 
     // sora ropisee ensimmäisestä polkaisusta (aksentti_A_003)
