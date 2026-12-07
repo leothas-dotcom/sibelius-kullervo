@@ -1160,3 +1160,7 @@ Korjattu ja nähty: lamppu on otsalla ja keilan kärki linssissä joka ruudussa 
 paisutukset → keila levenee, triolit → naavan säie. EI vielä hyvä: valaistut rungot näkyvät porrastettuina oransseina suorakaiteina (kolme kiilaa päällekkäin),
 kuva näyttää palkkikuviolta eikä metsältä; keilan sumu on katkonainen; hahmo ja maa ovat lähes mustia, ilme ei erotu leveässä kuvassa. Rakentaja ei katsonut
 arkkeja 3–4 eikä mitannut pysähdysten pituutta. Liikkeenä katsomatta (vedos 2).
+- **K06 jatko (runs/kortti/k06p27/arkki_04, t143.0.png, t158.0.png; tuottaja katsoi):** vene irtoaa nyt selvästi rannasta (rakentajan mittaus 1,52 veneenmittaa kivistä)
+  ja laituri liukuu ohi; nousu veneessä 1,35 s; välkkeet soikeita. EI vielä hyvä: soutajan paidan päällä on suuria valkoisia soikioita (roiskepisarat piirtyvät hahmon
+  päälle, t143); vedessä pitkät vaaleat suorakaidepalkit ennallaan; polvistuessa (t158) hän on takakenossa ilmassa polvet koukussa, kädet roikkuen, jalat pölkyn
+  takana: näyttää leijuvan. Kolmas kierros tilattu.
