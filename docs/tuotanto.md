@@ -1359,3 +1359,11 @@ Ehdotus Nikolle (ei vielä toteutettu, odottaa vastausta): tauossa musiikki pys�
 Ei ollut: hän nousi seisomaan 3 s ennen kuin vene oli rannassa ja käveli veneen yli sen vielä liikkuessa. Korjaus: `V.tSt = V.tG - 0.5`, eli hän istuu rikkinäisessä
 veneessä, kunnes keula osuu rantakiviin, nousee ja astuu keulan yli maihin. Tarkastettu: pätkä 142–154,6 s kontaktiarkista (2 ruutua/s) ja neljä täysikokoista rajausta nousun ja astumisen kohdalta.
 Auki: istuessaan 142–150 s hän vain keinuu mainingissa tynkä kädessä; reaktio veneen hajoamiseen (katse laitaan, veteen) puuttuu.
+
+### P42 (Niko 7.12.2026, ilman kuvaa)
+> "Varjot on edelleen ilmassa. Ei maassa. Korjaa varjot"
+> "Eli saitko kaikki nuo "held" viestit?"
+
+Tila: ei vielä korjattu. Viestissä ei ollut kuvaa, joten kohtaus ei ole varma. Tuottajan löydös K06:sta (151–155 s, katsottu täysikokoisena): aurinko näkyy kuvassa x 1000:ssa horisontissa,
+mutta hahmon, pölkyn ja vajan varjot lankeavat vasemmalle, vaikka ne ovat auringon oikealla puolella (pitäisi langeta oikealle eteen). Lisäksi hahmon varjo piirretään hahmon y:hyn myös
+silloin, kun hän astuu veneestä (jalat eivät ole maassa). K05:ssä sama asia on ratkaistu `valoPaikalle`-funktiolla; K06 käyttää kiinteää heittosuuntaa. Kysytty Nikolta, mitä kohtausta hän tarkoitti.
