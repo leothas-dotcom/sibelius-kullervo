@@ -884,3 +884,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K16 valo (tuottajan tarkastus 7.12., runs/kortti/k16valo t487.0, t514.0): HYVÄKSYTTY
 - Ulko: matala aurinko katon takana, seinä varjossa, hahmon, puupinon, laiturin ja rakennuksen varjot lumella samaan suuntaan (sinertävät). Sisä: ainoa valo pesän tuli; hahmo lämmin tulen puolelta, selkä ja reppu tummat, varjo lattialla tulesta poispäin. Sisäkuva on nyt kohtauksen kaunein.
 - Auki: tykkykuusilla ei varjoa lumella; ankkuritaulukko päivittämättä; hahmon seinävarjoa ei tehdä (ei tarpeen).
+
+### K17 v5 (tuottajan tarkastus 7.12., runs/kortti/k17v5 arkki0, t589.8, t613.6): POHJA HYVÄKSYTTY, v6 tarvitaan
+- Hyvää: tuisku on virtausta (vanat kolmella syvyydellä, tihenee äänekkyyden mukaan); huutoasento uhmakas (jalat leveällä, nyrkki ylhäällä, pää takana); pilleri ja keltainen ääriviiva poissa; aurinko vasta t13:n jälkeen ja varjo siitä poispäin.
+- Vikoja: (1) lumilippaharjanne on ilmassa leijuva laatta, jonka ympärillä pinottuja läpikuultavia suorakaiteita; huudossa se menee hänen nyrkkinsä ja päänsä päälle. (2) t13:n jälkeen kuvan halki kulkee kova läpikuultava kiila, laen reunassa valkoisia laatikoita ja teräviä kolmioita. (3) Tummat soikiot hangella (tunturi.js:n laikut) lukeutuvat varjoiksi. (4) Aurinko on sininen kiekko (näyttää kuulta); pitää olla kalpea lämmin talviaurinko. (5) Ankkuritaulukon otsikko v4:n.

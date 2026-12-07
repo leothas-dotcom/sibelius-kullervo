@@ -41,14 +41,14 @@
 //   tuuli loppuu kuin seinään                       | pudotus_004                                                  | 0.25 s
 // Diskreettien tekojen väli: pisin hiljainen kohta n. 3 s (fermaatti_034: nojaa tuulta vasten, pää ja kädet liikkuvat jatkuvasti).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, sekoitaAsento } from '../keho.js';
+import { ASENNOT, TOIMINNOT, sekoitaAsento, piirraKeho } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 import { piirraKortinKadet, piirraKorttiEsine, korttiKuvaKehoon, KORTTI_SUHDE } from './kortti_esine.js';
-import { maisema, hahmoX, lakiY, LAKI, PAL_TALVI, sekoitaVari } from './tunturi.js';
+import { maisema, hahmoX, lakiY, LAKI, PAL_TALVI, sekoitaVari, kaksi } from './tunturi.js';
 
 // paletti: sinisempi varjo, kontrastia; ei punaista
 const P = { ...PAL_TALVI, tunturi: '#4F6288', tunturiV: '#7F91B3', tunturiLumi: ['#8FA0BE', '#BDC9DB'], kauko: '#7283A6', kaukoV: '#B2BDD0', kaukoLumi: ['#ABB7CC', '#D3DAE6'],
-  laki: '#BAC6D9', lakiV: '#EEF2F8', kuusi: '#232B3E', kuusiV: '#C9D2E0', verho: '#D5DCE7' };
+  laki: '#BAC6D9', lakiV: '#EEF2F8', kuusi: '#232B3E', kuusiV: '#C9D2E0', verho: '#9EABC3' };
 
 const { sin, cos, exp, abs, min, max, PI, hypot, floor, sqrt, atan2 } = Math;
 const HAHMO_H = 220, PH = HAHMO_H / 7.5;
@@ -60,8 +60,8 @@ const POLLAHDYS = 2.2, SEINA = 0.25;
 const KORTTI_D = 0.0124;
 const HUUTO_ILME = { ...ILMEET.paatos, huuto: 0.85, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35, suuKaari: 0.35, kulmaKurtistus: 0.1, kulmaSisa: 0.1, luomiAukko: 0.7, katseY: -0.2, poskiJannitys: 0, alaluomiJannitys: 0, leuanTyonto: 0, nyokkays: 0 };
 const TUULI_ILME = { ...ILMEET.uhma, luomiAukko: 0.26, katseY: 0.15, alaluomiJannitys: 0.8 };
-// huuto laella: leveä asento, rintakehä auki, pää taakse, nyrkit sivuilla
-const HUUTO_P = { ...ASENNOT.leveasti, lx: -0.1, ly: 3.95, s1: -8, s2: -16, kaula: 4, paa: -20, olat: 0.5, vE: [-58, 26, 0], vT: [52, 24, 0], kE: 4, kT: 4, jE: [1.7, 0.28, 10], jT: [-1.7, 0.28, -10] };
+// huuto laella: uhma. Jalat leveästi, polvet koukussa, rintakehä auki ja eteen, pää taakse, nyrkit viistosti alas-taakse
+const HUUTO_P = { ...ASENNOT.leveasti, lx: -0.1, ly: 3.4, s1: -3, s2: -12, kaula: -2, paa: -30, olat: 0.8, olkaEteen: -0.1, vE: [-42, 30, 8], vT: [135, 55, 0], kE: 1, kT: 1, jE: [1.55, 0.28, 8], jT: [-1.55, 0.28, -8] };
 const SURU_ILME = { ...ILMEET.suru, luomiAukko: 0.22 };
 let RYTMI = null;                           // soitinryhmat_kullervo1.json (rytmin_vaihdot), ladataan alusta():ssa
 
@@ -267,8 +267,11 @@ function asento(t, V) {
   // henkäys (fermaatti_040) ja huuto (seuraava isku) -> suu kiinni seinässä (pudotus_004)
   const henk = smooth(V.fer40.alku, V.fer40.alku + 0.45, t) * (1 - smooth(V.tHuuto - 0.1, V.tHuuto + 0.2, t));
   const huuto = smooth(V.tHuuto, V.tHuuto + 0.4, t) * (1 - smooth(V.tP4 - SEINA, V.tP4, t));
-  if (henk > 0.001) a = { ...a, s1: a.s1 + 1 * henk, s2: a.s2 - 8 * henk, kaula: a.kaula - 8 * henk, paa: a.paa - 16 * henk, lx: a.lx + 0.16 * henk, ly: a.ly + 0.05 * henk };
+  if (henk > 0.001) a = { ...a, s1: a.s1 - 4 * henk, s2: a.s2 - 12 * henk, kaula: a.kaula - 8 * henk, paa: a.paa - 18 * henk, lx: a.lx + 0.2 * henk, ly: a.ly + 0.08 * henk, olat: a.olat + 0.7 * henk, vE: a.vE.map((v, i) => v + [-14, 6, 0][i] * henk), vT: a.vT.map((v, i) => v + [-14, 6, 0][i] * henk) };   // syvä sisäänhengitys: hartiat nousevat, nojaa taakse
   if (huuto > 0.001) { a = sekoitaAsento(a, HUUTO_P, huuto); const hs = V.tuuliV.paikka(t); a.paa += 2 * sin(hs * 1.3) * huuto; il = sekoitaIlme(il, HUUTO_ILME, huuto); }
+  // huudon jälkeen (pudotus_004): hartiat laskevat ja hän hengittää (korkea-kanava = höyry ja rinnan nousu)
+  { const jalk = smooth(V.tP4 - SEINA, V.tP4 + 0.8, t), hk = V.henki(t);
+    if (jalk > 0.001 && t >= V.tHuuto) a = { ...a, olat: a.olat - 0.55 * jalk + 0.3 * hk * jalk, s1: a.s1 + 7 * jalk - 3 * hk * jalk, s2: a.s2 + 6 * jalk, paa: a.paa + 10 * jalk, ly: a.ly + 0.07 * hk * jalk }; }
   a.ilme = il;
   return a;
 }
@@ -295,114 +298,215 @@ function valmisteleKamera(V, S) {
 }
 function kamera(t, S, V) { return V.kamera(t); }
 
-// ---------------- lumiliput: ylikaartuva harjan reuna; iskusta repeää kappaleiksi (lohkareet), jotka hajoavat tuuleen ----------------
-const LIPPA_ASETUS = [   // [syvyys, ruudun x-osuus iskun hetkellä, koko]; jokainen isku eri paikasta
-  [5, 0.84, 1.25], [9, 0.3, 1.2], [5, 0.16, 1.1], [9, 0.72, 1.3], [5, 0.9, 1.2], [9, 0.14, 1.1], [5, 0.5, 1.3], [9, 0.55, 1.2], [5, 0.3, 1.0], [9, 0.88, 1.2],
+// ---------------- lumilippa: sen rinteen harjan jatke, jota hän nousee. Tuulta kohti ylikaartuva terävä reuna, alapuoli sinisessä varjossa.
+// Iskusta repeää kappaleiksi (lohkareet), jotka hajoavat tuuleen; jäljelle jää tumma repeämäpinta. ----------------
+const RIDGE_D = 1.5;
+const ridgeY = (x) => 545 - 80 * (0.5 + 0.5 * sin(x * 0.0017 + 0.6)) ** 1.4 + 26 * sin(x * 0.0053 + 1.7) + 12 * sin(x * 0.013);
+const LIPPA_ASETUS = [   // [ruudun x-osuus iskun hetkellä, koko]; jokainen isku eri paikasta, hänen yläpuolellaan oikealla / edessä
+  [0.9, 1.25], [0.6, 1.15], [0.78, 1.1], [0.93, 1.3], [0.62, 1.2], [0.8, 1.15], [0.94, 1.3], [0.6, 1.2], [0.78, 1.05], [0.9, 1.2],
 ];
 function valmisteleLiput(V, S) {
   return V.iskutLiput.map((te, i) => {
-    const [D, fr, k] = LIPPA_ASETUS[i], cam = V.kamera(te), s = 1 - 1 / cam.zoom, d = D - s;
-    const x = 960 + ((fr * 1920 - 960) * d + (cam.x - 960)) / D;
-    return { D, x, y: HARJA[D](x), k, te };
+    const [fr, k] = LIPPA_ASETUS[i], cam = V.kamera(te), s = 1 - 1 / cam.zoom, d = RIDGE_D - s;
+    const x = 960 + ((fr * 1920 - 960) * d + (cam.x - 960)) / RIDGE_D;
+    return { x, y: ridgeY(x), k, te };
   });
 }
-let _prof = null;   // harjan profiili: lippa kiinnittyy oikeaan harjaviivaan
-const lippaPolku = (c, X, Y, Lw, H) => {
-  const n = 14; c.beginPath();
-  for (let i = 0; i <= n; i++) { const q = i / n, xx = X - Lw * 0.5 + Lw * q, yy = _prof(xx) - H * 1.1 * sin(PI * q ** 0.8) ** 0.8; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
-  const xr = X + Lw * 0.5; c.lineTo(xr + Lw * 0.1, _prof(xr) + H * 0.05); c.lineTo(xr - Lw * 0.06, _prof(xr) + H * 0.22);
-  for (let i = n; i >= 0; i--) { const xx = X - Lw * 0.5 + Lw * i / n; c.lineTo(xx, _prof(xx) + 5); }
-  c.closePath();
+function lippaPisteet(X, Lw, H) {   // oikea kiinnityskohta ja kärki (kärki nousee harjan yläpuolelle: reuna on harjan yli ulkona)
+  const rX = X + Lw * 0.5, tx = rX - Lw * 1.0;
+  return { rX, tx, ty: ridgeY(tx) - H * 0.3 };
+}
+const lippaPolku = (c, X, Lw, H) => {   // aalto: harjalta nouseva selkä, terävä kärki tuulta kohti (vasemmalle), alapinta kaartuu sisään
+  const { rX, tx, ty } = lippaPisteet(X, Lw, H), n = 18; c.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const q = i / n, xx = rX - Lw * q, hump = (q < 0.22 ? sin(PI / 2 * q / 0.22) : 1) * (1 - q) ** 0.85;
+    const yy = ridgeY(xx) - H * 1.05 * hump - 0.3 * H * q ** 3;
+    i ? c.lineTo(xx, yy) : c.moveTo(xx, yy);
+  }
+  c.quadraticCurveTo(tx + Lw * 0.22, ty + H * 0.7, rX - Lw * 0.5, ridgeY(rX - Lw * 0.5) + 2);
+  c.lineTo(rX, ridgeY(rX) + 8); c.closePath();
 };
-function lippaKuva(c, X, Y, Lw, H, a, valo) {   // varjopuoli sinistä, yläreuna valossa (yläpuupuhaltimet), tumma ääriviiva erottaa taivaasta
+function lippaKuva(c, X, Lw, H, a, valo) {   // valon puoli (ylä)valossa, alapuoli ja kärjen alla sininen varjo; ei ääriviivaa
+  const { tx, ty } = lippaPisteet(X, Lw, H);
   c.globalAlpha = a;
-  c.fillStyle = '#6F80A6'; lippaPolku(c, X + 3, Y + 5, Lw, H); c.fill();
-  c.fillStyle = '#A9B6CF'; lippaPolku(c, X, Y, Lw, H); c.fill();
-  c.save(); lippaPolku(c, X, Y, Lw, H); c.clip();
-  c.fillStyle = P.lippa; c.translate(-Lw * 0.02, -H * 0.3); lippaPolku(c, X, Y, Lw, H); c.fill(); c.restore();
-  c.strokeStyle = 'rgba(58,72,110,0.6)'; c.lineWidth = 2.4; lippaPolku(c, X, Y, Lw, H); c.stroke();
-  if (valo > 0.02) { c.strokeStyle = `rgba(255,240,214,${0.85 * valo})`; c.lineWidth = 2.6; c.beginPath(); for (let i = 0; i <= 14; i++) { const q = i / 14, xx = X - Lw * 0.5 + Lw * q, yy = _prof(xx) - H * 1.1 * sin(PI * q ** 0.8) ** 0.8; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); }
+  c.fillStyle = '#5F72A2'; lippaPolku(c, X, Lw, H); c.fill();
+  c.save(); lippaPolku(c, X, Lw, H); c.clip();
+  c.fillStyle = sekoitaVari('#EEF2F8', '#FFF1DA', valo); c.translate(-Lw * 0.035, -H * 0.36); lippaPolku(c, X, Lw, H); c.fill();
+  c.restore();
+  c.save(); lippaPolku(c, X, Lw, H); c.clip();   // kärjen alle jäävä syvä varjo
+  c.fillStyle = 'rgba(46,60,108,0.8)'; c.beginPath(); c.moveTo(tx - 4, ty + H * 0.1); c.quadraticCurveTo(tx + Lw * 0.22, ty + H * 0.7, X, ridgeY(X) + 3); c.lineTo(X - Lw * 0.42, ridgeY(X - Lw * 0.42) - H * 0.55); c.closePath(); c.fill();
+  c.restore();
+}
+function repeama(c, X, Lw, H, grow) {   // tumma repeämäpinta (varjopuoli taustana), kutistuu uuden lipan kasvaessa
+  const x0 = X - Lw * 0.5, x1 = X + Lw * 0.52;
+  c.fillStyle = '#44558A'; c.globalAlpha = 1 - 0.5 * grow; c.beginPath();
+  for (let x = x0; x <= x1; x += 12) { const q = (x - x0) / (x1 - x0); const yy = ridgeY(x) - H * 0.62 * sin(PI * q) ** 0.8 * (1 - 0.85 * grow); x === x0 ? c.moveTo(x, yy) : c.lineTo(x, yy); }
+  c.lineTo(x1, ridgeY(x1) + 8); c.lineTo(x0, ridgeY(x0) + 8); c.closePath(); c.fill(); c.globalAlpha = 1;
+}
+function pilvi(c, x, y, rx, ry, rot, al, vari = '255,255,255') {   // pehmeä lumipilvi: säteittäinen liukuma, ei kovaa reunaa
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(rx, ry);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(${vari},${al})`); g.addColorStop(0.55, `rgba(${vari},${al * 0.5})`); g.addColorStop(1, `rgba(${vari},0)`);
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 2 * PI); c.fill(); c.restore();
 }
 function lippa(c, o, t, V, valo) {
-  const { x, y, k, te, D, i } = o, u = t - te, n = 5;
-  _prof = HARJA[D]; const Lw = (D === 5 ? 250 : 175) * k, H = Lw * 0.17;
+  const { x, y, k, te, i } = o, u = t - te, n = 5;
+  const Lw = 270 * k, H = Lw * 0.3;
   const pre = u < 0 ? sm01((u + 0.35) / 0.35) : 0;                       // jännite: reuna kohoaa hiukan ennen iskua
-  const grow = u < 1.4 ? 0 : sm01((u - 1.4) / 6);                          // repeämän jälkeen jää tyvi, uusi lippa kasvaa hitaasti
-  if (u < 0) { lippaKuva(c, x, y - 3 * pre, Lw, H * (1 + 0.1 * pre), 1, valo); c.globalAlpha = 1; return; }
-  lippaKuva(c, x - Lw * 0.3 + Lw * 0.3 * grow, y, Lw * (0.22 + 0.78 * grow), H * (0.5 + 0.5 * grow), 1, valo);   // tyvi / uusi kasvu
+  const grow = u < 1.4 ? 0 : sm01((u - 1.4) / 6);                          // repeämän jälkeen uusi lippa kasvaa hitaasti
+  if (u < 0) { lippaKuva(c, x, Lw, H * (1 + 0.1 * pre), 1, valo); c.globalAlpha = 1; return; }
+  const rX = x + Lw * 0.5;
+  repeama(c, x, Lw, H, grow);
+  { const Lg = Lw * (0.2 + 0.8 * grow), Hg = H * (0.35 + 0.65 * grow); lippaKuva(c, rX - Lg * 0.5, Lg, Hg, 1, valo); }   // tyvi / uusi kasvu
   for (let j = 0; j < n; j++) {
-    const tau = u - 0.05 * j, xa = x - Lw * 0.5 + Lw * 1.07 * j / n, xb = x - Lw * 0.5 + Lw * 1.07 * (j + 1) / n, cx = (xa + xb) / 2, cy = y - H * 0.3;
+    const tau = u - 0.05 * j, xa = rX - Lw * 1.02 + Lw * 1.04 * j / n, xb = rX - Lw * 1.02 + Lw * 1.04 * (j + 1) / n, cx = (xa + xb) / 2, cy = ridgeY(cx) - H * 0.35;
     const h1 = hash(i * 5 + j), h2 = hash(i * 9 + j * 2 + 1);
     let dx = 0, dy = 0, rot = 0, sc = 1, al = 1;
     if (tau > 0) {
       const T = 0.1, q = tau - T * (1 - exp(-tau / T));                      // F = ma: hidas alku, sitten tuuli vie
-      dx = (900 + 500 * h1) * q * (0.8 + 0.6 * j / n); dy = -(260 + 200 * h2) * q + 110 * tau * tau; rot = (h1 - 0.35) * 3.4 * q; sc = 1 + 0.5 * tau;
-      al = 1 - smooth(0.6, 2.0, tau);
+      dx = (700 + 400 * h1) * q * (0.8 + 0.6 * j / n); dy = -(120 + 160 * h2) * q + 520 * tau * tau; rot = (h1 - 0.2) * 2.6 * q; sc = 1 + 0.25 * tau;
+      al = 1 - smooth(0.9, 2.4, tau);
       for (let m = 1; m <= 4; m++) {                                         // hajoava lumipöly kappaleen perässä
         const tm = tau - 0.12 * m; if (tm <= 0) continue;
         const qm = tm - T * (1 - exp(-tm / T));
-        c.globalAlpha = 0.5 * al * (1 - m / 5); c.fillStyle = P.lippa;
-        c.beginPath(); c.ellipse(cx + (900 + 500 * h1) * qm * (0.8 + 0.6 * j / n) - 8 * m, cy - (260 + 200 * h2) * qm + 110 * tm * tm, (22 + 11 * m) * k, (10 + 5 * m) * k, rot * 0.5, 0, 2 * PI); c.fill();
+        c.globalAlpha = 1; pilvi(c, cx + (700 + 400 * h1) * qm * (0.8 + 0.6 * j / n) - 8 * m, cy - (120 + 160 * h2) * qm + 520 * tm * tm, (40 + 18 * m) * k, (22 + 9 * m) * k, rot * 0.5, 0.75 * al * (1 - m / 5), '244,247,252');
       }
     }
     if (al < 0.02) continue;
     c.save(); c.translate(cx + dx, cy + dy); c.rotate(rot); c.scale(sc, sc); c.translate(-cx, -cy);
-    c.beginPath(); c.moveTo(xa - 4, y - 400); c.lineTo(xb + 5, y - 400); c.lineTo(xb - 3, y + 400); c.lineTo(xa + 4, y + 400); c.closePath(); c.clip();
-    lippaKuva(c, x, y, Lw, H, al, valo);
+    { const ed = (jj, yy) => rX - Lw * 1.02 + Lw * 1.04 * jj / n + (jj === 0 ? -14 : jj === n ? 14 : 22 * (hash(i * 13 + jj * 7 + yy * 0.013) - 0.5));   // rosoiset repeämäreunat
+      c.beginPath(); for (let yy = -500; yy <= 500; yy += 100) c.lineTo(ed(j + 1, yy), y + yy); for (let yy = 500; yy >= -500; yy -= 100) c.lineTo(ed(j, yy), y + yy); c.closePath(); c.clip(); }
+    lippaKuva(c, x, Lw, H, al, valo);
     c.restore();
   }
   for (let m = 0; m < 9; m++) {   // lumiroiske repeämäkohdasta: kirkas pilvi laajenee ja haihtuu tuuleen
     const f = u / 1.3; if (f < 0 || f > 1) break;
     const ang = -0.2 - 0.9 * hash(i * 3 + m), v = 120 + 260 * hash(i * 7 + m), q = u - 0.14 * (1 - exp(-u / 0.14));
-    c.globalAlpha = 0.85 * (1 - f) ** 1.5; c.fillStyle = '#FFFFFF';
-    c.beginPath(); c.ellipse(x + Lw * (0.05 + 0.08 * m) + v * cos(ang) * q * 2, y - H * 0.5 + v * sin(ang) * q * 1.4, (16 + 40 * f) * k, (9 + 24 * f) * k, -0.3, 0, 2 * PI); c.fill();
+    c.globalAlpha = 1; pilvi(c, rX - Lw * (0.95 - 0.1 * m) + v * Math.abs(cos(ang)) * q * 2, ridgeY(rX - Lw * 0.5) - H * 0.5 + v * sin(ang) * q * 1.4, (30 + 70 * f) * k, (18 + 40 * f) * k, -0.3, 0.95 * (1 - f) ** 1.5);
   }
   c.globalAlpha = 1;
+}
+function kaksiPolku(c, K, polku, vari, valoVari, leveys) {
+  const L = K.valo.kohti;
+  c.save(); c.beginPath(); polku(c); c.fillStyle = valoVari; c.fill();
+  c.clip(); c.translate(-L[0] * leveys, -L[1] * leveys); c.beginPath(); polku(c); c.fillStyle = vari; c.fill(); c.restore();
+}
+const hexA = (h, a) => { const p = parseInt(h.slice(1), 16); return `rgba(${(p >> 16) & 255},${(p >> 8) & 255},${p & 255},${a})`; };
+function harjaRunko(c, K, xAlku, cam, myrsky, avaus) {   // harjanne, jonka jatkeena liput ovat; laskee vasemmalle laen taakse; juuri sulaa sumuun
+  const x0 = xAlku, x1 = cam.x + 2600;
+  const profiili = (x) => ridgeY(x) + Math.max(0, xAlku + 300 - x) * 0.9;
+  const polku = (cc) => { cc.moveTo(x0 - 1300, 3600); cc.lineTo(x0 - 600, profiili(x0 - 600)); for (let x = x0 - 600; x <= x1; x += 24) cc.lineTo(x, profiili(x)); cc.lineTo(x1, 3600); cc.closePath(); };
+  const f = Math.min(0.45, 0.45 * myrsky);
+  const gr = (hex) => { const g = c.createLinearGradient(0, 400, 0, 1000); g.addColorStop(0, hexA(hex, 1)); g.addColorStop(0.45, hexA(hex, 0.7)); g.addColorStop(1, hexA(hex, 0)); return g; };
+  kaksiPolku(c, K, polku, gr(sekoitaVari('#8FA1C6', P.verho, f)), gr(sekoitaVari(sekoitaVari('#DCE4F2', '#F6ECDA', avaus * 0.6), P.verho, f)), 0);
 }
 
-// ---------------- apurit: ruutukoordinaatit, lumisade, harjan savu, laakso ----------------
+// ---------------- apurit: ruutukoordinaatit, tuiskun virtaus, harjan savu, laen reuna ----------------
 function ruutuun(c) { const sc = c.canvas.width / 1920; c.setTransform(sc, 0, 0, sc, 0, 0); }
-function lumisade(c, V, t, cam, o) {   // kaarevia juovia ruudun koordinaateissa; tuulen asento = F = ma -kanava (juova)
+// tuisku = virtaus: pitkiä tuulen suuntaisia vanoja, eri pituisia; tuulen paikka = F = ma -kanava (juova), joten ne kiihtyvät orkesterin voiman mukana;
+// voima 0..1 (orkesterin äänekkyys) tihentää: yksittäinen vana tulee näkyviin kynnyksensä mukaan
+function tuiskuvanat(c, V, t, cam, o) {
   ruutuun(c);
-  const W = 2300, jp = V.juova.paikka(t); c.lineCap = 'round'; c.strokeStyle = '#F8FAFD';
+  const W = 2600, jp = V.juova.paikka(t); c.lineCap = 'round'; c.strokeStyle = '#F8FAFD';
   for (let i = 0; i < o.n; i++) {
+    const thr = hash(o.s * 7 + i * 3.3), act = smooth(thr * 0.7, thr * 0.7 + 0.25, o.voima);
+    if (act < 0.02) continue;
     const a = hash(o.s * 31 + i * 1.7), b = hash(o.s * 17 + i * 2.9), g = hash(o.s * 5 + i * 4.3);
-    const x = ((((a * W + jp * o.v * (0.7 + 0.6 * b) - cam.x * o.par) % W) + W) % W) - 190;
-    const y = ((((b * 1300 + jp * o.fall * (0.6 + 0.8 * g) + 40 * sin(jp * 0.5 + a * 9) - cam.y * o.par * 0.5) % 1180) + 1180) % 1180) - 50;
-    const Ln = o.len * (0.6 + 0.8 * g), sw = 0.2 * Ln * sin(jp * 0.7 + i);
-    c.globalAlpha = o.alpha * (0.5 + 0.5 * b); c.lineWidth = o.w * (0.7 + 0.6 * g);
-    c.beginPath(); c.moveTo(x - Ln, y - 0.16 * Ln + sw); c.quadraticCurveTo(x - Ln * 0.5, y - 0.02 * Ln - sw, x, y); c.stroke();
+    const x = ((((a * W + jp * o.v * (0.6 + 0.8 * b) - cam.x * o.par) % W) + W) % W) - 350;
+    const y = ((((b * 1300 + jp * o.fall * (0.3 + 0.6 * g) - cam.y * o.par * 0.4 + 26 * sin(jp * 0.35 + a * 9)) % 1180) + 1180) % 1180) - 50;
+    const Ln = o.len * (0.3 + 2.2 * g * g), cv = 0.04 * Ln * sin(jp * 0.4 + i);
+    c.globalAlpha = o.alpha * (0.35 + 0.65 * b) * act; c.lineWidth = o.w * (0.6 + 0.8 * g);
+    c.beginPath(); c.moveTo(x - Ln, y - 0.09 * Ln - cv); c.quadraticCurveTo(x - Ln * 0.5, y - 0.04 * Ln + cv, x, y); c.stroke();
   }
   c.globalAlpha = 1;
 }
-function harjaSavu(c, D, V, t, myrsky, cam) {   // hanki savuaa harjoilta myötätuuleen
-  const jp = V.juova.paikka(t), sc = D === 5 ? 1 : 0.7;
-  const x0 = floor((cam.x - 1400) / 110) * 110;
-  for (let x = x0; x < cam.x + 1400; x += 110) {
-    const h = hash(x * 0.37 + D);
-    if (h < 0.4) continue;
-    const y = HARJA[D](x);
-    for (let j = 0; j < 7; j++) {
-      const f = j / 6, wob = sin(jp * 0.8 + x * 0.05 + j * 0.9);
-      c.globalAlpha = myrsky * 0.42 * (1 - f) * (0.6 + 0.4 * h); c.fillStyle = P.lippa;
-      c.beginPath(); c.ellipse(x + f * 150 * sc * (0.7 + 0.5 * h) + 6 * wob, y - 5 - 28 * f * sc * h + 8 * wob * f, (14 + 34 * f) * sc, (5 + 14 * f) * sc, -0.2, 0, 2 * PI); c.fill();
-    }
+function isotHiutaleet(c, V, t, cam, voima) {   // etualan isot sumeat hiutaleet, nopeasti
+  ruutuun(c);
+  const W = 2800, jp = V.juova.paikka(t);
+  for (let i = 0; i < 16; i++) {
+    const thr = hash(i * 2.1 + 40), act = smooth(thr * 0.7, thr * 0.7 + 0.25, voima); if (act < 0.02) continue;
+    const a = hash(i * 3.7 + 1), b = hash(i * 5.3 + 2), g = hash(i * 7.9 + 3);
+    const x = ((((a * W + jp * (1500 + 700 * b) - cam.x * 1.1) % W) + W) % W) - 400, y = ((((b * 1400 + jp * 170 * (0.5 + g) - cam.y * 0.5) % 1260) + 1260) % 1260) - 90;
+    const r = 18 + 34 * g, st = 1.6 + 2.6 * b;
+    c.save(); c.translate(x, y); c.rotate(0.08); c.scale(st, 1);
+    const gr = c.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, 'rgba(250,252,255,0.9)'); gr.addColorStop(0.5, 'rgba(244,247,252,0.4)'); gr.addColorStop(1, 'rgba(244,247,252,0)');
+    c.globalAlpha = 0.5 * act; c.fillStyle = gr; c.beginPath(); c.arc(0, 0, r, 0, 2 * PI); c.fill(); c.restore();
   }
   c.globalAlpha = 1;
 }
-function klippaPolku(c, xe) {   // tunturin laen reuna: rinne putoaa hänen edessään
-  const y0 = lakiY(xe);
-  c.moveTo(xe + 90, lakiY(xe + 90) - 4);
-  c.bezierCurveTo(xe + 30, lakiY(xe + 30) + 1, xe - 24, y0 + 26, xe - 34, y0 + 120);
-  c.bezierCurveTo(xe - 42, y0 + 300, xe - 52, y0 + 700, xe - 58, y0 + 3200);
+function harjaSavu(c, prof, sc, seed, V, t, myrsky, cam, vali) {   // hanki savuaa harjoilta pitkinä, kapenevina vanoina myötätuuleen
+  const jp = V.juova.paikka(t);
+  const x0 = floor((cam.x - 1600) / vali) * vali;
+  for (let x = x0; x < cam.x + 1600; x += vali) {
+    const h = hash(x * 0.37 + seed);
+    if (h < 0.35) continue;
+    const y = prof(x), pit = (200 + 420 * h) * sc, nn = 10;
+    const gr = c.createLinearGradient(x, 0, x + pit, 0); gr.addColorStop(0, `rgba(244,247,252,${myrsky * 0.24})`); gr.addColorStop(1, 'rgba(244,247,252,0)');
+    const cy = (f) => y - 3 - 26 * f * sc * (0.5 + h) + 9 * sin(jp * 0.8 + x * 0.05 + f * 5) * f, hw = (f) => (4 + 26 * sin(PI * Math.min(1, f * 0.8 + 0.1)) ** 0.8) * sc * (0.7 + 0.5 * h);
+    c.fillStyle = gr; c.beginPath();
+    for (let j = 0; j <= nn; j++) { const f = j / nn; j ? c.lineTo(x + f * pit, cy(f) - hw(f)) : c.moveTo(x, cy(0) - hw(0)); }
+    for (let j = nn; j >= 0; j--) { const f = j / nn; c.lineTo(x + f * pit, cy(f) + hw(f) * 0.7); }
+    c.closePath(); c.fill();
+  }
+}
+// laen reuna: epäsäännöllinen lumen ja kiven reuna. Pieni lumilippa kärkenä, rinne putoaa jyrkästi laaksoon. Ei ääriviivaa.
+function laenReuna(xe) {
+  const pts = [], yl = lakiY(xe + 40);
+  for (let x = xe + 170; x >= xe + 50; x -= 24) pts.push([x, lakiY(x) - 3]);
+  pts.push([xe + 12, yl - 1], [xe - 24, yl + 8], [xe - 36, yl + 17], [xe - 10, yl + 31]);   // lumilipan kärki ja alapinta
+  for (let k = 0, dy = 48; dy <= 3300; k++, dy += dy < 700 ? 20 + 26 * hash(k * 1.3) : 400) {
+    const off = 24 * (hash(floor(dy / 40) * 1.7 + 3) - 0.5) + 9 * sin(dy * 0.031);
+    pts.push([xe - 8 - 0.13 * Math.min(dy, 700) + off, yl + dy]);
+  }
+  return pts;
+}
+function klippaPolku(c, xe) {   // alue laen reunan vasemmalla puolella (laakson puoli)
+  const pts = laenReuna(xe);
+  c.moveTo(pts[0][0], pts[0][1]);
+  for (const q of pts) c.lineTo(q[0], q[1]);
+  c.lineTo(-4000, pts[pts.length - 1][1]); c.lineTo(-4000, lakiY(xe) - 4);
+}
+function laenPeite(c, xe) {   // sama alue kokonaan: hangen alla, vasemmalla (peittää laakson myrskyssä)
+  const pts = laenReuna(xe); c.moveTo(-1500, lakiY(-1500));
+  for (let x = -1500; x <= xe + 170; x += 40) c.lineTo(x, lakiY(x));
+  for (const q of pts) c.lineTo(q[0], q[1]);
+  c.lineTo(-1500, pts[pts.length - 1][1]); c.closePath();
+}
+function lakiKuva(c, K, xe, a) {   // jyrkän reunan kapea vyöhyke: valossa (aurinko vasemmalla) lumi, alempana sininen varjo; halkeamia ja pieniä kiviä
+  const pts = laenReuna(xe), yl = lakiY(xe + 40), ala = pts.filter((q) => q[1] > yl + 40);
+  c.save();
+  c.beginPath(); c.rect(-6000, -6000, 12000, 12000); klippaPolku(c, xe); c.lineTo(-4000, lakiY(xe) - 4); c.clip('evenodd');   // vain laen oikea puoli
+  const g = c.createLinearGradient(0, yl + 30, 0, yl + 2600);
+  g.addColorStop(0, hexA('#5A6DA0', 1)); g.addColorStop(0.03, hexA('#E9E6E2', 1)); g.addColorStop(0.2, hexA('#B8C4DD', 1)); g.addColorStop(0.5, hexA('#8EA0C8', 1)); g.addColorStop(1, hexA('#4A5C8C', 1));
+  c.globalAlpha = a; c.fillStyle = g; c.beginPath();
+  ala.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));
+  for (let i = ala.length - 1; i >= 0; i--) c.lineTo(ala[i][0] + 70 + 60 * hash(i * 2.3 + 5) + 0.02 * (ala[i][1] - yl), ala[i][1]);
+  c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(46,60,104,0.65)'; c.lineCap = 'round'; c.lineJoin = 'round';   // halkeamat ja kourut
+  for (let k = 0; k < 14; k++) {
+    const dy = 60 + 1500 * hash(k * 3.7) ** 1.3, x = xe - 8 - 0.13 * Math.min(dy, 700) + 14 + 60 * hash(k * 5.1);
+    c.globalAlpha = a * 0.8; c.lineWidth = 2 + 2.5 * hash(k * 1.9); c.beginPath(); c.moveTo(x, yl + dy);
+    for (let j = 1; j <= 4; j++) c.lineTo(x + 18 * j * (hash(k * 7 + j) - 0.3), yl + dy + 38 * j * (0.6 + hash(k * 9 + j)));
+    c.stroke();
+  }
+  for (let k = 0; k < 9; k++) {   // pieniä paljaita kiviä: tumma, lumi päällä
+    const dy = 90 + 1300 * hash(k * 2.9) ** 1.4, x = xe - 8 - 0.13 * Math.min(dy, 700) + 24 + 70 * hash(k * 6.1), r = 9 + 15 * hash(k * 4.3);
+    c.globalAlpha = a; c.fillStyle = '#39425A'; c.beginPath(); c.moveTo(x - r * 1.1, yl + dy + r * 0.5); c.lineTo(x - r * 0.6, yl + dy - r * 0.5); c.lineTo(x + r * 0.2, yl + dy - r * 0.8); c.lineTo(x + r * 1.0, yl + dy - r * 0.2); c.lineTo(x + r * 1.1, yl + dy + r * 0.5); c.closePath(); c.fill();
+    c.fillStyle = '#E4E9F2'; c.beginPath(); c.moveTo(x - r * 0.7, yl + dy - r * 0.3); c.lineTo(x + r * 0.2, yl + dy - r * 0.8); c.lineTo(x + r * 0.8, yl + dy - r * 0.25); c.lineTo(x, yl + dy - r * 0.4); c.closePath(); c.fill();
+  }
+  c.globalAlpha = a; c.fillStyle = 'rgba(50,64,110,0.85)';   // lipan alle jäävä varjo
+  c.beginPath(); c.moveTo(xe + 54, yl + 2); c.lineTo(xe - 22, yl + 10); c.lineTo(xe - 34, yl + 19); c.lineTo(xe - 8, yl + 33); c.lineTo(xe + 50, yl + 64); c.closePath(); c.fill();
+  c.fillStyle = '#F4F2EC'; c.beginPath(); c.moveTo(xe + 120, lakiY(xe + 120) - 3); c.lineTo(xe + 12, yl - 1); c.lineTo(xe - 24, yl + 7); c.lineTo(xe + 30, yl + 8); c.lineTo(xe + 120, lakiY(xe + 120) + 5); c.closePath(); c.fill();   // valaistu lumilippa laella
+  c.restore(); c.globalAlpha = 1;
 }
 
 // ---------------- piirto ----------------
+const VARJO_PIT = 2.3;   // matala aurinko: pitkä heittovarjo (heitto-vektori * tämä)
 function piirra(K, t, S, V) {
   const ry = V.rytmi(t);
   const avaus = smooth(V.t13 - 1.2, V.t13, t);                      // myrsky aukeaa t13:ssa ja pysyy auki
   const seina = 1 - smooth(V.tP4 - SEINA, V.tP4, t);
   const myrsky = clamp(0.45 + 0.55 * V.myrsky(t), 0, 1) * (1 - 0.85 * avaus) * seina;
+  const voima = clamp(V.myrsky(t) * 1.1, 0, 1) * (1 - 0.8 * avaus) * seina;   // orkesterin voima -> tuiskun tiheys
   const huoju = clamp(V.huoju.paikka(t), -1, 1);
   const jp = V.juova.paikka(t) * seina;
   const A = asento(t, V);
@@ -411,34 +515,79 @@ function piirra(K, t, S, V) {
   const cam = V.kamera(t), xe = V.XEND - 150;
 
   maisema(K, t, P, {
-    aurinko: { x: 430, y: 470, r: 40 }, tuuli: 0.8 * myrsky,
-    verho: (D) => myrsky * (D > 5 ? 0.3 : D > 3 ? 0.25 : 0.15),
-    leike: (c, D) => { if (D === 0.45 && avaus > 0.5) { c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); return; } if (D !== 1) return; c.beginPath(); c.rect(-5000, -5000, 12000, 12000); klippaPolku(c, xe); c.lineTo(-4000, lakiY(xe) + 3200); c.lineTo(-4000, lakiY(xe) - 4); c.closePath(); c.clip('evenodd'); },
+    tuuli: 0.8 * myrsky,
+    verho: (D) => (D > 3 ? 0 : D > 1.7 ? myrsky * 0.3 : myrsky * 0.15),
+    leike: (c, D) => { if (D === 0.45 && avaus > 0.5) { c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); return; } if (D !== 1) return; c.beginPath(); c.rect(-5000, -5000, 12000, 12000); klippaPolku(c, xe); c.closePath(); c.clip('evenodd'); },
   });
 
-  // taivas: pehmeä liukuma (ei kovareunaisia kaistoja); t13:ssa pilven rako: matalan lämmin valo auringosta
+  // taivas: tumma siniharmaa myrskytaivas; t13:ssa pilven rako ja matalan auringon lämmin valo (aurinko vasemmalla)
   K.taso(40, (c) => {
     const g = c.createLinearGradient(0, -200, 0, 560);
-    g.addColorStop(0, sekoitaVari('#6C7C9A', '#4E6592', avaus)); g.addColorStop(0.55, sekoitaVari('#98A5BB', '#8497BC', avaus)); g.addColorStop(1, sekoitaVari('#C2CAD8', '#E3DDD6', avaus));
+    g.addColorStop(0, sekoitaVari('#44526F', '#4E6592', avaus)); g.addColorStop(0.55, sekoitaVari('#7080A0', '#8497BC', avaus)); g.addColorStop(1, sekoitaVari('#A5B0C5', '#E3DDD6', avaus));
     c.fillStyle = g; c.fillRect(-3000, -3000, 8000, 6000);
     if (avaus > 0.01) { const r = c.createRadialGradient(430, 470, 10, 430, 470, 620); r.addColorStop(0, `rgba(255,232,186,${0.62 * avaus})`); r.addColorStop(1, 'rgba(255,232,186,0)'); c.fillStyle = r; c.fillRect(-300, -200, 1500, 1000); }
   });
+  // aurinko näkyy vasta t13:n jälkeen, matalalla vasemmalla (valonlähde, sääntö 13b)
+  K.taso(30, (c) => { if (avaus > 0.01) { c.globalAlpha = avaus; K.kiekko(c, { x: 430, y: 470, r: 40, vari: P.aurinko, kehat: [{ r: 1.8, vari: P.kehat[0] }, { r: 2.9, vari: P.kehat[1] }] }); c.globalAlpha = 1; } });
+  // näkyvyys: kaukaiset tunturit katoavat tuiskuun (orkesterin voima), palaavat t13:ssa
+  for (const [D, k] of [[8, 0.95], [4, 0.95]]) if (myrsky > 0.02) K.taso(D, (c) => {
+    const g = c.createLinearGradient(0, 470, 0, 690); g.addColorStop(0, 'rgba(158,171,195,0)'); g.addColorStop(1, `rgba(158,171,195,${k * myrsky})`);
+    c.fillStyle = g; c.fillRect(-4000, 470, 10000, 4000);
+  });
 
   // hanki savuaa harjoilta
-  for (const D of [9, 5]) if (myrsky > 0.03) K.taso(D, (c) => harjaSavu(c, D, V, t, myrsky, cam));
   // kaukainen lumisade (sumuna)
   const tihe = ry.tiheys, vis = clamp(0.25 + 0.75 * myrsky, 0, 1);
-  if (myrsky > 0.02) K.taso(4.5, (c) => lumisade(c, V, t, cam, { n: floor(420 * tihe), s: 1, w: 1.1, len: 14, v: 260, fall: 26, par: 0.15, alpha: 0.5 * vis }));
+  if (voima > 0.02) K.taso(4.5, (c) => tuiskuvanat(c, V, t, cam, { n: floor(300 * tihe), s: 1, w: 1.2, len: 60, v: 300, fall: 25, par: 0.15, alpha: 0.55 * vis, voima }));
   // laakso ja kaupunki: syvällä alhaalla, sinisessä hämärässä
   K.taso(2.3, (c) => dolina(c, t, V, avaus, clamp(0.78 * (1 - avaus) * (0.7 + 0.3 * V.myrsky(t)), 0, 1)));
 
-  // lumiliput: tasanne_ff_005..010 ja aksentti_A_046..049, kukin yksi lippa eri kohdasta
-  V.lipat.forEach((o, i) => { K.taso(o.D, (c) => lippa(c, { ...o, i }, t, V, avaus)); });
+  // harjanne ja sen lumiliput (tasanne_ff_005..010 ja aksentti_A_046..049, kukin yksi lippa eri kohdasta). Harjanteen vasen pää päättyy laen kohdalle.
+  const xEndR = K.tasolle([Math.max(K.nakyma(xe - 110, 0, 1)[0] + 20, 450), 0], RIDGE_D)[0];
+  K.taso(RIDGE_D, (c) => {
+    harjaRunko(c, K, xEndR, cam, myrsky, avaus);
+    V.lipat.forEach((o, i) => lippa(c, { ...o, i }, t, V, avaus));
+    if (myrsky > 0.03) harjaSavu(c, ridgeY, 1.3, 15, V, t, myrsky, cam, 90);
+  });
 
-  // laen reuna: valon reuna ja sininen varjo
+  // metsän (D 1.15) puut heittävät varjon samaan suuntaan kuin hahmo (t13:n jälkeen); myrskyssä ei terävää varjoa
+  const hV = K.valo.heitto, tuulinen = avaus * seina;
   K.taso(1, (c) => {
-    c.globalAlpha = 0.3 + 0.7 * avaus; c.strokeStyle = 'rgba(96,114,156,0.3)'; c.lineWidth = 34; c.lineJoin = 'round'; c.save(); c.translate(17, 0); c.beginPath(); klippaPolku(c, xe); c.stroke(); c.restore();
-    c.strokeStyle = `rgba(255,${244 - 14 * avaus},${226 - 40 * avaus},0.95)`; c.lineWidth = 3.4; c.beginPath(); klippaPolku(c, xe); c.stroke(); c.globalAlpha = 1;
+    // myrskyn aikana laen tuolla puolen ei näy mitään: hanki jatkuu; t13:ssa se aukeaa laaksoon
+    if (avaus < 0.995) { c.globalAlpha = 1 - avaus; kaksi(c, K, (cc) => laenPeite(cc, xe), P.laki, P.lakiV, 4); c.globalAlpha = 1; }
+    if (avaus > 0.01) lakiKuva(c, K, xe, avaus);
+    // hangen pinnan valo ja varjo: tuulen veistämät kinokset (valaistu vasen, sininen oikea) ja alaspäin tummuva rinne
+    { const g = c.createLinearGradient(0, 700, 0, 1350); g.addColorStop(0, 'rgba(70,90,140,0)'); g.addColorStop(1, `rgba(70,90,140,${0.34 - 0.1 * avaus})`);
+      c.save(); c.beginPath(); c.moveTo(cam.x - 1500, 4000); for (let x = cam.x - 1500; x <= cam.x + 1500; x += 30) c.lineTo(x, lakiY(x) + 2); c.lineTo(cam.x + 1500, 4000); c.closePath(); c.clip();
+      c.fillStyle = g; c.fillRect(cam.x - 1500, 600, 3000, 1000);
+      const x0 = floor((cam.x - 1500) / 230) * 230;
+      for (let x = x0; x < cam.x + 1500; x += 230) {
+        const kk = x / 230, h = hash(kk * 1.9), cx = x + 120 * h, w = 100 + 140 * h, bh = 11 + 18 * hash(kk * 4.1), cy = lakiY(cx) + 26 + 170 * hash(kk * 3.3) ** 1.2;
+        const f = cx > xe + 70 ? 1 : 1 - avaus; if (f < 0.02) continue;
+        const ang = Math.atan((lakiY(cx + 20) - lakiY(cx - 20)) / 40) * 0.8;
+        const q0 = 0.4, pt = (q) => [cx - w * 0.5 + w * 1.5 * q, cy - bh * 1.5 * sin(PI * q ** 0.7) ** 1.3];
+        const ca = Math.cos(ang), sa = Math.sin(ang), tf = ([px, py]) => [cx + (px - cx) * ca - (py - cy) * sa, cy + (px - cx) * sa + (py - cy) * ca];
+        c.globalAlpha = f; c.fillStyle = 'rgba(74,94,146,0.34)'; c.beginPath();   // varjopuoli (oikea): kinoksen luovi ja pitkä häntä myötätuuleen
+        { let p = tf(pt(q0)); c.moveTo(p[0], p[1]); for (let q = q0; q <= 1.0001; q += 0.03) { p = tf(pt(q)); c.lineTo(p[0], p[1]); } p = tf([cx - w * 0.5 + w * 1.5, cy + 2]); c.lineTo(p[0], p[1]); p = tf([cx - w * 0.5 + w * 1.5 * q0, cy + 3]); c.lineTo(p[0], p[1]); c.closePath(); c.fill(); }
+        c.fillStyle = sekoitaVari('#F4F6FA', '#FFF3DF', avaus * 0.5); c.globalAlpha = 0.88 * f; c.beginPath();   // valaistu puoli (vasen)
+        { let p = tf([cx - w * 0.5, cy + 2]); c.moveTo(p[0], p[1]); for (let q = 0; q <= q0 + 0.0001; q += 0.03) { p = tf(pt(q)); c.lineTo(p[0], p[1]); } p = tf([cx - w * 0.5 + w * 1.5 * q0, cy + 3]); c.lineTo(p[0], p[1]); c.closePath(); c.fill(); }
+      }
+      c.restore(); c.globalAlpha = 1; }
+    // kivet ja kuuset heittävät varjon aurinkoa poispäin (oikealle ja kohti katsojaa) samalla säännöllä kuin hahmo
+    if (tuulinen > 0.02) {
+      c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.34 * tuulinen; c.fillStyle = K.valo.varjo;
+      for (const [x, r] of [[1050, 20], [1440, 14], [760, 26], [1620, 22]]) {
+        if (x < xe + 70) continue;
+        const y = lakiY(x) + 6, sl = (lakiY(x + 120) - lakiY(x)) / 120, Lr = r * 1.6 * VARJO_PIT * hV[0];
+        c.beginPath(); c.moveTo(x - r * 1.2, y + 2); c.lineTo(x + r * 1.2, y + 2); c.lineTo(x + r * 1.2 + Lr, y + 2 + sl * Lr + r * hV[1] * VARJO_PIT * 0.5); c.lineTo(x + Lr * 0.5, y + 2 + sl * Lr * 0.5 + r * 0.3); c.closePath(); c.fill();
+      }
+      for (let i = 0; i < 14; i++) {   // metsänraja (D 1.15): tunturi.js:n sama kaava; sijainti syvyyden 1 tasolle
+        const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb2 = lakiY(x) + 40 + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7);
+        const p = K.tasolle(K.nakyma(x, yb2, 1.15), 1), kS = (1.15 / (1.15 - K.s)) * (1 - K.s), hh = h * kS, Ls = hh * hV[0] * VARJO_PIT, sl = (lakiY(p[0] + 200) - lakiY(p[0])) / 200;
+        c.beginPath(); c.moveTo(p[0] - hh * 0.02, p[1]); c.lineTo(p[0] + hh * 0.02, p[1]); c.lineTo(p[0] + Ls + 5, p[1] + sl * Ls + hh * hV[1] * VARJO_PIT * 0.5); c.lineTo(p[0] + Ls - 5, p[1] + sl * Ls + hh * hV[1] * VARJO_PIT * 0.5); c.closePath(); c.fill();
+      }
+      c.restore();
+    }
     // ura: jäljessä jää syvä kuoppa lumeen (ei pyöreitä jälkiä); sivuilla vallit
     const x1 = V.X0 + 40;
     c.beginPath();
@@ -451,6 +600,18 @@ function piirra(K, t, S, V) {
   // Kullervo: leikataan hangen pinnasta (jalat uppoavat), ympärille keko ja pölähdys
   if (!piilossa) K.taso(1, (c, KK) => {
     const w = (d) => clamp((0.4 + 0.6 * (0.45 + 0.55 * V.myrsky(t - d)) * (1 - 0.7 * avaus)) * seina, 0, 1);
+    // heittovarjo hangen pinnalle: aurinko matalalla vasemmalla -> varjo pitkänä oikealle ja kohti katsojaa, pinnan mukaan (vain t13:n jälkeen).
+    // Myrskyssä ei terävää varjoa, vain pehmeä tummentuma jalkojen juuressa.
+    if (avaus > 0.02 && seina > 0.02) {
+      const sl = (lakiY(xb + 260) - lakiY(xb)) / 260, sx = K.valo.heitto[0] * VARJO_PIT, sy = K.valo.heitto[1] * VARJO_PIT;
+      c.save(); c.beginPath(); c.moveTo(xb - 200, 4000); for (let x = xb - 200; x <= xb + 900; x += 20) c.lineTo(x, lakiY(x) - 3); c.lineTo(xb + 900, 4000); c.closePath(); c.clip();
+      c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.5 * avaus * seina;
+      c.translate(xb, yG); c.transform(1, sl, -sx, -sl * sx - sy, 0, 0);
+      piirraKeho(c, { x: 0, y: sink * PH, korkeus: HAHMO_H, asento: A, suunta: -1, tuuli: 0, maa: false, alhaalta: 0.38 * V.rise[2](t), talvi: 0.6, siluetti: K.valo.varjo });
+      c.restore();
+    }
+    { c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.26 * (1 - avaus) * seina; c.translate(xb + 6, yG + 3); c.scale(1, 0.16);
+      const kg = c.createRadialGradient(0, 0, 0, 0, 0, HAHMO_H * 0.5); kg.addColorStop(0, K.valo.varjo); kg.addColorStop(1, 'rgba(42,48,64,0)'); c.fillStyle = kg; c.beginPath(); c.arc(0, 0, HAHMO_H * 0.5, 0, 2 * PI); c.fill(); c.restore(); }
     c.save();
     c.beginPath(); c.moveTo(xb - 400, -3000); c.lineTo(xb + 400, -3000);
     for (let x = xb + 400; x >= xb - 400; x -= 20) c.lineTo(x, lakiY(x) + 1);
@@ -459,27 +620,25 @@ function piirra(K, t, S, V) {
     const r = hahmoX(c, KK, { x: xb, y: yb, korkeus: HAHMO_H, suunta: -1, asento: { ...A, korttiKuva: kuva }, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), talvi: 0.6,
       alhaalta: 0.38 * V.rise[2](t), varjoAlfa: 0 });
     c.restore();
-    // heittovarjo hangen pinnalle (leikkaus poisti rigin varjon)
-    c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.34; c.fillStyle = K.valo.varjo;
-    c.beginPath(); c.moveTo(xb - 20, yG + 2); c.quadraticCurveTo(xb + 150, yG - 6, xb + 250 * (HAHMO_H / 220), yG + 14); c.quadraticCurveTo(xb + 120, yG + 14, xb + 20, yG + 6); c.closePath(); c.fill(); c.restore();
     kekoJaPolahdykset(c, t, V, xb, yG, sink, A);
     if (r && r.suu) hoyry(c, t, V, r, myrsky, seina);
     if (r && r.suu && t >= V.tHuuto) kaiku(c, t, V, r);
   });
 
   // lumituisku: pinnan ajolumi, keskialan ja etualan tuiskuava lumi (näkyvyys = orkesterin voima)
-  K.taso(0.9, (c) => ajolumi(c, t, V, xb, jp, myrsky, K));
-  if (myrsky > 0.02) {
-    K.taso(1.6, (c) => lumisade(c, V, t, cam, { n: floor(210 * tihe), s: 2, w: 2.2, len: 34, v: 560, fall: 60, par: 0.5, alpha: 0.7 * vis }));
+  K.taso(0.9, (c) => ajolumi(c, t, V, xb, jp, myrsky, K, xe, avaus));
+  if (voima > 0.02 || myrsky > 0.02) {
+    K.taso(1.6, (c) => tuiskuvanat(c, V, t, cam, { n: floor(150 * tihe), s: 2, w: 2.4, len: 150, v: 700, fall: 55, par: 0.5, alpha: 0.7 * vis, voima }));
     K.taso(1, (c) => {
-      lumisade(c, V, t, cam, { n: floor(60 * tihe), s: 3, w: 5.2, len: 90, v: 1000, fall: 110, par: 0.95, alpha: 0.78 * vis });
+      tuiskuvanat(c, V, t, cam, { n: floor(42 * tihe), s: 3, w: 5, len: 380, v: 1500, fall: 90, par: 0.95, alpha: 0.72 * vis, voima });
+      isotHiutaleet(c, V, t, cam, voima);
       ruutuun(c);   // kulkeva tuiskupilvi: näkyvyys vaihtelee
       for (let k = 0; k < 3; k++) {
         const px = ((((hash(k * 3.7) * 2300 + jp * (420 + 160 * k) - cam.x * 0.4) % 2300) + 2300) % 2300) - 190, py = 380 + 260 * hash(k * 5.1) + 30 * sin(jp * 0.4 + k);
-        const g = c.createRadialGradient(px, py, 20, px, py, 560); g.addColorStop(0, `rgba(228,233,242,${0.34 * myrsky})`); g.addColorStop(1, 'rgba(228,233,242,0)');
+        const g = c.createRadialGradient(px, py, 20, px, py, 560); g.addColorStop(0, `rgba(228,233,242,${0.3 * myrsky})`); g.addColorStop(1, 'rgba(228,233,242,0)');
         c.fillStyle = g; c.fillRect(px - 600, py - 600, 1200, 1200);
       }
-      c.fillStyle = `rgba(214,222,236,${0.03 + 0.1 * myrsky})`; c.fillRect(0, 0, 1920, 1080);
+      c.fillStyle = `rgba(190,201,220,${0.02 + 0.07 * myrsky})`; c.fillRect(0, 0, 1920, 1080);
     });
   }
 
@@ -546,7 +705,7 @@ function dolina(c, t, V, kaup, sumu) {
   }
   // ilmaperspektiivi: vaalea hämy laakson yläreunassa; myrskyssä laakso häviää sumuun
   c.globalAlpha = 1; c.fillStyle = lg(690, 880, [[0, 'rgba(214,221,233,0.7)'], [1, 'rgba(214,221,233,0)']]); c.fillRect(-3000, 690, 8000, 200);
-  if (sumu > 0.01) { c.globalAlpha = sumu; c.fillStyle = '#DCE2EC'; c.fillRect(-3000, 690, 8000, 2600); }
+  if (sumu > 0.01) { c.globalAlpha = 1; c.fillStyle = lg(640, 800, [[0, 'rgba(220,226,236,0)'], [1, `rgba(220,226,236,${sumu})`]]); c.fillRect(-3000, 640, 8000, 160); c.globalAlpha = sumu; c.fillStyle = '#DCE2EC'; c.fillRect(-3000, 800, 8000, 2500); }
   c.globalAlpha = 1;
 }
 
@@ -590,20 +749,30 @@ function kekoJaPolahdykset(c, t, V, xb, yG, sink, A) {
   c.globalAlpha = 1;
 }
 
-// ---- pinnan ajolumi (kaarevia, liikkuvia huntuja) ----
-function ajolumi(c, t, V, xb, jp, myrsky, K) {
+// ---- pinnan ajolumi: hangen pinnasta irtoava lumisavu, pitkiä vanoja myötätuuleen (kaarevia huntuja + pinnan virtaus) ----
+function ajolumi(c, t, V, xb, jp, myrsky, K, xe, avaus) {
   if (myrsky < 0.03) return;
+  const xL = avaus > 0.3 ? Math.max(xb - 700, xe + 40) : xb - 700;
   for (let i = 0; i < 4; i++) {
     const hh = 14 + 20 * hash(i * 3.1), sp = 420 + 260 * hash(i * 1.7);
     c.fillStyle = P.lippa; c.globalAlpha = myrsky * (0.16 + 0.12 * hash(i * 5)) ;
     c.beginPath();
-    const x0 = xb - 700, x1 = xb + 700;
+    const x0 = xL, x1 = xb + 700;
     for (let x = x0; x <= x1; x += 28) {
       const y = lakiY(x) - 4 - hh * (0.35 + 0.65 * (0.5 + 0.5 * sin(x * 0.011 + i * 2 - jp * sp * 0.012 * 3)));
       x === x0 ? c.moveTo(x, y) : c.lineTo(x, y);
     }
     for (let x = x1; x >= x0; x -= 28) c.lineTo(x, lakiY(x) + 2 + 10 * hash(i + 1) * (i + 1));
     c.closePath(); c.fill();
+  }
+  c.strokeStyle = '#F6F8FC'; c.lineCap = 'round';
+  for (let i = 0; i < 26; i++) {   // vanat: pinnan yli virtaava lumi, eri pituisia
+    const a = hash(i * 3.3), b = hash(i * 7.7), g = hash(i * 5.5), span = 1800;
+    const x = xb - 900 + ((((a * span + jp * (520 + 520 * b)) % span) + span) % span), Ln = 90 + 460 * g * g;
+    if (x - Ln < xL) continue;
+    const y = lakiY(x) - 3 - 22 * b * b;
+    c.globalAlpha = myrsky * (0.3 + 0.35 * b); c.lineWidth = 2.5 + 4 * g;
+    c.beginPath(); c.moveTo(x - Ln, lakiY(x - Ln) - 3 - 22 * b * b - 0.05 * Ln * 0.3); c.quadraticCurveTo(x - Ln * 0.5, y - 5 - 8 * g, x, y); c.stroke();
   }
   c.globalAlpha = 1;
 }
