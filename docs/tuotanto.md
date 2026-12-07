@@ -729,3 +729,9 @@ Päätökset:
   sisään" -tapahtumat sidotaan cueihin ja kuunteluoppaan §6:een. Torvi ja pizzicato ovat edelleen luotettavat.
 - HUOM: `rytmi_vaihto` poikkeaa aiemmasta tiedostosta 324 s:n jälkeen (vanha tiedosto oli vanhemmasta ajosta). K13 käyttää kanavan
   huippua 409,5 s: tarkistetaan K13 v4:n yhteydessä.
+
+### K08 v4 (tuottaja katsoi 7.12.: kontaktiarkki 189–200 s, t190.2, t196.4) – parempi, kolme täsmäkorjausta annettu (v5)
+- Korjattu: tuuli on lentävää lunta kaarevilla radoilla (ei viivalaatikoita), kortin hehku poissa, askellus juoksu/hiipiminen cueittain,
+  kasvojen suojaus puuskissa, etualan kivet ja varvut.
+- Viat (tuottaja): yön tulo on kova vaakapyyhkäisy (oranssi kaista alareunassa t190.2); t196.4 kortti hänen polviensa päällä, vaikka hän
+  vasta hiipii sitä kohti; 215–217 seisoo käsi ojossa.
