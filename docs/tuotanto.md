@@ -876,3 +876,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K02 valo (tuottajan tarkastus 7.12., runs/kortti/k02valo t004.5, t029.6): HYVÄKSYTTY
 - Aurinko matalalla vasemmalla; pyörä ja tolppa heittävät varjon laiturin kannelle oikealle alas (K.heittoVarjo), pyörä vastavalossa tummempi; veneen alta tumma soikio pois.
 - Auki: hahmon oma varjo ei erotu laiturilla 4,5 s:ssa (tarkista varjoAlfa/leike); pyörän 2 ja veneen varjo näkemättä; laiturin oma varjo veteen tulee K.laituri-komponentista.
+
+### K05 valo (tuottajan tarkastus 7.12., runs/kortti/k05valo t091.0, t107.5): POHJA HYVÄKSYTTY, jatkokorjaus
+- Hyvää: saunan seinä tummempi vastavalossa, ikkunan hehku pehmeä ja vain kun valo palaa, hahmolla varjo laiturin kannella, pöydällä ja tolpalla varjo.
+- Vika: aurinko on kuvassa hahmon oikealla mutta saunan VASEMMALLA puolella; yksi suuntavalo ei riitä. Saunan reunavalo on väärällä (oikealla) reunalla ja saunan, kuusten ja koivun varjot lankeavat väärään suuntaan. Korjaus: valon suunta lasketaan esinekohtaisesti auringon ruutupaikasta (paikkavalo).
