@@ -1591,3 +1591,14 @@ Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 - [ ] K13 388,0–388,4: tausta eri kolmessa ensimmäisessä ruudussa (harmaa jää, vino horisontti), hyppää valkoiseksi.
 - [ ] Rajat 224,87 (kortti ja lamppu), 267,98 (lankku), 302,24 (ele kesken), 388,02 (huippu katkeaa kesken, uusi alkaa kävelynä): heikkoja → siirtymätyö (o).
 - OK: K10 kädet levällään, K11 kortin ote ja käden nosto bussille, K13 kämmen ja hiutale.
+**0–200 s (kr1; kohtausnumerot korjattu ajan mukaan):**
+- [ ] K01 0–7: peukalot (Niko P47: uusi versio); hihat ja kädet erillisiä paloja.
+- [ ] K02 7,2–29,6: taustan soutaja (Niko P47): airot suorina tikkuina rungon alta "kuin hämähäkin jalat", vartalo pystyssä, ei vetoa eikä palautusta.
+- [ ] K02 10,5–11,9: vasen käsi roikkuu tangon vieressä, ei tartu · 10,8–11,0 kortti ilmestyy nyrkkiin · 25,25–25,5 käsi irtoaa ja tanko napsahtaa (epävarma) · 25,75–27 roiske laiturin lankuilla.
+- [ ] K03 57,4–60: kädet T-asennossa, nyrkit ilman sormia.
+- [ ] K04 84,0–85,5: kortti katoaa ikkunalaudan alle, noustessa kädet tyhjät.
+- [ ] K05 91,4–93: kädet hierovat ilmassa kaukana vedestä, roiskeet korkealla · 93,2–93,8 istuu hetken ilmassa penkin yllä · 105,4–105,8 nousu penkiltä napsahtaa · 107,2 jalat penkin jalkojen kohdalla (epävarma) · 109,0–109,2 pöydän pino katoaa ja kädessä on täysikokoinen pyyhe (ottoa ei näy) · 109,4–113 pään kuivaus (Niko P47: solmussa).
+- [ ] K06 122–128,2: paikallaan tynkä kädessä (Niko P47) · 129,6–131 ja 132,6–133,1 kävelee kantopölkyn läpi · 134,0 haamukuva · 136–150 soutu: pitää yhtä airoa kahdella kädellä, toinen airo irrallaan, ei hankaimia, airo rungon läpi · 143–146 valkoinen monikulmio rungossa · 150,6–152,4 kävelee veneen takana veden yllä · 155,8–156 airon palat/pino ilmestyy maahan yhdessä ruudussa · 160,6–162 käsi ojossa 2 s pysähtyneenä.
+- [ ] K07 167,4–167,6: kortti ilmestyy käteen · 172,0–172,2 kortti katoaa lantiolta.
+- [ ] K07→K08 189,2–189,4: kortti ilmestyy käteen ristihäivytyksessä · K08 194,6–198: kortti osuu kenkään; polvistuu ja kurottaa tyhjään, kortti jo kaukana.
+- [ ] Rajat 29,6 (kurotus tankoon jää kesken), 72,0 (pyörä katoaa), 115,4 (pyyhe harteilla → kirves koholla), 162,0 (ojennettu käsi → kuollut alku): heikkoja → siirtymätyö (o).

@@ -186,8 +186,8 @@ function asento(V, S, t) {
   // kävely koko ajan (jalat eivät pysähdy leikkauksessa); korttivilkaisu on vain ylävartalon ele kävelyn päällä
   const walk = t < V.tSh ? kavely(v1) : kavely(V.v2(t));
   let a = { ...walk };
-  if (kk > 0.001) a = sekoitaAsento(walk, { ...walk, vE: kortti.vE, kE: kortti.kE, ikE: kortti.ikE, kaula: kortti.kaula, paa: kortti.paa, s2: walk.s2 + 4 }, smooth(0, 1, kk));
-  a.kortti = kk > 0.12 ? 1 : 0;                                     // kortti kulkee taskuun, kun käsi on laskenut lähes lanteelle
+  // kortti viedään näkyvästi povitaskuun (rigin toiminto; Niko P47: kortti ei saa kadota kädestä)
+  if (kk > 0.001) a = TOIMINNOT.korttiTaskuun({ ...walk, kaula: lerp(walk.kaula, kortti.kaula, kk), paa: lerp(walk.paa, kortti.paa, kk), s2: walk.s2 + 4 * kk }, 1 - kk);
   a.korttiKuva = KORTTI_KUVA; a.korttiKulma = kortti.korttiKulma;
   // kantapääkoe: etujalka (T) ojentuu kannen reunan yli, hovaa jään yläpuolella ja lyö kantapään jäähän (S.ennakoi); jää on kannen alla deckLeft px
   const reach = smooth(V.tStop, V.tStop + 0.5, t), ext = smooth(V.tStop, V.tStop + 0.4, t) * (1 - smooth(V.tSh, V.tSh + 0.35, t));

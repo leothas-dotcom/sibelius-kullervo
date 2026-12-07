@@ -417,7 +417,23 @@ function kirjoitus(p = {}) {
   b.korttiVapaa = sst(0.8, 1, e1) * (1 - sst(0.85, 1, e3)); b.korttiO = O; b.korttiAx = ax; b.korttiSy = sy;
   return b;
 }
-export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus };
+// 8 kortti povitaskuun / taskusta esiin (Niko P47: "tavarat katoilee ja hyppii käteen … ei tavara voi vaan kadota").
+// pohja = asento ilman korttia (esim. kävely). vaihe 0 = kortti lähikädessä rinnan edessä (katsottavana), 0..0.55 = käsi vie kortin takin
+// povitaskuun (kortti kääntyy syrjälleen ja liukuu käden mukana takin alle), 0.55..1 = tyhjä käsi palaa pohjan asentoon. Esiin ottaminen = vaihe 1 -> 0.
+// Kortti näkyy täsmälleen niin kauan kuin käsi ei ole taskulla: se ei ilmesty eikä katoa ilmassa.
+function korttiTaskuun(pohja, vaihe = 0, p = {}) {
+  const u = clamp(vaihe, 0, 1), b = A({ ...pohja });
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] });
+  const hx = dirA(148), hy = perp(hx), Pk = k0.C(0.3, -0.62), Wp = sub(Pk, add(mul(hx, 0.6 * KS), mul(hy, 0)));   // ranne niin, että sormet ovat takin rintamuksen alla
+  const W0 = p.pito ? [p.pito[0], p.pito[1]] : add(k0.SE, [1.12, -0.82]), ang0 = p.pito ? p.pito[2] : 160;        // pito: kortti rinnan edessä (sama kuin TOIMINNOT.kortti(1))
+  const f1 = sst(0, 0.55, u), f2 = sst(0.6, 1, u);
+  const W = lerp2(W0, Wp, f1), ang = lerp(ang0, 148, f1);
+  b.ikE = [W[0], W[1], ang, 1 - f2]; b.kE = lerp(2, pohja.kE ?? 0, f2);
+  b.kortti = u < 0.5 ? 1 : 0; b.korttiKulma = lerp(p.kulma ?? 26, 60, f1); b.korttiKierto = 86 * sst(0.2, 0.5, u);
+  b.zE = 9;
+  return b;
+}
+export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun };
 
 // ---- esineiden osat (rigin yksikköinä) ----
 const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };
