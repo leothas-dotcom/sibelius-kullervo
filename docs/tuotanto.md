@@ -658,3 +658,11 @@ Tuottajan päätös ja toteutus (7.12.2026):
 Tuottajan toimet: sääntö kirjattu käsikirjoitukseen §3.8 (liike tarkoituksellinen, kääntyminen animoidaan, ei peilausta, kuva kuin luontokuva).
 Luvan nojalla tehty keho.js:n leukarivi (huuto laskee leukaa myös kaulan leikkauksessa; odotti Nikon päätöstä). Käynnistetty:
 analysaattorin ajantasaisuuden tarkistus ja liikekatselmus (peilaukset ja paikallaan olot hyväksytyissä kohtauksissa).
+
+### K12 v3 (tuottaja katsoi 7.12.: kontaktiarkki 373–388 s, t341.8, t358.5, t368.0) – HYVÄKSYTTY perusta, korjauskierros annettu
+- Toteutuu ja on kaunis: aurinko metsän takana ja heijastuspylväs, joutsenet nousevat cueissa siivet ylös ja alas, juoksu kädet
+  levällään, puolikuva kasvot ylös (t358.5 on kohtauksen paras kuva), korttirituaali lähikuvana.
+- Viat (tuottaja): (1) kortin lähikuvassa irrallisia harmaita viivoja kortin oikean reunan yli ja korostuskehys on ruudun 5 kohdalla,
+  peukalo ruutujen 5 ja 6 rajalla (pitää olla selvästi ruudulla 6); (2) laajassa kuvassa kädet ovat samassa T-asennossa noin 20 s:
+  ele ei elä (§3.8); (3) alaosan okrakaista on litteä, etualalta puuttuu syvyys; (4) roiskerengas liian suuri.
+- Liikettä ei katsottu videona.
