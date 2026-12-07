@@ -505,7 +505,7 @@ function piirra(K, t, S, V) {
       for (const j of [1, 0]) for (const [pc, [s00, s11]] of osat.entries()) {
         // jatkokset limittäin: lähempi lankku (j = 0) jatkuu täyttölankkujen ketjussa puolen lankun verran siirrettynä
         let s0 = s00, s1 = s11;
-        if (!ty && j === 0) { s0 = edT ? -0.48 : 0.02; s1 = seurT ? 0.48 : 0.98; }
+        // (Niko P43/14: limitetty jatkos piirtyi naapurilankun päälle epäloogisesti -> molemmat lankut päättyvät samalle aluspuulle)
         const ohut = ty === 'halkeaa' && j === 0 && e > 0.02;
         const kaistat = ohut ? [[-0.5, -0.04], [0.04, 0.5]] : [[-0.5, 0.5]];
         for (const [w0, w1] of kaistat) {

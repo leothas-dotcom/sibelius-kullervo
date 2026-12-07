@@ -1415,3 +1415,7 @@ kirkkaus = aksentin voima01, joten hiljeneminen näkyy renkaiden pienenemisenä 
 **P43/8 tehty (kävely nykii 415 s).** Syy: K13 loppuu kävelyyn, mutta K14 alkoi 0,65 s:n seisahduksella (kortti kädessä) ja lähti uudelleen liikkeelle
 ensimmäisellä iskulla: liikkeelle–seis–liikkeelle. Korjaus `k14.js`: askeleet (yksi per isku) alkavat kaksi iskua ennen leikkausta, joten hän kävelee jo
 kuvan vaihtuessa; korttivilkaisu on vain ylävartalon ele kävelyn päällä. Nähty ruutusarjasta 415,2–417,2 s (`runs/kortti/p43e/b.jpg`, t415.5 täysikokoisena).
+
+**P43/14 tehty (pitkospuut, K10).** Syy: lähemmän lankun "limitetty jatkos" ulottui puoli lankkua naapurijaksoon, ja naapurin kaukolankku piirtyi sen
+päälle. Korjaus `k10.js`: molemmat lankut päättyvät samalle aluspuulle. Nähty täysikokoisista 285 s ja 296 s (`runs/kortti/p43f/`).
+Avoin havainto: 296 s hänen päälakensa leikkautuu kuvan yläreunaan (kameran rajaus), käsien peukalot kuuluvat kohtaan P43/2.
