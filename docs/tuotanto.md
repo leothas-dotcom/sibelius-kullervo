@@ -1472,3 +1472,12 @@ Nähty rajaussarjasta 243,0 / 243,3 / 243,7 s (`runs/kortti/p44/o.png`): oksa l�
 - Ohjaaja: hetken asia = "hän on perillä, talo on pimeä, ja hän päättää jättää viestin; hiljaisuudessa suru muuttuu päätökseksi". Suositus: kasvolähikuva, kortti rajauksen alla.
 - Kriitikko: kelpaa ehdoin. Pelkästä kasvosta ei ymmärrä kirjoittamista (kortin kulma ja kynän kärki näkyviin); käsien rajaaminen pois = piilotettu vika; käsi vain keho.js:stä (saannot 17); tauossa kamera ja kynä paikallaan, vain höyry.
 - Tuottajan ehdotus: (1) kirjoittaessa puolilähikuva (pää–polvi), lähempi käsi kirjoittaa ja on kokonaan vartalon edessä, kaukaisempi pitää korttia takareunasta (näkyy vain sormet), kynä on rigin käden otteessa (keho.js) ja kärki kortilla; (2) kamera työntyy kasvoihin pudotus_006:n aikana ja on perillä ennen hiljaisuus_009:ää; hiljaisuudessa katse on jo ikkunassa, vain höyry liikkuu; (3) subito_f_027: katse laskee, kuva palaa puolilähikuvaan, kirjoitus loppuun; (4) ei lähikuvaa kortista (P27 pysyy). Järjestys: ensin kynäote keho.js:ään (yksi tehtävä, iso käsikuva tarkastukseen), sitten asento, sitten kamera.
+
+### P45 jatko (Niko 8.12.2026, sanatarkasti, työn aikana)
+- "Noniin huomaatko, miten kannattaa toimia? Olisiko helpoin kuitenkin laittaa ne kädet toimimaan? Ja ehkä lisätä sitten se naamalähäri myös mukaan?"
+- "SIIS KORJAA NUO PEUKALOT. MITÄ HELVETTIÄ???"
+- "ETKÖ OIKEASTI NÄE MILTÄ NUO PASKAT NÄYTTÄÄ?"
+- "SIIS MITEN NUO HARTIAT SINUSTA KUULUU OLLA? PÄÄLLEKÄIN? VAI MITEN VARTALO TOIMII? OLETKO NYT IHAN OK? PITÄISIKÖ ALOITTAA UUSI SESSIO?????"
+- "NO EIHÄN NUO NYT TOIMI. MITÄ HELVETTIÄ"
+- Tehty (KESKEN, EI HYVÄKSYTTY): keho.js: kynäote ja kynä käden osana (kynaT), ranteen taittoraja käyttöön (ranneKulma oli määritelty mutta ei koskaan kutsuttu; raja 70 astetta, KOSKEE KAIKKIA KOHTAUKSIA, muut kohtaukset tarkastamatta), peukaloPiilo, olkaTx (kokeilu, ei käytössä: Niko hylkäsi päällekkäiset hartiat). k21.js: kortti reidellä, kumara asento, kynä sivutaskusta, tauolla kädet kortilla ja kasvolähikuva (CF), katse ylös ennen hiljaisuus_009:ää, aksentti_B_255 = huokaus.
+- Tuottajan arvio: asento on rakenteeltaan oikein (ei ristissä, kynä otteessa, kärki rivillä, hartiat puolisivuttain), mutta rigin käsi itse on lapanen: sormet yhtenä nippuna, peukalo läppänä. Se ei korjaannu asennolla. Tarvitaan käden uusi piirros keho.js:ään (sormet nivelineen, peukalo tyvestään). Virhe työtavassa: hain asentoa kokeilemalla ja Niko näki jokaisen välivaiheen.

@@ -86,7 +86,7 @@ const ilma = (x, y, kulma) => [x, y, kulma];
 const OLETUS = {
   lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, kaula: 6, paa: 0, kallistus: 0, olat: 0, olkaEteen: 0, kaanto: 0.62, ilme: 'lepo',
   vE: [0, 8, 0], vT: [0, 8, 0], kE: 0, kT: 0, jE: tasa(0.15), jT: tasa(-0.15), ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0],
-  kPeiliE: 0, kPeiliT: 0, korttiKierto: 0,
+  kPeiliE: 0, kPeiliT: 0, korttiKierto: 0, kynaE: 0, kynaT: 0, olkaTx: 0,
   torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
   paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
 };
@@ -505,13 +505,17 @@ const KADET = [
   // 5 lattea: kämmen maassa
   kasiMuoto({ w: 0.155, bx: 0.5, tx: [0.8, 0.9, 0.93, 0.88], g: 0.5, th: { B: [0.14, 0.08], a: 24, kr: 4 }, ln: 0.2 }),
 ];
+// kynäote (Niko P45: kynä kädessä, peukalo oikein): sormet koukussa, etusormi pisin ja kynän päällä, peukalo painaa kynää etusormea vasten.
+// Kynä on käden osa: se kulkee peukalonhangasta (KYNA_HANKA) puristuskohdan kautta kärkeen (KYNA_KARKI), käden koordinaateissa (x KS).
+const KYNAOTE = kasiMuoto({ w: 0.17, bx: 0.4, tx: [0.56, 0.62, 0.7, 0.76], g: 0.85, bend: -0.55, th: { B: [0.13, 0.1], a: 6, kr: 9, s: [0.2, 0.17, 0.13] }, ln: 0.12 });
+export const KYNA_KARKI = [0.88, -0.12], KYNA_HANKA = [0.24, 0.34], KYNA_PITUUS = 0.72;
 function kammen(k) {
   const i = clamp(Math.floor(k), 0, KADET.length - 1), j = min(i + 1, KADET.length - 1), f = clamp(k - i, 0, 1);
   const L = (a, b) => a.map((p, n) => [lerp(p[0], b[n][0], f), lerp(p[1], b[n][1], f), f < 0.5 ? p[2] : b[n][2]]);
   return { m: L(KADET[i].m, KADET[j].m), p: L(KADET[i].p, KADET[j].p), s: KADET[i].s.map((v, n) => L(v, KADET[j].s[n])) };
 }
 // ranteen taite piirrossa: käden kulma kyynärvarteen rajataan pehmeästi ±40 °:een (alle 25 ° ei muutu)
-const RANNE_RAJA = 40, RANNE_POLVI = 25;
+const RANNE_RAJA = 70, RANNE_POLVI = 50;
 function ranneKulma(fd, hx) {
   const a = Math.atan2(fd[0] * hx[1] - fd[1] * hx[0], dot(fd, hx)) / D, aa = abs(a);
   const b = aa <= RANNE_POLVI ? aa : RANNE_POLVI + (RANNE_RAJA - RANNE_POLVI) * Math.tanh((aa - RANNE_POLVI) / (RANNE_RAJA - RANNE_POLVI));
@@ -552,7 +556,7 @@ function luuranko(a0) {
   k.C = (x, y) => add(k.P2, add(mul(k.f2, x), mul(k.u2, y)));
   const oe = a.olkaEteen, selin = a.selin > 0.5, olE = a.olat + (a.olatE || 0), olT = a.olat + (a.olatT || 0);
   k.SE = selin ? k.C(0.4 + oe, -0.23 + 0.16 * olE) : k.C(-0.46 + oe, -0.21 + 0.16 * olE);
-  k.ST = selin ? k.C(-0.46 + oe, -0.25 + 0.16 * olT) : k.C(0.4 + oe, -0.25 + 0.16 * olT);
+  k.ST = selin ? k.C(-0.46 + oe, -0.25 + 0.16 * olT) : k.C(0.4 + oe + (a.olkaTx || 0), -0.25 + 0.16 * olT);   // olkaTx: kaukaisempi olka taaksepäin, kun vartalo on profiilissa (esim. kirjoittaessa)
   k.suu = add(k.N, add(mul(k.hf, 0.31), mul(k.hu, 0.33)));
   const kasi = (S, v, ik, ikK) => {
     let E = add(S, mul(dirA(v[0]), OLKA));
@@ -564,6 +568,7 @@ function luuranko(a0) {
       [E, W] = ik2(S, lerp2(W, Wt, w), OLKA, KYYNAR, -1);
       hx = nrm(lerp2(hx, hk, w));
     }
+    hx = ranneKulma(nrm(sub(W, E)), hx).hx;   // ranne ei taitu yli rajan (Niko P43/2, P45): käsi seuraa kyynärvartta, ranteen kulma ei työnny ulos hihasta
     return { S, E, W, hx, hy: perp(hx) };
   };
   let ikT = null;
@@ -819,7 +824,9 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
   // Yläpää alkaa olkanivelestä ja jää rungon hartialinjan sisään (ei omaa kaarta vartalon päälle).
   const olka = putki(S, E, [[0.0, 0.2, -0.22], [0.12, 0.25, -0.27], [0.4, 0.235, -0.235], [0.72, 0.215, -0.215], [0.9, 0.2, -0.2], [1.0, 0.18, -0.19]], [0.7, 0.85]);
   const varsi = putki(E, W, [[0.0, 0.175, -0.185], [0.2, 0.21, -0.195], [0.52, 0.17, -0.15], [0.88, 0.115, -0.105], [1.0, 0.105, -0.1]], [0.85, 0.4]);
-  const km = kammen(muotoK);
+  let km = kammen(muotoK);
+  const pen = clamp((puoli === 'E' ? a.kynaE : a.kynaT) || 0, 0, 1);   // 0..1: käsi kynäotteessa, kynä mukana kun > 0.5
+  if (pen > 0) { const Lk = (p, q) => p.map((v, n) => [lerp(v[0], q[n][0], pen), lerp(v[1], q[n][1], pen), pen < 0.5 ? v[2] : q[n][2]]); km = { m: Lk(km.m, KYNAOTE.m), p: Lk(km.p, KYNAOTE.p), s: km.s.map((v, n) => Lk(v, KYNAOTE.s[n])) }; }
   // kPeiliE / kPeiliT 0..1: käden peilaus pituusakselin yli (peukalon puoli vaihtuu); välillä käsi kiertyy sivuprofiiliksi (cos), ei veny
   const pk = clamp((puoli === 'E' ? a.kPeiliE : a.kPeiliT) || 0, 0, 1), ym = pk ? (cos(PI * pk) < 0 ? -1 : 1) * max(0.2, abs(cos(PI * pk))) : 1;
   const H2 = ([x, y, t]) => [...add(W, add(mul(hx, x * KS), mul(hy, y * ym * KS))), t];
@@ -829,8 +836,19 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
   // Rento käsi (muoto 0): lähikäsi (E = hahmon oikea käsi) nähdään kämmenselän puolelta, kun peukalo on +hy-puolella; silloin peukalo jää käden TAAKSE
   // ja vain sen etureuna näkyy. Kaukokäsi (T = vasen) nähdään samassa asennossa kämmenen puolelta: peukalo päällä. Peilattuna päinvastoin.
   // (Niko P33: molemmissa peukalo kämmenen päällä = "kaksi vasenta kättä".)
-  const selkaPuoli = muotoK < 0.5 && ((puoli === 'E') === (ym > 0));
-  const peukaloOsa = { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true };
+  const selkaPuoli = pen < 0.5 && muotoK < 0.5 && ((puoli === 'E') === (ym > 0));
+  // kynä: sormien päällä, peukalon alla (piirtojärjestys massa -> kynä -> peukalo)
+  const kynaOsat = [];
+  if (pen > 0.5) {
+    const Hk = ([x, y]) => add(W, add(mul(hx, x * KS), mul(hy, y * ym * KS)));
+    const tip = Hk(KYNA_KARKI), d = nrm(sub(tip, Hk(KYNA_HANKA))), nn = perp(d), pw = 0.028;
+    const Pq = (u, w2) => add(tip, add(mul(d, -u), mul(nn, w2)));
+    kynaOsat.push({ muoto: [[Pq(0.1, pw), Pq(KYNA_PITUUS, pw), Pq(KYNA_PITUUS, -pw), Pq(0.1, -pw)]], vari: '#C08A46', varjo: '#8E6230', siirto: 0.012, oma: true });
+    kynaOsat.push({ muoto: [[Pq(0.1, pw), Pq(0.1, -pw), Pq(0, 0)]], vari: '#E6D2A8', varjo: '#BFA57A', siirto: 0.01, oma: true });   // teroitettu puu
+    kynaOsat.push({ muoto: [[Pq(0.035, pw * 0.36), Pq(0.035, -pw * 0.36), Pq(0, 0)]], vari: '#2B2F3C', varjo: '#2B2F3C', siirto: 0, oma: true });   // lyijy
+  }
+  const piilo = ((puoli === 'E' ? a.peukaloPiiloE : a.peukaloPiiloT) || 0) > 0.5;   // peukalo esineen takana (esim. kortin alla): ei piirretä
+  const peukaloOsa = piilo ? { muoto: [], vari: KV.iho, varjo: KV.ihoV, siirto: 0 } : { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true };
   const ax = nrm(sub(E, S)), n = perp(ax), L = len(sub(E, S));
   const P = (s, w) => add(S, add(mul(ax, s * L), mul(n, w)));
   const HS = 0.8;   // hihansuu (käärity) kyynärpään yläpuolella
@@ -858,13 +876,13 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
       { muoto: mo, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
       { muoto: mo, alue: hiha, vari: KV.takki, varjo: KV.takkiV, valo: KV.takkiValo, siirto: 0.16, viivat: hv },
     ];
-    return selkaPuoli ? [peukaloOsa, ...osatM] : [...osatM, peukaloOsa];
+    return selkaPuoli ? [peukaloOsa, ...osatM] : [...osatM, ...kynaOsat, peukaloOsa];
   }
   const osat = [
     { muoto, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
     { muoto, alue: hihaAlue, vari: KV.paita, varjo: KV.paitaV, siirto: 0.16, viivat: suu },
   ];
-  return selkaPuoli ? [peukaloOsa, ...osat] : [...osat, peukaloOsa];
+  return selkaPuoli ? [peukaloOsa, ...osat] : [...osat, ...kynaOsat, peukaloOsa];
 }
 
 function torviOsat(M, d, lod, mitta = 1, kaari = 0.0) {   // M suukappale, d suunta; kartio + tuohiraidat
