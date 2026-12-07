@@ -24,6 +24,13 @@
 //   hengitys raskas (höyry, rinta)                         | AT.tau (kulkee, ei hiljaisuuksia)            | jakso 3.4 s
 //   pää laskee ikkunoihin, nyrkit pysyvät kiinni           | aksentti_A_066 +0.6 .. aksentti_A_068 +0.6   | smoothstep
 //   nyrkkien värinä                                        | tremolo_ehdokas_012 / _013 (S.voima-vaihe)   | massa 0.2 kitka 1
+//   2-3 raskasta askelta keskelle katua (matka 2.4 x ASKEL)  | aksentti_A_066 +0.2 .. aksentti_A_067          | smoothstep, kävely keho.js
+//   pysähtyy pystyyn, rinta ja hartiat hengittävät isosti   | aksentti_A_067 .. kooda_c, AT.tau (3.4 s)    | hidas
+//   kamera seuraa askelia (hahmo kuvassa 25 % -> 42 %)      | aksentti_A_066 .. aksentti_A_067             | smoothstep, zoom vakio 2.4
+//   nyrkit aukeavat hitaasti (kE/kT 1 -> 2.3)               | dim_aalto_044                                | smoothstep
+//   paino siirtyy jalalta toiselle                          | aksentti_A_067 +0.4 .. A_068, A_068 +0.2 .. A_069 | smoothstep
+//   pää laskee ikkunoihin, sitten käsiin                    | A_066 +0.6 .. A_068 +0.6; A_068 +0.6 .. A_070 | smoothstep
+//   isku: pöllähdys + lumi aidasta (A_065), hartia ja lantio mukana | aksentti_A_065                       | pulssi 0.35 / 0.6 s
 //   -- KERROS 2 MELODIA --
 //   katse taivaalle / ikkunoihin                           | accelerando_011 (u .10), aksentti_A_066 .. 068 | 1.8 s
 //   -- KERROS 3 BASSO / MAA --
@@ -49,15 +56,15 @@ import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKatu, aikataulu, HAHMO, HOR, VR, yS, LASKOKSET, sek, ASKEL } from './katu.js';
 
 // huipun uhma-asento: haara, vartalo taakse, kasvot ylös, käsivarret irti vartalosta, nyrkit (K20 jatkaa tästä)
-export const UHMA = { ...ASENNOT.leveasti, ly: 3.3, s1: -2, s2: -9, kaula: -14, paa: -40, olkaEteen: -0.16, olat: 0.05, ilme: 'uhma',
-  vE: [-34, 38, 0], vT: [38, 42, 0], kE: 1, kT: 1, jE: [1.85, 0.28, 0], jT: [-1.8, 0.28, 0] };
+export const UHMA = { ...ASENNOT.leveasti, lx: 0, ly: 3.25, s1: -1, s2: -6, kaula: -9, paa: -26, olkaEteen: -0.1, olat: 0.1, ilme: 'uhma',
+  vE: [-32, 24, 0], vT: [-26, 28, 0], kE: 1, kT: 1, jE: [1.05, 0.28, 0], jT: [-1.0, 0.28, 0] };
 
 const D = HAHMO.D, HK = HAHMO.korkeus, G = yS(D), H = HK / 7.5;
 const X_ISTUIN = 1385;                                   // K18:n loppu: origo
 const REACH = 2.2;                                       // nyrkin kantama pään mittoina (isku)
 const KATTO = { T3: [720, 1030], T4: [1100, 1440], T5: [1510, 1870] };
 const VALO = { kohti: [-0.85, -0.35], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.5, savy: 0.3 };
-const CAM6 = { z: 2.1, x: 1560, y: 640 };               // iskun kuva (kamera kiinteä, jotta nyrkki osuu aitaan kuvassa)
+const CAM6 = { z: 2.4, x: 1625, y: 653 };               // iskun kuva (kamera kiinteä, jotta nyrkki osuu aitaan kuvassa)
 const AITA_X = 1480;                                     // aita T4:n ja T5:n välissä (syvyys 1.01)
 const DB = 0.26, XB = 900, YB = yS(DB), HB = HK * D / DB;   // huipun lähihahmo (matala kuva): syvyys DB, taivas näkyy hänen takanaan
 const heroPB = (x, y) => [960 + (x - 960) * DB, 540 + (y - 540) * DB];
@@ -79,7 +86,7 @@ function valmistele(S) {
   const c = (id) => S.cue(id), ta = (id) => { const q = c(id); return q.t ?? q.alku; };
   const AT = aikataulu(S);
   const A = (t) => S.kanava('orkesteri_aanekkyys', t);
-  const V = { AT, A, tA: ta('subito_f_024'), acc: c('accelerando_011'), ff12: c('tasanne_ff_012'), ff13: c('tasanne_ff_013'), tLoppu: S.aikaAnkkurista('kooda_c') };
+  const V = { AT, A, tA: ta('subito_f_024'), acc: c('accelerando_011'), ff12: c('tasanne_ff_012'), ff13: c('tasanne_ff_013'), dim: c('dim_aalto_044'), tLoppu: S.aikaAnkkurista('kooda_c') };
   V.iskut = ISKUT.map(([id, laji, k]) => ({ t: ta(id), laji, k, voima: c(id).voima01 ?? c(id).voima ?? 0.6 }));
   V.tI = {}; for (const [id] of ISKUT) V.tI[id.slice(-3)] = ta(id);
   V.vaihe = S.voima((t) => 0.2 + A(t), { massa: 1.5, kitka: 1 });
@@ -97,7 +104,8 @@ function valmistele(S) {
   // askeleet kadulle
   V.tW0 = V.tI['062'] - 0.2; V.tW1 = V.ff12.t;
   V.matka = XP - X_ISTUIN;
-  V.xH = (t) => X_ISTUIN + V.matka * smooth(V.tW0, V.tW1, t);
+  V.tW2a = V.tI['066'] + 0.2; V.tW2b = V.tI['067']; V.matka2 = 2.4 * ASKEL;   // 2-3 raskasta askelta keskelle katua iskun jälkeen
+  V.xH = (t) => X_ISTUIN + V.matka * smooth(V.tW0, V.tW1, t) + V.matka2 * smooth(V.tW2a, V.tW2b, t);
   V.nopeus = (t) => (V.xH(t + 0.04) - V.xH(t - 0.04)) / 0.08 / ASKEL;   // askelta / s
   V.hu = (t) => smooth(V.ff13.t - 0.35, V.ff13.t + 0.25, t) * (1 - smooth(V.ff13.t + 2.6, V.ff13.t + 3.8, t));
   return V;
@@ -153,26 +161,44 @@ function asento(t, V, R, S) {
   // leveä asento (UHMA) + inhale
   const pW = smooth(V.ff12.t + 0.2, V.ff12.t + 2.2, t);
   if (pW > 0) a = sekoitaAsento(a, { ...UHMA, istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, pW);
+  if (liike > 0 && t > V.ff12.t) {   // toinen kävely (iskun jälkeen) päällä leveän asennon
+    const w = { ...kavely(cyc), kE: 1, kT: 1, istuinLaji: 'ei', paa: a.paa, kaula: a.kaula, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
+    a = sekoitaAsento(a, w, liike);
+  }
   const inh = smooth(V.ff12.t + 0.5, V.ff13.t - 0.35, t) * (1 - smooth(V.ff13.t + 2.6, V.ff13.t + 4.0, t));
-  a.paa -= 14 * inh; a.s2 -= 5 * inh; a.olat = (a.olat ?? 0) + 0.35 * inh; a.vE = [a.vE[0] - 8 * inh, a.vE[1], a.vE[2]]; a.vT = [a.vT[0] + 8 * inh, a.vT[1], a.vT[2]];
+  a.paa -= 6 * inh; a.s2 -= 4 * inh; a.olat = (a.olat ?? 0) + 0.35 * inh; a.vE = [a.vE[0] - 9 * inh, a.vE[1] + 55 * inh, a.vE[2]]; a.vT = [a.vT[0] - 9 * inh, a.vT[1] + 55 * inh, a.vT[2]];
   // isku aitaan (A_065): ennakointi taakse, isku eteen IK:lla, takaisku
   const t65 = tI['065'];
   const taakse = smooth(t65 - 0.75, t65 - 0.15, t) * (1 - smooth(t65 - 0.15, t65 - 0.02, t));
   const eteen = smooth(t65 - 0.15, t65, t) * (1 - smooth(t65 + 0.12, t65 + 1.0, t));
   if (taakse > 0 || eteen > 0) {
     a.vE = [lerp(a.vE[0], -62, taakse), lerp(a.vE[1], 70, taakse), a.vE[2]];
-    a.s1 += -6 * taakse + 16 * eteen; a.s2 += -4 * taakse + 12 * eteen; a.paa += 12 * eteen; a.kaula += 6 * eteen;
-    a.ikE = [REACH, 4.3, 95, eteen]; a.kE = 1;
+    a.s1 += -6 * taakse + 26 * eteen; a.s2 += -4 * taakse + 18 * eteen; a.paa += 12 * eteen; a.kaula += 6 * eteen;
+    a.ikE = [REACH, 2.9, 95, eteen]; a.kE = 1; a.ly -= 0.45 * eteen;
+    a.olkaEteen = (a.olkaEteen ?? 0) + 0.3 * eteen - 0.08 * taakse; a.lx = (a.lx ?? 0) + 0.25 * eteen - 0.12 * taakse;   // koko hartia ja lantio mukana
   }
+  // iskun jälkeen: paino siirtyy jalalta toiselle (A_066 -> A_067 taakse, A_068 -> A_069 eteen), ei hyppyjä
+  const sw = smooth(tI['067'] + 0.4, tI['068'], t) - smooth(tI['068'] + 0.2, tI['069'], t) * 0.8;
+  a.lx = (a.lx ?? 0) - 0.35 * sw; a.ly = (a.ly ?? 4) - 0.12 * sw;
+  const pU = smooth(V.tW2b - 0.8, V.tW2b + 0.6, t);   // pysähdyttyä pystyyn: ei takakenoa
+  a.s1 = lerp(a.s1, 2, pU); a.s2 = lerp(a.s2, 2, pU); a.kaula = lerp(a.kaula, 0, pU); a.ly = lerp(a.ly ?? 4, 3.75, pU); a.lx = lerp(a.lx ?? 0, 0, pU * 0.7);
+  a.jE = [lerp(a.jE[0], 0.8, pU), a.jE[1], a.jE[2]]; a.jT = [lerp(a.jT[0], -0.75, pU), a.jT[1], a.jT[2]];
+  // nyrkit aukeavat hitaasti dim_aalto_044:n mukana (K20 avaa lopun)
+  const auki = smooth(V.dim.t + 0.6, V.dim.loppu, t) * smooth(tI['065'] + 0.8, tI['066'] + 0.6, t);
+  a.kE = lerp(a.kE, 2.3, auki); a.kT = lerp(a.kT, 2.3, auki);
   // pää laskee taivaalta ikkunoihin (A_066 .. A_068), nyrkit pysyvät kiinni
   const lask = smooth(tI['066'] + 0.6, tI['068'] + 0.6, t);
   a.paa = lerp(a.paa, -6, lask); a.kaula = lerp(a.kaula, 4, lask); a.s2 += 4 * lask;
+  const lask2 = smooth(tI['068'] + 0.6, tI['070'], t);   // katse painuu kohti käsiä (K20 jatkaa)
+  a.paa = lerp(a.paa, 8, lask2); a.kaula = lerp(a.kaula, 8, lask2);
   // nyrkkien värinä (tremolo)
   const tr = V.trEnv(t), ph = V.trFaasi.paikka(t);
-  if (tr > 0) { a.vE = [a.vE[0] + 1.6 * tr * Math.sin(ph * 9), a.vE[1] + 2 * tr * Math.sin(ph * 7.3 + 1), a.vE[2]]; a.vT = [a.vT[0] - 1.6 * tr * Math.sin(ph * 8.1), a.vT[1] + 2 * tr * Math.sin(ph * 6.7), a.vT[2]]; }
+  if (tr > 0) { a.vE = [a.vE[0] + 3.2 * tr * Math.sin(ph * 9), a.vE[1] + 4 * tr * Math.sin(ph * 7.3 + 1), a.vE[2]]; a.vT = [a.vT[0] - 3.2 * tr * Math.sin(ph * 8.1), a.vT[1] + 4 * tr * Math.sin(ph * 6.7), a.vT[2]]; }
   // hengitys (hengitysaika), raskas isku jälkeen
   const hen = 0.5 - 0.5 * Math.cos(2 * Math.PI * V.AT.tau(t) / 3.4), raskas = lerp(1, 1.9, smooth(t65, t65 + 1.5, t));
-  a.s2 += 2.2 * hen * raskas * smooth(V.tA + 1, V.tA + 3, t); a.paa -= 0.8 * hen * raskas * pW;
+  const pys = smooth(V.tW2b - 0.5, V.tW2b + 1, t); a.s2 += (2.2 + 2.2 * pys) * hen * raskas * smooth(V.tA + 1, V.tA + 3, t); a.olat = (a.olat ?? 0) + (0.3 + 0.5 * pys) * hen * (raskas - 1) / 0.9 + 0.5 * pys * hen; a.ly = (a.ly ?? 4) + 0.3 * pys * (hen - 0.5); a.paa -= 9 * pys * (hen - 0.5);
+  a.s1 += 4 * pys * (hen - 0.5); a.vE = [a.vE[0] - 12 * pys * (hen - 0.5), a.vE[1], a.vE[2]]; a.vT = [a.vT[0] - 12 * pys * (hen - 0.5), a.vT[1], a.vT[2]];   // rinta ja käsivarret nousevat hengityksen mukana
+  a.lx = (a.lx ?? 0) + 0.12 * pys * Math.sin(2 * Math.PI * V.AT.tau(t) / 6.8);   // paino keinuu hitaasti a.paa -= 0.8 * hen * raskas * pW;
   a.talvi = 0.6; a.tuuliEdesta = 0; a.selin = 0; a.istuinLaji = 'ei';
   a.ilme = ilme(t, V);
   return a;
@@ -186,7 +212,7 @@ function ilme(t, V) {
   e = sekoitaIlme(e, E.uhma, smooth(f(0.3), f(0.55), t));
   e = sekoitaIlme(e, E.raivo, 0.65 * smooth(V.ff12.t + 1, V.ff13.t - 0.3, t) * (1 - smooth(tI['065'] + 0.3, tI['065'] + 1.6, t)));
   const hu = V.hu(t);
-  e = { ...e, huuto: 0.95 * hu, luomiAukko: lerp(e.luomiAukko, 0.32, hu) };
+  e = { ...e, huuto: 1.0 * hu, luomiAukko: lerp(e.luomiAukko, 0.75, hu), suuAukko: lerp(e.suuAukko ?? 0, 0.95, hu), leukaAlas: lerp(e.leukaAlas ?? 0, 0.75, hu), suuLeveys: lerp(e.suuLeveys ?? 0, 0.35, hu) };
   e = sekoitaIlme(e, E.raivo, 0.5 * smooth(tI['065'] - 0.4, tI['065'], t) * (1 - smooth(tI['065'] + 0.3, tI['065'] + 1.6, t)));
   e = sekoitaIlme(e, E.tyhja, smooth(tI['066'] + 1, tI['068'] + 1, t));
   return e;
@@ -197,12 +223,14 @@ function kamera(t, S, V) {
   const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
   const x = V.xH(t), tI = V.tI;
   if (t >= tI['064']) {   // kova leikkaus kadun tasolle: iskun kuva (CAM6), sitten puolikuva ikkunoihin
-    const e1 = smooth(tI['066'] + 0.6, tI['067'], t);
-    return { x: lerp(CAM6.x, 1600, e1), y: lerp(CAM6.y, 650, e1), zoom: lz(CAM6.z, 2.0, e1), kehys: 0 };
+    // iskun jälkeen kamera seuraa askelia: hahmo siirtyy kuvan vaaka-akselilla f0 -> 0.42 (A_066 .. A_067), zoom vakio (hahmo >= 45 % kuvan korkeudesta)
+    const s = 1 - 1 / CAM6.z, f0 = sx(D, XP, CAM6) / 1920, fr = lerp(f0, 0.42, smooth(tI['066'], tI['067'], t));
+    const cx = t < tI['066'] ? CAM6.x : 960 + D * (x - 960) - (fr * 1920 - 960) * (D - s);
+    return { x: cx, y: CAM6.y, zoom: CAM6.z, kehys: 0 };
   }
   if (t >= V.ff12.t) {   // kova leikkaus matalaan leveään kuvaan: lähihahmo, taivas takana; työntö kasvoihin
-    const eP = smooth(V.ff12.loppu, V.ff13.t + 1.5, t), [x0, y0] = heroPB(XB - 40, YB - 0.74 * HB), [x1, y1] = heroPB(XB + 6, YB - 0.9 * HB);
-    const z = lz(1.0, 1.27, eP) * (1 + 0.02 * smooth(V.ff13.t + 1.5, tI['064'], t));
+    const eP = smooth(V.ff12.loppu, V.ff13.t + 0.8, t), [x0, y0] = heroPB(XB - 40, YB - 0.74 * HB), [x1, y1] = heroPB(XB + 6, YB - 0.72 * HB);
+    const z = lz(1.0, 1.18, eP) * (1 + 0.02 * smooth(V.ff13.t + 1.5, tI['064'], t));
     return { x: lerp(x0, x1, eP), y: lerp(y0, y1, eP), zoom: z, kehys: 0 };
   }
   const shots = [
@@ -287,7 +315,7 @@ function rintamanValo(K, cam, etu, yR) {
 // punaisen valon sävytys: matala monikerto (syventää lumen ja seinien vaalean pinkin kylläiseksi punaiseksi; ei välähdys, kasvaa rintaman mukana)
 function punaSavy(K, cam, pun) {
   if (pun <= 0) return;
-  K.taso(0.86, (c) => { c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.4 * pun; c.fillStyle = '#B8606A'; c.fillRect(-4000, -4000, 12000, 12000); c.restore(); });
+  K.taso(0.86, (c) => { c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.10 * pun; c.fillStyle = '#B8606A'; c.fillRect(-4000, -4000, 12000, 12000); c.restore(); });
 }
 
 // aksentti_A_065: nyrkki osuu aitaan; lunta lentää aidan päältä (painovoima, kaaret), nousu iskun hetkellä
@@ -295,10 +323,11 @@ function aidanLumi(K, t, V, x, pun) {
   const u = t - V.tI['065'];
   if (u < 0 || u > 1.5) return;
   K.taso(0.915, (c) => {
-    const px = x + REACH * H + 4, py = G - 4.2 * H, g = 950;
-    const v = sek('#E2EAF6', '#F2A8A0', pun);
-    for (let i = 0; i < 16; i++) {
-      const ang = -2.3 + 2.4 * hash(i * 3.7 + 1), sp = 70 + 140 * hash(i * 1.9 + 5), r = 2.2 + 3.6 * hash(i * 5.3 + 2);
+    const px = x + REACH * H + 4, py = G - 2.4 * H, g = 950;
+    const v = sek('#F4F8FF', '#FFD2CC', pun);
+    const pf = pulssi(u, 0.35); if (pf > 0.02) { const gg = c.createRadialGradient(px, py - 10, 0, px, py - 10, 90); gg.addColorStop(0, `rgba(255,226,220,${0.85 * pf})`); gg.addColorStop(1, 'rgba(255,226,220,0)'); c.fillStyle = gg; c.fillRect(px - 100, py - 110, 200, 200); }
+    for (let i = 0; i < 34; i++) {
+      const ang = -2.3 + 2.4 * hash(i * 3.7 + 1), sp = 70 + 140 * hash(i * 1.9 + 5), r = 2.6 + 5.4 * hash(i * 5.3 + 2);
       const X = px + Math.cos(ang) * sp * u * 0.7 + 8 * u, Y = py + Math.sin(ang) * sp * u + 0.5 * g * u * u;
       if (Y > G + 14) continue;
       c.globalAlpha = 1 - smooth(0.9, 1.5, u); c.fillStyle = v; c.beginPath(); c.arc(X, Y, r * (1 - 0.35 * smooth(0, 1.2, u)), 0, 2 * Math.PI); c.fill();
