@@ -1339,3 +1339,10 @@ Päätös (tuottaja): kyllä, penkki. Laiturin päähän selkänojaton lankkupen
 Käsi nousee polvelta vain vähän melodian mukana. Neljä aksentoitua terssiä ovat nyt neljä laulettua aksenttia (suu, rinta, pää, käsi), eivät pisaroita veteen:
 penkiltä pisara putoaisi syliin. Nousu penkiltä: jalat ovat jo kannella, käsi tukee penkkiin. Paluukävely 2 askelta (oli 3). Käsikirjoitus K05 päivitetty.
 Tarkastettu: pätkä 92,6–107,4 s kontaktiarkista (2,5 ruutua/s) ja yksi ruutu täysikokoisena (103,6 s). Talvi (K16) ennallaan, ei tarkastettu tässä.
+
+### P39 (Niko 7.12.2026, kuvakaappaus K05: pyyhe käsissä)
+> "hahaah mitkä jalat nämä on? Kaksi vasenta jalkaa?"
+
+Syy: K05 piirsi pyyhkeen päälle omat irtokätensä (lapio + neljä tikkua, peukalo molemmissa samalla puolella), eivät hahmon käsiä.
+Korjaus: pyyhekädet piirretään nyt keho.js:n `piirraKasi`-funktiolla (sama käsi kuin hahmolla, ote-muoto, peukalot vastakkaisilla puolilla, ranne hihan päässä).
+Tarkastettu 1,5x-rajauksista 110,0 / 110,7 / 112,1 / 114,5 s: kädet ovat nyrkkiotteessa pyyhkeen reunalla. Auki: nyrkit ovat vähän kookkaat ja kulmikkaat; kuuluu käsien uudelleensuunnitteluun.

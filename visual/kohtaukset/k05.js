@@ -58,7 +58,7 @@
 //   (talvi/k16) savu ja ikkunan valo                            | ritardando_007                              | savu +0..4 s, valo +2..6 s
 //   (talvi/k16) lopussa taakse laajaksi                         | tasanne_028 .. loppu                        | integroitu eteneminen
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho, kavely, KEHOVARIT } from '../keho.js';
+import { ASENNOT, sekoitaAsento, piirraKeho, kavely, KEHOVARIT, piirraKasi as kehoKasi } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 
 const HOR = 500;
@@ -575,6 +575,7 @@ export function teeSauna(M) {
   // pyyhe kädessä / päässä / harteilla: kangas, jonka muoto seuraa käsiä (roikkuu painon mukaan), muuttuu päälle vedettäväksi ja lopuksi harteille.
   // Kolme avainmuotoa 12 pisteellä: HB (käsistä roikkuva), CAP (pään päällä), STOLE (harteilla); morffaus cue-aikojen mukaan.
   const HB_HEM = [6, 7, 8, 9, 10];
+  const PEILI_E = 1;
   // pään päällä: tukan päällä ja niskaan (otsa ja silmät vapaina); harteilla: niskan ympäri, kaksi päätä rinnan edessä
   const CAPQ = [[0.38, 0.88], [0.3, 1.12], [0.0, 1.25], [-0.4, 1.2], [-0.72, 0.9], [-0.85, 0.3], [-0.88, -0.55], [-0.7, -0.78], [-0.5, -0.82], [-0.32, -0.7], [-0.28, -0.3], [-0.2, 0.35]];
   const STOQ = [[-0.55, 0.05], [-0.25, 0.28], [0.15, 0.3], [0.5, 0.1], [0.72, -0.7], [0.82, -1.5], [0.86, -2.2], [0.7, -2.3], [0.55, -2.25], [0.42, -2.3], [0.3, -2.2], [0.12, -0.3]];
@@ -645,8 +646,10 @@ export function teeSauna(M) {
     const folds = [0.25, 0.5, 0.75].map((u) => [[lerp(poly[0][0], poly[4][0], u), lerp(poly[0][1], poly[4][1], u)], [lerp(poly[10][0], poly[6][0], u), lerp(poly[10][1], poly[6][1], u)]]);
     kangasPala(poly, HB_HEM, folds);
     // kädet kankaan päällä (kämmen ja sormet)
-    piirraKasi(c, G1, dir(k.kE), 0.14);
-    if (wFar > 0.5) piirraKasi(c, G2r, dir(k.kT), 0.14);
+    // kädet kankaan päällä: hahmon oma käsi (keho.js), ote; peukalot vastakkaisilla puolilla (P39)
+    const ranne = (kk) => piste(T, [kk.W[0], kk.W[1]]);
+    kehoKasi(c, { ranne: ranne(k.kE), suunta: dir(k.kE), H, peili: PEILI_E * sg, ote: 0.8 });
+    if (wFar > 0.5) kehoKasi(c, { ranne: ranne(k.kT), suunta: dir(k.kT), H, peili: -PEILI_E * sg, ote: 0.8 });
   }
 
   function piirra(K, t, S, V) {
