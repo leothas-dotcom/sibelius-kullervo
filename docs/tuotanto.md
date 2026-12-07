@@ -804,3 +804,6 @@ Päätökset:
 ### K15 v4 (tuottajan tarkastus 7.12.)
 - Korjattu ja nähty: vastarannan valo on nyt kulkusuunnassa vasemmalla (448,6 ja 470,0), kupolipilvet pois, pehmeät pilvikerrokset, keskialan saaret ja kuuset, laituri pois. Hyväksytty pohjaksi.
 - Auki: (1) polvillaan ele on yhä pieni: tiheässä sarjassa 2 s näyttää lähes samalta, pää pysyy alhaalla eikä katse nouse valoon näkyvästi; (2) halkeama on paksu musta sarjakuvaviiva; (3) suorakulmaiset lumiviirut ja isot kaksoisympyrä-hiutaleet hahmon vieressä; (4) hengityshöyry ei erotu.
+
+### K14 v5 (tuottajan tarkastus 7.12.): kävely ja huivi HYLÄTTY
+- Halkeamat nyt hyvät (yksi päähalkeama, loivat mutkat). Oma kävelyfunktio `kavelyK` teki kävelystä varpaillaan hyppelyä ja huivin päistä jäykkiä pikselilevyjä repun päälle. Päätös: oma kävely ja omat huivin päät pois, tilalle keho.js:n vakiokävely täsmälleen kuten K15:ssä (hyväksytty). Tuore agentti (v6). Oppi: jalkojen päällekkäisyys ohitushetkellä profiilissa ei ole vika; älä tilaa siihen korjausta.
