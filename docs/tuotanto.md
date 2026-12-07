@@ -755,3 +755,9 @@ Päätökset:
   `fraasi_vaihe`, `fraasi_alku`, `savellaji_*`, `urkupiste` …) samalla `S.kanava(nimi, t)`:llä. Tarkistettu: sivu latautuu ja renderöi
   (testistilli K13 399,2 s); yksittäisen melodiakanavan arvoa ei vielä luettu kohtauksesta. Rakentajat voivat nyt sitoa melodian ja
   urkupisteen mitattuun kanavaan sijaisten (`keski`, `korkea`) tilalle: K08, K10, K11 päivitetään viimeistelykierroksessa.
+
+### K08 v5 (tuottaja katsoi 7.12.: t190.2, t196.4, t218.4) – HYVÄKSYTTY perusta, yksi kohta uudelle rakentajalle
+- Korjattu ja nähty: yö tulee värin ja valon liukuna koko maisemaan (ei pyyhkäisyrajaa); kortti lentää selvästi hänen edessään (t196.4).
+- EI kunnossa (t218.4): kortin kiinniotto rinteessä. Hän on polvillaan rinteen reunan päällä kuin ilmassa, kortti on pieni viiva
+  kaksi pään mittaa alempana, käsi ei osu siihen. Annettu uudelle rakentajalle rajattuna tehtävänä (jakso 214–225 s).
+- Avoin: tähdet syttyvät yhtä aikaa (yksi kerrallaan vaatisi tunturi.js:n muutoksen).
