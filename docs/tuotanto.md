@@ -1602,3 +1602,10 @@ Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 - [ ] K07 167,4–167,6: kortti ilmestyy käteen · 172,0–172,2 kortti katoaa lantiolta.
 - [ ] K07→K08 189,2–189,4: kortti ilmestyy käteen ristihäivytyksessä · K08 194,6–198: kortti osuu kenkään; polvistuu ja kurottaa tyhjään, kortti jo kaukana.
 - [ ] Rajat 29,6 (kurotus tankoon jää kesken), 72,0 (pyörä katoaa), 115,4 (pyyhe harteilla → kirves koholla), 162,0 (ojennettu käsi → kuollut alku): heikkoja → siirtymätyö (o).
+
+### P47 · Ohjaaja + kriitikko + päätös: K06 tauot, K13 jäätyminen, K14 laituri (8.12.)
+Kolme ohjaajaa (yksi kohtaus kukin) ja yksi kriitikko. Tuomio kaikista: HYVÄKSY EHDOIN. Tuottajan päätös: toteutetaan kriitikon ehdoin; teksti kirjattu `docs/kasikirjoitus.md`:hen kunkin kohtauksen perään.
+- K13: lampi jäätyy itsestään, hän on todistaja: polvistuu vesirajaan ja koskee VETTÄ; jääneulaset kasvavat rannan reunasta sormen vierestä, eivät sormesta eivätkä lumesta.
+- K14: kansi korkealle jään yläpuolelle, hän istuutuu reunalle ja koettaa jäätä kantapäällä, vasta sitten päästää irti. Uudet asennot rigiin.
+- K06: (a) hän valmistelee iskun (halko pölkylle, kirves irti pölkystä, jatkuva nosto), kamera liikkeessä alusta; (b) horjahdus, suoristuu, katsoo terää ja tynkää, kääntää tynkää kädessään.
+- Toteutusjärjestys (kriitikko): K06 (a), K06 (b), K13, K14.

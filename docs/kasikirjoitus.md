@@ -137,6 +137,16 @@ latoo pinoa, pino kaatuu. Veneelle (diminuutio = lyhyemmät, hätäisemmät vedo
 `011`: tuhto. `012`: laita, vettä veneessä. Vene ajelehtii rantaan, hän istuu siinä airon tynkä kädessä ja nousee vasta, kun keula osuu rantakiviin (Niko P41: ei kävele veneestä kesken matkan). `013`: polvillaan rannalla, kokoaa palat. `014`: laiturin tolppa katkeaa. Pasuunat (pääteeman
 ydin): hän suoristuu hetkeksi täyteen mittaansa rikkinäisen veneen vieressä. Tauko: hän seisoo kädet auki, mikään ei liiku.
 Lopuksi asettaa airon palat vierekkäin, kortin kulmaan on tullut halkeama, ja lähtee ennen aamua. HYVÄKSYTTY perusta (Niko: paras kohtaus).
+**K06, tauot (P47, 8.12.: ohjaaja + kriitikko + tuottajan päätös; Niko: "ei voi olla paikallaan kenraalipaussin ajan, kirves kädessä"):**
+(a) Alku `t03` – `aksentti_A_006`: hän on jo pölkyn luona (enintään 1–2 askelta, valmis ennen `pizz_ehdokas_007`). Kirves on isketty pölkkyyn ja näkyy
+kuvassa alusta asti. `pizz_ehdokas_007`: hän nostaa halon pystyyn pölkylle ja irrottaa kirveen. `pizz_ehdokas_008`: paino takajalalle, kirves alkaa
+nousta. `pizz_ehdokas_009`: kirves pään yläpuolella; nosto on JATKUVA (ei pysähdystä huipulle), `cresc_aalto_011`:ssa selkä jännittyy ja tulee vastaliike
+ennen iskua. Kamera lähtee heti alusta hitaasti kohti hakkuupaikkaa eikä pysähdy.
+(b) `aksentti_A_007` – `fermaatti_007` loppu: varren katketessa liike jatkuu tyhjään ja hän horjahtaa askeleen eteen (`matala_askel_007`); terä jää
+maahan. `dim_aalto_010`: hän suoristuu hitaasti, katse ensin terään maassa, sitten tynkään. `korkea_askel_011`: pieni askel taakse. `fermaatti_007`:
+hän nostaa tyngän silmien tasalle ja kääntää sitä hitaasti, toinen käsi koskee säröistä päätä; liike hidastuu ja pysähtyy vasta lopussa. Fermaatin
+lopussa tynkä putoaa ja hän kävelee pinolle (`fermaatti_008`). Kamera hivuttautuu koko ajan (parallaksi).
+
 
 **K07 · Tunturi, ruska · `paatos` 162,0 – `pudotus_002` 188,91 · teema 5**
 SOI (*arvio*): päätösteema kahdesti jyrkällä värikontrastilla: kevyt huilu + fagotti viulujen tremolon päällä, sitten tumma: sellot,
@@ -200,6 +210,15 @@ Ei halua mitään (ainoa hetki, kun hän ei yritä) · ottaa hiutaleen kämmenel
 hiutaleet osuvat veteen renkaiksi, yksi kerrallaan. Puupuhaltimien epäröivä teema: hän hymyilee, ensin vähän. `aksentti_A_040`: jälkeen
 jääneen joutsenen varjo pyyhkii hänen ylitseen. Matalat jouset + fagotit: pilvi palaa, valo kylmenee, lampi alkaa jäätyä reunoilta;
 hän tajuaa, että on joulukuu, ottaa kortin (ruutu 7) ja lähtee.
+**K13, jäätyminen (P47, 8.12.: ohjaaja + kriitikko + tuottajan päätös; Niko: "eihän maassa ole jäätä, kun maassa on lunta"):**
+Lampi jäätyy ITSESTÄÄN, kun talvi tulee (pilvi, kylmä valo, matalat jouset): hän on todistaja, ei tekijä (K13: ei halua mitään, ei riko mitään).
+Vain vesi jäätyy; lumessa ei ole jäätä eikä halkeamia. `aksentti_A_040` (joutsenen varjo) jälkeen hän kävelee rantapenkan reunalle (`aksentti_B_132`)
+ja polvistuu VESIRAJAAN: lumi on hänen allaan ja takanaan, tumma vesi edessä ja alempana; kamera laskeutuu vesirajan korkeudelle, vesi etualalla.
+`tasanne_021`: sormenpäät veden pintaan, rengas leviää. Rytmin vaihdossa (409,5) ensimmäiset jääneulaset kasvavat rannan reunasta ja kaislojen
+juurelta hänen sormensa VIERESTÄ (eivät sormesta): hän tuntee kylmän. `aksentti_B_133`: käsi vetäytyy. Hän nousee; jää kasvaa reunoilta ja
+kaukorannalta matalien jousten mukana (`matala_askel_021`), lampi harmaantuu. Kortti pienenä kädessä, hän lähtee. Poistettu: jääkiekko ja
+halkeamat lumessa, "jää halkeaa sormen alta", säpsähdys.
+
 
 ### III NÄYTÖS – TALVI: läpi (kertaus)
 
@@ -208,6 +227,15 @@ SOI (*arvio*): kertaus alkaa poikkeuksellisen selvästi; soitinnus lähes kuin a
 Haluaa oikaista jään yli · astuu jäälle, koettaa kantapäällä, kävelee · riite halkeaa askeleesta · uhkarohkeus.
 K01:n järvi samasta kohdasta, nyt jäässä. Korttirituaali (ruutu 7). Ostinaton ristipaino = askel ja jään vastaus vuorotellen.
 `aksentti_A_042`: halkeama lähtee hänen kantapäästään pitkänä viivana selälle. Hän jatkaa.
+**K14, laituri ja jään koettaminen (P47, 8.12.: ohjaaja + kriitikko + tuottajan päätös; Niko: "nyt tuntuu, että hän kokeilee sitä laituria"):**
+Lavaste: laiturin kansi on selvästi jään YLÄPUOLELLA (n. 0,6 m, kolmannes hahmon korkeudesta), lunta kannella, pystykylki ja tolpat näkyvät, tolpat
+jäässä kiinni (tumma rengas juuressa); kansi heittää varjon jäälle. Kuva sivusta tai 3/4-kuvana (ei syvyyskävelyä), profiili näkyy kokeissa.
+`aksentti_A_041`: yhden elementin tapahtuma (lumi pöllähtää kannen reunalta), hän kävelee kannella. `aksentti_B_134`, `ritardando_006`: pysähtyy
+päähän, katse alas jäälle, ISTUUTUU reunalle ja laskee jalat alas (jos istuutuminen ei toimi sujuvasti: kyykky reunalla, käsi kannessa).
+`aksentti_B_135`: koe 1, kantapää koskettaa jäätä kevyesti. `aksentti_B_136` → `cresc_aalto_037`: koe 2 liukuu kokeeksi 3: paino siirtyy vähitellen
+jalalle, käsi vielä reunalla, hiushalkeama kantapään vieressä. `aksentti_A_042`: jää kestää, särö lähtee kantapään vierestä pitkänä viivana selälle.
+`aksentti_B_138`: hän päästää irti ja seisoo jäällä; `cresc_aalto_038`: kävelee selälle. Poistettu: matala kansi jään tasossa ja kannelta suoraan jäälle kävely.
+
 
 **K15 · Jää, lumipyry · `t11` 437,8 – `kertaus_b` 484,0 · teema 8**
 SOI (*arvio, lähteet ristiriidassa*): pääteema kuten esittelyssä (klarinetti ja torvet, sitten jouset); toisen lähteen mukaan vaskilla
