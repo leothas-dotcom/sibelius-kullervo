@@ -1085,3 +1085,9 @@ ennen 3,3); hän kauhoo vettä kasvoille polvillaan; pyyhe on kädessä selvä l
 (n. 94–105 s) lähes liikkumatta (Nikon "paikallaan useamman sekunnin" on yhä totta); nousussa n. 106 s näkyy läpikuultava haamuhahmo (ristihäivytys, kielletty);
 K04:n ovella hän ilmestyy puoliläpinäkyvänä; pään päällä pyyhe on valkoinen möykky ja nyrkit kaksi palloa; lopussa pyyhe on jäykkä laatta selässä repun päällä;
 hahmo on leveissä kuvissa pieni. Kortin aito kääntö K04:ssä odottaa keho.js-parametria (työn alla).
+
+### K12 P27-korjaus (tuottaja renderöi itse 329–388 s omalla sivullaan ja katsoi arkit runs/kortti/k12p27/tark_02, tark_04 + t365.0.png): HYVÄKSYTTY, yksi jatko odottaa
+Korjattu ja nähty: hän kävelee pitkospuiden päällä; kortti poissa; jokainen nouseva joutsen on ensin lammella, juoksee veden pintaa (roiske, renkaat) ja nousee jatkuvalla
+radalla, häivytys poistettu; renkaat vedessä iskuilla `korkea_isku_ehdokas_016…022` (datassa ei ole nimettyä lautasluokkaa: epävarma, ovatko juuri nämä lautaset).
+Jää: peukaloiden suunta siipiasennossa odottaa keho.js:n käden peilausta (työn alla), sitten pieni asetus k12:een; alun leveässä kuvassa hahmo on pieni n. 25 s;
+heijastuspylvään välähdys ja kaislojen painuminen iskuilla näkemättä; kiihtyminen näkemättä liikkeenä täydellä nopeudella.
