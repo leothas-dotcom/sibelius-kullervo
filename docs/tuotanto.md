@@ -872,3 +872,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K11 v6 (tuottajan tarkastus 7.12., runs/kortti/k11v6 t306, t321, t326): HYVÄKSYTTY
 - Hahmon valo riippuu etäisyydestä lamppuun (keilan ulkona viileä ja tumma, kasvot luettavat); lähteetön valopylväs poistettu, heijastus vain lätäkössä lampun alla; räntä näkyy vain keilassa.
 - Auki: lätäköt ovat tasaisia harmaita soikioita (lukeutuvat kiekoiksi: muoto epäsäännölliseksi, taivaan heijastus); katon varjokiilan reuna keilassa terävä; hahmo ei käy keilassa yhdessäkään stillissä (lämmin sävy tarkastamatta); kääntymisen tuplapää.
+
+### K02 valo (tuottajan tarkastus 7.12., runs/kortti/k02valo t004.5, t029.6): HYVÄKSYTTY
+- Aurinko matalalla vasemmalla; pyörä ja tolppa heittävät varjon laiturin kannelle oikealle alas (K.heittoVarjo), pyörä vastavalossa tummempi; veneen alta tumma soikio pois.
+- Auki: hahmon oma varjo ei erotu laiturilla 4,5 s:ssa (tarkista varjoAlfa/leike); pyörän 2 ja veneen varjo näkemättä; laiturin oma varjo veteen tulee K.laituri-komponentista.

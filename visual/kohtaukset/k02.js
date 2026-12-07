@@ -50,6 +50,8 @@
 //   nousu (B_002, B_004) | 4 soitinryhmä: kantaja jouset 0-12 s = vesi/vene liikkuu, puhaltimet 12 s-> = hän (kortti, tuuli hahmossa) | 5 pitkät: 1c-sävel E4 = kortti pysyy rinnalla,
 //   sisääntulo = kortin sisäkuva (peukalo ruudussa 1)
 // Diskreettien tekojen väli: pisin n. 3.9 s (15.7 käsivarret aukeavat, 19.6 vilkaisu, 23.5 nojaus, 25.7 aalto); ei yli 4 s.
+// VALO (13b): aurinko matalalla vasemmalla horisontin yllä (kuvassa ~ x 520, y 505; kohti [-0.85,-0.45]) = VASTAVALO; heitto [0.45,0.22] eli varjot
+// lankeavat oikealle ja katsojaa kohti. Hahmo, pyörä, tolppa ja vene heittävät varjon K.heittoVarjolla; pyörä on tumma + reunavalo vasemmalla.
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, TOIMINNOT, sekoitaAsento, piirraPyora } from '../keho.js';
 import { piirraKortinKadet, piirraKorttiEsine, korttiKuvaKehoon } from './kortti_esine.js';
@@ -167,6 +169,24 @@ function kamera(t, S, V) {
 }
 
 const ell = (c, x, y, rx, ry, v) => { c.fillStyle = v; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI); c.fill(); };
+// pyörä vastavalossa (valo takaa vasemmalta): tummennus + ohut reunavalo valon puolelle (saannot 13b); piirto omaan puskuriin laitepikseleinä
+let BUFP = null, BUFR = null;
+function pyoraVastavalossa(c, K, o) {
+  const V = K.valo, m = c.getTransform(), W = c.canvas.width, H = c.canvas.height, rs = H / 1080, L = V.kohti;
+  if (!BUFP || BUFP.width < W || BUFP.height < H) { BUFP = new OffscreenCanvas(W, H); BUFR = new OffscreenCanvas(W, H); }
+  const b = BUFP.getContext('2d'), r = BUFR.getContext('2d');
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, W, H);
+  b.setTransform(m); piirraPyora(b, o);
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop'; b.globalAlpha = 0.5; b.fillStyle = V.varjo; b.fillRect(0, 0, W, H);   // vastavalo: tumma
+  const rw = 2 * rs;
+  r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.globalAlpha = 1; r.clearRect(0, 0, W, H);
+  r.drawImage(BUFP, 0, 0, W, H, 0, 0, W, H);
+  r.globalCompositeOperation = 'source-in'; r.fillStyle = V.vari; r.fillRect(0, 0, W, H);
+  r.globalCompositeOperation = 'destination-out'; r.drawImage(BUFP, 0, 0, W, H, -L[0] * rw, -L[1] * rw, W, H);
+  b.globalCompositeOperation = 'source-atop'; b.globalAlpha = 0.85; b.drawImage(BUFR, 0, 0, W, H, 0, 0, W, H);
+  b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(BUFP, 0, 0, W, H, 0, 0, W, H); c.restore();
+}
 function piirra(K, t, S, V) {
   const A = (x) => S.kanava('orkesteri_aanekkyys', x);
   const vaihe = V.vaihe.paikka(t), amp = clamp((V.taso(t) - 0.4) / 0.4, 0, 1);
@@ -266,7 +286,11 @@ function piirra(K, t, S, V) {
     const y = yS(3.2) + 8, kolhu = en(Q.b2, 0.12, 1.1), bx = 700 - 12 * (t - V.tA);
     const keinu = 0.03 * Math.sin(vaihe * 0.9) * (0.5 + amp) + 0.05 * kolhu * Math.sin(10 * (t - Q.b2));
     const vp = V.fas(t) / 2, veto = Math.sin(Math.PI * vp);                       // yksi veto per kaksi iskua
-    ell(c, bx, y + 5, 62, 3, 'rgba(60,40,75,0.28)');
+    // veneen varjo veteen samalla heitolla (ei tummaa soikiota): runko ja soutaja siluettina
+    K.heittoVarjo(c, { x: bx, y: y + 4, alfa: 0.3, kehys: [bx - 70, y - 50, bx + 70, y + 6] }, (b) => {
+      b.save(); b.translate(bx, y); b.rotate(keinu); b.beginPath(); b.moveTo(-50, -3); b.quadraticCurveTo(0, 12, 50, -3); b.closePath(); b.fill();
+      b.fillRect(-5, -34 + 6 * veto, 11, 20); b.beginPath(); b.arc(0, -39 + 6 * veto, 5.5, 0, 2 * Math.PI); b.fill(); b.restore();
+    });
     // soutaja litteänä: runko, pää, kaksi airoa (lavat liikkuvat vedossa)
     c.save(); c.translate(bx, y); c.rotate(keinu);
     c.fillStyle = '#2E2A3A'; c.beginPath(); c.roundRect(-5, -34 + 6 * veto, 11, 20, 4); c.fill(); c.beginPath(); c.arc(0, -39 + 6 * veto, 5.5, 0, 2 * Math.PI); c.fill();
@@ -285,18 +309,25 @@ function piirra(K, t, S, V) {
   // pyörä nojaa laiturin tyven tolppaan (D 0.7)
   const Hh = HAHMO.korkeus, apuK = (X, D) => K.p3(X, LAITURI.korkeus, D);
   if (t < V.tGrab) K.maailma(0.7, (c) => {
-    const [bx, by, bk] = apuK(55, 0.7);
+    const [bx, by, bk] = apuK(55, 0.7), po = { x: bx, y: by, korkeus: Hh * bk, suunta: -1, vaihe: 0, osa: 'kaikki' }, Hq = Hh * bk / 7.5;
+    K.heittoVarjo(c, { x: bx, y: by, leike: kansiLeikeEkr, kehys: [bx - 5 * Hq, by - 160 * bk, bx + 5 * Hq, by] }, (b) => {
+      b.fillRect(bx + 62 * bk, by - 150 * bk, 9 * bk, 150 * bk); piirraPyora(b, { ...po, siluetti: '#000' });
+    });
     c.fillStyle = P.tolppa; c.fillRect(bx + 62 * bk, by - 150 * bk, 9 * bk, 150 * bk);
-    piirraPyora(c, { x: bx, y: by, korkeus: Hh * bk, suunta: -1, vaihe: 0, osa: 'kaikki' });
+    pyoraVastavalossa(c, K, po);
   });
 
   // lopun leikkaus (cresc_aalto_004.alku ->): pyörä nojaa laiturin päässä hänen vieressään (hahmon tasolla), jotta käsi yltää tankoon
   const bike2 = (K2) => { const [px, py, pk] = apuK(HAHMO.X, 1.0), Hp = Hh * pk / 7.5; return { bx: px - 0.8 * Hp, by: py, Hp, px, py, pk }; };
   if (t >= V.tGrab) K.maailma(1.03, (c) => {
     const b = bike2();
-    c.globalAlpha = smooth(V.tGrab, V.tGrab + 0.6, t);                 // leikkaus häivyttäen: pyörä ilmestyy hänen viereensä
+    const ka = smooth(V.tGrab, V.tGrab + 0.6, t), po = { x: b.bx, y: b.by, korkeus: Hh * b.pk, suunta: -1, vaihe: 0, osa: 'kaikki' };
+    K.heittoVarjo(c, { x: b.bx, y: b.by, voima: ka, leike: kansiLeikeEkr, kehys: [b.bx - 5 * b.Hp, b.by - 5 * b.Hp, b.bx + 5 * b.Hp, b.by] }, (s) => {
+      s.fillRect(b.bx + 2.2 * b.Hp, b.by - 4.6 * b.Hp, 0.32 * b.Hp, 4.6 * b.Hp); piirraPyora(s, { ...po, siluetti: '#000' });
+    });
+    c.globalAlpha = ka;                                                 // leikkaus häivyttäen: pyörä ilmestyy hänen viereensä
     c.fillStyle = P.tolppa; c.fillRect(b.bx + 2.2 * b.Hp, b.by - 4.6 * b.Hp, 0.32 * b.Hp, 4.6 * b.Hp);
-    piirraPyora(c, { x: b.bx, y: b.by, korkeus: Hh * b.pk, suunta: -1, vaihe: 0, osa: 'kaikki' });
+    pyoraVastavalossa(c, K, po);
     c.globalAlpha = 1;
   });
 
