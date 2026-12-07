@@ -130,7 +130,7 @@ const SEIS = { ...ASENNOT.seisoo, s1: 2, s2: 5, kaula: 12, paa: 14, olkaEteen: 0
 // kortin ja kynän tilat (pään mittoja hahmon origosta)
 const KUL = 80, KUL_LAP = 30;   // sylissä pitävä käsi tukee korttia ALHAALTA (kämmen reidellä, sormet ylös-eteen), jotta kädet eivät ole päällekkäin (Niko P31)
 const ANG = { lap: 120, luku: 95, yla: 100 };                     // kämmenen kulma; kortin pitkä sivu = ang - 100 (lap: -30 astetta, oikea reuna alhaalla polvella)
-const KC = { lap: [1.2, 2.65], luku: [0.95, 4.85], yla: [LUUKKU[0] - 0.65, LUUKKU[1]], sis: [LUUKKU[0] + 0.82, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
+const KC = { lap: [1.2, 2.65], luku: [0.95, 4.85], yla: [LUUKKU[0] + 0.17, LUUKKU[1]], sis: [LUUKKU[0] + 0.82, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
 const KW_ = (n) => ranneKortille(KC[n], ANG[n === 'sis' ? 'yla' : n], n === 'lap' ? KUL_LAP : KUL);
 const PEN_H = 42, PEN_P = 16, PEN_L = 0.72;                    // kirjoituskäsi: kämmenen kulma, kynän akseli, kynän pituus
 const TASKU_E = [0.55, 3.1], TASKU_T = [0.66, 3.18];
@@ -244,6 +244,7 @@ function pose(t, V) {
   a.paa += 14 * e(V.h5m, V.h5m + 0.8) * (1 - e(V.dim47.alku, V.dim47.alku + 1.0)) + 16 * (e(V.H10.alku + 0.12 * hd, V.H10.alku + 0.3 * hd) * (1 - e(V.H10.alku + 0.6 * hd, V.H10.alku + 0.78 * hd)))
     + 14 * e(V.t029 + 0.4, V.t029 + 1.4) + 6 * e(q(0.55), q(0.7)) * (1 - e(q(0.9), q(1)));
   a.kaula += 6 * (e(V.H10.alku + 0.12 * hd, V.H10.alku + 0.3 * hd) * (1 - e(V.H10.alku + 0.6 * hd, V.H10.alku + 0.78 * hd))) + 3 * e(q(0.55), q(0.7)) * (1 - e(q(0.9), q(1)));
+  { const p0 = 22, p1 = 16; if (a.paa > p0) a.paa = p0 + p1 * Math.tanh((a.paa - p0) / p1); }   // pään kumarrus pehmeästi rajattu 38 asteeseen: leuka ei painu huivin ja rinnan läpi (Niko P32)
   if (liike > 0) {
     const w = { ...kavely((x - HAHMO.xPortaat) / (2 * ASKEL)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], paino: 0.3 };
     a = sekoitaAsento(a, w, liike * 0.85);
@@ -268,8 +269,9 @@ function pose(t, V) {
     // lukitaan ote: lähikäsi pysyy kortilla / luukulla, kunnes käsi laskee (subito_f_029 +1.1 .. +2.2)
     wE = wE * (1 - e(V.t029 + 1.1, V.t029 + 2.2));
     kE = lerp(3, 2, e(V.mC - 0.2, V.mC + 0.2));
-    meta.kortti = t >= V.mC && t < V.tSt1;
-    meta.sprite = t >= V.tSt1 && t < V.t029 + 0.6;
+    // kortti pysyy KÄDESSÄ (vartalon edessä) luukulle asti; vasta työnnön alkaessa se piirretään luukun tasoon (aiemmin se siirtyi luukun tasoon jo noustessa ja näkyi vartalon takana = "kirje menee kehon läpi", Niko P32)
+    meta.kortti = t >= V.mC && t < V.tLuukku - 0.5;
+    meta.sprite = t >= V.tLuukku - 0.5 && t < V.t029 + 0.6;
   }
   const kul = lerp(KUL_LAP, KUL, nStand);
   const geom = korttiGeom(Wn, angE, kul);
@@ -322,8 +324,8 @@ function pose(t, V) {
   const avaus = e(V.tLuukku - 0.6, V.tLuukku - 0.2) * (1 - uCl * uCl);
   meta.flap = avaus;
   {
-    const lip = [LUUKKU[0] + 0.45, LUUKKU[1] - 0.26 + 0.5 * avaus];           // läpän alareuna, oikea pää
-    const angF = 165, WF = sub(lip, add(mul(dirA(angF), 0.38 * KS), mul(perp(dirA(angF)), 0.03 * KS)));
+    const lip = [LUUKKU[0] + 0.5, LUUKKU[1] + 0.34 - 0.06 * avaus];           // läpän YLÄREUNA: käsi tulee ylhäältä ja painaa läpän sisään, jotta se ei ole korttikäden päällä (P32)
+    const angF = 20, WF = sub(lip, add(mul(dirA(angF), 0.38 * KS), mul(perp(dirA(angF)), 0.03 * KS)));
     const wF = fFl * (1 - e(V.t029 + 0.35, V.t029 + 0.8));
     Wt = mix2(Wt, WF, fFl); angT = lerp(angT, angF, fFl); wT = Math.max(wT * (1 - fFl), wF);
     kT = lerp(lerp(3, 2, e(V.mC - 0.2, V.mC + 0.2)), 2, fFl);

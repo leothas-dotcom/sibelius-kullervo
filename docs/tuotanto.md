@@ -1296,3 +1296,12 @@ Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
 - Tauko: kynä oli jäänyt käteen kasvojen eteen (`pen0` luettiin ennen kuin se laskettiin) → korjattu; kortin sively poistettu (käsi meni siinä uudelleen pitävän käden päälle).
 - JÄÄ (nähty samalla): tauon "taskuasennossa" käsi on koholla kämmen auki rinnan edessä eikä taskulla · nousun jälkeen (noin 741–745 s) käsi on vyötäröllä ilman korttia: tarkistettava, missä kortti silloin on.
 - K01 peukalot (agentti, `kortti_esine.js` v3): lyhyet, lähes pystyssä, nivelen taite, peukalonhanka kortin reunan ulkopuolella, ranne hihassa. Hyväksytty rajauksesta `runs/kortti/p30/kadet.png`.
+
+### P32 – Niko (7.12. yö, sanatarkasti; K21)
+"ja leuka menee kullervon läpi, kirje menee kehon  läpi. Mitä oikein ajattelet?"
+
+**P32 korjattu (tuottaja itse, `k21.js`), katsottu 100 % rajauksista `runs/kortti/p30/k21_leuka1.png`, `k21_luukku.jpg`, `k21_luukku_kadet.png`:**
+- "Kirje menee kehon läpi": kortti vaihtui luukun tasoon piirretyksi jo noustessa (`meta.sprite` alkoi `tSt1`:stä), joten se näkyi vartalon TAKANA luukun vasemmassa päässä ja käsi oli tyhjänä vatsalla. Nyt kortti pysyy kädessä vartalon edessä luukulle asti (`KC.yla` = luukun näkyvä osa) ja siirtyy luukun tasoon vasta työnnön alkaessa (`tLuukku − 0,5`).
+- "Leuka menee Kullervon läpi": pään kumarrus kertyi (kirjoitus 48° + lisät 14/16/14) yli 60 asteeseen, jolloin leuka painui huivin ja rinnan sisään. Nyt kumarrus on pehmeästi rajattu 38 asteeseen (tanh, ei nykäystä).
+- Luukulla läppäkäsi oli korttikäden päällä: nyt se tulee ylhäältä läpän yläreunalle (`angF` 20).
+- Tuottajan virhe: katsoin P31:ssä vain kädet enkä koko hahmoa samasta ruudusta. Jatkossa jokaisesta ruudusta käydään läpi koko hahmo: pää, kädet, esineet, peittojärjestys.
