@@ -4,6 +4,7 @@
 // ei korttia). Maiseman cue-liikkeet säilyvät: ne näkyvät hämärän harson takaa ja kirkastuvat kun kortti laskee.
 // Sama sommitelma ja kamerareitti talvena: k14.js (tämä tiedosto vie teeJarviKortti-rakentajan).
 // Käyttö: visual/index.html?kohtaus=k01
+// VALO: aurinko matalalla horisontissa (760, 500), valo tulee vasemmalta ylhäältä (valo.kohti); kädet ja kortti saavat valonsa harson (u) mukaan.
 //
 // ANKKURITAULUKKO (CLAUDE.md 1)
 //   näkyvä asia / liike                          | cue / kanava                                   | aikavakio
@@ -42,6 +43,7 @@ export const HAHMO = { X: 330, D: 1.0, korkeus: 240 };
 const REITTI = { zoom: 2.6, x: 1090, y: 570 };
 const HAIVYTYS = 3.0;
 const MAININKI = { Dkauko: 30, Dlahi: 0.3, sarky: 0.6 };
+let BUFK = null;                                  // kädet+kortti omaan puskuriin (valon sävy vain niiden päälle)
 const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
 
 // paletti: kulta, kerma, taivaansini, syvä sini, muste (+ kallion graniitti)
@@ -230,10 +232,27 @@ const kortti = teeJarviKortti({
       const nosto = u * u * (3 - 2 * u);
       const o = { x: KORTTI_KESKI[0] + 16 * isku + 3 * Math.sin(el * 2.1), y: KORTTI_KESKI[1] - 10 * isku + 2.5 * Math.sin(el * 1.7 + 1) + nosto * 820,
         leveys: KORTTI_LEVEYS, kulma: -0.012 + 0.055 * isku + 0.004 * Math.sin(el * 1.3), valittu: 1, puristus: puri };
-      piirraKortinKadet(c, { ...o, vaihe: 'taka' });
-      piirraKorttiEsine(c, o);
-      piirraKortinKadet(c, { ...o, vaihe: 'etu' });
-      const a = (1 - smooth(0, 0.5, u));
+      // Valo kädessä ja kortissa = sama määrä kuin maiseman harsossa (Lv = 1 - harso/0,84): ennen valoa viileä ja tumma (luettava),
+      // valon noustessa lämpenee ja kirkastuu valon puolelta (valo.kohti = vasen ylä). Piirto omaan puskuriin, sävy vain niiden päälle.
+      const Lv = smooth(0.05, 0.8, u);
+      const m = c.getTransform();
+      if (!BUFK || BUFK.width !== c.canvas.width || BUFK.height !== c.canvas.height) BUFK = new OffscreenCanvas(c.canvas.width, c.canvas.height);
+      const b = BUFK.getContext('2d');
+      b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, BUFK.width, BUFK.height);
+      b.setTransform(m);
+      piirraKortinKadet(b, { ...o, vaihe: 'taka' });
+      piirraKorttiEsine(b, o);
+      piirraKortinKadet(b, { ...o, vaihe: 'etu' });
+      b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop';
+      const Lk = K.valo.kohti, R = 0.5 * KORTTI_LEVEYS * m.a;
+      const px = m.a * KORTTI_KESKI[0] + m.c * KORTTI_KESKI[1] + m.e, py = m.b * KORTTI_KESKI[0] + m.d * KORTTI_KESKI[1] + m.f;
+      b.globalAlpha = 0.55 * (1 - Lv); b.fillStyle = '#0D1830'; b.fillRect(0, 0, BUFK.width, BUFK.height);               // ennen valoa: viileä, tumma
+      const g = b.createLinearGradient(px + Lk[0] * R, py + Lk[1] * R, px - Lk[0] * R, py - Lk[1] * R);                 // valon noustessa: lämmin valon puolelta
+      g.addColorStop(0, K.valo.vari); g.addColorStop(1, K.valo.varjo);
+      b.globalAlpha = 0.30 * Lv * (1 - Lv * 0.35); b.fillStyle = g; b.fillRect(0, 0, BUFK.width, BUFK.height);
+      b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(BUFK, 0, 0); c.restore();
+      const a =(1 - smooth(0, 0.5, u));
       c.globalAlpha = 0.9 * a; c.fillStyle = '#E8DFC8'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       c.font = 'italic 27px Georgia, "Times New Roman", serif'; c.fillText('Jean Sibelius  ·  Kullervo, op. 7  ·  I Johdanto', 960, 1038 + nosto * 120); c.globalAlpha = 1;
     });

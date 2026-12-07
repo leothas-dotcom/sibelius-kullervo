@@ -1,3 +1,4 @@
+// VALO (13b): matala aurinko kuvassa vasemmalla (ruutu x~430, y 470->592, laskee jonon reunalle); kaikki varjot lankeavat oikealle ja hieman alas (valo.heitto [0.75,0.12]), kirkas ilta, terävä varjo.
 // k07 "Tunturi · ruska" – versio 3 (käsikirjoitus v3 K07). Kirjasto: visual/kortti.js + kohtaukset/tunturi.js + kortti_esine.js.
 // Miljöö, värit ja kamera-ajatus ennallaan; muuttunut on se, mitä hän TEKEE.
 // KEVYT LOHKO (paatos .. matala_askel_009): hän JUOKSEE ylös rinnettä, vaivaiskoivun lehdet värisevät (tremolo), riekko lähtee lentoon
@@ -185,20 +186,28 @@ function piirra(K, t, S, V) {
   const tuuliV = tuuliK(0.4);
   const h = hahmo(t, V);
 
-  maisema(K, t, P, {
+  // tummat laikut ovat irrallisia "varjoja" ilman heittäjää: nollataan (valo/varjo tulee vain heittoVarjosta)
+  maisema(K, t, { ...P, lakiLaikku: 'rgba(0,0,0,0)', rinneLaikku: 'rgba(0,0,0,0)' }, {
     aurinko: { x: 430, y: sunY, r: 46 }, tuuli: tuuliK(0.6),
     tokka: (c, KK) => {
       // tokka: taustan porot virtaavat oikealle; kolme erikoisporoa lähimpänä
+      // jokainen poro heittää oman siluettivarjonsa (sama heitto kuin hahmolla), ennen poroa
+      const poroVarjolla = (o) => {
+        const MU = '#000';
+        K.heittoVarjo(c, { x: o.x, y: o.y, voima: 0.8, kehys: [o.x - 1.4 * o.h, o.y - 2.3 * o.h, o.x + 1.4 * o.h, o.y + 2] },
+          (b) => poro(b, KK, { ...o, vari: MU, valoVari: MU, kaulus: MU, sarvi: MU, sorkka: MU }));
+        poro(c, KK, o);
+      };
       for (let i = 0; i < PORO.n; i++) {
         const W = 3200, x = ((((((i + 0.6 * hash(i * 3.7)) / PORO.n) * W + PORO.nopeus * flow * (0.85 + 0.3 * hash(i * 1.3))) % W) + W) % W) - 1100;
         const y = tokkaY(x) - 30 + 45 * hash(i * 5.9);
-        poro(c, KK, { x, y, h: PORO.h * (0.85 + 0.25 * hash(i * 2.2)), suunta: 1, vaihe: flow * 0.9 + hash(i * 7.1), paa: 0.25 + 0.15 * Math.sin(flow * 2 + i),
+        poroVarjolla({ x, y, h: PORO.h * (0.85 + 0.25 * hash(i * 2.2)), suunta: 1, vaihe: flow * 0.9 + hash(i * 7.1), paa: 0.25 + 0.15 * Math.sin(flow * 2 + i),
           vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka });
       }
       V.poroT.forEach((ts, i) => {
         const tt = V.tau(t, ts), x = V.x0P[i] + PORO.nopeus * V.tokka.paikka(tt);
         const liike = 1 - smooth(ts - PORO.pysahdys, ts - 0.1, t);
-        poro(c, KK, { x, y: tokkaY(x) + 22 + 10 * i, h: PORO.h * 1.1, suunta: 1, vaihe: V.tokka.paikka(tt) * 0.9 + 0.3 * i, liike,
+        poroVarjolla({ x, y: tokkaY(x) + 22 + 10 * i, h: PORO.h * 1.1, suunta: 1, vaihe: V.tokka.paikka(tt) * 0.9 + 0.3 * i, liike,
           paa: lerp(0.3, 1, smooth(ts - PORO.paa, ts, t)), vari: P.poro, valoVari: P.poroV, kaulus: P.kaulus, sarvi: P.sarvi, sorkka: P.sorkka });
       });
     },
@@ -215,8 +224,19 @@ function piirra(K, t, S, V) {
         const amp = smooth(0, 0.12, ux), siipi = Math.sin(V.siipiV.paikka(t)) * amp;
         riekko(c, { x: px(ux), y: py(ux), koko: 36 * (1 + 0.1 * smooth(0, 0.5, ux)), nousu: kulma, siipi, istuu: 0 });
       }
-      for (const [x, w, hh, s] of [[880, 120, 34, 1], [1560, 140, 40, 2], [1000, 80, 26, 3], [1380, 110, 34, 4], [1730, 130, 38, 5], [1950, 120, 36, 6]]) pensas(c, KK, { x, y: lakiY(x) + 8, w, h: hh, siemen: s, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
-      pensas(c, KK, { x: xr + 10, y: lakiY(xr + 10) + 10, w: 90, h: 34, siemen: 8, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
+      // kivet: varjo samalla säännöllä (kivi piirretään tunturi.js:ssä ennen tätä; varjo lankeaa oikealle, joten vain reunan yli ulottuva osa näkyy maassa)
+      for (const [x, r] of [[1050, 20], [1440, 14], [760, 26], [1620, 22]]) {
+        const yk = lakiY(x) + 6;
+        K.heittoVarjo(c, { x, y: yk + 2, voima: 0.8, kehys: [x - 2 * r, yk - 1.2 * r, x + 2 * r, yk + 3] }, (b) => { b.beginPath(); b.ellipse(x, yk + 2, r * 1.3, r * 0.8, 0, Math.PI, 2 * Math.PI); b.closePath(); b.fill(); });
+      }
+      const MU = '#000';
+      const pensasVarjolla = (o) => {
+        K.heittoVarjo(c, { x: o.x, y: o.y, voima: 0.8, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] },
+          (b) => pensas(b, KK, { ...o, vari: MU, valoVari: MU, oksa: MU }));
+        pensas(c, KK, o);
+      };
+      for (const [x, w, hh, s] of [[880, 120, 34, 1], [1560, 140, 40, 2], [1000, 80, 26, 3], [1380, 110, 34, 4], [1730, 130, 38, 5], [1950, 120, 36, 6]]) pensasVarjolla({ x, y: lakiY(x) + 8, w, h: hh, siemen: s, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
+      pensasVarjolla({ x: xr + 10, y: lakiY(xr + 10) + 10, w: 90, h: 34, siemen: 8, taipuma: tuuliV, vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa, varina, vaihe: varVaihe });
     },
   });
 
@@ -267,7 +287,11 @@ function piirra(K, t, S, V) {
     });
   });
   // lähin pensas hänen edessään (syvyys 0.9)
-  K.taso(0.9, (c, KK) => pensas(c, KK, { x: 1150, y: lakiY(1150) + 16, w: 120, h: 40, siemen: 7, taipuma: tuuliK(0.3), vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa }));
+  K.taso(0.9, (c, KK) => {
+    const o = { x: 1150, y: lakiY(1150) + 16, w: 120, h: 40, siemen: 7, taipuma: tuuliK(0.3), vari: P.pensas, valoVari: P.pensasV, oksa: P.oksa };
+    K.heittoVarjo(c, { x: o.x, y: o.y, voima: 0.8, kehys: [o.x - o.w, o.y - o.h * 1.5, o.x + o.w, o.y + 2] }, (b) => pensas(b, KK, { ...o, vari: '#000', valoVari: '#000', oksa: '#000' }));
+    pensas(c, KK, o);
+  });
 
   // leikkaus (ruututaso): lähikuva käsistä ja kortista oikean maiseman edessä; peukalo siirtyy ruutuun 4
   if (!K._korttiPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === KORTTI_D || n0(D); K._korttiPatch = true; }

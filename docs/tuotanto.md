@@ -898,3 +898,8 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 - Hyvää: alku 616–640 on nyt kaunis ja selkeä kuva (hahmo iso, kortti kädessä, katse ikkunoihin, katulyhty); hiha ei hehku oranssina; loppu vaiheittain hiljaisuuksiin (kämmen oveen, otsa oveen, käsi liukuu, istuu); kortti taskuun; räystäslumi laattana; sormitikku pois.
 - Vikoja: (1) käännös on suunnanvaihto yhdessä ruudussa eli peilaus, jonka Niko kielsi (P25). Päätös: käännöstä ei tehdä lainkaan; hän vajoaa istumaan portaalle SAMAAN suuntaan (kylki ovea vasten). (2) Loppuasennossa toinen käsi sojottaa pystyssä pään yläpuolella; "pää käsiin" ei lue. (3) Lyhdyn vieressä hahmon varjo lankeaa lyhtyä KOHTI (kuun mukaan), vaikka lyhty on lähin ja vahvin valo. (4) Lumilohkareet kulmikkaita. (5) Ankkuritaulukko päivittämättä. (6) K19:n alku ei täsmää K18:n loppuun: K19 rakennetaan K18:n loppuasennosta.
 - Oppi keho.js:lle: rigissä ei ole etu-/takakäännösasentoa; käännökset pitää lavastaa niin, ettei niitä tarvita, tai tehdä asento keho.js:ään.
+
+### Valoerä 2: K01 ja K07 (tuottajan tarkastus 7.12.)
+- **K03 lisäys**: 66,5 s:n tumma viiva on takapyörän jarrutusura (ankkuri fermaatti_002), ei varjo: K03 HYVÄKSYTTY.
+- **K01** (runs/kortti/k01valo t002.1, t004.4): HYVÄKSYTTY. Kädet ja kortti seuraavat samaa valon määrää kuin maiseman harso (viileät ja tummat ennen valoa, kortti silti luettava).
+- **K07** (runs/kortti/k07valo t162.0, t185.5): HYVÄKSYTTY. Porot ja pensaat heittävät siluettivarjon auringosta poispäin; tunturin tummat laikut nollattu k07:n kutsussa. Auki: tunturi.js piirtää hahmon alle tumman soikion (rivi ~137) ja metsänrajan puilla ei ole varjoa: yhteinen korjaus tunturi.js:ään, kun K08 ja K17 eivät ole työn alla.
