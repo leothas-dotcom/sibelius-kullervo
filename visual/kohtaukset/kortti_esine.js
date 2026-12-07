@@ -235,12 +235,14 @@ function kuluminen(c, L, k, vari, taka) {
   const { W, H, tiles } = L;
   if (k > 0.08) {   // rypyt: ohuita vaaleita ja tummia viivoja alariviin ja reunoille (ei kotikuvan päälle)
     const n = floor(2 + 5 * k);
+    c.save(); c.beginPath(); c.rect(-W / 2, -H / 2, W, H); c.clip();   // rypyt pysyvät kortin sisällä (eivät ylitä reunaa)
     for (let i = 0; i < n; i++) {
       const hs = hash(i * 3.7 + 1), y0 = lerp(L.kuva.y + L.kuva.h + H * 0.01, H / 2, hs), x0 = -W / 2 + W * hash(i * 7.3 + 2);
       c.strokeStyle = `rgba(255,255,255,${0.45 * k})`; c.lineWidth = max(1, W * 0.003);
       c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + W * (0.2 + 0.25 * hs), y0 + H * (hash(i + 9) - 0.5) * 0.18); c.stroke();
       c.strokeStyle = `rgba(60,50,60,${0.28 * k})`; c.beginPath(); c.moveTo(x0, y0 + 2); c.lineTo(x0 + W * (0.2 + 0.25 * hs), y0 + 2 + H * (hash(i + 9) - 0.5) * 0.18); c.stroke();
     }
+    c.restore();
     c.fillStyle = `rgba(120,100,70,${0.18 * k})`;   // reunojen tummuminen
     c.fillRect(-W / 2, H / 2 - W * 0.012, W, W * 0.012); c.fillRect(-W / 2, -H / 2, W * 0.008, H);
   }

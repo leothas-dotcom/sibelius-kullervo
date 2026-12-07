@@ -699,3 +699,10 @@ Päätökset:
 - Viat (tuottaja): varjo pitkä ja terävä, vaikka aurinko on pilvessä; kuva litteä (vaakakaistat, kupolipilvet); huivi puuttuu
   (K11:ssä on: jatkuvuus); kädet ristissä lantion edessä kävellessä; ruutu 7 käden alla; 406,5–409,5 ilman omaa tekoa.
 - Annettu lisäteko: koskettaa riitettä, se halkeaa `matala_askel_021`:ssä.
+
+### K08 v3 (tuottaja katsoi 7.12.: kontaktiarkki 189–200 s, t213.0, t224.4) – HYVÄKSYTTY perusta, korjauskierros annettu
+- Toteutuu: aurinko laskee, tuuli repäisee kortin, takaa-ajo ja hiipiminen puuskien (subito f / subito p) mukaan, kääntyminen
+  vaiheittain, ottaa kortin kiinni metsänrajalla, helpotus lähikuvassa (t224.4 hyvä). tunturi.js: `hahmoX` palauttaa otteet (additiivinen).
+- Viat (tuottaja): tuulipuuskat ovat vaakaviivalaatikoita (näyttää virheeltä); kortti hehkuu kuin lamppu (ei valonlähde);
+  194.4 seisoo tyhjäkäynnillä; 193.4 ja 215.5 kortti ei kuvassa; askellus sekamuotoa; ilmaperspektiivi kevyt.
+- Tuottaja korjasi itse `kortti_esine.js`: ryppyviivat leikataan kortin sisään (vika näkyi K08:ssa, K11:ssä ja K12:ssa).

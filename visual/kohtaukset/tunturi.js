@@ -165,7 +165,8 @@ export function hahmoX(c, K, o) {
   if (!k || !k.suuKuva) return null;
   const dp = bm.transformPoint(new DOMPoint(k.suuKuva[0], k.suuKuva[1]));
   const lp = m.inverse().transformPoint(new DOMPoint(dp.x + bx, dp.y + by));
-  return { suu: [lp.x, lp.y], skaala: 1 / k1 };
+  const mp = (q) => { const d = bm.transformPoint(new DOMPoint(q[0], q[1])); const l = m.inverse().transformPoint(new DOMPoint(d.x + bx, d.y + by)); return [l.x, l.y]; };
+  return { suu: [lp.x, lp.y], skaala: 1 / k1, otteet: k.otteet ? { E: mp(k.otteet.E), T: mp(k.otteet.T) } : null };
 }
 
 // ------------------------------------------------------------------------------------------------------------------
