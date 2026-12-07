@@ -629,3 +629,10 @@ Tuottajan päätös ja toteutus (7.12.2026):
 - **K07 v4/v5 huuto (stillit `runs/kortti/k07v4`, `k07v5` katsottu): hyväksytty.** Sisäänveto, kädet nousevat suun eteen, nojaa eteen, suu auki (`huuto` 0,8), kaikurenkaat. Tuottaja poisti `hahmo.js`:stä huudon pakottaman posken ryppyviivan (vanhensi kasvot). Auki: kädet ovat suun edessä litteinä, eivät kuppina; kaikurenkaat haaleat.
 - **K05 v6 (still t103.5 katsottu): valmis tältä kierrokselta.** Laulun pään asento palautettu v4:ään (v5:n kaulan lyhennys sai pään roikkumaan); ankkuritaulukko päivitetty v4-rakenteeseen; hiusten kuivaus käsi tukassa (kyynärvarsi peittää hetkeksi alakasvot). Auki: pitkähkö kaula laulussa, kämmenet eivät yllä veteen, kääntyminen yhden ruudun vaihto.
 - **K09 v3 (kontaktiarkki, t250.0, t257.8 katsottu): hyväksytty perustaksi, palautettu kolmeen korjaukseen.** Toimii: otsalampun keila löytää rungot, pöllön silmät pimeässä, raivaa oksaa kädellä, jalat eivät liu'u stilleissä. Viat: musta teräväreunainen pystykaista kuvassa (232–243 s), toistuvan sävelen pysähdyksessä käsivarsi peittää kasvot, pöllön siivet läpikuultavat. Rakentajan huomio: kaanonin viive on aksenttivälien mediaani (1,5 s), ei mitattu; laskevalla oboekuviolla ei ole omaa cueta.
+
+### K09 v4 (tuottaja katsoi 7.12.: kontaktiarkki 230–245 s, t250.0, t259.4, t259.7) – HYVÄKSYTTY perusta
+- Musta kaista poissa: etualan rungot kapeita ja yönsinisiä, eivät peitä häntä eivätkä keilaa.
+- Toistuvan sävelen pysähdys: kasvot näkyvät, jalka ilmassa, käsi leuan tasolla kuppina (ei aivan korvalla: avoin, pieni).
+- Pöllö: keilassa selvä ja peittävä (t259.4). Keilan ulkopuolella tumma tummalla; silmät näkyvät neljänä pisteenä (t259.7), syy
+  todennäköisesti aliruutujen (ali=2) kaksoisvalotus nopeassa lennossa. Avoin: tarkistetaan liikkeestä, himmennetään silmät lennossa jos häiritsee.
+- Liikettä ei ole katsottu videona. Ennallaan: laskevan oboen cue on välitys (`dim_aalto_020`), oksat karkeita.
