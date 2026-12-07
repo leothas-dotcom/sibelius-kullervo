@@ -1322,3 +1322,7 @@ Tuottaja: kuva on vedos 2:sta (renderöity ennen P31–P33-korjauksia). Tämä k
 ### P35 – Niko (7.12. yö, sanatarkasti; kuva: K03 pyörällä kädet levällään)
 "Tämä olisi todella hieno, jos kullervolla olisi molemmat kämmenet alaspäin. Kädet pitää suunnitella uudelleen"
 Korjattu (tuottaja itse, `k03.js`): käsien levityksessä (`irti`) molemmat kädet latteiksi (muoto 5), kaukokäsi peilattu ja kumpikin litistetty 0,6:een → kämmenselät ylös, peukalot alareunassa, symmetriset. Katsottu `runs/kortti/p30/k03/kadet.png` (kolminkertainen suurennos) ja koko ruutu 59,0 s. Käsien yleinen uudelleensuunnittelu ("Kädet pitää suunnitella uudelleen") on AUKI: tehdään omana työnään (käden muodot, peukalon pituus, näkyvä puoli joka asennossa), yksi muoto kerrallaan.
+
+### P36 – Niko (7.12. yö, sanatarkasti; kuva: K03 seisoo pyörän vieressä käsi otsalla)
+"Kädet hunosti. Jos hän yrittää katsoa kauaksi (?) kyynerpään pitää olla ulkona"
+Korjattu (tuottaja itse, `k03.js`): tähystys (65,0–67,8 s) tehty suorilla nivelkulmilla (`OTSA_VE` = [215, −100, −20]) IK:n sijaan: kyynärpää ULKONA takana ohimon korkeudella, kyynärvarsi vaakaan otsalle, lattea käsi silmien yläpuolella, kasvot kokonaan näkyvissä. (IK taivutti kyynärpään aina alas kasvojen eteen; kyynärpää edessä peitti kasvot → hylätty kaksi koetta.) Siirtymässä käsi on rento ja muuttuu latteaksi vasta otsalla. Katsottu `runs/kortti/p30/k03/valit.png`, `otsa_z.png` (kolminkertainen suurennos).

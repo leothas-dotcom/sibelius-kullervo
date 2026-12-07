@@ -553,9 +553,12 @@ function piirra(K, t, S, V) {
       vieressa.kortti = kortti > 0.05 ? 1 : 0; vieressa.korttiKulma = 26 * kortti; vieressa.korttiKuva = korttiKuvaKehoon({ valittu: 2 });
     }
     vieressa.paa = (vieressa.paa ?? 0) + paaMel * (1 - kortti);
-    // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan)
+    // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan). Kyynärpää ULKONA (Niko P36): olkavarsi nousee eteen vaakaan, kyynärvarsi taittuu takaisin otsalle,
+    // lattea käsi kulmakarvojen päällä. Kulmat suoraan (ei IK:ta, jonka kyynärpää taipuu aina alas kasvojen eteen).
+    const OTSA_VE = [215, -100, -20];
+
     if (otsa > 0.001) {
-      const o = { ...ASENNOT.seisoo, ...tangolla, ikE: [0.62, 7.12, 78, 1], kE: 5, kaanto: 0.66, paa: 4, kaula: 10, ilme: ilmeMix('lepo', 'paatos', 0.6) };
+      const o = { ...ASENNOT.seisoo, ...tangolla, ikE: [0.62, 7.12, 78, 0], vE: OTSA_VE, kE: 5 * smooth(0.6, 1.0, otsa) / Math.max(otsa, 0.001), kaanto: 0.66, paa: 4, kaula: 10, ilme: ilmeMix('lepo', 'paatos', 0.6) };
       vieressa = sekoitaAsento(vieressa, { ...o, ikT: GRIP_T }, otsa);
     }
     // --- asento: pyörän päällä ---
