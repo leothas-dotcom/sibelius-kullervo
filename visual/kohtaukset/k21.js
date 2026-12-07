@@ -41,7 +41,10 @@
 //   puhaltaa käsiinsä (höyrypilvi)                           | subito_f_030 .. cresc_aalto_058.loppu                   | 0.6 s
 //   lähtee jatkamaan, pää laskee, lapsen käsi nousee         | aksentti_B_258 (kävely alkaa) .. dim_aalto_049.loppu    | trapetsi 0.9 s / 0.8 s
 //   katsoo ylös lumisateeseen                                | aksentti_B_259 .. tasanne_pp_003.loppu                  | 0.7 s
-//   häipyy pimeään: tummuu ja himmenee paikkansa mukaan, poissa | aksentti_A_078 (x = 2010 saavutetaan tässä)         | smoothstep x 1650 .. 2010
+//   (tauko) kynä taskuun, käsi suulle + höyry, sivelee kortin, kynä takaisin | pudotus_006 .. subito_f_027 (q(f) osuuksina: .14 tasku, .36-.58 puhallus, .64-.78 sivelu = aksentti_B_255, .9 kynä esiin) | smoothstep
+//   luukulla kamera puolikuvaan + hidas sisäänajo (hahmo ~65 %) | dim_aalto_047.alku .. subito_f_029 +0.3; ulos subito_f_029 +2.2 | smoothstep
+//   kortti liukuu vaakasuoraan aukkoon, läppä auki sormella   | aksentti_B_256 -0.5 .. subito_f_029 +0.2; läppä kiinni subito_f_029 +0.3 .. +0.6 |
+//   poistuu katua pitkin täysin peitettynä (ei läpinäkyvyyttä), kamera vetäytyy, poissa kuvasta ennen hiljaisuus_013.loppua (tyhjää katua ~2 s) | trapetsi aksentti_B_258 .. X_P; tasanne_pp_003.loppu -0.45 .. hiljaisuus_013.loppu -1.0 |
 //   jäljet (kengän muotoiset) hänen paikkansa mukaan          | hänen x-paikkansa (katu.js jaljet), loppuvat häipymiskohtaan |
 //   kamera vetäytyy hitaasti leveäksi kuvaksi, ei reunusta   | aksentti_B_259 .. hiljaisuus_013.loppu                  | smoothstep, zoom logaritmisesti
 //   lapsen ikkuna jää palamaan (W5 ei sammu)                 | SAMMUMISJARJESTYS (katu.js)                             |
@@ -59,9 +62,10 @@ const KS = 0.85, KW = 0.64, KH = 0.44;            // keho.js: kämmenen mittakaa
 const X0 = 1385;                                  // K20:n loppu
 const ZF = 2.3;                                   // seurantakuvan zoom (hahmo ~42 %)
 const X_STOP = 1530;                              // pysähtyy lapsen ikkunan eteen
-const X_POIS = 2010;                              // häipymispaikka (poissa aksentti_A_078:ssa)
+const X_P = 1700;                                 // pysähtyy katsomaan ylös ja taakse (lapsen ikkuna)
+const X_EXIT = 2420;                              // kadun pää: hän poistuu kuvasta hiljaisuus_013.loppu -3.6 s
 const SIT_KAM = { z: 3.1 };                       // K20:n loppukamera
-const LUUKKU = [1.3, 4.6];                        // luukun paikka hahmon tasolla (pään mittoina, hahmon origosta); kamera asettaa sen tähän
+const LUUKKU = [0.75, 4.5];                        // luukun paikka hahmon tasolla (pään mittoina, hahmon origosta); kamera asettaa sen tähän
 
 const sOf = (z) => 1 - 1 / z;
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
@@ -119,13 +123,12 @@ const E = {
 // ruumiin perusasennot: kirjoittaessa istuu suorassa, pää kumarassa (olkapäät ovat silloin taka-asennossa, kädet yltävät polvelle luonnollisesti)
 const KIRJ = { ...ISTUU, s1: 4, s2: 8, kaula: 18, paa: 48 };
 const YLOS = { ...ISTUU, s1: 12, s2: 24, kaula: 24, paa: 4 };
-const SEIS = { ...ASENNOT.seisoo, s1: 6, s2: 12, kaula: 20, paa: 30, olkaEteen: 0.12, istuinLaji: 'ei' };
-const POST = { ...SEIS, s1: 12, s2: 20, kaula: 28, paa: 38 };      // kumartuu hieman luukulle: kädet yltävät luonnollisesti
+const SEIS = { ...ASENNOT.seisoo, s1: 2, s2: 5, kaula: 12, paa: 14, olkaEteen: 0.12, istuinLaji: 'ei' };   // suora seisoma-asento
 
 // kortin ja kynän tilat (pään mittoja hahmon origosta)
 const KUL = 80;
 const ANG = { lap: 70, luku: 95, yla: 100 };                     // kämmenen kulma; kortin pitkä sivu = ang - 100 (lap: -30 astetta, oikea reuna alhaalla polvella)
-const KC = { lap: [1.2, 2.8], luku: [0.95, 4.85], yla: [LUUKKU[0], LUUKKU[1] + 0.3], sis: [LUUKKU[0], LUUKKU[1] - 0.25] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
+const KC = { lap: [1.2, 2.8], luku: [0.95, 4.85], yla: [LUUKKU[0] - 0.65, LUUKKU[1]], sis: [LUUKKU[0] + 0.82, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
 const KW_ = (n) => ranneKortille(KC[n], ANG[n === 'sis' ? 'yla' : n], KUL);
 const PEN_H = 120, PEN_P = 135, PEN_L = 0.72;                    // kirjoituskäsi: kämmenen kulma, kynän akseli, kynän pituus
 const TASKU_E = [0.55, 3.1], TASKU_T = [0.66, 3.18];
@@ -161,16 +164,20 @@ function valmistele(S) {
   // höyry: hiljaisuuksissa 0.55 x vauhdilla (K20:n tau ennen hiljaisuus_008:aa)
   const sil0 = V.tH8.alku - AT.tau(V.tH8.alku);
   V.hTau = (t) => AT.tau(t) + 0.55 * Math.max(0, (t - AT.tau(t)) - sil0);
-  // kävely: x(t) kahdesta osasta, molemmat trapetsiprofiililla (loiva alku ja loppu, ei äkillisiä vauhdinmuutoksia), jalkasykli = matka / (2 x ASKEL)
+  // kävely: x(t) kolmesta osasta, kaikki trapetsiprofiililla (loiva alku ja loppu, ei äkillisiä vauhdinmuutoksia), jalkasykli = matka / (2 x ASKEL)
+  const trap = (a, b, r, L) => { const vm = L / ((b - a) - r), T = b - a; return (t) => { const u = clamp(t - a, 0, T); return u < r ? vm * u * u / (2 * r) : u > T - r ? L - vm * (T - u) * (T - u) / (2 * r) : vm * (u - r / 2); }; };
   // osa 1: ovelta lapsen ikkunalle; alkaa dim_aalto_048.alku +1.0, pysähtyy hiljaisuus_011.alku:ssa
-  const a1 = V.dim48.alku + 1.0, b1 = V.H11.alku, r1 = 0.8, L1 = X_STOP - X0, vm1 = L1 / ((b1 - a1) - r1);
-  const d1 = (t) => { const T = b1 - a1, u = clamp(t - a1, 0, T); return u < r1 ? vm1 * u * u / (2 * r1) : u > T - r1 ? L1 - vm1 * (T - u) * (T - u) / (2 * r1) : vm1 * (u - r1 / 2); };
-  // osa 2: lähtee aksentti_B_258:ssa, saavuttaa häipymispaikan aksentti_A_078:ssa ja jatkaa samaa vauhtia
-  const a2 = V.tB258, r2 = 0.9, vm2 = (X_POIS - X_STOP) / ((V.tA078 - a2) - r2 / 2);
-  const d2 = (t) => { const u = Math.max(0, t - a2); return u < r2 ? vm2 * u * u / (2 * r2) : vm2 * (u - r2 / 2); };
-  V.vm1 = vm1; V.vm2 = vm2;
-  V.x = (t) => X0 + d1(t) + d2(t);
+  const d1 = trap(V.dim48.alku + 1.0, V.H11.alku, 0.8, X_STOP - X0);
+  // osa 2: lähtee aksentti_B_258:ssa (tahti 70 px/s = 1.3 askelta/s), pysähtyy katsomaan ylös ja taakse (B_259 .. tasanne_pp_003.loppu)
+  const a2 = V.tB258, r2 = 0.9, b2 = a2 + (X_P - X_STOP) / 70 + r2;
+  const d2 = trap(a2, b2, r2, X_P - X_STOP);
+  // osa 3: jatkaa tasaisesti kadun päähän, poissa kuvasta hiljaisuus_013.loppu -3.6 s (tyhjää katua vain viimeiset 3.6 s)
+  V.tL = V.tas3.loppu - 0.45; V.tExit = V.H13.loppu - 1.0;
+  const r3 = 0.9, vm3 = (X_EXIT - X_P) / ((V.tExit - V.tL) - r3 / 2);
+  const d3 = (t) => { const u = Math.max(0, t - V.tL); return u < r3 ? vm3 * u * u / (2 * r3) : vm3 * (u - r3 / 2); };
+  V.x = (t) => X0 + d1(t) + d2(t) + d3(t);
   V.nopeus = (t) => Math.abs(V.x(t + 0.04) - V.x(t - 0.04)) / 0.08 / ASKEL;      // askelta / s
+  V.t255 = c('aksentti_B_255').t;
   return V;
 }
 
@@ -179,17 +186,17 @@ function kamera(t, S, V) {
   const e = (a, b) => smooth(a, b, t);
   const C0 = kamTaso(X0, G - 0.34 * HK, SIT_KAM.z, 0.5, 0.64);               // K20:n loppu: 1351 / 731 / 3.1
   const C1 = kamTaso(X0 + 1.0 * H, G - 3.3 * H, 4.4, 0.5, 0.5);              // kirjoituskuva: kasvot, kortti ja kädet
-  const C2 = kamLuukku(3.1, LUUKKU[0], LUUKKU[1]);                           // luukku kortin kohdalla
+  const C2 = kamLuukku(3.7, LUUKKU[0], LUUKKU[1]);                           // luukku kortin kohdalla
   const seuraa = kamTaso(V.x(t), G - 3.4 * H, ZF, 0.40, 0.56);               // seurantakuva: hahmo n. 42 % kuvan korkeudesta, tilaa eteen
-  const LAAJA = { x: CX, y: CY, zoom: 1 };                                   // loppu: koko katu, ei reunusta
+  const LAAJA = { x: 1110, y: CY, zoom: 0.85 };                              // loppu: koko katu (hän pienenee), ei reunusta
   let k = C0;
   const mx = (b, f) => { k = { x: lerp(k.x, b.x, f), y: lerp(k.y, b.y, f), zoom: lz(k.zoom, b.zoom, f) }; };
   mx(C1, e(V.t025, V.fF.loppu));
   mx(C2, e(V.h5m, V.dim47.alku));
-  mx(seuraa, e(V.t029, V.dim48.alku + 1.5));                                 // lähtö: kamera seuraa häntä (x = V.x(t), F = ma)
-  mx(LAAJA, e(V.tB259, V.H13.loppu));                                        // aksentti_B_259 .. hiljaisuus_013.loppu: hidas vetäytyminen koko kuvaksi
+  mx(seuraa, e(V.t029 + 2.2, V.dim48.alku + 1.5));                                 // lähtö: kamera seuraa häntä (x = V.x(t), F = ma)
+  mx(LAAJA, e(V.tB259, V.tExit));                                        // aksentti_B_259 .. hiljaisuus_013.loppu: hidas vetäytyminen koko kuvaksi
   // hidas työntö kirjoittaessa (ei staattinen)
-  const dolly = 1 + 0.04 * e(V.t026, V.t028) * (1 - e(V.h5m, V.dim47.alku));
+  const dolly = (1 + 0.04 * e(V.t026, V.t028) * (1 - e(V.h5m, V.dim47.alku))) * (1 + 0.10 * e(V.dim47.alku, V.t029 + 0.3) * (1 - e(V.t029 + 2.2, V.t029 + 3.4)));   // luukulla hidas sisäänajo
   k = { ...k, zoom: k.zoom * dolly };
   return { x: k.x, y: k.y, zoom: k.zoom, kehys: 0 };
 }
@@ -220,16 +227,21 @@ function pose(t, V) {
   const hen = lerp(hen0, 1, br);
   // ruumis: istuu -> kirjoittaa -> ylös miettimään -> kirjoittaa -> seisoo
   const gLean = e(V.t025, V.fF.loppu);
-  const gUp = e(V.tP6, V.H9.alku) * (1 - e(V.t027, V.t027 + 0.9));
+  // tauko (pudotus_006 .. subito_f_027): kynä taskuun, huuhtaisee käsiä (höyry), silittää kortin polvea vasten, kynä takaisin; q(f) = osuus tauosta
+  const Dp = V.t027 - V.tP6, q = (f) => V.tP6 + Dp * f;
+  const gUp = e(q(0.2), q(0.34)) * (1 - e(q(0.6), q(0.72)));
   const gStand = e(V.tSt0, V.tSt1);
   let a = sekoitaAsento(ISTUU, KIRJ, gLean);
   a = sekoitaAsento(a, YLOS, gUp);
   a = sekoitaAsento(a, SEIS, gStand);
-  a = sekoitaAsento(a, POST, e(V.dim47.alku, V.tauko6.loppu) * (1 - e(V.t029 + 1.0, V.cresc57.loppu)));   // luukulla: hieman eteen
   // nousu (1b) päätöksenä ja kävely
   const nousu = e(V.t029, V.cresc57.loppu) * (1 - e(V.dim48.alku, V.dim48.alku + 1.5));
   const x = V.x(t), liike = smooth(0.08, 0.7, V.nopeus(t));
   a = { ...a, nousu: 0.75 * nousu };
+  // pää: lukee kumarassa, epäröinnin hengitys kumartaa, luukun jälkeen pää laskee
+  a.paa += 14 * e(V.h5m, V.h5m + 0.8) * (1 - e(V.dim47.alku, V.dim47.alku + 1.0)) + 16 * (e(V.H10.alku + 0.12 * hd, V.H10.alku + 0.3 * hd) * (1 - e(V.H10.alku + 0.6 * hd, V.H10.alku + 0.78 * hd)))
+    + 14 * e(V.t029 + 0.4, V.t029 + 1.4) + 6 * e(q(0.55), q(0.7)) * (1 - e(q(0.9), q(1)));
+  a.kaula += 6 * (e(V.H10.alku + 0.12 * hd, V.H10.alku + 0.3 * hd) * (1 - e(V.H10.alku + 0.6 * hd, V.H10.alku + 0.78 * hd))) + 3 * e(q(0.55), q(0.7)) * (1 - e(q(0.9), q(1)));
   if (liike > 0) {
     const w = { ...kavely((x - HAHMO.xPortaat) / (2 * ASKEL)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], paino: 0.3 };
     a = sekoitaAsento(a, w, liike * 0.85);
@@ -237,7 +249,7 @@ function pose(t, V) {
   // ---- kädet (IK-kohteet pään mittoina, hahmon origosta) ----
   const meta = { kortti: false, kynaA: 0, kuva: null, sprite: false, flap: 0 };
   const kuva = { phi: V.phi.paikka(t) };
-  const nStand = e(V.tSt0, V.tSt1), nSlot = e(V.dim47.alku, V.tauko6.loppu), nPush = e(V.tLuukku, V.t029);
+  const nStand = e(V.tSt0, V.tSt1), nSlot = e(V.dim47.alku, V.tauko6.loppu), nPush = e(V.tLuukku - 0.5, V.t029 + 0.2);
   // lähikäsi (E): pitää korttia
   let Wn = [1.11, 2.585], wE = 0, kE = 3, angE = 190;
   {
@@ -246,6 +258,7 @@ function pose(t, V) {
     Wn = mix2(Wn, KW_('lap'), eSyliin);
     Wn = mix2(Wn, KW_('luku'), nStand);                  // nousu: kortti luettavaksi kasvojen eteen
     Wn = mix2(Wn, KW_('yla'), nSlot);                    // nostaa kortin luukun eteen
+    Wn = [Wn[0] + 0.3 * e(V.tauko6.loppu, V.tLuukku - 0.5), Wn[1]];       // hidas lähestyminen luukulle
     Wn = mix2(Wn, KW_('sis'), nPush);                    // työntää kortin luukkuun
     angE = lerp(190, ANG.lap, e(V.mC - 0.6, V.mC + 0.4));
     angE = lerp(angE, ANG.luku, nStand); angE = lerp(angE, ANG.yla, nSlot);
@@ -254,12 +267,12 @@ function pose(t, V) {
     wE = wE * (1 - e(V.t029 + 1.1, V.t029 + 2.2));
     kE = lerp(3, 2, e(V.mC - 0.2, V.mC + 0.2));
     meta.kortti = t >= V.mC && t < V.tSt1;
-    meta.sprite = t >= V.tSt1 && t < V.t029 + 0.2;
+    meta.sprite = t >= V.tSt1 && t < V.t029 + 0.6;
   }
   const geom = korttiGeom(Wn, angE, KUL);
   meta.Wn = Wn; meta.angE = angE;
   // kynäkäsi (T): taskusta, kynä korttiin, kirjoitus, taskuun; myöhemmin läpän nosto
-  let Wt = [1.93, 2.22], wT = 0, kT = 3, angT = 150, tip = null, pAng = PEN_P;
+  let Wt = [1.93, 2.22], wT = 0, kT = 3, angT = 150, tip = null, pAng = PEN_P, pm = 0, kPm = 2, pen0 = 0;
   {
     const fTaskuun = e(V.t025 + 0.2, V.t025 + 1.5);
     Wt = mix2(Wt, TASKU_T, fTaskuun);
@@ -281,24 +294,36 @@ function pose(t, V) {
     const fTaskuun2 = e(V.h5m + 0.1, V.h5m + 0.9);
     Wt = mix2(Wt, [0.7, 3.15], fTaskuun2); angT = lerp(angT, 150, fTaskuun2);
     wT = e(V.t025 + 0.1, V.t025 + 0.6) * (1 - e(V.h5m + 0.9, V.h5m + 1.6));
-    meta.kynaA = e(V.mC, V.mC + 0.2) * (1 - e(V.h5m + 0.75, V.h5m + 0.95));
+    meta.kynaA = e(V.mC, V.mC + 0.2) * (1 - e(V.h5m + 0.75, V.h5m + 0.95)) * (1 - pen0);
+    // tauko: kynä taskuun, käsi suulle (puhallus), sivelee korttia, kynä takaisin (q(f) = osuus tauosta pudotus_006 .. subito_f_027)
+    {
+      const MOUTH = [0.52, 3.88], SA = ranneKortille([0.95, 2.95], 110, KUL), SB = ranneKortille([1.45, 2.65], 110, KUL);
+      const kf = [[0.14, TASKU_T, 150, 3], [0.18, TASKU_T, 150, 3], [0.36, MOUTH, 160, 4], [0.58, MOUTH, 160, 4], [0.64, SA, 110, 5], [0.78, SB, 112, 5], [0.86, TASKU_T, 150, 3], [0.9, TASKU_T, 150, 2]];
+      let i = 0; while (i < kf.length - 2 && t >= q(kf[i + 1][0])) i++;
+      const A_ = kf[i], B_ = kf[i + 1], u = clamp((t - q(A_[0])) / (q(B_[0]) - q(A_[0])), 0, 1), us = u * u * (3 - 2 * u);
+      const Wp = mix2(A_[1], B_[1], us);
+      pm = e(q(0), q(0.14)) * (1 - e(q(0.9), q(1)));
+      Wt = mix2(Wt, Wp, pm); angT = lerp(angT, lerp(A_[2], B_[2], us), pm); kPm = lerp(A_[3], B_[3], us);
+      pen0 = e(q(0.1), q(0.16)) * (1 - e(q(0.88), q(0.93)));
+    }
     // kynän kärki: korttiin asti kun kirjoittaa, muuten otteesta eteen
     const Gp = otePiste(Wt, angT), pD = dirA(angT + 15);
     const tipFree = add(Gp, mul(pD, PEN_OTE));
-    tip = mix2(tipFree, tipC, fKorttiin * (1 - fTaskuun2));
+    tip = mix2(tipFree, tipC, fKorttiin * (1 - fTaskuun2) * (1 - pm));
     const dd = sub(tip, Gp), dl = Math.hypot(dd[0], dd[1]) || 1;
     meta.pen = { tip, dir: [dd[0] / dl, dd[1] / dl] };
   }
   // luukun läppä: toinen käsi nostaa sitä (aksentti_B_256 -0.9 .. -0.2 käsi, -0.4 .. 0 läppä), läppä putoaa kiinni subito_f_029 +0.15 .. +0.45
-  const fFl = e(V.tLuukku - 0.9, V.tLuukku - 0.2), uCl = clamp((t - (V.t029 + 0.15)) / 0.3, 0, 1);
-  const avaus = e(V.tLuukku - 0.4, V.tLuukku) * (1 - uCl * uCl);
+  const fFl = e(V.tLuukku - 0.9, V.tLuukku - 0.5), uCl = clamp((t - (V.t029 + 0.3)) / 0.3, 0, 1);
+  const avaus = e(V.tLuukku - 0.6, V.tLuukku - 0.2) * (1 - uCl * uCl);
   meta.flap = avaus;
   {
-    const lip = [LUUKKU[0] + 0.45, LUUKKU[1] - 0.1 + 0.145 * avaus];           // läpän alareuna, oikea pää
+    const lip = [LUUKKU[0] + 0.45, LUUKKU[1] - 0.26 + 0.5 * avaus];           // läpän alareuna, oikea pää
     const angF = 165, WF = sub(lip, add(mul(dirA(angF), 0.38 * KS), mul(perp(dirA(angF)), 0.03 * KS)));
-    const wF = fFl * (1 - e(V.t029 + 0.1, V.t029 + 0.6));
+    const wF = fFl * (1 - e(V.t029 + 0.35, V.t029 + 0.8));
     Wt = mix2(Wt, WF, fFl); angT = lerp(angT, angF, fFl); wT = Math.max(wT * (1 - fFl), wF);
     kT = lerp(lerp(3, 2, e(V.mC - 0.2, V.mC + 0.2)), 2, fFl);
+    kT = lerp(kT, kPm, pm);
   }
   a.ikE = [Wn[0], Wn[1], angE, wE]; a.ikT = [Wt[0], Wt[1], angT, wT];
   a.kE = kE; a.kT = kT;
@@ -331,6 +356,7 @@ function pose(t, V) {
   let m = E.alku;
   m = sekoitaIlme(m, E.kirjoittaa, gLean * (1 - gUp));
   m = sekoitaIlme(m, E.mietti, gUp);
+  m = sekoitaIlme(m, E.puhaltaa, e(q(0.34), q(0.4)) * (1 - e(q(0.56), q(0.62))));
   m = sekoitaIlme(m, E.lukee, e(V.h5m, V.h5m + 0.8) * (1 - e(V.tSt1, V.dim47.alku + 1.5)));
   m = sekoitaIlme(m, E.ojentaa, e(V.dim47.alku, V.tauko6.loppu) * (1 - e(V.tLuukku + 0.3, V.tLuukku + 1.0)));
   m = sekoitaIlme(m, E.luopuu, e(V.tLuukku + 0.3, V.tLuukku + 1.0) * (1 - e(V.t029 + 0.3, V.cresc57.loppu)));
@@ -341,7 +367,7 @@ function pose(t, V) {
   m = sekoitaIlme(m, E.luopuu, 0.8 * eV);
   m = sekoitaIlme(m, E.ylos, eY);
   a.ilme = m;
-  meta.puhallus = t - (V.t030 + 0.9);
+  meta.puhallus = t - (V.t030 + 0.9); meta.puh2 = t - (q(0.4));
   return { a, meta };
 }
 
@@ -363,7 +389,7 @@ function hahmoTila(t, V, S) {
   const palavat = Object.values(V.AT.ikkunat(t)).reduce((s, v) => s + v.pala, 0) / 8;
   const x = V.x(t), taso = V.taso(t);
   // häipyminen pimeään: tummuu ja himmenee paikkansa mukaan (x 1500 .. X_POIS); varjo ja kontakti himmenevät samassa suhteessa
-  const dk = smooth(1500, 1850, x), al = 1 - smooth(1650, X_POIS, x);
+  const dk = 0.5 * smooth(1500, 2300, x), al = 1;                // ei läpinäkyvyyttä: kaukana vain hieman tummempi ilmaperspektiivi
   const Hm = {
     x, y: G, D, korkeus: HK, suunta: 1, asento: P.a, tuuli: -(0.3 + 0.6 * taso) * 0.5,
     varjo: true, varjoAlfa: 0.4 * al, kontakti: al,
@@ -384,6 +410,7 @@ function piirraHahmo(c, KK, Hm, meta, t, V) {
   if (r) {
     hoyry(c, r.suu, V.hTau(t), 1, HK, 0.8, undefined, true);
     if (meta.puhallus > 0 && meta.puhallus < 2.6) hoyry(c, r.suu, meta.puhallus, 1, HK, 1.3, undefined, true);
+    if (meta.puh2 > 0 && meta.puh2 < 2.4) hoyry(c, r.suu, meta.puh2, 1, HK, 1.1, undefined, true);
   }
   if (meta.kynaA > 0.01 && meta.pen) {   // kynä: kärki kortilla, ote kädessä (kärki ja runko samaa suoraa)
     const [tx, ty] = px(meta.pen.tip), d = meta.pen.dir, L = PEN_L * H, x0 = tx - d[0] * L, y0 = ty + d[1] * L, vx = tx - d[0] * L * 0.12, vy = ty + d[1] * L * 0.12;
@@ -395,41 +422,48 @@ function piirraHahmo(c, KK, Hm, meta, t, V) {
   c.restore();
 }
 
-// luukun taso: sama paikka kuin luukulla (ovitaso, syvyys 1), piirretty juuri hahmon taakse (D + 0.0002). Läppä (nostettava), kortti, joka liukuu
-// luukkuun (leikkautuu luukun rajalla), ja kortti hahmon kädessä seisovan vaiheen ajan (kortti leikkaantuu rajalla; käsi on kortin päällä).
+// luukun taso: messinkinen postiluukku (syvyys 1, piirretty juuri hahmon taakse, D + 0.0002), mitoitettu pään mittoina (H) niin että kortti mahtuu:
+// levy 1.6 x 0.8, aukko 1.2 x 0.52, läppä saranoitu aukon yläreunasta ja avautuu sisäänpäin (lyhenee ylös). Kortti liukuu vaakasuoraan aukkoon ja
+// leikkautuu aukon oikeaan reunaan (menee levyn oikean kehyksen alle); sama kuva koko kohtauksen ajan (ei ilmestymistä).
 function piirraLuukkuTaso(c, K, Hm, meta, t, V) {
-  const v = K.nakyma(POSTILUUKKU.x, POSTILUUKKU.y, 1), p = K.tasolle([v[0], v[1]], D), k = v[2] / K.nakyma(0, 0, D)[2];   // ovitason yksikkö -> hahmotason px
+  const v = K.nakyma(POSTILUUKKU.x, POSTILUUKKU.y, 1), p = K.tasolle([v[0], v[1]], D);
   const px = (q) => [Hm.x + q[0] * H, Hm.y - q[1] * H];
-  const aktiivinen = t > V.tLuukku - 1.4 && t < V.t029 + 1.6;
-  if (!aktiivinen && !meta.sprite) return;
-  c.save(); c.translate(p[0], p[1]); c.scale(k, k);
-  if (aktiivinen) {   // levy ja rako (peittää luukun oman levyn: sama paikka ja koko)
-    c.fillStyle = '#C2A15E'; c.fillRect(-15.3, -4.3, 30.6, 8.6);
-    c.fillStyle = '#161C36'; c.fillRect(-12.5, -0.8, 25, 3.2);
-  }
-  c.restore();
-  if (meta.sprite) {   // kortti: leikataan luukun keskiviivalta (rako), alapuoli on oven takana
-    const g = korttiGeom(meta.Wn, meta.angE, KUL);
-    const P = (u, w) => px(g.Q(u, w));
+  const hx = (u) => p[0] + u * H, hy = (w) => p[1] - w * H;      // u, w: pään mittoja luukun keskeltä
+  const OL = -0.6, OR = 0.6, OT = 0.26, OB = -0.26;
+  c.save();
+  // levy: messinki, vino reunavalo ylhäällä vasemmalla (kuu), varjo alhaalla oikealla
+  const g = c.createLinearGradient(hx(-0.8), hy(0.4), hx(0.8), hy(-0.4));
+  g.addColorStop(0, '#D9BC72'); g.addColorStop(0.5, '#BFA05A'); g.addColorStop(1, '#8F7440');
+  c.fillStyle = g; c.fillRect(hx(-0.8), hy(0.4), 1.6 * H, 0.8 * H);
+  c.strokeStyle = '#E9D79B'; c.lineWidth = 0.03 * H; c.beginPath(); c.moveTo(hx(-0.8), hy(-0.4)); c.lineTo(hx(-0.8), hy(0.4)); c.lineTo(hx(0.8), hy(0.4)); c.stroke();
+  c.strokeStyle = '#6E5A30'; c.beginPath(); c.moveTo(hx(0.8), hy(0.4)); c.lineTo(hx(0.8), hy(-0.4)); c.lineTo(hx(-0.8), hy(-0.4)); c.stroke();
+  c.fillStyle = '#5E4C2A'; for (const [u, w] of [[-0.72, 0.32], [0.72, 0.32], [-0.72, -0.32], [0.72, -0.32]]) { c.beginPath(); c.arc(hx(u), hy(w), 0.035 * H, 0, 7); c.fill(); }
+  // aukko (tumma)
+  c.fillStyle = '#10142A'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, (OT - OB) * H);
+  c.fillStyle = '#1C2140'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, 0.07 * H);
+  // kortti: vaakasuora liuku, leikkautuu aukon oikeaan reunaan
+  if (meta.sprite) {
+    const gm = korttiGeom(meta.Wn, meta.angE, KUL);
+    const P = (u, w) => px(gm.Q(u, w));
     c.save();
-    c.beginPath(); c.rect(-4000, -4000, 12000, 4000 + p[1] + 0.8 * k); c.clip();
+    c.beginPath(); c.rect(-4000, -4000, hx(OR) + 4000, 12000); c.clip();
     const A = P(0, 0), B = P(KW, 0), C = P(KW, KH), Dd = P(0, KH);
     c.fillStyle = '#F4F0E6'; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...C); c.lineTo(...Dd); c.closePath(); c.fill();
     c.strokeStyle = '#D6CFBF'; c.lineWidth = 1.2; c.stroke();
-    // viivat kortin koordinaateissa
     const o = P(0, 0), eu = [P(1, 0)[0] - o[0], P(1, 0)[1] - o[1]], ev = [P(0, 1)[0] - o[0], P(0, 1)[1] - o[1]];
     c.transform(eu[0], eu[1], ev[0], ev[1], o[0], o[1]);
     c.strokeStyle = 'rgba(70,86,128,0.55)'; c.lineWidth = 0.014; c.lineCap = 'round'; c.lineJoin = 'round';
     for (const pts of viivat(5)) { c.beginPath(); pts.forEach(([u, w], i) => { if (i) c.lineTo(u, w); else c.moveTo(u, w); }); c.stroke(); }
     c.restore();
   }
-  if (aktiivinen) {   // läppä: yläreunasta saranoitu; auki = lyhenee ylöspäin ja paljastaa raon
-    c.save(); c.translate(p[0], p[1]); c.scale(k, k);
-    const h = 4.6 * (1 - 0.75 * meta.flap);
-    c.fillStyle = '#C2A15E'; c.fillRect(-13, -1.6, 26, h);
-    if (meta.flap > 0.02) { c.fillStyle = '#E2C98C'; c.globalAlpha = 0.9 * meta.flap; c.fillRect(-13, -1.6 + h - 0.8, 26, 0.8); c.globalAlpha = 1; }
-    c.restore();
+  // läppä: saranoitu aukon yläreunasta; auki = kääntyy sisäänpäin (lyhenee ylöspäin), putoaa kiinni
+  {
+    const h = (OT - OB) * (1 - 0.86 * meta.flap);
+    c.fillStyle = '#C5A760'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, h * H);
+    c.fillStyle = '#E7D494'; c.fillRect(hx(OL), hy(OT) + h * H - 0.035 * H, (OR - OL) * H, 0.035 * H);
+    c.fillStyle = '#7A6334'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, 0.03 * H);       // sarana
   }
+  c.restore();
 }
 
 function piirra(K, t, S, V) {
@@ -443,7 +477,7 @@ function piirra(K, t, S, V) {
     ikkunat: ikk, liekki: V.lepatus.paikka(t), lapsi, luukku: 0,
     lippu: { tuuli: 0.3 + 0.4 * V.taso(t), vaihe: V.vaihe.paikka(t) * 1.6, isku: 0 },
     savu: V.vaihe.paikka(t) * 0.5, tuuli: 0.4 + 0.4 * V.taso(t),
-    jaljet: [{ x0: 280, x1: 1330 }, { x0: X0 + 12, x1: Math.max(1619, Math.min(x, X_POIS) - 15) }],      // omat jäljet loppuvat häipymispaikkaan
+    jaljet: [{ x0: 280, x1: 1330 }, { x0: X0 + 12, x1: Math.max(1619, Math.min(x, X_EXIT) - 15) }],      // omat jäljet loppuvat häipymispaikkaan
     hoyry: null,
   };
   piirraKatu(K, t, T);

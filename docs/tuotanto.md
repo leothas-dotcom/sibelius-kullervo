@@ -1099,3 +1099,12 @@ heijastuspylvään välähdys ja kaislojen painuminen iskuilla näkemättä; kii
   pyyhe pään päällä niin että kasvot näkyvät ja kädet ovat käsiä; lopussa pyyhe niskan ympäri; K04:n kortti kääntyy esineenä (`korttiKierto`).
   Jää pientä: harteilla näkyy selvästi vain toinen pyyhkeen pää; kortin takapuolella ei "6.12."; pesussa yksi kauhaisu; k04.js:n ankkuririvit oven leikkauksesta puuttuvat.
   Korjauslistan K04- ja K05-rivit [x]. Koko pätkää en katsonut täydellä nopeudella (vedos 2).
+
+### K21-jatko tarkastettu (tuottaja, 7.12.2026)
+Katsoin itse: `runs/kortti/k2021p27/luukku_sheet.jpg`, `b_02.jpg`, `d_01.jpg`.
+- HYVÄ: tauko 730–735 s täytetty (puhaltaa sormiin, kynä), ei seisovaa hetkeä. Postiluukku on nyt luettava: puolikuva ovella,
+  messinkilevy ja tumma rako, kortti työnnetään vaakaan rakoon. Poistuu peittävänä, kamera vetäytyy, katu tyhjä vasta lopun 2–3 s.
+  Ei kortin kehystä, ei tekstiä.
+- VIKA: messinkilevy on istumakuvassa (722–738 s) suhteessa oveen suurempi kuin puolikuvassa (lähes oven levyinen, hänen päänsä
+  vieressä). Levyn pitää olla sama esine samassa mittasuhteessa oveen joka kuvassa, eikä se saa hypätä K20→K21-saumassa.
+- Täyden nopeuden katselu vedos 2:n yhteydessä.
