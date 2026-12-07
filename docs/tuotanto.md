@@ -594,3 +594,9 @@ Tuottajan päätös ja toteutus (7.12.2026):
 - Arkistoitu sellaisenaan `docs/hylatyt/`: `juoni.md`, `kuvakasikirjoitus.md`, `tyyliehdotus.md`, `rakentajan_ohje.md`. `hahmot.md` → `docs/tutkimus/`. Käyttämättömät kohtaustiedostot → `visual/hylatyt/`.
 - Menetetty: vanhan spektripohjaisen soitinryhmäjaon (59 jaksoa) alkuperäinen JSON ylikirjoitettiin tuottajan ohjeesta; sen arvot ovat tallessa cue-korttien `runs/kortit/KNN.md` soitinryhmätaulukoissa.
 - AUKI: `docs/kasikirjoitus.md` sisältää version 1 ja sen päällä V2-osan; ne pitää kirjoittaa yhdeksi puhtaaksi versioksi.
+
+### Valvontakierros 2 (7.12.2026)
+- Git: repo luotu, etärepo origin = github.com/leothas-dotcom/sibelius-kullervo (Niko pushasi itse; haara main ajan tasalla).
+- Kuunteluopas 6.6: Peattie 1996 luku 3 luettu kokonaan, soittimet jaksoittain. Tutkija 2 (Tawaststjerna, Tarasti, Goss) kesken.
+- Avainkohtaus: K01 hyväksytty stilleistä. K02 v2 HYLÄTTY (kävelee pyörän läpi, vene laiturin vieressä, kortti kuvaikkunana, ei naurua, käsi lanteella). Uusi lavastus annettu: huitoo etääntyvälle veneelle, korttilähikuva maiseman edessä, nauru aallossa, käsi tangolla (stillit runs/kortti/k02v3).
+- AUKI: käsikirjoitus yhdeksi puhtaaksi versioksi + soitintiedot (6.6) kohtauksiin; muut 19 kohtausta odottavat K02:n hyväksyntää.
