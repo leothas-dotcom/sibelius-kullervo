@@ -613,3 +613,7 @@ Tuottajan päätös ja toteutus (7.12.2026):
 - K03, K04, K05: rakentajat kesken.
 - **K04 v3 (kontaktiarkki ja stillit t080.3, t088.9 katsottu): HYVÄKSYTTY perusta.** Kortin käännös ja "6.12." lukevat selvästi; nukahdus, säpsähdys ja kortin nappaus cuessa; astuu laiturille. Päätös: juna jää seisomaan hänen taakseen (ei ehdi lähteä ennen kohtauksen loppua), käsikirjoitus päivitetty. Auki: vastaantulevan junan ohitus välkkyy, kasvot eivät näy kävellessä ovelle, liike katsomatta videona.
 - **Soitinkanavat tuotu kohtauskoodiin**: `visual/data.js` lataa `soitin.f32`:n, luku `S.kanava('kayratorvet', t)`. Aiemmin kerros 4 (soitin → kuka liikkuu) ei ollut rakentajien käytettävissä lainkaan. K03- ja K05-rakentajille ilmoitettu.
+
+### Valvontakierros 5 (7.12.2026, tuottaja)
+- **K03 v3 (kontaktiarkki ja stillit t050.5, t059.5, t063.0 katsottu): HYVÄKSYTTY perusta.** Vilkaisu korttiin, taluttaa, nousee pyörälle, polkee kierros per isku, nousee seisomaan kun rytmi vaihtuu (47,2) ja tie nousee, kädet irti, jarrutus ja ura sorassa. Korjaukseen: huudossa suu on kiinni; metsässä 44–48,6 s lähirungot peittävät hänet. Rakentaja havaitsi: vaski-, torvi- ja puupuhallinkanavat ovat tässä jaksossa noin 0 (tutti ei tunnistu), joten soitinvaihdot sidottu rytmin vaihtoihin ja cueihin.
+- Käynnissä: K05, K07, K09, K03:n kaksi korjausta.
