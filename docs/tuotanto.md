@@ -1201,3 +1201,5 @@ seisoo korttia koholla pitäen n. 6 s lähes liikkumatta, osan ajasta pienenä l
 **K08 viimeinen korjaus – tuottajan arvio (7.12. ilta, arkki `runs/kortti/k08p27/arkki_loppu_01.jpg` + `puolikuva_still.png` katsottu itse):**
 Kortin kuvapuoli ei enää näy katsojalle: hän nostaa kortin, katsojalle näkyy vain selkäpuoli (6.12., merkki, osoiterivit), puolikuva kasvoista (hymy, katse korttiin), kortti rintataskuun, käsi laskee. K08:n rivit [x].
 Tarkistettava täydellä nopeudella vedoksessa 2: polvillaan koivun juurella n. 4 s lähes sama asento (arkin rivit 4–5); tiedoston alun ankkuritaulukon kommentit eivät ole ajan tasalla tämän kierroksen osalta.
+
+**Valvontakierros 7.12. klo 19.24:** K08 valmis ja pushattu (860a784). Kaikki yhdeksän agenttia tuottavat (uusia arkkeja/renderilokeja viimeisen 6 min sisällä): K06 (3. kierros), K07, K09, K10, K13–K14, K15, K16, K17, K18. Yksikään ei ole raportoinut valmista tämän kierroksen jälkeen, joten ei uutta arvioitavaa; kenellekään ei tarvinnut lähettää tilakyselyä. Seuraavaksi: raporttien tarkastus arkeista sitä mukaa kuin ne tulevat.
