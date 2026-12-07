@@ -1314,3 +1314,7 @@ Katsomatta kriitikolta: 0–200 s (katkesi) ja 400–773 s.
 - K21 tauko: kynä haetaan povitaskusta (käsi rinnalla sormet kohti rintaa, `TASKU_P`), puhalluskäsi on suun korkeudella eikä peitä silmiä.
 - AUKI K21: alun "kortti ja kynä esiin" (725–728 s): molemmat kädet nousevat kämmenet auki rinnan eteen ennen kuin kortti ja kynä näkyvät → seuraava yksittäinen korjaus. AUKI yleinen: muissa kohtauksissa voi olla sama "ote-muoto jää riippuvaan käteen" → tarkistettava kohtaus kerrallaan.
 - Työjonon tila: agentteja ei ole käynnissä. Jono: K21 alku → K02 airot ja kala → K03 helma ja vaihto → K05 pyyhekädet (`piirraKasi`) → K16–K18 jäänteet → kriitikot 0–200 s ja 400–773 s → vedos 3.
+
+### P34 – Niko (7.12. yö, sanatarkasti; kuva vedos 2:sta: K21 tauko, käsi kasvoilla ja kynä pystyssä kasvojen edessä)
+"Minulla on sama ilme kuin Kullervolla kun katson tätä"
+Tuottaja: kuva on vedos 2:sta (renderöity ennen P31–P33-korjauksia). Tämä kohta on korjattu commiteissa d2ecaf5 ja 5b061cc (kynä taskussa tauon ajan, käsi suun korkeudella). Niko katsoo vanhaa vedosta → renderöidään K21 nykytilassa hänelle heti.
