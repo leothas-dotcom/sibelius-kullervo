@@ -1394,3 +1394,5 @@ Uusi löydös, EI korjattu: K08:ssa 195,0 s kääntymisen keskikohdassa yhdessä
 14. (kuva: pitkospuut) > "Pitkospuut väärin, menevät toistensa päälle epäloogisesti"
 
 Työjono näistä (tila päivitetään tähän): 12–13 K09 · 9–10 huippukohta 468–470 s · 6 joutsenten pizzicatot · 8 kävely 415 s · 7 jään soikio · 14 pitkospuut · 1 ja 11 K16 sauna ja pino · 4 K21 luukku · 3 taustahahmot · 2 ja 5 kädet (K01 ja yleinen).
+P43/12–13 K09 tehty: raivattavat oksat kasvavat nyt omasta rungostaan (ennen juuri oli ilmassa); oksan kärki on keilan korkeudella ja käsi työntää sitä avoimella kämmenellä valossa (ennen nyrkki rinnan korkeudella pimeässä);
+pimeän kerroksen oksat piirretään näkyvällä sävyllä, jotta naavasäikeet eivät roiku tyhjästä; pisaran säie on kirkkaampi. Tarkastettu rajauksista 243,0 / 243,3 / 243,7 s (täysi koko) ja 9 ruudun arkista.

@@ -55,7 +55,7 @@ const FAASI0 = 1.0;   // askelsyklin alkusiirto (pään mittoina): pysähdykset 
 const P = {
   tausta: '#05070F',
   taivas: ['#0A0F24', '#0F1630', '#141C3C'],
-  kauko: '#16224C', kaukoV: '#1D2C5C', keski: '#111C42', keskiV: '#1A2856', runko: '#101B40', runkoV: '#1B2B5C', naavaT: '#27355F', maa: '#0F1A3C', etu: '#0C1534', etuR: '#142245', maaVarvikko: '#1B2C5E', maaSammal: '#172653',
+  kauko: '#16224C', kaukoV: '#1D2C5C', keski: '#111C42', keskiV: '#1A2856', runko: '#101B40', runkoV: '#1B2B5C', naavaT: '#202E58', maa: '#0F1A3C', etu: '#0C1534', etuR: '#142245', maaVarvikko: '#1B2C5E', maaSammal: '#172653',
   kaarna: '#7A5C3E', kaarnaV: '#BC9160', naava: '#D2CFA2', sammal: '#6B6A38', maaValo: '#5E5238', keila: '#F6E7C4',
   pollo: '#B49A78', polloV: '#E3CFA8', polloT: '#141A2C', silma: '#EADFC0',
   // kaiku (toinen ääni): kylmä sininen valo kaukana metsässä
@@ -333,11 +333,11 @@ function piirra(K, t, S, V) {
   const iskuL = V.iskuL;
   // oksat, jotka hän raivaa (maailmassa kiinni; käsi työntää kärkeä, jousi palauttaa): [juuri, kärki lepo, kulma]
   const puskut = V.oksat.map((ok) => {
-    const rx = ok.x, ry = G - 9.0 * Hh, kx0 = ok.x - 1.05 * Hh, ky0 = G - 6.2 * Hh;
+    const rx = ok.x, ry = G - 9.0 * Hh, kx0 = ok.x - 1.05 * Hh, ky0 = G - 6.8 * Hh;   // kärki keilan korkeudella: käsi ja oksa näkyvät valossa (P43)
     const fi = clamp(3.4 * ok.jousi.paikka(t), -1.3, 1.3);
     const dx = kx0 - rx, dy = ky0 - ry;
     const kx = rx + dx * Math.cos(fi) + dy * Math.sin(fi), ky = ry - dx * Math.sin(fi) + dy * Math.cos(fi);
-    return { rx, ry, kx, ky, kx0, ky0, w: S.ennakoi([ok.ti], t, { ennen: 0.4, jalkeen: 0.5 }), E: ok.i % 2 === 0 };
+    return { i: ok.i, rx, ry, kx, ky, kx0, ky0, w: S.ennakoi([ok.ti], t, { ennen: 0.4, jalkeen: 0.5 }), E: ok.i % 2 === 0 };
   });
   // keilan suunta: vaaka kulkusuuntaan, iskut kääntävät sitä vähän (rungosta toiseen); lopullinen suunta lasketaan pään todellisesta asennosta (alla)
   let th = V.thPerus(t);
@@ -383,7 +383,7 @@ function piirra(K, t, S, V) {
     const dxp = p.kx - p.kx0, dyp = p.ky - p.ky0, kk = Math.min(1, 0.9 * Hh / Math.max(Math.hypot(dxp, dyp), 1e-3));   // käsi seuraa oksan kärkeä, mutta vain ulottuvilla
     const hx = (p.kx0 + dxp * kk - x) / Hh, hy = (G - (p.ky0 + dyp * kk)) / Hh;
     a = mixI(a, p.E ? 'ikE' : 'ikT', [hx, hy, 95], p.w);
-    a = { ...a, [p.E ? 'kE' : 'kT']: lerp(p.E ? a.kE : a.kT, 2, p.w) };
+    a = { ...a, [p.E ? 'kE' : 'kT']: lerp(p.E ? a.kE : a.kT, 4, p.w) };   // avoin kämmen työntää oksaa
     if (!p.E && p.w > 0.5) a = { ...a, zT: 8 };
   }
   // pöllön lähtö: säpsähdys, käsi silmien eteen, pää taakse
@@ -499,7 +499,7 @@ function piirra(K, t, S, V) {
   K.taso(8, (c) => K.metsanreuna(c, { x0: -2000, x1: 6000, y: 760, h: 520, siemen: 3, vari: P.kauko, valoVari: P.kaukoV, valo: 3, tiheys: 1.6 }));
   // runkotasot: pimeä siluetti + keilassa lämmin väripinta
   for (const { D, lista, yb } of TASOT) {
-    K.taso(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: D > 3 ? P.keski : P.runko, valoVari: D > 3 ? P.keskiV : P.runkoV, pyorea: D > 3 ? '#0A1230' : '#0B1330', oksa: D > 3 ? P.keski : P.runko, naava: P.naavaT, siemen: sm, heilu }); });
+    K.taso(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: D > 3 ? P.keski : P.runko, valoVari: D > 3 ? P.keskiV : P.runkoV, pyorea: D > 3 ? '#0A1230' : '#0B1330', oksa: D > 3 ? P.keskiV : P.runkoV, naava: P.naavaT, siemen: sm, heilu }); });
     valaise(D, (c) => { for (const [rx, h, rw, sm] of lista) runko(c, { x: rx, y: yb + 20 * hash(sm), h, w: rw, vari: P.kaarna, valoVari: P.kaarnaV, pyorea: '#2A1D12', oksa: P.sammal, naava: P.naava, siemen: sm, heilu, valoLeveys: 0.5 }); });
     runkoVarjot(D, lista, yb);
   }
@@ -553,17 +553,19 @@ function piirra(K, t, S, V) {
   K.taso(1.003, (c) => {
     for (const p of puskut) {
       if (p.rx < x - 600 || p.rx > x + 900) continue;
-      oksaPiirto(c, p.rx, p.ry, p.kx, p.ky, '#142040', null, 34);
+      runko(c, { x: p.rx + 16, y: G + 14, h: 1500, w: 36, vari: P.runko, valoVari: P.runkoV, pyorea: '#0B1330', oksa: P.runkoV, naava: P.naavaT, siemen: 300 + p.i, heilu });   // P43: oksa kasvaa rungosta (ei ilmasta)
+      oksaPiirto(c, p.rx, p.ry, p.kx, p.ky, '#24376E', null, 34);
     }
     // naavan pisara per sävel (toistuva sävel): naavan säie ja sen kärki keilassa
     const xs = V.xH0, ys = G - 7.5 * Hh;
-    c.strokeStyle = P.naavaT; c.lineWidth = 3; c.lineCap = 'round'; const sw = clamp(30 * V.triJ.paikka(t), -40, 40);   // triolit: säie heilahtaa (jousi)
+    c.strokeStyle = '#4A5C8C'; c.lineWidth = 3; c.lineCap = 'round'; const sw = clamp(30 * V.triJ.paikka(t), -40, 40);   // triolit: säie heilahtaa (jousi)
     c.beginPath(); c.moveTo(xs, G - 15 * Hh); c.quadraticCurveTo(xs + sw * 0.2, G - 11 * Hh, xs + sw, ys); c.stroke();
   });
   valaise(1.003, (c) => {
     c.save();
     for (const p of puskut) {
       if (p.rx < x - 600 || p.rx > x + 900) continue;
+      runko(c, { x: p.rx + 16, y: G + 14, h: 1500, w: 36, vari: P.kaarna, valoVari: P.kaarnaV, pyorea: '#2A1D12', oksa: P.sammal, naava: P.naava, siemen: 300 + p.i, heilu, valoLeveys: 0.5 });
       oksaPiirto(c, p.rx, p.ry, p.kx, p.ky, P.sammal, P.naava, 34);
     }
     const swL = clamp(30 * V.triJ.paikka(t), -40, 40);
