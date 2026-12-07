@@ -1138,3 +1138,8 @@ seuraa kuun suuntaa; ankkuritaulukon kommentit vanhat. Liikkeenä katsomatta (ve
   kasvaa. `katu.js` piirtää nyt saman messinkilevyn (38 x 19 oven yksikköä, aukko ja läppä) samaan paikkaan kuin `k21.js`:n lähikuvataso; K20:n viimeinen ja K21:n
   ensimmäinen kuva ovat levyn osalta samat, ja suhde oveen on sama istumakuvassa ja luukulla. Vaikuttaa myös K18–K19:n oveen (sama levy). K21:n rivit [x] kirjoittaminen,
   [x] luukkuele, [x] ei reunusta/tekstiä. Liikkeenä katsomatta (vedos 2).
+- **K03 jatko (runs/kortti/k03p27/arkki_01, 03, 05, 06; tuottaja katsoi):** HYVÄKSYTTY. Takakenon syy: tien korkeus rakennettiin aikasarjasta, joten seistessä samaan
+  kohtaan tuli monta korkeutta (porras ja jättikulma); nyt tie on matkan funktio ja kallistus luetaan renkaiden kosketuspisteistä. Nähty: molemmat renkaat tiessä
+  loppuun asti, tie jatkuva, etualan rungot poissa (hän ei peity), väri liukuu K02:n roosasta päivään usean sekunnin aikana, lopussa hän jarruttaa, laskee jalan,
+  varjostaa silmiään ja taluttaa pyörän K04-saumaan. Jää pientä: loppu n. 63–68 s rauhallinen ja hahmo n. 1/3 kuvasta; auringon ajelehtiminen. Korjauslistan
+  K03-rivit [x]. Liikkeenä katsomatta (vedos 2).
