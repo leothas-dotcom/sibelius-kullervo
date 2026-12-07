@@ -57,7 +57,7 @@ const HOR = 560, VR = 790, F = 4000, CXk = 960, CYk = 540;
 const HK = 230, ASKEL = 4.4 * HK / 7.5;
 const KATOS = { x0: -340, x1: 40, etu: 1.1, taka: 1.2, kork: 300 };   // katos seisoo tien TAKAPIENTAREELLA: avoin etupuoli (etu) tielle ja kameraan päin, umpinainen takaseinä (taka) metsään päin; päädyt avoimet
 const LAMPPU = { X: 390, D: 1.12, kork: 640, varsi: 230 };   // lamppu katoksen oikealla puolella, pää (X=160) katoksen reunan ulkopuolella
-const PENKKI = { y: 47.5, x0: -300, x1: -20, D: 1.165 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
+const PENKKI = { y: 51, x0: -300, x1: -118, D: 1.18 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
 const ISTUIN = { X: -150, D: 1.15, DKAT: 1.085 };   // DKAT = pientare katoksen edessä (tien ja katoksen välissä)
 const TIE = { lahi: 420, kauko: -300, piennar: -900, keski: 185 };   // etäisyys auton reitistä kameraa kohti (+); tie on KAMERAN ja katoksen välissä; auto ajaa kauempana (oikea) kaistalla, keskiviiva sen kameran puolella
 const BUSSI = { L: 1500, hw: 165, H: 400, v: 2100, Zc: 3950 };
@@ -74,7 +74,7 @@ const P = {   // paletti: lyijy, asfaltti ja katos (sinertävä harmaa), suon ol
   asfaltti: '#3A3E43', asfalttiV: '#2E3236', viiva: '#B4B7B1', piennar: '#5E5B54',
   katos: '#5A6067', katosV: '#3F444A', runko: '#2B2F34', lasi: 'rgba(170,184,192,0.22)', kyltti: '#5D7795',
   lamppu: '#F3DCAA', kiila: 'rgba(236,196,130,0.22)', kiila2: 'rgba(236,196,130,0.16)',
-  bussi: '#B9C3CA', bussiV: '#8E99A2', bussiAla: '#6A747C', raita: '#33618F', ikkuna: '#252C31', ikkunaSisa: '#C9BD8A', pyora: '#15181B', ajovalo: '#FFF6DC',
+  bussi: '#5E6C79', bussiV: '#4A5661', bussiAla: '#2E363D', raita: '#D3DBDF', raitaSin: '#2F5F8F', ikkuna: '#252C31', ikkunaSisa: '#C9BD8A', pyora: '#15181B', ajovalo: '#FFF6DC',
   keilaMaa: 'rgba(236,240,238,0.14)', keilaIlma: 'rgba(236,240,238,0.08)',
   sara: '#2C2F2D', sara2: '#454842',
 };
@@ -415,13 +415,18 @@ function piirra(K, t, S, V) {
   });
 
   // ---- penkki (rigin istuinkorkeudella, selkänoja) ja katoksen oma heikko valo ----
-  K.maailma(PENKKI.D, (c) => {   // penkki: istuinlauta on kolmiulotteinen (syvyys 1.12..1.19), hän istuu sen keskellä (D 1.15); selkänoja takana
-    const Df = 1.12, Db = 1.19, y = PENKKI.y, P3 = (X, Y, D) => K.p3(X, Y, D), pt = (v) => [v[0], v[1]];
+  const Df = 1.12, Db = 1.19, P3 = (X, Y, D) => K.p3(X, Y, D), pt = (v) => [v[0], v[1]];
+  K.maailma(PENKKI.D, (c) => {   // penkki: istuinlaudan yläpinta ja selkänoja ennen häntä (hän istuu laudalla D 1.15, lauta D 1.12..1.19, päättyy hänen polviensa kohdalle)
+    const y = PENKKI.y;
     quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y, Db), P3(PENKKI.x0, y, Db)].map(pt), '#565C63');            // istuinlaudan yläpinta
-    quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y - 9, Df), P3(PENKKI.x0, y - 9, Df)].map(pt), '#3F454B');     // etureuna
-    for (const X of [PENKKI.x0 + 15, PENKKI.x1 - 15]) { for (const D of [Df + 0.01, Db - 0.01]) { const a = P3(X - 5, y - 9, D), b = P3(X + 5, 0, D); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); } }
+    for (const X of [PENKKI.x0 + 15]) { const a = P3(X - 5, y - 9, Db - 0.01), b = P3(X + 5, 0, Db - 0.01); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
     const q = (a2, b2, c2, d2, vari) => { const p = (X, Y) => P3(X, Y, Db); quad(c, [p(a2, b2), p(c2, b2), p(c2, d2), p(a2, d2)].map(pt), vari); };
-    q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 190, 120, '#4A4F55');
+    q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 150, 120, '#4A4F55');
+  });
+  K.maailma(Df, (c) => {   // istuinlaudan etureuna ja etujalat piirtyvät hänen jälkeensä: hän istuu laudalla, ei sen edessä
+    const y = PENKKI.y;
+    quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y - 9, Df), P3(PENKKI.x0, y - 9, Df)].map(pt), '#3F454B');
+    for (const X of [PENKKI.x0 + 15, PENKKI.x1 - 15]) { const a = P3(X - 5, y - 9, Df + 0.01), b = P3(X + 5, 0, Df + 0.01); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
   });
   K.maailma(1.125, ransta(1.1, 1.2, 1.5, 0.28));
 
@@ -523,7 +528,8 @@ function piirra(K, t, S, V) {
     // ajovalojen keila (ilmatilavuus ja maa)
     c.save(); c.globalAlpha = bKeila; if (keilaIlma) { taytto(c, keilaIlma, P.keilaIlma); taytto(c, keilaMaa, P.keilaMaa); } c.restore();
     const camv = [camX - nose[0], -nose[1]];
-    const visSide = (sg) => nn[0] * sg * ((camX - (tail[0] + tx * L / 2 + nn[0] * hw * sg))) + nn[1] * sg * (-(tail[1] + tz * L / 2 + nn[1] * hw * sg)) > 0;
+    const visVal = (sg) => nn[0] * sg * ((camX - (tail[0] + tx * L / 2 + nn[0] * hw * sg))) + nn[1] * sg * (-(tail[1] + tz * L / 2 + nn[1] * hw * sg));
+    const lahiPuoli = visVal(1) >= visVal(-1) ? 1 : -1, visSide = (sg) => sg === lahiPuoli && visVal(sg) > 0;   // vain kameraa lähempi kylki (ei kahta päällekkäistä kylkeä / rengaskaksoiskuvaa)
     const visFront = tx * (camX - nose[0]) + tz * (-nose[1]) > 0;
     const Q = (u0, u1, y0, y1, v) => [Wp(u0, v, y0), Wp(u1, v, y0), Wp(u1, v, y1), Wp(u0, v, y1)].map((q) => [q[0], q[1]]);
     const QF = (v0, v1, y0, y1) => [Wp(L, v0, y0), Wp(L, v1, y0), Wp(L, v1, y1), Wp(L, v0, y1)].map((q) => [q[0], q[1]]);
@@ -536,6 +542,7 @@ function piirra(K, t, S, V) {
       taytto(c, Q(0, L, 350, Hh, v), shade);
       taytto(c, Q(0, L, 28, 118, v), P.bussiAla);
       taytto(c, Q(0, L, 150, 188, v), P.raita);
+      taytto(c, Q(0, L, 130, 150, v), P.raitaSin);
       taytto(c, Q(0, L, Hh - 20, Hh, v), P.bussiAla);
       // ikkunarivi (tummat lasit, himmeä lämmin sisävalo) ja pilarit
       taytto(c, Q(L * 0.05, L * 0.975, 205, 350, v), 'rgba(37,44,49,0.26)');                       // läpinäkyvä lasi: hänet näkee ikkunoiden läpi
@@ -545,11 +552,12 @@ function piirra(K, t, S, V) {
       // kuljettajan lasi (oviakseli ei tällä sivulla: ovet ovat pysäkin puolella)
       // pyörät: kaarivarjo + rengas
       for (const u0 of [L * 0.17, L * 0.78]) {
-        const arch = [], tire = [];
-        for (let k = 0; k < 20; k++) { const ph = (k / 20) * 2 * Math.PI; const q = Wp(u0 + 74 * Math.cos(ph), v, 56 + 74 * Math.sin(ph)); arch.push([q[0], q[1]]); const r = Wp(u0 + 54 * Math.cos(ph), v, 56 + 54 * Math.sin(ph)); tire.push([r[0], r[1]]); }
-        taytto(c, arch, '#23282D'); taytto(c, tire, P.pyora);
-        const hub = []; for (let k = 0; k < 14; k++) { const ph = (k / 14) * 2 * Math.PI; const r = Wp(u0 + 24 * Math.cos(ph), v, 56 + 24 * Math.sin(ph)); hub.push([r[0], r[1]]); }
-        taytto(c, hub, '#6C757C');
+        const circ = (r, n = 24, ph0 = 0) => { const o = []; for (let k = 0; k < n; k++) { const ph = ph0 + (k / n) * 2 * Math.PI; const q = Wp(u0 + r * Math.cos(ph), v, 56 + r * Math.sin(ph)); o.push([q[0], q[1]]); } return o; };
+        taytto(c, circ(74), '#1E2328'); taytto(c, circ(54), P.pyora); taytto(c, circ(32), '#8A949B'); taytto(c, circ(24), '#4A535A');
+        const rot = -sg * BUSSI.v * (t - V.tBus) / 54;   // pyörii ajetun matkan mukaan (BUSSI.v)
+        for (let k = 0; k < 5; k++) { const ph = rot + k * 2 * Math.PI / 5, q1 = Wp(u0 + 6 * Math.cos(ph), v, 56 + 6 * Math.sin(ph)), q2 = Wp(u0 + 30 * Math.cos(ph + 0.12), v, 56 + 30 * Math.sin(ph + 0.12)), q3 = Wp(u0 + 30 * Math.cos(ph - 0.12), v, 56 + 30 * Math.sin(ph - 0.12));
+          taytto(c, [[q1[0], q1[1]], [q2[0], q2[1]], [q3[0], q3[1]]], '#C3CBD0'); }
+        taytto(c, circ(9), '#2A3036');
       }
     }
     if (visFront) {
@@ -560,14 +568,13 @@ function piirra(K, t, S, V) {
       c.save(); c.globalAlpha = 0.18; taytto(c, QF(-hw + 14, -hw * 0.2, 160, 352), '#C9D3D8'); c.restore();
       taytto(c, QF(-hw + 30, hw - 30, 362, 392), '#F3C96A');                          // määränpäänäyttö (lämmin keltainen)
       taytto(c, QF(-hw + 48, hw - 48, 372, 382), '#3C3318');
-      taytto(c, QF(-hw + 14, hw - 14, 140, 150), P.raita);
+      taytto(c, QF(-hw + 14, hw - 14, 140, 150), P.raitaSin);
       taytto(c, QF(-hw * 0.5, hw * 0.5, 50, 112), '#2C3238');                       // säleikkö
       for (const sgn of [-1, 1]) { const q = Wp(L, sgn * (hw - 46), 86), r = 18 * q[2]; taytto(c, [[q[0] - 2 * r, q[1] - r], [q[0] + 2 * r, q[1] - r], [q[0] + 2 * r, q[1] + r], [q[0] - 2 * r, q[1] + r]], P.ajovalo); }
     }
     // lampun valo auton pinnalla (keilan sisällä)
     if (kuori.length) {
       c.save(); c.beginPath(); for (const q of kuori) { q.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); } c.clip();
-      c.save(); klipLamppu(c); taytto(c, keilaLamppu, `rgba(246,214,150,${0.22 * lampKirk})`); c.restore();
       const haze = clamp((nose[1] / F - 0.95) * 0.4, 0, 0.75);   // kaukana auto on usvan ja yön peitossa
       if (haze > 0.01) taytto(c, [[-500, -500], [2600, -500], [2600, 1600], [-500, 1600]], `rgba(40,45,52,${haze})`);
       c.restore();

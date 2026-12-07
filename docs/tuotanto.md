@@ -1065,3 +1065,6 @@ Korjattu ja nähty: koko ruudun kortti poissa, tilalla kasvolähikuva (hän kats
 taskuun eleellä; yksi pyörä koko kohtauksen ajan; roiske laiturin takana; pyörä hänen edessään, ei vartalon läpi. EI vielä hyvä: pyörä seisoo poikittain
 kapean laiturin päässä ja molemmat renkaat ovat laiturin reunojen yli veden päällä (sama vika kuin "puoliksi ilmassa"); n. 19–23 s hän seisoo käsi ojossa
 samassa asennossa yli 2 s; 25–27 s kamera hyppää lähi- ja kokokuvan välillä neljännessekunnissa; roiske jäi pieneksi.
+- **K11 kolmas kierros (t311.0.png, t313.9.png; tuottaja katsoi täysikokoisina):** HYVÄKSYTTY. Hän istuu laudalla (takamus laudalla, sääret etureunan yli, jalat laatalla);
+  auton kori peittävä ja yövalon värinen, hän näkyy ikkunoiden läpi käsi koholla. Renkaan kaksoiskuva on renderin liikesumennusta, jätetään.
+  Korjauslistan K11-rivit: [x] postimerkki, [x] räntä, [x] pysäkki, [x] seinän läpi. Liikkeenä katsomatta (katsotaan vedoksesta 2).
