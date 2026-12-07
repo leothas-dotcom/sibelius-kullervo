@@ -452,13 +452,19 @@ function jaljet(c, polut, T) {
     const a = Math.min(p.x0, p.x1), b = Math.max(p.x0, p.x1);
     for (let x = Math.ceil(a / ASKEL) * ASKEL; x <= b; x += ASKEL) {
       const i = Math.round(x / ASKEL), dy = i % 2 ? 4 : -3;
-      if (p.tumma) {   // k21b: selvästi näkyvät tummansiniset askelparit
-        c.fillStyle = '#1A2A55'; c.beginPath(); c.ellipse(x, y + dy + 1, 13, 4.6, 0, 0, 2 * Math.PI); c.fill();
-        c.fillStyle = '#2E4478'; c.beginPath(); c.ellipse(x + 1, y + dy - 0.5, 10.5, 3.2, 0, 0, 2 * Math.PI); c.fill();
-        continue;
-      }
-      c.fillStyle = valaise(P.jalkiV, T); c.beginPath(); c.ellipse(x, y + dy + 1, 9, 3.2, 0, 0, 2 * Math.PI); c.fill();
-      c.fillStyle = valaise(P.jalki, T); c.beginPath(); c.ellipse(x + 1, y + dy - 0.5, 7, 2.2, 0, 0, 2 * Math.PI); c.fill();
+      // jälki = kengänpohjan muotoinen painauma hangessa; kuu vasemmalta ylhäältä:
+      // vasen/ylä-sisäseinämä (valosta poispäin) ohut sininen varjo, oikea/ala-seinämä valossa (lunta vaaleampi), pohja vain aavistuksen tummempi
+      const sy = p.tumma ? 1.25 : 1, rot = (i % 2 ? 0.05 : -0.04), rx = (p.tumma ? 12 : 10.5), ry = (p.tumma ? 3.8 : 3.3), cy = y + dy;
+      c.save(); c.translate(x, cy); c.rotate(rot);
+      // kengänpohja: pyöreä kantapää vasemmalla, leveämpi etuosa ja kapea kärki oikealla (kävelysuunta)
+      const kenka = (cx, cyy, ax, ay) => { c.beginPath(); c.moveTo(cx - ax, cyy); c.bezierCurveTo(cx - ax, cyy - ay * 0.9, cx - ax * 0.55, cyy - ay * 0.8, cx - ax * 0.2, cyy - ay * 0.75); c.bezierCurveTo(cx + ax * 0.35, cyy - ay * 1.15, cx + ax * 0.85, cyy - ay * 0.95, cx + ax, cyy - ay * 0.1); c.bezierCurveTo(cx + ax * 0.9, cyy + ay * 0.8, cx + ax * 0.4, cyy + ay * 1.1, cx - ax * 0.1, cyy + ay * 0.8); c.bezierCurveTo(cx - ax * 0.6, cyy + ay * 0.75, cx - ax, cyy + ay * 0.9, cx - ax, cyy); c.closePath(); };
+      // valoisa reunus (lumen tasoa vaaleampi) alaoikealla, ulkopuolella
+      c.fillStyle = valaise(P.lumiValo, T); c.globalAlpha = 0.9; kenka(1.2, 1.3, rx + 0.8, ry + 0.9); c.fill();
+      // painauman sisä: clip kengän muotoon
+      c.globalAlpha = 1; kenka(0, 0, rx, ry); c.save(); c.clip();
+      c.fillStyle = valaise(p.tumma ? '#7F93BE' : P.lumiV, T); c.fillRect(-rx - 1, -ry - 1, 2 * rx + 2, 2 * ry + 2);   // varjoseinämä
+      c.fillStyle = valaise(p.tumma ? '#B2C1DF' : '#B4C2DE', T); kenka(1.7, 1.1, rx - 1.6, ry - 1.2 * sy); c.fill();   // pohja, lunta aavistuksen tummempi
+      c.restore(); c.restore();
     }
   }
 }
