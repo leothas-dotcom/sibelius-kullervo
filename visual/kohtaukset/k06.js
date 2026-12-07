@@ -175,17 +175,25 @@ function hahmo(t, V) {
     s1: ASENNOT.kumartuu.s1 + 5 * hengi - 6 * kokoa, paa: ASENNOT.kumartuu.paa - 8 * kokoa };
   const oja = Math.max(smooth(tUp1 - 0.15, tUp1 + 0.75, t), smooth(V.k15 + 0.8, V.k15 + 2.2, t));   // käsi ojoon vasta seisten
   const pysty = TOIMINNOT.kammen(oja);
-  let ase;
-  if (nous <= 0) ase = kum;
+  // laskeutuminen: tLand (askel pysähtyy) -> a13-0.3: kävely -> polvillaan -> kantapäillä -> kumartuu (>= 1,2 s). Suunta kääntyy kantapäillä (vartalo kasassa)
+  const tL1 = V.a13 - 0.3, lask = smooth(tLand, tL1, t);
+  let suunta = -1, ase;
+  const ik = (a, b2, k, key) => {
+    const ia = a[key], ib = b2[key];
+    if (ia[3] >= 1 && ib[3] >= 1) return ia.map((v, i) => lerp(v, ib[i], k));
+    const base = ia[3] >= ib[3] ? ia : ib;
+    return [base[0], base[1], base[2], lerp(ia[3], ib[3], k)];
+  };
+  if (t < tL1) {
+    const seg = [kavely((xL - XB0) / STRIDE), ASENNOT.polvillaan, ASENNOT.kantapailla, kum];
+    const w = lask * 3, i = Math.min(2, Math.floor(w)), k = w - i;
+    ase = sekoitaAsento(seg[i], seg[i + 1], k);
+    ase.ikE = ik(seg[i], seg[i + 1], k, 'ikE'); ase.ikT = ik(seg[i], seg[i + 1], k, 'ikT');
+    suunta = w < 2 ? 1 : -1;
+  } else if (nous <= 0) ase = kum;
   else if (nous >= 1) ase = pysty;
   else {
     // kumartuu -> kantapäillä -> polvillaan -> pysty (paloittain lineaarinen, globaali S-käyrä antaa inertian)
-    const ik = (a, b2, k, key) => {
-      const ia = a[key], ib = b2[key];
-      if (ia[3] >= 1 && ib[3] >= 1) return ia.map((v, i) => lerp(v, ib[i], k));
-      const base = ia[3] >= ib[3] ? ia : ib;
-      return [base[0], base[1], base[2], lerp(ia[3], ib[3], k)];
-    };
     const seg = [kum, ASENNOT.kantapailla, ASENNOT.polvillaan, pysty];
     const w = nous * 3, i = Math.min(2, Math.floor(w)), k = w - i;
     ase = sekoitaAsento(seg[i], seg[i + 1], k);
@@ -193,7 +201,7 @@ function hahmo(t, V) {
   }
   const k5 = smooth(V.b52 - 0.2, V.b52 + 0.8, t);
   if (k5 > 0) ase = { ...ase, kE: lerp(ase.kE, 4, k5) };
-  return { x: xL, y: GY - 8, s: -1, ase, varjo: 0.55, kuva: 'kammen' };
+  return { x: xL, y: GY - 8, s: suunta, ase, varjo: 0.55, kuva: 'kammen' };
 }
 
 // veneen x: lähtö, ajelehtii rantaan, vedetään kiville
