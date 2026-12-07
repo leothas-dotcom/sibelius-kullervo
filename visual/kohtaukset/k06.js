@@ -29,6 +29,13 @@
 //   [hiljainen] hän katsoo käsiään, kumartuu        | aksentti_A_014 .. dim_aalto_012        | smoothstep
 //   [hiljainen] airon palat vierekkäin, 2 ryhmää    | dim_aalto_012, korkea_askel_015        | lasku 0.9 s, kitkalla; hän kumartuu k15:ssä laskemaan toiset palat
 //   [hiljainen] katse palasta toiseen, sitten kämmen | dim_aalto_012, korkea_askel_015        | smoothstep, hengitys orkesteri_aanekkyys
+//   pitkät vedet 3-4: soutu jatkuu + veto jatkuu liu'ulla | aksentti_A_008..012 + ajelu         | 3 kanavalla: vene >= 1.5 veneenmittaa kivistä viimeisen vedon jälkeen; kamera leveä (z 1.4)
+//   vesi: ohuet suippenevat välkkeet ja juonteet     | matala-kanava (mainFas)                 | korkeus <= 1/10 leveydestä; tihenevät horisonttia kohti
+//   nousu veneessä: paino eteen 0.45 s, ylös 1.0 s   | a12 + 4.8 (tSt)                         | vene keinahtaa nousun mukana (veneTila ln/ur/ua), vaimenee 1.4 s jaksolla
+//   [pieni] 012: laudan roiske, vedon pisarat        | aksentti_A_012; aksentti_A_008..012     | 1-2 px pisarat g = 700, putoavat veteen renkaiksi (ei vartalon päällä)
+//   kävely pölkyn editse (ei läpi)                   | kävelyn x (pölkyn reuna 1231)           | reitti 16 px lähempänä kameraa x 1165..1215, hahmo piirtyy pölkyn päälle
+//   polvistuminen pölkyn VASEMMALLA puolella (XL)    | tLand .. a13-0.3                        | kenkä ei ulotu pölkkyyn; takajalka x = XL + 1.55 H < 1231
+//   k15: laskeutuminen (askel, polvi, kädet paloille)| korkea_askel_015 (+0.2 .. +2.0)        | kädet kohti paloja: lähikäsi k15+0.2..1.7, kaukokäsi +0.5..2.0; selkä hengittää (orkesteri_aanekkyys), katse gaze
 //   kädet avautuvat täysin                          | aksentti_B_052                         | kämmen 3 -> 4 (0.8 s)
 //   vesi, kaislat, savu, ruoho elävät               | orkesteri_aanekkyys (voima, taso)      | S.voima massa 1.5 kitka 1
 //   (ei köyttä; ei kortin lähikuvaa: kortti ei näy tässä kohtauksessa, 3.2a)
@@ -47,6 +54,7 @@ const XG = 840;                           // veneen paikka rannassa (perä kivil
 const RANTA = 1060;                       // rantakivet ja ruohon reuna
 const PIER = { x0: 540, x1: 1045, deck: 692, pivot: 780, tolppa: 680 };   // pivot = ehjä tolppa, josta vasen pää notkahtaa
 const XPILE = 1470, XPILE_R = 1700;
+const XL = 1150;                          // polvistumiskohta: pölkyn (vasen reuna 1231) vasemmalla puolella, takajalan kenkä ei ulotu pölkkyyn
 const YK = GY - 34;                       // rannalla polvistuminen: pölkyn TAKANA (jalat pölkyn pohjaa ylempänä), pölkky piirretään hänen eteensä
 const STRIDE = 4.4 * H;                   // kävelysykli (kaksi askelta) px
 const G = 900;                            // painovoima ballistiikassa px/s2
@@ -194,7 +202,8 @@ function hahmo(t, V) {
       ase = mixA(ase, TOIMINNOT.soutu(0, { lauta: false }), smooth(V.sit0, V.a8 - 0.55, t));
     }
     const maa = smooth(1100, 1020, x);                                   // veneen reunan kohdalla jalat siirtyvät veneen pohjalle
-    return { x, y: lerp(yG, vt.y - 2, maa), s, ase, varjo: 0.55 * (1 - maa), kuva: 'kavely', oar: smooth(V.a8 - 1.0, V.a8 - 0.5, t) };
+    const editse = 16 * smooth(1165, 1215, x);                           // pölkyn (x 1231..1293) editse: reitti kulkee lähempänä kameraa, jalat pölkyn pohjakaaren alapuolella, hahmo piirtyy pölkyn päälle (ei läpi)
+    return { x, y: lerp(yG + editse, vt.y - 2, maa), s, ase, varjo: 0.55 * (1 - maa), kuva: 'kavely', oar: smooth(V.a8 - 1.0, V.a8 - 0.5, t) };
   }
   // 3. soutaa (vene liikkuu: veneTila): vaihe = veto huipussa cuessa; rikkoutumisen jälkeen maininki keinuttaa
   if (t < V.tLand) {
@@ -207,7 +216,7 @@ function hahmo(t, V) {
     const ase = TOIMINNOT.soutu(vaihe, { lauta: false });
     if (t < V.tSt) return { x: xs, y: ysit, s: 1, ase, varjo: 0, kuva: 'soutu', vaihe, oar: 1 };
     // 4. nousee seisomaan veneessä (0,7 s), kävelee veneen poikki ja maihin (trap), rantaan tLand
-    const e3 = trap(t, V.w3a, V.tLand, 0.5), x = xs + e3 * (1215 - xs);
+    const e3 = trap(t, V.w3a, V.tLand, 0.5), x = xs + e3 * (XL - xs);
     // nousu 1,3 s: paino ensin eteen (0,45 s, soutu(0) = ylävartalo edessä), sitten ylös (1,0 s); vene keinahtaa mukana (veneTila)
     const lean = smooth(V.tSt, V.tSt + 0.45, t), up = smooth(V.tSt + 0.35, V.tSt + 1.35, t);
     const stand = mixA(mixA(ase, TOIMINNOT.soutu(0, { lauta: false }), lean), TOIMINNOT.kammen(0), up);
@@ -217,7 +226,7 @@ function hahmo(t, V) {
   }
   // 5. polvillaan (pieni teko: kädet vetävät kappaleita itseään kohti a13..a14), nousu a14 -> d12+0.3 (>= 1,2 s, jatkuva), sitten airon palat maahan (k15), käsi ojoon, kämmenet
   const tLand = V.tLand;
-  const xL = 1215;
+  const xL = XL;
   const tUp0 = V.a14, tUp1 = V.d12 + 0.3;                              // nousun alku (tolppa katkeaa) ja loppu (seisoo)
   const nous = smooth(tUp0, tUp1, t);                                  // 0 -> 1, S-käyrä: lähtee hitaasti ja pysähtyy pehmeästi
   const kokoa = smooth(V.a13 + 0.15, V.a14 - 0.1, t);                  // kädet kokoavat (a13 -> a14)
@@ -232,8 +241,12 @@ function hahmo(t, V) {
   // lantio laskee tasaisesti; kädet hakeutuvat kohti paloja. Maakosketus: polvi ja kengänkärki nurmella pölkyn vasemmalla puolella.
   const pysty1 = { ...pysty0, paa: pysty0.paa + 7 * gaze * (1 - oja), s1: pysty0.s1 + 3 * (hengi - 0.5) };
   const pAskel = { ...ASENNOT.polvillaan, lx: 0.3, ly: 3.15, s1: 12, s2: 20, kaula: 12, paa: 16, ilme: pysty1.ilme, vE: [30, 22, 0], vT: [22, 26, 0], jE: [1.0, 0.28, 0], jT: [-1.25, 0.55, 50] };
-  const pPolvi = { ...ASENNOT.polvillaan, lx: 0.35, ly: 2.4, s1: 24, s2: 40, kaula: 20, paa: 26, ilme: pysty1.ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72],
-    ikE: [1.75, 1.35, 75, 1], ikT: [1.95, 1.25, 75, 1], kE: 2, kT: 2, zT: 1 };
+  // polvillaan ei jämähdä: kädet jatkavat kohti paloja (k15 + palojen putoaminen, lähikäsi ensin, kaukokäsi viiveellä), ylävartalo painuu eteen,
+  // hengitys (orkesteri_aanekkyys = hengi) nostaa ja laskee selkää ja hartioita, katse seuraa paloja (gaze)
+  const kr = smooth(V.k15 + 0.2, V.k15 + 1.7, t), kr2 = smooth(V.k15 + 0.5, V.k15 + 2.0, t);
+  const pPolvi = { ...ASENNOT.polvillaan, lx: 0.35, ly: 2.4, s1: 24 + 6 * kr + 4 * (hengi - 0.5), s2: 40 + 8 * kr + 3 * (hengi - 0.5), kaula: 20 + 6 * kr, paa: 26 + 8 * kr - 4 * gaze, olat: 0.1 * hengi,
+    ilme: pysty1.ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72],
+    ikE: [lerp(1.75, 2.2, kr), lerp(1.35, 0.62, kr), 75 + 15 * kr, 1], ikT: [lerp(1.95, 2.4, kr2), lerp(1.25, 0.55, kr2), 75 + 15 * kr2, 1], kE: 2, kT: 2, zT: 1 };
   const wK = clamp(c2, 0, 1) * 2, iK = Math.min(1, Math.floor(wK)), sK = [pysty1, pAskel, pPolvi];
   const pysty = c2 <= 0 ? pysty1 : mixA(sK[iK], sK[iK + 1], wK - iK);
   // laskeutuminen: tLand (askel pysähtyy) -> a13-0.3: kävely -> polvillaan -> kantapäillä -> kumartuu (>= 1,2 s). Suunta kääntyy kantapäillä (vartalo kasassa)
@@ -795,7 +808,7 @@ function piirra(K, t, S, V) {
       const u = t - tc; if (u <= 0) return;
       const e = 1 - Math.pow(1 - Math.min(1, u / 0.9), 3);
       for (let k = 0; k < 2; k++) {
-        const len = (g ? 2.6 : 3.2) * H * (k ? 0.92 : 1), y = YK + 5 + (g * 2 + k) * 6.5 - 15 * (1 - e), x = 1215 - 1.1 * H - len - k * 6;
+        const len = (g ? 2.6 : 3.2) * H * (k ? 0.92 : 1), y = YK + 5 + (g * 2 + k) * 6.5 - 15 * (1 - e), x = XL - 1.1 * H - len - k * 6;
         c.save(); c.translate(x, y); c.rotate(-0.03 * (k ? -1 : 1) + g * 0.02);
         c.fillStyle = 'rgba(30,24,16,0.35)'; c.fillRect(2, 5, len, 3);
         c.fillStyle = P.airoV; c.fillRect(0, -2.8, len, 6); c.fillStyle = P.airo; c.fillRect(0, -2.8, len, 3.2);

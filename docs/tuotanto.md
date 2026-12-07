@@ -1218,3 +1218,10 @@ Pohja commitoitu ennen jatkoa.
 **K08 alkusauma – tuottajan arvio (7.12. klo 19.50; `runs/kortti/k08p27/arkki_alku_01.jpg`, 21 ruutua, katsottu itse):**
 Hyväksytty K08:n puolelta: ensikuva on K07:n loppukamera, aurinko laskee ja paletti liukuu portaattomasti yöhön, pensaat ovat ruskan värissä päivänvalossa ja sinistyvät yön mukana, lumi ja tuuliviirut alkavat vähitellen. Ankkuritaulukko päivitetty.
 Tarkistettava, kun K07:n jatko on valmis: K07:n viimeinen ruutu vastaan K08:n ensimmäinen (esineiden paikat), ja liikkeessä ruutujen 12→13 kohta (maan valoreuna ja puut oikealla).
+
+**Nikon pyyntö 7.12. klo n. 19.55 (sanatarkasti):** "Okei, suunnittele siten, että saamme kohta viimeiset muutokset sisään. Käyttöraja alkaa tulla taas täyteen, niin haluaisin vedoksen. Poista samalla turhat tiedostot levyltä, kiitos."
+Tuottajan päätös: kaikki agentit lopettavat toimivaan tilaan 10 min sisällä, tila commitoidaan, vedos 2 renderöidään siitä mitä on. Kesken jäävät kohdat kirjataan rehellisesti.
+Levyn siivous: poistettu `runs/kortti/`:sta kaikki vanhat kierrokset (jäljellä vain *p27/*p28), `runs/hahmo|keho|maailma3d` -kuvakansiot, `runs/runko`, `runs/vedos`, vedos1:n kokeet (postikortit_a/b, koe_*), `build_putki.log`. runs 9,9 Gt → 3,8 Gt. Säilytetty: vedos 1 (vertailuun), `runs/analyysi` (välimuistit), `runs/kortit` (cue-kortit), `runs/liemi`, hahmon kaksi .js-varmuuskopiota.
+
+**K06 jatko – tuottajan arvio (tiheät arkit `tiheä_polvistuminen.jpg`, `tiheä_polkyn_ohi.jpg` katsottu itse):** kenkä on irti pölkystä, kävely kulkee pölkyn editse. K06 [x]. Jäi: polvillaan liike on pieni (kädet laskevat hitaasti), katsotaan liikkeessä.
+**K16 jatko:** agentti ei ehtinyt toteuttaa mitään (tikun valon koko, loppulämmittelyn eloisuus, haamureuna ~518 s); k16.js on commitoitu pohja 1b2eb3a. Nämä kolme jäävät auki vedokseen 2.
