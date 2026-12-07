@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Kullervo</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #k { position: relative; overflow: hidden; background: #000; }
+  #c { display: block; width: 100%; height: 100%; }
+  #teksti { position: absolute; inset: 0; pointer-events: none; font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; color: #f2ecdf; }
+  #teksti .t { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; white-space: pre-wrap; will-change: opacity; }
+  #teksti .kehys { top: 42%; font-size: 64em; letter-spacing: 0.04em; text-shadow: 0 0 0.4em rgba(0,0,0,0.5); }
+  #teksti .opas { bottom: 7%; font-size: 30em; font-style: italic; text-shadow: 0 0 0.5em rgba(0,0,0,0.7); }
+  #teksti .otsikko { top: 4%; font-size: 24em; letter-spacing: 0.08em; text-shadow: 0 0 0.5em rgba(0,0,0,0.7); }
+  #ohje { position: fixed; left: 8px; top: 8px; font: 12px monospace; color: #aaa; display: none; }
+</style>
+</head>
+<body>
+<div id="k"><canvas id="c" width="1920" height="1080"></canvas><div id="teksti"></div></div>
+<div id="ohje"></div>
+<script type="module" src="./runko.js"></script>
+</body>
+</html>

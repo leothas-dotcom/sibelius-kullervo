@@ -1,0 +1,73 @@
+# CLAUDE.md – Kullervo-videoprojekti
+
+Teos: Jean Sibelius, *Kullervo* op. 7 (1892). Ensin **I osa (Johdanto), vedos 1**.
+Käyttäjä (Niko) on orkesterimuusikko. Vastaa suomeksi, lyhyesti.
+
+## Roolit (käyttäjän päätös 6.12.2026)
+- **Pääistunto on tuottaja**: omistaa kokonaisuuden, päättää, kirjoittaa yhteiset tiedostot.
+- Aliagentit ovat kevyitä ja halvemmalla mallilla (`model: sonnet`, yksinkertaisiin `haiku`). Jokainen saa
+  **yhden pienen, rajatun tehtävän**, raportoi tuottajalle, eikä korjaa tai keksi omin päin.
+  - **Tutkija**: kirjallisuus, Sibeliuksen omat sanat, Kalevala → `docs/kuunteluopas.md`.
+  - **Analysaattori**: etsii oppaan kohdat äänitteestä putkella → `annotations/`.
+  - **Ohjaaja**: kohtaukset ja kuvakäsikirjoitus → `docs/kasikirjoitus.md`.
+  - **Rakentajat**: kohtauskoodi `visual/`.
+  - **Kriitikko**: tuore agentti, arvostelee muiden työn; **kun käyttäjä ei ole paikalla, kriitikko on se,
+    jolta kysytään** makuasiat ja päätökset. Tuottaja päättää.
+- Käyttäjä kertoo myöhemmin oman näkemyksensä teoksen kohdista: kirjataan sanatarkasti `docs/tuotanto.md`:hen.
+
+## Äänitykset
+- **Työäänitys**: YouTubesta ladattu testiäänite (`audio/vertailu/`, lähteet `LAHTEET.md`). Ei videojulkaisuun, ei gittiin.
+- **Lopullinen**: käyttäjän oman orkesterin levytys. Sama putki ajetaan sille; data luetaan renderihetkellä.
+
+## Tason nosto (ei toistoa)
+- Visuaalinen ilme on uusi ja uniikki. Aiempien projektien (`F:\code\heldenleben-video`, `Sibelius-Tapiola`,
+  `bach-ciaccona`, `Kokkonen-Viimeiset-kiusaukset`) **toimivia asioita saa lainata** (metsä, järvi, revontulet,
+  syvyys, kamera, wow-hetkien rakenne), mutta "uudella levelillä": ei kopiota, vaan parempi (Niko 6.12.2026).
+- **Hahmot ovat sallittuja**, kunhan niissä on ilmaisuvoimaa; aiemmat olivat "vähän tönkköjä". Ks. `docs/tutkimus/hahmot.md`.
+- Jokaisella musiikin teemalla on nimetty motiivi, tunne ja kuvan vastine: `docs/kuunteluopas.md` §7.
+- Kuvamaailma johdetaan **tämän teoksen** tutkimuksesta: Kalevalan Kullervo, karelianismi 1892, Sibeliuksen
+  synestesia (sävellaji → väri), teoksen rikas ja vaihteleva sointi. Enemmän sävyjä ja vaihtelua kuin Tapiolassa.
+
+## Opit, jotka sitovat (koottu aiemmista palautteista)
+1. **Kaikki, mikä näkyy, on ankkuroitu ääneen** (Niko 6.12.2026: "ei mitään sattumanvaraisia vetoja"). Jokainen musiikin
+   tapahtuma (aksentit, paisutukset, dynamiikka, teemat, nopeutukset, hidastukset) näkyy täsmälleen kohdallaan, ja jokaisella
+   kuvan tapahtumalla ja liikkeellä on cue-id tai mitattu kanava. Jokainen kohtaus toimitetaan ankkuritaulukon kanssa;
+   ankkuriton rivi poistetaan kuvasta. Kriitikko tarkastaa ankkurit joka pätkästä. Ei kovakoodattuja sekunteja.
+2. **F = ma**: ääni on voima, ei paikka. Inertia ja kitka. Ei pomppivaa, nykivää eikä kumista liikettä.
+3. Isku on yhden elementin tapahtuma ympäristössä, ei koko ruudun välähdys, pysäytys tai tärähdys.
+4. Ei kirjaimellinen (kuvitus, kitsch, nuket) eikä tyhjä-abstrakti. Taso: "kuin unta". Jokainen kohtaus kuin kaunis taulu, yksi selvä ajatus.
+5. Ei staattisuutta: kaikki elää, syvyys ja parallaksi, kamera kulkee (ei pyöri, alle 20 °/s).
+6. Yksi säästetty väri koko kuvan tapahtumana käännekohdassa.
+7. Pienin askel korjauksissa; hyväksyttyä ei muuteta; uusi vedos verrataan edelliseen.
+8. Valmis tarkoittaa mitattua tai nähtyä. Kriitikko katsoo ennen käyttäjää.
+9. Sävelnimet suomeksi (H = engl. B, B = B♭; Kullervon I osa on e-mollissa). Muusikon sanasto.
+10. Ei tekoälykuvia; kaikki grafiikka koodilla. Ei maalausten jäljentämistä.
+11. Faktat lähteistä; epävarma merkitään. Ei keksittyjä sitaatteja.
+12. Vähän tiedostoja. Kohtaus on puhdas aikafunktio `seek(t)`.
+
+## Tiedostot (TÄMÄ ON KOKO KARTTA; Niko 7.12.2026: ei uusia tiedostoja, ei inventointia)
+Kartta on tässä, jotta kenenkään ei tarvitse luetella kansioita. **Tiedostoa, jota ei ole tässä kartassa, ei luoda.** Jos uusi pysyvä
+tiedosto on välttämätön, tuottaja lisää sen ENSIN tähän karttaan (nimi + tarkoitus yhdellä rivillä) ja luo sen vasta sitten.
+Uusi tieto viedään aina siihen tiedostoon, johon se kuuluu; rinnakkaisia versioita, raportteja ja muistioita ei tehdä.
+Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiivistetä pois); korvattu tiedosto menee `docs/hylatyt/`:iin.
+
+**Kolme tiedostoa kertoo, mitä videossa tapahtuu (agentit lukevat nämä + `docs/saannot.md`):**
+- `docs/kasikirjoitus.md` – tarina ja kohtaukset K01–K21: mitä tapahtuu, missä cuessa, mitä hän tekee.
+- `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää (voittaa briefit).
+- `docs/kuunteluopas.md` – musiikki: tausta, rakenne, mitä soi milloinkin (§6, sis. mittausten luotettavuus), teemakirja (§7).
+
+**Ohjaus:** `CLAUDE.md` (tämä) · `docs/saannot.md` (agenttien säännöt, vaatimuslista §0, rakentajan ohje F, kartta G) ·
+`docs/tuotanto.md` (loki, päätökset, Nikon sanat sanatarkasti; vain tuottaja) · `docs/tyokalut.md` (putki ja renderi).
+**Tausta (luetaan vain nimettynä):** `docs/tutkimus/` (hahmot, konseptit, rakenne, sakeet, synteesi, teemat_kirjallisuus, teemat_paluut,
+varit_kuvasto) · `docs/references/` (kuvaviitteet) · `docs/hylatyt/` (arkisto, ei lueta).
+**Mittausdata (yksi tiedosto per laji):** `annotations/ankkurit_kullervo1.json` (rakenteen ankkurit) · `teemat_kullervo1.json` +
+`teemarajat_kullervo1.md` (teemaesiintymät) · `cuet_kullervo1.json` (cue-id:t) · `tapahtumat_kullervo1.json` (aksentit + soitinlaji, iskut,
+fermaatit …) · `soitinryhmat_kullervo1.json` (soitinryhmät JA rytmikuviot). Kanavat `build/kullervo1/`: `ohjaus`, `melodia`, `soitin` (.f32 + .json).
+**Koodi:** `analysis/` (`putki.py`, `cuet.py`, `soittimet_rytmi.py`, `kortit.py`, `kellot.py`, `kuuntele.py`) · `render/` (`lukittu.mjs` aina) ·
+`visual/` (`index.html`, `runko.js`, `data.js`, `kortti.js`, `keho.js`, `hahmo.js`, `aikajana.js`; kohtaukset `kohtaukset/k01…k21.js`,
+yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
+**Työtulosteet (saa syntyä vapaasti, ei pysyvää tietoa):** `runs/kortit/KNN.md` (cue-kortit) · `runs/kortti/<id>/` (stillit, pätkät) ·
+`runs/vedos1/` (vedokset) · `runs/soittimet/kartta.png`. `audio/`, `build/`, `models/` – ei gitissä.
+
+## Ympäristö
+Windows 11, PowerShell. Python `.venv\Scripts\python.exe` (uv), Node, ffmpeg. Yksi renderi kerrallaan (yhteinen näytönohjain).

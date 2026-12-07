@@ -1,0 +1,2353 @@
+{
+ "_ohje": "Soitinryhmät: PANNs Cnn14 SED (koko miksistä, 32 kHz, 100 Hz kehykset; AudioSet-luokat ryhmiksi, ryhmän maksimi) normalisoituna ryhmän p98-99-arvoon (absoluuttiset todennäköisyydet ovat orkesterilla matalia, joten kanava on SUHTEELLINEN läsnäolo: 1 = ryhmän selkein kohta tässä äänitteessä). Tuki: HPSS-lyövä komponentti (pizzicato, patarummut: tapahtuma, jonka lyövä energia nousee >= 5-7 dB ja vaimenee >= 6-9 dB 0,25-0,4 s:ssa), 1,5-6 kHz-osuus ja onset-tasaisuus (torvi). Hystereesi 0,45/0,25 (pizz, patarummut 0,55/0,30), aukot < 1 s täytetään, minimikesto 1,5 s. Kantaja-jakso = ryhmä on selvästi läsnä, ei yksinoikeutta: useita ryhmiä voi soida yhtä aikaa. LUOTETTAVUUS: katso luotettavuus-kenttä. Mittaus ei ole kuuntelua. AudioSetissä ei ole oboe/fagotti-luokkia; PANNs on opetettu YouTube-klippeihin, ei orkesterisektioihin. RYTMI: beat_this-iskujen suhteen, onset-käyrän tiheys per isku + autokorrelaatio (jako 2/3/4, pisteellinen, ostinato-ehdokas); 'isku' = beat_this-isku, ei välttämättä neljäsosa; luokittelu meluinen, erottuu käytännössä harva/kaksijako/nelijako. LUKU: jaksot[ryhmä] = ryhmä selvästi läsnä; rytmi_jaksot = kuvio, iskuja_per_isku, varmuus; rytmin_vaihdot = aika, mistä, mihin, voima. Aksenttien lajit: tapahtumat_<p>.json aksentit[indeksi].soitinlaji ym.",
+ "luotettavuus": {
+  "jouset_arco": {
+   "taso": "kohtalainen",
+   "miksi": "Violin/Bowed string -luokat reagoivat johdonmukaisesti; jouset ovat lähes aina mukana, joten 'jouset' vs 'ei jousia' erottaa paremmin kuin 'jouset johtavat'."
+  },
+  "jouset_pizz": {
+   "taso": "heikko",
+   "miksi": "PANNs Pizzicato ei laukea juuri koskaan (max 0,02); tapahtumapohjainen HPSS-tunnistus ei erota pizzicatoa staccatosta tai puupuhaltimen artikulaatiosta."
+  },
+  "puupuhaltimet": {
+   "taso": "heikko",
+   "miksi": "huilu/klarinetti-luokat vain; oboe ja fagotti puuttuvat luokista; puhaltimet peittyvät jousiin ja vaskiin."
+  },
+  "kayratorvet": {
+   "taso": "kohtalainen (soolo), heikko (tutti)",
+   "miksi": "French horn -luokka löytää 89-115 s teeman; tutissa vaski sekoittuu muihin."
+  },
+  "muut_vasket": {
+   "taso": "heikko",
+   "miksi": "Trumpet/Trombone-luokat matalia (p99 0,05-0,07); erottelu torvista epäluotettava."
+  },
+  "patarummut": {
+   "taso": "heikko (vain huiput, ei jatkuva)",
+   "miksi": "ensiversion kanava oli kohinaa; nyt vain PANNs Timpani/Bass drum > 0,4 tai matalan lyövän komponentin nousu >= 22 dB; timpani vs bassoisku vs matala pizz jää auki, hiljaiset iskut puuttuvat."
+  },
+  "rytmi": {
+   "taso": "kohtalainen",
+   "miksi": "perustuu beat_this-iskuihin (tempo elää; rubaton aikana vaihe heittelee) ja onset-käyrään; tasajako/trioli-erottelu hyvä vain kun isku-ruudukko pitää."
+  },
+  "aksenttilajit": {
+   "taso": "heikko-kohtalainen",
+   "miksi": "laji johdetaan kaistojen noususta, vaimenemisesta ja ryhmäkanavista; tutti ja patarumpu luotettavimmat."
+  }
+ },
+ "tarkistus": {
+  "kayratorvi_teema3_89_115": {
+   "sisalla": 0.46,
+   "muualla_keskiarvo": 0.05
+  },
+  "pizz_388_413": {
+   "sisalla": 0.59,
+   "muualla_keskiarvo": 0.23
+  },
+  "vaskiteema_kertaus_438_470": {
+   "torvet": 0.01,
+   "muut_vasket": 0.01,
+   "muualla_torvet": 0.06
+  },
+  "fff_673_711": {
+   "jouset_arco": 0.09,
+   "jouset_pizz": 0.17,
+   "puupuhaltimet": 0.0,
+   "kayratorvet": 0.03,
+   "muut_vasket": 0.08,
+   "patarummut": 0.09
+  }
+ },
+ "jaksot": {
+  "jouset_arco": [
+   {
+    "alku": 17.83,
+    "loppu": 21.03,
+    "keskitaso": 0.73,
+    "huippu": 1.0
+   },
+   {
+    "alku": 31.1,
+    "loppu": 35.3,
+    "keskitaso": 0.63,
+    "huippu": 0.82
+   },
+   {
+    "alku": 40.3,
+    "loppu": 41.9,
+    "keskitaso": 0.55,
+    "huippu": 0.73
+   },
+   {
+    "alku": 73.03,
+    "loppu": 84.7,
+    "keskitaso": 0.75,
+    "huippu": 1.0
+   },
+   {
+    "alku": 120.13,
+    "loppu": 123.9,
+    "keskitaso": 0.69,
+    "huippu": 0.99
+   },
+   {
+    "alku": 125.17,
+    "loppu": 127.33,
+    "keskitaso": 0.48,
+    "huippu": 0.6
+   },
+   {
+    "alku": 136.17,
+    "loppu": 143.7,
+    "keskitaso": 0.73,
+    "huippu": 1.0
+   },
+   {
+    "alku": 160.77,
+    "loppu": 164.6,
+    "keskitaso": 0.7,
+    "huippu": 0.95
+   },
+   {
+    "alku": 167.13,
+    "loppu": 169.4,
+    "keskitaso": 0.61,
+    "huippu": 0.77
+   },
+   {
+    "alku": 182.43,
+    "loppu": 185.53,
+    "keskitaso": 0.52,
+    "huippu": 0.67
+   },
+   {
+    "alku": 192.23,
+    "loppu": 203.67,
+    "keskitaso": 0.75,
+    "huippu": 1.0
+   },
+   {
+    "alku": 214.43,
+    "loppu": 216.1,
+    "keskitaso": 0.63,
+    "huippu": 0.85
+   },
+   {
+    "alku": 231.9,
+    "loppu": 235.0,
+    "keskitaso": 0.87,
+    "huippu": 1.0
+   },
+   {
+    "alku": 236.67,
+    "loppu": 239.37,
+    "keskitaso": 0.51,
+    "huippu": 0.61
+   },
+   {
+    "alku": 243.17,
+    "loppu": 245.47,
+    "keskitaso": 0.65,
+    "huippu": 0.82
+   },
+   {
+    "alku": 253.43,
+    "loppu": 255.17,
+    "keskitaso": 0.37,
+    "huippu": 0.48
+   },
+   {
+    "alku": 294.43,
+    "loppu": 300.37,
+    "keskitaso": 0.65,
+    "huippu": 1.0
+   },
+   {
+    "alku": 305.23,
+    "loppu": 307.73,
+    "keskitaso": 0.44,
+    "huippu": 0.59
+   },
+   {
+    "alku": 326.03,
+    "loppu": 328.3,
+    "keskitaso": 0.42,
+    "huippu": 0.54
+   },
+   {
+    "alku": 438.9,
+    "loppu": 443.03,
+    "keskitaso": 0.55,
+    "huippu": 0.84
+   },
+   {
+    "alku": 539.57,
+    "loppu": 541.33,
+    "keskitaso": 0.67,
+    "huippu": 0.91
+   },
+   {
+    "alku": 619.27,
+    "loppu": 623.4,
+    "keskitaso": 0.6,
+    "huippu": 0.81
+   },
+   {
+    "alku": 628.53,
+    "loppu": 630.57,
+    "keskitaso": 0.55,
+    "huippu": 0.66
+   },
+   {
+    "alku": 636.53,
+    "loppu": 638.33,
+    "keskitaso": 0.37,
+    "huippu": 0.48
+   },
+   {
+    "alku": 687.97,
+    "loppu": 690.7,
+    "keskitaso": 0.48,
+    "huippu": 0.65
+   },
+   {
+    "alku": 709.47,
+    "loppu": 713.73,
+    "keskitaso": 0.8,
+    "huippu": 1.0
+   },
+   {
+    "alku": 749.47,
+    "loppu": 751.1,
+    "keskitaso": 0.48,
+    "huippu": 0.57
+   }
+  ],
+  "jouset_pizz": [
+   {
+    "alku": 150.63,
+    "loppu": 155.6,
+    "keskitaso": 0.7,
+    "huippu": 0.83
+   },
+   {
+    "alku": 179.73,
+    "loppu": 196.3,
+    "keskitaso": 0.61,
+    "huippu": 0.82
+   },
+   {
+    "alku": 204.63,
+    "loppu": 216.77,
+    "keskitaso": 0.6,
+    "huippu": 0.74
+   },
+   {
+    "alku": 235.5,
+    "loppu": 240.4,
+    "keskitaso": 0.43,
+    "huippu": 0.56
+   },
+   {
+    "alku": 252.47,
+    "loppu": 256.83,
+    "keskitaso": 0.6,
+    "huippu": 0.76
+   },
+   {
+    "alku": 263.5,
+    "loppu": 267.0,
+    "keskitaso": 0.5,
+    "huippu": 0.61
+   },
+   {
+    "alku": 271.17,
+    "loppu": 274.0,
+    "keskitaso": 0.43,
+    "huippu": 0.59
+   },
+   {
+    "alku": 306.23,
+    "loppu": 309.8,
+    "keskitaso": 0.45,
+    "huippu": 0.57
+   },
+   {
+    "alku": 396.7,
+    "loppu": 423.77,
+    "keskitaso": 0.62,
+    "huippu": 0.81
+   },
+   {
+    "alku": 489.57,
+    "loppu": 497.97,
+    "keskitaso": 0.56,
+    "huippu": 0.77
+   },
+   {
+    "alku": 720.87,
+    "loppu": 723.83,
+    "keskitaso": 0.43,
+    "huippu": 0.55
+   },
+   {
+    "alku": 749.27,
+    "loppu": 752.57,
+    "keskitaso": 0.65,
+    "huippu": 0.85
+   }
+  ],
+  "puupuhaltimet": [
+   {
+    "alku": 96.43,
+    "loppu": 98.33,
+    "keskitaso": 0.69,
+    "huippu": 0.95
+   },
+   {
+    "alku": 191.17,
+    "loppu": 192.67,
+    "keskitaso": 0.76,
+    "huippu": 0.99
+   },
+   {
+    "alku": 213.03,
+    "loppu": 214.93,
+    "keskitaso": 0.79,
+    "huippu": 1.0
+   },
+   {
+    "alku": 217.03,
+    "loppu": 220.23,
+    "keskitaso": 0.54,
+    "huippu": 0.71
+   },
+   {
+    "alku": 234.8,
+    "loppu": 236.57,
+    "keskitaso": 0.79,
+    "huippu": 1.0
+   },
+   {
+    "alku": 410.1,
+    "loppu": 412.67,
+    "keskitaso": 0.71,
+    "huippu": 1.0
+   },
+   {
+    "alku": 414.53,
+    "loppu": 421.87,
+    "keskitaso": 0.67,
+    "huippu": 1.0
+   },
+   {
+    "alku": 489.37,
+    "loppu": 494.7,
+    "keskitaso": 0.6,
+    "huippu": 0.98
+   },
+   {
+    "alku": 511.9,
+    "loppu": 513.9,
+    "keskitaso": 0.46,
+    "huippu": 0.54
+   },
+   {
+    "alku": 754.6,
+    "loppu": 756.9,
+    "keskitaso": 0.6,
+    "huippu": 0.88
+   },
+   {
+    "alku": 758.93,
+    "loppu": 760.9,
+    "keskitaso": 0.71,
+    "huippu": 1.0
+   }
+  ],
+  "kayratorvet": [
+   {
+    "alku": 93.17,
+    "loppu": 104.63,
+    "keskitaso": 0.84,
+    "huippu": 0.97
+   },
+   {
+    "alku": 108.47,
+    "loppu": 110.53,
+    "keskitaso": 0.75,
+    "huippu": 0.94
+   },
+   {
+    "alku": 207.1,
+    "loppu": 209.07,
+    "keskitaso": 0.6,
+    "huippu": 0.8
+   },
+   {
+    "alku": 271.47,
+    "loppu": 273.03,
+    "keskitaso": 0.6,
+    "huippu": 0.74
+   },
+   {
+    "alku": 276.57,
+    "loppu": 280.73,
+    "keskitaso": 0.57,
+    "huippu": 0.86
+   },
+   {
+    "alku": 285.53,
+    "loppu": 288.2,
+    "keskitaso": 0.48,
+    "huippu": 0.57
+   },
+   {
+    "alku": 421.23,
+    "loppu": 422.83,
+    "keskitaso": 0.6,
+    "huippu": 0.75
+   },
+   {
+    "alku": 509.2,
+    "loppu": 511.47,
+    "keskitaso": 0.73,
+    "huippu": 0.91
+   },
+   {
+    "alku": 518.23,
+    "loppu": 521.33,
+    "keskitaso": 0.4,
+    "huippu": 0.64
+   },
+   {
+    "alku": 522.57,
+    "loppu": 524.63,
+    "keskitaso": 0.64,
+    "huippu": 0.78
+   }
+  ],
+  "muut_vasket": [
+   {
+    "alku": 93.0,
+    "loppu": 104.37,
+    "keskitaso": 0.63,
+    "huippu": 1.0
+   },
+   {
+    "alku": 129.03,
+    "loppu": 130.77,
+    "keskitaso": 0.49,
+    "huippu": 0.65
+   },
+   {
+    "alku": 207.27,
+    "loppu": 209.6,
+    "keskitaso": 0.56,
+    "huippu": 0.85
+   },
+   {
+    "alku": 216.43,
+    "loppu": 218.03,
+    "keskitaso": 0.58,
+    "huippu": 0.78
+   },
+   {
+    "alku": 271.17,
+    "loppu": 273.33,
+    "keskitaso": 0.79,
+    "huippu": 1.0
+   },
+   {
+    "alku": 276.13,
+    "loppu": 281.33,
+    "keskitaso": 0.73,
+    "huippu": 1.0
+   },
+   {
+    "alku": 284.27,
+    "loppu": 287.87,
+    "keskitaso": 0.83,
+    "huippu": 1.0
+   },
+   {
+    "alku": 377.67,
+    "loppu": 379.2,
+    "keskitaso": 0.56,
+    "huippu": 0.7
+   },
+   {
+    "alku": 407.27,
+    "loppu": 417.47,
+    "keskitaso": 0.6,
+    "huippu": 1.0
+   },
+   {
+    "alku": 420.67,
+    "loppu": 422.77,
+    "keskitaso": 0.65,
+    "huippu": 0.79
+   },
+   {
+    "alku": 522.87,
+    "loppu": 524.43,
+    "keskitaso": 0.73,
+    "huippu": 0.94
+   },
+   {
+    "alku": 674.87,
+    "loppu": 676.43,
+    "keskitaso": 0.64,
+    "huippu": 0.83
+   },
+   {
+    "alku": 753.6,
+    "loppu": 755.27,
+    "keskitaso": 0.76,
+    "huippu": 1.0
+   },
+   {
+    "alku": 758.13,
+    "loppu": 760.7,
+    "keskitaso": 0.62,
+    "huippu": 0.89
+   }
+  ],
+  "patarummut": [
+   {
+    "alku": 388.17,
+    "loppu": 390.47,
+    "keskitaso": 0.84,
+    "huippu": 1.0
+   },
+   {
+    "alku": 583.83,
+    "loppu": 585.77,
+    "keskitaso": 0.86,
+    "huippu": 1.0
+   },
+   {
+    "alku": 674.87,
+    "loppu": 677.47,
+    "keskitaso": 0.67,
+    "huippu": 0.96
+   },
+   {
+    "alku": 719.67,
+    "loppu": 721.37,
+    "keskitaso": 0.84,
+    "huippu": 1.0
+   }
+  ]
+ },
+ "rytmi_jaksot": [
+  {
+   "alku": 0.36,
+   "loppu": 47.24,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.17,
+   "iskulla_osuus": 0.1,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.42,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 47.24,
+   "loppu": 53.4,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.04,
+   "iskulla_osuus": 0.02,
+   "jaksollisuus": 0.26,
+   "ostinato": true,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 53.4,
+   "loppu": 65.66,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.06,
+   "iskulla_osuus": 0.1,
+   "jaksollisuus": 0.16,
+   "ostinato": false,
+   "synkooppi_osuus": 0.32,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 65.66,
+   "loppu": 69.66,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.54,
+   "iskulla_osuus": 0.01,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.27,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 69.66,
+   "loppu": 73.48,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.9,
+   "trioli_osuus": 0.43,
+   "iskulla_osuus": 0.0,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.21,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 73.48,
+   "loppu": 79.2,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.17,
+   "iskulla_osuus": 0.05,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.43,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 79.2,
+   "loppu": 87.68,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.24,
+   "iskulla_osuus": 0.05,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.42,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 87.68,
+   "loppu": 101.44,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.11,
+   "iskulla_osuus": 0.14,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 101.44,
+   "loppu": 108.3,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.4,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.16,
+   "jaksollisuus": 0.08,
+   "ostinato": false,
+   "synkooppi_osuus": 0.59,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 108.3,
+   "loppu": 120.5,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 5.6,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.04,
+   "ostinato": false,
+   "synkooppi_osuus": 0.37,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 120.5,
+   "loppu": 125.44,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.4,
+   "trioli_osuus": 0.12,
+   "iskulla_osuus": 0.12,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.35,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 125.44,
+   "loppu": 129.96,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 5.2,
+   "trioli_osuus": 0.3,
+   "iskulla_osuus": 0.15,
+   "jaksollisuus": 0.09,
+   "ostinato": false,
+   "synkooppi_osuus": 0.26,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 129.96,
+   "loppu": 133.22,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.4,
+   "trioli_osuus": 0.31,
+   "iskulla_osuus": 0.18,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.4,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 133.22,
+   "loppu": 140.16,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.4,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.2,
+   "jaksollisuus": 0.19,
+   "ostinato": false,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 140.16,
+   "loppu": 143.68,
+   "kuvio": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.6,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.28,
+   "ostinato": true,
+   "synkooppi_osuus": 0.54,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 143.68,
+   "loppu": 147.16,
+   "kuvio": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 4.0,
+   "trioli_osuus": 0.63,
+   "iskulla_osuus": 0.12,
+   "jaksollisuus": 0.35,
+   "ostinato": true,
+   "synkooppi_osuus": 0.47,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 147.16,
+   "loppu": 152.9,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.3,
+   "trioli_osuus": 0.37,
+   "iskulla_osuus": 0.16,
+   "jaksollisuus": 0.19,
+   "ostinato": false,
+   "synkooppi_osuus": 0.52,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 152.9,
+   "loppu": 157.2,
+   "kuvio": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 3.2,
+   "trioli_osuus": 0.08,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.26,
+   "ostinato": true,
+   "synkooppi_osuus": 0.52,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 157.2,
+   "loppu": 165.48,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.9,
+   "trioli_osuus": 0.28,
+   "iskulla_osuus": 0.08,
+   "jaksollisuus": 0.14,
+   "ostinato": false,
+   "synkooppi_osuus": 0.35,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 165.48,
+   "loppu": 181.18,
+   "kuvio": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.27,
+   "iskulla_osuus": 0.12,
+   "jaksollisuus": 0.2,
+   "ostinato": true,
+   "synkooppi_osuus": 0.48,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 181.18,
+   "loppu": 195.3,
+   "kuvio": "harvat epäsäännölliset iskut",
+   "iskuja_per_isku": 1.0,
+   "trioli_osuus": 0.25,
+   "iskulla_osuus": 0.12,
+   "jaksollisuus": 0.33,
+   "ostinato": true,
+   "synkooppi_osuus": 0.68,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 195.3,
+   "loppu": 199.32,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.13,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.09,
+   "ostinato": false,
+   "synkooppi_osuus": 0.32,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 199.32,
+   "loppu": 207.78,
+   "kuvio": "harvat epäsäännölliset iskut",
+   "iskuja_per_isku": 1.0,
+   "trioli_osuus": 0.15,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.22,
+   "ostinato": true,
+   "synkooppi_osuus": 0.48,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 207.78,
+   "loppu": 218.6,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 1.9,
+   "trioli_osuus": 0.14,
+   "iskulla_osuus": 0.21,
+   "jaksollisuus": 0.22,
+   "ostinato": true,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 218.6,
+   "loppu": 221.82,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.6,
+   "trioli_osuus": 0.33,
+   "iskulla_osuus": 0.04,
+   "jaksollisuus": 0.19,
+   "ostinato": false,
+   "synkooppi_osuus": 0.85,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 221.82,
+   "loppu": 241.72,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.54,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.42,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 241.72,
+   "loppu": 244.88,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.28,
+   "iskulla_osuus": 0.18,
+   "jaksollisuus": 0.09,
+   "ostinato": false,
+   "synkooppi_osuus": 0.36,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 244.88,
+   "loppu": 249.38,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 1.0,
+   "iskulla_osuus": 0.07,
+   "jaksollisuus": 0.16,
+   "ostinato": false,
+   "synkooppi_osuus": 0.2,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 249.38,
+   "loppu": 253.86,
+   "kuvio": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.86,
+   "iskulla_osuus": 0.03,
+   "jaksollisuus": 0.26,
+   "ostinato": true,
+   "synkooppi_osuus": 0.52,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 253.86,
+   "loppu": 257.08,
+   "kuvio": "harvat epäsäännölliset iskut",
+   "iskuja_per_isku": 0.9,
+   "trioli_osuus": 0.28,
+   "iskulla_osuus": 0.23,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.6,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 257.08,
+   "loppu": 265.5,
+   "kuvio": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.39,
+   "iskulla_osuus": 0.05,
+   "jaksollisuus": 0.22,
+   "ostinato": true,
+   "synkooppi_osuus": 0.67,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 265.5,
+   "loppu": 271.92,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 3.7,
+   "trioli_osuus": 0.61,
+   "iskulla_osuus": 0.06,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.53,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 271.92,
+   "loppu": 284.12,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.12,
+   "iskulla_osuus": 0.14,
+   "jaksollisuus": 0.21,
+   "ostinato": true,
+   "synkooppi_osuus": 0.45,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 284.12,
+   "loppu": 304.36,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.2,
+   "trioli_osuus": 0.26,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.35,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 304.36,
+   "loppu": 321.12,
+   "kuvio": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.72,
+   "iskulla_osuus": 0.06,
+   "jaksollisuus": 0.22,
+   "ostinato": true,
+   "synkooppi_osuus": 0.51,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 321.12,
+   "loppu": 324.28,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.03,
+   "jaksollisuus": 0.16,
+   "ostinato": false,
+   "synkooppi_osuus": 0.71,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 324.28,
+   "loppu": 331.12,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 2.6,
+   "trioli_osuus": 0.52,
+   "iskulla_osuus": 0.14,
+   "jaksollisuus": 0.13,
+   "ostinato": false,
+   "synkooppi_osuus": 0.39,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 331.12,
+   "loppu": 334.2,
+   "kuvio": "pisteellinen kuvio",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.08,
+   "iskulla_osuus": 0.08,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.53,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 334.2,
+   "loppu": 337.88,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.21,
+   "iskulla_osuus": 0.04,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.59,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 337.88,
+   "loppu": 340.96,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.4,
+   "trioli_osuus": 0.19,
+   "iskulla_osuus": 0.15,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.33,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 340.96,
+   "loppu": 348.92,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.6,
+   "trioli_osuus": 0.22,
+   "iskulla_osuus": 0.01,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.39,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 348.92,
+   "loppu": 353.98,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.9,
+   "trioli_osuus": 0.01,
+   "iskulla_osuus": 0.0,
+   "jaksollisuus": 0.19,
+   "ostinato": false,
+   "synkooppi_osuus": 0.62,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 353.98,
+   "loppu": 362.56,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.6,
+   "trioli_osuus": 0.15,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.47,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 362.56,
+   "loppu": 366.8,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 5.2,
+   "trioli_osuus": 0.14,
+   "iskulla_osuus": 0.21,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.4,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 366.8,
+   "loppu": 379.62,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.6,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.23,
+   "jaksollisuus": 0.08,
+   "ostinato": false,
+   "synkooppi_osuus": 0.37,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 379.62,
+   "loppu": 386.74,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.7,
+   "trioli_osuus": 0.04,
+   "iskulla_osuus": 0.16,
+   "jaksollisuus": 0.16,
+   "ostinato": false,
+   "synkooppi_osuus": 0.48,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 386.74,
+   "loppu": 409.46,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 6.2,
+   "trioli_osuus": 0.03,
+   "iskulla_osuus": 0.16,
+   "jaksollisuus": 0.13,
+   "ostinato": false,
+   "synkooppi_osuus": 0.43,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 409.46,
+   "loppu": 427.06,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.05,
+   "iskulla_osuus": 0.19,
+   "jaksollisuus": 0.24,
+   "ostinato": true,
+   "synkooppi_osuus": 0.57,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 427.06,
+   "loppu": 430.36,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.4,
+   "trioli_osuus": 0.14,
+   "iskulla_osuus": 0.11,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.4,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 430.36,
+   "loppu": 433.7,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.8,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.13,
+   "jaksollisuus": 0.07,
+   "ostinato": false,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 433.7,
+   "loppu": 454.18,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.19,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.33,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 454.18,
+   "loppu": 461.46,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 1.8,
+   "trioli_osuus": 0.01,
+   "iskulla_osuus": 0.13,
+   "jaksollisuus": 0.21,
+   "ostinato": true,
+   "synkooppi_osuus": 0.33,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 461.46,
+   "loppu": 468.2,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.9,
+   "trioli_osuus": 0.05,
+   "iskulla_osuus": 0.1,
+   "jaksollisuus": 0.14,
+   "ostinato": false,
+   "synkooppi_osuus": 0.39,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 468.2,
+   "loppu": 476.04,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.3,
+   "trioli_osuus": 0.02,
+   "iskulla_osuus": 0.16,
+   "jaksollisuus": 0.19,
+   "ostinato": false,
+   "synkooppi_osuus": 0.35,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 476.04,
+   "loppu": 480.68,
+   "kuvio": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.12,
+   "iskulla_osuus": 0.2,
+   "jaksollisuus": 0.26,
+   "ostinato": true,
+   "synkooppi_osuus": 0.38,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 480.68,
+   "loppu": 489.04,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 2.6,
+   "trioli_osuus": 0.57,
+   "iskulla_osuus": 0.08,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.34,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 489.04,
+   "loppu": 493.92,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.7,
+   "trioli_osuus": 0.14,
+   "iskulla_osuus": 0.12,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.5,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 493.92,
+   "loppu": 496.98,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.24,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.17,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  },
+  {
+   "alku": 496.98,
+   "loppu": 508.16,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.21,
+   "iskulla_osuus": 0.14,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.44,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 508.16,
+   "loppu": 526.8,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.09,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.14,
+   "ostinato": false,
+   "synkooppi_osuus": 0.42,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 526.8,
+   "loppu": 545.64,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.23,
+   "iskulla_osuus": 0.06,
+   "jaksollisuus": 0.12,
+   "ostinato": false,
+   "synkooppi_osuus": 0.34,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 545.64,
+   "loppu": 577.98,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.19,
+   "iskulla_osuus": 0.08,
+   "jaksollisuus": 0.14,
+   "ostinato": false,
+   "synkooppi_osuus": 0.43,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 577.98,
+   "loppu": 587.86,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 4.2,
+   "trioli_osuus": 0.42,
+   "iskulla_osuus": 0.06,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.46,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 587.86,
+   "loppu": 592.14,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.8,
+   "trioli_osuus": 0.01,
+   "iskulla_osuus": 0.07,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.2,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 592.14,
+   "loppu": 611.76,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.9,
+   "trioli_osuus": 0.03,
+   "iskulla_osuus": 0.07,
+   "jaksollisuus": 0.13,
+   "ostinato": false,
+   "synkooppi_osuus": 0.41,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 611.76,
+   "loppu": 619.06,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi) (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 5.6,
+   "trioli_osuus": 0.49,
+   "iskulla_osuus": 0.07,
+   "jaksollisuus": 0.31,
+   "ostinato": true,
+   "synkooppi_osuus": 0.54,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 619.06,
+   "loppu": 628.1,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.23,
+   "iskulla_osuus": 0.1,
+   "jaksollisuus": 0.18,
+   "ostinato": false,
+   "synkooppi_osuus": 0.39,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 628.1,
+   "loppu": 632.6,
+   "kuvio": "tasainen kaksijako",
+   "iskuja_per_isku": 1.9,
+   "trioli_osuus": 0.06,
+   "iskulla_osuus": 0.15,
+   "jaksollisuus": 0.13,
+   "ostinato": false,
+   "synkooppi_osuus": 0.22,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 632.6,
+   "loppu": 637.74,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.18,
+   "jaksollisuus": 0.08,
+   "ostinato": false,
+   "synkooppi_osuus": 0.3,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 637.74,
+   "loppu": 649.52,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 7.3,
+   "trioli_osuus": 0.09,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.1,
+   "ostinato": false,
+   "synkooppi_osuus": 0.33,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 649.52,
+   "loppu": 678.26,
+   "kuvio": "tremolo tai erittäin nopea figuraatio (erittelemätön)",
+   "iskuja_per_isku": 18.6,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.14,
+   "jaksollisuus": 0.11,
+   "ostinato": false,
+   "synkooppi_osuus": 0.41,
+   "tremolo_epailtava": true,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 678.26,
+   "loppu": 685.14,
+   "kuvio": "trioli-jako, heikko jaksollisuus",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.8,
+   "iskulla_osuus": 0.22,
+   "jaksollisuus": 0.16,
+   "ostinato": false,
+   "synkooppi_osuus": 0.47,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 685.14,
+   "loppu": 705.78,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.0,
+   "trioli_osuus": 0.04,
+   "iskulla_osuus": 0.15,
+   "jaksollisuus": 0.21,
+   "ostinato": true,
+   "synkooppi_osuus": 0.58,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 705.78,
+   "loppu": 715.16,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 2.8,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.09,
+   "jaksollisuus": 0.13,
+   "ostinato": false,
+   "synkooppi_osuus": 0.33,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 715.16,
+   "loppu": 719.62,
+   "kuvio": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "iskuja_per_isku": 2.2,
+   "trioli_osuus": 0.21,
+   "iskulla_osuus": 0.19,
+   "jaksollisuus": 0.2,
+   "ostinato": true,
+   "synkooppi_osuus": 0.41,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 719.62,
+   "loppu": 729.32,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 3.6,
+   "trioli_osuus": 0.36,
+   "iskulla_osuus": 0.37,
+   "jaksollisuus": 0.05,
+   "ostinato": false,
+   "synkooppi_osuus": 0.36,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 729.32,
+   "loppu": 754.04,
+   "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "iskuja_per_isku": 7.2,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.25,
+   "jaksollisuus": 0.03,
+   "ostinato": false,
+   "synkooppi_osuus": 0.43,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 754.04,
+   "loppu": 760.96,
+   "kuvio": "tasainen nelijako",
+   "iskuja_per_isku": 4.4,
+   "trioli_osuus": 0.21,
+   "iskulla_osuus": 0.31,
+   "jaksollisuus": 0.07,
+   "ostinato": false,
+   "synkooppi_osuus": 0.38,
+   "tremolo_epailtava": false,
+   "varmuus": "kohtalainen"
+  },
+  {
+   "alku": 760.96,
+   "loppu": 764.26,
+   "kuvio": "pisteellinen kuvio",
+   "iskuja_per_isku": 3.0,
+   "trioli_osuus": 0.0,
+   "iskulla_osuus": 0.44,
+   "jaksollisuus": 0.04,
+   "ostinato": false,
+   "synkooppi_osuus": 0.25,
+   "tremolo_epailtava": false,
+   "varmuus": "heikko"
+  }
+ ],
+ "rytmin_vaihdot": [
+  {
+   "aika": 47.24,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.52,
+   "iskuja_per_isku": [
+    2.8,
+    2.0
+   ]
+  },
+  {
+   "aika": 53.4,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.55,
+   "iskuja_per_isku": [
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "aika": 65.66,
+   "mista": "tasainen nelijako",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.51,
+   "iskuja_per_isku": [
+    3.0,
+    2.2
+   ]
+  },
+  {
+   "aika": 69.66,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen nelijako",
+   "voima": 0.25,
+   "iskuja_per_isku": [
+    2.2,
+    2.9
+   ]
+  },
+  {
+   "aika": 73.48,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.25,
+   "iskuja_per_isku": [
+    2.9,
+    2.2
+   ]
+  },
+  {
+   "aika": 79.2,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.26,
+   "iskuja_per_isku": [
+    2.2,
+    3.0
+   ]
+  },
+  {
+   "aika": 87.68,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.26,
+   "iskuja_per_isku": [
+    3.0,
+    2.2
+   ]
+  },
+  {
+   "aika": 101.44,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.31,
+   "iskuja_per_isku": [
+    2.2,
+    3.4
+   ]
+  },
+  {
+   "aika": 108.3,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.33,
+   "iskuja_per_isku": [
+    3.4,
+    5.6
+   ]
+  },
+  {
+   "aika": 120.5,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.33,
+   "iskuja_per_isku": [
+    5.6,
+    3.4
+   ]
+  },
+  {
+   "aika": 125.44,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.3,
+   "iskuja_per_isku": [
+    3.4,
+    5.2
+   ]
+  },
+  {
+   "aika": 129.96,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.3,
+   "iskuja_per_isku": [
+    5.2,
+    3.4
+   ]
+  },
+  {
+   "aika": 133.22,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.53,
+   "iskuja_per_isku": [
+    3.4,
+    2.4
+   ]
+  },
+  {
+   "aika": 140.16,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.43,
+   "iskuja_per_isku": [
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "aika": 143.68,
+   "mista": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.56,
+   "iskuja_per_isku": [
+    2.6,
+    4.0
+   ]
+  },
+  {
+   "aika": 147.16,
+   "mista": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.6,
+   "iskuja_per_isku": [
+    4.0,
+    2.3
+   ]
+  },
+  {
+   "aika": 152.9,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.52,
+   "iskuja_per_isku": [
+    2.3,
+    3.2
+   ]
+  },
+  {
+   "aika": 157.2,
+   "mista": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.59,
+   "iskuja_per_isku": [
+    3.2,
+    1.9
+   ]
+  },
+  {
+   "aika": 165.48,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.56,
+   "iskuja_per_isku": [
+    1.9,
+    3.0
+   ]
+  },
+  {
+   "aika": 181.18,
+   "mista": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "harvat epäsäännölliset iskut",
+   "voima": 0.55,
+   "iskuja_per_isku": [
+    3.0,
+    1.0
+   ]
+  },
+  {
+   "aika": 195.3,
+   "mista": "harvat epäsäännölliset iskut",
+   "mihin": "tasainen nelijako",
+   "voima": 0.77,
+   "iskuja_per_isku": [
+    1.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 199.32,
+   "mista": "tasainen nelijako",
+   "mihin": "harvat epäsäännölliset iskut",
+   "voima": 0.77,
+   "iskuja_per_isku": [
+    2.8,
+    1.0
+   ]
+  },
+  {
+   "aika": 207.78,
+   "mista": "harvat epäsäännölliset iskut",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.38,
+   "iskuja_per_isku": [
+    1.0,
+    1.9
+   ]
+  },
+  {
+   "aika": 218.6,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.51,
+   "iskuja_per_isku": [
+    1.9,
+    2.6
+   ]
+  },
+  {
+   "aika": 221.82,
+   "mista": "tasainen nelijako",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.2,
+   "iskuja_per_isku": [
+    2.6,
+    3.0
+   ]
+  },
+  {
+   "aika": 241.72,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.26,
+   "iskuja_per_isku": [
+    3.0,
+    2.2
+   ]
+  },
+  {
+   "aika": 244.88,
+   "mista": "tasainen kaksijako",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.43,
+   "iskuja_per_isku": [
+    2.2,
+    2.0
+   ]
+  },
+  {
+   "aika": 249.38,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.52,
+   "iskuja_per_isku": [
+    2.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 253.86,
+   "mista": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "harvat epäsäännölliset iskut",
+   "voima": 1.0,
+   "iskuja_per_isku": [
+    2.8,
+    0.9
+   ]
+  },
+  {
+   "aika": 257.08,
+   "mista": "harvat epäsäännölliset iskut",
+   "mihin": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.83,
+   "iskuja_per_isku": [
+    0.9,
+    3.0
+   ]
+  },
+  {
+   "aika": 265.5,
+   "mista": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.48,
+   "iskuja_per_isku": [
+    3.0,
+    3.7
+   ]
+  },
+  {
+   "aika": 271.92,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.84,
+   "iskuja_per_isku": [
+    3.7,
+    2.2
+   ]
+  },
+  {
+   "aika": 284.12,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.54,
+   "iskuja_per_isku": [
+    2.2,
+    3.2
+   ]
+  },
+  {
+   "aika": 304.36,
+   "mista": "tasainen nelijako",
+   "mihin": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.82,
+   "iskuja_per_isku": [
+    3.2,
+    2.0
+   ]
+  },
+  {
+   "aika": 321.12,
+   "mista": "trioliaaltoilu (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.77,
+   "iskuja_per_isku": [
+    2.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 324.28,
+   "mista": "tasainen nelijako",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.43,
+   "iskuja_per_isku": [
+    2.8,
+    2.6
+   ]
+  },
+  {
+   "aika": 331.12,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "pisteellinen kuvio",
+   "voima": 0.45,
+   "iskuja_per_isku": [
+    2.6,
+    3.0
+   ]
+  },
+  {
+   "aika": 334.2,
+   "mista": "pisteellinen kuvio",
+   "mihin": "tasainen nelijako",
+   "voima": 0.17,
+   "iskuja_per_isku": [
+    3.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 337.88,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.21,
+   "iskuja_per_isku": [
+    2.8,
+    2.4
+   ]
+  },
+  {
+   "aika": 340.96,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.18,
+   "iskuja_per_isku": [
+    2.4,
+    2.6
+   ]
+  },
+  {
+   "aika": 348.92,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.26,
+   "iskuja_per_isku": [
+    2.6,
+    1.9
+   ]
+  },
+  {
+   "aika": 353.98,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.38,
+   "iskuja_per_isku": [
+    1.9,
+    3.6
+   ]
+  },
+  {
+   "aika": 362.56,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.28,
+   "iskuja_per_isku": [
+    3.6,
+    5.2
+   ]
+  },
+  {
+   "aika": 366.8,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.28,
+   "iskuja_per_isku": [
+    5.2,
+    3.6
+   ]
+  },
+  {
+   "aika": 379.62,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.42,
+   "iskuja_per_isku": [
+    3.6,
+    1.7
+   ]
+  },
+  {
+   "aika": 386.74,
+   "mista": "tasainen kaksijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.62,
+   "iskuja_per_isku": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "aika": 409.46,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.81,
+   "iskuja_per_isku": [
+    6.2,
+    2.0
+   ]
+  },
+  {
+   "aika": 427.06,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.59,
+   "iskuja_per_isku": [
+    2.0,
+    3.4
+   ]
+  },
+  {
+   "aika": 430.36,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.38,
+   "iskuja_per_isku": [
+    3.4,
+    1.8
+   ]
+  },
+  {
+   "aika": 433.7,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.31,
+   "iskuja_per_isku": [
+    1.8,
+    2.8
+   ]
+  },
+  {
+   "aika": 454.18,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.56,
+   "iskuja_per_isku": [
+    2.8,
+    1.8
+   ]
+  },
+  {
+   "aika": 461.46,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.57,
+   "iskuja_per_isku": [
+    1.8,
+    2.9
+   ]
+  },
+  {
+   "aika": 468.2,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.23,
+   "iskuja_per_isku": [
+    2.9,
+    2.3
+   ]
+  },
+  {
+   "aika": 476.04,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.5,
+   "iskuja_per_isku": [
+    2.3,
+    3.0
+   ]
+  },
+  {
+   "aika": 480.68,
+   "mista": "tasainen nelijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.7,
+   "iskuja_per_isku": [
+    3.0,
+    2.6
+   ]
+  },
+  {
+   "aika": 489.04,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen nelijako",
+   "voima": 0.41,
+   "iskuja_per_isku": [
+    2.6,
+    2.7
+   ]
+  },
+  {
+   "aika": 493.92,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.26,
+   "iskuja_per_isku": [
+    2.7,
+    2.0
+   ]
+  },
+  {
+   "aika": 496.98,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.27,
+   "iskuja_per_isku": [
+    2.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 508.16,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.27,
+   "iskuja_per_isku": [
+    2.8,
+    2.0
+   ]
+  },
+  {
+   "aika": 526.8,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.27,
+   "iskuja_per_isku": [
+    2.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 545.64,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.27,
+   "iskuja_per_isku": [
+    2.8,
+    2.0
+   ]
+  },
+  {
+   "aika": 577.98,
+   "mista": "tasainen kaksijako",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.42,
+   "iskuja_per_isku": [
+    2.0,
+    4.2
+   ]
+  },
+  {
+   "aika": 587.86,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.71,
+   "iskuja_per_isku": [
+    4.2,
+    1.8
+   ]
+  },
+  {
+   "aika": 592.14,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.43,
+   "iskuja_per_isku": [
+    1.8,
+    3.9
+   ]
+  },
+  {
+   "aika": 611.76,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi) (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.78,
+   "iskuja_per_isku": [
+    3.9,
+    5.6
+   ]
+  },
+  {
+   "aika": 619.06,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi) (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.63,
+   "iskuja_per_isku": [
+    5.6,
+    3.0
+   ]
+  },
+  {
+   "aika": 628.1,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako",
+   "voima": 0.31,
+   "iskuja_per_isku": [
+    3.0,
+    1.9
+   ]
+  },
+  {
+   "aika": 632.6,
+   "mista": "tasainen kaksijako",
+   "mihin": "tasainen nelijako",
+   "voima": 0.31,
+   "iskuja_per_isku": [
+    1.9,
+    3.0
+   ]
+  },
+  {
+   "aika": 637.74,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.47,
+   "iskuja_per_isku": [
+    3.0,
+    7.3
+   ]
+  },
+  {
+   "aika": 649.52,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tremolo tai erittäin nopea figuraatio (erittelemätön)",
+   "voima": 0.49,
+   "iskuja_per_isku": [
+    7.3,
+    18.6
+   ]
+  },
+  {
+   "aika": 678.26,
+   "mista": "tremolo tai erittäin nopea figuraatio (erittelemätön)",
+   "mihin": "trioli-jako, heikko jaksollisuus",
+   "voima": 0.9,
+   "iskuja_per_isku": [
+    18.6,
+    3.0
+   ]
+  },
+  {
+   "aika": 685.14,
+   "mista": "trioli-jako, heikko jaksollisuus",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.8,
+   "iskuja_per_isku": [
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "aika": 705.78,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.52,
+   "iskuja_per_isku": [
+    2.0,
+    2.8
+   ]
+  },
+  {
+   "aika": 715.16,
+   "mista": "tasainen nelijako",
+   "mihin": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "voima": 0.49,
+   "iskuja_per_isku": [
+    2.8,
+    2.2
+   ]
+  },
+  {
+   "aika": 719.62,
+   "mista": "tasainen kaksijako (ostinato-ehdokas: kuvio toistuu iskusta toiseen, heikko)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.58,
+   "iskuja_per_isku": [
+    2.2,
+    3.6
+   ]
+  },
+  {
+   "aika": 729.32,
+   "mista": "tasainen nelijako",
+   "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "voima": 0.65,
+   "iskuja_per_isku": [
+    3.6,
+    7.2
+   ]
+  },
+  {
+   "aika": 754.04,
+   "mista": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
+   "mihin": "tasainen nelijako",
+   "voima": 0.33,
+   "iskuja_per_isku": [
+    7.2,
+    4.4
+   ]
+  },
+  {
+   "aika": 760.96,
+   "mista": "tasainen nelijako",
+   "mihin": "pisteellinen kuvio",
+   "voima": 0.29,
+   "iskuja_per_isku": [
+    4.4,
+    3.0
+   ]
+  }
+ ]
+}

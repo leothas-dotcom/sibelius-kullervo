@@ -1,0 +1,596 @@
+# Tuotanto – Kullervo, I osa, vedos 1
+
+Tuottajan kirja: tila, päätökset perusteluineen, käyttäjän sanat sanatarkasti.
+
+## Toimeksianto (Niko, 6.12.2026, tiivistettynä hänen sanoistaan)
+- "sinä olet tuottaja"; aliagentit "hyvin kevyitä", "hyvin rajattu tehtäväalue", "ei omin päin lähde korjaamaan eikä keksimään mitään".
+- Agentit: ohjaaja, analysaattori (koneen työkaluilla, kuten Tapiolassa), tutkija (kuunteluopas: "mitä siinä kappaleessa
+  tapahtuu ja mitä Sibelius on ajatellut"), kriitikko (myös päätöksiin, kun Niko nukkuu).
+- Avoin päätös: "onko se selitysvideo, missä selitetään ja otetaan kohtia" vai "vaan periaatteessa visualisointi sille kappaleelle".
+- "en halua, että toistetaan mitään, mitä on aikaisemmin tehty, vaan että olisi tason nosto".
+- "visualisaatiot on kiinnostavia ja niissä tuodaan esiin sitä Sibeliuksen maailmaa ja vaikka Sibeliuksen sitä synestesiaa".
+- "tässä on paljon enemmän erinäköisiä sävyjä kuin siinä Tapiolassa ... tosi rikas se äänimaisema".
+- Tulos: I osasta vedos 1. Testiäänite YouTubesta; lopullinen oman orkesterin levytyksellä.
+- Niko kertoo myöhemmin, mitä hänen mielestään eri kohdissa tapahtuu; ensin kirjallisuus.
+
+## Tyylitoive (Niko, 6.12.2026 ilta, sanatarkasti) + 10 viitekuvaa `docs/references/`
+"Ota myös näistä kuvista inspiraatiota - Haluaisin että mietit myös visuaalisen ilmeen hyvin tarkkaan -
+Kansallisromanttinen, mutta modernilla otteella. On itsenäisyyspäivä, joten miten Suomi 2027 näkee kullervon,
+paikkansa maailmassa? Hyvin sellainen suomalainen visuaalinen tyyli. Ohjaajan pitää sitten varmistaa, että kaikki
+visualisaatiot toetuttaa tämän tyylin"
+
+Viitekuvat (tuottajan luku, mitä niistä otetaan; kuvia EI jäljennetä):
+- 01 Sotaanlähtö: tempera/fresko, litteät väripinnat, syvä sininen tähtitaivas, vaalea hevonen, kudottu koristeloimi, talvimaa.
+- 02 BIS-1215-kansi: jugend-ornamentti: punainen pohja harmain täplin, tyylitellyt vihreät puut (ryijyn elämänpuu), nauha, sinimusta kudosboordi.
+- 03 Ondine-kansi: tumma punaruskea, tyylitelty freskopinta.
+- 04, 08 Kullervon kirous: selkeä ääriviiva ja litteät pinnat, okranväriset männynrungot, pihlajanmarjat, sininen järvi, alkusyksyn valo.
+- 05 Kirje 29.12.1891: Sibeliuksen käsiala ja nuottiluonnos (viiva, muste, paperi).
+- 06 Pastelli "Kullervo – Sibelius 1892": oranssiruskea viivaverkko, kaatuneet rungot, punainen viiva.
+- 07 Postimerkit 1935: kaksivärinen kaiverrus/puupiirros, sininen ja punainen, graafinen pelkistys.
+- 09 Sibelius-muotokuva: nopea siveltimenjälki, ruskea ja musta.
+- 10 BIS-313-kansi: ruska ja järvi, roosa-lila hämärä, tyyni vesi.
+
+Tuottajan tulkinta (oma, ei Nikon sanoja): synteettinen muotokieli (litteä väripinta + ääriviiva), temperan/freskon
+mattapigmentti, kudos- ja ryijyornamentti rakenteena, rajattu vahva paletti (syvä sininen, ruosteenpunainen, okra,
+männynvihreä, luunvalkea, ruskan roosa), ja "moderni ote" = suomalaisen muotoilun pelkistys, rohkea tyhjä tila ja
+tarkka typografia. "Suomi 2027": Kullervo kaltoin kohdeltuna lapsena, josta kasvaa väkivallan jatkaja; mitä
+perimme ja katkaisemmeko ketjun. Tämä on sävy, ei julistus. Ohjaaja vastaa siitä, että jokainen kohtaus toteuttaa tyylin.
+
+## Synteesikulma (Niko, 6.12.2026 ilta, sanatarkasti)
+"sä voisit yhden tämmöisen taiteilija-agentin laittaa kans käyntiin, joka lukisi vaikka Kalevalaa ja tekisi siitä
+semmoisen analyysin, ja mitähän tää Kalevala ja nykymaailma niin kun 2027 sekoitettuna vaikka AI:hin, niin millainen
+olisi semmoinen kirkas synteesi asiasta. Ajattelee vaikka Riemann hypoteesia ja miten AI ratkaisee sen vuonna 2027 ja
+miten Kalevala herätti Suomen kansallisidentiteetin ja miten samalla AI:lle herää oma identiteetti ehkä tämmöisen
+uuden asian luojana. ... nyt mennään tosi [syvälle] ja mä haluan, että se on niinku kalevalalainen, mutta sellainen,
+joka on tässä maailmassa, tässä ajassa. Ja sitten sen täytyy vaikuttaa siihen visuaaliseen tyyliin, ja ennen kuin me
+rakennetaan mitään ensimmäisiä graafisia vedoksia, niin mä haluaisin, että mietit tätä kulmaa tähän näin."
+
+**Seuraus:** yhtään graafista vedosta ei rakenneta ennen kuin synteesi on kirjoitettu ja viety tyyliohjeeseen.
+Tyylineutraali runko (data, renderi) saa valmistua. "Vaikka" = esimerkki, ei rajaus: Riemann ja AI ovat suunta.
+
+## Wow-hetki ja ankkurointi (Niko, 6.12.2026 ilta, sanatarkasti)
+"mieti sinne video vielä yksi semmoinen wow-hetki, että Sibeliuksessa Tapiolassa se oli se punaisen auringon nousu ja
+ne revontulet. Ja okei, siinä oli monta wow-hetkeä. Mun mielestä se jäämyrskyn ylöspäin meneminen. Ja sitten siinä
+Heldenlebenissä oli se, kun se maailman väri muuttuu turkoosiksi yhtäkkiä tietyn asian seurauksena. Ja ne tähdet alkoi
+pyörimään. Ja siinä oli myös se auringon nousu ... mikä tässä olisi nyt semmoinen wow-hetki. Ja mihin se musikaalisesti
+sopii. ... se pitää olla niin kuin semmoinen, että se on yllättävä ja pysäyttävä se yhtäkkinen niin kuin värimaailman
+muutos vaikka. Tai joku semmoinen wow. Ja sinne niiden täytyy sitten niin kuin olla ankkuroitu tietysti aina ääneen."
+"kriitikkopotin täytyy myöskin hyvin vahvasti siihen puuttua, että kaikki asiat, mitä siinä näkyy, pitää olla ankkuroitu
+siihen ääneen. Ne ei saa olla mitään niin kuin sattumanvaraisia vetoja ... jokainen asia pitää olla ankkuroitu ääneen.
+... se äänimassa on nyt rikasta ja paksua, niin nyt sun täytyy ehkä vähän panostaa siihen analyysiin, että sieltä sä
+löydät ne kaikki aksentit, kaikki paisutukset, kaikki dynamiikat, kaikki teemat ja kaikki nopeutukset, hidastukset,
+kaikki se musiikki, siis mitä siellä on."
+
+**Seuraukset (sitovat):** (1) Jokainen kohtaus toimitetaan **ankkuritaulukon** kanssa: jokainen näkyvä tapahtuma ja
+liike → cue-id tai kanava. Rivi ilman ankkuria poistetaan kuvasta. Kriitikko tekee ankkuritarkastuksen joka pätkälle.
+(2) Analyysi syvennetään täydeksi cue-luetteloksi ennen kuvakäsikirjoitusta. (3) Wow-hetket suunnitellaan ja
+ankkuroidaan erikseen; yllättävä, pysäyttävä koko värimaailman muutos musiikin käänteessä.
+
+## Uniikki, lainata saa, hahmot, teemat (Niko, 6.12.2026 ilta, sanatarkasti)
+"älyttömän upean näköinen tämä synteesi, ja tosi hienoja juttuja olet löytänyt Kalevalasta ... ollaan menossa oikeaan
+suuntaan." "teos voi olla uniikki, ja haluan, että se visuaalinen ilme on jotain uutta, mitä ei aikaisemmin tehty,
+mutta se ei silti tarkoita sitä, etteikö voisi lainata elementtejä esimerkiksi sieltä Tapiolasta, että onko tässäkin
+metsää ja järveä ja revontulta, niin kyllähän se on kaikki suomalaista ... saa ottaa, mutta ... uudella freshillä ja
+tason nosto on tosissaan tässä nyt se pointti ... kaikki toimivat asiat vanhoista projekteista saa ottaa käyttöön,
+mutta niiden täytyy olla uudella levelillä."
+"saa olla hahmoja, mutta mä toivoisin, että ne olisi niinku uudella levelillä ... panostaa tuohon Kullervon hahmon
+kehitykseen, että millainen hahmo olisi sellainen, joka toimisi tässä meidän kontekstissa, ja voisiko sillä olla jopa
+jonkunnäköistä ekspressiivistä voimaa sillä hahmolla. Ne on aikaisemmin ollut vähän tönkköjä. ... miten sä meinasit
+niin kuin esittää sen hahmon. ... Ja mitä muita hahmoja tässä on ja miten ne esitetään."
+"kaivaa sieltä taustamateriaalista niin kuin kaikki ne teemat, mitä Sibelius on tuonut tähän teokseen, ja miettiä
+ihan niin kuin eksplisiittisesti, että kuinka tämä teema esitetään. Mikä ... on tämän teeman ... motiivi, ja miten se
+näytetään. Ja mitä tunnetta se yrittää esittää."
+
+**Seuraukset:** (1) P5:n "ei hahmoja" ja CLAUDE.md:n "ei Tapiolan metsää" kumottu: toimivaa saa lainata, uudella
+tasolla. (2) Hahmosuunnittelu omana työnään → `docs/hahmot.md`. (3) Teemakirja → `docs/teemat.md`: jokainen teema:
+musiikillinen motiivi, tunne, kuvan motiivi, miten näytetään, missä esiintyy (ankkurit).
+
+## Yön toimeksianto (Niko, 6.12.2026 yö, sanatarkasti)
+"Jatka itsenäisesti, mä meen nukkumaan. Luulen että tää homma vaatii aika monta iteraatiota - ja purista aliagentteja
+toimimaan sääntöjen mukaisesti: laita ne töihin, kehittämään tasonnosto. Suunnittele säännöt, jota agentit toteuttaa,
+ja käske seurata niitä. Haluan, että aamulla on valmis video, joka tuo esiin 1) millainen hahmo Kullervo on 2) On
+visuaalisesti mielenkiintoinen, ei mikään silhuetti, vaan toimiva, ja monipuolinen hahmo, jolla on ilmaisuvoimaa,
+ilmeitä, ja se näyttää hyvältä. Käytä omaa kriittistä ajattelua siihen että vaadit niin monta iteraatiota kalervosta,
+että siitä tulee hyvä 3) visualisaatio seuraa musiikkia, ja KAIKKI TEEMAT, KAIKKI CUET ovat selvästi näkyvissä (ei
+peittyneitä, jokainen kuva on selkeä, ja ohjaajalla on selvä visio, mitä kohtauksia pitää olla että edellä olevat on
+toteutettu 4) Mieti ohjaajan kanssa kuvakäsikirjoitus, jonka toteutatte piirulleen. Ja se pitää tulla
+taustatutkimuksesta, visuaalisesta tyylistä ja musiikin cue:ista"
+
+**Seuraukset:** agenttien säännöt `docs/saannot.md` (sitova, jokainen brief alkaa sillä). Hahmo: ei siluetti, vaan
+kasvot ja ilmeet; iteroidaan koearkilla kunnes tuottaja ja sokkokriitikko hyväksyvät. Kuvakäsikirjoitus
+`docs/kuvakasikirjoitus.md` tutkimuksesta + tyylistä + cueista; toteutus sen mukaan piirulleen. Tavoite aamuksi:
+koko I osan video `runs/vedos1/`.
+
+## Tavoitetaso (Niko, 6.12.2026 yö, sanatarkasti)
+"wow-hetket sinne tietysti - kuvakäsikirjoitukseen." "haluan siis aamulla semmoisen Hollywood-tason elokuvan
+kullervosta, jonka taustalla on tämä Sibeliuksen musiikki. ... Mieti, tarvitaanko siihen jotain kehittyneempää
+tekniikkaa. ... tarviiko shadereitä päivittää. Tarviiko jotain renderöintityökaluja päivittää. Tarviiko meidän olla
+vielä tarkempia niiden ajoitusten kanssa. Onko meillä riittävän hyvä idea. Kantaako se visuaalinen ilme koko sen
+ensimmäisen osan yli, joka on tosi pitkä. ... 1 miljoona katsojakertaa YouTubessa."
+
+**Tuottajan vastaus (rehellinen):** Hollywood-tasoa ei synny yhdessä yössä koodiagenteilla, eikä katsojamäärää voi
+luvata. Realistinen huipputavoite on laadukkaan graafisen animaatioelokuvan taso (litteä, ornamentaalinen,
+käsintehdyn näköinen), ja vedos 1 on ensimmäinen askel sinne. Tason nosto tehdään näillä:
+- **T1 Renderi:** alinäytteistys ajassa (liike-epäterävyys 8 alinäytteellä/ruutu) ja tilassa (reunojen pehmennys),
+  lineaarinen HDR-putki ja filminen sävykäyrä, syväterävyys ja ilmaperspektiivi, master 4K (YouTuben parempi bittivirta).
+- **T2 Ajoitus:** cuet sekunnin murto-osina (ei ruuturuudukkoon pyöristettyinä); **ennakointi**: koska renderi tietää
+  tulevan, ele alkaa ennen aksenttia ja osuu siihen täsmälleen (animaation perussääntö, yhdistää F = ma:n ja tarkan osuman).
+- **T3 Elokuvakerronta:** kuvakoot (lähikuva, puolikuva, yleiskuva), leikkaukset ja kutoutumiset fraasien saumoissa,
+  Kullervon luonteen kaari osan yli; ei yhtä ideaa minuutteja.
+- **T4 Hahmoanimaation säännöt:** ennakointi, seuranta ja viive (tukka, vaate), kaaret, paino, epäsymmetria.
+- **T5 Löydettävyys (julkaisuvaiheeseen):** 15 s koukku alkuun, pikkukuva kasvoista, englanninkieliset tekstit ja
+  kuvaus, Shorts-pätkät wow-hetkistä, ja Tolkien-yhteys (Kullervo oli Túrin Turambarin esikuva; tarkistetaan lähteistä).
+
+## Disney-taso, hahmon esittely (Niko, 6.12.2026 yö, sanatarkasti)
+"Hollywood-tason toteutuksella tarkoitin sitä, että sinun on nostettava tasoa renderöinnin suhteen ja myös
+vaatimusten suhteen. Eli et hyväksy sellaista niin kuin, epämääräisyyttä, vaan että kaiken pitää olla todella
+viimeistelyn näköistä aamulla." "ilmeikkyydellä mä tarkoitin, että ne ei välttämättä ole kasvon ilmeitä, vaan että
+sillä on ekspressiivisyyttä sillä hahmolla jollakin muulla tavalla. Eli mietit sen sitten niin kuin sen toteutuksen
+jälkeen, että näyttääkö se siltä, että ne kasvot on oikeasti niin kuin kelpaa, vai mietitkö jotain muita keinoja ...
+Onko ne värit, onko ne liikkeet, onko ne hahmon asetelma." "tässä Kullervon ensimmäisessä osassa esitellään se
+Kullervo niin kuin hahmona, eli millainen hahmo se on. ... ennen kuin sille tapahtuu nyt kauheita asioita ... se on
+aika ristiriitainen hahmo, eli katso sieltä Kalevalan lähdeteoksista, että millainen hahmo se Kullervo oli. Ja se
+täytyy tuoda niin kuin esiin tässä tämän ensimmäisen osan aikana. ... samalla tavalla kuin musiikissa, niin esitellään
+niin kuin kaikki teemat ... ja sitten niitä kehitellään ... seuraavissa osissa." "älä yhtään vähättele ... Mä tiedän,
+että pystyt. ... luetaan sieltä ensimmäisessä Heldenlebenistä ne Disneyn opit ja tehdään niin kuin Disney-tason
+animaatio tästä näin, joka tarkoitin Hollywoodia."
+
+**Seuraukset (sitovat):**
+- Vaatimustaso: viimeistelty. Tuottaja ei hyväksy epämääräistä kuvaa; keskeneräinen kohta korjataan tai poistetaan.
+- **I osa on Kullervon henkilökuva**: ristiriitaisen hahmon piirteet esitellään kuin teemat ekspositiossa. Piirteet
+  Kalevalasta (runot 31–36) säkein → `docs/hahmot.md`, ja kukin sidotaan musiikin teemaan → `docs/teemat.md`.
+- **Ilmaisuvoima:** kasvot vain jos ne oikeasti kelpaavat (tuottaja päättää koearkista). Ensisijaiset keinot: asento
+  ja linja, paino, liike, mittakaava ja sommittelu, väri, tukka ja vaate.
+- **Disneyn opit** (`F:\code\heldenleben-video\docs\tutkimus_disney.md`, menetelmä, ei makeutta): ajoitus nuotti
+  nuotilta iskuissa mutta pitkät kaaret rauhallisissa jaksoissa; lavastus = yksi selvä ajatus, siluetin luettavuus;
+  ennakointi ennen iskua; jälkiliike ja limittyvä liike; hitaat alut ja loput, kaaret; teema = hahmo/muoto pysyvästi
+  (Peter ja susi); abstraktio suurena ja tunnistettavana, ei "pikkusievänä"; luonnonvoima on tunteen ilmaus;
+  monitasokamera; ohjelmaa ei kuviteta kirjaimellisesti; kauneus, ei söpöys.
+
+## Juoni ja kohtaukset (Niko, 6.12.2026 yö, sanatarkasti)
+"mä en nyt näe mitään niin kun, kohtauksia, mitä sä oot miettinyt, eli sun täytyy sen ohjaajan kanssa nyt miettiä ...
+niitä kohtauksia, mitkä sitten niin kuin tulee sinne kuvakäsikirjoitukseen, että mitä tässä niin kuin tapahtuu. Et
+koita miettiä joku niin kuin juoni tälle visualisaatiolle, että se ei ole vaan jotain epämääräistä häröilyä, vaan että
+siinä pitää olla selkeä juoni, ja tietysti meillä on niin kuin tosi paljon lähdemateriaalia, mihin viitata."
+
+**Tuottajan lähtökohta juonelle (ohjaajan koeteltavaksi):** "Kullervon vaellus". Poika kudotaan esiin järven
+rannalla ja kulkee kahdeksan maiseman läpi aamusta yöhön; joka asemalla yksi hänen ristiriitaisista piirteistään
+paljastuu teon kautta, ja lanka joko kantaa tai viilletään. Sivuteeman käyrätorvi = paimen Kullervo soittaa torvea
+yksin ("Soitti suolla, soitti maalla", 36). Kehittelyn c-molli = veitsi, ainoa perintö, katkeaa (33): ensimmäinen
+viilto. E-duuri = näky toisesta tiestä, laulajan tie. Kertaus = sama poika, sama teema, nyt viiltona. Kooda = punainen
+vesi; loimi jää auki. Rajaus: Sibeliuksen II osa on "Kullervon nuoruus", joten I osa ei kerro Kalevalan tapahtumia
+järjestyksessä vaan esittelee hahmon; tapahtumiin viitataan tekoina ja esineinä, ei kohtauksina.
+
+## Vaiheet
+| # | Vaihe | Tekijä | Tila |
+|---|-------|--------|------|
+| 1 | Aiempien projektien opit → CLAUDE.md | tuottaja | valmis |
+| 2 | Kuunteluopas kirjallisuudesta | tutkija | käynnissä |
+| 3 | Putken siirto ja ympäristö | työkaluagentti | käynnissä |
+| 4 | Testiäänite | ääniteagentti | käynnissä |
+| 5 | Putki äänitteelle, oppaan kohdat ajoiksi | analysaattori | odottaa 2–4 |
+| 6 | Formaattipäätös | kriitikko + tuottaja | odottaa 2 |
+| 7 | Visuaalinen tyyli + kuvakäsikirjoitus | ohjaaja, kriitikko | odottaa 2, 5, 6 |
+| 8 | Koepätkä 20–30 s, kriitikko | rakentaja | odottaa 7 |
+| 9 | Kohtaukset, koko osan renderi | rakentajat | odottaa 8 |
+| 10 | Kriitikko, korjaukset, vedos 1 | kriitikko, tuottaja | odottaa 9 |
+
+## Päätökset
+- **P1 Äänite (6.12.):** työäänitys Spano / Atlanta SO (Telarc 2006), `audio/vertailu/kullervo1_BysoQKtYz4I.wav`, 774 s.
+- **P2 Formaatti (6.12., kriitikon lausunnon pohjalta; Niko voi kumota):** koko I osa katkeamatta visualisointina,
+  ei puhetta. **Kuva kantaa kuunteluoppaan.** Kuvaan poltetaan vain 20–40 s alkukehys (kuka Kullervo on, 1892,
+  26-vuotias Sibelius). Kuunteluopas-tekstit YouTuben tekstityksinä (fi/en, päälle/pois) ja kappalemerkkeinä:
+  enintään 8–10 kpl, alle 12 sanaa, toteava sävy (sijainti ja soitin, ei adjektiiveja), ei pianissimon päälle.
+  Perustelu: katkelmat rikkoisivat 13 minuutin kaaren; pelkkä kuva ilman kehystä jättää tuntemattoman katsojan
+  ilman ankkuria. Vedoksessa 1 tekstit näytetään poltettuina esikatseluna, jotta Niko näkee ne.
+- **P3 Kriitikon varoitukset, sitovat:** (1) synkka ratkaisee tason, ei kuvan monimutkaisuus: mitataan; (2) alku on
+  harvaa: kuva saa olla hidas ja niukka, tiheys nousee dynamiikan mukana; (3) synestesian värikartta on meidän
+  tulkintamme ja sanotaan kuvauksessa; (4) tumma kuva ja hienot gradientit testataan YouTube-pakkauksella ja puhelimella.
+
+- **P4 Tyylin suunta, LUONNOS kriitikolle (6.12.): "Kirjokansi".** Taiteilijan synteesi (viilto ja lanka,
+  `docs/tutkimus/synteesi.md`) ja ohjaajan konseptit (`konseptit.md`) osuvat yhteen: Loimi = lanka, Laatta = viilto,
+  Kolonnadi = maailma ja luettavuus. Tuottajan yhdistelmä:
+  1. **Maailma näkyy** (korjaus synteesiin, joka kielsi nimettävät asiat): Kullervon maisema Kolonnadin vaalealla
+     temperapaletilla ja sommittelulla: honkakangas ja okrarungot, järvi, ruskan hämärä; kehittelyssä korpi; lopussa
+     kulottunut kangas. Tyylitellyt puut ja ornamentti ryijyn muotokielellä. Ei hahmoja, ei juonen kuvitusta.
+  2. **Materiaali on kudos** (Loimi): maisema on kudottu, loimi ja kude näkyvät, nukka elää. Syvyys kulissitasoina ja
+     parallaksina. Kuva syntyy rivi riviltä; mikään ei ilmesty valmiina.
+  3. **Yksi sääntö, jonka katsoja oppii: mikä soi, värjää.** Sävelluokka → väri paletin silmukasta; kauan soinut
+     värjää syvälle, vaiennut haalistuu. Sävellaji = väriliemi/pohjavillan sävy: e-molli indigo ("sinisukka"),
+     c-molli punainen, E-duuri kirkas, lopun F-duuri vihreä. Kuidut = soitinkaistat; tutti kiertää köydeksi, soolo avaa langan.
+  4. **Viilto on toinen luonne** (Laatta): puupiirroksen ura, joka poistaa lankaa ja paljastaa tumman pohjan. Vain
+     siellä, missä musiikki lyö: selvät aksentit, kehittelyn c-molli, kertauksen vasket, koodan ff. Kertauksessa sama
+     teema, joka alussa kudottiin, nyt viilletään.
+  5. **Säästetyt:** kultalanka ja Riemannin nollakohdat nukkina yhdessä suorassa loimessa pitkässä E-duurisoinnussa
+     (6:28–6:53); punainen vesi c-mollissa tai kertauksessa (kriitikko: kumpi).
+  6. **Loppu:** loimi jää auki, kangas kesken.
+  Kolonnadin värivarjosääntö jää pois (kaksi sääntöä olisi liikaa); pitkät varjot jäävät muotona.
+
+- **P5 Tyyli LUKITTU kriitikon korjauksin (6.12.; Niko voi kumota). P5 voittaa P4:n, missä ne eroavat.**
+  1. **Pinta:** suuret litteät temperapinnat ja tumma ääriviiva (viitteet 04, 08, 01). Kudos on valon tuoma reliefi,
+     ei ruudukko: lanka kulkee muotoa pitkin, loimi vähintään 3 px 1080p:ssä, viistovalo; nukka vain etualalla, kaukana
+     lähes maalausta. Ei maton reunoja, hapsuja eikä ruudun suuntaista ristikkoa. Pysäytyskuvatesti: "matto",
+     "ristipisto" tai "pikselitaide" = hylätty; "teknologia" = hylätty; oikea vastaus "suomalainen maalaus tai
+     tekstiili, jotenkin outo".
+  2. **Kahdeksan taulua, rajat mitatuissa ankkureissa** (ei yhtä metsää; ero Tapiolaan: vaalea päivänvalon tempera,
+     vaihtuvat maisemat, ei yötä eikä sumua): T1 0:00–1:12 ruskajärvi (viite 10) · T2 1:12–2:42 honkakangas,
+     sivuteema hiljaisena · T3 2:42–3:44 pohjantaivas ja talvimaa (01) · T4 3:44–5:30 korpi ja kaatuneet rungot (06)
+     · T5 5:30–6:53 avoin suo, E-duuri tyyntyy · T6 7:18–8:56 ruskajärvi uudelleen, nyt viillettynä · T7 8:56–10:15
+     huipennus · T8 10:15–12:54 kooda ja kulotus. (6:53–7:18 on paluuvalmistelu, siirtymä T5 → T6.)
+  3. **Yksi värisääntö: sävellaji on väriliemi.** Väri (sävy) tulee mitatusta sävellajista paletin silmukasta,
+     hitaasti ja inertialla; Flodinin neljä ovat ankkurit (C punainen, D keltainen, F vihreä, A sininen), e-molli on
+     indigo ("sinisukka": meidän tulkintamme, sanotaan kuvauksessa). **Mikä soi, värjää:** soiva energia päättää,
+     MIHIN ja kuinka syvälle väri imeytyy (matala → maa ja rungot, keski → puut, korkea → taivas); kauan soinut
+     värjää syvälle, vaiennut haalistuu. Sävelluokilla ei ole omaa värikarttaa. Ei erillisiä "kuituja" soittimille.
+  4. **Viilto vain kolmessa paikassa:** kehittelyn c-molli (5:02–5:30), kertauksen huipennus (8:56–10:15), koodan ff
+     (11:13–11:51). Muualla viiva on lankaa.
+  5. **Yksi säästetty väri: punainen vesi koodan fortissimossa 11:13** (hiljaisuudesta osan maksimiin 2,4 s:ssa):
+     vesi tulvii inertialla ja tummuu ruskeaksi loppua kohti. Ei kultalankaa.
+  6. **Riemann:** kymmenen eri korkuista solmua yhdessä suorassa loimessa pitkässä E-duurisoinnussa (6:28–6:53),
+     samaa nukkaa kuin muu pinta, ei kiiltoa, ei tekstiä. "Helminauha" tai "koru" pysäytyskuvassa = poistetaan.
+  7. **Toivon ja varoituksen tasapaino** (kriitikko: luonnos painottui varoitukseen, Niko puhui toiveikkaasti):
+     alkukehyksessä Väinämöisen varoitus (runo 36), **lopussa Kalevalan omat viimeiset sanat tuleville laulajille**
+     (runo 50: "Siitäpä nyt tie menevi, / ura uusi urkenevi"), ja loppukuvassa auki jäänyt loimi luetaan jatkoksi.
+     Lopputeksteissä toteava rivi: kuvan on piirtänyt koodilla tekoäly ihmisen ohjaamana.
+  8. **Moderni ote kuvassa, ei vain typografiassa:** rohkea tyhjä tila ja epäsymmetrinen sommittelu, graafinen
+     pelkistys (viite 07), kuva syntyy rivi riviltä, tarkkuus ja määrä, joihin käsi ei yllä.
+  9. **Ensimmäinen koepätkä: 0:26–0:52** (nousu hiljaisuudesta, pääteema). Katsotaan: maisema vai matto; opitaanko
+     värjäyssääntö ilman selitystä eikä tutti muutu mudaksi; parallaksi ja kamera ilman pomppua; pakkaus ja puhelin.
+
+## Palautelista
+(täydentyy)
+
+## Kullervo 2027, kuvainnollinen punainen lanka (Niko 6.12.2026, sanatarkasti)
+> "Ja niin kun koitais miettiä sitten sellainen niin kun siihen kuvakäsikirjoitukseen sitten, mikä tulee sitten siitä ohjaajan ja sinun yhteistyössä niin kun tuottajana. Se tuottajan rooli, että miltä Kullervo näyttää vuonna 2027. Eli onko Kullervo joku digitaalinen nörtti, joka on siirretty tähän maailmaan. Elikkä mä haluaisin nyt, että niin kun noi visualisaatiot on mitä siellä on, mutta niin kun sä jotenkin tulkitset näitä sillä täysin kirjaimellisesti. Ja nythän me ei haluta niin kun kirjaimellista tulkintaa tälle tarinalle, vaan sä voit olla niin luova kuin sä haluat. Ja mä haluan, niin kuin mä totesin siinä, että mä toivoisin niin kuin semmoista modernia otetta. Ja sitten mä toivon, että kun me tehdään ne kohtaukset ja leikkaukset niihin kohtauksiin, ajatellaan ne kuvakäsikirjoitukset ja muut, niin siellä on joku sellainen niin kuin kirjaimellinen, ei kirjaimellinen, vaan tämmöinen niin kuin kuvainnollinen niin kuin punainen lanka. Eli mitä siinä niin kuin tapahtuu siinä. Ja tätä sä voisit niin kuin nyt pohtia sen ohjaajan kanssa, että pyytää vaikka niin kuin 10 ideaa tai jotain eri kohtauksista. Ja mitä kohtauksia me halutaan esittää tähän Kullervon niin kuin esittelyyn, mitä Kullervo tekee, mitä hän kokee, miten se esitetään tässä pätkässä. Ja edelleen sen pitää olla Disney-tason tuotantoa, eli Hollywood-tason tuotantoa. Ja mietit siis semmoiset työkalut, mitä tarvit, että me saadaan semmoinen toteutettua."
+
+Tuottajan luenta: (1) ei Kalevalan kuvitusta, vaan vapaa nykytulkinta: kuka Kullervo on 2027; (2) yksi kuvainnollinen punainen lanka, joka kertoo mitä tapahtuu; (3) ohjaajalta noin 10 kohtausideaa, joista valitaan; (4) Disney/Hollywood-viimeistely; (5) työkalutarpeet listataan.
+
+## Konseptit huti; postimerkki kantavaksi ilmeeksi (Niko 6.12.2026 yö, sanatarkasti)
+> "mä katson noin sun konseptit ja ne ainakin kaikki tuntuu niinku aika huti meni, että mikä on kolonnadi? Siis mitä ihmettä sen sekoilet? Eli ne konseptit pitää olla tosi vahvoja ja käytäpä nyt niinku oikeasti aikaa nyt miettiminen, että lue joka ikinen taustatutkimus sieltä, mitä on nyt tehty, ja luo uudet konseptit niin, että se kantaa 13 minuuttia, ja jota sitten se kuvakäsikirjoitus sitten toteuttaa."
+> [kuva: Kalevala-postimerkit 1935, sininen Kullervon sotaanlähtö ja punainen Runonlaulajat] "Voisitko sä tästä katsoa tästä postimerkistä jotain ja olisikohan tämä nyt joku kantava visuaalinen teema sitten tälle teokselle? Minun mielestä toi tuo hyvin tuommoista kalevalalaista teemaa. Ja sitten se digitaalinen nörtti oli tietysti, älä nyt tartu siihen. Se oli mun ensimmäinen niinku heitto vaan, mutta siis mun mielestä me voitaisiin jotenkin miettiä vähän niinku tällaista modernempaakin otetta tälle näin."
+
+- **P6 (tuottaja; Niko voi kumota):** vanhat konseptit (Kolonnadi, Loimi, Laatta) hylätty. Uusi: `docs/konseptit.md`,
+  tarina A "Tehty poika" (20 kohtausta mitatuissa ankkureissa), ilme = elävä kaksivärivedos postimerkin 1935 kielellä
+  (sininen laatta, punainen laatta E-duurissa 6:28 ja koodassa 11:13). Korvaa P5:n tempera- ja kudospinnan; P5:n
+  rakenne (ankkurit, viilto, Riemann, punainen vesi, alku- ja lopputekstit) säilyy. "Digitaalinen nörtti" ei ole linja.
+- Väriliemi (liemi.js) hyväksytty kierrokselta 4 työkaluna; paletti vaihdetaan vedoksen sävyihin.
+- Renderin tasonnosto valmis ja mitattu (liike-epäterävyys, HDR, 4K, kerrokset, ennakointi, cuet): `visual/RUNKO.md`.
+
+## Liian kirjaimellista; lue runot ja esitä konsepti (Niko 6.12.2026 yö, sanatarkasti)
+> "Nyt sä otit taas ihan kirjaimellisesti niin kuin kaiken, mitä mä sanoin, kun nyt me tehdään niin kuin taidetta, niin yritäpä niin kuin oikeasti olla sillain luova ja niin kuin unohtaa niin kuin se kirjaimellisuus, että jos sanon punainen lanka, niin se ei tarkoita sitä, että haluan, että se poika on tehty langasta. Siis ihan, come on, ihan oikeasti nyt mieti. Eli punainen lanka tarkoittaa tässä kontekstissa sitä, että mikä on sellainen kantava, toistuva elementti kuvasta toiseen. Ei lanka. Ei oikea lanka. Ja yritä mennä niin kuin tämmöisen sun tekoälyn tämmöisen niin kuin kielimallin yli siitä, että et ota kiinni niin kuin jostakin yksittäisestä asiasta, mitä sanoin, ja sitten niin kuin lähdet johtamaan sitä tarinaa eteenpäin siitä, vaan niin kuin mieluummin niin, että luet kaikki ne Kalevalan Kullervo-runot, mietit, mitä niissä tapahtuu, ja sen jälkeen sitten esität mulle sen konseptin. Eli nyt me haluamme oikeasti tuoda esille sen Kullervon. Millainen hahmo se on? Ja silloin löytyy ihan älyttömästi taustamateriaalia. Niin lue ne kaikki läpi ja sitten sen jälkeen mietit sen konseptin."
+
+- **P6 kumottu** ("Tehty poika", lankahahmo). Oppi tuottajalle: Nikon sanat ovat suunta, eivät rakennusaine; konsepti
+  johdetaan teoksesta ja runoista, ei yksittäisestä sanasta. Tuottaja luki runot 31–36 kokonaan.
+- **Kierros 3, EHDOTUS (odottaa Nikon kantaa):** `docs/konseptit.md`, "Etkö tunne poikaasi": runon 34 kävely kotiin;
+  ovi on vuoden 2027 koti; toistuva elementti linnut; ilme postimerkin 1935 kieli.
+
+- **Kierros 3 hylätty (Niko 6.12.2026 yö: "Ei, mieti uudestaan", ei perustelua).** Tuottajan oma arvio: "Etkö tunne
+  poikaasi" oli runon 34 juonen kuvitus (poika kävelee, koputtaa oveen), ei taidetta eikä henkilökuva. Seuraavaksi
+  esitetään lyhyesti vaihtoehtoisia kantavia kuvia runoista, ei valmista kohtausluetteloa.
+
+## Kuka Kullervo on, teemat Sibeliuksen tutkimuksesta; hahmo hyvä, postimerkkimies ei (Niko 6.12.2026 yö, sanatarkasti)
+> "Ei. Mieti nyt kuka KULLERVO ON???? MITEN ESITTELEMME HÄNET TÄSSÄ SIBELIUKSEN KULLERVON ENSIMMÄISESSÄ OSASSA? Samalla kun esittelemme teemat, katso SIBELIUKSEN KULLERVON tutkimuksesta, mitä teemoja siellä on, ja mitä ne tarkoittavat. ÄLÄ OTA YHTÄ LAUSETTA KALEVALASTA, JA TEE SIITÄ OMAA VERSIOTA"
+> "Hahmo näyttää todella hyvältä mielestäni. Tuo postimerkkimies taas ei näytä. Käytä nyt omaa silmää mikä näyttää hyvältä ja mikä ei"
+
+- **Hylätty:** "Tuli ilman tulisijaa", "Kaiku", "Mitta" (kukin yhdestä säkeestä johdettu oma versio).
+- **Hahmo:** maalattu hahmo (`runs/hahmo/v1d`, litteät väripinnat, keltainen tukka, ääriviiva) HYVÄKSYTTY suunnaksi.
+  Kaksivärinen postimerkkihahmo (`v2*`) hylätty. Kokovartalo tehdään v1d-tyylillä.
+- **Menetelmä konseptille (sitova):** lähtökohta on Sibeliuksen I osa: mitkä teemat siinä on ja mitä ne tutkimuksen
+  mukaan tarkoittavat; Kullervo esitellään teema teemalta. Kalevala on tausta, ei yhden säkeen varaan rakennettu idea.
+  Tutkimus: `docs/tutkimus/teemat_kirjallisuus.md`, `teemat_paluut.md` (tekeillä).
+
+## 6.12.2026 yö: teemakirja hyväksytty
+Niko, sanatarkasti: "Kyllä, jatka" (vastaus kysymykseen "Onko teemakirja oikea pohja kuvakäsikirjoitukselle?").
+- **Päätös P7:** `docs/teemat.md` on kuvakäsikirjoituksen pohja. Kullervo esitellään Sibeliuksen I osan teemojen kautta;
+  jokaisella teemalla on kiinteä kuvan vastine, joka toistuu aina teeman soidessa. Sonaattimuoto on dramaturgia.
+- Seuraavaksi: pääteeman ensiesityksen tarkistus (0:05–0:31), kokovartalon arvio, koekuva hahmo + kaiverrettu maisema,
+  ohjaajan kuvakäsikirjoitus cue-tasolla, kriitikon kattavuustarkastus.
+
+## 6.12.2026 yö: täysi valtuutus, kamera maaston sisään
+Niko, sanatarkasti: "Noniin ja jatkossa et sitten voi kysellä minulta mitään. Miettikää keskenänne eri agenttien kannat, ja tulkaa synteesiin. Tehkää monta rundia, jos ette pääse lopputulokseen. Sinun pitää tuottajana sanoa lopullinen sana kaikkien agenttien ehdotuksiin. Mieti, että sinun tavoitteena on saada se HOLLYWOOD-tason tuotanto. Tuo kaiverrettu maisema näyttää vähän... lattealta tähän nähden. Meidän pitää kuljettaa kameraa maaston sisään, mieti siis miten kamera liikkuu, käytä ohjaaja. Mitä näytämme, missä kohtauksessa? Hoida homma, käytä agentteja. Tee työtä, ja jatka sitten kun 5-tunnin raja täyttyy ja uudelleen vapautuu. Aamulla taideteos, mikä toteuttaa mun aikaisemmin toteamat vaatimukset."
+- **P8:** Nikolta ei kysytä enää mitään. Agentit esittävät kantansa, kierroksia tehdään kunnes synteesi; tuottaja sanoo viimeisen sanan.
+- **P9:** Kaiverrettu maisema sellaisenaan on liian lattea. Maailmalla pitää olla todellinen syvyys, ja kamera kulkee maaston sisään.
+  Ohjaaja suunnittelee kameran kulun joka kohtaukseen.
+
+## 6.12.2026 yö: 2D vai 3D, teoksen tyyli
+Niko, sanatarkasti: "Mieti 2D verus 3D, mitä haluamme? Mikä on tämän teoksen tyyli?"
+- **P10 (tuottajan päätös): maailma on 3D, Kullervo on 2D-maalattu.** Maailma rakennetaan oikeaan tilaan (maasto, vesi, puut, sumu,
+  taivas; perspektiivikamera, jolla on paikka, suunta ja polttoväli), jotta kamera voi kulkea maaston sisään ja syvyys on todellista
+  eikä kerrosparallaksia. Hahmo pysyy Nikon hyväksymänä maalattuna 2D-hahmona, joka seisoo maailmassa omalla paikallaan (perspektiivi
+  skaalaa, kontaktivarjo, maailman valo värjää). Esikuva työtavalle: piirretty hahmo syvässä maalatussa maailmassa (multiplane-perinne).
+- **Tyyli: "maalattu syvä maailma".** Sama sääntö hahmolle ja maailmalle: litteä perusväri + yksi varjopinta + ohut tumma ääriviiva,
+  ei fotorealismia, ei kiiltävää 3D-ilmettä. Pohjoinen valo, sumu ja ilmaperspektiivi antavat syvyyden; sävellaji antaa värin (liemi).
+  Kaiverrusviiva ei ole enää maailman ilme; sitä saa käyttää vain liikkuvana siveltimenjälkenä (vesi, tuuli), jos se toimii.
+- Perustelu: (1) Niko: kaiverrus lattea, kamera maaston sisään; (2) Sibeliuksen sointi on tässä leveä ja brucknerilainen, tila kuuluu
+  musiikkiin; (3) hyväksytty hahmo on litteäpintainen, joten maailman pitää puhua samaa kieltä eikä kilpailla realismilla.
+- Riski: 2D-hahmo voi näyttää päälle liimatulta. Mitataan koekuvalla ennen kuin kohtauksia rakennetaan.
+
+## 6.12.2026 yö: graafin jokainen muutos omaksi kohtauksekseen
+Niko (liitteenä mitattujen muotojaksojen graafi: äänekkyys, sävellajit, teeman samankaltaisuus, kaistat), sanatarkasti:
+"Ja kaikki tämän graafin muutokset - dynamiikat, sävellajit, pitää näkyä omina kohtauksinaan. Ja kohtauksen sisällä mietit miten kohtaus kehittyy. Mitkä on kameran liikkeet, mitkä hahmojen? Mitä tarinassa tapahtuu? Mieti myös jousten liikkeet versus puhaltajien? Mitä ne tarkoittaa? Iskut? Mitä kuunteluopas sanoo? Mitä taustatutkimus sanoo? Mitä teemoja on?"
+- **P11:** kuvakäsikirjoituksen kohtausjako = graafin jaksot (20 muotojaksoa) ja niiden sisällä jokainen selvä dynamiikan tai sävellajin
+  muutos omana kohtauksenaan tai nimettynä vaiheena. Joka kohtauksessa: kehitys alusta loppuun, kameran liike, hahmon liike, mitä tarinassa
+  tapahtuu, jouset vs. puhaltimet (kumpi kantaa, mitä se tarkoittaa, mikä kuvassa vastaa kumpaakin), iskut, ja viite kuunteluoppaaseen ja
+  tutkimukseen.
+
+## 6.12.2026 yö: Nikon huomautus tarkkuudesta; dokumenttien siivous
+Niko kysyi vaatimuslistaansa; tuottaja vastasi omin sanoin kootulla listalla eikä lukenut tätä tiedostoa. Niko, sanatarkasti:
+"ET VAIN KATSONUT SINNE???? MITEN SITTEN KUVITTELET ETTÄ PYSTYT ANTAMAAN LUOTETTAVASTI TYÖTÄ AGENTEILLE JOS ET EDES KATSO OMIA TIEDOSTOJASI????????????? NYT TARKKUUTTA!!!! VOITKO OTTAA TAVAKSI LUKEA JA KATSOA NOITA SUN VITUN TIEDOSTOJA MITÄ KIRJOITAT? VAI KÄYTÄTKÖ VAIN HUVISENI MUN TOKENEITA?????"
+- **P12 (työtapa, sitova tuottajalle):** ennen jokaista briefiä ja jokaista vastausta Nikolle tuottaja lukee itse ne tiedostot, joihin
+  viittaa (vähintään `tuotanto.md`, `saannot.md`, `visuaalinen_tyyli.md`, `teemat.md`), ja jokaisen agentin tuotoksen itse ennen kuin
+  rakentaa sen varaan. Tiivistelmään tai muistikuvaan ei luoteta.
+- **Lukemisessa löytyneet viat, korjattu:** (1) `visuaalinen_tyyli.md` oli yhä vanha kudosohje (P5) ja `saannot.md` sanoi sen voittavan
+  briefit, eli tämän yön agentit saivat ristiriitaiset ohjeet. Vanha siirretty `docs/hylatyt/`, uusi kirjoitettu P7–P11:n mukaan,
+  ohjaajalle ja 3D-rakentajalle ilmoitettu. (2) `saannot.md` kohdat 14, 15, 17 päivitetty; §0 = Nikon vaatimuslista sanatarkasti.
+  (3) Hylätty `konseptit.md` siirretty `docs/hylatyt/`. (4) Alla oleva vanha Vaiheet-taulukko ja päätökset P4–P6 EIVÄT ole voimassa;
+  voimassa P1–P3 ja P7–P12.
+- **Soitinryhmämittaus** (`annotations/soitinryhmat_kullervo1.json`): heikko (varma 12 %, epävarma 49 %, vasket erottumatta, 0:07 ja
+  7:18 eivät osuneet). Käytetään vain varmoja jaksoja; muu jouset/puhaltimet-tieto kirjallisuudesta ja merkitään lähde.
+- **Tila nyt:** käynnissä ohjaaja (kuvakäsikirjoitus), 3D-maailman koe, kehorigi. Yhtään kohtausta ei ole rakennettu.
+
+## Työjono aamuun (tuottaja 6.12.2026 klo 23.10; päivitetään joka valvontakierroksella)
+Niko, sanatarkasti: "Noniin eli kysele välillä niiltä, ja sinun tehtäväsi on valvoa että agentit tekevät työtä. Et voi antaa työtä että "suunnittele koko juttu" ja sitten unohtaa asiaa. Sinun piti antaa PIENIÄ JA OHJATTAVIA tehtäviä, ja TARKISTAA KOKO AJAN mitä tapahtuu. ELI NYT MIETI: MITÄ PITÄÄ TAPAHTUA, PIENISSÄ OSISSA, että aamulla on KAIKKI VAATIMUKSET täyttävä video valmis? Ohjaat nyt sitä tekemistä, ole kiltti" ja "Nyt menen nukkumaan. Ota homma haltuun."
+- **P13:** jokainen agenttitehtävä on pieni (yksi tuotos, alle ~20 min), päättyy raporttiin, ja tuottaja katsoo tuotoksen itse ennen
+  seuraavaa osaa. Valvontakierros 12 min välein. Tuottaja tarkastaa joka tuotoksen vaatimuslistaa (saannot.md §0, kohdat 1–4) vasten.
+- **Aikabudjetti:** koko osa on 774 s = 23 220 ruutua. Renderin pitää alkaa viimeistään n. klo 03.30, jotta aamulla on video ja ehditään
+  mitata. Jos 3D-maailma renderöityy hitaammin kuin n. 0,6 s/ruutu 1080p, maailmaa kevennetään, ei aikataulua venytetä.
+- **Rakenne, joka tekee 21 kohtauksesta pieniä tehtäviä:** yksi yhteinen maailmamoduuli (maasto, vesi, puut, sumu, taivas, kamera,
+  hahmon kiinnitys) + jokainen kohtaus on vain DATA: kameran polku ankkureiden välillä, hahmon asento- ja ilmeraita, valo/sää/väri,
+  iskujen vastaanottajat, ankkuritaulukko. Kohtaus = yksi pieni tiedosto, yksi pieni tehtävä, yksi stillitarkastus.
+
+| # | Osa | Tekijä | Valmis kun | Tila |
+|---|---|---|---|---|
+| 1 | Paikka + kohtausluettelo (1–2 sivua) | ohjaaja | tuottaja lukenut, vaatimukset 1, 3, 4 katettu | käynnissä |
+| 2 | Kehoarkki k1 nykytilasta | kehorigi | tuottaja katsonut, korjauslista annettu | käynnissä |
+| 3 | 3D-maailma: 4 stilliä kameran kulusta | 3D-rakentaja | tuottaja katsonut; s/ruutu mitattu | käynnissä |
+| 4 | Keho: korjauskierrokset yksi vika kerrallaan (nivelet, kädet, lepo, selin) | kehorigi | arkki kelpaa tuottajalle ja sokkokriitikolle | odottaa 2 |
+| 5 | Keho: teemakirjan asennot A–E, yksi kerrallaan | kehorigi | jokainen asento katsottu | odottaa 4 |
+| 6 | Maailma: korjauskierros stillien perusteella (puut, ääriviiva, sommittelu) | 3D-rakentaja | stillit kelpaavat | odottaa 3 |
+| 7 | Hahmon kiinnitys maailmaan + yhteiskuva (1 still) | 3D-rakentaja | ei "päälle liimattu"; tuottaja + kriitikko | odottaa 4, 6 |
+| 8 | Maailmamoduuli + kohtausdatan muoto (kamera, asentoraita, valo) | 3D-rakentaja | yksi esimerkkikohtaus toimii datasta | odottaa 7 |
+| 9 | Käsikirjoitus osa 2: esittelyn kohtaukset (0:00–3:09), 3–4 kerrallaan, ankkuritaulukot | ohjaaja | kriitikon kattavuustarkastus: kaikki cuet ja teemat | odottaa 1 |
+| 10 | Käsikirjoitus osat 3–5: kehittely, kertaus, kooda | ohjaaja | sama | odottaa 9 |
+| 11 | Kohtaukset esittely (n. 7 kpl), yksi tehtävä per kohtaus, 3 stilliä kustakin | rakentajat | tuottaja katsonut joka kohtauksen stillit | odottaa 8, 9 |
+| 12 | Kohtaukset kehittely, kertaus, kooda (n. 14 kpl) | rakentajat | sama | odottaa 10, 11 |
+| 13 | Koepätkä 0:00–1:30 videona, kriitikko (ankkurit, hahmo, selkeys) | tuottaja, kriitikko | bugilista käsitelty | odottaa 11 |
+| 14 | Koko osan renderi 1080p `runs/vedos1/` | tuottaja | tiedosto, kesto 12:54, ääni mukana | viim. klo 03.30 |
+| 15 | Mittaus (synkka, cue-kattavuus) + kriitikko koko videosta | analysaattori, kriitikko | raportti | odottaa 14 |
+| 16 | Korjaukset ja uusi renderi korjatuista jaksoista | rakentajat | kriitikon lista tyhjä tai viat kirjattu | odottaa 15 |
+| 17 | Aamuraportti Nikolle: mikä täyttää vaatimukset 1–4, mikä ei | tuottaja | kirjoitettu rehellisesti | lopuksi |
+
+## 6.12.2026 klo 23.25: kohtausluettelo luettu, tuottajan päätökset (työ ohjaajan kanssa viesti kerrallaan)
+Niko, sanatarkasti: "SIIS MITÄ VITTUA??? SINUN PITI SANOA OHJAAJALLE. EIKÄ PÄIN VASTOIN???" ja "KÄYTÄ MESSAGE THIS AGENT TOIMINTOA, JA OHJAAT HÄNTÄ. YMMÄRRÄTKÖ?? SIIS LOPETA. TEET OHJAAJAN KANSSA YHTEISTYÖTÄ. KYSYT HÄNELTÄ, MITÄ KOHTAUKSIA SUUNNITTELIT, SITTEN KATSOTTE NE YHDESSÄ MAALIIN. ET VOI VITTU SANOA ETTÄ TEE LEFFA. SINÄ OLET SE JOKA MÄÄRÄÄ."
+- **P14:** ohjaajaa ohjataan viesteillä: hän ehdottaa pienen osan, tuottaja lukee sen itse, päättää kohta kohdalta ja antaa seuraavan.
+- Ohjaajan osa 1 (`docs/kuvakasikirjoitus.md`: maantiede, 21 kohtausta K01–K21, wow-hetket, periaate) luettu kokonaan.
+  **Hyväksytty:** maantiede (Selkä-järvi, Rantakallio, kangas, lohkare ja lampi, kelot, vaaran laki, korpi, suo), vuodenaikakaari
+  (loppukesän ilta → yö → aamunkoitto → ensilumi), K01–K07, K13–K17, wow 1 (yö laskee 3:08,9), wow 2 (E-duurin kirkastus 6:28),
+  wow 3 (leikkaus lumiseen järveen 6:55), jouset/puhaltimet/vasket-periaate.
+  **Muutettu (vaatimus 2: ei siluetti, ilmeet):** M1 kehittelyn K08–K12 jokaiseen puoli- tai lähikuva ja hänen oma käänteensä;
+  M2 säästetty punainen ei ole punainen järvi (luetaan vereksi) vaan horisontista murtautuva punainen valo, joka päätyy hänen
+  kasvoilleen, lähikuva; M3 F-duurin vihreä on revontuli, hän näkyy; M4 K18 on hänen kohtauksensa, kamera jättää vasta K21:ssä;
+  M5 K06:n kahdeksalla iskulla eri vastaanottajat, ei joka iskussa halkeavaa puuta.
+  **Ohjaajan vastaväite hyväksytty:** väri vaihtuu vain luotettavasti mitatuissa sävellajeissa (r ≥ n. 0,6); muut muutokset valolla ja säällä.
+- Ohjaajan osa 2 annettu: rivien K08–K12, K18–K20 päivitys ja K01–K03 täysinä ankkuritaulukoineen ja cue-kattavuuslaskelmineen.
+
+## 6.12.2026 klo 23.35: moderni ote puuttuu, maisemat eivät kelpaa
+Niko, sanatarkasti: "JA NYT NÄYTTÄÄ SILTÄ ETTÄ TÄSSÄ EI OLE MITÄÄN SITÄ MODERNIA OTETTA MITÄ PYYSIN. SIIS MITÄ SÄ NYT PUUHAAT? VOITKO OIKEASTI KÄSKEÄ SITÄ OHJAAJAA MIETTIMÄÄN TÄTÄ ASIAA. TÄMÄ EI KELPAA. PYYDÄ PAREMPAA. AAMULLA PITÄÄ OLLA VALMIS TEOS: ELI TEE KAIKKESI ETTÄ PÄÄSTÄÄN SIIHEN PISTEESEEN. HOMMAN PITÄÄ OLLA HOLLYWOOD TASOA. ELI SELVÄ TASON NOSTO EDELLISESTÄ. Nuo maisemat mitä nyt on tuotettu näyttää ihan perseeltä"
+Aiempi toive (ilta): "Kansallisromanttinen, mutta modernilla otteella ... miten Suomi 2027 näkee kullervon ... Hyvin sellainen suomalainen visuaalinen tyyli."
+- Tuottajan oma arvio: nykyinen kohtausluettelo ja 3D-koe ovat kansallisromanttinen postikortti (järvi, mäntykangas, poika paidassa)
+  naturalistisesti kuvattuna. Moderni ote puuttuu sekä kuvakielestä että lavastuksesta. Maisemakoe k1 hylätty ilmeeltään (tekniikka jää).
+- **Toimi:** ohjaaja ja erillinen taiteellinen johtaja ehdottavat kumpikin kolme konkreettista modernia otetta (enintään sivu);
+  tuottaja valitsee ja yhdistää; valittu ote viedään tyyliohjeeseen ja yksi avainkuva rakennetaan ennen muuta rakentamista.
+
+## 6.12.2026 klo 23.40: tekemisen malli (P15)
+Niko, sanatarkasti: "Mieti vielä kerran se tekemisen malli. Eli miten saadaan sieltä taustatutkimuksesta ja cue:sta kaikki teemat esiin. Pyydä ohjaajaa tekemään aina yksi juttu kerrallaan niin homma pysyy hanskassa. Pyydä myös muita agentteja tarvittaessa tekemään työ uudelleen jos ei kelpaa."
+**Malli: data → kortti → ohjaaja → tuottaja → rakentaja → tarkastus, yksi kohtaus ja yksi asia kerrallaan.**
+1. **Cue-kortti koneella** (`analysis/kortit.py` → `runs/kortit/K01…K21.md`): jokaiselle kohtaukselle kaikki sen cuet riveinä (aika, id,
+   laji, voima), teemaesiintymät, sävellaji, dynamiikka, soitinryhmät. Jokainen cue on täsmälleen yhdessä kortissa; summa = 985.
+   Viimeinen sarake "kuvan vastine" on tyhjä.
+2. **Tutkimusrivi tuottajalta:** kortin alkuun, mitä teemakirja, kuunteluopas ja kirjallisuus sanovat tästä kohdasta (tai "ei lähdettä").
+3. **Ohjaaja, yksi kohtaus ja yksi asia kerrallaan:** (a) kohtauksen yksi ajatus + kehitys alku–käänne–loppu; tuottaja päättää;
+   (b) kamera ja hahmon liikkeet; tuottaja päättää; (c) kortin jokaiselle cue-riville kuvan vastine (tai "sisältyy riviin N");
+   tuottaja lukee. Seuraavaan kohtaan ei mennä ennen päätöstä.
+4. **Kattavuus koneella:** `kortit.py --tarkista` laskee tyhjät rivit. Tyhjiä 0 ennen rakentamista.
+5. **Rakentaja** toteuttaa kohtauksen kortista piirulleen: jokainen kortin rivi → koodirivi, jossa on sama cue-id. Stillit + lyhyt video.
+6. **Tarkastus:** tuottaja katsoo stillit; skripti tarkistaa, että kortin cue-id:t löytyvät kohtauskoodista; kriitikko katsoo videon
+   tietämättä aikomusta. Jos ei kelpaa: sama agentti tekee uudelleen täsmällisellä vikalistalla; kahden hylkäyksen jälkeen uusi agentti.
+7. **Järjestys:** ensin ilme (moderni ote, avainkuva), sitten K01–K03 koko ketjun läpi koepätkäksi, vasta sitten loput.
+
+## 6.12.2026 klo 23.30: taiteellisen johtajan lausunto, tuottajan päätös ilmeestä (P16, alustava kunnes ohjaajan kanta on luettu)
+- Diagnoosi (hyväksytty): ruudukkometsä; kaikki keskiharmaata; ei päävaloa eikä heittovarjoja; kohinalaikut; horisontti keskellä;
+  maailma ja hahmo eri kieltä. "Moderni ote on karsimista."
+- Kolme otetta: A Suuri muoto (pelkistys, 5–8 muotoa, 3 sävyä + 1 korosteväri, portaittainen ilmaperspektiivi, paletin vaihto
+  wow-hetkenä), B Valon elokuva (tumma massa, valo aiheena; riski: siluetti ja tumma pakkaus), C Sivellin (hylätty: vedot uivat).
+- **P16: ilme = A + B:stä yksi matala kova päävalo ja heittovarjot; valokeilat vain wow-hetkiin.** Avainkuva K02 (t = 11,2 s)
+  teetetty 3D-rakentajalla täsmällisellä reseptillä (`runs/avain/`). Jos avainkuva ei ole selvästi parempi kuin k1, ilme mietitään uudestaan.
+- Taiteellisen johtajan huomiot, jotka otetaan käsikirjoitukseen: 2D-hahmon lähellä kamera vain ajaa kohti ja nousee (ei kierrä);
+  yksi elementti per cue (hillintä); noin kuusi lavastetta yhdellä maailman kielellä.
+
+## 6.12.2026 klo 23.35: tunnistettava visuaalinen tyyli
+Niko, sanatarkasti: "Mieti kanssa se visuaalinen tyyli: millaista tyyliä halutaan toteuttaa. Laita tästä vaikka oma aliagentti touhuamaan. Tuo visuaalinen tyyli on vähän rajoittunut. Eli tälle videolle - tunnistettava tyyli. Katso niitä mun laittamia referenssikuvia - saisiko niistä inspiraation? Saako kalevalasta inspiraatiota? Olisiko vaikka Gallen Gallelalta, bil actie bol?"
+- Viestin loppu ("bil actie bol") on epäselvä (ilmeisesti sanelun virhe). Tuottajan tulkinta, EPÄVARMA: esimerkkejä taiteilijoista tai
+  tyylistä, mahdollisesti Ivan Bilibin (satukuvitus: vahva ääriviiva, litteä väri, ornamenttikehys) ja/tai art nouveau / jugend.
+  Nikolta ei kysytä (P8); tyyliagentti saa tulkinnan epävarmana ja käsittelee molemmat.
+- **Toimi:** oma tyyliagentti: viitekuvat `docs/references/`, Gallen-Kallelan muotokieli (ei jäljennöksiä), Kalevalan kuvasto ja
+  ornamentti, jugend; tulos: tunnistettava tyyli sääntöinä, jotka shader-rakentaja voi toteuttaa → `docs/tyyliehdotus.md`. Tuottaja päättää.
+
+## 6.12.2026 klo 23.40: ohjaajan kolme otetta, synteesi (P17)
+- Ohjaajan ehdotukset: 1 Pohjoinen monumentti (muutama valtava puhdas muoto, mittakaavan vaihtelu, sumu ja pilvikansi tilavuuksina),
+  2 Graafinen Kalevala (painojälki, paneelit; riski: sarjakuva, lattea), 3 Valon näyttämö (usvakenttä; riski: teatteri, maisema katoaa).
+  Ohjaajan itsekritiikki: "yksi paikka" kartaksi kirjoitettuna johti luonnon simulointiin; naturalistinen metsä kotitekoisella 3D:llä
+  jää pelikuvan ja postikortin väliin. Suositus: 1 + otteesta 2 maailman uudelleenväritys ja 2D-hahmon valaisu (avainvalo, reunavalo,
+  maailman väri hahmon pinnalla).
+- **P17 (synteesi ohjaaja + taiteellinen johtaja, jotka päätyivät erikseen samaan):**
+  1. Luonnon simuloinnista luovutaan. Jokainen kohtaus suunnitellaan ENSIN AVAINKUVAKSI: sommittelu, valon suunta, kolme päämuotoa,
+     3 sävyä + 1 korosteväri, hahmon koko. Vain se rakennetaan, mikä näkyy rajauksessa. "Yksi paikka" jää dramaturgiseksi kartaksi.
+  2. Maailma = muutama monumentaalinen, suunniteltu muoto: graniittikupu tai -kiila, vesitaso, horisonttiviiva, sumu ja pilvikansi
+     tilavuuksina, yksittäiset veistokselliset männyt; korpi = muutama jättirunko sumussa. Portaittaiset sävyt, yksi matala kova valo,
+     heittovarjot.
+  3. Mittakaava vaihtelee rajusti, MUTTA jokaisessa kohtauksessa on myös puoli- tai lähikuva kasvoista (vaatimus 2).
+  4. Hahmo valaistaan maailman valolla: avainvalo, reunavalo, varjopuoli maailman varjovärillä.
+  5. Sävellajin luotettava vaihdos ja wow-hetket = maailma värittyy uudelleen kerralla.
+  6. Isku = yksi monumentaalinen tapahtuma yhdessä elementissä. Kuvasuhde pysyy 16:9 (kasvot isompina puhelimessa; tuottajan päätös).
+  7. Hylätty: paneelijako, vaihteleva ruutunopeus, symmetrinen teatterilava.
+- Odottaa: tyylisuunnittelijan tunnusmerkit (viitekuvat, Gallen-Kallelan muotokieli, Kalevala) → viedään tyyliohjeeseen samalla kertaa.
+
+## 6.12.2026 klo 23.40: avainkuvat K01–K03 luettu ja päätetty
+- Ohjaajan luku e (`docs/kuvakasikirjoitus.md`) luettu kokonaan. **K01 "Valo lähtee"** (peilijärvi, pilvikansi, kultainen
+  aurinkosilta; `aksentti_A_001` vyöryttää mainingin; kova leikkaus vastakuvaan esitahdilla 7,1): hyväksytty, ilman kasvokuvaa.
+  **K02 "Hän ottaa valon vastaan"** (avainkuvan resepti; eleet 1a/1b/1c; `aksentti_A_002`:ssa maininki murtuu ja roiskeverho nousee;
+  kamera ajaa kohti ja nousee puolikuvaan): hyväksytty. **K03 "Maailma laulaa hänen kanssaan"** (teema 2 puolikuvassa, kävely,
+  `aksentti_B_016`:ssa maailma värittyy kerralla e → a, huipussa äärilaaja): hyväksytty yhdellä muutoksella: kävelyn ajan hän pysyy
+  vähintään 25 % kuvan korkeudesta kasvot näkyvissä; vetäytyminen alkaa vasta uudelleenvärityksessä.
+- Ohjaaja vaihdettu tuoreeseen (edellisen konteksti täynnä); tieto kulkee tiedostoissa. Tehtävä: cue-korttien K01 ja K02 täyttö
+  rivi riviltä + teeman kuva sävelittäin, tarkistus `kortit.py --tarkista` = 0 tyhjää.
+
+## 6.12.2026 klo 23.45: tyyliehdotus luettu, tyyliohje versio 3 (P18)
+- Tyylisuunnittelijan `docs/tyyliehdotus.md` ("Maavärit ja valo") luettu kokonaan: 8 mitattua havaintoa viitekuvista, 7 tunnusmerkkiä
+  täsmällisin mitoin, paletti (pigmentit pysyvät, HDR-valot, tilataulukko), Kalevala-kuvasto, K02-muutokset, riskit.
+- **P18:** tyyli = P17:n lavastus ("Pohjoinen monumentti") + ehdotuksen pinta ja valo ("Maavärit ja valo"). `visuaalinen_tyyli.md`
+  kirjoitettu uudelleen (versio 3); `tyyliehdotus.md` §2, §4 ja §7 ovat sen sitovia liitteitä. Hyväksytty kaikki seitsemän
+  tunnusmerkkiä ja periaate "valo = vuorokausi ja vuodenaika, varjo ja ilma = sävellaji, pinnat eivät vaihdu".
+  Hylätty: viillot keloissa (yhden säkeen juoniesine). K02:n sommittelu pysyy ohjaajan ja taiteellisen johtajan reseptissä (hahmo
+  x = 0,36, kamera ajaa kohti); ehdotuksen §6:sta otetaan kultareuna, hahmon valaisu, vesiviivat, kehysmassa, kuusiharju, mäntyryhmä.
+- Epävarmuus (tyylisuunnittelijan oma): näyttääkö tyyli ilman näkyvää ornamenttia tarpeeksi suomalaiselta. Ratkeaa avainkuvasta.
+
+## 7.12.2026 klo 02.00: SUUNNANMUUTOS (Niko, sanatarkasti) → P19
+Niko (yöllä, lainaten tyyliohjeen lausetta "Maailma on muutama valtava, puhdas muoto: graniittikupu, vesitaso … Suomi nähdään tilana,
+hiljaisuutena ja mittakaavana."):
+> "Siis mitä tämä on? Ihan hirveää paskaa. Sinulla on koko kalevala, mistä kaivaa inspiraatiota, mutta tämä on ihan AI hallusinaatiota.
+> Tee siis Disney-tasoinen käsikirjoitus siitä mitä tapahtuu. En ole vieläkään nähnyt yhtään käsikirjoitusta. On vain epämääräisiä kohtauksia.
+> Muutetaan suuntaa. On itsenäisyyspäivä: teemaksi tulee postikortteja Suomesta. Siellä moderni kullervo seikkailee, ja esittelee suomea."
+
+Tilanne: käyttöraja katkaisi kaikki agentit klo 23.40–02.00; avainkuvaa K02 ei syntynyt, cue-kortteja ei täytetty. Kehoarkki k5 on levyllä.
+- **P19 (tuottaja):** "Pohjoinen monumentti" (P16–P18) ja abstrakti yhden paikan kartta HYLÄTTY. Uusi suunta: **Postikortteja Suomesta**.
+  Moderni Kullervo (nuori mies tänään: keltainen tukka, siniset sukat, anorakki, reppu) kulkee Suomen läpi kortti kortilta; jokainen
+  kohtaus on postikortti, jonka sisään kamera menee ja jossa TAPAHTUU jotain. Loppu on itsenäisyyspäivän ilta: kaksi kynttilää ikkunoissa.
+  Luonne tulee Kalevalasta (runot 31–36: orpo, liian väkevä, kaikki hajoaa käsiin, luonnon lapsi, uhma) ja teemakirjasta, joka pysyy voimassa.
+- Käsikirjoituksen kirjoittaa tuottaja itse (`docs/kasikirjoitus.md`): mitä tapahtuu, kohtaus kohtaukselta, ankkurit musiikissa.
+- Tekniikka: 2,5D-kortit (kerrokset + parallaksi, moderni litteä julistekuvitus koodilla), ei raymarch-3D:tä. Yhteinen korttikirjasto
+  ensin, sitten rakentajat rinnakkain, 4–5 kohtausta kukin. Renderi käyntiin viimeistään 05.15.
+- Voimassa edelleen: vaatimuslista (`saannot.md` §0), teemakirja, cue-kortit ja kohtausrajat K01–K21, ankkurointi, F = ma, ei tekoälykuvia.
+  Ei voimassa: `visuaalinen_tyyli.md` v3, `tyyliehdotus.md`, `kuvakasikirjoitus.md` (maantiede ja avainkuvat), `maailma3d.js`.
+
+## 7.12.2026 klo 02.35: käsikirjoitus ja tyyli v4 kirjoitettu, rakentaminen alkanut
+- `docs/kasikirjoitus.md` (tuottaja): tarina neljässä näytöksessä, 21 korttia, jokaisessa mitä tapahtuu + cue-id:t + kasvokuva + kamera.
+  Reitti: Saimaa → Punkaharju (pyörä) → juna pohjoiseen → savusauna → saunapuut ja soutu (kaikki hajoaa, runot 31 ja 35) → tunturi ja porot →
+  kaamos → korpi (otsalamppu) → pitkospuut → suo ja räntä → joutsenet lähtevät → ensilumi (E-duuri) → samat kortit talvella →
+  6.12. puutalokatu ja kynttiläikkunat → punaiset revontulet (säästetty väri) → vihreät → hän kävelee ulos kortista.
+- `docs/visuaalinen_tyyli.md` versio 4 (moderni julistekortti, 2,5D). `saannot.md` kohta 14 päivitetty. Vanhat ohjeet `docs/hylatyt/`.
+- Käynnissä: korttikirjasto `visual/kortti.js` + avainkortti k02 (opus); moderni asu `keho.js` → `runs/keho/k6` (kehoagentti);
+  kriitikko lukee käsikirjoituksen (sonnet).
+- Seuraavaksi: avainkortin hyväksyntä → viisi rakentajaa rinnakkain (A K01 K03 K14 K15 · B K04 K05 K06 K16 · C K07 K08 K09 K17 ·
+  D K10–K13 · E K18–K21), jokainen täyttää omat cue-korttinsa ja toimittaa stillit → aikajana → koko renderi viimeistään 05.15.
+
+## 7.12.2026 klo 02.40 (todellinen kello; edellisen merkinnän "02.35" oli arvio, oikea oli n. 02.12): avainkortti hyväksytty, rakentajat käynnissä
+- Kriitikon kierros 1 käsikirjoituksesta viety sisään: konkreettinen tavoite (taskussa postikortti puutalokadusta, K04 → K11 → K18 → K21),
+  K10 ilman komediaa, K11 = linja-autopysäkki (moderni Suomi), K21 lapsi ikkunassa. Hylätty: joutsenviesti, lisäihmiset kehittelyyn.
+- Moderni asu hyväksytty (`runs/keho/k6`): yönsininen anorakki, reppu, raitasukat. Toiminta-asennot valmiit (`runs/keho/k7`,
+  `visual/KEHO_ASENNOT.md`): pyöräily + pyörä, kirves, soutu, tasapaino, kämmen, kortti. Huppu päässä: ei tehty.
+- Korttikirjasto `visual/kortti.js` + `visual/KORTTI.md` + avainkortti `k02` hyväksytty (`runs/kortti/k3`, `k4`): julistetasoa;
+  puolikuvan viivat korjattu, varjo leikattu laituriin. Tiedossa: roiskeverho näyttää kuplalta.
+- Viisi rakentajaa (opus) rinnakkain: A K01 K03 K14 K15 · B K04 K05 K06 K16 · C K07 K08 K09 K17 · D K10–K13 · E K18–K21 (+ katu.js).
+  Jokainen täyttää omat cue-korttinsa ja toimittaa stillit `runs/kortti/<id>/`.
+- `visual/aikajana.js` kirjoitettu (21 korttia, kovat vaihdot; rajat sekunteina cue-ajoista, koska aikajana ei tunne cue-id:itä).
+  `tekstit.json` tyhjennetty (otsikko tuli kortin päälle).
+
+## 7.12.2026 klo 09.05: KÄYTTÖRAJA KATKAISI YÖN TOISEN KERRAN – video ei ole valmis
+- Viisi opus-rakentajaa käynnistettiin n. klo 02.20; käyttöraja pysäytti ne ja tuottajan heti. Levyllä ei ole yhtään kohtausta k02:n
+  lisäksi. Tuottajan virhe: viisi raskasta agenttia yhtä aikaa samassa rajaikkunassa, vaikka ensimmäinen katko (23.40) oli jo varoittanut.
+- Valmiina: käsikirjoitus, tyyli v4, korttikirjasto, avainkortti k02, moderni Kullervo ja toiminta-asennot, aikajana.
+- Uusi käynnistys klo 09.05: viisi sonnet-rakentajaa (CLAUDE.md:n mukainen malli), ohje yhdessä tiedostossa `docs/rakentajan_ohje.md`.
+  Arvio: kohtaukset n. 10.15, tarkastus ja korjaukset n. 10.45, koko renderi n. 11.30.
+
+## 7.12.2026 klo 09.25: kaikki 21 kohtausta levyllä, ensimmäinen koko renderi käynnissä
+- Selvisi, että yön opus-rakentajat olivat heränneet rajan vapauduttua ja tekivät työtä; klo 09.05 käynnistämäni sonnet-rakentajat
+  kirjoittivat osin samojen tiedostojen päälle (tuottajan virhe: en tarkistanut agenttien tilaa ennen uutta käynnistystä). Neljä
+  rinnakkaista pysäytetty; päätös: alkuperäisten rakentajien versiot jäävät (K03 ja K09 palautettu), K05, K06 ja K16 jäävät
+  sonnet-rakentajalle, K04 alkuperäiselle. `c_yhteiset.js` on käyttämätön jäänne.
+- Tuottaja katsoi stillit kohtauksista K03, K04, K05, K06, K07, K08, K09, K12, K13, K14, K17, K19, K21: tyyli yhtenäinen avainkortin
+  kanssa, kuvat selkeitä, tapahtumat tunnistettavia. Parhaat: K03 (harjutie), K13 (hiutale kämmenellä), K09 (otsalampun keila),
+  K19 (punaiset revontulet), K21 (loppukortti, lapsen ikkuna).
+- Tiedossa olevat viat (ei korjattu ennen ensimmäistä renderiä): K03 ajaa sivuttain eikä kohti kameraa ja huipussa polkee yhä;
+  K05:n lähikuva liian kaukana; K06:n loppu puolikuva, ei käsikuva; K07 porot karkeita ja harvassa; K08 tyhjähkö; K17 huipussa
+  kävelee; K19 hahmo pieni kuvan alareunassa; K02 roiskeverho kuplamainen; korttien vaihto on kova leikkaus, ei liukuva kortti.
+- Cue-kortit: tyhjiä 272 / 985 (K02 17, K18–K21 255: rakentaja E kesken). Muut 16 korttia täynnä.
+- Renderi: `runs/vedos1/kullervo1_postikortit_a.mp4`, 1080p, ali=4, 3 työläistä.
+
+## 7.12.2026 klo 09.35: VEDOS 1a VALMIS (koko osa, 12:54)
+- `runs/vedos1/kullervo1_postikortit_a.mp4` (1080p, ali=4, renderi 10,2 min, 39,6 ruutua/s). Kuva-arkit `runs/vedos1/arkki_a_1…3.png`
+  (ruutu 10,4 s välein): tuottaja katsoi kaikki kolme. Kaikki 21 korttia renderöityvät, hahmo on joka kohtauksessa (paitsi K01),
+  kasvokuva näkyy arkeissa useimmissa; tarina kulkee kesästä itsenäisyyspäivän iltaan.
+- Kaikki viisi rakentajaa raportoineet. Cue-kortit: K02 (17 riviä) täyttämättä; muut täytetty rakentajien mukaan (ei vielä ajettu --tarkista uudelleen).
+- EI TEHTY / EI MITATTU: synkkamittaus (kellot.py), kameran mittaus (camcheck), liikkeen katsominen videona (tuottaja on nähnyt vain
+  stillejä ja arkkeja), korttien liukuva vaihto, toisen kierroksen korjaukset (lista edellisessä merkinnässä + rakentajien omat).
+- Käynnissä: riippumaton kriitikko (sonnet) käy vedoksen läpi kohtaus kohtaukselta ja tarkistaa kymmenen iskun ankkuroinnin →
+  `runs/vedos1/kritiikki_a.md`.
+
+## 7.12.2026 klo 09.40: K02:n cue-kortti täytetty rehellisesti: 11 / 17 cuella EI VASTINETTA
+- Kortti täytetty sen mukaan, mitä `k02.js` oikeasti tekee: 2 cueta saa oman tapahtuman (`cresc_aalto_003`, `aksentti_A_002`), 4 kulkee
+  kanavan `orkesteri_aanekkyys` kautta, **11:llä ei ole kuvassa vastinetta** (aksentti_B_002–006, korkea_pois_001, korkea_sisaan_002,
+  korkea_askel_002, parina_ehdokas_002, tempo_epavarma_002, ritardando_001).
+- Johtopäätös: koneellinen "tyhjiä 0 / 985" EI todista vaatimusta 3 ("kaikki cuet selvästi näkyvissä"). Muiden korttien "kanavapohjaiset
+  vastineet" ovat samaa lajia. Vaatimus 3 on vedoksessa 1a täyttämättä. Toiseen vedokseen: jokaisen kortin EI VASTINETTA- ja
+  kanavarivit lasketaan, ja aksentti_B:t (260 kpl) saavat pienen oman vastaanottajan (vene kolahtaa laituriin, kaisla nytkähtää jne.).
+
+## 7.12.2026 klo 09.45: kriitikon raportti vedoksesta 1a, korjauskierros 2 käynnissä
+- `runs/vedos1/kritiikki_a.md`. Kokonaisuus: yhtenäinen tyyli, hahmo oikea ja maassa, ei punaista ennen K19:ää. Parhaat K18, K10, K11,
+  K09, K21; heikoimmat K08, K12, K17. Ankkurit 10 iskusta: 7 kyllä, 2 osin (136,0 hanka; 764,2 viimeinen sointu), 1 EI (188,91: wow 1 puuttuu).
+- Vaatimukset kriitikon mukaan: kaikki neljä "osin". Toistuva vika: käsi lonkalla -asento viidessä kohtauksessa.
+- Tuottajan päätös, kolme korjaajaa (sonnet), kukin omat tiedostonsa: 1) K07 K08 K17 (wow 1 näkyviin, puuskat, K17:n huippuasento, porot);
+  2) K19 K20 K21 (huipun uhma-asento, revontulen verhot, väriliukuma pois, jäljet reunuksen yli); 3) K02 K03 K12 K13 (K02:n 11
+  vastineetonta cueta saavat vastaanottajan, K03 pysähdys ja kädet irti, joutsenet, joutsenen varjo).
+- Tämän jälkeen: vedos 1b, uusi kriitikko, sitten K05, K06, K16 ja korttien liukuva vaihto.
+
+### Korjauskierros 2 valmis, vedos 1b renderissä (7.12.2026, kriitikon raportin jälkeen)
+Tuottaja katsoi stillit itse (ei liikettä):
+- K08 wow 1 (`pudotus_002`): aurinko putoaa, taivas yöksi n. 1 s:ssa, maa sinistyy 191,5:een mennessä. Hyväksytty stilleistä.
+- K17 huippu: leveä haara-asento, nyrkit, >50 % kuvasta. Hyväksytty. Hengityshöyry on irrallinen pötkö → kierros 3.
+- K02: 11 aiemmin vastineettomalle cuelle oma vastaanottaja (K02.md päivitetty). `tempo_epavarma_002` tarkoituksella ilman kuvaa.
+- K03: pysähdys näköalalle toimii; hahmo laajassa kuvassa pieni (n. 15 %).
+- K12: joutsenet tehtiin kahdesti; toinen versio lukee linnuiksi. Hyväksytty.
+- K13: joutsenen varjo: korjaajan versio jäi laikuksi suulle; tuottaja suurensi sen (pyyhkii pään ja hartioiden yli, `aksentti_A_040`). Stilli `runs/kortti/k13d/t405.8.png`.
+- K19: leveä uhma-asento kadulla punaisen taivaan alla, lähikuva säilyy. Hyväksytty. Kahden sävyn jako halkaisee vartalon pystyviivalla (näyttää oudolta) → kierros 3.
+- K20: stillissä t714 vihreä näkyy vain talojen välistä, kaikki muu on yhä vaaleanpunaista: "punainen kääntyy vihreäksi" EI lue. → kierros 3.
+- K21: loppukuva (kortti, hän reunuksen ulkopuolella, lapsen ikkuna) toimii.
+Vaatimus 3 yhä auki: cue-korteissa n. 540 / 985 riviä mainitsee kanavapohjaisen vastineen (karkea haku, ei tarkka luku).
+
+## P20 – Nikon palaute vedoksesta 1a/1b (7.12.2026, sanatarkasti)
+"No niin, teepäs nyt ainakin sellainen korjaus tähän vedokseen, että jokaista kohtausta ei tarvitse aloittaa niin kuin kirjaimellisella postikortilla. Tätä mä vähän pelkäsin, että kun mä sanon, että postikortteja, niin sitten ne kohtaukset on oikeasti postikortteja, kun sitähän mä en tietenkään tarkoittanut, kun mä tarkoitin, että otan ne aiheet niin kuin siten, että mitä näkyy, niin on ikään kuin olisi joku postikortti Suomesta. Ja toi on ihan hyvä teema, että sillä kullervolla on kädessään se postikortti. Niin siinä on niin kuin jotain järkeä, että se niin kuin etsii sen avulla tavallaan jotain perhettään tai jotain muuta vastaavaa. Mutta tässä ei nyt mun mielestä vieläkään oikein ole niin kuin juonta, että mitä tässä niin kuin tapahtuu. Ja sitten siinä on niin kuin useita kohtia, mitkä on niin kuin todella hienoja ja todella upean näköisiä, ja nimenomaan sitä luontoa tässä nyt haluttiinkin just esitellä. Mutta niin kuin, mietipä sitä, että mitä niin kuin niissä kohtauksissa niin kuin pitäisi tapahtua, että se kohtaus, missä se rikkoo sen airon ja veneen ja muuta, niin toimii parhaiten, koska siinä on niin kuin joku tunne, siinä niin kuin tapahtuu jotain. Mutta useissa kohtauksissa niin kullervo ei tee mitään. Se on vaan niin kuin postikortti, että siinä ei tapahdu yhtään mitään siinä kohtauksessa. Niin mietipä sitä tältä kannalta vähän ja pyysin niin kuin miettimään sitä ja ohjaamaan niitä agentteja, että jokaisessa kohtauksessa olisi joku järki ja joku niin kuin sellainen niin kuin tarkoitus. Eli poistan nyt ainakin ne postikortin reunat niistä alkuun. No ehkä ihan ensimmäisessä kuvassa voi olla joku, mieti vähän niin kuin, että miten tämä niin kuin teos alkaa. Että siinähän pitäisi olla tietysti alkuun joku introduction tai joku sellainen, että mistä on niin kuin kyse tai jotain tällaista. Ja sitten mietin niitä tavoitteita, mitä mä asetin sulle, ottaen unohtaa ne tai ainakaan et välittänyt niitä agenteille. Ja sitten toisekseen sitten toi musiikista on vielä jäänyt tosi, sanon vielä kerran, tosi paljon asioita kuulematta. Eli siellä on asioita, joita nyt ei tuoda millään tavalla esille, ja asiat on staattisia. Eli niiden asioiden pitäisi reagoida siihen musiikkiin. Esimerkiksi vaikka, että milloin rytmi vaihtuu tietynlaiseksi ja milloin on jousistoa, milloin on käyrätorvia. Jos et niitä kuule, niin pyydä apua."
+
+Tuottajan tulkinta (oma, ei Nikon sanoja): (1) korttireunukset pois kohtausten alusta; postikortti on vain esine hänen kädessään ja aiheiden lähde. (2) Juoni puuttuu: joka kohtaukseen teko, este ja tunne (malli: K06 saunapuut/vene). (3) Alkuun johdanto, joka kertoo mistä on kyse. (4) Vaatimuslista §0 on välitettävä agenteille sanatarkasti. (5) Musiikista puuttuu paljon: rytmin vaihdot, jouset, käyrätorvet jne. näkyviin; staattiset asiat reagoimaan. Luvan pyytää apua kuulemiseen.
+
+## P21 – Nikon jatkopalaute (7.12.2026, sanatarkasti)
+"Ja sehän niin kuin toimisi teemana ehkä hyvin just se, että tavallaan, että se katsoo sitä postikorttia, mikä sen kädessä on. Ja sen takia se menee niin kuin niihin paikkoihin, eli se katsoo jotain kuvaa siinä postikortissa ja siksi se niin kuin matkustaa eri paikkoihin. Se on niin kuin hyvä idea, hyvä haku. Ja sitten se, että se yrittää löytää sitä kotiaan, mistä se on kotoisin. Mutta se pitää tuoda jotenkin selvemmin esiin vielä jotenkin vielä tässä käsikirjoituksessa, että mietis vielä uudelleen se, että miten kuvakäsikirjoituksen keinoin tämmöinen asia tuodaan esiin niin, että se on katsojalle päivänselvää, mitä siinä tapahtuu. Ja että siellä ei ole niin kuin tavallaan kuolleita hetkiä. Ja nyt tässä oli paljon sellaisia kuolleita hetkiä, missä Kullervo vaan pitkään katsoi jonnekin. Ja musiikki sitten soi. Ja ne kasvojen kääntymiset oli todella hienosti animoitu, upea juttu. Ja ne Kullervo oli myös pääosin tosi hienosti animoitu, mutta vielä siinä oli semmoisia niin kuin epäjatkuvuuskohtia, eli semmoisia kohtia, missä yhtäkkiä niin kuin liike nopeutui ja hidastui ei mitenkään loogisesti. Ja sitten siellä on vielä semmoisia tyypillisiä juttuja, että valo ei vaikka tullut valon lähteestä, vaan silmästä. Ja siellä oli niin kuin paljon semmoisia asioita, että asiat ei ollut niin kuin loogisesti oikein. Että siellä oli semmoisia asioita, mitkä niin kuin häiritsi katsojaa varmasti. Esimerkiksi vaikka ne Joutsenen lentoon lähdät, niin ne siivet jotenkin liikkui niin kuin horisontaalisesti vasemmalta oikealle, kun niiden pitäisi mennä tietysti ylös alasin, niin kuin, että ne generoi niin kuin nostetta ja kaikkea tällaisia asioita. Että vähän sulla on vielä opeteltavaa tuossa sun kielimallissa."
+
+Tuottajan tulkinta (oma): (1) kortti on juonen moottori: hän katsoo kortin kuvaa ja menee siksi siihen paikkaan; päämäärä on koti. Tämä tehdään päivänselväksi kuvakerronnan keinoin (toistuva rituaali, kuva kortissa = kuva maailmassa). (2) Ei kuolleita hetkiä: pitkät katseet pois. (3) Hyvää, säilytetään: kasvojen kääntymiset, hahmon animaatio pääosin. (4) Viat: liikkeen nopeus hyppii epäloogisesti; valo lähtee silmästä eikä lampusta (K09); joutsenen siivet lyövät vaakaan, pitää lyödä ylös ja alas; yleisesti fysiikan ja logiikan virheet → oma tarkastus joka kohtaukselle.
+
+## P22 – Niko analysaattorista (7.12.2026, sanatarkasti)
+"No en tarkoituksella anna sinulle partituuria, koska sinun pitäisi pystyä tekemään sellaiset analysaattorit, mitkä kuulee tällaiset asiat. Eli varmaan tarvitsee sitä analysaattoria hieman parantaa, jos et kuule niin kuin näitä juttuja. Ja tarkoitus olisi sitten siinä, että siinä analysaattorissa nimenomaan analysoisit ehkä näitä rytminmuutoksia ja aksentteja vielä vähän tarkemmin. Ja just se nyt on jo tosi hyvä, miten sä oot analysoinut ne sävellajit ja molli kautta duurikohat, ne toimii jo hienosti. Ja ymmärrän, että se voi olla tosi vaikea erottaa sieltä niitä eri soittimia, mutta niin kuin siihen on varmasti olemassa erinäköisiä kirjastoja."
+
+Tuottajan päätös: ei partituuria. Analysaattori parannetaan: (1) rytmikuviot ja niiden vaihdot, (2) aksentit tarkemmin, (3) soitinryhmät kirjastolla (PANNs on jo asennettu). Sävellaji- ja duuri/molli-analyysi säilytetään sellaisenaan (Niko: "toimii jo hienosti").
+
+## P23 – Niko: soittimet kirjallisuudesta, ei partituurista (7.12.2026, sanatarkasti)
+"Ja sittenhän sinulla on vielä paljon muitakin keinoja selvittää tätä, esimerkiksi vaikka kirjallisuus, koska varmasti kirjallisuudessa on mainittu niin kuin hyvinkin tarkkaan, että mitä soi milloinkin. Ja voit esimerkiksi katsoa internetistä niin kuin, muiden ihmisten tekemiä niin kuin tämmöisiä minuutti by minuutti, mitä soi tyyppisiä materiaaleja. Ja niin kuin, mitä niin kuin tämmöisessä tyypillisessä kuunteluoppaassa sitten periaatteessa niin kuin sanotaan, että minkälaista materiaalia on milloinkin soimassa. Eli et tarvitse sitä partituuria. Mä oon aikaisemmissa projekteissa on antanut sen partituuri, niin se ei ole ollut kauhean luotettavaa ja kauhean todella, sanotaanko, tokeni-intensiivistä se sun tekeminen, kun sä oot siitä partituurista yrittänyt päätellä, että mitä tapahtuu. Ja se ei myöskään ole kauhean oikein mennyt yleensä."
+
+Tuottajan päätös: ei partituuria missään vaiheessa. Soittimet ja materiaali selvitetään kahta tietä, jotka ristiintarkistetaan: (1) analysaattori äänestä (käynnissä), (2) tutkija kirjallisuudesta ja kuunteluoppaista (käynnistetty).
+
+### Valvontakierros (7.12.2026, P20–P23:n jälkeen)
+- Korttireunukset pois (kortti.js, vain k21 saa reunuksen). Käsikirjoitus V2 (kasikirjoitus.md V2.1–V2.6) ja rakentajan ohjeen KIERROS 3 kirjoitettu.
+- Logiikkakorjaaja valmis: K12 siivet ylös–alas (k12d, k12e), K09 keila lampusta (k09c). K09 jalka liukuu yhä vähän askelen sisällä (6–24 px / 0,1 s, maa 17,6): auki.
+- Avainkohtaus K01 välivaihe nähty (k01v2): monikuvakortti käsissä + teoksen nimi, kortti laskee ja järvi aukeaa. Kortti lukee hyvin; peukalot kömpelöt. K02 kesken.
+- Analysaattori välivaihe (runs/soittimet/kartta.png): käyrätorvet osuvat teemaan 3 (n. 90–115 s) = lupaava; patarumpukanava on kohinaa (aina päällä) = ei käyttökelpoinen; rytmikuvioissa vain kaksi karkeaa luokkaa. Kesken.
+- Tutkija (docs/mita_soi.md) kesken.
+
+## P24 – Niko tiedostoista (7.12.2026, neljä viestiä sanatarkasti)
+1. "Siis mikä helvetti siinä on, että sinun täytyy koko ajan luoda uusia faileja? Voisitko sä nyt tehdä sellaiset säännöt, että päätät, että mitä faileja on ja mitä faileja agentit käyttää? Ja ettei tarvi luoda koko ajan vittu uusia faileja niin kuin saatana. Mä en vittu ymmärrä, että mikä siinä on, että sinun täytyy niin kuin keksiä koko ajan pyörä uudelleen. Eli meillä nyt on varmaan aika monta failia jo tästä tutkimuksesta, että mitä soi. Niin miksi et sä nyt voi lukea ensiksi, että mitä faileja meillä on, ja sitten päivittää niitä. Niin silloin ne agentitkin ehkä sais sen tiedon, että mitä soi."
+2. "Että omasta mielestä meillä ei ole mitään muuta faileja, kun nyt tietysti liioittelen, mutta että tämän projektin kannalta niin meillä ei ole muita faileja kuin yksi käsikirjoitusfaili, yksi visuaalinen tyylifaili, ja sen lisäksi meillä on jonkunnäköinen tämmöinen kuunteluopas. Ja noin 3 failia niin kuin sitten kertoo, että mitä tässä biisissä niin kuin pitäisi tapahtua. Eli käsikirjoitus, tyyli ja kuunteluopas. Ja sitten meillä voi olla erinäköinen määrä niin kuin erinäköisiä taustatutkimusfaileja, millä voi olla kaikilla joku oma tarkoitus, että mitä ne tekee. Mutta niistä docs-faileista niin pitäisi syntyä sitten niin kuin tämmöiset, no tämä oli mun ehdotus, mutta mieti itse mikä olisi niin kuin hyvä."
+3. "Ja nyt kun rupeat siivoon niitä, niin ne kaikki failit pitää tietysti, kaikki failien sisältö pitää jotenkin niin kuin konsolidoida sitten, että sieltä ei häviä tietoa."
+4. "Ja tee sellaiset säännöt, että sun ei tarvitse jotenkin niin kuin inventoida niitä faileja. Siis mitä hyötyä sulla on niin kuin kirjoittaa niin kuin 1 000 000 failia, jos et sä itse edes tiedä, mitä siellä on?"
+
+Tuottajan päätös ja toteutus (7.12.2026):
+- Kolme ohjaavaa tiedostoa: `docs/kasikirjoitus.md`, `docs/visuaalinen_tyyli.md`, `docs/kuunteluopas.md`. Koko kartta on `CLAUDE.md`:n jaksossa Tiedostot (ladataan joka istuntoon, joten inventointia ei tarvita); sama agenteille `docs/saannot.md` G. Sääntö: tiedostoa, jota ei ole kartassa, ei luoda.
+- Yhdistetty kokonaan (ei tiivistetty): `mita_soi.md` → kuunteluopas §6; `teemat.md` → kuunteluopas §7; analysaattorin raportti → kuunteluopas §6.5; `rakentajan_ohje.md`:n kierros 3 → saannot F; analysaattorin kolme uutta annotaatiotiedostoa → `soitinryhmat_kullervo1.json` ja `tapahtumat_kullervo1.json`.
+- Arkistoitu sellaisenaan `docs/hylatyt/`: `juoni.md`, `kuvakasikirjoitus.md`, `tyyliehdotus.md`, `rakentajan_ohje.md`. `hahmot.md` → `docs/tutkimus/`. Käyttämättömät kohtaustiedostot → `visual/hylatyt/`.
+- Menetetty: vanhan spektripohjaisen soitinryhmäjaon (59 jaksoa) alkuperäinen JSON ylikirjoitettiin tuottajan ohjeesta; sen arvot ovat tallessa cue-korttien `runs/kortit/KNN.md` soitinryhmätaulukoissa.
+- AUKI: `docs/kasikirjoitus.md` sisältää version 1 ja sen päällä V2-osan; ne pitää kirjoittaa yhdeksi puhtaaksi versioksi.

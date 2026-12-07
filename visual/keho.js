@@ -1,0 +1,1185 @@
+// keho.js - Kullervon kokovartalorigi (maalattu tyyli kuten hahmo.js v1d: litteä pohjaväri + YKSI varjopinta kovalla
+// rajalla + ohut tumma ääriviiva). Canvas2D, ei riippuvuuksia, ei satunnaisuutta: sama asento = sama kuva.
+// Pää piirretään hahmo.js:n piirraKasvot-funktiolla (oletustyyli), jotta pää on sama hahmo; hahmo.js:ää ei muuteta.
+//
+// Rajapinta:
+//   piirraKeho(ctx, {x, y, korkeus, asento, suunta(-1|1), tuuli(-1..1), siluetti(väri), maa(bool), alhaalta(0..0.6), luut(bool),
+//     asu('moderni' oletus | 'kalevala'), talvi(0..1)}) -> luuranko k; k.suuKuva = suun kohta kankaalla (px)
+//     x, y = maan taso jalkojen kohdalla (px), korkeus = seisovan hahmon korkeus (px) = 7,5 pään mittaa.
+//     alhaalta = kameran alakulma (lähellä maata oleva on suurempi, pää pienempi).
+//   ASENNOT (nimetty kirjasto niveldataa), sekoitaAsento(a, b, k) (pehmeä väliasento), kavely(v) (v 0..1 = kaksi askelta).
+//
+// Asentoavaruus: yksikkö = pään mitta H, x eteenpäin (katseen suuntaan), y ylös, origo maassa. Kulmat asteina.
+// Luuranko nivelkulmina: lantio (lx, ly, lk), selkä kahdella nivelellä (s1, s2; + = eteen), kaula, pää (paa; + = alas,
+// kallistus = pään sivukallistus kuvatasossa), olkapäät (olat 0..1 = koholla, olatE/olatT = lähi-/kaukoolan lisä,
+// olkaEteen = hartioiden työntö eteen), kädet
+// [olka, kyynär, ranne] (olka: 0 = suoraan alas, + = eteen; kyynär/ranne: + = koukistus) tai IK-kohde ikE/ikT = [x, y,
+// kämmenen kulma, paino], kämmenen muoto kE/kT (0 riippuva, 1 nyrkki, 2 tarttuu, 3 kämmen ylös, 4 auki, 5 lattea), jalat
+// [nilkka x, nilkka y, jalkaterän kulma (+ = kärki alas)]. Reisi ja sääri: analyyttinen IK lantiosta nilkkaan (polvi eteen);
+// jos jalka ei ulotu, lantio laskee, joten jalat pysyvät maassa.
+// Muuntimet minkä tahansa asennon päälle (0..1, teemakirjan pääteema): painuu (1a: pää ja hartiat painuvat),
+// avautuu (1b: leuka ja katse nousevat, rinta aukeaa), pienenee (1c: katse laskee, hän käpertyy pieneksi).
+// Raaja on yksi muoto (olkavarsi + kyynärvarsi + kämmen, reisi + sääri), jonka ääriviiva kulkee nivelen yli;
+// vaatteet (hiha, housut) ovat värialueita raajan sisällä, eivät erillisiä paloja.
+import { piirraKasvot, VARIT, ILMEET, ILMEOLETUS } from './hahmo.js';
+
+const PI = Math.PI, D = PI / 180;
+const { sin, cos, hypot, sqrt, min, max, abs, acos, pow, log } = Math;
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const mul = (a, s) => [a[0] * s, a[1] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const len = (a) => hypot(a[0], a[1]);
+const nrm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l]; };
+const rot = (a, t) => { const c = cos(t), s = sin(t); return [a[0] * c - a[1] * s, a[0] * s + a[1] * c]; };
+const perp = (a) => [-a[1], a[0]];
+const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const dirA = (deg) => [sin(deg * D), -cos(deg * D)];   // kulma suoraan alhaalta, + eteen
+const dirV = (deg) => [sin(deg * D), cos(deg * D)];    // kulma pystystä, + eteen
+
+// ---------------- värit (iho, tukka ja viiva hahmo.js:stä) ----------------
+export const KEHOVARIT = {
+  iho: VARIT.ihoValo, ihoV: VARIT.ihoVarjo,
+  tukka: VARIT.tukka, tukkaV: VARIT.tukkaVarjo,
+  paita: '#E4DAC1', paitaV: '#B9A782',
+  housu: '#807C73', housuV: '#5C5953',
+  sukka: '#33467F', sukkaV: '#222D57', sukkaRaita: '#6475AE',
+  kenka: '#4E3727', kenkaV: '#2F2118',
+  vyo: '#3D2C1F', vyoV: '#261A12',
+  torvi: '#C29862', torviV: '#8A673C', torviRaita: '#6E5030',
+  puu: '#8D7254', puuV: '#62503B',
+  mattas: '#9C9870', mattasV: '#75724F',
+  veitsi: '#A7A8A2', veitsiV: '#6F716C',
+  varjoMaa: '#D9CEB4',
+  viiva: VARIT.viiva, tausta: VARIT.tausta,
+  // moderni asu (oletus, k6): yönsininen anorakki, luunvalkea villapaita, tummanharmaat housut, nahkaiset vaelluskengät,
+  // okra kangasreppu, harmaa villahuivi (talvi). Ei punaista.
+  takki: '#24405F', takkiV: '#172A3F', takkiValo: '#3A5F86',
+  villa: '#E6DECB', villaV: '#BDB29A',
+  housuM: '#3D3F43', housuMV: '#28292C',
+  saapas: '#6E4B30', saapasV: '#4A3120', pohja: '#2B2420',
+  reppu: '#BC8F53', reppuV: '#8E6A3A', hihna: '#5E4B33', hihnaV: '#45372A',
+  huivi: '#8E8C88', huiviV: '#6B6966',
+  // k7: polkupyörä (sammalenvihreä teräsrunko), renkaat, teräsosat, postikortti
+  pyora: '#4D6B5E', pyoraV: '#344A41', rengas: '#2C2825', rengasV: '#1E1B19', teras: '#A9AAA4', terasV: '#73756F',
+  kortti: '#F4F0E6', korttiV: '#D6CFBF',
+};
+const KV = KEHOVARIT;
+
+// ---------------- mitat (pään mittoina) ----------------
+const REIS = 1.85, SAARI = 1.82, NILKKA = 0.28;
+const SELKA1 = 0.85, SELKA2 = 1.17, KAULA = 0.27;
+const OLKA = 1.1, KYYNAR = 0.9;   // k5: ranne lonkan tasolla, sormenpäät reiden puolivälissä (ennen 1.3 + 1.08)
+const KS = 0.85;                   // kämmenen mittakaava (k5: 15 % pienempi)
+const TORVI = 2.2;
+const KANTA = [-0.24, -0.28], PAKIA = [0.55, -0.28];
+
+// ---------------- jalkaterän apurit asentojen kirjoittamiseen ----------------
+const tasa = (x) => [x, NILKKA, 0];                                              // jalka maassa, nilkka x:ssä
+const kanta = (x, kulma) => { const p = rot(KANTA, -kulma * D); return [x - p[0], -p[1], kulma]; };  // kantapää maassa x:ssä
+const paka = (x, kulma) => { const p = rot(PAKIA, -kulma * D); return [x - p[0], -p[1], kulma]; };   // päkiä maassa x:ssä
+const ilma = (x, y, kulma) => [x, y, kulma];
+
+// ---------------- asennot ----------------
+const OLETUS = {
+  lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, kaula: 6, paa: 0, kallistus: 0, olat: 0, olkaEteen: 0, kaanto: 0.62, ilme: 'lepo',
+  vE: [0, 8, 0], vT: [0, 8, 0], kE: 0, kT: 0, jE: tasa(0.15), jT: tasa(-0.15), ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0],
+  torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
+  paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
+};
+const A = (o) => ({ ...OLETUS, ...o });
+export const ASENNOT = {
+  // 1 lepo: kontraposto. Paino takajalalla (suora, lantion alla), etujalka rento polvi edessä ja kantapää koholla,
+  // lantio eteen ja rintakehä taakse (loiva S), kädet rennosti vartalon vieressä, pää hieman eteen
+  seisoo: A({ lx: -0.1, ly: 4.05, lk: -5, s1: -9, s2: 7, kaula: 12, paa: 6, olkaEteen: 0.1, ilme: 'lepo', kaanto: 0.6,
+    vE: [3, 16, 8], vT: [-4, 14, 6], kE: 0, kT: 0, jE: paka(0.5, 24), jT: tasa(-0.1) }),
+  // 2 kävely, neljä avainta (lähijalka edessä); toinen askel peilataan kavely():ssä
+  kavely_kontakti: A({ ly: 4.05, s1: 2, s2: 5, kaula: 6, paa: -2, ilme: 'lepo',
+    vE: [-28, 16, 6], vT: [26, 24, 0], kE: 0.3, kT: 0.3, jE: kanta(1.2, -22), jT: paka(-1.0, 34) }),
+  kavely_alas: A({ ly: 3.74, s1: 4, s2: 7, kaula: 8, paa: 0, ilme: 'lepo',
+    vE: [-20, 14, 4], vT: [18, 22, 0], kE: 0.3, kT: 0.3, jE: tasa(0.55), jT: ilma(-1.02, 0.86, 52) }),
+  kavely_ohitus: A({ ly: 3.98, s1: 2, s2: 4, kaula: 6, paa: -2, ilme: 'lepo',
+    vE: [-2, 12, 2], vT: [2, 16, 0], kE: 0.3, kT: 0.3, jE: tasa(0.02), jT: ilma(0.02, 0.86, 22) }),
+  kavely_ylos: A({ ly: 4.1, s1: 1, s2: 3, kaula: 6, paa: -3, ilme: 'lepo',
+    vE: [18, 22, 0], vT: [-18, 12, 4], kE: 0.3, kT: 0.3, jE: paka(-0.3, 24), jT: ilma(1.0, 0.56, -10) }),
+  // 3 soittaa torvea kävellessä: rinta auki, leuka ylhäällä, vapaa käsi heilahtaa taakse avoimena
+  torvi: A({ ly: 4.05, s1: -3, s2: -10, kaula: -4, paa: -10, ilme: 'paatos', kaanto: 0.7,
+    vE: [-34, 22, 14], kE: 4, vT: [30, 90, 0], kT: 2, jE: kanta(1.05, -16), jT: paka(-0.95, 28),
+    torvi: 1, torviKulma: 16, zT: 8 }),
+  // 4 istuu mättäällä kumarassa, kyynärvarret polvilla, pää painuksissa
+  mattas: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 26, s2: 48, kaula: 62, paa: 38, olat: 0.15, ilme: 'suru', kaanto: 0.55,
+    vE: [22, 22, -36], vT: [18, 30, -40], kE: 0, kT: 0, jE: tasa(1.0), jT: tasa(0.72), zT: 1 }),
+  // 5 istuu ja katsoo käsissään pientä esinettä (isän veitsi)
+  esine: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 14, s2: 22, kaula: 30, paa: 34, olat: 0.05, ilme: 'orpo', kaanto: 0.6,
+    vE: [30, 78, 4], vT: [36, 74, 0], kE: 3, kT: 3, jE: tasa(1.05), jT: tasa(0.55), esine: 1, zT: 1 }),
+  // 6 vastatuuleen, uhma: jalat haralla, nyrkit alhaalla, vartalo etukenossa
+  uhma: A({ ly: 3.75, s1: 12, s2: 15, kaula: 22, paa: 10, olat: 0.25, ilme: 'uhma', kaanto: 0.66,
+    vE: [-16, 12, 0], vT: [-6, 10, 0], kE: 1, kT: 1, jE: tasa(1.25), jT: paka(-1.45, 14) }),
+  // 9 polvistuu, avoin kämmen maahan
+  // (k6: syvempi kumarrus, jotta kaukokämmen yltää maahan etusäären eteen; lähikäsi lepää etupolvella)
+  polvi: A({ lx: -0.15, ly: 1.95, s1: 38, s2: 82, kaula: 80, paa: 68, olat: 0.1, ilme: 'suru', kaanto: 0.58,
+    ikE: [1.4, 2.2, 70, 1], ikT: [1.62, 0.36, 58, 1], kE: 0, kT: 4.6, jE: tasa(1.05), jT: ilma(-1.55, 0.55, 72), zT: 1 }),
+  // 10 seisoo selin 3/4, katsoo kauas: paino takajalalla, kädet rennosti
+  selin: A({ selin: 1, lx: -0.05, ly: 4.05, lk: 3, s1: -4, s2: 3, kaula: 0, paa: -8, olat: 0, ilme: 'tyhja',
+    vE: [-2, 12, 4], vT: [4, 12, 4], kE: 0, kT: 0, jE: paka(0.45, 16), jT: tasa(-0.12) }),
+
+  // --- teemakirjan uudet asennot ---
+  // Pääteema: sankari pystyssä tuulessa, 3/4 sivusta. Ryhti: selkä suora, rinta hieman edessä (kevyt etukeno tuuleen),
+  // pää pystyssä; paino molemmilla jaloilla, jalat lantion levyisesti, lähijalka puoli askelta edessä. Kädet rennot mutta
+  // elävät: kyynärpäät hieman koukussa, lähikäsi löyhästi nyrkissä. Tuuli edestä (tuuliEdesta: tuuli 0..1 puhaltaa taakse).
+  // Eleet muuntimina 0..1: paino (1a), nousu (1b), lasku (1c).
+  tuulessa: A({ lx: 0.03, ly: 4.0, lk: -3, s1: 5, s2: -1, kaula: 3, paa: -4, olat: 0.05, olkaEteen: -0.05, ilme: 'lepo', kaanto: 0.62,
+    vE: [-6, 22, 6], vT: [2, 16, 4], kE: 0.75, kT: 0.15, jE: tasa(0.42), jT: tasa(-0.38), tuuliEdesta: 1, helmaTuuli: 1.7 }),
+  // (vanha luonnos k1:stä, korvattu tuulessa-asennolla)
+  pystytuuli: A({ ly: 4.05, lk: -2, s1: -4, s2: -6, kaula: 0, paa: -8, olkaEteen: -0.04, ilme: 'paatos', kaanto: 0.64,
+    vE: [-10, 12, 6], vT: [6, 14, 4], kE: 0.4, kT: 0.4, jE: paka(0.62, 10), jT: tasa(-0.32) }),
+  // B sivuteema: istuu yksin ja laulaa itsekseen, kädet polvilla, pää hieman kallellaan
+  laulaa: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 6, s2: 10, kaula: 14, paa: 12, kallistus: 9, olat: 0.05, kaanto: 0.6,
+    ilme: { ...ILMEET.lepo, luomiAukko: 0.3, suuAukko: 0.2, suuLeveys: -0.3, kulmaSisa: 0.35, katseY: 0.3 },
+    ikE: [0.6, 2.5, 62, 1], ikT: [0.95, 2.35, 62, 1], kE: 0, kT: 0, jE: tasa(1.0), jT: tasa(0.72), zT: 1 }),
+  // C sivuteeman jatko: kädet tarttuvat edessä olevaan oksaan ja puristavat
+  tarttuu: A({ ly: 3.9, s1: 8, s2: 16, kaula: 18, paa: 14, olat: 0.45, olkaEteen: 0.08, ilme: 'raivo', kaanto: 0.66,
+    ikE: [0.5, 4.62, 112, 1], ikT: [1.02, 4.98, 112, 1], kE: 2, kT: 2, oksa: 1, zT: 8, jE: tasa(0.75), jT: paka(-0.75, 12) }),
+  // D päätösryhmä: seisoo leveästi ja täyttää kuvan (ylpeys), lähinyrkki lantiolla, rinta ulos (piirrä alhaalta > 0)
+  leveasti: A({ ly: 4.0, s1: -5, s2: -9, kaula: -2, paa: -9, olkaEteen: -0.06, ilme: 'paatos', kaanto: 0.6,
+    vE: [-42, 118, -24], vT: [8, 14, 0], kE: 1, kT: 1, jE: tasa(1.15), jT: tasa(-1.1) }),
+  // E kooda: painuu maahan, kolme vaihetta
+  polvillaan: A({ lx: -0.15, ly: 2.15, s1: 4, s2: 10, kaula: 14, paa: 16, olat: 0, ilme: 'tyhja', kaanto: 0.58,
+    vE: [4, 10, 4], vT: [2, 12, 4], jE: ilma(-1.55, 0.8, 70), jT: ilma(-1.7, 0.8, 72) }),   // k7: nilkka 0,5 -> 0,8, kengänkärki ei uppoa maahan
+  kantapailla: A({ lx: -1.5, ly: 0.98, s1: 10, s2: 18, kaula: 26, paa: 28, olat: 0.1, ilme: 'suru', kaanto: 0.56,
+    ikE: [-0.05, 1.32, 84, 1], ikT: [0.15, 1.3, 84, 1], kE: 3.6, kT: 3.6, jE: ilma(-1.38, 0.2, 180), jT: ilma(-1.5, 0.2, 180), zT: 1 }),
+  kumartuu: A({ lx: -1.4, ly: 1.02, s1: 62, s2: 100, kaula: 112, paa: 130, olat: 0.3, ilme: 'suru', kaanto: 0.5,
+    ikE: [1.0, 0.12, 92, 1], ikT: [1.15, 0.12, 92, 1], kE: 5, kT: 5, jE: ilma(-1.32, 0.2, 180), jT: ilma(-1.45, 0.2, 180), zT: 1 }),
+};
+ASENNOT.kavely = ASENNOT.kavely_kontakti;
+
+export function sekoitaAsento(a, b, k) {
+  const o = {};
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const va = a[key] ?? OLETUS[key], vb = b[key] ?? OLETUS[key];
+    if (typeof va === 'number' && typeof vb === 'number') o[key] = va + (vb - va) * k;
+    else if (Array.isArray(va) && Array.isArray(vb)) o[key] = va.map((x, i) => x + (vb[i] - x) * k);
+    else o[key] = k < 0.5 ? va : vb;
+  }
+  return o;
+}
+const peilaa = (a) => ({ ...a, jE: a.jT, jT: a.jE, vE: a.vT, vT: a.vE, kE: a.kT, kT: a.kE });
+const KAVELY = ['kavely_kontakti', 'kavely_alas', 'kavely_ohitus', 'kavely_ylos'];
+// v 0..1 = koko kävelysykli (kaksi askelta); avaimet 1/8 välein, välit sekoitaAsento:lla
+export function kavely(v) {
+  const w = (((v % 1) + 1) % 1) * 8, i = Math.floor(w), f = w - i;
+  const key = (j) => { const jj = j % 8; const a = ASENNOT[KAVELY[jj % 4]]; return jj < 4 ? a : peilaa(a); };
+  return sekoitaAsento(key(i), key(i + 1), f);
+}
+// ---------------- eleet (pääteema) minkä tahansa asennon päälle, 0..1, sekoitettavissa ----------------
+// paino (1a, taakka): pää ja hartiat painuvat eteen-alas, yläselkä pyöristyy, kädet jännittyvät nyrkkiin; jalat ja
+//   lantio pysyvät paikallaan. nousu (1b, sankarin hetki): leuka ja katse ylös, rinta auki, hartiat taakse, paino
+//   päkiöille (kantapäät irti), kädet avautuvat irti vartalosta (3/4-kuvassa lähikäsi taakse, kaukokäsi eteen).
+//   lasku (1c, luopuminen): lähiolka valahtaa, etupolvi antaa periksi (kanta irti), lantio taakse-alas, pää riippuu ja
+//   kääntyy sivulle alas, kädet roikkuvat velttoina suorina. 1a ja 1c eroavat siluettina: 1a = eteen painunut yläselkä
+//   suorilla jaloilla, 1c = notkahtanut polvi ja olka, pää alhaalla kääntyneenä.
+const sekoitaIlme = (a0, b0, k) => { const o = {}; for (const key of Object.keys(ILMEOLETUS)) o[key] = lerp(a0[key] ?? ILMEOLETUS[key], b0[key] ?? ILMEOLETUS[key], k); return o; };
+const ELE_ILME = {
+  paino: sekoitaIlme(ILMEET.suru, ILMEET.paatos, 0.4),    // surua ja sitkeyttä: kulmat kurtussa, silmät alhaalla, suu kiinni
+  nousu: sekoitaIlme(ILMEET.paatos, ILMEET.uhma, 0.35),   // päättäväisyys ja uhma
+  lasku: sekoitaIlme(ILMEET.tyhja, ILMEET.orpo, 0.5),     // tyhjä, katse alas ja sivuun
+};
+function kantaIrti(j, kulma) {   // jalka maassa -> päkiälle (päkiä pysyy paikallaan)
+  if (j[1] > 0.6) return j;
+  const fx = rot([1, 0], -j[2] * D), fy = perp(fx);
+  const pak = add([j[0], j[1]], add(mul(fx, PAKIA[0]), mul(fy, PAKIA[1])));
+  return paka(pak[0], max(j[2], kulma));
+}
+function muunna(a) {
+  const p = clamp(a.paino || a.painuu || 0, 0, 1), q = clamp(a.nousu || a.avautuu || 0, 0, 1), r = clamp(a.lasku || a.pienenee || 0, 0, 1);
+  if (!p && !q && !r) return a;
+  const b = { ...a, vE: a.vE.slice(), vT: a.vT.slice() };
+  b.s1 += 3 * p + 1 * q - 3 * r;
+  b.s2 += 16 * p - 9 * q + 9 * r;
+  b.kaula += 20 * p - 8 * q + 6 * r;
+  b.paa += 30 * p - 22 * q + 40 * r;
+  b.kallistus += 12 * r;
+  b.kaanto -= 0.22 * r;                                   // 1c: katse kääntyy sivulle (kohti katsojaa) ja alas
+  b.olkaEteen += 0.1 * p - 0.1 * q + 0.04 * r;
+  b.olat += -0.2 * p - 0.04 * q - 0.1 * r;
+  b.olatE += -1.0 * r;                                    // 1c: lähiolka valahtaa
+  b.lx += 0.16 * q - 0.16 * r;
+  b.ly += 0.06 * q - 0.1 * r;
+  b.vE[0] += 2 * p - 12 * q; b.vT[0] += -2 * p + 7 * q;   // 1b: kädet irti vartalosta (kulma on pystystä, + eteen)
+  b.vE[1] += -12 * p - 10 * q; b.vT[1] += -10 * p - 6 * q;   // 1a: kädet riippuvat raskaina suoremmiksi
+  b.vE[0] = lerp(b.vE[0], -2, r); b.vT[0] = lerp(b.vT[0], 3, r);   // 1c: veltot, suorat
+  b.vE[1] = lerp(b.vE[1], 3, r); b.vT[1] = lerp(b.vT[1], 3, r);
+  b.vE[2] = lerp(b.vE[2], 2, r); b.vT[2] = lerp(b.vT[2], 2, r);
+  b.kE = lerp(lerp(lerp(b.kE, 1, p * 0.85), 0, q), 0, r); b.kT = lerp(lerp(lerp(b.kT, 1, p * 0.85), 0, q), 0, r);
+  if (q > 0) { b.jE = sekoitaAsento({ j: b.jE }, { j: kantaIrti(b.jE, 16) }, q).j; b.jT = sekoitaAsento({ j: b.jT }, { j: kantaIrti(b.jT, 9) }, q).j; }
+  if (r > 0) b.jE = sekoitaAsento({ j: b.jE }, { j: kantaIrti(b.jE, 18) }, r).j;   // 1c: etupolvi antaa periksi
+  let il = typeof a.ilme === 'string' ? ILMEET[a.ilme] : a.ilme;
+  il = sekoitaIlme(il, ELE_ILME.paino, p); il = sekoitaIlme(il, ELE_ILME.nousu, q); il = sekoitaIlme(il, ELE_ILME.lasku, r);
+  b.ilme = il;
+  return b;
+}
+// viive: kanavan f(t) syy-seuraus-tasoitus aikavakiolla tau (s); puhdas aikafunktio (integroi 5 tau taaksepäin).
+// Tuulessa tukka ja helma saavat saman tuulikanavan eri viiveellä: tuuliTukka = viive(f, t, TUULIVIIVE.tukka) jne.
+export const TUULIVIIVE = { tukka: 0.2, helma: 0.55 };
+export function viive(f, t, tau, dt = 1 / 60) {
+  if (!(tau > 0)) return f(t);
+  let y = f(t - 5 * tau);
+  for (let x = t - 5 * tau + dt; x <= t + 1e-9; x += dt) y += (f(x) - y) * min(1, dt / tau);
+  return y;
+}
+
+// ---------------- toiminta-asennot (k7): puhtaita funktioita, vaihe 0..1 (ei tilaa) -> asento piirraKeho:lle ----------------
+// Käyttö: piirraKeho(ctx, {..., asento: TOIMINNOT.kirves(vaihe, {katkennut: 1})}). Ks. visual/KEHO_ASENNOT.md.
+const pakaP = (x, y, kulma) => { const p = rot(PAKIA, -kulma * D); return [x - p[0], y - p[1], kulma]; };   // päkiä pisteessä (x, y)
+const kulmaA = (v) => Math.atan2(v[0], -v[1]) / D;                                // vektori -> kulma alhaalta (+ eteen)
+const pehmea = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
+const ikOte = (G, hx, w = 1) => { const W = sub(G, add(mul(hx, 0.38 * KS), mul(perp(hx), 0.03 * KS))); return [W[0], W[1], kulmaA(hx), w]; };   // otekohta G -> ranne (kämmen 2)
+const kyynarSuunta = (S, G, alas = 0.3) => nrm(add(nrm(sub(G, S)), [0, -alas]));
+
+// polkupyörä: yksikkö pään mitta, origo maassa keskiön (poljinakselin) kohdalla; kampi kiertää myötäpäivään (ajo +x)
+export const PYORA = { keskio: [0, 1.15], taka: [-1.78, 1.42], etu: [2.64, 1.42], r: 1.42, kampi: 0.7, valitys: 2.6,
+  kahvaE: [0.95, 4.72], kahvaT: [1.2, 4.8] };
+function poljinKohta(vaihe, puoli) { const th = PI / 2 - 2 * PI * vaihe + (puoli === 'T' ? PI : 0); return add(PYORA.keskio, [PYORA.kampi * cos(th), PYORA.kampi * sin(th)]); }
+const nilkkaKulma = (ph) => 13 - 10 * cos(ph - 0.5);   // kärki alas vedossa, vaakaan ylhäällä
+
+// 1 pyöräily (K03): vaihe = poljinkierros (0 = lähipoljin ylhäällä), irti 0..1 = kädet irti tangosta ja levälleen.
+export function pyoraily(vaihe = 0, p = {}) {
+  const r = pehmea(p.irti ?? 0), ph = 2 * PI * vaihe;
+  const QE = poljinKohta(vaihe, 'E'), QT = poljinKohta(vaihe, 'T');
+  const il = sekoitaIlme(ILMEET.lepo, { ...ILMEET.paatos, kulmaKurtistus: 0, kulmaSisa: 0.2, suuKaari: 0.3, katseY: -0.3 }, r);
+  const b = A({ lx: -0.9, ly: 4.3, lk: 8, s1: lerp(18, 5, r), s2: lerp(26, 0, r), kaula: lerp(26, -2, r), paa: lerp(8, -16, r),
+    olat: 0.08, kaanto: 0.56, ilme: il, kE: lerp(2, 4, r), kT: lerp(2, 4, r), zT: 1.45, pyora: 1, poljin: vaihe,
+    jE: pakaP(QE[0], QE[1] + 0.1, nilkkaKulma(ph)), jT: pakaP(QT[0], QT[1] + 0.1, nilkkaKulma(ph + PI)),
+    vE: [-104, 22, 8], vT: [104, 18, 4] });
+  const k0 = luuranko(b);
+  b.ikE = ikOte(PYORA.kahvaE, kyynarSuunta(k0.SE, PYORA.kahvaE), 1 - r);
+  b.ikT = ikOte(PYORA.kahvaT, kyynarSuunta(k0.ST, PYORA.kahvaT), 1 - r);
+  return b;
+}
+
+// 2 kirves (K06): haara-asento, kirves kahdessa kädessä; vaihe 0 = kirves pään yläpuolella, 1 = isku alhaalla.
+// katkennut 1 = kädessä vain varren tynkä. Isku osuu noin kohtaan x 4, y 2 (pään mittoina hahmon origosta).
+const KIRVES0 = A({ lx: -0.1, ly: 4.0, lk: -4, s1: -5, s2: -9, kaula: 6, paa: 20, olat: 0.3, ilme: 'uhma', kaanto: 0.6,
+  kE: 2, kT: 2, jE: tasa(0.75), jT: paka(-0.7, 10), zT: 1, zE: 9 });
+const KIRVES1 = A({ lx: 0.15, ly: 3.55, lk: 6, s1: 30, s2: 38, kaula: 48, paa: 54, olat: 0.1, ilme: 'uhma', kaanto: 0.6,
+  kE: 2, kT: 2, jE: tasa(0.75), jT: paka(-0.7, 10), zT: 1, zE: 9 });
+export function kirves(vaihe = 0, p = {}) {
+  const u = clamp(vaihe, 0, 1), e = pehmea(u);
+  const b = sekoitaAsento(KIRVES0, KIRVES1, e);
+  b.ilme = sekoitaIlme(ILMEET.uhma, ILMEET.raivo, 0.35 * sin(PI * u));
+  const k0 = luuranko(b), Sm = lerp2(k0.SE, k0.ST, 0.5);
+  const be = (100 - 155 * u) * D, rr = lerp(1.7, 1.75, e);
+  const G = add(Sm, [rr * cos(be), rr * sin(be)]);                       // alempi ote (kaukokäsi, varren pää)
+  const al = 192 - 232 * pow(u, 1.35), d = [cos(al * D), sin(al * D)];     // varsi jää jälkeen ja ehtii iskuun (ranteen napsu)
+  const G2 = add(G, mul(d, lerp(0.85, 0.32, e)));                          // ylempi ote (lähikäsi) liukuu alas
+  b.ikT = ikOte(G, kyynarSuunta(k0.ST, G, 0.1)); b.ikE = ikOte(G2, kyynarSuunta(k0.SE, G2, 0.1));
+  b.kirves = 1; b.kirvesKulma = al; b.katkennut = p.katkennut ? 1 : 0;
+  return b;
+}
+
+// 3 soutu (K06): istuu tuhdolla selkä menosuuntaan, kädet airojen kahvoilla; vaihe 0 = eteen kurottunut (otto),
+// 1 = veto loppuun selkä takakenossa. lauta: false = ei piirretä tuhtoa (kohtaus piirtää veneen).
+const SOUTU0 = A({ istuin: 1.2, istuinLaji: 'teljo', lx: -0.4, ly: 1.5, lk: 10, s1: 26, s2: 30, kaula: 30, paa: 12, olat: 0.15,
+  olkaEteen: 0.1, ilme: 'lepo', kaanto: 0.6, kE: 2, kT: 2, jE: kanta(2.2, -18), jT: kanta(2.0, -18), zT: 1 });
+const SOUTU1 = A({ istuin: 1.2, istuinLaji: 'teljo', lx: -0.4, ly: 1.5, lk: -6, s1: -16, s2: -22, kaula: -10, paa: -4, olat: 0.05,
+  olkaEteen: -0.05, ilme: 'lepo', kaanto: 0.6, kE: 2, kT: 2, jE: kanta(2.2, -18), jT: kanta(2.0, -18), zT: 1 });
+export function soutu(vaihe = 0, p = {}) {
+  const e = pehmea(vaihe);
+  const b = sekoitaAsento(SOUTU0, SOUTU1, e);
+  b.ilme = sekoitaIlme(ILMEET.lepo, ILMEET.paatos, 0.3 + 0.4 * e);
+  if (p.lauta === false) b.istuinLaji = 'ei';
+  const k0 = luuranko(b);
+  const G = add(lerp2([1.95, 2.62], [0.2, 2.66], e), [0, 0.08 * sin(PI * e)]);
+  b.ikE = ikOte(G, kyynarSuunta(k0.SE, G, 0.1)); b.ikT = ikOte(add(G, [0.14, 0.06]), kyynarSuunta(k0.ST, add(G, [0.14, 0.06]), 0.1));
+  return b;
+}
+
+// 4 tasapaino (K10): vaihe 0..1 = kädet nousevat levälleen sivuille; kallistus -1..1 (+ = eteen, koko keho nilkoista),
+// yksijalka 0..1 = takajalka (jalka: 'etu' = etujalka) irti lankusta.
+export function tasapaino(vaihe = 1, p = {}) {
+  const w = pehmea(vaihe), kk = clamp(p.kallistus ?? 0, -1, 1), y1 = pehmea(p.yksijalka ?? 0), etu = p.jalka === 'etu';
+  const il = { ...sekoitaIlme(ILMEET.lepo, ILMEET.paatos, 0.55), katseY: 0.55, luomiAukko: 0.6 };
+  const b = A({ lx: 0.3 * kk + (etu ? -0.22 : 0.22) * y1, ly: 3.95 - 0.08 * y1, lk: 4 * kk, s1: 4 + 10 * kk, s2: 3 + 14 * kk,
+    kaula: 10 + 8 * kk, paa: 18 + 4 * kk, kallistus: -6 * kk, olat: 0.22 * w, ilme: il, kaanto: 0.6,
+    vE: [lerp(3, -100 - 22 * kk, w), lerp(14, 16, w), lerp(6, 4, w)], vT: [lerp(-4, 100 - 22 * kk, w), lerp(12, 14, w), lerp(4, 2, w)],
+    kE: lerp(0, 4, w), kT: lerp(0, 4, w), jE: tasa(0.55), jT: tasa(-0.5) });
+  if (y1 > 0) {
+    if (etu) b.jE = sekoitaAsento({ j: b.jE }, { j: ilma(1.05, 1.0, 6) }, y1).j;
+    else b.jT = sekoitaAsento({ j: b.jT }, { j: ilma(-1.15, 1.25, 42) }, y1).j;
+  }
+  return b;
+}
+
+// 5 kämmen (K13): seisoo, lähikäsi ojentuu eteen kämmen ylöspäin, katse kämmenessä; vaihe 0 = käsi sivulla, 1 = ojennettu.
+function kammenAsento(vaihe = 1) {
+  const e = pehmea(vaihe);
+  const b = A({ ...ASENNOT.seisoo, s1: -6, s2: lerp(7, 12, e), kaula: lerp(12, 20, e), paa: lerp(6, 36, e), olat: 0.05, kE: lerp(0, 3, e),
+    ilme: { ...ILMEET.lepo, luomiAukko: lerp(0.5, 0.36, e), katseY: lerp(0, 0.6, e), suuKaari: 0.08, kulmaSisa: 0.15 } });
+  const k0 = luuranko(b), W = add(k0.SE, [1.62, -0.62]);
+  b.ikE = [W[0], W[1], 94, e];
+  return b;
+}
+
+// 6 kortti (K04, K11, K21): pitää postikorttia lähikädessä rinnan korkeudella, katse kortissa. vaihe 0 = käsi alhaalla,
+// 1 = kortti ylhäällä; istuu 0..1 (1 = istuu, piirtää penkin 'teljo'; asento.istuinLaji = 'ei' jättää penkin pois).
+// Kortin kuva: piirraKeho(..., {korttiKuva: (ctx, lev, kork) => ...}) piirtää kuva-alaan (px, y alas, ei peilausta).
+function korttiAsento(vaihe = 1, p = {}) {
+  const e = pehmea(vaihe), i = clamp(p.istuu ?? 0, 0, 1);
+  const seiso = A({ ...ASENNOT.seisoo, s2: 10, kaula: lerp(12, 18, e), paa: lerp(6, 34, e), olat: 0.05 });
+  const istu = A({ istuin: 1.75, istuinLaji: 'teljo', lx: -0.5, ly: 2.05, s1: 10, s2: 18, kaula: lerp(16, 22, e), paa: lerp(14, 36, e),
+    olat: 0.08, kaanto: 0.6, ikT: [0.75, 2.35, 70, 1], kT: 0, jE: tasa(1.05), jT: tasa(0.75), zT: 1 });
+  const b = sekoitaAsento(seiso, istu, i);
+  b.istuin = i > 0.001 ? 1.75 : 0; b.istuinLaji = 'teljo';
+  b.ilme = { ...ILMEET.lepo, luomiAukko: 0.4, katseY: lerp(0.1, 0.6, e), kulmaSisa: 0.35, suuKaari: -0.1 };
+  const k0 = luuranko(b), W = add(k0.SE, [1.12, -0.82]);
+  b.ikE = [W[0], W[1], 160, e]; b.kE = lerp(0, 2, e);
+  b.kortti = 1; b.korttiKulma = lerp(0, 26, e);
+  return b;
+}
+export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento };
+
+// ---- esineiden osat (rigin yksikköinä) ----
+const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };
+const rengasM = (C, r0, r1, n = 72) => { const a = [], b = []; for (let i = 0; i <= n; i++) { const t = (i / n) * 2 * PI; a.push([C[0] + r0 * cos(t), C[1] + r0 * sin(t)]); b.push([C[0] + r1 * cos(t), C[1] + r1 * sin(t)]); } return a.concat(b.reverse()); };
+const tanko = (A0, B, w) => putki(A0, B, [[0, w, -w], [1, w, -w]], [0.6, 0.6]);
+function pyoraOsat(vaihe, lod) {
+  const P = PYORA, BB = P.keskio, ph = 2 * PI * vaihe, ps = -ph * P.valitys;
+  const pyora = (C) => {
+    const n = lod > 0.5 ? 18 : 12, puolat = [];
+    for (let i = 0; i < n; i++) { const t = ps + (i / n) * 2 * PI; puolat.push({ pts: nauha([add(C, [0.08 * cos(t + 0.35), 0.08 * sin(t + 0.35)]), add(C, [(P.r - 0.15) * cos(t), (P.r - 0.15) * sin(t)])], () => 0.009), vari: KV.terasV }); }
+    return [
+      { muoto: [rengasM(C, P.r, P.r - 0.1)], vari: KV.rengas, varjo: KV.rengasV, siirto: 0.03 },
+      { muoto: [rengasM(C, P.r - 0.1, P.r - 0.16)], vari: KV.teras, varjo: KV.terasV, siirto: 0.02 },
+      { muoto: [ympyra(C, 0.1, 16)], vari: KV.teras, varjo: KV.terasV, siirto: 0.02, viivat: puolat, vapaa: true },
+    ];
+  };
+  const kampi = (puoli) => {
+    const Q = poljinKohta(vaihe, puoli), f = rot([1, 0], -nilkkaKulma(ph + (puoli === 'T' ? PI : 0)) * D), n2 = perp(f);
+    const R = (x, y) => add(Q, add(mul(f, x), mul(n2, y)));
+    return [{ muoto: [tanko(BB, Q, 0.05)], vari: KV.teras, varjo: KV.terasV, siirto: 0.02 },
+      { muoto: [[R(-0.2, -0.04), R(0.2, -0.04), R(0.2, 0.08), R(-0.2, 0.08)]], vari: KV.rengas, varjo: KV.rengasV, siirto: 0.02 }];
+  };
+  const SC = [-0.78, 3.55], HT0 = [1.95, 3.85], HT1 = [2.12, 3.25], DT = [2.07, 3.42], HA = [2.545, 1.75];
+  const runko = [tanko(BB, SC, 0.062), tanko(SC, HT0, 0.055), tanko(DT, BB, 0.07), tanko(HT0, HT1, 0.078), tanko(BB, P.taka, 0.045),
+    tanko(P.taka, SC, 0.04), tanko(HT1, HA, 0.05), tanko(HA, P.etu, 0.045)];
+  const satula = kayra([[-0.42, 3.93, 1], [-0.75, 3.99], [-1.2, 4.03], [-1.5, 3.99], [-1.53, 3.86, 1], [-1.1, 3.82], [-0.55, 3.86]], true, 4);
+  const tanko2 = (pts, w) => nauha(kayra(pts, false, 5), () => w);
+  const ohjain = tanko2([[1.9, 4.42], [1.8, 4.6], [1.5, 4.72], [1.2, 4.74], [0.86, 4.7]], 0.04);
+  const ohjainT = tanko2([[1.9, 4.42], [1.84, 4.64], [1.56, 4.8], [1.12, 4.83]], 0.04);
+  const kahvat = [tanko2([[1.2, 4.74], [0.84, 4.7]], 0.055)], kahvaT = [tanko2([[1.4, 4.82], [1.1, 4.83]], 0.055)];
+  const ketju = [nauha([[BB[0], BB[1] + 0.41], [P.taka[0], P.taka[1] + 0.16]], () => 0.022), nauha([[BB[0], BB[1] - 0.41], [P.taka[0], P.taka[1] - 0.16]], () => 0.022)];
+  const ratasV = []; { const q = []; for (let i = 0; i <= 32; i++) { const t = (i / 32) * 2 * PI; q.push(add(BB, [0.3 * cos(t), 0.3 * sin(t)])); } ratasV.push({ pts: nauha(q, () => 0.012), vari: KV.terasV }); }
+  return [
+    [1.25, kampi('T')],
+    [1.4, [...pyora(P.taka), ...pyora(P.etu)]],
+    [1.42, [{ muoto: [ohjainT], vari: KV.teras, varjo: KV.terasV, siirto: 0.02 }, { muoto: kahvaT, vari: KV.kenka, varjo: KV.kenkaV, siirto: 0.02 }]],
+    [1.5, [{ muoto: [tanko(SC, [-0.92, 3.87], 0.04), tanko(HT0, [1.9, 4.42], 0.045), ohjain], vari: KV.teras, varjo: KV.terasV, siirto: 0.02 },
+      { muoto: runko, vari: KV.pyora, varjo: KV.pyoraV, siirto: 0.035 },
+      { muoto: [satula], vari: KV.kenka, varjo: KV.kenkaV, siirto: 0.05 }, { muoto: kahvat, vari: KV.kenka, varjo: KV.kenkaV, siirto: 0.02 }]],
+    [1.55, [{ muoto: ketju, vari: KV.rengas, varjo: KV.rengasV, siirto: 0 }, { muoto: [ympyra(BB, 0.42, 40)], vari: KV.teras, varjo: KV.terasV, siirto: 0.04, viivat: ratasV }]],
+    [1.8, kampi('E')],
+  ];
+}
+function kirvesOsat(G, d, katki) {   // G = alempi ote, d = varren suunta kohti terää; terä lyönnin suuntaan (myötäpäivään)
+  const n = [d[1], -d[0]], P = (u, t) => add(G, add(mul(d, u), mul(n, t)));
+  const L = katki ? 1.25 : 2.56;
+  const loppu = katki ? [P(L, -0.05), [...P(L + 0.1, -0.02), 1], [...P(L + 0.01, 0.0), 1], [...P(L + 0.14, 0.025), 1], P(L, 0.055)] : [P(L, -0.06), P(L, 0.06)];
+  const varsi = kayra([[...P(-0.38, -0.07), 1], P(-0.28, -0.075), P(0.3, -0.05), P(1.6, -0.055), ...loppu, P(1.6, 0.055), P(0.3, 0.05), P(-0.28, 0.075), [...P(-0.38, 0.07), 1]], true, 4);
+  const osat = [{ muoto: [varsi], vari: KV.puu, varjo: KV.puuV, siirto: 0.03 }];
+  if (!katki) {
+    const ter = kayra([[...P(2.36, -0.2), 1], [...P(2.64, -0.2), 1], P(2.67, 0.1), [...P(2.84, 0.55), 1], P(2.5, 0.68), [...P(2.17, 0.6), 1], P(2.33, 0.1)], true, 4);
+    osat.push({ muoto: [ter], vari: KV.veitsi, varjo: KV.veitsiV, siirto: 0.05, oma: true, viivat: [viiva([P(2.22, 0.5), P(2.5, 0.58), P(2.8, 0.48)], 0.02, '#C9CAC4', 0.6)] });
+  }
+  return osat;
+}
+
+// ---------------- geometria-apurit ----------------
+function kayra(pts, suljettu = true, n = 5) {   // Catmull-Rom (Hermite); piste [x, y, terava]
+  const N = pts.length, out = [];
+  if (N < 2) return pts.map((p) => [p[0], p[1]]);
+  const P = (i) => (suljettu ? pts[((i % N) + N) % N] : pts[max(0, min(N - 1, i))]);
+  const segs = suljettu ? N : N - 1;
+  for (let i = 0; i < segs; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const m1 = p1[2] ? [0, 0] : [(p2[0] - p0[0]) * 0.5, (p2[1] - p0[1]) * 0.5];
+    const m2 = p2[2] ? [0, 0] : [(p3[0] - p1[0]) * 0.5, (p3[1] - p1[1]) * 0.5];
+    for (let j = 0; j < n; j++) {
+      const t = j / n, t2 = t * t, t3 = t2 * t;
+      const h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+      out.push([h00 * p1[0] + h10 * m1[0] + h01 * p2[0] + h11 * m2[0], h00 * p1[1] + h10 * m1[1] + h01 * p2[1] + h11 * m2[1]]);
+    }
+  }
+  if (!suljettu) out.push([pts[N - 1][0], pts[N - 1][1]]);
+  return out;
+}
+const ala = (p) => { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
+function ik2(A0, B, l1, l2, puoli) {   // kaksinivelinen IK: palauttaa [keskinivel, pää]
+  const d = sub(B, A0), L = clamp(len(d), abs(l1 - l2) + 1e-4, (l1 + l2) * 0.9999), u = nrm(d);
+  const al = acos(clamp((l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), -1, 1));
+  return [add(A0, mul(rot(u, puoli * al), l1)), add(A0, mul(u, L))];
+}
+// raajan pala: tasot [s, etu, taka] (s 0..1 A->B, etu > 0 = normaalin puoli, taka < 0), pyöreät päät
+function putki(A0, B, tasot, korkki = [0.7, 0.7]) {
+  const ax = nrm(sub(B, A0)), n = perp(ax), L = len(sub(B, A0));
+  const P = (s, w) => add(A0, add(mul(ax, s * L), mul(n, w)));
+  const f = tasot.map(([s, e]) => P(s, e)), t = tasot.map(([s, , b]) => P(s, b)).reverse();
+  const a = tasot[0], b = tasot[tasot.length - 1];
+  const loppu = add(P(b[0], (b[1] + b[2]) / 2), mul(ax, ((b[1] - b[2]) / 2) * korkki[1]));
+  const alku = add(P(a[0], (a[1] + a[2]) / 2), mul(ax, (-(a[1] - a[2]) / 2) * korkki[0]));
+  return kayra([...f, loppu, ...t, alku], true, 5);
+}
+function nelio(A0, B, s0, s1, w) {   // alue raajan akselin ympärillä (vaatteen väriraja)
+  const ax = nrm(sub(B, A0)), n = perp(ax), L = len(sub(B, A0));
+  const P = (s, ww) => add(A0, add(mul(ax, s * L), mul(n, ww)));
+  return [P(s0, w), P(s1, w), P(s1, -w), P(s0, -w)];
+}
+function hull(pts) {   // Andrew; pts {p, tag}; CCW (y ylös)
+  const p = pts.slice().sort((a, b) => a.p[0] - b.p[0] || a.p[1] - b.p[1]);
+  const cr = (o, a, b) => (a.p[0] - o.p[0]) * (b.p[1] - o.p[1]) - (a.p[1] - o.p[1]) * (b.p[0] - o.p[0]);
+  const lo = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  const up = []; for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  lo.pop(); up.pop(); return lo.concat(up);
+}
+const bez = (a, b, c, t) => add(add(mul(a, (1 - t) * (1 - t)), mul(b, 2 * t * (1 - t))), mul(c, t * t));
+const bezd = (a, b, c, t) => add(mul(sub(b, a), 2 * (1 - t)), mul(sub(c, b), 2 * t));
+function nauha(pts, wf) {   // vaihtuvalevyinen nauha avoimen murtoviivan ympärille; wf(s) = puolileveys
+  const n = pts.length; if (n < 2) return [];
+  const cum = [0]; for (let i = 1; i < n; i++) cum.push(cum[i - 1] + len(sub(pts[i], pts[i - 1])));
+  const T = cum[n - 1] || 1, Lp = [], Rp = [];
+  for (let i = 0; i < n; i++) {
+    const t = nrm(sub(pts[min(n - 1, i + 1)], pts[max(0, i - 1)])), nn = perp(t), w = wf(cum[i] / T);
+    Lp.push(add(pts[i], mul(nn, w))); Rp.push(sub(pts[i], mul(nn, w)));
+  }
+  return Lp.concat(Rp.reverse());
+}
+const kapea = (w0, a = 0.15) => (s) => w0 * (a + (1 - a) * sin(PI * clamp(s, 0, 1)));
+const viiva = (pts, w, vari = KV.viiva, a = 0.2) => ({ pts: nauha(kayra(pts, false, 4), kapea(w, a)), vari });
+
+// ---------------- kämmenet: kolme perusmuotoa + kolme apumuotoa ----------------
+// massa 10 pistettä (sormiryhmä + kämmen), peukalo 5 pistettä (oma muoto, oma ääriviiva), sormiviivat 2 x 2 pistettä.
+// x ranteesta sormiin, y peukalon puoli.
+const KADET = [
+  { // 0 riippuva: sormet hieman koukussa; sormiryhmän kärkilinja kahden kulman välissä, paksu peukalo kämmenen edessä
+    m: [[0, -0.115], [0.24, -0.14], [0.45, -0.135], [0.6, -0.115], [0.7, -0.09, 1], [0.77, -0.01], [0.74, 0.065, 1], [0.6, 0.085], [0.38, 0.1], [0.02, 0.115]],
+    p: [[0.04, 0.03], [0.28, 0.12], [0.42, 0.205], [0.37, 0.25], [0.15, 0.185]],
+    s: [[[0.48, -0.075], [0.72, -0.05]], [[0.47, 0.0], [0.755, 0.025]], [[0.47, 0.0], [0.755, 0.025]]] },
+  { // 1 nyrkki: sormet rystysten alle, peukalo etusormen päällä; kolme lyhyttä rystysviivaa (sormien välit)
+    m: [[0, -0.12], [0.22, -0.155], [0.4, -0.15], [0.5, -0.085, 1], [0.53, 0.03], [0.49, 0.12], [0.4, 0.15], [0.27, 0.14], [0.14, 0.13], [0.02, 0.12]],
+    p: [[0.1, 0.09], [0.26, 0.11], [0.43, 0.1, 1], [0.42, 0.155], [0.17, 0.17]],
+    s: [[[0.4, -0.1], [0.5, -0.07]], [[0.42, -0.02], [0.53, -0.01]], [[0.41, 0.06], [0.51, 0.06]]] },
+  { // 2 tarttuu: sormet kiertyvät esineen ympäri (esine kohdassa ~0.38, 0.03), peukalo vastapäätä
+    m: [[0, -0.12], [0.22, -0.155], [0.42, -0.155], [0.54, -0.085, 1], [0.57, 0.04], [0.52, 0.14], [0.42, 0.17], [0.3, 0.15], [0.15, 0.13], [0.02, 0.12]],
+    p: [[0.1, 0.09], [0.28, 0.15], [0.46, 0.19, 1], [0.44, 0.235], [0.18, 0.2]],
+    s: [[[0.42, -0.15], [0.5, -0.01]], [[0.47, 0.13], [0.54, 0.03]], [[0.47, 0.13], [0.54, 0.03]]] },
+  { // 3 kämmen ylös (kantaa)
+    m: [[0, -0.11], [0.26, -0.12], [0.48, -0.11], [0.66, -0.075], [0.77, -0.005, 1], [0.73, 0.045], [0.57, 0.04], [0.42, 0.05], [0.22, 0.085], [0.02, 0.11]],
+    p: [[0.1, 0.07], [0.25, 0.12], [0.38, 0.135, 1], [0.36, 0.175], [0.15, 0.155]],
+    s: [[[0.49, -0.055], [0.72, -0.015]], [[0.47, 0.0], [0.66, 0.025]], [[0.47, 0.0], [0.66, 0.025]]] },
+  { // 4 auki: sormet suorina, peukalo irti
+    m: [[0, -0.12], [0.25, -0.135], [0.47, -0.135], [0.7, -0.11], [0.83, -0.06, 1], [0.84, 0.01], [0.68, 0.05], [0.46, 0.075], [0.24, 0.1], [0.02, 0.12]],
+    p: [[0.1, 0.08], [0.3, 0.15], [0.47, 0.25, 1], [0.43, 0.285], [0.17, 0.18]],
+    s: [[[0.52, -0.08], [0.83, -0.045]], [[0.5, -0.01], [0.8, 0.015]], [[0.5, -0.01], [0.8, 0.015]]] },
+  { // 5 lattea: kämmen maassa
+    m: [[0, -0.095], [0.27, -0.08], [0.49, -0.07], [0.7, -0.058], [0.82, -0.048, 1], [0.8, 0.0], [0.62, 0.035], [0.44, 0.065], [0.2, 0.1], [0.02, 0.11]],
+    p: [[0.1, 0.06], [0.22, 0.09], [0.34, 0.09, 1], [0.32, 0.12], [0.13, 0.11]],
+    s: [[[0.52, -0.03], [0.8, -0.03]], [[0.5, 0.02], [0.74, 0.01]], [[0.5, 0.02], [0.74, 0.01]]] },
+];
+function kammen(k) {
+  const i = clamp(Math.floor(k), 0, KADET.length - 1), j = min(i + 1, KADET.length - 1), f = clamp(k - i, 0, 1);
+  const L = (a, b) => a.map((p, n) => [lerp(p[0], b[n][0], f), lerp(p[1], b[n][1], f), f < 0.5 ? p[2] : b[n][2]]);
+  return { m: L(KADET[i].m, KADET[j].m), p: L(KADET[i].p, KADET[j].p), s: KADET[i].s.map((v, n) => L(v, KADET[j].s[n])) };
+}
+
+// ---------------- luuranko ----------------
+function luuranko(a0) {
+  const a = muunna(a0);
+  const k = { a };
+  const lk = a.lk * D;
+  const hoE = rot([-0.08, -0.1], lk), hoT = rot([0.09, -0.08], lk);
+  const jalka = (j) => { const fx = rot([1, 0], -j[2] * D); return { A: [j[0], j[1]], fx, fy: perp(fx) }; };
+  k.fE = jalka(a.jE); k.fT = jalka(a.jT);
+  let P0 = [a.lx, a.ly];
+  const R = (REIS + SAARI) * 0.998;
+  let dy = 0;
+  for (const [ho, f] of [[hoE, k.fE], [hoT, k.fT]]) {
+    const hx = P0[0] + ho[0], hy = P0[1] + ho[1], dx = hx - f.A[0];
+    if (abs(dx) < R) { const need = hy - f.A[1] - sqrt(R * R - dx * dx); if (need > dy) dy = need; }
+  }
+  P0 = [P0[0], P0[1] - dy];
+  k.P0 = P0; k.HE = add(P0, hoE); k.HT = add(P0, hoT);
+  [k.KE, k.AE] = ik2(k.HE, k.fE.A, REIS, SAARI, 1);
+  [k.KT, k.AT] = ik2(k.HT, k.fT.A, REIS, SAARI, 1);
+  k.u1 = dirV(a.s1); k.P1 = add(P0, mul(k.u1, SELKA1));
+  k.u2 = dirV(a.s2); k.P2 = add(k.P1, mul(k.u2, SELKA2));
+  k.f2 = [k.u2[1], -k.u2[0]];
+  k.un = dirV(a.kaula); k.N = add(k.P2, mul(k.un, KAULA));
+  k.hu = dirV(a.paa); k.hf = [k.hu[1], -k.hu[0]];
+  k.C = (x, y) => add(k.P2, add(mul(k.f2, x), mul(k.u2, y)));
+  const oe = a.olkaEteen, selin = a.selin > 0.5, olE = a.olat + (a.olatE || 0), olT = a.olat + (a.olatT || 0);
+  k.SE = selin ? k.C(0.4 + oe, -0.23 + 0.16 * olE) : k.C(-0.46 + oe, -0.21 + 0.16 * olE);
+  k.ST = selin ? k.C(-0.46 + oe, -0.25 + 0.16 * olT) : k.C(0.4 + oe, -0.25 + 0.16 * olT);
+  k.suu = add(k.N, add(mul(k.hf, 0.31), mul(k.hu, 0.33)));
+  const kasi = (S, v, ik, ikK) => {
+    let E = add(S, mul(dirA(v[0]), OLKA));
+    let W = add(E, mul(dirA(v[0] + v[1]), KYYNAR));
+    let hx = dirA(v[0] + v[1] + v[2]);
+    const w = ik ? ik.w : ikK[3];
+    if (w > 0) {
+      const Wt = ik ? ik.W : [ikK[0], ikK[1]], hk = ik ? ik.hx : dirA(ikK[2]);
+      [E, W] = ik2(S, lerp2(W, Wt, w), OLKA, KYYNAR, -1);
+      hx = nrm(lerp2(hx, hk, w));
+    }
+    return { S, E, W, hx, hy: perp(hx) };
+  };
+  let ikT = null;
+  if (a.torvi > 0.01) {   // torvi suulla: kaukokäden ote torvessa (IK)
+    const d = [cos(a.torviKulma * D), sin(a.torviKulma * D)];
+    const G = add(k.suu, mul(d, 0.62)), hx = perp(d);
+    ikT = { W: sub(G, mul(hx, 0.38 * KS)), hx, w: clamp(a.torvi, 0, 1) };
+    k.torviS = { M: add(k.suu, mul(d, 0.03)), d };
+  }
+  k.kE = kasi(k.SE, a.vE, null, a.ikE); k.kT = kasi(k.ST, a.vT, ikT, a.ikT);
+  return k;
+}
+
+// ---------------- osat ----------------
+// osa: {muoto: [monikulmio...] (yhdiste), vari, varjo, siirto (kova varjo = muoto ∖ valoa kohti siirretty muoto),
+//       alue: [monikulmio...] (värialue muodon sisällä, esim. hiha), oma: oma ääriviiva, viivat: [{pts, vari}], vapaa: viivoja ei leikata}
+function jalkaOsat(k, puoli, lod) {
+  const H = puoli === 'E' ? k.HE : k.HT, K = puoli === 'E' ? k.KE : k.KT, Aa = puoli === 'E' ? k.AE : k.AT, f = puoli === 'E' ? k.fE : k.fT;
+  const selin = k.a.selin > 0.5;
+  // Jalka on YKSI monikulmio: etureuna lantiosta polven ulkokulman kautta nilkkaan, takareuna nilkasta polvitaipeen
+  // (reunojen leikkauspiste) kautta lantioon. Taivutuksessa polvi on ääriviivan (viistetty) kulma, ei pallo.
+  const WK = 0.235;
+  const TR = [[-0.06, 0.37, -0.4], [0.25, 0.4, -0.36], [0.6, 0.33, -0.3], [0.88, 0.26, -0.25], [1.0, WK, -WK]];
+  const TS = [[0.0, WK, -WK], [0.14, 0.205, -0.27], [0.34, 0.19, -0.305], [0.6, 0.16, -0.23], [0.86, 0.13, -0.15], [1.0, 0.13, -0.15]];
+  const ax1 = nrm(sub(K, H)), ax = nrm(sub(Aa, K)), n1 = perp(ax1), n = perp(ax), L = len(sub(Aa, K)), L1 = len(sub(K, H));
+  const P1 = (s, w) => add(H, add(mul(ax1, s * L1), mul(n1, w)));
+  const P = (s, w) => add(K, add(mul(ax, s * L), mul(n, w)));
+  const taivu = acos(clamp(dot(ax1, ax), -1, 1));   // polven taivutus (rad)
+  const bis = nrm(add(add(n1, n), sub(ax1, ax)));
+  const kulma = add(K, mul(bis, WK / max(cos(taivu / 2), 0.7)));
+  const e1 = add(K, mul(n1, WK)), e2 = add(K, mul(n, WK));
+  const k1 = lerp2(e1, kulma, 0.8), k2 = lerp2(e2, kulma, 0.8);
+  const polvi = [K, e1, k1, k2, e2];
+  const muoto = [(() => {
+    const etu = TR.slice(0, -1).map(([s, w]) => P1(s, w));
+    if (taivu < 0.2) etu.push(lerp2(k1, k2, 0.5)); else etu.push(e1, [...k1, 1], [...k2, 1], e2);
+    etu.push(...TS.slice(1).map(([s, w]) => P(s, w)));
+    const b = TS[TS.length - 1], a0 = TR[0];
+    const nilkka = add(P(b[0], (b[1] + b[2]) / 2), mul(ax, ((b[1] - b[2]) / 2) * 0.4));
+    const lantio = add(P1(a0[0], (a0[1] + a0[2]) / 2), mul(ax1, (-(a0[1] - a0[2]) / 2) * 0.5));
+    // takareunat ja polvitaive: ensimmäinen leikkaus reiden ja säären takareunan välillä
+    const B1 = TR.map(([s, , w]) => P1(s, w)), B2 = TS.map(([s, , w]) => P(s, w));
+    let X = null, iX = B1.length - 1, jX = 0;
+    const leikkaa = (p, p2, q, q2) => {
+      const r = sub(p2, p), sv = sub(q2, q), den = r[0] * sv[1] - r[1] * sv[0];
+      if (abs(den) < 1e-9) return null;
+      const qp = sub(q, p), t = (qp[0] * sv[1] - qp[1] * sv[0]) / den, u2 = (qp[0] * r[1] - qp[1] * r[0]) / den;
+      return t >= 0 && t <= 1 && u2 >= 0 && u2 <= 1 ? add(p, mul(r, t)) : null;
+    };
+    haku: for (let j = 0; j < B2.length - 1; j++) for (let i = B1.length - 2; i >= 0; i--) {
+      const x = leikkaa(B1[i], B1[i + 1], B2[j], B2[j + 1]);
+      if (x) { X = x; iX = i; jX = j + 1; break haku; }
+    }
+    const taka = B2.slice(jX).reverse();
+    if (X) taka.push([...X, 1]); else if (len(sub(B2[0], B1[B1.length - 1])) > 0.03) taka.push(lerp2(B2[0], B1[B1.length - 1], 0.5));
+    taka.push(...B1.slice(0, X ? iX + 1 : B1.length - 1).reverse());
+    return kayra([...etu, nilkka, ...taka, lantio], true, 5);
+  })()];
+  const reisi = putki(H, K, TR, [0.5, 0]);   // vain housun värialueeksi
+  const wF = (s) => (s < 0.34 ? lerp(0.205, 0.19, s / 0.34) : lerp(0.19, 0.13, clamp((s - 0.34) / 0.52, 0, 1)));
+  const wB = (s) => (s < 0.34 ? -lerp(0.25, 0.305, s / 0.34) : -lerp(0.305, 0.15, clamp((s - 0.34) / 0.52, 0, 1)));
+  const M = k.moderni;
+  const raidat = [];
+  const RS = M ? (lod > 0.5 ? [0.64, 0.71, 0.78] : [0.7]) : (lod > 0.5 ? [0.27, 0.4, 0.53, 0.66, 0.79] : [0.4, 0.66]);
+  for (const s of RS) raidat.push(viiva([P(s, wB(s) * 1.1), P(s + 0.02, (wF(s) + wB(s)) / 2), P(s, wF(s) * 1.1)], lod > 0.5 ? 0.017 : 0.028, KV.sukkaRaita, 0.9));
+  // kalevala: housunlahje helman alta polven yli sukan suuhun (sukka lahkeen päällä) + säärinauha.
+  // moderni: kapeat housut, lahje käännetty säären puoliväliin, jolloin raidallinen sukka näkyy lahkeen ja kengän välissä.
+  const SG = M ? 0.58 : 0.19;
+  const housuAlue = [reisi, polvi, nelio(K, Aa, -0.35, SG, 0.5)];
+  const nauhaV = M ? [] : [viiva([P(SG, wB(SG) * 1.2), P(SG + 0.012, (wF(SG) + wB(SG)) / 2), P(SG, wF(SG) * 1.2)], 0.034, KV.vyo, 0.95)];
+  // polven alapinta varjossa (pieni taso kulman alla), vain taivutetussa polvessa
+  const tv = clamp((taivu - 0.3) / 0.6, 0, 1);
+  const polviVarjo = tv > 0 ? [[lerp2(k1, k2, 0.45), k2, add(e2, mul(ax, 0.2 * tv)), add(K, add(mul(n, WK * 0.3), mul(ax, 0.1 * tv)))]] : null;
+  const osat = [
+    { muoto, vari: KV.sukka, varjo: KV.sukkaV, siirto: 0.17, viivat: raidat },
+    { muoto, alue: housuAlue, alueVarjo: false, vari: M ? KV.housuM : KV.housu, varjo: M ? KV.housuMV : KV.housuV, siirto: 0.2, viivat: nauhaV, varjoLisa: polviVarjo },
+  ];
+  if (M) {   // lahkeen käänne: nauha hieman säärtä leveämpi, oma ääriviiva
+    const s0 = SG - 0.1, s1 = SG;
+    const kaanne = kayra([[...P(s0, wF(s0) + 0.03), 1], [...P(s1, wF(s1) + 0.035), 1], [...P(s1, wB(s1) - 0.035), 1], [...P(s0, wB(s0) - 0.03), 1]], true, 2);
+    osat.push({ muoto: [kaanne], vari: KV.housuM, varjo: KV.housuMV, siirto: 0.08, oma: true,
+      viivat: [viiva([P(s0 + 0.05, wB(s0) - 0.02), P(s0 + 0.055, (wF(s0) + wB(s0)) / 2), P(s0 + 0.05, wF(s0) + 0.02)], 0.01, KV.housuMV, 0.5)] });
+  }
+  // kenkä (lapikas, nokka hieman ylös), oma ääriviiva; selin kärki lyhenee (jalkaterä poispäin)
+  const sk = selin ? 0.72 : 1;
+  const F = (x, y) => add(Aa, add(mul(f.fx, x > 0 ? x * sk : x), mul(f.fy, y)));
+  if (M) {   // nahkainen vaelluskenkä: varsi nilkan yli, pehmustettu suu, tumma pohja, nauhoitus; pituus 1,04 H
+    const kg = kayra([[-0.17, 0.28], [-0.23, 0.11], [-0.25, -0.1], [-0.25, -0.25], [-0.22, -0.32, 1], [0.2, -0.32], [0.58, -0.32], [0.75, -0.3], [0.8, -0.215, 1],
+      [0.74, -0.14], [0.56, -0.09], [0.36, -0.01], [0.23, 0.11], [0.19, 0.25, 1], [0.0, 0.29]].map(([x, y, t]) => [...F(x, y), t]), true, 5);
+    const pohja = [F(-0.4, -0.25), F(1.0, -0.25), F(1.0, -0.5), F(-0.4, -0.5)];
+    const kv = [viiva([F(-0.2, 0.2), F(0.0, 0.22), F(0.2, 0.2)], 0.012, KV.saapasV, 0.5)];
+    if (lod > 0.4) for (let i = 0; i < 3; i++) { const x = 0.2 + 0.09 * i, y = 0.16 - 0.08 * i; kv.push(viiva([F(x - 0.06, y - 0.04), F(x, y), F(x + 0.05, y + 0.05)], 0.011, KV.saapasV, 0.4)); }
+    kv.push(viiva([F(-0.22, -0.05), F(0.25, -0.12), F(0.75, -0.2)], 0.01, KV.saapasV, 0.3));
+    osat.push({ muoto: [kg], vari: KV.saapas, varjo: KV.saapasV, siirto: 0.1, oma: true, viivat: kv });
+    osat.push({ muoto: [kg], alue: [pohja], alueVarjo: false, vari: KV.pohja, varjo: KV.pohja, siirto: 0 });
+    return osat;
+  }
+  // k5: pituus 1,05 pään mittaa (kanta -0.245 .. kärki 0.81), matalampi rinta ja kapeampi kärki
+  const kenka = kayra([[-0.15, 0.12], [-0.22, 0.0], [-0.245, -0.18], [-0.205, -0.29, 1], [0.1, -0.3], [0.52, -0.3], [0.72, -0.275], [0.81, -0.205, 1], [0.68, -0.17], [0.44, -0.105], [0.22, 0.01], [0.13, 0.12]].map(([x, y, t]) => [...F(x, y), t]), true, 5);
+  const kv = [viiva([F(-0.19, -0.225), F(0.3, -0.24), F(0.7, -0.225)], 0.011, KV.kenkaV, 0.6)];
+  if (lod > 0.5) kv.push(viiva([F(-0.08, 0.08), F(0.02, -0.03), F(0.13, -0.11)], 0.011, KV.kenkaV, 0.4));
+  osat.push({ muoto: [kenka], vari: KV.kenka, varjo: KV.kenkaV, siirto: 0.1, oma: true, viivat: kv });
+  return osat;
+}
+
+function vartaloOsat(k, tuuliU, lod) {
+  const { P0, P1, P2, a } = k;
+  const B = (t) => bez(P0, P1, P2, t), Tn = (t) => nrm(bezd(P0, P1, P2, t));
+  const F = (t) => { const tt = Tn(t); return [tt[1], -tt[0]]; };
+  const at = (t, w) => add(B(t), mul(F(t), w));
+  const selin = a.selin > 0.5, C = k.C;
+  const olE = a.olat + (a.olatE || 0), olT = a.olat + (a.olatT || 0);   // lähi- ja kaukoolka erikseen (1c: lähiolka valahtaa)
+  const lev = [[0.24, -0.46, 0.41], [0.4, -0.47, 0.42], [0.56, -0.53, 0.47], [0.72, -0.58, 0.51]];
+  const back = lev.map(([t, b]) => at(t, b)), front = lev.map(([t, , f]) => at(t, f));
+  const top = selin
+    ? [C(-0.64, -0.34), C(-0.52, -0.08 + 0.14 * olT), C(-0.24, 0.07), C(0.2, 0.06), C(0.48, -0.06 + 0.14 * olE), C(0.6, -0.32)]
+    // hartialinja: epäkäslihas laskee kaulasta ulospäin, hartian korkein kohta kaulan juuren alapuolella;
+    // pääntie on U kaulan edessä (kaula piirretään rungon taakse)
+    : [C(-0.64, -0.3), C(-0.55, -0.07 + 0.14 * olE), C(-0.45, 0.03 + 0.08 * olE), [...C(-0.37, 0.1 + 0.03 * olE), 1], C(-0.2, 0.02), C(0.03, -0.02),
+      [...C(0.22, 0.04), 1], C(0.33, 0.0 + 0.07 * olT), C(0.45, -0.08 + 0.12 * olT), C(0.52, -0.32)];
+  const torso = kayra([...back, ...top, ...front.slice().reverse()], true, 5);
+  // helma: kupera verho vyöltä reisien yli polven tasalle
+  const tb = 0.24;
+  const Bb = at(tb, -0.47), Bf = at(tb, 0.42);
+  const pts = [{ p: add(Bb, [0, 0.08]), tag: 'vyo' }, { p: add(Bf, [0, 0.08]), tag: 'vyo' }];
+  const M = k.moderni, FH = M ? 0.2 : 0.9;
+  // tuuli helmassa: tuulen puolella kangas painuu reittä vasten (kapeampi), alapuolella liehuu tuulen suuntaan ja nousee
+  const hw = tuuliU * (a.helmaTuuli || 1), wv = min(abs(hw), 1.2), wd = Math.sign(hw), wk = min(wv, 1);
+  // moderni: lantiolle ulottuva anorakki (helma pakaran alla), liehuu lyhyemmin
+  const HP = M ? [[-0.16, 0.46, 'lantio'], [0.0, 0.54, 'lantio'], [FH, 0.52, 'helma']]
+    : [[-0.16, 0.42, 'lantio'], [0.0, 0.52, 'lantio'], [0.45, 0.48, 'reisi'], [0.7, 0.45, 'liepe'], [FH, 0.42, 'helma']];
+  const HL = M ? [0.3, 0.07, 0.12, 0.06] : [0.55, 0.26, 0.13, 1];   // takareunan siirto, nosto, tuulen puolen kavennus, pudotus
+  for (const [Hh, K] of [[k.HE, k.KE], [k.HT, k.KT]]) {
+    const ax = nrm(sub(K, Hh)), n = perp(ax);
+    const drop = 0.32 * (1 - abs(ax[1])) * HL[3];
+    // -0.16: pakara lantionivelen takana (istuessa helma peittää sen, seistessä piste jää vyön alle rungon sisään)
+    for (const [f, w, tag] of HP) {
+      const c = add(Hh, mul(ax, f * REIS));
+      for (const sgn of [1, -1]) {
+        const lee = wd !== 0 && sgn * n[0] * wd > 0;
+        if (tag === 'liepe' && !lee) continue;
+        const ww = w - (lee ? 0 : (tag === 'helma' ? HL[2] : tag === 'reisi' ? 0.09 : 0) * wk);
+        let p = add(c, mul(n, sgn * ww));
+        if (tag === 'helma') p = add(p, [wd * wv * (lee ? HL[0] : 0.06), -drop - 0.04 + wv * (lee ? HL[1] : 0.02)]);
+        if (tag === 'liepe') p = add(p, [wd * wv * 0.44, 0.08 * wv]);
+        if (tag === 'reisi') p = add(p, [wd * wv * (lee ? 0.22 : 0.02), 0]);
+        if (tag === 'lantio' && lee) p = add(p, [wd * wv * 0.05, 0]);
+        pts.push({ p, tag, lee });
+      }
+    }
+  }
+  const hl = hull(pts);
+  const hpts = [];
+  for (let i = 0; i < hl.length; i++) {
+    const q = hl[i], nx = hl[(i + 1) % hl.length];
+    hpts.push([q.p[0], q.p[1], q.tag === 'vyo' || q.tag === 'helma' ? 1 : 0]);
+    if (q.tag === 'helma' && nx.tag === 'helma') {   // helman laineet
+      const d = sub(nx.p, q.p), m = len(d), nOut = nrm([d[1], -d[0]]);
+      const cnt = max(1, Math.round(m / 0.42));
+      for (let j = 1; j < cnt * 2; j++) hpts.push([...add(add(q.p, mul(d, j / (cnt * 2))), mul(nOut, (j % 2 ? 0.05 : -0.02) * (M ? 0.4 : 1))), 0]);
+    } else if (wv > 0.1 && q.lee && nx.lee && q.tag !== 'lantio') {   // liehuva takareuna: laineet tuulen alapuolella
+      const d = sub(nx.p, q.p), m = len(d), nOut = nrm([d[1], -d[0]]);
+      const cnt = max(1, Math.round(m / 0.28));
+      for (let j = 1; j < cnt * 2; j++) hpts.push([...add(add(q.p, mul(d, j / (cnt * 2))), mul(nOut, (j % 2 ? 0.07 : -0.025) * wk * (M ? 0.5 : 1))), 0]);
+    } else if (wv > 0.1 && !q.lee && !nx.lee && q.tag !== 'vyo' && nx.tag !== 'vyo') {   // tuulen puoli: kangas painuu reittä vasten
+      const d = sub(nx.p, q.p), nOut = nrm([d[1], -d[0]]);
+      hpts.push([...add(add(q.p, mul(d, 0.5)), mul(nOut, -0.035 * wk)), 0]);
+    }
+  }
+  const hame = kayra(hpts, true, 5);
+  const ketju = [];
+  { const s = hl.findIndex((q, i) => q.tag === 'helma' && hl[(i - 1 + hl.length) % hl.length].tag !== 'helma');
+    if (s >= 0) for (let j = 0; j < hl.length; j++) { const q = hl[(s + j) % hl.length]; if (q.tag !== 'helma') break; ketju.push(q.p); } }
+  const poimut = [];
+  if (ketju.length >= 2) {
+    for (const q of M ? (lod > 0.5 ? [0.35, 0.72] : []) : lod > 0.5 ? [0.3, 0.58, 0.82] : [0.5]) {
+      const top0 = lerp2(Bb, Bf, q), x = q * (ketju.length - 1), i = min(Math.floor(x), ketju.length - 2);
+      const bot = lerp2(ketju[i], ketju[i + 1], x - i);
+      const t0 = add(top0, mul(sub(bot, top0), 0.16)), m = lerp2(top0, bot, 0.6);
+      poimut.push({ pts: nauha(kayra([t0, add(m, [0.03, 0]), add(bot, mul(nrm(sub(top0, bot)), 0.02))], false, 5), (s) => 0.05 * pow(s, 1.3) + 0.004), vari: M ? KV.takkiV : KV.paitaV });
+    }
+  }
+  const vyo = kayra([at(0.2, -0.6), at(0.3, -0.6), at(0.3, 0.6), at(0.2, 0.6)].map((p) => [...p, 1]), true, 2);
+  const viivat = [...poimut];
+  const muoto = [torso, hame];
+  if (!M) {
+    if (!selin && lod > 0.3) viivat.push(viiva([C(0.3, 0.02), C(0.34, -0.2), C(0.36, -0.4)], 0.012));
+    if (selin && lod > 0.3) viivat.push(viiva([C(-0.06, 0.0), C(-0.1, -0.4), C(-0.14, -0.85)], 0.014, KV.paitaV, 0.1), viiva([C(-0.42, -0.3), C(-0.3, -0.5), C(-0.24, -0.72)], 0.012, KV.paitaV, 0.1));
+    return {
+      runko: { muoto, vari: KV.paita, varjo: KV.paitaV, siirto: 0.34, viivat },
+      vyo: { muoto, alue: [vyo], vari: KV.vyo, varjo: KV.vyoV, siirto: 0.05, oma: true },
+      lantio: { Bb, Bf },
+      torso,
+    };
+  }
+  // ---- moderni anorakki ----
+  // puolivetoketju ja rintatasku edessä; selin selkäsauma
+  if (!selin && lod > 0.3) {
+    viivat.push(viiva([C(0.1, -0.02), C(0.13, -0.4), C(0.16, -0.8)], 0.014, KV.takkiV, 0.15));
+    viivat.push(viiva([at(0.62, 0.12), at(0.6, 0.3), at(0.63, 0.44)], 0.012, KV.takkiV, 0.3));
+  }
+  if (selin && lod > 0.3) viivat.push(viiva([C(-0.06, 0.0), C(-0.1, -0.4), C(-0.14, -0.85)], 0.014, KV.takkiV, 0.1));
+  const ext = [];   // [z, osat]
+  // huppu: kasana niskassa hartioiden takana; tuuli nostaa ja vie sen ulkoreunaa tuulen suuntaan
+  const hv = (m) => [wd * wv * 0.14 * m, wv * 0.05 * m];
+  const hupP = selin
+    ? [[-0.36, 0.12, 0], [0.0, 0.2, 0.5], [0.34, 0.1, 0], [0.32, -0.24, 0.3], [0.0, -0.4, 1], [-0.32, -0.24, 0.3]]
+    : [[-0.3, 0.2, 0], [-0.5, 0.27, 0.6], [-0.74, 0.12, 1], [-0.8, -0.14, 1], [-0.66, -0.36, 0.5], [-0.46, -0.3, 0], [-0.36, -0.04, 0]];
+  const huppu = kayra(hupP.map(([x, y, m]) => add(C(x, y), hv(m))), true, 5);
+  const hupV = selin ? [viiva([C(-0.24, 0.06), C(0.0, -0.22), C(0.24, 0.05)], 0.014, KV.takkiV, 0.2)]
+    : [viiva([add(C(-0.34, 0.16), hv(0.2)), add(C(-0.6, 0.06), hv(0.8)), add(C(-0.62, -0.22), hv(0.6))], 0.016, KV.takkiV, 0.2)];
+  ext.push([3.06, [{ muoto: [huppu], vari: KV.takki, varjo: KV.takkiV, valo: KV.takkiValo, siirto: 0.12, oma: true, viivat: hupV }]]);
+  if (!selin) {
+    // villapaidan kaulus pääntiessä
+    const kaulus = kayra([[...C(-0.37, 0.1), 1], C(-0.2, 0.02), C(0.03, -0.02), [...C(0.22, 0.04), 1], C(0.2, 0.14), C(0.02, 0.09), C(-0.2, 0.13), C(-0.34, 0.2)], true, 4);
+    ext.push([3.02, [{ muoto: [kaulus], vari: KV.villa, varjo: KV.villaV, siirto: 0.06, oma: true,
+      viivat: lod > 0.5 ? [viiva([C(-0.3, 0.13), C(-0.1, 0.07), C(0.1, 0.05), C(0.2, 0.09)], 0.009, KV.villaV, 0.3)] : [] }]]);
+    // reppu selässä (rungon takana: näkyy selän ääriviivan ulkopuolella) ja olkahihnat rinnan päällä
+    const reppu = kayra([[...at(0.36, -0.4), 1], at(0.38, -0.86), at(0.5, -0.97), at(0.78, -0.95), at(0.9, -0.82), at(0.93, -0.62), [...at(0.92, -0.4), 1]], true, 5);
+    const kansi = viiva([at(0.74, -0.55), at(0.72, -0.78), at(0.76, -0.97)], 0.016, KV.reppuV, 0.2);
+    ext.push([2.95, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [kansi] }]]);
+    // hihnat kaartuvat kainaloon (lähikäsivarren alle) ja rinnan etureunan taakse, päät kapenevat
+    const hihna = (pts, w) => ({ pts: nauha(kayra(pts, false, 5), (s) => w * (s < 0.75 ? 1 : 1 - 0.75 * (s - 0.75) / 0.25)), vari: KV.hihna });
+    const h1 = hihna([C(-0.52, 0.0), C(-0.36, 0.06), C(-0.2, -0.2), C(-0.2, -0.6), C(-0.38, -0.92)], 0.04);
+    const h2 = hihna([C(0.3, 0.02), C(0.41, -0.22), C(0.47, -0.52)], 0.03);
+    ext.push([3.08, [{ muoto: [h1.pts, h2.pts], vari: KV.hihna, varjo: KV.hihnaV, siirto: 0.04, oma: true }]]);
+  } else {
+    const reppu = kayra([[...C(-0.34, -0.42), 1], C(0.3, -0.42), [...C(0.34, -1.3), 1], [...C(-0.36, -1.3), 1]], true, 4);
+    ext.push([3.6, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [viiva([C(-0.32, -0.7), C(0.0, -0.74), C(0.3, -0.7)], 0.016, KV.reppuV, 0.2)] }]]);
+  }
+  // talvi: harmaa villahuivi kaulan ympärillä, pää riippuu rinnalla ja liehuu tuulen suuntaan
+  if (k.talvi > 0.3 && !selin) {
+    const un = k.un, fn = [un[1], -un[0]];
+    const Q = (x, y) => add(k.P2, add(mul(fn, x), mul(un, y)));
+    const rulla = kayra([Q(-0.52, -0.18), Q(-0.55, 0.08), Q(-0.42, 0.3), Q(0.0, 0.3), Q(0.36, 0.22), Q(0.44, 0.0), Q(0.36, -0.2), Q(0.0, -0.26)], true, 5);
+    const s0 = Q(0.22, -0.12), pa = add(s0, [-0.05 + wd * wv * 0.3, -0.85 + 0.1 * wv]);
+    const hanta = nauha(kayra([s0, add(lerp2(s0, pa, 0.5), [wd * wv * 0.06, 0]), pa], false, 5), (s) => 0.12 + 0.02 * s);
+    const hv2 = lod > 0.5 ? [viiva([Q(-0.4, 0.02), Q(0.0, -0.06), Q(0.34, 0.02)], 0.012, KV.huiviV, 0.3)] : [];
+    ext.push([3.09, [{ muoto: [hanta], vari: KV.huivi, varjo: KV.huiviV, siirto: 0.08, oma: true }, { muoto: [rulla], vari: KV.huivi, varjo: KV.huiviV, siirto: 0.1, oma: true, viivat: hv2 }]]);
+  }
+  return {
+    runko: { muoto, vari: KV.takki, varjo: KV.takkiV, valo: KV.takkiValo, siirto: 0.34, viivat },
+    vyo: null, ext,
+    lantio: { Bb, Bf },
+    torso,
+  };
+}
+
+function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
+  const kk = puoli === 'E' ? k.kE : k.kT, a = k.a, muotoK = puoli === 'E' ? a.kE : a.kT;
+  const { S, E, W, hx, hy } = kk;
+  // olkavarsi (hihan leveys, hartialihaksen pyöreys) + paljas kyynärvarsi + kämmen = yksi muoto.
+  // Yläpää alkaa olkanivelestä ja jää rungon hartialinjan sisään (ei omaa kaarta vartalon päälle).
+  const olka = putki(S, E, [[0.0, 0.2, -0.22], [0.12, 0.25, -0.27], [0.4, 0.235, -0.235], [0.72, 0.215, -0.215], [0.9, 0.2, -0.2], [1.0, 0.18, -0.19]], [0.7, 0.85]);
+  const varsi = putki(E, W, [[0.0, 0.175, -0.185], [0.2, 0.21, -0.195], [0.52, 0.17, -0.15], [0.88, 0.115, -0.105], [1.0, 0.105, -0.1]], [0.85, 0.4]);
+  const km = kammen(muotoK);
+  const H2 = ([x, y, t]) => [...add(W, add(mul(hx, x * KS), mul(hy, y * KS))), t];
+  const massa = kayra(km.m.map(H2), true, 4);
+  const peukalo = kayra(km.p.map(H2), true, 4);
+  const muoto = [olka, varsi, massa];
+  const ax = nrm(sub(E, S)), n = perp(ax), L = len(sub(E, S));
+  const P = (s, w) => add(S, add(mul(ax, s * L), mul(n, w)));
+  const HS = 0.8;   // hihansuu (käärity) kyynärpään yläpuolella
+  const hihaAlue = [nelio(S, E, -0.6, HS, 0.34)];
+  // tuulessa hihansuun liepeet liehuvat tuulen alapuolella (tuulen puolella hiha on käsivartta vasten)
+  const wv = min(abs(tuuliU) * (a.helmaTuuli || 1), 1.2), wd = Math.sign(tuuliU);
+  if (wv > 0.05) {
+    const sg = Math.sign(n[0] * wd) || -1, dv = [wd, 0];
+    const Q = (s, w, m, t) => [...add(P(s, sg * w), mul(dv, m * wv)), t ? 1 : 0];
+    const liepe = kayra([Q(HS - 0.5, 0.12, 0), Q(HS - 0.3, 0.235, 0.04), Q(HS - 0.1, 0.255, 0.12), Q(HS + 0.01, 0.25, 0.19, 1),
+      Q(HS + 0.045, 0.205, 0.12), Q(HS + 0.03, 0.15, 0.1, 1), Q(HS, 0.04, 0)], true, 4);
+    muoto.push(liepe); hihaAlue.push(liepe);
+  }
+  const suu = [viiva([P(HS, 0.26), P(HS + 0.02, 0), P(HS, -0.26)], 0.016), viiva([P(HS - 0.11, 0.26), P(HS - 0.1, 0), P(HS - 0.11, -0.26)], 0.01, KV.paitaV, 0.3)];
+  const sormet = lod > 0.4 ? km.s.map((sv) => viiva(sv.map(H2).map((p) => [p[0], p[1]]), 0.011, KV.viiva, 0.3)) : [];
+  if (k.moderni) {   // pitkä anorakin hiha ranteeseen asti; resorisuu ranteessa, kyynärtaipeen ryppy
+    const varsiH = putki(E, W, [[0.0, 0.2, -0.21], [0.2, 0.22, -0.21], [0.52, 0.19, -0.175], [0.86, 0.15, -0.14], [1.0, 0.135, -0.125]], [0.85, 0.3]);
+    const ax2 = nrm(sub(W, E)), n2 = perp(ax2), L2 = len(sub(W, E));
+    const P2 = (s, w) => add(E, add(mul(ax2, s * L2), mul(n2, w)));
+    const mo = [olka, varsiH, massa];
+    const hiha = [nelio(S, E, -0.6, 1.05, 0.4), nelio(E, W, -0.2, 0.985, 0.4)];
+    const hv = [viiva([P2(0.86, 0.16), P2(0.88, 0), P2(0.86, -0.15)], 0.013, KV.takkiV, 0.4)];
+    if (lod > 0.5) hv.push(viiva([P(0.82, 0.12), P(0.92, 0.02), P(0.98, -0.12)], 0.011, KV.takkiV, 0.3));
+    return [
+      { muoto: mo, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
+      { muoto: mo, alue: hiha, vari: KV.takki, varjo: KV.takkiV, valo: KV.takkiValo, siirto: 0.16, viivat: hv },
+      { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true },
+    ];
+  }
+  return [
+    { muoto, vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: sormet, liitos: runko && k.a.selin < 0.5 ? { runko, S, r: 0.4 } : null },
+    { muoto, alue: hihaAlue, vari: KV.paita, varjo: KV.paitaV, siirto: 0.16, viivat: suu },
+    { muoto: [peukalo], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true },
+  ];
+}
+
+function torviOsat(M, d, lod, mitta = 1, kaari = 0.0) {   // M suukappale, d suunta; kartio + tuohiraidat
+  const n = perp(d), Lt = TORVI * mitta;
+  const P = (s, w) => add(M, add(mul(d, s * Lt), mul(n, w + kaari * sin(PI * s))));
+  const r = (s) => 0.035 + 0.11 * pow(s, 1.6);
+  const ss = [0, 0.25, 0.5, 0.75, 0.92, 1.0];
+  const pts = [...ss.map((s) => P(s, r(s))), [...P(1.02, 0.17), 1], [...P(1.02, -0.17), 1], ...ss.slice().reverse().map((s) => P(s, -r(s)))];
+  const raidat = [];
+  for (const s of lod > 0.5 ? [0.18, 0.38, 0.58, 0.78] : [0.3, 0.65]) raidat.push({ pts: nauha([P(s - 0.02, r(s) * 0.95), P(s + 0.03, -r(s) * 0.95)], () => 0.018), vari: KV.torviRaita });
+  return [{ muoto: [kayra(pts, true, 4)], vari: KV.torvi, varjo: KV.torviV, siirto: 0.07, viivat: raidat }];
+}
+
+// ---------------- piirto ----------------
+const suunnista = (p) => (ala(p) < 0 ? p.slice().reverse() : p);
+function polku(ctx, pts) { ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function polut(ctx, ps) { ctx.beginPath(); for (const p of ps) if (p.length > 2) polku(ctx, suunnista(p)); }
+function laajenna(pts, L, lw) {   // ulospäin laajennettu ääriviiva: varjopuolella paksumpi
+  const n = pts.length, s = ala(pts) > 0 ? 1 : -1, out = [];
+  for (let i = 0; i < n; i++) {
+    const t = nrm(sub(pts[(i + 1) % n], pts[(i - 1 + n) % n]));
+    const no = s > 0 ? [t[1], -t[0]] : [-t[1], t[0]];
+    out.push(add(pts[i], mul(no, lw * (0.75 + 1.1 * clamp(-dot(no, L), 0, 1)))));
+  }
+  return out;
+}
+const TAYTTO = (ctx) => ctx.fillRect(-60, -30, 120, 80);
+function piirraYksikko(ctx, u, Y) {
+  if (u.piirra) { if (!Y.siluetti) u.piirra(ctx, Y); return; }   // k7: oma piirtofunktio (kortin kuva)
+  const V = Y.vaanna;
+  const osat = u.osat.map((o) => ({ ...o, muoto: o.muoto.map(V), alue: o.alue ? o.alue.map(V) : null, viivat: (o.viivat || []).map((v) => ({ ...v, pts: V(v.pts) })),
+    varjoLisa: o.varjoLisa ? o.varjoLisa.map(V) : null, liitos: o.liitos ? { runko: V(o.liitos.runko), S: V([o.liitos.S])[0], r: o.liitos.r } : null }));
+  if (Y.siluetti) { ctx.fillStyle = Y.siluetti; for (const o of osat) if (!o.alue) { polut(ctx, o.muoto); ctx.fill(); } return; }
+  ctx.fillStyle = KV.viiva;
+  if (u.halo !== false) for (const o of osat) if (!o.alue) {
+    const reuna = () => { ctx.beginPath(); for (const p of o.muoto) polku(ctx, suunnista(laajenna(p, Y.L, Y.lw))); };
+    if (o.liitos) {
+      // raajan ja rungon liitos: rungon ulkopuolella täysi ääriviiva, rungon päällä viiva häipyy olkanivelen ympäriltä,
+      // jolloin hartia, rinta ja olkavarren yläosa ovat yhtä muotoa
+      const { runko, S, r } = o.liitos;
+      ctx.save(); ctx.beginPath(); polku(ctx, [[-60, -30], [60, -30], [60, 50], [-60, 50]]); polku(ctx, runko); ctx.clip('evenodd');
+      reuna(); ctx.fill(); ctx.restore();
+      ctx.save(); polut(ctx, [runko]); ctx.clip();
+      const g = ctx.createRadialGradient(S[0], S[1], r * 0.7, S[0], S[1], r * 1.3);
+      g.addColorStop(0, 'rgba(46,38,32,0)'); g.addColorStop(1, KV.viiva);
+      ctx.fillStyle = g; reuna(); ctx.fill(); ctx.restore(); ctx.fillStyle = KV.viiva;
+    } else { reuna(); ctx.fill(); }
+  }
+  for (const o of osat) {
+    ctx.save();
+    if (o.alue) { polut(ctx, o.muoto); ctx.clip(); }
+    const R = o.alue || o.muoto;
+    if (o.oma) { ctx.fillStyle = KV.viiva; ctx.beginPath(); for (const p of R) polku(ctx, suunnista(laajenna(p, Y.L, Y.lw))); ctx.fill(); }
+    polut(ctx, R); ctx.clip();
+    const varj = o.varjo && o.siirto;
+    ctx.fillStyle = varj ? o.varjo : o.vari; TAYTTO(ctx);
+    if (varj) {
+      const sv = [Y.L[0] * o.siirto, Y.L[1] * o.siirto * 0.7];
+      const sh = (ps) => ps.map((p) => p.map((q) => add(q, sv)));
+      if (o.alue) { polut(ctx, sh(o.muoto)); ctx.clip(); }
+      if (!(o.alue && o.alueVarjo === false)) { polut(ctx, sh(R)); ctx.clip(); }
+      ctx.fillStyle = o.valo || o.vari; TAYTTO(ctx);
+      if (o.valo) {   // kolmas sävy: valoa kohti oleva kapea reuna (muoto ∖ valosta poispäin siirretty muoto)
+        const sv2 = [-Y.L[0] * o.siirto * 0.35, -Y.L[1] * o.siirto * 0.35 * 0.7];
+        polut(ctx, o.muoto.map((p) => p.map((q) => add(q, sv2)))); ctx.clip();
+        ctx.fillStyle = o.vari; TAYTTO(ctx);
+      }
+    }
+    ctx.restore();
+    if (o.varjoLisa) { ctx.save(); polut(ctx, o.muoto); ctx.clip(); if (o.alue) { polut(ctx, o.alue); ctx.clip(); } ctx.fillStyle = o.varjo; polut(ctx, o.varjoLisa); ctx.fill(); ctx.restore(); }
+    if (o.viivat.length) {
+      ctx.save();
+      if (!o.vapaa) { polut(ctx, o.muoto); ctx.clip(); }
+      for (const v of o.viivat) if (v.pts.length > 2) { ctx.fillStyle = v.vari; ctx.beginPath(); polku(ctx, v.pts); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+}
+
+// pään rigin muoto (hahmo.js:n lvl/sec/kaulaA replikoituina, vain leikkausta varten): pää ja rigin oma kaula kuvatasossa
+const PAA_TAULU = [[-0.35, 0.64, 0.62, 0.88, 2.2], [-0.05, 0.64, 0.64, 0.82, 2.3], [0.12, 0.64, 0.60, 0.70, 2.4],
+  [0.40, 0.57, 0.57, 0.52, 2.7], [0.62, 0.47, 0.58, 0.36, 3.2], [0.82, 0.33, 0.60, 0.26, 3.2], [0.93, 0.22, 0.60, 0.20, 3.0], [1.0, 0.22, 0.60, 0.20, 3.0]];
+const sstep = (a0, b0, x) => { const t = clamp((x - a0) / (b0 - a0), 0, 1); return t * t * (3 - 2 * t); };
+function paaTaso(y, LT) {
+  let r;
+  if (y < -0.35) { const t = (y + 0.35) / 0.65, f = sqrt(max(0, 1 - t * t)); r = { a: 0.64 * f, zf: 0.62 * f, zb: 0.88 * f, n: 2.2 }; }
+  else {
+    let i = 0; while (i < PAA_TAULU.length - 2 && y > PAA_TAULU[i + 1][0]) i++;
+    const A0 = PAA_TAULU[i], B0 = PAA_TAULU[i + 1], kk = clamp((y - A0[0]) / (B0[0] - A0[0]), 0, 1);
+    r = { a: lerp(A0[1], B0[1], kk), zf: lerp(A0[2], B0[2], kk), zb: lerp(A0[3], B0[3], kk), n: lerp(A0[4], B0[4], kk) };
+  }
+  if (y > 0.93) { const t = (y - 0.93) / 0.07, f = pow(max(0, 1 - t * t), 0.3); r.a *= f; r.zf *= 0.9 + 0.1 * f; r.zb *= f; }
+  r.zf += 0.05 * Math.exp(-(((y + 0.15) / 0.07) ** 2)) + (0.03 + 0.06 * LT) * Math.exp(-(((y - 0.93) / 0.09) ** 2));
+  r.a += 0.025 * Math.exp(-(((y - 0.08) / 0.14) ** 2));
+  return r;
+}
+function paaSec(lv, ang, zc = 0) {
+  const c = cos(ang), s = sin(ang), p = 2 / lv.n;
+  const zr = Math.sign(s) * pow(abs(s), p);
+  return [lv.a * Math.sign(c) * pow(abs(c), p), zc + (zr >= 0 ? lv.zf * zr : lv.zb * zr)];
+}
+const kuori = (pts) => hull(pts.map((p) => ({ p }))).map((q) => q.p);
+function rigAlueet(Tm, ilme, laaj) {   // palauttaa [pään ääriviiva (laajennettu viivan verran), rigin kaula] Tm-koordinaatein
+  const jaw = clamp(ilme.leukaAlas || 0, -0.3, 1), LT = clamp(ilme.leuanTyonto || 0, 0, 1);
+  const dy = (y) => y + jaw * 0.17 * sstep(0.38, 0.8, y);
+  const pp = [], kp = [];
+  for (let y = -1; y <= 1.0001; y += 0.04) {
+    const lv = paaTaso(y, LT); lv.a += laaj; lv.zf += laaj; lv.zb += laaj;
+    for (let i = 0; i < 36; i++) { const s2 = paaSec(lv, (i / 36) * 2 * PI); pp.push(Tm(s2[0], dy(y), s2[1])); }
+  }
+  for (let y = 0.5; y <= 1.8001; y += 0.1) {
+    const lv = { a: 0.33 + 0.035 * sstep(0.9, 1.6, y) + 0.05, zf: 0.41, zb: 0.41, n: 2.4 };
+    for (let i = 0; i < 24; i++) { const s2 = paaSec(lv, (i / 24) * 2 * PI, -0.12); kp.push(Tm(s2[0], y, s2[1])); }
+  }
+  return [kuori(pp), kuori(kp)];
+}
+
+function rigPaita(o) {   // rigin paita (hahmo.js Tb), laajennettuna viivojen verran
+  const u = o.koko / 2, thb = clamp(o.kaanto, -1, 1) * PI / 2 * 0.4, cb = cos(thb), sb = sin(thb);
+  const rb = o.kallistus * 0.1, crb = cos(rb), srb = sin(rb);
+  const Tb = (x, y, z) => { const X = x * cb + z * sb, dyy = y - 1.9; return [(X * crb - dyy * srb) * u, ((X * srb + dyy * crb) + 1.9) * u]; };
+  const pts = [];
+  for (const [x, y, z] of [[-0.42, 1.52, 0.1], [-1.15, 1.72, -0.05], [-1.62, 2.0, 0.0], [-2.0, 7, 0.0], [2.0, 7, 0.0], [1.62, 2.0, 0.0], [1.15, 1.72, -0.05], [0.42, 1.52, 0.1], [0.22, 1.7, 0.3], [0, 1.98, 0.42], [-0.22, 1.7, 0.3]])
+    for (const [ex, ey] of [[0.07, 0], [-0.07, 0], [0, 0.07], [0, -0.07]]) pts.push(Tb(x + ex, y + ey, z));
+  return kuori(pts);
+}
+
+// pään rigin muunnos (hahmo.js piirraKasvot T(), replikoitu ankkurin ja leikkauksen laskemiseen)
+function paaMuunnos(o) {
+  const u = o.koko / 2, th = clamp(o.kaanto, -1, 1) * PI / 2, ct = cos(th), st = sin(th);
+  const ph = -(o.nyokkays) * 0.5 + (o.lt || 0) * 0.12, cp = cos(ph), sp = sin(ph);
+  const ro = o.kallistus * 0.4, cr = cos(ro), sr = sin(ro);
+  return (x, y, z) => {
+    const X = x * ct + z * st, Z = -x * st + z * ct, Y = y - 0.6;
+    const Y2 = Y * cp - Z * sp + 0.6, dxx = X, dyy = Y2 - 1.9;
+    return [(dxx * cr - dyy * sr) * u, ((dxx * sr + dyy * cr) + 1.9) * u];
+  };
+}
+
+export function piirraKeho(ctx, o) {
+  const korkeus = o.korkeus || 400, Hpx = korkeus / 7.5, s = o.suunta === -1 ? -1 : 1;
+  const k = luuranko({ ...OLETUS, ...(o.asento || ASENNOT.seisoo) });
+  const a = k.a;
+  // asu: 'moderni' (oletus: anorakki, reppu, vaelluskengät) tai 'kalevala' (vanha tunika, vyö ja torvi vyöllä).
+  // talvi 0..1 (valinta tai asento): > 0,3 = villahuivi; palautetaan k.suuKuva (suun kohta kankaalla, hengityshöyryä varten).
+  k.moderni = (o.asu ?? a.asu ?? 'moderni') !== 'kalevala';
+  k.talvi = clamp(o.talvi ?? a.talvi ?? 0, 0, 1);
+  // tuuli kuvatasossa (+ = oikealle); tuuliEdesta-asennossa tuuli 0..1 puhaltaa hahmon taakse. Helma ja tukka voivat
+  // saada eri viiveellä tasoitetun arvon (tuuliHelma, tuuliTukka).
+  const ws = a.tuuliEdesta ? -s : 1;
+  const wHelma = clamp((o.tuuliHelma ?? o.tuuli ?? 0) * ws, -1, 1), wTukka = clamp((o.tuuliTukka ?? o.tuuli ?? 0) * ws, -1, 1);
+  const tuuliU = wHelma * s;
+  const lod = clamp((Hpx - 20) / 30, 0, 1);
+  // alakulma: lähellä maata oleva suurempi, ylhäällä pienempi (sc), pystysuunta puristuu samassa suhteessa
+  const c = clamp(o.alhaalta || 0, 0, 0.8);
+  const sc = (y) => 1 / (1 + (c * max(y, -1)) / 7.5);
+  const Yv = (y) => (c > 0 ? (7.5 / c) * log(1 + (c * max(y, -1)) / 7.5) : y);
+  const vp = (p) => (c > 0 ? [p[0] * sc(p[1]), Yv(p[1])] : p);
+  const Lw = [-0.53, 0.85];                            // valo maailmassa: ylhäältä vasemmalta (kuten pään rigissä)
+  const Y = { L: [Lw[0] * s, Lw[1]], lw: max(1.1, 0.0075 * Hpx) / Hpx, siluetti: o.siluetti || null, vaanna: (ps) => ps.map(vp) };
+  const yks = [];
+  const U = (z, osat, extra = {}) => yks.push({ z, osat, ...extra });
+
+  // maa: kosketusvarjo kontaktien alla
+  const kosk = [];
+  for (const [Aa, f] of [[k.AE, k.fE], [k.AT, k.fT]]) for (const q of [[-0.24, -0.28], [0.8, -0.22], [0.5, -0.3], [0.1, 0.2], [-0.2, 0.17]]) { const p = add(Aa, add(mul(f.fx, q[0]), mul(f.fy, q[1]))); if (p[1] < 0.15) kosk.push(p[0]); }
+  if (a.istuin > 0) kosk.push(k.P0[0] - 1.55, k.P0[0] + 1.35);
+  for (const kk of [k.kE, k.kT]) if (kk.W[1] < 0.35) kosk.push(kk.W[0] - 0.1, kk.W[0] + 0.85 * KS);
+  for (const p of [k.KE, k.KT]) if (p[1] < 0.45) kosk.push(p[0] + 0.2);
+  if (a.pyora > 0.5) kosk.push(PYORA.taka[0] - 0.5, PYORA.etu[0] + 0.5);
+  if (!o.siluetti && o.maa !== false && kosk.length) {
+    const x0 = Math.min(...kosk) - 0.3, x1 = Math.max(...kosk) + 0.3, cx = (x0 + x1) / 2, rx = (x1 - x0) / 2;
+    const el = []; for (let i = 0; i < 32; i++) { const t = (i / 32) * 2 * PI; el.push([cx + rx * cos(t), -0.01 + 0.085 * sin(t)]); }
+    U(-3, [{ muoto: [el], vari: KV.varjoMaa }], { halo: false });
+  }
+  // istuin ('ei' = ei piirretä, k7)
+  if (a.istuin > 0 && a.istuinLaji !== 'ei') {
+    const h = a.istuin, cx = k.P0[0] - 0.1;
+    if (a.istuinLaji === 'teljo') {
+      const lauta = kayra([[cx - 0.9, h - 0.17, 1], [cx + 0.7, h - 0.17, 1], [cx + 0.7, h, 1], [cx - 0.9, h, 1]], true, 2);
+      U(-2, [{ muoto: [lauta], vari: KV.puu, varjo: KV.puuV, siirto: 0.06 }]);
+    } else {
+      const w = 1.45;
+      const m = kayra([[cx - w, 0, 1], [cx - w * 0.85, h * 0.55], [cx - w * 0.45, h * 0.95], [cx + 0.05, h], [cx + w * 0.5, h * 0.9], [cx + w * 0.86, h * 0.5], [cx + w, 0, 1]], true, 6);
+      const ruoho = [];
+      for (const [x0, l, kk] of [[-0.75, 0.32, -0.3], [-0.4, 0.38, -0.15], [0.62, 0.3, 0.3], [0.85, 0.24, 0.45]]) {
+        const bx = cx + x0 * w, by = h * (1 - 0.7 * (x0 * x0)) - 0.04;
+        ruoho.push({ pts: nauha(kayra([[bx, by], [bx + kk * 0.5 * l + tuuliU * 0.06, by + l * 0.6], [bx + kk * l + tuuliU * 0.12, by + l]], false, 4), (t) => 0.035 * (1 - t)), vari: KV.mattasV });
+      }
+      U(-2, [{ muoto: [m], vari: KV.mattas, varjo: KV.mattasV, siirto: 0.4, viivat: ruoho, vapaa: true }]);
+    }
+  }
+  U(1, jalkaOsat(k, 'T', lod));
+  U(2, jalkaOsat(k, 'E', lod));
+  if (a.pyora > 0.5) for (const [z, os] of pyoraOsat(a.poljin || 0, lod)) U(z, os);   // k7: pyörä jalkojen väliin
+  if (a.kirves > 0.5) {   // k7: kirves kaukokäden otteesta varren suuntaan
+    const kk = k.kT, G = add(kk.W, add(mul(kk.hx, 0.38 * KS), mul(kk.hy, 0.03 * KS)));
+    U(4.5, kirvesOsat(G, [cos(a.kirvesKulma * D), sin(a.kirvesKulma * D)], a.katkennut > 0.5));
+  }
+  if (a.kortti > 0.5) {   // k7: postikortti lähikädessä (reunus + kuva-ala omalla piirtofunktiolla, kuva ei peilaudu)
+    const kk = k.kE, G = add(kk.W, add(mul(kk.hx, 0.42 * KS), mul(kk.hy, 0.02 * KS)));
+    const up = rot(kk.hx, (a.korttiKulma || 0) * D), rt = [up[1], -up[0]], KW = 0.64, KH = 0.44, R = 0.035;
+    const c0 = add(G, add(mul(rt, -0.22 * KW), mul(up, -0.07)));
+    const Q = (x, y) => add(c0, add(mul(rt, x), mul(up, y)));
+    U(a.zE - 0.5, [{ muoto: [[Q(0, 0), Q(KW, 0), Q(KW, KH), Q(0, KH)]], vari: KV.kortti, varjo: KV.korttiV, siirto: 0.012 }]);
+    const kuva = o.korttiKuva || a.korttiKuva || ((c2, w, h) => {
+      c2.fillStyle = '#2F4C7E'; c2.fillRect(0, 0, w, h); c2.fillStyle = '#F2C94C';
+      for (const fx of [0.42, 0.58]) { c2.beginPath(); c2.arc(fx * w, 0.55 * h, max(0.6, 0.065 * h), 0, 2 * PI); c2.fill(); }
+    });
+    U(a.zE - 0.45, [], { piirra: (cx, Yy) => {
+      let [TL, TR, BL] = [Q(R, KH - R), Q(KW - R, KH - R), Q(R, R)];
+      if (s < 0) [TL, TR, BL] = [TR, TL, Q(KW - R, R)];
+      [TL, TR, BL] = Yy.vaanna([TL, TR, BL]);
+      const X = sub(TR, TL), Yd = sub(BL, TL), w = len(X) * Hpx, h = len(Yd) * Hpx;
+      cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
+      cx.transform(X[0] / w, X[1] / w, Yd[0] / h, Yd[1] / h, TL[0], TL[1]); kuva(cx, w, h); cx.restore();
+    } });
+  }
+  const v = vartaloOsat(k, tuuliU, lod);
+  U(3, v.vyo ? [v.runko, v.vyo] : [v.runko]);
+  for (const [z, os] of v.ext || []) U(z, os);
+  if (a.torvi < 0.5 && !k.moderni) {   // torvi vyöllä (vain kalevala-asussa)
+    const kiinni = lerp2(v.lantio.Bb, v.lantio.Bf, 0.18);
+    const d = nrm(rot([-0.35, -1], tuuliU * 0.06));
+    U(3.5, torviOsat(add(kiinni, [0.05, 0.05]), d, lod));
+  }
+  if (a.selin > 0.5) {   // selin: vanha kaula (korjataan omalla kierroksellaan)
+    const ax = nrm(sub(k.N, k.P2));
+    const kaula = putki(add(k.P2, mul(ax, -0.22)), add(k.N, mul(ax, 0.12)), [[0, 0.26, -0.3], [0.45, 0.2, -0.21], [1.0, 0.18, -0.18]], [0.3, 0.3]);
+    U(4, [{ muoto: [kaula], vari: KV.iho, varjo: KV.ihoV, siirto: 0.12 }]);
+  } else {   // kaula: paksu, rungon takana (pääntie = rungon yläreuna), niska ja kurkku eri linjat; pään rigin oma kaula leikataan pois
+    const un = k.un, fn = [un[1], -un[0]], L = KAULA;
+    const Q = (x, y, t) => [...add(k.P2, add(mul(fn, x), mul(un, y))), t ? 1 : 0];
+    const kaula = kayra([Q(-0.52, -0.3, 1), Q(-0.4, 0.04), Q(-0.3, 0.26), Q(-0.25, L + 0.12), Q(-0.2, L + 0.46), Q(0.06, L + 0.52), Q(0.22, L + 0.2),
+      Q(0.2, L - 0.02), Q(0.22, 0.12), Q(0.27, -0.08), Q(0.12, -0.34, 1)], true, 5);
+    // leuan alainen varjo kurkussa ja niskan yläosassa (yksi muoto)
+    const leuka = [Q(0.45, L + 0.08), Q(0.18, L + 0.05), Q(-0.1, L + 0.15), Q(-0.34, L + 0.28), Q(-0.34, L + 0.8), Q(0.45, L + 0.8)].map((p) => [p[0], p[1]]);
+    U(2.9, [{ muoto: [kaula], vari: KV.iho, varjo: KV.ihoV, siirto: 0.1, varjoLisa: [leuka] }]);
+  }
+  U(a.zT, kasiOsat(k, 'T', lod, v.torso, tuuliU));
+  U(a.zE, kasiOsat(k, 'E', lod, v.torso, tuuliU));
+  if (a.torvi >= 0.5 && k.torviS) U(a.zT - 0.5, torviOsat(k.torviS.M, k.torviS.d, lod));
+  if (a.esine > 0.5) {   // isän veitsi lähikämmenellä
+    const kk = k.kE, c0 = add(kk.W, add(mul(kk.hx, 0.55 * KS), mul(kk.hy, 0.1 * KS)));
+    const d = nrm(add(kk.hx, mul(kk.hy, 0.4))), n = perp(d);
+    const P = (s2, w) => add(c0, add(mul(d, s2), mul(n, w)));
+    const tera = kayra([[...P(-0.05, 0.04), 1], P(0.25, 0.05), [...P(0.5, 0.0), 1], P(0.3, -0.04), [...P(-0.05, -0.04), 1]], true, 4);
+    const pa = kayra([[...P(-0.05, 0.05), 1], [...P(-0.34, 0.045), 1], [...P(-0.34, -0.045), 1], [...P(-0.05, -0.05), 1]], true, 2);
+    U(a.zE - 0.5, [{ muoto: [pa], vari: KV.puu, varjo: KV.puuV, siirto: 0.03 }, { muoto: [tera], vari: KV.veitsi, varjo: KV.veitsiV, siirto: 0.03, oma: true }]);
+  }
+  if (a.oksa > 0.5) {   // oksa, johon molemmat kädet tarttuvat (otteiden kautta)
+    const G1 = add(k.kE.W, mul(k.kE.hx, 0.38 * KS)), G2 = add(k.kT.W, mul(k.kT.hx, 0.38 * KS));
+    const d = nrm(sub(G2, G1)), n = perp(d);
+    const P = (s2, w) => add(G1, add(mul(d, s2), mul(n, w)));
+    const Lg = len(sub(G2, G1));
+    const ok = kayra([[...P(-0.9, 0.06), 1], P(Lg * 0.5, 0.085), P(Lg + 0.6, 0.075), [...P(Lg + 1.4, 0.05), 1], [...P(Lg + 1.4, -0.05), 1], P(Lg + 0.6, -0.075), P(Lg * 0.5, -0.085), [...P(-0.9, -0.06), 1]], true, 4);
+    const varpu = kayra([[...P(Lg + 0.8, 0.05), 1], [...add(P(Lg + 1.2, 0.0), mul(n, 0.45)), 1], [...add(P(Lg + 1.24, 0.0), mul(n, 0.43)), 1], [...P(Lg + 1.0, 0.04), 1]], true, 2);
+    U(a.zT - 0.5, [{ muoto: [ok, varpu], vari: KV.puu, varjo: KV.puuV, siirto: 0.05 }]);
+  }
+  yks.sort((p, q) => p.z - q.z);
+
+  // pää: rigin kaula kallistetaan kuvatasossa kaulan kulmaan, pään oma nyökkäys kaulaan nähden 3D:nä
+  const kaanto = s * a.kaanto;
+  const ilme = { ...(typeof a.ilme === 'string' ? ILMEET[a.ilme] : a.ilme), nyokkays: 0, kallistus: 0 };
+  const nyok = clamp((a.paa - a.kaula) * D * 2, -0.8, 1.3);
+  const kall = (s * (a.kaula + a.kallistus) * D) / 0.4;
+  const koko = Hpx * sc(k.N[1]);
+  const Tm = paaMuunnos({ koko, kaanto, nyokkays: nyok, kallistus: kall, lt: clamp(ilme.leuanTyonto || 0, 0, 1) });
+  const ank = Tm(0, 1.3, -0.12);
+
+  const piirto = (cx) => {
+    cx.save(); cx.translate(o.x, o.y); cx.scale(s * Hpx, -Hpx);
+    for (const u of yks) if (u.z < 5) piirraYksikko(cx, u, Y);
+    cx.restore();
+    const Nw = vp(k.N), Np = [o.x + s * Nw[0] * Hpx, o.y - Nw[1] * Hpx];
+    if (a.selin > 0.5) {
+      { const q = vp(k.suu); k.suuKuva = [o.x + s * q[0] * Hpx, o.y - q[1] * Hpx]; }
+      cx.save(); cx.translate(o.x, o.y); cx.scale(s * Hpx, -Hpx); piirraTakaraivo(cx, k, Y, tuuliU); cx.restore();
+    } else {
+      const px = Np[0] - ank[0], py = Np[1] - ank[1];
+      const Tc = (x, y) => { const q = Tm(x, y, -0.12); return [px + q[0], py + q[1]]; };
+      { const q = Tm(0, 0.64, 0.6); k.suuKuva = [px + q[0], py + q[1]]; }   // suu (hahmo.js: suun taso y 0,64, kasvon pinta z ~0,6)
+      cx.save();
+      const cl = [Tc(-4, 1.3), Tc(4, 1.3), Tc(4, -4), Tc(-4, -4)];
+      cx.beginPath(); cx.moveTo(cl[0][0], cl[0][1]); for (const q of cl.slice(1)) cx.lineTo(q[0], q[1]); cx.closePath(); cx.clip();
+      {   // rigin oma (ohut) kaula pois pään ulkopuolelta: tilalla on keho.js:n kaula
+        const [pa, ka] = rigAlueet(Tm, ilme, 0.03);
+        const sp = (q) => [px + q[0], py + q[1]];
+        const suunta2 = (p, m) => (Math.sign(ala(p)) === m ? p : p.slice().reverse());
+        const ps = rigPaita({ koko, kaanto, kallistus: kall });
+        for (const pois of [ka, ps]) {   // kaula ja paita pois, paitsi pään sisällä (nonzero: kehys +, pois -, pää +)
+          cx.beginPath();
+          polku(cx, suunta2([[-1e4, -1e4], [3e4, -1e4], [3e4, 3e4], [-1e4, 3e4]], 1));
+          polku(cx, suunta2(pois.map(sp), -1));
+          polku(cx, suunta2(pa.map(sp), 1));
+          cx.clip();
+        }
+      }
+      piirraKasvot(cx, { x: px, y: py, koko, kaanto, nyokkays: nyok, kallistus: kall, ilme, tukkaTuuli: { x: wTukka * 0.9, y: 0 }, siemen: 7 });
+      cx.restore();
+    }
+    cx.save(); cx.translate(o.x, o.y); cx.scale(s * Hpx, -Hpx);
+    for (const u of yks) if (u.z >= 5) piirraYksikko(cx, u, Y);
+    if (o.luut) piirraLuut(cx, k, Hpx, vp);
+    cx.restore();
+  };
+  if (o.siluetti) {
+    const cv = new OffscreenCanvas(ctx.canvas.width, ctx.canvas.height), c2 = cv.getContext('2d');
+    c2.setTransform(ctx.getTransform());
+    piirto(c2);
+    c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalCompositeOperation = 'source-in'; c2.fillStyle = o.siluetti; c2.fillRect(0, 0, cv.width, cv.height);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cv, 0, 0); ctx.restore();
+  } else piirto(ctx);
+  // k7: otteiden kohdat kankaalla (px), esim. airojen tai muiden esineiden piirtoon kohtauksessa
+  const ot = (kk) => { const q = vp(add(kk.W, add(mul(kk.hx, 0.38 * KS), mul(kk.hy, 0.03 * KS)))); return [o.x + s * q[0] * Hpx, o.y - q[1] * Hpx]; };
+  k.otteet = { E: ot(k.kE), T: ot(k.kT) };
+  return k;
+}
+
+// k7: polkupyörä ilman ajajaa (samat x, y, korkeus, suunta, alhaalta kuin piirraKeho; x = keskiön kohta maassa).
+// vaihe = kammen kierros. osa: 'kaikki' (oletus) | 'taka' (kaukokampi, pyörät, runko) | 'etu' (lähikampi).
+export function piirraPyora(ctx, o) {
+  const Hpx = (o.korkeus || 400) / 7.5, s = o.suunta === -1 ? -1 : 1, lod = clamp((Hpx - 20) / 30, 0, 1);
+  const c = clamp(o.alhaalta || 0, 0, 0.8);
+  const vp = (p) => (c > 0 ? [p[0] / (1 + (c * max(p[1], -1)) / 7.5), (7.5 / c) * log(1 + (c * max(p[1], -1)) / 7.5)] : p);
+  const Y = { L: [-0.53 * s, 0.85], lw: max(1.1, 0.0075 * Hpx) / Hpx, siluetti: o.siluetti || null, vaanna: (ps) => ps.map(vp) };
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s * Hpx, -Hpx);
+  for (const [z, os] of pyoraOsat(o.vaihe || 0, lod)) if (o.osa === 'taka' ? z < 1.6 : o.osa === 'etu' ? z >= 1.6 : true) piirraYksikko(ctx, { z, osat: os }, Y);
+  ctx.restore();
+}
+
+// selin 3/4: niska, tukan massa suortuvina (kärjet niskaan), korva tukan alla, poski ja leuka kadonneena profiilina
+function piirraTakaraivo(c, k, Y, tuuliU) {
+  const Hc = add(k.N, mul(k.hu, 0.62));
+  const P = (x, y) => add(Hc, add(mul(k.hf, x), mul(k.hu, y)));
+  const w = tuuliU * 0.14;
+  // pää ja niska iholla: poski ja leuka oikealla (kasvot poispäin), niska alas hartioihin
+  const iho = kayra([[0.22, 0.3], [0.3, 0.1], [0.31, -0.12], [0.26, -0.3], [0.17, -0.42], [0.1, -0.5], [0.1, -0.78, 1], [-0.32, -0.8, 1], [-0.3, -0.5], [-0.38, -0.1], [-0.3, 0.3], [0.0, 0.48]].map(([x, y, t]) => [...P(x, y), t]), true, 5);
+  const korva = kayra([[0.04, -0.06], [0.12, -0.04], [0.17, -0.12], [0.16, -0.25], [0.09, -0.3], [0.04, -0.22]].map(([x, y]) => P(x, y)), true, 4);
+  // tukka: täyteläinen massa takaraivolla, suortuvien kärjet niskassa, korvan takana ja ohimolla
+  const tukka = kayra([
+    [0.26, 0.34], [0.2, 0.5], [0.02, 0.62], [-0.24, 0.6], [-0.42, 0.44], [-0.5, 0.16], [-0.48 + w * 0.3, -0.14], [-0.42 + w * 0.7, -0.4, 1],
+    [-0.36, -0.3], [-0.31 + w, -0.52, 1], [-0.24, -0.38], [-0.18 + w, -0.56, 1], [-0.11, -0.4], [-0.05 + w * 0.8, -0.5, 1], [-0.01, -0.33],
+    [0.03, -0.18], [0.02, -0.04], [0.08, 0.06], [0.14, 0.02, 1], [0.17, 0.14], [0.24, 0.18, 1], [0.23, 0.26],
+  ].map(([x, y, t]) => [...P(x, y), t]), true, 5);
+  const su = (q, ww) => ({ pts: nauha(kayra(q.map(([x, y]) => P(x + w * 0.4 * max(0, -y), y)), false, 4), (t) => ww * sin(PI * t) * (1 - 0.3 * t)), vari: KV.tukkaV });
+  const suortuvat = [su([[-0.04, 0.6], [-0.26, 0.38], [-0.36, 0.0], [-0.36, -0.3]], 0.022), su([[0.08, 0.56], [-0.1, 0.32], [-0.18, -0.04], [-0.2, -0.34]], 0.02), su([[0.18, 0.44], [0.04, 0.24], [-0.04, -0.06], [-0.06, -0.3]], 0.018)];
+  piirraYksikko(c, { osat: [{ muoto: [iho], vari: KV.iho, varjo: KV.ihoV, siirto: 0.12, viivat: [viiva([P(0.2, -0.36), P(0.12, -0.44), P(0.04, -0.47)], 0.012, KV.ihoV)] }] }, Y);
+  piirraYksikko(c, { osat: [{ muoto: [korva], vari: KV.iho, varjo: KV.ihoV, siirto: 0.05, oma: true }] }, Y);
+  piirraYksikko(c, { osat: [{ muoto: [tukka], vari: KV.tukka, varjo: KV.tukkaV, siirto: 0.22, viivat: suortuvat }] }, Y);
+}
+
+function piirraLuut(c, k, Hpx, vp) {
+  c.strokeStyle = 'rgba(200,0,0,0.8)'; c.lineWidth = 1.5 / Hpx;
+  const L = (...p) => { c.beginPath(); const q = p.map(vp); c.moveTo(q[0][0], q[0][1]); for (const r of q.slice(1)) c.lineTo(r[0], r[1]); c.stroke(); };
+  L(k.HE, k.KE, k.AE); L(k.HT, k.KT, k.AT); L(k.P0, k.P1, k.P2, k.N);
+  L(k.kE.S, k.kE.E, k.kE.W); L(k.kT.S, k.kT.E, k.kT.W);
+}

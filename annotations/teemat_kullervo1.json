@@ -1,0 +1,5101 @@
+{
+ "levytys": "Spano / Atlanta SO 2006",
+ "transpositio_selite": "+ = ylös puolisävelaskelina verrattuna kyselyikkunaan (ensiesiintymä); samankaltaisuus = Pearson-korrelaatio (0..1) tai 1-ero/3 melodiahaussa",
+ "menetelma": "melodia: CQT-harmoninen summaus + torchcrepe, Viterbi; haku: chroma+melodia-piirre 0,25 s, aikaskaalaus 0,5-2,0, 12 transponointia; ohjaamaton: 6 s ikkunoiden itsesamankaltaisuus",
+ "teemat": [
+  {
+   "id": "paateema",
+   "nimi": "Pääteema (e-molli)",
+   "kuvaus": "Koko teema: laskeva alkuaihe + hyppäävä aihe + pitkä E4",
+   "kyselyikkuna": [
+    31.9,
+    58.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 7.1,
+     "loppu": 15.7,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma (sävelkulku) / todennäköinen (loppu)",
+     "soitin": "puhallin (klarinetti todennäköinen)",
+     "osat": [
+      {
+       "nimi": "alkuaihe",
+       "alku": 7.4,
+       "loppu": 10.9
+      },
+      {
+       "nimi": "hyppäävä osa",
+       "alku": 10.9,
+       "loppu": 15.7
+      }
+     ],
+     "savelet": [
+      {
+       "savel": "H3",
+       "aika": 7.1
+      },
+      {
+       "savel": "E4",
+       "aika": 7.4
+      },
+      {
+       "savel": "D4",
+       "aika": 8.3
+      },
+      {
+       "savel": "C4",
+       "aika": 8.8
+      },
+      {
+       "savel": "H3",
+       "aika": 9.5
+      },
+      {
+       "savel": "G3",
+       "aika": 10.2
+      },
+      {
+       "savel": "A3",
+       "aika": 11.2
+      },
+      {
+       "savel": "H3",
+       "aika": 11.4
+      },
+      {
+       "savel": "D4",
+       "aika": 13.4
+      },
+      {
+       "savel": "E4",
+       "aika": 14.2
+      },
+      {
+       "savel": "E4",
+       "aika": 14.2,
+       "loppu": 15.7
+      }
+     ],
+     "peruste": "teemarajat_kullervo1.md §1 (analysaattorin mittaus 6.12.2026): ensiesitys, melodia.f32 + CQT; sävelkulku varma, hyppäävä osa todennäköinen; toisto 31,9 on paateema_1",
+     "id": "paateema_0"
+    },
+    {
+     "alku": 31.75,
+     "loppu": 57.85,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "paateema_1"
+    },
+    {
+     "alku": 438.75,
+     "loppu": 464.85,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.8,
+     "varmuus": "varma",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.80, z=3.2, tempo x1.00; + alkuaihe ja hyppäävä aihe täsmäävät sävel sävelelta (melodiaintervallit)",
+     "id": "paateema_2"
+    }
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 31.9,
+     "kesto": 1.13,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.64,
+     "epavarma": false
+    },
+    {
+     "aika": 33.0,
+     "kesto": 0.3,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.48,
+     "epavarma": false
+    },
+    {
+     "aika": 33.3,
+     "kesto": 0.73,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.55,
+     "epavarma": false
+    },
+    {
+     "aika": 34.1,
+     "kesto": 0.83,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 34.9,
+     "kesto": 0.93,
+     "savel": "G3",
+     "midi": 55.0,
+     "luotettavuus": 0.16,
+     "epavarma": true
+    },
+    {
+     "aika": 35.8,
+     "kesto": 0.4,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.52,
+     "epavarma": false
+    },
+    {
+     "aika": 36.2,
+     "kesto": 0.27,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.3,
+     "epavarma": false
+    },
+    {
+     "aika": 36.5,
+     "kesto": 0.27,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 36.8,
+     "kesto": 0.43,
+     "savel": "Fis4",
+     "midi": 66.0,
+     "luotettavuus": 0.54,
+     "epavarma": false
+    },
+    {
+     "aika": 37.2,
+     "kesto": 0.33,
+     "savel": "A4",
+     "midi": 69.0,
+     "luotettavuus": 0.16,
+     "epavarma": true
+    },
+    {
+     "aika": 37.5,
+     "kesto": 0.23,
+     "savel": "G4",
+     "midi": 67.0,
+     "luotettavuus": 0.46,
+     "epavarma": false
+    },
+    {
+     "aika": 37.8,
+     "kesto": 0.4,
+     "savel": "Fis4",
+     "midi": 66.3,
+     "luotettavuus": 0.45,
+     "epavarma": false
+    },
+    {
+     "aika": 38.2,
+     "kesto": 0.67,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.49,
+     "epavarma": false
+    },
+    {
+     "aika": 38.8,
+     "kesto": 1.47,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.57,
+     "epavarma": false
+    },
+    {
+     "aika": 40.3,
+     "kesto": 0.77,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.68,
+     "epavarma": false
+    },
+    {
+     "aika": 41.1,
+     "kesto": 0.27,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.43,
+     "epavarma": false
+    },
+    {
+     "aika": 41.3,
+     "kesto": 0.43,
+     "savel": "G3",
+     "midi": 55.0,
+     "luotettavuus": 0.19,
+     "epavarma": true
+    },
+    {
+     "aika": 41.8,
+     "kesto": 0.63,
+     "savel": "E3",
+     "midi": 52.3,
+     "luotettavuus": 0.26,
+     "epavarma": true
+    },
+    {
+     "aika": 42.4,
+     "kesto": 0.23,
+     "savel": "Fis3",
+     "midi": 54.3,
+     "luotettavuus": 0.22,
+     "epavarma": true
+    },
+    {
+     "aika": 42.6,
+     "kesto": 1.13,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.15,
+     "epavarma": true
+    },
+    {
+     "aika": 43.8,
+     "kesto": 0.3,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.47,
+     "epavarma": false
+    },
+    {
+     "aika": 44.1,
+     "kesto": 0.13,
+     "savel": "G4",
+     "midi": 67.0,
+     "luotettavuus": 0.21,
+     "epavarma": true
+    },
+    {
+     "aika": 44.2,
+     "kesto": 0.17,
+     "savel": "A4",
+     "midi": 69.3,
+     "luotettavuus": 0.28,
+     "epavarma": true
+    },
+    {
+     "aika": 44.4,
+     "kesto": 0.33,
+     "savel": "C5",
+     "midi": 71.7,
+     "luotettavuus": 0.27,
+     "epavarma": true
+    },
+    {
+     "aika": 44.7,
+     "kesto": 0.53,
+     "savel": "D3",
+     "midi": 50.0,
+     "luotettavuus": 0.07,
+     "epavarma": true
+    },
+    {
+     "aika": 45.3,
+     "kesto": 0.17,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.37,
+     "epavarma": false
+    },
+    {
+     "aika": 45.5,
+     "kesto": 0.47,
+     "savel": "D3",
+     "midi": 50.0,
+     "luotettavuus": 0.34,
+     "epavarma": false
+    },
+    {
+     "aika": 46.0,
+     "kesto": 1.27,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.26,
+     "epavarma": true
+    },
+    {
+     "aika": 47.2,
+     "kesto": 1.27,
+     "savel": "C3",
+     "midi": 48.0,
+     "luotettavuus": 0.41,
+     "epavarma": false
+    },
+    {
+     "aika": 48.5,
+     "kesto": 0.17,
+     "savel": "G3",
+     "midi": 55.0,
+     "luotettavuus": 0.37,
+     "epavarma": false
+    },
+    {
+     "aika": 48.7,
+     "kesto": 1.33,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.32,
+     "epavarma": false
+    },
+    {
+     "aika": 50.0,
+     "kesto": 0.67,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.48,
+     "epavarma": false
+    },
+    {
+     "aika": 50.7,
+     "kesto": 0.67,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.26,
+     "epavarma": true
+    },
+    {
+     "aika": 51.3,
+     "kesto": 1.07,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.34,
+     "epavarma": false
+    },
+    {
+     "aika": 52.4,
+     "kesto": 0.37,
+     "savel": "C4",
+     "midi": 60.3,
+     "luotettavuus": 0.19,
+     "epavarma": true
+    },
+    {
+     "aika": 52.8,
+     "kesto": 0.5,
+     "savel": "H3",
+     "midi": 59.3,
+     "luotettavuus": 0.38,
+     "epavarma": false
+    },
+    {
+     "aika": 53.3,
+     "kesto": 0.2,
+     "savel": "Es3",
+     "midi": 51.2,
+     "luotettavuus": 0.24,
+     "epavarma": true
+    },
+    {
+     "aika": 53.5,
+     "kesto": 0.67,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.36,
+     "epavarma": false
+    },
+    {
+     "aika": 54.1,
+     "kesto": 0.8,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.03,
+     "epavarma": true
+    },
+    {
+     "aika": 54.9,
+     "kesto": 0.27,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.3,
+     "epavarma": false
+    },
+    {
+     "aika": 55.2,
+     "kesto": 0.33,
+     "savel": "Cis3",
+     "midi": 49.0,
+     "luotettavuus": 0.3,
+     "epavarma": false
+    },
+    {
+     "aika": 55.5,
+     "kesto": 0.63,
+     "savel": "Es3",
+     "midi": 51.0,
+     "luotettavuus": 0.43,
+     "epavarma": false
+    },
+    {
+     "aika": 56.2,
+     "kesto": 0.2,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.47,
+     "epavarma": false
+    },
+    {
+     "aika": 56.4,
+     "kesto": 1.23,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.37,
+     "epavarma": false
+    },
+    {
+     "aika": 57.6,
+     "kesto": 0.2,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.09,
+     "epavarma": true
+    },
+    {
+     "aika": 57.8,
+     "kesto": 0.5,
+     "savel": "H3",
+     "midi": 59.3,
+     "luotettavuus": 0.11,
+     "epavarma": true
+    }
+   ],
+   "kertauksen_savelet_vertailuun": [
+    {
+     "aika": 439.0,
+     "kesto": 0.23,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.19,
+     "epavarma": true
+    },
+    {
+     "aika": 439.3,
+     "kesto": 1.17,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.66,
+     "epavarma": false
+    },
+    {
+     "aika": 440.4,
+     "kesto": 0.37,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.62,
+     "epavarma": false
+    },
+    {
+     "aika": 440.8,
+     "kesto": 0.67,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.66,
+     "epavarma": false
+    },
+    {
+     "aika": 441.5,
+     "kesto": 0.77,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.65,
+     "epavarma": false
+    },
+    {
+     "aika": 442.2,
+     "kesto": 0.97,
+     "savel": "G3",
+     "midi": 55.0,
+     "luotettavuus": 0.53,
+     "epavarma": false
+    },
+    {
+     "aika": 443.2,
+     "kesto": 0.37,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.64,
+     "epavarma": false
+    },
+    {
+     "aika": 443.6,
+     "kesto": 0.23,
+     "savel": "H3",
+     "midi": 59.3,
+     "luotettavuus": 0.35,
+     "epavarma": false
+    },
+    {
+     "aika": 443.8,
+     "kesto": 0.3,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.57,
+     "epavarma": false
+    },
+    {
+     "aika": 444.1,
+     "kesto": 0.37,
+     "savel": "Fis4",
+     "midi": 66.0,
+     "luotettavuus": 0.56,
+     "epavarma": false
+    },
+    {
+     "aika": 444.5,
+     "kesto": 0.27,
+     "savel": "A4",
+     "midi": 69.0,
+     "luotettavuus": 0.34,
+     "epavarma": false
+    },
+    {
+     "aika": 444.7,
+     "kesto": 0.7,
+     "savel": "Fis4",
+     "midi": 66.3,
+     "luotettavuus": 0.29,
+     "epavarma": true
+    },
+    {
+     "aika": 445.4,
+     "kesto": 0.7,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 446.1,
+     "kesto": 1.8,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.57,
+     "epavarma": false
+    },
+    {
+     "aika": 447.9,
+     "kesto": 0.23,
+     "savel": "G3",
+     "midi": 55.3,
+     "luotettavuus": 0.54,
+     "epavarma": false
+    }
+   ]
+  },
+  {
+   "id": "paateema_alkuaihe",
+   "nimi": "Pääteeman alkuaihe (laskeva)",
+   "kuvaus": "E4-D4-C4-H3-G3 laskeva viiva",
+   "kyselyikkuna": [
+    31.9,
+    35.8
+   ],
+   "esiintymat": [
+    {
+     "alku": 22.3,
+     "loppu": 25.33,
+     "transpositio": 5,
+     "rekisteri": "matala",
+     "samankaltaisuus": 0.8,
+     "varmuus": "ehdokas",
+     "peruste": "vain melodian intervallijono (E4-D4-C4-H3-G3), keskiero 0.60 st; ei chroma-vahvistusta",
+     "id": "paateema_alkuaihe_1"
+    },
+    {
+     "alku": 31.75,
+     "loppu": 35.65,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "paateema_alkuaihe_2"
+    },
+    {
+     "alku": 145.0,
+     "loppu": 146.0,
+     "transpositio": -2,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.73,
+     "varmuus": "ehdokas",
+     "peruste": "vain melodian intervallijono (E4-D4-C4-H3-G3), keskiero 0.80 st; ei chroma-vahvistusta",
+     "id": "paateema_alkuaihe_3"
+    },
+    {
+     "alku": 439.5,
+     "loppu": 442.97,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.85,
+     "varmuus": "varma",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.85, z=3.5, tempo x1.12; + melodiaintervallit täsmäävät (E4-D4-C4-H3-G3, ero 0.00 st)",
+     "id": "paateema_alkuaihe_4"
+    }
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 31.9,
+     "kesto": 1.13,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.64,
+     "epavarma": false
+    },
+    {
+     "aika": 33.0,
+     "kesto": 0.3,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.48,
+     "epavarma": false
+    },
+    {
+     "aika": 33.3,
+     "kesto": 0.73,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.55,
+     "epavarma": false
+    },
+    {
+     "aika": 34.1,
+     "kesto": 0.83,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 34.9,
+     "kesto": 0.93,
+     "savel": "G3",
+     "midi": 55.0,
+     "luotettavuus": 0.16,
+     "epavarma": true
+    }
+   ]
+  },
+  {
+   "id": "paateema_hyppy",
+   "nimi": "Pääteeman hyppäävä motiivi",
+   "kuvaus": "A3-H3-E4 (kvartti ylös) -Fis4-A4-Fis4-D4-E4",
+   "kyselyikkuna": [
+    35.8,
+    40.3
+   ],
+   "esiintymat": [
+    {
+     "alku": 10.5,
+     "loppu": 14.2,
+     "transpositio": 5,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "ehdokas",
+     "peruste": "vain melodian intervallijono (H3-E4-Fis4-A4), keskiero 0.00 st; ei chroma-vahvistusta",
+     "id": "paateema_hyppy_1"
+    },
+    {
+     "alku": 35.75,
+     "loppu": 40.25,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "paateema_hyppy_2"
+    },
+    {
+     "alku": 249.0,
+     "loppu": 251.1,
+     "transpositio": 2,
+     "rekisteri": "matala",
+     "samankaltaisuus": 0.83,
+     "varmuus": "ehdokas",
+     "peruste": "vain melodian intervallijono (H3-E4-Fis4-A4), keskiero 0.50 st; ei chroma-vahvistusta",
+     "id": "paateema_hyppy_3"
+    },
+    {
+     "alku": 443.2,
+     "loppu": 447.9,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.98,
+     "varmuus": "varma",
+     "peruste": "vain melodian intervallijono (A3-H3-E4-Fis4-A4-Fis4-D4-E4), keskiero 0.07 st; ei chroma-vahvistusta",
+     "id": "paateema_hyppy_4"
+    },
+    {
+     "alku": 735.2,
+     "loppu": 739.43,
+     "transpositio": 2,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.8,
+     "varmuus": "ehdokas",
+     "peruste": "vain melodian intervallijono (H3-E4-Fis4-A4), keskiero 0.60 st; ei chroma-vahvistusta",
+     "id": "paateema_hyppy_5"
+    }
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 35.8,
+     "kesto": 0.4,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.52,
+     "epavarma": false
+    },
+    {
+     "aika": 36.2,
+     "kesto": 0.27,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.3,
+     "epavarma": false
+    },
+    {
+     "aika": 36.5,
+     "kesto": 0.27,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 36.8,
+     "kesto": 0.43,
+     "savel": "Fis4",
+     "midi": 66.0,
+     "luotettavuus": 0.54,
+     "epavarma": false
+    },
+    {
+     "aika": 37.2,
+     "kesto": 0.33,
+     "savel": "A4",
+     "midi": 69.0,
+     "luotettavuus": 0.16,
+     "epavarma": true
+    },
+    {
+     "aika": 37.5,
+     "kesto": 0.23,
+     "savel": "G4",
+     "midi": 67.0,
+     "luotettavuus": 0.46,
+     "epavarma": false
+    },
+    {
+     "aika": 37.8,
+     "kesto": 0.4,
+     "savel": "Fis4",
+     "midi": 66.3,
+     "luotettavuus": 0.45,
+     "epavarma": false
+    },
+    {
+     "aika": 38.2,
+     "kesto": 0.67,
+     "savel": "D4",
+     "midi": 62.0,
+     "luotettavuus": 0.49,
+     "epavarma": false
+    },
+    {
+     "aika": 38.8,
+     "kesto": 1.47,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.57,
+     "epavarma": false
+    }
+   ]
+  },
+  {
+   "id": "paateema_jatko",
+   "nimi": "Pääteeman jatko (toistoikkuna)",
+   "kuvaus": "teeman toinen lause 40-58 s (sekvenssi?)",
+   "kyselyikkuna": [
+    40.3,
+    58.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 40.25,
+     "loppu": 57.95,
+     "transpositio": 0,
+     "rekisteri": "matala",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "paateema_jatko_1"
+    },
+    {
+     "alku": 447.25,
+     "loppu": 464.95,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.82,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.82, z=3.3, tempo x1.00; + saman kertauskohdan alkuaihe/hyppy varmat",
+     "id": "paateema_jatko_2"
+    }
+   ],
+   "savelet_arvio": []
+  },
+  {
+   "id": "sivuteema",
+   "nimi": "Sivuteema (hiljainen suvanto, kirjallisuuden mukaan käyrätorvi)",
+   "kuvaus": "koko suvanto 1:29-1:56",
+   "kyselyikkuna": [
+    88.9,
+    116.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 88.75,
+     "loppu": 115.85,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "sivuteema_1"
+    },
+    {
+     "alku": 123.0,
+     "loppu": 136.55,
+     "transpositio": -5,
+     "rekisteri": "matala",
+     "samankaltaisuus": 0.68,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.68, z=3.8, tempo x2.00",
+     "id": "sivuteema_2"
+    },
+    {
+     "alku": 153.5,
+     "loppu": 177.64,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.66,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.66, z=3.3, tempo x1.12",
+     "id": "sivuteema_3"
+    },
+    {
+     "alku": 361.25,
+     "loppu": 374.8,
+     "transpositio": 1,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.67,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.67, z=3.5, tempo x2.00",
+     "id": "sivuteema_4"
+    },
+    {
+     "alku": 392.5,
+     "loppu": 406.05,
+     "transpositio": -2,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.67,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.67, z=3.5, tempo x2.00",
+     "id": "sivuteema_5"
+    },
+    {
+     "alku": 473.0,
+     "loppu": 486.55,
+     "transpositio": -4,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.66,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.66, z=3.4, tempo x2.00",
+     "id": "sivuteema_6"
+    },
+    {
+     "alku": 489.25,
+     "loppu": 513.39,
+     "transpositio": 5,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.68,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.68, z=3.9, tempo x1.12",
+     "id": "sivuteema_7"
+    }
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 89.5,
+     "kesto": 0.3,
+     "savel": "E3",
+     "midi": 52.0,
+     "luotettavuus": 0.56,
+     "epavarma": false
+    },
+    {
+     "aika": 89.8,
+     "kesto": 1.37,
+     "savel": "Cis3",
+     "midi": 49.0,
+     "luotettavuus": 0.4,
+     "epavarma": false
+    },
+    {
+     "aika": 91.2,
+     "kesto": 0.13,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.42,
+     "epavarma": false
+    },
+    {
+     "aika": 91.3,
+     "kesto": 1.83,
+     "savel": "E3",
+     "midi": 52.3,
+     "luotettavuus": 0.53,
+     "epavarma": false
+    },
+    {
+     "aika": 93.1,
+     "kesto": 0.43,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.47,
+     "epavarma": false
+    },
+    {
+     "aika": 93.6,
+     "kesto": 1.93,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.93,
+     "epavarma": false
+    },
+    {
+     "aika": 95.5,
+     "kesto": 0.77,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.92,
+     "epavarma": false
+    },
+    {
+     "aika": 96.3,
+     "kesto": 1.67,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.93,
+     "epavarma": false
+    },
+    {
+     "aika": 97.9,
+     "kesto": 0.97,
+     "savel": "A3",
+     "midi": 57.0,
+     "luotettavuus": 0.92,
+     "epavarma": false
+    },
+    {
+     "aika": 98.9,
+     "kesto": 1.3,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.94,
+     "epavarma": false
+    },
+    {
+     "aika": 100.2,
+     "kesto": 1.3,
+     "savel": "As3",
+     "midi": 56.0,
+     "luotettavuus": 0.83,
+     "epavarma": false
+    },
+    {
+     "aika": 101.5,
+     "kesto": 0.63,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.84,
+     "epavarma": false
+    },
+    {
+     "aika": 102.1,
+     "kesto": 0.63,
+     "savel": "As3",
+     "midi": 56.0,
+     "luotettavuus": 0.87,
+     "epavarma": false
+    },
+    {
+     "aika": 102.8,
+     "kesto": 0.67,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.92,
+     "epavarma": false
+    },
+    {
+     "aika": 103.4,
+     "kesto": 0.7,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.9,
+     "epavarma": false
+    },
+    {
+     "aika": 104.1,
+     "kesto": 1.67,
+     "savel": "Cis4",
+     "midi": 61.0,
+     "luotettavuus": 0.9,
+     "epavarma": false
+    },
+    {
+     "aika": 105.8,
+     "kesto": 0.97,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.91,
+     "epavarma": false
+    },
+    {
+     "aika": 106.8,
+     "kesto": 1.63,
+     "savel": "Cis4",
+     "midi": 61.0,
+     "luotettavuus": 0.94,
+     "epavarma": false
+    },
+    {
+     "aika": 108.4,
+     "kesto": 0.9,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.88,
+     "epavarma": false
+    },
+    {
+     "aika": 109.3,
+     "kesto": 5.4,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.8,
+     "epavarma": false
+    },
+    {
+     "aika": 114.7,
+     "kesto": 4.67,
+     "savel": "Cis3",
+     "midi": 49.0,
+     "luotettavuus": 0.4,
+     "epavarma": false
+    }
+   ]
+  },
+  {
+   "id": "sivuteema_a",
+   "nimi": "Sivuteeman ensimmäinen puolisko",
+   "kuvaus": "lause 1:29-1:42",
+   "kyselyikkuna": [
+    88.9,
+    102.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 88.75,
+     "loppu": 101.85,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "sivuteema_a_1"
+    },
+    {
+     "alku": 105.5,
+     "loppu": 115.9,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.7,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.70, z=3.8, tempo x1.26",
+     "id": "sivuteema_a_2"
+    },
+    {
+     "alku": 154.5,
+     "loppu": 164.9,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.69,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.69, z=3.7, tempo x1.26",
+     "id": "sivuteema_a_3"
+    },
+    {
+     "alku": 392.5,
+     "loppu": 399.05,
+     "transpositio": -2,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.69,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.69, z=3.4, tempo x2.00",
+     "id": "sivuteema_a_4"
+    },
+    {
+     "alku": 489.25,
+     "loppu": 500.92,
+     "transpositio": 5,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.75,
+     "varmuus": "varma",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.75, z=5.6, tempo x1.12",
+     "id": "sivuteema_a_5"
+    }
+   ],
+   "savelet_arvio": []
+  },
+  {
+   "id": "sivuteema_b",
+   "nimi": "Sivuteeman toinen puolisko / toisto",
+   "kuvaus": "lause 1:42-1:56",
+   "kyselyikkuna": [
+    102.0,
+    116.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 102.0,
+     "loppu": 116.0,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "varma",
+     "peruste": "ensiesiintymä (kyselyikkuna; määritelmä, ei hakutulos)",
+     "id": "sivuteema_b_1"
+    },
+    {
+     "alku": 129.5,
+     "loppu": 136.5,
+     "transpositio": -5,
+     "rekisteri": "matala",
+     "samankaltaisuus": 0.72,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.72, z=3.7, tempo x2.00",
+     "id": "sivuteema_b_2"
+    },
+    {
+     "alku": 392.75,
+     "loppu": 402.65,
+     "transpositio": -2,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.72,
+     "varmuus": "todennäköinen",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.72, z=3.9, tempo x1.41",
+     "id": "sivuteema_b_3"
+    },
+    {
+     "alku": 476.75,
+     "loppu": 485.57,
+     "transpositio": -4,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.7,
+     "varmuus": "ehdokas",
+     "peruste": "chroma+melodia, aikaskaalattu korrelaatio r=0.70, z=3.0, tempo x1.59",
+     "id": "sivuteema_b_4"
+    }
+   ],
+   "savelet_arvio": []
+  },
+  {
+   "id": "aihe_C",
+   "nimi": "aihe_C",
+   "kuvaus": "toistuva jakso 4:06.0-4:16.0 (10 s); rekisteri matala, mediaanisävel Fis3; löytyi ohjaamatta itsesamankaltaisuudesta; 2 esiintymää",
+   "kyselyikkuna": [
+    246.0,
+    256.0
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 246.2,
+     "kesto": 2.67,
+     "savel": "Fis3",
+     "midi": 54.0,
+     "luotettavuus": 0.53,
+     "epavarma": false
+    },
+    {
+     "aika": 249.0,
+     "kesto": 0.53,
+     "savel": "Cis3",
+     "midi": 49.0,
+     "luotettavuus": 0.32,
+     "epavarma": false
+    },
+    {
+     "aika": 249.5,
+     "kesto": 0.87,
+     "savel": "F3",
+     "midi": 53.0,
+     "luotettavuus": 0.59,
+     "epavarma": false
+    },
+    {
+     "aika": 250.4,
+     "kesto": 0.3,
+     "savel": "As3",
+     "midi": 56.0,
+     "luotettavuus": 0.34,
+     "epavarma": false
+    },
+    {
+     "aika": 250.7,
+     "kesto": 0.4,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.26,
+     "epavarma": true
+    },
+    {
+     "aika": 251.1,
+     "kesto": 0.2,
+     "savel": "F3",
+     "midi": 53.0,
+     "luotettavuus": 0.3,
+     "epavarma": false
+    },
+    {
+     "aika": 251.3,
+     "kesto": 0.83,
+     "savel": "Es3",
+     "midi": 51.0,
+     "luotettavuus": 0.46,
+     "epavarma": false
+    },
+    {
+     "aika": 252.1,
+     "kesto": 0.43,
+     "savel": "B3",
+     "midi": 58.0,
+     "luotettavuus": 0.42,
+     "epavarma": false
+    },
+    {
+     "aika": 252.5,
+     "kesto": 0.4,
+     "savel": "Es3",
+     "midi": 51.0,
+     "luotettavuus": 0.48,
+     "epavarma": false
+    },
+    {
+     "aika": 252.9,
+     "kesto": 0.23,
+     "savel": "As3",
+     "midi": 56.0,
+     "luotettavuus": 0.52,
+     "epavarma": false
+    },
+    {
+     "aika": 253.2,
+     "kesto": 0.73,
+     "savel": "Es3",
+     "midi": 51.0,
+     "luotettavuus": 0.5,
+     "epavarma": false
+    },
+    {
+     "aika": 253.9,
+     "kesto": 4.7,
+     "savel": "B4",
+     "midi": 70.0,
+     "luotettavuus": 0.8,
+     "epavarma": false
+    }
+   ],
+   "esiintymat": [
+    {
+     "id": "aihe_C_1",
+     "alku": 246.0,
+     "loppu": 256.0,
+     "transpositio": 0,
+     "rekisteri": "matala",
+     "samankaltaisuus": 1.0,
+     "varmuus": "siemen",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 4:06.0-4:16.0), r=1.00, z=8.5"
+    },
+    {
+     "id": "aihe_C_2",
+     "alku": 258.25,
+     "loppu": 267.16,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.85,
+     "varmuus": "varma",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 4:06.0-4:16.0), r=0.85, z=4.7"
+    }
+   ]
+  },
+  {
+   "id": "aihe_D",
+   "nimi": "aihe_D",
+   "kuvaus": "toistuva jakso 2:55.0-3:01.0 (6 s); rekisteri matala, mediaanisävel Fis3; löytyi ohjaamatta itsesamankaltaisuudesta; 2 esiintymää",
+   "kyselyikkuna": [
+    175.0,
+    181.0
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 178.2,
+     "kesto": 1.93,
+     "savel": "H4",
+     "midi": 71.0,
+     "luotettavuus": 0.03,
+     "epavarma": true
+    },
+    {
+     "aika": 180.2,
+     "kesto": 0.4,
+     "savel": "Fis3",
+     "midi": 54.3,
+     "luotettavuus": 0.31,
+     "epavarma": false
+    },
+    {
+     "aika": 180.6,
+     "kesto": 0.33,
+     "savel": "As3",
+     "midi": 56.0,
+     "luotettavuus": 0.27,
+     "epavarma": true
+    },
+    {
+     "aika": 180.9,
+     "kesto": 0.3,
+     "savel": "Es4",
+     "midi": 63.0,
+     "luotettavuus": 0.14,
+     "epavarma": true
+    }
+   ],
+   "esiintymat": [
+    {
+     "id": "aihe_D_1",
+     "alku": 175.0,
+     "loppu": 181.0,
+     "transpositio": 0,
+     "rekisteri": "matala",
+     "samankaltaisuus": 1.0,
+     "varmuus": "siemen",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 2:55.0-3:01.0), r=1.00, z=7.5"
+    },
+    {
+     "id": "aihe_D_2",
+     "alku": 357.25,
+     "loppu": 361.03,
+     "transpositio": 1,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.82,
+     "varmuus": "ehdokas",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 2:55.0-3:01.0), r=0.82, z=3.2"
+    }
+   ]
+  },
+  {
+   "id": "aihe_E",
+   "nimi": "aihe_E",
+   "kuvaus": "toistuva jakso 3:39.0-3:45.0 (6 s); rekisteri keski, mediaanisävel Es4; löytyi ohjaamatta itsesamankaltaisuudesta; 2 esiintymää",
+   "kyselyikkuna": [
+    219.0,
+    225.0
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 219.3,
+     "kesto": 0.93,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.64,
+     "epavarma": false
+    },
+    {
+     "aika": 220.2,
+     "kesto": 0.33,
+     "savel": "Fis4",
+     "midi": 66.0,
+     "luotettavuus": 0.39,
+     "epavarma": false
+    },
+    {
+     "aika": 220.6,
+     "kesto": 0.87,
+     "savel": "Es4",
+     "midi": 63.0,
+     "luotettavuus": 0.74,
+     "epavarma": false
+    },
+    {
+     "aika": 221.4,
+     "kesto": 0.17,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.63,
+     "epavarma": false
+    },
+    {
+     "aika": 221.6,
+     "kesto": 0.2,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.48,
+     "epavarma": false
+    },
+    {
+     "aika": 221.8,
+     "kesto": 0.97,
+     "savel": "Es4",
+     "midi": 63.0,
+     "luotettavuus": 0.62,
+     "epavarma": false
+    },
+    {
+     "aika": 222.8,
+     "kesto": 0.37,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.64,
+     "epavarma": false
+    },
+    {
+     "aika": 223.1,
+     "kesto": 5.03,
+     "savel": "Es4",
+     "midi": 63.0,
+     "luotettavuus": 0.78,
+     "epavarma": false
+    }
+   ],
+   "esiintymat": [
+    {
+     "id": "aihe_E_1",
+     "alku": 219.0,
+     "loppu": 225.0,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "siemen",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 3:39.0-3:45.0), r=1.00, z=7.8"
+    },
+    {
+     "id": "aihe_E_2",
+     "alku": 246.75,
+     "loppu": 249.75,
+     "transpositio": -5,
+     "rekisteri": "matala",
+     "samankaltaisuus": 0.86,
+     "varmuus": "ehdokas",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 3:39.0-3:45.0), r=0.86, z=4.8"
+    }
+   ]
+  },
+  {
+   "id": "aihe_F",
+   "nimi": "aihe_F",
+   "kuvaus": "toistuva jakso 9:55.0-10:01.0 (6 s); rekisteri keski, mediaanisävel A3; löytyi ohjaamatta itsesamankaltaisuudesta; 4 esiintymää",
+   "kyselyikkuna": [
+    595.0,
+    601.0
+   ],
+   "savelet_arvio": [
+    {
+     "aika": 598.0,
+     "kesto": 0.17,
+     "savel": "H3",
+     "midi": 59.0,
+     "luotettavuus": 0.13,
+     "epavarma": true
+    },
+    {
+     "aika": 598.2,
+     "kesto": 0.5,
+     "savel": "C4",
+     "midi": 60.0,
+     "luotettavuus": 0.34,
+     "epavarma": false
+    },
+    {
+     "aika": 598.7,
+     "kesto": 0.13,
+     "savel": "D4",
+     "midi": 62.3,
+     "luotettavuus": 0.27,
+     "epavarma": true
+    },
+    {
+     "aika": 598.8,
+     "kesto": 0.37,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.45,
+     "epavarma": false
+    },
+    {
+     "aika": 599.2,
+     "kesto": 0.17,
+     "savel": "Fis4",
+     "midi": 66.0,
+     "luotettavuus": 0.39,
+     "epavarma": false
+    },
+    {
+     "aika": 599.3,
+     "kesto": 0.23,
+     "savel": "G4",
+     "midi": 67.0,
+     "luotettavuus": 0.37,
+     "epavarma": false
+    },
+    {
+     "aika": 599.6,
+     "kesto": 0.3,
+     "savel": "A4",
+     "midi": 69.0,
+     "luotettavuus": 0.22,
+     "epavarma": true
+    },
+    {
+     "aika": 599.9,
+     "kesto": 0.53,
+     "savel": "H4",
+     "midi": 71.0,
+     "luotettavuus": 0.17,
+     "epavarma": true
+    },
+    {
+     "aika": 600.4,
+     "kesto": 0.83,
+     "savel": "E4",
+     "midi": 64.0,
+     "luotettavuus": 0.56,
+     "epavarma": false
+    }
+   ],
+   "esiintymat": [
+    {
+     "id": "aihe_F_1",
+     "alku": 595.0,
+     "loppu": 601.0,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 1.0,
+     "varmuus": "siemen",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 9:55.0-10:01.0), r=1.00, z=7.2"
+    },
+    {
+     "id": "aihe_F_2",
+     "alku": 601.0,
+     "loppu": 606.35,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.86,
+     "varmuus": "varma",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 9:55.0-10:01.0), r=0.86, z=4.1"
+    },
+    {
+     "id": "aihe_F_3",
+     "alku": 607.5,
+     "loppu": 615.99,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.88,
+     "varmuus": "varma",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 9:55.0-10:01.0), r=0.88, z=4.5"
+    },
+    {
+     "id": "aihe_F_4",
+     "alku": 725.25,
+     "loppu": 728.62,
+     "transpositio": -5,
+     "rekisteri": "keski",
+     "samankaltaisuus": 0.83,
+     "varmuus": "ehdokas",
+     "peruste": "itsesamankaltaisuus (siemenikkuna 9:55.0-10:01.0), r=0.83, z=3.3"
+    }
+   ]
+  },
+  {
+   "id": "kooda_aihe",
+   "nimi": "Kooda-aihe",
+   "kuvaus": "Kooda: ensimmäinen selvä kuvio (H4-Ais4-H4-Cis5-Dis5-Cis5) ja heilahteleva puolisävelaskelkuvio (Cis4-C4-Cis4-Dis4-E4-Dis4-D4...)",
+   "kyselyikkuna": [
+    618.5,
+    649.0
+   ],
+   "esiintymat": [
+    {
+     "alku": 618.5,
+     "loppu": 629.0,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": null,
+     "varmuus": "epävarma (identiteetti vahvistamatta)",
+     "peruste": "teemarajat_kullervo1.md §2c; melodia.f32; toistoa ei löytynyt",
+     "id": "kooda_aihe_1"
+    },
+    {
+     "alku": 629.6,
+     "loppu": 649.0,
+     "transpositio": 0,
+     "rekisteri": "keski",
+     "samankaltaisuus": null,
+     "varmuus": "epävarma (identiteetti vahvistamatta)",
+     "peruste": "teemarajat_kullervo1.md §2c; heilahteleva kuvio, jatkuu ~649",
+     "id": "kooda_aihe_2"
+    }
+   ],
+   "savelet_arvio": []
+  }
+ ],
+ "fraasit": [
+  {
+   "id": "fr001",
+   "alku": 0.0,
+   "loppu": 5.37,
+   "kesto": 5.37,
+   "raja_alussa": "alku",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 4.2,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "F3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.52
+  },
+  {
+   "id": "fr002",
+   "alku": 5.37,
+   "loppu": 10.17,
+   "kesto": 4.8,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 7.4,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "E3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.6
+  },
+  {
+   "id": "fr003",
+   "alku": 10.17,
+   "loppu": 13.43,
+   "kesto": 3.26,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 13.4,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr004",
+   "alku": 13.43,
+   "loppu": 16.07,
+   "kesto": 2.64,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 14.2,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "D4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.58
+  },
+  {
+   "id": "fr005",
+   "alku": 16.07,
+   "loppu": 23.7,
+   "kesto": 7.63,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 19.6,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "H3",
+   "loppusavel": "G3",
+   "luotettavuus": 0.38
+  },
+  {
+   "id": "fr006",
+   "alku": 23.7,
+   "loppu": 27.9,
+   "kesto": 4.2,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 26.1,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "D4",
+   "luotettavuus": 0.49
+  },
+  {
+   "id": "fr007",
+   "alku": 27.9,
+   "loppu": 31.86,
+   "kesto": 3.96,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 30.0,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "D4",
+   "loppusavel": "E3",
+   "luotettavuus": 0.45
+  },
+  {
+   "id": "fr008",
+   "alku": 31.86,
+   "loppu": 35.57,
+   "kesto": 3.71,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 31.9,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "E4",
+   "loppusavel": "G3",
+   "luotettavuus": 0.49
+  },
+  {
+   "id": "fr009",
+   "alku": 35.57,
+   "loppu": 40.7,
+   "kesto": 5.13,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 37.5,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "G3",
+   "loppusavel": "E3",
+   "luotettavuus": 0.49
+  },
+  {
+   "id": "fr010",
+   "alku": 40.7,
+   "loppu": 44.17,
+   "kesto": 3.47,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 43.8,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "E3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr011",
+   "alku": 44.17,
+   "loppu": 49.73,
+   "kesto": 5.57,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 48.7,
+   "huippu_savel": "A3",
+   "huippu_midi": 57.0,
+   "alkusavel": "B4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr012",
+   "alku": 49.73,
+   "loppu": 53.93,
+   "kesto": 4.2,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 50.0,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "A3",
+   "loppusavel": "E3",
+   "luotettavuus": 0.34
+  },
+  {
+   "id": "fr013",
+   "alku": 53.93,
+   "loppu": 56.63,
+   "kesto": 2.7,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 56.4,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "B3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.26
+  },
+  {
+   "id": "fr014",
+   "alku": 56.63,
+   "loppu": 60.0,
+   "kesto": 3.37,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 58.6,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "E4",
+   "loppusavel": "C4",
+   "luotettavuus": 0.31
+  },
+  {
+   "id": "fr015",
+   "alku": 60.0,
+   "loppu": 63.62,
+   "kesto": 3.62,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "D4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.05
+  },
+  {
+   "id": "fr016",
+   "alku": 63.62,
+   "loppu": 66.7,
+   "kesto": 3.08,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.1
+  },
+  {
+   "id": "fr017",
+   "alku": 66.7,
+   "loppu": 72.57,
+   "kesto": 5.87,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 68.5,
+   "huippu_savel": "C5",
+   "huippu_midi": 72.0,
+   "alkusavel": "A3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.27
+  },
+  {
+   "id": "fr018",
+   "alku": 72.57,
+   "loppu": 77.73,
+   "kesto": 5.17,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 74.7,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "Cis4",
+   "loppusavel": "As3",
+   "luotettavuus": 0.54
+  },
+  {
+   "id": "fr019",
+   "alku": 77.73,
+   "loppu": 81.67,
+   "kesto": 3.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 80.6,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "G3",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.42
+  },
+  {
+   "id": "fr020",
+   "alku": 81.67,
+   "loppu": 93.03,
+   "kesto": 11.37,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 85.1,
+   "huippu_savel": "As3",
+   "huippu_midi": 56.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "E3",
+   "luotettavuus": 0.31
+  },
+  {
+   "id": "fr021",
+   "alku": 93.03,
+   "loppu": 95.2,
+   "kesto": 2.17,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 93.6,
+   "huippu_savel": "B3",
+   "huippu_midi": 58.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "B3",
+   "luotettavuus": 0.82
+  },
+  {
+   "id": "fr022",
+   "alku": 95.2,
+   "loppu": 97.97,
+   "kesto": 2.77,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 96.3,
+   "huippu_savel": "B3",
+   "huippu_midi": 58.0,
+   "alkusavel": "A3",
+   "loppusavel": "B3",
+   "luotettavuus": 0.92
+  },
+  {
+   "id": "fr023",
+   "alku": 97.97,
+   "loppu": 101.33,
+   "kesto": 3.36,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 98.9,
+   "huippu_savel": "B3",
+   "huippu_midi": 58.0,
+   "alkusavel": "A3",
+   "loppusavel": "As3",
+   "luotettavuus": 0.91
+  },
+  {
+   "id": "fr024",
+   "alku": 101.33,
+   "loppu": 106.13,
+   "kesto": 4.8,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 104.1,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.88
+  },
+  {
+   "id": "fr025",
+   "alku": 106.13,
+   "loppu": 111.84,
+   "kesto": 5.71,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 106.8,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "C4",
+   "loppusavel": "B3",
+   "luotettavuus": 0.85
+  },
+  {
+   "id": "fr026",
+   "alku": 111.84,
+   "loppu": 114.91,
+   "kesto": 3.07,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tauko",
+   "huippu_aika": 114.7,
+   "huippu_savel": "Cis3",
+   "huippu_midi": 49.0,
+   "alkusavel": "B3",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.8
+  },
+  {
+   "id": "fr027",
+   "alku": 114.91,
+   "loppu": 119.1,
+   "kesto": 4.19,
+   "raja_alussa": "tauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "Cis3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr028",
+   "alku": 119.1,
+   "loppu": 121.07,
+   "kesto": 1.97,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 120.7,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "Cis3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr029",
+   "alku": 121.07,
+   "loppu": 129.4,
+   "kesto": 8.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 125.6,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "A3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.39
+  },
+  {
+   "id": "fr030",
+   "alku": 129.4,
+   "loppu": 135.9,
+   "kesto": 6.5,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 130.7,
+   "huippu_savel": "As5",
+   "huippu_midi": 80.0,
+   "alkusavel": "As3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.39
+  },
+  {
+   "id": "fr031",
+   "alku": 135.9,
+   "loppu": 139.9,
+   "kesto": 4.0,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 138.3,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.0,
+   "alkusavel": "H3",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.26
+  },
+  {
+   "id": "fr032",
+   "alku": 139.9,
+   "loppu": 142.73,
+   "kesto": 2.83,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 140.6,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.0,
+   "alkusavel": "Cis4",
+   "loppusavel": "C5",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr033",
+   "alku": 142.73,
+   "loppu": 148.47,
+   "kesto": 5.73,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 143.3,
+   "huippu_savel": "Cis5",
+   "huippu_midi": 73.3,
+   "alkusavel": "A4",
+   "loppusavel": "H4",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr034",
+   "alku": 148.47,
+   "loppu": 154.03,
+   "kesto": 5.57,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 148.6,
+   "huippu_savel": "E5",
+   "huippu_midi": 76.0,
+   "alkusavel": "E5",
+   "loppusavel": "As4",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr035",
+   "alku": 154.03,
+   "loppu": 160.5,
+   "kesto": 6.47,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 155.4,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.3,
+   "alkusavel": "As4",
+   "loppusavel": "B3",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr036",
+   "alku": 160.5,
+   "loppu": 162.83,
+   "kesto": 2.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 161.8,
+   "huippu_savel": "A3",
+   "huippu_midi": 57.0,
+   "alkusavel": "B3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr037",
+   "alku": 162.83,
+   "loppu": 169.07,
+   "kesto": 6.23,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 166.0,
+   "huippu_savel": "Es4",
+   "huippu_midi": 63.0,
+   "alkusavel": "B3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.21
+  },
+  {
+   "id": "fr038",
+   "alku": 169.07,
+   "loppu": 175.6,
+   "kesto": 6.53,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": 169.2,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "Cis4",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.1
+  },
+  {
+   "id": "fr039",
+   "alku": 175.6,
+   "loppu": 178.47,
+   "kesto": 2.87,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "Fis3",
+   "loppusavel": "H4",
+   "luotettavuus": 0.18
+  },
+  {
+   "id": "fr040",
+   "alku": 178.47,
+   "loppu": 184.3,
+   "kesto": 5.83,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 181.2,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "H4",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.21
+  },
+  {
+   "id": "fr041",
+   "alku": 184.3,
+   "loppu": 190.23,
+   "kesto": 5.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 184.6,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.3,
+   "alkusavel": "As4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.34
+  },
+  {
+   "id": "fr042",
+   "alku": 190.23,
+   "loppu": 193.27,
+   "kesto": 3.03,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 193.0,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "H3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.71
+  },
+  {
+   "id": "fr043",
+   "alku": 193.27,
+   "loppu": 195.9,
+   "kesto": 2.63,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 194.8,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.3,
+   "alkusavel": "C4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.59
+  },
+  {
+   "id": "fr044",
+   "alku": 195.9,
+   "loppu": 202.53,
+   "kesto": 6.63,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 199.5,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "H3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.53
+  },
+  {
+   "id": "fr045",
+   "alku": 202.53,
+   "loppu": 204.0,
+   "kesto": 1.47,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 202.8,
+   "huippu_savel": "D4",
+   "huippu_midi": 61.7,
+   "alkusavel": "H3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.52
+  },
+  {
+   "id": "fr046",
+   "alku": 204.0,
+   "loppu": 212.4,
+   "kesto": 8.4,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 210.3,
+   "huippu_savel": "G5",
+   "huippu_midi": 79.0,
+   "alkusavel": "A3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.5
+  },
+  {
+   "id": "fr047",
+   "alku": 212.4,
+   "loppu": 215.33,
+   "kesto": 2.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 213.0,
+   "huippu_savel": "A5",
+   "huippu_midi": 81.0,
+   "alkusavel": "B3",
+   "loppusavel": "D4",
+   "luotettavuus": 0.34
+  },
+  {
+   "id": "fr048",
+   "alku": 215.33,
+   "loppu": 219.03,
+   "kesto": 3.7,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 218.1,
+   "huippu_savel": "E5",
+   "huippu_midi": 76.0,
+   "alkusavel": "H3",
+   "loppusavel": "E5",
+   "luotettavuus": 0.48
+  },
+  {
+   "id": "fr049",
+   "alku": 219.03,
+   "loppu": 224.93,
+   "kesto": 5.9,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 220.2,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "H3",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.64
+  },
+  {
+   "id": "fr050",
+   "alku": 224.93,
+   "loppu": 228.16,
+   "kesto": 3.23,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "Es4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.82
+  },
+  {
+   "id": "fr051",
+   "alku": 228.16,
+   "loppu": 233.7,
+   "kesto": 5.54,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 228.2,
+   "huippu_savel": "B3",
+   "huippu_midi": 58.0,
+   "alkusavel": "B3",
+   "loppusavel": "Es3",
+   "luotettavuus": 0.64
+  },
+  {
+   "id": "fr052",
+   "alku": 233.7,
+   "loppu": 237.8,
+   "kesto": 4.1,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "Es3",
+   "loppusavel": "Es3",
+   "luotettavuus": 0.84
+  },
+  {
+   "id": "fr053",
+   "alku": 237.8,
+   "loppu": 243.0,
+   "kesto": 5.2,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 239.8,
+   "huippu_savel": "Es3",
+   "huippu_midi": 51.0,
+   "alkusavel": "Es3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.55
+  },
+  {
+   "id": "fr054",
+   "alku": 243.0,
+   "loppu": 248.87,
+   "kesto": 5.87,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 243.7,
+   "huippu_savel": "Fis3",
+   "huippu_midi": 54.0,
+   "alkusavel": "Es3",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.67
+  },
+  {
+   "id": "fr055",
+   "alku": 248.87,
+   "loppu": 251.8,
+   "kesto": 2.93,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 250.4,
+   "huippu_savel": "As3",
+   "huippu_midi": 56.0,
+   "alkusavel": "Cis3",
+   "loppusavel": "Es3",
+   "luotettavuus": 0.42
+  },
+  {
+   "id": "fr056",
+   "alku": 251.8,
+   "loppu": 256.43,
+   "kesto": 4.63,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 253.9,
+   "huippu_savel": "B4",
+   "huippu_midi": 70.0,
+   "alkusavel": "Es3",
+   "loppusavel": "B4",
+   "luotettavuus": 0.66
+  },
+  {
+   "id": "fr057",
+   "alku": 256.43,
+   "loppu": 259.87,
+   "kesto": 3.44,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 258.6,
+   "huippu_savel": "Fis3",
+   "huippu_midi": 54.0,
+   "alkusavel": "B4",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.65
+  },
+  {
+   "id": "fr058",
+   "alku": 259.87,
+   "loppu": 264.0,
+   "kesto": 4.13,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 261.9,
+   "huippu_savel": "B4",
+   "huippu_midi": 70.0,
+   "alkusavel": "B4",
+   "loppusavel": "B4",
+   "luotettavuus": 0.44
+  },
+  {
+   "id": "fr059",
+   "alku": 264.0,
+   "loppu": 267.97,
+   "kesto": 3.97,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 264.7,
+   "huippu_savel": "B4",
+   "huippu_midi": 70.0,
+   "alkusavel": "B3",
+   "loppusavel": "A4",
+   "luotettavuus": 0.72
+  },
+  {
+   "id": "fr060",
+   "alku": 267.97,
+   "loppu": 271.92,
+   "kesto": 3.95,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 271.9,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "A4",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.7
+  },
+  {
+   "id": "fr061",
+   "alku": 271.92,
+   "loppu": 276.43,
+   "kesto": 4.51,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 274.3,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "Fis4",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.58
+  },
+  {
+   "id": "fr062",
+   "alku": 276.43,
+   "loppu": 278.4,
+   "kesto": 1.97,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 277.6,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "Cis4",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.49
+  },
+  {
+   "id": "fr063",
+   "alku": 278.4,
+   "loppu": 281.7,
+   "kesto": 3.3,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 280.2,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "B3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.55
+  },
+  {
+   "id": "fr064",
+   "alku": 281.7,
+   "loppu": 284.23,
+   "kesto": 2.53,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 282.7,
+   "huippu_savel": "D5",
+   "huippu_midi": 74.0,
+   "alkusavel": "A4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.67
+  },
+  {
+   "id": "fr065",
+   "alku": 284.23,
+   "loppu": 288.63,
+   "kesto": 4.4,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 287.0,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "H3",
+   "loppusavel": "D4",
+   "luotettavuus": 0.63
+  },
+  {
+   "id": "fr066",
+   "alku": 288.63,
+   "loppu": 294.07,
+   "kesto": 5.43,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 292.5,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "D4",
+   "loppusavel": "As3",
+   "luotettavuus": 0.57
+  },
+  {
+   "id": "fr067",
+   "alku": 294.07,
+   "loppu": 297.07,
+   "kesto": 3.0,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 296.3,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "D3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.48
+  },
+  {
+   "id": "fr068",
+   "alku": 297.07,
+   "loppu": 301.17,
+   "kesto": 4.1,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 298.7,
+   "huippu_savel": "B4",
+   "huippu_midi": 70.0,
+   "alkusavel": "Cis3",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr069",
+   "alku": 301.17,
+   "loppu": 304.2,
+   "kesto": 3.03,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 302.6,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "Cis3",
+   "loppusavel": "G3",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr070",
+   "alku": 304.2,
+   "loppu": 309.07,
+   "kesto": 4.87,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 305.7,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "G3",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.6
+  },
+  {
+   "id": "fr071",
+   "alku": 309.07,
+   "loppu": 313.4,
+   "kesto": 4.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 310.5,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "G3",
+   "loppusavel": "C3",
+   "luotettavuus": 0.52
+  },
+  {
+   "id": "fr072",
+   "alku": 313.4,
+   "loppu": 316.1,
+   "kesto": 2.7,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 314.2,
+   "huippu_savel": "C3",
+   "huippu_midi": 48.0,
+   "alkusavel": "G3",
+   "loppusavel": "C3",
+   "luotettavuus": 0.44
+  },
+  {
+   "id": "fr073",
+   "alku": 316.1,
+   "loppu": 323.37,
+   "kesto": 7.27,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 320.2,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "C3",
+   "loppusavel": "C3",
+   "luotettavuus": 0.33
+  },
+  {
+   "id": "fr074",
+   "alku": 323.37,
+   "loppu": 327.43,
+   "kesto": 4.06,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 325.7,
+   "huippu_savel": "Es3",
+   "huippu_midi": 51.0,
+   "alkusavel": "C3",
+   "loppusavel": "Es3",
+   "luotettavuus": 0.42
+  },
+  {
+   "id": "fr075",
+   "alku": 327.43,
+   "loppu": 334.03,
+   "kesto": 6.6,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 332.6,
+   "huippu_savel": "F4",
+   "huippu_midi": 65.0,
+   "alkusavel": "Cis3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.33
+  },
+  {
+   "id": "fr076",
+   "alku": 334.03,
+   "loppu": 338.97,
+   "kesto": 4.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 336.2,
+   "huippu_savel": "F4",
+   "huippu_midi": 65.0,
+   "alkusavel": "C4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.32
+  },
+  {
+   "id": "fr077",
+   "alku": 338.97,
+   "loppu": 342.13,
+   "kesto": 3.17,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr078",
+   "alku": 342.13,
+   "loppu": 343.4,
+   "kesto": 1.27,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.26
+  },
+  {
+   "id": "fr079",
+   "alku": 343.4,
+   "loppu": 347.7,
+   "kesto": 4.3,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "F4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.02
+  },
+  {
+   "id": "fr080",
+   "alku": 347.7,
+   "loppu": 351.03,
+   "kesto": 3.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A3",
+   "loppusavel": "D3",
+   "luotettavuus": 0.19
+  },
+  {
+   "id": "fr081",
+   "alku": 351.03,
+   "loppu": 360.57,
+   "kesto": 9.53,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 356.4,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "D3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr082",
+   "alku": 360.57,
+   "loppu": 363.3,
+   "kesto": 2.73,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 362.2,
+   "huippu_savel": "G3",
+   "huippu_midi": 55.0,
+   "alkusavel": "C4",
+   "loppusavel": "G3",
+   "luotettavuus": 0.29
+  },
+  {
+   "id": "fr083",
+   "alku": 363.3,
+   "loppu": 366.77,
+   "kesto": 3.47,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 363.8,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "D4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.37
+  },
+  {
+   "id": "fr084",
+   "alku": 366.77,
+   "loppu": 368.77,
+   "kesto": 2.0,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": 368.3,
+   "huippu_savel": "A3",
+   "huippu_midi": 57.0,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr085",
+   "alku": 368.77,
+   "loppu": 371.47,
+   "kesto": 2.7,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 369.8,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "G3",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.43
+  },
+  {
+   "id": "fr086",
+   "alku": 371.47,
+   "loppu": 374.63,
+   "kesto": 3.16,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 373.1,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "H3",
+   "loppusavel": "A4",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr087",
+   "alku": 374.63,
+   "loppu": 378.23,
+   "kesto": 3.6,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 374.8,
+   "huippu_savel": "As4",
+   "huippu_midi": 68.0,
+   "alkusavel": "As4",
+   "loppusavel": "F4",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr088",
+   "alku": 378.23,
+   "loppu": 381.8,
+   "kesto": 3.57,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 378.5,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "E4",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr089",
+   "alku": 381.8,
+   "loppu": 385.47,
+   "kesto": 3.67,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 382.3,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "Fis3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr090",
+   "alku": 385.47,
+   "loppu": 387.97,
+   "kesto": 2.5,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "D3",
+   "loppusavel": "As3",
+   "luotettavuus": 0.13
+  },
+  {
+   "id": "fr091",
+   "alku": 387.97,
+   "loppu": 391.67,
+   "kesto": 3.7,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 388.7,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.3,
+   "alkusavel": "As3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.37
+  },
+  {
+   "id": "fr092",
+   "alku": 391.67,
+   "loppu": 395.66,
+   "kesto": 3.99,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 392.3,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.3,
+   "alkusavel": "E3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr093",
+   "alku": 395.66,
+   "loppu": 398.33,
+   "kesto": 2.67,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 398.3,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.3,
+   "alkusavel": "H3",
+   "loppusavel": "As3",
+   "luotettavuus": 0.51
+  },
+  {
+   "id": "fr094",
+   "alku": 398.33,
+   "loppu": 404.57,
+   "kesto": 6.24,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 399.7,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.3,
+   "alkusavel": "H3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.58
+  },
+  {
+   "id": "fr095",
+   "alku": 404.57,
+   "loppu": 408.8,
+   "kesto": 4.23,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 405.8,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "H3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.69
+  },
+  {
+   "id": "fr096",
+   "alku": 408.8,
+   "loppu": 411.73,
+   "kesto": 2.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 411.7,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "E4",
+   "loppusavel": "E4",
+   "luotettavuus": 0.52
+  },
+  {
+   "id": "fr097",
+   "alku": 411.73,
+   "loppu": 415.03,
+   "kesto": 3.3,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 412.0,
+   "huippu_savel": "As4",
+   "huippu_midi": 68.0,
+   "alkusavel": "Fis4",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.49
+  },
+  {
+   "id": "fr098",
+   "alku": 415.03,
+   "loppu": 419.6,
+   "kesto": 4.57,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 419.3,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "Es4",
+   "loppusavel": "As4",
+   "luotettavuus": 0.48
+  },
+  {
+   "id": "fr099",
+   "alku": 419.6,
+   "loppu": 423.03,
+   "kesto": 3.43,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 420.4,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "As4",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.62
+  },
+  {
+   "id": "fr100",
+   "alku": 423.03,
+   "loppu": 427.07,
+   "kesto": 4.03,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 423.8,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.0,
+   "alkusavel": "H3",
+   "loppusavel": "H4",
+   "luotettavuus": 0.62
+  },
+  {
+   "id": "fr101",
+   "alku": 427.07,
+   "loppu": 432.03,
+   "kesto": 4.97,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 429.8,
+   "huippu_savel": "E3",
+   "huippu_midi": 52.0,
+   "alkusavel": "D3",
+   "loppusavel": "Cis3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr102",
+   "alku": 432.03,
+   "loppu": 442.8,
+   "kesto": 10.77,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 439.3,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "D3",
+   "loppusavel": "G3",
+   "luotettavuus": 0.55
+  },
+  {
+   "id": "fr103",
+   "alku": 442.8,
+   "loppu": 447.9,
+   "kesto": 5.1,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 444.5,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "G3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.5
+  },
+  {
+   "id": "fr104",
+   "alku": 447.9,
+   "loppu": 451.23,
+   "kesto": 3.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 448.4,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "G3",
+   "loppusavel": "E3",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr105",
+   "alku": 451.23,
+   "loppu": 456.57,
+   "kesto": 5.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 453.9,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "H4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.24
+  },
+  {
+   "id": "fr106",
+   "alku": 456.57,
+   "loppu": 461.0,
+   "kesto": 4.43,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": 456.8,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "Es4",
+   "loppusavel": "E3",
+   "luotettavuus": 0.37
+  },
+  {
+   "id": "fr107",
+   "alku": 461.0,
+   "loppu": 464.3,
+   "kesto": 3.3,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 462.1,
+   "huippu_savel": "Es3",
+   "huippu_midi": 51.3,
+   "alkusavel": "As3",
+   "loppusavel": "D3",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr108",
+   "alku": 464.3,
+   "loppu": 466.47,
+   "kesto": 2.17,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 465.2,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "C4",
+   "loppusavel": "C4",
+   "luotettavuus": 0.25
+  },
+  {
+   "id": "fr109",
+   "alku": 466.47,
+   "loppu": 471.87,
+   "kesto": 5.4,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 466.8,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.3,
+   "alkusavel": "D4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.15
+  },
+  {
+   "id": "fr110",
+   "alku": 471.87,
+   "loppu": 478.5,
+   "kesto": 6.63,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": 472.2,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.3,
+   "alkusavel": "E4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.14
+  },
+  {
+   "id": "fr111",
+   "alku": 478.5,
+   "loppu": 482.63,
+   "kesto": 4.13,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 479.4,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "H4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr112",
+   "alku": 482.63,
+   "loppu": 489.27,
+   "kesto": 6.64,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 487.8,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "G4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.21
+  },
+  {
+   "id": "fr113",
+   "alku": 489.27,
+   "loppu": 494.07,
+   "kesto": 4.8,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 493.3,
+   "huippu_savel": "Es4",
+   "huippu_midi": 63.0,
+   "alkusavel": "H3",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.37
+  },
+  {
+   "id": "fr114",
+   "alku": 494.07,
+   "loppu": 504.48,
+   "kesto": 10.41,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 503.2,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "Es4",
+   "loppusavel": "Fis4",
+   "luotettavuus": 0.65
+  },
+  {
+   "id": "fr115",
+   "alku": 504.48,
+   "loppu": 508.07,
+   "kesto": 3.59,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 505.9,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "Fis4",
+   "loppusavel": "E4",
+   "luotettavuus": 0.63
+  },
+  {
+   "id": "fr116",
+   "alku": 508.07,
+   "loppu": 512.33,
+   "kesto": 4.27,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 511.4,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "D4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.66
+  },
+  {
+   "id": "fr117",
+   "alku": 512.33,
+   "loppu": 517.47,
+   "kesto": 5.13,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 513.2,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.3,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.71
+  },
+  {
+   "id": "fr118",
+   "alku": 517.47,
+   "loppu": 525.93,
+   "kesto": 8.47,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 520.1,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "A3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.62
+  },
+  {
+   "id": "fr119",
+   "alku": 525.93,
+   "loppu": 528.47,
+   "kesto": 2.54,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 526.1,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "D4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.64
+  },
+  {
+   "id": "fr120",
+   "alku": 528.47,
+   "loppu": 531.43,
+   "kesto": 2.96,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 528.5,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "D4",
+   "loppusavel": "H3",
+   "luotettavuus": 0.56
+  },
+  {
+   "id": "fr121",
+   "alku": 531.43,
+   "loppu": 533.97,
+   "kesto": 2.54,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 533.9,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "A3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.53
+  },
+  {
+   "id": "fr122",
+   "alku": 533.97,
+   "loppu": 539.43,
+   "kesto": 5.46,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 537.6,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "D4",
+   "loppusavel": "G4",
+   "luotettavuus": 0.59
+  },
+  {
+   "id": "fr123",
+   "alku": 539.43,
+   "loppu": 542.37,
+   "kesto": 2.94,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 539.9,
+   "huippu_savel": "C5",
+   "huippu_midi": 72.0,
+   "alkusavel": "A4",
+   "loppusavel": "Fis4",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr124",
+   "alku": 542.37,
+   "loppu": 548.1,
+   "kesto": 5.73,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 544.5,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "Fis4",
+   "loppusavel": "D4",
+   "luotettavuus": 0.38
+  },
+  {
+   "id": "fr125",
+   "alku": 548.1,
+   "loppu": 552.1,
+   "kesto": 4.0,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 551.0,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "D4",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.58
+  },
+  {
+   "id": "fr126",
+   "alku": 552.1,
+   "loppu": 555.1,
+   "kesto": 3.0,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 552.6,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "D4",
+   "loppusavel": "E4",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr127",
+   "alku": 555.1,
+   "loppu": 559.83,
+   "kesto": 4.73,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 557.2,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "E4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr128",
+   "alku": 559.83,
+   "loppu": 564.53,
+   "kesto": 4.7,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 563.0,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "A3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.22
+  },
+  {
+   "id": "fr129",
+   "alku": 564.53,
+   "loppu": 570.3,
+   "kesto": 5.77,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 566.4,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.3,
+   "alkusavel": "E4",
+   "loppusavel": "A3",
+   "luotettavuus": 0.26
+  },
+  {
+   "id": "fr130",
+   "alku": 570.3,
+   "loppu": 573.47,
+   "kesto": 3.17,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 570.7,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.3,
+   "alkusavel": "A3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.24
+  },
+  {
+   "id": "fr131",
+   "alku": 573.47,
+   "loppu": 576.97,
+   "kesto": 3.5,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 576.3,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "E4",
+   "loppusavel": "G4",
+   "luotettavuus": 0.33
+  },
+  {
+   "id": "fr132",
+   "alku": 576.97,
+   "loppu": 579.73,
+   "kesto": 2.77,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 579.2,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "G3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr133",
+   "alku": 579.73,
+   "loppu": 581.82,
+   "kesto": 2.09,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "H3",
+   "loppusavel": "H4",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr134",
+   "alku": 581.82,
+   "loppu": 585.12,
+   "kesto": 3.3,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 582.0,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "F4",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.38
+  },
+  {
+   "id": "fr135",
+   "alku": 585.12,
+   "loppu": 589.83,
+   "kesto": 4.71,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 586.9,
+   "huippu_savel": "A3",
+   "huippu_midi": 57.0,
+   "alkusavel": "C5",
+   "loppusavel": "A3",
+   "luotettavuus": 0.2
+  },
+  {
+   "id": "fr136",
+   "alku": 589.83,
+   "loppu": 598.16,
+   "kesto": 8.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 591.6,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "A3",
+   "loppusavel": "A3",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr137",
+   "alku": 598.16,
+   "loppu": 601.5,
+   "kesto": 3.34,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "melodiatauko",
+   "huippu_aika": 599.3,
+   "huippu_savel": "G4",
+   "huippu_midi": 67.0,
+   "alkusavel": "C4",
+   "loppusavel": "H4",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr138",
+   "alku": 601.5,
+   "loppu": 604.7,
+   "kesto": 3.2,
+   "raja_alussa": "melodiatauko",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 603.4,
+   "huippu_savel": "A3",
+   "huippu_midi": 57.0,
+   "alkusavel": "E4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.18
+  },
+  {
+   "id": "fr139",
+   "alku": 604.7,
+   "loppu": 610.12,
+   "kesto": 5.42,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 609.4,
+   "huippu_savel": "Fis3",
+   "huippu_midi": 54.3,
+   "alkusavel": "D5",
+   "loppusavel": "Fis3",
+   "luotettavuus": 0.08
+  },
+  {
+   "id": "fr140",
+   "alku": 610.12,
+   "loppu": 617.17,
+   "kesto": 7.05,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 617.0,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "A3",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.26
+  },
+  {
+   "id": "fr141",
+   "alku": 617.17,
+   "loppu": 620.37,
+   "kesto": 3.2,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 617.6,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.0,
+   "alkusavel": "C4",
+   "loppusavel": "H4",
+   "luotettavuus": 0.44
+  },
+  {
+   "id": "fr142",
+   "alku": 620.37,
+   "loppu": 623.23,
+   "kesto": 2.87,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 623.0,
+   "huippu_savel": "Es5",
+   "huippu_midi": 75.0,
+   "alkusavel": "H4",
+   "loppusavel": "Es5",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr143",
+   "alku": 623.23,
+   "loppu": 627.83,
+   "kesto": 4.6,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 624.0,
+   "huippu_savel": "Cis5",
+   "huippu_midi": 73.0,
+   "alkusavel": "Es5",
+   "loppusavel": "Cis5",
+   "luotettavuus": 0.5
+  },
+  {
+   "id": "fr144",
+   "alku": 627.83,
+   "loppu": 632.77,
+   "kesto": 4.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 628.3,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.0,
+   "alkusavel": "Cis5",
+   "loppusavel": "Cis4",
+   "luotettavuus": 0.61
+  },
+  {
+   "id": "fr145",
+   "alku": 632.77,
+   "loppu": 635.97,
+   "kesto": 3.2,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 635.1,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "C4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.65
+  },
+  {
+   "id": "fr146",
+   "alku": 635.97,
+   "loppu": 640.43,
+   "kesto": 4.47,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 639.0,
+   "huippu_savel": "Es4",
+   "huippu_midi": 63.0,
+   "alkusavel": "Es4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.55
+  },
+  {
+   "id": "fr147",
+   "alku": 640.43,
+   "loppu": 643.4,
+   "kesto": 2.97,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 641.4,
+   "huippu_savel": "E4",
+   "huippu_midi": 64.0,
+   "alkusavel": "Es4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.44
+  },
+  {
+   "id": "fr148",
+   "alku": 643.4,
+   "loppu": 646.5,
+   "kesto": 3.1,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "pitka_savel",
+   "huippu_aika": 644.9,
+   "huippu_savel": "Es4",
+   "huippu_midi": 63.0,
+   "alkusavel": "D4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.57
+  },
+  {
+   "id": "fr149",
+   "alku": 646.5,
+   "loppu": 650.57,
+   "kesto": 4.07,
+   "raja_alussa": "pitka_savel",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 646.9,
+   "huippu_savel": "Fis4",
+   "huippu_midi": 66.0,
+   "alkusavel": "E4",
+   "loppusavel": "Es4",
+   "luotettavuus": 0.33
+  },
+  {
+   "id": "fr150",
+   "alku": 650.57,
+   "loppu": 654.34,
+   "kesto": 3.77,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 651.5,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "Es4",
+   "loppusavel": "D4",
+   "luotettavuus": 0.78
+  },
+  {
+   "id": "fr151",
+   "alku": 654.34,
+   "loppu": 661.3,
+   "kesto": 6.96,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 661.1,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "Es4",
+   "loppusavel": "Fis4",
+   "luotettavuus": 0.77
+  },
+  {
+   "id": "fr152",
+   "alku": 661.3,
+   "loppu": 663.63,
+   "kesto": 2.33,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr153",
+   "alku": 663.63,
+   "loppu": 667.57,
+   "kesto": 3.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.38
+  },
+  {
+   "id": "fr154",
+   "alku": 667.57,
+   "loppu": 670.17,
+   "kesto": 2.6,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 669.7,
+   "huippu_savel": "A4",
+   "huippu_midi": 69.0,
+   "alkusavel": "A4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.31
+  },
+  {
+   "id": "fr155",
+   "alku": 670.17,
+   "loppu": 672.08,
+   "kesto": 1.91,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tauko",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "A4",
+   "loppusavel": "A4",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr156",
+   "alku": 672.08,
+   "loppu": 675.17,
+   "kesto": 3.09,
+   "raja_alussa": "tauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 672.6,
+   "huippu_savel": "Es3",
+   "huippu_midi": 50.7,
+   "alkusavel": "F3",
+   "loppusavel": "E3",
+   "luotettavuus": 0.19
+  },
+  {
+   "id": "fr157",
+   "alku": 675.17,
+   "loppu": 678.97,
+   "kesto": 3.8,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "F3",
+   "loppusavel": "E4",
+   "luotettavuus": 0.1
+  },
+  {
+   "id": "fr158",
+   "alku": 678.97,
+   "loppu": 684.9,
+   "kesto": 5.93,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "Es4",
+   "loppusavel": "G3",
+   "luotettavuus": 0.11
+  },
+  {
+   "id": "fr159",
+   "alku": 684.9,
+   "loppu": 688.9,
+   "kesto": 4.0,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 687.9,
+   "huippu_savel": "H4",
+   "huippu_midi": 71.0,
+   "alkusavel": "E3",
+   "loppusavel": "B3",
+   "luotettavuus": 0.28
+  },
+  {
+   "id": "fr160",
+   "alku": 688.9,
+   "loppu": 692.67,
+   "kesto": 3.77,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 689.2,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "B3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.27
+  },
+  {
+   "id": "fr161",
+   "alku": 692.67,
+   "loppu": 697.86,
+   "kesto": 5.19,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 694.3,
+   "huippu_savel": "F4",
+   "huippu_midi": 65.0,
+   "alkusavel": "C4",
+   "loppusavel": "E3",
+   "luotettavuus": 0.16
+  },
+  {
+   "id": "fr162",
+   "alku": 697.86,
+   "loppu": 704.07,
+   "kesto": 6.21,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 702.8,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "E3",
+   "loppusavel": "C4",
+   "luotettavuus": 0.3
+  },
+  {
+   "id": "fr163",
+   "alku": 704.07,
+   "loppu": 707.1,
+   "kesto": 3.03,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "C4",
+   "loppusavel": "E3",
+   "luotettavuus": 0.13
+  },
+  {
+   "id": "fr164",
+   "alku": 707.1,
+   "loppu": 710.23,
+   "kesto": 3.13,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "E3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.12
+  },
+  {
+   "id": "fr165",
+   "alku": 710.23,
+   "loppu": 714.06,
+   "kesto": 3.83,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 712.7,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.3,
+   "alkusavel": "H3",
+   "loppusavel": "C5",
+   "luotettavuus": 0.15
+  },
+  {
+   "id": "fr166",
+   "alku": 714.06,
+   "loppu": 718.37,
+   "kesto": 4.31,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "G4",
+   "loppusavel": "F4",
+   "luotettavuus": 0.1
+  },
+  {
+   "id": "fr167",
+   "alku": 718.37,
+   "loppu": 723.13,
+   "kesto": 4.77,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 721.5,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "A4",
+   "loppusavel": "E3",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr168",
+   "alku": 723.13,
+   "loppu": 724.96,
+   "kesto": 1.83,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 724.0,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.3,
+   "alkusavel": "F3",
+   "loppusavel": "F3",
+   "luotettavuus": 0.46
+  },
+  {
+   "id": "fr169",
+   "alku": 724.96,
+   "loppu": 728.76,
+   "kesto": 3.8,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "fermaatti",
+   "huippu_aika": 725.0,
+   "huippu_savel": "H3",
+   "huippu_midi": 59.0,
+   "alkusavel": "H3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.36
+  },
+  {
+   "id": "fr170",
+   "alku": 728.76,
+   "loppu": 732.77,
+   "kesto": 4.01,
+   "raja_alussa": "fermaatti",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 728.9,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "C4",
+   "loppusavel": "C3",
+   "luotettavuus": 0.44
+  },
+  {
+   "id": "fr171",
+   "alku": 732.77,
+   "loppu": 734.17,
+   "kesto": 1.4,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": null,
+   "huippu_savel": null,
+   "huippu_midi": null,
+   "alkusavel": "C3",
+   "loppusavel": "C3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr172",
+   "alku": 734.17,
+   "loppu": 743.7,
+   "kesto": 9.53,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 739.7,
+   "huippu_savel": "C4",
+   "huippu_midi": 60.0,
+   "alkusavel": "C3",
+   "loppusavel": "F3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr173",
+   "alku": 743.7,
+   "loppu": 745.12,
+   "kesto": 1.42,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tauko",
+   "huippu_aika": 744.2,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.3,
+   "alkusavel": "F3",
+   "loppusavel": "F3",
+   "luotettavuus": 0.34
+  },
+  {
+   "id": "fr174",
+   "alku": 745.12,
+   "loppu": 749.47,
+   "kesto": 4.35,
+   "raja_alussa": "tauko",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 745.3,
+   "huippu_savel": "Cis4",
+   "huippu_midi": 61.3,
+   "alkusavel": "A3",
+   "loppusavel": "H3",
+   "luotettavuus": 0.35
+  },
+  {
+   "id": "fr175",
+   "alku": 749.47,
+   "loppu": 752.83,
+   "kesto": 3.37,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 752.7,
+   "huippu_savel": "E3",
+   "huippu_midi": 52.3,
+   "alkusavel": "H3",
+   "loppusavel": "Es3",
+   "luotettavuus": 0.4
+  },
+  {
+   "id": "fr176",
+   "alku": 752.83,
+   "loppu": 757.9,
+   "kesto": 5.07,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 756.3,
+   "huippu_savel": "Fis3",
+   "huippu_midi": 54.0,
+   "alkusavel": "D3",
+   "loppusavel": "G3",
+   "luotettavuus": 0.55
+  },
+  {
+   "id": "fr177",
+   "alku": 757.9,
+   "loppu": 764.0,
+   "kesto": 6.1,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tasolovi",
+   "huippu_aika": 759.8,
+   "huippu_savel": "D4",
+   "huippu_midi": 62.0,
+   "alkusavel": "E3",
+   "loppusavel": "G3",
+   "luotettavuus": 0.57
+  },
+  {
+   "id": "fr178",
+   "alku": 764.0,
+   "loppu": 768.96,
+   "kesto": 4.96,
+   "raja_alussa": "tasolovi",
+   "raja_lopussa": "tauko",
+   "huippu_aika": 766.1,
+   "huippu_savel": "F3",
+   "huippu_midi": 53.3,
+   "alkusavel": "Fis3",
+   "loppusavel": "F3",
+   "luotettavuus": 0.41
+  },
+  {
+   "id": "fr179",
+   "alku": 768.96,
+   "loppu": 774.17,
+   "kesto": 5.21,
+   "raja_alussa": "tauko",
+   "raja_lopussa": "loppu",
+   "huippu_aika": 769.9,
+   "huippu_savel": "F5",
+   "huippu_midi": 77.3,
+   "alkusavel": "F3",
+   "loppusavel": "B3",
+   "luotettavuus": 0.26
+  }
+ ],
+ "ostinato": {
+  "huomio": "Säännöllistä ostinatoa ei voitu varmistaa: modulaatiospektri ja kuvio-autokorrelaatio antavat vain heikon jaksollisuuden",
+  "periodi_s_alku_3_29": 1.38,
+  "periodi_hajonta_MAD": 0.08,
+  "voima_mediaani_alku": 5.6,
+  "voima_mediaani_koko_osa": 5.2,
+  "voima_p90_koko_osa": 7.5,
+  "vaihe_mediaani_alku": 0.5,
+  "kuvio_autokorrelaatio": "3-11 s: heikko huippu 2,8 s (0,02), ei merkitsevä",
+  "laskentatapa": "log-verhokäyrä C2-C4, 6 s ikkuna, FFT-huippu 0,5-1,0 Hz; voima = huippu / keskiarvo 0,25-8 Hz",
+  "lasnaolo_kanava": "melodia.f32: ostinato_lasna",
+  "lasnaolo_ylaosa": [
+   {
+    "alku": 33.0,
+    "loppu": 45.0
+   },
+   {
+    "alku": 42.5,
+    "loppu": 53.0
+   },
+   {
+    "alku": 49.0,
+    "loppu": 58.5
+   },
+   {
+    "alku": 78.0,
+    "loppu": 88.0
+   },
+   {
+    "alku": 115.5,
+    "loppu": 128.5
+   },
+   {
+    "alku": 197.5,
+    "loppu": 207.0
+   },
+   {
+    "alku": 251.0,
+    "loppu": 262.5
+   },
+   {
+    "alku": 364.5,
+    "loppu": 378.0
+   },
+   {
+    "alku": 419.5,
+    "loppu": 430.0
+   },
+   {
+    "alku": 450.0,
+    "loppu": 463.5
+   },
+   {
+    "alku": 469.5,
+    "loppu": 485.5
+   },
+   {
+    "alku": 531.5,
+    "loppu": 541.5
+   },
+   {
+    "alku": 543.0,
+    "loppu": 554.0
+   },
+   {
+    "alku": 575.0,
+    "loppu": 586.5
+   },
+   {
+    "alku": 587.0,
+    "loppu": 597.0
+   },
+   {
+    "alku": 701.0,
+    "loppu": 710.5
+   },
+   {
+    "alku": 714.5,
+    "loppu": 725.0
+   },
+   {
+    "alku": 720.5,
+    "loppu": 733.0
+   },
+   {
+    "alku": 734.5,
+    "loppu": 745.5
+   },
+   {
+    "alku": 740.5,
+    "loppu": 750.0
+   },
+   {
+    "alku": 747.0,
+    "loppu": 758.0
+   },
+   {
+    "alku": 756.0,
+    "loppu": 773.5
+   }
+  ]
+ },
+ "savellajit": [
+  {
+   "alku": 0.0,
+   "loppu": 61.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.43
+  },
+  {
+   "alku": 61.0,
+   "loppu": 71.0,
+   "savellaji": "D-duuri",
+   "varmuus": 0.28
+  },
+  {
+   "alku": 71.0,
+   "loppu": 77.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.58
+  },
+  {
+   "alku": 77.0,
+   "loppu": 89.0,
+   "savellaji": "Es-duuri",
+   "varmuus": 0.15
+  },
+  {
+   "alku": 89.0,
+   "loppu": 101.0,
+   "savellaji": "b-molli",
+   "varmuus": 0.7
+  },
+  {
+   "alku": 101.0,
+   "loppu": 135.0,
+   "savellaji": "Cis-duuri",
+   "varmuus": 0.18
+  },
+  {
+   "alku": 135.0,
+   "loppu": 141.0,
+   "savellaji": "fis-molli",
+   "varmuus": 0.32
+  },
+  {
+   "alku": 141.0,
+   "loppu": 149.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.57
+  },
+  {
+   "alku": 149.0,
+   "loppu": 165.0,
+   "savellaji": "cis-molli",
+   "varmuus": 0.47
+  },
+  {
+   "alku": 165.0,
+   "loppu": 177.0,
+   "savellaji": "Fis-duuri",
+   "varmuus": 0.92
+  },
+  {
+   "alku": 177.0,
+   "loppu": 203.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.16
+  },
+  {
+   "alku": 203.0,
+   "loppu": 213.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.01
+  },
+  {
+   "alku": 213.0,
+   "loppu": 223.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.3
+  },
+  {
+   "alku": 223.0,
+   "loppu": 267.0,
+   "savellaji": "es-molli",
+   "varmuus": 0.42
+  },
+  {
+   "alku": 267.0,
+   "loppu": 305.0,
+   "savellaji": "fis-molli",
+   "varmuus": 0.84
+  },
+  {
+   "alku": 305.0,
+   "loppu": 331.0,
+   "savellaji": "c-molli",
+   "varmuus": 0.2
+  },
+  {
+   "alku": 331.0,
+   "loppu": 387.0,
+   "savellaji": "G-duuri",
+   "varmuus": 0.53
+  },
+  {
+   "alku": 387.0,
+   "loppu": 413.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.26
+  },
+  {
+   "alku": 413.0,
+   "loppu": 423.0,
+   "savellaji": "cis-molli",
+   "varmuus": 0.44
+  },
+  {
+   "alku": 423.0,
+   "loppu": 437.0,
+   "savellaji": "D-duuri",
+   "varmuus": 0.26
+  },
+  {
+   "alku": 437.0,
+   "loppu": 467.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.37
+  },
+  {
+   "alku": 467.0,
+   "loppu": 489.0,
+   "savellaji": "D-duuri",
+   "varmuus": 0.26
+  },
+  {
+   "alku": 489.0,
+   "loppu": 533.0,
+   "savellaji": "fis-molli",
+   "varmuus": 0.25
+  },
+  {
+   "alku": 533.0,
+   "loppu": 545.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.63
+  },
+  {
+   "alku": 545.0,
+   "loppu": 553.0,
+   "savellaji": "h-molli",
+   "varmuus": 1.0
+  },
+  {
+   "alku": 553.0,
+   "loppu": 577.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.58
+  },
+  {
+   "alku": 577.0,
+   "loppu": 585.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.88
+  },
+  {
+   "alku": 585.0,
+   "loppu": 617.0,
+   "savellaji": "E-duuri",
+   "varmuus": 0.22
+  },
+  {
+   "alku": 617.0,
+   "loppu": 637.0,
+   "savellaji": "Fis-duuri",
+   "varmuus": 0.11
+  },
+  {
+   "alku": 637.0,
+   "loppu": 655.0,
+   "savellaji": "D-duuri",
+   "varmuus": 0.0
+  },
+  {
+   "alku": 655.0,
+   "loppu": 663.0,
+   "savellaji": "es-molli",
+   "varmuus": 0.34
+  },
+  {
+   "alku": 663.0,
+   "loppu": 709.0,
+   "savellaji": "e-molli",
+   "varmuus": 0.12
+  },
+  {
+   "alku": 709.0,
+   "loppu": 721.0,
+   "savellaji": "F-duuri",
+   "varmuus": 0.44
+  },
+  {
+   "alku": 721.0,
+   "loppu": 773.0,
+   "savellaji": "H-duuri",
+   "varmuus": 0.24
+  }
+ ],
+ "savellajin_vaihdokset": [
+  {
+   "aika": 61.0,
+   "mista": "e-molli",
+   "mihin": "D-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.28
+  },
+  {
+   "aika": 71.0,
+   "mista": "D-duuri",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.28
+  },
+  {
+   "aika": 77.0,
+   "mista": "H-duuri",
+   "mihin": "Es-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.15
+  },
+  {
+   "aika": 89.0,
+   "mista": "Es-duuri",
+   "mihin": "b-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.15
+  },
+  {
+   "aika": 101.0,
+   "mista": "b-molli",
+   "mihin": "Cis-duuri",
+   "tyyppi": "relatiivinen duuri/molli",
+   "varmuus": 0.18
+  },
+  {
+   "aika": 135.0,
+   "mista": "Cis-duuri",
+   "mihin": "fis-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.18
+  },
+  {
+   "aika": 141.0,
+   "mista": "fis-molli",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.32
+  },
+  {
+   "aika": 149.0,
+   "mista": "e-molli",
+   "mihin": "cis-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.47
+  },
+  {
+   "aika": 165.0,
+   "mista": "cis-molli",
+   "mihin": "Fis-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.47
+  },
+  {
+   "aika": 177.0,
+   "mista": "Fis-duuri",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.16
+  },
+  {
+   "aika": 203.0,
+   "mista": "H-duuri",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.01
+  },
+  {
+   "aika": 213.0,
+   "mista": "e-molli",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.01
+  },
+  {
+   "aika": 223.0,
+   "mista": "H-duuri",
+   "mihin": "es-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.3
+  },
+  {
+   "aika": 267.0,
+   "mista": "es-molli",
+   "mihin": "fis-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.42
+  },
+  {
+   "aika": 305.0,
+   "mista": "fis-molli",
+   "mihin": "c-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.2
+  },
+  {
+   "aika": 331.0,
+   "mista": "c-molli",
+   "mihin": "G-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.2
+  },
+  {
+   "aika": 387.0,
+   "mista": "G-duuri",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.26
+  },
+  {
+   "aika": 413.0,
+   "mista": "H-duuri",
+   "mihin": "cis-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.26
+  },
+  {
+   "aika": 423.0,
+   "mista": "cis-molli",
+   "mihin": "D-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.26
+  },
+  {
+   "aika": 437.0,
+   "mista": "D-duuri",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.26
+  },
+  {
+   "aika": 467.0,
+   "mista": "e-molli",
+   "mihin": "D-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.26
+  },
+  {
+   "aika": 489.0,
+   "mista": "D-duuri",
+   "mihin": "fis-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.25
+  },
+  {
+   "aika": 533.0,
+   "mista": "fis-molli",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.25
+  },
+  {
+   "aika": 545.0,
+   "mista": "e-molli",
+   "mihin": "h-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.63
+  },
+  {
+   "aika": 553.0,
+   "mista": "h-molli",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.58
+  },
+  {
+   "aika": 577.0,
+   "mista": "e-molli",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.58
+  },
+  {
+   "aika": 585.0,
+   "mista": "H-duuri",
+   "mihin": "E-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.22
+  },
+  {
+   "aika": 617.0,
+   "mista": "E-duuri",
+   "mihin": "Fis-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.11
+  },
+  {
+   "aika": 637.0,
+   "mista": "Fis-duuri",
+   "mihin": "D-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.0
+  },
+  {
+   "aika": 655.0,
+   "mista": "D-duuri",
+   "mihin": "es-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.0
+  },
+  {
+   "aika": 663.0,
+   "mista": "es-molli",
+   "mihin": "e-molli",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.12
+  },
+  {
+   "aika": 709.0,
+   "mista": "e-molli",
+   "mihin": "F-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.12
+  },
+  {
+   "aika": 721.0,
+   "mista": "F-duuri",
+   "mihin": "H-duuri",
+   "tyyppi": "sävellajinvaihdos",
+   "varmuus": 0.24
+  }
+ ],
+ "urkupisteet": [
+  {
+   "alku": 1.0,
+   "loppu": 8.0,
+   "savel": "E",
+   "kesto": 7.0,
+   "osuus_ruuduista": 0.83,
+   "luotettavuus": 0.09
+  },
+  {
+   "alku": 9.0,
+   "loppu": 17.0,
+   "savel": "E",
+   "kesto": 8.0,
+   "osuus_ruuduista": 0.94,
+   "luotettavuus": 0.58
+  },
+  {
+   "alku": 99.0,
+   "loppu": 107.0,
+   "savel": "Cis",
+   "kesto": 8.0,
+   "osuus_ruuduista": 0.9,
+   "luotettavuus": 0.24
+  },
+  {
+   "alku": 108.0,
+   "loppu": 115.0,
+   "savel": "Cis",
+   "kesto": 7.0,
+   "osuus_ruuduista": 0.98,
+   "luotettavuus": 0.29
+  },
+  {
+   "alku": 128.0,
+   "loppu": 134.0,
+   "savel": "As",
+   "kesto": 6.0,
+   "osuus_ruuduista": 0.88,
+   "luotettavuus": 0.26
+  },
+  {
+   "alku": 170.0,
+   "loppu": 178.0,
+   "savel": "Fis",
+   "kesto": 8.0,
+   "osuus_ruuduista": 0.97,
+   "luotettavuus": 0.65
+  },
+  {
+   "alku": 271.0,
+   "loppu": 282.0,
+   "savel": "Fis",
+   "kesto": 11.0,
+   "osuus_ruuduista": 0.77,
+   "luotettavuus": 0.1
+  },
+  {
+   "alku": 283.0,
+   "loppu": 289.0,
+   "savel": "Fis",
+   "kesto": 6.0,
+   "osuus_ruuduista": 0.82,
+   "luotettavuus": 0.17
+  },
+  {
+   "alku": 290.0,
+   "loppu": 298.0,
+   "savel": "Fis",
+   "kesto": 8.0,
+   "osuus_ruuduista": 0.92,
+   "luotettavuus": 0.3
+  },
+  {
+   "alku": 329.0,
+   "loppu": 340.0,
+   "savel": "G",
+   "kesto": 11.0,
+   "osuus_ruuduista": 0.93,
+   "luotettavuus": 0.2
+  },
+  {
+   "alku": 344.0,
+   "loppu": 386.0,
+   "savel": "G",
+   "kesto": 42.0,
+   "osuus_ruuduista": 0.99,
+   "luotettavuus": 0.7
+  },
+  {
+   "alku": 398.0,
+   "loppu": 413.0,
+   "savel": "E",
+   "kesto": 15.0,
+   "osuus_ruuduista": 0.84,
+   "luotettavuus": 0.14
+  },
+  {
+   "alku": 414.0,
+   "loppu": 420.0,
+   "savel": "Cis",
+   "kesto": 6.0,
+   "osuus_ruuduista": 0.9,
+   "luotettavuus": 0.19
+  },
+  {
+   "alku": 517.0,
+   "loppu": 534.0,
+   "savel": "Fis",
+   "kesto": 17.0,
+   "osuus_ruuduista": 0.88,
+   "luotettavuus": 0.49
+  },
+  {
+   "alku": 535.0,
+   "loppu": 559.0,
+   "savel": "H",
+   "kesto": 24.0,
+   "osuus_ruuduista": 0.92,
+   "luotettavuus": 0.49
+  },
+  {
+   "alku": 577.0,
+   "loppu": 607.0,
+   "savel": "H",
+   "kesto": 30.0,
+   "osuus_ruuduista": 0.97,
+   "luotettavuus": 0.41
+  },
+  {
+   "alku": 620.0,
+   "loppu": 668.0,
+   "savel": "H",
+   "kesto": 48.0,
+   "osuus_ruuduista": 0.97,
+   "luotettavuus": 0.42
+  },
+  {
+   "alku": 685.0,
+   "loppu": 698.0,
+   "savel": "H",
+   "kesto": 13.0,
+   "osuus_ruuduista": 0.94,
+   "luotettavuus": 0.13
+  },
+  {
+   "alku": 710.0,
+   "loppu": 725.0,
+   "savel": "F",
+   "kesto": 15.0,
+   "osuus_ruuduista": 0.92,
+   "luotettavuus": 0.26
+  },
+  {
+   "alku": 733.0,
+   "loppu": 739.0,
+   "savel": "E",
+   "kesto": 6.0,
+   "osuus_ruuduista": 0.94,
+   "luotettavuus": 0.39
+  }
+ ],
+ "sointuhetket": {
+  "E_duuri": {
+   "alku": 388.5,
+   "loppu": 413.0,
+   "kolmisointusamankaltaisuus": 0.74
+  },
+  "c_molli": {
+   "alku": 311.0,
+   "loppu": 322.5,
+   "kolmisointusamankaltaisuus": 0.75
+  },
+  "F_duuri": {
+   "alku": 712.5,
+   "loppu": 719.0,
+   "kolmisointusamankaltaisuus": 0.68
+  }
+ },
+ "kuuntelu_merkit": [
+  {
+   "aika": 10.5,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_hyppy_1",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 22.3,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_alkuaihe_1",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 31.75,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_1",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 35.75,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_hyppy_2",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 40.25,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_jatko_1",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 145.0,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_alkuaihe_3",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 249.0,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_hyppy_3",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 438.75,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_2",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 443.2,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_hyppy_4",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 447.25,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_jatko_2",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 735.2,
+   "tyyppi": "pääteema (korkea, 2 piippausta)",
+   "id": "paateema_hyppy_5",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 88.75,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_1",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 102.0,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_b_1",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 105.5,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_a_2",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 123.0,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_2",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 129.5,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_b_2",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 153.5,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_3",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 154.5,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_a_3",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 361.25,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_4",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 392.5,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_5",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 473.0,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_6",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 476.75,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_b_4",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 489.25,
+   "tyyppi": "sivuteema (matala, 1 piippaus)",
+   "id": "sivuteema_7",
+   "varmuus": "todennäköinen"
+  },
+  {
+   "aika": 246.0,
+   "tyyppi": "aihe_C (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_C_1",
+   "varmuus": "siemen"
+  },
+  {
+   "aika": 258.25,
+   "tyyppi": "aihe_C (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_C_2",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 175.0,
+   "tyyppi": "aihe_D (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_D_1",
+   "varmuus": "siemen"
+  },
+  {
+   "aika": 357.25,
+   "tyyppi": "aihe_D (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_D_2",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 219.0,
+   "tyyppi": "aihe_E (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_E_1",
+   "varmuus": "siemen"
+  },
+  {
+   "aika": 246.75,
+   "tyyppi": "aihe_E (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_E_2",
+   "varmuus": "ehdokas"
+  },
+  {
+   "aika": 595.0,
+   "tyyppi": "aihe_F (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_F_1",
+   "varmuus": "siemen"
+  },
+  {
+   "aika": 601.0,
+   "tyyppi": "aihe_F (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_F_2",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 607.5,
+   "tyyppi": "aihe_F (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_F_3",
+   "varmuus": "varma"
+  },
+  {
+   "aika": 725.25,
+   "tyyppi": "aihe_F (keskikorkea, 3 lyhyttä)",
+   "id": "aihe_F_4",
+   "varmuus": "ehdokas"
+  }
+ ]
+}

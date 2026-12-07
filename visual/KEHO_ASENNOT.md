@@ -1,0 +1,27 @@
+# keho.js: asennot ja kutsutavat (k7)
+
+`import { piirraKeho, ASENNOT, kavely, TOIMINNOT, piirraPyora, PYORA } from './keho.js'`
+Piirto aina: `piirraKeho(ctx, {x, y, korkeus, suunta, asento, tuuli, talvi, alhaalta, korttiKuva})`. Kaikki asennot ovat
+puhtaita funktioita (ei tilaa): vaihe 0..1 ajetaan cuesta tai kanavasta. Asu on oletuksena moderni.
+
+## Toiminta-asennot (uudet)
+- `TOIMINNOT.pyoraily(vaihe, {irti})`: vaihe = poljinkierros (0 = lähipoljin ylhäällä), irti 0..1 = kädet irti tangosta ja levälleen. Pyörä piirtyy jalkojen väliin; x = keskiön kohta.
+- `piirraPyora(ctx, {x, y, korkeus, suunta, vaihe, osa})`: pyörä ilman ajajaa; osa 'kaikki' | 'taka' | 'etu'.
+- `TOIMINNOT.kirves(vaihe, {katkennut})`: 0 = kirves pään yläpuolella, 1 = isku (terä noin x+4, y 2 pään mittoina); katkennut 1 = vain varren tynkä.
+- `TOIMINNOT.soutu(vaihe, {lauta})`: 0 = otto (eteen kurottunut), 1 = veto lopussa (takakeno); lauta false = ei tuhtoa.
+- `TOIMINNOT.tasapaino(vaihe, {kallistus, yksijalka, jalka})`: vaihe = kädet levälleen, kallistus -1..1 (+ eteen), yksijalka 0..1, jalka 'taka' | 'etu'.
+- `TOIMINNOT.kammen(vaihe)`: 0 = käsi sivulla, 1 = lähikäsi ojennettu, kämmen ylös, katse kämmenessä.
+- `TOIMINNOT.kortti(vaihe, {istuu})`: 0 = käsi alhaalla, 1 = kortti rinnan korkeudella, katse kortissa; istuu 0 | 1.
+  Kuva: `piirraKeho(..., {korttiKuva: (ctx, lev, kork) => ...})`, px, y alas, ei peilausta (oletus: sininen + kaksi keltaista pistettä).
+  Penkki pois: `{...TOIMINNOT.kortti(1, {istuu: 1}), istuinLaji: 'ei'}`.
+
+## Nykyiset (toimivat modernilla asulla)
+- tuulessa: `ASENNOT.tuulessa` + `tuuli`, eleet `{...ASENNOT.tuulessa, paino | nousu | lasku: 0..1}`
+- kävelee: `kavely(v)` (v 0..1 = kaksi askelta) · istuu ja laulaa: `ASENNOT.laulaa` · leveä asento: `ASENNOT.leveasti` (+ `alhaalta`)
+- polvistuu ja vajoaa: `ASENNOT.polvillaan` -> `kantapailla` -> `kumartuu`, väliin `sekoitaAsento(a, b, k)`
+- talvi: `talvi: 1` (huivi). Huppu päässä: EI TEHTY.
+
+## Paluuarvo
+`k = piirraKeho(...)`: `k.suuKuva` (suu, px), `k.otteet.E / .T` (lähi- ja kaukokäden otekohdat, px: airot, köydet).
+Piirtojärjestys: kaukojalka < pyörä < lähijalka < runko < pää < lähikäsi; kirves rungon edessä, kortti lähikäden alla.
+Arkit: `runs/keho/k7/t019.0.png` ... `t025.0.png`, `t009.0.png`.

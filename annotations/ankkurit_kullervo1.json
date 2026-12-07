@@ -1,0 +1,371 @@
+{
+ "levytys": "Spano / Atlanta SO 2006 (build/kullervo1/soundtrack.wav, 774,19 s = 12:54)",
+ "jaksot": [
+  {
+   "id": "alku",
+   "nimi": "Alku (jousikuvio, nousu hiljaisuudesta)",
+   "alku_s": 0.0,
+   "loppu_s": 29.6,
+   "savellaji_mitattu": "e-molli (r=0.87); toinen E-duuri (0.77)",
+   "taso_ka": 0.61,
+   "luonne": "Hiljaisuudesta nouseva, e-pedaalin ja kvintin varaan rakentuva alku; huipentuu fermaattiin ennen teemaa",
+   "varmuus": "mitattu",
+   "peruste": "Paisutus 0:02,3-0:29,6 +15,5 dB (taso 0,48->0,78); pitkät sävelet E2 ja G3 heti alussa; terssi G>Gis (e-molli). Soitin (jouset): kirjallisuuden mukaan."
+  },
+  {
+   "id": "paateema",
+   "nimi": "Pääteema (e-molli)",
+   "alku_s": 29.6,
+   "loppu_s": 72.0,
+   "savellaji_mitattu": "e-molli (r=0.75); toinen a-molli (0.72)",
+   "taso_ka": 0.76,
+   "luonne": "Eteenpäin kantava, voimakas; e-molli kääntyy a-molliin",
+   "varmuus": "mitattu",
+   "peruste": "Fermaatti 0:30,6, isku 0:30,4 (0,83); taso 0,72-0,83; e-molli 0,90 (0:40), a-molli 0:48-1:08. Sama chroma-kuvio palaa 7:18 (r=0,86-0,89, ei transponointia). Klarinetit+käyrätorvet: kirjallisuuden mukaan. Teeman toistoa jousilla/valoistumista ei löydy chromasta (sisäinen korrelaatio <=0,47); kirkkaus 0,33-0,41, ei selvää kirkastumista."
+  },
+  {
+   "id": "siirtyma1",
+   "nimi": "Siirtymä sivuteemaan (nousu ja romahdus)",
+   "alku_s": 72.0,
+   "loppu_s": 88.9,
+   "savellaji_mitattu": "es-molli (r=0.73); toinen as-molli (0.71)",
+   "taso_ka": 0.69,
+   "luonne": "Sävellaji irtoaa e-mollista (H-duuri, as-molli, es-molli); nousu 0,77:ään, sitten äkillinen pudotus",
+   "varmuus": "mitattu",
+   "peruste": "Paisutus 1:15,7-1:26,5 +6,6 dB; pudotus 1:28,9 -18,1 dB (0,72->0,37); sävellaji 1:12-1:24 H-duuri/as-molli/es-molli."
+  },
+  {
+   "id": "sivuteema",
+   "nimi": "Sivuteema (hiljainen, mietteliäs)",
+   "alku_s": 88.9,
+   "loppu_s": 116.0,
+   "savellaji_mitattu": "b-molli (r=0.76); toinen Cis-duuri (0.73)",
+   "taso_ka": 0.43,
+   "luonne": "Hiljainen, harva ja tumma; vaimenee ekspositionin hiljaisimpaan kohtaan",
+   "varmuus": "todennäköinen",
+   "peruste": "Taso 0,24-0,54; sävellaji cis-duuri 0,84 (1:44), b-molli 0,82; hiipuminen 1:47,2-1:55,4 -18,4 dB; hiljaisuus 1:58,9. Käyrätorvi (soitin): kirjallisuuden mukaan, ei varmistettavissa. Nimi ja raja perustuvat dynamiikkaan, ei teeman tunnistukseen."
+  },
+  {
+   "id": "siirtyma2",
+   "nimi": "Siirtymä ja jatkokehittely (nousu)",
+   "alku_s": 116.0,
+   "loppu_s": 162.0,
+   "savellaji_mitattu": "cis-molli (r=0.80); toinen Cis-duuri (0.60)",
+   "taso_ka": 0.62,
+   "luonne": "Räjähtävä sointu hiljaisuuden jälkeen, sitten vaihteleva ja kasvava",
+   "varmuus": "todennäköinen",
+   "peruste": "Isku 1:59,8 (1,0) 0,6 s hiljaisuuden jälkeen; paisutus +12,2 dB; sävellajit Cis/Fis, lyhyt e-molli 2:20-2:28, cis-molli 2:32-2:40. Ylinouseva kvartti: ei löytynyt mittauksella."
+  },
+  {
+   "id": "paatos",
+   "nimi": "Päätösryhmä (huippu, H-/Fis-duuri)",
+   "alku_s": 162.0,
+   "loppu_s": 189.0,
+   "savellaji_mitattu": "H-duuri (r=0.83); toinen Fis-duuri (0.81)",
+   "taso_ka": 0.8,
+   "luonne": "Suuri nousu ekspositionin huippuun ja pudotus",
+   "varmuus": "mitattu",
+   "peruste": "Paisutus 2:42,1-2:54,6 +14,2 dB, taso 0,89 (2:56); sävellaji Fis-duuri 0,87 / H-duuri 0,85 (dominanttialue); hiipuminen 2:59,8-3:09,8 -22,8 dB; pudotus 3:08,9."
+  },
+  {
+   "id": "keh_a",
+   "nimi": "Kehittely 1: hiljainen alku",
+   "alku_s": 189.0,
+   "loppu_s": 224.0,
+   "savellaji_mitattu": "H-duuri (r=0.77); toinen h-molli (0.53)",
+   "taso_ka": 0.48,
+   "luonne": "Hiljainen, sävellajiltaan häilyvä (ei selvää keskusta)",
+   "varmuus": "mitattu",
+   "peruste": "Taso 0,33-0,55; paras avain-korrelaatio matala (0,45-0,59); Fis-duuri/h-molli/H-duuri vaihtelee. Brucknermaisuus: ei mitattavissa."
+  },
+  {
+   "id": "keh_b",
+   "nimi": "Kehittely 2: tummat sävellajit (es-molli)",
+   "alku_s": 224.0,
+   "loppu_s": 268.0,
+   "savellaji_mitattu": "es-molli (r=0.92); toinen Es-duuri (0.59)",
+   "taso_ka": 0.47,
+   "luonne": "Tumma, hiljainen; es-molli ja b-molli",
+   "varmuus": "mitattu",
+   "peruste": "es-molli r=0,78-0,95 (3:44-4:24), b-molli 0,75 (4:16-4:20); taso 0,33-0,59; paisutus 3:59,0-4:07,7 +8,8 dB."
+  },
+  {
+   "id": "keh_c",
+   "nimi": "Kehittely 3: fis-molli, nousu",
+   "alku_s": 268.0,
+   "loppu_s": 302.0,
+   "savellaji_mitattu": "fis-molli (r=0.90); toinen D-duuri (0.61)",
+   "taso_ka": 0.62,
+   "luonne": "Nousu hiljaisuudesta fis-mollissa",
+   "varmuus": "mitattu",
+   "peruste": "fis-molli r=0,93 (4:40-4:44); paisutus 4:31,0-4:47,5 +13,7 dB hiljaisuudesta (taso 0,48->0,74)."
+  },
+  {
+   "id": "keh_d",
+   "nimi": "Kehittely 4: g-molli ja c-molli",
+   "alku_s": 302.0,
+   "loppu_s": 330.0,
+   "savellaji_mitattu": "c-molli (r=0.82); toinen Es-duuri (0.58)",
+   "taso_ka": 0.62,
+   "luonne": "Tumma, painava; c-molli selvimmillään 5:16-5:24",
+   "varmuus": "mitattu",
+   "peruste": "c-molli r=0,87 (5:16) ja 0,95 (5:20); 5:08 g-molli, 5:24-5:28 As-duuri/c-molli; taso 0,56-0,66."
+  },
+  {
+   "id": "keh_e",
+   "nimi": "Kehittely 5: G-duuri, suuri nousu",
+   "alku_s": 330.0,
+   "loppu_s": 388.0,
+   "savellaji_mitattu": "G-duuri (r=0.81); toinen g-molli (0.57)",
+   "taso_ka": 0.76,
+   "luonne": "Kasvava, voimakas; laskevat pyyhkäisyt, päättyy kovaan iskuun",
+   "varmuus": "mitattu",
+   "peruste": "G-duuri r=0,78-0,84 (5:32-6:24); pyyhkäisyt alas 5:42,6 ja 5:51,0; paisutus 6:08,7-6:15,0 +12,4 dB, taso 0,93 (6:16); isku 6:28,0 (1,0)."
+  },
+  {
+   "id": "keh_f",
+   "nimi": "Kehittelyn loppu: pitkä E-duurisointu",
+   "alku_s": 388.0,
+   "loppu_s": 413.0,
+   "savellaji_mitattu": "E-duuri (r=0.72); toinen H-duuri (0.63)",
+   "taso_ka": 0.62,
+   "luonne": "Hiljenevä, paikallaan pysyvä E-duuri-pedaali, tiheät matalat iskut (pizz/rumpu-tyyppiset)",
+   "varmuus": "mitattu",
+   "peruste": "Gis 0,53 > G 0,23 -> duuri; E-duuri r=0,68-0,83 (6:32-6:52); pitkä H3 6:28,7-6:45,7 (17 s), E3 6:32,8-6:40,5, E5 6:45,8-6:52,2; hiipuminen 6:20,8-6:40,6 -21 dB; taso 0,47-0,64. Pizzicato-tulkinta: luokittelu pizz/harppu ja matalat iskut, ei varmistettavissa."
+  },
+  {
+   "id": "paluu",
+   "nimi": "Paluuvalmistelu (nousu teemaan)",
+   "alku_s": 413.0,
+   "loppu_s": 437.8,
+   "savellaji_mitattu": "fis-molli (r=0.64); toinen h-molli (0.52)",
+   "taso_ka": 0.65,
+   "luonne": "Paisuva, harmonisesti vaeltava (cis-molli, H-duuri, h-molli) kohti e-mollia",
+   "varmuus": "mitattu",
+   "peruste": "Paisutus 6:44,7-7:09,4 +9,0 dB ja 7:13,2-7:17,2 +8,7 dB; cis-molli 0,95 (6:56), H-duuri 0,89 (7:04), h-molli 0,83 (7:08); vastaa alun nousua (huippu 0:29,6 <-> 7:17,2, siirto 6:47,6)."
+  },
+  {
+   "id": "kertaus_a",
+   "nimi": "Kertaus: pääteema (e-molli -> a-molli)",
+   "alku_s": 437.8,
+   "loppu_s": 484.0,
+   "savellaji_mitattu": "e-molli (r=0.74); toinen a-molli (0.74)",
+   "taso_ka": 0.82,
+   "luonne": "Teema palaa tutti-voimalla; huippu 7:47-7:56 (0,92)",
+   "varmuus": "mitattu",
+   "peruste": "Isku 7:17,8 (0,92); chroma-sormenjälki 0:36-0:56 palaa 7:23-7:33 r=0,89/0,87; e-molli 0,89 (7:28), a-molli 0,81 (7:48); paisutus 7:44,7-7:47,8 +9,3 dB, isku 7:47,5 (1,0, luokka rumpu). Vaskit+puhaltimet: kirjallisuuden mukaan, ei varmistettavissa; osan voimakkain kohta tämä ei ole (ks. kooda)."
+  },
+  {
+   "id": "kertaus_b",
+   "nimi": "Kertaus: harmoninen vaellus, jatko",
+   "alku_s": 484.0,
+   "loppu_s": 536.0,
+   "savellaji_mitattu": "fis-molli (r=0.80); toinen D-duuri (0.52)",
+   "taso_ka": 0.68,
+   "luonne": "Kuvio hellittää (taso 0,59-0,72), fis-molli ja h-molli; tempo hidastuu 8:28-8:52",
+   "varmuus": "todennäköinen",
+   "peruste": "Taso putoaa 0,92->0,59 (7:56-8:08); fis-molli 0,70-0,72 (8:12-8:40); hidastus 8:28,4-8:52,0 (95,6->88 bpm); chroma ei enää vastaa ekspositiota. Sivuteeman paluuta ei voi osoittaa."
+  },
+  {
+   "id": "kertaus_c",
+   "nimi": "Kertaus: päätösryhmä, B-pedaali ja huipennus",
+   "alku_s": 536.0,
+   "loppu_s": 614.9,
+   "savellaji_mitattu": "H-duuri (r=0.72); toinen h-molli (0.68)",
+   "taso_ka": 0.87,
+   "luonne": "Pitkä, kova H-pedaali; nousu osan toiseksi voimakkaimpaan kohtaan, sitten romahdus",
+   "varmuus": "mitattu",
+   "peruste": "H-duuri/h-molli r=0,63-0,88 (9:00-10:20); taso 0,80-0,97; paisutus 9:41,0-10:05,7 +11,4 dB, taso 0,98 (10:08), iskut 1,0 10:04,6-10:13,0, pyyhkäisy ylös 10:07,6; pudotus 10:14,9 -19,5 dB. Vastaa ekspositionin päätösryhmää (3:09,8 <-> 10:14,9)."
+  },
+  {
+   "id": "kooda_a",
+   "nimi": "Kooda 1: hiipuminen hiljaisuuteen",
+   "alku_s": 614.9,
+   "loppu_s": 672.7,
+   "savellaji_mitattu": "H-duuri (r=0.60); toinen Fis-duuri (0.45)",
+   "taso_ka": 0.4,
+   "luonne": "Hiipuva, tyhjä; lähes täysi hiljaisuus 11:08,9-11:12,7",
+   "varmuus": "mitattu",
+   "peruste": "Taso 0,57->0,05; hiipuminen 10:47,1-11:07,4 -23,1 dB; hiljaisuudet 11:08,9, 11:10,6, 11:12,1; sävellaji H-duuri/es-molli epäselvä."
+  },
+  {
+   "id": "kooda_b",
+   "nimi": "Kooda 2: e-molli fortissimo (osan huippu)",
+   "alku_s": 672.7,
+   "loppu_s": 711.0,
+   "savellaji_mitattu": "e-molli (r=0.72); toinen H-duuri (0.60)",
+   "taso_ka": 0.93,
+   "luonne": "Osan voimakkain kohta; e-molli tutti",
+   "varmuus": "mitattu",
+   "peruste": "Paisutus 11:12,5-11:14,9 +24,1 dB (0,48->0,94); taso maksimi 0,996 (11:17,9); e-molli r=0,82 (11:16), 0,85 (11:44); pyyhkäisyt 11:25,9, 11:40,4, 11:48,2. Pääteeman paluuta chroma ei tue (transponoitu 0,56 vain). Soittimet: ei varmistettavissa."
+  },
+  {
+   "id": "kooda_c",
+   "nimi": "Kooda 3: F-duurisointu ja romahdus",
+   "alku_s": 711.0,
+   "loppu_s": 722.4,
+   "savellaji_mitattu": "F-duuri (r=0.61); toinen f-molli (0.43)",
+   "taso_ka": 0.73,
+   "luonne": "F-duurisointu, äkillinen romahdus",
+   "varmuus": "mitattu",
+   "peruste": "F-duuri r=0,67-0,68 (11:52-11:56), F-sävel voimakkain 11:40-12:00; hiipuminen 11:48,8-12:02,4 -40,3 dB; pudotus 12:00,2 (0,89->0,55)."
+  },
+  {
+   "id": "loppu",
+   "nimi": "Loppu (hiljainen, H/e)",
+   "alku_s": 722.4,
+   "loppu_s": 774.2,
+   "savellaji_mitattu": "H-duuri (r=0.75); toinen e-molli (0.66)",
+   "taso_ka": 0.23,
+   "luonne": "Hiljainen, harva; Fis4 pitkänä, e-molli/H-pedaali, katoaa hiljaisuuteen",
+   "varmuus": "mitattu",
+   "peruste": "Taso 0,05-0,43; e-molli 0,62-0,77 / H-duuri 0,71-0,82; pitkät Fis4 12:05,0-12:11,0 ja 12:15,6-12:20,9; hiipuminen 12:41,9-12:47,3 -17,6 dB; hiljaisuudet 12:32,0 (1,9 s), 12:49,0 (2,9 s)."
+  }
+ ],
+ "tapahtumat": [
+  {
+   "id": "t01",
+   "aika_s": 29.6,
+   "laji": "pitkä crescendo",
+   "kuvaus": "Alun nousu hiljaisuudesta (0:02,3-0:29,6, +15,5 dB, taso 0,48->0,78) ja fermaatti 0:30,6 ennen teemaa",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset, fermaatit"
+  },
+  {
+   "id": "t02",
+   "aika_s": 88.9,
+   "laji": "pudotus",
+   "kuvaus": "Äkillinen pudotus 18,1 dB (0,72->0,37): teema/siirtymä -> hiljainen sivuteema",
+   "varmuus": "mitattu",
+   "peruste": "pudotukset"
+  },
+  {
+   "id": "t03",
+   "aika_s": 115.4,
+   "laji": "hiipuminen",
+   "kuvaus": "Hiipuminen 1:47,2-1:55,4 (-18,4 dB) ekspositionin hiljaisimpaan kohtaan",
+   "varmuus": "mitattu",
+   "peruste": "hiipumiset, taso 0,24 (1:56)"
+  },
+  {
+   "id": "t04",
+   "aika_s": 119.8,
+   "laji": "suuri isku",
+   "kuvaus": "Sointuisku (voima 1,0) 0,6 s hiljaisuuden jälkeen (1:58,9); tulee kaikissa kaistoissa",
+   "varmuus": "mitattu",
+   "peruste": "aksentit, hiljaisuudet, sisaantulot 119,77"
+  },
+  {
+   "id": "t05",
+   "aika_s": 174.6,
+   "laji": "pitkä crescendo",
+   "kuvaus": "Päätösryhmän nousu 2:42,1-2:54,6 (+14,2 dB) ekspositionin huippuun 0,89",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset"
+  },
+  {
+   "id": "t06",
+   "aika_s": 188.9,
+   "laji": "pudotus",
+   "kuvaus": "Ekspositionin loppu: hiipuminen 2:59,8-3:09,8 (-22,8 dB), pudotus 3:08,9 (-17,9 dB)",
+   "varmuus": "mitattu",
+   "peruste": "hiipumiset, pudotukset"
+  },
+  {
+   "id": "t07",
+   "aika_s": 287.5,
+   "laji": "pitkä crescendo",
+   "kuvaus": "Nousu hiljaisuudesta fis-mollissa 4:31,0-4:47,5 (+13,7 dB)",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset"
+  },
+  {
+   "id": "t08",
+   "aika_s": 320.0,
+   "laji": "sävellajin käännekohta",
+   "kuvaus": "c-mollin selvin kohta (r=0,95, 5:20); jakso 5:14-5:28",
+   "varmuus": "mitattu",
+   "peruste": "sävellajiikkunat 8 s/2 s"
+  },
+  {
+   "id": "t09",
+   "aika_s": 376.0,
+   "laji": "pitkä crescendo",
+   "kuvaus": "Nousu 6:08,7-6:15,0 (+12,4 dB) huippuun 0,93 (6:16); isku 6:28,0 (1,0) katkaisee",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset, aksentit"
+  },
+  {
+   "id": "t10",
+   "aika_s": 388.7,
+   "laji": "pitkä sointu",
+   "kuvaus": "E-duuri-pedaali: H3 6:28,7-6:45,7 (17 s), E3 6:32,8-6:40,5, E5 6:45,8-6:52,2; Gis>G (duuri)",
+   "varmuus": "mitattu",
+   "peruste": "pitkat, chroma"
+  },
+  {
+   "id": "t11",
+   "aika_s": 437.8,
+   "laji": "teeman paluu",
+   "kuvaus": "Pääteeman paluu (isku 0,92); chroma-sormenjälki r=0,86-0,89 samassa sävellajissa",
+   "varmuus": "mitattu",
+   "peruste": "liukuva korrelaatio, DTW"
+  },
+  {
+   "id": "t12",
+   "aika_s": 467.5,
+   "laji": "suuri isku",
+   "kuvaus": "Isku 7:47,5 (1,0, luokka rumpu) ja crescendo 7:44,7-7:47,8 (+9,3 dB) kertauksen teeman huipulle 0,92",
+   "varmuus": "todennäköinen",
+   "peruste": "aksentit, paisutukset; patarumpu-tulkinta luokittelusta"
+  },
+  {
+   "id": "t13",
+   "aika_s": 605.7,
+   "laji": "pitkä crescendo",
+   "kuvaus": "Huipennus 9:41,0-10:05,7 (+11,4 dB) tasolle 0,98; maksimi-iskut 10:04,6-10:13,0",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset, huiput 606,1"
+  },
+  {
+   "id": "t14",
+   "aika_s": 614.9,
+   "laji": "pudotus",
+   "kuvaus": "Pudotus 19,5 dB (0,83->0,46) huipennuksesta; vastaa ekspositionin 3:08,9",
+   "varmuus": "mitattu",
+   "peruste": "pudotukset"
+  },
+  {
+   "id": "t15",
+   "aika_s": 668.9,
+   "laji": "hiljaisuus",
+   "kuvaus": "Hiipuminen 10:47,1-11:07,4 (-23,1 dB) lähes täyteen hiljaisuuteen 11:08,9-11:12,7 (taso 0,05)",
+   "varmuus": "mitattu",
+   "peruste": "hiipumiset, hiljaisuudet, sisaantulot 672,73"
+  },
+  {
+   "id": "t16",
+   "aika_s": 677.9,
+   "laji": "suuri isku / huippu",
+   "kuvaus": "Nousu 11:12,5-11:14,9 hiljaisuudesta +24,1 dB; osan taso-maksimi 0,996 (11:17,9)",
+   "varmuus": "mitattu",
+   "peruste": "paisutukset, huiput"
+  },
+  {
+   "id": "t17",
+   "aika_s": 722.4,
+   "laji": "pudotus",
+   "kuvaus": "F-duurisointu ja romahdus: hiipuminen 11:48,8-12:02,4 (-40,3 dB)",
+   "varmuus": "mitattu",
+   "peruste": "hiipumiset, pudotukset 720,21"
+  },
+  {
+   "id": "t18",
+   "aika_s": 769.0,
+   "laji": "hiljaisuus",
+   "kuvaus": "Loppu: hiipuminen 12:41,9-12:47,3 (-17,6 dB), hiljaisuudet 12:49,0 ja 12:51,9",
+   "varmuus": "mitattu",
+   "peruste": "hiipumiset, hiljaisuudet"
+  }
+ ]
+}
