@@ -427,6 +427,14 @@ export function piirraKasvot(ctx, o = {}) {
     const p3 = (a) => P(a[0], a[1], a[2]);
     const bt = [s * 0.05, -0.10, 0.04], bm = [s * 0.055, 0.12, 0.10], al = [s * (0.10 + 0.03 * sier), 0.32, 0.09], bs = [s * 0.06, 0.365, 0.12];
     const tip = [0, 0.31, 0.225], sub = [0, 0.395, 0.08];
+    // nenan siluetti: kaantyneessa paassa nena ulottuu paan ulkorajan yli; taytetaan koko nena ihosavylla (ei vain varjopuolta),
+    // jotta karki ja siipi nakyvat kokonaan eika paan ymparysviiva halkaise nenaa
+    const pf2 = sstep(0.15, 0.7, Math.abs(th)), sg = Math.sign(th) || 1;
+    if (pf2 > 0.02) {
+      poly(crom([[0, -0.10, 0.04], [0, 0.12, 0.10], tip, [0, 0.355, 0.15], sub].map(p3), 5).concat([[0, 0.40, -0.04], [0, 0.12, -0.04], [0, -0.10, -0.04]].map(p3)), V.ihoValo);
+      poly([[0, 0.12, 0.10], [sg * 0.055 * pf2, 0.12, 0.10], [sg * (0.10 + 0.03 * sier) * pf2, 0.32, 0.09], [sg * 0.06 * pf2, 0.365, 0.12], sub].map(p3), V.ihoValo);
+      if (sg !== s) ribbon(crom([[sg * 0.048, -0.1, 0.035], [sg * 0.055, 0.12, 0.10], [sg * 0.075, 0.24, 0.09], [sg * 0.10, 0.32, 0.09], [sg * 0.06, 0.365, 0.12]].map(p3), 5), taper(0.0095 * pf2, 0.3), V.viiva);
+    }
     // varjopuolen pinta
     poly([bt, bm, al, bs, [0, 0.35, 0.18], [0, 0.0, 0.07]].map(p3), V.ihoVarjo);
     // varjopuolen reunaviiva (selka -> siipi)
@@ -809,6 +817,14 @@ function vedos(c) {
     const sier = clamp(e.sieraimet, 0, 1), s = shadowSign, p3 = (a) => P(a[0], a[1], a[2]);
     const bt = [s * 0.05, -0.10, 0.04], bm = [s * 0.055, 0.12, 0.10], al = [s * (0.10 + 0.03 * sier), 0.32, 0.09], bs = [s * 0.06, 0.365, 0.12];
     const side = [bt, bm, al, bs, [0, 0.35, 0.18], [0, 0.0, 0.07]].map(p3);
+    {   // nenan siluetti peruspinnalla (kaantyneessa paassa nena ulottuu paan ulkorajan yli; sama kuin piirraKasvot)
+      const tip = [0, 0.31, 0.225], sub = [0, 0.395, 0.08], pf2 = sstepF(0.15, 0.7, Math.abs(th)), sg = Math.sign(th) || 1;
+      if (pf2 > 0.02) {
+        poly(crom([[0, -0.10, 0.04], [0, 0.12, 0.10], tip, [0, 0.355, 0.15], sub].map(p3), 5).concat([[0, 0.40, -0.04], [0, 0.12, -0.04], [0, -0.10, -0.04]].map(p3)), BASE);
+        poly([[0, 0.12, 0.10], [sg * 0.055 * pf2, 0.12, 0.10], [sg * (0.10 + 0.03 * sier) * pf2, 0.32, 0.09], [sg * 0.06 * pf2, 0.365, 0.12], sub].map(p3), BASE);
+        if (sg !== s) ribbon(crom([[sg * 0.048, -0.1, 0.035], [sg * 0.055, 0.12, 0.10], [sg * 0.075, 0.24, 0.09], [sg * 0.10, 0.32, 0.09], [sg * 0.06, 0.365, 0.12]].map(p3), 5), lw(0.0095 * pf2), MARK);
+      }
+    }
     ctx.save(); clipPoly(side);
     for (let i = 0; i < 6; i++) { const f = i / 6; ribbon(crom([[s * (0.01 + 0.1 * f), 0.0 + 0.1 * f, 0.07], [s * (0.01 + 0.1 * f), 0.2, 0.1], [s * (0.01 + 0.1 * f), 0.34, 0.14]].map(p3), 4), swell(12, lw(0.007) * (0.6 + 0.8 * f)), MARK); }
     ctx.restore();

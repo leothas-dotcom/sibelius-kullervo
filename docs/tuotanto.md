@@ -1044,3 +1044,10 @@ vetäytyminen, K17 nousu ja tuisku, K18 ilmeet ja kotiintulon tunnelma, K19 revo
 - **K20:** [ ] kävelee takaperin: eteenpäin.
 - **K21:** [ ] kirjoittaminen koominen (kädet) · [ ] kortti katoaa luukkuun: parempi ele (tarinan kriittinen ele) · [ ] ei korttia/reunusta
   loppuun, ei "itsenäisyyspäivä"-tekstiä.
+
+### Kädet ja nenä, yhteinen piirtäjä (tuottaja katsoi 7.12.: koeruudukot ennen/jälkeen, runs/kortti/kadet jalkeen_k13 ja jalkeen_k21): POHJA HYVÄKSYTTY
+keho.js: lapakäsi korvattu `kasiMuoto`-rakentajalla (kämmen + neljä erillistä sormea, peukalo tyvestä, pituus rajattu `PEUKALO_MAX`); hahmo.js: nenälle
+koko siluetin täyttö käännetyssä päässä. Rajapinta ennallaan. Näin itse: sormet erottuvat nyt joka asennossa, peukalo ei veny, nenä on kokonainen
+profiilissa ja 3/4-kuvassa. Jää: sormien välien tummat viirut näyttävät läheltä kynsiltä; "eteen, kämmen ylös" -muodossa peukalo sojottaa pystyyn;
+K01:n korttia pitelevät kädet ovat kohtauskoodia eivätkä muuttuneet; `suunta` -1 tarkastamatta. K21:n kirjoitusasento (kynä kasvojen korkeudella,
+musta ellipsi jalkojen alla) on K21-rakentajan työn alla.
