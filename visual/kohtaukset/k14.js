@@ -135,7 +135,7 @@ function valmistele(S) {
   // (3.2a: korttia ei näytetä lähikuvassa.) Kohtaus alkaa puolikuvassa: hän kävelee jo laiturilla kortti kädessä ja vilkaisee sitä; yksi askel per isku leikkauksesta laiturin päähän.
   const tP2 = tahdit.find((x) => x >= tB134 + 0.05), b0o = tahdit.find((x) => x >= tP2 + 1.0);
   const tStop = isk.filter((x) => x >= b0o - 1e-6).slice(0, 4)[3];       // laiturin pää (3. askel aksentti_B_134:n jälkeisestä tahdista)
-  const kn1 = isk.filter((x) => x >= tCut + 0.3 && x <= tStop + 1e-6), b0 = kn1[0];   // ensimmäinen askel
+  const kn1 = isk.filter((x) => x >= tCut - 1.4 && x <= tStop + 1e-6), b0 = kn1.find((x) => x >= tCut + 0.3);   // askeleet alkavat ennen leikkausta: hän kävelee jo, kun kuva vaihtuu (Niko P43/8: ei pysähdystä saumassa); b0 = ensimmäinen isku leikkauksen jälkeen (kortin ajoitus)
   const tap = [tB136, isk.find((x) => x >= tB136 + 0.3), tahdit.find((x) => x >= tB136 + 0.8)];
   const tSh = Math.max(tap[2] + 0.12, tA42 - 0.66);                        // painonsiirto jäälle
   const kn2 = [tSh, tA42, ...isk.filter((x) => x > tA42 + 0.25 && x < tEnd + 2)];
@@ -183,13 +183,12 @@ function asento(V, S, t) {
   const kortti = TOIMINNOT.kortti(1);
   const seis = { ...TOIMINNOT.kortti(0) };
   delete seis.kortti;
-  let a = kk > 0.001 ? { ...sekoitaAsento(seis, { ...kortti, nousu: 0, paino: 0 }, smooth(0, 1, kk)) } : { ...seis };
-  a.kortti = kk > 0.12 ? 1 : 0;                                     // kortti kulkee taskuun, kun käsi on laskenut lähes lanteelle
-  a.korttiKuva = KORTTI_KUVA;
-  // kävely: ensimmäinen askel b0:ssa, sitten seisahdus laiturin päässä (v1 = 1.5, etujalka kantapäällä), painonsiirto (v2), jäällä kävely
-  const w1 = smooth(V.b0 - 0.6, V.b0, t);
+  // kävely koko ajan (jalat eivät pysähdy leikkauksessa); korttivilkaisu on vain ylävartalon ele kävelyn päällä
   const walk = t < V.tSh ? kavely(v1) : kavely(V.v2(t));
-  if (w1 > 0.001) { const keep = { kortti: a.kortti, korttiKuva: a.korttiKuva }; a = sekoitaAsento(a, walk, w1); Object.assign(a, keep); a.kortti = kk > 0.12 ? 1 : 0; }
+  let a = { ...walk };
+  if (kk > 0.001) a = sekoitaAsento(walk, { ...walk, vE: kortti.vE, kE: kortti.kE, ikE: kortti.ikE, kaula: kortti.kaula, paa: kortti.paa, s2: walk.s2 + 4 }, smooth(0, 1, kk));
+  a.kortti = kk > 0.12 ? 1 : 0;                                     // kortti kulkee taskuun, kun käsi on laskenut lähes lanteelle
+  a.korttiKuva = KORTTI_KUVA; a.korttiKulma = kortti.korttiKulma;
   // kantapääkoe: etujalka (T) ojentuu kannen reunan yli, hovaa jään yläpuolella ja lyö kantapään jäähän (S.ennakoi); jää on kannen alla deckLeft px
   const reach = smooth(V.tStop, V.tStop + 0.5, t), ext = smooth(V.tStop, V.tStop + 0.4, t) * (1 - smooth(V.tSh, V.tSh + 0.35, t));
   const lasku = Math.max(S.ennakoi(V.tap, t, TAP), smooth(V.tap[2], V.tap[2] + 0.05, t));

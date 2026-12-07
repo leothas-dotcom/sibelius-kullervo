@@ -1411,3 +1411,7 @@ eli K13:n alussa samalla lammella. Syy: K13 käytti vain kahta cueta (aksentti_B
 jokainen mitattu jousiaksentti välillä aksentti_A_039 … fermaatti_028 (tapahtumat: selvä, jousiaksentti, väli ≥ 0,25 s) tekee renkaan veteen; renkaan koko ja
 kirkkaus = aksentin voima01, joten hiljeneminen näkyy renkaiden pienenemisenä ja himmenemisenä. Nähty täysikokoisista 389,6 s (selvä rengas) ja 397,5 s
 (heikot renkaat), `runs/kortti/p43d/`. Liikkeessä katsomatta.
+
+**P43/8 tehty (kävely nykii 415 s).** Syy: K13 loppuu kävelyyn, mutta K14 alkoi 0,65 s:n seisahduksella (kortti kädessä) ja lähti uudelleen liikkeelle
+ensimmäisellä iskulla: liikkeelle–seis–liikkeelle. Korjaus `k14.js`: askeleet (yksi per isku) alkavat kaksi iskua ennen leikkausta, joten hän kävelee jo
+kuvan vaihtuessa; korttivilkaisu on vain ylävartalon ele kävelyn päällä. Nähty ruutusarjasta 415,2–417,2 s (`runs/kortti/p43e/b.jpg`, t415.5 täysikokoisena).
