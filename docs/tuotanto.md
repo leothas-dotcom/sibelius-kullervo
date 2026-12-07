@@ -1203,3 +1203,8 @@ Kortin kuvapuoli ei enää näy katsojalle: hän nostaa kortin, katsojalle näky
 Tarkistettava täydellä nopeudella vedoksessa 2: polvillaan koivun juurella n. 4 s lähes sama asento (arkin rivit 4–5); tiedoston alun ankkuritaulukon kommentit eivät ole ajan tasalla tämän kierroksen osalta.
 
 **Valvontakierros 7.12. klo 19.24:** K08 valmis ja pushattu (860a784). Kaikki yhdeksän agenttia tuottavat (uusia arkkeja/renderilokeja viimeisen 6 min sisällä): K06 (3. kierros), K07, K09, K10, K13–K14, K15, K16, K17, K18. Yksikään ei ole raportoinut valmista tämän kierroksen jälkeen, joten ei uutta arvioitavaa; kenellekään ei tarvinnut lähettää tilakyselyä. Seuraavaksi: raporttien tarkastus arkeista sitä mukaa kuin ne tulevat.
+
+**K06 kolmas kierros – tuottajan arvio (7.12. klo 19.35; arkit 01, 03, 05, tiheä polvistumisarkki ja still 143 katsottu itse):**
+Hyvää: valkoiset pisarat pois villapaidalta (nyt pieniä pisaroita veden pinnalta), vesipalkit suippenevia ellipsejä, polvistuminen pölkyn luona on jatkuva liike (askel → polvi maahan), ei leiju.
+Puutteet → pieni jatko samalle agentille: (1) polvistuessa takajalan kenkä piirtyy pölkyn päälle/yläreunalle (ei mitään minkään läpi); (2) arkilla 03 hän kävelee pölkyn kohdalta niin, että jalka on pölkyn päällä; (3) polvillaan n. 1,2 s täysin sama asento.
+Pohja commitoitu ennen jatkoa.
