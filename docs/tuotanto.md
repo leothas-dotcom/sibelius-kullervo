@@ -666,3 +666,22 @@ analysaattorin ajantasaisuuden tarkistus ja liikekatselmus (peilaukset ja paikal
   peukalo ruutujen 5 ja 6 rajalla (pitää olla selvästi ruudulla 6); (2) laajassa kuvassa kädet ovat samassa T-asennossa noin 20 s:
   ele ei elä (§3.8); (3) alaosan okrakaista on litteä, etualalta puuttuu syvyys; (4) roiskerengas liian suuri.
 - Liikettä ei katsottu videona.
+
+### Analysaattorin tarkistus (analysaattori-agentti 7.12., vain mittaus, ei kuuntelua) – tuottajan päätökset
+Löydökset:
+- Äänite ja build ovat johdonmukaiset; putkea ei tarvitse ajaa uudelleen äänitteen takia.
+- PUTKIKETJU EI OLE KIRJATTU: `cuet_`, `ankkurit_` ja `teemat_kullervo1.json` tuottaa `runs/analyysi/cuet2.py`, `jaksot.py`, `teemat.py`
+  (ei `analysis/cuet.py`), ja `docs/tyokalut.md` §3:n komento ei tuota nykyistä cue-tiedostoa. Lopullista levytystä varten ketju on
+  `putki.py` → `soittimet_rytmi.py` → `jaksot.py` → `teemat.py` → `cuet2.py`. AVOIN: skriptit kuuluvat `analysis/`:iin ja ketju tyokalut.md:hen.
+- Cueja 985. Pistemäisten cuejen aukot: 438,0–447,0 (pääteeman paluu), 474,8–486,1 (sivuteema kertauksessa), 664,0–672,6.
+- Osuvuus (spektrivuo, ±50 ms): sisaantulo 67 %, aksentti_A 38 %, fermaatti 38 %, subito_f 32 %, aksentti_B 30 % (satunnainen 17 %).
+  aksentti_B: vain 5 %:lla selvä onset. subito_p ja pois-cuet 170–260 ms sivussa (voi olla mittarin vika: pudotuksella ei ole onsetia).
+- Soitinkanavat nollassa 79–98 % ajasta. Patarummut nollassa myös 30–40 s ja 119,8 s tutti-iskussa; vasket 0,08 fff-tuttissa 673–711;
+  puupuhaltimet nollassa alun klarineteissa ja koko koodassa. Kelvolliset: torvi sivuteemassa 93–105, pizzicato 405–423, puhallinhuiput 195–290.
+- Teemat: pääteema, sivuteema ja kertaus täsmäävät oppaaseen. Ehdokkaat (sivuteema 123–137, 153–178, 392–406; pääteeman kaksoismerkintä
+  22,3) eivät kelpaa ankkureiksi. Koodan huipussa 672,7–722 ei ole mitattua teemaa. Kuunteluoppaan §3:n prosenttiarviot ovat vanhentuneet (§6.1 pätee).
+Päätökset:
+1. Soitinkanavat parannetaan (analysaattori, `analysis/soittimet_rytmi.py`): patarummut, vasket ja puupuhaltimet tuttissa; tarkistuskohdat yllä.
+2. `aksentti_B` ei kelpaa yksinään iskun ankkuriksi: kuvan ISKUT sidotaan sisaantulo-, subito_f- ja aksentti_A-cueihin tai `S.isku`-kanavaan.
+   Jo rakennetut kohtaukset käydään tältä osin läpi cue-kohtaisessa tarkastuksessa.
+3. Aukkoihin lisätään pistemäiset cuet (seuraava pieni tehtävä analysaattorille soitinkanavien jälkeen).
