@@ -222,7 +222,7 @@ function hahmo(t, V) {
     const stand = mixA(mixA(ase, TOIMINNOT.soutu(0, { lauta: false }), lean), TOIMINNOT.kammen(0), up);
     const a3 = mixA(stand, kavely((x - XB0) / STRIDE), smooth(V.w3a - 0.1, V.w3a + 0.6, t));
     const maa = smooth(1040, 1100, x);
-    return { x, y: lerp(lerp(ysit, vt.y - 2, up), YK, maa), s: 1, ase: a3, varjo: 0.55 * maa, kuva: 'kavely', vaihe, oar: 1 - smooth(V.tSt + 0.3, V.tSt + 0.9, t) };
+    return { x, y: lerp(lerp(ysit, vt.y - 2, up), YK, maa), s: 1, ase: a3, varjo: 0.55 * smooth(0.85, 1, maa), kuva: 'kavely', vaihe, oar: 1 - smooth(V.tSt + 0.3, V.tSt + 0.9, t) };
   }
   // 5. polvillaan (pieni teko: kädet vetävät kappaleita itseään kohti a13..a14), nousu a14 -> d12+0.3 (>= 1,2 s, jatkuva), sitten airon palat maahan (k15), käsi ojoon, kämmenet
   const tLand = V.tLand;
@@ -284,6 +284,12 @@ function boatX(t, V) {
   return x;
 }
 // veneen tila: x, y (vedessä, maininki matala-kanavasta), kallistus (veto, rikkoutumiset, maininki)
+// Varjon suunta esineen paikan mukaan (13b, P42): aurinko näkyy kuvassa x SUNX:ssä horisontissa takana, joten sen vasemmalla puolella olevat esineet
+// heittävät varjon vasemmalle eteen ja oikealla puolella olevat oikealle eteen; suoraan auringon edessä varjo tulee kohti katsojaa.
+const SUNX = 1000;
+const heittoX = (x) => [-0.45 * clamp((SUNX - x) / 450, -1, 1), 0.2];
+function varjoX(K, c, o, piirra) { const v = K.valo, vanha = v.heitto; v.heitto = heittoX(o.x); K.heittoVarjo(c, o, piirra); v.heitto = vanha; }
+
 function veneTila(t, V) {
   const x = boatX(t, V);
   const mn = clamp((V.main.paikka(t) - V.mainM) / V.mainS, -1.5, 1.5), mv = clamp(V.main.vauhti(t) / V.mainV, -1.5, 1.5);
@@ -413,7 +419,7 @@ function piirra(K, t, S, V) {
     K.pilvi(c, { x: 1450, y: 175, l: 520, k: 40, siemen: 3, vari: P.pilvi, varjo: P.pilviV });
     K.pilvi(c, { x: 360, y: 235, l: 380, k: 28, siemen: 9, vari: P.pilvi, varjo: P.pilviV });
   });
-  K.taso(30, (c) => K.kiekko(c, { x: 1000, y: 484, r: 34, vari: P.aurinko, kehat: [{ r: 1.9, vari: P.kehat[0] }, { r: 3.0, vari: P.kehat[1] }] }));
+  K.taso(30, (c) => K.kiekko(c, { x: SUNX, y: 484, r: 34, vari: P.aurinko, kehat: [{ r: 1.9, vari: P.kehat[0] }, { r: 3.0, vari: P.kehat[1] }] }));
   // lampi
   K.maailma(9, (c) => {
     const rajat = [[60, P.vesi[0]], [2.4, P.vesi[1]], [1.35, P.vesi[2]], [0.75, P.vesi[3]], [0.42, P.vesi[4]]];
@@ -468,7 +474,7 @@ function piirra(K, t, S, V) {
     };
     const maa = (cc) => { cc.rect(1000, SHED_Y - 6, 2200, 700); };   // vain piha (ei vettä)
     c.save(); kartta(c, 1.04, 0.9992);
-    K.heittoVarjo(c, { x: 1670, y: SHED_Y, kehys: [1370, 530, 1980, SHED_Y], voima: 0.8 }, (b) => {
+    varjoX(K, c, { x: 1670, y: SHED_Y, kehys: [1370, 530, 1980, SHED_Y], voima: 0.8 }, (b) => {
       b.fillRect(1400, 560, 540, SHED_Y - 560);
       b.beginPath(); b.moveTo(1376, 566); b.lineTo(1960, 540); b.lineTo(1960, 596); b.lineTo(1376, 596); b.closePath(); b.fill();
       for (const x of [1412, 1700, 1930]) b.fillRect(x - 7, 566, 14, SHED_Y - 566 + 4);
@@ -477,8 +483,8 @@ function piirra(K, t, S, V) {
     // pino: pysyvät hirret (maa = vajan pohja) ja liikkuvat/pudonneet (maa = pihan taso, GY-12)
     const pysyvat = pino.filter((l) => !l.liikkuu), liikkuvat = pino.filter((l) => l.liikkuu);
     const ympyrat = (lista) => (b) => { const rivit = new Map(); for (const l of lista) { const k = Math.round(l.y / 4); const q = rivit.get(k) || { x0: 1e9, x1: -1e9, y: l.y, r: l.r }; q.x0 = Math.min(q.x0, l.x - l.r); q.x1 = Math.max(q.x1, l.x + l.r); rivit.set(k, q); } for (const q of rivit.values()) b.fillRect(q.x0, q.y - q.r, q.x1 - q.x0, 2 * q.r); };   // pinon siluetti riveittäin (ei kiekkoja)
-    K.heittoVarjo(c, { x: 1600, y: SHED_Y, kehys: [1440, SHED_Y - 170, 1700, SHED_Y] }, ympyrat(pysyvat));
-    if (liikkuvat.length) K.heittoVarjo(c, { x: 1600, y: GY - 12, kehys: [1100, 540, 2000, GY + 20], leike: maa }, (b) => { for (const { x, y, r } of liikkuvat) { b.beginPath(); b.arc(x, y, r, 0, 7); b.fill(); } });
+    varjoX(K, c, { x: 1600, y: SHED_Y, kehys: [1440, SHED_Y - 170, 1700, SHED_Y] }, ympyrat(pysyvat));
+    if (liikkuvat.length) varjoX(K, c, { x: 1600, y: GY - 12, kehys: [1100, 540, 2000, GY + 20], leike: maa }, (b) => { for (const { x, y, r } of liikkuvat) { b.beginPath(); b.arc(x, y, r, 0, 7); b.fill(); } });
   });
   // pino: kolmiulotteiset hirret (päätyellipsi, kaarna, reunavalo); ensin pysyvien takapinnat (pimeät raot), sitten päädyt, sitten putoavat kokonaisina
   K.taso(0.999, (c) => {
@@ -497,7 +503,7 @@ function piirra(K, t, S, V) {
     // kivet: kulmikkaita, kovareunaisia, maassa kiinni rantaviivalla (heittovarjo samasta valosta); eivät kasaa, välit näkyvät
     for (const [y, r, sd, dx] of KIVET) {
       const x = rantaX(y) + dx, gy0 = y + r * 0.8;
-      K.heittoVarjo(c, { x, y: gy0, kehys: [x - r * 1.6 - 2, y - r - 2, x + r * 1.6 + 2, gy0 + 2] }, (b) => { kiviPolku(b, x, y, r, sd); b.fill(); });
+      varjoX(K, c, { x, y: gy0, kehys: [x - r * 1.6 - 2, y - r - 2, x + r * 1.6 + 2, gy0 + 2] }, (b) => { kiviPolku(b, x, y, r, sd); b.fill(); });
     }
     for (const [y, r, sd, dx] of KIVET) piirraKivi(c, rantaX(y) + dx, y, r, sd);
 
@@ -524,19 +530,19 @@ function piirra(K, t, S, V) {
     const stubB = uD > 0 ? makaa(ball(uD, { x0: XC + 1.8 * H, y0: yBase - 3.0 * H, vx: 28, vy: -40, maa: yBase - 4, w: 3.0, tau: 0.25 }), 3.0, uD) : null;
     const stubPiirto = (cc) => { cc.beginPath(); cc.moveTo(-22, -3); cc.lineTo(20, -4); cc.lineTo(17, 3); cc.lineTo(-24, 3); cc.lineTo(-20, 0); cc.closePath(); cc.fill(); };
     // heittovarjot (13b), ennen esineitä: kantopölkky, halot, terä, varsi ja tynkä (maa = pölkyn juuri)
-    K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - sw - 10, yBase - stump - 10, BX + sw + 10, yBase] }, (b) => {
+    varjoX(K, c, { x: BX, y: yBase, kehys: [BX - sw - 10, yBase - stump - 10, BX + sw + 10, yBase] }, (b) => {
       for (const side of [-1, 1]) rot(b, BX + side * 0.02, yBase, side * 0.075 * e, (cc) => puolipolkky(cc, side, sw, stump));
     });
     if (t < V.t6 + 0.0001 || u6 > 0) {
-      K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - 420, yBase - 4 * H, BX + 420, yBase + 10] }, (b) => {
+      varjoX(K, c, { x: BX, y: yBase, kehys: [BX - 420, yBase - 4 * H, BX + 420, yBase + 10] }, (b) => {
         for (const puoli of [-1, 1]) { const p = halkoP(puoli); rot(b, p.x, p.y, p.a, (cc) => cc.fillRect(-lw / 4, -logH / 2, lw / 2, logH)); }
       });
     }
-    if (teraB) K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - 300, yBase - 8 * H, BX + 500, yBase + 10] }, (b) => {
+    if (teraB) varjoX(K, c, { x: BX, y: yBase, kehys: [BX - 300, yBase - 8 * H, BX + 500, yBase + 10] }, (b) => {
       rot(b, teraB.x, teraB.y, teraB.a, (cc) => { cc.beginPath(); cc.moveTo(-10, -12); cc.lineTo(8, -14); cc.lineTo(24, 9); cc.lineTo(-4, 11); cc.closePath(); cc.fill(); });
       rot(b, varsiB.x, varsiB.y, varsiB.a, (cc) => { cc.beginPath(); cc.moveTo(-26, -3); cc.lineTo(24, -4); cc.lineTo(20, 4); cc.lineTo(-30, 3); cc.closePath(); cc.fill(); });
     });
-    if (stubB) K.heittoVarjo(c, { x: XC, y: yBase, kehys: [XC - 40, yBase - 4 * H, XC + 340, yBase + 10] }, (b) => rot(b, stubB.x, stubB.y, stubB.a, stubPiirto));
+    if (stubB) varjoX(K, c, { x: XC, y: yBase, kehys: [XC - 40, yBase - 4 * H, XC + 340, yBase + 10] }, (b) => rot(b, stubB.x, stubB.y, stubB.a, stubPiirto));
     // kantopölkky (kaksi puolta, V-halkeama)
     for (const side of [-1, 1]) rot(c, BX + side * 0.02, yBase, side * 0.075 * e, (cc) => puolipolkky(cc, side, sw, stump));
     if (e > 0) { c.fillStyle = '#2A2118'; c.beginPath(); c.moveTo(BX - 3, yBase - stump + 3); c.lineTo(BX - 0.075 * e * stump - 6 * e, yBase - stump - 1); c.lineTo(BX + 0.075 * e * stump + 6 * e, yBase - stump - 1); c.lineTo(BX + 3, yBase - stump + 3); c.lineTo(BX, yBase - 4); c.closePath(); c.fill(); }
@@ -583,7 +589,7 @@ function piirra(K, t, S, V) {
       if (!sh) { cc.fillStyle = P.kansiV; cc.fillRect(x0, PIER.deck + 6, x1 - x0, 3); }
       cc.restore();
     };
-    K.heittoVarjo(c, { x: PIER.x0, y: WL, kehys: [PIER.x0 - 10, PIER.deck - 20, PIER.x1 + 10, WL], voima: 0.8 }, (b) => { osa(b, true, true); osa(b, true, false); });
+    varjoX(K, c, { x: PIER.x0, y: WL, kehys: [PIER.x0 - 10, PIER.deck - 20, PIER.x1 + 10, WL], voima: 0.8 }, (b) => { osa(b, true, true); osa(b, true, false); });
     // tolpan tynkä veteen (jää paikoilleen), yläosa on kääntyvässä osassa
     if (u14 > 0) { c.fillStyle = P.tolppa; c.beginPath(); c.moveTo(PIER.tolppa - 6, WL + 8); c.lineTo(PIER.tolppa - 6, WL - 6); c.lineTo(PIER.tolppa - 1, WL - 2); c.lineTo(PIER.tolppa + 3, WL - 7); c.lineTo(PIER.tolppa + 6, WL - 3); c.lineTo(PIER.tolppa + 6, WL + 8); c.closePath(); c.fill(); }
     osa(c, false, false); osa(c, false, true);
@@ -699,7 +705,7 @@ function piirra(K, t, S, V) {
   K.taso(1, (c) => {
     // vene on piirretty hahmon takaa; hahmo sitten, sitten lähilaita
     // veneen heittovarjo veteen (13b): rungon vedenpäällinen osa, maa = vesiviiva (yB)
-    K.heittoVarjo(c, { x: bx, y: yB, kehys: [bx - L / 2 - 20, yB - 60, bx + L / 2 + 20, yB + 4], voima: 0.7 }, (b) => {
+    varjoX(K, c, { x: bx, y: yB, kehys: [bx - L / 2 - 20, yB - 60, bx + L / 2 + 20, yB + 4], voima: 0.7 }, (b) => {
       b.save(); b.beginPath(); b.rect(bx - L, yB - 100, 2 * L, 100 + 2); b.clip(); veneRunko(b); b.restore();
     });
     veneRunko(c);
@@ -716,11 +722,13 @@ function piirra(K, t, S, V) {
   K.taso(1, (c) => {
     // vastavalo: aurinko on hänen takanaan ja alempana kuin pää (kuva-y 484), joten kasvot ja etupuoli ovat varjossa ja valo kulkee vain reunaa pitkin valon (oikealle) puolelle
     K.valo.kohti = [0.97, 0.26]; K.valo.vari = '#E3CC98'; K.valo.savy = 0.29; K.valo.reuna = 0.95;
+    const vanhaHeitto = K.valo.heitto; K.valo.heitto = heittoX(hh.x);
     if (hh.kuva === 'soutu') {
       K.hahmo(c, { x: hh.x, y: hh.y, korkeus: FIGH, suunta: hh.s, asento: hh.ase, tuuli: 0.05 + 0.1 * amp, tuuliHelma: 0.05, tuuliTukka: 0.08, varjoAlfa: 0 });
     } else {
       K.hahmo(c, { x: hh.x, y: hh.y, korkeus: FIGH, suunta: hh.s, asento: hh.ase, tuuli: 0.08 + 0.12 * amp, tuuliHelma: 0.08, tuuliTukka: 0.1 + 0.1 * amp, varjoAlfa: hh.varjo });
     }
+    K.valo.heitto = vanhaHeitto;
     // kantopölkky uudestaan hänen eteensä (hän polvistuu sen taakse, YK): sama halkeama kuin hakkuussa (e = 1)
     if (t > V.tLand - 2.5) {
       const yb = GY, st = 1.3 * H, sw2 = 0.95 * H;

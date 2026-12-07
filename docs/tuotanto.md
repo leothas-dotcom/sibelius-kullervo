@@ -1367,3 +1367,7 @@ Auki: istuessaan 142–150 s hän vain keinuu mainingissa tynkä kädessä; reak
 Tila: ei vielä korjattu. Viestissä ei ollut kuvaa, joten kohtaus ei ole varma. Tuottajan löydös K06:sta (151–155 s, katsottu täysikokoisena): aurinko näkyy kuvassa x 1000:ssa horisontissa,
 mutta hahmon, pölkyn ja vajan varjot lankeavat vasemmalle, vaikka ne ovat auringon oikealla puolella (pitäisi langeta oikealle eteen). Lisäksi hahmon varjo piirretään hahmon y:hyn myös
 silloin, kun hän astuu veneestä (jalat eivät ole maassa). K05:ssä sama asia on ratkaistu `valoPaikalle`-funktiolla; K06 käyttää kiinteää heittosuuntaa. Kysytty Nikolta, mitä kohtausta hän tarkoitti.
+
+P42 jatko (tuottaja, valvontakierros): K06:n varjot korjattu. Jokaisen esineen ja hahmon varjon suunta lasketaan nyt sen paikasta kuvassa näkyvään aurinkoon nähden (`heittoX`, `varjoX`; aurinko x 1000):
+auringon oikealla puolella varjo lankeaa oikealle eteen, vasemmalla vasemmalle eteen. Hahmon varjo syttyy vasta, kun hän on astunut veneestä maahan. Tarkastettu täysikokoisista rajauksista 121,0 / 134,0 / 152,6 / 158,0 s:
+hahmon varjo lähtee kengistä, pölkyn, halon ja vajan varjot samaan suuntaan. Muiden kohtausten varjoja ei tarkastettu tällä kierroksella. Agentteja ei ole käynnissä. K21:n taukojen ehdotus (P40) odottaa Nikon vastausta.
