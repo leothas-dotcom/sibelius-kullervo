@@ -194,7 +194,12 @@ function asento(V, S, t) {
   const lasku = Math.max(S.ennakoi(V.tap, t, TAP), smooth(V.tap[2], V.tap[2] + 0.05, t));
   const dk = V.deckLeft(t) / U, L = reach * (1 - lasku);
   if (reach > 0 && t < V.tA42 + 0.05) {
-    a.jT = [a.jT[0] + 0.3 * ext, a.jT[1] - dk * reach + 0.5 * L, a.jT[2] - 6 * L];
+    // P49 (Niko: "koettaa laituria, ei jäätä"): jalka ojentuu selvästi kannen reunan YLI ja kantapää käy jäässä asti (kannen alla dk);
+    // jotta jalka yltää alas, tukijalan polvi joustaa (lantio laskee) koputuksen mukana. Kärki ylhäällä = kantapää edellä.
+    // Koettava jalka on ETUJALKA (E, jo reunan yli jään päällä); aiemmin liike oli takajalassa, joka on kannella.
+    a.jE = [lerp(a.jE[0], Math.max(a.jE[0], 1.3), ext), a.jE[1] - dk * reach + (dk + 0.22) * L, a.jE[2] - 14 * ext];
+    a.ly = a.ly - (0.15 + 0.5 * lasku) * ext;
+    a.jT = [a.jT[0], lerp(a.jT[1], 0, ext), lerp(a.jT[2], 0, ext)];   // tukijalka koko pohjallaan kannella (ei varpaillaan)
     // koko vartalo varovasti: kädet hieman sivulle tasapainoksi, paino taakse
     a = kadet(a, TOIMINNOT.tasapaino(1), 0.24 * ext);
   }

@@ -428,7 +428,7 @@ function piirra(K, t, S, V) {
     let ilme = sekoitaIlme(ilmeK, ilmeJ, juoksu);
     ilme = sekoitaIlme(ilme, { ...ilme, katseY: -0.8, luomiAukko: 0.95, kulmaSisa: 0.5 }, katse);
     ilme = sekoitaIlme(ilme, sekoitaIlme(ILMEET.orpo, ILMEET.ihmetys, 0.3), kaipuu * 0.8);
-    asento = { ...asento, vE: lerp3(asento.vE, tp.vE, juoksu), vT: lerp3(asento.vT, tp.vT, juoksu), kE: lerp(asento.kE, 4, juoksu), kT: lerp(asento.kT, 4, juoksu), s1: asento.s1 + 6 * juoksu, paa: asento.paa - 12 * juoksu - 12 * katse, kaula: asento.kaula - 5 * katse, ilme };
+    asento = { ...asento, vE: lerp3(asento.vE, tp.vE, juoksu), vT: lerp3(asento.vT, tp.vT, juoksu), kE: lerp(asento.kE, 5, juoksu), kT: lerp(asento.kT, 5, juoksu), s1: asento.s1 + 6 * juoksu, paa: asento.paa - 12 * juoksu - 12 * katse, kaula: asento.kaula - 5 * katse, ilme };
     // KÄDET: lyövät kuin nousevan joutsenen siivet (sama cue = parven ensimmäisen linnun nousu, sama iskuvaihe vaiheL), välillä juoksun käsienveto;
     // fermaatissa kädet laskevat; vartalo nojaa eteen vauhdin mukana (inertia: vauhti on S.voima)
     {
@@ -442,11 +442,12 @@ function piirra(K, t, S, V) {
       // ranne: kämmen jatkaa käsivartta ja laskeutuu siiven lyönnin mukana (alaslyönnissä kämmen taakse/ylös, noston aikana alas): peukalo osoittaa aina eteen/alas, ei taakse
       const rE = lerp(asento.vE[2], 22 + 26 * w1, juoksu * env), rT = lerp(asento.vT[2], -(22 + 26 * w2), juoksu * env);
       asento = { ...asento, vE: [lerp(asento.vE[0], aE, juoksu), asento.vE[1], rE], vT: [lerp(asento.vT[0], aT, juoksu), asento.vT[1], rT],
-        kPeiliE: juoksu * env,   // lähikäsi (taakse osoittava) peilataan samalla rampilla kuin käsien nousu: peukalo ylös/eteen, kämmen alas; kaukokäsi on jo oikein päin
+        kPeiliE: 0.295 * juoksu, kPeiliT: 0.705 * juoksu,   // P49 (Niko): kämmenet alaspäin kuten pyöräillessä (K03:n irti-ote: muoto 5, sama peilaus)
+        // (aiemmin kPeiliE: juoksu * env)   // lähikäsi (taakse osoittava) peilataan samalla rampilla kuin käsien nousu: peukalo ylös/eteen, kämmen alas; kaukokäsi on jo oikein päin
         s1: asento.s1 + 7 * vn * juoksu - 3 * env * (1 - w1), s2: asento.s2 + 4 * vn * juoksu };
     }
     if (seis > 0) {
-      const lev = { ...ASENNOT.leveasti, vE: [-50, tp.vE[1], tp.vE[2]], vT: [50, tp.vT[1], tp.vT[2]], kE: 4, kT: 4, paa: -9 - 26 * katse, kaula: -2 - 10 * katse, ilme: ilmeObj(asento.ilme) };
+      const lev = { ...ASENNOT.leveasti, vE: [-50, tp.vE[1], tp.vE[2]], vT: [50, tp.vT[1], tp.vT[2]], kE: 5, kT: 5, kPeiliE: 0.295, kPeiliT: 0.705, paa: -9 - 26 * katse, kaula: -2 - 10 * katse, ilme: ilmeObj(asento.ilme) };
       asento = sekoitaAsento(asento, lev, seis);
       asento.ilme = ilmeObj(asento.ilme);
     }
