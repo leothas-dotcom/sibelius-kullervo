@@ -852,3 +852,7 @@ Pääjohtopäätös: hahmon varjon suunta on lähes kaikkialla oikea [K]; ympär
 12. K14, K08, K11, K15: tummat soikiot maassa/jäällä luetaan varjoiksi ilman heittäjää (K14:ssä tarkoitettu "mustaa jäätä", k14.js:297–304): epäsäännöllinen muoto ja eri sävy kuin varjo, tai pois.
 Muut havainnot: K02 pyörä tasaisen valoisa vaikka aurinko takana; K06 kasvot tasaisen kirkkaat vastavalossa, veneen heijastus suorakulmio; K07 porojen varjot soikioita ja lyhyitä; K10 musta vesi ei heijasta taivasta. K04 ja K13: ei virheitä. Ei tarkastettu: K04 asemakohtaus, K13 joutsen, K17–K21.
 Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti K06), samaan aikaan K08 kuu ja K11 lamput omilla agenteilla; sitten kohtaus kerrallaan apurin käyttöön.
+
+### K18 v3 (tuottajan tarkastus 7.12., arkki ja liike_kontakti runs/kortti/k18v3/): HYVÄKSYTTY POHJAKSI
+- Tarina lukee: kynttilät syttyvät pareittain, hän kulkee kortti kädessä, ovi sulkeutuu edestä, kortti ja oikea talo rinnakkain (kortissa valo, talossa pimeä ikkuna), koputus, vajoaa portaille käsi ovella. Kaunis puutalokatu, kuu, lippu, ei punaista.
+- Viat: (1) lopun lähikuvassa käsivarsi liukuu sinisestä oranssinkeltaiseksi (hiha hehkuu ilman lähdettä); (2) alussa 616–640 hän on pieni ja osin kuusen/lyhdyn takana; (3) loppuasento pitkään sama (käsi ojossa ovella); (4) korttilähikuvassa sormi on pitkä tikku; (5) räystäslumi kovia valkoisia palloja; (6) kortti 659 s leijuu taskun luona. Korjauskierros samalle agentille (v4).
