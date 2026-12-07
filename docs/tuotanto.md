@@ -685,3 +685,10 @@ Päätökset:
 2. `aksentti_B` ei kelpaa yksinään iskun ankkuriksi: kuvan ISKUT sidotaan sisaantulo-, subito_f- ja aksentti_A-cueihin tai `S.isku`-kanavaan.
    Jo rakennetut kohtaukset käydään tältä osin läpi cue-kohtaisessa tarkastuksessa.
 3. Aukkoihin lisätään pistemäiset cuet (seuraava pieni tehtävä analysaattorille soitinkanavien jälkeen).
+
+### K11 v3 (tuottaja katsoi 7.12.: kontaktiarkki 311,5–317,5 s, t310.5, t316.6) – EI hyväksytty, korjauskierros annettu
+- Oikein: kuivaa märän kortin hihaan, bussi ajaa ohi pysähtymättä, kääntyminen on animoitu (ei peilausta).
+- Viat: bussi peittää hänet juuri huipussa (`aksentti_A_033`), joten käden nosto ja kasvot eivät näy; istuu leijuen irrallisella laudalla
+  eikä katoksen penkillä; kääntymisen välivaihe litistynyt; lampun keila menee katoksen katon läpi; maisema tasaisia kaistoja.
+- Rakentajan huomio: `data.js` ei lataa `melodia_f0`-, `fraasi_vaihe`- eikä `urkupiste`-kanavia (AVOIN, tuottaja); `kortti_esine.js`:n
+  ryppyviivat ylittävät kortin reunan suurella `kuluma`-arvolla (AVOIN, sama vika näkyi K12:ssa).
