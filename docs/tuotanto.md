@@ -1208,3 +1208,9 @@ Tarkistettava täydellä nopeudella vedoksessa 2: polvillaan koivun juurella n. 
 Hyvää: valkoiset pisarat pois villapaidalta (nyt pieniä pisaroita veden pinnalta), vesipalkit suippenevia ellipsejä, polvistuminen pölkyn luona on jatkuva liike (askel → polvi maahan), ei leiju.
 Puutteet → pieni jatko samalle agentille: (1) polvistuessa takajalan kenkä piirtyy pölkyn päälle/yläreunalle (ei mitään minkään läpi); (2) arkilla 03 hän kävelee pölkyn kohdalta niin, että jalka on pölkyn päällä; (3) polvillaan n. 1,2 s täysin sama asento.
 Pohja commitoitu ennen jatkoa.
+
+**K07 ensimmäinen kierros – tuottajan arvio (7.12. klo 19.45; `runs/kortti/k07p27/c/slope_sheet.png` ja `seam_sheet.png` katsottu itse):**
+Hyvää: varjo alkaa jaloista ja seuraa rinnettä, ei mustaa ellipsiä; koko ruudun kortti ja peukalo poissa; yöksi tuleminen on jatkuva valon liuku, hahmo ja kamera eivät hyppää saumassa.
+Puutteet → pieni jatko: (1) lauma häipyy läpinäkyväksi (alfa) – porot eivät saa haihtua, niiden pitää kävellä pois; (2) saumassa K08:n sininen vaivaiskoivu, kivet ja tuuliviirut ilmestyvät tyhjästä päivänvaloon; (3) koko kohtauksen arkkeja 161–191 s ei ole tehty eikä katsottu (kasvolähikuva, porojen reaktiot 22 iskuun tarkastamatta kuvista); (4) ankkuritaulukosta puuttuu rivejä.
+K08-agentille sauman vastapuoli (kamerasuodin tP:stä, aurinko ja paletti jatkavat K07:n lopusta, uudet elementit eivät pomppaa).
+Pohja commitoitu ennen jatkoa.
