@@ -712,3 +712,20 @@ Päätökset:
   laskevat fermaateissa), huivi mukana (jatkuvuus K11:stä), etualalla heinät ja kaislat, roiskerengas pienempi. t366.0 on kaunis kuva.
 - Avoimet (pienet): katse ei seuraa yksittäistä joutsenta; mättäät litteitä soikioita; huivin päät eivät liehu (vaatisi keho.js:n
   muutoksen, tuottajan listalla); peukalon siirtoa 5→6 ei nähty liikkeenä.
+
+### Valvontakierros 8 (7.12. klo 12.49)
+- Hyväksytty tämän jälkeen: K08 v3 (perusta), K12 v4, K13 v3 (perusta). Ei hyväksytty: K11 v3.
+- Työn alla (kaikki muokanneet tiedostojaan viimeisen 7 min aikana, ei tilakyselyjä): K08 v4, K11 v4, K13 v4, K14 v3, soitinkanavien parannus.
+- Työjono: K01–K05, K07, K09, K10, K12 uusittu · K06 vanha perusta · K08, K11, K13 korjauskierroksella · K14 rakenteilla · K15–K21 odottavat.
+
+### Soitinkanavat v2 (analysaattori 7.12., mitattu, ei kuunneltu) – tuottajan päätös: otetaan käyttöön rajoituksin
+- Menetelmä: PANNs-todennäköisyydet log-asteikolla (ei p99-normalisointia), vaskille torviportti, patarummuille matalan kaistan
+  iskuilmaisin suhteessa kontekstiin. Demucs ei auta (drums-stemmi tyhjä). Torvi (89–115 s: 0,457) ja pizzicato säilyivät bittitarkasti.
+- Ennen → jälkeen: vasket fff-tutti 673–711: 0,08 → 0,53; kertaus 438–470: 0,007 → 0,15; patarummut tutti-isku 119,8: 0 → huippu 1,0;
+  puupuhaltimet alun klarinetit 7–16: 0,03 → 0,63, kooda 0,003 → 0,21. Korrelaatio kokonais-RMS:ään 0,21 / 0,15 / −0,36 (ei äänekkyyden kopioita).
+- Edelleen ARVAUS: patarummut (ei erota bassoiskusta, rullaa ei tunnista), puupuhaltimet (päällä 81 % ajasta, ei erottele),
+  vasket 735–770 ja 405–423 (korkea ilman vahvistusta). Kuulemalla vahvistamatta.
+- SÄÄNTÖ RAKENTAJILLE: nämä kolme kanavaa kelpaavat vain pehmeään, jatkuvaan muunteluun (sävy, määrä, liikkeen laajuus). "Soitin tulee
+  sisään" -tapahtumat sidotaan cueihin ja kuunteluoppaan §6:een. Torvi ja pizzicato ovat edelleen luotettavat.
+- HUOM: `rytmi_vaihto` poikkeaa aiemmasta tiedostosta 324 s:n jälkeen (vanha tiedosto oli vanhemmasta ajosta). K13 käyttää kanavan
+  huippua 409,5 s: tarkistetaan K13 v4:n yhteydessä.

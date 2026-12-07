@@ -11,19 +11,19 @@
   },
   "puupuhaltimet": {
    "taso": "heikko",
-   "miksi": "huilu/klarinetti-luokat vain; oboe ja fagotti puuttuvat luokista; puhaltimet peittyvät jousiin ja vaskiin."
+   "miksi": "huilu/klarinetti-luokat vain; oboe ja fagotti puuttuvat; tutissa mallin todennäköisyys on lähellä pohjaa, joten kanava on log-asteikolla lähes aina >0 eikä erota selvästi 'puhaltimet soivat' ja 'eivät soi'."
   },
   "kayratorvet": {
    "taso": "kohtalainen (soolo), heikko (tutti)",
    "miksi": "French horn -luokka löytää 89-115 s teeman; tutissa vaski sekoittuu muihin."
   },
   "muut_vasket": {
-   "taso": "heikko",
-   "miksi": "Trumpet/Trombone-luokat matalia (p99 0,05-0,07); erottelu torvista epäluotettava."
+   "taso": "heikko-kohtalainen",
+   "miksi": "Trumpet/Trombone-luokat ovat tutissa 1e-3..1e-2 (log-asteikko tekee ne näkyviksi); torvi vs. pasuuna/trumpetti erotetaan vain portilla (suhde PANNs-torviin), tutissa arvaus; vahvistamaton kuulemalla."
   },
   "patarummut": {
-   "taso": "heikko (vain huiput, ei jatkuva)",
-   "miksi": "ensiversion kanava oli kohinaa; nyt vain PANNs Timpani/Bass drum > 0,4 tai matalan lyövän komponentin nousu >= 22 dB; timpani vs bassoisku vs matala pizz jää auki, hiljaiset iskut puuttuvat."
+   "taso": "heikko (iskut, ei jatkuva)",
+   "miksi": "Demucs-drums-stemmi on orkesterilla tyhjä (paitsi 388 s) ja PANNs Timpani/Bass drum on ~0 tutissa; kanava on kontekstiin suhteutettu matalan kaistan iskuilmaisin: patarumpu, bassoisku, matala pizz ja tutti-isku sekoittuvat, jatkuvaa rullaa ei tunnisteta."
   },
   "rytmi": {
    "taso": "kohtalainen",
@@ -45,16 +45,53 @@
   },
   "vaskiteema_kertaus_438_470": {
    "torvet": 0.01,
-   "muut_vasket": 0.01,
+   "muut_vasket": 0.15,
    "muualla_torvet": 0.06
   },
   "fff_673_711": {
    "jouset_arco": 0.09,
    "jouset_pizz": 0.17,
-   "puupuhaltimet": 0.0,
+   "puupuhaltimet": 0.22,
    "kayratorvet": 0.03,
-   "muut_vasket": 0.08,
-   "patarummut": 0.09
+   "muut_vasket": 0.53,
+   "patarummut": 0.24
+  },
+  "tutti_isku_119_122": {
+   "jouset_arco": 0.46,
+   "jouset_pizz": 0.35,
+   "puupuhaltimet": 0.51,
+   "kayratorvet": 0.01,
+   "muut_vasket": 0.26,
+   "patarummut": 0.21
+  },
+  "paaaihe_30_40": {
+   "patarummut": 0.11,
+   "puupuhaltimet": 0.23,
+   "muut_vasket": 0.04
+  },
+  "alku_klarinetit_7_16": {
+   "puupuhaltimet": 0.63
+  },
+  "kooda_526_725": {
+   "puupuhaltimet": 0.21,
+   "muut_vasket": 0.17,
+   "patarummut": 0.16
+  },
+  "vastakohta_torvisoolo_93_105": {
+   "jouset_arco": 0.02,
+   "jouset_pizz": 0.17,
+   "puupuhaltimet": 0.38,
+   "kayratorvet": 0.82,
+   "muut_vasket": 0.23,
+   "patarummut": 0.05
+  },
+  "vastakohta_hiljainen_loppu_735_770": {
+   "jouset_arco": 0.07,
+   "jouset_pizz": 0.28,
+   "puupuhaltimet": 0.34,
+   "kayratorvet": 0.07,
+   "muut_vasket": 0.18,
+   "patarummut": 0.04
   }
  },
  "jaksot": {
@@ -298,70 +335,196 @@
   ],
   "puupuhaltimet": [
    {
-    "alku": 96.43,
-    "loppu": 98.33,
-    "keskitaso": 0.69,
-    "huippu": 0.95
+    "alku": 6.1,
+    "loppu": 25.3,
+    "keskitaso": 0.64,
+    "huippu": 0.97
    },
    {
-    "alku": 191.17,
-    "loppu": 192.67,
-    "keskitaso": 0.76,
-    "huippu": 0.99
+    "alku": 28.77,
+    "loppu": 32.63,
+    "keskitaso": 0.52,
+    "huippu": 0.61
    },
    {
-    "alku": 213.03,
-    "loppu": 214.93,
-    "keskitaso": 0.79,
-    "huippu": 1.0
+    "alku": 72.03,
+    "loppu": 81.17,
+    "keskitaso": 0.5,
+    "huippu": 0.68
    },
    {
-    "alku": 217.03,
-    "loppu": 220.23,
-    "keskitaso": 0.54,
-    "huippu": 0.71
+    "alku": 83.47,
+    "loppu": 87.83,
+    "keskitaso": 0.36,
+    "huippu": 0.52
    },
    {
-    "alku": 234.8,
-    "loppu": 236.57,
-    "keskitaso": 0.79,
-    "huippu": 1.0
+    "alku": 96.63,
+    "loppu": 101.33,
+    "keskitaso": 0.43,
+    "huippu": 0.73
    },
    {
-    "alku": 410.1,
-    "loppu": 412.67,
-    "keskitaso": 0.71,
-    "huippu": 1.0
-   },
-   {
-    "alku": 414.53,
-    "loppu": 421.87,
-    "keskitaso": 0.67,
-    "huippu": 1.0
-   },
-   {
-    "alku": 489.37,
-    "loppu": 494.7,
+    "alku": 104.13,
+    "loppu": 114.6,
     "keskitaso": 0.6,
+    "huippu": 0.93
+   },
+   {
+    "alku": 119.7,
+    "loppu": 137.97,
+    "keskitaso": 0.75,
     "huippu": 0.98
    },
    {
-    "alku": 511.9,
-    "loppu": 513.9,
-    "keskitaso": 0.46,
-    "huippu": 0.54
-   },
-   {
-    "alku": 754.6,
-    "loppu": 756.9,
-    "keskitaso": 0.6,
-    "huippu": 0.88
-   },
-   {
-    "alku": 758.93,
-    "loppu": 760.9,
-    "keskitaso": 0.71,
+    "alku": 149.33,
+    "loppu": 156.57,
+    "keskitaso": 0.66,
     "huippu": 1.0
+   },
+   {
+    "alku": 163.73,
+    "loppu": 172.07,
+    "keskitaso": 0.41,
+    "huippu": 0.57
+   },
+   {
+    "alku": 182.67,
+    "loppu": 186.57,
+    "keskitaso": 0.45,
+    "huippu": 0.52
+   },
+   {
+    "alku": 190.5,
+    "loppu": 196.1,
+    "keskitaso": 0.76,
+    "huippu": 1.0
+   },
+   {
+    "alku": 200.0,
+    "loppu": 202.03,
+    "keskitaso": 0.44,
+    "huippu": 0.51
+   },
+   {
+    "alku": 206.17,
+    "loppu": 295.2,
+    "keskitaso": 0.66,
+    "huippu": 0.99
+   },
+   {
+    "alku": 301.93,
+    "loppu": 331.37,
+    "keskitaso": 0.63,
+    "huippu": 0.85
+   },
+   {
+    "alku": 336.03,
+    "loppu": 338.5,
+    "keskitaso": 0.48,
+    "huippu": 0.58
+   },
+   {
+    "alku": 342.97,
+    "loppu": 353.47,
+    "keskitaso": 0.51,
+    "huippu": 0.74
+   },
+   {
+    "alku": 358.73,
+    "loppu": 361.03,
+    "keskitaso": 0.49,
+    "huippu": 0.58
+   },
+   {
+    "alku": 366.63,
+    "loppu": 369.6,
+    "keskitaso": 0.58,
+    "huippu": 0.68
+   },
+   {
+    "alku": 374.2,
+    "loppu": 376.23,
+    "keskitaso": 0.42,
+    "huippu": 0.47
+   },
+   {
+    "alku": 381.07,
+    "loppu": 385.57,
+    "keskitaso": 0.45,
+    "huippu": 0.62
+   },
+   {
+    "alku": 395.23,
+    "loppu": 427.7,
+    "keskitaso": 0.77,
+    "huippu": 0.97
+   },
+   {
+    "alku": 487.03,
+    "loppu": 529.4,
+    "keskitaso": 0.77,
+    "huippu": 0.99
+   },
+   {
+    "alku": 533.97,
+    "loppu": 537.87,
+    "keskitaso": 0.37,
+    "huippu": 0.5
+   },
+   {
+    "alku": 574.1,
+    "loppu": 576.47,
+    "keskitaso": 0.36,
+    "huippu": 0.46
+   },
+   {
+    "alku": 617.5,
+    "loppu": 631.8,
+    "keskitaso": 0.52,
+    "huippu": 0.65
+   },
+   {
+    "alku": 650.57,
+    "loppu": 653.87,
+    "keskitaso": 0.43,
+    "huippu": 0.51
+   },
+   {
+    "alku": 690.4,
+    "loppu": 694.37,
+    "keskitaso": 0.34,
+    "huippu": 0.47
+   },
+   {
+    "alku": 708.9,
+    "loppu": 711.1,
+    "keskitaso": 0.41,
+    "huippu": 0.47
+   },
+   {
+    "alku": 724.77,
+    "loppu": 726.67,
+    "keskitaso": 0.71,
+    "huippu": 0.95
+   },
+   {
+    "alku": 735.37,
+    "loppu": 737.23,
+    "keskitaso": 0.7,
+    "huippu": 0.89
+   },
+   {
+    "alku": 745.77,
+    "loppu": 747.33,
+    "keskitaso": 0.6,
+    "huippu": 0.74
+   },
+   {
+    "alku": 753.87,
+    "loppu": 765.23,
+    "keskitaso": 0.58,
+    "huippu": 0.85
    }
   ],
   "kayratorvet": [
@@ -428,113 +591,197 @@
   ],
   "muut_vasket": [
    {
-    "alku": 93.0,
-    "loppu": 104.37,
-    "keskitaso": 0.63,
+    "alku": 16.13,
+    "loppu": 17.83,
+    "keskitaso": 0.42,
+    "huippu": 0.48
+   },
+   {
+    "alku": 21.1,
+    "loppu": 23.4,
+    "keskitaso": 0.52,
+    "huippu": 0.66
+   },
+   {
+    "alku": 99.9,
+    "loppu": 102.5,
+    "keskitaso": 0.38,
+    "huippu": 0.5
+   },
+   {
+    "alku": 127.73,
+    "loppu": 136.87,
+    "keskitaso": 0.75,
     "huippu": 1.0
    },
    {
-    "alku": 129.03,
-    "loppu": 130.77,
-    "keskitaso": 0.49,
+    "alku": 164.57,
+    "loppu": 166.7,
+    "keskitaso": 0.48,
+    "huippu": 0.58
+   },
+   {
+    "alku": 206.97,
+    "loppu": 210.5,
+    "keskitaso": 0.5,
+    "huippu": 0.56
+   },
+   {
+    "alku": 215.93,
+    "loppu": 220.8,
+    "keskitaso": 0.75,
+    "huippu": 1.0
+   },
+   {
+    "alku": 265.1,
+    "loppu": 267.57,
+    "keskitaso": 0.53,
+    "huippu": 0.62
+   },
+   {
+    "alku": 270.6,
+    "loppu": 289.6,
+    "keskitaso": 0.64,
+    "huippu": 0.84
+   },
+   {
+    "alku": 373.5,
+    "loppu": 388.9,
+    "keskitaso": 0.6,
+    "huippu": 0.84
+   },
+   {
+    "alku": 398.43,
+    "loppu": 424.97,
+    "keskitaso": 0.73,
+    "huippu": 1.0
+   },
+   {
+    "alku": 466.67,
+    "loppu": 468.63,
+    "keskitaso": 0.56,
     "huippu": 0.65
    },
    {
-    "alku": 207.27,
-    "loppu": 209.6,
-    "keskitaso": 0.56,
+    "alku": 473.13,
+    "loppu": 474.83,
+    "keskitaso": 0.42,
+    "huippu": 0.49
+   },
+   {
+    "alku": 477.77,
+    "loppu": 479.87,
+    "keskitaso": 0.5,
+    "huippu": 0.59
+   },
+   {
+    "alku": 488.7,
+    "loppu": 493.7,
+    "keskitaso": 0.61,
+    "huippu": 0.82
+   },
+   {
+    "alku": 512.33,
+    "loppu": 513.97,
+    "keskitaso": 0.42,
+    "huippu": 0.48
+   },
+   {
+    "alku": 519.83,
+    "loppu": 525.13,
+    "keskitaso": 0.39,
+    "huippu": 0.48
+   },
+   {
+    "alku": 583.93,
+    "loppu": 585.9,
+    "keskitaso": 0.49,
+    "huippu": 0.57
+   },
+   {
+    "alku": 623.47,
+    "loppu": 626.1,
+    "keskitaso": 0.39,
+    "huippu": 0.46
+   },
+   {
+    "alku": 672.8,
+    "loppu": 688.2,
+    "keskitaso": 0.81,
+    "huippu": 1.0
+   },
+   {
+    "alku": 697.2,
+    "loppu": 701.7,
+    "keskitaso": 0.69,
     "huippu": 0.85
    },
    {
-    "alku": 216.43,
-    "loppu": 218.03,
-    "keskitaso": 0.58,
-    "huippu": 0.78
+    "alku": 707.57,
+    "loppu": 709.97,
+    "keskitaso": 0.46,
+    "huippu": 0.51
    },
    {
-    "alku": 271.17,
-    "loppu": 273.33,
-    "keskitaso": 0.79,
-    "huippu": 1.0
+    "alku": 725.1,
+    "loppu": 729.33,
+    "keskitaso": 0.53,
+    "huippu": 0.91
    },
    {
-    "alku": 276.13,
-    "loppu": 281.33,
-    "keskitaso": 0.73,
-    "huippu": 1.0
-   },
-   {
-    "alku": 284.27,
-    "loppu": 287.87,
-    "keskitaso": 0.83,
-    "huippu": 1.0
-   },
-   {
-    "alku": 377.67,
-    "loppu": 379.2,
-    "keskitaso": 0.56,
-    "huippu": 0.7
-   },
-   {
-    "alku": 407.27,
-    "loppu": 417.47,
-    "keskitaso": 0.6,
-    "huippu": 1.0
-   },
-   {
-    "alku": 420.67,
-    "loppu": 422.77,
-    "keskitaso": 0.65,
+    "alku": 754.13,
+    "loppu": 755.83,
+    "keskitaso": 0.62,
     "huippu": 0.79
    },
    {
-    "alku": 522.87,
-    "loppu": 524.43,
-    "keskitaso": 0.73,
-    "huippu": 0.94
-   },
-   {
-    "alku": 674.87,
-    "loppu": 676.43,
-    "keskitaso": 0.64,
-    "huippu": 0.83
-   },
-   {
-    "alku": 753.6,
-    "loppu": 755.27,
-    "keskitaso": 0.76,
-    "huippu": 1.0
-   },
-   {
-    "alku": 758.13,
-    "loppu": 760.7,
-    "keskitaso": 0.62,
-    "huippu": 0.89
+    "alku": 758.73,
+    "loppu": 762.33,
+    "keskitaso": 0.47,
+    "huippu": 0.56
    }
   ],
   "patarummut": [
    {
+    "alku": 29.3,
+    "loppu": 31.4,
+    "keskitaso": 0.44,
+    "huippu": 0.58
+   },
+   {
+    "alku": 141.1,
+    "loppu": 147.2,
+    "keskitaso": 0.51,
+    "huippu": 0.61
+   },
+   {
+    "alku": 244.23,
+    "loppu": 246.83,
+    "keskitaso": 0.51,
+    "huippu": 0.7
+   },
+   {
     "alku": 388.17,
-    "loppu": 390.47,
-    "keskitaso": 0.84,
+    "loppu": 390.53,
+    "keskitaso": 0.83,
     "huippu": 1.0
    },
    {
-    "alku": 583.83,
-    "loppu": 585.77,
-    "keskitaso": 0.86,
+    "alku": 583.8,
+    "loppu": 585.8,
+    "keskitaso": 0.85,
     "huippu": 1.0
    },
    {
-    "alku": 674.87,
-    "loppu": 677.47,
-    "keskitaso": 0.67,
+    "alku": 672.53,
+    "loppu": 677.6,
+    "keskitaso": 0.59,
     "huippu": 0.96
    },
    {
-    "alku": 719.67,
+    "alku": 719.5,
     "loppu": 721.37,
-    "keskitaso": 0.84,
+    "keskitaso": 0.83,
     "huippu": 1.0
    }
   ]
@@ -1010,27 +1257,27 @@
   },
   {
    "alku": 324.28,
-   "loppu": 331.12,
+   "loppu": 330.54,
    "kuvio": "trioli-jako, heikko jaksollisuus",
-   "iskuja_per_isku": 2.6,
-   "trioli_osuus": 0.52,
+   "iskuja_per_isku": 2.7,
+   "trioli_osuus": 0.57,
    "iskulla_osuus": 0.14,
    "jaksollisuus": 0.13,
    "ostinato": false,
-   "synkooppi_osuus": 0.39,
+   "synkooppi_osuus": 0.41,
    "tremolo_epailtava": false,
    "varmuus": "kohtalainen"
   },
   {
-   "alku": 331.12,
+   "alku": 330.54,
    "loppu": 334.2,
    "kuvio": "pisteellinen kuvio",
-   "iskuja_per_isku": 3.0,
-   "trioli_osuus": 0.08,
-   "iskulla_osuus": 0.08,
+   "iskuja_per_isku": 2.9,
+   "trioli_osuus": 0.07,
+   "iskulla_osuus": 0.09,
    "jaksollisuus": 0.12,
    "ostinato": false,
-   "synkooppi_osuus": 0.53,
+   "synkooppi_osuus": 0.5,
    "tremolo_epailtava": false,
    "varmuus": "heikko"
   },
@@ -1127,27 +1374,27 @@
   },
   {
    "alku": 379.62,
-   "loppu": 386.74,
+   "loppu": 386.18,
    "kuvio": "tasainen kaksijako",
-   "iskuja_per_isku": 1.7,
-   "trioli_osuus": 0.04,
-   "iskulla_osuus": 0.16,
-   "jaksollisuus": 0.16,
+   "iskuja_per_isku": 1.6,
+   "trioli_osuus": 0.05,
+   "iskulla_osuus": 0.17,
+   "jaksollisuus": 0.17,
    "ostinato": false,
-   "synkooppi_osuus": 0.48,
+   "synkooppi_osuus": 0.44,
    "tremolo_epailtava": false,
    "varmuus": "kohtalainen"
   },
   {
-   "alku": 386.74,
+   "alku": 386.18,
    "loppu": 409.46,
    "kuvio": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
    "iskuja_per_isku": 6.2,
    "trioli_osuus": 0.03,
    "iskulla_osuus": 0.16,
-   "jaksollisuus": 0.13,
+   "jaksollisuus": 0.12,
    "ostinato": false,
-   "synkooppi_osuus": 0.43,
+   "synkooppi_osuus": 0.44,
    "tremolo_epailtava": false,
    "varmuus": "kohtalainen"
   },
@@ -1923,29 +2170,29 @@
    "aika": 324.28,
    "mista": "tasainen nelijako",
    "mihin": "trioli-jako, heikko jaksollisuus",
-   "voima": 0.43,
+   "voima": 0.41,
    "iskuja_per_isku": [
     2.8,
-    2.6
+    2.7
    ]
   },
   {
-   "aika": 331.12,
+   "aika": 330.54,
    "mista": "trioli-jako, heikko jaksollisuus",
    "mihin": "pisteellinen kuvio",
-   "voima": 0.45,
+   "voima": 0.43,
    "iskuja_per_isku": [
-    2.6,
-    3.0
+    2.7,
+    2.9
    ]
   },
   {
    "aika": 334.2,
    "mista": "pisteellinen kuvio",
    "mihin": "tasainen nelijako",
-   "voima": 0.17,
+   "voima": 0.16,
    "iskuja_per_isku": [
-    3.0,
+    2.9,
     2.8
    ]
   },
@@ -2013,19 +2260,19 @@
    "aika": 379.62,
    "mista": "tasainen nelijako",
    "mihin": "tasainen kaksijako",
-   "voima": 0.42,
+   "voima": 0.44,
    "iskuja_per_isku": [
     3.6,
-    1.7
+    1.6
    ]
   },
   {
-   "aika": 386.74,
+   "aika": 386.18,
    "mista": "tasainen kaksijako",
    "mihin": "nopea figuraatio (kahdeksanjako tai tiheämpi)",
-   "voima": 0.62,
+   "voima": 0.64,
    "iskuja_per_isku": [
-    1.7,
+    1.6,
     6.2
    ]
   },

@@ -129,6 +129,8 @@ def panns_ryhmat(p, n):
         "muut_vasket": np.maximum(g("Trumpet", "Trombone"), np.clip(g("Brass instrument") - g("French horn"), 0, None)),
         "patarummut": g("Timpani", "Bass drum", "Cymbal", "Gong", "Drum roll", "Percussion"),
         "pizz_panns": g("Pizzicato", "Plucked string instrument"),
+        "muut_vasket_raaka": g("Trumpet", "Trombone"),
+        "torvi_raaka": g("French horn"),
     }
     return {k: resample(v, 100, n) for k, v in raw.items()}
 
@@ -138,8 +140,8 @@ def norm(x, floor, q=99):
     return np.clip(x / ref, 0, 1)
 
 
-def ryhmakanavat(p, F, n):
-    """Soitinryhmäkanavat 30 fps (0..1) + tukipiirteet."""
+def ryhmakanavat_vanha(p, F, n):
+    """Ensiversion kanavat (PANNs, p98-99-normalisointi). Käytetään vain aksenttien lajittelussa, jotta tapahtumat-tiedosto ei muutu."""
     pr = panns_ryhmat(p, n)
     # spektritukea 30 fps:ään
     Eall, Eh, Ep, env = F["Eall"], F["Eh"], F["Ep"], F["env"]
@@ -161,6 +163,79 @@ def ryhmakanavat(p, F, n):
     pn = norm(pr["patarummut"], 0.05, 99.5)
     ch["patarummut"] = np.clip(np.maximum(np.where(pn > 0.4, pn, 0), np.where(perc_matala(F, n) > 0.95, 1.0, 0) * 0 + perc_matala(F, n) * (perc_matala(F, n) > 0.95)), 0, 1)
     return ch, pr, pizz_ev, kirkas_n
+
+
+# ---- uudet kolme kanavaa: toimivat myös tuttissa (7.12.2026)
+def logn(x, lo, hi):
+    """PANNs-todennäköisyys log10-asteikolla: lo..hi -> 0..1. Orkesterin tuttissa todennäköisyydet ovat 1e-3..1e-2,
+    joten lineaarinen p99-normalisointi nollasi ne; logaritminen asteikko säilyttää suhteellisen vaihtelun."""
+    return np.clip((np.log10(np.asarray(x) + 1e-5) - lo) / (hi - lo), 0, 1)
+
+
+def huippu_sileaksi(x, max_s=0.6, sm_s=0.5):
+    from scipy.ndimage import maximum_filter1d
+    return tasoita(maximum_filter1d(x, size=max(1, int(max_s * FPS)), mode="nearest"), sm_s * FPS)
+
+
+def patarummut_kanava(p, F, n, pn_vanha, pizz, torvi):
+    """Patarummut/matala isku. Menetelmä: matalan (40-250 Hz) ja alemman keskikaistan (250-1500 Hz, painotus 0,8) energian
+    NOUSU dB:nä 6 kehyksen (~70 ms) yli, normalisoituna KONTEKSTIIN (z-arvo: nousu vs. 4 s mediaani ja MAD): iskun voimakkuus
+    = suhteellinen erottuvuus, ei äänekkyys. Isku = nousu >= 6 dB ja z >= 1; täysi kun nousu >= 14 dB ja z >= 3,5.
+    Iskusta 1,0 s häntä. Vaimennus: hiljaisuus (matala kaista < 8-16 dB), pizzicato- ja torvikanava (matala pizzicato ja
+    torven sävelalut ovat myös matalia lyöviä alkuja). Lopuksi max vanhan vahvan ilmaisimen kanssa."""
+    from scipy.signal import find_peaks
+    from scipy.ndimage import median_filter
+
+    def nousu(E, pre=6):
+        o = np.zeros_like(E)
+        for i in range(pre + 2, len(E)):
+            o[i] = E[i] - E[i - pre - 2:i - 2].min()
+        return o
+    x = np.maximum(nousu(F["Eall"][0]), 0.8 * nousu(F["Eall"][1]))
+    w = int(4 * RATE) // 3 * 3
+
+    def lok(v):
+        m = median_filter(v[::3], size=w // 3)
+        return np.interp(np.arange(len(v)), np.arange(0, len(v), 3)[:len(m)], m)
+    med = lok(x)
+    mad = lok(np.abs(x - med))
+    z = (x - med) / (mad * 1.48 + 1.0)
+    st = np.clip((x - 6) / 8, 0, 1) * np.clip((z - 1.0) / 2.5, 0, 1)
+    pk, _ = find_peaks(st, height=0.15, distance=int(0.08 * RATE))
+    imp = np.zeros(n)
+    for i in pk:
+        j = int(i / RATE * FPS)
+        if j < n:
+            imp[j] = max(imp[j], st[i])
+    out = np.zeros(n)
+    v, tau = 0.0, 1.0 * FPS
+    for i in range(n):
+        v = max(imp[i], v * np.exp(-1 / tau))
+        out[i] = v
+    E0 = resample(F["Eall"][0], RATE, n)
+    portti = np.clip((E0 - 8) / 8, 0, 1) * (1 - 0.8 * np.clip(np.maximum(pizz, torvi), 0, 1))
+    return np.clip(np.maximum(out * portti, pn_vanha), 0, 1)
+
+
+def ryhmakanavat(p, F, n):
+    """Soitinryhmäkanavat 30 fps (0..1). jouset_arco, jouset_pizz, kayratorvet ennallaan; puupuhaltimet, muut_vasket,
+    patarummut uusittu (log-PANNs, torvi-portti, matalan kaistan transientit)."""
+    ch, pr, pizz_ev, kirkas_n = ryhmakanavat_vanha(p, F, n)
+    ch_vanha = {k: v.copy() for k, v in ch.items()}
+    # puupuhaltimet: log-asteikko, 0,6 s maksimi + tasoitus (SED on harva)
+    tot = 10 * np.log10((10 ** (F["Eall"][:3] / 10)).sum(0) + 1e-9)
+    kovuus = resample(tot, RATE, n)
+    hiljainen = np.clip((kovuus - (np.percentile(kovuus, 99) - 42)) / 14, 0, 1)   # PANNs ei ole luotettava lähes hiljaisuudessa
+    # torvisoolo sekoittuu PANNsissa klarinettiin/puhaltimiin: vaimennus torvikanavalla; lähes hiljaisuudessa PANNs epäluotettava
+    ch["puupuhaltimet"] = huippu_sileaksi(logn(pr["puupuhaltimet"], -4.2, -2.0)) * (1 - 0.7 * ch["kayratorvet"]) * (0.4 + 0.6 * hiljainen)
+    # muut vaskit: trumpetti/pasuuna log-asteikolla, portti = ylittävätkö ne torven (torvisoolo ei saa laukaista)
+    tp = np.maximum(pr["muut_vasket_raaka"], 0)
+    horn = pr["torvi_raaka"]
+    d = np.log10(tp + 1e-5) - np.log10(horn + 1e-5)
+    portti = np.clip((tasoita(d, 0.5 * FPS) + 0.9) / 0.9, 0, 1)
+    ch["muut_vasket"] = huippu_sileaksi(logn(tp, -3.8, -1.8) * portti) * hiljainen
+    ch["patarummut"] = patarummut_kanava(p, F, n, ch_vanha["patarummut"], ch["jouset_pizz"], ch["kayratorvet"])
+    return ch, pr, pizz_ev, kirkas_n, ch_vanha
 
 
 def lyovat_tapahtumat(F, kaista, rise_db, drop_db, drop_s=0.25, isol_s=0.12):
@@ -512,6 +587,12 @@ def tarkistus(ch, ev_pizz, ev, aks_out):
     res["vaskiteema_kertaus_438_470"] = {"torvet": r(ka("kayratorvet", 438, 470), 2), "muut_vasket": r(ka("muut_vasket", 438, 470), 2),
                                          "muualla_torvet": r(muu("kayratorvet", 438, 470), 2)}
     res["fff_673_711"] = {k: r(ka(k, 673, 711), 2) for k in RYHMAT}
+    res["tutti_isku_119_122"] = {k: r(ka(k, 119, 122), 2) for k in RYHMAT}
+    res["paaaihe_30_40"] = {k: r(ka(k, 30, 40), 2) for k in ("patarummut", "puupuhaltimet", "muut_vasket")}
+    res["alku_klarinetit_7_16"] = {"puupuhaltimet": r(ka("puupuhaltimet", 7, 16), 2)}
+    res["kooda_526_725"] = {k: r(ka(k, 526, 725), 2) for k in ("puupuhaltimet", "muut_vasket", "patarummut")}
+    res["vastakohta_torvisoolo_93_105"] = {k: r(ka(k, 93, 105), 2) for k in RYHMAT}
+    res["vastakohta_hiljainen_loppu_735_770"] = {k: r(ka(k, 735, 770), 2) for k in RYHMAT}
     return res
 
 
@@ -587,10 +668,10 @@ def kirjoita(p, ch, meta):
 KUVAUS = {
     "jouset_arco": "jousten (arco) läsnäolo 0..1, PANNs Cnn14 SED (Bowed string/Violin/Cello/Double bass/String section) normalisoitu p98:aan; kohtalainen",
     "jouset_pizz": "pizzicato-tyyppisten lyövien tapahtumien (HPSS-lyövä komponentti, nopea vaimeneminen keski/korkea kaista) tiheys 3 s, + PANNs Pizzicato; heikko-kohtalainen",
-    "puupuhaltimet": "puupuhaltimien läsnäolo 0..1 (PANNs Flute/Clarinet/Woodwind, normalisoitu); heikko (oboe, fagotti ei ole AudioSet-luokkina)",
+    "puupuhaltimet": "puupuhaltimien läsnäolo 0..1: PANNs Flute/Clarinet/Woodwind log10-asteikolla (-4,2..-2,0), 0,6 s maksimi, vaimennus torvikanavalla ja hiljaisuudessa; heikko, lähes aina >0 (tutissa mallin todennäköisyydet ovat 1e-4), oboe/fagotti puuttuvat luokista",
     "kayratorvet": "käyrätorvien läsnäolo 0..1 (PANNs French horn + pimeän vakaan spektrin tuki); kohtalainen soolossa, heikko tutissa",
-    "muut_vasket": "trumpetit, pasuunat, muu vaski (PANNs Trumpet/Trombone/Brass - French horn); heikko",
-    "patarummut": "patarummut ja lyömäsoittimet: PANNs Timpani/Bass drum/Cymbal + matalan lyövän komponentin tapahtumat, 0,5 s häntä; kohtalainen",
+    "muut_vasket": "trumpetit ja pasuunat: PANNs Trumpet/Trombone log10-asteikolla (-3,8..-1,8) x portti (ylittävätkö ne French hornin; torvisoolo ei laukaise) x hiljaisuusportti; heikko-kohtalainen, torvi/pasuuna-erottelu tutissa arvaus",
+    "patarummut": "matalan (40-1500 Hz) energian äkilliset nousut (>= 6 dB / 70 ms, z-arvo vs. 4 s konteksti) 1,0 s häntä, vaimennus hiljaisuudessa sekä pizz- ja torvikanavalla, max PANNs Timpani/Bass drum -vahva-ilmaisin; EI erota patarumpua matalasta iskusta yleensä; heikko",
     "rytmi_tiheys": "onsetien tiheys per isku (beat_this), log-asteikko 0..1 (1 = >= 9 per isku)",
     "rytmi_trioli": "trioli-osuus epäiskuista onseteista (0 tasajako, 1 trioli); heikko",
     "rytmi_ostinato": "ostinato läsnä: isku-profiilien toistuvuus (jaksollisuus) kun iskutiheys >= 0,9 per isku; kohtalainen",
@@ -606,11 +687,11 @@ def main():
     F = piirteet(p, uusi)
     kesto = ev["kesto_s"]
     n = int(kesto * FPS)
-    ch, pr, pizz_ev, _ = ryhmakanavat(p, F, n)
+    ch, pr, pizz_ev, _, ch_vanha = ryhmakanavat(p, F, n)
     jaks = ryhmajaksot(ch)
     jaksot, vaihdot, R = rytmi(p, F, ev, kesto, ch)
     rk = rytmikanavat(jaksot, vaihdot, n, R["beats"], R["dens"], R["rows"])
-    aks = aksenttilajit(ev, F, ch, pr, R, jaksot)
+    aks = aksenttilajit(ev, F, ch_vanha, pr, R, jaksot)
     tark = tarkistus(ch, pizz_ev, ev, aks)
     # --- tiedostot
     ohje_s = ("Soitinryhmät: PANNs Cnn14 SED (koko miksistä, 32 kHz, 100 Hz kehykset; AudioSet-luokat ryhmiksi, ryhmän maksimi) "
@@ -624,10 +705,10 @@ def main():
     luot = {
         "jouset_arco": {"taso": "kohtalainen", "miksi": "Violin/Bowed string -luokat reagoivat johdonmukaisesti; jouset ovat lähes aina mukana, joten 'jouset' vs 'ei jousia' erottaa paremmin kuin 'jouset johtavat'."},
         "jouset_pizz": {"taso": "heikko", "miksi": "PANNs Pizzicato ei laukea juuri koskaan (max 0,02); tapahtumapohjainen HPSS-tunnistus ei erota pizzicatoa staccatosta tai puupuhaltimen artikulaatiosta."},
-        "puupuhaltimet": {"taso": "heikko", "miksi": "huilu/klarinetti-luokat vain; oboe ja fagotti puuttuvat luokista; puhaltimet peittyvät jousiin ja vaskiin."},
+        "puupuhaltimet": {"taso": "heikko", "miksi": "huilu/klarinetti-luokat vain; oboe ja fagotti puuttuvat; tutissa mallin todennäköisyys on lähellä pohjaa, joten kanava on log-asteikolla lähes aina >0 eikä erota selvästi 'puhaltimet soivat' ja 'eivät soi'."},
         "kayratorvet": {"taso": "kohtalainen (soolo), heikko (tutti)", "miksi": "French horn -luokka löytää 89-115 s teeman; tutissa vaski sekoittuu muihin."},
-        "muut_vasket": {"taso": "heikko", "miksi": "Trumpet/Trombone-luokat matalia (p99 0,05-0,07); erottelu torvista epäluotettava."},
-        "patarummut": {"taso": "heikko (vain huiput, ei jatkuva)", "miksi": "ensiversion kanava oli kohinaa; nyt vain PANNs Timpani/Bass drum > 0,4 tai matalan lyövän komponentin nousu >= 22 dB; timpani vs bassoisku vs matala pizz jää auki, hiljaiset iskut puuttuvat."},
+        "muut_vasket": {"taso": "heikko-kohtalainen", "miksi": "Trumpet/Trombone-luokat ovat tutissa 1e-3..1e-2 (log-asteikko tekee ne näkyviksi); torvi vs. pasuuna/trumpetti erotetaan vain portilla (suhde PANNs-torviin), tutissa arvaus; vahvistamaton kuulemalla."},
+        "patarummut": {"taso": "heikko (iskut, ei jatkuva)", "miksi": "Demucs-drums-stemmi on orkesterilla tyhjä (paitsi 388 s) ja PANNs Timpani/Bass drum on ~0 tutissa; kanava on kontekstiin suhteutettu matalan kaistan iskuilmaisin: patarumpu, bassoisku, matala pizz ja tutti-isku sekoittuvat, jatkuvaa rullaa ei tunnisteta."},
         "rytmi": {"taso": "kohtalainen", "miksi": "perustuu beat_this-iskuihin (tempo elää; rubaton aikana vaihe heittelee) ja onset-käyrään; tasajako/trioli-erottelu hyvä vain kun isku-ruudukko pitää."},
         "aksenttilajit": {"taso": "heikko-kohtalainen", "miksi": "laji johdetaan kaistojen noususta, vaimenemisesta ja ryhmäkanavista; tutti ja patarumpu luotettavimmat."},
     }
