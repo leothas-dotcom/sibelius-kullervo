@@ -250,6 +250,42 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.kattoV; c.beginPath(); c.moveTo(1700, 553); c.lineTo(1960, 540); c.lineTo(1960, 566); c.lineTo(1700, 580); c.closePath(); c.fill();
     c.fillStyle = P.pylvas; for (const x of [1412, 1700, 1930]) c.fillRect(x - 7, 566, 14, SHED_Y - 566 + 4);
   });
+  // heittovarjot (13b): vaja ja pino. Piirretään ruohon (D 1.0) jälkeen, ennen pinoa; vajan koordinaatit (D 1.04) muunnetaan tähän tasoon.
+  K.taso(0.9992, (c) => {
+    const kartta = (cc, D1, D2) => {     // taso D1 -> taso D2 (tasainen skaala + siirto), varjon leikkaussuhde säilyy
+      const p0 = K.tasolle(K.nakyma(0, 0, D1), D2), px = K.tasolle(K.nakyma(1, 0, D1), D2), py = K.tasolle(K.nakyma(0, 1, D1), D2);
+      cc.transform(px[0] - p0[0], 0, 0, py[1] - p0[1], p0[0], p0[1]);
+    };
+    const maa = (cc) => { cc.rect(1000, SHED_Y - 6, 2200, 700); };   // vain piha (ei vettä)
+    c.save(); kartta(c, 1.04, 0.9992);
+    K.heittoVarjo(c, { x: 1670, y: SHED_Y, kehys: [1370, 530, 1980, SHED_Y], voima: 0.8 }, (b) => {
+      b.fillRect(1400, 560, 540, SHED_Y - 560);
+      b.beginPath(); b.moveTo(1376, 566); b.lineTo(1960, 540); b.lineTo(1960, 596); b.lineTo(1376, 596); b.closePath(); b.fill();
+      for (const x of [1412, 1700, 1930]) b.fillRect(x - 7, 566, 14, SHED_Y - 566 + 4);
+    });
+    c.restore();
+    // pino: pysyvät hirret (maa = vajan pohja) ja liikkuvat/pudonneet (maa = pihan taso, GY-12)
+    const r = 12, ryh = [V.f8, V.f9, V.f10], pysyvat = [], liikkuvat = [];
+    for (let row = 0; row < 7; row++) {
+      const n = row % 2 ? 7 : 8, x0 = 1470 + (row % 2 ? r : 0), grp = row >= 4 ? 6 - row : -1;
+      for (let i = 0; i < n; i++) {
+        let x = x0 + i * 2 * r + r, y = SHED_Y - r - row * (r * 1.8), liikkuu = false;
+        if (grp >= 0 && t > ryh[grp]) {
+          const u = t - ryh[grp] - 0.5 * hash(row * 7 + i * 3) * 0.8;
+          if (u > 0) {
+            const vx = (hash(row * 3 + i) - 0.35) * 150, w = (hash(i * 5 + row) - 0.5) * 3;
+            const maa2 = GY - 20 + 18 * hash(i + row * 2) - 6 * (6 - row);
+            const bb = ball(u, { x0: x, y0: y, vx, vy: -20, maa: Math.min(maa2, GY - r + 4 * hash(i)), w, tau: 0.7 });
+            x = bb.x; y = bb.y; liikkuu = true;
+          }
+        }
+        (liikkuu ? liikkuvat : pysyvat).push([x, y]);
+      }
+    }
+    const ympyrat = (lista) => (b) => { for (const [x, y] of lista) { b.beginPath(); b.arc(x, y, r, 0, 7); b.fill(); } };
+    K.heittoVarjo(c, { x: 1600, y: SHED_Y, kehys: [1440, SHED_Y - 170, 1700, SHED_Y] }, ympyrat(pysyvat));
+    if (liikkuvat.length) K.heittoVarjo(c, { x: 1600, y: GY - 12, kehys: [1100, 540, 2000, GY + 20], leike: maa }, ympyrat(liikkuvat));
+  });
   // pino: päätypyöreät hirret; kerrokset 0 (alin) .. 6; kolme ylintä putoaa
   K.taso(0.999, (c) => {
     const r = 12, rows = 7, ryh = [V.f8, V.f9, V.f10];
@@ -282,8 +318,14 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.ruoho; c.beginPath(); c.moveTo(ranta(SHED_Y + 6), SHED_Y + 6); c.lineTo(3000, SHED_Y + 6); c.lineTo(3000, 1300); c.lineTo(ranta(1300), 1300); c.closePath(); c.fill();
     c.fillStyle = P.ruohoV; c.fillRect(ranta(SHED_Y + 6), SHED_Y + 6, 3000, 3);
     c.fillStyle = P.ruoho2; c.beginPath(); c.moveTo(ranta(SHED_Y) - 40, SHED_Y + 6); c.lineTo(ranta(SHED_Y) + 30, SHED_Y + 6); c.lineTo(ranta(1300) + 30, 1300); c.lineTo(ranta(1300) - 60, 1300); c.closePath(); c.fill();
+    const kivet = [];
+    for (let i = 0; i < 9; i++) { const y = SHED_Y + 4 + i * 6 + 8 * hash(i * 7); kivet.push({ y, x: 1030 + (y - SHED_Y) * 0.78 - 14 - 14 * hash(i) + 10 * (i % 3), r: 9 + 9 * hash(i * 3) }); }
+    for (const { x, y, r } of kivet) {                              // kivien heittovarjot (13b), ennen kiviä; maa = kiven alareuna
+      const gy0 = y + r * 0.75;
+      K.heittoVarjo(c, { x, y: gy0, kehys: [x - r * 1.4 - 2, y - r - 2, x + r * 1.4 + 2, gy0 + 2] }, (b) => { b.beginPath(); b.ellipse(x, y, r * 1.4, r, 0, 0, 7); b.fill(); });
+    }
     for (let i = 0; i < 9; i++) {                                  // kivet rannassa
-      const y = SHED_Y + 4 + i * 6 + 8 * hash(i * 7), x = 1030 + (y - SHED_Y) * 0.78 - 14 - 14 * hash(i) + 10 * (i % 3), r = 9 + 9 * hash(i * 3);
+      const { x, y, r } = kivet[i];
       c.fillStyle = P.kivi; c.beginPath(); c.ellipse(x, y, r * 1.4, r, 0, 0, 7); c.fill();
       c.fillStyle = P.kiviV; c.beginPath(); c.ellipse(x + r * 0.25, y - r * 0.2, r * 0.8, r * 0.55, 0, 0, 7); c.fill();
     }
@@ -294,6 +336,28 @@ function piirra(K, t, S, V) {
     const u6 = t - V.t6, u7 = t - V.t7, yBase = GY, stump = 1.3 * H, logH = 0.9 * H, lw = 0.8 * H;
     // kantopölkky: halkeaa V:ksi iskusta 006
     const e = u6 > 0 ? smooth(0, 0.25, u6) : 0, sw = 0.95 * H;
+    // halon palojen, terän ja varren paikat (yhteiset varjolle ja piirrolle)
+    const halkoP = (puoli) => {
+      const w = lw / 2; let x = BX + puoli * lw * 0.25, y = yBase - stump - logH / 2, a = 0;
+      if (u6 > 0) { const b = ball(u6, { x0: x, y0: y, vx: puoli * (150 + 60 * hash(puoli + 3)), vy: -(190 + 40 * hash(puoli + 5)), maa: yBase - w / 2, w: puoli * 6.3, tau: 0.28 }); x = b.x; y = b.y; a = b.a; }
+      return { x, y, a };
+    };
+    const t0x = BX - 0.2 * H, t0y = yBase - stump - 0.3 * H;
+    const teraB = u7 > 0 ? ball(u7, { x0: t0x, y0: t0y, vx: 215, vy: -330, maa: yBase - 7, w: 10.5, tau: 0.22 }) : null;
+    const varsiB = u7 > 0 ? ball(u7, { x0: t0x + 12, y0: t0y - 10, vx: -170, vy: -240, maa: yBase - 3, w: -7.2, tau: 0.3 }) : null;
+    // heittovarjot (13b), ennen esineitä: kantopölkky, halot, terä ja varsi (maa = pölkyn juuri)
+    K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - sw - 10, yBase - stump - 10, BX + sw + 10, yBase] }, (b) => {
+      for (const side of [-1, 1]) rot(b, BX + side * 0.02, yBase, side * 0.075 * e, (cc) => { cc.beginPath(); if (side < 0) { cc.moveTo(-sw, 0); cc.lineTo(-sw * 0.96, -stump); cc.lineTo(0, -stump); cc.lineTo(0, 0); } else { cc.moveTo(0, 0); cc.lineTo(0, -stump); cc.lineTo(sw * 0.96, -stump); cc.lineTo(sw, 0); } cc.closePath(); cc.fill(); });
+    });
+    if (t < V.t6 + 0.0001 || u6 > 0) {
+      K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - 420, yBase - 4 * H, BX + 420, yBase + 10] }, (b) => {
+        for (const puoli of [-1, 1]) { const p = halkoP(puoli); rot(b, p.x, p.y, p.a, (cc) => cc.fillRect(-lw / 4, -logH / 2, lw / 2, logH)); }
+      });
+    }
+    if (teraB) K.heittoVarjo(c, { x: BX, y: yBase, kehys: [BX - 300, yBase - 8 * H, BX + 500, yBase + 10] }, (b) => {
+      rot(b, teraB.x, teraB.y, teraB.a, (cc) => { cc.beginPath(); cc.moveTo(-10, -12); cc.lineTo(8, -14); cc.lineTo(24, 9); cc.lineTo(-4, 11); cc.closePath(); cc.fill(); });
+      rot(b, varsiB.x, varsiB.y, varsiB.a, (cc) => { cc.beginPath(); cc.moveTo(-26, -3); cc.lineTo(24, -4); cc.lineTo(20, 4); cc.lineTo(-30, 3); cc.closePath(); cc.fill(); });
+    });
     c.fillStyle = 'rgba(30,24,16,0.35)'; c.beginPath(); c.ellipse(BX - 0.15 * H, yBase + 1, sw * 1.1, 5, 0, 0, 7); c.fill();
     for (const side of [-1, 1]) {
       rot(c, BX + side * 0.02, yBase, side * 0.075 * e, (cc) => {
@@ -305,9 +369,7 @@ function piirra(K, t, S, V) {
     if (e > 0) { c.fillStyle = '#2A2118'; c.beginPath(); c.moveTo(BX - 3, yBase - stump + 3); c.lineTo(BX - 0.075 * e * stump - 6 * e, yBase - stump - 1); c.lineTo(BX + 0.075 * e * stump + 6 * e, yBase - stump - 1); c.lineTo(BX + 3, yBase - stump + 3); c.lineTo(BX, yBase - 4); c.closePath(); c.fill(); }
     // halko: pystyssä pölkyn päällä; iskusta kahtia ja sivuille
     const halko = (puoli) => {
-      const cx = BX + puoli * lw * 0.25, w = lw / 2;
-      let x = cx, y = yBase - stump - logH / 2, a = 0;
-      if (u6 > 0) { const b = ball(u6, { x0: x, y0: y, vx: puoli * (150 + 60 * hash(puoli + 3)), vy: -(190 + 40 * hash(puoli + 5)), maa: yBase - w / 2, w: puoli * 6.3, tau: 0.28 }); x = b.x; y = b.y; a = b.a; }
+      const w = lw / 2, { x, y, a } = halkoP(puoli);
       rot(c, x, y, a, (cc) => {
         cc.fillStyle = puoli < 0 ? P.halkoV : P.halko; cc.fillRect(-w / 2, -logH / 2, w, logH);
         cc.fillStyle = P.kuori; cc.fillRect(puoli < 0 ? -w / 2 : w / 2 - 3, -logH / 2, 3, logH);
@@ -323,14 +385,13 @@ function piirra(K, t, S, V) {
     }
     // terä ja varren pää (007)
     if (u7 > 0) {
-      const t0x = BX - 0.2 * H, t0y = yBase - stump - 0.3 * H;
-      const b = ball(u7, { x0: t0x, y0: t0y, vx: 215, vy: -330, maa: yBase - 7, w: 10.5, tau: 0.22 });
+      const b = teraB;
       rot(c, b.x, b.y, b.a, (cc) => {
         cc.fillStyle = P.teräV; cc.beginPath(); cc.moveTo(-10, -12); cc.lineTo(8, -14); cc.lineTo(24, 9); cc.lineTo(-4, 11); cc.closePath(); cc.fill();
         cc.fillStyle = P.terä; cc.beginPath(); cc.moveTo(-10, -12); cc.lineTo(8, -14); cc.lineTo(14, -3); cc.lineTo(-8, -2); cc.closePath(); cc.fill();
         cc.fillStyle = '#4A5054'; cc.beginPath(); cc.ellipse(-3, -2, 3.2, 4.2, 0, 0, 7); cc.fill();
       });
-      const b2 = ball(u7, { x0: t0x + 12, y0: t0y - 10, vx: -170, vy: -240, maa: yBase - 3, w: -7.2, tau: 0.3 });
+      const b2 = varsiB;
       rot(c, b2.x, b2.y, b2.a, (cc) => { cc.fillStyle = P.vartta; cc.beginPath(); cc.moveTo(-26, -3); cc.lineTo(24, -4); cc.lineTo(20, 4); cc.lineTo(-30, 3); cc.lineTo(-24, 0); cc.closePath(); cc.fill(); });
     }
   });
@@ -338,6 +399,19 @@ function piirra(K, t, S, V) {
   // ---- laituri (kallistuu tolpan katketessa)
   K.taso(1, (c) => {
     const u14 = t - V.a14, ang = u14 > 0 ? -0.075 * smooth(0, 1.3, u14) * (1 - 0.06 * Math.exp(-Math.max(0, u14 - 1.3))) : 0;
+    // heittovarjot veteen (13b): laiturin vedenpäällinen osa (tolpat, sivu, kansi) ja katkennut tolpan pää; maa = vesiviiva
+    K.heittoVarjo(c, { x: PIER.x0, y: WL, kehys: [PIER.x0 - 10, PIER.deck - 20, PIER.x1 + 10, WL], voima: 0.8 }, (b) => {
+      b.save(); b.beginPath(); b.rect(PIER.x0 - 20, PIER.deck - 60, PIER.x1 - PIER.x0 + 40, WL - PIER.deck + 60); b.clip();   // vain vesiviivan yläpuoli
+      b.translate(PIER.pivot, PIER.deck); b.rotate(ang); b.translate(-PIER.pivot, -PIER.deck);
+      for (let x = PIER.x0 + 40; x < PIER.x1; x += 100) { if (Math.abs(x - PIER.tolppa) < 2 && u14 > 0) continue; b.fillRect(x - 6, PIER.deck, 12, WL + 46 - PIER.deck); }
+      b.fillRect(PIER.x0, PIER.deck - 3, PIER.x1 - PIER.x0, 25);
+      b.restore();
+      b.fillRect(PIER.tolppa - 6, WL - 6, 12, 6);
+    });
+    if (u14 > 0) {
+      const pb = ball(u14, { x0: PIER.tolppa + 4, y0: PIER.deck + 26, vx: -48, vy: -30, maa: WL + 14, w: -2.2, tau: 0.5 });
+      K.heittoVarjo(c, { x: PIER.tolppa, y: WL + 14, kehys: [PIER.tolppa - 120, PIER.deck - 40, PIER.tolppa + 60, WL + 30], voima: 0.8 }, (b) => rot(b, pb.x, pb.y, pb.a, (cc) => cc.fillRect(-6, -26, 12, 52)));
+    }
     c.save(); c.translate(PIER.pivot, PIER.deck); c.rotate(ang); c.translate(-PIER.pivot, -PIER.deck);
     for (let x = PIER.x0 + 40; x < PIER.x1; x += 100) {
       if (Math.abs(x - PIER.tolppa) < 2 && u14 > 0) {   // katennut tolppa: tynkä, yläpää putoaa
@@ -450,6 +524,10 @@ function piirra(K, t, S, V) {
   // vene runko takaa ja soutaja
   K.taso(1, (c) => {
     // vene on piirretty hahmon takaa; hahmo sitten, sitten lähilaita
+    // veneen heittovarjo veteen (13b): rungon vedenpäällinen osa, maa = vesiviiva (yB)
+    K.heittoVarjo(c, { x: bx, y: yB, kehys: [bx - L / 2 - 20, yB - 60, bx + L / 2 + 20, yB + 4], voima: 0.7 }, (b) => {
+      b.save(); b.beginPath(); b.rect(bx - L, yB - 100, 2 * L, 100 + 2); b.clip(); veneRunko(b); b.restore();
+    });
     veneRunko(c);
     // tuhto: poikkilauta; halkeaa 011
     const u11 = t - V.a11;

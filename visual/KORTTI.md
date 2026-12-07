@@ -52,6 +52,15 @@ ruudulla. `hahmo` lisää kontaktivarjon, heittovarjon (`valo.heitto` = siirtym�
 (`savy`, liukuma valon väristä varjon väriin vain hahmon päällä) ja reunavalon valon puolelle (`reuna`). Keho.js:n moderni asu
 piirtää repun itse (`reppu: true` piirtäisi varalla oman).
 
+## Esinevarjo (`K.heittoVarjo(c, o, piirra)`, saannot 13b)
+Maassa oleva esine heittää varjon samalla leikkauksella kuin hahmo (`valo.heitto` × `pituus`, multiply). `piirra(b)` piirtää esineen
+SILUETIN (polut + fill) samoissa koordinaateissa kuin esine; värit eivät näy (varjo värjätään `valo.varjo`:lla). Kutsu ENNEN esinettä.
+- `o`: `x, y` = maakosketus (leikkaus tehdään maan tasolla y; vain y vaikuttaa muotoon), `alfa` (0.55), `voima` (kerroin alfaan),
+  `pituus` (kerroin, 1), `leike(c, K)` (polku, esim. vain maa, ei vettä), `kehys` `[x0,y0,x1,y1]` (siluetin laatikko, nopeuttaa).
+- Ilmassa oleva esine (lentävä pala): `y` = maa, jolle se putoaa. Koko esinettä ei leikata maan alle: piirrä siluetista vain maan yläpuoli.
+- Ei piirrä mitään, jos `heitto` = [0,0] tai alfa 0. Käyttö: `K.heittoVarjo(c, { x: BX, y: GY, kehys: [BX-40, GY-60, BX+40, GY] }, (b) => b.fillRect(BX-40, GY-60, 80, 60));`
+- Eri syvyystasolla (D) olevan esineen varjo piirretään maan tasolle: muunna koordinaatit tasolta toiselle (`K.nakyma` + `K.tasolle`), ks. k06.js `karttaa`.
+
 ## Säännöt
 - Ei Math.randomia eikä Datea: `hash(n)` ja siemenet. Kaikki liike parametreista, jotka lasketaan S-API:sta (`S.voima`,
   `S.pehmea`, `S.ennakoi`, `S.isku`, `S.cue(id)`, `S.teemaEsiintymat`). Aikavakiot nimettyinä vakioina tiedoston alussa.

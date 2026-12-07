@@ -129,6 +129,7 @@ function teeK(ctx, w, h, def, kam) {
   };
   // palikat sidottuna K:hon (valo)
   for (const [n, f] of Object.entries(PALIKAT)) K[n] = (c, o) => f(c, o || {}, K);
+  K.heittoVarjo = (c, o, piirra) => heittoVarjo(c, piirra ? { ...(o || {}), piirra } : (o || {}), K);
   return K;
 }
 
@@ -448,6 +449,42 @@ const PALIKAT = {
   // hahmo: keho.js + kontaktivarjo + heittovarjo valon suuntaan + valon sävy ja reunavalo. Piirrä K.taso(D)-tason sisällä.
   hahmo(c, o, K) { piirraHahmo(c, o, K); },
 };
+
+// ------------------------------------------------------------------------------------------------------------------
+// Esinevarjo (13b): sama heittogeometria kuin hahmolla. K.heittoVarjo(c, {x, y, alfa, voima, pituus, leike, kehys}, piirra)
+// ------------------------------------------------------------------------------------------------------------------
+let BUFV = null;
+function heittoVarjo(c, o, K) {
+  const V = K.valo, piirra = o.piirra;
+  const pit = o.pituus ?? 1, sx = V.heitto[0] * pit, sy = V.heitto[1] * pit;
+  const a = (o.alfa ?? 0.55) * (o.voima ?? 1);
+  if (typeof piirra !== 'function' || a <= 0.001 || (!sx && !sy)) return;
+  const W = c.canvas.width, H = c.canvas.height, m = c.getTransform();
+  if (!BUFV || BUFV.width < W || BUFV.height < H) BUFV = new OffscreenCanvas(Math.max(W, BUFV ? BUFV.width : 0), Math.max(H, BUFV ? BUFV.height : 0));
+  // rajaus laitepikseleinä (valinnainen kehys = siluetin laatikko tason koordinaateissa [x0,y0,x1,y1]); muuten koko ruutu
+  let bx = 0, by = 0, bw = W, bh = H;
+  if (o.kehys) {
+    const [x0, y0, x1, y1] = o.kehys, pts = [];
+    for (const X of [x0, x1]) for (const Y of [y0, y1]) { pts.push([X, Y], [X - sx * (Y - o.y), o.y - sy * (Y - o.y)]); }
+    const dv = pts.map(([X, Y]) => [m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f]);
+    bx = Math.max(0, Math.floor(Math.min(...dv.map((q) => q[0])) - 3)); by = Math.max(0, Math.floor(Math.min(...dv.map((q) => q[1])) - 3));
+    bw = Math.min(W, Math.ceil(Math.max(...dv.map((q) => q[0])) + 3)) - bx; bh = Math.min(H, Math.ceil(Math.max(...dv.map((q) => q[1])) + 3)) - by;
+    if (bw <= 0 || bh <= 0) return;
+  }
+  const b = BUFV.getContext('2d');
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(bx, by, bw, bh);
+  b.save(); b.beginPath(); b.rect(bx, by, bw, bh); b.clip();
+  b.setTransform(m); b.translate(o.x, o.y); b.transform(1, 0, -sx, -sy, 0, 0); b.translate(-o.x, -o.y);   // sama leikkaus kuin hahmolla (piirraHahmo kohta 1)
+  piirra(b, K);
+  b.restore();
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = 'source-in'; b.fillStyle = V.varjo; b.fillRect(bx, by, bw, bh);
+  b.globalCompositeOperation = 'source-over';
+  c.save();
+  if (o.leike) { c.beginPath(); o.leike(c, K); c.clip(); }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.globalAlpha = a;
+  c.drawImage(BUFV, bx, by, bw, bh, bx, by, bw, bh);
+  c.restore();
+}
 
 // ------------------------------------------------------------------------------------------------------------------
 // Hahmo

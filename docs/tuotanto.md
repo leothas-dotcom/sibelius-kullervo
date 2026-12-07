@@ -864,3 +864,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### K08 v8 valo (tuottajan tarkastus 7.12., runs/kortti/k08v8/t218.4.png): HYVÄKSYTTY
 - Kuu taivaalla vasemmalla horisontin yllä (nousee yön tulon mukana), yöllä hahmon etupuoli tummempi ja selkäpuolella reunavalo, varjo oikealle kuusta poispäin (heitto yöllä [1.1, 0.2]), tunturi.js:n tummat laikut himmenevät yöllä ja tilalla maaston painanteet. Kortin kiinniotto ennallaan.
 - Auki: pensaiden, puiden ja kivien varjot (odottaa K.heittoVarjo-apuria); varjo heikko tummaa rinnettä vasten; tunturi.js:n laikut (rivit 238–241, 260–264) vaativat päätöksen myös K07:ssä ja K17:ssä.
+
+### Esinevarjo-apuri K.heittoVarjo (tuottajan tarkastus 7.12., runs/kortti/varjo6/t129.4.png): HYVÄKSYTTY
+- `K.heittoVarjo(c, {x, y, alfa, voima, pituus, leike, kehys}, piirra)` kortti.js:ssä (ohje KORTTI.md "Esinevarjo"): esineen siluetti samalla geometrialla kuin hahmon varjo, yksivärinen, multiply. Pilotti K06: vaja, puupino, kivet, pölkky, halot, kirves, laituri ja vene heittävät varjon samaan suuntaan kuin hahmo. K13-kontrolli ennallaan.
+- Auki K06: pölkyn vanha kontaktiellipsi, veneessä kävelevän hahmon varjo (varjoAlfa 0). Seuraavaksi apuri käyttöön K02, K03, K05, K12, K16 (erä 1), sitten K01, K07, K08, K09, K13, K14, K15 (erä 2).
