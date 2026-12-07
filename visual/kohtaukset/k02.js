@@ -34,7 +34,7 @@
 //   aalto lähestyy laiturin päätä            | aksentti_A_002 (ennen)                               | 0.9 s ennen
 //   roiskeverho nousee hänen eteensä, putoaa | aksentti_A_002                                       | nousu 0.35 s, koko 1.2 s
 //   vene kolahtaa laituria vasten, keinahtaa | aksentti_B_002                                       | S.ennakoi kosini 0.15 / 1.0 s
-//   soutajan nojaus (ylävartalo kiertyy lantiosta) | fas(t)/2 = sama vaihe kuin airojen lavat | ei pystyliikettä veneeseen nähden
+//   soutajan nojaus (selkä menosuuntaan, lantiosta) | fas(t)/2 = soutujakso u (0 veto alkaa, 0.40 veto päättyy, palautus) | nojaus +0.38..-0.28 rad smoothstep, ei pystyliikettä
 //   kaislatupas veneen vieressä nytkähtää    | aksentti_B_003                                      | 0.15 / 0.9 s
 //   rengas nousee veteen hänen taakseen      | aksentti_B_004                                       | rengas 1.8 s cuesta
 //   yksi harjun mänty huojahtaa              | aksentti_B_005 (joka 6. mänty)                       | 0.1 / 1.0 s
@@ -46,7 +46,9 @@
 //   (tempo_epavarma_002: ei kuvaa, mittausepävarmuus)
 // --- V2 (juoni, kortti, musiikkikerrokset) ---
 //   huitominen veneelle (yksi heilautus/2 iskua) | S.ev.iskut (fas(t): C1-Hermite kaikkien iskujen läpi)  | käsi alas: tStop-0.6 .. tStop+0.6 (tStop = isku >= 'hyppäävä osa'.alku - 1 s)
-//   soutajan airot (vedot)                    | sama fas(t) / 2                                      | vene etääntyy vakionopeudella 12 px/s
+//   soutajan airo hankaimesta (yksi näkyvä)   | sama fas(t) / 2 (soutuPose)                          | lapa vedessä u 0..0.44, nousee pinnan yli 0.40..0.48, laskee 0.88..0.98; kädet rintaan vedossa
+//   veneen eteneminen = vetojen integraali    | sama fas(t) / 2 (soutuG)                             | vauhti 0.4..1.6 x keskivauhti (12 px/s), veto kiihdyttää, palautuksessa liukuu ja hidastuu
+//   rengas lavan kohtaan veteen               | fas(t)/2 = jakso + 0.44                               | laajenee ja haalistuu 1.7 jaksossa (n. 2.3 s)
 //   (poistettu P27: leikkaus korttilähikuvaan; tilalla kasvokuva, ks. V4-rivit)\r\n//   leikkaus pyörän ohjaustankoon             | cresc_aalto_004.alku .. aksentti_B_006                | tulo 0.8 s, ote sulkeutuu B_006:ssa 0.35 s
 //   hartiat painuvat (1a)                     | pysähdys (viimeinen juoksuisku) .. osa 'hyppäävä osa'.alku | sisään 1.0 s, ulos 0.8 s
 //   leuka nousee kortin yli (1b)              | 'hyppäävä osa'.alku + 0.9 .. viimeinen sävel (1c)    | 1.5 s sisään, ulos 0.75 s
@@ -347,7 +349,7 @@ function piirra(K, t, S, V) {
     for (let j = Math.floor(n) - 2; j <= Math.floor(n); j++) {
       const age = n - (j + SOUTU.UE); if (age <= 0 || age > 1.7) continue;
       const xr = 700 - dJ * (j + soutuG(SOUTU.UE) - N0) + pE.b[0], r = 2.5 + 8 * age;
-      c.strokeStyle = P.vaahtoValo; c.globalAlpha = 0.55 * (1 - age / 1.7); c.lineWidth = 1.1;
+      c.strokeStyle = P.vaahtoValo; c.globalAlpha = 0.85 * (1 - age / 1.7); c.lineWidth = 1.5;
       c.beginPath(); c.ellipse(xr, yw + 0.8, r, r * 0.22, 0, 0, 2 * Math.PI); c.stroke(); c.globalAlpha = 1;
     }
     // soutaja (selkä menosuuntaan = vasemmalle, kasvot oikealle): lantio kiinteä (0,-13) veneen koordinaatistossa, ylävartalo nojaa lantiosta
