@@ -1068,3 +1068,7 @@ samassa asennossa yli 2 s; 25–27 s kamera hyppää lähi- ja kokokuvan välill
 - **K11 kolmas kierros (t311.0.png, t313.9.png; tuottaja katsoi täysikokoisina):** HYVÄKSYTTY. Hän istuu laudalla (takamus laudalla, sääret etureunan yli, jalat laatalla);
   auton kori peittävä ja yövalon värinen, hän näkyy ikkunoiden läpi käsi koholla. Renkaan kaksoiskuva on renderin liikesumennusta, jätetään.
   Korjauslistan K11-rivit: [x] postimerkki, [x] räntä, [x] pysäkki, [x] seinän läpi. Liikkeenä katsomatta (katsotaan vedoksesta 2).
+- **K02 jatko (runs/kortti/k02p27/h/m.png, arkki_18_24.jpg; tuottaja katsoi):** HYVÄKSYTTY. Laiturin päässä T-lava, molemmat renkaat lankuilla ja varjo lankulla joka
+  kulmassa; 16–24 s hän varjostaa silmiään, seuraa venettä ja laskee käden (ei patsasta); kamera yksi hidas ajo; roiske nousee laiturin takaa vyötärön korkeudelle
+  ja pisarat lentävät kannen yli. Jää pientä: T-lavan lähikylki terävä tumma palkki leveässä kuvassa; hihnaele jää rinnan eteen. Korjauslistan K01–K02-rivit [x].
+  Liikkeenä katsomatta (vedos 2).
