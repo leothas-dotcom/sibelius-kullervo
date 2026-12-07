@@ -129,16 +129,31 @@ function ikkuna(c, x, yAla, I, T) {
   }
   // lapsen siluetti (vain lapsen ikkuna): pää ja hartiat lasin alaosassa, käsi nousee
   if (I.lapsi && I.lapsi.nakyy > 0) {
-    const u = I.lapsi.nakyy, kasi = I.lapsi.kasi || 0, cx = x - 6, base = yAla, nous = 1 - (1 - u) * (1 - u);
+    const u = I.lapsi.nakyy, kasi = I.lapsi.kasi || 0, cx = x - 10.5, base = yAla, nous = 1 - (1 - u) * (1 - u);
     c.save(); c.beginPath(); c.rect(x - w / 2, y0, w, h); c.clip();
-    c.fillStyle = P.siluetti;
-    const hy = base - 34 * nous;
-    c.beginPath(); c.ellipse(cx, hy, 9, 10.5, 0, 0, 2 * Math.PI); c.fill();
-    c.beginPath(); c.moveTo(cx - 17, base + 2); c.quadraticCurveTo(cx - 15, hy + 12, cx, hy + 10); c.quadraticCurveTo(cx + 15, hy + 12, cx + 17, base + 2); c.closePath(); c.fill();
-    if (kasi > 0) {   // käsivarsi nousee olalta ylös, kämmen auki
-      const a = lerp(0.2, 1.45, kasi), ox = cx + 12, oy = hy + 14, ex = ox + Math.cos(Math.PI / 2 - a) * 24, ey = oy - Math.sin(Math.PI / 2 - a + 0.0001) * 0 - 24 * Math.sin(a);
-      c.strokeStyle = P.siluetti; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(ox, oy); c.lineTo(ex, ey); c.stroke();
-      c.beginPath(); c.ellipse(ex, ey - 3, 4.5, 6, 0.2, 0, 2 * Math.PI); c.fill();
+    // lapsi on oikea pieni hahmo, ei tumma siluetti (Niko P43/3): tukka, kasvot, villapaita, käsi sormineen; huoneen valo tulee takaa ja sivulta (lämmin reunavalo)
+    const hy = base - 47 * nous, iho = '#D9A982', ihoV = '#B98562', tukka = '#5B3D28', paita = '#3F6658', paitaV = '#2E4D43';
+    // hartiat ja villapaita
+    c.fillStyle = paita; c.beginPath(); c.moveTo(cx - 18, base + 2); c.quadraticCurveTo(cx - 17, hy + 13, cx - 5, hy + 10); c.lineTo(cx + 5, hy + 10); c.quadraticCurveTo(cx + 17, hy + 13, cx + 18, base + 2); c.closePath(); c.fill();
+    c.fillStyle = paitaV; c.beginPath(); c.moveTo(cx - 18, base + 2); c.quadraticCurveTo(cx - 17, hy + 13, cx - 5, hy + 10); c.lineTo(cx - 2, hy + 13); c.quadraticCurveTo(cx - 11, hy + 17, cx - 11, base + 2); c.closePath(); c.fill();
+    c.strokeStyle = '#E9D9B4'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - 5, hy + 10.5); c.quadraticCurveTo(cx, hy + 14, cx + 5, hy + 10.5); c.stroke();   // kaulus
+    // kaula ja pää (kasvot katsojaan päin, hieman oikealle = häntä kohti)
+    c.fillStyle = ihoV; c.fillRect(cx - 3, hy + 6, 6, 6);
+    c.fillStyle = iho; c.beginPath(); c.moveTo(cx - 8, hy - 3); c.bezierCurveTo(cx - 8.5, hy + 5, cx - 4.5, hy + 10, cx + 0.5, hy + 10); c.bezierCurveTo(cx + 5.5, hy + 10, cx + 8.5, hy + 5, cx + 8, hy - 3); c.bezierCurveTo(cx + 8, hy - 10, cx - 8, hy - 10, cx - 8, hy - 3); c.closePath(); c.fill();
+    c.fillStyle = ihoV; c.beginPath(); c.moveTo(cx - 8, hy - 3); c.bezierCurveTo(cx - 8.5, hy + 5, cx - 4.5, hy + 10, cx + 0.5, hy + 10); c.bezierCurveTo(cx - 3.5, hy + 7, cx - 5.5, hy + 2, cx - 5.5, hy - 3); c.closePath(); c.fill();   // varjopuoli
+    c.fillStyle = tukka; c.beginPath(); c.moveTo(cx - 8.6, hy - 1); c.bezierCurveTo(cx - 10.5, hy - 13, cx + 10.5, hy - 13, cx + 8.6, hy - 1); c.bezierCurveTo(cx + 6.5, hy - 5.5, cx + 2, hy - 6.5, cx - 1, hy - 5); c.bezierCurveTo(cx - 4, hy - 6.5, cx - 7, hy - 4.5, cx - 8.6, hy - 1); c.closePath(); c.fill();   // otsatukka
+    c.fillStyle = '#2A211C'; c.beginPath(); c.ellipse(cx - 2.4, hy + 0.6, 0.95, 1.25, 0, 0, 6.2832); c.ellipse(cx + 3.6, hy + 0.6, 0.95, 1.25, 0, 0, 6.2832); c.fill();   // silmät
+    c.strokeStyle = '#8A5644'; c.lineWidth = 0.9; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx - 1.6, hy + 5.2); c.quadraticCurveTo(cx + 0.8, hy + 6.6 + 0.6 * kasi, cx + 3.2, hy + 5.2); c.stroke();   // suu: hymy kasvaa, kun käsi nousee
+    c.strokeStyle = 'rgba(255,214,150,0.8)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(cx + 8, hy - 4); c.bezierCurveTo(cx + 8.6, hy + 4, cx + 6, hy + 8.5, cx + 2.5, hy + 9.8); c.stroke();   // huoneen lämmin reunavalo poskella
+    if (kasi > 0) {   // käsivarsi nousee olalta (hiha), kämmen auki katsojaan päin: neljä sormea ja peukalo
+      const a = lerp(1.5, 0.5, kasi), ox = cx + 13, oy = hy + 15, ux = Math.sin(a), uy = -Math.cos(a), ex = ox + 17 * ux, ey = oy + 17 * uy, nx = -uy, ny = ux;   // a = kulma pystystä: sivulta ylös
+      c.fillStyle = paita; c.beginPath(); c.moveTo(ox - nx * 4.2, oy - ny * 4.2); c.lineTo(ex - nx * 3, ey - ny * 3); c.lineTo(ex + nx * 3, ey + ny * 3); c.lineTo(ox + nx * 4.2, oy + ny * 4.2); c.closePath(); c.fill();
+      c.fillStyle = '#E9D9B4'; c.beginPath(); c.moveTo(ex - nx * 3.3, ey - ny * 3.3); c.lineTo(ex - nx * 3.3 + ux * 2, ey - ny * 3.3 + uy * 2); c.lineTo(ex + nx * 3.3 + ux * 2, ey + ny * 3.3 + uy * 2); c.lineTo(ex + nx * 3.3, ey + ny * 3.3); c.closePath(); c.fill();   // resori
+      const kx = ex + ux * 5.5, ky = ey + uy * 5.5;                                                                                   // kämmenen keskipiste
+      c.fillStyle = iho; c.beginPath(); c.ellipse(kx, ky, 3.6, 4.1, Math.atan2(uy, ux) + Math.PI / 2, 0, 6.2832); c.fill();
+      c.strokeStyle = iho; c.lineCap = 'round'; c.lineWidth = 1.7;
+      for (let f = 0; f < 4; f++) { const o = (f - 1.5) * 1.75, fl = 5.2 - 0.9 * Math.abs(f - 1.3), sp = (f - 1.5) * 0.5; c.beginPath(); c.moveTo(kx + ux * 3 + nx * o, ky + uy * 3 + ny * o); c.lineTo(kx + ux * (3 + fl) + nx * (o + sp), ky + uy * (3 + fl) + ny * (o + sp)); c.stroke(); }
+      c.lineWidth = 1.9; c.beginPath(); c.moveTo(kx - nx * 3 - ux * 0.5, ky - ny * 3 - uy * 0.5); c.lineTo(kx - nx * 6 + ux * 1.6, ky - ny * 6 + uy * 1.6); c.stroke();   // peukalo (pään puolella)
     }
     c.restore();
   }

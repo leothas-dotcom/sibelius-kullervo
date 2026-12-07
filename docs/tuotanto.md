@@ -1429,3 +1429,8 @@ lumen peittämä yläpinta syvyyteen, sisus varjossa. Nähty rajauksista 485,5 s
 (leikkaus aukon reunaan), suurin osa siitä katosi kerralla ja kädet "työnsivät" tyhjää 1,2 s. Korjaus `k21.js`: ei esilähestymistä, leikkausraja on
 kortin etureuna pitopaikassa ja työntö (aksentti_B_256 −0,5 … subito_f_029 +0,2) vie koko kortin (0,70 > kortin leveys 0,64) rajan taa. Nähty rajaussarjasta
 744,5–746,0 s (`runs/kortti/p43h/b.png`): kortti lyhenee tasaisesti käden mukana. Kädet itse kuuluvat kohtaan P43/2.
+
+**P43/3 tehty (taustahahmo).** Tulkinta (tuottajan, varmistettava Nikolta): "musta tikku-ukko, jolla on ovaalipää" = K21:n ikkunan lapsi (`katu.js`: tumma
+soikio + hartiat + 6 px:n viivakäsi). Nyt oikea pieni hahmo: tukka, kasvot (silmät, hymy joka kasvaa käden noustessa), villapaita kauluksineen, hiha ja
+kämmen neljällä sormella ja peukalolla, huoneen lämmin reunavalo poskella; pää kynttilän yläpuolella ja puitteen vieressä. Nähty rajauksesta 758 s
+(`runs/kortti/p43i/lapsi.png`). Muita taustahahmoja: K02:n soutaja on värillinen (ei muutettu).
