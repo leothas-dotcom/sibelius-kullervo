@@ -781,3 +781,12 @@ Päätökset:
 - Työjono: K01–K05, K07–K13 uusittu · K06 vanha perusta · K14, K15 rakenteilla · K16–K21 odottavat.
 - Tuottajan oma lista: cue-kohtainen läpikäynti, pätkät videona, synkan ja kameran mittaus, yhteiset pilvet, huivin liehunta (keho.js),
   K03:n huuto, K05:n kääntyminen (peilaus), `rytmi_vaihto`-ajoituksen tarkistus K13:ssa, putki uudelle äänitteelle.
+
+### Liike tiheänä ruutusarjana (tuottaja 7.12., ffmpeg 12 ruutua/s pätkistä; ensimmäinen oikea liiketarkastus)
+- K11 kääntyminen (316–318 s): liike on jatkuva eikä peilattu, mutta käännöksen keskellä kahdessa ruudussa näkyy KAKSI PÄÄTÄ
+  (kaksi asentoa ristihäivytetään päällekkäin). Halpa ratkaisu, näkyy videossa välähdyksenä → korjattava: yksi keho, joka kääntyy.
+- K12 juoksu (362–364 s): kädet lyövät liian nopeasti ihmiselle (alhaalta ylös noin 1/12 s:ssa, noin kolme lyöntiä kahdessa sekunnissa):
+  näyttää nykivältä, F = ma ei toteudu. Korjattava: kädet seuraavat joutsenen lyöntiä puolella taajuudella ja massalla (hidas
+  kiihdytys ja jarrutus), huivi ei liiku lainkaan.
+- Menetelmä otetaan käyttöön: jokaisesta hyväksyttävästä kohtauksesta tuottaja katsoo vähintään yhden 2 s:n tiheän ruutusarjan
+  vilkkaimmasta liikkeestä ennen hyväksyntää (stilli ja 1 ruutu/s -kontaktiarkki eivät paljasta näitä).
