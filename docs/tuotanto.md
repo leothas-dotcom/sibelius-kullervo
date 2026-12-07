@@ -868,3 +868,7 @@ Tuottajan päätös: apuri ensin (yksi agentti: kortti.js + KORTTI.md + pilotti 
 ### Esinevarjo-apuri K.heittoVarjo (tuottajan tarkastus 7.12., runs/kortti/varjo6/t129.4.png): HYVÄKSYTTY
 - `K.heittoVarjo(c, {x, y, alfa, voima, pituus, leike, kehys}, piirra)` kortti.js:ssä (ohje KORTTI.md "Esinevarjo"): esineen siluetti samalla geometrialla kuin hahmon varjo, yksivärinen, multiply. Pilotti K06: vaja, puupino, kivet, pölkky, halot, kirves, laituri ja vene heittävät varjon samaan suuntaan kuin hahmo. K13-kontrolli ennallaan.
 - Auki K06: pölkyn vanha kontaktiellipsi, veneessä kävelevän hahmon varjo (varjoAlfa 0). Seuraavaksi apuri käyttöön K02, K03, K05, K12, K16 (erä 1), sitten K01, K07, K08, K09, K13, K14, K15 (erä 2).
+
+### K11 v6 (tuottajan tarkastus 7.12., runs/kortti/k11v6 t306, t321, t326): HYVÄKSYTTY
+- Hahmon valo riippuu etäisyydestä lamppuun (keilan ulkona viileä ja tumma, kasvot luettavat); lähteetön valopylväs poistettu, heijastus vain lätäkössä lampun alla; räntä näkyy vain keilassa.
+- Auki: lätäköt ovat tasaisia harmaita soikioita (lukeutuvat kiekoiksi: muoto epäsäännölliseksi, taivaan heijastus); katon varjokiilan reuna keilassa terävä; hahmo ei käy keilassa yhdessäkään stillissä (lämmin sävy tarkastamatta); kääntymisen tuplapää.

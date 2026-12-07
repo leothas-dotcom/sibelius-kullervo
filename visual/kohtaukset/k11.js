@@ -282,8 +282,8 @@ function piirra(K, t, S, V) {
   // katon varjo: katto estää lampun suoran valon sen alta (valo osuu katon päälle ja maahan katoksen oikealle puolelle)
   const rtL = K.p3(KATOS.x0 - 20, KATOS.kork + 30, KATOS.etu), rtR = K.p3(KATOS.x1 + 20, KATOS.kork + 30, KATOS.etu);
   const ext = (r, k) => [vL[0] + (r[0] - vL[0]) * k, vL[1] + (r[1] - vL[1]) * k];
-  const varjoKiila = [[rtL[0], rtL[1]], [rtR[0], rtR[1]], ext(rtR, 8), ext(rtL, 8)];
-  const klipLamppu = (c) => { c.beginPath(); c.rect(-4000, -4000, 10000, 10000); varjoKiila.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.clip('evenodd'); };
+  const klipLamppu = (c, e = 0) => { const fe = ext(rtR, 8), fl = ext(rtL, 8), varjoKiila = [[rtL[0], rtL[1]], [rtR[0], rtR[1]], [fe[0] + 3 * e, fe[1]], [fl[0] - 3 * e, fl[1]]];   // e = reunan siirto (px): pehmeä reuna kerroksilla
+    c.beginPath(); c.rect(-4000, -4000, 10000, 10000); varjoKiila.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.clip('evenodd'); };
 
   // ---- räntä: vain valokeiloissa (lamppu + auton ajovalot) ----
   const tiheys = clamp(0.62 + 0.9 * (V.puu(t) - 0.15) + 0.5 * (V.jou(t) - 0.14), 0.45, 1);
@@ -295,7 +295,7 @@ function piirra(K, t, S, V) {
   })();
   const ransta = (dMin, dMax, lw) => (c) => {
     const polys = [];
-    for (const f of [1, 0.75, 0.52, 0.32]) polys.push({ p: keilaF(f), klip: true, vari: `rgba(255,238,200,${0.3 * lampKirk})` });   // pehmeä reuna: sisäkkäiset keilat, räntä tihenee keskustaa kohti
+    for (const f of [1, 0.75, 0.52, 0.32]) for (const e of [-34, 0, 34]) polys.push({ p: keilaF(f), klip: true, e, vari: `rgba(255,238,200,${0.1 * lampKirk})` });   // pehmeä reuna: sisäkkäiset keilat, räntä tihenee keskustaa kohti
     if (keilaIlma) polys.push({ p: keilaIlma, vari: `rgba(232,240,246,${0.7 * bKeila})` });
     const sx = [], sy = [], sk = [], si = [];
     for (let i = 0; i < V.rx.length; i++) {
@@ -315,7 +315,7 @@ function piirra(K, t, S, V) {
     for (const pl of polys) {
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const q of pl.p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
-      c.save(); if (pl.klip) klipLamppu(c); polku2(c, pl.p); c.clip();
+      c.save(); if (pl.klip) klipLamppu(c, pl.e); polku2(c, pl.p); c.clip();
       c.strokeStyle = pl.vari; c.lineCap = 'round'; c.lineWidth = lw; c.beginPath();
       for (let j = 0; j < sx.length; j++) {
         const x = sx[j], y = sy[j]; if (x < x0 - 30 || x > x1 + 30 || y < y0 - 30 || y > y1 + 30) continue;
@@ -380,9 +380,10 @@ function piirra(K, t, S, V) {
     const [lx, ly, lk] = K.p3(LAMPPU.X - LAMPPU.varsi, 0, 1.0);
     { const [qx, qy, qk] = K.p3(LAMPPU.X - LAMPPU.varsi + 60, 0, LAMPPU.D);   // valolammikko kosteassa maassa + pystysuora heijastus
       c.fillStyle = `rgba(236,196,130,${0.2 * lampKirk})`; c.beginPath(); c.ellipse(qx, qy + 6 * qk, 330 * qk, 24 * qk, 0, 0, 2 * Math.PI); c.fill();
-      { const [rx0, ry0, rk] = K.p3(LX, 0, 1.0);   // märän asfaltin pystyheijastus suoraan lampun alla: pitkä kapea juova alaspäin, haalenee
-        c.save(); c.translate(rx0, ry0); c.scale(0.07, 1); const gr = c.createRadialGradient(0, 160 * rk, 0, 0, 160 * rk, 300 * rk); gr.addColorStop(0, `rgba(252,222,160,${0.42 * lampKirk})`); gr.addColorStop(0.5, `rgba(250,214,150,${0.16 * lampKirk})`); gr.addColorStop(1, 'rgba(250,214,150,0)');
-        c.fillStyle = gr; c.beginPath(); c.arc(0, 160 * rk, 300 * rk, 0, 2 * Math.PI); c.fill(); c.restore(); }
+      { const [rx0, ry0, rk] = K.p3(LX, 0, LAMPPU.D);   // märkä lätäkkö lampun alla; pystyheijastus vain sen sisällä
+        c.save(); c.beginPath(); c.ellipse(rx0, ry0 + 26 * rk, 150 * rk, 30 * rk, 0, 0, 2 * Math.PI); c.fillStyle = `rgba(150,158,166,${0.3 * lampKirk})`; c.fill(); c.clip();
+        c.translate(rx0, ry0 + 26 * rk); c.scale(0.1, 1); const gr = c.createRadialGradient(0, 0, 0, 0, 0, 60 * rk); gr.addColorStop(0, `rgba(255,228,170,${0.6 * lampKirk})`); gr.addColorStop(1, 'rgba(250,214,150,0)');
+        c.fillStyle = gr; c.fillRect(-1500 * rk, -60 * rk, 3000 * rk, 120 * rk); c.restore(); }
       for (let i = 0; i < 16; i++) {   // märän jalkakäytävän lätäköt: peilaavat taivasta ja lampun
         const D = 0.82 + 0.34 * hash(i * 4.1 + 2), X = -1700 + 3600 * hash(i * 9.3 + 1), R = 40 + 110 * hash(i * 2.7 + 5);
         const [x, y, k] = K.p3(X, 0, D); if (x < -400 || x > 2300) continue;
@@ -431,6 +432,16 @@ function piirra(K, t, S, V) {
     const heittoX = clamp(dl / (LY - HK * 0.8), -1.3, 1.3) * (1 - gustBus0 * 0.8) - 0.5 * gustBus0 * bAlfa;
     const valossa = smooth(ROOSTE - 20, ROOSTE + 50, h.X);   // katon alla lampun valo ei yllä: vain pehmeä kosketusvarjo
     K.valo.heitto = [heittoX, 0.07];
+    { // hahmon valo X:n funktiona: keilassa lämmin + reunavalo lampun puolelle; ulkona tumma viileä yö; katon alla tumma mutta kasvot luettavat
+      const kei = (1 - smooth(200, 650, Math.abs(h.X - (LX - 20)))) * valossa, katto = (1 - valossa) * smooth(KATOS.x0 - 60, KATOS.x0 + 20, h.X);
+      const mix = (a, b, u) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], u)).toString(16).padStart(2, '0')).join(''); };
+      const sPuoli = dl > 0 ? 1 : -1;   // valo tulee lampun puolelta: poispäin heittovarjosta
+      K.valo.kohti = [-sPuoli * 0.7, -0.72];
+      K.valo.vari = mix(mix('#3A4757', '#58606B', katto), '#FFD79A', kei);
+      K.valo.varjo = mix('#0D1319', '#2B3036', kei);
+      K.valo.savy = lerp(lerp(0.5, 0.3, katto), 0.2, kei);
+      K.valo.reuna = lerp(lerp(0.12, 0.2, katto), 0.6, kei);
+    }
     const piirraHahmo = (suunta, asent, sx, alfa) => {
       c.save(); c.globalAlpha *= alfa; c.translate(x, 0); c.scale(sx, 1); c.translate(-x, 0);
       K.hahmo(c, { x, y, korkeus: HK / h.D, suunta, asento: asent, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: lerp(0.1, 0.4, valossa), varjoPituus: lerp(0.3, 1, valossa) });
