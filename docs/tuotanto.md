@@ -1072,3 +1072,9 @@ samassa asennossa yli 2 s; 25–27 s kamera hyppää lähi- ja kokokuvan välill
   kulmassa; 16–24 s hän varjostaa silmiään, seuraa venettä ja laskee käden (ei patsasta); kamera yksi hidas ajo; roiske nousee laiturin takaa vyötärön korkeudelle
   ja pisarat lentävät kannen yli. Jää pientä: T-lavan lähikylki terävä tumma palkki leveässä kuvassa; hihnaele jää rinnan eteen. Korjauslistan K01–K02-rivit [x].
   Liikkeenä katsomatta (vedos 2).
+
+### K20–K21 P27-korjaus (tuottaja renderöi itse pätkän 706–774 s ja katsoi arkit runs/kortti/k2021p27/arkki_03, 05, 06, 08 + stillit): POHJA HYVÄKSYTTY, jatko tilattu
+Korjattu ja nähty: K20 kääntyy animoidusti ja kävelee etuperin portaille; K21 kirjoittaa kortti polvella (toinen käsi pitää, toinen kirjoittaa, pää kumarassa);
+loppu ilman reunusta ja tekstiä, lapsen ikkuna jää palamaan. EI vielä hyvä: n. 730–735 s hän istuu kämmen ojossa tekemättä mitään; luukulla hän seisoo kumarassa
+kortti oven edessä n. 6 s lähes liikkumatta, kuva on kaukaa eikä luukku ja liuku erotu (tarinan kriittinen ele ei lue); lopussa hän haihtuu läpinäkyväksi haamuksi
+valaistun talon edessä, ja katu on sen jälkeen tyhjä n. 20 s.

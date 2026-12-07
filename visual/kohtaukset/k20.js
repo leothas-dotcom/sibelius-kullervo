@@ -1,11 +1,11 @@
 // k20 "Revontulet" (sama katu) – kooda_c, F-duuri. v3.
 // HÄN HALUAA päästää irti · TEKEE: kädet laskeutuvat uhmasta, nyrkit aukeavat sormi sormelta, kämmenet nousevat eteen ja hän katsoo niitä (hartiat putoavat),
-// nostaa katseen vihreään taivaaseen, peruuttaa raskain askelin omia jälkiään pitkin portaille (kasvot yhä oikealle, ei käännöstä), seuraa katseella
-// verhon kasaantumista ja vajoaa istumaan ylimmälle portaalle, kämmenet auki sylissä · ESTE: ote ei herpoa heti (nyrkit kiristyvät, kun kädet jo laskevat),
+// nostaa katseen vihreään taivaaseen, KÄÄNTYY (vartalon kierto, ei peilausta) ja kävelee ETUPERIN omia jälkiään pitkin portaille, kääntyy uudelleen
+// kohti taivasta (verho kasaantuu), seuraa katseella verhon laskeutumista ja vajoaa istumaan ylimmälle portaalle, kämmenet auki sylissä · ESTE: ote ei herpoa heti (nyrkit kiristyvät, kun kädet jo laskevat),
 // verho vie mukanaan sen, mitä hän huusi · TUNNE: uhma -> helpotus -> ihmetys -> tyhjyys.
 // Punainen (K19:n säästetty väri) on tässä vain jäännösvaloa: se kääntyy kellanvihreäksi #A6E878 accelerando_013:ssa eikä palaa.
 // Alku = K19:n loppu täsmälleen (hahmo x = XP + 2.4 x ASKEL, kamera K19:n KAM_LOPPU (zoom 2.75, hahmo 42 %, jalat 93 %), T.punainen 0.92); loppu = istuu x 1385 (K18:n loppu, K21:n alku).
-// Ei reunusta. Ei käännöksiä, ei peilausta: hän katsoo koko ajan oikealle. Kirjasto: kortti.js + katu.js.
+// Ei reunusta. Kaksi animoitua käännöstä (kaanto kiertyy >= 0.5 s, suunta vaihtuu vasta kierron lopussa; malli k05/k06), ei peilausta. Kirjasto: kortti.js + katu.js.
 // Käyttö: visual/index.html?kohtaus=k20
 //
 // VALO (saannot 13b): (1) revontulien verho taivaalla = laaja hajavalo hänen edessään ylhäällä oikealla (sävy punainen -> vihreä; vain pehmeä
@@ -23,8 +23,10 @@
 //   kamera vetäytyy leveämmäksi, katse nousee taivaaseen  | fermaatti_049.loppu +0.3 .. accelerando_013.loppu | smoothstep
 //   punainen -> kellanvihreä raja valuu ylhäältä          | accelerando_013 (alku .. loppu)                  | smoothstep, raja kulkee näkyvän taivaan yli
 //   lumi, katot, talot ja hahmon valo vihreiksi           | accelerando_013 +0.8 s .. loppu +0.5 s           | smoothstep
-//   hän peruuttaa 4.75 askelta portaille (jalat askeltavat)| accelerando_013.loppu .. aksentti_A_071 +0.4 s   | matka = askelet x ASKEL, sykli = matka / (2 x ASKEL), smoothstep
-//   kamera seuraa peruuttavaa hahmoa                      | sama ikkuna                                      | hahmo kuvan oikealla puolella, tilaa taakse
+//   hän kääntyy vasemmalle (kaanto kiertyy, suunta vaihtuu 90 %:ssa) | accelerando_013.loppu -0.85 .. accelerando_013.loppu | smoothstep 0.15..0.9 (k05-malli)
+//   hän kävelee etuperin 4.75 askelta portaille (jalat askeltavat, ei liu'u) | accelerando_013.loppu .. aksentti_A_071 | trapetsi: loiva alku ja loppu 0.9 s, huippu 1.85 askelta/s
+//   kamera seuraa kävelevää hahmoa (tilaa eteen vasemmalle)  | accelerando_013.loppu -0.85 .. +0.8                | smoothstep
+//   hän kääntyy takaisin oikealle katsomaan verhoa            | aksentti_A_071 .. +0.95 (A_071: verho taittuu kasaan) | smoothstep 0.15..0.9
 //   kädet valuvat alas, kämmenet pysyvät auki             | aksentti_B_252 .. aksentti_B_253 +1.2 s          | smoothstep
 //   liekit painuvat W3:ssa                                | aksentti_B_252 (korkea isku)                     | 0.9 s
 //   verhon laskokset elävät (jouset)                      | tremolo_ehdokas_014 (alku .. loppu) x orkesteri_aanekkyys | S.voima massa 1.5
@@ -75,13 +77,26 @@ function valmistele(S) {
   const lepatus = S.voima((t) => 0.6 + 2 * A(t), { massa: 0.5, kitka: 1 });
   const taso = S.pehmea('orkesteri_aanekkyys', 0.2, 1.2);
   const lumiAika = S.voima((t) => 0.3 + 1.2 * A(t), { massa: 2, kitka: 1.5 });
-  // peruutus portaille: hahmon x (smoothstep), jalkasykli = matka / (2 x ASKEL), päättyy kontaktiin (vaihe 0)
-  const tW0 = acc.loppu, tW1 = tA071 + 0.4, matka = X_ALKU - X_ISTUIN, n = matka / (2 * ASKEL);
-  const xH = (t) => X_ALKU - matka * smooth(tW0, tW1, t);
-  const cyc = (t) => n + (xH(t) - X_ALKU) / (2 * ASKEL);
+  // kääntyminen (k05-malli): vartalon kierto kiertyy, suunta vaihtuu 90 %:ssa kiertoa. 1) kohti portaita (vasemmalle), 2) takaisin verhoon (oikealle)
+  const tT1a = acc.loppu - 0.85, tT1b = acc.loppu, tT2a = tA071, tT2b = tA071 + 0.95;
+  // kävely etuperin portaille: matka = X_ALKU -> X_ISTUIN, trapetsiprofiili (loiva alku ja loppu rr, ei äkillisiä vauhdinmuutoksia), jalkasykli = matka / (2 x ASKEL)
+  const tW0 = tT1b, tW1 = tA071, rr = 0.9, matka = X_ALKU - X_ISTUIN, vm = matka / ((tW1 - tW0) - rr);
+  const kulj = (t) => { const u = clamp(t - tW0, 0, tW1 - tW0), Tw = tW1 - tW0; return u < rr ? vm * u * u / (2 * rr) : u > Tw - rr ? matka - vm * (Tw - u) * (Tw - u) / (2 * rr) : vm * (u - rr / 2); };
+  const xH = (t) => X_ALKU - kulj(t);
+  const cEnd = Math.ceil(matka / (2 * ASKEL));
+  const cyc = (t) => cEnd - (xH(t) - X_ISTUIN) / (2 * ASKEL);       // kasvaa ajassa (eteenpäin kävely), päättyy kokonaiseen sykliin = kontakti
   const nopeus = (t) => Math.abs(xH(t + 0.04) - xH(t - 0.04)) / 0.08 / ASKEL;   // askelta / s
+  // suunta ja vartalon kierto ajan funktiona: {s: suunta, m: kaanto-kerroin}
+  const kierto = (t) => {
+    const f1 = (t - tT1a) / (tT1b - tT1a), f2 = (t - tT2a) / (tT2b - tT2a);
+    if (t < tT1a) return { s: 1, m: 1 };
+    if (t < tT1a + 0.9 * (tT1b - tT1a)) return { s: 1, m: lerp(1, -1, smooth(0.15, 0.9, f1)) };
+    if (t < tT2a) return { s: -1, m: 1 };
+    if (t < tT2a + 0.9 * (tT2b - tT2a)) return { s: -1, m: lerp(1, -1, smooth(0.15, 0.9, f2)) };
+    return { s: 1, m: 1 };
+  };
   const UH0 = loppuAsento(S);                            // K19:n piirtämä asento hetkellä kooda_c (sama funktio, ei kopiota)
-  return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tW0, tW1, matka, xH, cyc, nopeus };
+  return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tT1a, tT1b, tT2a, tT2b, tW0, tW1, matka, xH, cyc, nopeus, kierto };
 }
 
 // kamera hahmoon: hahmotason piste (hahmon x, korkeus hk) kuvan paikkaan (fx, fy) zoomilla z (sama projektio kuin K19:n loppukamerassa)
@@ -96,9 +111,9 @@ function kamera(t, S, V) {
   const S0 = kamHahmoon(x, 0, KAM_ALKU.z, KAM_ALKU.fx, KAM_ALKU.fy);
   const S1 = kamHahmoon(x, 0.62, 3.0, 0.4, 0.56);              // kämmenet ja kasvot lähikuvassa
   const S2 = kamHahmoon(x, 0, 2.3, 0.46, 0.975);              // leveämpi, taivasta enemmän
-  const S3 = kamHahmoon(x, 0, 2.3, 0.57, 0.975);              // peruutus: tilaa taakse (vasemmalle)
+  const S3 = kamHahmoon(x, 0, 2.3, 0.57, 0.975);              // kävely vasemmalle: tilaa eteen (vasemmalle)
   const S4 = kamHahmoon(x, 0.34, 3.1, 0.5, 0.64);             // istuva hahmo (K21:n alku)
-  const e01 = smooth(V.acc.t, f.t + 0.2, t), e12 = smooth(f.loppu + 0.3, V.acc.loppu, t), e23 = smooth(V.tW0 - 0.2, V.tW0 + 1.0, t), e34 = smooth(V.tA071 + 0.2, V.tau4.loppu, t);
+  const e01 = smooth(V.acc.t, f.t + 0.2, t), e12 = smooth(f.loppu + 0.3, V.acc.loppu, t), e23 = smooth(V.tT1a, V.tW0 + 0.8, t), e34 = smooth(V.tA071 + 0.2, V.tau4.loppu, t);
   let k = S0;
   for (const [b, e] of [[S1, e01], [S2, e12], [S3, e23], [S4, e34]]) k = { x: lerp(k.x, b.x, e), y: lerp(k.y, b.y, e), z: lz(k.z, b.z, e) };
   return { x: k.x, y: k.y, zoom: k.z, kehys: 0 };
@@ -129,7 +144,7 @@ function asento(t, S, V) {
   const avE = e(f.t + 0.2, f.t + 1.1), avT = e(f.t + 0.55, f.t + 1.45), kamE = e(f.t + 1.1, f.loppu + 0.5), kTt = e(f.t + 1.45, f.loppu + 0.8);
   const kE = lerp(lerp(lerp(2.3, 1, kiri), 4, avE), 3, kamE), kT = lerp(lerp(lerp(2.3, 1, kiri), 4, avT), 3, kTt);
   a.kE = lerp(kE, 0, valu); a.kT = lerp(kT, 0, valu);
-  // peruutus: jalat askeltavat (kavely(sykli), sykli laskee), käsivarret ja pää säilyvät; hidas ja raskas
+  // kävely etuperin: jalat askeltavat (kavely(sykli), sykli kasvaa), käsivarret ja pää säilyvät; raskas
   const liike = smooth(0.08, 0.7, V.nopeus(t));
   if (liike > 0) {
     const w = { ...kavely(V.cyc(t)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
@@ -140,6 +155,7 @@ function asento(t, S, V) {
   // vajoaminen: pudotus_005 .. tauko_004.loppu
   if (istu > 0) a = sekoitaAsento(a, ISTUU, istu);
   a.istuinLaji = 'ei';
+  a.kaanto *= V.kierto(t).m;                  // kääntyminen: kierto kiertyy, suunta vaihtuu T.hahmo.suunta (k05-malli)
   // hengitys (hengitysaika pysähtyy hiljaisuuksissa): K19:n raskas hengitys rauhoittuu (kerroin 1.9 -> 0.9)
   const hen = 0.5 - 0.5 * Math.cos(2 * Math.PI * V.AT.tau(t) / 3.4), raskas = lerp(1.9, 0.9, e(V.acc.t, f.loppu + 1.5));
   a.s2 += 4.4 * hen * raskas;
@@ -197,13 +213,13 @@ function piirra(K, t, S, V) {
     savu: vp * 0.5, tuuli: 0.4 + 0.4 * V.taso(t),
     punainen: (1 - gP) * pv, vihrea: gP * pv * 0.62,        // vihreä valo osittain: talot ja lumi säilyttävät oman värinsä
     verho: { uusi: true, etu: 1, alfa: 1 - sammuu, vaihe: vp * 0.5, laskos, vihrea: gS, korkeus: 1 - 0.85 * kasaan },
-    jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: X_ALKU - 18 }],   // tulojäljet: hän peruuttaa niitä pitkin
+    jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: X_ALKU - 18 }],   // tulojäljet (K19): hän kävelee niitä pitkin takaisin
     hoyry: { tau: V.AT.tau(t), voima: 0.8, pehmea: true },
   };
   const w = -(0.3 + 0.6 * V.taso(t)) * (1 - 0.5 * smooth(V.tP, V.tau4.loppu, t));   // tuuli takaa vasemmalle: tukka ei lyö kasvoille
   // hahmon valo: verho = pehmeä, laaja valo ylhäältä edestä (jako 0.3); verhon sammuttua kuu vasemmalta (selkävalo) ja lämmin kynttiläsävy
   T.hahmo = {
-    x, y: G, D, korkeus: HK, suunta: 1, asento: asento(t, S, V), tuuli: w,
+    x, y: G, D, korkeus: HK, suunta: V.kierto(t).s, asento: asento(t, S, V), tuuli: w,
     varjo: sammuu > 0.001, varjoAlfa: 0.4 * sammuu, kontakti: sammuu,
     savyKohti: [lerp(-1.0, lerp(-0.85, 0.9, 0.92 * (1 - 0.4 * kasaan)), valo), -0.45],
     savyValo: sek(sek('#B4C8EE', '#FFC27A', 0.28 * sammuu), sek('#F0604C', '#B8E070', gP), valo),
