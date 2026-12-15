@@ -648,10 +648,20 @@ function piirra(K, t, S, V) {
     c.strokeStyle = 'rgba(244,247,252,0.9)'; c.lineWidth = 2; c.beginPath(); for (let x = xb; x <= x1; x += 6) (x === xb ? c.moveTo : c.lineTo).call(c, x, lakiY(x) + 0.5 - 2 * sin(x * 2 * PI / L)); c.stroke();
   });
 
+  const sumuKerros = (c, k) => {   // kulkeva tuiskupilvi + sävytys; k = osuus täydestä peitosta
+    ruutuun(c);
+    for (let q = 0; q < 3; q++) {
+      const px = ((((hash(q * 3.7) * 2300 + jp * (420 + 160 * q) - cam.x * 0.4) % 2300) + 2300) % 2300) - 190, py = 380 + 260 * hash(q * 5.1) + 30 * sin(jp * 0.4 + q);
+      const g = c.createRadialGradient(px, py, 20, px, py, 560); g.addColorStop(0, `rgba(228,233,242,${k * 0.3 * myrsky})`); g.addColorStop(1, 'rgba(228,233,242,0)');
+      c.fillStyle = g; c.fillRect(px - 600, py - 600, 1200, 1200);
+    }
+    c.fillStyle = `rgba(190,201,220,${k * (0.02 + 0.07 * myrsky)})`; c.fillRect(0, 0, 1920, 1080);
+  };
   // isot etualan tuiskuvanat ja hiutaleet piirretään hahmon TAKANA (ennen hahmoa): hahmo ei näy läpinäkyvänä (työlista 7.17/1)
   if (voima > 0.02) K.taso(1, (c) => {
     tuiskuvanat(c, V, t, cam, { n: floor(42 * tihe), s: 3, w: 5, len: 380, v: 1500, fall: 90, par: 0.95, alpha: 0.72 * vis, voima });
     isotHiutaleet(c, V, t, cam, voima);
+    sumuKerros(c, 0.78);   // loppu sumusta hahmon taakse
   });
 
   // Kullervo: leikataan hangen pinnasta (jalat uppoavat), ympärille keko ja pölähdys
@@ -684,13 +694,7 @@ function piirra(K, t, S, V) {
   if (voima > 0.02 || myrsky > 0.02) {
     K.taso(1.6, (c) => tuiskuvanat(c, V, t, cam, { n: floor(150 * tihe), s: 2, w: 2.4, len: 150, v: 700, fall: 55, par: 0.5, alpha: 0.7 * vis, voima }));
     K.taso(1, (c) => {
-      ruutuun(c);   // kulkeva tuiskupilvi: näkyvyys vaihtelee
-      for (let k = 0; k < 3; k++) {
-        const px = ((((hash(k * 3.7) * 2300 + jp * (420 + 160 * k) - cam.x * 0.4) % 2300) + 2300) % 2300) - 190, py = 380 + 260 * hash(k * 5.1) + 30 * sin(jp * 0.4 + k);
-        const g = c.createRadialGradient(px, py, 20, px, py, 560); g.addColorStop(0, `rgba(228,233,242,${0.3 * myrsky})`); g.addColorStop(1, 'rgba(228,233,242,0)');
-        c.fillStyle = g; c.fillRect(px - 600, py - 600, 1200, 1200);
-      }
-      c.fillStyle = `rgba(190,201,220,${0.02 + 0.07 * myrsky})`; c.fillRect(0, 0, 1920, 1080);
+      sumuKerros(c, 0.22);   // hahmon päällä vain 22 % pilvestä ja sävytyksestä
     });
   }
 }
