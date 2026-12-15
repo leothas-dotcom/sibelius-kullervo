@@ -39,7 +39,7 @@
 //   T3:n ovi sulkeutuu iskussa kiinni; lumi putoaa räystäältä | aksentti_A_051                            | ovi 0.5 s ennen; lumi painovoima 2.2 s
 //   hän vaipuu oven eteen: kädet, pää                      | fermaatti_042 .. +0.9 / 1.0 s                | 1c
 //   kortti taskuun (TOIMINNOT.korttiTaskuun, vaihe 0..1)    | aksentti_B_235 .. aksentti_B_236 (+-0.15 s)  | 1.1 s
-//   hän nostaa käden koputtamaan T3:n oveen ja jättää sen kesken | fermaatti_042.alku .. loppu - 1.4 s   | nosto 0.9 s, lasku 1.0 s
+//   vapaa käsi kurottaa T3:n oveen, kämmen osuu litteänä (IK, kontakti 0 px) | aksentti_A_051 - 0.45 .. + 0.15 | quintic; pysyy puussa; liuku alas fermaatti_042.loppu - 3.3 .. - 1.0, irtoaa - 1.0 .. - 0.05
 //   hän koputtaa (nyrkki oveen), postiluukku kolahtaa       | aksentti_A_052                               | 0.3 s vastaliike, 0.35 s jälkeen; luukku 0.5 s
 //   polvet maahan / kantapäille / pää alas                  | aksentti_B_237 / _238 / _239                 | 0.7 / 0.7 / 0.9 s
 //   kämmen oveen / otsa oveen / käsi liukuu alas           | hiljaisuus_002 / _003 / _004                 | kukin päättyy hiljaisuuden alkuun, inertia
@@ -186,7 +186,7 @@ function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 r
   l = lerp(l, 0.1, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
   return l;
 }
-function asento(t, V, S) {
+function asento(t, V, S, OK) {
   const v = V.nopeus(t);
   const liike = smooth(0.04, 0.35, v);                                    // vasta lähes pysähtyneenä siirrytään seisoma-asentoon (jalat eivät liu'u kävellessä)
   const cyc = V.stepN(t) / 2;                                              // askelvaihe = askelmäärä (kontakti = kokonaisluku)
@@ -214,17 +214,18 @@ function asento(t, V, S) {
     const vaihe = clamp((t - V.pocket[0]) / (V.pocket[1] - V.pocket[0]), 0, 1);
     a = TOIMINNOT.korttiTaskuun({ ...a, ikE: [0, 0, 0, 0], kE: walk.kE, kortti: 0 }, vaihe, { pito: kp.ikE, kulma: 26 + 10 * lift });
   }
-  // T3: käsi koholla koputtamaan, jää kesken (fermaatti_042)
+  // T3: vapaa käsi kurottaa sulkeutuvaa ovea kohti, kämmen osuu litteänä oven lehteen (A_051 + 0.15 s), pysyy puussa koko fermaatti_042:n,
+  //     liukuu ovea pitkin alas (f42.loppu - 3.0 .. - 1.2) ja irtoaa (- 1.0 .. - 0.05); IK-kohde on oven pinnassa (OK = ruutukoordinaateista laskettu, kontakti 0 px)
   const f = V.f42;
-  const ovi = smooth(f.alku - 0.2, f.alku + 0.7, t) * (1 - smooth(f.loppu - 1.5, f.loppu - 0.6, t));
   // T4: koputus
   const valmis = smooth(V.tA052 - 1.5, V.tA052 - 0.7, t);
   const rap = S.ennakoi([V.tA052], t, { ennen: 0.3, jalkeen: 0.35, muoto: 'kosini' });
   const pito = smooth(V.tA052 + 0.35, V.tA052 + 0.7, t);
-  let olka = lerp(walk.vT[0], 80, ovi), kyn = lerp(walk.vT[1], 34 + 6 * Math.sin(2 * Math.PI * smooth(f.alku + 0.7, f.alku + 2.4, t)), ovi), ran = lerp(walk.vT[2], 0, ovi);
-  olka = lerp(olka, lerp(66, 90, rap), valmis); kyn = lerp(kyn, lerp(80, 6, rap), valmis); ran = lerp(ran, 0, valmis);
+  const palmW = s5(V.tA051 - 0.45, V.tA051 + 0.15, t) * (1 - s5(f.loppu - 1.0, f.loppu - 0.05, t));   // 0 = vapaa käsi kävelyssä .. 1 = kämmen oven pinnassa
+  const olka = lerp(walk.vT[0], 66, valmis), kyn = lerp(walk.vT[1], lerp(80, 6, rap), valmis), ran = lerp(walk.vT[2], 0, valmis);
   a.vT = [olka, kyn, ran];
-  a.kT = lerp(walk.kT, 1, Math.max(ovi, valmis));
+  if (palmW > 0 && OK) a.ikT = [OK.x, OK.y, OK.ang, palmW];
+  a.kT = lerp(lerp(walk.kT, 5, smooth(0, 0.6, palmW) * (1 - valmis)), 1, valmis);
   a.s1 += 6 * rap + 4 * pito * valmis;
   a.paa += 6 * rap - 4 * pito * (1 - smooth(V.tB1, V.tB1 + 0.5, t));
   // 1c: kädet valahtavat, pää painuu (fermaatti_042)
@@ -519,6 +520,14 @@ function lumisade(K, t, V) {
   });
 }
 
+// T3:n oven pinta hahmon IK-koordinaateissa (pään mittoja hahmon origosta; ruutukoordinaateista, joten parallaksi ja kamera huomioitu: kontakti 0 px)
+function ovenKohde(K, t, V) {
+  const f = V.f42, ph = K.nakyma(V.xH(t), GROUND, HAHMO.D), Hs = (HK / 7.5) * ph[2];
+  const slide = s5(f.loppu - 3.3, f.loppu - 1.0, t);                 // käsi liukuu ovea pitkin alas
+  const yw = VR - KIVI - 150 * lerp(0.6, 0.34, slide), pd = K.nakyma(lerp(936, 952, slide), yw, 1.0);   // oven lehti: x 913..977, korkeus 150
+  return { x: (pd[0] - ph[0]) / Hs, y: (ph[1] - pd[1]) / Hs, ang: lerp(150, 125, slide) };
+}
+
 function piirra(K, t, S, V) {
   const cam = kamera(t, S, V);
   lumisade(K, t, V);
@@ -535,7 +544,7 @@ function piirra(K, t, S, V) {
   const lahi = clamp((cam.zoom - 2.6) / 2.2, 0, 1);
   const w = clamp(0.5 * (0.3 + 0.5 * V.taso(t)) - 0.5 * clamp(V.nopeus(t) / 2.0, 0, 1.2), -1, 1);   // tuuli (sama kanava kuin lumi, lippu, savu: oikealle) miinus kävelyn vastatuuli
   T.hahmo = {
-    x: V.xH(t), y: GROUND, D: HAHMO.D, korkeus: HK, suunta: V.dir(t), asento: asento(t, V, S),
+    x: V.xH(t), y: GROUND, D: HAHMO.D, korkeus: HK, suunta: V.dir(t), asento: asento(t, V, S, ovenKohde(K, t, V)),
     kontakti: 0,                                    // ei tummaa ellipsiä jalkojen alle (13b): varjo vain nimetystä valonlähteestä (kuu / lyhty) heittovarjona
     korttiKuva: korttiKuvaKehoon({ valittu: 0, kaydyt: [1, 2, 3, 4, 5, 6, 7], kuluma: 0.7, vari: 'talvi' }),
     tuuli: w, tuuliTukka: w, tuuliHelma: w, tuuliEdesta: 0,
