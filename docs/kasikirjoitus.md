@@ -292,3 +292,76 @@ Viimeinen sointu: lapsen ikkuna jää palamaan. HYVÄKSYTTY perusta (`runs/kortt
 Järvi-Suomi ja Saimaa, laituri ja soutuvene, Punkaharjun harjutie, juna ja pieni asema, savusauna ja löyly, saunapuut, Lapin tunturi ja
 ruska, porot, kaamos, ikikuusikko ja pöllö, aapasuo ja pitkospuut, laulujoutsenet, ensilumi, jää ja avanto, puutalokatu, siniristilippu,
 itsenäisyyspäivän kaksi kynttilää, revontulet.
+
+## 6. Koko elokuvan taso v4: ydin, tunnekaari, leikkaukset, toistuvat aiheet
+**TILA: OHJAAJAN EHDOTUS 15.12.2026, KRIITIKOLLA. Ei vielä sitova; tuottaja merkitsee päätöksen tähän.** Toimeksianto: `tuotanto.md` P52 ja "Tuottajan suunta v4".
+
+### 6.1 Ydin
+*Poika, jossa on enemmän voimaa kuin maailma kestää, kantaa korttia halki Suomen ehtiäkseen kotiin 6.12.; matkalla hän oppii pitämään kiinni rikkomatta, ja kun koti on pimeä, hän jättää viestin eikä riko mitään.*
+Matka ei ole juoni vaan luonnekuva kuvina (sonaattimuoto: esittely näyttää hänen puolensa, kehittely vie ne, kertaus toistaa samat kuvat muuttuneina, kooda on kohtalo).
+**HALU:** päästä kotiin; katsoja ymmärtää sen K01:ssä (`accelerando_001`: kortti lasketaan, järvi aukeaa, katse kotiin päin). **TARVE:** pitää rikkomatta ja päästää irti; katsoja ymmärtää sen K13:ssa (`tasanne_021`: hiutale kämmenellä), kun K06 on näyttänyt vastakohdan.
+**Käänteet:** K01 `accelerando_001` lähtö · K06 `aksentti_A_006–007` kaikki hajoaa käsissä · K07 `pudotus_002` ylpeys saa vastauksen · K08 `subito_f_006` kortti revitään kädestä · K11 `aksentti_A_033` maailma ei auta · K13 `tasanne_021` ensimmäinen varovainen ote (K14 `subito_f_020`: hän unohtaa sen) · K18 `aksentti_A_052` pimeä ikkuna · K20 `accelerando_013` nyrkit auki · K21 viesti ja lähtö.
+**Neljä korjausta isoon kuvaan:**
+1. Koti on poissa kuvasta K01:n jälkeen → kaukainen lämmin piste (6.4, aihe 1).
+2. K08–K12 on passiivinen (hänelle tapahtuu, tarve ei kasva) → jokaisen kohtauksen viimeinen ele on edellistä hellempi ote (aihe 2).
+3. K13 opettaa pehmeyden, mutta K14–K15 on "kovettunut" → ristiriita tehdään tarkoitukselliseksi: K14:n alussa hän vilkaisee kämmentään ja sulkee sen nyrkkiin; K16 muistuttaa; K17:ssä ote on jo varovainen.
+4. K19: nyrkki aitaan rikkoisi ytimen "ei riko" → aita kestää, vain lumi putoaa; hän katsoo kättään, ja K20 avaa saman käden.
+
+### 6.2 Tunnekaari
+Joka kohtauksessa: NÄKEE (katse) → AJATTELEE (ilme vaihtuu 0,5–0,8 s ennen tekoa) → TEKEE → REAGOI. ⚠ = ei välity vedos 4:ssä (kriitikkokierros, `tuotanto.md`).
+| K | tunne alussa → lopussa | miten näkyy | voima 1–5 | valo ja väri |
+|---|---|---|---|---|
+| 01 | odotus → päätös | vain kädet: peukalo puristaa, tuuli nykäisee, kortti alas | 2 | heinäkuun kulta ja sininen |
+| 02 | kaipuu → uhma ja ilo | katsoo veneen perään, hartiat painuvat, kortti taskuun, leuka ylös, nauraa aallolle | 3 | valo kirkastuu oboiden kohdalla |
+| 03 | huoleton ilo | hymy, kädet irti tangosta ⚠ 57–61 jäykkä T: kyynärpäät taipuneina, kädet löysät | 3 | kulta ja vihreä, pitkät varjot |
+| 04 | kärsimättömyys → yksinäisyys | kääntää kortin, nukahtaa, säpsähtää; tyhjällä laiturilla pieni | 2 | elokuun vihreä ilta, kylmenee |
+| 05 | ujous → kiitollisuus | välttää katsetta, laulaa, ottaa pyyhkeen varovasti ⚠ 91–93 pesu ilmassa | 2 | lämmin ikkuna, kylmä vesi |
+| 06 | into → häpeä | hymy, sitten tynkä silmien tasalle, polvillaan ⚠ 122–129 ele liian pieni | 4 | lämpö sammuu, aamun harmaa |
+| 07 | ylpeys → säpsähdys | leveä asento, huuto ⚠ 182–189 käsi lanteella 7 s | 5 | ruskan okra, yksi valolaikku joka sammuu |
+| 08 | hätä → ahdistunut helpotus | kurottaa, kaatuu, hiipii, painaa kortin rintaan ⚠ 196–197 kurottaa tyhjään | 4 | kaamoksen sininen, viimeinen jälkivalo |
+| 09 | varovaisuus → eksyminen | jalka ilmassa, kuuntelee, runko murtuu, päästää irti hitaasti ⚠ 229–232 käsi ja lamppu | 3 | musta ja sininen, keila ainoa lämmin |
+| 10 | keskittyvä sitkeys | koettaa lankkua, putoaa, nousee ilmeettä ⚠ 297–299 ellipsi | 3 | harmaansininen, peilaus lampareissa |
+| 11 | toivo → tyyni pettymys | nostaa käden, käsi laskee hitaasti, leuka tiukka | 3 | marraskuun harmaa, lampun lämmin kehä |
+| 12 | kaipuu → levottomuus | juoksu, pysähtyy rantaan, katsoo perään ⚠ 355 kamera työntyy | 4 | persikka horisontissa, muu sininen, joutsenet ainoa valkoinen |
+| 13 | rauha → havahtuminen | hymy hiutaleelle, kämmen ojossa, käsi vetäytyy ⚠ 405–410 ellipsi | 1 | valkokulta, hiljaisin kuva |
+| 14 | varmuus → uhkarohkeus | vilkaisee kämmentä, koettaa kantapäällä ⚠ 421–424 koetus ei erotu | 3 | jään sininen ja roosa, matala aurinko |
+| 15 | kovuus | kumarassa, kaatuu, nousee ⚠ pyryviivat hahmon yli | 4 | harmaansininen, vastarannan lämmin valo |
+| 16 | yksinäisyys → lämpö | kantaa halot varoen, tikku sammuu kahdesti, liekki kasvoille ⚠ 484 halot jo sylissä, 530– ei ulostuloa | 2 | musta ja oranssi tuli, sininen hanki |
+| 17 | sitkeys → voitto | polvi, kyyry, täysi asento ⚠ 596–603 läpinäkyvä, 610–614 nyrkki yli 4 s | 4 | violetti ja roosa, kaupungin kultapisteet |
+| 18 | toivo → romahdus | juoksu, vertaa taloa, koputtaa, vajoaa portaille ⚠ 639–642 kämmen ei osu | 4 | sininen hämärä, keltaiset ikkunat; kortin talo pimeä, ei savua |
+| 19 | murhe → raivo | nousee portaalta, nyrkki aitaan (aita kestää), kasvot ylös ⚠ 673–680 istuu 6 s, 699 isku ilmaan | 5 | punainen #BA2B28 valona |
+| 20 | tyhjyys → hyväksyntä | avaa nyrkit, katsoo käsiään | 2 | kellanvihreä #A6E878 valuu |
+| 21 | suru → rauha | ottaa kortin, kirjoittaa, luukku, kääntyy ⚠ kirjoitus ei näy | 1 | sininen yö, kynttilät, lapsen ikkuna |
+
+### 6.3 Leikkaukset ja nivoutuminen
+**Kulkusuunta:** kotiin päin on ruudulla OIKEALLE (koti aina oikealla horisontissa). Suunta saa kääntyä vain: K08 (kortti lentää vasemmalle, hän perässä), K12 (joutsenet lentävät vasemmalle etelään, hän katsoo perään), K21 (hän lähtee vasemmalle). K11: auto ajaa oikealle ja jättää hänet. *Tarkistettava vedos 4:stä, mihin suuntaan hän nyt kulkee kussakin kohtauksessa.*
+**Kortin paikka kohtauksen lopussa (= seuraavan alussa):** K01 kädessä alhaalla · K02–K06 povitasku (K04: pano näytetään, ei ikkunalaudan alle) · K07 koholla kädessä = K08:n alku · K08 takin sisään rintaa vasten (näytetään) · K09–K12 povitasku (kastuu taskussa K10) · K13 pienenä kädessä (otto näytetään) · K14 povitaskuun ennen jäälle astumista · K15 povitasku · K16 povitasku · K17 kädessä · K18 kädessä · K19 povitaskuun ennen nousua · K20 povitasku · K21 otetaan taskusta, jää luukkuun.
+| raja (cue) | laji | lähtevä ele → saapuva ele | mikä kantaa |
+|---|---|---|---|
+| 01→02 `paateema_0` | kamera jatkaa | kortti alas, katse järvelle → hän nostaa käden huitoon laiturilla | kortti kädessä, mainingit |
+| 02→03 `t01` | kova leikkaus liikkeen päälle | tarttuu tankoon, jalka polkimelle → ensimmäinen polkaisu `aksentti_A_003` | pyörä, valon suunta |
+| 03→04 `siirtyma1` | match cut muodolla | nojaa pyörän koivuun, ottaa repun → tien valkoinen viiva muuttuu kiskoiksi, hän ikkunassa | viiva; pyörä jää näkyvästi |
+| 04→05 `t02` | match cut: asemalaituri → järvilaituri | kävelee laiturin päähän → sama kävely puulaiturilla | vaakaviiva; heinä → kaisla värisee |
+| 05→06 `t03` | kova leikkaus iskuun | laskee pyyhkeen, katsoo halkopinoa → nostaa halon pölkylle | katse; kirves näkyy jo K05:n taustalla |
+| 06→07 `paatos` | häivytys valon kautta | asettaa airot, lähtee, katse ylös → sama katse tunturin laelle | aamuvalo, katseen suunta |
+| 07→08 `pudotus_002` | häivytys valon kautta (aurinko → sininen) | kortti koholla, huuto → sama käsi, tuuli repii kortin | käsi ja kortti samassa kohdassa |
+| 08→09 `cresc_kaari_004` | häivytys pimeyden kautta | painaa kortin rintaan, ottaa lampun repusta → lamppu syttyy | rintakäsi; metsänrajan varjo |
+| 09→10 `cresc_kaari_005` | match cut: pisara → rengas | päästää rungosta, keila alas → keila ensimmäiselle lankulle | pisara naavasta → rengas lampareessa |
+| 10→11 `dim_aalto_025` | häivytys rännän kautta | nousee suosta, käsi povitaskulle → sama käsi, kävelee tielle | käsi taskulla |
+| 11→12 `matala_sisaan_012` | kamera jatkaa | kävelee pois, auton valot katoavat → nostaa katseen: joutsenet | leuka alas → katse ylös |
+| 12→13 `aksentti_A_039` | kamera jatkaa, sama sommitelma | seisoo lammella, katsoo viimeistä joutsenta → sama lampi, aurinko murtautuu | sama kulma; etuala lämpenee 3 s (ei ilta → päivä -hyppyä) |
+| 13→14 `subito_f_020` | kova leikkaus + match cut kämmen | nousee, kortti kädessä → K01:n järvi jäässä | kämmen, sama kuvakulma kuin K01 |
+| 14→15 `t11` | kova leikkaus liikkeen päälle | askel jäälle, säröviiva → sama jalka, pyry | särö jatkuu etualalla; hiutaleet tihenevät viimeisen sekunnin |
+| 15→16 `kertaus_b` | häivytys: lumi → höyry | kämmen saunan oven vetimessä → sama kämmen sisältä, ovi sulkeutuu | ovi ja käsi |
+| 16→17 `tasanne_ff_004` | kamera jatkaa oven kautta | astuu ulos, valo oven läpi → sama ovi ulkoa, hän pienenä | oven valo hangella |
+| 17→18 `t14` | häivytys valon kautta | käsi koholla, kaupungin pisteet → käsi avautuu, kortti kädessä, ikkunat | pisteet → kynttiläikkunat |
+| 18→19 `subito_f_024` | kova leikkaus yhteen elementtiin | vajoaa portaille → sama sommitelma, punainen nousee horisontista | sama asento; taivas nousee (ei koko ruudun palkkia) |
+| 19→20 `kooda_c` | häivytys valon kautta | leveä asento, nyrkki → sama asento, nyrkit aukeavat | asento ja kädet; punainen → kellanvihreä |
+| 20→21 `hiljaisuus_008` | häivytys pimeyden kautta | verho sammuu, kädet auki → yö, ottaa kortin taskusta | ei 0,5 s:n istuutumista: polvistuu vaiheittain |
+
+### 6.4 Toistuvat aiheet
+1. **Kaukainen lämmin piste kotiin päin** (ikkuna, kynttilät, savu): K02, K05, K07, K11, K15, K16, K17 (kaupunki), K18, K21; K08–K10:ssä poissa (hän on yksin). Noin 1 % kuvasta, aina fyysinen lähde (ei hehkua ilman lähdettä).
+2. **Käden ote: puristus → varovainen → avoin kämmen:** K01 peukalo, K06 kirves, K09 runko, K13 hiutale, K16 halot, K19 nyrkki (aita kestää), K20 kämmenet, K21 luukku. Käytännön eleinä, ei symboleina.
+3. **Peilisommitelmat** K01↔K14, K02↔K15, K05↔K16, K07↔K17: sama kamerakulma ja horisontti, yksi ero, ja ero on hänessä.
+4. **Savu ja höyry = elämä:** piipun savu K05, K16 (syttyy), K18 (kortin talossa ei savua), hengitys talvella; pysähtyy hiljaisuuksissa K18 ja K21.
+Jälkeen jäänyt joutsen K12–K13 säilyy; ei lisätä myöhempiin kohtauksiin.
