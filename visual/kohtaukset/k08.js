@@ -111,6 +111,23 @@ function juoksu(v) {
   return sekoitaAsento(avain(i), avain(i + 1), f);
 }
 
+// K07:n loppuasento (K07 piirra: leveasti -> tuulessa-yläruumis, askelten loppupaikat E 2.65 / T 3.45, jalatMaahan, korttiTaskuun vaihe 0 nostettuna pitoon)
+// = K08:n ensimmäinen ruutu. Hahmon x = LAKI.x + 10 = 1250 (K07 REITTI.x1 - hip * PH).
+function k07Loppu() {
+  const E = 2.65, Tt = 3.45, hip = (E + Tt) / 2 - 0.025, fE = E - hip, fT = Tt - hip, R = ASENNOT.tuulessa;
+  const a = { ...ASENNOT.leveasti, jE: [fE, 0.28, 0], jT: [fT, 0.28, 0] }, sw = (fE - fT) / 2.25 - 1;
+  for (const k of ['s1', 's2', 'kaula', 'paa', 'olkaEteen', 'kE', 'kT']) a[k] = R[k];
+  a.vE = [R.vE[0] - 7 * sw, R.vE[1], R.vE[2]]; a.vT = [R.vT[0] + 7 * sw, R.vT[1], R.vT[2]];
+  const x = 1250, y0 = lakiY(x);
+  for (const k of ['jE', 'jT']) { const j = a[k]; a[k] = [j[0], j[1] + clamp((y0 - lakiY(x - j[0] * PH)) / PH, -0.6, 0.6), j[2]]; }
+  const d = TOIMINNOT.korttiTaskuun(a, 0).ikE;
+  const b = { ...TOIMINNOT.korttiTaskuun(a, 0, { pito: [d[0] + 0.2, d[1] + 0.9, 120] }) };
+  for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) b[k] = a[k];
+  b.paa -= 9; b.kortti = 0;
+  return b;
+}
+const sekoitaTaul = (x, y, k) => (Array.isArray(x) ? x.map((v, i) => lerp(v, y[i], k)) : lerp(x, y, k));
+
 // ---------------- apurit ----------------
 function pchip(pts) {   // monotoninen kuutiointerpolaatio, päät levossa; peräkkäiset samat arvot = pysähdys
   const n = pts.length, h = [], d = [], m = new Array(n).fill(0);
@@ -229,6 +246,7 @@ function valmistele(S) {
   const V = { runW, T, A, tuuliH, tuuliV, tuike, henki, matala, puhal, calmSoft, wall, pf, ws, Xw, Yw, wsT, hx, nop, psi, flip0, flip1, mag,
     kayra: { x0: 0, y0: 0 } };
   // ---- kortin kädessä-paikka kohdan f_006 hetkellä: sama rigi pienelle piirtopinnalle ----
+  V.endA = k07Loppu();
   V.hand0 = { dx: -29, dy: -127 };
   try {
     const cv = new OffscreenCanvas(40, 40), cx = cv.getContext('2d');
@@ -431,11 +449,17 @@ function heroAsento(t, V, S, kt, opt = {}) {
   const lev = { ...ASENNOT.leveasti, paa: ASENNOT.leveasti.paa - 9 };
   const e1 = smooth(T.tP + 0.2, T.tP + 1.2, t);
   let base = sekoitaAsento(lev, { ...ASENNOT.tuulessa }, e1);
+  // alku = K07:n loppuasento (sama jalkojen paikka, kortti nostettuna kädessä); käsi laskee kortin rinnalle suojaan hold-asentoon (hh) pehmeästi
+  const aE = V.endA, sA = 1 - smooth(T.tP + 1.0, T.tP + 1.4, t);   // yläruumis: K07:n loppu -> hold (hh, tP+0.4..1.4) suoraan, ei väliasentoa
+  if (sA > 0.001) base = sekoitaAsento(base, aE, sA);
   const gait = sekoitaAsento(kavely(psi), juoksu(psi), V.runW(t));
   let a = sekoitaAsento(base, gait, smooth(6, 30, spd));
+  { const kl = 1 - smooth(f[0] + 0.3, f[0] + 0.9, t);   // seisoessa jalat pysyvät K07:n loppuasennossa (ei liukumista); juoksu alkaa f_006 + 0.5
+    if (kl > 0.001) for (const k of ['lx', 'ly', 'lk', 'jE', 'jT']) a[k] = sekoitaTaul(a[k], aE[k], kl); }
   // pää katsoo auringon putoamisen, sitten alas
   a.paa += 9 * smooth(T.tP, T.tP + 0.8, t);
   // kortti taskusta rintaan (hold-asento: kädet ja ylävartalo, jalat pohjasta)
+  a.kortti = 0;
   const hold = TOIMINNOT.kortti(smooth(T.tP + 0.4, T.tP + 1.4, t));
   const hh = smooth(T.tP + 0.4, T.tP + 1.4, t) * (1 - smooth(f[0] + 0.35, f[0] + 1.05, t));   // käsi jää ilmaan sormet auki, laskee vasta sitten (ei pudota kättä irtoamisen aikana)
   if (hh > 0.001) {
@@ -729,7 +753,7 @@ function piirra(K, t, S, V) {
     const sx = (px) => px;   // litteä käännös: otteet on jo mapattu tason koordinaatteihin
     if (t < T.tRel || (kt.tila === 'kasi')) {
       if (ote) {
-        const kor = smooth(T.tP + 0.3, T.tP + 0.9, t);
+        const kor = 1;   // kortti on kädessä jo ensimmäisessä ruudussa (K07:n loppu), ei ilmesty
         k.x = ote.E[0] + h.suunta * 5; k.y = ote.E[1] - 7; k.rho = 0.25 * h.suunta * -1; k.sq = 1;
         k.scaleIn = kor;
         if (kor > 0.01) { c.save(); c.translate(k.x, k.y); c.scale(kor, kor); c.translate(-k.x, -k.y); korttiPiirto(c, k); c.restore(); }
