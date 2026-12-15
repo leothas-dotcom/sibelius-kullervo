@@ -1772,3 +1772,9 @@ Tuottajan päätös: käden asento annetaan kolmiulotteisena suhteessa kasvoihin
 - "Niin vähän ylemmäksi vaan"
 
 Tuottajan päätös: tähystys takaisin oikealle kädelle (lähikäsi), nostettu kulmakarvan korkeudelle. Huutoon ei kosketa. Kaukokäden versio hylätty (käsi näytti menevän pään läpi).
+
+### P60 (Niko 15.12.2026, sanatarkasti)
+- "Noniin nyt alkaa olla. Tällä tasolla kaikki eleet? EIkö niin. Jatka"
+
+Tehty: korva, puhallus kämmeneltä, käsiin puhallus ja pää käsiin siirretty samaan järjestelmään (`kasi3D`: kämmenen suunta ja sormien suunta kasvoihin nähden). Käden muoto vaihtuu nyt suoraan muodosta toiseen (`km`-painot): nousun välivaiheessa käsi ei enää käy nyrkissä. Kaikki 60 asentoa renderöity ja katsottu koosteina: mikään ei hajonnut.
+Auki: esine-asennon kaukokäsi; nyrkit koholla; korttiTaskuun istuen (käsi ilmassa); välivaiheet katsottu vain viidestä kasvoeleestä; kohtauksia ei ole renderöity uudella rigillä; KEHO_ASENNOT.md päivittämättä.
