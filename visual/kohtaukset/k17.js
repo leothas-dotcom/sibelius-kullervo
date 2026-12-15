@@ -648,6 +648,12 @@ function piirra(K, t, S, V) {
     c.strokeStyle = 'rgba(244,247,252,0.9)'; c.lineWidth = 2; c.beginPath(); for (let x = xb; x <= x1; x += 6) (x === xb ? c.moveTo : c.lineTo).call(c, x, lakiY(x) + 0.5 - 2 * sin(x * 2 * PI / L)); c.stroke();
   });
 
+  // isot etualan tuiskuvanat ja hiutaleet piirretään hahmon TAKANA (ennen hahmoa): hahmo ei näy läpinäkyvänä (työlista 7.17/1)
+  if (voima > 0.02) K.taso(1, (c) => {
+    tuiskuvanat(c, V, t, cam, { n: floor(42 * tihe), s: 3, w: 5, len: 380, v: 1500, fall: 90, par: 0.95, alpha: 0.72 * vis, voima });
+    isotHiutaleet(c, V, t, cam, voima);
+  });
+
   // Kullervo: leikataan hangen pinnasta (jalat uppoavat), ympärille keko ja pölähdys
   K.taso(1, (c, KK) => {
     const w = (d) => clamp((0.4 + 0.6 * (0.45 + 0.55 * V.myrsky(t - d)) * (1 - 0.7 * avaus)) * seina, 0, 1);
@@ -678,8 +684,6 @@ function piirra(K, t, S, V) {
   if (voima > 0.02 || myrsky > 0.02) {
     K.taso(1.6, (c) => tuiskuvanat(c, V, t, cam, { n: floor(150 * tihe), s: 2, w: 2.4, len: 150, v: 700, fall: 55, par: 0.5, alpha: 0.7 * vis, voima }));
     K.taso(1, (c) => {
-      tuiskuvanat(c, V, t, cam, { n: floor(42 * tihe), s: 3, w: 5, len: 380, v: 1500, fall: 90, par: 0.95, alpha: 0.72 * vis, voima });
-      isotHiutaleet(c, V, t, cam, voima);
       ruutuun(c);   // kulkeva tuiskupilvi: näkyvyys vaihtelee
       for (let k = 0; k < 3; k++) {
         const px = ((((hash(k * 3.7) * 2300 + jp * (420 + 160 * k) - cam.x * 0.4) % 2300) + 2300) % 2300) - 190, py = 380 + 260 * hash(k * 5.1) + 30 * sin(jp * 0.4 + k);
