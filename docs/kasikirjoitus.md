@@ -294,7 +294,37 @@ ruska, porot, kaamos, ikikuusikko ja pöllö, aapasuo ja pitkospuut, laulujoutse
 itsenäisyyspäivän kaksi kynttilää, revontulet.
 
 ## 6. Koko elokuvan taso v4: ydin, tunnekaari, leikkaukset, toistuvat aiheet
-**TILA: OHJAAJAN EHDOTUS 15.12.2026, KRIITIKOLLA. Ei vielä sitova; tuottaja merkitsee päätöksen tähän.** Toimeksianto: `tuotanto.md` P52 ja "Tuottajan suunta v4".
+**TILA: SITOVA (tuottajan päätös 15.12.2026 ohjaajan ehdotuksen ja kriitikon arvion jälkeen).** Toimeksianto: `tuotanto.md` P52 ja "Tuottajan suunta v4". Kriitikon todisteet: `runs/kortti/v4/kr5/`.
+
+### 6.0 Tuottajan päätös (VOITTAA alla olevat kohdat 6.1–6.4, jos ne ovat ristiriidassa)
+1. **Ydinlause:** *Poika, jossa on enemmän voimaa kuin maailma kestää, kantaa korttia halki Suomen ehtiäkseen kotiin 6.12.; matkalla hän alkaa oppia pitämään kiinni rikkomatta, ja kun koti on pimeä, hän ei riko mitään, jättää viestin ja lähtee.* Loppu ei ole sovinto: musiikki hiljenee avoimeen sointuun ja 8,7 s:n hiljaisuuteen (kuunteluopas §8). K21:n tunne on **suru → hiljainen luopuminen**; ainoa lohtu on lapsen ikkuna, joka jää palamaan.
+2. **Kulkusuunta: kotiin päin = OIKEALLE.** Vedos 4:ssä 10 kohtausta kulkee jo oikealle ja 7 vasemmalle. Vasemmalle kulkevat K02, K07, K13, K14, K15 ja K17 käännetään **koko kohtauksen peilauksella aikajanan tasolla** (yksi kytkin per kohtaus, ei uudelleenpiirtoa; KOE ensin yhdellä kohtauksella, tuottaja katsoo; peruttavissa). Parit K02↔K15 ja K07↔K17 kääntyvät yhdessä. K04 (juna, kortin "6.12.") EI käännetä. K11:n loppukävely oikealle (auto ajaa vasemmalle, hän toiseen suuntaan). K06:n viimeiset sekunnit ja K05:n loppukatse oikealle. K12:n joutsenten lentosuunta ja K21:n lähtösuunta ratkaistaan vasta, kun peilauskoe on nähty (K21 on hyväksytty perusta: ei muuteta nyt). **Kohtausohjaajat kirjoittavat suunnat sanoilla "kotiin päin" ja "poispäin", eivät "vasen/oikea".**
+3. **Tunnekaaren voimakkuudet musiikin mukaan:** K18 = 1–2 (hiljainen romahdus: pp ja osan pisin lähes-hiljaisuus 18 s), K11 = 2 (pianissimo), K03, K15 ja K17 huipussaan 5, K16 kasvaa koko ajan kohti K17:ää, K20: hiljainen ele fff:n päällä TARKOITUKSELLA. Kohtauksissa, joissa hän on pieni tai varjossa (K04 loppu, K09, K10, K12 alku, K15 alku, K17 alku), tunne näytetään koko vartalon asennolla ja yhdellä puolikuvalla.
+4. **Kaukainen lämmin piste vain siellä, missä valolla on luonnollinen lähde:** K05 (saunan ja talon ikkuna), K15 (vastarannan mökki, on jo: vahvistetaan), K16 (ikkuna, kun tuli syttyy), K17 (kaupungin valot), K18 ja K21 (kynttiläikkunat). Ei kahta kynttilää muualla; K11:ssä korttia ei näytetä lähikuvassa (3.2a).
+5. **Tarve näkyy toistuvana eleenä:** K16:ssa hän käsittelee samoja esineitä kuin K06:ssa (halot, pino), nyt varoen ja ehjin tuloksin. K05:n kahden käden ottoele (pyyhe) toistuu K21:ssä, kun hän antaa kortin luukkuun. K02 (vene), K12 (joutsenet) ja K21 (lapsi katsoo häntä) ovat "katsotaan perään" -kolmikko: K21:n loppukuva sommitellaan kuten K12:n loppu.
+6. **Leikkaukset, muutokset taulukkoon 6.3:**
+   - 01→02: K01:n lopun valo ja auringon paikka sovitetaan K02:n alkuun.
+   - 02→03: toimii, kun K02 on peilattu (pyörä osoittaa kotiin päin).
+   - 03→04: pyörän jättö ja repun otto K03:n lopussa (`fermaatti_002`:n jälkeen on tilaa); tien viivan ja kiskon korkeus sovitetaan.
+   - 04→05: ei kävelyä K04:n lopussa (Niko P37); rajan kantaa vaakaviiva (asemalaiturin reuna → järvilaituri) ja värisevä heinä → kaisla.
+   - 05→06: EI kovaa leikkausta iskuun (rajalla on fermaatti, isku `aksentti_A_006` on K06:n sisällä): pehmeä leikkaus; K05:n loppukuvassa näkyy halkopino ja kirves pölkyssä, ja hän katsoo niihin.
+   - 06→07: häivytys lyhyt (alle 0,6 s) ja elementin kautta (aamusumu), ei koko ruudun valopesua.
+   - 07→08: toimii jo; K07:n loppuun kortin otto taskusta.
+   - 08→09: lampun otto repusta `fermaatti_012`:n aikana; lamppu ei ole päässä ennen sitä.
+   - 09→10: pisaran ja renkaan paikka samaan kuvakohtaan.
+   - 10→11: räntä alkaa K10:n viimeisinä sekunteina; käsi povitaskulle.
+   - 11→12: toimii, kun K11:n loppukävely on kotiin päin.
+   - 12→13: toimii, kun K13 on peilattu (aurinko samalla puolella); etuala lämpenee 3 s:ssa.
+   - 13→14: K13:n lopussa kortti povitaskuun (näytetään). K14 alkaa puolikuvana: hän vilkaisee tyhjää kämmentään ja sulkee sen nyrkkiin `subito_f_020`:ssa.
+   - 14→15: särö näkyy K15:n ensimmäisen kuvan etualalla.
+   - 15→16: EI "kämmen oven vetimessä": häivytys lumi → höyry, ja K16 alkaa halkojen nostolla pinosta.
+   - 16→17: hän astuu ulos saunasta ja ovesta lankeaa valo hangelle `tasanne_ff_004`:ssä; K17 alkaa tunturilta (ei "sama ovi").
+   - 17→18: toimii (`tauko_003`).
+   - 18→19: sama asento säilyy; punainen nousee horisontista, ei koko ruudun valopalkkia. K18:n viimeinen teko on kortti povitaskuun.
+   - 19→20: K19 päättyy leveään asentoon nyrkit kiinni.
+   - 20→21: leikkaus on jo jatkuva; vain 0,5 s:n istuutuminen korjataan vaiheittaiseksi.
+7. **Jatkuvuus:** K15:n alun pyörä lumessa poistetaan (pyörä jäi K03:n loppuun). K18:n muiden talojen piipuista nousee savu, kortin talosta ei.
+8. **Ajan paine** näkyy kahdessa kohdassa ilman uutta tapahtumaa: K04 kortin kääntö "6.12." ja K13:n lopun kiire.
 
 ### 6.1 Ydin
 *Poika, jossa on enemmän voimaa kuin maailma kestää, kantaa korttia halki Suomen ehtiäkseen kotiin 6.12.; matkalla hän oppii pitämään kiinni rikkomatta, ja kun koti on pimeä, hän jättää viestin eikä riko mitään.*
