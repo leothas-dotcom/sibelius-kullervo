@@ -4,7 +4,9 @@
 // Ulkokuva (talvi, K05:n sauna, piippu kylmä): hän kantaa halot jälkiään pitkin ovelle, ovi aukeaa (cresc_aalto_042), kamera ajaa oviaukosta sisään (sulautus oviaukon pimeässä).
 // Sisällä: kiuas on 3D-apuprojektiolla (PW): peltinen runko, saranoitu valurautaluukku (sarana vasemmalla, kahva oikealla, aukeaa sivulle), tuhkaluukku alla, päällä kivikori
 // (kivet lepäävät kerroksittain toistensa ja korin reunan varassa), savupiippu. Halot ovat halkaistuja koivuhalkoja (halko(): vaalea halkaisupinta, tuohikylki mustin viiruin, päätykolmio).
-// ritardando_007: tuli syttyy (liekki vain pesän sisällä; ulos tulee hehku ja kipinä); savu piipusta ja ikkunaan valo (+0..4 s, +2..6 s). tasanne_028: kamera vetäytyy oviaukosta ulos laajaksi (ennallaan).
+// ritardando_007: tuli syttyy (liekki vain pesän sisällä; ulos tulee hehku ja kipinä); savu piipusta ja ikkunaan valo (+0..4 s, +2..6 s).
+// LÄHTÖ (työlista 1, lyönti 9; ei koko ruudun pyyhkäisyä): tasanne_028: hän nousee polvelta (käsi polvella), sulkee luukun raolle, kääntyy vaiheittain ja kävelee ovelle iskuilla (aksentti_B_174/175 ym.);
+// leikkaus ulos iskulla (tCut), hän astuu ovesta ja lähtee oikealle (kotiin päin); tasanne_ff_004: oven valo lankeaa hangelle (kasvaa koko lähdön ajan).
 // VALONLÄHDE ulko: matala aurinko (SUN) saunan katon takana, valo oikealta ja takaa: varjot vasemmalle ja alas (heitto), seinät vastavalossa tummat, reunavalo katonharjalla. Hämärä: ei tähtiä (valkoiset pisteet ovat lumihiutaleita).
 // VALONLÄHDE sisä: ei aurinkoa; vain pesän tuli ja tikku (MC): hahmo valaistu tulen puolelta, varjot tulesta poispäin lattialle ja penkin esineet seinälle; ennen tulta vain himmeä kylmä ikkuna- ja ovivalo (heikko varjo).
 //
@@ -28,7 +30,11 @@
 //  KERROS 3 BASSO JA MAA
 //   tuuli, lumi, savu piipusta, kaislat                                 | orkesteri_aanekkyys (S.voima massa 2 kitka 1.5)            | ks. K05
 //   kamera: sisäänajo, työnäkymä, KASVOJEN LÄHIKUVA (pää 36 % kuvasta)  | cresc_aalto_042; polvistuminen; fermaatti_031 loppu .. ritardando_007 .. +2.6 s | integroitu orkesteri_aanekkyys (massa 3 kitka 1.5)
-//   kamera ulos, laaja, savu, ikkunan valo, oven valo, jäljet           | tasanne_028 ; ritardando_007 (+0..4, +2..6)                | integroitu orkesteri; smoothstep (ennallaan)
+//   savu, ikkunan valo, oven valo, jäljet                               | ritardando_007 (+0..4, +2..6)                              | integroitu orkesteri; smoothstep (ennallaan)
+//   LÄHTÖ: nousu polvelta, luukku raolle, käännös, kävely ovelle         | tasanne_028 (nousun alku); iskut (tUp1 .. tCut; askel per isku) | f smoothstep; luukku: tasanne_028+0.3 .. tPush1 (isku); käännös frontaalin kautta
+//   LÄHTÖ: kamera sisällä seuraa häntä ovelle, leikkaus ulos             | iskut (tCut), integroitu orkesteri_aanekkyys               | massa 3 kitka 1.5; ei pyyhkäisyä
+//   LÄHTÖ ulkona: astuu ovesta, kävelee oikealle, kamera vetäytyy laajaksi | iskut (tCut .. tasanne_ff_004), kanava orkesteri           | askel per isku
+//   oven valo hangelle                                                  | tasanne_ff_004 (kasvaa tCut .. t1, integroitu orkesteri)   | alfa 1 .. 2,3x, viuhka pitenee
 //   pesän tulen koko                                                    | ritardando_007 .. tasanne_027, integroitu orkesteri        | massa 3 kitka 1.5
 //  KERROS 4 SOITIN
 //   käyrätorvi = hänen äänensä: höyryn voima ja laulu                   | soitin.kayratorvet                                         | ks. yllä
@@ -242,6 +248,10 @@ const kortti = teeKortti({
     const tPalm = eka(aks, tLog3 + 1.0), tTutti = (aksL.find((x) => x.soitinlaji === 'tutti-isku' && x.t > tRit) || { t: 515.74 }).t;
     const tClose = eka(aks, 517.5), tHands = eka(aks, 520.0), tScarf = eka(aks, 527.0);
     const tPuhalla = tF3e;
+    // LÄHTÖ (lyönti 9): nousu tasanne_028:ssa, luukku raolle (aksentti_B_173 .. isku), käännös, kävely iskuilla, leikkaus ulos iskulla
+    const tUp0 = tT28, tUp1 = eka(iskut, tT28 + 1.3), tCut = eka(iskut, tT28 + 3.6);
+    const tPush0 = cueT('aksentti_B_173'), tPush1 = eka(iskut, tT28 + 1.0);
+    const iskuW = iskut.filter((x) => x >= tUp1 - 0.01 && x <= tCut + 0.01), iskuO = iskut.filter((x) => x >= tCut - 0.01 && x <= t1 + 0.01);
     const A = (t) => S.kanava('orkesteri_aanekkyys', t);
     const eteneminen = S.voima((t) => 0.3 + A(t), { massa: 3, kitka: 1.5 });
     const F = (t) => eteneminen.paikka(t);
@@ -253,7 +263,7 @@ const kortti = teeKortti({
     const fraasiOn = (t) => (fraasit.some((f) => t >= f.alku && t <= f.loppu) ? 1 : 0);
     const kaikkiFer = [[tF1, tF1e], [tF2, tF2e], [tF3, tF3e]];
     const V = {
-      t0, t1, tIn, tF1, tF1e, tF2, tF2e, tF3, tF3e, tRit, tT28, tArr, iskuI, iskuU, xu0, xu1, xi0, tLay, tKnee, tOpenEnd, tLog1, tLog2, tTuohi, tBox, tStick, tPalm, tClose, tTutti, tHands, tScarf, tPuhalla, tTa, tT27, tLog3,
+      t0, t1, tIn, tF1, tF1e, tF2, tF2e, tF3, tF3e, tRit, tT28, tArr, iskuI, iskuU, xu0, xu1, xi0, tLay, tKnee, tOpenEnd, tLog1, tLog2, tTuohi, tBox, tStick, tPalm, tClose, tTutti, tHands, tScarf, tPuhalla, tTa, tT27, tLog3, tUp0, tUp1, tCut, tPush0, tPush1, iskuW, iskuO,
       Nu, Ni, A, F, osuus, kay, kaikkiFer,
       savu: S.voima((t) => 0.25 + A(t), { massa: 2, kitka: 1.5 }),
       vaihe: S.voima((t) => 0.15 + A(t), { massa: 1.5, kitka: 1 }),
@@ -291,8 +301,8 @@ const kortti = teeKortti({
       return val(keys[keys.length - 1]);
     };
     // luukku: sarana vasemmassa reunassa (DA0), kahva oikeassa reunassa; kulma th (0 = kiinni)
-    const tD0 = tKnee + 0.05, tD1 = tOpenEnd - 0.15, TH_MAX = 100, TH_RAKO = 25;
-    V.th = (t) => { const c = smooth(tClose - 0.9, tClose, t); return (1 - c) * TH_MAX * smooth(tD0, tD1, t) + c * TH_RAKO; };
+    const tD0 = tKnee + 0.05, tD1 = tOpenEnd - 0.15, TH_MAX = 100, TH_RAKO = 25, TH_RAKO2 = 9;
+    V.th = (t) => { const c = smooth(tClose - 0.9, tClose, t); return (1 - c) * TH_MAX * smooth(tD0, tD1, t) + c * TH_RAKO - (TH_RAKO - TH_RAKO2) * smooth(tPush0, tPush1, t); };   // lähdössä luukku painuu raolle (tPush0 .. tPush1)
     const kahva = (th) => [PW(DA0 + 0.25 * Math.cos(th * Math.PI / 180), -0.25 * Math.sin(th * Math.PI / 180) - 0.015, 0.44)];
     const HANDLE = (t) => rn(kahva(V.th(t))[0], 95 + 0.3 * (V.th(t)), 2);
     // pino lattialla (kuvakoordinaatit) ja halkojen perusasennot: [dx, dy, kulma, siemen] pinon keskipisteestä
@@ -345,7 +355,7 @@ const kortti = teeKortti({
     const POCKET = [0.5, 2.7, 100, 1, 2], BOXHOLD = rn(BOXP, 100, 2);
     const cupP = (te) => rn([HOLEP[0] - 10, HOLEP[1] + 12], 105, 3);
     V.BOXFL = [PILEc[0] + 62, PILEc[1] + 6]; V.BOXPL = [PILEc[0] - 22, PILEc[1] - 51]; V.tPick = tLog2 + 0.65;
-    V.kE = kf([
+    const kEalku = [
       [t0 - 6, CE], [tArr + 0.1, CE], [tLay, LAYE], [tLay + 0.25, LAYE],
       [tKnee, HANDLE], [tD1, HANDLE],
       [tOpenEnd + 0.25, rn([PILEc[0] + PINO[4][0] - 10, PILEc[1] + PINO[4][1] - 16], 80, 2)],
@@ -367,9 +377,12 @@ const kortti = teeKortti({
       [tF3e + 0.5, FLOORE], [tRit + 0.5, FLOORE], [tRit + 1.8, RESTE],
       [tPalm - 0.1, palmE], [tClose - 1.4, palmE], [tClose - 0.9, HANDLE], [tClose, HANDLE], [tClose + 0.8, palmE],
       [tHands - 0.1, palmE], [tHands + 0.8, cupE], [tT27 - 0.3, cupE], [tT27 + 0.9, palmE],
-      [tScarf - 0.6, palmE], [tScarf + 0.2, SCARFE], [tScarf + 1.0, SCARFE], [tScarf + 1.8, palmE], [tT28 + 10, palmE],
-    ]);
-    V.kT = kf([
+      [tScarf - 0.6, palmE], [tScarf + 0.2, SCARFE], [tScarf + 1.0, SCARFE], [tScarf + 1.8, palmE],
+    ];
+    const kEvanha = kf([...kEalku, [tT28 + 10, palmE]]);          // ennen lähtöä (hahmoI0)
+    // lähdössä: lähikäsi polvelle nousun tueksi (kneeG), pois ennen käännöstä
+    V.kE = kf([...kEalku, [tT28, palmE], [tT28 + 0.9, (t) => V.kneeG(t)], [tUp1 - 0.7, (t) => V.kneeG(t)], [tUp1 - 0.2, (t) => V.kneeOff(t)], [tUp1 + 5, (t) => V.kneeOff(t)]]);
+    const kTalku = [
       [t0 - 6, CT], [tArr + 0.1, CT], [tLay, LAYT], [tLay + 0.35, LAYT],
       [tLay + 0.9, RESTT], [tLog1 + 0.05, RESTT],
       [tLog1 + 0.45, rn([PILEc[0] + 4, PILEc[1] - 58], 70, 2)],
@@ -383,8 +396,10 @@ const kortti = teeKortti({
       [tF3 - 0.3, BOXHOLD], [tF3 + 0.5, cupP], [tF3e - 0.35, cupP], [tF3e + 0.5, FLOORT], [tRit + 0.5, FLOORT], [tRit + 1.9, RESTT],
       [tPalm - 0.1, palmT], [tClose - 1.4, palmT], [tClose - 0.9, RESTT], [tClose + 0.8, RESTT], [tClose + 1.6, palmT],
       [tHands - 0.1, palmT], [tHands + 0.8, cupT], [tT27 - 0.3, cupT], [tT27 + 0.9, palmT],
-      [tT28 + 10, palmT],
-    ]);
+    ];
+    const kTvanha = kf([...kTalku, [tT28 + 10, palmT]]);
+    // lähdössä: kaukokäsi luukun kahvalle (aksentti_B_173), painaa luukun raolle (tPush1), irtoaa
+    V.kT = kf([...kTalku, [tT28, palmT], [tPush0, (t) => V.handleT(t)], [tPush1, (t) => V.handleT(t)], [tPush1 + 0.5, (t) => V.handleOff(t)], [tUp1 + 5, (t) => V.handleOff(t)]]);
     // kämmenten hankaus (lämmitellessä): vaihe rytmi_tiheydestä, amplitudi vain kun kädet ovat tulen edessä
     const ikk = (a, b, t) => smooth(a, a + 0.6, t) * (1 - smooth(b - 0.5, b, t));
     V.hankaus = (t) => ikk(tPalm + 0.9, tClose - 1.4, t) + ikk(tClose + 1.6, tHands - 0.3, t) + ikk(tT27 + 1.5, tScarf - 0.7, t) + smooth(tScarf + 2.4, tScarf + 3.0, t);
@@ -418,10 +433,9 @@ const kortti = teeKortti({
     V.stk = [{ a: tBox + 0.1, d: 0.5, rel: tF1e - 0.2, tf: tF1, dx: 5, dy: 28, ang: 0.5 }, { a: tF1e + 0.15, d: 0.28, rel: tF2e - 0.2, tf: tF2, dx: 16, dy: 26, ang: -0.35 }, { a: tF2e + 0.1, d: 0.28, rel: tF3 + 1.15, tf: tF3, dx: 8, dy: 18, ang: 0.2 }];
     // siirtymät ovessa ilman kaksoiskuvaa: sisään kamera ajaa pimeään oviaukkoon, musta täyttää kuvan ja sisäkuva nousee pimeästä (silmä tottuu);
     // ulos sisäkuva sulaa oviaukon lämpimään valoon, jonka läpi ulkokuva (ajettuna oviaukkoon) avautuu. Ei ristihäivytystä kahden kuvan välillä.
-    const poisKaikki = (t) => 1 - smooth(tT28 + 0.2, tT28 + 0.3, t);
+    const poisKaikki = (t) => 1 - smooth(tCut - 0.002, tCut, t);                // leikkaus ulos iskulla (ei pyyhkäisyä)
     V.sisaA = (t) => smooth(tIn + 1.6, tIn + 3.0, t) * poisKaikki(t);        // sisäkuva nousee mustasta (cresc_aalto_042 + 1.6..3.0)
     V.musta = (t) => smooth(tIn + 0.5, tIn + 1.2, t) * poisKaikki(t);        // pimeä oviaukko täyttää kuvan (cresc_aalto_042 + 0.5..1.2)
-    V.oviValo = (t) => smooth(tT28 - 0.6, tT28 + 0.2, t) * (1 - smooth(tT28 + 0.5, tT28 + 1.5, t));   // lämmin oviaukko (tasanne_028)
     // kamera sisällä: laaja -> työnäkymä -> KASVOJEN LÄHIKUVA (puhallus fermaatti_031:n lopusta ritardando_007:ään, pää >= 35 % kuvan korkeudesta) -> takaisin -> ulos tasanne_028
     const ZK = [[tArr - 0.6, 1.0], [tKnee, 1.75], [tF3e + 0.1, 1.9], [tRit - 0.1, 5.3], [tRit + 2.6, 5.3], [tRit + 4.8, 1.8], [tT27, 1.55]];
     const lnz = (z) => Math.log(z);
@@ -430,7 +444,7 @@ const kortti = teeKortti({
       for (let i = 0; i < ZK.length - 1; i++) if (t < ZK[i + 1][0]) { const u = osuus(ZK[i][0], ZK[i + 1][0], t); return Math.exp(lerp(lnz(ZK[i][1]), lnz(ZK[i + 1][1]), u)); }
       return ZK[ZK.length - 1][1];
     };
-    V.zI = (t) => { let z = zBase(t); if (t > tT28 - 0.2) z *= lerp(1, 0.6, osuus(tT28 - 0.2, t1, t)); return z; };
+    V.zI = (t) => { let z = zBase(t); if (t > tT28) z = Math.exp(lerp(Math.log(z), Math.log(1.05), V.eK(t))); return z; };   // lähdössä kamera vetäytyy näyttämään oven ja kiukaan (tasanne_028 .. tCut)
     V.faceW = (t) => clamp((lnz(zBase(t)) - lnz(1.9)) / (lnz(5.3) - lnz(1.9)), 0, 1);
     V.paa = (t) => { const T = V.hahmoI(t), kk = kehoK(T.h, 1, T.pose); return [T.x + kk.suuKuva[0], T.y + kk.suuKuva[1]]; };
     V.cI = (t) => {
@@ -438,6 +452,7 @@ const kortti = teeKortti({
       let x = lerp(960, 1150, e), y = lerp(540, 745, e);
       const w = V.faceW(t);
       if (w > 0.001) { const p = V.paa(t); x = lerp(x, p[0] + 0.25 * HH, w); y = lerp(y, p[1] - 0.35 * HH, w); }
+      if (t > tT28) { const k = V.eK(t); x = lerp(x, 700, k); y = lerp(y, 690, k); }                  // seuraa häntä ovelle päin
       return [x, y];
     };
     // välimuisti: suun paikka (px) ajanhetkellä, tarvitaan höyryn syntypaikkaan (puhdas aikafunktio, välimuisti vain nopeuttaa)
@@ -445,7 +460,7 @@ const kortti = teeKortti({
     V.suu = (t) => {
       const q = Math.round(t * 30);
       if (cache.has(q)) return cache.get(q);
-      const tt = q / 30, sis = tt > tIn + 1.3, T = V.hahmo(tt), kk = kehoK(T.h, 1, T.pose), r = { x: T.x + kk.suuKuva[0], y: T.y + kk.suuKuva[1], sis, h: T.h / 7.5 };
+      const tt = q / 30, sis = tt > tIn + 1.3 && tt < tCut, T = V.hahmo(tt), sg = T.suunta ?? 1, kk = kehoK(T.h, sg, T.pose), r = { x: T.x + kk.suuKuva[0], y: T.y + kk.suuKuva[1], sis, h: T.h / 7.5, d: sg };
       cache.set(q, r); return r;
     };
     // hahmon tila: ulko (kävely haloilla), sisä (kävely, lasku, työ)
@@ -465,7 +480,7 @@ const kortti = teeKortti({
         ikE: [CE[0], CE[1], CE[2], 1], ikT: [CT[0], CT[1], CT[2], 1], kE: 2, kT: 2, ilme: ilmeNyt(t) };
       return { x, y: YG, h: HU, pose };
     };
-    V.hahmoI = (t) => {                    // sisä
+    V.hahmoI0 = (t) => {                   // sisä (ennen lähtöä)
       const N = Ni(t), x = xi0 + STEP_I * N;
       const kn = 0.5 * smooth(tArr + 0.04, tLay, t) + 0.5 * smooth(tLay + 0.05, tKnee, t);
       const walk = { ...kavely(0.5 * N), kaanto: 0.62, talvi: TALVI };
@@ -473,7 +488,7 @@ const kortti = teeKortti({
       const heel = { ...ASENNOT.kantapailla, kaanto: 0.62, talvi: TALVI, istuinLaji: 'ei' }, bend = { ...ASENNOT.kumartuu, kaanto: 0.62, talvi: TALVI, istuinLaji: 'ei' };
       let b = sekoitaAsento(kneel, heel, V.wH(t)); b = sekoitaAsento(walk, b, kn); b = sekoitaAsento(b, bend, V.wB(t));
       const l = V.lean(t), lu = V.laulu(t), lp = V.laululP(t), st = V.startle(t);
-      const ke = V.kE(t), kt = V.kT(t), hk = V.hankaus(t) * (1 - smooth(tT28 - 0.5, tT28, t));
+      const ke = kEvanha(t), kt = kTvanha(t), hk = V.hankaus(t) * (1 - smooth(tT28 - 0.5, tT28, t));
       const ph = 16 * V.varinaV.paikka(t);
       const hx = 0.1 * hk * Math.sin(ph), hy = 0.04 * hk * Math.cos(ph);
       const pose = { ...b, talvi: TALVI, olat: (b.olat || 0) + 0.25 * V.jann(t), s1: b.s1 + 28 * l * kn + 30 * lu - 18 * st, s2: b.s2 + 44 * l * kn + 42 * lu - 24 * st, kaula: b.kaula + 14 * l * kn + 20 * lu - 8 * lp - 10 * st, paa: b.paa + 6 * l * kn + 12 * lu - 16 * lp - 14 * st,
@@ -481,7 +496,66 @@ const kortti = teeKortti({
         ikE: [ke[0] + hx, ke[1] + hy, ke[2], ke[3]], ikT: [kt[0] - hx, kt[1] - hy, kt[2], kt[3]], kE: ke[4], kT: kt[4], ilme: ilmeNyt(t) };
       return { x: N < iskuI.length - 1 ? x : XH, y: YF, h: HI, pose };
     };
-    V.hahmo = (t) => (t > tIn + 1.3 ? V.hahmoI(t) : V.hahmoU(t));
+    // ---- LÄHTÖ (työlista 1, lyönti 9): nousee polvelta käsi polvella, sulkee luukun raolle, kääntyy vaiheittain, kävelee ovelle; leikkaus ulos iskulla ----
+    const stand0 = { ...kavely(0.25), vE: [0, 10, 0], vT: [0, 10, 0], jE: [0.14, 0.28, 0], jT: [-0.14, 0.28, 0], lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, olat: 0, olkaEteen: 0.03, kaanto: 0.62, talvi: TALVI };   // nousun loppu: suora, peilisymmetrinen seisoma (suunnan vaihto ei näy), jalat yhdessä (ei jalkaa halkopinon päällä)
+    let sitC = null;
+    const sitPose = () => (sitC = sitC || V.hahmoI0(tUp0).pose);    // asento tasanne_028:n alussa (vakio)
+    const LIN = 0.35;                                                   // lähtökävelyssä enemmän tasaista vauhtia (vähemmän kiihtyvyyttä kuin 0,45)
+    const vaiheL = (lista, t) => {
+      if (t <= lista[0]) return 0; if (t >= lista[lista.length - 1]) return lista.length - 1;
+      let i = 0; while (lista[i + 1] <= t) i++;
+      const u = (t - lista[i]) / (lista[i + 1] - lista[i]);
+      return i + LIN * u + (1 - LIN) * smooth(0, 1, u);
+    };
+    const Nw = (t) => { const n = vaiheL(iskuW, t); return n < 1 ? 0.5 + 0.5 * n : n; };    // ensimmäinen väli: ohitusvaiheesta (0,5) kontaktiin (1)
+    V.eK = (t) => smooth(0, 1, osuus(tT28, tCut, t));                 // sisäkameran eteneminen (orkesterin voima)
+    V.runko = (t) => {                      // vartalo ilman käsien IK:ta ja ilmettä
+      const f = clamp((t - tUp0) / (tUp1 - tUp0), 0, 1), sit = sitPose(), st = stand0;
+      const tTurn = tUp0 + 0.9;
+      let suunta = 1, kaanto = 0.62, p;
+      if (t < tUp1) {
+        kaanto = lerp(0.62, 0, smooth(tTurn, tUp1, t));                // kiertyy etuasentoon nousun lopussa (kaanto 0), suunta vaihtuu siinä
+        const g = smooth(0.35, 0.95, f), ez = smooth(0.15, 0.75, f), ex = smooth(0.36, 0.62, f);
+        const a = 0.6 * smooth(0, 0.3, f) * (1 - smooth(0.4, 0.8, f));   // eteenkallistus (paino polvelle)
+        p = sekoitaAsento(sit, st, g); p.istuinLaji = 'ei';
+        p.lx = lerp(sit.lx, st.lx, smooth(0.3, 0.8, f)) + 0.45 * a; p.ly = lerp(sit.ly, st.ly, ez);
+        p.s1 = lerp(sit.s1, st.s1, g) + 30 * a; p.s2 = lerp(sit.s2, st.s2, g) + 40 * a; p.kaula = lerp(sit.kaula, st.kaula, g) + 18 * a;
+        const lift = 0.12 * Math.sin(Math.PI * ex);
+        p.jE = sit.jE.map((v, i) => lerp(v, st.jE[i], ex) + (i === 1 ? lift : 0)); p.jT = sit.jT.map((v, i) => lerp(v, st.jT[i], ex) + (i === 1 ? lift * 0.8 : 0));
+      } else {
+        suunta = -1; kaanto = lerp(0, 0.62, smooth(tUp1, tUp1 + 0.75, t));
+        p = sekoitaAsento(stand0, { ...kavely(0.5 * Nw(t)), talvi: TALVI }, smooth(tUp1, tUp1 + 0.4, t));   // seisomasta kävelyyn
+      }
+      p.kaanto = kaanto; p.talvi = TALVI;
+      return { p, suunta, x: t < tUp1 ? XH - 1.8 * HH * smooth(0.4, 1, f) : XH - 1.8 * HH - STEP_I * (Nw(t) - 0.5) };   // askel taaksepäin nousun lopussa (halkopino on edessä)
+    };
+    let apuT = NaN, apuK = null;
+    const apu = (t) => (t === apuT ? apuK : (apuT = t, apuK = kehoK(HI, 1, { ...V.runko(t).p, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] })));   // luuranko ilman käsien IK:ta (polvi, olkapäät); välimuisti vain nopeuttaa
+    const REACH = 1.9, KNEE0 = 0.8 * REACH;
+    const pehmeaRaja = (S, W) => { const d = [W[0] - S[0], W[1] - S[1]], L = Math.hypot(d[0], d[1]); if (L <= KNEE0) return W; const L2 = KNEE0 + (REACH - KNEE0) * Math.tanh((L - KNEE0) / (REACH - KNEE0)); return [S[0] + d[0] * L2 / L, S[1] + d[1] * L2 / L]; };   // käsi ei ojennu suoraksi (IK:n neliöjuuriherkkyys)
+    const rnH = (g, ang, w, sh, S) => { const W = pehmeaRaja(S, [g[0] - Math.sin(ang * Math.PI / 180) * 0.323, g[1] + Math.cos(ang * Math.PI / 180) * 0.323]); return [W[0], W[1], ang, w, sh]; };
+    V.kneeG = (t) => { const k = apu(t); return rnH([k.KE[0] - 0.05, k.KE[1] + 0.2], 60, 1, 5, k.SE); };       // käsi polven päällä, sormet eteen-alas
+    V.kneeOff = (t) => { const k = apu(t); return rnH([k.KE[0] - 0.05, k.KE[1] + 0.2], 60, 0, 0.3, k.SE); };
+    V.handleT = (t) => { const k = apu(t), h = HANDLE(t), W = pehmeaRaja(k.ST, [h[0], h[1]]); return [W[0], W[1], h[2], h[3], h[4]]; };
+    V.handleOff = (t) => { const h = V.handleT(t); return [h[0], h[1], h[2], 0, 0.3]; };
+    V.hahmoI = (t) => {
+      if (t <= tT28) return V.hahmoI0(t);
+      const R = V.runko(t), p = R.p;
+      let pose = p;
+      if (t < tUp1) { const ke = V.kE(t), kt = V.kT(t); pose = { ...p, ikE: [ke[0], ke[1], ke[2], ke[3]], ikT: [kt[0], kt[1], kt[2], kt[3]], kE: ke[4], kT: kt[4] }; }
+      return { x: R.x, y: YF, h: HI, suunta: R.suunta, pose: { ...pose, ilme: ilmeNyt(t) } };
+    };
+    // ulkona leikkauksen jälkeen: astuu ovesta ja kävelee oikealle (kotiin päin), askel per isku
+    // viimeisen kontaktin (askel-isku) jälkeen sama vauhti jatkuu tasanne_ff_004:ään asti (ei pysähdystä eikä kiihtyvyyspiikkiä)
+    const Lm = iskuO.filter((x) => x < t1 - 0.3), lastO = Lm[Lm.length - 1], vL = LIN / (lastO - Lm[Lm.length - 2]);
+    const NO = (t) => { const n = t < lastO ? vaiheL(Lm, t) : Lm.length - 1 + vL * (t - lastO); return n < 1 ? 0.5 + 0.5 * n : n; }, xO0 = OVI.x + 0.35 * OVI.w;
+    V.xO0 = xO0; V.NO = NO; V.iskuO = Lm;
+    V.heroO = (t) => {
+      const N = NO(t), x = xO0 + STEP_U * (N - 0.5), kav = kavely(0.5 * N);   // alku ohitusvaiheesta (kuten sisällä)
+      const pose = { ...kav, kaanto: 0.62, talvi: TALVI, s1: kav.s1 + 4, s2: kav.s2 + 5, kaula: kav.kaula + 3, paa: kav.paa + 4, ilme: ilmeNyt(t) };
+      return { x, y: YG, h: HU, pose };
+    };
+    V.hahmo = (t) => (t >= tCut ? V.heroO(t) : t > tIn + 1.3 ? V.hahmoI(t) : V.hahmoU(t));
     return V;
   },
 
@@ -491,9 +565,9 @@ const kortti = teeKortti({
     const e0 = V.osuus(V.t0, V.tIn, t);
     let zoom = lerp(1.0, 1.12, e0), x = lerp(720, 900, e0), y = 560;
     if (t > V.tIn) { const k = smooth(0, 1, V.osuus(V.tIn, V.tIn + 1.5, t)); zoom = Math.exp(lerp(Math.log(1.12), Math.log(ZD), k)); x = lerp(900, dX, k); y = lerp(560, 680, k); }
-    if (t > V.tT28) {                                   // ulko palaa näkyviin vasta, kun sisäkuva ja lämmin valo ovat täysin peittäneet kuvan (tT28 + 0.3)
-      const e3 = smooth(0, 1, V.osuus(V.tT28 + 0.5, V.t1 - 1.5, t));
-      zoom = Math.exp(lerp(Math.log(9), Math.log(1.0), e3)); x = lerp(dX, 1400, e3); y = lerp(680, 520, e3);
+    if (t >= V.tCut) {                                  // leikkaus ulos iskulla (tCut): kamera ovella, hän astuu ulos; vetäytyy laajaksi tasanne_ff_004:ään (orkesterin voima)
+      const e3 = smooth(0, 1, V.osuus(V.tCut, V.t1, t));
+      zoom = Math.exp(lerp(Math.log(2.2), Math.log(1.0), e3)); x = lerp(1110, 1400, e3); y = lerp(690, 520, e3);
     }
     return { x, y, zoom, kehys: 0 };
   },
@@ -607,8 +681,9 @@ const kortti = teeKortti({
       });
       K.heittoVarjo(c, { x: 160, y: YG, kehys: [60, YG - 140, 270, YG], voima: 0.7, leike: lumi }, (b) => { b.beginPath(); b.moveTo(70, YG); b.lineTo(70, YG - 126); b.lineTo(70 + PINO.sx, YG - 126 - PINO.sy); b.lineTo(258 + PINO.sx, YG - 126 - PINO.sy); b.lineTo(258 + PINO.sx, YG - PINO.sy); b.lineTo(258, YG); b.closePath(); b.fill(); });
       c.save(); c.globalCompositeOperation = 'lighter';
-      if (ovi > 0.05 && tuli > 0.02) { c.save(); c.globalAlpha = 0.3 * tuli * ovi; c.fillStyle = '#F5A850'; c.beginPath(); c.moveTo(dx, YG - 2); c.lineTo(dx + dw * 0.6, YG - 2); c.lineTo(dx - 150, YG + 44); c.lineTo(dx - 420, YG + 44); c.closePath(); c.fill(); c.restore(); }
-      if (ovi > 0.05 && tuli > 0.02) { const g = c.createRadialGradient(dx - 20, YG + 6, 2, dx - 20, YG + 6, 300); g.addColorStop(0, `rgba(255,170,70,${0.55 * tuli * ovi})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.save(); c.translate(dx - 20, YG + 6); c.scale(1, 0.18); c.translate(-(dx - 20), -(YG + 6)); c.fillRect(dx - 330, YG - 300, 660, 600); c.restore(); }
+      const spK = 1 + 1.3 * V.osuus(V.tCut, V.t1, t), spL = 1 + 0.7 * V.osuus(V.tCut, V.t1, t);       // tasanne_ff_004: oven valo hangelle kasvaa lähdön ajan
+      if (ovi > 0.05 && tuli > 0.02) { c.save(); c.globalAlpha = Math.min(0.85, 0.3 * tuli * ovi * spK); c.fillStyle = '#F5A850'; c.beginPath(); c.moveTo(dx, YG - 2); c.lineTo(dx + dw * 0.6, YG - 2); c.lineTo(dx - 150 * spL, YG + 44); c.lineTo(dx - 420 * spL, YG + 44); c.closePath(); c.fill(); c.restore(); }
+      if (ovi > 0.05 && tuli > 0.02) { const g = c.createRadialGradient(dx - 20, YG + 6, 2, dx - 20, YG + 6, 300); g.addColorStop(0, `rgba(255,170,70,${Math.min(0.9, 0.55 * tuli * ovi * spK)})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.save(); c.translate(dx - 20, YG + 6); c.scale(1, 0.18); c.translate(-(dx - 20), -(YG + 6)); c.fillRect(dx - 330, YG - 300, 660, 600); c.restore(); }
       if (lamp > 0.02) {                                           // ikkunan valo lankeaa lumelle seinän edessä (kulmikas valopilari + lämmin laikku)
         c.save(); c.globalAlpha = 0.3 * lamp; c.fillStyle = '#F5B45E'; c.beginPath(); c.moveTo(wx - 10, YG - 4); c.lineTo(wx + ww + 10, YG - 4); c.lineTo(wx + ww + 150, YG + 46); c.lineTo(wx - 120, YG + 46); c.closePath(); c.fill(); c.restore();
         const gp = c.createRadialGradient(wx + ww / 2 + 20, YG + 14, 4, wx + ww / 2 + 20, YG + 14, 260); gp.addColorStop(0, `rgba(255,176,80,${0.55 * lamp})`); gp.addColorStop(1, 'rgba(255,176,80,0)');
@@ -621,6 +696,12 @@ const kortti = teeKortti({
         const xa = V.xu0 + STEP_U * i + (i % 2 ? 0.9 : -0.2) * HE, ya = YG + 4 + (i % 2 ? 3 : 0);
         c.fillStyle = 'rgba(112,140,174,0.34)'; c.beginPath(); c.ellipse(xa, ya, 17, 5, 0, 0, 7); c.fill();                              // jälki: vasen reuna (poispäin valosta) varjossa
         c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(xa - 14, ya - 5, 30, 1.6); c.fillStyle = 'rgba(255,244,226,0.5)'; c.fillRect(xa + 8, ya + 1, 9, 1.6);   // oikea reuna valossa
+      });
+      V.iskuO.forEach((tc, i) => {                                 // lähtöjäljet: yksi per askel (kontakti iskun hetkellä)
+        if (t < tc || i === 0) return;
+        const xa = V.xO0 + STEP_U * (i - 0.5) + (i % 2 ? 0.9 : -0.2) * HE, ya = YG + 4 + (i % 2 ? 3 : 0);
+        c.fillStyle = 'rgba(112,140,174,0.34)'; c.beginPath(); c.ellipse(xa, ya, 17, 5, 0, 0, 7); c.fill();
+        c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(xa - 14, ya - 5, 30, 1.6); c.fillStyle = 'rgba(255,244,226,0.5)'; c.fillRect(xa + 8, ya + 1, 9, 1.6);
       });
       // savu piipusta (K05:n savuLiike)
       { const sx = 1717, sy = katto - 70, phS = V.savu.paikka(t), cv = hexRgb(P.savu).join(','), cs = hexRgb(P.savuV).join(',');
@@ -642,10 +723,17 @@ const kortti = teeKortti({
       [[-6, -15, -0.04, 1], [14, -8, -0.08, 2], [3, -36, 0.03, 3], [-14, -28, -0.12, 4], [20, -30, 0.07, 5]].forEach(([dx, dy, an, sd]) => halko(c, bx + dx * sc, by + dy * sc - 0.1 * HE, 1.6 * HE, 0.22 * HE, an - 0.06, 1, sd, 0.3));
       c.restore();
     });
+    // lähtö: hän astuu ovesta (vasen pieli leikkaa) ja kävelee oikealle, kotiin päin
+    if (t >= V.tCut) K.taso(1, (c) => {
+      const TT = V.heroO(t);
+      c.save(); c.beginPath(); c.rect(OVI.x, -5000, 20000, 20000); c.clip();
+      K.hahmo(c, { x: TT.x, y: TT.y, korkeus: HU, suunta: 1, asento: TT.pose, tuuli: 0.06 + 0.12 * amp, tuuliHelma: 0.05, tuuliTukka: 0.08 + 0.1 * amp, varjoAlfa: 0.5 });
+      c.restore();
+    });
     // hengityshöyry ulkona
     K.taso(1, (c) => {
       for (const b of V.puhut) {
-        const age = t - b.t; if (age < 0 || age > 2.8 || b.t > V.tIn + 1.2) continue;
+        const age = t - b.t; if (age < 0 || age > 2.8 || (b.t > V.tIn + 1.2 && b.t < V.tCut)) continue;
         const m = V.suu(b.t); if (m.sis) continue;
         let kill = 1; for (const [fa] of V.kaikkiFer) if (fa > b.t && t > fa) kill = Math.min(kill, 1 - smooth(fa, fa + 0.3, t));
         const r = m.h * (0.07 + 0.42 * (1 - Math.exp(-age / 1.0))), al = b.v * 0.8 * (1 - smooth(1.2, 2.8, age)) * smooth(0, 0.15, age) * kill;
@@ -665,17 +753,17 @@ const kortti = teeKortti({
     K.taso(0.6, (c) => K.lumi(c, { t: V.savu.paikka(t) * 0.8, n: 60, siemen: 4, tuuli: 0.2, nopeus: 40, koko: 3.2, vari: '#FFFFFF' }));
 
     // ---- sisäkuva: oma kamera, oma kanvas (valotus, kerrotaan/lisätään vain sisällä), sulautus oviaukon pimeässä ----
-    const ia = V.sisaA(t), mu = V.musta(t), ov = V.oviValo(t);
-    if (ia > 0.003 || mu > 0.003 || ov > 0.003) {
+    const ia = V.sisaA(t), mu = V.musta(t);
+    if (ia > 0.003 || mu > 0.003) {
       if (!K._sisaPatch) { const n0 = K.nakyy; K.nakyy = (D) => D === ICD || n0(D); K._sisaPatch = true; }
-      K.maailma(ICD, (c) => piirraSisa(c, K, t, S, V, ia, tuli, mu, ov));
+      K.maailma(ICD, (c) => piirraSisa(c, K, t, S, V, ia, tuli, mu));
     }
   },
   laatu: { vinjetti: 0.2 },
 });
 
 // ------------------------------------------------------------------------------------------------------------------------------
-function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
+function piirraSisa(c, K, t, S, V, ia, tuli, mu) {
   const base = c.getTransform(), W = c.canvas.width, Hh = c.canvas.height;
   if (!IC.c || IC.c.width !== W || IC.c.height !== Hh) IC.c = new OffscreenCanvas(W, Hh);
   const g = IC.c.getContext('2d');
@@ -697,7 +785,7 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   const heittoPois = (x) => [0.85 * (x < MC[0] ? -1 : 1), 0.06];   // varjo aina pesästä poispäin
   const esVarjo = (o, piirra) => { const h0 = K.valo.heitto; K.valo.heitto = heittoPois(o.x); K.heittoVarjo(g, { ...o, voima: (o.voima ?? 1) * (0.2 + 0.8 * warm) }, piirra); K.valo.heitto = h0; };
   const Q = (pts, fill, line, lw = 1.6) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = lw; g.stroke(); } };
-  const kehoPos = kehoK(HI, 1, T.pose), GE = [T.x + kehoPos.otteet.E[0], T.y + kehoPos.otteet.E[1]], GT = [T.x + kehoPos.otteet.T[0], T.y + kehoPos.otteet.T[1]];
+  const kehoPos = kehoK(HI, T.suunta ?? 1, T.pose), GE = [T.x + kehoPos.otteet.E[0], T.y + kehoPos.otteet.E[1]], GT = [T.x + kehoPos.otteet.T[0], T.y + kehoPos.otteet.T[1]];
   // tulitikut: rasia nousee pinon päältä käteen (tPick), siirtyy kaukokäteen (tBox), tikku nousee rasiasta käteen, palanut tikku putoaa pesään (ballistinen) ja jää makaamaan
   const boxP = (() => { const u = smooth(V.tBox - 0.1, V.tBox + 0.35, t); return [lerp(GE[0] + 3, GT[0], u), lerp(GE[1] + 4, GT[1], u)]; })();
   const stkN = V.stk.reduce((n, s, i) => (t >= s.a ? i : n), -1);
@@ -866,7 +954,7 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
   if (!IC.h || IC.h.width !== W || IC.h.height !== Hh) IC.h = new OffscreenCanvas(W, Hh);
   const hg = IC.h.getContext('2d'), hm = g.getTransform();
   hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, W, Hh); hg.setTransform(hm);
-  K.hahmo(hg, { x: T.x, y: T.y, korkeus: HI, suunta: 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0.1 + 0.3 * warm });
+  K.hahmo(hg, { x: T.x, y: T.y, korkeus: HI, suunta: T.suunta ?? 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0.1 + 0.3 * warm });
   { const q = [hm.a * MC[0] + hm.c * MC[1] + hm.e, hm.b * MC[0] + hm.d * MC[1] + hm.f], Lz = 300 * hm.a;
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-atop';
     const sh = hg.createLinearGradient(q[0], 0, q[0] - Lz, 0); sh.addColorStop(0, 'rgba(18,26,42,0)'); sh.addColorStop(1, `rgba(18,26,42,${0.3 + 0.35 * warm})`);
@@ -922,7 +1010,7 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
     const m = V.suu(b.t); if (!m.sis) continue;
     let kill = 1; for (const [fa] of V.kaikkiFer) if (fa > b.t && t > fa) kill = Math.min(kill, 1 - smooth(fa, fa + 0.3, t));
     const r = m.h * (0.07 + 0.42 * (1 - Math.exp(-age / 1.0))), al = b.v * 0.8 * lampenee * (1 - V.faceW(t)) * (1 - smooth(1.2, 2.8, age)) * smooth(0, 0.15, age) * kill;
-    const x = m.x + m.h * (0.25 + 0.55 * age) + 0.1 * m.h * Math.sin(age * 2 + b.t), y = m.y - m.h * (0.06 + 0.22 * age);
+    const x = m.x + m.d * m.h * (0.25 + 0.55 * age) + 0.1 * m.h * Math.sin(age * 2 + b.t), y = m.y - m.h * (0.06 + 0.22 * age);
     pehmeaPilvi(g, x, y, r * 1.5, r * 1.3, '226,236,246', al * 0.55); pehmeaPilvi(g, x - 2, y - 2, r * 0.9, r * 0.8, '246,250,255', al * 0.5);
   }
   // puhallus pesään (etäältä): ohut, suunnattu ilmavirta -> kipinät lähtevät hiilloksesta
@@ -937,11 +1025,10 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu, ov) {
       g.fillStyle = `rgba(255,${185 + 50 * hx},100,${0.9 * puhK * (1 - s)})`; g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill();
     }
   }
-  // sulautus: oviaukon pimeä peittää sisäkuvan, sisäkuva häviää takaisin tasanne_028:ssa
+  // sisäänmeno: oviaukon pimeä peittää ulkokuvan, sisäkuva nousee pimeästä; ulos mennään leikkauksella iskulla (tCut), ei pyyhkäisyä
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
   if (mu > 0.003) { c.globalAlpha = mu; c.fillStyle = '#05070A'; c.fillRect(0, 0, W, Hh); }          // pimeä oviaukko
   if (ia > 0.003) { c.globalAlpha = ia; c.drawImage(IC.c, 0, 0); }                                  // sisäkuva nousee pimeästä
-  if (ov > 0.003) { c.globalAlpha = ov; c.fillStyle = '#9C6430'; c.fillRect(0, 0, W, Hh); }          // lämmin oviaukko (tuli); ulkokuva avautuu sen läpi
   c.restore();
 }
 
