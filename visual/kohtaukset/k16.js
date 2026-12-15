@@ -249,7 +249,8 @@ const kortti = teeKortti({
     const tClose = eka(aks, 517.5), tHands = eka(aks, 520.0), tScarf = eka(aks, 527.0);
     const tPuhalla = tF3e;
     // LÄHTÖ (lyönti 9): nousu tasanne_028:ssa, luukku raolle (aksentti_B_173 .. isku), käännös, kävely iskuilla, leikkaus ulos iskulla
-    const tUp0 = tT28, tUp1 = eka(iskut, tT28 + 1.3), tCut = eka(iskut, tT28 + 3.6);
+    const tUp0 = tT28, tUp1 = (Math.floor(eka(iskut, tT28 + 1.3) * 30) + 0.5) / 30,   // suunnan vaihto ruutujen välissä (suljin 1/60 s keskitetty ruutuun): yksikään ruutu ei sekoita ennen- ja jälkeen-tilaa
+      tCut = eka(iskut, tT28 + 3.6);
     const tPush0 = cueT('aksentti_B_173'), tPush1 = eka(iskut, tT28 + 1.0);
     const iskuW = iskut.filter((x) => x >= tUp1 - 0.01 && x <= tCut + 0.01), iskuO = iskut.filter((x) => x >= tCut - 0.01 && x <= t1 + 0.01);
     const A = (t) => S.kanava('orkesteri_aanekkyys', t);
