@@ -395,3 +395,768 @@ Joka kohtauksessa: NÄKEE (katse) → AJATTELEE (ilme vaihtuu 0,5–0,8 s ennen 
 3. **Peilisommitelmat** K01↔K14, K02↔K15, K05↔K16, K07↔K17: sama kamerakulma ja horisontti, yksi ero, ja ero on hänessä.
 4. **Savu ja höyry = elämä:** piipun savu K05, K16 (syttyy), K18 (kortin talossa ei savua), hengitys talvella; pysähtyy hiljaisuuksissa K18 ja K21.
 Jälkeen jäänyt joutsen K12–K13 säilyy; ei lisätä myöhempiin kohtauksiin.
+
+## 7. Tekeminen v4 kohtauksittain (kohtausohjaajien työ 15.12.2026; SITOVA tuottajan ratkaisuin 7.0)
+Jokainen kohtaus sai oman kohtausohjaajan, joka luki käsikirjoituksen, luvun 6, kuunteluoppaan luvun 8, cue-kortin, kriitikkolöydöt ja nykäysmittarin ja katsoi kohtauksensa vedos 4:stä. Tekstit ovat alla kokonaisina. Työkuvat `runs/kortti/v4/sNN/`. Rakentaja saa aina YHDEN työlistan kohdan kerrallaan.
+
+### 7.0 Tuottajan ratkaisut ristiriitoihin (voittavat alla olevat tekstit)
+1. **Suunnat:** K02, K13, K14 ja K15 on jo peilattu (6.0 kohta 2); työlistojen "peilauskytkin" on tehty. K07 ja K17 eivät peilaudu. K21:n lähtösuunta ja K12:n joutsenten suunta pysyvät ennallaan. K16: hän lähtee ovesta kotiin päin (ruudulla oikealle). K11: käännös pois, kävelee kotiin päin.
+2. **Kortti:** K13:n lopussa povitaskuun (K14 alkaa tyhjällä kämmenellä). K07: otto vasta lopussa (`aksentti_A_017` → `pudotus_002`), ei huudon aikana. K10: korttia ei oteta esiin, käsi painaa taskua. K08:n loppu: kortti takin sisään, kortin takapuoli ei isona kuvassa.
+3. **Lamppu:** K08 ottaa otsalampun repusta `fermaatti_012`:n aikana ja panee sen päähän sammuneena (lisätään K08:n työlistaan); K09 napsauttaa sen päälle.
+4. **K04:n loppu:** hahmoa ei näytetä laiturilla (Niko P37 pysyy); 6.0 kohdan 3 maininta "K04 loppu" raukeaa. Pään jääminen ikkunan yläpuolelle nousussa korjataan.
+5. **Hiutaleet:** K13:n hiutale on aihe, K20:n hiutale kämmenellä on sen ainoa kaiku. K21:n hiutale polvella JÄTETÄÄN POIS (kolmas kerta olisi liikaa).
+6. **K21 hiljaisuudet:** hitaat katseen ja sormien liikkeet sallitaan (ei jähmettynyttä hahmoa); maailma (lumi, savu, lippu) pysähtyy. Loppukuva pysyy hiljaisuuden ajan; häivytys mustaan on renderin viimeiset 3 s.
+7. **K14:** istuutuminen laiturin reunalle ja koetus istualtaan hyväksytään tavoitteeksi (vastaa Nikon alkuperäistä toivetta jään koettamisesta); jos rigin uusi toiminto ei onnistu siististi, varalla on kyykky kannen reunalla.
+8. **K03:** koivun tilalla kohtauksen oma mänty. **K19:** nyrkit pysyvät kiinni loppuun, K20 avaa ne. **K06:** soudun kaksi airoa tehdään viimeisenä (raskas).
+9. **Cue-id:ttömät ankkurit** (pyyhkäisyt, rytminvaihdot, tahdin alut, iskut, triolit) ovat mitattuja kanavia `soitinryhmat_kullervo1.json`- ja `tapahtumat_kullervo1.json`-tiedostoissa: niitä saa käyttää kanavina, ei sekunteina.
+10. **Rakennusjärjestys:** (a) rigin yhteiset työt ensin, yksi kerrallaan: polven ja kyynärpään nykäykset (mittarin 255 + 90 tapausta), `korttiTaskuun` myös istuen, käsi povitaskulle, käsi korvalle (kupera), `huitoo`, `reunalla`, `tynka`, nousu polvelta; (b) sitten kohtaukset pahimmasta alkaen kriitikkolistan ja mittarin mukaan: K15, K17, K08, K16, K14, K06, K07, K18, K19, K12, K10, K09, K11, K13, K05, K02, K03, K04, K20, K21, K01; joka kohtauksesta ensin työlistan kohdat, jotka korjaavat bugin, sitten tekeminen, viimeisenä maisema; (c) joka vedoksesta nykäysmittari ja kriitikko.
+
+### 7.1 K01
+
+1. **YDIN.** Hän haluaa kotiin 6.12.; hän pitää korttia, jonka suuri kuva on talo ja yksi kynttilä-ikkuna. Estävää ei vielä ole, on vain pitkä matka (ruutu 1 = järvi). Tunne: odotus → päätös. Kullervon puoli: teema 0, "se mikä on hänen yllään" (maailma ennen häntä). Hahmoa ei ole: tunne näkyy käsien otteessa. Tarina: HALU syntyy tässä (6.1). Kortti lasketaan, ja järvi on ruudun 1 sama näkymä.
+
+2. **LYÖNNIT**
+ 1. `hiljaisuus_001` 0,0 (SAAPUVA) | NÄKEE: iso talokuva, kynttilä-ikkuna. TEKEE: kädet nostavat kortin alhaalta paikalleen (~40 px, 0,3 s) ja pidättävät hengitystä; peukalot kortin alakulmissa. | kortti rinnan korkeudella, valo harson takana.
+ 2. `korkea_askel_001` 0,3 | ENNAKKO: sormet kiristyvät kortin alareunan alla, kortti painuu 3 px; peukalo siirtyy ruudulle 1.
+ 3. `aksentti_A_001` 0,5 | tuuli nykäisee (kierto, siirtymä), kädet vastustavat: kortti palaa 0,5 s:ssa ilman kumia, peukalo pysyy ruudulla 1 (haluttu paikka).
+ 4. `matala_sisaan_001` 1,6 | maininki ohittaa; kyynärvarret pehmenevät (uloshengitys). Kortin kulma värähtää `tahdin_alut`-iskulla ja kaislat iskujen välillä (ostinaton ristipaino). Palaa K21:ssä.
+ 5. `accelerando_001.alku` 3,5 (G3 päättyy 4,1) | ENNAKKO: kortti nousee 8 px, sitten lasku alkaa. `aksentti_B_001` 4,2: pieni toinen puuska kallistaa korttia 1,5°, lasku ei pysähdy.
+ 6. `cresc_aalto_002.alku` 5,4 → `tahdin_alut` 5,88 | kortti on alhaalla: jää alareunaan n. 20 % näkyviin, kädet ja hiha kantavat sitä. Kortti jää käteen, kuten 6.3 vaatii. Kaislat taipuvat.
+ 7. `tasanne_001` 6,2 → `korkea_sisaan_001` 6,8 (LÄHTEVÄ) | käsi hengittää; 6,8 (klarinetin esitahti = hänen äänensä) sormet sulkeutuvat kortin reunaan, 3 px veto = valmius K02:n huitoon. Aurinkosilta yhtyy ehjäksi pylvääksi.
+
+3. **MAISEMA.** (a) C: saarten ja pilvien peilikuva tyyneen veteen, pehmeämpi ja tummempi, rikkoutuu `rikki(D)`:n mukaan. (b) D: koivunoksa vasempaan yläkulmaan. Se on K02:n koivu, ja se huojuu `tuuliK`:n mukaan.
+
+4. **SÄILYY.** Kädet, hiha, kortti ja sen kuvat, harso, kameran reitti, mainingit, laituri, saaret, kaislat, valo vasemmalta, kaikki nykyiset ankkurit.
+
+5. **RAKENTAJAN TYÖLISTA**
+ 1. Kortti ja kädet jäävät alareunaan (`nosto` 1150 → n. 880 px). Ankkuri `accelerando_001` → `tahdin_alut` 5,88. Keskiraskas, kohtaustiedosto.
+ 2. Kynttilä-ikkunan lämpö ei pimene harsossa (piirretään sävyn jälkeen, kanava `orkesteri_aanekkyys`). Ankkuri `hiljaisuus_001` ja `cresc_aalto_001`. Kevyt, kohtaustiedosto + `kortti_esine.js`.
+ 3. Alkunosto, ennakko ja peukalon pito (lyönnit 1–3). Ankkurit `hiljaisuus_001`, `korkea_askel_001`, `aksentti_A_001`. Keskiraskas, `piirraKortinKadet`-parametrit (ei uutta TOIMINTOa).
+ 4. Ristipaino, `aksentti_B_001`-puuska ja 6,8:n otteen tiukennus. Kevyt, kohtaustiedosto.
+ 5. Auringon x/y ja sävy sovitetaan K02:n ensimmäiseen ruutuun (6.0 kohta 6), aurinkosilta ehyeksi. Ankkuri `korkea_sisaan_001`. Keskiraskas, kohtaustiedosto.
+ 6. Peilikuvat ja koivunoksa (MAISEMA). Ankkuri `tasanne_001`. Keskiraskas.
+ 7. Hihat yhtenäiseksi paloiksi (kriitikko C). Kevyt, `kortti_esine.js`.
+
+6. **EPÄVARMAA**
+ - `parina_ehdokas_001` ja `pizz_ehdokas_001` ovat vain ehdokkaita, joten en ankkuroinut niihin mitään.
+ - `iskut` ja `tahdin_alut` ovat mitattuja kanavia (0,36 · 1,78 · 3,14 · 4,44 · 5,88), eivät cue-id:itä.
+ - `aksentti_A_001` on mahdollisesti vain äänitteen ensimmäinen ääni (kuunteluopas §8).
+ - En nähnyt K02:n ensimmäistä ruutua tarkasti. Auringon x on arvio kontaktiarkista, ja korttisliverin sopivuus laituriin pitää katsoa renderistä.
+ - Ilmeitä ei ole (ei kasvoja), joten "ajattelee" näkyy vain otteena.
+
+Työkuvat: `F:\code\Sibelius-Kullervo\runs\kortti\v4\s01\arkki.png` ja `arkki2.png`.
+
+### 7.2 K02
+
+1. **YDIN.** Hän haluaa yli järven. Vene lähtee ilman häntä, ja hän huitoo, painuu kasaan, katsoo korttia ja nostaa leuan. Kaipuu muuttuu uhmaksi ja iloksi. Näkyy kaunis ja uhmakas puoli (teema 1: 1a paino, 1b uhma). Tarinassa halu kotiin saa ensimmäisen esteen, ja hän vastaa nauramalla ja tarttumalla pyörään (K03).
+
+2. **LYÖNNIT** (§8 = musiikissa on, kuva ei vielä käytä)
+1. paateema_0.alku 7,1 → aksentti_B_002 7,7. SAAPUVA: kortti on K01:stä kädessä alhaalla. Hän näkee veneen lähtevän, kulmat nousevat. B_002:ssa paino päkiöille ja käsi vie kortin povitaskuun (korttiTaskuun, 7,1–8,3). Kortti ei katoa kesken ruudun. Leveä kuva.
+2. S.ev.iskut 8,3–10,06 + korkea_pois_001 9,4. Hän huitoo vapaalla kädellä, yksi heilautus per kaksi iskua. Olka johtaa, kyynärpää ja ranne tulevat perässä, katse on veneessä. Kimallus himmenee ja huitominen hidastuu.
+3. korkea_sisaan_002 10,9 (paateema_hyppy_1 10,5). Vene ei käänny. Käsi laskee ja hartiat painuvat. Hän ottaa kortin povitaskusta (korttiTaskuun käänteisenä, 10,9–12,2) ja kamera ajaa kasvoihin. Sooloklarinetti [§8]: ruudussa liikkuu vain hän (hengitys, silmät, tukka), vesi ja vene lähes hiljaa. Ei korttilähikuvaa.
+4. aksentti_B_003 13,8 → E4 14,2. Katse nousee kortista kaislaan ja järvelle, leuka ylös (1b). Pitkän sävelen aikana kortti taskuun (14,7–15,7), näkyvästi. Kamera ulos.
+5. tasanne_002 16,5. Käsi silmille, katse seuraa venettä. Toinen käsi hakee pyörän tangon (ote pysyy). Silmille nostettu käsi valuu hitaasti alas B_004:ään.
+6. aksentti_B_004 19,6. Rengas nousee hänen taakseen. Hän vilkaisee olan yli: vartalo, pää ja jalat kääntyvät vaiheittain. Kulmat kurtussa, sitten hän kääntyy takaisin.
+7. tasanne_002.loppu (~22,0; kuultava n. 21) + aksentti_B_005 22,4. Oboekirkastus [§8]: kapea valolaikku vastarannan harjulle ja vesi alkaa liikkua samalla hetkellä, ei yleiskirkastus. Katse seuraa huojahtavaa mäntyä. cresc_aalto_003 23,5: kasvot tuuleen, hän nojaa.
+8. aksentti_A_002 25,7 / dim_aalto_002 25,9. Aalto lyö laiturin pään taakse. Hän ei väisty: leuka ylös, nauru, olkapäät nytkähtävät iskuilla. Crescendon huippu tulee vasta teeman jälkeen [§8], joten nauru kestää dim_aalto_002:n yli.
+9. cresc_aalto_004 28,5 → korkea_askel_002 29,0 → aksentti_B_006 29,3. LÄHTEVÄ: hän kääntyy vaiheittain pyörään, reunavalo syttyy tukkaan, käsi sulkeutuu tankoon B_006:ssa ja helma läpsähtää. Katse on kotiin päin, ja asento jatkuu K03:n alkuun.
+
+3. **MAISEMA.**
+(a) Periaate B: yksi valon tapahtuma. Valolaikku harjun kylkeen kohdassa 7.
+(b) Periaate C: pilvet ja saarten reunat peilautuvat veteen pehmeämpinä ja tummempina. Veneen rengas ja B_004:n rengas rikkovat peilin.
+
+4. **SÄILYY.** Ilmeet ja kasvojen animaatio, kasvokuvan muoto, paletti ja miljöö, T-laituri, pyörä kannella, soutaja ja airot iskuissa, vastavalo ja varjot, yksi kameran ajo ulos, nauru ja tankoon tarttuminen. Suunnat kirjoitetaan "poispäin" ja "kotiin päin". Peilauksen jälkeen vene ja pyörän etupää osoittavat samaan suuntaan.
+
+5. **RAKENTAJAN TYÖLISTA**
+1. Kortin reitti: korvaa nykyinen haku/nosto ja `pose.kortti`-kytkin korttiTaskuun-toiminnolla (7,1 pano; 10,9 otto; 14,7 pano). Alkukuvassa kortti on kädessä (K01:n jatko). Ankkurit: paateema_0.alku, korkea_sisaan_002, E4. Keskiraskas, kohtaustiedosto riittää.
+2. Roiske: lähtö poikkilavan kaukoreunan takaa, pisarat kaareutuvat kannelle. Pylväs ja vaahtomassa eivät ole pyörän ja hahmon kohdalla ilmassa. Ankkuri aksentti_A_002. Keskiraskas, kohtaustiedosto.
+3. Huitominen: olka johtaa, kyynärpää +0,1 s, ranne +0,2 s, kämmen auki, hidastus korkea_pois_001:ssä. Uusi `TOIMINNOT.huitoo(vaihe)`. Keskiraskas, uusi rigin toiminto.
+4. Kirkastus: valolaikku harjulle ja veden amplitudi ylös, ankkuri tasanne_002.loppu. Kevyt, kohtaustiedosto.
+5. Kasvot tuuleen ja katse mäntyyn (B_005, cresc_aalto_003). Kevyt, kohtaustiedosto.
+6. Kolme käsi-ankkuria uusiksi cue-kortin cue-id:iin (ks. kohta 6). Kevyt, kohtaustiedosto.
+7. Peilikuvat veteen. Ankkuri orkesteri_aanekkyys (veden vaihe). Kevyt, kohtaustiedosto.
+
+6. **EPÄVARMAA**
+- Nykyiset käsi-ankkurit (silmille nosto, repun hihna) ovat `harmonia_vaihto_002/003` ja `taso_askel_006`, joita ei ole cue-kortilla. Kohdan 5 lyönnissä käytän kortin cuetä tasanne_002; ne pitää siirtää.
+- Kirkastuksen tarkka aika: 21 vai 22 s. Kortilla ei ole oboe-cueta.
+- Videosta en pystynyt erottamaan, onko tangolla ollut käsi jo 16–25 s. Käsi näyttää koskevan tankoa ennen 28,5:tä.
+- Huitomisessa rigin kaukokäsi ei ole vaihtoehto: se on vartalon takana (Niko P46). Jos `huitoo` ei onnistu, käytetään lähikättä ja kortti paneen taskuun jo kohdassa 1.
+- Rigillä ei ole "jalka polkimelle" -toimintoa. K03:n saapuva jalka jää K03:n tehtäväksi.
+
+### 7.3 K03
+
+1. YDIN: Hän haluaa kiertää järven ja polkee: ainoa huoleton kohtaus, eikä mikään estä. Tunne: huojentunut ilo → vapaus → hiljainen katse kauas. Näkyy puoli "luonnon lapsi" (§7 teema 2, valo lämpenee hänen ympärillään). Kohtaus vie tarinaa: voima on tässä vielä ehjää ja iloista, joten K06:n rikkoutuminen sattuu.
+
+2. LYÖNNIT (kaikki suunnat "kotiin päin"):
+1. `fermaatti_001` 30,6 (SAAPUVA; + `aksentti_B_007`, `dim_aalto_003`): hän on laiturin päässä, lähikäsi puristaa tankoa koko pidon ajan (käsi ei liiku ennen jousia, §8), hartiat painuvat. Katse kotiin päin. Kortti ottaa taskusta (`korttiTaskuun` vaihe 1→0) pidon lopussa. Kamera sisään puolikuvaan.
+2. `paateema_alkuaihe_2` 31,75 → `aksentti_B_008` 33,3 + `tasanne_003` 34,2: vilkaisu korttiin kävellen, yksi askel per isku. B_008:ssa kortti takaisin taskuun (vaihe 0→1, yli 1 s), pää nousee. Pyörä hänen takanaan.
+3. `paateema_hyppy_2` 35,75 + `aksentti_B_009–011` (36,8 / 38,4): leuka ja rinta nousevat, askel pitenee. Jokainen B-isku on tuulenpuuska männyissä ja tukassa.
+4. `parina_ehdokas_003` 40,0 → `matala_askel_002` 40,1 → `aksentti_A_003` 41,1: tarttuu satulaan ja tankoon, kaksi juoksuaskelta, jalka yli (ennakointi: paino taakse). A_003: ensimmäinen polkaisu, sora. `korkea_isku_ehdokas_002` 41,1: lintuparvi nousee männystä (huilu/linnut-sääntö).
+5. Rytminvaihto 47,2 (kanava `rytmin_vaihdot`) → `aksentti_B_016` 48,6: polkeminen rauhoittuu, hän istuu selkä suorana. B_016: metsä aukeaa, pää nousee, olemassa oleva ilme pehmenee, katse molempiin järviin. Pyyhkäisy 37,5 ja 47,4 (kanava `pyyhkaisyt`): lintuparvi kaartaa korkealla.
+6. `korkea_askel_005` 57,9 → `aksentti_B_022` 58,2 → `tasanne_005` 59,0: kädet irti epäsymmetrisesti (lähikäsi ensin, toinen 0,4 s myöhemmin), kyynärpäät pehmeinä, ranteet löysinä, ei suoraa T:tä. Huuto taakse nojaten, tukka ja takki tuulessa.
+7. `tremolo_ehdokas_001` 61,0 + `dim_aalto_006` 62,0 + `fermaatti_002` 62,3: kaiku-renkaat vastarannalla. Hän nauraa kaiulle ja tarttuu tankoon ennen jarrutusta (kädet tangolla 0,9 s ennen `dim_aalto_006`:ta). Takapyörän ura.
+8. `korkea_askel_006` 67,1 → `tasanne_006` 68,0 → `korkea_askel_007` 71,4 → `aksentti_B_024` 71,8 (LÄHTEVÄ): taluttaa pyörän koivulle jo 63,6–65,0, nojaa sen runkoon 67,1. Käsi otsalle vain 65,0–67,1. Sitten vetää repun olalta (68,0), kantaa sen kädessä (71,4), pyörä jää koivua vasten (K04 match cut).
+
+3. MAISEMA: (a) järvien ja pilvien peilikuva molemmin puolin tietä (kortti 10, periaate C/I). (b) Etualalle kehys: tumma mänty tai kaisla yhteen kulmaan (D).
+
+4. SÄILYY: miljöö ja paletti, tien korkeus melodian mukaan, poljinkierros per isku, pyörän/hahmon erillispiirto, kasvot ja ilmeet, kamera, kaiku-renkaat, ura.
+
+5. RAKENTAJAN TYÖLISTA:
+1. Kädet irti pehmeiksi (epäsymmetria, pehmeät kyynärpäät, löysät ranteet). Kohdistuu `korkea_askel_005`:een. Keskiraskas. Muutos keho.js:n `pyoraily` `irti`-osaan.
+2. Kortti `korttiTaskuun`-toiminnolla (`fermaatti_001`, `aksentti_B_008`). Kevyt, kohtaustiedosto.
+3. Lopun repun otto, pyörän nojaus koivuun ja otsakäden lyhennys (`korkea_askel_006`–`aksentti_B_024`). Raskas. Uusi TOIMINNOT.reppu(vaihe) ja nojauspiirto.
+4. Lintuparvet (`korkea_isku_ehdokas_002`, pyyhkäisyt). Kevyt, kohtaus.
+5. Otteen pito fermaatissa. Kevyt.
+6. Rytminvaihto 47,2: istuutuminen ennen B_016:ta. Kevyt.
+7. Peilikuvat ja etukehys. Keskiraskas, kohtaus.
+
+6. EPÄVARMAA: Pyyhkäisyillä ja `rytmin_vaihdot`-kanavalla ei ole cue-id:tä K03-kortilla (kuunteluopas §8, aikoja ei tarkistettu datasta). Koivua ei ole kohtauksessa, mänty kelpaa. Lintuparven ankkuri on kortin kuvausta heikompi. Nykäysmittari: k03 on 25 nykäystä, joista 67,1 kovin (1,52, kE.E). Ilmeitä en voinut tarkistaa kokonaan, joten "hymy/nauru" käyttää vain olemassa olevia ilmeitä. Videon 29–72 s katsoin kontaktiarkeilla.
+
+### 7.4 K04
+
+1. **YDIN.** Hän haluaa perille nopeammin. Hän istuu junassa, tarkistaa kortin takaa "6.12.", nukahtaa ja säpsähtää, ja rata loppuu väliasemalle. Tunne kulkee kärsimättömyydestä yksinäisyyteen. Näkyvä puoli on voima ilman kohdetta: väkevä poika, jolla ei ole mitään tehtävää (§7 teema 1c, orpo). Kohtaus tuo koko elokuvaan ajan paineen (6.0 kohta 8), ja matka päättyy väärään paikkaan ennen yösijaa.
+
+2. **LYÖNNIT**
+1. matala_pois_001 (72,5), SAAPUVA: hän istuu jo ikkunassa, leveä kuva. Hän NÄKEE radan edessä ja AJATTELEE "nopeammin" (kulmat yhteen). Hän TEKEE: oikea käsi vetää repun olkahihnaa, selkä painuu penkkiin (K03:n repun otto jatkuu). REAGOI: uloshengitys, vaunun keinahdus iskuissa. Kamera lähtee ikkunaa kohti.
+2. cresc_aalto_007 (73,8) → aksentti_B_027 (74,4): hän naputtaa ikkunalautaa kahdella sormella, tahti kiihtyy vauhdin mukana. Toinen käsi hakee povitaskun, ja kortti nousee taskusta.
+3. aksentti_B_028 (76,8): kortti pienenä kädessä, puolikuva. Ilme pehmenee (koti). Peukalo liikkuu kortin reunaa pitkin.
+4. aksentti_B_029 (78,1) → ritardando_002 (78,8): ilme muuttuu 0,6 s ennen tekoa. Hän kääntää kortin peukalolla ja etusormella ja katsoo takapuolta. Sitten katse menee ulos laskevaan aurinkoon ja takaisin kortille, rystyset vaalenevat.
+5. aksentti_B_030 (81,2), B_031 (81,9) ja matala_sisaan_002 (82,5): pää nytkähtää alas ja nousee, painuu uudestaan ja asettuu lasia vasten. Kortti valuu kädestä polvelle. Nämä matalat iskut kuva ohittaa nyt.
+6. aksentti_A_004 (83,1): ennakkona pää nytkähtää 0,12 s ennen iskua. Vastaantulevan junan valokaista pyyhkii hänen yli. Silmät aukeavat, ja käsi nappaa kortin nyrkkiin ennen kuin se putoaa.
+7. matala_askel_004 (83,1) → ritardando_002: kortti menee NÄKYVÄSTI povitaskuun (kesto 1 s, ei ikkunalaudan alle). Jarrutus heittää vartaloa eteen (F = ma), ja käsi tarttuu edessä olevaan selkänojaan. Katse seuraa hidastuvaa asemaa.
+8. korkea_isku_ehdokas_004 (86,6), LÄHTEVÄ: hän nousee, vetää hihnat ja kävelee ovelle. Aseman lamppu syttyy kylmänvalkoisena (triangeli). dim_aalto_007 (88,4): laaja kuva, kamera vetäytyy.
+
+3. **MAISEMA.** (a) Auringon heijastuspylväs sillan alla olevaan jokeen (periaate C). Se vierii vauhdin mukana ja hiipuu ritardandossa. (b) Loppuvalo väritön (ei lämmin eikä kylmä), kuten kuunteluopas §8 K04 suosittaa avoimen kvintin vuoksi. Silloin K05:n lämmin/kylmä on ensimmäinen värilämpö.
+
+4. **SÄILYY.** Junan ja ikkunoiden rakenne, elokuun iltarusko, kamera-avaimet, kiskosaumat, ilmeet (uupumus, ihmetys), kortin käännös (korttiKierto), vastaantulevan junan ajoitus, tremolo-heinä ja -lanka sekä ulosastumisen poisto (P37).
+
+5. **RAKENTAJAN TYÖLISTA**
+1. Kortti povitaskuun näkyvästi istuen (A_004+0,6). Keskiraskas. Käytä `korttiTaskuun`; jos istuva pohja ei toimi, tarvitaan uusi pito-asento rigiin.
+2. Pidempi uni: ankkurit B_030, B_031 ja matala_sisaan_002, ei vain cresc_aalto_008. Kevyt, kohtaustiedosto.
+3. Katseen vaihto kortin takapuolelta aurinkoon ja takaisin (`S.ennakoi`, B_029, tahdin_alut). Kevyt, kohtaustiedosto.
+4. Loppuvalo väritön (dim_aalto_007) ja lamppu syttyy cuessa korkea_isku_ehdokas_004. Kevyt, kohtaustiedosto.
+5. Jokiheijastus (vauhtikanava). Kevyt, kohtaustiedosto.
+6. Sormien naputus ikkunalaudalla (B_027→B_028). Keskiraskas, uusi `TOIMINNOT.naputus`.
+7. Jarrutuksen etukumara ja selkänojan ote (ritardando_002). Keskiraskas, kohtaustiedosto.
+
+6. **EPÄVARMAA.**
+- 2 fps ei erota säpsähdystä: 83,5 näkyy vain valokaista, ja kortti on silloin vielä kädessä.
+- 84,1 kortti katoaa ikkunalaudan alle (kriitikon löydös, näin saman).
+- Nousun aikana (86,6–88,0) pää jää ikkunan yläreunan yläpuolelle ja näkyy vain selkäreppu ja torso. Se voi näyttää viasta; korjaus olisi korkeampi ikkuna-aukko.
+- Loppukuvassa (88,4) hahmoa ei näy lainkaan, vaikka cue-kortti sanoo "yksin laiturilla". 6.0 kohta 3 vaatii pienen hahmon asennon. Ulosastumisen poisto (P37) ja tämä ovat ristiriidassa, joten tarvitaan tuottajan päätös. `ULOS_LAITURILLE`-lohko on valmiina, mutta rikki.
+- Tuki `korttiTaskuun`-toiminnolle istuessa on todentamatta.
+
+Työkuvat: F:/code/Sibelius-Kullervo/runs/kortti/v4/s04/sheet_1.png, sheet_2.png ja sheet_3.png.
+
+### 7.5 K05
+
+1. YDIN: Hän haluaa yösijan mutta ei osaa pyytää; pesee tien pois, laulaa itsekseen, ja kun lahja odottaa laiturilla, hän ottaa sen kahdella kädellä kuin särkyvän. Ujous → kiitollisuus. Näkyy teema 3, hänen hiljainen laulunsa (§7), ja tarinan ensimmäinen varovainen ote (6.1 aihe 2), jonka K06 rikkoo.
+
+2. LYÖNNIT
+1. pudotus_001 + tauko_001 | SAAPUVA: näkee savun nousevan suoraan, katse saunaan ja alas; peukalot repun hihnoihin; kävely pehmenee tauossa, uloshengitys laskee hartiat | laaja, laiturin pää oikealla. [§8 K04: valo väritön, lämpö vasta torven ensimmäisestä terssistä]
+2. pizz_ehdokas_002 → 003 | käsi laiturin lautaan, polvi alas; kallistuu reunan yli, kämmenet kupiksi vedenpinnan ALLE, rengas kämmenen ympärille | kamera sisään (cresc_aalto_009).
+3. pizz_ehdokas_004 → fermaatti_004 | nostaa kämmenet kasvoille, yksi veto, vesi valuu kyynärpäihin; pudistaa tukan, pisarat kannelle | puolikuva.
+4. fermaatti_004 + subito_f_001 | katse löylypilveen, ujo puolihymy; istuu (käsi penkin reunaan, paino siirtyy, 1 s, ei ilmassa); laulaa, keinahdus joka pitkällä sävelellä | puolikuva, sitten lähikuva (dim_aalto_008).
+5. subito_p_001 | vaikenee, ikkunaan syttyy valo; katse penkille; nousee, jää hetkeksi kumaraan, käsi niskaan: onko lahja hänelle? | laaja, ikkuna ja penkki.
+6. dim_aalto_009 → fermaatti_005 | kolme hidastuvaa askelta; sormenpäät leivän päälle, ei tartu; molemmat kämmenet pyyhkeen alle, rintaa vasten (K21:n ottoele) | seuraa häntä.
+7. fermaatti_006 → pizz_ehdokas_006 | silmät kiinni, pyyhe päähän, hankaus tremolon tahtiin; pisara tukasta kannelle. LÄHTEVÄ: pyyhe harteille, kääntyy vaiheittain (jalat, vartalo, leuka) kotiin päin, katsoo rannan halkopinoa ja pölkkyyn iskettyä kirvestä, kädet pyyhkeen päissä | leveämpi kuva. [§8 K05: 8 s hiljaisuudessa mikään uusi ei ilmesty, vastausta ei tule]
+
+3. MAISEMA: (a) peilikuva (kortit 10, 19): sauna, savu ja metsänreuna pehmeämpänä veteen; renkaat rikkovat sen. (b) lämmin vastaan kylmä (periaate A): vesi kylmänä, vastaranta lämpimänä vasta terssissä.
+
+4. SÄILYY: ilmeet ja lauluanimaatio, zoomit, löylypilvet, neljä laulettua aksenttia, ikkunan syttyminen, pyyhkeen hankaus, kävelyn nopeus, silmät sulkeutuvat, miljöö ja värit.
+
+5. TYÖLISTA
+1. Pesu veteen (nyt kämmenet ilmassa, kriitikko A): kohdista käden IK ja vesiraja, renkaat kämmenen kohtaan. pizz_002–004. Keskiraskas, kohtaustiedosto.
+2. Istuutuminen: nykyinen liukuminen kneel → istuu korvataan vaiheittaiseksi (tuki, paino). Poistaa nykäyksen 93,27 (kT.E 0,48). fermaatti_004. Keskiraskas, kohtaustiedosto.
+3. Lahjan ottoele (leipä sormenpäin, pyyhe kahdella kämmenellä) ja epäröinti nousussa; pehmennä nykäys 105,9 (kT.E 0,41). subito_p_001, fermaatti_005. Keskiraskas, kohtaustiedosto (kE 6 ja 3 on).
+4. Loppukäännös ja halkopino + kirves kuvaan (sama paikka kuin K06:n alussa); kamera leveämmäksi lopussa. fermaatti_006, pizz_ehdokas_006. Keskiraskas, kohtaustiedosto; käännös kuten nykyinen nousun käännös (ei peilausta).
+5. Alun hidastus ja peukalot hihnoissa. tauko_001. Kevyt, kohtaustiedosto.
+6. Väritön alku → lämpö terssistä (lampo-kanavan rajaus). Kevyt.
+7. Peilikuva. Kevyt.
+Uutta rigin toimintoa ei tarvita.
+
+6. EPÄVARMAA: vedenpinnan tarkka y laiturin päässä; näkyykö vastarannan lämpö/kylmä-horjunta videossa (en erottanut ruuduista); neljännen aksentin aika (104,89) on kanavadataa, ei cue-id, joten ikkunan valo pysyy subito_p_001:ssä; K06:n halkopinon tarkka paikka K05:n kuvassa.
+
+### 7.6 K06
+1. YDIN: Hän haluaa maksaa yösijan työllä, hakkaa ja soutaa, mutta voima rikkoo kaiken mihin hän tarttuu; into → häpeä. Näkyy "voima ilman mittaa" (§7 teema 4); luo vastakohdan, jonka K13 (hiutale) ja K16 (halot varoen) korjaavat.
+2. LYÖNNIT:
+1) pizz_ehdokas_007 (saapuva) | näkee halkopinon, hymyilee (into) | nostaa halon maasta pölkylle, nykäisee kirveen irti pölkystä kahdella kädellä | laaja, kamera ajaa.
+2) pizz_ehdokas_008 → cresc_aalto_011 | paino takajalalle, kirves nousee yhtenä liikkeenä; hiljaisuudessa (118,9–119,5) sisäänhengitys, selkä kaartuu.
+3) aksentti_A_006 | isku; ilme laajenee, hymy hyytyy 0,6 s. Viisi sisääntuloa (sisaantulo_001–004) = viisi eri vastaanottajaa: halon puoliskot, pölkyn V, lastut, tukka, hiha. aksentti_A_007: varsi katkeaa osuessaan V-uraan (ei ilmaan); matala_askel_007 horjahtaa.
+4) dim_aalto_010 → fermaatti_007 | katse terään maassa, sitten tynkään (ajatus ennen tekoa); korkea_askel_011 askel taakse; nostaa tyngän silmien tasalle ja kääntää, vapaa käsi koskee säröä sormenpäillä (nyt maila-asento ~6 s). Puolikuva.
+5) fermaatti_008 → _009 | tynkä putoaa; asettaa halon pinoon, KÄSI OSUU hirsiin (nyt ilmaan); pino kaatuu hitaasti, hän jää kädet puoliksi auki.
+6) aksentti_A_008–012 | joka vedolla katse rikkoutuneeseen osaan ennen seuraavaa vetoa, yhä hätäisemmin (diminuutio); kaksi airoa hankaimissa, yksi käsi per airo; a012: nostaa jalat penkille.
+7) triolit 144,4–147,2 → aksentti_A_013 | nousee veneessä viidessä portaassa pasuunaiskuilla (polvet, lantio, selkä, hartiat, leuka) täyteen mittaansa; kerää airon palat syliin; vene ajelehtii a013:een (nyt rantaan 150 s), köli raapii, hän horjahtaa maihin; a014: katse tolppaan.
+8) korkea_askel_015 → aksentti_B_052 | polvillaan palat vierekkäin, avoin kämmen (lähikuva); 161,4 LÄHTEVÄ: nousee, kääntyy kotiin päin (oikealle), katse ylös, ensiaskel.
+3. MAISEMA: (a) K05:n sauna pienenä vastarannalla, ikkunassa lämmin valo ja savu, himmenee dim_aalto_011:ssä (lämpö sammuu); (b) soutukuvaan tumma kaislakehys alakulmaan ja auringon peilipolku, rikkoutuu airon renkaista.
+4. SÄILYY: iskut, pinon kaatuminen, vetojen rikkoutumiset, polvistuminen, tolpan katkeaminen, ilmeet, paletti, kameran ajo.
+5. TYÖLISTA:
+1) Tyngän pito: uusi TOIMINNOT.tynka (fermaatti_007), keskiraskas, rigi.
+2) Veneen ajelu päättyy a013:een, nousu portaina triolien mukaan, palojen keräys (korjaa paikallaan 145,2–149,2): keskiraskas, kohtaus.
+3) Pinon kosketus: päätepiste lähemmäs, käsi hirsiin (fermaatti_008): kevyt, kohtaus.
+4) Lähtö: loppukäännös ja askel (aksentti_B_052): kevyt, kohtaus.
+5) Halon asetus pölkylle (pizz_ehdokas_007): keskiraskas, kohtaus.
+6) Soudun kaksi airoa ja hankaimet (aksentti_A_008): raskas, rigi (soutu).
+7) Maisema 3a–b: kevyt, kohtaus.
+6. EPÄVARMAA: videosta 2 kuvaa/s: käsien kosketukset ja ilmeet soutukuvassa (hahmo pieni) eivät erotu; K05:n loppukuvaa en tarkistanut (pz7:ssä halko on jo pölkyllä); sauna-ikkunan paikka vastarannalla ja lyöntien 6–7 ajoitus vaativat rakentajan kokeen.
+
+### 7.7 K07
+
+1. YDIN: Hän haluaa nähdä, missä koti on. Hän juoksee laelle, nostaa kortin maisemaa vasten ja huutaa maalle. Este on se, ettei maasta tule vastausta. Tunne kulkee ylpeydestä (täyttää kuvan ensi kertaa) säpsähdykseen, kun valo sammuu. Teema 5, ylpeys: rinta aukeaa, leuka nousee (1b). Tämä on ensimmäinen kerta, kun hänen voimansa saa tilaa eikä riko mitään. K08 repii sen häneltä.
+
+2. LYÖNNIT
+- `paatos` (SAAPUVA): Hän katsoo ylös laelle, samalla katseella kuin K06:n lopussa. Hän juoksee rinnettä, ja vapaa käsi työntää polvesta tai kiveen ylämäessä. Kortti on povitaskussa. Kuva on kokokuva rinteestä.
+- `korkea_askel_016`: Riekko lähtee jalkojen edestä. Hän NÄKEE sen: pää nykäisee 0,15 s jälkeen, askel lyhenee ja katse seuraa lentoa 1,5 s. Hän hymyilee olemassa olevalla ilmeellä. Kokokuva.
+- `matala_askel_009`: Hän astuu viimeisen askeleen laen kivelle ja ottaa leveän asennon (1,2 s). Kamera menee alas, tumma lohko alkaa.
+- `aksentti_B_053` → `aksentti_B_054`: Käsi on povitaskulla jo ennen B_053:a ja ottaa kortin 1 s ajan näkyvästi. Hän ei seiso. Hän kävelee laen reunaa ja nostaa kortin silmän eteen. B_054:ssä kortti laskee ja katse nousee horisonttiin kotiin päin. Kortti on pieni esine kädessä.
+- `aksentti_B_055` → `tasanne_ff_001`: Kortti menee taskuun (`korkea_askel_017`: hengitys). Kaksi kättä nousee suun ympärille ennen huippua. Rinta nousee ja pää taakse. Huuto huipussa: `dim_aalto_013`. Koko vartalo osallistuu (polvet joustavat, selkä kaartuu). Kädet avautuvat sivuille olkalinjaan.
+- `aksentti_B_057` → `aksentti_A_015`: Hän laskee kädet ja kuuntelee. Pää kallistuu ja kaukokäsi menee korvalle. Vastausta ei tule. Katse laskee (1c) ja hän kääntyy vaiheittain porotokkaa kohti. Puolikuva.
+- `aksentti_A_015–017` ja `pudotus_002` (LÄHTEVÄ): Jokaisella porolla hän ottaa askeleen laelta alas, katsoo sitä ja pysähtyy. Käsi on rento, ei lanteella. Kun kolmas poro nostaa päänsä, hän ottaa kortin taskusta ja nostaa sen kädessä auringon viimeistä laikkua kohti. Sama käsi ja kortti jatkuvat K08:ssa.
+
+3. MAISEMA
+- Valolaikku tunturin kyljessä pilven alla (kortti 1, B). Se alkaa kutistua `dim_aalto_013`:ssa ja sammuu `pudotus_002`:ssa.
+- Etualan kehys (D): kelo tai oksa kuvan reunassa. Se on staattinen.
+
+4. SÄILYY
+- Ilmeet ja kasvojen animaatio.
+- Juoksusykli ja jalat maassa rinteessä.
+- Porotokan reaktiot viulun iskuihin.
+- Kaiun renkaat.
+- Auringon lasku ja valon liukuminen K08:n alkuun.
+- Riekon lento.
+- Vaivaiskoivun värinä.
+- Kamera ja sauma K08:aan.
+
+5. RAKENTAJAN TYÖLISTA
+1. Korvaa 181–189 s:n jäätynyt askelasento ja käsi lanteella oikealla kävelyllä alas laelta. Askeleet osuvat `aksentti_A_015–017`:ään, kääntyminen on vaiheittainen. Keskiraskas, kohtaustiedosto.
+2. Huudon jälkeinen kuuntelu (`aksentti_B_057`..`aksentti_A_015`) ja vartalon osallistuminen huutoon (`dim_aalto_013`). Tämä poistaa paikallaanolon 177,1–180,5 s. Keskiraskas, kohtaustiedosto (`ikT` korvalle).
+3. Kortin otto ja pano näkyviksi: käsi taskulle ennen `aksentti_B_053`:a, ei ilmestymistä 167,7 s:ssa, uusi otto lopussa `aksentti_A_017` → `pudotus_002`. Kevyt, `TOIMINNOT.korttiTaskuun` riittää.
+4. Riekon lähdön reaktio (katse, hymy) `korkea_askel_016`:ssa. Kevyt, kohtaustiedosto.
+5. Kiipeämisote ja katse ylös `paatos`:ssa. Keskiraskas, kohtaustiedosto.
+6. Laen kivelle astuminen `matala_askel_009`:ssa. Keskiraskas, kohtaustiedosto.
+7. Valolaikku tunturin kyljessä ja etualan kehys. Kevyt, kohtaustiedosto.
+
+6. EPÄVARMAA
+- Kävelyn ja askelten paikka lopussa: en voinut varmistaa, miten `g()`-hidastus ja kävelyvaihe käyttäytyvät, jos he jatkavat.
+- Maassa jalkojen vieressä näkyy pieniä tummia ristejä. En tiedä, ovatko ne oksia vai vika.
+- Peilauksen vaikutus laelle astumiseen ja riekon suuntaan.
+- Lohkojen raja (kevyt/tumma) on arvio, ei mitattu.
+- Valitsin 6.0:n mukaan kortin oton loppuun. Taulukko 6.3 sanoo huudon aikana kortin koholla.
+
+Työkuvat: `F:/code/Sibelius-Kullervo/runs/kortti/v4/s07/arkki_01.jpg` … `arkki_06.jpg`.
+
+### 7.8 K08
+
+1. **YDIN.** Hän haluaa kortin takaisin. Hän jahtaa sitä, kurottaa ja kaatuu polvilleen kaamoksen puuskissa. Hätä muuttuu ahdistuneeksi helpotukseksi, kun hän saa sen rintaa vasten. Näkyvä puoli on "mitä hänelle tehdään" (§7 teema 6): voima ei auta, kun tuuli vie. Samalla ensimmäistä kertaa hän pitää kiinni eikä riko (6.1, aihe 2: viimeinen ele on edellistä hellempi ote). Hän liikkuu kohti kotia, eli kuvassa oikealle.
+
+2. **LYÖNNIT**
+   1. `pudotus_002` (saapuva ele) | Hän NÄKEE auringon laskevan ja ilme sammuu. Hän TEKEE: vetää kortin taskusta rintaa vasten kahdella kädellä ja suojaa sitä kyynärvarrella. Kortti on rinnalla, ei kasvojen edessä.
+   2. `fermaatti_011` ja `tauko_002` | Käyttämätön hiljaisuus: 1 s täysin tyyntä. Hän kuuntelee pää kallellaan, katse nousee tähtiin (`korkea_askel_018`), hengitys näkyy. Tuuli on 0, kortti on turvassa.
+   3. `subito_f_006` | Hän AJATTELEE ihmetystä 0,5 s ennen puuskaa. Hänen sormensa puristavat kortin reunaa ja tuuli vetää sen auki. Hän REAGOI: käsi jää ilmaan ja pää seuraa korttia ylös. Kortti irtoaa vasta, kun sormet ovat auki.
+   4. `subito_f_007`, `subito_f_008` | Juoksu, kurotus ja polvilleen: kädet ottavat vastaan maata vasten. Kriitikon löytö 196,5–197,1 (kurottaa tyhjään) korjataan: kurotus tehdään vain, kun kortti on enintään käsivarren mitan päässä. Muuten hän juoksee ja katse kantaa.
+   5. `dim_aalto_014` ja `dim_aalto_015` (käyttämätön: tuuli lakkaa kahdesti) | Hän hidastaa jokaisessa kuin seinään osuen ja hiipii. Lumi ja lehdet pysähtyvät samalla. `subito_f_010`: askel horjahtaa taakse.
+   6. `subito_p_005` ja `pudotus_003` (käyttämätön: vaimeneminen 2,6 s ennen pitoa) | Kortti nousee tuulesta. Hän pysähtyy ja nostaa käden sen alle, ilman että koskee. Kriitikon löytö 223,3–224,8 (käsi roikkuu) korjataan: käsi on selvästi kortin alla ja ottaa sen vastaan.
+   7. `fermaatti_012` (lähtevä ele) | Hän nappaa kortin, painaa sen rintaa vasten ja kortti rypistyy. Ilme muuttuu helpotukseksi, ja kortti menee takin sisään.
+
+3. **MAISEMA.**
+   - Kelo tai vaivaiskoivun siluetti etualalle kehykseksi (kortti 20, periaate D). Violetti tunturi keltaista jälkivaloa vasten (periaate A).
+   - Kapea persikka- tai okrakaista horisontissa, jonka kirkkaus laskee `pudotus_002`:ssa. Ei punaista.
+
+4. **SÄILYY.** Paikka, kaamoksen sininen rintama, kolmen paikan kortti (huilu, oboe, klarinetti), hahmon ilmeet, puuskien vastaanottajat, kamera ja kulku oikealle.
+
+5. **RAKENTAJAN TYÖLISTA**
+   1. Kurotus vain kortin ulottuvilla ja sormien puristus ennen irtoamista (`subito_f_006`, `subito_f_008`). Keskiraskas, kohtaustiedosto.
+   2. Käsi kortin alla ja kortti käteen ilman läpikulkua (`subito_p_005`, `fermaatti_012`). Keskiraskas, kohtaustiedosto.
+   3. Kuuntelu `tauko_002`:ssa (hengitys, katse ylös). Kevyt, kohtaustiedosto.
+   4. Tuulen pysähdykset `dim_aalto_014` ja `dim_aalto_015` (lumi pysähtyy, hän hidastaa). Kevyt, kohtaustiedosto.
+   5. Etualan kelo ja jälkivalon raita. Kevyt, kohtaustiedosto.
+   6. Nykäykset: kaukokäden kyynärpää (kT.E) hyppää 193,5 s, 194,1 s, 204,3 s ja 205,0 s, ja lisäksi 190,6 s (kE.W). Tasoitetaan inertialla. Keskiraskas, mahdollisesti rigin IK (keho.js).
+
+6. **EPÄVARMAA.** Mittarin mukaan paikallaan ei ole yli 2 s. En voinut todentaa, tuleeko kortin ilmestyminen K07→K08-rajalla (189,5) K07:n puolelta. Katkelmien rajat on sidottu puuskajärjestykseen, ei mitattuun teemarajaan. Lopussa kortin takapuoli näkyy isona kuvassa. Se voi olla ristiriidassa säännön 3.2a kanssa, mutta lopussa kortti menee takin sisään, mikä sopii 6.3:een.
+
+Työkuvat: F:\code\Sibelius-Kullervo\runs\kortti\v4\s08\a.png ja b.png.
+
+### 7.9 K09
+
+**1. YDIN.** Hän haluaa oikaista pimeän korven läpi kotiin. Hän raivaa oksia lampun valossa. Häntä estävät ääni, jota hän ei näe, pöllö ja runko, joka murtuu käsiin. Tunne kulkee varovaisuudesta eksymiseen. Näkyvät puolet: "voima ilman mittaa" ja "pienenee suuressa tilassa" (§7 teemat 4 ja 6). Tarinaa vie eteenpäin se, että hänen oma voimansa vie hänet harhaan. Viimeinen ele on ote, joka päästää irti hitaasti (6.4/2).
+
+**2. LYÖNNIT**
+1. `cresc_kaari_004` 224,9 / `cresc_aalto_020` 225,0 (SAAPUVA) | Hän tuijottaa pimeään tarkkana (ILMEET.paatos). Kortti on vielä rinnalla (K08:n loppu). Kaukokäsi napsauttaa päässä jo olevan lampun kytkimestä, ja valo syttyy 0,25 s:ssa. Lähikäsi vie kortin povitaskuun (`korttiTaskuun`, vähintään 1,2 s) ja taputtaa sen kiinni. | Leveä kuva, hän on pieni.
+2. `fermaatti_013` 228,2 ja `aksentti_B_078` 228,3 | Hän kuulee äänen. Jalka nousee ilmaan ja jää siihen. Lähikäsi on kuppina korvan takana ja koskettaa sitä. Pää kallistuu, lamppu hiipuu ja palaa. `dim_aalto_018` 228,8: askel hidastuu. | Tämä on ainoa puolikuva kasvoista (6.0/3).
+3. `korkea_askel_024` 231,6 | Katse ja keila nousevat latvustoon. Linssi näkyy pienenä pisteenä (ei kiekkoa).
+4. `aksentti_B_080` 243,4 ja `_081` 244,2 | Hän näkee oksan keilassa, ennakkoliike 0,4 s. Käsi tarttuu oksaan ja työntää sen sivuun. Oksa seuraa kättä ja vapautuu vasta, kun sormet aukeavat. | Puolikuva.
+5. `aksentti_B_083` 246,1 – `matala_askel_012` 254,0 (jauhaminen) | Hän pysähtyy ja painaa kaukokäden kämmenen etualan rungolle. `aksentti_B_084` 249,5: lähikäsi korvalle. Paino siirtyy jalalta toiselle tahdin mukaan, lamppu vilkkuu ja naavasta tippuu pisara per tahti. `paateema_hyppy_3` 249,0–251,1: leuka nousee kerran ja painuu taas. Hän ajattelee "eksyin". Vilkku, pisarat ja käsi irti loppuvat täsmälleen 254,0 (rytminvaihto 253,86). | Kamera pysyy leveänä `fermaatti_016`:n (255,3) ajan.
+6. `aksentti_B_087` 257,8 – `aksentti_A_026` 259,1 | Höyhen irtoaa pöllön oksalta ja leijuu keilassa. Pöllö tulee keilaan 0,6 s ennen iskua. Iskussa pöllö lentää kameran yli. Hän säpsähtää, lähikäsi on silmien edessä ja pää taakse. `aksentti_B_088` 262,3 ja `_089` 263,0: kaksi oksan työntöä.
+7. `aksentti_B_090` 263,6 ja `_091` 264,3 | Kävely loppuu kaatuneen rungon eteen. Kädet tarttuvat siihen murtumakohdan molemmin puolin, ja leuka kiristyy (uhma). | Puolikuva.
+8. `aksentti_A_027` 264,9 ja `fermaatti_017` 265,6 – `fermaatti_018` 267,2 (LÄHTEVÄ) | Runko murtuu, kädet ponnahtavat puolikkaiden mukana ja säleet lentävät. Sormet aukeavat yksi kerrallaan ja palat putoavat 0,7 s:ssa. Kädet laskeutuvat, hän katsoo niitä (ilme tyhjä, eksynyt). `aksentti_B_092` 266,9: keila kääntyy alas ja naavasta putoaa pisara keilan pisteeseen. Se jatkuu K10:n renkaana.
+
+**3. MAISEMA.**
+- Etualan runkojen joukkoon tulee yksi vaalea kelo ja yksi mäntyrunko, jolloin lajit vaihtelevat (periaate F). Tämä on staattinen muutos.
+- Keilan eteen tulee valolätäkkö maahan (periaate B, kriitikon ehdotus). Se seuraa keilaa ja sen kirkkautta (kanava keilan kirkkaus).
+
+**4. SÄILYY.** Ilmeet ja kasvojen animaatio, askelpituus = kuljettu matka, keilan maski ja valo, kaiku-lamppu, pöllön lento ja kameran laajennus, runkotasot, murtuman geometria ja jousi-heilunta.
+
+**5. RAKENTAJAN TYÖLISTA**
+1. Kortti taskuun ja lampun napsautus (lyönti 1). Lamppu on alusta päässä sammuneena, K08 hoitaa oton. Kevyt, kohtaustiedosto.
+2. Oksan kärki sidotaan käteen (`B_080/081/088/089`): käsi ohjaa oksaa, jousi vasta irtipäästössä. Keskiraskas, kohtaustiedosto.
+3. Käsi korvalle (`fermaatti_013`, `B_084`): ikE paaGeom:n korvakohtaan ja litteä käsi pois. Kupera muoto voi vaatia rigiin uuden toiminnon. Keskiraskas.
+4. Jauhaminen (`B_083`–`matala_askel_012`): kämmen rungolle ja painonsiirto tahdin mukaan. Sama toiminta, `toistoW` päättyy 254,0. Keskiraskas, kohtaustiedosto. Linssin kiekko pois kuuluu tähän.
+5. Höyhen alkaa `aksentti_B_087`:stä (nyt `dim_aalto_020`, jolloin se tulee pöllön jälkeen). Kevyt.
+6. Irtipäästö (`fermaatti_017`: sormet yksi kerrallaan) ja pisara `aksentti_B_092`:ssa. Keskiraskas, kohtaustiedosto.
+7. Puolikuva `fermaatti_016`:ssa pois (vain `fermaatti_013`). Kevyt.
+
+**6. EPÄVARMAA.**
+- En voinut nähdä, näyttääkö K08 lampun oton `fermaatti_012`:n aikana. Se ei ole K09-kortilla.
+- Pienessä kuvassa en erottanut, koskeeko käsi nyt oksaan ja lamppuun.
+- Rytminvaihdolle 253,86 ei ole omaa cue-id:tä, joten ankkuri on `matala_askel_012`.
+- Seisova etualan runko on uusi koodissa, ja sen paikka on tarkistettava.
+
+Työkuvat: `F:\code\Sibelius-Kullervo\runs\kortti\v4\s09\ark0.png`–`ark3.png`.
+
+### 7.10 K10
+
+1. **YDIN.** Hän haluaa yli suon kotiin päin. Hän tasapainoilee lankulta lankulle, ja jokainen lankku pettää hänen painostaan eri tavalla (este: oma voima ja suon pinta). Tunne: keskittynyt sitkeys → märkä, hiljainen jatkaminen. Näkyvä puoli on "voima ilman mittaa" (§7 teema 4): K07:n ylpeyden Fis muuttuu suoksi. Tarinaa vie eteenpäin kevyt askel: raskas ensiaskel → varvaskoe → hellä ote, eli 6.1:n aihe 2.
+
+2. **LYÖNNIT**
+1. `aksentti_B_093` 4:28,2 | SAAPUVA: K09:n rungosta irronnut käsi laskee ja molemmat nousevat sivuille 0,9 s. Hän katsoo lankkua, polvet joustavat ennakkoon, ja hän astuu täydellä, itsevarmalla painolla | kamera laajana, nousee kuusten ohi.
+2. `subito_f_012` + `aksentti_A_028` 4:30,7 | lankku halkeaa. Hän NÄKEE raon ja ilme muuttuu. Horjahdus taakse, `korkea_askel_029` = sisäänhengitys | `fermaatti_019` (1,2 s): jalka ilmassa, katse rakoon. Hän AJATTELEE: kevennä.
+3. `subito_f_013` + `aksentti_A_029` 4:31,9 | lankku keikahtaa. Horjahdus eteen, paino hetkeksi toiselle jalalle.
+4. `fermaatti_020` 4:35,6 → `subito_f_014` 4:36,5 | ensimmäinen varvaskoe: varvas laskeutuu pehmeästi lankulle, kädet levällään. Lankku uppoaa hitaasti; hän on jo siirtänyt painon ja astuu pois. `tasanne_013` 4:37,0: kevyt tasainen askel, polvet joustavat, kädet hieman alempana.
+5. `fermaatti_021` 4:40,5 | puolikuva. Hän hengittää sisään (`korkea_sisaan`) ja katse käy seuraavissa lankuissa. Varvaskoe kahdesti, jalka kevyesti ja ilman nykäystä. Kamera laskee lankkujen tasalle `fermaatti_022`:ssa.
+6. `subito_f_015` + `korkea_askel_030` 4:46,6 | lankku ponnahtaa. Kevennetty askel kantaa, hän ottaa lyhyen hypyn seuraavalle lankulle, ei kaadu.
+7. `dim_aalto_024` 4:54,7 → `korkea_pois_009` 4:56,6 / `fermaatti_023` | tuuli kuolee. Kädet laskevat hitaasti, hartiat painuvat (uloshengitys), paino etujalalle. Hän kuuntelee, kantaako lankku.
+8. `subito_f_016` + `aksentti_A_031` 4:57,4, `matala_askel_016` 4:57,8 | lankku katkeaa V:ksi ja hän putoaa polviin. Kädet tarttuvat lankun 6 reunaan. Kolme vetoa: `aksentti_B_103` 4:58,2 (+ `korkea_askel_034`), `_104` 4:58,9, `_105` 4:59,4. Ponnistuksen ilme tulee valmiista ilmeistä.
+9. LÄHTEVÄ: `accelerando_005` 5:00 → `aksentti_B_106` 5:01,4 | hän nousee polvilta. Käsi painaa povitaskua päältä (kortti ei näy), jotta tiedetään sen kastuneen taskussa. `subito_f_017` 5:01,7: hän astuu irtoavalle lankulle ja pois, askeleet kiihtyvät, räntä alkaa. Käsi jää taskulle (K11:n alku).
+
+3. **MAISEMA.** (a) Kaislasiluetti etualan reunaan (Nikon kortit D ja 11). Se liikkuu jousikanavalla, ei omia iskuja. (b) Allikoiden kaukoreuna kantaa horisontin okrakaistan väriä selvemmin: lämmin vastaan kylmä (A) ja heijastus (C).
+
+4. **SÄILYY.** Paletti, miljöö ja lankkujen järjestys (halkeaa … kelluu). Urkupisteen musta tasainen pinta ja peilikuva puoli askelta jäljessä. Kamera sisään, renkaat ja roiskeet. Kasvot ja ilmeet. Kulkusuunta oikealle.
+
+5. **RAKENTAJAN TYÖLISTA**
+1. Poista kortti kädestä (`bKortti`, 301,0). Tilalle `korttiTaskuun` vaihe noin 0,58 ilman korttia, ankkuri `accelerando_005` → `aksentti_B_106`. Poista märkä korttikuva. Kevyt, kohtaustiedosto.
+2. Varvaskoe pehmeäksi (`askelS`-hold, jT/jE-sekoitukset). Mittarin kärjet fE.A/fT.A ovat 271,1, 275,6, 280,5, 282,9 ja 285,3 s. Anker: `fermaatti_019–022`. Keskiraskas, kohtaustiedosto.
+3. Putoamisen ranne: kE.W 297,97 s on mittarin pahin nykäys (4,22). Pehmennä käsi-IK:n siirtymä. Ankkuri `subito_f_016`. Keskiraskas, kohtaustiedosto, mahdollisesti rigin ranneKulma.
+4. Oppimiskaari: raskas paino kahdessa ensimmäisessä lankussa, kevyt `tasanne_013`:sta alkaen. Kevyt, kohtaustiedosto.
+5. Tumma ellipsi 297,4–299,5 (kriitikko): pienempi, taivasta peilaava `vesiAllas`. Ankkuri `matala_askel_016`. Kevyt.
+6. Hiukset kameran yläreunassa 279–297: lisää tilaa pään yläpuolelle (ZOOM.matala/pM). Ankkuri `fermaatti_021–022`. Kevyt.
+7. Maiseman (a) ja (b). Kevyt.
+Uutta rigin toimintoa ei tarvita.
+
+6. **EPÄVARMAA.** Koodin vetoaikoja (iskut 298,42 / 299,10 / 299,76) ei ole verrattu `aksentti_B_103–105`:n aikoihin (298,2 / 298,9 / 299,4). Ero on 0,2–0,4 s, joten tarkistus kuuluu rakentajalle. En nähnyt, onko K09:n otsalamppu päässä. Hengityshöyryä ei ole varmistettu, joten en ehdota sitä. Videosta katsoin vain 1,5 kuvaa/s, joten kyynärpäiden tai polvien nykäyksiä en erottanut silmällä, vaan luotan mittariin. `fermaatti_019` ja `subito_f_012` alkavat samassa kohdassa (4:30,7), ja olen tulkinnut sen niin, että halkeama tulee ensin ja pysähdys heti perään. Työkuvat: `F:\code\Sibelius-Kullervo\runs\kortti\v4\s10\sheet0–4.jpg`.
+
+### 7.11 K11
+
+**1. YDIN.** Haluaa kyydin pois räntäsateesta · istuu, kuivaa märän kortin, nostaa kätensä · auto ajaa ohi · toivo → tyyni pettymys (leuka tiukalle). Puoli: "mitä hänelle tehdään" ja c-mollin "näkijä" (§7 teema 6). Tarina: maailma ei auta (`aksentti_A_033`), mutta hän jatkaa silti kotiin päin.
+
+**2. LYÖNNIT**
+1. `dim_aalto_025` 5:02,2 / `matala_askel_017` | SAAPUVA: tulee tielle poispäin kamerasta kotiin päin, lähikäsi povitaskun päällä (sama käsi kuin K10:n lopussa), askel per isku. Ilme väsynyt. Räntä tiheää, tumma hahmo erottuu siitä heikosti (§8: teema nousee esiin). Kortti taskussa.
+2. `subito_p_008/009` 5:03,0 + `korkea_askel_035` 5:03,3 | tuuli tyyntyy; hän huokaisee (hengityshöyry), käsi irtoaa taskulta, katse nousee katokseen ja lamppuun.
+3. `cresc_aalto_029` 5:04,2 + rytminvaihto 5:04,4 (`soitinryhmat_kullervo1.json`) | räntä tulee kolmen puuskan ryhminä (§8 trioliaaltoilu), hän kävelee katokseen. Ryhmät myös `triolit` 5:08,0.
+4. `ritardando_005` 5:08,0 | paino taakse, istuu. Tien päähän ilmestyvät kaukaiset valot, katse nousee (c-molli: hän näkee vain valot).
+5. `aksentti_B_108` 5:09,5 | ottaa kortin povitaskusta näkyvästi (korttiTaskuun, vaihe 1→0; korjaa 309,4), kuivaa hihaan, kolme vetoa per triolisykäys. Kortti rinnalla = turva.
+6. `matala_askel_018` 5:11,6 → `matala_sisaan_011` 5:12,0 | leuka kiristyy, katse valoihin, nousee; kortti nyrkkiin alas (hätä). Toinen käsi nousee: kyynärpää koukussa, kämmen auki tielle, olan korkeudelle (ei viistoa suoraa käsivartta).
+7. `aksentti_A_033` 5:13,8 | käsi huipussa täsmälleen iskulla; valot pyyhkivät, räntä pyörteilee, huivi ja tukka lähtevät auton mukaan. Katse seuraa bussia pään käännöllä, vartalo pysyy kotiin päin (ei käännöstä).
+8. `aksentti_B_110` 5:15,0 → `dim_aalto_026` 5:17,0 | käsi laskee 1,6 s, sormet viimeisinä. Kortti povitaskuun näkyvästi 1,9 s (korjaa katoamisen 316,8): päätös.
+9. `dim_aalto_026` → `aksentti_B_111` 5:20,5 → `matala_pois_011` 5:25,9 | LÄHTEVÄ: vetää reppuhihnaa, katse alas ja kävelee kotiin päin. Askel per kaksi iskua, kamera laajaksi. Auton valot jäävät taakse, viimeinen askel leuka alas (K12 nostaa katseen).
+
+**3. MAISEMA.** (a) Bussin ajovalot heijastuvat märkään tiehen pystypylväänä (C, A), vain `aksentti_A_033`:n aikana. (b) Reunavalo hahmolle lampun puolelle (kriitikko).
+
+**4. SÄILYY.** Katos, lamppu, penkki, suo, bussi, ilmeet ja kasvojen animaatio, istuminen, kuivaus, `aksentti_A_033`:n ajoitus, ei kortin lähikuvaa, ei kaukaista lämmintä pistettä (6.0.4).
+
+**5. RAKENTAJAN TYÖLISTA**
+1. Kulkusuunta oikealle: poista käännös (`tT0/tT1`, `kaan`), jolloin ristihäivytyshaamu 316,7 poistuu; kamera seuraa oikealle. `dim_aalto_026`. Keskiraskas, kohtaus.
+2. Kortti: otto `aksentti_B_108`, pano `aksentti_B_110`→`dim_aalto_026` TOIMINNOT.korttiTaskuun; poista `kortti`-kytkin. Keskiraskas, kohtaus.
+3. Käsi taskulla sisääntulossa (`dim_aalto_025`), pään käännös bussin perään (`aksentti_A_033`, `kaanto`-avain). Kevyt, kohtaus (rigi todennettava).
+4. Käden nosto uusiksi: kyynärpää, olan korkeus, ennakko 0,3 s. `aksentti_A_033`. Kevyt, kohtaus.
+5. Räntä: tyyntyminen `subito_p_008`, trioliryhmät (`evL('triolit')`, rytminvaihdot kuten k12). Keskiraskas, kohtaus.
+6. Hahmon kontrasti ränsässä alussa, sitten erottuu `ritardando_005`:ssa. Kevyt, kohtaus.
+7. Maisema (a) ja (b). `aksentti_A_033`. Kevyt, kohtaus.
+Uutta rigin toimintoa ei tarvita.
+
+**6. EPÄVARMAA.** Pään käännös vartalosta erillään (`kaanto` kääntää myös vartaloa 0,4-kertaisena; näkyvyys pitää katsoa). Triolirytmin ajat ovat vain datassa, ei cue-kortilla. Kävely lampun keilan ja kyltin ohi (kyltti D 1,1, hän DKAT 1,085) toimii vain piirtojärjestyksen varassa. Videosta en nähnyt hänen ilmeitään tarkasti puoli- ja laajakuvassa.
+
+### 7.12 K12
+
+1. YDIN: Hän haluaa päästä joutsenten mukaan. Hän juoksee pitkospuita kädet siipinä, mutta pitkospuut loppuvat ja linnut menevät. Tunne kulkee kaipuusta levottomuuteen ja sitten hiljaiseen kaipaukseen. Näkyvä puoli on luonnonlapsi (§7 teemat 1–2). Tämä on viimeinen passiivinen kohtaus (K08–K12), ja sen viimeinen ele on edellistä hellempi: kädet laskevat hitaasti. Se valmistaa K13:n hiutaleotetta (6.1 kohta 2).
+
+2. LYÖNNIT (kortti on koko ajan povitaskussa, sitä ei näytetä)
+1) matala_sisaan_012 5:28,9 / aksentti_B_112 5:29,4. SAAPUVA: hän kävelee K11:stä kotiin päin, pää alhaalla, lähikäsi povitaskun päällä. B_112: katse nousee lammelle ja askel pitenee. Kamera on matalalla perässä.
+2) aksentti_B_113 5:34,3 / aksentti_B_115 5:43,4. NÄKEE valkoiset joutsenet, ilme avautuu 0,6 s ennen tekoa. Käsi irtoaa taskulta ja vetää huivin pois suun edestä, sormet huivissa. B_115: katse ylös.
+3) cresc_aalto_032 5:42,6 / aksentti_B_116 5:46,1. Kädet nousevat ranteet edellä, kämmenet alas (ennakointi). Pyyhkäisy D3→H5 on siiven ankkuri (§8, käyttämätön). B_116: painava askel lankulle, polvi joustaa.
+4) accelerando_006 5:48,0 / aksentti_B_117 5:53,4. Hän lähtee juoksuun ja nyrkit aukeavat sormi sormelta. Jalka osuu joka lankkuun. Parvi 1 nousee ja kädet lyövät siiven vaiheessa.
+5) korkea_askel_036 5:55,3 / fermaatti_024 5:57,7 / korkea_askel_037 5:58,1. Puolikuva. Sisäänhengitys nostaa rinnan (036). Fermaatissa jalka on ilmassa ja katse seuraa parvea. Uloshengitys (037): höyry nousee ylös parven mukana (hengityskanava, §8, käyttämätön).
+6) subito_p_010 6:05,4 / korkea_askel_039 6:05,3 / cresc_aalto_034 6:06,8. Tyyntyy: kädet putoavat puoliväliin, uloshengitys käynnissä. Cresc: kädet nousevat uudelleen ja juoksu levenee kohti tasanne_ff_002:ta 6:12,8.
+7) aksentti_A_034 6:14,9 / fermaatti_025 6:15,4 / dim_kaari_001 6:16,2. Ensimmäinen viidestä nousee ja roiskuu (huippu). Hän pysähtyy kesken askeleen, kantapää ilmassa, ja kuuntelee. Juoksu hidastuu käynniksi dim_kaaren mukana. Nyt hän juoksee A_038:aan asti, vaikka musiikki on laskussa.
+8) aksentti_A_035…_038 6:17,4–6:25,7 / korkea_askel_041 6:28,0. LÄHTEVÄ ele. A_035–038 ovat joutsenten etääntymistä (§8, käyttämätön), eivät nousua. A_035: lähikäsi laskee. A_036: kaukokäsi laskee. A_037: varpaat lankun reunaan. A_038: viimeinen nousee, hän jää ja hartiat painuvat (teema 1a). 041: sisäänhengitys, kämmen avautuu vaakaan rinnan korkeudelle (ei viistoon ylös, sääntö 19) ja laskee hitaasti. K13 alkaa aksentti_A_039:ssä (rajacue).
+
+3. MAISEMA
+- Kortti 21: valkoinen vain joutsenille. Taivaan ja veden vaaleimmat kaistat alas, auringon hehku kapeaksi horisonttikaistaksi.
+- Vastarannalle kaksi sinistä, päällekkäistä vaaraa metsänrajan taakse (ilmaperspektiivi).
+
+4. SÄILYY: pitkospuut, aurinko oikealla, urkupiste (pinta ja horisontti liikkumatta), joutsenten piirto, peilikuvat ja roiskeet, lautasten rengasaallot, ilmeet ja kasvojen animaatio, siipimäinen käsien lyönti, kamera ilman pyörimistä.
+
+5. RAKENTAJAN TYÖLISTA
+1. Loppu (lyönnit 7–8): kulku dim_kaari_001:n ja fermaattien mukaan, kädet portaittain alas A_035–038:ssa. Keskiraskas, kohtaustiedosto (`kulku` ja `vE`/`vT`), ei uutta toimintoa.
+2. Hengityshöyry suun kohdalle (`k.suuKuva`): ulos 037/039/041, sisään ei höyryä. Keskiraskas, kohtaustiedosto.
+3. Polvikorjaus lähikuvassa (nykäysmittari: 354,97 s, 3,3 s, 1,03 ja 362,23 s, 6,9 s, 1,23 kE.W), ja kameran työntö 355–357,5 hitaammaksi alkaen accelerando_006:sta. Keskiraskas, rigin polvi-IK (yleinen korjaus) ja kohtaus.
+4. Lyönnit 2 ja 3: käsi taskulta huiviin ja kädet ranteet edellä. Keskiraskas. Tarvitaan uusi TOIMINNOT-ele (käsi povitaskulla / huiviin), jos asennon vE/vT-arvot eivät riitä.
+5. Joutsen ei suun kohdalle (361,4–362,6, B_122/cresc_aalto_033) ja haamukäsivarret 362,2: lintu `lintu()`-radalla pään ohi, käsien lyöntitaajuus ≤ 3 Hz. Kevyt, kohtaustiedosto.
+6. Maiseman kaksi muutosta (kohta 3). Kevyt, kohtaustiedosto, ankkurina vain tasanne_ff_002 (laaja kuva).
+
+6. EPÄVARMAA
+- Katsoin videon 1 ruutu/s, joten käsien ja jalkojen sulavuutta en voinut arvioida.
+- Rigin hengityshöyryn tukea en tarkistanut.
+- Joutsenten lentosuunta on ratkaisematta (6.0 kohta 2); nyt ne lentävät oikealle kameraa kohti. Sanoin siksi "kotiin päin" ja "poispäin".
+- fermaatti_025:n ja _026:n kesto 1,18 s on kortin arvio.
+- aksentti_A_039 ei ole K12:n oman kortin cue vaan rajacue.
+- Työkuvat: F:/code/Sibelius-Kullervo/runs/kortti/v4/s12/arkki_1..4.png (kontaktiarkit 1 ruutu/s).
+
+### 7.13 K13
+
+1. **YDIN.** Hän ei halua mitään: ottaa vastaan sen, mitä tulee (hiutale), ja pitää sen rikkomatta. Sitten valo kylmenee, hän tajuaa joulukuun ja lähtee. Tunne: väsynyt helpotus → rauha → hymy → havahtuminen. Näkyvä puoli on "mitä hän olisi voinut olla" (§7 rivi 7, teema 1 duurissa). Tässä hän oppii ensi kerran pitämään rikkomatta (6.1), ja K14 sulkee kämmenen nyrkkiin.
+
+2. **LYÖNNIT** (suunnat: "kotiin päin")
+1. aksentti_A_039 + fermaatti_027 (6:28,0) SAAPUVA: K12:n levällään olleet kädet vajoavat sivuille. Hän NÄKEE valon, kasvot nousevat ja silmät painuvat puoliksi kiinni. Hän pysähtyy pehmein jaloin ja vetää syvään henkeä, hartiat laskevat. Reunavalo kasvaa tukassa. Puolikuva.
+2. korkea_askel_042 (6:29,3): katse seuraa joutsenen sulkaa veteen. Paino siirtyy, uloshengityshöyry nousee.
+3. korkea_pois_011 (6:33,6): sormet aukeavat 0,5 s ennen. Lähikäsi nousee reideltä kämmen ylöspäin, ja hiutale lipuu ohi. Hän ei tavoittele, käsi jää odottamaan.
+4. tasanne_020 (6:36,5): kämmen on vakaana rinnan korkeudella, katse kämmenessä. Kamera tulee lähemmäs (ei kortin lähikuvaa).
+5. fermaatti_028 (6:38,2): hiutale laskeutuu ehjänä, hymyn häive (0,2). Kaukokäsi tulee kupiksi 0,2 s myöhemmin. aksentti_B_129/130 (6:38,9 / 6:40,3): katse veteen 0,5 s ja takaisin. tempo_epavarma_008 (6:40,0–6:47,0): kämmen tasapainottelee, paino vaihtaa jalalta toiselle (korjaa seisomisen 399,7–403,6).
+6. cresc_kaari_007 (6:42,5) → aksentti_B_131 (6:44,9): kämmen nousee hitaasti kasvoille. Sisäänhengitys alkaa 0,7 s ennen B_131:tä, ja hän puhaltaa hiutaleen kevyesti vedelle (päästää irti, ei riko).
+7. aksentti_A_040 + subito_f_019 + korkea_sisaan_012 (6:45,7–6:46,1): joutsenen varjo ylittää kasvot ja katse nousee. Hymy aukeaa subito_f_019:ssä (teema 1) ja hän suoristuu kokonaiseksi.
+8. aksentti_B_132 (6:47,0) → tasanne_021 (6:48,2): askel vesirajaan ja polvistuminen (yli 1 s), sormenpäät veteen ja rengas. Jääneulaset kasvavat rannasta sormen vierestä tasanne_021 + 1,3 s (rytmin vaihto 6:49,5, ei cue-id) ja hän katsoo ihmeissään. aksentti_B_133 (6:51,5): käsi nousee hitaasti pois, hymy hiipuu.
+9. matala_askel_021 (6:54,8) LÄHTEVÄ: hän nousee B_133:sta alkaen (0,9 s) ja ottaa kortin taskusta (1 s) ja vilkaisee sitä enintään 1,5 s. Kaukorannan jää risahtaa, pää nykäisee sinne ja kortti menee povitaskuun. Tyhjä lähikäsi laskeutuu ja avautuu (K14 vilkaisee sitä).
+
+3. **MAISEMA.** (a) Periaate G: lumi sinistä ja roosaa varjopuolella, valkoista vain valon osumakohdassa. (b) Kortti 11: reunajää ja avovesi rinnakkain, kaislat jään läpi. Jää kasvaa vain tasanne_021:stä alkaen.
+
+4. **SÄILYY.** Ilmeet ja kasvojen animaatio, lampi ja heijastukset, pizz-renkaat, joutsenen varjo, hengityshöyry, varjo seuraa maata, kamera leveästä puolikuvaan, ehjänä laskeutuva hiutale.
+
+5. **RAKENTAJAN TYÖLISTA**
+1. Poista lätäkkö, halkeama ja säpsähdys (P47 tekemättä). Polvistuminen vesirajaan, jääneulaset, rengas. Ankkurit: B_132, tasanne_021, B_133. Keskiraskas, riittää kohtaustiedosto.
+2. Kortti `TOIMINNOT.korttiTaskuun`: ulos B_133 + 0,9 s, taskuun matala_askel_021. Poista `b1`-sidonta. Kevyt, rigi valmis.
+3. Hymy: häive f28:sta, kukinta subito_f_019:ssä, leuka korkea_sisaan_012:ssa. Kevyt.
+4. Seisomisjakso: tempo_epavarma_008 tasapainottelu, painonsiirto ja kaukokäsi aiemmin. Kevyt.
+5. Käden nousu korkea_pois_011:ssä (nyt ojennus jo ennen tasanne_020:tä), katse sulkaan korkea_askel_042:ssa. Kevyt.
+6. Pilvi ja jää alkavat accelerando_007:stä. Kevyt.
+7. Maisema (a) ja (b). Keskiraskas.
+
+6. **EPÄVARMAA.** Rytmin vaihdon aika (6:49,5) on kuunteluoppaasta eikä cue-kortilla. Kaukokäsi näkyy videossa harmaana käsineenä (~409,7), mahdollinen bugi. En nähnyt peilauksen vaikutusta. Kiire loppuun tulee vain pään ja kortin nopeudesta.
+
+### 7.14 K14
+
+1. **YDIN.** Haluaa oikaista jään yli kotiin. Tekee: koettaa laituria ennen kuin luottaa siihen. Este: jää (särö). Tunne: varmuus → uhkarohkeus. Näkyy puoli "sama sankari, kovettunut" (teema 8). K13:n hiutale unohtuu nyrkkiin, ja K15:n kovuus seuraa tästä (6.1 korjaus 3). Kortti on povitaskussa koko kohtauksen eikä näy.
+
+2. **LYÖNNIT**
+1) `subito_f_020` + `aksentti_A_041` (415,1/415,4) SAAPUVA: kävelee jo laiturilla kotiin päin, katsoo tyhjää kämmentään ja sulkee sen nyrkkiin iskulla (6.0). Lumi putoaa katajasta etualalla, ja se on kuvan oma tapahtuma ilman hänen reaktiotaan.
+2) `dim_aalto_032` (415,6): nyrkki jää puoliksi kiinni. Katse nousee horisonttiin kotiin päin (halu). Askel per isku.
+3) `aksentti_B_134` + `ritardando_006` (417,7/418,0): pysähtyy kannen päähän ja painaa painon taakse 0,4 s. Katsoo alas jäälle ja miettii (kulmat sisään). Istuutuu reunalle vaiheittain 1,4 s: kädet kannen reunaan, jalat alas. Askeleet ovat jo hidastuneet ritardandoon.
+4) `aksentti_B_135` (420,4) koe 1: etujalka ojentuu ja kantapää koskettaa jäätä kevyesti. Hän vetää jalan takaisin ja katsoo sitä.
+5) `aksentti_B_136` → `cresc_aalto_037` (422,0–423,0): koe 2 lyö kovemmin (lumipöly). Koe 3: paino siirtyy vähitellen jalalle, toinen käsi pysyy kannessa, hiushalkeama kantapään vieressä.
+6) `aksentti_A_042` (423,9): särö lähtee kantapäästä selälle. Hän jähmettyy 0,4 s (ihmetys) ja virnistää 0,3 s myöhemmin. Jää kestää.
+7) `aksentti_B_138` (425,5): irrottaa käden, liukuu reunan yli jäälle ja suoristuu hartiat rullaten. `cresc_aalto_038` + `matala_askel_022` / `matala_sisaan_013` (427,0–427,3) on "väärä alku". Hän lähtee selälle painavin, iskuille osuvin askelin. Maininki ohittaa ja hän huojahtaa (ennakko 0,3 s).
+8) `subito_p_011` / `korkea_askel_044` (431,3) tyven: katsoo olan yli laituriin, kääntyminen vaiheittain. `korkea_askel_045` (433,3): pää kääntyy takaisin profiiliin kotiin päin.
+9) `matala_askel_024` / `aksentti_B_145` (434,9/435,0) → `t11` LÄHTEVÄ: nyrkit puristuvat uudelleen ja leuka painuu sisään. `tasanne_022`:n tuuli on hahmossa. Etujalka on ilmassa kesken askeleen `t11`:ssä, särö jatkuu etualalla ja hiutaleet tihenevät viimeisen sekunnin (6.3, 14→15).
+
+Korjaa kriitikkolöydöt: koetus ei erottunut, kansi oli liian matala (~15 %), kortin taskuun pano puuttui ja jalka ojentui seisten ilmaan. Käyttämättömistä musiikin asioista (§8) otetaan käyttöön kaksi: ritardando 97→88 hidastaa askeleet ja vie hänet istumaan. Rytminvaihto 7:07,1 ("väärä alku") tuo raskaat askeleet ja huojahduksen.
+
+3. **MAISEMA.** (1) Periaate G: lumi ja jää siniseen ja roosaan, valkoinen vain valon osumakohdissa. (2) Periaate C: saarten ja auringon pehmeä peilikuva kirkkaaseen jäähän. Kumpikin on staattinen.
+
+4. **SÄILYY.** Ilmeet ja kasvot. Sommitelma (K01:n järvi, saaret, aurinko, katajat ja kallio). Yksi varjo ja valo. Halkeamien ulkoasu ja ajoitus. Lumen pöllähdys. Hengityshöyry. Kamera. Hahmon perusaskel. Peilaus tehdään aikajanalla.
+
+5. **RAKENTAJAN TYÖLISTA**
+1. Istuutuminen reunalle ja kokeet 1–3 (jalka roikkuu, käsi kannessa). Ankkurit `aksentti_B_134`, `ritardando_006`, `aksentti_B_135`, `aksentti_B_136`, `cresc_aalto_037`. Raskas. Tarvitsee uuden TOIMINNOT-toiminnon (`reunalla`); varalla kyykky.
+2. Kansi `DECK` 20 → noin 80 px (kolmannes hahmosta), ja varjo seuraa. Ankkuri `aksentti_B_138` (liuku jäälle). Keskiraskas. Riittää kohtaustiedosto.
+3. Alku: kortti jo taskussa (poista `korttiTaskuun` ja `korttiKuva`). Kämmen → nyrkki (`kE`/`kT` 4→1). Ankkurit `subito_f_020`, `aksentti_A_041`. Kevyt. Riittää kohtaustiedosto.
+4. Nykäys 423,3 (mittari: `fT.A` 2.64, pahin K14:ssä). Jalan kohteen vaihto `tSh`:ssa tehdään jatkuvaksi, ja polvet (`KT` 425,8 ja 415,8). Ankkurit `cresc_aalto_037` / `aksentti_A_042`. Keskiraskas. Mahdollisesti rigin polvikorjaus.
+5. Väärä alku: raskaat askeleet, huojahdus ja askelpituus ritardandon mukaan (`ritardando_006`, `cresc_aalto_038`, `matala_sisaan_013`). Kevyt. Riittää kohtaustiedosto.
+6. Olan yli vilkaisu ja profiilikäännös vaiheittain. Ankkurit `subito_p_011`, `korkea_askel_045`. Kevyt. Riittää kohtaustiedosto.
+7. Lopun nyrkit ja `t11`-kuva: etujalka ilmassa, särö näkyy etualalla, hiutaleet tihenevät. Ankkurit `aksentti_B_145`, `t11`. Kevyt. Riittää kohtaustiedosto.
+
+6. **EPÄVARMAA**
+- Kortin paikka: 6.0.6 (K13:n lopussa taskuun) ja 6.3 (K14 "povitaskuun ennen jäälle astumista") ovat ristiriidassa. Valitsin 6.0:n. Jos K13 ei tuo korttia taskuun, kortin pano täytyy jäädä K14:n alkuun.
+- Reunalle istuutumista en voinut todentaa rigistä. `ASENNOT.laulaa` (K05) on istuma-asento, mutta reunalla jalat alas on todentamatta.
+- Kaukaista ikkunaa en lisännyt. 6.0.4 ei listaa K14:ää, vaikka K15:n ensimmäisessä kuvassa se jo on. Tuottajan päätettävä.
+- Kämmenen luettavuus zoomilla 1,9 on arvio. Aluksi voisi tiukentaa zoomin ~2,1:een.
+- Cue-kortin "kuvan vastine" -sarake on vanhentunut (esim. "kortti reunuksineen"), joten käytin vain id:itä ja aikoja.
+- Videosta (`runs/kortti/v4/s14/ark0–3.png`) näin: hän kävelee jatkuvasti vasemmalle, jalka ojentuu seisten kannen yli, hiushalkeamat ovat selvät ja kortti näkyy vain alun vilkaisussa. Jalan kosketusta jäähän en erottanut 2,5 ruutua/s kontaktiarkeista.
+
+### 7.15 K15
+
+1. YDIN: Hän haluaa pysyä pystyssä ja päästä kotiin päin. Hän puskee pyryä vastaan nyrkit kiinni, ja jää murtuu hänen alleen. Tunne: kovuus → kovuus, joka on maksanut (hän nousee, mutta katse jää valoon). Näkyvä puoli on uhmakas ja kovettunut sankari (teema 8). Kohtaus näyttää, ettei kovuus kanna, ja K16 opettaa varovaisen otteen.
+
+2. LYÖNNIT (suunnat: kotiin päin = kulkusuunta; kortti on koko ajan povitaskussa, ei näy)
+1. `t11` (437,8) SAAPUVA: askel K14:n särön yli, särö etualalla. Nyrkit kiinni, pää alas (1a). Hän ei vilkaise taakse. Kortti: povitasku.
+2. `accelerando_008` (441,0): pyry kiihtyy, leuka painuu huiviin, hartiat nousevat, nyrkit puristuvat. Askel nopeutuu iskujen mukana.
+3. `paateema_alkuaihe_4`.loppu (442,97) → `paateema_hyppy_4`.alku (443,2): hän NÄKEE vastarannan ikkunan. Ilme kääntyy 0,6 s ennen (ennakoi), pää nousee, askel pitenee. Kädet pysyvät nyrkissä.
+4. `korkea_askel_047` (447,0): AJATTELEE. Katse laskee (1c). Lähikäsi nousee povitaskulle litteänä kämmenenä (kortti tallessa) ja jää sinne.
+5. `aksentti_A_043` (448,2) + `cresc_aalto_040`: pyry lyö. Käsi pysyy taskulla, toinen nyrkki rinnan edessä, hän nojaa eikä väisty. Huivi ja tukka repeävät.
+6. `tasanne_023` (448,8–457,3): puskeminen. Rytminvaihdoissa 454,18 ja 461,46 (`soitinryhmat.rytmin_vaihdot`, ei id:tä) askel raskastuu, kun kaksijako alkaa, ja kevenee, kun se päättyy. `aksentti_B_150` (455,5): käsi laskee taskulta kyynärpää koukussa rintaa vasten.
+7. `tasanne_ff_003` (466,8) + `aksentti_A_044` (467,5) + `korkea_isku_ehdokas_029`: kovin asento ja kovin pyry. Halkeamassa jalka jää ilmaan 0,25 s (fermaatti kesken askelta), sitten polvi ja kämmen jäähän. Reaktio: ihmetys → suru.
+8. `dim_kaari_002` (468,9) → `aksentti_A_045` (472,1) LÄHTEVÄ: polvillaan katse nousee valoon. A_045 sulkee valon, ja hän nousee yhdellä jatkuvalla nousulla (käsi jäällä → polvi → jalka, 1,5 s), nyrkit sulkeutuvat. Ensimmäinen askel `korkea_isku_ehdokas_030` (472,2), sitten kävely pyryyn `kertaus_b`:hen (484,0) asti. Tämä korjaa kriitikon löydön 470,5–473,5 (polvi–seisoo–polvi–seisoo).
+
+Musiikista kuvaan uutta (§8): (a) kovin hetki on ff-tasanne 466,8, ei alku. (b) Ostinaton vaihdot ohjaavat askelta.
+
+3. MAISEMA
+- Vastarannan mökin piipusta savu, joka kallistuu samaan tuuleen (`tuuli.paikka`). Ikkunasta pieni kultainen valolaikku lumelle. Tämä vahvistaa lämpimän pisteen (6.0.4, periaate E).
+- Hangen ja jään varjopuoli violettiin ja siniseen, valopuoli vaalean roosaan (periaate G).
+
+4. SÄILYY
+Ilmeet ja kasvojen animaatio, miljöö, jäljet hangessa, lumikenttä ja puuskat, halkeaman kaksi haaraa, kamerareitti K02:n mallilla, tasanne-nojaus.
+
+5. RAKENTAJAN TYÖLISTA
+1. Nousu: poista `yritys`/`gust`-loop (`polviK`), yksi jatkuva nousu A_045:ssä. Kevyt, kohtaustiedosto.
+2. Vastatuuliasento (kädet lähelle vartaloa, kyynärpäät koukussa, heilahdus vaimenee myrskyn mukana) `tasanne_023`:sta `tasanne_ff_003`:een. Keskiraskas. Kohtaus riittää, jos asentoavaimet sen sallivat. Muuten uusi `TOIMINNOT.vastatuuleen`.
+3. Käsi povitaskulle 447,0 → 455,5 (ikE-kohde, litteä kämmen). Keskiraskas. Kohtaus riittää, jos IK yltää. Muuten kevyt `TOIMINNOT.kasiTaskulle`.
+4. Askelen raskastuminen rytminvaihdoissa (jälki ja lumipuuska ~+40 %, hartioiden veto). Kevyt, kohtaus.
+5. Alku: pyörä pois (6.0 kohta 7), särö etualalle t11:ssä. Kevyt, kohtaus.
+6. Kamera: vetäytymisen palautus alkaa `dim_kaari_002`+1,2 s, jolloin katse valoon näkyy puolikuvassa. Kevyt, kohtaus.
+7. Savu, valolaikku ja G-sävyt (kohdan 3 maisemaparannukset). Kevyt–keskiraskas, kohtaus.
+
+6. EPÄVARMAA
+- Rytminvaihtojen voima on 0,56–0,57 ja soitinlaji arvaus, joten kuvan vaste on pieni.
+- A_044 ja A_045 ovat heikkoja (+3,5 / +4,4 dB). Halkeama on siksi pieni, ja ehdokas_029 on vain ehdokas.
+- En tiedä, yltääkö rigin IK litteään käteen taskulla vai käsivarsiheilahduksen vaimennukseen.
+- Katsoin vedoksen 4 ruudut 438–486 s. Polvet nykivät 460,7 (0,87) ja 473,6 (0,90) mittarin mukaan. Syy on todennäköisesti rigin polvi-IK, ei kohtaus.
+- Peilaus (kotiin päin = oikealle) on tehtävä aikajanalla, jolloin mökki ja vastaranta siirtyvät samalla.
+
+Työkuvat (kontaktiarkit): F:\code\Sibelius-Kullervo\runs\kortti\v4\s15\sheet0.png … sheet5.png
+
+### 7.16 K16
+
+Kortti on povitaskussa koko kohtauksen (3.2a). Videosta katsottu 1,5 ruutua/s (`runs/kortti/v4/s16/ark_01–05.jpg`).
+
+**1. YDIN.** Hän haluaa lämmön, kantaa halot ehjinä ja sytyttää tulen kolmannella tikulla; kylmä luukku ja kaksi sammuvaa tikkua estävät. Tunne kulkee yksinäisyydestä lämpöön. Kullervon puoli on oma hiljainen laulu (teema 3) ja K06:n voima nyt hallittuna. Tarinaa vie eteenpäin se, että hän pitää kiinni rikkomatta ja jatkaa suoraan ulos K17:ään.
+
+**2. LYÖNNIT** (cue | näkee/ajattelee | tekee | reagoi | kortti):
+1. `kertaus_b` 484,0 SAAPUVA | väsynyt, päättyy päättäväiseksi | kumartuu pinolle, nostaa halot syliin molemmin käsin (ei jo sylissä) | askeleet iskuilla `aksentti_B_157/158` (486,1; 487,9), kotiin päin | ulko, laaja.
+2. `korkea_askel_050` 488,8 → `cresc_aalto_042` 489,2 | katsoo ylös kylmään, savuttomaan piippuun | työntää oven olkapäällä | astuu pimeään.
+3. `aksentti_B_160` 492,1 · `korkea_askel_051` 493,4 | katsoo kylmää kiuasta | polvistuu, laskee halot lattialle yksi kerrallaan (ei ilmesty, kriitikon 492,2) | työnäkymä.
+4. `matala_sisaan_014` 495,4 → `aksentti_B_161` 497,4 | epäröi | puhaltaa käsiinsä, ottaa jäisestä kahvasta, avaa luukun, halot ristiin pesään | höyry.
+5. `fermaatti_029/030/031` 498,2 · 501,1 · 503,2 | turhautuu, kädet silti pehmeät | raapaisee, tikku pysyy kädessä fermaatin ajan; kaksi ensimmäistä sammuu; kolmas sytyttää tuohen, hän puhaltaa | lähikuva `tasanne_025` 501,0.
+6. `ritardando_007` 506,0 | ihmetys | hätkähtää taaksepäin, kämmenet auki | valo kasvoille.
+7. `cresc_aalto_045` 508,0 → `tasanne_026` 509,0 | laulaa e-mollissa; fraasin lopussa katse laskee tuleen | kämmenten hankaus | hankaus hidastuu `ritardando_007`:n mukana ja kämmenet jäävät ojoon `tasanne_027`:ssä 522,8.
+8. `aksentti_B_165` 515,4 · `korkea_askel_052` 515,8 | tarkkailee | poimii lattialta halon, laskee pesään ehjänä | kipinät vain aukosta.
+9. `tasanne_028` 530,5 → `accelerando_009` 535,7 → `tasanne_ff_004` 536,5 LÄHTEVÄ | lämmin katse ovelle | nousee käsi polvella, sulkee luukun raolle, kävelee ovelle (`aksentti_B_174/175`: 531,7; 532,8), kääntyy vaiheittain, astuu ulos | ovesta valo hangelle, ei pyyhkäisyä.
+
+Musiikissa oleva, jota kuva ei vielä käytä, on kolme asiaa:
+- `ritardando_007` hidastaa hankausta (lyönti 7).
+- `accelerando_009` nopeuttaa lähdön (lyönti 9).
+- Hehku kasvaa jatkuvasti ja leikkaus K17:ään tapahtuu samalla tasolla (§8).
+
+**3. MAISEMA.**
+- G ja F: hanki sinisenä ja roosana horisontin puolella, ja tykkykuusten väliin yksi kelo ja yksi paljas koivu.
+- Reunavalo ja lämmin lattialaikku pesän edestä (staattinen, tulen koon mukana).
+
+**4. SÄILYY.** Kasvot ja ilmeet, K05:n sauna, kiuas ja luukku, tikkujen ja tuohen sekvenssi, lähikuva 505–509, ikkunan valo ja savu, kamera sisään ja ulos.
+
+**5. RAKENTAJAN TYÖLISTA** (vaikuttavuusjärjestyksessä):
+1. Poista oranssi pyyhkäisy 531,5–533 ja tee lähtö (lyönti 9) · `tasanne_028` → `tasanne_ff_004` · raskas · kohtaustiedosto riittää (hahmoI→hahmoU, `kaanto`); uusi TOIMINTO "nousee polvelta" olisi apu.
+2. Halon nosto pinosta (lyönti 1) · `kertaus_b` · keskiraskas · kohtaustiedosto (`kumartuu`, `halko()`).
+3. Halot laskeutuvat yksi kerrallaan · `aksentti_B_160`, `korkea_askel_051` · kevyt · kohtaustiedosto.
+4. Uusi halko pesään ja kipinät · `aksentti_B_165` · keskiraskas · kohtaustiedosto (`V.halko`).
+5. Hankaus hidastuu `ritardando_007`:llä · kevyt · kohtaustiedosto.
+6. Käsiin puhallus ennen luukkua · `matala_sisaan_014` · kevyt · kohtaustiedosto (`cupE`).
+7. Maisema (kohta 3) · kevyt · kohtaustiedosto.
+
+**6. EPÄVARMAA.**
+- Videossa ei ole ääntä, joten laulun suun aukeamista en voinut todentaa.
+- Oven suunta ulkokuvassa ja hänen kulkusuuntansa ulos jäi epäselväksi: ovi on päädyssä, ja "kotiin päin" ulos vaatii tuottajan päätöksen.
+- Tikkujen sammuminen oli ruuduissa vaikea nähdä.
+- Cuet `sivuteema_7` ja `tremolo_ehdokas_010` ovat ehdokkaita.
+- En voinut mitata, kestääkö 20 s:n hankaus (510–530) ilman nykäyksiä; mittarin K16-rivit ovat pieniä (alle 0,5).
+
+### 7.17 K17
+
+1. **YDIN.** Hän haluaa yli viimeisen tunturin ehtiäkseen kotiin · kahlaa, kaatuu, nousee kolmesti · myrsky estää · sitkeys → ylpeä huuto → hiljainen, varovainen ote (kortti kädessä). Näkyy puoli 5 (ylpeys, K07:n pari) ja 1a–1c; tarve "pitää rikkomatta" alkaa näkyä: huudon jälkeen ote on jo varovainen (6.1 korj. 3). Kaupungin valot eivät ole perillä (H-pedaali, §8).
+
+2. **LYÖNNIT** (suunnat "kotiin päin")
+1. `tasanne_ff_004` 536,5 | SAAPUVA: oven valosta hangelle; kämmen painaa povitaskun kiinni, toinen käsi huivin ylös nenän eteen, ensimmäinen askel hankeen | kortti povitaskussa, kaukokuva.
+2. `tasanne_ff_005` 549,2 / `_006` 567,8 | lippa repeää; katse ylös, vapaa käsi silmille, jatkaa; kädet tarttuvat rinteen pintaan | kaukokuva.
+3. `fermaatti_032` 578,6 | jalka ilmassa; käsi iskeytyy rinteeseen tueksi (ei ilmaan) | lähikuva 1.
+4. `subito_f_021` 581,2 → `subito_f_022` 584,2 | puuska nojauttaa taakse, sitten polvet ja kämmenet hankeen; ilme suru | kamera polvilleen.
+5. `fermaatti_035` 593,2 | raahauksen jälkeen kämmen povitaskulle (kortti ehjä), sitten `fermaatti_036` 594,8 kämmen hankeen.
+6. `aihe_F_1` 595,0 → `_2` 601,0 | nousu 1 kämmenet polville, työntää; nousu 2 käsi rinteen pintaan, vetää; `fermaatti_038` 602,0 pysähdys kesken vedon, käsi kiinni rinteessä | lähikuva 2.
+7. `t13` 605,7 | ihmetys, katse alas valoihin; `aihe_F_3` 607,5 + pyyhkäisy 607,59 → täysi asento, `fermaatti_040` 609,1 henkäys, huuto ~610,2.
+8. LÄHTEVÄ: `fermaatti_041` 612,9 | huuto laskee, käsi ottaa kortin povitaskusta (pieni, puolikuva), kämmen suojaa; `pudotus_004` 614,87 tuuli loppuu, höyry nousee suoraan, `tauko_003` hän katsoo korttia → K18.
+
+   Korjaa löydöt: hahmo läpinäkyvä 596–603, kädet ilmaan 593–600, nyrkki yli 4 s 610,5–614,8, paikallaan 598,6–601,0 ja 604,0–607,7. Uusi: pyyhkäisy 607,59 ja myrskyn jatkuva kasvu.
+
+3. **MAISEMA.** (a) Etualan kaisla/oksa tummaksi kehykseksi kulmaan (D). (b) Kaupungin valot: lämmin piste hohtamatta kasvamatta (kylmä sävy säilyy, A + §8).
+
+4. **SÄILYY.** Ilmeet ja kasvot, kahlauksen iskurakenne, lähikuvat 1–3, kaupungin valot, laen reuna, huudon kuva, tuulen seinä, ei punaista.
+
+5. **TYÖLISTA** (vaikutuksen mukaan)
+1. Isot etualan tuiskuvanat (D1, len 380) pois hahmon päältä: hahmo ei läpinäkyvä 596–603. Kevyt, kohtaus.
+2. Nousut 593–602: kädet IK:lla polviin ja rinteeseen (`ikE/ikT`, ei `vE/vT` ilmaan); ankkuri `aihe_F_1–2`, `fermaatti_038`. Keskiraskas, kohtaus.
+3. Kortti ulos 612,9–614 (`korttiTaskuun` takaperin), nyrkki pois; `fermaatti_041`, `tauko_003`. Keskiraskas, olemassa oleva toiminto.
+4. Alku: povitasku + huivi + sivukatse; kontaktivarjo pienelle hahmolle; `tasanne_ff_004`. Kevyt, kohtaus.
+5. Pyyhkäisyn lumipilari ylös 607,59–608,3 (`pyyhkaisyt`). Kevyt, kohtaus.
+6. Myrskyn tiheys `cresc_kaari_009`:llä K16:sta; tykkykuuset `huoju`-kanavalla (`fermaatti_035–040`). Kevyt.
+7. Peilauskytkin aikajanassa (6.0). Kevyt.
+
+6. **EPÄSELVÄÄ.** Videosta en saanut varmaksi onko kortti jo kädessä lopussa. Nykäysmittarin ranteet (kE.W 587–592) vaativat erillisen katsomisen. Pyyhkäisyllä ei ole cue-id:tä, vain `tapahtumat.pyyhkaisyt`. "Porot huojuvat" (kortilla): kuvassa ei poroja, vain kanava `huoju`, jota koodi ei käytä.
+
+### 7.18 K18
+
+1. YDIN: Hän haluaa löytää kortin talon. Hän kulkee katua ikkunaparien valossa ja vertaa korttia taloihin. Este on T3:n sulkeutuva ovi ja sitten T4:n pimeä ikkuna ilman savua. Tunne kulkee toivosta hiljaiseen romahdukseen (voimakkuus 1–2). Näkyvä puoli on orpo (1c, teema 9 "kohtalo, joka odottaa"). Kohtaus vie tarinaa niin, että halu kaatuu ja tarve alkaa: hän ei riko ovea vaan koputtaa kerran ja laskee kämmenen lumeen (6.1).
+
+2. LYÖNNIT (kortti = pieni esine kädessä, ei lähikuvaa):
+- `pudotus_004` | `tauko_003` 614,9–616,2: SAAPUVA. K17:n nyrkki avautuu, kortti paljastuu kämmenessä ja peukalo painaa reunaa. Katse alas (E.kortti). Kortti on rinnan korkeudella, ei suun (nyt näyttää puhelimelta). Kävely jatkuu `matala_askel_026`:sta (615,3) kitkalla.
+- `aksentti_A_050` 617,6 ja `aksentti_B_210–219` (kooda_aihe_1): W0 ja sen jälkeen kukin pari syttyy. Katse nousee 0,3 s ennen, ensin pieni hymy. Kortti laskee rinnalle. `cresc_aalto_050` nostaa askelnopeutta. Kooda_aihe_2:n alussa (629,6) T3:n ovi avautuu ja hän kiihdyttää.
+- `aksentti_A_051` 636,3: hän juoksee kohti sulkeutuvaa ovea. Vapaa käsi kurottaa. Kämmen osuu litteänä oven lehteen noin 0,15 s iskun jälkeen. Räystäslumi putoaa (jo). Kontakti korjaa löydön 639,5–641,7.
+- `fermaatti_042` 638,9–643,4: kämmen pysyy puussa, pää painuu (1c). Hän ei koputa vieraaseen oveen. Käsi liukuu alas, katse kääntyy korttiin ja T4:ään. Hän lähtee +0,8–2 s.
+- `ritardando_011` 645,4, `subito_p_012` 647,2 ja `fermaatti_043` 651,3–654,4: kolme askelta T4:n eteen. Katse heilahtaa kortti–talo kahdesti, kortin kallistus seuraa kooda_aihe_2:n puolisävelheilahdusta (`melodia`-kanava). Askel taaksepäin näyttää räystään. `subito_p_012`:ssa tuuli tyyntyy ja hän näkee pimeän ikkunan ja savuttoman piipun.
+- `aksentti_B_235` | `aksentti_B_236` 657,0–657,8: kortti rintaa vasten (turva). `subito_p_013` 660,2: lumi ja savu lähes seisovat.
+- `aksentti_A_052` 661,6: yksi nyrkinisku oveen, kontakti 0 px. Vain postiluukun läppä ja lintelin lumipöly reagoivat, kaikki muu pysyy paikallaan. Kortti jää roikkumaan löysään käteen.
+- `aksentti_B_237–239` | `hiljaisuus_002–007` 662,4–672,7: LÄHTEVÄ. Hän vajoaa vaiheittain `fermaatti_044`:n (18 s) yli. Kämmen painuu askelman lumeen (h2, jälki jää). Kortti taskuun `hiljaisuus_005`:stä `hiljaisuus_006`:n alun +0,9 s:iin (6.0: K18:n viimeinen teko). Pää käsiin `hiljaisuus_007`:ssä. Höyry pysähtyy joka hiljaisuudessa.
+
+Musiikista käyttöön tulevat §8:n kohdat (2) ja (3) eli 18 s:n vajoaminen ja yksinäinen koputus, sekä uutena `subito_p_012/013`:n portaittainen tyyntyminen ja `melodia`-kanava.
+
+3. MAISEMA:
+- Savu kaikista piipuista paitsi T4:stä (6.0.7, kortit 16 ja 17). Savu seisoo `subito_p`:ssä ja hiljaisuuksissa.
+- Kultainen valokolmio palavien ikkunoiden alle lumelle (kortit 15 ja 17), ankkurina ikkunan syttyminen. T4:n lumi jää sinisenä (periaate A).
+
+4. SÄILYY: ilmeet ja kasvot, askelvaihe = kontakti, T3-oven avautuminen ja sulkeutuminen, räystäslumi, lyhty ja valo, 5 lumitasoa, kamera, polvistuminen ja istuutuminen cue-ankkureineen, höyry.
+
+5. RAKENTAJAN TYÖLISTA:
+1. T3-oven kosketus ja palm-liuku (A_051, f42). Keskiraskas. Kohtaustiedosto, IK-kohde oven x 945. Tarkista nykäysmittarilla.
+2. Kortin reitti: rinnalle (B_235–236), roikkumaan (A_052), taskuun (h5–h6). Kevyt. Kohtaus, `korttiTaskuun` on olemassa.
+3. Saapuva ele: nyrkki avautuu ja kortti kämmenelle (`pudotus_004`–`tauko_003`), kortti pois suun luota. Kevyt. Kohtaus (kE-muodot).
+4. Koputuksen kontakti ja kämmen portaan lumeen jälkineen (A_052, h2). Keskiraskas. Kohtaus. Jos IK ei ylety, tarvitaan uusi rigin toiminto.
+5. Savu T4:ltä pois ja `subito_p`-tyyntyminen. Kevyt. `katu.js` (jaettu, tuottaja päättää).
+6. Valokolmio lumelle (A_050, B_210–219). Kevyt. `katu.js`.
+7. Katseheiluri ja kortin kallistus melodiasta (ritardando_011, fermaatti_043). Kevyt. Kohtaus.
+
+6. EPÄVARMAA: Videosta (2 ruutua/s) näkyy, että hahmo polvistuu kadun tasolla portaiden edessä. En voi todentaa, ylettyykö käsi oveen tai askelmaan. Nyrkin osuma A_052:ssa ja savun näkyvyys vaaleissa stilleissä jäivät varmistamatta. Kooda_aihe-tunnistus on epävarma.
+
+Työkuvat: `F:/code/Sibelius-Kullervo/runs/kortti/v4/s18/sheet_01.png` … `sheet_06.png`.
+
+### 7.19 K19
+
+**1. YDIN.** Hän haluaa huutaa ulos sen, mitä kukaan ei vastaa. Hän nousee portaalta, huutaa, lyö aitaa, eikä aita murru. Tunne etenee järkytyksestä raivoon ja uhmaan, ja lopussa nyrkki pysyy kiinni. Näkyvä puoli on uhma ja voima (§7: 1b, hyppäävä motiivi, leuka ja rinta ylös), ja se on kuvan käännekohta. Tarina etenee, kun hän käyttää voimansa eikä riko mitään (6.1/4). K20 avaa saman nyrkin.
+
+**2. LYÖNNIT**
+1. `subito_f_024` 11:12,7 (saapuva): hän on K18:n kyyryssä portaalla ja kädet ovat kasvoilla. NÄKEE punaisen valon sormien välistä, ilme on suru ja sitten järkytys. TEKEE: toinen käsi lepää hetken povitaskulla (kortti on K18:n lopusta jo taskussa), sitten kädet laskevat polville. Kamera on puolikuvassa. Rintaman kimmellys tulee `sisaantulo_010` 11:13,0:ssa, 0,3 s myöhemmin, ikkunalaseihin ja lippuun.
+2. `accelerando_011` 11:15,0 ja `A_054` 11:15,5: NÄKEE taivaan, katse nousee ennen kehoa (1b). TEKEE: kädet työntävät polvista, lantio nostaa, hän seisoo. Kamera pysyy hänessä puolikuvassa. Verhon laskos `A_054` iskee ylhäällä.
+3. `A_062` 11:25,2: ensimmäiset askeleet kadulle ja kasvot ylös. Pyyhkäisy ylös (11:25,9) näkyy verhon nousuna.
+4. `tasanne_ff_012` 11:27,8: leveä asento. TEKEE: käsivarret irti kyljistä ja nyrkit alhaalla ulkona (hahmot §4, tila 6). Käsi ei ole lanteella. Nyrkit tärisevät `tremolo_ehdokas_012`:n aikana.
+5. `ritardando_012` 11:34,0 ja `tasanne_ff_013` 11:35,2: sisäänhengitys venyy tempon mukana, rinta täyttyy ja höyry nousee. HUUTO osuu `ff_013`:een. `A_063` 11:35,4 vie tukan taakse.
+6. `A_064` 11:38,7 ja `A_065` 11:39,6: takin helma nousee. Vastaliike taakse, sitten nyrkki osuu aidan yläriuhaan ja lunta lentää aidalta. Aita näkyy ja kestää.
+7. `A_066` 11:40,4 ja `dim_aalto_044` 11:41,2: REAGOI katsomalla nyrkkiä. Luukun läppä värähtää, ja pyyhkäisy alas (11:40,4) on verho. Nyrkki pysyy kiinni.
+8. `A_067` 11:44,3, `A_068` 11:47,5 ja `A_070` 11:50,6 (lähtevä): katse käy ikkunasta toiseen (W5, W6, W7), kukaan ei vastaa. Hän huohottaa leveässä asennossa, nyrkki kiinni ja höyry kulkee. Pyyhkäisy ylös (11:48,2) näkyy verhossa `A_069`:n aikaan.
+
+**3. MAISEMA.** (a) Revontulten punainen heijastuu kadun lumeen himmeämpänä, ja lumen varjot pysyvät sinivioletteina (periaate G, kortti 4). (b) Tähdet näkyvät ylhäällä staattisina.
+
+**4. SÄILYY.** Ilmeet ja huuto, K18:sta jatkuva nousu, askelten jalkalukitus, huohotus, kamerasuunta ja iskuvastaanottajat (lippu, laskokset, liekit).
+
+**5. RAKENTAJAN TYÖLISTA**
+1. Rintaman valonauha ei saa kulkea hahmon läpi (kriitikko A, 672,7–674). Piirrä se hahmon taakse. `subito_f_024`…`A_054`. Kevyt, kohtaustiedosto.
+2. Nousun kamera, 675–687 s: hahmo on nyt pieni noin 10 s. Pidä puolikuva (zoom noin 2,2) koko nousun ajan. `accelerando_011`. Keskiraskas, kohtaustiedosto.
+3. Aita näkyviin iskukuvassa, nyrkki osuu siihen (kriitikko: isku ilmaan 699,5). `A_065`. Keskiraskas, kohtaustiedosto (CAM6, AITA_X).
+4. Poista käsi lanteella (UHMA `vE`/`vT`), tee nyrkit ulos kyljistä. `tasanne_ff_012`. Kevyt, kohtaustiedosto.
+5. Poista nyrkkien avautuminen `dim_aalto_044`:ssä ja pidä jalat leveinä loppuun (6.0 19→20). K20 avaa nyrkit `accelerando_013`:ssa. Kevyt, kohtaustiedosto ja K20:n tarkistus.
+6. Katon lumi: pinkit pallot (kriitikko C) litteiksi lumilaatoiksi, joilla on sininen varjo. `A_055`, `A_060`, `A_069`. Kevyt, `katu.js`.
+7. Verhon pyyhkäisyt ja rintaman kimmellys, jotka puuttuvat kuvasta (11:25,9, 11:48,2 ja `sisaantulo_010`). Kevyt, kohtaustiedosto ja verhon parametrit.
+Uutta rigin toimintoa ei tarvita.
+
+**6. EPÄVARMAA.** Pyyhkäisyillä ei ole cue-id:tä kortilla, joten ne on sidottu lähimpään iskuun. Siitä en saanut selville, onko kortti K18:n lopussa jo taskussa. Videosta ei erota, osuuko nyrkki aitaan tarkasti. Kriitikon mainitsemaa leikkausta 687,7 en katsonut tarkemmin.
+
+Työkuvat ovat kansiossa `F:\code\Sibelius-Kullervo\runs\kortti\v4\s19\`.
+
+### 7.20 K20
+
+1. YDIN: Hän haluaa päästää irti. Hän avaa nyrkit, katsoo tyhjiä käsiään, kävelee kortin talon portaille ja vajoaa istumaan, kun verho sammuu. Este: ote ei herpoa heti, ja verho vie mukanaan sen, minkä hän huusi. Tunne kulkee uhmasta helpotuksen ja ihmetyksen kautta tyhjyyteen. Näkyvä puoli on 1c, orpo sankarin sisällä, ja ensimmäinen hetki, jolloin hän pitää kättä auki. Tämä on tarve (§6.1 aihe 2), joka K19:n nyrkin jälkeen alkaa toteutua ennen K21:n korttia.
+
+2. LYÖNNIT
+1. `accelerando_013` (alku) · SAAPUVA: K19:n leveä asento, nyrkit kiinni. Hän katsoo omia nyrkkejään. Ilme vaihtuu 0,5 s ennen kuin kädet laskevat. Ulos hengitys ja hartiat putoavat. Nyrkit kiristyvät vielä kerran, ennen kuin ne laskevat. Kortti on povitaskussa, eikä sitä näy.
+2. `fermaatti_049` · Hän näkee kämmenensä. Lähikäsi aukeaa sormi sormelta, kaukokäsi 0,35 s myöhemmin, kämmen ylös. Yksi hiutale (olemassa olevasta lumisateesta) laskeutuu kämmenelle ja pysyy ehjänä. Hän ei sulje kättä. Tämä on K13:n kaiku. Kortti on povitaskussa.
+3. `accelerando_013` (loppu) · Katse nousee vihreään taivaaseen (ihmetys). Vihreä pysyy kirkkaana. Hän kääntyy vaiheittain kohti talon portaita.
+4. `aksentti_B_252` → `aksentti_B_253` · Hän kävelee portaille kämmen edessä, hiutale kämmenellä. Liekit painuvat W3:ssa. Kun kädet valuvat alas (B_253), hiutale putoaa kämmeneltä hitaasti: tässä hän päästää irti.
+5. `aksentti_A_071` · Hän kääntyy takaisin verhoon, ja verho taittuu kasaan. Pää seuraa alas. Polvi antaa periksi jo nyt, eikä vasta pudotuksessa.
+6. `pudotus_005` · Verho sammuu ja vihreä valo menee pois. Hän laskee lähikäden portaan reunalle, siirtää painon ja istuutuu vaiheittain, vähintään 1,5 s, `tauko_004`:n loppuun asti.
+7. `tauko_004` / `fermaatti_050` · LÄHTEVÄ: hän istuu, kämmenet auki sylissä, katse maassa. Hengityshöyry on ainoa liike. Lumi tyyntyy `subito_p_014`:ssä. Kortti on povitaskussa, ja K21 ottaa sen sieltä.
+
+Kuunteluoppaan §8:sta käyttöön tulee kolme asiaa. Vihreä pysyy kirkkaana koko F-duurin ajan. Romahdus on nelivaiheinen, ja jokaisella vaiheella on oma vastaanottajansa. Neljän sekunnin lähes-hiljaisuudessa 12:00,6–12:04,9 ei ole yhtään uutta tapahtumaa.
+
+Kriitikkolöydöt korjautuvat näin. Istuutuminen 0,5 s:ssa (720,3–720,7) muuttuu vaiheittaiseksi (lyönnit 5–6). Luukun levy kasvojen edessä korjataan työlistan kohdassa 1. Ilmaan tehdyt eleet saavat esineen, hiutaleen. Paikallaan seisomista ei ole: pisin väli ilman tekoa on noin 0,9 s.
+
+3. MAISEMA
+- Lumen ja jälkien sininen varjo vaihtuu vihertäväksi (periaate G), ja jälkiin tulee vihreä heijastus (periaate C). Ne seuraavat verhoa ja sammuvat sen mukana `pudotus_005`:ssä.
+- Horisonttiin tulee kapea vaalea kaista (periaate A, B). Se on ainoa lämmin kohta vihreän ja kynttiläikkunoiden rinnalla, eikä siinä ole uutta liikettä.
+
+4. SÄILYY
+- Ilmeet ja kasvojen animaatio.
+- K19:n loppukamera ja loppuasento.
+- Punaisen kääntyminen kellanvihreäksi #A6E878.
+- Verhon laskokset (`tremolo_ehdokas_014`).
+- Kaksi animoitua käännöstä (ei peilausta).
+- Kuun varjo `pudotus_005`:n jälkeen ja kynttiläikkunat.
+- Istuma portaalla (K21:n alku).
+
+5. RAKENTAJAN TYÖLISTA
+1. Vaiheittainen istuutuminen: polvi `aksentti_A_071`, käsi portaalle `pudotus_005`, istuu `tauko_004.loppu`. Keskiraskas. Kohtaustiedosto riittää (`sekoitaAsento`, `ASENNOT.polvillaan` → `ISTUU`).
+2. Luukun levy ei saa peittää kasvoja. Siirrä istumakohtaa tai kameraa `tauko_004`:ssä. Kevyt. Jos `X_ISTUIN` muuttuu, K21:n alku muuttuu myös, joten tuottaja päättää. Kohtaustiedosto riittää.
+3. Hiutale kämmenelle `fermaatti_049`:ssä (`k.otteet.E`), putoaa `aksentti_B_253`:ssa. Keskiraskas. Kohtaustiedosto riittää.
+4. Vihreä pysyy kirkkaana `accelerando_013`:sta `aksentti_A_071`:een. Lumen ja jälkien vihreä heijastus. Kevyt. Kohtaustiedosto riittää.
+5. Nykäys KE 1,43 hetkellä 717,83 (B_253:n jälkeinen valu) pehmeämmäksi: pidempi smoothstep. Kevyt. Mittarilla tarkistetaan.
+6. Romahduksen neljä vaihetta: A_071 verho, `pudotus_005` valo pois, `fermaatti_050` pimeä pysyy ilman uutta valoa, `subito_p_014` lumi tyyntyy. Kevyt. Kohtaustiedosto riittää.
+7. Lähtevä ele: kämmenet auki sylissä asettuvat 1 s ennen `tauko_004.loppu`:a. Kevyt. Kohtaustiedosto riittää.
+
+Uutta rigin toimintoa ei tarvita.
+
+6. EPÄVARMAA
+- En voinut todentaa, näkyykö kämmenellä oleva hiutale oikein kädessä, joka on piirretty pienessä kuvakoossa.
+- Luukun levyn korjaus riippuu K21:n alkukuvasta, jota en katsonut.
+- Nykäyksen 717,83 syytä (valu vai kämmenmuodon vaihto) en erottanut videosta. Mittaririvi kertoo vain nivelen (KE) ja suuruuden.
+- Käsikirjoituksen "käsi lanteella 7 s" -tyyppistä löydöstä K20:lle ei ole. Kriitikkolista kertoo K20:sta vain "lapiokädet" ja "takaperin kävely" korjatuiksi, ja istuutumisen 0,5 s.
+
+Työkuvat: `F:\code\Sibelius-Kullervo\runs\kortti\v4\s20\sheet.png` ja `F:\code\Sibelius-Kullervo\runs\kortti\v4\s20\end.png`.
+
+### 7.21 K21
+
+Katsoin vedos 4:n kontaktiarkit (`runs/kortti/v4/s21/a1–a4.png`, `b1–b4.png`). Mitään projektin tiedostoa ei muutettu.
+
+**1. YDIN.** Hän haluaa jättää viestin taloon, jossa ei pala valoa. Hän kirjoittaa, pudottaa kortin luukkuun ja lähtee. Hänen tarpeensa on pitää varovasti ja päästää irti (kuunteluopas §7, teema 1c: orpo sankarin sisällä). Tunne kulkee surusta hiljaiseen luopumiseen. Kohtaus lunastaa K13:n hiutaleen ja K20:n avoimet kämmenet. Loppu on haikea eikä sovinnollinen: lapsen ikkuna jää palamaan.
+
+**2. LYÖNNIT**
+1. `hiljaisuus_008` (SAAPUVA ele, K20:n avoimet kämmenet): hän pidättää hengitystä. Katse kulkee kämmenistä kynttiläikkunaan ja sieltä kotioveen. Sormet sulkeutuvat hitaasti kevyeksi kuppiksi, ei nyrkiksi. Tämä korjaa 3,4 s paikallaanolon (mittari 721,9–725,3). Kortti on vielä taskussa. Puolikuva.
+2. `subito_f_025` ja `aksentti_A_072` (W3 sammuu), kesto `aihe_F_4`: käsi rintataskuun, kortti ja kynä esiin. Kortti menee polvelle ja toinen käsi tukee sitä alta. W3:n valo sammuu kasvoilta.
+3. `aksentti_A_073` (W4) ja `dim_aalto_046`: kynän kärki nousee kesken rivin iskun aikana. Kirjoitus jatkuu, kun lumi hiljenee.
+4. `pudotus_006` → `hiljaisuus_009`: katse kotiin ja pimeään ikkunaan. Yksi hiutale laskeutuu tummalle polvelle, eikä hän pyyhi sitä pois (K13:n kaiku). Korjaa paikallaanolon 732,6–735,6 ja kasvolähikuvan, jossa kirjoitus ei näy. Kamera on puolikuvassa: kasvot, käsi ja kynä.
+5. `paateema_hyppy_5` ja `aksentti_A_074` (W7, 12:15,6): 1b, eli leuka nousee ja rinta aukeaa. Sitten 1c: katse laskee korttiin, viimeiset sanat, lukeminen.
+6. `aksentti_B_256` → `subito_f_029` (W2): hän nousee ja työntää kortin luukkuun. Luukun kädet säilyvät. Kämmen jää auki ovea vasten yhden hengityksen ajaksi.
+7. `dim_aalto_048` → `hiljaisuus_011` → `cresc_aalto_058`: hän kävelee ikkunan eteen ja näkee lapsen. `subito_f_030`: hän puhaltaa käsiinsä, katse sormien yli lapseen.
+8. `aksentti_B_258` ja `aksentti_B_259` (LÄHTEVÄ ele): hän kääntyy, vyötärön korkeudella oleva käsi nousee ja laskee kesken (ei ojennettu). Lapsen käsi nousee hänen perässään. B_259:ssä hän nyökkää kerran ja jatkaa. Hän on poissa ennen `hiljaisuus_013`:n loppua.
+
+Musiikissa oleva, jota kuva ei vielä käyttänyt (§8): 1b ja 1c lyönnissä 5, sekä kuvan pysyminen hiljaisuudessa lyönnissä 9 alla.
+
+**3. MAISEMA**
+- Periaate 9 (savu kertoo ilman): `subito_p_017` ja `tasanne_pp_004`. Lippu roikkuu, savu nousee pystyyn ja lumisade loppuu. Nyt lipun tuuli on vielä 0,3.
+- Periaatteet A ja B: lapsen ikkunan lumilaikku on lopussa ainoa lämmin väri.
+
+**4. SÄILYY**
+- Alku on K20:n loppu.
+- Ilmeet ja kasvot.
+- Kuun valo ja varjot.
+- Ikkunoiden sammumisjärjestys.
+- Luukun käsien sulava liike.
+- Lapsen ilmestyminen ja käden nosto.
+- Kävelyn reitti ja jäljet.
+- Kamera vetäytyy leveäksi.
+- Ei reunusta eikä tekstiä (3.2a).
+
+**5. RAKENTAJAN TYÖLISTA**
+1. Puhalluksen nykäys: kT.E 1,36 klo 755,6 s ja 1,06 klo 754,5 s (12:34,5–12:35,6). Pidennä `eB`:n nousu 0,6 s:sta noin 1,2 s:iin. Kaukokäden muodon vaihto samalla käyrällä. `subito_f_030`. Kevyt, kohtaustiedosto.
+2. Hiljaisuus_008:n katseketju ja sormien sulkeutuminen (lyönti 1): `a.kE/kT` ja katseen paino, ilmeitä ei muuteta. `hiljaisuus_008`. Kevyt, kohtaustiedosto.
+3. Kamera kirjoittaessa: kasvolähikuva CF zoomilta 6,6 noin 4,6:een ja alemmas, jotta käsi ja kynä näkyvät. `pudotus_006` → `hiljaisuus_009`. Kevyt, kohtaustiedosto.
+4. Lyönti 5: lisää leuan ja rinnan nosto, `aksentti_A_074` ±0,3 s. Katseen paluu siirtyy `subito_f_027`:stä noin 0,5 s myöhemmäksi. Kevyt, kohtaustiedosto.
+5. Hiutale polvella (lyönti 4): yksi deterministinen hiutale `lumiAika`-polulla. `dim_aalto_046` → `hiljaisuus_009`. Keskiraskas, kohtaustiedosto. Jos ei onnistu siististi, jätetään pois.
+6. Lähtöele (lyönti 8): käden nosto ja lasku, sitten nyökkäys. `aksentti_B_258` ja `aksentti_B_259`. Keskiraskas, kohtaustiedosto, `TOIMINNOT.kirjoitus`-tyyppinen oma pieni toiminto tarvittaessa.
+7. Maailma tyyntyy: lipun tuuli, savu ja lumi nollaan. `subito_p_017` ja `tasanne_pp_004`. Kevyt, kohtaustiedosto.
+
+**6. EPÄVARMAA**
+- **Loppufade:** viimeisen sekunnin mustaan häivytys on renderin `--fade-out` (tuottajan asia, ei kohtauskoodia). Kuunteluoppaan mukaan viimeisen kuvan pitäisi pysyä noin 8 s. Fade on tuottajan päätös.
+- **Lähtösuunta:** koodi kävelee kotiin päin oikealle. Käsikirjoituksen 6.3 sanoo vasemmalle ja 6.0 jättää suunnan peilauskokeen jälkeen. En muuta.
+- **Reunus:** cue-kortin "reunus palaa" on ristiriidassa säännön 3.2a kanssa. Noudatin 3.2a:ta.
+- **Hiutale:** onko se ruudulla luettava, ei selvinnyt videosta.
+- **Luukun levy:** levy on lähellä kasvoja alussa (a1). Pelkästä videosta en voinut sanoa, onko se piirtojärjestysvika.
+- **Hiljaisuuden liike:** käsikirjoitus sanoo, ettei tauoissa liiku mikään höyryn lisäksi. Ehdotan hitaita katse- ja sormiliikkeitä mittarin ja "ei yli 2 s ilman tekoa" -säännön takia. Tuottaja päättää.
