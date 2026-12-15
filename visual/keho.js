@@ -433,7 +433,174 @@ function korttiTaskuun(pohja, vaihe = 0, p = {}) {
   b.zE = 9;
   return b;
 }
-export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun };
+// ---------------- yhteiset käsitoiminnot (P53, 15.12.2026): kohtaus ei aseta käsiä omilla ik-vakioillaan ----------------
+// Kaikki: vaihe v 0..1 (pehmeä), p.pohja = asento, josta lähdetään (oletus ASENNOT.seisoo tai toiminnon oma), p.kasi 'E' (lähi, oletus) | 'T' (kauko).
+// Paluu = asento piirraKeho:lle. v = 0 antaa pohjan (kädet pohjan asennossa), v = 1 valmis ele. Kohde-ik: ranne ei taitu yli rigin rajan (ranneKulma).
+export const KASI_OTE = [0.38 * KS, 0.03 * KS];                    // ranteesta kämmenen keskelle (pitkin, peukalon puoli), rigin yksikköä
+export const KORTTI_MITAT = { W: KORTTI_W, H: KORTTI_H, ote: [0.42 * KS, 0.02 * KS] };   // kortin koko ja pitokohta kädessä
+export const OJENNUS = OLKA + KYYNAR;                              // käsivarren enimmäispituus (olkapää -> ranne)
+export { ikOte, luuranko, kulmaA };
+// käden otepiste (rigin yksikköä, origo kuten asento) k:sta (piirraKeho:n tai luuranko():n paluuarvo); sama kuin k.otteet px:nä
+export function otePiste(k, puoli = 'E') { const kk = puoli === 'T' ? k.kT : k.kE; return add(kk.W, add(mul(kk.hx, KASI_OTE[0]), mul(kk.hy, KASI_OTE[1]))); }
+// kortin pitokohta (kortin kulmasta laskettu ote) k:sta
+export function korttiOtePiste(k) { const kk = k.kE; return add(kk.W, add(mul(kk.hx, KORTTI_MITAT.ote[0]), mul(kk.hy, KORTTI_MITAT.ote[1]))); }
+
+const ok0 = (b) => ({ ...b, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] });
+// pään pisteet rigin yksiköinä (luuranko k0): suu, silmä, otsa, korva (kuulokäytävä), pään keskipiste; hu = pään ylös, hf = pään eteen
+function paaPisteet(k) {
+  const { hu, hf, suu } = k, on = (u, f) => add(suu, add(mul(hu, u), mul(hf, f)));
+  return { suu, silma: on(0.36, 0.1), otsa: on(0.66, 0.12), korva: on(0.24, -0.3), keski: on(0.2, -0.02), leuka: on(-0.28, 0.08), hu, hf };
+}
+// asettaa kädelle muodon ja kierron (e = vaihe 0..1 pohjasta)
+function kasiMuoto(b, puoli, muoto, e, peili = 0, kierto = 0) {
+  b['k' + puoli] = lerp(b['k' + puoli] ?? 0, muoto, e);
+  b['kPeili' + puoli] = lerp(b['kPeili' + puoli] || 0, peili, e);
+  b['kKierto' + puoli] = lerp(b['kKierto' + puoli] || 0, kierto, e);
+}
+// käden otepiste G ja käden suunta hx0 (ranteesta sormiin) -> asennon ik; ranteen taite otetaan huomioon (sama sovitus kuin kirjoituksessa).
+// Jos pohjassa käsi on jo ik-ohjattu (paino > 0), siirrytään pohjan rannekohdasta; muuten FK-asennosta painolla e.
+function kasiPaikkaan(b, puoli, G, hx0, e, loc = KASI_OTE) {
+  const pk = luuranko(b), S = puoli === 'T' ? pk.ST : pk.SE, kk = puoli === 'T' ? pk.kT : pk.kE;
+  const rt = (hx) => sub(G, add(mul(hx, loc[0]), mul(perp(hx), loc[1])));
+  let hx = nrm(hx0), W = rt(hx);
+  for (let i = 0; i < 4; i++) { const [E2, W2] = ik2(S, W, OLKA, KYYNAR, -1); hx = ranneKulma(nrm(sub(W2, E2)), nrm(hx0)).hx; W = rt(hx); }
+  const wp = (b['ik' + puoli] || [0, 0, 0, 0])[3];
+  let ik;
+  if (wp > 0) { const Wm = lerp2(kk.W, W, e), hm = nrm(lerp2(kk.hx, hx, e)); ik = [Wm[0], Wm[1], kulmaA(hm), 1]; }
+  else ik = [W[0], W[1], kulmaA(hx), e];
+  b['ik' + puoli] = ik;
+}
+const puoliP = (p) => (p.kasi === 'T' ? 'T' : 'E');
+const toinenP = (s) => (s === 'E' ? 'T' : 'E');
+const pohjaB = (p, oletus) => A({ ...(p.pohja || oletus) });
+const kaukoEteen = (b, puoli) => { if (puoli === 'T') b.zT = 8; };   // kaukokäsi kasvojen/vartalon edessä: piirretään pään ja rungon yli
+
+// 1 käsi silmille: käsi otsalle varjoksi (kämmen alas, sormet yhdessä, rento), pää hieman ylös, katse kauas
+function kasiSilmille(v = 1, p = {}) {
+  const e = pehmea(v), s = puoliP(p), b = pohjaB(p, ASENNOT.seisoo);
+  b.paa -= 7 * e; b.kaula -= 3 * e;
+  kasiMuoto(b, s, 5, e, s === 'E' ? 0.295 : 0.705); kaukoEteen(b, s);
+  const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
+  const G = add(P.suu, add(mul(P.hf, 0.58), mul(P.hu, 0.64)));
+  kasiPaikkaan(b, s, G, add(P.hf, mul(P.hu, 0.08)), e);
+  return b;
+}
+// 2 käsi korvalle: kupiksi korvan taakse, sormet ylös ja hieman eteen, kämmen eteenpäin; pää kallistuu kuuntelemaan
+function kasiKorvalle(v = 1, p = {}) {
+  const e = pehmea(v), s = puoliP(p), b = pohjaB(p, ASENNOT.seisoo);
+  b.kallistus += -4 * e; b.paa -= 2 * e;
+  kasiMuoto(b, s, 3, e, 0, s === 'E' ? -62 : 62); kaukoEteen(b, s);
+  const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
+  const G = add(P.korva, add(mul(P.hf, -0.2), mul(P.hu, 0.02)));
+  kasiPaikkaan(b, s, G, add(P.hu, mul(P.hf, 0.32)), e);
+  return b;
+}
+// 3 kädet suulle: torvi (oletus) = kädet kuppina suun edessä huutoon, sormet eteen-ylös, kämmenet vastakkain; puhallus = kädet lähellä suuta kuppina
+// (kädet lämmittämään), sormet ylös-eteen. Toinen käsi vähän toisen edellä, jotta molemmat näkyvät.
+function kadetSuulle(v = 1, p = {}) {
+  const e = pehmea(v), puhallus = !!p.puhallus && !p.torvi, b = pohjaB(p, ASENNOT.seisoo);
+  b.paa -= (puhallus ? -6 : 6) * e; b.kaula -= (puhallus ? -4 : 4) * e;
+  for (const s of ['E', 'T']) kasiMuoto(b, s, 3, e, 0, 0);
+  b.zT = lerp(b.zT ?? 0, 8, e);
+  const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
+  const f = puhallus ? 0.5 : 0.78, a = puhallus ? 40 : 24;
+  const hx = rot(P.hf, a * D), Gn = add(P.suu, add(mul(P.hf, f), mul(P.hu, puhallus ? -0.04 : -0.1)));
+  kasiPaikkaan(b, 'E', Gn, hx, e);
+  kasiPaikkaan(b, 'T', add(Gn, add(mul(P.hf, puhallus ? 0.2 : 0.34), mul(P.hu, puhallus ? 0.02 : -0.02))), hx, e);
+  return b;
+}
+// 4 kädet polvilla: istuen tai polvillaan kädet reisillä, kämmenet alas, sormet polvea kohti, hartiat hieman eteen (p.pohja: istuva tai polvillaan oleva asento)
+function kadetPolvilla(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.polvillaan);
+  b.s1 += 8 * e; b.s2 += 10 * e; b.kaula += 6 * e;
+  for (const s of ['E', 'T']) kasiMuoto(b, s, 5, e, s === 'E' ? 0.295 : 0.705);
+  b.zT = lerp(b.zT ?? 0, 1.2, e);
+  const k0 = luuranko(ok0(b));
+  for (const [s, H, K, f] of [['E', k0.HE, k0.KE, 0.6], ['T', k0.HT, k0.KT, 0.74]]) {
+    const ax = nrm(sub(K, H)), n = perp(ax);
+    kasiPaikkaan(b, s, add(add(H, mul(sub(K, H), f)), mul(n, 0.24)), ax, e);
+  }
+  return b;
+}
+// 5 pää käsiin: kumartuneena (istuen tai polvillaan) kasvot käsiin, kyynärpäät alas; sormet ylös otsalle/hiuksiin. p.pohja kuten kadetPolvilla
+function paaKasiin(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.polvillaan);
+  b.s1 += 14 * e; b.s2 += 22 * e; b.kaula += 18 * e; b.paa += 26 * e;
+  for (const s of ['E', 'T']) kasiMuoto(b, s, 3, e, 0, 0);
+  b.zT = lerp(b.zT ?? 0, 8, e);
+  const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
+  const G = add(P.keski, add(mul(P.hf, 0.18), mul(P.hu, 0.1)));
+  const hx = rot(P.hu, 16 * D);
+  kasiPaikkaan(b, 'E', G, hx, e);
+  kasiPaikkaan(b, 'T', add(G, add(mul(P.hu, 0.1), mul(P.hf, -0.06))), hx, e);
+  return b;
+}
+// 6 molemmat kämmenet ylös rinnan edessä (anova, näyttää tyhjät kädet): kyynärvarret eteen, kämmenet ylöspäin; kaukokäsi hieman edempänä
+function kammenet(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
+  b.s2 += 3 * e; b.paa += 4 * e;
+  kasiMuoto(b, 'E', 3, e, 0, 80); kasiMuoto(b, 'T', 3, e, 0, -80);
+  b.zT = lerp(b.zT ?? 0, 1.4, e);
+  const k0 = luuranko(ok0(b));
+  const Ge = add(k0.SE, [1.34, -1.02]), Gt = add(k0.ST, [1.2, -1.02]);
+  kasiPaikkaan(b, 'E', Ge, [1, 0.12], e);
+  kasiPaikkaan(b, 'T', Gt, [1, 0.12], e);
+  return b;
+}
+// 7 kämmen pintaan: kämmen litteänä kohteeseen (rigin yksikköinä). p.normaali: 'vaaka' (oletus) = pinnan normaali vaakasuora eli pinta on PYSTY (ovi, aita, seinä),
+// 'pysty' = normaali ylös eli pinta on VAAKA (jää, lankku, maa), tai oma vektori [nx, ny]. p.suunta ±1 = normaalin merkki (pysty pinta hahmon edessä: -1, oletus;
+// vaakapinta alta: +1, oletus). Kämmen on pinnan suuntainen (sormet pitkin pintaa), kämmenen keskikohta kohteessa. Ulottuvuus: OJENNUS pään mittaa olkapäästä.
+function kammenPintaan(v = 1, kohde = [1.5, 4.5], p = {}) {
+  const e = pehmea(v), s = puoliP(p), b = pohjaB(p, ASENNOT.seisoo);
+  let n;
+  if (Array.isArray(p.normaali)) n = nrm(p.normaali);
+  else if (p.normaali === 'pysty') n = [0, p.suunta ?? 1];
+  else n = [p.suunta ?? -1, 0];
+  kaukoEteen(b, s);
+  const vaakaPinta = abs(n[1]) > abs(n[0]);
+  kasiMuoto(b, s, 5, e, vaakaPinta ? (s === 'E' ? 0.295 : 0.705) : 0, vaakaPinta ? 0 : (s === 'E' ? -84 : 84));
+  const t = (p.sormet != null) ? dirA(p.sormet) : (vaakaPinta ? [1, 0] : [0, 1]);   // sormien suunta pinnan suuntaisena (oletus: vaakapinnalla eteen, pystypinnalla ylös)
+  const tn = nrm(sub(t, mul(n, dot(t, n))));
+  kasiPaikkaan(b, s, add(kohde, mul(n, 0.07)), tn, e);
+  return b;
+}
+// 8 kädet levälle: molemmat kädet sivuille (sivukuvassa lähikäsi taakse, kaukokäsi eteen), kämmenet alas, kevyesti kohoten (K03:n irti-ote, K12:n siivet)
+function kadetLevalle(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
+  b.olat += 0.2 * e;
+  b.vE = [lerp(b.vE[0], -96, e), lerp(b.vE[1], 18, e), lerp(b.vE[2], 22, e)];
+  b.vT = [lerp(b.vT[0], 80, e), lerp(b.vT[1], 8, e), lerp(b.vT[2], -22, e)];
+  kasiMuoto(b, 'E', 5, e, 0.295); kasiMuoto(b, 'T', 5, e, 0.705);
+  return b;
+}
+// 9 nyrkit: kädet nyrkkiin; p.kasi 'E' | 'T' | 'molemmat' (oletus molemmat); p.korkeus 0..1: 0 = alas vartalon viereen jännittyneinä, 1 = koholla rinnan edessä (uhma, taisteluvalmis)
+function nyrkit(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo), h = clamp(p.korkeus ?? 0, 0, 1);
+  const puolet = p.kasi === 'E' ? ['E'] : p.kasi === 'T' ? ['T'] : ['E', 'T'];
+  for (const s of puolet) { kasiMuoto(b, s, 1, e); if (s === 'T') kaukoEteen(b, s); }
+  if (h > 0) {
+    const k0 = luuranko(ok0(b));
+    for (const s of puolet) {
+      const S = s === 'E' ? k0.SE : k0.ST;
+      kasiPaikkaan(b, s, add(S, s === 'E' ? [1.0, -0.78] : [1.3, -0.62]), dirA(150), e * h);
+    }
+  }
+  return b;
+}
+// 10 kanto: kantaa sylissä (halot, airon palat): molemmat kyynärvarret vaakaan vatsan edessä, kämmenet ylös kuorman alla, selkä hieman taakse. Kuorma on kohtauksen
+// piirtämä; sen keskikohta on lähi- ja kaukokäden otepisteiden (otePiste) välissä, ja käsien täytyy olla kuorman ALLA.
+function kanto(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
+  b.s1 += -4 * e; b.s2 += -6 * e; b.paa += 6 * e; b.kaula += 4 * e;
+  kasiMuoto(b, 'E', 3, e, 0, 78); kasiMuoto(b, 'T', 3, e, 0, -78);
+  b.zT = lerp(b.zT ?? 0, 1.4, e);
+  const k0 = luuranko(ok0(b));
+  kasiPaikkaan(b, 'E', add(k0.SE, [1.18, -1.28]), [1, 0.1], e);
+  kasiPaikkaan(b, 'T', add(k0.ST, [1.0, -1.28]), [1, 0.1], e);
+  return b;
+}
+export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun,
+  kasiSilmille, kasiKorvalle, kadetSuulle, kadetPolvilla, paaKasiin, kammenet, kammenPintaan, kadetLevalle, nyrkit, kanto };
 
 // ---- esineiden osat (rigin yksikköinä) ----
 const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };

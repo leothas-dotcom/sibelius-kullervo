@@ -51,3 +51,19 @@ Esim.: `piirraKasi(ctx, { ranne: [x, y], suunta: [Math.cos(a), Math.sin(a)], H: 
 - `piirraKasi`: lisävalinnat `muoto` (0..6), `kierto` (astetta), `puoli` ('E' | 'T'), `kyna`.
 - `TOIMINNOT.korttiTaskuun(pohja, vaihe, {pito, kulma})` (P47): kortti ei saa ilmestyä käteen eikä kadota. `pohja` = asento ilman korttia (esim. `kavely(v)`), `vaihe` 0 = kortti lähikädessä rinnan edessä, 0..0,55 käsi vie kortin takin povitaskuun (kortti kääntyy syrjälleen), 0,55..1 tyhjä käsi palaa pohjan asentoon. Esiin ottaminen = vaihe 1 → 0. `pito: [x, y, kulma]` = oma pitopaikka. Kohtaus EI aseta `a.kortti`-arvoa itse tämän jälkeen. Vaiheen pitää kestää vähintään n. 1 s ja olla sidottu cueen.
 - `paaAlas` (0..0,3): pää istuu syvemmällä hartioissa (lähikuvissa, joissa kaula näyttää pitkältä).
+
+## Yhteiset käsitoiminnot (P53, 15.12.2026): kohtaus EI aseta käsiä omilla ik-vakioillaan
+Kaikki `TOIMINNOT.<nimi>(v, p)`: v 0..1 (pehmeä; 0 = pohjan asento, 1 = valmis ele), `p.pohja` = asento, josta lähdetään (oletus per toiminto), `p.kasi` 'E' (lähi, oletus) | 'T' (kauko).
+Ranne ei taitu yli rigin rajan (ranneKulma); kohde pitää olla alle `OJENNUS` (2,0 pään mittaa) olkapäästä, muuten käsi jää vajaaksi. Kuvat `runs/kortti/v5/rigi/kuvat/`.
+- `kasiSilmille(v, {kasi})`: käsi otsalle silmien varjoksi (kämmen alas, sormet yhdessä), pää hieman ylös. Pohja seisoo.
+- `kasiKorvalle(v, {kasi})`: käsi kupiksi korvan taakse, sormet ylös-eteen, pää kallistuu. Pohja seisoo.
+- `kadetSuulle(v, {torvi | puhallus})`: kädet kuppina suulle huutoon (oletus) tai lähelle suuta puhallus (lämmitys). Kaukokäsi hieman edempänä (zT 8).
+- `kadetPolvilla(v, {pohja})`: kädet reisillä, kämmenet alas; pohja istuva (`ASENNOT.laulaa`, `mattas`) tai polvillaan (oletus `polvillaan`).
+- `paaKasiin(v, {pohja})`: kumartuu, kasvot käsiin, sormet otsalle/hiuksiin; pohja kuten kadetPolvilla.
+- `kammenet(v)`: molemmat kämmenet ylös rinnan edessä (anova); kaukokäsi vähän edempänä.
+- `kammenPintaan(v, kohde, {kasi, normaali, suunta, sormet, pohja})`: kämmen litteänä pisteeseen `kohde` [x,y] (rigin yksikköä). `normaali` 'vaaka' (oletus; normaali vaakasuora = PYSTY pinta: ovi, aita; `suunta` -1 = pinta hahmon edessä) | 'pysty' (normaali ylös = VAAKA pinta: jää, lankku, maa) | vektori [nx,ny]; `sormet` = sormien kulma alhaalta (oletus pitkin pintaa).
+- `kadetLevalle(v)`: kädet levälle (sivukuvassa lähi taakse, kauko eteen), kämmenet alas; K03:n irti-ote ja K12:n siipien kPeili-arvot (0,295 / 0,705).
+- `nyrkit(v, {kasi: 'E'|'T'|'molemmat', korkeus})`: nyrkit; korkeus 0 = alhaalla vartalon vieressä, 1 = koholla rinnan edessä (taisteluvalmis).
+- `kanto(v)`: kantaa sylissä (halot, airon palat): kyynärvarret vaakaan vatsan/rinnan edessä, kämmenet ylös kuorman alla. Kuorma on kohtauksen; sen keskikohta on `otePiste(k,'E')` ja `otePiste(k,'T')` välissä.
+- `korttiTaskuun(pohja, vaihe, {pito, kulma})`: (ei muutettu) toimii seisten, istuen ja polvillaan (pohja = asento ilman korttia); palauttaa itse `kortti` 0|1 niin, että kortti vaihtuu kun käsi on taskulla ja kortti on kääntynyt syrjälleen (86 °).
+- Exportit: `otePiste(k, 'E'|'T')` = käden otekohta rigin yksiköinä (k = `piirraKeho`:n tai `luuranko()`:n paluuarvo; sama kuin px-muotoinen `k.otteet`), `korttiOtePiste(k)` kortin pitokohta, vakiot `KASI_OTE` ([0.38*KS, 0.03*KS]), `KORTTI_MITAT` ({W, H, ote}), `OJENNUS`, sekä `ikOte(G, hx, w)`, `luuranko(asento)` ja `kulmaA(v)`. Kohtaus ei kopioi lukuja 0.38*KS, 0.323 tms.
