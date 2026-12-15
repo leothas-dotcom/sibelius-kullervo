@@ -485,7 +485,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
     const prox = 1 - smooth(90, 130, dKort);
     reach = Math.max(
       // puuska 1 (f_006): käsi ei ammu perään; se jää ilmaan sormet auki (hold-asento, hh yllä)
-      win(f[1] + 0.45, f[1] + 0.8, f[1] + 1.3, f[1] + 1.7) * prox,         // puuska 2: kurottaa vain kun kortti on ulottuvilla
+      win(f[1] + 0.45, f[1] + 0.8, f[1] + 0.9, f[1] + 1.4) * prox,         // puuska 2: kurottaa vain kun kortti on ulottuvilla
       win(f[2] - 0.35, f[2] + 0.05, f[2] + 0.5, f[2] + 1.0) * 0.9 * prox,  // puuska 3: kurottaa vain kun kortti on ulottuvilla, sitten polvilleen
       0.8 * sneak,                                                        // hiipii käsi ojossa
       win(f[3] + 0.0, f[3] + 0.3, f[4] + 1.5, f[4] + 2.2),                  // koivu
@@ -513,8 +513,10 @@ function heroAsento(t, V, S, kt, opt = {}) {
     }
   }
   // suojaa kasvoja kädellä puuskassa (f_007, f_010, f_011); loikka kurottaen f_007:n jälkeen
-  const sh = Math.max(win(f[1] - 0.05, f[1] + 0.12, f[1] + 0.5, f[1] + 0.9, t), win(f[4] - 0.05, f[4] + 0.12, f[4] + 0.6, f[4] + 1.1, t), win(f[5] + 0.0, f[5] + 0.15, f[5] + 0.5, f[5] + 0.9, t)) * (1 - kn);
-  if (sh > 0.001) { a.ikT = [0.55, 6.2, 35, clamp(sh, 0, 1)]; a.kT = 1; a.paa += 5 * sh; }
+  const sh = Math.max(win(f[1] - 0.45, f[1] + 0.05, f[1] + 0.5, f[1] + 1.2, t), win(f[4] - 0.45, f[4] + 0.05, f[4] + 0.6, f[4] + 1.3, t), win(f[5] - 0.4, f[5] + 0.1, f[5] + 0.5, f[5] + 1.1, t)) * (1 - kn);
+  if (sh > 0.001) { a.ikT = [0.95, 6.4, 35, clamp(sh, 0, 1)]; a.kT = 1; a.paa += 5 * sh;
+    a.vT = a.vT.map((v, i) => lerp(v, [75, 105, 0][i], sh));   // FK-käsivarsi kulkee samaan suuntaan kuin IK-kohde: kyynärpää ei pyyhkäise välissä
+  }
   a.s1 += 10 * win(f[1] + 0.1, f[1] + 0.35, f[1] + 0.6, f[1] + 0.95, t);
   // puuska 5: horjahdus
   a.lx -= 0.35 * g[4];
