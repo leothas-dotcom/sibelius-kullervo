@@ -1199,7 +1199,7 @@ export function piirraKeho(ctx, o) {
   const k = luuranko({ ...OLETUS, ...(o.asento || ASENNOT.seisoo) });
   const a = k.a;
   k.Hpx = Hpx;
-  if (globalThis.__nykays && !o.siluetti) globalThis.__nykays(o, k, Hpx, s);   // nykäysmittari (render.mjs --nykays): nivelpisteet talteen, ei vaikuta kuvaan
+  if (globalThis.__nykays && !o.siluetti && ctx.canvas && ctx.canvas.width > 64) globalThis.__nykays(o, k, Hpx, s);   // nykäysmittari (render.mjs --nykays): nivelpisteet talteen, ei vaikuta kuvaan
   // asu: 'moderni' (oletus: anorakki, reppu, vaelluskengät) tai 'kalevala' (vanha tunika, vyö ja torvi vyöllä).
   // talvi 0..1 (valinta tai asento): > 0,3 = villahuivi; palautetaan k.suuKuva (suun kohta kankaalla, hengityshöyryä varten).
   k.moderni = (o.asu ?? a.asu ?? 'moderni') !== 'kalevala';
