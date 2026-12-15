@@ -42,6 +42,10 @@
 //   hän nyökkää kutakin poroa kohti iskun hetkellä| aksentti_A_015 / _016 / _017 (S.ennakoi ennen 0)  | 0 ennen / 0.9 jälkeen
 //   hänen pään nykäys jokaisella viulun iskulla   | viulun iskut (S.ennakoi ennen 0)                  | 0.5 s
 //   katse nousee aurinkoon                        | aksentti_A_017 .. pudotus_002                      | smoothstep
+//   askel laelta alas, jalka laskeutuu iskuun     | aksentti_A_015 / _016 / _017 (jalka T, E, T)       | nosto 1.0 / 0.5 / 0.65 s ennen iskua, smoothstep; jalat maailmassa kiinni, lantio = jalkojen keskikohta
+//   kädet rentoutuvat lanteelta, heiluvat askeleen mukana | aksentti_A_015 - 1.6 .. - 0.6; heilunta = jalkojen etäisyys | smoothstep 1.0 s
+//   käsi ottaa kortin povitaskusta (korttiTaskuun 1->0) | aksentti_A_017 + 0.2 .. + 1.3                 | smoothstep 1.1 s
+//   kortti nousee auringon viimeistä valoa kohti  | aksentti_A_017 + 1.3 .. pudotus_002                | smoothstep (loppu nopeus 0)
 //   aurinko laskee kohti tunturijonoa             | paatos .. tasanne_ff_001.loppu .. pudotus_002      | lineaarinen, sitten Hermite-spline (nopeus jatkuva, loppu 0 = K08:n alku)
 //   valo (väri, savy, reuna, heitto, varjo) -> K08:n alku | aksentti_A_017 .. pudotus_002                | smoothstep 2.3 s
 //   SAUMA kamera -> K08:n alkukamera (1093,606,1.75)| aksentti_A_015 .. pudotus_002 (SAUMA.kamera)       | smoothstep; K08:n suodatin alkaa 0.5 s ennen pudotus_002:ta, siksi ei P0
@@ -59,7 +63,12 @@ import { maisema, poro, hahmoX, pensas, kivi, lakiY, tokkaY, LAKI, RINNE_D, CX, 
 
 const LEVEA = 1.2, HUUTO = { sisaan: 0.5, ulos: 0.9 };
 const HAHMO_H = 220, PH = HAHMO_H / 7.5;                   // hahmon korkeus viitetasolla; pään mitta px
-const REITTI = { x0: 2000, x1: LAKI.x + 10 };             // nousu oikealta rinteeltä laelle
+// laelta alas: kolme askelta (aksentti_A_015-017: jalka LASKEUTUU iskun hetkellä, nosto 0.5 s ennen). Jalat ovat maailmassa kiinni suunnitelluissa paikoissa (ei liukumista),
+// lantio = jalkojen keskikohta. jalka = lentävä jalka (T kaukojalka, E lähijalka), pit = kuinka monta pään mittaa edelle toista jalkaa se laskeutuu. Askelmatka ASK_D päättyy saumaan
+// (K08:n alku x 1250), joten laelle tullaan ASK_D verran aiemmin.
+const ASK = { kesto: [1.0, 0.5, 0.65], jalka: ['T', 'E', 'T'], pit: [0.5, 1.0, 0.8], nosto: [0.5, 0.4, 0.4], E0: 1.15, T0: -1.1 };
+const ASK_D = (() => { let e = ASK.E0, t = ASK.T0; ASK.jalka.forEach((f, i) => { if (f === 'T') t = e + ASK.pit[i]; else e = t + ASK.pit[i]; }); return ((e + t) / 2 - (ASK.E0 + ASK.T0) / 2) * (HAHMO_H / 7.5); })();
+const REITTI = { x0: 2000, x1: LAKI.x + 10 + ASK_D };      // nousu oikealta rinteeltä laelle
 const ZOOM = { juoksu0: 1.6, juoksu1: 2.0, keski: 2.6, kortti: 3.1, puoli: 7.0, yli: 2.0, loppu: 1.75 };   // juoksu: hahmo yli 30 % kuvan korkeudesta
 const PORO = { h: 46, n: 30, nopeus: 55, kohde: [560, 700, 830], hidastus: 0.5 };
 // poron reaktio viulun iskuun (dt = t - isku >= 0): pää nousee (tau 0.045 s), pito, palautuu; hyppy ballistinen 0.30 s; sorkat värähtävät; korva kääntyy
@@ -195,11 +204,27 @@ function valmistele(S) {
   return V;
 }
 
+// askeleet laelta alas: jalkojen maailmapaikat (pään mittaa eteen = kuvassa vasemmalle), lantion siirtymä hip (pään mittaa), nilkan korkeus ja kulma
+function jalat(t, ta) {
+  const p = { E: ASK.E0, T: ASK.T0 }, y = { E: 0.28, T: 0.28 }, ang = { E: 0, T: 0 };
+  for (let i = 0; i < ASK.jalka.length; i++) {
+    const f = ASK.jalka[i], o = f === 'E' ? 'T' : 'E', te = ta[i], ts = te - ASK.kesto[i], to = p[o] + ASK.pit[i];
+    if (t <= ts) break;
+    if (t >= te) { p[f] = to; continue; }
+    const u = (t - ts) / ASK.kesto[i];
+    p[f] = lerp(p[f], to, smooth(0, 1, u)); y[f] = 0.28 + ASK.nosto[i] * Math.sin(Math.PI * smooth(0, 1, u));
+    ang[f] = 30 * Math.sin(Math.PI * smooth(0, 0.5, u)) - 15 * Math.sin(Math.PI * smooth(0.5, 1, u));
+    break;
+  }
+  const hip = (p.E + p.T) / 2 - (ASK.E0 + ASK.T0) / 2;
+  return { hip, fE: p.E - hip, fT: p.T - hip, yE: y.E, yT: y.T, aE: ang.E, aT: ang.T };
+}
+
 // hahmon paikka viitetasolla
 function hahmo(t, V) {
   const u = clamp((V.F(t) - V.F(V.t0)) / Math.max(V.F(V.tM) - V.F(V.t0), 1e-6), 0, 1);
   const g = (v) => v - (v > 0.8 ? (v - 0.8) ** 2 / 0.4 : 0);
-  const x = lerp(REITTI.x0, REITTI.x1, g(u) / g(1));
+  const x = lerp(REITTI.x0, REITTI.x1, g(u) / g(1)) - jalat(t, V.poroT).hip * PH;
   return { x, y: lakiY(x), u, v: (REITTI.x0 - x) / JUOKSU_D };
 }
 const nopeus = (t, V) => Math.abs(hahmo(t + 0.03, V).x - hahmo(t - 0.03, V).x) / 0.06;   // px/s
@@ -210,8 +235,8 @@ function kamera(t, S, V) {
   const xL = REITTI.x1, yL = lakiY(xL);
   const Pf = [h.x - 150, h.y - HAHMO_H * 0.5];                             // juoksu: hahmo ja rinne
   const Pk = [xL - 60, yL - HAHMO_H * 0.55];                               // keskikuva alhaalta (rinta ja jalat)
-  const P2 = [LAKI.x + 25, LAKI.y - HAHMO_H * 0.80];                       // lähikuva (kasvot ja rinta)
-  const P3 = [1010, 600], P4 = SAUMA.kamera;                               // laen yli: tokka ja hän (P4 = K08:n alkukamera, mitattu)
+  const P2 = [xL + 15, yL + 2 - HAHMO_H * 0.80];                         // lähikuva (kasvot ja rinta)
+  const P3 = [1010 + 0.5 * ASK_D, 600], P4 = SAUMA.kamera;                               // laen yli: tokka ja hän (P4 = K08:n alkukamera, mitattu)
   const eB = smooth(V.tM, V.tB, t);
   let zoom, x, y;
   if (t < V.tM) { const e = smooth(V.t0, V.tM, t); zoom = lz(ZOOM.juoksu0, ZOOM.juoksu1, e); x = Pf[0]; y = Pf[1]; }
@@ -436,12 +461,28 @@ function piirra(K, t, S, V) {
     let a = sekoitaAsento(kav, ajo, smooth(25, 140, spd));
     a = { ...a, s1: a.s1 + 12 * rinne, s2: a.s2 + 8 * rinne, ly: a.ly - 0.45 * rinne, ilme: sekoitaIlme(ILMEET.lepo, JUOKSU_ILME, smooth(25, 140, spd)) };
     if (kLev > 0) a = sekoitaAsento(a, ASENNOT.leveasti, kLev);
+    // askeleet laelta alas (aksentti_A_015-017): jalat suunnitelluissa maailmapaikoissa (ei liukumista), kädet rentoutuvat lanteelta alas, käsivarret heiluvat askeleen mukana
+    const W = jalat(t, V.poroT);
+    if (kLev >= 1) {
+      a = { ...a, jE: [W.fE, W.yE, W.aE], jT: [W.fT, W.yT, W.aT] };
+      const rento = smooth(V.poroT[0] - 1.6, V.poroT[0] - 0.6, t);
+      if (rento > 0.001) {
+        const R = sekoitaAsento(a, ASENNOT.tuulessa, rento), sw = (W.fE - W.fT) / (ASK.E0 - ASK.T0) - 1;
+        for (const k of ['s1', 's2', 'kaula', 'paa', 'olkaEteen', 'kE', 'kT']) a[k] = R[k];
+        a.vE = [R.vE[0] - 7 * sw * rento, R.vE[1], R.vE[2]]; a.vT = [R.vT[0] + 7 * sw * rento, R.vT[1], R.vT[2]];
+      }
+    }
     a = jalatMaahan(a, h);
     // kortti otetaan povitaskusta rintaan (aksentti_B_053) ja pannaan takaisin taskuun (aksentti_B_054 -> aksentti_B_055): rigin TOIMINNOT.korttiTaskuun, vaihe 1 -> 0 -> 1
-    const kv = 1 - smooth(V.tB - 1.3, V.tB - 0.2, t) * (1 - smooth(V.tUp - 0.2, V.tCE, t)), kk = 1 - kv;
+    // toinen otto: kolmannen poron noustessa (aksentti_A_017 + 0.2 s, 1.1 s) ja nosto auringon viimeistä valoa kohti (-> pudotus_002)
+    const kv = Math.min(1 - smooth(V.tB - 1.3, V.tB - 0.2, t) * (1 - smooth(V.tUp - 0.2, V.tCE, t)), 1 - smooth(V.poroT[2] + 0.2, V.poroT[2] + 1.3, t)), kk = 1 - kv;
+    const nosto = smooth(V.poroT[2] + 1.3, V.tLoppu, t);
     if (kk > 0.001) {
-      const kp = TOIMINNOT.kortti(1), pa = { ...a, kaula: lerp(a.kaula, kp.kaula, kk), paa: lerp(a.paa, kp.paa, kk) };
-      a = { ...TOIMINNOT.korttiTaskuun(pa, kv), ilme: sekoitaIlme(a.ilme, kp.ilme, kk) };
+      const kp = TOIMINNOT.kortti(1), kh = kk * (1 - nosto), pa = { ...a, kaula: lerp(a.kaula, kp.kaula, kh), paa: lerp(a.paa, kp.paa, kh) };
+      let pito = {};
+      if (nosto > 0.001) { const d = TOIMINNOT.korttiTaskuun(pa, 0).ikE; pito = { pito: [d[0] + 0.2 * nosto, d[1] + 0.9 * nosto, lerp(d[2], 120, nosto)] }; }
+      const il0 = typeof a.ilme === 'string' && t > V.ff.loppu ? ILMEET[a.ilme] : a.ilme;
+      a = { ...TOIMINNOT.korttiTaskuun(pa, kv, pito), ilme: sekoitaIlme(il0, kp.ilme, kh) };
       for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) a[k] = pa[k];
     }
     // henkäys (ennakko): rinta nousee, pää taakse; sitten ylävartalo eteen huutoon, molemmat kädet torveksi suun ympärille
