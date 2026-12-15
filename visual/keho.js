@@ -548,18 +548,16 @@ const kaukoEteen = (b, puoli) => { if (puoli === 'T') b.zT = 8; };   // kaukokä
 // (ei pään päällä): kämmen alas, sormet yhdessä katseen suuntaan hieman alaspäin, kyynärpää jyrkässä koukussa ja osoittaa eteen-alas.
 // Olkavarsi korkeintaan vaakaan. Välivaiheessa käsi nousee vartalon lähellä rintaa pitkin, ei suorana ylös.
 function kasiSilmille(v = 1, p = {}) {
-  // Tähystää (Niko P56–P58): katsoo kauas, silmät eivät peity. Käsi poikittain otsan edessä kulmakarvan korkeudella: kämmen ALAS, sormet yhdessä ja suorina,
-  // SORMET OSOITTAVAT SIVULLE (toista ohimoa kohti), peukalon ja etusormen syrjä kulmakarvoja vasten, pikkusormen syrjä eteen: käsi on lippa silmien yllä.
-  // Tässä kuvakulmassa vasen käsi (kaukokäsi): ranne on kaukaisemman ohimon edessä ja sormet tulevat otsan poikki katsojaa kohti, joten kasvot jäävät näkyviin
-  // (oikean käden kyynärvarsi kulkisi kasvojen yli). Kyynärpää on sivulla olkapään korkeudella.
+  // Tähystää (Niko P56–P59): katsoo kauas, silmät eivät peity. OIKEA käsi (lähikäsi) poikittain otsan edessä KULMAKARVAN korkeudella: kämmen ALAS, sormet yhdessä ja suorina,
+  // SORMET OSOITTAVAT SIVULLE (toista ohimoa kohti, katsojasta poispäin), etusormen syrjä kulmakarvoja vasten. Kyynärpää sivulla koholla (käsivarsi lyhenee katsojaa kohti).
   const d = p.dbg || {};
   const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
   b.paa += -3 * e; b.kaula += 3 * e; b.s1 += 3 * e; b.s2 += 5 * e;
-  b.lyhT = lerp(b.lyhT || 0, d.lyh ?? 0.25, e); b.lyhKT = lerp(b.lyhKT || 0, d.lyhK ?? 0.3, e); b.olatT = (b.olatT || 0) + 0.5 * e;
-  kasiMuoto(b, 'T', d.muoto ?? 5, e, 0, 0); b.zT = 1; b.kasiErikseenT = e;
+  b.lyhE = lerp(b.lyhE || 0, d.lyh ?? 0.3, e); b.lyhKE = lerp(b.lyhKE || 0, d.lyhK ?? 0.3, e);
+  kasiMuoto(b, 'E', d.muoto ?? 5, e, 0, 0);
   const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
-  const G = add(P.otsa, add(mul(P.hf, d.f ?? 0.02), mul(P.hu, d.u ?? -0.06)));   // kämmenen keskikohta otsan edessä kulmakarvan korkeudella
-  kasi3D(b, 'T', G, K.v(d.ff ?? 0.1, 0, 1), K.v(0, -1, 0), e);
+  const G = add(P.otsa, add(mul(P.hf, d.f ?? 0.1), mul(P.hu, d.u ?? 0.1)));   // kämmen kulmakarvan korkeudella, silmä jää alle näkyviin
+  kasi3D(b, 'E', G, K.v(d.ff ?? -0.25, 0, -1), K.v(0, -1, 0), e);
   return b;
 }
 // 2 käsi korvalle (kupiksi korvan taakse)

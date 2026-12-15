@@ -1766,3 +1766,9 @@ Tuottajan päätös: käden asento annetaan kolmiulotteisena suhteessa kasvoihin
 - Tähystys: kaukokäsi poikittain otsalla kulmakarvan korkeudella, kämmen alas, sormet sivulle (katsojaa kohti); kyynärvarsi piirretään pään taakse, käsi kasvojen eteen (`kasiErikseenT`).
 - Huuto: kämmenten kannat vastakkain leuan edessä, kädet kuppina eteen ja sivuille suun ympärille.
 - Auki: välivaiheet (tähystys v=0,5 käsi nyrkissä koholla, v=0,25 käsi ojossa eteen); ←-suunta katsomatta; muut eleet siirtämättä samaan järjestelmään.
+
+### P59 (Niko 15.12.2026, sanatarkasti)
+- "EI! MITÄ HELVEETTIÄ!!!! NYT TUO KÄSI ON IHAN VÄÄRÄSSÄ ASENNOSSA!!!!!!! SIIS SE MENEE JOTENKIN PÄÄN LÄPI??? OIKEAN KÄDEN KANSSA SE NÄYTTI PAREEMMALTA, TÄHYSTYS SIIS. OIKEALLE KORKEUDELLE VAAN. Huuto on jo melko hyvä"
+- "Niin vähän ylemmäksi vaan"
+
+Tuottajan päätös: tähystys takaisin oikealle kädelle (lähikäsi), nostettu kulmakarvan korkeudelle. Huutoon ei kosketa. Kaukokäden versio hylätty (käsi näytti menevän pään läpi).
