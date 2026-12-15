@@ -174,16 +174,13 @@ function valmistele(S) {
   const bk = iskut.filter((x) => x >= jaa.t - 0.02 && x <= sulkee.t + 0.02);
   const b = (k) => bk[Math.min(k, bk.length - 1)];
   const dim = S.cue('dim_kaari_002');                                   // diminuendo: pyry heikkenee -> katse nousee valoon
-  const gust = b(6);                                                    // isku ennen A_045:tä: puuska painaa hänet takaisin
-  const yritys = (t) => smooth(b(5) - 0.05, b(5) + 0.6, t) * (1 - smooth(gust - 0.05, gust + 0.55, t));   // yksi nousuyritys
-  const polviK = (t) => polvi(t) * (1 - 0.58 * yritys(t));              // asennon polvi-vaihe (liike käyttää polvi:ta)
-  const katse = (t) => smooth(dim.alku, dim.alku + 0.9, t) * (1 - smooth(gust, gust + 0.7, t));   // pää ylös vastarannan valoon
+  const katse = (t) => smooth(dim.alku, dim.alku + 0.9, t) * (1 - smooth(sulkee.t - 0.1, sulkee.t + 0.9, t));   // pää ylös vastarannan valoon; A_045 sulkee valon ja katse laskee nousun mukana
   const tunnusteluSiirto = [-0.2, 0.1, -0.15, 0.05];                    // käden otekohta halkeamaa pitkin per isku (kuvan x, pään mittoina)
   const kasiX = (t) => 1.62 + tunnusteluSiirto.reduce((s, d, i) => s + (d - (i ? tunnusteluSiirto[i - 1] : 0)) * smooth(b(1 + i) - 0.1, b(1 + i) + 0.45, t), 0);
   const kasiPaine = (t) => S.ennakoi([b(1), b(2), b(3), b(4)], t, { ennen: 0.15, jalkeen: 0.35, muoto: 'kosini' });
   const xShore = hx(tKertaus) - 960;                                    // vastaranta on kulkusuunnan päässä (maailman X)
   const Vo = { katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, tuuli, nosto, puuskat, taso, tuuliH, myrsky,
-    fas, polvi, polviK, katse, kasiX, kasiPaine, yritys, gust, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t), xShore };
+    fas, polvi, katse, kasiX, kasiPaine, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t), xShore };
   // kameran kulku kerrottuna syvyyden parallaksilla (katto 1,4) taulukkona: hiukkasten kameran aiheuttama liike on sen integraali, ei suoraan paikka
   const nc = Math.ceil((tKertaus + 4 - (tA - 4)) * NT) + 2, ka = [];
   Vo.tc0 = tA - 4; Vo.tc = {}; Vo.pw = {};
@@ -212,7 +209,7 @@ function valmistele(S) {
 // ---- hahmon asento: puhdas t:n funktio ----
 function asento(V, t, S) {
   const a0 = kavely(V.faasi(t));
-  const kn = V.polviK(t), amp = clamp((V.taso(t) - 0.4) / 0.4, 0, 1);
+  const kn = V.polvi(t), amp = clamp((V.taso(t) - 0.4) / 0.4, 0, 1);
   const puu = S.ennakoi([V.puuska.t], t, { ennen: 0.1, jalkeen: 1.6, muoto: 'kosini' });   // lyönti: nojaa lujemmin (ei väisty)
   const noja = smooth(V.ff.alku, V.ff.alku + NOJA.sisaan, t) * (1 - smooth(V.ff.loppu, V.ff.loppu + NOJA.ulos, t));
   // pää/ylävartalo: kumarassa (1a) -> ylös valoon (1b) -> alas ja puskee (1c) -> puskee (tasanne)
@@ -239,14 +236,12 @@ function asento(V, t, S) {
     const ka = V.katse(t) * smooth(0.2, 0.6, kn);
     a.paa -= 56 * ka; a.kaula -= 64 * ka; a.s2 -= 66 * ka; a.s1 -= 30 * ka; a.lx = (a.lx || 0) - 0.2 * ka;
     // käsi irtoaa polvelta ja varjostaa silmiä pyryltä (katseen ajan), nojaa sitten jäähän nousuyrityksessä
-    const pr0 = smooth(V.katse0 + 0.5, V.gust, t) * ka;   // koko katseen ajan hidas kohoaminen: selkä suoristuu vielä, käsi etenee valoa kohti
+    const pr0 = smooth(V.katse0 + 0.5, V.sulkee.t - 0.1, t) * ka;   // koko katseen ajan hidas kohoaminen: selkä suoristuu vielä, käsi etenee valoa kohti
     a.s2 -= 8 * pr0; a.s1 -= 3 * pr0; a.paa -= 4 * pr0; a.lx -= 0.15 * pr0; a.ly = (a.ly || 0) + 0.25 * pr0;
-    const sh = ka * (1 - V.yritys(t));
+    const sh = ka;
     a.ikE = [lerp(1.4, 0.95, sh), lerp(2.2, 5.0 - 0.7 * pr0, sh), lerp(70, 105, sh), smooth(0.5, 0.95, kn)];
-    // pyry painaa: tuulen taso painaa hartioita; puuska (isku ennen A_045:tä) lyö takaisin alas ja horjauttaa
-    const pr = S.ennakoi([V.gust], t, { ennen: 0.1, jalkeen: 0.9, muoto: 'kosini' });
-    a.s2 += 6 * kn * clamp(V.tuuliH(t), 0, 1) + 12 * kn * pr; a.paa += 10 * pr * kn; a.kaula += 8 * pr * kn;
-    a.kallistus = (a.kallistus || 0) - 7 * pr * kn;
+    // pyry painaa: tuulen taso painaa hartioita
+    a.s2 += 6 * kn * clamp(V.tuuliH(t), 0, 1);
   }
   // hengitys: hartiat nousevat polvillaan jokaisella iskulla (polvi-vaihe)
   if (kn > 0.6) a.s2 += 3.0 * kn * S.ennakoi(V.iskut, t, { ennen: 0.25, jalkeen: 0.45, muoto: 'kosini' });
@@ -270,7 +265,8 @@ let MITTA = null;
 function luut(V, t, S) {   // suun kohta (viitetason kuvakoordinaatit): piirretään pieneen kanvakseen näkymättä
   MITTA = MITTA || new OffscreenCanvas(4, 4).getContext('2d');
   MITTA.setTransform(1, 0, 0, 1, -5000, -5000);
-  return piirraKeho(MITTA, { x: 960 + V.hx(t), y: VR, korkeus: HK, suunta: -1, asento: asento(V, t, S) });
+  const mittari = globalThis.__nykays; globalThis.__nykays = null;   // apupiirto ei saa kirjautua nykäysmittariin hahmona (muuten "juuri" hyppää, kun höyry alkaa)
+  try { return piirraKeho(MITTA, { x: 960 + V.hx(t), y: VR, korkeus: HK, suunta: -1, asento: asento(V, t, S) }); } finally { globalThis.__nykays = mittari; }
 }
 
 function kamera(t, S, V) {
@@ -304,7 +300,7 @@ function piirra(K, t, S, V) {
   const aurinko = [520, 520];
   const lumiT = V.tuuli.paikka(t);                                                  // tuulen paikka (integraali): pilvet, kinosten tuisku ja jään viirut kulkevat sen mukana
   const uN = clamp(V.tuuli.vauhti(t), 0, 2.6), M = V.myrsky(t);                                      // tuulen nopeus (sellojen voima, inertialla): viirujen pituus
-  const puuskaLisa = (d) => Math.max(S.ennakoi([V.puuska.t], t - d, { ennen: 0.15, jalkeen: 1.5 }), 0.8 * S.ennakoi([V.gust], t - d, { ennen: 0.15, jalkeen: 1.2 }));   // A_043 ja polvillaan-jakso: puuska
+  const puuskaLisa = (d) => S.ennakoi([V.puuska.t], t - d, { ennen: 0.15, jalkeen: 1.5 });   // A_043: puuska
   const camX = K.P[0] - 960;
   // lumi ja viirut: kuvaruudun kenttä (K.maailma = ruutukoordinaatit), hiukkasen paikka = nopeuden integraali (ks. KENTAT)
   const kentta = (L) => K.maailma(L.D, (c) => {
