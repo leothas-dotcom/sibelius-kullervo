@@ -82,3 +82,61 @@ Toistuva epiteetti: "sinisukka äijön lapsi" (Kullervo = sinisukka, sinijalkain
 
 ### Aukot
 Ei löytynyt: maalausten tarkkoja värikuvauksia museolta, Karjalan maiseman väriluetteloa, Levasin tai Tawaststjernan värilauseita.
+
+## Oikeat postikortit ja matkailujulisteet (tutkija 15.12.2026)
+
+Merkinnät: **[lähde]** = sivu sanoo näin; **[päätelmä]** = tutkijan oma johtopäätös yleisestä tietämyksestä ja kuvakonventioista, ei sivulta luettu; "(epävarma)" = en saanut tarkistettua. Kuvia ei ladattu eikä katsottu pikselitasolla: verkkohaku antoi lähinnä luetteloita ja taiteilijatietoja, ei sommitteluanalyysiä. Siksi periaatteet ovat enimmäkseen [päätelmä], tuettuna alla olevilla lähteillä.
+
+### 1. Lähteet
+- Come to Finland, klassisten suomalaisten matkailujulisteiden verkkokauppa ja taiteilijasivut (yli 200 julistetta, 1930–60-luvut): https://cometofinland.fi/artwork/visit-finnish-lapland/ . Toivo Fahlenius, "Visit Finnish Lapland", 1950-luku; sivun mukaan luultavasti ensimmäinen suomalainen matkailujuliste, joka mainostaa ruskaa. Sivu ei kuvaile sommittelua.
+- https://cometofinland.fi/artwork/rauma/ (Olavi Jalkanen, 1950-luku) ja https://cometofinland.fi/artwork/the-happy-traveler/ (Heikki Ahtiala, 1959): vain taiteilija ja tausta; ei kuvausta kuvasta. Hakutulosten mukaan samalla sivustolla myös Tampere (Martti Mykkänen, 1955, kilpailutyö), Helsinki (Gunnar Forsström, 1950), The Ski-Boy (Osmo K. Oksanen, 1957): https://cometofinland.fi/artwork/tampere-by-mykkanen/ . Kertoo, että 1950-luvulla kaupungit ja alueet tilasivat omia julisteita kilpailuilla.
+- Osmo K. Oksanen, "Come to Finland for Winter Sports" (1948), kauppasivujen mukaan luultavasti sodanjälkeinen ensimmäinen Lapin ja talven juliste (epävarma, kauppasivu): https://www.karkkainen.com/en/come-to-finland-for-winter-sports-postcard (sivua ei saatu luettua; tieto hakutuloksesta). Fred Runeberg, "Lapland-Kilpisjärvi", 1950-luku, myyjän ilmoittama ajoitus: https://cometofinland.fi/tuote/lapland-kilpisjarvi-postcard (hakutulos, ei luettu).
+- VR:n "Finland Winter Sports" (n. 1954, kuva U. Lappi, Pyhätunturi; hakutulos, ei luettu): https://www.posterteam.com/content/4764/Finland-Winter-Sports . Hakutuloksen mukaan valokuvapohjainen, ei piirretty.
+- "Finland Land of Romance" (1950, Suomen Matkailijayhdistys; hakutulos): https://nwcartographic.com/collections/travel-maps-and-posters/products/10438 . Kuva muotoiltu Suomen ääriviivaksi, lokki vasemmalla (kauppiaan kuvaus).
+- Visit Finland, Lapin kesäluontokuvausvinkit: https://visitfinland.com/en/articles/lapland-summer-nature-photography-tips . **[lähde]** Keskiyön auringon valo pysyy kultaisena ja pehmeänä pitkään; tunturien siluetit ovat vahvoja muotoja taivasta vasten; tunturien heijastus tyynessä vedessä; iso kivi etualalla ankkuroi kuvan; revontulet kehystetään ympäristön kanssa ("kaiken muunkin pitää olla kaunista"). Talven kultainen hetki on hyvin lyhyt (Canon, Finland photography guide, hakutulos: https://canon.com.au/explore/finland-photography-guide-elaine-li ).
+- Yleiset matkajulistesuunnittelun lähteet (blogeja, ei tutkimusta): https://www.printmag.com/design-inspiration/retro-graphic-design-takes-flight-in-the-golden-era-of-airline-posters/ ja https://madegooddesigns.com/tourism-poster-design/ . Väite hakutuloksista: keskivuosisadan matkajulisteet käyttivät tasaista väriä, yhtä dramaattista pääkohtaa, idealisoitua kohtaa, vahvoja siluetteja, rajattua paletia ja pientä hahmoa suuren näkymän edessä (epävarma, toisen käden tiivistelmä).
+- **Aukko:** en löytänyt kirjoitettua sommitteluanalyysiä suomalaisista julisteista. Paras jatkolähde: Come to Finland -kirja (englanniksi, ranskaksi, saksaksi), Magnus Londenin kokoelma, Postimuseo (https://postimuseo.fi/?p=6815, hakutulos, ei luettu). Käyttäjän tulisi katsoa kuvat itse.
+
+### 2. Periaatteet (kaikki [päätelmä], ellei toisin merkitty)
+1. **Yksi päämotiivi, iso ja luettava.** Kortti myy yhden asian (laituri, tunturi, kota), ei maisemaluetteloa. Muu on sen tukena. **[lähde, toisen käden]** yksi dramaattinen pääkohta.
+2. **Kolme selvää tasoa: etuala (tumma, kehystävä) – keskiala (aihe) – tausta (vaalea, sinertävä).** Ilmaperspektiivi: kauempana vaaleampi ja viileämpi, lähellä tummempi ja lämpimämpi.
+3. **Horisontti ylä- tai alakolmanneksessa**, ei keskellä; järvikorteilla usein matala horisontti ja suuri taivas tai korkea horisontti ja suuri vesipinta heijastuksille.
+4. **Kehystävä puu tai oksa yhdessä reunassa/yläkulmassa** (mänty, koivu, kaisla) ja katse johdetaan sisään: laituri, polku, ranta, rantaviiva diagonaalina.
+5. **Heijastus kaksinkertaistaa kuvan.** Tyyni vesi toistaa taivaan ja rannan; heijastuksessa on hieman pehmeämpi ja tummempi sävy, ja yksi rikkova elementti (vene, rengas, ruoko). **[lähde]** Visit Finland: tunturi heijastuu tyyneen veteen.
+6. **Pieni ihminen, iso maisema.** Hahmo on pieni pystymuoto, usein selin tai profiilissa, yhdellä lämpimällä värilaikulla (takki, paita) vastavärinä; hän antaa mittakaavan. (Sopii K01, ei lähikuviin.)
+7. **Yksi lämmin valonlähde ja siitä pitkät varjot; valo rajaa muodot.** Kultainen hetki / keskiyön aurinko kesällä (**[lähde]**: kulta kestää pitkään kesällä, talvella hyvin lyhyen aikaa); talvella sininen hämärä ja yksi lämmin ikkuna.
+8. **Rajattu paletti: 2–3 sävyperhettä ja yksi kontrastiväri.** Vesi ja taivas yhtä perhettä, metsä toista, lämmin aksentti (kota, talo, hahmo). Jokainen taso on yhden värin sävyin, ei sekaväreinä.
+9. **Elämän merkit pienenä: savu piipusta, valo ikkunassa, vene rannassa, poro, lintu.** Tuo kerronnan ja lämmön ilman tapahtumaa. Savu nousee suoraan tyynellä ilmalla ja kallistuu tuulella (kertoo ilman).
+10. **Vuodenajan tunnusmerkit koko ruudussa:** kesällä kaisla, ukkospilvi tai kumpupilvi, valkoinen yötaivas; syksyllä ruska ja sumu; talvella tykkylumi, lumen siniset varjot ja jään heijastus. Tykkylumi ja lumen sininen varjo ovat talvikorttien tunnusmerkit [päätelmä].
+11. **Siluetit ensin, tekstuuri vähäistä.** Puiden latvat ja tunturin harjat luetaan muotona taivasta vasten; litteän kuvituksen etu: ei yksityiskohtaa, vaan selvä ääriviiva ja 2–3 toistuvaa muotoa (rytmi: puurivi, aallot, kivet).
+12. **Tyhjä taivas on osa sommitelmaa.** Valo kasvaa horisontilta ylöspäin sävyportaina; yksi pilvimuoto riittää.
+
+### 3. Kohtauskohtaiset ideat
+
+Kaikki ovat maiseman yksityiskohtia, valoa tai sommittelua; ei uusia tapahtumia. Jokainen uusi liikkuva elementti tarvitsee cue-id:n tai mitatun kanavan (Opit 1): merkitty "liikkuva" tai "staattinen".
+
+| Kohtaus | Korttikonventio | Pieni parannusidea |
+|---|---|---|
+| K01 Kortti, järvenselkä | Matala horisontti, iso tyyni vesi, kaislat tumma kehys yhdessä reunassa | Heijastus (peilikuva horisontista alas, pehmeämpi sävy); kaksi tai kolme saarta/kalliota eri vaaleuksina syvyyskerroksiksi (staattinen) |
+| K02 Saimaan laituri | Laituri diagonaalina kuvaan; vene pienenä selällä; kaislikko etualalla | Laituri vie katseen vastarannan matalaan metsänrajaan: viistoon kulkeva laiturilinja; vastarannalla vaalea sumuvyöhyke (ilmaperspektiivi, staattinen) |
+| K03 Punkaharju | Harju kahden järven välissä, korkeat männyt kehyksenä, tie vie sisään | Mäntyjen punaruskeat rungot ja pitkät varjot tien yli; harjun molemmin puolin kaksi vesipintaa eri sinisinä (vasen vaaleampi) |
+| K04 Juna, asema | Juna vinossa diagonaalina, vaunut okraa ja harmaata (ei punaista); asema yksinäisenä | Piipun tai veturin savu kaareutuu ilmaan (liikkuva, jouset/tuuli); pieni asemarakennus metsän reunassa, ikkunassa yksi lämmin valo (staattinen) |
+| K05 Savusauna | Pieni sauna rannassa, savu pystyyn, laituri, koivu vieressä | Savun suunta kertoo ilman (tyven: pystyssä, tähän kaareutuu hieman); kaksi koivua kehykseksi, löyly-/savuvana lämmin valkoinen sinistä taivasta vasten |
+| K06 Saunapuut ja vene | Pino polttopuuta seinällä, vene rannassa kaislikon vieressä | Halkopino rytminä (toistuvat pyöreät päät); kuun tai illan viimeinen valo kullalla rannan koivujen kyljessä, veden heijastus tummempana (staattinen) |
+| K07 Tunturi, ruska | Tunturin siluetti taivasta vasten, ruskan keltainen ja oranssi laikkuina, tunturijärvi alhaalla | Tunturi heijastuu järveen; kolme sävyportaista harjannetta (vaalea kauas); ruskalaikut pieninä toistuvina muotoina eikä tasaisena täytteenä. Fahleniuksen ruskajuliste on oikea esikuva |
+| K08 Kaamos | Sininen hetki, vaalea vyöhyke horisontissa, tunturin siluetti | Kapea vaalea/vaaleanpunainen kaista horisontissa, ylhäällä tummansininen (sävyportaat); yksi kaukainen lämmin valo (mökki) ei punainen, vaan okra |
+| K09 Korpi yöllä | Kuusien tummat siluetit, valo tulee läpi puiden | Kuun- tai tähtivalo tekee vaaleita raitoja runkojen sivuun (yksi valopuoli); naava ja kuusen painuvat oksat siluettina (staattinen) |
+| K10 Aapasuo | Matala horisontti, suuri taivas, vesilammikot peilaavat taivasta, vaivaiskoivut | Lammikoiden heijastus kaksinkertaistaa taivaan (hyvin korttimainen); yksittäinen mänty kaukana mittakaavan merkkinä; pitkospuut diagonaalina |
+| K11 Bussipysäkki, räntä | Katulamppu, pysäkkikatos, märkä asfaltti | Märän tien heijastus lampun valosta (pystysuora kultapylväs); kaukana yksi mökki ikkunavalo; harmaa-sininen paletti, yksi lämmin pää |
+| K12 Suolampi, joutsenet | Joutsenet vedessä, kaislat, matala usva | Tyven vesi ja joutsenten peilikuvat; kaislikko etualan tummana kehyksenä; usvakaista veden yllä (ilmaperspektiivi) |
+| K13 Ensilumi | Ensilumi, lampi, valkoinen ja sininen | Ensilumi kuusen oksilla (valkoiset ylälaikut tummalla vihreällä), lumen sininen varjopuoli; lammen reuna tumma vastapaino |
+| K14 Saimaa jäässä | Jäinen selkä, matala aurinko, pitkät sinivioletit varjot | Jään pinta peilaa taivaan vaaleaa; laiturin ja tolppien pitkät varjot jäällä; kaukana tyhjä saari ja tykkylumiset kuuset horisontissa |
+| K15 Pyry jäällä | Pyry, vastarannan valo | Vastarannan yksi mökki ikkunavalona (jo käsikirjoituksessa), lumivanat tuulen suuntaan; kaukana puurivi himmenevinä tummuusportaina |
+| K16 Kylmä sauna / tuli | Sauna lumessa, savu piipusta, ikkuna hehkuu | Savu nousee kapeana pylväänä pakkasessa (suoraan); lumi kattoharjalla ja sen sininen varjo; ikkunan valo heittää kullan lumelle (valokolmio) |
+| K17 Tunturi, pakkasmyrsky | Lumilipat, tunturin siluetti, kaukana alhaalla kaupungin valot | Lumilippa- ja harjanteiden reunat vastavalossa kirkkaina; tykkylumiset puut/viitat alalaidassa; harjanteet portaina vaaleaksi, kaupungin valot pieni lämmin kaista |
+| K18 Puutalokatu | Puutalot, katulamput, ikkunoiden kynttilät | Talot kolmena sävynä (okra, harmaa, valkoinen) ja jokaisessa pystyikkunassa eri valo; katulampun valokartio lumella; sininen hämärä ylhäällä |
+| K19 Revontulet | Revontulet tunturin/lumen yllä, heijastus | Revontulten heijastus lumeen ja jäähän (punainen valo alapuolella himmeämpänä); puiden siluetit etualalla; taivaan tähdet ylhäällä |
+| K20 Vihreä | Vihreä revontuli, lumi | Lumen sininen varjo vaihtuu vihertäväksi; kapea vaalea kaista horisontissa; mikään ei liiku muuten (staattinen) |
+| K21 Katu, yö | Postilaatikko, kynttilät, yöllä hiljainen katu | Ikkunoiden kynttilät kullalla lumelle, postilaatikon päällä lumipilkku; kaukana yksi katulamppu, kadun perspektiivi vie horisonttiin |
+
+Huom. taulukon rivit K08, K13, K14, K15, K19 ja K20 ovat tutkijan kuvitelmia konventioista, eivät todennettuja kortteja (epävarma). Yksikään ehdotus ei lisää punaista ennen K19:ää. Taulukon "tähän kaareutuu hieman" (K05) tarkoittaa: savu kallistuu hieman tuulen suuntaan.
