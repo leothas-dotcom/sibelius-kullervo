@@ -572,7 +572,7 @@ function piirra(K, t, S, V) {
 }
 
 const kortti = teeKortti({
-  id: 'k14', otsikko: 'Saimaa · joulukuu', paletti: P,
+  id: 'k14', peili: true, otsikko: 'Saimaa · joulukuu', paletti: P,
   valo: { kohti: [-0.6, -0.3], vari: '#F4F1E8', varjo: '#1E2A36', heitto: [0.5, 0.18], reuna: 0.45, savy: 0.14 },
   horisontti: HOR, vesiraja: VR, valmistele, kamera, piirra,
 });

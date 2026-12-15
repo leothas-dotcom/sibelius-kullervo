@@ -670,7 +670,7 @@ function piirra(K, t, S, V) {
 }
 
 const kortti = teeKortti({
-  id: 'k13', otsikko: 'Ensilumi', paletti: P,
+  id: 'k13', peili: true, otsikko: 'Ensilumi', paletti: P,
   valo: { kohti: [-0.9, -0.3], vari: '#FFE9C2', varjo: '#6F7C90', heitto: [0.7, 0.08], reuna: 0.5, savy: 0.18 },
   horisontti: HOR, vesiraja: VR,
   valmistele, kamera, piirra,

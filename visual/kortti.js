@@ -112,6 +112,7 @@ function teeK(ctx, w, h, def, kam) {
       }
       pohja();
       ctx.beginPath(); ctx.rect(0, 0, KUVA_W, KUVA_H); ctx.clip();
+      if (def.peili) { ctx.translate(KUVA_W, 0); ctx.scale(-1, 1); }   // koko kortin kuva peilattuna (kulkusuunta kotiin päin, kasikirjoitus 6.0 kohta 2); kehys ja kuvateksti eivät peilaudu
       tasot.sort((a, b) => (b.D - a.D) || (a.i - b.i));
       for (const L of tasot) {
         if (!K.nakyy(L.D)) continue;

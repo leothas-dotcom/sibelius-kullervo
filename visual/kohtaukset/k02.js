@@ -521,7 +521,7 @@ function piirra(K, t, S, V) {
 }
 
 const kortti = teeKortti({
-  id: 'k02', otsikko: 'Saimaa · heinäkuu', paletti: P,
+  id: 'k02', peili: true, otsikko: 'Saimaa · heinäkuu', paletti: P,
   valo: { kohti: [-0.85, -0.45], vari: '#FFD9A0', varjo: '#3A2C48', heitto: [0.45, 0.22], reuna: 0.55, savy: 0.1 },
   horisontti: HOR, vesiraja: VR,
   valmistele, kamera, piirra,
