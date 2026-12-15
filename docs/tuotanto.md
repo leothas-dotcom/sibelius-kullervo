@@ -1749,3 +1749,11 @@ Tuottajan päätös: jokaisesta eleestä kirjataan ENNEN koodia (1) mitä hän t
 - Auki: esine-asennossa kaukokäsi ojossa tyhjänä; kumartuu-asennossa kyynärpää maan alla; pää käsiin -eleessä kyynärpäät ilmassa; käsiin puhallus muistuttaa rukousta; välivaiheet ja ←-suunta katsottu vain osasta; KEHO_ASENNOT.md:n analyysit päivittämättä näiltä osin.
 - 15.12. jatko (Niko: "Korjaa ja jatka"): kumartuu (kyynärpäät sivuille, ei maan alle), käsiin puhallus (löysät nyrkit suulla), pää käsiin istuen (nojaa syvemmälle). Välivaiheet katsottu 12 eleestä: nostossa käsi kulki suorana eteen ojennettuna (kasiSilmille v=0,5) → `sekoitaKasiIK` taittaa nyt kyynärpäätä matkalla, kun olkavarsi kääntyy yli 40°. HUOM: muutos koskee kaikkia kohtauksia, joissa IK-käsi sekoitetaan; kohtauksia ei ole renderöity sen jälkeen.
 - Auki: esine-asennon kaukokäsi (isän veitsi lähikämmenellä, kaukokäsi yhä ojossa); käsiin puhalluksen ja pää käsiin -eleen puoliväli (v=0,5) muistuttaa rukousta; nauhat (50 siirtymää) katsomatta.
+
+### P57 (Niko 15.12.2026, sanatarkasti)
+- "Jos käsi on lippana silmien yllä, sormet osoittavat sivulle, ei eteen"
+- "SIIS NÄETKÖ NOITA KUVIA?????? KATSOTKO ETTÄ NE ON OIKEIN?"
+- "KATSO NE KAIKKI NYT SAATANA KUNNOLLA. EI MITÄÄN KULMIA, VAAN KATSO NE KUVAT!!!"
+- "Ei ne ole oikein. Nyt vain vähensit eleiden selkeyttä. Jos käsi on torvena suun edessä, molemmat kädet tekevät kupit, ja ne menevät suun eteen. Jos ne tekevät "kauas katsovan" eleen, käsi menee selväksi levyksi silmän kulmakarvan korkeudelle. Nämä pitää miettiä todella tarkasti, eikä sinne päin. Jokainen yksityiskohta pitää olla oikein käden asennossa."
+
+Tuottajan päätös: eleen pitää LUKEUTUA selvästi; en piilota kättä pään taakse enkä lyhennä sitä näkymättömäksi. Huuto = molemmat kädet kuppeina suun edessä. Tähystys = litteä käsi selvänä levynä kulmakarvan korkeudella.

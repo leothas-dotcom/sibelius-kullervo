@@ -529,16 +529,16 @@ const kaukoEteen = (b, puoli) => { if (puoli === 'T') b.zT = 8; };   // kaukokä
 // (ei pään päällä): kämmen alas, sormet yhdessä katseen suuntaan hieman alaspäin, kyynärpää jyrkässä koukussa ja osoittaa eteen-alas.
 // Olkavarsi korkeintaan vaakaan. Välivaiheessa käsi nousee vartalon lähellä rintaa pitkin, ei suorana ylös.
 function kasiSilmille(v = 1, p = {}) {
-  // Tähystää: katsoo kauas, silmät eivät peity. Kämmen alas, etusormen syrjä kulmakarvoilla, SORMET OTSAN POIKKI SIVULLE (Niko P56), ei eteen.
-  // Kuvassa lähikäsi: ranne lähiohimolla, kämmen makaa otsalla ja sormenpäät päättyvät otsan etureunaan; kyynärpää sivulla katsojaa kohti (käsivarsi lyhenee).
+  // Tähystää (Niko P57): litteä käsi SELVÄNÄ LEVYNÄ kulmakarvan korkeudella, kämmen alas, sormet yhdessä, peukalo kiinni kämmenessä; levy lähtee kulmakarvasta ja varjostaa silmät.
+  // Silmät eivät peity, katse kauas. Kaukokäsi: käsivarsi nousee rinnan edestä, kyynärpää sivulla (olkavarsi lyhenee), levy näkyy kokonaan kasvojen edessä.
   const d = p.dbg || {};
   const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
   b.paa += -3 * e; b.kaula += 3 * e; b.s1 += 3 * e; b.s2 += 5 * e;
-  b.lyhE = lerp(b.lyhE || 0, d.lyh ?? 0.4, e); b.lyhKE = lerp(b.lyhKE || 0, d.lyhK ?? 0.4, e); b.kLyhE = lerp(b.kLyhE || 0, d.kl ?? 0.3, e);
-  kasiMuoto(b, 'E', d.muoto ?? 5, e, d.peili ?? 0.5, d.kierto ?? 0);
+  b.lyhT = lerp(b.lyhT || 0, d.lyh ?? 0.3, e); b.lyhKT = lerp(b.lyhKT || 0, d.lyhK ?? 0.45, e); b.olatT = (b.olatT || 0) + 0.6 * e;
+  kasiMuoto(b, 'T', d.muoto ?? 5, e, d.peili ?? 0.5, d.kierto ?? 0); b.zT = lerp(b.zT ?? 0, 1, e); b.kLyhT = lerp(b.kLyhT || 0, d.kl ?? 0.1, e);
   const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
-  const G = add(P.otsa, add(mul(P.hf, d.f ?? -0.1), mul(P.hu, d.u ?? -0.04)));
-  kasiPaikkaan(b, 'E', G, rot(P.hf, (d.a ?? 4) * D), e);
+  const G = add(P.otsa, add(mul(P.hf, d.f ?? 0.3), mul(P.hu, d.u ?? -0.1)));   // kämmenen keskikohta kulmakarvan edessä, kulmakarvan korkeudella
+  kasiPaikkaan(b, 'T', G, rot([1, 0], (d.a ?? -3) * D), e);   // levy vaakasuorassa
   return b;
 }
 // 2 käsi korvalle (kupiksi korvan taakse)
@@ -582,13 +582,14 @@ function kadetSuulle(v = 1, p = {}) {
     kasiPaikkaan(b, 'T', add(P.suu, add(mul(P.hf, d.fT ?? 0.24), mul(P.hu, d.uT ?? -0.02))), hx, e);
     return b;
   }
-  // huuto: käsi kuppina suupielessä, kämmen suuta kohti, sormet eteen-ylös äänen suuntaan, kyynärpää sivulla. Sivukuvassa kaukokäsi: se jää pään taakse,
-  // ja vain sormet näkyvät suun edessä; lähikäsi peittäisi kasvot (kokeiltu, hylätty).
+  // huuto (Niko P57): MOLEMMAT kädet kuppeina suun edessä torvena. Kämmenet toisiaan kohti suun molemmin puolin, sormet eteen äänen suuntaan ja hieman kaarella,
+  // peukalot leuan alla, ranteet suupielissä; kyynärpäät koholla sivuilla. Lähikäsi näkyy kämmenselän puolelta suun edessä, kaukokäsi sen takaa hieman ylempää ja edempää.
   b.paa += (d.pt ?? -8) * e; b.kaula += (d.ka ?? -4) * e; b.s2 += -3 * e;
-  kasiMuoto(b, 'T', d.muoto ?? 3, e, d.peili ?? 0, 0); b.zT = lerp(b.zT ?? 0, 1, e);
-  b.lyhT = lerp(b.lyhT || 0, d.lyh ?? 0.45, e); b.lyhKT = lerp(b.lyhKT || 0, d.lyhK ?? 0.4, e);
+  kasiMuoto(b, 'E', d.muoto ?? 2.8, e, 0, 0); kasiMuoto(b, 'T', d.muoto ?? 2.8, e, 0, 0); b.zT = lerp(b.zT ?? 0, 1, e);
+  b.lyhE = lerp(b.lyhE || 0, d.lyhE ?? 0.35, e); b.lyhKE = lerp(b.lyhKE || 0, d.lyhKE ?? 0.3, e); b.lyhT = lerp(b.lyhT || 0, d.lyhT ?? 0.45, e); b.lyhKT = lerp(b.lyhKT || 0, d.lyhKT ?? 0.4, e);
   const k0 = luuranko(ok0(b)), P = paaPisteet(k0);
-  kasiPaikkaan(b, 'T', add(P.suu, add(mul(P.hf, d.f ?? 0.26), mul(P.hu, d.u ?? -0.1))), rot(P.hf, (d.a ?? 58) * D), e);
+  kasiPaikkaan(b, 'E', add(P.suu, add(mul(P.hf, d.fE ?? 0.2), mul(P.hu, d.uE ?? -0.16))), rot(P.hf, (d.aE ?? 8) * D), e);
+  kasiPaikkaan(b, 'T', add(P.suu, add(mul(P.hf, d.fT ?? 0.26), mul(P.hu, d.uT ?? -0.08))), rot(P.hf, (d.aT ?? 8) * D), e);
   return b;
 }
 // 4 kädet polvilla: istuen tai polvillaan kädet reisillä, kämmenet alas, sormet polvea kohti, hartiat hieman eteen (p.pohja: istuva tai polvillaan oleva asento)
