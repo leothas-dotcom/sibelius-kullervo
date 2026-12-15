@@ -140,3 +140,59 @@ Kaikki ovat maiseman yksityiskohtia, valoa tai sommittelua; ei uusia tapahtumia.
 | K21 Katu, yö | Postilaatikko, kynttilät, yöllä hiljainen katu | Ikkunoiden kynttilät kullalla lumelle, postilaatikon päällä lumipilkku; kaukana yksi katulamppu, kadun perspektiivi vie horisonttiin |
 
 Huom. taulukon rivit K08, K13, K14, K15, K19 ja K20 ovat tutkijan kuvitelmia konventioista, eivät todennettuja kortteja (epävarma). Yksikään ehdotus ei lisää punaista ennen K19:ää. Taulukon "tähän kaareutuu hieman" (K05) tarkoittaa: savu kallistuu hieman tuulen suuntaan.
+
+## Nikon lähettämät oikeat kortit (15.12.2026; tuottaja katsoi kuvat itse, 21 kpl; kuvia ei tallennettu, ei jäljennetä)
+Nämä korvaavat yllä olevan osion epävarmat päätelmät siltä osin kuin ne ovat ristiriidassa: tämä on NÄHTYÄ.
+
+**Mitä korteissa oli** (numero = lähetysjärjestys):
+1. Valokuva, tunturi ja järvi ruskassa (Kilpisjärven tyyppinen): oranssi vaivaiskoivikko etualalla, tummansininen järvi, tunturin kyljessä YKSI auringon valolaikku raskaan pilven alla.
+2. Kuvitettu Lappi-juliste: yksi korkea mänty jakaa kuvan pystyyn, kaksi vastaväriä (oranssi ja sininen), punainen aurinkokiekko, pieni vene tyynellä vedellä, siveltimen jälki näkyy.
+3. Muumi-linopiirros: kolme pastellikaistaa (persikka taivas, roosa meri, liila maa) ja kaikki muu mustaa viivaa; pieni hahmoryhmä selin horisonttia vasten; kivet etualalla.
+4. Kuvitettu revontulikortti: revontuli täyttää kolme neljäsosaa kuvasta leveinä, pehmeästi kaartuvina nauhoina (vihreä, turkoosi, violetti), tähdet; kaksi pientä hiihtäjää selin alareunassa; pieni punainen mökki, keltainen ikkuna, savu.
+5. Helsingin monikuvakortti: neljä valokuvaa ja nimikyltti keskellä (sama muoto kuin meidän monikuvakorttimme).
+6. Ilmakuva majakkasaaresta: sileät kalliot, punaiset talot, valkoinen vene, syvänsininen meri.
+7. Kansallismaisema vaaralta: vaalea kallio etualalla, kuusi kehystää oikeaa reunaa, alhaalla järvi saarineen utuisena horisonttiin.
+8. Kuvitettu kettu kelkassa: oranssi taivas ja violetti hanki vinossa, iso vaalea aurinkokiekko, isot lumihiutaleet tähtinä.
+9. Ilmakuva ruskametsästä: keltaiset koivut ja tummat kuuset vuorotellen, aamusumu valossa puiden välissä, tyyni lampi.
+10. Ilmakuva harjutiestä kahden järven välissä (Punkaharjun tyyppinen): kapea metsäinen harju ja vaalea tie, pilvet peilautuvat tyyneen veteen molemmin puolin.
+11. Talvi, huurteinen kuusi puolijäätyneen puron rannalla: riite ja avovesi rinnakkain, kaislat jään läpi, vaaleanpunainen ja sininen aamu.
+12. Ilmakuva talviaamusta: huurteiset latvat lämpimässä valossa, varjot sinisinä, aurinko horisontissa.
+13. Lapin tykkypuu, aurinko horisontissa puun vieressä, mökki oikealla; taivas violetista vaaleanpunaisen kautta oranssiin, hanki sininen ja roosa.
+14. Kansantaiteen tyylinen puukuvio: joka puu eri lajia ja muotoa (pyöreä, kuusi, paljas oksisto), lumipilkut, pieni kettu.
+15. Joulukorttisarja: punainen mökki, luminen riukuaita, lämmin ikkuna, pakkasaurinko.
+16. Kuvitettu yökylä: syvänsininen pohja, eriväriset talot, KELTAISET ikkunat, savu joka piipusta, kiemurteleva tie, lumipilkut.
+17. Kuvitettu puutalo: kynttelikkö ikkunassa, lumi katolla ja ikkunalaudalla, polku vie syvemmälle toiseen valaistuun taloon.
+18. Kuvitettu kirkko ja luistelijat: 4–5 litteää väriä (punainen, vihreä, keltainen, violetti, vaaleansininen), kymmeniä pieniä ihmisiä jäällä, lumipilkut.
+19. "Suomi–Finland", järvi auringonlaskun jälkeen: violetti ja pinkki, vaara ja sen täydellinen peilikuva, tummat oksat kehystävät yläkulmia.
+20. Vanha hiihtäjäjuliste: keltainen taivas, violetti tunturi, hahmo vinossa nousussa, kelo etualalla.
+
+**Periaatteet, jotka toistuvat (nähty):**
+- A. **Lämmin vastaan kylmä.** Lähes joka kortissa on yksi lämmin ja yksi kylmä alue vastakkain (oranssi ruska / sininen järvi; oranssi taivas / violetti hanki; keltainen ikkuna / sininen yö). Väri on rohkea, ei harmaa.
+- B. **Yksi valon tapahtuma.** Valolaikku tunturin kyljessä, aurinko horisontissa puun vieressä, sumu valossa, ikkuna. Valo on kortin aihe.
+- C. **Peilikuva.** Tyyni vesi toistaa vaaran, pilvet ja taivaan värit (10, 19, 9).
+- D. **Etualan kehys.** Kallio, kivet, oksat yläkulmissa, kelo tai yksi korkea puu reunassa; sen takaa avautuu kaukomaisema.
+- E. **Pieni ihminen tai talo isossa maisemassa**, usein selin, ja talossa aina lämmin ikkuna ja savu.
+- F. **Puut ovat yksilöitä.** Tykkykuusi, huurrekoivu, mänty, kelo: eri lajit ja muodot samassa kuvassa (14, 11, 13), ei yhtä toistuvaa puumerkkiä.
+- G. **Lumi ei ole valkoista.** Hanki on sinistä, violettia ja roosaa; valkoinen on vain valon osumakohdassa. Lumisade on isoja pilkkuja tai tähtiä.
+- H. **Taivas tekee työtä.** Raskas pilvi, viirupilvet, värikerrokset tai revontulinauhat täyttävät suuren osan kuvasta.
+- I. **Ilmasta katsottu harju ja saaristo** kertoo paikan (10, 6): Punkaharju tunnistetaan kahdesta järvestä tien molemmin puolin.
+
+**Vertailu meidän kuviimme (tuottajan havainnot vedos 4:n ruuduista; menee ohjaajalle ja kriitikolle ennen toteutusta):**
+| kohtaus | mitä meillä on | pieni parannus korteista |
+|---|---|---|
+| K01–K02 järvi | vaalea taivas, saaret, laituri | C: saarten ja pilvien peilikuva tyynessä vedessä; D: kaisla tai koivunoksa kehykseksi kulmaan |
+| K03 harjutie | rungot vilahtavat, järvi | I: laaja kuva, jossa näkyy vesi tien MOLEMMIN puolin ja pilvet peilautuvat; korjaa samalla "puut kasvavat vedestä" |
+| K05 sauna | laituri, höyry | E: lämmin ikkuna ja savu piipusta jo alusta; A: lämmin ilta vastarannalla, kylmä vesi |
+| K07 tunturi | ruska, porot | B: yksi valolaikku tunturin kyljessä raskaan pilven alla, joka sammuu `pudotus_002`:ssa; A: oranssi koivikko vasten sinistä järveä laaksossa |
+| K08 kaamos | tuuli, kortti | 20: kelo etualalla; violetti tunturi keltaista jälkivaloa vasten |
+| K09 korpi | siniset rungot, keila | F: runkojen lajit ja paksuudet vaihtelevat (kuusi, mänty, kelo, naava) |
+| K10 suo | pitkospuut | C: taivas peilautuu suon lampareista; 11: kaislat |
+| K12 joutsenlampi | aurinko, metsänreuna | C: joutsenten ja auringon peilikuva; 19: tummat oksat yläkulmissa |
+| K13 ensilumi | valkoinen ranta | 11: riite ja avovesi rinnakkain, kaislat jään läpi, huurteinen kuusi rannalla (tukee myös jäätymisen käsikirjoitusta); G |
+| K14 jää | vaalea jää, tummat saaret | G: jään ja lumen sävyt siniseen ja roosaan; B: matala aurinko saaren männyn vieressä (13) |
+| K15 pyry | harmaa valkoinen | G: pyryssä yksi lämmin valo vastarannalla (käsikirjoituksen "vastarannan valo") selvemmin |
+| K16 kylmä sauna | uuni, halot | 15, 17: kun tuli syttyy, ikkunasta kultainen valo siniselle hangelle; savu piipusta |
+| K17 tunturimyrsky | hanki, lumilipat | 13: tykkypuut yksilöinä; kaupungin valot alhaalla lämpiminä pisteinä (16) |
+| K18 puutalokatu | talot, kynttilät | 16, 17: eriväriset talot, keltaiset ikkunat, savu joka piipusta, lumi ikkunalaudoilla; kortin talo ainoa ilman valoa ja savua |
+| K19–K20 revontulet | punainen, vihreä | 4: leveät, pehmeästi kaartuvat nauhat, jotka täyttävät suurimman osan kuvasta; tähdet; hän pienenä selin alareunassa yhdessä kuvassa |
+| K21 loppu | katu, luukku | 17: polku ja jäljet vievät syvyyteen kohti valaistua ikkunaa (lapsen ikkuna) |
