@@ -69,3 +69,39 @@ Ranne ei taitu yli rigin rajan (ranneKulma); kohde pitää olla alle `OJENNUS` (
 - `kanto(v)`: kantaa sylissä (halot, airon palat): kyynärvarret vaakaan vatsan/rinnan edessä, kämmenet ylös kuorman alla. Kuorma on kohtauksen; sen keskikohta on `otePiste(k,'E')` ja `otePiste(k,'T')` välissä.
 - `korttiTaskuun(pohja, vaihe, {pito, kulma})`: (ei muutettu) toimii seisten, istuen ja polvillaan (pohja = asento ilman korttia); palauttaa itse `kortti` 0|1 niin, että kortti vaihtuu kun käsi on taskulla ja kortti on kääntynyt syrjälleen (86 °).
 - Exportit: `otePiste(k, 'E'|'T')` = käden otekohta rigin yksiköinä (k = `piirraKeho`:n tai `luuranko()`:n paluuarvo; sama kuin px-muotoinen `k.otteet`), `korttiOtePiste(k)` kortin pitokohta, vakiot `KASI_OTE` ([0.38*KS, 0.03*KS]), `KORTTI_MITAT` ({W, H, ote}), `OJENNUS`, sekä `ikOte(G, hx, w)`, `luuranko(asento)` ja `kulmaA(v)`. Kohtaus ei kopioi lukuja 0.38*KS, 0.323 tms.
+
+## Luontevuusanalyysi (P56, 15.12.2026): jokaisen asennon ja toiminnon kirjallinen analyysi ENNEN koodia
+Muoto: (1) mitä oikea ihminen tekee (paino, selkä, pää, olka, kyynärpää, ranne, sormet, katse) · (2) mitä ele EI saa muistuttaa · (3) välivaiheen reitti.
+Säännöt: `docs/saannot.md` 19 ja 19b. Rigin rajat: olkavarsi 1,1, kyynärvarsi 0,9 (pitkä pään mittaan), ranne max 70 astetta, lähiolkapää on rungon takareunassa.
+**Siirtymät (P56):** `sekoitaAsento` sekoittaa käden, jos jommassakummassa on IK-paino, nivelkulmien kaarena (`sekoitaKasiIK`, `KAARI_VIIVE`): kyynärpää koukistuu ensin
+(käsi nousee vartalon läheltä, ei suorana), olka seuraa, ranne viimeisenä; ei ranteen suoraa liukua eikä "toinen käsi ylös, toinen suorana" -välivaihetta. Kaikki uudet
+käsitoiminnot ajavat v:n tällä (`kaari(f)`: `sekoitaAsento(f(0), f(1), pehmea(v))`); `pyoraily` irti samoin. `LEVALLE` = yhteinen levällekäsien FK-arvo (kadetLevalle, tasapaino, pyoraily).
+`kammenPintaan` palauttaa `puuttuu` (rigin yksikköä): kohteesta puuttuva matka, jonka kohtaus kuromalla kehoa lähemmäs; käsi ei koskaan ojennu (`KURKOTUS` 1,73).
+Eheysmittari: `ele.*`-rivit (ranne olkapään yläpuolella suorana, molemmat kyynärpäät lukossa yli 0,5 s, kämmenet vastakkain, taitos vastakkaisiin suuntiin) omassa osiossaan "Kielletyt eleet".
+
+### ASENNOT
+- `seisoo`: paino hieman toisella jalalla, hartiat rentoina, kädet reisien vieressä kyynärpäät pehmeästi koukussa, sormet puoliksi kiertyneet (kE/kT 0,35), kämmen reittä kohti, katse eteen. Ei: asento, jossa sormet levällään kameraa kohti tai kädet suorina "sotilaana". Välivaihe: ei omaa.
+- `kavely_*`: vastakkaiset käsi ja jalka heilahtavat, kyynärpäät 15-25 asteen koukussa, olka ja lantio kiertyvät, pää tasaisena. Ei: marssi (suorat kädet), robotti. Syklin kaari: olka johtaa, ranne seuraa.
+- `mattas`, `polvi`, `laulaa`: istuva selkä pyöreä, kyynärvarret reisillä, kämmenet reiden päällä, sormet pehmeät; pää laskee kohti katsetta. Ei: rukous (kämmenet vastakkain), ojennettu käsi. Ei omaa välivaihetta (nousu `sekoitaAsento`).
+- `esine`, `tarttuu`, `torvi`: ote kahdella kädellä esineen kohdalla kyynärpäät koukussa, paino taakse vastapainoksi; torvessa pää kallistuu ja kyynärpää nousee sivulle, toinen käsi löysänä alhaalla. Ei: tervehdys.
+- `uhma`, `leveasti`, `pystytuuli`: jalat leveästi, rinta ulos, leuka ylös; käsi lantiolla kyynärpää ulos (leveasti) tai rennosti alhaalla. Ei: suora nostettu käsi.
+- `selin`, `tuulessa`: selkä kameraan, hartiat kasassa, kädet rennosti, sormet puoliksi kiertyneet; tuuli vie vaatteita, ei käsiä.
+- `polvillaan`: paino lonkilla, kädet roikkuvat reisien vieressä kyynärpäät koukussa. `kantapailla`: istuu kantapäillä, kädet erillään reisillä (ei kämmenet vastakkain = ei rukous), kyynärpäät ulos. `kumartuu`: otsa maahan, kädet erillään edessä maassa kämmenet alas. Ei: rukous, antautuminen kädet ylös.
+
+### TOIMINNOT
+- `pyoraily`: ylävartalo eteen, kädet tangossa kyynärpäät koukussa; irti: selkä suoristuu ja kädet kohoavat kyynärpää edellä sivuille, molemmat kämmenet alas, käsivarret 10-20 astetta olkalinjan alapuolella, kyynärpäät 20-30 astetta koukussa. Ei: hakaristi, lintu "toinen ylös, toinen alas", natsitervehdys. Välivaihe: kaarisekoitus (kyynärpää ensin).
+- `kirves`: koko kehon isku (jalat, lantio, selkä); ylhäällä kaukokäsi on varressa, ei pään takana piilossa. Ei: ojennettu käsi. Välivaihe: terä kaartaa pään sivuitse.
+- `soutu`: selkä ja jalat vetävät, käsivarret seuraavat; ei omaa muutosta.
+- `tasapaino`: kädet levälle kuten kadetLevalle (kämmenet alas, hieman olkalinjan alla), paino vastakkaiselle puolelle. Ei: lintu, hakaristi.
+- `kammen`: kyynärpää selvästi koukussa (alle 110 astetta), kämmen ylös rinnan korkeudella lähellä vartaloa, katse käteen. Ei: tervehdys, osoitus. Välivaihe: kyynärpää johtaa, käsi nousee vartalon vierestä.
+- `kortti`, `kirjoitus`, `korttiTaskuun`: katse ja selkä kortille, lähikäsi pitää, kaukokäsi istuen lepää reidellä kämmen alas (ei ojossa kämmen ylös). Ei: ojennettu käsi. Välivaihe: kortti nousee povesta kyynärpään kaarella.
+- `kasiSilmille`: tähystäjä nojaa vähän eteen, pää ylös, käsi lippana kulmakarvoilla kämmen alas, sormet yhdessä, kyynärpää alas-eteen. Ei: tervehdys, vilkutus. Välivaihe: käsi nousee kyynärpää edellä rinnan edestä.
+- `kasiKorvalle`: kuuntelija nostaa leukaa ja kääntää korvaa, käsi kuppina korvan taakse, kyynärvarsi leuan alta, kasvot näkyvät. Ei: pää käsissä, tervehdys. Tunnettu heikkous: kaukokäden (T) versio on huono (kyynärpää kasvojen edessä); käytä `kasi: 'E'`.
+- `kadetSuulle`: torvi = pää ylös, yksi kupera käsi suun sivulla, kyynärpää alhaalla (kaukokäsi piilossa rungon takana); puhallus = pää kumartuu, kädet kuppina rinnan edessä kuin pientä lintua pitäen. Ei: rukous.
+- `kadetPolvilla`: kädet reisillä, kyynärpäät koukussa (ei suorana alas), selkä hieman pyöreä.
+- `paaKasiin`: selkä pyöristyy, pää painuu käsiin, kämmenet silmillä, sormet hiuksissa, kyynärpäät polvilla; kaukokäsi pään takana. Ei: rukous. Välivaihe: kädet nousevat erillään.
+- `kammenet`: kyynärpäät sivuilla 90 asteessa, kyynärvarret eteen vyötärön korkeudelle, kämmenet ylös, sormet pehmeät (anova). Ei: koditon kerjääjä, tervehdys.
+- `kammenPintaan`: kyynärpää aina 90-120 astetta, kämmen rinnasta olkapäähän, sormet ylös; jos kohde kauempana, keho liikkuu (`puuttuu`). Peilikuva tarkka peili.
+- `kadetLevalle`: kuten tasapaino.
+- `nyrkit`: kyynärpäät jyrkästi koukussa lähellä vartaloa, nyrkit rinnan edessä (korkeus 1) tai vatsan edessä (0). Ei: työntö, ojennettu nyrkki.
+- `kanto`: kyynärpäät 90 astetta sivuilla, kyynärvarret kuorman alla vatsan korkeudella, sormet kaartuvat ylös. Ei: ojennettu tarjotin.

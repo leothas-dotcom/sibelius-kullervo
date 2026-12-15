@@ -200,6 +200,11 @@ try {
       if (ed && ed.e && !raja(t - 1 / FPS) && ed.e.sy !== r.e.sy && (r.e.pk || ed.e.pk) && Math.abs(r.H / ed.H - 1) < 0.2)
         lisaa('kT.kyynarvarren syvyys', ed.e.sy + '->' + r.e.sy, 'kaukokyynärvarren syvyys vaihtui (' + (ed.e.sy ? 'edessä' : 'takana') + ' -> ' + (r.e.sy ? 'edessä' : 'takana') + ') kun se peittää runkoa tai päätä');
     }
+    // KIELLETYT ELEET (saannot.md 19/19b): nimet 'ele.*' omaan osioonsa; molempien kyynärpäiden lukitus vain jos kestää yli 0,5 s
+    const ele = eh.filter((g) => g.n.startsWith('ele.') && (g.n !== 'ele.kyynarpaat_lukossa' || g.f >= 0.5 * FPS));
+    for (let q = eh.length - 1; q >= 0; q--) if (eh[q].n.startsWith('ele.')) eh.splice(q, 1);
+    md += '\n## Kielletyt eleet\n\nLöytöjä: **' + ele.length + '** riviä. Tarkistukset: (a) ranne olkapään yläpuolella ja kyynärkulma yli 150 astetta; (b) molemmat kyynärpäät yli 170 astetta yli 0,5 s; (c) ranteet olkapään korkeudella ja kämmenet vastakkain eri suuntiin; (d) kädet taittuvat vastakkaisiin suuntiin suorassa kulmassa.\n' +
+      (ele.length ? '\n| kohtaus | aika | kesto (ruutua) | tarkistus | arvo | selite |\n|---|---|---|---|---|---|\n' + ele.map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + g.f + ' | ' + g.n + ' | ' + g.v + ' | ' + g.s + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
     md += '\n## Eheys\n\nLöytöjä: **' + eh.length + '** riviä (peräkkäiset ruudut yhdistetty). Tarkistukset: luun pituuden poikkeama yli 2 %, kyynärpään/polven väärä taipumissuunta, ranteen rajan ylitys, NaN, olkapää irti rungosta, kaukokyynärvarren syvyyden vaihto ruudussa, jossa se peittää runkoa/päätä.\n' +
       (eh.length ? '\n| kohtaus | aika | kesto (ruutua) | nivel | arvo | selite |\n|---|---|---|---|---|---|\n' + eh.map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + g.f + ' | ' + g.n + ' | ' + g.v + ' | ' + g.s + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
     const out = path.resolve(ROOT, a.nykays);

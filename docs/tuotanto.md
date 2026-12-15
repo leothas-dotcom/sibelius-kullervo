@@ -1735,3 +1735,15 @@ Tuottajan diagnoosi (P54): `piirraKeho` piirtää käsivarren yhtenä yksikkön�
 Tuottajan toimet: säännöt 19b `docs/saannot.md`:hen; rigin rakentajalle 15 kohdan korjauslista (jokainen ele: mitä oli, tavoite nivel niveleltä) + luontevuusanalyysi joka asennolle `visual/KEHO_ASENNOT.md`:hen (mitä oikea ihminen tekee: paino, selkä, pää, olka, kyynärpää, ranne, sormet, katse; mikä ele EI saa näyttää) ennen koodia; eheysmittariin "kielletyt eleet"; tuottaja katsoo jokaisen asennon isona ennen hyväksyntää.
 **P55c (Niko 15.12.2026, sanatarkasti):** "Asentojen pitää olla luontevia. Luotan sinuun. Animoinnit ja siirtymät pitää toimia myös."
 Tuottajan toimet: rigin rakentajalle lisätty siirtymäkoe (asennosta toiseen sekoitettuna, 8 ruudun nauhat: käsi ei kulje vartalon tai pään läpi, ei hyppyä, ei rukous- tai tervehdysvälivaihetta, reitti vartalon läheltä kaaressa); tuottaja katsoo nauhat.
+
+### P56 (Niko 15.12.2026, sanatarkasti): eleet mietitään tekemisen tasolla
+- "SIIS EI NUO OLE YHTÄÄN OIKEIN!!! MIETI MITEN KÄSI LAITETAAN JOS PUHALLETAAN. Mitä tuo käsi silmille tarkoittaa, mitä yrität tehdä?"
+- "Peittääkö silmät? Katsooko pitkälle? Mitä? MISSÄ ASENNOSSA KÄSI PITÄÄ SIIS OLLA? Tarkoitan nyt käden eli kämmenen asentoa"
+- "Siis jos itse puhaltaisin jotain kädestäni, kämmen olisi avoinna litteänä suuni edessä, sormet etenpäin sinne mihin puhallan. Mieti tällä tasolla kaikki eleet!!!!"
+
+Tuottajan päätös: jokaisesta eleestä kirjataan ENNEN koodia (1) mitä hän tekee ja miksi, (2) kämmenen suunta, (3) sormien suunta, (4) missä käsi koskee kehoa tai esinettä, (5) kyynärpään paikka. Vasta sitten nivelet.
+- Puhaltaa jotain kämmeneltä (hiutale, K12): yksi käsi avoinna suun edessä, kämmen ylös, sormet eteenpäin puhalluksen suuntaan. `kadetSuulle({puhallus})`.
+- Puhaltaa käsiinsä (lämmitys, K16): kädet kuppina suulla. `kadetSuulle({puhallus, lammitys})`. Eri ele, ei sama.
+- Tähystää (käsi silmille): katsoo kauas, silmät eivät peity; kämmen alas, etusormen syrjä kulmakarvoilla, sormet otsan poikki, sivukuvassa kämmen näkyy lyhyenä lippana. Rigiin lisätty lyhennys (`lyh*`, `kLyh*`).
+- Tuottaja katsoi 15.12. kaikki 59 asentoa suurennettuina (valmis ele, 3 per kuva) ja kirjoitti uudestaan tekemisestä käsin: käsi silmille, käsi korvalle, huuto, puhallus kämmeneltä, käsiin puhallus, pää käsiin, kädet polvilla (käsi oli lonkalla), nyrkit (oli nyrkkeilyasento), kämmen (katsoo kämmentään: kämmen ylös). Rigiin lyhennys `lyhE/T`, `lyhKE/T`, `kLyhE/T` (käsivarsi tai kämmen osoittaa katsojaa kohti).
+- Auki: esine-asennossa kaukokäsi ojossa tyhjänä; kumartuu-asennossa kyynärpää maan alla; pää käsiin -eleessä kyynärpäät ilmassa; käsiin puhallus muistuttaa rukousta; välivaiheet ja ←-suunta katsottu vain osasta; KEHO_ASENNOT.md:n analyysit päivittämättä näiltä osin.
