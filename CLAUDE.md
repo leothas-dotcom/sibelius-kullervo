@@ -67,7 +67,7 @@ fermaatit …) · `soitinryhmat_kullervo1.json` (soitinryhmät JA rytmikuviot). 
 `visual/` (`index.html`, `runko.js`, `data.js`, `kortti.js`, `keho.js`, `hahmo.js`, `aikajana.js`; kohtaukset `kohtaukset/k01…k21.js`,
 yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
 **Työtulosteet (saa syntyä vapaasti, ei pysyvää tietoa):** `runs/kortit/KNN.md` (cue-kortit) · `runs/kortti/<id>/` (stillit, pätkät) ·
-`runs/vedos1/` (vedokset) · `runs/soittimet/kartta.png`. `audio/`, `build/`, `models/` – ei gitissä.
+`runs/vedos1/` (vedokset) · `runs/soittimet/kartta.png` · `runs/nykays/<vedos>.md` + `.json` (nykäysmittarin tulos: `node render/lukittu.mjs --data build/kullervo1 --nykays runs/nykays/<nimi> --koko 480x270`; mittaa hahmon nivelten kiihtyvyyden ja paikallaanolon joka ruudusta, ks. `docs/tyokalut.md`). `audio/`, `build/`, `models/` – ei gitissä.
 
 ## Ympäristö
 Windows 11, PowerShell. Python `.venv\Scripts\python.exe` (uv), Node, ffmpeg. Yksi renderi kerrallaan (yhteinen näytönohjain).

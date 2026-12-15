@@ -131,3 +131,10 @@ Valinnat: `--page`, `--koko WxH`, `--audio <wav>`, `--debug 1`, `--quality`, `--
 Valmis = mitattu. Ääni totuutta vasten ennen vedosta. Tahtiruudukko ei ole kello. Kapea kaista suoraan äänestä, kun Demucs/PANNs
 eivät erottele orkesteria. Liike syntyy voimasta (ääni = voima, ei paikka); ei äkillistä muutosta ilman aksenttia; kamera <= 20 °/s.
 `seek(t)` puhdas; yksi renderi kerrallaan; äänet, partituurit ja build gitignoreen (`.gitignore` kopioitu).
+
+## Nykäysmittari (15.12.2026)
+`node render/lukittu.mjs --data build/kullervo1 --nykays runs/nykays/<nimi> --koko 480x270 [--start s --end s]` (koko video n. 20 min; yksi renderi kerrallaan).
+Ajaa `seek(t)`:n joka ruudulle ilman liike-epäterävyyttä (`ali=1`, `suljin=0`), kerää rigin nivelpisteet (`keho.js`: `piirraKeho` kutsuu `globalThis.__nykays`, ei vaikuta kuvaan) ja laskee joka nivelelle kiihtyvyyden (pään mittaa / ruutu²). Ruudun suurin hahmo = Kullervo.
+Tulos `<nimi>.md`: nykäysten määrä (kiihtyvyys yli 0,12; peräkkäiset alle 0,3 s:n välein yhdeksi), pahin kohta ja nivel kohtauksittain, p95, sekä jaksot, joissa mikään nivel ei liiku yli 2 s:iin (nopeus alle 0,004). `<nimi>.json`: ruutukohtainen data.
+Nivelten nimet: `KE`/`KT` polvet, `AE`/`AT` nilkat, `fE.A`/`fT.A` jalkaterän kohde, `kE.E`/`kT.E` kyynärpäät, `kE.W`/`kT.W` ranteet, `juuri` hahmon paikka (E = lähi, T = kauko).
+Rajoitukset: ei näe esineitä, kameraa eikä maisemaa; `juuri`-hypyt kohtauksen sisäisissä leikkauksissa ovat leikkauksia, eivät nykäyksiä; hidas mutta näkyvä liike ei ole "paikallaan" (kriitikko arvioi sen).
