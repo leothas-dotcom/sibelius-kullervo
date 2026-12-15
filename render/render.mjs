@@ -128,7 +128,65 @@ const pageUrl = a.page.replace(/\\/g, '/');   // --page voi sisältää kyselyn 
 const url = `${server.url}/${pageUrl}${pageUrl.includes('?') ? '&' : '?'}data=${encodeURIComponent(a.data)}&mode=render&debug=${a.debug}${a.gamma ? `&gamma=${a.gamma}` : ''}`;
 
 try {
-  if (a.stills) {
+  if (a.nykays) {
+    // NYKÄYSMITTARI (Niko 15.12.2026: "liikkeisiin sulavuutta 300 % lisää" mitataan, ei arvioida): ajaa seek(t):n joka ruudulle ilman
+    // liike-epäterävyyttä, kerää hahmon nivelpisteet (keho.js:n koukku) ja laskee kiihtyvyyden (pään mittaa / ruutu²) ja paikallaanolon.
+    // Tulos: <nykays>.json (ruutukohtainen data) ja <nykays>.md (pahimmat kohdat kohtauksittain).
+    const page = await openPage(browsers[0], url + '&ali=1&suljin=0');
+    const duration = await page.evaluate(() => window.duration);
+    const jana = await page.evaluate(() => window.aikajana);
+    await page.evaluate(() => {
+      window.__nykRivi = null;
+      globalThis.__nykays = (o, k, Hpx, s) => {
+        const p = { 'juuri': [(o.x || 0) / Hpx, (o.y || 0) / Hpx] };
+        const ota = (nimi, v) => { if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number' && isFinite(v[0]) && isFinite(v[1])) p[nimi] = [v[0], v[1]]; };
+        for (const n of Object.keys(k)) { if (n === 'a') continue; const v = k[n]; ota(n, v);
+          if (v && typeof v === 'object' && !Array.isArray(v)) for (const m of Object.keys(v)) if (!/^(hx|hy|fx|fy)$/.test(m)) ota(n + '.' + m, v[m]); }   // hx, hy, fx, fy ovat suuntavektoreita, eivät pisteitä
+        if (!window.__nykRivi || Hpx >= window.__nykRivi.H) window.__nykRivi = { H: Hpx, p };   // ruudun suurin hahmo = Kullervo (ei varjo, ei mittaus)
+      };
+    });
+    const i0 = Math.round(a.start * FPS), i1 = Math.round((a.end ?? duration) * FPS);
+    const R = [];
+    for (let i = i0; i < i1; i++) {
+      R.push(await page.evaluate((x) => { window.__nykRivi = null; window.seek(x); return window.__nykRivi; }, i / FPS));
+      if ((i - i0) % 900 === 0) console.log('nykäys: ruutu ' + (i - i0) + '/' + (i1 - i0));
+    }
+    const kohtaus = (t) => { const r = jana.filter((x) => t >= x.alku).pop(); return r ? r.kohtaus : '?'; };
+    const raja = (t) => jana.some((x) => Math.abs(t - x.alku) < 0.2);
+    const rivit = [];   // per ruutu: suurin kiihtyvyys ja sen nivel
+    for (let j = 1; j < R.length - 1; j++) {
+      const A = R[j - 1], B = R[j], C = R[j + 1], t = (i0 + j) / FPS;
+      if (!A || !B || !C) { rivit.push({ t, k: kohtaus(t), a: null }); continue; }
+      let amax = 0, nivel = '', vmax = 0;
+      for (const n of Object.keys(B.p)) { if (!A.p[n] || !C.p[n]) continue;
+        // nivelen paikka maailmassa pään mittoina: juuri + paikallinen (juuren oma liike mitataan nimellä 'juuri')
+        const w = (X) => (n === 'juuri' ? X.p[n] : X.p[n]);
+        const pa = w(A), pb = w(B), pc = w(C);
+        const acc = Math.hypot(pc[0] - 2 * pb[0] + pa[0], pc[1] - 2 * pb[1] + pa[1]), v = Math.hypot(pc[0] - pb[0], pc[1] - pb[1]);
+        if (acc > amax) { amax = acc; nivel = n; } if (v > vmax) vmax = v; }
+      rivit.push({ t, k: kohtaus(t), a: amax, n: nivel, v: vmax, raja: raja(t), mitta: Math.abs(B.H / A.H - 1) > 0.2 || Math.abs(C.H / B.H - 1) > 0.2 });
+    }
+    const ok = rivit.filter((r) => r.a != null && !r.raja && !r.mitta);
+    const jarj = ok.map((r) => r.a).sort((x, y) => x - y), pros = (q) => jarj[Math.min(jarj.length - 1, Math.floor(q * jarj.length))] || 0;
+    const KYNNYS = 0.12;   // pään mittaa / ruutu²: tämän yli = näkyvä nykäys (hyppäys asennossa)
+    const ryhmat = [];   // nykäykset: peräkkäiset ylitykset (väli < 0,3 s) yhdeksi
+    for (const r of ok) { if (r.a < KYNNYS) continue; const g = ryhmat[ryhmat.length - 1];
+      if (g && r.t - g.t1 < 0.3 && g.k === r.k) { g.t1 = r.t; if (r.a > g.a) { g.a = r.a; g.n = r.n; g.tm = r.t; } } else ryhmat.push({ k: r.k, t0: r.t, t1: r.t, tm: r.t, a: r.a, n: r.n }); }
+    const paikallaan = [];   // kaikki nivelet ja juuri lähes liikkumatta yli 2 s
+    { let alku = null; for (const r of rivit) { const hil = r.a != null && r.v < 0.004;
+        if (hil && alku == null) alku = r.t; if (!hil && alku != null) { if (r.t - alku > 2) paikallaan.push({ k: kohtaus(alku), t0: alku, t1: r.t }); alku = null; } } }
+    const nimet = [...new Set(jana.map((x) => x.kohtaus))];
+    let md = '# Nykäysmittari\n\nRuutuja ' + rivit.length + ', hahmo näkyy ' + ok.length + ' ruudussa. Kiihtyvyys pään mittaa / ruutu²: mediaani ' + pros(0.5).toFixed(4) + ', p95 ' + pros(0.95).toFixed(4) + ', p99 ' + pros(0.99).toFixed(4) + ', suurin ' + pros(1).toFixed(3) +
+      '.\nNykäyksiä (yli ' + KYNNYS + '): **' + ryhmat.length + '** · paikallaan yli 2 s: **' + paikallaan.length + '** (' + paikallaan.reduce((s, x) => s + x.t1 - x.t0, 0).toFixed(1) + ' s).\n\n| kohtaus | nykäyksiä | pahin (aika, nivel, arvo) | p95 | paikallaan yli 2 s |\n|---|---|---|---|---|\n';
+    for (const k of nimet) { const g = ryhmat.filter((x) => x.k === k).sort((x, y) => y.a - x.a), o2 = ok.filter((r) => r.k === k).map((r) => r.a).sort((x, y) => x - y);
+      md += '| ' + k + ' | ' + g.length + ' | ' + (g[0] ? g[0].tm.toFixed(2) + ' s, ' + g[0].n + ', ' + g[0].a.toFixed(2) : '') + ' | ' + (o2.length ? o2[Math.floor(0.95 * o2.length)].toFixed(3) : '') + ' | ' + paikallaan.filter((x) => x.k === k).map((x) => x.t0.toFixed(1) + '–' + x.t1.toFixed(1)).join(', ') + ' |\n'; }
+    md += '\n## Kaikki nykäykset (pahin ensin)\n\n| kohtaus | aika | kesto | nivel | arvo |\n|---|---|---|---|---|\n' + [...ryhmat].sort((x, y) => y.a - x.a).map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + (g.t1 - g.t0 + 1 / FPS).toFixed(2) + ' | ' + g.n + ' | ' + g.a.toFixed(2) + ' |').join('\n') + '\n';
+    const out = path.resolve(ROOT, a.nykays);
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out + '.md', md.replace(/\\n/g, '\n'));
+    await writeFile(out + '.json', JSON.stringify({ fps: FPS, kynnys: KYNNYS, jana, ryhmat, paikallaan, ruudut: rivit.map((r) => [Number(r.t.toFixed(3)), r.a == null ? null : Number(r.a.toFixed(4)), r.n || '']) }));
+    console.log('Nykäyksiä: ' + ryhmat.length + ', paikallaan: ' + paikallaan.length + ' -> ' + out + '.md');
+  } else if (a.stills) {
     const page = await openPage(browsers[0], url);
     const dir = path.resolve(ROOT, a.dir);
     await mkdir(dir, { recursive: true });

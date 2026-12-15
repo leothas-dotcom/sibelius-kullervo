@@ -357,6 +357,7 @@ async function alusta() {
   const lista = q.has('kohtaus') ? [{ kohtaus: q.get('kohtaus'), alku: 'alku', loppu: 'kesto', ristihaivytys_s: 0 }] : aikajanat[ajanimi];
   if (!lista) throw new Error(`aikajanaa ei ole: ${ajanimi}`);
   rivit = resolveRivit(lista);
+  window.aikajana = rivit.map((r) => ({ kohtaus: r.kohtaus, alku: r.alku, loppu: r.loppu }));
   for (const id of new Set(rivit.map((r) => r.kohtaus))) {
     const m = await import(`./kohtaukset/${id}.js`);
     if (!m.uniformit || !(m.frag || m.kerrokset)) throw new Error(`kohtaus ${id}: puuttuu frag/kerrokset tai uniformit`);
