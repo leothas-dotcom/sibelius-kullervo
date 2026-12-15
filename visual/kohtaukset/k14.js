@@ -52,7 +52,6 @@
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { TOIMINNOT, piirraKeho, kavely, sekoitaAsento } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
-import { korttiKuvaKehoon } from './kortti_esine.js';
 
 const HOR = 520, VR = 760;
 const HK = 260, U = HK / 7.5, ASKEL = 4.4 * HK / 7.5;          // hahmon korkeus, pään mitta px, askelsykli (kaksi askelta) px: jalat eivät liu'u
@@ -84,8 +83,6 @@ const P = {
   kallio: '#2B323A', kallioValo: '#F2F4F2', kataja: '#161C21', kaisla: '#22272B', kaisla2: '#6E6C60',
   hoyry: '#F4F6F5',
 };
-
-const KORTTI_KUVA = korttiKuvaKehoon({ valittu: 7, kaydyt: [1, 2, 3, 4, 5, 6], kuluma: 0.6, vari: 'talvi' });
 
 function hermite(KT, KV, loppuKulma) {   // v(t): alku nopeudesta 0; loppu: jatkuu (loppuKulma undefined) tai pysähtyy (0)
   const n = KT.length - 1;
@@ -129,7 +126,7 @@ function halkeamaPuu(Xs, Ds, o) {
 function valmistele(S) {
   const ta = (id) => { const c = S.cue(id); return c.t ?? c.alku; };
   const tCut = ta('subito_f_020'), tA41 = ta('aksentti_A_041'), tB134 = ta('aksentti_B_134'), tB135 = ta('aksentti_B_135'), tB136 = ta('aksentti_B_136');
-  const tA42 = ta('aksentti_A_042'), tKa45 = ta('korkea_askel_045'), tM24 = ta('matala_askel_024'), tRit = ta('ritardando_006');
+  const tDim = S.cue('dim_aalto_032').alku, tA42 = ta('aksentti_A_042'), tKa45 = ta('korkea_askel_045'), tM24 = ta('matala_askel_024'), tRit = ta('ritardando_006');
   const c38 = S.cue('cresc_aalto_038'), c39 = S.cue('cresc_aalto_039'), tEnd = S.aikaAnkkurista('t11'), tT22 = S.cue('tasanne_022').alku;
   const tahdit = S.ev.tahdin_alut, isk = S.ev.iskut;
   // (3.2a: korttia ei näytetä lähikuvassa.) Kohtaus alkaa puolikuvassa: hän kävelee jo laiturilla kortti kädessä ja vilkaisee sitä; yksi askel per isku leikkauksesta laiturin päähän.
@@ -163,7 +160,7 @@ function valmistele(S) {
   const taso = S.pehmea('orkesteri_aanekkyys', 0.6, 2.5), tuuliH = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2);
   const lumiA = S.voima((t) => 0.25 + A(t), { massa: 2, kitka: 2 });
   const hengitys = S.pehmea('orkesteri_aanekkyys', 0.4, 1.0);
-  const V = { tCut, tA41, tB134, tB135, tB136, tA42, tKa45, tM24, tRit, c38, c39, tEnd, tT22, tahdit, tP2, b0, tStop, tap, tSh, v1, v2, X, G, osuus, mainingit, LL, XS,
+  const V = { tCut, tA41, tDim, tB134, tB135, tB136, tA42, tKa45, tM24, tRit, c38, c39, tEnd, tT22, tahdit, tP2, b0, tStop, tap, tSh, v1, v2, X, G, osuus, mainingit, LL, XS,
     vast, paa, tuuliV, taso, tuuliH, lumiA, hengitys, Xh,
     piilossa: () => false,                                                  // ei korttilähikuvaa (3.2a)
     saapuu: mainingit.map((m) => m.ohitus(0.42)), huojahdus: mainingit.map((m) => m.ohitus(1.0)) };
@@ -179,16 +176,17 @@ const kadet = (a, b, k) => {   // vain kädet ja olat b:stä a:han (jalat ja sel
 
 // hahmon asento ja ilme: puhdas t:n funktio
 function asento(V, S, t) {
-  const v1 = V.v1(t), kk = 1 - smooth(V.b0 - 0.3, V.b0 + 0.9, t);   // korttivilkaisu leikkauksesta ensimmäiseen askeleeseen (~1,5 s), kortti taskuun kävellessä
-  const kortti = TOIMINNOT.kortti(1);
-  const seis = { ...TOIMINNOT.kortti(0) };
-  delete seis.kortti;
-  // kävely koko ajan (jalat eivät pysähdy leikkauksessa); korttivilkaisu on vain ylävartalon ele kävelyn päällä
-  const walk = t < V.tSh ? kavely(v1) : kavely(V.v2(t));
+  // alku (6.0 kohta 6, 7.14 lyönnit 1-2): kortti on jo povitaskussa eikä näy. Lähikäsi on koholla rinnan edessä, kämmen ylös; hän katsoo tyhjää kämmentä.
+  // subito_f_020 -> aksentti_A_041: kämmen sulkeutuu nyrkkiin iskulla; dim_aalto_032: nyrkki laskee puoliksi kiinni sivulle ja katse nousee horisonttiin.
+  const kk = 1 - smooth(V.tDim, V.tDim + 0.9, t);   // katse kämmenessä -> horisonttiin (dim_aalto_032)
+  const kortti = TOIMINNOT.kortti(1);               // vain pään ja kaulan kallistus kämmentä kohti
+  const walk = t < V.tSh ? kavely(V.v1(t)) : kavely(V.v2(t));   // kävely koko ajan (jalat eivät pysähdy leikkauksessa)
   let a = { ...walk };
-  // kortti viedään näkyvästi povitaskuun (rigin toiminto; Niko P47: kortti ei saa kadota kädestä)
-  if (kk > 0.001) a = TOIMINNOT.korttiTaskuun({ ...walk, kaula: lerp(walk.kaula, kortti.kaula, kk), paa: lerp(walk.paa, kortti.paa, kk), s2: walk.s2 + 4 * kk }, 1 - kk);
-  a.korttiKuva = KORTTI_KUVA; a.korttiKulma = kortti.korttiKulma;
+  a.kaula = lerp(walk.kaula, kortti.kaula, kk); a.paa = lerp(walk.paa, kortti.paa, kk); a.s2 = walk.s2 + 4 * kk;
+  const km = TOIMINNOT.kammen(1), nosto = 1 - smooth(V.tDim - 0.1, V.tDim + 1.6, t);   // kämmenasento: K13:n kämmen, tuotuna lähemmäs rintaa
+  a.ikE = [km.ikE[0] - 0.32 + (walk.lx - km.lx), km.ikE[1] + 0.12 + (walk.ly - km.ly), 94, nosto];
+  const nyrkki = smooth(V.tCut + 0.08, V.tA41 + 0.06, t), laskuK = smooth(V.tDim, V.tDim + 0.9, t), pehme = smooth(V.tB134, V.tB134 + 1.2, t);
+  a.kE = lerp(lerp(lerp(4, 1, nyrkki), 0.55, laskuK), walk.kE, pehme);
   // kantapääkoe: etujalka (T) ojentuu kannen reunan yli, hovaa jään yläpuolella ja lyö kantapään jäähän (S.ennakoi); jää on kannen alla deckLeft px
   const reach = smooth(V.tStop, V.tStop + 0.5, t), ext = smooth(V.tStop, V.tStop + 0.4, t) * (1 - smooth(V.tSh, V.tSh + 0.35, t));
   const lasku = Math.max(S.ennakoi(V.tap, t, TAP), smooth(V.tap[2], V.tap[2] + 0.05, t));
@@ -209,7 +207,8 @@ function asento(V, S, t) {
   const eteen = smooth(V.tB135 - 0.1, V.tB135 + 0.5, t) * (1 - smooth(V.tStop - 0.3, V.tStop + 0.3, t));  // katse jäälle edessä
   const far = smooth(V.tKa45 - 0.1, V.tKa45 + 0.9, t);
   const h = V.hengitys(t);
-  a.paa += 15 * look - 4 * eteen - 10 * far;
+  const horis = smooth(V.tDim, V.tDim + 0.9, t) * (1 - smooth(V.tStop - 1.0, V.tStop - 1.0 + 0.7, t));   // katse horisonttiin kotiin päin (halu)
+  a.paa += 15 * look - 4 * eteen - 10 * far - 5 * horis;
   a.kaula += 6 * look - 4 * far;
   a.s2 += 2.4 * (h - 0.5) + 3 * ext;
   a.olat = (a.olat || 0) + 0.05 * (h - 0.5);
@@ -273,6 +272,7 @@ function kamera(t, S, V) {
   else if (t < V.c38.alku) z = seg(2.5, 2.15, V.tA42, V.c38.alku);
   else if (t < V.c39.alku) z = seg(2.15, 2.0, V.c38.alku, V.c39.alku);
   else z = seg(2.0, 3.2, V.c39.alku, V.tM24);
+  z *= lz(1, 1.55, 1 - smooth(V.tDim, V.tDim + 2.0, t));   // alku lähempää (kämmen erottuu), pehmeä vetäytyminen laajaan kuvaan dim_aalto_032:n jälkeen
   return { x: 960 + Xh + lead, y: VR - HK * (0.55 + 0.06 * smooth(0, 1, (z - 1.9) / 1.0)), zoom: z, kehys: 0 };
 }
 
