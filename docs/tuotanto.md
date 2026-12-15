@@ -1550,9 +1550,9 @@ Tuottajan virhe (toistui): aloin kirjoittaa K06:n taukojen sisältöä suoraan k
 Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 **400–616 s (kr3):**
 - [ ] (o) K13 405–410: kämmen lumeen → sinertävä ellipsi ja säteittäiset halkeamat lumessa (Nikon "jääreikä"). Ohjaajan ehdotus saatu, kriitikolla.
-- [ ] K14 415,3–416,4: kortti katoaa kädestä kesken kävelyn (ei taskuun panoa).
+- [x] K14 415,3–416,4: kortti katoaa kädestä kesken kävelyn (ei taskuun panoa).
 - [ ] (o) K14 421,2–424: kävelee laiturin päästä jäälle pysähtymättä; kansi ja jää samalla korkeudella. Ohjaajan ehdotus saatu, kriitikolla.
-- [ ] K15 448,7–449,4: hahmo läpinäkyvä n. 0,6 s (taustan mäki näkyy läpi).
+- [x] K15 448,7–449,4: hahmo läpinäkyvä n. 0,6 s (taustan mäki näkyy läpi).
 - [ ] K15 443,5–444: valkoinen vaakaviiva hahmon rinnan yli.
 - [ ] K15 467,5→468: kamera hyppää lähikuvasta laajaan 0,5 s:ssa ja polvistuminen tapahtuu hypyssä.
 - [ ] K15 470,5–473,5: polvi → seisoo → polvi → seisoo (asento hyppii).
@@ -1564,7 +1564,7 @@ Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 **610–774 s (kr4):**
 - [ ] K18 639,5–641,5: koputus suoralla jäykällä kädellä, nyrkki ei osu oveen; kortti lepää avoimella kämmenellä ilman otetta.
 - [ ] K18 641,5–643: kädet roikkuvat sormet haarallaan.
-- [ ] K18 657,6–657,8: KORTTI KATOAA kädestä (ei taskuun, ei pudotusta), poissa 659–672.
+- [x] K18 657,6–657,8: KORTTI KATOAA kädestä (ei taskuun, ei pudotusta), poissa 659–672.
 - [ ] K18→K19 672,6–673,6: torso puoliläpinäkyvä valopalkin kohdalla.
 - [ ] K19 698,5: leikkaus huudon lähikuvasta laajaan, valkoinen välähdys kädessä.
 - [ ] K20 714–718: avoimet kädet lapiomaiset.
@@ -1584,8 +1584,8 @@ Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 - [ ] K09→K10 267,98: lankun palat katoavat.
 - [ ] K10 295,4–300,3: hiukset leikkautuvat kuvan yläreunaan.
 - [ ] K10 300,8–301,0: kortti ilmestyy käteen suosta noustessa.
-- [ ] K11 306,6–307,2 ja 319,2–319,8: katoksen vasen pilari piirtyy hänen EDESSÄÄN, jalat samassa tasossa (kävelee pilarin läpi).
-- [ ] K11 307,2–308,3, 315,6–316,4, 316,8–319: penkki leikkaa sääriä; lähtiessä kävelee penkin läpi (Niko P47).
+- [x] K11 306,6–307,2 ja 319,2–319,8: katoksen vasen pilari piirtyy hänen EDESSÄÄN, jalat samassa tasossa (kävelee pilarin läpi).
+- [x] K11 307,2–308,3, 315,6–316,4, 316,8–319: penkki leikkaa sääriä; lähtiessä kävelee penkin läpi (Niko P47).
 - [ ] K11 309,5–309,8: kortti ilmestyy syliin · 316,4–316,8: käännös peilaamalla + ristihäivytys (kaksoishahmo), kortti katoaa.
 - [ ] K12 360,4: käsi viiden kopion viuhkana (liike-epäterävyys).
 - [ ] K13 388,0–388,4: tausta eri kolmessa ensimmäisessä ruudussa (harmaa jää, vino horisontti), hyppää valkoiseksi.
@@ -1593,13 +1593,13 @@ Merkinnät: [ ] auki · [x] korjattu ja nähty · (o) vaatii ohjaajan.
 - OK: K10 kädet levällään, K11 kortin ote ja käden nosto bussille, K13 kämmen ja hiutale.
 **0–200 s (kr1; kohtausnumerot korjattu ajan mukaan):**
 - [ ] K01 0–7: peukalot (Niko P47: uusi versio); hihat ja kädet erillisiä paloja.
-- [ ] K02 7,2–29,6: taustan soutaja (Niko P47): airot suorina tikkuina rungon alta "kuin hämähäkin jalat", vartalo pystyssä, ei vetoa eikä palautusta.
+- [x] K02 7,2–29,6: taustan soutaja (Niko P47): airot suorina tikkuina rungon alta "kuin hämähäkin jalat", vartalo pystyssä, ei vetoa eikä palautusta.
 - [ ] K02 10,5–11,9: vasen käsi roikkuu tangon vieressä, ei tartu · 10,8–11,0 kortti ilmestyy nyrkkiin · 25,25–25,5 käsi irtoaa ja tanko napsahtaa (epävarma) · 25,75–27 roiske laiturin lankuilla.
 - [ ] K03 57,4–60: kädet T-asennossa, nyrkit ilman sormia.
 - [ ] K04 84,0–85,5: kortti katoaa ikkunalaudan alle, noustessa kädet tyhjät.
 - [ ] K05 91,4–93: kädet hierovat ilmassa kaukana vedestä, roiskeet korkealla · 93,2–93,8 istuu hetken ilmassa penkin yllä · 105,4–105,8 nousu penkiltä napsahtaa · 107,2 jalat penkin jalkojen kohdalla (epävarma) · 109,0–109,2 pöydän pino katoaa ja kädessä on täysikokoinen pyyhe (ottoa ei näy) · 109,4–113 pään kuivaus (Niko P47: solmussa).
 - [ ] K06 122–128,2: paikallaan tynkä kädessä (Niko P47) · 129,6–131 ja 132,6–133,1 kävelee kantopölkyn läpi · 134,0 haamukuva · 136–150 soutu: pitää yhtä airoa kahdella kädellä, toinen airo irrallaan, ei hankaimia, airo rungon läpi · 143–146 valkoinen monikulmio rungossa · 150,6–152,4 kävelee veneen takana veden yllä · 155,8–156 airon palat/pino ilmestyy maahan yhdessä ruudussa · 160,6–162 käsi ojossa 2 s pysähtyneenä.
-- [ ] K07 167,4–167,6: kortti ilmestyy käteen · 172,0–172,2 kortti katoaa lantiolta.
+- [x] K07 167,4–167,6: kortti ilmestyy käteen · 172,0–172,2 kortti katoaa lantiolta.
 - [ ] K07→K08 189,2–189,4: kortti ilmestyy käteen ristihäivytyksessä · K08 194,6–198: kortti osuu kenkään; polvistuu ja kurottaa tyhjään, kortti jo kaukana.
 - [ ] Rajat 29,6 (kurotus tankoon jää kesken), 72,0 (pyörä katoaa), 115,4 (pyyhe harteilla → kirves koholla), 162,0 (ojennettu käsi → kuollut alku): heikkoja → siirtymätyö (o).
 
@@ -1624,3 +1624,10 @@ Tuottajan korjaus (tekninen vika, suoraan): K14:ssä koetusliike oli TAKAJALASSA
 AVOINNA (raskaat, seuraavaan viikkoon): K13 jäätyminen · K14 istuutuminen laiturin reunalle (käsikirjoituksen versio) · K01 peukalot · K05 pyyhe · kohtausten siirtymät · K09 ote palkista ja palojen putoaminen · K15 kamera 467,5 ja polvi-seisoo-polvi 470,5–473,5 · K11 kääntyminen 316,4–316,8 ja kortin ilmestyminen · K16 tuohikäärö leijuu pesässä, rasia hyppää lattialle 504,83 · K21 kynän ja kortin "pop" · levyn siivousrutiini (runs 6,4 Gt) · käsikirjoituksen K06-tekstin täsmennys.
 
 **WhatsApp-versio ja levyn siivous** (Niko 8.12.2026: "tee whatsapp versio ja putsaa nyt ne ylimääräiset filet pois"): `runs/vedos1/kullervo1_vedos4_whatsapp.mp4` (1280x720, 57 Mt). Poistettu (ei gitissä olleita työtulosteita): `runs/kortti/` muut kuin `p47` ja `v3`, vedokset 1 ja 2 väliosineen, vanhat kriitikkokansiot ja lokit, `runs/*_backup_korjaaja.js`, `runs/analyysi/klikit_*.wav` ja `teemat_kuuntelu.wav` (saa uudestaan `kuuntele.py`:llä). runs 7,7 Gt → 2,3 Gt. Säilytetty: vedos 3 (vertailu) ja vedos 4. Toistuvaa siivousrutiinia ei ole vielä tehty.
+
+### P50 · Palautteiden läpikäynti, oikeat postikortit, sulavuus, bugit (Niko 15.12.2026, sanatarkasti)
+> "Okei, katsopa mun antamat palautteet, ja mieti mitä seuraavaksi? Onko ne kaikki korjattu? Mä tossa näin sattumalta postikortteja suomesta, ja niissä oli kyllä hienoja maisemia. Voisitko ottaa inspiraatiota oikeista postikorteista, ja verrata meidän piirtämiä maisemia? Pitäisikö paranta. Nyt en tarkoita että kirjoita kaikki uusiksi, mutta mieti jokaiseen kohtaukseen jotkut pikku parannukset, kullervon liikkeisiin sulavuutta vielä 300% lisää, kaikki bugit pois"
+
+Niko 8.12.2026 (viestiluonnoksen yhteydessä, sanatarkasti): "Tässä on siis moderni Kullervo tuotu 2026 itsenäisyyspäivään, teemalla "postikortit suomesta"." · "mielestäni hieno saavutus on tuon Kullervon ilmeet, siinä olet tehnyt hyvää työtä." · "Claude ottaa teemat tosi kirjaimellisesti, niin tässä nyt siis hän etsii perhettään, katsomalla ja käymällä postikortin eri maisemissa."
+
+Tuottajan läpikäynti 15.12.: yllä merkitty [x] vedos 4:ssä korjatut ja stilleistä nähdyt (K14 kortti, K15 läpinäkyvä hahmo, K18 kortti, K11 pilari ja penkki, K02 soutaja, K07 kortti). Osittain korjattu, rivi jää auki: K09 palkki (muoto ja valo tehty; ote, palat ja läpikävely auki), K06 122–128 (tauot tehty; kantopölkyn läpi kävely ja soutu auki), K16 (rasia ja tikut tehty; halot, tuohi, ulostulo auki), K14 421 (koetus etujalalla tehty; istuutuminen reunalle auki), K08 195 (korjaus tehty, ei nähty). Vanha lista (P-alkuvaiheen YHTEISET … K21) on suurelta osin vanhentunut eikä sitä ole käyty rivi riviltä läpi: se tarkastetaan seuraavassa kriitikkokierroksessa vedos 4:stä.
