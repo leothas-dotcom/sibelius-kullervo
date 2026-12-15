@@ -722,11 +722,15 @@ function luuranko(a0) {
   k.fE = jalka(a.jE); k.fT = jalka(a.jT);
   let P0 = [a.lx, a.ly];
   const R = (REIS + SAARI) * 0.998;
-  let dy = 0;
+  // Lantion lasku = pehmeä maksimi (0, tarve E, tarve T): kova max antoi lantion nopeuteen kulman, kun hallitseva jalka vaihtuu,
+  // ja suoran jalan polvi (IK:n neliöjuuriherkkyys) ponnahti siitä. Ero kovaan maksimiin alle 1,1 * PEHMEA_LASKU.
+  const PEHMEA_LASKU = 0.025;
+  let dy = 1;   // exp(0 / PEHMEA_LASKU)
   for (const [ho, f] of [[hoE, k.fE], [hoT, k.fT]]) {
     const hx = P0[0] + ho[0], hy = P0[1] + ho[1], dx = hx - f.A[0];
-    if (abs(dx) < R) { const need = hy - f.A[1] - sqrt(R * R - dx * dx); if (need > dy) dy = need; }
+    if (abs(dx) < R) { const need = hy - f.A[1] - sqrt(R * R - dx * dx); dy += Math.exp(clamp(need / PEHMEA_LASKU, -60, 60)); }
   }
+  dy = PEHMEA_LASKU * Math.log(dy);
   P0 = [P0[0], P0[1] - dy];
   k.P0 = P0; k.HE = add(P0, hoE); k.HT = add(P0, hoT);
   [k.KE, k.AE] = ik2(k.HE, k.fE.A, REIS, SAARI, 1);
