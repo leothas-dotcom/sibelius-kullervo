@@ -140,9 +140,9 @@ try {
       globalThis.__nykays = (o, k, Hpx, s) => {
         const p = { 'juuri': [(o.x || 0) / Hpx, (o.y || 0) / Hpx] };
         const ota = (nimi, v) => { if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number' && isFinite(v[0]) && isFinite(v[1])) p[nimi] = [v[0], v[1]]; };
-        for (const n of Object.keys(k)) { if (n === 'a') continue; const v = k[n]; ota(n, v);
+        for (const n of Object.keys(k)) { if (n === 'a' || n === 'eheys' || n === 'syvT') continue; const v = k[n]; ota(n, v);
           if (v && typeof v === 'object' && !Array.isArray(v)) for (const m of Object.keys(v)) if (!/^(hx|hy|fx|fy)$/.test(m)) ota(n + '.' + m, v[m]); }   // hx, hy, fx, fy ovat suuntavektoreita, eivät pisteitä
-        if (!window.__nykRivi || Hpx >= window.__nykRivi.H) window.__nykRivi = { H: Hpx, p };   // ruudun suurin hahmo = Kullervo (ei varjo, ei mittaus)
+        if (!window.__nykRivi || Hpx >= window.__nykRivi.H) window.__nykRivi = { H: Hpx, p, e: k.eheys || null };   // ruudun suurin hahmo = Kullervo (ei varjo, ei mittaus)
       };
     });
     const i0 = Math.round(a.start * FPS), i1 = Math.round((a.end ?? duration) * FPS);
@@ -181,11 +181,32 @@ try {
     for (const k of nimet) { const g = ryhmat.filter((x) => x.k === k).sort((x, y) => y.a - x.a), o2 = ok.filter((r) => r.k === k).map((r) => r.a).sort((x, y) => x - y);
       md += '| ' + k + ' | ' + g.length + ' | ' + (g[0] ? g[0].tm.toFixed(2) + ' s, ' + g[0].n + ', ' + g[0].a.toFixed(2) : '') + ' | ' + (o2.length ? o2[Math.floor(0.95 * o2.length)].toFixed(3) : '') + ' | ' + paikallaan.filter((x) => x.k === k).map((x) => x.t0.toFixed(1) + '–' + x.t1.toFixed(1)).join(', ') + ' |\n'; }
     md += '\n## Kaikki nykäykset (pahin ensin)\n\n| kohtaus | aika | kesto | nivel | arvo |\n|---|---|---|---|---|\n' + [...ryhmat].sort((x, y) => y.a - x.a).map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + (g.t1 - g.t0 + 1 / FPS).toFixed(2) + ' | ' + g.n + ' | ' + g.a.toFixed(2) + ' |').join('\n') + '\n';
+    // EHEYSMITTARI (P54): sama ajo kerää joka ruudulle keho.js:n eheystarkistuksen (luun pituus yli 2 %, kyynärpään/polven väärä taipumissuunta,
+    // ranteen rajan ylitys, NaN, olkapää irti) ja kaukokyynärvarren syvyyden vaihdon ruudussa, jossa kyynärvarsi peittää runkoa tai päätä.
+    // Peräkkäiset ruudut (väli alle 0,3 s, sama kohtaus ja nivel) yhdistetään yhdeksi riviksi; arvo = pahin.
+    const eh = [];
+    const arvoNum = (x) => (typeof x === 'number' ? Math.abs(x) : Infinity);
+    for (let j = 0; j < R.length; j++) {
+      const t = (i0 + j) / FPS, r = R[j];
+      if (!r || !r.e || raja(t)) continue;
+      const lisaa = (nivel, arvo, selite) => {
+        const kh = kohtaus(t); let g = null;
+        for (let q = eh.length - 1; q >= 0 && q > eh.length - 60; q--) if (eh[q].n === nivel && eh[q].k === kh) { g = eh[q]; break; }
+        if (g && t - g.t1 < 0.3) { g.t1 = t; g.f++; if (arvoNum(arvo) > arvoNum(g.v)) { g.v = arvo; g.s = selite; g.tm = t; } }
+        else eh.push({ k: kh, t0: t, t1: t, tm: t, n: nivel, v: arvo, s: selite, f: 1 });
+      };
+      for (const [nivel, arvo, selite] of r.e.l) lisaa(nivel, arvo, selite);
+      const ed = R[j - 1];
+      if (ed && ed.e && !raja(t - 1 / FPS) && ed.e.sy !== r.e.sy && (r.e.pk || ed.e.pk) && Math.abs(r.H / ed.H - 1) < 0.2)
+        lisaa('kT.kyynarvarren syvyys', ed.e.sy + '->' + r.e.sy, 'kaukokyynärvarren syvyys vaihtui (' + (ed.e.sy ? 'edessä' : 'takana') + ' -> ' + (r.e.sy ? 'edessä' : 'takana') + ') kun se peittää runkoa tai päätä');
+    }
+    md += '\n## Eheys\n\nLöytöjä: **' + eh.length + '** riviä (peräkkäiset ruudut yhdistetty). Tarkistukset: luun pituuden poikkeama yli 2 %, kyynärpään/polven väärä taipumissuunta, ranteen rajan ylitys, NaN, olkapää irti rungosta, kaukokyynärvarren syvyyden vaihto ruudussa, jossa se peittää runkoa/päätä.\n' +
+      (eh.length ? '\n| kohtaus | aika | kesto (ruutua) | nivel | arvo | selite |\n|---|---|---|---|---|---|\n' + eh.map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + g.f + ' | ' + g.n + ' | ' + g.v + ' | ' + g.s + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
     const out = path.resolve(ROOT, a.nykays);
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out + '.md', md.replace(/\\n/g, '\n'));
-    await writeFile(out + '.json', JSON.stringify({ fps: FPS, kynnys: KYNNYS, jana, ryhmat, paikallaan, ruudut: rivit.map((r) => [Number(r.t.toFixed(3)), r.a == null ? null : Number(r.a.toFixed(4)), r.n || '']) }));
-    console.log('Nykäyksiä: ' + ryhmat.length + ', paikallaan: ' + paikallaan.length + ' -> ' + out + '.md');
+    await writeFile(out + '.json', JSON.stringify({ fps: FPS, kynnys: KYNNYS, jana, ryhmat, paikallaan, eheys: eh, ruudut: rivit.map((r) => [Number(r.t.toFixed(3)), r.a == null ? null : Number(r.a.toFixed(4)), r.n || '']) }));
+    console.log('Nykäyksiä: ' + ryhmat.length + ', paikallaan: ' + paikallaan.length + ', eheyslöytöjä: ' + eh.length + ' -> ' + out + '.md');
   } else if (a.stills) {
     const page = await openPage(browsers[0], url);
     const dir = path.resolve(ROOT, a.dir);
