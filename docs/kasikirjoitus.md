@@ -1160,3 +1160,298 @@ Musiikissa oleva, jota kuva ei vielä käyttänyt (§8): 1b ja 1c lyönnissä 5,
 - **Hiutale:** onko se ruudulla luettava, ei selvinnyt videosta.
 - **Luukun levy:** levy on lähellä kasvoja alussa (a1). Pelkästä videosta en voinut sanoa, onko se piirtojärjestysvika.
 - **Hiljaisuuden liike:** käsikirjoitus sanoo, ettei tauoissa liiku mikään höyryn lisäksi. Ehdotan hitaita katse- ja sormiliikkeitä mittarin ja "ei yli 2 s ilman tekoa" -säännön takia. Tuottaja päättää.
+
+
+## 8. Laatucheck P53 vedoksesta 5a (15.12.2026): kädet, kosketukset, järjestys, läpikulut
+
+Seitsemän tarkastajan raportit kokonaisina (katsottu kuvista 5 kuvaa/s + rajaukset 10–30 kuvaa/s; työkuvat `runs/kortti/v5/lc/KNN/`). Nämä löydöt korjataan ENNEN §7:n muuta tekemistä; yhteiset syyt (kortti vain taskun kautta, kaukokäsi rungon takana, rukousasento, jäykät suorat kädet) korjataan rigissä (`visual/keho.js`), ei kohtauksissa. Tuottajan huomio: K07 183–187 (askeleet liian pienet lukeutuakseen) ja K18 636 (käsi ehtii oveen liian myöhään) koskevat samana päivänä hyväksyttyjä korjauksia: ne palaavat työlistalle.
+
+### 8.01 LAATUCHECK K01, K02, K03 (vedos5a). Ajat 0,1 s tarkkuudella ruutujonoista (5 kuvaa/s, osa 7–15 kuvaa/s rajauksina). En muokannut, renderöinyt enkä commitoinut mitään. Työkuvat: F:\code\Sibelius-Kullervo\runs\kortti\v5\lc\K01, K02, K03 (c*.png, d*.png, e1, g*, h*, i*).
+
+== K01 (0,0–7,1) ==
+| aika | laji | mitä näkyy | miten pitäisi olla |
+| 5,0–6,2 | KOSKETUS | Kortti ja kädet vajoavat kokonaan ruudun alareunan alle. Kädet katoavat ensin (n. 5,0), kortti 6,2:een mennessä, ruutuun jää tyhjä järvi. Käsikirjoitus lupaa, että kortti jää n. 20 % näkyviin ja kädet kantavat sitä. | Kortti ja kädet pysyvät kuvassa alareunassa (tai nousevat takaisin). Kortin pitää olla käsissä, kunnes K02 alkaa. |
+| 6,2–7,1 | KOSKETUS | 0,9 s tyhjää järveä. Kortti ei palaa K02:een: se on K01:n lopussa ruudun ulkopuolella ja K02:ssa jo poissa (ks. K02 7,1). | Katso K02 7,1. |
+| 0,0–4,0 | KÄSI | Hihat ovat suoria, jäykkiä putkia. Käsi tulee hihan päästä n. 15° vinossa kulmassa. Käsi on pieni ja sormet ovat piilossa kortin takana. Molemmat käsivarret ovat samanlaiset, pystysuorat ja liikkumattomat. | Ranteen ja hihan jatkuvuus. Käsi isommaksi tai sormet näkyviin kortin reunan ympäri. Pieni epäsymmetria käsivarsissa. |
+Kunnossa: peukalot ovat kortin edessä kulmissa, kortti on järven ja laiturin edessä, järjestys on looginen.
+
+== K02 (7,1–29,6) ==
+| aika | laji | mitä näkyy | miten pitäisi olla |
+| 7,1 | KOSKETUS | Kortti puuttuu kokonaan. Kädessä ei ole korttia ja käsi on jo ylhäällä huitomassa. Pano povitaskuun (7,1–8,3) puuttuu. | Kortti kädessä K01:stä, pano näkyy. |
+| 7,1–9,7 | KÄSI/JÄRJESTYS | Nostettu käsivarsi on kasvojen edessä ja peittää kasvot ja tukan. Käsi on tiukka nyrkki, ei auki kämmen. Käsivarsi on suora kuin saluutti. | Kyynärpää sivulle, kämmen auki. Käsi ei saa peittää kasvoja. |
+| 9,7–10,9 | KÄSI | Käsi laskee kolmessa vaiheessa. Ensin kämmen kaulalla (9,95), sitten käsi vaakasuorassa rinnan poikki (10,1–10,3), sitten vatsalla (10,4–10,9). Käsi on sormeton läiskä, ja liike on nykivä. | Yksi jatkuva kaari olkapäästä. Sormet näkyviin. |
+| 10,9–11,0 | KOSKETUS | Kortti on kädessä 11,0, mutta se ei tule näkyvästi taskusta. Käsi on nyrkissä vatsalla ja seuraavassa ruudussa kortti on sormissa. | Näkyvä otto taskusta, kortti kasvaa käden mukana. |
+| 7,1–10,9 ja 12–14 | KÄSI | Vapaa käsi roikkuu pyörän ylärungon vieressä sormet suorina. Se ei tartu ja siinä ei ole painoa. Raon koosta en saa varmuutta. | Ote tankoon tai satulaan, tai käsi selvästi rentona lonkalla. |
+| 12,5–14,0 | KÄSI | Kortin pitää yksi käsi, sormet kortin takana. Kortin kuva on katsojaa kohti eikä häntä. | Kortti kallistuu hänen katseensa suuntaan. |
+| 15,6–15,8 | KOSKETUS | Kortti on kädessä 15,6 ja poissa 15,8. Käsi pysyy vatsalla eikä mitään avata. Pano 0,2 s:ssa on liian nopea (käsikirjoitus: "näkyvästi", 14,7–15,7). | Pano hitaammin, käsi tuo kortin taskuun. |
+| 19,4–20,3 | KÄSI | Lähikäsi vedetään selän taakse repun taakse. Kyynärpää osoittaa taakse ja ranne taittuu. Käsi on ruudussa repun edessä, vaikka käsivarsi on selän takana. | Käsi vartalon edessä tai selvästi selän takana. |
+| 16,4–19,4 | KÄSI | Toinen käsi on suora ja jäykkä lukittu kyynärpää tankoon. Silmille nostettu käsi on nyrkki otsalla. | Pehmeä kyynärpää, kämmen auki. |
+| 25,5–26,5 | JÄRJESTYS | Roiskeet ovat pyörän ja jalkojen EDESSÄ (25,5–25,9 jalkojen ja rungon päällä, 25,7 vartalon päällä). Käsikirjoitus: roiske lähtee kaukoreunan takaa. | Roiske pyörän ja hahmon taakse laiturin reunan takaa. |
+| 25,3–28,8 | KÄSI | Kädet roikkuvat kämmenet auki ja sormet levällään. Ne näyttävät elottomilta. Lähikäsi on satulan päällä. | Rennot, hieman koukussa olevat sormet. |
+| 29,0–29,6 | KÄSI/KOSKETUS | Käsi ojentuu tankoon sormet levällään. 29,2 käsi on tangon yläpuolella ilman kosketusta. Leikkaus tulee 29,6, ennen kuin ote sulkeutuu (cue B_006 29,3). | Ote sulkeutuu 29,3. |
+Kunnossa: laiturin tolppa on selvästi hahmon takana, pyörän tankoon tarttuminen 29,6:een asti on loogista, hahmon jalat ovat laiturilla.
+
+== K03 (29,6–72,0) ==
+| aika | laji | mitä näkyy | miten pitäisi olla |
+| 68,0–72,0 | KOSKETUS | Repun otto ja kanto (68,0 / 71,4) ja pyörän jättö koivua vasten puuttuvat. Reppu pysyy selässä ja pyörää taluttaa kahdella kädellä loppuun asti. K04:n match cut ei toteudu. | Repun otto, pyörä nojaa puuhun (tai tavoite poistetaan). |
+| 30,6–30,9 | KOSKETUS | Kortti ilmestyy tangon ja käsien väliin 30,85 ilman taskunottoa. Kädet pysyvät tangolla. | Nähtävä otto taskusta (käsikirjoitus: korttiTaskuun vaihe 1→0). |
+| 32,4–32,8 | KOSKETUS | Kortti on kädessä 32,4 ja poissa 32,8. Käsi pysyy tangolla, taskuun ei mennä. | Pano taskuun yli 1 s. |
+| 57,8–61,0 | KÄSI | Molemmat käsivarret vaakasuorassa T-muodossa, kyynärpäät lukittu, nyrkit tiukat, käsivarret lähtevät samasta olkapisteestä sivuprofiilissa. Symmetrinen ja jäykkä (käsikirjoitus: ei suoraa T:tä). | Lähikäsi irti ensin, toinen 0,4 s myöhemmin, pehmeät kyynärpäät ja löysät ranteet. |
+| 61,4–61,8 | KÄSI | Toinen käsi pyyhkäisee repun yli ja jää kaksoiskuvaksi (motion blur). Hand on repun edessä vaikka käsi tulee selän takaa. | Siisti kaari, käsi tangolle. |
+| 40,1–41,0 | LÄPI/KÄSI | Nousu pyörälle: jalat nousevat poljinten päälle, mutta jalka ei kierrä satulan yli ja vartalo pysyy pystyssä. Pyörän pyörät ovat irti tiestä 40,4–41,0 (rengas hieman ilmassa, varjo erillään). | Jalka yli satulan, ennakoiva paino, pyörät kiinni tiessä. |
+| 66,2 | KÄSI | Otsalla ollut käsi liikkuu ja jää suttuiseksi kaksoiskuvaksi pään yläpuolella. | Puhdas laskeva liike. |
+| 49,0–49,8 | JÄRJESTYS | Etualan pensas ohittaa takapyörän pohjan edestä (todennäköisesti etualan taso). Lievä. | Hyväksyttävä jos etukerros on tarkoituksellinen. |
+Kunnossa: tangon ote kävellessä (34–40, 63–72), ajo 41–57 (kädet tangolla, jalat poljinten päällä), kädet otsalle 65,0–66,0 on käsikirjoituksen mukainen, kävelyn jalat maassa, puut taustalla oikein.
+
+### 8.04 LAATUCHECK K04, K05, K06 (vedos5a). Työkuvat: F:\code\Sibelius-Kullervo\runs\kortti\v5\lc\K04\, \K05\, \K06\ (s_NN.png = 5 kuvaa/s, 4x4, 16 kuvaa/arkki; muut = 10–30 fps rajaukset). Aikaleimat ±0,1 s. En muokannut tiedostoja enkä renderöinyt.
+
+## K04 (72,0–88,9)
+| aika | laji | mitä kuvassa | miten pitäisi olla |
+|---|---|---|---|
+| 83,9–84,1 | KOSKETUS | Kortti (nappaus 83,0–83,1 ok, pidossa nyrkissä 83,1–83,8) liukuu sumeana alas lonkan/jakun taakse ja katoaa ikkunalaudan alle 84,07. Povitaskuun ei mene. | Kortti NÄKYVÄSTI povitaskuun (käsikirjoitus 7.4 kohta 7). Käsi rinnalle, taskun suulle, kortti sisään. |
+| 74,6–75,8 | KOSKETUS | Kortti ilmestyy kuvaan ikkunalaudan alta (75,6) käden mukana. Käsi ei käy povitaskulla, ei oteta taskusta. Sormien naputusta (73,8–74,4) ei näy: oikea käsi lepää laudalla. | Toinen käsi hakee povitaskun, kortti nousee taskusta. Naputus B_027→B_028. |
+| 79,6–80,1 | KOSKETUS | Kortti kääntyy kädessä pystyakselin ympäri, mutta käsi on joka ruudussa täsmälleen samassa asennossa: peukalo ja etusormi eivät käännä. | Käännön ele peukalolla ja etusormella. |
+| 85,9–86,4 | KÄSI | Noustessa molemmat kädet roikkuvat suorina, kämmenet kameraan päin, sormet haarallaan (viuhkana). | Kämmenet reisiä vasten, sormet puoliksi koukussa. Yläkäsi ei saa olla kameraan päin. |
+| 85,7–88,0 | JÄRJESTYS | Pää ikkunan yläreunan yläpuolella koko nousun ja kävelyn ajan. Vain torso ja reppu näkyvät. | Korkeampi ikkuna-aukko tai matalampi hahmo. |
+| 84,1–85,3 | KÄSI | Unen aikana toinen käsi makaa laudalla, toinen ei näy. Kortti ei ole missään. | Kortin paikka näkyviin (polvella/taskussa). |
+
+Kunnossa: kortin nappaus 83,0 (0 rakoa nyrkissä), kortin pito 76–79, pillarien taakse peittyminen ikkunoiden välissä (hahmo leikkautuu oikein), jarrutuksen heilahdus.
+
+## K05 (88,9–115,4)
+| aika | laji | mitä kuvassa | miten pitäisi olla |
+|---|---|---|---|
+| 109,1–109,2 | KOSKETUS | Pyyhe haihtuu pöydän pinosta ja ilmestyy läpikuultavana hänen lantiolleen. Käsi on 60+ px pinon yläpuolella. Leipää ei kosketa koskaan (käsikirjoitus: sormenpäät leivän päälle). | Käsi pinoon, tarttuminen, nosto. Pyyhe ei ilmesty tyhjästä. |
+| 92,1–93,0 | KOSKETUS | Pesu: kämmenet kupilla rintakorkeudella ilmassa. Käsi ei kosketa vettä, ei laitureita eikä kasvoja. Pisarat ilmestyvät pään ympärille 93,0 ilman että kädet ovat käyneet kasvoilla. | Kämmenet veteen (rengas), sitten kasvoille. |
+| 91,5–91,8 | KOSKETUS | Polvistuessa käsi on laiturin päädyn ulkopuolella ilmassa, ei laudalla. | Käsi lautaan. |
+| 96,5–97,2 | KÄSI | Laulun aksentti: käsi nousee pään yläpuolelle, ohi kasvojen (97,0 käsi peittää kasvot), lähes heilutus. | Käsi nousee polvelta vain rintaan. |
+| 97,3–98,8 | KÄSI | Lähikäsi suorana ojossa polven yli ilmaan, kämmen alas. Jäykkä ja irti polvesta. | Kyynärpää taipuu, käsi lepää polvella. |
+| 93,4–93,5 | KOSKETUS | Istuutuessa lanteet ovat ilmassa penkin ja laiturin päällä noin 0,1 s. Istuu lopuksi penkin oikeassa reunassa, lantio ylittää reunan. | Tuki penkistä ennen painoa. |
+| 89,2–90,2 | LÄPI | Kulkee penkin ja pöydän ohi samalla maalinjalla (jalat penkin jalkojen kohdalla). Jalka kulkee penkin läpi. | Kulkulinja edemmäs tai penkki sivuun. |
+| 113,8–115,4 | KÄSI | Lopussa kyynärvarret ojennettuina vaakasuoraan jäykkinä, kädet lattamaisia. Seisoo kuin pysäytetty, ei käänny. Halkopino ja kirves eivät näy (7.5 kohta 7). | Käännös kotiin päin, katse halkopinoon. |
+
+Kunnossa: kävely 106–109, pöydän ja leivän pysyminen paikallaan, pyyhkeen hankaus 111–113 (kädet päässä), istuutumisen pohja ja laiturin lauta alle jalkojen, tukan pisarat.
+
+## K06 (115,4–162,0)
+| aika | laji | mitä kuvassa | miten pitäisi olla |
+|---|---|---|---|
+| 122,4–127,4 | KÄSI | 5 s täysin jäätynyt asento: eteenpäin kallistunut, kädet suorina, tynkä vaakasuorassa. Vain kamera liikkuu. Ei nostoa silmien tasalle, ei käännettä, ei särön kosketusta. | Käsikirjoitus P47: tynkä silmien tasalle, käännetään hitaasti, toinen käsi koskee säröä. |
+| 131,4–131,7 | KOSKETUS | Pino alkaa hajota ennen kuin käsi on perillä. Käsi pysähtyy noin 100 px:n päähän, ei osu. Hirret irtoavat pinon keskeltä/yläkeskeltä, ei reunalta. | Käsi osuu reunahirsiin, ne antavat periksi. |
+| 131,7–132,6 | LÄPI | Hirret lentävät pinon kasvojen edessä, ja pino täyttyy takaisin; maahan jää vain 6–8 hirttä. | Hirret kaatuvat sieltä, mihin koskettiin. |
+| 129,8–130,8 | LÄPI | Kävelee kannon (pölkyn) läpi: jalat samassa tasossa, kanto piirtyy jalkojen päälle. | Kierto tai ylitys. |
+| 132,23 | LÄPI | Yksi ruutu: hahmo kahdentunut (läpikuultava kaiku, 30 fps). | Poista. |
+| 135,6–135,8 | KOSKETUS | Airo ilmestyy sumeana veneeseen ennen kuin hän koskee siihen. Käsi on polvella vielä 136,0. | Käsi ottaa airon, sitten se liikkuu. |
+| 136–145 | KÄSI | Soutu: kädet pinossa saman airon päässä, toista airoa ei erota (yksi käsi per airo, 7.6 kohta 6). | Kaksi airoa, yksi käsi kummassakin. |
+| 156,4–157,2 | KOSKETUS | Airon palat putoavat kädestä ja asettuvat itsestään siistiksi kasaksi. Polvillaan kädet ovat polvella/ilmassa kasan yläpuolella 157–159. | Käsi asettaa palat vierekkäin, avoin kämmen. |
+| 160,8–162,0 | KÄSI | Lopussa vain toinen käsi ojossa, toinen roikkuu kämmen kameraan päin. Pää leikkautuu kehyksen yläreunan yli. | Molemmat käsi auki; pää kehykseen. |
+| 152–154 | JÄRJESTYS | Askelee veneestä ennen kuin keula koskee kiviin. | Nousee vasta kosketuksen jälkeen. |
+
+Kunnossa: kirveen osuma pölkkyyn (119,9, halko halkeaa osumahetkellä), iskun lastut, kirveen terän lento ja putoaminen maahan, veneeseen nousu 134,4–135,2 (jalat laidalla), soutuaiheen pyyhkäisyt, jalat maassa kävellessä, varjo oikeassa suunnassa.
+
+### 8.07 LAATUCHECK K07, K08, K09 (vedos5a). Katsoin 5 kuvaa/s kontaktiarkit koko kohtauksista (K07 162,0–188,9; K08 188,9–224,9; K09 224,9–268) ja 5–10 kuvaa/s rajaukset hahmoon jokaisesta kosketus-, otto-, päästö- ja ilmestymiskohdasta. Työkuvat: F:\code\Sibelius-Kullervo\runs\kortti\v5\lc\K07\, \K08\, \K09\ (ark_NN.jpg = koko kohtaus, a_/b_/c_… = rajaukset, aikaleima kuvassa). Huom: jaettu scratchpad-kansio ylikirjoitti yhden apuskriptin kesken; käytin omaa alikansiota, tulokset eivät kärsineet.
+
+## K07 (162,0–188,9)
+| aika s | laji | mitä kuvassa | miten pitäisi olla |
+|---|---|---|---|
+| 187,4–187,6 | KOSKETUS | käsi tulee rinnalle 187,3, kortti on kädessä 187,5. Ei oton liikettä taskusta. | käsi taskulle, kortti nähtävästi ulos |
+| 167,4–167,6 | KOSKETUS | sama: käsi rinnalla 167,4, kortti kädessä 167,6, juoksun aikana, pidetään 4,3 s | otto näkyvä, tai kortti taskussa vasta lopussa (käsikirjoitus) |
+| 171,8–172,0 | KOSKETUS | kortti kadonnut kädestä (171,9 vielä näkyy, 172,0 ei), käsi vain rinnalla | pano taskuun näkyvästi |
+| 177,3–180,8 | KÄSI | "huutokuppi": molemmat kämmenet suorina, sormet haarallaan, naamalla nenän/silmän korkeudella, ei suulla; ghost-tuplakäsi 176,8–177,1; sama asento 3,5 s liikkumatta | kupit suun ympärille, ranteet taipuvat, vartalo mukana |
+| 164,3–164,6 | KOSKETUS | riekko lähtee jo lentoon vasemmalla reunalla, ~1,5 hahmon leveyttä hänen takanaan, ei jalkojen edestä. Hän ei käännä päätä. | lähtö jalkojen edestä, pää nykäisee |
+| 163,0–165,5 | KÄSI | vapaa käsi heiluu ilmassa, ei kosketa polveen eikä kiveen | työntö polvesta |
+| 172,2–176,8 | KÄSI | käsi lanteella/selän päällä, kyynärpää kauas, 4,6 s | käsi rento (käsikirjoitus kieltää lanteen) |
+| 183,0–187,2 | KÄSI | kädet roikkuvat suorina, hän seisoo 4 s, ei askelta laelta alas, ei katsetta porolle | askel per poro |
+| 187,4–188,9 | JÄRJESTYS | varjo hahmon alta kadonnut, vaikka aurinko vielä kirkas | varjo pysyy auringon mukana |
+Kunnossa: juoksu rinteessä 162–164 (jalat maassa), laen kivi, huuto-rengas, poroparven syvyys, kortin nosto päänviereen 188,5–188,9.
+
+## K08 (188,9–224,9)
+| aika | laji | kuva | pitäisi |
+|---|---|---|---|
+| 223,9–224,8 | KOSKETUS | kortti leijuu rinnalla ilman kättä: kämmen alla 223,9–224,2, sitten käsi putoaa lanteelle, kortti nousee itsestään. Ei ryppyä, ei takin sisään. Kortin takapuoli suurena 222,8–224,8. | kortti kädessä rintaa vasten, ryppy, takin sisään |
+| 194,0–194,7 | LÄPI | kortti liukuu maassa hänen jalkojensa läpi (päällä saappaissa 193,9; jalkojen välissä 194,1; etujalan edessä 194,3) | kortti kulkee jalkojen taakse/edestä selvästi |
+| 190,9–191,1 | KOSKETUS | kortti nousee 250 px päänsä yli 0,2 s:ssa, kädet vain smearina, ei sormien aukeamista | sormet aukeavat, tuuli nostaa |
+| 221,3–222,1 | KOSKETUS | kortti kääntyy kädessä reunalleen ja etu→taka itsestään, käsi piilossa kortin takana | käsi ohjaa |
+| 205,6–206,5, 210,6–211,0, 202,8–203,3 | KOSKETUS | käsi suorana, litteä "stop"-kämmen; kortti leijuu sormenpäissä, hipaisee kulmalla 206,2 ja karkaa. Ei otetta. 202,4: käsi lattea, kortti kämmenen yläpuolelta | ote tai selvä ohi |
+| 193,5–194,3; 203,8–204,7; 211,4–211,6; 213,1–213,4 | KÄSI | kaukokäsi niskalla/korvalla juostessa, tuntuu rapsutukselta | käsi eteen tai sivulle |
+| 196,7–198,5 | KÄSI | polvillaan, kädet maassa, kortti 150–200 px päässä, kurotus tyhjään | vain jos kortti käden mitan päässä |
+| 213,5–215,5 | KÄSI | seisoo kädet elottomina, kortti liukuu pois | |
+| 211,4–213,8 | KOSKETUS | kortti pystyssä puun vieressä kuin tarttuneena, liukuu rinnettä ilman tuulta | |
+Kunnossa: käännös 194,7–195,3, ryömintä 217–220,5 (kädet kortilla, polvet rinteessä), jalat maassa, nousu 220,8–221,2.
+
+## K09 (224,9–268)
+| aika | laji | kuva | pitäisi |
+|---|---|---|---|
+| 229,2–233,0 | KÄSI | lähikäsi litteänä naamalla (nenä/poski), sormet ylös lampun vieressä, 3,8 s liikkumatta, pää suorassa | kupera käsi korvan takana, pää kallellaan |
+| 225,9–226,1 | KOSKETUS | kortti poissa kädestä (225,9 vielä, 226,0 ei), ei taskulle vientiä, ei taputusta | korttiTaskuun ≥1,2 s |
+| 225,1 | KOSKETUS | lamppu syttyy 225,1 ilman että käsi liikkuu | kaukokäsi napsauttaa |
+| 243,3–243,7 | KOSKETUS | käsi osuu lumikuorman oksaan, oksa ei reagoi eikä seuraa kättä | oksa seuraa kättä |
+| 249,2–254,7 | KOSKETUS/KÄSI | polvet koukussa, litteä käsi taas naamalla; kaukokäsi ei painu etualan rungolle (kaukokäsi piilossa) | kämmen rungolle |
+| 257,7–259,3 | KOSKETUS | käsi kurottaa jäkälään, ei kosketusta, ei reaktiota | |
+| 259,6 | KOSKETUS | pöllö lentää ohi, hän kävelee tasaisesti, ei säpsähdystä | käsi silmille, pää taakse |
+| 264,4–265,2 | KOSKETUS | nyrkki ~30 px rungon vieressä (ei ota kiinni), toinen käsi rinnalla; säleet lentävät 264,9 rinnan ympärillä; vain yksi käsi lähellä | molemmin puolin murtumaa |
+| 266,0–267,5 | KÄSI | kädet kasaan vatsalle, sitten roikkuvat sormet kupeina | |
+Kunnossa: kävelyaskel (jalat maassa), lampun keila ja pisarat renkaineen, kameran laajennus.
+
+### 8.10 LAATUCHECK K10, K11, K12 (vedos5a). Katsottu: jokainen 5 fps -kontaktiarkki (K10 11 kpl, K11 9, K12 19), plus tarkat rajaukset (15 fps ja täysi resoluutio) otto-, päästö-, käännös- ja kosketuskohdista. Työtiedostot: F:\code\Sibelius-Kullervo\runs\kortti\v5\lc\K10, K11 ja K12 (c*.jpg = rajaukset). Mitään projektitiedostoa ei muokattu.
+
+=== K10 (267,98–302,24) ===
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 301,1–302,2 | KOSKETUS | Kortti ilmestyy lonkalla käteen tyhjästä (ei ole 300,98), nousee rinnalle ja jää nyrkin eteen koko K11:n alkuun asti. Käsikirjoitus (7.10 työlista 1): korttia ei näy, käsi painaa povitaskua. | Ei korttia. Käsi povitaskulle. |
+| 298,4–300,5 | KOSKETUS / KÄSI | Putoamisen jälkeen kädet "tarttuvat lankkuun", mutta niiden alla on vain tumma vesilevy. Lankun reuna on 300 px oikealla (298,4–299,3), kädet lepäävät avoimina ilmassa. 299,6–300,5 kädet roikkuvat auki polvien edessä. Kolmea vetoa ei näy otteena. | Kämmenet lankun reunalla (0 rakoa), sormet reunan yli, vedot käsillä. |
+| 301,4–302,0 | KÄSI | Kortti on kuin liimattu rintaan: kortin takana nyrkki, peukalo ja sormet eivät näy. Toinen käsi ojentuu suoraan sivulle (301,7–302,0), kyynärpäätä ei taitu, ja kehon toinen puoli on jäykkä. | Ote näkyviin (peukalo kortin päällä) tai ei korttia. |
+| 287,0–288,4 | LÄPI / KOSKETUS | Kallistuneella lankulla saapas on vaakatasossa, vaikka lankku on noin 25° vinossa. Etujalka kelluu rajan yläpuolella (287,0), takajalan kanta uppoaa lankkuun (288,4). | Pohja lankun suuntaan, kosketus 0 rakoa. |
+| 272,4–273,2 | JÄRJESTYS | Puun latva sulautuu päähän, tangentti. Etukäsi hohtaa suttuna (272,8). | Puu pois pään takaa. |
+| 274–296 | KÄSI | Kädet T-asennossa yhtäjaksoisesti 22 s: kyynärpäät kiinni lukossa, kaukokäden kämmen litteä mailana peukalo alas, ei mikroliikettä. | Hienovarainen punnitus käsillä (kyynärpäät joustavat, ranteet). |
+| 296,2–296,6 | KÄSI | Kädet sulavat samaan suttuun ja romahtavat samalla ruudulla ilman ennakkoa. | Ennakko 0,3 s. |
+Kunnossa: jalat lankuilla, heijastus, lankun halkeaminen ja kallistuminen, kameran vaihtuminen, polvi lankun päällä (299,6).
+
+=== K11 (302,24–328,92) ===
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 316,55 → 316,85 | KOSKETUS | Kortti on nyrkissä lonkalla, ja seuraavassa ruudussa sitä ei ole missään: ei povitaskussa, ei kädessä. | Kortti taskuun näkyvästi (7.11 kohta 8). |
+| 309,2 → 309,5 | KOSKETUS | Käsi roikkuu polvella, ja kortti ilmestyy lonkan korkeudelle penkin viereen. Käsi ei käy povitaskulla (rinnalla). | Käsi taskulle, kortti nousee sieltä. |
+| 316,7 | LÄPI | Kaksi päätä ja kaksi vartaloa päällekkäin, läpikuultava kääntymishaamu. | Käännös animoituna, ei ristihäivytystä. |
+| 316,4–317,0 | JÄRJESTYS | Kääntyy ja kävelee vasemmalle. Linjassa K12:n kanssa: K11 loppuu vasemmalle kävelyyn (327–328,6), K12 alkaa oikealle (328,84, leikkaus). | K11 loppu kotiin päin (oikealle), kuten käsikirjoitus (kohta 6.0). |
+| 302,4–305,0 | KÄSI | Lähikäsi heiluu vapaasti tai on jäykkä nyrkki lonkalla. Ei lähikättä povitaskulla (kohta 7.11/1). | Käsi taskulla. |
+| 310,4–310,8 | KOSKETUS | Kortin ote on 70 px hihan yläpuolella: kuivaus ei kosketa hihaa. Toinen käsi ojossa avoimena tyhjän päällä. | Kortti hihaan, 0 rakoa. |
+| 312,9–313,4 | KÄSI | Nostokäsi pysähtyy seisovaan "heippa"-asentoon (sormet erillään, kämmen kameraan). Kyynärpää alhaalla. 315,0 laskee nyrkkinä, ei sormet viimeisinä. | Kämmen auki tielle olan korkeudella, sormet viimeisinä. |
+| 308,4–308,8 | LÄPI | Istuutuminen: lantio kelluu penkin yläpuolella ennen laskeutumista. | Paino penkille tasaisesti. |
+Kunnossa: kulku katokseen ja tolpan edestä ohi (306,9–307,5), istuminen jalat maassa, bussi tien puolella katoksen ja hänen edessään oikein, ajovalot, kävely tolpan ohi (319,2–319,8: tolppa takana).
+
+=== K12 (328,92–388,02) ===
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 361,3–361,7 | LÄPI | Lintu/valkoinen tikku pistää hänen suustaan ulos. | Lintu pään ohi (työlista 5). |
+| 362,0–362,3 | JÄRJESTYS | Joutsenia hiusten ja käden kohdalla, lintu käden läpi. Kaukokäsi ohittaa linnun ilman järjestystä. | Lintu selvästi edessä tai takana. |
+| 357,2–364 | KÄSI | Käsi liike-epäterävyys on viisi haamukättä (kampa) ja koko käsi vaakasuoraan suttuna. Kädet suorat, ei kyynärpäätaitetta (kuuluu kuvaan, mutta haamut näkyvät). | Yksi pehmeä sutu. |
+| 374,1–374,3 | JÄRJESTYS | Valkoinen rengasaalto kulkee hänen reisiensä yli (edessä), vaikka vesi on hänen takanaan. | Aallot hänen takanaan. |
+| 330–336 | KÄSI | Lähikäsi heiluu nyrkkinä lonkalla, ei povitaskulla. 334,3 käsi ei mene huiville, huivi on koko ajan leuan alla. | Käsi taskulla, huivi pois suun edestä, sormet huivissa (7.12 kohdat 1–2). |
+| 386,9–387,9 | KÄSI | Päättävä ele: kädet vinosti alas taakse, kämmenet taakse. Jalat jäätyvät askeleeseen 1,5 s. | Kämmen auki vaakaan rinnan korkeudelle, hidas lasku (7.12 kohta 8). |
+| 370,0–370,8 | KOSKETUS | Joutsen lentää käden kärjessä, käsi sen päällä; ei reaktiota. | Selvä ohitus. |
+Kunnossa: jalat lankuilla koko matkan (329–384), varjo, joutsenet laskeutuvat veteen renkain, kamera kulkee ilman pyörimistä, kasvot ja pään nosto.
+
+### 8.13 LAATUCHECK K13, K14, K15 (vedos5a). Katsottu: kontaktiarkit 5 kuvaa/s koko aikaväliltä (388,0–484,0) ja 15 kuvaa/s zoomit kosketuskohdista. Työtiedostot ovat kansioissa runs/kortti/v5/lc/K13, K14 ja K15 (z_*.png ja s*.png). Mitään projektitiedostoa ei muokattu.
+
+## K13 (388,0–415,1)
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 411,7–411,8 | KOSKETUS | Kortti on kädessä lonkan korkeudella ja katoaa kahden ruudun välissä (411,73 → 411,80). Käsi jää tyhjänä nyrkkinä takin etureunaan. Taskun reunaa ei piirretä. | Käsi vie kortin povitaskuun ja päästää irti siellä. Kortin pitää peittyä tasku- tai takkiosan taakse. |
+| 410,2–410,3 | KOSKETUS | Käsi on lonkalla ilman korttia (410,2). Ruutua myöhemmin (410,27) kortti on jo kädessä ja isompi kuin käsi. Kortti ilmestyy takin kyljestä, ei povitaskusta. | Käsi menee povitaskuun, kortti nousee sieltä ja tulee rinnan eteen. |
+| 408,6–410,0 | JÄRJESTYS | Hän polvistuu lumelle. "Vesi" on vaalea ellipsi lumen päällä jalan ja käden alla, ja varsinainen vesi on kaukana taustalla. Ellipsin sisään ilmestyy tähtimäinen halkeama (409,8–412,0). Saapas seisoo sen päällä. | Lumessa ei ole jäätä eikä halkeamia (Nikon sana, käsikirjoituksen "Poistettu"). Käden pitää koskettaa tummaa vettä vesirajassa. |
+| 405,0–405,2 | KOSKETUS | Hiutale lähtee kämmeneltä ja liitää sormenpään ohi. Kämmen ei nouse kasvoille eikä hän puhalla. | Kämmen nousee kasvoille, hän puhaltaa, ja hiutale lähtee puhalluksesta. |
+| 405,6–405,8 | KÄSI / LÄPI | Joutsenen varjo harmaannuttaa vain osan kuvasta. Reppu (405,6) ja lähikäsi (405,8) ovat tasaharmaita "käsineitä", mutta hiha ja kasvot ovat normaalit. Kaukokäsi harmaantuu laskiessaan. | Varjo kaikille hahmon osille samalla tavalla, tai ei lainkaan. |
+| 399,6–404,6 | KÄSI | Kaukokäsi tulee lähikäden alle ilman näkyvää ranteen ja kyynärvarren jatketta. Sormet ovat laatikkomaiset eikä peukaloa ole. | Kaukokäden ranne ja kyynärvarsi näkyvät lähikäden alla. |
+| 408,0–408,6 | JÄRJESTYS | Kaukokäsi on takaa edessä olevan sääriluun taakse, mutta kämmen on saappaan edessä. | Kämmenen pitää olla saappaan takana tai kyynärvarren linjassa. |
+| 412,6–414,2 | KÄSI | Kävelyssä kädet ovat suorat, ilman kyynärtaivetta. | Pieni taive kyynärpäässä. |
+
+Kunnossa: hiutaleen laskeutuminen lähikäteen (398–404,6) ja kämmenen kuppi, lähikäsi ojossa (391–397), jalat maassa kävelyssä, polvistumisen ja nousun liike.
+
+## K14 (415,1–437,8)
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 421,7–423,7 | LÄPI / JÄRJESTYS | Hän kävelee laiturin päästä ulos. Etujalka on ilmassa kansitasolla (422,1–422,9), ja 423,3 kumpikin saapas on päällekkäin laiturin ulkopuolella. Jäälle laskeutuminen alkaa vasta 424,1, eli jalat ovat ilmassa noin 1,5 s. Istuutumista ja koetusta ei ole. | Istuu reunalle, koettaa jäätä ja astuu alas. Vähintään jalat laskevat kannen reunan yli. |
+| 424,5–434,0 | LÄPI | Jäällä ei ole kontaktivarjoa eikä heijastusta. Saappaat jäävät pariin kohtaan "leijumaan". | Varjo tai kosketusvihje joka askelella. |
+| 437,7 | JÄRJESTYS | Ristikuvassa näkyvät samaan aikaan K14:n hahmo ja K15:n pyörä (läpikuultava hahmo). | Kova leikkaus tai siisti ristiin häivytys. |
+| 415,1–415,3 | KÄSI | Kämmen on auki ja nostettuna leikkauskohdassa. Se sulkeutuu nyrkkiin 415,4. | Kämmenen katse ja nyrkkiin sulkeutuminen näkyvät ilman hyppyä. |
+| 434–437 | KÄSI | Nyrkit ovat laatikkomaiset, ilman peukaloa. Kädet heilahtavat suorina. | Peukalo näkyviin, kyynärpää taipuu. |
+
+Kunnossa: nyrkkiasento 415,4–416,1, kävelyn perusrytmi laiturilla (416–421), kaukokäsi rungon takana.
+
+## K15 (437,8–484,0)
+| aika | laji | näkyy | pitäisi olla |
+|---|---|---|---|
+| 437,9–440,0 | JÄRJESTYS | Pyörä seisoo kinoksessa kuvan vasemmassa laidassa. | Pyörä pois (käsikirjoitus 6.0 kohta 7). |
+| 453,4–454,0 | LÄPI | Valkoiset sumulaikat peittävät reiden ja säären. Saapas ja housut ovat läpikuultavia (453,6 ja 454,0). | Puuskahöyry hahmon edessä siten, ettei se vaalenna hahmoa. |
+| 445,0–445,4 ja 448,8–449,6 | JÄRJESTYS | Ohuet valkoiset viivat leikkaavat hahmon rintakehän, reppu ja jalat. | Viivat peittyvät hahmon taakse tai pehmenevät hahmon kohdalla. |
+| 447,0–455,5 | KÄSI / KOSKETUS | Käsi ei nouse povitaskulle (6.2 kohdat 4–6). Kädet heiluvat vapaasti. | Lähikäsi litteänä taskun päällä. |
+| 468,4–469,6 | KOSKETUS | Kaukokäsi on lähes kokonaan saappaan alla (468,4). 469,6 kämmen on ilmassa sormet levällään, ei jäällä. | Kämmen jäällä (polvi–kämmen–jää). |
+| 470,4–472,2 | KÄSI | Silmiä varjostava käsi on irti päästä, kyynärpää korkealla. Toinen käsi roikkuu polven edessä elottomana. | Kämmen lähemmäs otsaa ja toinen käsi tukee polvea tai jäätä. |
+| 461–483 | KÄSI | Lähikäsi heiluu suorana, löysä nyrkki. Jalat ovat kuvan ulkopuolella, joten jalkakontakti jää arvioimatta. | Taive kyynärpäässä. |
+
+Kunnossa: kaatuminen 467,6–468,2 (polvi jäähän), nousu 472,6–473,4 yhtenä liikkeenä, halkeamaviiva hahmon takana, kamerakulku, varjo jäällä 447–467.
+
+Huom. K13 ja K14 on peilattu (tarkoituksella): kaikki edellä on tarkistettu peilattuna.
+
+### 8.16 LAATUCHECK K16, K17, K18 (vedos5a). Katsottu: kontaktiarkit 5 kuvaa/s koko aikaväliltä (runs/kortti/v5/lc/K16, K17, K18, sh_NN.jpg) ja zoomit 10–15 kuvaa/s (zA–zJ, zK, zL). K17:n hahmo on laajakuvassa pieni, joten sen kohdat 536–575 ja 580–590 ovat arkkitason havaintoja, ei sormitasoa.
+
+K16 KYLMÄ SAUNA (484,0–536,5)
+| s | laji | näkyy | pitäisi |
+|---|---|---|---|
+| 530,3–531,2 | KOSKETUS | Luukkua ei suljeta. Käsi hamuaa luukun lähellä 530,6, mutta luukku jää raolleen aina 534:ään, eikä kämmen osu lehteen. | Käsi luukun reunaan, luukku kiinni raolle (käsikirjoitus lyönti 9). |
+| 492,3–492,6 | KOSKETUS / LÄPI | Halot putoavat lonkan korkeudelta nyrkkiin puristettujen käsien vierestä, eivät kädestä. Halko liukuu polven ja sääriluun ohi lattialle (492,4 sumea halko jalan takana). Käsikirjoitus lupaa polvistumisen ja halkojen laskun yksi kerrallaan. | Kumarru, laske halko kädestä lattialle. Kädet ovat halon alla, eivät nyrkissä sen vieressä. |
+| 484,0 | KOSKETUS | Halot ovat jo sylissä leikkauksen jälkeen. Nostoa pinosta ei näy. Käsivarsia ei näy halkojen alla. | Nosto pinosta (työlista 2). |
+| 489,2–489,7 | KOSKETUS / LÄPI | Kantaa kahdella kädellä, joten ovea ei voi työntää. Halot koskevat lehteä 489,2, ja ovi aukeaa itsestään 489,5. Hahmon pää ja rinta piirtyvät oven lehden päälle 489,3–489,5, eli hän kulkee lehden läpi eikä ovi väisty. | Olkapää tai kyynärpää työntää ovea, lehti heilahtaa ennen kehoa. |
+| 493,2–494,0 | KÄSI / LÄPI | Luukun lehti kääntyy auki lähikäden ja kyynärvarren päälle (493,6–493,8). Kaukokäsi ojentuu tyhjään ilmaan (493,3 avoin käsi ilman kosketusta). | Lehti etukäden taakse. Toinenkin käsi on luukussa tai tukee lattiaa. |
+| 522,5–523,3 | KÄSI | Rukousasento (kämmenet yhteen leuan alla). 522,5 ruudussa torso hyppää (sumea haamukuva). Kolmas käsi näkyy pään takana 522,7–523,2 (kaukokäden sormet nousevat hiusten yli). | Kämmenet auki tulta kohti, ei rukousta eikä ylimääräistä kättä. |
+| 498,0–498,3 | KÄSI | Yksi käsi pitää rasiaa ja tikkua litteästi sormet suorina, tikkua ei näy. Liekki syttyy sormenpäästä. Samalla koko kuvan valaistus vaihtuu 0,1 s:ssa. | Raapaisu ja tikun asento näkyviin. |
+Kunnossa: kynsien ja tulen kosketus (sytytys), halon laitto pesään 494–497, kävely ovelle ja ulosastuminen 532–535, jalat maassa. Ovi 532,2 on auki ilman kättä (lievä).
+
+K17 TUNTURI (536,5–614,87)
+| s | laji | näkyy | pitäisi |
+|---|---|---|---|
+| 594,9–597,5 | KÄSI | Molemmat kädet suorina ojossa tyhjään ilmaan olkapään korkeudella. 594,9 haamukuva (käsi kahdentuu). | Kädet lumeen tai polviin. |
+| 598,5–602,5 | KÄSI / KOSKETUS | Kädet roikkuvat jäykkinä lumen yläpuolella ilman kosketusta, 600,9 haamukuva. Käsikirjoituksen nousut 1 ja 2 (kämmenet polviin, käsi rinteeseen) eivät toteudu. | Kämmenet polviin työntöön, käsi rinteeseen vetoon. |
+| 575,3–580,0 | KÄSI | Lähikäsi pysyy auki "stop"-kämmenenä kasvojen edessä ja kaukokäsi roikkuu taivutettuna, kumpikaan ei tue ja nouseminen hoituu vain jaloilla. 578,6 (fermaatti_032) käsi ei iske rinteeseen. | Käsi iskee rinteeseen tueksi. |
+| 580,5–584,5 | LÄPI | Jalat katoavat lumen alle ilman jälkeä ja jalkojen yläpuolella ei ole lumikaulusta. | Lumikaulus reiden ympärille. |
+| 609,7–614,7 | KOSKETUS | Kortti ei tule taskusta (cue 612,9). Käsi pysyy ylhäällä 614,7 asti. 614,9 leikkauksessa kortti on jo kädessä. | Käsi taskuun, kortti kädessä viimeiset 2 s. |
+| 607,7–609,5 | KÄSI | Kädet roikkuvat suorina kyljillä kuin nuken. | Pehmeä heilunta. |
+Kunnossa: alun siirtymä ulos saunasta (536,4), kahlaus 540–574, kallion reuna ja seisonta jalat maassa (605–614), lähikuva huudosta.
+
+K18 PUUTALOKATU (614,87–672,7)
+| s | laji | näkyy | pitäisi |
+|---|---|---|---|
+| 635,9–636,3 | KOSKETUS | T3-ovi sulkeutuu itsestään, kun hän on yli 1 m päässä. Lumi putoaa räystäältä 636,2 ennen kosketusta. Kämmen ojentuu ilmaan 636,1 (rako oveen noin 100 px). | Käsi ottaa oven kiinni tai kämmen osuu lehteen 0,15 s iskun jälkeen. |
+| 657,2–660,2 | KOSKETUS | Kortti katoaa 657,4–657,6 rintaa vasten eikä ilmesty enää. 660–672 kumpikaan käsi ei pidä korttia, eikä taskuunpanoa näy. Hahmo painaa taskua vain askeleen myötä. | Kortti taskuun näkyvästi tai käteen, kun se on tulossa vielä esiin. |
+| 646,8–650,0 | KÄSI | Kortti on suun ja leuan korkeudella (käsikirjoitus: rinnalle, "näyttää puhelimelta"). | Rinnan korkeus. |
+| 660,2–662,6 | KÄSI / JÄRJESTYS | Nyrkki/kämmen kopauttaa postiluukkua ja ovea, mutta hän seisoo portaiden vasemmalla puolella maan tasolla, noin 1,5 m oven edestä, käsi ojossa. Askelma ja oven kynnys ovat yläpuolella. | Astu portaalle ovelle tai käsi ei ulotu. |
+| 667,2–668,6 | KÄSI | Polvillaan hän kurottaa oveen käsi suorana viistosti ylös, olkapää ja kyynärpää eivät taitu. | Nojaa vartaloa tai käsi taittuu. |
+| 662,8–667,0 | KÄSI | Kämmen tai molemmat kämmenet lumessa askelmalla (jälki näkyy). Hyvä, mutta sormet ovat suorina ja jäykkinä. | Sormet kevyesti koukussa. |
+| 672,8 | LÄPI | Viimeisessä ruudussa porras muuttuu pinkkiksi (siirtymävalo) ja hahmon jalka jää kirkkaan palkin päälle. | Valo vain horisonttiin. |
+Kunnossa: kävely kadulla 615–634 (askelvaihe ja varjo oikealla puolella), ikkunoiden syttyminen, lyhtypylväs ohitus (pylväs hahmon edessä oikein), portaiden laskeutuminen 645, vajoaminen ja pää käsiin 670–672.
+
+### 8.19 LAATUCHECK K19, K20, K21 (vedos5a). Katsoin kaikki 5 fps -kontaktiarkit ja lähikuvat hahmon ympäriltä (5–15 fps). Työkuvat ovat kansiossa F:\code\Sibelius-Kullervo\runs\kortti\v5\lc\K19, \K20 ja \K21. Mitään projektin tiedostoa ei muutettu.
+
+## K19 (672,7–711,0)
+| Aika | Laji | Mitä näkyy | Miten pitäisi olla |
+|---|---|---|---|
+| 699,3–700,0 | KOSKETUS | Isku: nyrkki heilahtaa polvikorkeudelle tyhjään. Aitaa ei ole missään kuvassa. Lumipuuska ja pallot syntyvät nyrkin kohdalle tyhjästä. | Aidan yläriuha näkyviin, nyrkki osuu siihen. Lumi irtoaa aidasta. |
+| 700,4–701,2 | KOSKETUS | Oven postiluukku aukeaa mustaksi ilman kosketusta, kun hahmo on jo ohittanut oven. | Luukun värähdys saa tulla vasta, kun aitaan on osuttu. Nyt se on viivästynyt ja irrallinen. |
+| 692,7–698,6 | KÄSI | Leveässä asennossa lähikäsi on lanteella, kyynärpää ulos. Sama käsi on lanteella huudon lähikuvassa. | Käsikirjoitus (7.19 työlista 4) sanoo: ei kättä lanteella, nyrkit alhaalla ulkona. Ei korjattu. |
+| 673,5–676,4 | KÄSI | Kämmenet ovat yhdessä leuan edessä ilmassa kuin rukouksessa. Käsi ei mene povitaskulle eikä laskeudu polville. | Toinen käsi povitaskulle, sitten polville (lyönti 1). |
+| 677,4–681,4 | KÄSI | Nousussa kyynärvarret roikkuvat polvien edessä velttoina, ranteet lerpallaan. | Kädet työntävät polvista. |
+| 705,8–709,8 | KÄSI | Kävelyssä lähikäsi on jäätynyt kehon taakse eikä heilu, vaikka jalat kävelevät. | Käsi heiluu vastakkain jalan kanssa. |
+| 672,9–673,3 | LÄPI | Vaalea valonauha kulkee hahmon läpi, keho on läpikuultava. Kriitikko A:n löytö ei ole korjautunut. | Nauha hahmon taakse. |
+| 676,6–677,4 ja 708,6–708,8 | JÄRJESTYS | Katon lumi on edelleen pinkkejä palloja (ei litteitä laattoja). Ne putoavat hahmon ja oven edestä ja hahmon käsivarren yli. Mikään ei kosketa niitä. | Litteät laatat, katon reunan takaa hahmon taakse. Pudotus iskuun sidottuna. |
+| 696,2–698,6 | LÄPI | Lähikuvassa kasvojen poikki kulkee pystyviiva (saumavirhe). | Poista. |
+
+Kunnossa: jalat maassa koko kohtauksen ajan, huudon ilme, askeleet ja askelten jäljet, hahmo on aina talon seinän ja portaiden edessä, kasvoilla olevat kädet alussa.
+
+## K20 (711,0–721,9)
+| Aika | Laji | Mitä näkyy | Miten pitäisi olla |
+|---|---|---|---|
+| 713,4–717,4 | KOSKETUS | Kämmenillä ei ole hiutaletta. Se ei laskeudu eikä putoa (`B_253`). Lumisadetta ei juuri näy. | Hiutale kämmenelle `fermaatti_049`:ssä ja putoamaan `B_253`:ssa. |
+| 713,6–717,4 | KÄSI | Kädet ovat litteät, saman suuntaiset ja leveät, ranne ohut. Ne päällekkäin rinnan edessä, kämmenen suunta epäselvä. Kävellessä ne eivät heilu, vain yksi jäykkä asento. | Kaukokäsi 0,35 s myöhemmin. Kämmen selvästi ylös. Käsivarret rentoina mukana. |
+| 720,2–721,0 | KÄSI | Istuutuminen kestää 0,8 s. Käsi ei mene portaan reunalle, kädet kulkevat suoraan polville. | Vähintään 1,5 s. Lähikäsi portaan reunalle (`pudotus_005`). |
+| 721,0–721,9 | KÄSI | Istuessa käsi on suorana polven ohi ilmassa, kämmen ylös. Se ei lepää sylissä. | Kämmenet auki sylissä, käsi tuettuna reiteen. |
+| 720,6–721,9 | JÄRJESTYS | Luukun levy on suoraan kasvojen takana. Pää on levyn edessä oikein, mutta levy näyttää naamiolta. Kasvojen eteen se ei mene. | Siirrä istumakohtaa tai kameraa niin, ettei levy tangeeraa kasvoja. |
+
+Kunnossa: kävely portaille, jalat maassa, hahmo oven edessä ja portaiden päällä oikein, ilme, vihreä valo. Läpikulkuja ei näkynyt.
+
+## K21 (721,9–774,2)
+| Aika | Laji | Mitä näkyy | Miten pitäisi olla |
+|---|---|---|---|
+| 744,4–745,0 | KOSKETUS | Kaukokäsi menee oven pyöreälle nupille, ei luukulle. Luukku aukeaa mustaksi, ja kortti menee siihen. Käsi on litteä, jalan näköinen. | Käsi luukun läppään tai korttiin. Kämmen ovea vasten (lyönti 6). |
+| 745,6–747,0 | JÄRJESTYS | Kaukokäsi on rinnan päällä. Hihan alku on rinnan keskellä eikä olkapäässä. Käsi menee ruumiin edestä. | Kaukokäsi lähtee olkapäästä ja on rungon takana. |
+| 754,4–755,8 | KÄSI | Puhallus: toinen käsi on suulla, toinen ojentunut suoraan eteenpäin pään korkeudelle. Höyry nousee ojennetun käden päästä. | Molemmat kämmenet yhteen suun eteen (`subito_f_030`). |
+| 726,8–727,6 | KÄSI | Lähikäden kyynärvarsi roikkuu pystysuoraan velttona. Kynä ilmestyy käteen tyhjästä (`727,6`). | Käsi taskulle ja kynä sieltä. |
+| 738,2–739,4 | KOSKETUS | Kynä katoaa kädestä (`737,6` on vielä kädessä). Käsi roikkuu kynättä. | Kynä taskuun näkyvästi. |
+| 721,9–725,4 | KÄSI | Kaukokäsi on suorana polven ohi ilmassa, kämmen ylös. | Kämmenet auki sylissä. |
+| 731,5–734,7 | JÄRJESTYS | Lähikuvassa kasvot ja huivi täyttävät kuvan. Käsi ja kortti ovat kuvan ulkopuolella. Kirjoitus ei näy. Ei korjattu (työlista 3). | Rajaus alemmas, käsi ja kynä näkyviin. |
+| 741,2–744,2 | KÄSI | Seisoessa kaukokäsi roikkuu jäykkänä, kämmen edessä, sormet auki. Sama jäykkä käsi näkyy 747,4–750. | Rento käsi kehon vieressä. |
+| 727–731 | KÄSI | Kirjoituskäden sormet ovat nippu, joka näyttää liian monelta sormelta. | Kolme sormea kynässä. |
+| 759,6–762,0 | KÄSI | Hahmo seisoo liikkumatta noin 2 s, kädet roikkuvat. | Hidas sormiliike tai katse (§6, ei yli 2 s ilman tekoa). |
+| 769,5–770,0 | JÄRJESTYS | Tumma takki katoaa harmaan varaston tummaan oveen. Hahmoa ei erota. | Lähtöreitti vaaleaa vasten. |
+
+Kunnossa: kortti otetaan povitaskusta (725,4–726,0, käsi menee takin sisään), kortti on polvella ja toinen käsi tukee sitä päältä kirjoittaessa, korttia pidetään luukun edessä ennen työntöä, lapsen ilmestyminen ja käden nosto, jalat maassa kävelyssä, loppufade. Läpikulkuja ei näkynyt.
+
+Epävarmaa: hiutale polvella jätetty pois päätöksen mukaan (tuottajan kohta 407). K21:n kävelysuunta on oikealle.
