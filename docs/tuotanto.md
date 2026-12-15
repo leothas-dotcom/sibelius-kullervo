@@ -1648,3 +1648,40 @@ Ehdotettavat PIENET askeleet ohjaajalle arvioitavaksi (ei uusia kohtauksia, tyyl
 **P51b (Niko 15.12.2026):** lähetti 21 oikeaa Suomi-postikorttia ja julistetta kuvina (ei tekstiä). Tuottaja katsoi kaikki; havainnot, yhdeksän toistuvaa periaatetta ja kohtauskohtainen vertailu: `docs/tutkimus/varit_kuvasto.md`, osio "Nikon lähettämät oikeat kortit".
 
 **P51c (Niko 15.12.2026, sanatarkasti, kuvan kanssa: käsi pitää kolmea korttia, keskimmäisessä kaksi joutsenta lentää sinisen järven yllä):** "Tuo on minusta äärettömän hieno postikortti, missä joutsenet lentää järven maisemassa". Havainnot ja K12:n pienet askeleet: `docs/tutkimus/varit_kuvasto.md`, "Kortti 21".
+
+### Kriitikkokierros vedos 4:stä (15.12.2026, neljä kriitikkoa; todisteet `runs/kortti/v4/kr1…kr4/`)
+TÄMÄ LISTA KORVAA aiemmat avoimet listat (vanha P-alkuvaiheen lista ja vedos 3:n lista): kriitikot kävivät ne rivi riviltä läpi. A = katsoja huomaa heti, B = tarkkaan katsoessa, C = pieni. [ ] auki, [x] tuottaja nähnyt korjattuna.
+
+**Todettu korjatuiksi vedos 4:ssä:** K01 peukalot (kynnet näkyvät; hihat yhä erillisiä paloja C) · K02 tanko · K05 nousu penkiltä, kuivaus selvä · K07 kortti pois 172 · K08 nykiminen maata kohden · K09 kamerahyppy ja kaksoishahmo, palkki · K10 pitkospuut · K11 pilari, penkki, räntä koko ruudussa, pysäkin suunta, postimerkki · K12 kävelee pitkospuiden päällä, lautasten renkaat, kortti · K13 vesi selvä, kortti · K14 musta ellipsi, kortti · K15 läpinäkyvyys 449, vaakaviiva, kamerahyppy 467,5, halkeama jalan päältä · K18 kortti takin sisään · K20 lapiokädet, takaperin kävely · K21 käden hyppy ja luukun kädet (sulava).
+
+**A · esineet ja kosketus (kortti on tarinan lanka):**
+- [ ] K08 196,5–197,1 polvistuu ja kurottaa tyhjään, kortti ~1,5 m oikealla · 223,3–224,8 kortti leijuu rinnalla, käsi roikkuu alla.
+- [ ] K09 226,0 kortti katoaa rinnalta (ei taskua).
+- [ ] K05 91–93 pesee kasvoja ilmassa kaukana vedestä; 93,2–93,8 istuu hetken ilmassa, polvelta istumaan 0,3 s.
+- [ ] K06 150,6–152,4 kävelee veneen takana veden yllä.
+- [ ] K16 530,5–536,5 hän ei lähde ulos; koko ruudun oranssi pyyhkäisy 531,5–533 (sääntö 3).
+- [ ] K17 601,5–603,3 hahmo puoliläpinäkyvä (pyryviivat), samoin 596–600 ja K15 449,0–449,4 raidat säärien yli.
+- [ ] K18→K19 672,7–674 pinkki valopalkki koko ruudun poikki, torso läpinäkyvä 673,0–673,4.
+**A · paikallaan ja jäykkyys:**
+- [ ] K03 57,2–61,5 kädet suorina T-asennossa, nyrkit jäykät.
+- [ ] K06 122,5–129 kriitikon mukaan ~6 s samassa asennossa tynkä käsissä (tuottajan P48-korjaus ei erotu: tarkistetaan mittarista).
+- [ ] K07 182–189 seisoo ~7 s käsi lanteella · K17 610,5–614,8 nyrkki koholla yli 4 s · K19 673,5–680 istuu ~6 s · K03 66–72 ~5 s käsi otsalla (B) · K18 642–643 ja K21 741,5–744 (B) · K13 410,5–413 (C).
+- [ ] K15 470,5–473,5 polvi → seisoo → polvi → seisoo.
+**A/B · kohtausrajat:** [ ] 388,0 (ilta → päivä, harmaa etuala ja vino horisontti 388,0–388,9) · 536,5 (sauna → myrsky ilman häntä) · 72,0 (pyörä jää pois) · 115,4 (pyyhe harteilla → kirves koholla) · 162,0 · 224,87 (lamppu syttyy 225,1) · 267,98 · 302,24 · 437,8 · 484,0 (halot jo sylissä) · 614,87 (päivä → yö, nyrkki → kortti kädessä) · 687,7 (K19:n sisäinen leikkaus) · 720,3–720,7 (istuutuminen 0,5 s).
+**B · kortti ilmestyy tai katoaa yhdessä ruudussa:** [ ] K02 ~12,0 · K04 84,1 (ikkunalaudan alle, kädet tyhjät) · K07 167,7 · K07→K08 189,5 · K10 301,0 · K11 309,4 ja 316,8 · K13 410,3 · K14 ei näkyvää taskuun panoa 411–414,8 · K21 726,0.
+**B · muut:**
+- [ ] K02 25,75–27 roiske ilmassa hahmon edessä, ei laiturin reunalla.
+- [ ] K05 109,0–109,2 pyyhe käteen alle 0,15 s:ssa · 114–115,4 kädet "tumppuina" (C).
+- [ ] K06 129,6–131 jalat leikkaavat kantopölkkyä · 136–150 soutu: yksi airo kahdella kädellä, toinen lapa irrallaan, ei hankainta · 155,8–156,0 lankkupino ilmestyy.
+- [ ] K09 225,1 lamppu päässä jo alussa; 229,5–232,3 litteä käsi kasvojen edessä koskematta lamppuun; 231,5–231,7 valkoinen kiekko päässä; 243,3–244,5 käsi ei oksassa.
+- [ ] K10 279–297 hiukset kuvan yläreunassa · 297,4–299,5 tumma ellipsi, jossa kolmiopiikit.
+- [ ] K11 316,7 käännöksen ristihäivytyshaamu.
+- [ ] K12 355–357,5 kamera työntyy nopeasti · 361,4–362,6 lentävä joutsen suun kohdalla (näyttää savukkeelta) · 362,2 kolme haamukäsivartta (C).
+- [ ] K13 405–410 vaaleansininen ellipsi lumella käden alla (käsikirjoituksen jäätyminen toteuttamatta); nousu 0,6 s.
+- [ ] K14 421–424 koetus ei erotu liikkeessä (kriitikko: "astuu jäälle ilman koetusta"), kansi ~15 % hahmon korkeudesta (käsikirjoitus: kolmannes).
+- [ ] K16 484 halot jo sylissä · 492,2–492,6 halot ilmestyvät lattialle · tulen kuva sama silmukka (C).
+- [ ] K17 609,5–609,8 kamera lähikuvasta laajaan 0,3 s:ssa · 536,5–550 hahmo pieni, ei kontaktivarjoa (C).
+- [ ] K18 639,5–641,7 koputus: kämmen ei selvästi osu oveen.
+- [ ] K19 699,5–699,9 isku osuu ilmaan (aitaa ei näy) · vaaleanpunaiset pallot näyttävät konfetilta (C).
+- [ ] K21 720,5–735 luukun levy kasvojen edessä · 731–737 kirjoitus ei näy kasvolähikuvassa.
+**Kriitikoiden maisemaehdotukset** (pienet; yhdistetään korttivertailuun `varit_kuvasto.md`): heijastukset veteen (K01, K02, K05, K06) · ilmasumu syvyydeksi (K03, K07, K17) · reunavalo hahmolle (K08, K13, K17) · lampun valolätäkkö maahan (K09, K11) · kaislasiluetti etualalle (K10, K12) · K14 kansi korkeammaksi ja lumi kannelle · K15 kaukaisen ikkunan valo vahvemmaksi · K20 vihreä heijastus lumeen · K21 luukku käden korkeudelle.
