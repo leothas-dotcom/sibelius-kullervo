@@ -367,3 +367,262 @@ teemat 0, 6 ja 9 ovat se, mikä ei ole hänen vallassaan, ja osan jännite on n�
 2. Teemojen 4, 5 ja kooda-aiheen tarkat rajat ja soittimet (partituuri).
 3. Tawaststjernan, Tarastin, Gossin ja Franklinin omat analyysit jäivät lukematta (kirjoissa); niissä on
    todennäköisesti tarkemmat teemojen nimet.
+
+## 8. Mitä kuuluu kohtauksittain ja mitä se merkitsee käsikirjoitukselle (15.12.2026)
+Syy: Niko 15.12.: "tuo kuunteluopas on vähän ohut". Tämä luku käy kohtaukset K01–K21 läpi cue-korttien (`runs/kortit/`), mittausdatan
+(`annotations/`), kirjallisuuden (§3, §6.6 Peattie 1996, §6.7 Tawaststjerna / Tarasti / Ercsey-Ravasz / Barnett) ja käsikirjoituksen rinnalla.
+Merkinnät: **[mitattu]** = oma data (cue-id tai tiedosto mukana) · **[kirjallisuus]** = lähde nimeltä · **[päätelmä]** = oma tulkinta, epävarma.
+Ajat m:ss,s työäänitteen mukaan (Spano/Atlanta, 12:54; ei julkaisuun). Tahtinumerot ovat vain niitä, jotka Peattie antaa (§6.6); ajan ja tahdin
+vastaavuus on päätelmä. Lukuja 1–7 ei ole muutettu.
+
+**Tahtiruudukko (päätelmä; tämän luvun työkalu).** Peattien tahtimäärät sopivat mitattuihin ankkureihin tasaisella noin 1,31 s/tahti, kuudessa
+toisistaan riippumattomassa kohdassa: esittely 171 t. ↔ 0:00,4–3:44,9 (1,313 s/t) · kehittely 162 t. ↔ 3:44,9–7:17,8 (1,314 s/t) · 21 tahdin
+Fis-urkupiste ↔ 4:28,0–4:56 (28 s) · 46 tahdin G-urkupiste ↔ 5:28,9–6:28,0 (59 s) · E-duurisointu 14 t. ↔ 6:28,0–n. 6:46 (18 s) · kertauksen
+T (t. 334) ↔ 7:17,8 ja sen melodiahuippu t. 356 ↔ 7:46,8 (22 t. = 29 s; `tasanne_ff_003` alkaa juuri 7:46,8). Ankkurit on mitattu äänestä, ei
+laskettu tahdeista, joten täsmäys on riippumaton. Seurauksia: "8 tahtia ennen T" ≈ 7:07,3, ja rytminvaihto 427,06 s (`rytmin_vaihdot`) osuu
+siihen; t. 188 ("jauhaa paikallaan") ≈ 4:06. Kertauksen loppu ja kooda eivät noudata ruudutusta (ks. K18–K19).
+
+### K01 · 0:00,0–0:07,1 · esittelyn johdanto (Peattie t. 1–4)
+- **Kuuluu.** Vain matalat jouset: urkupiste E ja ristiin painotettu ostinato (1. sellot, alttoviulut, 2. viulut ykkösellä; kontrabassot ja
+  2. sellot iskujen välissä) [kirjallisuus: Peattie; Tawaststjerna s. 108: ostinatot, pitkät urkupisteet, tumma sointi]. Nousu hiljaisuudesta
+  mf:ään 4,3 s:ssa (`cresc_aalto_001`, +41 dB), e-molli r = 0,87, synkooppiosuus 0,42, ostinaton jakso 1,38 s (heikko) [mitattu].
+  `aksentti_A_001` (0:00,5, +13,8 dB) on todennäköisesti äänitteen ensimmäinen ääni hiljaisuudesta, ei musiikillinen isku [päätelmä].
+- **Teeman historia.** Ei teemaa. "Teema 0" (alun jousikuvio) palaa kertauksen "väärässä alussa" (K14) ja E-urkupisteenä K13:ssa ja K21:ssä.
+- **Käsikirjoitus nyt.** Hän katsoo korttia, tuuli nykäisee sitä, kortti laskee ja järvi aukeaa.
+- **Kuvassa vielä käyttämätöntä.** (1) Soitinnus on pelkkä matala jousi; korkea kaista syttyy vasta 0:06,8 (`korkea_sisaan_001`, klarinetin
+  esitahti). Pieni muutos: ei kimallusta, lintuja eikä valokiilaa K01:ssä; ensimmäinen korkea valo syttyy K02:ssa. (2) E-urkupiste on osan
+  "maa" ja palaa K21:n loppuun (E 12:13–12:19, luotettavuus 0,39): K01:n kaisla- ja kortinkulmavärähdyksen vaiheistus voi palata viimeisessä kuvassa.
+
+### K02 · 0:07,1–0:29,6 · ekspositio, pääteema 1. esitys (t. 5–)
+- **Kuuluu.** Sooloklarinetti ja torvet piirtävät ääriviivan urkupisteen E päällä; n. 0:21 (t. 13) väri kirkastuu äkkiä: 2 oboeta unisonossa ja
+  2 klarinettia oktaavia alempana, urkupiste vapautuu liikkuvaksi harmoniaksi [kirjallisuus: Peattie; Tawaststjerna s. 109–110; Ercsey-Ravasz 2024
+  s. 206: klarinetti t. 5–11, melankolinen modaalinen loppu]. Teema 0:07,1–0:15,7 (E4–D4–C4–H3–G3, hyppäävä osa A3 11,2 → pitkä E4 14,2–15,7),
+  parittomat yliaallot = klarinetti; torvikanava ≈ 0. mf (0,64), `ritardando_001` 90→84 bpm 0:24,5, `cresc_aalto_004` mf→ff 0:28,5 (+10 dB) [mitattu].
+  **Ristiriita:** kirjallisuus sanoo torvet, mittaus ei vahvista niitä.
+- **Teeman historia.** Pääteeman ensiesiintymä, hiljaisin ja yksinäisin muoto: yksi soitin, ei jousia teeman päällä.
+- **Käsikirjoitus nyt.** Hän huitoo veneelle, nauraa aallolle ja tarttuu pyörän tankoon.
+- **Kuvassa vielä käyttämätöntä.** (1) Ensimmäinen fraasi on mitatusti yhden soittimen soolo: yksi lähikuva ilman toista rytmikantajaa; veneen
+  liike torven mukaan on [päätelmä] kunnes kuultu. (2) 0:21:n kirkastuminen on soitinnuksessa kaksikerroksinen (terävä, kapea oboeunisono
+  ylhäällä, lämmin klarinetti alla) ja pedaali katoaa. Pieni muutos: valo kirkastuu "kapeaksi" (aurinkosilta, vastarannan hohde), ei yleiskirkastuksena,
+  ja vesi lähtee liikkeelle samalla hetkellä. (3) Crescendo mf→ff jatkuu teeman päättymisen jälkeen 0:23,5–0:30,6 (14 s): huippu on teeman jälkeen, ei sen aikana.
+
+### K03 · 0:29,6–1:12,0 · ekspositio, pääteema 2. esitys (kirjain A)
+- **Kuuluu.** Teema ensi kertaa täytenä jousilla (yli 30 tahtia), tukena ensin pasuunat ja tuuba, sitten puupuhaltimet ja torvet [kirjallisuus: Peattie;
+  Tawaststjerna: Brucknerin tapaan eri "urkuregisterit"]. Edellä sauma: `fermaatti_001` 0:30,6 (1,24 s, ff→f −7 dB). Teema 0:31,75–0:57,85
+  (alkuaihe, hyppy 0:35,75, jatko 0:40,25), e-molli r = 0,75 kääntyy a-molliin (0,72); `dim_aalto_004` mf 0:33,7; `cresc_kaari_002` mf→ff 0:40,6–1:02,
+  kiihdytys 84,6→95,4 bpm (+12,7 %) 0:42–1:17 (heikko); huippu ff 0:57–1:02, sitten `dim_aalto_006` ff→mf −14,4 dB ja `fermaatti_002` 1:02,3 [mitattu].
+  Nousevat pyyhkäisyt 0:37,5 (H3→A6, 9 säveltä) ja 0:47,4 (C4→H5); rytminvaihto 0:47,2 (nelijako → kaksijako, voima 0,52) [mitattu: `pyyhkaisyt`, `rytmin_vaihdot`].
+- **Teeman historia.** Toisto: klarinetti → jouset, mf → ff, e → a; runko sama kuin K02:ssa, välikuvio mitattuna eri (jatko 0:40,25–0:57,95 ei täsmää
+  ensiesityksen vastaavaan; voi olla mittausvirhe). Virityskin nousee 10–15 senttiä (soittimien lämpeneminen tai äänitteen ero).
+- **Käsikirjoitus nyt.** Huoleton pyöräretki harjutiellä, kädet irti kovimmassa kohdassa.
+- **Kuvassa vielä käyttämätöntä.** (1) Saumassa 0:30,6 musiikki pysähtyy 1,24 s (Peattie: saumat näytetään tahallaan); pieni muutos: otteen pito pyörän tangossa
+  kestää fermaatin, kädet liikkuvat vasta jousten tullessa. (2) Kaksi nousevaa juoksutusta 0:37,5 ja 0:47,4 ovat korkeita (huilu/linnut-sääntö): ankkuroi
+  parvi tai kaiku niihin. (3) Rytminvaihto 0:47,2 tulee 1,4 s ennen "metsä aukeaa" (`aksentti_B_016` 0:48,6): polkemisen tahti vaihtuu sitä ennen.
+
+### K04 · 1:12,0–1:28,9 · silta (kirjain B) ja sauma
+- **Kuuluu.** 13 tahdin silta, saumaton teemasta; viimeiset 4 tahtia liike pysähtyy sellojen ja kontrabassojen hiljaiseen tremoloon, h-mollin
+  dominantti ilman terssiä [kirjallisuus: Peattie, §6.6]. Sävellaji irtoaa e-mollista (es-molli r = 0,73, as-molli 0,71); `cresc_aalto_007` 1:13,8;
+  `ritardando_002` 1:18,8 96→90 bpm; `aksentti_A_004` 1:23,1 (+9 dB, matala isku); `dim_aalto_007` 1:28,4 f→pp, −35,7 dB 2,7 s, ja `pudotus_001` 1:28,9 [mitattu].
+- **Teeman historia.** Ei omaa teemaa: silta on johdettu pääteemasta; ensimmäinen kerta, kun musiikki lähtee e-mollin ulkopuolelle.
+- **Käsikirjoitus nyt.** Junamatka, vastaantuleva juna, yksin pienen aseman laiturilla hämärässä.
+- **Kuvassa vielä käyttämätöntä.** (1) Avoin kvintti ilman terssiä on "ei duuri, ei molli"; K05:n torvi horjuu heti perään suuren ja pienen terssin välillä.
+  Pieni muutos: K04:n lopun valo on väritön (ei lämmin eikä kylmä), jolloin K05:n lämmin/kylmä-horjunta on ensimmäinen värilämpö [päätelmä].
+  (2) Sävellajit es/as ovat kauimpana "kodista" (e-molli) osan alussa: jos halutaan "väärä maa" -sävy, se kuuluu tähän, ei K05:een.
+
+### K05 · 1:28,9–1:55,4 · ekspositio, sivuteema 1. osa (t. 70–85)
+- **Kuuluu.** Käyrätorvi soolona: sävel horjuu suuren ja pienen terssin välillä, toistossa horjuu kvintti, lopuksi suuri terssi aksentoituna (Peattie: neljästi;
+  Ercsey-Ravasz: kahdesti, ristiriita auki); alla sello- ja bassotremolo, jota Tawaststjerna s. 111 kuulee tremolandona; kutsu nousee fis:stä liioiteltuun
+  kvarttiin ja on hänen mukaansa kohtalon voimien symboli [kirjallisuus]. Torvikanava 93–105 s osuu (0,46 vs 0,05), sävellaji mitattu b-molli (r = 0,76), Peattie sanoo h-molli
+  [mitattu / ristiriita]. `fermaatti_003` 1:29,6 (4,0 s), `_004` 1:33,6, `_005` 1:49,2, `_006` 1:51,8 (8,0 s); `cresc_aalto_009` pp→mf +24 dB (1:31,0); `subito_f_001/002` 1:33,6 / 1:41,5;
+  `subito_p_001` 1:45,6; `dim_aalto_009` mf→pp −26,8 dB (1:47,5); osan hiljaisin kohta (taso 0,13) [mitattu].
+- **Teeman historia.** Sivuteeman ensiesiintymä. Palaa: K06 (laajennettuna 2:03,0, todennäköinen 0,68), K12–K13 (ehdokkaita), K16 jousilla e-mollissa.
+- **Käsikirjoitus nyt.** Hän pesee kasvonsa, istuu laiturille ja laulaa; huomaa lahjan eikä osaa ottaa sitä vastaan.
+- **Kuvassa vielä käyttämätöntä.** (1) Tawaststjerna lukee torvikutsun kohtalon symboliksi, ei kotoiseksi lauluksi: kutsun intervalli on "väärä" (tritonus-tyyppinen).
+  Pieni muutos: vastarannan valo vastaa vasta neljännellä aksentilla, ja viimeisen 8 s:n fermaatin (1:51,8) aikana vastausta ei tule. (2) K04:n tyhjä kvintti
+  saa tässä vastauksen: terssi on nyt joko duuri tai molli, vuorotellen.
+
+### K06 · 1:55,4–2:42,0 · ekspositio, sivuteema 2. osa ja siirtymä 2
+- **Kuuluu.** "Orkesterivärin roihu": uusi aihe ja odotettu kadenssi h-molliin; teema uudestaan laajennettuna, alku diminuutiona; t. 117 fis-mollin käynti, pääteeman
+  alkuydin pasuunoilla, dramaattinen tauko tahtiviivan yli ja purkamatta jäävä gis-mollikadenssi [kirjallisuus: Peattie]. Hiljaisuus 1:58,9–1:59,5, sitten `subito_f_003` 1:59,1 ja
+  `aksentti_A_006` 1:59,8: pp→f +36 dB, viisi kaistaa sisään yhtä aikaa (`sisaantulo_001–004`), sointu H + Fis; `fermaatti_007–010` 2:05,4 / 2:11,3 / 2:13,2 / 2:14,5 (3,2 / 1,9 / 1,3 / 1,4 s);
+  `ritardando_003` 92→84 bpm; `aksentti_A_008–012` 2:16,0–2:22,3; `dim_aalto_011` f→mp 2:23,4; cis-molli r = 0,80; pääteeman alkuaihe 2:25,0 (ehdokas, pasuunat) [mitattu].
+  **Tauko:** välillä 2:29–2:45 ei ole yhtään `hiljaisuus`- tai `tauko`-cuea; "dramaattinen tauko" näkyy vain `dim_aalto_012`:ssa 2:36,0–2:40,5 (f→mp, −10,9 dB).
+- **Teeman historia.** Sivuteeman 2. esiintymä (laajennettu) ja pääteeman alkuydin ensi kertaa pasuunoilla (paino, ei laulu).
+- **Käsikirjoitus nyt.** Hän yrittää maksaa yösijan työllä ja kaikki hajoaa käsiin.
+- **Kuvassa vielä käyttämätöntä.** (1) Pasuunaosuudessa on viisi tasaista iskua 0,7 s välein 2:24,4–2:27,2 (`triolit`: 144,38 / 145,08 / 145,78 / 146,48 / 147,16 s): "suoristuu täyteen
+  mittaansa" -kohta kannattaa ankkuroida näihin viiteen nousun vaiheeseen. (2) Käsikirjoituksen "tauko: mikään ei liiku" 2:36–2:42 ei ole mitattu hiljaisuus vaan 4,5 s:n dim mp:hen: liike hidastuu
+  mutta ei pysähdy täysin; pysähtyminen ilman cueta on ankkuriton. (3) Sivuteema palaa laajennettuna jo 2:03,0 ja pääteeman alkuydin 2:25:ssä: musiikissa K05:n laulu on edelleen mukana K06:ssa, vaikka kuvassa se on poissa;
+  pieni muutos [päätelmä]: K05:n laiturin valo tai savusauna näkyy hetken taustalla ensimmäisessä työkuvassa.
+
+### K07 · 2:42,0–3:08,9 · ekspositio, päätösryhmä (t. 129–152)
+- **Kuuluu.** Päätösteema 1 kahdesti jyrkällä värikontrastilla: kevyt (huilu + fagotti kahden oktaavin päässä, 1. ja 2. viulujen hento tremolo), sitten tumma (sellot; fagotit, torvet ja yksi trumpetti
+  pitkinä); päätösteema 2 soolojousilla ilman katkoa [kirjallisuus: Peattie; Tarasti s. 241 kuulee kromaattisen, huokailevan triolijousiaiheen: ristiriita auki]. Fis-duuri 2:45–2:57 (r = 0,92), huippu 2:57,2
+  (taso 0,95), H-duuri vahvistuu; `tasanne_ff_001` 2:53,0; `dim_aalto_013` 2:57,2→ (−47 dB), tasanne f 0,80 3:01–3:08,5, sitten `pudotus_002` 3:08,9 (−18 dB); `aksentti_A_015–017` 3:03,9 / 3:04,6 / 3:06,6
+  (+4…+6 dB); urkupiste Fis 2:50–2:58; `aihe_D_1` 2:55–3:01 (siemen) [mitattu].
+- **Teeman historia.** Päätösryhmän ensiesiintymä. **Kaksoset:** sama muoto (tutti-huippu → pudotus → tauko) toistuu K17:n lopussa (614,87 / tauko 1,35 s) ja päätösteema 2 osan viimeisissä tahdeissa (K21).
+- **Käsikirjoitus nyt.** Hän juoksee tunturin laelle, nostaa kortin maisemaa vasten, huutaa; aurinko putoaa.
+- **Kuvassa vielä käyttämätöntä.** (1) Huipun jälkeen on 12 s hidas lasku (2:57→3:09, tasanne 0,80), ja äkillinen pudotus tulee vasta 3:08,9: aurinko laskee hitaasti huipusta alkaen ja katoaa
+  pudotuksella, ei vain "putoa". (2) Fis-duuri (jännite) → H-duuri (purkautuu) 2:57: voitto ja purkaus samassa kohdassa, jonka kuva jo näyttää ylpeytenä; Fis-duuri palaa K10:ssä mollina urkupisteenä.
+  (3) Kevyt–tumma-kontrasti = kaksi vaihetta samassa nousussa: huilu/riekko ensin, sellot/poro-tokka sitten (jo käsikirjoituksessa; ankkuri puuttuu: lohkojen raja ≈ 2:56 [arvio]).
+
+### K08 · 3:08,9–3:44,9 · esittelyn loppu ja sauma kehittelyyn (keh_a)
+- **Kuuluu.** Kolme teemaa käänteisessä järjestyksessä, kukin omalla puhaltimellaan ja värillään: päätösteema 1 (huilu), sivuteema 1 (oboe), pääteema (klarinetti), H-duuri vahvistuu; ostinato katkeaa kahdesti;
+  torvet pitävät Dis-duurisointua 4 tahtia; 1. viulut tulevat 1,5 tahtia ennen kehittelyä [kirjallisuus: Peattie; Tarasti s. 241: enharmoninen modulaatio dis–ais → Es-duuri, klarinettikaanon]. `fermaatti_011`
+  3:09,0 ja `tauko_002` 3:09,3 (0,97 s hiljaisuus); sitten kymmenen dynamiikkavaihtoa 35 s:ssa (`subito_f_006–011` ja `subito_p_002–005`, +10…+28 dB ja −11…−19 dB, osan tiheimmät); `aksentti_A_018–025`;
+  `fermaatti_012` 3:42,5 (5,7 s, voima 1,0); rytminvaihdot 3:15,3 (harvat iskut → nelijako) ja 3:19,3 (nelijako → harvat) [mitattu]; puhaltimet 3:10–3:13 ja 3:30–3:40 (todennäköinen).
+- **Teeman historia.** Kolme aiempaa teemaa palaa pieninä "muistoina" käänteisessä järjestyksessä; H-duuri (dominantti) pitää kohdan avoimena.
+- **Käsikirjoitus nyt.** Kaamos, puuska repii kortin, kolme katkelmaa vievät sen kolmeen paikkaan, torvisointu pitää sen leijumaan, viulut tuovat sen takaisin.
+- **Kuvassa vielä käyttämätöntä.** (1) `tauko_002`: täysi hiljaisuus pudotuksen (3:08,9) ja ensimmäisen puuskan (3:10,6) välissä; pieni muutos: 1 s täysin tyyntä ennen myrskyä. (2) "Ostinato katkeaa kahdesti"
+  voidaan ankkuroida mitattuihin vaihtoihin 3:15,3 ja 3:19,3 (sopii Peattien kuvaukseen, ei vahvistettu), jolloin "tuuli lakkaa kahdesti" saa cue-id:n. (3) `subito_p_005` / `pudotus_003` 3:39,9 (−14,7 dB) tulee 2,6 s ennen `fermaatti_012`:ta (3:42,5): pysähtyminen alkaa vaimenemisella, ei vasta pidon alussa.
+
+### K09 · 3:44,9–4:28,0 · kehittely (kirjain K), kaanon es-mollissa
+- **Kuuluu.** Pääteema kaanonissa es-mollissa; kaanoni käyttää vain alkuaihetta [kirjallisuus: Peattie; Tawaststjerna s. 111; es-molli = "mystikko"]. Sitten t. 188 (≈ 4:06) musiikki "jauhaa paikallaan": yksi toistuva sävel
+  (soinnun kvintti), tekstuuri ohenee kahteen huiluun ja kahteen oboeen; lyhyt kadenssi, toinen katko, laskeva oboekuvio vie fis-molliin [Peattie]; oboen "sekstolit" paljastettuina [Barnett s. 6]; "toistuvat oboen sävelet" [Layton]. es-molli r = 0,92;
+  `cresc_kaari_004` p→f 3:45–4:08,5; `fermaatti_013` 3:48,2 (5,2 s); puhaltimet 4:13–4:18; triolit 4:05,5–4:19,1 (neljä ryhmää); **rytminvaihto 4:13,9 (253,86 s, trioliaaltoilu → harvat iskut, voima 1,0 = koko osan suurin)**, 4:17,1 (harvat → nelijako);
+  `paateema_hyppy_3` 4:09–4:11 (ehdokas); `aihe_C_2` 4:18,2–4:27,2 (matala Fis3, varma); `aksentti_A_026` 4:19,1, `_027` 4:24,9 (+12,6 dB); `fermaatti_017/018` 4:25,6 / 4:27,2 [mitattu].
+- **Teeman historia.** Ensimmäinen kerta, kun pääteema pilkotaan ja viedään pois kodista (e → es, puoli sävelaskelta ylös); ei enää laulu, vaan jäljitelmä.
+- **Käsikirjoitus nyt.** Korpi yöllä, kaanon on askel ja kaiku, toistuva sävel pysäyttää hänet, runko murtuu.
+- **Kuvassa vielä käyttämätöntä.** (1) Osan suurin rytminvaihto (4:13,9) on "jauhaminen loppuu": pisarat/lampun vilkkuminen päättyvät täsmälleen siihen, ei vasta pöllöön. (2) Aikajärjestys: laskeva oboekuvio
+  (triolit 4:17,1–4:19,1) tulee ennen `aksentti_A_026`:ta (4:19,1), eli höyhen leijuu ennen pöllön lähtöä, ei jälkeen. (3) `paateema_hyppy_3` 4:09–4:11: uhmakas hyppy pimeimmässä sävellajissa; pieni muutos: leuka nousee kerran
+  (1b), ennen kuin kaikki taas painuu.
+
+### K10 · 4:28,0–5:02,2 · kehittely, kaanon Fis-urkupisteen päällä
+- **Kuuluu.** Pääteema kaanonissa 21 tahdin fis-urkupisteen päällä, sitten kadenssi fis-mollissa [kirjallisuus: Peattie]. fis-molli r = 0,90, `cresc_kaari_005` p→f +29 dB 4:28,0–4:49 (21 s);
+  tasaisia 1,2 s:n fermaatteja `fermaatti_019–023` 4:30,7 / 4:35,6 / 4:40,5 / 4:42,9 / 4:56,6 (ensimmäiset kolme 4,9 s välein); `subito_f_012–017` (6 kpl) ja `subito_p_006/007`; `ritardando_004` 99→92 bpm 4:43;
+  `dim_aalto_024` f→p 4:54,7 (−22 dB); `cresc_aalto_028` p→f +28 dB 4:57,1; `accelerando_005` 5:00; puhaltimet jousitaustalla 4:31–4:52, jouset 4:56– [mitattu]. 21 tahtia × 1,31 s = 28 s, osuu mittaukseen [päätelmä].
+- **Teeman historia.** Toinen kaanon; Fis-sävel on K07:n huipun Fis-duurin pohja, nyt mollina urkupisteenä: ylpeyden maa muuttuu suoksi.
+- **Käsikirjoitus nyt.** Pitkospuut: lankku halkeaa, keikahtaa, uppoaa, ponnahtaa, katkeaa, kelluu; peilikuva vedessä.
+- **Kuvassa vielä käyttämätöntä.** (1) Tasaisten fermaattien rytmi (4,9 s) on kaanonin sisääntulojen rytmi [päätelmä]: peilikuvan viive (puoli askelta) voi seurata samaa jaksoa, ei erillistä arvoa.
+  (2) `dim_aalto_024` ja `cresc_aalto_028` 4:54,7–5:02: nousu ja pudotus ennen c-mollia; "viimeisessä lankussa hän putoaa polvia myöten" osuu laskuun, ja ylösveto nousuun. (3) Fis-urkupiste on mittauksessa heikko
+  (luotettavuus 0,1–0,3): kuvan "tasainen suopinta" saa kanavan, ei yksittäistä cueta.
+
+### K11 · 5:02,2–5:28,9 · kehittely, c-molli ja augmentoitu teema
+- **Kuuluu.** Pääteema augmentoituna pianissimo nousee huilujen ja yläjousten tiheistä, hienosti kuvioiduista säestyksistä; c-molli [kirjallisuus: Peattie]; c-molli = "sankari ja näkijä" [Tawaststjerna s. 111].
+  c-molli r = 0,82 (selvin 5:16–5:24); `dim_aalto_025` 5:02,2 (−19,6 dB), `subito_p_008/009` 5:03,0; `cresc_kaari_006` mp→f 5:07,5–5:36; `ritardando_005` 99→94 bpm 5:08;
+  `aksentti_A_033` 5:13,8 (+8,4 dB, matala isku); rytminvaihto 5:04,4 (nelijako → trioliaaltoilu, voima 0,82) ja 5:21,1 (takaisin nelijakoon); triolit 5:08,0–5:11,0 ja 5:17,9–5:19,2 [mitattu].
+- **Teeman historia.** Pääteeman muoto: augmentaatio (kaksinkertainen kesto), pp, c-molli. Pari K19:n kanssa (sama muoto fff:nä tonikassa).
+- **Käsikirjoitus nyt.** Pysäkki, räntä, hän kuivaa korttia ja nostaa kätensä; linja-auto ajaa ohi.
+- **Kuvassa vielä käyttämätöntä.** (1) "Räntä vaakasuoraan" on mitattu: trioliaaltoilu 5:04,4–5:21,1; anna kolmen sykäyksen ryhmät (triolit 5:08,0, 5:17,9) sateen puuskille. (2) Teema nousee *esiin* kuvioinnista (Peattie):
+  pieni muutos: hahmo on aluksi lähes näkymätön ränsässä ja erottuu vasta kun augmentoitu teema alkaa. (3) c-molli = "näkijä": sopii siihen, että hän näkee vain valot kaukaa (`ritardando_005` 5:08).
+
+### K12 · 5:28,9–6:28,0 · kehittely, kirjain O: C-duurin dominantti
+- **Kuuluu.** c-molli → C-duuri as-mollin kautta (viimeinen viittaus sivuteeman 1. osaan); puupuhaltimilla pääteeman muunnos, joka kuulostaa uudelta teemalta; 46 tahdin G-urkupiste uuden sävellajin dominanttina on kehittelyn suurin jännite;
+  pääteeman katkelman purkaukset yhä kiihkeämpiä; sitten laskeva mollisointujen ketju vajoaa toonikaan, joka onkin E-duuri [kirjallisuus: Peattie; Tawaststjerna s. 112]. G-duuri r = 0,81, urkupiste G 5:44–6:26 (luotettavuus 0,70);
+  laskevat pyyhkäisyt 5:42,6 (D3→H5) ja 5:51,0 (G4→A6); `cresc_aalto_032` 5:42,6 mf→ff; `accelerando_006` 5:48 94→100 bpm; `aihe_D_2` 5:57,2 (ehdokas) ja sivuteema 6:01,2 (ehdokas, 0,67); `cresc_aalto_034` 6:06,8; huippu `tasanne_ff_002` 6:12,8;
+  `aksentti_A_034` 6:14,9; **`dim_kaari_001` 6:16,2–6:42,5 (ff→mp, −27,5 dB)**; `aksentti_A_035–038` 6:17,4 / 6:18,7 / 6:22,1 / 6:25,7 [mitattu].
+- **Teeman historia.** Pääteeman muunnos, joka kuulostaa uudelta; sivuteeman 1. osan viimeinen kaiku.
+- **Käsikirjoitus nyt.** Hän juoksee joutsenten alla, ne lentävät etelään ja hän jää.
+- **Kuvassa vielä käyttämätöntä.** (1) Huipun (`aksentti_A_034`, 6:14,9) jälkeen musiikki laskee 12 s ketjuna E-duuriin; käsikirjoituksen "viisi viimeistä purkausta nousee" kattaa myös A_035–038, jotka ovat jo laskussa
+  (+3,7…+8 dB). Pieni muutos: A_034 on joutsenten nousun huippu, A_035–038 ovat niiden laskeutuminen ja etääntyminen. (2) Kaksi laskevaa pyyhkäisyä (5:42,6, 5:51,0) ovat huilu-/lintusäännön mukaisia: siipien pyyhkäisyt ankkureina.
+  (3) C-duuri on mukana vain sävellajialueena: 46 tahtia kuuluu vain dominantti G (mitattu G-duuri, ei C), ja purkaus kääntyy E-duuriin (ks. Suuret linjat, kohta 7).
+
+### K13 · 6:28,0–6:55,1 · E-duuri
+- **Kuuluu.** E-duurisointu 14 tahtia (6:28,0–n. 6:46), jota pizzicato-iskut täplittävät; sitten pääteema duurissa, epäröiden, kirkkailla yläpuupuhaltimilla; kahdeksan tahtia ennen T tumma lohko (§K14)
+  [kirjallisuus: Tawaststjerna s. 112: teema identtinen Wienin luonnoksen 18.4.1891 kanssa lukuun ottamatta rytmiä; Peattie; Layton: "lukemattomat" jousipizzicatot]. `aksentti_A_039` 6:28,0, `fermaatti_027` 6:28,1 (7,5 s) ja
+  `fermaatti_028` 6:38,2 (6,3 s); vain yksi harmoniavaihto (staattisin kohta), urkupiste E 6:38–6:53 (heikko); `aksentti_A_040` 6:45,7 ja `subito_f_019` 6:45,9 (teeman sisääntulo); `cresc_kaari_007` 6:42,5 mp→ff
+  55 s, joka jatkuu kertauksen huippuun 7:46,8; `tasanne_021` 6:48,2 [mitattu]. Sivuteeman haku osuu 6:32,5–6:46 (0,67, ehdokas), Peattie ja Tawaststjerna sanovat pääteema [ristiriita auki].
+- **Teeman historia.** Pääteema duurissa on **Sibeliuksen alkuperäinen, onnellinen idea** (kirje Ainolle 18.4.1891, F-duuri, 6/4) ennen kuin siitä tuli kohtalo [kirjallisuus]. Ainoa kerta, kun teema soi duurissa.
+- **Käsikirjoitus nyt.** Ensilumi, hän pitää hiutaletta kämmenellä, lampi alkaa jäätyä, hän ottaa kortin ja lähtee.
+- **Kuvassa vielä käyttämätöntä.** (1) "Mitä hän olisi voinut olla" on musiikissa kirjaimellinen: teeman alkuperäinen iloinen muoto; pieni muutos: hymy alkaa täsmälleen teeman sisääntulolla 6:45,9, ei pidetyn soinnun aikana.
+  (2) Ruudukon mukaan tumma, raskas "väärä alku" (matalat jouset + fagotit) alkaa n. 7:07,3 (rytminvaihto 427,06 s), eli K14:n lopussa; K13:n lopun "pilvi palaa, valo kylmenee" ei siis ole ankkuroitu tähän, vaan pitkään
+  crescendoon `cresc_kaari_007` (+21 dB 55 s): rauha soi nousevan jännitteen päällä. Pieni muutos: pilven paluu ja jään kasvu alkavat 6:47 (`accelerando_007`) eikä 6:55:ssä. (3) Staattisin kohta (yksi harmoniavaihto) kestää 18 s: kuvan pitää olla yhtä paikallaan.
+
+### K14 · 6:55,1–7:17,8 · kertauksen "väärä alku" (T − 8 tahtia → T)
+- **Kuuluu.** Kertaus alkaa poikkeuksellisen selvästi ilman katkoa; sitä edeltää "väärä alku": matalat jouset + fagotit, pääteema oikeassa sävellajissa mutta väärällä asteella, ja se palauttaa alun soinnin [kirjallisuus: Peattie: tumma sointi kutsuu muistiin alun].
+  `subito_f_020` 6:55,1 ja `aksentti_A_041` 6:55,4 (+11,7 dB, voima 0,97); `ritardando_006` 6:58–7:21 97→88 bpm (mitattu, ei vain ehdokas); **rytminvaihdot 6:49,5 (nopea figuraatio → kaksijako, ostinato) ja 7:07,1 (→ nelijako)**; `aksentti_A_042` 7:03,9;
+  `cresc_aalto_038/039` 7:07,0 / 7:12,0 (+18,6 dB); `tasanne_022` 7:15,2 f (7,25 s) → teema 7:18,8 [mitattu].
+- **Teeman historia.** Pääteeman harhapaluu: oikea sävellaji, väärä aste. "Teema 0" (K01:n ostinato) palaa mitatusti 6:49,5 alkaen.
+- **Käsikirjoitus nyt.** Hän astuu jäälle K01:n järven laiturilta ja koettelee sitä kolmesti; jää kestää.
+- **Kuvassa vielä käyttämätöntä.** (1) Ostinato alkaa 6:49,5, 5,6 s ennen leikkausta 6:55,1; K01:n ristipaino voi alkaa jo K13:n viimeisessä kuvassa (ääni ennen kuvaa). (2) "Väärä alku" 7:07,1–7:17,8 on mitattu raja:
+  koe 3 ("paino vähitellen jalalle") ja kävely selälle kannattaa sitoa tähän: hän luulee olevansa perillä (oikea sävellaji), mutta asteikko on väärä. (3) Kolme koetta (`aksentti_B_135/136/138`) ovat vain B-aksentteja; tärkein rakenne on pitkä ritardando 97→88 bpm koko jakson.
+
+### K15 · 7:17,8–8:04,0 · kertaus, pääteema (T = t. 334)
+- **Kuuluu.** Alku soitinnukseltaan lähes sama kuin esittelyssä teeman huippuun (t. 356) asti [kirjallisuus: Peattie; Tawaststjerna s. 112]. Teema 7:18,8–7:44,9 (varma), hyppy 7:23,2–7:27,9; tutti 7:44–8:05;
+  `cresc_aalto_040` mf→ff 7:28,0 (+12 dB); `aksentti_A_043` 7:28,2; `cresc_aalto_041` 7:44,3 (+16,3 dB); **`tasanne_ff_003` 7:46,8–7:59,5 (ff, 0,92)**, `dim_kaari_002` ff→mp 7:48,9–8:09,5; kiihdytys 7:22–7:50;
+  PANNs: vaskiteema 438–470 s ei osu (torvet 0,01) [mitattu]. Tahtiruudukko: t. 356 = 7:46,8 [päätelmä].
+- **Teeman historia.** Pääteema palaa soitinnukseltaan ja kuvioltaan samana kuin K02, mutta tutti ja 20 s paisutuksella kovennettuna; huippu on sama sävel (A4) kuin K03:ssa 0:37,2.
+- **Käsikirjoitus nyt.** Pyry, jää paukkuu, hän kaatuu kerran ja nousee; muotokuva kuin K02, kovempana.
+- **Kuvassa vielä käyttämätöntä.** (1) K15:n huippu on 7:46,8–7:59,5 (ff-tasanne 12,8 s), ei alku: käsikirjoituksen cuet (`A_043–045`) ovat 7:28–7:52, ja `A_044/045` ovat heikkoja (+3,5 / +4,4 dB). Pieni muutos:
+  kaatuminen ja nousu osuvat A_043:een ja A_045:een, mutta hänen kovin asentonsa ja pyryn kovin hetki ovat 7:46,8 ff-tasanteella. (2) Soitinnus on sama kuin K02:ssa, joten "klarinetti = kasvot" -sääntö antaa K02:n lähikuvan uudestaan: 1a–1c, mutta pyry sidottuna
+  ostinaton vaihtoihin (7:34,2 nelijako → kaksijako-ostinato, 7:41,5 takaisin nelijakoon, 5 s ennen huippua). (3) PANNs ja Peattie ovat eri mieltä soittimista; älä kirjoita "vaskilla" kunnes kuultu.
+
+### K16 · 8:04,0–8:56,5 · kertaus, silta ja sivuteema 1. osa
+- **Kuuluu.** 8 tahdin laajennus (silta augmentoituna), teeman neljä viimeistä tahtia molliin, silta ja sivuteeman 1. osa **samaan aikaan** E:n dominantilla; sitten sivuteeman 2. osa e-mollissa jousilla; ylä-
+  puupuhaltimet jatkavat siltaa augmentoituna [kirjallisuus: Peattie]; torvikutsu palaa yksinkertaisempana ja majesteettisempana, 1. viulut mf cantabile, painopiste vajoaa suureen sekundiin D [Tawaststjerna s. 111]. fis-molli r = 0,80;
+  sivuteema_a 8:09,2–8:20,9 **varma** (0,75); `cresc_kaari_008` mp→ff +21 dB, **79 s (8:09,5→9:28)**; `fermaatti_029–031` 8:18,2 / 8:21,1 / 8:23,2; `ritardando_007` 8:26 (96→92 bpm); hidastus 8:28–8:52; harmoniavaihtoja 16 (eniten);
+  `tasanne_025–028` f 0,67–0,83; `accelerando_009` 8:55,7 [mitattu].
+- **Teeman historia.** Sivuteeman 1. osa kertauksessa: torvi → jouset, b/h-molli → e-molli, pp → mf cantabile, yksin → orkesterin kasvaessa alla: sama laulu, mutta ei enää yksityinen.
+- **Käsikirjoitus nyt.** Kylmä sauna, hän laulaa, tikku sammuu kahdesti, tuli syttyy.
+- **Kuvassa vielä käyttämätöntä.** (1) Koko K16 on osa 79 s:n yhtenäistä paisutusta, joka jatkuu K17:ään ilman katkoa; pieni muutos: tulen hehku kasvaa jatkuvasti K16:n läpi ja leikkaus K17:ään tapahtuu samalla tasolla,
+  ei pudotuksella. (2) Laulu on nyt e-mollissa (kotisävellaji): lämpö on musiikin puolelta "kotiin tuleminen", vaikka huone on kylmä. (3) K16:n tiheä harmonian liike (16 vaihtoa) ei vielä ohjaa mitään; heikkoa dataa, jätä lepäämään.
+
+### K17 · 8:56,5–10:14,9 · kertaus, sivuteema 2. osa ja päätösryhmä
+- **Kuuluu.** Sivuteeman 2. osa e-mollissa jousilla; mitattu sitten pitkä H-pedaali (urkupiste H 8:55–9:19 ja 9:37–10:07) ja ff-tasanteet (`tasanne_ff_004–010`), kunnes tutti 9:51–10:15 (varma) [mitattu]. Kertauksen pitäisi
+  muodon mukaan olla identtinen esittelyn kanssa [kirjallisuus: Peattie]; **kaksoset K07:n kanssa:** tutti-huippu → `pudotus_004` 10:14,9 (−19,5 dB) → `tauko_003` 10:15,2 (1,35 s) vs. `pudotus_002` 3:08,9 → `tauko_002` (0,97 s) [mitattu].
+  Muuta: `aihe_F_1–3` 9:55,0–10:15,9 (varma, mediaani A3); `fermaatti_032–041` (9:38,6–10:12,9); `cresc_kaari_009` 9:40,0 +18 dB 27,7 s; `A_047` 9:41,3; nouseva pyyhkäisy 10:07,6 (H3→H6, 36 puolisävelaskelta) keskellä
+  romahdusta `dim_aalto_041` 10:06,1 (ff→pp, −51 dB); `ritardando_010`; Fermaatti_041 10:12,9 (4,6 s, voima 1,0). Tempo-arviot 109–119 bpm (vs. 88–96 muualla) ovat heikkoja (luotettava osuus 8 %).
+- **Teeman historia.** Sivuteeman 2. osa (K06:n "roihu") palaa. Esittelyn äkillinen roihu (hiljaisuus → +36 dB) on nyt 79 s:n paisutus: isku on tuttu ja odotettu. Aihe F (K21:n alku) esiintyy ensi kerran.
+- **Käsikirjoitus nyt.** Tunturi, pakkasmyrsky, hän nousee kolmesti, kaupungin valot, tuuli loppuu kuin seinään.
+- **Kuvassa vielä käyttämätöntä.** (1) K06:ssa kaikki hajosi yllättäen, K17:ssä ei: pieni muutos, myrskyn voima kasvaa 79 s:n jatkuvana (ei portaina), ja hänen kolme nousuaan (`aihe_F_1–3`) ovat kolme saman aiheen toistoa (nouseva sekvenssi).
+  (2) H-pedaali on dominantti, joka ratkeaa vasta K19:n e-molliin 672,7 s: kaupungin valot näkyvät, mutta "perillä" ei vielä ole; pieni muutos: valot eivät lämpene (sävy kylmä) ennen K19:ää. (3) Pyyhkäisy 10:07,6 (36 puolisävelaskelta ylös)
+  keskellä romahdusta on musiikin kolmen oktaavin nousu, kun kaikki muu vaimenee: lumi tai lumipöllyn nousu taivaalle kolmen oktaavin liikkeenä ennen `pudotus_004`:ää.
+
+### K18 · 10:14,9–11:12,7 · kertauksen jälkeinen sauma (kooda_a), H-pedaali ja hiljaisuus
+- **Kuuluu.** `pudotus_004` 10:14,9, `tauko_003` 10:15,2; `cresc_aalto_050` pp→mf +30 dB 10:17,2–10:29; kooda_aihe-ehdokkaat: korkea kromaattinen H4–Ais4–H4–Cis5–Dis5 10:18,5–10:29 ja puolisävelheilahdus Cis4–C4–Cis4–Dis4–E4 10:29,6–10:49 (epävarma);
+  `dim_kaari_003` mf→pp 10:30,6–11:09 (−32 dB, 38,6 s); `fermaatti_042` 10:38,9 (4,5 s), `_043` 10:51,3, **`fermaatti_044` 10:54,3–11:12,7 (18,4 s, ei soi: taso 0,16)**; `ritardando_011` 10:45,4 80→72 bpm; `aksentti_A_052` 11:01,6 (+11 dB, matala isku pp:ssä);
+  `hiljaisuus_002–007` 11:07,4–11:12,1 (kuusi katkoa 5 s:ssa); tremolo (tai erittäin nopea figuraatio) 10:49,5–11:18,3 (rytmi_jaksot); H-pedaali 10:20–11:08 [mitattu]. Peattie ei kuvaa tätä kohtaa; hänen mukaansa saumoissa musiikki pysähtyy tremoloon, pitkään sointuun, taukoon.
+- **Teeman historia.** Ei vahvistettua paluuta; kromaattinen puolisävelhuokaus muistuttaa Tarastin "huokailevaa päätösteemaa" [kirjallisuus, ristiriita], mutta tunnistus puuttuu.
+- **Käsikirjoitus nyt.** Puutalokatu, hän etsii kortin taloa, koputtaa, vajoaa portaille; höyry pysähtyy joka hiljaisuudessa.
+- **Kuvassa vielä käyttämätöntä.** (1) **Kooda ei ole tässä:** mittasuhteet (kooda 66 t. ≈ 101 s 672,7→ vs. 159 s 614,9→), kooda-alun "voimalla ja dramaattisesti" (Peattie) ja "osan lopussa fanfaari" (Tawaststjerna s. 112) viittaavat siihen, että t. 494 on 672,7 (K19) ja K18 on
+  kertauksen sauma, kuten K08 on esittelyn sauma [päätelmä; vaihtoehto ruudukon mukaan 648–654 s]. Käsikirjoituksen nimi "kooda_a" voi jäädä, mutta tulkinta on "odotus, ei loppu". (2) `fermaatti_044` (`tapahtumat › fermaatit`, `soi: false`) on 18,4 s lähes hiljaisuutta, osan pisin; käsikirjoitus ankkuroi hiljaisuuteen vain `hiljaisuus_002–007` (5 s). Pieni muutos: hän vajoaa portaille hitaasti koko 18 s:n ajan
+  (ei yhdellä liikkeellä), ja höyry on ainoa nopea asia; sääntö "yli 4 s ilman hänen tekoaan = vika" täyttyy, kun hidas vajoaminen on tekoa. (3) `A_052` 11:01,6 on yksittäinen matala isku tässä hiljaisuudessa (+11 dB): koputus, jolloin mikään muu ei liiku.
+
+### K19 · 11:12,7–11:51,0 · kooda (t. 494–?)
+- **Kuuluu.** Pääteeman katkelma augmentoituna vahvistaa toonikan voimalla ja dramaattisesti [kirjallisuus: Peattie]; pääteema "fanfaarimaisesti" puupuhaltimilla ja vaskilla [Tawaststjerna s. 112]. `subito_f_024` 11:12,7: pp→ff +50 dB, `aksentti_A_053`
+  +36 dB, **viisi kaistaa sisään yhtä aikaa** (`sisaantulo_006–010`; kirkas kaista 0,3 s myöhemmin); e-molli r = 0,72; tutti (varma); `tasanne_ff_011–013` (0,98 / 0,88 / 0,96); 18 A-aksenttia (eniten); `fermaatti_045–047` 11:20,1 / 11:21,8 / 11:23,5 (1,7 s välein) +
+  `A_059/060/061`; symbaali/triangeli-ehdokkaat 11:19,2 / 11:25,2 / 11:47,5; `ritardando_012` 11:34,0 101→76 bpm (−25); `dim_kaari_004` 11:41,2→ (−53 dB 21,6 s); rytminvaihdot 11:18,3 (tremolo → trioli) ja 11:25,1 (→ kaksijako-ostinato 11:25–11:46);
+  pyyhkäisyt ylös 11:25,9, alas 11:40,4, ylös 11:48,2 [mitattu]. Osan voimakkain kohta (taso_ka 0,93).
+- **Teeman historia.** Pääteeman augmentoitu fff tonikassa, pari K11:n augmentoidulle pp-muodolle c-mollissa: sama liike (hitaasti ylös), nyt voimalla.
+- **Käsikirjoitus nyt.** Punainen taivas, hän nousee portailta täyteen mittaansa, lyö nyrkillä aitaa, seisoo uhmaten.
+- **Kuvassa vielä käyttämätöntä.** (1) Kolme nousevaa/laskevaa pyyhkäisyä (11:25,9 ylös, 11:40,4 alas, 11:48,2 ylös) kannattaa ankkuroida revontulten verhoihin. (2) Viisi sisäänmenoa yhtä aikaa, kirkas kaista 0,3 s myöhässä:
+  punainen rintama ensin, kimalle 0,3 s myöhemmin. (3) `ritardando_012` (11:34, −25 bpm fff:nä) on "hän seisoo leveässä asennossa": hänen liikkeensä hidastuu samalla kun musiikki laajenee; ei staattisuutta mutta pienempi liike.
+
+### K20 · 11:51,0–12:01,9 · F-duurisointu ja romahdus
+- **Kuuluu.** F-duurisointu (712,5–719 s), tutti loppuun asti, äkillinen romahdus; ei Peattien kuvausta [mitattu]. `accelerando_013` 11:51,4 76→105 bpm (+37 %, 4,4 s), `fermaatti_049` 11:52,5; `aksentti_A_071` 11:59,3 (+8,8 dB, matala isku); `dim_aalto_045` 11:59,6
+  −53 dB 3 s, `fermaatti_050` (5,3 s, voima 1,0), `pudotus_005` 12:00,2, `tauko_004` 12:00,6 (1,3 s), `subito_p_014` 12:01,5. e-mollissa F-duuri on ♭II (neapolilainen sointu) [päätelmä].
+- **Teeman historia.** Ei teemaa. Ainoa kirkas duurisointu fff:nä koko osassa (K13:n E-duuri on pp–mp); sen tuoma "valo" on heti pois.
+- **Käsikirjoitus nyt.** Hän avaa nyrkit, punainen muuttuu vihreäksi ja sammuu.
+- **Kuvassa vielä käyttämätöntä.** (1) F-duuri = vihreä Ekmanin mukaan [kirjallisuus, heikko, §4], jolloin käsikirjoituksen "kellanvihreä" (#A6E878) täsmää; pieni muutos: sävyn täytyy säilyä kirkkaana juuri sen 8 s:n ajan, jonka F-duuri kestää (11:51,4–11:59,3), ei vain vaihtovälähdyksenä.
+  (2) Romahdus 11:59,3–12:01,9 on nelivaiheinen: isku (A_071), pudotus (−53 dB 3 s), hiljainen pito (5,3 s, taso 0,25) ja tauko (1,3 s): verho taittuu iskussa, sammuu pudotuksessa, pimeä pysyy pidossa.
+  (3) K20:n lopussa (`subito_p_014` 12:01,5) taso on 0,03, ennen K21:n 3 s:n hiljaisuutta: yhtäjaksoisesti n. 4,3 s (12:00,6–12:04,9) lähes hiljaisuutta; tähän mahtuu pitkä kuvaton hengähdys.
+
+### K21 · 12:01,9–12:54,2 · päätös
+- **Kuuluu.** Päätösteema 2 kolmesti; toistojen välissä 4 tahdin tauko ja 3 tahdin pidetty e-mollisointu; koodan avannut kuvio päättää osan "hiljaa mutta tasaisesti" [kirjallisuus: Peattie]; hallitseva tunne "painostava tappio" [Hyperion].
+  Mitattu: neljä fraasia (12:04,9 / 12:15,5 / 12:25,8 / 12:34,0), niiden välissä hiljaisuudet 3,4 / 3,5 / 2,2 s (`hiljaisuus_009–011`) ja viiden–kuuden sekunnin aukot fraasien välillä (≈ 4 tahtia); `fermaatti_051` 12:05,0 (3,8 s, soi), `_052` 12:20,0–12:25,8 (5,8 s, ei soi: neljän tahdin tauko, 1,45 s/t);
+  `aksentti_A_072–078` (matalat iskut 12:19,7 / 12:25,8 / 12:34,0 / 12:44,4); `aihe_F_4` 12:05,2 (ehdokas, sama aihe kuin K17:n 9:55–10:16), `paateema_hyppy_5` 12:15,2–12:19,4 (ehdokas); loppu H-duuri r = 0,75, toinen e-molli 0,66, pitkä Fis4;
+  viimeinen ääni 12:44,4, sen jälkeen 8,7 s hiljaisuutta (`hiljaisuus_013`) [mitattu].
+- **Teeman historia.** Päätösteema 2: esittelyssä soolojousilla (K07), nyt kolmesti hiljaa; loppufiguuri = koodan avannut augmentoitu pääteemakatkelma, joka nyt vaimenee: Kullervon oma teema sammuu. Hyppäävä motiivi palaa V osan lopussa [kirjallisuus: Franklin] ja ehdokkaana jo tässä.
+- **Käsikirjoitus nyt.** Hän kirjoittaa korttiin, pudottaa sen luukkuun ja lähtee; kynttilät sammuvat, lapsi nostaa kätensä.
+- **Kuvassa vielä käyttämätöntä.** (1) Viimeisen äänen (12:44,4) jälkeen on 8,7 s hiljaisuutta: pieni muutos: reunus palaa ja viimeinen kuva pysyy ruudulla äänettömänä n. 8 s, ei vain viimeisen soinnun ajan. (2) Toinen fraasi (12:15,2–12:19,4) sisältää hyppäävän motiivin: pieni muutos: kortin pudotus luukkuun osuu siihen, ja hänen katseensa nousee (1b) juuri ennen kääntymistä.
+  (3) Loppu on H-duuri/Fis, ei selvä e-molli: ei terssiä; kuten K04:n tyhjä kvintti, osa päättyy auki. Kuvan "viimeinen sointu: lapsen ikkuna jää palamaan" on tämän avoimen lopun vastine [päätelmä].
+
+### Suuret linjat
+1. **Tahtiruudukko ja sen raja.** 1,31 s/tahti pitää kuudessa kohdassa (esittely, kehittely, kaksi urkupistettä, E-sointu, t. 356), joten kehittelyn ja kertauksen alun cuet voi sitoa tahteihin ±3 s. Kertauksen loppu ja kooda eivät pidä: t. 494 on joko 614,9
+   (kooda = 159 s, ei sovi 66 tahtiin), ~648–654 (ruudukko) tai 672,7 (kooda = 101 s, sopii, ja dynamiikka on "voimalla ja dramaattisesti"). Lukuja ei voi vahvistaa ilman partituuria tai kuuntelua; tulkintani: **K19 on koodan alku, K18 on kertauksen sauma.**
+2. **Pääteeman kaari (K02 ↔ K15 ja K11 ↔ K19).** Teema esiintyy yhdessätoista asussa: klarinetti pp (K02) → jouset ff (K03) → kaanoni es-mollissa (K09, "mystikko") → kaanoni Fis-pedaalilla (K10) → augmentoitu pp c-mollissa (K11, "sankari ja näkijä") →
+   uusi muunnos C:n dominantilla (K12) → duurissa, alkuperäinen onnellinen idea (K13) → väärä alku (K14) → tutti (K15) → augmentoitu fff tonikassa (K19) → vaimeneva loppufiguuri (K21). Käsikirjoitus on jo paritettu K02 ↔ K15; uusi pari on K11 ↔ K19.
+3. **Peilit.** K05 ↔ K16 (sivuteema 1: torvisoolo pp, b/h-molli → jouset mf, e-molli, orkesteri alla), K06 ↔ K17 (roihu: äkillinen vs. 79 s paisunta), K07 ↔ K17:n loppu (tutti-huippu, pudotus, tauko 1 s), K08 ↔ K18 (sauma: 35 s vs. 58 s). Esittelyn yllätys on kertauksessa
+   ennakoitu: "kohtalon väistämättömyys" (Ondine/Lintu) on tässä musiikillisesti mitattavissa.
+4. **Huiput ja käännekohta.** Kolme huippua: K07 (2:57, 0,95; päättyy pudotukseen), K17 (10:04,5, 0,98; päättyy pudotukseen), K19 (11:13–11:24, 0,98–1,0; päättyy hiipumiseen). Käännekohta on K13: ainoa pitkä duuri, ainoa kohta jossa teema on iloinen, ja heti sen jälkeen "väärä alku".
+   Osan kokonaiskaari on ylpeys (K07) → eksyminen (K08–K12) → valo (K13) → uudestaan, kovemmin (K15–K17) → arvo ja tappio (K18–K21).
+5. **Dominantti H kantaa kertausta.** Urkupiste H 8:55–11:08 (K17–K18) on keskeytyksin kestävä dominantti, yhteensä noin 2 min 13 s; tonika e-molli vahvistuu vasta K19:n iskussa. Siis "kohta perillä" (K17) ei ole musiikissa vielä perillä; K18:ssa hän on talon luona, mutta vasta K19 on tonika.
+   Tästä seuraa, että K18:n kuva on odotusta (kylmä, ei ratkaisua) ja K19:n kuva ratkaisu (punainen = toonikan vahvistus), ei päinvastoin. [päätelmä]
+6. **Aihe F ja päätösteema 2.** Aihe F (K17:n lopussa 9:55–10:16 ja K21:ssä 12:05) on mitattuna sama aines (0,83–0,88); Peattien mukaan osan viimeisten tahtien aines on päätösteema 2, joka esiteltiin K07:ssä. Jos tunnistus pitää, K07, K17 ja K21 ovat sama musiikki kolmessa
+   tilassa (soolojouset, tutti ff, hiljaa kolmesti): ylpeyden huippu, voiman huippu ja hiljaa sammuva loppu. **Tarkistettava:** transponoitu haku aihe_D (K07) ↔ aihe_F (K17/K21).
+7. **Sävellajit ja väri (heikko).** Ekmanin mukaan C-duuri punainen, F-duuri vihreä, D-duuri keltainen [kirjallisuus, heikko, §4]. K12:n 46 tahtia seisoo C:n dominantilla (mitattu G), mutta ratkaisu on E-duuriin: C-duurin tonika (punainen) jää kuulumatta, K20:n F-duuri (vihreä) täsmää
+   käsikirjoitukseen; K19:n punainen ei ole sävellajivastine (e-molli), vaan "säästetty väri" -sääntö (CLAUDE.md §6). Älä väitä synestesiaa todisteeksi.
+8. **Loppu.** Osa ei päätä kadenssiin vaan hiljenemiseen: kolme päätösteema 2:n toistoa, pitkät tauot (4 tahtia ≈ 5–6 s), sammuva loppufiguuri ja 8,7 s hiljaisuutta viimeisen äänen jälkeen; sävellaji jää mittauksessa H/Fis-painotteiseksi (ei terssiä), kuten K04:n tyhjä kvintti.
+   V osa kutsuu pääteeman takaisin osan lopussa [kirjallisuus: Hyperion, Ondine]; K21:n viimeinen sointu on siis myös lupaus tulevasta (kohtalon sulkeutuminen), ei vain tämän osan loppu.
+
+**Jäi auki (tähän lukuun).** Kooda-alun tarkka paikka; torvet K02:ssa; aiheen F ja päätösteema 2:n tunnistus; K03:n välikuvion ero; Peattien ja Ercsey-Ravaszin torviaksenttien määrä (2 vs. 4); soittimet K12:n 46 tahdin purkauksissa ja kertauksen loppuosassa (Peattie ei kuvaa);
+sivuteema-ehdokkaat K12–K13:ssa; tempoarviot kertauksen loppupuolella (luotettava osuus 8 %).
