@@ -1757,3 +1757,12 @@ Tuottajan päätös: jokaisesta eleestä kirjataan ENNEN koodia (1) mitä hän t
 - "Ei ne ole oikein. Nyt vain vähensit eleiden selkeyttä. Jos käsi on torvena suun edessä, molemmat kädet tekevät kupit, ja ne menevät suun eteen. Jos ne tekevät "kauas katsovan" eleen, käsi menee selväksi levyksi silmän kulmakarvan korkeudelle. Nämä pitää miettiä todella tarkasti, eikä sinne päin. Jokainen yksityiskohta pitää olla oikein käden asennossa."
 
 Tuottajan päätös: eleen pitää LUKEUTUA selvästi; en piilota kättä pään taakse enkä lyhennä sitä näkymättömäksi. Huuto = molemmat kädet kuppeina suun edessä. Tähystys = litteä käsi selvänä levynä kulmakarvan korkeudella.
+
+### P58 (Niko 15.12.2026, sanatarkasti)
+- "KÄDET EI OLE KUPISSA! MENET IHAN VÄÄRÄÄN SUUTAAN. EI NUO NÄYTÄ OIKEILTA. EI NÄITÄ. JOS ET SAA TEHTYÄ, JÄTETÄÄN POIS. KUPISSA; niin että käsien kannat on tosiaan vasten. Mieti! kun katsotaan kauas, kädet osoittavat sivulle, ei eteen. Korjasin jo tämän kerran. Sinulla ei taida oikeasti olla käsitystä miten nuo eleet toimii? Arvaat vain?"
+- "Siis ei. Osaat ajatella mistä kulmasta kuvataan, ja rakentaa jigit niin että kämmenen asento on määräävä? Mieti aina suhteessa kasvoihin"
+
+Tuottajan päätös: käden asento annetaan kolmiulotteisena suhteessa kasvoihin (`kasvot3`, `kasi3D` keho.js:ssä): sormien suunta ja kämmenen normaali kasvojen akseleissa (eteen, ylös, hahmon oikealle), kuvakulma 30° huomioiden. Kämmen määrää, ranne ja käsivarsi seuraavat.
+- Tähystys: kaukokäsi poikittain otsalla kulmakarvan korkeudella, kämmen alas, sormet sivulle (katsojaa kohti); kyynärvarsi piirretään pään taakse, käsi kasvojen eteen (`kasiErikseenT`).
+- Huuto: kämmenten kannat vastakkain leuan edessä, kädet kuppina eteen ja sivuille suun ympärille.
+- Auki: välivaiheet (tähystys v=0,5 käsi nyrkissä koholla, v=0,25 käsi ojossa eteen); ←-suunta katsomatta; muut eleet siirtämättä samaan järjestelmään.
