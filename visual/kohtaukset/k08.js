@@ -257,7 +257,7 @@ function valmistele(S) {
   const wsT = taulu(t0, t1, (t) => ws(t));
 
   // ---- hänen paikkansa: waypointit (t, x) cue-aikoihin; ankkurit kommenteissa ----
-  const f = T.f, p = T.p, XK = L.l6 - 54, X0 = 1545;
+  const f = T.f, p = T.p, XK = L.l6 - 34, X0 = 1545;
   const hw = [
     [T.tP, 1250], [f[0] + 0.5, 1250],                                         // seisoo, vetää kortin, puuska repii; lähtee juoksuun f_006 + 0.5
     [191.7, 1210], [192.3, 1090], [192.9, 975], [f[1], 905],                  // juoksu vasemmalle kortin perään (kortti laskeutuu 812 f_007:ssä)
@@ -276,7 +276,7 @@ function valmistele(S) {
   const nop = (t) => abs(hx(t + 0.02) - hx(t - 0.02)) / 0.04;
   let psiI = 0;
   // juoksu vain puuskissa (subito f), hiipiminen/kävely hiljaisissa (subito p); vaihto animoituu liukuvasti
-  const runW = (t) => Math.max(win(f[0], f[0] + 0.3, f[1] + 0.1, f[1] + 0.4, t), win(f[2] + 2.4, f[2] + 2.7, f[2] + 3.5, f[2] + 3.9, t), win(f[5] - 0.1, f[5] + 0.15, f[5] + 1.2, f[5] + 1.5, t));
+  const runW = (t) => Math.max(win(f[2] + 2.4, f[2] + 2.7, f[2] + 3.5, f[2] + 3.9, t), win(f[5] - 0.1, f[5] + 0.15, f[5] + 1.2, f[5] + 1.5, t));
   let snap = false;
   const psi = taulu(t0, t1, (t, i) => { if (!snap && t >= T.tw0 - 0.2) { psiI = Math.ceil(psiI); snap = true; } if (i > 0) { const s = nop(t), D = lerp(D_KAVELY, D_JUOKSU, runW(t)) * (t > T.tw0 - 0.3 && t < T.tw1 + 0.3 ? (XK - X0) / D_KAVELY : 1); psiI += s * DT / D; } return psiI; });
   // suunnan vaihto (kierron keskikohta) osuu kahden ruudun väliin (30 r/s): muuten sulkimen alinäytteet osuvat vaihdon eri puolille ja ruudussa näkyy kaksoishahmo (P42, 195,0 s)
@@ -538,9 +538,9 @@ function heroAsento(t, V, S, kt, opt = {}) {
   const kn2 = win(T.tw1, T.tK1, T.tL0, T.tF12 - 0.1, t);   // kyykistys kortin viereen (isku 4 -> 6), ylös nostossa (tL0 -> fermaatti_012)
   const kn = 0;   // ei polvistumista keskellä: polvistuu vain kerran lopussa (kn2)   // alas 1.0 s (ei nytkähdä), ylös 0.85 s
   const knP = Math.max(kn, 0.95 * kn2);
-  if (knP > 0.001) { const b0 = a; a = sekoitaAsento(a, { ...ASENNOT.polvi }, knP); a.kallistus = 0; }
+  if (knP > 0.001) { const b0 = a; a = sekoitaAsento(a, { ...ASENNOT.polvillaan }, knP); a.kallistus = 0; }   // rigin polvillaan-pohja (selkä lähes pysty), yksi käsi kurottaa korttiin; ei nelinkontin (ASENNOT.polvi: molemmat kädet maassa)
   // käsi painuu kortille: selkä taipuu syvemmälle kortin laskeutuessa (isku 6 -> A_025), nousee nostossa
-  { const bow = smooth(T.tK1 - 0.3, T.tA25, t) * (1 - smooth(T.tL0, T.tF12 - 0.1, t)); a.s1 += 32 * bow; a.s2 += 16 * bow; a.paa += 10 * bow; a.lx += 0.2 * bow; a.ly -= 0.7 * bow; }
+  { const bow = smooth(T.tK1 - 0.3, T.tA25, t) * (1 - smooth(T.tL0, T.tF12 - 0.1, t)); a.s1 += 46 * bow; a.s2 += 22 * bow; a.paa += 10 * bow; a.lx += 0.2 * bow; a.ly -= 0.7 * bow; }
   // kurotus: käsi korttia kohti (kt = kortin tila); ei ennen f_006
   const swO = opt.ohitaReach ? 0 : V.seurW(t), sw = Math.max(swO, opt.ohitaReach ? 0 : V.seurW2(t)), el = sw > 0 ? V.seur.at(t) : 0;   // seuraa korttia: pää, katse, kaula kortin korkeuskulmaan
   if (sw > 0.001) { a.paa -= sw * clamp(0.5 * el, -22, 30); a.kaula -= sw * 0.2 * clamp(el, 0, 60); }
@@ -574,7 +574,7 @@ function heroAsento(t, V, S, kt, opt = {}) {
     }
   }
   // suojaa kasvoja kädellä puuskassa (f_007, f_010, f_011); loikka kurottaen f_007:n jälkeen
-  const sh = Math.max(win(f[1] - 0.45, f[1] + 0.05, f[1] + 0.5, f[1] + 1.2, t), win(f[4] - 0.45, f[4] + 0.05, f[4] + 0.6, f[4] + 1.3, t), win(f[5] - 0.4, f[5] + 0.1, f[5] + 0.5, f[5] + 1.1, t)) * (1 - kn);
+  const sh = Math.max(win(f[4] - 0.45, f[4] + 0.05, f[4] + 0.6, f[4] + 1.3, t), win(f[5] - 0.4, f[5] + 0.1, f[5] + 0.5, f[5] + 1.1, t)) * (1 - kn);
   if (sh > 0.001) {   // puuska horjauttaa: kaukokäsi lentää sivulle tasapainoksi (rigin kadetLevalle, vain kaukokäsi; kämmen alas), ei niskalla eikä korvalla
     const lv = sekoitaAsento(a, TOIMINNOT.kadetLevalle(1, { pohja: a }), clamp(sh, 0, 1));
     for (const k of ['vT', 'kT', 'kmT', 'kPeiliT', 'kKiertoT']) if (lv[k] !== undefined) a[k] = lv[k];
