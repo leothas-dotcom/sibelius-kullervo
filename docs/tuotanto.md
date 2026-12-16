@@ -1805,3 +1805,9 @@ Erä 2 (16.12.2026, tuottaja tarkasti kuvat suurennettuina; commitit 3cd6d00, 9e
 - K08: kortti alkuperäisessä koossa rigin otteessa (`korttiKoko`), sävy liukuu yösävyyn. Hyväksytty. Auki: kortti on nyt rinnan korkeudella (5a:ssa vyötäröllä); rigin kortin takapuoli on piirretty ohuemmin kuin lentävän.
 - K13 hiutaleen puhallus: HYLÄTTY ja peruttu (kämmen jäi rinnalle, käsivarsi taittui väärin). Syy: rigin puhallus ei toimi kumaran `kammen`-pohjan päällä. Korjataan rigissä ennen uutta yritystä.
 - Tekemättä erästä 2: tähystys K02/K03/K15, K11 "heippa", K08 kaukokäsi niskalla juostessa, K17/K19 huudot (ohjaajan päätös: nyrkit alhaalla on tarkoitettu).
+
+### P63 (Niko 16.12.2026, sanatarkasti)
+- "korjaa K13 puhallus rigissä - KAIKKI ELEET PITÄÄ KORJATA!!!"
+
+Syy K13:n vikaan: kasvoeleet LISÄSIVÄT pään kumarruksen pohja-asentoon. K13:n pohja (`kammen`) on jo 62 astetta kumarassa, joten kasvot osoittivat alas ja "suun edessä" osui rinnalle. Korjaus rigiin (6bbf697): `paaMaailmaan`: ele määrää pään asennon maailmassa (selkä + kaula + pää yhteensä: tähystys 24, korva 32, huuto 5, puhallus 34, lämmitys 50 astetta), pohjasta riippumatta. Viisi elettä katsottu kumaralla ja polvistuneella pohjalla (`runs/kortti/v5/rigi3/p63/v1.jpg`): samat kuin seisten.
+Päätös: kaikki §8:n KÄSI-rivit (noin 55) korjataan nyt, yksi rakentaja per kohtaus (K01–K21), rivit yksi kerrallaan, vain rigin toiminnoilla, kuvatarkastus joka rivistä; tuottaja katsoo jokaisen kohtauksen kontaktilehden (`runs/kortti/v5c/KNN/lehti.png`) ennen commitia. Vedos 5b keskeytetty (vanhentui rigimuutoksesta), renderöidään korjausten jälkeen.
