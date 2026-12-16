@@ -39,13 +39,21 @@
 //   liekit lepattavat, lippu elää                         | orkesteri_aanekkyys S.voima                      |
 // Pisin väli ilman hänen tekoaan: ~0.5 s (pysähdys ennen vajoamista, A_071 .. pudotus_005 0.9 s: pää seuraa verhoa).
 import { teeKortti, clamp, lerp, smooth } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, kavely } from '../keho.js';
+import { ASENNOT, sekoitaAsento, kavely, TOIMINNOT, luuranko, kulmaA } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKatu, aikataulu, HAHMO, HOR, VR, yS, LASKOKSET, sek, valaise, PALETTI, ASKEL } from './katu.js';
 import { KAM_LOPPU, loppuAsento } from './k19.js';
 
 const VALO = { kohti: [-0.85, -0.35], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.5, savy: 0.3 };
-export const ISTUU = { ...ASENNOT.esine, esine: 0, istuinLaji: 'ei', ilme: 'tyhja', s1: 16, s2: 27, kaula: 34, paa: 40, vE: [22, 60, 4], vT: [26, 58, 0], zE: 9, kE: 3, kT: 3 };
+// Istuva loppuasento: kädet polvilla/reidellä rigin kadetPolvilla-toiminnolla (ei ilmassa ojossa). Vartalo = entinen ISTUU (pohjasta vähennetään toiminnon oma kumarrus).
+// ISTUU (FK) johdetaan siitä, koska K21 lähtee tästä asennosta: lähikäsi on K21:n alussa täsmälleen samassa kohdassa kuin K20:n lopussa.
+const ISTUU0 = { ...ASENNOT.esine, esine: 0, istuinLaji: 'ei', ilme: 'tyhja', s1: 16, s2: 27, kaula: 34, paa: 40, vE: [22, 60, 4], vT: [26, 58, 0], zE: 9, kE: 3, kT: 3, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
+const ISTUU_KASI = TOIMINNOT.kadetPolvilla(1, { pohja: { ...ISTUU0, s1: ISTUU0.s1 - 14, s2: ISTUU0.s2 - 16, kaula: ISTUU0.kaula - 8 } });
+const kLo = (x) => ((x % 360) + 540) % 360 - 180;
+const fkKulmat = (kk) => { const a1 = kulmaA([kk.E[0] - kk.S[0], kk.E[1] - kk.S[1]]), a2 = kulmaA([kk.W[0] - kk.E[0], kk.W[1] - kk.E[1]]); return [a1, Math.max(0, kLo(a2 - a1)), kLo(kulmaA(kk.hx) - a2)]; };
+const KL_ISTUU = luuranko(ISTUU_KASI);
+export const ISTUU = { ...ISTUU0, vE: fkKulmat(KL_ISTUU.kE), vT: fkKulmat(KL_ISTUU.kT), kE: ISTUU_KASI.kE, kT: ISTUU_KASI.kT, kPeiliE: ISTUU_KASI.kPeiliE, kPeiliT: ISTUU_KASI.kPeiliT, zT: ISTUU_KASI.zT };
+const ASKEL_KOHDE = [KL_ISTUU.HE[0] - 0.05, KL_ISTUU.HE[1] - 0.5];   // portaan yläpinta lonkan vieressä (lähikäsi tukee siihen istuutuessa)
 
 const D = HAHMO.D, HK = HAHMO.korkeus, G = yS(D), H = HK / 7.5;
 const X_ISTUIN = 1385;                                   // K18:n loppu, K19:n X_ISTUIN
@@ -130,15 +138,25 @@ function asento(t, S, V) {
   const istu = e(V.tP, V.tau4.loppu);                    // vajoaminen
   // uhma -> kädet riippuvat, jalat pysyvät (haara-asento ei muutu askeleeksi); ylävartalo rentoutuu ja hartiat putoavat
   const RIPPU = { ...UH0, s1: 4, s2: 8, kaula: 12, paa: 16, olkaEteen: 0.08, olat: -0.08, ly: 3.95, lx: 0, vE: [4, 12, 4], vT: [-4, 10, 6], kE: 1, kT: 1 };
-  const KAMMEN = { ...RIPPU, s1: 2, s2: 12, kaula: 20, paa: 34, olkaEteen: 0.1, olat: -0.04, vE: [30, 80, 0], vT: [22, 92, -4], zE: 9, kE: 3, kT: 3 };
-  const YLOS = { ...KAMMEN, s1: -1, s2: 4, kaula: 6, paa: -12, vE: [26, 72, 0], vT: [18, 80, -4] };
-  const ALAS = { ...YLOS, s1: 2, s2: 6, vE: [3, 10, 4], vT: [-4, 8, 6], kE: 0, kT: 0 };
+  // kämmenet ylös rinnan edessä: rigin TOIMINNOT.kammenet (kämmen ylös, kyynärvarret eteen, kyynärpäät rentoina alhaalla); pää kumartuu käsiin / nousee taivaaseen pohjan kautta
+  const pK = { ...RIPPU, s1: 2, s2: 12, kaula: 20, paa: 34, olkaEteen: 0.1, olat: -0.04 };
+  const pY = { ...pK, s1: -1, s2: 4, kaula: 6, paa: -12 };
+  const KAMMEN = TOIMINNOT.kammenet(1, { pohja: pK });
+  const YLOS = TOIMINNOT.kammenet(1, { pohja: pY });
+  const ALAS = { ...YLOS, s1: 2, s2: 6, vE: [3, 10, 4], vT: [-4, 8, 6], kE: 0, kT: 0, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], kmE: undefined, kmT: undefined, kKiertoE: 0, kKiertoT: 0, zT: 0, lyhE: 0, lyhT: 0, lyhKE: 0, lyhKT: 0 };
   const SEURAA = { ...ALAS, s2: 10, kaula: 14, paa: 12 };
-  let a = sekoitaAsento(UH0, RIPPU, luovu);
-  a = sekoitaAsento(a, KAMMEN, kamm);
-  a = sekoitaAsento(a, YLOS, nosta);
-  a = sekoitaAsento(a, ALAS, valu);
-  a = sekoitaAsento(a, SEURAA, seuraa);
+  // kädet: lähikäsi ensin, kaukokäsi 0.35 s myöhemmin (sama ketju, oma vaihe); vartalo ja pää seuraavat lähikättä
+  const ketju = (kk) => {
+    let r = sekoitaAsento(UH0, RIPPU, luovu);
+    r = sekoitaAsento(r, KAMMEN, kk);
+    r = sekoitaAsento(r, YLOS, nosta);
+    r = sekoitaAsento(r, ALAS, valu);
+    return sekoitaAsento(r, SEURAA, seuraa);
+  };
+  const KASI_AVAIMET = ['vE', 'vT', 'kE', 'kT', 'kmE', 'kmT', 'ikE', 'ikT', 'k3E', 'k3T', 'zE', 'zT', 'lyhE', 'lyhT', 'lyhKE', 'lyhKT', 'kPeiliE', 'kPeiliT', 'kKiertoE', 'kKiertoT'];
+  const aT = ketju(e(f.t + 0.35, f.loppu + 0.75));
+  let a = ketju(kamm);
+  for (const k of KASI_AVAIMET.filter((x) => x.endsWith('T'))) a[k] = aT[k];
   // nyrkit: ensin kiristyvät (ote ei herpoa heti), sitten aukeavat: lähikäsi ensin, kaukokäsi 0.35 s myöhemmin; kämmen ylös (3); lopuksi riippuvat (0)
   const kiri = e(V.acc.t, V.acc.t + 0.9);
   const avE = e(f.t + 0.2, f.t + 1.1), avT = e(f.t + 0.55, f.t + 1.45), kamE = e(f.t + 1.1, f.loppu + 0.5), kTt = e(f.t + 1.45, f.loppu + 0.8);
@@ -147,13 +165,18 @@ function asento(t, S, V) {
   // kävely etuperin: jalat askeltavat (kavely(sykli), sykli kasvaa), käsivarret ja pää säilyvät; raskas
   const liike = smooth(0.08, 0.7, V.nopeus(t));
   if (liike > 0) {
-    const w = { ...kavely(V.cyc(t)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
-    for (const k of ['vE', 'vT', 'kE', 'kT', 'paa', 'kaula', 'olat', 'olkaEteen', 'ilme']) w[k] = a[k];
+    const w = { ...kavely(V.cyc(t)), istuinLaji: 'ei' };
+    for (const k of [...KASI_AVAIMET, 'paa', 'kaula', 'olat', 'olkaEteen', 'ilme']) if (a[k] !== undefined) w[k] = a[k];
     w.s1 = a.s1; w.s2 = a.s2;
     a = sekoitaAsento(a, w, liike);
   }
   // vajoaminen: pudotus_005 .. tauko_004.loppu
-  if (istu > 0) a = sekoitaAsento(a, ISTUU, istu);
+  if (istu > 0) {
+    // kädet: roikkuvat -> lähikäsi tukee portaan yläpintaan (kammenPintaan, pudotus_005 jälkeen) -> molemmat polville/reisille (kadetPolvilla); vartalo vajoaa ISTUU:un
+    const base = sekoitaAsento(a, ISTUU_KASI, istu), Dv = V.tau4.loppu - V.tP;
+    const h1 = e(V.tP + 0.45 * Dv, V.tP + 0.68 * Dv), h2 = e(V.tP + 0.68 * Dv, V.tP + 0.92 * Dv);
+    a = TOIMINNOT.kammenPintaan(h1 * (1 - h2), ASKEL_KOHDE, { pohja: base, normaali: 'pysty' });
+  }
   a.istuinLaji = 'ei';
   a.kaanto *= V.kierto(t).m;                  // kääntyminen: kierto kiertyy, suunta vaihtuu T.hahmo.suunta (k05-malli)
   // hengitys (hengitysaika pysähtyy hiljaisuuksissa): K19:n raskas hengitys rauhoittuu (kerroin 1.9 -> 0.9)

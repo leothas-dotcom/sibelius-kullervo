@@ -213,11 +213,11 @@ function kamera(t, S, V) {
 }
 
 // hahmon asento: kortti-asento + kuivaus + käsi ylös + kävely
+const pohjaKT = (a) => a.kT || 0;
 function asento(S, V, t, h) {
   let a = TOIMINNOT.kortti(h.e, { istuu: h.istuu });
   const base1 = TOIMINNOT.kortti(1, { istuu: h.istuu });
-  const hailA = [84, 108, -8];
-  if (h.kuiv > 0.001) {   // kuivaus: lähikäsi (kortti) hankaa kaukokäden kyynärvartta (hiha): yksi veto per isku
+    if (h.kuiv > 0.001) {   // kuivaus: lähikäsi (kortti) hankaa kaukokäden kyynärvartta (hiha): yksi veto per isku
     const SE = [base1.ikE[0] - 1.12, base1.ikE[1] + 0.82], ST = [SE[0] + 0.86, SE[1] - 0.04];
     const vT = [48, 44, 0], dA = (g) => [Math.sin(g * Math.PI / 180), -Math.cos(g * Math.PI / 180)];
     const El = [ST[0] + 1.1 * dA(vT[0])[0], ST[1] + 1.1 * dA(vT[0])[1]], Wr = [El[0] + 0.9 * dA(vT[0] + vT[1])[0], El[1] + 0.9 * dA(vT[0] + vT[1])[1]];
@@ -228,9 +228,10 @@ function asento(S, V, t, h) {
     a.ikE = [lerp(a.ikE[0], pos[0], h.kuiv), lerp(a.ikE[1], pos[1], h.kuiv), lerp(a.ikE[2], 96, h.kuiv), 1];
     a.korttiKulma = lerp(a.korttiKulma || 0, 4, h.kuiv);
   }
-  if (h.nost > 0.001) {   // käsi ylös: kaukokäsi, kyynärvarsi pystyssä, kämmen auki tien suuntaan (ei suoraa viistoa käsivartta)
-    a = { ...a, vT: a.vT.map((x, i) => lerp(x, hailA[i], h.nost)), kT: lerp(a.kT || 0, 4, h.nost) };
-    a.ikT = a.ikT.slice(); a.ikT[3] = a.ikT[3] * (1 - h.nost);
+  if (h.nost > 0.001) {   // käsi ylös: kaukokäsi, kämmen auki tien suuntaan olan korkeudella (pysäytys), kyynärpää koukussa; rigin kammenPintaan kuvitteelliseen pystypintaan
+    const nn = TOIMINNOT.kammenPintaan(h.nost, [1.55, 5.5], { kasi: 'T', pohja: a });
+    const kk0 = pohjaKT(a), sorm = t < V.tBus ? smooth(0.5, 1, h.nost) : 1 - smooth(V.tTail + 0.7, V.tTail + 1.4, t);   // sormet avautuvat viimeisinä käden noustessa ja rentoutuvat viimeisinä sen laskiessa
+    a = { ...nn, kT: lerp(kk0, 5, sorm), kmT: undefined };
     a.s2 = (a.s2 || 0) - 3 * h.nost; a.olat = (a.olat || 0) + 0.1 * h.nost;
     a.paa = (a.paa || 0) - 8 * h.nost;
   }
@@ -439,7 +440,10 @@ function piirra(K, t, S, V) {
     const [x, y] = K.tasolle(K.p3(h.X, 0, h.D), h.D);
     const as00 = asento(S, V, t, h), as0kortti = as00.kortti;
     let as = { ...as00, korttiKuva, talvi: 0.6, istuinLaji: 'ei' };
-    if (h.kav > 0.001) as = { ...sekoitaAsento(as, kavely(h.sykli), h.kav), korttiKuva, talvi: 0.6, kortti: 0, istuinLaji: 'ei' };
+    if (h.kav > 0.001) {   // kävely sisään: lähikäsi pitää takin povitaskun kohdalla (kortti taskussa, räntä), rigin korttiTaskuun-asennon taskukohta (vaihe 0.56 = käsi taskulla, ei korttia); ulos kävellessä rento kävelykäsi
+      const kv = kavely(h.sykli), kvT = TOIMINNOT.korttiTaskuun(kv, 0.56, { kulma: 0 });
+      as = { ...sekoitaAsento(as, sekoitaAsento(kv, kvT, t < V.tLahto - 1 ? 1 : 0), h.kav), korttiKuva, talvi: 0.6, kortti: 0, istuinLaji: 'ei' };
+    }
     if (h.kav > 0.001) { as.s1 = (as.s1 || 0) + 7 * h.kav; as.s2 = (as.s2 || 0) + 9 * h.kav; as.kaula = (as.kaula || 0) + 8 * h.kav; as.paa = (as.paa || 0) + 16 * h.kav; }   // kävely: vartalo etukenoon räntää vasten, pää painuksissa
     as.kortti = as0kortti && h.kav < 0.5 && h.sisaan < 0.5 ? 1 : 0;
     const jaa = clamp(h.leuka, 0, 1);

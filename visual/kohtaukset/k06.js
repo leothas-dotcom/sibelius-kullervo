@@ -46,7 +46,7 @@
 //   vesi, kaislat, savu, ruoho elävät               | orkesteri_aanekkyys (voima, taso)      | S.voima massa 1.5 kitka 1
 //   (ei köyttä; ei kortin lähikuvaa: kortti ei näy tässä kohtauksessa, 3.2a)
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho } from '../keho.js';
+import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho, luuranko, ikOte } from '../keho.js';
 
 const HOR = 500, VR = 720;
 const FIGH = 250, H = FIGH / 7.5;
@@ -207,12 +207,18 @@ function hahmo(t, V) {
   const ennen = mitta * (1 - nosto * nosto * (3 - 2 * nosto));
   // tynkä pysyy hänen EDESSÄÄN rinnan korkeudella (vaihe ~0.7: ei nouse pään päälle) ja liike jatkuu koko fermaatin: nousee katseen eteen, vajoaa hitaasti
   const jalkeen = lerp(lerp(lerp(1, 0.68, smooth(V.t7 + 0.4, V.d10 + 1.4, t)), 0.8, smooth(V.d10 + 1.4, V.f7e - 1.1, t)), 0.92, smooth(V.f7e - 1.1, V.f7e - 0.05, t)) + 0.02 * (hengi - 0.5);
-  const tynkaVaihe = t >= V.t7 ? jalkeen : Math.max(ennen, chopV);
+  // tynkä silmien tasalle: vartalo suoristuu (kirves-asennon vaihe 0,3: selkä pystympi, hartiat ylös) nostoikkunassa, kädet laskevat fermaatin lopussa
+  const nostoK = t >= V.t7 ? smooth(V.t7 + 0.4, V.f7 + 0.2, t) * (1 - smooth(V.f7e - 1.1, V.f7e - 0.05, t)) : 0;
+  const tynkaVaihe = t >= V.t7 ? lerp(jalkeen, 0.3, nostoK) : Math.max(ennen, chopV);
   if (t < V.w1a - 0.2) {
-    const ase = TOIMINNOT.kirves(tynkaVaihe, { katkennut: t >= V.t7 ? 1 : 0 });
+    let ase = TOIMINNOT.kirves(tynkaVaihe, { katkennut: t >= V.t7 ? 1 : 0 });
+    const asePohja = { ...ase };                                       // pään katseliike ei liikuta tyngän paikkaa
     const tera = smooth(V.f7 - 0.3, V.f7 + 0.5, t) * (1 - smooth(V.f7 + 1.3, V.f7 + 2.1, t));   // katse terään maassa ja takaisin tynkään
     ase.paa += 14 * tera; ase.kaula += 6 * tera;
     ase.ilme = { ...ase.ilme, katseX: lerp(ase.ilme.katseX || 0, 0.8, tera), katseY: lerp(ase.ilme.katseY || 0, 0.5, tera) };
+    // tynkä nousee silmien tasalle (aksentti_A_007+0.4 .. fermaatti_007+0.2), kääntyy hitaasti (f7 .. f7e-1.1), vapaa käsi koskee säröistä päätä sormenpäillä
+    // (f7+0.4 .. f7+1.6); kädet laskevat fermaatin loppuun mennessä (sama ikkuna kuin jalkeen)
+    if (nostoK > 0) ase = tynkaSilmille(ase, nostoK, smooth(V.f7 + 0.4, V.f7 + 1.6, t) * (1 - smooth(V.f7e - 1.1, V.f7e - 0.5, t)), lerp(64, 98, smooth(V.f7, V.f7e - 1.1, t)), asePohja);
     return { x: XC, y: yG, s: 1, ase, varjo: 0.55, kuva: 'kirves' };
   }
   const chopH = TOIMINNOT.kirves(0.92, { katkennut: 1 });
@@ -273,8 +279,9 @@ function hahmo(t, V) {
   const xL = XL;
   const c2 = smooth(V.k15 - 0.5, V.k15 + 0.5, t) * (1 - smooth(V.k15 + 1.6, V.k15 + 3.0, t));   // lasku palojen luo (k15)
   const tUp1 = V.d12 + 0.3;
-  const oja = Math.max(smooth(tUp1 - 0.15, tUp1 + 0.75, t) * (1 - smooth(V.k15 - 0.55, V.k15 + 0.15, t)), smooth(V.k15 + 2.6, V.k15 + 3.8, t));
-  const pysty0 = TOIMINNOT.kammen(oja);
+  const oja = smooth(tUp1 - 0.15, tUp1 + 0.75, t) * (1 - smooth(V.k15 - 0.55, V.k15 + 0.15, t));
+  const ojaK = smooth(V.k15 + 2.6, V.k15 + 3.8, t);   // lopussa molemmat kämmenet auki rinnan edessä (aksentti_B_052 avaa sormet)
+  const pysty0 = ojaK > 0 ? TOIMINNOT.kammenet(ojaK, { pohja: TOIMINNOT.kammen(oja) }) : TOIMINNOT.kammen(oja);
   const gaze = smooth(V.d12, V.d12 + 0.8, t) * (1 - smooth(V.k15 - 0.3, V.k15 + 0.3, t)) - smooth(V.k15 + 2.0, V.k15 + 3.0, t) * 0.5;   // katse: 1. palat, 2. palat, sitten kämmen
   // k15-lasku (c2): paino ensin eteen (ylävartalo kallistuu eteen, lähijalka astuu eteen), sitten kauempi polvi maahan (toinen polvi ensin),
   // lantio laskee tasaisesti; kädet hakeutuvat kohti paloja. Maakosketus: polvi ja kengänkärki nurmella pölkyn vasemmalla puolella.
@@ -298,6 +305,22 @@ function hahmo(t, V) {
   const k5 = smooth(V.b52 - 0.2, V.b52 + 0.8, t);
   if (k5 > 0) ase = { ...ase, kE: lerp(ase.kE, 4, k5) };
   return { x: xL, y: YK, s: suunta, ase, varjo: 0.55, kuva: 'kammen', vaihe: vaiheR, oar: 1, fw };
+}
+
+// tynkä silmien tasalle: säröinen pää silmän korkeudella 0,8 pään mittaa edessä, kaukokäsi pitää alapäästä, lähikäsi liukuu varrella
+// kohti säröistä päätä ja koskee sitä sormenpäillä (kE 6). w = nosto 0..1, tk = vapaa käsi särölle 0..1, kulma = varren suunta (asteita, 90 = pystyssä).
+const nrm2 = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+function tynkaSilmille(ase, w, tk, kulma, pohja) {
+  const k0 = luuranko(pohja), L = 1.25;                                  // katkenneen varren pituus otteesta (keho.js kirvesOsat)
+  const si = [k0.suu[0] + k0.hu[0] * 0.36 + k0.hf[0] * 0.1, k0.suu[1] + k0.hu[1] * 0.36 + k0.hf[1] * 0.1];
+  const al = lerp(ase.kirvesKulma, kulma, w), d = [Math.cos(al * Math.PI / 180), Math.sin(al * Math.PI / 180)];
+  const tip = [si[0] + 0.8, si[1] - 0.12], G = [tip[0] - d[0] * L, tip[1] - d[1] * L];
+  const alas = (S, P) => { const u = nrm2([P[0] - S[0], P[1] - S[1]]); return nrm2([u[0], u[1] - 0.1]); };
+  const sE = lerp(0.4, L - 0.36, tk), GE = [G[0] + d[0] * sE, G[1] + d[1] * sE];
+  const hxE = alas(k0.SE, GE), hxE2 = nrm2([lerp(hxE[0], d[0], 0.6 * tk), lerp(hxE[1], d[1], 0.6 * tk)]);
+  const iT = ikOte(G, alas(k0.ST, G)), iE = ikOte(GE, hxE2);
+  const mix = (a, b) => (a ? a.map((v, i) => lerp(v, b[i], w)) : b);
+  return { ...ase, kirvesKulma: al, ikT: mix(ase.ikT, iT), ikE: mix(ase.ikE, iE), kE: lerp(ase.kE ?? 2, lerp(2, 6, tk), w) };
 }
 
 // airon tyngät käsissä: kädet nousevat syliin (kanto) viimeisen iskun tienoilla ja pysyvät siinä kunnes palat putoavat (tDrop)
@@ -702,13 +725,16 @@ function piirra(K, t, S, V) {
     const ve = hh.vaihe ?? 0, e = ve * ve * (3 - 2 * ve);
     const gE = [seatX + (lerp(1.95, 0.2, e)) * H, istuuY - lerp(2.62, 2.66, e) * H - 0.08 * H * Math.sin(Math.PI * e) * 0];
     const gT = [gE[0] + 0.14 * H, gE[1] - 0.06 * H];
+    // soutuvaiheessa airojen kahvat ovat rigin todellisissa käsissä: yksi käsi per airo (lähikäsi E lähiairossa, kaukokäsi T kaukoairossa)
+    const rw = 1 - smooth(V.tSt - 1.2, V.tSt - 0.3, t);
+    if (rw > 0 && t >= V.a8 - 1.0) { const kk = kasiT(t); return { gE: [lerp(gE[0], kk.E[0], rw), lerp(gE[1], kk.E[1], rw)], gT: [lerp(gT[0], kk.T[0], rw), lerp(gT[1], kk.T[1], rw)] }; }
     return { gE, gT };
   };
   const airo = (c, g, lock, kind, tcrack, tone, hold) => {
     // kind: 'E' lähi, 'T' kaukoairo. lock = [x, y] hanka. Kunkin airon tila: ennen 008 napa lukossa; 008 jälkeen vapaa; tcrack jälkeen katki
     const dx = lock[0] - g[0], dy = lock[1] - g[1], dl = Math.hypot(dx, dy) || 1;
     let dir = [dx / dl, dy / dl];
-    const u8 = t - V.a8;
+    const u8 = t - (kind === 'E' ? V.a8 : V.a10);   // lähiairon hanka murtuu a8:ssa; kaukoairo pysyy hangassa kunnes katkeaa (a10)
     if (u8 > 0) {   // hanka poissa: terä vajoaa (kulma kohti alas), pysyy kädessä
       const e = 1 - Math.exp(-u8 / 0.6), a0 = Math.atan2(dir[1], dir[0]), a1 = Math.atan2(1, 0.25 * (kind === 'E' ? 1 : -1));
       const a = a0 + (a1 - a0) * 0.8 * e; dir = [Math.cos(a), Math.sin(a)];
@@ -756,7 +782,7 @@ function piirra(K, t, S, V) {
     if (veneessa) {
       const { gT } = rowState();
       c.save(); c.globalAlpha = oarA;
-      airo(c, gT, [lockX + 0.1 * H, bt(lockX - bx, gy(lockX - bx) - 3)[1]], 'T', V.a10, true, holdT);
+      airo(c, gT, [lockX + 1.4 * H, bt(lockX - bx, gy(lockX - bx) - 3)[1] - 0.6 * H], 'T', V.a10, true, holdT);
       c.restore();
     }
   });

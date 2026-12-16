@@ -461,6 +461,7 @@ function piirra(K, t, S, V) {
     let a = sekoitaAsento(kav, ajo, smooth(25, 140, spd));
     a = { ...a, s1: a.s1 + 12 * rinne, s2: a.s2 + 8 * rinne, ly: a.ly - 0.45 * rinne, ilme: sekoitaIlme(ILMEET.lepo, JUOKSU_ILME, smooth(25, 140, spd)) };
     if (kLev > 0) a = sekoitaAsento(a, ASENNOT.leveasti, kLev);
+    if (kLev > 0) a = TOIMINNOT.nyrkit(kLev, { pohja: a, korkeus: 0 });   // leveässä asennossa nyrkit alhaalla vartalon vieressä, ei kättä lanteella (rigin toiminto, sama cue kuin asento)
     // askeleet laelta alas (aksentti_A_015-017): jalat suunnitelluissa maailmapaikoissa (ei liukumista), kädet rentoutuvat lanteelta alas, käsivarret heiluvat askeleen mukana
     const W = jalat(t, V.poroT);
     if (kLev >= 1) {

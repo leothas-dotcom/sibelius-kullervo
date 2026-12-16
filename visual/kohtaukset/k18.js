@@ -176,17 +176,19 @@ function valmistele(S) {
 // ---------------- asento ----------------
 const KP = TOIMINNOT.kortti(1);
 const kynsi = (v) => v;
+const SORMET_KEVYT = 0.25;   // käsimuoto 0 = rento (kevyesti koukussa)
+const KORTTI_RINTA = -0.15;   // kortti rinnan korkeudella (käsikirjoitus: rinnalle), ei leuan korkeudella
 function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 rinnalla .. 1 silmien korkeudella
   const ylos = V.ylos(t);
   let l = 0.1 + 0.55 * ylos;
   l = lerp(l, 0.05, V.juoksu(t));                                         // juoksussa kortti lähellä vartaloa
   l = lerp(l, -1, smooth(V.tA051 - 0.1, V.tA051 + 0.9, t));               // ovi sulkeutui: käsi laskee
-  l = lerp(l, 0.15, smooth(V.f42.loppu + 0.3, V.f42.loppu + 2.3, t));      // uusi toivo: kortti taas rinnalle
-  l = lerp(l, 0.18, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti pidetään rinnan korkeudella (ei suun), vertailu katseella
-  l = lerp(l, 0.1, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
+  l = lerp(l, KORTTI_RINTA, smooth(V.f42.loppu + 0.3, V.f42.loppu + 2.3, t));      // uusi toivo: kortti taas rinnalle
+  l = lerp(l, KORTTI_RINTA, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti pidetään rinnan korkeudella (ei suun), vertailu katseella
+  l = lerp(l, KORTTI_RINTA - 0.05, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
   return l;
 }
-function asento(t, V, S, OK) {
+function asento(t, V, S, OK, OP) {
   const v = V.nopeus(t);
   const liike = smooth(0.04, 0.35, v);                                    // vasta lähes pysähtyneenä siirrytään seisoma-asentoon (jalat eivät liu'u kävellessä)
   const cyc = V.stepN(t) / 2;                                              // askelvaihe = askelmäärä (kontakti = kokonaisluku)
@@ -237,19 +239,21 @@ function asento(t, V, S, OK) {
   if (p1 > 0) a = sekoitaAsento(a, ASENNOT.polvillaan, p1);
   if (p2 > 0) a = sekoitaAsento(a, ASENNOT.kantapailla, p2);
   if (p3 > 0) a = sekoitaAsento(a, sekoitaAsento(ASENNOT.kantapailla, ASENNOT.kumartuu, 0.28), p3);
+  if (p3 > 0) { a.kE = lerp(a.kE ?? 0, SORMET_KEVYT, p3); a.kT = lerp(a.kT ?? 0, SORMET_KEVYT, p3); }   // kädet portaalla: sormet kevyesti koukussa (ei nyrkki, ei jäykät suorat)
   const F = V.f, fPalm = F.palm(t), fFore = F.fore(t), fSl = F.slide(t), fTA = F.tA(t), fTB = F.tB(t), fH = F.hands(t);
   const bow = a;                                                  // kumartunut kantapääasento
   // otsa oveen: nousee polvilleen ja nojaa eteen
-  const nojaa = fFore * (1 - fSl);
+  const nojaa = Math.max(fFore, fPalm) * (1 - fSl);   // kurottaa oveen vartalo edellä (ei suoralla kädellä kantapäiltä)
   if (nojaa > 0) {
     const lean = { ...ASENNOT.polvillaan, s1: 26, s2: 46, kaula: 26, paa: 30, olat: 0.2 };
     a = sekoitaAsento(a, lean, 0.85 * nojaa);
   }
   // käsi: kämmen oveen (palm), liukuu alas (slide)
   const ovea = fPalm * (1 - fSl);
-  if (fPalm > 0) {
-    const vTp = [lerp(a.vT[0], lerp(112, 98, fFore), fPalm), lerp(a.vT[1], lerp(8, 64, fFore), fPalm), lerp(a.vT[2], 0, fPalm)];
-    a.vT = [lerp(vTp[0], 38, fSl), lerp(vTp[1], 14, fSl), vTp[2]]; a.kT = lerp(a.kT ?? 1, 4, ovea); a.ikT = [0, 0, 0, 0];
+  if (fPalm > 0) {   // kämmen litteänä oven lehteen (rigin kammenPintaan), sitten käsi valuu alas (FK) kun se liukuu
+    const pinta = TOIMINNOT.kammenPintaan(fPalm, OP, { kasi: 'T', normaali: 'vaaka', suunta: -1, pohja: a });
+    const valuu = { ...a, vT: [38, 14, 0], kT: 4, ikT: [0, 0, 0, 0] };
+    a = sekoitaAsento(pinta, valuu, fSl);
   }
   // vajoaminen (h5): polvet pettävät, hän valuu oven viertä alas samaan suuntaan katsoen (ei käännöstä); käsi laahaa ovea pitkin
   a.selin = 0;
@@ -528,6 +532,13 @@ function ovenKohde(K, t, V) {
   return { x: (pd[0] - ph[0]) / Hs, y: (ph[1] - pd[1]) / Hs, ang: lerp(150, 125, slide) };
 }
 
+// kortin talon (T4) oven pinta hahmon koordinaateissa (pään mittoja hahmon origosta): kämmenen kohde oven lehdellä, liukuu alas (slide)
+function ovi4Kohde(K, t, V) {
+  const ph = K.nakyma(V.xH(t), GROUND, HAHMO.D), Hs = (HK / 7.5) * ph[2], sl = V.f.slide(t);
+  const pd = K.nakyma(lerp(1376, 1392, sl), VR - KIVI - 150 * lerp(0.3, 0.12, sl), 1.0);
+  return [(pd[0] - ph[0]) / Hs, (ph[1] - pd[1]) / Hs];
+}
+
 function piirra(K, t, S, V) {
   const cam = kamera(t, S, V);
   lumisade(K, t, V);
@@ -544,7 +555,7 @@ function piirra(K, t, S, V) {
   const lahi = clamp((cam.zoom - 2.6) / 2.2, 0, 1);
   const w = clamp(0.5 * (0.3 + 0.5 * V.taso(t)) - 0.5 * clamp(V.nopeus(t) / 2.0, 0, 1.2), -1, 1);   // tuuli (sama kanava kuin lumi, lippu, savu: oikealle) miinus kävelyn vastatuuli
   T.hahmo = {
-    x: V.xH(t), y: GROUND, D: HAHMO.D, korkeus: HK, suunta: V.dir(t), asento: asento(t, V, S, ovenKohde(K, t, V)),
+    x: V.xH(t), y: GROUND, D: HAHMO.D, korkeus: HK, suunta: V.dir(t), asento: asento(t, V, S, ovenKohde(K, t, V), ovi4Kohde(K, t, V)),
     kontakti: 0,                                    // ei tummaa ellipsiä jalkojen alle (13b): varjo vain nimetystä valonlähteestä (kuu / lyhty) heittovarjona
     korttiKuva: korttiKuvaKehoon({ valittu: 0, kaydyt: [1, 2, 3, 4, 5, 6, 7], kuluma: 0.7, vari: 'talvi' }),
     tuuli: w, tuuliTukka: w, tuuliHelma: w, tuuliEdesta: 0,

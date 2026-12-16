@@ -538,10 +538,15 @@ function heroAsento(t, V, S, kt, opt = {}) {
   }
   // suojaa kasvoja kädellä puuskassa (f_007, f_010, f_011); loikka kurottaen f_007:n jälkeen
   const sh = Math.max(win(f[1] - 0.45, f[1] + 0.05, f[1] + 0.5, f[1] + 1.2, t), win(f[4] - 0.45, f[4] + 0.05, f[4] + 0.6, f[4] + 1.3, t), win(f[5] - 0.4, f[5] + 0.1, f[5] + 0.5, f[5] + 1.1, t)) * (1 - kn);
-  if (sh > 0.001) { a.ikT = [0.95, 6.4, 35, clamp(sh, 0, 1)]; a.kT = 1; a.paa += 5 * sh;
-    a.vT = a.vT.map((v, i) => lerp(v, [75, 105, 0][i], sh));   // FK-käsivarsi kulkee samaan suuntaan kuin IK-kohde: kyynärpää ei pyyhkäise välissä
+  if (sh > 0.001) {   // puuska horjauttaa: kaukokäsi lentää sivulle tasapainoksi (rigin kadetLevalle, vain kaukokäsi; kämmen alas), ei niskalla eikä korvalla
+    const lv = sekoitaAsento(a, TOIMINNOT.kadetLevalle(1, { pohja: a }), clamp(sh, 0, 1));
+    for (const k of ['vT', 'kT', 'kmT', 'kPeiliT', 'kKiertoT']) if (lv[k] !== undefined) a[k] = lv[k];
+    a.paa += 5 * sh;
   }
   a.s1 += 10 * win(f[1] + 0.1, f[1] + 0.35, f[1] + 0.6, f[1] + 0.95, t);
+  // kortti on livahtanut pois (f_011 jälkeen -> subito_p_004): tyhjät kämmenet ylös rinnan edessä (rigin kammenet), ei elottomia käsiä; kurotus (p_004) ottaa vallan
+  { const ty = win(f[5] + 1.0, f[5] + 1.6, p[2] - 0.15, p[2] + 0.45, t) * (1 - knP);
+    if (ty > 0.001 && !opt.ohitaReach) { const kp = TOIMINNOT.kammenet(1, { pohja: a }); a = { ...sekoitaAsento(a, kp, ty), ilme: a.ilme }; } }
   // puuska 5: horjahdus
   a.lx -= 0.35 * g[4];
   // käännös vaiheittain: vartalo ja pää kääntyvät selin-asennon kautta, suunta vaihtuu selin kohdalla (f_007 + 1.3 .. 1.8)

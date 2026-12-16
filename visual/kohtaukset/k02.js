@@ -66,7 +66,7 @@
 // VALO (13b): aurinko matalalla vasemmalla horisontin yllä (kuvassa ~ x 520, y 505; kohti [-0.85,-0.45]) = VASTAVALO; heitto [0.45,0.22] eli varjot
 // lankeavat oikealle ja katsojaa kohti. Hahmo, pyörä, tolppa ja vene heittävät varjon K.heittoVarjolla; pyörä on tumma + reunavalo vasemmalla.
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, sekoitaAsento, piirraPyora } from '../keho.js';
+import { ASENNOT, TOIMINNOT, PYORA, sekoitaAsento, piirraPyora } from '../keho.js';
 import { korttiKuvaKehoon } from './kortti_esine.js';
 const IHO = '#E7B592', IHO_V = '#C48E6D', HIHA = '#3F6AA6', HIHA_V = '#2C4C80';
 
@@ -407,18 +407,23 @@ function piirra(K, t, S, V) {
     const w = (d) => 0.3 + 0.6 * V.tuuliH(t - d);
     const isku6 = en(Q.b6, 0.1, 0.6);
     K.valo.reuna = 0.55 + 0.35 * en(Q.ask, 0.35, 1.5);
-    let pose = { ...ASENNOT.tuulessa, paino, nousu, lasku };
+    let pose = { ...ASENNOT.tuulessa, vT: [2, 26, 4], kE: 0.5, kT: 0.4, paino, nousu, lasku };   // rennot, puoliksi koukussa sormet ja pehmeä kaukokyynärpää (rigin seisoo-asennon 0,35 tienoilla)
     const nauru = S.ennakoi([V.roiske.t], t, { ennen: 0.05, jalkeen: 2.6, muoto: 'kosini' });
     const nytk = V.naurunIskut.length ? S.ennakoi(V.naurunIskut, t, { ennen: 0.12, jalkeen: 0.4, muoto: 'kosini' }) : 0;
     const aukeaa = clamp((V.taso(t) - 0.45) / 0.35, 0, 1) * smooth(V.tLoppu + 0.5, V.tLoppu + 2.5, t) * (1 - smooth(V.roiske.t - 0.4, V.roiske.t + 0.2, t));
     const nojaa = smooth(V.tC - 0.3, V.tC + 1.0, t) * (1 - smooth(V.roiske.t - 0.2, V.roiske.t + 0.8, t));
-    if (aukeaa > 0.001) pose = sekoitaAsento(pose, TOIMINNOT.tasapaino(1, { kallistus: 0.5 * nojaa }), 0.55 * aukeaa);
+    if (aukeaa > 0.001) {
+      const ennen = pose;
+      pose = sekoitaAsento(pose, TOIMINNOT.tasapaino(1, { kallistus: 0.5 * nojaa }), 0.55 * aukeaa);
+      // kaukokäsi ei suoristu tankoa kohti: pehmeä kyynärpää, rento käsi (aukeaminen näkyy lähikädessä ja kehossa)
+      pose.vT = [ennen.vT[0], Math.max(ennen.vT[1], 30), ennen.vT[2]]; pose.kT = 0.4; pose.jT = ennen.jT;
+    }
     // 16-23 s: tekoja, ei pysyvää asentoa: (a) käsi nousee silmille varjostamaan ja seuraa venettä (harmonia_vaihto_002), valuu hitaasti alas B_004:stä (2 s) eikä pysy paikallaan;
     // (b) vilkaisu olan yli (B_004, alla); (c) toinen käsi hakee repun hihnan (taso_askel_006) ja irtoaa; (d) katse seuraa venettä (vakionopeus) ja painonsiirto veden vaiheesta
     const sh = smooth(V.tVar.a, V.tVar.a + 1.0, t) * (1 - smooth(V.q.b4, V.q.b4 + 2.0, t));
-    if (sh > 0.001) pose = { ...pose, ikE: [0.78, 7.0 - 0.3 * smooth(V.tVar.a + 1.0, V.q.b4, t), 100, sh], kE: 0.5 };
+    if (sh > 0.001) pose = sekoitaAsento(pose, TOIMINNOT.kasiSilmille(1, { pohja: pose }), sh);   // tähystys rigin toiminnolla: kämmen otsalla, sormet sivulle
     const hi = smooth(V.tVar.askel, V.tVar.askel + 0.8, t) * (1 - smooth(V.tVar.askel + 1.1, V.tVar.askel + 2.0, t));
-    if (hi > 0.001) pose = { ...pose, ikT: [0.14, 5.75, 100, hi], kT: 2 };
+    if (hi > 0.001) pose = sekoitaAsento(pose, { ...pose, ikT: [0.14, 5.75, 100, 1], kT: 2 }, hi);   // hihna: nivelkaari
     const seuraa = smooth(V.tLoppu + 0.5, V.tLoppu + 8.5, t) * (1 - smooth(V.roiske.t - 0.5, V.roiske.t, t));
     pose.kaanto = (pose.kaanto ?? 0.62) + 0.07 * seuraa;
     pose.s1 = (pose.s1 ?? 0) + 2.5 * Math.sin(vaihe * 0.9) * smooth(V.tLoppu + 0.5, V.tLoppu + 2.5, t);
@@ -433,16 +438,25 @@ function piirra(K, t, S, V) {
     const kortinPito = { pito: [V.kortinIK[0], V.kortinIK[1], V.kortinIK[2]], kulma: 26 };
     if (t < V.tPano1[1]) pose = TOIMINNOT.korttiTaskuun({ ...pose, ikE: [0, 0, 0, 0] }, vPano1, { kulma: 26 });
     else if (t >= V.tOtto[0] && t < V.tPoc1 + 1.0) pose = TOIMINNOT.korttiTaskuun({ ...pose, ikE: [0, 0, 0, 0] }, t < V.tPano2[0] ? vOtto : vPano2, kortinPito);
+    // kortti katselussa kallistuu hänen katseensa suuntaan (kuva kohti häntä, ei kohti katsojaa): kierto ramppaa korttiTaskuun-vaiheiden välissä
+    const kKatse = smooth(V.tOtto[1], V.tOtto[1] + 0.6, t) * (1 - smooth(V.tPano2[0] - 0.6, V.tPano2[0], t));
+    if (kKatse > 0.001 && pose.kortti) pose = { ...pose, korttiKierto: (pose.korttiKierto || 0) + 38 * kKatse };
     // huitominen veneelle: käsi ylhäällä heiluu iskujen tahtiin, laskee 1a:ssa
     const vw = 1 - smooth(V.tStop - 0.6, V.tStop + 0.6, t);
     const hw = vw * smooth(V.tPano1[1], V.tPano1[1] + 0.8, t);   // huitominen alkaa vasta kun kortti on taskussa (paateema_0.alku + 1.2 s)
     if (vw > 0.001) pose = { ...pose, ilme: 'paatos' };
-    if (hw > 0.001) pose = { ...pose, ikE: [0.9 + 0.8 * Math.sin(Math.PI * V.fas(t)), 7.6, 95, hw], kE: 0.4 };
+    if (hw > 0.001) pose = sekoitaAsento(pose, { ...pose, ikE: [0.9 + 0.8 * Math.sin(Math.PI * V.fas(t)), 7.6, 95, 1], kE: 0.4 }, hw);   // nivelkaari: käsi laskee yhtenä kaarena
     if (nauru > 0.02) {
       const A0 = ASENNOT.laulaa.ilme;
       pose = { ...pose, ilme: { ...A0, luomiAukko: lerp(0.6, 0.12, nauru), alaluomiJannitys: 0.8 * nauru, poskiJannitys: 0.9 * nauru, suuAukko: 1.0 * nauru, suuLeveys: 1.0 * nauru,
         suuKaari: 1.0 * nauru, ylahuuliNosto: 0.8 * nauru, leukaAlas: 0.3 * nauru, kulmaSisa: -0.05, kulmaUlko: 0.15 * nauru, katseY: 0, kulmaKurtistus: 0 },
         paa: pose.paa - 16 * nauru - 6 * nytk, kaula: pose.kaula - 5 * nauru, olat: (pose.olat || 0) + 0.2 * nytk * nauru };
+    }
+    // vapaa kaukokäsi pitää pyörän tangosta kiinni (otepiste tangon pinnalla) kunnes käsivarret aukeavat tuuleen; irtoaa nivelkaarella
+    const gT = smooth(V.tPano1[1], V.tPano1[1] + 1.0, t) * (1 - smooth(V.tLoppu + 0.3, V.tLoppu + 1.6, t));
+    if (gT > 0.001) {
+      const b = pyoraTieto(), Hf = Hh * pk / 7.5, gx = b.x - 0.8 * b.Hp, gy = b.y - 4.7 * b.Hp;
+      pose = sekoitaAsento(pose, { ...pose, ikT: [(px - gx) / Hf, (py - gy) / Hf, 84, 1], kT: 2 }, gT);
     }
     // loppu: hän kääntyy pyörään päin ja tarttuu tankoon rigin kädellä (cresc_aalto_004.alku .. aksentti_B_006): ote lasketaan pyörän kahvasta
     const ote = smooth(V.tGrab, V.tOte - 0.3, t), kiinni = smooth(V.tOte - 0.3, V.tOte + 0.05, t);
@@ -451,6 +465,8 @@ function piirra(K, t, S, V) {
       pose = { ...pose, ikE: [(px - gx) / Hf, (py - gy) / Hf, 84, ote], kE: 4.6 * kiinni, kaanto: (pose.kaanto ?? 0.62) + 0.12 * ote,
         paa: pose.paa + 9 * ote, kaula: (pose.kaula || 0) + 4 * ote, ilme: { ...pose.ilme, katseY: 0.5 * ote } };
     }
+    // 1c:n lasku-muunnin suoristaa kyynärpäät (lerp -> 3): kompensoidaan, jotta vapaa kaukokäsi jää pehmeästi koukkuun (ei lukittua kyynärpäätä, sääntö 19b d)
+    if (lasku > 0.001 && lasku < 0.85 && !(pose.ikT && pose.ikT[3] > 0)) pose = { ...pose, vT: [pose.vT[0], Math.max(pose.vT[1], (28 - 3 * lasku) / (1 - lasku)), pose.vT[2]] };
     pose = { ...pose, korttiKuva: korttiKuvaKehoon({ valittu: 1 }) };
     K.hahmo(c, { x: px, y: py, korkeus: Hh * pk, suunta: -1, asento: pose, tuuli: w(0), tuuliHelma: Math.min(1, w(0.55) + 0.5 * isku6), tuuliTukka: Math.min(1, w(0.2) + 0.4 * isku6),
       varjoLeike: kansiLeikeEkr });

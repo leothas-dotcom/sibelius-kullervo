@@ -261,6 +261,9 @@ function asento(t, V) {
     if (hold) { const p = sin(sw * 1.9); a = { ...a, ly: a.ly + 0.16 * p, s1: a.s1 + 7 * p, vE: [14 + 12 * p, 8, 0], vT: [26 - 12 * p, 12, 0] }; }
     if (r1 > 0 && r1 < 1) { a.vE = [26 + 30 * pu1, 8 + 10 * pu1, 0]; a.vT = [34 + 34 * pu1, 10, 0]; }
     if (r2 > 0 && r2 < 1) { a.vE = [-24 * st2 + 14, 24, 0]; a.vT = [30 * st2 + 20, 20, 0]; } }
+  // aihe_F_3 (täysi asento): kädet nyrkkiin, kyynärpäät koukussa rinnan korkeudelle (rigin nyrkit), ei suorina roikkuen; korkeus keinuu tuulikanavan (tuuliV) tahdissa
+  { const wn = sm01((t - (V.F[2].alku - 1.0)) / 1.2);
+    if (wn > 0.001) { const sw = V.tuuliV.paikka(t); a = TOIMINNOT.nyrkit(wn, { pohja: a, korkeus: clamp(0.5 + 0.12 * sin(sw * 0.8 + 0.5), 0, 1) }); } }
   // ilme
   let il = ilmeOlio(a.ilme);
   // ilmeen kaari: ponnistus (kahlaus) -> uupumus (fermaatti_032 .. kaato) -> suru (polvillaan) -> uupumus (polvilla ennen nousua) -> uhma (aihe_F_1..2, nousu 1..2)
@@ -285,6 +288,12 @@ function asento(t, V) {
   a.ilme = il;
   // jalat osuvat rinteen pintaan: nilkan korkeus = rinteen korkeus jalan kohdalla suhteessa vartalon kohtaan (kaikki asennot)
   { const xx = V.xb(t), g = lakiY(xx); for (const k of ['jE', 'jT']) { const j = a[k]; a[k] = [j[0], j[1] + (g - lakiY(xx - j[0] * PH)) / PH, ...j.slice(2)]; } }
+  // kädet rigin kadetPolvilla-toiminnolla (kämmenet reisillä, työntävät): (1) kahlatessa lumessa kädet reisillä, kaato (subito_f_022) vie ne pois;
+  // (2) polvilla ennen nousua ja nousussa 1 (tCrawl1 .. aihe_F_2.alku) kädet polvilla/reisillä tukena, ei ojossa ilmassa
+  { const wW = (1 - sm01((t - V.tK) / 1.0)) * sm01((t - V.t0) / 0.8);
+    const wK = sm01((t - V.tCrawl1) / 0.9) * (1 - smooth(V.F[1].alku - 1.2, V.F[1].alku, t));
+    const wh = max(wW, wK);
+    if (wh > 0.001) a = TOIMINNOT.kadetPolvilla(wh, { pohja: a }); }
   return a;
 }
 

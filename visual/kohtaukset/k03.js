@@ -563,16 +563,15 @@ function piirra(K, t, S, V) {
       vieressa = { ...g, kortti: kt.kortti, korttiKulma: kt.korttiKulma, korttiKierto: kt.korttiKierto, korttiKuva: korttiKuvaKehoon({ valittu: 2 }), zE: kt.zE };
     }
     vieressa.paa = (vieressa.paa ?? 0) + paaMel * (1 - korttiPaino);
-    // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan). Kyynärpää ULKONA (Niko P36): olkavarsi nousee eteen vaakaan, kyynärvarsi taittuu takaisin otsalle,
-    // lattea käsi kulmakarvojen päällä. Kulmat suoraan (ei IK:ta, jonka kyynärpää taipuu aina alas kasvojen eteen).
-    const OTSA_VE = [215, -100, -20];
-
+    // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan): rigin kasiSilmille (käsi lippana kulmakarvalla, sormet sivulle); kaukokäsi pysyy tangolla
     if (otsa > 0.001) {
-      const o = { ...ASENNOT.seisoo, ...tangolla, ikE: [0.62, 7.12, 78, 0], vE: OTSA_VE, kE: 5 * smooth(0.6, 1.0, otsa) / Math.max(otsa, 0.001), kaanto: 0.66, paa: 4, kaula: 10, ilme: ilmeMix('lepo', 'paatos', 0.6) };
-      vieressa = sekoitaAsento(vieressa, { ...o, ikT: GRIP_T }, otsa);
+      vieressa = TOIMINNOT.kasiSilmille(otsa, { pohja: vieressa });
     }
     // --- asento: pyörän päällä ---
-    const ajaa = TOIMINNOT.pyoraily(kierros, { irti });
+    // kädet irti tangosta: lähikäsi ensin, kaukokäsi 0,4 s myöhemmin (rigin pyoraily-irti, pehmeät kyynärpäät); T-vartalo ja kaukokäden kentät otetaan myöhemmästä
+    const irtiE = smooth(V.k5.t - 1.4, V.k5.t - 0.4, t) * (1 - smooth(V.dim6.alku - 1.3, V.dim6.alku - 0.1, t));   // lähikäsi palaa tangolle ensin
+    const ajaa = TOIMINNOT.pyoraily(kierros, { irti: irtiE });
+    { const irtiT = smooth(V.k5.t - 1.0, V.k5.t, t) * (1 - smooth(V.dim6.alku - 0.7, V.dim6.alku + 0.5, t)); const aT = TOIMINNOT.pyoraily(kierros, { irti: irtiT }); ajaa.ikT = aT.ikT; ajaa.vT = aT.vT; ajaa.kT = aT.kT; ajaa.kPeiliT = aT.kPeiliT; }
     const poljinFaasi = Math.sin(2 * Math.PI * kierros);
     ajaa.lx += 1.0 * seisten - 0.3 * jarru;
     ajaa.ly = lerp(ajaa.ly, 4.75, seisten);   // hartiat ylös: lantio kantaa polvet suorina alimmassa kohdassa, pomppaa jalkojen mukana
@@ -589,10 +588,6 @@ function piirra(K, t, S, V) {
       il.suuKaari = lerp(il.suuKaari, -0.05, huuto); il.luomiAukko = lerp(il.luomiAukko, 0.9, huuto); il.kulmaSisa = lerp(il.kulmaSisa, 0.3, huuto);
       ajaa.ilme = il;
     }
-    if (irti > 0.001) { ajaa.vT = [lerp(ajaa.vT[0], 80, irti), lerp(ajaa.vT[1], 8, irti), ajaa.vT[2]]; ajaa.vE = [lerp(ajaa.vE[0], -96, irti), lerp(ajaa.vE[1], 18, irti), ajaa.vE[2]];
-      // molemmat kämmenet ALASPÄIN (Niko P35): latteat kädet (muoto 5) nähdään hieman ylhäältä kämmenselän puolelta, peukalo lähempänä katsojaa = alareunassa.
-      // Kaukokäsi (T) peilataan (peukalo ylhäältä alas), kumpikin litistetään 0,6:een (matala katselukulma).
-      ajaa.kE = lerp(ajaa.kE ?? 0, 5, irti); ajaa.kT = lerp(ajaa.kT ?? 0, 5, irti); ajaa.kPeiliE = 0.295 * irti; ajaa.kPeiliT = 0.705 * irti; }
     let asento = m < 0.001 ? vieressa : m > 0.999 ? ajaa : sekoitaAsento(vieressa, ajaa, smooth(0.0, 1.0, m));
     asento = { ...asento, poljin: kierros };
 

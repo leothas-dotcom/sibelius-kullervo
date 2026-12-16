@@ -47,7 +47,8 @@
 //   poistuu katua pitkin täysin peitettynä (ei läpinäkyvyyttä), kamera vetäytyy, poissa kuvasta ennen hiljaisuus_013.loppua (tyhjää katua ~2 s) | trapetsi aksentti_B_258 .. X_P; tasanne_pp_003.loppu -0.45 .. hiljaisuus_013.loppu -1.0 |
 //   jäljet (kengän muotoiset) hänen paikkansa mukaan          | hänen x-paikkansa (katu.js jaljet), loppuvat häipymiskohtaan |
 //   kamera vetäytyy hitaasti leveäksi kuvaksi, ei reunusta   | aksentti_B_259 .. hiljaisuus_013.loppu                  | smoothstep, zoom logaritmisesti
-//   lapsen ikkuna jää palamaan (W5 ei sammu)                 | SAMMUMISJARJESTYS (katu.js)                             |
+//   lepäävät kädet: sormet puoliksi kiertyneet, kämmen reittä kohti; sormet liikkuvat hitaasti hengityksen mukana | hengitysaika (AT.tau, pysähtyy hiljaisuuksissa); vapautus subito_f_025 / aksentti_B_256 / subito_f_029 +1.1 .. +2.2 | smoothstep
+//   lapsen ikkuna jää palamaan (W5 ei sammu)                | SAMMUMISJARJESTYS (katu.js)                             |
 //   lumisade (sama kuin K20), liekit, lippu                  | orkesteri_aanekkyys (S.voima / S.pehmea), K20:n funktiot |
 import { teeKortti, clamp, lerp, smooth } from '../kortti.js';
 import { ASENNOT, kavely, sekoitaAsento, TOIMINNOT, kirjoitusRivit } from '../keho.js';
@@ -119,7 +120,8 @@ const E = {
 // ruumiin perusasennot: kirjoittaessa istuu suorassa, pää kumarassa (olkapäät ovat silloin taka-asennossa, kädet yltävät polvelle luonnollisesti)
 const KIRJ = { ...ISTUU, s1: 10, s2: 20, kaula: 26, paa: 50 };   // kumartuu polven yli: molemmat käsivarret laskeutuvat kortille ylhäältä (ei ristiin, ranne ei taitu; Niko P45)
 const YLOS = { ...ISTUU, s1: 9, s2: 18, kaula: 16, paa: -8 };
-const SEIS = { ...ASENNOT.seisoo, s1: 2, s2: 5, kaula: 12, paa: 14, olkaEteen: 0.12, istuinLaji: 'ei' };   // suora seisoma-asento
+const SEIS = { ...ASENNOT.seisoo, s1: 2, s2: 5, kaula: 12, paa: 14, olkaEteen: 0.12, istuinLaji: 'ei', vE: [-9, 15, 5], vT: [-15, 13, 5], kE: 0.4, kT: 0.4 };   // suora seisoma-asento; lepäävä käsi: kyynärpää pehmeästi koukussa, sormet puoliksi kiertyneet (saannot 19b d, g)
+const REN = 0.4, PEILI_E = 0.295, PEILI_T = 0.705;                // lepäävä käsi: sormet puoliksi kiertyneet, kämmen reittä kohti (keho.js kadetPolvilla: kPeili 0.295 / 0.705)
 
 // kortin ja kynän tilat (pään mittoja hahmon origosta)
 const KUL = 80, KUL_LAP = 75;   // sylissä pitävä käsi tukee korttia ALHAALTA (kämmen reidellä, sormet ylös-eteen), jotta kädet eivät ole päällekkäin (Niko P31)
@@ -232,7 +234,7 @@ function pose(t, V) {
   a.kaula += 6 * (e(V.H10.alku + 0.12 * hd, V.H10.alku + 0.3 * hd) * (1 - e(V.H10.alku + 0.6 * hd, V.H10.alku + 0.78 * hd)));
   { const p0 = 22, p1 = 16; if (a.paa > p0) a.paa = p0 + p1 * Math.tanh((a.paa - p0) / p1); }   // pään kumarrus pehmeästi rajattu 38 asteeseen: leuka ei painu huivin ja rinnan läpi (Niko P32)
   if (liike > 0) {
-    const w = { ...kavely((x - HAHMO.xPortaat) / (2 * ASKEL)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], paino: 0.3 };
+    const w = { ...kavely((x - HAHMO.xPortaat) / (2 * ASKEL)), istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], paino: 0.3, kPeiliE: PEILI_E, kPeiliT: PEILI_T };
     a = sekoitaAsento(a, w, liike * 0.85);
   }
   // ---- kädet ----
@@ -272,23 +274,34 @@ function pose(t, V) {
   }
   a.ikE = [Wn[0], Wn[1], angE, wE]; a.ikT = [Wt[0], Wt[1], angT, wT];
   // kun kädet laskeutuvat luukulta, ne rentoutuvat (muoto 0)
-  a.kE = lerp(lerp(a.kE, 2, nStand), 0, e(V.t029 + 1.1, V.t029 + 2.2)); a.kT = lerp(kT, 0, e(V.t029 + 0.5, V.t029 + 1.4));
+  a.kE = lerp(a.kE, 2, nStand); a.kT = kT;   // lepoon palautus alempana (relE, eRelT)
   a.kortti = meta.kortti ? 1 : 0; a.korttiKulma = kul; a.korttiKierto = akt.korttiKierto * (1 - nStand);
   a.korttiVapaa = akt.korttiVapaa * (1 - nStand); a.korttiO = akt.korttiO; a.korttiAx = akt.korttiAx; a.korttiSy = akt.korttiSy;
   a.kynaE = akt.kynaE; a.kynaMitta = akt.kynaMitta;
   a.zT = akt.zT > 5 ? akt.zT : 1;   // kaukokäsi kortin päällä kirjoittaessa; muuten vartalon takana
   a.zE = 9;
+  // lepäävät kädet (saannot 19b g): lähikäsi vapautuu kortista noustessa ja laskee luukulta; kaukokäsi on vapaa noustessa, kunnes se nostaa läppää, ja palaa luukun jälkeen
+  const eRelT = e(V.t029 + 0.5, V.t029 + 1.4);
+  const relE = e(V.t029 + 1.1, V.t029 + 2.2), relT = gStand * (1 - fFl * (1 - eRelT));
+  a.kE = lerp(a.kE, REN, relE); a.kT = lerp(a.kT, REN, eRelT);
+  // lähikäsi lepää sylissä K20:n lopusta (ISTUU.kPeiliE, rigin kadetPolvilla) kunnes käsi lähtee taskulle subito_f_025:ssä; kirjoittaessa ja kortti kädessä 0
+  a.kPeiliE = lerp((ISTUU.kPeiliE ?? 0) * (1 - e(V.t025, V.t025 + 0.4)), PEILI_E, relE); a.kPeiliT = lerp(a.kPeiliT ?? 0, PEILI_T, relT);
   // ---- kävelyn eleet ----
   // huivin veto (aksentti_B_257 .. subito_p_016): lähikäsi kaulalle
   const eH = e(V.tB257, V.tB257 + 0.5) * (1 - e(V.tP16 - 0.45, V.tP16));
   // puhaltaa käsiinsä (subito_f_030 .. cresc_aalto_058.loppu): molemmat kädet suulle
   const eB = e(V.t030, V.t030 + 0.6) * (1 - e(V.cresc58.loppu - 0.5, V.cresc58.loppu));
-  if (eH > 0) { a.ikE = [lerp(a.ikE[0], 0.6, eH), lerp(a.ikE[1], 5.6, eH), lerp(a.ikE[2], 150, eH), Math.max(a.ikE[3] * (1 - eH), 0) + eH]; a.kE = lerp(a.kE, 4, eH); }
+  // lepäävien sormien hidas liike: sormet kiertyvät ja aukeavat hengityksen mukana (hen = hengitysaika, pysähtyy hiljaisuuksissa); vain vapaat kädet
+  const elo = (1 - eH) * (1 - eB);
+  a.kE += 0.45 * (hen - 0.5) * relE * elo; a.kT += 0.45 * (hen - 0.5) * relT * elo;
+  if (eH > 0) { a.ikE = [lerp(a.ikE[0], 0.6, eH), lerp(a.ikE[1], 5.6, eH), lerp(a.ikE[2], 150, eH), Math.max(a.ikE[3] * (1 - eH), 0) + eH]; a.kE = lerp(a.kE, 4, eH); a.kPeiliE = lerp(a.kPeiliE, 0, eH); }
   if (eB > 0) {   // rigin yhteinen toiminto: molemmat kädet kuppina vastakkain suun edessä (subito_f_030); vaihe eB samoista cueista kuin ennen
     const ilmeV = a.ilme;
     a = TOIMINNOT.kadetSuulle(eB, { puhallus: true, lammitys: true, pohja: a });
     a.ilme = ilmeV;
   }
+  // keho.js muunna(): nousu (1b) vetää sormimuodon kohti avointa kättä (kE x (1 - nousu)); kompensoidaan, jotta lepäävä käsi pysyy puoliksi kiertyneenä eikä aukea jäykäksi kämmeneksi
+  { const qN = clamp(a.nousu || 0, 0, 0.75); if (qN > 0) { a.kE /= 1 - qN; a.kT /= 1 - qN; } }
   // katse: ikkunalle (hiljaisuus_011), olan yli (B_258), ylös (B_259)
   const eK = e(V.H11.alku - 0.2, V.H11.alku + 0.4) * (1 - e(V.t030, V.t030 + 0.6));
   const eV = e(V.tB258, V.tB258 + 0.7) * (1 - e(V.dim49.loppu - 0.8, V.dim49.loppu));

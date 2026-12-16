@@ -148,7 +148,9 @@ function valmistele(S) {
   for (const p of fis) { const l = urkuV[urkuV.length - 1]; if (l && p.alku - l[1] <= 7) l[1] = Math.max(l[1], p.loppu); else urkuV.push([p.alku, p.loppu]); }
   const urku = (t) => urkuV.reduce((m, [a, b]) => Math.max(m, smooth(a - 0.3, a + 1.8, t) * (1 - smooth(b, b + 2.5, t))), 0);
   const a4 = (S.ev.pitkat || []).filter((p) => p.midi === 69 && p.loppu > tA - 5 && p.alku < tLoppu + 2);
-  const pidetty = (t) => a4.reduce((m, p) => Math.max(m, smooth(p.alku, p.alku + 0.6, t) * (1 - smooth(p.loppu - 0.3, p.loppu + 0.2, t))), 0);
+  // pidetyn sävelen loppu ja seuraava fermaatti: kädet eivät romahda välissä, vaan pysyvät ylhäällä fermaatin alkuun (ennakko 0,3 s: pito päättyy vasta fermaatin jälkeen)
+  const a4Loppu = (p) => { const f = ferm.find((q) => q.alku >= p.loppu - 0.3 && q.alku - p.loppu < 0.6); return f ? f.alku + 0.3 : p.loppu; };
+  const pidetty = (t) => a4.reduce((m, p) => Math.max(m, smooth(p.alku, p.alku + 0.6, t) * (1 - smooth(a4Loppu(p) - 0.3, a4Loppu(p) + 0.2, t))), 0);
 
   // ---- viive (kaanon): puoli iskuväliä ----
   const viive = (t) => {
@@ -195,11 +197,16 @@ function valmistele(S) {
 function hahmoTila(S, V, t) {
   const { ff, sf, ferm, z4, zEnd, hv } = V;
   const kad = clamp(0.4 + 0.6 * Math.max(V.pidetty(t), V.ost(t) * 0.9, V.fe(t) * 0.8), 0, 1);
+  const paino0 = V.vasket(t);
   const kal = clamp(V.horj.paikka(t) * 0.55, -1, 1);
   const tp0 = TOIMINNOT.tasapaino(kad, { kallistus: 0 }), tp = TOIMINNOT.tasapaino(kad, { kallistus: kal });
   const lisaa = (k, a) => ({ lx: a.lx + tp.lx - tp0.lx, lk: a.lk + tp.lk - tp0.lk, s1: a.s1 + tp.s1 - tp0.s1, s2: a.s2 + tp.s2 - tp0.s2, kaula: a.kaula + tp.kaula - tp0.kaula, paa: a.paa + tp.paa - tp0.paa, kallistus: tp.kallistus });
-  const kasivarret = { vE: tp.vE, vT: tp.vT, kE: tp.kE, kT: tp.kT, olat: tp.olat };
-  const paino = V.vasket(t);
+  // punnitus: kyynärpäät joustavat ja ranteet seuraavat tasapainoa (tuuliV = jouset + äänekkyys, horj = subito-impulssit, paino = vaskien paino); vastakkaisvaiheessa
+  const pun = clamp(0.6 * V.tuuliV.paikka(t) + 0.8 * kal, -1, 1);
+  const kasivarret = {
+    vE: [tp.vE[0], tp.vE[1] + 10 + 9 * pun + 6 * paino0, tp.vE[2] + 7 * pun], vT: [tp.vT[0], tp.vT[1] + 12 - 9 * pun + 6 * paino0, tp.vT[2] - 7 * pun],
+    kE: tp.kE, kT: tp.kT, olat: tp.olat };
+  const paino = paino0;
   const fall = (tau) => (tau <= 0 ? 0 : 1 - Math.exp(-tau / 0.14) * (1 + tau / 0.14));
   const t4 = sf[4] - 0.1;   // putoaminen alkaa hieman ennen iskua: murtuma on näkyvissä iskun hetkellä
 
@@ -258,15 +265,17 @@ function hahmoTila(S, V, t) {
     // nouseminen: polviltaan seisomaan ja askel lankulle 6 (kortti kädessä)
     const nousu = smooth(V.bKortti - 0.35, V.bKortti + 0.3, t);
     // kortti on jo povitaskussa (käsikirjoitus 7.10): käsi painaa taskua, korttia ei näytetä (korttiTaskuun vaihe 0.58 = käsi taskulla, tyhjä)
-    const seisKortti = TOIMINNOT.korttiTaskuun({ ...ASENNOT.seisoo, vT: tp.vT, kT: tp.kT, olat: tp.olat }, 0.58);
+    // taskukäsi: vaihe 0.58 = käsi taskulla; kun kortti on taskussa ja jalka lähtee lankulle, tyhjä käsi palaa kävelyn asentoon (korttiTaskuun vaihe 0.58..1, bKortti .. tasoitus)
+    const kVaihe = 0.58 + 0.42 * smooth(V.bKortti, V.tasoitus, t);
+    const seisKortti = TOIMINNOT.korttiTaskuun({ ...ASENNOT.seisoo }, kVaihe);   // kaukokäsi roikkuu rennosti (ei levällä)
     const askelP = smooth(sf[5] - 0.5, sf[5], t);
     const vF = (4 + askelP) / 2;     // jalan laskeutuminen lankulle 6 iskulle (parillinen askel)
     const kavF = kavely(vF);
-    const seisoKav = sekoitaAsento(seisKortti, { ...kavF, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat }, smooth(sf[5] - 0.55, sf[5] - 0.2, t));
+    const seisoKav = sekoitaAsento(seisKortti, TOIMINNOT.korttiTaskuun(kavF, kVaihe), smooth(sf[5] - 0.55, sf[5] - 0.2, t));
     a = sekoitaAsento(kn, seisoKav, nousu);
-    if (t > sf[5]) {   // seuraava askel sileästi (jatkuu K11:een)
+    if (t > sf[5]) {   // seuraava askel sileästi (jatkuu K11:een): kädet kävelyn heilahduksessa, taskukäsi palaa
       const s2 = clamp((t - sf[5]) / Math.max(V.tasoitus - sf[5], 0.5), 0, 1), kav2 = kavely((5 + smooth(0, 1, s2)) / 2);
-      a = { ...kav2, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat };
+      a = TOIMINNOT.korttiTaskuun(kav2, kVaihe);
       zz = zEnd + smooth(0, 1, s2);
     } else {
       zz = zz + (V.bTasku ? 0.3 * smooth(V.bKortti - 0.2, sf[5] - 0.5, t) : 0);

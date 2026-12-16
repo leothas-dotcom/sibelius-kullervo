@@ -58,7 +58,7 @@
 //   (talvi/k16) savu ja ikkunan valo                            | ritardando_007                              | savu +0..4 s, valo +2..6 s
 //   (talvi/k16) lopussa taakse laajaksi                         | tasanne_028 .. loppu                        | integroitu eteneminen
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho, kavely, KEHOVARIT, piirraKasi as kehoKasi } from '../keho.js';
+import { ASENNOT, TOIMINNOT, luuranko, sekoitaAsento, piirraKeho, kavely, KEHOVARIT, piirraKasi as kehoKasi } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 
 const HOR = 500;
@@ -340,11 +340,13 @@ export function teeSauna(M) {
     // kädet polvilla; hiustenkuivaus fraasien välissä
     let ik = [1.12, 2.22, 78, 1], kE = 0; p.ikT = [0.95, 2.16, 78, 1];   // kädet polvilla
     const rW = V.huiskuW(t);
-    const g = lp * (1 - rW) * smooth(0.25, 0.55, V.nuotti(t) + 0.2);                  // vapaa käsi irti polvelta: korkeus = melodia_f0 (nuotti), vain laulun aikana
-    if (g > 0.001) { ik = mix4(ik, [1.05 + 0.05 * V.nuotti(t), 2.3 + 0.3 * V.nuotti(t) + 0.15 * ak, 80, 1], g); kE = 0; }   // käsi nousee polvelta rennosti melodian mukana (ei ojennettua kämmentä)
     p.s2 += 3 * pk * lp;
-    if (rW > 0.001) { const pl = V.huiskuP(t); ik = mix4(ik, [0.55 - 0.85 * pl, 4.8 + 0.1 * pl, 30 + 40 * pl, 1], rW); kE = 4 * rW; }
     p.ikE = ik; p.kE = kE;
+    if (rW > 0.001) {   // sforzato: lähikäsi nousee polvelta rintaan (kämmen rintaa vasten, kyynärpää koukussa), ei pään yli; rigin kammenPintaan
+      const SE = luuranko(p).SE;
+      const rinta = TOIMINNOT.kammenPintaan(1, [SE[0] + 0.5, SE[1] - 0.65], { normaali: 'vaaka', suunta: 1, pohja: p });
+      return sekoitaAsento(p, rinta, rW);
+    }
     return p;
   }
 
@@ -364,7 +366,7 @@ export function teeSauna(M) {
     const k0 = kehoK(0, 0, 1, p), hd = (f, u) => [k0.N[0] + k0.hf[0] * f + k0.hu[0] * u, k0.N[1] + k0.hf[1] * f + k0.hu[1] * u];
     const bench = [(V.xe - (GX + 30)) / H, (DECK - 2 - (BENTOP - 8)) / H, -115];
     const chE = [1.15, 4.75, 75], chT = [0.2, 4.6, 70];
-    const hE = hd(0.0, 0.2), hT = hd(-0.6, 0.25), drE = [1.0, 4.2, 70], drT = [0.45, 4.15, 70];
+    const hE = hd(0.0, 0.2), hT = hd(-0.6, 0.25), drE = [0.62, 4.0, 95], drT = [0.28, 3.95, 95];
     const hankE = [0.32 * rs * k0.hf[0] + 0.1 * rc * k0.hu[0], 0.32 * rs * k0.hf[1] + 0.1 * rc * k0.hu[1]];
     const mixv = (a, c, k) => a.map((x, i) => lerp(x, c[i], k));
     const sC = smooth(V.tGrab, V.tChest, t), sH = smooth(V.tUp0, V.tF6, t), sD = smooth(V.tDr0, V.tDr1, t);

@@ -186,7 +186,7 @@ function asento(V, S, t) {
   const km = TOIMINNOT.kammen(1), nosto = 1 - smooth(V.tDim - 0.1, V.tDim + 1.6, t);   // kämmenasento: K13:n kämmen, tuotuna lähemmäs rintaa
   a.ikE = [km.ikE[0] - 0.32 + (walk.lx - km.lx), km.ikE[1] + 0.12 + (walk.ly - km.ly), 94, nosto];
   const nyrkki = smooth(V.tCut + 0.08, V.tA41 + 0.06, t), laskuK = smooth(V.tDim, V.tDim + 0.9, t), pehme = smooth(V.tB134, V.tB134 + 1.2, t);
-  a.kE = lerp(lerp(lerp(4, 1, nyrkki), 0.55, laskuK), walk.kE, pehme);
+  a.kE = lerp(lerp(lerp(3, 1, nyrkki), 0.55, laskuK), walk.kE, pehme);
   // kantapääkoe: etujalka (T) ojentuu kannen reunan yli, hovaa jään yläpuolella ja lyö kantapään jäähän (S.ennakoi); jää on kannen alla deckLeft px
   const reach = smooth(V.tStop, V.tStop + 0.5, t), ext = smooth(V.tStop, V.tStop + 0.4, t) * (1 - smooth(V.tSh, V.tSh + 0.35, t));
   const lasku = Math.max(S.ennakoi(V.tap, t, TAP), smooth(V.tap[2], V.tap[2] + 0.05, t));
@@ -208,6 +208,10 @@ function asento(V, S, t) {
   const far = smooth(V.tKa45 - 0.1, V.tKa45 + 0.9, t);
   const h = V.hengitys(t);
   const horis = smooth(V.tDim, V.tDim + 0.9, t) * (1 - smooth(V.tStop - 1.0, V.tStop - 1.0 + 0.7, t));   // katse horisonttiin kotiin päin (halu)
+  // loppukävely (cresc_aalto_039 -> matala_askel_024): kädet heilahtavat koukistetuin kyynärpäin ja rennoin, avoimin sormin (peukalo näkyy), ei suorina laatikkonyrkkeinä
+  const loppu = smooth(V.c39.alku, V.tM24, t);
+  a.vE = [a.vE[0], a.vE[1] + 18 * loppu, a.vE[2]]; a.vT = [a.vT[0], a.vT[1] + 18 * loppu, a.vT[2]];
+  a.kE = lerp(a.kE, 0, loppu); a.kT = lerp(a.kT, 0, loppu);
   a.paa += 15 * look - 4 * eteen - 10 * far - 5 * horis;
   a.kaula += 6 * look - 4 * far;
   a.s2 += 2.4 * (h - 0.5) + 3 * ext;

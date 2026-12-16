@@ -447,7 +447,10 @@ function piirra(K, t, S, V) {
         s1: asento.s1 + 7 * vn * juoksu - 3 * env * (1 - w1), s2: asento.s2 + 4 * vn * juoksu };
     }
     if (seis > 0) {
-      const lev = { ...ASENNOT.leveasti, vE: [-50, tp.vE[1], tp.vE[2]], vT: [50, tp.vT[1], tp.vT[2]], kE: 5, kT: 5, kPeiliE: 0.295, kPeiliT: 0.705, paa: -9 - 26 * katse, kaula: -2 - 10 * katse, ilme: ilmeObj(asento.ilme) };
+      // päättävä ele (käsikirjoitus: hän jää, kaipuu): kämmenet auki ylös rinnan edessä (kammenet, jäljelle jäänyt tyhjä käsi), sitten hidas lasku loppua kohti (tLoppu)
+      const lasku = smooth(V.tStop + 1.2, V.tLoppu, t);
+      const pohjaL = { ...ASENNOT.leveasti, vE: ASENNOT.seisoo.vE, vT: ASENNOT.seisoo.vT, kE: ASENNOT.seisoo.kE, kT: ASENNOT.seisoo.kT, kPeiliE: 0, kPeiliT: 0, paa: -9 - 26 * katse, kaula: -2 - 10 * katse, ilme: ilmeObj(asento.ilme) };
+      const lev = { ...TOIMINNOT.kammenet(1 - 0.55 * lasku, { pohja: pohjaL }), ilme: ilmeObj(asento.ilme) };
       asento = sekoitaAsento(asento, lev, seis);
       asento.ilme = ilmeObj(asento.ilme);
     }

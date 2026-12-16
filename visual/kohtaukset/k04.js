@@ -303,6 +303,9 @@ function hahmo(t, S, V) {
   ilme = sekoitaIlme(ilme, ILMEET.ihmetys, 0.85 * jolt);
   a = { ...a, ilme, s1: a.s1 + 10 * nojaa * (1 - nouse), s2: a.s2 + 8 * nojaa * (1 - nouse), kallistus: (a.kallistus || 0) + 9 * uni,
     paa: a.paa + 15 * uni - 24 * jolt - 11 * ylos * (1 - nojaa) + 1.3 * keinu, olat: (a.olat || 0) + 0.05 * keinu };
+  // nousu: kädet laskeutuvat reisille (TOIMINNOT.kadetPolvilla, nykyinen asento pohjana): kämmen reittä vasten, sormet puoliksi koukussa (käden muoto 0.3 = rento, hieman nyrkkiä kohti); vartalon kulmat pysyvät kohtauksen omina
+  const kh = smooth(V.tUp0 - 0.3, V.tUp0 + 0.4, t);
+  if (kh > 0) { const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a }); Object.assign(kp, { kE: 0.3, kT: 0.3, kmE: [0.7, 0.3, 0, 0, 0, 0], kmT: [0.7, 0.3, 0, 0, 0, 0], s1: a.s1, s2: a.s2, kaula: a.kaula, paa: a.paa, kallistus: a.kallistus, olat: a.olat }); a = { ...sekoitaAsento(a, kp, kh), ilme: a.ilme }; }
   // kääntyminen: kaanto kiertyy 0.6 -> -0.62 (katse ja vartalo ovelle) nousun aikana; suunta vaihtuu vasta kun kierto on valmis (kuvat samannäköiset)
   const suunta = t < V.tFl ? -1 : 1;
   const dist = V.matka(t), w = smooth(V.tW0, V.tW0 + 0.6, t);
