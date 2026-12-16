@@ -284,11 +284,10 @@ function pose(t, V) {
   // puhaltaa käsiinsä (subito_f_030 .. cresc_aalto_058.loppu): molemmat kädet suulle
   const eB = e(V.t030, V.t030 + 0.6) * (1 - e(V.cresc58.loppu - 0.5, V.cresc58.loppu));
   if (eH > 0) { a.ikE = [lerp(a.ikE[0], 0.6, eH), lerp(a.ikE[1], 5.6, eH), lerp(a.ikE[2], 150, eH), Math.max(a.ikE[3] * (1 - eH), 0) + eH]; a.kE = lerp(a.kE, 4, eH); }
-  if (eB > 0) {
-    a.ikE = [lerp(a.ikE[0], 0.52, eB), lerp(a.ikE[1], 6.0, eB), lerp(a.ikE[2], 172, eB), Math.max(a.ikE[3] * (1 - eB), 0) + eB];
-    a.ikT = [lerp(a.ikT[0], 0.66, eB), lerp(a.ikT[1], 5.92, eB), lerp(a.ikT[2], 165, eB), Math.max(a.ikT[3] * (1 - eB), 0) + eB];
-    a.kE = lerp(a.kE, 4, eB); a.kT = lerp(a.kT, 4, eB);
-    a.paa += 8 * eB; a.s2 += 3 * eB;
+  if (eB > 0) {   // rigin yhteinen toiminto: molemmat kädet kuppina vastakkain suun edessä (subito_f_030); vaihe eB samoista cueista kuin ennen
+    const ilmeV = a.ilme;
+    a = TOIMINNOT.kadetSuulle(eB, { puhallus: true, lammitys: true, pohja: a });
+    a.ilme = ilmeV;
   }
   // katse: ikkunalle (hiljaisuus_011), olan yli (B_258), ylös (B_259)
   const eK = e(V.H11.alku - 0.2, V.H11.alku + 0.4) * (1 - e(V.t030, V.t030 + 0.6));

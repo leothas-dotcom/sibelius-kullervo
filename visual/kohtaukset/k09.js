@@ -374,9 +374,9 @@ function piirra(K, t, S, V) {
     a = { ...TOIMINNOT.korttiTaskuun(pa, vaihe), ilme: a.ilme, korttiKuva: korttiKuvaKehoon({ valittu: 5, kaydyt: [1, 2, 3, 4], kuluma: 0.45 }) };
     for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) a[k] = pa[k];
   }
-  // kuuntelee: lähikäsi nousee eteen kämmen auki (hys)
+  // kuuntelee: rigin TOIMINNOT.kasiKorvalle (lähikäsi kuppina korvan takana, pää kallistuu), vaihe = korvaW (cue-ajoista)
   const wKorva = clamp(V.korvaW(t), 0, 1);
-  if (wKorva > 0.001) { a = mixI(a, 'ikE', [0.55, 6.4, 60], wKorva); a = { ...a, kE: lerp(a.kE, 4, wKorva) }; }
+  if (wKorva > 0.001) { a = { ...TOIMINNOT.kasiKorvalle(wKorva, { pohja: a, kasi: 'E' }), ilme: a.ilme }; }
   // oksan raivaus: käsi oksan kärjessä
   for (const p of puskut) {
     if (p.w < 0.001) continue;

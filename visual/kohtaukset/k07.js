@@ -493,7 +493,7 @@ function piirra(K, t, S, V) {
     { const q = henk; a = { ...a, s1: a.s1 + q, s2: a.s2 - 9 * q, kaula: a.kaula - 8 * q, paa: a.paa - 14 * q, olkaEteen: (a.olkaEteen || 0) - 0.1 * q, olat: (a.olat || 0) - 0.04 * q,
       lx: a.lx + 0.16 * q, ly: a.ly + 0.06 * q }; }
     if (kLev > 0.5) a = { ...a, s1: a.s1 + 8 * huuto, s2: a.s2 + 14 * huuto - 40 * hk, kaula: a.kaula + 2 * huuto, paa: a.paa + 4 * huuto, lx: a.lx + 0.2 * huuto };
-    if (kadet > 0.001) a = { ...a, ikE: [0.5 + 0.1 * huuto, 6.0 - 0.1 * huuto, 95, kadet], ikT: [0.72 + 0.1 * huuto, 6.2 - 0.1 * huuto, 100, kadet], kE: lerp(a.kE, 4, kadet), kT: lerp(a.kT, 4, kadet) };
+    if (kadet > 0.001) { const ks = TOIMINNOT.kadetSuulle(kadet, { pohja: a }); a = { ...a, ...ks, ilme: a.ilme }; }   // rigin huutotorvi: kupit suun ympärille, vaihe = kadet (samat cuet)
     if (huuto > 0.01) a = { ...a, ilme: sekoitaIlme(typeof a.ilme === 'string' ? ILMEET[a.ilme] : a.ilme, HUUTO_ILME, huuto) };
     // katse alas tokkaan, nyökkäys kutakin poroa kohti iskun hetkellä, pään nykäys jokaisella viulun iskulla, katse aurinkoon
     const alas = smooth(V.ff.loppu + 0.5, V.poroT[0], t) * (1 - smooth(V.poroT[2] + 0.2, V.poroT[2] + 1.4, t));
