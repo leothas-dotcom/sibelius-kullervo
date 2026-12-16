@@ -92,7 +92,7 @@ function valmistele(S) {
   V.avaimet = [
     [tA, 960, 540, 1], [V.sis, 960, 540, 1], [V.b28, WX - 6, VR - 196, 5.6],
     [V.b29, WX - 6, VR - 196, 5.6], [V.c8, WX - 6, VR - 198, 5.7], [V.a4, WX + 10, VR - 196, 5.8],
-    [V.kis, WX + 20, VR - 196, 6.0], [V.dim7, 1090, 640, 1.55], [tL, 1095, 645, 1.5],
+    [V.kis, WX + 20, VR - 196, 6.0], [V.dim7 - 0.001, WX + 20, VR - 196, 6.0], [V.dim7, 1090, 640, 1.55], [tL, 1095, 645, 1.5],
   ];
   return V;
 }
@@ -196,7 +196,7 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.sisa; for (let k = -6; k <= 6; k++) { const x = WX + k * VAUNU.ik.vali; c.fillRect(x - 84, VAUNU.ik.y - 40, 168, VAUNU.ik.h + 80); }   // leveämpi kuin aukko: seinä rajaa, parallaksi ei paljasta reunaa
     c.fillStyle = '#4A4F57'; for (let k = -6; k <= 6; k++) { const x = WX + k * VAUNU.ik.vali + 44; c.fillRect(x - 10, VAUNU.ik.y + 40, 22, 80); }
   });
-  if (t < V.tDoor + 0.05) K.taso(1.01, (c) => K.hahmo(c, { x: st.x, y: VR - 70, korkeus: KH, suunta: st.suunta, asento: st.a, varjoAlfa: 0 }));
+  K.taso(1.01, (c) => K.hahmo(c, { x: st.x, y: VR - 70, korkeus: KH, suunta: st.suunta, asento: st.a, varjoAlfa: 0 }));
   // vastaantulevan junan kirkkaat ikkunat valaisevat hänet (aksentti_A_004): valokaistat samoissa x-kohdissa kuin ikkunat taustalla, oikealta vasemmalle
   if (u4 > -0.8 && u4 < 2.6) K.taso(1.005, (c) => {
     const ik = VAUNU.ik, yb = yS(1.15) - 10, kar = (x, y) => K.tasolle(K.nakyma(x, y, 1.0), 1.005);
@@ -284,10 +284,10 @@ function piirra(K, t, S, V) {
 // hänen tilansa: istuu ikkunassa -> ottaa kortin -> kääntää -> nukahtaa -> säpsähtää ja nappaa -> kortti taskuun -> nojaa -> nousee (kääntyy vaiheittain)
 // -> kävelee ovelle (askelen pituus = kuljettu matka, nopeus sileä) -> astuu ovesta laiturille samalla nopeudella ja samalla asennolla
 function hahmo(t, S, V) {
-  const nojaa = smooth(V.nojaa0, V.tUp0, t), nouse = smooth(V.tUp0, V.tUp1, t);
+  const nojaa = 0, nouse = 0;   // v6: hän istuu ikkunassa kohtauksen loppuun (ei nousua, ei nojausta, ei kävelyä)
   const vauhti = clamp(V.juna.vauhti(t), 0, 1.2);
-  const jolt = S.ennakoi([V.a4], t, { ennen: 0.12, jalkeen: 0.8 });                          // säpsähdys (A-aksentti)
-  const uni = smooth(V.c8, V.a4 - 0.3, t) * (1 - smooth(V.a4 - 0.12, V.a4 + 0.05, t));      // nukahtaminen, päättyy säpsähdykseen
+  const jolt = S.ennakoi([V.a4], t, { ennen: 0.25, jalkeen: 0.8 });                          // säpsähdys (yksi liike, nousu 0.25 s, lasku 0.8 s) (A-aksentti)
+  const uni = smooth(V.c8, V.a4 - 0.3, t) * (1 - smooth(V.a4 - 0.25, V.a4, t));      // nukahtaminen, päättyy säpsähdykseen
   const vaihe = smooth(V.b27, V.b28, t) * (1 - 0.5 * uni) * (1 - smooth(V.panoA, V.panoB, t));   // pää ja katse kortille (käsi ja kortti: korttiTaskuun alla)
   const uOtto = 1 - smooth(V.b27, V.b28, t), uPano = smooth(V.panoA, V.panoB, t);          // korttiTaskuun-vaihe: otto 1 -> 0 (B_027 .. B_028), pano 0 -> 1 (A_004+0.5 .. tahdin_alut)
   const uTasku = uOtto + uPano;
@@ -302,17 +302,17 @@ function hahmo(t, S, V) {
   let ilme = sekoitaIlme(a.ilme, ILMEET.uupumus, 0.8 * uni);
   ilme = sekoitaIlme(ilme, ILMEET.ihmetys, 0.85 * jolt);
   a = { ...a, ilme, s1: a.s1 + 10 * nojaa * (1 - nouse), s2: a.s2 + 8 * nojaa * (1 - nouse), kallistus: (a.kallistus || 0) + 9 * uni,
-    paa: a.paa + 15 * uni - 24 * jolt - 11 * ylos * (1 - nojaa) + 1.3 * keinu, olat: (a.olat || 0) + 0.05 * keinu };
+    paa: a.paa + 15 * uni - 24 * jolt - 11 * ylos * (1 - nojaa) , olat: (a.olat || 0) + 0.05 * keinu };
   // nousu: kädet laskeutuvat reisille (TOIMINNOT.kadetPolvilla, nykyinen asento pohjana): kämmen reittä vasten, sormet puoliksi koukussa (käden muoto 0.3 = rento, hieman nyrkkiä kohti); vartalon kulmat pysyvät kohtauksen omina
   const kh = smooth(V.tUp0 - 0.3, V.tUp0 + 0.4, t);
-  if (kh > 0) { const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a }); Object.assign(kp, { kE: 0.3, kT: 0.3, kmE: [0.7, 0.3, 0, 0, 0, 0], kmT: [0.7, 0.3, 0, 0, 0, 0], s1: a.s1, s2: a.s2, kaula: a.kaula, paa: a.paa, kallistus: a.kallistus, olat: a.olat }); a = { ...sekoitaAsento(a, kp, kh), ilme: a.ilme }; }
+  if (false && kh > 0) { const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a }); Object.assign(kp, { kE: 0.3, kT: 0.3, kmE: [0.7, 0.3, 0, 0, 0, 0], kmT: [0.7, 0.3, 0, 0, 0, 0], s1: a.s1, s2: a.s2, kaula: a.kaula, paa: a.paa, kallistus: a.kallistus, olat: a.olat }); a = { ...sekoitaAsento(a, kp, kh), ilme: a.ilme }; }
   // kääntyminen: kaanto kiertyy 0.6 -> -0.62 (katse ja vartalo ovelle) nousun aikana; suunta vaihtuu vasta kun kierto on valmis (kuvat samannäköiset)
-  const suunta = t < V.tFl ? -1 : 1;
+  const suunta = -1;
   const dist = V.matka(t), w = smooth(V.tW0, V.tW0 + 0.6, t);
   const kav = { ...kavely(dist / (2 * STEP_K)), kortti: 0 };
-  if (w > 0) a = { ...sekoitaAsento(a, kav, w), kortti: 0, ilme: a.ilme };
-  a.kaanto = suunta < 0 ? lerp(0.6, 0, smooth(V.tFl - 0.4, V.tFl, t)) : lerp(0, 0.62, smooth(V.tFl, V.tUp1, t));   // kiertyy etuasentoon, suunta vaihtuu siellä (ei peilausharppausta)
-  return { x: V.x0 + dist, a, suunta, dist };
+  if (false && w > 0) a = { ...sekoitaAsento(a, kav, w), kortti: 0, ilme: a.ilme };
+  a.kaanto = 0.6;   // kiertyy etuasentoon, suunta vaihtuu siellä (ei peilausharppausta)
+  return { x: V.x0, a, suunta, dist: 0 };
 }
 
 const kortti = teeKortti({

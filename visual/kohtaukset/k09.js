@@ -17,16 +17,15 @@
 //   höyhen leijuu alas, keinuu iskuittain      | dim_aalto_020.alku (laskeva dynamiikka = laskeva oboekuvio; PROXY, ei omaa cueta) | putoaminen: S.voima g:llä ja kitkalla, keinunta S.ev.iskut
 //   KERROS 3 BASSO JA URKUPISTE = MAA
 //   hän raivaa oksan (käsi + oksan jousi)      | aksentti_B-cuet kävelyn aikana (väh. 0.7 s välein)            | käsi 0.4 s ennen, oksa S.voima-jousi
-//   kävely loppuu kaatuneen rungon eteen       | aksentti_B_090 .. aksentti_B_091                              | smoothstep
-//   tarttuu runkoon, keila laskee runkoon      | aksentti_B_090 .. aksentti_B_091                              | –
-//   runko murtuu kahtia, säleet lentävät       | aksentti_A_027                                               | murtuma 0.12 s, säleet 0.9 s
-//   päästää irti: palat putoavat, lamppu hiipuu| fermaatti_017.alku .. fermaatti_018.alku (+1.2 s)            | putoaminen 0.7 s
+//   kävely loppuu (pysähtyy)                   | fermaatti_017.alku                                            | 0.5 s
+//   lamppu värähtää ja alkaa himmetä (paristo) | aksentti_A_027                                               | vaimeneva värähdys 0.18 s / 0.4 s, himmenee 20 % 0.8 s
+//   pysähtyy, katsoo ympärilleen, keila himmenee lähes pimeäksi | fermaatti_017.alku .. fermaatti_018.alku (+0.4 s) | pään kääntö 0.8 s, himmeneminen 80 %
 //   KERROS 4 SOITIN = KUKA LIIKKUU
 //   naava ja oksat heiluvat (jouset = maa)     | orkesteri_aanekkyys + jouset_arco (S.kanava), S.voima         | –
 //   kaksi valopistettä pimeässä (huilut, oboet)| aksentti_B_083.t (ohut tekstuuri alkaa), kirkkaus korkea + puupuhaltimet (S.pehmea) | sisään 0.8 s
 //   keilan kirkkaus (korkea = puhaltimet)      | korkea S.pehmea                                              | 0.2 / 1.0
 //   kortti povitaskuun (korttiTaskuun 0->1)    | cresc_kaari_004.alku + 0.1 s .. + 1.5 s                      | smoothstep 1.4 s
-//   otsalamppu syttyy                          | cresc_aalto_020.alku                                          | 0.25 s
+//   otsalamppu palaa alusta (ei syttymistä)    | –                                                             | kaiku-lampun alku: cresc_aalto_020.alku + TAU
 //   pysähtyy ja kuuntelee, jalka ilmassa; keila hiipuu ja palaa | fermaatti_013 / _014 / _015 / _016       | sin(pi u) fermaatin sisällä, 45 %
 //   kuuntelee: käsi korvalle                   | dim_aalto_018.alku .. fermaatti_013.loppu                     | 0.5 s sisään, 0.5 s ulos
 //   puolikuva kasvoista lampun kajossa         | fermaatti_013 ja fermaatti_016                                | 1.5 s sisään, 0.9 s ulos
@@ -93,7 +92,6 @@ function valmistele(S) {
   const tLamppu = S.cue('cresc_aalto_020').alku, tKuuntelu = S.cue('dim_aalto_018').alku;
   const ferm = ['fermaatti_013', 'fermaatti_014', 'fermaatti_015', 'fermaatti_016'].map((id) => S.cue(id));
   const tA26 = S.cue('aksentti_A_026').t, tA27 = S.cue('aksentti_A_027').t;
-  const tB90 = S.cue('aksentti_B_090').t, tB91 = S.cue('aksentti_B_091').t;
   const tB83 = S.cue('aksentti_B_083').t, tB84 = S.cue('aksentti_B_084').t;
   const tNosto = S.cue('korkea_askel_024').t, tHoyhen = S.cue('dim_aalto_020').alku;
   const f17 = S.cue('fermaatti_017').alku, f18 = S.cue('fermaatti_018').alku;
@@ -110,11 +108,11 @@ function valmistele(S) {
     for (const f of ferm) v = Math.max(v, smooth(f.alku - 0.2, f.alku + 0.3, t) * (1 - smooth(f.loppu - 0.3, f.loppu + 0.2, t)));
     v = Math.max(v, toistoW(t));
     v = Math.max(v, 1 - smooth(t0 + VILKAISU - 0.3, t0 + VILKAISU + 0.2, t));   // vilkaisu korttiin: seisoo
-    return Math.max(v, smooth(tB90, tB91, t));
+    return Math.max(v, smooth(f17 - 0.2, f17 + 0.3, t));   // fermaatti_017: hän pysähtyy ja katsoo ympärilleen
   };
   const eten = S.voima((t) => (0.2 + A(t)) * (1 - pys(t)), { massa: 1.2, kitka: 2 });
   const X = (t) => X0 + KM * (eten.paikka(t) - eten.paikka(t0));
-  const xG = X(tB91 + 2);
+  const xG = X(f17 + 0.5);
   const heilu = S.voima((t) => A(t) - 0.45 + 0.35 * S.kanava('jouset_arco', t), { massa: 2, kitka: 1.2, jousi: 1.5 });
   const kirkas = S.pehmea('korkea', 0.2, 1.0);
   const puup = S.pehmea('puupuhaltimet', 0.1, 1.5);
@@ -129,7 +127,7 @@ function valmistele(S) {
   const TAU = valit[valit.length >> 1];
   // oksan raivaus: aksentti_B-cuet kävelyn aikana, väh. 0.7 s välein
   const nostot = []; let ed = -9;
-  for (const ti of iskut) { if (ti >= tB90 - 0.1) break; if (pys(ti) > 0.3 || ti - ed < 0.7) continue; nostot.push(ti); ed = ti; }
+  for (const ti of iskut) { if (ti >= f17 - 0.1) break; if (pys(ti) > 0.3 || ti - ed < 0.7) continue; nostot.push(ti); ed = ti; }
   const oksat = nostot.map((ti, i) => ({
     ti, i, x: X(ti) + 2.45 * Hh,
     jousi: S.voima((t) => 6 * S.isku([ti], t, { nousu: 0.1, lasku: 0.25 }), { massa: 0.35, kitka: 1.4, jousi: 30 }),
@@ -155,7 +153,7 @@ function valmistele(S) {
   const polyT = [...S.cuet('pizz_ehdokas').map((c) => c.aika), ...evL('aksentit').filter((e) => vali(e.t) && e.voima01 >= 0.45).map((e) => e.t)]
     .filter(vali).sort((a, b) => a - b).filter((v, i, arr) => i === 0 || v - arr[i - 1] > 0.06);                                       // pölyhiukkanen syttyy keilassa
   const triJ = S.voima((t) => 5 * S.isku(triolit, t, { nousu: 0.1, lasku: 0.25 }), { massa: 0.35, kitka: 1.4, jousi: 30 });
-  return { pais, hiip, huiput, triolit, teemaAlut, korkeaAskeleet, polyT, triJ, iskuL: S.ev.iskut || [], t0, tLoppu, tLamppu, ferm, tA26, tA27, tB90, tB91, tB84, f17, f18, iskut, pys, X, xG, heilu, kirkas, puup, thPerus, TAU,
+  return { pais, hiip, huiput, triolit, teemaAlut, korkeaAskeleet, polyT, triJ, iskuL: S.ev.iskut || [], t0, tLoppu, tLamppu, ferm, tA26, tA27, tB84, f17, f18, iskut, pys, X, xG, heilu, kirkas, puup, thPerus, TAU,
     tR0, tR1, tahdit, toistoW, korvaW, nostot, oksat, tHoyhen, hoyhenPutoo, iskuVaihe };
 }
 
@@ -172,9 +170,6 @@ function kamera(t, S, V) {
   // pöllö: laajempi, jotta lento keilan läpi kameran yli näkyy
   const wO = smooth(V.tA26 - 1.4, V.tA26 - 0.3, t) * (1 - smooth(V.tA26 + 1.3, V.tA26 + 2.6, t));
   zoom = lz(zoom, 1.7, wO); y = lerp(y, G - H * 0.8, wO); px = lerp(px, x + 380, wO);
-  // runko: puolilähi
-  const wR = smooth(V.tB90 - 1.0, V.tB91, t);
-  zoom = lz(zoom, 3.2, wR); y = lerp(y, G - H * 0.62, wR); px = lerp(px, V.xG + 90, wR);
   return { x: px, y, zoom, kehys: 0 };
 }
 
@@ -262,17 +257,6 @@ function oksaPiirto(c, rx, ry, kx, ky, vari, naava, pit) {
   if (naava) { c.strokeStyle = naava; c.lineWidth = 1.6; for (let i = 0; i < 4; i++) { const u = 0.4 + 0.15 * i, bx = lerp(rx, kx, u), by = lerp(ry, ky, u) + 4; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + 3, by + pit * 1.2); c.stroke(); } }
 }
 
-// kaatunut runko: nojaa vasemmalla pystyrunkoon (A), oikealla tyvi maassa (B)
-const RUNKO_A = (V) => [V.xG - 1.3 * Hh, G - 6.4 * Hh], RUNKO_B = (V) => [V.xG + 4.6 * Hh, G - 0.25 * Hh];
-const MURTUMA = 0.36;   // murtumakohta A:sta B:hen (kättensä välissä)
-
-function rungonPalat(t, V) {
-  const A = RUNKO_A(V), B = RUNKO_B(V), M = [lerp(A[0], B[0], MURTUMA), lerp(A[1], B[1], MURTUMA)];
-  const murt = smooth(V.tA27 - 0.02, V.tA27 + 0.12, t), uP = clamp((t - V.f17) / PUTOAA, 0, 1), pud = uP * uP;
-  const k1 = 0.16 * murt + 0.9 * pud, k2 = -0.12 * murt - 0.55 * pud;
-  return { A, B, M, murt, k1, k2 };
-}
-
 // runkotasot (lista lasketaan kerran): [D, n, w, s]
 const TASOT = [[4, 26, 34, 5], [2.2, 18, 30, 9], [1.4, 12, 38, 13]].map(([D, n, w, s]) => {
   const lista = [];
@@ -317,16 +301,18 @@ function puskuriOb(w, h) {
 
 function piirra(K, t, S, V) {
   const x = V.X(t);
-  const lamppu = smooth(V.tLamppu, V.tLamppu + SYTTYY, t);
+  const lamppu = 1;   // lamppu on päässä ja palaa kohtauksen ensimmäisestä ruudusta (K08 hoitaa oton)
   // keilan kirkkaus: puhaltimet + fermaattien hiipuminen ja paluu + vilkku per sävel + hiipuminen irti päästäessä
   let himm = 0;
   for (const f of V.ferm) if (t > f.alku && t < f.loppu) himm = Math.max(himm, Math.sin(Math.PI * (t - f.alku) / (f.loppu - f.alku)));
   const vilkku = V.toistoW(t) * S.ennakoi(V.tahdit, t, { ennen: 0.05, jalkeen: 0.22, muoto: 'gauss' });
-  const hiipuu = smooth(V.f17, V.f18 + LAMPPU_HIIPUU, t);
+  // aksentti_A_027: lamppu värähtää (vaimeneva värähdys) ja alkaa himmetä (paristo); fermaatti_017..018: keila himmenee lähes pimeäksi
+  const uA = t - V.tA27, varahdys = uA > 0 ? Math.exp(-uA / 0.4) * 0.5 * (1 - Math.cos(2 * PI * uA / 0.18)) : 0;
+  const hiipuu = 0.2 * smooth(V.tA27, V.tA27 + 0.8, t) + 0.8 * smooth(V.f17, V.f18 + 0.4, t);
   // paisutus (leveneminen) ja hiipuminen (himmeneminen) omilla elementeillään (tapahtumat.paisutukset / hiipumiset)
   const pais = Math.max(...V.pais.map(([a1, h1]) => smooth(a1, h1, t) * (1 - smooth(h1, h1 + 1.0, t))), 0);
   const hiip = Math.max(...V.hiip.map(([a1, l1]) => smooth(a1, a1 + 0.8, t) * (1 - smooth(l1 - 0.8, l1, t))), 0);
-  const I = lamppu * (0.8 + 0.2 * V.kirkas(t)) * (1 - HIIPUU * himm) * (1 - 0.85 * vilkku) * (1 - 0.65 * hiipuu) * (1 - 0.3 * hiip);
+  const I = lamppu * (0.8 + 0.2 * V.kirkas(t)) * (1 - HIIPUU * himm) * (1 - 0.85 * vilkku) * (1 - 0.95 * hiipuu) * (1 - 0.5 * varahdys) * (1 - 0.3 * hiip);
   // vilkaisu korttiin (ruutu 5): kortti vain esineenä kädessä (käsikirjoitus 3.2a), keila laskeutuu vain loivasti
   const eC = 1 - smooth(V.t0 + VILKAISU - 0.5, V.t0 + VILKAISU, t);
   const heilu = clamp(V.heilu.paikka(t), -1, 1);
@@ -341,7 +327,6 @@ function piirra(K, t, S, V) {
   });
   // keilan suunta: vaaka kulkusuuntaan, iskut kääntävät sitä vähän (rungosta toiseen); lopullinen suunta lasketaan pään todellisesta asennosta (alla)
   let th = V.thPerus(t);
-  const kG = smooth(V.tB90, V.tB91, t) * (1 - smooth(V.f17, V.f18, t));
   const o = K.nakyma(x + 0.9 * Hh, G - 6.9 * Hh, 1);   // alustava kärki tähtäystä varten
   th += 0.14 * eC;
   // pöllö: oksalla keilan korkeudella; keila kohdistuu siihen iskussa
@@ -351,9 +336,6 @@ function piirra(K, t, S, V) {
   const oP = K.nakyma(OWL.x, OWL.y, OWL.D);
   const wO = smooth(V.tA26 - 0.6, V.tA26, t) * (1 - smooth(V.tA26 + 0.4, V.tA26 + 1.4, t));
   th = lerp(th, Math.atan2(oP[1] - o[1], oP[0] - o[0]), wO);
-  // runko: keila laskee rungolle, mutta loivasti (katto KULMA_MAX)
-  const Rk = rungonPalat(t, V), mP = K.nakyma(Rk.M[0], Rk.M[1], 1.01);
-  th = lerp(th, Math.min(Math.atan2(mP[1] - o[1], mP[0] - o[0]) + 0.08, KULMA_MAX), kG);
   // fermaatit: hän kuuntelee ja kääntää pään ja keilan kohti ääntä (kaiku-lamppu kaukana), sitten etsii hitaasti sivuttain; ei seiso jähmeänä
   for (const f of V.ferm) {
     const wf = smooth(f.alku, f.alku + 0.5, t) * (1 - smooth(f.loppu - 0.6, f.loppu, t)), u = (t - f.alku) / Math.max(f.loppu - f.alku, 0.5);
@@ -366,7 +348,7 @@ function piirra(K, t, S, V) {
   const pys = V.pys(t);
   const ilmeKavely = { ...ILMEET.paatos, katseY: -0.05, luomiAukko: 0.6 };
   // kävely -> seisoo, kun hän pysähtyy rungon eteen (aksentti_B_090..091); loppuun asti seisoo, ei jäädy kävelyasentoon
-  let a = { ...sekoitaAsento(kavely(v), ASENNOT.seisoo, smooth(V.tB90, V.tB91, t)), ilme: ilmeKavely };
+  let a = { ...sekoitaAsento(kavely(v), ASENNOT.seisoo, smooth(V.f17 - 0.2, V.f17 + 0.6, t)), ilme: ilmeKavely };
   // kortti rinnalla (ruutu 5), vilkaisu: lähikäsi kortilla IK:lla, katse kortissa
   // kortti povitaskuun: rigin TOIMINNOT.korttiTaskuun, vaihe 0 -> 1 (cresc_kaari_004.alku + 0.1 s .. + VILKAISU = 1.4 s); kortti pysyy kädessä, kunnes käsi on taskulla
   if (t < V.t0 + VILKAISU + 0.01) {
@@ -389,23 +371,15 @@ function piirra(K, t, S, V) {
   // pöllön lähtö: säpsähdys, käsi silmien eteen, pää taakse
   const sp = S.ennakoi([V.tA26], t, { ennen: 0.15, jalkeen: 1.2, muoto: 'pehmea' });
   if (sp > 0.001) { a = mixI(a, 'ikE', [1.15, 6.7, 100], sp); a = { ...a, kE: lerp(a.kE, 4, sp), s1: a.s1 - 6 * sp, s2: a.s2 - 4 * sp }; }
-  // runkoon tarttuminen
-  if (kG > 0.001) {
-    const R = Rk;
-    const yL = (xx) => R.A[1] + (R.B[1] - R.A[1]) * (xx - R.A[0]) / (R.B[0] - R.A[0]);
-    const ote = (dx) => [dx, (G - yL(x + dx * Hh)) / Hh];
-    const jannite = smooth(V.tB91, V.tA27, t) * (1 - smooth(V.tA27, V.tA27 + 0.4, t));
-    const [eX, eY] = ote(1.15), [tX, tY] = ote(0.5);
-    const tart = { ...ASENNOT.tarttuu, oksa: 0, ikE: [eX, eY + 0.1 * R.murt, 112, 1], ikT: [tX, tY, 112, 1], s1: ASENNOT.tarttuu.s1 + 6 * jannite, kortti: 0 };
-    a = sekoitaAsento(a, tart, kG);
-  }
   // ilme: kävely -> kuuntelee (pysähdys) -> hämmästys (pöllö) -> uhma/raivo (runko)
-  let ilme = sekoitaKasvot(ilmeKavely, sekoitaKasvot(ILMEET.paatos, ILMEET.ihmetys, 0.45), pys * (1 - kG));
+  let ilme = sekoitaKasvot(ilmeKavely, sekoitaKasvot(ILMEET.paatos, ILMEET.ihmetys, 0.45), pys);
   ilme = sekoitaKasvot(ilme, ILMEET.ihmetys, 0.8 * sp);
-  ilme = sekoitaKasvot(ilme, sekoitaKasvot(ILMEET.uhma, ILMEET.raivo, smooth(V.tB91, V.tA27, t) * (1 - smooth(V.tA27, V.tA27 + 0.4, t))), kG);
+  ilme = sekoitaKasvot(ilme, sekoitaKasvot(ILMEET.orpo, ILMEET.ihmetys, 0.3), smooth(V.f17 - 0.7, V.f17, t));   // fermaatti_017: eksyneen ilme ennen pysähdystä
   if (eC > 0.001) ilme = { ...sekoitaKasvot(ilme, { ...ILMEET.lepo, luomiAukko: 0.4, katseY: 0.6, kulmaSisa: 0.35, suuKaari: -0.1 }, eC) };
   ilme = sekoitaKasvot(ilme, ILMEET.tyhja, smooth(V.f18, V.f18 + 0.8, t));
-  a = { ...a, ilme, lasku: 0.9 * smooth(V.f18, V.f18 + 1.0, t), paa: (a.paa || 0) + paaKulma - 9 * sp };   // fermaatti_018: kädet laskeutuvat, seisoo
+  // fermaatti_017..018: hän katsoo ympärilleen (pään kääntö kohti katsojaa, sitten eteen pimeään, takaisin); keila seuraa päätä
+  const kaH = -0.45 * smooth(V.f17, V.f17 + 0.8, t) * (1 - smooth(V.f17 + 0.9, V.f17 + 1.6, t)) + 0.2 * smooth(V.f17 + 0.9, V.f17 + 1.6, t) * (1 - smooth(V.f18 + 0.2, V.f18 + 0.9, t));
+  a = { ...a, kaanto: (a.kaanto ?? 0.6) + kaH, ilme, lasku: 0.9 * smooth(V.f18, V.f18 + 1.0, t), paa: (a.paa || 0) + paaKulma - 9 * sp };   // fermaatti_018: kädet laskeutuvat, seisoo
   // hengitys ja painonsiirto (ei seisomista paikallaan): kanava heilu (orkesteri + jouset) ja tahdin iskut; pää ja lamppu liikkuvat tämän mukana
   const hengi = (0.5 + 0.5 * pys) * heilu + 0.8 * S.ennakoi(iskuL, t, { ennen: 0.1, jalkeen: 0.5, muoto: 'gauss' });
   a = { ...a, s2: a.s2 + 1.8 * hengi, kaula: a.kaula + 1.2 * hengi, paa: a.paa + 1.5 * hengi, lx: (a.lx || 0) + 0.05 * heilu * pys, olat: (a.olat || 0) + 0.06 * hengi };
@@ -528,53 +502,6 @@ function piirra(K, t, S, V) {
   });
   valaise(1.02, (c) => { maaPolku(c); c.fillStyle = P.maaValo; c.fill(); c.fillStyle = P.sammal; for (let i = 0; i < 160; i++) { const xx = -1000 + i * 60 + 30 * hash(i); c.beginPath(); c.ellipse(xx, G + 8 + 60 * hash(i * 3), 20 + 30 * hash(i * 5), 4, 0, 0, 2 * Math.PI); c.fill(); } });
 
-  // kaatunut runko (hahmon takana): pyöreä kaarnainen runko kuten muutkin rungot. Pimeä versio (sininen siluetti) aina; lämmin kaarnaväri vain otsalampun keilassa
-  // (valaise = sama pehmeä keilamaski kuin muilla rungoilla, ei väriloikkaa). Tuki: tyvi (B) maassa juurineen, latva (A) nojaa pystyrunkoon.
-  const tukki = (c, lit) => {
-    const R = Rk, [vari, valoV, kaV, oksa, naava] = lit ? [P.kaarna, P.kaarnaV, '#2A1D12', P.sammal, P.naava] : [P.runko, P.runkoV, '#0B1330', P.runkoV, P.naavaT];
-    const wA = 0.64 * Hh, wB = 0.92 * Hh, pt = (u) => [lerp(R.A[0], R.B[0], u), lerp(R.A[1], R.B[1], u)], wd = (u) => lerp(wA, wB, u);
-    const dx = R.B[0] - R.A[0], dy = R.B[1] - R.A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;   // -n = yläreuna (lampun puoli)
-    // pystyrunko, johon latva nojaa (sama runko()-piirto kuin muilla rungoilla)
-    runko(c, { x: R.A[0] - 0.5 * 40 + 8, y: G + 14, h: 1500, w: 40, vari: lit ? P.kaarna : P.runko, valoVari: lit ? P.kaarnaV : P.runkoV, pyorea: kaV, oksa, naava, siemen: 521, heilu, valoLeveys: 0.5 });
-    // tyven juuret ja sammal (tyvi on maassa)
-    c.fillStyle = vari;
-    for (const [s, l] of [[-1, 0.9], [-0.35, 0.7], [0.45, 0.8], [1, 1.0]]) {
-      c.beginPath(); c.moveTo(R.B[0] + s * 0.25 * Hh, R.B[1] - 0.3 * Hh); c.quadraticCurveTo(R.B[0] + s * 0.55 * Hh, G - 0.2 * Hh, R.B[0] + s * l * 1.05 * Hh, G + 0.12 * Hh);
-      c.lineTo(R.B[0] + s * 0.3 * Hh, G + 0.1 * Hh); c.closePath(); c.fill();
-    }
-    c.fillStyle = lit ? P.sammal : P.maaSammal; c.beginPath(); c.ellipse(R.B[0] + 0.2 * Hh, G + 0.1 * Hh, 1.3 * Hh, 0.2 * Hh, 0, 0, 2 * PI); c.fill();
-    // runkopalat: tyvestä (u) toiseen, kartiomainen, säleinen murtopää (jag) kummallakin puolella samalla piirteellä
-    const pala = (u0, u1, piv, k, jag0, jag1) => {
-      c.save(); c.translate(piv[0], piv[1]); c.rotate(k); c.translate(-piv[0], -piv[1]);
-      const p0 = pt(u0), p1 = pt(u1), w0 = wd(u0) / 2, w1 = wd(u1) / 2, pts = [];
-      pts.push([p0[0] - nx * w0, p0[1] - ny * w0], [p1[0] - nx * w1, p1[1] - ny * w1]);
-      for (let i = 1; i < 6; i++) { const f = i / 6, j = jag1 ? (hash(i * 3.7) - 0.3) * 0.5 * wd(u1) : 0; pts.push([p1[0] + nx * w1 * (2 * f - 1) + ux * j, p1[1] + ny * w1 * (2 * f - 1) + uy * j]); }
-      pts.push([p1[0] + nx * w1, p1[1] + ny * w1], [p0[0] + nx * w0, p0[1] + ny * w0]);
-      for (let i = 5; i >= 1; i--) { const f = i / 6, j = jag0 ? (hash(i * 3.7) - 0.3) * 0.5 * wd(u0) : 0; pts.push([p0[0] + nx * w0 * (1 - 2 * f) + ux * j, p0[1] + ny * w0 * (1 - 2 * f) + uy * j]); }
-      c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath();
-      const pm = pt((u0 + u1) / 2), hw = wd((u0 + u1) / 2) / 2, g = c.createLinearGradient(pm[0] - nx * hw, pm[1] - ny * hw, pm[0] + nx * hw, pm[1] + ny * hw);
-      g.addColorStop(0, valoV); g.addColorStop(0.4, vari); g.addColorStop(1, kaV); c.fillStyle = g; c.fill();
-      c.save(); c.clip(); c.strokeStyle = kaV; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, 0.07 * Hh);
-      for (let q = 0; q < 8; q++) { const f = -0.8 + 0.23 * q + 0.08 * (hash(q * 2.3 + u0 * 5) - 0.5); c.globalAlpha = 0.55; c.beginPath(); c.moveTo(p0[0] + nx * f * w0, p0[1] + ny * f * w0); c.lineTo(p1[0] + nx * f * w1, p1[1] + ny * f * w1); c.stroke(); }
-      c.restore();
-      c.restore();
-    };
-    // kaksi tyvioksan tynkää (kuolleet oksat) rungon yläpinnalla
-    const kantoOksa = (u, l) => { const q = pt(u), w = wd(u) / 2; c.strokeStyle = vari; c.lineCap = 'round'; c.lineWidth = 0.09 * Hh; c.beginPath(); c.moveTo(q[0] - nx * w * 0.8, q[1] - ny * w * 0.8); c.lineTo(q[0] - nx * (w + l * Hh) - ux * 0.15 * Hh, q[1] - ny * (w + l * Hh) - uy * 0.15 * Hh); c.stroke(); };
-    if (R.murt < 0.5) { pala(0, 1, R.A, 0, false, false); kantoOksa(0.62, 0.45); kantoOksa(0.82, 0.35); }
-    else { pala(0, MURTUMA, R.A, R.k1, false, true); pala(MURTUMA, 1, R.B, R.k2, true, false); }
-  };
-  K.taso(1.01, (c) => {
-    tukki(c, false);
-    const u = t - V.tA27;
-    if (u > 0 && u < 0.9) for (let i = 0; i < 14; i++) {
-      const R = Rk, hv = hash(i * 2.9), vx = (hash(i * 4.1) - 0.5) * 520, vy = -260 - 380 * hv;
-      const sx = R.M[0] + vx * u, sy = R.M[1] + vy * u + 900 * u * u;
-      c.save(); c.translate(sx, sy); c.rotate(u * 12 * (hv - 0.5)); c.globalAlpha = 1 - u / 0.9; c.fillStyle = P.naava; c.fillRect(-6, -1.5, 12, 3); c.restore();
-    }
-  });
-  valaise(1.01, (c) => tukki(c, true));
-
   K.taso(1.003, (c) => {
     for (const p of puskut) {
       if (p.rx < x - 600 || p.rx > x + 900) continue;
@@ -628,10 +555,10 @@ function piirra(K, t, S, V) {
       c.fillStyle = '#2A3144'; c.beginPath(); c.roundRect(-0.2 * Hh, -0.09 * Hh, 0.22 * Hh, 0.18 * Hh, 0.04 * Hh); c.fill();
       c.fillStyle = '#4A5470'; c.fillRect(-0.2 * Hh, -0.09 * Hh, 0.22 * Hh, 0.03 * Hh);
       c.restore();
-      const kirk = lamppu * (1 - 0.85 * vilkku) * (1 - 0.65 * hiipuu);
+      const kirk = lamppu * (1 - 0.85 * vilkku) * (1 - 0.95 * hiipuu) * (1 - 0.5 * varahdys);
       const glint = S.ennakoi(V.korkeaAskeleet, t, { ennen: 0.04, jalkeen: 0.35, muoto: 'gauss' });   // korkea_askel: linssi välähtää (vain linssi)
-      c.fillStyle = P.keila; c.globalAlpha = 0.25 * kirk * (1 + 1.2 * glint); c.beginPath(); c.ellipse(lx, ly, (0.3 + 0.3 * glint) * Hh, (0.3 + 0.3 * glint) * Hh, 0, 0, 2 * Math.PI); c.fill();
-      c.globalAlpha = 0.25 + 0.75 * kirk; c.beginPath(); c.ellipse(lx, ly, 0.075 * Hh, 0.075 * Hh, 0, 0, 2 * Math.PI); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = P.keila;   // vain pieni linssipiste (ei kiekkoa)
+      c.globalAlpha = 0.25 + 0.75 * kirk; c.beginPath(); c.ellipse(lx, ly, (0.075 + 0.04 * glint) * Hh, (0.075 + 0.04 * glint) * Hh, 0, 0, 2 * Math.PI); c.fill(); c.globalAlpha = 1;
     }
   });
 
