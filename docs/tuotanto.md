@@ -1787,3 +1787,11 @@ Tuottajan päätös: rigin eleet valmiit tälle kierrokselle (esine: kaukokäsi 
 - Erä 1: kortti ilmestyy ja katoaa vain `TOIMINNOT.korttiTaskuun`in kautta (K02, K03, K04, K07, K08, K09, K10, K11, K13, K17, K18).
 - Erä 2: eleet yhteisistä toiminnoista (tähystys, huuto, korva, puhallus, pää käsiin, ei rukousta).
 - Sitten vedos 5b ja mittarit. Loput §8:n rivit (kosketukset, läpikulut, järjestys) seuraavissa erissä.
+
+### P62 (Niko 16.12.2026, sanatarkasti)
+- "Tarkista vielä esineiden koot. Nyt ne eivät ole enää suhteessa ymäristöön tai hahmoon saman kokoisia kuin ennen"
+
+Tarkastus: 14 kohtaa verrattu ruutu ruudulta vedokseen 5a (kortti K03, K04, K07, K09, K10, K13, K18; pyörä K03, kirves K05, vene ja airot K06, halot K14, kynä K21, postiluukku K21). Koot ennallaan kaikkialla paitsi K08:n lopussa: tuottajan oma ohje kutisti kortin nappaushetkellä rigin kortin kokoon (noin puoleen). Peruttu.
+Päätös: esineen koko ei muutu kohtauksen sisällä eikä vedosten välillä. Rigiin lisätty `korttiKoko` (oletus 1), jolla kädessä oleva kortti piirretään kohtauksen omassa koossa oikeassa otteessa; K08 käyttää sitä. Päälle piirretty erillinen käsi hylätty (lohko ilman sormia).
+Erä 1 tarkastettu kuvista ja commitoitu (3e15058): K02, K03, K04, K07, K09, K10, K11, K13, K17, K18. K08 kesken.
+Auki erästä 1: K08:n kortti on ollut alusta asti noin 1,8 kertaa muiden kohtausten kortin kokoinen hahmoon nähden, ja koko hyppää leikkauksessa K09:ään (kysytään Nikolta); K01→K02 kortti nousee ristihäivytyksessä; K04 katse nousee 0,7 s ennen kuin kortti on taskussa; K17 kortti kädessä vain 0,75 s; K18 pano ennen koputusta (käsikirjoitus: kortti kädessä koputukseen); K11 kortti polven korkeudella oton jälkeen; rigin kortti näkyy vasta liikkeen puolivälissä (`u < 0.5`).
