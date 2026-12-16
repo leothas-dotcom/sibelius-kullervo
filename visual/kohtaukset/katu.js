@@ -1,6 +1,13 @@
 // katu.js – K18–K21 yhteinen puutalokatu (6.12. ilta). Ei kohtaus itse: k18.js … k21.js kutsuvat piirraKatu(K, t, T).
 // Kaikki näkyvä on parametreissa T (tila), jonka kohtaus laskee cueista; tämä tiedosto vain piirtää. Ei Math.randomia.
 // Sommitelma levossa 1920 x 1080; talorivi syvyydellä 1 (kasvot kameraan), katu edessä (K.maailma), takarivi ja taivas takana.
+// P77 RINNEKYLÄ (taustakerros D 1,35, korttiaihe 14-16, käsikirjoitus 9.6 K18; piirretään ennen kadun taloja, ei koske niihin):
+// näkyvä asia                                  | cue / kanava                                                      | aikavakio
+// taustaikkunat syttyvät (10 taloa, 15 ikkunaa)| T.ikkunat[Wn].pala = aikataulu(S): aksentti_A_050 (W0), aksentti_B_210–219 (W1–W7) | smoothstep 0,5 s
+// taustaikkunat sammuvat K21:ssä                | sama pala: aksentti_A_072–077 (W5 ei käytetä, lapsen ikkuna jää omaksi)          | smoothstep 0,35 s
+// savu taustan piipuista (kaikki 10 taloa)     | S.pehmea('jouset_arco') -> S.voima (jouset = maa, tuuli)          | nousu 0,5 s / lasku 2,0 s; massa 2, kitka 1,5 -> noin 1,3 s
+// savun sivuvire                               | T.tuuli (sama kuin kadun talojen savu)                            | kohtauksen oma
+// rinteen lumi, talot, katot, kuuset            | staattinen sommitelma (ei liikettä, ei ääniankkuria; parallaksi kameran liikkeestä D 1,35) | –
 import { clamp, lerp, smooth, hash } from '../kortti.js';
 import { piirraKeho } from '../keho.js';
 
@@ -672,6 +679,112 @@ function putoavaLumi(c, x0, x1, yR, u, n, T, yMaa, laji) {
   }
 }
 
+// ---------------- rinnekylä (taustakerros) ----------------
+// Kolme lumikaistaa porrastuu loivasti nousevaksi rinteeksi (oikealta vasemmalle nouseva, kaukana vaaleampi sumu); jokainen talo seisoo oman kaistansa yläreunalla
+// (kivijalka + lumikinos juurella). Talo = pääty- tai pitkä sivu kohti katsojaa, katto lumessa, piippu ja savu. Mittakaava s < 1 = pienempi, kauempana.
+const HAZE = '#2A3F73';
+const RINNE_RIVIT = [{ B: 362, k: 0.5 }, { B: 412, k: 0.3 }, { B: 460, k: 0.14 }];
+const rinneY = (r, x) => RINNE_RIVIT[r].B + 0.03 * (x - 900) + 9 * Math.sin(x * 0.004 + r * 2.1) + 5 * Math.sin(x * 0.011 + r)
+  + (r === 0 ? 70 * Math.exp(-(((x - 1560) / 85) ** 2)) : 0);   // kaukorinteessä notko, josta kirkko (1536–1584) nousee esiin eikä vain ristin kärki
+// x, r = kaista (0 kaukana), s = mittakaava, p = päätykuva (sd = sivun syvyys, d = sivun suunta) | l = pitkä sivu; ikk: [dx, ikkunan id tai null]
+const RINNE_TALOT = [
+  { x: -90, r: 1, s: 0.74, tyyppi: 'l', laji: 'harmaa', ikk: [[-50, null], [50, 'W0']] },
+  { x: 140, r: 0, s: 0.55, tyyppi: 'p', laji: 'okra', sd: 22, d: 1, ikk: [[-38, 'W0'], [38, null]] },
+  { x: 330, r: 1, s: 0.78, tyyppi: 'l', laji: 'valkoinen', ikk: [[-50, 'W1'], [0, null], [50, 'W1']] },
+  { x: 560, r: 0, s: 0.6, tyyppi: 'p', laji: 'sininen', sd: 30, d: -1, ikk: [[-38, 'W2'], [38, null]] },
+  { x: 745, r: 1, s: 0.8, tyyppi: 'p', laji: 'okra', sd: 40, d: 1, ikk: [[-38, null], [38, 'W3']] },
+  { x: 940, r: 0, s: 0.55, tyyppi: 'l', laji: 'harmaa', ikk: [[-60, null], [0, 'W4'], [60, null]] },
+  { x: 1325, r: 1, s: 0.72, tyyppi: 'p', laji: 'sininen', sd: 28, d: -1, ikk: [[-38, 'W6'], [38, null]] },
+  { x: 1450, r: 0, s: 0.58, tyyppi: 'p', laji: 'valkoinen', sd: 18, d: 1, ikk: [[-38, null], [38, 'W7']] },
+  { x: 1700, r: 1, s: 0.78, tyyppi: 'l', laji: 'okra', ikk: [[-70, 'W6'], [0, null], [70, 'W7']] },
+  { x: 1880, r: 0, s: 0.62, tyyppi: 'p', laji: 'harmaa', sd: 34, d: -1, ikk: [[0, 'W7']] },
+];
+const RINNE_PUUT = [[255, 0, 78], [728, 0, 64], [1190, 0, 86], [30, 1, 96], [545, 1, 88], [1010, 1, 100], [1520, 1, 92]];   // x, kaista, korkeus (kuusi, ei talon kohdalla, ei kirkon 1536–1584 päällä)
+
+let RSAVU_S = null, RSAVU_V = null;
+function rinneSavuVaihe(t, T) {
+  const S = ATS; if (!S) return (T.savu || 0) * 0.3;
+  if (RSAVU_S !== S) { RSAVU_S = S; const p = S.pehmea('jouset_arco', 0.5, 2.0); RSAVU_V = S.voima((tt) => 0.1 + 0.5 * p(tt), { massa: 2, kitka: 1.5 }); }
+  return RSAVU_V.paikka(t) * 0.4;
+}
+
+function rinneIkkuna(c, x, y, id, T, Tw, s) {
+  const pala = id ? clamp(T.ikkunat?.[id]?.pala || 0, 0, 1) : 0, w = 15, h = 20;
+  if (pala > 0) {   // pieni lämmin kajo seinällä (litteä, ei kynttilää)
+    c.globalAlpha = 0.12 * pala; c.fillStyle = P.kajo; c.beginPath(); c.ellipse(x, y + h / 2, w * 1.25, h * 0.95, 0, 0, 6.2832); c.fill(); c.globalAlpha = 1;
+  }
+  suorak(c, x - w / 2 - 2, y - 2, w + 4, h + 4, valaise(sek(P.nurkka, HAZE, 0.3), Tw));
+  suorak(c, x - w / 2, y, w, h, P.lasi);
+  if (pala < 1) { c.globalAlpha = 1 - pala; polku(c, [[x - w / 2, y + h * 0.6], [x, y], [x + w * 0.3, y], [x - w / 2, y + h * 0.9]], valaise(P.lasiH, T), 1 - pala); c.globalAlpha = 1; }
+  if (pala > 0) { c.globalAlpha = pala; suorak(c, x - w / 2, y, w, h, P.lampo); suorak(c, x - w / 2, y, w, h * 0.5, P.lampoY); c.globalAlpha = 1; }
+  suorak(c, x - 0.8, y, 1.6, h, valaise(sek(P.nurkka, HAZE, 0.3), Tw));
+}
+
+function rinneTalo(c, H, T, Tw, vaihe, K) {
+  const yb = rinneY(H.r, H.x) + 1, k = RINNE_RIVIT[H.r].k, d = H.d || 1, s = H.s;
+  const wall = valaise(sek(P[H.laji], HAZE, 0.22 + k * 0.5), Tw), wallV = valaise(sek(P[H.laji + 'V'], HAZE, 0.22 + k * 0.5), Tw);
+  const lumi = valaise(sek(P.lumi, HAZE, 0.12 + k * 0.4), T), lumiV = valaise(sek(P.lumiV, HAZE, 0.12 + k * 0.4), T), katto = valaise(sek(P.katto, HAZE, 0.2), T);
+  const kivi = valaise(sek(P.kivi, HAZE, 0.2), Tw), kivL = valaise(sek(P.kiviV, HAZE, 0.2), Tw);
+  const pt = (a, b, q) => [lerp(a[0], b[0], q), lerp(a[1], b[1], q)];
+  let ch;   // savupiipun huippu (talon koordinaateissa)
+  c.save(); c.translate(H.x, yb); c.scale(d * s, s);
+  if (H.tyyppi === 'p') {
+    const w = 170, h = 90, rr = 62, sd = H.sd, sh = sd * 0.28;
+    const A = [0, -h - rr], B = [sd, -h - rr - sh], E = [w / 2 + 12, -h + 4], F = [w / 2 + 12 + sd, -h + 4 - sh];
+    polku(c, [[w / 2, 0], [w / 2 + sd, -sh], [w / 2 + sd, -h - sh], [w / 2, -h]], wallV);          // sivuseinä (varjopuoli)
+    suorak(c, -w / 2, -h, w, h, wall);                                                              // etuseinä
+    suorak(c, -w / 2 - 3, -9, w + 6, 9, kivi); polku(c, [[w / 2 + 3, -9], [w / 2 + sd, -9 - sh], [w / 2 + sd, -sh], [w / 2 + 3, 0]], kivL);   // kivijalka
+    polku(c, [A, E, F, B], katto);                                                                  // katon alapinta (räystään reuna)
+    polku(c, [A, [E[0], E[1] - 5], [F[0], F[1] - 5], B], sek(lumi, lumiV, 0.35));                   // lumi katon pinnalla (räystäällä tumma reuna jää näkyviin)
+    polku(c, [A, B, pt(B, F, 0.22), pt(A, E, 0.22)], lumi);                                         // harjalla kirkkain
+    polku(c, [[-w / 2 - 12, -h + 4], A, [0, -h - rr + 8], [-w / 2 + 2, -h + 9]], wall);              // päätykolmio
+    polku(c, [[-w / 2 - 12, -h + 4], A, [A[0] + 2, A[1] - 7], [-w / 2 - 16, -h - 2]], lumi);        // vastalauta + lumi
+    suorak(c, -w / 2, -h + 4, w, 8, wallV);                                                         // räystään varjo seinällä
+    ch = [sd * 0.5 + 0, -h - rr - sd * 0.5 * 0.28 - 2];
+    suorak(c, ch[0] - 6, ch[1] - 20 + 8, 12, 22, kivi); suorak(c, ch[0] - 8, ch[1] - 22 + 8, 16, 5, lumi);
+    ch = [ch[0], ch[1] - 14];
+    H.ikk.forEach(([dx, id]) => rinneIkkuna(c, dx, -h * 0.72, id, T, Tw, s));
+  } else {
+    const w = 230, h = 78, rr = 44;
+    suorak(c, -w / 2, -h, w, h, wall);
+    suorak(c, -w / 2 - 3, -9, w + 6, 9, kivi);
+    polku(c, [[-w / 2 - 12, -h + 4], [-w / 2 + 24, -h - rr], [w / 2 - 24, -h - rr], [w / 2 + 12, -h + 4]], katto);
+    polku(c, [[-w / 2 - 10, -h + 1], [-w / 2 + 24, -h - rr], [w / 2 - 24, -h - rr], [w / 2 + 10, -h + 1], [w / 2 + 2, -h - 7], [-w / 2 - 2, -h - 7]], lumi);
+    polku(c, [[-w / 2 - 10, -h + 1], [-w / 2 - 2, -h - 7], [w / 2 + 2, -h - 7], [w / 2 + 10, -h + 1]], lumiV);                                       // lumen alareuna
+    suorak(c, -w / 2, -h + 4, w, 8, wallV);
+    suorak(c, -w * 0.25 - 6, -h - rr + 16, 12, 24, kivi); suorak(c, -w * 0.25 - 8, -h - rr + 13, 16, 5, lumi);
+    ch = [-w * 0.25, -h - rr + 2];
+    H.ikk.forEach(([dx, id]) => rinneIkkuna(c, dx, -h * 0.68, id, T, Tw, s));
+  }
+  // lumikinos talon juurella (talo seisoo lumessa, ei leiju)
+  const bw = (H.tyyppi === 'p' ? 170 : 230) / 2 + 14 + (H.tyyppi === 'p' ? H.sd : 0) * 0.5;
+  c.fillStyle = valaise(sek(P.lumi, HAZE, 0.1 + k * 0.4), T); c.beginPath(); c.moveTo(-bw, 5); c.quadraticCurveTo(-bw * 0.55, -11, -bw * 0.1, -6); c.quadraticCurveTo(bw * 0.4, -12, bw, 5); c.closePath(); c.fill();
+  c.restore();
+  // savu: pehmeät hitaat puhallukset piipun yläpuolella, tuuli oikealle
+  const px = H.x + d * s * ch[0], py = yb + s * ch[1], tuu = T.tuuli ?? 0.6, rc = rgb(valaise(sek(P.savu, P.hoyry, 0.12), T));
+  for (let i = 0; i < 5; i++) {
+    const u = (vaihe + i / 5 + hash(H.x * 0.13 + i)) % 1, a = 0.55 * Math.min(1, u * 5) * (1 - u) * (1 - u);
+    const sx = px + u * 38 * tuu * s + 3 * Math.sin(u * 6 + i + H.x), sy = py - 4 - u * (92 * s + 14), r = (5 + 16 * u) * (0.7 + 0.7 * s);
+    c.save(); c.translate(sx, sy); c.scale(1 + 0.9 * tuu * u, 0.8);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, `rgba(${rc[0]},${rc[1]},${rc[2]},${a})`); g.addColorStop(1, `rgba(${rc[0]},${rc[1]},${rc[2]},0)`);
+    c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
+  }
+}
+
+function rinneKyla(c, K, T, t) {
+  const Tw = { ...T, punainen: (T.punainen || 0) * 0.3, vihrea: (T.vihrea || 0) * 0.3 };
+  const vaihe = rinneSavuVaihe(t, T);
+  for (let r = 0; r < 3; r++) {
+    const k = RINNE_RIVIT[r].k, vari = valaise(sek(P.lumiV, HAZE, k), T), harja = valaise(sek(P.lumi, HAZE, k * 0.8), T);
+    const reuna = (x) => rinneY(r, x);
+    c.beginPath(); c.moveTo(-700, 860); for (let x = -700; x <= 2700; x += 40) c.lineTo(x, reuna(x)); c.lineTo(2700, 860); c.closePath(); c.fillStyle = vari; c.fill();
+    c.beginPath(); for (let x = -700; x <= 2700; x += 40) c.lineTo(x, reuna(x)); for (let x = 2700; x >= -700; x -= 40) c.lineTo(x, reuna(x) + 5 + 2 * Math.sin(x * 0.03)); c.closePath(); c.fillStyle = harja; c.fill();   // kuun valo kaistan harjalla
+    for (const [x, rr, h] of RINNE_PUUT) if (rr === r) K.kuusi(c, { x, y: reuna(x) + 3, h, siemen: x * 0.01 + 3, vari: valaise(sek(P.puu, HAZE, 0.25), T), valoVari: valaise(sek('#2A3A66', HAZE, 0.2), T), leveys: 0.45 });
+    for (const H of RINNE_TALOT) if (H.r === r) rinneTalo(c, H, T, Tw, vaihe, K);
+  }
+}
+
 // ---------------- koko katu ----------------
 // T: {ikkunat:{id:{pala}}, painuma:{id}, liekki, lapsi, ovi, luukku, raystas:[{talo,u}], lippu, langat, punainen, vihrea, verho,
 //     savu, tuuli, lumisade:{t, tuuli, maara}, jaljet:[...], hahmo:{...}, hoyry:{tau, voima}, kortinPudotus, tahdet}
@@ -713,6 +826,8 @@ export function piirraKatu(K, t, T) {
         c.lineWidth = 2; for (let j = 0; j < 9; j++) { const u = 0.35 + 0.6 * j / 9, sx = j % 2 ? 1 : -1; c.beginPath(); c.moveTo(x + 6 * u, y - hh * u); c.quadraticCurveTo(x + sx * 40, y - hh * u - 30, x + sx * (55 + 20 * hash(j + i)), y - hh * u - 10); c.stroke(); } }
     }
   });
+  // rinnekylä: pieniä taloja porrastettuina rinteeseen kadun talojen yläpuolella ja takana (P77); ennen kadun taloja, langat ja lippu sen edessä
+  K.taso(1.35, (c, KK) => rinneKyla(c, KK, T, t));
   // takarivin katot ja piha (lumi)
   K.taso(1.7, (c) => {
     const y = yS(1.7) + 2;
