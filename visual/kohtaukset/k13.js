@@ -167,6 +167,10 @@ function elava(V) {
   return (V._el = { lx, lk, hx, hy, hr, gx, hymy });
 }
 
+// kämmen suun edessä puhallusta varten (0..1): nousee ennen aksentti_B_131:ää, laskee puhalluksen jälkeen
+// hiutale lepää kämmenellä: otepiste ei seuraa kämmenen 3D-kallistusta, siirto (viitepx) mitattu stillistä
+const PUH_SIIRTO = 9;
+const puhSuulle = (V, t) => ikkuna(V.N.tB131 - 1.6, V.N.tB131 - 0.7, V.N.tB131 + 0.5, V.N.tB131 + 1.3, t);
 // hahmon asento (puhdas t:n funktio)
 function asento(V, t) {
   const N = V.N, E = elava(V);
@@ -191,10 +195,10 @@ function asento(V, t) {
     a.ikE = [a.ikE[0] + E.hx(t) * kv, a.ikE[1] + E.hy(t) * kv, a.ikE[2] + E.hr(t) * kv, a.ikE[3]];
   }
   // toinen käsi nousee suojaamaan hiutaletta tuulelta ja laskee, kun hän puhaltaa
-  const kasi2 = ikkuna(V.f28.alku + 0.2, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t);
+  const kasi2 = ikkuna(V.f28.alku + 0.2, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t) * (1 - smooth(0.05, 0.5, puhSuulle(V, t)));   // laskee pois ennen puhallusta (ei kahta kämmentä päällekkäin)
   if (kasi2 > 0.001 && a.ikE) {   // kaukokäsi nousee kupiksi hiutalekämmenen alle ja taakse (kädet lähekkäin rinnan korkeudella); ei puolivälin asentoa: paino nousee 0 -> 1 ja kämmen avautuu
-    a.ikT = [a.ikE[0] - 0.3, a.ikE[1] - 0.34 + 0.015 * Math.sin(V.vaihe0.paikka(t) * 1.7), a.ikE[2] - 8, kasi2];
-    a.kT = lerp(a.kT || 0, 3, smooth(0, 0.6, kasi2));
+    const kt = TOIMINNOT.kammenet(kasi2, { pohja: a });   // rigin toiminto: kämmen ylös, ranne ja kyynärvarsi näkyvät; vain kaukokäden kentät, lähikäsi pysyy
+    for (const k of ['ikT', 'kT', 'kmT', 'kPeiliT', 'kKiertoT', 'zT', 'lyhT', 'lyhKT']) if (kt[k] !== undefined) a[k] = kt[k];
   }
   // polvistuu ja koskettaa jäätä; säpsähtää ja nousee rytmin vaihdossa
   const kc = smooth(V.tA40 + 0.9, V.tA40 + 2.3, t) * (1 - smooth(V.tV + 0.05, V.tV + 1.0, t));
@@ -208,7 +212,8 @@ function asento(V, t) {
   if (w > 0.001) {
     a = sekoitaAsento(a, kavely(V.vk(t)), w);
     const v = 1 + 0.6 * w;
-    a.vE = [a.vE[0] * v, a.vE[1], a.vE[2]]; a.vT = [a.vT[0] * v, a.vT[1], a.vT[2]];
+    // kyynärpää koukistuu heilahduksen mukana (n. 0,45 x olkakulma), kädet eivät ole suorat
+    a.vE = [a.vE[0] * v, a.vE[1] + 0.45 * Math.abs(a.vE[0] * v) * w, a.vE[2]]; a.vT = [a.vT[0] * v, a.vT[1] + 0.45 * Math.abs(a.vT[0] * v) * w, a.vT[2]];
   }
   // kortti (ruutu 7): rigin TOIMINNOT.korttiTaskuun, pohjana valmis asento (kävely mukana). Otto povitaskusta 1 -> 0: b1 .. b2 (1,26 s), vilkaisu b2 .. b3 (1,24 s),
   // pano 0 -> 1: b3 .. matala_askel_021 (1,61 s). Kortti on kädessä vain, kun käsi on irti taskusta; ei lähikuvaa (3.2a).
@@ -219,6 +224,13 @@ function asento(V, t) {
     for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) keep[k] = a[k];
     a = { ...TOIMINNOT.korttiTaskuun(pa, kvK), ...keep };
     a.korttiKuva = KORTTI_KUVA_7;
+  }
+  // kämmen nousee suun eteen ennen puhallusta (rigin kadetSuulle, puhallus), asennon lopussa jotta mikään ei kumarra päätä eleen päälle
+  const sv = puhSuulle(V, t);
+  if (sv > 0.001) {
+    const keepT = { ikT: a.ikT, kT: a.kT, zT: a.zT };
+    a = TOIMINNOT.kadetSuulle(sv, { puhallus: true, pohja: a });
+    if (keepT.ikT && sv < 0.5) Object.assign(a, keepT);
   }
   // ilme: hymy syntyy vaiheittain (kämmen, hiutale, pizzicatot, paisutus), puhallus, ihmetys halkeamasta
   const hymy = E.hymy(t) * (1 - smooth(V.tA40, V.tA40 + 1.2, t));
@@ -596,10 +608,10 @@ function piirra(K, t, S, V) {
     if (k.otteet && t > V.f28.alku - 1.8 && t < N.tB131 + 1.7) {
       const d = clamp((t - (V.f28.alku - 1.8)) / 1.8, 0, 1), a = t - N.tB131;
       let x, y, r = 3.6, rot = 0.3 + 0.4 * (1 - d);
-      if (a <= 0) { const [px, py] = k.otteet.E; x = px - 2 + 30 * (1 - d) * Math.sin(vaihe * 2); y = py - 6 - 110 * (1 - d); }
+      if (a <= 0) { const [px, py] = k.otteet.E; x = px - 2 + 30 * (1 - d) * Math.sin(vaihe * 2); y = py - 6 + PUH_SIIRTO * puhSuulle(V, t) - 110 * (1 - d); }
       else {   // hengitys vie sen: kiihtyy ilmaan vasemmalle, nousee ja vajoaa, sulaa lopuksi
         const p0 = V.pB131 || (V.pB131 = luut(V, N.tB131).otteet.E);
-        x = p0[0] - 2 - 85 * a - 50 * a * a; y = p0[1] - 6 - 52 * a + 34 * a * a; rot += 2.2 * a; r = 3.6 * (1 - smooth(0.9, 1.7, a));
+        x = p0[0] - 2 - 85 * a - 50 * a * a; y = p0[1] - 6 + PUH_SIIRTO - 52 * a + 34 * a * a; rot += 2.2 * a; r = 3.6 * (1 - smooth(0.9, 1.7, a));
       }
       if (r > 0.1) lumihiutale(c, x, y, r, rot, 1);
     }
