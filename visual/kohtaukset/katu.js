@@ -536,6 +536,33 @@ export function hahmo(c, o, K) {
   return { suu: [sL.x, sL.y], k };
 }
 
+// huudon höyry (K19): pitkä voimakas puhallus suusta eteen-ylös: suun aukeamisesta (osan huippu - 0,3 s) tasanteen loppuun, jatkuva suihku pieniä pehmeitä puhalluksia,
+// jokainen elää 1,2 s (leviää ja haihtuu). Ajat cueista: tasanne_ff_011 ja sen suurin huippu (S.ev.huiput), samat kuin k19.js:n V.tPk / V.tE.
+let HUUTO = null, HUUTO_S = null;
+function huuto(t) {
+  const S = ATS; if (!S) return null;
+  if (HUUTO_S !== S) {
+    HUUTO_S = S; HUUTO = null;
+    const ff = S.cue('tasanne_ff_011'), hk = (S.ev.huiput || []).filter((h) => h.t >= ff.alku && h.t <= ff.loppu && h.taso > 0.95);
+    if (hk.length) { const tPk = hk.reduce((m, h) => (h.taso > m.taso ? h : m), hk[0]).t; HUUTO = { a: tPk - 0.3, tPk, E: ff.loppu }; }
+  }
+  return HUUTO;
+}
+const huutoEnv = (H, t) => smooth(H.a, H.tPk, t) * (1 - smooth(H.E - 0.9, H.E, t));
+function huutoHoyry(c, suu, t, suunta, h, H) {
+  const ELI = 1.2, VALI = 0.1, vari = '#FFF1F4', q = rgb(vari), ang = 0.55;       // ang: suihku nousee ~30 astetta (pää taakse)
+  for (let j = Math.floor((t - ELI - H.a) / VALI); j <= Math.floor((t - H.a) / VALI); j++) {
+    const te = H.a + j * VALI, age = t - te, u = age / ELI, env = huutoEnv(H, te + 0.3);
+    if (j < 0 || u <= 0 || u >= 1 || env < 0.04) continue;
+    const Hh = h / 7.5, e = 1 - (1 - u) ** 2, d = Hh * (0.12 + 1.0 * e), px = suu[0] + suunta * Math.cos(ang) * d, py = suu[1] - Math.sin(ang) * d - Hh * 0.25 * u * u;   // mitat pään korkeuden (Hh) osina
+    const r = Hh * (0.14 + 0.3 * e), a = 0.75 * env * Math.min(1, u * 8) * (1 - u) ** 1.2;
+    c.save(); c.translate(px, py); c.scale(1.35, 0.85);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, `rgba(${q[0]},${q[1]},${q[2]},${a})`); g.addColorStop(0.55, `rgba(${q[0]},${q[1]},${q[2]},${a * 0.5})`); g.addColorStop(1, `rgba(${q[0]},${q[1]},${q[2]},0)`);
+    c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
+  }
+}
+
 // hengityksen höyry: tau = "hengitysaika" (pysähtyy hiljaisuuksissa); puhallus jakson välein suusta eteen ja ylös
 export function hoyry(c, suu, tau, suunta, h, voima = 1, vari = P.hoyry, pehmea = false) {
   const JAKSO = 3.4, ELINAIKA = 2.6;
@@ -604,21 +631,44 @@ function jaljet(c, polut, T, K) {
   }
 }
 
-// lumipaakut, jotka putoavat räystäältä (u = aika osumasta, s); x0..x1 = räystään kohta
-function putoavaLumi(c, x0, x1, yR, u, n, T, yMaa) {
-  if (u < 0 || u > 2.2) return;
-  for (let i = 0; i < n; i++) {
-    const hx = hash(i * 3.1 + x0), viive = 0.15 * hash(i * 7.7), v = Math.max(0, u - viive);
-    const y = yR + 0.5 * 1500 * v * v * (0.7 + 0.5 * hash(i * 1.3)), x = lerp(x0, x1, hx) + 18 * v * (hash(i) - 0.5);
-    if (y > yMaa) continue;
-    const r = 3 + 6 * hash(i * 9.1);
-    c.fillStyle = valaise(i % 3 ? P.lumi : P.lumiValo, T); c.globalAlpha = 1 - clamp((u - 1.6) / 0.6, 0, 1);
-    c.beginPath(); c.ellipse(x, y, r, r * 0.8, 0, 0, 2 * Math.PI); c.fill();
+// räystäslumi (K19: katto-iskut): YKSI yhtenäinen lumilaatta irtoaa räystään lumireunasta (reunaan jää lovi), putoaa painovoimalla suoraan alas,
+// hajoaa maahan osuessaan matalaksi pehmeäksi pöllähdykseksi (laskeutuu ~0,8 s) ja jättää pienen kasan seinän viereen.
+// u = aika iskusta (s); x0..x1 = räystään kohta; yR = räystään y; yMaa = maa; laji = talon väriperhe (loven väri = seinän varjo). Ei palloja, ei leijuvia pisteitä.
+function putoavaLumi(c, x0, x1, yR, u, n, T, yMaa, laji) {
+  if (u < 0) return;
+  const xs = lerp(x0 + 60, x1 - 60, 0.25 + 0.5 * hash(x0 * 0.37 + 1.7)), W = Math.min(74, (x1 - x0) * 0.24), Ht = 15, G = 1500, tR = 0.06;
+  const y0 = yR + 4, yL = yMaa - Ht / 2 - 1;                                    // laatan keskipiste: reunalla / maahan osuessa
+  const tM = tR + Math.sqrt(2 * (yL - y0) / G);                                  // osumahetki (s iskusta)
+  const lumi = valaise(P.lumi, T), lumiV = valaise(P.lumiV, T), lumiH = valaise(P.lumiValo, T);
+  // lovi räystään lumireunassa (jää kasvamaan loppuun asti)
+  c.fillStyle = valaise(P[laji + 'V'] || P.harmaaV, T);
+  c.beginPath(); c.moveTo(xs - W / 2 - 3, yR - 1); c.lineTo(xs + W / 2 + 3, yR - 1); c.lineTo(xs + W / 2 - 2, yR + 12); c.lineTo(xs + W / 4, yR + 20); c.lineTo(xs - W / 5, yR + 15); c.lineTo(xs - W / 2 + 3, yR + 21); c.closePath(); c.fill();
+  c.fillStyle = valaise(P.lumiT, T); c.fillRect(xs - W / 2 - 3, yR - 1, W + 6, 2.5);
+  if (u < tM) {   // laatta: lähtee levosta (v = 0), tasainen painovoima, vähän kallistuu ulospäin
+    const v = Math.max(0, u - tR), y = y0 + 0.5 * G * v * v, rot = 0.12 * Math.min(1, v / (tM - tR)) ** 2;
+    c.save(); c.translate(xs, y); c.rotate(rot);
+    c.fillStyle = lumi; c.beginPath(); c.roundRect(-W / 2, -Ht / 2, W, Ht, 5); c.fill();
+    c.fillStyle = lumiV; c.beginPath(); c.roundRect(-W / 2 + 2, Ht * 0.12, W - 2, Ht * 0.38, 4); c.fill();
+    c.fillStyle = lumiH; c.beginPath(); c.roundRect(-W / 2 + 3, -Ht / 2 + 1.5, W * 0.7, 3.5, 2); c.fill();
+    c.restore();
+    return;
   }
-  // pöllähdys maassa
-  const tMaa = 0.45;
-  if (u > tMaa) { const e = clamp((u - tMaa) / 1.2, 0, 1); c.globalAlpha = 0.5 * (1 - e); c.fillStyle = valaise(P.lumiValo, T); c.beginPath(); c.ellipse((x0 + x1) / 2, yMaa - 10 * e, (x1 - x0) * (0.4 + 0.5 * e), 12 + 22 * e, 0, 0, 2 * Math.PI); c.fill(); }
-  c.globalAlpha = 1;
+  const e = clamp((u - tM) / 0.8, 0, 1), k = 1 - (1 - clamp((u - tM) / 0.15, 0, 1)) ** 2;
+  // kasa seinän viereen (jää)
+  const pw = W * 0.62 * (0.8 + 0.2 * k), ph = 11 * k;
+  c.fillStyle = lumi; c.beginPath(); c.moveTo(xs - pw, yMaa); c.quadraticCurveTo(xs - pw * 0.5, yMaa - ph * 1.1, xs - pw * 0.1, yMaa - ph); c.quadraticCurveTo(xs + pw * 0.45, yMaa - ph * 1.25, xs + pw, yMaa); c.closePath(); c.fill();
+  c.fillStyle = lumiV; c.beginPath(); c.moveTo(xs + pw * 0.2, yMaa - ph * 0.9); c.quadraticCurveTo(xs + pw * 0.55, yMaa - ph * 1.1, xs + pw, yMaa); c.lineTo(xs + pw * 0.3, yMaa); c.closePath(); c.fill();
+  // pöllähdys: pehmeä matala lumipilvi, nousee nopeasti ja laskeutuu
+  if (e < 1) {
+    const rg = (a) => { const q = rgb(lumiH); return `rgba(${q[0]},${q[1]},${q[2]},${a})`; };
+    for (let i = 0; i < 5; i++) {
+      const sp = (i - 2) * 0.5 + 0.12 * (hash(i * 3.3 + x0) - 0.5), ee = 1 - (1 - e) ** 2;
+      const cx = xs + sp * W * (0.5 + 1.1 * ee), cy = yMaa - 5 - 15 * Math.sin(Math.PI * Math.min(1, e * 1.15) ** 0.6) * (1 - 0.3 * Math.abs(sp)), r = 26 + 30 * ee, a = 0.85 * (1 - e) ** 1.3;
+      c.save(); c.translate(cx, cy); c.scale(1.7, 0.62);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, rg(a)); g.addColorStop(0.6, rg(a * 0.45)); g.addColorStop(1, rg(0));
+      c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
+    }
+  }
 }
 
 // ---------------- koko katu ----------------
@@ -688,7 +738,7 @@ export function piirraKatu(K, t, T) {
   // talot
   K.taso(1, (c) => {
     for (const H of TALOT) talo(c, H, T);
-    for (const r of T.raystas || []) { const H = TALOT.find((q) => q.id === r.talo); putoavaLumi(c, (r.x0 ?? H.x - H.w / 2), (r.x1 ?? H.x + H.w / 2), VR - KIVI - H.h + 4, r.u, r.n || 26, T, VR + 6); }
+    for (const r of T.raystas || []) { const H = TALOT.find((q) => q.id === r.talo); putoavaLumi(c, (r.x0 ?? H.x - H.w / 2), (r.x1 ?? H.x + H.w / 2), VR - KIVI - H.h + 4, r.u, r.n || 26, T, VR + 6, H.laji); }
   });
   // kadun lumi (maailma): jalkakäytävä, penkka, ajourat, ikkunoiden valo lumella, jäljet
   K.maailma(0.999, (c) => {
@@ -734,7 +784,11 @@ export function piirraKatu(K, t, T) {
     const Hm = T.hahmo;
     K.taso(Hm.D ?? HAHMO.D, (c, KK) => {
       const r = hahmo(c, Hm, KK);
-      if (r && T.hoyry) hoyry(c, r.suu, T.hoyry.tau, Hm.suunta || 1, Hm.korkeus, T.hoyry.voima ?? 1, undefined, T.hoyry.pehmea);
+      if (r && T.hoyry) {
+        const HH = huuto(t), he = HH ? huutoEnv(HH, t) : 0;           // huudon aikana tavallinen hengitys väistyy huudon puhalluksen tieltä
+        hoyry(c, r.suu, T.hoyry.tau, Hm.suunta || 1, Hm.korkeus, (T.hoyry.voima ?? 1) * (1 - he), undefined, T.hoyry.pehmea);
+        if (HH && t > HH.a - 0.2 && t < HH.E + 1.4) huutoHoyry(c, r.suu, t, Hm.suunta || 1, Hm.korkeus, HH);
+      }
       if (Hm.kortinPudotus != null && Hm.kortinPudotus >= 0 && Hm.kortinPudotus < 0.5) {   // kortti liukuu luukkuun
         const u = Hm.kortinPudotus / 0.5, s = (1 / (Hm.D ?? HAHMO.D));
         const x = POSTILUUKKU.x - 6, y = POSTILUUKKU.y;   // tason koordinaateissa ~ (syvyysero pieni)
