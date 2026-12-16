@@ -550,12 +550,12 @@ function huuto(t) {
 }
 const huutoEnv = (H, t) => smooth(H.a, H.tPk, t) * (1 - smooth(H.E - 0.9, H.E, t));
 function huutoHoyry(c, suu, t, suunta, h, H) {
-  const ELI = 1.2, VALI = 0.1, vari = '#FFF1F4', q = rgb(vari), ang = 0.55;       // ang: suihku nousee ~30 astetta (pää taakse)
+  const ELI = 1.2, VALI = 0.1, vari = '#FFF1F4', q = rgb(vari), ang = 0.3;       // ang: suihku nousee ~30 astetta (pää taakse)
   for (let j = Math.floor((t - ELI - H.a) / VALI); j <= Math.floor((t - H.a) / VALI); j++) {
     const te = H.a + j * VALI, age = t - te, u = age / ELI, env = huutoEnv(H, te + 0.3);
     if (j < 0 || u <= 0 || u >= 1 || env < 0.04) continue;
-    const Hh = h / 7.5, e = 1 - (1 - u) ** 2, d = Hh * (0.12 + 1.0 * e), px = suu[0] + suunta * Math.cos(ang) * d, py = suu[1] - Math.sin(ang) * d - Hh * 0.25 * u * u;   // mitat pään korkeuden (Hh) osina
-    const r = Hh * (0.14 + 0.3 * e), a = 0.75 * env * Math.min(1, u * 8) * (1 - u) ** 1.2;
+    const Hh = h / 7.5, e = 1 - (1 - u) ** 2, d = Hh * (0.03 + 1.05 * e), px = suu[0] + suunta * Math.cos(ang) * d, py = suu[1] - Math.sin(ang) * d - Hh * 0.12 * u * u;   // mitat pään korkeuden (Hh) osina
+    const r = Hh * (0.05 + 0.3 * e), a = 0.75 * env * Math.min(1, u * 8) * (1 - u) ** 1.2;
     c.save(); c.translate(px, py); c.scale(1.35, 0.85);
     const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
     g.addColorStop(0, `rgba(${q[0]},${q[1]},${q[2]},${a})`); g.addColorStop(0.55, `rgba(${q[0]},${q[1]},${q[2]},${a * 0.5})`); g.addColorStop(1, `rgba(${q[0]},${q[1]},${q[2]},0)`);
@@ -785,9 +785,10 @@ export function piirraKatu(K, t, T) {
     K.taso(Hm.D ?? HAHMO.D, (c, KK) => {
       const r = hahmo(c, Hm, KK);
       if (r && T.hoyry) {
+        const sd = Hm.suunta || 1, hP = Hm.korkeus / 7.5, sm = [r.suu[0] - sd * 0.1 * hP, r.suu[1] + 0.27 * hP];   // r.suu on suun yläpuolella (nenän korkeudella): lähtö suun aukkoon, huulten eteen
         const HH = huuto(t), he = HH ? huutoEnv(HH, t) : 0;           // huudon aikana tavallinen hengitys väistyy huudon puhalluksen tieltä
-        hoyry(c, r.suu, T.hoyry.tau, Hm.suunta || 1, Hm.korkeus, (T.hoyry.voima ?? 1) * (1 - he), undefined, T.hoyry.pehmea);
-        if (HH && t > HH.a - 0.2 && t < HH.E + 1.4) huutoHoyry(c, r.suu, t, Hm.suunta || 1, Hm.korkeus, HH);
+        hoyry(c, sm, T.hoyry.tau, Hm.suunta || 1, Hm.korkeus, (T.hoyry.voima ?? 1) * (1 - he), undefined, T.hoyry.pehmea);
+        if (HH && t > HH.a - 0.2 && t < HH.E + 1.4) huutoHoyry(c, sm, t, Hm.suunta || 1, Hm.korkeus, HH);
       }
       if (Hm.kortinPudotus != null && Hm.kortinPudotus >= 0 && Hm.kortinPudotus < 0.5) {   // kortti liukuu luukkuun
         const u = Hm.kortinPudotus / 0.5, s = (1 / (Hm.D ?? HAHMO.D));
