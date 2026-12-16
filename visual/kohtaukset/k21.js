@@ -437,7 +437,7 @@ function piirra(K, t, S, V) {
   // valo = K20:n loppu (kuu vasemmalta)
   K.valo.vari = '#C9D8F0'; K.valo.kohti = [-0.85, -0.35]; K.valo.heitto = [0.5, 0.1]; K.valo.reuna = 0.5;
   const ikk = V.AT.ikkunat(t);
-  const lapsi = { nakyy: smooth(V.cresc58.alku, V.cresc58.alku + 1.0, t), kasi: smooth(V.tB258, V.tB258 + 0.8, t) * (0.9 + 0.1 * Math.sin(V.lepatus.paikka(t) * 3)) };
+  const lapsi = { nakyy: smooth(V.cresc58.alku, V.cresc58.alku + 1.0, t), kasi: smooth(V.tB258, V.tB258 + 1.4, t) };   // P76: kämmen nousee kerran hitaasti lasille ja jää (ei heilutusta)
   const { Hm, meta } = hahmoTila(t, V, S);
   const x = Hm.x;
   const T = {

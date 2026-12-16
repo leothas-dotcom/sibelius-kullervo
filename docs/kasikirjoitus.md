@@ -1528,3 +1528,21 @@ Aallot ja kimallus piirretään vain veteen: eivät saarten, laiturin eivätkä 
 | lautaset | 604,67 s | K17 | suurin lumilippa repeää ja lumipöly välähtää valossa (`aksentti_A_049`; Niko: osui oikein) |
 | pizzicatot A (iskulla) / B (iskujen välissä) | 393,1–419,2 s | K13 (loppu K14) | A = rengas veteen lähellä rantaa, B = rengas kauempana; selvä vuorottelu 397,4–405,4 s |
 Epävarmaa (ei käytetä ennen kuuntelua): mahdollinen pehmeä lautanen 356,2 s; koodan 675–720 s tutti-iskuja ei voi erottaa lautasista tällä mittauksella. Pizzicaton luokka on vaihe (iskulla / välissä), ei rekisteri.
+
+### 9.6 Postikortit, soitinkanavat ja P69-korjaukset (16.12.2026; ohjaaja -> kriitikko -> tuottajan päätös; Niko P66, P67, P72, P75, P76)
+**Korttiaiheet taustaan** (aihe ja valo korteista, väri tyylioppaasta; ei hahmon eikä esineen päälle; SÄILYY-kohdat ennallaan). Rakennetaan ensin ★:
+- ★ K03 (kortti 10): tie kahden järven välissä, pilvien peilikuva molemmin puolin; peili `melodia_f0`, metsä aukeaa `aksentti_B_016`. Etualan mänty vain, jos ei peitä häntä.
+- ★ K12 (21, 19): joutsenet tummaa metsänrajaa vasten, kaksi vaaraa ilmaperspektiivinä (tyylioppaan sinet), taivas persikka; `tasanne_ff_002`, `aksentti_A_034–038`.
+- ★ K15 (13): lumikuormainen tykkykuusi kehyksenä reunassa (ei hänen päällään), vastarannan okra mökki; lunta putoaa `aksentti_A_043`, ikkuna `paateema_hyppy_4`.
+- ★ K18 (14–16): talot porrastettuina rinteessä, savu kaikista piipuista paitsi kortin talosta; `aksentti_A_050`, `aksentti_B_210–219`, savu seisoo `subito_p_012`. Mittakaava: seinä ≈ 1,7 × hänen pituutensa.
+- ★ K19 (4): revontulet kaarevina S-nauhoina; joka iskulla `aksentti_A_054–070` eri nauha (9.3).
+- Muut: K01 (19), K02 (2), K04 usva (9), K05 kalliosaari (6), K07 aamusumu ja ruska (1, 9), K08 (1), K13 reunajää (11, 12), K14 matala aurinko (12), K16 riukuaita (15, 17), K20 nauha kellanvihreäksi (4), K21 kynttilä-ikkuna ja lumi räystäällä (17). K06, K09, K10, K11, K17: ei korttiaihetta.
+
+**Soitinkanavat: pysyvä kuvavastine koko elokuvan läpi** (`build/kullervo1/soitin`; voimakkuus määränä, tiheytenä tai laajuutena inertialla, ei iskuina; tyyliopas r. 33 ja 9.2):
+jouset_arco = maa: tuulivanat ja aallot, isot ja hitaat · jouset_pizz = rengas veteen (A lähelle, B kauas) · puupuhaltimet = hän: katse ja pää (linnut vain joutsenkohtauksessa) · kayratorvet = hänen äänensä ja hengityshöyry, kaiku · muut_vasket = etualan massa (kivi tai runko alareunassa) painuu ja nousee · patarummut = lumi putoaa oksalta tai jää paukahtaa, yksi elementti per isku · rytmi_tiheys = räntä, lumisade, pyry: hiutaleiden tiheys · rytmi_trioli = kolmen kaislan tai lumipyörteen aalto harjanteella, yksi ryhmä per triolifraasi · rytmi_ostinato = kaislan ja aallon vuorottelu, poljinkierros · rytmi_vaihto = kaukaisten harjujen sumun paksuus (harjanteet häipyvät ja tulevat esiin).
+
+**P69-korjaukset:**
+- K21 lapsi (Niko P76): **tumma siluetti** kynttilän valoa vasten, ei kasvoja. Ilmestyy `cresc_aalto_058`. Kämmen nousee kerran hitaasti lasille `aksentti_B_258` (1,4 s) ja jää. Ei heilutusta. Ikkuna jää palamaan.
+- K05 pyyhe: **poistetaan** (kahdesti epäonnistunut esine; ohjaajan varavaihtoehto, kriitikko). Kädet polvilla fermaatissa (9.1: ei kurottelua). 9.4:n ottoelepari K05↔K21 jää pois.
+- K11: bussi ajaa vasemmalta oikealle ja jättää hänet (6.3 r. 367, 9.3). Hän ei ojenna kättä bussille. Pää seuraa bussia `aksentti_A_033`:ssa. 6.0:n "vasemmalle" on virhe.
+- K07 porot: laiduntavat pää alhaalla. `aksentti_A_015/016/017` nostavat kukin yhden poron pään 0,8–1,2 s, pää ylhäällä vähintään 2 s, keho paikallaan. Tokka kulkee tasaisesti jousten linjalla inertialla. Ei hyppyä eikä aaltoa.

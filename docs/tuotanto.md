@@ -1962,3 +1962,15 @@ Erä 3 (16.12.2026): kaikki §8:n KÄSI-rivit, yksi rakentaja per kohtaus, tuott
 > "Älä panikoi. Tee semmoisia päätöksiä, mitkä on kuvakäsikirjoituksen mukaisia. Että et voi mennä muuttamaan asioita, jotka on mainittu kuvakäsikirjoituksessa ilman, että konsultoit ohjaajaa. Elikkä nyt ihan oikeasti sä oot tekemässä ihan typeriä korjauksia. Ja tässä nyt et ole vieläkään niitä postikortteja tuonut sinne ollenkaan, jota on pyytänyt varmaan jo nyt 5 kertaa. Ja sitten vielä 3. asia on se, että nyt mä ehdin jo unohtaa sen, mutta tee niin kuin oikeasti niiden työskentelytapojen mukaisesti, mitä ollaan sovittu."
 
 **Tuottajan kirjaus:** vedos 7 pysäytetty. P73-muutokset tarkistetaan käsikirjoitusta vasten; käsikirjoitusta vastaan tehdyt poistot palautetaan tai viedään ohjaajalle. Postikorttien aiheet ensisijaisena tehtävänä sovitussa järjestyksessä: omat tiedostot -> ohjaaja (sonnet) -> kriitikko (sonnet, tuore) -> tuottajan päätös -> rakentaja -> laatuportti E2.
+
+### P75 (Niko 16.12.2026 ilta, sanatarkasti; soitinkartta näkyviin)
+> "Tässähän on hienoa materiaalia! Miksi tämä ei näy kuvassa?" (kuvana runs/soittimet/kartta.png)
+
+> "Niin mä siis haluan, että se toi intensiteettikuva, minkä me laitettiin, missä oli nuo eri soittimet, niin se pitää olla niin kuin se kuunteluoppaan pohja. Ja mä haluan, että siinä, kun mä katson sitä leffaa, niin mä pystyn niin kuin jokaisen näistä graafeista niin kuin näkemään jollakin tavalla siinä kuvassa. Ymmärrätkö? Eli tuo on juuri se data, mitä me halutaan näyttää, visualisoida ja tehdä mielenkiintoinen visualisaatio."
+
+**Tuottajan kirjaus:** jokaisella soitinkanavalla (10 kpl, build/kullervo1/soitin) on pysyvä kuvavastine koko elokuvan ajan; ohjaaja ehdottaa, kriitikko arvioi, tuottaja kirjaa kuunteluoppaan pohjaksi (§6) ja käsikirjoitukseen (§9.6).
+
+### P76 (Niko 16.12.2026 ilta, sanatarkasti; ikkunan lapsi)
+> "Mutta sen ikkunan lapsi ei siis voi olla semmoinen naurettavan näköinen, kun me yritetään välittää jotain tunnetta, niin siinä ei voi olla yhtäkkiä vaan semmoinen moi moi, minä täällä. Siis eli kaiken, mikä siinä näkyy siinä kuvassa, niin pitää peilata sitä tunnetta, mikä siinä musiikissa soi. Ja siellä ei voi yhtäkkiä olla sellainen iloinen ukko heiluttamassa. Mutta millainen ukko siellä siis on? Jos kuvakäsikirjoitus pyytää lasta, niin sinne ei laiteta jumalauta sellaista, millä on 2 pistettä silmiä ja hymy, kun me ollaan käytetty aikaa sen kaikkien muiden hahmojen niin kuin viilaamiseen. Tuo on niin kuin kaikista laiskin mahdollinen tapa tehdä se asia. Sitten jos mä kritisoin sitä, niin sit saat, että mä poistan sen. Niin mikäköhän olisi se oikea tapa toimia?"
+
+**Tuottajan kirjaus (oikea tapa):** kritiikki tarkoittaa, että asia tehdään kunnolla, ei poisteta. Lapsi tehdään samalla rigillä ja ilmejärjestelmällä kuin Kullervo (keho.js + hahmo.js, lapsen mittasuhteet), ilme ja ele musiikin tunteesta (kooda: hiljainen, painostava; ei hymyä eikä heilutusta), kynttilän valossa. Ohjaaja määrittelee, kriitikko arvioi, rakentaja tekee, tuottaja tarkastaa liikkeessä.
