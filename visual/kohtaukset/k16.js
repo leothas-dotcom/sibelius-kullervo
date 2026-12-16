@@ -52,7 +52,7 @@
 //   huivin otteen löysäys                                               | jousiaksentit 527.2, 527.35                                | 0.8 s
 //   (aksentti_B ja heikot soitinkanavat: ei omaa esinettä)
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho, kavely } from '../keho.js';
+import { ASENNOT, TOIMINNOT, sekoitaAsento, piirraKeho, kavely } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { PALETIT } from './k05.js';
 
@@ -272,6 +272,7 @@ const kortti = teeKortti({
       varinaV: S.voima((t) => S.kanava('rytmi_tiheys', t), { massa: 1, kitka: 2 }),
       puhPh: S.voima((t) => smooth(tPuhalla + 0.5, tPuhalla + 1.0, t) * (1 - smooth(tRit - 0.2, tRit, t)), { massa: 0.6, kitka: 2 }),
       laulu: tasoita((t) => Math.max(horn(t), 0.7 * fraasiOn(t)) * smooth(tRit + 2.0, tRit + 3.0, t), ta, tb, 0.05, 0.25),
+      lauluK: tasoita((t) => Math.max(horn(t), 0.7 * fraasiOn(t)) * smooth(tRit + 2.0, tRit + 3.0, t), ta, tb, 0.4, 0.6),   // vartalon nojaus: raskas, ei hyppyä torven tulossa (F = ma)
       laululP: tasoita((t) => Math.max(horn(t), 0.7 * fraasiOn(t)) * smooth(tRit + 2.0, tRit + 3.0, t), ta, tb, 0.2, 0.6),
       tremKerroin: (t) => S.ennakoi([tTrem], t, { ennen: 0.5, jalkeen: 3.5, muoto: 'gauss' }),
     };
@@ -488,14 +489,14 @@ const kortti = teeKortti({
       const kneel = { ...ASENNOT.polvillaan, kaanto: 0.62, talvi: TALVI, istuinLaji: 'ei' };
       const heel = { ...ASENNOT.kantapailla, kaanto: 0.62, talvi: TALVI, istuinLaji: 'ei' }, bend = { ...ASENNOT.kumartuu, kaanto: 0.62, talvi: TALVI, istuinLaji: 'ei' };
       let b = sekoitaAsento(kneel, heel, V.wH(t)); b = sekoitaAsento(walk, b, kn); b = sekoitaAsento(b, bend, V.wB(t));
-      const l = V.lean(t), lu = V.laulu(t), lp = V.laululP(t), st = V.startle(t);
+      const l = V.lean(t), lu = V.lauluK(t), lp = V.laululP(t), st = V.startle(t);
       const ke = kEvanha(t), kt = kTvanha(t), hk = V.hankaus(t) * (1 - smooth(tT28 - 0.5, tT28, t));
       const ph = 16 * V.varinaV.paikka(t);
       const hx = 0.1 * hk * Math.sin(ph), hy = 0.04 * hk * Math.cos(ph);
       const pose = { ...b, talvi: TALVI, olat: (b.olat || 0) + 0.25 * V.jann(t), s1: b.s1 + 28 * l * kn + 30 * lu - 18 * st, s2: b.s2 + 44 * l * kn + 42 * lu - 24 * st, kaula: b.kaula + 14 * l * kn + 20 * lu - 8 * lp - 10 * st, paa: b.paa + 6 * l * kn + 12 * lu - 16 * lp - 14 * st,
         lx: b.lx - 0.45 * l * kn - 0.35 * lu * 0 - 0.4 * st,
         ikE: [ke[0] + hx, ke[1] + hy, ke[2], ke[3]], ikT: [kt[0] - hx, kt[1] - hy, kt[2], kt[3]], kE: ke[4], kT: kt[4], ilme: ilmeNyt(t) };
-      return { x: N < iskuI.length - 1 ? x : XH, y: YF, h: HI, pose };
+      return { x: N < iskuI.length - 1 ? x : XH, y: YF, h: HI, pose: V.kadet(pose, t) };
     };
     // ---- LÄHTÖ (työlista 1, lyönti 9): nousee polvelta käsi polvella, sulkee luukun raolle, kääntyy vaiheittain, kävelee ovelle; leikkaus ulos iskulla ----
     const stand0 = { ...kavely(0.25), vE: [0, 10, 0], vT: [0, 10, 0], jE: [0.14, 0.28, 0], jT: [-0.14, 0.28, 0], lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, olat: 0, olkaEteen: 0.03, kaanto: 0.62, talvi: TALVI };   // nousun loppu: suora, peilisymmetrinen seisoma (suunnan vaihto ei näy), jalat yhdessä (ei jalkaa halkopinon päällä)
@@ -539,12 +540,25 @@ const kortti = teeKortti({
     V.kneeOff = (t) => { const k = apu(t); return rnH([k.KE[0] - 0.05, k.KE[1] + 0.2], 60, 0, 0.3, k.SE); };
     V.handleT = (t) => { const k = apu(t), h = HANDLE(t), W = pehmeaRaja(k.ST, [h[0], h[1]]); return [W[0], W[1], h[2], h[3], h[4]]; };
     V.handleOff = (t) => { const h = V.handleT(t); return [h[0], h[1], h[2], 0, 0.3]; };
+    // KÄSIASENNOT (ei rukousta: ei litteitä kämmeniä yhdessä): lämmittely tulen ääressä = TOIMINNOT.kammenet, käsiin puhallus = TOIMINNOT.kadetSuulle (kupit).
+    // Raidat (palmE/palmT, cupE/cupT) jäävät pohjalle luukun kahvan ja huivin otteen ajaksi; cue-ajat ennallaan, sekoitus sekoitaAsento:lla.
+    V.kadet = (pose, t) => {
+      const eiIK = { ...pose, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
+      const wCup = smooth(tHands - 0.2, tHands + 0.6, t) * (1 - smooth(tT27 - 1.2, tT27 - 0.8, t));
+      const wKahva = smooth(tClose - 1.7, tClose - 1.2, t) * (1 - smooth(tClose + 0.7, tClose + 1.2, t));
+      const wHuivi = smooth(tScarf - 1.0, tScarf - 0.5, t) * (1 - smooth(tScarf + 1.8, tScarf + 2.3, t));
+      const wKam = smooth(tPalm - 0.3, tPalm + 0.2, t) * (1 - smooth(tT28 + 0.1, tT28 + 0.7, t)) * (1 - wKahva) * (1 - wHuivi) * (1 - wCup);
+      let o = pose;
+      if (wKam > 0.001) o = sekoitaAsento(o, TOIMINNOT.kammenet(1, { pohja: eiIK }), wKam);
+      if (wCup > 0.001) o = sekoitaAsento(o, TOIMINNOT.kadetSuulle(1, { puhallus: true, lammitys: true, pohja: eiIK }), wCup);
+      return o === pose ? pose : { ...o, ilme: pose.ilme };
+    };
     V.hahmoI = (t) => {
       if (t <= tT28) return V.hahmoI0(t);
       const R = V.runko(t), p = R.p;
       let pose = p;
       if (t < tUp1) { const ke = V.kE(t), kt = V.kT(t); pose = { ...p, ikE: [ke[0], ke[1], ke[2], ke[3]], ikT: [kt[0], kt[1], kt[2], kt[3]], kE: ke[4], kT: kt[4] }; }
-      return { x: R.x, y: YF, h: HI, suunta: R.suunta, pose: { ...pose, ilme: ilmeNyt(t) } };
+      return { x: R.x, y: YF, h: HI, suunta: R.suunta, pose: V.kadet({ ...pose, ilme: ilmeNyt(t) }, t) };
     };
     // ulkona leikkauksen jälkeen: astuu ovesta ja kävelee oikealle (kotiin päin), askel per isku
     // viimeisen kontaktin (askel-isku) jälkeen sama vauhti jatkuu tasanne_ff_004:ään asti (ei pysähdystä eikä kiihtyvyyspiikkiä)
