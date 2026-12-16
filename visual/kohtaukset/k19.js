@@ -51,7 +51,7 @@
 //   kova leikkaus matalaan kuvaan, työntö kasvoihin         | tasanne_ff_012.alku .. aksentti_A_064          | smoothstep
 //   puolikuva: ovi, hän, ikkunat W5–W7, T5:n katto         | aksentti_A_064 .. kooda_c                    | smoothstep
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento } from '../keho.js';
+import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, luuranko, kulmaA } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKatu, aikataulu, HAHMO, HOR, VR, yS, LASKOKSET, sek, ASKEL } from './katu.js';
 
@@ -147,11 +147,15 @@ function vastaanotot(t, V) {
 
 // ---------------- asennot ----------------
 const jalka = (x) => [x, 0.28, 0];
-const SIT = { ...ASENNOT.mattas, istuinLaji: 'ei', s1: 34, s2: 60, kaula: 70, paa: 50, olat: 0, kaanto: 0.56, selin: 0, ikE: [1.95, 3.0, 150, 1], ikT: [1.85, 3.3, 125, 1], kE: 4, kT: 4 };
-const SIT_KASI = TOIMINNOT.kadetPolvilla(1, { pohja: SIT });                                                          // kädet polvilla (rigin toiminto)
-// välivaihe: lähikäsi povitaskulla (korttiTaskuun, ei korttia), kaukokäsi suoraan polvelle; kämmenet eivät ole yhdessä leuan edessä
-const SIT_POVI = { ...TOIMINNOT.korttiTaskuun(SIT, 0.58), kortti: 0, ikT: SIT_KASI.ikT, kT: SIT_KASI.kT, kmT: SIT_KASI.kmT, kPeiliT: SIT_KASI.kPeiliT, zT: SIT_KASI.zT };
-const KNEES = { ...SIT_KASI, s1: 9, s2: 12, kaula: 6, paa: -24, olat: 0.2, kE: 1, kT: 1 };                          // pää ylös taivaalle
+// Istuva alkuasento = K20:n/K21:n ISTUU (sama rakenne kuin k20.js: kädet polvilla rigin kadetPolvilla-toiminnolla, takamus portaalla, selkä lähes pysty ja hieman kumara,
+// pää alas). Kopio k20.js:n määrittelystä (k20 tuo tämän tiedoston, joten sitä ei voi tuoda tähän); k18.js päättyy samaan asentoon.
+const ISTUU0 = { ...ASENNOT.esine, esine: 0, istuinLaji: 'ei', ilme: 'tyhja', s1: 16, s2: 27, kaula: 34, paa: 40, vE: [22, 60, 4], vT: [26, 58, 0], zE: 9, kE: 3, kT: 3, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
+const ISTUU_KASI = TOIMINNOT.kadetPolvilla(1, { pohja: { ...ISTUU0, s1: ISTUU0.s1 - 14, s2: ISTUU0.s2 - 16, kaula: ISTUU0.kaula - 8 } });
+const kLo = (x) => ((x % 360) + 540) % 360 - 180;
+const fkKulmat = (kk) => { const a1 = kulmaA([kk.E[0] - kk.S[0], kk.E[1] - kk.S[1]]), a2 = kulmaA([kk.W[0] - kk.E[0], kk.W[1] - kk.E[1]]); return [a1, Math.max(0, kLo(a2 - a1)), kLo(kulmaA(kk.hx) - a2)]; };
+const KL_ISTUU = luuranko(ISTUU_KASI);
+export const ISTUU = { ...ISTUU0, vE: fkKulmat(KL_ISTUU.kE), vT: fkKulmat(KL_ISTUU.kT), kE: ISTUU_KASI.kE, kT: ISTUU_KASI.kT, kPeiliE: ISTUU_KASI.kPeiliE, kPeiliT: ISTUU_KASI.kPeiliT, zT: ISTUU_KASI.zT };
+const KNEES = { ...ISTUU, s1: 9, s2: 12, kaula: 6, paa: -24, olat: 0.2, kE: 1, kT: 1 };                          // pää ylös taivaalle
 const LEAN = { ...KNEES, lx: 0.2, ly: 2.2, s1: 44, s2: 26, kaula: 8, paa: -14, ikE: [1.9, 2.5, 85, 1], ikT: [1.65, 2.55, 80, 1], jE: jalka(0.85), jT: jalka(0.4) };
 const STAND = { ...ASENNOT.seisoo, istuinLaji: 'ei', lx: -0.1, ly: 4.05, s1: -7, s2: -3, kaula: -4, paa: -26, olat: 0.2, olkaEteen: -0.04,
   vE: [-14, 22, 2], vT: [10, 26, 0], kE: 1, kT: 1, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0], jE: jalka(0.5), jT: jalka(-0.15), selin: 0, kaanto: 0.6 };
@@ -165,12 +169,9 @@ const E = {
 
 function asento(t, V, R, S) {
   const tI = V.tI, tA = V.tA;
-  const pP = smooth(tA + 0.05, tA + 0.85, t), pH = smooth(tA + 0.5, tA + 1.3, t);   // 1) povitaskulle (+ kaukokäsi polvelle), 2) lähikäsi polvelle
   // nousu portaalta (augmentoitu teema): pää taivaalle -> eteenpäin nojaus -> pystyyn; nousu alkaa tA + 1.2 ja päättyy aksentti_A_054:ään (>= 1,5 s)
   const pUp = smooth(tA + 0.3, tA + 1.3, t), pLean = smooth(tA + 1.2, tA + 2.1, t), pP2 = smooth(tA + 1.9, tI['054'], t);
-  let a = sekoitaAsento(SIT, SIT_POVI, pP);
-  a = sekoitaAsento(a, SIT_KASI, pH);
-  a = sekoitaAsento(a, KNEES, pUp);
+  let a = sekoitaAsento(ISTUU, KNEES, pUp);
   a = sekoitaAsento(a, LEAN, pLean);
   a = sekoitaAsento(a, STAND, pP2);
   // leveä asento (UHMA): pysähdyttyä (jalka maahan aksentti_A_056:ssä) jalat leveäksi, nyrkit kyljille
