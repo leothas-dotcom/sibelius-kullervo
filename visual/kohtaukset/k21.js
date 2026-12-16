@@ -199,7 +199,7 @@ function kamera(t, S, V) {
   const CF = kamTaso(X0 + 0.55 * H, G - 4.3 * H, 6.6, 0.42, 0.5);             // kasvolähikuva miettiessä (Niko P45)
   mx(CF, e(V.tP6 - 0.5, V.H9.alku + 0.2) * (1 - e(V.t027 - 0.1, V.t027 + 1.6)));   // sisään pudotus_006:n aikana, perillä hiljaisuus_009:n alussa; ulos subito_f_027:ssä
   mx(C2, e(V.h5m, V.dim47.alku));
-  const C3 = (() => { const q = kamLuukku(5, LUUKKU[0], LUUKKU[1]); return { ...q, y: q.y - 24 }; })();                            // pudotus: luukku ~12 % kuvan leveydestä, kasvot, käsi ja luukku samassa kuvassa
+  const C3 = (() => { const q = kamLuukku(4.7, LUUKKU[0], LUUKKU[1]); return { ...q, y: q.y - 16 }; })();                            // pudotus: kasvot, käsi ja luukku samassa kuvassa
   mx(C3, e(V.dim47.alku + 1.5, V.H10.alku + 0.6) * (1 - e(V.t029 + 1.0, V.t029 + 2.4)));
   mx(seuraa, e(V.t029 + 2.2, V.dim48.alku + 1.5));                                 // lähtö: kamera seuraa häntä (x = V.x(t), F = ma)
   mx(LAAJA, e(V.tB259, V.tExit));                                        // aksentti_B_259 .. hiljaisuus_013.loppu: hidas vetäytyminen koko kuvaksi
