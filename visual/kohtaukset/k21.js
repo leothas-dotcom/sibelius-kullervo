@@ -437,14 +437,14 @@ function piirra(K, t, S, V) {
   // valo = K20:n loppu (kuu vasemmalta)
   K.valo.vari = '#C9D8F0'; K.valo.kohti = [-0.85, -0.35]; K.valo.heitto = [0.5, 0.1]; K.valo.reuna = 0.5;
   const ikk = V.AT.ikkunat(t);
-  const lapsi = null; void { nakyy: smooth(V.cresc58.alku, V.cresc58.alku + 1.0, t), kasi: smooth(V.tB258, V.tB258 + 0.8, t) * (0.9 + 0.1 * Math.sin(V.lepatus.paikka(t) * 3)) };
+  const lapsi = { nakyy: smooth(V.cresc58.alku, V.cresc58.alku + 1.0, t), kasi: smooth(V.tB258, V.tB258 + 0.8, t) * (0.9 + 0.1 * Math.sin(V.lepatus.paikka(t) * 3)) };
   const { Hm, meta } = hahmoTila(t, V, S);
   const x = Hm.x;
   const T = {
     ikkunat: ikk, liekki: V.lepatus.paikka(t), lapsi, luukku: 0,
     lippu: { tuuli: 0.3 + 0.4 * V.taso(t), vaihe: V.vaihe.paikka(t) * 1.6, isku: 0 },
     savu: V.vaihe.paikka(t) * 0.5, tuuli: 0.4 + 0.4 * V.taso(t),
-    jaljet: [],   // P73;      // omat jäljet loppuvat häipymispaikkaan
+    jaljet: [{ x0: 280, x1: 1330 }, { x0: X0 + 12, x1: Math.max(1619, Math.min(x, X_EXIT) - 15) }],      // omat jäljet loppuvat häipymispaikkaan
     hoyry: null,
   };
   piirraKatu(K, t, T);

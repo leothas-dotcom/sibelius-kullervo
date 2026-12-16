@@ -290,7 +290,7 @@ export function teeSauna(M) {
     // kädet polvilla rigin toiminnolla; kadetPolvilla kumartaa itse (+14/+16/+8 astetta), joten pohjasta vähennetään se: vartalo pysyy laulun asennossa (pää ylhäällä)
     const polvilla = TOIMINNOT.kadetPolvilla(1, { pohja: { ...p, s1: p.s1 - 14, s2: p.s2 - 16, kaula: p.kaula - 8 } });
     // lähempi käsi laskeutuu hitaasti avoimena kämmenenä pyyhkeen päälle viereen (kammenPintaan, vaakapinta); toinen käsi pysyy polvella
-    return polvilla;   // P73: pyyhe poistettu (näytti sensuuripalkilta); kädet lepäävät polvilla koko fermaatin, fermaatti = pysähtyminen
+    return re > 0 ? TOIMINNOT.kammenPintaan(re, V.kohde, { normaali: 'pysty', suunta: 1, pohja: polvilla }) : polvilla;
   }
 
   // seisoo: perusasento hengityksellä (ei käsien tekoa)
@@ -443,7 +443,7 @@ export function teeSauna(M) {
     c.fillStyle = '#8D6137'; c.beginPath(); c.ellipse(bx - 4, yb - 8, 18, 7, 0, Math.PI, 0); c.fill();
     c.strokeStyle = '#4A2F19'; c.lineWidth = 1.6; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(bx + i * 9 - 3, yb - 14); c.lineTo(bx + i * 9 + 3, yb - 2); c.stroke(); }
     const ap = 1 - smooth(V.tIstu0, V.tIstu1, t);   // ennen istumista pyyhe on penkillä lantion vieressä, istuessa sylissä (ristihäivytys)
-    void ap;   // P73: ei pyyhettä
+    if (ap > 0.01) { c.save(); c.globalAlpha = ap; pyyheKasa(c, PYYHE_X, by); c.restore(); }
   }
   function pyyheKasa(c, x, y) {   // taiteltu pyyhe penkillä: neljä kerrosta (korkeus PYYHE_KORKEUS), sininen reunajuova
     c.save();
@@ -599,7 +599,7 @@ export function teeSauna(M) {
         K.hahmo(c, { x: T.x, y: T.y, korkeus: FIG.h, suunta: T.suunta, asento: T.pose, tuuli: 0.06 + 0.12 * amp, tuuliHelma: 0.05, tuuliTukka: 0.04 + 0.1 * amp, varjoAlfa: 0, kontakti: clamp(1 - (T.y - (DECK - 2)) / 8, 0, 1) });
         ph();
         // taiteltu pyyhe sylissä reiden päällä, reiden kulmassa (piirretään hahmon jälkeen: peittää takin helman; kämmen lepää pinon yläpinnalla)
-        const al = 0;   // P73: ei pyyhettä sylissä
+        const al = smooth(V.tIstu0, V.tIstu1, t);
         if (al > 0.01) {
           const [lx, ly] = piste(T, LAP.mid);
           c.save(); c.globalAlpha = al; c.translate(lx, ly); c.rotate(-LAP.ang);

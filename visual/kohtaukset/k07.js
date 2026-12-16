@@ -82,9 +82,8 @@ const ZOOM = { juoksu0: 1.6, juoksu1: 2.0, keski: 2.6, kortti: 3.1, puoli: 7.0, 
 const PORO = { h: 46, n: 30, nopeus: 55, kohde: [560, 700, 830], hidastus: 0.5, askel: 0.26, liike: 1.5, liikeL: 0.9, kaantyjia: 6, kaantoViive: 0.3, kaantoVali: 0.2,
   ylitysKesto: 1.5, harja: 0.45, syvyys: 2.9, lahtoAlku: 0.8, lahtoHajonta: 1.6, vW: 38 };
 // poron reaktio viulun iskuun (dt = t - isku >= 0): pää nousee (tau 0.045 s), pito, palautuu; hyppy ballistinen 0.30 s; sorkat värähtävät; korva kääntyy
-// P73: porot eivät hypi eikä tokka aaltoile iskuissa (hytkyi tahdissa); iskun vastaanottaja on yhden poron rauhallinen pään nosto
-const REA = { kynnys: 0.7, yhdista: 0.45, paaTau: 0.25, paaPito: 0.75, paaPalaa: 0.55, hyppyKesto: 0.30, hyppyKorkeus: 0, jalkaAmp: 0, jalkaJakso: 0.18, jalkaTau: 0.25,
-  aalto: 900, aaltoAmp: 0, aaltoMatka: 520, ikkuna: 4.5, kuuluu: [140, 1780, 260, 1010] };
+const REA = { kynnys: 0.7, yhdista: 0.45, paaTau: 0.045, paaPito: 0.75, paaPalaa: 0.55, hyppyKesto: 0.30, hyppyKorkeus: 0.2, jalkaAmp: 0.35, jalkaJakso: 0.18, jalkaTau: 0.25,
+  aalto: 900, aaltoAmp: 0.3, aaltoMatka: 520, ikkuna: 4.5, kuuluu: [140, 1780, 260, 1010] };
 const FR = [0.5, 0.28, 0.74, 0.4, 0.62, 0.18, 0.84, 0.34, 0.68];     // kohdeslotit ruudun leveydestä: reagoivat porot hajaantuvat kuvaan
 const MAI = { pilvi: { x: 1060, y: 340, vauhti: 8 }, pilviV: '#9A8BA6', pilviVarjo: '#6B5F7E', sammuu: 0.6,
   laikku: { x: 1090, vauhti: 6, korkeus: 0.5, rx: 250, ry: 70, vari: '#F8D48C' },
@@ -586,7 +585,7 @@ function piirra(K, t, S, V) {
     const nyok = S.ennakoi(V.poroT, t, { ennen: 0.001, jalkeen: 0.9, muoto: 'kosini' });
     const nykays = S.ennakoi(V.iskuT, t, { ennen: 0.001, jalkeen: 0.5, muoto: 'kosini' }) * smooth(V.tHL, V.tHL + 0.6, t);
     const aurinkoon = smooth(V.poroT[2], V.tLoppu - 0.3, t);
-    a = { ...a, paa: a.paa + 8 * alas + 5 * nyok + 0 * nykays - 9 * aurinkoon, kaula: a.kaula + 3 * alas, olat: (a.olat || 0) + 0.05 * nyok };
+    a = { ...a, paa: a.paa + 8 * alas + 5 * nyok + 2.5 * nykays - 9 * aurinkoon, kaula: a.kaula + 3 * alas, olat: (a.olat || 0) + 0.05 * nyok };
     // elossa: hengitys (korkea-kanava) ja painonsiirto tuulen voimasta (F=ma), ei paikallaan jäätyneenä
     const heilu = clamp(V.tuuliV.paikka(t - 0.3), -1, 1);
     a = { ...a, s2: a.s2 + 2.5 * (V.henki(t) - 0.4), lx: a.lx + 0.06 * heilu * kLev, olat: (a.olat || 0) + 0.025 * heilu * kLev };

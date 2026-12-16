@@ -249,7 +249,7 @@ function piirra(K, t, S, V) {
     savu: vp * 0.5, tuuli: 0.4 + 0.4 * V.taso(t),
     punainen: (1 - gP) * pv, vihrea: gP * pv * 0.62,        // vihreä valo osittain: talot ja lumi säilyttävät oman värinsä
     verho: { uusi: true, etu: 1, alfa: 1 - sammuu, vaihe: vp * 0.5, laskos, vihrea: gS, korkeus: 1 - 0.85 * kasaan },
-    jaljet: [],   // P73: ei valmiita jälkipolkuja;   // tulojäljet (K19): hän kävelee niitä pitkin takaisin
+    jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: X_ALKU - 18 }],   // tulojäljet (K19): hän kävelee niitä pitkin takaisin
     hoyry: { tau: V.AT.tau(t), voima: 0.8, pehmea: true },
   };
   const w = -(0.3 + 0.6 * V.taso(t)) * (1 - 0.5 * smooth(V.tP, V.tau4.loppu, t));   // tuuli takaa vasemmalle: tukka ei lyö kasvoille

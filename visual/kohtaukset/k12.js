@@ -441,7 +441,7 @@ function piirra(K, t, S, V) {
     for (let i = 0; i < 150; i++) { const X = -1400 + (XPIDE + 2800) * (i + 0.5 * hash(i * 3.3)) / 150, [x, y, k] = K.p3(X, 0, 0.85); if (!K.nakyy(0.85) || x < -200 || x > 2120) continue;
       K.kaislat(c, { x0: x - 45 * k, x1: x + 45 * k, y: y + 18 * k, h: (34 + 30 * hash(i * 5.1)) * k, n: 7, siemen: 40 + i, taipuma: tuuliK(0.25 + 0.2 * hash(i)), vari: '#5B5434', paksuus: 0.9 * k }); }
   });
-  if (false) K.maailma(0.6, (c) => {   // P73: lähin kaislarivi ilmestyi ja katosi kameran mukana (K.nakyy-portti); poistettu
+  K.maailma(0.6, (c) => {
     const kk = K.p3(0, 0, 0.6), y0 = kk[1] + 18 * kk[2];
     K.heittoVarjo(c, { x: 0, y: y0, alfa: 0.4, kehys: [-320, y0 - 80 * kk[2], 2240, y0 + 2] }, (b) => {
       for (let i = 0; i < 40; i++) { const X = -1500 + (XPIDE + 3000) * (i + 0.6 * hash(i * 2.1)) / 40, [x, y, k] = K.p3(X, 0, 0.6); if (x < -300 || x > 2220) continue;
