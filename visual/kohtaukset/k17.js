@@ -45,9 +45,12 @@
 //   nousu 3: täyteen asentoon                       | aihe_F_3                                                     | 40 % esiintymästä
 //   huuto: henkäys, suu aukeaa, kaiku                | fermaatti_040 (henkäys) -> seuraava isku (huuto), kaiut iskuilla | 0.4 s; kaiku 1.6 s
 //   tuuli loppuu kuin seinään                       | pudotus_004                                                  | 0.25 s
+//   v8 (vedos 6, 16.12.): kädet = rigin kävelyn kädet (kavely(), heilunta 55 %, kumaruus vähennetty) koko nousun; ei polvillaan raahausta, ei nyrkkiä, ei käsi otsalla
+//   askel per isku fermaatti_034:stä (subito_f_022 = upotus) t13:a edeltävään iskuun | S.ev.iskut, fer34, tK, t13 | kumaruus psi: puuska syventää, aihe_F_1/2/3 -> 0.8/0.5/0
+//   tähystys (kasiSilmille) t13 -> aihe_F_3.alku, helpottunut ilme | t13, aihe_F_3 | 0.9 s ylös / alas; huuto laskee fermaatti_041:ssä, kortti ulos 1.2 s, katse korttiin ja kaupunkiin ennen pudotus_004:ää
 // Diskreettien tekojen väli: pisin hiljainen kohta n. 3 s (fermaatti_034: nojaa tuulta vasten, pää ja kädet liikkuvat jatkuvasti).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho, TOIMINNOT } from '../keho.js';
+import { ASENNOT, sekoitaAsento, piirraKeho, TOIMINNOT, kavely } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 import { maisema, hahmoX, lakiY, LAKI, PAL_TALVI, sekoitaVari, kaksi, ruutuLeike } from './tunturi.js';
 
@@ -57,18 +60,20 @@ const P = { ...PAL_TALVI, tunturi: '#4F6288', tunturiV: '#7F91B3', tunturiLumi: 
 
 const { sin, cos, exp, abs, min, max, PI, hypot, floor, sqrt, atan2 } = Math;
 const HAHMO_H = 220, PH = HAHMO_H / 7.5;
-const L = 26, C = 22;                       // askelen pituus (kuljettu matka) ja vedon pituus polvillaan, px
-const SINK = { x0: 1.65, x1: 1.4, polvi: 0.95 };    // hangen syvyys (pään mittoina) kahlatessa / polvillaan
+const L = 20;                               // askelen pituus (kuljettu matka), px
+const SINK = { x0: 0.5, x1: 0.4, polvi: 0.95 };   // hangen syvyys: nilkkaa-säärtä myöten, jotta jalan nosto pysyy matalana (ei polvi rinnassa)    // hangen syvyys (pään mittoina) kahlatessa / polvillaan
 const NILKKA = 0.28;
 const NOUSU = [0.6, 0.55, 0.4];
 const POLLAHDYS = 2.2, SEINA = 0.25;
 const HUUTO_ILME = { ...ILMEET.paatos, huuto: 0.85, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35, suuKaari: 0.35, kulmaKurtistus: 0.1, kulmaSisa: 0.1, luomiAukko: 0.7, katseY: -0.2, poskiJannitys: 0, alaluomiJannitys: 0, leuanTyonto: 0, nyokkays: 0 };
 const TUULI_ILME = { ...ILMEET.uhma, luomiAukko: 0.26, katseY: 0.15, alaluomiJannitys: 0.8 };
 // huuto laella: uhma. Jalat leveästi, polvet koukussa, rintakehä auki ja eteen, pää taakse, nyrkit viistosti alas-taakse
-const HUUTO_P = { ...ASENNOT.leveasti, lx: -0.1, ly: 3.4, s1: -3, s2: -12, kaula: -2, paa: -30, olat: 0.8, olkaEteen: -0.1, vE: [-42, 30, 8], vT: [135, 55, 0], kE: 1, kT: 1, jE: [1.55, 0.28, 8], jT: [-1.55, 0.28, -8] };
+const HUUTO_P = { ...ASENNOT.leveasti, lx: -0.1, ly: 3.4, s1: -3, s2: -12, kaula: -2, paa: -30, olat: 0.8, olkaEteen: -0.1, vE: ASENNOT.seisoo.vE, vT: ASENNOT.seisoo.vT, kE: ASENNOT.seisoo.kE, kT: ASENNOT.seisoo.kT, jE: [1.55, 0.28, 8], jT: [-1.55, 0.28, -8] };
 const SURU_ILME = { ...ILMEET.suru, luomiAukko: 0.22 };
 const UUPUMUS_ILME = { ...ILMEET.uupumus, luomiAukko: 0.12 };
 const IHMETYS_ILME = { ...ILMEET.ihmetys, suuAukko: 0.12, luomiAukko: 0.85 };
+const HELPOTUS_ILME = { ...ILMEET.lepo, kulmaSisa: 0.25, kulmaUlko: 0.15, luomiAukko: 0.62, suuKaari: 0.45, suuLeveys: 0.2, suuAukko: 0.12, leukaAlas: 0.1, katseY: 0.1 };   // t13: helpotus (kulmat rentoutuvat, suupielet nousevat)
+const KORTTI_KATSE = { ...ILMEET.lepo, luomiAukko: 0.5, katseY: 0.65, suuKaari: 0.1 };
 const HENKI_ILME = { ...ILMEET.paatos, luomiAukko: 0.88, katseY: -0.4, suuAukko: 0.3 };
 let RYTMI = null;                           // soitinryhmat_kullervo1.json (rytmin_vaihdot), ladataan alusta():ssa
 
@@ -94,13 +99,13 @@ function pchip(pts) {   // monotoninen kuutiointerpolaatio; peräkkäiset samat 
 const harja = (siemen, y, h) => (x) => { let v = 0; for (let i = 0; i < 3; i++) { const a = hash(siemen + i * 3.1), fr = 0.0011 * (1 + i * 1.9 + a); v += (0.62 / (i + 1)) * (0.5 + 0.5 * cos(x * fr + a * 6.3)); } return y - h * clamp(v / 1.05, 0.05, 1) ** 1.3; };
 const HARJA = { 5: harja(11, 712, 170), 9: harja(3, 668, 120) };
 
+// rigin kävelyn kädet (kavely(v)) kumaraan asentoon: kulma on rungon suhteen, joten kumaruus (astetta) vähennetään, ettei käsi ojennu eteen huitomaan;
+// heilunta 55 %, kyynärpää pehmeästi koukussa, kämmen reittä kohti (kE/kT rigin omat)
+const kadetKavely = (v, kumara) => { const kv = kavely(v), f = (x) => [0.55 * x[0] - 0.8 * kumara, x[1] + 4, x[2]]; return { vE: f(kv.vE), vT: f(kv.vT), kE: kv.kE, kT: kv.kT }; };
 // ---------------- asennot ----------------
 const ilma = (x, y, k) => [x, y, k];
 const WADE = { ...ASENNOT.uhma, lx: 0.3, ly: 3.95, s1: 22, s2: 24, kaula: 26, paa: 14, olat: 0.4, olkaEteen: 0.12, kaanto: 0.66, vE: [0, 60, 0], vT: [58, 120, 0], kE: 1, kT: 4 };
-const KYYRY = { ...ASENNOT.uhma, lx: 0.2, ly: 2.75, s1: 30, s2: 32, kaula: 34, paa: 18, olat: 0.35, vE: [24, 14, 0], vT: [30, 16, 0], kE: 1, kT: 1, jE: [1.05, 0.28, 0], jT: [-0.85, 0.28, 12], ilme: 'uhma' };
-const LEVEA = { ...ASENNOT.leveasti, vE: [-28, 22, 0], vT: [24, 22, 0], kE: 1, kT: 1, ly: 3.95 };
-const KNEEL = { ...ASENNOT.polvillaan, lx: 0.1, ly: 2.0, s1: 26, s2: 44, kaula: 40, paa: 30, olat: 0.3, kaanto: 0.58, vE: [50, 118, 0], vT: [20, 50, 0], kE: 4, kT: 1, jE: ilma(-1.45, 0.4, 70), jT: ilma(-1.65, 0.4, 72) };
-const KNEEL_PYSTY = { ...ASENNOT.polvillaan, lx: 0.0, ly: 2.2, s1: 16, s2: 26, kaula: 30, paa: 22, olat: 0.2, vE: [20, 10, 0], vT: [30, 12, 0], kE: 1, kT: 1, jE: ilma(-1.5, 0.78, 70), jT: ilma(-1.65, 0.78, 72) };
+const LEVEA = { ...ASENNOT.leveasti, vE: ASENNOT.seisoo.vE, vT: ASENNOT.seisoo.vT, kE: ASENNOT.seisoo.kE, kT: ASENNOT.seisoo.kT, ly: 3.95 };
 
 // ---------------- valmistelu ----------------
 function valmistele(S) {
@@ -123,23 +128,26 @@ function valmistele(S) {
     for (;;) { st -= 4; if (st < 0) break; lista.unshift({ T: [isk[st], isk[st + 1], isk[st + 2], isk[st + 3], isk[st + 4]], Pv: [0, 0.25, 0.5, 0.75, 1] }); if (isk[st] <= t0) break; }
     lista.forEach((s, k) => { s.k = k; s.f = pchip(s.T.map((tt, i) => [tt, s.Pv[i]])); s.tLift = s.T[0]; s.tPlant = s.T[s.T.length - 2]; wade.push(s); });
   }
-  // --- polvillaan raahautuminen: veto = neljä iskua alkaen A_048:sta (tasanne_ff_008 jälkeen) ---
-  const tA48 = ta('aksentti_A_048'), crawl = [];
-  { let i = near(tA48);
-    for (; isk[i + 4] <= F[0].alku - 0.4; i += 4) { const s = { T: [isk[i], isk[i + 1], isk[i + 2], isk[i + 3], isk[i + 4]], Pv: [0, 0.25, 0.5, 0.75, 1], k: crawl.length }; s.f = pchip(s.T.map((tt, j) => [tt, s.Pv[j]])); crawl.push(s); } }
-  const N = wade.length, M = crawl.length;
-  const XEND = LAKI.x + 10, X0 = XEND + N * L + M * C;
-  const gb = (u) => sm01((u - 0.6) / 0.4), gc = (u) => sm01((u - 0.45) / 0.4);
+  // --- nousu laelle: askel per isku (neljä iskua = yksi askel) puuskasta (fermaatti_034) t13:a edeltävään iskuun asti. Ensimmäinen askel on puuskaa vastaan: nosto fermaatti_034:n alussa,
+  //     upotus subito_f_022:ssa (puuska painaa jalan hankeen), painonsiirto seuraavalla iskulla ---
+  const fer34 = S.cue('fermaatti_034');
+  { const i1 = near(fer34.alku), tm = (a, b) => (a + b) / 2;
+    const s0 = { T: [isk[i1], tm(isk[i1], tK), tK, tm(tK, isk[i1 + 1]), isk[i1 + 1]], Pv: [0, 0.25, 0.5, 0.75, 1] };
+    const lisa = [s0];
+    for (let i = i1 + 1; isk[i + 4] <= t13; i += 4) lisa.push({ T: [isk[i], isk[i + 1], isk[i + 2], isk[i + 3], isk[i + 4]], Pv: [0, 0.25, 0.5, 0.75, 1] });
+    for (const s of lisa) { s.k = wade.length; s.f = pchip(s.T.map((tt, i) => [tt, s.Pv[i]])); s.tLift = s.T[0]; s.tPlant = s.T[s.T.length - 2]; wade.push(s); }
+  }
+  const N = wade.length;
+  const XEND = LAKI.x + 10, X0 = XEND + N * L;
+  const gb = (u) => sm01((u - 0.6) / 0.4);
   const stepAt = (lista, t) => {
     if (t <= lista[0].T[0]) return { st: lista[0], u: 0 };
     for (const s of lista) if (t < s.T[s.T.length - 1]) return { st: s, u: s.f(t) };
     return { st: lista[lista.length - 1], u: 1 };
   };
   const progW = (t) => { const { st, u } = stepAt(wade, t); return st.k * L + L * gb(u); };
-  const progC = (t) => { if (t <= crawl[0].T[0]) return 0; const { st, u } = stepAt(crawl, t); return st.k * C + C * gc(u); };
-  const prog = (t) => progW(t) + progC(t);
+  const prog = (t) => progW(t);
   const xb = (t) => X0 - prog(t);
-  const tCrawl0 = crawl[0].T[0], tCrawl1 = crawl[M - 1].T[4];
 
   // --- rytmin vaihdot -> teon laatu (nosto, heilunta, lumen tiheys) ---
   const vaihdot = RYTMI.rytmin_vaihdot.filter((v) => v.aika >= t0 - 30 && v.aika <= tLoppu + 5).sort((a, b) => a.aika - b.aika);
@@ -166,8 +174,8 @@ function valmistele(S) {
   const tuuliV = S.voima((t) => A(t) - 0.5, { massa: 2, kitka: 1.5, jousi: 1 });
   const henki = S.pehmea('korkea', 0.15, 0.9);
 
-  const V = { t0, t13, tLoppu, tP4, ff, ak, iskutLiput, F, fer32, fer40, fer41, tG1, tK, wade, crawl, N, M, X0, XEND, stepAt, progW, progC, prog, xb, tCrawl0, tCrawl1,
-    gb, gc, rytmi, rise, tWide1, tHuuto, kaiut, A, myrsky, juova, huoju, tuuliV, henki, isk };
+  const V = { t0, t13, tLoppu, tP4, ff, ak, iskutLiput, F, fer32, fer34, fer40, fer41, tG1, tK, wade, N, X0, XEND, stepAt, progW, prog, xb,
+    gb, rytmi, rise, tWide1, tHuuto, kaiut, A, myrsky, juova, huoju, tuuliV, henki, isk };
   V.kamera = valmisteleKamera(V, S);
   valmisteleHarja(V);
   V.lipat = valmisteleLiput(V, S);
@@ -178,18 +186,24 @@ function valmistele(S) {
 function sinkH(t, V) {
   const x = V.xb(t), a = clamp((V.X0 - x) / (V.X0 - V.XEND), 0, 1);
   const kahlaus = lerp(SINK.x0, SINK.x1, a);
-  const kaato = sm01((t - V.tK) / 1.0);
   const r1 = V.rise[0](t), r2 = V.rise[1](t), r3 = V.rise[2](t);
-  let s = lerp(kahlaus, SINK.polvi, kaato);
-  s = lerp(s, 0.55, r1); s = lerp(s, 0.25, r2); s = lerp(s, 0.0, r3);
+  let s = kahlaus;
+  s = lerp(s, 0.3, r1); s = lerp(s, 0.2, r2); s = lerp(s, 0.0, r3);
   return s;
 }
 
 // ---------------- hahmon asento ----------------
+// vartalon kumaruus psi 0..1: 0 täysi pituus, 0.6 kahlaus (WADE), 1 syvä kumara. Syvenee puuskassa (subito_f_021 -> subito_f_022), nousee aihe_F_1 -> _2 -> _3 (0.8 -> 0.5 -> 0)
+function kumara(t, V) {
+  let p = lerp(0.35, 0.45, smooth(V.tG1 - 0.12, V.tK, t));
+  p = lerp(p, 0.4, V.rise[0](t)); p = lerp(p, 0.25, V.rise[1](t)); p = lerp(p, 0.0, V.rise[2](t));
+  return p;
+}
+const kumaraAsento = (p) => ({ s1: 4 + 33 * p, s2: 6 + 29 * p, kaula: 8 + 26 * p, paa: 20 * p, ly: 4.05 - 0.2 * p });   // koko keho nojaa tuuleen suorana (n. 15-19 astetta p 0.35-0.45), lantio korkealla
 function kahlausAsento(t, V) {
   const { st, u } = V.stepAt(V.wade, t), k = st.k, ry = V.rytmi(t);
   const sw = k % 2 === 0 ? 'T' : 'E';
-  const sink = sinkH(t, V), lift = 0.55 * ry.nosto;
+  const sink = sinkH(t, V), lift = 0.3 * ry.nosto;
   const sb = k * L + L * V.gb(u), X0 = V.X0, G = (p) => lakiY(X0 - p);
   const hs = u < 0.5 ? lerp(-sink, lift, sm01(u / 0.25)) : lerp(lift, -sink, sm01((u - 0.5) / 0.25));
   const fs = (k - 0.5) * L + 2 * L * sm01((u - 0.1) / 0.45), fp = (k + 0.5) * L;
@@ -197,86 +211,41 @@ function kahlausAsento(t, V) {
   const kulma = lerp(0, 46, sm01(u / 0.25) * (1 - sm01((u - 0.5) / 0.25))) + 8 * sin(PI * clamp((u - 0.75) / 0.25, 0, 1));
   const swing = [rel(fs), NILKKA + sink + hs + dg(fs), kulma], stance = [rel(fp), NILKKA + dg(fp), 6 * sm01((u - 0.75) / 0.25)];
   // keho: lantio painuu upotuksessa ja nousee painonsiirrossa; ylävartalo keinuu iskujen mukana
-  const dip = 0.2 * sm01((u - 0.5) / 0.25) - 0.2 * sm01((u - 0.75) / 0.25);
+  const dip = 0.08 * sm01((u - 0.5) / 0.25) - 0.08 * sm01((u - 0.75) / 0.25);
   const ew = sm01((u - 0.1) / 0.5), pump = sw === 'E' ? 1 - ew : ew;
-  const a = { ...WADE, ly: WADE.ly - dip, s1: WADE.s1 + 4 * sin(PI * clamp((u - 0.5) / 0.5, 0, 1)), vE: [lerp(-18, 30, 1 - pump), 52, 0], ilme: TUULI_ILME,
+  // kädet: rigin kävelyn omat kädet (kavely(v): kämmen reittä kohti, sormet puoliksi koukussa, kyynärpää pehmeästi koukussa); vastakkainen käsi jalan kanssa, heilunta = jalan matka (u 0.05..0.75)
+  const ka = kumaraAsento(kumara(t, V));
+  const kv = kadetKavely(0.5 * (k + sm01((u - 0.05) / 0.95)), ka.s2);
+  const a = { ...WADE, ...ka, ly: ka.ly - dip, s1: ka.s1 + 4 * sin(PI * clamp((u - 0.5) / 0.5, 0, 1)), vE: kv.vE, vT: kv.vT, kE: kv.kE, kT: kv.kT, ilme: TUULI_ILME,
     jE: sw === 'E' ? swing : stance, jT: sw === 'T' ? swing : stance };
   return a;
 }
-function tukeutuminen(t, V) {   // fermaatti_034: hän pitää pintansa, nojaa tuulta vasten, pää ja kädet liikkuvat
-  const w = sm01((t - V.tG1) / 0.6);
-  const s = V.tuuliV.paikka(t);
-  return { s1: 10 * w + 5 * sin(s * 1.3), s2: 6 * w, paa: 8 * w + 3 * sin(s * 0.9 + 1), vE: [lerp(10, 34, w) + 6 * sin(s * 1.7), 58 + 8 * w, 0], w };
-}
-function raahaus(t, V) {   // polvillaan: veto = neljä iskua. Vetävä käsi: ojennus, upotus, veto (keho liikkuu), nosto. Toinen käsi suojaa kasvoja.
-  const { st, u } = V.stepAt(V.crawl, t), k = st.k, sinkk = sinkH(t, V);
-  const E = k % 2 === 0;                       // vetävä käsi: E (lähi) parillisilla
-  const sb = k * C + C * V.gc(u), reach = 1.9, hw = k * C + reach * PH;     // käden maailmapaikka (kiinni hangessa) vedon ajan
-  const aktiivi = clamp(sm01(u / 0.12) * (1 - sm01((u - 0.9) / 0.1)), 0, 1);
-  const ylos = u < 0.5 ? lerp(0.7, 0.1, sm01((u - 0.2) / 0.3)) : lerp(0.1, 0.5, sm01((u - 0.85) / 0.15));
-  const x = u < 0.5 ? lerp(1.0, reach, sm01(u / 0.3)) : (hw - sb) / PH;
-  const y = sinkk + ylos - 0.05;
-  const ik = [x, y, 70, aktiivi];
-  const a = { ...KNEEL, ly: KNEEL.ly - 0.1 * sm01((u - 0.45) / 0.2) + 0.1 * sm01((u - 0.65) / 0.3), s1: KNEEL.s1 + 8 * sm01((u - 0.4) / 0.3) - 8 * sm01((u - 0.7) / 0.3), ilme: SURU_ILME, kT: 1, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
-  if (E) { a.ikE = ik; a.kE = 4; a.vT = [58, 120, 0]; a.kT = 4; } else { a.ikT = ik; a.kT = 4; a.vE = [22, 30, 0]; a.kE = 1; }
-  return a;
-}
-
 function asento(t, V) {
-  let a;
-  const tW1 = V.tG1;
-  if (t < tW1 + 0.001) a = kahlausAsento(t, V);
-  else {
-    a = kahlausAsento(tW1, V);
-    const q = tukeutuminen(t, V);
-    a = { ...a, s1: a.s1 + q.s1, s2: a.s2 + q.s2, paa: a.paa + q.paa, vE: q.vE };
-    const g = V.tuuliV.paikka(t);
-    a.lx = a.lx - 0.12 * q.w; a.ly = a.ly - 0.12 * q.w + 0.04 * sin(g * 1.4);
-  }
+  let a = kahlausAsento(t, V);
   // puuska työntää (subito_f_021): ylävartalo taakse, kevyt reaktio
   const tyonto = V.rytmi(t).heilu * clamp(1.0 * smooth(V.tG1 - 0.12, V.tG1, t) * (1 - smooth(V.tG1, V.tG1 + 1.0, t)), 0, 1);
   a = { ...a, s1: a.s1 - 14 * tyonto, s2: a.s2 - 10 * tyonto, paa: a.paa - 8 * tyonto, lx: a.lx - 0.2 * tyonto };
-  // kaatuminen polvilleen (subito_f_022)
-  const kaato = sm01((t - V.tK) / 1.0);
-  if (kaato > 0) {
-    const polvi = t >= V.tCrawl0 && t < V.tCrawl1 + 0.001 ? raahaus(t, V) : (t >= V.tCrawl1 ? { ...KNEEL_PYSTY } : { ...KNEEL, ilme: SURU_ILME, kT: 1 });
-    // vetokäsien ja kyykyn välitila: pehmennä liittymä veron alkuun ja loppuun
-    const ala = sm01((t - V.tCrawl0) / 0.5), yla = 1 - sm01((t - (V.tCrawl1 - 0.1)) / 0.9);
-    const kneel = sekoitaAsento({ ...KNEEL, ilme: SURU_ILME }, polvi, t >= V.tCrawl1 ? (1 - yla) : ala);
-    kneel.ikE = polvi.ikE ?? [0, 0, 0, 0]; kneel.ikT = polvi.ikT ?? [0, 0, 0, 0];
-    if (t >= V.tCrawl1) { kneel.ikE = [0, 0, 0, 0]; kneel.ikT = [0, 0, 0, 0]; }
-    a = sekoitaAsento(a, kneel, kaato);
-    if (kaato > 0.5) { a.ikE = polvi.ikE ?? a.ikE; a.ikT = polvi.ikT ?? a.ikT; }
-  }
-  // nousut
   const [r1, r2, r3] = V.rise.map((f) => f(t));
-  if (r1 > 0) a = sekoitaAsento(a, KYYRY, r1);
-  if (r2 > 0) a = sekoitaAsento(a, { ...ASENNOT.uhma }, r2);
-  if (r3 > 0) a = sekoitaAsento(a, LEVEA, r3);
-  if (r1 > 0) { a.ikE = [0, 0, 0, 0]; a.ikT = [0, 0, 0, 0]; }
   // jatkuva elo: tuuli (F = ma -kanava) heittää ylävartaloa; nousuissa liike koko ajan
-  { const sw = V.tuuliV.paikka(t), nm = clamp(0.4 + 0.6 * V.myrsky(t), 0, 1), pu1 = sin(PI * r1), st2 = sin(PI * r2);
-    a = { ...a, s1: a.s1 + 4 * nm * sin(sw * 1.1) + 6 * st2 * sin(sw * 0.7 + 2), paa: a.paa + 3 * nm * sin(sw * 0.8 + 1), lx: a.lx + 0.05 * nm * sin(sw * 0.9) + 0.3 * st2 * (1 - r2) * sin(sw * 1.6), ly: a.ly - 0.2 * pu1 + 0.12 * st2 * sin(sw * 1.3) };
-    const hold = t >= V.tCrawl1 && r1 <= 0 ? 1 : 0;   // polvilla ennen nousua: hengitys ja käsien painallus hankeen tuulen tahdissa
-    if (hold) { const p = sin(sw * 1.9); a = { ...a, ly: a.ly + 0.16 * p, s1: a.s1 + 7 * p, vE: [14 + 12 * p, 8, 0], vT: [26 - 12 * p, 12, 0] }; }
-    if (r1 > 0 && r1 < 1) { a.vE = [26 + 30 * pu1, 8 + 10 * pu1, 0]; a.vT = [34 + 34 * pu1, 10, 0]; }
-    if (r2 > 0 && r2 < 1) { a.vE = [-24 * st2 + 14, 24, 0]; a.vT = [30 * st2 + 20, 20, 0]; } }
-  // aihe_F_3 (täysi asento): kädet nyrkkiin, kyynärpäät koukussa rinnan korkeudelle (rigin nyrkit), ei suorina roikkuen; korkeus keinuu tuulikanavan (tuuliV) tahdissa
-  { const wn = sm01((t - (V.F[2].alku - 1.0)) / 1.2);
-    if (wn > 0.001) { const sw = V.tuuliV.paikka(t); a = TOIMINNOT.nyrkit(wn, { pohja: a, korkeus: clamp(0.5 + 0.12 * sin(sw * 0.8 + 0.5), 0, 1) }); } }
+  { const sw = V.tuuliV.paikka(t), nm = clamp(0.4 + 0.6 * V.myrsky(t), 0, 1);
+    a = { ...a, s1: a.s1 + 4 * nm * sin(sw * 1.1), paa: a.paa + 3 * nm * sin(sw * 0.8 + 1), lx: a.lx + 0.05 * nm * sin(sw * 0.9) }; }
+  // t13: hän pysähtyy (viimeinen askel päättyy t13:a edeltävään iskuun) ja tähystää kaupungin valoihin: käsi silmille (TOIMINNOT.kasiSilmille) nousee t13:sta 0,9 s,
+  // pysyy, ja laskee aihe_F_3:n alussa (pyyhkäisy 607,59) 0,9 s
+  { const th = smooth(V.t13, V.t13 + 0.9, t) * (1 - smooth(V.F[2].alku, V.F[2].alku + 0.9, t));
+    if (th > 0.001) a = { ...TOIMINNOT.kasiSilmille(th, { pohja: a, kasi: 'E' }), ilme: a.ilme }; }
   // ilme
   let il = ilmeOlio(a.ilme);
   // ilmeen kaari: ponnistus (kahlaus) -> uupumus (fermaatti_032 .. kaato) -> suru (polvillaan) -> uupumus (polvilla ennen nousua) -> uhma (aihe_F_1..2, nousu 1..2)
   //   -> ihmetys (t13: kaupungin valot) -> päättäväinen katse ylös (aihe_F_3) -> henkäys (fermaatti_040) -> huuto. Kaikki pehmeitä liukuja, ei hyppyjä.
   il = sekoitaIlme(il, UUPUMUS_ILME, 0.9 * smooth(V.ff[2] + 1.5, V.fer32.loppu + 0.2, t) * (1 - smooth(V.tK, V.tK + 0.9, t)));
-  il = sekoitaIlme(il, UUPUMUS_ILME, 0.75 * smooth(V.tCrawl1 - 0.5, V.tCrawl1 + 0.5, t) * (1 - smooth(V.F[0].alku, V.F[0].alku + 0.8, t)));
+  il = sekoitaIlme(il, UUPUMUS_ILME, 0.75 * smooth(V.tK, V.tK + 0.9, t) * (1 - smooth(V.F[0].alku, V.F[0].alku + 0.8, t)));
   il = sekoitaIlme(il, ILMEET.uhma, 0.9 * sm01(r1 / 0.6));
-  il = sekoitaIlme(il, IHMETYS_ILME, 0.6 * smooth(V.t13 - 0.3, V.t13 + 0.7, t) * (1 - smooth(V.F[2].alku, V.F[2].alku + 0.9, t)));
+  il = sekoitaIlme(il, HELPOTUS_ILME, 0.85 * smooth(V.t13 - 0.3, V.t13 + 0.7, t) * (1 - smooth(V.F[2].alku, V.F[2].alku + 0.9, t)));
   il = sekoitaIlme(il, { ...ILMEET.uhma, katseY: -0.35, luomiAukko: 0.48 }, 0.8 * sm01(r3 / 0.6));
   // henkäys (fermaatti_040) ja huuto (seuraava isku) -> suu kiinni seinässä (pudotus_004)
   const henk = smooth(V.fer40.alku, V.fer40.alku + 0.45, t) * (1 - smooth(V.tHuuto - 0.1, V.tHuuto + 0.2, t));
-  const huuto = smooth(V.tHuuto, V.tHuuto + 0.4, t) * (1 - smooth(V.tP4 - SEINA, V.tP4, t));
-  if (henk > 0.001) a = { ...a, s1: a.s1 - 4 * henk, s2: a.s2 - 12 * henk, kaula: a.kaula - 8 * henk, paa: a.paa - 18 * henk, lx: a.lx + 0.2 * henk, ly: a.ly + 0.08 * henk, olat: a.olat + 0.7 * henk, vE: a.vE.map((v, i) => v + [-14, 6, 0][i] * henk), vT: a.vT.map((v, i) => v + [-14, 6, 0][i] * henk) };   // syvä sisäänhengitys: hartiat nousevat, nojaa taakse
+  const huuto = smooth(V.tHuuto, V.tHuuto + 0.4, t) * (1 - smooth(V.fer41.alku, V.fer41.alku + 0.7, t));   // fermaatti_041: huuto laskee ennen kuin käsi ottaa kortin
+  if (henk > 0.001) a = { ...a, s1: a.s1 - 4 * henk, s2: a.s2 - 12 * henk, kaula: a.kaula - 8 * henk, paa: a.paa - 18 * henk, lx: a.lx + 0.2 * henk, ly: a.ly + 0.08 * henk, olat: a.olat + 0.7 * henk };   // syvä sisäänhengitys: hartiat nousevat, nojaa taakse
   if (henk > 0.001) il = sekoitaIlme(il, HENKI_ILME, 0.7 * henk);
   if (huuto > 0.001) { a = sekoitaAsento(a, HUUTO_P, huuto); const hs = V.tuuliV.paikka(t); a.paa += 2 * sin(hs * 1.3) * huuto; il = sekoitaIlme(il, HUUTO_ILME, huuto); }
   // huudon jälkeen (pudotus_004): hartiat laskevat ja hän hengittää (korkea-kanava = höyry ja rinnan nousu)
@@ -285,15 +254,12 @@ function asento(t, V) {
   // kortti ulos povitaskusta (fermaatti_041, huuto laskee): rigin TOIMINNOT.korttiTaskuun vaihe 1 -> 0, 1,2 s; kortti on kädessä leikkaukseen (K18:n alku) asti
   { const otto = smooth(V.fer41.alku, V.fer41.alku + 1.2, t);
     if (otto > 0.001) { const kt = TOIMINNOT.korttiTaskuun(a, 1 - otto); for (const k of ['ikE', 'kE', 'kortti', 'korttiKulma', 'korttiKierto', 'zE']) a[k] = kt[k]; } }
+  // katse korttiin (kortti kädessä) ja siitä kaupunkiin ennen pudotus_004:ää
+  { const kk = smooth(V.fer41.alku + 0.5, V.fer41.alku + 1.3, t), kau = smooth(V.fer41.alku + 1.3, V.tP4 - 0.05, t);
+    if (kk > 0.001) { il = sekoitaIlme(il, KORTTI_KATSE, kk * (1 - kau)); a.paa += 14 * kk * (1 - kau); } }
   a.ilme = il;
   // jalat osuvat rinteen pintaan: nilkan korkeus = rinteen korkeus jalan kohdalla suhteessa vartalon kohtaan (kaikki asennot)
   { const xx = V.xb(t), g = lakiY(xx); for (const k of ['jE', 'jT']) { const j = a[k]; a[k] = [j[0], j[1] + (g - lakiY(xx - j[0] * PH)) / PH, ...j.slice(2)]; } }
-  // kädet rigin kadetPolvilla-toiminnolla (kämmenet reisillä, työntävät): (1) kahlatessa lumessa kädet reisillä, kaato (subito_f_022) vie ne pois;
-  // (2) polvilla ennen nousua ja nousussa 1 (tCrawl1 .. aihe_F_2.alku) kädet polvilla/reisillä tukena, ei ojossa ilmassa
-  { const wW = (1 - sm01((t - V.tK) / 1.0)) * sm01((t - V.t0) / 0.8);
-    const wK = sm01((t - V.tCrawl1) / 0.9) * (1 - smooth(V.F[1].alku - 1.2, V.F[1].alku, t));
-    const wh = max(wW, wK);
-    if (wh > 0.001) a = TOIMINNOT.kadetPolvilla(wh, { pohja: a }); }
   return a;
 }
 
@@ -791,17 +757,6 @@ function kekoJaPolahdykset(c, t, V, xb, yG, sink, A) {
         const px = xs0 + 10 + (a - 0.3) * 40 * tn, py = lakiY(xs0) - 6 - 40 * (1 - exp(-tn * 3)) * (0.5 + a) + 0.5 * g * tn * tn * 0.5;
         c.globalAlpha = (1 - tn / 1.1) * 0.9; c.fillStyle = P.lippa; c.beginPath(); c.ellipse(px, py, 3.5 + 2 * a, 2.8, 0, 0, 2 * PI); c.fill();
       }
-    }
-  }
-  // polvillaan: käsi uppoaa hankeen vedon alussa (maailmassa paikallaan, hänen kohdallaan), jauhetta nousee
-  for (const s of V.crawl) {
-    const tu = t - (s.T[1] - 0.1);
-    if (tu < 0 || tu > 1.3) continue;
-    const x = V.X0 - V.N * L - (s.k * C + 1.9 * PH), y = lakiY(x);
-    for (let j = 0; j < 8; j++) {
-      const a = hash(s.k * 17 + j), b = hash(s.k * 5 + j * 2.7), f = tu / 1.3;
-      c.globalAlpha = (1 - f) * 0.75; c.fillStyle = P.lippa; c.beginPath();
-      c.ellipse(x + (a - 0.7) * 44 * (0.4 + f), y - 3 - 20 * b * sqrt(f) + 8 * f * f, 3 + 7 * f * (0.5 + b), 2 + 3.5 * f, -0.3, 0, 2 * PI); c.fill();
     }
   }
   c.globalAlpha = 1;
