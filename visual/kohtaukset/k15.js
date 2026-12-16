@@ -39,7 +39,7 @@
 //   puiden oksat, kinosten lumi ei liiku itse (maailma pysyy)                          | –                                           | –
 // Pisin väli ilman tekoa: noin 1.4 s (askel per isku; polvillaan käsi painaa jäätä, katse, hengitys per isku; nousu).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, kavely, sekoitaAsento, piirraKeho, piirraPyora } from '../keho.js';
+import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho, piirraPyora } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 
 const PITO = 1.5;
@@ -224,27 +224,27 @@ function asento(V, t, S) {
   a.lk = (a0.lk || 0) + 10 * lean;                       // koko vartalo nojaa eteen nilkoista (puskee)
   a.olat = (a0.olat || 0) - 0.12 * dn;
   a.olkaEteen = (a0.olkaEteen || 0) + 0.1 * dn;
-  a.kE = lerp(a0.kE, 1, 0.9); a.kT = lerp(a0.kT, 1, 0.9);
+  // käsivarret: rigin nyrkit-toiminto kävelyn pohjalla (kyynärpäät koukussa, ei suorana heiluvaa kättä); kävelyn heilahdus säilyy 15 %
+  Object.assign(a, sekoitaAsento(a, TOIMINNOT.nyrkit(1, { korkeus: 0.3, pohja: a }), 0.85));
   // polvilleen: kaatuu A_044:ssa, käsi jäällä, nousee A_045:ssä
   if (kn > 0.001) {
     const k = sekoitaAsento({ ...a, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, { ...ASENNOT.polvi, tuuliEdesta: 1, helmaTuuli: 1.7, talvi: TALVI }, kn);
     // käsi tunnustelee halkeamaa: otekohta siirtyy halkeamaa pitkin ja painaa jäätä jokaisella iskulla (A_044 .. nousu)
-    k.ikT = [V.kasiX(t), 0.36 - 0.06 * V.kasiPaine(t), 58, smooth(0.3, 0.85, kn)];
-    k.ikE = [1.4, 2.2, 70, smooth(0.5, 0.95, kn)];
     Object.assign(a, k);
     // katse nousee valoon (dim_kaari_002): pää ja kaula suoristuvat, rinta aukeaa
     const ka = V.katse(t) * smooth(0.2, 0.6, kn);
-    a.paa -= 56 * ka; a.kaula -= 64 * ka; a.s2 -= 66 * ka; a.s1 -= 30 * ka; a.lx = (a.lx || 0) - 0.2 * ka;
-    // käsi irtoaa polvelta ja varjostaa silmiä pyryltä (katseen ajan), nojaa sitten jäähän nousuyrityksessä
-    const pr0 = smooth(V.katse0 + 0.5, V.sulkee.t - 0.1, t) * ka;   // koko katseen ajan hidas kohoaminen: selkä suoristuu vielä, käsi etenee valoa kohti
-    a.s2 -= 8 * pr0; a.s1 -= 3 * pr0; a.paa -= 4 * pr0; a.lx -= 0.15 * pr0; a.ly = (a.ly || 0) + 0.25 * pr0;
-    const sh = ka;
-    a.ikE = [lerp(1.4, 0.95, sh), lerp(2.2, 5.0 - 0.7 * pr0, sh), lerp(70, 105, sh), smooth(0.5, 0.95, kn)];
-    // pyry painaa: tuulen taso painaa hartioita
+    a.s2 -= 76 * ka; a.s1 -= 30 * ka; a.lx = (a.lx || 0) - 0.2 * ka;   // pään asennon määrää kasiSilmille (paaMaailmaan)
+    // pyry painaa (tuulen taso) ja hengitys (hartiat nousevat iskulla): ennen käsiä, jotta kädet lasketaan lopullisen vartalon mukaan
     a.s2 += 6 * kn * clamp(V.tuuliH(t), 0, 1);
+    if (kn > 0.6) a.s2 += 3.0 * kn * S.ennakoi(V.iskut, t, { ennen: 0.25, jalkeen: 0.45, muoto: 'kosini' });
+    // kädet rigin toiminnoilla: lähikäsi reidellä (kadetPolvilla), kaukokäsi kämmen jäätä vasten halkeaman kohdalla (kammenPintaan; kohde liikkuu halkeamaa pitkin iskuilla)
+    const rw = smooth(0.5, 0.95, kn);
+    const pK = TOIMINNOT.kadetPolvilla(rw, { pohja: a });
+    const pI = TOIMINNOT.kammenPintaan(rw, [V.kasiX(t), 0.36 - 0.06 * V.kasiPaine(t)], { kasi: 'T', normaali: 'pysty', pohja: pK });
+    // katseen ajan lähikäsi nousee lippana silmille varjostamaan pyryä (kasiSilmille) ja laskee takaisin nousun alkaessa
+    pI.kaula = lerp(pI.kaula, -10, ka); pI.paa = lerp(pI.paa, -26, ka);   // pohjan pää valmiiksi lähelle tähystysasentoa (paaMaailmaan ei yllä kauas, rajat kaula -14..28, paa -32..42)
+    Object.assign(a, TOIMINNOT.kasiSilmille(ka, { kasi: 'E', pohja: pI, dbg: { f: 0.35, u: -0.22, yht: 24, lyh: 0.0, lyhK: 0.0 } }));
   }
-  // hengitys: hartiat nousevat polvillaan jokaisella iskulla (polvi-vaihe)
-  if (kn > 0.6) a.s2 += 3.0 * kn * S.ennakoi(V.iskut, t, { ennen: 0.25, jalkeen: 0.45, muoto: 'kosini' });
   // ilme: kovuus (uhma) -> 1b ikävä valoon -> uhma; halkeaman isku = ihmetys -> polvillaan suru -> nousussa uhma
   let il = sekoitaIlme(ILMEET.uhma, ILMEET.paatos, 0.25);
   il = { ...il, luomiAukko: lerp(0.5, 0.36, smooth(V.t1a - 0.25, V.t1a + 0.8, t) * (1 - smooth(V.t1b - 0.3, V.t1b + 0.5, t))), katseY: 0.25 * dn };
