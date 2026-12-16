@@ -20,7 +20,8 @@
 //   katse nousee vastaukseksi ensimmäiseen joutseneen | aksentti_B_116                               | 0.4 s ennen, 1.0 s jälkeen
 //   KERROS 3 BASSO JA URKUPISTE = MAA
 //   lammen pinta ja horisontti liikkumatta        | urkupiste G (46 tahtia, ei mitattua kanavaa: tarkoituksellinen nolla) | –
-//   ruoho tuulessa (tuuli vastaan)                | orkesteri_aanekkyys S.voima m2 k1.5 jousi 1       | viive 0.3 s
+//   kaksi vaaraa metsänrajan takana + peilikuva    | ei ankkuria, maisema (staattinen sommitelma, vain kameran parallaksi; urkupiste G: pinta ja horisontti liikkumatta) | –
+//   ruoho tuulessa (tuuli vastaan)              | orkesteri_aanekkyys S.voima m2 k1.5 jousi 1       | viive 0.3 s
 //   tukka ja helma                                | orkesteri_aanekkyys S.pehmea 0.3 / 1.2            | viive 0.2 / 0.55 s
 //   kamera sisään matalalla hänen perässään       | aksentti_B_112 .. accelerando_006 (integroitu orkesteri) | smoothstep
 //   KERROS 4 SOITIN = KUKA LIIKKUU
@@ -59,6 +60,7 @@ const P = {   // paletti: sinertävä aamuharmaa, okra valo, tumma metsä, valko
   aurinko: '#F6EACB', hehkuV: 'rgba(246,204,166,0.35)',
   taivas: ['#5F7490', '#8497AD', '#C4B7B2', '#F1C6A3'], hehku: '#F0CAA6', pilvi: '#A6ADB2', pilviV: '#8592A0',
   metsa: '#37414B', metsaValo: '#9C8A66', harju: '#56606A',
+  vaaraTaka: '#B0BAC9', vaaraTakaV: '#D5C3B8', vaaraEtu: '#6C7C93', vaaraEtuV: '#A99B8E',
   vesi: ['#E6C4A6', '#AEB0A6', '#8792A0', '#66727F', '#4D5864'], vesiValo: 'rgba(250,222,194,0.6)', vesiTumma: 'rgba(40,50,60,0.25)',
   ruoho: '#A08B5E', ruohoV: '#6B6049', ruohoValo: '#CDB27A',
   kansi: '#AFA89B', kansiV: '#857F75', kylki: '#4A4642',
@@ -327,8 +329,28 @@ function piirra(K, t, S, V) {
       c.restore();
     }
   });
+  // KAKSI VAARAA metsänrajan takana (kortti 21): ilmaperspektiivi, takimmainen vaalea ja sininen, etummainen tummempi; pehmeät pitkät selänteet kuusihampaisella reunalla.
+  // Maisemaa: vain kamera siirtää (parallaksi), ei musiikkisidontaa. Selänne madaltuu auringon kohdalla, jotta aurinko näkyy laaksossa. Peilikuva lampeen kuten metsänrajalla (pinta liikkumaton).
+  const vaaraKerros = (D, h, siemen, vari, valoV, hammas, peilia) => K.taso(D, (c) => {
+    const y0 = yS(D) + 2, shore = K.tasolle(K.nakyma(0, yS(4.6) + 2, 4.6), D)[1], sx = K.tasolle(K.nakyma(aurinko[0], aurinko[1], 60), D)[0];
+    const prof = (x) => {
+      const u = (x + 2500) / 7500; let v = 0;
+      for (let i = 0; i < 3; i++) { const a = hash(siemen + i * 3.1), fr = 0.7 + i * 1.1 + a * 0.6; v += (0.6 / (i + 1)) * (0.5 + 0.5 * Math.cos((u * fr + a) * 2 * Math.PI)); }
+      const kuusi = hammas * (hash(Math.floor(x / 34) + siemen * 7) * 0.7 + 0.3) * (1 - Math.abs(((x / 34) % 1) * 2 - 1));   // kuusihampaat
+      return Math.max(0.02, (v / 1.1) * (1 - 0.88 * Math.exp(-(((x - sx) / 330) ** 2))) + kuusi);
+    };
+    const o = { x0: -2500, x1: 5000, y: y0, h, siemen, vari, valoVari: valoV, valo: 2, alas: shore - y0, profiili: prof };
+    c.save(); c.beginPath(); c.rect(-9e3, -9e3, 3e4, 9e3 + shore); c.clip(); K.vaara(c, o); c.restore();
+    for (let i = 0; i < 3; i++) {
+      c.save(); c.beginPath(); c.rect(-9e3, shore + i * 24, 3e4, 24); c.clip();
+      c.globalAlpha = peilia * (1 - 0.3 * i); c.translate(3 * Math.sin(i * 2.1 + siemen), 2 * shore); c.scale(1, -1);
+      K.vaara(c, o); c.restore();
+    }
+  });
+  vaaraKerros(24, 270, 5, P.vaaraTaka, P.vaaraTakaV, 0.03, 0.2);
+  vaaraKerros(12, 120, 33, P.vaaraEtu, P.vaaraEtuV, 0.045, 0.24);
   // vastaranta: metsä, jonka latvoja okra valo koskettaa
-  K.taso(6, (c) => K.vaara(c, { x0: -2500, x1: 5000, y: yS(6) + 2, h: 60, siemen: 4, vari: P.harju, valoVari: P.metsaValo, valo: 2, alas: 2 }));
+  K.taso(6,(c) => K.vaara(c, { x0: -2500, x1: 5000, y: yS(6) + 2, h: 60, siemen: 4, vari: P.harju, valoVari: P.metsaValo, valo: 2, alas: 2 }));
   K.taso(4.6, (c) => (c.beginPath(), c.rect(-9e3, -9e3, 3e4, 9e3 + yS(4.6) + 2), c.clip(), K.metsanreuna(c, { x0: -2500, x1: 5000, y: yS(4.6) + 2, h: 70, siemen: 9, vari: P.metsa, valoVari: P.metsaValo, valo: 2.5, tiheys: 1.3 })));
   // metsänrajan PEILIKUVA tyynessä vedessä (pystypeilaus rantaviivan ympäri, kolme vaakakaistaa joilla paikallaan pysyvä väre, himmenee syvemmälle; urkupiste: pinta ei liiku)
   K.taso(4.6, (c) => {
