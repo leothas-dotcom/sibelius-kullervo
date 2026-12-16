@@ -44,6 +44,15 @@ const REITTI = { zoom: 2.6, x: 1090, y: 570 };
 const HAIVYTYS = 3.0;
 const MAININKI = { Dkauko: 30, Dlahi: 0.3, sarky: 0.6 };
 let BUFK = null;                                  // kädet+kortti omaan puskuriin (valon sävy vain niiden päälle)
+// saaret: yksi määrittely sekä piirtoon että maininkiharjan katkaisuun saaren kohdalla
+const SAARET = [
+  { D: 8, x0: 1220, x1: 1820, h: 34, siemen: 2, mannyt: 9, heij: false, kauko: true },
+  { D: 8, x0: -600, x1: 300, h: 28, siemen: 7, mannyt: 10, heij: false, kauko: true },
+  { D: 4.5, x0: 120, x1: 620, h: 70, siemen: 3, mannyt: 7, heij: true },
+  { D: 3.2, x0: 1350, x1: 1580, h: 52, siemen: 5, mannyt: 3, heij: true },
+  { D: 2.1, x0: -500, x1: 260, h: 120, siemen: 11, mannyt: 6, heij: true },
+];
+let BUFH = null;
 const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
 
 // paletti: kulta, kerma, taivaansini, syvä sini, muste (+ kallion graniitti)
@@ -147,6 +156,21 @@ export function teeJarviKortti(opt) {
         const [, y, k] = K.p3(0, 0, D);
         const a = smooth(0, 0.08, u) * (1 - smooth(0.92, 1.05, u)) * m.amp;
         const th = (2.2 + 5 * k) * (0.6 + 0.6 * m.amp);
+        // harja katkeaa saaren (ja peilikuvan) kohdalla, jos se on vesirajan ja peilikuvan alareunan välissä; jatkuu avovedessä
+        const th2 = th * 2.2, kat = [];
+        for (const I of SAARET) {
+          const yb = yS(I.D) + 1;
+          const yV0 = K.nakyma(I.x0, yb, I.D)[1], yV1 = K.nakyma(I.x0, yb + (I.heij ? I.h * 0.6 : 0), I.D)[1];
+          if (y + th2 < yV0 || y - th * 0.5 > yV1) continue;
+          kat.push([K.nakyma(I.x0, yb, I.D)[0], K.nakyma(I.x1, yb, I.D)[0]]);
+        }
+        let g = c, tm = null;
+        if (kat.length) {
+          tm = c.getTransform();
+          if (!BUFH || BUFH.width !== c.canvas.width || BUFH.height !== c.canvas.height) BUFH = new OffscreenCanvas(c.canvas.width, c.canvas.height);
+          g = BUFH.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, BUFH.width, BUFH.height); g.setTransform(tm);
+        }
+        const c0 = c; c = g;
         c.globalAlpha = a;
         c.fillStyle = P.harjaV; c.beginPath(); c.moveTo(-200, y + th * 0.4);
         for (let x = -200; x <= 2120; x += 40) c.lineTo(x, y + th * (2.2 + 0.6 * Math.sin(x * 0.01 + m.t0)));
@@ -156,6 +180,18 @@ export function teeJarviKortti(opt) {
         for (let x = 2120; x >= -200; x -= 40) c.lineTo(x, y + th * 0.45);
         c.closePath(); c.fill();
         c.globalAlpha = 1;
+        c = c0;
+        if (kat.length) {
+          const b = g, fw = 0.03 * 1920;
+          b.globalCompositeOperation = 'destination-out';
+          for (const [xa, xb] of kat) {
+            const gr = b.createLinearGradient(xa - fw, 0, xb + fw, 0), w = xb - xa + 2 * fw;
+            gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fw / w, 'rgba(0,0,0,1)'); gr.addColorStop(1 - fw / w, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+            b.fillStyle = gr; b.fillRect(xa - fw, -4000, w, 9000);
+          }
+          b.globalCompositeOperation = 'source-over';
+          c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(BUFH, 0, 0); c.restore();
+        }
       }
       if (opt.vesiLisa) opt.vesiLisa(c, K, t, S, V);
     });
@@ -178,11 +214,7 @@ export function teeJarviKortti(opt) {
       }
     });
     K.taso(14, (c) => K.vaara(c, { x0: -2400, x1: 4400, y: yS(14) + 1, h: 40, siemen: 3, vari: P.kauko, valoVari: P.kaukoV, valo: 3, alas: 2 }));
-    saari(8, 1220, 1820, 34, 2, P.saari2, P.kaukoV, 9, false);
-    saari(8, -600, 300, 28, 7, P.saari2, P.kaukoV, 10, false);
-    saari(4.5, 120, 620, 70, 3, P.saari, P.saariValo, 7, true);
-    saari(3.2, 1350, 1580, 52, 5, P.saari, P.saariValo, 3, true);
-    saari(2.1, -500, 260, 120, 11, P.saari, P.saariValo, 6, true);
+    for (const I of SAARET) saari(I.D, I.x0, I.x1, I.h, I.siemen, I.kauko ? P.saari2 : P.saari, I.kauko ? P.kaukoV : P.saariValo, I.mannyt, I.heij);
 
     if (opt.lisaTaka) opt.lisaTaka(K, t, S, V, { yS, tuuliK, lumiT, vaihe });
 
