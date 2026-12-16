@@ -128,7 +128,7 @@ const REN = 0.4, PEILI_E = 0.295, PEILI_T = 0.705;                // lepäävä 
 // kortin ja kynän tilat (pään mittoja hahmon origosta)
 const KUL = 80, KUL_LAP = 75;   // sylissä pitävä käsi tukee korttia ALHAALTA (kämmen reidellä, sormet ylös-eteen), jotta kädet eivät ole päällekkäin (Niko P31)
 const ANG = { lap: 75, luku: 95, yla: 100 };                     // kämmenen kulma; kortin pitkä sivu = ang - 100 (lap: -30 astetta, oikea reuna alhaalla polvella)
-const KC = { lap: [1.12, 2.62], luku: [0.95, 4.85], yla: [LUUKKU[0] + 0.01, LUUKKU[1]], sis: [LUUKKU[0] + 0.39, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
+const KC = { lap: [1.12, 2.62], luku: [0.95, 4.85], yla: [LUUKKU[0] - 0.386, LUUKKU[1]], sis: [LUUKKU[0] + 0.024, LUUKKU[1]] };   // yla: kortin alareuna 0.08 luukun yläpuolella; sis: yläreuna luukun alapuolella (kortti kokonaan sisällä)
 const KW_ = (n, k = 1) => ranneKortille(KC[n], ANG[n === 'sis' ? 'yla' : n], n === 'lap' ? KUL_LAP : KUL, k);
 const PEN_H = 66, PEN_P = 16, PEN_L = 0.72;                    // kirjoituskäsi: kämmenen kulma, kynän akseli, kynän pituus
 const TASKU_E = [0.5, 2.75], TASKU_T = [0.8, 2.72], TASKU_P = [0.8, 2.72], TASKU_A = 100;   // kynä on takin sivutaskussa sylin korkeudella: käsi ei nouse rinnalle eikä ranne kierry (Niko P45)   // TASKU_P/_A: tauon kynänhaku, käsi povella sormet kohti rintaa   // kynäkäsi rintataskulla: ranne rinnan edessä, sormet kohti rintaa (ei kämmen auki koholla)
@@ -199,6 +199,8 @@ function kamera(t, S, V) {
   const CF = kamTaso(X0 + 0.55 * H, G - 4.3 * H, 6.6, 0.42, 0.5);             // kasvolähikuva miettiessä (Niko P45)
   mx(CF, e(V.tP6 - 0.5, V.H9.alku + 0.2) * (1 - e(V.t027 - 0.1, V.t027 + 1.6)));   // sisään pudotus_006:n aikana, perillä hiljaisuus_009:n alussa; ulos subito_f_027:ssä
   mx(C2, e(V.h5m, V.dim47.alku));
+  const C3 = (() => { const q = kamLuukku(5, LUUKKU[0], LUUKKU[1]); return { ...q, y: q.y - 24 }; })();                            // pudotus: luukku ~12 % kuvan leveydestä, kasvot, käsi ja luukku samassa kuvassa
+  mx(C3, e(V.dim47.alku + 1.5, V.H10.alku + 0.6) * (1 - e(V.t029 + 1.0, V.t029 + 2.4)));
   mx(seuraa, e(V.t029 + 2.2, V.dim48.alku + 1.5));                                 // lähtö: kamera seuraa häntä (x = V.x(t), F = ma)
   mx(LAAJA, e(V.tB259, V.tExit));                                        // aksentti_B_259 .. hiljaisuus_013.loppu: hidas vetäytyminen koko kuvaksi
   // hidas työntö kirjoittaessa (ei staattinen)
@@ -244,7 +246,7 @@ function pose(t, V) {
   // Tässä jatketaan toiminnon lopputilasta: lähikäsi (kortti kädessä) nousee luukulle, kaukokäsi avaa läpän.
   const meta = { kortti: false, kuva: { rivi: K.rivi }, sprite: false, flap: 0 };
   const kKoko = lerp(1, KOKO_LUUKKU, e(V.tSt0, V.dim47.alku));
-  const nStand = e(V.tSt0, V.tSt1), nSlot = e(V.dim47.alku, V.tauko6.loppu), nPush = e(V.tLuukku - 0.5, V.t029 + 0.2);
+  const nStand = e(V.tSt0, V.tSt1), nSlot = e(V.dim47.alku, V.tauko6.loppu), nPush = e(V.tLuukku, V.t029 + 0.45);   // tauko aukon suulla (tLuukku-0.5 .. tLuukku), liuku 1,2 s
   // lähikäsi (E): toiminnon ote -> kortti luettavaksi -> luukun eteen -> työntö
   let Wn = [akt.ikE[0], akt.ikE[1]], angE = akt.ikE[2], wE = akt.ikE[3];
   {
@@ -256,16 +258,16 @@ function pose(t, V) {
     Wn = [Wn[0], Wn[1] + 0.05 * br];                     // hengitys nostaa korttia hieman
     wE = wE * (1 - e(V.t029 + 1.1, V.t029 + 2.2));       // ote pysyy kortilla / luukulla, kunnes käsi laskee
     // kortti pysyy KÄDESSÄ (vartalon edessä) luukulle asti; vasta työnnön alkaessa se piirretään luukun tasoon (Niko P32)
-    meta.kortti = akt.kortti > 0.5 && t < V.tLuukku - 0.5;
-    meta.sprite = t >= V.tLuukku - 0.5 && t < V.t029 + 0.6;
+    meta.kortti = akt.kortti > 0.5 && t < V.dim47.alku;
+    meta.sprite = t >= V.dim47.alku && t < V.t029 + 0.7; meta.klip = t >= V.tauko6.loppu;
   }
   const kul = lerp(KUL_LAP, KUL, nStand);
   meta.Wn = Wn; meta.angE = angE; meta.kul = kul; meta.k = kKoko;
   // kaukokäsi (T): toiminnon ote (pitää korttia reidellä) -> myöhemmin läpän nosto
   let Wt = [akt.ikT[0], akt.ikT[1]], angT = akt.ikT[2], wT = akt.ikT[3] * (1 - nStand);   // irrottaa kortista noustessa
   // luukun läppä: toinen käsi nostaa sitä (aksentti_B_256 -0.9 .. -0.2 käsi, -0.4 .. 0 läppä), läppä putoaa kiinni subito_f_029 +0.15 .. +0.45
-  const fFl = e(V.tLuukku - 0.9, V.tLuukku - 0.5), uCl = clamp((t - (V.t029 + 0.3)) / 0.3, 0, 1);
-  const avaus = e(V.tLuukku - 0.6, V.tLuukku - 0.2) * (1 - uCl * uCl);
+  const fFl = 0, uCl = clamp((t - (V.t029 + 0.3)) / 0.3, 0, 1);
+  const avaus = e(V.tLuukku - 0.1, V.tLuukku + 0.2) * (1 - uCl * uCl);
   meta.flap = avaus;
   let kT = a.kT;
   {
@@ -400,13 +402,26 @@ function piirraLuukkuTaso(c, K, Hm, meta, t, V) {
     // aukko (tumma)
   c.fillStyle = '#10142A'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, (OT - OB) * H);
   c.fillStyle = '#1C2140'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, 0.03 * H);
-  // kortti: vaakasuora liuku, leikkautuu aukon oikeaan reunaan
-  if (meta.sprite) {
+  // läppä: saranoitu aukon yläreunasta; auki = kääntyy sisäänpäin (lyhenee ylöspäin), putoaa kiinni
+  {
+    const h = (OT - OB) * (1 - 0.86 * meta.flap);
+    c.fillStyle = '#C5A760'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, h * H);
+    c.fillStyle = '#E7D494'; c.fillRect(hx(OL), hy(OT) + h * H - 0.02 * H, (OR - OL) * H, 0.02 * H);
+    c.fillStyle = '#7A6334'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, 0.02 * H);       // sarana
+  }
+  c.restore();
+}
+
+// kortti lähikäden PÄÄLLÄ (oma taso hahmon edessä, D - 0.0002): vaakasuora liuku, leikkautuu aukon oikeaan reunaan (raja = kortin etureuna pitopaikassa)
+function piirraKorttiTaso(c, Hm, meta) {
+  const px = (q) => [Hm.x + q[0] * HK / 7.5, Hm.y - q[1] * HK / 7.5];
+  if (!meta.sprite) return;
+  {
     const gm = korttiGeom(meta.Wn, meta.angE, meta.kul, meta.k), KWs = KW * meta.k, KHs = KH * meta.k;
     const P = (u, w) => px(gm.Q(u, w));
     c.save();
-    const g0 = korttiGeom(meta.Wn0 || meta.Wn, meta.angE, meta.kul, meta.k), raja = Math.max(px(g0.Q(KWs, 0))[0], px(g0.Q(KWs, KHs))[0]);   // leikkausraja = kortin etureuna pitopaikassa: työntö vie kortin rajan taa
-    c.beginPath(); c.rect(-4000, -4000, raja + 4000, 12000); c.clip();
+    const raja = Hm.x + (LUUKKU[0] - 0.194) * HK / 7.5;   // leikkausraja = aukon vasen reuna (0,76 x luukun leveys 0,51 pään mittaa / 2): kortti liukuu oikealle aukkoon, käsi jää aukon viereen vasemmalle, luukku näkyy kokonaan
+    if (meta.klip) { c.beginPath(); c.rect(-4000, -4000, raja + 4000, 12000); c.clip(); }
     const A = P(0, 0), B = P(KWs, 0), C = P(KWs, KHs), Dd = P(0, KHs);
     c.fillStyle = '#F4F0E6'; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...C); c.lineTo(...Dd); c.closePath(); c.fill();
     c.strokeStyle = '#D6CFBF'; c.lineWidth = 1.2; c.stroke();
@@ -416,14 +431,6 @@ function piirraLuukkuTaso(c, K, Hm, meta, t, V) {
     for (const pts of kirjoitusRivit(meta.kuva.rivi)) { c.beginPath(); pts.forEach(([u, w], i) => { if (i) c.lineTo(u * KWs, w * KHs); else c.moveTo(u * KWs, w * KHs); }); c.stroke(); }
     c.restore();
   }
-  // läppä: saranoitu aukon yläreunasta; auki = kääntyy sisäänpäin (lyhenee ylöspäin), putoaa kiinni
-  {
-    const h = (OT - OB) * (1 - 0.86 * meta.flap);
-    c.fillStyle = '#C5A760'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, h * H);
-    c.fillStyle = '#E7D494'; c.fillRect(hx(OL), hy(OT) + h * H - 0.02 * H, (OR - OL) * H, 0.02 * H);
-    c.fillStyle = '#7A6334'; c.fillRect(hx(OL), hy(OT), (OR - OL) * H, 0.02 * H);       // sarana
-  }
-  c.restore();
 }
 
 function piirra(K, t, S, V) {
@@ -447,6 +454,7 @@ function piirra(K, t, S, V) {
   K.taso(0.85, (c) => K.lumi(c, { t: lt.t, n: 30, siemen: 9, tuuliMatka: lt.tuuliMatka, nopeus: 34, koko: 1.3, x0: -400, x1: 2400, y0: -100, y1: 1150, vari: lv }));
   K.taso(D + 0.0002, (c) => piirraLuukkuTaso(c, K, Hm, meta, t, V));
   K.taso(D, (c, KK) => piirraHahmo(c, KK, Hm, meta, t, V));
+  K.taso(D - 0.0002, (c) => piirraKorttiTaso(c, Hm, meta));
 }
 
 const kortti = teeKortti({
