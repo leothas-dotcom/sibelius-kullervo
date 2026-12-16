@@ -1778,3 +1778,12 @@ Tuottajan päätös: tähystys takaisin oikealle kädelle (lähikäsi), nostettu
 
 Tehty: korva, puhallus kämmeneltä, käsiin puhallus ja pää käsiin siirretty samaan järjestelmään (`kasi3D`: kämmenen suunta ja sormien suunta kasvoihin nähden). Käden muoto vaihtuu nyt suoraan muodosta toiseen (`km`-painot): nousun välivaiheessa käsi ei enää käy nyrkissä. Kaikki 60 asentoa renderöity ja katsottu koosteina: mikään ei hajonnut.
 Auki: esine-asennon kaukokäsi; nyrkit koholla; korttiTaskuun istuen (käsi ilmassa); välivaiheet katsottu vain viidestä kasvoeleestä; kohtauksia ei ole renderöity uudella rigillä; KEHO_ASENNOT.md päivittämättä.
+
+### P61 (Niko 16.12.2026, sanatarkasti)
+- "Kelpaa, jatka loput"
+- "hyvä, sitten katso muut palautteet ja renderi"
+
+Tuottajan päätös: rigin eleet valmiit tälle kierrokselle (esine: kaukokäsi polvella; kortti taskuun istuen päättyy reidelle; nyrkit lähemmäs rintaa). §8:n löydöt (noin 140 riviä) käydään erissä yhteinen syy kerrallaan, yksi asia per agentti ja kohtaus:
+- Erä 1: kortti ilmestyy ja katoaa vain `TOIMINNOT.korttiTaskuun`in kautta (K02, K03, K04, K07, K08, K09, K10, K11, K13, K17, K18).
+- Erä 2: eleet yhteisistä toiminnoista (tähystys, huuto, korva, puhallus, pää käsiin, ei rukousta).
+- Sitten vedos 5b ja mittarit. Loput §8:n rivit (kosketukset, läpikulut, järjestys) seuraavissa erissä.
