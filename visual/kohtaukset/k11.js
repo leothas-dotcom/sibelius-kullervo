@@ -522,6 +522,7 @@ function piirra(K, t, S, V) {
     if (!bussiPaikalla) return;
     const hw = BUSSI.hw, L = BUSSI.L, Hh = BUSSI.H;
     c.save();
+    c.globalAlpha *= bAlfa;   // P77: auto nousee rännästä esiin ritardando_005:ssä 0,7 s (ei ponnahda)
     // ajovalojen keila (ilmatilavuus ja maa)
     c.save(); c.globalAlpha = bKeila; if (keilaIlma) { taytto(c, keilaIlma, P.keilaIlma); taytto(c, keilaMaa, P.keilaMaa); } c.restore();
     const camv = [camX - nose[0], -nose[1]];

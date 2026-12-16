@@ -376,38 +376,51 @@ function lumikokkare(c, K, cx, cy, rx, ry, rot, seed, valo, al) {   // rosoinen 
   c.globalAlpha = al; kaksiPolku(c, K, polku, '#6A7EAC', sekoitaVari('#D4DDEC', '#F6E6CE', valo), rx * 0.7); c.globalAlpha = 1;
 }
 function lippa(c, o, t, V, valo, K) {
+  // Repeäminen on fyysinen tapahtuma (P77): lippa on koko ajan yksi kuva; iskussa se halkeaa rosoisiksi lohkareiksi, jotka ovat lipan OMAA kuvaa
+  // (ei uutta muotoa ilmaan) ja irtoavat järjestyksessä tuulen mukaan (F = ma: hidas alku, tuuli vie, painovoima vetää). Lohkare näkyy >= 0.9 s,
+  // jälkeen lipan jäljelle jää murtopinta (lipan oman muodon sisällä), josta uusi lippa kasvaa hitaasti.
   const { x, y, k, te, i } = o, u = t - te, n = 7;
   const Lw = 270 * k, H = Lw * 0.3;
-  const pre = u < 0 ? sm01((u + 0.35) / 0.35) : 0;                       // jännite: reuna kohoaa hiukan ennen iskua
+  const pre = u < 0 ? sm01((u + 0.35) / 0.35) : 1;                       // jännite: reuna kohoaa hiukan ennen iskua; iskun hetkellä 1.1 H, ja lohkareet jatkavat siitä
+  const Hp = H * (1 + 0.1 * pre);
   const grow = u < 1.4 ? 0 : sm01((u - 1.4) / 6);                          // repeämän jälkeen uusi lippa kasvaa hitaasti
-  if (u < 0) { lippaKuva(c, x, Lw, H * (1 + 0.1 * pre), 1, valo); c.globalAlpha = 1; return; }
-  const rX = x + Lw * 0.5;
-  repeama(c, x, Lw, H, grow);
-  { const Lg = Lw * (0.2 + 0.8 * grow), Hg = H * (0.35 + 0.65 * grow); lippaKuva(c, rX - Lg * 0.5, Lg, Hg, 1, valo); }   // tyvi / uusi kasvu
-  if (u < 0.12) lippaKuva(c, x, Lw, H, 1 - u / 0.12, valo);              // alkuhetken liittymä: lippa murtuu lohkareiksi
+  if (u < 0) { lippaKuva(c, x, Lw, Hp, 1, valo); c.globalAlpha = 1; return; }
+  const rX = x + Lw * 0.5, X0 = rX - Lw;
+  // murtopinta: näkyy vasta kun lohkareet väistyvät; rajattu lipan oman muodon sisään
+  c.save(); lippaPolku(c, x, Lw, Hp); c.clip(); c.globalAlpha = sm01(u / 0.2); repeama(c, x, Lw, H, grow); c.restore(); c.globalAlpha = 1;
+  { const Lg = Lw * (0.2 + 0.8 * grow), Hg = H * (0.35 + 0.65 * grow); c.save(); lippaPolku(c, x, Lw, Hp); c.clip(); lippaKuva(c, rX - Lg * 0.5, Lg, Hg, sm01(u / 0.3), valo); c.restore(); }   // tyvi / uusi kasvu
+  const rys = Array.from({ length: 9 }, (_, m) => ridgeY(X0 + Lw * m / 8)), ala = max(...rys) + 16, ylä = min(...rys) - Hp * 1.6;
+  const reuna = (jj, yy) => (jj < 0 ? X0 - 60 : jj >= n - 1 ? rX + 60 : X0 + Lw * (jj + 1) / n + Lw * 0.045 * (hash(i * 13 + jj * 5 + floor((yy - ylä) / 22)) - 0.5) * 2);   // rosoinen murtoreuna, jaettu naapurin kanssa
   for (let j = 0; j < n; j++) {
-    const tau = u - 0.04 * j, q0 = (j + 0.5) / n, cx = rX - Lw * 1.0 + Lw * 1.04 * q0, hump = (q0 < 0.22 ? sin(PI / 2 * q0 / 0.22) : 1) * (1 - q0) ** 0.85;
-    const cy = ridgeY(cx) - H * (0.3 + 0.55 * hump);
+    const tau = u - 0.04 * j, q0 = (j + 0.5) / n, cx = X0 + Lw * q0, hump = (q0 < 0.22 ? sin(PI / 2 * q0 / 0.22) : 1) * (1 - q0) ** 0.85;
+    const cy = ridgeY(cx) - Hp * (0.3 + 0.55 * hump);
     const h1 = hash(i * 5 + j), h2 = hash(i * 9 + j * 2 + 1);
-    const rx = Lw / n * (0.5 + 0.4 * h1), ry = H * (0.2 + 0.26 * h2);
     let dx = 0, dy = 0, rot = 0, sc = 1, al = 1;
     if (tau > 0) {
       const T = 0.1, q = tau - T * (1 - exp(-tau / T));                      // F = ma: hidas alku, sitten tuuli vie, painovoima vetää alas
       dx = (700 + 400 * h1) * q * (0.8 + 0.6 * j / n); dy = -(120 + 160 * h2) * q + 520 * tau * tau; rot = (h1 - 0.2) * 2.6 * q; sc = 1 + 0.2 * tau;
       al = 1 - smooth(0.9, 2.4, tau);
-      for (let m = 1; m <= 4; m++) {                                         // hajoava lumipöly kappaleen perässä
+      for (let m = 1; m <= 4; m++) {                                         // hajoava lumipöly kappaleen perässä (häivyy sisään)
         const tm = tau - 0.12 * m; if (tm <= 0) continue;
         const qm = tm - T * (1 - exp(-tm / T));
-        c.globalAlpha = 1; pilvi(c, cx + (700 + 400 * h1) * qm * (0.8 + 0.6 * j / n) - 8 * m, cy - (120 + 160 * h2) * qm + 520 * tm * tm, (36 + 14 * m) * k, (20 + 8 * m) * k, rot * 0.5, 0.6 * al * (1 - m / 5), '244,247,252');
+        c.globalAlpha = 1; pilvi(c, cx + (700 + 400 * h1) * qm * (0.8 + 0.6 * j / n) - 8 * m, cy - (120 + 160 * h2) * qm + 520 * tm * tm, (36 + 14 * m) * k, (20 + 8 * m) * k, rot * 0.5, 0.6 * al * (1 - m / 5) * sm01(tm / 0.25), '244,247,252');
       }
     }
     if (al < 0.02) continue;
-    lumikokkare(c, K, cx + dx, cy + dy, rx * sc, ry * sc, rot, i * 31 + j * 7, valo, al);
+    c.save();
+    c.beginPath();
+    const ys = []; for (let yy = ylä; yy <= ala; yy += 22) ys.push(yy); ys.push(ala);
+    ys.forEach((yy, m) => { const xx = reuna(j - 1, yy) - 0.8; m ? c.lineTo(xx, yy) : c.moveTo(xx, yy); });
+    for (let m = ys.length - 1; m >= 0; m--) c.lineTo(reuna(j, ys[m]) + 0.8, ys[m]);
+    c.closePath(); c.clip();
+    c.translate(cx + dx, cy + dy); c.rotate(rot); c.scale(sc, sc); c.translate(-cx, -cy);
+    lippaKuva(c, x, Lw, Hp, al, valo);
+    c.restore();
   }
-  for (let m = 0; m < 9; m++) {   // lumiroiske repeämäkohdasta: kirkas pilvi laajenee ja haihtuu tuuleen
+  for (let m = 0; m < 9; m++) {   // lumiroiske repeämäkohdasta: kirkas pilvi laajenee ja haihtuu tuuleen (häivyy sisään 0.15 s)
     const f = u / 1.3; if (f < 0 || f > 1) break;
     const ang = -0.2 - 0.9 * hash(i * 3 + m), v = 120 + 260 * hash(i * 7 + m), q = u - 0.14 * (1 - exp(-u / 0.14));
-    c.globalAlpha = 1; pilvi(c, rX - Lw * (0.95 - 0.1 * m) + v * Math.abs(cos(ang)) * q * 2, ridgeY(rX - Lw * 0.5) - H * 0.5 + v * sin(ang) * q * 1.4, (30 + 70 * f) * k, (18 + 40 * f) * k, -0.3, 0.95 * (1 - f) ** 1.5);
+    c.globalAlpha = 1; pilvi(c, rX - Lw * (0.95 - 0.1 * m) + v * Math.abs(cos(ang)) * q * 2, ridgeY(rX - Lw * 0.5) - H * 0.5 + v * sin(ang) * q * 1.4, (30 + 70 * f) * k, (18 + 40 * f) * k, -0.3, 0.95 * (1 - f) ** 1.5 * sm01(u / 0.15));
   }
   c.globalAlpha = 1;
 }
@@ -432,13 +445,14 @@ function ruutuun(c) { const sc = c.canvas.width / 1920; c.setTransform(sc, 0, 0,
 // voima 0..1 (orkesterin äänekkyys) tihentää: yksittäinen vana tulee näkyviin kynnyksensä mukaan
 function tuiskuvanat(c, V, t, cam, o) {
   ruutuun(c);
-  const W = 2600, jp = V.juova.paikka(t); c.lineCap = 'round'; c.strokeStyle = '#F8FAFD';
+  // kierto (wrap) tapahtuu vasta, kun koko vana (pää + pisin häntä) on ruudun ulkopuolella: ei ponnahdusta reunalla (P77)
+  const Lmax = o.len * 2.5, W = Math.max(2600, 2020 + Lmax), HY = 1320, jp = V.juova.paikka(t); c.lineCap = 'round'; c.strokeStyle = '#F8FAFD';
   for (let i = 0; i < o.n; i++) {
     const thr = hash(o.s * 7 + i * 3.3), act = smooth(thr * 0.7, thr * 0.7 + 0.25, o.voima);
     if (act < 0.02) continue;
     const a = hash(o.s * 31 + i * 1.7), b = hash(o.s * 17 + i * 2.9), g = hash(o.s * 5 + i * 4.3);
-    const x = ((((a * W + jp * o.v * (0.6 + 0.8 * b) - cam.x * o.par) % W) + W) % W) - 350;
-    const y = ((((b * 1300 + jp * o.fall * (0.3 + 0.6 * g) - cam.y * o.par * 0.4 + 26 * sin(jp * 0.35 + a * 9)) % 1180) + 1180) % 1180) - 50;
+    const x = ((((a * W + jp * o.v * (0.6 + 0.8 * b) - cam.x * o.par) % W) + W) % W) - 50;
+    const y = ((((b * 1300 + jp * o.fall * (0.3 + 0.6 * g) - cam.y * o.par * 0.4 + 26 * sin(jp * 0.35 + a * 9)) % HY) + HY) % HY) - 110;
     const Ln = o.len * (0.3 + 2.2 * g * g), cv = 0.04 * Ln * sin(jp * 0.4 + i);
     c.globalAlpha = o.alpha * (0.35 + 0.65 * b) * act; c.lineWidth = o.w * (0.6 + 0.8 * g);
     c.beginPath(); c.moveTo(x - Ln, y - 0.09 * Ln - cv); c.quadraticCurveTo(x - Ln * 0.5, y - 0.04 * Ln + cv, x, y); c.stroke();
@@ -538,7 +552,7 @@ function piirra(K, t, S, V) {
   const Pf = { ...P, lakiV: sekoitaVari(P.lakiV, '#FCF0DC', 0.55 * avaus), rinneV: sekoitaVari(P.rinneV, '#F8EAD2', 0.5 * avaus), tunturiV: sekoitaVari(P.tunturiV, '#D9C9B6', 0.4 * avaus), kuusiV: sekoitaVari(P.kuusiV, '#F2E6D0', 0.4 * avaus),
     tunturiLumi: [P.tunturiLumi[0], sekoitaVari(P.tunturiLumi[1], '#FBEFD9', 0.6 * avaus)], kaukoV: sekoitaVari(P.kaukoV, '#E4D6C2', 0.4 * avaus) };
   maisema(K, t, Pf, {
-    tuuli: 0.8 * myrsky,
+    tuuli: 0.8 * myrsky, eiKoivuja: true,   // talvella tykkylumi istuu kuusen oksilla; koivun lehtilohkot näyttivät palloilta (P77)
     verho: (D) => (D > 3 ? 0 : D > 1.7 ? myrsky * 0.3 : myrsky * 0.15),
     leike: (c, D) => { if (D === 0.45 && avaus > 0.5) { c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); return; } if (D !== 1) return; c.beginPath(); c.rect(-5000, -5000, 12000, 12000); klippaPolku(c, xe); c.closePath(); c.clip('evenodd'); },
   });
