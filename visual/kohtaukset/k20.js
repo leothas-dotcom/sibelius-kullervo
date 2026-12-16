@@ -86,7 +86,7 @@ function valmistele(S) {
   const taso = S.pehmea('orkesteri_aanekkyys', 0.2, 1.2);
   const lumiAika = S.voima((t) => 0.3 + 1.2 * A(t), { massa: 2, kitka: 1.5 });
   // kääntyminen (k05-malli): vartalon kierto kiertyy, suunta vaihtuu 90 %:ssa kiertoa. 1) kohti portaita (vasemmalle), 2) takaisin verhoon (oikealle)
-  const tT1a = acc.loppu - 0.85, tT1b = acc.loppu, tT2a = tA071, tT2b = tA071 + 0.95;
+  const tT1a = acc.loppu - 1.1, tT1b = acc.loppu, tT2a = tA071, tT2b = tA071 + 0.85;
   // kävely etuperin portaille: matka = X_ALKU -> X_ISTUIN, trapetsiprofiili (loiva alku ja loppu rr, ei äkillisiä vauhdinmuutoksia), jalkasykli = matka / (2 x ASKEL)
   const tW0 = tT1b, tW1 = tA071, rr = 0.9, matka = X_ALKU - X_ISTUIN, vm = matka / ((tW1 - tW0) - rr);
   const kulj = (t) => { const u = clamp(t - tW0, 0, tW1 - tW0), Tw = tW1 - tW0; return u < rr ? vm * u * u / (2 * rr) : u > Tw - rr ? matka - vm * (Tw - u) * (Tw - u) / (2 * rr) : vm * (u - rr / 2); };
@@ -94,14 +94,15 @@ function valmistele(S) {
   const cEnd = Math.ceil(matka / (2 * ASKEL));
   const cyc = (t) => cEnd - (xH(t) - X_ISTUIN) / (2 * ASKEL);       // kasvaa ajassa (eteenpäin kävely), päättyy kokonaiseen sykliin = kontakti
   const nopeus = (t) => Math.abs(xH(t + 0.04) - xH(t - 0.04)) / 0.08 / ASKEL;   // askelta / s
-  // suunta ja vartalon kierto ajan funktiona: {s: suunta, m: kaanto-kerroin}
+  // suunta ja pään kierto ajan funktiona: {s: suunta, k: kaanto-kerroin, c: symmetrinen hetki 0..1}.
+  // Pään kierto (kaanto) kulkee etunäkymän (0) kautta; suunta vaihtuu vain kun kaanto on 0 (kasvot kameraan, jalat vierekkäin, ylävartalo pystyssä), jolloin peilaus ei näy.
   const kierto = (t) => {
-    const f1 = (t - tT1a) / (tT1b - tT1a), f2 = (t - tT2a) / (tT2b - tT2a);
-    if (t < tT1a) return { s: 1, m: 1 };
-    if (t < tT1a + 0.9 * (tT1b - tT1a)) return { s: 1, m: lerp(1, -1, smooth(0.15, 0.9, f1)) };
-    if (t < tT2a) return { s: -1, m: 1 };
-    if (t < tT2a + 0.9 * (tT2b - tT2a)) return { s: -1, m: lerp(1, -1, smooth(0.15, 0.9, f2)) };
-    return { s: 1, m: 1 };
+    const f1 = clamp((t - tT1a) / (tT1b - tT1a), 0, 1), f2 = clamp((t - tT2a) / (tT2b - tT2a), 0, 1);
+    const m1 = lerp(1, -1, smooth(0, 1, f1)), m2 = lerp(1, -1, smooth(0, 1, f2));
+    const cc = (f) => smooth(0, 0.5, f) * (1 - smooth(0.5, 1, f));
+    if (t < tT1b) { const s = f1 < 0.5 ? 1 : -1; return { s, k: m1 * s, c: cc(f1) }; }
+    if (t < tT2a) return { s: -1, k: 1, c: 0 };
+    const s = f2 < 0.5 ? -1 : 1; return { s, k: -m2 * s, c: cc(f2) };
   };
   const UH0 = loppuAsento(S);                            // K19:n piirtämä asento hetkellä kooda_c (sama funktio, ei kopiota)
   return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tT1a, tT1b, tT2a, tT2b, tW0, tW1, matka, xH, cyc, nopeus, kierto };
@@ -132,8 +133,8 @@ function asento(t, S, V) {
   const f = V.f49, UH0 = V.UH0;
   const luovu = e(V.acc.t, f.t);                         // kädet alas, hartiat putoavat
   const kamm = e(f.t, f.loppu + 0.4);                    // kämmenet eteen ylös, katse niissä
-  const nosta = e(V.acc.loppu - 1.3, V.acc.loppu);       // katse taivaalle
-  const valu = e(V.tB252, V.tB253 + 1.2);                // kädet valuvat alas
+  const nosta = e(f.loppu + 0.1, f.loppu + 1.0);         // katse taivaalle (kädet laskeutuvat samalla)
+  const valu = e(f.loppu + 0.1, f.loppu + 1.0);          // kädet kyljille ennen kääntymistä
   const seuraa = e(V.tA071, V.tA071 + 0.9);              // pää seuraa verhoa alas
   const istu = e(V.tP, V.tau4.loppu);                    // vajoaminen
   // uhma -> kädet riippuvat, jalat pysyvät (haara-asento ei muutu askeleeksi); ylävartalo rentoutuu ja hartiat putoavat
@@ -162,6 +163,14 @@ function asento(t, S, V) {
   const avE = e(f.t + 0.2, f.t + 1.1), avT = e(f.t + 0.55, f.t + 1.45), kamE = e(f.t + 1.1, f.loppu + 0.5), kTt = e(f.t + 1.45, f.loppu + 0.8);
   const kE = lerp(lerp(lerp(2.3, 1, kiri), 4, avE), 3, kamE), kT = lerp(lerp(lerp(2.3, 1, kiri), 4, avT), 3, kTt);
   a.kE = lerp(kE, 0, valu); a.kT = lerp(kT, 0, valu);
+  // seisominen: K19:n loppuasennon haara-asento ei jää "kävelyksi paikallaan"; yksi hidastuva sulkuaskel: takajalka nousee ja tulee etujalan rinnalle (acc.t..), etujalka perässä (.. fermaatti_049.t); jalat lähes vierekkäin, lantio niiden välissä
+  {
+    const SJ = 0.3, NK = ASENNOT.seisoo.jT[1], as1 = e(V.acc.t, V.acc.t + 0.6), as2 = e(V.acc.t + 0.6, f.t), nos = (x) => 0.42 * Math.sin(Math.PI * x);
+    const jT0 = UH0.jT, jE0 = UH0.jE;
+    a.jT = [lerp(jT0[0], -SJ, as1), lerp(jT0[1], NK, as1) + nos(as1), lerp(jT0[2], 0, as1)];
+    a.jE = [lerp(jE0[0], SJ, as2), lerp(jE0[1], NK, as2) + nos(as2), lerp(jE0[2], 0, as2)];
+    a.lx = 0; a.ly = lerp(UH0.ly ?? 3.75, 4.0, as2);
+  }
   // kävely etuperin: jalat askeltavat (kavely(sykli), sykli kasvaa), käsivarret ja pää säilyvät; raskas
   const liike = smooth(0.08, 0.7, V.nopeus(t));
   if (liike > 0) {
@@ -178,7 +187,6 @@ function asento(t, S, V) {
     a = TOIMINNOT.kammenPintaan(h1 * (1 - h2), ASKEL_KOHDE, { pohja: base, normaali: 'pysty' });
   }
   a.istuinLaji = 'ei';
-  a.kaanto *= V.kierto(t).m;                  // kääntyminen: kierto kiertyy, suunta vaihtuu T.hahmo.suunta (k05-malli)
   // hengitys (hengitysaika pysähtyy hiljaisuuksissa): K19:n raskas hengitys rauhoittuu (kerroin 1.9 -> 0.9)
   const hen = 0.5 - 0.5 * Math.cos(2 * Math.PI * V.AT.tau(t) / 3.4), raskas = lerp(1.9, 0.9, e(V.acc.t, f.loppu + 1.5));
   a.s2 += 4.4 * hen * raskas;
@@ -189,6 +197,11 @@ function asento(t, S, V) {
   a.vE = [a.vE[0] - 12 * (hen - 0.5) * (1 - kamm), a.vE[1], a.vE[2]]; a.vT = [a.vT[0] - 12 * (hen - 0.5) * (1 - kamm), a.vT[1], a.vT[2]];
   a.lx = (a.lx ?? 0) + 0.12 * Math.sin(2 * Math.PI * V.AT.tau(t) / 6.8) * (1 - istu);
   a.lasku = 0.7 * seuraa * (1 - istu);        // luopuminen (1c): olka valahtaa, polvi antaa periksi ennen vajoamista
+  {   // kääntyminen: pää kiertyy etunäkymän kautta; peilaushetkellä ylävartalo pystyssä (symmetrinen), suunta vaihtuu T.hahmo.suunta
+    const kr = V.kierto(t);
+    a.kaanto *= kr.k;
+    a.s1 = lerp(a.s1, 0, kr.c); a.s2 = lerp(a.s2, 0, kr.c); a.kaula = lerp(a.kaula, 4, kr.c); a.lasku *= (1 - kr.c); a.lx = lerp(a.lx, 0, kr.c);
+  }
   a.talvi = 0.6; a.tuuliEdesta = 0; a.selin = 0;
   a.ilme = ilme(t, V);
   return a;
