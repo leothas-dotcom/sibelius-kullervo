@@ -147,9 +147,9 @@ function valmistele(S) {
     { t: V.tG, P: [900, 480], z: 0.5, viive: 0 },                  // hidas ajo oikealle veneen paluun mukana
   ];
   const kC = [
-    { t: V.tCut2, P: [1100, GY - 2.6 * H], z: 3.3 },
-    { t: V.k15, P: [1100, GY - 2.6 * H], z: 3.3, viive: 0.0 },
-    { t: V.t1, P: [1100, GY - 2.6 * H], z: 3.5, viive: 0.5 },
+    { t: V.tCut2, P: [1160, GY - 2.4 * H], z: 3.2 },
+    { t: V.k15, P: [1160, GY - 2.4 * H], z: 3.2, viive: 0.0 },
+    { t: V.t1, P: [1170, GY - 2.4 * H], z: 3.5, viive: 0.5 },
   ];
   V.avaimet = kA; V.avaimetB = kB; V.avaimetC = kC;
   return V;
@@ -255,22 +255,20 @@ function hahmo(t, V) {
   }
   // 4. rannalla (leikkaus V.tCut2 = dim_aalto_012): polvillaan palojen ääressä; k15: kädet kohti paloja; lopussa nousu ja kämmenet auki (aksentti_B_052)
   const xL = XL;
-  const gaze = (1 - smooth(V.k15 - 0.3, V.k15 + 0.3, t)) - smooth(V.k15 + 2.0, V.k15 + 3.0, t) * 0.5;   // katse: 1. palat, sitten kämmen
-  // polvillaan (yksi polvi maassa): pPolvi = kädet kohti paloja (k15); pLoppu = kumartuu, T-kämmen lepää katkenneen airon palan päällä, E-käsi polvella.
-  // Ei nousua: hän pysyy polvella kohtauksen loppuun asti, pää painuu alas viimeisessä diminuendossa.
-  const kr = smooth(V.k15 + 0.2, V.k15 + 1.7, t), kr2 = smooth(V.k15 + 0.5, V.k15 + 2.0, t);
-  const pPolvi = { ...ASENNOT.polvillaan, lx: 0.35, ly: 2.4, s1: 24 + 6 * kr + 4 * (hengi - 0.5), s2: 40 + 8 * kr + 3 * (hengi - 0.5), kaula: 20 + 6 * kr, paa: 26 + 8 * kr - 4 * gaze, olat: 0.1 * hengi,
-    ilme: TOIMINNOT.kammen(0).ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72],
-    ikE: [lerp(1.75, 2.2, kr), lerp(1.35, 0.62, kr), 75 + 15 * kr, 1], ikT: [lerp(1.95, 2.4, kr2), lerp(1.25, 0.55, kr2), 75 + 15 * kr2, 1], kE: 2, kT: 2, zT: 1 };
+  // hän ISTUU hakkuupölkyllä (K21:n ISTUU: selkä lähes pysty ja hieman kumara, jalat maassa, kädet polvilla rigin kadetPolvilla-toiminnolla), kasvot veneeseen ja airon paloihin.
+  // Istuutumista ei näytetä (leikkaus d12). Pää ensin pystyssä, katse paloissa; painuu alas viimeisessä diminuendossa (k15+2.0 .. V.t1).
   if (!V.pLoppu) {
-    const t9 = tSnap(V), tx = (XL - (XL - 1.1 * H + 60 - (LO - t9.sB) / 2 - 40)) / H;                                // katkenneen airon ulkopalan keskikohta rigin yksiköissä (eteen = vasemmalle)
-    const a0 = { ...ASENNOT.polvillaan, lx: 1.5, ly: 1.5, s1: 55, s2: 75, kaula: 20, paa: 40, ilme: TOIMINNOT.kammen(0).ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72], zT: 1 };
-    const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a0 });                                         // E-käsi polvella
-    V.pLoppu = TOIMINNOT.kammenPintaan(1, [tx, -0.04], { pohja: kp, normaali: 'pysty', suunta: 1, kasi: 'T' });   // T-kämmen tyngän päälle
+    const a0 = { ...ASENNOT.esine, esine: 0, istuinLaji: 'ei', ilme: TOIMINNOT.kammen(0).ilme, lx: -0.45, ly: 1.5, s1: 8 - 14, s2: 15 - 16, kaula: 16 - 8, paa: 16, vE: [22, 60, 4], vT: [26, 58, 0], zE: 9, kE: 3, kT: 3, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
+    const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a0 }), kl = luuranko(kp);
+    // molemmat kämmenet alas reiden pinnalle (kammenPintaan, vaakapinta): kohde = reiden akselin piste + reiden paksuus
+    const reisi = (Hh, Kk, f) => [Hh[0] + (Kk[0] - Hh[0]) * f, Hh[1] + (Kk[1] - Hh[1]) * f + 0.17];
+    let pl = TOIMINNOT.kammenPintaan(1, reisi(kl.HE, kl.KE, 0.78), { pohja: kp, normaali: 'pysty', suunta: 1, kasi: 'E' });
+    pl = TOIMINNOT.kammenPintaan(1, reisi(kl.HT, kl.KT, 0.72), { pohja: pl, normaali: 'pysty', suunta: 1, kasi: 'T' });
+    V.pLoppu = pl;
   }
-  const kk = smooth(V.k15 + 0.4, V.k15 + 2.4, t), droop = smooth(V.k15 + 2.0, V.t1, t);
-  const ase = mixA(pPolvi, { ...V.pLoppu, s1: V.pLoppu.s1 + 6 * (hengi - 0.5), paa: V.pLoppu.paa + 16 * droop, kaula: V.pLoppu.kaula + 8 * droop }, kk);
-  return { x: xL, y: YK, s: -1, ase, varjo: 0.55, kuva: 'kammen', vaihe: 0.35, oar: 0, fw: -1 };
+  const droop = smooth(V.k15 + 2.0, V.t1, t), gz = smooth(V.k15 - 0.3, V.k15 + 0.6, t);
+  const ase = { ...V.pLoppu, paa: lerp(14, 20, gz) + 24 * droop, kaula: V.pLoppu.kaula + 18 * droop };
+  return { x: BX - 0.45 * H, y: GY, s: -1, ase, varjo: 0.55, kuva: 'kammen', vaihe: 0.35, oar: 0, fw: -1 };
 }
 
 // tynkä silmien tasalle: säröinen pää silmän korkeudella 0,8 pään mittaa edessä, kaukokäsi pitää alapäästä, lähikäsi liukuu varrella
@@ -740,11 +738,11 @@ function piirra(K, t, S, V) {
   // airon palat rannalla (leikkauksen V.tCut2 jälkeen): sama kaksi airoa kokonaisina osina: lähiairo (kokonaan), kaukoairon lapapää ja tynkä; veneen takana (vene on lähempänä kameraa ja peittää niiden päät), kädet piirtyvät niiden päälle
   K.taso(1, (c) => {
     if (t < V.tCut2) return;
-    const t9 = tSnap(V), outer = LO - t9.sB, x0 = XL - 1.1 * H + 60;
+    const t9 = tSnap(V), outer = LO - t9.sB, x0 = BX - 0.5 * H;
     const osat = [
-      { cx: x0 - LO / 2 - 6, cy: YK + 19, len: LO, bl: LBL, katki: null, a: 0.02 },
-      { cx: x0 - outer / 2 - 40, cy: YK + 5, len: outer, bl: LBL, katki: 'alku', a: -0.03 },
-      { cx: x0 - t9.sB / 2 - 14, cy: YK + 12.5, len: t9.sB, bl: 0, katki: 'loppu', a: 0.03 }];
+      { cx: x0 - LO / 2 - 6, cy: GY + 22, len: LO, bl: LBL, katki: null, a: 0.02 },
+      { cx: x0 - outer / 2 - 40, cy: GY + 8, len: outer, bl: LBL, katki: 'alku', a: -0.03 },
+      { cx: x0 - t9.sB / 2 - 14, cy: GY + 15, len: t9.sB, bl: 0, katki: 'loppu', a: 0.03 }];
     for (const o of osat) {
       c.save(); c.translate(o.cx, o.cy); c.rotate(Math.PI + o.a);
       c.fillStyle = 'rgba(30,24,16,0.35)'; c.fillRect(-o.len / 2 + 2, -8, o.len, 3);
