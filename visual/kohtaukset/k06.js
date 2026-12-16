@@ -147,9 +147,9 @@ function valmistele(S) {
     { t: V.tG, P: [900, 480], z: 0.5, viive: 0 },                  // hidas ajo oikealle veneen paluun mukana
   ];
   const kC = [
-    { t: V.tCut2, P: [1170, GY - 3.0 * H], z: 3.4 },
-    { t: V.k15, P: [1170, GY - 3.0 * H], z: 3.4, viive: 0.0 },
-    { t: V.t1, P: [1160, GY - 3.7 * H], z: 4.2, viive: 0.5 },
+    { t: V.tCut2, P: [1100, GY - 2.6 * H], z: 3.3 },
+    { t: V.k15, P: [1100, GY - 2.6 * H], z: 3.3, viive: 0.0 },
+    { t: V.t1, P: [1100, GY - 2.6 * H], z: 3.5, viive: 0.5 },
   ];
   V.avaimet = kA; V.avaimetB = kB; V.avaimetC = kC;
   return V;
@@ -255,23 +255,21 @@ function hahmo(t, V) {
   }
   // 4. rannalla (leikkaus V.tCut2 = dim_aalto_012): polvillaan palojen ääressä; k15: kädet kohti paloja; lopussa nousu ja kämmenet auki (aksentti_B_052)
   const xL = XL;
-  const c2 = 1 - smooth(V.k15 + 1.6, V.k15 + 3.0, t);                  // polvillaan (c2 = 1) -> nousu pystyyn lopussa
-  const ojaK = smooth(V.k15 + 2.6, V.k15 + 3.8, t);   // lopussa molemmat kämmenet auki rinnan edessä (aksentti_B_052 avaa sormet)
-  const pysty0 = ojaK > 0 ? TOIMINNOT.kammenet(ojaK, { pohja: TOIMINNOT.kammen(0) }) : TOIMINNOT.kammen(0);
   const gaze = (1 - smooth(V.k15 - 0.3, V.k15 + 0.3, t)) - smooth(V.k15 + 2.0, V.k15 + 3.0, t) * 0.5;   // katse: 1. palat, sitten kämmen
-  // polvilleen-asennot: pAskel (polvi maahan) ja pPolvi (kädet kohti paloja k15:ssä, selkä hengittää, katse seuraa)
-  const pysty1 = { ...pysty0, paa: pysty0.paa + 7 * gaze, s1: pysty0.s1 + 3 * (hengi - 0.5) };
-  const pAskel = { ...ASENNOT.polvillaan, lx: 0.3, ly: 3.15, s1: 12, s2: 20, kaula: 12, paa: 16, ilme: pysty1.ilme, vE: [30, 22, 0], vT: [22, 26, 0], jE: [1.0, 0.28, 0], jT: [-1.25, 0.55, 50],
-    ikE: [1.75, 1.35, 75, 0], ikT: [1.95, 1.25, 75, 0], kE: 2, kT: 2, zT: 1 };   // kädet valmiiksi IK-mixissä painolla 0: ei IK:n äkillistä päälle kytkeytymistä
+  // polvillaan (yksi polvi maassa): pPolvi = kädet kohti paloja (k15); pLoppu = kumartuu, T-kämmen lepää katkenneen airon palan päällä, E-käsi polvella.
+  // Ei nousua: hän pysyy polvella kohtauksen loppuun asti, pää painuu alas viimeisessä diminuendossa.
   const kr = smooth(V.k15 + 0.2, V.k15 + 1.7, t), kr2 = smooth(V.k15 + 0.5, V.k15 + 2.0, t);
   const pPolvi = { ...ASENNOT.polvillaan, lx: 0.35, ly: 2.4, s1: 24 + 6 * kr + 4 * (hengi - 0.5), s2: 40 + 8 * kr + 3 * (hengi - 0.5), kaula: 20 + 6 * kr, paa: 26 + 8 * kr - 4 * gaze, olat: 0.1 * hengi,
-    ilme: pysty1.ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72],
+    ilme: TOIMINNOT.kammen(0).ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72],
     ikE: [lerp(1.75, 2.2, kr), lerp(1.35, 0.62, kr), 75 + 15 * kr, 1], ikT: [lerp(1.95, 2.4, kr2), lerp(1.25, 0.55, kr2), 75 + 15 * kr2, 1], kE: 2, kT: 2, zT: 1 };
-  const wK = clamp(c2, 0, 1) * 2, iK = Math.min(1, Math.floor(wK)), sK = [pysty1, pAskel, pPolvi];
-  const pysty = c2 <= 0 ? pysty1 : mixA(sK[iK], sK[iK + 1], wK - iK);
-  let ase = pysty;
-  const k5 = smooth(V.b52 - 0.2, V.b52 + 0.8, t);
-  if (k5 > 0) ase = { ...ase, kE: lerp(ase.kE, 4, k5) };
+  if (!V.pLoppu) {
+    const t9 = tSnap(V), tx = (XL - (XL - 1.1 * H + 60 - (LO - t9.sB) / 2 - 40)) / H;                                // katkenneen airon ulkopalan keskikohta rigin yksiköissä (eteen = vasemmalle)
+    const a0 = { ...ASENNOT.polvillaan, lx: 1.5, ly: 1.5, s1: 55, s2: 75, kaula: 20, paa: 40, ilme: TOIMINNOT.kammen(0).ilme, jE: [1.1, 0.28, 0], jT: [-1.55, 0.55, 72], zT: 1 };
+    const kp = TOIMINNOT.kadetPolvilla(1, { pohja: a0 });                                         // E-käsi polvella
+    V.pLoppu = TOIMINNOT.kammenPintaan(1, [tx, -0.04], { pohja: kp, normaali: 'pysty', suunta: 1, kasi: 'T' });   // T-kämmen tyngän päälle
+  }
+  const kk = smooth(V.k15 + 0.4, V.k15 + 2.4, t), droop = smooth(V.k15 + 2.0, V.t1, t);
+  const ase = mixA(pPolvi, { ...V.pLoppu, s1: V.pLoppu.s1 + 6 * (hengi - 0.5), paa: V.pLoppu.paa + 16 * droop, kaula: V.pLoppu.kaula + 8 * droop }, kk);
   return { x: xL, y: YK, s: -1, ase, varjo: 0.55, kuva: 'kammen', vaihe: 0.35, oar: 0, fw: -1 };
 }
 
@@ -300,7 +298,7 @@ function boatX(t, V) {
   return x;
 }
 // veneen kääntyminen pystyakselin ympäri (tuuli, V.kaanto = S.voima): 0 = keula vasemmalle (soudettaessa), PI = keula oikealle (rantaa kohti)
-const veneKaanto = (t, V) => Math.PI * smooth(0, 1, V.yawO(t));
+const veneKaanto = (t, V) => 0;   // ei kääntöä: keula osoittaa koko ajan vasemmalle, tuuli työntää perä edellä rantaan
 // veneen tila: x, y (vedessä, maininki matala-kanavasta), kallistus (veto, rikkoutumiset, maininki)
 // Varjon suunta esineen paikan mukaan (13b, P42): aurinko näkyy kuvassa x SUNX:ssä horisontissa takana, joten sen vasemmalla puolella olevat esineet
 // heittävät varjon vasemmalle eteen ja oikealla puolella olevat oikealle eteen; suoraan auringon edessä varjo tulee kohti katsojaa.
@@ -506,7 +504,7 @@ function piirra(K, t, S, V) {
   const hh = hahmo(t, V);
   const veneessa = t >= V.tCut && t < V.tCut2;                         // soutu: hän istuu veneessä (laaja kuva)
   const vt = veneTila(t, V), bx = vt.x, yB = vt.y, tilt = vt.tilt;      // vene VEDESSÄ: maininki (matala-kanava), vedot (S.voima), tuuli
-  const yaw = veneKaanto(t, V), cyw = Math.cos(yaw), sxE = (cyw < 0 ? -1 : 1) * Math.max(0.2, Math.abs(cyw));   // vene kääntyy tuulessa keula rantaan: vaakapuristus + peilaus
+  const sxE = 1;   // vene ei käänny: perä edellä rantaan
   const YM = (c) => { c.translate(bx, 0); c.scale(sxE, 1); c.translate(-bx, 0); };
   const airoL = veneessa ? airot(t, V, hh) : [];
   const hB = hash;
@@ -742,11 +740,11 @@ function piirra(K, t, S, V) {
   // airon palat rannalla (leikkauksen V.tCut2 jälkeen): sama kaksi airoa kokonaisina osina: lähiairo (kokonaan), kaukoairon lapapää ja tynkä; veneen takana (vene on lähempänä kameraa ja peittää niiden päät), kädet piirtyvät niiden päälle
   K.taso(1, (c) => {
     if (t < V.tCut2) return;
-    const t9 = tSnap(V), outer = LO - t9.sB, x0 = XL - 1.1 * H + 30;
+    const t9 = tSnap(V), outer = LO - t9.sB, x0 = XL - 1.1 * H + 60;
     const osat = [
-      { cx: x0 - LO / 2 - 6, cy: YK + 5, len: LO, bl: LBL, katki: null, a: 0.02 },
-      { cx: x0 - outer / 2 - 40, cy: YK + 11.5, len: outer, bl: LBL, katki: 'alku', a: -0.03 },
-      { cx: x0 - t9.sB / 2 - 14, cy: YK + 18, len: t9.sB, bl: 0, katki: 'loppu', a: 0.03 }];
+      { cx: x0 - LO / 2 - 6, cy: YK + 19, len: LO, bl: LBL, katki: null, a: 0.02 },
+      { cx: x0 - outer / 2 - 40, cy: YK + 5, len: outer, bl: LBL, katki: 'alku', a: -0.03 },
+      { cx: x0 - t9.sB / 2 - 14, cy: YK + 12.5, len: t9.sB, bl: 0, katki: 'loppu', a: 0.03 }];
     for (const o of osat) {
       c.save(); c.translate(o.cx, o.cy); c.rotate(Math.PI + o.a);
       c.fillStyle = 'rgba(30,24,16,0.35)'; c.fillRect(-o.len / 2 + 2, -8, o.len, 3);
@@ -859,7 +857,7 @@ function piirra(K, t, S, V) {
         }
       }
     });
-    const spR = (boatX(t + 0.05, V) - boatX(t - 0.05, V)) / 0.1, bowSp = -Math.sign(sxE) * spR, a = clamp(bowSp / 55, 0, 1);   // keulavaahto veneen oman nopeuden mukaan (keula edellä)
+    const spR = (boatX(t + 0.05, V) - boatX(t - 0.05, V)) / 0.1, bowSp = -spR, a = clamp(bowSp / 55, 0, 1);   // keulavaahto veneen oman nopeuden mukaan (keula edellä)
     if (a > 0.02) for (let k = 0; k < 4; k++) { c.globalAlpha = a * (0.85 - 0.18 * k); c.fillStyle = P.vaahto; c.beginPath(); c.ellipse(bx + sxE * (-L * 0.44 + 6 + k * 15), yB + 3, 11 * a * (1 - 0.12 * k) + 2, 2.4, 0, 0, 7); c.fill(); }
     c.globalAlpha = 1;
   });
@@ -868,7 +866,7 @@ function piirra(K, t, S, V) {
     const u = t - V.a13;
     if (u > 0 && u < 2.0) for (let i = 0; i < 14; i++) {
       const hx = hash(i * 1.3 + 4), uu = u - 0.03 * i; if (uu <= 0) continue;
-      const b = ball(uu, { x0: bx - sxE * L * 0.46 + 4 * i * hx, y0: WLB - 2, vx: 30 + 70 * hx, vy: -70 - 90 * hash(i + 2), maa: WLB + 18, w: 0, tau: 0.1 });
+      const b = ball(uu, { x0: bx + L * 0.46 - 4 * i * hx, y0: WLB - 2, vx: 30 + 70 * hx, vy: -70 - 90 * hash(i + 2), maa: WLB + 18, w: 0, tau: 0.1 });
       c.globalAlpha = 1 - smooth(1.2, 2.0, u); c.fillStyle = i % 2 ? P.kiviT : P.kiviV; c.beginPath(); c.arc(b.x, b.y, 1.4 + 1.6 * hash(i * 3), 0, 7); c.fill(); c.globalAlpha = 1;
     }
   });
