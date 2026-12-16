@@ -435,8 +435,20 @@ export function piirraKasvot(ctx, o = {}) {
       poly([[0, 0.12, 0.10], [sg * 0.055 * pf2, 0.12, 0.10], [sg * (0.10 + 0.03 * sier) * pf2, 0.32, 0.09], [sg * 0.06 * pf2, 0.365, 0.12], sub].map(p3), V.ihoValo);
       if (sg !== s) ribbon(crom([[sg * 0.048, -0.1, 0.035], [sg * 0.055, 0.12, 0.10], [sg * 0.075, 0.24, 0.09], [sg * 0.10, 0.32, 0.09], [sg * 0.06, 0.365, 0.12]].map(p3), 5), taper(0.0095 * pf2, 0.3), V.viiva);
     }
+    // valopuolen (lahi) siipi, kun paa on kaantynyt varjopuolelle (sg === s): nena nakyy valoisana kylkena posken varjoa vasten;
+    // x-ulottuvuus kasvaa jatkuvasti (pn), joten ei hyppya. Ilman tata nena hukkui posken varjoon (kaanto +0.15..+0.85).
+    const pn = sg === s ? sstep(0.05, 0.5, Math.abs(th)) : 0;
+    const nr = -s * pn;   // lahipuolen x-kerroin
+    if (pn > 0.02) {
+      poly(crom([[nr * 0.05, -0.10, 0.04], [nr * 0.055, 0.12, 0.10], [nr * 0.075, 0.24, 0.09], [nr * (0.10 + 0.03 * sier), 0.32, 0.09], [nr * 0.06, 0.365, 0.12]].map(p3), 5)
+        .concat([sub, tip, [0, 0.355, 0.15], [0, 0.12, 0.10], [0, -0.10, 0.04]].map(p3)), V.ihoValo);
+    }
     // varjopuolen pinta
     poly([bt, bm, al, bs, [0, 0.35, 0.18], [0, 0.0, 0.07]].map(p3), V.ihoVarjo);
+    if (pn > 0.02) {   // lahipuolen siivenreuna + sierainvarjo karjen alla
+      ribbon(crom([[nr * 0.075, 0.24, 0.09], [nr * (0.10 + 0.03 * sier), 0.32, 0.09], [nr * 0.06, 0.365, 0.12], [nr * 0.02, 0.385, 0.17]].map(p3), 4), taper(0.0085 * pn, 0.3), V.viiva);
+      poly([[nr * 0.03, 0.375, 0.13], [nr * 0.075, 0.352, 0.115], [nr * 0.04, 0.395, 0.15]].map(p3), V.ihoSyva);
+    }
     // varjopuolen reunaviiva (selka -> siipi)
     ribbon(crom([[s * 0.048, -0.1, 0.035], bm, [s * 0.075, 0.24, 0.09], al, bs].map(p3), 5), shadowW(0.0095, 1.0, 1), V.viiva);
     // kaerme: lyhyt koukku karjen alle

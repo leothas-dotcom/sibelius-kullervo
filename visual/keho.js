@@ -680,6 +680,24 @@ function kammenet(v = 1, p = {}) {
   kasiPaikkaan(b, 'T', Gt, [1, d.h ?? 0.12], e);
   return b;
 }
+// 6b lämmittely tulen (kiukaan luukun) edessä (Niko P64): molemmat kädet auki tulta kohti, kämmenet KÄÄNNETTYNÄ TULTA PÄIN (hahmon eteen, katsesuuntaan; ei ylös, ei katsojaan, ei itseen),
+// sormet ylös-eteen, hieman harallaan ja pehmeästi koukussa. Kyynärpäät koukussa lähellä kylkiä, kädet rinnan ja vyötärön välissä noin pään mitan päässä rinnasta.
+// Kaksi kättä hieman eri korkeudella ja etäisyydellä, kaukokäsi vähän edempänä. Sivukuvassa kämmen näkyy syrjästä (kapea), kämmenselkä on hahmoon päin. Pää kumartuu hieman tulta kohti.
+// Kämmenet eivät ole vastakkain (ei rukous): kummankin normaali on eteen, vain 0,15 sisäänpäin.
+function lammittely(v = 1, p = {}) {
+  const d = p.dbg || {};
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo), y0 = paaYht(b);
+  b.s2 += (d.s2 ?? 3) * e; paaMaailmaan(b, y0, d.yht ?? clamp(y0, 14, 28), e);
+  kasiMuoto(b, 'E', d.muoto ?? 3.9, e, 0, 0); kasiMuoto(b, 'T', d.muoto ?? 3.9, e, 0, 0);
+  b.zT = lerp(b.zT ?? 0, 1.4, e);
+  const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
+  const kasit = [['E', 1, k0.SE, d.xe ?? 0.85, d.ye ?? -1.1], ['T', -1, k0.ST, d.xt ?? 1.0, d.yt ?? -0.92]];
+  for (const [sP, r, S, x, y] of kasit) {
+    const f3 = K.v(d.et ?? 0.9, d.yl ?? 1, r * (d.ulos ?? 0.12)), n3 = K.v(1, -(d.et ?? 0.9), -r * (d.sis ?? 0.15));   // sormet ylös-eteen, kämmen eteen (tulta kohti)
+    kasi3D(b, sP, add(S, [x, y]), f3, n3, e);
+  }
+  return b;
+}
 // 7 kämmen pintaan: kämmen litteänä kohteeseen (rigin yksikköinä). p.normaali: 'vaaka' (oletus) = pinnan normaali vaakasuora eli pinta on PYSTY (ovi, aita, seinä),
 // 'pysty' = normaali ylös eli pinta on VAAKA (jää, lankku, maa), tai oma vektori [nx, ny]. p.suunta ±1 = normaalin merkki (pysty pinta hahmon edessä: -1, oletus;
 // vaakapinta alta: +1, oletus). Kämmen on pinnan suuntainen (sormet pitkin pintaa), kämmenen keskikohta kohteessa. Ulottuvuus: OJENNUS pään mittaa olkapäästä.
@@ -761,7 +779,7 @@ const kaari = (f) => (v = 1, ...r) => {
 };
 export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun,
   kasiSilmille: kaari(kasiSilmille), kasiKorvalle: kaari(kasiKorvalle), kadetSuulle: kaari(kadetSuulle), kadetPolvilla: kaari(kadetPolvilla), paaKasiin: kaari(paaKasiin),
-  kammenet: kaari(kammenet), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto) };
+  kammenet: kaari(kammenet), lammittely: kaari(lammittely), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto) };
 
 // ---- esineiden osat (rigin yksikköinä) ----
 const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };

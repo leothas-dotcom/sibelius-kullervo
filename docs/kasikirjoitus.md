@@ -1505,3 +1505,13 @@ Aallot ja kimallus piirretään vain veteen: eivät saarten, laiturin eivätkä 
 - **K19.** Ei lumen heittoa, ei nyrkkiä aitaan, ei vaaleanpunaisia palloja. Hän nousee portaalta hitaasti (augmentoitu teema), kävelee keskelle katua, seisoo leveästi nyrkit alhaalla kasvot ylös; huuto osan huipussa (mitattu `huiput`, fff). Joka aksentilla eri revontulinauha leimahtaa; lippu, lumi katolla ja liekit ennallaan.
 - **K20, K21.** Ennallaan (hyväksytty perusta). K21: postiluukku samaa kokoa kuin K18:ssa.
 - **Kaikki kohtaukset.** Nenä näkyy joka pään kulmassa (rigi). Maisemaan yksi parannus Nikon korteista (`docs/tutkimus/varit_kuvasto.md`, taulukko "Vertailu meidän kuviimme"): peilikuva tyynessä vedessä, etualan kehys, yksi valon tapahtuma, lumi sinistä ja roosaa.
+
+### 9.4 Tarkennukset kriitikon arvion jälkeen (16.12.2026, tuottajan päätös; voittaa 9.3:n ja 6.0:n kohdan 5)
+1. **Parit yhden kämmenen eleenä** (kahden käden ele on kielletty): K05 kämmen pyyhkeen päälle ↔ K21 kämmen postiluukulle samalla rytmillä. K06 kämmen pinoon ja pino sortuu ↔ K16 kämmen telineen pinoon ja pino PYSYY.
+2. **K03:** ei seisten polkemista; `aksentti_A_003`:ssa etukeno ja poljenta nopeutuu. **K06:** hän ei ota halkoa, vaan painaa kämmenen pinoon. **K16:** pesään puhaltaessa pää kumartuu luukun viereen, kädet polvilla; puhallus näkyy liekissä.
+3. **Kädet levälle vain laajassa kuvassa** (hahmo alle noin 25 % kuvan korkeudesta): K03, K10, K12. Lähi- ja puolikuvassa kädet ovat kyljillä. K12:n lähikuvan levitetyt kädet pois.
+4. **K08:** ei korkeaa polvennostoa; tavallinen askel. **K19:** leveä asento on PYSTY: jalat lähes suorina, rinta ylhäällä, hartiat alhaalla, nyrkit kyljillä; ei kumaraa polvet koukussa -asentoa. Nousu portaalta vähintään 1,2 s.
+5. **K09:** keilassa ei saa olla lähteetöntä valopalloa; pöllö on tunnistettava lintu (siivet, silmät), ei valkoinen kiekko. K09:ssä hän koskee yhteen runkoon kämmenellä ennen kuuntelua, ja `aksentti_A_026`:ssa pöllön lähtö pudottaa lunta tai neulasia oksalta (puu vastaa, ei hajoa).
+6. **Ei tyhjiä hetkiä** (yli 4 s): K04 herättyään kämmen ikkunalasiin; K07 huudon jälkeen käsi korvalle kaikua kohti; K11 penkillä yksi tähystys tielle; K18 portaalla katse korttiin ja taloon vuorotellen melodian mukaan; K19 pää nousee ja ilme vaihtuu ennen jokaista huippua.
+7. **K12:n lautaset:** vastaanottaja on kimallusviuhka auringonsillassa. Joutsenten nousu kuuluu A-aksenteille (`aksentti_A_034–038`), kuten ennen.
+8. **Lyömäsoittimet ja pizzicatot kohtauksittain** kirjataan tähän, kun mittaus (`triangeli`, `lautaset`, `pizz_vuoro` tiedostossa `annotations/tapahtumat_kullervo1.json`) on valmis: jokainen mitattu lyönti saa nimetyn vastaanottajan, ja lyönti ilman vastaanottajaa on vika.
