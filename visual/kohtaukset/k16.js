@@ -232,7 +232,8 @@ const kortti = teeKortti({
     const tMid = Bn(2), tKnee = Bn(3);                       // polvistuminen tArr .. tKnee (iskut)
     const tTutti = (aksL.find((x) => x.soitinlaji === 'tutti-isku' && x.t > tRit) || { t: 515.74 }).t;
     const TH_MAX = 100;
-    const BEND = { s1: 40, s2: 62, kaula: 22, paa: 6, lx: -0.2, ly: -0.25, fx: 1.2 };   // puhalluksen etunoja                                      // luukku on auki koko ajan
+    const THI = { x: 0.2, y: 1.15 };
+    const BEND = { s1: 5, s2: 6, kaula: 12, paa: 12, lx: 0, ly: 0 };   // puhalluksen etunoja                                      // luukku on auki koko ajan
     // LÄHTÖ (lyönti 9): nousu tasanne_028:ssa, luukku raolle (aksentti_B_173 .. isku), käännös, kävely iskuilla, leikkaus ulos iskulla
     const tUp0 = tT28, tUp1 = (Math.floor(eka(iskut, tT28 + 1.3) * 30) + 0.5) / 30,   // suunnan vaihto ruutujen välissä (suljin 1/60 s keskitetty ruutuun): yksikään ruutu ei sekoita ennen- ja jälkeen-tilaa
       tCut = eka(iskut, tT28 + 3.6);
@@ -347,9 +348,10 @@ const kortti = teeKortti({
       const N = Ni(t), x = xi0 + STEP_I * N, b = V.vartaloI0(t);
       const wKP = smooth(tArr + 0.04, tKnee, t);
       const wL = smooth(tLog3 - 1.1, tLog3, t) * (1 - smooth(tT28 - 1.6, tT28 - 0.4, t));
-      let o = TOIMINNOT.kadetPolvilla(wKP, { pohja: b });
-      const wF = smooth(0.15, 0.7, V.puhA(t));                              // puhaltaessa toinen kämmen lattiassa tukena (kammenPintaan, vaaka pinta), toinen polvella
-      if (wF > 0.001) o = sekoitaAsento(o, TOIMINNOT.kammenPintaan(1, [BEND.fx, 0.0], { kasi: 'E', normaali: 'pysty', suunta: 1, pohja: o }), wF);
+      const pb = { ...b, s1: b.s1 - 14 * wKP, s2: b.s2 - 16 * wKP, kaula: b.kaula - 8 * wKP };   // kadetPolvilla lisää itse hartioiden etunojan (+14/+16/+8): puretaan, selkä pysyy pystynä kuten lämmittelyssä
+      let o = TOIMINNOT.kadetPolvilla(wKP, { pohja: pb });
+      const wH = smooth(tKnee - 0.2, tKnee + 0.4, t);                      // lähikäden kämmen reiden etupinnalle (kammenPintaan, pysty pinta), kyynärpää koukussa
+      if (wH > 0.001) o = sekoitaAsento(o, TOIMINNOT.kammenPintaan(1, [THI.x, THI.y], { kasi: 'E', normaali: 'vaaka', suunta: 1, sormet: 6, pohja: o }), wH);
       if (wL > 0.001) o = sekoitaAsento(o, TOIMINNOT.lammittely(1, { pohja: b }), wL);
       return { x: N < iskuI.length - 1 ? x : XH, y: YF, h: HI, pose: { ...o, ilme: ilmeNyt(t) } };
     };
@@ -776,7 +778,7 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu) {
   const suu = [T.x + kehoPos.suuKuva[0], T.y + kehoPos.suuKuva[1]];
   { // hehku pesässä valaisee kasvot alhaalta: voimakkuus = fraasi (kayratorvet) + liekin koko, fermaatissa painuu
     const pw = clamp(V.puhA(t) * (1 - V.fer(t)) * 1.1 + 0.6 * V.puhA(t) * V.fer(t) * 0.3, 0, 1) * (1 - smooth(V.tRit, V.tRit + 0.7, t));
-    if (pw > 0.01) { const ux = suu[0] * 0.55 + MC[0] * 0.45, uy = suu[1] * 0.6 + MC[1] * 0.4 + 0.3 * HH;
+    if (pw > 0.01) { const ux = suu[0] * 0.6 + MC[0] * 0.4, uy = suu[1] * 0.55 + MC[1] * 0.45 + 0.6 * HH;
       g.save(); g.setTransform(base); g.globalCompositeOperation = 'lighter';
       const gr = g.createRadialGradient(ux, uy, 0, ux, uy, 3.4 * HH); gr.addColorStop(0, `rgba(255,150,60,${0.34 * pw})`); gr.addColorStop(0.5, `rgba(220,100,40,${0.14 * pw})`); gr.addColorStop(1, 'rgba(200,80,30,0)');
       g.fillStyle = gr; g.fillRect(ux - 4 * HH, uy - 4 * HH, 8 * HH, 8 * HH); g.restore(); } }
@@ -818,10 +820,14 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu) {
   }
   // puhallus pesään (etäältä): ohut, suunnattu ilmavirta -> kipinät lähtevät hiilloksesta
   if (puhK > 0.01) {
-    const ph2 = V.puhPh.paikka(t), p0 = [suu[0] + 0.2 * HH, suu[1] + 0.05 * HH], p1 = [MC[0] - 30, MC[1] + 26];
-    g.save(); g.lineCap = 'round'; g.setLineDash([26, 40]); g.lineDashOffset = -ph2 * 140;
-    for (let k = 0; k < 3; k++) { g.globalAlpha = 0.13 * puhK; g.strokeStyle = '#E4EEF6'; g.lineWidth = 1.6 - 0.3 * k; g.beginPath(); g.moveTo(p0[0], p0[1] + (k - 1) * 3); g.quadraticCurveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + (k - 1) * 5 - 4, p1[0], p1[1] + (k - 1) * 4); g.stroke(); }
-    g.restore();
+    const ph2 = V.puhPh.paikka(t), p0 = [suu[0] + 0.15 * HH, suu[1] + 0.08 * HH], p1 = [MC[0] + 8, MC[1] + 30];
+    // henkäys: pehmeä hengityshöyry (kuten katu.js hoyry): lyhyt puuska suun aukosta eteen-alas luukun suuntaan, enintään pään mitta; fraasin jälkeen ajautuu ja haihtuu
+    { const jt = clamp(puhK * 1.5, 0, 1), mo = [suu[0] - 0.1 * HH, suu[1] + 0.27 * HH], dx = p1[0] - mo[0], dy = p1[1] - mo[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, dr = 1 - jt;
+      g.save();
+      for (let k = 0; k < 4; k++) { const d = HH * (0.12 + 0.2 * k) * (0.5 + 0.5 * dr + 0.5 * jt) , r = HH * (0.11 + 0.07 * k) * (1 + 0.3 * dr), px = mo[0] + ux * d, py = mo[1] + uy * d + 0.05 * HH * dr * k, a2 = 0.5 * jt * (1 - 0.18 * k);
+        const gg = g.createRadialGradient(px, py, 0, px, py, r); gg.addColorStop(0, `rgba(226,236,246,${a2})`); gg.addColorStop(1, 'rgba(226,236,246,0)'); g.fillStyle = gg; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); }
+      g.filter = 'none'; g.globalCompositeOperation = 'lighter'; const eg = g.createRadialGradient(p1[0], p1[1], 0, p1[0], p1[1], 0.9 * HH); eg.addColorStop(0, `rgba(255,190,90,${0.6 * jt})`); eg.addColorStop(1, 'rgba(255,120,40,0)');
+      g.fillStyle = eg; g.fillRect(p1[0] - HH, p1[1] - HH, 2 * HH, 2 * HH); g.restore(); }
     for (let i = 0; i < 7; i++) {                                                                   // kipinät lähtevät hiilloksesta: ballistiset, aloitus puhalluksen vaiheesta
       const s = ((((ph2 * 0.8 + i / 7) % 1) + 1) % 1), hx = hash(i * 5.1 + 2), hy = hash(i * 8.3 + 3), u = s * 0.9;
       const x = MC[0] - 4 - (hx * 50 + 10) * u, y = MC[1] + 24 - (60 + 90 * hy) * u + 0.5 * 420 * u * u;
