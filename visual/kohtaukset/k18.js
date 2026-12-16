@@ -161,7 +161,7 @@ function valmistele(S) {
 // ---------------- asento ----------------
 const KP = TOIMINNOT.kortti(1);                                           // kortti lähikädessä rinnan korkeudella (rigin toiminto)
 import { ISTUU } from './k19.js';   // K19:n alkuasento = K21:n ISTUU: kohtaus päättyy täsmälleen siihen
-function asento(t, V, S, OP) {
+export function asento(t, V, S, OP) {
   const liike = smooth(0.04, 0.35, V.nopeus(t));                          // vasta lähes pysähtyneenä siirrytään seisoma-asentoon (jalat eivät liu'u kävellessä)
   const amp = clamp(V.pituus(t) / ASKEL, 0.3, 1);                         // jalkojen heilahdus = askelpituus (portailla lyhyt)
   const cyc = V.stepN(t) / 2;                                              // askelvaihe = askelmäärä (kontakti = kokonaisluku)
