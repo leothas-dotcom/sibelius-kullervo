@@ -158,17 +158,23 @@ function valmistele(S) {
     return (2 * u3 - 3 * u2 + 1) * k + (u3 - 2 * u2 + u) * h * bsl[k] + (-2 * u3 + 3 * u2) * (k + 1) + (u3 - u2) * h * bsl[k + 1];
   };
   // polvillaan-vaihe 0..1: halkeaman isku pysäyttää, nousu A_045:ssä
-  const polvi = (t) => smooth(jaa.t, jaa.t + 0.9, t) * (1 - smooth(sulkee.t - 0.1, sulkee.t + 1.4, t));
+  // nousu (A_045): etujalka astuu eteen ja lukittuu jäähän, lantio nousee sen yli, takajalka astuu seuraavalla iskulla (tS) ensimmäiseksi askeleeksi; kävelysykli jatkuu siitä
+  const tR0 = sulkee.t - 0.1, tF = sulkee.t + 0.45, tS = bi.find((x) => x >= sulkee.t + 1.2);
+  const polvi = (t) => smooth(jaa.t, jaa.t + 0.9, t) * (1 - smooth(tR0, tS, t));
+  const P3 = kavely(0.5 * fas(tS)), lock = P3.jE[0] < P3.jT[0] ? 'E' : 'T', rear = lock === 'E' ? 'T' : 'E';   // lukittu jalka = se, joka on kontaktiasennossa takana
+  const XF1 = 1.55, XEND = P3['j' + lock][0];
+  const xL = (t) => (t < tF ? XF1 : lerp(XF1, XEND, smooth(tF + 0.05, tS, t)));   // lukitun jalan paikka rigissä: lantio kulkee sen yli (maailmassa jalka pysyy paikallaan)
+  const wF = (t) => (t < tS ? 1 - smooth(jaa.t, jaa.t + 0.9, t) : smooth(tS, tS + 0.6, t));   // kulku pysähtyy kaatuessa ja jatkuu vasta ensimmäisestä askeleesta
   // askelvaihe (sykliä): kulku kertyy vain kun ei polvillaan (inertia: vauhti hiipuu lineaarisesti polvi-vaiheen mukana)
   const NF = 120, t0 = tA - 3, tE = tKertaus + 2, n = Math.ceil((tE - t0) * NF) + 2, Ft = new Float32Array(n);
-  for (let i = 1; i < n; i++) { const tt = t0 + i / NF; Ft[i] = Ft[i - 1] + 0.5 * (fas(tt) - fas(tt - 1 / NF)) * (1 - polvi(tt)); }
+  for (let i = 1; i < n; i++) { const tt = t0 + i / NF; Ft[i] = Ft[i - 1] + 0.5 * (fas(tt) - fas(tt - 1 / NF)) * wF(tt); }
   const Fx = (t) => { const x = clamp((t - t0) * NF, 0, n - 1.001), i = Math.floor(x); return lerp(Ft[i], Ft[i + 1], x - i); };
   // nousun jälkeen jalkojen vaihe tahdistetaan takaisin iskuihin (korjaus tehdään polvillaan, kun jalat eivät näy kävelevän)
-  const te = sulkee.t + 1.6, lost = 0.5 * (fas(te) - fas(t0)) - Fx(te), cEnd = lost;   // täsmälleen: kontakti (vaihe n/2) osuu iskuun myös nousun jälkeen
+  const cEnd = 0.5 * fas(tS) - (Fx(tS) + 0.5 * fas(t0));   // täsmälleen: kontakti (vaihe n/2) osuu iskuun nousun jälkeen (tS)
   const off0 = 0.5 * fas(t0);                                          // kontaktivaihe = iskun kohta: faasi = 0,5·fas (kavely: kontakti vaiheessa 0 ja 0,5)
   const tc0 = jaa.t + 1.0, tc1 = jaa.t + 2.0;
-  const faasi = (t) => Fx(t) + off0 + cEnd * smooth(tc0, tc1, t);             // jalkojen vaihe (sykliä)
-  const hx = (t) => X0 - ASKEL * (Fx(t) - Fx(tA));                      // kuljettu matka = vaiheen integraali (jalat eivät liu'u)
+  const faasi = (t) => (t >= tS ? 0.5 * fas(t) : Fx(t) + off0 + cEnd * smooth(tc0, tc1, t));             // jalkojen vaihe (sykliä)
+  const hx = (t) => X0 - ASKEL * (Fx(t) - Fx(tA)) + (xL(t) - XF1) * HK / 7.5;                      // kuljettu matka = vaiheen integraali (jalat eivät liu'u)
   const hxc = (t) => { let s = 0; for (let k = -6; k <= 6; k++) s += hx(t + k * 0.15); return s / 13; };   // kamera: askelväreet tasoitettu
   const iskut = bi.filter((x) => x >= tA - 0.5);
   const jalkiAjat = iskut.filter((x) => polvi(x) < 0.05);
@@ -182,7 +188,7 @@ function valmistele(S) {
   const kasiX = (t) => 1.05 + tunnusteluSiirto.reduce((s, d, i) => s + (d - (i ? tunnusteluSiirto[i - 1] : 0)) * smooth(b(1 + i) - 0.1, b(1 + i) + 0.45, t), 0);
   const kasiPaine = (t) => S.ennakoi([b(1), b(2), b(3), b(4)], t, { ennen: 0.15, jalkeen: 0.35, muoto: 'kosini' });
   const xShore = hx(tKertaus) - 960;                                    // vastaranta on kulkusuunnan päässä (maailman X)
-  const Vo = { katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, tuuli, nosto, puuskat, taso, tuuliH, myrsky,
+  const Vo = { tR0, tF, tS, P3, lock, rear, XF1, xL, katse0: dim.alku, tA, t1a, t1b, t1c, tLoppu, tC, puuska, jaa, sulkee, ff, tKertaus, F, osuus, tuuliV, vaihe, tuuli, nosto, puuskat, taso, tuuliH, myrsky,
     fas, polvi, katse, kasiX, kasiPaine, faasi, hx, hxc, iskut, jalkiAjat, hengit, xHalk: hx(jaa.t), xShore };
   // kameran kulku kerrottuna syvyyden parallaksilla (katto 1,4) taulukkona: hiukkasten kameran aiheuttama liike on sen integraali, ei suoraan paikka
   const nc = Math.ceil((tKertaus + 4 - (tA - 4)) * NT) + 2, ka = [];
@@ -251,6 +257,17 @@ function asento(V, t, S) {
     // katseen ajan lähikäsi nousee lippana silmille varjostamaan pyryä (kasiSilmille) ja laskee takaisin nousun alkaessa
     pI.kaula = lerp(pI.kaula, -10, ka); pI.paa = lerp(pI.paa, -26, ka);   // pohjan pää valmiiksi lähelle tähystysasentoa (paaMaailmaan ei yllä kauas, rajat kaula -14..28, paa -32..42)
     Object.assign(a, TOIMINNOT.kasiSilmille(ka, { kasi: 'E', pohja: pI, dbg: { f: 0.35, u: -0.22, yht: 24, lyh: 0.0, lyhK: 0.0 } }));
+  }
+  // nousu: jalat omilla poluillaan (ei suoraa sekoitusta ilmaan): lukittu etujalka lattiana koko nousun, takajalka astuu iskulla V.tS
+  if (t > V.tR0 && t < V.tS) {
+    const NK = 0.28, jk = ASENNOT.polvillaan, L = 'j' + V.lock, R = 'j' + V.rear, l0 = jk[L], r0 = jk[R], rE = V.P3[R];
+    const u1 = smooth(V.tR0, V.tF, t), q = smooth(V.tS - 0.5, V.tS, t), p = smooth(V.tF + 0.05, V.tS, t);
+    const xl = t < V.tF ? lerp(l0[0], V.XF1, u1) : V.xL(t);
+    const yl = t < V.tF ? lerp(l0[1], NK, u1) + 0.7 * Math.sin(Math.PI * u1) : lerp(NK, V.P3[L][1], q);
+    const al = t < V.tF ? lerp(l0[2], 0, u1) : lerp(0, V.P3[L][2], q);
+    a[L] = [xl, yl, al];
+    const u2 = smooth(V.tF + 0.25, V.tS, t);   // takajalka: päkiä jäällä, nousee ja astuu kontaktiasentoon
+    a[R] = [lerp(r0[0], rE[0], u2), lerp(r0[1], rE[1], u2) + 0.9 * Math.sin(Math.PI * u2), lerp(r0[2], rE[2], u2)];
   }
   // ilme: kovuus (uhma) -> 1b ikävä valoon -> uhma; halkeaman isku = ihmetys -> polvillaan suru -> nousussa uhma
   let il = sekoitaIlme(ILMEET.uhma, ILMEET.paatos, 0.25);
