@@ -37,6 +37,11 @@
 //   lumiviirut jäällä (maailma 9), pilvet, kinosten tuisku                              | tuulen paikka (sama S.voima)               | viirut himmenevät pois ennen kopion vaihtoa (ei ponnahdusta)
 //   tuuli hahmossa (helma, tukka, huivi)                                               | orkesteri_aanekkyys                         | S.pehmea 0.3 / 1.2; viive helma 0.55, tukka 0.2 s
 //   puiden oksat, kinosten lumi ei liiku itse (maailma pysyy)                          | –                                           | –
+//   -- korttiaihe 13 (9.6 ★): tykkykuusi kehyksenä --
+//   tykkykuusi vasemmassa reunassa (kuvaruutuun lukittu etuala, hahmon takana; ei koskaan hahmon päällä) | aksentti_A_043 (kuorman putoaminen), orkesteri_aanekkyys (latvan taipuma) | kuusi on pysyvä maailma, ei ilmesty cuella
+//   latva taipuu tuuleen lisää myrskyn tasolla                                       | orkesteri_aanekkyys V.taso (S.pehmea 0.6 / 2.5)         | sama kuin verho
+//   yhden oksan lumikuorma irtoaa, oksa kevenee: nousee ja värähtää vaimenevasti      | aksentti_A_043 (V.puuska.t)                              | jousi 1.7 Hz, vaimennus 0.13, alkunopeus 0 (F = ma), kuorma putoaa painovoimalla g = 600 px/s², lumi pöllähtää maahan 1.1 s
+//   vastarannan mökin ikkuna syttyy pehmeästi                                         | paateema_hyppy_4.alku (V.t1b)                            | 0.6 s smoothstep (hehku ja ikkunan lasi)
 // Pisin väli ilman tekoa: noin 1.4 s (askel per isku; polvillaan käsi painaa jäätä, katse, hengitys per isku; nousu).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraKeho, piirraPyora } from '../keho.js';
@@ -322,6 +327,7 @@ function piirra(K, t, S, V) {
   const tuuliK = (viive) => clamp(0.25 + 1.1 * V.tuuliV.paikka(t - viive), -1, 1);
   const yS = (D) => K.horisontti + (K.vesiraja - K.horisontti) / D;
   const aurinko = [520, 520];
+  const ik = smooth(V.t1b, V.t1b + 0.6, t);                                          // mökin ikkuna syttyy paateema_hyppy_4:ssä (0,6 s)
   const lumiT = V.tuuli.paikka(t);                                                  // tuulen paikka (integraali): pilvet, kinosten tuisku ja jään viirut kulkevat sen mukana
   const uN = clamp(V.tuuli.vauhti(t), 0, 2.6), M = V.myrsky(t);                                      // tuulen nopeus (sellojen voima, inertialla): viirujen pituus
   const puuskaLisa = (d) => S.ennakoi([V.puuska.t], t - d, { ennen: 0.15, jalkeen: 1.5 });   // A_043: puuska
@@ -436,9 +442,14 @@ function piirra(K, t, S, V) {
       const x = xc + dx; K.kuusi(c, { x, y: yb - 62 * f(x) + 6, h: hh, siemen: Math.abs(dx) + 3, tuuli: tuuliK(1.0) * 0.4, vari: P.saariPuu2, valoVari: P.saariV, valo: 0.05 });
     }
     const mw = 120, mh = 50, my = yb - 62 * f(xc) + 6;
-    K.mokki(c, { x: xc, y: my, w: mw, h: mh, vari: P.mokki, variV: P.mokkiV, nurkka: P.mokkiNurkka, katto: P.mokkiKatto, kattoV: P.mokkiKattoV, ikkuna: true, liekki: 0 });
+    K.mokki(c, { x: xc, y: my, w: mw, h: mh, vari: P.mokki, variV: P.mokkiV, nurkka: P.mokkiNurkka, katto: P.mokkiKatto, kattoV: P.mokkiKattoV, ikkuna: false, liekki: 0 });
+    { const iw = mh * 0.32, ih = mh * 0.4, ix = xc + mw * 0.2, iy = my - mh * 0.55;   // ikkuna: pimeä lasi, joka syttyy lämpimäksi (ik)
+      c.fillStyle = P.mokkiNurkka; c.fillRect(ix - iw / 2 - iw * 0.1, iy - ih / 2 - iw * 0.1, iw * 1.2, ih + iw * 0.2);
+      c.fillStyle = '#2B333B'; c.fillRect(ix - iw / 2, iy - ih / 2, iw, ih);
+      c.globalAlpha = ik; c.fillStyle = '#C9783C'; c.fillRect(ix - iw / 2, iy - ih / 2, iw, ih); c.fillStyle = '#F2B35A'; c.fillRect(ix - iw / 2, iy - ih / 2 + ih * 0.18, iw, ih * 0.82); c.globalAlpha = 1;
+      c.fillStyle = P.mokkiNurkka; c.fillRect(ix - iw * 0.04, iy - ih / 2, iw * 0.08, ih); c.fillRect(ix - iw / 2, iy - ih * 0.08, iw, ih * 0.06); }
     // ikkunan lämmin hehku: näkyy selvimmin, kun pyry heikkenee (taso matala)
-    const wx = xc + mw * 0.2, wy = my - mh * 0.55, hehku = 0.42 + 0.4 * (1 - amp);
+    const wx = xc + mw * 0.2, wy = my - mh * 0.55, hehku = (0.42 + 0.4 * (1 - amp)) * ik;
     const g = c.createRadialGradient(wx, wy, 0, wx, wy, 46);
     g.addColorStop(0, `rgba(${P.ikkunaValo},${(0.9 * hehku).toFixed(3)})`); g.addColorStop(0.3, `rgba(${P.ikkunaValo},${(0.45 * hehku).toFixed(3)})`); g.addColorStop(1, `rgba(${P.ikkunaValo},0)`);
     c.fillStyle = g; c.beginPath(); c.arc(wx, wy, 46, 0, 6.2832); c.fill();
@@ -460,7 +471,7 @@ function piirra(K, t, S, V) {
 
   K.taso(6.9, (c) => {   // ikkuna: pieni kirkas lämmin piste harmaansinistä vasten (verhon ja sumun päällä); A_045 kätkee sen
     const D = 6.9, xc = 960 + V.xShore / D, yb = yS(D) + 2, f0 = 1;   // f(xc) = 0,18 + 0,82 · 1 · (0,8 + 0,2)
-    const my = yb - 62 * f0 + 6, wx = xc + 120 * 0.2, wy = my - 50 * 0.55, al = 1 - 0.85 * smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t);
+    const my = yb - 62 * f0 + 6, wx = xc + 120 * 0.2, wy = my - 50 * 0.55, al = ik * (1 - 0.85 * smooth(V.sulkee.t, V.sulkee.t + VERHO.nousu, t));
     const g = c.createRadialGradient(wx, wy, 0, wx, wy, 20);
     g.addColorStop(0, `rgba(255,214,140,${(0.85 * al).toFixed(3)})`); g.addColorStop(1, 'rgba(255,196,110,0)');
     c.fillStyle = g; c.beginPath(); c.arc(wx, wy, 20, 0, 6.2832); c.fill();
@@ -673,7 +684,108 @@ function piirra(K, t, S, V) {
     c.fillStyle = P.lumiV; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 120, y - 110, x + 40, y - 88); c.quadraticCurveTo(x + 200, y - 70, x + 260, y + 30); c.closePath(); c.fill();
     c.fillStyle = P.lumi; c.beginPath(); c.moveTo(x - 260, y + 30); c.quadraticCurveTo(x - 130, y - 116, x + 30, y - 94); c.quadraticCurveTo(x + 110, y - 82, x + 160, y - 50); c.quadraticCurveTo(x + 20, y - 44, x - 260, y + 30); c.fill();
   });
-  kentta(KENTAT[7]); kentta(KENTAT[5]);   // hahmon edessä vain yksittäisiä hiutaleita (viiru_etu ja viiru_lahi eivät piirry hahmon päälle)
+  kentta(KENTAT[7]); kentta(KENTAT[5]);
+  K.taso(1.035, (c) => tykkykuusi(c, K, t, S, V));   // etualan kehys: hahmon takana (D > 1), ruudulle lukittu   // hahmon edessä vain yksittäisiä hiutaleita (viiru_etu ja viiru_lahi eivät piirry hahmon päälle)
+}
+
+// ---- tykkykuusi (korttiaihe 13): etualan kehys ruudun vasemmassa reunassa. Ruutuun lukittu (ei ohitu hahmon kävellessä), piirretään hahmon TAKANA (D > 1),
+// joten se ei voi peittää häntä; leveys on mitoitettu niin, ettei se yllä hahmon alueelle. Yksi nimetty valo: aurinko ruudulla oikealla ylhäällä. ----
+const TK = { x0: 140, yb: 1062, H: 1000, N: 12, g: 600, iF: 4, lumi: '#F7F6F0', lumiV: '#9DB0C4', havu: '#141B21', havuValo: '#2E3E49' };
+const VS = [0.9, -0.43];   // valon suunta ruudulla (kuva on peilattu: aurinko oikealla ylhäällä)
+const tonal = (c, polku, varjo, valo, w) => {
+  c.save(); c.beginPath(); polku(c); c.fillStyle = valo; c.fill(); c.clip();
+  c.translate(-VS[0] * w, -VS[1] * w); c.beginPath(); polku(c); c.fillStyle = varjo; c.fill(); c.restore();
+};
+const kumpu = (x, y, r) => (cc) => {   // lumipaakku: kupera yläpinta, hieman riippuva alapinta
+  cc.moveTo(x - r * 1.15, y);
+  cc.bezierCurveTo(x - r * 1.1, y - r * 1.05, x + r * 0.2, y - r * 1.3, x + r * 1.15, y - r * 0.1);
+  cc.bezierCurveTo(x + r * 0.9, y + r * 0.55, x - r * 0.5, y + r * 0.6, x - r * 1.15, y);
+};
+const kierto = (p, R, a) => [R[0] + (p[0] - R[0]) * Math.cos(a) - (p[1] - R[1]) * Math.sin(a), R[1] + (p[0] - R[0]) * Math.sin(a) + (p[1] - R[1]) * Math.cos(a)];
+function tykkykuusi(c, K, t, S, V) {
+  const D = 1.035, d = D - K.s, k = D / d;
+  const sf = lerp(1, 1.4, smooth(2.6, 7.0, K.zoom));                               // lähempi kuva: puu kasvaa hieman, ankkuri vasen alakulma
+  const tuuli = clamp(V.taso(t), 0, 1.2);                                           // orkesterin taso (inertialla): latva taipuu tuuleen
+  const tau = t - V.puuska.t;                                                       // A_043
+  const phiL = 0.14, om = 2 * Math.PI * 1.7, ze = 0.13, wd = om * Math.sqrt(1 - ze * ze);
+  const phi = tau < 0 ? phiL : phiL * Math.exp(-ze * om * tau) * (Math.cos(wd * tau) + (ze * om / wd) * Math.sin(wd * tau));   // kuorman poisto: lepoasento vaihtuu, alkunopeus 0
+  c.save();
+  c.scale(1 / k, 1 / k); c.translate(-(960 - (960 * D + (K.P[0] - 960)) / d), -(540 - (540 * D + (K.P[1] - 540)) / d));   // pura tason siirto ja skaala: ruutukoordinaatit
+  c.translate(1920, 0); c.scale(-1, 1);                                              // pura kuvan peilaus: piirretään ruudulla näkyvään suuntaan
+  c.translate(0, 1080); c.scale(sf, sf); c.translate(0, -1080);
+  const axX = (h) => TK.x0 - (80 + 45 * tuuli) * Math.pow(h / TK.H, 2.4);
+  const T = [];
+  for (let i = 0; i < TK.N; i++) {
+    const f = i / (TK.N - 1), h = TK.H * (0.97 - 0.88 * Math.pow(f, 0.85)), th = 62 + 30 * f, y = TK.yb - h;
+    T.push({ i, f, h, y, th, xa: axX(h - th * 0.4), hw: (24 + 185 * Math.pow(f, 0.8)) * (0.92 + 0.16 * hash(i * 3.1 + 5)), dr: 14 + 34 * f });
+  }
+  // latva: ohut johtoranka taipuu tuulen suuntaan (vasemmalle)
+  { const t0 = T[0]; c.strokeStyle = TK.havu; c.lineCap = 'round'; c.lineWidth = 9; c.beginPath(); c.moveTo(t0.xa, t0.y - t0.th); c.quadraticCurveTo(axX(TK.H * 1.0), t0.y - t0.th - 55, axX(TK.H * 1.02) - 40, t0.y - t0.th - 80); c.stroke(); }
+  // runko: näkyy alimpien oksien alla
+  c.fillStyle = TK.havu; c.beginPath(); c.moveTo(TK.x0 - 16, TK.yb + 20); c.lineTo(TK.x0 - 7, TK.yb - 330); c.lineTo(TK.x0 + 7, TK.yb - 330); c.lineTo(TK.x0 + 16, TK.yb + 20); c.fill();
+  const pitka = (ti, s) => (ti.i === TK.iF && s === 1 ? 1.5 : 1);   // yksi pitkä oksa sojottaa muita pidemmälle: sen kuorma putoaa vapaana näkyviin
+  const lumpuja = (ti, s) => (ti.f < 0.02 ? [0.3, 0.6] : [0.28, 0.55, 0.82]).map((sj, j) => ({ j, sj, r: (22 + 24 * (1 - sj)) * (0.8 + 0.6 * ti.f) * (0.8 + 0.4 * hash(ti.i * 7 + j * 3 + s)) * (pitka(ti, s) > 1 ? 1.35 : 1) }));
+  const vapautuu = (ti, s, l) => ti.i === TK.iF && s === 1 && l.j >= 1;     // putoavat paakut: oksan ulompi kaksi
+  for (const ti of T) for (const s of [-1, 1]) {
+    const R = [ti.xa, ti.y - ti.th], Tp = [ti.xa + s * ti.hw * pitka(ti, s), ti.y + ti.dr * pitka(ti, s)], B = [ti.xa, ti.y + 10];
+    const kuorma = ti.i === TK.iF && s === 1;
+    c.save();
+    if (kuorma) { const a = phi; c.translate(R[0], R[1]); c.rotate(a); c.translate(-R[0], -R[1]); }
+    const needle = (cc) => {
+      cc.moveTo(R[0], R[1]); cc.lineTo(Tp[0], Tp[1]);
+      for (let q = 1; q <= 4; q++) { const u = q / 4, bx = lerp(Tp[0], B[0], u), by = lerp(Tp[1], B[1], u); cc.lineTo(bx + s * 5 * (q % 2 ? 1 : -1), by + (q % 2 ? 11 : -3)); }
+      cc.lineTo(B[0], B[1]); cc.closePath();
+    };
+    tonal(c, needle, TK.havu, TK.havuValo, 9);
+    for (const l of lumpuja(ti, s)) {
+      if (kuorma && tau >= 0 && vapautuu(ti, s, l)) continue;
+      const p = [lerp(R[0], Tp[0], l.sj), lerp(R[1], Tp[1], l.sj) + 0.12 * l.r];
+      tonal(c, kumpu(p[0], p[1], l.r), TK.lumiV, TK.lumi, l.r * 0.5);
+    }
+    c.restore();
+    if (s === 1) { const r = ti.hw * 0.4; tonal(c, kumpu(ti.xa, ti.y - ti.th * 0.5, r), TK.lumiV, TK.lumi, r * 0.5); }   // keskilumi rungon päällä
+  }
+  // lumikinos puun juurella
+  const kinos = (cc) => { cc.moveTo(-80, 1120); cc.lineTo(-80, 1048); cc.bezierCurveTo(60, 1006, 180, 1002, 300, 1038); cc.bezierCurveTo(380, 1054, 470, 1062, 540, 1072); cc.lineTo(540, 1120); };
+  tonal(c, kinos, '#A9B9C8', '#F1F3F2', 16);
+  // putoava lumikuorma (A_043): painovoima, yksi elementti; paakut hajoavat, osuvat kinokseen ja pöllähtävät
+  if (tau >= 0 && tau < 6) {
+    const ti = T[TK.iF], R = [ti.xa, ti.y - ti.th], Tp = [ti.xa + ti.hw * pitka(ti, 1), ti.y + ti.dr * pitka(ti, 1)];
+    for (const l of lumpuja(ti, 1).filter((q) => vapautuu(ti, 1, q))) {
+      const P0 = kierto([lerp(R[0], Tp[0], l.sj), lerp(R[1], Tp[1], l.sj) + 0.12 * l.r], R, phiL);
+      for (let m = 0; m < 3; m++) {
+        const hs = (n) => hash(l.j * 13.1 + m * 5.7 + n);
+        const x0 = P0[0] + (hs(1) - 0.5) * l.r * 1.4, y0 = P0[1] - hs(2) * l.r * 0.5, cr = l.r * (0.5 + 0.35 * hs(3)), vx = 85 + (hs(4) - 0.5) * 80;   // joustava oksa sinkoaa kuorman ulospäin
+        const yG = 1030 + 12 * hs(5), tL = Math.sqrt(2 * (yG - y0) / TK.g), xL = x0 + vx * tL;
+        if (tau < tL) {
+          const q = (s2) => [x0 + vx * s2, y0 + 0.5 * TK.g * s2 * s2];
+          for (let j = 3; j >= 1; j--) { const s2 = Math.max(0, tau - 0.05 * j), pp = q(s2); c.globalAlpha = 0.22 / j * smooth(0, 0.1, tau); c.fillStyle = TK.lumi; c.beginPath(); c.ellipse(pp[0], pp[1], cr * 0.8, cr * 0.6, 0, 0, 6.2832); c.fill(); }   // jälki
+          c.globalAlpha = 1;
+          const pp = q(tau), rr = cr * (1 - 0.2 * Math.min(1, tau));
+          tonal(c, (cc) => cc.ellipse(pp[0], pp[1], rr * 1.1, rr * 0.85, 0, 0, 6.2832), TK.lumiV, TK.lumi, rr * 0.5);
+        } else {
+          const e = clamp((tau - tL) / 1.1, 0, 1);
+          for (let j = 0; j < 4; j++) {   // pöllähdys: pehmeitä valkoisia pilviä leviää maata pitkin ja nousee hitaasti
+            const px = xL + (hs(10 + j) - 0.5) * (30 + 150 * e), py = yG - 4 - 38 * e * (0.4 + hs(20 + j)), r = cr * (0.9 + 2.2 * e) * (0.7 + 0.5 * hs(30 + j));
+            const g = c.createRadialGradient(px, py, 0, px, py, r); const al = 0.6 * Math.pow(1 - e, 1.3) * smooth(0, 0.06, tau - tL);
+            g.addColorStop(0, `rgba(247,246,240,${al.toFixed(3)})`); g.addColorStop(1, 'rgba(247,246,240,0)');
+            c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 6.2832); c.fill();
+          }
+          const pr = cr * 1.2 * smooth(0, 0.2, tau - tL);   // kasa jää kinokselle
+          tonal(c, (cc) => cc.ellipse(xL, yG + 2, pr * 1.5, pr * 0.45, 0, 0, 6.2832), TK.lumiV, TK.lumi, pr * 0.3);
+        }
+      }
+    }
+    if (tau < 0.9) {   // oksan sinkoama hienolumi: kevyitä hiukkasia, ilmanvastus
+      for (let j = 0; j < 16; j++) {
+        const hj = (n) => hash(j * 4.7 + n), dr = 1 - Math.exp(-tau / 0.35), a0 = -0.3 - 2.2 * hj(1);
+        const px = Tp[0] - 40 + Math.cos(a0) * (30 + 60 * hj(2)) * dr - 10 * tau, py = Tp[1] - 20 + Math.sin(a0) * (30 + 60 * hj(3)) * dr + 18 * tau * tau;
+        c.globalAlpha = 0.8 * (1 - tau / 0.9) * smooth(0, 0.05, tau); c.fillStyle = TK.lumi; c.beginPath(); c.arc(px, py, 3 + 4 * hj(4), 0, 6.2832); c.fill();
+      }
+      c.globalAlpha = 1;
+    }
+  }
+  c.restore();
 }
 
 const kortti = teeKortti({
