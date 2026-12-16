@@ -12,8 +12,8 @@ export const KIVI = 30;                                             // kivijalka
 // talot vasemmalta oikealle: x keskikohta, w leveys, h seinä, r katon korkeus, laji (väriperhe), ikkunat [id, x], ovi x
 export const TALOT = [
   { id: 'T0', x: -330, w: 400, h: 150, r: 110, laji: 'harmaa', ikkunat: [], aitta: true },
-  { id: 'T1', x: 120, w: 340, h: 200, r: 120, laji: 'okra', ikkunat: [['W0', 45], ['W1', 195]] },
-  { id: 'T2', x: 505, w: 330, h: 190, r: 118, laji: 'valkoinen', ikkunat: [['W2', 425], ['W3', 585]] },
+  { id: 'T1', x: 120, w: 340, h: 200, r: 120, laji: 'okra', ikkunat: [['W0', 45], ['W1', 195]], ovi: 120 },
+  { id: 'T2', x: 505, w: 330, h: 190, r: 118, laji: 'valkoinen', ikkunat: [['W2', 425], ['W3', 585]], ovi: 505 },
   { id: 'T3', x: 875, w: 330, h: 205, r: 125, laji: 'sininen', ikkunat: [['W4', 805]], ovi: 945 },
   { id: 'T4', x: 1265, w: 380, h: 210, r: 128, laji: 'valkoinen2', ikkunat: [['Wk', 1165]], ovi: 1385, kortin: true },
   { id: 'T5', x: 1690, w: 400, h: 200, r: 122, laji: 'okra', ikkunat: [['W5', 1575], ['W6', 1700], ['W7', 1815]] },
@@ -23,7 +23,10 @@ export const IKKUNA = { w: 60, h: 92 };
 export const LAPSI = 'W5';
 export const IKKUNAT = TALOT.flatMap((T) => T.ikkunat.map(([id, x]) => ({ id, x, talo: T.id, yAla: VR - KIVI - T.h * 0.32 })));
 export const LIPPU = { x: 1045, D: 1.06, yHuippu: 250, pituus: 168, korkeus: 103 };
-export const POSTILUUKKU = { x: 1374, y: VR - KIVI - 66 };          // kortin talon ovessa (kuvan y, syvyys 1)
+// kortin talon postiluukku: oven KESKELLÄ (oven keskilinja 1385; levyn keskipiste = POSTILUUKKU + (4, -2)), vyötärön korkeudella (noin 1,0-1,1 m: 0,51 oven korkeudesta maasta)
+// mitat samassa mittakaavassa kuin ovi (0,9 m x 2,0 m = 64 x 150 px): luukku 25 cm = 18 px (0,28 oven leveydestä), korkeus 6,5 cm = 5 px
+export const POSTILUUKKU = { x: 1381, y: VR - KIVI - 75 };
+export const LUUKKU_MITAT = { w: 18, h: 5 };
 
 // ---------------- värit ----------------
 const P = {
@@ -159,6 +162,13 @@ function ikkuna(c, x, yAla, I, T) {
   }
   // puitteet (T-ikkuna)
   suorak(c, x - 2.5, y0, 5, h, kehys); suorak(c, x - w / 2, y0 + h * 0.36, w, 4.5, kehys);
+  if (I.lumilauta) {   // pimeän talon ikkuna: lumi ikkunalaudalla (paksu, koskematon penkka, nousee lasin alareunaan) ja kehyksen päällä
+    const lv = valaise(P.lumi, T), lvV = valaise(P.lumiV, T), lvH = valaise(P.lumiValo, T), xa = x - w / 2 - 11, xb = x + w / 2 + 11, yt = yAla + 4;
+    c.fillStyle = lv; c.beginPath(); c.moveTo(xa - 2, yt); c.bezierCurveTo(xa + 2, yt - 14, x - w * 0.3, yt - 22, x - w * 0.1, yt - 20); c.bezierCurveTo(x + w * 0.15, yt - 24, xb - 8, yt - 16, xb + 2, yt); c.closePath(); c.fill();
+    c.fillStyle = lvV; c.beginPath(); c.moveTo(xa - 2, yt); c.bezierCurveTo(xa + 4, yt - 6, x, yt - 9, xb - 2, yt - 4); c.lineTo(xb + 2, yt); c.closePath(); c.fill();
+    c.fillStyle = lvH; c.beginPath(); c.ellipse(x - w * 0.1, yt - 19, w * 0.22, 2.4, 0, 0, 6.2832); c.fill();
+    c.fillStyle = lv; c.beginPath(); c.roundRect(x - w / 2 - 7, y0 - 14, w + 14, 6, 3); c.fill();   // lunta kehyksen päällä
+  }
   // kynttilät ikkunalaudalla: kaksi, liekit (lepatus = liekki, painuma = isku)
   if (pala > 0) {
     for (const [i, dx] of [[0, -0.27], [1, 0.27]]) {
@@ -207,8 +217,12 @@ function talo(c, H, T) {
     const px = H.x + H.w * 0.18, py = yH + 8;
     suorak(c, px - 13, py - 42, 26, 50, valaise(P.kivi, T)); suorak(c, px - 16, py - 46, 32, 8, valaise(P.lumi, T));
     const s = T.savu || 0;
+    if (H.kortin) {   // kortin talo on AINOA pimeä ja tyhjä: ei savua, piipun päällä paksu koskematon lumilakki
+      c.fillStyle = valaise(P.lumi, T); c.beginPath(); c.moveTo(px - 19, py - 36); c.quadraticCurveTo(px - 14, py - 62, px, py - 58); c.quadraticCurveTo(px + 15, py - 62, px + 19, py - 36); c.closePath(); c.fill();
+      c.fillStyle = valaise(P.lumiV, T); c.beginPath(); c.moveTo(px + 19, py - 36); c.quadraticCurveTo(px + 15, py - 58, px + 4, py - 58); c.quadraticCurveTo(px + 11, py - 46, px + 8, py - 36); c.closePath(); c.fill();
+    }
     const vSavu = Math.max(punaVoima(TS), TS.verho && TS.verho.alfa > 0 ? TS.verho.alfa : 0);
-    if (vSavu > 0) {   // verho päällä: pehmeä, tuulen venyttämä huntu (radiaaligradientit, ei erillisiä kiekkoja), yläreuna värjäytyy verhon valosta
+    if (H.kortin) { /* ei savua */ } else if (vSavu > 0) {   // verho päällä: pehmeä, tuulen venyttämä huntu (radiaaligradientit, ei erillisiä kiekkoja), yläreuna värjäytyy verhon valosta
       const vs = valoSavy(TS), tuu = T.tuuli ?? 0.6, rc = rgb(valaise(P.savu, T));
       for (let i = 0; i < 14; i++) {
         const u = ((s * 0.22 + i / 14 + hash(H.x + i)) % 1);
@@ -234,7 +248,7 @@ function talo(c, H, T) {
     c.fillStyle = seinV; for (let x = x0 + 16; x < x1 - 10; x += 22) c.fillRect(x, yR + 16, 2, H.h - 16);
     suorak(c, H.x - 40, yR + 40, 80, H.h - 40, valaise(P.ovi, T));
   }
-  for (const [id, x] of H.ikkunat) ikkuna(c, x, yK - H.h * 0.32, { ...(T.ikkunat?.[id] || {}), liekki: T.liekki, painuma: T.painuma?.[id] || 0, lapsi: id === LAPSI ? T.lapsi : null }, Tw);
+  for (const [id, x] of H.ikkunat) ikkuna(c, x, yK - H.h * 0.32, { ...(T.ikkunat?.[id] || {}), liekki: T.liekki, painuma: T.painuma?.[id] || 0, lapsi: id === LAPSI ? T.lapsi : null, lumilauta: !!H.kortin }, Tw);
   if (H.ovi) ovi(c, H, Tw);
 }
 
@@ -249,28 +263,49 @@ function ovi(c, H, T) {
     c.strokeStyle = valaise(P.oviV, T); c.lineWidth = 3;
     c.strokeRect(x - w / 2 + lw * 0.14, y0 + 12, lw * 0.72, h * 0.36); c.strokeRect(x - w / 2 + lw * 0.14, y0 + h * 0.52, lw * 0.72, h * 0.4);
   }
-  if (H.kortin) {   // postiluukku messinkiä
-    // sama esine kuin K21:n lähikuvan levy (k21.js piirraLuukkuTaso): levy 38 x 19 oven yksikköä, keskipiste POSTILUUKKU + (4, -2), aukko ja läppä
-    const lx = POSTILUUKKU.x + 4, ly = POSTILUUKKU.y - 2, LH = 38 / 1.6;
-    const lg = c.createLinearGradient(lx - 19, ly - 9.5, lx + 19, ly + 9.5);
+  if (H.kortin) {   // postiluukku messinkiä: oven keskellä, vyötärön korkeudella, oikeassa koossa (18 x 5 px: 25 x 6,5 cm), sama esine joka kuvakoossa
+    const lx = POSTILUUKKU.x + 4, ly = POSTILUUKKU.y - 2, LW = LUUKKU_MITAT.w, LHt = LUUKKU_MITAT.h;
+    const lg = c.createLinearGradient(lx - LW / 2, ly - LHt / 2, lx + LW / 2, ly + LHt / 2);
     lg.addColorStop(0, '#D9BC72'); lg.addColorStop(0.5, '#BFA05A'); lg.addColorStop(1, '#8F7440');
-    c.fillStyle = lg; c.fillRect(lx - 19, ly - 9.5, 38, 19);
-    const lapa = clamp(T.luukku || 0, 0, 1), aw = 1.2 * LH, ah = 0.52 * LH;
+    c.fillStyle = lg; c.fillRect(lx - LW / 2, ly - LHt / 2, LW, LHt);
+    const lapa = clamp(T.luukku || 0, 0, 1), aw = LW * 0.76, ah = LHt * 0.52;
     suorak(c, lx - aw / 2, ly - ah / 2, aw, ah, '#10142A');
     suorak(c, lx - aw / 2, ly - ah / 2, aw, ah * (1 - 0.86 * lapa), '#C5A760');
-    suorak(c, lx - aw / 2, ly - ah / 2, aw, 0.03 * LH, '#7A6334');
+    suorak(c, lx - aw / 2, ly - ah / 2, aw, 0.7, '#7A6334');
   }
   if (!auki) { c.fillStyle = P.messinki; c.beginPath(); c.arc(x + w / 2 - 10, y0 + h * 0.52, 3.5, 0, 6.3); c.fill(); }
 }
 
-// portaat oven edessä (syvyys 0.97): kolme askelmaa, lumi päällä
-function portaat(c, x, T) {
-  const D = 0.965, s = 1 / D;
+// portaat oven edessä (syvyys 0.97): kolme askelmaa. tila 'pimea' = kortin talo: paksu, koskematon lumi portailla ja oven edessä, ei jälkiä;
+// tila 'lapio' = asuttu talo: lapioidut portaat (paljas kivi, vain ohut lumireuna) ja portailta kadulle johtava lapioitu polku jalanjälkineen
+function portaat(c, x, T, tila, K) {
+  const pimea = tila === 'pimea';
   for (let i = 0; i < 3; i++) {
     const w = 96 + 22 * i, yt = VR - KIVI + 10 * i + 2, h = 11;
     suorak(c, x - w / 2, yt, w, h + (i === 2 ? 20 : 0), valaise(P.kiviV, T));
-    suorak(c, x - w / 2, yt - 3, w, 6, valaise(P.lumi, T));
+    if (pimea) {   // paksu pyöreä lumipatja askelman päällä ja etureunan yli
+      c.fillStyle = valaise(P.lumi, T); c.beginPath(); c.roundRect(x - w / 2 - 5, yt - 5, w + 10, 13, 6); c.fill();
+      c.fillStyle = valaise(P.lumiV, T); c.beginPath(); c.roundRect(x - w / 2 - 3, yt + 2, w + 6, 6, 3); c.fill();
+      c.fillStyle = valaise(P.lumiValo, T); c.beginPath(); c.roundRect(x - w / 2 + 6, yt - 5, w - 12, 3, 1.5); c.fill();
+    } else {
+      suorak(c, x - w / 2, yt - 1, w, 3, valaise(P.lumi, T));
+    }
   }
+  if (pimea) {   // lumipenkat portaiden sivuilla ja kinos oven juurella (koskematon)
+    const lv = valaise(P.lumi, T), lvV = valaise(P.lumiV, T);
+    for (const sx of [-1, 1]) {
+      c.fillStyle = lv; c.beginPath(); c.moveTo(x + sx * 40, VR - KIVI + 2); c.bezierCurveTo(x + sx * 46, VR - KIVI - 14, x + sx * 66, VR - KIVI - 8, x + sx * 84, VR - KIVI + 24); c.lineTo(x + sx * 84, VR - KIVI + 34); c.lineTo(x + sx * 40, VR - KIVI + 34); c.closePath(); c.fill();
+    }
+    c.fillStyle = valaise(P.lumiValo, T); c.beginPath(); c.moveTo(x - 34, VR - KIVI + 2); c.bezierCurveTo(x - 28, VR - KIVI - 10, x + 28, VR - KIVI - 10, x + 34, VR - KIVI + 2); c.closePath(); c.fill();
+    c.fillStyle = lvV; c.beginPath(); c.moveTo(x + 34, VR - KIVI + 2); c.bezierCurveTo(x + 30, VR - KIVI - 7, x + 18, VR - KIVI - 9, x + 10, VR - KIVI - 8); c.lineTo(x + 20, VR - KIVI + 2); c.closePath(); c.fill();
+    return;
+  }
+  // lapioitu polku: portaiden juuresta katua kohti (kaksi lumipenkkaa reunoilla, keskellä paljas tamppautunut pinta)
+  const y0 = VR - KIVI + 53, y1 = y0 + 58;
+  c.fillStyle = valaise(P.lumiV, T); c.beginPath(); c.moveTo(x - 38, y0); c.lineTo(x + 38, y0); c.lineTo(x + 60, y1); c.lineTo(x - 60, y1); c.closePath(); c.fill();
+  c.strokeStyle = valaise(P.lumiValo, T); c.lineWidth = 3; c.beginPath(); c.moveTo(x - 38, y0); c.lineTo(x - 60, y1); c.moveTo(x + 38, y0); c.lineTo(x + 60, y1); c.stroke();
+  const l = (K && K.valo ? K.valo.kohti : [-0.85, -0.35]);
+  [[x - 7, y0 + 10, 1.62], [x + 7, y0 + 27, 1.52], [x - 8, y0 + 44, 1.62]].forEach(([px, py, rot]) => jalki(c, T, px, py, rot, l, 1, 0));
 }
 
 // lippu: (u, v) -> taipunut paikka; tuuli 0 = riippuu, 1 = suorana; vaihe = aallon kulku; isku = paukahdus suoraksi
@@ -688,7 +723,7 @@ export function piirraKatu(K, t, T) {
     if (T.ovi > 0) { const X = 945 - 960; polku(c, [K.p3(X - 30, 0, 0.99), K.p3(X + 30, 0, 0.99), K.p3(X + 90, 0, 0.88), K.p3(X - 50, 0, 0.88)], P.kajo, 0.4 * T.ovi); }
   });
   // portaat (T3 ja kortin talo)
-  K.taso(0.965, (c) => { for (const H of TALOT) if (H.ovi) portaat(c, H.ovi, T); });
+  K.taso(0.965, (c, KK) => { for (const H of TALOT) if (H.ovi) portaat(c, H.ovi, T, H.kortin ? 'pimea' : 'lapio', KK); });
   K.taso(JALJET_D, (c) => jaljet(c, T.jaljet, T, K));   // hahmon syvyydellä (juuri hahmon takana): jälki pysyy jalan alla kameran liikkuessa
   // lumisade (jouset): kaksi syvyyttä
   if (T.lumisade) {
