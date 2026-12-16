@@ -52,7 +52,7 @@
 //   vetäytyy vartaloon (takin helma, isku)                 | aksentti_A_064 -1.3 .. aksentti_A_065 -0.6   | smoothstep
 //   puolikuva: ovi, hän, ikkunat W5–W7, T5:n katto         | aksentti_A_066 +0.6 .. kooda_c              | smoothstep
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, kavely, sekoitaAsento } from '../keho.js';
+import { ASENNOT, TOIMINNOT, kavely, sekoitaAsento } from '../keho.js';
 import { ILMEET, sekoita as sekoitaIlme } from '../hahmo.js';
 import { piirraKatu, aikataulu, HAHMO, HOR, VR, yS, LASKOKSET, sek, ASKEL } from './katu.js';
 
@@ -137,7 +137,9 @@ function vastaanotot(t, V) {
 // ---------------- asennot ----------------
 const jalka = (x) => [x, 0.28, 0];
 const SIT = { ...ASENNOT.mattas, istuinLaji: 'ei', s1: 34, s2: 60, kaula: 70, paa: 50, olat: 0, kaanto: 0.56, selin: 0, ikE: [1.95, 3.0, 150, 1], ikT: [1.85, 3.3, 125, 1], kE: 4, kT: 4 };
-const SIT_KASI = { ...SIT, ikE: [1.55, 2.15, 85, 1], ikT: [1.3, 2.2, 80, 1], kE: 4, kT: 4 };                        // kädet polvilla
+const SIT_KASI = TOIMINNOT.kadetPolvilla(1, { pohja: SIT });                                                          // kädet polvilla (rigin toiminto)
+// välivaihe: lähikäsi povitaskulla (korttiTaskuun, ei korttia), kaukokäsi suoraan polvelle; kämmenet eivät ole yhdessä leuan edessä
+const SIT_POVI = { ...TOIMINNOT.korttiTaskuun(SIT, 0.58), kortti: 0, ikT: SIT_KASI.ikT, kT: SIT_KASI.kT, kmT: SIT_KASI.kmT, kPeiliT: SIT_KASI.kPeiliT, zT: SIT_KASI.zT };
 const KNEES = { ...SIT_KASI, s1: 9, s2: 12, kaula: 6, paa: -24, olat: 0.2, kE: 1, kT: 1 };                          // pää ylös taivaalle
 const LEAN = { ...KNEES, lx: 0.2, ly: 2.2, s1: 44, s2: 26, kaula: 8, paa: -14, ikE: [1.9, 2.5, 85, 1], ikT: [1.65, 2.55, 80, 1], jE: jalka(0.85), jT: jalka(0.4) };
 const CROUCH = { ...LEAN, lx: 0.1, ly: 3.1, s1: 30, s2: 14, kaula: 4, paa: -20, ikE: [1.55, 3.05, 80, 0.7], ikT: [1.3, 3.1, 75, 0.7], jE: jalka(0.95), jT: jalka(0.15) };
@@ -153,9 +155,10 @@ const E = {
 
 function asento(t, V, R, S) {
   const f = V.fa, tI = V.tI;
-  const pH = smooth(V.tA + 0.15, V.tA + 1.6, t);
+  const pP = smooth(V.tA + 0.15, V.tA + 0.95, t), pH = smooth(V.tA + 0.85, V.tA + 1.7, t);   // 1) povitaskulle (+ kaukokäsi polvelle), 2) lähikäsi polvelle
   const pUp = smooth(f(0), f(0.10), t), pLean = smooth(f(0.10), f(0.20), t), pP1 = smooth(f(0.2), f(0.31), t), pP2 = smooth(f(0.31), f(0.46), t);
-  let a = sekoitaAsento(SIT, SIT_KASI, pH);
+  let a = sekoitaAsento(SIT, SIT_POVI, pP);
+  a = sekoitaAsento(a, SIT_KASI, pH);
   a = sekoitaAsento(a, KNEES, pUp);
   a = sekoitaAsento(a, LEAN, pLean);
   a = sekoitaAsento(a, CROUCH, pP1);
@@ -169,7 +172,10 @@ function asento(t, V, R, S) {
   }
   // leveä asento (UHMA) + inhale
   const pW = smooth(V.ff12.t + 0.2, V.ff12.t + 2.2, t);
-  if (pW > 0) a = sekoitaAsento(a, { ...UHMA, istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, pW);
+  if (pW > 0) {
+    a = sekoitaAsento(a, { ...UHMA, istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, pW);
+    a = TOIMINNOT.nyrkit(pW, { pohja: a, korkeus: 0 });   // nyrkit alhaalla, hieman irti vartalosta (ei kättä lanteella)
+  }
   if (liike > 0 && t > V.ff12.t) {   // toinen kävely (iskun jälkeen) päällä leveän asennon
     const w = { ...kavely(cyc), kE: 1, kT: 1, istuinLaji: 'ei', paa: a.paa, kaula: a.kaula, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
     a = sekoitaAsento(a, w, liike);
@@ -177,7 +183,7 @@ function asento(t, V, R, S) {
   const inh = smooth(V.ff12.t + 0.5, V.ff13.t - 0.1, t) * (1 - smooth(V.ff13.t + 2.6, V.ff13.t + 4.0, t));
   const lat = smooth(V.ff13.t - 0.9, V.ff13.t - 0.1, t) * (1 - smooth(V.ff13.t, V.ff13.t + 0.7, t));   // lataus ennen iskua: vartalo kasaantuu taakse, laukeaa iskulla
   a.paa -= 4 * lat; a.s2 -= 3 * lat; a.s1 -= 2 * lat;
-  a.paa -= 6 * inh; a.s2 -= 4 * inh; a.olat = (a.olat ?? 0) + 0.35 * inh; a.vE = [a.vE[0] - 9 * inh, a.vE[1] + 55 * inh, a.vE[2]]; a.vT = [a.vT[0] - 9 * inh, a.vT[1] + 55 * inh, a.vT[2]];
+  a.paa -= 6 * inh; a.s2 -= 4 * inh; a.olat = (a.olat ?? 0) + 0.35 * inh; a.vE = [a.vE[0] - 3 * inh, a.vE[1] + 8 * inh, a.vE[2]]; a.vT = [a.vT[0] - 3 * inh, a.vT[1] + 8 * inh, a.vT[2]];   // nyrkit pysyvät alhaalla (ei kyynärpäätä ulos lanteelle)
   // isku aitaan (A_065): ennakointi taakse, isku eteen IK:lla, takaisku
   const t65 = tI['065'];
   const taakse = smooth(t65 - 0.75, t65 - 0.15, t) * (1 - smooth(t65 - 0.15, t65 - 0.02, t));
