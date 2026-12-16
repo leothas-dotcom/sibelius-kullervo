@@ -1795,3 +1795,13 @@ Tarkastus: 14 kohtaa verrattu ruutu ruudulta vedokseen 5a (kortti K03, K04, K07,
 Päätös: esineen koko ei muutu kohtauksen sisällä eikä vedosten välillä. Rigiin lisätty `korttiKoko` (oletus 1), jolla kädessä oleva kortti piirretään kohtauksen omassa koossa oikeassa otteessa; K08 käyttää sitä. Päälle piirretty erillinen käsi hylätty (lohko ilman sormia).
 Erä 1 tarkastettu kuvista ja commitoitu (3e15058): K02, K03, K04, K07, K09, K10, K11, K13, K17, K18. K08 kesken.
 Auki erästä 1: K08:n kortti on ollut alusta asti noin 1,8 kertaa muiden kohtausten kortin kokoinen hahmoon nähden, ja koko hyppää leikkauksessa K09:ään (kysytään Nikolta); K01→K02 kortti nousee ristihäivytyksessä; K04 katse nousee 0,7 s ennen kuin kortti on taskussa; K17 kortti kädessä vain 0,75 s; K18 pano ennen koputusta (käsikirjoitus: kortti kädessä koputukseen); K11 kortti polven korkeudella oton jälkeen; rigin kortti näkyy vasta liikkeen puolivälissä (`u < 0.5`).
+
+Erä 2 (16.12.2026, tuottaja tarkasti kuvat suurennettuina; commitit 3cd6d00, 9e80444, 5f4f248):
+- K07 huuto: `kadetSuulle` (kupit suun ympärillä, tuplakäsi pois). Hyväksytty. Asento lähes paikallaan 3,5 s.
+- K09 kuuntelu: `kasiKorvalle` (kupera käsi korvan takana, pää kallellaan). Hyväksytty.
+- K21 käsiin puhallus: `kadetSuulle {puhallus, lammitys}`. Hyväksytty. Nousu 0,6 s (`subito_f_030`), mittari näyttää onko liian raju.
+- K19: rukousasento pois (pää käsistä polville), leveässä asennossa nyrkit alhaalla (`nyrkit`). Hyväksytty. Auki: povitaskulla käynti ei osunut stilleihin; K19→K20-sauma katsottava.
+- K16: lämmittely `kammenet`, käsiin puhallus `kadetSuulle {puhallus, lammitys}`, torson hyppy 522,5 pois (`V.lauluK`, inertia). Hyväksytty. Auki: siirtymäruuduissa noin 521,8 kämmenet käyvät noin 0,4 s vastakkain; 528 huivin ote (käsi nyrkissä pään yläpuolella) on vanha ja katsomatta.
+- K08: kortti alkuperäisessä koossa rigin otteessa (`korttiKoko`), sävy liukuu yösävyyn. Hyväksytty. Auki: kortti on nyt rinnan korkeudella (5a:ssa vyötäröllä); rigin kortin takapuoli on piirretty ohuemmin kuin lentävän.
+- K13 hiutaleen puhallus: HYLÄTTY ja peruttu (kämmen jäi rinnalle, käsivarsi taittui väärin). Syy: rigin puhallus ei toimi kumaran `kammen`-pohjan päällä. Korjataan rigissä ennen uutta yritystä.
+- Tekemättä erästä 2: tähystys K02/K03/K15, K11 "heippa", K08 kaukokäsi niskalla juostessa, K17/K19 huudot (ohjaajan päätös: nyrkit alhaalla on tarkoitettu).
