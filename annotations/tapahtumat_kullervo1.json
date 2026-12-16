@@ -168441,5 +168441,652 @@
    -66.13,
    -13.57
   ]
- }
+ },
+ "triangeli": [
+  {
+   "t": 180.523,
+   "voima01": 0.732,
+   "varmuus": 1.0,
+   "jakso_loppu": 189.76,
+   "laji": "jakso"
+  },
+  {
+   "t": 183.229,
+   "voima01": 0.379,
+   "varmuus": 0.509,
+   "laji": "isku"
+  },
+  {
+   "t": 184.191,
+   "voima01": 0.414,
+   "varmuus": 0.528,
+   "laji": "isku"
+  },
+  {
+   "t": 186.517,
+   "voima01": 0.328,
+   "varmuus": 0.48,
+   "laji": "isku"
+  },
+  {
+   "t": 270.656,
+   "voima01": 0.846,
+   "varmuus": 1.0,
+   "jakso_loppu": 292.672,
+   "laji": "jakso"
+  },
+  {
+   "t": 271.189,
+   "voima01": 0.505,
+   "varmuus": 0.578,
+   "laji": "isku"
+  },
+  {
+   "t": 271.829,
+   "voima01": 0.68,
+   "varmuus": 0.674,
+   "laji": "isku"
+  },
+  {
+   "t": 272.426,
+   "voima01": 0.432,
+   "varmuus": 0.538,
+   "laji": "isku"
+  },
+  {
+   "t": 273.175,
+   "voima01": 0.458,
+   "varmuus": 0.552,
+   "laji": "isku"
+  },
+  {
+   "t": 273.663,
+   "voima01": 0.38,
+   "varmuus": 0.509,
+   "laji": "isku"
+  },
+  {
+   "t": 274.261,
+   "voima01": 0.614,
+   "varmuus": 0.638,
+   "laji": "isku"
+  },
+  {
+   "t": 274.858,
+   "voima01": 0.581,
+   "varmuus": 0.62,
+   "laji": "isku"
+  },
+  {
+   "t": 275.498,
+   "voima01": 0.391,
+   "varmuus": 0.515,
+   "laji": "isku"
+  },
+  {
+   "t": 276.807,
+   "voima01": 0.483,
+   "varmuus": 0.566,
+   "laji": "isku"
+  },
+  {
+   "t": 277.29,
+   "voima01": 0.433,
+   "varmuus": 0.538,
+   "laji": "isku"
+  },
+  {
+   "t": 277.909,
+   "voima01": 0.44,
+   "varmuus": 0.542,
+   "laji": "isku"
+  },
+  {
+   "t": 278.685,
+   "voima01": 0.487,
+   "varmuus": 0.568,
+   "laji": "isku"
+  },
+  {
+   "t": 279.167,
+   "voima01": 0.49,
+   "varmuus": 0.569,
+   "laji": "isku"
+  },
+  {
+   "t": 279.925,
+   "voima01": 0.461,
+   "varmuus": 0.553,
+   "laji": "isku"
+  },
+  {
+   "t": 280.522,
+   "voima01": 0.471,
+   "varmuus": 0.559,
+   "laji": "isku"
+  },
+  {
+   "t": 281.045,
+   "voima01": 0.711,
+   "varmuus": 0.691,
+   "laji": "isku"
+  },
+  {
+   "t": 281.621,
+   "voima01": 0.542,
+   "varmuus": 0.598,
+   "laji": "isku"
+  },
+  {
+   "t": 282.218,
+   "voima01": 0.476,
+   "varmuus": 0.562,
+   "laji": "isku"
+  },
+  {
+   "t": 282.794,
+   "voima01": 0.5,
+   "varmuus": 0.575,
+   "laji": "isku"
+  },
+  {
+   "t": 283.413,
+   "voima01": 0.632,
+   "varmuus": 0.648,
+   "laji": "isku"
+  },
+  {
+   "t": 284.103,
+   "voima01": 0.585,
+   "varmuus": 0.622,
+   "laji": "isku"
+  },
+  {
+   "t": 284.73,
+   "voima01": 0.497,
+   "varmuus": 0.574,
+   "laji": "isku"
+  },
+  {
+   "t": 285.205,
+   "voima01": 0.56,
+   "varmuus": 0.608,
+   "laji": "isku"
+  },
+  {
+   "t": 285.802,
+   "voima01": 0.531,
+   "varmuus": 0.592,
+   "laji": "isku"
+  },
+  {
+   "t": 286.399,
+   "voima01": 0.549,
+   "varmuus": 0.602,
+   "laji": "isku"
+  },
+  {
+   "t": 287.018,
+   "voima01": 0.485,
+   "varmuus": 0.567,
+   "laji": "isku"
+  },
+  {
+   "t": 287.829,
+   "voima01": 0.527,
+   "varmuus": 0.59,
+   "laji": "isku"
+  },
+  {
+   "t": 343.957,
+   "voima01": 0.91,
+   "varmuus": 1.0,
+   "jakso_loppu": 352.619,
+   "laji": "jakso"
+  },
+  {
+   "t": 347.562,
+   "voima01": 0.33,
+   "varmuus": 0.481,
+   "laji": "isku"
+  }
+ ],
+ "lautaset": [
+  {
+   "t": 373.43,
+   "voima01": 0.791,
+   "varmuus": 0.9
+  },
+  {
+   "t": 388.057,
+   "voima01": 0.968,
+   "varmuus": 0.9
+  },
+  {
+   "t": 467.459,
+   "voima01": 0.781,
+   "varmuus": 0.9
+  },
+  {
+   "t": 604.67,
+   "voima01": 0.904,
+   "varmuus": 0.9
+  }
+ ],
+ "pizz_vuoro": [
+  {
+   "t": 393.104,
+   "luokka": "A",
+   "voima01": 0.503,
+   "varmuus": 0.305
+  },
+  {
+   "t": 394.389,
+   "luokka": "A",
+   "voima01": 0.558,
+   "varmuus": 0.394
+  },
+  {
+   "t": 394.821,
+   "luokka": "A",
+   "voima01": 0.459,
+   "varmuus": 0.234
+  },
+  {
+   "t": 395.243,
+   "luokka": "A",
+   "voima01": 0.457,
+   "varmuus": 0.231
+  },
+  {
+   "t": 395.653,
+   "luokka": "A",
+   "voima01": 0.572,
+   "varmuus": 0.415
+  },
+  {
+   "t": 396.096,
+   "luokka": "A",
+   "voima01": 0.554,
+   "varmuus": 0.387
+  },
+  {
+   "t": 396.512,
+   "luokka": "A",
+   "voima01": 0.7,
+   "varmuus": 0.619
+  },
+  {
+   "t": 396.933,
+   "luokka": "A",
+   "voima01": 0.679,
+   "varmuus": 0.586
+  },
+  {
+   "t": 397.371,
+   "luokka": "A",
+   "voima01": 0.667,
+   "varmuus": 0.567
+  },
+  {
+   "t": 397.616,
+   "luokka": "B",
+   "voima01": 0.404,
+   "varmuus": 0.2
+  },
+  {
+   "t": 397.803,
+   "luokka": "A",
+   "voima01": 0.739,
+   "varmuus": 0.683
+  },
+  {
+   "t": 398.0,
+   "luokka": "B",
+   "voima01": 0.41,
+   "varmuus": 0.2
+  },
+  {
+   "t": 398.24,
+   "luokka": "A",
+   "voima01": 0.653,
+   "varmuus": 0.545
+  },
+  {
+   "t": 398.443,
+   "luokka": "B",
+   "voima01": 0.448,
+   "varmuus": 0.217
+  },
+  {
+   "t": 398.645,
+   "luokka": "A",
+   "voima01": 1.0,
+   "varmuus": 0.8
+  },
+  {
+   "t": 398.891,
+   "luokka": "B",
+   "voima01": 0.571,
+   "varmuus": 0.413
+  },
+  {
+   "t": 399.077,
+   "luokka": "A",
+   "voima01": 1.0,
+   "varmuus": 0.8
+  },
+  {
+   "t": 399.269,
+   "luokka": "B",
+   "voima01": 0.381,
+   "varmuus": 0.2
+  },
+  {
+   "t": 399.515,
+   "luokka": "A",
+   "voima01": 0.66,
+   "varmuus": 0.556
+  },
+  {
+   "t": 399.925,
+   "luokka": "A",
+   "voima01": 0.784,
+   "varmuus": 0.754
+  },
+  {
+   "t": 400.149,
+   "luokka": "B",
+   "voima01": 0.497,
+   "varmuus": 0.295
+  },
+  {
+   "t": 400.336,
+   "luokka": "A",
+   "voima01": 0.686,
+   "varmuus": 0.598
+  },
+  {
+   "t": 400.779,
+   "luokka": "A",
+   "voima01": 0.593,
+   "varmuus": 0.448
+  },
+  {
+   "t": 401.195,
+   "luokka": "A",
+   "voima01": 0.731,
+   "varmuus": 0.67
+  },
+  {
+   "t": 401.419,
+   "luokka": "B",
+   "voima01": 0.59,
+   "varmuus": 0.443
+  },
+  {
+   "t": 401.621,
+   "luokka": "A",
+   "voima01": 0.611,
+   "varmuus": 0.478
+  },
+  {
+   "t": 402.027,
+   "luokka": "A",
+   "voima01": 0.732,
+   "varmuus": 0.671
+  },
+  {
+   "t": 402.448,
+   "luokka": "A",
+   "voima01": 0.839,
+   "varmuus": 0.8
+  },
+  {
+   "t": 402.875,
+   "luokka": "A",
+   "voima01": 0.713,
+   "varmuus": 0.641
+  },
+  {
+   "t": 403.093,
+   "luokka": "B",
+   "voima01": 0.476,
+   "varmuus": 0.261
+  },
+  {
+   "t": 403.291,
+   "luokka": "A",
+   "voima01": 0.773,
+   "varmuus": 0.737
+  },
+  {
+   "t": 403.728,
+   "luokka": "A",
+   "voima01": 0.584,
+   "varmuus": 0.435
+  },
+  {
+   "t": 403.936,
+   "luokka": "B",
+   "voima01": 0.421,
+   "varmuus": 0.2
+  },
+  {
+   "t": 404.149,
+   "luokka": "A",
+   "voima01": 0.596,
+   "varmuus": 0.454
+  },
+  {
+   "t": 404.56,
+   "luokka": "A",
+   "voima01": 0.781,
+   "varmuus": 0.75
+  },
+  {
+   "t": 404.965,
+   "luokka": "A",
+   "voima01": 0.628,
+   "varmuus": 0.504
+  },
+  {
+   "t": 405.2,
+   "luokka": "B",
+   "voima01": 0.539,
+   "varmuus": 0.363
+  },
+  {
+   "t": 405.397,
+   "luokka": "A",
+   "voima01": 0.767,
+   "varmuus": 0.727
+  },
+  {
+   "t": 405.781,
+   "luokka": "A",
+   "voima01": 0.556,
+   "varmuus": 0.389
+  },
+  {
+   "t": 406.549,
+   "luokka": "A",
+   "voima01": 0.553,
+   "varmuus": 0.384
+  },
+  {
+   "t": 406.773,
+   "luokka": "B",
+   "voima01": 0.605,
+   "varmuus": 0.468
+  },
+  {
+   "t": 406.939,
+   "luokka": "B",
+   "voima01": 0.435,
+   "varmuus": 0.2
+  },
+  {
+   "t": 407.904,
+   "luokka": "A",
+   "voima01": 0.739,
+   "varmuus": 0.682
+  },
+  {
+   "t": 408.128,
+   "luokka": "B",
+   "voima01": 0.595,
+   "varmuus": 0.453
+  },
+  {
+   "t": 409.056,
+   "luokka": "A",
+   "voima01": 0.448,
+   "varmuus": 0.217
+  },
+  {
+   "t": 409.349,
+   "luokka": "A",
+   "voima01": 0.489,
+   "varmuus": 0.282
+  },
+  {
+   "t": 409.867,
+   "luokka": "A",
+   "voima01": 0.454,
+   "varmuus": 0.226
+  },
+  {
+   "t": 410.309,
+   "luokka": "A",
+   "voima01": 0.767,
+   "varmuus": 0.728
+  },
+  {
+   "t": 410.629,
+   "luokka": "A",
+   "voima01": 0.586,
+   "varmuus": 0.438
+  },
+  {
+   "t": 411.083,
+   "luokka": "A",
+   "voima01": 0.411,
+   "varmuus": 0.2
+  },
+  {
+   "t": 411.264,
+   "luokka": "B",
+   "voima01": 0.494,
+   "varmuus": 0.29
+  },
+  {
+   "t": 411.573,
+   "luokka": "A",
+   "voima01": 0.458,
+   "varmuus": 0.233
+  },
+  {
+   "t": 411.883,
+   "luokka": "A",
+   "voima01": 0.562,
+   "varmuus": 0.399
+  },
+  {
+   "t": 412.277,
+   "luokka": "A",
+   "voima01": 0.758,
+   "varmuus": 0.713
+  },
+  {
+   "t": 412.549,
+   "luokka": "B",
+   "voima01": 0.437,
+   "varmuus": 0.2
+  },
+  {
+   "t": 413.12,
+   "luokka": "A",
+   "voima01": 0.538,
+   "varmuus": 0.36
+  },
+  {
+   "t": 413.616,
+   "luokka": "A",
+   "voima01": 0.397,
+   "varmuus": 0.2
+  },
+  {
+   "t": 414.011,
+   "luokka": "A",
+   "voima01": 0.511,
+   "varmuus": 0.317
+  },
+  {
+   "t": 414.416,
+   "luokka": "A",
+   "voima01": 0.535,
+   "varmuus": 0.355
+  },
+  {
+   "t": 415.013,
+   "luokka": "A",
+   "voima01": 0.531,
+   "varmuus": 0.35
+  },
+  {
+   "t": 415.397,
+   "luokka": "A",
+   "voima01": 0.661,
+   "varmuus": 0.558
+  },
+  {
+   "t": 415.76,
+   "luokka": "A",
+   "voima01": 0.451,
+   "varmuus": 0.222
+  },
+  {
+   "t": 416.56,
+   "luokka": "B",
+   "voima01": 0.605,
+   "varmuus": 0.467
+  },
+  {
+   "t": 416.779,
+   "luokka": "B",
+   "voima01": 0.582,
+   "varmuus": 0.431
+  },
+  {
+   "t": 417.643,
+   "luokka": "B",
+   "voima01": 0.62,
+   "varmuus": 0.492
+  },
+  {
+   "t": 417.893,
+   "luokka": "A",
+   "voima01": 0.743,
+   "varmuus": 0.688
+  },
+  {
+   "t": 418.059,
+   "luokka": "B",
+   "voima01": 0.452,
+   "varmuus": 0.224
+  },
+  {
+   "t": 418.955,
+   "luokka": "B",
+   "voima01": 0.461,
+   "varmuus": 0.237
+  },
+  {
+   "t": 419.2,
+   "luokka": "A",
+   "voima01": 0.521,
+   "varmuus": 0.333
+  }
+ ]
 }

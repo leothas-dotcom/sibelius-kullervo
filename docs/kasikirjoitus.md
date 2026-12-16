@@ -1515,3 +1515,16 @@ Aallot ja kimallus piirretään vain veteen: eivät saarten, laiturin eivätkä 
 6. **Ei tyhjiä hetkiä** (yli 4 s): K04 herättyään kämmen ikkunalasiin; K07 huudon jälkeen käsi korvalle kaikua kohti; K11 penkillä yksi tähystys tielle; K18 portaalla katse korttiin ja taloon vuorotellen melodian mukaan; K19 pää nousee ja ilme vaihtuu ennen jokaista huippua.
 7. **K12:n lautaset:** vastaanottaja on kimallusviuhka auringonsillassa. Joutsenten nousu kuuluu A-aksenteille (`aksentti_A_034–038`), kuten ennen.
 8. **Lyömäsoittimet ja pizzicatot kohtauksittain** kirjataan tähän, kun mittaus (`triangeli`, `lautaset`, `pizz_vuoro` tiedostossa `annotations/tapahtumat_kullervo1.json`) on valmis: jokainen mitattu lyönti saa nimetyn vastaanottajan, ja lyönti ilman vastaanottajaa on vika.
+
+### 9.5 Mitatut lyömäsoittimet ja pizzicatot: vastaanottajat (16.12.2026; data `annotations/tapahtumat_kullervo1.json` avaimet `triangeli`, `lautaset`, `pizz_vuoro`; ajo `analysis/soittimet_rytmi.py kullervo1 --lyomat`)
+| mitattu | aika | kohtaus | vastaanottaja kuvassa |
+|---|---|---|---|
+| triangeli, jakso + 3 lyöntiä | 180,5–189,8 s | K07 | HUUTO alkaa jakson alusta (Nikon ehdotus); lyönnit = auringon kimalle vaivaiskoivun lehdissä, yksi välähdys per lyönti |
+| triangeli, 28 lyöntiä n. 0,6 s välein | 270,7–292,7 s | K10 | yksi vesipisara tai kimalle per lyönti suon lampareissa hänen edellään (pieni terävä valopiste, rengas) |
+| triangeli, tremolo + 2 lyöntiä | 344,0–352,6 s | K12 | kimallepisteet auringonsillassa värisevät koko jakson, lyönnit kirkkaampina |
+| lautaset | 373,43 s | K12 | kimallusviuhka leviää auringonsillasta koko lammen yli |
+| lautaset | 388,06 s | K12→K13 | aurinko murtautuu pilvestä (`aksentti_A_039`), valo leviää hangelle |
+| lautaset | 467,46 s | K15 | jää paukahtaa: valkoinen säröviuhka lähtee hänen jalkansa alta (`aksentti_A_044`) |
+| lautaset | 604,67 s | K17 | suurin lumilippa repeää ja lumipöly välähtää valossa (`aksentti_A_049`; Niko: osui oikein) |
+| pizzicatot A (iskulla) / B (iskujen välissä) | 393,1–419,2 s | K13 (loppu K14) | A = rengas veteen lähellä rantaa, B = rengas kauempana; selvä vuorottelu 397,4–405,4 s |
+Epävarmaa (ei käytetä ennen kuuntelua): mahdollinen pehmeä lautanen 356,2 s; koodan 675–720 s tutti-iskuja ei voi erottaa lautasista tällä mittauksella. Pizzicaton luokka on vaihe (iskulla / välissä), ei rekisteri.

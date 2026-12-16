@@ -679,9 +679,170 @@ KUVAUS = {
 }
 
 
+# ---------------------------------------------------------------- triangeli, lautaset, pizz-vuorottelu (--lyomat)
+# Ajo: .venv\Scripts\python.exe -I analysis\soittimet_rytmi.py kullervo1 --lyomat
+# Lisää tapahtumat_<p>.json:iin avaimet `triangeli`, `lautaset`, `pizz_vuoro` (muut avaimet koskemattomia).
+# Menetelmä (todennettu spektrogrammeilla runs/analyysi/lyomat/*.png, Spano/Atlanta-levytys):
+#  - triangeli: kapeat pysyvät viivat 5,5-16 kHz. Viivasapluuna otetaan selvästä triangelitremolosta (TRI_REF) ja mitataan
+#    kehyksittäin sapluunabinien taso miinus viereisten binien taso (dB). Jakso = pisteytys > 4 dB (hystereesi 2 dB).
+#    Yksittäiset lyönnit jakson sisällä = 10-20 kHz -energian äkilliset nousut (>= 7 dB).
+#  - lautaset: 10-20 kHz:n "laaksokynnys" (15. persentiili binien yli, eli harmonisten viivojen välinen kohina) nousee >= 28 dB
+#    voimakkaasta kontekstista (ei hiljaisuudesta: tutti-sisääntulot hiljaisuuden jälkeen ovat harmonisia, eivät lautasia).
+#  - pizz_vuoro: lyövä jäännös (spektri miinus 0,35 s mediaani) 1,2-5 kHz, huiput; luokka A = iskulla, B = iskujen välissä
+#    (paikallinen vaihe, jakso P ~ 0,43 s). Rekisteri ei erottanut ryhmiä, joten luokka on VAIHE, ei soitinryhmä.
+TRI_REF = (345.0, 351.5)      # selvä triangelitremolo tälle levytykselle (uudella levytyksellä tarkista spektrogrammista)
+PIZZ_ALUE = (391.0, 420.0)   # E-duuripedaali alkaa lautasen (388,05) vaimennuttua; ennen sitä ei pizzicatoja
+
+
+def _stft_piirteet(y, sr, sel, near, nf=8192, hop=1024, chunk_s=60):
+    import librosa
+    fps = sr / hop
+    f = librosa.fft_frequencies(sr=sr, n_fft=nf)
+    hi = (f > 9000) & (f < 19500)
+    b1 = (f >= 10000) & (f < 20000)
+    sc, E, V = [], [], []
+    n = len(y)
+    step = int(chunk_s * sr) // hop * hop
+    for s0 in range(0, n, step):
+        seg = y[s0:min(n, s0 + step + nf)]
+        S = np.abs(librosa.stft(seg, n_fft=nf, hop_length=hop, center=False)).astype(np.float32)
+        S = S[:, : step // hop] if s0 + step < n else S
+        L = 20 * np.log10(S + 1e-9)
+        sc.append(L[sel].mean(0) - L[near].mean(0))
+        E.append(10 * np.log10((S[b1] ** 2).sum(0) + 1e-12))
+        V.append(np.percentile(L[hi], 15, axis=0))
+    t = (np.arange(sum(len(x) for x in E)) * hop + nf / 2) / sr   # kehyksen keskikohta
+    return t, np.concatenate(sc), np.concatenate(E), np.concatenate(V), fps, f
+
+
+def _tarkenna_isku(y, sr, t0, lo=6000, hi=20000, ikkuna=0.25, nf=1024, hop=128):
+    """Tarkka alkuhetki: 6-20 kHz -energia ylittää 40 % nousustaan t0 +- ikkuna s:n sisällä."""
+    import librosa
+    a = max(0, int((t0 - ikkuna) * sr)); b = min(len(y), int((t0 + ikkuna) * sr))
+    S = np.abs(librosa.stft(y[a:b], n_fft=nf, hop_length=hop, center=True))
+    f = librosa.fft_frequencies(sr=sr, n_fft=nf)
+    e = 10 * np.log10((S[(f >= lo) & (f < hi)] ** 2).sum(0) + 1e-12)
+    base = float(np.median(e[: max(3, len(e) // 3)])); kp = int(np.argmax(e))
+    # ensimmäinen kehys, joka ylittää 40 % noususta pohjatasosta huippuun (kestää hitaan alkeen, ei tartu kohinaan)
+    nousu = e[:kp + 1] > base + 0.4 * (e[kp] - base)
+    k = int(np.argmax(nousu)) if nousu.any() else kp
+    return a / sr + k * hop / sr
+
+
+def lyomat_tapahtumat(p):
+    import soundfile as sf
+    from scipy.ndimage import median_filter, binary_dilation, uniform_filter1d
+    from scipy.signal import find_peaks
+    import librosa
+    wav = ROOT / "build" / p / "soundtrack.wav"
+    y, sr = sf.read(str(wav), always_2d=True)
+    y = y.mean(1).astype(np.float32)
+    nf, hop = 8192, 1024
+    f = librosa.fft_frequencies(sr=sr, n_fft=nf)
+    # --- viivasapluuna selvästä triangelitremolosta
+    a, b = int(TRI_REF[0] * sr), int(TRI_REF[1] * sr)
+    S = np.abs(librosa.stft(y[a:b], n_fft=nf, hop_length=hop, center=False))
+    M = (20 * np.log10(S + 1e-9)).mean(1)
+    m = (f > 5500) & (f < 16000)
+    sel = m & ((M - median_filter(M, size=41)) > 6)
+    near = binary_dilation(sel, iterations=6) & m & ~binary_dilation(sel, iterations=2)
+    t, sc, E, V, fps, f = _stft_piirteet(y, sr, sel, near, nf, hop)
+    w = int(0.3 * fps)
+    prevE = np.array([E[max(0, i - w):i].min() if i > 0 else E[0] for i in range(len(E))])
+    riseE = np.array([E[i:i + 3].max() - prevE[i] for i in range(len(E))])
+    prevV = np.array([V[max(0, i - w):i].min() if i > 0 else V[0] for i in range(len(V))])
+    riseV = np.array([V[i:i + 4].max() - prevV[i] for i in range(len(V))])
+
+    # --- triangeli: jaksot
+    s = uniform_filter1d(sc, 5)
+    on = False; jaksot = []
+    for i, v in enumerate(s):
+        if not on and v > 4:
+            on = True; i0 = i
+        elif on and v < 2:
+            on = False; jaksot.append((i0, i))
+    if on:
+        jaksot.append((i0, len(s) - 1))
+    jaksot = [(i0, i1) for i0, i1 in jaksot if t[i1] - t[i0] >= 1.5]
+    tri = []
+    for i0, i1 in jaksot:
+        ta = t[i0]   # sapluunapisteytyksen nousu (kehys 21 ms); hidas alku, ei tarkennusta
+        k = sc[i0:i1].mean()
+        tri.append({"t": r(ta), "voima01": r(min(1.0, k / 15)), "varmuus": r(min(1.0, k / 10)), "jakso_loppu": r(t[i1]), "laji": "jakso"})
+        # yksittäiset lyönnit jakson sisällä
+        pk, _ = find_peaks(riseE[i0:i1], height=7, distance=int(0.3 * fps))
+        for j in pk:
+            tt = t[i0 + j]
+            if tt - ta < 0.4:
+                continue
+            tt = _tarkenna_isku(y, sr, tt, lo=9000, hi=20000, ikkuna=0.15)
+            tri.append({"t": r(tt), "voima01": r(min(1.0, riseE[i0 + j] / 22)), "varmuus": r(min(0.7, 0.3 + riseE[i0 + j] / 40)), "laji": "isku"})
+    tri.sort(key=lambda x: x["t"])
+
+    # --- lautaset
+    laut = []
+    pk, _ = find_peaks(riseV, height=28, distance=int(1.0 * fps))
+    for i in pk:
+        if prevE[i] < -8:          # hiljaisuudesta: ei lautanen (harmoninen tutti-sisääntulo)
+            continue
+        tt = _tarkenna_isku(y, sr, t[i], lo=6000, hi=20000, ikkuna=0.25)
+        laut.append({"t": r(tt), "voima01": r(min(1.0, riseV[i] / 42)), "varmuus": r(0.9 if riseV[i] >= 32 else 0.75)})
+
+    # --- pizz-vuorottelu
+    pz = pizz_vuoro(y, sr, PIZZ_ALUE)
+    return tri, laut, pz
+
+
+def pizz_vuoro(y, sr, alue):
+    import librosa
+    from scipy.ndimage import median_filter
+    from scipy.signal import find_peaks
+    a, b = alue
+    seg = y[int(max(0, a - 1) * sr): int((b + 1) * sr)]
+    nf, hop = 2048, 256
+    S = np.abs(librosa.stft(seg, n_fft=nf, hop_length=hop)); f = librosa.fft_frequencies(sr=sr, n_fft=nf); fps = sr / hop
+    L = 20 * np.log10(S + 1e-9)
+    R = np.maximum(L - median_filter(L, size=(1, int(0.35 * fps) | 1)), 0)
+    t = max(0, a - 1) + np.arange(L.shape[1]) / fps
+    hf = R[(f > 1200) & (f < 5000)].mean(0)
+    pk, _ = find_peaks(hf, height=3.0, distance=int(0.15 * fps))
+    pk = [i for i in pk if a <= t[i] <= b]
+    if len(pk) < 8:
+        return []
+    ts = np.array([t[i] for i in pk]); hs = np.array([hf[i] for i in pk])
+    dts = np.diff(ts); P = float(np.median(dts[(dts > 0.36) & (dts < 0.5)])) if ((dts > 0.36) & (dts < 0.5)).any() else 0.43
+    out = []
+    for k, tt in enumerate(ts):
+        near = (np.abs(ts - tt) <= 3.0) & (hs >= 4.5)
+        if near.sum() < 3:
+            near = np.abs(ts - tt) <= 3.0
+        ph = np.exp(2j * np.pi * ts[near] / P)
+        ref = np.angle((ph * hs[near]).sum()) / (2 * np.pi) * P
+        d = ((tt - ref) / P + 0.5) % 1 - 0.5            # -0,5..0,5 jaksoa
+        out.append({"t": r(tt), "luokka": "A" if abs(d) < 0.25 else "B", "voima01": r(min(1.0, hs[k] / 8)), "varmuus": r(min(0.8, max(0.2, (hs[k] - 2.5) / 5)))})
+    return out
+
+
+def kirjoita_lyomat(p):
+    tri, laut, pz = lyomat_tapahtumat(p)
+    tp = ROOT / "annotations" / f"tapahtumat_{p}.json"
+    ev = json.loads(tp.read_text(encoding="utf-8"))
+    ev["triangeli"] = tri; ev["lautaset"] = laut; ev["pizz_vuoro"] = pz
+    tp.write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("triangeli", len(tri), "(jaksoja", sum(1 for x in tri if x["laji"] == "jakso"), ") lautaset", len(laut), "pizz_vuoro", len(pz))
+    for x in tri:
+        if x["laji"] == "jakso":
+            print("  jakso", x)
+    for x in laut:
+        print("  lautanen", x)
+
+
 def main():
     p = next((a for a in sys.argv[1:] if not a.startswith("--")), "kullervo1")
     uusi = "--uusi" in sys.argv
+    if "--lyomat" in sys.argv:
+        kirjoita_lyomat(p)
+        return
     panns_aja(p)
     ev = json.loads((ROOT / "annotations" / f"tapahtumat_{p}.json").read_text(encoding="utf-8"))
     F = piirteet(p, uusi)
@@ -721,10 +882,14 @@ def main():
     from collections import Counter
     lj = Counter(a["laji"] for a in aks)
     tp = ROOT / "annotations" / f"tapahtumat_{p}.json"
+    ev_nyt = json.loads(tp.read_text(encoding="utf-8"))
     bak = ROOT / "build" / p / "tapahtumat_ennen_soitinlajia.json"
     if not bak.exists():
         bak.write_bytes(tp.read_bytes())
     evl = json.loads(bak.read_text(encoding="utf-8"))   # aina puhtaasta varmuuskopiosta
+    for k in ("triangeli", "lautaset", "pizz_vuoro"):     # --lyomat-avaimet säilyvät
+        if k in ev_nyt:
+            evl[k] = ev_nyt[k]
     n0 = len(evl["aksentit"])
     for x in aks:
         o = evl["aksentit"][x["indeksi"]]
