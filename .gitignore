@@ -51,3 +51,6 @@ Thumbs.db
 !runs/kortit/*.md
 
 .claude/
+
+# Nikon lähettämät postikortit (tekijänoikeus: vain paikallinen inspiraatio, ei gittiin)
+docs/references/kortit/

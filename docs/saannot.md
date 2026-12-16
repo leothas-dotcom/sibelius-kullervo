@@ -75,6 +75,25 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     (1) mitä näen, (2) ankkuritarkastus (sääntö 8–10), (3) tyylitestit (15), (4) hahmo (17–19), (5) bugilista
     tärkeysjärjestyksessä: aikakoodi, mikä vika, mikä sääntö. Ei kehuja. Bugilista tyhjä = kelpaa.
 
+## E2. Laatuportti (P69, 16.12.2026; Niko ei valvo, joten portti korvaa hänen silmänsä; SITOVA tuottajalle ja kaikille agenteille)
+Tuottaja ei näe videota liikkeessä, vain ruutuja. Siksi mitään ei hyväksytä raportin, yksittäisten stillien tai pienen kontaktilehden perusteella.
+Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen korjaus ajaa portin uudelleen KOKO kohtaukselle (ei vain korjauskohdalle):
+1. **Mittari (nolla uutta):** nykäysmittari kohtauksen ajalle (`--nykays --start --end`): nykäykset, eheys, kielletyt eleet, mittakaava (hahmon
+   koon muutos ilman leikkausta), leijunta (jalat irti maasta ilman hyppyä/istumista). Jokainen rivi on vika, ei vertailuluku. Hyväksyttävä
+   poikkeus kirjataan ankkuritaulukkoon perusteluineen.
+2. **Regressio:** sama kohtaus edellisestä hyväksytystä versiosta (git) ja uudesta: ruutuparit 1 s välein vierekkäin; jokainen muutos, jota
+   brief ei pyytänyt, on vika. Koskemattomat kohtaukset eivät saa muuttua lainkaan.
+3. **Tiheä katselu:** koko kohtaus 6 ruutua/s arkkeina + täysikokoinen still joka 2 s. Tarkistuslista (P69): esineen laatu (jokainen esine,
+   jonka kanssa toimitaan, on muotoiltu ja varjostettu kuin maisema, ei laatikko tai palkki), kädet (19b), kengät kiinni jalassa, mittakaava
+   ympäristöön, etualan elementit eivät ilmesty tai katoa ilman cuea, jäljet maassa eivät mene esineiden päälle ja seuraavat askelia,
+   ei leijuntaa, ei nykivää päätä tai kasvoja, ei kuollutta yli 4 s jaksoa, ei liian nopeaa (asennon vaihto vähintään 0,8 s), jokaisen eleen
+   merkitys sanottavissa yhdellä lauseella.
+4. **Tutkimus:** jokainen ilme ja ele on perusteltu kuunteluoppaan §7:n teemalla tai käsikirjoituksen tunnelinjalla (Kullervo on traaginen:
+   ei hymyukkoa, ei söpöyttä). Peruste kirjataan ankkuritaulukkoon.
+5. **Tuore kriitikko:** uusi agentti, joka ei näe briefiä eikä raporttia, saa vain arkit ja tarkistuslistan ja listaa viat. Tyhjä lista = valmis.
+   Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
+Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
+
 ## F. Kohtausrakentajan ohje (kierros 3, Nikon palautteen P20–P23 jälkeen)
 Hyväksymiskriteeri on kohta 0 yllä. Lue lisäksi `docs/tuotanto.md`:n jaksot P20 ja P21 (Nikon palaute vedoksesta, sanatarkasti) ENNEN kuin teet mitään.
 

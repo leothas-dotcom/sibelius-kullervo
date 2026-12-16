@@ -142,7 +142,10 @@ try {
         const ota = (nimi, v) => { if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number' && isFinite(v[0]) && isFinite(v[1])) p[nimi] = [v[0], v[1]]; };
         for (const n of Object.keys(k)) { if (n === 'a' || n === 'eheys' || n === 'syvT') continue; const v = k[n]; ota(n, v);
           if (v && typeof v === 'object' && !Array.isArray(v)) for (const m of Object.keys(v)) if (!/^(hx|hy|fx|fy)$/.test(m)) ota(n + '.' + m, v[m]); }   // hx, hy, fx, fy ovat suuntavektoreita, eivät pisteitä
-        if (!window.__nykRivi || Hpx >= window.__nykRivi.H) window.__nykRivi = { H: Hpx, p, e: k.eheys || null };   // ruudun suurin hahmo = Kullervo (ei varjo, ei mittaus)
+        // LEIJUNTA (P69): kenkien alin piste paikallisessa koordinaatistossa (maa = 0, pään mittoina, y ylös); sama pistejoukko kuin keho.js:n kosketusvarjo
+        let maa = Infinity;
+        for (const [Aa, f] of [[k.AE, k.fE], [k.AT, k.fT]]) if (Aa && f && f.fx && f.fy) for (const q of [[-0.24, -0.28], [0.8, -0.22], [0.5, -0.3]]) { const y = Aa[1] + f.fx[1] * q[0] + f.fy[1] * q[1]; if (isFinite(y) && y < maa) maa = y; }
+        if (!window.__nykRivi || Hpx >= window.__nykRivi.H) window.__nykRivi = { H: Hpx, p, e: k.eheys || null, maa: isFinite(maa) ? maa : null, istuu: !!(o.istuu || (k.a && (k.a.istu > 0.5))) };   // ruudun suurin hahmo = Kullervo (ei varjo, ei mittaus)
       };
     });
     const i0 = Math.round(a.start * FPS), i1 = Math.round((a.end ?? duration) * FPS);
@@ -207,6 +210,24 @@ try {
       (ele.length ? '\n| kohtaus | aika | kesto (ruutua) | tarkistus | arvo | selite |\n|---|---|---|---|---|---|\n' + ele.map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + g.f + ' | ' + g.n + ' | ' + g.v + ' | ' + g.s + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
     md += '\n## Eheys\n\nLöytöjä: **' + eh.length + '** riviä (peräkkäiset ruudut yhdistetty). Tarkistukset: luun pituuden poikkeama yli 2 %, kyynärpään/polven väärä taipumissuunta, ranteen rajan ylitys, NaN, olkapää irti rungosta, kaukokyynärvarren syvyyden vaihto ruudussa, jossa se peittää runkoa/päätä.\n' +
       (eh.length ? '\n| kohtaus | aika | kesto (ruutua) | nivel | arvo | selite |\n|---|---|---|---|---|---|\n' + eh.map((g) => '| ' + g.k + ' | ' + g.tm.toFixed(2) + ' | ' + g.f + ' | ' + g.n + ' | ' + g.v + ' | ' + g.s + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
+    // LEIJUNTA (P69): kumpikaan kenkä ei koske maahan (alin piste yli 0,2 pään mittaa) yli 0,25 s. Hyppy, pyöräily ja istuminen voivat olla
+    // oikeita poikkeuksia: tuottaja/kriitikko tarkistaa jokaisen rivin, ja hyväksytty poikkeus kirjataan kohtauksen ankkuritaulukkoon.
+    const leij = []; { let g = null; for (let j = 0; j < R.length; j++) { const t = (i0 + j) / FPS, r = R[j];
+      const irti = r && r.maa != null && r.maa > 0.2;
+      if (irti) { if (!g) g = { k: kohtaus(t), t0: t, t1: t, m: r.maa }; else { g.t1 = t; g.m = Math.max(g.m, r.maa); } }
+      else if (g) { if (g.t1 - g.t0 >= 0.25) leij.push(g); g = null; } } if (g && g.t1 - g.t0 >= 0.25) leij.push(g); }
+    md += '\n## Leijunta\n\nLöytöjä: **' + leij.length + '** (kumpikaan kenkä ei maassa yli 0,25 s; arvo = suurin korkeus pään mittoina).\n' +
+      (leij.length ? '\n| kohtaus | alku | loppu | korkeus |\n|---|---|---|---|\n' + leij.map((g) => '| ' + g.k + ' | ' + g.t0.toFixed(2) + ' | ' + g.t1.toFixed(2) + ' | ' + g.m.toFixed(2) + ' |').join('\n') + '\n' : '\nEi löytöjä.\n');
+    // MITTAKAAVA (P69 "muuttuu jättiläiseksi"): hahmon pikselikoon muutos ilman leikkausta. Rivi = jakso, jossa koko muuttuu yli 15 % 2 s:ssa
+    // (kameran ajo voi selittää: kriitikko vertaa taustaan). Lisäksi kohtauksittain hahmon koko min–max.
+    const mk = []; { const W = Math.round(2 * FPS); for (let j = W; j < R.length; j++) { const A = R[j - W], B = R[j], t = (i0 + j) / FPS;
+      if (!A || !B) continue; let leik = false; for (let q = j - W + 1; q <= j; q++) if (raja((i0 + q) / FPS) || !R[q] || !R[q - 1] || Math.abs(R[q].H / R[q - 1].H - 1) > 0.2) { leik = true; break; }
+      if (leik) continue; const muutos = B.H / A.H - 1; if (Math.abs(muutos) > 0.15) { const g = mk[mk.length - 1];
+        if (g && t - g.t1 < 0.5 && g.k === kohtaus(t)) { g.t1 = t; if (Math.abs(muutos) > Math.abs(g.m)) g.m = muutos; } else mk.push({ k: kohtaus(t), t0: t - 2, t1: t, m: muutos }); } } }
+    const koot = nimet.map((kn) => { const hs = R.map((r, j) => (r && kohtaus((i0 + j) / FPS) === kn ? r.H * 7.5 : null)).filter((x) => x != null); return hs.length ? [kn, Math.min(...hs), Math.max(...hs)] : null; }).filter(Boolean);
+    md += '\n## Mittakaava\n\nKoon muutoksia ilman leikkausta (yli 15 % / 2 s): **' + mk.length + '**.\n' +
+      (mk.length ? '\n| kohtaus | alku | loppu | muutos |\n|---|---|---|---|\n' + mk.map((g) => '| ' + g.k + ' | ' + g.t0.toFixed(2) + ' | ' + g.t1.toFixed(2) + ' | ' + (100 * g.m).toFixed(0) + ' % |').join('\n') + '\n' : '\nEi löytöjä.\n') +
+      '\nHahmon korkeus px (min–max) kohtauksittain: ' + koot.map(([kn, a1, b1]) => kn + ' ' + a1.toFixed(0) + '–' + b1.toFixed(0)).join(' · ') + '\n';
     const out = path.resolve(ROOT, a.nykays);
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out + '.md', md.replace(/\\n/g, '\n'));

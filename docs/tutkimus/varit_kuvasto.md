@@ -141,7 +141,7 @@ Kaikki ovat maiseman yksityiskohtia, valoa tai sommittelua; ei uusia tapahtumia.
 
 Huom. taulukon rivit K08, K13, K14, K15, K19 ja K20 ovat tutkijan kuvitelmia konventioista, eivät todennettuja kortteja (epävarma). Yksikään ehdotus ei lisää punaista ennen K19:ää. Taulukon "tähän kaareutuu hieman" (K05) tarkoittaa: savu kallistuu hieman tuulen suuntaan.
 
-## Nikon lähettämät oikeat kortit (15.12.2026; tuottaja katsoi kuvat itse, 21 kpl; kuvia ei tallennettu, ei jäljennetä)
+## Nikon lähettämät oikeat kortit (15.12.2026; tuottaja katsoi kuvat itse, 21 kpl; kuvat palautettu 16.12. keskusteluhistoriasta: docs/references/kortit/kortti_01–21 (lähetysjärjestys, ei gitissä); ei jäljennetä)
 Nämä korvaavat yllä olevan osion epävarmat päätelmät siltä osin kuin ne ovat ristiriidassa: tämä on NÄHTYÄ.
 
 **Mitä korteissa oli** (numero = lähetysjärjestys):
