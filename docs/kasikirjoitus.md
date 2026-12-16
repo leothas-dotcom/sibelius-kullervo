@@ -1455,3 +1455,53 @@ Kunnossa: kävely portaille, jalat maassa, hahmo oven edessä ja portaiden pää
 Kunnossa: kortti otetaan povitaskusta (725,4–726,0, käsi menee takin sisään), kortti on polvella ja toinen käsi tukee sitä päältä kirjoittaessa, korttia pidetään luukun edessä ennen työntöä, lapsen ilmestyminen ja käden nosto, jalat maassa kävelyssä, loppufade. Läpikulkuja ei näkynyt.
 
 Epävarmaa: hiutale polvella jätetty pois päätöksen mukaan (tuottajan kohta 407). K21:n kävelysuunta on oikealle.
+
+## 9. Vedos 6: tuottajan linjaus (16.12.2026; SITOVA, VOITTAA §4, §6.3 ja §7 jos ne ovat ristiriidassa)
+Toimeksianto: `tuotanto.md` P64 (Nikon palaute vedoksesta 5b) ja P65. Syy: Kullervo "tekee random juttuja": puuhia, joita litteä sivukuvanukke ei osaa, on yritetty korjata kolme vedosta. Nyt ne karsitaan, ja tilalle tulee vähemmän tekoja, jotka on mietitty loppuun ja jotka osuvat musiikkiin.
+
+### 9.1 Mitä nukke tekee (koko elokuvan elevalikoima; muuta ei ole)
+| laji | sallittu (rigin toiminto) | mistä musiikin asiasta se ajetaan |
+|---|---|---|
+| kulku | kävely, raskas kahlaus hangessa, lyhyt juoksu, pyöräily (`kavely`, `pyoraily`) | yksi askel tai poljinkierros per `iskut`-isku; askelpituus = kuljettu matka; paino ja kumaruus tasosta (`orkesteri_aanekkyys`) |
+| lepo | seisoo (paino vaihtuu), istuu, polvi maassa, kyykky | asennon vaihto vain cuessa, vähintään 0,8 s |
+| pää ja kasvot | pään kääntö, katse ylös ja alas, kaikki ilmeet, laulu, huuto | melodia (`melodia_f0`, `fraasi_alku`) ohjaa katsetta; ilme vaihtuu 0,5–0,8 s ennen tekoa |
+| kädet | kortti taskusta ja taskuun (`korttiTaskuun`), tähystys, huuto, korva, kämmen ylös, puhallus, kädet levälle (kämmenet alas), nyrkit alhaalla, kämmen pintaan, kirves (K06), lämmittely kämmenet tulta päin (uusi rigiin) | yksi ele per fraasi tai cue; muuten kädet heiluvat kävelyn mukana eivätkä tee mitään |
+
+**Kielletty (poistetaan kuvasta, ei korjata):** kahden käden näpertely (pyyhe, tukan pesu, tulitikut, lampun otto repusta, huivin sitominen, lumen heitto), nousu pyörän satulaan ja siltä pois kuvassa, 180 asteen kääntyminen kuvassa (hän kulkee samaan suuntaan tai suunta vaihtuu leikkauksessa), putoaminen ja kiipeäminen, kantaminen ja latominen lähikuvassa, soutu lähi- tai puolikuvassa, eleet ilmaan ilman kohdetta (huitominen, nyökkäys pizzicatoihin, käsi lanteella seisominen). Jos teko vaatii kiellettyä, se tapahtuu leikkauksessa, esineen takana tai laajassa kuvassa, jossa hän on alle 12 % kuvan korkeudesta.
+
+### 9.2 Musiikin tapahtuma kuuluu maisemalle (jokaisella lajilla pysyvä vastaanottaja)
+| musiikissa | kuvassa (sama joka kohtauksessa, väri ja aine vuodenajan mukaan) |
+|---|---|
+| jousten nouseva ja laskeva linja | maaston ja veden ääriviiva: tie, rinne, kinos, aallonharja nousee ja laskee melodian mukana (`melodia_f0`, pehmeä) |
+| jousten tremolo | värinä yhdessä aineessa: kaisla, heinä, lehti, liekki, pyry |
+| lautaset (`lautaset`, mitataan) | yksi valon purkaus: auringonsillan kimallus leviää viuhkana, hanki välähtää harjanteella, revontulinauha leimahtaa; ei koko ruudun välähdystä |
+| triangeli (`triangeli`, mitataan) | pienet terävät valopisteet: kimalle vedessä, huurre, tähdet, jääkiteet ilmassa; yksi piste per lyönti |
+| pizzicatot, vuorottelevat (`pizz_vuoro`, mitataan) | kaksi vuorottelevaa paikkaa: rengas lähellä / rengas kaukana, pisara vasemmalla / oikealla; matala ja korkea ääni eri paikkaan |
+| patarumpu ja matala isku | paino maassa: jää paukahtaa, lumi putoaa oksalta, hänen askeleensa |
+| A-aksentti, subito | yksi tapahtuma yhdessä elementissä, joka kerta eri (ennallaan) |
+| käyrätorvi | hänen äänensä: laulu, huuto, hengityksen höyry |
+| puupuhallinsoolo | hänen kasvonsa: katse, ilme, pään kääntö |
+Aallot ja kimallus piirretään vain veteen: eivät saarten, laiturin eivätkä jään päälle. Jäällä jousten liike on tuulen ajamaa lunta (K14, K15), ei aaltoja.
+
+### 9.3 Kohtaukset: mitä muuttuu (muu säilyy)
+- **K01.** Aaltoviivat ja kimallus eivät kulje saarten läpi (saari peittää veden).
+- **K02.** Pyörä nojaa laiturin tolppaan koko ajan. Hän seisoo sen vieressä kortti kädessä ja katsoo veneen perään (pää seuraa venettä, klarinetti = katse); yksi tähystys; kortti povitaskuun (1c); `aksentti_A_002`: aalto lyö LAITURIN PÄÄHÄN vesirajassa ja roiske nousee siitä, hän hymyilee. Vasta lopussa molemmat kädet tankoon. Poistetaan: huitominen, repun ja pyörän räplääminen.
+- **K03.** Alkaa leikkauksella: hän ajaa jo (ei taluttamista, ei satulaan nousua). Hidas poljenta alussa, `aksentti_A_003`: nousee polkemaan seisten. Tien korkeus kameran edessä seuraa jousten melodiaa (nousee kun linja nousee, laskee kun laskee; pehmeä, ei nykäystä). Kädet irti vain `korkea_askel_005`:n jaksossa, kämmenet alas. Loppu: jarruttaa, jää satulaan jalka maassa ja katsoo järvelle. Ei pyörältä nousua.
+- **K04.** Hän istuu ikkunassa koko kohtauksen: kääntää kortin, nukahtaa, `aksentti_A_004` säpsähtää hereille, katsoo ulos. Ei nousua eikä kävelyä junassa. Pään liike inertialla (ei nykimistä). Loppu: laaja kuva, juna seisoo pienellä asemalla, heinä ja sähkölanka värisevät tremolosta.
+- **K05.** Hän kävelee laiturin päähän, istuu penkille ja laulaa (torvi = laulu, lähikuva kasvoista). Ei kasvojen eikä tukan pesua, ei pyyhkeellä kuivaamista. `subito_p_001`: talon ikkunaan syttyy valo; pöydällä leipä ja taiteltu pyyhe; hän vaikenee, katsoo niitä, panee kämmenen pyyhkeen päälle ja hymyilee ujosti. Lopussa katse halkopinoon.
+- **K06.** Hakkuu säilyy (pölkky halkeaa, varsi katkeaa). Pino: hän panee kämmenen pinoon ottaakseen halon, ja pino sortuu cuessa (hän koskee siihen). Vene vain LAAJASSA kuvassa: hän istuu veneessä ja soutaa, vene liikkuu vain vedosta (sysäys per veto, liuku hidastuu); airot ovat kiinteitä esineitä hankaimissa eivätkä muuta muotoaan. `aksentti_A_008`: hankain pettää ja airo jää kellumaan kokonaisena; `009–010`: toinen airo katkeaa kahdeksi palaksi, jotka kelluvat; `011–012`: vene ajelehtii tuulen mukana takaisin rantaan, hän istuu. Rannassa polvi maassa palojen ääressä. Ei kävelyä vedessä, ei lentäviä veneen osia.
+- **K07.** Huuto alkaa siitä, mistä triangeli alkaa (mitattu cue). Porot: päät nousevat aksenteissa yksi kerrallaan, tokka liikkuu jousten mukana ja kävelee lopussa harjanteen yli (ei katoa). Yksi valolaikku tunturin kyljessä raskaan pilven alla, sammuu `pudotus_002`:ssa. Ei käsi lanteella seisomista: kortti esiin vasta lopussa.
+- **K08.** Yksi valo: kuu. Kaikki varjot (hän, kivet, puut, kortti) lankeavat kuusta poispäin ja taipuvat rinteen mukaan. Kortti on koko ajan samankokoinen hahmoon nähden kuin muissa kohtauksissa. Pizzicatot kuuluvat kortille (hypähtää maassa), eivät hänen päälleen: ei nyökkäyksiä. Hän kulkee kortin perässä, polvistuu kerran ja ottaa sen lopussa.
+- **K09.** Runko ei murru (musiikissa ei ole sitä vastaavaa tapahtumaa). Hän kulkee keilan kanssa, pysähtyy, kuuntelee (käsi korvalle), pöllö lähtee `aksentti_A_026`:ssa; lopussa lamppu himmenee. Lamppu on päässä alusta asti (ottoa ei näytetä).
+- **K10.** Ei putoamista suonsilmään (pallo pois). Lankut reagoivat askeleeseen cueissa (keikahtaa, painuu, vesi nousee raosta); viimeisessä lankku painuu nilkkaa myöten ja hän astuu yli seuraavalle. Kädet levälle vain keikahduksissa, muuten kävelyn mukana.
+- **K11.** Hän tulee kävellen kotiin päin, istuu penkille, nousee kun valot näkyvät, auto ajaa ohi (`aksentti_A_033`), pää seuraa autoa, hän jatkaa kävellen SAMAAN suuntaan. Ei kääntymistä.
+- **K12.** Joutsenet oikeassa koossa (laulujoutsen noin 1,5 m; hän 1,8 m; kaukana pienempiä). Triangeli: kimallepisteet auringonsillassa, yksi per lyönti. Lautaset: kimallus leviää viuhkana auringonsillasta JA yksi joutsen nousee siivilleen samalla iskulla. Taivas lämmin persikka (C-duuri; ei punaista). Joutsenten ja auringon peilikuva vedessä.
+- **K13.** Vuorottelevat pizzicatot näkyvät selvästi: matala ääni = rengas lähellä rantaa, korkea = rengas kauempana (kaksi paikkaa vuorotellen, renkaat isoja ja hitaita). Hiutale kämmenellä ja puhallus säilyvät.
+- **K14.** Jäällä ei aaltoviivoja: jousten liike on tuulen ajamia lumijuovia jään pinnassa. Jään ja lumen sävyt siniseen ja roosaan, matala aurinko saaren männyn vieressä.
+- **K15.** Raskas askel per isku, kumaruus kasvaa tason mukana. Yksi kaatuminen polvelle (`aksentti_A_044`) ja yksi nousu (`aksentti_A_045`), ei muuta polvi–seiso-vaihtelua. Vastarannan lämmin valo selvemmin.
+- **K16.** Puuteline seisoo hangessa (jalat lumessa, kontaktivarjo, lunta päällä). Sisällä: hän on polvi maassa kiukaan luukun edessä, pesässä kytee. Torvi = hänen puhalluksensa pesään: liekki kasvaa fraasin mukana ja painuu fermaateissa (`fermaatti_029–031`). `ritardando_007`:n jälkeen tuli syttyy, valo kasvoille, ja hän lämmittelee KÄMMENET TULTA PÄIN. Ei tulitikkuja, ei halkojen latomista käsin, ei huivin räpläystä. Ikkunasta kultainen valo hangelle, savu piipusta. Lopussa hän astuu ulos.
+- **K17.** Raskaat askeleet säilyvät ja niitä on koko nousu. Ei kyykkyä käsi otsalla myrskyssä, ei nyrkkiä koholla laella: `t13`:ssa tähystys kaupungin valoihin, sitten kortti esiin. Lautaset ja `aksentti_A_046–049`: lumilippa repeää eri kohdasta joka iskulla. Kädet eivät huido: kävelyn heilunta, kämmenet reittä kohti.
+- **K18.** Kortin talo on AINOA pimeä: ei kynttilöitä, ei savua piipusta, portailla koskematon lumi, muissa taloissa valot, savu ja jäljet. Ovea ei suljeta hänen edestään: `aksentti_A_051` = lumi valuu pimeän talon räystäältä, kun hän pysähtyy sen eteen. Hän vertaa korttia taloon, nousee portaat, kämmen oveen (`aksentti_A_052`), ei vastausta; hiljaisuuksissa höyry pysähtyy; hän istuu portaalle. Postiluukku oikeassa koossa (noin 25 cm) oven keskellä vyötärön korkeudella. Jalat eivät liu'u: jokainen siirtymä on askel.
+- **K19.** Ei lumen heittoa, ei nyrkkiä aitaan, ei vaaleanpunaisia palloja. Hän nousee portaalta hitaasti (augmentoitu teema), kävelee keskelle katua, seisoo leveästi nyrkit alhaalla kasvot ylös; huuto osan huipussa (mitattu `huiput`, fff). Joka aksentilla eri revontulinauha leimahtaa; lippu, lumi katolla ja liekit ennallaan.
+- **K20, K21.** Ennallaan (hyväksytty perusta). K21: postiluukku samaa kokoa kuin K18:ssa.
+- **Kaikki kohtaukset.** Nenä näkyy joka pään kulmassa (rigi). Maisemaan yksi parannus Nikon korteista (`docs/tutkimus/varit_kuvasto.md`, taulukko "Vertailu meidän kuviimme"): peilikuva tyynessä vedessä, etualan kehys, yksi valon tapahtuma, lumi sinistä ja roosaa.

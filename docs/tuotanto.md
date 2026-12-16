@@ -1819,3 +1819,91 @@ Erä 3 (16.12.2026): kaikki §8:n KÄSI-rivit, yksi rakentaja per kohtaus, tuott
 - Ei korjattu: K01 hihat ja käsi (`kortti_esine.js`, ei rigi); K07 163–165,5 käsi ei työnnä polvesta; K12 357–364 haamukädet liike-epäterävyydessä; K21 727–731 kirjoituskäden sormet nippuna.
 - Osittain: K02 16,4–19,4 ja 25,3–28,8; K03 61,4 (ja kädet irti: yhä leveästi sivuilla); K05 113,8 (käännös kotiin puuttuu); K06 160,8; K07 183–187; K10 274–296 (sama asento 22 s); K15 470; K17 575–580; K19 677–681; K20 720; K21 726,8 ja 759,6.
 - Tarkastamatta liikkeenä: kaikki. Vedos 5b renderöidään tämän jälkeen.
+
+### P64 (Niko 16.12.2026 klo 10.39, sanatarkasti; palaute vedoksesta 5b, annettu Claude-keskustelussa tiedostosta `kullervo1_vedos5b_whatsapp.mp4`, lähde `runs/vedos1/kullervo1_vedos5b_palaute.md`)
+> Yleisesti tunnelma on mielestäni hyvä, mutta siellä on vielä paljon asioita, mitkä ei reagoi musiikkiin. 
+>
+> Käyn ne läpi nyt kohtausjärjestyksessä.
+>
+> Alussa aallot menee saarien läpi?
+>
+> Kullervon kädet nykivät, irti pyörästä, repusta, mitä hän tekee? Ja veden roiskaisu ei mitenkään korreloi musiikkiin? Mihin sen piti osua?
+>
+> Kullervon askeleet eivät mene oikeassa ajassa, kun hän kävelee pyörän kanssa. Hän myös nousee pyörän läpi satulalle? Voiko tälle tehdä jotain ilman että menee koomiseksi?
+>
+> Toivoin jo aikaisemmin, että maaston muodot paremmin noudattavat jousten laskevia ja nousevia linjoja.
+>
+> Junakohtaus on lopussa aivan rikki. Junakohtauksessa kullervon pää nykii oudosti?
+>
+> Mieti, ehtiikö tuossa laulukohtauksesa oikeasti pestä tukan? Tulee kiire.
+>
+> Pyyhkeen kuivaus on aivan rikki. Se ei toimi ollenkaan. On jostain syystä eri käsirigi? Tämän kielsin jo usamman kerran.
+>
+> Kullervo käyttää "voimaa" eli ei koske ollenkaan puihin, jotka tippuu.
+>
+> Miten vene oikein käyttäytyy? Mitä järkeä?
+>
+> Miten airot muuttuvat ilmassa? Miten niiden olisi tarkoitus reagoida?
+>
+> syyskohtauksessa porot ei oikein reagoi musiikkiin, häviävät lopussa oudosti?
+>
+> Huuto ei asetu oikein musiikin "huuto" kohtaan. Pitiäisikö olla silloin kun triangeli aloittaa?
+>
+> Yleisesti musiikin tapahtumat ei korreloi kuvaan.
+>
+> Kirjeen koko ei vieläkään ole yö-kohtauksessa.
+>
+> varjot puuttuvat yökohtauksessa. Laske miten ne pitäisi mennä mäkeen.
+>
+> Miksi yökohtauksessa on kaksi valoa? Mitä se tarkoittaa? 
+>
+> Kullervo nykii oudosti yökohtauksessa, nyökkii pizzikatojen mukana ikäänkuin saisi kohtauksen?
+>
+> miksi puu hajoaa, ei musiikissa tapahdu mitään siihen viittaavaa?
+>
+> Onko värit oikein sävellajeihin?
+>
+> Oletko ottanut niitä postikortteja ollenkaan mukaan, mitä laitoin?
+>
+> suon silmään tippuminen on rikki, tulee joku pallo kullervon ympärille?
+>
+> Kääntyminen bussipysäkillä ei toimi oikein.
+>
+> Eikö voisi kävellä vaan samaan suuntaan, jos ei onnistu kääntyminen?
+>
+> Triangeli aloittaa soittaa joutsenkohtauksessa - ei näy mitenkään!
+>
+> Yleisestikin useat musiikin quet puuttuu täysin! Lautaset! Ei näy mitenkään?
+>
+> Joutsenet ovat jättiläiskokoisia.
+>
+> Jousten epätahtiset pizz-äänet, ei näy mitenkään? Siinä on nyt joku sellainen vuorotteleva ääni, kuulet kuinka ne vuorottelee?
+>
+> aallot taas menee talvi jään läpi?? JÄÄN LÄPI AALLOT??? Olisiko ne tuuli paremminkin?
+>
+> Kasvon muodot ei näy kaikissa kulmissa oikein, nenä katoaa?
+>
+> Ukolla on edelleen koomisia asentoja? 
+>
+> Puuteline ei ole maastossa oikein saunakohtauksessa
+>
+> Musiikki ei ole oikeassa tahdissa eleisiin nähden saunassa, lämmittelyssä kämmenet pitää olla käännetty tulta päin, ei poispäin, jos hän lämmittelee? Mitä hän tekee tässä kohtauksessa?
+>
+> Raskaat askeleet lumessa hyvät, sopii musiikkiin. Tällaista enemmän! Miten askel, ele, ilme, sopii paremmin musiikkiin?
+>
+> Kämmenet väärin päin kävelykohtauksessa. Mitä nuo kädet huitovat? Miksi ne huitoo?  Nyt osui lautasten isku oikein, kuulet siis ne? Miksi aikaisemmin ne on puuttunut?
+>
+> Pitääkö jotenkin paremmin selittää, miksi Kullervo ei päässyt sisään? Ovi vaan laitetaan hänen edessään kiinni? Miksi?
+>
+> Postilaatikko on liian iso, ja väärässä paikassa oven nähden? Mihin oveen hän yrittää sisään? Hän liukuu massa? Liikkumatta?
+>
+> Huuto ei osu oikeaan paikkaan jälleen? Hän heittää lunta käsistään? Mistä se tulee?
+>
+> Nämä on siis vain esimerkkejä, millä tarkkuudella sinun pitäisi katsoa näitä kohtauksia. Jokaisessa kohtauksessa on varmasti useampi tällainen asia. 
+>
+> Eli nyt uudelleen katsot sen taustamateriaalin, käsikirjoituksen. Korjaa nämä asiat ainakin, tai sitten kirjoita uudelleen kohtaukset, niiden postikorttien mukaan. Mitä mieltä?
+
+### P65 (Niko 16.12.2026 ilta, sanatarkasti)
+> "Tarkista cloud istunnon palautteet sibeilus-kullervosta, sekä aikaisemmin annetut palautteet, postikortit. Tehdään nyt uusi versio, johon kaikki palautteet on korjattu, taustat on päivitetty, ja käsikirjoituksessa olevat asiat näkyy. Nyt tällä hetkellä kullervo tekee random juttuja, jotka ei ole järkeviä kokonaisuudessa. Eli ota vähän aikaa sellainen tuottajan hattu, ja katso koko teosta ylävinkkelistä. Mitä asioita voidaan ylipäänsä järkevästi toteuttaa tällä paperinukella, ja sitten tee sen perusteella päätöksiä. Työskentele itsenäisesti, kunnes kaikki palautteet on korjattu, ja postikorteista, taustatutkimuksesta tulleet teemat on selvästi esillä, kullervo ei ole koominen vaan tarkkaan harkittu hahmo."
+
+**Tuottajan katselu ja päätös (16.12.2026).** Katsoin vedos 5b:n kokonaan ruutu 2 s välein (`runs/kortti/v6/katsaus/a_01…09.jpg`) P64:n rinnalla. Havainto: kaikki, mistä Niko on kiittänyt (maisemat, ilmeet, pään kääntö, pyöräily, raskaat askeleet hangessa, huuto, laajat kuvat joissa hän on pieni), on nuken vahvuutta: kävely, asento, katse, kasvot. Lähes kaikki, mistä hän on moittinut kolmessa vedoksessa peräkkäin (pyyhe, tukanpesu, airot, halot, tikut, lamppu, satulaan nousu, kääntyminen, suohon putoaminen, lumen heitto, kiipeäminen), on kahden käden hienomotoriikkaa tai koko vartalon kiertoa, jota litteä sivukuvanukke ei osaa. Niitä on yritetty korjata eleen tasolla jo P27:stä asti. Päätös: ne karsitaan käsikirjoituksesta, ja musiikin tapahtumat (lautaset, triangeli, pizzicatot, jousten linjat) viedään ensisijaisesti MAISEMAAN ja hänen askeleeseensa, katseeseensa ja ilmeeseensä. Linjaus kokonaisena: `docs/kasikirjoitus.md` §9 (sitova, voittaa §4 ja §7). Sävellajivärit: dokumentoitua (toissijaisesti) on vain C punainen, D keltainen, F vihreä (kuunteluopas §4); meillä toteutuu F-duuri = vihreä (K20). K12 on C-duurissa mutta ei punainen, koska punainen on säästetty K19:ään (tyyli §3.6): pidetään, K12:n taivas lämpimäksi persikaksi. Muille sävellajeille ei ole lähdettä, joten niitä ei väitetä.
