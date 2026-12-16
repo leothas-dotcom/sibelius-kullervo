@@ -547,6 +547,13 @@ function kasi3D(b, puoli, G, f3, n3, e) {
   const wp = (b['ik' + puoli] || [0, 0, 0, 0])[3];
   b['ik' + puoli] = wp > 0 ? (() => { const kk = luuranko(b)['k' + puoli]; const Wm = lerp2(kk.W, W, e); return [Wm[0], Wm[1], kulmaA(f2), 1]; })() : [W[0], W[1], kulmaA(f2), e];
 }
+// Kasvoele määrää pään asennon MAAILMASSA (selkä + kaula + pää yhteensä), ei lisäystä pohjaan: kumarassa, polvillaan tai kämmentään katsovassa pohjassa
+// kasvot nousevat samaan asentoon kuin seisten, jolloin 'suun edessä' on suun edessä eikä rinnalla (P63: K13:n puhallus jäi rinnalle, koska pää oli jo 62 astetta kumarassa).
+const paaYht = (b) => (b.s1 || 0) + (b.s2 || 0) + (b.kaula || 0) + (b.paa || 0);
+function paaMaailmaan(b, yht0, tavoite, e) {
+  const d = lerp(yht0, tavoite, e) - paaYht(b);
+  b.kaula = clamp((b.kaula || 0) + 0.4 * d, -14, 28); b.paa = clamp((b.paa || 0) + (lerp(yht0, tavoite, e) - paaYht(b)), -32, 42);
+}
 const puoliP = (p) => (p.kasi === 'T' ? 'T' : 'E');
 const toinenP = (s) => (s === 'E' ? 'T' : 'E');
 const pohjaB = (p, oletus) => A({ ...(p.pohja || oletus) });
@@ -559,8 +566,8 @@ function kasiSilmille(v = 1, p = {}) {
   // Tähystää (Niko P56–P59): katsoo kauas, silmät eivät peity. OIKEA käsi (lähikäsi) poikittain otsan edessä KULMAKARVAN korkeudella: kämmen ALAS, sormet yhdessä ja suorina,
   // SORMET OSOITTAVAT SIVULLE (toista ohimoa kohti, katsojasta poispäin), etusormen syrjä kulmakarvoja vasten. Kyynärpää sivulla koholla (käsivarsi lyhenee katsojaa kohti).
   const d = p.dbg || {};
-  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo);
-  b.paa += -3 * e; b.kaula += 3 * e; b.s1 += 3 * e; b.s2 += 5 * e;
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo), y0 = paaYht(b);
+  b.s1 += 3 * e; b.s2 += 5 * e; paaMaailmaan(b, y0, d.yht ?? 24, e);
   b.lyhE = lerp(b.lyhE || 0, d.lyh ?? 0.3, e); b.lyhKE = lerp(b.lyhKE || 0, d.lyhK ?? 0.3, e);
   kasiMuoto(b, 'E', d.muoto ?? 5, e, 0, 0);
   const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
@@ -573,8 +580,8 @@ function kasiKorvalle(v = 1, p = {}) {
   // Kuunteleva ihminen kääntää korvan ääntä kohti ja kallistaa päätä; käsi on kuppina korvan TAKANA, sormet ylös, kyynärpää sivulla (olkavarsi lyhenee).
   // Sivukuvassa näkyvä korva on lähikäden puolella: ele tehdään lähikädellä, kyynärvarsi nousee niskan takaa eikä peitä kasvoja.
   const d = p.dbg || {};
-  const e = pehmea(v), s = 'E', b = pohjaB(p, ASENNOT.seisoo);
-  b.kallistus += (d.kal ?? -2) * e; b.paa += (d.paa ?? 8) * e; b.kaula += (d.kaula ?? 4) * e; b.s2 += (d.s2 ?? 4) * e;
+  const e = pehmea(v), s = 'E', b = pohjaB(p, ASENNOT.seisoo), y0 = paaYht(b);
+  b.kallistus += (d.kal ?? -2) * e; b.s2 += (d.s2 ?? 4) * e; paaMaailmaan(b, y0, d.yht ?? 32, e);
   b.lyhE = lerp(b.lyhE || 0, d.lyh ?? 0.45, e);
   // Käden asento kasvoihin nähden (P58): kämmen ETEEN ääntä kohti, sormet ylös ja hieman ulos, käsi kuppina; pikkusormen syrjä päätä vasten korvan takana, korva jää kämmenen eteen.
   kasiMuoto(b, s, d.muoto ?? 3, e, 0, 0);
@@ -589,18 +596,18 @@ function kadetSuulle(v = 1, p = {}) {
   // torvi (huuto): kaukokäsi kuppina suun vieressä, sormet eteen-ylös, kyynärpää sivulla (lyhenee); lähikäsi sama pään takana (ei näy kuin sormet) -> ei kahta pystyä kättä (rukous).
   // puhallus: molemmat kädet kuppina yhdessä suun edessä-alla, kyynärpäät alhaalla rintaa vasten, pää kumartuu käsiin.
   const d = p.dbg || {};
-  const e = pehmea(v), puhallus = !!p.puhallus && !p.torvi, b = pohjaB(p, ASENNOT.seisoo);
+  const e = pehmea(v), puhallus = !!p.puhallus && !p.torvi, b = pohjaB(p, ASENNOT.seisoo), y0 = paaYht(b);
   if (puhallus && !p.lammitys) {
     // puhaltaa jotain kämmeneltä (hiutale): yksi käsi avoinna ja litteänä suun edessä, kämmen ylös, sormet eteenpäin sinne, minne puhalletaan (Niko P56);
     // ranne leuan edessä, kyynärpää alhaalla koukussa, pää kumartuu hieman kämmenen puoleen.
-    b.paa += (d.pp ?? 8) * e; b.kaula += (d.pk ?? 6) * e; b.s2 += 4 * e;
+    b.s2 += 4 * e; paaMaailmaan(b, y0, d.yht ?? 34, e);
     kasiMuoto(b, 'E', d.muoto ?? 4.7, e, 0, 0);
     const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
     kasi3D(b, 'E', add(P.suu, add(mul(P.hf, d.f ?? 0.5), mul(P.hu, d.u ?? -0.22))), K.v(1, d.fu ?? 0.05, d.fr ?? -0.2), [0, 1, d.nz ?? 0.7], e);   // kämmen ylös (hieman katsojaan päin kallellaan, jotta kämmen näkyy), sormet eteen
     return b;
   }
   if (puhallus) {
-    b.paa += (d.pp ?? 10) * e; b.kaula += (d.pk ?? 8) * e; b.s1 += 4 * e; b.s2 += (d.s2 ?? 12) * e;
+    b.s1 += 4 * e; b.s2 += (d.s2 ?? 12) * e; paaMaailmaan(b, y0, d.yht ?? 50, e);
     kasiMuoto(b, 'E', d.muoto ?? 2.5, e, 0, 0); kasiMuoto(b, 'T', d.muoto ?? 2.5, e, 0, 0);
     b.zT = lerp(b.zT ?? 0, 1, e);
     b.lyhE = lerp(b.lyhE || 0, d.lyhE ?? 0.4, e); b.lyhT = lerp(b.lyhT || 0, d.lyhT ?? 0.4, e);
@@ -616,7 +623,7 @@ function kadetSuulle(v = 1, p = {}) {
   }
   // huuto (Niko P57–P58): kädet KUPISSA suun edessä, kämmenten kannat vastakkain leuan edessä; kämmenet aukeavat eteen ja sivuille suppiloksi suun ympärille.
   // Kummankin käden sormet osoittavat ylös-eteen-ulos, kämmen sisäänpäin toista kättä ja suuta kohti; sormet hieman kaarella. Kyynärpäät alhaalla rinnan edessä lähekkäin.
-  b.paa += (d.pt ?? -6) * e; b.kaula += (d.ka ?? -3) * e; b.s2 += -2 * e;
+  b.s2 += -2 * e; paaMaailmaan(b, y0, d.yht ?? 5, e);
   kasiMuoto(b, 'E', d.muoto ?? 2.6, e, 0, 0); kasiMuoto(b, 'T', d.muoto ?? 2.6, e, 0, 0); b.zT = lerp(b.zT ?? 0, 1, e);
   b.lyhE = lerp(b.lyhE || 0, d.lyhE ?? 0.3, e); b.lyhT = lerp(b.lyhT || 0, d.lyhT ?? 0.3, e);
   const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
