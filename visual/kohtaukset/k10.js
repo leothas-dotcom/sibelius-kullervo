@@ -56,7 +56,7 @@ const STEP = ASKEL / 2;                                  // yksi askel (u-yksikk
 const PAA = HK / 7.5;                                    // pään mitta
 const ZOOM = { laaja: 1.35, kulku: 2.1, puoli: 3.8, matala: 3.4, ponnistus: 5.0, loppu: 4.0 };   // jalat tai kädet aina rajauksessa (Niko 7.12.)
 const POLKU = [[-2600, 0.50], [420, 1.05], [640, 1.3], [820, 2.0], [1000, 3.5], [1180, 6], [1350, 10], [1500, 17]];   // kulkee vinosti syvyyteen: lankut kapenevat
-const TYYPIT = ['halkeaa', 'keikahtaa', 'uppoaa', 'ponnahtaa', 'katkeaa', 'kelluu'];
+const TYYPIT = ['halkeaa', 'keikahtaa', 'uppoaa', 'ponnahtaa', 'katkeaa', 'uppoaa'];   // 6. lankku painuu nilkkaa myöten (ei putoamista)
 const HORJ = [-0.8, 1, 0.7, -1, 0.9, -0.6];              // horjahduksen suunta (+ eteen) lankun tavan mukaan
 const ENN = { 4: 0.2, 5: 0.15 };                         // iskun ennakko: katkeava (5.) ja hajoava (6.) lankku alkaa antaa myöden niin, että murtuma näkyy iskun hetkellä
 const SYVYYS = 1.9;                                      // putoaminen polviin: päämittoja
@@ -117,17 +117,19 @@ function valmistele(S) {
   ff.push(...valissa(ferm[2].loppu, ferm[3].alku), ferm[3].loppu);
   ff.push(...valissa(ferm[3].loppu, sf[3], 0.45).filter((x) => x < sf[3] - 0.45), sf[3]);
   ff.push(...valissa(sf[3], ferm[4].alku), sf[4]);
+  ff.push(...valissa(sf[4], sf[5]), sf[5]);   // ei putoamista: askel per isku loppuun asti, sf[5] = lankku painuu hänen alleen
+  const tasoitus = iskut.filter((x) => x > sf[5] + 0.3)[0];
+  ff.push(tasoitus);                           // viimeinen askel kuivalle lankulle (jatkuu K11:een)
   const holdPer = new Map([[sf[1], ferm[0]], [sf[2], ferm[1]], [ferm[2].loppu, ferm[2]], [ferm[3].loppu, ferm[3]], [sf[4], ferm[4]]]);
   const idx = (t) => ff.indexOf(t);
   const z = sf.map((t) => idx(t));          // z[i] = askelindeksi jossa subito i laskeutuu (i = 0..4); 5 asetetaan alla
   const z4 = z[4];
-  const zEnd = z4 + 3.9;                    // viimeinen askel lankulle 6
-  z[5] = zEnd;
+  z[5] = idx(sf[5]);
+  const zEnd = z[5];                        // askel lankulle 6 iskulle subito_f_017
 
-  // ---- vetäisyt suosta ----
-  const jalkeen = iskut.filter((x) => x > ferm[4].loppu + 0.3 && x < sf[5] - 0.05);   // 298.42 299.10 299.76 300.40 301.10
-  const hv = jalkeen.slice(0, 3), bTasku = jalkeen[3], bKortti = jalkeen[4];
-  const tasoitus = iskut.filter((x) => x > sf[5] + 0.3)[0];
+  // käsi povitaskulle ennen viimeistä lankkua (iskut 298.42 299.10 299.76 300.40 301.10: neljäs = 300.40)
+  const jalkeen = iskut.filter((x) => x > ferm[4].loppu + 0.3 && x < sf[5] - 0.05);
+  const bTasku = jalkeen[3];
 
   // askelprofiili: s 0..1 askeleen sisällä; pitoaskel (fermaatti): jalka nousee ilmaan, pysyy, laskeutuu cuelle
   const askelS = (j, t) => {
@@ -174,7 +176,7 @@ function valmistele(S) {
   // u = U0 + z * STEP; U0 niin, että viimeinen askel päättyy suoran osuuden loppupuolelle
   const U0 = 2700 - zEnd * STEP;
   const uz = (zz) => U0 + zz * STEP;
-  const petta = [[z[0] - 2.0, z[0] + 0.5], [z[0] + 0.5, z[0] + 3.5], [z[2] - 1.5, z[2] + 1.5], [z[3] - 0.5, z[3] + 2.5], [z[4] - 1.5, z[4] + 1.5], [z4 + 1.5, z4 + 3.2]];
+  const petta = [[z[0] - 2.0, z[0] + 0.5], [z[0] + 0.5, z[0] + 3.5], [z[2] - 1.5, z[2] + 1.5], [z[3] - 0.5, z[3] + 2.5], [z4 - 0.25, z4 + 2.75], [zEnd - 1.5, zEnd + 0.5]];
   const lankut = petta.map(([a, b], i) => ({ a: uz(a), b: uz(b), i }));
   const taytto = (a, b) => { const n = Math.max(1, Math.round((b - a) / 3)), w = (b - a) / n; for (let k = 0; k < n; k++) lankut.push({ a: uz(a + k * w), b: uz(a + (k + 1) * w), i: -1 }); };
   taytto(-10, petta[0][0]);
@@ -182,11 +184,8 @@ function valmistele(S) {
   taytto(petta[5][1], (PL.pituus - 40 - U0) / STEP);
   lankut.sort((p, q) => p.a - q.a);
 
-  // ---- ankkurit kameralle ja ponnistukselle ----
-  const tPonn0 = ferm[4].loppu, tPonn1 = (hv[2] ?? sf[4] + 2) + 0.3;
-
-  const V = { tA, tLoppu, tIn, sf, ferm, fe, G, ff, askelS, askelHaku, holdPer, z, z4, zEnd, hv, bTasku, bKortti, tasoitus, urku, urkuV, pidetty, viive, jouset, puhaltimet, torvet, vasket, lauluSoi, gasp,
-    horj, tuuliV, vaihe, tuuliH, ost, lankut, U0, uz, matalaAskel, iskut, tPonn0, tPonn1 };
+  const V = { tA, tLoppu, tIn, sf, ferm, fe, G, ff, askelS, askelHaku, holdPer, z, z4, zEnd, bTasku, tasoitus, urku, urkuV, pidetty, viive, jouset, puhaltimet, torvet, vasket, lauluSoi, gasp,
+    horj, tuuliV, vaihe, tuuliH, ost, lankut, U0, uz, matalaAskel, iskut };
   V.H = (t) => hahmoTila(S, V, t);
   return V;
 }
@@ -195,111 +194,49 @@ function valmistele(S) {
 // Hahmon tila ajan funktiona: paikka, asento, upotus, kortti
 // ---------------------------------------------------------------------------------------------------------------------------
 function hahmoTila(S, V, t) {
-  const { ff, sf, ferm, z4, zEnd, hv } = V;
-  const kad = clamp(0.4 + 0.6 * Math.max(V.pidetty(t), V.ost(t) * 0.9, V.fe(t) * 0.8), 0, 1);
+  const { ff, sf } = V;
+  // kädet levälle (kämmenet alas) VAIN subito_f_012–017: nousu alkaa cuessa (0,35 s), pito noin 1,1 s, lasku rauhassa 1,0 s; muuten kädet kävelyn mukana
+  const levalle = sf.reduce((m, ts) => Math.max(m, smooth(ts, ts + 0.35, t) * (1 - smooth(ts + 1.4, ts + 2.4, t))), 0);
   const paino0 = V.vasket(t);
   const kal = clamp(V.horj.paikka(t) * 0.55, -1, 1);
-  const tp0 = TOIMINNOT.tasapaino(kad, { kallistus: 0 }), tp = TOIMINNOT.tasapaino(kad, { kallistus: kal });
-  const lisaa = (k, a) => ({ lx: a.lx + tp.lx - tp0.lx, lk: a.lk + tp.lk - tp0.lk, s1: a.s1 + tp.s1 - tp0.s1, s2: a.s2 + tp.s2 - tp0.s2, kaula: a.kaula + tp.kaula - tp0.kaula, paa: a.paa + tp.paa - tp0.paa, kallistus: tp.kallistus });
+  const tp1 = TOIMINNOT.tasapaino(1, { kallistus: kal }), tp10 = TOIMINNOT.tasapaino(1, { kallistus: 0 });
+  const lisaa = (a) => ({ lx: a.lx + tp1.lx - tp10.lx, lk: a.lk + tp1.lk - tp10.lk, s1: a.s1 + tp1.s1 - tp10.s1, s2: a.s2 + tp1.s2 - tp10.s2, kaula: a.kaula + tp1.kaula - tp10.kaula, paa: a.paa + tp1.paa - tp10.paa, kallistus: tp1.kallistus });
   // punnitus: kyynärpäät joustavat ja ranteet seuraavat tasapainoa (tuuliV = jouset + äänekkyys, horj = subito-impulssit, paino = vaskien paino); vastakkaisvaiheessa
   const pun = clamp(0.6 * V.tuuliV.paikka(t) + 0.8 * kal, -1, 1);
   const kasivarret = {
-    vE: [tp.vE[0], tp.vE[1] + 10 + 9 * pun + 6 * paino0, tp.vE[2] + 7 * pun], vT: [tp.vT[0], tp.vT[1] + 12 - 9 * pun + 6 * paino0, tp.vT[2] - 7 * pun],
-    kE: tp.kE, kT: tp.kT, olat: tp.olat };
-  const paino = paino0;
-  const fall = (tau) => (tau <= 0 ? 0 : 1 - Math.exp(-tau / 0.14) * (1 + tau / 0.14));
-  const t4 = sf[4] - 0.1;   // putoaminen alkaa hieman ennen iskua: murtuma on näkyvissä iskun hetkellä
+    vE: [tp1.vE[0], tp1.vE[1] + 10 + 9 * pun + 6 * paino0, tp1.vE[2] + 7 * pun], vT: [tp1.vT[0], tp1.vT[1] + 12 - 9 * pun + 6 * paino0, tp1.vT[2] - 7 * pun],
+    kE: tp1.kE, kT: tp1.kT, olat: tp1.olat, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
 
-  let zz, v, a, sink = 0, headH = 6.7, kortti = 0, kortinKuluma = 0, hover = 0, vaihe_ = 'kavely', kneel = 0, effort = 0;
-  // vetäisyt: nousu 0.55 s ennen iskua, regrasp iskun jälkeen
-  const pk = hv.map((b) => smooth(b - 0.55, b, t));
-  const rg = hv.map((b, k) => (k < 2 ? smooth(b + 0.1, b + 0.4, t) : 0));
-  const heaveP = pk.reduce((s, p) => s + p, 0) / 3;
-  const ponn = Math.max(...hv.map((b) => smooth(b - 0.5, b, t) * (1 - smooth(b, b + 0.45, t))), 0);
-
-  if (t < t4) {
-    // ---- kävely / tasapainoilu lankuilla ----
-    const j = V.askelHaku(t), as = V.askelS(j, t);
-    zz = t <= ff[0] ? 0 : j + as.s;
-    v = zz / 2;
-    const kav = kavely(v);
-    a = { ...kav, ...kasivarret, ...lisaa(0, kav) };
-    a.ly -= 0.14 * paino;
-    // pitoaskel: varvas koettaa seuraavaa lankkua (kaksi kosketusta fermaatin kestosta)
-    if (as.hold > 0 && as.ferm) {
-      const f = as.ferm, lo = as.tR, hi = as.tD, tap = (c) => { const x = (t - (lo + c * (hi - lo))) / 0.16; return Math.exp(-x * x); };
-      const dip = clamp(Math.max(tap(0.3), tap(0.68)), 0, 1) * as.hold;
-      const sw = j % 2 === 0 ? 'jT' : 'jE';
-      a[sw] = sekoitaAsento({ j: sekoitaAsento({ j: a[sw] }, { j: [1.2, 1.0, 6] }, 0.85 * as.hold).j }, { j: [1.1, 0.5, 34] }, dip).j;
-      hover = as.hold;
-    }
-  } else {
-    // ---- putoaminen suohon ja ylösveto (t >= subito_f_016) ----
-    const tau = t - t4;
-    const d0 = SYVYYS * fall(tau);
-    const dd = [0.5, 0.6, 0.8];
-    let d = d0;
-    for (let k = 0; k < 3; k++) {
-      d -= dd[k] * pk[k];
-      d += 0.12 * dd[k] * (smooth(hv[k], hv[k] + 0.12, t) - smooth(hv[k] + 0.12, hv[k] + 0.55, t));   // suo imaisee takaisin
-    }
-    sink = Math.max(d, 0);
-    zz = z4 + 0.8 * pk.reduce((s, p) => s + p, 0);
-    const RB = 2.7;
-    const reach = Math.max(RB - 1.76 * pk.reduce((s, p, k) => s + p * (1 - rg[k]), 0), 0.9);
-    const ikW = smooth(t4 + 0.3, t4 + 0.7, t) * (1 - smooth(hv[2] + 0.1, hv[2] + 0.5, t));
-    kneel = smooth(hv[1] + 0.2, hv[2] + 0.05, t);
-    // ylösvedon asento: etukenossa, kädet lankulla edessä (kynnet ylös, kämmen alas)
-    const lean = clamp(smooth(t4 + 0.15, t4 + 0.8, t) * 0.6 + heaveP * 1.2, 0, 1);
-    const crawl = {
-      ...ASENNOT.seisoo, ...kasivarret,
-      lx: lerp(-0.1, -0.7, lean), ly: clamp(sink + lerp(2.15, 1.5, lean), 1.6, 4.05), lk: -2, s1: lerp(2, 52, lean), s2: lerp(8, 74, lean), kaula: lerp(14, 40, lean), paa: lerp(6, -6, lean),
-      olat: lerp(0.22, 0.05, lean), olkaEteen: lerp(0.1, 0.12, lean),
-      ikE: [reach, sink + 0.7, 84, ikW], ikT: [reach + 0.5, sink + 0.7, 84, ikW], kE: lerp(tp.kE, 4, ikW), kT: lerp(tp.kT, 4, ikW),
-    };
-    // polvillaan lankulla: kädet reiden päällä, taskukäsi lonkalle
-    const polvilla = { ...ASENNOT.polvillaan, vE: [-6, 60, 8], vT: [6, 28, 6], ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] };
-    const pocket = smooth(V.bTasku - 0.35, V.bTasku, t);
-    const polviP = { ...polvilla, vE: [lerp(-6, -10, pocket), lerp(60, 78, pocket), 10], s1: polvilla.s1 + 4 * pocket, paa: polvilla.paa - 8 * pocket };
-    const kn = sekoitaAsento(crawl, polviP, kneel);
-    // nouseminen: polviltaan seisomaan ja askel lankulle 6 (kortti kädessä)
-    const nousu = smooth(V.bKortti - 0.35, V.bKortti + 0.3, t);
-    // kortti on jo povitaskussa (käsikirjoitus 7.10): käsi painaa taskua, korttia ei näytetä (korttiTaskuun vaihe 0.58 = käsi taskulla, tyhjä)
-    // taskukäsi: vaihe 0.58 = käsi taskulla; kun kortti on taskussa ja jalka lähtee lankulle, tyhjä käsi palaa kävelyn asentoon (korttiTaskuun vaihe 0.58..1, bKortti .. tasoitus)
-    const kVaihe = 0.58 + 0.42 * smooth(V.bKortti, V.tasoitus, t);
-    const seisKortti = TOIMINNOT.korttiTaskuun({ ...ASENNOT.seisoo }, kVaihe);   // kaukokäsi roikkuu rennosti (ei levällä)
-    const askelP = smooth(sf[5] - 0.5, sf[5], t);
-    const vF = (4 + askelP) / 2;     // jalan laskeutuminen lankulle 6 iskulle (parillinen askel)
-    const kavF = kavely(vF);
-    const seisoKav = sekoitaAsento(seisKortti, TOIMINNOT.korttiTaskuun(kavF, kVaihe), smooth(sf[5] - 0.55, sf[5] - 0.2, t));
-    a = sekoitaAsento(kn, seisoKav, nousu);
-    if (t > sf[5]) {   // seuraava askel sileästi (jatkuu K11:een): kädet kävelyn heilahduksessa, taskukäsi palaa
-      const s2 = clamp((t - sf[5]) / Math.max(V.tasoitus - sf[5], 0.5), 0, 1), kav2 = kavely((5 + smooth(0, 1, s2)) / 2);
-      a = TOIMINNOT.korttiTaskuun(kav2, kVaihe);
-      zz = zEnd + smooth(0, 1, s2);
-    } else {
-      zz = zz + (V.bTasku ? 0.3 * smooth(V.bKortti - 0.2, sf[5] - 0.5, t) : 0);
-      zz = lerp(zz, zEnd, askelP);
-    }
-    kortti = 0;   // korttia ei näytetä
-    v = zz / 2;
-    headH = lerp(lerp(6.7 - sink - 2.6 * lean, 4.9, kneel), 6.7, nousu);
-    effort = Math.max(ponn, 0.55 * smooth(t4 + 0.2, t4 + 0.5, t) * (1 - smooth(hv[2] + 0.2, hv[2] + 0.8, t)));
-    vaihe_ = 'ylos';
+  // ---- kävely / tasapainoilu lankuilla: yksi askel per isku loppuun asti (ei putoamista) ----
+  const j = V.askelHaku(t), as = V.askelS(j, t);
+  const zz = t <= ff[0] ? 0 : j + as.s;
+  const v = zz / 2;
+  const kav = kavely(v);
+  let base = { ...kav, ...lisaa(kav) };
+  base.ly -= 0.14 * paino0;
+  let hover = 0;
+  // pitoaskel: varvas koettaa seuraavaa lankkua (kaksi kosketusta fermaatin kestosta)
+  if (as.hold > 0 && as.ferm) {
+    const lo = as.tR, hi = as.tD, tap = (c) => { const x = (t - (lo + c * (hi - lo))) / 0.16; return Math.exp(-x * x); };
+    const dip = clamp(Math.max(tap(0.3), tap(0.68)), 0, 1) * as.hold;
+    const sw = j % 2 === 0 ? 'jT' : 'jE';
+    base[sw] = sekoitaAsento({ j: sekoitaAsento({ j: base[sw] }, { j: [1.2, 1.0, 6] }, 0.85 * as.hold).j }, { j: [1.1, 0.5, 34] }, dip).j;
+    hover = as.hold;
   }
+  // käsi painaa povitaskua (kortti kastunut taskussa, korttia ei näytetä) ennen viimeistä lankkua; irtoaa cuen alla
+  const pocket = smooth(V.bTasku - 0.35, V.bTasku, t) * (1 - smooth(sf[5] - 0.1, sf[5] + 0.15, t));
+  const pose = pocket > 0.001 ? sekoitaAsento(base, TOIMINNOT.korttiTaskuun(base, 0.58), pocket) : base;
+  let a = levalle > 0.001 ? sekoitaAsento(pose, { ...pose, ...kasivarret }, levalle) : pose;
 
-  // ---- ilme: katse alas lankkuun; fermaatissa seuraavaan lankkuun; ponnistus; melodia nostaa katseen ----
+  // ---- ilme: katse alas lankkuun; fermaatissa seuraavaan lankkuun; melodia nostaa katseen ----
   const fe_ = V.fe(t), gate = V.lauluSoi(t), f0 = S.kanava('laulu_f0', t);
-  let il = { ...tp.ilme, katseY: lerp(0.55, 0.8, fe_), luomiAukko: lerp(0.6, 0.45, fe_), kulmaSisa: 0.35 + 0.3 * V.ost(t) };
+  let il = { ...tp1.ilme, katseY: lerp(0.55, 0.8, fe_), luomiAukko: lerp(0.6, 0.45, fe_), kulmaSisa: 0.35 + 0.3 * V.ost(t) };
   il.katseY -= 0.55 * gate * clamp((f0 - 60) / 12, -1, 1);
   il.kulmaKurtistus = (il.kulmaKurtistus || 0) + 0.45 * V.puhaltimet(t);
   const g = V.gasp(t);
   il.suuAukko = (il.suuAukko || 0) + 0.3 * g; il.leukaAlas = (il.leukaAlas || 0) + 0.15 * g;
-  const ponnIlme = mixIlme(ILMEET.uhma, ILMEET.raivo, 0.45);
-  il = mixIlme(il, { ...ponnIlme, luomiAukko: 0.42, katseY: 0.3 }, effort);
   a = { ...a, ilme: il };
-  if (kortti > 0) a = { ...a, korttiKuva: KORTTI_KUVA };
-  return { z: zz, u: V.U0 + zz * STEP, asento: a, sink, headH, kortti, hover, kneel, effort, vaihe: vaihe_, kad };
+  return { z: zz, u: V.U0 + zz * STEP, asento: a, sink: 0, headH: 6.7, kortti: 0, hover, kneel: 0, effort: 0, vaihe: 'kavely', kad: levalle };
 }
 
 const KORTTI_BASE = korttiKuvaKehoon({ valittu: 5, kaydyt: [1, 2, 3, 4], kuluma: 0.72 });
@@ -356,12 +293,6 @@ function kamera(t, S, V) {
   if (t > V.sf[2]) { zs = lz(ZOOM.kulku, ZOOM.puoli, e2); x = lerp(pK[0], pP[0], e2); y = lerp(pK[1], pP[1], e2); }
   if (t > f22) { zs = lz(ZOOM.puoli, ZOOM.matala, e3); x = lerp(pP[0], pM[0], e3); y = lerp(pP[1], pM[1], e3); }
   if (t > V.sf[3]) zs = ZOOM.matala * (1 + 0.12 * e4);
-  if (t > V.tPonn0) {   // ponnistus: pää, kädet ja lankku samassa kuvassa hänen noustessaan, sitten takaisin lankkujen tasalle
-    const ein = smooth(V.tPonn0, V.hv[0], t), eout = smooth(V.tPonn1, V.bKortti + 0.4, t);
-    const hy = ((h.headH * 0.98 - h.sink) / 7.5 - 0.18) / 2 - 0.05;
-    const zA = lz(ZOOM.matala * 1.12, ZOOM.ponnistus, ein), zB = lz(ZOOM.ponnistus, ZOOM.loppu, eout);
-    zs = eout > 0 ? zB : zA; x = lerp(pM[0], 0.2, ein); y = eout > 0 ? lerp(hy, 0.5, eout) : lerp(pM[1], hy, ein);
-  }
   const zoom = 1 / (1 - D + 1 / zs);
   return { x: 960 + X + x * HK, y: yRef - y * HK, zoom, kehys: 0 };
 }
@@ -440,7 +371,6 @@ function piirra(K, t, S, V) {
     V.sf.forEach((ts, i) => { const pl = V.lankut.find((q) => q.i === i); const um = i === 4 ? V.H(ts).u : (pl.a + pl.b) / 2; rengasLista.push([ts, Xu(um), Du(um), i === 4 ? 1.0 : 0.6]); });
     const u4 = V.H(V.sf[4]).u;
     rengasLista.push([V.matalaAskel, Xu(u4), Du(u4), 1.5]);
-    V.hv.forEach((b) => { const ub = V.H(b).u; rengasLista.push([b, Xu(ub), Du(ub), 0.55]); });
     for (const [ts, X, D, voima] of rengasLista) {
       const tau = t - ts;
       if (tau < 0 || tau > 2.4) continue;
@@ -575,13 +505,6 @@ function piirra(K, t, S, V) {
     if (hh.sink > 0.001) { c.beginPath(); c.rect(-1e5, -1e5, 2e5, 1e5 + y + 6 / Dh); c.clip(); }
     K.hahmo(c, { x, y: y + hh.sink * Hpx, korkeus, suunta: 1, asento: hh.asento, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: 0.4 });
     c.restore();
-    // vesi sulkeutuu hänen ympärille (polvia myöten suossa): litteä tumma allas ja kiiltoviiva leikkausreunalla
-    if (hh.sink > 0.001) {
-      const lev = Hpx * 3.4, ry = Hpx * 0.55 * Math.min(1, hh.sink * 1.5);
-      vesiAllas(c, x + Hpx * 0.1, y + 3 / Dh, lev, ry, 0.95);
-      c.strokeStyle = P.vesiKiilto; c.globalAlpha = 0.55; c.lineWidth = Math.max(1, Hpx * 0.07);
-      c.beginPath(); c.ellipse(x + Hpx * 0.1, y + 3 / Dh, lev * 0.92, ry * 0.8, 0, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke(); c.globalAlpha = 1;
-    }
   });
 
   // roiskeet (ballistiset, g = 9,8 m/s2 pään mitoissa) ja kortista valuva vesi: lähimpänä kameraa, hahmon päällä
@@ -606,22 +529,9 @@ function piirra(K, t, S, V) {
       }
     };
     // lankun raosta: pieni roiske per subito; putoaminen: iso roiske; vetäisyt: vesi valuu vaatteista
-    V.sf.forEach((ts, i) => { if (i === 4) return; const pl = V.lankut.find((q) => q.i === i), um = (pl.a + pl.b) / 2; roiske(ts, Xu(um), Du(um), YK, 6, 11 + i * 7, 330, 90); });
+    V.sf.forEach((ts, i) => { const pl = V.lankut.find((q) => q.i === i), um = (pl.a + pl.b) / 2; roiske(ts, Xu(um), Du(um), YK, 6, 11 + i * 7, 330, 90); });
     const u4 = V.H(V.sf[4]).u;
-    roiske(V.sf[4], Xu(u4), Du(u4), YK, 22, 61, 420, 160);
     roiske(V.matalaAskel, Xu(u4), Du(u4), 0, 10, 83, 300, 140);
-    V.hv.forEach((b, k) => { const ub = V.H(b).u; roiske(b, Xu(ub), Du(ub), YK + 12, 8, 101 + k * 13, 260, 100); });
-    // kortti: vesi valuu (enintään 1,5 s): 14 tippaa, väli = iskuväli / 8
-    if (hh.kortti > 0.02) {
-      const ib = V.iskut.filter((x) => x > V.bKortti)[0] - V.bKortti, vali = ib / 8;
-      const sx = px0 + Hpx * 2.15, sy = py0 - Hpx * (hh.headH - 1.9);
-      for (let i = 0; i < 14; i++) {
-        const tau = t - (V.bKortti + 0.3 + i * vali); if (tau < 0 || tau > 0.9) continue;
-        const dx = (hash(i * 3.3) - 0.5) * Hpx * 0.8, y = sy + 0.5 * G_PAA * Hpx * tau * tau;
-        if (y > py0 + Hpx * 0.2) continue;
-        pisara(sx + dx, y + Hpx * 0.4, Hpx * 0.06, 0.95, 0, 1, Hpx * (0.12 + 0.5 * G_PAA * tau * 0.02));
-      }
-    }
   });
 
   // etuala: kitumänty oikealla, kuusten latvat alhaalla (kamera nousee niiden ohi)
