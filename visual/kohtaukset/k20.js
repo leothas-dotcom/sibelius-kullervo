@@ -29,6 +29,7 @@
 //   hän kääntyy takaisin oikealle katsomaan verhoa            | aksentti_A_071 .. +0.95 (A_071: verho taittuu kasaan) | smoothstep 0.15..0.9
 //   kädet valuvat alas, kämmenet pysyvät auki             | aksentti_B_252 .. aksentti_B_253 +1.2 s          | smoothstep
 //   liekit painuvat W3:ssa                                | aksentti_B_252 (korkea isku)                     | 0.9 s
+//   nauhojen aaltoilu (laajuus + nopeus)                  | S.pehmea('jouset_arco',0.5,2.0) -> S.voima massa 2 kitka 1.2 | 0.5 s / 2 s
 //   verhon laskokset elävät (jouset)                      | tremolo_ehdokas_014 (alku .. loppu) x orkesteri_aanekkyys | S.voima massa 1.5
 //   verho taittuu kasaan horisonttiin, pää seuraa alas    | aksentti_A_071                                   | 0.9 s
 //   verho sammuu, vihreä valo pois, kuun varjo syntyy     | pudotus_005                                      | 0.6 s
@@ -84,6 +85,7 @@ function valmistele(S) {
   const vaihe = S.voima((t) => 0.2 + A(t), { massa: 1.5, kitka: 1 });
   const lepatus = S.voima((t) => 0.6 + 2 * A(t), { massa: 0.5, kitka: 1 });
   const taso = S.pehmea('orkesteri_aanekkyys', 0.2, 1.2);
+  const jou = S.pehmea('jouset_arco', 0.5, 2.0), jouVaihe = S.voima((t) => 0.12 + 0.5 * jou(t), { massa: 2, kitka: 1.2 });   // nauhojen aaltoilu (sama kuin K19)
   const lumiAika = S.voima((t) => 0.3 + 1.2 * A(t), { massa: 2, kitka: 1.5 });
   // kääntyminen (k05-malli): vartalon kierto kiertyy, suunta vaihtuu 90 %:ssa kiertoa. 1) kohti portaita (vasemmalle), 2) takaisin verhoon (oikealle)
   const tT1a = acc.loppu - 1.1, tT1b = acc.loppu, tT2a = tA071, tT2b = tA071 + 0.85;
@@ -105,7 +107,7 @@ function valmistele(S) {
     const s = f2 < 0.5 ? -1 : 1; return { s, k: -m2 * s, c: cc(f2) };
   };
   const UH0 = loppuAsento(S);                            // K19:n piirtämä asento hetkellä kooda_c (sama funktio, ei kopiota)
-  return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, lepatus, taso, tT1a, tT1b, tT2a, tT2b, tW0, tW1, matka, xH, cyc, nopeus, kierto };
+  return { UH0, AT, lumiAika, acc, f49, tA071, tP, tau4, tB252, tB253, trem, vaihe, jou, jouVaihe, lepatus, taso, tT1a, tT1b, tT2a, tT2b, tW0, tW1, matka, xH, cyc, nopeus, kierto };
 }
 
 // kamera hahmoon: hahmotason piste (hahmon x, korkeus hk) kuvan paikkaan (fx, fy) zoomilla z (sama projektio kuin K19:n loppukamerassa)
@@ -248,7 +250,7 @@ function piirra(K, t, S, V) {
     lippu: { tuuli: 0.3 + 0.4 * V.taso(t), vaihe: vp * 1.6, isku: 0 },
     savu: vp * 0.5, tuuli: 0.4 + 0.4 * V.taso(t),
     punainen: (1 - gP) * pv, vihrea: gP * pv * 0.62,        // vihreä valo osittain: talot ja lumi säilyttävät oman värinsä
-    verho: { uusi: true, etu: 1, alfa: 1 - sammuu, vaihe: vp * 0.5, laskos, vihrea: gS, korkeus: 1 - 0.85 * kasaan },
+    verho: { uusi: true, etu: 1, alfa: 1 - sammuu, vaihe: V.jouVaihe.paikka(t), jouset: V.jou(t), laskos, vihrea: gS, korkeus: 1 - 0.85 * kasaan },
     jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: X_ALKU - 18 }],   // tulojäljet (K19): hän kävelee niitä pitkin takaisin
     hoyry: { tau: V.AT.tau(t), voima: 0.8, pehmea: true },
   };

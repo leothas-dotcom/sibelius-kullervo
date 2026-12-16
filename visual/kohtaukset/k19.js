@@ -39,9 +39,11 @@
 //   (tasanne_ff_011/012/013, cresc_aalto_053/054, dim_aalto_043/044, dim_kaari_004: tuulen ja lumen voimakkuus tästä kanavasta)
 //   liekkien lepatus                                       | orkesteri_aanekkyys (S.voima)                | massa 0.5
 //   -- KERROS 4 SOITIN: jouset = verho, lumi, tuuli, lippu; (tutti: hän ja maa törmäävät) --
+//   revontulinauhat (4 kaarevaa S-nauhaa) aaltoilevat: laajuus + nopeus | S.pehmea('jouset_arco', 0.5, 2.0) -> S.voima massa 2 kitka 1.2 (vaihe) | nousu 0.5 s, lasku 2 s
 //   -- KERROS 5 ISKUT, joka iskulla eri vastaanottaja (VASTAANOTTAJAT alla, järjestyksessä aksentti_A_054 … 070):
-//     054 verhon laskos (yläkaista) | 055 lumi T4:n katolta | 056 lippu paukahtaa suoraksi | 057 laskos | 058 laskos (ylin verho) | 059 laskos
-//     060 lumi T3:n katolta | 061 lippu paukahtaa uudelleen | 062 laskos | 063 hänen tukkansa | 064 hänen takkinsa helma | 065 revontulinauhan laskos (nauha 1, oikea reuna; ennen nyrkki, poistettu)
+//     (laskos = yksi revontulinauha kirkastuu: pehmeä nousu 0.05 s, hidas lasku 0.7 s; nauhat 0 = etumainen .. 3 = takimmainen)
+//     054 nauha 3 (takimmainen) | 055 lumi T4:n katolta | 056 lippu paukahtaa suoraksi | 057 nauha 2 | 058 nauha 1 | 059 nauha 0 (etumainen)
+//     060 lumi T3:n katolta | 061 lippu paukahtaa uudelleen | 062 nauha 3 | 063 hänen tukkansa | 064 hänen takkinsa helma | 065 nauha 2
 //     066 postiluukun läppä | 067 liekit painuvat W5 | 068 liekit painuvat W6 | 069 lumi T5:n katolta | 070 liekit painuvat W7
 //   -- KAMERA (siirtää, ei pyöri) --
 //   lähikuva (K18:n loppu) vetäytyy leveäksi                | subito_f_024 +0.35 .. aksentti_A_055          | smoothstep, zoom logaritmisesti
@@ -78,8 +80,8 @@ const XP = (() => { const s = 1 - 1 / CAM6.z, sxF = sx(1.01, AITA_X, CAM6); retu
 
 const ISKUT = [   // [cue, laji, avain]
   ['aksentti_A_054', 'laskos', 10], ['aksentti_A_055', 'katto', 'T4'], ['aksentti_A_056', 'lippu'], ['aksentti_A_057', 'laskos', 7],
-  ['aksentti_A_058', 'laskos', 9], ['aksentti_A_059', 'laskos', 4], ['aksentti_A_060', 'katto', 'T3'], ['aksentti_A_061', 'lippu'],
-  ['aksentti_A_062', 'laskos', 1], ['aksentti_A_063', 'tukka'], ['aksentti_A_064', 'takki'], ['aksentti_A_065', 'laskos', 5],
+  ['aksentti_A_058', 'laskos', 4], ['aksentti_A_059', 'laskos', 1], ['aksentti_A_060', 'katto', 'T3'], ['aksentti_A_061', 'lippu'],
+  ['aksentti_A_062', 'laskos', 9], ['aksentti_A_063', 'tukka'], ['aksentti_A_064', 'takki'], ['aksentti_A_065', 'laskos', 6],
   ['aksentti_A_066', 'luukku'], ['aksentti_A_067', 'liekit', 'W5'], ['aksentti_A_068', 'liekit', 'W6'], ['aksentti_A_069', 'katto', 'T5'],
   ['aksentti_A_070', 'liekit', 'W7'],
 ];
@@ -94,6 +96,8 @@ function valmistele(S) {
   V.vaihe = S.voima((t) => 0.2 + A(t), { massa: 1.5, kitka: 1 });
   V.lepatus = S.voima((t) => 0.6 + 2 * A(t), { massa: 0.5, kitka: 1 });
   V.taso = S.pehmea('orkesteri_aanekkyys', 0.2, 1.2);
+  V.jou = S.pehmea('jouset_arco', 0.5, 2.0);                                   // revontulinauhojen aaltoilun laajuus (jouset = maa/taivas)
+  V.jouVaihe = S.voima((t) => 0.12 + 0.5 * V.jou(t), { massa: 2, kitka: 1.2 });   // aallon vaihe: nopeus = jouset inertialla
   V.lumiTuuli = S.voima((t) => 0.6 + 1.2 * A(t), { massa: 1.5, kitka: 1 });   // lumen sivumatka = tuulen integraali (ei tuuli * t: se heitti hiutaleet edestakaisin)
   // tremolo-ikkunat (nyrkkien värinä)
   V.trem = S.cuet('tremolo_ehdokas').filter((q) => q.t > V.tA && q.t < V.tLoppu).map((q) => ({ a: q.t, b: q.loppu ?? q.t + (q.kesto || 3) }));
@@ -315,7 +319,7 @@ function piirra(K, t, S, V) {
     lippu: { tuuli: 0.5 + 0.4 * V.taso(t), vaihe: V.vaihe.paikka(t) * 1.6, isku: R.lippu },
     savu: V.vaihe.paikka(t) * 0.5, tuuli: 0.6 + 0.4 * V.taso(t), punainen: pun,
     lumisade: { t, tuuliMatka: V.lumiTuuli.paikka(t) },
-    verho: { uusi: true, etu: etuTaivas, alfa: etu > 0 ? 1 : 0, vaihe: V.vaihe.paikka(t) * 0.5, laskos },
+    verho: { uusi: true, etu: etuTaivas, alfa: etu > 0 ? 1 : 0, vaihe: V.jouVaihe.paikka(t), jouset: V.jou(t), laskos },
     jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: x - 18 }],
     hoyry: { tau: V.hTau(t), voima: lerp(0.8, 1.0, smooth(V.tPk - 1, V.tPk, t)), pehmea: true },
   };

@@ -418,22 +418,21 @@ function verho(c, T) {
   }
 }
 
-// revontulet rauhallisina verhoina (korjaus k19b): 4 isoa litteää laskostuvaa kaistaa, selkeä alareuna, pystysäteet vain iskuissa.
-// Käyttö: T.verho.uusi = true. Parametrit kuten verho(): etu, alfa, vaihe, laskos[], vihrea, korkeus.
-const VERHOT = [
-  { y: 520, a: 38, f: 0.0021, ph: 0.3, L: 190, pitch: 780 },
-  { y: 405, a: 46, f: 0.0017, ph: 1.9, L: 200, pitch: 900 },
-  { y: 290, a: 40, f: 0.0019, ph: 3.1, L: 190, pitch: 840 },
-  { y: 178, a: 32, f: 0.0015, ph: 4.4, L: 170, pitch: 1000 },
+// Revontulet: 4 kaarevaa S-nauhaa eri korkeuksilla ja syvyyksillä (indeksi 0 = etumainen/suurin, 3 = takimmainen/pienin ja himmein; sama indeksi kuin LASKOKSET.nauha).
+// Nauha = alareunan käyrä (S-muoto: perusaalto + toinen harmoninen) + pystysäteet, jotka kallistuvat käyrän normaalin suuntaan; alareuna kirkkain, yläreuna häipyy; pää- ja hännänpäät ohenevat.
+// Käyttö: T.verho.uusi = true. Parametrit: etu, alfa, vaihe (aallon vaihe, jouset_arco-voimasta), jouset (0..1 aallon laajuus, S.pehmea jouset_arco), laskos[] (iskut: nauha kirkastuu), vihrea, korkeus.
+const VERHOT = [   // taivas näkyy vain y < ~230 (talot ja rinne peittävät loput): nauhat ovat siinä kaistassa, alareunat 235 .. 70
+  { y: 238, a: 50, lam: 1050, ph: 3.1, vs: 0.7, L: 125, xa: -350, xb: 2350, d: 1.0, s: 1.0 },
+  { y: 178, a: 44, lam: 950, ph: 0.9, vs: 1.0, L: 105, xa: 60, xb: 1900, d: 0.82, s: 0.85 },
+  { y: 122, a: 32, lam: 850, ph: 4.0, vs: 0.8, L: 82, xa: -350, xb: 1500, d: 0.66, s: 0.7 },
+  { y: 72, a: 20, lam: 760, ph: 2.1, vs: 0.55, L: 62, xa: 600, xb: 2350, d: 0.5, s: 0.55 },
 ];
-// Pehmeät verhot: jokainen verho = pystysäteiden joukko (leveä sumea runko + ohuet kirkkaat säteet), alareuna kirkkain ja haipuu ylös.
-// Säteen korkeus ja kirkkaus vaihtelevat pehmeällä kohinalla (laskokset aaltoilevat vaiheen mukana). Ei monikulmioita, ei vaakaraitoja.
 const vn = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u); };
 function verhot(c, T) {
   const V = T.verho; if (!V || V.alfa <= 0) return;
   const etuY = lerp(760, -260, clamp(V.etu, 0, 1));
   const g = clamp(V.vihrea || 0, 0, 1), rajaY = lerp(-300, 900, g);
-  const kork = V.korkeus ?? 1;
+  const kork = V.korkeus ?? 1, jo = V.jouset ?? 0.5, ve = V.vaihe;
   // punainen -> vihreä: pehmeä rajavyöhyke (S px) jaettuna kaistoihin, joissa punaisen ja vihreän paino vaihtuu
   const S = 110, KA = 5, kaistat = [];
   if (g <= 0) kaistat.push({ y0: -3000, y1: 6000, pu: 1, vi: 0 });
@@ -444,17 +443,21 @@ function verhot(c, T) {
   const rg = (h, a) => { const q = rgb(h); return `rgba(${q[0]},${q[1]},${q[2]},${a})`; };
   c.save(); c.beginPath(); c.rect(-3000, etuY, 9000, 4000); c.clip();
   for (let n = VERHOT.length - 1; n >= 0; n--) {
-    const N = VERHOT[n], L = N.L * kork * 1.65;
-    const lask = LASKOKSET.map((q, i) => ({ ...q, i })).filter((q) => q.nauha === n);
+    const N = VERHOT[n], L = N.L * kork, amp = N.a * N.s * (0.75 + 0.5 * jo);
+    const lask = LASKOKSET.map((q, i) => ({ ...q, i })).filter((q) => q.nauha === n).map((q, j) => ({ ...q, p: V.laskos?.[q.i] || 0, x: lerp(N.xa, N.xb, (j + 0.5) / 3) }));
+    const boost = Math.max(0, ...lask.map((q) => q.p));   // isku: koko nauha kirkastuu (pehmeä pulssi), taustan himmeämmät nauhat enemmän
+    const kirk = 1 + boost * (0.9 + 0.5 * (1 - N.d));
     const pohja = (x) => {
-      let y = N.y + N.a * Math.sin(x * N.f + N.ph + V.vaihe * (0.5 + 0.15 * n)) + 0.45 * N.a * Math.sin(x * N.f * 2.3 + 1.1 * V.vaihe + n);
-      for (const q of lask) { const p = V.laskos?.[q.i] || 0; y += p * 90 * Math.exp(-(((x - q.x) / 70) ** 2)); }
+      const ph = N.ph + ve * N.vs * 0.5;
+      let y = N.y + amp * Math.sin((2 * Math.PI * x) / N.lam + ph) + 0.4 * amp * Math.sin((2 * Math.PI * x) / (N.lam * 0.43) + 1.6 * ph + n);
+      for (const q of lask) y -= q.p * 55 * N.s * Math.exp(-(((x - q.x) / 160) ** 2));
       return y * kork + (1 - kork) * 700;
     };
-    const tehosta = (x) => { let b = 0; for (const q of lask) { const p = V.laskos?.[q.i] || 0; if (p > 0) b += p * Math.exp(-(((x - q.x) / 85) ** 2)); } return b; };
-    // yksi pystykaista: x, leveys, korkeus (kerroin L:stä), alfa; gradientti on yksikkökoordinaateissa (y -1 .. +0.04)
-    const sade = (x, w, hk, a, gr) => {
-      const y = pohja(x); c.save(); c.translate(x, y); c.scale(1, L * hk); c.globalAlpha = clamp(a, 0, 1) * V.alfa; c.fillStyle = gr; c.fillRect(-w / 2, -1, w, 1.04); c.restore();
+    const ramp = (N.xb - N.xa) * 0.3;
+    const env = (x) => smooth(N.xa, N.xa + ramp, x) * (1 - smooth(N.xb - ramp, N.xb, x));
+    const sade = (x, w, len, a, gr) => {
+      const y = pohja(x), m = (pohja(x + 5) - pohja(x - 5)) / 10;
+      c.save(); c.translate(x, y); c.rotate(0.9 * Math.atan(m)); c.scale(1, len); c.globalAlpha = clamp(a, 0, 1) * V.alfa; c.fillStyle = gr; c.fillRect(-w / 2, -1, w, 1.04); c.restore();
     };
     for (const kn of kaistat) {
       c.save(); c.beginPath(); c.rect(-3000, kn.y0, 9000, kn.y1 - kn.y0); c.clip();
@@ -465,18 +468,16 @@ function verhot(c, T) {
         gb.addColorStop(0, rg(R.T, 0)); gb.addColorStop(0.3, rg(R.T, 0.3)); gb.addColorStop(0.65, rg(R.M, 0.6)); gb.addColorStop(0.92, rg(R.V, 0.8)); gb.addColorStop(0.985, rg(R.V, 0.9)); gb.addColorStop(1, rg(R.V, 0));
         const gs = c.createLinearGradient(0, -1, 0, 0.04);
         gs.addColorStop(0, rg(R.M, 0)); gs.addColorStop(0.5, rg(R.M, 0.14)); gs.addColorStop(0.88, rg(R.K, 0.4)); gs.addColorStop(0.985, rg(R.K, 0.55)); gs.addColorStop(1, rg(R.K, 0));
-        for (let x = -400; x <= 2320; x += 14) {   // runko
-          const b = tehosta(x), a = (0.3 + 0.7 * vn(x * 0.0085 + n * 7.3 - V.vaihe * 0.4)) * (1 + 0.9 * b) * paino;
-          sade(x, 24, (0.5 + 0.55 * vn(x * 0.0037 + n * 3.7 + V.vaihe * 0.3)) * (1 + 0.5 * b), a, gb);
+        for (let x = Math.max(-300, N.xa); x <= Math.min(2250, N.xb); x += 9) {   // runko: leveä pehmeä säde
+          const e = env(x); if (e < 0.02) continue;
+          const a = (0.35 + 0.65 * vn(x * 0.0085 + n * 7.3 - ve * 0.2)) * e * N.d * kirk * paino;
+          sade(x, 30 * N.s, L * (0.4 + 0.75 * e) * (0.65 + 0.5 * vn(x * 0.0037 + n * 3.7 + ve * 0.15)), a, gb);
         }
-        for (let x = -400; x <= 2320; x += 8) {   // ohuet kirkkaat säteet
-          const b = tehosta(x), k = vn(x * 0.06 + n * 5.1 + V.vaihe * 0.6), a = ((k - 0.35) * 1.3 + 0.5 * b) * paino;
+        for (let x = Math.max(-300, N.xa); x <= Math.min(2250, N.xb); x += 8) {   // ohuet kirkkaat säteet
+          const e = env(x); if (e < 0.05) continue;
+          const k = vn(x * 0.06 + n * 5.1 + ve * 0.3), a = (k - 0.35) * 1.3 * e * N.d * kirk * paino;
           if (a <= 0.03) continue;
-          sade(x, 5, (0.45 + 0.5 * vn(x * 0.023 + n * 2.3 - V.vaihe * 0.5)) * (1 + 0.7 * b), a, gs);
-        }
-        for (const q of lask) {   // laskoksen isku: kirkas säteiden nippu
-          const p = V.laskos?.[q.i] || 0; if (p < 0.02) continue;
-          for (let r = -9; r <= 9; r++) { const x = q.x + r * 11, e = Math.exp(-((r / 6) ** 2)); sade(x, 6, (0.8 + 0.7 * p) * (0.6 + 0.4 * e), 0.9 * p * e * paino, gs); }
+          sade(x, 5 * N.s, L * (0.4 + 0.55 * vn(x * 0.023 + n * 2.3 - ve * 0.25)) * (0.5 + 0.7 * e), a, gs);
         }
       }
       c.restore();
