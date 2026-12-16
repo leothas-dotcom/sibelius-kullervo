@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "puppeteer": "^25.16.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }

@@ -22,7 +22,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 4. **Valmis = nähty tai mitattu.** Renderöi stillit, avaa ne Read-työkalulla ja katso. Raportoi vain se, minkä kuva tai
    mittaus näyttää. "Koodi tekee näin" ei riitä. Jos jokin ei toimi, sano se suoraan.
 5. **Yksi renderi kerrallaan:** aina `node render\lukittu.mjs ...` (lukko jonottaa). Ei omia selaimia rinnalle.
-6. **Ei uusia riippuvuuksia, ei tekoälykuvia, ei ladattuja kuvia tai fontteja.** Kaikki grafiikka koodilla.
+6. **Ei tekoälykuvia, ei ladattuja kuvia tai fontteja.** Kaikki grafiikka koodilla. Riippuvuuksia lisää vain tuottaja (Niko 16.12.2026: valmiit 3D-kirjastot sallittu tason nostamiseksi; käytössä Three.js `node_modules/three`, importmap `visual/index.html`).
 7. **Loppuraportti** lyhyesti: mitä tehtiin, mitä näit stilleistä (polut), mittaukset, avoimet viat, pyynnöt tuottajalle.
 
 ## B. Kuva ja ääni

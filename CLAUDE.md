@@ -65,9 +65,9 @@ varit_kuvasto) · `docs/references/` (kuvaviitteet ja ladatut lähteet: PDF:t ei
 fermaatit …) · `soitinryhmat_kullervo1.json` (soitinryhmät JA rytmikuviot). Kanavat `build/kullervo1/`: `ohjaus`, `melodia`, `soitin` (.f32 + .json).
 **Koodi:** `analysis/` (`putki.py`, `cuet.py`, `jaksot.py` + `teemat.py` + `cuet2.py` (tuottavat ankkurit, teemat ja cuet; siirretty `runs/analyysi/`:sta 7.12.), `soittimet_rytmi.py`, `kortit.py`, `kellot.py`, `kuuntele.py`) · `render/` (`lukittu.mjs` aina) ·
 `visual/` (`index.html`, `runko.js`, `data.js`, `kortti.js`, `keho.js`, `hahmo.js`, `aikajana.js`; kohtaukset `kohtaukset/k01…k21.js`,
-yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
+yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; 3D-pilotti `kohtaukset/kyla3d.js` (Three.js-kylä K18:n alusta, nukke tasona 3D-maailmassa; Niko 16.12.2026); ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
 **Työtulosteet (saa syntyä vapaasti, ei pysyvää tietoa):** `runs/kortit/KNN.md` (cue-kortit) · `runs/kortti/<id>/` (stillit, pätkät) ·
-`runs/vedos1/` (vedokset) · `runs/soittimet/kartta.png` · `runs/nykays/<vedos>.md` + `.json` (nykäysmittarin tulos: `node render/lukittu.mjs --data build/kullervo1 --nykays runs/nykays/<nimi> --koko 480x270`; mittaa hahmon nivelten kiihtyvyyden ja paikallaanolon joka ruudusta, ks. `docs/tyokalut.md`). `audio/`, `build/`, `models/` – ei gitissä.
+`runs/vedokset/` (vedokset) · `runs/soittimet/kartta.png` · `runs/nykays/<vedos>.md` + `.json` (nykäysmittarin tulos: `node render/lukittu.mjs --data build/kullervo1 --nykays runs/nykays/<nimi> --koko 480x270`; mittaa hahmon nivelten kiihtyvyyden ja paikallaanolon joka ruudusta, ks. `docs/tyokalut.md`). `audio/`, `build/`, `models/` – ei gitissä.
 
 ## Ympäristö
 Windows 11, PowerShell. Python `.venv\Scripts\python.exe` (uv), Node, ffmpeg. Yksi renderi kerrallaan (yhteinen näytönohjain).
