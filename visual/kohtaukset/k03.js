@@ -24,7 +24,9 @@
 //   KERROS 3 BASSO JA URKUPISTE = MAA              |
 //   pöly takarenkaasta, määrä = pehmeä(matala)     | S.ev.iskut (synty) + S.kanava('matala')        | ikä 1.4 s
 //   sora ropisee ensimmäisestä polkaisusta         | aksentti_A_003                                 | sora 0.7 s
-//   metsä aukeaa, molemmat järvet                  | aksentti_B_016 (metsän reuna ohittaa hänet)    | kamera 2.0 -> 1.85 zoom 2.5 s:ssa
+//   metsä aukeaa, molemmat järvet                  | aksentti_B_016 (metsän ja etuvarvikon reuna ohittavat hänet; kortti 10) | reuna pehmeä ~1-2 s; kamera 2.0 -> 1.85 zoom 2.5 s:ssa
+//   harjun etupuolen järvi: rinne tiestä rantaan (Zm) + vesi | staattinen maisema (rantaviiva D 0.99, vesi vaakasuora kuten takajärvi); paljastuu etuvarvikon (0.8) reunan ohittaessa | –
+//   pilvien peilikuva MOLEMMISSA järvissä (taivas peilataan horisontin yli, 2 matalaa pilveä lisätty) | melodia_f0 -> kontuuri: aallon vaihe = 11 x norm(t), amplitudi = |d(t)| (vaihe seuraa melodian paikkaa, voima sen muutosta) | kontuuri tau 1 s
 //   KERROS 4 SOITIN -> KUKA LIIKKUU                |
 //   jouset: rungot, runkojen varjot, järven viivat | matka (rungot ohi) + S.pehmea('jouset_arco') (varjojen tummuus, kohtalainen) + orkesteri_aanekkyys (viivat) | 0.3 / 1.0 s
 //   pasuunat/tuuba -> paino                        | EI luotettavaa kanavaa (muut_vasket, kayratorvet, puupuhaltimet mitattu ~ 0 koko 30-72 s, kuunteluopas 6.5): paino = tien nousu (melodian kontuuri) + cue aksentti_B_016 | –
@@ -57,6 +59,8 @@ const X_A3 = 900;                                             // pyörän keski�
 const AJO_X = 760;                                            // hänen paikkansa ruudulla ajon aikana (tilaa edessä)
 const HAMP = 200, SEURAA = 0.5;                               // tien korkeuden vaihteluväli (viitetaso px) ja kuinka suuren osan siitä kamera seuraa (loput näkyy hänen nousunaan ruudulla)
 const VALO_AZ = 450, VALO_PIT = 0.707, VALO_LYHENNYS = 0.36;  // auringon sivuetäisyys (px) joka vastaa 45 asteen azimuttia; varjon maapituus; pystylyhennys (heitto [-0.5, 0.18] kun azimutti 45)
+const PILVET = [{ x: 500, y: 180, l: 560, k: 40, siemen: 5 }, { x: 1700, y: 140, l: 420, k: 32, siemen: 8 }, { x: 2600, y: 230, l: 500, k: 36, siemen: 12 },
+  { x: 220, y: 335, l: 600, k: 24, siemen: 21 }, { x: 1750, y: 305, l: 520, k: 22, siemen: 23 }];   // taivaan pilvet (kaksi matalaa: peilikuvat osuvat takajärven kaistaan)
 const PUFF = 1.4;                                            // pölyn ikä (s)
 const ROLLAUS = 0.22;                                         // vapaarullauksen vauhti ajovauhdista (fermaatti_002:n jälkeen)
 const sekoitaVari = (a, b, k) => {   // kaksi hex-väriä -> rgb-merkkijono
@@ -229,7 +233,7 @@ function valmistele(S) {
     console.log(`[k03mitta] UUSI r(tien korkeus, melodia) = ${r(hh, ms).toFixed(3)}; r(tien muutos, melodian muutos) = ${r(dd, dm).toFixed(3)}; max nousukulma = ${maxKulma.toFixed(3)}; E ${Math.min(...hh).toFixed(0)}..${Math.max(...hh).toFixed(0)} px; n=${hh.length}`);
   }
   const V = { a3, b16, k5, f2, par, b14, dim6, tas5, trem, alkuaihe, hyppy, jatko, tTeema: teema.alku, tJatko: jatko.alku,
-    t01, tM, tA3, tB0, tB1, tRamp, nousuP, laskuP, F, osuus, tuuliV, vaihe, tuuliH, matalaP, jousetP, fas, rate,
+    t01, tM, tA3, tB0, tB1, tRamp, mk, nousuP, laskuP, F, osuus, tuuliV, vaihe, tuuliH, matalaP, jousetP, fas, rate,
     paiva: (t) => smooth(0, 1, osuus(t01, tM, t)), s, X, vv, kierros, E, dE, skid, puffit, kaiut, bi };
   if (typeof location !== 'undefined' && /mittaa/.test(location.search)) {   // mittaus: hänen jalkansa y ruudulla (540 px kuvasta) vs melodian kontuuri, 0.25 s välein
     const rows = [];
@@ -324,11 +328,23 @@ function piirra(K, t, S, V) {
   // taivas ja aurinko
   K.taso(40, (c) => {
     K.taivas(c, { kaistat: [{ y: 0, vari: P.taivas[0] }, { y: 280, vari: P.taivas[1] }, { y: 400, vari: P.taivas[2] }] });
-    K.pilvi(c, { x: 500, y: 180, l: 560, k: 40, siemen: 5, vari: P.pilvi, varjo: P.pilviV });
-    K.pilvi(c, { x: 1700, y: 140, l: 420, k: 32, siemen: 8, vari: P.pilvi, varjo: P.pilviV });
-    K.pilvi(c, { x: 2600, y: 230, l: 500, k: 36, siemen: 12, vari: P.pilvi, varjo: P.pilviV });
+    for (const q of PILVET) K.pilvi(c, { ...q, vari: P.pilvi, varjo: P.pilviV });
   });
   K.taso(30, (c) => K.kiekko(c, { x: aurinko[0], y: aurinko[1], r: 46, vari: P.aurinko, kehat: [{ r: 2.0, vari: P.kehat[0] }, { r: 3.4, vari: P.kehat[1] }] }));
+
+  // pilvien peilikuva vedessä: taivas peilataan horisontin yli (näytön tasossa), vaakakaistoittain; aallon vaihe ja amplitudi melodia_f0:n kontuurista
+  const yH = K.p3(0, 0, 1e4)[1], n40 = K.nakyma(0, 0, 40), k40 = K.nakyma(1, 0, 40)[0] - n40[0];
+  const peiliPilvet = (c, y0, y1, g = 1) => {   // g = pystysuuntainen venytys (etujärvi 1.55: matalalla katsojalla heijastus pitenee)
+    const amp = 1.5 + 9 * smooth(0.02, 0.3, Math.abs(V.mk.d(t))), ph = 11 * V.mk.norm(t);
+    for (let ys = Math.max(y0, yH); ys < y1; ys += 8) {
+      const dx = amp * (0.4 + (ys - yH) / 500) * Math.sin(ys * 0.07 + ph);
+      c.save(); c.beginPath(); c.rect(-400, ys, 2800, 8.5); c.clip();
+      c.globalAlpha = 0.5 * (1 - 0.45 * clamp((ys - yH) / 500, 0, 1));
+      c.translate(n40[0] + dx, yH * (1 + g) - g * n40[1]); c.scale(k40, -g * k40);
+      for (const q of PILVET) if (Math.abs(yH + g * (yH - n40[1] - k40 * q.y) - ys) < 70 + 3 * g * q.k * k40) K.pilvi(c, { ...q, vari: P.pilvi, varjo: P.pilviV });
+      c.restore();
+    }
+  };
 
   // takajärvi (maailma): kaistat, viivat, auringon kiilto
   K.maailma(16, (c) => {
@@ -352,6 +368,7 @@ function piirra(K, t, S, V) {
       c.fillRect(sx + (hs - 0.5) * 2 * hw + Math.sin(vaihe * 0.7 + i) * hw * 0.2 - hw * 0.3, y - pak * 0.6, hw * 0.6, pak * 1.2); c.globalAlpha = 1;
     }
   });
+  K.maailma(15.9, (c) => peiliPilvet(c, yH, yH + 700));
   // vastaranta (kaukainen, vaalea) ja saaret: jokainen saari on vedessä omalla syvyydellään D (rantaviiva = vedenpinnan taso y(D), vaakasuora
   // alareuna), heijastuu veteen, pienenee ja vaalenee etäisyyden mukaan; koko ja paikka maailman koordinaateissa, parallaksi = 1/(D - s)
   K.taso(14, (c) => K.vaara(c, { x0: -3000, x1: 5000, y: yS(14) + 1, h: 46, siemen: 3, vari: P.kauko, valoVari: P.kaukoV, valo: 3, alas: 2 }));
@@ -426,7 +443,7 @@ function piirra(K, t, S, V) {
       for (let x = Math.ceil((x1v + dx) / dx) * dx; x >= xs; x -= dx) c.lineTo(x, yr(x) + d1);
       c.closePath(); c.fill();
     };
-    kaista(-14, -6, P.ruohoV); kaista(-7, 19, P.tie); kaista(15, 20, P.tieV); kaista(19, 900, P.ruohoV); kaista(19, 31, P.ruoho);
+    kaista(-14, -6, P.ruohoV); kaista(-7, 19, P.tie); kaista(15, 20, P.tieV); kaista(19, 31, P.ruoho);   // tien etupuoli: rinne ja etujärvi omassa tasossaan (1.0002)
     c.fillStyle = P.sora;
     for (let i = Math.floor(x0v / 23); i <= x1v / 23; i++) { const x = i * 23 + 15 * hash(i * 1.3); c.fillRect(x, yr(x) - 4 + 18 * hash(i * 2.9), 2 + 2 * hash(i), 1.5); }
     // pientareen pensaat ja kanervat tien takareunassa (maa näkyy tien vierellä myös aukealla)
@@ -541,21 +558,45 @@ function piirra(K, t, S, V) {
     }
   });
 
-  // etujärvi (pientareen edessä kameraan päin): ranta D 0.8; metsässä aluskasvillisuus peittää etujärven
-  K.maailma(0.88, (c) => {
-    const rajat = [[0.80, P.jarvi[2]], [0.62, P.jarvi[3]]];
-    for (const [D, vari] of rajat) { if (!K.nakyy(D)) continue; const y = K.p3(0, 0, D)[1]; c.fillStyle = vari; c.fillRect(-2000, y, 6000, 4000); }
+  // etujärvi harjun etupuolella (kortti 10: vesi tien molemmin puolin): rinne tiestä (D 1, korkeus E) rantaan (D 0.99, korkeus max(0, E - 55): rinne ei kasva yli 55 px), vesi sen alla.
+  // Piirretään ennen tietä (D 1.0002), jotta tie, hahmo ja varjot jäävät päälle. Etuvarvikko (0.8) peittää sen metsässä ja avautuu B_016:ssa.
+  K.maailma(1.0002, (c) => {
+    const DR = 0.99, dMin = Math.max(DR - s, 0.2), dM = Math.max(1 - s, 0.2);
+    const X0 = (-200 - 960) * dMin + (P0 - 960), X1 = (2120 - 960) * dMin + (P0 - 960), dX = 46 * dM;
+    const top = [], shore = [];
+    for (let X = Math.floor(X0 / dX) * dX; X <= X1 + dX; X += dX) { top.push(K.p3(X, V.E(X + 960) - 12, 1)); shore.push(K.p3(X, Math.max(0, V.E(X + 960) - 55), DR)); }
+    const ya = shore[0][0], yb = shore[shore.length - 1][0];
+    c.save(); c.beginPath(); c.moveTo(shore[0][0], shore[0][1]);
+    for (const q of shore) c.lineTo(q[0], q[1]);
+    c.lineTo(yb, 4000); c.lineTo(ya, 4000); c.closePath(); c.clip();
+    c.fillStyle = P.jarvi[2]; c.fillRect(ya - 50, 0, yb - ya + 100, 4000);
+    const yDeep = K.p3(0, 0, 0.82)[1]; c.fillStyle = P.jarvi[3]; c.fillRect(ya - 50, yDeep, yb - ya + 100, 4000);
+    peiliPilvet(c, yH, 1100, 1.55);
     for (let i = 0; i < 24; i++) {
-      const D = lerp(0.79, 0.45, i / 24);
+      const D = lerp(0.91, 0.5, i / 24);
       if (!K.nakyy(D)) continue;
       const [, y, k] = K.p3(0, 0, D), d = D - s, jakso = 3200 * Math.max(1, d);
       for (let j = 0; j < 3; j++) {
-        const hs = hash(i * 5.1 + j * 2.3), X0 = jakso * hash(i * 9.7 + j * 4.1) + vaihe * (20 + 30 * hs);
-        const X = X0 + jakso * Math.round((P0 - 960 - X0) / jakso);
+        const hs = hash(i * 5.1 + j * 2.3), Xr = jakso * hash(i * 9.7 + j * 4.1) + vaihe * (20 + 30 * hs), X = Xr + jakso * Math.round((P0 - 960 - Xr) / jakso);
         const x = K.p3(X, 0, D)[0], l = (40 + 80 * hs) * k;
         c.fillStyle = j % 2 ? P.viivaTumma : P.viivaValo; c.fillRect(x - l / 2, y - 1, l, Math.max(1.2, 1.6 * k));
       }
     }
+    c.restore();
+    // rinne: tien reunasta rantaan (kauempi reuna = tie), rantaviiva vaalea reuna + pehmeä varjo veden puolella
+    c.fillStyle = P.ruohoV; c.beginPath(); c.moveTo(top[0][0], top[0][1]);
+    for (const q of top) c.lineTo(q[0], q[1]);
+    for (let i = shore.length - 1; i >= 0; i--) c.lineTo(shore[i][0], shore[i][1]);
+    c.closePath(); c.fill();
+    c.fillStyle = P.aluskasvi; c.globalAlpha = 0.45; c.beginPath();   // rinteen tyvi tummempi (varjo veden puolella)
+    for (let i = 0; i < top.length; i++) { const q = top[i], r = shore[i], m = [lerp(q[0], r[0], 0.68), lerp(q[1], r[1], 0.68)]; i ? c.lineTo(m[0], m[1]) : c.moveTo(m[0], m[1]); }
+    for (let i = shore.length - 1; i >= 0; i--) c.lineTo(shore[i][0], shore[i][1]);
+    c.closePath(); c.fill(); c.globalAlpha = 1;
+    const kr = shore[0][2];
+    c.strokeStyle = 'rgba(25,45,65,0.22)'; c.lineWidth = Math.max(2, 7 * kr); c.beginPath(); c.moveTo(shore[0][0], shore[0][1] + 3 * kr);
+    for (const q of shore) c.lineTo(q[0], q[1] + 3 * kr); c.stroke();
+    c.strokeStyle = P.ruoho; c.lineWidth = Math.max(1.5, 4 * kr); c.beginPath(); c.moveTo(shore[0][0], shore[0][1]);
+    for (const q of shore) c.lineTo(q[0], q[1]); c.stroke();
   });
   // etualan varvikko: matala, pehmeäreunainen kaista vain kuvan alalaidassa, hänen jalkojensa (kuvassa) alapuolella; ei runkoja hänen kaistallaan
   K.taso(0.8, (c) => {
@@ -575,7 +616,7 @@ function piirra(K, t, S, V) {
   });
   // etuala äärilaajassa (fermaatti_002): etujärven vastapuolen penger, rantakaisla ja mäntyjen latvat peittävät etujärven alaosan
   K.taso(0.75, (c) => {
-    const [x0v, x1v] = nakyva(0.75, 300), yt = 830;
+    const [x0v, x1v] = nakyva(0.75, 300), yt = K.tasolle([960, 1005], 0.75)[1] + 120;   // kehysmassa pysyy kuvan alareunassa: etujärvi jää näkyviin
     const reunaY = (x) => yt + 26 * Math.sin(x * 0.0043 + 1) + 14 * Math.sin(x * 0.011);
     c.fillStyle = P.ruohoV; c.beginPath(); c.moveTo(x0v, 3000);
     for (let x = x0v; x <= x1v; x += 40) c.lineTo(x, reunaY(x));
