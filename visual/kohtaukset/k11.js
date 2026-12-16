@@ -58,7 +58,7 @@ const HOR = 560, VR = 790, F = 4000, CXk = 960, CYk = 540;
 const HK = 230, ASKEL = 4.4 * HK / 7.5;
 const KATOS = { x0: -340, x1: 40, etu: 1.1, taka: 1.2, kork: 300 };   // katos seisoo tien TAKAPIENTAREELLA: avoin etupuoli (etu) tielle ja kameraan päin, umpinainen takaseinä (taka) metsään päin; päädyt avoimet
 const LAMPPU = { X: 390, D: 1.12, kork: 640, varsi: 230 };   // lamppu katoksen oikealla puolella, pää (X=160) katoksen reunan ulkopuolella
-const PENKKI = { y: 51, x0: -300, x1: -118, D: 1.18 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
+const PENKKI = { y: 51, x0: -182, x1: 0, D: 1.18 };      // istuinkorkeus = rigin istuin 1.55 pään mittaa
 const ISTUIN = { X: -150, D: 1.15, DKAT: 1.085 };   // DKAT = pientare katoksen edessä (tien ja katoksen välissä)
 const TIE = { lahi: 420, kauko: -300, piennar: -900, keski: 185 };   // etäisyys auton reitistä kameraa kohti (+); tie on KAMERAN ja katoksen välissä; auto ajaa kauempana (oikea) kaistalla, keskiviiva sen kameran puolella
 const BUSSI = { L: 1500, hw: 165, H: 400, v: 2100, Zc: 3950 };
@@ -138,7 +138,6 @@ function valmistele(S) {
 
   const V = { tA, tIn, tK, tR, tKortti, tM, tMs, tBus, tB110, tLahto, tB111, tLoppu, G, osuus, tuuliV, ranta, vaihe, pilvi, tuuliH, mel, puu, jou,
     fas, rate, tStop, ulosFas, iskutKuiv, rx, ry, rd, rv, rh };
-  V.tT0 = tLahto - 1.1; V.tT1 = tLahto + 0.5;                          // kääntyminen vaiheittain (pää ensin, vartalo perässä) ennen lähtöä, dim_aalto_026
   V.tTail = tBus + BUSSI.L / BUSSI.v;
   // --- auton reitti: kaukainen suora (oikealta takaa) -> kaarre -> kaista (Z = Zc, vasemmalle) ---
   { const R = REITTI.R, a = REITTI.kaltevuus, l = Math.hypot(a, 1), u = [a / l, 1 / l], d0 = [-u[0], -u[1]];
@@ -165,10 +164,10 @@ function valmistele(S) {
 // hänen paikkansa, tilansa ja ajoituksensa (kaikki cue- ja iskusidottuja)
 function hanen(V, t) {
   let X, kav, sykli;
-  if (t <= V.tStop) { const st = V.fas(V.tStop) - V.fas(t); X = ISTUIN.X - ASKEL * st; sykli = V.fas(t) / 2; kav = 1; }
+  if (t <= V.tStop) { const st = V.fas(V.tStop) - V.fas(t); X = ISTUIN.X + ASKEL * st; /* tulee oikealta, kulkee vasemmalle: sama suunta koko kohtauksen */ sykli = V.fas(t) / 2; kav = 1; }
   else if (t < V.tLahto) { X = ISTUIN.X; sykli = V.fas(V.tStop) / 2; kav = 1 - smooth(V.tStop, V.tStop + 0.5, t); }
   else { const u = V.ulosFas(t); X = ISTUIN.X - ASKEL * u; sykli = u / 2; kav = smooth(V.tLahto, V.tLahto + 0.8, t); }
-  const stepsFromSeat = (ISTUIN.X - X) / ASKEL;
+  const stepsFromSeat = Math.abs(ISTUIN.X - X) / ASKEL;
   const D = t < V.tMs ? lerp(ISTUIN.DKAT, ISTUIN.D, smooth(0.0, 1.0, 1.0 - stepsFromSeat)) : lerp(ISTUIN.D, ISTUIN.DKAT, smooth(V.tMs + 0.15, V.tMs + 1.15, t));   // sisään pilarin ja penkin editse tasolla DKAT (ne piirtyvät hänen takanaan), viimeisellä askeleella penkille (D 1.15); nousun yhteydessä (istuu laskee) astuu penkin edestä tasolle DKAT ja kävelee ulos sitä pitkin
   const istuu = smooth(V.tR, V.tR + 1.4, t) * (1 - smooth(V.tMs + 0.15, V.tMs + 1.15, t));
   const nost = smooth(V.tMs + 0.1, V.tBus - 0.6, t) * (1 - smooth(V.tTail + 0.05, V.tTail + 1.25, t));   // käsi ylös ENNEN autoa (huippu 0.6 s ennen A_033), laskee heti kun auton perä on ohi (A_033 + pituus/vauhti)
@@ -178,10 +177,10 @@ function hanen(V, t) {
   const alas = smooth(V.tMs + 0.1, V.tMs + 0.9, t);
   let e = ylos * (1 - 0.8 * alas);
   e = lerp(e, 0.85, tasku) * (1 - smooth(V.tLahto - 0.3, V.tLahto + 0.3, t));
-  const kaan = smooth(V.tT0, V.tT1, t), suunta = kaan < 0.5 ? 1 : -1;
+  const suunta = -1;   // ei käännöstä: vartalon suunta sama joka ruudussa
   const leuka = smooth(V.tBus + 0.3, V.tBus + 1.2, t);
   const sisaan = 0;                                                                                       // kortin lähikuvaa ei näytetä (tuotanto P27, käsikirjoitus 3.2a)
-  return { X, D, kav, sykli, istuu, nost, kuiv, e, suunta, kaan, leuka, sisaan };
+  return { X, D, kav, sykli, istuu, nost, kuiv, e, suunta, leuka, sisaan };
 }
 
 function kasvoY(h) { return HK * (0.93 - 0.31 * h.istuu); }                // kasvojen korkeus (maailman yks.)
@@ -192,13 +191,13 @@ function kamera(t, S, V) {
   const h = hanen(V, t);
   const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
   const dir = h.suunta;
-  const seuraa = fokus(h, kasvoY(h) * 0.5, 120);
+  const seuraa = fokus(h, kasvoY(h) * 0.5, -120);
   let zoom = 1, x = CXk, y = CYk;
   const e0 = smooth(0, 1, V.osuus(V.tIn, V.tK, t));
-  zoom = lz(1, ZOOM.tele, e0); x = lerp(CXk + h.X + 520, seuraa[0], e0); y = lerp(CYk, seuraa[1], e0);
+  zoom = lz(1, ZOOM.tele, e0); x = lerp(CXk + h.X - 520, seuraa[0], e0); y = lerp(CYk, seuraa[1], e0);
   const laaja = [CXk + 230, 560];
   if (t > V.tK) { const e = smooth(0, 1, V.osuus(V.tK, V.tR, t)); zoom = lz(ZOOM.tele, ZOOM.laaja, e); x = lerp(seuraa[0], laaja[0], e); y = lerp(seuraa[1], laaja[1], e); }
-  const lahiIst = fokus({ ...h, istuu: 1, D: ISTUIN.D, X: ISTUIN.X }, kasvoY({ istuu: 1 }) - 10, 20);
+  const lahiIst = fokus({ ...h, istuu: 1, D: ISTUIN.D, X: ISTUIN.X }, kasvoY({ istuu: 1 }) - 10, -20);
   if (t > V.tR) { const e = smooth(0, 1, V.osuus(V.tR, V.tM, t)); zoom = lz(ZOOM.laaja, ZOOM.lahi, e); x = lerp(laaja[0], lahiIst[0], e); y = lerp(laaja[1], lahiIst[1] - 10, e); }
   const keski = [CXk + 50, 540];
   if (t > V.tMs) { const e = smooth(0, 1, V.osuus(V.tMs, V.tBus - 0.5, t)); zoom = lz(ZOOM.lahi, ZOOM.bussi, e); x = lerp(lahiIst[0], keski[0], e); y = lerp(lahiIst[1] - 10, keski[1], e); }
@@ -424,9 +423,9 @@ function piirra(K, t, S, V) {
   K.maailma(PENKKI.D, (c) => {   // penkki: istuinlaudan yläpinta ja selkänoja ennen häntä (hän istuu laudalla D 1.15, lauta D 1.12..1.19, päättyy hänen polviensa kohdalle)
     const y = PENKKI.y;
     quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y, Db), P3(PENKKI.x0, y, Db)].map(pt), '#565C63');            // istuinlaudan yläpinta
-    for (const X of [PENKKI.x0 + 15]) { const a = P3(X - 5, y - 9, Db - 0.01), b = P3(X + 5, 0, Db - 0.01); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
+    for (const X of [PENKKI.x1 - 15]) { const a = P3(X - 5, y - 9, Db - 0.01), b = P3(X + 5, 0, Db - 0.01); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
     const q = (a2, b2, c2, d2, vari) => { const p = (X, Y) => P3(X, Y, Db); quad(c, [p(a2, b2), p(c2, b2), p(c2, d2), p(a2, d2)].map(pt), vari); };
-    q(PENKKI.x0 + 40, 135, PENKKI.x0 + 50, y, '#4A4F55'); q(PENKKI.x0 + 40, 135, PENKKI.x0 + 150, 120, '#4A4F55');
+    q(PENKKI.x1 - 50, 135, PENKKI.x1 - 40, y, '#4A4F55'); q(PENKKI.x1 - 150, 135, PENKKI.x1 - 40, 120, '#4A4F55');   // selkänoja hänen selkänsä takana (oikealla, hän katsoo vasemmalle)
   });
   K.maailma(Df, (c) => {   // istuinlaudan etureuna ja etujalat piirtyvät hänen jälkeensä: hän istuu laudalla, ei sen edessä
     const y = PENKKI.y;
@@ -467,21 +466,10 @@ function piirra(K, t, S, V) {
       K.valo.savy = lerp(lerp(0.5, 0.3, katto), 0.2, kei);
       K.valo.reuna = lerp(lerp(0.12, 0.2, katto), 0.6, kei);
     }
-    const piirraHahmo = (suunta, asent, sx, alfa) => {
-      c.save(); c.globalAlpha *= alfa; c.translate(x, 0); c.scale(sx, 1); c.translate(-x, 0);
-      K.hahmo(c, { x, y, korkeus: HK / h.D, suunta, asento: asent, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: lerp(0.1, 0.4, valossa), varjoPituus: lerp(0.3, 1, valossa) });
-      c.restore();
-    };
-    if (h.kaan <= 0.001 || h.kaan >= 0.999) piirraHahmo(h.suunta, as, 1, 1);
-    else {   // luonteva käännös: pää johtaa (katse kulkee kameran ohi), paino siirtyy, jalat astuvat kaksi askelta paikallaan, vartalo kääntyy perässä
-      const kp = h.kaan, k0 = as.kaanto ?? 0.62, th = k0 * lerp(1, -1, smooth(0.05, 0.62, kp));
-      const wS = 0.8 * Math.sin(Math.PI * kp) * (1 - h.kav);
-      const as2 = wS > 0.01 ? { ...sekoitaAsento(as, kavely(kp), wS), korttiKuva, talvi: 0.6, kortti: as.kortti, ilme: as.ilme, istuinLaji: 'ei' } : as;
-      const sx = kp < 0.5 ? lerp(1, 0.78, smooth(0.2, 0.5, kp)) : lerp(0.78, 1, smooth(0.5, 0.85, kp));
-      const aB = smooth(0.42, 0.6, kp), kl = (as2.kallistus || 0) + 5 * Math.sin(Math.PI * kp);
-      if (aB < 0.999) piirraHahmo(1, { ...as2, kaanto: th, kallistus: kl }, sx, 1);
-      if (aB > 0.001) piirraHahmo(-1, { ...as2, kaanto: -th, kallistus: kl }, sx, aB);
-    }
+    // pää johtaa katseen: valoihin (oikealle, olan yli) matala_askel_018 -> nousu, seuraa autoa aksentti_A_033 ympäri; vartalo ei käänny (suunta aina h.suunta)
+    { const kB = as.kaanto ?? 0.62, valoihin = smooth(V.tM, V.tMs + 0.5, t), seuraa = smooth(V.tBus - 1.3, V.tBus + 0.9, t);
+      as.kaanto = lerp(lerp(kB, -0.3, valoihin), kB, seuraa); }
+    K.hahmo(c, { x, y, korkeus: HK / h.D, suunta: h.suunta, asento: as, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: lerp(0.1, 0.4, valossa), varjoPituus: lerp(0.3, 1, valossa) });
   });
 
   // ---- räntä katoksen edessä (keskitaso), auton valon pyyhkäisy hänen ja katoksen ylitse ----
@@ -608,7 +596,7 @@ function piirra(K, t, S, V) {
 }
 
 const kortti = teeKortti({
-  id: 'k11', otsikko: 'Linja-autopysäkki · marraskuu', paletti: P,
+  id: 'k11', peili: true, otsikko: 'Linja-autopysäkki · marraskuu', paletti: P,
   valo: { kohti: [0.62, -0.78], vari: '#E9C690', varjo: '#2B3036', heitto: [-0.32, 0.08], reuna: 0.5, savy: 0.16 },
   horisontti: HOR, vesiraja: VR,
   valmistele, kamera, piirra,
