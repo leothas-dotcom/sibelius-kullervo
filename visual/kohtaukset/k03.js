@@ -1,35 +1,27 @@
-// k03 "Punkaharju · harjutie" – versio 4 (Nikon katselupalaute 7.12.: pyörä ei lävistä häntä, tie ja vauhti seuraavat melodiaa,
-// puut kasvavat maasta, saaret oikeaan paikkaan). Kirjasto: visual/kortti.js. Malli: k02.js.
-// Miljöö, värit ja ajaminen ennallaan. Hän TEKEE: lähtee kävelemään pyörää (K02:n laiturilta, pyörä on hänen takanaan kauempana kuin hän,
-// yksi askel per isku) -> vilkaisu korttiin kävellessä (kortti pienenä kädessä, ei lähikuvaa; 3.2a) -> nousee pyörälle -> polkee (yksi
-// poljinkierros per isku, nopeus kerrotaan melodian suunnalla) -> seisten polkimilla kun melodia nousee, rullaa kun melodia laskee
-// -> päästää kädet irti ja huutaa, kaiku vastaa -> jarruttaa fermaatissa (takapyörän ura) -> astuu pois, varjostaa silmiä -> taluttaa.
-// Käyttö: visual/index.html?kohtaus=k03 (lisäys &mittaa=1 tulostaa korrelaation konsoliin)
+// k03 "Punkaharju · harjutie" – versio 5 (vedos 6, käsikirjoitus §9.3: ei taluttamista eikä pyörälle nousua; tie seuraa jousia). Kirjasto: visual/kortti.js. Malli: k02.js.
+// Hän AJAA koko kohtauksen (leikkaus K02:sta): hidas poljenta (puoli kierrosta per isku) -> aksentti_A_003: kiihdytys (ensimmäinen kova polkaisu)
+// -> kruisaus (yksi kierros per isku, vauhti x melodian suunta) -> kädet irti vain korkea_askel_005:n jaksossa, huuto -> jarruttaa fermaatti_002:ssa
+// lähes pysähdyksiin, pysyy satulassa ja kääntää pään järvelle (takapyörän ura). Ei tangolta nousua, ei seisomista pyörän vieressä, ei korttia.
+// Käyttö: visual/index.html?kohtaus=k03 (lisäys &mittaa=1 tulostaa korrelaation ja jalan ruutu-y:n melodian rinnalla konsoliin)
 // VALO (13b): matala aurinko järven yllä, kaukotasolla D=30 paikassa [1250,420]; valo.kohti ja valo.heitto lasketaan joka kuvassa auringon ruutupaikasta hahmoon (piirra alku).
 //
-// PYÖRÄ JA HÄN (V4): kävellessä pyörä piirretään erikseen hänen TAKANAAN (kauempana kameraa kuin hän), hän kulkee sen lähemmällä puolella:
-// pyörän runko ei kulje vartalon läpi. Ajossa pyörä on rigissä (lähempi jalka pyörän edessä, kauempi takana). Vaihe (nouseminen ja
-// astuminen pois) ristiinhäivytetään kun m 0.6..1.0, jolloin kuvat ovat samassa asennossa.
-// TIE JA MAASTO (V4): tien korkeus E(x) = H(t(x)); H(t) = 260 px * melodian kontuuri (melodia_f0, mediaani + luotettavuuspainotettu
-// alipäästö), kerrottuna nopeudesta riippuvalla amplitudilla (kävellessä lähes tasainen). Harjun rinteet laskevat rantaan (Z), puut ja
-// pienet niemet ovat harjun maalla (maalla()), vesi alkaa rantaviivasta; saaret vedessä omalla syvyydellään (maailma-koordinaatit).
+// TIE JA MAASTO: tien korkeus E(x) = H(t(x)); H(t) = 200 px * melodian kontuuri (melodia_f0, mediaani + luotettavuuspainotettu alipäästö, tau 1 s),
+// koko kohtauksen täydellä amplitudilla (hidastuu vasta jarrutukseen). Kamera seuraa tietä SEURAA-osuuden verran, loput näkyy hänen nousunaan/laskuna ruudulla.
+// Harjun rinteet laskevat rantaan (Z), puut ja pienet niemet ovat harjun maalla (maalla()), vesi alkaa rantaviivasta; saaret vedessä omalla syvyydellään.
 //
 // ANKKURITAULUKKO (CLAUDE.md 1). Viisi musiikkikerrosta (käsikirjoitus 3.4) omilla riveillään; ankkuriton liike on poistettu.
 //   KERROS 1 PULSSI JA RYTMI                     | cue / kanava                                   | aikavakio
-//   askel taluttaessa: yksi per isku              | S.ev.iskut (fas(t) = isku-lukumäärä, C1-Hermite)| askellus nousee 0.9 s ensimmäisestä iskusta >= t01+0.5
-//   poljinkierros: yksi per isku (ylhäällä iskussa)| S.ev.iskut; kierrokset = kuljettu matka/kehä   | tRamp ratkaistu: kokonaisia kierroksia A_003 -> tAlign
+//   poljinkierros: puoli per isku alussa -> yksi per isku| S.ev.iskut; kierrokset = kuljettu matka/kehä   | tRamp ratkaistu: kokonaisia kierroksia A_003 -> tAlign
 //   renkaan kehänopeus = kuljettu matka           | matka = integraali(nopeus), pyörän vaihe = matka/kehä (piirraPyora/keho) | –
-//   nopeus ajossa x melodian suunta                | melodia_f0 -> kontuuri (d/dt): nousu 0.7x .. lasku 1.3x, tanh(d/0.2) | alipäästö 0.5 s; sisään tRamp .. +1.5 s
-//   kiihdytys polkaisusta kruisaukseen             | aksentti_A_003 -> aksentti_B_014 (tRamp)       | smoothstep; kävelynopeus -> iskutahti
-//   jarrutus, takapyörän ura                      | dim_aalto_006.alku -> fermaatti_002.loppu      | smoothstep; ura = takapyörän todellinen reitti
+//   nopeus x melodian suunta (ylämäki hitaammin)  | melodia_f0 -> kontuuri (d/dt): nousu 0.7x .. lasku 1.3x, tanh(d/0.2) | alipäästö 0.5 s; koko kohtaus
+//   kiihdytys polkaisusta kruisaukseen             | aksentti_A_003 -> kierrostasaus (tRamp)         | smoothstep; hidas (0.5 kierr./isku) -> 1 kierr./isku
+//   jarrutus pysähdykseen, takapyörän ura          | dim_aalto_006.alku -> fermaatti_002.loppu      | smoothstep; ura = takapyörän todellinen reitti
 //   KERROS 2 MELODIA                              |
-//   tien ja maaston korkeus E(x)                   | melodia_f0 + melodia_luotettavuus (kontuuri norm 0..1) | H = norm x A(x): A 0.2 HAMP kävellessä, HAMP ajossa (nousu 3000 px:n matkalla), ei viivettä
-//   hänen korkeutensa ruudulla                     | sama E (kamera seuraa tietä 70 %)              | –
+//   tien ja maaston korkeus E(x)                   | melodia_f0 + melodia_luotettavuus (kontuuri norm 0..1) | H = norm x A(x): A = HAMP koko ajon, laskee 0.2:een jarrutuksessa, ei viivettä
+//   hänen korkeutensa ruudulla                     | sama E (kamera seuraa tietä 50 %)              | –
 //   seisten polkeminen (nousu)                     | melodian kontuurin nousu d > 0.1..0.28 /s      | alipäästö 0.45 s (sisään/ulos)
 //   rullaa (lasku): suoristuu, rento               | melodian kontuurin lasku d < -0.1..-0.28 /s    | alipäästö 0.45 s
 //   katse alas -> pää nousee -> eteenpäin          | paateema_alkuaihe_2 / paateema_hyppy_2 / paateema_jatko_1 (teema-osat) | 0.9 s
-//   kortti taskusta käteen (korttiTaskuun 1->0)     | fermaatti_001.alku..loppu (1.24 s)               | lineaarinen u, toiminto pehmentää; kamera puolikuva (ei lähikuvaa)
-//   kortti käteen -> taskuun (korttiTaskuun 0->1)   | aksentti_B_008.t -/+ 0.625 s (kortti vaihtuu taskulla B_008:ssa) | 1.25 s; pää nousee kun käsi lähtee kortilta
 //   KERROS 3 BASSO JA URKUPISTE = MAA              |
 //   pöly takarenkaasta, määrä = pehmeä(matala)     | S.ev.iskut (synty) + S.kanava('matala')        | ikä 1.4 s
 //   sora ropisee ensimmäisestä polkaisusta         | aksentti_A_003                                 | sora 0.7 s
@@ -37,14 +29,12 @@
 //   KERROS 4 SOITIN -> KUKA LIIKKUU                |
 //   jouset: rungot, runkojen varjot, järven viivat | matka (rungot ohi) + S.pehmea('jouset_arco') (varjojen tummuus, kohtalainen) + orkesteri_aanekkyys (viivat) | 0.3 / 1.0 s
 //   pasuunat/tuuba -> paino                        | EI luotettavaa kanavaa (muut_vasket, kayratorvet, puupuhaltimet mitattu ~ 0 koko 30-72 s, kuunteluopas 6.5): paino = tien nousu (melodian kontuuri) + cue aksentti_B_016 | –
-//   puupuhaltimet/torvet -> hänen kätensä, huuto    | korkea_askel_005 (kädet irti) -> tasanne_005 (huuto), ei luotettavaa soitinkanavaa | irti 1.0 s, huuto 0.25+1.0 s
+//   kädet irti tangosta (korkea_askel_005:n jakso), huuto | korkea_askel_005 (irti 0.6 s, lähikäsi ensin) -> dim_aalto_006.alku (takaisin tangolle) -> tasanne_005 (huuto) | irti 0.6 s, huuto 0.25+1.0 s
 //   KERROS 5 PIDETYT JA SISÄÄNTULOT                |
 //   kaiku vastaa: renkaat vastarannan vedessä      | tremolo_ehdokas_001.alku..loppu, tahdin_alut   | rengas 2.6 s
-//   käsi otsalle, katsoo kauas                     | tremolo_ehdokas_001.loppu .. korkea_askel_006  | sisään 0.9 s, ulos 0.7 s
 //   kamera: huuto puolikuvaan                      | korkea_askel_005 .. dim_aalto_006.alku         | +120 % zoom, 1.2 s
+//   pään kääntö järvelle, ilme lepoon              | fermaatti_002.alku .. loppu                    | smoothstep, jää
 //   kamera nousee äärilaajaan (hahmo 27 %)         | fermaatti_002.alku -> +4.5 s                    | 1.2x zoom
-//   nousee pyörälle / astuu pois (sisään 1.1 s)    | parina_ehdokas_003.alku -> aksentti_A_003 ; fermaatti_002.loppu +1.0 s | smoothstep; ristiinhäivytys m 0.6..1.0
-//   taluttaa eteenpäin äärilaajassa                | tasanne_006.alku                               | askellus nousee 0.9 s
 //   männyt huojuvat, järvien viivat                | orkesteri_aanekkyys voimana (jouset)           | S.voima massa 2 kitka 1.5 jousi 1 / massa 1.5 kitka 1
 //   tukka ja takki tuulessa                        | orkesteri_aanekkyys + ajonopeus                | S.pehmea 0.3 / 1.2
 //   väri K02:n iltaruskosta päiväksi (sauma)       | orkesteri_aanekkyys integroituna t01 .. parina_ehdokas_003 (V.paiva) | palettien sekoitus ILTA -> PAIVA, smoothstep
@@ -53,20 +43,20 @@
 //   maasto, ranta, saaret, puiden paikka           | staattinen maisema (ei omaa liikettä): liikkuu vain kameran siirtona (parallaksi D:n mukaan); korkeus = E(x) | –
 // Diskreettien tekojen väli: ks. loppuraportti (pisin väli mitattu ruudusta).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, TOIMINNOT, sekoitaAsento, kavely, piirraPyora } from '../keho.js';
+import { TOIMINNOT } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
-import { korttiKuvaKehoon } from './kortti_esine.js';
 
 const HOR = 470, YT = 700;                                   // horisontti ja tien pinta syvyydellä 1 (kuvan y)
 const HAHMO = { X: -170, korkeus: 240 };                      // pyörän paikka mountin hetkellä (viitetaso) ja hahmon korkeus
 const H32 = HAHMO.korkeus / 7.5;                              // yksi pään mitta px:inä
-const STEP = 2.2 * H32;                                       // yksi askel (kavely()-sykli: jalka kulkee +1.2 -> -1.0 pään mittaa)
+
 const PK = 2.6 * 2 * Math.PI * 1.42 * H32;                    // matka per poljinkierros = välitys x renkaan kehä (px)
-const ZOOM = { alku: 1.15, puoli: 3.0, kavely: 2.8, ajo: 2.0, auki: 1.85, laaja: 1.6, huuto: 2.2 };   // puoli = vilkaisu korttiin vyötäröstä ylös (3.2a: ei lähikuvaa)
-const PANO = 1.25;   // kortin pano taskuun (s), vähintään 1.2
-const VETO = 1.6, AUKI_KESTO = 2.5, NOUSU = 4.5, SORA = 0.7, KAV_SIIRTO = 2.4, ASKEL_NOUSU = 0.9;
+const ZOOM = { ajo: 2.0, auki: 1.85, laaja: 1.6, huuto: 2.2 };
+const AUKI_KESTO = 2.5, NOUSU = 4.5, SORA = 0.7;
+const HIDAS = 0.5;                                            // alun poljenta: puoli kierrosta per isku (yksi kierros joka toinen isku)
+const X_A3 = 900;                                             // pyörän keskiön x aksentti_A_003:ssa (metsä alkaa 1150: sama paikka kuin ennen)
 const AJO_X = 760;                                            // hänen paikkansa ruudulla ajon aikana (tilaa edessä)
-const HAMP = 200, SEURAA = 0.7;                               // tien korkeuden vaihteluväli (viitetaso px) ja kuinka suuren osan siitä kamera seuraa (loput näkyy hänen nousunaan ruudulla)
+const HAMP = 200, SEURAA = 0.5;                               // tien korkeuden vaihteluväli (viitetaso px) ja kuinka suuren osan siitä kamera seuraa (loput näkyy hänen nousunaan ruudulla)
 const VALO_AZ = 450, VALO_PIT = 0.707, VALO_LYHENNYS = 0.36;  // auringon sivuetäisyys (px) joka vastaa 45 asteen azimuttia; varjon maapituus; pystylyhennys (heitto [-0.5, 0.18] kun azimutti 45)
 const PUFF = 1.4, SKID = 16;                                 // pölyn ikä (s), takapään liuku (px) jarrutuksessa
 const sekoitaVari = (a, b, k) => {   // kaksi hex-väriä -> rgb-merkkijono
@@ -75,10 +65,6 @@ const sekoitaVari = (a, b, k) => {   // kaksi hex-väriä -> rgb-merkkijono
 };
 const lz = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
 const ilmeMix = (a, b, k) => { const A0 = typeof a === 'string' ? ILMEET[a] : a, B0 = typeof b === 'string' ? ILMEET[b] : b, o = {}; for (const key of Object.keys(A0)) o[key] = lerp(A0[key], B0[key] ?? A0[key], k); return o; };
-
-// pyörän tangon otekohdat (rigin koordinaatit, origo = keskiö); samat kuin pyoraily():ssä
-const RIP = TOIMINNOT.pyoraily(0, { irti: 0 });
-const GRIP_E = RIP.ikE.slice(), GRIP_T = RIP.ikT.slice();
 
 const P = {   // paletti: kulta ja kerma, järvensininen, männyn tumma vihreä, kaarna-okra, hiekka, ruoho
   tausta: '#1E2A2E',
@@ -132,9 +118,9 @@ function melodiaKontuuri(S, ta, tb, t1, t2) {
 function valmistele(S) {
   const cu = (id) => { const c = S.cue(id); if (!c) throw new Error('k03: cue puuttuu: ' + id); return c; };
   const ta = (id) => { const c = cu(id); return c.t ?? c.alku; };
-  const f1 = cu('fermaatti_001'), b8 = cu('aksentti_B_008'), a3 = cu('aksentti_A_003'), b16 = cu('aksentti_B_016');
+  const a3 = cu('aksentti_A_003'), b16 = cu('aksentti_B_016');
   const k5 = cu('korkea_askel_005'), f2 = cu('fermaatti_002'), par = cu('parina_ehdokas_003'), b14 = cu('aksentti_B_014');
-  const dim6 = cu('dim_aalto_006'), tas5 = cu('tasanne_005'), trem = cu('tremolo_ehdokas_001'), k6 = cu('korkea_askel_006'), tas6 = cu('tasanne_006');
+  const dim6 = cu('dim_aalto_006'), tas5 = cu('tasanne_005'), trem = cu('tremolo_ehdokas_001');
   const osa = (laji, id) => { const e = S.teemaEsiintymat(laji).find((x) => x.id === id); if (!e) throw new Error('k03: teema puuttuu: ' + id); return e; };
   const teema = osa('paateema', 'paateema_1'), alkuaihe = osa('paateema_alkuaihe', 'paateema_alkuaihe_2');
   const hyppy = osa('paateema_hyppy', 'paateema_hyppy_2'), jatko = osa('paateema_jatko', 'paateema_jatko_1');
@@ -173,13 +159,14 @@ function valmistele(S) {
   const laskuP = tasoita((t) => smooth(0.10, 0.28, -mk.d(t)), 0.45);      // melodia laskee -> alamäki, hän rullaa
   const vauhtiK = tasoita((t) => 1 - 0.30 * Math.tanh(mk.d(t) / 0.2), 0.5); // nousussa hitaammin (0.7x), laskussa nopeammin (1.3x)
 
-  // --- nopeusprofiili: kävely (yksi askel per isku) -> kiihdytys (kävelynopeus -> yksi kierros per isku) -> jarrutus -> kävely ---
-  const tDn0 = bi.find((x) => x >= f1.loppu + 0.6), tAlignHaku = (c) => bi.find((x) => x >= c);
-  const tW0 = tAlignHaku(t01 + 0.5), tM = par.alku, tA3 = a3.t, tB0 = dim6.alku, tB1 = f2.loppu, tW1 = tas6.alku;
+  // --- nopeusprofiili: hidas poljenta (HIDAS kierrosta per isku) -> kiihdytys polkaisusta (A_003) -> kruisaus (yksi kierros per isku) -> jarrutus pysähdykseen ---
+  const tAlignHaku = (c) => bi.find((x) => x >= c);
+  const tM = par.alku, tA3 = a3.t, tB0 = dim6.alku, tB1 = f2.loppu;
   const vProfiili = (t, tRamp) => {
-    const g1 = smooth(tW0, tW0 + ASKEL_NOUSU, t), e = smooth(tA3, tRamp, t), b = 1 - smooth(tB0, tB1, t), g2 = smooth(tW1, tW1 + ASKEL_NOUSU, t);
-    const cm = lerp(1, vauhtiK(t), smooth(tRamp, tRamp + 1.5, t));   // melodian suunta kerroin vasta kruisauksessa (kierrosten tasaus pysyy)
-    return (((1 - e) * STEP + e * PK * cm) * rate(t) * g1 * b) + STEP * rate(t) * g2;
+    const e = smooth(tA3, tRamp, t), b = 1 - smooth(tB0, tB1, t);
+    // melodian suunta kerroin (ylämäki hitaammin, alamäki nopeammin): alussa heti, polkaisun jälkeen kierrosten tasaus pysyy kunnes kruisaus alkaa
+    const cm = lerp(lerp(vauhtiK(t), 1, smooth(tA3, tA3 + 0.6, t)), vauhtiK(t), smooth(tRamp, tRamp + 1.5, t));
+    return lerp(HIDAS, 1, e) * PK * cm * rate(t) * b;
   };
   const DT = 1 / 200, t0 = t01 - 1;
   const integroi = (tRamp, tLoppu) => {
@@ -198,7 +185,7 @@ function valmistele(S) {
   const tRamp = paras.tRamp;
   const tbl = integroi(tRamp, tEnd + 0.1);
   const s = (t) => lue(tbl, t);
-  const xStart = (960 + HAHMO.X) - s(tM);
+  const xStart = X_A3 - s(tA3);
   const X = (t) => xStart + s(t);                               // pyörän keskiön x (viitetaso)
   const vv = (t) => (s(t + 0.01) - s(t - 0.01)) / 0.02;         // nopeus px/s
   const kierros0 = -s(tA3) / PK;                                // vaihe: lähipoljin ylhäällä A_003:ssa ja joka iskussa sen jälkeen
@@ -206,8 +193,8 @@ function valmistele(S) {
   // tie: korkeus H(t) = A(x) x melodian kontuuri (norm 0..1). Amplitudi A on matkan (x) funktio: kävellessä pieni (0.2 HAMP, pierun juuressa 0),
   // nousee ajoon 3000 px:n matkalla polkaisusta (A_003) ja laskee jarrutukseen mennessä; näin nousukulma pysyy loivana kun nopeus on pieni.
   // E(x) = H sillä hetkellä, kun hän on kohdassa x (x kasvaa monotonisesti, joten tie on yksiselitteinen)
-  const xS0 = xStart + s(t01), xR0 = xStart + s(tA3), xB1 = xStart + s(tB1);
-  const ampX = (x) => HAMP * (0.2 * smooth(xS0, xS0 + 600, x) + 0.8 * smooth(xR0, xR0 + 3000, x)) * (1 - 0.8 * smooth(xB1 - 3200, xB1 - 300, x));
+  const xB1 = xStart + s(tB1);
+  const ampX = (x) => HAMP * (1 - 0.8 * smooth(xB1 - 3200, xB1 - 300, x));
   // E on matkan x funktio: taulukkoon otetaan jokainen x vain ensimmäisellä ohituskerralla (seisoessa x ei toistu, joten tie ei hyppää eikä kallistu),
   // jonka jälkeen tasaväliseksi ruudukoksi, Lipschitz-rajoitin (nousukulma <= KULMA_MAX, molempiin suuntiin) ja kaksi pehmennystä (reunat pyöreiksi)
   const KULMA_MAX = 0.36, DXE = 8;
@@ -233,7 +220,6 @@ function valmistele(S) {
   for (let x = f2.alku; x < tB1; x += 0.1) puffit.push(x);
   // kaiku: yksi rengas per tahti kaiku-jaksolla
   const kaiut = (S.ev.tahdin_alut || []).filter((x) => x >= trem.alku - 0.05 && x <= trem.loppu);
-  const brow0 = trem.loppu;
   if (typeof location !== 'undefined' && /mittaa/.test(location.search)) {   // mittaus: tien korkeus vs melodian kontuuri (Pearson), jaksot
     const hh = [], ms = [], dd = [];
     for (let t = t01; t <= tEnd - 1; t += 0.05) { hh.push(E(X(t))); ms.push(mk.norm(t)); dd.push(E(X(t + 0.5)) - E(X(t - 0.5))); }
@@ -244,32 +230,27 @@ function valmistele(S) {
     console.log(`[k03mitta] ajo-osuus (A_003..jarrutus) r = ${r(hh.slice(i0, i1), ms.slice(i0, i1)).toFixed(3)}`);
     console.log(`[k03mitta] UUSI r(tien korkeus, melodia) = ${r(hh, ms).toFixed(3)}; r(tien muutos, melodian muutos) = ${r(dd, dm).toFixed(3)}; max nousukulma = ${maxKulma.toFixed(3)}; E ${Math.min(...hh).toFixed(0)}..${Math.max(...hh).toFixed(0)} px; n=${hh.length}`);
   }
-  return { f1, b8, a3, b16, k5, f2, par, b14, dim6, tas5, trem, k6, tas6, alkuaihe, hyppy, jatko, tTeema: teema.alku, tJatko: jatko.alku,
-    t01, tW0, tM, tA3, tB0, tB1, tW1, tRamp, tDn0, brow0, nousuP, laskuP, F, osuus, tuuliV, vaihe, tuuliH, matalaP, jousetP, fas, rate,
+  const V = { a3, b16, k5, f2, par, b14, dim6, tas5, trem, alkuaihe, hyppy, jatko, tTeema: teema.alku, tJatko: jatko.alku,
+    t01, tM, tA3, tB0, tB1, tRamp, nousuP, laskuP, F, osuus, tuuliV, vaihe, tuuliH, matalaP, jousetP, fas, rate,
     paiva: (t) => smooth(0, 1, osuus(t01, tM, t)), s, X, vv, kierros, E, dE, skid, puffit, kaiut, bi };
+  if (typeof location !== 'undefined' && /mittaa/.test(location.search)) {   // mittaus: hänen jalkansa y ruudulla (540 px kuvasta) vs melodian kontuuri, 0.25 s välein
+    const rows = [];
+    for (let t = t01; t <= tEnd - 1; t += 0.25) { const k = kamera(t, S, V), xb = V.X(t); rows.push([t.toFixed(2), mk.norm(t).toFixed(3), (540 + (YT - E(xb) - k.y) * k.zoom).toFixed(1), E(xb).toFixed(1), k.zoom.toFixed(3)].join(',')); }
+    console.log('[k03ruutu-y] t,melodia,jalka_y_ruudulla,E,zoom;' + rows.join(';'));
+  }
+  return V;
 }
 
 function kamera(t, S, V) {
   const h = HAHMO.korkeus;
   const xp = V.X(t), yBase = YT - SEURAA * V.E(xp);   // kamera seuraa tietä vain osittain: nousu näkyy hänen korkeutenaan ruudulla
-  const xF = xp + 26, yF = yBase - h * 0.8;                          // kasvot
-  // 1) sisään puolikuvaan (vilkaisu korttiin): eteneminen = integroitu orkesteri_aanekkyys, valmis kun kortti alkaa laskea
-  const e1 = smooth(0, 1, V.osuus(V.f1.alku, V.tDn0, t));
-  const w1 = smooth(V.b8.t, V.b8.t + KAV_SIIRTO, t);                 // 2) vetäytyy kävelykuvaan
-  let zoom = lz(lz(ZOOM.alku, ZOOM.puoli, e1), ZOOM.kavely, w1);
-  let x = lerp(xp + 500, xF, e1), y = lerp(lerp(540, yF, e1), yBase - h * 0.62, w1);
-  // 3) ajokuva: hän ruudulla AJO_X; 4) huuto puolikuvaan; 5) äärilaaja
-  if (t > V.tM - 1) {
-    const e2 = smooth(V.tM, V.tA3 + VETO, t);
-    const ea = smooth(V.b16.t, V.b16.t + AUKI_KESTO, t), en = smooth(V.f2.alku, V.f2.alku + NOUSU, t);
-    const cc = smooth(V.k5.t - 0.9, V.k5.t + 0.3, t) * (1 - smooth(V.dim6.alku - 0.1, V.dim6.alku + 0.9, t));
-    const za = lz(ZOOM.ajo, ZOOM.auki, ea), zr = lz(lz(za, ZOOM.laaja, en), lz(za, ZOOM.laaja, en) * ZOOM.huuto, cc);
-    zoom = lz(zoom, zr, e2);
-    const xa = xp + (960 - lerp(AJO_X, 960, en)) / zoom;
-    let ya = lerp(yBase - h * 0.55, yBase - h * 1.0, en);
-    ya = lerp(ya, yBase - h * 0.74, cc);
-    x = lerp(x, xa, e2); y = lerp(y, ya, e2);
-  }
+  // ajokuva: hän ruudulla AJO_X; metsän aukeaminen (B_016) -> huuto puolikuvaan -> äärilaaja (fermaatti_002)
+  const ea = smooth(V.b16.t, V.b16.t + AUKI_KESTO, t), en = smooth(V.f2.alku, V.f2.alku + NOUSU, t);
+  const cc = smooth(V.k5.t - 0.9, V.k5.t + 0.3, t) * (1 - smooth(V.dim6.alku - 0.1, V.dim6.alku + 0.9, t));
+  const za = lz(ZOOM.ajo, ZOOM.auki, ea), zoom = lz(lz(za, ZOOM.laaja, en), lz(za, ZOOM.laaja, en) * ZOOM.huuto, cc);
+  const x = xp + (960 - lerp(AJO_X, 960, en)) / zoom;
+  let y = lerp(yBase - h * 0.55, yBase - h * 1.0, en);
+  y = lerp(y, yBase - h * 0.74, cc);
   return { x, y, zoom, kehys: 0 };
 }
 
@@ -288,37 +269,6 @@ function tyvi(c, x, y, r, sd) {
     c.fillStyle = P.aluskasvi; c.beginPath(); c.ellipse(x + dx, y + rr * 0.1, rr * 1.5, rr * 0.55, 0, 0, 2 * Math.PI); c.fill();
     c.fillStyle = P.ruoho; c.beginPath(); c.ellipse(x + dx + rr * 0.25, y - rr * 0.16, rr * 0.95, rr * 0.3, 0, 0, 2 * Math.PI); c.fill();
   }
-}
-
-// pyörä omana kuvanaan (kävellessä hänen takanaan): sama valon sävy ja reunavalo kuin hahmolla (kortti.js piirraHahmo, kohdat 3-5)
-let PB = null, PB2 = null;
-function pyoraKuvaan(c, K, o) {
-  const V = K.valo, m = c.getTransform(), W = c.canvas.width, H = c.canvas.height, rs = H / 1080;
-  const sc = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)), k1 = sc / rs, Hp = o.korkeus / 7.5;
-  const fx = m.a * o.x + m.c * o.y + m.e, fy = m.b * o.x + m.d * o.y + m.f;
-  const kul = [[-3.7, -5.9], [4.6, -5.9], [-3.7, 0.5], [4.6, 0.5]].map(([qx, qy]) => { const px = o.x + qx * Hp, py = o.y + qy * Hp; return [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]; });
-  const bx = Math.max(0, Math.floor(Math.min(...kul.map((q) => q[0])))), by = Math.max(0, Math.floor(Math.min(...kul.map((q) => q[1]))));
-  const ex = Math.min(W, Math.ceil(Math.max(...kul.map((q) => q[0])))), ey = Math.min(H, Math.ceil(Math.max(...kul.map((q) => q[1]))));
-  if (ex <= bx || ey <= by) return;
-  const bw = ex - bx, bh = ey - by;
-  if (!PB || PB.width < bw || PB.height < bh) { const w2 = Math.max(bw, PB ? PB.width : 0), h2 = Math.max(bh, PB ? PB.height : 0); PB = new OffscreenCanvas(w2, h2); PB2 = new OffscreenCanvas(w2, h2); }
-  const b = PB.getContext('2d'), r = PB2.getContext('2d');
-  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, bw + 2, bh + 2);
-  b.setTransform((m.a / sc) * rs, (m.b / sc) * rs, (m.c / sc) * rs, (m.d / sc) * rs, fx - bx, fy - by);
-  piirraPyora(b, { x: 0, y: 0, korkeus: o.korkeus * k1, suunta: 1, vaihe: o.vaihe });
-  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop';
-  const L = V.kohti, cxp = bw / 2, cyp = bh / 2, R = Math.max(bw, bh) / 2;
-  const g = b.createLinearGradient(cxp + L[0] * R * 0.4, cyp + L[1] * R * 0.4, cxp - L[0] * R * 0.4, cyp - L[1] * R * 0.4);
-  g.addColorStop(0, V.vari); g.addColorStop(1, V.varjo);
-  b.globalAlpha = V.savy; b.fillStyle = g; b.fillRect(0, 0, bw, bh); b.globalAlpha = 1;
-  const rw = clamp(o.korkeus * sc * 0.004, 1.0 * rs, 2.5 * rs);
-  r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.clearRect(0, 0, bw + 2, bh + 2);
-  r.drawImage(PB, 0, 0);
-  r.globalCompositeOperation = 'source-in'; r.fillStyle = V.vari; r.fillRect(0, 0, bw, bh);
-  r.globalCompositeOperation = 'destination-out'; r.drawImage(PB, -L[0] * rw, -L[1] * rw);
-  b.globalCompositeOperation = 'source-atop'; b.globalAlpha = V.reuna; b.drawImage(PB2, 0, 0);
-  b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
-  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(PB, 0, 0, bw, bh, bx, by, bw, bh); c.restore();
 }
 
 function piirra(K, t, S, V) {
@@ -514,13 +464,9 @@ function piirra(K, t, S, V) {
       pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1] - 2.5) : c.moveTo(q[0], q[1] - 2.5))); c.stroke();
     }
   });
-  // aloituspaikka: pieni laituri etujärveen (K02:n laituri jää taakse: hän on taluttanut pyörän laiturilta tielle); piirretään etujärven päälle
-  const xLaituri = V.X(V.t01 - 1) - 960;
-  K.maailma(0.87, (c) => K.laituri(c, { keski: [[xLaituri - 40, 0.97], [xLaituri - 70, 0.62]], leveys: 90, korkeus: 14, kansi: P.kansi, kansiV: P.kansiV, kylki: P.kylki, tolppa: P.tolppa, rako: P.rako, lankut: 40 }));
-
-  // Kullervo: taluttaa (pyörä takanaan) -> nousee pyörälle -> polkee (seisten kun melodia nousee, rullaa kun laskee) -> kädet irti, huuto -> jarruttaa -> astuu pois
+  // Kullervo ajaa koko kohtauksen (ei taluttamista, ei nousua pyörälle): hidas poljenta -> polkaisu (A_003) -> kruisaus -> kädet irti, huuto -> jarruttaa satulassa
   K.taso(1, (c) => {
-    const h = HAHMO.korkeus, xb = V.X(t), xRe = xb - 1.78 * H32, xFr = xb + 2.64 * H32, E = lerp(V.E(xRe), V.E(xFr), 1.78 / 4.42), yr = YT - E + V.skid(t), kierros = V.kierros(t), v = V.vv(t);
+    const h = HAHMO.korkeus, xb = V.X(t), xRe = xb - 1.78 * H32, xFr = xb + 2.64 * H32, E = lerp(V.E(xRe), V.E(xFr), 1.78 / 4.42), yr = YT - E + V.skid(t), kierros = V.kierros(t);
     // valo: lämpenee teeman aikana; metsässä runkojen varjot juoksevat hänen ylitseen
     const lampo = smooth(V.tTeema, V.tJatko, t);
     const varjo = metsassa(xb, 1.28) ? smooth(0.35, 0.65, 0.5 + 0.5 * Math.sin(xb * 0.037 + 1.1)) * smooth(V.tA3, V.tA3 + 1, t) : 0;
@@ -530,48 +476,21 @@ function piirra(K, t, S, V) {
     const w = (d) => clamp(0.2 + 0.35 * V.tuuliH(t - d) + 0.45 * clamp(V.vv(t - d) / (PK * 1.43), 0, 1.2), 0, 1);
 
     // --- voimat ja vaiheet (kaikki cuesta tai kanavasta) ---
-    const m = smooth(V.tM, V.tA3, t) * (1 - smooth(V.tB1, V.tB1 + 1.0, t));                      // ajossa: nousee pyörälle / astuu pois
-    const irti = smooth(V.k5.t - 1.0, V.k5.t, t) * (1 - smooth(V.dim6.alku - 0.9, V.dim6.alku + 0.2, t));   // 1 täsmälleen korkea_askel_005:ssä
+    // kädet irti vain korkea_askel_005:n jaksossa (alku k5.t .. dim_aalto_006.alku); lähikäsi ensin, kaukokäsi 0,3 s myöhemmin
+    const irtiE = smooth(V.k5.t, V.k5.t + 0.6, t) * (1 - smooth(V.dim6.alku - 1.0, V.dim6.alku - 0.2, t));
+    const irtiT = smooth(V.k5.t + 0.3, V.k5.t + 0.9, t) * (1 - smooth(V.dim6.alku - 0.7, V.dim6.alku, t));
+    const irti = irtiE;
     const huuto = smooth(V.k5.t - 0.15, V.k5.t + 0.35, t) * (1 - smooth(V.tas5.alku + 0.9, V.tas5.alku + 1.9, t));
     const jarru = smooth(V.f2.alku - 0.1, V.f2.alku + 0.5, t) * (1 - smooth(V.f2.loppu, V.f2.loppu + 0.7, t));
+    const jarvi = smooth(V.f2.alku, V.f2.loppu, t);   // pää kääntyy järvelle (kohti katsojaa) fermaatti_002:n aikana ja jää
     const seisten = clamp(V.nousuP(t), 0, 1) * (1 - irti) * (1 - jarru);                          // melodia nousee: tie nousee, polkee seisten
-    const rulla = clamp(V.laskuP(t), 0, 1) * (1 - irti) * (1 - jarru) * (1 - seisten) * smooth(V.tA3, V.tA3 + 1, t);   // melodia laskee: alamäki, rullaa
-    // kortti: vain TOIMINNOT.korttiTaskuun. Otto povitaskusta (vaihe 1 -> 0) = fermaatti_001.alku..loppu (1.24 s); pano taskuun (vaihe 0 -> 1) = 1.25 s niin, että
-    // kortti vaihtuu taskulla (vaihe 0.5) täsmälleen aksentti_B_008:ssa. Lineaarinen aikaosuus: toiminto pehmentää itse.
-    const ottoU = clamp((t - V.f1.alku) / (V.f1.loppu - V.f1.alku), 0, 1), panoU = clamp((t - (V.b8.t - PANO / 2)) / PANO, 0, 1);
-    const kVaihe = 1 - ottoU * (1 - panoU);
-    const kortti = clamp(1 - kVaihe / 0.6, 0, 1);   // vartalo (katse kortissa) seuraa kättä: alkaa kun käsi on taskulla, täysi kun kortti on rinnan edessä
-    const korttiPaino = kortti * kortti * (3 - 2 * kortti);
-    const otsa = smooth(V.brow0, V.brow0 + 0.9, t) * (1 - smooth(V.k6.t, V.k6.t + 0.7, t));
+    const rulla = clamp(V.laskuP(t), 0, 1) * (1 - irti) * (1 - jarru) * (1 - seisten);   // melodia laskee: alamäki, rullaa
     const paaMel = 4 * smooth(V.alkuaihe.alku - 1, V.alkuaihe.alku, t) - 12 * smooth(V.hyppy.alku, V.hyppy.alku + 0.9, t) + 3 * smooth(V.jatko.alku, V.jatko.alku + 0.9, t);
-    const askel = V.s(t) / (2 * STEP);                                                          // kavely()-vaihe: jalat eivät liu'u
-    const liikkuu = clamp(v / (STEP * 1.0), 0, 1);
 
-    // --- asento: kävelee pyörän vieressä (kädet tangolla), pyörä hänen takanaan ---
-    const tangolla = { ikE: GRIP_E, ikT: GRIP_T, kE: 2, kT: 2, pyora: 1, poljin: kierros };
-    const seiso = { ...ASENNOT.seisoo, ...tangolla, tuuliEdesta: 0, kaanto: 0.66 };
-    const kavelee = { ...kavely(askel), ...tangolla, tuuliEdesta: 0, kaanto: 0.66, ly: 4.0 };
-    let vieressa = sekoitaAsento(seiso, kavelee, smooth(0.0, 1.0, liikkuu));
-    // vilkaisu korttiin kävellessä: lähikäsi pitää korttia rinnan edessä, kaukokäsi tangolla, jalat jatkavat askelta, katse kortissa
-    if (kVaihe < 0.999) {
-      const k0 = TOIMINNOT.kortti(1);
-      // vartalo ja katse kortille (kädet tulevat korttiTaskuun-toiminnosta)
-      const pohjaK = sekoitaAsento(vieressa, { ...kavelee, s2: k0.s2, kaula: k0.kaula, paa: k0.paa, olat: k0.olat, ilme: k0.ilme }, korttiPaino);
-      const kt = TOIMINNOT.korttiTaskuun({ ...pohjaK, ikE: [0, 0, 0, 0], kE: 0, kortti: 0 }, kVaihe, { kulma: 26 });
-      // tyhjä käsi palaa tangolle: toiminnon loppu (vaihe 0.6..1) sekoitetaan tangolla olevaan pohjaan
-      const g = sekoitaAsento(kt, pohjaK, clamp((kVaihe - 0.6) / 0.4, 0, 1) ** 2 * (3 - 2 * clamp((kVaihe - 0.6) / 0.4, 0, 1)));
-      vieressa = { ...g, kortti: kt.kortti, korttiKulma: kt.korttiKulma, korttiKierto: kt.korttiKierto, korttiKuva: korttiKuvaKehoon({ valittu: 2 }), zE: kt.zE };
-    }
-    vieressa.paa = (vieressa.paa ?? 0) + paaMel * (1 - korttiPaino);
-    // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan): rigin kasiSilmille (käsi lippana kulmakarvalla, sormet sivulle); kaukokäsi pysyy tangolla
-    if (otsa > 0.001) {
-      vieressa = TOIMINNOT.kasiSilmille(otsa, { pohja: vieressa });
-    }
-    // --- asento: pyörän päällä ---
-    // kädet irti tangosta: lähikäsi ensin, kaukokäsi 0,4 s myöhemmin (rigin pyoraily-irti, pehmeät kyynärpäät); T-vartalo ja kaukokäden kentät otetaan myöhemmästä
-    const irtiE = smooth(V.k5.t - 1.4, V.k5.t - 0.4, t) * (1 - smooth(V.dim6.alku - 1.3, V.dim6.alku - 0.1, t));   // lähikäsi palaa tangolle ensin
+    // --- asento: pyörän päällä (rigin pyoraily) ---
+    // kädet irti tangosta (rigin pyoraily-irti, pehmeät kyynärpäät); T-vartalo ja kaukokäden kentät otetaan myöhemmästä
     const ajaa = TOIMINNOT.pyoraily(kierros, { irti: irtiE });
-    { const irtiT = smooth(V.k5.t - 1.0, V.k5.t, t) * (1 - smooth(V.dim6.alku - 0.7, V.dim6.alku + 0.5, t)); const aT = TOIMINNOT.pyoraily(kierros, { irti: irtiT }); ajaa.ikT = aT.ikT; ajaa.vT = aT.vT; ajaa.kT = aT.kT; ajaa.kPeiliT = aT.kPeiliT; }
+    { const aT = TOIMINNOT.pyoraily(kierros, { irti: irtiT }); ajaa.ikT = aT.ikT; ajaa.vT = aT.vT; ajaa.kT = aT.kT; ajaa.kPeiliT = aT.kPeiliT; }
     const poljinFaasi = Math.sin(2 * Math.PI * kierros);
     ajaa.lx += 1.0 * seisten - 0.3 * jarru;
     ajaa.ly = lerp(ajaa.ly, 4.75, seisten);   // hartiat ylös: lantio kantaa polvet suorina alimmassa kohdassa, pomppaa jalkojen mukana
@@ -580,6 +499,8 @@ function piirra(K, t, S, V) {
     ajaa.kaula += -14 * seisten - 8 * rulla;
     ajaa.paa += 4 * seisten + paaMel - 12 * huuto;
     ajaa.nousu = 0.6 * huuto;   // rintakehä auki
+    ajaa.kaanto -= 0.45 * jarvi;   // pään kääntö (rigin kaanto: -1 profiili vasen .. 0 edestä .. 1 profiili oikea)
+    ajaa.ilme = ilmeMix(ajaa.ilme, 'lepo', 0.8 * jarvi);
     ajaa.ilme = ilmeMix(ajaa.ilme, 'uhma', 0.45 * seisten);
     if (rulla > 0.001) ajaa.ilme = ilmeMix(ajaa.ilme, 'lepo', 0.5 * rulla);
     if (huuto > 0.001) {
@@ -588,22 +509,13 @@ function piirra(K, t, S, V) {
       il.suuKaari = lerp(il.suuKaari, -0.05, huuto); il.luomiAukko = lerp(il.luomiAukko, 0.9, huuto); il.kulmaSisa = lerp(il.kulmaSisa, 0.3, huuto);
       ajaa.ilme = il;
     }
-    let asento = m < 0.001 ? vieressa : m > 0.999 ? ajaa : sekoitaAsento(vieressa, ajaa, smooth(0.0, 1.0, m));
-    asento = { ...asento, poljin: kierros };
+    const asento = { ...ajaa, poljin: kierros };
 
-    // --- piirto: harjun kaltevuus kallistaa pyörää ja ajajaa kosketuskohdan ympäri ---
-    // A (m < 1): pyörä erikseen hänen takanaan, hän ilman rigin pyörää: pyörän runko ei kulje vartalon läpi.
-    // B (m 0.6..1): rigin pyörä (lähempi jalka pyörän edessä, kauempi takana). Ristiinhäivytys, jossa asento on sama.
+    // --- piirto: harjun kaltevuus kallistaa pyörää ja ajajaa kosketuskohdan ympäri (rigin pyörä: lähempi jalka pyörän edessä, kauempi takana) ---
     const kalt = -Math.atan((V.E(xFr) - V.E(xRe)) / (xFr - xRe));   // runko = tien kulma renkaiden kosketuspisteiden välillä
-    const alfaB = smooth(0.6, 1.0, m);
     const ho = { x: 0, y: 0, korkeus: h, suunta: 1, kontakti: 0, tuuli: -w(0), tuuliHelma: -w(0.55), tuuliTukka: -w(0.2) };
     c.save(); c.translate(xb, yr); c.rotate(kalt);
-    if (alfaB < 0.999) {
-      K.heittoVarjo(c, { x: 0, y: 0, alfa: 0.55, voima: 1 - alfaB }, (b) => piirraPyora(b, { x: 0, y: 0, korkeus: h, suunta: 1, vaihe: kierros, siluetti: K.valo.varjo }));
-      pyoraKuvaan(c, K, { x: 0, y: 0, korkeus: h, vaihe: kierros });
-      K.hahmo(c, { ...ho, asento: { ...asento, pyora: 0 }, varjoAlfa: 0.55 * (1 - alfaB) });
-    }
-    if (alfaB > 0.001) { c.globalAlpha = alfaB; K.hahmo(c, { ...ho, asento, varjoAlfa: 0.55 * alfaB }); c.globalAlpha = 1; }
+    K.hahmo(c, { ...ho, asento, varjoAlfa: 0.55 });
     c.restore();
 
     // sora ropisee ensimmäisestä polkaisusta (aksentti_A_003)
