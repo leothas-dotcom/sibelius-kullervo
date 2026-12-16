@@ -117,6 +117,7 @@ function teeK(ctx, w, h, def, kam) {
       for (const L of tasot) {
         if (!K.nakyy(L.D)) continue;
         ctx.save();
+        if (L.D < 1) ctx.globalAlpha *= smooth(0.02, 0.14, L.D - s);   // P73: kameran ohittama etualan kerros häipyy, ei ponnahda pois
         if (!L.maailma) {
           const d = L.D - s, k = L.D / d;
           ctx.translate(CX - (CX * L.D + (P[0] - CX)) / d, CY - (CY * L.D + (P[1] - CY)) / d);

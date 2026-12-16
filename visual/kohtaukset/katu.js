@@ -6,7 +6,7 @@ import { piirraKeho } from '../keho.js';
 
 export const HOR = 600, VR = 830;                                  // horisontti ja talojen maaraja syvyydellä 1
 export const yS = (D) => HOR + (VR - HOR) / D;                      // maan y syvyydellä D (kuvan y)
-export const HAHMO = { D: 0.92, korkeus: 184, xPortaat: 1335 };     // kävelysyvyys, korkeus kuvassa (D 0.92), paikka portailla
+export const HAHMO = { D: 0.92, korkeus: 125, xPortaat: 1335 };     // kävelysyvyys, korkeus kuvassa (D 0.92), paikka portailla   // P73: 184 -> 125: seinä 200 px ≈ 3 m, joten 1,8 m mies ≈ 120 px (oli jättiläinen talojen rinnalla)
 export const KIVI = 30;                                             // kivijalka (px)
 
 // talot vasemmalta oikealle: x keskikohta, w leveys, h seinä, r katon korkeus, laji (väriperhe), ikkunat [id, x], ovi x

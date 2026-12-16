@@ -871,7 +871,8 @@ function piirra(K, t, S, V) {
   // etuala: kaislat ja ruohonkorret. Laajassa venekuvassa ne kehystävät alakulmat (paikka näytön reunoista, ei veneen päällä)
   const laaja = t >= V.tCut && t < V.tCut2;
   K.taso(0.34, (c) => {
-    if (laaja) {
+    if (laaja) return;   // P73: ruutuun ankkuroidut kulmakaislat ilmestyivät/katosivat leikkauksessa
+    if (false) {
       const yb = K.tasolle([0, 1085], 0.34)[1], xa = K.tasolle([40, 0], 0.34)[0], xb = K.tasolle([300, 0], 0.34)[0], xc = K.tasolle([1640, 0], 0.34)[0], xd = K.tasolle([1890, 0], 0.34)[0];
       K.kaislat(c, { x0: xa, x1: xb, y: yb, h: 520, n: 22, siemen: 9, taipuma: tuuliK(0.4), vari: P.kaisla });
       K.kaislat(c, { x0: xc, x1: xd, y: yb, h: 600, n: 24, siemen: 3, taipuma: tuuliK(0.3), vari: P.kaisla });

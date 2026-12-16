@@ -316,7 +316,7 @@ function piirra(K, t, S, V) {
     savu: V.vaihe.paikka(t) * 0.5, tuuli: 0.6 + 0.4 * V.taso(t), punainen: pun,
     lumisade: { t, tuuliMatka: V.lumiTuuli.paikka(t) },
     verho: { uusi: true, etu: etuTaivas, alfa: etu > 0 ? 1 : 0, vaihe: V.vaihe.paikka(t) * 0.5, laskos },
-    jaljet: [{ x0: 280, x1: 1330 }, { x0: X_ISTUIN + 12, x1: x - 18 }],
+    jaljet: [],   // P73: valmiit jälkipolut näyttivät katuviivoilta
     hoyry: { tau: V.hTau(t), voima: lerp(0.8, 1.0, smooth(V.tPk - 1, V.tPk, t)), pehmea: true },
   };
   const w = -(0.3 + 0.6 * V.taso(t));   // tuuli takaa vasemmalle (hän katsoo oikealle): tukka ei lyö kasvoille

@@ -227,7 +227,7 @@ function asento(S, V, t, h) {
     a.ikE = [lerp(a.ikE[0], pos[0], h.kuiv), lerp(a.ikE[1], pos[1], h.kuiv), lerp(a.ikE[2], 96, h.kuiv), 1];
     a.korttiKulma = lerp(a.korttiKulma || 0, 4, h.kuiv);
   }
-  if (h.nost > 0.001) {   // käsi ylös: kaukokäsi, kämmen auki tien suuntaan olan korkeudella (pysäytys), kyynärpää koukussa; rigin kammenPintaan kuvitteelliseen pystypintaan
+  if (false && h.nost > 0.001) {   // P73: käsi pois (osoitti väärään suuntaan); katse bussiin säilyy (rivi ~450)   // käsi ylös: kaukokäsi, kämmen auki tien suuntaan olan korkeudella (pysäytys), kyynärpää koukussa; rigin kammenPintaan kuvitteelliseen pystypintaan
     const nn = TOIMINNOT.kammenPintaan(h.nost, [1.55, 5.5], { kasi: 'T', pohja: a });
     const kk0 = pohjaKT(a), sorm = t < V.tBus ? smooth(0.5, 1, h.nost) : 1 - smooth(V.tTail + 0.7, V.tTail + 1.4, t);   // sormet avautuvat viimeisinä käden noustessa ja rentoutuvat viimeisinä sen laskiessa
     a = { ...nn, kT: lerp(kk0, 5, sorm), kmT: undefined };
