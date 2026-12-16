@@ -117,7 +117,7 @@ export const ASENNOT = {
     vE: [22, 22, -36], vT: [18, 30, -40], kE: 0, kT: 0, jE: tasa(1.0), jT: tasa(0.72), zT: 1 }),
   // 5 istuu ja katsoo käsissään pientä esinettä (isän veitsi)
   esine: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 14, s2: 22, kaula: 30, paa: 34, olat: 0.05, ilme: 'orpo', kaanto: 0.6,
-    vE: [30, 78, 4], vT: [12, 94, 0], kE: 3, kT: 3, jE: tasa(1.05), jT: tasa(0.55), esine: 1, zT: 1 }),   // kaukokäsi tukee esinettä lähikäden vieressä (ei ojossa tyhjänä)
+    vE: [30, 78, 4], vT: [12, 94, 0], ikT: [0.95, 2.35, 62, 1], kE: 3, kT: 0, jE: tasa(1.05), jT: tasa(0.55), esine: 1, zT: 1 }),   // kaukokäsi tukee esinettä lähikäden vieressä (ei ojossa tyhjänä)
   // 6 vastatuuleen, uhma: jalat haralla, nyrkit alhaalla, vartalo etukenossa
   uhma: A({ ly: 3.75, s1: 12, s2: 15, kaula: 22, paa: 10, olat: 0.25, ilme: 'uhma', kaanto: 0.66,
     vE: [-16, 12, 0], vT: [-6, 10, 0], kE: 1, kT: 1, jE: tasa(1.25), jT: paka(-1.45, 14) }),
@@ -466,6 +466,9 @@ function korttiTaskuun(pohja, vaihe = 0, p = {}) {
   const f1 = sst(0, 0.55, u), f2 = sst(0.6, 1, u);
   const W = lerp2(W0, Wp, f1), ang = lerp(ang0, 148, f1);
   b.ikE = [W[0], W[1], ang, 1 - f2]; b.kE = lerp(2, pohja.kE ?? 0, f2);
+  if (b.istuin > 0) {   // istuen käsi laskeutuu taskulta reidelle lepäämään (ei palaa pohjan asentoon ilmaan)
+    const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0], f2), lerp(W[1], R[1], f2), lerp(ang, R[2], f2), 1]; b.kE = lerp(2, 4.6, f2); b.kPeiliE = 0.295 * f2;
+  }
   if (b.istuin > 0 && !(b.esine > 0.5) && !((b.ikT || [0, 0, 0, 0])[3] > 0)) { b.ikT = reidelleIK(k0, 'T'); b.kT = 4.6; b.kPeiliT = 0.705; }   // istuen kaukokäsi lepää reidellä, ei ojossa eteen
   b.kortti = u < 0.5 ? 1 : 0; b.korttiKulma = lerp(p.kulma ?? 26, 60, f1); b.korttiKierto = 86 * sst(0.2, 0.5, u);
   b.zE = 9;
@@ -591,7 +594,7 @@ function kadetSuulle(v = 1, p = {}) {
     // puhaltaa jotain kämmeneltä (hiutale): yksi käsi avoinna ja litteänä suun edessä, kämmen ylös, sormet eteenpäin sinne, minne puhalletaan (Niko P56);
     // ranne leuan edessä, kyynärpää alhaalla koukussa, pää kumartuu hieman kämmenen puoleen.
     b.paa += (d.pp ?? 8) * e; b.kaula += (d.pk ?? 6) * e; b.s2 += 4 * e;
-    kasiMuoto(b, 'E', d.muoto ?? 4, e, 0, 0);
+    kasiMuoto(b, 'E', d.muoto ?? 4.7, e, 0, 0);
     const k0 = luuranko(ok0(b)), P = paaPisteet(k0), K = kasvot3(P);
     kasi3D(b, 'E', add(P.suu, add(mul(P.hf, d.f ?? 0.5), mul(P.hu, d.u ?? -0.22))), K.v(1, d.fu ?? 0.05, d.fr ?? -0.2), [0, 1, d.nz ?? 0.7], e);   // kämmen ylös (hieman katsojaan päin kallellaan, jotta kämmen näkyy), sormet eteen
     return b;
@@ -721,7 +724,7 @@ function nyrkit(v = 1, p = {}) {
   b.s2 += (2 + 3 * h) * e; b.olat = (b.olat || 0) + 0.2 * e;
   for (const s of puolet) {
     kasiMuoto(b, s, 1, e);
-    const v0 = b['v' + s] || [0, 8, 0], t = s === 'E' ? [lerp(-8, -12, h), lerp(24, 128, h), 0] : [lerp(2, -4, h), lerp(20, 126, h), 0];
+    const v0 = b['v' + s] || [0, 8, 0], t = s === 'E' ? [lerp(-8, -12, h), lerp(24, 128, h), 0] : [lerp(2, -12, h), lerp(20, 134, h), 0];
     b['v' + s] = v0.map((x, i) => lerp(x, t[i], e));
   }
   return b;
