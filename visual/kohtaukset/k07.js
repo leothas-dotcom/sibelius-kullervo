@@ -30,7 +30,7 @@
 //   -- yksittäiset --
 //   nousu laelle, jarrutus (nopeus jatkuva)       | integroitu orkesteri_aanekkyys, normitettu paatos .. matala_askel_009 | g(): loppu 20 % hidastuu nollaan
 //   juoksu -> leveä asento                         | matala_askel_009                                  | 1.2 s
-//   käsi ottaa kortin povitaskusta rintaan (TOIMINNOT.korttiTaskuun 1->0) | aksentti_B_053 (ennen)           | smoothstep 1.1 s, päättyy 0.2 s ennen
+//   käsi ottaa kortin povitaskusta rintaan (TOIMINNOT.korttiTaskuun 1->0) | aksentti_B_053 (ennen)           | smoothstep 1.2 s, päättyy 0.2 s ennen
 //   kamera lähestyy korttia hiljalleen            | aksentti_B_053 .. aksentti_B_055                  | smoothstep
 //   käsi panee kortin povitaskuun, käsi palaa (korttiTaskuun 0->1) | aksentti_B_054-0.2 s .. aksentti_B_055 | smoothstep 1.08 s
 //   kamera lähestyy kasvoja (lähikuva)            | aksentti_B_055 .. huippu                          | smoothstep, zoom 3.1 -> 7.0
@@ -44,8 +44,8 @@
 //   katse nousee aurinkoon                        | aksentti_A_017 .. pudotus_002                      | smoothstep
 //   askel laelta alas, jalka laskeutuu iskuun     | aksentti_A_015 / _016 / _017 (jalka T, E, T)       | nosto 1.0 / 0.5 / 0.65 s ennen iskua, smoothstep; jalat maailmassa kiinni, lantio = jalkojen keskikohta
 //   kädet rentoutuvat lanteelta, heiluvat askeleen mukana | aksentti_A_015 - 1.6 .. - 0.6; heilunta = jalkojen etäisyys | smoothstep 1.0 s
-//   käsi ottaa kortin povitaskusta (korttiTaskuun 1->0) | aksentti_A_017 + 0.2 .. + 1.3                 | smoothstep 1.1 s
-//   kortti nousee auringon viimeistä valoa kohti  | aksentti_A_017 + 1.3 .. pudotus_002                | smoothstep (loppu nopeus 0)
+//   käsi ottaa kortin povitaskusta (korttiTaskuun 1->0) | aksentti_A_017 + 0.2 .. + 1.4                 | smoothstep 1.2 s
+//   kortti nousee auringon viimeistä valoa kohti  | aksentti_A_017 + 1.4 .. pudotus_002                | smoothstep (loppu nopeus 0)
 //   aurinko laskee kohti tunturijonoa             | paatos .. tasanne_ff_001.loppu .. pudotus_002      | lineaarinen, sitten Hermite-spline (nopeus jatkuva, loppu 0 = K08:n alku)
 //   valo (väri, savy, reuna, heitto, varjo) -> K08:n alku | aksentti_A_017 .. pudotus_002                | smoothstep 2.3 s
 //   SAUMA kamera -> K08:n alkukamera (1093,606,1.75)| aksentti_A_015 .. pudotus_002 (SAUMA.kamera)       | smoothstep; K08:n suodatin alkaa 0.5 s ennen pudotus_002:ta, siksi ei P0
@@ -475,8 +475,8 @@ function piirra(K, t, S, V) {
     a = jalatMaahan(a, h);
     // kortti otetaan povitaskusta rintaan (aksentti_B_053) ja pannaan takaisin taskuun (aksentti_B_054 -> aksentti_B_055): rigin TOIMINNOT.korttiTaskuun, vaihe 1 -> 0 -> 1
     // toinen otto: kolmannen poron noustessa (aksentti_A_017 + 0.2 s, 1.1 s) ja nosto auringon viimeistä valoa kohti (-> pudotus_002)
-    const kv = Math.min(1 - smooth(V.tB - 1.3, V.tB - 0.2, t) * (1 - smooth(V.tUp - 0.2, V.tCE, t)), 1 - smooth(V.poroT[2] + 0.2, V.poroT[2] + 1.3, t)), kk = 1 - kv;
-    const nosto = smooth(V.poroT[2] + 1.3, V.tLoppu, t);
+    const kv = Math.min(1 - smooth(V.tB - 1.4, V.tB - 0.2, t) * (1 - smooth(V.tCE - 1.2, V.tCE, t)), 1 - smooth(V.poroT[2] + 0.2, V.poroT[2] + 1.4, t)), kk = 1 - kv;   // otto 1.2 s, pano 1.2 s, otto 1.2 s
+    const nosto = smooth(V.poroT[2] + 1.4, V.tLoppu, t);
     if (kk > 0.001) {
       const kp = TOIMINNOT.kortti(1), kh = kk * (1 - nosto), pa = { ...a, kaula: lerp(a.kaula, kp.kaula, kh), paa: lerp(a.paa, kp.paa, kh) };
       let pito = {};

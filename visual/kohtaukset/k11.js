@@ -46,10 +46,11 @@
 //   käännös vasemmalle (peittyy auton taakse)          | aksentti_A_033 + bussin pituus/vauhti/2          | auto peittää
 //   leuka tiukkana                                    | aksentti_A_033 + 0.3 .. + 1.2                    | 0.9 s
 //   kamera takaisin lähikuvaan                        | aksentti_B_110 .. dim_aalto_026                  | integroitu orkesteri
-//   kortti taskuun                                    | dim_aalto_026.alku - 1.0 .. -0.2                 | 0.8 s
+//   kortti taskuun (TOIMINNOT.korttiTaskuun 0 -> 1)    | aksentti_B_110 + 0.05 .. dim_aalto_026.alku - 0.65 | 1.3 s
+//   kortti taskusta (TOIMINNOT.korttiTaskuun 1 -> 0)   | aksentti_B_108 - 0.6 .. + 0.6 (kortti näkyy vasta kun käsi on taskulla) | 1.2 s
 //   kamera vetäytyy laajaksi                          | aksentti_B_111 .. matala_sisaan_012              | integroitu orkesteri
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { kavely, TOIMINNOT, sekoitaAsento } from '../keho.js';
+import { kavely, TOIMINNOT, sekoitaAsento, luuranko, kulmaA } from '../keho.js';
 import { piirraKorttiEsine, piirraKortinKadet } from './kortti_esine.js';
 import { ILMEET } from '../hahmo.js';
 
@@ -177,11 +178,10 @@ function hanen(V, t) {
   const alas = smooth(V.tMs + 0.1, V.tMs + 0.9, t);
   let e = ylos * (1 - 0.8 * alas);
   e = lerp(e, 0.85, tasku) * (1 - smooth(V.tLahto - 0.3, V.tLahto + 0.3, t));
-  const kortti = (t > V.tKortti - 0.1 && t < V.tLahto - 0.35) ? 1 : 0;
   const kaan = smooth(V.tT0, V.tT1, t), suunta = kaan < 0.5 ? 1 : -1;
   const leuka = smooth(V.tBus + 0.3, V.tBus + 1.2, t);
   const sisaan = 0;                                                                                       // kortin lähikuvaa ei näytetä (tuotanto P27, käsikirjoitus 3.2a)
-  return { X, D, kav, sykli, istuu, nost, kuiv, e, kortti, suunta, kaan, leuka, sisaan };
+  return { X, D, kav, sykli, istuu, nost, kuiv, e, suunta, kaan, leuka, sisaan };
 }
 
 function kasvoY(h) { return HK * (0.93 - 0.31 * h.istuu); }                // kasvojen korkeus (maailman yks.)
@@ -234,7 +234,11 @@ function asento(S, V, t, h) {
     a.s2 = (a.s2 || 0) - 3 * h.nost; a.olat = (a.olat || 0) + 0.1 * h.nost;
     a.paa = (a.paa || 0) - 8 * h.nost;
   }
-  return a;
+  // kortti ilmestyy ja katoaa VAIN rigin TOIMINNOT.korttiTaskuun kautta: otto vaihe 1 -> 0 (B_108), pano 0 -> 1 (B_110 -> dim_aalto_026)
+  const vOtto = 1 - smooth(V.tKortti - 0.6, V.tKortti + 0.6, t), vPano = smooth(V.tB110 + 0.05, V.tLahto - 0.65, t);
+  const kk = luuranko(a).kE, pito = [kk.W[0], kk.W[1], kulmaA(kk.hx)];
+  const pohja = { ...a, ikE: [0, 0, 0, 0], kortti: 0, kE: 0, korttiKulma: 0 };
+  return { ...TOIMINNOT.korttiTaskuun(pohja, t < V.tB110 ? vOtto : vPano, { pito, kulma: a.korttiKulma || 0 }), ilme: a.ilme };
 }
 function piirra(K, t, S, V) {
   const vaihe = V.vaihe.paikka(t), rv = V.ranta.paikka(t);
@@ -433,10 +437,11 @@ function piirra(K, t, S, V) {
   // ---- Kullervo ----
   K.taso(h.D, (c) => {
     const [x, y] = K.tasolle(K.p3(h.X, 0, h.D), h.D);
-    let as = { ...asento(S, V, t, h), korttiKuva, talvi: 0.6, istuinLaji: 'ei' };
+    const as00 = asento(S, V, t, h), as0kortti = as00.kortti;
+    let as = { ...as00, korttiKuva, talvi: 0.6, istuinLaji: 'ei' };
     if (h.kav > 0.001) as = { ...sekoitaAsento(as, kavely(h.sykli), h.kav), korttiKuva, talvi: 0.6, kortti: 0, istuinLaji: 'ei' };
     if (h.kav > 0.001) { as.s1 = (as.s1 || 0) + 7 * h.kav; as.s2 = (as.s2 || 0) + 9 * h.kav; as.kaula = (as.kaula || 0) + 8 * h.kav; as.paa = (as.paa || 0) + 16 * h.kav; }   // kävely: vartalo etukenoon räntää vasten, pää painuksissa
-    as.kortti = h.kortti && h.kav < 0.5 && h.sisaan < 0.5 ? 1 : 0;
+    as.kortti = as0kortti && h.kav < 0.5 && h.sisaan < 0.5 ? 1 : 0;
     const jaa = clamp(h.leuka, 0, 1);
     const il0 = typeof as.ilme === 'object' ? as.ilme : (ILMEET[as.ilme] || ILMEET.lepo);
     const katso = clamp(h.nost * 1.4, 0, 1), eteen = h.kav > 0.5 ? 1 : 0;       // katse bussiin (käsi ylös) ja eteen kävellessä

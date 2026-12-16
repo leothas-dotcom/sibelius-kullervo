@@ -154,7 +154,8 @@ function valmistele(S) {
   const tVar = { a: ta('harmonia_vaihto_002'), b: ta('harmonia_vaihto_003'), askel: ta('taso_askel_006') };   // varjostus, käden lasku, hihnaan tarttuminen
   return { tVar, esi, t1a, t1b, t1c, tLoppu, tC, roiske, q, F, F2, osuus, tuuliV, vaihe, taso, tuuliH, tA: esi.alku,
     fas, iskuKesto: (bi[bi.length - 1] - bi[0]) / (bi.length - 1), tStop, tCE, naurunIskut, tGrab: c4.alku, tOte: nyk, kortinIK,
-    tPoc0: t1c + 0.5, tPoc1: t1c + 1.5 };
+    tPoc0: t1c + 0.5, tPoc1: t1c + 1.5,
+    tPano1: [t1a, t1a + 1.2], tOtto: [q.sis, q.sis + 1.3], tPano2: [t1c + 0.5, t1c + 1.7] };
 }
 
 // laiturin kansi polkuna (heittovarjon leike), näkymän koordinaateissa
@@ -422,21 +423,21 @@ function piirra(K, t, S, V) {
     pose.kaanto = (pose.kaanto ?? 0.62) + 0.07 * seuraa;
     pose.s1 = (pose.s1 ?? 0) + 2.5 * Math.sin(vaihe * 0.9) * smooth(V.tLoppu + 0.5, V.tLoppu + 2.5, t);
     pose.kaanto = (pose.kaanto ?? 0.62) - 0.3 * en(Q.b4, 0.5, 1.4);
-    // kortti: käsi hakee sen rintataskusta (1b), nostaa katsottavaksi; 1c käsi vie sen takaisin rintataskuun. Kortti on kädessä vain kun käsi pitää sitä
-    // (ei katoa kesken ruudun: poistuu vasta kun käsi on taskulla)
+    // kortti (P61 §8): kortti liikkuu VAIN yhteisen TOIMINNOT.korttiTaskuun kautta: pano povitaskuun (K01:n kortti, paateema_0.alku +1.2 s),
+    // otto (korkea_sisaan_002 +1.3 s), pano (1c-sävel E4 +0.5 +1.2 s). Välillä kortti on kädessä (katselu) tai taskussa; kohtaus ei aseta kortti-arvoa.
     const kk = smooth(V.t1b - 0.3, V.t1b + 1.0, t) * (1 - smooth(V.tPoc0 + 0.3, V.tPoc1 + 0.9, t));
     if (kk > 0.001) pose = sekoitaAsento(pose, { ...TOIMINNOT.kortti(1), nousu: pose.nousu, paino: pose.paino }, kk);
-    const haku = smooth(V.tStop + 0.55, V.t1b + 0.1, t), nosto = smooth(V.t1b + 0.1, V.t1b + 1.3, t), vienti = smooth(V.tPoc0, V.tPoc1, t);
-    const kasiPois = 1 - smooth(V.tPoc1 + 0.1, V.tPoc1 + 0.9, t);
-    if (t > V.tStop + 0.5 && t < V.tPoc1 + 0.9) {
-      const K0 = V.kortinIK, tg = [lerp(POTKU[0], K0[0], nosto), lerp(POTKU[1], K0[1], nosto), lerp(POTKU[2], K0[2], nosto)];
-      const x2 = lerp(tg[0], POTKU[0], vienti), y2 = lerp(tg[1], POTKU[1], vienti), a2 = lerp(tg[2], POTKU[2], vienti);
-      pose = { ...pose, ikE: [x2, y2, a2, haku * kasiPois], kE: 2, korttiKulma: lerp(26, 80, vienti) };
-      pose.kortti = (t >= V.t1b + 0.1 && t < V.tPoc1) ? 1 : 0;
-    }
+    const vPano1 = clamp((t - V.tPano1[0]) / (V.tPano1[1] - V.tPano1[0]), 0, 1);
+    const vOtto = 1 - clamp((t - V.tOtto[0]) / (V.tOtto[1] - V.tOtto[0]), 0, 1);
+    const vPano2 = clamp((t - V.tPano2[0]) / (V.tPano2[1] - V.tPano2[0]), 0, 1);
+    const kortinPito = { pito: [V.kortinIK[0], V.kortinIK[1], V.kortinIK[2]], kulma: 26 };
+    if (t < V.tPano1[1]) pose = TOIMINNOT.korttiTaskuun({ ...pose, ikE: [0, 0, 0, 0] }, vPano1, { kulma: 26 });
+    else if (t >= V.tOtto[0] && t < V.tPoc1 + 1.0) pose = TOIMINNOT.korttiTaskuun({ ...pose, ikE: [0, 0, 0, 0] }, t < V.tPano2[0] ? vOtto : vPano2, kortinPito);
     // huitominen veneelle: käsi ylhäällä heiluu iskujen tahtiin, laskee 1a:ssa
     const vw = 1 - smooth(V.tStop - 0.6, V.tStop + 0.6, t);
-    if (vw > 0.001) pose = { ...pose, ikE: [0.9 + 0.8 * Math.sin(Math.PI * V.fas(t)), 7.6, 95, vw], kE: 0.4, ilme: 'paatos' };
+    const hw = vw * smooth(V.tPano1[1], V.tPano1[1] + 0.8, t);   // huitominen alkaa vasta kun kortti on taskussa (paateema_0.alku + 1.2 s)
+    if (vw > 0.001) pose = { ...pose, ilme: 'paatos' };
+    if (hw > 0.001) pose = { ...pose, ikE: [0.9 + 0.8 * Math.sin(Math.PI * V.fas(t)), 7.6, 95, hw], kE: 0.4 };
     if (nauru > 0.02) {
       const A0 = ASENNOT.laulaa.ilme;
       pose = { ...pose, ilme: { ...A0, luomiAukko: lerp(0.6, 0.12, nauru), alaluomiJannitys: 0.8 * nauru, poskiJannitys: 0.9 * nauru, suuAukko: 1.0 * nauru, suuLeveys: 1.0 * nauru,

@@ -20,7 +20,7 @@
 //   kuvan tapahtuma / liike                           | cue / kanava                                      | aikavakio
 //   -- viisi musiikkikerrosta --
 //   1 PULSSI: hänen askeleensa kävelyssä               | tahdin_alut (aloitus) + iskut (yksi askel per isku) | Hermite, alku nopeudesta 0
-//     kortin nosto, vilkaisu, lasku                    | tahdin_alut b1 (rytmin vaihdon jälkeen)           | nosto 0.6 s ennen, vilkaisu ~1.5 s, lasku 0.8 s
+//     kortin otto povitaskusta, vilkaisu, pano taskuun | tahdin_alut b1 -> b2 (otto), b2 -> b3 (vilkaisu), b3 -> matala_askel_021 (pano) | 1.26 s / 1.24 s / 1.61 s (TOIMINNOT.korttiTaskuun)
 //     hengityshöyry: yksi uloshengitys per tahdin alku | tahdin_alut                                       | 2.0 s
 //   2 MELODIA: hymy syntyy vaiheittain (0 -> 0.2 -> 0.4 -> 0.55 -> 0.78) | fermaatti_028 alku, melodia_huippu_083, cresc_kaari_007, fraasi_alku_094 | kaari 0.5..2 s
 //     katse/pää: aurinkoon, ohi lipuvaan hiutaleeseen, laskeutuvaan, veteen (pizz), joutsenta, jäähän | aksentti_A_039, korkea_askel_042, korkea_pois_011, taso_askel_114, aksentti_B_129/130, aksentti_A_040 | 1.4 / 1.2 / 0.5 / 0.7 s
@@ -203,20 +203,22 @@ function asento(V, t) {
     a = sekoitaAsento(a, ASENNOT.polvi, kc);
     if (kc < 0.5) Object.assign(a, keepIk);
   }
-  // kortti (ruutu 7): nousee taskusta ja katsotaan pienenä kädessä (vilkaisu ~1,5 s), laskee taskuun (3.2a: ei lähikuvaa)
-  const kk = smooth(V.b1 - 0.7, V.b1 - 0.1, t) * (1 - smooth(V.b1 + 0.7, V.b1 + 1.5, t));
-  if (kk > 0.001) {
-    const kp = { ...TOIMINNOT.kortti(1), nousu: 0, paino: 0 }, keep = {};
-    for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT', 'zE']) keep[k] = a[k];
-    a = sekoitaAsento(a, kp, kk); Object.assign(a, keep);
-    a.korttiKuva = KORTTI_KUVA_7;
-  }
   // kävely: sama suunta kuin katse, askeleet iskuihin; kädet heiluvat selvästi vastakkain
   const w = smooth(V.b1 + 1.0, V.b3 + 0.5, t);
   if (w > 0.001) {
     a = sekoitaAsento(a, kavely(V.vk(t)), w);
     const v = 1 + 0.6 * w;
     a.vE = [a.vE[0] * v, a.vE[1], a.vE[2]]; a.vT = [a.vT[0] * v, a.vT[1], a.vT[2]];
+  }
+  // kortti (ruutu 7): rigin TOIMINNOT.korttiTaskuun, pohjana valmis asento (kävely mukana). Otto povitaskusta 1 -> 0: b1 .. b2 (1,26 s), vilkaisu b2 .. b3 (1,24 s),
+  // pano 0 -> 1: b3 .. matala_askel_021 (1,61 s). Kortti on kädessä vain, kun käsi on irti taskusta; ei lähikuvaa (3.2a).
+  const kvK = 1 - smooth(V.b1, V.b2, t) + smooth(V.b3, V.tMatala, t), kk = clamp(1 - kvK, 0, 1);
+  if (kvK < 0.9999) {
+    const kp = TOIMINNOT.kortti(1), pa = { ...a, kaula: lerp(a.kaula, kp.kaula, kk), paa: lerp(a.paa, kp.paa, kk) };
+    const keep = {};
+    for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) keep[k] = a[k];
+    a = { ...TOIMINNOT.korttiTaskuun(pa, kvK), ...keep };
+    a.korttiKuva = KORTTI_KUVA_7;
   }
   // ilme: hymy syntyy vaiheittain (kämmen, hiutale, pizzicatot, paisutus), puhallus, ihmetys halkeamasta
   const hymy = E.hymy(t) * (1 - smooth(V.tA40, V.tA40 + 1.2, t));

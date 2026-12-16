@@ -38,7 +38,7 @@
 //   kynttiläpari W1..W7 vasemmalta oikealle                | kooda_aihe_1:n 7 voimakkainta aksentti_B:tä  | 0.5 s kukin
 //   T3:n ovi sulkeutuu iskussa kiinni; lumi putoaa räystäältä | aksentti_A_051                            | ovi 0.5 s ennen; lumi painovoima 2.2 s
 //   hän vaipuu oven eteen: kädet, pää                      | fermaatti_042 .. +0.9 / 1.0 s                | 1c
-//   kortti taskuun (TOIMINNOT.korttiTaskuun, vaihe 0..1)    | aksentti_B_235 .. aksentti_B_236 (+-0.15 s)  | 1.1 s
+//   kortti taskuun (TOIMINNOT.korttiTaskuun, vaihe 0..1)    | aksentti_B_235 .. aksentti_B_236 (-0.6 / +0.5 s) | 1.83 s
 //   vapaa käsi kurottaa T3:n oveen, kämmen osuu litteänä (IK, kontakti 0 px) | aksentti_A_051 - 0.45 .. + 0.15 | quintic; pysyy puussa; liuku alas fermaatti_042.loppu - 3.3 .. - 1.0, irtoaa - 1.0 .. - 0.05
 //   hän koputtaa (nyrkki oveen), postiluukku kolahtaa       | aksentti_A_052                               | 0.3 s vastaliike, 0.35 s jälkeen; luukku 0.5 s
 //   polvet maahan / kantapäille / pää alas                  | aksentti_B_237 / _238 / _239                 | 0.7 / 0.7 / 0.9 s
@@ -107,7 +107,7 @@ function valmistele(S) {
     palm: [V.h2.alku - 0.8, V.h2.alku + 0.1], fore: [V.h2.loppu - 0.05, V.h3.alku + 0.15], slide: [V.h3.loppu - 0.05, V.h4.alku + 0.2],
     turnA: [V.h4.loppu - 0.1, V.h5.loppu - 0.05], turnB: [V.h5.loppu, h6.alku + 0.9], hands: [h6.loppu - 0.05, V.h7.alku + 0.4],
   };
-  V.pocket = [V.tB235 - 0.15, V.tB236 + 0.15];   // kortti taskuun (aksentti_B_235 .. _236)
+  V.pocket = [V.tB235 - 0.6, V.tB236 + 0.5];   // kortti taskuun (aksentti_B_235 .. _236)
   // ---------- kävely: nopeusprofiili (askelta/s) -> askelmäärä integraalina -> paikka; ei nopeushyppyjä ----------
   // Askelvaihe = askelmäärä (jalka osuu maahan jokaisella kokonaisluvulla), askelpituus kiinteä: jalat eivät liu'u.
   // 1) kävely 1: hidas (0.5 askelta/isku) -> 1/isku (alkaa kun T3:n ovi avautuu) -> 2/isku (juoksu); jarrutus oven eteen A_051:n ympärillä
@@ -182,7 +182,7 @@ function nostoK(t, V) {   // kortti kädessä: -1 alhaalla vyötäröllä .. 0 r
   l = lerp(l, 0.05, V.juoksu(t));                                         // juoksussa kortti lähellä vartaloa
   l = lerp(l, -1, smooth(V.tA051 - 0.1, V.tA051 + 0.9, t));               // ovi sulkeutui: käsi laskee
   l = lerp(l, 0.15, smooth(V.f42.loppu + 0.3, V.f42.loppu + 2.3, t));      // uusi toivo: kortti taas rinnalle
-  l = lerp(l, 0.95, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti koholla, vertailu
+  l = lerp(l, 0.18, smooth(V.rit.alku + 1.0, V.rit.alku + 2.2, t));        // ritardando: kortti pidetään rinnan korkeudella (ei suun), vertailu katseella
   l = lerp(l, 0.1, smooth(V.f43.alku + 1.5, V.f43.alku + 2.3, t));        // vertailu ohi: kortti laskee askeleen taakse jälkeen
   return l;
 }

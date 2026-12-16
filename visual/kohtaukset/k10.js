@@ -257,22 +257,22 @@ function hahmoTila(S, V, t) {
     const kn = sekoitaAsento(crawl, polviP, kneel);
     // nouseminen: polviltaan seisomaan ja askel lankulle 6 (kortti kädessä)
     const nousu = smooth(V.bKortti - 0.35, V.bKortti + 0.3, t);
-    const kortti1 = TOIMINNOT.kortti(1);
-    const seisKortti = { ...kortti1, vT: tp.vT, kT: tp.kT, olat: tp.olat };
+    // kortti on jo povitaskussa (käsikirjoitus 7.10): käsi painaa taskua, korttia ei näytetä (korttiTaskuun vaihe 0.58 = käsi taskulla, tyhjä)
+    const seisKortti = TOIMINNOT.korttiTaskuun({ ...ASENNOT.seisoo, vT: tp.vT, kT: tp.kT, olat: tp.olat }, 0.58);
     const askelP = smooth(sf[5] - 0.5, sf[5], t);
     const vF = (4 + askelP) / 2;     // jalan laskeutuminen lankulle 6 iskulle (parillinen askel)
     const kavF = kavely(vF);
-    const seisoKav = sekoitaAsento(seisKortti, { ...kavF, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat, kortti: 1, korttiKulma: kortti1.korttiKulma }, smooth(sf[5] - 0.55, sf[5] - 0.2, t));
+    const seisoKav = sekoitaAsento(seisKortti, { ...kavF, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat }, smooth(sf[5] - 0.55, sf[5] - 0.2, t));
     a = sekoitaAsento(kn, seisoKav, nousu);
     if (t > sf[5]) {   // seuraava askel sileästi (jatkuu K11:een)
       const s2 = clamp((t - sf[5]) / Math.max(V.tasoitus - sf[5], 0.5), 0, 1), kav2 = kavely((5 + smooth(0, 1, s2)) / 2);
-      a = { ...kav2, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat, kortti: 1, korttiKulma: kortti1.korttiKulma };
+      a = { ...kav2, vE: seisKortti.vE, kE: seisKortti.kE, ikE: seisKortti.ikE, vT: tp.vT, kT: tp.kT, olat: tp.olat };
       zz = zEnd + smooth(0, 1, s2);
     } else {
       zz = zz + (V.bTasku ? 0.3 * smooth(V.bKortti - 0.2, sf[5] - 0.5, t) : 0);
       zz = lerp(zz, zEnd, askelP);
     }
-    kortti = smooth(V.bKortti - 0.1, V.bKortti + 0.35, t);
+    kortti = 0;   // korttia ei näytetä
     v = zz / 2;
     headH = lerp(lerp(6.7 - sink - 2.6 * lean, 4.9, kneel), 6.7, nousu);
     effort = Math.max(ponn, 0.55 * smooth(t4 + 0.2, t4 + 0.5, t) * (1 - smooth(hv[2] + 0.2, hv[2] + 0.8, t)));

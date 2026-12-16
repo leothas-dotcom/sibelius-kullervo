@@ -25,7 +25,7 @@
 //   naava ja oksat heiluvat (jouset = maa)     | orkesteri_aanekkyys + jouset_arco (S.kanava), S.voima         | –
 //   kaksi valopistettä pimeässä (huilut, oboet)| aksentti_B_083.t (ohut tekstuuri alkaa), kirkkaus korkea + puupuhaltimet (S.pehmea) | sisään 0.8 s
 //   keilan kirkkaus (korkea = puhaltimet)      | korkea S.pehmea                                              | 0.2 / 1.0
-//   kortti ruutu 5 (vilkaisu, rintaa vasten)   | cresc_kaari_004.alku .. +1.5 s                               | käsi alas 0.5 s
+//   kortti povitaskuun (korttiTaskuun 0->1)    | cresc_kaari_004.alku + 0.1 s .. + 1.5 s                      | smoothstep 1.4 s
 //   otsalamppu syttyy                          | cresc_aalto_020.alku                                          | 0.25 s
 //   pysähtyy ja kuuntelee, jalka ilmassa; keila hiipuu ja palaa | fermaatti_013 / _014 / _015 / _016       | sin(pi u) fermaatin sisällä, 45 %
 //   kuuntelee: käsi korvalle                   | dim_aalto_018.alku .. fermaatti_013.loppu                     | 0.5 s sisään, 0.5 s ulos
@@ -368,11 +368,11 @@ function piirra(K, t, S, V) {
   // kävely -> seisoo, kun hän pysähtyy rungon eteen (aksentti_B_090..091); loppuun asti seisoo, ei jäädy kävelyasentoon
   let a = { ...sekoitaAsento(kavely(v), ASENNOT.seisoo, smooth(V.tB90, V.tB91, t)), ilme: ilmeKavely };
   // kortti rinnalla (ruutu 5), vilkaisu: lähikäsi kortilla IK:lla, katse kortissa
-  if (eC > 0.001) {
-    const kt = TOIMINNOT.kortti(1);
-    a = mixI(a, 'ikE', [kt.ikE[0], kt.ikE[1], kt.ikE[2]], eC);
-    a = { ...a, kE: lerp(a.kE, kt.kE, eC), kaula: lerp(a.kaula, a.kaula + 8, eC), kortti: eC > 0.5 ? 1 : 0, korttiKulma: 26 * eC,
-      korttiKuva: korttiKuvaKehoon({ valittu: 5, kaydyt: [1, 2, 3, 4], kuluma: 0.45 }) };
+  // kortti povitaskuun: rigin TOIMINNOT.korttiTaskuun, vaihe 0 -> 1 (cresc_kaari_004.alku + 0.1 s .. + VILKAISU = 1.4 s); kortti pysyy kädessä, kunnes käsi on taskulla
+  if (t < V.t0 + VILKAISU + 0.01) {
+    const pa = { ...a, kaula: a.kaula + 8 * eC }, vaihe = smooth(V.t0 + 0.1, V.t0 + VILKAISU, t);
+    a = { ...TOIMINNOT.korttiTaskuun(pa, vaihe), ilme: a.ilme, korttiKuva: korttiKuvaKehoon({ valittu: 5, kaydyt: [1, 2, 3, 4], kuluma: 0.45 }) };
+    for (const k of ['lx', 'ly', 'lk', 'jE', 'jT', 'zT']) a[k] = pa[k];
   }
   // kuuntelee: lähikäsi nousee eteen kämmen auki (hys)
   const wKorva = clamp(V.korvaW(t), 0, 1);

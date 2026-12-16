@@ -28,7 +28,8 @@
 //   seisten polkeminen (nousu)                     | melodian kontuurin nousu d > 0.1..0.28 /s      | alipäästö 0.45 s (sisään/ulos)
 //   rullaa (lasku): suoristuu, rento               | melodian kontuurin lasku d < -0.1..-0.28 /s    | alipäästö 0.45 s
 //   katse alas -> pää nousee -> eteenpäin          | paateema_alkuaihe_2 / paateema_hyppy_2 / paateema_jatko_1 (teema-osat) | 0.9 s
-//   kortti nousee / laskee (vilkaisu, pieni kortti)| fermaatti_001.alku..loppu (nousu) ; laskuun isku >= loppu+0.6 .. aksentti_B_008 | smoothstep; kamera puolikuva (ei lähikuvaa)
+//   kortti taskusta käteen (korttiTaskuun 1->0)     | fermaatti_001.alku..loppu (1.24 s)               | lineaarinen u, toiminto pehmentää; kamera puolikuva (ei lähikuvaa)
+//   kortti käteen -> taskuun (korttiTaskuun 0->1)   | aksentti_B_008.t -/+ 0.625 s (kortti vaihtuu taskulla B_008:ssa) | 1.25 s; pää nousee kun käsi lähtee kortilta
 //   KERROS 3 BASSO JA URKUPISTE = MAA              |
 //   pöly takarenkaasta, määrä = pehmeä(matala)     | S.ev.iskut (synty) + S.kanava('matala')        | ikä 1.4 s
 //   sora ropisee ensimmäisestä polkaisusta         | aksentti_A_003                                 | sora 0.7 s
@@ -62,6 +63,7 @@ const H32 = HAHMO.korkeus / 7.5;                              // yksi pään mit
 const STEP = 2.2 * H32;                                       // yksi askel (kavely()-sykli: jalka kulkee +1.2 -> -1.0 pään mittaa)
 const PK = 2.6 * 2 * Math.PI * 1.42 * H32;                    // matka per poljinkierros = välitys x renkaan kehä (px)
 const ZOOM = { alku: 1.15, puoli: 3.0, kavely: 2.8, ajo: 2.0, auki: 1.85, laaja: 1.6, huuto: 2.2 };   // puoli = vilkaisu korttiin vyötäröstä ylös (3.2a: ei lähikuvaa)
+const PANO = 1.25;   // kortin pano taskuun (s), vähintään 1.2
 const VETO = 1.6, AUKI_KESTO = 2.5, NOUSU = 4.5, SORA = 0.7, KAV_SIIRTO = 2.4, ASKEL_NOUSU = 0.9;
 const AJO_X = 760;                                            // hänen paikkansa ruudulla ajon aikana (tilaa edessä)
 const HAMP = 200, SEURAA = 0.7;                               // tien korkeuden vaihteluväli (viitetaso px) ja kuinka suuren osan siitä kamera seuraa (loput näkyy hänen nousunaan ruudulla)
@@ -534,7 +536,12 @@ function piirra(K, t, S, V) {
     const jarru = smooth(V.f2.alku - 0.1, V.f2.alku + 0.5, t) * (1 - smooth(V.f2.loppu, V.f2.loppu + 0.7, t));
     const seisten = clamp(V.nousuP(t), 0, 1) * (1 - irti) * (1 - jarru);                          // melodia nousee: tie nousee, polkee seisten
     const rulla = clamp(V.laskuP(t), 0, 1) * (1 - irti) * (1 - jarru) * (1 - seisten) * smooth(V.tA3, V.tA3 + 1, t);   // melodia laskee: alamäki, rullaa
-    const kortti = smooth(V.f1.alku, V.f1.loppu, t) * (1 - smooth(V.tDn0, V.b8.t, t));
+    // kortti: vain TOIMINNOT.korttiTaskuun. Otto povitaskusta (vaihe 1 -> 0) = fermaatti_001.alku..loppu (1.24 s); pano taskuun (vaihe 0 -> 1) = 1.25 s niin, että
+    // kortti vaihtuu taskulla (vaihe 0.5) täsmälleen aksentti_B_008:ssa. Lineaarinen aikaosuus: toiminto pehmentää itse.
+    const ottoU = clamp((t - V.f1.alku) / (V.f1.loppu - V.f1.alku), 0, 1), panoU = clamp((t - (V.b8.t - PANO / 2)) / PANO, 0, 1);
+    const kVaihe = 1 - ottoU * (1 - panoU);
+    const kortti = clamp(1 - kVaihe / 0.6, 0, 1);   // vartalo (katse kortissa) seuraa kättä: alkaa kun käsi on taskulla, täysi kun kortti on rinnan edessä
+    const korttiPaino = kortti * kortti * (3 - 2 * kortti);
     const otsa = smooth(V.brow0, V.brow0 + 0.9, t) * (1 - smooth(V.k6.t, V.k6.t + 0.7, t));
     const paaMel = 4 * smooth(V.alkuaihe.alku - 1, V.alkuaihe.alku, t) - 12 * smooth(V.hyppy.alku, V.hyppy.alku + 0.9, t) + 3 * smooth(V.jatko.alku, V.jatko.alku + 0.9, t);
     const askel = V.s(t) / (2 * STEP);                                                          // kavely()-vaihe: jalat eivät liu'u
@@ -546,13 +553,16 @@ function piirra(K, t, S, V) {
     const kavelee = { ...kavely(askel), ...tangolla, tuuliEdesta: 0, kaanto: 0.66, ly: 4.0 };
     let vieressa = sekoitaAsento(seiso, kavelee, smooth(0.0, 1.0, liikkuu));
     // vilkaisu korttiin kävellessä: lähikäsi pitää korttia rinnan edessä, kaukokäsi tangolla, jalat jatkavat askelta, katse kortissa
-    if (kortti > 0.001) {
+    if (kVaihe < 0.999) {
       const k0 = TOIMINNOT.kortti(1);
-      const ka = { ...kavelee, s2: k0.s2, kaula: k0.kaula, paa: k0.paa, olat: k0.olat, ilme: k0.ilme, ikE: k0.ikE, kE: k0.kE };
-      vieressa = sekoitaAsento(vieressa, ka, kortti);
-      vieressa.kortti = kortti > 0.05 ? 1 : 0; vieressa.korttiKulma = 26 * kortti; vieressa.korttiKuva = korttiKuvaKehoon({ valittu: 2 });
+      // vartalo ja katse kortille (kädet tulevat korttiTaskuun-toiminnosta)
+      const pohjaK = sekoitaAsento(vieressa, { ...kavelee, s2: k0.s2, kaula: k0.kaula, paa: k0.paa, olat: k0.olat, ilme: k0.ilme }, korttiPaino);
+      const kt = TOIMINNOT.korttiTaskuun({ ...pohjaK, ikE: [0, 0, 0, 0], kE: 0, kortti: 0 }, kVaihe, { kulma: 26 });
+      // tyhjä käsi palaa tangolle: toiminnon loppu (vaihe 0.6..1) sekoitetaan tangolla olevaan pohjaan
+      const g = sekoitaAsento(kt, pohjaK, clamp((kVaihe - 0.6) / 0.4, 0, 1) ** 2 * (3 - 2 * clamp((kVaihe - 0.6) / 0.4, 0, 1)));
+      vieressa = { ...g, kortti: kt.kortti, korttiKulma: kt.korttiKulma, korttiKierto: kt.korttiKierto, korttiKuva: korttiKuvaKehoon({ valittu: 2 }), zE: kt.zE };
     }
-    vieressa.paa = (vieressa.paa ?? 0) + paaMel * (1 - kortti);
+    vieressa.paa = (vieressa.paa ?? 0) + paaMel * (1 - korttiPaino);
     // käsi otsalle: katsoo kauas (vain kun seisoo paikallaan). Kyynärpää ULKONA (Niko P36): olkavarsi nousee eteen vaakaan, kyynärvarsi taittuu takaisin otsalle,
     // lattea käsi kulmakarvojen päällä. Kulmat suoraan (ei IK:ta, jonka kyynärpää taipuu aina alas kasvojen eteen).
     const OTSA_VE = [215, -100, -20];

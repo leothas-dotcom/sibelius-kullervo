@@ -47,7 +47,7 @@
 //   tuuli loppuu kuin seinään                       | pudotus_004                                                  | 0.25 s
 // Diskreettien tekojen väli: pisin hiljainen kohta n. 3 s (fermaatti_034: nojaa tuulta vasten, pää ja kädet liikkuvat jatkuvasti).
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
-import { ASENNOT, sekoitaAsento, piirraKeho } from '../keho.js';
+import { ASENNOT, sekoitaAsento, piirraKeho, TOIMINNOT } from '../keho.js';
 import { ILMEET } from '../hahmo.js';
 import { maisema, hahmoX, lakiY, LAKI, PAL_TALVI, sekoitaVari, kaksi, ruutuLeike } from './tunturi.js';
 
@@ -279,6 +279,9 @@ function asento(t, V) {
   // huudon jälkeen (pudotus_004): hartiat laskevat ja hän hengittää (korkea-kanava = höyry ja rinnan nousu)
   { const jalk = smooth(V.tP4 - SEINA, V.tP4 + 0.8, t), hk = V.henki(t);
     if (jalk > 0.001 && t >= V.tHuuto) a = { ...a, olat: a.olat - 0.55 * jalk + 0.3 * hk * jalk, s1: a.s1 + 7 * jalk - 3 * hk * jalk, s2: a.s2 + 6 * jalk, paa: a.paa + 10 * jalk, ly: a.ly + 0.07 * hk * jalk }; }
+  // kortti ulos povitaskusta (fermaatti_041, huuto laskee): rigin TOIMINNOT.korttiTaskuun vaihe 1 -> 0, 1,2 s; kortti on kädessä leikkaukseen (K18:n alku) asti
+  { const otto = smooth(V.fer41.alku, V.fer41.alku + 1.2, t);
+    if (otto > 0.001) { const kt = TOIMINNOT.korttiTaskuun(a, 1 - otto); for (const k of ['ikE', 'kE', 'kortti', 'korttiKulma', 'korttiKierto', 'zE']) a[k] = kt[k]; } }
   a.ilme = il;
   // jalat osuvat rinteen pintaan: nilkan korkeus = rinteen korkeus jalan kohdalla suhteessa vartalon kohtaan (kaikki asennot)
   { const xx = V.xb(t), g = lakiY(xx); for (const k of ['jE', 'jT']) { const j = a[k]; a[k] = [j[0], j[1] + (g - lakiY(xx - j[0] * PH)) / PH, ...j.slice(2)]; } }
