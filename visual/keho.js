@@ -89,7 +89,7 @@ const OLETUS = {
   kPeiliE: 0, kPeiliT: 0, kKiertoE: 0, kKiertoT: 0, korttiKierto: 0, korttiVapaa: 0, kynaE: 0, kynaT: 0, kynaMitta: 1,
   torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
   paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
-  lyhE: 0, lyhT: 0, lyhKE: 0, lyhKT: 0, kLyhE: 0, kLyhT: 0, k3E: [0, 0, 0, 0, 0, 0], k3T: [0, 0, 0, 0, 0, 0], kasiErikseenT: 0,   // k3: käden asento kolmiulotteisena [sormien suunta x,y,z, kämmenen normaali x,y,z] (x eteen kuvassa, y ylös, z katsojaa kohti); pituus = paino 0..1
+  lyhE: 0, lyhT: 0, lyhKE: 0, lyhKT: 0, kLyhE: 0, kLyhT: 0, k3E: [0, 0, 0, 0, 0, 0], k3T: [0, 0, 0, 0, 0, 0], kasiErikseenT: 0, korttiKoko: 1,   // k3: käden asento kolmiulotteisena [sormien suunta x,y,z, kämmenen normaali x,y,z] (x eteen kuvassa, y ylös, z katsojaa kohti); pituus = paino 0..1
     // kLyh: kämmen lyhennettynä (sormet osoittavat katsojaa kohti tai poispäin)
     // lyhennys 0..0.85: olkavarsi (lyh) tai kyynärvarsi (lyhK) osoittaa katsojaa kohti tai poispäin ja näkyy lyhyempänä (kyynärpää sivulla: lippa, käsi korvalla, kädet suulla)
 };
@@ -1667,7 +1667,7 @@ export function piirraKeho(ctx, o) {
   }
   if (a.kortti > 0.5) {   // k7: postikortti lähikädessä (reunus + kuva-ala omalla piirtofunktiolla, kuva ei peilaudu)
     const kk = k.kE, G = add(kk.W, add(mul(kk.hx, 0.42 * KS), mul(kk.hy, 0.02 * KS)));
-    const up = rot(kk.hx, (a.korttiKulma || 0) * D), rt = [up[1], -up[0]], KW = 0.64, KH = 0.44, R = 0.035;
+    const up = rot(kk.hx, (a.korttiKulma || 0) * D), rt = [up[1], -up[0]], kKoko = a.korttiKoko || 1, KW = 0.64 * kKoko, KH = 0.44 * kKoko, R = 0.035 * kKoko;   // korttiKoko: kohtauksen oma kortin koko (K08: sama kuin lentävä kortti), oletus 1
     // korttiKierto (astetta): kortti kääntyy pystyakselinsa ympäri; leveys ~ |cos|, yli 90 ° näkyy takapuoli
     const kc = a.korttiKierto ? cos(a.korttiKierto * D) : 1, taka = kc < 0, ac = a.korttiKierto ? max(0.025, abs(kc)) : 1;
     const c0 = add(G, add(mul(rt, -0.22 * KW), mul(up, -0.07)));
