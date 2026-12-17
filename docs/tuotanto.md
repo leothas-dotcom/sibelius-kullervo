@@ -2084,3 +2084,6 @@ Klo 13.45 (P78:n jatko, sanatarkasti):
 > "Okei, mieti miten nuo pallot konkreettisesti toimisivat? Miten katsoja ymmärtää että nyt ollaan lasipallon sisällä? Pitää olla tunnistettava milloin hän on missäkin pallossa. Mitkä on järkevät taitteet? Mitkä teemat/valot näkyvät missäkin pallossa. Mikä on se pallon "hile" mikä heiluu nesteessä? Mitä palloa Kullervo itse katsoo? Missä hän on sen ulkopuolella, missä sisäpuolella. Tuntuu että et ota nyt tästä kokonaisuutta haltuun. ymmärrätkö konseptin? Välillä katsomme maiseamaa pallon sisään, välillä ollaan pallon sisällä. Missä palloissa ollaan, mikä on tarina?"
 
 **Tuottajan kirjaus:** konsepti v5 kirjoitettu (`runs/pallo/brief.md`): ulkona on vuoden 2027 todellisuus (pysäkki sateessa, matkamuistomyymälän ikkuna ja sen kuulat), kuulan sisällä on idylli, ja kehittelyssä paljastuu, että ulkomaailmakin on kuula.
+
+Klo 13.47 (P78:n jatko, sanatarkasti):
+> "Sitten tuntuu siltä että sinulla ei ole minkään näköistä dramaturgista käsitystä mitä voi tehdä 7 sekunnin aikana? Tietysti mieti järkevät kohtausten rajat, niin että ne ajallisesti ja dramaturgillisesti on järkeviä. Minusta videon alkuun voi laittaa jonkin alkuruudun, mikä kertoo mistä on kyse. Sitten alkaa pääteema. Eikö niin? Oletko samaa mieltä? Tämä on ehdotukseni, mitä sinä ajattelet?"
