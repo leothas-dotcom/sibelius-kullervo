@@ -195,7 +195,8 @@ function asento(V, t) {
   const kasi2 = ikkuna(V.f28.alku + 0.2, N.m83, N.tB131 + 0.4, N.tB131 + 1.4, t) * (1 - smooth(0.05, 0.5, puhSuulle(V, t)));   // laskee pois ennen puhallusta (ei kahta kämmentä päällekkäin)
   if (kasi2 > 0.001 && a.ikE) {   // kaukokäsi nousee kupiksi hiutalekämmenen alle ja taakse (kädet lähekkäin rinnan korkeudella); ei puolivälin asentoa: paino nousee 0 -> 1 ja kämmen avautuu
     const kt = TOIMINNOT.kammenet(kasi2, { pohja: a });   // rigin toiminto: kämmen ylös, ranne ja kyynärvarsi näkyvät; vain kaukokäden kentät, lähikäsi pysyy
-    for (const k of ['ikT', 'kT', 'kmT', 'kPeiliT', 'kKiertoT', 'zT', 'lyhT', 'lyhKT']) if (kt[k] !== undefined) a[k] = kt[k];
+    // vT mukaan: kaari() sekoittaa kaukokäden NIVELKULMAT (vT), ik-paino on 0 kunnes kasi2 = 1; ilman vT:tä käsi roikkui kunnes ik napsahti päälle yhdessä ruudussa (399.7 s, "haamukäsi")
+    for (const k of ['vT', 'ikT', 'kT', 'kmT', 'kPeiliT', 'kKiertoT', 'zT', 'lyhT', 'lyhKT']) if (kt[k] !== undefined) a[k] = kt[k];
   }
   // polvistuu ja koskettaa jäätä; säpsähtää ja nousee rytmin vaihdossa
   const kc = smooth(V.tA40 + 0.9, V.tA40 + 2.3, t) * (1 - smooth(V.tV + 0.05, V.tV + 1.0, t));

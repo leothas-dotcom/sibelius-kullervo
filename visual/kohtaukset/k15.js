@@ -514,10 +514,13 @@ function piirra(K, t, S, V) {
       if (pts.length < 2) return;
       c.lineJoin = 'round'; c.lineCap = 'round';
       const lev = (q0, q1) => ((q0[2] + q1[2]) / 2) * (1 - 0.82 * Math.pow((q0[3] + q1[3]) / 2, 0.9));   // kapenee kärkeä kohti
+      // jalkojen juuressa halkeama on pelkkä himmeä juova (v<0.22 häipyy), jotta kova musta viiva ei kulje hänen polvensa, säärensä ja saappaansa kohdalta ja näytä piirtyvän niiden päälle (kriitikko v7)
+      const juuri = (q0, q1) => smooth(0.03, 0.24, (q0[3] + q1[3]) / 2);
       c.strokeStyle = 'rgba(255,255,255,0.55)';   // vaalea reunus ensin kaikille osille (ei katkoja)
-      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.lineWidth = Math.max(1.6, 5.2 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1] - 1.2); c.lineTo(q1[0], q1[1] - 1.2); c.stroke(); }
+      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.globalAlpha = juuri(q0, q1); c.lineWidth = Math.max(1.6, 5.2 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1] - 1.2); c.lineTo(q1[0], q1[1] - 1.2); c.stroke(); }
       c.strokeStyle = P.halkeama;
-      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.lineWidth = Math.max(0.8, 2.6 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
+      for (let i = 1; i < pts.length; i++) { const q0 = pts[i - 1], q1 = pts[i]; c.globalAlpha = juuri(q0, q1); c.lineWidth = Math.max(0.8, 2.6 * lev(q0, q1)); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
+      c.globalAlpha = 1;
     };
     haara(Xh - 20, 1.02, Xh - 1100, 3.4, 40, 1, u);
     haara(Xh + 10, 1.02, Xh + 900, 2.6, 36, 7, smooth(0.2, 1, u));

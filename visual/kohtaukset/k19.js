@@ -343,7 +343,7 @@ function piirra(K, t, S, V) {
       g.addColorStop(0, `rgba(24,10,40,${lerp(0.4, 0.55, pun)})`); g.addColorStop(0.6, `rgba(24,10,40,${lerp(0.2, 0.28, pun)})`); g.addColorStop(1, 'rgba(24,10,40,0)');
       c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, 2 * Math.PI); c.fill(); c.restore();
       f(c, KK);
-    });
+    }, { eiHaivy: true });   // lähihahmo (D 0,26) ei häivy läpikuultavaksi lähikuvan zoomissa (D - s = 0,06..0,08)
     else taso0.call(K, Dd, f);
   };
   try { piirraKatu(K, t, T); } finally { K.taso = taso0; }

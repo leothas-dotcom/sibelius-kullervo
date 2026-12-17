@@ -253,7 +253,7 @@ export function maisema(K, t, P, o = {}) {
   // metsänraja lakikummun oikealla puolella (K08:n määränpää)
   T(1.15, (c) => {
     for (let i = 0; i < 14; i++) {
-      const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb = lakiY(x) + 40 + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7);
+      const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb = lakiY(x) + (o.metsaY ?? 40) + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7);
       if (!o.eiKoivuja && hash(i * 9.1) < 0.35) K.koivu(c, { x, y: yb, h: h * 0.9, siemen: i + 3, tuuli: tw * 0.5, runko: P.koivu, runkoV: P.koivuV, laikku: P.etu, lehti: P.lehti, lehtiValo: P.lehtiValo });
       else K.kuusi(c, { x, y: yb, h, siemen: i + 1, tuuli: tw * 0.4, vari: P.kuusi, valoVari: P.kuusiV, leveys: 0.3 });
     }

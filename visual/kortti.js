@@ -82,9 +82,11 @@ function teeK(ctx, w, h, def, kam) {
     ctx, w, h, t: 0, valo, paletti: def.paletti, zoom, s, P, horisontti: yh, vesiraja: yw,
     kehys(a) { if (REUNUS) kehysA = clamp(a, 0, 1); },
     // taso: piirrä kuvan koordinaateissa (sommitelma levossa) syvyydelle D (1 = viitetaso, >1 kauempana, <1 lähempänä)
-    taso(D, f) { tasot.push({ D, f, i: tasot.length }); },
+    taso(D, f, o) { tasot.push({ D, f, i: tasot.length, eiHaivy: !!(o && o.eiHaivy) }); },   // o.eiHaivy: lähikuvan hahmo, jota kamera ei ohita (D - s pysyy > 0.02): ei P73-häivytystä, muuten hahmo on läpikuultava
     // maailma: 3D-piste (X sivulle, Y korkeus vedestä, D syvyys) -> kuvan piste kameran jälkeen; f piirtää K.p3:lla
     maailma(D, f) { tasot.push({ D, f, i: tasot.length, maailma: true }); },
+    // pysyvä etuala: piirretään viimeisenä kuvan koordinaateissa, kamera ei ohita eikä häivytä sitä (kehystävät kaislat/oksat, jotka eivät saa ilmestyä tai kadota dollyssa)
+    pysyva(f) { tasot.push({ D: -1, f, i: tasot.length, maailma: true, pysyva: true }); },
     p3(X, Y, D) {
       const d = max(D - s, 1e-3);
       return [CX + (X - (P[0] - CX)) / d, CY + ((yh - CY) * D + (yw - yh - Y) - (P[1] - CY)) / d, 1 / d];
@@ -115,9 +117,9 @@ function teeK(ctx, w, h, def, kam) {
       if (def.peili) { ctx.translate(KUVA_W, 0); ctx.scale(-1, 1); }   // koko kortin kuva peilattuna (kulkusuunta kotiin päin, kasikirjoitus 6.0 kohta 2); kehys ja kuvateksti eivät peilaudu
       tasot.sort((a, b) => (b.D - a.D) || (a.i - b.i));
       for (const L of tasot) {
-        if (!K.nakyy(L.D)) continue;
+        if (!L.pysyva && !K.nakyy(L.D)) continue;
         ctx.save();
-        if (L.D < 1) ctx.globalAlpha *= smooth(0.02, 0.14, L.D - s);   // P73: kameran ohittama etualan kerros häipyy, ei ponnahda pois
+        if (L.D < 1 && !L.pysyva && !L.eiHaivy) ctx.globalAlpha *= smooth(0.02, 0.14, L.D - s);   // P73: kameran ohittama etualan kerros häipyy, ei ponnahda pois
         if (!L.maailma) {
           const d = L.D - s, k = L.D / d;
           ctx.translate(CX - (CX * L.D + (P[0] - CX)) / d, CY - (CY * L.D + (P[1] - CY)) / d);

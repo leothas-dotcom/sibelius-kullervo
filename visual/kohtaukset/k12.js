@@ -541,7 +541,7 @@ function piirra(K, t, S, V) {
   });
 
   // etuala: kaislat (tumma kehysmassa alakulmissa)
-  K.taso(0.5, (c) => {
+  K.pysyva((c) => {   // dolly (zoom jopa 6.4) ohittaisi syvyydet 0.3-0.5 ja kaislat katoaisivat 339-369 s: kehys pysyy kuvassa koko kohtauksen
     K.heittoVarjo(c, { x: 0, y: 1180, alfa: 0.35, kehys: [-700, 760, 4300, 1182] }, (b) => {
       K.kaislat(b, { x0: -600, x1: 300, y: 1180, h: 380, n: 36, siemen: 5, taipuma: tuuliK(0.3), vari: P.kaisla });
       K.kaislat(b, { x0: 2700, x1: 4200, y: 1180, h: 360, n: 40, siemen: 9, taipuma: tuuliK(0.35), vari: P.kaisla });
@@ -550,12 +550,12 @@ function piirra(K, t, S, V) {
     K.kaislat(c, { x0: 2700, x1: 4200, y: 1180, h: 360, n: 40, siemen: 9, taipuma: tuuliK(0.35), vari: P.kaisla });
   });
   // etualan kehys: tummat kaislat alareunassa vasemmalla (maailmaan sidottu, tuuli = orkesterikanava); ei kuvan ainoa valkoinen
-  K.maailma(0.3, (c) => {
+  K.pysyva((c) => {
     const yb = 1100;
     K.kaislat(c, { x0: -60, x1: 330, y: yb, h: 330, n: 30, siemen: 21, taipuma: tuuliK(0.3), vari: '#1F2624', paksuus: 1.5 });
     K.kaislat(c, { x0: 200, x1: 470, y: yb, h: 200, n: 14, siemen: 27, taipuma: tuuliK(0.4), vari: '#1F2624', paksuus: 1.3 });
   });
-  K.taso(0.36, (c) => {
+  K.pysyva((c) => {
     K.heittoVarjo(c, { x: 0, y: 1200, alfa: 0.35, kehys: [1450, 840, 2260, 1202] }, (b) => K.kaislat(b, { x0: 1500, x1: 2200, y: 1200, h: 330, n: 22, siemen: 3, taipuma: tuuliK(0.2), vari: P.kaisla2, paksuus: 1.3 }));
     K.kaislat(c, { x0: 1500, x1: 2200, y: 1200, h: 330, n: 22, siemen: 3, taipuma: tuuliK(0.2), vari: P.kaisla2, paksuus: 1.3 });
   });

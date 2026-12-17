@@ -537,6 +537,7 @@ function lakiKuva(c, K, xe, a) {   // laen reuna: yksi läpinäkymätön lumikal
 
 // ---------------- piirto ----------------
 const VARJO_PIT = 2.3;   // matala aurinko: pitkä heittovarjo (heitto-vektori * tämä)
+const METSA_Y = 0;   // P77: tyvet maassa (arvo -30 sai puut kellumaan ilman maata; hylätty)
 function piirra(K, t, S, V) {
   const ry = V.rytmi(t);
   const avaus = smooth(V.t13 - 1.2, V.t13, t);                      // myrsky aukeaa t13:ssa ja pysyy auki
@@ -552,7 +553,7 @@ function piirra(K, t, S, V) {
   const Pf = { ...P, lakiV: sekoitaVari(P.lakiV, '#FCF0DC', 0.55 * avaus), rinneV: sekoitaVari(P.rinneV, '#F8EAD2', 0.5 * avaus), tunturiV: sekoitaVari(P.tunturiV, '#D9C9B6', 0.4 * avaus), kuusiV: sekoitaVari(P.kuusiV, '#F2E6D0', 0.4 * avaus),
     tunturiLumi: [P.tunturiLumi[0], sekoitaVari(P.tunturiLumi[1], '#FBEFD9', 0.6 * avaus)], kaukoV: sekoitaVari(P.kaukoV, '#E4D6C2', 0.4 * avaus) };
   maisema(K, t, Pf, {
-    tuuli: 0.8 * myrsky, eiKoivuja: true,   // talvella tykkylumi istuu kuusen oksilla; koivun lehtilohkot näyttivät palloilta (P77)
+    tuuli: 0.8 * myrsky, eiKoivuja: true, metsaY: METSA_Y,   // talvella tykkylumi istuu kuusen oksilla; koivun lehtilohkot näyttivät palloilta (P77)
     verho: (D) => (D > 3 ? 0 : D > 1.7 ? myrsky * 0.3 : myrsky * 0.15),
     leike: (c, D) => { if (D === 0.45 && avaus > 0.5) { c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); return; } if (D !== 1) return; c.beginPath(); c.rect(-5000, -5000, 12000, 12000); klippaPolku(c, xe); c.closePath(); c.clip('evenodd'); },
   });
@@ -625,7 +626,7 @@ function piirra(K, t, S, V) {
         c.beginPath(); c.moveTo(x - r * 1.2, y + 2); c.lineTo(x + r * 1.2, y + 2); c.lineTo(x + r * 1.2 + Lr, y + 2 + sl * Lr + r * hV[1] * VARJO_PIT * 0.5); c.lineTo(x + Lr * 0.5, y + 2 + sl * Lr * 0.5 + r * 0.3); c.closePath(); c.fill();
       }
       for (let i = 0; i < 14; i++) {   // metsänraja (D 1.15): tunturi.js:n sama kaava; sijainti syvyyden 1 tasolle
-        const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb2 = lakiY(x) + 40 + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7);
+        const x = 1560 + i * 48 + 30 * hash(i * 2.3), yb2 = lakiY(x) + METSA_Y + 30 * hash(i * 4.1), h = 170 + 170 * hash(i * 6.7);
         const p = K.tasolle(K.nakyma(x, yb2, 1.15), 1), kS = (1.15 / (1.15 - K.s)) * (1 - K.s), hh = h * kS, Ls = hh * hV[0] * VARJO_PIT, sl = (lakiY(p[0] + 200) - lakiY(p[0])) / 200;
         c.beginPath(); c.moveTo(p[0] - hh * 0.02, p[1]); c.lineTo(p[0] + hh * 0.02, p[1]); c.lineTo(p[0] + Ls + 5, p[1] + sl * Ls + hh * hV[1] * VARJO_PIT * 0.5); c.lineTo(p[0] + Ls - 5, p[1] + sl * Ls + hh * hV[1] * VARJO_PIT * 0.5); c.closePath(); c.fill();
       }
