@@ -17,7 +17,12 @@ Ulkona on vuoden 2027 sateinen yö, jossa yksi mies odottaa. Kuulan sisällä on
    - Valo on pehmeä ja lämmin.
    - Värit ovat kylläisempiä kuin ulkona, mutta eivät karkkimaisia.
    - Idylli on tyhjä: siinä ei ole ketään muuta kuin hän.
-3. **Ero näkyy aina.** Ulkona on kylmä ja terävä valo, sade putoaa ja lasia ei ole. Sisällä valo on lämmin ja pehmeä, hile leijuu ja reunoilla on hento lasin kaari. Kehittelyssä (K08–K13) ulkomaailmakin saa lasin kaaren ja leijuvan sateen.
+3. **Maailmat ovat sisäkkäin (Niko 17.12. klo 19.53–19.54, sitova).**
+   - Kristallipallo on fyysinen esine ulommassa maailmassa, ja sen sisällä on kokonainen toinen maailma. "Maailman rajat menee siinä kuplan rajalla."
+   - Kamera on aina yhdessä maailmassa. Sisällä koko kuva on sitä maailmaa: lasia, kaarta tai ulompaa maailmaa ei näy, eikä maisemassa ole lasikupua. Ulkoa katsottuna pallo on esine, ja sen sisämaailma näkyy lasin läpi pienoiskoossa.
+   - Kuplan reuna näkyy vain siirtymissä, kun kamera kulkee lasin läpi maailmasta toiseen. Siirtymät ovat tärkeimmät kohdat: katsoja ymmärtää niistä, mistä mennään minne.
+   - Maailma voi olla toisen maailman pallossa, eli myös hänen oma maailmansa voi paljastua pallon sisämaailmaksi. Se näytetään siirtymällä ulommalle tasolle, ei kaarena taivaalla.
+   - Sisämaailman tuntomerkit ilman lasia: kimalle ja maailman oma aine leijuvat nesteessä, ja ulkona sade putoaa suoraan.
 
 ## 3. Kuulat
 | kuula | päävärit | valo | hile |
@@ -88,7 +93,7 @@ Muuta tekstiä ei ole missään muodossa: ei kylttejä, kaiverruksia eikä tunni
 ## 10. Kamera
 - Kamera siirtää ja ajaa, mutta ei pyöri. Panorointi on enintään 20 °/s.
 - Kuvassa on aina hento liike.
-- Lasin ylitys tehdään yhtenä jatkuvana ajona hileen läpi.
+- Lasin ylitys tehdään yhtenä jatkuvana ajona hileen läpi. Se on ainoa hetki, jolloin kuplan reuna näkyy sisältä päin.
 - Ei koko ruudun välähdystä, tärähdystä eikä häivytystä mustaan.
 
 ## 11. Kiellot
