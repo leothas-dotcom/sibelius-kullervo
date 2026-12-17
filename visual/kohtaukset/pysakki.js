@@ -275,11 +275,12 @@ function valmistele(S) {
   const hyppy = S.teemaEsiintymat('paateema_hyppy')[0];
   let iS = 0; for (let i = 0; i < ISK.length; i++) if (ISK[i] <= tB5 + 0.01) iS = i;                      // viimeinen isku ennen pysähdystä (25,54)
   const tStop = ISK[iS], XSTOP = 1590;
+  const TA = S.ev.tahdin_alut || [], tRit = cu('ritardando_001').alku, tPolku = TA.filter((x) => x <= tRit - 1.0).pop() ?? tRit - 2.3;   // B004: ikkunan valopolku kirkastuu tahdin alussa (22,18)
   const heroB = (t) => XSTOP + T_NOPEUS * (vaihe(Math.min(t, tStop)) - vaihe(tStop));                     // jalat maassa: tulo katokselle
   const tNosto = cu('harmonia_vaihto_006').t, tNosto1 = cu('cresc_aalto_004').t, fA = cu('fermaatti_001').t, fB = cu('fermaatti_001').loppu;
   const RAV = ISK.filter((x) => x >= tNosto1 - 0.01 && x < fA - 0.01);                // keinutuksen iskut 28,9 / 29,56 / 29,96
   return {
-    ISK, vaihe, heroX, heroB, tB4, tB5, tStop, hyppy, tIn, tOut, RAV, tNosto, tNosto1, fA, fB,
+    ISK, tPolku, vaihe, heroX, heroB, tB4, tB5, tStop, hyppy, tIn, tOut, RAV, tNosto, tNosto1, fA, fB,
     tAks: cu('aksentti_A_001').t, tKrk: cu('cresc_aalto_001').loppu, tVesi: cu('taso_askel_010').t,
     tO3: fA - 0.42, tO4: fA + 0.38, tO5: fB - 0.30,
     taso: S.pehmea('orkesteri_aanekkyys', 0.4, 1.6),
@@ -405,6 +406,22 @@ function piirra(K, t, S, V) {
     const yy = LATAKOT.map((o) => lataku(o)).flat().map((p) => p[1]), y0 = Math.min(...yy), y1 = Math.max(...yy);
     const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#101C34'); g.addColorStop(0.5, '#080F1E'); g.addColorStop(1, '#04070E');
     c.fillStyle = g; c.fillRect(-500, y0, 3000, y1 - y0); c.restore();
+    if (t >= V.tOut) {                                                                            // B004: pitkänomainen lätäkkö hänen edessään, ikkunan keltainen valopolku katkeilee sadepisaroiden renkaista
+      const Xc = V.heroB(V.tPolku) + 330, pts = [];
+      for (let i = 0; i < 40; i++) { const a2 = PI2 * i / 40, w2 = 1 + 0.12 * Math.sin(a2 * 3 + 1) + 0.08 * Math.sin(a2 * 7), q = P(Xc + 360 * w2 * Math.cos(a2), 0, 0.96 + 0.05 * w2 * Math.sin(a2)); pts.push(q); }
+      const px = pts.map((q) => q[0]), py = pts.map((q) => q[1]), x0p = Math.min(...px), x1p = Math.max(...px), y0p = Math.min(...py), y1p = Math.max(...py);
+      c.save(); c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = '#04070E'; c.fill(); c.clip();
+      const tk = 0.55 + 0.45 * tahti, wg = c.createLinearGradient(x1p, 0, x0p, 0);                  // polku ikkunan puolelta (oikealta) hänen jalkojensa luo (vasemmalle)
+      wg.addColorStop(0, `rgba(255,190,90,${0.7 * tk})`); wg.addColorStop(0.55, `rgba(240,165,70,${0.4 * tk})`); wg.addColorStop(1, `rgba(220,140,60,${0.1 * tk})`);
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = wg; c.filter = 'blur(7px)';
+      for (let i = 0; i < 6; i++) { const yy = lerp(y0p, y1p, (i + 0.5) / 6), h2 = (y1p - y0p) / 6 * (0.5 + 0.5 * hash(i * 2.1)), sh = (hash(i * 4.7) - 0.5) * (x1p - x0p) * 0.12; c.fillRect(x0p + (x1p - x0p) * 0.08 + sh, yy - h2 / 2, (x1p - x0p) * 0.86, h2); }
+      c.filter = 'none'; c.globalCompositeOperation = 'destination-out'; c.lineWidth = 3;
+      for (let i = 0; i < 7; i++) {                                                                // sadepisaroiden renkaat katkovat polun
+        const ph = (hash(i * 6.1) + t * (0.5 + 0.2 * hash(i * 3.3))) % 1, rx2 = (6 + 46 * ph) * (0.8 + 0.4 * hash(i)), cxp = lerp(x0p, x1p, 0.1 + 0.8 * hash(i * 8.3)), cyp = lerp(y0p, y1p, 0.2 + 0.6 * hash(i * 1.7));
+        c.strokeStyle = `rgba(0,0,0,${0.9 * (1 - ph)})`; c.beginPath(); c.ellipse(cxp, cyp, rx2, rx2 * 0.22, 0, 0, PI2); c.stroke();
+      }
+      c.restore();
+    }
   });
 
   // ---- 5. hän ja kuula käsissä (D = 1) ----
@@ -417,10 +434,9 @@ function piirra(K, t, S, V) {
     pallo(cc, {
       x: X, y: Y, r: rr, t, S, nimi: 'kasissa',
       sisa: (x2) => harju.piirraKuvaan(x2, t, 1920, 1080, S, { x: 960, y: 560, zoom: 1, esine: true }), sisaKeski: [960, 600], sisaSade: 560,
-      tausta: rengasTausta(t), taustaKeski: [960, 540], taustaSade: 620, taustaAlfa: 1, taustaSuodin: 'none',
       kimalle: { ...AINEET.harju, mittakaava: 0.91, siemen: 3, kasa: { x: X - rr * 0.1, y: Y + rr * 0.62, rx: rr * 0.5, ry: rr * 0.18 }, asettunut: 1.6 },
       valo: [-0.6, -0.8], valoVari: '#EAF2FF', ymparisto: '#8FB0E0', rengas: jatko ? 1.4 : 1, marka: 1, laatu: rr > 90 ? 1.2 : rr > 30 ? 0.8 : 0.55,
-    }); if (rr > 12) lasiPisarat(cc, X, Y, rr, t); };
+    }); if (rr > 12) { rengasYlos(cc, X, Y, rr, t); lasiPisarat(cc, X, Y, rr, t); } };
     let kehoKaanto = null, pohja = kavely(v), katse = 0.55, paaKaanto = 0, nousu = 0, ilme = 'lepo', katseX = 0.1, katseY = 0;
     if (jatko) {
       const h0 = V.hyppy.alku, h1 = V.hyppy.loppu, hc = lerp(h0, h1, 0.19);             // hyppäävä motiivi: leuka ja katse nousevat hetkeksi
@@ -643,31 +659,30 @@ function lasiPisarat(cc, X, Y, rr, t) {
   cc.restore();
 }
 
-// O1: ulompi katu ylösalaisin vain pallon REUNAVYÖHYKKEESSÄ (canvas-säde 500..620 -> pallon uloimmat ~20 %): tumma katu, märän tien valokaista, pieni ylösalainen lamppu + lyhyt kartio, nouseva sade
-function rengasTausta(t) {
-  return (c, w, h) => {
-    const cx = 960, cy = 540, LX = 1330, LY = 905;
-    c.fillStyle = '#16294A'; c.fillRect(0, 0, w, h);
-    c.save(); c.globalCompositeOperation = 'screen';
-    c.save(); c.translate(LX, 1035); c.scale(1, 0.18);
-    const pg = c.createRadialGradient(0, 0, 0, 0, 0, 190); pg.addColorStop(0, 'rgba(190,215,255,0.65)'); pg.addColorStop(0.5, 'rgba(150,185,245,0.25)'); pg.addColorStop(1, 'rgba(150,185,245,0)');
-    c.fillStyle = pg; c.fillRect(-190, -190, 380, 380); c.restore();
-    const kg = c.createLinearGradient(0, LY, 0, 1050); kg.addColorStop(0, 'rgba(190,215,255,0.5)'); kg.addColorStop(1, 'rgba(190,215,255,0.06)');
-    c.filter = 'blur(6px)'; c.fillStyle = kg; c.beginPath(); c.moveTo(LX - 10, LY + 4); c.lineTo(LX + 10, LY + 4); c.lineTo(LX + 85, 1050); c.lineTo(LX - 85, 1050); c.closePath(); c.fill(); c.filter = 'none';
-    c.lineCap = 'round'; c.strokeStyle = '#E4EEFF';
-    for (let i = 0; i < 120; i++) {                          // sade: putoaa kartiossa alas (pallossa nousee ylös)
-      const y = LY + ((hash(i * 5.7) + t * (0.9 + 0.3 * hash(i * 9.1))) % 1) * (1050 - LY), fr = (y - LY) / (1050 - LY), x = LX + (hash(i * 3.1) - 0.5) * (20 + 150 * fr);
-      c.globalAlpha = 0.6; c.lineWidth = 2 + 1.5 * hash(i * 2.2); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 22); c.stroke();
-    }
-    c.globalAlpha = 1;
-    const lg = c.createRadialGradient(LX, LY, 0, LX, LY, 80); lg.addColorStop(0, 'rgba(255,255,255,1)'); lg.addColorStop(0.3, 'rgba(236,244,255,0.85)'); lg.addColorStop(1, 'rgba(236,244,255,0)');
-    c.fillStyle = lg; c.fillRect(LX - 80, LY - 80, 160, 160);
-    c.restore();
-    c.fillStyle = '#F6FAFF'; c.fillRect(LX - 26, LY - 3, 52, 7);
-    c.globalCompositeOperation = 'destination-in';                                              // vain reunarengas
-    const mg = c.createRadialGradient(cx, cy, 0, cx, cy, 620); mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(0.68, 'rgba(0,0,0,0)'); mg.addColorStop(0.8, 'rgba(0,0,0,1)'); mg.addColorStop(1, 'rgba(0,0,0,1)');
-    c.fillStyle = mg; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
-  };
+// O1: ulompi katu ylösalaisin pallon REUNAVYÖHYKKEESSÄ, peittävänä (source-over): tumma katu, alfa kasvaa reunaa kohti (0,15 -> 0,85);
+// kirkkaita vain pieni ylösalainen lamppu + kartio (lighter) ja märän tien kapea valokaista. Lamppu vastakkaisella puolella kuin oikea lamppu (linssi kääntää).
+function rengasYlos(cc, X, Y, rr, t) {
+  cc.save(); cc.beginPath(); cc.arc(X, Y, rr * 0.985, 0, PI2); cc.clip();
+  const g = cc.createRadialGradient(X, Y, rr * 0.74, X, Y, rr);
+  g.addColorStop(0, 'rgba(4,8,18,0)'); g.addColorStop(0.3, 'rgba(4,8,18,0.15)'); g.addColorStop(0.75, 'rgba(5,10,22,0.55)'); g.addColorStop(1, 'rgba(5,10,22,0.85)');
+  cc.fillStyle = g; cc.fillRect(X - rr, Y - rr, 2 * rr, 2 * rr);
+  const a = 0.42, lx = X + Math.cos(a) * rr * 0.84, ly = Y + Math.sin(a) * rr * 0.84;          // lamppu oikealla hieman keskilinjan alapuolella (todellinen lamppu on vasemmalla ylhäällä)
+  cc.globalCompositeOperation = 'lighter';
+  const kl = rr * 0.36, kg = cc.createLinearGradient(0, ly, 0, ly - kl);                       // kartio osoittaa ylös
+  kg.addColorStop(0, 'rgba(170,200,255,0.75)'); kg.addColorStop(1, 'rgba(150,185,240,0)');
+  cc.fillStyle = kg; cc.beginPath(); cc.moveTo(lx - rr * 0.015, ly); cc.lineTo(lx + rr * 0.015, ly); cc.lineTo(lx + rr * 0.1, ly - kl); cc.lineTo(lx - rr * 0.1, ly - kl); cc.closePath(); cc.fill();
+  cc.strokeStyle = 'rgba(225,238,255,0.8)'; cc.lineCap = 'round'; cc.lineWidth = Math.max(1, rr * 0.006);
+  for (let i = 0; i < 9; i++) {                                                                // sade nousee kartiossa
+    const f = (hash(i * 5.7) + t * (0.6 + 0.3 * hash(i * 9.1))) % 1, y = ly - f * kl, x = lx + (hash(i * 3.1) - 0.5) * 2 * rr * (0.012 + 0.08 * f);
+    cc.beginPath(); cc.moveTo(x, y); cc.lineTo(x, y - rr * 0.03); cc.stroke();
+  }
+  cc.save(); cc.translate(lx, ly - kl - rr * 0.03); cc.scale(1, 0.25);                         // märän tien valokaista kartion yläpäässä
+  const pg = cc.createRadialGradient(0, 0, 0, 0, 0, rr * 0.17); pg.addColorStop(0, 'rgba(170,200,255,0.6)'); pg.addColorStop(1, 'rgba(170,200,255,0)');
+  cc.fillStyle = pg; cc.fillRect(-rr * 0.17, -rr * 0.17, rr * 0.34, rr * 0.34); cc.restore();
+  const lg = cc.createRadialGradient(lx, ly, 0, lx, ly, rr * 0.2); lg.addColorStop(0, 'rgba(255,255,255,1)'); lg.addColorStop(0.3, 'rgba(225,238,255,0.7)'); lg.addColorStop(1, 'rgba(200,220,255,0)');
+  cc.fillStyle = lg; cc.fillRect(lx - rr * 0.2, ly - rr * 0.2, rr * 0.4, rr * 0.4);
+  cc.fillStyle = '#fff'; cc.fillRect(lx - rr * 0.05, ly - rr * 0.012, rr * 0.1, Math.max(2, rr * 0.024));
+  cc.restore();
 }
 
 function lahikuva(K, t, S, V) {
@@ -751,10 +766,11 @@ function lahikuva(K, t, S, V) {
         if (location.search.includes('kalib')) console.log('KUULA', t.toFixed(2), X.toFixed(1), Y.toFixed(1), rr.toFixed(1));
         pallo(cc, {
           x: X, y: Y, r: rr, t, S, nimi: 'kasissa',
-          sisa, sisaKeski: [960, 600], sisaSade: 560, tausta: rengasTausta(t), taustaKeski: [960, 540], taustaSade: 620, taustaAlfa: 1, taustaSuodin: 'none',
+          sisa, sisaKeski: [960, 600], sisaSade: 560, 
           kimalle: { ...AINEET.harju, mittakaava: 0.91, siemen: 3, kasa: { x: X - (alku ? 0.3 : 0.1) * rr, y: Y + (alku ? 0.45 : 0.72) * rr, rx: rr * (alku ? 0.45 : 0.5), ry: rr * (alku ? 0.2 : 0.15) }, asettunut: asetettu, ravistukset: V.RAV, valo: [-0.6, -0.8] },
           valo: [-0.6, -0.8], valoVari: '#EAF2FF', ymparisto: '#8FB0E0', rengas: 1.5, marka: 1, kasvot, laatu: rr > 250 ? 1.3 : 1.0,
         });
+        rengasYlos(cc, X, Y, rr, t);
         lasiPisarat(cc, X, Y, rr, t);
         if (valahdys > 0.01) {                                                                   // yksi hiutale välähtää pohjakasassa (ensimmäinen kimallus)
           const fxp = X - rr * 0.3, fyp = Y + rr * 0.45;
