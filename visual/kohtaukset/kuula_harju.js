@@ -29,8 +29,8 @@ const TAN_AURINKO = Math.tan((25 * Math.PI) / 180);   // aurinko 25° -> varjon 
 const VARJO_PIT = 1 / TAN_AURINKO;
 const VARJO_DIR = (() => { const x = 0.98, z = -0.2, l = Math.hypot(x, z); return [x / l, z / l]; })();   // oikealle ja hieman kohti kameraa
 const ETENEMIS_M = 3;                                 // kameran matka metreinä per voima-sekunti
-const HC = { yk: 18, pk: 3.2, la: 70 };                // kameran korkeus tien yllä: yleiskuva, pyörän kanssa, ylhäältä (B015; harju on ~100 m leveä, joten 'LA' = 70 m jotta molemmat rannat mahtuvat)
-const KALL_LA = (56 * Math.PI) / 180;                  // B015: katse alas 56°
+const HC = { yk: 18, pk: 3.2, la: 60 };                // kameran korkeus tien yllä: yleiskuva, pyörän kanssa, ylhäältä (B015; harju on ~100 m leveä, joten 'LA' = 60 m: 24° viistokulmassa kuvan alareunan leveys on ~2,2 x korkeus = 130 m > harju + rannat)
+const KALL_LA = (24 * Math.PI) / 180;                  // B015: viistokulma, katse 24° alas: horisontti ~11 % korkeudelta
 const KALL_S = 3.2;                                    // kallistuksen kesto (s): huippunopeus alle 20 °/s
 const NOUSU_S = 1.2;                                  // S15 nousu (storyboard)
 const LASKU_JAKO = 1.5;                               // laskeutumisaika = dim_aalto_004:n kesto / tämä
@@ -105,11 +105,19 @@ for (let i = 0; i < 46; i++) {
   const X = xc(Z) + puoli * (3.4 + (w - 5) * 0.8 * Math.pow(q(3), 1.3));
   LOHKAREET.push({ X, Y: ground(X, Z), Z, r: 0.5 + 1.0 * q(4), s: i * 1.7 + 3 });
 }
+const KIVIKKO = [];   // lisäkivikko rinteillä: näkyy vain korkealta (hk), ei muuta 33,0-kuvaa
+for (let i = 0; i < 140; i++) {
+  const q = (k) => hash(i * 6.13 + k * 2.03 + 4001);
+  const Z = 20 + 330 * Math.pow(q(1), 1.3), puoli = q(2) < 0.5 ? -1 : 1, w = puoli < 0 ? wl(Z) : wr(Z);
+  const X = xc(Z) + puoli * (6 + (w - 8) * Math.pow(q(3), 0.8));
+  KIVIKKO.push({ X, Y: ground(X, Z), Z, r: 0.9 + 1.7 * q(4), s: i * 2.9 + 7 });
+}
 const KASVIT = [];
 for (let i = 0; i < 900; i++) {
   const q = (k) => hash(i * 3.91 + k * 2.17 + 1301);
   const Z = 5 + 700 * Math.pow(q(1), 1.9), puoli = q(2) < 0.5 ? -1 : 1, w = puoli < 0 ? wl(Z) : wr(Z);
   const X = xc(Z) + puoli * (2.6 + (w - 3) * Math.pow(q(3), 0.9));
+  if (ground(X, Z) < VESI + 2.4) continue;   // ei kasvilaikkuja rantahiekalle (puoliksi veden päällä)
   KASVIT.push({ X, Y: ground(X, Z), Z, r: 0.4 + 1.3 * q(4), laji: q(5) < 0.62 ? 0 : q(5) < 0.9 ? 1 : 2 });
 }
 const SAARET = [{ X: -190, Z: 330, rx: 46, rz: 26, n: 7, s: 11 }, { X: 215, Z: 560, rx: 70, rz: 34, n: 9, s: 23 }, { X: -330, Z: 820, rx: 90, rz: 40, n: 8, s: 31 }];
@@ -163,8 +171,9 @@ function varjoKapseli(c, K, P, X0, Z0, pit, r0, r1, alfa) {   // varjo maassa ko
   const ring = L.concat([tip], R.reverse());
   const pts = [];
   for (const [X, Z] of ring) { const p = P(X, ground(X, Z), Z); if (!p) return; pts.push(p); }
+  const a0 = c.globalAlpha;
   c.save();
-  c.globalCompositeOperation = 'multiply'; c.globalAlpha = alfa; c.fillStyle = K.valo.varjo;
+  c.globalCompositeOperation = 'multiply'; c.globalAlpha = alfa * a0; c.fillStyle = K.valo.varjo;
   poly(c, pts); c.fill();
   c.restore();
 }
@@ -176,7 +185,7 @@ function piirraManty(c, K, P, cam, m, o = {}) {
   if (hpx < 5 || b[1] > H + 1500 || b[0] < -hpx || b[0] > W + hpx) return;
   const d = m.Z - cam.z;
   if (!o.pieni && d < 520) varjoKapseli(c, K, P, m.X, m.Z, VARJO_PIT * m.h * 0.5, 0.4, 0.3, 0.5), varjoKapseli(c, K, P, m.X, m.Z, VARJO_PIT * m.h * 0.98, 0.2 * m.h, 0.12 * m.h, 0.5);
-  const tt = smooth(0.25, 0.75, clamp(((cam.kall === undefined ? KALLISTUS : cam.kall) - KALLISTUS) / 0.65, 0, 1));   // ylhäältä: latvus levynä
+  const tt = 0;   // puut piirretään aina pystyyn (ei ristikuvaa latvuslevyihin)
   if (tt < 0.98) { c.save(); c.globalAlpha = 1 - tt; K.manty(c, { x: b[0], y: b[1], h: hpx, siemen: m.s, tuuli: 0.05, vari: ilma(MANTY.vari, d), valoVari: ilma(MANTY.valo, d), runko: ilma(MANTY.runko, d), valo: 0.05 }); c.restore(); }
   if (tt > 0.02) {
     const r = 0.17 * m.h * b[2], tp = P(m.X, m.Y + m.h * 0.92, m.Z) || top;
@@ -291,13 +300,18 @@ function maisema(c, K, cam, o = {}) {
     dxs.sort((a, b) => a - b);
     return dxs.map((dx) => ({ dx, p: P(xs + dx, kork(dx, Z), Z), Y: kork(dx, Z) }));
   });
+  const hk = smooth(22, 48, cam.y);   // korkea kamera: kivikko ja rinteiden muoto (jatkuva siirtymä, 33,0 ei muutu)
   const aurinkoXY = [-Math.cos(Math.PI * 25 / 180), Math.sin(Math.PI * 25 / 180)];
   const ops = [];
   const tasoVari = (a, b, d, tie) => {   // kaistan väri: valaistus normaalista (aurinko vasemmalla 25°), kolme kovaa sävyä
     const dX = b.dx - a.dx, dY = b.Y - a.Y, l = Math.hypot(dX, dY) || 1, nx = -dY / l, ny = dX / l;
     const lam = nx * aurinkoXY[0] + ny * aurinkoXY[1], dd = lam - Math.sin(Math.PI * 25 / 180);
     if (tie) return dd < -0.2 ? TIE.varjo : TIE.valo;
-    return dd > 0.14 ? MAA.valo2 : dd > -0.1 ? MAA.valo : dd > -0.26 ? MAA.keski : dd > -0.4 ? MAA.varjo : MAA.syva;
+    const vanha = dd > 0.14 ? MAA.valo2 : dd > -0.1 ? MAA.valo : dd > -0.26 ? MAA.keski : dd > -0.4 ? MAA.varjo : MAA.syva;
+    if (hk < 0.01) return vanha;
+    const g = dY / (dX || 1);   // rinteen nousu: >0 = vasen rinne (valossa), <0 = oikea rinne (varjossa, aurinko 25° vasemmalla)
+    const uusi = g > 0.12 ? MAA.valo2 : g > 0.03 ? MAA.valo : g > -0.04 ? MAA.keski : g > -0.16 ? MAA.varjo : MAA.syva;
+    return seko(vanha, uusi, hk);
   };
   for (let i = 0; i + 1 < Zs.length; i++) {
     ops.push({ z: Zs[i + 1], f: () => {
@@ -357,6 +371,7 @@ function maisema(c, K, cam, o = {}) {
     } });
   }
   for (const b of LOHKAREET.concat(ETULOHKAREET)) { if (b.Z > cam.z - 20) ops.push({ z: b.Z, f: () => piirraLohkare(c, K, P, cam, b, o) }); }
+  if (hk > 0.02) for (const b of KIVIKKO) { if (b.Z > cam.z - 20) ops.push({ z: b.Z, f: () => { c.save(); c.globalAlpha = hk; piirraLohkare(c, K, P, cam, b, o); c.restore(); } }); }
   for (const s of SAARET) ops.push({ z: s.Z, f: () => piirraSaari(c, K, P, cam, s, o) });
   if (ETUMANTY.Z > cam.z - 20) ops.push({ z: ETUMANTY.Z, f: () => {
     const b = P(ETUMANTY.X, ETUMANTY.Y, ETUMANTY.Z), t = P(ETUMANTY.X, ETUMANTY.Y + ETUMANTY.h, ETUMANTY.Z);
