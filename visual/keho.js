@@ -86,7 +86,7 @@ const ilma = (x, y, kulma) => [x, y, kulma];
 const OLETUS = {
   lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, kaula: 6, paa: 0, kallistus: 0, olat: 0, olkaEteen: 0, kaanto: 0.62, ilme: 'lepo',
   vE: [0, 8, 0], vT: [0, 8, 0], kE: 0.35, kT: 0.35, jE: tasa(0.15), jT: tasa(-0.15), ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0],
-  kPeiliE: 0, kPeiliT: 0, kKiertoE: 0, kKiertoT: 0, korttiKierto: 0, korttiVapaa: 0, kynaE: 0, kynaT: 0, kynaMitta: 1,
+  kPeiliE: 0, kPeiliT: 0, kKiertoE: 0, kKiertoT: 0, kpwE: 0, kpwT: 0, kpE: [22, 12, 8, 8], kpT: [22, 12, 8, 8], korttiKierto: 0, korttiVapaa: 0, kynaE: 0, kynaT: 0, kynaMitta: 1,
   torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
   paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
   lyhE: 0, lyhT: 0, lyhKE: 0, lyhKT: 0, kLyhE: 0, kLyhT: 0, k3E: [0, 0, 0, 0, 0, 0], k3T: [0, 0, 0, 0, 0, 0], kasiErikseenT: 0, korttiKoko: 1,   // k3: käden asento kolmiulotteisena [sormien suunta x,y,z, kämmenen normaali x,y,z] (x eteen kuvassa, y ylös, z katsojaa kohti); pituus = paino 0..1
@@ -777,6 +777,8 @@ function kuulaKanto(v = 1, p = {}) {
   b.s1 += -3 * e; b.s2 += -4 * e; b.paa += 14 * clamp(p.katse ?? 0, 0, 1) * e;   // katse 0..1: pää painuu kuulaa kohti
   const km = p.muoto ?? 2.85, kd = p.d || {};
   kasiMuoto(b, 'E', km, e, 0, 0); kasiMuoto(b, 'T', km, e, 0, 0);
+  // peukalo loitonnettuna ja nostettuna kämmenen eteen: lepää pallon kyljellä (kriitikko 17.12.: 'peukaloton laasta')
+  for (const pu of ['E', 'T']) { b['kpw' + pu] = lerp(b['kpw' + pu] ?? 0, 1, e); b['kp' + pu] = kd['p' + pu] || [32, 22, 24, 20]; }
   b.zT = lerp(b.zT ?? 0, 1.4, e);
   const k0 = luuranko(ok0(b));
   const G = add(k0.SE, [lerp(1.35, 1.15, h), lerp(-1.45, -0.85, h) + ny]);           // kämmenten keskikohta kuulan pohjan alla
@@ -1422,7 +1424,10 @@ function kasiOsat(k, puoli, lod, runko, tuuliU = 0) {
     m3 = { f: F, n: N, hx, hy, w: k3w };
   }
   const kmv = kmKelpaa(a, puoli);
-  const K3 = kasi3(kmv ? asentoPainoista(kmv, pen) : kasiAsento(muotoK, pen), PI * pk + kierto * D, puoli === 'E' ? -1 : 1, pen, a.kynaMitta ?? 1, m3);
+  let AS = kmv ? asentoPainoista(kmv, pen) : kasiAsento(muotoK, pen);
+  const kpw = clamp(a['kpw' + puoli] || 0, 0, 1);   // peukalon oma asento (esim. kuulaKanto: peukalo pallon kyljellä), painolla kpw
+  if (kpw > 0.001 && Array.isArray(a['kp' + puoli])) AS = { ...AS, p: AS.p.map((x, i) => lerp(x, a['kp' + puoli][i], kpw)) };
+  const K3 = kasi3(AS, PI * pk + kierto * D, puoli === 'E' ? -1 : 1, pen, a.kynaMitta ?? 1, m3);
   const kl = 1 - clamp((puoli === 'E' ? a.kLyhE : a.kLyhT) || 0, 0, 0.8);
   const H2 = ([x, y]) => add(W, add(mul(hx, x * KS * kl), mul(hy, y * KS)));
   const KY = kasiYksikot(K3, H2, 0.04 * KS * (k.Hpx || 60));
