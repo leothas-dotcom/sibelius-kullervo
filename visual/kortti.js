@@ -56,6 +56,10 @@ function hex2lin(h) {
 // Yhden ruudun piirto
 // ------------------------------------------------------------------------------------------------------------------
 let mittari = { n: 0, ms: 0 };
+// Jälkikerros (tuottaja 17.12.2026, vedos 1): aikajana voi piirtää koko kuvan kerroksen (kimalle) kohtauksen päälle; ei pallon sisällä (kamOhitus).
+let JALKI = null;
+export function asetaKorttiJalki(f) { JALKI = f; }
+export const VEDOS1 = typeof location !== 'undefined' && /[?&]aikajana=vedos1/.test(location.search);
 const MITTAA = typeof location !== 'undefined' && /[?&]mittaa=1/.test(location.search);   // ?mittaa=1: piirtoaika konsoliin
 export const kortinMittari = () => mittari;
 function piirraKortti(ctx, t, w, h, S, def, V, kamOhitus) {
@@ -66,6 +70,7 @@ function piirraKortti(ctx, t, w, h, S, def, V, kamOhitus) {
   K.kam = kam;
   def.piirra(K, t, S, V);
   K._suorita();
+  if (JALKI && !kamOhitus) JALKI(ctx, t, w, h, S, def);
   mittari.n++; mittari.ms += performance.now() - t0;
   if (typeof window !== 'undefined') window.korttiMs = mittari.ms / mittari.n;
   if (MITTAA && mittari.n % 8 === 0) console.log(`[kortti] ${def.id}: ${(mittari.ms / mittari.n).toFixed(1)} ms/piirto (${mittari.n} piirtoa)`);
@@ -79,7 +84,7 @@ function teeK(ctx, w, h, def, kam) {
   const P = [kam.x ?? CX, kam.y ?? CY];                                  // viitetason piste, joka on ruudun keskellä
   const ox = (w - KUVA_W) / 2;                                           // muu kuvasuhde: sommitelma keskelle
   // P20 (Niko 7.12.2026): kohtaukset eivät ala postikortteina. Reunus on sallittu vain kohtauksissa, jotka on nimetty tässä (K21:n loppu).
-  const REUNUS = REUNUS_SALLITTU.has(def.id);
+  const REUNUS = REUNUS_SALLITTU.has(def.id) && !VEDOS1;   // vedos 1 (Lasikuula): ei postikortin reunusta missään
   let kehysA = REUNUS ? clamp(kam.kehys ?? 0, 0, 1) : 0;
   const tasot = [];
   const yh = def.horisontti ?? 540, yw = def.vesiraja ?? 720;

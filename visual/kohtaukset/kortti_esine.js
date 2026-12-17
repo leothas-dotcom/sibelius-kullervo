@@ -180,7 +180,10 @@ export function piirraRuutu(c, n, x, y, w, h) {
 // ---------------------------------------------------------------------------------------------------------------------------
 // kortti
 // ---------------------------------------------------------------------------------------------------------------------------
+// Vedos 1 (Lasikuula, tuottaja 17.12.2026): postikortti poistetaan kaikista kohtauksista (Niko: postikortit pois).
+const PIILOSSA = typeof location !== 'undefined' && /[?&]aikajana=vedos1/.test(location.search);
 export function piirraKorttiEsine(c, o) {
+  if (PIILOSSA) return;
   const { x = 0, y = 0, leveys: W = 600, kulma = 0, valittu = 0, kaydyt = [], kuluma = 0, takapuoli = false, vari = 'kesa' } = o;
   const L = asettelu(W), H = L.H, r = W * 0.012;
   c.save(); c.translate(x, y); c.rotate(kulma);
@@ -265,6 +268,7 @@ function kuluminen(c, L, k, vari, taka) {
 
 // keho.js:n kortti hahmon kädessä: korttiKuva-takaisinkutsu (px, y alas)
 export function korttiKuvaKehoon(o = {}) {
+  if (PIILOSSA) return () => {};
   return (cx, lev, kork) => {
     const W = lev, Hn = W / KORTTI_SUHDE;
     cx.save(); cx.translate(lev / 2, kork / 2); cx.scale(1, kork / Hn);
@@ -278,6 +282,7 @@ export function korttiKuvaKehoon(o = {}) {
 // kädet: kaksi kättä pitää korttia (sininen hiha). vaihe 'taka' = kämmenet ja sormet kortin takana; 'etu' = peukalot kortin päällä
 // ---------------------------------------------------------------------------------------------------------------------------
 export function piirraKortinKadet(c, o) {
+  if (PIILOSSA) return;
   const { x = 0, y = 0, leveys: W = 600, kulma = 0, valittu = 0, puristus = 0, vaihe = 'taka' } = o;
   const L = asettelu(W), H = L.H;
   c.save(); c.translate(x, y); c.rotate(kulma);

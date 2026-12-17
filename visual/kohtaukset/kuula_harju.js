@@ -312,9 +312,10 @@ function maisema(c, K, cam, o = {}) {
     if (tie) return dd < -0.2 ? TIE.varjo : TIE.valo;
     const vanha = olka ? MAA.valo : dd > 0.14 ? MAA.valo2 : dd > -0.1 ? MAA.valo : dd > -0.26 ? MAA.keski : dd > -0.4 ? MAA.varjo : MAA.syva;
     if (hk < 0.01) return vanha;
-    const g = dY / (dX || 1);   // rinteen nousu: >0 = vasen rinne (valossa), <0 = oikea rinne (varjossa, aurinko 25° vasemmalla)
-    const Lv = clamp(0.5 + g * 2.6, 0, 1);   // 0 varjo .. 0,5 pohja .. 1 valo: jatkuva, raja kulkee harjanteen lakea pitkin vähitellen
-    const pohja = MAA.keski, valoV = '#DDD470', varjoV = seko(seko(pohja, '#000000', 0.34), '#2C4A5C', 0.2);   // varjo = sama vihreä tummempana ja viileämpänä
+    // leveä liukuma koko lakea pitkin: valoisuus riippuu paikasta harjanteen poikki (noin neljännes rinteen leveydestä), ei paikallisesta kaltevuudesta; vain valoisuus muuttuu, ei sävy
+    const mx = (a.dx + b.dx) / 2, lev = 0.25 * (mx < 0 ? 46 : 60);
+    const g = dY / (dX || 1), Lv = clamp(0.5 - 0.5 * Math.tanh((mx + 3) / lev) + g * 0.35, 0, 1);   // 0 varjo .. 1 valo
+    const pohja = MAA.keski, valoV = seko(pohja, '#FFFFFF', 0.2), varjoV = seko(pohja, '#000000', 0.3);
     const uusi = Lv < 0.5 ? seko(varjoV, pohja, Lv * 2) : seko(pohja, valoV, (Lv - 0.5) * 2);
     return seko(vanha, uusi, hk);
   };
@@ -388,8 +389,8 @@ function maisema(c, K, cam, o = {}) {
   if (cam.puuhun && !o.pieni) ops.push({ z: ETUMANTY.Z - 0.9, f: () => {   // pyörä nojaa mäntyyn tien puolelta (B011)
     const bt = P(ETUMANTY.X, ETUMANTY.Y, ETUMANTY.Z), pb = P(ETUMANTY.X - 0.9, ground(ETUMANTY.X - 0.9, ETUMANTY.Z - 0.9), ETUMANTY.Z - 0.9);
     if (!bt || !pb) return;
-    const u = 0.246 * pb[2], bx = bt[0] - 5.0 * u, by = pb[1];
-    const pyora = (cc) => { cc.save(); cc.translate(bx + 2.64 * u, by); cc.rotate(0.1); cc.translate(-2.64 * u, 0); piirraPyora(cc, { x: 0, y: 0, korkeus: 7.5 * u, vaihe: 0.2, suunta: 1 }); cc.restore(); };
+    const u = 0.246 * pb[2], bx = bt[0] - 4.3 * u, by = pb[1];
+    const pyora = (cc) => { cc.save(); cc.translate(bx + 2.64 * u, by); cc.rotate(0.3); cc.translate(-2.64 * u, 0); piirraPyora(cc, { x: 0, y: 0, korkeus: 7.5 * u, vaihe: 0.2, suunta: 1 }); cc.restore(); };
     K.heittoVarjo(c, { x: bx + 2.64 * u, y: by, alfa: 0.55, kehys: [bx - 2.5 * u, by - 6 * u, bx + 6 * u, by + u] }, (bb) => pyora(bb));
     pyora(c);
   } });
