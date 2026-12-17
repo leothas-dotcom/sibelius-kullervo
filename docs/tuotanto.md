@@ -2065,3 +2065,9 @@ Klo 13.37–13.38 (P78:n jatko, sanatarkasti):
 > "Siis mitä? Suunnittelit että et muuta ollenkaan noita nykyisiä maisemia? Laitat ne vaan palloon? Häh? Tietysti pallot suunnitellaan uusiksi. Ne oli niin rikki että pallon laittaminen päälle ei korjaa tilannetta"
 
 **Tuottajan kirjaus:** Lasikuula v4.1 kantoi vanhan kohtausluettelon paikat (laituri, harju, juna, sauna, tunturi, korpi, suo, pysäkki, joutsenlampi) palloihin. Se oli väärin. Kaikki pallot suunnitellaan ja rakennetaan uusiksi. Vanhoista kohtauksista ei käytetä maisemia eikä kohtauskoodia; käytössä pysyvät vain työkalut, rigit (käsi ja kasvot), mittausdata ja renderöinti (Niko 12.01). Nikon kehumista asioista säilyvät tunnelmat, eivät vanhat kuvat. Jokainen pallo suunnitellaan ensin piirustuksena: idylli, mitä sen alta paljastuu, jokainen esine (muoto, mittakaava, valo, varjo, kosketus), hile ja sen liike musiikissa sekä hänen paikkansa ja tekonsa. Niko näkee jokaisen pallon stillinä ennen kuin siihen animoidaan mitään.
+
+Klo 13.38–13.39 (P78:n jatko, sanatarkasti):
+> "Mieti nyt mitkä pallot tehdään- katso mun antama palaute sanatarkasti, mikä toimii mikä ei"
+> "Ja teit siis saman mokan tässä kuin juonen kanssa. Otit vanhat, muutit uuteen?"
+
+**Tuottajan kirjaus:** kyllä, sama virhe: v4.1:n pallot olivat vanhan postikorttireitin paikat uudella nimellä. Pallot valitaan uudelleen Nikon sanatarkasta palautteesta (mikä toimii, mikä ei), uudesta teemasta (nostalgia, Kullervo 2027), tutkimuksesta (Kalevala 31–36) ja musiikin muodosta.
