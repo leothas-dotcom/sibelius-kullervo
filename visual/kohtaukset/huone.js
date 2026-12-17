@@ -113,7 +113,7 @@ function joutsen(t, V) {
 
 function huoneTausta(x, w, h) {   // pallon takana ylösalaisin: ikkuna (kirkas) ja hyllyn reuna; muu pimeää
   x.fillStyle = '#04070D'; x.fillRect(0, 0, w, h);
-  x.fillStyle = '#C9DCF4'; x.fillRect(180, 120, 520, 560);
+  x.fillStyle = '#3A4E6E'; x.fillRect(180, 120, 520, 560);
   x.fillStyle = '#04070D'; x.fillRect(180 + 250, 120, 20, 560); x.fillRect(180, 120 + 270, 520, 20);
   x.fillStyle = '#1B2740'; x.fillRect(0, 800, w, 60);
 }
@@ -225,7 +225,7 @@ function kuva(c, t, S, V) {
       }
     },
     sisaKeski: [960, 600], sisaSade: 560,
-    tausta: huoneTausta, taustaKeski: [960, 540], taustaSade: 900, taustaAlfa: 0.35,
+    tausta: huoneTausta, taustaKeski: [960, 540], taustaSade: 900, taustaAlfa: 0.18,
     kimalle: { ...AINEET.pysakki, maara: 900, mittakaava: 1.05, siemen: 5, ...rav, kasa: { x, y: y + r * 0.62, rx: r * 0.5, ry: r * 0.18 }, asettunut, valo: [-0.6, -0.8] },
     valo: VALO, valoVari: '#D8E6F8', ymparisto: '#5A7CAB', rengas: 1.1, kuiva: true, marka: 0, saro: sa,
   });
