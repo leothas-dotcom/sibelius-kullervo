@@ -1,4 +1,4 @@
-# Kullervo 2027 – Lasikuula: konsepti (tuottaja 17.12.2026, versio 6; ei vielä sido)
+# Kullervo 2027 – Lasikuula: konsepti (tuottaja 17.12.2026, versio 6.1; ei vielä sido)
 
 Korvaa versiot 1–4.1 (gitissä). I osa on esittely: Kullervon luonnekuva, ei Kalevalan tapahtumia (P78, 13.40). Kohtaukset tulevat teemakirjan teemoista 0–9 ja sonaattimuodosta (`docs/kuunteluopas.md` §7–§8). Kalevalasta käytetään vain säkeitä, jotka kertovat, millainen hän on, kuvina eikä tekstinä. Ulkoasu tulee tyylioppaasta (versio 5 kirjoitetaan tämän jälkeen). Kuvassa ei ole tekstiä, paitsi alkuruudussa: "Jean Sibelius · Kullervo op. 7 · I" (Niko 13.50). Hän ei pidä mitään kädessään.
 
@@ -63,6 +63,16 @@ Ulkona on aina sama paikka: pysäkki sateessa ja myymälän ikkuna, jonka hyllyl
 - Ulkoa sisään: hänen katseensa, kuula ikkunassa, lasin läpi.
 - Sisältä ulos: leikkaus pysäkille romahduksessa tai pudotuksessa.
 - Kertauksessa sisään mennään lumeksi muuttuneen hileen kautta.
+
+
+## Halu ja säkeet (v6.1, kriitikon kierros 3)
+- **Halu:** pysäkillä hän odottaa valoja tyhjältä tieltä, eikä bussia tule. Kuulissa hän näkee idyllit, joihin kaipaa. Kehittelyssä hänen maailmansa horisontissa hehkuu kesäharjun lämmin valo, ja hän kävelee sitä kohti, mutta valo ei lähene. Tie palaa samalle pysäkille, ja joutsenet lentävät valoa kohti, mutta hän ei pääse. E-duurissa hän lakkaa yrittämästä. Nostalgia on valo, johon ei pääse.
+- **Säkeet kuvina** (vain hänen luonteensa):
+  - kesäharju: "kangas vastahan kajahti" (34)
+  - sauna: "lienen mies viien veroinen" (31)
+  - suo: "Enkä sinnes suohon sorru" (34)
+  - lampi: neljä pientä vesilintua jää hänen lähelleen, kun joutsenet lähtevät ("liekö telkkä tielle tehnyt ...", 34)
+- **Moderni 2027 ulkona:** tuulivoimaloiden valkoiset vilkut horisontissa, LED-katuvalot ja ohi ajavat autot.
 
 ## Rigin rajat
 - Toimii: kävely, raskaat askeleet, pyöräily, istuminen, seisominen, pään kääntö, katse, ilmeet, laulu, huuto, hiutale kämmenellä.
