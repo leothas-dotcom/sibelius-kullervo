@@ -408,6 +408,7 @@ function kimStatic(n, siemen, alue, mitt) {
       ip: [0, 1, 2, 3, 4, 5, 6].map((k) => 0.72 + 0.4 * q(40 + k)),
     });
   }
+  if (_kimStatic.size >= 24) _kimStatic.delete(_kimStatic.keys().next().value);   // rajattu (tuottaja 18.12.2026): liikkuva kuula loi joka ruudulle uuden avaimen, muisti täyttyi ja renderi jumittui
   _kimStatic.set(avain, L);
   return L;
 }
