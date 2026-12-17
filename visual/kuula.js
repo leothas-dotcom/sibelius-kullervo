@@ -673,14 +673,14 @@ export function saro(c, o = {}) {
 //   kimalle(c, { ...AINEET.harju, t, S, alue, ... }): savyt, savyOsuus, maara ja mittakaava ovat yhteinen lähtötaso (tuhansia pieniä
 //   hiutaleita, Niko 17.12.: "Tuhansia pieniä hiutaleita kieppuu nesteessä"); hile: hile()-funktion lajit. Lähikuvassa mittakaava suuremmaksi.
 // ------------------------------------------------------------------------------------------------------------------
-const _KIM = { maara: 6500, mittakaava: 0.54, teraa: 0.885 };   // 0,54: keskiluokan levyn muoto ja fasetti erottuvat 1080p:ssä (kriitikko 17.12.: 'harmaata soraa')
+const _KIM = { maara: 5200, mittakaava: 0.85, teraa: 0.87 };   // hiutale on iso suhteessa pienoismaailmaan (kuten oikeassa lumisadepallossa; B010 malli), muoto ja välähdys luettavissa; kriitikko 17.12.: 'harmaata soraa, kohinaa'
 export const AINEET = {
   harju: { ..._KIM, savyt: ['#E9C861', '#F4DE8E', '#CFA43F'], savyOsuus: 0.8, hile: ['koivunsiemen', 'siitepoly'] },          // kultaiset hiutaleet, siemenet, siitepöly
   harjuTalvi: { ..._KIM, savyt: ['#EEF3FA', '#C9D9EE'], savyOsuus: 0.5, hile: ['lumi'] },
   sauna: { ..._KIM, savyt: ['#F2A43C', '#D98A2E', '#9A9AA0'], savyOsuus: 0.45, hile: ['kipina', 'tuhka'] },                        // kipinät ja tuhka (oranssi, ei punaista)
   saunaTalvi: { ..._KIM, savyt: ['#EEF3FA', '#F2B060'], savyOsuus: 0.4, hile: ['lumi', 'kipina'] },
   tunturi: { ..._KIM, savyt: ['#E7A24A', '#D9782B', '#EFE8D2'], savyOsuus: 0.5, hile: ['lehti'] },                                 // ruskan lehdet
-  tunturiPyry: { ..._KIM, savyt: ['#EEF3FA', '#B9CBE2'], savyOsuus: 0.55, hile: ['lumi', 'lehti'] },
+  tunturiPyry: { ..._KIM, savyt: ['#EEF3FA', '#B9CBE2'], savyOsuus: 0.55, hile: ['lumi'] },
   pysakki: { ..._KIM, savyt: ['#E4EBF4', '#B8CDEA', '#F4F8FF'], savyOsuus: 0.7, hile: ['sade'] },                                  // T1 ravistunut: hopea ja sinivalkoinen + kelluvat pisarat
   lasipoly: { ..._KIM, savyt: ['#E4F2F8', '#C8DCE8'], savyOsuus: 0.6, hile: ['lasipoly'] },                                       // lasi poissa: putoaa suoraan
 };
