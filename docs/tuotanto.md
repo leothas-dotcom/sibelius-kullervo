@@ -2136,3 +2136,8 @@ Klo 19.54 (sanatarkasti):
 > "Ei, ääliö. Ei. Kun toisen maailman sisällä voi olla toinen maailma. Eli sä voit olla niin kuin toisessa maailmassa, missä sulla on se fyysinen esine nimeltä kristallipallo, minkä sisällä on se toinen maailma."
 
 **Tuottajan kirjaus:** sisäkkäiset maailmat. Ulompi maailma sisältää kristallipallon fyysisenä esineenä, ja pallon sisällä on kokonainen toinen maailma. Kamera on aina yhdessä maailmassa. Ulkoa pallo ja sen sisämaailma näkyvät pienoiskoossa lasin läpi; sisältä koko kuva on sisämaailmaa ilman lasia. Reuna näkyy siirtymässä. Tuottajan 19.53 vastauksen lause "kahta maailmaa ei koskaan näe samassa kuvassa" oli väärin.
+
+Klo 20.03 (sanatarkasti):
+> "Mieti, miten valo taittuu siinä lasin rajalla."
+
+**Tuottajan kirjaus:** siirtymien kuvakieli tulee optiikasta. Ulkoa: nesteellä täytetty pallo on linssi (sisämaailma suurenee keskeltä ja puristuu reunalla, reunalla kirkas heijastusrengas, pallon läpi näkyy sen takana oleva maailma ylösalaisin ja pienenä). Lasin läpi kulkiessa vääristymä on suurimmillaan ja häviää, kun kamera on nesteessä. Sisältä rajaa lähestyttäessä ulompi maailma puristuu ympyrän muotoiseen ikkunaan (Snellin ikkuna), ja sen ulkopuolella reuna peilaa sisämaailmaa (kokonaisheijastus).
