@@ -484,7 +484,8 @@ export function kimalle(c, o = {}) {
       const gr = lerp(vaaleaS, tumma2, smooth(0.35, 0.72, bgl)) + (kl === 2 ? 40 : 0);
       let br = gr, bg = gr + 2, bb = gr + 6;
       // sävy: tumma runko saa vähän maailman sävyä, valoon kääntyvä enemmän; välähdys saa maailman värin (kulta, hopea, meripihka)
-      if (tint) { const tk = lerp(0.8, 0.55, smooth(0.35, 0.72, bgl)) + 0.4 * met, w = 0.3 + 0.4 * met; br = lerp(br, Math.min(255, tint[0] * tk), w); bg = lerp(bg, Math.min(255, tint[1] * tk), w); bb = lerp(bb, Math.min(255, tint[2] * tk), w); }
+      if (tint) { const tk = lerp(0.85, 0.42, smooth(0.35, 0.72, bgl)) + 0.45 * met, w = 0.68 + 0.3 * met;   // tumma hiutale on maailman aineen tumma sävy (harju pronssi, ei noki)
+        br = lerp(br, Math.min(255, tint[0] * tk), w); bg = lerp(bg, Math.min(255, tint[1] * tk), w); bb = lerp(bb, Math.min(255, tint[2] * tk), w); }
       const hr = tint ? lerp(255, tint[0], 0.55) : 246, hg = tint ? lerp(255, tint[1], 0.55) : 250, hb = tint ? lerp(255, tint[2], 0.55) : 255;
       const R = Math.round(lerp(br, hr, gl)), G = Math.round(lerp(bg, hg, gl)), B = Math.round(lerp(bb, hb, gl));
       // ---- muoto: levy, projisoitu (pieni akseli normaalin suuntaan)
