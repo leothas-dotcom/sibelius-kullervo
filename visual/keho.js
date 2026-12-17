@@ -766,6 +766,26 @@ function kanto(v = 1, p = {}) {
   kasiPaikkaan(b, 'T', add(k0.ST, [1.0, -1.28]), [1, 0.1], e);
   return b;
 }
+// 11 kuulaKanto (Lasikuula, tuottaja 17.12.2026): 25 cm lasikuula kahdessa kädessä. Kyynärpäät kyljissä, kyynärvarret eteen, kämmenet KUPPINA
+// kuulan alaosan ympärillä (muoto 2,6 = ote + kantaa: sormet kaartuvat lasia pitkin), sormet eteen ja hieman sisään. Lähikäsi kuulan lähipuolella
+// (sormet lasin alaosan edessä, piirretään kuulan päälle), kaukokäsi kuulan takana (kuula peittää sen; sormenpäät voivat näkyä reunalla).
+// p.korkeus 0 = vatsan edessä (kanto) .. 1 = rinnan edessä (nosto, katse lasiin); p.nosto (yks.) = keinutuksen siirtymä ylös; p.sade (0,52 = 25 cm).
+// Kuulan keskipiste palautetaan b.kuulaC:nä (rigin koordinaatit); piirraKeho piirtää kuulan, kun asennossa on kuula: 1 ja kuulaPiirto.
+// Ei: ojennettu tarjotin, litteät sormet, kädet peräkkäin.
+function kuulaKanto(v = 1, p = {}) {
+  const e = pehmea(v), b = pohjaB(p, ASENNOT.seisoo), h = clamp(p.korkeus ?? 0, 0, 1), r = p.sade ?? 0.52, ny = p.nosto ?? 0;
+  b.s1 += -3 * e; b.s2 += -4 * e; b.paa += 14 * clamp(p.katse ?? 0, 0, 1) * e;   // katse 0..1: pää painuu kuulaa kohti
+  const km = p.muoto ?? 2.85, kd = p.d || {};
+  kasiMuoto(b, 'E', km, e, 0, 0); kasiMuoto(b, 'T', km, e, 0, 0);
+  b.zT = lerp(b.zT ?? 0, 1.4, e);
+  const k0 = luuranko(ok0(b));
+  const G = add(k0.SE, [lerp(1.35, 1.15, h), lerp(-1.45, -0.85, h) + ny]);           // kämmenten keskikohta kuulan pohjan alla
+  const C = add(G, [kd.cx ?? 0, (kd.cy ?? 0.8) * r]);
+  kasi3D(b, 'E', add(G, [0.02, 0]), kd.fE || [0.9, 0.12, -0.42], kd.nE || [0, 0.9, -0.44], e);
+  kasi3D(b, 'T', add(G, kd.gT || [0.18, -0.05]), kd.fT || [0.9, 0.12, 0.42], kd.nT || [0, 0.9, 0.44], e);   // kaukokäden sormenpäät näkyvät lasin etualaosassa: kaksi kättä
+  b.kuulaC = C; b.kuulaSade = r;
+  return b;
+}
 // Yhteisten käsitoimintojen siirtymä: asento v = 0 (pohja) -> v = 1 (valmis ele) sekoitetaan sekoitaAsento:lla (nivelkulmien kaari, ei ranteen suoraa liukua)
 const ilmeObj = (i) => (typeof i === 'string' ? ILMEET[i] : i);
 const kaari = (f) => (v = 1, ...r) => {
@@ -779,7 +799,7 @@ const kaari = (f) => (v = 1, ...r) => {
 };
 export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun,
   kasiSilmille: kaari(kasiSilmille), kasiKorvalle: kaari(kasiKorvalle), kadetSuulle: kaari(kadetSuulle), kadetPolvilla: kaari(kadetPolvilla), paaKasiin: kaari(paaKasiin),
-  kammenet: kaari(kammenet), lammittely: kaari(lammittely), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto) };
+  kammenet: kaari(kammenet), lammittely: kaari(lammittely), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto), kuulaKanto: kaari(kuulaKanto) };
 
 // ---- esineiden osat (rigin yksikköinä) ----
 const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };
@@ -1717,6 +1737,20 @@ export function piirraKeho(ctx, o) {
       cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
       cx.transform(X[0] / w, X[1] / w, Yd[0] / h, Yd[1] / h, TL[0], TL[1]); kuva(cx, w, h); cx.restore();
     } });
+  }
+  if (a.kuula > 0.5 && (o.kuulaPiirto || a.kuulaPiirto)) {
+    // Lasikuula (tuottaja 17.12.2026): lepää kämmenillä (kanto) lähi- ja kaukokäden otepisteiden välissä, vartalon ja kaukokäden EDESSÄ,
+    // lähikäden TAKANA (lähikäden sormet kaartuvat lasin alaosan eteen). Säde rigin yksikköinä (1 yks. = 1/7,5 pituudesta):
+    // 25 cm lasi 1,8 m miehellä = halkaisija 1,04 -> säde 0,52. kuulaNosto (yks.) nostaa kuulaa kämmenistä (keinutus kuvataan kohtauksessa).
+    // kuulaPiirto(ctx, x, y, r) piirtää kuulan LAITEPIKSELEISSÄ (muunnos nollattu): kohtaus kutsuu kuula.js:n pallo()-funktiota.
+    const r = a.kuulaSade ?? 0.52, G = mul(add(otePiste(k, 'E'), otePiste(k, 'T')), 0.5), C = a.kuulaC || add(G, [0, r * 0.8 + (a.kuulaNosto ?? 0)]);
+    const piirto = o.kuulaPiirto || a.kuulaPiirto;
+    U(a.zE - 0.5, [], { piirra: (cx, Yy) => {
+      const [P] = Yy.vaanna([C]), m = cx.getTransform();
+      const X = m.a * P[0] + m.c * P[1] + m.e, Yp = m.b * P[0] + m.d * P[1] + m.f, rp = r * Math.hypot(m.a, m.b);
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); piirto(cx, X, Yp, rp); cx.restore();
+    } });
+    k.kuula = { C, r };
   }
   const v = vartaloOsat(k, tuuliU, lod);
   U(3, v.vyo ? [v.runko, v.vyo] : [v.runko]);
