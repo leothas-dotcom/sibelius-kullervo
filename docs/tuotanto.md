@@ -2097,3 +2097,8 @@ Klo 13.50 (P78:n jatko, sanatarkasti; kysymykseen "laitetaanko alkuruutuun tekst
 > "Alkuruutuun teksti"
 
 **Tuottajan kirjaus:** alkuruutu (0,0–7,1 s) saa tekstin: "Jean Sibelius · Kullervo op. 7 · I". Se on elokuvan ainoa teksti. Seuraavaksi ohjaaja tekee kuvakäsikirjoituksen Lasikuula v6:n pohjalta, ja tuore kriitikko tarkistaa sen.
+
+Klo 14.53 (P78:n jatko, sanatarkasti; kysymykseen "kirjoitanko tyylioppaan version 5"):
+> "kyllä ja näytä minulle se kässäri"
+
+**Tuottajan kirjaus:** uusi käsikirjoitus (versio 4, "Kullervo 2027 – Lasikuula") kirjoitettu `docs/kasikirjoitus.md`:hen: osa 1 luettava kässäri, osa 2 kuvakäsikirjoitus (siirretty `runs/pallo/storyboard.md`:stä). Vanha versio 3 (postikortit) siirretty kokonaisena `docs/hylatyt/kasikirjoitus_v3_postikortit.md`:hen. Seuraavaksi tyyliopas versio 5.
