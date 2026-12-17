@@ -68,7 +68,7 @@ Ulkona on vuoden 2027 sateinen yö, jossa yksi mies odottaa. Kuulan sisällä on
 - **Kuvassa:** tukka on kuvan ainoa kylläinen keltainen. Hänet valaistaan kohtauksen valolla.
 - **Mitä hän tekee:**
   - Kasvot ja ilmeet ovat käytössä (Niko on kehunut niitä). Hymyä ei ole.
-  - Hän ei pidä mitään kädessään.
+  - Ainoa esine hänen käsissään on lasikuula (Niko 12.12: "kädessään pallo"). Hän kantaa sitä kahdella kädellä (`TOIMINNOT.kanto`), laskee ja nostaa sen näkyvästi, ja ravistus on kahden käden keinutus. Lähikuvissa käsi ja kuula piirretään yhtenä kappaleena. Käsissä pidettävä esine on rigin riski (Niko 13.31), joten jokainen käsihetki testataan pilotissa.
   - Teot rajautuvat käsikirjoituksen sallittuihin tekoihin.
 - **Mittakaava:** 1,8 m. Hän seisoo maassa eikä leiju.
 
@@ -98,3 +98,5 @@ Muuta tekstiä ei ole missään muodossa: ei kylttejä, kaiverruksia eikä tunni
 - Ei nukkemaisuutta eikä koomisuutta.
 - Ei läpinäkyviä rakenteita.
 - Ei esineitä, jotka ilmestyvät tai katoavat ilman cuea.
+
+(17.12. ilta, tuottaja: §7 päivitetty Nikon 12.12 ja 17.57 sanojen mukaan, kuula hänen käsissään sallittu ja riskinä testattava; hölskytettävän kuulan ydin, eli kimalle, jatkuva virtaus ja ravistus, kuvataan kokonaiskuvassa `runs/pallo/storyboard.md`, joka viedään tänne, kun Niko on hyväksynyt sen.)
