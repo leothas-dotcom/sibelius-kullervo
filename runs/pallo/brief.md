@@ -3,9 +3,9 @@
 Korvaa versiot 1–4.1 (gitissä). I osa on esittely: Kullervon luonnekuva, ei Kalevalan tapahtumia (P78, 13.40). Kohtaukset tulevat teemakirjan teemoista 0–9 ja sonaattimuodosta (`docs/kuunteluopas.md` §7–§8). Kalevalasta käytetään vain säkeitä, jotka kertovat, millainen hän on, kuvina eikä tekstinä. Ulkoasu tulee tyylioppaasta (versio 5 kirjoitetaan tämän jälkeen). Kuvassa ei ole tekstiä. Hän ei pidä mitään kädessään.
 
 ## Tarina
-Vuonna 2027 yksinäinen nuori mies odottaa sateisella maantien pysäkillä bussia, joka ei tule. Pysäkin takana on suljettu matkamuistomyymälä. Sen valaistussa ikkunassa on hyllyllinen lasikuulia, joissa Suomi on täydellinen.
+Vuonna 2027 yksinäinen nuori mies odottaa sateisella maantien pysäkillä bussia, joka ei tule. Pysäkin takana on suljettu matkamuistomyymälä. Sen valaistussa ikkunassa on hyllyllä kolme lasikuulaa, joissa Suomi on täydellinen.
 
-Hän katsoo kuulia yksi kerrallaan, ja jokaisessa hän näkee itsensä sellaisena kuin voisi olla: sankarina karilla meren tuulessa, luonnon lapsena kesäharjulla, laulajana saunan tulen ääressä ja väkevänä ja ylpeänä tunturilla. Nämä ovat teemat 1–5, hänen luonteensa.
+Pysäkillä hän on oma itsensä (teema 1). Hän katsoo kuulia yksi kerrallaan, ja jokaisessa hän näkee itsensä sellaisena kuin voisi olla: luonnon lapsena kesäharjulla (teema 2), laulajana ja väkevänä saunan tulen ääressä (teemat 3–4) ja ylpeänä tunturilla (teema 5). Nämä ovat hänen luonteensa puolet.
 
 Jokainen idylli on kuitenkin tyhjä, koska siinä ei ole ketään muuta. Hänen voimansa säröttää sen.
 
@@ -19,9 +19,8 @@ Tämä on Nikon ristiriita: asiat muuttuvat, mieli kaipaa nostalgiaa, eikä nost
 3. **Sisällä:** kamera on mennyt lasin läpi. Idylli on täysikokoinen, ja tunnistettavuus tulee kahdesta asiasta: hile leijuu hitaasti nesteessä (ei sada eikä tuule, vaan leijuu), ja kuvan reunoilla on aina hento lasin kaari. Hileen liike on musiikkia.
 
 Lasi näkyy kokonaan vain silloin, kun sillä on merkitys:
-- alussa ulos tullessa,
-- jokaisella katseella kuulaan,
-- K-kehittelyn käänteessä, kun ulkomaailma paljastuu kuulaksi,
+- alkuruudussa ja jokaisella katseella kuulaan,
+- kehittelyn alussa, kun hänen oma maailmansa paljastuu kuulaksi,
 - huipussa, kun lasi särkyy,
 - lopussa.
 
