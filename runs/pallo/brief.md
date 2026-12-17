@@ -1,4 +1,4 @@
-# Juoni: "Kullervo 2027 – Lasikuula" (tuottajan runko 17.12.2026, versio 4; ei vielä sido)
+# Juoni: "Kullervo 2027 – Lasikuula" (tuottajan runko 17.12.2026, versio 4.1; ei vielä sido)
 
 Korvaa versiot 1–3 (gitissä). Pohja: Nikon P78 jatkoineen, erityisesti 13.31 (moderni mies 2027, nostalgia, "siellä ei olekaan kaikki hyvin", yleiskuvat, rigin rajat) ja 13.33 (pallo ei näy koko ajan; miten mennään palloon, missä pallossa ollaan, miten ne muuttuvat, mikä on Kullervon rooli; ei hierota naamaan). Säkeet on tarkistettu Kalevalan tekstistä (runot 31, 34, 36). Ulkoasu tulee tyylioppaasta (versio 5), ei tästä tiedostosta. Kuvassa ei ole tekstiä missään muodossa.
 
@@ -34,7 +34,30 @@ Häntä ei voi tuhota: aallot ja tuli eivät kaada häntä (31). Hänen äänens
 
 **Särö:** hänen huutonsa jättää lasiin särön. Katsoja näkee sen ennen häntä, ensimmäisen kerran ohuena viivana taivaalla K03:ssa. Särö kasvaa vain huudosta musiikin aksenteissa.
 
-## Missä kuulassa ollaan ja miten kuulat muuttuvat (musiikin muoto)
+## Pallot: kuusi palloa, joista kolmeen palataan (Niko 13.34)
+Matka kulkee pallosta palloon ja samalla ajassa eteenpäin: kesästä syksyn kautta talveen. Jokaisessa pallossa näkyy yksi osa hänen luonnettaan.
+| # | pallo | kohtaukset | aika | musiikki | hänen luonteensa |
+|---|---|---|---|---|---|
+| 1 | **Järvi**: kesä, Saimaan ranta, laituri, harju kahden järven välissä ja junarata rantaa pitkin | K01–K04 | 0:00–1:29 | teema 0, pääteema (teema 1), jouset ottavat teeman (teema 2), silta | tuhoutumaton, kaunis ja väkevä, iloitsija, orpo |
+| 2 | **Sauna**: savusauna, laituri ja halkopino illalla | K05–K06 | 1:29–2:42 | sivuteema (teema 3), voima ilman mittaa (teema 4) | laulaa yksin; voima, joka turmelee |
+| 3 | **Tunturi**: ruska | K07 ja K08:n alku | 2:42–3:15 | päätösryhmä (teema 5), pudotus | ylpeys ja uhma; huuto säröttää lasin |
+| 4 | **Yö**: hän on itse pallon sisällä; samassa pallossa korpi, suo, pysäkki ja joutsenlampi | K08–K12 | 3:09–6:28 | kehittely (teema 6) | kostajan siemen, sitkeys, muille yhdentekevä, jäi pieneksi |
+| 5 | **Ensilumi** | K13 | 6:28–6:55 | E-duuri (teema 7) | mitä hän olisi voinut olla |
+| 1 | **Järvi talvella** (jää ja pyry) | K14–K15 | 6:55–8:04 | väärä alku, pääteema vaskilla (teema 8) | sama sankari kovettuneena |
+| 2 | **Sauna talvella** | K16 | 8:04–8:56 | sivuteema kertauksessa | laulu ilman kuulijaa; tuli ja lämmin hiillos |
+| 3 | **Tunturi myrskyssä** | K17 | 8:56–10:15 | sivuteeman toinen osa, voiman huippu | voima, jota mikään ei pysäytä |
+| 6 | **Tupa**: koti, jota hän etsi | K18–K21 | 10:15–12:54 | kooda (teema 9) | orpo kotona; voima rikkoo sen, mitä hän rakastaa; kohtalo |
+
+**Rakenne, jonka katsoja oppii:**
+- Esittely on kolme palloa peräkkäin.
+- Kehittely on yksi pimeä pallo, jonka sisään hän joutuu.
+- Ensilumi on ainoa tyyni pallo.
+- Kertaus palaa kolmeen ensimmäiseen talvella.
+- Kooda on viimeinen pallo.
+
+**Pallon vaihto:** hile nousee musiikin rajassa ja täyttää kuvan, ja kun se laskeutuu, ollaan seuraavassa pallossa. Jokainen pallo alkaa yleiskuvalla ilman häntä. Pallon sisällä kamera kulkee paikasta toiseen (esimerkiksi laiturilta harjulle), eikä siinä vaihdeta palloa.
+
+## Kohtaukset kuulittain (musiikin muoto)
 **Esittely K01–K07: kesän kuulat.** Hän kulkee niissä ja hölskyttää niitä. Teemat 1–5 ovat hän (teemakirja).
 | K | kuula (idylli ilman häntä) | hän (rigin vahvat: kävely, askel, katse, ilme, huuto, laulu, istuminen) | mitä hileen alta paljastuu (säe kuvana) |
 |---|---|---|---|

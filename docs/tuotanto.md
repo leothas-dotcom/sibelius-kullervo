@@ -2053,3 +2053,9 @@ Klo 13.33 (P78:n jatko, sanatarkasti):
 > "KAIKKI TULEE TYYLIOPPAASTA. Et kai nyt suunnittele että se pallo jotenkin näkyy koko ajan? Ei tietenkään - sinun pitää miettiä miten mennään palloon, missä pallossa ollaan milloinkin, miten ne muuttuu ja mikä on Kullervon rooli. Ei sitä tarvitse nyt hieroa naamaan, älä aliarvioi katsojaa"
 
 **Tuottajan kirjaus:** pallo ei ole esine, jota näytetään joka kohtauksessa, eikä se ole hänen kädessään. Elokuva tapahtuu palloissa; lasi näkyy vain neljä kertaa. Ulkoasu (värit, muodot, valo) tulee tyylioppaasta (versio 5 kirjoitetaan), ei juonirungosta. Lasikuula v4 (`runs/pallo/brief.md`).
+
+Klo 13.34 (P78:n jatko, sanatarkasti, kaksi viestiä):
+> "Ja tämä on nyt matka siis niiden pallojen sisään, ja myös Kullervon matka ajassa eteenpäin. Tuoden esiin hänen luonteensa"
+> "Ja niitä palloja oli siis kuinka monta? Mitkä pallot näkyy milloin?"
+
+**Tuottajan kirjaus:** pallojen määrä ja aikataulu kirjattu runkoon (`runs/pallo/brief.md` v4.1, osio "Pallot"): kuusi palloa, joista kolmeen palataan talvella. "Matka ajassa eteenpäin" tulkittu vuodenkierroksi kesästä talveen; Nikolta kysytty, tarkoittiko hän aikakausia.
