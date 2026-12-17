@@ -2150,3 +2150,8 @@ Klo 20.48 (sanatarkasti):
 Pilvisession koodi on haarassa `pilvi-lasikuula-koe` (60a3393). Se ei ole mainissa, koska still-kohtaukset hylättiin ja `kaari()` rikkoo §2.3:a. Kimalteen liikekoe 7 on tiedostossa `runs/stillit/Kimalle liikekoe 7.mp4`.
 
 Säännöt §F2.1(a) korjattu: lasin optiikka vain pallolle esineenä ja siirtymille.
+
+### Code-istunto 17.12. ilta: stillit jokaisesta maailmasta ja kuvakäsikirjoitus kuvina (tuottaja)
+Istunto alkoi tuottajan 20.48 kirjoittamalla promptilla, jonka Niko liitti sellaisenaan (tehtävä: A) still jokaisesta maailmasta ja tilasta, B) kuvakäsikirjoitus kuvina 0:00–12:54 luonnoksen 7.1 mukaan, siirtymien vaiheet X1 O1–O5, X7 P1–P3, I3, X15, X16; työtapa ohjaaja → kriitikko → tuottaja → rakentaja → E2; ensimmäinen erä T1 tyyni, harju ja X1).
+- Tiedostokarttaan lisätty `visual/kohtaukset/huone.js` (T0 hiljainen huone). `visual/kuula.js` tuotu haarasta `pilvi-lasikuula-koe` lähtökohdaksi (kimalle, virtaus, ravistus); `kaari()` poistetaan, optiikka kirjoitetaan uudelleen (tuottaja, yhteinen tiedosto).
+- Ohjaaja kirjoittaa kuvalistan `runs/stillit/brief.md`:hen (korvaa 17.12. iltapäivän kuvakortit); tuore kriitikko tarkistaa sen ennen rakentajia.
