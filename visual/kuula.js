@@ -747,6 +747,11 @@ function lasiPinta(c, o) {
     c.globalAlpha = al * rengas; c.fillStyle = ymparisto;
     c.beginPath(); c.arc(cx, cy, b * R, 0, PI2); c.arc(cx, cy, a * R, 0, PI2, true); c.fill('evenodd');
   });
+  // lasin paksuus: ohut kirkas reunaviiva koko kehällä (O2 luettavissa myös yössä, kun ympäristö on tumma; kriitikko 17.12.)
+  c.globalAlpha = 0.42 * rengas * kirkkaus; c.strokeStyle = '#DCE7F5'; c.lineWidth = Math.max(1.3, 0.009 * R);
+  c.beginPath(); c.arc(cx, cy, 0.991 * R, 0, PI2); c.stroke();
+  c.globalAlpha = 0.2 * rengas * kirkkaus; c.lineWidth = Math.max(1, 0.005 * R);
+  c.beginPath(); c.arc(cx, cy, 0.955 * R, 0, PI2); c.stroke();
   // valon puolella rengas kirkkaampi: ulkoisen valon heijastus kaarena (ei pallon omaa valoa, tyyliopas §3)
   c.globalAlpha = 0.55 * rengas * kirkkaus; c.fillStyle = valoVari;
   c.beginPath(); c.arc(cx, cy, 0.985 * R, va - 0.5, va + 0.5); c.arc(cx, cy, 0.93 * R, va + 0.42, va - 0.42, true); c.closePath(); c.fill();
