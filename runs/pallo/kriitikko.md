@@ -81,3 +81,30 @@ Koneellinen tarkistus: 171 cue-id:tä, kaikki datassa, 20/20 jaksorajaa. Löydö
 
 ## Kierros 6 (luonnos 6): VALMIS NIKOLLE
 Viisi korjausta täyttyneet; 202 cue-viittausta, 0 puuttuvaa. Pienet jäänteet (taite 6, H2, taite 20/h2, H5, F3, J14/J15, A6, J7, F21, kaksi data-aikaa) korjattu luonnokseen 6.1 ilman uutta suunnittelua.
+
+## Kierros 7 (luonnos 7 "Sisäkkäiset maailmat", Nikon 19.53–19.55 ja 20.03 jälkeen): VALMIS NIKOLLE korjauksin 1–4
+
+Tuore kriitikko tarkisti luonnoksen 7.
+- **Tulos:** sääntörikkeitä 0 (tyyliopas §2.3: sisällä ei lasia, kaarta eikä kupolia; reuna näkyy vain siirtymissä). Vakavia ei ole. Katsoja pysyy kartalla tasoissa T0, T1 ja T2.
+- **Konetarkistus:** kaikki cue-id:t löytyvät datasta, ja 20/20 jaksorajaa täsmää.
+- **Kuusi korjattavaa:**
+  1. Lasi poissa -tila on ristiriidassa ("ensimmäistä kertaa mikään ei kellu").
+  2. Huudon alku ei näy ennen kolmatta särkymistä.
+  3. X1:n ensimmäinen ylitys on liian lyhyt havaittavaksi.
+  4. J12:n järvi voi näyttää kuulan idylliltä.
+  5. Optiikan yksityiskohdat: Snellin ikkuna ei ole ylösalaisin, vesiviiva, nouseva sade ja ikkuna kuvan reunasta.
+  6. Pienet korjaukset.
+
+**Tuottajan vastaukset ohjaajalle:**
+- T0 = hiljainen huone ja hylly hyväksytään.
+- Särkymisen jälkeen T1 jatkuu ilman rajaa ja nestettä.
+- Pysäkkipallon särö on sama kuin kuulan 3.
+- X7 ja X8 (2,0 s) ovat ok.
+- Suorat leikkaukset X5, X12 ja X13 ovat ok.
+- Kanto kävellen on yhä rigiriski.
+
+**Luonnos 7.1, tuottajan tarkistus (17.12. klo 20.25):**
+- Korjaukset 1–6 on tehty, ja ne on kirjattu storyboardin alkuun.
+- Poistetut ilmaukset ("ylösalaisin" Snellin ikkunassa, "hitaimmillaan", "pieni hän", J2:n selostuslause, "ensimmäistä kertaa mikään ei kellu") eivät enää esiinny.
+- Konetarkistus: 186 cue-id:tä, kaikki löytyvät datasta. Aikapoikkeamat ovat tarkistettu vääriksi hälytyksiksi (aika ennen id:tä tai välin sisällä).
+- Valmis Nikolle.
