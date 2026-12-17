@@ -1,4 +1,4 @@
-# Kullervo 2027 – Lasikuula: konsepti (tuottaja 17.12.2026, versio 5; ei vielä sido)
+# Kullervo 2027 – Lasikuula: konsepti (tuottaja 17.12.2026, versio 6; ei vielä sido)
 
 Korvaa versiot 1–4.1 (gitissä). I osa on esittely: Kullervon luonnekuva, ei Kalevalan tapahtumia (P78, 13.40). Kohtaukset tulevat teemakirjan teemoista 0–9 ja sonaattimuodosta (`docs/kuunteluopas.md` §7–§8). Kalevalasta käytetään vain säkeitä, jotka kertovat, millainen hän on, kuvina eikä tekstinä. Ulkoasu tulee tyylioppaasta (versio 5 kirjoitetaan tämän jälkeen). Kuvassa ei ole tekstiä. Hän ei pidä mitään kädessään.
 
@@ -25,55 +25,45 @@ Lasi näkyy kokonaan vain silloin, kun sillä on merkitys:
 - huipussa, kun lasi särkyy,
 - lopussa.
 
-## Kuulat: mikä hile, mikä valo, mikä teema
-| kuula | missä soi | hile nesteessä | valo | teema ja hänen puolensa | säe (kuvana) |
-|---|---|---|---|---|---|
-| **Meri ja kari** | alku 0:00–0:30; kertaus 6:55–8:04 (jäässä); kooda 10:15–12:54 | merivaahto ja valkoiset untuvat | kalpea kesäyön valo; kertauksessa talviaamu; koodassa revontulet | teema 0 (maailma ennen häntä), teema 1 (sankari pystyssä tuulessa), teema 8 (sama kovettuneena), teema 9 (maailma nousee hänen ylitseen) | "loit kuin lokkien sekahan, / karille meren kajavan" (34): hän karilla lokkien keskellä |
-| **Kesäharju** | 0:30–1:29 | koivun siemenet ja kultainen siitepöly | keskikesän aurinko | teema 2 (luonnon turvallinen läsnäolo, hetken lohtu): hän pyöräilee ja iloitsee (Nikon kehuma) | "kangas vastahan kajahti" (34): maa vastaa hänen ääneensä kaikuna |
-| **Sauna** | 1:29–2:42; kertaus 8:04–8:56 (talvella) | kipinät ja tuhka | tulen hehku illassa | teema 3 (oma laulu: istuu yksin ja laulaa), teema 4 (voima ilman mittaa: se, mihin hän koskee, sortuu) | "lienen mies viien veroinen" (31) |
-| **Tunturi** | 2:42–3:09; kertaus 8:56–10:15 (myrsky) | ruskan lehdet; kertauksessa lumipyry | kirkas syysvalo, joka putoaa (`pudotus_002`) | teema 5 (ylpeys: hän täyttää kuvan, huutaa, lasiin tulee särö) | – |
-| **Yö (pysäkin maailma)** | 3:09–6:28 | sade | katulamppu ja ohi ajavan auton valot | teema 6 (maailma käy vastaan: hän pienenee suuressa, tummuvassa tilassa): pysäkki, suo, joutsenet (Nikon kehumat) | "Enkä sinnes suohon sorru" (34) |
-| **Ensilumi** | 6:28–6:55 | ensimmäiset lumihiutaleet, jotka laskeutuvat | kirkas talviaamu | teema 7 (E-duuri: maailma tyyntyy kerran) | – |
+## Kuulat: neljä
+| kuula | hile nesteessä | valo | teema ja hänen puolensa |
+|---|---|---|---|
+| **Kesäharju** (kaksi järveä, harju välissä) | koivun siemenet ja kultainen siitepöly; talvella lumi | keskikesän aurinko; talvella matala aurinko | teema 2: luonnon turvallinen läsnäolo, ilo (pyöräily); kertauksessa teema 8: sama sankari kovettuneena |
+| **Sauna** | kipinät ja tuhka; talvella huurre ja lumi | tulen hehku illassa | teema 3: oma laulu; teema 4: voima ilman mittaa |
+| **Tunturi** | ruskan lehdet; kertauksessa lumipyry | kirkas syysvalo, joka putoaa | teema 5: ylpeys, huuto ja särö |
+| **Hänen oma maailmansa: pysäkki** (paljastuu kuulaksi kehittelyssä) | sade; E-duurissa ensilumi; koodassa lasipöly | katulamppu ja myymälän ikkuna; koodassa revontulet | teema 1: hän; teema 6: maailma käy vastaan; teema 7: hetkellinen valo; teema 9: kohtalo |
+Ulkona on aina sama paikka: pysäkki sateessa ja myymälän ikkuna, jonka hyllyllä ovat kolme kuulaa. Katsoja tunnistaa kuulan sen hileestä ja valosta.
 
-## Kulku ja taitteet
-**Esittely (0:00–3:09): hän katsoo kuulia ulkoa.**
-- 0:00 Elokuva alkaa Meri ja kari -kuulan sisältä ilman häntä (teema 0: tumma, aaltoileva). Teeman 1 alussa kamera vetäytyy lasin läpi ulos: kuula on myymälän ikkunassa, ikkunassa valuu sade, ja pysäkillä seisoo hän. Hän on se, joka katsoo.
-- Hän katsoo kuulaa, ja kamera menee takaisin sisään. Karilla seisoo hän itse, sankarina tuulessa ja lokkien keskellä: se, mitä hän voisi olla.
-- Uuden teeman alussa leikataan ulos. Hänen katseensa siirtyy hyllyssä seuraavaan kuulaan, ja mennään sen sisään: kesäharju (teema 2), sauna (teemat 3–4) ja tunturi (teema 5).
-- Joka kerta idylli on tyhjä: siinä ei ole muita ihmisiä. Ja joka kerta hänen voimansa liikuttaa hilettä enemmän:
-  - saunassa kosketus kaataa halkopinon,
-  - tunturilla huuto tekee lasiin särön.
+## Kohtaukset musiikin mitattujen jaksojen mukaan
+| aika | mitattu jakso (`ankkurit_kullervo1.json`) | musiikki | missä | mitä tapahtuu |
+|---|---|---|---|---|
+| 0:00,0–0:07,1 | alku (alkuosa) | matalat jouset, teema 0 | ulkona | **alkuruutu:** myymälän valaistu ikkuna sateessa, hyllyllä kolme kuulaa; vain sade liikkuu |
+| 0:07,1–0:29,6 | alku, `paateema_0` → fermaatti | pääteema klarinetilla pp, paisuu | ulkona | hän kävelee sateessa pysäkille (teema 1); pää painuu, leuka nousee, katse laskee; fermaatissa hän pysähtyy ikkunan eteen ja katsoo kuulaa |
+| 0:29,6–1:12,0 | paateema | jouset ottavat teeman, eteenpäin kantava | sisällä: kesäharju | taite fermaatin jälkeisessä iskussa: lasin läpi sisään; hän pyöräilee harjulla, ilo, maa vastaa kaikuna |
+| 1:12,0–1:28,9 | siirtyma1 | nousu ja äkillinen romahdus | kesäharju → ulos | vauhti kiihtyy, hile pyörii; romahduksessa (1:28,9) leikkaus ulos pysäkille |
+| 1:28,9–1:56,0 | sivuteema | käyrätorvi, hiljainen; alussa 4 s tauko | ulkona → sisällä: sauna | tauon aikana hänen katseensa siirtyy toiseen kuulaan; torvi alkaa, ollaan saunalla: hän laulaa yksin (lähikuva); vaimenee hiljaisimpaan kohtaan |
+| 1:56,0–2:42,0 | siirtyma2 | hiljaisuus, räjähtävä sointu 1:59,8, kasvaa | sauna | räjähtävässä soinnussa hänen kosketuksensa kaataa halkopinon, kipinät räjähtävät hileeksi; levottomuus kasvaa |
+| 2:42,0–3:09,0 | paatos | suuri nousu huippuun 2:56, pudotus | sisällä: tunturi | nousun alussa hile nousee ja laskeutuu ruskaksi; hän nousee raskain askelin laelle; huipussa hän täyttää kuvan ja huutaa, ja lasiin tulee särö; pudotuksessa valo putoaa |
+| 3:09,0–3:44,0 | keh_a | hiljainen, sävellaji häilyy | ulkona | pysäkki; ikkunan kuulassa on särö; kamera vetäytyy kauemmas kuin koskaan: taivaalla lasin kaari, sade leijuu. Hänen oma maailmansa on kuula. |
+| 3:44,0–4:28,0 | keh_b | es-molli, kaanon, tumma | hänen maailmansa | hän lähtee kävelemään tietä pimeään metsään; kaanon = askel ja sen kaiku viiveellä; hän pienenee |
+| 4:28,0–5:02,0 | keh_c | fis-molli, nousu hiljaisuudesta; triangeli | hänen maailmansa | suo: pitkospuut pettävät, eikä hän vajoa ("Enkä sinnes suohon sorru", 34); triangelin lyönnit kimaltavat lampareissa |
+| 5:02,0–5:30,0 | keh_d | c-molli, augmentoitu teema, painava | hänen maailmansa | tie palaa samalle pysäkille: kuulasta ei pääse pois; auto ajaa ohi pysähtymättä |
+| 5:30,0–6:28,0 | keh_e | G-duuri, suuri nousu, päättyy kovaan iskuun | hänen maailmansa | joutsenet nousevat aalto aallolta; hän juoksee; hileen takaa hänen paikaltaan nousee joutsen ja lentää kohti lasia; kovassa iskussa (6:28) joutsen lyö lasiin |
+| 6:28,0–6:53,0 | keh_f | pitkä E-duurisointu, pizzicatot | hänen maailmansa | hile asettuu ensimmäisen kerran; sade muuttuu ensilumeksi; hiutale lepää hänen kämmenellään; pizzicatot ovat hiutaleita |
+| 6:53,0–7:17,8 | paluu | paisuva, vaeltaa kohti e-mollia | ulkona → kesäharju | hän katsoo taas ensimmäistä kuulaa: sen hile on muuttunut lumeksi; sisään |
+| 7:17,8–8:04,0 | kertaus_a | pääteema tutti, huippu 7:47–7:56 | sisällä: harju talvella | sama kuva kuin ensimmäisellä kerralla, mutta jäässä ja myrskyssä; raskaat askeleet (Niko: "Tällaista enemmän!"); hän on nyt todellinen, ei kuvitelma |
+| 8:04,0–8:56,0 | kertaus_b | sivuteema palaa, hidastuu | sisällä: sauna talvella | hän istuu tulen ääressä kämmenet tulta päin; laulu on hengityksen höyryä |
+| 8:56,0–10:14,9 | kertaus_c | päätösryhmä, H-pedaali, huippu, romahdus | sisällä: tunturi myrskyssä | ylpeys suurempi ja yksinäisempi; huuto, särö kasvaa; romahduksessa ulos |
+| 10:14,9–11:12,7 | kooda_a | hiipuu hiljaisuuteen | ulkona | pysäkki, alkuruudun kuva; hän istuu; kaikki hiljenee; lähes täysi hiljaisuus 11:08,9–11:12,7 |
+| 11:12,7–11:51,0 | kooda_b | e-molli fff, osan huippu | hänen maailmansa | hän nousee, maailma nousee hänen ylitseen (teema 9); hänen huutonsa särkee lasin särön kohdalta; punaiset revontulet nousevat |
+| 11:51,0–12:02,4 | kooda_c | F-duurisointu, romahdus | hänen maailmansa | revontulet kääntyvät vihreiksi ja sammuvat |
+| 12:02,4–12:54,2 | loppu | hiljainen, päätösteema kolmesti | ulkona | lasipöly laskeutuu lumena; hän kävelee pois; viimeinen kuva peilaa alkuruutua: tyhjä pysäkki ja särkynyt kuula ikkunassa |
 
-**Kehittely (3:09–6:55): hän huomaa olevansa itse kuulan sisällä.**
-- `pudotus_002`: tunturin valo putoaa, ja leikataan ulos pysäkille. Särö on nyt myymälän ikkunan kuulassa.
-- Kamera vetäytyy kauemmas kuin koskaan. Pysäkin yllä taivaalla näkyy lasin kaari, ja sade leijuu kuin hile. Hänen oma maailmansa on kuula.
-- Hän lähtee kävelemään yöhön:
-  - pysäkki, auto ajaa ohi pysähtymättä,
-  - suo, jossa hän ei vajoa,
-  - joutsenet: hileen takaa hänen paikaltaan nousee joutsen ja lentää korkealle, mutta lasi pitää hänet.
-- E-duurissa hän lakkaa yrittämästä. Hile asettuu ensimmäisen kerran, sade muuttuu ensilumeksi, ja hiutale lepää hänen kämmenellään.
-
-**Kertaus (6:55–10:15): samat kuulat talvena, ja hän on niissä nyt todellisena eikä kuvitelmana.**
-- karin meri on jäässä, ja hän kulkee raskain askelin (Niko: "Tällaista enemmän!"),
-- sauna talvella: laulu on hengityksen höyryä,
-- tunturi myrskyssä: ylpeys on suurempi ja yksinäisempi, ja särö kasvaa.
-- Kuulasta toiseen siirrytään hileen kautta: hile nousee ja täyttää kuvan, ja kun se laskeutuu, ollaan seuraavassa kuulassa.
-
-**Kooda (10:15–12:54): maailma nousee hänen ylitseen.**
-- Palataan alun Meri ja kari -kuulaan (teema 0 ottaa koko kuvan).
-- Huipussa (`subito_f_024`) hän huutaa, ja lasi särkyy särön kohdalta. Kuulaan suljettu valo nousee taivaalle punaisina revontulina, jotka kääntyvät vihreiksi ja sammuvat.
-- Lasipöly ja hile laskeutuvat lumena.
-- Viimeinen kuva on ulkona: pysäkki sateessa, ikkunan kuula särkyneenä, eikä häntä enää näy.
-
-## Taitteet: kolme lajia
-1. **Ulkoa sisään:** hänen katseensa, sitten kuula ikkunan takana, sitten kamera lasin läpi. Hile sakenee ja aukeaa, ja ollaan sisällä. Laukaisija on teeman alku.
-2. **Sisältä ulos:** leikkaus hänen kasvoihinsa pysäkillä. Laukaisija on teeman loppu tai aksentti.
-3. **Kuulasta kuulaan (kertaus):** hile nousee, täyttää kuvan ja laskeutuu.
-
-Erityiset taitteet:
-- kehittelyn alku: ulkomaailma paljastuu kuulaksi,
-- E-duuri: hile asettuu,
-- kooda: lasi särkyy.
+## Taitteet
+- Jokainen kuulan vaihto tapahtuu mitatun jakson rajalla.
+- Ulkoa sisään: hänen katseensa, kuula ikkunassa, lasin läpi.
+- Sisältä ulos: leikkaus pysäkille romahduksessa tai pudotuksessa.
+- Kertauksessa sisään mennään lumeksi muuttuneen hileen kautta.
 
 ## Rigin rajat
 - Toimii: kävely, raskaat askeleet, pyöräily, istuminen, seisominen, pään kääntö, katse, ilmeet, laulu, huuto, hiutale kämmenellä.

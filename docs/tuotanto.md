@@ -2087,3 +2087,8 @@ Klo 13.45 (P78:n jatko, sanatarkasti):
 
 Klo 13.47 (P78:n jatko, sanatarkasti):
 > "Sitten tuntuu siltä että sinulla ei ole minkään näköistä dramaturgista käsitystä mitä voi tehdä 7 sekunnin aikana? Tietysti mieti järkevät kohtausten rajat, niin että ne ajallisesti ja dramaturgillisesti on järkeviä. Minusta videon alkuun voi laittaa jonkin alkuruudun, mikä kertoo mistä on kyse. Sitten alkaa pääteema. Eikö niin? Oletko samaa mieltä? Tämä on ehdotukseni, mitä sinä ajattelet?"
+
+Klo 13.47 (toinen viesti, sanatarkasti):
+> "Ja näiden pitää tietysti mennä musiikin taitteiden mukaan, kohtausten ja musiikin pitää kohdata täydellisesti, niin että syntyy yhtenäinen tarina"
+
+**Tuottajan kirjaus:** kohtaukset rakennetaan mitattujen jaksojen (`annotations/ankkurit_kullervo1.json`, 20 jaksoa) rajoille; alkuruutu on alun jousijakso 0,0–7,1 s ennen pääteemaa (`paateema_0`). Lasikuula v6 (`runs/pallo/brief.md`): neljä kuulaa (kesäharju, sauna, tunturi ja hänen oma maailmansa, pysäkki).
