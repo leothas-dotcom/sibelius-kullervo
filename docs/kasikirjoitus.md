@@ -481,7 +481,7 @@ Neljä lajia, jotka katsoja oppii kolmessa ensimmäisessä taitteessa:
 15. **Joutsenet ja vesilinnut.** Seitsemän joutsenta vedessä (K12-a), kuusi lähtee (K12-c ja -d), seitsemäs nousee K12-h:ssa ja hajoaa lasiin; K13:ssa joutsenia ei ole. Neljä pientä vesilintua (telkkä, sorsa, tavi, koskelo) pysyy samoilla paikoilla K12-a:sta K13-d:hen; määrä lasketaan ilmaisimella.
 16. **Horisontin hehku ja moderni 2027.** Hehku on yksi kiinteä valopiste taivaanrannalla ja pysyy samankokoisena K08–K12:ssa (parametri, ei kello); tuulivoimaloiden vilkut ovat valkoisia, ei punaisia, ja punainen on varattu K19:ään.
 17. **Hyllyinsertti K19-e.** Kuulan 3 särkyminen ja kaaren särkyminen ovat sama S3-parametri; sirut ovat kiinteitä, ja kuulat 1 ja 2 pysyvät ehjinä.
-18. **Render.** Vain Windowsin GPU:lla; pilvi-istunto ei renderöi. Pilotti: K01–K03 laatuportin E2 läpi ennen muuta.
+18. **Render.** Stillit ja lyhyet koepätkät voi tehdä myös pilvi-istunnossa samalla koodilla ja samalla `render/lukittu.mjs`-komennolla (Chrome ilman näytönohjainta, todennettu 17.12.2026); koko vedos Windowsin GPU:lla (saannot §F5). Pilotti: K01–K03 laatuportin E2 läpi ennen muuta.
 
 ## F. Ristiriidat tuottajalle
 
