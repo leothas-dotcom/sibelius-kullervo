@@ -479,10 +479,12 @@ export function kimalle(c, o = {}) {
       // ---- väri: tumma/harmaa levy (vaaleaa taustaa vasten siluetti, tummaa vasten vaaleampi), välähdyksellä valkoinen
       const tint = sav.length && f.tint < savyOsuus ? sav[Math.floor(f.tint / savyOsuus * sav.length) % sav.length] : null;
       const tummaS = f.tumma + 18 * dif, vaaleaS = 178 + 50 * dif + 25 * sheen;
-      const gr = lerp(vaaleaS, tummaS, smooth(0.35, 0.72, bgl)) + (kl === 2 ? 40 : 0);
+      // metallinen hiutale: osittain valoon kääntynyt heijastaa ympäristöä (keskisävy), vain harva on täysin tumma tai täysin kirkas
+      const met = Math.pow(spec, 3), tumma2 = lerp(tummaS, 160 + 40 * dif, 0.8 * met);
+      const gr = lerp(vaaleaS, tumma2, smooth(0.35, 0.72, bgl)) + (kl === 2 ? 40 : 0);
       let br = gr, bg = gr + 2, bb = gr + 6;
-      // sävy: runko pysyy tummana (tummennettu sävy), välähdys saa maailman värin (kulta, hopea, meripihka)
-      if (tint) { const tk = lerp(0.8, 0.55, smooth(0.35, 0.72, bgl)); br = lerp(br, tint[0] * tk, 0.32); bg = lerp(bg, tint[1] * tk, 0.32); bb = lerp(bb, tint[2] * tk, 0.32); }
+      // sävy: tumma runko saa vähän maailman sävyä, valoon kääntyvä enemmän; välähdys saa maailman värin (kulta, hopea, meripihka)
+      if (tint) { const tk = lerp(0.8, 0.55, smooth(0.35, 0.72, bgl)) + 0.4 * met, w = 0.3 + 0.4 * met; br = lerp(br, Math.min(255, tint[0] * tk), w); bg = lerp(bg, Math.min(255, tint[1] * tk), w); bb = lerp(bb, Math.min(255, tint[2] * tk), w); }
       const hr = tint ? lerp(255, tint[0], 0.55) : 246, hg = tint ? lerp(255, tint[1], 0.55) : 250, hb = tint ? lerp(255, tint[2], 0.55) : 255;
       const R = Math.round(lerp(br, hr, gl)), G = Math.round(lerp(bg, hg, gl)), B = Math.round(lerp(bb, hb, gl));
       // ---- muoto: levy, projisoitu (pieni akseli normaalin suuntaan)
@@ -648,7 +650,7 @@ export function saro(c, o = {}) {
 //   kimalle(c, { ...AINEET.harju, t, S, alue, ... }): savyt, savyOsuus, maara ja mittakaava ovat yhteinen lähtötaso (tuhansia pieniä
 //   hiutaleita, Niko 17.12.: "Tuhansia pieniä hiutaleita kieppuu nesteessä"); hile: hile()-funktion lajit. Lähikuvassa mittakaava suuremmaksi.
 // ------------------------------------------------------------------------------------------------------------------
-const _KIM = { maara: 3400, mittakaava: 0.5 };
+const _KIM = { maara: 6500, mittakaava: 0.42, teraa: 0.91 };
 export const AINEET = {
   harju: { ..._KIM, savyt: ['#E9C861', '#F4DE8E', '#CFA43F'], savyOsuus: 0.62, hile: ['koivunsiemen', 'siitepoly'] },          // kultaiset hiutaleet, siemenet, siitepöly
   harjuTalvi: { ..._KIM, savyt: ['#EEF3FA', '#C9D9EE'], savyOsuus: 0.5, hile: ['lumi'] },
