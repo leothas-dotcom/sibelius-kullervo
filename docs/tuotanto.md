@@ -2192,3 +2192,13 @@ Tuottajan päätös (korjaa edellisen): ei paluuta vanhaan eikä uuden hylkääm
 > "Miksi käytät sitä uutta pysäkkiä, kun pyysin nimenomaan palauttaa sen vanhan?"
 
 **Tuottaja:** virhe korjattu. Kaikki pysäkkikohdat ovat nyt vanhaa k11:tä: alku 0–31,86, penkki-insertit I1–I3 ja K11. pysakki.js ei ole vedos 1:ssä. Hyllyn pallon sisällä on k11. Käsikirjoituksen lähderivit on päivitetty. Lätäkön valoheijastus (Niko kehui) voidaan myöhemmin siirtää k11:een, jos Niko haluaa.
+
+### 18.12.2026 klo 01.45 – Vedos 1 (Lasikuula) valmis
+`runs/vedokset/kullervo1_lasikuula_vedos1.mp4` (12:54, 1080p, ääni; kellot OK 0 ms) ja `_whatsapp.mp4` (720p, 48 Mt). Aikajana `vedos1`, käsikirjoitus v5.
+Mukana: vanha pysäkki k11 alussa (kuula kahdessa kädessä, X1), penkkikohdat kolmella kuulalla (X3, X5, X11–X13, I1–I3), huone T0 (X8, joutsenen isku, särkyminen), vanhat kohtaukset k03–k21 tarinan järjestyksessä ilman postikorttia ja reunusta, kimalle maailman aineella.
+Kesken:
+- vanhojen kohtausten teot ovat vielä vanhan tarinan (K06 halon halkaisu ei pinon sortuminen, K18 ei koputusta, K21 kortinpostituksen liike);
+- kortinmuotoinen valkoinen esine näkyy vielä k05:ssä ja k21:ssä;
+- särö ei erotu penkkikohdissa;
+- joutsen ei näy järvenä huoneen pallossa.
+Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutalevälimuisti rajattu (jumitti renderin). Ajoaika 19,7 min kahdella työläisellä.
