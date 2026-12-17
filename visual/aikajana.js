@@ -35,7 +35,10 @@ const V1 = [
   ['k16', 483.28], ['k11', 532.1], ['k17', 536.5], ['k11', 604.67], ['k17', 605.47], ['k18', 614.87], ['k19', 672.72],
   ['k11', 685.19], ['huone', 685.89], ['k19', 687.75], ['k20', 711.0], ['k21', 721.89],
 ];
-aikajanat.vedos1 = V1.map(([k, a], i) => ({ kohtaus: k, alku: i === 0 ? 'alku' : a, loppu: i === V1.length - 1 ? 'kesto' : V1[i + 1][1], ristihaivytys_s: 0 }));
+// Kuulakohtaukset (k11:n alku ja penkki, huone) piirtävät sisäkuvia ja linssejä: alinäytteet rajataan kahteen (renderin nopeus, tuottaja 18.12.2026).
+const RASKAS = (k, a) => k === 'huone' || (k === 'k11' && a !== 302.24);
+aikajanat.vedos1 = V1.map(([k, a], i) => ({ kohtaus: k, alku: i === 0 ? 'alku' : a, loppu: i === V1.length - 1 ? 'kesto' : V1[i + 1][1], ristihaivytys_s: 0,
+  ...(RASKAS(k, a) ? { param: { laatu: { alinayteKatto: 2 } } } : {}) }));
 
 // Kimalle-kerros vanhojen kohtausten päälle (käsikirjoitus v5 "Kimalle"-rivit): [alku, loppu, aine (kuula.js AINEET), ravistukset (s)].
 // Ravistukset ovat kuulan keinutusten ja ravistusten cue-aikoja (luonnos 7.1 D: X1 28,9/29,56/29,96; X3 92,2–93,56; X5 160,7/161,35;

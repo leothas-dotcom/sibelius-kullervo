@@ -420,7 +420,7 @@ function seek(t) {
   }
 
   // alinäytteiden ajat ja jitter
-  const sh = L.suljin / FPS, N = ALI;
+  const sh = L.suljin / FPS, N = Math.max(1, Math.min(ALI, L.alinayteKatto || ALI));   // kohtaus voi rajata alinäytteet (raskaat sisäkuvat, vedos 1)
   const rx = hash1(ruutu * 2 + 1), ry = hash1(ruutu * 2 + 2);
   const naytteet = [];
   for (let i = 0; i < N; i++) {

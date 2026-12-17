@@ -40,10 +40,30 @@ vec3 kohtaus(vec2 p, vec2 uv){
     S.kerros(nimi, (ctx, t, w, h) => piirraKortti(ctx, t, w, h, S, def, valm(S)), { tila: def.tila || 'ali', skaala: def.skaala ?? 1 });
   }
   const uniformit = () => ({ uTausta: tausta, uPaperi: def.paperi ?? 1 });
-  const laatu = () => ({ vinjetti: 0.12, rae: 0.012, hehku: { voimakkuus: 0 }, ...(def.laatu || {}) });
+  const laatu = (t, S, param) => ({ vinjetti: 0.12, rae: 0.012, hehku: { voimakkuus: 0 }, ...(def.laatu || {}), ...((param && param.laatu) || {}) });   // aikajanan rivi voi tarkentaa (param.laatu)
   // Lasikuula (tuottaja 17.12.2026): kohtauksen maailma toisen kohtauksen pallon sisälle tai siirtymään. kam = {x, y, zoom, esine}
   // ohittaa kohtauksen oman kameran; esine: true -> K.esine (kohtaus jättää koko kuvan kimalteen ja sisäkkäiset pallot pois).
-  const piirraKuvaan = (ctx, t, w, h, S, kam) => piirraKortti(ctx, t, w, h, S, def, valm(S), kam);
+  // Vedos 1 (nopeus, tuottaja 18.12.2026): sisäkuva piirretään kerran per ruutu (ruudun keskihetki) välimuistiin ja kopioidaan
+  // jokaiseen alinäytteeseen. Avain: ruutu, kamera, puskurin koko ja muunnos; muuttuva kamera (siirtymä) piirtää joka kerta uudelleen.
+  const sisaVarasto = new Map();
+  const piirraKuvaan = (ctx, t, w, h, S, kam) => {
+    if (!VEDOS1 || typeof OffscreenCanvas === 'undefined') return piirraKortti(ctx, t, w, h, S, def, valm(S), kam);
+    const ruutu = Math.round(t * 30), cw = ctx.canvas.width, ch = ctx.canvas.height, T = ctx.getTransform();
+    const paikka = `${JSON.stringify(kam || {})}|${cw}x${ch}|${w}x${h}|${T.a},${T.b},${T.c},${T.d},${T.e},${T.f}`;
+    let v = sisaVarasto.get(paikka);
+    if (!v) {
+      if (sisaVarasto.size >= 6) sisaVarasto.delete(sisaVarasto.keys().next().value);
+      v = { c: new OffscreenCanvas(cw, ch), ruutu: null };
+      sisaVarasto.set(paikka, v);
+    }
+    if (v.ruutu !== ruutu) {
+      const x = v.c.getContext('2d');
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); x.setTransform(T);
+      piirraKortti(x, ruutu / 30, w, h, S, def, valm(S), kam);
+      v.ruutu = ruutu;
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(v.c, 0, 0); ctx.restore();
+  };
   return { id: def.id, frag, alusta, uniformit, laatu, piirraKuvaan, def };
 }
 
