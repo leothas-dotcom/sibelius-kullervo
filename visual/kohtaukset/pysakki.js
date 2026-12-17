@@ -172,17 +172,30 @@ function kauppa(c, K, P) {
   c.fillStyle = '#4A5C80'; c.fillRect(ix0 - 9 * sc, iy1 + 3 * sc, ix1 - ix0 + 18 * sc, 6 * sc);          // ikkunalauta, valoreuna
 }
 
-function ikkunaValo(c, K, P) {              // heikko keltainen pinta (emissiivinen, tummennuksen jälkeen)
+function ikkunaValo(c, K, P) {              // lämmin, himmeä myymälän ikkuna (emissiivinen): hehku seinällä, sisällä hyllyjen siluetit, valo hiipuu reunoille
   const D = KAUPPA.D, w0 = WX(IKKUNA.xs0, D), w1 = WX(IKKUNA.xs1, D);
-  const [x0, y0, sc] = P(w0, IKKUNA.y1, D), [x1, y1] = P(w1, IKKUNA.y0, D);
-  c.fillStyle = '#6E5826'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-  c.fillStyle = '#8C6F30'; c.fillRect(x0, y0, x1 - x0, (y1 - y0) * 0.55);
-  c.fillStyle = '#7C6229'; c.fillRect(x0, y0 + (y1 - y0) * 0.55, x1 - x0, (y1 - y0) * 0.45);
-  // hyllyt sisällä (tummat vaakalinjat, ei tekstiä) ja yksi pystysauma
-  c.fillStyle = 'rgba(80,52,18,0.55)';
-  for (const f of [0.34, 0.62, 0.9]) c.fillRect(x0, y0 + (y1 - y0) * f, x1 - x0, 4 * sc);
-  c.fillRect(x0 + (x1 - x0) * 0.5 - 2 * sc, y0, 4 * sc, y1 - y0);
-  c.fillStyle = 'rgba(255,226,150,0.25)'; c.fillRect(x0, y0, x1 - x0, 4 * sc);
+  const [x0, y0, sc] = P(w0, IKKUNA.y1, D), [x1, y1] = P(w1, IKKUNA.y0, D), W = x1 - x0, H = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  c.save();
+  c.globalCompositeOperation = 'screen';                    // heikko hehku seinällä ikkunan ympärillä
+  c.save(); c.translate(cx, cy); c.scale(1, H / W);
+  const hg = c.createRadialGradient(0, 0, W * 0.3, 0, 0, W * 1.1);
+  [[0, 0.16], [0.4, 0.07], [1, 0]].forEach(([f, a]) => hg.addColorStop(f, `rgba(200,120,50,${a})`));
+  c.fillStyle = hg; c.fillRect(-W * 1.1, -W * 1.1, W * 2.2, W * 2.2); c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.72;
+  c.save(); c.beginPath(); c.rect(x0, y0, W, H); c.clip();
+  c.fillStyle = '#2A1707'; c.fillRect(x0, y0, W, H);
+  c.save(); c.translate(cx, cy); c.scale(1, H / W);
+  const g = c.createRadialGradient(0, -W * 0.08, 0, 0, 0, W * 0.75);
+  [[0, '#B8793A'], [0.45, '#8E5A28'], [1, '#2E1A0A']].forEach(([f, k]) => g.addColorStop(f, k));
+  c.fillStyle = g; c.fillRect(-W, -W, 2 * W, 2 * W); c.restore();
+  // hyllyt ja tavarat: tummat siluetit (ei tekstiä)
+  c.fillStyle = 'rgba(28,14,6,0.78)';
+  const hylly = [0.3, 0.58, 0.86];
+  for (const f of hylly) c.fillRect(x0, y0 + H * f, W, 3.5 * sc);
+  hylly.forEach((f, r) => { let xx = x0 + 6 * sc; let i = 0; while (xx < x1 - 8 * sc) { const bw = (10 + 16 * hash(r * 31 + i * 1.7)) * sc, bh = (0.08 + 0.14 * hash(r * 17 + i * 2.9)) * H; c.fillRect(xx, y0 + H * f - bh, bw, bh); xx += bw + (3 + 5 * hash(i * 4.1 + r)) * sc; i++; } });
+  c.fillRect(x0 + W * 0.5 - 2.5 * sc, y0, 5 * sc, H);
+  c.restore();
+  c.restore();
 }
 
 function tuulivoimala(c, K, P, o, kulma, vilkku) {
@@ -251,10 +264,30 @@ function piirra(K, t, S, V) {
   const [hX, hY, hSc] = P(LAMP.headX, LAMP.H, LAMP.D);
   const allas = (sk) => { const pts = []; for (let i = 0; i < 40; i++) { const a = PI2 * i / 40; const q = P(LAMP.headX + LAMP.R * sk * Math.cos(a), 0, LAMP.D + LAMP.RD * sk * Math.sin(a)); pts.push([q[0], q[1]]); } return pts; };
   const kartio = (sk) => kuori([[hX, hY], ...allas(sk)]);
-
+  // pehmeä valotilavuus: kartio (gradientti lampusta alas) + lattialaikku (säteittäinen gradientti), reunat sumennettu; aTop/aPohja = voimakkuus lampun alla / maassa
+  const kartioMaski = (g, aTop, aMaa, vari, kiilto) => {
+    const col = (a) => (vari ? `rgba(${rgb(vari).join(',')},${a})` : `rgba(0,0,0,${a})`);
+    const [bx, by] = P(LAMP.headX, 0, 1.08), ap = allas(1), ys = ap.map((p) => p[1]), xs = ap.map((p) => p[0]);
+    const rx = (Math.max(...xs) - Math.min(...xs)) / 2, ry = (Math.max(...ys) - Math.min(...ys)) / 2;   // lattialaikku: keskipiste lampun alla maassa
+    g.save(); g.filter = 'blur(' + Math.round(10 * hSc + 6) + 'px)';
+    // kartio: kapea yläpää valaisimessa, leveä alapää maassa (vain valaisimen ja maan välissä)
+    const lg = g.createLinearGradient(0, hY, 0, by);
+    [[0, aTop], [0.6, aTop * 0.6], [1, aTop * 0.3]].forEach(([f, a]) => lg.addColorStop(f, col(a)));
+    polku(g, [[hX - 26 * hSc, hY + 10 * hSc], [hX + 26 * hSc, hY + 10 * hSc], [bx + rx * 0.8, by], [bx - rx * 0.8, by]]); g.fillStyle = lg; g.fill();
+    // lattialaikku: yksi pehmeä ellipsi, kirkkain lampun alla, hiipuu reunaa kohti
+    g.translate(bx, by); g.scale(1, ry / rx);
+    const rg = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+    [[0, aMaa], [0.45, aMaa * 0.8], [0.75, aMaa * 0.4], [1, 0]].forEach(([f, a]) => rg.addColorStop(f, col(Math.min(a, 1))));
+    g.fillStyle = rg; g.beginPath(); g.arc(0, 0, rx, 0, PI2); g.fill();
+    g.restore();
+  };
   // ---- 1. taivas, pilvet, tuulivoimalat (D 400 -> kaukana) ----
   K.maailma(400, (c) => {
-    K.taivas(c, { kaistat: [{ y: 0, vari: ylos('#0A1220') }, { y: yH - 210, vari: ylos('#0E1A2E') }, { y: yH - 90, vari: ylos('#14233B') }], y1: yH + 4 });
+    const ala = ylos('#0A1322'), valoS = ylos('#17284A');                   // yksi tumma sävy + matala pehmeä valosaaste horisontin yllä (sileä gradientti, ei kaistoja)
+    c.fillStyle = ala; c.fillRect(-600, -1500, 3200, yH + 1504);
+    const g = c.createLinearGradient(0, yH - 170, 0, yH + 4);
+    for (let i = 0; i <= 10; i++) { const f = i / 10; g.addColorStop(f, miksaa(ala, valoS, f * f * f)); }
+    c.fillStyle = g; c.fillRect(-600, yH - 170, 3200, 174);
   });
   K.maailma(300, (c) => {                                   // tuulivoimalat (tornit ja lavat), vilkut piirretään emissiivisinä
     const kulma = V.roottori.paikka(t) * 0.7;
@@ -266,7 +299,7 @@ function piirra(K, t, S, V) {
     K.metsanreuna(c, { x0: 1190, x1: 2300, y: yH + 12, h: 74, siemen: 9, vari: ylos('#0B1520'), valoVari: ylos('#101C2A'), valo: 0, tiheys: 1.4 });
   });
   K.maailma(30, (c) => {                                    // maa horisontista alas: märkä asfaltti (tumma, hento taivasheijastus horisontissa)
-    c.fillStyle = '#2B3548'; c.fillRect(-200, yH, 2400, 2000);
+    c.fillStyle = '#222B3C'; c.fillRect(-200, yH, 2400, 2000);
     c.fillStyle = '#3A4A6C'; c.fillRect(-200, yH, 2400, 5); c.fillStyle = '#334262'; c.fillRect(-200, yH + 5, 2400, 9);
   });
   K.maailma(28, (c) => {                                    // tie: kaartaa oikealle metsään
@@ -276,7 +309,7 @@ function piirra(K, t, S, V) {
       const [lx, ly] = P(WX(xc - w, D), 0, D), [rx] = P(WX(xc + w, D), 0, D), [cx] = P(WX(xc, D), 0, D);
       vas.push([lx, ly]); oik.push([rx, ly]); keski.push([cx, ly, D]);
     }
-    polku(c, [...vas, ...oik.slice().reverse()]); c.fillStyle = '#323E56'; c.fill();
+    polku(c, [...vas, ...oik.slice().reverse()]); c.fillStyle = '#273146'; c.fill();
     // reunaviivat (märkä valkoinen, himmeä) ja katkoviiva
     c.strokeStyle = '#51617F'; c.lineWidth = 2.5; c.lineCap = 'butt';
     for (const r of [vas, oik]) { c.beginPath(); r.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); }
@@ -304,7 +337,7 @@ function piirra(K, t, S, V) {
   K.maailma(1.9, (c) => {
     const D0 = 1.18, D1 = 1.72;
     const q = (X, D) => P(X, 0, D);
-    polku(c, [q(-3000, D1), q(5000, D1), q(5000, D0), q(-3000, D0)]); c.fillStyle = '#36435B'; c.fill();
+    polku(c, [q(-3000, D1), q(5000, D1), q(5000, D0), q(-3000, D0)]); c.fillStyle = '#2D3850'; c.fill();
     polku(c, [q(-3000, D0 + 0.012), q(5000, D0 + 0.012), q(5000, D0), q(-3000, D0)]); c.fillStyle = '#4C5C7C'; c.fill();   // reunakivi
   });
   K.maailma(1.7, (c) => kauppa(c, K, P));
@@ -314,9 +347,16 @@ function piirra(K, t, S, V) {
   K.maailma(1.12, (c) => pysakkitolppa(c, K, P));
   K.maailma(1.1, (c) => katulamppu(c, K, P));
   // lätäköt maassa (tumma vesi, heijastukset emissiivisessä kerroksessa)
-  const LATAKOT = [{ X: 700, D: 0.86, rx: 150, rd: 0.07 }, { X: 1060, D: 0.82, rx: 210, rd: 0.09 }, { X: 380, D: 0.72, rx: 190, rd: 0.06 }, { X: 1300, D: 0.95, rx: 160, rd: 0.06 }, { X: 540, D: 1.04, rx: 120, rd: 0.05 }, { X: 1440, D: 0.74, rx: 260, rd: 0.07 }];
+  const LATAKOT = [{ X: 260, D: 0.92, rx: 330, rd: 0.07 }, { X: 700, D: 0.86, rx: 150, rd: 0.07 }, { X: 1060, D: 0.82, rx: 210, rd: 0.09 }, { X: 380, D: 0.72, rx: 190, rd: 0.06 }, { X: 1300, D: 0.95, rx: 160, rd: 0.06 }, { X: 540, D: 1.04, rx: 120, rd: 0.05 }, { X: 1440, D: 0.74, rx: 260, rd: 0.07 }];
   const lataku = (o) => { const pts = []; for (let i = 0; i < 24; i++) { const a = PI2 * i / 24, q = P(o.X + o.rx * Math.cos(a), 0, o.D + o.rd * Math.sin(a)); pts.push([q[0], q[1]]); } return pts; };
-  K.maailma(1.06, (c) => { for (const o of LATAKOT) { polku(c, lataku(o)); c.fillStyle = '#34445F'; c.fill(); } });
+  const lataPolku = (c) => { c.beginPath(); for (const o of LATAKOT) lataku(o).forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); };   // kaikki lätäköt yhtenä alueena (ei päällekkäisyysvikaa)
+  K.maailma(1.06, (c) => {                                  // lätäkkö = taivaan tumma peili
+    lataPolku(c); c.fillStyle = '#0C1424'; c.fill();
+    c.save(); lataPolku(c); c.clip();
+    const yy = LATAKOT.map((o) => lataku(o)).flat().map((p) => p[1]), y0 = Math.min(...yy), y1 = Math.max(...yy);
+    const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#1A2A48'); g.addColorStop(1, '#0A101C');
+    c.fillStyle = g; c.fillRect(-500, y0, 3000, y1 - y0); c.restore();
+  });
 
   // ---- 5. hän ja kuula käsissä (D = 1) ----
   K.maailma(1.0, (c) => {
@@ -342,7 +382,7 @@ function piirra(K, t, S, V) {
     const b = puskuri(c, (g) => {
       g.fillStyle = hex(NIGHT.map((v) => v * 255)); g.fillRect(-500, -500, 3000, 2200);
       g.globalCompositeOperation = 'destination-out';
-      [[1.0, 0.45], [0.74, 0.4], [0.46, 0.55]].forEach(([sk, a]) => { g.globalAlpha = a; polku(g, kartio(sk)); g.fillStyle = '#000'; g.fill(); });
+      kartioMaski(g, 0.55, 0.9);
       // ikkunan hento valoalue jalkakäytävällä
       g.globalAlpha = 0.12;
       const D = KAUPPA.D, q = (xs, Dd) => P(WX(xs, Dd), 0, Dd);
@@ -356,34 +396,46 @@ function piirra(K, t, S, V) {
   // ---- 7. emissiiviset: lamppu, ikkuna, vilkut, kartion valo, heijastukset, lätäköt ----
   K.maailma(0.9, (c) => {
     c.save();
-    // kartion valo ilmassa (litteät nauhat) ja lattialaikku
+    // kartion valo ilmassa: yksi pehmeä tilavuus (kirkkain lampun alla, hiipuu pituuden ja reunojen suuntaan) ja yksi pehmeä lattialaikku
     c.globalCompositeOperation = 'screen';
-    [[1.0, 0.02], [0.74, 0.03], [0.46, 0.045]].forEach(([sk, a]) => { c.globalAlpha = a; polku(c, kartio(sk)); c.fillStyle = '#BFD6FF'; c.fill(); });
-    [[1.0, 0.02], [0.7, 0.025], [0.4, 0.035]].forEach(([sk, a]) => { c.globalAlpha = a; polku(c, allas(sk)); c.fillStyle = '#CFE0FF'; c.fill(); });
+    kartioMaski(c, 0.1, 0.2, '#C8DCFF');
     c.restore();
     // ikkunan valo
     ikkunaValo(c, K, P);
     // lamppu: kirkas LED-levy ja halo (säde hengittää äänekkyyden mukana)
     const hs = hSc * (1 + 0.08 * taso);
     c.save(); c.globalCompositeOperation = 'screen';
-    [[120, 0.05], [78, 0.07], [46, 0.12]].forEach(([rr, a]) => { c.globalAlpha = a; c.fillStyle = '#CFE0FF'; c.beginPath(); c.arc(hX, hY + 8 * hs, rr * hs, 0, PI2); c.fill(); });
+    { const rr = 110 * hs, g = c.createRadialGradient(hX, hY + 8 * hs, 0, hX, hY + 8 * hs, rr); [[0, 0.4], [0.2, 0.2], [0.5, 0.06], [1, 0]].forEach(([f, a]) => g.addColorStop(f, `rgba(207,224,255,${a})`)); c.fillStyle = g; c.fillRect(hX - rr, hY + 8 * hs - rr, 2 * rr, 2 * rr); }
     c.restore();
     c.fillStyle = '#F4F8FF'; c.fillRect(hX - 38 * hSc, hY + 11 * hSc, 76 * hSc, 5 * hSc);
     // lätäköiden heijastukset: lamppu (pystysuora kaista), ikkuna (keltainen)
     const [wxA] = P(WX(IKKUNA.xs0, KAUPPA.D), 0, KAUPPA.D), [wxB] = P(WX(IKKUNA.xs1, KAUPPA.D), 0, KAUPPA.D);
-    for (const o of LATAKOT) {
-      const pts = lataku(o), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      c.save(); polku(c, pts); c.clip();
-      c.globalCompositeOperation = 'screen';
-      if (hX > x0 && hX < x1) {
-        c.fillStyle = 'rgba(214,230,255,0.40)'; c.fillRect(hX - 7 * hSc, y0, 14 * hSc, y1 - y0);
-        c.fillStyle = 'rgba(214,230,255,0.16)'; c.fillRect(hX - 20 * hSc, y0, 40 * hSc, y1 - y0);
+    {
+      const yy = LATAKOT.map((o) => lataku(o)).flat().map((p) => p[1]), y0 = Math.min(...yy), y1 = Math.max(...yy);
+      c.save(); lataPolku(c); c.clip(); c.globalCompositeOperation = 'screen';
+      const juova = (xc, lev, rgb, a) => {                     // pehmeä pystyjuova: vaakasuunnassa kellokäyrä, alaspäin hiipuva
+        const g = c.createLinearGradient(xc - lev, 0, xc + lev, 0);
+        [[0, 0], [0.3, 0.35], [0.5, 1], [0.7, 0.35], [1, 0]].forEach(([f, k]) => g.addColorStop(f, `rgba(${rgb},${a * k})`));
+        c.fillStyle = g; const N = 16; for (let j = 0; j < N; j++) { const f = (j + 0.5) / N; c.globalAlpha = Math.sin(Math.PI * f) * (1 - 0.5 * f); c.fillRect(xc - lev, y0 + (y1 - y0) * j / N, 2 * lev, (y1 - y0) / N + 1); } c.globalAlpha = 1;
+      };
+      juova(hX, 20 * hSc, '214,230,255', 0.55);                 // lampun heijastus: kapea pystyjuova
+      const wm = (wxA + wxB) / 2, ww = (wxB - wxA);
+      juova(wm, ww * 0.45, '232,170,80', 0.16);                 // ikkunan heijastus: pehmeä keltainen juova
+      c.restore();
+      // sadepisaroiden renkaat lätäköissä valokartion sisällä: rengas syntyy ja laajenee ajan funktiona; tiheys = sateen tiheys (äänekkyys)
+      c.save(); lataPolku(c); c.clip(); c.globalCompositeOperation = 'screen'; c.lineWidth = 1.4;
+      for (let i = 0; i < 70; i++) {
+        if (hash(i * 4.3 + 0.5) > tiheys * 0.9) continue;
+        const o = LATAKOT[i % LATAKOT.length], per = 0.7 + 0.5 * hash(i * 1.7), ph = fract(t / per + hash(i * 6.1));
+        const a = PI2 * hash(i * 2.2), rr = Math.sqrt(hash(i * 3.3 + 1));
+        const X = o.X + o.rx * 0.8 * rr * Math.cos(a), D = o.D + o.rd * 0.8 * rr * Math.sin(a);
+        const dl = Math.hypot(X - LAMP.headX, (D - LAMP.D) / MD * PPM) / LAMP.R, tehoR = 1 - dl;       // kartion sisällä
+        if (tehoR <= 0.05) continue;
+        const [qx, qy, qs] = P(X, 0, D), qy2 = P(X, 0, D + MD)[1];
+        const rx = ph * 0.3 * PPM * qs, ry = rx * Math.abs(qy2 - qy) / (PPM * qs);
+        c.globalAlpha = 0.5 * tehoR * Math.pow(1 - ph, 1.6); c.strokeStyle = '#DCE9FF';
+        c.beginPath(); c.ellipse(qx, qy, Math.max(rx, 0.5), Math.max(ry, 0.3), 0, 0, PI2); c.stroke();
       }
-      const wm = (wxA + wxB) / 2, ww = (wxB - wxA) * 0.5;
-      const a0 = Math.max(x0, wm - ww * 0.5), a1 = Math.min(x1, wm + ww * 0.5);
-      if (a1 > a0) { c.fillStyle = 'rgba(215,165,60,0.13)'; c.fillRect(a0, y0, a1 - a0, y1 - y0); }
-      const b0 = Math.max(x0, wm - ww * 0.22), b1 = Math.min(x1, wm + ww * 0.22);
-      if (b1 > b0) { c.fillStyle = 'rgba(225,175,66,0.11)'; c.fillRect(b0, y0, b1 - b0, y1 - y0); }
       c.restore();
     }
     // auton ajovalot (valkoiset pisteet) ja himmeä valokiila tiellä
@@ -427,7 +479,7 @@ function piirra(K, t, S, V) {
       if (e <= 0.001) continue;
       const q0 = P(X, Y, D), q1 = P(X, Y + 26, D), sc = q0[2];
       if (lahi) { c.globalAlpha = 0.07 * e; c.strokeStyle = '#DCE9FF'; c.lineWidth = 6 * sc; c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
-      c.globalAlpha = (lahi ? 0.26 : 0.42) * e; c.strokeStyle = '#E6F0FF'; c.lineWidth = Math.max(0.8, (lahi ? 2.0 : 1.0) * sc);
+      c.globalAlpha = (lahi ? 0.28 : 0.45) * e * (1 - 0.45 * rr); c.strokeStyle = '#E6F0FF'; c.lineWidth = Math.max(0.8, (lahi ? 2.0 : 1.0) * sc);
       c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke();
     }
     c.restore();
@@ -448,7 +500,7 @@ function kuulaTausta(c, w, h) {             // pallon takana ylösalaisin kuvaut
 
 export const kortti = teeKortti({
   id: 'pysakki', paletti: { tausta: '#060A14' },
-  valo: { kohti: [-0.6, -0.8], vari: '#EAF2FF', varjo: '#04070E', heitto: [1.0, 0.12], reuna: 0.5, savy: 0.2 },
+  valo: { kohti: [-0.6, -0.8], vari: '#EAF2FF', varjo: '#04070E', heitto: [1.0, 0.12], reuna: 0.7, savy: 0.25 },
   horisontti: HOR, vesiraja: GY, valmistele, kamera, piirra,
 });
 export const { id, frag, alusta, uniformit, laatu } = kortti;

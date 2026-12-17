@@ -417,7 +417,8 @@ const _hex2 = (h) => rgbOf(h);
 export function kimalle(c, o = {}) {
   const { t = 0, S, alue = [0, 0, 1920, 1080], maara = 520, siemen = 7, syvyys = 'kaikki', virtaus = 0.7, ravistukset = [], ravistusVoima = [],
     valo = [-0.55, -0.7], savyt = [], tausta, vapaa = [], mittakaava = 1, vastus = NESTE_VAKIO.TAU, laskeutuminen = NESTE_VAKIO.LASKU,
-    tahtia = 0.035, kirkkaus = 1, ravistusAmp = NESTE_VAKIO.AMP, teraa = 0.93, valoKerroin, savyOsuus = 0.14, kasa, asettunut = 0, ympyra } = o;
+    tahtia = 0.035, kirkkaus = 1, ravistusAmp = NESTE_VAKIO.AMP, teraa = 0.93, valoKerroin, savyOsuus = 0.14, kasa, asettunut = 0, ympyra, rakenne = 0.8 } = o;
+  // rakenne 0..1: hiutaleet kasautuvat virtauksen mukana kulkeviksi verhoiksi ja vöiksi (lumisadepallon tunne stillissäkin); 0 = tasainen
   // savyOsuus: kuinka suuri osa hiutaleista saa maailman sävyn (harju kulta, T1 hopea ja sinivalkoinen; tyyliopas §3, luonnos 7.1 A8).
   // kasa {x, y, rx, ry} + asettunut 0..1: hiutaleet lepäävät pohjalla kasana (alkukuva: "hile makaa kasana pohjalla"); 1 = kaikki kasassa.
   // ympyra [cx, cy, r]: hiutaleet vain pallon sisällä (pallo esineenä).
@@ -425,7 +426,7 @@ export function kimalle(c, o = {}) {
   if (W <= 0 || H <= 0) return;
   const mitt = mittakaava * (H / 1080);
   // 12 % pinta-alaraja: keskimääräinen hiutale ~ pi*r^2 (kokoluokittain), katkaistaan jos ylittyy
-  let n = Math.floor(maara);
+  let n = Math.floor(maara * (1 + 1.3 * rakenne));   // verhojen väliin jää harvaa: kokonaismäärä kasvaa, näkyvä tiheys ei laske
   const L = kimStatic(n, siemen, alue, mitt);
   const tila = nesteTila(t, { S, virtaus, ravistukset, vastus });
   const phi = tila.phi, myrsky = clamp(tila.myrsky, 0, 2.5);
@@ -463,6 +464,12 @@ export function kimalle(c, o = {}) {
       if (x < x0 - 40 || x > x1 + 40 || y < y0 - 40 || y > y1 + 40) continue;
       let a = smooth(0.0, 0.07, u) * smooth(1.0, 0.93, u);
       if (a < 0.02) continue;
+      if (rakenne > 0 && !(kasa && asettunut > 0.5)) {   // verhot: kaksi kaartuvaa aaltoa, jotka kulkevat virtauksen vaiheen (phi) mukana
+        const uu = (x - x0) / W, vv = (y - y0) / H;
+        const fl = 0.5 + 0.5 * Math.sin(PI2 * (1.6 * uu + 1.0 * vv) + 1.3 * phi + 2.4 * Math.sin(PI2 * (0.8 * vv - 0.45 * uu) + 0.7 * phi + siemen));
+        const pito = lerp(1, lerp(0.05, 1, smooth(0.4, 0.85, fl)), rakenne);
+        if (hash(i * 7.31 + siemen * 1.7) > pito) continue;
+      }
       let vap = 1;
       for (const [fx, fy, fr] of vapaa) vap = Math.min(vap, smooth(fr, fr * 1.25 + 8, Math.hypot(x - fx, y - fy)));
       if (vap < 0.02) continue;
@@ -651,7 +658,7 @@ export function saro(c, o = {}) {
 //   kimalle(c, { ...AINEET.harju, t, S, alue, ... }): savyt, savyOsuus, maara ja mittakaava ovat yhteinen lähtötaso (tuhansia pieniä
 //   hiutaleita, Niko 17.12.: "Tuhansia pieniä hiutaleita kieppuu nesteessä"); hile: hile()-funktion lajit. Lähikuvassa mittakaava suuremmaksi.
 // ------------------------------------------------------------------------------------------------------------------
-const _KIM = { maara: 6500, mittakaava: 0.42, teraa: 0.91 };
+const _KIM = { maara: 6500, mittakaava: 0.42, teraa: 0.885 };
 export const AINEET = {
   harju: { ..._KIM, savyt: ['#E9C861', '#F4DE8E', '#CFA43F'], savyOsuus: 0.62, hile: ['koivunsiemen', 'siitepoly'] },          // kultaiset hiutaleet, siemenet, siitepöly
   harjuTalvi: { ..._KIM, savyt: ['#EEF3FA', '#C9D9EE'], savyOsuus: 0.5, hile: ['lumi'] },
