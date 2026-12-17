@@ -54,3 +54,30 @@ Kriitikon pääkohdat: (1) halu puuttuu, ja kehittely K08–K12 on tavoitteeton 
 
 ## Kierroksen 3 korjaukset tehty (ohjaaja), tuottajan tarkistus
 Tuottaja ajoi tarkistuksen: storyboardin 195 cue-tunnistetta löytyvät kaikki datasta; kiellettyjä sanoja (kehto, tynnyri, rovio, tammi, kaski, aita, postikortti, kynttilät, postiluukku, lapsi, esine kädessä) ei ole; tekstiä vain alkuruudussa. Ohjaajan avoimet kohdat, tuottajan päätös: rekka K05-a hyväksytty (tärisyttää kuulaa, pohjustaa K11:n auton); K13-d:ssä hehku täyttää taivaan, kun hän lakkaa yrittämästä: hyväksytty (E-duuri: valo tulee, kun hän ei enää jahtaa sitä); K03-f:n huuto ja kaiku hyväksytty (säe "kangas vastahan kajahti"); kuula 3 särkyy K19:ssä, vahvistettu.
+
+## Kierros 4 (17.12. ilta): ohjaajan luonnos 4 "Hölskytettävä kuula" – kriitikko: EI VALMIS
+Koneellinen tarkistus: 172 cue-id:tä, kaikki datassa; 102/104 aikaa täsmää; 20/20 jaksorajaa.
+Tärkeimmät löydökset: (1) ravistuksen myrsky näkyy ulkoa vain 0,2 s; (2) kuula kädessä vain 6,4 s, liian varovainen; ravistus avoimella kämmenellä fyysisesti väärin; (3) "hän huomaa olevansa sisällä" puuttuu, hänen ruumiinsa paikka määrittelemättä; (4) hiutaleita liian vähän viitteeseen nähden, liian monta ravistajatyyppiä, särön sääntö ristiriitainen; (5) taitteet 8, 20, 21 ilman ravistuksen jälkeä, J8–J10 päävalo, kuulien oma hehku, datasidonnat (taite 8, taite 24).
+
+### Tuottajan päätökset (kierros 4)
+1. Ravistuksen ydinhetki: ulkoa nähty myrsky vähintään 0,6 s ennen lasin ylitystä; ravistus alkaa jo crescendossa (lähimmät iskut/cuet datasta), lasin läpi fermaatissa. Sama R9:ssä.
+2. Kuula kulkee hänen mukanaan (Niko 12.12): hän kantaa kuulaa KAHDELLA KÄDELLÄ (TOIMINNOT.kanto, kävellessä pohjana kavely – pilotissa testattava, kirjataan riskiksi) ja laskee ja nostaa sen näkyvästi (lähikuvassa tai leikkauksessa). Ravistus = kahden käden keinutus, ja kuvakehys seuraa liikettä. Käsihetkiä vähintään 4–6 (esim. tulo pysäkille kantaen, nosto ja ravistus, lasku penkille, kuula sylissä J17). Kuulan koko pysyy 25 cm (tyyliopas §3).
+3. Hänen ruumiinsa on kuulan ulkopuolella, kun kamera on kuulassa: ulkokuvissa hän on penkin luona katsomassa kuulaa (myös rajauksen ulkopuolella, jolloin hänen kasvonsa heijastuvat lasissa). Kuulan sisällä on "hän sellaisena kuin voisi olla". J2:een 1–2 s huomaamisen hetki: hän tulee kuvaan, pysähtyy, katsoo ympärilleen kelluvaan kimalteeseen (esim. hiutale laskeutuu kämmenelle, TOIMINNOT.kammen). J7:stä alkaen hänen oma maailmansa on kuula, ja hän on sen sisällä.
+4. Kimalle: 1500–2500 hiutaletta kuvassa (viitteen taso); F3 poistetaan. Ravistajia on kolme lajia: hänen kätensä (R1, R9 ja muut käsihetket), maailma (rekan jyrinä, joutsen lasiin) ja hänen oman maailmansa ravistuminen (R7, R12). Huudot eivät ole ravistuksia: voimahuuto huipussa säröttää lasin (S1 177,2, S2 604,7, S3 685,2), ilohuuto harjulla (R2) ei kosketa lasia, maa vastaa kaikuna (lintuparvi, väreily).
+5. "Pumppu pysähtyy" vs. "asettuu": jäätyminen ilmaan ja asettuminen pohjalle erotetaan; täysi asettuminen vain J12.
+6. Taitteet 8, 20 ja 21: näkyvä ravistuksen jälki (jyrinä tai virtauksen alku) ennen leikkausta; suora leikkaus on sallittu toistuvissa sisäänmenoissa (katsoja on oppinut), tyylioppaan §10 koskee lasin ylitystä silloin kun se tehdään.
+7. Valo: J8–J10 päävalo kuu pilven takana (kriitikon aiempi päätös 7). Kuulat eivät hehku omaa valoa ulkoa nähtynä (tyyliopas §3): kuulan valon muutos tulee ulkoisesta valosta (lamppu, rekan keila). Jalusta tummaa puuta.
+8. Sisämaailmat ovat täysikokoisia (hän 1,8 m), ja taustakangas on kaukana; pienoismaailman tuntu tulee kimalteesta, lasin kaaresta ja taittumasta, kupuvalosta ja nesteen sumusta. Kerrokset ja parallaksi kuten tyylioppaassa.
+9. Datasidonnat: taite 8 cueen harmonia_vaihto_039 161,87 tai tahtiin 162,76; taite 24: kuula 3 särkyy iskulla 685,19 ja taivaan lasi pyyhkäisyssä 685,89; korjaa kriitikon luettelemat pienet aikavirheet.
+
+### Tuottajan vastaukset ohjaajan avoimiin kysymyksiin (luonnos 5)
+- Penkki hyväksytään: kuulat 2 ja 3 odottavat pysäkin penkillä, ja rekan valokeila paljastaa ne (J4).
+- Kanto kävellen on rigiriski: pilotissa testataan; jos ei läpäise, kävely leikataan ennen pysähtymistä (varasuunnitelma kirjattu).
+- J10 (vanha K11): päävalo on katulamppu tyylioppaan §3 mukaan (tyyliopas voittaa); kuu on päävalo J8–J9:ssä.
+- Oman maailman ravistaja pysyy tuntemattomana (ei jättiläiskättä): maailma ravistuu.
+
+## Kierros 5 (luonnos 5): EI VALMIS, ei vakavia
+Koneellinen tarkistus: 171 cue-id:tä, kaikki datassa, 20/20 jaksorajaa. Löydökset tekstitasolla: väärä kuula 614,9:ssä, tuottajan vastaukset viemättä tekstiin, J2:n huomaamisen ajoitus liian tiukka, käsiliikkeitä alle 0,8 s, aikaristiriitoja (taite 24, R5, taitteet 18, 20, 21, 27). Korjattu luonnokseen 6.
+
+## Kierros 6 (luonnos 6): VALMIS NIKOLLE
+Viisi korjausta täyttyneet; 202 cue-viittausta, 0 puuttuvaa. Pienet jäänteet (taite 6, H2, taite 20/h2, H5, F3, J14/J15, A6, J7, F21, kaksi data-aikaa) korjattu luonnokseen 6.1 ilman uutta suunnittelua.
