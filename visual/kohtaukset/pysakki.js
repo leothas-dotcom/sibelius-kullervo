@@ -387,7 +387,7 @@ function piirra(K, t, S, V) {
       x: X, y: Y, r: rr, t, S, nimi: 'kasissa',
       sisa: (x2) => harju.piirraKuvaan(x2, t, 1920, 1080, S, { x: 960, y: 560, zoom: 1, esine: true }), sisaKeski: [960, 600], sisaSade: 560,
       tausta: kuulaTausta, taustaKeski: [960, 540], taustaSade: 900, taustaAlfa: 0.35,
-      kimalle: { ...AINEET.harju, mittakaava: 0.5 * 1080 / (2 * rr), siemen: 3, kasa: { x: X, y: Y + rr * 0.72, rx: rr * 0.55, ry: rr * 0.16 }, asettunut: 1.6 },
+      kimalle: { ...AINEET.harju, mittakaava: 0.91, siemen: 3, kasa: { x: X, y: Y + rr * 0.72, rx: rr * 0.55, ry: rr * 0.16 }, asettunut: 1.6 },
       valo: [-0.6, -0.8], valoVari: '#EAF2FF', ymparisto: '#5A78A8', marka: 1, laatu: rr > 90 ? 1.2 : rr > 30 ? 0.8 : 0.55,
     });
     K.hahmo(c, {
@@ -550,7 +550,7 @@ function ulkoKuva(t) {                      // pysäkin oma ulompi maailma ILMAN
     const lx = 0.22 * w, ly = 0.16 * h;
     c.save(); c.globalCompositeOperation = 'screen';
     const kg = c.createLinearGradient(0, ly, 0, h * 0.8); kg.addColorStop(0, 'rgba(170,200,255,0.30)'); kg.addColorStop(1, 'rgba(170,200,255,0.03)');
-    c.fillStyle = kg; c.beginPath(); c.moveTo(lx - 30, ly + 10); c.lineTo(lx + 30, ly + 10); c.lineTo(lx + 0.34 * w, h * 0.8); c.lineTo(lx - 0.34 * w, h * 0.8); c.closePath(); c.fill();
+    c.filter = 'blur(26px)'; c.fillStyle = kg; c.beginPath(); c.moveTo(lx - 30, ly + 10); c.lineTo(lx + 30, ly + 10); c.lineTo(lx + 0.34 * w, h * 0.8); c.lineTo(lx - 0.34 * w, h * 0.8); c.closePath(); c.fill(); c.filter = 'none';
     c.restore();
     c.save(); c.globalCompositeOperation = 'screen'; c.lineCap = 'round'; c.strokeStyle = '#DCE9FF';
     for (let i = 0; i < 260; i++) {                         // sade suoraan alas (pallon läpi ylösalaisin: nousee ylöspäin)
@@ -559,7 +559,7 @@ function ulkoKuva(t) {                      // pysäkin oma ulompi maailma ILMAN
       c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 36); c.stroke();
     }
     c.restore();
-    c.fillStyle = '#2A3850'; c.beginPath(); c.moveTo(0.34 * w, h); c.lineTo(0.66 * w, h); c.lineTo(0.53 * w, 0.6 * h); c.lineTo(0.47 * w, 0.6 * h); c.closePath(); c.fill();
+    c.filter = 'blur(30px)'; c.fillStyle = '#243448'; c.beginPath(); c.moveTo(0.34 * w, h); c.lineTo(0.66 * w, h); c.lineTo(0.53 * w, 0.6 * h); c.lineTo(0.47 * w, 0.6 * h); c.closePath(); c.fill(); c.filter = 'none';
     c.save(); c.globalCompositeOperation = 'screen';
     [[170, 0.25], [90, 0.4]].forEach(([r, a]) => { c.globalAlpha = a; c.fillStyle = '#D6E6FF'; c.beginPath(); c.arc(lx, ly, r, 0, PI2); c.fill(); });
     c.restore();
@@ -584,7 +584,7 @@ function lahikuva(K, t, S, V) {
   // kuulan kohde ruudulla; nosto ja keinutus seurataan (kuvakehys seuraa 0,8)
   const seuranta = 0.8;
   const dBy = (h - 1) * 0.6 + ny, dBx = (h - 1) * 0.2;                                           // kuulan siirtymä rigin yksiköissä viitteeseen (h = 1, ny = 0)
-  const kuvaY = lerp(alku ? 560 : 530, 540, zoomT), kuvaX = 960;
+  const kuvaY = lerp(alku ? 560 : 380, 540, zoomT), kuvaX = 960;
   const ph = V.vaihe(t);
   const pohja = alku ? kavely(ph) : ASENNOT.seisoo;
   const KUULA_DX = alku ? 0.1375 : 0.0868, KUULA_DY = alku ? -0.6977 : -0.7194;                                                    // kuulan keskipiste jalkapisteestä hahmon korkeuksina (kalibroitu)
@@ -601,8 +601,8 @@ function lahikuva(K, t, S, V) {
     if (t >= V.tO4) {
       const eroaa = t >= V.tO5;
       const vaarist = lerp(0.6, 1, smooth(V.tO4, V.tVesi, t)) * (1 - 0.35 * smooth(V.tVesi + 0.1, V.tO5, t));
-      const kim = { ...AINEET.harju, siemen: 7, ravistukset: V.RAV, valo: [-0.6, -0.8] };
-      if (!eroaa) lasinPinta(c, { t, S, sisa: sisaR, ulko, viiva: smooth(V.tVesi - 0.1, V.tVesi + 0.1, t), vaarist, kimalle: kim });
+      const kim = { ...AINEET.harju, maara: 8500, mittakaava: 0.8, siemen: 7, ravistukset: V.RAV, valo: [-0.6, -0.8] };
+      if (!eroaa) lasinO4(c, { t, S, sisa: sisaR, ulko, viiva: smooth(V.tVesi - 0.1, V.tVesi + 0.1, t), vaarist, kimalle: kim, tVesi: V.tVesi });
       else { neste(c, { sisa: sisaR, avaa: smooth(V.tO5, V.tO5 + 0.2, t) }); kimalle(c, { t, S, ...kim, alue: [0, 0, W, HH] }); }
       return;
     }
@@ -642,12 +642,12 @@ function lahikuva(K, t, S, V) {
         if (location.search.includes('kalib')) console.log('KUULA', t.toFixed(2), X.toFixed(1), Y.toFixed(1), rr.toFixed(1));
         pallo(cc, {
           x: X, y: Y, r: rr, t, S, nimi: 'kasissa',
-          sisa, sisaKeski: [960, 600], sisaSade: 560, tausta: kuulaTausta2(ulko), taustaKeski: [960, 540], taustaSade: 900, taustaAlfa: 0.45,
-          kimalle: { ...AINEET.harju, mittakaava: 0.5 * 1080 / (2 * rr), siemen: 3, kasa: { x: X - rr * 0.1, y: Y + (alku ? 0.5 : 0.72) * rr, rx: rr * 0.5, ry: rr * 0.15 }, asettunut: asetettu, ravistukset: V.RAV, valo: [-0.6, -0.8] },
-          valo: [-0.6, -0.8], valoVari: '#EAF2FF', ymparisto: '#5A78A8', marka: 1, kasvot, laatu: rr > 250 ? 1.3 : 1.0,
+          sisa, sisaKeski: [960, 600], sisaSade: 560, tausta: kuulaTausta2(ulko), taustaKeski: [960, 540], taustaSade: 900, taustaAlfa: alku ? 0.6 : lerp(0.75, 0.95, zoomT),
+          kimalle: { ...AINEET.harju, mittakaava: 0.91, siemen: 3, kasa: { x: X - (alku ? 0.3 : 0.1) * rr, y: Y + (alku ? 0.45 : 0.72) * rr, rx: rr * (alku ? 0.45 : 0.5), ry: rr * (alku ? 0.2 : 0.15) }, asettunut: asetettu, ravistukset: V.RAV, valo: [-0.6, -0.8] },
+          valo: [-0.6, -0.8], valoVari: '#EAF2FF', ymparisto: '#8FB0E0', rengas: 1.5, marka: 1, kasvot, laatu: rr > 250 ? 1.3 : 1.0,
         });
         if (valahdys > 0.01) {                                                                   // yksi hiutale välähtää pohjakasassa (ensimmäinen kimallus)
-          const fxp = X - rr * 0.2, fyp = Y + rr * 0.52;
+          const fxp = X - rr * 0.3, fyp = Y + rr * 0.45;
           cc.save(); cc.beginPath(); cc.arc(X, Y, rr, 0, PI2); cc.clip(); cc.globalCompositeOperation = 'lighter';
           const gg = cc.createRadialGradient(fxp, fyp, 0, fxp, fyp, rr * 0.2 * valahdys + 2);
           gg.addColorStop(0, `rgba(255,248,215,${0.95 * valahdys})`); gg.addColorStop(1, 'rgba(255,240,190,0)');
@@ -678,3 +678,58 @@ function lahikuva(K, t, S, V) {
 }
 
 function kuulaTausta2(ulko) { return ulko; }
+
+// O4: lasin pinta. lasinPinta() + vesiviivan lähellä kuva venyy viivan molemmin puolin (vääristymä huipussa), lasin pinnalla pisaroita ja valumaa,
+// sadeviirut venyvät viivaa kohti (ylhäällä) ja muuttuvat sen alla hiutaleiksi (kimalle, sama tiheys kuin myrskyssä).
+function lasinPuskuri(c, piirra) {
+  const W = c.canvas.width, H = c.canvas.height;
+  if (!lasinPuskuri.b || lasinPuskuri.b.width !== W || lasinPuskuri.b.height !== H) lasinPuskuri.b = new OffscreenCanvas(W, H);
+  const b = lasinPuskuri.b.getContext('2d');
+  b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.filter = 'none'; b.clearRect(0, 0, W, H);
+  b.setTransform(c.getTransform()); piirra(b); b.setTransform(1, 0, 0, 1, 0, 0);
+  return lasinPuskuri.b;
+}
+function lasinO4(c, o) {
+  const { t, viiva, vaarist, tVesi } = o, W = 1920, H = 1080, m = c.getTransform();
+  const yv = (x) => H * (1 - viiva) + (14 * Math.sin(x * 0.006 + t * 3.1) + 6 * Math.sin(x * 0.017 - t * 5.3));
+  const buf = lasinPuskuri(c, (b) => lasinPinta(b, o));
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(buf, 0, 0); c.restore();
+  const tulo = smooth(0.45, 0.0, Math.abs(t - tVesi));                      // venytys huipussa vesiviivan hetkellä
+  const KS = 6, D = 130, N = 18, k = (v) => m.a * v;                       // viipaleen leveys, venytysalue (px), kaistoja per puoli
+  if (tulo > 0.01 && viiva > 0.02 && viiva < 0.98) {
+    const kerroin = 1.25 + 0.4 * vaarist * tulo;                             // lähdealue kutistetaan: kuva venyy viivan ympärillä
+    for (let x = 0; x < W; x += KS) {
+      const y0 = yv(x + KS / 2);
+      for (const sg of [-1, 1]) {
+        for (let i = 0; i < N; i++) {
+          const d0 = D * i / N, d1 = D * (i + 1) / N;                        // kohdealue (etäisyys viivasta)
+          const s0 = D * Math.pow(d0 / D, kerroin), s1 = D * Math.pow(d1 / D, kerroin);   // lähde: viivan lähellä kutistunut
+          const sy = sg < 0 ? y0 - s1 : y0 + s0, dy = sg < 0 ? y0 - d1 : y0 + d0;
+          c.globalAlpha = smooth(0, 0.3, (D - d0) / D);              // sulautuu reunoilla
+          c.drawImage(buf, k(x) + m.e, k(sy) + m.f, k(KS), Math.max(1, k(s1 - s0)), x, dy, KS + 0.5, d1 - d0 + 0.5);
+        }
+      }
+    }
+    c.globalAlpha = 1;
+  }
+  // sadeviirut venyvät viivaa kohti (ylhäällä)
+  c.save(); c.lineCap = 'round'; c.globalCompositeOperation = 'screen'; c.strokeStyle = '#DCE9FF';
+  for (let i = 0; i < 150; i++) {
+    const x = hash(i * 2.9 + 1) * W, yl = yv(x), ph = (hash(i * 4.1) + t * (1.4 + hash(i * 6.2))) % 1, y = ph * yl;
+    const yak = smooth(0, 1, y / yl), len = 20 + 190 * yak * yak;
+    c.globalAlpha = 0.5 * (1 - 0.6 * yak) * tulo + 0.1; c.lineWidth = 1.5 + 3 * yak;
+    const y1 = Math.min(y + len, yl - 2); if (y1 <= y) continue;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x, y1); c.stroke();
+  }
+  c.restore();
+  // lasin pinnalla pisaroita ja valumaa (sama pinta kuin pallon pisarat, suurennettuna)
+  c.save();
+  for (let i = 0; i < 46; i++) {
+    const px = hash(i * 3.7 + 2) * W, py0 = hash(i * 5.9 + 4) * H, valu = ((0.02 + 0.05 * hash(i * 8.1)) * (t - tVesi + 1.2) * 400) % 160, py = py0 + valu, pr = 5 + 20 * Math.pow(hash(i * 1.3), 2);
+    c.globalAlpha = 0.2; c.fillStyle = '#9FB8DC'; c.beginPath(); c.moveTo(px - pr * 0.28, py); c.lineTo(px + pr * 0.28, py); c.lineTo(px, py - valu - pr); c.closePath(); c.fill();
+    c.globalAlpha = 0.5; c.strokeStyle = '#0A1220'; c.lineWidth = Math.max(1, pr * 0.18); c.beginPath(); c.arc(px, py, pr, 0.25, 2.9); c.stroke();
+    c.globalAlpha = 0.85; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(px - pr * 0.4, py - pr * 0.4, Math.max(1.5, pr * 0.22), 0, PI2); c.fill();
+    c.globalAlpha = 0.14; c.fillStyle = '#C8DCFF'; c.beginPath(); c.arc(px, py, pr, 0, PI2); c.fill();
+  }
+  c.restore();
+}
