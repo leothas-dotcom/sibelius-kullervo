@@ -1,5 +1,8 @@
 # Käsikirjoitus: Kullervo 2027 – Lasikuula (versio 4, 17.12.2026, SITOVA)
 
+> **Huom. 17.12.2026 ilta (tuottaja):** tämä versio 4 on korvautumassa. Niko hylkäsi lasin kaaren sisäkuvissa ja taivaalla (19.53–19.54): maailmat ovat sisäkkäin ja kuplan reuna näkyy vain siirtymissä (tyyliopas §2.3, sitova). Uusi kokonaiskuva ja siirtymät: `runs/pallo/storyboard.md` (luonnos 7.x). Ristiriidassa voittaa tyyliopas §2.3. Tämä tiedosto kirjoitetaan uudelleen, kun Niko hyväksyy luonnoksen.
+
+
 Jean Sibelius: Kullervo op. 7, I osa (Johdanto), 12 min 54 s. Korvaa version 3 (postikortit, `docs/hylatyt/kasikirjoitus_v3_postikortit.md`).
 Pohja:
 - Nikon sanat sanatarkasti: `docs/tuotanto.md` P78 jatkoineen.
