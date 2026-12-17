@@ -46,9 +46,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. "Postikortteja Suomesta" (Nikon suunnanmuutos 7.12., `tuotanto.md` P19): sisältö `docs/kasikirjoitus.md`, tyyli
-    `docs/visuaalinen_tyyli.md` versio 4 (moderni litteä julistekortti, 2,5D-kerrokset, moderni 2D-Kullervo). Aiemmat tyylit
-    (kudos, maalattu 3D-maailma, pohjoinen monumentti) EIVÄT ole voimassa. Säästetty punainen vain K19:ssä.
+14. "Kullervo 2027 – Lasikuula" (Nikon suunnanmuutos 17.12., `tuotanto.md` P78): sisältö `docs/kasikirjoitus.md` versio 4, tyyli `docs/visuaalinen_tyyli.md` versio 5. Aiemmat tyylit ja juonet (postikortit, kudos, maalattu 3D-maailma, pohjoinen monumentti) EIVÄT ole voimassa. Säästetty punainen vain K19:ssä.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
@@ -94,7 +92,7 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
    Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
-## F. Kohtausrakentajan ohje (kierros 3, Nikon palautteen P20–P23 jälkeen)
+## F. Kohtausrakentajan ohje (VANHENTUNUT 17.12.2026: koski postikorttiversiota; uusi ohje kirjoitetaan ennen pilottia. Sitovia ovat käsikirjoitus v4 ja tyyliopas v5.)
 Hyväksymiskriteeri on kohta 0 yllä. Lue lisäksi `docs/tuotanto.md`:n jaksot P20 ja P21 (Nikon palaute vedoksesta, sanatarkasti) ENNEN kuin teet mitään.
 
 Mitä muuttui:
