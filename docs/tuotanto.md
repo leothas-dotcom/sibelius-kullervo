@@ -2071,3 +2071,11 @@ Klo 13.38–13.39 (P78:n jatko, sanatarkasti):
 > "Ja teit siis saman mokan tässä kuin juonen kanssa. Otit vanhat, muutit uuteen?"
 
 **Tuottajan kirjaus:** kyllä, sama virhe: v4.1:n pallot olivat vanhan postikorttireitin paikat uudella nimellä. Pallot valitaan uudelleen Nikon sanatarkasta palautteesta (mikä toimii, mikä ei), uudesta teemasta (nostalgia, Kullervo 2027), tutkimuksesta (Kalevala 31–36) ja musiikin muodosta.
+
+Klo 13.39–13.40 (P78:n jatko, sanatarkasti):
+> "Katso se taustatutkimus, juoni. Mitkä maisemat ne vaatii?"
+> "Ei. Osa kaksi on kullervon nuoruus. Tämä on osa 1. ESITTELY"
+> "EI KEHTOJA!!! MITÄ VITTUA"
+> "SIIS MIETI NYT MITKÄ KOHTAUKSET SAATANA TULEE. KATSO TAUSTATUTKIMUS"
+
+**Tuottajan kirjaus:** I osa on Johdanto eli esittely: luonnekuva, ei juoni (Layton, Grimley, Johnson; kuunteluopas §1, §7). Sibeliuksen II osa kattaa runot 31–33 (Kullervon nuoruus), III ja V runot 35–36. Siksi I osassa ei kuvata Kalevalan tapahtumia: ei kehtoa, tynnyriä, roviota, tammea, kaskea, aitaa eikä kotiinpaluuta ja kylmää hiillosta. Säkeistä käytetään vain niitä, jotka kertovat, millainen hän on (34: "En tieä tekijätäni", "loit kuin lokkien sekahan, karille meren kajavan", "Enkä sinnes suohon sorru", "kangas vastahan kajahti"; 31: "lienen mies viien veroinen"; 32: "hivus keltainen"). Kohtaukset johdetaan teemakirjan teemoista 0–9 ja sonaattimuodosta.
