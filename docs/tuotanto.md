@@ -2092,3 +2092,8 @@ Klo 13.47 (toinen viesti, sanatarkasti):
 > "Ja näiden pitää tietysti mennä musiikin taitteiden mukaan, kohtausten ja musiikin pitää kohdata täydellisesti, niin että syntyy yhtenäinen tarina"
 
 **Tuottajan kirjaus:** kohtaukset rakennetaan mitattujen jaksojen (`annotations/ankkurit_kullervo1.json`, 20 jaksoa) rajoille; alkuruutu on alun jousijakso 0,0–7,1 s ennen pääteemaa (`paateema_0`). Lasikuula v6 (`runs/pallo/brief.md`): neljä kuulaa (kesäharju, sauna, tunturi ja hänen oma maailmansa, pysäkki).
+
+Klo 13.50 (P78:n jatko, sanatarkasti; kysymykseen "laitetaanko alkuruutuun teksti"):
+> "Alkuruutuun teksti"
+
+**Tuottajan kirjaus:** alkuruutu (0,0–7,1 s) saa tekstin: "Jean Sibelius · Kullervo op. 7 · I". Se on elokuvan ainoa teksti. Seuraavaksi ohjaaja tekee kuvakäsikirjoituksen Lasikuula v6:n pohjalta, ja tuore kriitikko tarkistaa sen.

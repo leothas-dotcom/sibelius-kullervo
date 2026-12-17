@@ -1,6 +1,6 @@
 # Kullervo 2027 – Lasikuula: konsepti (tuottaja 17.12.2026, versio 6; ei vielä sido)
 
-Korvaa versiot 1–4.1 (gitissä). I osa on esittely: Kullervon luonnekuva, ei Kalevalan tapahtumia (P78, 13.40). Kohtaukset tulevat teemakirjan teemoista 0–9 ja sonaattimuodosta (`docs/kuunteluopas.md` §7–§8). Kalevalasta käytetään vain säkeitä, jotka kertovat, millainen hän on, kuvina eikä tekstinä. Ulkoasu tulee tyylioppaasta (versio 5 kirjoitetaan tämän jälkeen). Kuvassa ei ole tekstiä. Hän ei pidä mitään kädessään.
+Korvaa versiot 1–4.1 (gitissä). I osa on esittely: Kullervon luonnekuva, ei Kalevalan tapahtumia (P78, 13.40). Kohtaukset tulevat teemakirjan teemoista 0–9 ja sonaattimuodosta (`docs/kuunteluopas.md` §7–§8). Kalevalasta käytetään vain säkeitä, jotka kertovat, millainen hän on, kuvina eikä tekstinä. Ulkoasu tulee tyylioppaasta (versio 5 kirjoitetaan tämän jälkeen). Kuvassa ei ole tekstiä, paitsi alkuruudussa: "Jean Sibelius · Kullervo op. 7 · I" (Niko 13.50). Hän ei pidä mitään kädessään.
 
 ## Tarina
 Vuonna 2027 yksinäinen nuori mies odottaa sateisella maantien pysäkillä bussia, joka ei tule. Pysäkin takana on suljettu matkamuistomyymälä. Sen valaistussa ikkunassa on hyllyllä kolme lasikuulaa, joissa Suomi on täydellinen.
@@ -36,7 +36,7 @@ Ulkona on aina sama paikka: pysäkki sateessa ja myymälän ikkuna, jonka hyllyl
 ## Kohtaukset musiikin mitattujen jaksojen mukaan
 | aika | mitattu jakso (`ankkurit_kullervo1.json`) | musiikki | missä | mitä tapahtuu |
 |---|---|---|---|---|
-| 0:00,0–0:07,1 | alku (alkuosa) | matalat jouset, teema 0 | ulkona | **alkuruutu:** myymälän valaistu ikkuna sateessa, hyllyllä kolme kuulaa; vain sade liikkuu |
+| 0:00,0–0:07,1 | alku (alkuosa) | matalat jouset, teema 0 | ulkona | **alkuruutu:** myymälän valaistu ikkuna sateessa, hyllyllä kolme kuulaa; vain sade liikkuu; teksti "Jean Sibelius · Kullervo op. 7 · I" |
 | 0:07,1–0:29,6 | alku, `paateema_0` → fermaatti | pääteema klarinetilla pp, paisuu | ulkona | hän kävelee sateessa pysäkille (teema 1); pää painuu, leuka nousee, katse laskee; fermaatissa hän pysähtyy ikkunan eteen ja katsoo kuulaa |
 | 0:29,6–1:12,0 | paateema | jouset ottavat teeman, eteenpäin kantava | sisällä: kesäharju | taite fermaatin jälkeisessä iskussa: lasin läpi sisään; hän pyöräilee harjulla, ilo, maa vastaa kaikuna |
 | 1:12,0–1:28,9 | siirtyma1 | nousu ja äkillinen romahdus | kesäharju → ulos | vauhti kiihtyy, hile pyörii; romahduksessa (1:28,9) leikkaus ulos pysäkille |
