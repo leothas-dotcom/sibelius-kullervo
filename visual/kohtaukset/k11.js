@@ -422,6 +422,11 @@ function piirra(K, t, S, V) {
   const Df = 1.12, Db = 1.19, P3 = (X, Y, D) => K.p3(X, Y, D), pt = (v) => [v[0], v[1]];
   K.maailma(PENKKI.D, (c) => {   // penkki: istuinlaudan yläpinta ja selkänoja ennen häntä (hän istuu laudalla D 1.15, lauta D 1.12..1.19, päättyy hänen polviensa kohdalle)
     const y = PENKKI.y;
+    { // penkin varjo maahan lampun suunnasta: istuinlauta (kaistale) ja jalat; alkaa jalkojen tyvestä, haalenee pehmeästi (sade, märkä maa)
+      const dl = PENKKI.x0 - LX, reach = clamp(dl * y / (LY - y), -400, 400), a0 = P3(PENKKI.x0, 0, Db), a1 = P3(PENKKI.x1, 0, Db), b0 = P3(PENKKI.x0 + reach, 0, Df), b1 = P3(PENKKI.x1 + reach, 0, Df);
+      c.save(); c.globalAlpha = 0.2 * lampKirk; c.fillStyle = 'rgb(16,20,24)'; c.beginPath(); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.lineTo(b1[0], b1[1] + 3); c.lineTo(b0[0], b0[1] + 3); c.closePath(); c.fill(); c.restore();
+      for (const X of [PENKKI.x0 + 15, PENKKI.x1 - 15]) varjoSliver(c, X, y, 9, Df, 0.3);
+    }
     quad(c, [P3(PENKKI.x0, y, Df), P3(PENKKI.x1, y, Df), P3(PENKKI.x1, y, Db), P3(PENKKI.x0, y, Db)].map(pt), '#565C63');            // istuinlaudan yläpinta
     for (const X of [PENKKI.x1 - 15]) { const a = P3(X - 5, y - 9, Db - 0.01), b = P3(X + 5, 0, Db - 0.01); c.fillStyle = P.runko; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
     const q = (a2, b2, c2, d2, vari) => { const p = (X, Y) => P3(X, Y, Db); quad(c, [p(a2, b2), p(c2, b2), p(c2, d2), p(a2, d2)].map(pt), vari); };
@@ -455,7 +460,7 @@ function piirra(K, t, S, V) {
     const dl = h.X - LX;
     const heittoX = clamp(dl / (LY - HK * 0.8), -1.3, 1.3) * (1 - gustBus0 * 0.8) - 0.5 * gustBus0 * bAlfa;
     const valossa = smooth(ROOSTE - 20, ROOSTE + 50, h.X);   // katon alla lampun valo ei yllä: vain pehmeä kosketusvarjo
-    K.valo.heitto = [heittoX, 0.07];
+    K.valo.heitto = [heittoX, 0.16];   // lamppu on hahmon takana (D 1.12): varjo lankeaa sivulle ja hieman kameraa kohti
     { // hahmon valo X:n funktiona: keilassa lämmin + reunavalo lampun puolelle; ulkona tumma viileä yö; katon alla tumma mutta kasvot luettavat
       const kei = (1 - smooth(200, 650, Math.abs(h.X - (LX - 20)))) * valossa, katto = (1 - valossa) * smooth(KATOS.x0 - 60, KATOS.x0 + 20, h.X);
       const mix = (a, b, u) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], u)).toString(16).padStart(2, '0')).join(''); };
@@ -469,7 +474,7 @@ function piirra(K, t, S, V) {
     // pää johtaa katseen: valoihin (oikealle, olan yli) matala_askel_018 -> nousu, seuraa autoa aksentti_A_033 ympäri; vartalo ei käänny (suunta aina h.suunta)
     { const kB = as.kaanto ?? 0.62, valoihin = smooth(V.tM, V.tMs + 0.5, t), seuraa = smooth(V.tBus - 1.3, V.tBus + 0.9, t);
       as.kaanto = lerp(lerp(kB, -0.3, valoihin), kB, seuraa); }
-    K.hahmo(c, { x, y, korkeus: HK / h.D, suunta: h.suunta, asento: as, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: lerp(0.1, 0.4, valossa), varjoPituus: lerp(0.3, 1, valossa) });
+    K.hahmo(c, { x, y, korkeus: HK / h.D, suunta: h.suunta, asento: as, tuuli: w(0), tuuliHelma: w(0.55), tuuliTukka: w(0.2), varjoAlfa: lerp(0.4, 0.5, valossa), varjoPituus: lerp(0.55, 1, valossa) });   // katon alla: märän tien ja katon heijastama pehmeä valo, lampun suunta; varjo alkaa jaloista
   });
 
   // ---- räntä katoksen edessä (keskitaso), auton valon pyyhkäisy hänen ja katoksen ylitse ----
@@ -495,6 +500,7 @@ function piirra(K, t, S, V) {
     { const w = 14; const a = K.p3(KATOS.x1, 0, KATOS.etu), reach = clamp((KATOS.x1 - LX) * KATOS.kork / (LY - KATOS.kork), -1200, 1200), b = K.p3(KATOS.x1 + reach, 0, KATOS.etu);
       const gr = c.createLinearGradient(a[0], 0, b[0], 0); gr.addColorStop(0, 'rgba(18,22,26,0.5)'); gr.addColorStop(1, 'rgba(18,22,26,0)'); c.fillStyle = gr; c.fillRect(Math.min(a[0], b[0]), a[1] - 1, Math.abs(b[0] - a[0]), 3 * a[2] + 1); }
     varjoSliver(c, LAMPPU.X, LAMPPU.kork * 0.9, 9, LAMPPU.D, 0.4);
+    varjoSliver(c, KATOS.x0, KATOS.kork, 14, KATOS.etu, 0.32); varjoSliver(c, KATOS.x1 + 240, 330, 5, KATOS.etu, 0.3);   // katoksen vasen tolppa ja pysäkkikyltin tolppa: varjo lampusta poispäin, tyvestä alkaen
     c.restore();
     quad(c, [p(KATOS.x0 - 20, KATOS.kork, KATOS.etu - 0.01), p(KATOS.x1 + 20, KATOS.kork, KATOS.etu - 0.01), p(KATOS.x1 + 20, KATOS.kork + 30, KATOS.etu - 0.01), p(KATOS.x0 - 20, KATOS.kork + 30, KATOS.etu - 0.01)], P.runko);
     for (const X of [KATOS.x0, KATOS.x1]) quad(c, [p(X - 7, 0, KATOS.etu), p(X + 7, 0, KATOS.etu), p(X + 7, KATOS.kork, KATOS.etu), p(X - 7, KATOS.kork, KATOS.etu)], P.runko);

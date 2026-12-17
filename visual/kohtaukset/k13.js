@@ -265,7 +265,7 @@ function maanVarjo(c, K, o) {
     (s) => piirraKeho(s, { x: o.x, y: o.y, korkeus: HK, suunta: -1, asento: o.as, tuuli: o.tuuli, tuuliHelma: o.tuuliHelma, tuuliTukka: o.tuuliTukka, maa: false, siluetti: '#000' }));
   const sx = Math.abs(K.valo.heitto[0] * o.pit), xa = o.x - 1.2 * HK, xb = o.x + 1.2 * HK + sx * 1.3 * HK, ST = 3;
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply';
-  const d0 = Math.max(0, Math.floor(m.a * xa + m.e)), d1 = Math.min(W, Math.ceil(m.a * xb + m.e));
+  const dA = m.a * xa + m.e, dB = m.a * xb + m.e, d0 = Math.max(0, Math.floor(Math.min(dA, dB))), d1 = Math.min(W, Math.ceil(Math.max(dA, dB)));   // m.a voi olla negatiivinen (peilattu maailma): järjestä rajat
   for (let xd = d0; xd < d1; xd += ST) {
     const xw = (xd + ST / 2 - m.e) / m.a, dh = o.maa(xw) - o.jalka;
     c.drawImage(VARJOPUSKURI, xd, 0, Math.min(ST, W - xd), H, xd, -dh * m.d, Math.min(ST, W - xd), H);

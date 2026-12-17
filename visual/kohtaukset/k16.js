@@ -756,23 +756,41 @@ function piirraSisa(c, K, t, S, V, ia, tuli, mu) {
   if (!IC.h || IC.h.width !== W || IC.h.height !== Hh) IC.h = new OffscreenCanvas(W, Hh);
   const hg = IC.h.getContext('2d'), hm = g.getTransform();
   hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, W, Hh); hg.setTransform(hm);
-  K.hahmo(hg, { x: T.x, y: T.y, korkeus: HI, suunta: T.suunta ?? 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0.1 + 0.3 * warm });
+  K.hahmo(hg, { x: T.x, y: T.y, korkeus: HI, suunta: T.suunta ?? 1, asento: T.pose, tuuli: 0, tuuliHelma: 0, tuuliTukka: 0, varjoAlfa: 0 });   // varjo: alla oleva pistevalon projektio (seinä + lattia)
   { const q = [hm.a * MC[0] + hm.c * MC[1] + hm.e, hm.b * MC[0] + hm.d * MC[1] + hm.f], Lz = 300 * hm.a;
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-atop';
     const sh = hg.createLinearGradient(q[0], 0, q[0] - Lz, 0); sh.addColorStop(0, 'rgba(18,26,42,0)'); sh.addColorStop(1, `rgba(18,26,42,${0.3 + 0.35 * warm})`);
     hg.fillStyle = sh; hg.fillRect(0, 0, W, Hh);
     const wm = hg.createRadialGradient(q[0], q[1], 0, q[0], q[1], 420 * hm.a); wm.addColorStop(0, `rgba(255,170,90,${0.2 * warm + 0.3 * kv})`); wm.addColorStop(1, 'rgba(255,170,90,0)');
     hg.fillStyle = wm; hg.fillRect(0, 0, W, Hh); hg.globalCompositeOperation = 'source-over'; }
-  // hänen varjonsa seinälle (13b): lähde on pesän tuli hänen oikealla puolellaan, joten varjo lankeaa seinälle vasemmalle (suurempana, koska lähde on lähellä); vain kun tuli on syttynyt
-  { const aW = 0.4 * smooth(V.tRit + 0.2, V.tRit + 1.4, t) * clamp(kv / 0.5, 0, 1);
-    if (aW > 0.004) {
-      if (!IC.s || IC.s.width !== W || IC.s.height !== Hh) IC.s = new OffscreenCanvas(W, Hh);
-      const sg = IC.s.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.clearRect(0, 0, W, Hh); sg.drawImage(IC.h, 0, 0);
+  // hänen varjonsa (13b): piste­valo = pesän aukko MC (hänen oikealla puolellaan), seinä lattian takana (taso YW). Silhuetti projisoidaan kerroksittain
+  // (rivi = korkeus h maasta): h > h0 osuu seinään (skaala s, korkeus hL + (h - hL) s), h <= h0 osuu ensin LATTIAAN ja jatkuu seinän tyveen (skaala u = hL/(hL-h)).
+  // Siksi varjo alkaa täsmälleen kosketuskohdista (polvet, sääret, kengät h = 0 -> varjo samassa kohdassa) ja nousee lattiaa pitkin seinälle yhtenä muotona.
+  { const aW = 0.4 * smooth(V.tRit + 0.2, V.tRit + 1.4, t) * clamp(kv / 0.5, 0, 1), aF = 0.1 + 0.3 * warm;
+    const hL = T.y - MC[1], dF = Math.max(30, T.y - YW), dL = 3 * dF, s = dL / (dL - dF), h0 = hL * (1 - 1 / s);
+    if ((aW > 0.004 || aF > 0.004) && hL > 20) {
+      if (!IC.s || IC.s.width !== W || IC.s.height !== Hh) { IC.s = new OffscreenCanvas(W, Hh); IC.w = new OffscreenCanvas(W, Hh); }
+      const sg = IC.s.getContext('2d'), wg = IC.w.getContext('2d');
+      sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.clearRect(0, 0, W, Hh); sg.drawImage(IC.h, 0, 0);
       sg.globalCompositeOperation = 'source-in'; sg.fillStyle = 'rgb(12,18,30)'; sg.fillRect(0, 0, W, Hh); sg.globalCompositeOperation = 'source-over';
-      const fx = hm.a * T.x + hm.c * T.y + hm.e, fy = hm.b * T.x + hm.d * T.y + hm.f;
-      g.save(); g.beginPath(); g.rect(-800, -600, 3600, YW + 600); g.clip();                       // vain seinälle (lattialla heittoVarjo)
-      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = aW; g.translate(fx - 1.5 * HH * hm.a, fy - 0.12 * HH * hm.a); g.scale(1.22, 1.22); g.translate(-fx, -fy); g.drawImage(IC.s, 0, 0);
-      g.restore(); } }
+      wg.setTransform(1, 0, 0, 1, 0, 0); wg.globalCompositeOperation = 'source-over'; wg.clearRect(0, 0, W, Hh);
+      const A = hm.a, fx = hm.a * T.x + hm.c * T.y + hm.e, fy = hm.b * T.x + hm.d * T.y + hm.f, mcx = hm.a * MC[0] + hm.c * MC[1] + hm.e;
+      const yDev = (Yw) => hm.d * Yw + hm.f, ywD = yDev(YW);
+      const kuva = (h) => {                       // h (maailma) -> [ruudun y laitepikseleinä, vaakaskaala]
+        if (h > h0) { const Hs = hL + (h - hL) * s; return [yDev(YW - Hs), s]; }
+        const u = hL / (hL - h); return [yDev(YW + dL - (dL - dF) * u), u];
+      };
+      const r0 = Math.max(0, Math.floor(fy - 1.15 * HI * A)), r1 = Math.min(Hh, Math.ceil(fy + 0.04 * HI * A)), x0 = Math.max(0, Math.floor(fx - 0.9 * HI * A)), sw = Math.min(W, Math.ceil(fx + 0.9 * HI * A)) - x0;
+      for (let r = r0; r < r1; r++) {
+        const hb = Math.max(0, (fy - (r + 1)) / A), ht = Math.max(0, (fy - r) / A);   // rivin alareuna / yläreuna (korkeus maasta)
+        if (ht <= 0) continue;
+        const [yb, sb] = kuva(hb), [yt, st] = kuva(ht), sc = (sb + st) / 2, ya = Math.min(yb, yt), yz = Math.max(yb, yt) + 0.6;
+        wg.drawImage(IC.s, x0, r, sw, 1, mcx + (x0 - mcx) * sc, ya, sw * sc, yz - ya);
+      }
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
+      g.beginPath(); g.rect(0, 0, W, ywD); g.clip(); g.globalAlpha = aW; g.drawImage(IC.w, 0, 0); g.restore();                  // seinäosa
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+      g.beginPath(); g.rect(0, ywD, W, Hh - ywD); g.clip(); g.globalAlpha = aF; g.drawImage(IC.w, 0, 0); g.restore(); } }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(IC.h, 0, 0); g.restore();
   Object.assign(K.valo, v0);
   const suu = [T.x + kehoPos.suuKuva[0], T.y + kehoPos.suuKuva[1]];

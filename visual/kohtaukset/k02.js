@@ -401,6 +401,16 @@ function piirra(K, t, S, V) {
   K.maailma(PYORA_P.D, (c) => {
     const b = pyoraTieto(), po = { x: b.x, y: b.y, korkeus: Hh * b.k * PYORA_P.kerr, suunta: -1, vaihe: 0, osa: 'kaikki' };
     K.heittoVarjo(c, { x: b.x, y: b.y, leike: kansiLeikeEkr, kehys: [b.x - 5 * b.Hp, b.y - 5 * b.Hp, b.x + 5 * b.Hp, b.y] }, (s) => { piirraPyora(s, { ...po, siluetti: '#000' }); });
+    // renkaiden kosketuskohdat: pehmeä kapea tummentuma täsmälleen siinä, missä rengas koskee kantta (varjo alkaa kosketuksesta, ei irrallaan)
+    { const s = po.suunta === -1 ? -1 : 1, Hq = po.korkeus / 7.5;
+      c.save(); c.beginPath(); kansiLeikeEkr(c, K); c.clip(); c.globalCompositeOperation = 'multiply';
+      for (const wx of [PYORA.taka[0], PYORA.etu[0]]) {
+        const px = b.x + s * Hq * wx, rx = Hq * 0.75, ry = Hq * 0.11;
+        c.save(); c.translate(px, b.y + ry * 0.75); c.scale(1, ry / rx);
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, K.valo.varjo); g.addColorStop(0.5, K.valo.varjo); g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.globalAlpha = 0.5; c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, 2 * Math.PI); c.fill(); c.restore();
+      }
+      c.restore(); }
     pyoraVastavalossa(c, K, po);
   });
 
