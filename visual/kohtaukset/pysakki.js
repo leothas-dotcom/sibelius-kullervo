@@ -303,7 +303,7 @@ function kamera(t, S, V) {
 
 function piirra(K, t, S, V) {
   if (t < V.tIn || t >= V.tNosto) { lahikuva(K, t, S, V); return; }
-  const lOff = t >= V.tB4 ? 1150 : 0;                         // B004-B005: kadun toinen lamppu hänen kohdallaan (päävalo)
+  const lOff = t >= V.tB4 ? 1150 : (t >= V.tOut ? V.heroB(lerp(V.hyppy.alku, V.hyppy.loppu, 0.19)) + 0.18 * LAMP.R - 115 : 0);   // B003: valopiirin reuna on hänen kohdallaan teeman 1b hypyn kohdalla (11,2): hän astuu valoon                         // B004-B005: kadun toinen lamppu hänen kohdallaan (päävalo)
   LAMP.poleX = lOff; LAMP.headX = 115 + lOff;
   const P = (X, Y, D) => K.p3(X - 960, Y, D);
   const taso = V.taso(t);
@@ -410,11 +410,11 @@ function piirra(K, t, S, V) {
       const Xc = V.heroB(V.tPolku) + 330, pts = [];
       for (let i = 0; i < 40; i++) { const a2 = PI2 * i / 40, w2 = 1 + 0.12 * Math.sin(a2 * 3 + 1) + 0.08 * Math.sin(a2 * 7), q = P(Xc + 360 * w2 * Math.cos(a2), 0, 0.96 + 0.05 * w2 * Math.sin(a2)); pts.push(q); }
       const px = pts.map((q) => q[0]), py = pts.map((q) => q[1]), x0p = Math.min(...px), x1p = Math.max(...px), y0p = Math.min(...py), y1p = Math.max(...py);
-      c.save(); c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = '#04070E'; c.fill(); c.clip();
-      const tk = 0.55 + 0.45 * tahti, wg = c.createLinearGradient(x1p, 0, x0p, 0);                  // polku ikkunan puolelta (oikealta) hänen jalkojensa luo (vasemmalle)
-      wg.addColorStop(0, `rgba(255,190,90,${0.7 * tk})`); wg.addColorStop(0.55, `rgba(240,165,70,${0.4 * tk})`); wg.addColorStop(1, `rgba(220,140,60,${0.1 * tk})`);
-      c.globalCompositeOperation = 'lighter'; c.fillStyle = wg; c.filter = 'blur(7px)';
-      for (let i = 0; i < 6; i++) { const yy = lerp(y0p, y1p, (i + 0.5) / 6), h2 = (y1p - y0p) / 6 * (0.5 + 0.5 * hash(i * 2.1)), sh = (hash(i * 4.7) - 0.5) * (x1p - x0p) * 0.12; c.fillRect(x0p + (x1p - x0p) * 0.08 + sh, yy - h2 / 2, (x1p - x0p) * 0.86, h2); }
+      c.save(); c.filter = 'blur(2px)'; c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = '#02040A'; c.fill(); c.filter = 'none'; c.clip();
+      const tk = 0.55 + 0.45 * tahti, [fx] = P(V.heroB(V.tPolku) + 200, 0, 1.0);                       // valopolku: pystysuora keltainen viiru ikkunan peilikuvasta hänen jalkojensa luo
+      const vg = c.createLinearGradient(0, y0p, 0, y1p); vg.addColorStop(0, `rgba(255,205,110,${0.95 * tk})`); vg.addColorStop(0.6, `rgba(255,185,90,${0.6 * tk})`); vg.addColorStop(1, `rgba(235,150,60,${0.15 * tk})`);
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = vg; c.filter = 'blur(2px)';
+      for (let i = 0; i < 5; i++) { const w2 = 22 + 14 * hash(i * 3.7), dx = (hash(i * 9.1) - 0.5) * 40 * (i / 4), ya = lerp(y0p, y1p, i / 5), hh = (y1p - y0p) / 5 * (0.7 + 0.3 * hash(i * 5.3)); c.beginPath(); c.ellipse(fx + dx, ya + hh / 2, w2 / 2, hh / 2, 0, 0, PI2); c.fill(); }
       c.filter = 'none'; c.globalCompositeOperation = 'destination-out'; c.lineWidth = 3;
       for (let i = 0; i < 7; i++) {                                                                // sadepisaroiden renkaat katkovat polun
         const ph = (hash(i * 6.1) + t * (0.5 + 0.2 * hash(i * 3.3))) % 1, rx2 = (6 + 46 * ph) * (0.8 + 0.4 * hash(i)), cxp = lerp(x0p, x1p, 0.1 + 0.8 * hash(i * 8.3)), cyp = lerp(y0p, y1p, 0.2 + 0.6 * hash(i * 1.7));
@@ -450,7 +450,7 @@ function piirra(K, t, S, V) {
       }
     }
     const as = TOIMINNOT.kuulaKanto(1, { korkeus: 0.25, katse, pohja });
-    if (nousu > 0) { as.paa -= 22 * nousu; as.kaula -= 8 * nousu; as.ilme = { ...ILMEET.lepo, katseY: -0.6 * nousu, nyokkays: 0.05 - 0.4 * nousu }; }
+    if (nousu > 0) { as.paa -= 38 * nousu; as.kaula -= 14 * nousu; as.ilme = { ...ILMEET.lepo, katseY: -1.0 * nousu, nyokkays: 0.05 - 0.4 * nousu }; }
     if (kehoKaanto != null) as.kaanto = kehoKaanto;
     if (paaKaanto > 0) { as.kaanto = lerp(as.kaanto ?? 0.6, 0.86, paaKaanto); as.paa -= 6 * paaKaanto; as.ilme = { ...ILMEET.lepo, katseX: katseX }; }
     K.hahmo(c, {
