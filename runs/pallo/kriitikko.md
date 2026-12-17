@@ -31,3 +31,9 @@ Arvioitu: `runs/pallo/storyboard.md` (ohjaajan luonnos 1). Kriitikko: tuore agen
 # Kierros 2: tuore kriitikko tuottajan rungosta "Lasikuula" v1 (17.12.2026)
 Ydin: säkeet pitävät, mutta "alkunsa paikat" on väärä tulkinta (vesi, tuli ja puu ovat surmia, joista hän selvisi). Heikoin lenkki on halu ja syy: katsoja ei tiedä, miksi hän kulkee eikä miksi kylmä hiillos on menetys. K13→K14:n kovettumiselle ei ole syytä. Kylmää hiillosta ei ole pohjustettu. K19:n pitää olla suru ja puristus, ei isku (hahmot P2, P3; §9.4). "Ei nouse nuori heinä" on sisaren paikka (36), ei tupa. Vanhan juonen jäänteitä: keila (otsalamppu), "kuula näyttää tien" ainoana syynä. Ilman häntä -jaksoja on liian vähän. K15:n paluu kuuluu järvelle (K02-teema). Pysäkin hile-sade ja joutsenen muutos hileen takana puuttuivat. Kuulan rikkoutuminen on tarinallisesti oikea (31 "työnsä tuhmin turmelevi"; P3; teema 4).
 Tuottajan vastaus: runko v2 (`runs/pallo/brief.md`): halu on hileen takana hehkuva koti; tarve on malttaminen; K13 näyttää kodin selvänä; kertauksessa hän puskee sitä kohti, koska näki sen; K16 lämmin hiillos pohjustaa K18:n kylmän; K19 särkyy surun puristuksesta; heinä-säe ja otsalamppu pois; ilman häntä -jaksot listattu.
+
+## Kriitikon pysyvä tarkistuslista (lisätty Nikon 13.32-palautteen jälkeen)
+- Ei tekstiä kuvassa missään muodossa (kaiverrukset, kyltit, paikannimet, puhelimen tekstit, säkeet). Tyyliopas: "Ei muuta tekstiä." Niko 13.32: "NO EI MITÄÄN KAIVERRUKSIA."
+- Ei esineitä hänen kädessään (Niko 13.31: "Asioiden pitäminen kädessä ei yleisesti toimi"); ei §9.1:n kiellettyjä tekoja.
+- Ei vanhan juonen jäänteitä (postikortti, 6.12., kynttilät, katu, postiluukku, lapsi ikkunassa).
+- Jokaisessa kohtauksessa yleiskuva ilman häntä ennen kuin hän tekee jotain (Niko 13.31).

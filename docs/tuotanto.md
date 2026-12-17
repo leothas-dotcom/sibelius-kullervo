@@ -2040,3 +2040,16 @@ Klo 13.27 (P78:n jatko, sanatarkasti; Lasikuula v2:n jälkeen):
 > "Hyvä, mieti miten saataisiin näitä kalevalan säkeitä näihin palloihin konkreettisesti enemmän näkyviin. Ja haluan siis että katsojalle tulee KRISTALLIN (pun intented) SELVÄKSI millainen mies Kullervo on. Mikä hän on miehiään."
 
 **Tuottajan kirjaus:** Lasikuula v3 (`runs/pallo/brief.md`): jokaisessa kuulassa yksi Kalevalan säe kuvana ilman ihmistä, ja kohtauksessa hän tekee saman nykyajassa; jokaisessa kohtauksessa yksi hänen puolistaan. Säkeet tarkistettu Kalevalan tekstistä (Gutenberg #7000) runoista 31, 34 ja 36. Nikolle päätettäväksi: jalustaan kaiverrettu "En tieä tekijätäni / enkä tunne tuojoani" ja jalusta lumessa lopussa.
+
+Klo 13.31 (P78:n jatko, sanatarkasti; Lasikuula v3:n jälkeen):
+> "Mutta tosiaan haluan että Kullervo on moderni, ja sijoitettu 2027 maailmaan - eli tavallaan perinteisillä maisemilla moderni mies, modernin miehen ongelmat (Kullervo 2027). Tässä siis myös ristiriita, mikä monella varmaan on päällä? Asiat muuttuu, mutta mieli kaipaa vielä "nostalgiaa". Nämä lasipallothan ovat nostalgisoituja, usein idealisoituja hetkiä, missä kaikki on hyvin? Mitä jos siellä sitten ristiriidaksi muodostuu se että siellä ei olekaan kaikki hyvin? Miten se visualisoidaan? Ole luova - kaikki kuvankerronnan keinot käytössä - uudet värit, dramaattiset leikkaukset (tyylikkäästi), ja hahmon tunteet. En vielä nähnyt milloin kullervo EI ole kuvassa - eli tämä mielestäni puuttuu. Eli välillä tarvitaan yleiskuvaa, että katsojalle tulee selväksi missä ollaan, sitten mitä kullervo tekee? Miten se tuodaan esiin (muista sen rigin rajoitukset - eleet on nyt hiottu, mitkä toimi mitkä ei? Asioiden pitäminen kädessä ei yleisesti toimi, joten flagaan sen riskinä)"
+
+Klo 13.32 (P78:n jatko, sanatarkasti; ehdotuksesta kaivertaa säe kuulan jalustaan):
+> "NO EI MITÄÄN KAIVERRUKSIA. TÄMÄ OLISI PITÄNYT KRIITIKON JO TIETÄÄ!!!!"
+
+**Tuottajan kirjaus:** kuvassa ei ole tekstiä missään muodossa: ei kaiverruksia, kylttejä, matkamuistojen paikannimiä, puhelimen tekstejä eikä säkeitä. Säkeet näkyvät vain kuvina. Kielto oli jo tyylioppaassa ("Ei muuta tekstiä"); tuottaja ehdotti sitä silti, eikä kriitikko huomannut. Lisätty kriitikon tarkistuslistaan (`runs/pallo/kriitikko.md`).
+
+Klo 13.33 (P78:n jatko, sanatarkasti):
+> "KAIKKI TULEE TYYLIOPPAASTA. Et kai nyt suunnittele että se pallo jotenkin näkyy koko ajan? Ei tietenkään - sinun pitää miettiä miten mennään palloon, missä pallossa ollaan milloinkin, miten ne muuttuu ja mikä on Kullervon rooli. Ei sitä tarvitse nyt hieroa naamaan, älä aliarvioi katsojaa"
+
+**Tuottajan kirjaus:** pallo ei ole esine, jota näytetään joka kohtauksessa, eikä se ole hänen kädessään. Elokuva tapahtuu palloissa; lasi näkyy vain neljä kertaa. Ulkoasu (värit, muodot, valo) tulee tyylioppaasta (versio 5 kirjoitetaan), ei juonirungosta. Lasikuula v4 (`runs/pallo/brief.md`).

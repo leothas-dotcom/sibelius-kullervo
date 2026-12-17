@@ -1,51 +1,83 @@
-# Juoni: "Lasikuula" (tuottajan runko 17.12.2026, versio 3; ei vielä sido)
+# Juoni: "Kullervo 2027 – Lasikuula" (tuottajan runko 17.12.2026, versio 4; ei vielä sido)
 
-Korvaa versiot 1 ja 2 (gitissä). Pohja: Nikon P78 ja sen jatkot. Versio 3 vastaa Nikon 13.27-pyyntöön: Kalevalan säkeet konkreettisesti kuuliin, ja katsojalle kristallinkirkkaaksi, millainen mies Kullervo on. Kaikki säkeet on tarkistettu sanatarkasti Kalevalan tekstistä (Lönnrot 1849, Project Gutenberg #7000): runot 31, 34 ja 36; osa on myös `docs/tutkimus/sakeet.md`:ssä ja `hahmot.md` §2:ssa. Vanhasta juonesta ei ole mitään.
+Korvaa versiot 1–3 (gitissä). Pohja: Nikon P78 jatkoineen, erityisesti 13.31 (moderni mies 2027, nostalgia, "siellä ei olekaan kaikki hyvin", yleiskuvat, rigin rajat) ja 13.33 (pallo ei näy koko ajan; miten mennään palloon, missä pallossa ollaan, miten ne muuttuvat, mikä on Kullervon rooli; ei hierota naamaan). Säkeet on tarkistettu Kalevalan tekstistä (runot 31, 34, 36). Ulkoasu tulee tyylioppaasta (versio 5), ei tästä tiedostosta. Kuvassa ei ole tekstiä missään muodossa.
 
-## Kuka Kullervo on (tämä pitää näkyä kristallinkirkkaasti)
-Hän on väkevä ja kaunis orpo, joka ei tiedä, kuka hänet teki. Häntä ei voi tuhota: ei vesi, ei tuli. Hänen voimansa on suurempi kuin maailma kestää, ja se rikkoo kaiken, mihin hän tarttuu, myös sen, mitä hän rakastaa. Hän laulaa yksin, ja hän uhmaa. Ketään ei itke häntä, paitsi äiti. Hänen kohtalonsa on kuolla nuorena.
-Lähteet: "En tieä tekijätäni / enkä tunne tuojoani" (34); "hivus keltainen, korea" (32); "istui aaltojen selässä" ja "kutrisen kähertymättä" (31); "lienen mies viien veroinen, / uros kuuen-kummallinen" (31); "työnsä tuhmin turmelevi" (31); "Enkä sinnes suohon sorru, / kunnes kannan kahta kättä" (34); "En minä sinua itke" (36, isä); "Itkenpä minä sinua" (36, äiti); "Se oli surma nuoren miehen, / kuolo Kullervo urohon" (36). Teemakirja (kuunteluopas §7): I osa on luonnekuva, ja teemat 1–5 ovat hän.
+## Ajatus
+Lasikuula on nostalgiaa: idealisoitu hetki, jossa kaikki on hyvin ja aika on pysähtynyt. Elokuva tapahtuu tällaisten kuulien sisällä. Jokainen kuula on yksi perinteinen suomalainen maisema sellaisena kuin sitä kaivataan.
 
-## Miten se tehdään selväksi
-1. **Säe ensin kuulassa, sitten hänen tekonsa.** Joka kerta kuulan sisällä on yksi Kalevalan säe kuvana, ilman ihmistä: pelkkä jälki (rikottu kätkyt, tyhjä tynnyri aalloilla, hiilikoukku tuhkassa, kuvilla täytetty tammi). Kun kuulan kuva kasvaa oikeaksi paikaksi, hän tekee nykyajassa saman asian. Myytti ja mies ovat sama: katsoja näkee säkeen ja heti sen jälkeen miehen, joka on sitä.
-2. **Yksi puoli kerrallaan.** Jokaisessa kohtauksessa näkyy yksi hänen puolistaan (taulukko alla). Asento, ilme ja ele tulevat hahmotutkimuksen parametreista (`hahmot.md` luvut 3–4).
-3. **Ensimmäinen minuutti kertoo neljä asiaa:** iso käsi pitelee hauraita asioita (K01), häntä ei voi kaataa (K02), hänen otteensa rikkoo (K02:n särö), ja hän kaipaa kotiin (hileen takana hehkuva tupa).
+Kullervo on vuoden 2027 nuori mies näissä perinteisissä maisemissa. Hän kaipaa niiden rauhaa, mutta ei mahdu niihin. Hänessä on enemmän voimaa kuin kuula kestää, ja jokainen hänen askeleensa ja huutonsa hölskyttää sitä. Kun hile nousee, idyllin alta näkyy, ettei kaikki ole hyvin: Kalevala muistuttaa, että hänen tarinansa ei ole idylli.
 
-## Kuula
-- **Hileen takana hehkuu koti:** tupa, jonka hiilloksessa on lämmin hehku. Hile peittää sen melkein aina. Se on hänen halunsa.
-- **Kuulan etualalla on joka kerta eri säe kuvana** (Nikon valinta C), ja se kasvaa seuraavaksi paikaksi.
-- **Voima säröttää, malttaminen kirkastaa.** Särö ei katoa, ja se kasvaa vain hänen voimastaan musiikin aksenteissa.
-- **Nikolle päätettäväksi:** kuulan jalustaan kaiverrettu yksi säe koko elokuvan ajan: "En tieä tekijätäni / enkä tunne tuojoani" (34). Se luetaan kuulan lähikuvassa K01:ssä. Lopussa (K21) särkyneen kuulan jalusta jää lumeen kuin hautakivi, ja sama kaiverrus näkyy. Muuten kuvassa ei ole tekstiä.
+Tämä on Nikon ristiriita: asiat muuttuvat, mutta mieli kaipaa nostalgiaa, eikä nostalgiassa ole kaikki hyvin.
 
-## Kohtaukset: musiikki, hänen puolensa, säe kuulassa, hänen tekonsa
-| K | musiikki | hänen puolensa | kuulassa (säe kuvana) | hän tekee |
-|---|---|---|---|---|
-| K01 | teema 0, maailma ennen häntä | syntyi liian vahvana | "katkaisi kapalovyönsä ... särki liekun lehmuksisen" (31): rikottu lehmuskätkyt ja revityt kapalot leijuvat hileessä; takana kodin hehku | häntä ei näy; kamera vetäytyy lasin läpi, ja isot kädet pitelevät kuulaa varoen |
-| K02 | teema 1, sankari | kaunis, väkevä, tuhoutumaton | "istui aaltojen selässä / vapa vaskinen käessä" (31): tyhjä tynnyri ja vaskinen vapa aaltojen päällä | järven ranta; aalto lyö häntä, eikä hän väisty; tukka on kuvan ainoa kirkas keltainen; hän puristaa kuulaa, ja syntyy ensimmäinen särö |
-| K03 | teema 2, hetken lohtu | iloitsija, jolle maa vastaa | "suo sorahti, maa järähti, / kangas vastahan kajahti / Kullervoisen soitantoa" (34): kangas, jonka puut värähtävät kaikuna | harjun pyöräily, kuula korissa; hän huutaa ilosta, ja harju vastaa kaikuna (linnut nousevat, vesi värähtää) |
-| K04 | silta | orpo, joka ei tiedä tekijäänsä | "liekö telkkä tielle tehnyt, / sorsa suolle suorittanut, / tavi rannalle takonut, / koskelo kiven kolohon" (34): neljä vesilintua | junan ikkunassa hän näkee samat neljä lintua vedessä ja seuraa niitä katseella |
-| K05 | teema 3, oma laulu | laulaa yksin; tuli ei polta | "poik' oli porossa polvin ... hiilikoukkunen käessä ... kutrisen kähertymättä" (31): rovion tuhka ja hiilikoukku | sauna, tuli; hän laulaa yksin tulen ääressä, ja kipinät eivät tee hänelle mitään |
-| K06 | teema 4, voima ilman mittaa | viiden miehen voima, joka turmelee | "Elköhön vesa venykö ... kaskessa Kalervon poian" (31): kaadettu kaski, josta ei nouse vesaa | hän laskee kuulan pois (kyykyssä) ennen kirvestä, koska tietää; pölkky ja varsi hajoavat |
-| K07 | teema 5, ylpeys | uhma, joka sulkee itsensä | aita "ylös pilvihin kohotti ... en tuosta ylitse pääse / enkä reiästä sisälle" (31): veräjätön aita kohoaa pilviin | tunturin laki; hän nostaa kuulan valoa vasten ja huutaa; särö kasvaa; `pudotus_002`: valo putoaa |
-| K08 | teema 6, käänne | ylpeyden hinta: hän on oman aitansa sisällä | sama aita on nyt lasi hänen ympärillään | hän painaa kasvot lasiin nähdäkseen kodin, ja kamera kulkee läpi; hän seisoo pienenä pimeässä, taivaalla lasin kaari ja särö |
-| K09 | teema 6, kaanon | kuvien tekijä, jonka kuvissa on miekkoja; kostajan siemen | "Koko puu kuvia täynnä ... siinä miehet, siinä miekat" (31) | hän löytää tammen korvesta kuun valossa ja koskee kuviin; ilme kovenee ("Kunpa saisin suuremmaksi ... kostaisin isoni kohlut", 31) |
-| K10 | teema 6, Fis-urkupiste | sitkeys, joka ei vajoa | "Enkä sinnes suohon sorru, / kunnes kannan kahta kättä" (34) | pitkospuut pettävät askel askeleelta, eikä hän vajoa; triangelin lyönnit kimaltavat lampareissa |
-| K11 | teema 6, c-molli, pp | muille yhdentekevä | "En minä sinua itke" (36, isä) | pysäkki, sade on hilettä lampun keilassa; auto ajaa ohi, eikä kukaan pysähdy |
-| K12 | teema 6, C:n dominantti | jäi pieneksi, jäi jälkeen | "Piennä jäin minä isosta, / matalana maammostani" (34) | joutsenet nousevat; hilepilven takana hänen paikaltaan nousee joutsen ja lentää lasin läpi ulos (hän kokee olevansa joutsen); kamera palaa, ja hän seisoo rannalla pienenä |
-| K13 | teema 7, E-duuri | mitä hän olisi voinut olla: äidin rakas | "Itkenpä minä sinua" (36, äiti): hile asettuu, ja koti näkyy selvänä, hiillos lämmin | hän lakkaa yrittämästä ja avaa kämmenen; hiutale lepää rikkoutumatta; hän on taas ulkona kuula kädessä |
-| K14 | väärä alku | tuhoutumaton, nyt uhkarohkea | K02:n tynnyri ja vapa jäätyneinä jäähän | sama järvi jäässä; hän astuu jäälle, ja jää kantaa |
-| K15 | teema 8, pääteema vaskilla | sama sankari kovettuneena | "lienen mies viien veroinen, / uros kuuen-kummallinen" (31) | sama järvi pyryssä, sama asento kuin K02; hän puskee, kaatuu polvelle ja nousee; särö kasvaa |
-| K16 | teema 3 kertauksessa | laulu ilman kuulijaa; tuli, jonka hän sytyttää itse | K05:n rovio, nyt hiillos hehkuu | sama sauna talvella; hän sytyttää tulen polvi maassa luukun edessä, hiillos lämpenee, laulu on hengityksen höyryä |
-| K17 | teema 5, voiman huippu | voima, jota mikään ei pysäytä | K07:n aita, nyt murtuneena lumessa | sama tunturi myrskyssä, raskaat askeleet; särö kasvaa; `t13`: myrsky aukeaa, alhaalla tupa |
-| K18 | teema 9, odotus | orpo kotona | "Antoi kättä hiilokselle: / hiilet kylmät hiiloksessa" (36) | tupa on tyhjä; hän on polvi maassa kuten K16:ssa ja panee kämmenen hiilokselle: kylmä; kuulassa hehkuu yhä lämmin koti |
-| K19 | teema 9, fff | voima, joka rikkoo sen, mitä hän rakastaa | "työnsä tuhmin turmelevi" (31); "Loihe siitä itkemähän" (36) | suru, ei isku: käsi puristuu, särö juoksee reunasta reunaan, kuula särkyy; neste ja hile nousevat taivaalle punaisina revontulina |
-| K20 | F-duuri, kirkas | tyhjät kädet | revontulet kääntyvät vihreiksi | hän avaa kätensä: sirpaleita, ei muuta |
-| K21 | päätösteema hiljaa kolmesti | kohtalo: kuolla nuorena | "Se oli surma nuoren miehen, / kuolo Kullervo urohon" (36): hile laskeutuu lumena tuvan ylle | hän nousee ja kävelee pois; viimeisessä hiljaisuudessa häntä ei näy: tyhjä tupa, lumi ja (jos Niko hyväksyy) kuulan jalusta lumessa |
+## Kullervon rooli
+Hän on se, joka hölskyttää kuulaa. Hän ei ole kuulan sisällä katsomassa sitä ulkopuolelta, vaan hän elää siinä, ja hänen voimansa liikuttaa sitä.
 
-## Häntä ei näy
-K01:n alku; jokaisen kuulan kautta kulkevan siirtymän kuulan kuva; K08:n alku; K12:n joutsenen lento; K13:n kodin kuva lasin läpi; K17:n tupa alhaalla; K21:n loppu.
+Hän on moderni orpo:
+- Hän ei tiedä, kuka hänet teki: "En tieä tekijätäni" (34).
+- Hänen voimalleen ei ole paikkaa: "lienen mies viien veroinen" (31), "työnsä tuhmin turmelevi" (31).
+- Hän on muille yhdentekevä: "En minä sinua itke" (36).
+- Hän etsii kotia, jota ei enää ole: "tupa on tyhjä ... hiilet kylmät hiiloksessa" (36).
 
-## Ohjaajalle ja kriitikolle (seuraava kierros)
-- Kuvakäsikirjoitus: rajaukset, kameran liikkeet ja leikkaukset musiikin mukaan (Niko 12.52); siirtymät selviksi (12.50).
-- Jokaisen kuulan säekuvan sommittelu niin, että katsoja tunnistaa sen heti, kun mies tekee saman.
-- Uudet eleet rigille: yhden kämmenen puristus (K02, K19) kasvot poispäin, kuulan nosto (K07), kasvot lasia vasten (K08), kuulan lasku kyykyssä (K06).
+Häntä ei voi tuhota: aallot ja tuli eivät kaada häntä (31). Hänen äänensä on hänen voimansa: Kalevalassa kaski kaatuu "kuni ääni kuulunevi" (31), niin kauas kuin ääni kuuluu.
+
+## Miten kuula toimii (katsoja oppii tämän itse, ilman selittämistä)
+1. **Kuula alkaa aina tyynenä.** Jokaisen kuulan ensimmäinen kuva on idylli ilman häntä: yleiskuva, hile on laskeutunut, kaikki on paikallaan. Tämä on joka kerta se hetki, jolloin häntä ei näy, ja se kertoo katsojalle, missä ollaan.
+2. **Hän tulee kuvaan, ja kuula alkaa liikkua.** Hänen raskaat askeleensa, huutonsa ja laulunsa nostavat hileen, musiikin tahdissa. Mitä kovemmin hän painaa, sitä enemmän hile pyörii.
+3. **Hileen noustessa idyllistä paljastuu, ettei kaikki ole hyvin.** Näkyviin tulee yksi Kalevalan säe kuvana, osana maisemaa, ilman tekstiä ja ilman ihmistä. Kun hile laskeutuu, idylli palaa, mutta katsoja on jo nähnyt sen alle.
+4. **Kuulasta toiseen siirrytään hileen kautta.** Musiikin saumassa hile nousee ja täyttää kuvan, ja kun se laskeutuu, ollaan seuraavassa kuulassa, joka alkaa taas tyynenä. Lasia ei näytetä.
+
+**Lasi näkyy vain neljä kertaa, ja joka kerta sillä on merkitys:**
+- **Alussa (K01):** mennään sisään. Tämä on ainoa kerta, kun kuula nähdään kokonaan ulkopuolelta ennen loppua.
+- **Käänteessä (K08):** hän katsoo ylös ja näkee taivaalla lasin kaaren ja särön. Hän huomaa olevansa kuulassa.
+- **Huipussa (K19):** hänen huutonsa särkee lasin.
+- **Lopussa (K21):** mennään ulos.
+
+**Särö:** hänen huutonsa jättää lasiin särön. Katsoja näkee sen ennen häntä, ensimmäisen kerran ohuena viivana taivaalla K03:ssa. Särö kasvaa vain huudosta musiikin aksenteissa.
+
+## Missä kuulassa ollaan ja miten kuulat muuttuvat (musiikin muoto)
+**Esittely K01–K07: kesän kuulat.** Hän kulkee niissä ja hölskyttää niitä. Teemat 1–5 ovat hän (teemakirja).
+| K | kuula (idylli ilman häntä) | hän (rigin vahvat: kävely, askel, katse, ilme, huuto, laulu, istuminen) | mitä hileen alta paljastuu (säe kuvana) |
+|---|---|---|---|
+| K01 | kesäinen järvi ja mökki; mennään lasin läpi sisään | ei vielä kuvassa | rikottu lehmuskätkyt (31) |
+| K02 | Saimaan ranta, laituri | kävelee laituria, aalto lyö, ei väisty; ilme uhma | tyhjä tynnyri ja vapa aalloilla (31) |
+| K03 | harju kahden järven välissä | pyöräilee, iloitsee, huutaa: maa kaikuu; taivaalle ohut viiva | kangas kaikuu: "suo sorahti, maa järähti" (34) |
+| K04 | aamujärvi junaradan varrella | istuu junan ikkunassa, katse | telkkä, sorsa, tavi, koskelo (34: "En tieä tekijätäni") |
+| K05 | savusauna ja laituri illalla | istuu yksin ja laulaa | rovion tuhka ja hiilikoukku (31) |
+| K06 | halkopino ja pelto | painaa kämmenen pinoon, pino sortuu; häpeä | kaski, josta ei nouse vesaa (31) |
+| K07 | tunturi ruskassa | raskain askelin laelle, huutaa: särö kasvaa; ylpeys | veräjätön aita pilviin (31) |
+**Kehittely K08–K13: hän huomaa olevansa kuulassa, ja kuula kääntyy häntä vastaan.** Teema 6.
+| K | kuula | hän | paljastuu |
+|---|---|---|---|
+| K08 | sama tunturi, valo on pudonnut | katsoo ylös: lasin kaari ja särö (lasi näkyy toisen kerran); pelko | aita on lasi hänen ympärillään |
+| K09 | korpi yöllä | kulkee, pysähtyy, kämmen tammeen | tammi täynnä kuvia: "siinä miehet, siinä miekat" (31) |
+| K10 | aapasuo | pitkospuut pettävät askel askeleelta, ei vajoa | "Enkä sinnes suohon sorru" (34) |
+| K11 | pysäkki maantien varressa, sade (hile lampun valossa) | istuu, nousee, auto ajaa ohi | "En minä sinua itke" (36): kukaan ei pysähdy |
+| K12 | suolampi, joutsenet | juoksee; hilepilven takaa hänen paikaltaan nousee joutsen ja lentää korkealle; hän jää rannalle pieneksi | "Piennä jäin minä isosta" (34) |
+| K13 | ensilumi, E-duuri | lakkaa hölskyttämästä, avaa kämmenen, hiutale lepää | hile laskeutuu kokonaan ensimmäisen kerran: idylli ja totuus ovat hetken sama, koti näkyy kaukana lämpimänä ("Itkenpä minä sinua", 36) |
+**Kertaus K14–K17: samat kuulat talvena.** Teema 8: sama sankari kovettuneena. Hän on nähnyt kodin, eikä enää malta.
+| K | kuula | hän | muutos |
+|---|---|---|---|
+| K14 | K02:n järvi jäässä | astuu jäälle, jää kantaa | tynnyri ja vapa jäässä |
+| K15 | sama järvi pyryssä | puskee, kaatuu polvelle, nousee | hile on pyryä; jokainen askel ravistaa enemmän |
+| K16 | K05:n sauna talvella | istuu tulen ääressä kämmenet tulta päin | hiillos on lämmin (pohjustus K18:lle) |
+| K17 | K07:n tunturi myrskyssä | raskaat askeleet, huuto, särö kasvaa | `t13`: myrsky aukeaa, alhaalla kylä ja tupa |
+**Kooda K18–K21: viimeinen kuula.** Teema 9: kohtalo ottaa koko kuvan.
+| K | kuula | hän | tapahtuu |
+|---|---|---|---|
+| K18 | tupa: kodin idylli, jota hän etsi | polvi maassa, kämmen hiilokselle | hiilet ovat kylmät (36); idylli on tyhjä |
+| K19 | sama | suru nousee huudoksi (osan huippu) | lasi särkyy särön kohdalta (lasi näkyy kolmannen kerran); raosta tulvii punainen valo revontulina |
+| K20 | sama | katsoo ylös, kädet auki | revontulet kääntyvät vihreiksi ja sammuvat |
+| K21 | sama | nousee ja kävelee pois | lasipöly ja hile laskeutuvat lumena; viimeisessä hiljaisuudessa kamera menee ulos (lasi näkyy neljännen kerran): särkynyt kuula, eikä häntä enää näy ("Se oli surma nuoren miehen", 36) |
+
+## Rigin rajat (Niko 13.31: "eleet on nyt hiottu ... Asioiden pitäminen kädessä ei yleisesti toimi")
+- **Toimii** (Niko on kehunut): kävely, raskaat askeleet hangessa, pyöräily (vanhemmasta versiosta), pään kääntö, katse, ilmeet, huuto, laulu, istuminen, hiutale kämmenellä (hyväksytty), laajat kuvat, joissa hän on pieni.
+- **Ei toimi** (P64–P69): esineet kädessä, kahden käden näpertely, 180° käännös, satulaan nousu, putoaminen, kiipeäminen, kurottelu, heittäminen, kantaminen.
+- **Riskit:**
+  - Kuulaa hän ei pidä koskaan.
+  - Kämmen pintaan (K06 pino, K09 tammi, K18 hiillos) on ainoa kosketus. Se testataan pilotissa, ja jos se ei toimi, kosketus tapahtuu kuvan ulkopuolella ja nähdään vain seuraus.
+  - Juoksu K12:ssa on vain laajassa kuvassa.
+
+## Seuraavaksi
+1. Ohjaaja tekee kuvakäsikirjoituksen tämän rungon pohjalta: kuvat, rajaukset, kameran liikkeet ja leikkaukset musiikin mukaan.
+2. Tuore kriitikko käy sen läpi kriitikon tarkistuslistaa vasten.
+3. Tuottaja kirjoittaa tyylioppaan version 5: kuulan idylli, mitä hileen alta paljastuu, nykyajan mies ja säästetty punainen.
