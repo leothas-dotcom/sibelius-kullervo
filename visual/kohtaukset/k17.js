@@ -829,7 +829,7 @@ function kaiku(c, t, V, r) {
   });
 }
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k17', otsikko: 'Tunturi · pakkanen', paletti: P,
   valo: { kohti: [-0.9, -0.35], vari: '#F1F3F6', varjo: '#2A3040', heitto: [0.55, 0.1], reuna: 0.5, savy: 0.22 },
   horisontti: 640, vesiraja: 760,

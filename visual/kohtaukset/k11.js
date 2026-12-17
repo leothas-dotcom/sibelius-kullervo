@@ -602,7 +602,7 @@ function piirra(K, t, S, V) {
   });
 }
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k11', peili: true, otsikko: 'Linja-autopysäkki · marraskuu', paletti: P,
   valo: { kohti: [0.62, -0.78], vari: '#E9C690', varjo: '#2B3036', heitto: [-0.32, 0.08], reuna: 0.5, savy: 0.16 },
   horisontti: HOR, vesiraja: VR,

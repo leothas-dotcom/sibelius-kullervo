@@ -671,7 +671,7 @@ export function teeSauna(M) {
   return { ...kortti, alusta: async (S) => { if (!W) await lataaKanavat(); kortti.alusta(S); } };
 }
 
-const kortti = teeSauna({
+export const kortti = teeSauna({
   id: 'k05', otsikko: 'Savusauna · elokuun ilta', talvi: 0, paletti: PALETIT.kesa, vesiraja: 700,
   alku: 't02', loppu: 't03', sisaan: 'cresc_aalto_009', lahi: 'dim_aalto_008',
 });

@@ -191,7 +191,7 @@ function halko(c, x, y, l, r, kulma, paa = 1, s = 1, himmea = 0) {
 const kehoCv = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(64, 64) : null;
 const kehoK = (h, suunta, pose) => piirraKeho(kehoCv.getContext('2d'), { x: 0, y: 0, korkeus: h, suunta, asento: pose, talvi: TALVI });
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k16', otsikko: 'Kylmä sauna', paletti: P,
   valo: { kohti: [0.88, -0.42], vari: '#FFF1D6', varjo: '#2A3A52', heitto: [-0.45, 0.22], reuna: 0.5, savy: 0.12 },
   horisontti: HOR, vesiraja: 860,

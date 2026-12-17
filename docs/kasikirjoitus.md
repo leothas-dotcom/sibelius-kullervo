@@ -19,7 +19,7 @@
 ## K01 · 0:00,0–0:07,1 · T1 tyyni: pysäkki 2027
 
 **Musiikki:** alku: matala jousiostinato ja E-urkupiste (teema 0, maailma ennen häntä).  
-**Lähde (vedos 1):** pysakki.js (uusi: kuula käsissä, sade, lätäkön valoheijastus).  
+**Lähde (vedos 1):** vanha k11 pysäkki (katos, lamppu, räntä; Niko 17.12.: vanha pysäkki palautetaan), kuula kahdessa kädessä.  
 **Kimalle:** sade ja kuulan hile hänen käsissään.
 
 Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiiltää. Vain kaksi kättä ja lasikuula. Alkuteksti. **Siksi:** katsoja tietää heti, että hän on yksin ja että hänellä on yksi lämmin asia.
@@ -46,10 +46,10 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K02 · 0:07,1–0:29,6 · T1 tyyni: pysäkki
 
 **Musiikki:** pääteema klarinetilla yksin (teema 1: 1a paino, 1b uhma, 1c orpous); 0:21 oboet.  
-**Lähde (vedos 1):** pysakki.js (uusi); viinakaupan näköiset hyllyt pois ikkunasta.  
+**Lähde (vedos 1):** vanha k11 pysäkki.  
 **Kimalle:** sade ja kuulan hile hänen käsissään.
 
-**Koska** hän on yksin, hän kävelee pysäkille kuula kahdessa kädessä; teeman hyppy nostaa leuan valoon (1b), lopuke laskee katseen (1c). Bussia ei tule. 0:21 oboet avaavat kapean kirkkaan valon (myymälän ikkuna syttyy). **Siksi** hän nostaa kuulan ja ravistaa sitä: hän haluaa sinne, missä oli lämmintä.
+**Koska** hän on yksin, hän kävelee pysäkille kuula kahdessa kädessä; teeman hyppy nostaa leuan valoon (1b), lopuke laskee katseen (1c). Bussia ei tule. 0:21 oboet avaavat kapean kirkkaan valon (lampun keila kirkastuu). **Siksi** hän nostaa kuulan ja ravistaa sitä: hän haluaa sinne, missä oli lämmintä.
 
 | aika | cue | laji | kuvan vastine |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K03 · 0:29,6–1:12,0 · X1 → T2 kuula 1: kesäharju
 
 **Musiikki:** pääteema jousilla, valo kirkastuu (teema 2: luonnonlapsi hetken rauhassa).  
-**Lähde (vedos 1):** X1 pysakki.js 30,62–31,86; sitten vanha k03 (pyöräretki harjulla, Niko kehui) + kimalle (harju).  
+**Lähde (vedos 1):** X1 k11 30,62–31,86; sitten vanha k03 (pyöräretki harjulla, Niko kehui) + kimalle (harju).  
 **Kimalle:** kultainen hile, koivun siemenet ja siitepöly.
 
 **Koska** hän ravisti kuulaa, kamera menee lasin läpi sen sisään. Kuulassa hän on sellainen kuin voisi olla: hän pyöräilee harjulla, kädet irti, ja huutaa ilosta; maa vastaa kaikuna. **Siksi** katsoja näkee, mitä hän kaipaa: paikan, joka vastaa hänelle.
@@ -162,7 +162,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K05 · 1:28,9–1:55,4 · T1 penkki → X3 → T2 kuula 2: sauna kesäyönä
 
 **Musiikki:** sivuteema käyrätorvella (teema 3: oma hiljainen laulu), horjuu duurin ja mollin välillä.  
-**Lähde (vedos 1):** penkki-insertti pysakki.js 88,94–93,56; sitten vanha k05 (saunan ranta) + kimalle (kipinät).  
+**Lähde (vedos 1):** penkki-insertti k11 (katoksen penkki) 88,94–93,56; sitten vanha k05 (saunan ranta) + kimalle (kipinät).  
 **Kimalle:** kipinät ja tuhka.
 
 **Koska** uni katkesi, hän laskee kuulan 1 penkille ja ottaa toisen. Saunan rannalla hän laulaa yksin ja katsoo pimeää vastarantaa. **Siksi** kun 8 sekunnin fermaatissa vastausta ei tule, odotus muuttuu levottomuudeksi.
@@ -200,7 +200,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K06 · 1:55,4–2:42,0 · T2 sauna → T1 penkki → X5
 
 **Musiikki:** sivuteeman jatko: hiljaisuus ja +36 dB sointu (teema 4: kömpelö voima), viisi pasuunaiskua.  
-**Lähde (vedos 1):** vanha k06 (halkopaikka, pino) + kimalle; penkki-insertti pysakki.js 158,62–161,87.  
+**Lähde (vedos 1):** vanha k06 (halkopaikka, pino) + kimalle; penkki-insertti k11 (katoksen penkki) 158,62–161,87.  
 **Kimalle:** kipinät ja tuhka.
 
 **Koska** kukaan ei vastaa, hän nousee levottomana ja koskettaa halkopinoa, ja koko pino sortuu: hänen voimansa rikkoo sen, mitä hän rakastaa. Hän katsoo kättään. Häpeä kääntyy uhmaksi: viidellä raskaalla askeleella (pasuunat) hän suoristuu. **Siksi** hän jättää rikotun kodin, laskee kuulan 2 ja ottaa kolmannen.
@@ -286,7 +286,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K07 · 2:42,0–3:08,9 · T2 kuula 3: tunturi ruskassa (I1)
 
 **Musiikki:** päätösryhmä, Fis-duuri, osan ensimmäinen huippu (teema 5: ylpeys).  
-**Lähde (vedos 1):** vanha k07 (tunturi, porot, huuto; Niko kehui huutoa) + kimalle (lehdet); kortti pois; I1 pysakki.js.  
+**Lähde (vedos 1):** vanha k07 (tunturi, porot, huuto; Niko kehui huutoa) + kimalle (lehdet); kortti pois; I1 k11 penkki.  
 **Kimalle:** ruskan lehdet.
 
 **Koska** hän on suoristunut, hän nousee tunturin laelle ja täyttää kuvan ensimmäistä kertaa. Hän huutaa ylpeyttään, ja huuto särkee kuulan lasin (insertti: hiusviiva). Aurinko katoaa pudotuksessa. **Siksi** hänen voimansa on ensimmäistä kertaa osunut lasiin.
@@ -560,7 +560,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 
 | aika | cue | laji | kuvan vastine |
 |---|---|---|---|
-| 5:02,2 | `dim_aalto_025` | dim_aalto | sama pysäkki, sama kuva kuin alussa: hän on kiertänyt ympyrän (ei reunusta) |
+| 5:02,2 | `dim_aalto_025` | dim_aalto | sama pysäkki (k11), sama kuva kuin alussa: hän on kiertänyt ympyrän (ei reunusta) |
 | 5:02,6 | `matala_askel_017` | matala_askel | kamera menee sisään, pitkä polttoväli häneen kävellessä |
 | 5:03,0 | `subito_p_008` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
 | 5:03,0 | `subito_p_009` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
@@ -696,7 +696,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K14 · 6:55,1–7:17,8 · T1 penkki → X11 → T2 kuula 1: harju talvella
 
 **Musiikki:** "väärä alku": alun matala jousi palaa, teema oikeassa sävellajissa väärällä asteella.  
-**Lähde (vedos 1):** penkki-insertti pysakki.js 415,11–424,9; sitten vanha k14 (jää) + kimalle (lumi).  
+**Lähde (vedos 1):** penkki-insertti k11 (katoksen penkki) 415,11–424,9; sitten vanha k14 (jää) + kimalle (lumi).  
 **Kimalle:** lumi.
 
 **Koska** rauha ei kestänyt (hiutale on sulanut), hän palaa penkille ja päättää hakea paikat takaisin väkisin. Hän ravistaa kuulaa 1 kovempaa kuin ennen. **Siksi** kuulan sisällä on talvi: paikka on muuttunut, kun hän oli poissa.
@@ -741,7 +741,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K15 · 7:17,8–8:04,0 · T2 harju talvella → T1 penkki
 
 **Musiikki:** kertaus: pääteema tuttina, sama soitinnus kuin alussa mutta kovempana (teema 8: kovettunut).  
-**Lähde (vedos 1):** vanha k15 (talvi; Niko kehui kävelyä) + kimalle (lumi); penkki-insertti pysakki.js 480,68–483,28.  
+**Lähde (vedos 1):** vanha k15 (talvi; Niko kehui kävelyä) + kimalle (lumi); penkki-insertti k11 (katoksen penkki) 480,68–483,28.  
 **Kimalle:** lumi.
 
 **Koska** hän tuli väkisin, hän kahlaa hangessa siellä, missä ennen pyöräili. Huipussa hän polkaisee, ja pilvi repeää. **Siksi** väkisin saatu valo ei lämmitä, ja hän vaihtaa kuulaan 2.
@@ -786,7 +786,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K16 · 8:04,0–8:56,5 · T2 kuula 2: sauna talvella → T1 penkki
 
 **Musiikki:** sivuteema jousilla e-mollissa (ei enää yksityinen), 79 s paisutus alkaa.  
-**Lähde (vedos 1):** vanha k16 (talvisauna) + kimalle (lumi, kipinät); penkki-insertti pysakki.js 532,1–536,5.  
+**Lähde (vedos 1):** vanha k16 (talvisauna) + kimalle (lumi, kipinät); penkki-insertti k11 (katoksen penkki) 532,1–536,5.  
 **Kimalle:** lumi, huurre ja kipinät.
 
 **Koska** hän palasi, lumen alla ovat ne halot, jotka hän kaatoi. Hän sytyttää tulen ja laulaa, ja tuli kasvaa paisutuksen mukana. Vastaranta on yhä pimeä. **Siksi** hän lähtee korkeimmalle paikalle, jossa hänet kuultaisiin.
@@ -844,7 +844,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K17 · 8:56,5–10:14,9 · T2 kuula 3: tunturi pyryssä (I2)
 
 **Musiikki:** H-urkupiste (dominantti, ei vielä perillä), ff-tasanteet, huippu ja romahdus −51 dB.  
-**Lähde (vedos 1):** vanha k17 (pyry, nousu; Niko kehui) + kimalle (lumi); I2 pysakki.js.  
+**Lähde (vedos 1):** vanha k17 (pyry, nousu; Niko kehui) + kimalle (lumi); I2 k11 penkki.  
 **Kimalle:** lumi.
 
 **Koska** hän haluaa tulla kuulluksi, hän nousee pyryssä kolmesti ja katsoo vasemmalle, oikealle ja eteen: ketään ei ole. Hän huutaa kovempaa kuin ennen, särö kasvaa, lumi nousee taivaalle ja kaikki romahtaa. **Siksi** kaikki kolme paikkaa on käytetty.
@@ -1030,7 +1030,7 @@ Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiil
 ## K19 · 11:12,7–11:51,0 · T1 ravistunut → I3 → X15 T0 särkyminen → X16 → T1 lasi poissa
 
 **Musiikki:** kooda: pääteema fff tonikassa, viisi kaistaa yhtä aikaa, osan voimakkain kohta.  
-**Lähde (vedos 1):** vanha k19 (punaiset revontulet kylän yllä) + kimalle; I3 pysakki.js, X15 huone.js (särkyminen).  
+**Lähde (vedos 1):** vanha k19 (punaiset revontulet kylän yllä) + kimalle; I3 k11 penkki, X15 huone.js (särkyminen).  
 **Kimalle:** lasipöly (putoaa suoraan, muuttuu lumeksi).
 
 **Koska** häntä ravistetaan, hän ei pakene vaan nousee täyteen mittaansa punaisten revontulten alla (ainoa punainen). Hän huutaa. Kuula särkyy, ja samassa hetkessä hyllyllä särkyy hänen oma maailmansa. **Siksi** voima, jolla hän yritti saada paikkansa takaisin, rikkoo hänen oman lasinsa: nestettä ei enää ole.

@@ -791,7 +791,7 @@ function tykkykuusi(c, K, t, S, V) {
   c.restore();
 }
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k15', peili: true, otsikko: 'Jää, lumipyry', paletti: P,
   valo: { kohti: [-0.85, -0.4], vari: '#F7F5EE', varjo: '#2A3848', heitto: [0.6, 0.2], reuna: 0.6, savy: 0.12 },
   horisontti: HOR, vesiraja: VR,

@@ -2187,3 +2187,8 @@ Tuottajan päätös (korjaa edellisen): ei paluuta vanhaan eikä uuden hylkääm
 > "Eli kertauksena me olemme kuunnelleet sen musiikin sun tekemän analyysin avulla ja meillä on jokainen elementti niin kuin tallessa, mitä siinä musiikissa tapahtuu. Nyt sun täytyy kirjoittaa se käsikirjoitus nyt siihen muotoon, että ne jokainen elementti siellä näkyy. Sä mietit, miten ne näkyy siinä niin kuin kuvakäsikirjoituksessa."
 
 **Tuottaja:** käsikirjoitus v5 (`docs/kasikirjoitus.md`, commit 3700091) sisältää jokaisen kohtauksen kaikki 985 mitattua cueta kuvan vastineineen ja tarinan Koska–Siksi-ketjuna. Vedos 1 kootaan aikajanaan `vedos1` (`visual/aikajana.js`): uusi pysäkki, vanhat hyväksytyt kohtaukset ilman postikorttia ja reunusta, kimalle-kerros maailman aineella, huone (T0) ja penkki-insertit rakentajilta.
+
+### 17.12.2026 klo 23.50 – Niko: vanha pysäkki (sanatarkasti)
+> "Miksi käytät sitä uutta pysäkkiä, kun pyysin nimenomaan palauttaa sen vanhan?"
+
+**Tuottaja:** virhe korjattu. Kaikki pysäkkikohdat ovat nyt vanhaa k11:tä: alku 0–31,86, penkki-insertit I1–I3 ja K11. pysakki.js ei ole vedos 1:ssä. Hyllyn pallon sisällä on k11. Käsikirjoituksen lähderivit on päivitetty. Lätäkön valoheijastus (Niko kehui) voidaan myöhemmin siirtää k11:een, jos Niko haluaa.

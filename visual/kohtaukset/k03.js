@@ -633,7 +633,7 @@ function piirra(K, t, S, V) {
   K.taso(0.5, (c) => K.kaislat(c, { x0: -200, x1: 420, y: 1120, h: 240, n: 26, siemen: 4, taipuma: tuuliK(0.4) * 0.6, vari: P.kaisla }));
 }
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k03', otsikko: 'Punkaharju · harjutie', paletti: P,
   valo: { kohti: [0.8, -0.45], vari: '#FFD58A', varjo: '#2E3A44', heitto: [-0.5, 0.18], reuna: 0.6, savy: 0.1 },
   horisontti: HOR, vesiraja: YT,

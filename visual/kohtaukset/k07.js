@@ -647,7 +647,7 @@ function piirra(K, t, S, V) {
   });
 }
 
-const kortti = teeKortti({
+export const kortti = teeKortti({
   id: 'k07', otsikko: 'Tunturi · ruska', paletti: P,
   valo: { kohti: [-0.92, -0.3], vari: '#FFE2B0', varjo: '#3B2F4A', heitto: [0.7, 0.28], reuna: 0.6, savy: 0.14 },
   horisontti: 640, vesiraja: 760,
