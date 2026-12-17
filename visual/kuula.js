@@ -389,7 +389,7 @@ function kimStatic(n, siemen, alue, mitt) {
     const rc = q(1);
     const kl = rc < 0.02 ? 2 : rc < 0.52 ? 0 : 1;                  // 0 kaukana, 1 keskellä, 2 aivan edessä
     const r = q(2);
-    const koko = kl === 0 ? 2.3 + 1.2 * r : kl === 1 ? 3.8 + 2.8 * r : 10 + 9 * r;   // säde 1080p-px (halkaisija ~4,6-7 / 7,6-13 / 20-38)
+    const koko = kl === 0 ? 2.3 + 1.4 * r : kl === 1 ? 4.2 + 3.4 * r + 5 * Math.pow(r, 6) : 10 + 9 * r;   // keskiluokassa harva iso levy (muoto ja välähdys luettavissa)   // säde 1080p-px (halkaisija ~4,6-7 / 7,6-13 / 20-38)
     const puoli = q(3) < 0.5 ? -1 : 1;
     const rho = Math.min(1.0, 0.05 + 0.97 * Math.sqrt(q(4)));
     const sf = kl === 0 ? 0.65 : kl === 1 ? 1 : 1.7;               // syvyys: liikeen mittakaava (parallaksi)
@@ -426,7 +426,7 @@ export function kimalle(c, o = {}) {
   if (W <= 0 || H <= 0) return;
   const mitt = mittakaava * (H / 1080);
   // 12 % pinta-alaraja: keskimääräinen hiutale ~ pi*r^2 (kokoluokittain), katkaistaan jos ylittyy
-  let n = Math.floor(maara * (1 + 1.3 * rakenne));   // verhojen väliin jää harvaa: kokonaismäärä kasvaa, näkyvä tiheys ei laske
+  let n = Math.floor(maara * (1 + 2.0 * rakenne));   // verhojen väliin jää harvaa: kokonaismäärä kasvaa, näkyvä tiheys ei laske
   const L = kimStatic(n, siemen, alue, mitt);
   const tila = nesteTila(t, { S, virtaus, ravistukset, vastus });
   const phi = tila.phi, myrsky = clamp(tila.myrsky, 0, 2.5);
@@ -466,8 +466,8 @@ export function kimalle(c, o = {}) {
       if (a < 0.02) continue;
       if (rakenne > 0 && !(kasa && asettunut > 0.5)) {   // verhot: kaksi kaartuvaa aaltoa, jotka kulkevat virtauksen vaiheen (phi) mukana
         const uu = (x - x0) / W, vv = (y - y0) / H;
-        const fl = 0.5 + 0.5 * Math.sin(PI2 * (1.6 * uu + 1.0 * vv) + 1.3 * phi + 2.4 * Math.sin(PI2 * (0.8 * vv - 0.45 * uu) + 0.7 * phi + siemen));
-        const pito = lerp(1, lerp(0.05, 1, smooth(0.4, 0.85, fl)), rakenne);
+        const fl = 0.5 + 0.5 * Math.sin(PI2 * (2.4 * uu + 1.5 * vv) + 1.3 * phi + 3.0 * Math.sin(PI2 * (1.1 * vv - 0.6 * uu) + 0.7 * phi + siemen));
+        const pito = lerp(1, lerp(0.06, 1, smooth(0.45, 0.82, fl)), rakenne);   // kapeat kaartuvat virrat: virtaus luettavissa stillistä
         if (hash(i * 7.31 + siemen * 1.7) > pito) continue;
       }
       let vap = 1;
@@ -487,11 +487,11 @@ export function kimalle(c, o = {}) {
       const tint = sav.length && f.tint < savyOsuus ? sav[Math.floor(f.tint / savyOsuus * sav.length) % sav.length] : null;
       const tummaS = f.tumma + 18 * dif, vaaleaS = 178 + 50 * dif + 25 * sheen;
       // metallinen hiutale: osittain valoon kääntynyt heijastaa ympäristöä (keskisävy), vain harva on täysin tumma tai täysin kirkas
-      const met = Math.pow(spec, 3), tumma2 = lerp(tummaS, 160 + 40 * dif, 0.8 * met);
+      const met = Math.pow(spec, 1.7), tumma2 = lerp(tummaS, 160 + 40 * dif, 0.8 * met);
       const gr = lerp(vaaleaS, tumma2, smooth(0.35, 0.72, bgl)) + (kl === 2 ? 40 : 0);
       let br = gr, bg = gr + 2, bb = gr + 6;
       // sävy: tumma runko saa vähän maailman sävyä, valoon kääntyvä enemmän; välähdys saa maailman värin (kulta, hopea, meripihka)
-      if (tint) { const tk = lerp(0.85, 0.42, smooth(0.35, 0.72, bgl)) + 0.45 * met, w = 0.68 + 0.3 * met;   // tumma hiutale on maailman aineen tumma sävy (harju pronssi, ei noki)
+      if (tint) { const tk = lerp(0.85, 0.42, smooth(0.35, 0.72, bgl)) + 0.62 * met, w = 0.74 + 0.26 * met;   // tumma hiutale on maailman aineen tumma sävy (harju pronssi, ei noki)
         br = lerp(br, Math.min(255, tint[0] * tk), w); bg = lerp(bg, Math.min(255, tint[1] * tk), w); bb = lerp(bb, Math.min(255, tint[2] * tk), w); }
       const hr = tint ? lerp(255, tint[0], 0.55) : 246, hg = tint ? lerp(255, tint[1], 0.55) : 250, hb = tint ? lerp(255, tint[2], 0.55) : 255;
       const R = Math.round(lerp(br, hr, gl)), G = Math.round(lerp(bg, hg, gl)), B = Math.round(lerp(bb, hb, gl));
@@ -526,6 +526,19 @@ export function kimalle(c, o = {}) {
         c.closePath();
       }
       c.fill();
+      if (kl !== 0 && rad > 2.2 * mitt && gl < 0.6) {   // fasetti: valon puoleinen viisto, maailman värin vaalea sävy; erottaa metallilevyn mullasta
+        const fk = 0.3 + 0.45 * dif + 0.35 * met, fx = x - Lv[0] * 0.28 * rad, fy = y - Lv[1] * 0.28 * rad, sk = 0.5;
+        const FR = Math.round(lerp(R, hr, fk)), FG = Math.round(lerp(G, hg, fk)), FB = Math.round(lerp(B, hb, fk));
+        const ga = c.globalAlpha; c.globalAlpha = ga * 0.85; c.fillStyle = `rgb(${FR},${FG},${FB})`;
+        c.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const ph = psi + 0.6 + (PI2 * k) / 3, rr = rad * sk * f.ip[k];
+          const vv = Math.sin(ph) * rr, uu = Math.cos(ph) * rr, mn = Math.max(0.48, Math.pow(nz, 0.5));
+          const px = fx + (-ey) * uu + ex * vv * mn, py = fy + ex * uu + ey * vv * mn;
+          k ? c.lineTo(px, py) : c.moveTo(px, py);
+        }
+        c.closePath(); c.fill(); c.globalAlpha = ga;
+      }
       // vaalea reuna tummalla taustalla / valon puolella: ohut vaaleampi viiva, ei sumeaa
       if (bgl < 0.45 && gl < 0.3 && kl !== 0) { c.strokeStyle = 'rgba(200,210,224,0.3)'; c.lineWidth = Math.max(0.5, 0.5 * mitt); c.stroke(); }
       // välähdys vaalealla taustalla: ohut tumma reuna, jotta valkoinen erottuu vaaleasta taivaasta
@@ -658,9 +671,9 @@ export function saro(c, o = {}) {
 //   kimalle(c, { ...AINEET.harju, t, S, alue, ... }): savyt, savyOsuus, maara ja mittakaava ovat yhteinen lähtötaso (tuhansia pieniä
 //   hiutaleita, Niko 17.12.: "Tuhansia pieniä hiutaleita kieppuu nesteessä"); hile: hile()-funktion lajit. Lähikuvassa mittakaava suuremmaksi.
 // ------------------------------------------------------------------------------------------------------------------
-const _KIM = { maara: 6500, mittakaava: 0.42, teraa: 0.885 };
+const _KIM = { maara: 6500, mittakaava: 0.54, teraa: 0.885 };   // 0,54: keskiluokan levyn muoto ja fasetti erottuvat 1080p:ssä (kriitikko 17.12.: 'harmaata soraa')
 export const AINEET = {
-  harju: { ..._KIM, savyt: ['#E9C861', '#F4DE8E', '#CFA43F'], savyOsuus: 0.62, hile: ['koivunsiemen', 'siitepoly'] },          // kultaiset hiutaleet, siemenet, siitepöly
+  harju: { ..._KIM, savyt: ['#E9C861', '#F4DE8E', '#CFA43F'], savyOsuus: 0.8, hile: ['koivunsiemen', 'siitepoly'] },          // kultaiset hiutaleet, siemenet, siitepöly
   harjuTalvi: { ..._KIM, savyt: ['#EEF3FA', '#C9D9EE'], savyOsuus: 0.5, hile: ['lumi'] },
   sauna: { ..._KIM, savyt: ['#F2A43C', '#D98A2E', '#9A9AA0'], savyOsuus: 0.45, hile: ['kipina', 'tuhka'] },                        // kipinät ja tuhka (oranssi, ei punaista)
   saunaTalvi: { ..._KIM, savyt: ['#EEF3FA', '#F2B060'], savyOsuus: 0.4, hile: ['lumi', 'kipina'] },
