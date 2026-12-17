@@ -2025,3 +2025,8 @@ Klo 12.50 (P78:n jatko, sanatarkasti):
 > "Eli, nimenomaan pitää panostaa siirtymiin: edellisessä versiossa siirtymät oli epäselviä, ei käynyt ilmi mitä tapahtuu. Nyt siis ohjaajan kanssa juonitte sellaisen juonen sinne, mikä toimii ja kantaa. Mieti kriitikon kanssa miten juonta pitää kehittää niin että se kantaa. Tähän pitää saada se disney-tasoinen juoni"
 
 **Tuottajan kirjaus:** juoni ja siirtymät ovat seuraavan kierroksen pääasia. Ohjaaja kirjoittaa juonen ja jokaisen siirtymän (mitä katsoja näkee, mitä se kertoo, mikä cue) luonnokseen `runs/pallo/storyboard.md`; tuore kriitikko arvioi sen juonen kantavuuden (halu, tarve, panokset, käänteet, pohjustukset ja lunastukset, siirtymien selkeys); ohjaaja korjaa; tuottaja päättää ja vie tuloksen käsikirjoitukseen.
+
+Klo 12.52 (P78:n jatko, sanatarkasti):
+> "Ja ajattele luovasti: kuvakäsikirjoituksen kautta? Milloin Kullervo on kuvassa? Milloin puolikuvassa? Milloin EI ole kuvassa. Kaikki tarinankerronnan keinot on käytössäsi. Kameran liikkeet pitää suunnitella ohjaajan kanssa, siirtymät luonnollisiksi. Mitkä leikkaukset tulee? Mistä mennään minnekin? Mieti musiikin mukaan. Pallon kuvat, teemat pitää tietysti osua musiikin teemoihin."
+
+**Tuottajan kirjaus:** storyboardiin kuvaluettelo jokaiseen kohtaukseen (alkucue, rajaus, kameran liike, peruste musiikista), leikkausten kielioppi siirtymien rinnalle ja pallon sisällön sidonta teemaan. Rajauksen peruste on teemakirja §7: teemat 1–5 = hän kuvassa, teemat 0, 6 ja 9 = maailma (hän poissa tai pieni), teema 3 = lähikuva. Välitetty ohjaajalle kesken työn.
