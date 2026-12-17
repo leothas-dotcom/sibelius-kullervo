@@ -95,6 +95,8 @@ Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus 
 ## F. Rakentajan ohje: Lasikuula (tuottaja 17.12.2026; SITOVA)
 Tämä on se, miten käsikirjoitus v4 (`docs/kasikirjoitus.md`) ja tyyliopas v5 muuttuvat koodiksi. Lue molemmat ensin, erityisesti kuvakäsikirjoituksen §0 ja §A.
 
+**Päivitys 17.12. klo 20.50 (tuottaja):** maailmat ja otokset tulevat nyt ohjaajan luonnoksesta 7.1 `runs/pallo/storyboard.md` (tasot T0, T1, T2, siirtymät X1–X16, I1–I3, S1–S15). Siellä, missä tämä osa F puhuu K-numeroista tai lasin kaaresta, voittavat tyyliopas §2.3 ja luonnos 7.1. Pilvisession kesken jäänyt koodi (`kuula.js`: kimalle, virtaus ja ravistus; hylätyt still-kohtaukset) on haarassa `pilvi-lasikuula-koe`. `kaari()` rikkoo §2.3:a.
+
 ### F1. Mistä rakennetaan (ei keksitä uudelleen)
 - **Runko** `visual/runko.js`: HDR-putki, alinäytteet, kamera ja `seek(t)`. Ennallaan.
 - **Kuvituskirjasto** `visual/kortti.js` (`teeKortti`, ohje `visual/KORTTI.md`): syvyystasot ja parallaksi (`K.taso`, `K.maailma`), valo (`valo`-olio, palikoiden `valoVari`) ja heittovarjot (`K.heittoVarjo`, saannot 13b).
@@ -111,7 +113,7 @@ Tämä on se, miten käsikirjoitus v4 (`docs/kasikirjoitus.md`) ja tyyliopas v5 
 
 ### F2. Mitä tehdään uutta (vain nämä)
 1. **`visual/kuula.js`** (yhteinen):
-   - (a) Lasin kaari ja heijastus kuulan sisäkuvien reunoille.
+   - (a) Lasin optiikka vain pallolle esineenä ja siirtymille (tyyliopas §2.3, storyboard 7.1 OPTIIKKA): pallo linssinä, ylösalainen tausta, heijastusrengas, lasin pinnan vääristymä, vesiviiva, Snellin ikkuna ja peili. Sisäkuvissa ei ole lasia eikä kaarta (Niko 19.53).
    - (b) Hile: deterministinen hiukkasjoukko `t`:n funktiona, pohjana `kortti.js`:n `lumi`.
      - Materiaali: siemen, siitepöly, kipinä, tuhka, lehti, lumi, sade, lasipöly tai höyhen.
      - Liike nesteessä silmukoina.

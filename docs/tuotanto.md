@@ -2141,3 +2141,12 @@ Klo 20.03 (sanatarkasti):
 > "Mieti, miten valo taittuu siinä lasin rajalla."
 
 **Tuottajan kirjaus:** siirtymien kuvakieli tulee optiikasta. Ulkoa: nesteellä täytetty pallo on linssi (sisämaailma suurenee keskeltä ja puristuu reunalla, reunalla kirkas heijastusrengas, pallon läpi näkyy sen takana oleva maailma ylösalaisin ja pienenä). Lasin läpi kulkiessa vääristymä on suurimmillaan ja häviää, kun kamera on nesteessä. Sisältä rajaa lähestyttäessä ulompi maailma puristuu ympyrän muotoiseen ikkunaan (Snellin ikkuna), ja sen ulkopuolella reuna peilaa sisämaailmaa (kokonaisheijastus).
+
+Klo 20.48 (sanatarkasti):
+> "Jatkan tätä tuolla code-istunnossa. Anna prompti, uudelle sessiolle. Haluan nähdä stillit jokaisesta suunnitellusta maailmasta, ja ikäänkuin kuvakäsikirjoituksen kuvamuodossa"
+
+**Tuottajan kirjaus:** luonnos 7.1 (`runs/pallo/storyboard.md`, commit ee7faf6) on pohja. Seuraava vaihe tehdään koneen code-istunnossa: stillit jokaisesta maailmasta ja tilasta sekä kuvakäsikirjoitus kuvina aikajärjestyksessä, ei vielä liikettä.
+
+Pilvisession koodi on haarassa `pilvi-lasikuula-koe` (60a3393). Se ei ole mainissa, koska still-kohtaukset hylättiin ja `kaari()` rikkoo §2.3:a. Kimalteen liikekoe 7 on tiedostossa `runs/stillit/Kimalle liikekoe 7.mp4`.
+
+Säännöt §F2.1(a) korjattu: lasin optiikka vain pallolle esineenä ja siirtymille.
