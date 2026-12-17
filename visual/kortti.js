@@ -41,7 +41,10 @@ vec3 kohtaus(vec2 p, vec2 uv){
   }
   const uniformit = () => ({ uTausta: tausta, uPaperi: def.paperi ?? 1 });
   const laatu = () => ({ vinjetti: 0.12, rae: 0.012, hehku: { voimakkuus: 0 }, ...(def.laatu || {}) });
-  return { id: def.id, frag, alusta, uniformit, laatu };
+  // Lasikuula (tuottaja 17.12.2026): kohtauksen maailma toisen kohtauksen pallon sisälle tai siirtymään. kam = {x, y, zoom, esine}
+  // ohittaa kohtauksen oman kameran; esine: true -> K.esine (kohtaus jättää koko kuvan kimalteen ja sisäkkäiset pallot pois).
+  const piirraKuvaan = (ctx, t, w, h, S, kam) => piirraKortti(ctx, t, w, h, S, def, valm(S), kam);
+  return { id: def.id, frag, alusta, uniformit, laatu, piirraKuvaan, def };
 }
 
 function hex2lin(h) {
@@ -55,10 +58,12 @@ function hex2lin(h) {
 let mittari = { n: 0, ms: 0 };
 const MITTAA = typeof location !== 'undefined' && /[?&]mittaa=1/.test(location.search);   // ?mittaa=1: piirtoaika konsoliin
 export const kortinMittari = () => mittari;
-function piirraKortti(ctx, t, w, h, S, def, V) {
+function piirraKortti(ctx, t, w, h, S, def, V, kamOhitus) {
   const t0 = performance.now();
-  const kam = def.kamera ? def.kamera(t, S, V) : { x: CX, y: CY, zoom: 1, kehys: 0 };
+  const kam = kamOhitus ? { kehys: 0, ...kamOhitus } : def.kamera ? def.kamera(t, S, V) : { x: CX, y: CY, zoom: 1, kehys: 0 };
   const K = teeK(ctx, w, h, def, kam);
+  K.esine = !!(kamOhitus && kamOhitus.esine);
+  K.kam = kam;
   def.piirra(K, t, S, V);
   K._suorita();
   mittari.n++; mittari.ms += performance.now() - t0;
