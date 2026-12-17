@@ -480,7 +480,8 @@ export function kimalle(c, o = {}) {
       const nz = Math.abs(nn[2]);
       const spec = Math.abs(nn[0] * Hv[0] + nn[1] * Hv[1] + nn[2] * Hv[2]);
       const dif = Math.abs(nn[0] * Lv[0] + nn[1] * Lv[1] + nn[2] * Lv[2]);
-      const gl = smooth(teraa - 0.06 - 0.3 * Math.min(1, myrsky), teraa + 0.1, spec) * kirkkaus * (valoKerroin ? clamp(valoKerroin(x, y), 0, 1) : 1);
+      const vk = valoKerroin ? clamp(valoKerroin(x, y), 0, 1) : 1;
+      const gl = smooth(teraa - 0.06 - 0.3 * Math.min(1, myrsky), teraa + 0.1, spec) * kirkkaus * vk;
       const sheen = smooth(0.5, 0.8, spec) * 0.3;
       const bgl = tausta ? clamp(tausta(x, y), 0, 1) : 0.6;
       // ---- väri: tumma/harmaa levy (vaaleaa taustaa vasten siluetti, tummaa vasten vaaleampi), välähdyksellä valkoinen
@@ -494,6 +495,7 @@ export function kimalle(c, o = {}) {
       if (tint) { const tk = lerp(0.85, 0.42, smooth(0.35, 0.72, bgl)) + 0.62 * met, w = 0.74 + 0.26 * met;   // tumma hiutale on maailman aineen tumma sävy (harju pronssi, ei noki)
         br = lerp(br, Math.min(255, tint[0] * tk), w); bg = lerp(bg, Math.min(255, tint[1] * tk), w); bb = lerp(bb, Math.min(255, tint[2] * tk), w); }
       const hr = tint ? lerp(255, tint[0], 0.55) : 246, hg = tint ? lerp(255, tint[1], 0.55) : 250, hb = tint ? lerp(255, tint[2], 0.55) : 255;
+      { const vb = 0.18 + 0.82 * vk; br *= vb; bg *= vb; bb *= vb; }   // valaisematon hiutale on tumma siluetti (yö: vain tulen tai lampun valossa näkyy sävy)
       const R = Math.round(lerp(br, hr, gl)), G = Math.round(lerp(bg, hg, gl)), B = Math.round(lerp(bb, hb, gl));
       // ---- muoto: levy, projisoitu (pieni akseli normaalin suuntaan)
       const rad = f.koko * (1 + 0.28 * gl);

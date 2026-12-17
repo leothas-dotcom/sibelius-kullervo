@@ -69,20 +69,17 @@ for (let i = 0; i < 14; i++) {
   const q = (j) => hash(i * 4.07 + j * 2.11 + 311), a = (i / 14) * Math.PI * 2 + (q(1) - 0.5) * 0.18;
   RENGAS.push({ x: FIRE.x + Math.cos(a) * (132 + 6 * q(2)), y: FIRE.y + 6 + Math.sin(a) * (42 + 3 * q(3)), rx: 31 + 8 * q(4), ry: 22 + 6 * q(5), s: i * 3 + 1 });
 }
-const RANTAKIVET = [];
-for (let i = 0; i < 46; i++) {
-  const q = (j) => hash(i * 1.93 + j * 3.17 + 911);
-  const x = -400 + 3900 * q(1);
-  RANTAKIVET.push({ x, y: shoreY(x) + 8 + 16 * q(2), rx: 8 + 16 * q(3), ry: 5 + 9 * q(4), s: i * 5 + 2 });
-}
+const RANTAKIVET = [   // 10 rantakiveä kolmessa ryhmässä (+ yksi lähellä nuotiota); tulen valo määrää sävyn
+  { x: 600, y: 612, rx: 40, ry: 26, s: 3 }, { x: 664, y: 624, rx: 28, ry: 18, s: 7 }, { x: 716, y: 610, rx: 34, ry: 22, s: 11 },
+  { x: 1470, y: 608, rx: 38, ry: 24, s: 15 }, { x: 1530, y: 620, rx: 26, ry: 16, s: 19 },
+  { x: 1850, y: 614, rx: 36, ry: 22, s: 23 }, { x: 1912, y: 604, rx: 26, ry: 16, s: 27 }, { x: 1968, y: 620, rx: 32, ry: 20, s: 31 },
+  { x: 2290, y: 606, rx: 38, ry: 24, s: 35 }, { x: 2350, y: 616, rx: 26, ry: 16, s: 39 },
+];
 const ETUKIVET = [
   { x: 640, y: 1010, rx: 118, ry: 62, s: 3 }, { x: 785, y: 1048, rx: 82, ry: 38, s: 8 }, { x: 74, y: 1060, rx: 92, ry: 46, s: 12 },
-  { x: 575, y: 780, rx: 54, ry: 30, s: 17 }, { x: 1120, y: 880, rx: 70, ry: 34, s: 21 },
 ];
 const LAHIKIVET = [   // tulen valaisemat rantakivet nuotion oikealla puolella (B029:n etualalla)
-  { x: 1545, y: 822, rx: 42, ry: 26, s: 61 }, { x: 1660, y: 800, rx: 30, ry: 18, s: 63 }, { x: 1750, y: 830, rx: 48, ry: 28, s: 65 }, { x: 1870, y: 806, rx: 28, ry: 17, s: 67 },
-  { x: 1500, y: 905, rx: 56, ry: 34, s: 31 }, { x: 1640, y: 960, rx: 44, ry: 26, s: 35 }, { x: 1760, y: 880, rx: 38, ry: 22, s: 39 },
-  { x: 1890, y: 940, rx: 62, ry: 36, s: 43 }, { x: 1560, y: 1010, rx: 34, ry: 20, s: 47 }, { x: 2040, y: 900, rx: 48, ry: 28, s: 51 }, { x: 1250, y: 940, rx: 40, ry: 22, s: 55 },
+  { x: 1560, y: 826, rx: 42, ry: 27, s: 61 }, { x: 1620, y: 836, rx: 26, ry: 16, s: 63 }, { x: 1790, y: 820, rx: 44, ry: 28, s: 65 },
 ];
 const TUPSUT = [];   // heinätupsut maassa
 for (let i = 0; i < 300; i++) {
@@ -105,16 +102,16 @@ function kivenMuoto(c, x, y, rx, ry, s) {   // pehmeä, pyöristetty kivi (sulje
   c.closePath();
 }
 // kivi: tumma runko, tulen puoleinen fasetti valon sävyssä (valoisuus etäisyyden mukaan)
-function kivi(c, o) {
-  const { x, y, rx, ry, s, tumma = '#1C1B22', fx = FIRE.x, fy = FIRE.y } = o;
-  const I = valoVoima(x, y), dx = fx - x, dy = fy - y, l = Math.hypot(dx, dy) || 1;
+function kivi(c, o) {   // tilavuus: tulen puoli ja yläpinta lämpimiä (matala kylläisyys), varjopuoli tumma; kaukana tulesta tumma siluetti
+  const { x, y, rx, ry, s, tumma = '#17161C', fx = FIRE.x, fy = FIRE.y } = o;
+  const I = valoVoima(x, y), dx = fx - x, dy = fy - y, l = Math.hypot(dx, dy) || 1, nx = dx / l, ny = dy / l;
   c.save();
-  kivenMuoto(c, x, y, rx, ry, s); c.fillStyle = seko(tumma, '#4A3228', I * 0.9); c.fill();
-  c.clip();
-  if (I > 0.03) {   // tulen puoli: lämmin kovareunainen fasetti, ulkopuoli jää tummaksi
-    c.translate(dx / l * rx * 0.55, dy / l * ry * 0.55 - ry * 0.1);
-    kivenMuoto(c, x, y, rx * 0.95, ry * 0.9, s); c.fillStyle = seko('#3A2822', '#C87530', Math.pow(I, 0.85)); c.fill();
-  }
+  kivenMuoto(c, x, y, rx, ry, s);
+  const g = c.createLinearGradient(x - nx * rx, y - ny * ry, x + nx * rx, y + ny * ry);
+  g.addColorStop(0, tumma); g.addColorStop(0.5, seko(tumma, '#4A3E3A', I * 0.8)); g.addColorStop(1, seko(tumma, '#B48A66', Math.pow(I, 0.8)));
+  c.fillStyle = g; c.fill(); c.clip();
+  if (I > 0.02) { c.globalAlpha = 0.6 * I; c.fillStyle = seko(tumma, '#A88468', I); c.beginPath(); c.ellipse(x, y - ry * 0.8, rx * 0.72, ry * 0.4, 0, 0, 6.283); c.fill(); }   // yläpinta
+  c.globalAlpha = 0.55; c.fillStyle = tumma; c.fillRect(x - rx * 1.2, y + ry * 0.05, rx * 2.4, ry);   // alapinta varjossa
   c.restore();
 }
 function lohkoPyoreaPaa(c, p) {   // pölkyn päätypinta kameraan päin
@@ -238,22 +235,24 @@ function maisema(c, K, kam, ph, o = {}) {
   c.strokeStyle = '#120D0C'; c.lineWidth = 4; c.beginPath();
   for (let x = -2500; x <= 4500; x += 40) { const y = shoreY(x) + 2; x === -2500 ? c.moveTo(x, y) : c.lineTo(x, y); }
   c.stroke();
-  for (const k of RANTAKIVET) kivi(c, { ...k, tumma: '#17171D' });
 
   // 5. varjot (maan päälle, tulesta poispäin, huojuvat): sauna, rengas, istumapölkky, pino, etukivet
-  const varjo = (x, y, kehys, piirra, alfa = 0.6) => {
-    const sx = -LAHDE_PIT * pitK, sy = (LAHDE_PIT * (y - FIRE.y)) / Math.max(200, FIRE.x - x);
-    const ang = huoj; // kierto ennen leikkausta: sy lisää huojunnan
-    K.valo.heitto = [sx, sy + ang * 2.2];
+  const varjo = (x, y, kehys, piirra, alfa = 0.6) => {   // säteittäin: jokaisen esineen varjo lankeaa suoraan nuotiosta poispäin
+    const ex = x - FIRE.x, ey = (y - FIRE.y) / 0.44, n = Math.hypot(ex, ey) || 1;   // 0,44 = maan tason pystyperspektiivi
+    const sx = (LAHDE_PIT * pitK * ex) / n, sy = (LAHDE_PIT * pitK * 0.44 * ey) / n;
+    K.valo.heitto = [sx + huoj * 1.2 * (ey / n), sy - huoj * 1.2 * (ex / n) * 0.44];
     K.heittoVarjo(c, { x, y, alfa, kehys }, piirra);
   };
   if (!o.pieni) {
     varjo(360, SAUNA.yAla, [150, 300, 720, SAUNA.yAla + 4], (b) => saunanSiluetti(b), 0.92);
     varjo(1170, 812, [1070, 700, 1270, 818], (b) => { b.fillStyle = '#000'; b.beginPath(); b.ellipse(1170, 790, 92, 26, 0, 0, 6.283); b.fill(); b.fillRect(1078, 790, 184, 22); }, 0.88);
-    varjo(FIRE.x, FIRE.y + 40, [FIRE.x - 170, FIRE.y - 26, FIRE.x + 170, FIRE.y + 50], (b) => { for (const k of RENGAS) { b.fillStyle = '#000'; kivenMuoto(b, k.x, k.y, k.rx, k.ry, k.s); b.fill(); } }, 0.85);
+    for (const k of RENGAS) varjo(k.x, k.y + k.ry * 0.5, [k.x - k.rx - 4, k.y - k.ry * 2, k.x + k.rx + 4, k.y + k.ry], (b) => { b.fillStyle = '#000'; kivenMuoto(b, k.x, k.y, k.rx, k.ry, k.s); b.fill(); }, 0.8);
+    for (const k of RANTAKIVET) varjo(k.x, k.y + k.ry * 0.5, [k.x - k.rx - 4, k.y - k.ry * 2, k.x + k.rx + 4, k.y + k.ry], (b) => { b.fillStyle = '#000'; kivenMuoto(b, k.x, k.y, k.rx, k.ry, k.s); b.fill(); }, 0.5);
     varjo(340, PINO.y1 - 4, [PINO.x0 - 10, 740, PINO.x0 + 9 * 54 + 10, PINO.y1], (b) => { b.fillStyle = '#000'; for (const p of POLKUT) { b.beginPath(); b.ellipse(p.x, p.y, p.r + 2, p.ry + 2, 0, 0, 6.283); b.fill(); } }, 0.88);
     for (const k of LAHIKIVET.concat(ETUKIVET)) varjo(k.x, k.y + k.ry * 0.5, [k.x - k.rx - 4, k.y - k.ry * 2, k.x + k.rx + 4, k.y + k.ry], (b) => { b.fillStyle = '#000'; kivenMuoto(b, k.x, k.y, k.rx, k.ry, k.s); b.fill(); }, 0.5);
   }
+
+  for (const k of RANTAKIVET) kivi(c, { ...k, tumma: '#15141A' });
 
   // 6. sauna (hirsiseinät, katto, piippu, ovi); tulen valo päälle
   const { x0, x1, yAla, yYla, sivuX } = SAUNA;
@@ -356,6 +355,20 @@ function maisema(c, K, kam, ph, o = {}) {
 // ph = musiikista (S.voima) -> elinkaaren vaihe; tuuli (0..1) ajaa kipinät oikealle (B029).
 // ------------------------------------------------------------------------------------------------------------------
 const KIP_V = ['#FFD070', '#FFAE3C', '#F2862E', '#B8651F', '#7A4A2A'];
+function tuhkaPylvas(c, ph, fx, fy, z, tuuli, valoS) {   // harmaa tuhka nousee kipinöiden mukana ja näkyy tulen valossa
+  for (let i = 0; i < 90; i++) {
+    const q = (j) => hash(i * 2.71 + j * 1.43 + 133);
+    const u = (((ph * (0.12 + 0.2 * q(2)) * 0.6 + q(3)) % 1) + 1) % 1, n = 1 - Math.pow(1 - u, 1.4), dir = q(7) < 0.5 ? -1 : 1;
+    const x = fx + (q(6) - 0.5) * 70 * z + dir * (30 + 230 * q(8)) * z * Math.pow(n, 1.3) + tuuli * 220 * z * Math.pow(n, 1.3) + 12 * z * Math.sin(ph * 0.9 + i) * n;
+    const y = fy - 30 * z - (90 + 330 * q(4)) * z * n + smooth(0.6, 1, u) * 50 * z * q(9);
+    const I = valoS(x, y), a = smooth(0, 0.08, u) * (1 - smooth(0.75, 1, u)) * clamp(I * 1.6 + 0.05, 0, 0.9);
+    if (a < 0.04) continue;
+    const r = (2.2 + 2.6 * q(10)) * z;
+    c.globalAlpha = a; c.fillStyle = seko('#4C4C54', '#BDB6B0', clamp(I * 1.4, 0, 1));
+    c.save(); c.translate(x, y); c.rotate(q(11) * 6.28 + ph * 0.3 * (q(12) - 0.5)); c.beginPath(); c.ellipse(0, 0, r * 1.5, r * (0.45 + 0.4 * Math.abs(Math.sin(ph * 0.5 + i))), 0, 0, 6.283); c.fill(); c.restore();
+  }
+  c.globalAlpha = 1;
+}
 function kipinat(c, ph, fx, fy, z, tuuli) {
   const kv = (u) => { const k = clamp(u, 0, 0.999) * 4, i = Math.floor(k); return seko(KIP_V[i], KIP_V[i + 1], k - i); };
   for (let i = 0; i < 190; i++) {
@@ -386,7 +399,7 @@ function bokeh(c, ph, valoS) {
     const x = 140 + 1640 * q(1) + 130 * Math.sin(ph * 0.11 + q(2) * 6.28), y = 160 + 700 * q(3) + 85 * Math.cos(ph * 0.09 + q(4) * 6.28), r = 26 + 24 * q(5);
     const a = 0.015 + 0.26 * valoS(x, y);
     const g = c.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(232,150,70,${(a * 0.55).toFixed(3)})`); g.addColorStop(0.78, `rgba(232,150,70,${(a * 0.7).toFixed(3)})`); g.addColorStop(0.9, `rgba(240,170,90,${(a * 1.0).toFixed(3)})`); g.addColorStop(1, 'rgba(240,170,90,0)');
+    g.addColorStop(0, `rgba(232,150,70,${(a * 0.6).toFixed(3)})`); g.addColorStop(0.55, `rgba(232,150,70,${(a * 0.5).toFixed(3)})`); g.addColorStop(1, 'rgba(232,150,70,0)');
     c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
   }
 }
@@ -437,11 +450,12 @@ export const kortti = teeKortti({
       // kimalle: tausta = "kontrasti valoon nähden": tulen valopiirin ulkopuolella hiutaleet ovat tummia siluetteja (korkea arvo -> tumma levy),
       // valossa vaaleampi ja lämmin; välähdykset (valoKerroin) vain valopiirissä; kaikki hiutaleet saavat lämpimän sävyn (ei kylmänvalkoista)
       const yht = { ...AINEET.sauna, t, S, alue, ravistukset: Va.ravistukset, laskeutuminen: Va.laskeutuminen, virtaus: 0.7,
-        savyt: ['#A0602A', '#8A5226', '#9A7A58'], savyOsuus: 1,
+        savyt: ['#5E3820', '#4E3220', '#5E4C3E'], savyOsuus: 1,
         tausta: (x, y) => clamp(0.95 - 1.1 * valoS(x, y), 0.3, 0.95), valoKerroin: (x, y) => clamp(valoS(x, y) * 1.1 - 0.12, 0, 1), teraa: 0.97, kirkkaus: 0.8 };
       const maara = Math.round(AINEET.sauna.maara * Wf / 1920);
       kimalle(c, { ...yht, maara, syvyys: 'taka' });
       kimalle(c, { ...yht, maara, syvyys: 'keski' });
+      tuhkaPylvas(c, ph, fx, fy, kam.z, kam.tuuli, valoS);
       kipinat(c, ph, fx, fy, kam.z, kam.tuuli);
       // tuhka kulkee nesteen mukana (alue liukuu hitaasti oikealle kameran leikkauksen jälkeen) ja näkyy vain tulen valossa
       const sx = kam.ala ? 30 * (t - kam.t0) : 0;

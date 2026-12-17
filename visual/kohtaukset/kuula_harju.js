@@ -18,6 +18,7 @@
 // Pois jätetty tässä vaiheessa: Kullervo, pyörä (B011:ssä, B015:ssä), siitepölypilvi männystä (B014 aksentti_A_003), lintuparvi (B016), talvi.
 import { teeKortti, clamp, lerp, smooth, hash } from '../kortti.js';
 import { KUULAT, AINEET, kimalle, hile, puskuri } from '../kuula.js';
+import { piirraPyora, TOIMINNOT } from '../keho.js';
 
 const W = 1920, H = 1080, CXs = 960, CYs = 540;
 const F = 955;                                        // polttoväli (px)
@@ -29,7 +30,7 @@ const TAN_AURINKO = Math.tan((25 * Math.PI) / 180);   // aurinko 25° -> varjon 
 const VARJO_PIT = 1 / TAN_AURINKO;
 const VARJO_DIR = (() => { const x = 0.98, z = -0.2, l = Math.hypot(x, z); return [x / l, z / l]; })();   // oikealle ja hieman kohti kameraa
 const ETENEMIS_M = 3;                                 // kameran matka metreinä per voima-sekunti
-const HC = { yk: 18, pk: 3.2, la: 60 };                // kameran korkeus tien yllä: yleiskuva, pyörän kanssa, ylhäältä (B015; harju on ~100 m leveä, joten 'LA' = 60 m: 24° viistokulmassa kuvan alareunan leveys on ~2,2 x korkeus = 130 m > harju + rannat)
+const HC = { yk: 18, pk: 3.2, la: 16 };                // kameran korkeus tien yllä: yleiskuva, pyörän kanssa, ylhäältä (B015; harju on ~100 m leveä, joten 'LA' = 16 m (tuottaja 12–20 m): katse 24° alas, harju kapenee kohti horisonttia ja molemmat järvet näkyvät sivuilla)
 const KALL_LA = (24 * Math.PI) / 180;                  // B015: viistokulma, katse 24° alas: horisontti ~11 % korkeudelta
 const KALL_S = 3.2;                                    // kallistuksen kesto (s): huippunopeus alle 20 °/s
 const NOUSU_S = 1.2;                                  // S15 nousu (storyboard)
@@ -131,10 +132,10 @@ for (let i = 0; i < 700; i++) {   // auringon kiilto vedessä (vasemmalla)
   VEDEN_VALKKEET.push({ X: -480 + 440 * q(1), Z: 30 + 900 * Math.pow(q(2), 1.6), L: 2 + 5 * q(3), vaalea: true, kiilto: true });
 }
 // etumänty ja lohkareet kameran läheisyydessä (tie nojaa mäntyyn oikealla)
-const ETUMANTY = { X: xc(27) + 11.5, Z: 27, h: 23, s: 17.3 };
+const ETUMANTY = { X: xc(27) + 6.8, Z: 27, h: 23, s: 17.3 };   // lähin mänty tien vieressä: pyörä nojaa siihen (B011)
 ETUMANTY.Y = ground(ETUMANTY.X, ETUMANTY.Z);
 const ETULOHKAREET = [
-  { dX: -2.6, dZ: -2.6, r: 1.7, s: 2 }, { dX: 2.4, dZ: -2.0, r: 2.3, s: 5 }, { dX: -0.6, dZ: -5.0, r: 1.0, s: 9 }, { dX: 5.0, dZ: 1.2, r: 1.5, s: 13 },
+  { dX: 2.8, dZ: -1.6, r: 1.7, s: 2 }, { dX: 4.4, dZ: 0.6, r: 1.2, s: 5 }, { dX: 1.6, dZ: 2.6, r: 0.9, s: 9 }, { dX: 6.0, dZ: -2.4, r: 1.4, s: 13 },
 ].map((b) => { const X = ETUMANTY.X + b.dX, Z = ETUMANTY.Z + b.dZ; return { X, Z, Y: ground(X, Z), r: b.r, s: b.s, etu: true }; });
 
 // ------------------------------------------------------------------------------------------------------------------
@@ -258,7 +259,9 @@ function maisema(c, K, cam, o = {}) {
   const rowFar = (P(0, VESI, 2600) || [0, hor + 12])[1];
 
   // 1. taivas: litteät kaistat (lämmin horisonttikaista), pilvet valon puolelta kirkkaita
-  K.taivas(c, { kaistat: [{ y: -4000, vari: '#9CC9D6' }, { y: 60, vari: '#A8D1D7' }, { y: 120, vari: '#B8DAD6' }, { y: 175, vari: '#CBE3D2' }, { y: 225, vari: '#E0EAC9' }, { y: 265, vari: '#F2EBBF' }], y1: rowFar + 40 });
+  { const g = c.createLinearGradient(0, -400, 0, rowFar + 40);   // yksi tasainen liukuma (ei portaita)
+    g.addColorStop(0, '#93C3D6'); g.addColorStop(0.45, '#A9D2D7'); g.addColorStop(0.75, '#CBE3D2'); g.addColorStop(1, '#F2EBBF');
+    c.fillStyle = g; c.fillRect(-100, -500, W + 200, rowFar + 541); }
   for (const [x, y, l, k, s] of [[360, 128, 620, 90, 3], [1290, 92, 760, 100, 8], [980, 232, 380, 52, 19]]) K.pilvi(c, { x, y, l, k, siemen: s, vari: '#FFF8DE', varjo: '#EFE4B9' });
 
   // 2. vesi: vaakakaistat etäisyyden mukaan (kova raja), välkkeet vedessä (suurimmat vasemmalla auringon puolella)
@@ -295,22 +298,24 @@ function maisema(c, K, cam, o = {}) {
   const vii = Zs.map((Z) => {
     const wL = wl(Z), wR = wr(Z), xs = xc(Z), dxs = [];
     for (const f of LAHI) dxs.push(-(5.5 + f * (wL - 5.5)));
-    dxs.push(-2.2, 2.2);
+    dxs.push(-2.2, 2.2, -3.6, 3.6, -4.6, 4.6);
     for (let i = LAHI.length - 1; i >= 0; i--) dxs.push(5.5 + LAHI[i] * (wR - 5.5));
     dxs.sort((a, b) => a - b);
     return dxs.map((dx) => ({ dx, p: P(xs + dx, kork(dx, Z), Z), Y: kork(dx, Z) }));
   });
-  const hk = smooth(22, 48, cam.y);   // korkea kamera: kivikko ja rinteiden muoto (jatkuva siirtymä, 33,0 ei muutu)
+  const hk = smooth(0.3, 0.41, kal);   // korkea kamera: kivikko ja rinteiden muoto (jatkuva siirtymä, 33,0 ei muutu)
   const aurinkoXY = [-Math.cos(Math.PI * 25 / 180), Math.sin(Math.PI * 25 / 180)];
   const ops = [];
-  const tasoVari = (a, b, d, tie) => {   // kaistan väri: valaistus normaalista (aurinko vasemmalla 25°), kolme kovaa sävyä
+  const tasoVari = (a, b, d, tie, olka) => {   // kaistan väri: valaistus normaalista (aurinko vasemmalla 25°), kolme kovaa sävyä
     const dX = b.dx - a.dx, dY = b.Y - a.Y, l = Math.hypot(dX, dY) || 1, nx = -dY / l, ny = dX / l;
     const lam = nx * aurinkoXY[0] + ny * aurinkoXY[1], dd = lam - Math.sin(Math.PI * 25 / 180);
     if (tie) return dd < -0.2 ? TIE.varjo : TIE.valo;
-    const vanha = dd > 0.14 ? MAA.valo2 : dd > -0.1 ? MAA.valo : dd > -0.26 ? MAA.keski : dd > -0.4 ? MAA.varjo : MAA.syva;
+    const vanha = olka ? MAA.valo : dd > 0.14 ? MAA.valo2 : dd > -0.1 ? MAA.valo : dd > -0.26 ? MAA.keski : dd > -0.4 ? MAA.varjo : MAA.syva;
     if (hk < 0.01) return vanha;
     const g = dY / (dX || 1);   // rinteen nousu: >0 = vasen rinne (valossa), <0 = oikea rinne (varjossa, aurinko 25° vasemmalla)
-    const uusi = g > 0.12 ? MAA.valo2 : g > 0.03 ? MAA.valo : g > -0.04 ? MAA.keski : g > -0.16 ? MAA.varjo : MAA.syva;
+    const Lv = clamp(0.5 + g * 2.6, 0, 1);   // 0 varjo .. 0,5 pohja .. 1 valo: jatkuva, raja kulkee harjanteen lakea pitkin vähitellen
+    const pohja = MAA.keski, valoV = '#DDD470', varjoV = seko(seko(pohja, '#000000', 0.34), '#2C4A5C', 0.2);   // varjo = sama vihreä tummempana ja viileämpänä
+    const uusi = Lv < 0.5 ? seko(varjoV, pohja, Lv * 2) : seko(pohja, valoV, (Lv - 0.5) * 2);
     return seko(vanha, uusi, hk);
   };
   for (let i = 0; i + 1 < Zs.length; i++) {
@@ -319,7 +324,7 @@ function maisema(c, K, cam, o = {}) {
       // heijastus vedessä: harjun rinteet peilautuvat vedenpinnan yli (litteä tumma vihreä, peittyy omalla rinteellä ja lähemmillä viipaleilla)
       if (!o.pieni) {
         const vv = VESI_VARIT[Math.max(0, VESI_Z.findIndex((z) => z <= d))], rv = seko(vv, ilma('#2B6650', d), 0.55);
-        for (const [js, jm] of [[0, 7], [nb, 10]]) {
+        for (const [js, jm] of [[0, 7], [nb, 14]]) {
           const a0 = A[js].p, b0 = B[js].p;
           const a1 = P(xc(Zs[i]) + A[jm].dx, 2 * VESI - A[jm].Y, Zs[i]), b1 = P(xc(Zs[i + 1]) + B[jm].dx, 2 * VESI - B[jm].Y, Zs[i + 1]);
           if (a0 && b0 && a1 && b1) taytto(c, [b0, b1, a1, a0], rv);
@@ -329,7 +334,7 @@ function maisema(c, K, cam, o = {}) {
         const a0 = A[j].p, a1 = A[j + 1].p, b0 = B[j].p, b1 = B[j + 1].p;
         if (!a0 || !a1 || !b0 || !b1) continue;
         const dxm = (A[j].dx + A[j + 1].dx) / 2, tie = Math.abs(dxm) < 2.3, olka = !tie && Math.abs(dxm) < 5.6;
-        let vari = tie ? tasoVari(A[j], A[j + 1], d, true) : olka ? MAA.valo : tasoVari(A[j], A[j + 1], d, false);
+        let vari = tie ? tasoVari(A[j], A[j + 1], d, true) : tasoVari(A[j], A[j + 1], d, false, olka);
         if (j === 0 || j === nb - 1) vari = RANTA;                     // rantahiekka ensimmäisellä kaistalla
         if (!tie && !olka && (j === 1 || j === nb - 2) && vari === MAA.valo2) vari = MAA.valo;
         taytto(c, [b0, b1, a1, a0], ilma(vari, d));
@@ -380,6 +385,21 @@ function maisema(c, K, cam, o = {}) {
     if (!o.pieni) K.heittoVarjo(c, { x: b[0], y: b[1], alfa: 0.5, kehys: [b[0] - hpx * 0.4, b[1] - hpx, b[0] + hpx * 0.4, b[1] + 6] }, (bb) => K.manty(bb, { ...par, vari: '#000', valoVari: '#000', runko: '#000' }));
     K.manty(c, par);
   } });
+  if (cam.puuhun && !o.pieni) ops.push({ z: ETUMANTY.Z - 0.9, f: () => {   // pyörä nojaa mäntyyn tien puolelta (B011)
+    const bt = P(ETUMANTY.X, ETUMANTY.Y, ETUMANTY.Z), pb = P(ETUMANTY.X - 0.9, ground(ETUMANTY.X - 0.9, ETUMANTY.Z - 0.9), ETUMANTY.Z - 0.9);
+    if (!bt || !pb) return;
+    const u = 0.246 * pb[2], bx = bt[0] - 5.0 * u, by = pb[1];
+    const pyora = (cc) => { cc.save(); cc.translate(bx + 2.64 * u, by); cc.rotate(0.1); cc.translate(-2.64 * u, 0); piirraPyora(cc, { x: 0, y: 0, korkeus: 7.5 * u, vaihe: 0.2, suunta: 1 }); cc.restore(); };
+    K.heittoVarjo(c, { x: bx + 2.64 * u, y: by, alfa: 0.55, kehys: [bx - 2.5 * u, by - 6 * u, bx + 6 * u, by + u] }, (bb) => pyora(bb));
+    pyora(c);
+  } });
+  if (cam.ajaa && !o.pieni) { const Zr = cam.z + 36, Xr = xc(Zr) - 0.5; ops.push({ z: Zr, f: () => {   // hän pyörällä tiellä, pieni (B015)
+    const pr = P(Xr, ground(Xr, Zr), Zr);
+    if (!pr) return;
+    c.save(); c.translate(pr[0], pr[1]);
+    K.hahmo(c, { x: 0, y: 0, korkeus: 1.8 * pr[2], suunta: 1, asento: { ...TOIMINNOT.pyoraily(cam.vaihe), poljin: cam.vaihe }, varjoAlfa: 0.5 });
+    c.restore();
+  } }); }
   ops.sort((a, b) => b.z - a.z);
   for (const op of ops) op.f();
 }
@@ -402,6 +422,18 @@ function lumKartta(K, cam) {
   };
 }
 
+// Lähikerros: 6 isoa epätarkkaa kultaista kiekkoa (täytetty, ei reunaa), hitaat silmukat virtauksen vaiheessa
+function bokeh(c, ph, lit) {
+  for (let i = 0; i < 6; i++) {
+    const q = (j) => hash(i * 4.13 + j * 1.91 + 801);
+    const x = 160 + 1600 * q(1) + 120 * Math.sin(ph * 0.35 + q(2) * 6.28), y = 130 + 760 * q(3) + 80 * Math.cos(ph * 0.3 + q(4) * 6.28), r = 28 + 22 * q(5);
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(236,204,110,0.34)'); g.addColorStop(0.6, 'rgba(233,200,97,0.26)'); g.addColorStop(1, 'rgba(233,200,97,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+  }
+  void lit;
+}
+
 export const kortti = teeKortti({
   id: 'kuula_harju', paletti: { tausta: '#9CC9D6' },
   // aurinko 25° vasemmalla (kuvan ulkopuolella): valo tulee vasemmalta ylhäältä, varjot oikealle (heitto = 1 / tan 25° ≈ 2,1 x korkeus)
@@ -417,14 +449,15 @@ export const kortti = teeKortti({
     const laskeutuminen = (dimA.loppu - dimA.alku) / LASKU_JAKO;
     const aan = (t) => S.kanava('orkesteri_aanekkyys', t);
     const etene = S.voima((t) => 0.3 + aan(t), { massa: 3, kitka: 1.5 });
+    const tAjo = Math.max(...S.ev.tahdin_alut.filter((x) => x <= tPyy2));   // B015:n alku (47,24): hän ottaa pyörän ja lähtee ajamaan
     const kamera = (t) => {
       const m = Math.max(0, etene.paikka(t) - etene.paikka(tAlku)) * ETENEMIS_M;
       const nou = smooth(tPyy2, tPyy2 + NOUSU_S, t), kall = smooth(tPyy2, tPyy2 + KALL_S, t);
       const hc = lerp(lerp(HC.yk, HC.pk, smooth(tTulo, tPyy1, t)), HC.la, nou);
       const z = m, off = lerp(-3, 3, kall);
-      return { x: xc(z + lerp(20, 30, kall)) + off, y: hc, z, kall: lerp(KALLISTUS, KALL_LA, kall) };
+      return { x: xc(z + lerp(20, 30, kall)) + off, y: hc, z, kall: lerp(KALLISTUS, KALL_LA, kall), puuhun: t < tAjo, ajaa: t >= tAjo, vaihe: etene.paikka(t) * 0.9 };
     };
-    return { ravistukset, laskeutuminen, kamera };
+    return { ravistukset, laskeutuminen, kamera, etene };
   },
   piirra(K, t, S, Va) {
     const cam = Va.kamera(t);
@@ -443,7 +476,7 @@ export const kortti = teeKortti({
       hile(c, { ...hy, laji: 'koivunsiemen', maara: 12, siemen: 6, mittakaava: 0.62 });
       hile(c, { ...hy, laji: 'siitepoly', maara: 330, siemen: 9, mittakaava: 1.5 });
       // lähikerros: muutama iso sumea hiutale, kaikki harjun kultaa/pronssia (ei harmaata)
-      kimalle(c, { ...yht, maara: 520, siemen: 11, syvyys: 'etu', mittakaava: 0.95 * ALUE_MITT, savyt: ['#C99A3C', '#B8863A', '#D9B04E'], savyOsuus: 1 });
+      bokeh(c, Va.etene.paikka(t), lit);   // lähikerros: pehmeitä, epätarkkoja kultaisia kiekkoja
     });
   },
 });
