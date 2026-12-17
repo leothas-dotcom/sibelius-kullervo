@@ -2102,3 +2102,13 @@ Klo 14.53 (P78:n jatko, sanatarkasti; kysymykseen "kirjoitanko tyylioppaan versi
 > "kyllä ja näytä minulle se kässäri"
 
 **Tuottajan kirjaus:** uusi käsikirjoitus (versio 4, "Kullervo 2027 – Lasikuula") kirjoitettu `docs/kasikirjoitus.md`:hen: osa 1 luettava kässäri, osa 2 kuvakäsikirjoitus (siirretty `runs/pallo/storyboard.md`:stä). Vanha versio 3 (postikortit) siirretty kokonaisena `docs/hylatyt/kasikirjoitus_v3_postikortit.md`:hen. Seuraavaksi tyyliopas versio 5.
+
+Klo 15.38–15.42 (P78:n jatko, sanatarkasti):
+> "No niin, pyydä sitten rakentajia generoimaan nuo stillit ja mä arvioin ne, että miltä ne näyttää."
+> "Ei helvetti. En halua, että teet jotain toisia työkaluja nyt. Jumalauta, pyydät sitä mun konetta, jossa nämä työkalut on, niin tekemään ne vittu renderit."
+> "Oletko sä ylipäänsä rakentanut ne kohtaukset vielä?"
+> "Siis miten sä voit olla näin pihalla tästä projektista?"
+> "No, jos sinulla on pääsy niihin tiedostoihin, niin miksi et pysty sitten luomaan uusia tiedostoja tämän keskustelun perusteella?"
+> "Ja ei tietenkään tarvitse koko maailmaa keksiä uudestaan, kun meillä, jos katsot, että mitä siellä on aikaisemmin tehty, niin varmaan sieltä jotenkin selviää, että mitä on käytetty ja miten nämä niin kuin uudet maailmat luotaisiin. No niin, mutta tässä pitää olla taas tosi tarkka, että tämä meidän koko tekemä työ siirtyy nyt todellisuuteen. Nyt me ollaan tähän mennessä vasta kuviteltu asioita. Eli miten sä yksityiskohtaisesti siirrät tämän kaiken meidän tekemän työn niin todellisuuteen."
+
+**Tuottajan kirjaus:** koodia ei vielä ollut; tuottaja ei sanonut sitä selvästi. Projektin oma `render/lukittu.mjs` toimii pilvi-istunnossa Chromella ilman näytönohjainta (todennettu `testi`-kohtauksella), joten stillit ja lyhyet pätkät tehdään täällä samalla koodilla; koko vedos koneella. Siirtosuunnitelma kirjoitettu rakentajan ohjeeksi `saannot.md` §F.

@@ -92,20 +92,69 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
    Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
-## F. Kohtausrakentajan ohje (VANHENTUNUT 17.12.2026: koski postikorttiversiota; uusi ohje kirjoitetaan ennen pilottia. Sitovia ovat käsikirjoitus v4 ja tyyliopas v5.)
-Hyväksymiskriteeri on kohta 0 yllä. Lue lisäksi `docs/tuotanto.md`:n jaksot P20 ja P21 (Nikon palaute vedoksesta, sanatarkasti) ENNEN kuin teet mitään.
+## F. Rakentajan ohje: Lasikuula (tuottaja 17.12.2026; SITOVA)
+Tämä on se, miten käsikirjoitus v4 (`docs/kasikirjoitus.md`) ja tyyliopas v5 muuttuvat koodiksi. Lue molemmat ensin, erityisesti kuvakäsikirjoituksen §0 ja §A.
 
-Mitä muuttui:
-1. Kohtaukset eivät ala postikortteina. Reunusta ja kuvatekstiä ei ole (kirjasto pakottaa `kehys = 0`); älä rakenna alkua sen varaan.
-2. `docs/kasikirjoitus.md`:n osa VERSIO 2 (V2.1–V2.6) on sitova ja voittaa version 1. Jokaisessa kohtauksessa HALUAA · TEKEE · ESTE ·
-   TUNNE (taulukko V2.3), korttirituaali (V2.5), viisi musiikkikerrosta (V2.4) ja logiikan tarkastus (V2.6).
-3. Ei kuolleita hetkiä: hän ei seiso katsomassa. Yli 4 s ilman hänen tekoaan = vika.
-4. Säilytä toimiva: kasvojen kääntymiset, hahmon perusanimaatio, miljööt ja värit (Niko: "todella hienoja ja todella upean näköisiä").
-   Muuta sitä, MITÄ HÄN TEKEE, älä maisemaa.
-5. Raportissa per kohtaus: (a) yksi lause "haluaa–tekee–este–tunne" sellaisena kuin se stilleistä näkyy, (b) viisi musiikkikerrosta:
-   vastaanottaja ja datan nimi, (c) V2.6:n viisi kohtaa: tarkastettu / vika, (d) pisin väli ilman tekoa sekunteina.
-6. Liike tarkastetaan liikkeenä: renderöi lyhyt pätkä (`--start A --end B --out runs/kortti/<id>/<nimi>.mp4`, enintään 12 s) tai
-   ruutusarja 1/30 s välein, älä pelkkiä yksittäisiä stillejä.
+### F1. Mistä rakennetaan (ei keksitä uudelleen)
+- **Runko** `visual/runko.js`: HDR-putki, alinäytteet, kamera ja `seek(t)`. Ennallaan.
+- **Kuvituskirjasto** `visual/kortti.js` (`teeKortti`, ohje `visual/KORTTI.md`): syvyystasot ja parallaksi (`K.taso`, `K.maailma`), valo (`valo`-olio, palikoiden `valoVari`) ja heittovarjot (`K.heittoVarjo`, saannot 13b).
+  - Palikat: `taivas`, `kiekko`, `pilvi`, `vaara`, `manty`, `kuusi`, `koivu`, `metsanreuna`, `jarvi`, `lumi`, `tahdet`, `kaislat`, `laituri`, `vene`, `hahmo`.
+  - `kehys: 0` aina (ei postikorttireunusta).
+- **Hahmo** `visual/keho.js` ja `visual/hahmo.js` (ohje `visual/KEHO_ASENNOT.md`). Vain olemassa olevat asennot ja toiminnot:
+  - asennot: `seisoo`, `kavely`, `tuulessa`, `laulaa`, `leveasti`, `polvillaan`,
+  - toiminnot: `TOIMINNOT.pyoraily` ja `piirraPyora`, `tasapaino`, `kammen`, `lammittely` (kämmenet tulta päin), `kammenPintaan`,
+  - huuto on ilmeparametri `huuto`.
+  - Uusi asento vain tuottajan päätöksellä.
+- **Data:** `S`-rajapinta (`S.cue`, `S.voima`, `S.pehmea`, `S.ennakoi`, `S.isku`, kanavat). Kaikki ajat cueista, ei sekunteja koodissa.
+- **Aikajana** `visual/aikajana.js`: uusi aikajana `lasikuula` kuvakäsikirjoituksen jaksorajoista ja taitteista. Vanha `oletus` jää arkistoksi.
+- **Renderöinti ja tarkastus:** `render/lukittu.mjs` (stillit, pätkät, nykäysmittari `--nykays`), `docs/tyokalut.md`.
+
+### F2. Mitä tehdään uutta (vain nämä)
+1. **`visual/kuula.js`** (yhteinen):
+   - (a) Lasin kaari ja heijastus kuulan sisäkuvien reunoille.
+   - (b) Hile: deterministinen hiukkasjoukko `t`:n funktiona, pohjana `kortti.js`:n `lumi`.
+     - Materiaali: siemen, siitepöly, kipinä, tuhka, lehti, lumi, sade, lasipöly tai höyhen.
+     - Liike nesteessä silmukoina.
+     - Musiikki: `melodia_f0` ohjaa korkeutta, äänekkyys tiheyttä ja tempo nopeutta.
+     - Tiheys enintään 12 %. Kasvot ja cue-kohta jätetään vapaiksi.
+     - Näkyy vain valossa.
+   - (c) Särö S0–S3: muoto kiinteä, kasvaa vain huutocueista.
+   - (d) Kuula esineenä hyllyllä: lasi, jalusta, heijastus ja sisällön pienoiskuva. Pienoiskuva piirretään kuulan oman kohtauksen piirtofunktiolla pienennettynä.
+2. **Uudet palikat** kuvakäsikirjoituksen §A:n mitoin: hirsisauna, halkopino (40 yksittäistä pölkkyä), nuotio, istumapölkky, kallio ja lohkareet, kääpiökoivu, myymälä, ikkuna ja hylly, pysäkkikatos ja penkki, katulamppu ja valokartio, tuulivoimalan vilkku, auto, joutsen sekä pitkospuut. Jokainen palikka:
+   - on umpinainen muoto,
+   - saa valosävyn ja varjosävyn,
+   - heittää varjon `K.heittoVarjo`:lla kosketuskohdasta.
+3. **Kohtaustiedostot** (`teeKortti`, ankkuritaulukko tiedoston alussa, `kamera` ja `piirra` puhtaina `t`:n funktioina):
+   - `kohtaukset/pysakki.js`: ulkopaikka ja kuula 4. Otokset K01, K02, K05-a/b, K08–K13, K14-a/b, K18–K21.
+   - `kohtaukset/kuula_harju.js`: K03, K04, K14-c/d, K15.
+   - `kohtaukset/kuula_sauna.js`: K05-c…K06, K16.
+   - `kohtaukset/kuula_tunturi.js`: K07, K17.
+4. **Vanhoja kohtaustiedostoja** (k01–k21, katu, tunturi, kortti_esine) ei kopioida maisemiksi (Niko 13.38). Toimivan tekniikan (esim. veden, joutsenen tai pyörän piirto) saa lukea mallina.
+
+### F3. Järjestys
+1. **Stillit ilman häntä:**
+   - `kuula.js` ja `pysakki.js` (K01-a 3,0 s ja K08-d 216 s),
+   - `kuula_harju.js` (K03-b 33 s),
+   - `kuula_sauna.js` (K05-c 94,5 s),
+   - `kuula_tunturi.js` (K07-a 164 s).
+
+   Niko arvioi.
+2. **Hahmo stilleissä:** yksi still per kuula hänen kanssaan (rigi, mittakaava, valo, varjo). Niko arvioi.
+3. **Pilotti liikkeessä:** K01–K04 (0:00–1:29). Pyöräily otetaan siitä k03:n git-versiosta, jossa se toimi. Laatuportti E2, ja pätkä Nikolle.
+4. **Muut jaksot** kaksi kerrallaan, joka kerta laatuportti.
+5. **Vedos 8** koko teoksesta koneella.
+
+### F4. Tarkastus joka vaiheessa (E2)
+- Rakentaja katsoo omat stillinsä (Read) ennen raporttia.
+- Tuottaja katsoo jokaisen stillin.
+- Tuore kriitikko tarkistaa stillit kuvakäsikirjoituksen §A:ta, tyylioppaan v5:tä ja `runs/pallo/kriitikko.md`:n tarkistuslistaa vasten.
+- Liikkeessä lisäksi nykäysmittari, ponnahdusten tarkistus ja regressio.
+- Vasta tyhjä kriitikon lista vie työn Nikolle.
+
+### F5. Missä ajetaan
+- **Stillit ja lyhyet pätkät:** pilvi-istunnossa samalla koodilla ja samalla `render/lukittu.mjs`-komennolla, Chromella ilman näytönohjainta. Se on hidasta mutta sama kuva.
+- **Koko vedos:** koneella (näytönohjain).
+- **Koodi:** kirjoitetaan työkopioon ja viedään koneelle ja commitoidaan vasta, kun vaihe on hyväksytty.
 
 ## G. Tiedostokartta (Nikon päätös 7.12.2026: ei uusia tiedostoja; tuottaja päättää, mitä tiedostoja on)
 **Kolme tiedostoa kertoo, mitä videossa pitää tapahtua. Agentti lukee nämä kolme ja tämän sääntötiedoston, ei muuta, ellei brief nimeä:**
