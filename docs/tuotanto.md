@@ -2059,3 +2059,9 @@ Klo 13.34 (P78:n jatko, sanatarkasti, kaksi viestiä):
 > "Ja niitä palloja oli siis kuinka monta? Mitkä pallot näkyy milloin?"
 
 **Tuottajan kirjaus:** pallojen määrä ja aikataulu kirjattu runkoon (`runs/pallo/brief.md` v4.1, osio "Pallot"): kuusi palloa, joista kolmeen palataan talvella. "Matka ajassa eteenpäin" tulkittu vuodenkierroksi kesästä talveen; Nikolta kysytty, tarkoittiko hän aikakausia.
+
+Klo 13.37–13.38 (P78:n jatko, sanatarkasti):
+> "Kolme palloa peräkkäin? Siis mitä että?"
+> "Siis mitä? Suunnittelit että et muuta ollenkaan noita nykyisiä maisemia? Laitat ne vaan palloon? Häh? Tietysti pallot suunnitellaan uusiksi. Ne oli niin rikki että pallon laittaminen päälle ei korjaa tilannetta"
+
+**Tuottajan kirjaus:** Lasikuula v4.1 kantoi vanhan kohtausluettelon paikat (laituri, harju, juna, sauna, tunturi, korpi, suo, pysäkki, joutsenlampi) palloihin. Se oli väärin. Kaikki pallot suunnitellaan ja rakennetaan uusiksi. Vanhoista kohtauksista ei käytetä maisemia eikä kohtauskoodia; käytössä pysyvät vain työkalut, rigit (käsi ja kasvot), mittausdata ja renderöinti (Niko 12.01). Nikon kehumista asioista säilyvät tunnelmat, eivät vanhat kuvat. Jokainen pallo suunnitellaan ensin piirustuksena: idylli, mitä sen alta paljastuu, jokainen esine (muoto, mittakaava, valo, varjo, kosketus), hile ja sen liike musiikissa sekä hänen paikkansa ja tekonsa. Niko näkee jokaisen pallon stillinä ennen kuin siihen animoidaan mitään.
