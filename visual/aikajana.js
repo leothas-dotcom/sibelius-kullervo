@@ -52,13 +52,26 @@ const V1_HILE = [
   [672.72, 685.19, 'pysakki', [672.7, 675.5, 679.2]],
 ];
 if (VEDOS1) {
+  // Nopeus (Niko 18.12.2026 "pysäytä ja nopeuta"): kimalle lasketaan kerran per ruutu (ruudun keskihetki) välimuistiin ja kopioidaan
+  // jokaiseen alinäytteeseen; aiemmin se piirrettiin 8 kertaa per ruutu. Hiutaleilta jää pois liikesumeus, muuten kuva on sama.
+  let puskuri = null, avainNyt = '';
   asetaKorttiJalki((ctx, t, w, h, S, def) => {
     if (!/^k\d\d$/.test(def.id)) return;   // vain vanhat kohtaukset; uudet piirtävät kimalteen itse
-    const r = V1_HILE.find(([a, b]) => t >= a && t < b);
+    const ruutu = Math.round(t * 30), tk = ruutu / 30;
+    const r = V1_HILE.find(([a, b]) => tk >= a && tk < b);
     if (!r) return;
-    const A = AINEET[r[2]], ox = (w - 1920) / 2;
-    const o = { ...A, t, S, alue: [ox, 0, ox + 1920, 1080], ravistukset: r[3], maara: Math.round(A.maara * 0.28), mittakaava: A.mittakaava * 0.8 };
-    kimalle(ctx, { ...o, syvyys: 'taka' });
-    kimalle(ctx, { ...o, syvyys: 'keski' });
+    const cw = ctx.canvas.width, ch = ctx.canvas.height, T = ctx.getTransform();
+    const avain = `${ruutu}|${cw}x${ch}|${T.a},${T.b},${T.c},${T.d},${T.e},${T.f}|${def.id}|${w}`;
+    if (avain !== avainNyt) {
+      if (!puskuri || puskuri.width !== cw || puskuri.height !== ch) puskuri = new OffscreenCanvas(cw, ch);
+      const x = puskuri.getContext('2d');
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); x.setTransform(T);
+      const A = AINEET[r[2]], ox = (w - 1920) / 2;
+      const o = { ...A, t: tk, S, alue: [ox, 0, ox + 1920, 1080], ravistukset: r[3], maara: Math.round(A.maara * 0.28), mittakaava: A.mittakaava * 0.8 };
+      kimalle(x, { ...o, syvyys: 'taka' });
+      kimalle(x, { ...o, syvyys: 'keski' });
+      avainNyt = avain;
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(puskuri, 0, 0); ctx.restore();
   });
 }
