@@ -1,199 +1,307 @@
-# Stillit: Lasikuulan kuvallinen versio (tuottaja 17.12.2026)
+# Stillien kuvalista: Kullervo 2027 – Lasikuula (ohjaaja, pohjana luonnos 7.1 `runs/pallo/storyboard.md`; Nikon 17.12. klo 17.57–20.48)
 
-Tavoite: kuusi esimerkkikuvaa käsikirjoituksesta v4. Niko arvioi niistä, mätsääkö tyyli, ennen kuin mitään tehdään liikkeeseen (Niko 17.12. klo 15.43: "ei vielä tehdä oikeasti sitä videota, eikä tarvitse renderoida liikettä, mutta rendaa nyt tämmöiset esimerkkikuvat, mistä mä voin antaa palautetta").
-
-Sitovat lähteet ovat tässä järjestyksessä:
-1. `docs/visuaalinen_tyyli.md` (v5)
-2. `docs/kasikirjoitus.md` (v4: osa 1, osan 2 §0 ja §A sekä mainittu otos)
-3. `docs/saannot.md` (§0, B, F)
-
-Tämä tiedosto tarkentaa, mitä kussakin kuvassa on. Jos tämä on ristiriidassa tyylioppaan kanssa, tyyliopas voittaa.
-
-## Miten tehdään (saannot §F)
-- Rakennetaan olemassa olevalla: `visual/kortti.js` (ohje `visual/KORTTI.md`), hahmo `visual/keho.js` ja `hahmo.js` (ohje `visual/KEHO_ASENNOT.md`), runko ja `S`-rajapinta (`visual/RUNKO.md`). Mallia näkee esimerkiksi tiedostoista `kohtaukset/k02.js` ja `k06.js`. Niiden maisemia ei kopioida.
-- Uutta tehdään vain nämä: `visual/kuula.js`, `visual/kohtaukset/pysakki.js`, `kuula_harju.js`, `kuula_sauna.js` ja `kuula_tunturi.js`, sekä niiden tarvitsemat uudet muodot kohtaustiedoston sisällä tai `kuula.js`:ssä.
-- Jokaisella kohtauksella on `paperi: 0`, koska postikortin paperipinta kuului vanhaan tyyliin.
-- Teksti piirretään kanvakseen, ei DOM-tekstinä.
-- Kuva on oikein stillin hetkellä. Liikettä ei vielä arvioida. Kaikki ajat tulevat silti cueista (`S.cue`, jaksot ja iskut), ei sekunneista, jotta koodi kelpaa liikkeen pohjaksi. Ankkuritaulukko on tiedoston alussa.
-- Ei `Math.random`ia eikä `Date`a.
-- Työkopio on `/home/claude/proj`. Mitään ei viedä Nikon koneelle ennen kuin hän on nähnyt kuvat.
-- Still tehdään projektin omalla komennolla, jokainen kierros omaan hakemistoonsa:
-  `cd /home/claude/proj && PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome node render/lukittu.mjs --data build/kullervo1 --page "visual/index.html?kohtaus=<id>&ali=4" --stills <aika> --dir runs/stillit/<id>_<kierros>`
-- Rakentaja katsoo jokaisen stillinsä itse ja vertaa sitä kortin tarkistuslistaan ennen raporttia.
-
-## Tuottajan ratkaisut, joissa lähteet olivat ristiriidassa tai vaiti
-1. **Kuulat eivät hehku omaa valoa** (tyyliopas §3 voittaa kuvakäsikirjoituksen A5:n "oma valo heikko"). Niiden värit näkyvät ikkunan oman lampun valossa.
-2. **Katulampun varjo lasketaan geometriasta.** Lamppu on pistevalo 5 m korkeudella, joten varjon pituus on hahmon korkeus × etäisyys lampusta / (5 m − hahmon korkeus) ja suunta lampusta poispäin. A4:n "2,2 × pituus" ei päde, koska se ei sovi lampun etäisyyteen. Sateessa varjo on pehmeä.
-3. **Tunturissa ei ole punaista** (tyyliopas §8: punainen säästetään K19:ään). Ruska, kääpiökoivut ja lehdet ovat syvää oranssia ja ruosteen ruskeaa.
-4. **Ulkopaikan järjestys vasemmalta oikealle:**
-   - katulamppu (pylväs 5 m),
-   - 2 m väli,
-   - pysäkkitolppa (3 m, tyhjä sininen kiekko 0,45 m) katoksen vasemmalla kulmalla,
-   - katos (2,2 m leveä, 2,4 m korkea, takaseinä umpinaista lautaa, penkki 2 m × 0,45 m) myymälän etuseinän edessä 0,3 m irti seinästä,
-   - 0,4 m väli,
-   - ikkuna (3 × 1,5 m, alareuna 0,9 m),
-   - loput myymälän seinää ja ovi (1 × 2,1 m, rullaverho alhaalla).
-
-   Myymälä on 9 m leveä ja 4 m korkea, ja sen musta tasakatto on 0,6 m seinän yli. Tie kulkee kuvan alaosassa vasemmalta oikealle ja kaartaa oikealla metsään.
-5. **Alkuruudun teksti** sijoittuu ikkunan alapuoliselle pimeälle alueelle, eli seinän alaosaan ja jalkakäytävän reunaan, koska ikkuna täyttää kuvan leveydestä ison osan.
+Tehtävä: stillit ilman liikettä. Osa A: yksi still jokaisesta suunnitellusta maailmasta ja tilasta (16 kuvaa). Osa B: kuvakäsikirjoitus kuvina aikajärjestyksessä 0,0–774,2 s (132 korttia, 114 otosta). Jokainen kuva on oikea ruutu projektin omasta renderöijästä (`render/lukittu.mjs`) tarkalla ajalla t, ja sama kuva päätyy videoon. Ajat ja cue-id:t ovat dataa (`annotations/cuet_kullervo1.json`); ajat, joille ei ole cue-id:tä, on merkitty "ei cue-id".
 
 ## Yhteistä kaikille kuville
-- Tyyli on isoja litteitä väripintoja ja kovia rajoja. Jokaisella muodolla on valosävy ja varjosävy. Ei liukuvärimössöä, ei kohinalaikkuja eikä fotorealismia.
-- Kerroksia on vähintään kolme. Tyhjää tilaa on vähintään 30 %, eikä horisontti ole keskellä.
-- Mikään ei näy toisen läpi. Aallot ovat vain vedessä.
-- Yksi nimetty päävalo. Varjot lähtevät kosketuskohdasta valosta poispäin, samaan suuntaan ja samanpituisina. Sateessa varjo on pehmeä tummuma.
-- **Kullervo:** 1,8 m, yönsininen anorakki, luunvalkea villapaita, harmaat housut, indigonsiniset raitasukat, vaelluskengät ja okra reppu.
-  - Tukka on kuvan ainoa kylläinen keltainen.
-  - Ei hymyä. Ei mitään kädessä. Hän seisoo maassa.
-  - Vain rigin olemassa olevat asennot ja toiminnot (KEHO_ASENNOT.md). Jos jotain ei voi tehdä, lähin rigin keino valitaan ja kerrotaan raportissa.
-- **Kuulan sisällä:**
-  - Lasin kaari näkyy hentona heijastavana viivana kuvan ylä- ja sivureunoissa (ei kehys eikä ympyrä).
-  - Hile leijuu nesteessä silmukoina. Se näkyy vain valossa, peittää enintään 12 % kuvasta, eikä sitä ole kasvojen päällä.
-- **Ulkona:** sade näkyy vain valossa (lampun kartio ja ikkunan valo). Muu on pimeää. Vuosi 2027 näkyy tuulivoimaloiden valkoisina vilkkuina ja tien LED-valoina, pieninä valkoisina pisteinä.
-- **Ei tekstiä** missään muualla kuin kuvassa 1. Pysäkin kiekko ja myymälän otsalauta ovat tyhjiä.
-
-## `visual/kuula.js`: sopimus (nimet ja parametrit kiinteät; rakentaja 1 toteuttaa, muut käyttävät)
-```js
-export const KUULAT = { harju, sauna, tunturi, pysakki }   // paletit (tyyliopas §3) ja kunkin hilelaji
-export function kaari(c, o)       // K.pysyva-tasossa (ruutukoordinaatit 1920x1080). o: { voima 0..1 (1 = K08-d:n koko kaari taivaalla, 0.35 = hento reunaviiva sisäkuvissa), vari, saro 0..3, t }
-export function hile(c, o)        // nykyiseen tasoon. o: { t, S, laji: 'siemen'|'siitepoly'|'kipina'|'tuhka'|'lehti'|'lumi'|'sade'|'lasipoly'|'hoyhen',
-                                  //   alue: [x0,y0,x1,y1], maara, siemen, leiju 0..1 (0 = putoaa kuin sade, 1 = leijuu nesteessä), pysahdys 0..1 (1 = jäätynyt paikalleen),
-                                  //   valo: (x,y) => 0..1 (hiukkanen näkyy vain valossa), vapaa: [[x,y,r], ...] (kasvot ja cue-kohta), mittakaava }
-export function saro(c, o)        // o: { x, y, r (lasin säde px), vaihe 0..3, valo: [dx,dy] (mistä valo osuu), kirkkaus }
-export function kuulaEsine(c, o)  // kuula hyllyllä. o: { x, y (jalustan alareuna), d (lasin halkaisija px), laji: 'harju'|'sauna'|'tunturi', t, S, saro 0..3, lamppu: [x,y] (heijastuspiste), valo }
-```
-- Hileen liike on musiikkia: korkeus seuraa `melodia_f0`:aa, tiheys `orkesteri_aanekkyys`tä ja nopeus `tempo`a, kaikki inertialla (`S.voima` tai `S.pehmea`). Hiukkasen paikka on t:n puhdas funktio.
-- `kuulaEsine` piirtää 25 cm lasipallon ja 10 cm tumman puujalustan:
-  - lasin kaaren heijastus ja katulampun piste ylävasemmalla,
-  - kontaktivarjo hyllyllä,
-  - sisällä pienoiskuva saman kuulan tunnuskuvasta samoilla väreillä: harju = harjanne kahden järven välissä ja aurinko; sauna = musta järvi, saunan siluetti, nuotion piste ja kipinät; tunturi = loiva rinne, siniset kaukotunturit ja matala aurinko,
-  - hile pienenä.
-
-  Sade ei ole kuulan pinnalla, koska kuulat ovat ikkunan takana. Sadeviirut kuuluvat ikkunalasiin (pysakki.js).
+1. **Koko 1920x1080.** Ei tekstiä missään kuvassa, paitsi B001:n alkukortti (JEAN SIBELIUS · KULLERVO OP. 7 · I, alakolmannes, järjestelmän serif, valkoinen 80 %). Aika, jakso, taso ja kuvateksti tulevat sivulla kuvan alle, ei kuvaan.
+2. **Sisäkkäiset maailmat (tyyliopas §2.3).** Sisäkuvissa (T1, T2) koko kuva on yhtä maailmaa: ei lasia, kaarta, kupolia eikä läpinäkyvää kalvoa. Lasi näkyy vain, kun pallo on esine (A01, A02, A15, A16 ja O1–O2) ja siirtymien vaiheissa (O3–O5, P1–P3, X15, X16): linssi, ylösalainen tausta, heijastusrengas, vääristymä ja vesiviiva, Snellin ikkuna ja peili.
+3. **Valo.** Jokaisessa kuvassa on yksi nimetty päälähde, ja kaikki varjot lankeavat siitä poispäin samaan suuntaan ja samalla pituudella (sade, pyry ja pilvi = vain pehmeä tummuma kosketuskohdassa; ikkuna ei heitä varjoa). Kuula ei hehku omaa valoa; sen kirkastuminen on ulkoista valoa.
+4. **Syvyys ja tila.** Vähintään kolme tasoa (etu, keski, tausta) sekä hiutalekerrokset (lähin kerros 4–8 suurta sumeaa hiutaletta, keskikerros teräviä, kaukana pisteitä ja sumua); vähintään 30 % tyhjää tilaa; horisontti ei keskellä (kolmasosa- tai kaksikolmasosalinja).
+5. **Kimalle (T2 ja T1 ravistunut).** 1500–2500 litteää hiutaletta koko tilavuudessa (3–7 px, kaukana 2 px, lähimmät 22–32 px), enimmäkseen tummia; noin 15 % välähtää valoon käännyttyään (3–5 ruudun halo). Peitto 2–5 % rauhassa, myrskyssä enintään 8 % (katto 12 %). Hiutaleissa on lyhyt liikejälki virtauksen suuntaan (N1 0,03 · N2 0,07 · N3 0,15 · N4 0,4 kuvan korkeutta/s), jotta stillikin näyttää virtaavalta eikä jäätyneeltä; tiheys kasvaa, kun hän ei ole kuvassa.
+6. **Eri maailmoilla eri aine.** Harju: kultaiset hiutaleet, koivun siemenet, siitepöly. Sauna: oranssit kipinät ja harmaa tuhka. Tunturi: ruskan lehdet (oranssi, ei punaista). Talvella lumi. T1 ravistunut: hopea ja sinivalkoinen kimalle sekä kelluvat pisarat. T1 tyyni: sade tai lumi putoaa suoraan ja nopeasti, ei yhtään litteää hiutaletta. T1 lasi poissa: ei nestettä, lasipöly ja sirut putoavat suoraan, revontulet ovat valoa (verhoja), eivät hiukkasia.
+7. **Kasvot ja cue-kohta vapaina** hileestä (lähihiutaleet ovat kameran ja hänen välissä, mutta eivät kasvojen eivätkä tapahtuman päällä).
+8. **Kädet ja kuula.** Pallo kannetaan kahdella kädellä (`TOIMINNOT.kanto`, kyynärvarret vaakaan, kämmenet kuulan alla, ei sormiotetta, 19b a–g); kuula ja kädet piirretään yhtenä kappaleena. Kädessä pidetyt esineet ovat heikoin kohta: jokainen käsikuva (A15, B001–B007, X1 O1–O2, X2, X4, X5, X6, I1, I2, X11–X14) katsotaan erikseen suurennettuna.
+9. **Pois:** postikortit, joulupukki, Kalevalan tapahtumat, kehdot, kyltit, kaiverrukset, näytöt, kolmen pallon esittely alussa, lasin kaari sisäkuvassa. Kullervo on moderni (2027): LED, auto, tuulivoimaloiden valkoiset vilkut.
+10. **Punainen vain revontulten valona** (J18, #BA2B28; J19 kellanvihreä #A6E878). Saunan kipinät ovat oranssia.
+11. **Renderöinti:** A-kuvista A04–A14 ja A15 ovat samat ruudut kuin B-kortit (sama t) ja renderöidään kerran; A01, A02, A03 ja A16 ovat omia ruutujaan.
+12. **Hahmo:** vain rigin asennot ja toiminnot (`seisoo`, `kavely`, `tuulessa`, `laulaa`, `leveasti`, `polvillaan`; `TOIMINNOT.kanto`, `kammen`, `kammenPintaan`, `tasapaino`/`kadetLevalle`, `nyrkit`, `lammittely`, `pyoraily`) ja ilmeet `lepo`, `orpo`, `uhma`, `raivo`, `suru`, `tyhja`, `ihmetys`, `paatos`, `uupumus` sekä ilmeparametri `huuto`. Hymyä ei ole.
 
 ---
 
-## Kuva 1 · K01-a · 5,0 s · alkuruutu (`pysakki`)
-Musiikki: alun jousikuvio, sade tihenee (`cresc_kaari_001`). Teksti on täysin näkyvissä 4,3–6,8 s.
-- **Rajaus:** frontaali hyllykuva. Ikkuna täyttää 65 % kuvan leveydestä (noin 416 px/m) ja on vaakasuunnassa keskellä. Kamera on samalla korkeudella kuin hylly. Häntä ei ole kuvassa.
-- **Ikkuna:** tummaksi maalattu umpinainen kehys. Sen takana vaalea puinen takaseinä noin 0,5 m syvyydellä: takaseinän takana ei näy mitään, eikä myymälän sisätilaa näy. Hylly on 0,1 m ikkunan alareunan yläpuolella.
-- **Kuulat:** halkaisija noin 104 px, jalusta noin 42 px. Paikat ovat 0,7, 1,5 ja 2,3 m ikkunan vasemmasta reunasta: vasen harju (kullanvihreä), keskimmäinen sauna (oranssi), oikea tunturi (kylmä meripihka ja sininen). Värit erottuvat selvästi toisistaan jo tästä etäisyydestä.
-- **Ikkunalasi:** 10–20 sadevesiviirua valuu mutkitellen. Tien LED-valo heijastuu valkoisena pisteenä lasin oikeassa yläosassa.
-- **Valo:**
-  - Päälähde on ikkunan oma lamppu, joka on lämmin, ylhäällä ikkunan sisäpuolella eikä näy kuvassa. Se valaisee takaseinän, hyllyn ja kuulat, ja kuulilla on pehmeä kontaktivarjo hyllyllä.
-  - Katulamppu on kuvan vasemman reunan ulkopuolella. Se antaa kylmän valkoisen reunavalon ikkunan kehyksen vasempaan reunaan ja sadeviiruihin vasemmalla.
-  - Märällä jalkakäytävällä on ikkunan keltainen valolaatta.
-  - Katoksen oikea reuna näkyy vasemmassa laidassa pimeänä umpinaisena lautana.
-- **Sade:** viiruja näkyy vain ikkunan valoa vasten ja vasemmassa laidassa lampun valossa. Tiheys on noin puolet huipusta.
-- **Teksti:** JEAN SIBELIUS · KULLERVO OP. 7 · I
-  - järjestelmän serif, versaalit noin 26 px, väljä kirjainväli,
-  - valkoinen 80 % peittävyydellä,
-  - vaakasuunnassa keskellä, y noin 930, ikkunan alapuolisella pimeällä alueella eikä kuulien päällä.
-- **Ei:** kylttejä, muuta tekstiä, muita esineitä hyllyllä eikä kuulien hehkua.
+# OSA A: yksi still jokaisesta maailmasta ja tilasta
 
-## Kuva 2 · K02-d · 26,6 s · hän odottaa pysäkillä (`pysakki`)
-Musiikki: pääteeman loppu, `ritardando_001`. Hän pysähtyi pysäkille iskulla 25,7 s ja katsoo tyhjää märkää tietä, jota pitkin tuli: bussia ei tule.
-- **Rajaus:** KO. Kamera on tien toisella puolella ja katsoo myymälän etuseinää. Kuva-ala on noin 8 m leveä (240 px/m), joten hän on noin 430 px eli 40 % kuvan korkeudesta, jalat noin y 900. Kuvassa näkyvät vasemmalta: lampun pylväs vasemmassa laidassa, katos, hän pysäkkitolpan kohdalla, sekä ikkuna ja kolme kuulaa oikealla (pieninä, värit tunnistettavat).
-- **Taso:**
-  - Alin 25 % on märkää asfalttia ja reunakiveä.
-  - Sitten 2 m jalkakäytävää, pysäkki ja myymälä.
-  - Katon yllä on tummien kuusten umpinainen siluetti kylmää yötaivasta vasten. Horisontissa 2–3 tuulivoimalan valkoista vilkkua ja tien LED-valot kaukana pieninä pisteinä.
-- **Valo:**
-  - Päälähde on katulamppu: kylmä valkoinen, pistevalo 5 m korkeudessa, kartio maassa noin 6 m.
-  - Hän on kartion sisällä noin 2 m lampusta oikealla, joten hänen pehmeä varjonsa lankeaa oikealle lampusta poispäin (pituus geometriasta, ratkaisu 2).
-  - Ikkuna on heikko lämmin pinta: se antaa keltaisen laatan märälle jalkakäytävälle ja hennon lämpimän sävyn hänen oikeaan kylkeensä, mutta ei varjoa.
-- **Sade:** näkyy kartiossa ja ikkunan valoa vasten. Muualla on pimeää.
-- **Kullervo:**
-  - Seisoo (`seisoo`), kädet alhaalla, paino toisella jalalla.
-  - Vartalo on kulkusuuntaan oikealle, pää kääntyneenä taakse vasemmalle tielle päin. Jos rigissä ei ole pään kääntöä taakse, koko hahmo katsoo vasemmalle, ja se kerrotaan raportissa.
-  - Ilme on odottava ja painava, leuka vaakatasossa, ei hymyä.
-  - Märkä tukka on kuvan ainoa kylläinen keltainen. Mitään ei ole kädessä.
-- **Ei:** bussia, autoja kartiossa, tekstiä eikä läpinäkyvää katosta.
+Kenttien järjestys: **t** · taso ja tila · tiedosto · rajaus · sommitelma (etu / keski / tausta) · päävalo · aine ja virtaus (N0–N4, ravistus, musiikin syy) · hän · EI saa näkyä. Tiedostot: `huone.js` = T0, `pysakki.js` = T1 ja pallo esineenä T1:ssä, `kuula_harju.js`, `kuula_sauna.js`, `kuula_tunturi.js` = T2.
 
-## Kuva 3 · K03-c · 38,0 s · kesäharju, hän pyörällä (`kuula_harju`)
-Musiikki: pääteema jousilla. Nouseva pyyhkäisy oli 37,5 s, ja siemenparvi nousee kaarena hänen takanaan.
-- **Rajaus:** KO sivusta, kamera ajaa rinnan. Hän ja pyörä ovat noin 45 % kuvan korkeudesta keskivasemmalla, ja hän ajaa vasemmalta oikealle.
-- **Kerrokset:**
-  - Etualalla on harjutien reunan hiekka ja kanerva sekä yhden männyn runko vasemmassa laidassa, joka liukuu ohi.
-  - Keskellä on 3 m leveä harjutie hiekkavyönä, pari harjutien kiveä (0,3–0,5 m) ja koivu tien takareunalla.
-  - Taustalla harju laskee järveen, ja järven pinnalla on auringon kimallus vain vedessä. Vastaranta ja kolme sinistyvää metsäkerrosta ilmaperspektiivissä, avoin taivas.
-- **Valo:**
-  - Keskikesän aurinko on 25° korkeudella, kameran vasemmalla ja hieman hänen takanaan.
-  - Hänen ja pyörän varjo lankeaa tielle oikealle ja kameraa kohti, noin 2,1 × korkeus. Puiden varjot lankeavat samaan suuntaan.
-  - Hänellä on lämmin reunavalo tukassa, hartioissa ja selässä.
-- **Hile:**
-  - Koivun siemenet (ruskeat, siivekkäät) ja kultainen siitepöly.
-  - Yksi parvi nousee kaarena hänen takaansa vasemmalta alhaalta oikealle ylös.
-  - Hile kimaltaa vain valossa, ei ole kasvojen päällä ja peittää enintään 12 %.
-- **Lasi:** hento kullanvärinen heijastava kaari ylä- ja sivureunoissa.
-- **Kullervo:**
-  - Pyöräilee (`TOIMINNOT.pyoraily`), kädet tangossa ja leuka ylhäällä (hypyn jälkeen).
-  - Ilme on rento ja avoin, silmät kirkkaat, suu hieman raollaan, ei hymyä.
-  - Ajoviima liikuttaa tukkaa hennosti.
-  - Pyörä on kiinteä ja umpinainen, ilman kaksoisviivoja.
-- **Ei:** taloja, kattoja, muita ihmisiä eikä aaltoja kiinteän päällä.
+### T0 Hiljainen huone
 
-## Kuva 4 · K05-d · 99,0 s · sauna, hän tulen ääressä (`kuula_sauna`)
-Musiikki: sivuteema, käyrätorvi. Tremolo soi alla, ja laulu alkaa vasta 101,5 s.
-- **Rajaus:** PK sivusta. Hän istuu pölkyllä vasemmalla keskellä kasvot oikealle tuleen päin. Nuotio on oikeassa kolmanneksessa alhaalla.
-- **Kerrokset:**
-  - Hänen takanaan vasemmalla on saunan hirsiseinä (vaakahirret, lovetut nurkat) ja pieni lämpimästi valaistu ikkuna (0,6 m). Halkopinon pää näkyy vasemmassa laidassa yksittäisinä pölkkyinä, joilla jokaisella on oma ääriviiva.
-  - Tulen takana on musta järvi ja vastarannan musta metsä, jossa ei ole yhtään valoa.
-  - Syysillan hämärä taivas: ylhäällä syvä sinivioletti, horisontissa vain himmeä lämmin harmaa.
-- **Nuotio:** kivirinki (1,2 m), liekit litteinä kerroksina (oranssi, keltainen, ydin vaaleampi) ja hiillos.
-- **Valo:**
-  - Päälähde on nuotio maan tasalla oikealla.
-  - Hänen ja pölkyn varjo lankeaa vasemmalle maahan ja nousee saunan seinälle isona ja pehmeänä.
-  - Hänen etupuolensa ja kasvonsa ovat tulen oranssissa, ja selkäpuoli on tumma.
-  - Saunan ikkuna on heikko pinta, joka ei heitä varjoa.
-- **Hile:** kipinät (oranssi, punertava ja tumma tuhka) nousevat tulesta kaarevia ratoja oikeassa laidassa, ja harmaita tuhkahiutaleita leijuu hitaasti. Kasvojen edessä ei ole hilettä.
-- **Lasi:** hento lämmin kaari ylä- ja sivureunoissa.
-- **Kullervo:**
-  - Istuu (istuva asento kuten `laulaa`, kyynärvarret reisillä tai kämmenet polvilla), katse nuotiossa.
-  - Ilme on hiljainen ja keskittynyt, suu kiinni, ei hymyä.
-  - Pieni hengityshöyry näkyy tulen valossa suun edessä.
-- **Ei:** muita ihmisiä eikä valoa vastarannalla. Mitään ei ole kädessä.
+**A01 · T0 hiljainen huone, pysäkkipallo hyllyllä ehjänä** · t = 223,60 s (otos 219,93–226,16)
+- Taso ja tila: T0, ehjä pallo, hiljaisuus. Tiedosto: `huone.js`. Rajaus: LA (kamera on vetäytynyt noin 1,1 m pallosta, hylly ja huone näkyvät).
+- Sommitelma: etu: hyllylaudan tumma reuna kuvan alareunassa (sumea, noin 5 % korkeudesta). Keski: pallo (25 cm) tummalla puujalustalla hyllyllä kuvan oikean kolmanneksen leikkauspisteessä (x noin 62 %, y noin 55 %); sen sisällä pienenä pysäkkikatos, lamppu ja tie, pisarat leijuvat paikoillaan. Tausta: ikkunaton tumma seinä, hyllyn takalauta, hämärä huone; vasen kolmannes tyhjää (yli 35 % kuvasta).
+- Päävalo: yksi himmeä lämmin lamppu ylhäällä vasemmalla kuvan ulkopuolella (lämmin ruskea, matala kylläisyys); heijastuspiste lasin ylävasemmalla (O2), pallon ja jalustan lyhyt pehmeä varjo hyllylle oikealle. Kuiva lasi.
+- Aine ja virtaus: pallon sisällä hopeiset ja sinivalkoiset pisarat ja hiutaleet leijuvat lähes paikoillaan (N0, laskeutuminen alkaa vasta 224,9); ravistus ei (viimeinen tärähdys 219,93 on ohi). Syy: `fermaatti_012` 222,5–228,16: täysi hiljaisuus huoneessa, kuva on selvimmillään.
+- Hän: ei kuvassa (hän on pallon sisällä pienenä). EI: ravistajaa tai kättä, ihmistä, sadetta huoneessa, kosteaa lasia, toista palloa, ikkunaa, tekstiä, pallon omaa hehkua.
 
-## Kuva 5 · K07-b · 170,0 s · tunturi, hän nousee rinnettä (`kuula_tunturi`)
-Musiikki: päätösryhmän nousu (Fis-duuri). Hän nousee raskain askelin iskuilla.
-- **Rajaus:** KO, sivuttaisajo. Hän on noin 35 % kuvan korkeudesta vasemmalla keskellä ja kävelee vasemmalta oikealle ylös loivaa kivikkorinnettä (alle 15°). Lakea näkyy oikealla ylhäällä.
-- **Kerrokset:**
-  - Etualalla on yksi lohkare (enintään 1,5 m) oikeassa tai vasemmassa alakulmassa, jäkälää (luunvalkea) ja kääpiökoivuja (0,4 m, syvä oranssi ja ruoste).
-  - Keskellä on rinne, jossa on 4–6 lohkaretta (0,5–1,5 m, yksikään ei peitä häntä).
-  - Taustalla on 3–4 kerrosta sinertäviä kaukotuntureita ja yksi kaukainen järvi kylmänä vaaleana pintana. Taivas on laaja.
-- **Valo:**
-  - Matala aurinko on vasemmalla 6° horisontin yllä, ja se näkyy kuvassa vasemmassa reunassa kylmän meripihkan sävyisenä kiekkona.
-  - Varjot ovat pitkiä (noin 9 × korkeus) ja lankeavat oikealle ja kameraa kohti, kaikki samaan suuntaan.
-  - Hän on vastavalossa: tummempi, reunavalo selässä, tukassa ja hartioissa, kasvot tummempina mutta luettavina.
-- **Hile:** ruskan lehdet (oranssi, 7 cm, litteä ellipsi) pyörivät hitaasti ja leijuvat. Kasvojen päällä ei ole lehtiä.
-- **Lasi:** hento kylmän meripihkan sävyinen kaari ylä- ja sivureunoissa. Ei säröä vielä, koska S1 tulee vasta 177,2 s.
-- **Kullervo:**
-  - Raskas kävely (`kavely`), etunoja alle 15°, katse laella ylhäällä oikealla.
-  - Ilme on ponnisteleva ja päättäväinen, ei hymyä.
-- **Ei:** punaista, rakennuksia, röykkiötä eikä polkua.
+**A02 · T0 pysäkkipallo särkyneenä** · t = 686,62 s (otos 685,89–686,96)
+- Taso ja tila: T0, pallo juuri särkynyt (X15). Tiedosto: `huone.js`. Rajaus: KO.
+- Sommitelma: etu: sirut ja hile ryöppyävät ulos kohti kameraa (lähimmät sumeita, 22–32 px). Keski: pallo jalustallaan hyllyllä, särkynyt: repeämä, avoin kupu, säröviiva S3 suurimmassa sirpaleessa, pysäkki pienenä sisällä; vasemmalla tyhjää hyllyä. Tausta: tumma seinä ja hylly, pimeä huone.
+- Päävalo: sama himmeä lämmin lamppu (ei punainen); punainen on revontulten valoa, jota sirut ja pöly heijastavat pinnoiltaan (valo nousee 0,4 s, laskee 0,7 s; ei koko ruudun välähdystä, ei pallon omaa hehkua). Varjot hyllylle oikealle, lyhyet.
+- Aine ja virtaus: lasinsirut, lasipöly ja hile (N4, säteittäinen purkautuminen, osa jo putoamassa), ei nestettä. Ravistus ei: se on särkyminen huudosta. Syy: `aksentti_A_062` 685,19 → särö S3 → repeämä 686,19–686,34; 686,62 sirut kohti kameraa, tahti 686,96.
+- Hän: ei kuvassa. EI: ehjää palloa, kättä, kokoruudun punaista, nestettä lattialla tai roiskeita, kasvoja, tekstiä.
 
-## Kuva 6 · K08-d · 216,0 s · paljastus: hänen maailmansa on kuula (`pysakki`)
-Musiikki: kehittely alkaa. Täysi pysähdys oli 214,7 s, ja sade roikkuu ilmassa liikkumatta.
-- **Rajaus:** YK, ilman häntä. Kamera on vetäytynyt ja kallistunut ylös.
-  - Alin 20–25 %: myymälän katon reuna, katoksen katto ja katulampun valaisin, joka on alhaalla valolähteenä ja jonka valo hehkuu ympärillään.
-  - Oikealla alhaalla kuusten umpinainen siluetti, johon tie kaartuu.
-  - Kaikki muu on taivasta.
-- **Taivas:**
-  - Lasin kaari on suurena hentona heijastavana viivana vasemmasta yläkulmasta kaartuen oikeaan reunaan (`kaari` voima 1).
-  - Sen ylävasemmassa osassa on särö S1: hiusviiva, joka on 12 % kaaren korkeudesta, heijastaa kuun valon ja on samanmuotoinen kuin kuulan 3 särö.
-  - Kuu on vaalea laikku pilven takana vasemmassa yläreunassa. Pilvet ovat isoja tummanharmaita litteitä muotoja.
-- **Horisontti oikealla, tien suunnassa:**
-  - Pieni lämmin kullanvihreä hehku (kesäharjun valo, sama sävy kuin hyllyn kuulassa 1) on yksi valopiste puiden yllä, ei suuri valo.
-  - Sen vieressä 2–3 tuulivoimalan valkoista vilkkua.
-- **Hile = sade pysähtyneenä:** sadepisarat roikkuvat ilmassa pieninä pisteinä ja lyhyinä viiruina. Ne näkyvät lampun valossa ja hennosti kuun valaisemaa pilveä vasten. Muualla on pimeää.
-- **Valo:** katulamppu alhaalla ja kuu ylhäällä.
-- **Ei:** häntä, tekstiä eikä punaista. Kuun ympärillä ei ole renkaita.
+### T1 Pysäkki
 
-## Raportti (rakentaja)
-Raportissa ovat:
-- tiedostot,
-- stillien polut,
-- kortin tarkistuslista kohta kohdalta: täyttyy tai ei täyty, rehellisesti,
-- mitä rigillä ei saanut tehtyä ja mitä tehtiin sen sijaan.
+**A03 · T1 tyyni sateessa** · t = 10,50 s (otos 6,8–10,9)
+- Taso ja tila: T1 tyyni, sade. Tiedosto: `pysakki.js`. Rajaus: LA (avautuminen on perillä).
+- Sommitelma: etu: märkä asfaltti ja lätäköt alareunassa, lampun ja ikkunan heijastukset, lähimmät sadeviirut sumeina. Keski: vasemmalla lamppu ja valokartio, siinä hän kävelee oikealle kuula käsissä; oikealla katos, pysäkkitolppa ja myymälän keltainen ikkuna märällä jalkakäytävällä. Tausta: tie kaartaa oikealla metsään, horisontissa tuulivoimaloiden valkoiset vilkut ja LED-pisteet, musta-sininen yö; taivas yläosassa tyhjänä (horisontti noin 30 % korkeudesta).
+- Päävalo: katulamppu (5 m, kylmä valkoinen LED, vasemmalla ylhäällä); varjot lampusta poispäin oikealle, pehmeät (sade). Ikkuna on heikko keltainen pinta, ei heitä varjoa.
+- Aine ja virtaus: sade putoaa suoraan ja nopeasti ja näkyy vain valokartiossa; ei yhtään litteää hiutaletta, ei kimallusta; ravistus ei. Syy: `korkea_sisaan_001` 6,8 avaa kuvan, askeleet iskuilla 7,28 / 7,96 / 8,68.
+- Hän: kyllä, `kavely` + `TOIMINNOT.kanto`, ilme `lepo`, katse tiehen, pää painuu (1a). EI: kimallusta, lasia tai kaarta, tekstiä (alkuruutu sammui 7,1), penkin kuulia (ne ovat pimeässä päässä), kolmea palloa, ilmeen hymyä.
 
-Kuvia ei kuvailla paremmiksi kuin ne ovat.
+**A04 · T1 tyyni lumessa** · t = 656,50 s (otos 651,3–667,4; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 tyyni, lumi. Tiedosto: `pysakki.js`. Rajaus: LA.
+- Sommitelma: etu: lumi putoaa etualalla sumeina suurina hiutaleina, penkin reuna ja ohut lumi asfaltilla. Keski: vasemmalla lamppu ja valokartio, jossa lumi putoaa; katos ja penkki, hän istuu penkillä oikeassa osassa, kolme kuulaa vieressä rivissä. Tausta: myymälän seinä ja keltainen ikkuna oikealla, tie metsään, vilkut horisontissa; yläosa tyhjää taivasta.
+- Päävalo: katulamppu, varjot pehmeitä tummumia kosketuskohdissa (lumi, pyry).
+- Aine ja virtaus: lumi putoaa suoraan ja nopeasti, ei kimallusta, kuulien hile lepää pohjalla (N0); ravistus ei. Syy: `fermaatti_044` 654,3–672,8 (mitattu hiljaisuus): kuva on elokuvan kylmin.
+- Hän: kyllä, istuva (`laulaa`-pohja), ilme `tyhja`, katse ylös lamppuun, talviasu (huivi, hengityshöyry). EI: kimallusta, kelluvia hiukkasia, kämmenessä hiutaletta, kuulan omaa hehkua, lasin kaarta.
+
+**A05 · T1 ravistunut** · t = 313,60 s (otos 313,0–316,5; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 ravistunut (oma maailma ravistettu). Tiedosto: `pysakki.js`. Rajaus: KO.
+- Sommitelma: etu: umpinainen tumma auto tulee vasemmalta kuvan reunasta (ei kuljettajaa, ei takavaloja), 4–8 suurta sumeaa hiutaletta linssin edessä. Keski: hän seisoo lampun kartiossa katse ikkunassa; penkillä kuulat; auton valokiila pyyhkii myymälän seinää, ja hiutaleet välähtävät kiilassa. Tausta: myymälän seinä ja keltainen ikkuna, tie, metsä, vilkut.
+- Päävalo: katulamppu (J10); auton valokiila on ohimenevä lisävalo, joka heittää hänestä pyyhkivän varjon seinälle. Lampun varjot hänestä poispäin.
+- Aine ja virtaus: satoja hopeisia ja sinivalkoisia hiutaleita (mikään ei putoa suoraan) sekä kelluvia pisaroita, pisarat laskeutuvat 1/10 nopeudella (N1, jyrinä jittaa hiutaleita); ravistus: oma maailma on ravistunut (S4, R7), ei uutta iskua. Syy: `aksentti_A_033` 313,8 (matala isku = moottorin jyrinä). Rakentajalle: jos auto peittää hänet, siirrä t arvoon 313,40.
+- Hän: kyllä, `seisoo`, ilme `lepo`, katse ikkunaan. EI: sadetta joka putoaa suoraan, lasia tai kaarta, kuun valoa päävalona, punaisia takavaloja, kuljettajaa.
+
+**A06 · T1 järvi asettumassa** · t = 395,40 s (otos 393,1–398,2; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 ravistunut → asettunut. Tiedosto: `pysakki.js`. Rajaus: PK edestä (kamera laskeutuu 5 m).
+- Sommitelma: etu: muotoillut rantakivet alareunassa, hiutaleet pohjalla. Keski: hän seisoo rannalla oikeassa kolmanneksessa, olkapäät laskeneet; vesi peilityyni, höyhenet kellumassa. Tausta: horisontin hehku matalana, rannan tien katulampun valopiste ja tuulivoimaloiden valkoiset vilkut (T1:n tunnus, ei kuulan idylli).
+- Päävalo: horisontin hehku (edessä, vastavalo, reunavalo hänen hartioissaan); varjo kohti kameraa, pehmeä (sumu).
+- Aine ja virtaus: hopeiset hiutaleet ja höyhenet laskeutuvat hitaasti ja kallistelevat (N0–N1), pizzicato = yksi hiutale kerrallaan; ravistus ei, asettuminen. Syy: `fermaatti_027` 388,14–395,66 (pumppu pysähtyy ensimmäistä kertaa).
+- Hän: kyllä, `seisoo`, ilme `lepo`, katse järvelle, ei hymyä. EI: joutsenia, kultaisia hiutaleita tai lämmintä aurinkoa (kuulan idylli), lasia, kämmentä.
+
+**A07 · T1 lasi poissa** · t = 690,00 s (otos 687,75–691,6; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 lasi poissa (särkymisen jälkeen). Tiedosto: `pysakki.js`. Rajaus: LA.
+- Sommitelma: etu: märkä asfaltti, sirut ja lasipöly laskeutuvat. Keski: lamppu ja valokartio, jossa lasipöly putoaa suoraan; katos ja penkki, penkillä kuulat 1 ja 2 ehjinä ja kuulan 3 sirut. Tausta: punaiset revontulet valoverhoina S-kaarina taivaalla (yli 40 % kuvasta on taivasta), vilkut, metsä.
+- Päävalo: katulamppu (ainoat heittovarjot: katos ja penkki pehmeinä oikealle); revontulet ovat taivaan valoa eivätkä heitä varjoa.
+- Aine ja virtaus: kylmä prismainen lasipöly (hienompaa kuin kimalle) ja sirut putoavat suoraan alas heti 687,75 alkaen; ei nestettä, ei vesiviivaa, mikään ei kellu (N0, ei pumppua). Syy: `tasanne_ff_012` 687,75.
+- Hän: ei kuvassa (hän tulee 691,6). EI: kelluvia hiukkasia, rajaa tai lasia, revontulia hiukkasina, ehjää kuulaa 3, vihreää.
+
+**A08 · T1 lasi poissa, loppukuva** · t = 766,50 s (otos 757,4–774,2; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 lasi poissa, tyyni (loppu). Tiedosto: `pysakki.js`. Rajaus: KU penkkikuva (alkukuvan peilikuva, taaksepäin 0,1 m/s).
+- Sommitelma: etu: penkin reuna ja kuula 1 ehjänä kuvan vasemmassa kolmanneksessa, sen sisällä hile yhä liikkeessä; kuula 2 ehjänä; kuulan 3 sirut penkillä. Keski: kuulat rivissä tummilla jalustoilla. Tausta: lampun kartio ja lumi, sumea keltainen ikkuna; oikea kolmannes tyhjää.
+- Päävalo: katulamppu himmenee hitaasti (`dim_kaari_005` 757,4–774,1); varjot pehmeitä.
+- Aine ja virtaus: ulkona lumi putoaa suoraan; kuulan 1 sisällä ainoa kimalle kelluu yhä (N1, pumppu käy). Ravistus ei. Syy: `hiljaisuus_013` 765,5–774,2: viimeiset kimalteet.
+- Hän: ei kuvassa. EI: tekstiä, häivytystä mustaan, kuulan omaa hehkua, kimallusta muualla kuin kuulassa 1, hänen jälkiään.
+
+### T2 Kuulat
+
+**A09 · T2 kuula 1 harju kesällä** · t = 33,00 s (otos 31,86–33,28; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 1, kesä, myrsky laskemassa. Tiedosto: `kuula_harju.js`. Rajaus: YK ylhäältä viistoon.
+- Sommitelma: etu: mänty ja lohkareita oikeassa alakulmassa, pyörä nojaa mäntyyn tien vieressä. Keski: kullanvihreä harju kahden sinisen järven välissä. Tausta: ilmaperspektiivin siniset kaukometsät ja taivas; horisontti noin 28 % korkeudesta, taivas ja järvet jättävät yli 35 % tyhjää.
+- Päävalo: keskikesän aurinko 25° vasemmalla; terävät varjot oikealle, noin 2 × esineen korkeus.
+- Aine ja virtaus: kultaiset hiutaleet, koivun siemenet ja siitepöly; lämpöpylväs nousee vasemmalta, kaartuu keskeltä oikealle ja laskee oikealla (suuri pystysuora soikio); N3 laskee kohti N2:ta. Ravistus kyllä (R1 jäljet, myrsky laskee). Syy: `dim_aalto_003` 30,6–32,2 ja `dim_aalto_004` 33,7–40,6: myrsky laskee ja maisema paljastuu (idean esittely).
+- Hän: ei kuvassa (tulee 33,28). EI: lasia, kaarta, kupolia, sadetta, kuulan reunaa, punaista, hilettä yli 12 %.
+
+**A10 · T2 kuula 1 harju talvella** · t = 429,50 s (otos 424,8–438,8; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 1, talvi. Tiedosto: `kuula_harju.js`. Rajaus: LA ylhäältä, sama kulma kuin 48,6 s.
+- Sommitelma: etu: lumeen peittyvä mänty ja kivi alareunassa. Keski: kaksi jäätynyttä järveä ja lumen alla harju (sinivalkoinen). Tausta: kaukaiset siniset lumiset metsät, paksu pilvi; horisontti noin 28 %, tyhjää yli 35 %.
+- Päävalo: paksun pilven takainen valo 6° (matala): ei teräviä varjoja; lumi on varjossa sinistä, valossa lämpimän valkoista.
+- Aine ja virtaus: lumi kiertää suurina silmukoina (N2, jäykempi kuin kesällä); ravistus kyllä (R9 jälki, myrsky 423,9 laskee). Syy: rytminvaihto 427,06 (ei cue-id) ja `cresc_aalto_039` 432,0–438,1 kantaa lentoa.
+- Hän: ei kuvassa. EI: lasia, jälkiä lumessa, lämmintä aurinkoa, pyörää (luonnos ei tuo sitä talveen), punaista.
+
+**A11 · T2 kuula 2 sauna kesällä** · t = 95,40 s (otos 94,4–96,1; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 2, kesäyö. Tiedosto: `kuula_sauna.js`. Rajaus: YK.
+- Sommitelma: etu: rantakivet ja halkopino (40 pölkkyä) vasemmassa alakulmassa. Keski: hirsisauna vasemmalla (piippu, ovi), nuotio oikealla kivirenkaassa istumapölkyn vieressä, ranta. Tausta: musta järvi ja pimeä vastaranta, tummansininen yötaivas; horisontti noin 35 %.
+- Päävalo: nuotio maan tasalla oikealla; varjot nuotiosta poispäin vasemmalle, pitkiä ja huojuvia.
+- Aine ja virtaus: oranssit kipinät (ei punaista) ja harmaa tuhka; nuotion nostevirta (pylväs ylös, ulkoreunoilla hitaasti alas), N3 laskee N2:een; ravistus kyllä (X3 jälki, kuula 2). Syy: `fermaatti_004` 93,56–95,2, `cresc_aalto_009` 91,05–99,56.
+- Hän: ei kuvassa. EI: sadetta, hengityshöyryä, lasia, punaisia kipinöitä, pölkkyä joka katoaa.
+
+**A12 · T2 kuula 2 sauna talvella** · t = 485,60 s (otos 485,3–498,2; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 2, talvi. Tiedosto: `kuula_sauna.js`. Rajaus: PK, kamera vetäytynyt ja paljastanut hänet.
+- Sommitelma: etu: lumeen puoliksi hautautuneet pölkyt (sama 40 pölkkyä, kaatuneena). Keski: hän istuu pölkyllä oikealla nuotion vieressä, sauna vasemmalla lumikatolla. Tausta: musta jäätynyt järvi ja pimeä vastaranta; yli 30 % tyhjää (taivas ja järvi).
+- Päävalo: nuotio maan tasalla; varjot nuotiosta poispäin vasemmalle, pitkät; lumi lämpimänä valossa ja sinisenä varjossa.
+- Aine ja virtaus: huurre, lumi ja kipinät, N2 (kasvaa kohti N3:a); ravistus kyllä (X12 jälki, laskee). Syy: tahti 485,8 (ei cue-id), `cresc_kaari_008` 489,5–568,3 alkaa pian.
+- Hän: kyllä, istuva (`laulaa`-pohja), talviasu (huivi), ilme `lepo`, katse tuleen. EI: lasia, sadetta, kipinöitä kasvojen päällä, hänen jälkiään pölkkyjen päällä.
+
+**A13 · T2 kuula 3 tunturi ruskassa** · t = 164,60 s (otos 161,87–166,5; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 3, ruska. Tiedosto: `kuula_tunturi.js`. Rajaus: YK/LA rinne alhaalta.
+- Sommitelma: etu: jäkälän luunvalkeaa kalliota ja oranssit kääpiökoivut alareunassa. Keski: loiva kivikkoinen rinne nousee laelle oikealle ylös. Tausta: kylmän sininen kaukotunturi ja horisontti noin 30 %, matala aurinko oikealla edessä.
+- Päävalo: matala laskeva aurinko edessä oikealla; varjot kohti kameraa ja vasemmalle, pitkät; kallion reunat saavat reunavalon.
+- Aine ja virtaus: ruskan lehdet (oranssi, jäkälän luunvalkea, kylmä meripihka; ei punaista) kieppuvat pituusakselinsa ympäri; suuri vaakasuora kehä laen ympäri vastapäivään, N3; ravistus kyllä (X5 jälki). Syy: `harmonia_vaihto_039` 161,87, `cresc_kaari_003` 149,1–176,8.
+- Hän: ei kuvassa. EI: punaista, lasia, sadetta, lehtiviivoja jotka muistuttavat säröä, hyvin tiheää lehtipeittoa (katto 12 %).
+
+**A14 · T2 kuula 3 tunturi pyryssä** · t = 537,80 s (otos 536,5–538,9; sama ruutu kuin B-kortti)
+- Taso ja tila: T2 kuula 3, talvi, pyry. Tiedosto: `kuula_tunturi.js`. Rajaus: YK/LA rinne alhaalta.
+- Sommitelma: etu: lumeen peittyviä lohkareita, lähimmät suuret sumeat hiutaleet. Keski: rinne ja lumi kasautuu kivien länsisivuille. Tausta: tiheä pyry ja sumu, vaimea horisontti; yli 35 % tyhjää (sumuinen taivas).
+- Päävalo: matala aurinko pyryn takana sumeana oikealla (sama suunta kuin A13); ei terävää heittovarjoa; lumi sinistä varjossa.
+- Aine ja virtaus: lumi, vaakakehä N3 (N4 laskee); harvat suuret lähihiutaleet suojaavat taustaa. Ravistus kyllä (X13 jälki). Syy: `tasanne_ff_004` 536,5.
+- Hän: ei kuvassa. EI: ruskan lehtiä, punaista, lasia, selkeää horisonttia, hahmoa.
+
+### Pallot esineinä
+
+**A15 · Kuula hänen käsissään, pallo linssinä** · t = 28,30 s (otos 27,7–30,2; sama ruutu kuin B-kortti)
+- Taso ja tila: T1 tyyni, pallo esineenä, X1 O1. Tiedosto: `pysakki.js`. Rajaus: LÄ/KU (kuula noin 55 % kuvan korkeudesta).
+- Sommitelma: etu: kädet (`kanto`: kyynärvarret vaakaan, kämmenet kuulan alla, yönsiniset hihat). Keski: kuula, jonka keskellä pienoisharju suurennettuna ja reunoilla puristuneena; takana ylösalaisin pienenä lamppu ja tie, ylösalaisessa taustassa sade nousee ylöspäin; reunalla heijastusrengas (lampun piste ylävasemmalla, pisarat, kasvot alavasemmalla). Tausta: sumeat lampun valopiirit ja märkä asfaltti.
+- Päävalo: katulamppu ylävasemmalla (heijastuspiste lasissa); kuula ei hehku omaa valoa; sateen pisarat valuvat lasin ulkopinnalla.
+- Aine ja virtaus: kuulan sisällä hile alkaa nousta pohjakasasta nostosta (N1); myrsky ei vielä (iskut alkavat 28,9); ulkona sade suoraan. Syy: `cresc_aalto_004` 28,54, nosto 27,7–28,5.
+- Hän: kasvot vain lasin heijastuksessa, ilme `lepo`; kädet `TOIMINNOT.kanto` nostovaiheessa. EI: sormiotetta tai kämmenten puristusta, suoria käsivarsia, kuulaa joka kelluu ilman nostoa, tekstiä, kolmea palloa, kuulan omaa hehkua.
+
+**A16 · Kolme kuulaa penkillä** · t = 640,60 s (otos 636,3–651,3)
+- Taso ja tila: T1 tyyni, kolme palloa esineinä. Tiedosto: `pysakki.js`. Rajaus: KO penkistä (kuulat täyttävät vasemman kaksi kolmannesta kuvasta).
+- Sommitelma: etu: penkin reuna ja ohut lumi. Keski: kuula 1 (hile lunta pohjalla), kuula 2 ja kuula 3 (S2 hiusviivana heijastusrenkaassa) tummilla puujalustoilla rivissä, jokaisessa O1 pienoismaailma ja takana ylösalaisin lamppu ja tie. Oikea laita: hän istuu penkin päässä katse kuuliin. Tausta: katos, lampun valokartio, myymälän keltainen ikkuna sumeana.
+- Päävalo: katulamppu; kuulat kirkastuvat ulkoisesta valosta (ei oma hehku); varjot pehmeitä lumessa.
+- Aine ja virtaus: ulkona lumi suoraan; kuulien sisällä hile lepää pohjalla (N0, ei virtausta); ravistus ei (R12 vasta 672,7). Syy: `fermaatti_042` 638,9–643,4 (katse kuuliin).
+- Hän: kyllä, istuva, ilme `tyhja`, katse kuuliin, talviasu. EI: liikkuvaa hilettä kuulissa, kuulan 3 rikkoutumista, eri kokoisia palloja, tekstiä, lasin kaarta.
+
+---
+
+# OSA B: kuvakäsikirjoitus kuvina (aikajärjestyksessä 0,0 → 774,2 s)
+
+Taulukon sarakkeet: id · t (otoksen sisällä) · jakso · taso · otoksen aikaväli · rajaus ja kameran liike · **KUVATEKSTI** (tämä tulee kuvan alle sivulla, yhdessä ajan, jakson ja tason kanssa) · rakentajan rivi. X1:n vaiheet O1–O5 (B006–B010), X7:n P1–P3, I3, X15 ja X16 on näytetty vaihe vaiheelta. Muut siirtymät (X2–X6, X8–X14, I1, I2) ja kaikki otokset saavat vähintään yhden kuvan. Otosrajat ovat luonnoksen leikkauksia ja siirtymiä; jatkuva kameraliike (S1 avautuminen, S15 nousu) on yksi otos ja saa yhden tai kaksi kuvaa.
+
+| id | t (s) | jakso | taso | otos (s) | rajaus ja kamera | KUVATEKSTI | rakentajan rivi |
+|---|---|---|---|---|---|---|---|
+| B001 | 4,30 | J1 | T1 tyyni | 0,00–6,80 | KU, kamera kulkee hänen mukanaan käsien korkeudella (sivuttaisajo) | Alkukortti: kuula hänen käsissään sateisessa yössä, pienoisharju lasin sisällä. | Näkyy: kädet (`kanto`: kyynärvarret vaakaan, kämmenet kuulan alla, ei sormiotetta) ja kuula yhtenä kappaleena, yönsiniset hihat, ei kasvoja; kuula linssinä (pienoisharju, takana ylösalaisin lamppu), lampun piste ylävasemmalla, pisarat valuvat lasilla; sade suoraan; hile kasana pohjalla, yksi hiutale välähtää 4,3; ALKUKORTTI alakolmanneksessa (kuvan ainoa teksti). Cue: `cresc_aalto_001` 0,0–4,3, `aksentti_A_001` 0,5. |
+| B002 | 8,10 | J1 | T1 tyyni | 6,80–10,90 | LA, jatkuva avautuminen: kamera vetäytyy 3 m ja nousee 1,5 m (4,1 s) | Kuva avautuu: pysäkki, katulamppu ja keltainen ikkuna, hän kantaa kuulaa. | Näkyy: katos, lamppu, myymälän ikkuna, tuulivoimaloiden vilkut, auto; hän kävelee vasemmalta oikealle (`kavely` + `kanto`, ilme `lepo`, pää painuu 1a); sade suoraan, ei kimallusta; teksti jo sammunut (7,1). Cue: `korkea_sisaan_001` 6,8; iskut 7,28 / 7,96 / 8,68 = askeleet. |
+| B003 | 11,50 | J1 | T1 tyyni | 10,90–15,70 | PK sivuttaisajo | Hän kävelee sateessa; leuka ja katse nousevat hetkeksi. | Näkyy: `kavely` + `kanto`, leuka ja katse nousevat (1b, hyppäävä motiivi 11,2), ilme `lepo`; lätäkössä lampun heijastus; sade suoraan. Cue: ei cue-id (teema 1b 11,2). |
+| B004 | 22,30 | J1 | T1 tyyni | 15,70–25,70 | KO viistosti edestä, kamera peruuttaa hänen edellään | Raskaat askeleet; ikkunan keltainen valo kulkee lätäkköön hänen jalkoihinsa. | Näkyy: `kavely` + `kanto`, kuula pysyy käsissä; ikkunan valopolku lätäkössä jalkojen luona (tahti 22,18); sade suoraan. Cue: `accelerando_001` 3,5–21,0, `ritardando_001` 24,5; iskut = askeleet. |
+| B005 | 26,70 | J1 | T1 tyyni | 25,70–27,70 | KO sivusta | Hän pysähtyy katoksen kohdalle ja katsoo tyhjään märkään tiehen. | Näkyy: `seisoo` + `kanto`, ilme `lepo`; pää tielle 25,7–26,5, katse tyhjään tiehen 26,5–26,9 (halu), takaisin kuulaan 26,9–27,7; penkki pimeässä päässä, kuulat 2 ja 3 eivät vielä näy. Cue: `aksentti_A_002` 25,7. |
+| B006 | 28,30 | J1 | T1 tyyni | 27,70–30,20 | LÄ/KU, kuvakehys seuraa kuulaa (nosto ja keinutus, kamera tiukkenee) | Kuula nousee rinnalle: pienoisharju lasissa, takana ylösalaisin lamppu ja tie. | X1 O1 pallo linssinä: pienoisharju suurennettuna keskellä, reunoilla puristuu; takana ylösalaisin pienenä lamppu ja tie, ylösalaisessa taustassa sade nousee ylöspäin; kasvot heijastuvat alavasemmalla; kädet ja kuula yhtenä kappaleena (nosto 27,7–28,5, `kanto`); hile alkaa nousta pohjalta. Cue: `cresc_aalto_004` 28,54. |
+| B007 | 29,70 | J2 | T1 tyyni | 27,70–30,20 | LÄ/KU, kuvakehys seuraa kuulaa (nosto ja keinutus, kamera tiukkenee) | Keinutus kahdella kädellä: kuulan sisus on hiutaleita, reunalla kirkas rengas. | X1 O2 heijastusrengas: lampun piste ylävasemmalla, sadepisarat, kasvot alavasemmalla; myrsky näkyy lasin läpi (alkoi 29,2), hiutaleet puristuvat reunoille; kahden käden keinutus (`kanto`), kuvakehys seuraa. Cue: iskut 28,9 / 29,56 / 29,96 (ei cue-id:itä), `cresc_aalto_004`. |
+| B008 | 30,62 | J2 | T1 tyyni → T2 kuula 1 (X1 lasin läpi) | 30,20–31,86 | KU, kamera työntyy kuulaan (jatkuva ajo, ei leikkausta) | Kamera työntyy kuulaan: rengas ja ylösalaisin kuva liukuvat reunoille. | X1 O3 (30,2–31,0): suurennus kasvaa, heijastusrengas ja ylösalaisin tausta liukuvat kuvan reunoille, myrsky täyttää lasin; katsoja ehtii nähdä lasin lähestyvän. Cue: `fermaatti_001` 30,62–31,86. |
+| B009 | 31,35 | J2 | T1 tyyni → T2 kuula 1 (X1 lasin läpi) | 30,20–31,86 | KU, kamera työntyy kuulaan (jatkuva ajo, ei leikkausta) | Lasin pinta ja vesiviiva: ylhäällä vielä sade, alhaalla jo neste. | X1 O4 (31,0–31,56), vesiviiva 31,25–31,45: kuva jakautuu, ylhäällä ulompi maailma (sade, lamppu), alhaalla neste ja hiutaleet; vääristymä huipussa, sadeviirut venyvät hiutaleiksi; ainoa hetki, jolloin lasi täyttää kuvan. |
+| B010 | 31,64 | J2 | T1 tyyni → T2 kuula 1 (X1 lasin läpi) | 30,20–31,86 | KU, kamera työntyy kuulaan (jatkuva ajo, ei leikkausta) | Kamera on nesteessä: kapea kuvakulma avautuu, myrsky täyttää kuvan. | X1 O5 (31,56–31,86): kuvakulma aluksi kapea, avautuu normaaliksi 0,2 s:ssa; vääristymä häviää, ei lasia; hiutaleita tiheästi (N4), harju vasta aavistuksena. Cue: `fermaatti_001`, tahti 31,86. |
+| B011 | 33,00 | J2 | T2 kuula 1 (harju) | 31,86–33,28 | YK ylhäältä viistoon | Tyhjä harju: myrsky laskee ja kaksi järveä paljastuu. | Näkyy: harju kahden järven välissä, pyörä nojaa mäntyyn tien vieressä; aurinko 25° vasemmalla; kultaiset hiutaleet, koivun siemenet, siitepöly; lämpöpylväs vasemmalta (N3 laskee N2:een); hän ei kuvassa. Cue: `dim_aalto_003` 30,6–32,2, `dim_aalto_004` 33,7–40,6. |
+| B012 | 36,85 | J2 | T2 kuula 1 (harju) | 33,28–37,52 | LA → KO, hän tulee kuvaan vasemmalta (huomaamisen hetki) | Hiutale laskeutuu hänen kämmenelleen; mikään ei putoa suoraan. | Näkyy: `kammen` (kyynärpää alle 110°, kämmen ylös rinnan korkeudella lähellä vartaloa, katse kämmeneen), ilme `ihmetys`; yksi hiutale kämmenellä; kasvot vapaat hileestä. Cue: `aksentti_B_010` 36,81. |
+| B013 | 38,60 | J2 | T2 kuula 1 (harju) | 37,52–40,30 | KO sivusta/kolme neljännestä, leikkaus pyörälle | Hän ajaa pyörällä; virtaus nousee kaarena hänen takanaan. | Näkyy: `TOIMINNOT.pyoraily` (kädet tangossa, ei irti), ilme `lepo`; koko virtaus nousee yhtenä kaarena takana; aurinko 25° vasemmalla. Cue: nouseva pyyhkäisy 37,52 (ei cue-id). |
+| B014 | 41,30 | J2 | T2 kuula 1 (harju) | 40,30–47,24 | PK kolme neljännestä | Siitepöly purkautuu männystä yhtenä pilvenä, hän polkee ohi. | Näkyy: `pyoraily`, siitepölypilvi männystä (yksi elementti), valossa kultaisena; kasvot vapaat. Cue: `aksentti_A_003` 41,1. |
+| B015 | 52,50 | J2 | T2 kuula 1 (harju) | 47,24–57,30 | PK → nousu 3 m → 12 m (S15, 1,2 s) → LA ylhäältä; jatkuva liike | Ylhäältä näkyvät harju, kaksi järveä ja virtauksen suuri soikio. | Näkyy: LA 12 m korkeudesta, hän pieni pyörällä (`pyoraily`), virtauksen suuri soikio N2, aurinko 25° vasemmalla; sama kulma toistuu talvella (kortti 429,50). Cue: rytminvaihto 47,24 ja pyyhkäisy 47,44 (ei cue-id:itä). |
+| B016 | 59,05 | J2 | T2 kuula 1 (harju) | 57,30–62,30 | KO → LA järven yli | Hän huutaa ilosta; maa vastaa: linnut nousevat ja hilerengas leviää. | Näkyy: `pyoraily` (kädet tangossa) + ilmeparametri `huuto`; vastarannan kaislikosta lintuparvi nousee, hilerengas leviää järven yli; ei säröä, ei ravistusta. Cue: `tasanne_005` 59,0, `cresc_aalto_006` 57,3. |
+| B017 | 63,00 | J2 | T2 kuula 1 (harju) | 62,30–72,00 | KO | Virtaus pysähtyy ilmaan: hiutaleet seisovat paikoillaan hetken. | Näkyy: N0, hile jäätyy ilmaan 1,3 s; hän hidastaa polkemista, katse järvelle, ilme `lepo` pehmenee. Cue: `fermaatti_002` 62,3, `dim_aalto_006` 62,0–73,8. |
+| B018 | 75,50 | J3 | T2 kuula 1 (harju) | 72,00–79,00 | LA sivusta | Aurinko menee pilveen: varjot katoavat ja hiutaleet harmaantuvat. | Näkyy: ei varjoja, värit harmaat, hiutaleet menettävät välähdyksensä; hän polkee pienenä (`pyoraily`); pyörre alkaa kiristyä (N2 → N3). Cue: `cresc_aalto_007` 73,8. |
+| B019 | 81,00 | J3 | T2 kuula 1 (harju) | 79,00–83,10 | PK edestä | Hän katsoo taivaalle ja näkee pyörteen. | Näkyy: `pyoraily`, katse taivaalle, ilme `ihmetys`; pyörre taivaalla. Cue: `ritardando_002` 78,8. |
+| B020 | 84,60 | J3 | T2 kuula 1 (harju) | 83,10–88,36 | KO takaa | Kaukainen rekka: maa värähtää, hän polkee kovempaa. | Näkyy: `pyoraily` etunoja alle 15°, kierros 1,3 s → 0,9 s; järvien pinta ja hile jittaavat (N3). Cue: `aksentti_A_004` 83,1, `cresc_aalto_008` 81,7–88,4. |
+| B021 | 88,70 | J3 | T2 kuula 1 (harju) | 88,36–88,94 | LA | Pumppu sammuu: kaikki hiutaleet jäätyvät ilmaan. | Näkyy: N0, harmaat hiutaleet jäätyneinä ilmaan; hän pyörän vieressä toinen jalka maassa (`seisoo`), katse taivaalle, ilme `ihmetys`; sama kuva näkyy lasin sisällä seuraavassa otoksessa. Cue: `dim_aalto_007` 88,36. |
+| B022 | 89,10 | J4 | T1 tyyni | 88,94–93,56 | KO hänen katseensa korkeudelta, kädet alareunassa (penkkikuva) | Ulos: kuula käsissä, sama jäätynyt hile pienenä lasin sisällä. | X2: kova leikkaus, ensimmäinen kuva pallo esineenä; käänteinen O3 88,94–89,24 (kamera vetäytyy, rengas ja ylösalaisin kuva liukuvat pallon ympärille); O1 harmaa harju ja jäätyneet hiutaleet, takana ylösalaisin lamppu ja tie; O2 lampun heijastus ja kasvot; kädet `kanto`; sade suoraan ulkopinnalla. Cue: `pudotus_001` 88,94. |
+| B023 | 90,00 | J4 | T1 tyyni | 88,94–93,56 | KO hänen katseensa korkeudelta, kädet alareunassa (penkkikuva) | Rekan valokeila paljastaa penkin kuulat; kaikki on hiljaista. | Valokeila pyyhkii penkin yli vasemmalta oikealle 88,9–90,6, kuulat 2 ja 3 paljastuvat; kuulan 1 hile alkaa laskeutua; kädet ja kuula 1 alareunassa. Cue: `tauko_001` 89,16–90,06. |
+| B024 | 93,00 | J4 | T1 tyyni | 88,94–93,56 | KO hänen katseensa korkeudelta, kädet alareunassa (penkkikuva) | Keinutus: myrsky näkyy kuulan 2 lasin läpi hetkeä ennen ylitystä. | X3 O1+O2: hän on nostanut kuulan 2 (91,2–92,0), yksi keinutusliike 92,2–93,56, myrsky näkyy 92,4 alkaen; kasvot ja lamppu heijastusrenkaassa, takana ylösalaisin lamppu. Cue: `cresc_aalto_009` 91,05–99,56, `subito_f_001` 93,59. |
+| B025 | 93,98 | J4 | T1 tyyni → T2 kuula 2 (X3 lasin läpi) | 93,56–94,40 | KU, kamera työntyy kuulaan | Lasin pinta: sauna ja nuotio taipuvat reunoille ennen nestettä. | X3 O4 (93,86–94,11): vääristymä huipussa, kaikki kaareutuu; O3 93,56–93,86 ja O5 94,11–94,40 ovat tämän ympärillä. Cue: `fermaatti_004` 93,56–95,2. |
+| B026 | 95,40 | J4 | T2 kuula 2 (sauna) | 94,40–96,10 | YK | Ranta, sauna ja nuotio; kipinät nousevat, vastaranta on pimeä. | Näkyy: hirsisauna vasemmalla, nuotio oikealla, musta järvi, pimeä vastaranta; oranssit kipinät ja harmaa tuhka; hän ei kuvassa. Cue: `fermaatti_004` 93,56–95,2, `cresc_aalto_009`. |
+| B027 | 98,60 | J4 | T2 kuula 2 (sauna) | 96,10–101,50 | PK | Hän istuu pölkyllä nuotion ääressä. | Näkyy: istuva `laulaa`-asento (ei laulua vielä), ilme `lepo`, katse tuleen; kipinät kuvan oikeassa laidassa; ei ponnahdusta kuvaan. Cue: `cresc_aalto_009`. |
+| B028 | 103,80 | J4 | T2 kuula 2 (sauna) | 101,50–111,80 | LÄ | Hän laulaa torven mukana; fraasin lopussa leuka laskee ja silmät sulkeutuvat. | Näkyy: `laulaa`, ilme `lepo` (laulu: suu aukeaa fraasin mukaan), kipinät kuvan oikeassa laidassa, ei kasvojen kohdalla; virtaus N2 → N1. Cue: `subito_f_002` 101,5, `subito_p_001` 105,6. |
+| B029 | 113,80 | J4 | T2 kuula 2 (sauna) | 111,80–116,00 | YK hänen katseensa linjalta järven yli | Katse järven yli pimeälle vastarannalle: ei valoa, ei vastausta. | Näkyy: pimeä vastaranta, kipinät kääntyvät hitaasti kohti pimeää (N1); hän ei kuvassa. Cue: `fermaatti_006` 111,8–119,8. |
+| B030 | 117,20 | J5 | T2 kuula 2 (sauna) | 116,00–118,20 | LÄ → PK | Hän nousee pölkyltä levottomana. | Näkyy: nousu 1,2 s (`laulaa` → `seisoo`), ilme `uhma` (lievä); virtaus N1. Cue: `fermaatti_006`. |
+| B031 | 120,40 | J5 | T2 kuula 2 (sauna) | 118,20–125,40 | KO, kamera pinoa kohti | Kämmen osuu pinoon: neljäkymmentä pölkkyä vierii maahan. | Näkyy: kämmen litteänä pintaan (ei otetta), 40 pölkkyä vierii ja jää maahan koko elokuvaksi; kipinät ja tuhka ryöppyävät ulos (N4). Cue: `aksentti_A_006` 119,8. |
+| B032 | 126,80 | J5 | T2 kuula 2 (sauna) | 125,40–136,00 | PK edestä | Hän nostaa kämmenensä ja katsoo sitä: voimaa, jota ei ymmärrä. | Näkyy: `kammen`, ilme `ihmetys`, pään kääntö pölkkyihin; myrsky laskeutuu. Cue: `fermaatti_007` 125,4, `dim_aalto_010` 122,2–129,4; kolme hidasta hengitystä `fermaatti_008` 131,3, `fermaatti_009` 133,2, `fermaatti_010` 134,5. |
+| B033 | 155,20 | J5 | T2 kuula 2 (sauna) | 136,00–158,62 | LA (22,6 s, yli 15 s: sallittu, katso Epäselvyydet) | Hän pysähtyy ja katsoo ylös. | Näkyy: `seisoo`, katse ylös, ilme `lepo`, selkä ja leuka nousseet viiden askeleen (144,38–147,16) jälkeen. Cue: `aksentti_A_013` 154,35, `aksentti_A_014` 155,12, `cresc_kaari_003` 149,1–176,8. |
+| B034 | 158,85 | J5 | T1 tyyni | 158,62–161,87 | KO hänen katseensa korkeudelta, penkkikuva, kädet | Ulos: kuula 2 lasketaan penkille, sade putoaa suoraan. | X4: kova leikkaus tahtiin 158,62; lasku 158,62–159,5 (kädet, kyynärpäät koukussa); penkki 2 m, tummat puujalustat; sade suoraan; lampun kartio. Cue: `dim_aalto_012` 156,04–160,51. |
+| B035 | 161,20 | J5 | T1 tyyni | 158,62–161,87 | KO hänen katseensa korkeudelta, penkkikuva, kädet | Keinutus: myrsky näkyy kuulan 3 lasin läpi. | X5 O1+O2: iskut 160,7 ja `aksentti_B_052` 161,35, myrsky näkyy 160,9 alkaen; kuvakehys seuraa kuulaa. |
+| B036 | 161,70 | J5 | T1 tyyni | 158,62–161,87 | KO hänen katseensa korkeudelta, penkkikuva, kädet | Kuula täyttää kuvan; leikkaus tulee virran suuntaan. | X5 O3 (161,35–161,87): rengas liukuu reunoille, hiutaleet jo suuria; O4 ohitetaan. Cue: `harmonia_vaihto_039` 161,87. |
+| B037 | 164,60 | J6 | T2 kuula 3 (tunturi) | 161,87–166,50 | YK/LA rinne alhaalta | Tunturin rinne alhaalta: ruskan lehdet kiertävät laen ympäri. | Näkyy: jäkälän luunvalkea kallio, kääpiökoivut oranssina, kylmän sininen kaukotunturi, matala aurinko; lehtikehä N3; hän ei kuvassa. Cue: `harmonia_vaihto_039` 161,87, `cresc_kaari_003` 149,1–176,8. |
+| B038 | 169,50 | J6 | T2 kuula 3 (tunturi) | 166,50–173,00 | LA → KO | Hän nousee loivaa kivikkoa raskain askelin. | Näkyy: `kavely` painavana, kivet maan tasalla, rinne loiva; lehtikehä. Cue: `cresc_kaari_003`. |
+| B039 | 174,60 | J6 | T2 kuula 3 (tunturi) | 173,00–177,15 | KO → PK matalalta | Hän seisoo laen kalliolla suorana vastavalossa. | Näkyy: `seisoo` painavana, ilme `paatos`, reunavalo oikeassa poskessa, aurinko edessä, pitkä varjo kohti kameraa. Cue: `tasanne_ff_001` 173,0. |
+| B040 | 177,00 | J6 | T2 kuula 3 (tunturi) | 173,00–177,15 | KO → PK matalalta | Hän täyttää kuvan ja huutaa; lehtirengas lähtee hänestä ulos. | Näkyy: ilmeparametri `huuto` nousemassa (huipussa 177,15), PK matalalta, lehtirengas leviää hänestä; ei särön merkkiä sisällä. Cue: `dim_aalto_013` 177,15. |
+| B041 | 177,55 | J6 | T1 tyyni | 177,15–177,95 | KU, kuula 3 käsissä (insertti I1, kova leikkaus ulos ja takaisin) | Huuto säröttää lasin: hiusviiva syntyy, kasvot huutavat lasissa. | I1: kuula 3 käsissä (`kanto`); O1 lehtirengas lähtee lasin sisällä kasvoista; O2 heijastusrengas; S1 hiusviivana ylävasemmalla (12 % kuulan korkeudesta), valoa heijastava viiva; kasvot lasissa suu auki; sade suoraan. Cue: `dim_aalto_013`. |
+| B042 | 179,60 | J6 | T2 kuula 3 (tunturi) | 177,95–186,50 | PK | Huudon jälkeen lehtirengas laskeutuu hänen ympärillään. | Näkyy: ilme `lepo`, hengitys; lehtirengas laskeutuu (13 s), aurinko laskee; yksi lehti välähtää kerrallaan pisteenä (ei viivana). Cue: `dim_aalto_013` 177,2–190,3. |
+| B043 | 187,60 | J6 | T2 kuula 3 (tunturi) | 186,50–188,91 | LA selin | Hän seisoo selin, pienenä; aurinko laskee edessä. | Näkyy: `seisoo` selin (`tuulessa`-pohja), aurinko edessä horisontissa, varjo kohti kameraa; lehdet laskeutuvat. Cue: `aksentti_A_017` 186,6. |
+| B044 | 189,80 | J7 | T1 tyyni | 188,91–190,60 | KU POV, kädet alareunassa | Ulos: kuula 3 hänen käsissään, lehdet seisovat lasin sisällä. | X6: O1 lehdet jäätyneinä, O2 S1-särö valoviivana renkaan reunassa, takana ylösalaisin sateinen tie; kädet `kanto`; sade suoraan, viirut seisovat ilmassa 189,3–190,3. Cue: `pudotus_002` 188,91, `fermaatti_011` 189,04–190,56, `tauko_002` 189,29–190,26. |
+| B045 | 191,30 | J7 | T1 tyyni | 190,60–209,50 | PK takaa/viistosti, kamera vetäytyy 0,3 m/s (18,9 s, yli 15 s: sallittu) | Hän laskee kuulan penkille ja nousee seisomaan. | Näkyy: lasku (h1) 190,6–192, kyynärpäät koukussa, polvet taipuvat; sade putoaa suoraan, ei kimallusta. Cue: `subito_f_006` 190,59. |
+| B046 | 199,00 | J7 | T1 tyyni → ravistunut | 190,60–209,50 | PK takaa/viistosti, kamera vetäytyy 0,3 m/s (18,9 s, yli 15 s: sallittu) | Sade kallistuu, hidastuu; ensimmäiset kirkkaat hiutaleet lampun kartiossa. | S4: sade hidastuu nykäys nykäykseltä, 193,3 ensimmäinen litteä hiutale, 196,1 viisi; `seisoo`, ilme `lepo`. Cue: `korkea_sisaan_004` 193,3. |
+| B047 | 203,00 | J7 | T1 ravistunut | 190,60–209,50 | PK takaa/viistosti, kamera vetäytyy 0,3 m/s (18,9 s, yli 15 s: sallittu) | Sade on pysähtynyt ilmaan: pisarat roikkuvat ja lampun ympärillä on halo. | T1 ravistunut alkaa 202,1: kymmeniä hopeisia hiutaleita, halo, pisarat paikoillaan; hän nostaa katseen 204,3. Cue: `subito_p_002` 202,1, `subito_f_009` 202,8. |
+| B048 | 215,60 | J7 | T1 ravistunut | 209,50–217,94 | LA → YK, kamera kohoaa ja vetäytyy (kallistus ylös 5 °/s) | Kaikki leijuu paikoillaan; taivaalla on vain sumu ja kuu. | Näkyy: ei lasia eikä kaarta; kuu pilven takana vasemmassa yläreunassa (taustavalo), pisarat ja hiutaleet pysähtyneet, horisontissa oikealla pieni kullanvihreä valo ja tuulivoimaloiden vilkut; hän ei kuvassa (poistui 211). Cue: `subito_p_004` 214,67, `cresc_aalto_019` 215,30–219,72. |
+| B049 | 218,40 | J7 | T1 ravistunut → T0 (X7 lasin läpi ulos) | 217,94–219,93 | YK, kamera kohoaa; ikkuna kasvaa kuvan yläreunasta | Kuvan yläreunasta kasvaa ympyrä, jossa on ruskea hylly ja lamppu. | X7 P1 Snellin ikkuna (217,94–219,47): fisheye, ei ylösalaisin, kasvaa taivaan ylälaidasta kameran kohotessa; ikkunassa lämmin hylly ja yksi lamppu; ikkunan ulkopuolella peili. Cue: tahti 217,94, `cresc_aalto_019`. |
+| B050 | 219,00 | J7 | T1 ravistunut → T0 (X7 lasin läpi ulos) | 217,94–219,93 | YK, kamera kohoaa; ikkuna kasvaa kuvan yläreunasta | Peili täyttää taivaan: siinä pysäkki, katos ja kelluvat pisarat. | X7 P2: kokonaisheijastus, hänen oma maailmansa peilikuvana (katulamppu, tie, katos, penkki, pisarat); häntä ei peilissä; ikkuna jatkaa kasvuaan. |
+| B051 | 219,70 | J7 | T1 ravistunut → T0 (X7 lasin läpi ulos) | 217,94–219,93 | YK, kamera kohoaa; ikkuna kasvaa kuvan yläreunasta | Ikkuna laajenee kuvaksi: pallo on esine hyllyllä. | X7 P3 (219,47–219,93): ikkuna koko kuvaksi, kamera T0:ssa; O1 pysäkki suurennettuna lasin keskellä, takana ylösalaisin hylly ja lamppu; O2 lampun heijastuspiste, kuiva lasi; S1 särö heijastusrenkaassa. Cue: `aksentti_A_025` 219,47, `pudotus_003` 219,93. |
+| B052 | 220,30 | J7 | T0 | 219,93–226,16 | KO → LA, kamera vetäytyy pallosta 0,3 m/s (1,9 m) | Viimeinen tärähdys: hylly värähtää, pallo keinahtaa, hiutaleet ryöppyävät. | T0: himmeä lämmin lamppu, pallo 25 cm tummalla puujalustalla, ravistaja ei näy; hiutaleet pallon sisällä ryöppyävät ja pysähtyvät. Cue: `pudotus_003` 219,93, `subito_p_005` 219,92, `dim_aalto_017` 219,72–224,99. |
+| B053 | 224,95 | J8 | T0 | 219,93–226,16 | KO → LA, kamera vetäytyy pallosta 0,3 m/s (1,9 m) | Huone on hiljainen; pallon sisällä pisarat alkavat laskeutua. | Näkyy: huone ja hylly näkyvissä, kuiva lasi, pallossa pienenä pysäkki; ei häntä. Cue: `fermaatti_012` 222,5–228,16, `cresc_kaari_004` 224,87, `cresc_aalto_020` 224,99. |
+| B054 | 227,50 | J8 | T0 → T1 ravistunut (X8 lasin läpi sisään) | 226,16–228,16 | KU, kamera työntyy palloon | Sisään: lasin pinta kaareutuu, pallon särö näkyy valoviivana. | X8 O4 (227,3–227,7): vääristymä huipussa, S1 valoviivana; O3 226,16–227,3 (pallo kasvaa kuvan täyttäväksi, ylösalaisin hylly reunoille), O5 227,7–228,16 (neste, pisarat laskeutuvat hitaasti). Cue: `fermaatti_013` 228,16. |
+| B055 | 230,50 | J8 | T1 ravistunut | 228,16–233,30 | KO takaa | Hän kävelee tietä kohti horisontin hehkua. | Näkyy: `kavely`, varjo hänen eteensä (lamppu takana), päävalo kuu pilven takana; pisarat laskeutuvat 1/10 nopeudella (N1), askelet nostavat pohjahilettä. Cue: `fermaatti_013`. |
+| B056 | 237,60 | J8 | T1 ravistunut | 233,30–243,60 | PK | Hän kääntää päänsä taakse lampun valoon ja takaisin. | Näkyy: `seisoo`/`kavely`, pää taakse 0,8 s (nostalgia = katse, ei askel). Cue: `fermaatti_015` 237,2. |
+| B057 | 248,50 | J8 | T1 ravistunut | 243,60–253,86 | LA, kamera kiinteä | Hän kulkee kuvan poikki; sama lamppu toistuu kolmesti. | Näkyy: `kavely`; maalattu lamppu taustakankaalla toistuu samassa kohdassa, hehku ei lähene; konvektio N1. |
+| B058 | 256,00 | J8 | T1 ravistunut | 253,86–267,20 | LA/KO metsänraja | Hän seisoo metsänrajalla; virtaus on pysähtynyt. | Näkyy: rytminvaihto 253,86 pysäyttää virtauksen (N0), `seisoo`. Cue: `fermaatti_016` 255,3–256,4, `aksentti_A_026` 259,1, `fermaatti_017` 265,6–267,2. |
+| B059 | 269,00 | J9 | T1 ravistunut | 267,20–270,70 | YK | Tyhjä suo pitkospuineen; hopeiset hiutaleet matelevat usvassa. | Näkyy: suo, pitkospuut, usva, matala virtaus lammen pinnalla (N1); päävalo kuu pilven takana; hän ei kuvassa. Cue: `fermaatti_018` 267,2. |
+| B060 | 271,30 | J9 | T1 ravistunut | 270,70–276,50 | PK | Hän astuu ensimmäiselle lankulle; hiutale välähtää lammen pinnalla. | Näkyy: `kavely` varovainen, triangelin lyönti 271,2 = yksi hiutale välähtää hänen edellään. Cue: `subito_f_012` 270,7, `fermaatti_019`. |
+| B061 | 277,60 | J9 | T1 ravistunut | 276,50–280,50 | KO | Lankku keikahtaa: hän levittää kätensä tasapainoon. | Näkyy: `TOIMINNOT.tasapaino`/`kadetLevalle`, kämmenet alas, kyynärpäät pehmeästi koukussa (19b c, d), ei hakaristiä. Cue: `subito_f_014` 276,5. |
+| B062 | 281,70 | J9 | T1 ravistunut | 280,50–302,20 | LA (21,7 s, yli 15 s: sallittu) | Hän pysähtyy; lampi peilaa hänet. | Näkyy: `seisoo`, peilikuva alkaa askeleen kosketuskohdasta; usva. Cue: `fermaatti_021` 280,5, `fermaatti_022` 282,9. |
+| B063 | 296,80 | J9 | T1 ravistunut | 280,50–302,20 | LA (21,7 s, yli 15 s: sallittu) | Lankku painuu nilkkaan asti; hän nostaa jalan ja astuu eteenpäin. | Näkyy: `kavely`, vesi nousee lankun raosta, pohjahile nousee; virtaus hidastuu. Cue: `fermaatti_023` 296,6, `ritardando_004` 283–300. |
+| B064 | 302,70 | J10 | T1 ravistunut | 302,20–304,40 | LA, alkukuvan kulma | Tyhjä pysäkki alkukuvan kulmasta: hiutaleita ja leijuvia pisaroita. | Näkyy: sama kulma kuin 6,8–10,9; lamppu vasemmalla, ikkuna oikealla; penkillä kuulat (kuulan 3 lasissa S1); hopeahiutaleet ja kelluvat pisarat; vilkut; hän tulee kuvaan 303,0. Cue: `dim_aalto_025` 302,2, `subito_p_008` 303,0. |
+| B065 | 305,40 | J10 | T1 ravistunut | 304,40–313,00 | PK | Hän astuu lampun kartioon ja saa reunavalon. | Näkyy: `kavely` → `seisoo`, reunavalo, päävalo katulamppu (J10), varjo lampusta poispäin; konvektio lampun ympärillä (N1). Cue: rytminvaihto 304,4 (ei cue-id), `cresc_kaari_006` 307,5. |
+| B066 | 313,60 | J10 | T1 ravistunut | 313,00–316,50 | KO, auto ajaa kameran ja hänen välistä | Auto ajaa ohi; valokiila saa jokaisen hiutaleen välähtämään. | Näkyy: umpinainen auto (ei kuljettajaa, ei takavaloja), valokiila pyyhkii myymälän seinää, hänestä pyyhkivä varjo seinälle; hän lampun kartiossa (`seisoo`, ilme `lepo`, katse ikkunaan); satoja hopeisia hiutaleita. Cue: `aksentti_A_033` 313,8. |
+| B067 | 320,00 | J10 | T1 ravistunut | 316,50–329,30 | KO | Hän istuu penkille kuulien viereen. | Näkyy: istuva pohja (`laulaa`, ilme `lepo`), kuulat penkillä (kuulan 3 S1); nousu 323,4 ja kävely tien yli kohti kameraa. Cue: `dim_aalto_026` 317–323,4, `cresc_aalto_031` 323,4. |
+| B068 | 333,00 | J11 | T1 ravistunut | 329,30–336,70 | YK vastakuva | Järvi: seitsemän joutsenta kaukana ja neljä pientä vesilintua lähellä. | Näkyy: rantakivet kuvan reunassa, horisontin hehku (päävalo), rannan tien katulamppu ja vilkut; hiutaleet vedenpinnan yllä, höyhenet; hän ei kuvassa. Cue: tahti 329,3 (ei cue-id). |
+| B069 | 343,40 | J11 | T1 ravistunut | 336,70–351,00 | LA/KO | Kolme joutsenta nousee; roiskeet ja siipien pyörteet täyttävät kuvan. | Näkyy: hän selin rantakivien vieressä (`seisoo` selin), siipi = pumppu: hiutaleet pyörivät siipien alla; triangelin valopiste roiskeessa 344,0. Cue: pyyhkäisy alas 342,6 (ei cue-id). |
+| B070 | 353,00 | J11 | T1 ravistunut | 351,00–357,70 | kamera nousee siipien viereen 3 m/s | Kamera lentää siipien vieressä; hiutaleet viiltävät kuvan läpi vaakaan. | Näkyy: virtaus vaakasuoraan kameran ohi (ensimmäinen kerta), kuusi joutsenta kohti hehkua, seitsemäs rannalla. Cue: `accelerando_006` 348–364. |
+| B071 | 361,00 | J11 | T1 ravistunut | 357,70–365,40 | KO | Hän kävelee nopeasti rantaa pitkin. | Näkyy: `kavely` nopeana (ei juoksua). Cue: `fermaatti_024` 357,7, `accelerando_006`. |
+| B072 | 367,80 | J11 | T1 ravistunut | 365,40–374,90 | PK | Hän seisoo rannalla; leuka ja katse nousevat, neljä vesilintua vieressä. | Näkyy: `seisoo`, leuka ja katse ylös, rinta aukeaa (1b), ei hymyä; neljä vesilintua. Cue: `subito_p_010` 365,4, `cresc_aalto_034` 366,8; hehkun välähdys `subito_f_018` 374,7. |
+| B073 | 378,50 | J11 | T1 ravistunut | 374,90–385,68 | kamera joutsenen mukana → katse alas | Seitsemäs joutsen nousee; kamera lentää sen mukana. | Näkyy: lento on kameran lento, hiutaleet viuhuvat linssin ohi. Cue: `aksentti_A_034` 374,9. |
+| B074 | 383,60 | J11 | T1 ravistunut | 374,90–385,68 | kamera joutsenen mukana → katse alas | Kamera katsoo alas: hän on pieni rannalla, vesilinnut vieressään. | Näkyy: hän alle 6 % kuvasta, kasvot ylös; joutsen kääntyy hehkua kohti. Cue: `aksentti_A_037` 382,1, `aksentti_A_038` 385,68. |
+| B075 | 388,04 | J12 | T0 | 385,68–392,30 | LA/KO, kamera kiinteä, pallo hyllyllä (6,6 s) | Joutsen osuu lasiin sisältä: hylly tärähtää, lasi ei halkea. | Isku 388,02: höyhenrengas sisällä, heijastusrengas välähtää, pallo keinahtaa jalustallaan; ravistaja ei näy. Cue: `aksentti_A_039` 388,02. |
+| B076 | 392,75 | J12 | T0 → T1 ravistunut→asettunut (X10 lasin läpi sisään) | 392,30–393,10 | KU, kamera työntyy palloon | Sisään: pallo täyttää kuvan, lasin pinta kaareutuu, sisällä hiljainen järvi. | X10 O4 (392,65–392,9): vääristymä huipussa; O3 392,30–392,65, O5 392,9–393,1. Cue: ensimmäinen pizzicato 393,1 (ei cue-id). |
+| B077 | 395,40 | J12 | T1 asettunut | 393,10–398,20 | PK edestä, kamera laskeutuu 5 m | Hän seisoo rannalla, olkapäät laskevat; hiutaleet laskeutuvat hitaasti. | Näkyy: `seisoo`, ilme `lepo`, katse järvelle; peilityyni vesi, höyhenet kelluvat, hiutaleet hidastuvat (N0–N1); horisontin hehku päävalona, rannan tien katulamppu ja vilkut. Cue: `fermaatti_027` 388,14–395,66. |
+| B078 | 400,40 | J12 | T1 asettunut | 398,20–404,60 | LÄ | Hän nostaa kämmenen; hiutale laskeutuu sille ja jää. | Näkyy: `kammen`, ilme `lepo`, katse kämmeneen; taustalla sumea katulampun valopiste (T1); vesi peilityyni; kasvot vapaat. Cue: `fermaatti_028` 398,2. |
+| B079 | 410,50 | J12 | T1 asettunut | 404,60–415,11 | LA | Kaikki on asettunut: hiutale kämmenellä, neljä vesilintua uivat. | Näkyy: `seisoo` hiljaa, hiutale yhä kämmenellä, hiutaleet pohjalla, vesi peilityyni. Cue: `tasanne_021` 408,25–414,5. |
+| B080 | 415,70 | J13 | T1 tyyni | 415,11–421,70 | PK, penkkikuva | Kova leikkaus penkille: räntä putoaa suoraan kylmässä LED-valossa. | S9: tyyntynyt T1; hän seisoo penkin edessä katsoen kämmentään (hiutale poissa), räntä suoraan, lasin ulkopinnalla vettä; kuulan 1 hile lunta, kuulan 3 S1. Cue: `subito_f_020` 415,11, `aksentti_A_041` 415,4. |
+| B081 | 422,90 | J13 | T1 tyyni | 421,70–423,90 | LÄ/KU, kuvakehys seuraa | Hän nostaa kuulan 1 lampun valoon ja keinuttaa päättäväisesti. | X11 O1+O2: nosto 421,7–422,5 (`kanto`), kuula kirkastuu lampun valosta; keinutus 422,54 / 423,14 / 423,78, myrsky näkyy 422,8 alkaen, lumi nousee; heijastusrengas. Cue: `cresc_aalto_037` 423,0–425,7. |
+| B082 | 424,28 | J13 | T1 tyyni → T2 kuula 1 talvi (X11 lasin läpi) | 423,90–424,80 | KU, kamera työntyy kuulaan | Lasin pinta: vääristymä ja vesiviiva, sisällä lunta. | X11 O4 (424,15–424,4); O3 423,9–424,15, O5 424,4–424,8. Cue: `aksentti_A_042` 423,9. |
+| B083 | 429,50 | J13 | T2 kuula 1 (harju talvella) | 424,80–438,80 | LA ylhäältä, sama kulma kuin 48,6 s | Lumi kiertää suurina silmukoina jäätyneiden järvien yllä. | Näkyy: N2, jäykempi kuin kesällä; lumi varjossa sinistä. Cue: rytminvaihto 427,06 (ei cue-id), `cresc_aalto_039` 432,0–438,1. |
+| B084 | 440,60 | J14 | T2 kuula 1 (harju talvella) | 438,80–443,20 | LA → KO | Hän astuu kuvaan ja kahlaa hangessa; pohjalumi nousee pilvenä. | Näkyy: `kavely` raskaana, talviasu (huivi, `talvi: 1`); askel nostaa pohjalumipilven (ei ravistus). Cue: `cresc_aalto_039`. |
+| B085 | 448,30 | J14 | T2 kuula 1 (harju talvella) | 443,20–457,70 | PK → KO (14,5 s) | Raskas askel hangessa; katse on kova, ei avoin kuten kesällä. | Näkyy: leuka ja katse ylös (443,2), ilme `paatos`, askel nostaa pohjalumipilven. Cue: `aksentti_A_043` 448,2, `cresc_aalto_040` 448,0. |
+| B086 | 461,50 | J14 | T2 kuula 1 (harju talvella) | 457,70–466,80 | LA ylhäältä | Ylhäältä hän on pieni ja jäljet seuraavat häntä. | Näkyy: jäljet seuraavat askelia (eivät mene esineiden päälle); hile tiheimmillään (alle 12 %), kasvot vapaat. |
+| B087 | 467,60 | J14 | T2 kuula 1 (harju talvella) | 466,80–480,68 | KO/LA (13,9 s) | Hän polkaisee maahan: pohjalumi nousee renkaana ja pilvi repeää. | Näkyy: `leveasti`, katse suoraan eteen; polkaisu ei ole ravistus; valonkeila osuu hankeen. Cue: `tasanne_ff_003` 466,8, `aksentti_A_044` 467,46, `aksentti_A_045` 472,1. |
+| B088 | 482,60 | J14 | T1 tyyni | 480,68–483,28 | KO hänen katseensa korkeudelta, penkkikuva | Kuulan 2 keinahdus: lumi pyörii lasissa, nuotio kirkastuu heijastuksesta. | X12 O1+O2: nosto 481,5–482,3, keinahdus huippu 482,6; takana ylösalaisin lamppu; myrskyn jälki nähty 0,7 s ennen suoraa leikkausta 483,28. |
+| B089 | 484,20 | J15 | T2 kuula 2 (sauna talvella) | 483,28–485,30 | matala kamera, ei häntä (X12 suora leikkaus sisään) | Matala kuva lumeen puoliksi hautautuneista pölkyistä. | X12 O5: ei lasia; 40 pölkkyä lumessa, nuotio ja kipinät kauempana; hän ei kuvassa. Cue: tahti 483,28 (ei cue-id). |
+| B090 | 485,60 | J15 | T2 kuula 2 (sauna talvella) | 485,30–498,20 | PK, kamera vetäytyy paljastaen hänet | Kamera vetäytyy: hän istuu pölkyllä nuotion ääressä lumessa. | Katso A12: `laulaa`-pohja istuen, talviasu, katse tuleen; N2, huurre, lumi ja kipinät. Cue: tahti 485,8, `cresc_kaari_008` 489,5–568,3. |
+| B091 | 501,30 | J15 | T2 kuula 2 (sauna talvella) | 498,20–506,00 | LÄ | Hidas uloshengitys: höyry nousee kasvoilta pilvenä. | Näkyy: talviasu, hengityshöyry, kasvot vapaat; kolme uloshengitystä. Cue: `fermaatti_029` 498,2, `fermaatti_030` 501,1, `fermaatti_031` 503,2. |
+| B092 | 512,00 | J15 | T2 kuula 2 (sauna talvella) | 506,00–515,70 | KO | Kaksi kirkasta hiutaletta välähtää hitaassa lumessa. | Näkyy: `laulaa`-pohja istuen, N2 → N3; yksittäiset hiutaleet. Cue: `ritardando_007` 506,0, `korkea_sisaan_014` 511,8. |
+| B093 | 523,00 | J15 | T2 kuula 2 (sauna talvella) | 515,70–532,10 | KO (16,4 s, yli 15 s: sallittu) | Hän lämmittelee käsiään nuotion ääressä; lumen alla ovat pölkyt. | Näkyy: `TOIMINNOT.lammittely` (kämmenet tulta päin, sormet n. 45° ylös-eteen, kyynärpäät koukussa; vara: kämmenet polvilla); pölkyt lumen alla. Cue: `tasanne_027` 522,8, `korkea_sisaan_015` 515,7. |
+| B094 | 535,10 | J15 | T1 tyyni | 532,10–536,50 | KO hänen katseensa korkeudelta, penkkikuva | Keinutus: lumi alkaa pyöriä kuulan 3 sisällä. | X13 O1+O2: iskut 534,34 ja 535,1, lumi pyörii 534,4 alkaen; O3 535,5–536,5 täyttää kuvan; suora leikkaus 536,5. Cue: `tasanne_ff_004` 536,5. |
+| B095 | 537,80 | J16 | T2 kuula 3 (tunturi pyryssä) | 536,50–538,90 | YK/LA rinne alhaalta | Pyry tunturin rinteellä: lumi kiertää ja kasautuu kivien taakse. | Katso A14: ei häntä; N3, lähimmät suuret hiutaleet suojaavat taustaa. Cue: `tasanne_ff_004` 536,5. |
+| B096 | 542,50 | J16 | T2 kuula 3 (tunturi pyryssä) | 538,90–546,00 | LA | Hän nousee pyryssä; harvat lähihiutaleet pitävät hänet luettavana. | Näkyy: `kavely` raskaana, talviasu; vaakakehä N3. Cue: `tasanne_ff_004`. |
+| B097 | 549,30 | J16 | T2 kuula 3 (tunturi pyryssä) | 546,00–552,00 | KO | Raskain askelin ff-tasanteella; lumi kiertää vaakakehänä. | Näkyy: `kavely`; tiheä sumu taustalla. Cue: `tasanne_ff_005` 549,2. |
+| B098 | 558,50 | J16 | T2 kuula 3 (tunturi pyryssä) | 552,00–573,00 | PK → KO (21 s, yli 15 s: sallittu; nousun jatko) | Nousu jatkuu: hengitys, höyry ja pyry. | Näkyy: talviasu, ilme `paatos`, höyry; PK. Cue: `tasanne_ff_005` 549,2–567,8. |
+| B099 | 575,00 | J16 | T2 kuula 3 (tunturi pyryssä) | 573,00–578,60 | LA | Hän astuu laelle: pieni laajassa lumessa, yksinäisempi kuin ruskassa. | Näkyy: `seisoo`, pieni (alle 8 % kuvasta), lumi kasautunut kivien länsisivuille. |
+| B100 | 581,90 | J16 | T2 kuula 3 (tunturi pyryssä) | 578,60–593,20 | PK (14,6 s) | Hän katsoo vasemmalle, oikealle ja eteen; kukaan ei ole siellä. | Näkyy: `seisoo`, pää kääntyy 0,8 s kerrallaan. Cue: `fermaatti_032` 578,6, `fermaatti_034` 581,8. |
+| B101 | 602,30 | J16 | T2 kuula 3 (tunturi pyryssä) | 593,20–604,67 | KO/PK | Hartiat suoristuvat täyteen mittaansa ennen huutoa. | Näkyy: `leveasti`, leuka ylös, rinta aukeaa; ilmeparametri `huuto` nousemassa. Cue: `fermaatti_036` 594,8, `fermaatti_037` 596,5, `fermaatti_038` 602,0. |
+| B102 | 605,05 | J16 | T1 tyyni | 604,67–605,47 | KU, kuula 3 käsissä (insertti I2) | Huuto kasvattaa säröä: valoviiva juoksee renkaan reunaa pitkin. | I2: kuula 3 käsissä (`kanto`); S1 → S2 (30 % kuulan korkeudesta); pyry nousee lasin sisällä hänen ympäriltään; kasvot lasissa. Cue: `aksentti_A_049` 604,77. |
+| B103 | 607,90 | J16 | T2 kuula 3 (tunturi pyryssä) | 605,47–614,87 | LA/KO | Lumi nousee tasangolta taivaalle ja pyry kääntyy ylös. | Näkyy: pilvi repeää, valonkeila osuu kalliolle; hän pienenä, hartiat putoavat (ilme `uupumus`). Cue: `dim_aalto_041` 606,1, `fermaatti_041` 612,9. |
+| B104 | 615,90 | J17 | T1 tyyni | 614,87–617,50 | KU POV, kädet alareunassa (alkukuvan peilikuva) | Alkukuvan peilikuva: kuula 3 käsissä, lumi putoaa, särö näkyy. | X14: kädet `kanto`; O1 pyry laskeutuu lasin sisällä, O2 S2 valoviivana; ei tekstiä; kuva ei liiku. Cue: `pudotus_004` 614,87, `tauko_003` 615,2–616,5. |
+| B105 | 618,40 | J17 | T1 tyyni | 617,50–629,10 | PK tien toiselta puolelta | Hän istuu penkillä kuula sylissään, pää alhaalla. | Näkyy: kanto istuen (rigiriski), ilme `suru`; yksi hartioiden nytkähdys; kuulat 1 ja 2 penkillä; lumi suoraan. Cue: `subito_f_023` 617,5, `aksentti_A_050` 617,63, `korkea_sisaan_016` 618,9. |
+| B106 | 630,10 | J17 | T1 tyyni | 629,10–636,30 | KO/LÄ | Hän laskee kuulan sylistään penkille; kolme kuulaa riviin. | Lasku 629,1–631,0 lähikuvassa (kyynärpäät koukussa); kuulan 3 S2. Cue: `dim_kaari_003` 630,6. |
+| B107 | 636,90 | J17 | T1 tyyni | 636,30–651,30 | KO/PK (15,0 s) | Hän nostaa tyhjän kämmenen: hiutaletta ei ole, vain vettä. | Näkyy: `kammen`, ilme `tyhja`; sen jälkeen katse kuuliin. Cue: `aksentti_A_051` 636,3, `fermaatti_042` 638,9. |
+| B108 | 656,50 | J17 | T1 tyyni | 651,30–667,40 | LA (16,1 s, yli 15 s: sallittu) | Hän katsoo lamppuun ja pitää katseen; lumi putoaa suoraan. | Katso A04: istuva, katse lamppuun; yksi pisara katoksen reunasta 661,6 on ainoa liike. Cue: `fermaatti_043` 651,3, `fermaatti_044` 654,3, `aksentti_A_052` 661,6. |
+| B109 | 672,40 | J17 | T1 tyyni | 667,40–672,72 | LA | Kuusi hiutaletta on pysähtynyt ilmaan; hän nousee seisomaan. | Näkyy: kuusi hiutaletta jäätyneinä (jokainen omalla cuellaan), `seisoo`, nousu 671,6–672,7 (1,1 s); kimallusta ei muuten. Cue: `hiljaisuus_002` 667,4, `hiljaisuus_007` 672,1. |
+| B110 | 673,80 | J18 | T1 ravistunut | 672,72–676,60 | LA matalalta | Pysäkki ravistuu: hiutaleet lähtevät liikkeelle ja revontulet nousevat. | S11 (ei lasia): viisi punaista revontulinauhaa nousee horisontista S-kaarina (hilevirtoja), suuria hiutaleita linssin ohi. Cue: `subito_f_024` 672,72, `aksentti_A_053` 672,74, `sisaantulo_006`. |
+| B111 | 678,30 | J18 | T1 ravistunut | 676,60–684,70 | PK alhaalta (8,1 s) | Hän seisoo punaisessa valossa; rinta aukeaa, nyrkit alhaalla. | Näkyy: `nyrkit` (korkeus 0), kasvot punaisessa valossa, ilme `suru`; iskut kirkastavat yhden nauhan kerrallaan. Cue: `aksentti_A_054` 675,5. |
+| B112 | 685,16 | J18 | T1 ravistunut | 684,70–685,89 | KU penkkikuva ilman häntä (insertti I3) | Kuula 3 penkillä; hänen suunsa aukeaa lasin heijastuksessa. | I3: O1 lumi ja lehdet lasin sisällä, O2 heijastusrengas, kasvot lasissa suu auki (kuten I1), S2 renkaassa; hän rajauksen ulkopuolella. Cue: `aksentti_A_062` 685,19. |
+| B113 | 685,45 | J18 | T1 ravistunut | 684,70–685,89 | KU penkkikuva ilman häntä (insertti I3) | Särö juoksee lasin läpi: kuula särkyy, sirut sinkoavat ylös. | S2 → S3 valoviivana renkaan läpi; kuulat 1 ja 2 ehjiä. Cue: `aksentti_A_062`. |
+| B114 | 686,05 | J18 | T0 | 685,89–686,96 | KO, pallo hyllyllä (X15) | Kova leikkaus huoneeseen: ehjä pallo, sen sisällä punaiset revontulet. | X15 ensimmäiset 0,3 s: ehjä hylly ja pallo; O1 sisällä punaiset revontulet, pysäkki pienenä; O2 S3 täyteen pituuteensa renkaassa (sama kuin kuulassa 3); himmeä lämmin lamppu. Cue: `aksentti_A_062`. |
+| B115 | 686,27 | J18 | T0 | 685,89–686,96 | KO, pallo hyllyllä (X15) | Pallo repeää: sirut ja hile ryöppyävät ulos. | Repeämä 686,19–686,34; punainen valo on sirujen ja pölyn heijastamaa revontulen valoa, ei pallon omaa hehkua; ei koko ruudun välähdystä (valo nousee 0,4 s, laskee 0,7 s). |
+| B116 | 687,42 | J18 | T0 → T1 lasi poissa (X16 särkyneen reunan läpi) | 686,96–687,75 | KU, kamera putoaa pallon sisään | Kamera putoaa särkyneen reunan läpi; sirpaleet taittavat punaisen valon. | X16 O4 (687,3–687,55): särkyneen lasin reuna, sirpaleet taittavat revontulten punaisen valoviivoiksi; ei nestettä, ei vesiviivaa; O3 686,96–687,3, O5 687,55–687,75. Cue: tahti 686,96, `tasanne_ff_012` 687,75. |
+| B117 | 690,00 | J18 | T1 lasi poissa | 687,75–691,60 | LA, ei häntä | Lasi on poissa: sirut ja lasipöly putoavat suoraan alas. | Katso A07. Cue: `tasanne_ff_012` 687,75. |
+| B118 | 693,40 | J18 | T1 lasi poissa | 691,60–695,20 | LA | Hän tulee kuvaan pienenä; sirut laskeutuvat hänen ympärilleen. | Näkyy: hän alareunassa pienenä (`seisoo`, ilme `tyhja`); sirut putoavat ympärille, ei hänen päälleen. Cue: 691,6 (ei cue-id). |
+| B119 | 696,50 | J18 | T1 lasi poissa | 695,20–700,40 | PK | Hän seisoo leveästi, kasvot ylöspäin, kämmenet alas. | Näkyy: `leveasti` + `kadetLevalle` (kämmenet alas, kyynärpäät pehmeästi koukussa, 19b c), ilme `suru`. Cue: `tasanne_ff_013` 695,2, `fermaatti_048` 696,4. |
+| B120 | 710,70 | J18 | T1 lasi poissa | 700,40–711,00 | KO | Raskas hengitys; ilme on väsynyt ja tyhjä: voitto on tyhjä. | Näkyy: `seisoo`, ilme `uupumus`; revontulet verhoina, ei kelluvia hiukkasia. Cue: `aksentti_A_070` 710,6. |
+| B121 | 713,60 | J19 | T1 lasi poissa | 711,00–715,70 | LA | Revontulet vaihtavat punaisesta kellanvihreäksi; hänen nyrkkinsä avautuvat. | Näkyy: #BA2B28 → #A6E878 ristiliu'ulla, kämmenet alas 712,5 (`kadetLevalle`). Cue: `accelerando_013` 711,4–715,8, `fermaatti_049` 712,5. |
+| B122 | 717,50 | J19 | T1 lasi poissa | 715,70–719,30 | PK | Hänen kasvonsa ovat tyhjät, silmät auki, hartiat laskevat. | Näkyy: `seisoo`, ilme `tyhja`, katse eteen; vihreä valo. |
+| B123 | 722,00 | J19 | T1 lasi poissa | 719,30–722,40 | LA | Pimeyden jälkeen lasipöly sataa taas lampun kartiossa suoraan alas. | Näkyy: revontulet sammuneet, vain lampun kartio; pöly alkaa muuttua lumeksi. Cue: `aksentti_A_071` 719,3, `dim_aalto_045` 719,6, `pudotus_005` 720,2, `tauko_004` 720,6, `subito_p_014` 721,5. |
+| B124 | 723,60 | J20 | T1 lasi poissa, tyyni | 722,40–724,90 | YK/LA, tie oikealle | Pimeä tie; lasipöly muuttuu lumeksi lampun kartiossa. | Näkyy: ei häntä; lumi suoraan. Cue: `hiljaisuus_008` 721,9–724,9. |
+| B125 | 726,40 | J20 | T1 lasi poissa, tyyni | 724,90–728,80 | PK sivusta lampun alla | Hän nostaa kämmenensä; hiutale jää sille. | Näkyy: `kammen` 725,25 (0,8 s), katse kämmeneen, ilme `tyhja`. Cue: `subito_f_025` 724,9, `aksentti_A_072`, `fermaatti_051` 725,0. |
+| B126 | 729,50 | J20 | T1 lasi poissa, tyyni | 728,80–732,20 | KO | Ensimmäinen raskas askel oikealle. | Näkyy: `kavely`, kämmen laskenut 728,0. Cue: `aksentti_A_073` 728,8, `pudotus_006` 730,6, `tauko_005` 731,0. |
+| B127 | 733,80 | J20 | T1 lasi poissa, tyyni | 732,20–735,50 | KU penkkikuva, ei häntä | Penkillä kaksi ehjää kuulaa ja kolmannen sirut; lumi putoaa suoraan. | Näkyy: kuulan 1 hile kelluu yhä (pumppu käy), ulkona lumi suoraan. Cue: `hiljaisuus_009` 732,2. |
+| B128 | 739,90 | J20 | T1 lasi poissa, tyyni | 735,50–745,80 | KO/PK (10,3 s) | Hän kävelee myymälän ohi raskain askelin. | Näkyy: `kavely`, leuka nousee kerran. Cue: `subito_f_027` 735,5, `aksentti_A_074` 735,6, `fermaatti_052` 740,0–745,8. |
+| B129 | 751,90 | J20 | T1 lasi poissa, tyyni | 745,80–754,00 | LA | Hän astuu lampun kartiosta pimeään. | Näkyy: `kavely`, pieni. Cue: `subito_f_029` 745,8, `hiljaisuus_011` 751,8. |
+| B130 | 755,70 | J20 | T1 lasi poissa, tyyni | 754,00–757,40 | LA, tyhjä tie | Hän on poistunut: tyhjä tie ja putoava lumi. | Näkyy: ei häntä; lumi suoraan. Cue: `aksentti_A_077` 754,0, `subito_f_030`. |
+| B131 | 766,50 | J20 | T1 lasi poissa, tyyni | 757,40–774,20 | KU penkkikuva, kamera ajaa taaksepäin 0,1 m/s (16,8 s, yli 15 s: sallittu) | Viimeiset kimalteet välähtelevät lampun valon himmetessä. | Katso A08. Cue: `hiljaisuus_013` 765,5–774,2. |
+| B132 | 773,50 | J20 | T1 lasi poissa, tyyni | 757,40–774,20 | KU penkkikuva, kamera ajaa taaksepäin 0,1 m/s (16,8 s, yli 15 s: sallittu) | Viimeinen kuva: lumi putoaa, yksi kuula kimaltaa yhä. | Lampun valo himmenee mutta ei mustaan (ei häivytystä); kuulan 1 hile yhä liikkeessä. Cue: `hiljaisuus_013`. |
+
+---
+
+# Epäselvyydet ja ristiriidat luonnoksessa 7.1 ja ratkaisut (OHJAAJAN VALINTA)
+
+Juonta ei muutettu, tapahtumia ei lisätty eikä poistettu.
+1. **Alkukuvan raja.** Osa C antaa tekstille 0,0–7,1 s ja avautumiselle 6,8; H1 sanoo kantokuvan 0,0–25,7. OHJAAJAN VALINTA: otosraja on 6,8 (`korkea_sisaan_001`), teksti sammuu 7,1 avautumisen ensimmäisten ruutujen aikana; B001 t = 4,30 näyttää tekstin, B002 t = 8,10 ei.
+2. **Jaksorajat kahdella tavalla.** Jaksotaulukko D ja jaksorajataulukko C käyttävät pyöreitä rajoja (162,0 · 189,0 · 484,0 · 536,0), aikajana ja siirtymät tarkkoja (161,87 · 188,91 · 483,28 · 536,5). OHJAAJAN VALINTA: otosrajat ovat tarkat X-ajat, kortin jakso lasketaan t:stä D:n rajoilla (B-taulukon jaksosarake); vain B007 (t = 29,70) osuu rajan viereen (D: J2, aikajana: J1/J2 29,6–30,2), ja otos on silti oikea.
+3. **S6-leikkaus 301,8 vai 302,2.** SIIRTYMÄT ja aikajana: 301,8; J10: 302,2 (`dim_aalto_025`). OHJAAJAN VALINTA: leikkaus 302,2; 301,8 (`aksentti_A_032`, raskas askel asfaltille) on suon viimeinen kuva.
+4. **Otosrajat J2:ssa, J5:ssä, J8:ssa, J14:ssä ja J16:ssa on kuvattu vain jaksotekstissä** (D antaa kameralajit mutta ei kaikkia leikkausaikoja). OHJAAJAN VALINTA: rajat johdettu cuesta (37,52 · 40,3 · 47,24 · 57,3 · 62,3 · 253,86 · 443,2 · 466,8 · 538,9 · 546,0 · 552,0); 48,6:n nousu ja 59,0:n maan vastaus ovat saman otoksen sisällä.
+5. **Yli 15 s yhtenäiset otokset** (sallittuja, kuvattu luonnoksessa jatkuvina): 136,0–158,62 (22,6 s LA), 190,6–209,5 (18,9 s PK takaa, tyyni → ravistunut), 280,5–302,2 (21,7 s LA suo), 515,7–532,1 (16,4 s), 552,0–573,0 (21 s), 651,3–667,4 (16,1 s), 757,4–774,2 (16,8 s loppukuva). Muut otokset ovat alle 15 s. Aukkoja otosten välillä ei ole: jokainen otos alkaa siitä, mihin edellinen päättyy (0,0 → 774,2).
+6. **J16 557,7–573,0 ei kuvausta.** Luonnos antaa noususta 538,9–557,7 ja laelle astumisesta 573,0, ei väliä. OHJAAJAN VALINTA: nousun jatko samassa otoksessa (ff-tasanne `tasanne_ff_005` 549,2–567,8 kantaa).
+7. **Pyöräily ja ilohuuto (J2 58,26).** Luonnos ei kerro asentoa huudon aikana; kädet irti pyörästä vaatisi 19b-säännön (kämmenet alas, kyynärpäät koukussa). OHJAAJAN VALINTA: kädet tangossa (`pyoraily` ilman `irti`), huuto ilmeparametrina; irti-ote vain jos rakentaja läpäisee 19b.
+8. **X2:n "leikkaus 0 s" ja 0,3 s käänteinen O3.** Luonnos päättää käänteisen O3:n kyllä (88,94–89,24). OHJAAJAN VALINTA: B-kortti 89,10 näyttää sen; ensimmäinen ruutu 88,94 on silti kova leikkaus pallo esineenä.
+9. **A05 (313,60) ja auton peitto.** Auto kulkee kameran ja hänen välistä, joten hän voi peittyä. OHJAAJAN VALINTA: auton keula vasemmassa reunassa, hän oikealla lampun kartiossa; jos peittyy, t = 313,40.
+10. **A09 ja A10 eivät ole samaa kulmaa.** Kesäharjun idean esittely (33,00) on viistosti ylhäältä; talviharju (429,50) on samasta kulmasta kuin 48,6 s (kesävertailu on B-kortti 52,50). OHJAAJAN VALINTA: A09 pidetään 33,00 (F3: ensimmäinen harjustill ilman häntä); kulmavertailu katsotaan B-korteista 52,50 ja 429,50.
+11. **A06 "järvi asettumassa".** Luonnoksessa asettuminen kestää 388,1–413,0. OHJAAJAN VALINTA: 395,40 (hiutaleet hidastuvat ja laskeutuvat, vesi tyyntyy, hän lakkaa yrittämästä); täysin asettunut hehkun tila on B-kortti 410,50.
+12. **T0-särkyminen A02 (686,62).** Särkyminen on 686,19–686,34, avoin pohja näkyy vasta X16:ssa (686,96). OHJAAJAN VALINTA: 686,62 (sirut kohti kameraa, runko jo repeytynyt) eikä repeämän hetki (se on B-kortti 686,27).
+
+# Tarkistus (ohjaaja)
+- Kaikki B-korttien ajat ovat oman otoksen aikavälin sisällä; otokset ovat aikajärjestyksessä 0,0 → 774,2 s ilman aukkoja tai päällekkäisyyttä; kuvatekstit enintään 14 sanaa.
+- Kaikki tässä tiedostossa käytetyt cue-id:t (kooditekstinä) on tarkistettu tiedostosta `annotations/cuet_kullervo1.json`; ajat, joita ei ole cue-id:nä (isku, tahti, pyyhkäisy, rytminvaihto, triangelin lyönti), on merkitty "ei cue-id".
+- Rigin riskikuvat (kädet ja kuula): A15, B001–B007, X2, X4, X5, X6, I1, I2, X11–X14 (nostot, laskut, keinutus), istuva kanto 617,5–629,1, `tasapaino` 277,60, `nyrkit` 678,30 ja `kadetLevalle` 696,50.
