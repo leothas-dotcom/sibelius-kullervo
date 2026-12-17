@@ -104,7 +104,7 @@ Tämä on se, miten käsikirjoitus v4 (`docs/kasikirjoitus.md`) ja tyyliopas v5 
   - `kehys: 0` aina (ei postikorttireunusta).
 - **Hahmo** `visual/keho.js` ja `visual/hahmo.js` (ohje `visual/KEHO_ASENNOT.md`). Vain olemassa olevat asennot ja toiminnot:
   - asennot: `seisoo`, `kavely`, `tuulessa`, `laulaa`, `leveasti`, `polvillaan`,
-  - toiminnot: `TOIMINNOT.pyoraily` ja `piirraPyora`, `tasapaino`, `kammen`, `lammittely` (kämmenet tulta päin), `kammenPintaan`,
+  - toiminnot: `TOIMINNOT.pyoraily` ja `piirraPyora`, `tasapaino`, `kammen`, `lammittely` (kämmenet tulta päin), `kammenPintaan`, `kuulaKanto` (lasikuula kahdessa kädessä, kuula rigin koukulla käsien väliin; tuottaja 17.12. klo 21.10, vanha `kanto` ei kuulalle),
   - huuto on ilmeparametri `huuto`.
   - Uusi asento vain tuottajan päätöksellä.
 - **Data:** `S`-rajapinta (`S.cue`, `S.voima`, `S.pehmea`, `S.ennakoi`, `S.isku`, kanavat). Kaikki ajat cueista, ei sekunteja koodissa.
