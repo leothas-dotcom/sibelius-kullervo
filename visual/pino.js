@@ -163,15 +163,17 @@ void main(){
   float r = R * sqrt(h1), om = 1.0 / (0.35 + 0.9 * r / R);
   float yb = fract(h3 - uVirta.y * (0.65 + 0.7 * h5));
   float nosto = smoothstep(h4 * 0.92, h4 * 0.92 + 0.10, uVirta.z);
-  float th = 6.2831853 * h2 + uVirta.x * om * (0.85 + 0.3 * h6) * (1.0 - uTila2.w);
+  float th = 6.2831853 * h2 + uVirta.x * om * (0.85 + 0.3 * h6) * (1.0 - min(uTila2.w, 1.0));
   r *= 1.0 + 0.10 * sin(uVirta2.w * (0.3 + 0.4 * h7) + h8 * 6.28);
   vec3 P = vec3(uTila.x + r * cos(th), uTila.y + H * yb * nosto, uTila.z + r * sin(th));
+  bool laat = uTila2.w > 1.5; float reunaL = 1.0;   // laatikko: maailmaan kiinnitetty sade, tuuli = kertymä leveyksinä
+  if (laat) { float ux = fract(h2 + uVirta2.y * (0.7 + 0.6 * h6) - uTila.x / (2.0 * R)); P.x = uTila.x + R * (ux * 2.0 - 1.0); P.z = uTila.z + R * (h1 * 2.0 - 1.0); reunaL = smoothstep(0.5, 0.46, abs(ux - 0.5)); }
   float w = uVirta2.w;
   P.x += 0.22 * sin(w * (0.6 + 0.8 * h6) + h7 * 6.28) * nosto; P.z += 0.18 * cos(w * (0.5 + 0.7 * h5) + h8 * 6.28) * nosto;
   P += uVirta.w * nosto * vec3(sin(P.y * 0.9 + w * 1.7 + h7 * 2.0), 0.8 * sin(P.x * 0.7 + w * 1.3 + h6 * 3.0), cos(P.y * 0.8 + w * 1.5 + h5 * 2.0));
-  P.x += uVirta2.y * (1.0 - yb); P.y += uVirta2.z * nosto * h6; P.y = max(P.y, uTila.y);
+  if (!laat) P.x += uVirta2.y * (1.0 - yb); P.y += uVirta2.z * nosto * h6; P.y = max(P.y, uTila.y);
   float z = P.z - uK.z;
-  float elo = smoothstep(0.0, 0.06, yb * nosto) * smoothstep(1.0, 0.9, yb);
+  float elo = smoothstep(0.0, 0.06, yb * nosto) * smoothstep(1.0, 0.9, yb) * reunaL;
   if (P.z < uZv.x || P.z >= uZv.y || z < 0.12 || elo < 0.004) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   // asento: litteä levy, joka pyörii virran mukana; leveys = kallistus, välähdys kun normaali osuu valon ja katseen puoliväliin
   float f1 = h7 * 6.28 + uVirta2.x * (0.6 + 1.8 * h8), f2 = h6 * 6.28 + uVirta2.x * (0.4 + 1.3 * h5);
@@ -181,7 +183,7 @@ void main(){
   float coc = uKoh.y * abs(z - uKoh.x) / z * 2.0 / 1080.0;           // p-yksikköä
   float sp = koko / (uKf.x * z), pienin = 1.1 * 2.0 / uHpx;
   float sr = sqrt(sp * sp + coc * coc); float ala = (sp * sp) / (sr * sr);
-  float s2 = max(sr, pienin); ala *= (sr * sr) / (s2 * s2); if (s2 > 0.35) ala *= 0.35 / s2;
+  float s2 = max(sr, pienin); ala *= (sr * sr) / (s2 * s2); ala *= 1.0 / (1.0 + pow(s2 / 0.030, 3.0));
   vec2 k = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0; vQ = k * 1.25;
   float terava = clamp(sp / sr, 0.0, 1.0); float lv = mix(1.0, lev, terava);
   if (uAine == 0) lv = mix(1.0, 0.75 + 0.25 * lev, terava);
@@ -415,4 +417,4 @@ export function piirraPino(g, maailma, kam) {
   gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, g.ulos.f); gl.viewport(0, 0, W, H); const o = P.linssi; gl.useProgram(o.p); aseta(o, 'uAsp', [W / H, 1 / H]); aseta(o, 'uT0', g.t); aseta(o, 'uL', maailma.linssi || [0, 0, 0, 0]); tex0(o, 'uSis', RTt[0].t); gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.bindVertexArray(g.vao);
 }
-export const valmistele = (g) => { alustaGL(g.gl); };
+export const valmistele = (g) => alustaGL(g);

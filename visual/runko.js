@@ -5,6 +5,7 @@
 import { lataa, hash1 } from './data.js';
 import { GLSL_KIRJASTO } from './glsl.js';
 import { aikajanat } from './aikajana.js';
+import { valmistele } from './pino.js';
 
 // ---- Kuvanlaadun parametrit (yhdessä paikassa). Kohtaus voi ylikirjoittaa: export function laatu(t, S, param) -> {osa: arvo} ----
 export const LAATU = {
@@ -381,7 +382,7 @@ async function alusta() {
 
 // Piirtää yhden kohtauksen (kaikki kerrokset peräkkäin) alinäytteen ajalla ts; palauttaa tekstuurin.
 function piirraKohtaus(k, j, ts, jit, param, kayt) {
-  if (k.m.piirraGL) { k.m.piirraGL({ gl, ulos: RT.scn[j][0], t: ts, tr: ruutuAika, S, param, jit, W: canvas.width, H: canvas.height, vao: tyhjaVao }); return RT.scn[j][0]; }
+  if (k.m.piirraGL) { valmistele(gl); k.m.piirraGL({ gl, ulos: RT.scn[j][0], t: ts, tr: ruutuAika, S, param, jit, W: canvas.width, H: canvas.height, vao: tyhjaVao }); return RT.scn[j][0]; }
   const u = k.m.uniformit(ts, S, param) || {};
   const kam = k.m.kamera ? k.m.kamera(ts, S, param) : (u.uKamera || [0, 0, 1]);
   const jedist = S.jakso(ts).edistyminen;
