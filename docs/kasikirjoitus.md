@@ -113,7 +113,7 @@ Rajat ovat samat kuin cue-korteissa `runs/kortit/K01–K21.md`, ellei toisin san
 ### K13 · 374,9–388,02 · Uppoaa (SYVYYS)
 - **Idea:** putoaminen on hidasta ja lempeää.
 - **Tapahtuu:** Hän vajoaa kuplien läpi, tukka ja takki kelluvat. Neljä laskevaa aksenttia (035–038) = neljä valokerrosta, vesi vihertyy kerros kerrokselta. Kesä nousee alhaalta vastaan.
-- **Siksi:** hän on perillä. **Siirtymä:** E-duurin sointu 388,02: valkoinen valo avautuu kesäpihaksi.
+- **Siksi:** hän on perillä. **Siirtymä:** kamera menee kesäpallon sisään, ja E-duurin sointu 388,02 avaa valon; hän seisoo jo pihalla.
 
 ### K14 · 388,02–415,11 · Kesä (PIHA kesä)
 - **Idea:** mitä olisi voinut olla (Sibeliuksen teema duurissa).
@@ -132,20 +132,20 @@ Rajat ovat samat kuin cue-korteissa `runs/kortit/K01–K21.md`, ellei toisin san
   jäljet, jotka lähtevät portaalta. Pallo odottaa.
 - **Siksi:** ulospääsyä ei ole. **Siirtymä:** `dim_kaari_002` laskee lumen; hän istuu portaalle pallon viereen.
 
-### K17 · 489,3–536,5 · Herättää (PIHA autio ja KÄDET)
+### K17 · 489,3–536,5 · Herättää (KÄDET ja PIHA ihanne sisältä)
 - **Idea:** sama yksinäinen laulu kuin K05, nyt jousilla ja ulkopuolelta: hän yrittää saada heidät heräämään.
-- **Tapahtuu:** POV: pallossa perhe istuu taas pöydässä (sisko halkeillut). Hän kallistaa palloa varovasti: lumi liikkuu sisällä ja samassa ulkona hänen ympärillään. Hän tietää sen nyt ja jatkaa silti. Paisutus alkaa.
+- **Tapahtuu:** POV: pallossa perhe istuu taas pöydässä (sisko halkeillut). Hän kallistaa palloa varovasti: lumi liikkuu sisällä ja samassa ulkona hänen ympärillään. Hän tietää sen nyt ja jatkaa silti. Paisutuksen alussa (`tasanne_027`, 522,8) kamera menee lasin läpi: sama piha sisältä, taivaalla hänen omat kätensä jättiläisinä. Ote tiukkenee (`tasanne_028`), ja perhe istuu hiljaa sen alla. `harmonia_vaihto_114` 534,4: takaisin käsiin.
 - **Siksi:** he eivät herää, hän ravistaa kovemmin. **Siirtymä:** `tasanne_ff_004` 536,5: ensimmäinen kova ravistus.
 
 ### K18 · 536,5–614,87 · Puristaa (KÄDET ja PIHA autio vuorotellen)
 - **Idea:** rakkaus ilman mittaa.
-- **Tapahtuu:** H-pedaali, ei purkausta: melkein perillä. Neljä ravistusta (536,5 / 549,2 / 584,2 / 604,5, POV); välissä pyörre ei laskeudu, ja sama voima taivuttaa kuusia ja repii lunta katolta hänen ympärillään (kokokuva). Ote kiristyy, valo pallossa kirkastuu, rystyset valkenevat.
+- **Tapahtuu:** H-pedaali, ei purkausta: melkein perillä. Neljä ravistusta (536,5 / 549,2 / 584,2 / 604,5, POV); välissä pyörre ei laskeudu, ja sama voima taivuttaa kuusia ja repii lunta katolta hänen ympärillään (kokokuva). Kahdesti ollaan sisällä pöydän äärellä (559,9–568,6 ja 589,3–596,5): sama puristus nähdään alhaalta, taivaalla sormet sulkeutuvat. Ote kiristyy, valo pallossa kirkastuu, rystyset valkenevat.
   `aihe_F` 1–3 nousee kohti, pyyhkäisy 607,6 ylös.
 - **Siksi:** ote on liian luja. **Siirtymä:** `pudotus_004` 614,87: naksahdus peukalon alla, tauossa kaikki seis.
 
 ### K19 · 614,87–672,72 · Ei uskalla liikkua (KÄDET)
 - **Idea:** odotus: hän tietää, mitä teki.
-- **Tapahtuu:** POV, ei leikkauksia. Hiushalkeama kasvaa lasissa pienin askelin hiljaisuuksien ja aksenttien kohdalla. Vesipisara valuu peukalolle. Lumi laskeutuu hiljalleen sekä pallossa että ulkona ja pysähtyy kokonaan vasta fermaatilla (`fermaatti_044`, 654,3).
+- **Tapahtuu:** POV, pitkiä hiljaisia kuvia. Kaksi näkymää muualta: sisältä (630,6–638,9) halkeama kulkee taivaan poikki perheen yllä; ulkoa (654,3–661,6) sama halkeama ilmestyy oikealle taivaalle kaatuneiden kuusten ylle. Hiushalkeama kasvaa lasissa pienin askelin hiljaisuuksien ja aksenttien kohdalla. Vesipisara valuu peukalolle. Lumi laskeutuu hiljalleen sekä pallossa että ulkona ja pysähtyy kokonaan vasta fermaatilla (`fermaatti_044`, 654,3).
   Ulkona taivaalla on sama halkeama. `aksentti_A_052` 661,6: halkeama yltää laidasta laitaan.
 - **Siksi:** mikään ei enää pidä. **Siirtymä:** viisi hiljaista hetkeä (002–007), sitten 672,72.
 
@@ -473,9 +473,9 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = myrskyn nopeus; `soitin.jouset_arco` = tu
 | 503,18 | `fermaatti_031` | Sama lumi liikkuu ulkona hänen ympärillään | maailma |
 | 506,96 | `harmonia_vaihto_105` | Hän tietää sen ja kallistaa silti toiseen suuntaan | hahmo |
 | 510,79 | `harmonia_vaihto_106` | Pallon lamppu kirkastuu, ikkunoissa ei vastausta | valo |
-| 522,75 | `tasanne_027` | Pyörre kiihtyy sisällä ja ulkona | hiutaleet |
-| 530,50 | `tasanne_028` | Ote tiukkenee | hahmo |
-| 534,36 | `harmonia_vaihto_114` | Valo pallossa voimistuu | valo |
+| 522,75 | `tasanne_027` | Kamera menee lasin läpi pihaan; pyörre kiihtyy, taivaalla jättiläiskädet | kamera |
+| 530,50 | `tasanne_028` | Ote tiukkenee: jättiläissormet sulkeutuvat taivaalla | hahmo |
+| 534,36 | `harmonia_vaihto_114` | Takaisin POV: valo pallossa voimistuu | valo |
 | 536,50 | `tasanne_ff_004` | Ensimmäinen kova ravistus hänen käsissään. RAVISTUS 0,7 | hiutaleet |
 
 Kanava: `soitin.jouset_arco` = lumen liike sisällä ja ulkona samanaikaisesti (sama kanava molemmille).
@@ -487,12 +487,14 @@ Kanava: `soitin.jouset_arco` = lumen liike sisällä ja ulkona samanaikaisesti (
 | 536,50 | `tasanne_ff_004` | POV: kädet ravistavat. RAVISTUS 0,7 | hiutaleet |
 | 544,33 | `cresc_aalto_046` | Kokokuva: sama isku kaataa kuusen | maailma |
 | 549,25 | `tasanne_ff_005` | POV: uusi ravistus. RAVISTUS 0,7 | hiutaleet |
-| 567,75 | `tasanne_ff_006` | POV: ravistus. RAVISTUS 0,75 | hiutaleet |
+| 559,85 | `cresc_aalto_047` | Sisältä: paisutus pöydän äärellä, sormet sulkeutuvat taivaalla | maailma |
+| 567,75 | `tasanne_ff_006` | Sisältä: ravistus kallistaa koko pihan. RAVISTUS 0,75 | hiutaleet |
 | 568,96 | `aksentti_A_046` | Kokokuva: katto repeää | maailma |
 | 581,34 | `aksentti_A_047` | Toinen kuusi kaatuu | maailma |
 | 581,82 | `fermaatti_034` | Ote kiristyy | hahmo |
 | 584,25 | `tasanne_ff_008` | Ravistus. RAVISTUS 0,8 | hiutaleet |
-| 589,25 | `tasanne_ff_009` | Valo pallossa kirkastuu | valo |
+| 589,25 | `tasanne_ff_009` | Sisältä: valo kirkastuu, kädet ovat koko taivas | valo |
+| 596,46 | `fermaatti_037` | Takaisin POV | kamera |
 | 602,04 | `fermaatti_038` | Rystyset valkenevat | hahmo |
 | 604,50 | `tasanne_ff_010` | Kovin ravistus. RAVISTUS 1,0 | hiutaleet |
 | 606,07 | `dim_aalto_041` | Kamera tiivistyy peukaloon, kun sointi alkaa romahtaa | kamera |
@@ -508,14 +510,14 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = pyörteen nopeus pallossa ja pihalla; H-u
 | 614,87 | `pudotus_004` | Naksahdus: peukalon alla on hiushalkeama | lasi |
 | 615,19 | `tauko_003` | Hiutaleet pysähtyvät ilmaan | hiutaleet |
 | 617,63 | `aksentti_A_050` | Halkeama, askel 1 | lasi |
-| 630,58 | `dim_kaari_003` | Lumi vajoaa hitaasti koko hiljenemisen ajan | hiutaleet |
-| 636,25 | `aksentti_A_051` | Halkeama, askel 2 | lasi |
-| 638,94 | `fermaatti_042` | Vesipisara valuu peukalolle | maailma |
+| 630,58 | `dim_kaari_003` | Sisältä: lumi vajoaa hitaasti koko hiljenemisen ajan | hiutaleet |
+| 636,25 | `aksentti_A_051` | Halkeama, askel 2: kasvaa taivaan poikki perheen yllä | lasi |
+| 638,94 | `fermaatti_042` | Takaisin POV: vesipisara valuu peukalolle | maailma |
 | 647,24 | `subito_p_012` | Halkeama, askel 3 | lasi |
 | 651,26 | `fermaatti_043` | Kädet eivät liiku; hän pidättää hengitystään | hahmo |
-| 654,34 | `fermaatti_044` | Hiutaleet riippuvat liikkumatta sekä pallossa että ulkona | hiutaleet |
+| 654,34 | `fermaatti_044` | Ulkona: kaatuneet kuuset, hiutaleet riippuvat liikkumatta | hiutaleet |
 | 660,19 | `subito_p_013` | Ulkona taivaalla on sama halkeama | maailma |
-| 661,64 | `aksentti_A_052` | Halkeama, askel 4: laidasta laitaan | lasi |
+| 661,64 | `aksentti_A_052` | Takaisin POV: halkeama, askel 4, laidasta laitaan | lasi |
 | 670,40 | `hiljaisuus_006` | Kamera on täysin paikallaan hiljaisten hetkien ajan | kamera |
 | 671,37 | `cresc_aalto_052` | Halkeaman reunaan syttyy kylmä valonjuova | valo |
 | 672,72 | `subito_f_024` | Lasi pettää | lasi |

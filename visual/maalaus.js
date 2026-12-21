@@ -88,8 +88,8 @@ export function talo(c, w, h, o = {}) {
   const T = o.tila || 'ihanne', R = rnd(77), X = (v) => v * w, Y = (v) => v * h, autio = T === 'autio', kesa = T === 'kesa', S = SEI, painuma = autio ? 0.05 : 0.008;
   const puu = autio ? ['#6E6A68', '#57534F', '#3D3A3A'] : kesa ? ['#B98A5A', '#9C6F45', '#6E4A2E'] : ['#A87B50', '#8A5F3D', '#5C3D2A'];
   // savupiippu
-  const px = X(0.40), py = Y(0.245 + (autio ? 0.02 : 0)); c.fillStyle = lg(c, px, 0, px + X(0.055), 0, [[0, autio ? '#77706C' : '#B0988A'], [1, autio ? '#4A4544' : '#75594E']]); c.fillRect(px, py - Y(0.12), X(0.055), Y(0.16));
-  c.fillStyle = autio ? '#55504E' : '#8D7466'; c.fillRect(px - X(0.006), py - Y(0.128), X(0.067), Y(0.02)); if (!kesa) { lumipallo(c, px + X(0.027), py - Y(0.133), X(0.036), Y(0.016)); }
+  const px = X(0.40), py = Y(0.245 + (autio ? 0.02 : 0)); c.fillStyle = lg(c, px, 0, px + X(0.055), 0, [[0, autio ? '#C2BCBA' : '#B0988A'], [1, autio ? '#8B8583' : '#75594E']]); c.fillRect(px, py - Y(0.12), X(0.055), Y(0.16));
+  c.fillStyle = autio ? '#A39D9B' : '#8D7466'; c.fillRect(px - X(0.006), py - Y(0.128), X(0.067), Y(0.02)); if (!kesa) { lumipallo(c, px + X(0.027), py - Y(0.133), X(0.036), Y(0.016)); }
   // päätyseinä (oikea) ja etuseinä: hirret
   const paaty = [[X(S.x1), Y(S.y0)], [X(S.harjaX + 0.004), Y(S.harjaY + 0.02)], [X(S.x2), Y(S.y0 - 0.012)], [X(S.x2), Y(S.yb2)], [X(S.x1), Y(S.y1)]];
   polku(c, paaty); c.fillStyle = lg(c, X(S.x1), 0, X(S.x2), 0, [[0, puu[1]], [1, puu[2]]]); c.fill();
@@ -244,6 +244,14 @@ export function perheLumi(c, w, h, kuka) { const F = PERHE[kuka], cx = w * 0.5, 
 export function halkeamat(siemen, n = 6, o = {}) {
   const R = rnd(siemen), out = []; const haara = (x, y, a, L, tas, al0) => { const ps = [[x, y]], m = Math.max(5, Math.round(24 * L)); let k = a; for (let i = 0; i < m; i++) { k = a + (k - a) * 0.6 + (R() - 0.5) * 1.15; const d = L / m; x += Math.cos(k) * d; y += Math.sin(k) * d; ps.push([x, y]); if (tas < 2 && R() < 0.20 && i > 0) haara(x, y, k + (R() < 0.5 ? -1 : 1) * (0.5 + 0.6 * R()), L * (0.25 + 0.3 * R()) * (1 - i / m * 0.5), tas + 1, al0 + (1 - al0) * (i + 1) / m * 0.9); } out.push({ ps, tas, alku: al0 }); };
   for (let i = 0; i < n; i++) haara(o.x ?? 0, o.y ?? 0, (o.kulma ?? 0) + (o.levitys ?? 2 * PI) * ((i + 0.25 + 0.5 * R()) / n - 0.5 * (o.levitys ? 1 : 0)), (o.pituus ?? 1) * (0.6 + 0.5 * R()), 0, 0); return out;
+}
+// lasin särö: suorat, hieman taittuvat säteet yhdestä iskupisteestä, sivuviiltoja ja säteitä yhdistäviä kaaria (sama rakenne kuin halkeamat())
+export function lasisaro(siemen, n, o = {}) {
+  const R = rnd(siemen), H = [], a0 = o.a0 ?? 0, a1 = o.a1 ?? 2 * PI, L = o.pituus ?? 0.5, sateet = [];
+  for (let i = 0; i < n; i++) { let a = a0 + (a1 - a0) * (i + 0.15 + 0.7 * R()) / n; const l = L * (0.6 + 0.4 * R()), m = 9, ps = [[o.x, o.y]]; for (let k = 0; k < m; k++) { a += (R() - 0.5) * 0.20; const [x, y] = ps[k]; ps.push([x + Math.cos(a) * l / m, y + Math.sin(a) * l / m]); } H.push({ ps, tas: 0, alku: 0 }); sateet.push(ps);
+    for (let q = 0; q < 2; q++) { const k = 2 + Math.floor(R() * (m - 3)), b = a + (R() < 0.5 ? -1 : 1) * (0.45 + 0.5 * R()), ll = l * (0.12 + 0.22 * R()), [x, y] = ps[k]; H.push({ ps: [[x, y], [x + Math.cos(b) * ll * 0.5, y + Math.sin(b) * ll * 0.5], [x + Math.cos(b + 0.12) * ll, y + Math.sin(b + 0.12) * ll]], tas: 1, alku: k / m }); } }
+  for (let i = 0; i + 1 < n; i++) for (const k of [3, 6]) if (R() < 0.62) { const p = sateet[i][k], q = sateet[i + 1][Math.max(2, k - 1 + Math.floor(R() * 2))], c = [(p[0] + q[0]) / 2 + (p[0] - o.x) * 0.06, (p[1] + q[1]) / 2 + (p[1] - o.y) * 0.06]; H.push({ ps: [p, c, q], tas: 2, alku: Math.min(0.9, k / 9 + 0.05) }); }
+  return H;
 }
 export function piirraHalkeamat(c, H, k, sx, sy, lev, tumma = '#1B2438', vaalea = '#FFFFFF', av = 0.8) {
   for (const { ps, tas, alku } of H) { const u = Math.min(1, Math.max(0, (k - alku) / (1 - alku + 1e-6))); if (u <= 0) continue; const m = (ps.length - 1) * u, q = []; for (let i = 0; i <= Math.floor(m); i++) q.push(ps[i]); const f = m - Math.floor(m); if (f > 0 && Math.floor(m) + 1 < ps.length) { const a = ps[Math.floor(m)], b = ps[Math.floor(m) + 1]; q.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); } if (q.length < 2) continue;

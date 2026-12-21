@@ -125,14 +125,15 @@ in vec2 vUv; out vec4 o;
 void main(){
   vec2 p = (vUv * 2.0 - 1.0) * vec2(uAsp.x, 1.0) - uKf2.yz - uJit; float c = cos(uKf2.w), s = sin(uKf2.w); p = vec2(c*p.x + s*p.y, -s*p.x + c*p.y);
   vec2 W = uKam.xy + p * uKf2.x * (uZ - uKam.z);
-  vec3 v = mix(uA, uB, smoothstep(uRaj.x, uRaj.y, W.y)); v = mix(v, uC, smoothstep(uRaj.y, uRaj.z, W.y));
-  if (uRengas.w > 0.0) { float d = length(W - uRengas.xy) - uRengas.z; float r = exp(-d*d*3.0) + 0.5*exp(-(d+1.3)*(d+1.3)*4.0) + 0.25*exp(-(d+2.4)*(d+2.4)*5.0); v += r * uRengas.w * vec3(0.55, 0.75, 1.0); W += normalize(W - uRengas.xy + 1e-3) * r * 0.4 * uRengas.w; }
+  vec3 v = mix(uA, uB, smoothstep(uRaj.x, uRaj.y, W.y)); v = mix(v, uC, smoothstep(uRaj.y, uRaj.z, W.y)); float ren = 0.0;
+  if (uRengas.w > 0.0) { float d = length(W - uRengas.xy) - uRengas.z; ren = (exp(-d*d*9.0) + 0.5*exp(-(d+1.1)*(d+1.1)*14.0) + 0.25*exp(-(d+2.0)*(d+2.0)*18.0)) * uRengas.w; W += normalize(W - uRengas.xy + 1e-3) * ren * 0.7; }
   if (uTahdet > 0.0) { vec2 g = W * 2.2, i = floor(g); float h = hash21(i); vec2 q = fract(g) - 0.2 - 0.6 * hash22(i + 3.0); v += uTahdet * step(0.72, h) * smoothstep(0.075, 0.0, length(q)) * (0.4 + 2.2 * (h - 0.72) / 0.28) * smoothstep(uRaj.x, uRaj.y + 2.0, W.y) * vec3(0.8, 0.9, 1.0); }
   if (uRevo.w > 0.0) {
     float x = W.x * 0.16 + simplex(vec2(W.x * 0.07, uT0 * 0.05)) * 0.9, k = 0.0;
-    for (int i = 0; i < 3; i++) { float fi = float(i); float y0 = 4.0 + 1.6 * fi + 1.5 * simplex(vec2(x * (0.7 + 0.2 * fi) + fi * 5.0, uT0 * 0.07 + fi)); float h = W.y - y0; k += smoothstep(0.0, 0.25, h) * exp(-h * (0.42 - 0.08 * fi)) * (0.55 + 0.45 * simplex(vec2(W.x * 1.5 + fi * 9.0, uT0 * 0.22))) * (0.8 - 0.2 * fi); }
+    for (int i = 0; i < 3; i++) { float fi = float(i); float y0 = 4.0 + 1.6 * fi + 1.5 * simplex(vec2(x * (0.7 + 0.2 * fi) + fi * 5.0, uT0 * 0.07 + fi)); float h = W.y - y0; k += smoothstep(-0.1, 1.1, h) * exp(-h * (0.42 - 0.08 * fi)) * (0.55 + 0.45 * simplex(vec2(W.x * 1.5 + fi * 9.0, uT0 * 0.22))) * (0.8 - 0.2 * fi); }
     v += uRevo.w * k * mix(uRevo.rgb, uRevo.bgr, smoothstep(5.0, 11.0, W.y) * 0.6);
   }
+  v = v * (1.0 + 2.2 * ren) + 0.055 * ren * vec3(0.55, 0.8, 1.0);
   float d = length((W - uLamppu.xy) * vec2(0.8, 1.0)); v += uLamppuV * uLamppu.w * (exp(-d*d / (uLamppu.z * uLamppu.z)) + 0.35 * exp(-d / uLamppu.z));
   o = vec4(max(v, 0.0), 1.0);
 }`;

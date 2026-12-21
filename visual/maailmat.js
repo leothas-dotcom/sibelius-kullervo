@@ -49,7 +49,7 @@ export const aani = (S, t) => { if (!N || N.S !== S) nesteAlusta(S); return N.aa
 const HK = { w: 1500, h: 1500, jalat: 1330, kork: 1120 };   // kuvan mitat: 1,8 m = 1120 px
 export function hahmo(nimi, tr, o) {     // o: {x, y, z, asento, suunta, tuuli, m (pituus metreinä), ...}
   const s = o.pit ?? 1.8, k = elava('h_' + nimi, HK.w, HK.h, tr, (c) => { o.tausta?.(c, HK); piirraKeho(c, { x: HK.w / 2, y: HK.jalat, korkeus: HK.kork, asento: o.asento, suunta: o.suunta ?? 1, tuuli: o.tuuli ?? 0, talvi: o.talvi ?? 1, maa: false, alhaalta: o.alhaalta || 0 }); o.paalle?.(c, HK); });
-  const pm = s / HK.kork; return { l: 'kuva', kuva: k, x: o.x, y: o.y - (HK.h - HK.jalat) * pm, z: o.z, w: HK.w * pm, h: HK.h * pm, til: o.til ?? 0.55, jaa: true, savy: o.savy, alfa: o.alfa, kier: o.kier, kesk: o.kesk, vesi: o.vesi, sumuK: o.sumuK, valo: o.valo };
+  const pm = s / HK.kork; return { l: 'kuva', kuva: k, x: o.x, y: o.y - (HK.h - HK.jalat) * pm, z: o.z, w: HK.w * pm, h: HK.h * pm, til: o.til ?? 0.55, jaa: true, savy: o.savy, alfa: o.alfa, kier: o.kier, kesk: o.kesk, vesi: o.vesi, sumuK: o.sumuK, valo: o.valo, omavalo: o.omavalo ?? 0.055 };
 }
 
 // ------------------------------------------------------------------------------------------------------------------
