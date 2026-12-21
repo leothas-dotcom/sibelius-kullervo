@@ -5,7 +5,7 @@ Käyttäjä (Niko) on orkesterimuusikko. Vastaa suomeksi, lyhyesti.
 
 ## Roolit (käyttäjän päätös 6.12.2026)
 - **Pääistunto on tuottaja**: omistaa kokonaisuuden, päättää, kirjoittaa yhteiset tiedostot.
-- Aliagentit ovat kevyitä ja halvemmalla mallilla (`model: sonnet`, yksinkertaisiin `haiku`). Jokainen saa
+- Aliagentit ovat kevyitä ja halvemmalla mallilla (`model: sonnet`, yksinkertaisiin `haiku`) ja `effort: medium` (haut `low`; Niko 22.12.2026: ei extraa aliagenteille). Jokainen saa
   **yhden pienen, rajatun tehtävän**, raportoi tuottajalle, eikä korjaa tai keksi omin päin.
   - **Tutkija**: kirjallisuus, Sibeliuksen omat sanat, Kalevala → `docs/kuunteluopas.md`.
   - **Analysaattori**: etsii oppaan kohdat äänitteestä putkella → `annotations/`.
