@@ -56,7 +56,7 @@ export function k10(S, t, tr) {
   const X = LX - 0.40, Z = -2.2, y0 = makiY(X, Z) - 0.03, yk = 1.8 / 7.5, kohde = [(LX - X) / yk - 0.05, 5.35];
   const p1 = Math.exp(-(((t - f21 - 0.5) / 0.9) ** 2)), p2 = Math.exp(-(((t - f22 - 0.5) / 0.9) ** 2)), p3 = smooth(f23 - 0.3, f23 + 1.0, t) * (1 - smooth(tL, tL + 0.3, t));
   const pohj = { ...ASENNOT.seisoo, paa: -14, kaula: 2, s1: 2 + 7 * p1 + 6 * p3, ilme: 'orpo' }, kos = { ...TOIMINNOT.kammenPintaan(1, kohde, { normaali: 'vaaka', pohja: pohj }), ilme: p1 + p3 > 0.5 ? 'paatos' : 'orpo' };
-  let a = sekoitaAsento({ ...ASENNOT.seisoo, paa: -12, ilme: 'orpo' }, kos, smoother(f19 - 1.3, f19 + 0.05, tr)); a = sekoitaAsento(a, { ...ASENNOT.polvillaan, paa: 34, ilme: 'suru' }, smoother(tL, tL + 0.7, tr));
+  let a = sekoitaAsento({ ...ASENNOT.seisoo, paa: -12, ilme: 'orpo' }, kos, smoother(f19 - 1.3, f19 + 0.05, tr)); a = sekoitaAsento(a, { ...ASENNOT.seisoo, s2: 12, kaula: 18, paa: 30, ilme: 'suru' }, smoother(tL, tL + 0.7, tr));
   const e = S.pehmea('orkesteri_aanekkyys', 0.3, 1.2)(t), val = smooth(c('cresc_aalto_027'), c('cresc_aalto_027') + 3, t) * (0.35 + 0.35 * smooth(c('korkea_sisaan_009'), f23, t) + 0.6 * e) * (1 - smooth(tL, tL + 0.35, t)), P = [LX, y0 + 5.35 * yk + 0.06, Z];
   const tule = smoother(f20 - 2.4, f20 + 0.1, tr), pois = smoother(tL + 0.1, tL + 1.2, tr), HK = 1500, jm = 6.4;     // jättikäden kuva 1500 px = 6,4 m
   const iso = elava('jkasi', HK, HK, Math.round(tr * 30), (x) => { piirraKasi(x, { ranne: [HK * 0.30, HK * 0.86], suunta: [-0.10, -0.995], H: 1050, peili: -1, muoto: 4.6, kierto: 62 }); });

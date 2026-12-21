@@ -47,8 +47,10 @@ export const aani = (S, t) => { if (!N || N.S !== S) nesteAlusta(S); return N.aa
 // HAHMO: piirretään kerran per ruutu omaan kuvaansa; seisoo tasona maailmassa
 // ------------------------------------------------------------------------------------------------------------------
 const HK = { w: 1500, h: 1500, jalat: 1330, kork: 1120 };   // kuvan mitat: 1,8 m = 1120 px
+// hengitys: rinta, hartiat ja pää elävät aina; tahti ja syvyys tulevat soinnista (sama nesteen kello kuin hiutaleilla)
+const hengittaa = (a, tr) => { const v = N ? N.aani(tr) : 0.2, q = 1.25 * tr + (N ? 0.95 * N.aika.paikka(tr) : 0), h = Math.sin(q), H = 0.75 + 0.9 * v; return { ...a, s1: (a.s1 || 0) + 0.45 * Math.sin(q * 0.41 + 0.6), s2: (a.s2 || 0) - 1.1 * h * H, kaula: (a.kaula || 0) + 0.5 * h * H, paa: (a.paa || 0) + 0.8 * Math.sin(q * 0.5 + 1.1) * H, olat: (a.olat || 0) + 0.05 * h * H }; };
 export function hahmo(nimi, tr, o) {     // o: {x, y, z, asento, suunta, tuuli, m (pituus metreinä), ...}
-  const s = o.pit ?? 1.8, k = elava('h_' + nimi, HK.w, HK.h, tr, (c) => { o.tausta?.(c, HK); piirraKeho(c, { x: HK.w / 2, y: HK.jalat, korkeus: HK.kork, asento: o.asento, suunta: o.suunta ?? 1, tuuli: o.tuuli ?? 0, talvi: o.talvi ?? 1, maa: false, alhaalta: o.alhaalta || 0 }); o.paalle?.(c, HK); });
+  const s = o.pit ?? 1.8, k = elava('h_' + nimi, HK.w, HK.h, tr, (c) => { o.tausta?.(c, HK); piirraKeho(c, { x: HK.w / 2, y: HK.jalat, korkeus: HK.kork, asento: hengittaa(o.asento, tr), suunta: o.suunta ?? 1, tuuli: o.tuuli ?? 0, talvi: o.talvi ?? 1, maa: false, alhaalta: o.alhaalta || 0 }); o.paalle?.(c, HK); });
   const pm = s / HK.kork; return { l: 'kuva', kuva: k, x: o.x, y: o.y - (HK.h - HK.jalat) * pm, z: o.z, w: HK.w * pm, h: HK.h * pm, til: o.til ?? 0.55, jaa: true, savy: o.savy, alfa: o.alfa, kier: o.kier, kesk: o.kesk, vesi: o.vesi, sumuK: o.sumuK, valo: o.valo, omavalo: o.omavalo ?? 0.055 };
 }
 

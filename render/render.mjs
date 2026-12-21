@@ -140,7 +140,8 @@ try {
       globalThis.__nykays = (o, k, Hpx, s) => {
         const p = { 'juuri': [(o.x || 0) / Hpx, (o.y || 0) / Hpx] };
         const ota = (nimi, v) => { if (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number' && isFinite(v[0]) && isFinite(v[1])) p[nimi] = [v[0], v[1]]; };
-        for (const n of Object.keys(k)) { if (n === 'a' || n === 'eheys' || n === 'syvT') continue; const v = k[n]; ota(n, v);
+        for (const n of Object.keys(k)) { if (n === 'a' || n === 'eheys' || n === 'syvT' || n === 'otteet' || n === 'suuKuva') continue;   // otteet ja suuKuva ovat kuvapisteitä, eivät pään mittoja
+          const v = k[n]; ota(n, v);
           if (v && typeof v === 'object' && !Array.isArray(v)) for (const m of Object.keys(v)) if (!/^(hx|hy|fx|fy)$/.test(m)) ota(n + '.' + m, v[m]); }   // hx, hy, fx, fy ovat suuntavektoreita, eivät pisteitä
         // LEIJUNTA (P69): kenkien alin piste paikallisessa koordinaatistossa (maa = 0, pään mittoina, y ylös); sama pistejoukko kuin keho.js:n kosketusvarjo
         let maa = Infinity;
