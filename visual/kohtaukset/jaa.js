@@ -89,7 +89,7 @@ export function k13(S, t, tr) {
   // vajoaminen: painovoima, sitten veden vastus; hidastuu lempeäksi
   const vaj = 0.95 * dr + 1.7 * (1 - Math.exp(-dr / 0.55)) - 1.2 * (1 - Math.exp(-dr / 3)) * 0.0, y = -Math.min(vaj, 7.2 + 0.25 * dr * 0.2), x = HX + 1.5 * smoother(0.8, 9.5, dr), z = HZ + 1.4 * smoother(1, 9, dr);
   const kel = { ...ASENNOT.polvillaan, ly: 3.2, s1: -14, s2: -18, kaula: -14, paa: -20, jE: { ...ASENNOT.polvillaan.jE, x: 0.5, y: 1.3, k: 40 }, jT: { ...ASENNOT.polvillaan.jT, x: -0.6, y: 0.7 }, vE: [-96, 34, 10], vT: [84, 30, 0], kE: 0.4, kT: 0.4, ilme: 'uupumus' };
-  const a = sekoitaAsento(sekoitaAsento(ASENNOT.polvi, kel, smoother(0, 1.6, dr)), { ...kel, vE: [-78, 44, 10], vT: [70, 42, 0], s1: -8 }, 0.5 + 0.5 * Math.sin(dr * 0.9));
+  const a = sekoitaAsento(sekoitaAsento(ASENNOT.polvi, kel, smoother(0, 1.6, dr)), { ...kel, vE: [-78, 44, 10], vT: [70, 42, 0], s1: -8 }, (0.5 + 0.5 * Math.sin(dr * 0.9)) * smoother(0.3, 2.2, dr));
   const kerr = ker4.reduce((s, x0) => s + 0.16 * syttyy(t, x0, 0.4), 0), val = 0.95 + kerr;
   const Gq = { x: JAA.G[0], y: JAA.G[1], z: JAA.G[2] }, s = JAA.R / PIHA.sade, ko = ulkoKam(Gq, ENSI, s), tM = t1 - 4.2;
   const alku = reitti([[t0, { x: -0.1, y: 0.30, z: -6.6, f: 0.37, sy: 0.0, kohd: 3.7, aukko: 10 }], [t0 + 2.6, { x: 0.2, y: -3.1, z: -8.4, f: 0.37, sy: 0.02, kohd: 5.6, aukko: 7 }], [tM, { x: 0.9, y: -5.8, z: -8.0, f: 0.37, sy: 0.02, kohd: 7.5, aukko: 6 }], [t1 + 3, { x: 1.4, y: -7.6, z: -7.6, f: 0.37, sy: 0.0, kohd: 9.5, aukko: 6 }]], t);

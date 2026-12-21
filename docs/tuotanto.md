@@ -2228,3 +2228,9 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 - Katsottu: koko elokuva kahdesti (ruutu sekunnissa) ja tiheät nauhat vaikeista kohdista. Paikallaan olevia jaksoja (yli 1,5 s) ei ole; hypyt ovat vain suunnitelluissa leikkauksissa.
 - Suurin muutos: K17–K19 (490–672 s) oli lähes samaa kuvaa kolme minuuttia. Nyt vuorottelevat hänen kätensä, piha pallon sisältä (taivaalla hänen omat kätensä) ja kokokuva, jossa hän istuu yksin portailla pallo sylissään.
 - Muut: särö on lasin särö (säteet yhdestä pisteestä) pallossa, taivaalla ja lopussa; taivaan kasvot (K08) täyttävät taivaan; jättiläissormet häivähtävät jokaisessa ravistuksessa; harppausta muistuttavat asennot vaihdettu seisontaan; jäälohkareet; kesän valo ilman välähdystä; kamera-ajo hänen luokseen kesäpihassa; nimi tarkka.
+
+### 22.12.2026 – Tuottaja: nykäysmittari ja viimeiset liikekorjaukset ennen vedosta 1 (Sisäkkäin)
+- Mittari koko elokuvasta: luiden eheys, leijunta, kielletyt eleet ja mittakaava 0 löydöstä. Nykäyslista (77) sisältää suunnitellut leikkaukset; pahimmista kuusi katsottiin kuvanauhana.
+- Korjattu: hän ei enää ilmesty kesäpöytään, vaan tulee ja istuutuu (K14); K03–K04 pään kääntö ja K10 lopun asento sulavat; kaikki asennot hengittävät (tahti ja syvyys soinnista, sama kello kuin hiutaleilla).
+- Mittarin mukaan hahmo on yhä pitkiä jaksoja lähes paikallaan (hengitys on pieni): liike tulee silloin kamerasta ja lumesta.
+- Suurista stilleistä löytyi ja korjattiin: istuinkinoksen, kaatuneiden kuusien tyvien ja pallon etukinosten suorat leikkausreunat; katon paljas kohta ulottuu räystäälle; lumipilvi peittää nousun pöydästä (K06); asento ei hyppää jään murtuessa (K13).

@@ -66,7 +66,7 @@ export function pihaIstuen(nimi, S, t, tr, sis, o = {}) {      // aution talon p
     pisteet: [{ p: [G[0] + 0.05, G[1] + 0.35, G[2] - 0.35], v: ker(lin('#FFB45C'), 4.0 * (o.hehku ?? 1)), r: 0.95 }],
     lisat: [...kuulaEsine(...G, RK, sis, { hehku: 1.3 * (o.hehku ?? 1), D: o.D, ...(o.kuula || {}) }), { l: 'laikka', z: 10.6, x: PORRAS[0], pz: PORRAS[2] - 0.35, w: 3.4, d: 2.2, v: [...ker(lin('#FFB45C'), 1.0), 0.5 * (o.hehku ?? 1)], pot: 1.8, lisa: 1 }, { l: 'kuva', kuva: kuva('istuin', 900, 420, istuin), x: ISTUU.x + 0.10, y: y - 0.10, z: ISTUU.z + 0.06, w: 1.25, h: 0.50, til: 0.5, havi: [y - 0.09, y + 0.12, 0, 1] }, ...(o.lisat || [])] };
 }
-function istuin(c, w, h) { M.kaari(c, [[w * 0.02, h * 0.98], [w * 0.10, h * 0.55], [w * 0.22, h * 0.16], [w * 0.5, h * 0.08], [w * 0.78, h * 0.15], [w * 0.92, h * 0.55], [w * 0.98, h * 0.98]]); c.fillStyle = M.lg(c, 0, 0, 0, h, [[0, '#F6FAFF'], [0.3, '#DCE7F6'], [0.75, '#AFC1E0'], [1, '#C9D6EC']]); c.fill(); }
+function istuin(c, w, h) { c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= 60; i++) { const u = i / 60; c.lineTo(u * w, h * (1 - 0.92 * Math.exp(-(((u - 0.5) / 0.34) ** 4)))); } c.lineTo(w, h); c.closePath(); c.fillStyle = M.lg(c, 0, 0, 0, h, [[0, '#E4ECF8'], [0.3, '#CBD8EE'], [0.8, '#A6B8DA'], [1, '#B4C4E2']]); c.fill(); }   // pyöreä kinos, reunat häipyvät ennen kuvan laitaa
 
 // --- K09 kaanon: seitsemän tasoa, sama ele -------------------------------------------------------------------------
 const pihaIstuenD = (T, kam) => { const g = GP(), D = Math.hypot(kam.x - g[0], kam.y - g[1], kam.z - g[2]), f = smooth(2.2 * RK, 8 * RK, D); return { ...T, lisat: T.lisat.map((q) => (q.l === 'kehra' && Math.abs(q.x - g[0]) < 1e-6 && q.r === RK * 5 ? { ...q, v: q.v.map((x) => x * f) } : q)) }; };
@@ -206,13 +206,16 @@ function katto(d) {
   for (let i = 0; i < 22; i++) { const e = 1 - Math.exp(-d / (0.7 + 0.8 * sat(i, 2))); out.push({ l: 'kehra', x: T.x - 2.6 + 3.6 * sat(i, 1) + (2.5 + 3.5 * sat(i, 3)) * e, y: T.y + T.h * (0.52 + 0.22 * sat(i, 4)) + 0.6 * e - 0.45 * d * sat(i, 5), z: T.z - 0.5, r: (0.3 + 0.7 * sat(i, 6)) * (0.6 + 1.6 * e), v: [0.55, 0.65, 0.9, 0.34 * Math.exp(-d / (0.8 + 1.0 * sat(i, 7))) * smooth(0, 0.15, d)], pot: 1.5, lisa: 0 }); }
   return out;
 }
-function paljas(c, w, h) {   // lumi on valunut räystään yli: pyöreäreunainen aukko, jonka alla on vanha lautakatto
-  const P = [[0.19, 0.500], [0.225, 0.435], [0.215, 0.395], [0.275, 0.350], [0.290, 0.305], [0.355, 0.282], [0.430, 0.292], [0.500, 0.268], [0.572, 0.282], [0.590, 0.332], [0.640, 0.362], [0.622, 0.420], [0.655, 0.500]].map(([x, y]) => [x * w, y * h]), R = (i) => sat(i, 3);
-  c.save(); c.beginPath(); c.rect(0, 0, w, h * 0.478); c.clip();
+function paljas(c, w, h) {   // lumi on valunut räystään yli: aukko ulottuu räystäälle, alla on vanha lautakatto
+  const ray = (x) => { const u = (x - 0.055) / 0.68; return 0.512 + 0.025 * Math.sin(Math.PI * u) * (1 + 0.3 * Math.sin(7 * u)); }, R = (i) => sat(i, 3);   // sama räystään linja kuin maalaus.js:n autiossa talossa
+  const P = [[0.135, 0.60], [0.175, 0.520], [0.215, 0.450], [0.215, 0.395], [0.275, 0.350], [0.290, 0.305], [0.355, 0.282], [0.430, 0.292], [0.500, 0.268], [0.572, 0.282], [0.590, 0.332], [0.640, 0.372], [0.632, 0.440], [0.672, 0.520], [0.70, 0.60]].map(([x, y]) => [x * w, y * h]);
+  const reuna = (dy, x0 = 0.10, x1 = 0.72) => { c.beginPath(); for (let i = 0; i <= 30; i++) { const x = x0 + (x1 - x0) * i / 30; c[i ? 'lineTo' : 'moveTo'](x * w, (ray(x) + dy) * h); } };
+  c.save(); reuna(0.034); c.lineTo(0.72 * w, 0); c.lineTo(0.10 * w, 0); c.clip();
   M.kaari(c, P); c.strokeStyle = '#8FA3C8'; c.lineWidth = w * 0.026; c.lineJoin = 'round'; c.stroke(); M.kaari(c, P); c.strokeStyle = '#EAF1FB'; c.lineWidth = w * 0.012; c.stroke();
   M.kaari(c, P); c.save(); c.clip(); c.fillStyle = '#3A322F'; c.fillRect(0, 0, w, h);
-  for (let r = 0; r < 9; r++) for (let i = 0; i < 26; i++) { const y = h * (0.262 + 0.026 * r), x = w * (0.17 + 0.020 * (i + 0.5 * (r % 2)) - 0.0 * r), k = R(r * 31 + i); c.fillStyle = k < 0.33 ? '#4C423C' : k < 0.7 ? '#40362F' : '#322A27'; c.fillRect(x, y, w * 0.0188, h * 0.0245 * (0.86 + 0.16 * R(r * 17 + i * 3))); }
-  c.fillStyle = 'rgba(8,10,20,0.45)'; c.fillRect(0, 0, w, h * 0.285); for (let i = 0; i < 16; i++) { c.fillStyle = 'rgba(214,226,244,0.75)'; c.beginPath(); c.ellipse(w * (0.23 + 0.40 * R(i + 200)), h * (0.31 + 0.15 * R(i + 230)), w * (0.006 + 0.014 * R(i + 260)), h * 0.006, 0, 0, 7); c.fill(); }
+  for (let r = 0; r < 12; r++) for (let i = 0; i < 29; i++) { const y = h * (0.262 + 0.026 * r), x = w * (0.13 + 0.020 * (i + 0.5 * (r % 2))), k = R(r * 31 + i); c.fillStyle = k < 0.33 ? '#4C423C' : k < 0.7 ? '#40362F' : '#322A27'; c.fillRect(x, y, w * 0.0188, h * 0.0245 * (0.86 + 0.16 * R(r * 17 + i * 3))); }
+  c.fillStyle = 'rgba(8,10,20,0.45)'; c.fillRect(0, 0, w, h * 0.285); for (let i = 0; i < 16; i++) { c.fillStyle = 'rgba(214,226,244,0.75)'; c.beginPath(); c.ellipse(w * (0.23 + 0.40 * R(i + 200)), h * (0.31 + 0.19 * R(i + 230)), w * (0.006 + 0.014 * R(i + 260)), h * 0.006, 0, 0, 7); c.fill(); }
+  reuna(0.022); c.strokeStyle = '#17131A'; c.lineWidth = h * 0.028; c.stroke(); reuna(0.004); c.strokeStyle = '#6A605A'; c.lineWidth = h * 0.011; c.stroke();   // räystäslauta ja sen varjo
   c.restore(); c.restore();
 }
 export function k19(S, t, tr) {

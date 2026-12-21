@@ -168,7 +168,7 @@ export function jalanjalki(c, x, y, L, kul, vari = '#8297C2') { c.save(); c.tran
 
 // ---- etualan kinos (kuvataso): pehmeä aalto, valo reunalla ----
 export function kinos(c, w, h, o = {}) {
-  const R = rnd(o.siemen ?? 2), n = 9, ps = [[-20, h + 20], [-20, h * 0.55]]; for (let i = 0; i <= n; i++) ps.push([w * i / n, h * (0.30 + 0.22 * Math.sin(i * 1.3 + (o.siemen ?? 2)) + 0.10 * R())]); ps.push([w + 20, h * 0.5], [w + 20, h + 20]);
+  const R = rnd(o.siemen ?? 2), n = 12, ps = [[0, h + 20]]; for (let i = 0; i <= n; i++) { const u = i / n, e = 1 - (1 - Math.sin(PI * u)) ** 2.2; ps.push([w * u, h * (1 - (0.72 - 0.20 * Math.sin(i * 0.95 + (o.siemen ?? 2)) - 0.08 * R()) * e)]); } ps.push([w, h + 20]);   // laskee molemmissa päissä maahan
   kaari(c, ps); c.fillStyle = lg(c, 0, h * 0.05, 0, h, [[0, LUMI.valo], [0.3, LUMI.perus], [0.75, LUMI.varjo], [1, LUMI.syva]]); c.fill(); c.save(); c.clip(); for (let i = 0; i < 40; i++) { c.fillStyle = al(i % 2 ? '#FFFFFF' : '#8CA3CC', 0.13); c.beginPath(); c.ellipse(R() * w, h * (0.4 + 0.6 * R()), w * (0.05 + 0.1 * R()), h * 0.05, 0, 0, 2 * PI); c.fill(); } c.restore();
 }
 

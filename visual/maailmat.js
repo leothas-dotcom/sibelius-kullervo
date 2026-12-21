@@ -73,7 +73,9 @@ export function sekoitaValo(a, b, k) { if (k <= 0) return a; if (k >= 1) return 
 
 const puut = [   // [laji, siemen, x, z, korkeus]
   ['k', 1, -10.6, 5.2, 11.5], ['k', 2, 9.6, 4.6, 12.0], ['k', 3, 6.6, 7.4, 8.2], ['k', 4, -7.6, 8.2, 8.6], ['k', 2, 11.8, 7.6, 9.0], ['k', 1, 3.6, 8.6, 6.2], ['k', 3, -12.0, 0.6, 9.6], ['b', 5, 7.4, 1.0, 8.6], ['b', 6, -8.2, 1.8, 7.8], ['k', 4, 11.0, -0.4, 7.6]];
-const puuKuva = (laji, s, tila) => { const kesa = tila === 'kesa'; return laji === 'k' ? kuva(`kuusi${s}${kesa ? 'k' : ''}`, 1100, 2000, (c, w, h) => M.kuusi(c, w, h, { siemen: s * 7, lumi: kesa ? 0 : 1, kapea: 0.38 + 0.03 * (s % 3), ...(kesa ? { tumma: '#1B4A2C', keski: '#2F6E3A', vaalea: '#7BAA4C' } : {}) })) : kuva(`koivu${s}${kesa ? 'k' : ''}`, 1200, 2000, (c, w, h) => M.koivu(c, w, h, { siemen: s, lehti: kesa ? 1 : 0 })); };
+// kaatuvan puun tyvi tulee näkyviin: alareuna häipyy pyöreänä, ei suorana leikkauksena
+const pehmeaTyvi = (c, w, h) => { const o = new OffscreenCanvas(w, h), m = o.getContext('2d'), y0 = h * 0.72, g = m.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(0.80, '#000'); g.addColorStop(0.98, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = '#000'; m.fillRect(0, 0, w, y0 + 1); m.translate(w / 2, y0); m.scale(w * 0.52, h * 0.275); m.fillStyle = g; m.fillRect(-1, 0, 2, 1.02); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(o, 0, 0, c.canvas.width, c.canvas.height); c.restore(); };
+const puuKuva = (laji, s, tila, tyvi = false) => { const kesa = tila === 'kesa'; return laji === 'k' ? kuva(`kuusi${s}${kesa ? 'k' : ''}${tyvi ? 't' : ''}`, 1100, 2000, (c, w, h) => { M.kuusi(c, w, h, { siemen: s * 7, lumi: kesa ? 0 : 1, kapea: 0.38 + 0.03 * (s % 3), ...(kesa ? { tumma: '#1B4A2C', keski: '#2F6E3A', vaalea: '#7BAA4C' } : {}) }); if (tyvi) pehmeaTyvi(c, w, h); }) : kuva(`koivu${s}${kesa ? 'k' : ''}`, 1200, 2000, (c, w, h) => M.koivu(c, w, h, { siemen: s, lehti: kesa ? 1 : 0 })); };
 
 export function pihaMaailma(T) {
   // T: {tila, valo?, talo (sävy), ikkunat [4] 0..1, lyhty 0..1, hiut: neste, hiutO, hahmot [], perhe {…}, lisat [], lamppu, kaus}
@@ -84,7 +86,7 @@ export function pihaMaailma(T) {
     { l: 'taivas', z: 11.5, ala: V.ala, keski: V.keski, yla: V.tyla, rajat: V.rajat, lamppu: [...V.lamppu.slice(0, 3), V.lamppu[3] * (T.lamppu ?? 1)], lamppuV: V.lamppuV, tahdet: T.tahdet ?? V.tahdet, revo: T.revo, rengas: T.rengas },
     { l: 'kuva', kuva: kuva('takaseina' + (kesa ? 'K' : 'T'), 4096, 1536, (c, w, h) => M.takaseina(c, w, h, { kesa })), x: 0, y: -3.4, z: 11, w: 36, h: 13.5, sumuK: 0.6, savy: T.takaSavy },
     { l: 'maa', z: 10.9, rect: [-17, -12.5, 17, 9.6], kuva: T.maaKuva || kuva('maa_' + tila, 3400, 2210, (c, w, h) => M.maa(c, w, h, { kesa, lisa: T.maaLisa })), kaus: T.kaus ?? (kesa ? 0.25 : autio ? 0 : 0.22), kausV: V.yla.map((x) => x * 1.6 + 0.05), timantti: T.timantti ?? (kesa || autio ? 0 : 1), sumuK: 0.8 },
-    ...puut.map(([l, s, x, z, h], i) => ({ l: 'kuva', kuva: puuKuva(l, s, tila), x, z, y: maaY(x, z) - 0.25, w: h * (l === 'k' ? 0.55 : 0.6) * (1 - 0.42 * Math.min(1, Math.abs(T.kaatuu?.[i] || 0) / 1.42)), h, til: 0.5, kier: T.kaatuu?.[i] || 0, kesk: [x, maaY(x, z)], heil: T.taivutus ? [T.taivutus * h * 0.05 * (0.8 + 0.4 * ((s * 37 % 10) / 10)), 0] : undefined })),
+    ...puut.map(([l, s, x, z, h], i) => ({ l: 'kuva', kuva: puuKuva(l, s, tila, !!T.kaatuu && i in T.kaatuu), x, z, y: maaY(x, z) - 0.25, w: h * (l === 'k' ? 0.55 : 0.6) * (1 - 0.42 * Math.min(1, Math.abs(T.kaatuu?.[i] || 0) / 1.42)), h, til: 0.5, kier: T.kaatuu?.[i] || 0, kesk: [x, maaY(x, z)], heil: T.taivutus ? [T.taivutus * h * 0.05 * (0.8 + 0.4 * ((s * 37 % 10) / 10)), 0] : undefined })),
     ...puut.map(([l, s, x, z, h]) => ({ l: 'laikka', z: 10.8, x, pz: z, w: h * 0.42, d: h * 0.24, v: [0.005, 0.01, 0.03, 0.42] })),
     !T.eiTaloa && { l: 'laikka', z: 10.8, x: TR.x + 0.2, pz: TR.z + 0.4, w: TR.w * 1.15, d: 5.2, v: [0.005, 0.01, 0.03, 0.5] },
     !T.eiTaloa && { l: 'kuva', kuva: kuva('talo_' + tila, 2400, 2286, (c, w, h) => M.talo(c, w, h, { tila })), x: TR.x, y: TR.y, z: TR.z, w: TR.w, h: TR.h, til: 0.25, jaa: true, savy: T.taloSavy },
@@ -97,7 +99,7 @@ export function pihaMaailma(T) {
     ...(pyo && T.perheT !== null ? perhe({ elaa: false, ...T.perheT }) : []),
     pyo && { l: 'kuva', kuva: kuva('lyhty', 300, 440, M.lyhty), x: lyP[0], y: py + 0.80, z: P.z - 0.12, w: 0.19, jarj: 5, omavalo: clamp(ly), savy: [0.35 + 1.5 * ly, 0.35 + 1.3 * ly, 0.35 + 1.1 * ly] },
     pyo && { l: 'kehra', x: lyP[0], y: lyP[1] - 0.14, z: P.z - 0.14, r: 2.0, v: [...ker(lamp, 0.55 * ly * kaj), 0.55 * ly * kaj], pot: 2.6 },
-    ...[[-6.5, -8.4, 11, 2.0, 2], [5.8, -8.9, 12, 2.1, 5]].map(([x, z, w, h, s]) => !kesa && { l: 'kuva', kuva: kuva('kinos' + s, 1800, 420, (c, a, b) => M.kinos(c, a, b, { siemen: s })), x, z, y: maaY(x, z) - 1.5, w, h, jaa: true }),
+    ...[[-6.5, -8.4, 11, 2.0, 2], [5.8, -8.9, 12, 2.1, 5]].map(([x, z, w, h, s]) => !kesa && { l: 'kuva', kuva: kuva('kinos' + s, 1800, 420, (c, a, b) => M.kinos(c, a, b, { siemen: s })), x, z, y: maaY(x, z) - 1.5, w, h, jaa: true, havi: [maaY(x, z) - 0.9, maaY(x, z) - 0.15, 0, 1] }),
     ...(T.hahmot || []), ...(T.lisat || []),
   ];
   if (T.pohja > 0.003) tasot.push({ l: 'kuva', kuva: kuva('pohja' + (kesa ? 'K' : 'T'), 2000, 900, (c, w, h) => M.pohja(c, w, h, kesa)), x: 0, y: -9.4, z: -11.6, w: 30, h: 9.6, alfa: T.pohja, sumuK: 0 });
