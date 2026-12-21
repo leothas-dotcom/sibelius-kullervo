@@ -208,6 +208,8 @@ void main(){
   } else if (uAine == 4) {   // kupla: ohut kehä ja kiilto
     float keh = smoothstep(0.22, 0.0, abs(d - 0.82)) * 0.8 + 0.10 * smoothstep(1.0, 0.8, d) + smoothstep(0.24, 0.05, length(vQ - vec2(-0.32, 0.36)));
     a = mix(smoothstep(1.05, 0.3, d) * 0.4, keh, smoothstep(0.3, 0.9, vP1));
+  } else if (uAine == 5) {   // lasinsiru: kolmio, kirkas särmä
+    float tr = max(max(dot(vQ, vec2(0.0, -1.0)), dot(vQ, vec2(0.866, 0.5))), dot(vQ, vec2(-0.866, 0.5))) * 1.9; a = mix(smoothstep(1.0, 0.0, d), (1.0 - smoothstep(0.90, 1.0, tr)) * (0.35 + 0.65 * smoothstep(0.55, 0.92, tr)), smoothstep(0.3, 0.9, vP1));
   } else a = 1.0 - smoothstep(mix(0.35, 0.82, vP1), 1.0, d);
   a *= vV.a * uPeittoH; if (a < 0.002) discard;
   o = vec4(vV.rgb * a + vM * a, a);
@@ -242,6 +244,21 @@ void main(){
   c += l * uLasi.z + kir;
   c = mix(c, vec3(0.0), uRaot);
   o = vec4(c * a, a) * uLasi.w;
+}`;
+// lasin sirpale: kupera monikulmio avaruudessa. uTila 0 = aukko toiseen maailmaan (kuva luetaan ruudun kohdasta), 1 = kiinni jäänyt kuva (liikkuu sirpaleen mukana), 2 = särmä (paksuus), 3 = tyhjä lasi
+const SIRP_V = V3 + PROJ + `uniform vec3 uV[8]; uniform vec2 uQ[8]; uniform vec2 uS[8]; out vec2 vQ; out vec2 vS; void main(){ vQ = uQ[gl_VertexID]; vS = uS[gl_VertexID]; gl_Position = proj(uV[gl_VertexID]); }`;
+const SIRP_F = V3 + `
+uniform sampler2D uSis; uniform vec2 uAsp; uniform vec2 uQ[8]; uniform int uN, uTila; uniform float uFas, uSuih, uKoko, uAlfa; uniform vec3 uReunaV, uKiiltoV, uSavy3; in vec2 vQ; in vec2 vS; out vec4 o;
+void main(){
+  float d = 1e3; vec2 n = vec2(0.0); for (int i = 0; i < uN; i++) { vec2 a = uQ[i], b = uQ[i + 1 == uN ? 0 : i + 1], e = normalize(b - a), m = vec2(-e.y, e.x); float dd = dot(vQ - a, m); if (dd < d) { d = dd; n = m; } }
+  float fw = length(fwidth(vQ)), al = smoothstep(0.0, fw, d), b = 1.0 - smoothstep(0.0, uFas, d), l = 0.5 + 0.5 * dot(n, vec2(0.50, -0.866)); l *= l;
+  if (uTila == 2) { al *= uAlfa * (0.10 + 0.90 * b); o = vec4(uReunaV * (0.10 + 0.45 * l) * al, al); return; }
+  vec2 uv = uTila == 1 ? vS / vec2(uAsp.x, 1.0) * 0.5 + 0.5 : gl_FragCoord.xy * uAsp.y / vec2(uAsp.x, 1.0); vec2 off = n * b * 0.022 / vec2(uAsp.x, 1.0);
+  float s = dot(vQ, vec2(0.86, 0.50)) / uKoko - uSuih, g = 0.7 * exp(-s * s * 26.0) + 0.45 * exp(-(s - 0.34) * (s - 0.34) * 160.0);
+  vec3 re = uReunaV * (b * (0.06 + 0.50 * l) + smoothstep(uFas * 0.30, 0.0, d) * (0.25 + 0.75 * l)) + uKiiltoV * g;
+  if (uTila == 3) { float a = al * uAlfa * clamp(0.16 + 0.55 * b + 0.8 * g, 0.0, 1.0); o = vec4((uSavy3 * 0.5 + re) * a, a); return; }
+  vec3 c = vec3(texture(uSis, uv + off * 1.12).r, texture(uSis, uv + off).g, texture(uSis, uv + off * 0.88).b) * uSavy3 * (1.0 - 0.45 * b) + re;
+  al *= uAlfa; o = vec4(c * al, al);
 }`;
 // loppupiirto: pieni linssin kupera vääristymä ja nesteen väreily koko kuvaan (sisällä oleminen ilman näkyvää lasia)
 const LINSSI_F = V3 + GLSL_KIRJASTO.replace(/float px1080[\s\S]*?vec4 yli/, 'vec4 yli') + `
@@ -280,7 +297,7 @@ function alustaGL(g) {
   if (gl === g && P) return;
   gl = g; vao = gl.createVertexArray(); aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   P = { kuva: ohj(KUVA_V, KUVA_F, 'kuva'), maa: ohj(MAA_V, MAA_F, 'maa'), taivas: ohj(KOKO_V, TAIVAS_F, 'taivas'), kehra: ohj(KUVA_V, KEHRA_F, 'kehra'), laikka: ohj(LAIKKA_V, KEHRA_F, 'laikka'),
-    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi') };
+    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi'), sirp: ohj(SIRP_V, SIRP_F, 'sirpale') };
 }
 function kohde(taso) {
   let r = RTt[taso]; if (r && r.w === W && r.h === H) return r;
@@ -399,7 +416,25 @@ function piirraTaso(q, m, kam, mk, syv) {
     const e = Math.min(1, Math.max(0, (d - 1.02) / 1.3)), k = e * e * (3 - 2 * e); aseta(o, 'uLasi', [k * (q.linssi ?? 1), q.reuna ?? 1, (q.heijastus ?? 1) * Math.min(1, k * 1.6), q.alfa ?? 1]);
     aseta(o, 'uEnvY', q.envY || [0.10, 0.14, 0.24]); aseta(o, 'uEnvA', q.envA || [0.02, 0.03, 0.05]); aseta(o, 'uKiiltoV', q.kiiltoV || [0.5, 0.62, 0.85]); aseta(o, 'uKall', (kam.kall || 0) + (q.kall || 0)); aseta(o, 'uRaot', q.pimea || 0);
     tex0(o, 'uSis', RTt[syv + 1].t); const s = q.saro; aseta(o, 'uSaroK', s ? (q.saroK ?? 1) : 0); tex0(o, 'uSaro', s ? s.tex : RTt[syv + 1].t, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  } else if (q.l === 'oma') q.piirra(gl, { kam, m, W, H, aseta, tex0, kameraU, valoU, P });
+  } else if (q.l === 'sirpale') piirraSirpale(q, kam, syv);
+  else if (q.l === 'pirstale') { const s = q.sisus; piirraMaailma(s.maailma, s.kam, syv + 1); takaisin(syv); for (const p of q.palat) lasi(p, p.v, kam, syv, 1, p.s); }
+  else if (q.l === 'oma') q.piirra(gl, { kam, m, W, H, aseta, tex0, kameraU, valoU, P });
+}
+const takaisin = (syv) => { gl.bindFramebuffer(gl.FRAMEBUFFER, RTt[syv].f); gl.viewport(0, 0, W, H); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); };
+// sirpaleen paikallinen piste -> maailma: kierto omassa tasossa (kier), kallistus (nyok), kääntö pystyakselin ympäri (yaw)
+export function sirpalePiste(q, [u, v, w = 0]) { const c = Math.cos(q.kier || 0), s = Math.sin(q.kier || 0), cn = Math.cos(q.nyok || 0), sn = Math.sin(q.nyok || 0), cy = Math.cos(q.yaw || 0), sy = Math.sin(q.yaw || 0); const a = c * u - s * v, b0 = s * u + c * v, b = cn * b0 - sn * w, z = sn * b0 + cn * w; return [q.x + cy * a + sy * z, q.y + b, q.z - sy * a + cy * z]; }
+function lasi(q, v, kam, syv, tila, s) {
+  if (v.some((p) => p[2] - kam.z < 0.12)) return; const o = P.sirp; gl.useProgram(o.p); kameraU(o, kam); const n = v.length, tay = (a, k) => { const r = a.flat(); while (r.length < 8 * k) r.push(0); return r; };
+  aseta(o, 'uV', tay(v, 3)); aseta(o, 'uQ', tay(q.pts, 2)); aseta(o, 'uS', tay(s || q.pts, 2)); aseta(o, 'uN', n); aseta(o, 'uTila', tila); aseta(o, 'uFas', q.fas ?? 0.12); aseta(o, 'uSuih', q.suih ?? 9); aseta(o, 'uKoko', q.koko ?? 2); aseta(o, 'uAlfa', q.alfa ?? 1);
+  aseta(o, 'uReunaV', q.reunaV || [0.6, 0.7, 0.9]); aseta(o, 'uKiiltoV', q.kiiltoV || [0.2, 0.2, 0.25]); aseta(o, 'uSavy3', q.savy || [1, 1, 1]); tex0(o, 'uSis', RTt[tila === 0 || tila === 1 ? syv + 1 : 0] && tila < 2 ? RTt[syv + 1].t : tyhjaTex()); gl.drawArrays(gl.TRIANGLE_FAN, 0, n);
+}
+let tyhja = null; function tyhjaTex() { if (!tyhja) { tyhja = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tyhja); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); } return tyhja; }
+function piirraSirpale(q, kam, syv) {
+  const v = q.pts.map((p) => sirpalePiste(q, p)), pr = v.map((p) => projisoi(kam, p)), asp = W / H; if (pr.some((p) => p[2] < 0.12)) return;
+  if (pr.every((p) => p[0] < -asp) || pr.every((p) => p[0] > asp) || pr.every((p) => p[1] < -1) || pr.every((p) => p[1] > 1)) return;
+  if (q.sisus) { const sk = sisaKamera(kam, { x: q.x, y: q.y, z: q.z, r: q.r ?? 1, kall: 0 }, q.sisus), sm = q.sisus.maailma(sk), raja = q.sisus.keski[2] + (q.lahin ?? -1.5); piirraMaailma({ ...sm, tasot: sm.tasot.filter((x) => x && (x.l === 'hiutaleet' || (x.z ?? 0) > raja)) }, sk, syv + 1); takaisin(syv); }
+  if (q.paksuus) lasi({ ...q }, q.pts.map((p) => sirpalePiste(q, [p[0], p[1], q.paksuus])), kam, syv, 2);
+  lasi(q, v, kam, syv, q.sisus ? 0 : 3);
 }
 function piirraHiutaleet(h, m, kam, z0, z1) {
   const n = Math.round(h.maara || 0); if (n < 1 || (h.alfa ?? 1) <= 0.002) return;

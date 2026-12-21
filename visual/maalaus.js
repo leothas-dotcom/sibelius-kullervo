@@ -276,8 +276,8 @@ export function kadet(c, osa, o = {}) {
     } else {
       // hiha ja ranne
       const h0 = P(A(66), R * 3.0), h1 = P(A(55), R * 1.30);
-      c.fillStyle = lg(c, h0[0] - 260, h0[1], h0[0] + 300, h0[1] + 60, [[0, '#16263C'], [0.4, '#33587F'], [0.62, '#24405F'], [1, '#101C2E']]); kaari(c, [[h0[0] - 330, h0[1] + 260], [h1[0] - 210, h1[1] + 70], [h1[0] - 120, h1[1] - 20], [h1[0] + 118, h1[1] + 110], [h1[0] + 190, h1[1] + 230], [h0[0] + 330, h0[1] + 420]]); c.fill();
-      c.strokeStyle = al('#0C1626', 0.6); c.lineWidth = 7; for (const [a, b] of [[0.18, 40], [0.42, 70], [0.7, 60]]) { c.beginPath(); c.moveTo(h1[0] - 200 - 90 * a, h1[1] + 120 + 260 * a); c.quadraticCurveTo(h1[0] - 20, h1[1] + 190 + 260 * a + b, h1[0] + 210 + 60 * a, h1[1] + 270 + 250 * a); c.stroke(); }
+      c.fillStyle = lg(c, h0[0] - 260, h0[1], h0[0] + 300, h0[1] + 60, [[0, '#16263C'], [0.4, '#33587F'], [0.62, '#24405F'], [1, '#101C2E']]); kaari(c, [[h0[0] - 330, h0[1] + 260], [h1[0] - 210, h1[1] + 70], [h1[0] - 120, h1[1] - 20], [h1[0] + 118, h1[1] + 110], [h1[0] + 190, h1[1] + 230], [h0[0] + 330, h0[1] + 420]]); c.fill(); c.save(); c.clip();
+      c.strokeStyle = al('#0C1626', 0.6); c.lineWidth = 7; for (const [a, b] of [[0.18, 40], [0.42, 70], [0.7, 60]]) { c.beginPath(); c.moveTo(h1[0] - 200 - 90 * a, h1[1] + 120 + 260 * a); c.quadraticCurveTo(h1[0] - 20, h1[1] + 190 + 260 * a + b, h1[0] + 210 + 60 * a, h1[1] + 270 + 250 * a); c.stroke(); } c.restore();
       // kämmenen tyvi kuulan alla sivulla
       const kam = [P(A(70), R * 1.36), P(A(50), R * 1.36), P(A(34), R * 1.17), P(A(24), R * 1.02), P(A(33), R * 0.90), P(A(46), R * 0.86), P(A(62), R * 0.94), P(A(76), R * 1.10)];
       c.save(); kaari(c, kam); c.clip(); c.fillStyle = ihoT; c.fillRect(0, 0, K.w, K.h); c.filter = 'blur(26px)'; c.fillStyle = iho; kaari(c, kam.map(([x, y]) => [x - 12, y - 30])); c.fill(); const kk = P(A(44), R * 1.02); c.fillStyle = ihoV; c.beginPath(); c.ellipse(kk[0] - 20, kk[1] - 40, 90, 46, 0.7, 0, 2 * PI); c.fill(); c.filter = 'none'; c.restore(); c.strokeStyle = al(ihoS, 0.5); c.lineWidth = 3.2; kaari(c, kam); c.stroke();

@@ -78,3 +78,6 @@ if (VEDOS1) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(puskuri, 0, 0); ctx.restore();
   });
 }
+
+// KOKO ELOKUVA v6 "Sisäkkäin": yksi kohtausmoduuli, jonka sisäiset rajat tulevat cueista (kohtaukset/sisakkain.js)
+aikajanat.sisakkain = [{ kohtaus: 'sisakkain', alku: 'alku', loppu: 'kesto', ristihaivytys_s: 0 }];
