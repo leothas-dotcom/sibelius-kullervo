@@ -74,3 +74,15 @@ Suositus: B. Se kantaa synteesin eikä tarvitse selitystä.
 **Kuvitus.** Lipsahtaa, kun viilto muuttuu miekaksi tai lanka kehdoksi. Testi: kuvassa ei ole esinettä eikä hahmoa, jolle katsoja antaisi nimen. Viilto on viivan laatu, ei esine.
 
 **Musiikin ohitus.** Testi: jokaisella viillolla ja langan aukeamisella on ankkuri äänitteessä (opit 1). Tapahtuma, joka on vain merkitystä varten, poistetaan.
+
+## Lumisadepallon viehätys (tuottaja 22.12.2026, Nikon pyynnöstä: "mikä semmoisesta lumisadepallosta oikeastaan tekee kiinnostavan")
+| Mitä | Lähde | Mitä siitä seuraa elokuvalle |
+|---|---|---|
+| **Sitä pitää ravistaa.** Myrsky on oma tekoni, ja sen asettumista voi vain odottaa. Hallinnan ja kaaoksen leikki. | Urbuverse 2026; Gabrys ja Yusoff (halu hallita), H-Net | Äkillinen forte = ravistus, hiljeneminen = asettuminen. Ravistaja on päähenkilö. |
+| **Pienoismaailma on sisin.** Kokonainen, valmis, sinne ei pääse. Miniatyyri sisäisyyden kuvana. | Susan Stewart, *On Longing* (ei puhu lumipalloista erikseen) | Pallossa on koti, johon hän ei pääse. |
+| **Ristiriidat:** liike ja pysähtyneisyys, neste ja kiinteä, sisä ja ulko. | Taylor & Francis -luku 10.4324/9781315720098-15 | Hahmot eivät liiku, lumi liikkuu. |
+| **Muisto ja suru.** "Uni- ja muistilaite"; katastrofipallot näyttävät menetyksen idyllin muodossa. | L. A. Freeman 2016, Space and Culture (10.1177/1206331215621001) | Idylli, jossa jokin on pielessä. |
+| **Se särkyy.** *Citizen Kane* alkaa särkyvästä pallosta, jossa on lapsuuden talvi. | Wikipedia, SparkNotes, ANU Press | Ei lainata kuvaa; särkymisen syy on oma: liian luja ote. |
+| **Kaikki olikin pallon sisällä.** *St. Elsewheren* loppu. | Wikipedia "Snow globe" (loppuratkaisun tulkinta tuottajan muistista, tarkistamatta) | Käännetään: ravistaja itse on sisällä. |
+| **Sitä kallistellaan ja katsotaan eri kulmista.** Tasot liukuvat, lasi suurentaa, reunat taittuvat; sakea neste hidastaa kaiken uneksi. | Nikon viitevideo ja huomio 22.12. | Tasopino, jota kamera ja kallistus liikuttavat; hiutaleet hitaita ja kiertäviä. |
+**Viitevideosta mitattua:** hiutaleet ovat valoa vasten tummia ja tummaa vasten valkoisia (litteitä levyjä), valo tulee ylhäältä keskeltä, tausta on painettu kuva ja hahmot seisovat sen edessä.

@@ -1,1233 +1,565 @@
-# Käsikirjoitus v5 – Kullervo 2027: Lasikuula (MÄÄRÄÄVÄ DOKUMENTTI; Niko 17.12.2026)
+# Käsikirjoitus v6: SISÄKKÄIN (tuottaja 22.12.2026)
 
-> Niko 17.12.2026: "se käsikirjoitus on nyt se määräävä dokumentti" ja "kirjoittaa se käsikirjoitus nyt siihen muotoon, että ne jokainen elementti siellä näkyy". Korvaa version 4 (`docs/hylatyt/kasikirjoitus_v4_lasikuula.md`). Ristiriidassa tämä voittaa briefit ja luonnoksen; ulkoasu: `docs/visuaalinen_tyyli.md`. Siirtymien yksityiskohdat (X1–X16, I1–I3, optiikka): `runs/pallo/storyboard.md` luonnos 7.1. Nikon sanat: `docs/tuotanto.md`.
+Määräävä dokumentti: mitä tapahtuu, missä cuessa, miksi, ja miten seuraavaan mennään. Ulkoasu: `visuaalinen_tyyli.md`. Musiikki: `kuunteluopas.md`.
+Vanhat versiot: `docs/hylatyt/`. Lähtökohta: Nikon palaute 22.12.2026 (sanatarkasti `tuotanto.md`).
 
-## Tarina
+## 1. Mitä kerrotaan
+**Kullervo palaa autioon kotiinsa. Portaalla on lumisadepallo, jonka sisällä koti on yhä sellainen kuin hän sen haluaa muistaa. Hän ravistaa
+sitä, pääsee sisään, ja huomaa: kaikki, mihin hän koskee, särkyy, ja se, joka hänen maailmaansa ravistaa, on hän itse.**
 
-**Halu:** hän haluaa kotiin. Kolme lasikuulaa ovat paikat, joissa hän oli onnellinen. **Virhe:** hänen voimansa rikkoo ne. **Muoto = sonaattimuoto:** esittely näyttää hänet ja hänen kolme paikkaansa (K01–K07), kehittely on se, mitä hänelle tehdään (K08–K13), kertaus tuo samat paikat kovettuneina (K14–K17), kooda on kohtalo (K18–K21). Jokainen kohtaus seuraa edellisen teosta (**Koska … Siksi**).
+- **Idylli, jossa jokin on pielessä.** Pallon koti on kaunis: lamppu palaa, lunta sataa, isä, äiti ja pikkusisko istuvat pöydässä, ja penkillä on
+  yksi tyhjä paikka. He eivät liiku. He ovat posliinia, kuten lumisadepallon hahmot ovat.
+- **Voima rikkoo maailman.** Hän ei tee pahaa tahallaan: hän ottaa siskoa kädestä, ja käsi särkyy. Lopussa hän puristaa rakkainta liian lujaa.
+- **Sisäkkäin, ei rinnakkain.** Pallossa on maailma, ja siinä on pallo. Aina mennään sisään (tai heitytään ulos), koskaan ei näytetä kahta palloa rinnakkain.
+- **Ympyrä sulkeutuu.** Alussa penkillä on tyhjä paikka. Viimeisessä kuvassa se on täynnä: hän istuu siinä, eikä enää liiku. Ulkoa katsoen koti on nyt täydellinen.
 
-**Tasot:** T0 hiljainen huone (pysäkkipallo hyllyllä) · T1 hänen maailmansa (pysäkki ja kylä 2027: tyyni, ravistunut, asettunut, lasi poissa) · T2 kuulien sisämaailmat (harju, sauna, tunturi; talvella samat). Sisäkuvissa ei lasia eikä kaarta; lasi näkyy vain esineenä ja siirtymissä (tyyliopas §2.3).
+**Lähteet Kalevalassa (aiheina, ei kuvituksena):** ainoa muisto kotoa, joka särkyy ("Yks' oli veitsi veikkoutta", 33) → pallo · lapsi, jonka hän särkee
+hoitaessaan (31) → siskon käsi · "työnsä tuhmin turmelevi" (31) → voima ilman mittaa · "En tieä tekijätäni", "mull' on korvessa kotini" (34) → paluu ·
+"tupa on tyhjä … hiilet kylmät hiiloksessa" (36) → autio koti · "Elkötte, etinen kansa, lasta kaltoin kasvatelko" (36) → miksi kukaan ei vastaa.
+**Lähde musiikissa:** osa on muotokuva, ei juoni. Esittely menee sisään, kehittely ravistaa, E-duuri on se, mitä olisi voinut olla, kertaus on paluu samaan
+paikkaan kovettuneena, kooda on kohtalo, ja loppu jää auki (ei terssiä).
 
-## Miten taulukot luetaan
+## 2. Lumisadepallon laki (tutkimus: `tutkimus/synteesi.md`, "Lumisadepallon viehätys")
+1. **Hiutaleet ovat orkesterin ääni nesteessä.** Yksi laki koko elokuvassa: äkillinen forte = ravistus (hiutaleet lähtevät pohjalta), voimakkuus = pyörteen
+   nopeus (inertialla), hiljeneminen = ne laskeutuvat, tauko = ne pysähtyvät ilmaan tai makaavat maassa. Mitään ei sada "muuten vain".
+2. **Ravistajalla on seuraus.** Kun hän ravistaa palloa, lumi nousee myös hänen omassa maailmassaan. Katsoja näkee sen ennen häntä.
+3. **Syvyys tasoilla.** Maailma on pino maalattuja tasoja eri syvyyksillä. Lasin läpi katsottuna ne liukuvat toistensa ohi, kun pallo kallistuu tai katse liikkuu.
+   Sama pino on edessä myös sisällä: siirtymä on yksi yhtenäinen kamera-ajo lasin läpi, ei leikkaus.
+4. **Pienoismaailman tuntu sisällä:** valo tulee ylhäältä keskeltä, maa kaartuu kumpuna, terävyysalue on kapea, hiutaleet kiertävät (edessä toiseen, takana toiseen
+   suuntaan), valo väreilee lumella kuin veden läpi. Lasia, kaarta tai kupolia ei näy sisällä paitsi silloin, kun se on kohtauksen asia (K08–K10, K19–K20).
+5. **Säästetty väri:** punaista ei ole missään ennen koodaa (K20). F-duurin vihreä (#A6E878) näkyy vain K11–K14 valona ja kerran K20:ssä.
 
-- Jokaisen kohtauksen taulukossa on **jokainen** cue-kortin cue (`runs/kortit/KNN.md`, mitattu äänestä) ja sen kuvan vastine. Hienojakoiset kanavat (melodia, taso, harmonia, fraasit) liikuttavat hilettä jatkuvasti: korkeus = melodia, tiheys = äänekkyys, nopeus = tempo, jousten nousu = kaari, pizzicato ja triangeli = yksittäiset hiutaleet (tyyliopas §4.2).
-- Vanhoista hyväksytyistä kohtauksista (k01–k21) käytetään maisemat, hahmon teot ja niiden cue-vastineet sellaisinaan, kun ne sopivat tarinaan. Postikortti, kortin reunus ja kortin katsominen poistetaan kaikkialta.
-- Kimalle-kerros (`visual/kuula.js`, aine maailman mukaan) on jokaisessa sisämaailmassa ja ravistuneessa T1:ssä; se ei peitä kasvoja eikä cuen kohtaa.
-- **Lähde (vedos 1)** kertoo, mistä olemassa olevasta koodista kohtaus tehdään. Ei uusia maailmoja.
+## 3. Hahmo ja riskit
+Kullervo on nykyaikainen nuori mies (sininen takki, reppu; ilmeet ennallaan). Hän kävelee, pysähtyy, katsoo, polvistuu, istuu, laskee kämmenen pinnalle, polkee
+jalkaa, huutaa. Muuta ei (ei juoksua eikä hyppyjä: paetessa nopeat raskaat askeleet, säikähdyksessä askel taakse). **Palloa hän pitää vain omasta näkökulmastaan (POV):** kädet ja pallo ovat yksi yhteen piirretty kappale, joka kallistuu ja
+ravistuu kokonaisena. Kokokuvassa pallo on portaalla tai pöydällä, ei koskaan hahmon kädessä. Perhe on posliinia: ei animointia, siksi se toimii.
+Nimetty poikkeus: K14, jossa perhe elää (äidin pää kääntyy, muut huojuvat hiljaa); sen on tarkoitus olla ainoa kerta.
 
+## 4. Kohtaukset
+Rajat ovat samat kuin cue-korteissa `runs/kortit/K01–K21.md`, ellei toisin sanota. Paikat: PIHA (autio / ihanne / kesä), KÄDET (POV), MÄKI, JÄÄ, SYVYYS, SIRPALEET.
 
-## K01 · 0:00,0–0:07,1 · T1 tyyni: pysäkki 2027
+### K01 · 0–25,72 · Autio koti (PIHA autio)
+- **Idea:** hän tulee kotiin, eikä siellä ole ketään.
+- **Tapahtuu:** Pimeä talvipiha, vain matalat jouset: lumikinosten reunat, ei yhtään valoa, ilma täysin seisova, ei lumisadetta. Nimi näkyy ja häipyy. Ensimmäinen
+  korkea ääni sytyttää portaalle pienen kultaisen pisteen. Klarinetti: hän kävelee raskaasti lumessa pää painuneena, pysähtyy, leuka nousee (hyppy): talo on pimeä, katto
+  notkolla, ikkunat mustat. Hän näkee portaan valon, menee luo ja polvistuu. Valo osuu kasvoihin.
+- **Siksi:** ainoa valo pihalla on portaalla oleva pallo. **Siirtymä:** leikkaus polvistuneesta hänen omaan näkökulmaansa aksentilla (`aksentti_A_002` 25,72).
 
-**Musiikki:** alku: matala jousiostinato ja E-urkupiste (teema 0, maailma ennen häntä).  
-**Lähde (vedos 1):** vanha k11 pysäkki (katos, lamppu, räntä; Niko 17.12.: vanha pysäkki palautetaan), kuula kahdessa kädessä.  
-**Kimalle:** sade ja kuulan hile hänen käsissään.
+### K02 · 25,72–31,86 · Pallo käsissä (KÄDET)
+- **Idea:** ulkona autio, sisällä sama talo elossa.
+- **Tapahtuu:** Kädet tulevat pallon ympärille. Pallossa on sama talo, mutta ikkunat palavat, piipusta nousee savu, pöydässä istuu kolme pientä hahmoa ja penkillä on
+  tyhjä paikka. Pallo kallistuu, tasot liukuvat. Hän ravistaa kerran: lumi nousee. Samalla hihalle putoaa muutama hiutale, vaikka ulkona ei satanut.
+- **Siksi:** hän haluaa sinne. **Siirtymä:** fermaatilla (`fermaatti_001`) kamera lähtee kohti lasia ja menee läpi täsmälleen jousien sisääntulolla 31,86.
 
-Yö. Sade lyö aaltoina ostinaton tahdissa koko kuvan yli; märkä asfaltti kiiltää. Vain kaksi kättä ja lasikuula. Alkuteksti. **Siksi:** katsoja tietää heti, että hän on yksin ja että hänellä on yksi lämmin asia.
+### K03 · 31,86–72,0 · Sisällä (PIHA ihanne)
+- **Idea:** hetken kaikki on hyvin.
+- **Tapahtuu:** Lumipyörre aukeaa, ja hän seisoo pihalla sisäpuolella, pieni ihmisen kokoinen hahmo kultaisen valon reunalla. Hän katsoo ylös, ottaa hiutaleen kämmenelle.
+  Pyyhkäisyt nostavat lumen kieppumaan. Huipulla kamera nousee ja näyttää koko pikkuruisen maailman: järven, metsän, talon. Lumi laskeutuu, ja hän näkee pöydän.
+- **Siksi:** he ovat siellä. **Siirtymä:** yhtenäinen ajo hänen mukanaan pöytää kohti.
 
-| aika | cue | laji | kuvan vastine |
+### K04 · 72,0–88,94 · He eivät liiku (PIHA ihanne, pöytä)
+- **Idea:** jokin on pielessä.
+- **Tapahtuu:** Hän kävelee pöydän luo. Kolme hahmoa hymyilee, mutta lumi on kasautunut heidän hartioilleen. Lähikuva äidin kasvoista: maalatut silmät, posliinin kiilto, hiushalkeama.
+  Hän pysähtyy (`aksentti_A_004`). Kolmeton kvintti: ei iloa eikä surua.
+- **Siksi:** hän ei halua uskoa sitä. **Siirtymä:** `pudotus_001`: kaikki hiljenee, hän istuu tyhjälle paikalle.
+
+### K05 · 88,94–119,65 · Tyhjä paikka (PIHA ihanne, pöytä)
+- **Idea:** yksinäisin paikka on pöydässä oman perheen kanssa (käyrätorven teema = hänen oma laulunsa).
+- **Tapahtuu:** Hän istuu heidän kanssaan. Joka torvifraasilla hän kääntyy yhden puoleen: isä, äiti, sisko. Kukaan ei vastaa. Lunta laskeutuu hiljaa kaikkien neljän hartioille.
+  Viimeisellä fraasilla hän ojentaa kätensä siskon kättä kohti. Tauossa kämmen koskee.
+- **Siksi:** hän haluaa edes yhden vastauksen. **Siirtymä:** ei siirtymää: isku samassa kuvassa.
+
+### K06 · 119,65–162,0 · Särkyy (PIHA ihanne → särkynyt)
+- **Idea:** se, mihin hän koskee, särkyy.
+- **Tapahtuu:** `aksentti_A_006`: sisko halkeaa ja hajoaa, lumi räjähtää ylös koko maailmassa. Hän ottaa askeleen taakse. Halkeama kulkee pöytää, isää, äitiä, maata, talon seinää pitkin,
+  yksi askel jokaisella aksentilla. Pasuunat (144,4–147,2): viisi iskua, viisi valoa sammuu (neljä ikkunaa ja pöydän lamppu). Hän perääntyy ja lähtee nopein askelin mäkeä ylös.
+- **Siksi:** hän pakenee tekoaan. **Siirtymä:** kamera seuraa häntä pihalta mäelle samassa maailmassa.
+
+### K07 · 162,0–188,91 · Voima (MÄKI)
+- **Idea:** jos kaikki särkyy, hän on ainakin vahva. Ylpeys (Fis-duuri).
+- **Tapahtuu:** Mäen laki, alla koko pieni kaartuva maailma, pimeä talo pisteenä. Hän polkee jalkaa, ja koko maailman lumi nousee ja kiertää hänen ympärillään. Revontulten valo.
+  Huipulla hän huutaa ylös (`tasanne_ff_001`, 173,0). Huuto osuu johonkin: rengas leviää taivaalla kuin veden pinnalla. Taivaalla on pinta.
+- **Siksi:** maailma vastaa. **Siirtymä:** `pudotus_002`: valo sammuu, lumi jää ilmaan.
+
+### K08 · 188,91–224,87 · Joku ravistaa (MÄKI)
+- **Idea:** ravistus tulee ulkoa.
+- **Tapahtuu:** Jokainen `subito_f` (006–011) kallistaa koko maailmaa ja nostaa lumen, jokainen `subito_p` jättää sen hiljaa huojumaan. Hän tasapainoilee, menee polvelle, kuuntelee.
+  Taivaan läpi näkyy sormia, valtavia ja epäteräviä. Fermaatilla (`fermaatti_012`, 222,5) taivaalta katsovat kasvot. Ne ovat hänen omansa.
+- **Siksi:** hän on se, joka ravistaa. **Siirtymä:** kamera nousee hänen katseestaan taivaan läpi ulos.
+
+### K09 · 224,87–268,0 · Kaanon (KÄDET ja PIHA autio, sisäkkäin)
+- **Idea:** kaanon on sisäkkäisyyttä: sama ele toistuu joka tasolla viiveellä.
+- **Tapahtuu:** Yksi loputon loitontuminen. Ulkona hän istuu portaalla ja katsoo palloa, jossa hän seisoo mäellä; sitten tästäkin tullaan ulos, ja sielläkin on hän. Jokainen kaanonin sisääntulo
+  = seuraava taso; ele (pää nousee) kulkee tasolta toiselle. "Jauhaa paikallaan" (n. 246): tasot vaihtuvat, mikään ei muutu. Vaihtotahti on tasainen, kunnes hän pysäyttää sen (`aksentti_A_027`, 264,9).
+- **Siksi:** ulos ei pääse. **Siirtymä:** loitontuminen pysähtyy iskuun, kamera jää uloimpaan tasoon hänen kasvoihinsa.
+
+### K10 · 268,0–302,24 · Kämmen kämmentä vasten (lasi)
+- **Idea:** hän sisällä ja hän ulkona yrittävät koskettaa.
+- **Tapahtuu:** Lähikuva: sisältä nousee pieni kämmen lasiin, ulkoa laskeutuu valtava kämmen samaan kohtaan. Kaanonin sisääntulojen rytmissä (fermaatit 019–023) painavat vuorotellen. Paisutus: lasi soi,
+  valo kasvaa kämmenten välissä. Se ei anna periksi. Fis-pedaali = lasin paino.
+- **Siksi:** ylöspäin ei ole tietä. **Siirtymä:** paisutuksen romahdus: käsi luiskahtaa, katse putoaa alas: jää.
+
+### K11 · 302,24–328,92 · Jää (JÄÄ)
+- **Idea:** jos ei ulos, niin syvemmälle.
+- **Tapahtuu:** Yö, musta kirkas jää kuvattuna suoraan ylhäältä. Trioleissa kulkee jäähän jäätyneitä kuplia eri syvyyksillä: jokainen on pieni pallo. Hän polvistuu, pyyhkii lunta, kämmen jäällä. Syvällä alla
+  vihreänkultainen valo: kesä, sama talo. `aksentti_A_033`: alhaalla joku liikkuu.
+- **Siksi:** siellä he elävät. **Siirtymä:** kamera laskeutuu lähemmäs jäätä.
+
+### K12 · 328,92–374,9 · Hän lyö jäätä (JÄÄ)
+- **Idea:** sama voima, joka särki kodin, on nyt ainoa keino päästä perille.
+- **Tapahtuu:** G-pedaali ja pitkä nousu. Hän polkee jäätä; jokainen isku pyyhkäisyillä (342,6 ja 351,0) ja aksenteilla kasvattaa halkeamia tasolta toiselle, valo alhaalta voimistuu, kuplat tärisevät. Huippu 372,8.
+- **Siksi:** jää pettää. **Siirtymä:** `aksentti_A_034` 374,9: jää aukeaa, kamera putoaa hänen mukanaan läpi.
+
+### K13 · 374,9–388,02 · Uppoaa (SYVYYS)
+- **Idea:** putoaminen on hidasta ja lempeää.
+- **Tapahtuu:** Hän vajoaa kuplien läpi, tukka ja takki kelluvat. Neljä laskevaa aksenttia (035–038) = neljä valokerrosta, vesi vihertyy kerros kerrokselta. Kesä nousee alhaalta vastaan.
+- **Siksi:** hän on perillä. **Siirtymä:** E-duurin sointu 388,02: valkoinen valo avautuu kesäpihaksi.
+
+### K14 · 388,02–415,11 · Kesä (PIHA kesä)
+- **Idea:** mitä olisi voinut olla (Sibeliuksen teema duurissa).
+- **Tapahtuu:** Sama piha, sama sommittelu, mutta kesä: ruoho, koivut, järvi, valkoiset siemenhaituvat leijuvat hiutaleiden paikalla. Pöytä on katettu, ja perhe liikkuu. Pizzicatot = kukat aukeavat, pisarat putoavat. Teeman duurimuodolla
+  (405,9) äiti kääntää päänsä ja katsoo häneen: ainoa kerta koko elokuvassa, kun joku katsoo häntä. Hän istuu tyhjälle paikalle.
+- **Siksi:** hän on hetken kotona. **Siirtymä:** `subito_f_020` 415,11: ravistus.
+
+### K15 · 415,11–437,8 · Ulos (SYVYYS, tasot takaperin)
+- **Idea:** se oli vain muisto muistossa.
+- **Tapahtuu:** Haituvat muuttuvat lumeksi, väri valuu pois, hahmot lasittuvat yksi kerrallaan kesken liikkeen. Kamera vetäytyy tasojen läpi: kesäpiha pieneksi kuplaksi jäähän, jää palloon, pallo portaalle. Hidastuva ritardando = hidastuva loitontuminen.
+- **Siksi:** hän on taas aution talon portaalla. **Siirtymä:** loitontuminen pysähtyy K01:n kuvaan, nyt lunta sataa.
+
+### K16 · 437,8–489,3 · Pallo on pyöreä (PIHA autio → metsä → PIHA autio)
+- **Idea:** kertaus: sama sankari, kovempi. Hän lähtee pois, ja palaa samaan paikkaan, koska maailma on pallo.
+- **Tapahtuu:** Hän nousee ja lähtee raskain askelin myrskyyn metsän läpi; jokainen askel nostaa lunta. Huipulla (466,8–479,5) hän puskee eteenpäin täydessä myrskyssä. Myrsky harvenee: edessä on pimeä talo ja omat
+  jäljet, jotka lähtevät portaalta. Pallo odottaa.
+- **Siksi:** ulospääsyä ei ole. **Siirtymä:** `dim_kaari_002` laskee lumen; hän istuu portaalle pallon viereen.
+
+### K17 · 489,3–536,5 · Herättää (PIHA autio ja KÄDET)
+- **Idea:** sama yksinäinen laulu kuin K05, nyt jousilla ja ulkopuolelta: hän yrittää saada heidät heräämään.
+- **Tapahtuu:** POV: pallossa perhe istuu taas pöydässä (sisko halkeillut). Hän kallistaa palloa varovasti: lumi liikkuu sisällä ja samassa ulkona hänen ympärillään. Hän tietää sen nyt ja jatkaa silti. Paisutus alkaa.
+- **Siksi:** he eivät herää, hän ravistaa kovemmin. **Siirtymä:** `tasanne_ff_004` 536,5: ensimmäinen kova ravistus.
+
+### K18 · 536,5–614,87 · Puristaa (KÄDET ja PIHA autio vuorotellen)
+- **Idea:** rakkaus ilman mittaa.
+- **Tapahtuu:** H-pedaali, ei purkausta: melkein perillä. Neljä ravistusta (536,5 / 549,2 / 584,2 / 604,5, POV); välissä pyörre ei laskeudu, ja sama voima taivuttaa kuusia ja repii lunta katolta hänen ympärillään (kokokuva). Ote kiristyy, valo pallossa kirkastuu, rystyset valkenevat.
+  `aihe_F` 1–3 nousee kohti, pyyhkäisy 607,6 ylös.
+- **Siksi:** ote on liian luja. **Siirtymä:** `pudotus_004` 614,87: naksahdus peukalon alla, tauossa kaikki seis.
+
+### K19 · 614,87–672,72 · Ei uskalla liikkua (KÄDET)
+- **Idea:** odotus: hän tietää, mitä teki.
+- **Tapahtuu:** POV, ei leikkauksia. Hiushalkeama kasvaa lasissa pienin askelin hiljaisuuksien ja aksenttien kohdalla. Vesipisara valuu peukalolle. Lumi laskeutuu hiljalleen sekä pallossa että ulkona ja pysähtyy kokonaan vasta fermaatilla (`fermaatti_044`, 654,3).
+  Ulkona taivaalla on sama halkeama. `aksentti_A_052` 661,6: halkeama yltää laidasta laitaan.
+- **Siksi:** mikään ei enää pidä. **Siirtymä:** viisi hiljaista hetkeä (002–007), sitten 672,72.
+
+### K20 · 672,72–721,9 · Taivas särkyy (SIRPALEET)
+- **Idea:** hän rikkoi oman maailmansa.
+- **Tapahtuu:** Lasi, taivas ja koko maailma hajoavat; punainen valo ensimmäisen kerran. Valtavat sirpaleet kiertävät hitaasti, jokaisessa palanen koettua: ikkuna, sisko, mäki, kämmen, kesä. Hän seisoo keskellä, askel askelelta eteenpäin.
+  F-duurin sointu (711–720): yhdessä sirpaleessa vihreä kesä, äiti katsoo. Hän menee siihen. `pudotus_005`: pimeä.
+- **Siksi:** hän valitsi pallon. **Siirtymä:** tauko mustassa.
+
+### K21 · 721,9–774,2 · Täydellinen koti (PIHA autio → pallo)
+- **Idea:** ulkoa katsoen kaikki on nyt hyvin.
+- **Tapahtuu:** Autio piha, oikea lumi putoaa suoraan, hiljaa. Ei ketään. Jäljet johtavat portaalle, eivät pois. Portaalla pallo, yksi halkeama. Fraasi fraasilta lähemmäs, lasin läpi: lamppu, ikkunat, savu, pöydässä isä, äiti, sisko ja neljäs hahmo.
+  Hän istuu tyhjällä paikalla, posliinia, lunta hartioilla. Viimeinen ääni 764,4: viimeinen hiutale lähtee. Hiljaisuudessa se laskeutuu. Ei tekstiä.
+
+## 5. Cue-taulukot
+(ohjaaja 22.12.2026. Ajat sekunteina `annotations/cuet_kullervo1.json`:sta (alku tai t). Yksi rivi = yksi vastaanottaja. RAVISTUS 0–1 = ravistuksen voima.
+POV-kohtauksissa "hahmo" = kädet. `voima01` on cuen voima suhteessa ympäristöönsä: hiljaisessa jaksossa iso cue on iso vain hiljaisuuden mittakaavassa.)
+
+### K01 · Autio koti (PIHA autio)
+
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 0:00,0 | `cresc_aalto_001` | cresc_aalto | hiljaisuudesta: sade tihenee; kaksi kättä ja kuula, kasvoja ei näy; alkuteksti |
-| 0:00,0 | `cresc_kaari_001` | cresc_kaari | koko välin kaari: virtauksen voima ja valo nousevat (sade ja kuulan hile hänen käsissään) |
-| 0:00,0 | `hiljaisuus_001` | hiljaisuus | kaikki pysähtyy: sade ja kuulan hile hänen käsissään seisoo ilmassa |
-| 0:00,0 | `tempo_epavarma_001` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 0:00,3 | `korkea_askel_001` | korkea_askel | kanava: sade ja kuulan hile hänen käsissään-virran korkeus seuraa melodiaa |
-| 0:00,5 | `matala_askel_001` | matala_askel | kanava: pohjan virta raskaampi |
-| 0:00,5 | `aksentti_A_001` | aksentti_A | raskas askel tai kuulan nykäys hänen käsissään; kuulan hile pöllähtää |
-| 0:01,6 | `matala_sisaan_001` | matala_sisaan | maa värähtää: pohjan sade ja kuulan hile hänen käsissään nousee hieman |
-| 0:02,5 | `parina_ehdokas_001` | parina_ehdokas | hento värinä valossa |
-| 0:03,5 | `accelerando_001` | accelerando | virtaus ja hänen liikkeensä nopeutuvat |
-| 0:04,2 | `aksentti_B_001` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 0:04,2 | `pizz_ehdokas_001` | pizz_ehdokas | yksi pisara putoaa lätäkköön: yksi rengas |
-| 0:05,4 | `cresc_aalto_002` | cresc_aalto | sade tihenee, kuulan hile nousee |
-| 0:06,2 | `tasanne_001` | tasanne | virtaus tasaisena, ei uutta tapahtumaa |
-| 0:06,6 | `korkea_isku_ehdokas_001` | korkea_isku_ehdokas | yksi kirkas välähdys: sade ja kuulan hile hänen käsissään kääntyy valoon |
-| 0:06,8 | `korkea_sisaan_001` | korkea_sisaan | klarinetin esitahti: teksti sammuu, kuva avautuu pysäkille; ensimmäinen korkea valo (lamppu) |
+| 0,00 | `cresc_aalto_001` | Pimeä talvipiha erottuu mustasta: vain kinosten reunat, ilma seisoo | maailma |
+| 1,59 | `matala_sisaan_001` | Hyvin hidas ajo pihalle alkaa | kamera |
+| 5,36 | `cresc_aalto_002` | Nimi näkyy ja häipyy | maailma |
+| 6,25 | `tasanne_001` | Hän tulee kuvaan, kävelee raskaasti lumessa pää painuneena | hahmo |
+| 6,75 | `korkea_sisaan_001` | Portaalle syttyy pieni kultainen piste | valo |
+| 13,28 | `harmonia_vaihto_001` | Hän pysähtyy, leuka nousee | hahmo |
+| 16,79 | `harmonia_vaihto_002` | Katse nousee hänen mukanaan taloon: notkolla oleva katto, mustat ikkunat | kamera |
+| 22,20 | `harmonia_vaihto_004` | Hän kävelee valon luo ja polvistuu | hahmo |
+| 24,91 | `harmonia_vaihto_005` | Portaan valo osuu kasvoihin | valo |
+| 25,72 | `aksentti_A_002` | Leikkaus hänen näkökulmaansa: kädet ja pallo | kamera |
 
-## K02 · 0:07,1–0:29,6 · T1 tyyni: pysäkki
+Kanava: `ohjaus.taso` säätää portaan valon kirkkautta; hiutaleita ei ole.
 
-**Musiikki:** pääteema klarinetilla yksin (teema 1: 1a paino, 1b uhma, 1c orpous); 0:21 oboet.  
-**Lähde (vedos 1):** vanha k11 pysäkki.  
-**Kimalle:** sade ja kuulan hile hänen käsissään.
+### K02 · Pallo käsissä (KÄDET)
 
-**Koska** hän on yksin, hän kävelee pysäkille kuula kahdessa kädessä; teeman hyppy nostaa leuan valoon (1b), lopuke laskee katseen (1c). Bussia ei tule. 0:21 oboet avaavat kapean kirkkaan valon (lampun keila kirkastuu). **Siksi** hän nostaa kuulan ja ravistaa sitä: hän haluaa sinne, missä oli lämmintä.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 0:07,7 | `aksentti_B_002` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 0:09,4 | `korkea_pois_001` | korkea_pois | kiilto himmenee |
-| 0:10,0 | `parina_ehdokas_002` | parina_ehdokas | hento värinä valossa |
-| 0:10,9 | `korkea_sisaan_002` | korkea_sisaan | korkea valo syttyy: yksi kirkas hiutale valossa |
-| 0:13,8 | `aksentti_B_003` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 0:14,0 | `dim_aalto_001` | dim_aalto | sade harvenee, kuulan hile laskeutuu |
-| 0:16,5 | `tasanne_002` | tasanne | virtaus tasaisena, ei uutta tapahtumaa |
-| 0:19,6 | `aksentti_B_004` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 0:22,0 | `tempo_epavarma_002` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 0:22,4 | `aksentti_B_005` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 0:23,5 | `cresc_aalto_003` | cresc_aalto | sade tihenee, kuulan hile nousee |
-| 0:24,5 | `ritardando_001` | ritardando | hänen askeleensa hidastuvat pysäkin kohdalla: bussia ei tule |
-| 0:25,7 | `aksentti_A_002` | aksentti_A | raskas askel tai kuulan nykäys hänen käsissään; kuulan hile pöllähtää |
-| 0:25,9 | `dim_aalto_002` | dim_aalto | sade harvenee, kuulan hile laskeutuu |
-| 0:28,5 | `cresc_aalto_004` | cresc_aalto | koska kukaan ei tule, hän nostaa kuulan valoon ja keinuttaa sitä: hile nousee myrskyksi kuulan sisällä |
-| 0:29,0 | `korkea_askel_002` | korkea_askel | kanava: sade ja kuulan hile hänen käsissään-virran korkeus seuraa melodiaa |
-| 0:29,3 | `aksentti_B_006` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
+| 25,72 | `aksentti_A_002` | POV: kädet tulevat pallon ympärille | hahmo |
+| 25,91 | `dim_aalto_002` | Pallon talossa erottuvat palavat ikkunat, savu, kolme hahmoa ja tyhjä paikka | valo |
+| 27,75 | `harmonia_vaihto_006` | Pallo kallistuu, tasot liukuvat toistensa ohi | lasi |
+| 28,54 | `cresc_aalto_004` | Hän ravistaa kerran, lumi nousee pallossa. RAVISTUS 0,35 | hiutaleet |
+| 30,05 | `harmonia_vaihto_007` | Hihalle putoaa muutama hiutale, vaikka ulkona ei satanut | maailma |
+| 30,62 | `fermaatti_001` | Kamera lähtee kohti lasia | kamera |
+| 31,86 | `fraasi_alku_007` | Kamera menee lasin läpi jousien sisääntulolla | kamera |
 
-## K03 · 0:29,6–1:12,0 · X1 → T2 kuula 1: kesäharju
+Kanava: `ohjaus.taso` = hiutaleiden pyörteen nopeus pallossa.
 
-**Musiikki:** pääteema jousilla, valo kirkastuu (teema 2: luonnonlapsi hetken rauhassa).  
-**Lähde (vedos 1):** X1 k11 30,62–31,86; sitten vanha k03 (pyöräretki harjulla, Niko kehui) + kimalle (harju).  
-**Kimalle:** kultainen hile, koivun siemenet ja siitepöly.
+### K03 · Sisällä (PIHA ihanne)
 
-**Koska** hän ravisti kuulaa, kamera menee lasin läpi sen sisään. Kuulassa hän on sellainen kuin voisi olla: hän pyöräilee harjulla, kädet irti, ja huutaa ilosta; maa vastaa kaikuna. **Siksi** katsoja näkee, mitä hän kaipaa: paikan, joka vastaa hänelle.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 0:30,6 | `aksentti_B_007` | aksentti_B | X1: lasin ylitys (sama hetki kuin fermaatti_001) |
-| 0:30,6 | `dim_aalto_003` | dim_aalto | sade harvenee, kuulan hile laskeutuu |
-| 0:30,6 | `fermaatti_001` | fermaatti | X1: kamera kulkee lasin läpi kuulaan (Snellin ikkuna, peili, vesiviiva) |
-| 0:33,3 | `aksentti_B_008` | aksentti_B | puolikuva kasvoista saavutettu |
-| 0:33,7 | `dim_aalto_004` | dim_aalto | järvien viivat ja männyt rauhoittuvat (kanava) |
-| 0:34,2 | `tasanne_003` | tasanne | puolikuva, hidas lähestyminen; valo lämpenee kasvoilla |
-| 0:35,8 | `aksentti_B_009` | aksentti_B | männyt huojuvat (tuulivoima, kanava) |
-| 0:36,8 | `aksentti_B_010` | aksentti_B | männyt huojuvat (tuulivoima, kanava) |
-| 0:38,4 | `aksentti_B_011` | aksentti_B | männyt huojuvat (tuulivoima, kanava) |
-| 0:39,7 | `korkea_askel_003` | korkea_askel | valo lämpenee edelleen (paateema_1 -> jatko) |
-| 0:40,0 | `accelerando_002` | accelerando | ajomatkan kiihtyvyys (integroitu orkesteri_aanekkyys) |
-| 0:40,0 | `parina_ehdokas_003` | parina_ehdokas | hän tarttuu pyörään, pyörä nousee pystyyn |
-| 0:40,1 | `matala_askel_002` | matala_askel | hän nousee pyörälle (paateema_jatko_1) |
-| 0:40,6 | `cresc_aalto_005` | cresc_aalto | kamera vetäytyy ajokuvaan; vauhti kasvaa |
-| 0:40,6 | `cresc_kaari_002` | cresc_kaari | ajovauhti ja rungot ohi (integroitu kanava) |
-| 0:40,7 | `pintarytmi_tiheys_001` | pintarytmi_tiheys | poljinkierros (matkasta) |
-| 0:41,0 | `korkea_askel_004` | korkea_askel | ensimmäinen polkaisu alkaa |
-| 0:41,1 | `aksentti_A_003` | aksentti_A | ensimmäinen polkaisu: sora ropisee takarenkaasta |
-| 0:41,1 | `korkea_isku_ehdokas_002` | korkea_isku_ehdokas | sama hetki kuin sora |
-| 0:41,7 | `aksentti_B_012` | aksentti_B | rungot vilahtavat ohi lähitasoissa (matka) |
-| 0:41,8 | `tasanne_004` | tasanne | tasainen ajo metsässä; runkojen varjot juoksevat hänen ylitseen |
-| 0:42,0 | `aksentti_B_013` | aksentti_B | rungot ohi (matka) |
-| 0:44,3 | `aksentti_B_014` | aksentti_B | rungot ohi (matka) |
-| 0:44,5 | `aksentti_B_015` | aksentti_B | rungot ohi (matka) |
-| 0:48,6 | `aksentti_B_016` | aksentti_B | metsä aukeaa: metsän reuna ohittaa hänet, molemmat järvet näkyvät; kamera vetäytyy |
-| 0:48,8 | `aksentti_B_017` | aksentti_B | sama aukeaminen |
-| 0:50,0 | `aksentti_B_018` | aksentti_B | järvien kiilto (kanava) |
-| 0:50,7 | `korkea_isku_ehdokas_003` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
-| 0:52,5 | `aksentti_B_019` | aksentti_B | järvien kiilto (kanava) |
-| 0:53,0 | `dim_aalto_005` | dim_aalto | viivat lyhenevät (taso) |
-| 0:54,1 | `aksentti_B_020` | aksentti_B | männyt huojuvat (kanava) |
-| 0:57,0 | `aksentti_B_021` | aksentti_B | männyt huojuvat (kanava) |
-| 0:57,3 | `cresc_aalto_006` | cresc_aalto | ajovauhti kasvaa (integroitu kanava) |
-| 0:57,9 | `korkea_askel_005` | korkea_askel | kädet irti ohjaustangosta ja levälleen |
-| 0:57,9 | `pintarytmi_tiheys_002` | pintarytmi_tiheys | poljinkierros (matkasta) |
-| 0:58,2 | `aksentti_B_022` | aksentti_B | tukka ja takki tuulessa (kanava + vauhti) |
-| 0:59,0 | `tasanne_005` | tasanne | tasainen ajo kädet levällään |
-| 0:60,0 | `aksentti_B_023` | aksentti_B | ei omaa tapahtumaa (kanava) |
-| 1:01,0 | `tremolo_ehdokas_001` | tremolo_ehdokas | järvien väreily (kanava) |
-| 1:02,0 | `dim_aalto_006` | dim_aalto | jarrutus: kädet takaisin tangolle; kamera alkaa nousta |
-| 1:02,3 | `fermaatti_002` | fermaatti | hän pysähtyy näköalapaikalle; kamera nousee äärilaajaan |
-| 1:07,1 | `korkea_askel_006` | korkea_askel | äärilaaja: tyyni näköala, männyt ja viivat (kanava) |
-| 1:08,0 | `tasanne_006` | tasanne | äärilaaja näköala kahdelle järvelle |
-| 1:11,4 | `korkea_askel_007` | korkea_askel | tuuli männyissä (kanava) |
-| 1:11,8 | `aksentti_B_024` | aksentti_B | tuuli männyissä (kanava) |
+| 31,86 | `fraasi_alku_007` | Lumipyörre ympäröi kameran ja alkaa aueta | hiutaleet |
+| 33,74 | `dim_aalto_004` | Hän seisoo pihalla kultaisen valon reunalla ja katsoo ylös | hahmo |
+| 37,73 | `harmonia_vaihto_009` | Ensimmäinen pyyhkäisy nostaa lumen kaarena. RAVISTUS 0,35 | hiutaleet |
+| 41,06 | `aksentti_A_003` | Hän ottaa hiutaleen kämmenelle | hahmo |
+| 47,32 | `harmonia_vaihto_012` | Toinen pyyhkäisy, lumi kieppuu. RAVISTUS 0,45 | hiutaleet |
+| 57,32 | `cresc_aalto_006` | Kamera nousee | kamera |
+| 59,00 | `tasanne_005` | Koko pikkuruinen maailma näkyy: järvi, metsä, talo | maailma |
+| 62,34 | `fermaatti_002` | Lumi alkaa laskeutua | hiutaleet |
+| 68,00 | `tasanne_006` | Hän laskee katseensa ja näkee pöydän | hahmo |
+| 71,54 | `harmonia_vaihto_019` | Pöydän lamppu erottuu lämpimimpänä kohtana | valo |
+| 72,52 | `matala_pois_001` | Ajo hänen mukanaan pöytää kohti | kamera |
 
-## K04 · 1:12,0–1:28,9 · T2 kuula 1: harju tummuu
+Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden pyörre; `soitin.jouset_arco` = kultaisen valon lämpö.
 
-**Musiikki:** silta: sävellaji lähtee kotoa, matala isku 1:23, romahdus f→pp.  
-**Lähde (vedos 1):** vanha k03 jatkuu (pyöräily); EI junaa (vanha k04 ei käytössä).  
-**Kimalle:** kultainen hile, koivun siemenet ja siitepöly.
+### K04 · He eivät liiku (PIHA ihanne, pöytä)
 
-**Koska** ulkona maailma jatkuu, kaukainen rekka (matala isku) tärisyttää kuulaa: aurinko menee pilveen, hile harmaantuu, hän polkee kovempaa ja jarruttaa, ja koko hile jäätyy ilmaan. **Siksi** uni katkeaa ja leikataan ulos.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 1:12,5 | `matala_pois_001` | matala_pois | pohjan liike laantuu, valo harmaantuu |
-| 1:12,9 | `aksentti_B_025` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:13,5 | `aksentti_B_026` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:13,8 | `matala_askel_003` | matala_askel | kanava: pohjan virta raskaampi |
-| 1:13,8 | `cresc_aalto_007` | cresc_aalto | lämpöpylväs kääntyy pyörteeksi järven yllä; aurinko menee ohueen pilveen, hile menettää välähdyksensä |
-| 1:14,4 | `aksentti_B_027` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:16,8 | `tasanne_007` | tasanne | virtaus tasaisena, ei uutta tapahtumaa |
-| 1:16,8 | `aksentti_B_028` | aksentti_B | hän nostaa katseen taivaalle (pyörre) |
-| 1:18,1 | `aksentti_B_029` | aksentti_B | hiutaleet harmaina, yksi välähtää viimeisen kerran |
-| 1:18,8 | `ritardando_002` | ritardando | hän katsoo taivaalle ja näkee pyörteen |
-| 1:21,2 | `aksentti_B_030` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:21,7 | `cresc_aalto_008` | cresc_aalto | hän polkee kovempaa, etunoja |
-| 1:21,9 | `aksentti_B_031` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:22,5 | `matala_sisaan_002` | matala_sisaan | maa värähtää: pohjan kultainen hile nousee hieman |
-| 1:23,1 | `matala_askel_004` | matala_askel | kanava: pohjan virta raskaampi |
-| 1:23,1 | `aksentti_A_004` | aksentti_A | matala isku = kaukainen rekka ulkona: maa värähtää, järvien pinta ja hile värisevät |
-| 1:26,6 | `korkea_isku_ehdokas_004` | korkea_isku_ehdokas | yksi kirkas välähdys: kultainen hile kääntyy valoon |
-| 1:28,4 | `dim_aalto_007` | dim_aalto | hän jarruttaa ja seisoo pyörän vieressä; koko hile jäätyy ilmaan |
-| 1:28,4 | `aksentti_B_032` | aksentti_B | pieni liike: kultainen hile, koivun siemenet ja siitepöly kääntyy valoon yhdessä kohdassa |
-| 1:28,6 | `matala_askel_005` | matala_askel | kanava: pohjan virta raskaampi |
-| 1:28,8 | `korkea_askel_008` | korkea_askel | kanava: kultainen hile-virran korkeus seuraa melodiaa |
+| 72,52 | `matala_pois_001` | Hän kävelee pöydän luo | hahmo |
+| 73,84 | `cresc_aalto_007` | Kamera seuraa hänen takanaan | kamera |
+| 76,72 | `harmonia_vaihto_020` | Kolme hymyilevää hahmoa erottuu pöydässä | maailma |
+| 78,83 | `ritardando_002` | Lumi hidastuu; hahmojen hartioilla näkyy paksu kerros | hiutaleet |
+| 81,73 | `cresc_aalto_008` | Ajo lähikuvaan äidin kasvoista: maalatut silmät | kamera |
+| 83,09 | `aksentti_A_004` | Hän pysähtyy | hahmo |
+| 84,47 | `harmonia_vaihto_023` | Posliinin kiilto paljastaa hiushalkeaman | valo |
+| 87,10 | `harmonia_vaihto_024` | Lämmin valo haalistuu värittömäksi (avoin kvintti) | valo |
+| 88,36 | `dim_aalto_007` | Viimeiset hiutaleet hidastuvat | hiutaleet |
+| 88,94 | `pudotus_001` | Kaikki hiljenee, hiutaleet pysähtyvät | hiutaleet |
 
-## K05 · 1:28,9–1:55,4 · T1 penkki → X3 → T2 kuula 2: sauna kesäyönä
+Kanava: `ohjaus.taso` = hiutaleiden nopeus; `soitin.jouset_arco` = valon voimakkuus.
 
-**Musiikki:** sivuteema käyrätorvella (teema 3: oma hiljainen laulu), horjuu duurin ja mollin välillä.  
-**Lähde (vedos 1):** penkki-insertti k11 (katoksen penkki) 88,94–93,56; sitten vanha k05 (saunan ranta) + kimalle (kipinät).  
-**Kimalle:** kipinät ja tuhka.
+### K05 · Tyhjä paikka (PIHA ihanne, pöytä)
 
-**Koska** uni katkesi, hän laskee kuulan 1 penkille ja ottaa toisen. Saunan rannalla hän laulaa yksin ja katsoo pimeää vastarantaa. **Siksi** kun 8 sekunnin fermaatissa vastausta ei tule, odotus muuttuu levottomuudeksi.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 1:28,9 | `pudotus_001` | pudotus | leikkaus ulos penkille: hänen katseensa korkeus, kuula 1 sylissä, hile yhä ilmassa jäätyneenä; rekan valokeila pyyhkäisee penkin yli ja paljastaa kuulat 2 ja 3 |
-| 1:29,0 | `matala_pois_002` | matala_pois | pohjan liike laantuu |
-| 1:29,2 | `tauko_001` | tauko | täysi hiljaisuus: rekan valokeila liikkuu äänettä, penkki ja kuulat värähtävät jyrinästä |
-| 1:29,2 | `korkea_pois_002` | korkea_pois | kiilto himmenee |
-| 1:29,6 | `fermaatti_003` | fermaatti | hän laskee kuulan 1 penkille ja nostaa kuulan 2 (kasvot heijastuvat lasissa) |
-| 1:30,7 | `pizz_ehdokas_002` | pizz_ehdokas | yksi pisara putoaa lätäkköön: yksi rengas |
-| 1:31,0 | `tempo_epavarma_003` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 1:31,0 | `cresc_aalto_009` | cresc_aalto | yksi keinutusliike, kiihtyy torven sisääntuloon; kuulan 2 kipinät nousevat |
-| 1:31,6 | `pizz_ehdokas_003` | pizz_ehdokas | yksi pisara putoaa lätäkköön: yksi rengas |
-| 1:32,3 | `pizz_ehdokas_004` | pizz_ehdokas | yksi pisara putoaa lätäkköön: yksi rengas |
-| 1:33,6 | `fermaatti_004` | fermaatti | saunan ranta tyhjänä: sauna vasemmalla, nuotio oikealla, vastaranta pimeä |
-| 1:33,6 | `subito_f_001` | subito_f | X3: torven ensimmäinen sävel, lasin läpi saunan rantaan |
-| 1:33,7 | `aksentti_A_005` | aksentti_A | X3: lasin ylitys |
-| 1:39,6 | `dim_aalto_008` | dim_aalto | kamera pysähtyy lähikuvaan (eteneminen päättyy) |
-| 1:41,3 | `cresc_aalto_010` | cresc_aalto | tuuli ja vesi kasvavat (S.pehmea taso 0.6/2.5), kaislat taipuvat |
-| 1:41,4 | `pintarytmi_tiheys_003` | pintarytmi_tiheys | kanava: pinnan värinä seuraa tiheyttä |
-| 1:41,5 | `subito_f_002` | subito_f | LÄHIKUVA: hän laulaa torven mukana; fraasin lopussa leuka laskee ja silmät sulkeutuvat |
-| 1:41,6 | `aksentti_B_033` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 1:43,7 | `korkea_askel_009` | korkea_askel | kanavapohjainen: kiilto ja lumi/kaislat |
-| 1:44,9 | `aksentti_B_034` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 1:45,6 | `subito_p_001` | subito_p | virtaus laskee, kipinät kuiskaavat |
-| 1:46,0 | `tempo_epavarma_004` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 1:47,5 | `dim_aalto_009` | dim_aalto | tuuli ja vesi laantuvat, savu suoristuu |
-| 1:49,2 | `fermaatti_005` | fermaatti | viimeinen tavu venyy, höyry nousee kasvoilta |
-| 1:49,4 | `pizz_ehdokas_005` | pizz_ehdokas | PISARA -> rengas veteen |
-| 1:51,8 | `fermaatti_006` | fermaatti | hänen katseensa linjalta järven yli pimeälle vastarannalle: ei valoa, ei vastausta (8 s) |
-| 1:53,3 | `pizz_ehdokas_006` | pizz_ehdokas | PISARA -> rengas veteen |
+| 88,94 | `pudotus_001` | Kaikki hiljenee, hiutaleet pysähtyvät | hiutaleet |
+| 89,58 | `fermaatti_003` | Hiutaleet seisovat ilmassa | hiutaleet |
+| 91,05 | `cresc_aalto_009` | Hän istuu tyhjälle paikalle | hahmo |
+| 93,56 | `fermaatti_004` | Pöydän lamppu lämpenee torven mukana | valo |
+| 95,20 | `fraasi_alku_021` | Lähikuva hänestä pöydässä | kamera |
+| 97,97 | `fraasi_alku_022` | Hän kääntää päänsä isään; isä ei vastaa | hahmo |
+| 104,05 | `harmonia_vaihto_029` | Lunta laskeutuu hiljaa kaikkien neljän hartioille | hiutaleet |
+| 106,13 | `fraasi_alku_024` | Hän kääntyy äidin puoleen | hahmo |
+| 107,52 | `dim_aalto_009` | Lamppu himmenee: ei vastausta | valo |
+| 111,84 | `fermaatti_006` | Hän kääntyy siskoon ja ojentaa kätensä hitaasti | hahmo |
+| 118,99 | `cresc_aalto_011` | Kamera tiivistyy kahteen käteen | kamera |
+| 119,10 | `subito_f_003` | Kämmen koskee siskon kättä | hahmo |
+| 119,65 | `harmonia_vaihto_032` | Kuva pysyy kädessä, ei leikkausta | kamera |
 
-## K06 · 1:55,4–2:42,0 · T2 sauna → T1 penkki → X5
+Kanava: `soitin.kayratorvet` = lampun lämpö; `ohjaus.taso` = hiutaleiden laskeutumisnopeus.
 
-**Musiikki:** sivuteeman jatko: hiljaisuus ja +36 dB sointu (teema 4: kömpelö voima), viisi pasuunaiskua.  
-**Lähde (vedos 1):** vanha k06 (halkopaikka, pino) + kimalle; penkki-insertti k11 (katoksen penkki) 158,62–161,87.  
-**Kimalle:** kipinät ja tuhka.
+### K06 · Särkyy (PIHA ihanne → särkynyt)
 
-**Koska** kukaan ei vastaa, hän nousee levottomana ja koskettaa halkopinoa, ja koko pino sortuu: hänen voimansa rikkoo sen, mitä hän rakastaa. Hän katsoo kättään. Häpeä kääntyy uhmaksi: viidellä raskaalla askeleella (pasuunat) hän suoristuu. **Siksi** hän jättää rikotun kodin, laskee kuulan 2 ja ottaa kolmannen.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 1:55,7 | `pizz_ehdokas_007` | pizz_ehdokas | leikkaus rannalta halkopaikalle (ei korttia) |
-| 1:57,3 | `pizz_ehdokas_008` | pizz_ehdokas | kirves alkaa nousta (hiljaisuus) |
-| 1:58,8 | `pizz_ehdokas_009` | pizz_ehdokas | kirves pään yläpuolella |
-| 1:59,0 | `cresc_aalto_011` | cresc_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 1:59,0 | `accelerando_003` | accelerando | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 1:59,1 | `subito_f_003` | subito_f | mitattu hiljaisuus: kaikki kipinät pysähtyvät ilmaan |
-| 1:59,7 | `matala_sisaan_003` | matala_sisaan | kanava |
-| 1:59,7 | `matala_askel_006` | matala_askel | kanava |
-| 1:59,8 | `tasanne_008` | tasanne | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 1:59,8 | `korkea_askel_010` | korkea_askel | kanava |
-| 1:59,8 | `sisaantulo_001` | sisaantulo | sama hetki kuin aksentti_A_006 |
-| 1:59,8 | `sisaantulo_002` | sisaantulo | sama hetki kuin aksentti_A_006 |
-| 1:59,8 | `aksentti_A_006` | aksentti_A | levottomana hän koskettaa halkopinoa ja koko pino sortuu: hänen voimansa rikkoo; kipinät ja tuhka ryöppyävät |
-| 1:59,8 | `sisaantulo_003` | sisaantulo | sama hetki kuin aksentti_A_006 |
-| 1:59,8 | `sisaantulo_004` | sisaantulo | sama hetki kuin aksentti_A_006 |
-| 1:59,8 | `korkea_sisaan_003` | korkea_sisaan | sama hetki kuin aksentti_A_006 |
-| 2:01,2 | `subito_f_004` | subito_f | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:01,4 | `aksentti_A_007` | aksentti_A | viimeinen pölkky pysähtyy kivirinkiä vasten, nuotio sylkee kipinäpilven |
-| 2:01,4 | `korkea_isku_ehdokas_005` | korkea_isku_ehdokas | sama isku kuin aksentti_A_007 |
-| 2:01,5 | `matala_askel_007` | matala_askel | kanava |
-| 2:01,5 | `matala_pois_003` | matala_pois | kanava |
-| 2:02,2 | `dim_aalto_010` | dim_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:05,3 | `korkea_askel_011` | korkea_askel | kanava |
-| 2:05,4 | `fermaatti_007` | fermaatti | hän nostaa kämmenensä ja katsoo sitä: voima, jota hän ei ymmärrä |
-| 2:05,5 | `matala_askel_008` | matala_askel | kanava |
-| 2:09,2 | `tasanne_009` | tasanne | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:09,4 | `cresc_aalto_012` | cresc_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:09,6 | `aksentti_B_035` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:10,0 | `ritardando_003` | ritardando | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:11,0 | `aksentti_B_036` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:11,3 | `fermaatti_008` | fermaatti | ojentaa käden pinoon; pino alkaa kallistua |
-| 2:13,2 | `fermaatti_009` | fermaatti | pino kaatuu hitaasti (hiljainen) |
-| 2:13,9 | `matala_sisaan_004` | matala_sisaan | kanava |
-| 2:14,5 | `fermaatti_010` | fermaatti | kamera siirtyy veneelle |
-| 2:15,8 | `tasanne_010` | tasanne | veneessä soutamassa, kamera rinnalla veden tasalla |
-| 2:15,9 | `korkea_isku_ehdokas_006` | korkea_isku_ehdokas | kanava |
-| 2:15,9 | `korkea_askel_012` | korkea_askel | kanava |
-| 2:15,9 | `subito_f_005` | subito_f | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:16,0 | `aksentti_A_008` | aksentti_A | veto 1: hanka murtuu ja lentää |
-| 2:16,8 | `aksentti_B_037` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:18,0 | `aksentti_B_038` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:18,7 | `korkea_isku_ehdokas_007` | korkea_isku_ehdokas | kanava |
-| 2:18,9 | `aksentti_A_009` | aksentti_A | veto 2: lähiairo poikki, lapa lentää ja kelluu pois |
-| 2:19,5 | `aksentti_A_010` | aksentti_A | veto 3: kaukoairo poikki, pala hyppää veteen |
-| 2:20,0 | `korkea_isku_ehdokas_008` | korkea_isku_ehdokas | kanava |
-| 2:20,2 | `aksentti_A_011` | aksentti_A | veto 4: tuhto halkeaa, hän putoaa alemmas |
-| 2:21,6 | `aksentti_B_039` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:21,6 | `korkea_isku_ehdokas_009` | korkea_isku_ehdokas | kanava |
-| 2:22,3 | `aksentti_A_012` | aksentti_A | veto 5: laita antaa periksi, laudanpala ja roiske, vesi nousee veneeseen |
-| 2:23,2 | `aksentti_B_040` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:23,4 | `dim_aalto_011` | dim_aalto | kamera kelluvaan lapaan |
-| 2:25,1 | `aksentti_B_041` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:25,3 | `aksentti_B_042` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:25,8 | `aksentti_B_043` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:25,9 | `korkea_isku_ehdokas_010` | korkea_isku_ehdokas | kanava |
-| 2:26,0 | `aksentti_B_044` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:26,5 | `aksentti_B_045` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:26,8 | `korkea_askel_013` | korkea_askel | kanava |
-| 2:27,9 | `aksentti_B_046` | aksentti_B | hän on vedessä rannalla vetämässä venettä (kamera palaa) |
-| 2:28,4 | `cresc_aalto_013` | cresc_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:28,6 | `aksentti_B_047` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:28,8 | `pizz_ehdokas_010` | pizz_ehdokas | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:29,1 | `cresc_kaari_003` | cresc_kaari | laaja rantakuva: maihinveto, sitten liike runollistuu |
-| 2:29,4 | `aksentti_B_048` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:30,0 | `aksentti_B_049` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:30,1 | `aksentti_B_050` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:31,4 | `aksentti_B_051` | aksentti_B | vesi/kaislat (kanava orkesteri_aanekkyys) |
-| 2:33,0 | `accelerando_004` | accelerando | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:34,1 | `cresc_aalto_014` | cresc_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:34,3 | `korkea_askel_014` | korkea_askel | kanava |
-| 2:34,4 | `aksentti_A_013` | aksentti_A | hän pysähtyy ja katsoo ylös |
-| 2:35,1 | `aksentti_A_014` | aksentti_A | häpeä kääntyy uhmaksi: leuka nousee |
-| 2:36,0 | `dim_aalto_012` | dim_aalto | kanava orkesteri_aanekkyys: maan liike (vesi, tuuli) |
-| 2:37,1 | `korkea_askel_015` | korkea_askel | lähikuva: polvillaan, avoin kämmen, airon palat vierekkäin |
-| 2:41,4 | `aksentti_B_052` | aksentti_B | penkillä: hän keinuttaa kuulaa 3; lehdet nousevat lasissa |
+| 119,65 | `harmonia_vaihto_032` | Kuva pysyy kädessä | kamera |
+| 119,77 | `sisaantulo_001` | Sisko halkeaa ja hajoaa | maailma |
+| 119,78 | `aksentti_A_006` | Lumi räjähtää ylös koko maailmassa. RAVISTUS 1,0 | hiutaleet |
+| 125,44 | `fermaatti_007` | Hän astuu taaksepäin ja jää tuijottamaan käsiään | hahmo |
+| 136,04 | `aksentti_A_008` | Halkeama, askel 1: pöytä | maailma |
+| 139,48 | `aksentti_A_010` | Askel 2: isä ja äiti | maailma |
+| 143,23 | `aksentti_B_040` | Pasuunaisku 1: ensimmäinen ikkuna sammuu | valo |
+| 145,08 | `aksentti_B_041` | Isku 2: toinen ikkuna sammuu | valo |
+| 145,79 | `aksentti_B_043` | Isku 3: kolmas ikkuna sammuu | valo |
+| 146,54 | `aksentti_B_045` | Isku 4: neljäs ikkuna sammuu | valo |
+| 147,86 | `aksentti_B_046` | Isku 5: pöydän lamppu sammuu | valo |
+| 154,35 | `aksentti_A_013` | Halkeama, askel 3: maa ja talon seinä | maailma |
+| 155,12 | `aksentti_A_014` | Hän kääntyy ja lähtee nopein askelin mäkeä ylös | hahmo |
+| 161,87 | `harmonia_vaihto_039` | Kamera seuraa häntä pihalta mäelle | kamera |
 
-## K07 · 2:42,0–3:08,9 · T2 kuula 3: tunturi ruskassa (I1)
+Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden pyörre räjähdyksen jälkeen (inertia, laskeutuu 122–135 s).
 
-**Musiikki:** päätösryhmä, Fis-duuri, osan ensimmäinen huippu (teema 5: ylpeys).  
-**Lähde (vedos 1):** vanha k07 (tunturi, porot, huuto; Niko kehui huutoa) + kimalle (lehdet); kortti pois; I1 k11 penkki.  
-**Kimalle:** ruskan lehdet.
+### K07 · Voima (MÄKI)
 
-**Koska** hän on suoristunut, hän nousee tunturin laelle ja täyttää kuvan ensimmäistä kertaa. Hän huutaa ylpeyttään, ja huuto särkee kuulan lasin (insertti: hiusviiva). Aurinko katoaa pudotuksessa. **Siksi** hänen voimansa on ensimmäistä kertaa osunut lasiin.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 2:44,5 | `korkea_askel_016` | korkea_askel | kanava: ruskan lehdet-virran korkeus seuraa melodiaa |
-| 2:44,8 | `tasanne_011` | tasanne | nousu jatkuu: askel = integroitu orkesteri_aanekkyys |
-| 2:45,5 | `matala_askel_009` | matala_askel | kanava: tokan virta (integroitu orkesteri_aanekkyys) |
-| 2:48,3 | `aksentti_B_053` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 2:48,5 | `tremolo_ehdokas_002` | tremolo_ehdokas | kanava: tokan virta |
-| 2:51,7 | `aksentti_B_054` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 2:51,8 | `korkea_askel_017` | korkea_askel | kanava: hengitys (korkea) |
-| 2:52,6 | `aksentti_B_055` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 2:53,0 | `tasanne_ff_001` | tasanne_ff | hän astuu laen kalliolle ja seisoo vastavalossa |
-| 2:55,2 | `korkea_isku_ehdokas_011` | korkea_isku_ehdokas | kanava: tuuli (ei omaa iskua) |
-| 2:56,0 | `tremolo_ehdokas_003` | tremolo_ehdokas | kanava: tokan virta |
-| 2:57,2 | `dim_aalto_013` | dim_aalto | huuto (ylpeys): hän täyttää kuvan; insertti I1: kuulan 3 lasiin syntyy hiusviiva |
-| 2:57,8 | `aksentti_B_056` | aksentti_B | pieni liike: hile lasin läpi kääntyy valoon yhdessä kohdassa |
-| 3:00,6 | `aksentti_B_057` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 3:01,0 | `tasanne_012` | tasanne | nousu jatkuu: askel = integroitu orkesteri_aanekkyys |
-| 3:02,5 | `aksentti_B_058` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 3:03,9 | `aksentti_A_015` | aksentti_A | poro 1 pysähtyy ja nostaa päänsä häntä kohti |
-| 3:04,6 | `aksentti_A_016` | aksentti_A | poro 2 nostaa päänsä |
-| 3:05,3 | `aksentti_B_059` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 3:06,0 | `aksentti_B_060` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
-| 3:06,6 | `aksentti_A_017` | aksentti_A | poro 3 nostaa päänsä |
-| 3:07,3 | `aksentti_B_061` | aksentti_B | kanava: tuuli pensaissa ja tukassa (orkesteri_aanekkyys) |
+| 161,87 | `harmonia_vaihto_039` | Kamera nousee hänen kanssaan mäen laelle | kamera |
+| 163,61 | `harmonia_vaihto_040` | Alla näkyy koko pieni kaartuva maailma, pimeä talo pisteenä | maailma |
+| 164,75 | `tasanne_011` | Hän polkee jalkaa | hahmo |
+| 165,47 | `harmonia_vaihto_041` | Koko maailman lumi nousee ja kiertää häntä. RAVISTUS 0,7 | hiutaleet |
+| 169,69 | `harmonia_vaihto_042` | Revontulet syttyvät | valo |
+| 173,00 | `tasanne_ff_001` | Hän huutaa ylös | hahmo |
+| 177,15 | `dim_aalto_013` | Rengas leviää taivaalla kuin veden pinnalla: taivaalla on pinta | maailma |
+| 177,68 | `harmonia_vaihto_043` | Lumi alkaa hitaasti laskeutua | hiutaleet |
+| 181,00 | `tasanne_012` | Revontulet himmenevät portaittain | valo |
+| 183,92 | `aksentti_A_015` | Hän jää katsomaan rengasta | hahmo |
+| 188,91 | `pudotus_002` | Valo sammuu | valo |
 
-## K08 · 3:08,9–3:44,9 · T1 ravistuu → X7 → T0 hiljainen huone → X8
+Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden kierto; `soitin.jouset_arco` = revontulten liike.
 
-**Musiikki:** kehittelyn sauma: kymmenen subito-vaihtoa 35 s:ssa, fermaatti 3:42 (teema 6: mitä hänelle tehdään).  
-**Lähde (vedos 1):** vanha k08 (yö, puuskat = nykäykset; kortti pois) + kimalle (hopea, pisarat); huone.js 219,93–226,16.  
-**Kimalle:** hopeakimalle ja kelluvat pisarat.
+### K08 · Joku ravistaa (MÄKI)
 
-**Koska** hän huusi lasia vasten, maailma vastaa: hänen oma maailmansa nykii jokaisella subito-iskulla, ja lopulta sade pysähtyy ilmaan. Kamera nousee ja kulkee lasin läpi ulos: hänen maailmansa on kuula hiljaisen huoneen hyllyllä (fermaatti = pidätetty henki). **Siksi** katsoja tietää sen, mitä hän ei tiedä: häntäkin ravistetaan. Hän näkee vain horisontissa lämpimän valon.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 3:08,9 | `pudotus_002` | pudotus | aurinko katoaa, varjot häviävät yhtä aikaa, lehdet jäävät leijumaan pimeässä |
-| 3:09,0 | `fermaatti_011` | fermaatti | pito: tyven alkaa |
-| 3:09,2 | `korkea_askel_018` | korkea_askel | kanava: tähtien tuike (kirkas) |
-| 3:09,3 | `matala_askel_010` | matala_askel | rintama kulkee |
-| 3:09,3 | `tauko_002` | tauko | rintama kulkee (tyhjä hetki) |
-| 3:09,3 | `matala_pois_004` | matala_pois | rintama kulkee |
-| 3:09,3 | `korkea_pois_003` | korkea_pois | rintama kulkee |
-| 3:10,3 | `cresc_aalto_015` | cresc_aalto | kanava: tuuli voimistuu |
-| 3:10,5 | `korkea_isku_ehdokas_012` | korkea_isku_ehdokas | kanava: tähtien tuike |
-| 3:10,6 | `aksentti_A_018` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:10,6 | `korkea_askel_019` | korkea_askel | kanava: tähtien tuike (kirkas) |
-| 3:10,6 | `subito_f_006` | subito_f | hänen huutonsa saa vastauksen: hänen oma maailmansa nykäisee, sade kallistuu sivulle |
-| 3:11,5 | `tremolo_ehdokas_004` | tremolo_ehdokas | kanava: tuuli |
-| 3:13,3 | `korkea_sisaan_004` | korkea_sisaan | kanava: tähdet |
-| 3:13,4 | `subito_f_007` | subito_f | puuska 2: tukka lyö eteen (toinen suunta) |
-| 3:13,6 | `aksentti_A_019` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:14,1 | `dim_aalto_014` | dim_aalto | kanava: tuuli heikkenee |
-| 3:15,9 | `cresc_aalto_016` | cresc_aalto | kanava: tuuli voimistuu |
-| 3:16,1 | `subito_f_008` | subito_f | puuska 3: lumijuova irtoaa kivestä |
-| 3:16,2 | `pintarytmi_tiheys_004` | pintarytmi_tiheys | kanava: tuuli |
-| 3:16,3 | `aksentti_A_020` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:18,9 | `korkea_isku_ehdokas_013` | korkea_isku_ehdokas | kanava: tähtien tuike |
-| 3:19,1 | `aksentti_B_062` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:19,2 | `dim_aalto_015` | dim_aalto | kanava: tuuli heikkenee |
-| 3:20,9 | `korkea_pois_004` | korkea_pois | rintama kulkee |
-| 3:21,0 | `korkea_askel_020` | korkea_askel | kanava: tähtien tuike (kirkas) |
-| 3:21,5 | `aksentti_B_063` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:22,1 | `subito_p_002` | subito_p | sade pysähtyy ilmaan: hänen maailmansa on ravistunut |
-| 3:22,6 | `cresc_aalto_017` | cresc_aalto | kanava: tuuli voimistuu |
-| 3:22,8 | `subito_f_009` | subito_f | puuska 4: vaivaiskoivu taipuu, lehdet irti |
-| 3:22,8 | `aksentti_A_021` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:24,3 | `subito_f_010` | subito_f | puuska 5: askel horjahtaa (paino taakse) |
-| 3:24,3 | `aksentti_A_022` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:25,1 | `korkea_askel_021` | korkea_askel | kanava: tähtien tuike (kirkas) |
-| 3:25,2 | `aksentti_B_064` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:25,8 | `aksentti_B_065` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:25,8 | `pizz_ehdokas_011` | pizz_ehdokas | kanava: tuuli |
-| 3:26,5 | `korkea_sisaan_005` | korkea_sisaan | kanava: tähdet |
-| 3:26,5 | `aksentti_B_066` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:27,1 | `aksentti_B_067` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:27,8 | `aksentti_B_068` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:29,4 | `aksentti_B_069` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:29,5 | `subito_p_003` | subito_p | tyven: kuuntelee |
-| 3:29,5 | `dim_aalto_016` | dim_aalto | kanava: tuuli heikkenee |
-| 3:29,8 | `korkea_askel_022` | korkea_askel | kanava: tähtien tuike (kirkas) |
-| 3:30,7 | `aksentti_B_070` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:30,8 | `pizz_ehdokas_012` | pizz_ehdokas | kanava: tuuli |
-| 3:30,9 | `korkea_pois_005` | korkea_pois | rintama kulkee |
-| 3:31,3 | `aksentti_B_071` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:31,3 | `pizz_ehdokas_013` | pizz_ehdokas | kanava: tuuli |
-| 3:32,0 | `aksentti_B_072` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:32,1 | `pizz_ehdokas_014` | pizz_ehdokas | kanava: tuuli |
-| 3:32,1 | `aksentti_B_073` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:32,4 | `cresc_aalto_018` | cresc_aalto | kanava: tuuli voimistuu |
-| 3:32,6 | `subito_f_011` | subito_f | puuska 6: ruskanlehdet pyörteenä etualalla |
-| 3:32,6 | `pintarytmi_tiheys_005` | pintarytmi_tiheys | kanava: tuuli |
-| 3:32,7 | `aksentti_A_023` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:33,6 | `aksentti_B_074` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:34,2 | `aksentti_A_024` | aksentti_A | kanava: perustuuli (ei omaa iskua) |
-| 3:34,7 | `subito_p_004` | subito_p | tyven; lähikuva: katse olan yli auringon suuntaan |
-| 3:35,3 | `cresc_aalto_019` | cresc_aalto | kanava: tuuli voimistuu |
-| 3:37,0 | `aksentti_B_075` | aksentti_B | kanava: perustuuli puissa ja pensaissa |
-| 3:38,1 | `aksentti_B_076` | aksentti_B | pieni liike: hile lasin läpi kääntyy valoon yhdessä kohdassa |
-| 3:38,3 | `aksentti_B_077` | aksentti_B | pieni liike: hile lasin läpi kääntyy valoon yhdessä kohdassa |
-| 3:38,3 | `pizz_ehdokas_015` | pizz_ehdokas | yksi hiutale (hile lasin läpi) laskeutuu ja jää |
-| 3:39,5 | `aksentti_A_025` | aksentti_A | yhden elementin isku (hänen askeleensa tai yksi esine); hile lasin läpi pöllähtää kosketuskohdasta |
-| 3:39,7 | `dim_aalto_017` | dim_aalto | virtaus hidastuu, hile lasin läpi laskeutuu |
-| 3:39,9 | `subito_p_005` | subito_p | kaikki hidastuu kerralla, hile lasin läpi jää leijumaan |
-| 3:39,9 | `pudotus_003` | pudotus | valo putoaa kerralla (rakenteen raja) |
-| 3:40,0 | `tremolo_ehdokas_005` | tremolo_ehdokas | pallon sisällä leijuvat pisarat värisee paikallaan |
-| 3:42,5 | `korkea_askel_023` | korkea_askel | kanava: pallon sisällä leijuvat pisarat-virran korkeus seuraa melodiaa |
-| 3:42,5 | `fermaatti_012` | fermaatti | T0 hiljainen huone: pysäkkipallo hyllyllä, sisällä pisarat leijuvat; ravistaja ei näy |
-| 3:44,0 | `tempo_epavarma_005` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
+| 188,91 | `pudotus_002` | Valo sammuu | valo |
+| 189,29 | `tauko_002` | Lumi pysähtyy ilmaan, täysin tyyntä | hiutaleet |
+| 190,59 | `subito_f_006` | Koko maailma kallistuu, lumi lähtee. RAVISTUS 0,95 | hiutaleet |
+| 193,45 | `subito_f_007` | Pieni vastakallistus, hän hakee tasapainoa jaloilla (asento ei muutu) | maailma |
+| 199,21 | `dim_aalto_015` | Hän menee polvelle | hahmo |
+| 202,06 | `subito_p_002` | Lumi jää huojumaan ja vajoaa | hiutaleet |
+| 202,82 | `aksentti_A_021` | Uusi kallistus, lumi nousee. RAVISTUS 0,8 | hiutaleet |
+| 204,34 | `aksentti_A_022` | Maailma heilahtaa takaisin, talo ja puut perässä | maailma |
+| 209,47 | `dim_aalto_016` | Hän kuuntelee | hahmo |
+| 212,68 | `aksentti_A_023` | Lumi nousee pienemmin. RAVISTUS 0,5 | hiutaleet |
+| 219,47 | `aksentti_A_025` | Taivaan pinnan läpi näkyy valtavia epäteräviä sormia | lasi |
+| 219,92 | `subito_p_005` | Lumi pysähtyy huojumaan | hiutaleet |
+| 222,50 | `fermaatti_012` | Taivaalta katsovat kasvot: hänen omansa | lasi |
+| 224,87 | `cresc_kaari_004` | Kamera lähtee nousemaan hänen katseestaan taivaan läpi | kamera |
 
-## K09 · 3:44,9–4:28,0 · T1 ravistunut: tie ja metsä
+Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden pyörre (subito f nostaa, subito p jättää inertiaan).
 
-**Musiikki:** kaanon es-mollissa: teema pilkottuna, jäljitelmä; 4:06 jauhaa paikallaan.  
-**Lähde (vedos 1):** vanha k09 (yömetsä) + kimalle (hopea, pisarat).  
-**Kimalle:** hopeakimalle ja kelluvat pisarat.
+### K09 · Kaanon (KÄDET ja PIHA autio, sisäkkäin)
 
-**Koska** hän näki valon, hän lähtee kohti sitä. Joka askel toistuu kaikuna tahtia myöhemmin (kaanon). Musiikki jauhaa paikallaan, ja sama lamppu tulee vastaan kolmesti: valo ei lähene. **Siksi** hän jättää tien ja oikaisee metsän läpi.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 3:44,9 | `cresc_kaari_004` | cresc_kaari | pallon sisällä pisarat alkavat laskeutua (kaanonin ensimmäinen ääni); X8 sisään lasin läpi |
-| 3:45,0 | `cresc_aalto_020` | cresc_aalto | virtaus kiihtyy, pallon sisällä leijuvat pisarat tihenee, valo kirkastuu hieman |
-| 3:45,0 | `tremolo_ehdokas_006` | tremolo_ehdokas | pallon sisällä leijuvat pisarat värisee paikallaan |
-| 3:48,2 | `fermaatti_013` | fermaatti | hänen ensimmäinen askeleensa kohti horisontin valoa |
-| 3:48,3 | `aksentti_B_078` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 3:48,8 | `dim_aalto_018` | dim_aalto | kanava: kävely hidastuu |
-| 3:51,6 | `korkea_askel_024` | korkea_askel | kanava: keilan kirkkaus (korkea) |
-| 3:53,3 | `fermaatti_014` | fermaatti | pysähtyy; keila hiipuu ja palaa |
-| 3:53,8 | `cresc_aalto_021` | cresc_aalto | kanava: kävely ja naavan heilunta (orkesteri_aanekkyys) |
-| 3:54,0 | `aksentti_B_079` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 3:57,2 | `fermaatti_015` | fermaatti | pysähtyy; keila hiipuu ja palaa |
-| 3:57,8 | `cresc_aalto_022` | cresc_aalto | kanava: kävely ja naavan heilunta (orkesteri_aanekkyys) |
-| 3:59,1 | `korkea_askel_025` | korkea_askel | kanava: keilan kirkkaus (korkea) |
-| 4:03,0 | `cresc_aalto_023` | cresc_aalto | kanava: kävely ja naavan heilunta (orkesteri_aanekkyys) |
-| 4:03,4 | `aksentti_B_080` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:04,2 | `aksentti_B_081` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:04,6 | `aksentti_B_082` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:04,7 | `pizz_ehdokas_016` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:05,3 | `pintarytmi_tiheys_006` | pintarytmi_tiheys | kanava: kävely |
-| 4:06,0 | `matala_sisaan_005` | matala_sisaan | kanava: kävely |
-| 4:06,1 | `matala_askel_011` | matala_askel | kanava: kävely |
-| 4:06,1 | `aksentti_B_083` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:07,2 | `korkea_sisaan_006` | korkea_sisaan | kanava: keilan kirkkaus (korkea) |
-| 4:09,5 | `aksentti_B_084` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:09,7 | `dim_aalto_019` | dim_aalto | kanava: kävely hidastuu |
-| 4:10,7 | `aksentti_B_085` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:11,3 | `aksentti_B_086` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:12,8 | `korkea_pois_006` | korkea_pois | kanava: keilan kirkkaus (korkea) |
-| 4:13,2 | `pizz_ehdokas_017` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:13,3 | `pizz_ehdokas_018` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:13,5 | `korkea_askel_026` | korkea_askel | kanava: keilan kirkkaus (korkea) |
-| 4:14,0 | `matala_askel_012` | matala_askel | kanava: kävely |
-| 4:14,0 | `matala_pois_005` | matala_pois | kanava: kävely |
-| 4:15,3 | `fermaatti_016` | fermaatti | pysähtyy; keila hiipuu ja palaa; puolikuva kasvoista lampun kajossa |
-| 4:15,5 | `tremolo_ehdokas_007` | tremolo_ehdokas | kanava: naavan heilunta |
-| 4:16,4 | `cresc_aalto_024` | cresc_aalto | kanava: kävely ja naavan heilunta (orkesteri_aanekkyys) |
-| 4:17,7 | `matala_askel_013` | matala_askel | kanava: kävely |
-| 4:17,8 | `aksentti_B_087` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:18,0 | `matala_sisaan_006` | matala_sisaan | kanava: kävely |
-| 4:18,3 | `korkea_askel_027` | korkea_askel | kanava: keilan kirkkaus (korkea) |
-| 4:19,0 | `pizz_ehdokas_019` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:19,1 | `aksentti_A_026` | aksentti_A | koska tie ei vie valoon, hän astuu tieltä metsään |
-| 4:19,8 | `korkea_sisaan_007` | korkea_sisaan | kanava: keilan kirkkaus (korkea) |
-| 4:21,4 | `dim_aalto_020` | dim_aalto | kanava: kävely hidastuu |
-| 4:21,6 | `korkea_pois_007` | korkea_pois | kanava: keilan kirkkaus (korkea) |
-| 4:22,3 | `aksentti_B_088` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:23,0 | `aksentti_B_089` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:23,5 | `pizz_ehdokas_020` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:23,6 | `aksentti_B_090` | aksentti_B | kävely loppuu kaatuneen rungon eteen, tarttuu siihen; keila laskee runkoon |
-| 4:24,3 | `aksentti_B_091` | aksentti_B | ote rungosta (kädet rungolla), jännite kasvaa |
-| 4:24,5 | `tremolo_ehdokas_008` | tremolo_ehdokas | kanava: naavan heilunta |
-| 4:24,9 | `aksentti_A_027` | aksentti_A | toinen raskas askel metsään |
-| 4:24,9 | `pizz_ehdokas_021` | pizz_ehdokas | kanava: pöly keilassa |
-| 4:25,0 | `tempo_epavarma_006` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 4:25,2 | `korkea_askel_028` | korkea_askel | kanava: keilan kirkkaus (korkea) |
-| 4:25,6 | `fermaatti_017` | fermaatti | päästää irti: palat putoavat (0.7 s) |
-| 4:25,7 | `matala_pois_006` | matala_pois | kanava: kävely |
-| 4:25,7 | `matala_askel_014` | matala_askel | kanava: kävely |
-| 4:26,9 | `aksentti_B_092` | aksentti_B | keila kääntyy seuraavaan runkoon (pieni käänne) |
-| 4:27,2 | `fermaatti_018` | fermaatti | kädet laskeutuvat, seisoo |
+| 224,87 | `cresc_kaari_004` | Taso 1: kamera tulee taivaan läpi ulos; kädet ja pallo, jossa hän on mäellä | kamera |
+| 225,61 | `taso_askel_062` | Uloimman tason hahmo nostaa päänsä; sama ele kulkee viiveellä jokaiseen tasoon | hahmo |
+| 228,16 | `fraasi_alku_050` | Taso 2: hän istuu portaalla ja katsoo palloa | kamera |
+| 233,70 | `fraasi_alku_051` | Taso 3 | kamera |
+| 237,80 | `fraasi_alku_052` | Taso 4 | kamera |
+| 243,00 | `fraasi_alku_053` | Taso 5 | kamera |
+| 248,87 | `fraasi_alku_054` | Taso 6 | kamera |
+| 249,72 | `dim_aalto_019` | Hiutaleet jäävät kiertämään samaa rataa: jauhaa paikallaan | hiutaleet |
+| 256,43 | `fraasi_alku_056` | Taso 7, viimeinen; tästä eteenpäin samat tasot toistuvat muuttumatta | kamera |
+| 259,08 | `aksentti_A_026` | Hän painaa kämmenen lasiin ja pysäyttää loitontumisen | hahmo |
+| 264,92 | `aksentti_A_027` | Kamera jää uloimpaan tasoon hänen kasvoihinsa | kamera |
+| 267,98 | `cresc_kaari_005` | Hänen edessään erottuu lasin pinta | lasi |
 
-## K10 · 4:28,0–5:02,2 · T1 ravistunut: suo
+Kanava: `soitin.puupuhaltimet` = lampun välke joka tasolla samalla viiveellä; `ohjaus.taso` = loitontumisen nopeus.
 
-**Musiikki:** kaanon Fis-urkupisteellä: ylpeyden sävel on nyt molli.  
-**Lähde (vedos 1):** vanha k10 (pitkospuut, peilikuva; Niko: toimii) + kimalle.  
-**Kimalle:** hopeakimalle ja kelluvat pisarat.
+### K10 · Kämmen kämmentä vasten (lasi)
 
-**Koska** hän oikaisi, hän joutuu suolle. Pitkospuut painuvat joka fermaatissa, mutta hän pysyy pystyssä. **Siksi** hän pääsee yli, mutta suon takana on sama asfaltti.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 4:28,0 | `cresc_aalto_025` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 4:28,0 | `cresc_kaari_005` | cresc_kaari | suo alkaa (ei korttireunusta): eteneminen-integraali käynnistyy |
-| 4:28,1 | `pintarytmi_tiheys_007` | pintarytmi_tiheys | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 4:28,2 | `aksentti_B_093` | aksentti_B | kamera nousee kuusten latvojen ohi suolle |
-| 4:30,7 | `fermaatti_019` | fermaatti | seisoo liikkumatta, katse lankussa |
-| 4:30,7 | `subito_f_012` | subito_f | lankku 1 halkeaa, musta vesi nousee raosta, horjahdus taakse |
-| 4:30,7 | `korkea_askel_029` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:30,8 | `aksentti_A_028` | aksentti_A | (sama isku kuin subito_f_012: lankku 1) |
-| 4:31,1 | `matala_askel_015` | matala_askel | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:31,9 | `subito_f_013` | subito_f | lankku 2 keikahtaa pituusakselilla, vesi nousee, horjahdus eteen |
-| 4:32,0 | `aksentti_A_029` | aksentti_A | (sama isku kuin subito_f_013: lankku 2) |
-| 4:32,3 | `korkea_sisaan_008` | korkea_sisaan | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:33,1 | `matala_sisaan_007` | matala_sisaan | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:34,4 | `aksentti_B_094` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:34,6 | `dim_aalto_021` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 4:35,6 | `fermaatti_020` | fermaatti | seisoo liikkumatta, kädet levällään |
-| 4:35,8 | `subito_p_006` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
-| 4:36,4 | `cresc_aalto_026` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 4:36,5 | `subito_f_014` | subito_f | lankku 3 uppoaa, vesi kannen yli; kamera alkaa ajaa puolikuvaan |
-| 4:37,0 | `aksentti_B_095` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:37,0 | `tasanne_013` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 4:38,4 | `matala_pois_007` | matala_pois | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:38,7 | `aksentti_B_096` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:40,2 | `aksentti_B_097` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:40,5 | `fermaatti_021` | fermaatti | PUOLIKUVA kasvoista, seisoo ja kuuntelee |
-| 4:40,8 | `aksentti_B_098` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:41,4 | `matala_sisaan_008` | matala_sisaan | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:41,8 | `korkea_isku_ehdokas_014` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:42,1 | `dim_aalto_022` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 4:42,9 | `fermaatti_022` | fermaatti | puolikuva; loppuessa kamera laskee lankkujen tasalle |
-| 4:43,0 | `ritardando_004` | ritardando | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 4:44,2 | `cresc_aalto_027` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 4:45,5 | `aksentti_B_099` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:46,6 | `subito_f_015` | subito_f | lankku 4 ponnahtaa (kaukopää ylös), horjahdus taakse |
-| 4:46,6 | `korkea_askel_030` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:46,8 | `aksentti_A_030` | aksentti_A | (sama isku kuin subito_f_015: lankku 4) |
-| 4:48,1 | `aksentti_B_100` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:49,2 | `dim_aalto_023` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 4:49,3 | `korkea_askel_031` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:49,7 | `matala_pois_008` | matala_pois | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:50,5 | `korkea_pois_008` | korkea_pois | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:51,0 | `tasanne_014` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 4:51,8 | `korkea_sisaan_009` | korkea_sisaan | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:51,8 | `korkea_askel_032` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:53,8 | `matala_sisaan_009` | matala_sisaan | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:54,3 | `aksentti_B_101` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:54,5 | `aksentti_B_102` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:54,7 | `dim_aalto_024` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 4:56,3 | `korkea_askel_033` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:56,3 | `matala_pois_009` | matala_pois | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:56,4 | `subito_p_007` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
-| 4:56,6 | `korkea_pois_009` | korkea_pois | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:56,6 | `fermaatti_023` | fermaatti | seisoo liikkumatta, kuuntelee kantaako seuraava |
-| 4:57,1 | `cresc_aalto_028` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 4:57,4 | `subito_f_016` | subito_f | lankku 5 katkeaa keskeltä V:ksi, vesi nousee |
-| 4:57,7 | `aksentti_A_031` | aksentti_A | (sama isku kuin subito_f_016: lankku 5) |
-| 4:57,8 | `matala_askel_016` | matala_askel | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:57,9 | `korkea_sisaan_010` | korkea_sisaan | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:57,9 | `matala_sisaan_010` | matala_sisaan | orkesterikanava: maan liike (vesi, tuuli) |
-| 4:58,2 | `aksentti_B_103` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:58,2 | `korkea_askel_034` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 4:58,9 | `aksentti_B_104` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 4:59,4 | `aksentti_B_105` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:00,0 | `accelerando_005` | accelerando | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 5:01,4 | `aksentti_B_106` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:01,7 | `korkea_isku_ehdokas_015` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:01,7 | `subito_f_017` | subito_f | lankku 6 irtoaa ja lähtee kellumaan |
-| 5:01,8 | `aksentti_A_032` | aksentti_A | raskas askel asfaltille: suo päättyy tiehen |
+| 267,98 | `cresc_kaari_005` | Lähikuva lasiin, sisältä ja ulkoa yhtä aikaa | kamera |
+| 270,68 | `fermaatti_019` | Sisältä nousee pieni kämmen lasiin | hahmo |
+| 270,69 | `subito_f_012` | Lumi pöllähtää kämmenen ympärillä. RAVISTUS 0,3 | hiutaleet |
+| 275,62 | `fermaatti_020` | Ulkoa laskeutuu valtava kämmen samaan kohtaan | lasi |
+| 280,50 | `fermaatti_021` | Pieni kämmen painaa | hahmo |
+| 282,92 | `fermaatti_022` | Suuri kämmen painaa vastaan | lasi |
+| 284,21 | `cresc_aalto_027` | Kämmenten väliin syttyy valo | valo |
+| 291,00 | `tasanne_014` | Lasi soi: väre leviää kosketuskohdasta | lasi |
+| 291,79 | `korkea_sisaan_009` | Valo kasvaa | valo |
+| 296,64 | `fermaatti_023` | Suuri kämmen nojaa koko painollaan | lasi |
+| 297,10 | `cresc_aalto_028` | Lumi pyörii lasia vasten, lasi ei anna periksi. RAVISTUS 0,6 | hiutaleet |
+| 301,83 | `aksentti_A_032` | Pieni käsi luiskahtaa | hahmo |
+| 302,24 | `dim_aalto_025` | Katse putoaa alas: jää | kamera |
 
-## K11 · 5:02,2–5:28,9 · T1 ravistunut: pysäkki (silmukka)
+Kanava: `ohjaus.orkesteri_aanekkyys` = kämmenten välisen valon kirkkaus; Fis-urkupiste (`melodia.urkupiste`) = lasin paino.
 
-**Musiikki:** pääteema hitaana pianissimona c-mollissa (sankari ja näkijä).  
-**Lähde (vedos 1):** vanha k11 (pysäkki v5, lampun kartio) + kimalle; kortti pois, kuulat penkillä.  
-**Kimalle:** hopeakimalle ja kelluvat pisarat.
+### K11 · Jää (JÄÄ)
 
-**Koska** asfaltti vei takaisin, hän on samalla pysäkillä kuin alussa: hän on kiertänyt ympyrän. Hän katsoo kuulia, auto ajaa ohi, hän istuu ja nousee. **Siksi** jäljellä on vain yksi suunta: järvi.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 5:02,2 | `dim_aalto_025` | dim_aalto | sama pysäkki (k11), sama kuva kuin alussa: hän on kiertänyt ympyrän (ei reunusta) |
-| 5:02,6 | `matala_askel_017` | matala_askel | kamera menee sisään, pitkä polttoväli häneen kävellessä |
-| 5:03,0 | `subito_p_008` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
-| 5:03,0 | `subito_p_009` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
-| 5:03,3 | `korkea_askel_035` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 5:03,6 | `matala_pois_010` | matala_pois | orkesterikanava: maan liike (vesi, tuuli) |
-| 5:03,8 | `korkea_pois_010` | korkea_pois | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 5:04,2 | `cresc_aalto_029` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 5:04,7 | `aksentti_B_107` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:04,8 | `tasanne_015` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 5:05,0 | `korkea_sisaan_011` | korkea_sisaan | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 5:06,0 | `tremolo_ehdokas_009` | tremolo_ehdokas | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 5:07,5 | `cresc_kaari_006` | cresc_kaari | kamera vetäytyy: tila kasvaa valtavaksi |
-| 5:08,0 | `ritardando_005` | ritardando | askel hidastuu, hän istuu katokseen; kamera ajaa lähikuvaan |
-| 5:09,1 | `cresc_aalto_030` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 5:09,5 | `aksentti_B_108` | aksentti_B | hän katsoo penkin kuulia lampun valossa |
-| 5:10,5 | `tasanne_016` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 5:11,6 | `matala_askel_018` | matala_askel | LÄHIKUVA: kasvot, leuka tiukkana |
-| 5:11,7 | `aksentti_B_109` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:12,0 | `matala_sisaan_011` | matala_sisaan | kamera väljenee keskikuvaan (bussi tulossa) |
-| 5:13,8 | `aksentti_A_033` | aksentti_A | matala isku: auto ajaa kameran ja hänen välistä; jokainen hiutale välähtää valokiilassa |
-| 5:15,0 | `aksentti_B_110` | aksentti_B | katse laskee kuulista |
-| 5:17,0 | `dim_aalto_026` | dim_aalto | hän istuu kuulien viereen, nousee ja lähtee ainoaan suuntaan, jota ei ole yrittänyt: järvelle |
-| 5:20,5 | `aksentti_B_111` | aksentti_B | kävelee tietä pois, ei käänny; kamera vetäytyy laajaksi |
-| 5:23,4 | `cresc_aalto_031` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 5:24,2 | `tasanne_017` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 5:25,9 | `matala_pois_011` | matala_pois | orkesterikanava: maan liike (vesi, tuuli) |
+| 302,24 | `dim_aalto_025` | Näkymä suoraan ylhäältä: musta kirkas jää | kamera |
+| 303,00 | `subito_p_008` | Lunta jää makaamaan jäälle, ilma pysähtyy | hiutaleet |
+| 304,18 | `cresc_aalto_029` | Jäähän jäätyneet pienet pallot ajautuvat kolmen ryhmissä eri syvyyksillä | maailma |
+| 307,47 | `cresc_kaari_006` | Hän polvistuu | hahmo |
+| 309,08 | `cresc_aalto_030` | Syvältä alkaa näkyä vihreänkultainen valo | valo |
+| 311,75 | `harmonia_vaihto_072` | Hänen pyyhkäisynsä siirtää lumen syrjään | hiutaleet |
+| 313,79 | `aksentti_A_033` | Alhaalla joku liikkuu: kesä, sama talo | maailma |
+| 318,02 | `harmonia_vaihto_075` | Hän laskee kämmenen jäälle | hahmo |
+| 323,35 | `cresc_aalto_031` | Kamera laskeutuu lähemmäs jäätä | kamera |
+| 328,92 | `matala_sisaan_012` | Alhaalta lankeaa lämmin valo hänen kasvoihinsa | valo |
 
-## K12 · 5:28,9–6:28,0 · T1 ravistunut: järvi → X9 → T0
+Kanava: `soitin.rytmi_trioli` = kuplien sykäykset; `ohjaus.taso` = alhaalla näkyvän valon voimakkuus.
 
-**Musiikki:** C:n dominantti, 46 tahdin G-urkupiste, kehittelyn suurin jännite; laskevat juoksutukset = siivet.  
-**Lähde (vedos 1):** vanha k12 (joutsenet; Niko: upea) + kimalle; huone.js 385,68–.  
-**Kimalle:** hopeakimalle ja kelluvat pisarat.
+### K12 · Hän lyö jäätä (JÄÄ)
 
-**Koska** järvi on viimeinen suunta, hän menee rantaan. Joutsenet nousevat ja lentävät kohti valoa; hän juoksee perässä, ja seitsemäs nousee hänen edestään (kamera lentää sen mukana). Joutsen lyö lasiin: ulkoa nähtynä pallo keinahtaa hyllyllä. **Siksi** rajan läpi ei pääse lentämälläkään, ja ravistus loppuu.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 5:28,9 | `matala_sisaan_012` | matala_sisaan | leikkaus järvelle (ei reunusta) |
-| 5:29,4 | `aksentti_B_112` | aksentti_B | kamera menee sisään, matalalla hänen perässään |
-| 5:32,0 | `tasanne_018` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 5:34,3 | `aksentti_B_113` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:36,9 | `dim_aalto_027` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 5:40,7 | `aksentti_B_114` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:41,5 | `tasanne_019` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 5:42,6 | `cresc_aalto_032` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 5:43,4 | `aksentti_B_115` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:46,1 | `aksentti_B_116` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:48,0 | `accelerando_006` | accelerando | joutsenet alkavat juosta veden pintaa; hän juoksee kädet levällään |
-| 5:53,4 | `aksentti_B_117` | aksentti_B | parvi 1 nousee |
-| 5:55,3 | `korkea_askel_036` | korkea_askel | kamera ajaa puolikuvaan |
-| 5:55,3 | `aksentti_B_118` | aksentti_B | parvi 2 nousee |
-| 5:56,5 | `aksentti_B_119` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 5:57,3 | `aksentti_B_120` | aksentti_B | parvi 3 nousee |
-| 5:57,4 | `dim_aalto_028` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 5:57,7 | `fermaatti_024` | fermaatti | PUOLIKUVA ylöspäin katsoen, parvi menee yli |
-| 5:58,1 | `korkea_askel_037` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:00,1 | `aksentti_B_121` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:00,6 | `cresc_aalto_033` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 6:00,8 | `aksentti_B_122` | aksentti_B | parvi 4 nousee |
-| 6:02,6 | `sisaantulo_005` | sisaantulo | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 6:02,6 | `korkea_askel_038` | korkea_askel | parvi 5 nousee |
-| 6:02,6 | `korkea_isku_ehdokas_016` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:03,7 | `aksentti_B_123` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:04,8 | `aksentti_B_124` | aksentti_B | parvi 6 nousee |
-| 6:04,9 | `dim_aalto_029` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 6:05,3 | `korkea_askel_039` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:05,4 | `subito_p_010` | subito_p | tuuli ja vesi tyyntyvät (orkesterikanava) |
-| 6:06,2 | `matala_askel_019` | matala_askel | orkesterikanava: maan liike (vesi, tuuli) |
-| 6:06,8 | `cresc_aalto_034` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 6:08,2 | `pintarytmi_tiheys_008` | pintarytmi_tiheys | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 6:09,9 | `aksentti_B_125` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:10,6 | `matala_askel_020` | matala_askel | parvi 7 nousee |
-| 6:11,2 | `korkea_askel_040` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:12,8 | `tasanne_ff_002` | tasanne_ff | kamera laajassa kuvassa; viimeiset viisi lammella |
-| 6:12,8 | `aksentti_B_126` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:13,4 | `aksentti_B_127` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:13,4 | `korkea_isku_ehdokas_017` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:14,7 | `subito_f_018` | subito_f | tuuli voimistuu (orkesterikanava) |
-| 6:14,9 | `aksentti_A_034` | aksentti_A | seitsemäs joutsen nousee hänen edestään; kamera lentää sen mukana (hänen halunsa) |
-| 6:15,4 | `fermaatti_025` | fermaatti | pysähtyy, kuuntelee |
-| 6:16,2 | `dim_aalto_030` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 6:16,2 | `dim_kaari_001` | dim_kaari | orkesterikanava tyyntyy |
-| 6:17,2 | `fermaatti_026` | fermaatti | pysähtyy, kuuntelee |
-| 6:17,4 | `aksentti_A_035` | aksentti_A | joutsen 2 nousee, roiske |
-| 6:17,4 | `korkea_isku_ehdokas_018` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:18,6 | `korkea_isku_ehdokas_019` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:18,7 | `aksentti_A_036` | aksentti_A | joutsen 3 nousee, roiske |
-| 6:21,1 | `korkea_isku_ehdokas_020` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:22,0 | `tempo_epavarma_007` | tempo_epavarma | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 6:22,1 | `aksentti_A_037` | aksentti_A | joutsen 4 nousee, roiske |
-| 6:22,2 | `korkea_isku_ehdokas_021` | korkea_isku_ehdokas | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:24,5 | `aksentti_B_128` | aksentti_B | orkesterikanava: tuuli, sara ja vesi (ei omaa iskua) |
-| 6:25,4 | `cresc_aalto_035` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 6:25,7 | `aksentti_A_038` | aksentti_A | joutsen kääntyy kohti valoa; leikkaus T0: pallo esineenä, joutsen lentää pallon sisällä |
-| 6:25,7 | `korkea_isku_ehdokas_022` | korkea_isku_ehdokas | yksi kirkas välähdys: pallon sisällä leijuvat pisarat kääntyy valoon |
-| 6:28,0 | `korkea_askel_041` | korkea_askel | kanava: pallon sisällä leijuvat pisarat-virran korkeus seuraa melodiaa |
+| 328,92 | `matala_sisaan_012` | Lämmin valo jään alta jää hänen kasvoilleen | valo |
+| 334,26 | `aksentti_B_113` | Hän nousee seisomaan | hahmo |
+| 342,65 | `cresc_aalto_032` | Hän polkee jäätä, ensimmäinen kerta | hahmo |
+| 343,42 | `aksentti_B_115` | Halkeama, taso 1 | maailma |
+| 348,00 | `accelerando_006` | Kamera lähestyy jäätä | kamera |
+| 353,41 | `aksentti_B_117` | Hän polkee uudelleen | hahmo |
+| 355,32 | `aksentti_B_118` | Halkeama, taso 2 | maailma |
+| 360,63 | `cresc_aalto_033` | Kuplat tärisevät | maailma |
+| 363,75 | `aksentti_B_123` | Hän polkee lujemmin | hahmo |
+| 366,78 | `cresc_aalto_034` | Valo alhaalta voimistuu | valo |
+| 372,75 | `tasanne_ff_002` | Hän polvistuu ja lyö kämmenen jäähän | hahmo |
+| 374,72 | `subito_f_018` | Lumi pöllähtää jäältä. RAVISTUS 0,8 | hiutaleet |
+| 374,89 | `aksentti_A_034` | Jää aukeaa | maailma |
 
-## K13 · 6:28,0–6:55,1 · T0 → X10 → T1 asettunut: järvi
+Kanava: `ohjaus.orkesteri_aanekkyys` = alhaalta tulevan valon nousu ja lumen kierto jäällä; G-urkupiste (`melodia.urkupiste`) = halkeamien hehku.
 
-**Musiikki:** E-duurisointu pizzicatoin, pääteema duurissa (teema 7: Sibeliuksen alkuperäinen onnellinen idea).  
-**Lähde (vedos 1):** huone.js –393,1; sitten vanha k13 (ensilumi, hiutale kämmenelle) + asettuva hile; kortti pois.  
-**Kimalle:** asettuva hile ja ensilumi.
+### K13 · Uppoaa (SYVYYS)
 
-**Koska** ravistus loppui, kaikki asettuu ensimmäistä kertaa. Ensilunta: jokainen pizzicato on hiutale. Hän lakkaa yrittämästä, ja hiutale jää kämmenelle. **Siksi** näemme sen, mitä hän olisi voinut olla, mutta musiikki jatkaa nousuaan alla.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 6:28,0 | `aksentti_A_039` | aksentti_A | R8: joutsen lyö pallon sisäpintaan; hylly tärähtää, pallo keinahtaa jalustallaan, lasi kestää |
-| 6:28,0 | `korkea_isku_ehdokas_023` | korkea_isku_ehdokas | yksi kirkas välähdys: pallon sisällä leijuvat pisarat kääntyy valoon |
-| 6:28,1 | `fermaatti_027` | fermaatti | ravistus loppuu ensimmäistä kertaa: kaikki hidastuu ja asettuu; X10 sisään |
-| 6:29,3 | `korkea_askel_042` | korkea_askel | kanava: pallon sisällä leijuvat pisarat-virran korkeus seuraa melodiaa |
-| 6:29,5 | `parina_ehdokas_004` | parina_ehdokas | hento värinä valossa |
-| 6:33,6 | `korkea_pois_011` | korkea_pois | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:36,5 | `tasanne_020` | tasanne | kämmen ojennettu; kamera ajaa lähikuvaan |
-| 6:38,2 | `fermaatti_028` | fermaatti | LÄHIKUVA: hän nostaa kämmenen; hiutale laskeutuu ja jää (mitä hän olisi voinut olla) |
-| 6:38,9 | `aksentti_B_129` | aksentti_B | hiutale osuu veteen renkaaksi (pizzicato) |
-| 6:40,0 | `tempo_epavarma_008` | tempo_epavarma | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 6:40,3 | `aksentti_B_130` | aksentti_B | hiutale osuu veteen renkaaksi (pizzicato) |
-| 6:42,5 | `cresc_kaari_007` | cresc_kaari | orkesterikanava (tuuli, eteneminen) |
-| 6:44,6 | `cresc_aalto_036` | cresc_aalto | orkesterikanava: tuuli/sara/vesi kasvaa |
-| 6:44,9 | `aksentti_B_131` | aksentti_B | hiutale osuu veteen renkaaksi (pizzicato) |
-| 6:45,7 | `aksentti_A_040` | aksentti_A | pääteema duurissa: horisontin hehku täyttää taivaan |
-| 6:45,8 | `korkea_askel_043` | korkea_askel | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:45,9 | `subito_f_019` | subito_f | hän seisoo hiljaa, hiutale kämmenellä |
-| 6:46,1 | `korkea_sisaan_012` | korkea_sisaan | korkea kaista: hänen hengityksensä/eleensä (kanava) |
-| 6:47,0 | `aksentti_B_132` | aksentti_B | hiutale osuu veteen renkaaksi (pizzicato) |
-| 6:47,0 | `accelerando_007` | accelerando | orkesterikanava (eteneminen, räntä/lumi/sara) |
-| 6:47,7 | `dim_aalto_031` | dim_aalto | orkesterikanava: tuuli/vesi tyyntyy |
-| 6:48,2 | `tasanne_021` | tasanne | orkesterikanava tasainen (tuuli, vesi) |
-| 6:51,5 | `aksentti_B_133` | aksentti_B | hiutale osuu veteen renkaaksi (pizzicato) |
-| 6:54,8 | `matala_askel_021` | matala_askel | orkesterikanava: maan liike (vesi, tuuli) |
+| 374,89 | `aksentti_A_034` | Jää aukeaa | maailma |
+| 375,36 | `fermaatti_025` | Kamera putoaa hänen mukanaan läpi | kamera |
+| 376,22 | `dim_kaari_001` | Lumi muuttuu hitaasti nouseviksi kupliksi ja rauhoittuu | hiutaleet |
+| 377,22 | `fermaatti_026` | Hän kelluu, tukka ja takki nousevat | hahmo |
+| 377,37 | `aksentti_A_035` | Valokerros 1, vesi alkaa vihertyä | valo |
+| 378,73 | `aksentti_A_036` | Valokerros 2 | valo |
+| 382,07 | `aksentti_A_037` | Valokerros 3 | valo |
+| 385,59 | `harmonia_vaihto_084` | Kesä nousee alhaalta vastaan | maailma |
+| 385,68 | `aksentti_A_038` | Valokerros 4 | valo |
+| 388,02 | `aksentti_A_039` | Valkoinen valo avautuu | valo |
 
-## K14 · 6:55,1–7:17,8 · T1 penkki → X11 → T2 kuula 1: harju talvella
+Kanava: `ohjaus.taso` = vajoamisen nopeus (hidastuu diminuendon mukana).
 
-**Musiikki:** "väärä alku": alun matala jousi palaa, teema oikeassa sävellajissa väärällä asteella.  
-**Lähde (vedos 1):** penkki-insertti k11 (katoksen penkki) 415,11–424,9; sitten vanha k14 (jää) + kimalle (lumi).  
-**Kimalle:** lumi.
+### K14 · Kesä (PIHA kesä)
 
-**Koska** rauha ei kestänyt (hiutale on sulanut), hän palaa penkille ja päättää hakea paikat takaisin väkisin. Hän ravistaa kuulaa 1 kovempaa kuin ennen. **Siksi** kuulan sisällä on talvi: paikka on muuttunut, kun hän oli poissa.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 6:55,1 | `subito_f_020` | subito_f | leikkaus penkille: räntä, LED; hiutale on sulanut kämmeneltä |
-| 6:55,1 | `matala_pois_012` | matala_pois | sama hetki: kylmä penkkikuva |
-| 6:55,4 | `aksentti_A_041` | aksentti_A | hän katsoo kämmentään ja sitten kuulia |
-| 6:55,6 | `dim_aalto_032` | dim_aalto | sade harvenee, kuulan hile laskeutuu |
-| 6:57,7 | `aksentti_B_134` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 6:58,0 | `ritardando_006` | ritardando | leuka laskee, ilme kovenee: hän on päättänyt hakea paikat takaisin väkisin |
-| 7:00,4 | `aksentti_B_135` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 7:02,0 | `aksentti_B_136` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 7:03,0 | `cresc_aalto_037` | cresc_aalto | hän nostaa kuulan 1 lampun valoon ja keinuttaa kovempaa kuin ennen |
-| 7:03,3 | `aksentti_B_137` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 7:03,8 | `pizz_ehdokas_022` | pizz_ehdokas | yksi pisara putoaa lätäkköön: yksi rengas |
-| 7:03,9 | `aksentti_A_042` | aksentti_A | R9: lasin läpi; kuulassa on talvi |
-| 7:05,2 | `korkea_isku_ehdokas_024` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
-| 7:05,5 | `aksentti_B_138` | aksentti_B | ei omaa tapahtumaa (kanava) |
-| 7:07,0 | `cresc_aalto_038` | cresc_aalto | musta maininki 1 horisontista rantaan paisutuksen keston aikana |
-| 7:07,1 | `matala_askel_022` | matala_askel | maininki 1 kulkee (sama paisutus) |
-| 7:07,3 | `matala_sisaan_013` | matala_sisaan | maininki 1 kulkee (sama paisutus) |
-| 7:07,5 | `aksentti_B_139` | aksentti_B | kaislat taipuvat maininkin saapuessa |
-| 7:08,0 | `aksentti_B_140` | aksentti_B | kaislat / tuuli (kanava) |
-| 7:08,6 | `aksentti_B_141` | aksentti_B | kaislat / tuuli (kanava) |
-| 7:09,3 | `aksentti_B_142` | aksentti_B | kaislat / tuuli (kanava) |
-| 7:09,6 | `dim_aalto_033` | dim_aalto | veden viivat lyhenevät (taso) |
-| 7:11,3 | `korkea_askel_044` | korkea_askel | hiljenee: lumisade hidastuu (kanava) |
-| 7:11,3 | `subito_p_011` | subito_p | tyven: hiutaleet hidastuvat (integroitu kanava) |
-| 7:11,4 | `korkea_pois_012` | korkea_pois | sama tyven |
-| 7:11,7 | `matala_askel_023` | matala_askel | sama tyven |
-| 7:12,0 | `cresc_aalto_039` | cresc_aalto | musta maininki 2 horisontista rantaan paisutuksen keston aikana |
-| 7:12,3 | `aksentti_B_143` | aksentti_B | maininki 2 kulkee |
-| 7:13,2 | `korkea_sisaan_013` | korkea_sisaan | hän laiturin päässä selin (kamera reitin lopussa) |
-| 7:13,3 | `korkea_askel_045` | korkea_askel | hänen päänsä kääntyy: profiili (0.5 s) |
-| 7:14,2 | `aksentti_B_144` | aksentti_B | takki ja tukka tuulessa (kanava) |
-| 7:14,9 | `matala_askel_024` | matala_askel | kamera pysähtyy (reitin loppu t11) |
-| 7:15,0 | `aksentti_B_145` | aksentti_B | takki ja tukka tuulessa (kanava) |
-| 7:15,2 | `tasanne_022` | tasanne | tasainen tuuli hahmossa ja vedessä |
+| 388,02 | `aksentti_A_039` | Valkoinen valo avautuu kesäpihaksi | valo |
+| 388,14 | `fermaatti_027` | Ruoho, koivut, järvi, katettu pöytä, sama sommittelu | maailma |
+| 391,67 | `fraasi_alku_091` | Hyvin hidas ajo pihaan | kamera |
+| 398,33 | `fraasi_alku_093` | Valkoiset siemenhaituvat leijuvat hiutaleiden paikalla | hiutaleet |
+| 398,90 | `aksentti_B_129` | Pizzicato: kukat aukeavat | maailma |
+| 400,31 | `aksentti_B_130` | Pisara putoaa lehdeltä | maailma |
+| 404,57 | `fraasi_alku_094` | Hän kävelee pöydän luo | hahmo |
+| 405,73 | `aksentti_A_040` | Äiti kääntää päänsä ja katsoo häneen (yksi asennonvaihto haituvien peitossa) | maailma |
+| 405,87 | `subito_f_019` | Vihreä valo (#A6E878) lankeaa äidin kasvoille | valo |
+| 411,46 | `aksentti_B_133` | Hän istuu tyhjälle paikalle | hahmo |
+| 413,29 | `harmonia_vaihto_085` | Lähikuva: hän ja äiti | kamera |
+| 415,11 | `subito_f_020` | Ravistus lyö haituvat ylös. RAVISTUS 0,8 | hiutaleet |
 
-## K15 · 7:17,8–8:04,0 · T2 harju talvella → T1 penkki
+Kanava: `soitin.jouset_pizz` = kukat ja pisarat; `ohjaus.taso` = haituvien nopeus.
 
-**Musiikki:** kertaus: pääteema tuttina, sama soitinnus kuin alussa mutta kovempana (teema 8: kovettunut).  
-**Lähde (vedos 1):** vanha k15 (talvi; Niko kehui kävelyä) + kimalle (lumi); penkki-insertti k11 (katoksen penkki) 480,68–483,28.  
-**Kimalle:** lumi.
+### K15 · Ulos (SYVYYS, tasot takaperin)
 
-**Koska** hän tuli väkisin, hän kahlaa hangessa siellä, missä ennen pyöräili. Huipussa hän polkaisee, ja pilvi repeää. **Siksi** väkisin saatu valo ei lämmitä, ja hän vaihtaa kuulaan 2.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 7:17,8 | `aksentti_B_146` | aksentti_B | kova leikkaus talviharjulle: sama kuva kuin kesällä, jäässä |
-| 7:17,9 | `korkea_askel_046` | korkea_askel | hän laiturin päässä |
-| 7:18,0 | `aksentti_B_147` | aksentti_B | kanava: lumipyry |
-| 7:18,1 | `dim_aalto_034` | dim_aalto | lumiviirut jäällä lyhenevät (taso) |
-| 7:21,0 | `accelerando_008` | accelerando | pyry kiihtyy: hiutaleiden nopeus integroidusta orkesteri_aanekkyydestä |
-| 7:27,0 | `korkea_askel_047` | korkea_askel | 1b nousu päättyy, 1c lasku alkaa (paateema_hyppy_4.loppu) |
-| 7:28,0 | `cresc_aalto_040` | cresc_aalto | tuuli kasvaa: takki, tukka ja huivi (kanava) |
-| 7:28,2 | `korkea_askel_048` | korkea_askel | sama hetki kuin pyry |
-| 7:28,2 | `aksentti_A_043` | aksentti_A | raskas askel hangessa siellä, missä hän ennen pyöräili |
-| 7:28,3 | `korkea_isku_ehdokas_025` | korkea_isku_ehdokas | sama puuska |
-| 7:28,8 | `tasanne_023` | tasanne | 1c pitkä lasku (leuka lukossa) tasanteen loppuun asti |
-| 7:29,0 | `aksentti_B_148` | aksentti_B | lumipyry (kanava) |
-| 7:29,3 | `aksentti_B_149` | aksentti_B | lumipyry (kanava) |
-| 7:35,5 | `aksentti_B_150` | aksentti_B | lumipyry (kanava) |
-| 7:36,8 | `aksentti_B_151` | aksentti_B | lumipyry (kanava) |
-| 7:36,9 | `korkea_isku_ehdokas_026` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
-| 7:37,2 | `tasanne_024` | tasanne | kamera ajaa puolikuvaan (1c:n jälkeen) |
-| 7:37,5 | `korkea_isku_ehdokas_027` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
-| 7:37,7 | `dim_aalto_035` | dim_aalto | lumiviirut lyhenevät (taso) |
-| 7:38,2 | `aksentti_B_152` | aksentti_B | lumipyry (kanava) |
-| 7:40,8 | `aksentti_B_153` | aksentti_B | lumipyry (kanava) |
-| 7:44,3 | `cresc_aalto_041` | cresc_aalto | puolikuva saavutettu; hidas lähestyminen |
-| 7:44,6 | `korkea_isku_ehdokas_028` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
-| 7:45,2 | `korkea_askel_049` | korkea_askel | tuuli hahmossa (kanava) |
-| 7:45,4 | `aksentti_B_154` | aksentti_B | lumipyry (kanava) |
-| 7:45,8 | `aksentti_B_155` | aksentti_B | lumipyry (kanava) |
-| 7:46,6 | `aksentti_B_156` | aksentti_B | lumipyry (kanava) |
-| 7:46,8 | `tasanne_ff_003` | tasanne_ff | hän pysähtyy leveään asentoon, katse suoraan eteen |
-| 7:47,4 | `korkea_isku_ehdokas_029` | korkea_isku_ehdokas | sama hetki kuin jään halkeama |
-| 7:47,5 | `aksentti_A_044` | aksentti_A | polkaisu: lumi nousee renkaana jaloista, pilvi repeää, valonkeila osuu hankeen (väkisin saatu valo) |
-| 7:48,9 | `dim_kaari_002` | dim_kaari | pyry ja viirut rauhoittuvat (kanava) |
-| 7:52,1 | `aksentti_A_045` | aksentti_A | pyry sulkee vastarannan: lumiverho nousee 2.5 s |
-| 7:52,2 | `korkea_isku_ehdokas_030` | korkea_isku_ehdokas | sama hetki kuin verho |
-| 7:54,8 | `korkea_isku_ehdokas_031` | korkea_isku_ehdokas | ei omaa tapahtumaa (kanava) |
+| 415,11 | `subito_f_020` | Kaikki ilmassa oleva lähtee pyörteeseen. RAVISTUS 0,8 | hiutaleet |
+| 415,44 | `aksentti_A_041` | Haituvat muuttuvat lumeksi | maailma |
+| 418,00 | `ritardando_006` | Kamera alkaa vetäytyä ja hidastuu koko jakson | kamera |
+| 420,58 | `harmonia_vaihto_087` | Väri valuu pois | valo |
+| 423,28 | `harmonia_vaihto_088` | Sisko lasittuu kesken liikkeen | maailma |
+| 423,93 | `aksentti_A_042` | Äiti lasittuu | maailma |
+| 427,34 | `matala_sisaan_013` | Isä lasittuu | maailma |
+| 431,34 | `subito_p_011` | Kesäpiha jää pieneksi kuplaksi jäähän | lasi |
+| 432,01 | `cresc_aalto_039` | Jää jää palloon, pallo näkyy kokonaan | lasi |
+| 435,25 | `tasanne_022` | Pallo on portaalla: K01:n kuva | kamera |
+| 437,70 | `harmonia_vaihto_090` | Lunta sataa nyt aution talon pihalla | hiutaleet |
 
-## K16 · 8:04,0–8:56,5 · T2 kuula 2: sauna talvella → T1 penkki
+Kanava: `ohjaus.orkesteri_aanekkyys` = paluulumen tiheys (kasvaa kohti kertausta); `ohjaus.tempo` = loitontumisen vauhti.
 
-**Musiikki:** sivuteema jousilla e-mollissa (ei enää yksityinen), 79 s paisutus alkaa.  
-**Lähde (vedos 1):** vanha k16 (talvisauna) + kimalle (lumi, kipinät); penkki-insertti k11 (katoksen penkki) 532,1–536,5.  
-**Kimalle:** lumi, huurre ja kipinät.
+### K16 · Pallo on pyöreä (PIHA autio → metsä → PIHA autio)
 
-**Koska** hän palasi, lumen alla ovat ne halot, jotka hän kaatoi. Hän sytyttää tulen ja laulaa, ja tuli kasvaa paisutuksen mukana. Vastaranta on yhä pimeä. **Siksi** hän lähtee korkeimmalle paikalle, jossa hänet kuultaisiin.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 8:06,1 | `aksentti_B_157` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:07,9 | `aksentti_B_158` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:08,8 | `korkea_askel_050` | korkea_askel | kanavapohjainen: kiilto ja lumi/kaislat |
-| 8:09,2 | `cresc_aalto_042` | cresc_aalto | kamera lähtee reunuksesta sisään (häivytys 2.2 s) |
-| 8:09,5 | `cresc_kaari_008` | cresc_kaari | eteneminen/lumi kiihtyvät (integroitu kanava) |
-| 8:10,4 | `matala_pois_013` | matala_pois | kanavapohjainen: vesi laantuu (S.voima orkesteri_aanekkyys) |
-| 8:10,8 | `aksentti_B_159` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:12,1 | `aksentti_B_160` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:13,3 | `korkea_pois_013` | korkea_pois | kanavapohjainen: kiilto himmenee |
-| 8:13,4 | `korkea_askel_051` | korkea_askel | kanavapohjainen: kiilto ja lumi/kaislat |
-| 8:14,0 | `cresc_aalto_043` | cresc_aalto | tuuli ja vesi kasvavat (S.pehmea taso 0.6/2.5), kaislat taipuvat |
-| 8:15,4 | `matala_sisaan_014` | matala_sisaan | kanavapohjainen: vesi ja savu vahvistuvat |
-| 8:17,4 | `aksentti_B_161` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:18,2 | `fermaatti_029` | fermaatti | uloshengitys, höyry pilvenä |
-| 8:18,7 | `cresc_aalto_044` | cresc_aalto | tuuli ja vesi kasvavat (S.pehmea taso 0.6/2.5), kaislat taipuvat |
-| 8:21,0 | `tasanne_025` | tasanne | kamera pysähtyy lähikuvaan (eteneminen päättyy) |
-| 8:21,1 | `fermaatti_030` | fermaatti | toinen uloshengitys |
-| 8:21,6 | `aksentti_B_162` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:23,2 | `fermaatti_031` | fermaatti | kolmas uloshengitys |
-| 8:26,0 | `ritardando_007` | ritardando | piipusta nousee ensimmäinen ohut savu (+0..4 s), ikkunaan syttyy lämmin valo (+2..6 s) |
-| 8:27,3 | `aksentti_B_163` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:28,0 | `cresc_aalto_045` | cresc_aalto | tuuli ja vesi kasvavat (S.pehmea taso 0.6/2.5), kaislat taipuvat |
-| 8:28,4 | `aksentti_B_164` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:29,0 | `tasanne_026` | tasanne | tasainen taso: vesi ja savu tasaisia |
-| 8:31,8 | `korkea_sisaan_014` | korkea_sisaan | kanavapohjainen: kiilto kirkastuu |
-| 8:33,4 | `korkea_pois_014` | korkea_pois | kanavapohjainen: kiilto himmenee |
-| 8:35,4 | `aksentti_B_165` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:35,4 | `matala_pois_014` | matala_pois | kanavapohjainen: vesi laantuu (S.voima orkesteri_aanekkyys) |
-| 8:35,7 | `korkea_sisaan_015` | korkea_sisaan | kanavapohjainen: kiilto kirkastuu |
-| 8:35,8 | `korkea_askel_052` | korkea_askel | kanavapohjainen: kiilto ja lumi/kaislat |
-| 8:36,4 | `aksentti_B_166` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:37,5 | `matala_sisaan_015` | matala_sisaan | kanavapohjainen: vesi ja savu vahvistuvat |
-| 8:37,8 | `aksentti_B_167` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:42,4 | `aksentti_B_168` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:42,8 | `tasanne_027` | tasanne | kämmenet tulta päin; vastaranta yhä pimeä |
-| 8:43,0 | `tremolo_ehdokas_010` | tremolo_ehdokas | lumi värisee paikallaan |
-| 8:43,3 | `aksentti_B_169` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:46,3 | `aksentti_B_170` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:49,5 | `aksentti_B_171` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:50,1 | `aksentti_B_172` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:50,5 | `tasanne_028` | tasanne | kamera vetäytyy taakse laajaksi: savu ja ikkunan valo näkyviin |
-| 8:50,8 | `aksentti_B_173` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:51,0 | `matala_askel_025` | matala_askel | kanavapohjainen: veden vauhti |
-| 8:51,7 | `aksentti_B_174` | aksentti_B | pieni isku: ei omaa esinettä; kaislat ja vesiviivat liikkuvat orkesterikanavasta |
-| 8:52,8 | `aksentti_B_175` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
-| 8:55,7 | `accelerando_009` | accelerando | virtaus ja hänen liikkeensä nopeutuvat |
-| 8:56,0 | `aksentti_B_176` | aksentti_B | pieni ele (pää, katse, kädet) tai pisara lätäkköön |
+| 437,70 | `harmonia_vaihto_090` | Lumi sataa pihalla | hiutaleet |
+| 438,15 | `dim_aalto_034` | Hän istuu portaan vieressä, kamera lähestyy (K01:n rajaus) | kamera |
+| 441,99 | `harmonia_vaihto_091` | Hän nousee | hahmo |
+| 446,17 | `harmonia_vaihto_092` | Metsä aukeaa edessä | maailma |
+| 447,98 | `cresc_aalto_040` | Myrsky nousee. RAVISTUS 0,6 | hiutaleet |
+| 451,33 | `harmonia_vaihto_093` | Hän lähtee raskain askelin, joka askel nostaa lunta | hahmo |
+| 454,27 | `harmonia_vaihto_094` | Kamera kulkee hänen rinnallaan metsän läpi | kamera |
+| 464,31 | `cresc_aalto_041` | Pyörre tihenee | hiutaleet |
+| 466,75 | `tasanne_ff_003` | Hän puskee eteenpäin kumarassa, täysi myrsky | hahmo |
+| 468,89 | `dim_kaari_002` | Myrsky alkaa harveta | hiutaleet |
+| 472,13 | `aksentti_A_045` | Kuuset taipuvat häntä vastaan vielä kerran | maailma |
+| 478,50 | `fraasi_alku_110` | Edessä pimeä talo ja portaalta lähtevät omat jäljet | maailma |
+| 489,23 | `cresc_aalto_042` | Hän istuu portaalle pallon viereen | hahmo |
 
-## K17 · 8:56,5–10:14,9 · T2 kuula 3: tunturi pyryssä (I2)
+Kanava: `ohjaus.orkesteri_aanekkyys` = myrskyn nopeus; `soitin.jouset_arco` = tuulen suunnan aaltoilu.
 
-**Musiikki:** H-urkupiste (dominantti, ei vielä perillä), ff-tasanteet, huippu ja romahdus −51 dB.  
-**Lähde (vedos 1):** vanha k17 (pyry, nousu; Niko kehui) + kimalle (lumi); I2 k11 penkki.  
-**Kimalle:** lumi.
+### K17 · Herättää (PIHA autio ja KÄDET)
 
-**Koska** hän haluaa tulla kuulluksi, hän nousee pyryssä kolmesti ja katsoo vasemmalle, oikealle ja eteen: ketään ei ole. Hän huutaa kovempaa kuin ennen, särö kasvaa, lumi nousee taivaalle ja kaikki romahtaa. **Siksi** kaikki kolme paikkaa on käytetty.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 8:56,5 | `tasanne_ff_004` | tasanne_ff | suora leikkaus kuulan 3 sisään: laki lumimyrskyssä, porot selkä tuuleen |
-| 8:56,6 | `aksentti_B_177` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 8:58,0 | `ritardando_008` | ritardando | kamera sisään (2.2 s) |
-| 8:59,6 | `aksentti_B_178` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:00,2 | `ritardando_009` | ritardando | kanava: myrsky |
-| 9:00,2 | `aksentti_B_179` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:00,3 | `dim_aalto_036` | dim_aalto | kanava: myrsky heikkenee |
-| 9:01,8 | `tasanne_029` | tasanne | kanava: myrsky |
-| 9:02,7 | `aksentti_B_180` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:03,0 | `aksentti_B_181` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:04,3 | `cresc_aalto_046` | cresc_aalto | kanava: myrsky tihenee |
-| 9:05,9 | `aksentti_B_182` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:07,0 | `tremolo_ehdokas_011` | tremolo_ehdokas | kanava: lumijuovat |
-| 9:08,4 | `pintarytmi_tiheys_009` | pintarytmi_tiheys | kanava: lumijuovat |
-| 9:09,2 | `tasanne_ff_005` | tasanne_ff | lumilippa 1 repeää (rinne vasemmalla) |
-| 9:11,6 | `aksentti_B_183` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:12,1 | `aksentti_B_184` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:12,7 | `dim_aalto_037` | dim_aalto | kanava: myrsky heikkenee |
-| 9:12,7 | `aksentti_B_185` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:19,9 | `cresc_aalto_047` | cresc_aalto | kanava: myrsky tihenee |
-| 9:20,1 | `aksentti_B_186` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:24,1 | `aksentti_B_187` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:24,2 | `aksentti_B_188` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:25,7 | `aksentti_B_189` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:26,5 | `aksentti_B_190` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:27,8 | `tasanne_ff_006` | tasanne_ff | lumilippa 2 (laen oikea reuna) |
-| 9:28,1 | `aksentti_B_191` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:28,3 | `dim_aalto_038` | dim_aalto | kanava: myrsky heikkenee |
-| 9:29,0 | `aksentti_A_046` | aksentti_A | lumilippa 3 (rinne keskellä) |
-| 9:30,5 | `aksentti_B_192` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:33,0 | `tasanne_ff_007` | tasanne_ff | lumilippa 4 (etualan kivi) |
-| 9:34,0 | `tempo_epavarma_009` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 9:34,4 | `aksentti_B_193` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:37,7 | `aksentti_B_194` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:38,1 | `aksentti_B_195` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:38,3 | `dim_aalto_039` | dim_aalto | kanava: myrsky heikkenee |
-| 9:38,6 | `fermaatti_032` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:38,6 | `korkea_askel_053` | korkea_askel | kanava: hengityksen höyry (korkea) |
-| 9:39,7 | `cresc_aalto_048` | cresc_aalto | kanava: myrsky tihenee |
-| 9:39,7 | `fermaatti_033` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:40,0 | `cresc_kaari_009` | cresc_kaari | kanava: myrsky tihenee |
-| 9:40,0 | `korkea_askel_054` | korkea_askel | kanava: hengityksen höyry (korkea) |
-| 9:40,1 | `aksentti_B_196` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:41,2 | `subito_f_021` | subito_f | kanava: myrsky (ei omaa iskua) |
-| 9:41,3 | `aksentti_A_047` | aksentti_A | lumilippa 5 (laki vasemmalla) |
-| 9:41,8 | `fermaatti_034` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:42,0 | `tempo_epavarma_010` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 9:43,5 | `aksentti_B_197` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:44,2 | `subito_f_022` | subito_f | kanava: myrsky (ei omaa iskua) |
-| 9:44,2 | `aksentti_B_198` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:44,2 | `tasanne_ff_008` | tasanne_ff | lumilippa 6 (rinne kaukana); kamera lähikuvaan polvillaan |
-| 9:44,5 | `aksentti_B_199` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:45,1 | `korkea_askel_055` | korkea_askel | kanava: hengityksen höyry (korkea) |
-| 9:45,1 | `aksentti_A_048` | aksentti_A | lumilippa 7 (laki oikealla) |
-| 9:45,1 | `korkea_isku_ehdokas_032` | korkea_isku_ehdokas | kanava: myrsky (ei omaa iskua) |
-| 9:45,4 | `dim_aalto_040` | dim_aalto | kanava: myrsky heikkenee |
-| 9:46,0 | `accelerando_010` | accelerando | kanava: lumijuovat kiihtyvät |
-| 9:49,2 | `tasanne_ff_009` | tasanne_ff | lumilippa 8 (rinne) |
-| 9:50,0 | `aksentti_B_200` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:51,7 | `aksentti_B_201` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:53,2 | `fermaatti_035` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:54,8 | `fermaatti_036` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:56,3 | `cresc_aalto_049` | cresc_aalto | kanava: myrsky tihenee |
-| 9:56,5 | `fermaatti_037` | fermaatti | kanava: porot huojuvat (jousi) |
-| 9:56,5 | `aksentti_B_202` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:56,7 | `aksentti_B_203` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 9:58,3 | `aksentti_B_204` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 10:01,6 | `aksentti_B_205` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 10:02,0 | `fermaatti_038` | fermaatti | kanava: porot huojuvat (jousi) |
-| 10:04,5 | `tasanne_ff_010` | tasanne_ff | lumilippa 9 (laki hänen vieressään) |
-| 10:04,6 | `korkea_isku_ehdokas_033` | korkea_isku_ehdokas | kanava: myrsky (ei omaa iskua) |
-| 10:04,7 | `fermaatti_039` | fermaatti | liike pidättyy: hän pitää asennon, virtaus seisoo ja jatkaa inertialla |
-| 10:04,7 | `korkea_askel_056` | korkea_askel | kanava: hile lasin läpi-virran korkeus seuraa melodiaa |
-| 10:04,8 | `aksentti_A_049` | aksentti_A | R11: hän huutaa kovempaa kuin ennen; insertti I2: särö kasvaa |
-| 10:06,1 | `dim_aalto_041` | dim_aalto | hartiat putoavat, ote löystyy |
-| 10:06,4 | `ritardando_010` | ritardando | kanava: myrsky |
-| 10:08,1 | `aksentti_B_206` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 10:09,1 | `fermaatti_040` | fermaatti | kanava: porot huojuvat (jousi) |
-| 10:11,0 | `tempo_epavarma_011` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 10:12,6 | `aksentti_B_207` | aksentti_B | kanava: myrskyn tiheys (orkesteri_aanekkyys) |
-| 10:12,9 | `fermaatti_041` | fermaatti | hän seisoo pienenä |
+| 489,23 | `cresc_aalto_042` | Hän istuu portaalle pallon viereen | hahmo |
+| 489,54 | `cresc_kaari_008` | POV: pallo käsissä | kamera |
+| 494,82 | `harmonia_vaihto_100` | Perhe istuu taas pöydässä, sisko halkeillut | maailma |
+| 498,24 | `fermaatti_029` | Kädet pysähtyvät: hän näkee halkeamat | hahmo |
+| 499,55 | `harmonia_vaihto_102` | Pallo kallistuu varovasti | lasi |
+| 501,10 | `fermaatti_030` | Lumi liikkuu pallon sisällä | hiutaleet |
+| 503,18 | `fermaatti_031` | Sama lumi liikkuu ulkona hänen ympärillään | maailma |
+| 506,96 | `harmonia_vaihto_105` | Hän tietää sen ja kallistaa silti toiseen suuntaan | hahmo |
+| 510,79 | `harmonia_vaihto_106` | Pallon lamppu kirkastuu, ikkunoissa ei vastausta | valo |
+| 522,75 | `tasanne_027` | Pyörre kiihtyy sisällä ja ulkona | hiutaleet |
+| 530,50 | `tasanne_028` | Ote tiukkenee | hahmo |
+| 534,36 | `harmonia_vaihto_114` | Valo pallossa voimistuu | valo |
+| 536,50 | `tasanne_ff_004` | Ensimmäinen kova ravistus hänen käsissään. RAVISTUS 0,7 | hiutaleet |
 
-## K18 · 10:14,9–11:12,7 · T1 tyyni: kylän katu, lumi
+Kanava: `soitin.jouset_arco` = lumen liike sisällä ja ulkona samanaikaisesti (sama kanava molemmille).
 
-**Musiikki:** kertauksen sauma: H-pedaali, osan pisin hiljaisuus 18 s, kuusi katkoa.  
-**Lähde (vedos 1):** vanha k18 (puutalokatu, portaat) ; kortti pois: "kortin talo" on hänen kotitalonsa.  
-**Kimalle:** lumi (putoaa suoraan).
+### K18 · Puristaa (KÄDET ja PIHA autio vuorotellen)
 
-**Koska** paikkoja ei ole jäljellä, hän menee kotiin: kylän kadulle, talon eteen, jonka ikkuna on pimeä. Hän koputtaa (matala isku), kukaan ei avaa, ja hän vajoaa portaille koko 18 sekunnin hiljaisuuden ajan. Hiljaisuuden katkoissa höyry ja hiutaleet pysähtyvät. **Siksi** hänen maailmaansa ravistetaan taas.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 10:14,9 | `pudotus_004` | pudotus | leikkaus ulos: kylä, katu, ikkunat pimeinä; kaikki kolme paikkaa on käytetty |
-| 10:15,0 | `korkea_askel_057` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 10:15,2 | `tauko_003` | tauko | ei omaa tapahtumaa; liike jatkuu kitkalla |
-| 10:15,3 | `matala_askel_026` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 10:15,6 | `korkea_pois_015` | korkea_pois | ei omaa tapahtumaa |
-| 10:15,6 | `matala_pois_015` | matala_pois | ei omaa tapahtumaa |
-| 10:16,8 | `aksentti_B_208` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:17,2 | `cresc_aalto_050` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 10:17,5 | `subito_f_023` | subito_f | kanava |
-| 10:17,6 | `korkea_askel_058` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 10:17,6 | `aksentti_A_050` | aksentti_A | koska paikkoja ei ole jäljellä, hän menee kotiin: katu, jonka talossa ei ole valoa |
-| 10:18,3 | `aksentti_B_209` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:18,8 | `tasanne_030` | tasanne | kanava (tasainen tuuli) |
-| 10:18,9 | `korkea_sisaan_016` | korkea_sisaan | ei omaa tapahtumaa |
-| 10:19,1 | `aksentti_B_210` | aksentti_B | kynttiläpari syttyy W1 |
-| 10:20,7 | `aksentti_B_211` | aksentti_B | kynttiläpari syttyy W2 |
-| 10:21,1 | `aksentti_B_212` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:21,1 | `pizz_ehdokas_023` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
-| 10:22,1 | `aksentti_B_213` | aksentti_B | kynttiläpari syttyy W3 |
-| 10:22,8 | `aksentti_B_214` | aksentti_B | kynttiläpari syttyy W4 |
-| 10:23,6 | `aksentti_B_215` | aksentti_B | kynttiläpari syttyy W5 (naapuri, lapsen ikkuna) |
-| 10:24,0 | `tasanne_031` | tasanne | kanava (tasainen tuuli) |
-| 10:24,2 | `matala_sisaan_016` | matala_sisaan | ei omaa tapahtumaa |
-| 10:24,3 | `aksentti_B_216` | aksentti_B | kynttiläpari syttyy W6 |
-| 10:25,8 | `aksentti_B_217` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:26,0 | `matala_pois_016` | matala_pois | ei omaa tapahtumaa |
-| 10:27,3 | `aksentti_B_218` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:28,0 | `aksentti_B_219` | aksentti_B | kynttiläpari syttyy W7 |
-| 10:28,1 | `matala_sisaan_017` | matala_sisaan | ei omaa tapahtumaa |
-| 10:28,1 | `urkupiste_ehdokas_001` | urkupiste_ehdokas | urkupiste: maa pysyy, tausta liikkumaton, vain virtaus elää |
-| 10:29,1 | `dim_aalto_042` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 10:30,4 | `aksentti_B_220` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:30,6 | `dim_kaari_003` | dim_kaari | kanava: tuuli hiljenee |
-| 10:32,5 | `aksentti_B_221` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:35,0 | `tempo_epavarma_012` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 10:35,2 | `tasanne_032` | tasanne | kanava (tasainen tuuli) |
-| 10:36,0 | `cresc_aalto_051` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 10:36,3 | `aksentti_A_051` | aksentti_A | tyhjä kämmen ylös: ei hiutaletta |
-| 10:37,0 | `aksentti_B_222` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:37,8 | `aksentti_B_223` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:38,9 | `fermaatti_042` | fermaatti | hän seisoo suljetun oven edessä, pää painuu (1c); lähtee +0.8–2 s |
-| 10:40,5 | `matala_pois_017` | matala_pois | ei omaa tapahtumaa |
-| 10:40,7 | `aksentti_B_224` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:40,9 | `pizz_ehdokas_024` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
-| 10:41,5 | `aksentti_B_225` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:42,2 | `aksentti_B_226` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:42,4 | `matala_sisaan_018` | matala_sisaan | ei omaa tapahtumaa |
-| 10:43,7 | `aksentti_B_227` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:45,2 | `aksentti_B_228` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:45,4 | `ritardando_011` | ritardando | kanava: kävely hidastuu |
-| 10:46,1 | `aksentti_B_229` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:46,5 | `matala_pois_018` | matala_pois | ei omaa tapahtumaa |
-| 10:47,2 | `subito_p_012` | subito_p | kanava: tuuli tyyntyy |
-| 10:47,7 | `korkea_askel_059` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 10:47,8 | `korkea_pois_016` | korkea_pois | ei omaa tapahtumaa |
-| 10:48,0 | `tasanne_033` | tasanne | kanava (tasainen tuuli) |
-| 10:50,1 | `aksentti_B_230` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:50,8 | `aksentti_B_231` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:51,3 | `fermaatti_043` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 10:51,6 | `aksentti_B_232` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:53,8 | `tasanne_pp_001` | tasanne_pp | kanava (lähes tyyni) |
-| 10:54,3 | `fermaatti_044` | fermaatti | 18 s ei soi: hän vajoaa hitaasti kotitalon portaille koko ajan, höyry on ainoa nopea asia |
-| 10:54,4 | `pizz_ehdokas_025` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
-| 10:54,6 | `aksentti_B_233` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:55,4 | `aksentti_B_234` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:57,0 | `aksentti_B_235` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:57,8 | `aksentti_B_236` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 10:59,5 | `korkea_askel_060` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 11:00,2 | `subito_p_013` | subito_p | kanava: tuuli tyyntyy |
-| 11:01,6 | `aksentti_A_052` | aksentti_A | matala isku: hän koputtaa kotitalon oveen (ainoa pimeä ikkuna); kukaan ei avaa |
-| 11:02,4 | `aksentti_B_237` | aksentti_B | polvet maahan (polvillaan) |
-| 11:03,2 | `aksentti_B_238` | aksentti_B | kantapäille |
-| 11:04,0 | `aksentti_B_239` | aksentti_B | pää alas; kamera lähtee lähikuvaan |
-| 11:07,0 | `tasanne_pp_002` | tasanne_pp | lähikuva: poski lämmin / poski sininen |
-| 11:07,4 | `hiljaisuus_002` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:08,1 | `hiljaisuus_003` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:08,9 | `hiljaisuus_004` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:09,6 | `hiljaisuus_005` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:10,4 | `hiljaisuus_006` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:11,4 | `cresc_aalto_052` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 11:12,1 | `hiljaisuus_007` | hiljaisuus | hengityksen höyry pysähtyy |
-| 11:12,6 | `matala_sisaan_019` | matala_sisaan | ei omaa tapahtumaa |
-| 11:12,7 | `matala_askel_027` | matala_askel | ei omaa tapahtumaa (kanava) |
+| 536,50 | `tasanne_ff_004` | POV: kädet ravistavat. RAVISTUS 0,7 | hiutaleet |
+| 544,33 | `cresc_aalto_046` | Kokokuva: sama isku kaataa kuusen | maailma |
+| 549,25 | `tasanne_ff_005` | POV: uusi ravistus. RAVISTUS 0,7 | hiutaleet |
+| 567,75 | `tasanne_ff_006` | POV: ravistus. RAVISTUS 0,75 | hiutaleet |
+| 568,96 | `aksentti_A_046` | Kokokuva: katto repeää | maailma |
+| 581,34 | `aksentti_A_047` | Toinen kuusi kaatuu | maailma |
+| 581,82 | `fermaatti_034` | Ote kiristyy | hahmo |
+| 584,25 | `tasanne_ff_008` | Ravistus. RAVISTUS 0,8 | hiutaleet |
+| 589,25 | `tasanne_ff_009` | Valo pallossa kirkastuu | valo |
+| 602,04 | `fermaatti_038` | Rystyset valkenevat | hahmo |
+| 604,50 | `tasanne_ff_010` | Kovin ravistus. RAVISTUS 1,0 | hiutaleet |
+| 606,07 | `dim_aalto_041` | Kamera tiivistyy peukaloon, kun sointi alkaa romahtaa | kamera |
+| 609,06 | `fermaatti_040` | Valo pallossa nousee ylös (pyyhkäisy 607,6) | valo |
+| 614,87 | `pudotus_004` | Naksahdus peukalon alla | lasi |
 
-## K19 · 11:12,7–11:51,0 · T1 ravistunut → I3 → X15 T0 särkyminen → X16 → T1 lasi poissa
+Kanava: `ohjaus.orkesteri_aanekkyys` = pyörteen nopeus pallossa ja pihalla; H-urkupiste (`melodia.urkupiste`) = pallon valon paine.
 
-**Musiikki:** kooda: pääteema fff tonikassa, viisi kaistaa yhtä aikaa, osan voimakkain kohta.  
-**Lähde (vedos 1):** vanha k19 (punaiset revontulet kylän yllä) + kimalle; I3 k11 penkki, X15 huone.js (särkyminen).  
-**Kimalle:** lasipöly (putoaa suoraan, muuttuu lumeksi).
+### K19 · Ei uskalla liikkua (KÄDET)
 
-**Koska** häntä ravistetaan, hän ei pakene vaan nousee täyteen mittaansa punaisten revontulten alla (ainoa punainen). Hän huutaa. Kuula särkyy, ja samassa hetkessä hyllyllä särkyy hänen oma maailmansa. **Siksi** voima, jolla hän yritti saada paikkansa takaisin, rikkoo hänen oman lasinsa: nestettä ei enää ole.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 11:12,7 | `subito_f_024` | subito_f | R12: hänen maailmaansa ravistetaan: hiutaleet lähtevät liikkeelle, punaiset revontulet nousevat horisontista |
-| 11:12,7 | `korkea_askel_061` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 11:12,7 | `sisaantulo_006` | sisaantulo | sama hetki kuin rivin isku |
-| 11:12,7 | `sisaantulo_007` | sisaantulo | sama hetki kuin rivin isku |
-| 11:12,7 | `aksentti_A_053` | aksentti_A | R12: viisi kaistaa yhtä aikaa: punainen rintama ensin, kimalle 0,3 s myöhemmin |
-| 11:12,7 | `sisaantulo_008` | sisaantulo | sama hetki kuin rivin isku |
-| 11:12,7 | `sisaantulo_009` | sisaantulo | sama hetki kuin rivin isku |
-| 11:12,8 | `korkea_sisaan_017` | korkea_sisaan | ei omaa tapahtumaa |
-| 11:13,0 | `sisaantulo_010` | sisaantulo | sama hetki kuin rivin isku |
-| 11:13,0 | `korkea_isku_ehdokas_034` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:15,0 | `accelerando_011` | accelerando | rintama perillä; hän nousee: kantapäät, polvet, seisoo, leveästi kasvot ylös |
-| 11:15,2 | `tasanne_ff_011` | tasanne_ff | kanava: verhon laskokset aaltoilevat; punainen valo lumella täysi |
-| 11:15,5 | `aksentti_A_054` | aksentti_A | verhon laskos (nauha 0) lyö alas |
-| 11:15,5 | `korkea_isku_ehdokas_035` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:16,6 | `aksentti_A_055` | aksentti_A | lumi syöksyy kotitalon katolta |
-| 11:16,6 | `korkea_isku_ehdokas_036` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:17,4 | `aksentti_A_056` | aksentti_A | lippu paukahtaa suoraksi |
-| 11:17,4 | `korkea_isku_ehdokas_037` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:17,9 | `dim_aalto_043` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 11:19,2 | `aksentti_A_057` | aksentti_A | laskos (nauha 1) lyö alas |
-| 11:19,2 | `korkea_isku_ehdokas_038` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:19,8 | `aksentti_A_058` | aksentti_A | sähkölanka 1 värähtää |
-| 11:19,8 | `korkea_isku_ehdokas_039` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:20,1 | `fermaatti_045` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 11:20,2 | `aksentti_A_059` | aksentti_A | laskos (nauha 2) lyö alas |
-| 11:20,3 | `korkea_isku_ehdokas_040` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:21,8 | `fermaatti_046` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 11:21,9 | `aksentti_A_060` | aksentti_A | lumi syöksyy T3:n katolta |
-| 11:21,9 | `korkea_isku_ehdokas_041` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:23,5 | `fermaatti_047` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 11:23,6 | `aksentti_A_061` | aksentti_A | sähkölanka 2 värähtää |
-| 11:23,6 | `korkea_isku_ehdokas_042` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:25,2 | `aksentti_A_062` | aksentti_A | R13: hän huutaa; I3: kuula 3 särkyy penkillä; X15: samassa hetkessä hyllyllä särkyy hänen oma maailmansa; X16 kamera särkyneen reunan läpi |
-| 11:25,2 | `korkea_isku_ehdokas_043` | korkea_isku_ehdokas | yksi kirkas välähdys: hile lasin läpi kääntyy valoon |
-| 11:26,1 | `aksentti_B_240` | aksentti_B | pieni liike: pallon sisällä leijuvat pisarat kääntyy valoon yhdessä kohdassa |
-| 11:26,3 | `korkea_isku_ehdokas_044` | korkea_isku_ehdokas | yksi kirkas välähdys: pallon sisällä leijuvat pisarat kääntyy valoon |
-| 11:27,0 | `aksentti_B_241` | aksentti_B | pieni liike: hile lasin läpi kääntyy valoon yhdessä kohdassa |
-| 11:27,8 | `tasanne_ff_012` | tasanne_ff | kanava: verhon laskokset aaltoilevat voimakkaimmin |
-| 11:28,0 | `tremolo_ehdokas_012` | tremolo_ehdokas | kanava: verhon laskokset |
-| 11:28,2 | `aksentti_B_242` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:29,0 | `cresc_aalto_053` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 11:31,7 | `korkea_isku_ehdokas_045` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:31,7 | `aksentti_B_243` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:32,5 | `pintarytmi_tiheys_010` | pintarytmi_tiheys | kanava |
-| 11:32,7 | `aksentti_B_244` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:32,9 | `korkea_isku_ehdokas_046` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:33,9 | `aksentti_B_245` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:34,0 | `ritardando_012` | ritardando | kanava: kävely hidastuu |
-| 11:35,2 | `tasanne_ff_013` | tasanne_ff | lähikuva punaisessa valossa (huippu) |
-| 11:35,4 | `aksentti_A_063` | aksentti_A | hänen tukkansa repeää tuuleen |
-| 11:36,4 | `fermaatti_048` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 11:36,5 | `aksentti_B_246` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:36,5 | `korkea_isku_ehdokas_047` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:38,7 | `aksentti_A_064` | aksentti_A | hänen takkinsa helma repeää |
-| 11:38,7 | `korkea_isku_ehdokas_048` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:39,6 | `korkea_isku_ehdokas_049` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:39,6 | `aksentti_A_065` | aksentti_A | nyrkit aukeavat ja puristuvat |
-| 11:40,4 | `aksentti_A_066` | aksentti_A | kotitalon postiluukun läppä värähtää |
-| 11:40,4 | `korkea_isku_ehdokas_050` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:41,2 | `dim_aalto_044` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 11:41,2 | `dim_kaari_004` | dim_kaari | kanava: tuuli hiljenee |
-| 11:41,9 | `aksentti_B_247` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:42,0 | `korkea_isku_ehdokas_051` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:42,0 | `accelerando_012` | accelerando | kanava (verhon laskosten vauhti) |
-| 11:42,3 | `aksentti_B_248` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:44,0 | `tremolo_ehdokas_013` | tremolo_ehdokas | kanava: verhon laskokset |
-| 11:44,3 | `aksentti_A_067` | aksentti_A | liekit painuvat W5:ssä (eivät sammu) |
-| 11:45,9 | `korkea_isku_ehdokas_052` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:47,5 | `aksentti_A_068` | aksentti_A | liekit painuvat W6:ssa |
-| 11:47,5 | `korkea_isku_ehdokas_053` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:48,0 | `tempo_epavarma_013` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 11:48,3 | `aksentti_A_069` | aksentti_A | lumi syöksyy T5:n katolta |
-| 11:49,4 | `aksentti_B_249` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:49,5 | `tasanne_034` | tasanne | kanava (tasainen tuuli) |
-| 11:50,2 | `cresc_aalto_054` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 11:50,4 | `pintarytmi_tiheys_011` | pintarytmi_tiheys | kanava |
-| 11:50,6 | `aksentti_A_070` | aksentti_A | hengitys raskas, ilme tyhjä: voitto on tyhjä |
-| 11:50,6 | `korkea_isku_ehdokas_054` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
+| 614,87 | `pudotus_004` | Naksahdus: peukalon alla on hiushalkeama | lasi |
+| 615,19 | `tauko_003` | Hiutaleet pysähtyvät ilmaan | hiutaleet |
+| 617,63 | `aksentti_A_050` | Halkeama, askel 1 | lasi |
+| 630,58 | `dim_kaari_003` | Lumi vajoaa hitaasti koko hiljenemisen ajan | hiutaleet |
+| 636,25 | `aksentti_A_051` | Halkeama, askel 2 | lasi |
+| 638,94 | `fermaatti_042` | Vesipisara valuu peukalolle | maailma |
+| 647,24 | `subito_p_012` | Halkeama, askel 3 | lasi |
+| 651,26 | `fermaatti_043` | Kädet eivät liiku; hän pidättää hengitystään | hahmo |
+| 654,34 | `fermaatti_044` | Hiutaleet riippuvat liikkumatta sekä pallossa että ulkona | hiutaleet |
+| 660,19 | `subito_p_013` | Ulkona taivaalla on sama halkeama | maailma |
+| 661,64 | `aksentti_A_052` | Halkeama, askel 4: laidasta laitaan | lasi |
+| 670,40 | `hiljaisuus_006` | Kamera on täysin paikallaan hiljaisten hetkien ajan | kamera |
+| 671,37 | `cresc_aalto_052` | Halkeaman reunaan syttyy kylmä valonjuova | valo |
+| 672,72 | `subito_f_024` | Lasi pettää | lasi |
 
-## K20 · 11:51,0–12:01,9 · T1 lasi poissa
+Kanava: `ohjaus.taso` = hiutaleiden laskeutumisnopeus; nollassa ne riippuvat paikallaan.
 
-**Musiikki:** F-duurisointu ja nelivaiheinen romahdus.  
-**Lähde (vedos 1):** vanha k20 (vihreät revontulet) + lasipöly.  
-**Kimalle:** lasipöly (putoaa suoraan, muuttuu lumeksi).
+### K20 · Taivas särkyy (SIRPALEET)
 
-**Koska** lasi on poissa, revontulet vihertyvät (F-duuri), taittuvat ja sammuvat kolmessa askeleessa. Lasipöly putoaa suoraan. **Siksi** mikään ei enää leiju: raja on poissa.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 11:51,4 | `accelerando_013` | accelerando | punainen kääntyy kellanvihreäksi #A6E878 ja valuu ylhäältä alas; lumi ja katot vihreiksi |
-| 11:52,5 | `fermaatti_049` | fermaatti | hänen nyrkkinsä aukeavat; revontulet vihertyvät (F-duuri) |
-| 11:54,1 | `korkea_isku_ehdokas_055` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:55,2 | `aksentti_B_250` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:55,3 | `korkea_isku_ehdokas_056` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 11:55,4 | `aksentti_B_251` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:55,5 | `tremolo_ehdokas_014` | tremolo_ehdokas | kanava: verhon laskokset |
-| 11:56,4 | `aksentti_B_252` | aksentti_B | liekit painuvat W3:ssa |
-| 11:57,2 | `aksentti_B_253` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 11:59,3 | `aksentti_A_071` | aksentti_A | valoverho taittuu |
-| 11:59,6 | `dim_aalto_045` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 11:59,6 | `fermaatti_050` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 11:59,9 | `korkea_askel_062` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:00,2 | `pudotus_005` | pudotus | revontulet sammuvat, vain lampun valo jää |
-| 12:00,4 | `matala_askel_028` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:00,6 | `korkea_pois_017` | korkea_pois | ei omaa tapahtumaa |
-| 12:00,6 | `tauko_004` | tauko | istuu portaalla (asento valmis tauon lopussa) |
-| 12:00,9 | `matala_pois_019` | matala_pois | ei omaa tapahtumaa |
-| 12:01,0 | `tempo_epavarma_014` | tempo_epavarma | ei omaa kuvaa (mittauksen epävarmuus, ei musiikin tapahtuma) |
-| 12:01,5 | `subito_p_014` | subito_p | lasipöly alkaa sataa suoraan alas |
+| 672,72 | `subito_f_024` | Lasi, taivas ja koko maailma hajoavat | lasi |
+| 672,73 | `sisaantulo_006` | Kaikki lumi lähtee. RAVISTUS 1,0 | hiutaleet |
+| 672,74 | `aksentti_A_053` | Punainen valo, ensimmäisen kerran | valo |
+| 675,00 | `accelerando_011` | Kamera lähtee kiertämään hitaasti hänen ympärillään (alle 20 °/s) | kamera |
+| 679,23 | `aksentti_A_057` | Valtava sirpale: ikkuna | maailma |
+| 683,46 | `fermaatti_047` | Sirpale: sisko | maailma |
+| 685,19 | `aksentti_A_062` | Sirpaleet: mäki ja kämmen | maailma |
+| 694,03 | `ritardando_012` | Hän astuu eteenpäin askel askelelta | hahmo |
+| 701,21 | `dim_kaari_004` | Lumi ja pienet sirpaleet alkavat hidastua | hiutaleet |
+| 710,24 | `cresc_aalto_054` | Hän kääntyy kesäsirpaletta kohti ja kävelee siihen | hahmo |
+| 712,54 | `fermaatti_049` | Sirpaleessa vihreä valo, äiti katsoo | valo |
+| 719,33 | `aksentti_A_071` | Sirpale sulkeutuu hänen takanaan | maailma |
+| 720,21 | `pudotus_005` | Pimeä | valo |
+| 721,89 | `hiljaisuus_008` | Kamera pysähtyy mustaan | kamera |
 
-## K21 · 12:01,9–12:54,2 · T1 lasi poissa: lumi
+Kanava: `ohjaus.orkesteri_aanekkyys` = sirpaleiden ja lumen kiertonopeus (inertia, ei nykäyksiä).
 
-**Musiikki:** päätösteema kolmesti hiljaa, avoin loppu ilman terssiä, 8,7 s hiljaisuutta.  
-**Lähde (vedos 1):** vanha k21 (kotitalon portaat) + lasipöly → lumi; kortti pois (kuula portaille).  
-**Kimalle:** lasipöly (putoaa suoraan, muuttuu lumeksi).
+### K21 · Täydellinen koti (PIHA autio → pallo)
 
-**Koska** raja on poissa, lasipöly muuttuu lumeksi ja putoaa suoraan, kuten alussa sade. Hän ottaa hiutaleen kämmenelle, laskee viimeisen kuulan portaille ja kävelee pois ottamatta sitä mukaan. **Siksi** hän on ensimmäistä kertaa lasin ulkopuolella: vapaa ja tyhjä. Loppu jää auki, kuten musiikki.
-
-| aika | cue | laji | kuvan vastine |
+| aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 12:01,9 | `hiljaisuus_008` | hiljaisuus | hän istuu portaalla; höyry pysähtyy; kamera puolikuvasta keskikuvaan |
-| 12:02,6 | `cresc_aalto_055` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 12:04,7 | `aksentti_B_254` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 12:04,9 | `subito_f_025` | subito_f | sointu: W3 sammuu (aksentti_A_072) |
-| 12:05,0 | `fermaatti_051` | fermaatti | hän nostaa kämmenen: hiutale (lasipölystä tullut lumi) jää kämmenelle |
-| 12:05,0 | `korkea_askel_063` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:05,1 | `aksentti_A_072` | aksentti_A | W3:n kynttilät sammuvat |
-| 12:05,2 | `korkea_isku_ehdokas_057` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 12:08,8 | `sisaantulo_011` | sisaantulo | sama hetki kuin rivin isku |
-| 12:08,8 | `korkea_askel_064` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:08,8 | `subito_f_026` | subito_f | sointu: W4 sammuu (aksentti_A_073) |
-| 12:08,8 | `korkea_sisaan_018` | korkea_sisaan | ei omaa tapahtumaa |
-| 12:08,9 | `sisaantulo_012` | sisaantulo | sama hetki kuin rivin isku |
-| 12:08,9 | `aksentti_A_073` | aksentti_A | W4:n kynttilät sammuvat |
-| 12:09,0 | `matala_askel_029` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:09,1 | `matala_sisaan_020` | matala_sisaan | ei omaa tapahtumaa |
-| 12:09,4 | `dim_aalto_046` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 12:10,5 | `matala_askel_030` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:10,6 | `korkea_askel_065` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:10,6 | `pudotus_006` | pudotus | kanava |
-| 12:10,6 | `korkea_pois_018` | korkea_pois | ei omaa tapahtumaa |
-| 12:11,0 | `tauko_005` | tauko | ei omaa tapahtumaa; liike jatkuu kitkalla |
-| 12:11,0 | `matala_pois_020` | matala_pois | ei omaa tapahtumaa |
-| 12:11,3 | `subito_p_015` | subito_p | kanava: tuuli tyyntyy |
-| 12:12,2 | `hiljaisuus_009` | hiljaisuus | hengityksen höyry pysähtyy |
-| 12:14,4 | `cresc_aalto_056` | cresc_aalto | kanava: lumisade ja tuuli voimistuvat |
-| 12:14,5 | `aksentti_B_255` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 12:15,5 | `korkea_askel_066` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:15,5 | `korkea_isku_ehdokas_058` | korkea_isku_ehdokas | ei omaa tapahtumaa (saman hetken aksentti_A kantaa iskun) |
-| 12:15,5 | `subito_f_027` | subito_f | sointu: W7 sammuu (aksentti_A_074) |
-| 12:15,6 | `aksentti_A_074` | aksentti_A | W7:n kynttilät sammuvat |
-| 12:19,5 | `subito_f_028` | subito_f | sointu: W6 sammuu (aksentti_A_075) |
-| 12:19,6 | `matala_askel_031` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:19,7 | `aksentti_A_075` | aksentti_A | W6:n kynttilät sammuvat; kamera alkaa vetäytyä |
-| 12:19,9 | `matala_sisaan_021` | matala_sisaan | ei omaa tapahtumaa |
-| 12:20,0 | `fermaatti_052` | fermaatti | ei omaa tapahtumaa (hengitysaika kulkee) |
-| 12:20,0 | `dim_aalto_047` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 12:21,1 | `korkea_askel_067` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:21,4 | `matala_pois_021` | matala_pois | ei omaa tapahtumaa |
-| 12:21,7 | `matala_askel_032` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:21,7 | `tauko_006` | tauko | ei omaa tapahtumaa; liike jatkuu kitkalla |
-| 12:22,3 | `hiljaisuus_010` | hiljaisuus | hengityksen höyry pysähtyy |
-| 12:23,8 | `cresc_aalto_057` | cresc_aalto | hän ottaa kuulan sylistään |
-| 12:25,0 | `aksentti_B_256` | aksentti_B | hän laskee kuulan kotitalon portaille eikä ota sitä mukaan |
-| 12:25,8 | `subito_f_029` | subito_f | sointu: W2 sammuu (aksentti_A_076) |
-| 12:25,8 | `aksentti_A_076` | aksentti_A | W2:n kynttilät sammuvat |
-| 12:25,9 | `korkea_askel_068` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:27,9 | `dim_aalto_048` | dim_aalto | hän lähtee kävelemään katua pitkin pois |
-| 12:29,3 | `korkea_askel_069` | korkea_askel | ei omaa tapahtumaa (kanava) |
-| 12:29,6 | `matala_askel_033` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:29,7 | `aksentti_B_257` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 12:30,7 | `pizz_ehdokas_026` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
-| 12:31,2 | `subito_p_016` | subito_p | kanava: tuuli tyyntyy |
-| 12:31,3 | `matala_askel_034` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:31,8 | `hiljaisuus_011` | hiljaisuus | kamera perillä: koko kuva; höyry pysähtyy |
-| 12:33,0 | `cresc_aalto_058` | cresc_aalto | lapsen siluetti nousee W5:een |
-| 12:34,0 | `aksentti_A_077` | aksentti_A | viimeinen askel: hän poistuu kuvasta |
-| 12:34,0 | `subito_f_030` | subito_f | sointu: W1 sammuu (aksentti_A_077) |
-| 12:36,0 | `dim_aalto_049` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 12:36,5 | `tasanne_pp_003` | tasanne_pp | kanava (lähes tyyni) |
-| 12:37,3 | `aksentti_B_258` | aksentti_B | lapsi nostaa kätensä (hän on jo kääntynyt) |
-| 12:37,3 | `pizz_ehdokas_027` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
-| 12:37,4 | `dim_kaari_005` | dim_kaari | koko välin kaari: virtaus ja valo laskevat (lasipöly (putoaa suoraan, muuttuu lumeksi)) |
-| 12:41,0 | `aksentti_B_259` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 12:41,2 | `dim_aalto_050` | dim_aalto | kanava: tuuli ja lumisade hiljenevät |
-| 12:42,1 | `matala_askel_035` | matala_askel | ei omaa tapahtumaa (kanava) |
-| 12:43,9 | `hiljaisuus_012` | hiljaisuus | hengityksen höyry pysähtyy |
-| 12:44,2 | `subito_f_031` | subito_f | sointu: W0 sammuu (aksentti_A_078) |
-| 12:44,4 | `aksentti_A_078` | aksentti_A | viimeinen ääni: ikkunat sammuvat, yksi jää palamaan; lumi putoaa suoraan |
-| 12:45,2 | `subito_p_017` | subito_p | kanava: tuuli tyyntyy |
-| 12:45,5 | `hiljaisuus_013` | hiljaisuus | höyry pysähtyy; hän kävelee kuvan reunan yli reunukselle ja ulos, jäljet reunuksen yli |
-| 12:45,8 | `tasanne_pp_004` | tasanne_pp | kanava (lähes tyyni) |
-| 12:47,0 | `aksentti_B_260` | aksentti_B | ei omaa tapahtumaa (kanava: liekkien lepatus, lumisade) |
-| 12:47,1 | `pizz_ehdokas_028` | pizz_ehdokas | ei omaa tapahtumaa (ehdokas) |
+| 721,89 | `hiljaisuus_008` | Musta, liikkumaton | kamera |
+| 722,59 | `cresc_aalto_055` | Autio piha erottuu pimeästä | valo |
+| 724,93 | `subito_f_025` | Oikea lumi alkaa pudota suoraan, hiljaa | hiutaleet |
+| 728,93 | `aksentti_A_073` | Jäljet johtavat portaalle, eivät pois | maailma |
+| 732,20 | `hiljaisuus_009` | Lumi hidastuu tauossa lähes paikalleen | hiutaleet |
+| 735,62 | `aksentti_A_074` | Toinen fraasi: kamera lähemmäs portaalla olevaa palloa | kamera |
+| 739,67 | `aksentti_A_075` | Pallossa näkyy yksi halkeama | lasi |
+| 740,00 | `fermaatti_052` | Lumi pysähtyy ilmaan neljän tahdin tauoksi | hiutaleet |
+| 745,78 | `aksentti_A_076` | Kamera jatkaa lasin läpi | kamera |
+| 753,97 | `aksentti_A_077` | Lamppu ja ikkunat syttyvät | valo |
+| 757,26 | `aksentti_B_258` | Savu; pöydässä isä, äiti, sisko | maailma |
+| 761,05 | `aksentti_B_259` | Neljäs hahmo tyhjällä paikalla: hän, posliinia, lunta hartioilla | hahmo |
+| 764,39 | `aksentti_A_078` | Viimeinen hiutale lähtee | hiutaleet |
+| 765,50 | `hiljaisuus_013` | Se laskeutuu hiljaisuudessa; ei tekstiä (hiljaisuus loppuun 774,2) | hiutaleet |
+
+Kanava: `ohjaus.taso` = lampun valon hehku ja lumen putoamisnopeus.

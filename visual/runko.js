@@ -360,6 +360,7 @@ async function alusta() {
   window.aikajana = rivit.map((r) => ({ kohtaus: r.kohtaus, alku: r.alku, loppu: r.loppu }));
   for (const id of new Set(rivit.map((r) => r.kohtaus))) {
     const m = await import(`./kohtaukset/${id}.js`);
+    if (m.piirraGL) { if (m.alusta) await m.alusta(S); kohtaukset.set(id, { m, passit: [] }); continue; }   // tasopino (pino.js): kohtaus piirtää itse
     if (!m.uniformit || !(m.frag || m.kerrokset)) throw new Error(`kohtaus ${id}: puuttuu frag/kerrokset tai uniformit`);
     if (m.alusta) await m.alusta(S);          // valinnainen: S.kerros(...) -rekisteröinnit yms.
     const passit = [];
@@ -380,6 +381,7 @@ async function alusta() {
 
 // Piirtää yhden kohtauksen (kaikki kerrokset peräkkäin) alinäytteen ajalla ts; palauttaa tekstuurin.
 function piirraKohtaus(k, j, ts, jit, param, kayt) {
+  if (k.m.piirraGL) { k.m.piirraGL({ gl, ulos: RT.scn[j][0], t: ts, tr: ruutuAika, S, param, jit, W: canvas.width, H: canvas.height, vao: tyhjaVao }); return RT.scn[j][0]; }
   const u = k.m.uniformit(ts, S, param) || {};
   const kam = k.m.kamera ? k.m.kamera(ts, S, param) : (u.uKamera || [0, 0, 1]);
   const jedist = S.jakso(ts).edistyminen;
@@ -403,9 +405,10 @@ function piirraKohtaus(k, j, ts, jit, param, kayt) {
   return RT.scn[j][(n - 1) & 1];
 }
 
+let ruutuAika = 0;   // ruudun keskihetki (kerran per ruutu maalattavat kuvat, pino.js)
 function seek(t) {
   if (!window.contextOk()) return false;
-  t = Math.min(Math.max(t, 0), kesto);
+  t = Math.min(Math.max(t, 0), kesto); ruutuAika = t;
   if (MODE === 'preview') sovitaEsikatselu(); else { kehys.style.width = canvas.width + 'px'; kehys.style.height = canvas.height + 'px'; }
   teeRT();
   const ruutu = Math.round(t * FPS);

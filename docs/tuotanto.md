@@ -2210,3 +2210,10 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 > "Joo, niin Ehdota muutama skilli mulle, mä oon vielä tässä minuutin, niin mä voin sitten hyväksyä ne." · "Okei, eli mä nyt nostin sen tässä sessiossa ekstraksi, mutta käynnistä sitten, voitko antaa ohjeen tuolle pääagentille, mikä tuossa puuhaa, että ne niin kuin aliagentit ei tarvitse olla niin kuin extra effortilla, koska mä oon huomannut, että ne syö ihan älyttömästi sitten kredittejä, niin kuin joskus jopa turhaa, että ne yliajattelee sitä tehtävää silloin."
 
 **Tuottaja:** aliagentit `effort: medium` (haut `low`). Skilliehdotukset: animation-principles, OpenMontagen character-rigging ja svg-character-animation, shader-dev, procedural-weather-threejs; ladataan vain ohjetekstit ja vain Nikon luvalla.
+
+**Niko 22.12. myöhemmin (kesken työn, sanatarkasti):**
+> "Joo, ja itse asiassa mun mielestä ehkä yhden tutkimuksen voisi vielä tehdä siitä, että niin kuin mikä semmoisesta lumisadepallosta oikeastaan tekee niin kuin ihmisten mielestä kiinnostavan. Eli niin kuin jokuhan sitä niin kuin tarvii tavallaan ravistaa, niin se olisi varmaan se niin kuin kiinnostavuus siinä, että periaatteessa me voidaan välillä olla vaikka siinä kullervon kädellä, ja se, joka hän ravistaa sitä lumisadepalloa, sitten tavallaan hän huomaakin, että hetkinen, hän onkin siellä sisällä, tai jotenkin sellaisia kiinnostavia niin kuin kohtauksia mietit sinne."
+
+> "Joo, noin näyttää hyvältä. Joo, lataan noin skillit. Lataa noin nuo skillit."
+
+> "Joo, ja ei ehkä mitään 3D-pilottia, mutta niin kuin mietit vaan se, että miten sä saat sen niin kuin tavallaan sen syvyyden siihen palloon, just niin kuin kuvittelet, että sä katsoisit sitä lasin läpi, niin silloinhan sun täytyy vaan niin kuin animoida sinne lisää niitä tasoja ja sitten tavallaan, että miksi niin kuin ihmiset tykkää katsoa sitä, niin kuin sitä voi katsoa niin kuin eri kulmasta, niin se ei ehkä toisaalta toimi niin kuin 2D:nä, joo. No tossapa sulle pähkinä, mitä saat koko yön miettiä, että mä luotan suhun, että sä pystyt tekemään tosi hyviä ratkaisuja."
