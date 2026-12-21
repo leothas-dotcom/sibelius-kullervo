@@ -295,7 +295,7 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden kierto; `soitin.jouset_arco` 
 |---|---|---|---|
 | 188,91 | `pudotus_002` | Valo sammuu | valo |
 | 189,29 | `tauko_002` | Lumi pysähtyy ilmaan, täysin tyyntä | hiutaleet |
-| 190,59 | `subito_f_006` | Koko maailma kallistuu, lumi lähtee. RAVISTUS 0,95 | hiutaleet |
+| 190,59 | `subito_f_006` | Koko maailma kallistuu, lumi lähtee; taivaalla häivähtävät jättiläissormet (joka kallistuksessa selvemmin). RAVISTUS 0,95 | hiutaleet |
 | 193,45 | `subito_f_007` | Pieni vastakallistus, hän hakee tasapainoa jaloilla (asento ei muutu) | maailma |
 | 199,21 | `dim_aalto_015` | Hän menee polvelle | hahmo |
 | 202,06 | `subito_p_002` | Lumi jää huojumaan ja vajoaa | hiutaleet |
@@ -303,7 +303,7 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = hiutaleiden kierto; `soitin.jouset_arco` 
 | 204,34 | `aksentti_A_022` | Maailma heilahtaa takaisin, talo ja puut perässä | maailma |
 | 209,47 | `dim_aalto_016` | Hän kuuntelee | hahmo |
 | 212,68 | `aksentti_A_023` | Lumi nousee pienemmin. RAVISTUS 0,5 | hiutaleet |
-| 219,47 | `aksentti_A_025` | Taivaan pinnan läpi näkyy valtavia epäteräviä sormia | lasi |
+| 219,47 | `aksentti_A_025` | Sormet jäävät näkyviin: joku pitää koko maailmaa | lasi |
 | 219,92 | `subito_p_005` | Lumi pysähtyy huojumaan | hiutaleet |
 | 222,50 | `fermaatti_012` | Taivaalta katsovat kasvot: hänen omansa | lasi |
 | 224,87 | `cresc_kaari_004` | Kamera lähtee nousemaan hänen katseestaan taivaan läpi | kamera |
@@ -409,7 +409,7 @@ Kanava: `ohjaus.taso` = vajoamisen nopeus (hidastuu diminuendon mukana).
 |---|---|---|---|
 | 388,02 | `aksentti_A_039` | Valkoinen valo avautuu kesäpihaksi | valo |
 | 388,14 | `fermaatti_027` | Ruoho, koivut, järvi, katettu pöytä, sama sommittelu | maailma |
-| 391,67 | `fraasi_alku_091` | Hyvin hidas ajo pihaan | kamera |
+| 391,67 | `fraasi_alku_091` | Hyvin hidas ajo häntä kohti; hän avaa kämmenen haituville | kamera |
 | 398,33 | `fraasi_alku_093` | Valkoiset siemenhaituvat leijuvat hiutaleiden paikalla | hiutaleet |
 | 398,90 | `aksentti_B_129` | Pizzicato: kukat aukeavat | maailma |
 | 400,31 | `aksentti_B_130` | Pisara putoaa lehdeltä | maailma |
@@ -489,7 +489,7 @@ Kanava: `soitin.jouset_arco` = lumen liike sisällä ja ulkona samanaikaisesti (
 | 549,25 | `tasanne_ff_005` | POV: uusi ravistus. RAVISTUS 0,7 | hiutaleet |
 | 559,85 | `cresc_aalto_047` | Sisältä: paisutus pöydän äärellä, sormet sulkeutuvat taivaalla | maailma |
 | 567,75 | `tasanne_ff_006` | Sisältä: ravistus kallistaa koko pihan. RAVISTUS 0,75 | hiutaleet |
-| 568,96 | `aksentti_A_046` | Kokokuva: katto repeää | maailma |
+| 568,96 | `aksentti_A_046` | Kokokuva: lumi repeää katolta; hän istuu portailla pallo käsissään eikä nosta katsettaan | maailma |
 | 581,34 | `aksentti_A_047` | Toinen kuusi kaatuu | maailma |
 | 581,82 | `fermaatti_034` | Ote kiristyy | hahmo |
 | 584,25 | `tasanne_ff_008` | Ravistus. RAVISTUS 0,8 | hiutaleet |
@@ -515,8 +515,8 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = pyörteen nopeus pallossa ja pihalla; H-u
 | 638,94 | `fermaatti_042` | Takaisin POV: vesipisara valuu peukalolle | maailma |
 | 647,24 | `subito_p_012` | Halkeama, askel 3 | lasi |
 | 651,26 | `fermaatti_043` | Kädet eivät liiku; hän pidättää hengitystään | hahmo |
-| 654,34 | `fermaatti_044` | Ulkona: kaatuneet kuuset, hiutaleet riippuvat liikkumatta | hiutaleet |
-| 660,19 | `subito_p_013` | Ulkona taivaalla on sama halkeama | maailma |
+| 654,34 | `fermaatti_044` | Ulkona, kokokuva: särkynyt talo, kaatuneet kuuset, hän istuu yksin portailla pallo sylissään; hiutaleet riippuvat liikkumatta | hiutaleet |
+| 660,19 | `subito_p_013` | Sama halkeama aukeaa oikealle taivaalle, hän nostaa katseensa | maailma |
 | 661,64 | `aksentti_A_052` | Takaisin POV: halkeama, askel 4, laidasta laitaan | lasi |
 | 670,40 | `hiljaisuus_006` | Kamera on täysin paikallaan hiljaisten hetkien ajan | kamera |
 | 671,37 | `cresc_aalto_052` | Halkeaman reunaan syttyy kylmä valonjuova | valo |

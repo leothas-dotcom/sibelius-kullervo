@@ -2223,3 +2223,8 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 - Tekniikka: uusi tasopinon moottori (`visual/pino.js`): maailma on maalattuja tasoja syvyydessä, ja sama maailma näkyy pallossa lasin läpi. Siirtymä on aina yksi kamera-ajo. Hiutaleiden liike lasketaan näytönohjaimella musiikin kanavista, joten se ei hidasta renderiä.
 - Muutokset käsikirjoitukseen: K11–K12 näytetään poikkileikkauksena (ei suoraan ylhäältä); K20:een lisätty sirpale, jossa hänen omat kätensä puristavat palloa (`aksentti_A_064`).
 - Tyyliopas on versio 6 ja rakentajan ohje (saannot F) uusi; vanhat ovat `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`:ssä.
+
+### 22.12.2026 – Tuottaja: kaksi koeajoa katsottu kokonaan ja korjattu
+- Katsottu: koko elokuva kahdesti (ruutu sekunnissa) ja tiheät nauhat vaikeista kohdista. Paikallaan olevia jaksoja (yli 1,5 s) ei ole; hypyt ovat vain suunnitelluissa leikkauksissa.
+- Suurin muutos: K17–K19 (490–672 s) oli lähes samaa kuvaa kolme minuuttia. Nyt vuorottelevat hänen kätensä, piha pallon sisältä (taivaalla hänen omat kätensä) ja kokokuva, jossa hän istuu yksin portailla pallo sylissään.
+- Muut: särö on lasin särö (säteet yhdestä pisteestä) pallossa, taivaalla ja lopussa; taivaan kasvot (K08) täyttävät taivaan; jättiläissormet häivähtävät jokaisessa ravistuksessa; harppausta muistuttavat asennot vaihdettu seisontaan; jäälohkareet; kesän valo ilman välähdystä; kamera-ajo hänen luokseen kesäpihassa; nimi tarkka.

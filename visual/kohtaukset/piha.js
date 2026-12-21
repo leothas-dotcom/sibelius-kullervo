@@ -32,7 +32,7 @@ export function k01(S, t, tr) {
 }
 export function nimio(kam, a) {
   const z = kam.kohd, w = 2 * 1.7778 * kam.f * z * 0.62, h = w * 300 / 2000; const k = kuva('nimi', 2000, 300, (c, W, H) => { c.fillStyle = '#F4EBD6'; c.textAlign = 'center'; c.font = '92px Georgia, serif'; try { c.letterSpacing = '7px'; } catch {} c.fillText('Jean Sibelius', W / 2, 120); c.font = 'italic 62px Georgia, serif'; try { c.letterSpacing = '5px'; } catch {} c.fillText('Kullervo op. 7 · I', W / 2, 225); });
-  return { l: 'kuva', kuva: k, x: kam.x - (kam.sx || 0) * kam.f * z, y: kam.y + (0.60 - (kam.sy || 0)) * kam.f * z, z: kam.z + z, w, h, omavalo: 1, alfa: a, sumuK: 0, jarj: 9, terava: 1, jaa: false };
+  return { l: 'kuva', kuva: k, x: kam.x - (kam.sx || 0) * kam.f * z, y: kam.y + (0.53 - (kam.sy || 0)) * kam.f * z, z: kam.z + z, w, h, omavalo: 1, alfa: a, sumuK: 0, jarj: 9, terava: 1, jaa: false };
 }
 
 // --- K03 sisällä ----------------------------------------------------------------------------------------------------
@@ -127,7 +127,7 @@ export function k14(S, t, tr) {
   const V0 = VALOT.kesa, V = { ...V0, ...KESAVALO(val) };
   const ai = paikka('aiti'), T = { tila: 'kesa', valo: V, ikkunat: [0, 0, 0, 0], lyhty: 0, hiut: HIUT14(S, t), perheT: { elaa: true, huoju: S.voima(() => 0.9, { massa: 1, kitka: 1 }).paikka(t), kiilto: 0.0, paat: { aiti: kaanto, sisko: 0.5 * smoother(tA + 1.4, tA + 2.8, t) } }, pisteet: [{ p: [ai[0] + 0.1, ai[1] + 0.8, ai[2] - 0.7], v: ker(VIHR, 1.5 * vih), r: 0.9 }],
     hahmot: istuu ? [] : [hahmo('kull', tr, { x: q.x, z: q.z, y: maaY(q.x, q.z) - 0.03, asento: a, suunta: 1, talvi: 0 })], lisat: [...kukat(S, t), ...(istuu ? [istuja(tr, istuva({ paa: 0, kaula: 10, ilme: 'lepo', kaanto: 0.66 }))] : []), ].filter(Boolean) };
-  const kam = reitti([[t0, ENSI], [tW - 1.0, { x: 0.8, y: 1.9, z: -9.4, f: 0.37, sy: -0.03, kohd: 6.6, aukko: 9 }], [tA - 0.4, { x: 2.2, y: 1.7, z: -7.0, f: 0.37, sy: 0.0, kohd: 5.0, aukko: 10 }], [tG + 2.2, { x: ai[0] + 0.45, y: 1.58, z: -4.0, f: 0.37, sy: 0.0, kohd: 2.3, aukko: 13 }], [tL, { x: P.x + 0.15, y: 1.58, z: -4.3, f: 0.37, sy: 0.0, kohd: 2.6, aukko: 12 }], [t1, { x: P.x + 0.12, y: 1.58, z: -3.9, f: 0.37, sy: 0.0, kohd: 2.2, aukko: 13 }]], t);
+  const kam = reitti([[t0, ENSI], [c('fraasi_alku_093') + 1.2, { x: 0.15, y: 1.45, z: -7.3, f: 0.37, sy: -0.06, kohd: 3.7, aukko: 10 }], [tW - 1.0, { x: 0.8, y: 1.7, z: -8.6, f: 0.37, sy: -0.03, kohd: 5.6, aukko: 9 }], [tA - 0.4, { x: 2.2, y: 1.7, z: -7.0, f: 0.37, sy: 0.0, kohd: 5.0, aukko: 10 }], [tG + 2.2, { x: ai[0] + 0.45, y: 1.58, z: -4.0, f: 0.37, sy: 0.0, kohd: 2.3, aukko: 13 }], [tL, { x: P.x + 0.15, y: 1.58, z: -4.3, f: 0.37, sy: 0.0, kohd: 2.6, aukko: 12 }], [t1, { x: P.x + 0.12, y: 1.58, z: -3.9, f: 0.37, sy: 0.0, kohd: 2.2, aukko: 13 }]], t);
   if (kam.z > q.z - 0.7 && !istuu) T.hahmot = [];
   return { maailma: pihaMaailma(T), kam };
 }
