@@ -2217,3 +2217,9 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 > "Joo, noin näyttää hyvältä. Joo, lataan noin skillit. Lataa noin nuo skillit."
 
 > "Joo, ja ei ehkä mitään 3D-pilottia, mutta niin kuin mietit vaan se, että miten sä saat sen niin kuin tavallaan sen syvyyden siihen palloon, just niin kuin kuvittelet, että sä katsoisit sitä lasin läpi, niin silloinhan sun täytyy vaan niin kuin animoida sinne lisää niitä tasoja ja sitten tavallaan, että miksi niin kuin ihmiset tykkää katsoa sitä, niin kuin sitä voi katsoa niin kuin eri kulmasta, niin se ei ehkä toisaalta toimi niin kuin 2D:nä, joo. No tossapa sulle pähkinä, mitä saat koko yön miettiä, että mä luotan suhun, että sä pystyt tekemään tosi hyviä ratkaisuja."
+
+### 22.12.2026 – Tuottaja: elokuva v6 "Sisäkkäin" rakennettu alusta (kaikki 21 kohtausta)
+- Tarina: autio koti → pallo portaalla → sisään → posliiniperhe → kosketus särkee siskon → oma voima mäellä → "joku ravistaa" (hän itse) → kaanon ulos tasolta toiselle → kämmen lasiin → jää, jonka alla on kesä → perillä, mutta voima seuraa → ulos samaan pihaan → pallo käsissä, ote kiristyy → halkeama → kaikki särkyy → kesäsirpale on ovi → täydellinen koti, jossa hän on neljäs posliinihahmo.
+- Tekniikka: uusi tasopinon moottori (`visual/pino.js`): maailma on maalattuja tasoja syvyydessä, ja sama maailma näkyy pallossa lasin läpi. Siirtymä on aina yksi kamera-ajo. Hiutaleiden liike lasketaan näytönohjaimella musiikin kanavista, joten se ei hidasta renderiä.
+- Muutokset käsikirjoitukseen: K11–K12 näytetään poikkileikkauksena (ei suoraan ylhäältä); K20:een lisätty sirpale, jossa hänen omat kätensä puristavat palloa (`aksentti_A_064`).
+- Tyyliopas on versio 6 ja rakentajan ohje (saannot F) uusi; vanhat ovat `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`:ssä.

@@ -101,7 +101,7 @@ Rajat ovat samat kuin cue-korteissa `runs/kortit/K01–K21.md`, ellei toisin san
 
 ### K11 · 302,24–328,92 · Jää (JÄÄ)
 - **Idea:** jos ei ulos, niin syvemmälle.
-- **Tapahtuu:** Yö, musta kirkas jää kuvattuna suoraan ylhäältä. Trioleissa kulkee jäähän jäätyneitä kuplia eri syvyyksillä: jokainen on pieni pallo. Hän polvistuu, pyyhkii lunta, kämmen jäällä. Syvällä alla
+- **Tapahtuu:** Poikkileikkaus (tuottaja 22.12.: sivukuva, jossa näkyvät samalla kertaa yö, hän, jää ja syvyys): yllä yö ja hän, keskellä paksu kirkas jää, alla musta vesi. Jäähän on jäätynyt kuplia kolmen ryhmissä (triolit), ja vedessä niitä leijuu lisää: jokainen on pieni pallo. Hän polvistuu, pyyhkii lunta, kämmen jäällä. Syvällä alla
   vihreänkultainen valo: kesä, sama talo. `aksentti_A_033`: alhaalla joku liikkuu.
 - **Siksi:** siellä he elävät. **Siirtymä:** kamera laskeutuu lähemmäs jäätä.
 
@@ -353,7 +353,7 @@ Kanava: `ohjaus.orkesteri_aanekkyys` = kämmenten välisen valon kirkkaus; Fis-u
 
 | aika | cue-id | mitä kuvassa tapahtuu | vastaanottaja |
 |---|---|---|---|
-| 302,24 | `dim_aalto_025` | Näkymä suoraan ylhäältä: musta kirkas jää | kamera |
+| 302,24 | `dim_aalto_025` | Poikkileikkaus: hän seisoo mustalla kirkkaalla jäällä, jonka alla on syvyys | kamera |
 | 303,00 | `subito_p_008` | Lunta jää makaamaan jäälle, ilma pysähtyy | hiutaleet |
 | 304,18 | `cresc_aalto_029` | Jäähän jäätyneet pienet pallot ajautuvat kolmen ryhmissä eri syvyyksillä | maailma |
 | 307,47 | `cresc_kaari_006` | Hän polvistuu | hahmo |
@@ -533,6 +533,7 @@ Kanava: `ohjaus.taso` = hiutaleiden laskeutumisnopeus; nollassa ne riippuvat pai
 | 679,23 | `aksentti_A_057` | Valtava sirpale: ikkuna | maailma |
 | 683,46 | `fermaatti_047` | Sirpale: sisko | maailma |
 | 685,19 | `aksentti_A_062` | Sirpaleet: mäki ja kämmen | maailma |
+| 698,68 | `aksentti_A_064` | Sirpale: hänen omat kätensä puristavat yhä palloa | maailma |
 | 694,03 | `ritardando_012` | Hän astuu eteenpäin askel askelelta | hahmo |
 | 701,21 | `dim_kaari_004` | Lumi ja pienet sirpaleet alkavat hidastua | hiutaleet |
 | 710,24 | `cresc_aalto_054` | Hän kääntyy kesäsirpaletta kohti ja kävelee siihen | hahmo |

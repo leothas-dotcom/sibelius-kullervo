@@ -140,13 +140,13 @@ function saroKuvat(k) {     // k = [0..1 x4]; taittokartta ja näkyvä särmä, 
   const key = k.map((x) => Math.round(x * 90)).join('|'); if (k.every((x) => x <= 0)) return {};
   const pyorea = (c, w) => { c.beginPath(); c.arc(w / 2, w / 2, w * 0.492, 0, 7); c.clip(); };
   const taite = elava('saroT', 1024, 1024, key, (c, w) => { pyorea(c, w); saroViivat().forEach((q, i) => k[i] > 0 && q.forEach(({ ps, alku }, j) => { const u = clamp((k[i] - alku) / (1 - alku + 1e-6)); if (u <= 0) return; const m = Math.max(1, Math.floor((ps.length - 1) * u)); c.strokeStyle = `rgba(${60 + (j * 53) % 140},${50 + (j * 91) % 150},14,0.8)`; c.lineWidth = 17; c.beginPath(); for (let a = 0; a <= m; a++) (a ? c.lineTo(ps[a][0] * w + 9, ps[a][1] * w + 9) : c.moveTo(ps[a][0] * w + 9, ps[a][1] * w + 9)); c.stroke(); })); });
-  const naky = elava('saroN', 2048, 2048, key, (c, w) => { pyorea(c, w); saroViivat().forEach((q, i) => k[i] > 0 && M.piirraHalkeamat(c, q, k[i], w, w, 7.0, 'rgba(14,26,52,0.95)', '#FFFFFF', 0.95)); });
+  const naky = elava('saroN', 2048, 2048, key, (c, w) => { pyorea(c, w); saroViivat().forEach((q, i) => k[i] > 0 && M.piirraHalkeamat(c, q, k[i], w, w, 7.5, 'rgba(250,253,255,0.96)', '#1A2A4C', 0.6)); });
   return { saro: taite, naky };
 }
 export function pov(S, t, tr, o) {
   const R = ravistus(o.rav || [], t), Q = { x: Q3.x + R.dx, y: Q3.y + R.dy, z: Q3.z }, kall = R.kall + (o.kall || 0), D = o.D ?? 0.40, sx = o.kx || 0, sy = o.ky || 0, sk = saroKuvat(o.sarot || [0, 0, 0, 0]);
   const kam = { x: Q3.x + sx, y: Q3.y + 0.010 + sy, z: Q3.z - D, f: 0.37, sx: 0, sy: o.sy ?? 0.05, kohd: o.kohd ?? D + 0.004, aukko: o.aukko ?? 20 };
-  const T = { tila: 'autio', eiTaloa: true, eiPoytaa: true, ikkunat: [0, 0, 0, 0], lyhty: 0, tahdet: 0.35, valo: { ...VALOT.autio, ymp: ker(VALOT.autio.ymp, 1.1) }, taivutus: o.taivutus || 0, kaatuu: o.kaatuu, sade: o.sade, sadeO: { keski: [Q3.x, -1.2, -1.5] }, pisteet: [{ p: [Q.x, Q.y, Q.z - 0.09], v: ker(lin('#FFC68A'), 0.8 + 0.9 * (o.valo || 0)), r: 0.16 }], linssi: [0, 0, 0, 0],
+  const T = { tila: 'autio', eiTaloa: true, eiPoytaa: true, ikkunat: [0, 0, 0, 0], lyhty: 0, tahdet: 0.35, valo: { ...VALOT.autio, ymp: ker(VALOT.autio.ymp, 1.1) }, taivutus: o.taivutus || 0, kaatuu: o.kaatuu, sade: o.sade, sadeO: { keski: [Q3.x, -1.2, -1.5], valo: { ymp: [0.34, 0.40, 0.58], yla: [0.10, 0.12, 0.18], pisteet: [] } }, pisteet: [{ p: [Q.x, Q.y, Q.z - 0.09], v: ker(lin('#FFC68A'), 0.8 + 0.9 * (o.valo || 0)), r: 0.16 }], linssi: [0, 0, 0, 0],
     lisat: [...kasissa(Q, kall, o.sis, { katso: [(o.kall || 0) * -0.9 + R.dx * 4 + (o.katsoX || 0), 0.02], D, etuA: smooth(0.10, 0.17, D), hehku: 1 + 0.8 * (o.valo || 0), puristus: o.puristus, saro: sk.saro, saroK: sk.saro ? 1 : 0, paalle: sk.naky }), ...(o.lisat || [])] };
   return { maailma: pihaMaailma(T), kam };
 }
