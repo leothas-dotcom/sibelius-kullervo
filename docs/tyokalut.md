@@ -132,6 +132,8 @@ Valmis = mitattu. Ääni totuutta vasten ennen vedosta. Tahtiruudukko ei ole kel
 eivät erottele orkesteria. Liike syntyy voimasta (ääni = voima, ei paikka); ei äkillistä muutosta ilman aksenttia; kamera <= 20 °/s.
 `seek(t)` puhdas; yksi renderi kerrallaan; äänet, partituurit ja build gitignoreen (`.gitignore` kopioitu).
 
+**Ennen täyttä renderiä:** joka kohtauksesta stillit 1280x720 (`--stills "t1,t2,…" --dir runs/kortti/<nimi> --koko 1280x720 --page "visual/index.html?kohtaus=sisakkain&ali=2"`, 12 kuvaa n. 5 s) ja katso ne isoina. Koeajo 480x270 ei paljasta kuvien suoria leikkausreunoja (22.12.2026).
+
 ## Nykäysmittari (15.12.2026)
 `node render/lukittu.mjs --data build/kullervo1 --nykays runs/nykays/<nimi> --koko 480x270 [--start s --end s]` (koko video 1–8 min; yksi renderi kerrallaan). Sisäkkäin-elokuvassa lisää `--page "visual/index.html?aikajana=sisakkain"`; aikajanalla on vain yksi kohtaus, joten suunnitellut leikkaukset näkyvät listassa nykäyksinä: tarkista jokainen kuvasta. Kuvapisteet `otteet` ja `suuKuva` ohitetaan (eivät ole pään mittoja).
 Ajaa `seek(t)`:n joka ruudulle ilman liike-epäterävyyttä (`ali=1`, `suljin=0`), kerää rigin nivelpisteet (`keho.js`: `piirraKeho` kutsuu `globalThis.__nykays`, ei vaikuta kuvaan) ja laskee joka nivelelle kiihtyvyyden (pään mittaa / ruutu²). Ruudun suurin hahmo = Kullervo.
