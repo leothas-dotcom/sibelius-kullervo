@@ -1,6 +1,6 @@
 # Visuaalinen tyyli – Kullervo etsii paikkaansa (versio 7, LUONNOS, 22.12.2026)
 
-**Voimassa ovat luvut 1, 2, 4, 5, 6 ja 8. Luvut 3 ja 7 koskevat hylättyä käsikirjoitusta v11** ja kirjoitetaan uudestaan, kun juoni on hyväksytty. Voittaa briefin. Luvun 4 lukuarvot ovat lähtökohtia Tapiolan mittauksista; ne tarkistetaan ensimmäisestä koepätkästä.
+**Voimassa ovat luvut 1, 2, 4, 5, 6 ja 8. Luvut 3 ja 7 koskevat hylättyä käsikirjoitusta v11**; niiden tilalla ovat käsikirjoituksen v21 valorivit ja `visual/ilta.js`:n illan valot (rusko, sininen, yö, kuu, tuisku, punainen, vihreä), kunnes koekuvat on hyväksytty. Voittaa briefin. Luvun 4 lukuarvot ovat lähtökohtia Tapiolan mittauksista; ne tarkistetaan ensimmäisestä koepätkästä.
 **Avainsana on tyylikäs** (Niko): efekti näkyy selvästi, mutta näyttää siltä kuin luonto tekisi sen itse.
 
 ## 1. Yhdellä lauseella

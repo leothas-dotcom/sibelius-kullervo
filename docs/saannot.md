@@ -49,7 +49,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (v20 "Uudenvuodenilta", odottaa Nikon hyväksyntää; rakennetaan vasta sen jälkeen). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
+14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (v21 "Uudenvuodenilta"; Niko pyysi 22.12.2026 koekuvat joka kohtauksesta, ei vielä elokuvaa). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
@@ -101,15 +101,14 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
    Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
-## F. Rakentajan ohje: Sisäkkäin (EI VOIMASSA, elokuva hylätty 22.12.2026; jää moottorin käyttöohjeeksi)
-Edellinen ohje (Lasikuula): `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`, lopussa.
-1. **Koodi:** `visual/pino.js` (tasopinon moottori: tasot, maa, hiutaleet, lasikuula, sirpaleet), `visual/maalaus.js` (maalatut kuvat), `visual/maailmat.js` (paikat, hiutaleiden laki, kamerareitti, kävely, jäljet),
-   `visual/kohtaukset/sisakkain.js` (kohtausten järjestys ja rajat cueista) ja sen kohtaukset `piha.js` (K01, K03–K06, K14), `kasissa.js` (K02, K09, K15–K19, K21), `maki.js` (K07, K08, K10), `jaa.js` (K11–K13), `sirpaleet.js` (K20).
-2. **Kohtaus on funktio** `(S, t, tr) → {maailma, kam}`. Kaikki ajat `S.cue(id).aika`; jatkuva liike kanavista inertialla (`S.voima`, `S.pehmea`). Ei sekunteja koodissa.
-3. **Hahmon kuva** on `hahmo(nimi, tr, …)`. Kaksi eri asentoa samassa ruudussa tarvitsee kaksi eri nimeä (kuva muistetaan nimen ja ajan mukaan).
-4. **Piirtojärjestys** tulee z:sta: suurempi z piirretään ensin; z > 11 jää takaseinän taakse.
-5. **Stillit:** `node render/lukittu.mjs --data build/kullervo1 --stills 10,20 --dir runs/kortti/<nimi> --koko 960x540 --page "visual/index.html?kohtaus=sisakkain&ali=2"`. **Vedos:** `--page "visual/index.html?aikajana=sisakkain"`, `--workers 2`.
-6. **Tarkastus:** tuottaja katsoo stillit täydessä koossa ja liikkeen pätkistä, nykäysmittari koko elokuvasta, kevyt kriitikko kerran.
+## F. Rakentajan ohje: Uudenvuodenilta, koekuvavaihe (22.12.2026)
+1. **Mitä tehdään:** yksi kuvauspaikka = yksi tiedosto `visual/paikat/<nimi>.js`, joka vie taulukon `kuvat = [{ id, t, nimi, f: (S, t, tr) => ({ maailma, kam }) }]`. Kuvat ja ajat: `docs/kasikirjoitus.md` luku 8. Vain pysäytyskuvia, ei vielä liikettä.
+2. **Millä:** `visual/ilta.js` (yhteinen: valot, taivas, Otava, kuu, raketit, talot, kuuset, männyt, maa, tulet, Kullervo, huuru, jäljet) ja `visual/teot.js` (Kullervon teot). Malli: `visual/paikat/lahti.js`. Moottori: `visual/pino.js` (tasot eri syvyyksillä). Näihin ei kosketa; puute kerrotaan raportissa.
+3. **Koordinaatit:** metrejä, x oikealle, y ylös, z syvyyteen; Kullervo 1,8 m, hänen tasonsa z = 0. Näkyvä korkeus etäisyydellä d on 0,74 · d (f = 0,37). Suurempi z piirretään ensin; `laikka` (varjo, valo, jäljet) tarvitsee z:n, joka on pienempi kuin maan z mutta suurempi kuin kaiken maan päällä olevan.
+4. **Reunat:** mikään taso ei saa näyttää leikatulta. Alareuna häipyy maahan (`havi: [y0, y1, 0, 1]`), sivut jatkuvat kuvan ulkopuolelle tai laskevat maahan.
+5. **Jokaisessa kuvassa:** etuala, Kullervon taso, keskitaso ja kaukaisuus · yksi nimetty valonlähde · yksi selvä pääasia · Kullervo luettavissa (vähintään neljännes kuvan korkeudesta, ellei kuva ole nimenomaan maisema) · jalat maassa · ilme ja asento käsikirjoituksen mukaan.
+6. **Kello:** `node render/lukittu.mjs --data build/kullervo1 --stills 278,287 --dir runs/kortti/ilta/<nimi> --koko 1920x1080 --page "visual/index.html?kohtaus=ilta&paikka=<nimi>&ali=2"`. Aika on sekunteina ja sama kuin kuvan `t`.
+7. **Katso jokainen kuva itse Read-työkalulla täydessä koossa** ja korjaa vähintään kolme kierrosta: (a) sommittelu ja mittakaava, (b) reunat, leijuvat jalat, päällekkäisyydet, (c) valo ja kauneus: "voisiko tämän ripustaa seinälle". Raportoi viimeisen kierroksen kuvat ja se, mikä jäi heikoksi.
 
 ## G. Tiedostokartta (Nikon päätös 7.12.2026: ei uusia tiedostoja; tuottaja päättää, mitä tiedostoja on)
 **Kolme tiedostoa kertoo, mitä videossa pitää tapahtua. Agentti lukee nämä kolme ja tämän sääntötiedoston, ei muuta, ellei brief nimeä:**
@@ -123,7 +122,7 @@ Muut pysyvät tiedostot (ei muita):
 - `docs/tutkimus/` = taustatutkimus (luetaan vain, kun brief nimeää tiedoston). `docs/hylatyt/` = arkisto, ei lueta.
 - Mittausdata, yksi tiedosto per laji: `annotations/ajat_` (oppaan ankkurien ajat, tahtikartta), `ankkurit_`, `teemat_` (+ `teemarajat_…md`), `cuet_`, `tapahtumat_` (aksentit ja niiden
   soitinlaji), `soitinryhmat_kullervo1.json` (soittimet JA rytmi). Kanavat: `build/kullervo1/ohjaus`, `melodia`, `soitin` (.f32 + .json).
-- Koodi: `visual/` (nykyinen elokuva: osa F; vanhat kohtaukset `visual/kohtaukset/kNN.js`, `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`,
+- Koodi: `visual/` (nykyinen elokuva: `ilta.js`, `teot.js`, `paikat/`, ohje osa F; vanhat kohtaukset `visual/kohtaukset/kNN.js`, `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`,
   `KEHO_ASENNOT.md`), `analysis/`, `render/`. Cue-kortit `runs/kortit/KNN.md`. Stillit ja pätkät `runs/kortti/<id>/`.
 
 **Säännöt:**

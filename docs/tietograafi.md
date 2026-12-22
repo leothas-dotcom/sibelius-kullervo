@@ -113,7 +113,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K16 | hylätty | Käsikirjoitus v16 "Katso": veneen alla asuva luontopoika polttaa veneensä merkkitulena. Niko: "Ei ole." Kullervo oli liian kiltti ja irti vuoden 2027 arjesta. | johtuu:H10 | tuotanto.md#Geminin aineisto työn pohjaksi |
 | K17 | hylätty | Ehdotus v17 "Kärki": keikkatyönä kaadettu metsä osoittautuu kodiksi. Niko: "Ei se nyt saa mitään keikkatyötä." Tarina ymmärrettiin vain luettuna, ei kuvasta. | johtuu:V30, johtuu:H10 | tuotanto.md#Ei se nyt saa mitään keikkatyötä |
 | K18 | avoin | **v18 "Järvi" (syrjässä, Niko ei ottanut kantaa ja ehdotti omaa ideaansa), puhtaan käsikirjoittajan tekemä:** koko elokuva yhdellä järvellä vuoden ympäri. Hän on liian väkevä sille, mitä rakastaa: ensin hajoaa vene, sitten jää hänen allaan. Kerran hän on hiljaa, eikä mikään hajoa. | johtuu:V30, johtuu:P1, johtuu:P2, johtuu:V24, koskee:H2, koskee:H3, koskee:K10 | hylatyt/kasikirjoitus_v18_jarvi.md#Kantava kuvaidea |
-| K19 | avoin | **Käsikirjoitus v20 "Uudenvuodenilta" (Nikon idea, "ehkä tässä sitten on jotain"; odottaa hyväksyntää):** yksi ilta, yksi järvi. Kutsu, epäröinti, matka; hän rikkoo pyörän, pitkospuut ja juhlan oven. Muut olivat rannalla ja hänelle oli katettu paikka: raivo oli hänen oma erehdyksensä. Syke = vuoden viimeinen minuutti, 11:13 = keskiyö. | johtuu:V30, johtuu:V31, johtuu:P1, johtuu:P5, johtuu:P6, johtuu:P7, koskee:H2, koskee:H3 | tuotanto.md#uuden vuoden ilta tästä |
+| K19 | ydin | **Käsikirjoitus v21 "Uudenvuodenilta" (Nikon idea; koekuvavaihe, koko elokuvaa ei ole vielä hyväksytty):** yksi ilta, yksi järvi. Kutsu, epäröinti, matka; hän rikkoo pyörän, pitkospuut ja juhlan oven. Muut olivat rannalla ja hänelle oli katettu paikka: raivo oli hänen oma erehdyksensä. Syke = vuoden viimeinen minuutti, 11:13 = keskiyö. | johtuu:V30, johtuu:V31, johtuu:P1, johtuu:P5, johtuu:P6, johtuu:P7, koskee:H2, koskee:H3 | tuotanto.md#uuden vuoden ilta tästä |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -161,7 +161,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
 | R1 | ydin | **Nukke osaa:** kävely, kahlaaminen, raskaat askeleet, kaatuminen, istuminen, polvistuminen, huuto, ilmeet, pieni hahmo laajassa maisemassa. | koskee:P5, koskee:P8, koskee:P9 | tuotanto.md#on nuken vahvuutta |
-| R2 | ydin | **Nukke ei osaa:** kahden käden hienomotoriikka, kiipeäminen, satulaan nousu, kääntyminen lähikuvassa. Kädessä pidettävä esine on aina riski. | | tuotanto.md#hienomotoriikkaa |
+| R2 | ydin | **Nukke ei osaa:** kahden käden hienomotoriikka, kiipeäminen, satulaan nousu, kääntyminen lähikuvassa. Kädessä pidettävä esine on aina riski. Myös pyörän heittäminen ja kantaminen, tulitikun raapaisu ja huppu (koe 22.12.2026). | | tuotanto.md#hienomotoriikkaa |
 | R3 | voimassa | Kädet ja asennot tehdään yhteiseen rigiin (`visual/keho.js`, TOIMINNOT), ei kohtaukseen. Asento mietitään loppuun ennen kuvaa. | koskee:E6 | tuotanto.md#GLOBAALI KÄSIRIGI |
 | R4 | voimassa | Valo tulee yhdestä nimetystä lähteestä, ja varjo alkaa kosketuskohdasta. | koskee:E13 | saannot.md#Valo on looginen |
 | R5 | voimassa | Renderi: aina `node render/lukittu.mjs`, yksi kerrallaan. Stillit `--stills`, nykäysmittari `--nykays`, tahdistus `analysis/kellot.py`. | koskee:W5 | tyokalut.md#lukittu.mjs |
@@ -184,6 +184,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 |---|---|---| --- |---|
 | W10 | ydin | **Kritiikki ei ole kielto.** Nikon kritiikki koskee sitä toteutusta, jonka hän näki. Sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista; perustelu kirjataan käsikirjoitukseen. Tekijänoikeus, tietoturva ja Nikon hyväksyntä pysyvät ehdottomina. | | tuotanto.md#sääntöä saa rikkoa harkitusti |
 | W11 | voimassa | **Käsikirjoitus tehdään näin (Niko):** tuottaja päättää kohtaukset ja mitä niissä yleisesti tapahtuu, aliagentit kirjoittavat kohtaukset, tuottaja tarkistaa jokaisen itse. | koskee:W1 | tuotanto.md#tuottaja päättää kohtaukset, aliagentit kirjoittavat |
+| W12 | ydin | **Nyt (Niko): koekuvat jokaisesta kohtauksesta ja kuvauspaikasta, ei vielä koe-elokuvaa.** Käsikirjoituksen teot pitää ehtiä tehdä, tunnelman pitää sopia ja käsien ja kasvojen rigin pitää pystyä siihen. | koskee:K19, koskee:R1, koskee:R2 | tuotanto.md#Ei tehdä vielä mitään koeelokuvaa |
 | W1 | ydin | **Järjestys:** graafi ja omat tiedostot → perusidea yhdellä lauseella Nikolle → käsikirjoitus koko ajalle → tuottajan päätös → Niko → koepätkä → kohtaukset → kriitikko vertaa kuvaa käsikirjoitukseen. | koskee:V4 | tuotanto.md#TYÖSKENTELYTAPOJEN |
 | W9 | ydin | **Nyt: ensin kuunteluopas valmiiksi. Sitten luetaan säännöt, tyyliohje ja taustatutkimus. Vasta sen jälkeen juoni**, ja perusidea Nikolle ennen aukikirjoitusta. | koskee:F2, koskee:F1, koskee:W1 | tuotanto.md#kun sä tiedät, mitä siellä soi |
 | W2 | ydin | Ennen kuin käsikirjoitus näytetään Nikolle: `graafi.py portti` ja tuottajan oma lukeminen. | johtuu:K7, koskee:F4 | saannot.md#Laatuportti |
@@ -203,7 +204,7 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **v20 "Uudenvuodenilta"**, 17 kohtausta, 231 riviä ankkureineen, portti ilman vikoja. Odottaa Nikon hyväksyntää; mitään ei rakenneta ennen sitä. | koskee:K19, koskee:W9 | kasikirjoitus.md#Uudenvuodenilta |
+| F1 | ydin | `docs/kasikirjoitus.md`: **v21 "Uudenvuodenilta"**, 17 kohtausta, korjattu ajan ja rigin mukaan (luku 7), kuvauspaikat ja koekuvat (luku 8). | koskee:K19, koskee:W9 | kasikirjoitus.md#Uudenvuodenilta |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -216,5 +217,5 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Hyväksyykö Niko v20:n, ja saavatko muut näkyä rannalla varjoina? Sitten koepätkä 9:09–10:17 (tyhjä huone, koputus, ovi). | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
+| A1 | avoin | Hyväksyykö Niko koekuvat joka paikasta, ja saavatko muut näkyä rannalla varjoina? Sen jälkeen ensimmäinen liikkuva pätkä. | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |
