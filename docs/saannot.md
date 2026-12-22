@@ -14,6 +14,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 ## A. Työtapa
 0. **Kritiikki ei ole kielto** (Niko 22.12.2026). Se koskee sitä toteutusta, jonka hän näki, ei asiaa ikuisesti. **Sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista.**
    Rikkomus kirjoitetaan käsikirjoitukseen: mikä sääntö, missä kohtauksessa ja miksi. Tekijänoikeus, tietoturva ja se, että vain Niko hyväksyy tarinan, pysyvät ehdottomina.
+0b. **Tarinan testi:** koekatsoja saa vain sen, mitä ruudulla näkyy: ei nimiä, syitä, tunteita eikä taustaa. Jos ydin ei välity siitä, kohtaus ei kelpaa (Niko 22.12.2026: "kun joku lukee ton tekstin, niin voi ymmärtää ... ei välity siitä videosta").
 1. **Yksi tehtävä.** Teet täsmälleen briefin tehtävän. Et laajenna, et korjaa muiden työtä, et keksi omia linjauksia.
    Jos brief on ristiriidassa näiden sääntöjen tai tyyliohjeen kanssa, pysähdy ja raportoi ristiriita.
 2. **Omat tiedostot.** Kirjoitat vain briefissä nimettyihin tiedostoihin. Yhteisiin tiedostoihin (`visual/runko.js`,
@@ -48,7 +49,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (ei hyväksyttyä versiota; ehdotus v17 "Kärki"; rakennetaan vasta, kun Niko on hyväksynyt). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
+14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (ei hyväksyttyä versiota; ehdotus v18 "Järvi"; rakennetaan vasta, kun Niko on hyväksynyt). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.

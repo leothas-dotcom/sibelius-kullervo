@@ -46,6 +46,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | V27 | ydin | **Kullervon haaste on sellainen, jonka kanssa ihmiset oikeasti painivat 2027.** Lönnrot ja some olivat vain mielikuva tuottajalle, eivät tarinan aihe: haaste koskettaa Kullervoa ja näyttää, millainen hän on. | johtuu:T4, johtuu:T8, koskee:L2 | tuotanto.md#hyvä mielikuva sulle miettiä |
 | V28 | ydin | **Selvää kieltä:** jokainen lause kertoo, kuka tekee mitä ja mitä siitä seuraa. Ei mietelauseita eikä vertauksia selityksinä. | | tuotanto.md#mikä ei tarkoita yhtään mitään |
 | V29 | voimassa | Luonto, joutsenet ja revontulet ovat mukana jollakin tavalla ("kyllä siellä saa olla joutsenia"). "Suomen postikortit" on taustalla. | koskee:E14, koskee:V19, koskee:P3, koskee:P7 | tuotanto.md#mä halusin siihen niitä joutsenia |
+| V30 | ydin | **Pelkän kuvan pitää riittää.** Video esittää Kullervon eri puolet musiikin visualisointina. Animaation pitää pystyä siihen, katsojan tunnistaa se ilman selitystä, eikä se saa mennä koomiseksi. Tarinan voi ymmärtää tekstistä, vaikka se ei välittyisi videosta. | johtuu:T5, koskee:V17, koskee:V24 | tuotanto.md#ei oikein välity varmaan siitä videosta |
 | V8 | voimassa | Muutokset dynamiikassa, sävellajissa, rytmissä ja soittimissa näkyvät kuvassa. Tärkeimmät: lautaset, triangeli, pizzicatot, jousten linjat, huippu 7:48. | koskee:M10 | tuotanto.md#kaikki tämän graafin muutokset |
 | V9 | voimassa | Musiikin soitinkartta (10 kanavaa) näkyy koko ajan jollain tavalla kuvassa. | koskee:F7, koskee:V5 | tuotanto.md#P75 |
 | V10 | voimassa | Siirtymät ovat selviä: katsoja tietää, mistä mennään minne. Leikkaus osuu musiikin taitteeseen. | koskee:M10 | tuotanto.md#pitää panostaa siirtymiin |
@@ -109,7 +110,8 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K14 | hylätty | Käsikirjoitus v14 "Saari": hän haluaa saarelle, jossa kukaan ei aja häntä pois. Kalevalaista kuvastoa ilman nykyajan ongelmaa; selitykset olivat mietelauseita. | johtuu:V27, johtuu:V28 | tuotanto.md#ei niin kuin kanna vielä tämä saarijuttu |
 | K15 | hylätty | Perusidea "Katso": hän lähettää videoita, ja hänet huomataan vasta, kun hän raivostuu ja rikkoo veneen. Niko: "nyt alkaa olla jo ihan vahva idea", mutta aihe karkasi someen; jatkoversio v16 ei kelvannut. | johtuu:T8, johtuu:V27 | tuotanto.md#nyt alkaa olla jo ihan vahva idea |
 | K16 | hylätty | Käsikirjoitus v16 "Katso": veneen alla asuva luontopoika polttaa veneensä merkkitulena. Niko: "Ei ole." Kullervo oli liian kiltti ja irti vuoden 2027 arjesta. | johtuu:H10 | tuotanto.md#Geminin aineisto työn pohjaksi |
-| K17 | avoin | **Ehdotus v17 "Kärki" (odottaa Nikoa):** Kullervo saa keikkatyönä kaataa niemen metsän, tekee sen paremmin kuin kukaan ja huomaa viimeisen puun kohdalla, että niemellä oli hänen kotinsa. Hän rakentaa sen takaisin liian kovaa, ja se romahtaa. | johtuu:H10, johtuu:K10, johtuu:T8, johtuu:V24, johtuu:V27, koskee:H0, koskee:H6, koskee:H3, koskee:T7, koskee:W10 | kasikirjoitus.md#Perusidea |
+| K17 | hylätty | Ehdotus v17 "Kärki": keikkatyönä kaadettu metsä osoittautuu kodiksi. Niko: "Ei se nyt saa mitään keikkatyötä." Tarina ymmärrettiin vain luettuna, ei kuvasta. | johtuu:V30, johtuu:H10 | tuotanto.md#Ei se nyt saa mitään keikkatyötä |
+| K18 | avoin | **Ehdotus v18 "Järvi" (odottaa Nikoa), puhtaan käsikirjoittajan tekemä:** koko elokuva yhdellä järvellä vuoden ympäri. Hän on liian väkevä sille, mitä rakastaa: ensin hajoaa vene, sitten jää hänen allaan. Kerran hän on hiljaa, eikä mikään hajoa. | johtuu:V30, johtuu:P1, johtuu:P2, johtuu:V24, koskee:H2, koskee:H3, koskee:K10 | kasikirjoitus.md#Kantava kuvaidea |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -198,7 +200,7 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **ei hyväksyttyä versiota.** Tiedostossa on ehdotus v17 "Kärki": perusidea ja kaari ankkureina. | koskee:K17, koskee:W9 | kasikirjoitus.md#ei hyväksyttyä versiota |
+| F1 | ydin | `docs/kasikirjoitus.md`: **ei hyväksyttyä versiota.** Tiedostossa on ehdotus v18 "Järvi", 14 kohtausta ankkureineen. | koskee:K18, koskee:W9 | kasikirjoitus.md#ei hyväksyttyä versiota |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -211,5 +213,5 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Hyväksyykö Niko perusidean v17 "Kärki"? Sen jälkeen kohtaukset kirjoitetaan auki oppaan ankkureilla. | koskee:F1, koskee:K17 | kasikirjoitus.md#odottaa Nikon vastausta |
+| A1 | avoin | Onko v18 "Järvi" oikea suunta? Ehdotus seuraavaksi: muutama avainkuva, joista näkee, välittyykö se ilman selitystä. | koskee:F1, koskee:K18 | kasikirjoitus.md#odottaa Nikon vastausta |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |

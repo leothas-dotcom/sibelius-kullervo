@@ -1,4 +1,7 @@
-# Kullervo 2027, I osa: Johdanto
+# Käsikirjoitus: ei hyväksyttyä versiota · ehdotus v18 "Järvi" (odottaa Nikon vastausta)
+
+Tekijä: puhdas käsikirjoittaja-agentti, joka sai vain kuunteluoppaan, tehtävän "millainen Kullervo on 2027" ja taustatutkimuksen parhaat palat (Nikon idea 22.12.2026). Alkuperäinen teksti on gitissä (4ac479f).
+Tuottajan muutokset on lueteltu luvussa 7.
 
 ## 1. Millainen Kullervo on 2027?
 
@@ -6,7 +9,7 @@ Hän on nuori mies, jolla on paljon enemmän voimaa kuin keinoja säätää sit�
 
 ## 2. Kantava kuvaidea
 
-Koko elokuva tapahtuu yhdellä järvellä, joka näyttää hänet ehjänä vain kun hän on hiljaa: hänen voimansa rikkoo ensin veden, sitten veneen ja lopulta jään, kunnes hän seisoo itse murtamallaan lautalla ilman tietä rantaan.
+Koko elokuva tapahtuu yhdellä järvellä, joka näyttää hänet ehjänä vain kun hän on hiljaa: hänen voimansa rikkoo ensin veden, sitten veneen ja lopulta jään, kunnes hän seisoo itse murtamallaan lautalla ilman tietä rantaan. Vastarannalla näkyvät kaupungin valot, joiden luo hän yrittää.
 
 ## 3. Hänen puolensa ja musiikin teemat
 
@@ -22,12 +25,12 @@ Koko elokuva tapahtuu yhdellä järvellä, joka näyttää hänet ehjänä vain 
 
 ## 4. Kohtaukset
 
-Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla kulkee voimalinja. Vene on vanha puinen soutuvene, ja hän koskee sen laitaa niin kuin ainoaa omaansa.
+Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla on kaupungin valoja ja voimalinja: siellä ovat muut, täällä hän. Vene on vanha puinen soutuvene, ja hän koskee sen laitaa niin kuin ainoaa omaansa.
 
 ### 1. 0:00–0:30 · `alku` – `puhallinpaisutus`
 **Paikka ja valo:** kesäyö, tyyni järvi, usva, matala kellertävä valo.
 **Näkyy:** Alkuruudussa (0:00–0:06) teoksen nimi tummalla vedellä. Nimi haihtuu usvaan. Näemme ylösalaisen nuoren miehen kasvot, ja kamera nousee peilikuvasta häneen. Hän istuu veneessä airot ylhäällä ja silittää laitaa. Vesi on täysin ehjä.
-**Iskut:** `teema_klarinetti` kasvot; `teema_oktaavi` hän nostaa leukansa ja yksi kurki nousee kaislikosta; `teema_oboet` aurinko osuu veteen; `puhallinpaisutus` hän tarttuu airoihin ja vetää keuhkot täyteen.
+**Iskut:** `teema_klarinetti` kasvot; `teema_oktaavi` hän nostaa leukansa ja joutsen nousee kaislikosta; `teema_oboet` aurinko osuu veteen; `puhallinpaisutus` hän tarttuu airoihin ja vetää keuhkot täyteen.
 
 ### 2. 0:30–1:29 · `A_jouset` – `silta_tyonto`
 **Paikka ja valo:** ulappa, aamu kirkastuu, sitten pilvi vie valon.
@@ -39,20 +42,20 @@ Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla kulke
 **Näkyy:** Hankain on irti ja toinen airo kelluu poispäin. Vene pysähtyy. Hän istuu pitkään, kumartuu laidan yli ja näkee kasvonsa, jotka kokoontuvat hitaasti ehjiksi.
 **Iskut:** `pysahdys_1` kaikki liike lakkaa; `torvi` peilikuva tarkentuu; `torvi_huippu` hän melkein hymyilee sille; `torvi_painot` neljä pisaraa hiuksista, neljä rengasta; `pysahdys_2` hänen leukansa kiristyy, pinta on vielä liikkumaton.
 
-### 4. 1:59–3:00 · `isku_h` – `H_sekstolit`
+### 4. 2:00–3:00 · `isku_h` – `H_sekstolit`
 **Paikka ja valo:** kivinen luoto, ukkosrintama, vihertävän tumma valo.
 **Näkyy:** Hän iskee jäljellä olevan airon lappeellaan peilikuvaansa. Hän seisoo ja huutaa. Aallot kääntävät veneen luodolle, ja laidat repeävät. Sitten hän seisoo polviaan myöten vedessä lauta käsissään, katsoo sitä ja päästää irti. Hän ei hae suojaa, vaan kahlaa tuulta vastaan.
-**Iskut:** `isku_h` airo veteen, vesipatsas; `vastaiskut` vene paukahtaa kiviin joka iskulla; `jankutus` hän hakkaa nyrkillä reittään; `fis_huokaukset` lauta irtoaa sormista; `pasuunat` hän nostaa kasvonsa myrskyyn; `H_sekstolit` rankkasade pieksee järven.
+**Iskut:** `isku_h` airo veteen, vesipatsas; `vastaiskut` vene paukahtaa kiviin joka iskulla; `fis_huokaukset` lauta irtoaa sormista; `pasuunat` hän nostaa kasvonsa myrskyyn; `H_sekstolit` rankkasade pieksee järven.
 
 ### 5. 3:00–3:53 · `triangeli_1` – `viulut_hiipivat`
 **Paikka ja valo:** matala hiekkaranta, sade lakkaa, ilta-aurinko, sitten hämärä.
-**Näkyy:** Äkkiä hän juoksee matalassa vedessä, roiskeet kimaltavat ja hän nauraa, kuin mitään ei olisi tapahtunut. Hän pysähtyy kuin seinään: veneen kylki on ajautunut rantaan. Hän istuu sen viereen. Tyyneen veteen ilmestyy heijastus ehjästä veneestä, vaikka rannalla on vain hylky.
-**Iskut:** `laukka` juoksu; `fermaatti` hän jähmettyy, pisarat putoavat; `huokaus_a`, `huokaus_b` polvet pettävät kahdessa vaiheessa; `nikottelu` hän huutaa lyhyesti järvelle, ja `nikottelu_vastaus` kaiku palaa renkaina; `muisto_huilu` ehjä vene vedessä; `muisto_oboe` hänen oma hahmonsa soutamassa sen kyydissä; `muisto_klarinetti` heijastuksen kasvot ovat iloiset; `viulut_hiipivat` tuuli pyyhkii kuvan pois.
+**Näkyy:** Aurinko tulee pilven alta. Hän juoksee matalassa vedessä, roiskeet kimaltavat, ja hän nauraa. Hän pysähtyy kuin seinään: veneen kylki on ajautunut rantaan. Hän istuu sen viereen ja laskee kätensä laidalle, niin kuin alussa. Pimenee, ja vastarannan valot syttyvät.
+**Iskut:** `laukka` juoksu; `fermaatti` hän jähmettyy, pisarat putoavat; `huokaus_a`, `huokaus_b` hän istuutuu kahdessa vaiheessa; `nikottelu` tuuli heilauttaa veneen lautoja; `muisto_huilu`, `muisto_oboe`, `muisto_klarinetti` valot syttyvät vastarannalle kolmessa ryhmässä; `viulut_hiipivat` usva peittää veden.
 
 ### 6. 3:53–5:03 · `K_kaanon` – `isku_fis`
-**Paikka ja valo:** syksy, rantatie koivikossa, sinertävä usva, ruska.
-**Näkyy:** Kurjet lähtevät muuttoon parvi kerrallaan. Hän kävelee niiden alla, pysähtyy tuijottamaan, hyppää sitten pyörän selkään ja ajaa parven perässä. Tie päättyy niemen kärkeen. Parvi jatkaa.
-**Iskut:** `K_tihenee` lisää lintuja; `askellus` askeleet tasan sykkeessä; `hakkaus` yksi oksa tiputtaa vettä samaan kohtaan, ja hän tuijottaa sitä; `hakkaus_liukuu` hänen kätensä puristuu; `kaanon_fis` polkeminen alkaa; `triangeli_2` huurre välähtää; `kaanon_huippu` hän päästää ohjaustangosta ja levittää kädet; `fis_notkahdus` kädet putoavat; `isku_fis` jarrutus, lehdet pölähtävät.
+**Paikka ja valo:** syksy, sama ranta, koivikko, sinertävä usva, ruska.
+**Näkyy:** Joutsenet lähtevät muuttoon parvi kerrallaan, kohti vastarantaa. Hän kävelee niiden alla, pysähtyy ja lähtee sitten juoksemaan niiden mukana, kädet levällään. Ranta loppuu niemen kärkeen. Parvi jatkaa järven yli, hän jää.
+**Iskut:** `K_tihenee` lisää lintuja; `askellus` askeleet tasan sykkeessä; `hakkaus` hän pysähtyy, vain yksi oksa tippuu; `kaanon_fis` juoksu alkaa; `triangeli_2` kuura välähtää askelten alla; `kaanon_huippu` kädet leviävät; `fis_notkahdus` ranta loppuu; `isku_fis` hän jarruttaa vesirajaan, lehdet pölähtävät.
 
 ### 7. 5:03–6:15 · `c_kudos` – `lautanen_1`
 **Paikka ja valo:** sama niemi, ensilumi, järvi jäätyy, matala talviaurinko.
@@ -65,29 +68,29 @@ Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla kulke
 **Iskut:** `ketju_1`–`ketju_4` neljä vajoamista; `E_duuri` valo avautuu koko järvelle; `pizzicatot` pienet ilmakuplat nousevat jään alla; `S_teema` hän hymyilee; `S_matala` tumma varjo kulkee jään alla; `puupuhaltimet_painot` kämmen koskettaa, heijastus huurtuu.
 
 ### 9. 7:07–8:08 · `vaara_alku` – `laajennus_laskee`
-**Paikka ja valo:** ulapan jää, sinipunainen iltapäivä, tuisku.
-**Näkyy:** Hän nousee, horjahtelee edestakaisin ja lähtee sitten suoraan tuulta vastaan. Kuva toistaa soudun rakenteen: sama kulma ja sama suunta, mutta vanan tilalla on syvä jälki lumessa. Lopuksi hän seisoo kädet levällään valtavalla jäällä.
-**Iskut:** `vaara_alku_keinuu` paino jalalta toiselle; `T_kertaus` ensimmäinen pitkä askel; `T_paisutus` hän juoksee; `lautanen_3` matala aurinko leimahtaa pilven alta; `laajennus` kädet leviävät, kamera loittonee; `laajennus_laskee` tuisku laskeutuu.
+**Paikka ja valo:** ulapan jää, sinipunainen iltapäivä, tuisku nousee.
+**Näkyy:** Hän nousee ja lähtee jäätä pitkin suoraan kohti vastarannan valoja. Kuva toistaa soudun: sama kulma ja sama suunta, mutta vanaveden tilalla on syvä jälki lumessa. Kamera nousee: hän on pieni valtavalla jäällä. Tuisku peittää valot, sitten rannat. Hän jatkaa silti.
+**Iskut:** `vaara_alku_keinuu` paino jalalta toiselle; `T_kertaus` ensimmäinen pitkä askel; `T_paisutus` hän juoksee; `lautanen_3` matala aurinko leimahtaa pilven alta koko jäälle; `laajennus` kamera loittonee; `laajennus_laskee` tuisku peittää vastarannan.
 
 ### 10. 8:08–8:54 · `silta_huilu` – `pitka_paisutus`
-**Paikka ja valo:** pakkasyö, kuu ja vihreät revontulet, jää peilinä.
-**Näkyy:** Hän istuu yksin ja puhaltaa huurua. Sitten hän alkaa laulaa hiljaa. Laulaessaan hän nousee, ja revontulet vastaavat: jokainen nousu sytyttää ne korkeammalle. Hän näyttää ensimmäistä kertaa kokonaiselta liikkuessaankin.
-**Iskut:** `silta_huilu` lumihiutaleet pyörähtelevät; `laulu` suu avautuu; `laulu_fis` hän nousee polvilleen; `laulu_a` seisomaan; `laulu_c` pää taakse, koko taivas syttyy; `pitka_paisutus` hänen ilmeensä muuttuu kaipauksesta uhmaksi, hän kääntyy.
+**Paikka ja valo:** pakkasyö jäällä, lumisade harvenee, heikko revontulten kajo.
+**Näkyy:** Hän on pysähtynyt. Mitään rantaa ei näy. Hän istuu ja laulaa hiljaa, hengitys huuruaa. Hän nousee laulaessaan, ja kajo taivaalla nousee mukana. Sitten hän näkee lumessa jalanjäljet. Hänen kasvonsa kirkastuvat: täällä on joku muu.
+**Iskut:** `silta_huilu` lumihiutaleet pyörähtelevät; `laulu` suu avautuu; `laulu_fis` hän nousee polvilleen; `laulu_a` seisomaan; `laulu_c` kajo korkeimmillaan; `pitka_paisutus` hän huomaa jäljet.
 
 ### 11. 8:54–10:17 · `laulu_e_molli` – `katko`
-**Paikka ja valo:** sama yö, revontulet teräksenkylmät, lopuksi ylhäältä kuunvalossa.
-**Näkyy:** Hän astuu raskaasti: kolme askelta, seisahdus, kolme askelta. Jokaisesta askeleesta lähtee särö. Hän kulkee kaarta, ja ylhäältä näemme, että säröt seuraavat täsmälleen hänen jälkiään ja kaari sulkeutuu renkaaksi. Hän ei katso alas.
-**Iskut:** `patarumpukutsu` askeleet ja säröt joka kutsulla; `kaari_huippu` kamera nousee, rengas näkyy puolivalmiina; `kutsu_yksin` kolme askelta täysin paljaassa kuvassa; `lapimurto` hän juoksee; `huippu_h` säröt kohtaavat melkein; `lautanen_4` rengas sulkeutuu; `pauhu` musta vesi työntyy rakoon; `katko` kaikki pysähtyy, hän kääntää päätään ja näkee veden joka puolella.
+**Paikka ja valo:** sama yö, tähdet tulevat esiin, lopuksi kuva suoraan ylhäältä.
+**Näkyy:** Hän seuraa jälkiä raskain askelin, laulaen täyttä ääntä. Joka askeleesta lähtee särö, eikä hän huomaa. Kamera nousee vähitellen: jäljet kaartuvat. Ne ovat hänen omansa, ja hän kiertää niitä ympyrää. Hän pysähtyy, katsoo jälkeä ja omaa jalkaansa. Hän raivostuu ja juoksee, ja rengas repeää auki. Musta vesi nousee rakoon joka puolella.
+**Iskut:** `patarumpukutsu` askeleet ja säröt, kamera joka kutsulla vähän ylempänä; `kaari_huippu` rengas näkyy kokonaan; `kaari_tummuu` hän hidastaa; `vaisto` hän pysähtyy; `kutsu_yksin` jalka oman jäljen päällä; `lapimurto` hän juoksee; `huippu_h` säröt kohtaavat melkein; `lautanen_4` rengas sulkeutuu; `pauhu` musta vesi työntyy rakoon; `katko` kaikki pysähtyy.
 
 ### 12. 10:17–11:13 · `syke` – `syke_yksin`
 **Paikka ja valo:** jäälautta mustassa vedessä, valo sammuu vaiheittain.
-**Näkyy:** Hän seisoo lautalla. Rako levenee. Hän astuu reunalle, mittaa matkaa, perääntyy, istuu ja vetää hupun päähän. Revontulet, kuu ja rannan metsä katoavat yksitellen, kunnes näkyvät vain hän, lautta ja vesi.
+**Näkyy:** Hän seisoo lautalla. Rako levenee. Hän astuu reunalle, mittaa matkaa, perääntyy, istuu ja vetää hupun päähän. Tuisku on poissa ja vastarannan valot näkyvät taas, mutta niihin ei pääse. Ne sammuvat yksitellen, kunnes näkyvät vain hän, lautta ja vesi.
 **Iskut:** `syke` lautta keinahtaa ja reunasta lähtee rengas joka näppäyksellä; `syke_huokaus` hengityshuuru; `syke_leimahdus` hän nousee puoliksi ja lysähtää; `syke_yksin` vain keinunta, yhä pienempänä.
 
 ### 13. 11:13–12:05 · `kooda` – `suuri_tauko`
-**Paikka ja valo:** lautta, taivas repeää valoon.
-**Näkyy:** Hän on jo pystyssä huppu poissa ja laulaa täyttä ääntä. Koko järvi vastaa: jokainen teeman sävel murtaa jäätä kauempana, ja lohkareet nousevat pystyyn rantaan asti. Hän ei pyydä apua, hän julistaa.
-**Iskut:** `kooda` ensimmäinen jättiläissärö; `kooda_oktaavi` kädet levälleen; `kooda_lasku` neljä murtumaa kohti kameraa; `F_duuri` taivas muuttuu syvän punaiseksi, ainoan kerran koko elokuvassa; `loppuisku` hän sulkee suunsa; `suuri_tauko` pisarat ja lumi laskeutuvat, punainen katoaa.
+**Paikka ja valo:** lautta. `kooda` sytyttää koko taivaan punaiseksi, ainoan kerran elokuvassa.
+**Näkyy:** Hän on jo pystyssä huppu poissa ja huutaa täyttä kurkkua. Koko järvi vastaa: jokainen teeman sävel murtaa jäätä kauempana, ja lohkareet nousevat pystyyn rantaan asti. Punainen vaihtuu vihreäksi, ja hän vaikenee.
+**Iskut:** `kooda` ensimmäinen jättiläissärö; `kooda_oktaavi` kädet levälleen; `kooda_lasku` neljä murtumaa kohti kameraa; `F_duuri` taivas vaihtuu vihreäksi, jää lakkaa liikkumasta; `loppuisku` hän sulkee suunsa; `suuri_tauko` lumi laskeutuu, taivas hiipuu.
 
 ### 14. 12:05–12:54 · `sointu_1` – `viimeinen`
 **Paikka ja valo:** tyyni musta avovesi, hailakka aamunkajo.
@@ -97,11 +100,25 @@ Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla kulke
 ## 5. Viisi kuvaa, jotka jäävät mieleen
 
 1. Airo lyö omaa peilikuvaa.
-2. Rannalla on hylky, vedessä sen ehjä heijastus.
+2. Mies istuu veneen hylyn vieressä käsi laidalla, niin kuin alussa.
 3. Mies polvillaan jäällä kultaisessa valossa näkee itsensä.
-4. Ylhäältä: hänen jalanjälkensä ovat piirtäneet suljetun renkaan.
+4. Ylhäältä: jäljet, joita hän on seurannut, ovat hänen omansa ja sulkeutuvat renkaaksi.
 5. Käsi senttimetrin päässä veden pinnasta.
 
 ## 6. Heikoin kohta
 
 Lopun järvenlaajuinen murtuminen (kohtaus 13) voi näyttää katastrofi- tai supersankarielokuvalta. Silloin mies muuttuu ilmiöksi. Se täytyy pitää hitaana ja raskaana, hänen kasvonsa suurina ja lohkareet kauempana, ja testata liikkuvana kuvana ennen muuta rakentamista. Toinen riski on kohtauksen 11 toisteisuus: askel ja särö toistuvat lähes 50 sekuntia, joten kameran nousun on paljastettava koko ajan uutta.
+
+## 7. Tuottajan muutokset ja mistä ne tulevat
+Puhtaan version runko, järvi, neljätoista kohtausta ja lopun käsi ovat ennallaan. Muutettu:
+- **Vastarannan valot** antavat hänelle suunnan ja vuoden 2027. Testissä ei ymmärretty, minne hän jäällä menee.
+- **Omat jäljet** (9–11): timantti vanhoista käsikirjoituksista, v11 (Nikon hyväksymä runko): hän ilahtuu jäljistä, kunnes huomaa ne omikseen. Nyt renkaalla on syy.
+- Kurjet vaihdettu joutseniin, pyörä pois. Punainen on huipussa 11:13 ja vihreä F-duurissa, niin kuin Niko on toivonut. Hylyn ehjä heijastus pois, koska se näyttää virheeltä.
+
+## 8. Mitä vanhoissa käsikirjoituksissa on yhteistä (luettu 22.12.2026: v3–v17)
+Lähes jokaisessa toistuu sama ydin: **mihin hän koskee, se hajoaa, ja kerran hän on niin hiljaa, ettei mikään hajoa.** Niko 7.12.2026: "mihin se sitten koskeekin, niin hajoaa ... tosi hyvä introduction". Veneen hajoaminen, joutsenet, E-duurin rauha, sama paikka talvella ja punainen taivas ovat mukana melkein aina. Juonet niiden ympärillä kaatuivat, koska ne piti selittää. Puhdas käsikirjoittaja päätyi samaan ytimeen tietämättä vanhoista.
+
+## 9. Testi: katsoja sai vain sen, mitä ruudulla näkyy (kaksi tekoälylukijaa, ennen luvun 7 jälkimuutoksia kohtiin 5, 9–11)
+- Katsoja: "Miehestä, jonka oma voima rikkoo sen, mitä hän rakastaa, ja joka yrittää oppia koskemaan varovasti."
+- Animaation ohjaaja: varmasti toimivat 1, 6, 7, 9, 10, 12, 13. Suurin riski on 4 (raivo veneessä voi näyttää kiukuttelulta). Yksi järvi kantaa "mutta niukasti": 7–14 ovat samalla jäällä ja tarvitsevat suuria valon ja kuvakulman vaihteluja.
+- Lukijakaan ei näe oikeaa kuvaa. Vasta avainkuvat kertovat, välittyykö tämä.
