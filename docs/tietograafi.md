@@ -111,7 +111,8 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K15 | hylätty | Perusidea "Katso": hän lähettää videoita, ja hänet huomataan vasta, kun hän raivostuu ja rikkoo veneen. Niko: "nyt alkaa olla jo ihan vahva idea", mutta aihe karkasi someen; jatkoversio v16 ei kelvannut. | johtuu:T8, johtuu:V27 | tuotanto.md#nyt alkaa olla jo ihan vahva idea |
 | K16 | hylätty | Käsikirjoitus v16 "Katso": veneen alla asuva luontopoika polttaa veneensä merkkitulena. Niko: "Ei ole." Kullervo oli liian kiltti ja irti vuoden 2027 arjesta. | johtuu:H10 | tuotanto.md#Geminin aineisto työn pohjaksi |
 | K17 | hylätty | Ehdotus v17 "Kärki": keikkatyönä kaadettu metsä osoittautuu kodiksi. Niko: "Ei se nyt saa mitään keikkatyötä." Tarina ymmärrettiin vain luettuna, ei kuvasta. | johtuu:V30, johtuu:H10 | tuotanto.md#Ei se nyt saa mitään keikkatyötä |
-| K18 | avoin | **Ehdotus v18 "Järvi" (odottaa Nikoa), puhtaan käsikirjoittajan tekemä:** koko elokuva yhdellä järvellä vuoden ympäri. Hän on liian väkevä sille, mitä rakastaa: ensin hajoaa vene, sitten jää hänen allaan. Kerran hän on hiljaa, eikä mikään hajoa. | johtuu:V30, johtuu:P1, johtuu:P2, johtuu:V24, koskee:H2, koskee:H3, koskee:K10 | kasikirjoitus.md#Kantava kuvaidea |
+| K18 | avoin | **v18 "Järvi" (syrjässä, Niko ei ottanut kantaa ja ehdotti omaa ideaansa), puhtaan käsikirjoittajan tekemä:** koko elokuva yhdellä järvellä vuoden ympäri. Hän on liian väkevä sille, mitä rakastaa: ensin hajoaa vene, sitten jää hänen allaan. Kerran hän on hiljaa, eikä mikään hajoa. | johtuu:V30, johtuu:P1, johtuu:P2, johtuu:V24, koskee:H2, koskee:H3, koskee:K10 | hylatyt/kasikirjoitus_v18_jarvi.md#Kantava kuvaidea |
+| K19 | avoin | **Kokeilu v19 "Uudenvuodenilta" (Nikon idea, hän on itsekin epäileväinen):** kutsu juhliin, epäröinti, matka yhtenä iltana. Hän rikkoo pyörän, pitkospuut ja juhlan oven. Syke = vuoden viimeinen minuutti, 11:13 = keskiyö ja punaiset raketit. | johtuu:V30, johtuu:P1, johtuu:P4, johtuu:P5, johtuu:P6, johtuu:P7, koskee:H2, koskee:H3 | tuotanto.md#uuden vuoden ilta tästä |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -200,7 +201,7 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **ei hyväksyttyä versiota.** Tiedostossa on ehdotus v18 "Järvi", 14 kohtausta ankkureineen. | koskee:K18, koskee:W9 | kasikirjoitus.md#ei hyväksyttyä versiota |
+| F1 | ydin | `docs/kasikirjoitus.md`: **ei hyväksyttyä versiota.** Tiedostossa on kokeilu v19 "Uudenvuodenilta", kevyt kuvakäsikirjoitus; kuvat `runs/kortti/uusivuosi/kuvakasikirjoitus.jpg`. | koskee:K19, koskee:W9 | kasikirjoitus.md#ei hyväksyttyä versiota |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -213,5 +214,5 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Onko v18 "Järvi" oikea suunta? Ehdotus seuraavaksi: muutama avainkuva, joista näkee, välittyykö se ilman selitystä. | koskee:F1, koskee:K18 | kasikirjoitus.md#odottaa Nikon vastausta |
+| A1 | avoin | Saako uudenvuodenillasta jotain? Ehdotus seuraavaksi: luonnoskuvat ajoitettuna musiikin päälle, jotta sen näkee ja kuulee yhdessä. | koskee:F1, koskee:K19 | kasikirjoitus.md#Valinta Nikolle |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |
