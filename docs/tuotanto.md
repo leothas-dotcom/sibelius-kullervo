@@ -2708,3 +2708,7 @@ Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuv
 | 7 | koko elokuva videona musiikin kanssa, loki, commit | video olemassa | – |
 
 Säännöt: yksi rakennuskierros ja enintään yksi korjauskierros per vaihe ja tiedosto; tuottaja ei sano mistään "kunnossa" katsomatta sitä täydessä koossa; Nikolle rivi joka vaiheen jälkeen. Arvio: noin 4 miljoonaa sonnet-tokenia ja neljä tuntia, jos mikään vaihe ei kaadu.
+
+**Niko 23.12.2026 (sanatarkasti):** "Siis montako kertaa pitää korjata, että jään päälle ei tule vesirenkaita. Siis veteen tulee renkaita, jäähän ei tule renkaita. Siihen voi tulla vaikka halkeamia. Miksi teet saman virheen joka kerta?"
+
+**Syy ja korjaus (tuottaja):** virhe tuli joka kerta takaisin, koska se oli kirjoitettu käsikirjoitukseen ("jokaisesta askeleesta leviää jäähän leveä matala väre", K11, 7:36,8) eikä kieltoa ollut missään: rakentaja teki sen, mitä teksti pyysi, ja viimeisin toimittaja vaihtoi sen vain "lumipölyn kehäksi". Nyt: kielto graafissa (E16), käsikirjoitus ja speksi pyytävät halkeamia, ja `selka.js`:n renkaat (`vare`, `vareKuva`) vaihdetaan halkeamiksi heti, kun talon rakentaja on päästänyt tiedoston.

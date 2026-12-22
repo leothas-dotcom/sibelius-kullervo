@@ -209,7 +209,7 @@
 ### K11 · Jään yli · paikat `selka`, `ilmakuva`
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
-| A | 7:17,8–7:40,0 | kuutamoinen jäinen selkä, sula jää taakse, valorivi kasvaa, kuu juoksee mukana jäässä, askelista leveä matala lumipölyn kehä | `juoksu` kiihtyy, lähikuva sivulta, ilo | sivulta kuten pyöräilyssä, lähikuva, laaja |
+| A | 7:17,8–7:40,0 | kuutamoinen jäinen selkä, sula jää taakse, valorivi kasvaa, kuu juoksee mukana jäässä, askelista ohuet halkeamat jäähän (ei renkaita: jää ei väreile) | `juoksu` kiihtyy, lähikuva sivulta, ilo | sivulta kuten pyöräilyssä, lähikuva, laaja |
 | B | 7:40,0–7:44,3 | valoista erottuu keltainen talo, portti ja kaksi tulta | hidastaa juuri ennen tätä; ei kuvassa | hänen silmiensä korkeudelta, talo keskellä |
 | C | 7:44,3–7:47,5 | talo lähenee, kultainen vana nousee | täysi juoksu, pää ylös | sivulta |
 | D | 7:47,5–8:02,0 | **ylhäältä:** vasemmalla jäälakeus ja yksi jälkijono, keskellä talo ja portti, oikealla tulien rivi, monien polku, nuotio ja sen ympärillä juhlijat mustina siluetteina, heidän pitkät varjonsa, telineessä raketit; kultainen valo syttyy ja hiipuu | pieni juokseva hahmo talon vasemmalla puolella | korkealta, hidas liuku oikealle, laajenee vähän |

@@ -290,7 +290,7 @@ Vaikein kohta: jään notkuminen ilman että se näyttää rikkoutuvan. Ratkaisu
 | 7:17,8 | T_kertaus | **Hän juoksee oikealle valtavaa kuutamoista järvenselkää, sula ja joutsenet jäävät kauas taakse.** | Päätös, pitkä juoksuaskel, reppu selässä, takki kuurassa. | Sama sivukuva ja suunta kuin pyöräilyssä. |
 | 7:23,5 | T_kaari | Valorivi taivaanrannassa kasvaa ensimmäistä kertaa silmissä, lumi pöllyää askelista kaarena. | Leuka nousee, silmät kirkastuvat. | Kulkee rinnalla. |
 | 7:28,2 | A43 | Vauhti kiihtyy, kuu juoksee mukana kiiltävässä jäässä. | Kädet pumppaavat lujasti, huivi ja keltainen tukka liehuvat. | Kasvot lähellä, kulkee rinnalla. |
-| 7:36,8 | T_basso_askeltaa | Jokaisesta askeleesta leviää jään pinnalle leveä matala lumipölyn kehä. Jää kestää. | Askel pitenee, suu aukeaa, päätös liukuu iloon. Juuri ennen 7:40 hän hidastaa ja katsoo eteen. | Laaja sivukuva. |
+| 7:36,8 | T_basso_askeltaa | Jokaisesta askeleesta lähtee jäähän ohuita halkeamia, jotka jäävät hänen jälkeensä. Jää kestää. (Ei renkaita: jää ei väreile.) | Askel pitenee, suu aukeaa, päätös liukuu iloon. Juuri ennen 7:40 hän hidastaa ja katsoo eteen. | Laaja sivukuva. |
 | 7:40,0 | T_vetaytyy | Valoista erottuu keltainen talo, portti ja kaksi ulkotulta: sama kuva kuin puhelimessa. | Ei kuvassa: katsomme hänen silmillään. | Suoraan kohti taloa jään yli, talo kasvaa hitaasti. |
 | 7:44,3 | T_paisutus | Talo lähenee nopeasti. | Lähtee uudestaan täyteen juoksuun. | Takaisin sivukuvaan. |
 | 7:46,8 | FF3 | Kaukaa kylän laidalta nousee yksi paksu kultainen vana. | Pää kääntyy ylös vanan perään. | Sama sivukuva. |
