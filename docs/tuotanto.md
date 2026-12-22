@@ -2459,3 +2459,16 @@ Aineisto (12 kappaletta, "Kullervo vuonna 2027") on sanatarkasti tiedostossa `do
 > "Siis anteeksi, mitä? Meinaat laittaa sinne jotain emojeja vai? No, etpä laita kyllä."
 
 **Tuottaja:** ehdotin kutsuun kuvamerkkejä (lasit, raketti, kello); Niko kielsi. Kutsu on pelkkä kuva: sama talo kuin perillä, ikkunat valaistuina, portti auki, ulkotulet, ilotulitus talon yllä. Skillihaku (Nikon pyyntö: animointiskilli) ei löytänyt Nikon skilliluettelosta animointiskilliä; aiemmin hyväksytyistä skilleistä poimitut animaation periaatteet ovat `docs/saannot.md` 17b:ssä, ja niihin lisätään kiinnityssääntö (esine kulkee kantajansa nivelen mukana).
+
+### 22.12.2026 ilta/yö – Tuottaja: laituri K1–K2, sokea raati kierrokset 1–2 ja niiden päätökset
+**Menetelmä:** kolme tuoretta tarkastajaa (sonnet, eivät tunne suunnitelmaa), kukin avaa joka kuvan täydessä koossa: A kädet, jalat ja esineet · B rakenteet, tila ja perspektiivi · C valo, varjot ja tarinan ymmärrettävyys. Kuvat `runs/kortti/ilta/raati1…3/`.
+**Kierros 1 (13 kuvaa):** T-laituri takaa ja suora laituri sivulta eivät olleet sama paikka → rakennettu uudestaan: yksi suora laituri, yksi kuvasuunta (järvenpää ja penkki vasemmalla, ranta oikealla).
+**Kierros 2 (19 kuvaa):** tarina ymmärrettiin (mies istuu laiturilla, näkee puhelimessa valaistun talon ja ilotulituksen, nousee, epäröi, taluttaa pyörän rantaan), mutta: katkennut lankku näytti tummalta suorakulmiolta ja jalka puuttuvalta · rannassa suoria saumoja ja läpikuultava kaista · puhelin ei näkynyt penkillä ennen lähikuvaa ja oli sitten yhtäkkiä kädessä · puhelinkäsi valkoinen kuin hansikas · pyörä seisoi ilman tukea · jäällä irrallinen varjoläiskä · vene näytti sikarilta · kaidetolpat eivät liittyneet mihinkään.
+**Päätökset (tuottaja):**
+- Penkki on laiturin suuntainen (1,25 m), hän istuu sen rannanpuoleisessa päässä, **puhelin makaa penkillä hänen takanaan** ja näkyy sivukuvissa. Hän ottaa sen penkiltä rigin toiminnolla `TOIMINNOT.puhelinPenkilta` (nojaa taakse, kurkottaa, tarttuu, nostaa); penkillä makaava puhelin ja rigin puhelin ovat samassa kohdassa ja asennossa tarttumishetkellä. Poiminta, katsominen ja taskuun pano ovat yhdessä kokokuvassa.
+- Ilta on valoisa: ruudun valo on vain heikko sävy kädessä ja kasvoissa.
+- Pyörä seisoo seisontatuella keskellä kantta. Kaidetolppien tilalla matalat kiinnityspaalut (takarivi nousee kannen läpi puoli metriä).
+- Varjot pitkiksi auringon mukaan (aurinko matalalla takana vasemmalla): laiturin oma varjo jäällä ja siitä jatkuvat hahmon, pyörän ja paalujen varjot.
+- Lankku: tapahtuma pidetään (hänen voimansa rikkoo paikkoja), mutta ei reikää eikä katoavaa jalkaa: **kaksi lankkua katkeaa ja painuu notkolle, jalka vajoaa niiden mukana kymmenisen senttiä**. Kuvataan ylempää, jotta kansi näkyy.
+- Ranta on oikeaa maata: laiturin pää lumen alla, kinos laskee jäälle tasopinona, rantaviiva kaartuu etualalle. Vene piirretty uudestaan (köli, keularanka, limilaudat, kinos kylkeä vasten). Polku ilman jälkipisteitä.
+- Laaja alkukuva näyttää koko laiturin penkistä rantaan.

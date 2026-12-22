@@ -485,6 +485,25 @@ function puhelinAsento(vaihe = 1, p = {}) {
   if (al > 0) { const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0] + 0.10, al), lerp(W[1], R[1] + 0.16, al), lerp(148, 78, al), 1]; b.kaula = lerp(b.kaula, 6, al); b.paa = lerp(b.paa, -4, al); b.puhKulma = lerp(4, 0, al); b.puhKierto = lerp(54, 62, al); }
   return b;
 }
+// PUHELIN PENKILTÄ (tuottaja 22.12.2026; raati 2: "puhelin on yhtäkkiä kädessä"). Puhelin makaa penkillä hänen takanaan vaakasuorassa, yläpää taaksepäin;
+// p.ote = [x, y] = otekohta rigin yksiköissä (kohtaus laskee sen puhelimen paikasta). vaihe 0 = istuu, lähikäsi reidellä · 0..0.42 käsi kurkottaa taakse ja
+// vartalo nojaa mukana (käsivarsi ei muuten yllä penkkiin) · 0.42..0.52 käsi on paikallaan ja sormet sulkeutuvat · 0.52..1 nostaa puhelimen katseen eteen (= puhelin(1)).
+// b.puhelin on 1 vasta, kun ote on kiinni (vaihe >= 0.47): siihen asti kohtaus piirtää puhelimen penkille samaan kohtaan ja asentoon (vaaka, syrjä katsojaan).
+const POIMI_KULMA = -50;   // käden suunta tarttuessa: taakse alas
+function puhelinPenkilta(vaihe = 0, p = {}) {
+  const u = clamp(vaihe, 0, 1), loppu = puhelinAsento(1, { istuu: 1 }), b = A({ ...loppu });
+  const kur = sst(0, 0.40, u) * (1 - sst(0.52, 0.86, u)), nos = sst(0.52, 1, u), ote = sst(0.42, 0.50, u);
+  b.s1 = loppu.s1 - (p.noja1 ?? 27) * kur; b.s2 = loppu.s2 - (p.noja2 ?? 23) * kur; b.kaula = lerp(lerp(12, 4, kur), loppu.kaula, nos); b.paa = lerp(lerp(6, 26, kur), loppu.paa, nos);
+  b.kaanto = lerp(loppu.kaanto ?? 0.6, 0.34, kur);
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), R = reidelleIK(k0, 'E'), hx = dirA(POIMI_KULMA), G = p.ote || [-1.96, 1.645], Wg = ikOte(G, hx, 1), Wv = loppu.ikE;
+  const f1 = sst(0, 0.42, u), kaari = Math.sin(Math.PI * f1) * 0.30;
+  let W = [lerp(R[0], Wg[0], f1), lerp(R[1], Wg[1], f1) + kaari], ang = lerp(R[2], POIMI_KULMA, f1);
+  if (u > 0.52) { W = lerp2([Wg[0], Wg[1]], [Wv[0], Wv[1]], nos); ang = lerp(POIMI_KULMA, Wv[2], nos); }
+  b.ikE = [W[0], W[1], ang, 1]; b.kE = u < 0.42 ? lerp(4.6, 4, f1) : lerp(4, 2, ote); b.kPeiliE = 0.295 * (1 - f1);
+  b.puhelin = u >= 0.47 ? 1 : 0; b.puhKulma = lerp(-90 - POIMI_KULMA, 4, nos); b.puhKierto = lerp(90, 54, sst(0.56, 0.95, u)); b.puhOte = 0.30;
+  b.ilme = { ...loppu.ilme, katseY: lerp(lerp(0.1, 0.55, kur), loppu.ilme.katseY, nos), katseX: lerp(0, -0.75, kur) };
+  return b;
+}
 // puhelin taskuun: sama liike kuin kortilla; levy kääntyy syrjälleen ja liukuu takin rintamuksen alle (piirretään vartalon taakse), käsi palaa pohjaan.
 function puhelinTaskuun(pohja, vaihe = 0, p = {}) {
   const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
@@ -816,7 +835,7 @@ const kaari = (f) => (v = 1, ...r) => {
   if (b1.puuttuu != null) o.puuttuu = b1.puuttuu * e;
   return o;
 };
-export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun, puhelin: puhelinAsento, puhelinTaskuun,
+export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun, puhelin: puhelinAsento, puhelinTaskuun, puhelinPenkilta,
   kasiSilmille: kaari(kasiSilmille), kasiKorvalle: kaari(kasiKorvalle), kadetSuulle: kaari(kadetSuulle), kadetPolvilla: kaari(kadetPolvilla), paaKasiin: kaari(paaKasiin),
   kammenet: kaari(kammenet), lammittely: kaari(lammittely), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto), kuulaKanto: kaari(kuulaKanto) };
 
@@ -1781,7 +1800,7 @@ export function piirraKeho(ctx, o) {
       cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
       cx.transform(X[0] / wp, X[1] / wp, Yd[0] / h, Yd[1] / h, TL[0], TL[1]);
       const g = cx.createLinearGradient(0, 0, wp, h); g.addColorStop(0, '#7C86AE'); g.addColorStop(0.35, '#3A4260'); g.addColorStop(1, '#161A28'); cx.fillStyle = g; cx.fillRect(0, 0, wp, h);
-      if (valo > 0.004) { cx.globalAlpha = valo; const kuva = o.puhKuva || a.puhKuva; if (kuva) kuva(cx, wp, h); else { cx.fillStyle = '#DDE7FF'; cx.fillRect(0, 0, wp, h); } cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = 1; cx.fillStyle = `rgba(190,208,255,${(0.42 * valo).toFixed(3)})`; cx.fillRect(0, 0, wp, h); }
+      if (valo > 0.004) { cx.globalAlpha = valo; const kuva = o.puhKuva || a.puhKuva; if (kuva) kuva(cx, wp, h); else { cx.fillStyle = '#DDE7FF'; cx.fillRect(0, 0, wp, h); } cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = 1; cx.fillStyle = `rgba(190,208,255,${(0.14 * valo).toFixed(3)})`; cx.fillRect(0, 0, wp, h); }
       cx.restore();
     } });
     else U(zP + 0.05, [{ muoto: [pyo(e + w * 0.56, PH * 0.80, e + w * 0.86, PH * 0.93, 0.03)], vari: '#0B0D15' }]);

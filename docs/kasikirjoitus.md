@@ -30,22 +30,22 @@ Vene käännettynä rannalla lumen alla (runo 35: hän soutaa veneen hajalle) ·
 
 **1 · Laiturin nokassa (0:00,0–0:30,4)**
 *Tunne:* Levosta epäröintiin; sen näkee siitä, että hän laskee puhelimen, ottaa sen uudestaan ja katsoo kaukaista valoa.
-*Kamera:* Sivukuva koko kohtauksen ajan (yksi suora laituri, yksi katselusuunta: järvenpää ja penkki vasemmalla, ranta oikealla). Valtava järvi 2,5 s paikallaan, sitten yksi 10 sekunnin lähestyminen häneen.
+*Kamera:* Sivukuva koko kohtauksen ajan (yksi suora laituri, yksi katselusuunta: järvenpää ja penkki vasemmalla, ranta oikealla). Laaja kuva näyttää koko laiturin penkistä rantaan 2,5 s paikallaan, sitten yksi 10 sekunnin lähestyminen häneen. Esinekuva penkistä ylhäältä, sen jälkeen kokokuva istuvasta samalta sivulta.
 *Valo:* Matala aurinko vasemmalla takana, keltainen ja roosa taivas peilaa kirkkaassa jäässä; varjot lankeavat katsojaa kohti ja vähän oikealle (kannelle, jäälle laiturin eteen ja rannan lumelle); horisontissa oikealla pieni rivi keltaisia valoja.
 *Kalevala:* Tuohikontti selässä, puukko vyöllä.
 
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
-| 0:00,5 | A1 | **Valtava peilikirkas jäinen järvi auringonlaskussa. Pitkä laituri, sen nokassa pieni mies ja pyörä. Todella kaukana horisontissa, monen vaaran takana, pieni rivi valoja**; alkuruudun teksti | – | laaja, paikallaan |
+| 0:00,5 | A1 | **Valtava peilikirkas jäinen järvi auringonlaskussa. Pitkä laituri näkyy kokonaan: sen nokassa vasemmalla penkki, pieni mies ja pyörä, oikealla lumiranta. Todella kaukana horisontissa, monen vaaran takana, pieni rivi valoja**; alkuruudun teksti | – | laaja, paikallaan |
 | 0:03,0 | alku_viulut | Tuuli kuljettaa ohutta lunta jään yli kohti kaukaisia valoja | – | lähestyminen alkaa |
 | 0:07,2 | teema_oktaavi | Teksti häipyy; aurinko koskettaa metsän reunaa, valot horisontissa tuikkivat | – | lähestyminen jatkuu |
-| 0:11,4 | torvisointu | Kullervo istuu laiturin nokassa penkillä kasvot kohti valoja, kontti selässä; puhelin on penkillä hänen takanaan (sivukuvassa hänen peitossaan, näkyy vasta esinekuvassa) | lepo; hartiat alhaalla, hengitys huuruaa | lähestyminen jatkuu |
-| 0:12,7 | klarinetti_laskee | Pyörä seisoo laiturin kaiteen tolpan vieressä hänen ja rannan välissä | katse laiturin lankuissa | lähestyminen pysähtyy kokokuvaan |
-| 0:16,1 | teema_oboet | **Puhelin syttyy penkin laudalla: kutsu, jossa on keltainen talo yöllä, ikkunat valaistuina, portti auki, kaksi ulkotulta ja ilotulitus talon yllä** | ei kuvassa | esinekuva suoraan ylhäältä: penkin laudat, lunta ja puhelin; ei käsiä |
-| 0:16,8 | basso_liikkuu | Ruudun valo leviää penkin lumiselle laudalle | ei kuvassa | sama kuva, hidas liuku kohti ruutua |
-| 0:20,0 | torven_painot | Puhelin on hänen kädessään pystyssä, ruutu häneen päin, valo kasvoilla. Hän laskee sen reidelleen, ruutu sammuu ja kasvot pimenevät | ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus puolikuvaan, valot kaukana oikealla |
-| 0:25,7 | A2 | Puhelimen valo osuu uudestaan hänen kasvoihinsa: hän on nostanut sen takaisin | orpo; huulet yhteen | sama puolikuva |
-| 0:26,2 | puhallinpaisutus | Hän työntää puhelimen taskuun istualtaan, **nousee penkiltä** ja jää katsomaan horisontin valoja | tasku 1,1 s, nousu kaksi sekuntia: vartalo nojaa ensin eteen jalkojen päälle, jalat pysyvät paikoillaan; syvä hengitys, leuka nousee | leikkaus laajaan: hän on pieni, järvi valtava, valot todella kaukana |
+| 0:11,4 | torvisointu | Kullervo istuu laiturin nokassa pitkän penkin rannanpuoleisessa päässä kasvot kohti valoja, kontti selässä; puhelin makaa penkin laudalla hänen takanaan (tumma levy, ruutu pimeänä), penkin toisessa päässä on lunta | lepo; hartiat alhaalla, hengitys huuruaa | lähestyminen jatkuu |
+| 0:12,7 | klarinetti_laskee | Pyörä seisoo seisontatuellaan keskellä laituria hänen ja rannan välissä | katse laiturin lankuissa | lähestyminen pysähtyy kokokuvaan |
+| 0:16,1 | teema_oboet | **Puhelin syttyy penkin laudalla: kutsu, jossa on keltainen talo yöllä, ikkunat valaistuina, portti auki, kaksi ulkotulta ja ilotulitus talon yllä** | ei kuvassa | esinekuva suoraan ylhäältä: penkin kolme lautaa, molemmin puolin laiturin kansi alempana, ylhäällä penkin lumisen pään reuna, keskellä puhelin; ei käsiä |
+| 0:16,8 | basso_liikkuu | Kutsu pysyy ruudulla (ilta on vielä valoisa: ruutu ei valaise lautoja) | ei kuvassa | sama kuva, hidas liuku penkin yleiskuvasta kohti ruutua |
+| 0:20,0 | torven_painot | **Hän nojaa taakse, kurkottaa kätensä penkille taakseen, tarttuu puhelimeen ja nostaa sen eteensä** (otos alkaa kesken kurkotuksen: puhelin näkyy vielä penkillä). 0:22,2 (harmonia_vaihto_004) hän laskee sen reidelleen, ruutu sammuu | katse kääntyy olan yli puhelimeen, sitten ruutuun; ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus kokokuvaan istuvasta sivulta: penkki, kansi ja jalat näkyvät, valot kaukana oikealla; hidas lähestyminen |
+| 0:25,7 | A2 | Hän nostaa puhelimen takaisin katseensa eteen, ruutu syttyy (heikko viileä sävy kädessä ja kasvoissa) | orpo; huulet yhteen | sama kokokuva |
+| 0:26,2 | puhallinpaisutus | Hän työntää puhelimen takin sisään povitaskuun (1,1 s, samassa kuvassa) ja käsi palaa reidelle. 0:27,4 leikkaus laajaan: hän **nousee penkiltä** ja jää katsomaan horisontin valoja; penkki on tyhjä | nousu kaksi sekuntia: vartalo nojaa ensin eteen jalkojen päälle, jalat pysyvät paikoillaan; syvä hengitys, leuka nousee | 0:27,4 leikkaus laajaan: hän on pieni, järvi valtava, valot todella kaukana |
 
 Vaikein kohta: katsojan pitää yhdistää puhelimen talo ja kaukainen valopiste. Puhelimen kuvasta leikataan hänen katseeseensa, ja katseen suunnassa on kuvan ainoa valo.
 
@@ -59,10 +59,10 @@ Vaikein kohta: katsojan pitää yhdistää puhelimen talo ja kaukainen valopiste
 |---|---|---|---|---|
 | 0:30,4 | A_jouset | **Hän tarttuu pyörään ja lähtee taluttamaan sitä laituria pitkin kohti rantaa**; hän kulkee pyörän takana (pyörä katsojan puolella, molemmat kädet tangossa), tyhjä penkki jää vasemmalle | päätös; reipas askel | sivulta, liukuu mukana |
 | 0:36,0 | A_kaari | **Hän hidastaa, pysähtyy keskelle laituria ja katsoo olan yli taakse, penkkiä kohti** | päätös liukuu orvoksi; kasvot kääntyvät katsojaan päin ja silmät vasemmalle penkkiin, pää ei painu | liuku pysähtyy hänen kanssaan; 0:37,5 (A_kaari + 1,5 s) leikkaus puolikuvaan |
-| 0:40,3 | A_hengahdys | Hän kääntää päänsä takaisin: pyörä käsissään, valot horisontissa hänen edessään | orpo liukuu päätökseen; vetää henkeä, leuka nousee | sama puolikuva; 0:40,6 (A_syoksy − 0,35 s) leikkaus matalaan sivukuvaan |
-| 0:40,9 | A_syoksy | Hän painaa koko painonsa liikkeelle | vartalo painuu eteen | matala sivukuva: koko hahmo, pyörä ja lankut |
-| 0:41,1 | A3 | **Laiturin lankku napsahtaa poikki hänen etummaisen jalkansa alla: jalka menee nilkkaa myöten läpi**, hän nojaa tankoon ja vetää jalan ylös; säleitä lentää, lumi pöllähtää | ihmetys; horjahtaa, mutta jatkaa; kädet pysyvät tangossa | sama matala sivukuva |
-| 0:41,7 | teema_jatko | Hän vilkaisee katkennutta lankkua (kanteen jää reikä) ja taluttaa pyörän ripeästi rantaan; laituri päättyy lumiseen rantaan, jossa on tallattu polku ja kumolleen lumelle vedetty vene | ihmetys liukuu päätökseen; selkä suoristuu | sivulta, liuku oikealle alkaa |
+| 0:40,3 | A_hengahdys | Hän kääntää päänsä takaisin: pyörä käsissään, valot horisontissa hänen edessään | orpo liukuu päätökseen; vetää henkeä, leuka nousee | sama puolikuva; 0:40,6 (A_syoksy − 0,35 s) leikkaus kuvaan ylempää |
+| 0:40,9 | A_syoksy | Hän painaa koko painonsa liikkeelle | vartalo painuu eteen | kuva ylempää (linssin siirto): kansi näkyy leveänä kaistana, koko hahmo, pyörä ja niiden pitkät varjot lankuilla |
+| 0:41,1 | A3 | **Kaksi laiturin lankkua katkeaa hänen etummaisen jalkansa alla ja painuu notkolle: jalka vajoaa lankkujen mukana kymmenisen senttiä**, hän nojaa tankoon ja astuu pois; säleitä lentää, lumi pöllähtää | ihmetys; horjahtaa, mutta jatkaa; kädet pysyvät tangossa | sama kuva ylempää |
+| 0:41,7 | teema_jatko | Hän vilkaisee katkenneita lankkuja (kanteen jää notko ja sahalaitainen rako, vaalea tuore puu) ja taluttaa pyörän ripeästi rantaan; laiturin pää on lumen alla, rannan kinos laskee jäälle, lumella on kumolleen vedetty vene; hänen ja pyörän pitkä varjo lankeaa lumelle katsojaa kohti | ihmetys liukuu päätökseen; selkä suoristuu | kamera laskeutuu sivukuvaan ja liukuu hänen mukanaan oikealle |
 | 0:47,4 | A_juoksu_2 | Leikkaus: hän polkee jo lumista harjutietä, lumi pöllyää takarenkaasta | päätös; vartalo eteenpäin, polkaisut vielä rauhallisia | sivulta, vauhti sama kuin hänen |
 | 0:49,9 | basso_askeltaa | **Vauhti kiihtyy**: etualan männyt vilahtavat ohi yhä tiheämmin | päätös liukuu ihmetykseen; polkimet pyörivät nopeammin, tukka hulmuaa | sivulta, etuala juoksee nopeammin kuin järvi |
 | 0:57,3 | huippu_nousu | Tie notkahtaa, ja pyörä nousee notkosta harjulle entistä kovempaa | suu aukeaa nauruun; hän painaa polkimia koko painollaan | liuku hieman kauemmas, järvi aukeaa |
