@@ -58,7 +58,8 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 
 **Ohjaus:** `CLAUDE.md` (tämä) · `docs/saannot.md` (agenttien säännöt, vaatimuslista §0, rakentajan ohje F, kartta G) ·
 `docs/tuotanto.md` (loki, päätökset, Nikon sanat sanatarkasti; vain tuottaja) · `docs/tyokalut.md` (putki ja renderi).
-**Tausta (luetaan vain nimettynä):** `docs/tutkimus/` (hahmot, konseptit, rakenne, sakeet, synteesi, teemat_kirjallisuus, teemat_paluut,
+**Tarinan lähde (luetaan aina ennen käsikirjoitusta):** `docs/tutkimus/sakeet.md` (kirjallisuuskatsaus: kuka Kullervo on, runojen 31–36 tapahtumat, säkeet).
+**Tausta (luetaan vain nimettynä):** `docs/tutkimus/` (hahmot, konseptit, rakenne, synteesi, teemat_kirjallisuus, teemat_paluut,
 varit_kuvasto) · `docs/references/` (kuvaviitteet ja ladatut lähteet: PDF:t eivät mene gittiin) · `docs/hylatyt/` (arkisto, ei lueta).
 **Mittausdata (yksi tiedosto per laji):** `annotations/ankkurit_kullervo1.json` (rakenteen ankkurit) · `teemat_kullervo1.json` +
 `teemarajat_kullervo1.md` (teemaesiintymät) · `cuet_kullervo1.json` (cue-id:t) · `tapahtumat_kullervo1.json` (aksentit + soitinlaji, iskut,

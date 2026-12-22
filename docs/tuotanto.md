@@ -2265,3 +2265,13 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 - **Kriitikko (kaksi kierrosta), hyväksytty:** huoltoauto, joka saa kiitokset (raivolle syy, ja 2027 osaksi tarinaa); K07:n lamppu ei syty; viisi pasuunaiskua hänelle; johto jäätyy järveen, koska hän itse pudotti sen; reppu lapselle näkyvästi; pihapylväs jää pystyyn, jotta K19 on mahdollinen.
 - **Avoin riski:** olkapään ja käsien kosketus puuhun ja johtoon on uusi rigin toiminto, jota ei ole kokeiltu. Pilotti ensin.
 - Tarkistettu koneellisesti: jokainen cue on olemassa ja osuu riville; pisin väli ilman uutta tapahtumaa alle 10 s. **Mitään ei rakenneta ennen Nikon hyväksyntää.**
+
+### 22.12.2026 klo 9.40 – Niko: v7 "Linja" ei kelpaa; kerrotaan Kalevalan tarina modernina (sanatarkasti)
+> "Tehdäänpä pieni kirjallisuuskatsaus nyt sitten tähän näin, että kuka nyt tämä kullervo on. Katsopa uudelleen niin kuin materiaalit internetistä. Tämä taustatutkimus ei selvästikään ole sun vahvuus lukea sitä. Eli tee uusi tutkimus ja katso vielä uudelleen, että kuka se on nyt on se kullervo niissä Kalevalan tarinoissa. Ja mä haluaisin, että sieltä Kalevalasta nyt nostetaan eikä keksitä mitään huoltomiehiä tänne näin. Elikkä Kalevalasta ne asiat, mutta niin kuin moderneina versiona. Eli teepä sellainen nyt juttu. Ja sitten periaatteessa mä haluan, että me kerrotaan se Kalevalan tarina tässä näin. Että ei meidän tarvitse keksiä nyt mitään uutta tarinaa. Mutta mä haluaisin vaan, että se on niin kuin tavallaan modernina versiona tässä näin."
+
+> "Ja sulla piti olla tämä materiaali tallessa siellä taustatutkimuksessa, mutta ilmeisesti vaikka mä oon useamman kerran pyytänyt lukemaan sitä, niin sä et jotenkin osaa. Eli katoppa nyt sieltä ensimmäisenä, kiitos."
+
+**Tuottajan kirjaus.** v7 arkistoon. **Kumotaan linjaus "I osa on esittely, ei Kalevalan tapahtumia"** (7.12., teemakirja §7, käsikirjoitukset v3–v7): nyt kerrotaan runojen 31–36 tarina
+modernina. Myös kotiinpaluu tyhjään taloon kuuluu mukaan, koska se on runossa 36; 17.12. kumottu versio oli keksitty. Omista tiedostoista: tarina oli niissä, mutta runo 35 oli
+merkitty tarkistamattomaksi, ja käsikirjoitukset jättivät tapahtumat tarkoituksella pois. Tuottaja luki runot 31, 33–36 kokonaan ja runosta 32 alun ja lopun alkutekstistä.
+Katsaus: `docs/tutkimus/sakeet.md` osa A (24 sitaattia tarkistettu koneellisesti alkutekstiä vasten). Käsikirjoitus v8 luonnos: `docs/kasikirjoitus.md`.
