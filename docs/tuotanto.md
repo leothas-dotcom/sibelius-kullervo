@@ -2379,3 +2379,12 @@ Kesken työn (Niko, sanatarkasti):
 **Päätökset:** (1) Puhelin poistuu 3:30, koska koekatsoja luki elokuvan someriippuvuudesta kertovaksi. (2) Loppupuolen valo on tuli, ei puhelin: 10:04–11:12 on niin suurta musiikkia, että puhelimen putoaminen avantoon olisi ollut sille liian pieni. Syke = hiillos, johon hän puhaltaa. (3) Vaalea lauta on viimeinen ehjä asia: hän jättää sen rikkomatta F-duurissa. (4) Männyt puuttuvat kertauksen kuvasta niin kuin klarinetti puuttuu kertauksen musiikista. (5) Joutsenet ovat mukana ja lähtevät hänen väärästä äänestään (harkittu poikkeus, W10).
 **Lähde II osaan:** kehtolaulu, jonka rytmi muuttuu väkivaltaiseksi, [sibelius.klubi.fi](https://sibelius.klubi.fi/english/musiikki/ork_kullervo.htm) (luettu 22.12.2026).
 **Portti:** ajat, ankkurit, tiheys ja kielletyt sanat kunnossa. 64 pientä iskua odottaa kirjoittamista; ne tehdään, kun tarina on hyväksytty. Porttia korjattiin: oppaan ankkurin rivi kattaa samalla hetkellä olevan cuen.
+
+### 22.12.2026 klo n. 20.15 – Niko: v16 ei ole se tarina; Geminin aineisto työn pohjaksi (sanatarkasti)
+Kysyin: "Onko tämä se tarina, josta jatketaan koepätkään?"
+> "Ei ole. Kysyin vähän geminiltä apua, ja tässä hieman materiaalis lisää minkä kanssa työskennellä."
+
+Aineisto (12 kappaletta, "Kullervo vuonna 2027") on sanatarkasti tiedostossa `docs/tutkimus/sakeet.md`, osa C.
+**Tuottaja (v17 "Kärki"):** v16 arkistoon (`docs/hylatyt/kasikirjoitus_v16_katso.md`). Vika: Kullervo oli kiltti luontopoika, jolla ei ollut vuoden 2027 arkea. Geminin tekstissä on koko Kullervo, viisi osaa; I osaan otettiin vain se, mitä hän on nyt (lähiö, keikkatyö, ohjaamaton voima, puukko), loput säästetään osiin II–V.
+**Perusidea:** hän kaataa keikkatyönä niemen metsän ja huomaa viimeisen puun kohdalla, että siinä oli hänen kotinsa; rakentaa sen takaisin liian kovaa, ja se romahtaa. Tämä on hyväksytty runko K10 ("etsii paikkaansa, voima pilaa sen") yhdessä paikassa.
+**Päätökset testien perusteella (4 kierrosta, 10 tekoälylukijaa):** pois metsäkone ja taistelu, männyn nostaminen pystyyn, ovettomaksi rakennettu talo ja viisi tähteä. Tilalle: liian raskas harja, jonka hän itse valitsee, ja puhelimen uusi keikka, jota hän ei ota. Lopussa kirves jää polville, koska Kalevalan Kullervo ei laske asetta.

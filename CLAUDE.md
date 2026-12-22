@@ -71,7 +71,7 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 |---|---|---|
 | Mitä musiikissa kuuluu, kuka soittaa, miltä se tuntuu? | `docs/kuunteluopas.md`: 76 palaa, 223 nimettyä kohtaa (ankkuria) | sekunteja, kuvaa, tarinaa |
 | Milloin se tapahtuu tässä levytyksessä? | `annotations/ajat_kullervo1.json`: ankkurien ajat ja tahtikartta; luettava versio `runs/opas/kuunteluopas_kullervo1.md` | selityksiä |
-| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (v16 "Katso", odottaa Nikon hyväksyntää) | musiikin analyysia, tyyliohjeita |
+| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (22.12.2026: ei hyväksyttyä versiota; ehdotus v17 "Kärki") | musiikin analyysia, tyyliohjeita |
 | Miltä se näyttää? | `docs/visuaalinen_tyyli.md` (voittaa briefit; luku 4 = säännöt musiikin iskuille) | tapahtumia |
 | Mitä saa ja ei saa tehdä? | `docs/saannot.md` | tyylin ja tarinan sisältöä |
 | Kuka Kullervo on, mitä teemat merkitsevät? | `docs/tutkimus/` (`sakeet.md`, `hahmot.md`, `teemat_kirjallisuus.md`) | meidän tarinaamme |
@@ -79,7 +79,7 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 
 **Ohjaus:** `CLAUDE.md` (tämä) · `docs/saannot.md` (agenttien säännöt, vaatimuslista §0, rakentajan ohje F, kartta G) ·
 `docs/tuotanto.md` (loki, päätökset, Nikon sanat sanatarkasti; vain tuottaja) · `docs/tyokalut.md` (putki ja renderi).
-**Tarinan lähde (luetaan aina ennen käsikirjoitusta):** `docs/tutkimus/sakeet.md` (kirjallisuuskatsaus: kuka Kullervo on, runojen 31–36 tapahtumat, säkeet).
+**Tarinan lähde (luetaan aina ennen käsikirjoitusta):** `docs/tutkimus/sakeet.md` (A kirjallisuuskatsaus: kuka Kullervo on, runojen 31–36 tapahtumat; B säkeet; C Kullervo vuonna 2027: Nikon tuoma aineisto ja sen jako viidelle osalle).
 **Tausta (luetaan vain nimettynä):** `docs/tutkimus/` (hahmot, konseptit, rakenne, synteesi, teemat_kirjallisuus, teemat_paluut,
 varit_kuvasto) · `docs/references/` (kuvaviitteet ja ladatut lähteet: PDF:t eivät mene gittiin) · `docs/hylatyt/` (arkisto, ei lueta).
 **Mittausdata (yksi tiedosto per laji):** `annotations/ajat_kullervo1.json` (oppaan ankkurien ajat ja tahtikartta; muodon oikeat rajat) · `annotations/ankkurit_kullervo1.json` (vanhat mitatut jaksot koodille, rajat eivät ole muodon rajoja) · `teemat_kullervo1.json` +

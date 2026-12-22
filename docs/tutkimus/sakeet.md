@@ -140,3 +140,44 @@ Nykysuomeksi: Lönnrot sanoo hiihtäneensä laulajille ladun, karsineensa oksat 
 - "Kaataa koko metsän huudolla": ei pidä. Teksti: hän kaataa viisi tai kahdeksan puuta kirveellä, huutaa ja vihelää, ja kiroaa kasken: kaski kaatukoon niin kauas kuin ääni kuuluu, eikä vesa kasva.
 - "Aita kokonaisista hongista pilviin asti ilman veräjää": pitää (kokkahongat, korpikuuset, "veräjättömän", "ylös pilvihin kohotti"; tarkemmin: juurineen revityt).
 - Säe "En tieä tekijätäni" on runossa 34 (pitää); "kutrisen kähertymättä", "Koko puu kuvia täynnä", "työnsä tuhmin turmelevi", "Elkötte, etinen kansa" pitävät, numerot 31 ja 36 oikein.
+
+---
+
+# Osa C. Kullervo vuonna 2027 (Nikon tuoma aineisto, kirjoittaja Gemini, 22.12.2026, sanatarkasti)
+
+Hahmon taustaa, ei faktaa: tekstissä ei ole lähteitä. Tuottajan jako viidelle osalle on lopussa.
+
+**1.** Vuoden 2027 Suomessa Kullervo on nuori mies, joka seisoo lähiökerrostalojen ja tumman metsäjärven välimaastossa vailla paikkaa, johon hän kuuluisi. Hän ei ole sotasankari eikä myyttinen kapinallinen, vaan äärimmäinen esimerkki siitä, mitä tapahtuu, kun ylisukupolvinen katkeaminen, osattomuus ja ohjaamaton voima kasaantuvat yhden ihmisen harteille. Ulospäin hän on hiljainen, kovettunut hahmo kuluneessa takissa ja hupparissa — yksi niistä, joiden ohi kiireinen yhteiskunta katsoo.
+
+**2.** Hänen lapsuutensa on katkennut jo varhain väkivaltaiseen sukuriitaan ja rikkinäiseen kotiin, minkä jälkeen hänestä tuli asiakirjanumero sijoituskierteessä. Vuodesta toiseen hän vaihtoi sijaisperheestä nuorisokotiin ja laitoksesta tukiyksikköön. Kasvuympäristö ei opettanut hänelle luottamusta tai yhteenkuuluvuutta, vaan yhden perussäännön: lähellä ei pidä olla ketään, ja muiden silmissä hän on ensisijaisesti hallittava riski.
+
+**3.** Kun hänen uhmansa ja ahdistuksensa eivät mahtuneet koulun tai sosiaalijärjestelmän muotteihin, hänet yritettiin kerta toisensa jälkeen vaientaa ja vakauttaa. Eristäminen, sanktiot ja viranomaisten kiireiset päätökset keskittyivät käytöksen hillitsemiseen syiden sijaan, ja jokaisesta yrityksestä hän nousi entistä syvemmin vieraantuneena. Lopulta hänet suljettiin etäisen digitaalisen asioinnin ja jonotuslistojen taakse, joissa yksikään aikuinen ei jäänyt kuuntelemaan loppuun asti.
+
+**4.** Kullervon ongelma ei kuitenkaan ole kyvyttömyys eikä passiivisuus. Hänessä on poikkeuksellista fyysistä kestävyyttä, karkeaa neuvokkuutta ja kiihkeää tarvetta saada jotakin aikaan. Koska kukaan ei ole koskaan ohjannut tätä kapasiteettia rakentavasti, hänen suorituskykynsä purkautuu väärällä tavalla: työt menevät rikki, rajat ylittyvät ja jokainen yritys osoittaa pätevyyttä päättyy riitaan tai vahinkoon.
+
+**5.** Työelämässä vuonna 2027 hänet löytää matalan kynnyksen keikka- ja vuokratyömarkkinoiden laidalta — metsäpalstoilta, purkutyömailta ja kylmistä teollisuuspihoista. Sovellukset mittaavat hänen tehokkuuttaan minuuttien tarkkuudella, ja työnjohdolle hän on helposti vaihdettava kulutusosa. Hän tekee raskaimman työn hampaat irvessä, ilman pysyvää sopimusta, työyhteisön turvaa tai tunnetta siitä, että hänen panoksellaan olisi kestävää arvoa.
+
+**6.** Keskellä tätä juurettomuutta hän kantaa mukanaan yhtä konkreettista sidettä menneisyyteensä: isältä perittyä puukkoa. Se ei ole pelkkä työkalu, vaan ainoa jäljelle jäänyt todiste siitä, että hänelläkin on joskus ollut koti ja nimi. Kaikki muu hänen elämässään on vaihtuvaa ja vuokrattua, mutta tuo puukko edustaa viimeistä ripettä itsekunnioituksesta.
+
+**7.** Murtumispiste tulee arkisessa mutta julmassa nöyryytyksessä työmaan tauolla. Kivi eväsleivässä ei ole vuonna 2027 vain piilotettu ilkivalta, vaan laskelmoitu simputus ja hyväksikäyttö, jossa häneltä viedään lopulta sekä työn kunnia että viimeinen muistoesine — puukko katkeaa muiden välinpitämättömyyteen. Tilanteesta kuvattu video tai pilkkaava viesti kiertää suljetuissa työryhmissä ja jää elämään verkkoon. Kullervolle käy selväksi, ettei häntä koskaan aiottu kohdella tasavertaisena.
+
+**8.** Eristäytynyt viha ei kuitenkaan jää enää hiljaiseksi kiroukseksi metsän keskelle. Vuonna 2027 Kullervon taskussa hehkuu näyttö, jonka algoritmit palkitsevat katkeruudesta ja etsivät hänelle valmiiksi samalla tavalla syrjäytyneitä ääniä. Suljetut keskusteluryhmät, kärjistetty vihapuhe ja loputon syöte ruokkivat hänen kaunaansa, kunnes henkilökohtainen häpäisy laajenee hänen mielessään sodaksi koko järjestelmää vastaan.
+
+**9.** Kun hän yrittää löytää inhimillistä lämpöä, hän astuu suhteisiin ilman kykyä tunnistaa omia tai toisten rajoja. Trauma ja impulssikontrollin puute tekevät läheisyydestä arvaamatonta ja tuhoisaa. Kohtaaminen, jonka pitäisi tuoda yhteyttä ja lohtua, kääntyy peruuttamattomaksi virheeksi ja rikkoo myös ne, joilla ei ole mitään osuutta hänen menneisyyteensä. Sen jälkeen jäljellä on vain tukahduttava häpeä, jota mikään selitys ei pyyhi pois.
+
+**10.** Kosto vuonna 2027 ei ole muinainen sotaretki, vaan epätoivoinen ja suhteeton purkaus kaikkea kohtaan, minkä hän kokee murskanneen itsensä. Hänessä ei ole halua voittaa eikä rakentaa uutta — ainoastaan tarve katkaista kierre polttamalla viimeiset sillat. Seuraukset iskevät yhtä sokeasti syyllisiin ja sivullisiin, ja hänen ympärillään kasvanut varjo muuttuu todelliseksi vahingoksi.
+
+**11.** Mediassa ja julkisessa keskustelussa hänet kuitataan nopeasti yksinkertaistavilla otsikoilla: käsittämätön tapaus, vaarallinen yksilö, uhka turvallisuudelle. Samaan aikaan sote- ja oikeusjärjestelmän raportit piirtävät monimutkaisemman kuvan vuosien pituisesta välinpitämättömyydestä ja katkenneista kontakteista. Tausta ei poista hänen vastuutaan teoistaan, mutta lopussa hän kulkee yksin märkää suomalaista metsätietä kohti hämärää, ilman pakopaikkaa ja ilman tulevaisuutta.
+
+**12.** Tällainen Kullervo astuu esiin Jean Sibeliuksen *Kullervo*-teoksen (op. 7, kantaesitys 1892) ensimmäisessä osassa, sanattomassa *Johdannossa*. Orkesterin matala, painostava alku ja hallitsemattomasti ryöppyävä energia eivät kuvaa vain kaukaisen menneisyyden tarinaa, vaan vuoden 2027 karua todellisuutta: miestä, jossa suuri voima, juurettomuus ja kylmä järjestelmä törmäävät vääjäämättä. *Johdanto* ei pyydä puolustelemaan häntä eikä tarjoa helppoa lohtua — se pakottaa katsomaan suoraan niihin mekanismeihin, jotka synnyttävät saman tragedian uudelleen sukupolvesta toiseen.
+
+## Tuottajan jako viidelle osalle (22.12.2026)
+I osa esittelee hänet, joten siihen otetaan vain se, mitä hän on nyt. Loput säästetään.
+
+| Aineiston kappale | Sibeliuksen osa | Mitä siitä otetaan |
+|---|---|---|
+| 1, 4, 5, 6, 12 | **I Johdanto** | lähiön ja metsäjärven raja, huppu ja kulunut takki, keikkatyö ja sovellus, voima ilman ohjausta, puukko |
+| 2, 3, 7 | II Nuoruus (runot 31–33) | sijoitukset, vaientaminen, kivi eväissä |
+| 9 | III Kullervo ja hänen sisarensa (runo 35) | läheisyys, joka tuhoaa molemmat |
+| 8, 10 | IV Kullervon sotaanlähtö (runo 36) | viha, joka löytää yleisön, ja kosto |
+| 11 | V Kullervon kuolema (runo 36) | loppu yksin metsätiellä |

@@ -107,14 +107,16 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K12 | hylätty | Käsikirjoitus v12 "Kuvajainen": peilikuva ystävänä, vedenpinta musiikkina. Ei päämäärää, kohtaukset eivät liittyneet toisiinsa. | johtuu:V23 | tuotanto.md#Mistä sä nyt keksit sille jonkun ystävän |
 | K13 | hylätty | Käsikirjoitus v13 "Kullervo etsii kotiaan": puhelimen näyttämä koti ja joutsen. Lisähahmoja (joutsenet, poika ruudulla), ja juoni kirjoitettiin ennen kuin tiedettiin tarkasti, mitä soi. | johtuu:E14, johtuu:W9 | tuotanto.md#hän ei aja joutsenen poikasen |
 | K14 | hylätty | Käsikirjoitus v14 "Saari": hän haluaa saarelle, jossa kukaan ei aja häntä pois. Kalevalaista kuvastoa ilman nykyajan ongelmaa; selitykset olivat mietelauseita. | johtuu:V27, johtuu:V28 | tuotanto.md#ei niin kuin kanna vielä tämä saarijuttu |
-| K15 | voimassa | **Perusidea "Katso" (Niko 22.12.: "alkaa olla jo ihan vahva idea"):** Kullervo haluaa, että joku näkisi hänet; hänet huomataan vasta, kun hän raivostuu ja rikkoo veneen. Ehto: fokus on Kullervossa, ei somessa. | johtuu:T8, johtuu:V27, johtuu:V23, johtuu:V24, johtuu:L2, johtuu:P1, koskee:H0, koskee:M2, koskee:M3 | tuotanto.md#nyt alkaa olla jo ihan vahva idea |
-| K16 | avoin | **Käsikirjoitus v16 "Katso" (odottaa Nikoa):** väkevä ja herkkä mies tekee kaiken täysillä ja rikkoo siksi sen, mitä eniten tarvitsee. Häntä katsotaan vasta, kun hän rikkoo kotinsa, veneen. Puhelin lentää järveen 3:30. Talvella hän polttaa veneen merkkitulena, eikä kukaan tule. Jää lauta ja laulu. Sanoma: jos kukaan ei näe ihmistä, hän voi polttaa vaikka oman kotinsa. | johtuu:K15, johtuu:T8, johtuu:V24, johtuu:P1, koskee:H0, koskee:H2, koskee:H3, koskee:T7, koskee:W10 | kasikirjoitus.md#Pointti, teema ja juoni |
+| K15 | hylätty | Perusidea "Katso": hän lähettää videoita, ja hänet huomataan vasta, kun hän raivostuu ja rikkoo veneen. Niko: "nyt alkaa olla jo ihan vahva idea", mutta aihe karkasi someen; jatkoversio v16 ei kelvannut. | johtuu:T8, johtuu:V27 | tuotanto.md#nyt alkaa olla jo ihan vahva idea |
+| K16 | hylätty | Käsikirjoitus v16 "Katso": veneen alla asuva luontopoika polttaa veneensä merkkitulena. Niko: "Ei ole." Kullervo oli liian kiltti ja irti vuoden 2027 arjesta. | johtuu:H10 | tuotanto.md#Geminin aineisto työn pohjaksi |
+| K17 | avoin | **Ehdotus v17 "Kärki" (odottaa Nikoa):** Kullervo saa keikkatyönä kaataa niemen metsän, tekee sen paremmin kuin kukaan ja huomaa viimeisen puun kohdalla, että niemellä oli hänen kotinsa. Hän rakentaa sen takaisin liian kovaa, ja se romahtaa. | johtuu:H10, johtuu:K10, johtuu:T8, johtuu:V24, johtuu:V27, koskee:H0, koskee:H6, koskee:H3, koskee:T7, koskee:W10 | kasikirjoitus.md#Perusidea |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
 | H0 | ydin | Väkevä poika, joka pyytää työtä ja rakkautta, saa kiven leivässä ja vastaa aina niin kovaa, että rikkoo lopulta sen vähän, mitä hänellä on. | | tutkimus/sakeet.md#Yhdellä lauseella |
+| H10 | ydin | **Kullervo 2027 (Nikon tuoma Gemini-aineisto):** hiljainen ja kovettunut, huppu ja kulunut takki, lähiön ja metsäjärven rajalla. Keikkatyö ja sovellus. Poikkeuksellinen voima, jota kukaan ei ole ohjannut: yritykset päättyvät vahinkoon. Ainoa side menneeseen on isän puukko. Jako viidelle osalle samassa tiedostossa. | johtuu:T4, koskee:H0, koskee:H1, koskee:H6 | tutkimus/sakeet.md#Osa C. Kullervo vuonna 2027 |
 | H1 | voimassa | Rakastaa yhtä perittyä esinettä, isän veistä: "Yks' oli veitsi veikkoutta, / yksi rauta rakkautta" (runo 33). | | tutkimus/sakeet.md#Yks' oli veitsi |
 | H2 | voimassa | Väkevä ilman mittaa. Kysyy, soutaako täysillä ("Veänkö väen mukahan"), käsketään, ja vene hajoaa (runo 35). | | tutkimus/sakeet.md#Veänkö väen mukahan |
 | H3 | voimassa | Yksinäinen ja tietää sen. Haluaa kuulua johonkin. | | tutkimus/sakeet.md#Hän on yksinäinen |
@@ -188,7 +190,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | W7 | voimassa | Nikon sanat kirjataan lokiin sanatarkasti ja lisätään tänne solmuksi samalla kertaa. | koskee:F6 | tuotanto.md#knowledge graph |
 
 ## Kohtaukset
-Kohtaukset ovat käsikirjoituksessa v16 (odottaa Nikoa). Kohtaussolmut S0… lisätään, kun hän on hyväksynyt tarinan.
+Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään, kun Niko on hyväksynyt tarinan.
 
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
@@ -196,7 +198,7 @@ Kohtaukset ovat käsikirjoituksessa v16 (odottaa Nikoa). Kohtaussolmut S0… lis
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **v16 "Katso"**, koko tarina 23 kohtauksena oppaan ankkureilla. Odottaa Nikon hyväksyntää; mitään ei rakenneta ennen sitä. Pienet iskut kirjoitetaan auki vasta sitten. | koskee:K16, koskee:W9 | kasikirjoitus.md#koko tarina 12:54 |
+| F1 | ydin | `docs/kasikirjoitus.md`: **ei hyväksyttyä versiota.** Tiedostossa on ehdotus v17 "Kärki": perusidea ja kaari ankkureina. | koskee:K17, koskee:W9 | kasikirjoitus.md#ei hyväksyttyä versiota |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -209,5 +211,5 @@ Kohtaukset ovat käsikirjoituksessa v16 (odottaa Nikoa). Kohtaussolmut S0… lis
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Hyväksyykö Niko tarinan v16 "Katso"? Sen jälkeen kirjoitetaan pienet iskut (portti luettelee ne), päivitetään tyyliohjeen luvut 3 ja 7 ja tehdään koepätkä. | koskee:F1, koskee:K16 | kasikirjoitus.md#odottaa Nikon hyväksyntää |
+| A1 | avoin | Hyväksyykö Niko perusidean v17 "Kärki"? Sen jälkeen kohtaukset kirjoitetaan auki oppaan ankkureilla. | koskee:F1, koskee:K17 | kasikirjoitus.md#odottaa Nikon vastausta |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |
