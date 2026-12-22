@@ -2623,3 +2623,30 @@ Raportit kokonaan: `runs/kortti/ilta/koko1/raportit/K01.md`…`K17.md` (ei gitis
 **Loppuhionnan listaan (KESKI ja PIENI):** kaikki muu raporttien B- ja C-osista.
 
 **Järjestys ja katto:** 1) juhlijat, 2) talon ulkoseinä ja ovi, 3) talon sisäkuvat ja K16, 4) selka ja ikkunat, 5) sula, vaara, suo, korpi, pyora, harju elokuvan lopusta alkuun. Yksi rakentaja (sonnet, medium) per tiedosto, yksi kerrallaan (yksi renderi kerrallaan), yksi korjauskierros, tuottaja katsoo muuttuneet kuvat. Katto: noin 250 000 tokenia per rakentaja, yhteensä enintään noin 2,5 miljoonaa sonnet-tokenia; jos ylittyy, pysähdys ja tilanne Nikolle.
+
+### 22.–23.12.2026 yö – Korjauskierros koko elokuvalle (yksi rakentaja ja yksi kierros per tiedosto)
+
+Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuvan uudestaan yhdestä kuvasta per otos (115 otosta, `runs/kortti/ilta/koko2/`). Pysäyttäviä vikoja ei näy enää kuvissa. Liikettä ei ole vielä katsottu.
+
+| tiedosto | mitä korjattiin | kuka |
+|---|---|---|
+| `ilta.js`, `ilmakuva.js`, `talo.js` takaranta | kuusirivi ja irralliset ihmisvarjot pois; uusi yhteinen `juhlija()` (rigin siluetti, `reppu: false`); 6 juhlijaa nuotiolla, varjot heidän jaloistaan nuotiosta poispäin | rakentaja |
+| `talo.js` rakenne | kaksi tilaa: ULKO (ehjä etuseinä tasossa z = LZ, ovi valkoisessa karmissa, kuistin pylväät kattoon) ja SISÄ (kamera tuvassa, seinät ja lattia jatkuvat kameraan asti, ovi vasemmassa seinässä) | rakentaja |
+| `talo.js` K12–K16 ulko-otokset | K16 C/D/E: Kullervo ei näkynyt, koska `hero16` antoi `y: undefined`; 12I ulkokuvaksi; 14B:n kamera oven puolelle; kävely päättyy oven eteen (`m12H` skaalattu koputuspaikkaan) | rakentaja + tuottaja |
+| `talo.js` sisäkuvat | kaatunut ovi (`oviMaassa`, `ovenSisapinta`: laudat, poikkipuut, lasiruutu, kahva, paksuus, piirtyy ennen hahmoa); oviaukon smyygit vain suljetulle ovelle; K13:n liuku seinän läpi leikkaukseksi, uusi otos **13C** (takaranta) | rakentaja + tuottaja |
+| `talo.js` K15 | otos 15C esinekuvaksi suoraan ylhäältä (`poytaYlhaalta`): puhdas lautanen, uusi tähtisädetikku, käytetyt paikat vieressä | rakentaja |
+| `selka.js`, `ilmakuva.js`, `ilta.js` | ikkunoiden kynttilän näköinen valo ja punaiset verhot pois; punaiset kattopellit ruskeiksi; ilmakuvan punaiset ja vihreät raketit ja punainen muki sinisiksi ja keltaisiksi (punainen vasta 11:12,8); 11E:n kamera tuo talon kuvaan otoksen lopussa; ilmakuvan musta kulma pois | tuottaja |
+| `harju.js` | renkaanjälki renkaiden alle; 3C: pysähdys mäntyjen väliin jalka maassa (kämmen mäntyyn poistettu, koska käsi ei yllä) | rakentaja |
+| `pyora.js` | vannetta ei irroteta (jatkuvuus 4G–6D); pyörä makaa hangessa; pallot pois; liekki tikun alla; savu tikun kärjestä | rakentaja |
+| `korpi.js` | pään kääntö enintään noin 70°; yksi keila, joka päättyy runkoon; kallo kiinni rungossa; irtosoikiot pois | rakentaja |
+| `suo.js` | 8G: polvi lankulla, renkaat vain vedessä; keila osuu valoläiskään | rakentaja |
+| `vaara.js` | 9A jalat pitkospuulla; haamukenkä pois; huuru suusta; makaava hahmo hahmottuu; kiekot, kartiot ja irtopilvi pois | rakentaja |
+| `sula.js` | 10G: koko hahmo kuvassa, ohut jää rannassa; hiutale kuusisakarainen; mattomainen laikku pois | rakentaja |
+
+**Poikkeamat käsikirjoituksesta (tuottajan päätökset, viedään käsikirjoitukseen):** K12:n portaiden nousu näkyy kuvassa (liittää portin ja oven); K3:ssa ei kämmentä mäntyyn; K4:ssä vannetta ei irroteta; K13:ssa leikkaus rantaan; K16 B on ulkokuva ilman Kullervoa.
+
+**Loppuhionnan listaan (lisää edellisiin):** juhlijoiden siluetit ovat jäykkiä ja samanlaisia (talvivaatteen muoto, eri asennot) · K15 D/E käsien asento, tikku käden läpi · sivuseinän hirsikuvio pehmeä lähikuvissa · 4G makaava pyörä haalea ja litistetyn näköinen · 4H taempi käsi vanteen yläpuolella · 4I2: paikka vaihtuu kaatumispaikalta takaisin männyille · 9G hahmo haalistuu tuiskuun (ei saa näyttää läpinäkyvältä) · 9Bc huurun paikka varmistettava · otsalampun linssi ja panta lähikuvissa (yhteinen piirto `ilta.js`) · K11 E: talo tulee kuvaan vasta otoksen lopussa · 6C: tulojälki renkaiden yläpuolella · 13B: Kullervon pää ei näy oven ruudussa · K16 B: Kullervo ei näy talon ikkunassa.
+
+**Kulutus:** tarkastus 1,39 milj. ja korjaukset 1,74 milj. sonnet-tokenia (11 rakentajaa; katto 2,5 milj.). Rakentajien jäljiltä tuottaja korjasi itse neljä pientä kohtaa (smyygit, oven pinta, kävelyn loppupiste, värit).
+
+**Käytäntö, joka toimi:** yhteinen ohjetiedosto rakentajille (`runs/kortti/ilta/koko1/RAKENTAJA.md`), viestissä vain otosten ajat, viat ja hyväksymisehdot; renderilukko (`renderi.sh`), jolloin kuusi rakentajaa voi työskennellä yhtä aikaa eri tiedostoissa ja silti vain yksi renderi pyörii kerrallaan; tuottaja katsoo tuloksen koko elokuvan arkeilta kerralla.
