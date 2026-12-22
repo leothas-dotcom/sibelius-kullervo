@@ -139,6 +139,15 @@ def aika(solmut, args):
         print(rivi(s))
         for r, n in naapurit(solmut, s["id"])[0]:
             print(f"      → {r} {rivi(n)}")
+    sys.path.insert(0, str(JUURI / "analysis"))
+    import opas
+    p, a, b, ennen, seur = opas.kohta(t)
+    print(f"KUUNTELUOPAS: {p['nimi']} ({mmss(a)}–{mmss(b) if b < 1e8 else mmss(KESTO)})")
+    print("\n".join("   " + r.replace("**", "") for r in p["rivit"]))
+    for x in ennen:
+        print(f"   {mmss(x['t'])}  {x['id']}: {x['mita']} ({x['kuka']})")
+    if seur:
+        print(f"   seuraavaksi {mmss(seur['t'])}  {seur['id']}: {seur['mita']}")
     print("Cuet ±5 s:")
     ohita = ("aksentti_B", "taso_askel", "fraasi_alku", "melodia_huippu", "korkea_", "matala_", "tempo_", "tremolo_")
     for c, cid in cuet():
@@ -158,12 +167,13 @@ def tapahtumat():
     for lyh, lista in (("lau", t["lautaset"]), ("py", t["pyyhkaisyt"]), ("tri", [x for x in t["triangeli"] if x["laji"] == "jakso"])):
         for n, x in enumerate(lista, 1):
             ajat[f"{lyh}{n}"] = x.get("t", x.get("alku"))
+    ajat |= {i: x["t"] for i, x in json.loads((JUURI / "annotations/ajat_kullervo1.json").read_text(encoding="utf-8"))["ajat"].items()}  # oppaan ankkurit
     return ajat
 
 
 def cueaika(ajat, lyh):
     m = re.fullmatch(r"([A-Za-z]+)(\d+)", lyh)
-    return None if not m else ajat.get(lyh, ajat.get(f"{LYH.get(m[1])}_{int(m[2]):03d}"))
+    return ajat.get(lyh) if not m else ajat.get(lyh, ajat.get(f"{LYH.get(m[1])}_{int(m[2]):03d}"))
 
 
 def kohtaukset(teksti):

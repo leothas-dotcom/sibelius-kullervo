@@ -26,12 +26,12 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 7. **Loppuraportti** lyhyesti: mitä tehtiin, mitä näit stilleistä (polut), mittaukset, avoimet viat, pyynnöt tuottajalle.
 
 ## B. Kuva ja ääni
-8. **Kaikki, mikä näkyy, on ankkuroitu ääneen.** Jokaisella näkyvällä tapahtumalla ja liikkeellä on cue-id
-   (`annotations/cuet_kullervo1.json`, `teemat_kullervo1.json`, `ankkurit_kullervo1.json`) tai nimetty kanava. Ei
+8. **Kaikki, mikä näkyy, on ankkuroitu ääneen.** Jokaisella näkyvällä tapahtumalla on kuunteluoppaan ankkuri (nimi `docs/kuunteluopas.md`, aika
+   `annotations/ajat_kullervo1.json`). Jos ankkuria ei ole, käytetään cue-id:tä (`cuet_kullervo1.json`); jatkuvalla liikkeellä on nimetty kanava. Ei
    kovakoodattuja sekunteja kohtauskoodissa, ei kellosta pyörivää koristeliikettä, ei satunnaisia vetoja.
 9. **Ankkuritaulukko** jokaisen kohtaustiedoston alussa kommenttina: näkyvä asia | cue/kanava | aikavakio. Rivi ilman
    ankkuria = poista asia kuvasta.
-10. **Kaikki cuet ja teemat näkyvät selvästi.** Jokaisella teemalla on pysyvä kuvan vastine (`docs/kuunteluopas.md` §7), joka
+10. **Kaikki cuet ja teemat näkyvät selvästi.** Jokaisella teemalla (`docs/kuunteluopas.md` luku 3) on käsikirjoituksessa pysyvä kuvan vastine, joka
     tunnistetaan joka esiintymässä. A-aksentti = yhden elementin selvä tapahtuma. Mikään cue ei jää toisen kerroksen,
     sumun, tekstin tai hahmon alle. Kuva on selkeä: yksi pääasia kerrallaan, tausta ei kilpaile.
 11. **F = ma.** Ääni on voima: `S.voima`, `S.pehmea`, `S.isku`. Ei paikkaa suoraan kanavasta, ei hyppyjä, ei pomppua,
@@ -57,7 +57,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 17. Kullervo on **oikea hahmo, ei pelkkä siluetti**: monipuolinen, hyvännäköinen, ilmaisuvoimainen (Niko 6.12.2026).
     Ilmaisu tulee sekä kasvoista ja ilmeistä (Niko hyväksyi maalatun kasvotyylin `runs/hahmo/v1d`) että asennosta ja
     sen linjasta, painosta, liikkeestä, mittakaavasta, sommittelusta, väristä, tukasta ja vaatteesta. I osa on Kullervon
-    henkilökuva: jokainen hänen puolensa (`docs/kuunteluopas.md` §7 §3) näkyy sidottuna teemaansa.
+    henkilökuva: jokainen hänen puolensa (`docs/hylatyt/kuunteluopas_v1.md` luku 7, taulukko 3) näkyy sidottuna teemaansa.
     Piirretään vain `visual/hahmo.js`:n (kasvot) ja `visual/keho.js`:n (keho) rigeillä; kohtaukset eivät piirrä omia hahmojaan.
 17b. **Animaation periaatteet (Disney, menetelmänä):** ennakointi (vastaliike ennen iskua, osuma täsmälleen cueen,
     `S.ennakoi`), jälkiliike ja limittyvä liike (tukka, vaate, raajat tulevat perässä), hitaat alut ja loput, kaaret,
@@ -110,15 +110,15 @@ Edellinen ohje (Lasikuula): `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`, lo
 
 ## G. Tiedostokartta (Nikon päätös 7.12.2026: ei uusia tiedostoja; tuottaja päättää, mitä tiedostoja on)
 **Kolme tiedostoa kertoo, mitä videossa pitää tapahtua. Agentti lukee nämä kolme ja tämän sääntötiedoston, ei muuta, ellei brief nimeä:**
-1. `docs/kasikirjoitus.md` – tarina ja kohtaukset: mitä tapahtuu, missä cuessa, mitä hän tekee.
+1. `docs/kasikirjoitus.md` – tarina ja kohtaukset: mitä tapahtuu, missä oppaan ankkurissa, mitä hän tekee.
 2. `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää.
-3. `docs/kuunteluopas.md` – musiikki: rakenne, teemakirja (§7), mitä soi milloinkin (§6), mittausten luotettavuus.
+3. `docs/kuunteluopas.md` – vain se, mitä kuuluu: muoto (luku 2), aiheet (3), kohta kohdalta ankkureina (4), epävarmat asiat (7). Ajat: `runs/opas/kuunteluopas_kullervo1.md`.
 
 Muut pysyvät tiedostot (ei muita):
 - `CLAUDE.md` (projektin säännöt), `docs/saannot.md` (tämä), `docs/tuotanto.md` (loki ja Nikon sanat sanatarkasti; vain tuottaja kirjoittaa),
   `docs/tyokalut.md` (putki ja renderi).
 - `docs/tutkimus/` = taustatutkimus (luetaan vain, kun brief nimeää tiedoston). `docs/hylatyt/` = arkisto, ei lueta.
-- Mittausdata, yksi tiedosto per laji: `annotations/ankkurit_`, `teemat_` (+ `teemarajat_…md`), `cuet_`, `tapahtumat_` (aksentit ja niiden
+- Mittausdata, yksi tiedosto per laji: `annotations/ajat_` (oppaan ankkurien ajat, tahtikartta), `ankkurit_`, `teemat_` (+ `teemarajat_…md`), `cuet_`, `tapahtumat_` (aksentit ja niiden
   soitinlaji), `soitinryhmat_kullervo1.json` (soittimet JA rytmi). Kanavat: `build/kullervo1/ohjaus`, `melodia`, `soitin` (.f32 + .json).
 - Koodi: `visual/` (nykyinen elokuva: osa F; vanhat kohtaukset `visual/kohtaukset/kNN.js`, `katu.js`, `tunturi.js`, `kortti_esine.js`; ohjeet `KORTTI.md`, `RUNKO.md`,
   `KEHO_ASENNOT.md`), `analysis/`, `render/`. Cue-kortit `runs/kortit/KNN.md`. Stillit ja pätkät `runs/kortti/<id>/`.

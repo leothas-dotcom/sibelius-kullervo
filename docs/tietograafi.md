@@ -113,33 +113,34 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | H5 | voimassa | Uhma: ei piiloudu eikä käänny: "Enkä sinnes suohon sorru" (runo 34). | | tutkimus/hahmot.md#Enkä sinnes suohon sorru |
 | H6 | voimassa | Haluaa tehdä työtä ja olla mies: "Äsken lienen mies minäki" (runo 31). | | tutkimus/sakeet.md#Äsken lienen mies minäki |
 | H7 | voimassa | Vastaa loukkaukseen suuremmalla; on myös ilkeä. | koskee:M17 | tutkimus/sakeet.md#Hän vastaa jokaiseen loukkaukseen |
-| H8 | voimassa | Tutkijat: melankolinen orpo ja uhmakas sankari samassa ihmisessä; I osa on luonnekuva (Layton, Grimley, Johnson). | koskee:T2 | kuunteluopas.md#luonnekuva, ei juoni |
+| H8 | voimassa | Tutkijat: melankolinen orpo ja uhmakas sankari samassa ihmisessä; I osa on luonnekuva (Layton, Grimley, Johnson). | koskee:T2 | hylatyt/kuunteluopas_v1.md#luonnekuva, ei juoni |
 | H9 | voimassa | Ulkonäkö: keltainen tukka, siniset sukat, moderni takki, maalattu litteä tyyli. Pituus 1,8 m. | koskee:R3 | tuotanto.md#Hahmo näyttää todella hyvältä |
 
 ## Musiikki
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| M0 | voimassa | [0:00–0:07] Alun matala jousikuvio (teema 0): uhkaava, aaltoileva humina, kohtalon aavistus. Maailma ennen häntä. | koskee:M12, koskee:M19 | kuunteluopas.md#K01 · |
-| M1 | ydin | [0:07–1:12] **Pääteema = Kullervo itse:** klarinetti 0:07, puupuhaltimet kirkastuvat 0:21, jouset 0:32. Uhma ja melankolinen lopuke. Kasvaa ja kiihtyy 0:41–1:02. | koskee:H0, koskee:H5, koskee:H8 | kuunteluopas.md#K02 · |
-| M2 | voimassa | [1:12–1:29] Silta: liike raskastuu, matala isku 1:23, pudotus hiljaisuuteen 1:28,9. | koskee:M1 | kuunteluopas.md#K04 · |
-| M3 | ydin | [1:29–1:55] **Sivuteema, käyrätorvi yksin:** hänen oma hiljainen laulunsa. Pitkiä fermaatteja; viimeinen kestää 8 s. | koskee:H3, koskee:H4 | kuunteluopas.md#K05 · |
-| M4 | ydin | [1:55–2:42] **Roihu: hiljaisuudesta isku 1:59,8 (+36 dB).** Voima ilman mittaa. Viisi pasuunaiskua 2:24–2:27. | koskee:H2 | kuunteluopas.md#K06 · |
-| M5 | ydin | [2:42–3:09] **Päätösryhmä, ensimmäinen huippu 2:57:** ylpeys, hän täyttää kuvan. Pudotus 3:08,9. | koskee:H5, koskee:H6 | kuunteluopas.md#K07 · |
-| M6 | voimassa | [3:09–3:45] Sekunnin hiljaisuus 3:09,3, sitten kymmenen forte–piano-vaihtoa 35 sekunnissa. | koskee:M5 | kuunteluopas.md#K08 · |
-| M7 | voimassa | [3:45–5:02] Kehittely: kaksi kaanonia (es-molli, sitten Fis-urkupiste). Osan suurin rytminvaihto 4:13,9. | koskee:M1, koskee:H5 | kuunteluopas.md#K09 · |
-| M8 | voimassa | [5:02–5:29] c-molli, pääteema kaksi kertaa hitaampana ja hiljaa. Matala isku 5:13,8. | koskee:M1 | kuunteluopas.md#K11 · |
-| M9 | ydin | [5:29–6:28] **Kehittelyn suurin jännite** 46 tahdin G-urkupisteellä; huippu 6:12,8–6:14,9, sitten laskeva ketju. | | kuunteluopas.md#K12 · |
-| M11 | ydin | [6:28–6:55] **E-duuri ja pizzicatot:** ainoa kerta, kun pääteema soi duurissa (6:45,9). Mitä hän olisi voinut olla. | koskee:M1 | kuunteluopas.md#K13 · |
-| M12 | voimassa | [6:55–7:18] Kertauksen "väärä alku": oikea sävellaji, väärä aste. | koskee:M1 | kuunteluopas.md#K14 · |
-| M13 | ydin | [7:18–8:04] **Kertaus: pääteema palaa kovempana.** Huippu ff 7:46,8–7:59,5. | koskee:M1 | kuunteluopas.md#K15 · |
-| M14 | voimassa | [8:04–8:57] Sivuteema jousilla e-mollissa; 79 sekunnin paisutus alkaa 8:09,5. | koskee:M3 | kuunteluopas.md#K16 · |
-| M15 | ydin | [8:57–10:15] **Kertauksen huippu** 10:04,8 pitkän H-urkupisteen päällä; pudotus 10:14,9 ja hiljaisuus. | koskee:M5 | kuunteluopas.md#K17 · |
-| M16 | voimassa | [10:15–11:13] Odotus: 18 s lähes hiljaisuutta, yksi matala isku 11:01,6, kuusi lyhyttä katkoa 11:07–11:12. | koskee:M6 | kuunteluopas.md#K18 · |
-| M17 | ydin | [11:13–11:51] **Osan kovin kohta:** hiljaisuudesta fff (+50 dB) 11:12,7. Pääteema pitkänä. Hidastus 11:34. | koskee:M1 | kuunteluopas.md#K19 · |
-| M18 | ydin | [11:51–12:02] **F-duurisointu** 8 s, romahdus 11:59,3. F-duuri = vihreä (Sibeliuksen värikuulo, heikko lähde). | koskee:M20, koskee:P7 | kuunteluopas.md#K20 · |
-| M19 | voimassa | [12:02–12:54] Kolme hiljaista fraasia, välissä pitkät tauot. Viimeinen ääni 12:44,4, sitten 8,7 s hiljaisuutta. | koskee:M5 | kuunteluopas.md#K21 · |
-| M10 | voimassa | Muoto: esittely 0:00–3:45, kehittely 3:45–7:18, kertaus 7:18–11:13, kooda 11:13–12:54. K01–K21 ovat mitattuja jaksoja, eivät kohtauksia. | koskee:K7 | kuunteluopas.md#Suuret linjat |
+| M0 | voimassa | [0:00–0:06] **Alkukeinunta:** matalat jouset, ristiin painava pohja E:llä. Maailma ennen häntä. Ei palaa kertauksessa. | koskee:M13 | kuunteluopas.md#Alkukeinunta |
+| M1 | ydin | [0:06–1:12] **Pääteema = Kullervo itse:** klarinetti 0:06, oboet 0:16, koko jousisto 0:30, huippu 1:01. Uhma ja surumielinen lopuke. Soi 14 kertaa, viimeksi viimeisissä tahdeissa. | koskee:H0, koskee:H5, koskee:H8 | kuunteluopas.md#Klarinetin laulu |
+| M2 | voimassa | [1:12–1:34] Kevyt siltakuvio, uhkaava nousu, ja 1:28,9 kaikki katkeaa: neljä tahtia pelkkää hiljaista tremoloa. | koskee:M1 | kuunteluopas.md#Ensimmäinen pysähdys |
+| M3 | ydin | [1:34–2:00] **Torvi laulaa yksin** (alkaa 1:33,6): hänen oma hiljainen laulunsa, duurin ja mollin välissä. Neljä painoa samalla sävelellä, sitten taas tyhjä tremolo. | koskee:H3, koskee:H4 | kuunteluopas.md#Torvi laulaa yksin |
+| M4 | ydin | [2:00–2:45] **Isku hiljaisuudesta 1:59,8.** Voima ilman mittaa: triolien syöksy, torven aihe korkealla, toinen sysäys 2:15,9 vastaiskuineen, välike, huokaukset fis-mollissa 2:37. | koskee:H2 | kuunteluopas.md#Isku hiljaisuudesta |
+| M5 | ydin | [2:45–3:11] **Kasvu, pasuunat 2:55, jousten myrsky 2:57,8, triangelin laukka 3:00,5: ylpeys ja vallattomuus.** Fermaatti katkaisee laukan 3:08,9. | koskee:H5, koskee:H6 | kuunteluopas.md#Triangeli ja laukka |
+| M6 | voimassa | [3:11–3:53] Hiljainen lautanen, huilu ja fagotti, sellot, kaksi huokausta, nikottelu 3:24, kolme muistoa, torvisointu 3:48. | koskee:M5 | kuunteluopas.md#Kolme muistoa |
+| M7 | voimassa | [3:53–5:03] Kehittely alkaa: kaanon es-mollissa, askellus 4:06, yksi sävel hakkaa 4:14, Fis-urkupiste ja triangeli 4:31, isku 5:01,8. | koskee:M1, koskee:H5 | kuunteluopas.md#Yksi sävel hakkaa |
+| M8 | voimassa | [5:03–5:29] c-molli: nopea kudos, tasainen syke ja pääteema kaksi kertaa hitaampana yhtä aikaa. | koskee:M1 | kuunteluopas.md#c-molli: kaksi aikaa päällekkäin |
+| M9 | ydin | [5:29–6:28] **Kehittelyn suurin jännite** 46 tahdin G-urkupisteellä: purkaukset, triangeli 5:44, lautanen 6:13,4, neljä laskevaa mollisointua. |  | kuunteluopas.md#Laskevat mollisoinnut |
+| M11 | ydin | [6:28–6:55] **E-duuri, vaikka odotti mollia:** lautanen, 14 tahdin sointu, näppäykset, ja ainoa kerta, kun pääteema soi duurissa (6:45,9). Mitä hän olisi voinut olla. | koskee:M1 | kuunteluopas.md#Kirjain S: teema duurissa |
+| M12 | voimassa | [6:55–7:18] Puupuhaltimet yksin, sitten "väärä alku" 7:07: teema väärältä säveleltä jää keinumaan. | koskee:M1 | kuunteluopas.md#Väärä alku |
+| M13 | ydin | [7:18–8:08] **Kertaus: pääteema palaa heti koko voimalla,** ilman alkukeinuntaa ja klarinettia. Lautanen 7:47,5, viulut jäävät huipulle. | koskee:M1 | kuunteluopas.md#Kirjain T: kertaus |
+| M14 | voimassa | [8:08–8:54] Silta huilulla, torven laulu jousilla 8:13; kiipeää porras portaalta. | koskee:M3 | kuunteluopas.md#Torven laulu jousilla |
+| M15 | ydin | [8:54–10:17] **Laulu e-mollissa leveänä (6/4), patarummun kolmen iskun kutsu 16 kertaa,** läpimurto 9:44, juoksu ylös, lautanen 10:04,7. Katko 10:14,8 kesken jännitteen. | koskee:M5, koskee:M3 | kuunteluopas.md#Laulu e-mollissa ja patarummun kutsu |
+| M16 | ydin | [10:17–11:13] **Syke:** bassot näppäilevät samaa H:ta täysin tasaisesti, noin 73 kertaa. Äänet jäävät pois, kunnes kuuluu vain se. Osan hiljaisin kohta. | koskee:M6 | kuunteluopas.md#Hiljaisuuteen jää matala näppäys |
+| M17 | ydin | [11:13–11:49] **Osan kovin kohta** kuulumattomasta fortissimoon 11:12,7: pääteema jättiläisenä, joka sävel oma iskunsa. | koskee:M1 | kuunteluopas.md#Teema jättiläisenä |
+| M18 | ydin | [11:49–12:05] **F-duuri** 11:49,4: vieras valo, huokaus toistuu. Loppuisku 11:59,2 ja pitkä täysi tauko. F-duuri = vihreä (Sibeliuksen värikuulo, heikko lähde). | koskee:M20, koskee:P7 | kuunteluopas.md#Loppuisku ja suuri tauko |
+| M19 | voimassa | [12:05–12:54] Kolme kertaa hiljainen e-mollisointu, huokaus ja tauko. Viimeisissä tahdeissa pääteeman kuvio, viimeinen sointu 12:44,3. | koskee:M5 | kuunteluopas.md#Viimeiset tahdit |
+| M10 | voimassa | Muoto: esittely 0:00–3:53 (t. 1–171), kehittely 3:53–7:18 (172–333), kertaus 7:18–11:13 (334–493), kooda 11:13–12:54 (494–559). 2/2, kertauksen lopussa 6/4. | koskee:K7 | kuunteluopas.md#Osa yhdellä silmäyksellä |
 | M20 | voimassa | Synestesia: vain muutama sävellajiväri on lähteissä (C punainen, D keltainen, F vihreä, A sininen), toissijaisesti. Muuta ei väitetä. | | tutkimus/varit_kuvasto.md#Synestesia |
+| M21 | voimassa | **Leikkisät ja nuorekkaat kohdat:** syöksyt teeman välissä, silta, triangelin laukka ja fermaatti, nikottelu, huilujen vuorottelu, kaanon triangelin tahtiin, näppäykset, väärä alku. Lähteet eivät käytä sanaa leikkisä. | koskee:M5, koskee:M7, koskee:M11, koskee:M12 | kuunteluopas.md#Leikkisät ja nuorekkaat kohdat |
 
 ## Hahmon tekniikka ja työkalut
 | id | tila | tieto | suhteet | lähde |
@@ -186,7 +187,8 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
 | F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa ovat lähtökohdat ja järjestys. | koskee:K13, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
-| F2 | voimassa | `docs/kuunteluopas.md`: musiikki; §7 teemakirja (Niko hyväksyi 6.12.), §8 jaksot K01–K21. | koskee:M10 | tuotanto.md#teemakirja hyväksytty |
+| F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 224 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
+| F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
 | F4 | voimassa | `docs/saannot.md`: agenttien säännöt; §0, A, B, D ja E ovat voimassa. | | saannot.md#Agenttien säännöt |
 | F5 | voimassa | `docs/tutkimus/sakeet.md`: kuka Kullervo on, runojen tapahtumat ja säkeet (tarkistettu alkutekstistä). | koskee:H0 | tutkimus/sakeet.md#kirjallisuuskatsaus |

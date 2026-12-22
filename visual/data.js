@@ -48,7 +48,7 @@ export async function lataa(dataPolku) {
   const idx = new Map(meta.kanavat.map((k, i) => [k.nimi, i]));
   const kesto = meta.kesto_s;
   // Soitinkanavat (valinnainen, analysis/soittimet_rytmi.py): jouset_arco, jouset_pizz, puupuhaltimet, kayratorvet, muut_vasket,
-  // patarummut, rytmi_*. Luetaan S.kanava(nimi, t):llä kuten ohjauskanavat. Luotettavuus: docs/kuunteluopas.md §6.5.
+  // patarummut, rytmi_*. Luetaan S.kanava(nimi, t):llä kuten ohjauskanavat. Luotettavuus: docs/hylatyt/kuunteluopas_v1.md §6.5.
   const sMeta = await haeJson(`/${data}/soitin.json`, true);
   let sF32 = null, sIdx = new Map();
   if (sMeta) {

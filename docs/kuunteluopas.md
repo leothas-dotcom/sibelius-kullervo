@@ -17,7 +17,7 @@ Alla breve, Allegro moderato, e-molli. Sonaattimuoto, 559 tahtia. Osa on orkeste
 
 | jakso | tahdit | alkaa | mitä siinä tapahtuu | voima |
 |---|---|---|---|---|
-| Esittely | 1–171 | `alku` | Pääteema klarinetilla ja jousilla, torven yksinäinen laulu, isku hiljaisuudesta, triangelin laukka, muistot | hiljaa → ff → melkein tyhjä |
+| Esittely | 1–171 | `alku` | Pääteema klarinetilla ja jousilla, torven yksinäinen laulu, isku hiljaisuudesta, triangelin laukka, muistot | mf → ff → melkein tyhjä |
 | Kehittely | 172–333 | `K_kaanon` | Teema paloina, junnaavat sävelet, pitkä G:n päällä kasvava nousu, E-duurin yllätys, väärä alku | ppp → suuri huippu → hauras |
 | Kertaus | 334–493 | `T_kertaus` | Samat aiheet raskaampina, torven laulu kasvaa kertauksen suurimmaksi nousuksi, katko, bassojen tasainen syke | f → täysi pauhu → kuulumaton |
 | Kooda | 494–559 | `kooda` | Teema jättiläisenä, F-duuri, romahdus, kolme sointua ja huokausta | osan kovin kohta → hiljaisuus |

@@ -24,6 +24,8 @@ Projektin nimi `sibelius-kullervo` (pyproject, package.json, uv.lock). `faster-w
 | `analysis/teemat.py` | melodia, teemaesiintymät, sävellajit -> `teemat_kullervo1.json`, `melodia.*` |
 | `analysis/cuet2.py` | täysi cue-luettelo `cuet_kullervo1.json` (kohtauskoodin cue-id:t); oma STFT äänestä |
 | `analysis/fetch_models.py` | mallipainot `models/` manifestin `analysis/models.json` mukaan (`--check` = tarkistus) |
+| `analysis/opas.py` | kuunteluoppaan työkalu: `kuvat` (12 s:n äänikuvat ja mitatut tapahtumat, `runs/opas/kuvat/`), `lue` (opas ajoilla), `hakemisto`, `tarkista` (ajat, tahdit, järjestys, kielletyt sanat) |
+| `analysis/graafi.py` | tietograafi: `ydin`, `hae`, `solmu`, `aika m:ss` (oppaan kohta ja cuet), `portti`, `tarkista` |
 | `analysis/kuuntele.py` | klikkiraidat + kartat `runs/cuet/` (kuuntelu- ja silmätarkistus) |
 | `analysis/kellot.py` | videon ääni vs soundtrack.wav (ristikorrelaatio, raja 20 ms) |
 | `analysis/yhdista.py` | useamman paketin yhdistäminen yhdeksi (tarvittaessa) |
@@ -76,6 +78,12 @@ sointuikkunat) ja `lisaykset()` ovat kovakoodattu Spano/Atlanta-levytykselle: ta
 Cue-id:t numeroidaan ajan mukaan lajeittain, joten uudella levytyksellä ne eivät vastaa vanhoja.
 Uudet lajit `fraasi_alku`, `harmonia_vaihto`, `taso_askel`, `melodia_huippu` (683 kpl) ovat luettelon LOPUSSA omalla numeroinnillaan (vanhat id:t ja ajat ennallaan); fraasi_alku ja melodia_huippu
 lukevat `teemat_kullervo1.json`:in fraasit, joten vaihe 4 ennen vaihetta 5.
+
+**Kuunteluopas uudelle levytykselle.** Oppaan teksti ei muutu. Tarvitaan vain uusi `annotations/ajat_<levytys>.json`: samat ankkurit ja tahdit, uudet sekunnit. Ajat siirretään
+kohdistamalla uusi äänite vanhaan (sama musiikki, eri tempo) ja tarkistetaan äänikuvista (`opas.py kuvat`) ja `opas.py tarkista <levytys>`. Siirtotyökalua ei ole vielä tehty (Niko
+22.12.2026: siirtoa ei testata nyt).
+**Mistä soittimen voi tunnistaa, kun partituuria ei ole** (opittu 22.12.2026): patarummulla on osasävelet, jotka eivät ole sävelsarjassa (H: 125, 188, 213 Hz; E: 153, 168, 253 Hz);
+bassojen näppäily tulee stereokuvassa oikealta (V–O noin −6 dB), patarumpu keskeltä (0 dB). Pitkille sävelille stereopaikka ei ole luotettava.
 
 ## 4. ohjaus.f32 + ohjaus.json (kanavasopimus)
 `ohjaus.json`: `fps` (30), `frames`, `kesto_s`, `kanavia` (40), `kanavat[]` = {nimi, min, max, kuvaus} järjestyksessä.
