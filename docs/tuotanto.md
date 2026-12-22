@@ -2472,3 +2472,21 @@ Aineisto (12 kappaletta, "Kullervo vuonna 2027") on sanatarkasti tiedostossa `do
 - Lankku: tapahtuma pidetään (hänen voimansa rikkoo paikkoja), mutta ei reikää eikä katoavaa jalkaa: **kaksi lankkua katkeaa ja painuu notkolle, jalka vajoaa niiden mukana kymmenisen senttiä**. Kuvataan ylempää, jotta kansi näkyy.
 - Ranta on oikeaa maata: laiturin pää lumen alla, kinos laskee jäälle tasopinona, rantaviiva kaartuu etualalle. Vene piirretty uudestaan (köli, keularanka, limilaudat, kinos kylkeä vasten). Polku ilman jälkipisteitä.
 - Laaja alkukuva näyttää koko laiturin penkistä rantaan.
+
+### 22.12.2026 yö – Tuottaja: laituri K1–K2, sokea raati kierros 3 (24 kuvaa) ja korjaukset
+**Tarina luettiin oikein kaikissa kolmessa raportissa:** mies istuu penkillä laiturilla, puhelimeen syttyy kuva valaistusta talosta ja ilotulituksesta, hän ottaa puhelimen penkiltä, katsoo, epäröi, panee sen takin sisään, nousee, taluttaa pyörän laituria pitkin, vilkaisee taakseen ja jatkaa rantaan kumollaan olevan veneen ohi. Pyörä seisoo tuellaan, kädet ovat tangolla, puhelin on penkillä ennen nostoa.
+**Viat (kaikki kolme tai kaksi kolmesta):**
+- Katkennut lankkukohta näytti päälle liimatulta kaistaleelta: se jatkui kannen lumireunojen yli ja siinä oli aaltoviivoja; jalan vieressä valkoinen hehkuva pallo (lumen pöllähdys) ilman syytä; mies ei näyttänyt reagoivan.
+- Penkillä reiden alta pilkisti irtosormia (penkkiin nojaava kaukokäsi). Takin helma näytti uppoavan penkkiin. Reidellä lepäävä litteä käsi näytti kahdelta sulautuneelta kädeltä. Kurkottava käsi sormet harallaan.
+- Taskuun pano: puhelin katosi (levy kääntyi syrjälleen ohueksi viivaksi).
+- Laiturin pään ja rannan liitos: ei näkynyt, kumpi on päällä; suora vino lumikiila. Veneen suora perä näytti poikki sahatulta. Vene ei näkynyt alkukuvassa.
+- Esinekuvan sivut (kansi penkin molemmin puolin) näyttivät litteiltä kentiltä. Kannen leveä lumireuna näytti maalta, jolloin varjot näyttivät jatkuvan "kannen yli lumelle".
+- Pieniä: viimeinen kiinnityspaalu tynkänä rannan lumessa, takapenkan suora alku.
+**Korjaukset (tuottaja; rigin muutokset keho.js:n toiminnoissa, ei kohtauksessa):**
+- `puhelinAsento`: istuen kaukokäsi lepää reidellä samassa asennossa kuin alkukuvassa (ei nojaa penkkiin). `puhelinPenkilta`: lähtee alkukuvan levosta, käsi rentona, sulkeutuu otteeksi vasta puhelimen päällä. `puhelinTaskuun`: levy pysyy levynä ja liukuu takin rintamuksen alle; käsi palaa alkukuvan lepoon.
+- Penkin etukehikko piirretään ennen hahmoa: hän istuu penkin etureunalla ja takin helma jää reunalaudan päälle.
+- Kannen lumi vain kapeana reunana (13 %): kansi luetaan kanneksi. Lankkujen murtuma piirretään kannen paljaalle osalle lumen alle: tumma rako, pitkät säleet puun syiden suuntaan, lankku tummenee kohti murtumaa. Lumen pöllähdys poistettu. Horjahdus selvempi (vartalo painuu tankoa vasten).
+- Rannan kinos pyöreäksi (loiva juuri, jyrkkä keski, pyöreä harja) ja **laiturin oma varjo rinteen päälle** kerros kerrokselta lyhenevänä: näkyy, että kansi on lumen yläpuolella ja missä ne kohtaavat.
+- Vene: perä kaartuu maahan kuten keula; vene siirretty laiturin pään viereen ja laaja alkukuva loitonnettu niin, että vene näkyy siinä. Viimeinen kiinnityspaalu poistettu.
+- Esinekuva: kannen lankut oikeassa mittakaavassa (kansi on 0,4 m penkkiä alempana), raot ja syyt näkyvissä.
+**Jätetty ennalleen perustellen:** puhelimen varjon suunta esinekuvassa (johdonmukainen: kuvan yläreuna on järven suunta) · katse taakse 0:36–0:40 ilman kohdetta (käsikirjoituksen epäröinti) · pyörän rungon liitosten kärjet (hyväksytty piirros) · jalat päällekkäin sivukuvassa (hyväksytty hahmo).

@@ -467,7 +467,7 @@ function korttiTaskuun(pohja, vaihe = 0, p = {}) {
   const W = lerp2(W0, Wp, f1), ang = lerp(ang0, 148, f1);
   b.ikE = [W[0], W[1], ang, 1 - f2]; b.kE = lerp(2, pohja.kE ?? 0, f2);
   if (b.istuin > 0) {   // istuen käsi laskeutuu taskulta reidelle lepäämään (ei palaa pohjan asentoon ilmaan)
-    const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0], f2), lerp(W[1], R[1], f2), lerp(ang, R[2], f2), 1]; b.kE = lerp(2, 4.6, f2); b.kPeiliE = 0.295 * f2;
+    const R = p.lepo || reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0], f2), lerp(W[1], R[1], f2), lerp(ang, R[2], f2), 1]; b.kE = lerp(2, p.lepo ? 0 : 4.6, f2); b.kPeiliE = (p.lepo ? 0 : 0.295) * f2;   // p.lepo = lepoasennon ik (puhelin: sama kuin alkukuvassa)
   }
   if (b.istuin > 0 && !(b.esine > 0.5) && !((b.ikT || [0, 0, 0, 0])[3] > 0)) { b.ikT = reidelleIK(k0, 'T'); b.kT = 4.6; b.kPeiliT = 0.705; }   // istuen kaukokäsi lepää reidellä, ei ojossa eteen
   b.kortti = u < 0.5 ? 1 : 0; b.korttiKulma = lerp(p.kulma ?? 26, 60, f1); b.korttiKierto = 86 * sst(0.2, 0.5, u);
@@ -481,7 +481,7 @@ function puhelinAsento(vaihe = 1, p = {}) {
   const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), W = add(k0.SE, [0.98, -1.08]);
   b.kortti = 0; b.puhelin = 1; b.puhKulma = 4; b.puhKierto = 54; b.puhOte = 0.30;
   b.ikE = [W[0], W[1], 148, e]; b.kE = lerp(0, 2, e);
-  if ((p.istuu ?? 0) > 0.5) { const H = k0.HT, K = k0.KT, ax = nrm(sub(K, H)); b.ikT = ikOte(add(add(H, mul(sub(K, H), 0.42)), mul(perp(ax), -0.16)), ax, 1); b.kT = 1; b.kPeiliT = 0; }   // istuen kaukokäsi nojaa penkkiin reiden vieressä: sivukuvassa se jää lähemmän reiden taakse (litteä käsi reiden päällä näytti pötköltä)
+  if ((p.istuu ?? 0) > 0.5) { b.ikT = [...ASENNOT.laulaa.ikT]; b.kT = 0; b.kPeiliT = 0; b.kKiertoT = 0; }   // istuen kaukokäsi lepää reidellä rentona kuten alkukuvassa (raati 3: penkkiin nojaava käsi näkyi reiden alta irtosormina)
   if (al > 0) { const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0] + 0.10, al), lerp(W[1], R[1] + 0.16, al), lerp(148, 78, al), 1]; b.kaula = lerp(b.kaula, 6, al); b.paa = lerp(b.paa, -4, al); b.puhKulma = lerp(4, 0, al); b.puhKierto = lerp(54, 62, al); }
   return b;
 }
@@ -495,19 +495,19 @@ function puhelinPenkilta(vaihe = 0, p = {}) {
   const kur = sst(0, 0.40, u) * (1 - sst(0.52, 0.86, u)), nos = sst(0.52, 1, u), ote = sst(0.42, 0.50, u);
   b.s1 = loppu.s1 - (p.noja1 ?? 27) * kur; b.s2 = loppu.s2 - (p.noja2 ?? 23) * kur; b.kaula = lerp(lerp(12, 4, kur), loppu.kaula, nos); b.paa = lerp(lerp(6, 26, kur), loppu.paa, nos);
   b.kaanto = lerp(loppu.kaanto ?? 0.6, 0.34, kur);
-  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), R = reidelleIK(k0, 'E'), hx = dirA(POIMI_KULMA), G = p.ote || [-1.96, 1.645], Wg = ikOte(G, hx, 1), Wv = loppu.ikE;
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), R = ASENNOT.laulaa.ikE, hx = dirA(POIMI_KULMA), G = p.ote || [-1.96, 1.645], Wg = ikOte(G, hx, 1), Wv = loppu.ikE;
   const f1 = sst(0, 0.42, u), kaari = Math.sin(Math.PI * f1) * 0.30;
   let W = [lerp(R[0], Wg[0], f1), lerp(R[1], Wg[1], f1) + kaari], ang = lerp(R[2], POIMI_KULMA, f1);
   if (u > 0.52) { W = lerp2([Wg[0], Wg[1]], [Wv[0], Wv[1]], nos); ang = lerp(POIMI_KULMA, Wv[2], nos); }
-  b.ikE = [W[0], W[1], ang, 1]; b.kE = u < 0.42 ? lerp(4.6, 4, f1) : lerp(4, 2, ote); b.kPeiliE = 0.295 * (1 - f1);
+  b.ikE = [W[0], W[1], ang, 1]; b.kE = u < 0.42 ? lerp(0, 0.7, f1) : lerp(0.7, 2, ote); b.kPeiliE = 0;   // käsi rentona (raati 3: avoin käsi näytti harottavilta sormilta), sulkeutuu otteeksi puhelimen päällä
   b.puhelin = u >= 0.47 ? 1 : 0; b.puhKulma = lerp(-90 - POIMI_KULMA, 4, nos); b.puhKierto = lerp(90, 54, sst(0.56, 0.95, u)); b.puhOte = 0.30;
   b.ilme = { ...loppu.ilme, katseY: lerp(lerp(0.1, 0.55, kur), loppu.ilme.katseY, nos), katseX: lerp(0, -0.75, kur) };
   return b;
 }
 // puhelin taskuun: sama liike kuin kortilla; levy kääntyy syrjälleen ja liukuu takin rintamuksen alle (piirretään vartalon taakse), käsi palaa pohjaan.
 function puhelinTaskuun(pohja, vaihe = 0, p = {}) {
-  const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
-  b.kortti = 0; b.puhelin = u < 0.62 ? 1 : 0; b.puhKulma = 4; b.puhOte = 0.30; b.puhKierto = lerp(54, 82, sst(0.1, 0.5, u)); b.puhTaakse = u > 0.30 ? 1 : 0; b.puhValo = 0;
+  const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { lepo: ASENNOT.laulaa.ikE, pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
+  b.kortti = 0; b.puhelin = u < 0.62 ? 1 : 0; b.puhKulma = 4; b.puhOte = 0.30; b.puhKierto = lerp(54, 60, sst(0.1, 0.5, u)); b.puhTaakse = u > (p.taakse ?? 0.22) ? 1 : 0; b.puhValo = 0;   // levy pysyy levynä: syrjälleen käännettynä se näytti irtoviivalta (raati 3)
   return b;
 }
 // ---------------- yhteiset käsitoiminnot (P53, 15.12.2026): kohtaus ei aseta käsiä omilla ik-vakioillaan ----------------
