@@ -1,71 +1,107 @@
-# Käsikirjoitus: ei hyväksyttyä versiota · ehdotus v17 "Kärki" (odottaa Nikon vastausta)
+# Kullervo 2027, I osa: Johdanto
 
-Tässä on perusidea ja sen kaari. Kohtaukset kirjoitetaan auki vasta, kun Niko on hyväksynyt idean. Pohjana on Nikon tuoma aineisto (`docs/tutkimus/sakeet.md`, osa C).
+## 1. Millainen Kullervo on 2027?
 
-## 1. Perusidea
-**Kullervo saa keikkatyönä kaataa niemen metsän, tekee sen paremmin kuin kukaan ja huomaa viimeisen puun kohdalla, että niemellä oli hänen kotinsa. Hän yrittää rakentaa sen takaisin, mutta tekee senkin liian kovaa, ja se romahtaa.**
+Hän on nuori mies, jolla on paljon enemmän voimaa kuin keinoja säätää sitä. Hän tekee kaiken täysillä, ja juuri siksi hajoaa sekin, mistä hän pitää. Hän osaa iloita kuin lapsi, mutta suuttuu nopeasti, ei väisty eikä peittele. Hän on yksin ja tietää sen, ja hiljaa ollessaan hän kaipaa nähdä, kuka on.
 
-| | |
-|---|---|
-| **Kullervo** | Kova ja varuillaan, herkkä vain silloin, kun luulee olevansa yksin. Tekee kaiken täysillä, koska kukaan ei ole opettanut hänelle, milloin pitää lopettaa. |
-| **Teema (sanoma)** | Ihminen, jolle ei ole kerrottu, mistä hän tulee, voi tuhota kotinsa tietämättään. Pelkällä voimalla hän ei saa sitä takaisin. |
-| **Hän haluaa** | Ensin olla hyvä jossakin. Sitten kodin. |
-| **Tiellä on** | Hän itse. |
-| **Loppu** | Hän istuu kynnyksellä, jonka takana ei ole taloa, kirves polvillaan, ja laulaa hiljaa. Katsoja ei tiedä, kumpi hänestä voittaa, laulu vai kirves. |
-| **Nimi** | Puukosta puuttuu kärki, ja koti oli niemen kärjessä. |
+## 2. Kantava kuvaidea
 
-## 2. Kaari ja musiikki
-| Aika | Ankkuri | Mitä tapahtuu | Mitä se kertoo hänestä |
-|---|---|---|---|
-| **ALKU** | | **Hän saa työn ja on siinä hyvä** | |
-| 0:06 | `teema_klarinetti` | Aamuyö lähiön viimeisellä bussipysäkillä: takana kerrostalot, edessä metsä ja tumma järvi. Huppu päässä, selkä seinää vasten. Hän hieroo peukalollaan vanhaa puukkoa, josta puuttuu kärki. | varuillaan, yksi rakas esine |
-| 0:16 | `teema_oboet` | Puhelin syttyy: työkeikka. Hän lähtee heti. | haluaa tehdä työtä |
-| 0:30 | `A_jouset`, `teema_huippu` | Pyörällä harjutietä järvien välissä. Vauhti kasvaa, huppu putoaa. Mäen päältä avautuu järvi ja niemi, jossa kasvaa vanhoja mäntyjä. | ilman huppua hän on vielä poika |
-| 1:12 | `silta_patarumpu` | Jokaisessa männyssä on sininen nauha: kaikki kaadetaan. Puhelimessa alkaa täyttyä valorengas, aika kuluu. Hän koputtaa runkoa kirveellä kahdesti. | tarttuu toimeen |
-| 1:29 | `pysahdys_1` | Aivan hiljaista. Hän jää kuuntelemaan. | paikka tuntuu joltakin |
-| 1:34 | `torvi` | Hän istuu sammaleisella kivellä, syö nopeasti ja alkaa huomaamattaan hyräillä. Kaiku vastaa (`torvi_toisto`), ja käsi lentää puukolle. | herkkä salaa, epäluuloinen heti |
-| 1:55 | `pysahdys_2` | Hän vaikenee ja vetää hupun päähänsä. | häpeää herkkyyttään |
-| 2:00 | `isku_h`, `isku_2`, `isku_3` | Ensimmäinen mänty kaatuu rysähtäen, joutsenet lähtevät lahdelta. Hän tekee työtä raivolla. | voima ilman mittaa |
-| 2:37 | `fis_huokaukset` | Suurimman männyn oksassa on vanha keinu, ketju on kasvanut oksan sisään. Hän jättää sen puun viimeiseksi. | tuntee jotain, mutta ei sano sitä itselleen |
-| 2:55 | `pasuunat`, `triangeli_1` | Rungot kaatuvat, aurinko pääsee maahan, kaste kimaltaa. Hän seisoo rungon päällä ja nauraa. | ylpeä: tässä hän on hyvä |
-| 3:09 | `fermaatti` | Hän pysähtyy. Metsää ei enää ole. | ei huomannut, milloin olisi pitänyt lopettaa |
-| **KESKIKOHTA** | | **Paikka alkaa näyttää joltakin** | |
-| 3:11 | `paatos_huilu`, `muisto_huilu` | Paljaasta maasta erottuu sammaleisia kiviä suorassa rivissä. Neljä kulmaa. Kivi, jolla hän söi, on talon kynnys. Puhelin nykii häntä jatkamaan (`nikottelu`), ja hän kääntää sen nurin. | utelias, varovainen |
-| 3:53 | `K_kaanon`, `K_tihenee`, `askellus` | Kuutamo. Järveltä nousee usva ja jää kivirivien päälle kuin seinät, yksi kerrallaan. Hän kulkee kynnyksen yli huoneesta toiseen talossa, jota ei ole. | kaipaa kotia |
-| 4:31 | `triangeli_2`, `kaanon_huippu`, `isku_fis` | Hän istuu keinuun ja ottaa vauhtia. Kuura putoaa oksilta. Hän hyppää korkeimmasta kohdasta, niin kuin lapset hyppäävät. | lapsi, joka ei saanut olla lapsi |
-| 5:03 | `c_kudos`, `c_kaari` | Räntää. Rengas on melkein täynnä. Jos työ jää kesken, hän ei saa mitään. Hän katsoo mäntyä latvaan asti, vetää hupun päähänsä ja käynnistää sahan. | valitsee työn, vaikka aavistaa |
-| 5:29 | `O_urkupiste`, `purkaus_4_huippu`, `lautanen_1`, `ketju_1` | Aamu sarastaa. Saha osuu puun sisällä johonkin kovaan, kipinät lentävät, ketju katkeaa. Hän hakkaa kiiloja, kunnes mänty kaatuu. | itsepäinen |
-| 6:28 | `E_duuri`, `pizzicatot`, `S_teema` | Aurinko nousee paljaan niemen yli, ensilumi alkaa. Kannossa on pala metallia: hänen puukkonsa puuttuva kärki. Se sopii paikalleen. Tämä oli hänen kotinsa. | onnellinen ensimmäistä kertaa |
-| 6:55 | `puupuhaltimet_yksin` | Hän katsoo ympärilleen ja näkee kannot. | ymmärtää, mitä teki |
-| 7:07 | `vaara_alku` | Kannolla puhelimen rengas tulee täyteen. Työ on tehty. | |
-| **LOPPU** | | **Hän yrittää saada kodin takaisin** | |
-| 7:18 | `T_kertaus`, `lautanen_3` | Köysi olalla hän raahaa runkoja kivijalalle. Lumipyry väistyy: pienen mökin alimmat hirret ovat paikoillaan, takana koko järvi. Joutsenet laskeutuvat lahdelle. | korjaa virheensä työllä |
-| 8:13 | `laulu`, `laulu_nousu` | Päivät ja yöt vaihtuvat. Hän rakentaa ja laulaa, nyt täyttä ääntä. Seinät nousevat vinoina mutta pystyssä. | toivoo |
-| 8:54 | `laulu_e_molli`, `patarumpukutsu` | Harjaksi hän haluaa juuri sen männyn, jossa keinu oli. Se on liian raskas. Hän kiskoo sitä ylös köydellä, kolme vetoa kerrallaan, ja seinät narisevat. | ei osaa valita pienempää |
-| 9:39 | `vaisto`, `kutsu_yksin` | Mänty on paikallaan. Hiljaista. Seinä narahtaa kolme kertaa. | |
-| 9:44 | `lapimurto`, `lautanen_4`, `katko` | Seinä alkaa kallistua. Hän painaa selkänsä sitä vasten, jalat luistavat lumessa. Hän ei päästä irti. Mökki romahtaa. | ei anna periksi |
-| 10:17 | `syke` | Yö. Lumessa sykkii puhelimen valo: uusi keikka, uusi metsä. Hän katsoo sitä pitkään eikä ota sitä. Valo sammuu. | ensimmäistä kertaa hän ei tottele |
-| 11:13 | `kooda`, `kooda_askeleet` | Punaiset revontulet. Taivaanrannassa näkyvät lähiön kerrostalot. Hän ottaa kirveen ja kävelee niitä kohti raskain askelin. | vaarallinen |
-| 11:49 | `F_duuri`, `suuri_tauko` | Taivas vaihtuu vihreäksi. Niemen tyvessä hän pysähtyy ja katsoo taakseen. Hän on juuri löytänyt tämän paikan eikä saa lähdettyä. | tahtoo kuulua johonkin |
-| 12:05 | `sointu_1`–`sointu_3` | Hän kävelee takaisin, pyyhkii lumen kynnykseltä ja istuu, kirves polvillaan. | |
-| 12:34 | `loppukuvio` | Hän laulaa laulunsa alun aivan hiljaa. Hänen takanaan ei ole taloa. | molemmat puolet samassa kuvassa |
+Koko elokuva tapahtuu yhdellä järvellä, joka näyttää hänet ehjänä vain kun hän on hiljaa: hänen voimansa rikkoo ensin veden, sitten veneen ja lopulta jään, kunnes hän seisoo itse murtamallaan lautalla ilman tietä rantaan.
 
-## 3. Mihin seuraavat osat voivat jatkaa
-- **II osa, Kullervon nuoruus:** sama kynnys kaksikymmentä vuotta aiemmin, kun talo on vielä pystyssä ja keinussa on lapsi. Koekatsojat kysyivät juuri tätä: miksi talo on poissa, miten kärki joutui mäntyyn, kuka hänet vei?
-- **V osa:** Kalevalassa Kullervo kaatuu miekkaansa. Puukko säilyy siis mukana loppuun asti.
-- Sijoitukset, kivi eväissä, sisar, viha verkossa ja kosto kuuluvat osiin II–V, eikä niitä kerrota tässä.
+## 3. Hänen puolensa ja musiikin teemat
 
-## 4. Säännöt
-- **Harkittu poikkeus:** kielto "ei paluuta tyhjään kotitaloon". Taloa ei ole. On kivijalka, jonka metsä on peittänyt, ja usva sen päällä. Syy: koko tarina perustuu siihen, että hän ei tunne paikkaa.
-- Kullervo on ainoa hahmo. Joutsenet ovat maisemaa: kaato karkottaa ne, rakentaminen tuo ne takaisin. Ei tekstiä: puhelimessa on vain valo ja rengas. Punaista ei ole ennen 11:12,8 (nauhat sinisiä, koivut keltaisia).
-- Kalevalaan viitataan, mutta sitä ei kerrota: kaski ja huonosti menevä työ (31), puukko (33), koti niemen kärjessä (34), liian myöhäinen tunnistaminen (35).
-- Metsähakkuuta ei tuomita. Hän on siinä hyvä ja ylpeä siitä.
-- Esineen löytyminen puun sisältä on totta: Hämeenlinnan seudulla kaadetun puun sisältä löytyi [hevosenkenkä](https://yle.fi/a/3-10263488).
+| Teema oppaassa | Puoli | Miten se näkyy |
+|---|---|---|
+| Pääteema | voima ja ylpeys | hän liikkuu suoraan eteenpäin, jälki leviää koko järvelle; oktaavihypyssä leuka nousee |
+| Torven sivuteema | yksinäisyys, kaipuu | hän katsoo peilikuvaansa, joka tarkentuu ja sumenee puoliaskelen mukana |
+| Päätösteema 1 | mietteliäisyys | usva kulkee pintaa pitkin, hän istuu ja katsoo |
+| Päätösteema 2, huokaus | pettymys itseen | hartiat laskevat, yksi rengas lähtee vedessä |
+| Iskut | hillitön voima | vesi lyö, puu repeää, jää säröilee |
+| Triangeli | ilo | valo välkkyy vedellä ja huurteessa, hänen kasvonsa aukeavat |
+| Patarummun kutsu | uhma | kolme raskasta askelta ja kolme säröä |
 
-## 5. Koekatsojat (kymmenen tekoälylukijaa, neljä kierrosta 22.12.2026)
-- **Kenestä kertoo?** Kriitikko: "ennen kaikkea hänestä, vaikka keikkatyö ja metsänhakkuu kulkevat mukana taustateemana"; viimeisellä kierroksella varauksena, että keskiosassa puhelin ja "kaadoit oman kotisi" -asetelma vievät huomiota. Muusikko tunnisti Kullervon: "valtava voima, joka kääntää työn tuhoksi".
-- **Osuuko nykyaikaan?** Keikkatyöläinen: "Puhelin, joka mittaa aikaa ja nykii ... eikä kukaan kysy, mitä just tuhosit."
-- **Jäi mieleen:** kivi, jolla hän söi, onkin kotitalon kynnys (kolme lukijaa) · kaiku ja käsi puukolle · usvaseinät.
-- **Poistettu testien takia:** metsäkone ja taistelu sen kanssa, kaadetun männyn nostaminen pystyyn, talo ilman ovea, viisi tähteä puhelimessa (liian osoitteleva).
-- **Muutettu viimeisen kierroksen jälkeen, ei testattu:** lopussa hän ei pudota kirvestä, vaan se jää polville.
-- **Heikointa:** yksi mies rakentaa mökin yksin muutamassa päivässä. Kärki löytyy sattumalta juuri sahan kohdalta. Keskiosa 4:31–5:29 voi tuntua hitaalta. Kohdassa 11:13 lukijat eivät tienneet, kenelle hän on vihainen.
+## 4. Kohtaukset
+
+Pysyvää: keltainen tukka, siniset sukat, hupullinen takki. Vastarannalla kulkee voimalinja. Vene on vanha puinen soutuvene, ja hän koskee sen laitaa niin kuin ainoaa omaansa.
+
+### 1. 0:00–0:30 · `alku` – `puhallinpaisutus`
+**Paikka ja valo:** kesäyö, tyyni järvi, usva, matala kellertävä valo.
+**Näkyy:** Alkuruudussa (0:00–0:06) teoksen nimi tummalla vedellä. Nimi haihtuu usvaan. Näemme ylösalaisen nuoren miehen kasvot, ja kamera nousee peilikuvasta häneen. Hän istuu veneessä airot ylhäällä ja silittää laitaa. Vesi on täysin ehjä.
+**Iskut:** `teema_klarinetti` kasvot; `teema_oktaavi` hän nostaa leukansa ja yksi kurki nousee kaislikosta; `teema_oboet` aurinko osuu veteen; `puhallinpaisutus` hän tarttuu airoihin ja vetää keuhkot täyteen.
+
+### 2. 0:30–1:29 · `A_jouset` – `silta_tyonto`
+**Paikka ja valo:** ulappa, aamu kirkastuu, sitten pilvi vie valon.
+**Näkyy:** Hän soutaa. Jokainen veto on edellistä pidempi, vanavesi leviää rantoihin asti ja linnut väistyvät. Hän nauraa. Sitten vauhti ei enää riitä hänelle: kasvot kiristyvät, hankaimet taipuvat ja keula nousee.
+**Iskut:** `A_jouset` ensimmäinen veto; `teema_jatko` kamera nousee ja vanan koko näkyy; `teema_huippu` vene liitää, takki pullistuu; `silta` lyhyet nopeat vedot, vesi pirskoo; `silta_aksentti` puu hankaimen juuressa halkeaa; `silta_tyonto` valtava veto koko selällä.
+
+### 3. 1:29–2:00 · `pysahdys_1` – `pysahdys_2`
+**Paikka ja valo:** sama ulappa, harmaa tasainen valo.
+**Näkyy:** Hankain on irti ja toinen airo kelluu poispäin. Vene pysähtyy. Hän istuu pitkään, kumartuu laidan yli ja näkee kasvonsa, jotka kokoontuvat hitaasti ehjiksi.
+**Iskut:** `pysahdys_1` kaikki liike lakkaa; `torvi` peilikuva tarkentuu; `torvi_huippu` hän melkein hymyilee sille; `torvi_painot` neljä pisaraa hiuksista, neljä rengasta; `pysahdys_2` hänen leukansa kiristyy, pinta on vielä liikkumaton.
+
+### 4. 1:59–3:00 · `isku_h` – `H_sekstolit`
+**Paikka ja valo:** kivinen luoto, ukkosrintama, vihertävän tumma valo.
+**Näkyy:** Hän iskee jäljellä olevan airon lappeellaan peilikuvaansa. Hän seisoo ja huutaa. Aallot kääntävät veneen luodolle, ja laidat repeävät. Sitten hän seisoo polviaan myöten vedessä lauta käsissään, katsoo sitä ja päästää irti. Hän ei hae suojaa, vaan kahlaa tuulta vastaan.
+**Iskut:** `isku_h` airo veteen, vesipatsas; `vastaiskut` vene paukahtaa kiviin joka iskulla; `jankutus` hän hakkaa nyrkillä reittään; `fis_huokaukset` lauta irtoaa sormista; `pasuunat` hän nostaa kasvonsa myrskyyn; `H_sekstolit` rankkasade pieksee järven.
+
+### 5. 3:00–3:53 · `triangeli_1` – `viulut_hiipivat`
+**Paikka ja valo:** matala hiekkaranta, sade lakkaa, ilta-aurinko, sitten hämärä.
+**Näkyy:** Äkkiä hän juoksee matalassa vedessä, roiskeet kimaltavat ja hän nauraa, kuin mitään ei olisi tapahtunut. Hän pysähtyy kuin seinään: veneen kylki on ajautunut rantaan. Hän istuu sen viereen. Tyyneen veteen ilmestyy heijastus ehjästä veneestä, vaikka rannalla on vain hylky.
+**Iskut:** `laukka` juoksu; `fermaatti` hän jähmettyy, pisarat putoavat; `huokaus_a`, `huokaus_b` polvet pettävät kahdessa vaiheessa; `nikottelu` hän huutaa lyhyesti järvelle, ja `nikottelu_vastaus` kaiku palaa renkaina; `muisto_huilu` ehjä vene vedessä; `muisto_oboe` hänen oma hahmonsa soutamassa sen kyydissä; `muisto_klarinetti` heijastuksen kasvot ovat iloiset; `viulut_hiipivat` tuuli pyyhkii kuvan pois.
+
+### 6. 3:53–5:03 · `K_kaanon` – `isku_fis`
+**Paikka ja valo:** syksy, rantatie koivikossa, sinertävä usva, ruska.
+**Näkyy:** Kurjet lähtevät muuttoon parvi kerrallaan. Hän kävelee niiden alla, pysähtyy tuijottamaan, hyppää sitten pyörän selkään ja ajaa parven perässä. Tie päättyy niemen kärkeen. Parvi jatkaa.
+**Iskut:** `K_tihenee` lisää lintuja; `askellus` askeleet tasan sykkeessä; `hakkaus` yksi oksa tiputtaa vettä samaan kohtaan, ja hän tuijottaa sitä; `hakkaus_liukuu` hänen kätensä puristuu; `kaanon_fis` polkeminen alkaa; `triangeli_2` huurre välähtää; `kaanon_huippu` hän päästää ohjaustangosta ja levittää kädet; `fis_notkahdus` kädet putoavat; `isku_fis` jarrutus, lehdet pölähtävät.
+
+### 7. 5:03–6:15 · `c_kudos` – `lautanen_1`
+**Paikka ja valo:** sama niemi, ensilumi, järvi jäätyy, matala talviaurinko.
+**Näkyy:** Hän seisoo liikkumatta, kun jää kasvaa rannasta ulapalle hänen ympärillään. Hän koettaa sitä jalalla ja astuu mustalle, kirkkaalle jäälle. Ulkona hän huutaa vastarannalle kahdesti, toisen kerran kovempaa, ja lumi ryöpsähtää puista.
+**Iskut:** `c_teema` jääkiteet levittäytyvät hitaasti; `O_urkupiste` hän astuu jäälle; `O_huilu` aurinko syttyy jäähän; `triangeli_3` huurrekukat välkkyvät; `purkaus_3_huippu` ensimmäinen huuto ja ensimmäinen pitkä särö; `purkaus_4_huippu` toinen huuto, särö haarautuu; `lautanen_1` koko metsän lumi irtoaa.
+
+### 8. 6:15–7:07 · `ketju_1` – `puupuhaltimet_pito`
+**Paikka ja valo:** jään keskellä, pilvet repeävät, kullanvaalea valo.
+**Näkyy:** Voima valuu hänestä. Hän vajoaa neljässä vaiheessa polvilleen. Jää hänen allaan kirkastuu, ja hän näkee ensimmäistä kertaa koko kuvansa ehjänä, taustana taivas. Kasvot pehmenevät. Hän laskee kämmenen varovasti jäätä vasten.
+**Iskut:** `ketju_1`–`ketju_4` neljä vajoamista; `E_duuri` valo avautuu koko järvelle; `pizzicatot` pienet ilmakuplat nousevat jään alla; `S_teema` hän hymyilee; `S_matala` tumma varjo kulkee jään alla; `puupuhaltimet_painot` kämmen koskettaa, heijastus huurtuu.
+
+### 9. 7:07–8:08 · `vaara_alku` – `laajennus_laskee`
+**Paikka ja valo:** ulapan jää, sinipunainen iltapäivä, tuisku.
+**Näkyy:** Hän nousee, horjahtelee edestakaisin ja lähtee sitten suoraan tuulta vastaan. Kuva toistaa soudun rakenteen: sama kulma ja sama suunta, mutta vanan tilalla on syvä jälki lumessa. Lopuksi hän seisoo kädet levällään valtavalla jäällä.
+**Iskut:** `vaara_alku_keinuu` paino jalalta toiselle; `T_kertaus` ensimmäinen pitkä askel; `T_paisutus` hän juoksee; `lautanen_3` matala aurinko leimahtaa pilven alta; `laajennus` kädet leviävät, kamera loittonee; `laajennus_laskee` tuisku laskeutuu.
+
+### 10. 8:08–8:54 · `silta_huilu` – `pitka_paisutus`
+**Paikka ja valo:** pakkasyö, kuu ja vihreät revontulet, jää peilinä.
+**Näkyy:** Hän istuu yksin ja puhaltaa huurua. Sitten hän alkaa laulaa hiljaa. Laulaessaan hän nousee, ja revontulet vastaavat: jokainen nousu sytyttää ne korkeammalle. Hän näyttää ensimmäistä kertaa kokonaiselta liikkuessaankin.
+**Iskut:** `silta_huilu` lumihiutaleet pyörähtelevät; `laulu` suu avautuu; `laulu_fis` hän nousee polvilleen; `laulu_a` seisomaan; `laulu_c` pää taakse, koko taivas syttyy; `pitka_paisutus` hänen ilmeensä muuttuu kaipauksesta uhmaksi, hän kääntyy.
+
+### 11. 8:54–10:17 · `laulu_e_molli` – `katko`
+**Paikka ja valo:** sama yö, revontulet teräksenkylmät, lopuksi ylhäältä kuunvalossa.
+**Näkyy:** Hän astuu raskaasti: kolme askelta, seisahdus, kolme askelta. Jokaisesta askeleesta lähtee särö. Hän kulkee kaarta, ja ylhäältä näemme, että säröt seuraavat täsmälleen hänen jälkiään ja kaari sulkeutuu renkaaksi. Hän ei katso alas.
+**Iskut:** `patarumpukutsu` askeleet ja säröt joka kutsulla; `kaari_huippu` kamera nousee, rengas näkyy puolivalmiina; `kutsu_yksin` kolme askelta täysin paljaassa kuvassa; `lapimurto` hän juoksee; `huippu_h` säröt kohtaavat melkein; `lautanen_4` rengas sulkeutuu; `pauhu` musta vesi työntyy rakoon; `katko` kaikki pysähtyy, hän kääntää päätään ja näkee veden joka puolella.
+
+### 12. 10:17–11:13 · `syke` – `syke_yksin`
+**Paikka ja valo:** jäälautta mustassa vedessä, valo sammuu vaiheittain.
+**Näkyy:** Hän seisoo lautalla. Rako levenee. Hän astuu reunalle, mittaa matkaa, perääntyy, istuu ja vetää hupun päähän. Revontulet, kuu ja rannan metsä katoavat yksitellen, kunnes näkyvät vain hän, lautta ja vesi.
+**Iskut:** `syke` lautta keinahtaa ja reunasta lähtee rengas joka näppäyksellä; `syke_huokaus` hengityshuuru; `syke_leimahdus` hän nousee puoliksi ja lysähtää; `syke_yksin` vain keinunta, yhä pienempänä.
+
+### 13. 11:13–12:05 · `kooda` – `suuri_tauko`
+**Paikka ja valo:** lautta, taivas repeää valoon.
+**Näkyy:** Hän on jo pystyssä huppu poissa ja laulaa täyttä ääntä. Koko järvi vastaa: jokainen teeman sävel murtaa jäätä kauempana, ja lohkareet nousevat pystyyn rantaan asti. Hän ei pyydä apua, hän julistaa.
+**Iskut:** `kooda` ensimmäinen jättiläissärö; `kooda_oktaavi` kädet levälleen; `kooda_lasku` neljä murtumaa kohti kameraa; `F_duuri` taivas muuttuu syvän punaiseksi, ainoan kerran koko elokuvassa; `loppuisku` hän sulkee suunsa; `suuri_tauko` pisarat ja lumi laskeutuvat, punainen katoaa.
+
+### 14. 12:05–12:54 · `sointu_1` – `viimeinen`
+**Paikka ja valo:** tyyni musta avovesi, hailakka aamunkajo.
+**Näkyy:** Hän polvistuu lautan reunalle. Jokaisella soinnulla vesi tasaantuu lisää, ja kamera laskeutuu. Peilikuva on lopulta ehjä. Hän ojentaa kätensä sitä kohti ja pysäyttää sen juuri pinnan yläpuolelle.
+**Iskut:** `loppuhuokaus_1`–`loppuhuokaus_3` hartiat laskevat, joka kerta vähemmän; `loppukuvio` käsi lähtee; `loppu_nappays_1`, `loppu_nappays_2` sulava lumi pudottaa hiuksista kaksi pisaraa, kuva särkyy ja kokoontuu; `viimeinen` käsi on paikallaan, kuva pimenee.
+
+## 5. Viisi kuvaa, jotka jäävät mieleen
+
+1. Airo lyö omaa peilikuvaa.
+2. Rannalla on hylky, vedessä sen ehjä heijastus.
+3. Mies polvillaan jäällä kultaisessa valossa näkee itsensä.
+4. Ylhäältä: hänen jalanjälkensä ovat piirtäneet suljetun renkaan.
+5. Käsi senttimetrin päässä veden pinnasta.
+
+## 6. Heikoin kohta
+
+Lopun järvenlaajuinen murtuminen (kohtaus 13) voi näyttää katastrofi- tai supersankarielokuvalta. Silloin mies muuttuu ilmiöksi. Se täytyy pitää hitaana ja raskaana, hänen kasvonsa suurina ja lohkareet kauempana, ja testata liikkuvana kuvana ennen muuta rakentamista. Toinen riski on kohtauksen 11 toisteisuus: askel ja särö toistuvat lähes 50 sekuntia, joten kameran nousun on paljastettava koko ajan uutta.
