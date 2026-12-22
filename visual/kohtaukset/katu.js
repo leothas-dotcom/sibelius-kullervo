@@ -8,7 +8,7 @@
 // savu taustan piipuista (kaikki 10 taloa)     | S.pehmea('jouset_arco') -> S.voima (jouset = maa, tuuli)          | nousu 0,5 s / lasku 2,0 s; massa 2, kitka 1,5 -> noin 1,3 s
 // savun sivuvire                               | T.tuuli (sama kuin kadun talojen savu)                            | kohtauksen oma
 // rinteen lumi, talot, katot, kuuset            | staattinen sommitelma (ei liikettä, ei ääniankkuria; parallaksi kameran liikkeestä D 1,35) | –
-import { clamp, lerp, smooth, hash } from '../kortti.js';
+import { clamp, lerp, smooth, hash, palikka } from '../kortti.js';
 import { piirraKeho } from '../keho.js';
 
 export const HOR = 600, VR = 830;                                  // horisontti ja talojen maaraja syvyydellä 1
@@ -1025,4 +1025,23 @@ export function aikataulu(S) {
   AT = { syttyy, sammuu, tau, ikkunat, kavelyX, kavelyNopeus, poistuX, tLahto, tA051, tA052, X0, X2 };
   ATS = S;
   return AT;
+}
+
+// ---------------- raitti kuvana (puhelimen kutsu) ----------------
+// Sama piirraKatu ilman kameraa, parallaksia ja kehystä: rajaus o.x0..x1 / o.y0..y1 (sommitelman yksiköt) peittää alueen w x h mittasuhde säilyttäen.
+// Piirretään ensin omaan kuvaan kohteen pikselitarkkuudella, joten kutsujan globalAlpha pätee koko kuvaan.
+export function raittiKuvaksi(c, w, h, T, o = {}) {
+  const { x0 = -400, x1 = 2400, y0 = 0, y1 = 1080 } = o;
+  const m = c.getTransform(), res = Math.max(1, Math.hypot(m.a, m.b));
+  const kuva = new OffscreenCanvas(Math.ceil(w * res), Math.ceil(h * res)), g = kuva.getContext('2d');
+  const valo = { kohti: [-0.92, -0.39], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.45, savy: 0.3 };
+  const tasot = [], taso = (D, f) => tasot.push({ D, f, i: tasot.length });
+  const K = { valo, taso, maailma: taso, nakyy: () => true, p3: (X, Y, D) => [960 + X / D, 540 + ((HOR - 540) * D + (VR - HOR - Y)) / D, 1 / D] };
+  for (const n of ['taivas', 'tahdet', 'kiekko', 'metsanreuna', 'kuusi', 'lumi']) K[n] = (cc, oo) => palikka(n, cc, oo, valo);
+  piirraKatu(K, 0, T);
+  tasot.sort((a, b) => (b.D - a.D) || (a.i - b.i));
+  const s = Math.max(kuva.width / (x1 - x0), kuva.height / (y1 - y0));
+  g.setTransform(s, 0, 0, s, kuva.width / 2 - s * (x0 + x1) / 2, kuva.height / 2 - s * (y0 + y1) / 2);
+  for (const L of tasot) { g.save(); L.f(g, K); g.restore(); }
+  c.drawImage(kuva, 0, 0, w, h);
 }

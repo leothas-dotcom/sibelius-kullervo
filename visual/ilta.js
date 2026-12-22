@@ -7,6 +7,7 @@ import { KEHOVARIT, piirraKeho, otePiste, ASENNOT, TOIMINNOT, kavely, sekoitaAse
 import { piirraKasvot, ILMEET, sekoita } from './hahmo.js';
 import { rnd, hash1 } from './data.js';
 import { palikka } from './kortti.js';
+import { raittiKuvaksi } from './kohtaukset/katu.js';
 export { palikka };
 export { kuva, elava, lin, ker, sek3, M, piirraKeho, piirraKasi, piirraKasvot, piirraPyora, ILMEET, sekoita, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, rnd, hash1 };
 import { clamp, smooth, smoother, lerp, reitti } from './maailmat.js';
@@ -290,44 +291,19 @@ export function talonPortaat(c, w, h) {
 }
 /** Portin tolppa (1,45 m): valkoinen, lumihattu. */
 export function portinTolppa(c, w, h) { c.fillStyle = lg(c, w * 0.1, 0, w * 0.9, 0, [[0, '#8A8498'], [0.45, '#6A6478'], [1, '#3C3850']]); c.fillRect(w * 0.14, h * 0.13, w * 0.72, h * 0.87); c.fillStyle = '#4A4660'; polku(c, [[w * 0.04, h * 0.14], [w * 0.5, h * 0.045], [w * 0.96, h * 0.14], [w * 0.96, h * 0.17], [w * 0.04, h * 0.17]]); c.fill(); c.fillStyle = '#F6F9FF'; c.beginPath(); c.moveTo(w * 0.02, h * 0.135); c.bezierCurveTo(w * 0.20, h * 0.0, w * 0.80, h * 0.0, w * 0.98, h * 0.135); c.fill(); c.strokeStyle = 'rgba(30,26,48,0.45)'; c.lineWidth = Math.max(1, w * 0.04); for (const u of [0.38, 0.64]) { c.beginPath(); c.moveTo(w * u, h * 0.2); c.lineTo(w * u, h); c.stroke(); } }
-/** KUTSU: puhelimen ruudun kuva pystyssä. Sama talo yöllä suoraan edestä: ikkunat valaistuina, valosarja räystäässä, portti auki, kaksi ulkotulta, tallattu polku
- *  ovelle ja iso ilotulitus talon yllä (kulta ja valkoinen: punainen ja vihreä ovat säästettyjä värejä). Ei tekstiä eikä kuvamerkkejä (Niko 22.12.2026). */
+/** KUTSU: puhelimen ruudun kuva pystyssä: kylän raitin keltainen juhlatalo samalla piirroksella kuin perillä (katu.js, T4) yöllä suoraan edestä ja iso ilotulitus
+ *  talon yllä (kulta ja valkoinen: punainen ja vihreä ovat säästettyjä värejä). Ei tekstiä eikä kuvamerkkejä (Niko 22.12.2026). */
+const KUTSU_T = { talot: { T4: { laji: 'okra', kortin: false }, T5: { laji: 'harmaa' } }, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, langat: 0 };
 export function kutsukuva(c, w, h) {
-  const X = (q) => w * q, Y = (q) => h * q, MAA = 0.735, tw = w * 0.86, th = tw * TALO.kuvaK / TALO.kuvaM, um = tw / TALO.kuvaM, R = rnd(31);
-  c.fillStyle = lg(c, 0, 0, 0, Y(MAA), [[0, '#060C28'], [0.55, '#14225A'], [1, '#33478C']]); c.fillRect(0, 0, w, Y(MAA));
-  for (let i = 0; i < 46; i++) { const x = R() * w, y = R() * Y(0.5), q = 0.5 + R(); c.fillStyle = al('#DDE6FF', 0.35 + 0.4 * R()); c.beginPath(); c.arc(x, y, w * 0.0028 * q, 0, 2 * PI); c.fill(); }
+  const X = (q) => w * q, Y = (q) => h * q;
+  const LEV = 500, kork = LEV * h / w, ALA = 965;   // rajaus: talo 380 + naapurien reunat; alareuna kadulla
+  raittiKuvaksi(c, w, h, KUTSU_T, { x0: 1265 - LEV / 2, x1: 1265 + LEV / 2, y0: ALA - kork, y1: ALA });
   // ilotulitus: nousuvana ja puhkeama; säteet kaartuvat painovoimasta, kärjissä kirkas piste
   const puhk = (cx, cy, rr, n, vari, s) => { const Q = rnd(s); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rg(c, cx, cy, 0, rr * 1.25, [[0, al(vari, 0.42)], [0.5, al(vari, 0.12)], [1, al(vari, 0)]]); c.fillRect(cx - rr * 1.3, cy - rr * 1.3, rr * 2.6, rr * 2.6);
-    c.strokeStyle = al(vari, 0.22); c.lineWidth = w * 0.004; c.beginPath(); c.moveTo(cx + rr * 0.10, Y(MAA) - th * 0.80); c.quadraticCurveTo(cx + rr * 0.06, (cy + Y(MAA)) / 2, cx, cy); c.stroke(); c.lineCap = 'round';
+    c.strokeStyle = al(vari, 0.22); c.lineWidth = w * 0.004; c.beginPath(); c.moveTo(cx + rr * 0.08, cy + rr * 1.45); c.quadraticCurveTo(cx + rr * 0.05, cy + rr * 0.7, cx, cy); c.stroke(); c.lineCap = 'round';
     for (let i = 0; i < n; i++) { const a = 2 * PI * (i + 0.5 * Q()) / n, l = rr * (0.70 + 0.30 * Q()), m = 8; for (let j = 0; j < m; j++) { const u0 = 0.16 + 0.84 * j / m, u1 = 0.16 + 0.84 * (j + 1) / m, pt = (u) => [cx + Math.cos(a) * l * u, cy + Math.sin(a) * l * u + 0.16 * l * u * u]; c.strokeStyle = al(vari, 0.10 + 0.85 * u1 * u1); c.lineWidth = w * (0.0035 + 0.004 * u1); c.beginPath(); c.moveTo(...pt(u0)); c.lineTo(...pt(u1)); c.stroke(); } c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(cx + Math.cos(a) * l, cy + Math.sin(a) * l + 0.16 * l, w * 0.0075, 0, 2 * PI); c.fill(); }
     c.restore(); };
   puhk(X(0.40), Y(0.185), w * 0.36, 30, '#FFD27A', 3); puhk(X(0.78), Y(0.315), w * 0.21, 22, '#FFF1CC', 8); puhk(X(0.15), Y(0.36), w * 0.14, 16, '#FFE2A0', 5);
-  // lumi ja kuuset talon takana
-  for (const [x, hh] of [[0.03, 0.21], [0.13, 0.16], [0.90, 0.18], [0.98, 0.23]]) for (let j = 0; j < 4; j++) { const y0 = MAA - hh * (1 - j * 0.22), y1 = MAA - hh * (0.70 - j * 0.24) + 0.012, lv = w * (0.030 + 0.020 * j); c.fillStyle = '#0E1838'; polku(c, [[X(x), Y(y0)], [X(x) + lv, Y(y1)], [X(x) - lv, Y(y1)]]); c.fill();
-    c.strokeStyle = al('#C9D6F6', 0.55); c.lineWidth = w * 0.006; c.lineCap = 'round'; c.beginPath(); c.moveTo(X(x) - lv * 0.12, Y(y0 + (y1 - y0) * 0.22)); c.lineTo(X(x) - lv * 0.78, Y(y1) - h * 0.004); c.stroke(); }
-  c.fillStyle = lg(c, 0, Y(MAA), 0, h, [[0, '#7E93CC'], [0.4, '#A9BBE4'], [1, '#C9D6F2']]); c.fillRect(0, Y(MAA), w, h - Y(MAA));
-  // talo: sama julkisivu, yön sävy seinille, lasit valaistuina
-  const o = new OffscreenCanvas(Math.ceil(tw), Math.ceil(th)), m = o.getContext('2d'); talonJulkisivu(m, o.width, o.height); m.globalCompositeOperation = 'source-atop'; m.fillStyle = 'rgba(30,44,110,0.26)'; m.fillRect(0, 0, o.width, o.height); m.globalCompositeOperation = 'source-over'; talonHehku(m, o.width, o.height);
-  const tx = (w - tw) / 2, ty = Y(MAA) - th + um * 0.02; c.drawImage(o, tx, ty);
-  const pw = um * 2.3, ph = um * 0.62; c.save(); c.translate(w / 2 - pw / 2, Y(MAA) - ph + um * 0.05); talonPortaat(c, pw, ph); c.restore();
-  // valosarjan lamput ja ikkunoiden valo lumella
-  c.save(); c.globalCompositeOperation = 'lighter'; for (const [mx, my] of talonLamput()) { const x = w / 2 + mx * um, y = Y(MAA) + um * 0.02 - my * um; c.fillStyle = rg(c, x, y, 0, um * 0.16, [[0, 'rgba(255,236,170,0.95)'], [0.35, 'rgba(255,190,90,0.40)'], [1, 'rgba(255,170,60,0)']]); c.fillRect(x - um * 0.16, y - um * 0.16, um * 0.32, um * 0.32); }
-  for (const mx of [...TALO.ikk, 0]) { const x = w / 2 + mx * um, y = Y(MAA) + um * 0.55; c.fillStyle = rg(c, x, y, 0, um * 0.9, [[0, 'rgba(255,200,110,0.30)'], [1, 'rgba(255,190,90,0)']]); c.save(); c.translate(x, y); c.scale(1, 0.45); c.translate(-x, -y); c.fillRect(x - um, y - um, 2 * um, 2 * um); c.restore(); } c.restore();
-  // tallattu polku portilta portaille: lumeen poljettu ura, reunoilla matala valli, jalanjälkiä; leveys alkaa portaiden leveydestä
-  { const yl = Y(MAA) + um * 0.05, L0 = X(0.5) - um * 0.78, L1 = X(0.5) + um * 0.78, A0 = X(0.385), A1 = X(0.615), ps = [[L0, yl], [L1, yl]]; for (let i = 1; i <= 12; i++) { const u = i / 12; ps.push([lerp(L1, A1, u) + w * 0.012 * Math.sin(u * 9), lerp(yl, h, u)]); } for (let i = 12; i >= 1; i--) { const u = i / 12; ps.push([lerp(L0, A0, u) + w * 0.012 * Math.sin(u * 7 + 1), lerp(yl, h, u)]); }
-    polku(c, ps); c.fillStyle = lg(c, 0, yl, 0, h, [[0, '#6D82BD'], [1, '#7F96CE']]); c.fill(); c.save(); c.clip(); const Q = rnd(5); for (let i = 0; i < 16; i++) { const u = (i + 0.5) / 16, y = lerp(yl, h, u), x = X(0.5) + (i % 2 ? 1 : -1) * w * (0.030 + 0.018 * u) + w * 0.01 * (Q() - 0.5); c.fillStyle = al('#3E4F8C', 0.50); c.beginPath(); c.ellipse(x, y, w * (0.013 + 0.012 * u), h * (0.0035 + 0.0035 * u), 0, 0, 2 * PI); c.fill(); } c.restore();
-    c.strokeStyle = al('#E6EEFF', 0.75); c.lineWidth = w * 0.008; c.lineCap = 'round'; for (const [a, b] of [[L0, A0], [L1, A1]]) { c.beginPath(); c.moveTo(a, yl); c.lineTo(b, h); c.stroke(); } }
-  // säleaita ja avoin portti: aita kulkee kuvan poikki, portinpylväät ovat paksua harmaata puuta, portin puoliskot on käännetty auki pihan puolelle
-  { const by = Y(0.965), ah = h * 0.085, sale = (x, y, k, hh) => { c.fillStyle = lg(c, x, 0, x + k, 0, [[0, '#E9EEFB'], [1, '#A9B4D6']]); polku(c, [[x, y], [x, y - hh + k * 0.5], [x + k / 2, y - hh], [x + k, y - hh + k * 0.5], [x + k, y]]); c.fill(); };
-    for (const [x0, x1] of [[-0.02, 0.335], [0.665, 1.02]]) { c.fillStyle = '#8C97BC'; c.fillRect(X(x0), by - ah * 0.72, X(x1) - X(x0), ah * 0.10); c.fillRect(X(x0), by - ah * 0.30, X(x1) - X(x0), ah * 0.10); const n = Math.round((x1 - x0) / 0.036); for (let i = 0; i < n; i++) sale(X(x0 + (x1 - x0) * (i + 0.2) / n), by, w * 0.020, ah); c.fillStyle = '#F6F9FF'; c.fillRect(X(x0), by - ah * 0.76, X(x1) - X(x0), ah * 0.05); }
-    for (const s of [-1, 1]) { const px0 = X(0.5 + s * 0.165), d = -s * w * 0.085, ny = h * 0.034, n = 5; c.fillStyle = '#8C97BC'; for (const q of [0.72, 0.30]) polku(c, [[px0, by - ah * q], [px0 + d, by - ny - ah * q * 0.80], [px0 + d, by - ny - ah * q * 0.80 + ah * 0.08], [px0, by - ah * q + ah * 0.10]]), c.fill(); for (let i = 1; i <= n; i++) { const u = i / (n + 0.4); sale(px0 + d * u - w * 0.007, by - ny * u, w * 0.014 * (1 - 0.2 * u), ah * (1 - 0.2 * u)); } }
-    const tk = h * 0.135, tl = w * 0.052; for (const u of [0.335, 0.665]) { c.save(); c.translate(X(u) - tl / 2, by + h * 0.004 - tk); portinTolppa(c, tl, tk); c.restore(); }
-    c.fillStyle = lg(c, 0, by - h * 0.004, 0, h, [[0, '#DCE6FA'], [1, '#C9D6F2']]); const kin = [[0, h]]; for (let i = 0; i <= 40; i++) { const u = i / 40, auk = Math.abs(u - 0.5) < 0.125; kin.push([w * u, by + h * (auk ? 0.012 : -0.002 - 0.004 * Math.sin(u * 23))]); } kin.push([w, h]); polku(c, kin); c.fill(); c.fillStyle = '#7F96CE'; c.fillRect(X(0.385), by + h * 0.010, X(0.23), h); }
-  // ulkotulet polun varressa: peltipurkki lumessa, liekki purkista, valo lumella purkin ympärillä
-  for (const [u, v, k] of [[0.355, 0.795, 0.55], [0.645, 0.795, 0.55], [0.325, 0.855, 0.78], [0.675, 0.855, 0.78], [0.262, 0.925, 1], [0.738, 0.925, 1]]) { const x = X(u), y = Y(v), s = w * 0.030 * k;
-    c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y + s * 0.2); c.scale(1, 0.38); c.fillStyle = rg(c, 0, 0, 0, s * 4.2, [[0, 'rgba(255,190,100,0.55)'], [0.5, 'rgba(255,160,70,0.16)'], [1, 'rgba(255,150,60,0)']]); c.fillRect(-s * 4.2, -s * 4.2, s * 8.4, s * 8.4); c.restore();
-    c.fillStyle = '#2A2640'; c.fillRect(x - s * 0.55, y - s * 0.55, s * 1.1, s * 0.75); c.fillStyle = '#E6EEFF'; c.beginPath(); c.ellipse(x, y + s * 0.20, s * 0.95, s * 0.22, 0, 0, 2 * PI); c.fill();
-    c.fillStyle = '#FFB04A'; c.beginPath(); c.moveTo(x, y - s * 2.0); c.quadraticCurveTo(x + s * 0.75, y - s * 0.75, x, y - s * 0.50); c.quadraticCurveTo(x - s * 0.75, y - s * 0.75, x, y - s * 2.0); c.fill(); c.fillStyle = '#FFF0B8'; c.beginPath(); c.moveTo(x, y - s * 1.45); c.quadraticCurveTo(x + s * 0.38, y - s * 0.75, x, y - s * 0.55); c.quadraticCurveTo(x - s * 0.38, y - s * 0.75, x, y - s * 1.45); c.fill(); }
 }
 
 // ------------------------------------------------------------------ TALON MAALAUKSET suoraan edestä (siirretty selka.js:stä; käytössä 2D-kuvissa ja juhlatalo3d:ssä)
