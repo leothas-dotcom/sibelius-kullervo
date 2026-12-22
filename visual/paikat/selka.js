@@ -7,7 +7,8 @@ import * as I from '../ilta.js';
 import { juoksu } from '../teot.js';
 import * as TALO from './talo.js';   // E:n piha sivulta on sama kuin 12B:ssä
 const { kuva, elava, lin, ker, M, VALO, KULTA, LAMPPU, taivas, maaTaso, varjot, kullervo, huuru, maailma, piste, kuusiTaso, raketti, ulkotuli, valolaikka, jaljetPolku, pollahdys, otava, matka, kavely, sekoitaV, valaiseV,
-  ASENNOT, TOIMINNOT, ILMEET, sekoita, sekoitaAsento, rnd, hash1, clamp, lerp, smooth, smoother, aika, KAVELY_M } = I;
+  ASENNOT, TOIMINNOT, ILMEET, sekoita, sekoitaAsento, rnd, hash1, clamp, lerp, smooth, smoother, aika, KAVELY_M,
+  julkisivu, hehkuKuva, portaat, TM, TK, TW, TH, IKM } = I;
 const { lg, rg, al, sek, polku, kaari, lumipallo } = M, PI = Math.PI;
 const V = VALO.kuu, MAA = { y0: 0, kaar: 0, kumpu: 0, zk: 0 };
 const W0 = { kuu: { x: -58, y: 44, r: 3.2 }, otava: { x: 34, y: 46, w: 30 } }, YO = { ...VALO.yo, ymp: ker(VALO.yo.ymp, 1.30), yla: ker(VALO.yo.yla, 1.55) };   // sama kuin talo.js:n piha
@@ -119,61 +120,7 @@ function kyla(kam, t, px, s, k = 1) {
 }
 
 // ================================================================ TALO SUORAAN EDESTÄ (speksit: TALO, mitat kaikille) – sama talo puhelimessa, sivukuvissa ja portilla
-// julkisivun kuva: 6,8 m leveä (seinä 6,0 m keskellä, räystäät 0,4 m) ja 6,0 m korkea; maanpinta kuvan alareunassa; portaat erikseen (portaat)
-const TM = 6.8, TK = 6.0, TW = 2176, TH = 1920, SEINA = 3.25, IKM = [-2.2, -1.2, 1.2, 2.2];
-export function julkisivu(c, w = TW, h = TH, o = {}) {
-  const X = (m) => (m + TM / 2) / TM * w, Y = (m) => h - m / TK * h, px = w / TW, R = rnd(19);
-  const r = (x0, y0, dx, dy, st) => { c.fillStyle = st; c.fillRect(X(x0), Y(y0 + dy), X(x0 + dx) - X(x0), Y(y0) - Y(y0 + dy)); };   // vasen alakulma, metreinä
-  // piippu harjan oikealla puolella
-  r(1.35, 4.7, 0.50, 1.02, lg(c, X(1.35), 0, X(1.85), 0, [[0, '#B87662'], [1, '#7C463E']])); for (let i = 0; i < 7; i++) r(1.35, 4.86 + 0.12 * i, 0.50, 0.018, 'rgba(240,210,195,0.45)'); r(1.29, 5.66, 0.62, 0.11, '#7E4A3E');
-  c.fillStyle = '#F4F8FF'; kaari(c, [[X(1.28), Y(5.76)], [X(1.34), Y(5.90)], [X(1.58), Y(5.95)], [X(1.82), Y(5.90)], [X(1.92), Y(5.76)]]); c.fill();
-  // seinä: keltainen vaakalauta, nurkkalaudat
-  r(-3.0, 0.55, 6.0, 2.70, lg(c, 0, Y(SEINA), 0, Y(0.55), [[0, '#C6912F'], [0.14, '#E9B64A'], [1, '#E2AC42']]));
-  for (let v = 0.70; v < 3.2; v += 0.15) { r(-3.0, v, 6.0, 0.022, 'rgba(120,80,20,0.42)'); r(-3.0, v - 0.016, 6.0, 0.015, 'rgba(255,233,170,0.30)'); }
-  for (let i = 0; i < 300; i++) r(-2.95 + 5.8 * R(), 0.6 + 2.6 * R(), 0.05 + 0.13 * R(), 0.008, al('#8A5E1C', 0.22));
-  r(-3.0, 3.05, 6.0, 0.20, lg(c, 0, Y(3.25), 0, Y(3.05), [[0, 'rgba(60,30,10,0.55)'], [1, 'rgba(60,30,10,0)']]));
-  for (const x of [-3.02, 2.90]) { r(x, 0.55, 0.12, 2.70, '#FBF3E2'); r(x + (x < 0 ? 0.09 : 0), 0.55, 0.03, 2.70, '#C9BFC8'); }
-  // kivijalka
-  r(-3.0, 0, 6.0, 0.55, '#6E6A77'); for (let k = 0; k < 2; k++) for (let i = -0.5 * k; i < 10; i++) { const a = Math.max(-3.0, -3.0 + 0.62 * i), b = Math.min(3.0, -3.0 + 0.62 * i + 0.59); c.fillStyle = sek('#8E8A98', '#B0ACB9', R()); c.beginPath(); c.roundRect(X(a), Y(0.53 - 0.27 * k), X(b) - X(a), 0.245 / TK * h, 10 * px); c.fill(); }
-  // ikkunat 0,55 x 0,95
-  const x0i = 1.55, y1 = 2.50;
-  for (const m of IKM) {
-    const a = m - 0.275, y0 = y1 - 0.95;
-    r(a - 0.09, y0 - 0.08, 0.73, 1.11, '#FFF6E4'); r(a - 0.13, y1 + 0.09, 0.81, 0.07, '#FBF3E2'); r(a - 0.13, y1 + 0.05, 0.81, 0.04, 'rgba(90,55,20,0.35)');
-    r(a, y0, 0.55, 0.95, lg(c, 0, Y(y1), 0, Y(y0), [[0, '#FFE6A8'], [1, '#F2B05A']]));
-    for (const q of [1, -1]) { const u = q > 0 ? a : a + 0.55; c.fillStyle = al('#F3E6C8', 0.38); c.beginPath(); c.moveTo(X(u), Y(y1)); c.lineTo(X(u + q * 0.23), Y(y1)); c.quadraticCurveTo(X(u + q * 0.19), Y(y0 + 0.52), X(u + q * 0.06), Y(y0 + 0.45)); c.quadraticCurveTo(X(u + q * 0.12), Y(y0 + 0.25), X(u + q * 0.11), Y(y0)); c.lineTo(X(u), Y(y0)); c.fill(); }
-    r(a, y1 - 0.07, 0.55, 0.07, '#EAD9B4'); r(m - 0.022, y0, 0.044, 0.95, '#FFF6E4'); r(a, y0 + 0.52, 0.55, 0.05, '#FFF6E4'); r(a - 0.13, y0 - 0.14, 0.81, 0.07, '#FBF3E2');
-    c.fillStyle = '#F4F8FF'; c.beginPath(); c.moveTo(X(a - 0.14), Y(y0 - 0.08)); c.bezierCurveTo(X(a), Y(y0 + 0.03), X(a + 0.22), Y(y0 - 0.06), X(a + 0.34), Y(y0 - 0.02)); c.bezierCurveTo(X(a + 0.50), Y(y0 + 0.02), X(a + 0.66), Y(y0 - 0.02), X(a + 0.69), Y(y0 - 0.08)); c.fill();
-  }
-  // ovi 0,9 x 2,05 kivijalan päällä
-  r(-0.58, 0.55, 1.16, 2.18, '#FFF6E4'); r(-0.63, 2.73, 1.26, 0.08, '#FBF3E2');
-  if (o.ovi === false) c.clearRect(X(-0.45), Y(2.60), X(0.45) - X(-0.45), Y(0.55) - Y(2.60));
-  else {
-    r(-0.45, 0.55, 0.90, 2.05, lg(c, X(-0.45), 0, X(0.45), 0, [[0, '#3A7079'], [1, '#234E58']]));
-    r(-0.30, 1.72, 0.60, 0.70, '#E9E0D0'); r(-0.26, 1.76, 0.52, 0.62, rg(c, X(0), Y(2.0), 0, 0.5 / TM * w, [[0, '#FFF6CE'], [1, '#F0B45E']])); r(-0.018, 1.76, 0.036, 0.62, '#E9E0D0'); r(-0.26, 2.05, 0.52, 0.036, '#E9E0D0');
-    for (const x of [-0.33, 0.05]) { r(x, 0.72, 0.28, 0.80, '#1E4651'); r(x + 0.035, 0.76, 0.21, 0.72, '#2F6670'); }
-    r(0.24, 1.53, 0.14, 0.05, '#E7C268'); c.fillStyle = '#E7C268'; c.beginPath(); c.arc(X(0.35), Y(1.555), 9 * px, 0, 2 * PI); c.fill();
-  }
-  // katto: harja julkisivun suuntainen, edestä näkyy lappeen suorakaide; punaiset pellit reunoissa, päällä paksu lumi
-  c.fillStyle = '#7E4A3E'; polku(c, [[X(-3.40), Y(3.20)], [X(-3.26), Y(4.94)], [X(3.26), Y(4.94)], [X(3.40), Y(3.20)]]); c.fill(); r(-3.40, 3.16, 6.80, 0.16, lg(c, 0, Y(3.32), 0, Y(3.16), [[0, '#8A5A4C'], [1, '#5A3630']]));
-  const lumi = [[-3.26, 3.34], [-3.17, 4.90], [-3.02, 5.05]]; for (let i = 1; i < 20; i++) lumi.push([-3.02 + 6.04 * i / 20, 5.08 + 0.025 * Math.sin(i * 1.9) + 0.015 * Math.sin(i * 4.3)]); lumi.push([3.02, 5.05], [3.17, 4.90], [3.26, 3.34]); for (let i = 15; i >= 1; i--) lumi.push([-3.26 + 6.52 * i / 16, 3.34 - (i % 2 ? 0.07 : 0)]);
-  kaari(c, lumi.map(([a, b]) => [X(a), Y(b)])); c.fillStyle = lg(c, 0, Y(5.1), 0, Y(3.3), [[0, '#FFFFFF'], [0.55, '#E4ECFB'], [1, '#BCCDEE']]); c.fill();
-  c.save(); c.clip(); c.lineCap = 'round'; for (let i = 0; i < 80; i++) { const x = -3.2 + 6.1 * R(), y = 3.5 + 1.5 * R(); c.strokeStyle = al(i % 2 ? '#FFFFFF' : '#9DB2DF', 0.42); c.lineWidth = (5 + 8 * R()) * px; c.beginPath(); c.moveTo(X(x), Y(y)); c.quadraticCurveTo(X(x + 0.22), Y(y + 0.05), X(x + 0.50), Y(y - 0.02)); c.stroke(); } c.restore();
-  // jääpuikot räystäässä
-  c.fillStyle = al('#D6E6FF', 0.9); for (let i = 0; i < 52; i++) { const x = -3.3 + 6.6 * (i + 0.7 * R()) / 52, L = 0.06 + 0.22 * R() * R(); polku(c, [[X(x - 0.025), Y(3.17)], [X(x + 0.025), Y(3.17)], [X(x), Y(3.17 - L)]]); c.fill(); }
-  // valosarjan johto
-  c.strokeStyle = '#4A3A30'; c.lineWidth = 4 * px; c.beginPath(); for (let i = 0; i <= 6; i++) { const a = -3.12 + 1.04 * i; i ? c.quadraticCurveTo(X(a - 0.52), Y(2.68), X(a), Y(3.08)) : c.moveTo(X(a), Y(3.08)); } c.stroke();
-}
-// ikkunoiden ja oven lasi omavaloisena kerroksena
-function hehkuKuva(c, w, h) {
-  const o = new OffscreenCanvas(w, h); julkisivu(o.getContext('2d'), w, h); const X = (m) => (m + TM / 2) / TM * w, Y = (m) => h - m / TK * h;
-  c.save(); c.beginPath(); for (const m of IKM) c.rect(X(m - 0.275), Y(2.50), X(0.55) - X(0), Y(1.55) - Y(2.50)); c.rect(X(-0.26), Y(2.38), X(0.52) - X(0), Y(1.76) - Y(2.38)); c.clip(); c.drawImage(o, 0, 0); c.restore();
-}
-/** Avoportaat oven edessä, suoraan edestä: kuva 2,3 m x 0,62 m, maa alareunassa; taso 1,9 m, kolme askelmaa. */
-export function portaat(c, w, h) {
-  const X = (m) => (m + 1.15) / 2.3 * w, Y = (m) => h - m / 0.62 * h;
-  for (let i = 0; i < 3; i++) { const y = 0.55 - 0.183 * i, e = 0.95 + 0.06 * i; c.fillStyle = lg(c, 0, Y(y), 0, Y(y - 0.183), [[0, '#A8876A'], [1, '#6B503C']]); c.fillRect(X(-e), Y(y), X(e) - X(-e), Y(y - 0.183) - Y(y)); c.fillStyle = '#3D2E24'; c.fillRect(X(-e), Y(y - 0.150), X(e) - X(-e), Y(y - 0.183) - Y(y - 0.150)); c.fillStyle = '#F1F5FF'; c.fillRect(X(-e), Y(y + 0.028), X(e) - X(-e), Y(y - 0.022) - Y(y + 0.028)); c.fillStyle = '#C2CFEA'; c.fillRect(X(-0.48), Y(y + 0.028), X(0.48) - X(-0.48), Y(y - 0.022) - Y(y + 0.028)); }
-}
+// julkisivun maalarit (julkisivu, hehkuKuva, portaat) ja mitat ovat ilta.js:ssä: sama talo kuin kolmiulotteisessa mallissa
 // talo ruudulle: um = ruudun yksikköä metriä kohti, pxC = keskikohta, pyB = maanpinta seinän juuressa. Sijoitus maailmaan niin, että juuri on maassa.
 function talokuva(kam, t, o) {
   const um = o.um, pxC = o.pxC ?? 0, pyB = o.pyB, sy = kam.sy || 0;

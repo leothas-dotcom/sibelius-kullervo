@@ -329,3 +329,155 @@ export function kutsukuva(c, w, h) {
     c.fillStyle = '#2A2640'; c.fillRect(x - s * 0.55, y - s * 0.55, s * 1.1, s * 0.75); c.fillStyle = '#E6EEFF'; c.beginPath(); c.ellipse(x, y + s * 0.20, s * 0.95, s * 0.22, 0, 0, 2 * PI); c.fill();
     c.fillStyle = '#FFB04A'; c.beginPath(); c.moveTo(x, y - s * 2.0); c.quadraticCurveTo(x + s * 0.75, y - s * 0.75, x, y - s * 0.50); c.quadraticCurveTo(x - s * 0.75, y - s * 0.75, x, y - s * 2.0); c.fill(); c.fillStyle = '#FFF0B8'; c.beginPath(); c.moveTo(x, y - s * 1.45); c.quadraticCurveTo(x + s * 0.38, y - s * 0.75, x, y - s * 0.55); c.quadraticCurveTo(x - s * 0.38, y - s * 0.75, x, y - s * 1.45); c.fill(); }
 }
+
+// ------------------------------------------------------------------ TALON MAALAUKSET suoraan edestä (siirretty selka.js:stä; käytössä 2D-kuvissa ja juhlatalo3d:ssä)
+// julkisivun kuva: 6,8 m leveä (seinä 6,0 m keskellä, räystäät 0,4 m) ja 6,0 m korkea; maanpinta kuvan alareunassa; portaat erikseen (portaat)
+export const TM = 6.8, TK = 6.0, TW = 2176, TH = 1920, SEINA = 3.25, IKM = [-2.2, -1.2, 1.2, 2.2];
+export function julkisivu(c, w = TW, h = TH, o = {}) {
+  const X = (m) => (m + TM / 2) / TM * w, Y = (m) => h - m / TK * h, px = w / TW, R = rnd(19);
+  const r = (x0, y0, dx, dy, st) => { c.fillStyle = st; c.fillRect(X(x0), Y(y0 + dy), X(x0 + dx) - X(x0), Y(y0) - Y(y0 + dy)); };   // vasen alakulma, metreinä
+  // piippu harjan oikealla puolella
+  r(1.35, 4.7, 0.50, 1.02, lg(c, X(1.35), 0, X(1.85), 0, [[0, '#B87662'], [1, '#7C463E']])); for (let i = 0; i < 7; i++) r(1.35, 4.86 + 0.12 * i, 0.50, 0.018, 'rgba(240,210,195,0.45)'); r(1.29, 5.66, 0.62, 0.11, '#7E4A3E');
+  c.fillStyle = '#F4F8FF'; kaari(c, [[X(1.28), Y(5.76)], [X(1.34), Y(5.90)], [X(1.58), Y(5.95)], [X(1.82), Y(5.90)], [X(1.92), Y(5.76)]]); c.fill();
+  // seinä: keltainen vaakalauta, nurkkalaudat
+  r(-3.0, 0.55, 6.0, 2.70, lg(c, 0, Y(SEINA), 0, Y(0.55), [[0, '#C6912F'], [0.14, '#E9B64A'], [1, '#E2AC42']]));
+  for (let v = 0.70; v < 3.2; v += 0.15) { r(-3.0, v, 6.0, 0.022, 'rgba(120,80,20,0.42)'); r(-3.0, v - 0.016, 6.0, 0.015, 'rgba(255,233,170,0.30)'); }
+  for (let i = 0; i < 300; i++) r(-2.95 + 5.8 * R(), 0.6 + 2.6 * R(), 0.05 + 0.13 * R(), 0.008, al('#8A5E1C', 0.22));
+  r(-3.0, 3.05, 6.0, 0.20, lg(c, 0, Y(3.25), 0, Y(3.05), [[0, 'rgba(60,30,10,0.55)'], [1, 'rgba(60,30,10,0)']]));
+  for (const x of [-3.02, 2.90]) { r(x, 0.55, 0.12, 2.70, '#FBF3E2'); r(x + (x < 0 ? 0.09 : 0), 0.55, 0.03, 2.70, '#C9BFC8'); }
+  // kivijalka
+  r(-3.0, 0, 6.0, 0.55, '#6E6A77'); for (let k = 0; k < 2; k++) for (let i = -0.5 * k; i < 10; i++) { const a = Math.max(-3.0, -3.0 + 0.62 * i), b = Math.min(3.0, -3.0 + 0.62 * i + 0.59); c.fillStyle = sek('#8E8A98', '#B0ACB9', R()); c.beginPath(); c.roundRect(X(a), Y(0.53 - 0.27 * k), X(b) - X(a), 0.245 / TK * h, 10 * px); c.fill(); }
+  // ikkunat 0,55 x 0,95
+  const x0i = 1.55, y1 = 2.50;
+  for (const m of IKM) {
+    const a = m - 0.275, y0 = y1 - 0.95;
+    r(a - 0.09, y0 - 0.08, 0.73, 1.11, '#FFF6E4'); r(a - 0.13, y1 + 0.09, 0.81, 0.07, '#FBF3E2'); r(a - 0.13, y1 + 0.05, 0.81, 0.04, 'rgba(90,55,20,0.35)');
+    r(a, y0, 0.55, 0.95, lg(c, 0, Y(y1), 0, Y(y0), [[0, '#FFE6A8'], [1, '#F2B05A']]));
+    for (const q of [1, -1]) { const u = q > 0 ? a : a + 0.55; c.fillStyle = al('#F3E6C8', 0.38); c.beginPath(); c.moveTo(X(u), Y(y1)); c.lineTo(X(u + q * 0.23), Y(y1)); c.quadraticCurveTo(X(u + q * 0.19), Y(y0 + 0.52), X(u + q * 0.06), Y(y0 + 0.45)); c.quadraticCurveTo(X(u + q * 0.12), Y(y0 + 0.25), X(u + q * 0.11), Y(y0)); c.lineTo(X(u), Y(y0)); c.fill(); }
+    r(a, y1 - 0.07, 0.55, 0.07, '#EAD9B4'); r(m - 0.022, y0, 0.044, 0.95, '#FFF6E4'); r(a, y0 + 0.52, 0.55, 0.05, '#FFF6E4'); r(a - 0.13, y0 - 0.14, 0.81, 0.07, '#FBF3E2');
+    c.fillStyle = '#F4F8FF'; c.beginPath(); c.moveTo(X(a - 0.14), Y(y0 - 0.08)); c.bezierCurveTo(X(a), Y(y0 + 0.03), X(a + 0.22), Y(y0 - 0.06), X(a + 0.34), Y(y0 - 0.02)); c.bezierCurveTo(X(a + 0.50), Y(y0 + 0.02), X(a + 0.66), Y(y0 - 0.02), X(a + 0.69), Y(y0 - 0.08)); c.fill();
+  }
+  // ovi 0,9 x 2,05 kivijalan päällä
+  r(-0.58, 0.55, 1.16, 2.18, '#FFF6E4'); r(-0.63, 2.73, 1.26, 0.08, '#FBF3E2');
+  if (o.ovi === false) c.clearRect(X(-0.45), Y(2.60), X(0.45) - X(-0.45), Y(0.55) - Y(2.60));
+  else {
+    r(-0.45, 0.55, 0.90, 2.05, lg(c, X(-0.45), 0, X(0.45), 0, [[0, '#3A7079'], [1, '#234E58']]));
+    r(-0.30, 1.72, 0.60, 0.70, '#E9E0D0'); r(-0.26, 1.76, 0.52, 0.62, rg(c, X(0), Y(2.0), 0, 0.5 / TM * w, [[0, '#FFF6CE'], [1, '#F0B45E']])); r(-0.018, 1.76, 0.036, 0.62, '#E9E0D0'); r(-0.26, 2.05, 0.52, 0.036, '#E9E0D0');
+    for (const x of [-0.33, 0.05]) { r(x, 0.72, 0.28, 0.80, '#1E4651'); r(x + 0.035, 0.76, 0.21, 0.72, '#2F6670'); }
+    r(0.24, 1.53, 0.14, 0.05, '#E7C268'); c.fillStyle = '#E7C268'; c.beginPath(); c.arc(X(0.35), Y(1.555), 9 * px, 0, 2 * PI); c.fill();
+  }
+  // katto: harja julkisivun suuntainen, edestä näkyy lappeen suorakaide; punaiset pellit reunoissa, päällä paksu lumi
+  c.fillStyle = '#7E4A3E'; polku(c, [[X(-3.40), Y(3.20)], [X(-3.26), Y(4.94)], [X(3.26), Y(4.94)], [X(3.40), Y(3.20)]]); c.fill(); r(-3.40, 3.16, 6.80, 0.16, lg(c, 0, Y(3.32), 0, Y(3.16), [[0, '#8A5A4C'], [1, '#5A3630']]));
+  const lumi = [[-3.26, 3.34], [-3.17, 4.90], [-3.02, 5.05]]; for (let i = 1; i < 20; i++) lumi.push([-3.02 + 6.04 * i / 20, 5.08 + 0.025 * Math.sin(i * 1.9) + 0.015 * Math.sin(i * 4.3)]); lumi.push([3.02, 5.05], [3.17, 4.90], [3.26, 3.34]); for (let i = 15; i >= 1; i--) lumi.push([-3.26 + 6.52 * i / 16, 3.34 - (i % 2 ? 0.07 : 0)]);
+  kaari(c, lumi.map(([a, b]) => [X(a), Y(b)])); c.fillStyle = lg(c, 0, Y(5.1), 0, Y(3.3), [[0, '#FFFFFF'], [0.55, '#E4ECFB'], [1, '#BCCDEE']]); c.fill();
+  c.save(); c.clip(); c.lineCap = 'round'; for (let i = 0; i < 80; i++) { const x = -3.2 + 6.1 * R(), y = 3.5 + 1.5 * R(); c.strokeStyle = al(i % 2 ? '#FFFFFF' : '#9DB2DF', 0.42); c.lineWidth = (5 + 8 * R()) * px; c.beginPath(); c.moveTo(X(x), Y(y)); c.quadraticCurveTo(X(x + 0.22), Y(y + 0.05), X(x + 0.50), Y(y - 0.02)); c.stroke(); } c.restore();
+  // jääpuikot räystäässä (o.puikot === false: kolmiulotteisessa talossa puikot ovat oma pintansa)
+  if (o.puikot !== false) { c.fillStyle = al('#D6E6FF', 0.9); for (let i = 0; i < 52; i++) { const x = -3.3 + 6.6 * (i + 0.7 * R()) / 52, L = 0.06 + 0.22 * R() * R(); polku(c, [[X(x - 0.025), Y(3.17)], [X(x + 0.025), Y(3.17)], [X(x), Y(3.17 - L)]]); c.fill(); } }
+  // valosarjan johto
+  c.strokeStyle = '#4A3A30'; c.lineWidth = 4 * px; c.beginPath(); for (let i = 0; i <= 6; i++) { const a = -3.12 + 1.04 * i; i ? c.quadraticCurveTo(X(a - 0.52), Y(2.68), X(a), Y(3.08)) : c.moveTo(X(a), Y(3.08)); } c.stroke();
+}
+// ikkunoiden ja oven lasi omavaloisena kerroksena
+export function hehkuKuva(c, w, h) {
+  const o = new OffscreenCanvas(w, h); julkisivu(o.getContext('2d'), w, h); const X = (m) => (m + TM / 2) / TM * w, Y = (m) => h - m / TK * h;
+  c.save(); c.beginPath(); for (const m of IKM) c.rect(X(m - 0.275), Y(2.50), X(0.55) - X(0), Y(1.55) - Y(2.50)); c.rect(X(-0.26), Y(2.38), X(0.52) - X(0), Y(1.76) - Y(2.38)); c.clip(); c.drawImage(o, 0, 0); c.restore();
+}
+/** Avoportaat oven edessä, suoraan edestä: kuva 2,3 m x 0,62 m, maa alareunassa; taso 1,9 m, kolme askelmaa. */
+export function portaat(c, w, h) {
+  const X = (m) => (m + 1.15) / 2.3 * w, Y = (m) => h - m / 0.62 * h;
+  for (let i = 0; i < 3; i++) { const y = 0.55 - 0.183 * i, e = 0.95 + 0.06 * i; c.fillStyle = lg(c, 0, Y(y), 0, Y(y - 0.183), [[0, '#A8876A'], [1, '#6B503C']]); c.fillRect(X(-e), Y(y), X(e) - X(-e), Y(y - 0.183) - Y(y)); c.fillStyle = '#3D2E24'; c.fillRect(X(-e), Y(y - 0.150), X(e) - X(-e), Y(y - 0.183) - Y(y - 0.150)); c.fillStyle = '#F1F5FF'; c.fillRect(X(-e), Y(y + 0.028), X(e) - X(-e), Y(y - 0.022) - Y(y + 0.028)); c.fillStyle = '#C2CFEA'; c.fillRect(X(-0.48), Y(y + 0.028), X(0.48) - X(-0.48), Y(y - 0.022) - Y(y + 0.028)); }
+}
+
+// ================================================================ JUHLATALO 3D (Niko 23.12.2026: talon perspektiivi): talo rakennetaan kerran nelio-pinnoista, kamera hoitaa perspektiivin.
+// Paikalliset metrit: u julkisivun suuntaan oikealle (ulkoa katsoen), v ylös, w talon sisään. (o.x, o.z) = oven kynnyksen keskikohta maassa.
+// Maalaukset: julkisivu rajattuna seinään ja kivijalkaan, muut pinnat samoilla laudoilla. Sisätilaa ei ole: oven takana on vain valo.
+const rajaus = (piirra, u0, u1, v0, v1) => (c, w, h) => { const o = new OffscreenCanvas(TW, TH); piirra(o.getContext('2d'), TW, TH);
+  const X = (m) => (m + TM / 2) / TM * TW, Y = (m) => TH - m / TK * TH; c.drawImage(o, X(u0), Y(v1), X(u1) - X(u0), Y(v0) - Y(v1), 0, 0, w, h); };
+const eiOvea = (c, w, h) => julkisivu(c, w, h, { ovi: false, puikot: false });
+const ikkunaHehku = (c, w, h) => { hehkuKuva(c, w, h); const X = (m) => (m + TM / 2) / TM * w, Y = (m) => h - m / TK * h; c.clearRect(X(-0.46), Y(2.62), X(0.46) - X(-0.46), Y(0.55) - Y(2.62)); };
+// lautaseinä päädyissä ja takana: lev x kork metriä, ps = seinän ääriviiva metreinä (vasemmasta alakulmasta)
+function lautaseina(c, w, h, lev, kork, ps, raystas = true) {
+  const X = (m) => m / lev * w, Y = (m) => h - m / kork * h, R = rnd(23), r = (x0, y0, dx, dy, st) => { c.fillStyle = st; c.fillRect(X(x0), Y(y0 + dy), X(x0 + dx) - X(x0), Y(y0) - Y(y0 + dy)); };
+  c.save(); polku(c, ps.map(([a, b]) => [X(a), Y(b)])); c.clip();
+  r(0, 0.55, lev, kork - 0.55, '#E2AC42');
+  for (let v = 0.70; v < kork; v += 0.15) { r(0, v, lev, 0.022, 'rgba(120,80,20,0.42)'); r(0, v - 0.016, lev, 0.015, 'rgba(255,233,170,0.30)'); }
+  for (let i = 0; i < 360; i++) r(lev * R(), 0.6 + (kork - 0.7) * R(), 0.05 + 0.13 * R(), 0.008, al('#8A5E1C', 0.22));
+  if (raystas) r(0, 3.05, lev, 0.20, lg(c, 0, Y(3.25), 0, Y(3.05), [[0, 'rgba(60,30,10,0.30)'], [1, 'rgba(60,30,10,0)']]));
+  r(0, 0.55, 0.12, kork, '#FBF3E2'); r(lev - 0.12, 0.55, 0.12, kork, '#FBF3E2'); r(0.09, 0.55, 0.03, kork, '#C9BFC8'); r(lev - 0.12, 0.55, 0.03, kork, '#C9BFC8');
+  r(0, 0, lev, 0.55, '#6E6A77'); for (let k = 0; k < 2; k++) for (let i = -0.5 * k; i < lev / 0.62; i++) { const a = Math.max(0, 0.62 * i), b = Math.min(lev, 0.62 * i + 0.59); c.fillStyle = sek('#8E8A98', '#B0ACB9', R()); c.beginPath(); c.roundRect(X(a), Y(0.53 - 0.27 * k), X(b) - X(a), 0.245 / kork * h, 8); c.fill(); }
+  c.restore();
+}
+const paatyKuva = (c, w, h) => lautaseina(c, w, h, 7.2, 5.0, [[0, 0], [7.2, 0], [7.2, 3.38], [3.6, 5.0], [0, 3.38]], false);
+const takaIkkuna = (c, w, h, vainLasi) => { const X = (m) => m / 6 * w, Y = (m) => h - m / SEINA * h, r = (x0, y0, x1, y1, st) => { c.fillStyle = st; c.fillRect(X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); };
+  if (!vainLasi) r(2.11, 1.47, 3.89, 2.58, '#FFF6E4');
+  r(2.2, 1.55, 3.8, 2.50, lg(c, 0, Y(2.50), 0, Y(1.55), [[0, '#FFE6A8'], [1, '#F2B05A']]));
+  for (const x of [2.6, 3.0, 3.4]) r(x - 0.022, 1.55, x + 0.022, 2.50, '#FFF6E4'); r(2.2, 2.07, 3.8, 2.12, '#FFF6E4'); };
+const takaKuva = (c, w, h) => { lautaseina(c, w, h, 6, SEINA, [[0, 0], [6, 0], [6, SEINA], [0, SEINA]]); takaIkkuna(c, w, h, false); };
+function lapeKuva(c, w, h) {   // lumikatto: u 6,8 m vaakaan, lape pystyyn; päädyissä 0,14 m ruskea pelti
+  c.fillStyle = lg(c, 0, 0, 0, h, [[0, '#FFFFFF'], [0.45, '#E4ECFB'], [1, '#C3D2F0']]); c.fillRect(0, 0, w, h); const R = rnd(27);
+  for (let i = 0; i < 150; i++) { const x = R() * w, y = h * (0.04 + 0.92 * R()), l = w * (0.04 + 0.12 * R()); c.strokeStyle = al(i % 2 ? '#FFFFFF' : '#9DB2DF', 0.40); c.lineWidth = 3 + 7 * R(); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * 0.5, y - 4, x + l, y + 1); c.stroke(); }
+  const p = 0.14 / 6.8 * w; c.fillStyle = '#7E4A3E'; c.fillRect(0, 0, p, h); c.fillRect(w - p, 0, p, h); c.fillStyle = '#F4F8FF'; c.fillRect(0, 0, w, h * 0.02);
+}
+const lautaKuva = (c, w, h) => { c.fillStyle = lg(c, 0, 0, 0, h, [[0, '#8A5A4C'], [1, '#5A3630']]); c.fillRect(0, 0, w, h); c.fillStyle = '#F4F8FF'; const ps = [[0, 0]]; for (let i = 0; i <= 80; i++) ps.push([w * i / 80, h * (0.28 + 0.08 * Math.sin(i * 1.7) + 0.05 * Math.sin(i * 4.1))]); ps.push([w, 0]); polku(c, ps); c.fill(); };
+const puikkoKuva = (c, w, h) => { const R = rnd(29); c.fillStyle = al('#D6E6FF', 0.92); for (let i = 0; i < 56; i++) { const x = w * (i + 0.2 + 0.6 * R()) / 56, L = h * (0.25 + 0.75 * R() * R()); polku(c, [[x - 6, 0], [x + 6, 0], [x, L]]); c.fill(); } };
+const piippuKuva = (c, w, h) => { c.fillStyle = lg(c, 0, 0, w, 0, [[0, '#B87662'], [1, '#7C463E']]); c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(240,210,195,0.45)'; for (let y = h; y > 0; y -= h * 0.11) c.fillRect(0, y, w, 3); c.fillStyle = '#7E4A3E'; c.fillRect(0, 0, w, h * 0.13); c.fillStyle = '#F4F8FF'; c.fillRect(0, 0, w, h * 0.07); };
+const tasaKuva = (nimi, vari) => kuva(nimi, 16, 16, (c, w, h) => { c.fillStyle = vari; c.fillRect(0, 0, w, h); });
+// avoportaiden puupinnat (samat värit kuin maalauksessa portaat): yläpinta lumi reunoilla, etupinta, sivu
+const askelPaalla = (c, w, h) => { c.fillStyle = '#A8876A'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(61,46,36,0.6)'; for (let i = 1; i < 14; i++) c.fillRect(w * i / 14, 0, 3, h); c.fillStyle = '#F1F5FF'; const R = rnd(31); for (const s of [0, 1]) { const ps = [[s ? w : 0, 0]]; for (let i = 0; i <= 8; i++) ps.push([s ? w * (0.84 + 0.05 * R()) : w * (0.11 + 0.05 * R()), h * i / 8]); ps.push([s ? w : 0, h]); polku(c, ps); c.fill(); } };
+const askelEtu = (c, w, h) => { c.fillStyle = lg(c, 0, 0, 0, h, [[0, '#A8876A'], [1, '#6B503C']]); c.fillRect(0, 0, w, h); c.fillStyle = '#3D2E24'; c.fillRect(0, h * 0.80, w, h * 0.20); c.fillStyle = '#F1F5FF'; c.fillRect(0, 0, w, h * 0.16); c.fillStyle = '#C2CFEA'; c.fillRect(w * 0.27, 0, w * 0.46, h * 0.16); };
+
+/** Palauttaa talon tasot. o: {x, z, yaw rad, ovi rad (avautuu sisään), valot 0..1, kam, valo, t}. Taustapinnat karsitaan kameran mukaan. */
+export function juhlatalo3d(o) {
+  const x0 = o.x ?? 0, z0 = o.z ?? 0, yaw = o.yaw ?? 0, C = Math.cos(yaw), S = Math.sin(yaw), kam = o.kam, valot = o.valot ?? 1, out = [];
+  const P = (u, v, w) => [x0 + u * C + w * S, v, z0 - u * S + w * C], N = (u, v, w) => [u * C + w * S, v, -u * S + w * C];
+  const dx = kam.x - x0, dz = kam.z - z0, kl = [dx * C - dz * S, kam.y, dx * S + dz * C];   // kamera talon koordinaateissa
+  const loin = Math.max(...[[-3.4, -0.4], [3.4, -0.4], [-3.4, 7.6], [3.4, 7.6]].map(([u, w]) => P(u, 0, w)[2]));
+  const perus = Math.max(9, loin + 1);   // kaikki talon pinnat piirtyvät ennen talon edessä olevia
+  const itse = { ymp: [1, 1, 1], yla: [0, 0, 0], pisteet: [], sumuV: [0, 0, 0], sumu: [0, 10] };
+  // ps paikallisina: ala vasen, ala oikea, ylä vasen, ylä oikea (katsojan puolelta)
+  const pinta = (tex, ps, n, sija, lisa = {}) => { const k = [0, 1, 2].map((i) => ps.reduce((s, p) => s + p[i], 0) / 4); if (n[0] * (kl[0] - k[0]) + n[1] * (kl[1] - k[1]) + n[2] * (kl[2] - k[2]) <= 0) return;
+    out.push({ l: 'nelio', z: perus - sija, jz: perus - sija, kuva: tex, p: ps.map((p) => P(...p)), n: N(...n), valo: o.valo, sumuK: 0, ...lisa }); };
+  const omaV = (tex, ps, n, sija, savy) => pinta(tex, ps, n, sija, { valo: itse, savy });
+  const pysty = (u0, u1, v0, v1, w) => [[u0, v0, w], [u1, v0, w], [u0, v1, w], [u1, v1, w]];   // julkisivun suuntainen pinta edestä
+  const E = [0, 0, -1], s155 = [1.55 * valot, 1.40 * valot, 1.20 * valot];
+  // oviaukon valo (leveämpi kuin aukko, jotta aukko täyttyy myös vinosta: seinä rajaa sen aukkoon) ja ovi: molemmat ennen seinää
+  omaV(tasaKuva('talo3d_valo', '#FFD98A'), pysty(-1.2, 1.2, 0.45, 2.95, 0.35), E, 0, [valot, valot, valot]);
+  const a = o.ovi ?? 0, ou = (q) => -0.45 + q * Math.cos(a), ow = (q) => q * Math.sin(a), on = [Math.sin(a), 0, -Math.cos(a)];
+  const ovip = (e) => [[ou(0) + e * on[0], 0.55, ow(0) + e * on[2]], [ou(0.9) + e * on[0], 0.55, ow(0.9) + e * on[2]], [ou(0) + e * on[0], 2.60, ow(0) + e * on[2]], [ou(0.9) + e * on[0], 2.60, ow(0.9) + e * on[2]]];
+  pinta(kuva('talo3d_ovi', 288, 656, rajaus(julkisivu, -0.45, 0.45, 0.55, 2.60)), ovip(0), on, 0.1);
+  if (valot > 0.01) omaV(kuva('talo3d_ovilasi', 288, 656, rajaus(hehkuKuva, -0.45, 0.45, 0.55, 2.60)), ovip(0.004), on, 0.11, s155);
+  // seinät
+  pinta(kuva('talo3d_etu', 1933, 1040, rajaus(eiOvea, -3.02, 3.02, 0, SEINA)), pysty(-3.02, 3.02, 0, SEINA, 0), E, 0.2);
+  const paaty = kuva('talo3d_paaty', 1944, 1350, paatyKuva), varjo = { savy: [0.84, 0.86, 0.94] };
+  pinta(paaty, [[-3, 0, 7.2], [-3, 0, 0], [-3, 5.0, 7.2], [-3, 5.0, 0]], [-1, 0, 0], 0.2, varjo);
+  pinta(paaty, [[3, 0, 0], [3, 0, 7.2], [3, 5.0, 0], [3, 5.0, 7.2]], [1, 0, 0], 0.2, varjo);
+  pinta(kuva('talo3d_taka', 1600, 866, takaKuva), [[3, 0, 7.2], [-3, 0, 7.2], [3, SEINA, 7.2], [-3, SEINA, 7.2]], [0, 0, 1], 0.2);
+  // lasien hehku
+  if (valot > 0.01) {
+    omaV(kuva('talo3d_etuhehku', 1933, 1040, rajaus(ikkunaHehku, -3.02, 3.02, 0, SEINA)), pysty(-3.02, 3.02, 0, SEINA, -0.005), E, 0.3, s155);
+    omaV(kuva('talo3d_takahehku', 1600, 866, (c, w, h) => takaIkkuna(c, w, h, true)), [[3, 0, 7.205], [-3, 0, 7.205], [3, SEINA, 7.205], [-3, SEINA, 7.205]], [0, 0, 1], 0.3, s155);
+  }
+  // katto: lappeiden alapinnat päätyräystäillä, lappeet, päätylaudat
+  const lape = kuva('talo3d_lape', 1020, 660, lapeKuva), alus = tasaKuva('talo3d_alus', '#5A3A36'), lauta = kuva('talo3d_lauta', 1024, 64, lautaKuva);
+  for (const [w0, sw] of [[-0.4, -1], [7.6, 1]]) {   // etulape ja takalape
+    const n = [0, 4.0, 1.8 * sw];
+    for (const [u0, u1] of [[-3.4, -3.0], [3.0, 3.4]]) pinta(alus, [[u0, 3.19, w0], [u1, 3.19, w0], [u0, 4.99, 3.6], [u1, 4.99, 3.6]], n.map((q) => -q), 0.05);   // ennen seiniä: seinä peittää sen, mikä jää seinän taakse
+    pinta(lape, sw < 0 ? [[-3.4, 3.2, w0], [3.4, 3.2, w0], [-3.4, 5.0, 3.6], [3.4, 5.0, 3.6]] : [[3.4, 3.2, w0], [-3.4, 3.2, w0], [3.4, 5.0, 3.6], [-3.4, 5.0, 3.6]], n, 0.5);
+    for (const u of [-3.4, 3.4]) pinta(lauta, [[u, 3.08, w0], [u, 4.88, 3.6], [u, 3.30, w0], [u, 5.10, 3.6]], [Math.sign(u), 0, 0], 0.55);
+  }
+  pinta(lauta, pysty(-3.4, 3.4, 3.16, 3.32, -0.4), E, 0.6);
+  pinta(kuva('talo3d_puikot', 2048, 96, puikkoKuva), pysty(-3.4, 3.4, 2.90, 3.17, -0.401), E, 0.61, { savy: [1.15, 1.15, 1.2] });
+  // piippu takalappeella: edestä näkyy harjan yli (alareuna harjan peittorajassa)
+  const pk = kuva('talo3d_piippu', 128, 256, piippuKuva), ala = (w) => { const katolla = w < 3.6 ? 3.38 + 0.45 * w : 3.2 + 0.45 * (7.6 - w); return kl[2] < 3.6 && w > 3.6 ? Math.max(katolla, kl[1] + (5.0 - kl[1]) * (w - kl[2]) / (3.6 - kl[2])) : katolla; };
+  pinta(pk, [[1.35, ala(3.9), 3.9], [1.85, ala(3.9), 3.9], [1.35, 5.72, 3.9], [1.85, 5.72, 3.9]], E, 0.7);
+  pinta(pk, [[1.35, ala(4.4), 4.4], [1.35, ala(3.9), 3.9], [1.35, 5.72, 4.4], [1.35, 5.72, 3.9]], [-1, 0, 0], 0.7, varjo);
+  pinta(pk, [[1.85, ala(3.9), 3.9], [1.85, ala(4.4), 4.4], [1.85, 5.72, 3.9], [1.85, 5.72, 4.4]], [1, 0, 0], 0.7, varjo);
+  // avoportaat: taso ja kolme askelmaa (neljä 0,1375 m:n nousua maasta kynnykselle), kaukaisin ensin
+  const yla = kuva('talo3d_askelyla', 512, 256, askelPaalla), etu = kuva('talo3d_askeletu', 512, 64, askelEtu), sivu = tasaKuva('talo3d_askelsivu', '#5E4636');
+  [[0.55, -1.5, 0, 0.95], [0.4125, -1.8, -1.5, 1.01], [0.275, -2.1, -1.8, 1.07], [0.1375, -2.4, -2.1, 1.13]].forEach(([v, w0, w1, e], i) => { const s = 0.8 + 0.02 * i;
+    pinta(sivu, [[-e, 0, w1], [-e, 0, w0], [-e, v, w1], [-e, v, w0]], [-1, 0, 0], s); pinta(sivu, [[e, 0, w0], [e, 0, w1], [e, v, w0], [e, v, w1]], [1, 0, 0], s);
+    pinta(etu, pysty(-e, e, v - 0.1375, v, w0), E, s + 0.005); pinta(yla, [[-e, v, w0], [e, v, w0], [-e, v, w1], [e, v, w1]], [0, 1, 0], s + 0.01); });
+  // valosarja: 13 lamppua julkisivuun maalatulla johdolla
+  if (valot > 0.01 && kl[2] < 0) for (let i = 0; i < 13; i++) { const u = -3.12 + 0.52 * i, [x, y, z] = P(u, i % 2 ? 2.83 : 3.03, -0.03), m = valot * (0.88 + 0.12 * Math.sin((o.t ?? 0) * 3.1 + i * 2.2)), jz = perus - 0.9;
+    out.push({ l: 'kehra', x, y, z, jz, r: 0.20, v: [1.0 * m, 0.68 * m, 0.26 * m, 0.55 * m], pot: 2.2 }, { l: 'kehra', x, y, z: z - 0.005, jz: jz - 0.001, r: 0.06, v: [3.0 * m, 2.5 * m, 1.4 * m, m], pot: 0.7 }); }
+  return out;
+}
