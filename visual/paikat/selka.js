@@ -1,7 +1,7 @@
 // paikat/selka.js – JÄRVENSELKÄ: kuutamoinen jäinen selkä (K11 A–C ja E) ja talo suoraan edestä (K12 A, sama rajaus kuin puhelimen kutsukuvassa).
 // Juoksu kulkee aina vasemmalta oikealle. Paikka tulee nopeudesta (matka); juoksusykli samasta matkasta, jottei jalka luista (tukivaihe 0,504 m / 0,375 sykliä, lento päälle).
 // Valonlähde: kuu vasemmalta ylhäältä (reunavalo ja heittovarjot oikealle). Perillä lisäksi kaksi ulkotulta ja ikkunat.
-// Otokset: 11A lähtö sulalta · 11A2 lähikuva · 11A3 väreet jäässä · 11B talo erottuu, käsi silmille · 11C täysi juoksu, kultainen vana ·
+// Otokset: 11A lähtö sulalta · 11A2 lähikuva · 11A3 halkeamat jäässä · 11B talo erottuu, käsi silmille · 11C täysi juoksu, kultainen vana ·
 //          (11D = ilmakuva.js) · 11E hidastaa portin luona (talo sivulta = talo.js) · 12A portti ja talo suoraan edestä.
 import * as I from '../ilta.js';
 import { juoksu } from '../teot.js';
@@ -194,15 +194,16 @@ function selkaMaailma(S, t, tr, kam, o) {
   const m = matkaA(S), val = o.V || V;
   // saappaan jäljet hänen takanaan
   const jalki = askeleet(S, t, 16, aika('T_kertaus') - 0.6).map((q) => jaljetPolku([[q.x - 0.05, q.z], [q.x + 0.30, q.z]], { vali: 0.6, alku: 0.1, lev: 0, z: 76, alfa: 0.5 }));
-  // lumipöly askelista (T_kaari alkaen) ja leveä matala väre jäässä (basson askelista alkaen)
+  // lumipöly askelista (T_kaari alkaen) ja halkeamat jäässä askelten kohdalla (basson askelista alkaen; ei renkaita, E16)
   const poly = [], vare = [];
   for (const q of askeleet(S, t, 14, aika('T_kaari') - 0.1)) {
     poly.push(pollahdys(q.x - 0.10, 0.02, q.z - 0.05, t, q.t, 0.17 + 0.05 * smooth(aika('T_kaari'), aika('T_kaari') + 2, q.t), { n: 16, siemen: 3 + q.n % 7, kesto: 0.9, vx: -1.2, k: 0.9, vari: [0.80, 0.86, 1.0] }));
-    const d = t - q.t; if (q.t >= aika('T_basso_askeltaa') - 0.05 && d >= 0 && d < 1.7) { const u = d / 1.7, D = 0.5 + 6.5 * (1 - (1 - u) ** 2); vare.push({ l: 'leima', kuva: kuva('selka_vare', 512, 512, vareKuva), z: 78 - 0.001 * (q.n % 50), x: q.x, pz: q.z, w: D, d: D * 0.8, alfa: 0.6 * (1 - u) ** 1.3 * Math.min(1, d / 0.08) }); }
+    const d = t - q.t; if (q.t >= aika('T_basso_askeltaa') - 0.05 && d >= 0) { const s = (1.2 + 0.9 * hash1(q.n * 7 + 1)) * Math.min(1, 0.3 + d / 0.10); vare.push({ l: 'leima', kuva: kuva('selka_sarot' + (q.n % 4), 512, 512, saroKuva(q.n % 4)), z: 78 - 0.001 * (q.n % 50), x: q.x + 0.05, pz: q.z, w: s, d: s * 0.8, alfa: 0.8 * Math.min(1, d / 0.05) * (1 - smooth(4.5, 6.5, d)) }); }   // E16: jäähän ei tule renkaita, vaan halkeamia, jotka jäävät
   }
   return maailma(val, MAA, [ylataivas(val, kam), jaatasot(kam), rannat(), luodot(kam), o.kyla && kyla(kam, t, ...o.kyla), o.talo, kuunJaa(kam, t, KUU_P[0]), m.x(t) < 34 && sula(t), jalki, vare, poly, o.kull, o.lisat], o.pisteet || []);
 }
-function vareKuva(c, w, h) { c.translate(w / 2, h / 2); c.filter = 'blur(7px)'; for (const [r, lw, v, a] of [[0.44, 22, '#10245A', 0.55], [0.47, 9, '#EAF3FF', 0.80], [0.33, 14, '#10245A', 0.30], [0.355, 6, '#DCEBFF', 0.50]]) { c.strokeStyle = al(v, a); c.lineWidth = lw; c.beginPath(); c.arc(0, 0, w * r, 0, 2 * PI); c.stroke(); } }
+// halkeamat jäässä askeleen kohdalla: ohuet haarautuvat säröt, vaalea viiva ja tumma reuna (ei renkaita, E16)
+const saroKuva = (s) => (c, w, h) => { const R = rnd(71 + s * 13); c.translate(w / 2, h / 2); c.lineCap = 'round'; c.lineJoin = 'round'; const haara = (x, y, a, L, lw) => { const ps = [[x, y]]; let px = x, py = y; const n = 3 + Math.floor(3 * R()); for (let i = 0; i < n; i++) { a += (R() - 0.5) * 0.9; px += Math.cos(a) * L / n; py += Math.sin(a) * L / n; ps.push([px, py]); if (lw > 2.5 && R() < 0.45) haara(px, py, a + (R() < 0.5 ? 1 : -1) * (0.5 + 0.5 * R()), L * 0.35, 2); } for (const [v, dx, l] of [['rgba(16,36,90,0.55)', 1.5, lw + 1], ['rgba(234,243,255,0.95)', 0, lw]]) { c.strokeStyle = v; c.lineWidth = l; c.beginPath(); ps.forEach((p, i) => i ? c.lineTo(p[0] + dx, p[1] + dx) : c.moveTo(p[0] + dx, p[1] + dx)); c.stroke(); } }; const k = 5 + Math.floor(2 * R()); for (let i = 0; i < k; i++) haara(0, 0, 2 * PI * (i + 0.6 * R()) / k, w * (0.22 + 0.24 * R()), 3.2); };
 // hengityshuuru juostessa: puuskat suusta, jäävät jälkeen
 function puuskat(S, t, suu, o = {}) {
   if (!suu) return []; const out = [], vali = o.vali ?? 0.66, ke = 1.1, m = o.v ?? 4;
@@ -235,7 +236,7 @@ function o11A2(S, t, tr, o) {
   const kam = { x: h.xt + lerp(0.50, 0.24, u), y: lerp(1.42, 1.46, u), z: lerp(-2.15, -1.92, u), f: 0.37, sy: 0.0, kohd: lerp(2.15, 1.92, u), aukko: 7 };
   return { maailma: selkaMaailma(S, t, tr, kam, { kyla: [1.20, 1.25], kull: h.k.tasot, lisat: puuskat(S, t, h.k.suu, { v: h.v, vali: 0.55 }), pisteet: [piste(h.xt + 0.8, 1.9, -0.8, lin('#BCD6FF'), 0.65, 0.9), piste(h.xt - 0.9, 1.7, 0.5, lin('#9FC0FF'), 0.6, 0.8)] }), kam };
 }
-// A3: basso askeltaa – laaja sivukuva, jokaisesta askeleesta leveä matala väre
+// A3: basso askeltaa – laaja sivukuva, jokaisesta askeleesta halkeamia jäähän
 function o11A3(S, t, tr, o) {
   const h = juoksija(S, t, tr), u = smooth(o.t0 - 0.3, aika('T_vetaytyy') + 0.3, t);
   const kam = { x: h.xt + lerp(1.2, 1.9, u), y: lerp(2.15, 2.05, u), z: lerp(-7.6, -7.0, u), f: 0.37, sy: 0.08, kohd: 7.2, aukko: 3 };
