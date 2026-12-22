@@ -1,55 +1,108 @@
-# Visuaalinen tyyli – Kullervo 2027: Sisäkkäin (EI VOIMASSA; versio 6, elokuva hylätty 22.12.2026)
+# Visuaalinen tyyli – Kullervo etsii paikkaansa (versio 7, LUONNOS, 22.12.2026)
 
-Uusi tyyliohje kirjoitetaan, kun käsikirjoitus on hyväksytty. Voimassa olevat yleiset säännöt: `docs/saannot.md` ja `analysis/graafi.py ydin`.
-
-Korvaa version 5 (Lasikuula, vedos 1, jonka Niko hylkäsi 22.12.: `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`). Tarina ja cuet: `docs/kasikirjoitus.md` (v6).
-Hyväksymiskriteeri: `saannot.md` §0. Tyyliopas voittaa briefin.
+Kuuluu käsikirjoitukseen v11. Voittaa briefin. Luvun 4 lukuarvot ovat lähtökohtia Tapiolan mittauksista; ne tarkistetaan ensimmäisestä koepätkästä.
+**Avainsana on tyylikäs** (Niko): efekti näkyy selvästi, mutta näyttää siltä kuin luonto tekisi sen itse.
 
 ## 1. Yhdellä lauseella
-Yksi piha, yksi talo ja yksi mies sisäkkäisissä lumisadepalloissa: ulkona autio talvi, lasin sisällä sama paikka täydellisenä, ja lumi liikkuu vain musiikista.
+Suomen maisema maalattuna, syvänä ja elävänä; yksi pieni ihminen siinä; ja musiikki on sää, joka liikuttaa kaikkea.
 
-## 2. Pallon sisällä olemisen tunne (tekniikka: `visual/pino.js`)
-1. **Maailma on pino maalattuja tasoja** eri syvyyksillä kaartuvan maan päällä (taivas, metsänranta, puut, talo, pöytä, hahmo, kinokset edessä). Kamera kulkee, tasot liukuvat.
-2. **Sama pino sisältä ja ulkoa.** Pallo esineenä näyttää oikean, elävän maailman lasin läpi. Siirtymä on yksi yhtenäinen kamera-ajo lasin läpi, ei leikkaus eikä häivytys.
-3. **Pallot ovat sisäkkäin, eivät vierekkäin.**
-4. **Sisällä ei näy lasia,** paitsi kun se on kohtauksen asia (K08–K10, K19–K20). Sisällä olemisen kertovat: valo ylhäältä keskeltä, maan kaarevuus, kapea terävyysalue,
-   lievä linssin kuperuus ja veden väreily, sekä hiutaleet, jotka kiertävät kameran ympäri kahteen suuntaan.
-5. **Pallo on esine kolmessa paikassa:** portaalla, hänen käsissään (POV) ja jään alla.
+## 2. Ilme
+1. **Maalattu syvä maailma:** litteät väripinnat, pehmeät varjot, ei fotorealismia. Vähintään neljä syvyystasoa: etuala, hahmon taso, metsä tai ranta, kaukainen vaara. Usva erottaa tasot.
+2. **Kullervo on kuvan ainoa ihminen** ja sen lämpimin väri: keltainen tukka, okra reppu, sininen takki, siniset sukat. Kasvot ja ilmeet ovat ennallaan (Niko: "hieno saavutus").
+3. **Suomen muodot:** pyöreät vaarat ja tunturit, ei teräviä vuoria. Puut ovat metsää, eivät rivi. Yksittäinen puu on tunnusmerkki (harjun kaksi mäntyä).
+4. **Yksi pääasia kerrallaan.** Joka kuva kestää pysäytettynä: sen voisi ripustaa seinälle.
 
-## 3. Hiutaleet
-- Yksi laki koko elokuvalle (`neste`/`virta`): äkillinen forte = ravistus, äänekkyys = pyörteen nopeus inertialla, hiljeneminen = laskeutuminen, tauko = pysähdys.
-- Ravistukset ovat yhteinen cue-lista (`RAV_ID`), joka liikuttaa lunta samalla hetkellä pallossa ja sen ulkopuolella.
-- Ihannepihalla hile ja lumi (kiilto vain, kun levy kääntyy valoon), autiolla pihalla pelkkä lumi, kesässä siemenhaituvat, jään alla kuplat, K20:ssa lasinsirut.
-- Hiutale ei peitä kasvoja; aivan kameran edessä hiutaleet häipyvät.
+## 3. Valo ja väri kohtauksittain
+Joka kuvassa on yksi nimetty valonlähde, ja varjot lankeavat siitä poispäin. Värit vaihtuvat kohtauksen ja sävellajin mukana, eivät iskuissa.
 
-## 4. Paikat ja valo (arvot: `VALOT`, `visual/maailmat.js`)
-| paikka | valo | sävy |
+| # | Valonlähde | Väri | Elävä elementti |
+|---|---|---|---|
+| 0 | taivaanranta ennen aurinkoa | tumma sininen | aallot |
+| 1 | matala aamuaurinko | vihreä, kulta | aamu-usva harjun yli, valo männynrungoissa |
+| 2 | viimeinen iltavalo, lamput, nuotio | sininen, yksi oranssinkeltainen piste | heijastukset |
+| 3 | kuu ja kuunsilta | tumma sininen, hopea | kuunsillan hajoaminen, roiskeet |
+| 4 | ilta-aurinko, sitten sumu | ruska, sitten harmaa | kimallus järvissä, sumu |
+| 5 | kuu takaviistosta, lamppu | sinivihreä, hopea | kaksi usvakerrosta, kuun säteet |
+| 6 | pysäkin lamppu ja bussin ikkunat | musta, lämmin valkoinen | sade valokeilassa, lätäkkö |
+| 7 | aamuaurinko usvan läpi | hopea, vaalea persikka | usva vedestä, siivet, kimallus |
+| 8 | tasainen lumivalo | vaaleansininen, valkoinen | hiutaleet ja renkaat, jään kasvu |
+| 9 | pyryn harmaa päivä | valkoinen, siniharmaa | pyry, tuisku tiellä |
+| 10–11 | sininen hetki, vastarannan lamppu | syvä sininen, yksi valkoinen piste | lumipöly valossa, jään säröt |
+| 12 | kuu myrskyn läpi, sitten tähdet | teräksensininen | pyry, linnunrata |
+| 13 | tähdet ja lumi, liikkuva valokeila | mustansininen | kuura, hengitys |
+| 14 | revontulet | **punainen, sitten vihreä** | revontulten verhot, hanki heijastaa |
+| 15 | kaamoksen kajo | vaaleansininen, roosa taivaanranta | hiljainen lumisade |
+
+**Säästetyt värit:** punaista ei ole missään ennen 11:12,7. Vihreä revontuli vain F-duurissa 11:52,5.
+
+## 4. Miten musiikki näkyy (säännöt iskuille)
+
+### 4.1 Neljä lakia
+1. **Yksi ääni, yksi elementti.** Sama asia musiikissa liikuttaa samaa asiaa kuvassa koko elokuvan ajan. Toinen ääni ei koske siihen.
+2. **Ääni on voima, ei paikka.** Ääni työntää, kitka hidastaa. Liike lähtee pehmeästi ja jatkuu hetken äänen jälkeen. Paikka ei koskaan seuraa äänen tasoa suoraan.
+3. **Iskuun vastaa jotain, mikä on jo kuvassa.** Mikään ei ilmesty, katoa tai loikkaa iskussa. Koko ruutu ei välähdä eikä tärähdä.
+4. **Harvoin on vahvemmin.** Efekti, joka tapahtuu koko ajan, ei merkitse mitään.
+
+### 4.2 Kuka liikuttaa mitä
+| Musiikissa | Kuvassa | Miten |
 |---|---|---|
-| PIHA autio (K01, K09, K16–K19, K21) | kuu- ja lumivalo, ainoa lämmin lähde on pallo | syvä sininen, musta talo |
-| PIHA ihanne (K03–K06) | lamppu pöydällä, ikkunat, hehku ylhäältä | sininen lumi, kultainen valo |
-| MÄKI (K07–K10) | revontulet (vihreä–violetti), sitten kämmenen valo | kylmä |
-| JÄÄ ja SYVYYS (K11–K13) | valo nousee alhaalta kesäpallosta | vihreä–sinivihreä |
-| PIHA kesä (K13–K15) | kirkas päivä, F-duurin vihreä #A6E878 | vihreä, valkoinen |
-| METSÄ (K16) | myrsky, lumisumu | harmaansininen |
-| SIRPALEET (K20) | punainen valo takaa matalalta | punainen, musta |
+| matalat jouset, basso, ostinato | **vesi, suo ja jää** | aallon vauhti ja korkeus; jäässä kumina säröinä |
+| jousten voima ja linja | **usva ja tuuli** (talvella lumi) | usva virtaa, nousee ja laskee linjan mukana |
+| puupuhaltimet | **valo puissa ja vedessä** | säteet siirtyvät rungolta rungolle, yksi fraasi kerrallaan |
+| käyrätorvet | **kaukainen valo** | nuotio tai lamppu kirkastuu ja himmenee soinnin mukana |
+| vasket, raskaat iskut | **raskas aine** | puu, kivi, jää, viimein taivas |
+| pizzicato | **pisara, rengas, hiutale** | yksi ääni, yksi rengas |
+| triangeli | **kimallus vedessä tai kuurassa** | vain silloin, kun se soi |
+| lautaset (neljä iskua) | **koko kuvan valo** | vain ne neljä |
+| hänen askeleensa | **tahti** | jalka osuu iskulle, kun hän kahlaa tai kävelee raskaasti |
+| äänekkyys pitkällä aikavälillä | **sää** | tuulen voima, sateen ja lumen määrä |
 
-Jokaisessa kuvassa on yksi nimetty päälähde. Jokaisella maassa seisovalla on pehmeä varjo kosketuskohdassa.
+### 4.3 Iskujen luokat
+| Luokka | Mitkä | Mitä tapahtuu | Kuinka paljon |
+|---|---|---|---|
+| **Tapahtuma** | käsikirjoituksen lihavoidut iskut | hänen tekonsa tai maailman suuri muutos; osuu täsmälleen iskun ruutuun. Ennakkoliike alkaa 0,3–0,5 s ennen, seuraus elää 1–3 s | saa täyttää kuvan |
+| **Vastaus** | muut A-aksentit | yksi elementti ympäristössä vastaa: puuska, roiske, lumi oksalta, särö | näkyy alle neljänneksessä kuvaa; paikallinen kirkkauden tai liikkeen muutos 15–30 % |
+| **Värähdys** | B-aksentit | sama elementti kuin kohtauksen jatkuva liike saa pienen lisätyönnön | 5–10 %; ei jokaista, jos ne tulevat tiheämmin kuin 0,7 s |
+| **Suuri taite** | lautaset, pp–fff (11:12,7), F-duuri (11:52,5), E-duuri (6:28,0) | tunnelma vaihtuu ja **jää**: valo, väri ja sää yhtä aikaa | kirkkaus vähintään 1,5–2-kertainen; ei välähdys |
 
-## 5. Kullervo ja perhe
-- Kullervo: moderni nuori mies (sininen takki, okra reppu, harmaa huivi, raitasukat, vaelluskengät, keltainen tukka). Ilmeet ennallaan. Pituus 1,8 m. Hahmo piirretään rigillä (`keho.js`).
-- Sallitut teot: käsikirjoitus §3. Kokokuvassa hänellä ei ole koskaan palloa kädessä; pallo on käsissä vain omassa näkökulmassa, jolloin kädet ja pallo ovat yksi kappale (`kasissa`).
-- Perhe (isä, äiti, sisko) on posliinia eikä liiku. Poikkeus: kesä (K14). Viimeisessä kuvassa hän on neljäs posliinihahmo.
+### 4.4 Muut musiikin tapahtumat
+- **Paisutus:** lataus. Valo ja usva kerääntyvät taustalle ja purkautuvat huipussa. Kasvu näkyy alusta asti, ei vasta lopussa.
+- **Hiljeneminen:** liike hidastuu kitkasta ja valo vetäytyy. Mikään ei lopahda.
+- **Äkillinen piano tai pudotus:** se, mikä liikkui, lakkaa saamasta voimaa. 0,3–1 s.
+- **Fermaatti:** hän pysähtyy kesken teon; usva, vesi ja hengitys jatkavat.
+- **Kenraalipaussi:** vain se liikkuu, millä on vielä vauhtia. Kamera liukuu. Kuva ei jäädy eikä pimene.
+- **Kiihdytys ja hidastus:** askel, polkeminen, aallot ja kamera muuttuvat yhdessä.
+- **Rytmin vaihto:** liikkeen laatu vaihtuu (virtaava, askeltava, pyörteinen).
+- **Kaanon:** kaksi kerrosta tekee saman liikkeen, toinen myöhemmin.
 
-## 6. Säästetyt värit
-- Punainen valo vain K20:ssä. Vihreä #A6E878 vain kesässä: K11–K14 ja K20:n kesäsirpaleessa (F-duuri, Sibeliuksen dokumentoitu sävellajiväri, kuunteluopas §4).
+### 4.5 Määrän haarukka
+Aiemmin efektit ovat olleet ensin liikaa tai liian vähän. Siksi jokaisella efektillä on **mitattu määrä**, ja sitä muutetaan askelin.
+- Tapiolassa askeleen 1 %:n kirkkausmuutos ei riittänyt, ja 14–17 %:n jälkeen Niko kiitti askelia. Syttyminen kestää vähintään 0,4 s, ellei kyse ole aksentista.
+- Yksi korjaus on noin 1,5-kertainen muutos suuntaan tai toiseen. Ei "pois" eikä "kaksi kertaa kaikkea".
+- Enintään kolme elementtiä liikkuu yhtä aikaa. Iskussa liikkuu yksi.
+- Jos sama elementti vastaa yli kymmenen kertaa minuutissa, osa jätetään pois.
 
-## 7. Kamera
-- Kulkee koko ajan hitaasti; pysähtyy täysin vain, kun musiikki pysähtyy (K19 lopussa, tauot, viimeinen kuva). Ei pyörimistä, ei koko ruudun välähdyksiä.
-- Leikkaus vain cuessa. Pitkät ajot tehdään logaritmisesti (`lasiin`, `tasoKam`), jotta mittakaavan vaihto tuntuu tasaiselta.
+## 5. Elävät maisemat
+1. **Usva** on pääelementti kohtauksissa 1, 5 ja 7. Se on useassa syvyystasossa puiden välissä, ei kalvona kuvan päällä. Se virtaa jousten voimasta (kitka 2–3 s), kiertää runkoja ja nousee crescendossa.
+   Valo näkyy siinä säteinä vain, kun lähde on puiden takana.
+2. **Veden kimallus:** pieniä pystyjä välkähdyksiä valon heijastuksen alueella, ei koko järvessä. Ne syttyvät ja sammuvat 0,2–0,5 sekunnissa. Määrä tulee triangelista ja kirkkaasta kaistasta, aallon muoto matalista jousista.
+3. **Valo puissa:** valo liikkuu, puu ei. Säde siirtyy rungolta rungolle ja latvat syttyvät. Puu elää hillitysti: latva enintään 1 % puun korkeudesta, puuskassa 1,5 %. Tyvi ei liiku, puu ei veny.
+4. **Lumi:** paikka on tuulen vauhdin kertymä. Suunta ei käänny edestakaisin. Hiutaleet kulkevat eri tahtiin.
+5. **Revontulet:** hitaita verhoja, jotka saavat voimansa vaskista (kitka noin 0,7 s). Hanki ja hänen hahmonsa heijastavat niiden väriä.
+6. **Pelkissä maisemakohdissa** tapahtuu aina jokin näkyvä muutos, jolla on alku ja loppu: usva nousee ja paljastaa joutsenet, talvi tulee, myrsky väistyy.
+7. **Uskottavuus ennen näyttävyyttä.** Jokainen liike näyttää siltä, mitä luonto oikeasti tekee. Jos liike naurattaa, se on väärin.
 
-## 8. Teksti
-Vain alkuruudussa: "Jean Sibelius · Kullervo op. 7 · I".
+## 6. Kamera ja siirtymät
+- Kamera liukuu hitaasti eteen tai sivulle, enintään 20 °/s. Se ei reagoi iskuihin.
+- Joka kohtaus alkaa tai käy laajassa kuvassa, josta tietää, missä ollaan. Lähikuva kasvoista vähintään kerran, paitsi kohtauksessa 11.
+- **Paluukuvat (9, 10, 12)** alkavat täsmälleen samasta kamerapaikasta ja sommitelmasta kuin ensimmäisellä kerralla.
+- Leikkaus osuu cueen. Kohtaus loppuu katseeseen tai suuntaan, joka jatkuu seuraavassa.
 
-## 9. Kiellot
-Ei tekoälykuvia, valokuvia, ladattuja kuvia eikä fontteja. Ei maalausten jäljentämistä. Ei joulupukkia eikä postikortteja. Ei esineitä, jotka ilmestyvät tai katoavat ilman cuea.
-Ei vanhojen maisemien päälle liimattua hilettä. Ei tarkoituksetonta läpinäkyvyyttä.
+## 7. Yhdistävä lanka: valo, jonka luona ei ole ketään
+- Nämä valot palavat **tasaisesti**, viileän valkoisina. Vain nuotio elää ja lepattaa. Se on ainoa vihje erosta.
+- Kukaan ei näy niiden luona. Kamera ei koskaan osoita sitä, ei zoomaa eikä viivy siinä.
+- Muut vihjeet (latu, viitat, tuulivoimalat, lentokoneen vana) ovat maisemassa pieninä ja kauniina.
+
+## 8. Kiellot
+Ei lisähahmoja · ei tekstiä paitsi alkuruudussa ("Jean Sibelius · Kullervo op. 7 · I") · ei postikortteja, lasipalloja eikä hilettä · ei tekoälykuvia, ladattuja kuvia tai fontteja · ei maalausten
+jäljentämistä · ei koko ruudun välähdyksiä · ei esineitä, jotka ilmestyvät tai katoavat · ei läpinäkyviä hahmoja · ei hymyä lopussa.

@@ -19,8 +19,8 @@ tapahtumia. 0–7 s on alkuruutu. Jokaisessa kohtauksessa on yksi paikka, yksi t
   - **Analysaattori**: etsii oppaan kohdat äänitteestä putkella → `annotations/`.
   - **Ohjaaja**: kohtaukset ja kuvakäsikirjoitus → `docs/kasikirjoitus.md`.
   - **Rakentajat**: kohtauskoodi `visual/`.
-  - **Kriitikko**: tuore agentti, arvostelee muiden työn; **kun käyttäjä ei ole paikalla, kriitikko on se,
-    jolta kysytään** makuasiat ja päätökset. Tuottaja päättää.
+  - **Kriitikko** (Niko 22.12.2026): vertaa valmista kuvaa käsikirjoitukseen: näkyykö efekti niin kuin on suunniteltu, onko jokin piilossa. **Ei ideoita, ei
+    tarinan arviointia.** Ohje `docs/saannot.md` osa E. Kun käyttäjä ei ole paikalla, makuasiat ratkaisee ohjaaja ja tuottaja päättää.
 - Käyttäjä kertoo myöhemmin oman näkemyksensä teoksen kohdista: kirjataan sanatarkasti `docs/tuotanto.md`:hen.
 
 ## Äänitykset
@@ -62,8 +62,8 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 **Muisti:** `docs/tietograafi.md` (projektin tiedot verkkona: päätökset, vaatimukset, kiellot, hylätyt konseptit, musiikki, hahmo, tiedostot) · `analysis/graafi.py` (haku ja portti).
 
 **Kolme tiedostoa kertoo, mitä videossa tapahtuu (agentit lukevat nämä + `docs/saannot.md`):**
-- `docs/kasikirjoitus.md` – mitä tapahtuu, missä cuessa, mitä hän tekee (22.12.: ei voimassa olevaa versiota, vain ehdotettu perusidea).
-- `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää (voittaa briefit; v6 kuvaa hylättyä elokuvaa, uusi tehdään käsikirjoituksen jälkeen).
+- `docs/kasikirjoitus.md` – mitä tapahtuu, missä cuessa, mitä hän tekee (v11, luonnos).
+- `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää (voittaa briefit; luku 4 = säännöt musiikin iskuille).
 - `docs/kuunteluopas.md` – musiikki: tausta, rakenne, mitä soi milloinkin (§6, sis. mittausten luotettavuus), teemakirja (§7).
 
 **Ohjaus:** `CLAUDE.md` (tämä) · `docs/saannot.md` (agenttien säännöt, vaatimuslista §0, rakentajan ohje F, kartta G) ·

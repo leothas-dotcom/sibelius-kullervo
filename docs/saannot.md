@@ -46,7 +46,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. Voimassa olevaa tyyliä ei ole (22.12.2026): Sisäkkäin, Lasikuula, postikortit ja aiemmat on hylätty. Uusi tyyliohje tehdään, kun käsikirjoitus on hyväksytty. Yleiset kiellot ja vaatimukset: `analysis/graafi.py ydin`. Punainen säästetään huippuun 11:13.
+14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` v11. Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
@@ -68,10 +68,14 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 19. Ei mitään natsitervehdystä muistuttavaa elettä (suora käsivarsi viistosti ylös ja eteen).
 19b. (Niko P55, 15.12.2026) Käsien yleissäännöt, koskevat rigiä ja jokaista kohtausta: (a) kun ranne on olkapään yläpuolella, kyynärpää on selvästi koukussa ja käsi koskee päätä tai esinettä: ei suoraa tai lähes suoraa kohotettua käsivartta eikä litteää jäykkää kämmentä sen päässä; (b) ei hakaristiä muistuttavaa asetelmaa: käsivarret eivät taitu suorissa kulmissa vastakkaisiin suuntiin (toinen ylös, toinen alas); (c) symmetrisessä eleessä (kädet levällä, tasapaino, "lento") molemmat kämmenet ovat samoin päin (alas), kyynärpäät pehmeästi koukussa, kädet hieman olkalinjan alla; (d) kyynärpää ei ole koskaan lukossa suorana; (e) käsi päässä ei peitä kasvoja (silmät näkyvät), ellei ele ole kasvojen peittäminen; (f) eleen välivaiheet ovat luonnollinen reitti vartalon läheltä: ei rukousasentoa, ei osoittavaa suoraa kättä; (g) lepäävä käsi: sormet puoliksi koukussa, kämmen reittä kohti, ei sormet haarallaan kameraan. (h, Niko P56) Jokainen ele johdetaan tekemisestä: mitä hän tekee, mihin kämmen osoittaa, mihin sormet osoittavat, mihin käsi koskee. Esim. kämmeneltä puhaltaessa kämmen on avoinna ja litteänä suun edessä, sormet puhalluksen suuntaan.
 
-## E. Kriitikko
-20. Kriitikko on tuore agentti, joka ei tiedä aikomusta ennen kuin on kirjoittanut, mitä näkee. Järjestys:
-    (1) mitä näen, (2) ankkuritarkastus (sääntö 8–10), (3) tyylitestit (15), (4) hahmo (17–19), (5) bugilista
-    tärkeysjärjestyksessä: aikakoodi, mikä vika, mikä sääntö. Ei kehuja. Bugilista tyhjä = kelpaa.
+## E. Kriitikko (uusi tehtävä, Niko 22.12.2026)
+20. **Kriitikko vertaa toteutusta käsikirjoitukseen. Se ei ehdota ideoita, ei arvioi tarinaa eikä suunnittele korjauksia.** ("Kriitikon tehtävä on katsoa, että toteutuuko
+    se käsikirjoituksen toivoma efekti siinä toteutuksessa.") Se käynnistetään vasta, kun on valmista kuvaa. Käsikirjoituksen arvioivat tuottaja ja ohjaaja.
+20a. **Järjestys:** (1) lue kohtaus käsikirjoituksesta (`docs/kasikirjoitus.md`) ja säännöt iskuille (`docs/visuaalinen_tyyli.md` §4), (2) avaa ruudut joka rivin ajalta: juuri ennen,
+    iskulla, 0,2 s, 0,5 s ja 1 s sen jälkeen, (3) anna joka riville yksi tuomio.
+20b. **Tuomiot:** `NÄKYY` · `HEIKKO` (tapahtuu, mutta katsoja ei huomaa) · `PEITOSSA` (jokin on edessä: mikä) · `PUUTTUU` · `VÄÄRÄSSÄ KOHDASSA` (montako ruutua) · `LIIKAA` (vie huomion
+    pääasialta, koominen tai levoton) · `YLIMÄÄRÄINEN` (kuvassa tapahtuu jotain, mitä käsikirjoituksessa ei ole).
+20c. **Raportti:** taulukko: aika, käsikirjoituksen rivi, tuomio, mitä kuvassa näkyy (yksi lause), ruudun polku. Ei korjausehdotuksia. Tuottaja päättää, mitä tehdään.
 
 ## E2. Laatuportti (P69, 16.12.2026; Niko ei valvo, joten portti korvaa hänen silmänsä; SITOVA tuottajalle ja kaikille agenteille)
 Tuottaja ei näe videota liikkeessä, vain ruutuja. Siksi mitään ei hyväksytä raportin, yksittäisten stillien tai pienen kontaktilehden perusteella.
@@ -88,7 +92,7 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
    merkitys sanottavissa yhdellä lauseella.
 4. **Tutkimus:** jokainen ilme ja ele on perusteltu kuunteluoppaan §7:n teemalla tai käsikirjoituksen tunnelinjalla (Kullervo on traaginen:
    ei hymyukkoa, ei söpöyttä). Peruste kirjataan ankkuritaulukkoon.
-5. **Tuore kriitikko:** uusi agentti, joka ei näe briefiä eikä raporttia, saa vain arkit ja tarkistuslistan ja listaa viat. Tyhjä lista = valmis.
+5. **Tuore kriitikko** (osa E): uusi agentti, joka ei näe rakentajan raporttia, vertaa kuvaa käsikirjoitukseen rivi riviltä. Valmis = joka rivi `NÄKYY`, ei yhtään `LIIKAA` tai `YLIMÄÄRÄINEN`.
    Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
