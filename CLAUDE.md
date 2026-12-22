@@ -56,6 +56,10 @@ tapahtumia. 0–7 s on alkuruutu. Jokaisessa kohtauksessa on yksi paikka, yksi t
 10. Ei tekoälykuvia; kaikki grafiikka koodilla. Ei maalausten jäljentämistä.
 11. Faktat lähteistä; epävarma merkitään. Ei keksittyjä sitaatteja.
 12. Vähän tiedostoja. Kohtaus on puhdas aikafunktio `seek(t)`.
+13. **Korjaussilmukan katto (Niko 22.12.2026 yö, 4 tunnin ja 4 miljoonan tokenin silmukan jälkeen):** ensin koko elokuva karkeana, sitten hiotaan.
+    Kohtaukselle yksi raatikierros (yksi agentti, 8–12 kuvaa) ja yksi korjauskierros; toista ei tehdä ilman Nikon lupaa. Vain paha löytö tai Nikon oma
+    sääntö pysäyttää, muut löydöt listaan loppuhiontaan. Kaksi epäonnistunutta yritystä samaan asiaan → tekoa yksinkertaistetaan. Rakentaminen
+    aliagenteille, tuottaja tarkastaa. Tilanne Nikolle joka kohtauksen jälkeen yhdellä rivillä. Tarkemmin `docs/saannot.md` F 18.
 
 ## Tiedostot (TÄMÄ ON KOKO KARTTA; Niko 7.12.2026: ei uusia tiedostoja, ei inventointia)
 Kartta on tässä, jotta kenenkään ei tarvitse luetella kansioita. **Tiedostoa, jota ei ole tässä kartassa, ei luoda.** Jos uusi pysyvä

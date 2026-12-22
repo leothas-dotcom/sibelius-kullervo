@@ -2528,3 +2528,39 @@ Kolme tuoretta tarkastajaa ilman projektin tietoja (A kädet, jalat ja esineet; 
 - **Tuottajan oma löytö:** rantalumessa oli pystysuora sauma, johon pyörän varjo katkesi (varjon rajaus kinoksen harjalla). Korjaus: moottoriin `rajaP` (varjon rajan pehmeä vasen reuna, pino.js; oletus 0 = entinen kova reuna), varjo häipyy harjalla.
 **Jätetty ennalleen perustellen:** kaukopoljin (hyväksytty pyörä) · käsivarren lyheneminen puhelinta pidellessä (käsi on katsojaa kohti) · veneen pehmeä varjo (sama valo kuin muualla) · männyn latvus kuvan reunassa · kannen leveys eri kuvissa (eri kamerat) · määränpää ei selviä K1–K2:sta yksin (kutsu ja kylän valot kertovat sen; selviää matkalla).
 **Tuottajan oma katselu:** 32 kuvaa täydessä koossa yksi kerrallaan (`runs/kortti/ilta/r6/`): istuminen penkin etureunalla, käsi puhelimessa penkillä, puhelin takin alle ilman viirua, laiturin varjo kiinni laiturissa, jalka reiässä, reiän yli ja reiän takana kädet kahvoissa, ranta ilman saumaa. Sarja annettu raati 6:lle (`runs/kortti/ilta/raati6/`).
+
+### 22.12.2026 yö – Niko: korjaussilmukan katto; laituri K1–K2 raati 6 ja lopetus
+
+**Niko (sanatarkasti), kesken raati 6:n korjausten:**
+1. "No niin, sä oot kohta 3 tuntia korjannut yhden jalan menemistä läpi tosta laudasta. Ootko nyt ihan varma?"
+2. "No niin, mites me nyt estetään tällainen niin kuin 4 tunnin korjausluuppi niin kuin jatkossa? Kulutit just 4 miljoonaa tokenia meikäläiseltä."
+
+**Tuottajan vastaus (tuottajan tulkinta ja ehdotus; Niko ei ole vielä vahvistanut):** en ollut varma. Silmukka syntyi, koska lopetusehto oli "raati löytää nolla vikaa" ja tuore raati löytää aina jotain uutta; yhtä kohtausta hiottiin ennen kuin muita oli olemassa; pienetkin löydöt korjattiin; joka kierroksella renderöitiin 30–40 kuvaa kolmelle agentille; tuottaja kirjoitti koodin itse kalliilla mallilla. Sääntö tästä eteenpäin (`CLAUDE.md` oppi 13, `docs/saannot.md` F 18, graafi W21):
+1. Ensin koko elokuva karkeana (kaikki 17 kohtausta), sitten hiotaan.
+2. Kohtaukselle yksi raatikierros (yksi agentti, 8–12 kuvaa) ja yksi korjauskierros. Toista korjauskierrosta ei tehdä ilman Nikon lupaa.
+3. Vain paha löytö tai Nikon oma sääntö pysäyttää (leijuva käsi, esine ei seuraa liikuttajaa, mahdoton rakenne, kielletty asia). Keskitason ja pienet löydöt listaan; korjataan kerralla lopuksi.
+4. Jos sama asia ei korjaannu kahdella yrityksellä, tekoa yksinkertaistetaan (toinen kuvakulma, leikkaus pois), ei hiota.
+5. Rakentaminen aliagenteille (sonnet, medium), tuottaja tarkastaa.
+6. Tilanne Nikolle jokaisen kohtauksen jälkeen yhdellä rivillä.
+
+**Raati 6 (kolme tuoretta agenttia, 32 kuvaa).** Kaikki kolme ymmärsivät tapahtumat oikein. Löydöt: 1 paha (reaktio reikään ei näkynyt), noin 10 keskitasoa, loput pieniä.
+
+**Korjattu (tuottajan katsomat kuvat `runs/kortti/ilta/r7/`, 9 täydessä koossa ja loput arkilta; raati 7:ää ei ajettu, koska silmukka katkaistiin):**
+- Reaktio: `talutus(…, { keno })` (teot.js): ylävartalo horjahtaa eteen ohjaustangon päälle ja pyörä rullaa 31 cm eteen käsien varassa; hän työntää itsensä pystyyn, astuu reiän yli ja vilkaisee reikää olkansa yli (laituri.js `hero2`: `keno`, `vilk`).
+- Reikä: lankut katkenneet eri mitalta (`REIKA_Z`), roikkuva kappale kummassakin, halkeamat, neljä irtosälettä kannella varjoineen (`reika4`).
+- Puhelin kädessä: takakansi viistosti katsojaan, ruutu häneen päin (`PUH_KIERTO` 132, keho.js). Taskuun laitto: käsi liukuu huivin hännän alle (`zE` 3,085).
+- Kädet kahvoilla: pyörä piirretään kahdessa osassa ja rigin kädet piirretään uudestaan kahvojen ympärille (`pyoraPaalle`, `piirraPyora({ z0, z1 })`, `piirraKasi`). Taluttaessa kammet eivät pyöri (`kampi` 0,2), ja renkaat pyörivät kuljetun matkan mukaan (kierros kammella = 5,57 m; ennen 2,2 m).
+- Jää: laiturin ympärillä jää on lumen peitossa, jotta laiturin, penkin, hänen ja pyörän varjot ovat ainoat tummat asiat (jään tumma raita alkoi juuri varjon reunasta ja luettiin varjoksi).
+- Kylän valot: pysyvät paikallaan maailmassa (`KYLA_X` 19); ennen ne liukuivat kameran mukana harjun mäntyjen runkojen päälle.
+- Penkki: etukehikko piirretään ennen hahmoa ja takin helma roikkuu etulaudan yli 3 cm (`HELMA`).
+- Ranta: etupaalu myös laiturin rantapäässä; vanhat tulojäljet ja hänen takanaan syntyvät uudet askeljäljet ja renkaan ura (`vanhatJaljet`, `uudetJaljet`).
+
+**Lista loppuhiontaan (ei pysäytä; korjataan kerralla, kun koko elokuva on karkeana):**
+- taskuun laitto 26,6–27,0: repun hihna näkyy käsivarren päällä; tarkista liikkeessä, ettei mikään välähdä
+- penkillä taakse nojatessa (20,1–21,0) takin helman kaari
+- kaukokäsi polvella näkyy kahtena palana (A pieni)
+- laiturin järvenpää ilman paksuutta, lumikieleke laiturin rantapäässä (B pieni)
+- veneen kinoksen varjo, istuvan miehen varjo penkin kannella (C pieni)
+- askeljäljen syntyminen jalan alle ja renkaan ura: tarkista liikkeessä
+- harju.js ja pyora.js: renkaan vaihe ja kammet samoin kuin laiturilla
+- jätetty perustellusti: esinekuvan suunta (hänen näkökulmansa), vilkaisu penkille (käsikirjoituksen epäröinti), pyörän ketju (hyväksytty piirros, ei piirretä uudestaan)

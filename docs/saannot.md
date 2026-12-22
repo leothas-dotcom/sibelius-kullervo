@@ -120,6 +120,14 @@ Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus 
 15. **Kuvatyypit:** vain käsikirjoituksen luvun 7b tyypit (maisema, sivukuva, puolikuva, kasvokuva, esinekuva, julkisivu, pihakuva, huone, ilmakuva). Rakennusta ei maalata vinoksi kuvaksi; vino seinä on oikea taso syvyydessä (`nelio`).
 16. **Oma tarkastus ennen raporttia.** Jokainen kuva avataan täydessä koossa yksi kerrallaan (ei arkkia), ja siitä kirjoitetaan yksi lause: mitä tästä näkee ihminen, joka ei tiedä suunnitelmasta mitään? Sitten viisi kysymystä: onko kättä tai jalkaa irrallaan · onko esine ilmassa · onko varjoa ilman heittäjää tai hehkua ilman lähdettä · onko jokin läpinäkyvää tai leikkautuuko jokin kuvan reunaan oudosti · tunnistaako joka esineen. Rakentaja ei kirjoita "toimii" eikä "hyvä"; hän luettelee, mitä näkyy ja mikä on vialla.
 17. **Sokea raati (Niko 22.12.2026: "näytät niitä koekuvia useammalle agentille, joiden tehtävä on katsoa, että niissä järkevyys säilyy").** Ennen kuin tuottaja hyväksyy kohtauksen, sen kuvat näytetään vähintään kolmelle tuoreelle agentille, joilla ei ole projektin tietoja. Jokainen kuvailee ensin, mitä näkee, ja luettelee sitten kaiken oudon; yhdellä on tehtävänä kädet ja esineet, yhdellä rakennukset ja perspektiivi, yhdellä valo ja varjot. Tuottaja lukee löydöt, katsoo samat kuvat itse täydessä koossa ja korjauttaa. Kierros toistetaan, kunnes löytöjä on nolla. Vasta sitten kuva näytetään Nikolle tai renderöidään elokuvaan.
+18. **Korjaussilmukan katto (Niko 22.12.2026 yö: "sä oot kohta 3 tuntia korjannut yhden jalan menemistä läpi tosta laudasta", "mites me nyt estetään tällainen 4 tunnin korjausluuppi"). Tämä kohta voittaa kohdan 17 "kunnes nolla löytöä".**
+    - Ensin koko elokuva karkeana (kaikki kohtaukset), sitten hiotaan. Yhtään kohtausta ei hiota ennen sitä.
+    - Kohtaukselle **yksi raatikierros** (yksi tuore agentti, 8–12 kuvaa: jokaisen otoksen alku, teko, seuraus) **ja yksi korjauskierros**. Toista korjauskierrosta ei tehdä ilman Nikon lupaa.
+    - **Pysäyttää vain:** paha löytö tai Nikon oma sääntö (leijuva käsi, esine ei seuraa liikuttajaa, mahdoton rakenne, kielletty asia). Keskitason ja pienet löydöt kirjataan lokin listaan ja korjataan kerralla lopuksi.
+    - Jos sama asia ei korjaannu **kahdella yrityksellä**, tekoa yksinkertaistetaan (toinen kuvakulma, leikkaus pois, pienempi teko). Ei kolmatta hiontakierrosta.
+    - Korjauksen jälkeen renderöidään ja katsotaan vain muuttuneet kuvat.
+    - Rakentaa aliagentti (sonnet, medium) speksistä; tuottaja tarkastaa eikä kirjoita kohtauskoodia itse, ellei korjaus ole muutama rivi.
+    - Jokaisen kohtauksen jälkeen Nikolle yksi rivi: mikä valmistui, mitä jäi listaan.
 
 ## G. Tiedostokartta (Nikon päätös 7.12.2026: ei uusia tiedostoja; tuottaja päättää, mitä tiedostoja on)
 **Kolme tiedostoa kertoo, mitä videossa pitää tapahtua. Agentti lukee nämä kolme ja tämän sääntötiedoston, ei muuta, ellei brief nimeä:**
