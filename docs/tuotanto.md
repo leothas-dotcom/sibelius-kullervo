@@ -2691,3 +2691,5 @@ Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuv
 **Tuottajan vastaus:** kyllä. Noin neljä tuntia meni kohtauksiin 1–2 ja kaksi tuntia kohtausten 3–17 korjauskierrokseen, josta talon osuus meni hukkaan. Kuuden tunnin jälkeen näyttökelpoisia on 2 kohtausta 17:stä. Suunnitelma olisi pitänyt tehdä ennen ensimmäistä kuvaa: ensin se, mistä moni kohtaus riippuu (talo on kuudessa kohtauksessa, 37 % elokuvasta), sitten kaikki 17 karkeasti aikarajalla per kohtaus, vasta sitten hionta. Tein päinvastoin.
 
 **Työjärjestys tästä eteenpäin (raportti Nikolle joka vaiheen jälkeen, vaihe enintään noin 300 000 sonnet-tokenia):** 1) talon 3D-malli ja neljä koekuvaa, Niko näkee ne ennen muuta rakentamista; 2) K12–K17 uudelle talolle, kaksi kohtausta per rakentaja, yksi kierros; 3) sama talo kaukokuviin, ilmakuvaan ja kutsuun; 4) K3–K10 täydessä koossa, korjataan vain se, mikä näyttää väärältä; 5) koko elokuva karkeana videona.
+
+**Niko 23.12.2026 (sanatarkasti):** "Elikkä nyt tasan tarkkaan joka vitun ikinen kohtaus tulee nyt kuntoon."
