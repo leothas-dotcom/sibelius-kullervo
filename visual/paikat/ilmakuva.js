@@ -46,7 +46,6 @@ const METSA = (() => {
     [-10.9, -7.0, 2.4, 4], [-9.9, -8.3, 3.2, 1], [-12.0, -8.6, 2.0, 6], [8.9, -8.6, 2.9, 3], [10.5, -7.7, 2.2, 7], [12.0, -9.0, 3.3, 2], [19.2, -7.6, 2.6, 5], [13.6, -8.8, 2.3, 1]]) lisaa(x, z, h, s);
   return out;
 })();
-const AITA = Array.from({ length: 11 }, (_, i) => ({ x: 13.35 + 0.63 * i + 0.14 * (hash1(i * 3) - 0.5), z: -0.45 + 0.25 * (hash1(i * 5 + 1) - 0.5), h: 2.15 + 0.95 * hash1(i * 7 + 2), s: 1 + (i % 7) }));
 
 const kuusiKuva = (s) => kuva('ilma_kuusi' + s, 420, 660, (c, w, H) => {
   palikka('kuusi', c, { x: w / 2, y: H * 0.985, h: H * 0.95, siemen: s + 2, vari: '#1A3150', valoVari: '#7E9BD0', leveys: 0.60, valo: 0.02 }, { kohti: [-0.6, -0.8] });
@@ -91,7 +90,7 @@ function maaKuva(c, w, h) {
   const o = new OffscreenCanvas(w, h), m = o.getContext('2d'); m.fillStyle = '#000';
   const P = ([x, y, z]) => [X(x + y * KUU[0]), Z(z + y * KUU[1])];
   const muoto = (ps) => { m.beginPath(); ps.forEach((p, i) => { const [a, b] = P(p); i ? m.lineTo(a, b) : m.moveTo(a, b); }); m.closePath(); m.fill(); };
-  for (const q of [...METSA, ...AITA.filter((a) => a.x < 14.5)]) { const vas = [], oik = [], n = 5; for (let i = 0; i < n; i++) { const u = i / n, y = q.h * (0.08 + 0.92 * u), r = q.h * 0.27 * (1 - u) + 0.08; vas.push([q.x - r * 0.45, y, q.z - r * 0.9], [q.x - r * 0.12, y + q.h * 0.14, q.z - r * 0.25]); oik.push([q.x + r * 0.45, y, q.z + r * 0.9], [q.x + r * 0.12, y + q.h * 0.14, q.z + r * 0.25]); } muoto([[q.x, 0, q.z], ...vas, [q.x, q.h, q.z], ...oik.reverse()]); }
+  for (const q of METSA) { const vas = [], oik = [], n = 5; for (let i = 0; i < n; i++) { const u = i / n, y = q.h * (0.08 + 0.92 * u), r = q.h * 0.27 * (1 - u) + 0.08; vas.push([q.x - r * 0.45, y, q.z - r * 0.9], [q.x - r * 0.12, y + q.h * 0.14, q.z - r * 0.25]); oik.push([q.x + r * 0.45, y, q.z + r * 0.9], [q.x + r * 0.12, y + q.h * 0.14, q.z + r * 0.25]); } muoto([[q.x, 0, q.z], ...vas, [q.x, q.h, q.z], ...oik.reverse()]); }
   // talon varjo: seinien ja katon kärkien kupera peite
   const kar = []; for (const z of [-3, 3]) kar.push([0, 0, z], [7.2, 0, z], [-0.35, SK - 0.1, z], [7.55, SK - 0.1, z], [3.6, HY, z]);
   const kupera = (ps) => { const q = ps.map((p) => [p[0] + p[1] * KUU[0], p[2] + p[1] * KUU[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), r = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]), puoli = (l) => { const s = []; for (const p of l) { while (s.length > 1 && r(s[s.length - 2], s[s.length - 1], p) <= 0) s.pop(); s.push(p); } s.pop(); return s; }; muoto([...puoli(q), ...puoli([...q].reverse())].map(([x, z]) => [x, 0, z])); };
@@ -197,25 +196,24 @@ function portti() {
   for (const [z0, z1] of [[-9.6, -1.6], [1.6, 8.4]]) { for (let z = z0; z <= z1 + 0.01; z += 0.42) out.push({ l: 'kuva', kuva: pikku, x: -9.5, y: 0, z, w: 0.16, h: 0.98, omavalo: 0.08 }); out.push(nelio('ri', rima, [[-9.49, 0.55, z0], [-9.49, 0.55, z1], [-9.49, 0.70, z0], [-9.49, 0.70, z1]], [1, 0, 0], [1, 1, 1], (z0 + z1) / 2 + 0.01, 0.1)); }
   return out;
 }
-const ihmiset = [[14.35, -0.25, 1.72, 0], [15.45, -0.40, 1.55, 1], [16.45, -0.30, 1.10, 2], [17.45, -0.40, 1.80, 3], [18.75, -0.25, 1.66, 1]];
+const ihmiset = [[14.5, 2.8, 1.72, 0], [15.15, 2.05, 1.60, 1], [15.95, 1.65, 1.82, 2], [17.2, 1.6, 1.55, 0], [17.9, 2.2, 1.85, 1], [18.8, 2.9, 1.66, 2]];   // x, z, pituus, käsien muunnos: sama puolikaari kuin paikat/talo.js:ssä
 // ihmisten varjot lumella: jaloista poispäin nuotiosta; leveys kasvaa etäisyyden myötä (pistemäinen valo)
 function varjoIhmiset(tr, lep) {
   return { l: 'maa', z: 700, mk: [0.02, 0, 0, 0], rect: [8, -9, 26, 6], verkko: [1, 1], sumuK: 0, kuva: elava('ilma_varjot', 1200, 1000, Math.round(tr * 30), (c, w, h) => {
     const X = (x) => (x - 8) / 18 * w, Z = (z) => h - (z + 9) / 15 * h;
     c.filter = 'blur(2px)';
-    ihmiset.forEach(([x0, z0, H, m], i) => {
-      const x = x0 + 0.10 * Math.sin(tr * (0.9 + 0.17 * i) + i * 2.1), z = z0 + 0.06 * Math.sin(tr * 0.7 + i), dx = x - NUOTIO[0], dz = z - NUOTIO[1], d = Math.hypot(dx, dz), ux = dx / d, uz = dz / d, L = H * 2.75 * (1.0 + 0.35 * (1 - lep));
+    ihmiset.forEach(([x0, z0, H], i) => {
+      const x = x0, z = z0, dx = x - NUOTIO[0], dz = z - NUOTIO[1], d = Math.hypot(dx, dz), ux = dx / d, uz = dz / d, L = H * 2.75 * (1.0 + 0.35 * (1 - lep));
       // s = korkeus 0..1 jaloista päälakeen, l = sivumitta metreinä hänen omassa koossaan
       const P = (s, l) => { const lev = (1.15 + 0.45 * s) * H / 1.7; return [X(x + ux * s * L - uz * l * lev), Z(z + uz * s * L + ux * l * lev)]; };
       const kuvio = (ps) => { c.beginPath(); ps.forEach(([s, l], j) => { const [a, b] = P(s, l); j ? c.lineTo(a, b) : c.moveTo(a, b); }); c.closePath(); c.fill(); };
       c.fillStyle = 'rgba(20,16,52,0.92)';
-      const haa = 0.025 * Math.sin(tr * 1.3 + i), k = m === 2 ? 1.0 : 1.0;
+      const haa = 0.025 * Math.sin(tr * 1.3 + i), k = 1;
       for (const q of [-1, 1]) kuvio([[0, q * 0.27], [0, q * 0.09], [0.22, q * 0.08], [0.47, q * 0.01], [0.47, q * 0.20], [0.22, q * 0.22]]);
       kuvio([[0.45, -0.21 * k], [0.55, -0.17], [0.68, -0.22], [0.76, -0.28 + haa], [0.805, -0.20 + haa], [0.82, -0.07 + haa], [0.85, -0.06 + haa], [0.85, 0.06 + haa], [0.82, 0.07 + haa], [0.805, 0.20 + haa], [0.76, 0.28 + haa], [0.68, 0.22], [0.55, 0.17], [0.45, 0.21]]);
-      for (const q of [-1, 1]) if (m === 3 && q > 0) kuvio([[0.77, 0.24], [0.66, 0.50], [0.90, 0.56 + haa], [0.99, 0.46 + haa], [0.93, 0.40 + haa], [0.86, 0.45], [0.70, 0.40], [0.73, 0.22]]); else kuvio([[0.77, q * 0.24], [0.62, q * 0.40], [0.43, q * 0.43], [0.42, q * 0.33], [0.60, q * 0.31], [0.72, q * 0.20]]);
+      for (const q of [-1, 1]) kuvio([[0.77, q * 0.24], [0.62, q * 0.40], [0.43, q * 0.43], [0.42, q * 0.33], [0.60, q * 0.31], [0.72, q * 0.20]]);
       const [a, b] = P(0.915, haa * 1.4), [a2, b2] = P(1.0, haa * 1.4), lev = (1.15 + 0.45 * 0.92) * H / 1.7;
       c.beginPath(); c.ellipse(a, b, Math.hypot(a2 - a, b2 - b), 0.15 * lev * w / 18, Math.atan2(b2 - b, a2 - a), 0, 2 * PI); c.fill();
-      if (m === 1) { const [p, q] = P(1.045, haa * 1.4); c.beginPath(); c.arc(p, q, 0.09 * w / 18, 0, 2 * PI); c.fill(); }
     });
     c.filter = 'none';
   }) };
@@ -230,7 +228,7 @@ function takaranta(t, tr, lep, syty) {
   for (let i = 0; i < 22; i++) { const p = 1.5 + hash1(i * 3), u = ((t / p + hash1(i * 7)) % 1); out.push({ l: 'kehra', x: fx + (hash1(i * 5) - 0.5) * 1.4 + 0.9 * u, y: 1.0 + 3.2 * u, z: fz - 0.2, r: 0.075, v: [2.6, 1.4, 0.4, (1 - u) * 0.9], pot: 0.8 }); }
   // kolme kipinäpurkausta (laajennus_trioli)
   for (let j = 0; j < 3; j++) { const d = tr - aika('laajennus_trioli') - 0.45 * j; if (d < 0 || d > 1.4) continue; for (let i = 0; i < 34; i++) { const a = PI * (0.18 + 0.64 * hash1(i * 3 + j * 101)), v0 = 3.0 + 3.6 * hash1(i * 5 + j * 57), x = fx + Math.cos(a) * v0 * d * 0.7, y = 1.3 + Math.sin(a) * v0 * d - 2.6 * d * d; out.push({ l: 'kehra', x, y: Math.max(0.1, y), z: fz - 0.25, r: 0.13, v: [3.0, 1.8, 0.55, Math.max(0, 1 - d / 1.4)], pot: 0.8 }); } out.push({ l: 'kehra', x: fx, y: 1.3, z: fz - 0.26, r: 2.4, v: [1.0, 0.55, 0.18, 0.55 * Math.exp(-d / 0.18)], pot: 2 }); }
-  for (const q of AITA) out.push(kuusi(q));
+  ihmiset.forEach(([x, z, h, m], i) => out.push(I.juhlija('ilma' + i, x, z, { h, m, suunta: x < fx ? 1 : -1 })));
   // penkki ja höyryävät mukit polun vieressä
   out.push({ l: 'kuva', kuva: kuva('ilma_penkki', 640, 230, (c, w, h) => { c.fillStyle = '#5B3C3A'; c.fillRect(w * 0.08, h * 0.42, w * 0.06, h * 0.58); c.fillRect(w * 0.86, h * 0.42, w * 0.06, h * 0.58); c.fillStyle = '#9A6E58'; c.fillRect(0, h * 0.34, w, h * 0.16); c.fillStyle = '#EAF1FF'; c.fillRect(0, h * 0.30, w * 0.12, h * 0.07); for (const [x, q] of [[0.18, '#F2ECE0'], [0.34, '#5F7BB8'], [0.66, '#D9B467'], [0.80, '#C24A3E']]) { c.fillStyle = q; c.beginPath(); c.roundRect(w * x, h * 0.05, w * 0.075, h * 0.30, 6); c.fill(); } }), x: 11.55, y: 0, z: 0.35, w: 1.7, h: 0.62, omavalo: 0.12 });
   for (const x of [11.05, 11.33, 11.87, 12.1]) out.push(I.savu([x, 0.62, 0.35], t, Math.floor(t / 2.1) * 2.1 - 2.1, { kesto: 2.6, r: 0.05, k: 0.26, nousu: 0.3 }));

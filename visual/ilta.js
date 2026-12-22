@@ -162,6 +162,14 @@ export function kullervo(nimi, tr, o) {   // o: {x, y, z, asento, suunta 1|-1, t
   const G = (p) => [o.x + su * p[0] * s / 7.5, o.y + p[1] * s / 7.5, o.z], otsa = [q.suu[0] + 0.66 * q.hu[0] + 0.16 * q.hf[0], q.suu[1] + 0.66 * q.hu[1] + 0.16 * q.hf[1]];
   return { tasot, suu: P(q.suuKuva), E: P(q.otteet?.E), T: P(q.otteet?.T), otsa: G(otsa), katse: Math.atan2(q.hf[1], su * q.hf[0]), nilkka: G(q.AE), rig: q, G, pm };
 }
+// JUHLIJA: musta siluetti rigistä, jalat maassa (y = 0). o: {h pituus m, suunta 1|-1, asento, m 0..2 käsivarsien muunnos, alfa}. Sama kuva kelpaa heittovarjoon.
+const SEIS = { ...ASENNOT.tuulessa, tuuliEdesta: 0, kE: 0.35, kT: 0.35, jE: [0.30, 0.28, 0], jT: [-0.34, 0.28, 0], ly: 4.03, s1: 0, s2: 3, kaula: 6, paa: 0, helmaTuuli: 0.6 };
+const JKADET = [{}, { vE: [-14, 16, 6], vT: [10, 12, 4] }, { vE: [6, 28, 6], vT: [-8, 22, 4], paa: 4 }];
+export function juhlija(nimi, x, z, o = {}) {
+  const H = o.h ?? 1.72, su = o.suunta ?? 1, W = 520, Hk = 1000, kork = 940, jalat = 996, h = H * Hk / kork;
+  const k = kuva('juhlija_' + nimi, W, Hk, (c) => { piirraKeho(c, { x: W / 2, y: jalat, korkeus: kork, asento: { ...(o.asento || SEIS), ...JKADET[o.m ?? 0] }, suunta: su, siluetti: '#05060B', reppu: false, maa: false, talvi: 0 }); });
+  return { l: 'kuva', kuva: k, x, y: 0, z, w: h * W / Hk, h, alfa: o.alfa, sumuK: 0, omavalo: 0 };
+}
 // ASU: matkan jäljet hänessä. o.kuura 0..1 (lumi ja kuura yläpinnoilla: tukka, hartiat, reppu, polvet), o.marka 0..1 (lähijalan sukka ja lahje tummuvat), o.jaassa 0..1 (sama jalka valkoisessa kuurassa),
 // o.lamppu 0..1 (otsalamppu päässä; 0.001 = päässä mutta pimeä)
 function asu(c, HK, q, o, X0, Y0, H, su, tr) {
