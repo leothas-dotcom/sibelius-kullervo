@@ -2693,3 +2693,18 @@ Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuv
 **Työjärjestys tästä eteenpäin (raportti Nikolle joka vaiheen jälkeen, vaihe enintään noin 300 000 sonnet-tokenia):** 1) talon 3D-malli ja neljä koekuvaa, Niko näkee ne ennen muuta rakentamista; 2) K12–K17 uudelle talolle, kaksi kohtausta per rakentaja, yksi kierros; 3) sama talo kaukokuviin, ilmakuvaan ja kutsuun; 4) K3–K10 täydessä koossa, korjataan vain se, mikä näyttää väärältä; 5) koko elokuva karkeana videona.
 
 **Niko 23.12.2026 (sanatarkasti):** "Elikkä nyt tasan tarkkaan joka vitun ikinen kohtaus tulee nyt kuntoon."
+
+**Niko 23.12.2026 (sanatarkasti):** "suunnittelet sen nyt niin, että se tässä nyt yön aikana tulee valmiiksi."
+
+**Yön suunnitelma (tuottaja):**
+| vaihe | mitä | valmis, kun | jos ei onnistu |
+|---|---|---|---|
+| 1 | talo yhtenä 3D-mallina + neljä koekuvaa; käsikirjoitus K12–K17 ilman sisäkuvia | tuottaja on katsonut koekuvat täydessä koossa: pystyreunat pystyssä, yksi pakopiste per seinä, sama julkisivu kuin kutsussa | yksi korjaus; sen jälkeen varasuunnitelma: talo vain suoraan edestä (julkisivu kuvan suuntaisena), hän ovella selin |
+| 2 | K12–K17 otokset uudelle talolle, kaksi kohtausta per rakentaja peräkkäin | joka otos katsottu täydessä koossa | otos yksinkertaistetaan: laajempi kuva tai leikkaus |
+| 3 | sama talo kaukokuviin (K11–K12), ilmakuvaan ja kutsuun | talo on sama joka kuvassa | kaukokuvaan jää nykyinen julkisivupiirros |
+| 4 | K1–K11 täydessä koossa (tuottaja), viat listaan; yksi rakentaja per tiedosto yhtä aikaa, yksi kierros | joka otos katsottu täydessä koossa korjauksen jälkeen | vika jää listaan, jos se ei ole paha |
+| 5 | riippumaton tarkastus: yksi tuore agentti per kohtaus lopullisista kuvista | raportit luettu | – |
+| 6 | viimeinen korjauskierros vain pahoille löydöille ja Nikon säännöille | katsottu | kirjataan auki jääneeksi |
+| 7 | koko elokuva videona musiikin kanssa, loki, commit | video olemassa | – |
+
+Säännöt: yksi rakennuskierros ja enintään yksi korjauskierros per vaihe ja tiedosto; tuottaja ei sano mistään "kunnossa" katsomatta sitä täydessä koossa; Nikolle rivi joka vaiheen jälkeen. Arvio: noin 4 miljoonaa sonnet-tokenia ja neljä tuntia, jos mikään vaihe ei kaadu.
