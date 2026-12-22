@@ -33,10 +33,14 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | V7 | ydin | Nikon sanat ovat suunta, eivät rakennusaine. Kuvaa ei tehdä kirjaimellisesti siitä sanasta, jonka hän sanoi. | koskee:K2, koskee:K3, koskee:V17 | tuotanto.md#täysin kirjaimellisesti |
 | V17 | ydin | **Tilanne on arkijärjellä uskottava ja ymmärrettävä heti ilman selitystä.** Ei outoja asetelmia eikä yhtä esinettä venytettynä koko elokuvaksi. | koskee:R1 | tuotanto.md#Vene ei mahdu bussiin |
 | V18 | ydin | **Tyylikäs:** efektit eivät ole liikaa eivätkä liian vähän. Sama teema ei tule naamalle joka hetki; katsojaa ei aliarvioida. | koskee:V7 | tuotanto.md#mä käytän koko ajan sanaa niin kuin tyylikäs |
-| V19 | ydin | Jokainen maisema esittelee yhden kauniin asian Suomesta. Tiettyihin maisemiin palataan niin kuin teemat palaavat, ja katsoja tunnistaa ne. | koskee:S9, koskee:S10, koskee:S12 | tuotanto.md#joku kaunis asia, mitä me halutaan esitellä Suomen maasta |
+| V19 | ydin | Jokainen maisema esittelee yhden kauniin asian Suomesta. Tiettyihin maisemiin palataan niin kuin teemat palaavat, ja katsoja tunnistaa ne. | koskee:S1, koskee:S10, koskee:S12 | tuotanto.md#joku kaunis asia, mitä me halutaan esitellä Suomen maasta |
 | V20 | ydin | Hienovarainen yhdistävä lanka joka kohtauksessa: modernin miehen asema, Kalevalan ajan ihminen nykymaailmassa. Hoksattava, ei osoitettu. Ei esine. | johtuu:T4, koskee:L2 | tuotanto.md#hoksauselementti |
 | V21 | ydin | Hitaita maisemakohtia, joissa Kullervo ei ole kuvassa ja maisemassa tapahtuu jotain. | koskee:V6 | tuotanto.md#hitaampiakin kohtauksia |
 | V22 | voimassa | Eloa maisemiin: veden kimallus, valo puissa, usva metsässä musiikin mukana. Hyvin tehtynä. | koskee:I6 | tuotanto.md#veden kimallusta |
+| V23 | ydin | **Tarinassa on alku (mitä tavoitellaan, mitä on pelissä), keskikohta (haaste, jota hän yrittää voittaa) ja loppu (saa tai ei saa, ja se näkyy tunteena).** Jokaisella teolla on syy. Kohtaukset liittyvät toisiinsa. | johtuu:V2 | tuotanto.md#tarinassa on alku, keskikohta ja loppu |
+| V24 | ydin | **Juoni on musiikki:** tarinan käänteet ovat musiikin muodon käänteet, herkkä ja vahva samoissa paikoissa. | johtuu:V5 | tuotanto.md#sen juonen pitää olla se musiikki |
+| V25 | ydin | Tarinankerronnan periaatteet valitaan osalle 1/5: esittele sankari ja panokset, ratkaise osan oma kysymys, jätä suurempi auki. | johtuu:T2 | tuotanto.md#tämmöiselle osalle 1/5 |
+| V26 | ydin | Kuunteluoppaassa on vain se, mitä kuulee: rytmin ja soitinnuksen vaihdot, iskut, paisutukset, tunnelma. Kohdat ankkureina, sekunnit datassa levytyksittäin. Ei käsikirjoituksen asiaa. | koskee:F2 | tuotanto.md#mitä siellä kuuluu milläkin hetkellä |
 | V8 | voimassa | Muutokset dynamiikassa, sävellajissa, rytmissä ja soittimissa näkyvät kuvassa. Tärkeimmät: lautaset, triangeli, pizzicatot, jousten linjat, huippu 7:48. | koskee:M10 | tuotanto.md#kaikki tämän graafin muutokset |
 | V9 | voimassa | Musiikin soitinkartta (10 kanavaa) näkyy koko ajan jollain tavalla kuvassa. | koskee:F7, koskee:V5 | tuotanto.md#P75 |
 | V10 | voimassa | Siirtymät ovat selviä: katsoja tietää, mistä mennään minne. Leikkaus osuu musiikin taitteeseen. | koskee:M10 | tuotanto.md#pitää panostaa siirtymiin |
@@ -55,7 +59,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | E3 | ydin | Ei postikortteja, lasipalloja, lumisadepalloja eikä hilettä. | johtuu:K3, johtuu:K4, johtuu:K5, sanat:postikort/lasikuul/lumisadepal/hile/joulupuk | tuotanto.md#lumipallo ei kanna |
 | E4 | ydin | Ei paluuta pimeään tai tyhjään kotitaloon, eikä kynttilöitä ikkunassa. | johtuu:K3, sanat:kotitalo/kynttil | tuotanto.md#kun koti on pimeä |
 | E5 | ydin | Ei tekstiä kuvassa muualla kuin alkuruudussa: "Jean Sibelius · Kullervo op. 7 · I". Ei kaiverruksia. | koskee:M0, sanat:kaiverr | tuotanto.md#EI MITÄÄN KAIVERRUKSIA |
-| E14 | ydin | **Ei lisähahmoja.** Muita ihmisiä ei näy, ei edes kaukana. | koskee:E2, koskee:L2 | tuotanto.md#lisähahmojen tekemistä |
+| E14 | ydin | **Ei lisähahmoja.** Muita ihmisiä ei näy, ei edes kaukana. | koskee:E2 | tuotanto.md#lisähahmojen tekemistä |
 | E6 | voimassa | Ei natsitervehdystä eikä hakaristiä muistuttavia käsien asentoja. | koskee:R2 | saannot.md#19b |
 | E7 | voimassa | Punaista ei käytetä ennen huippua 11:13. | koskee:M17, koskee:P7 | tuotanto.md#säästetty |
 | E8 | voimassa | Ei tekoälykuvia, ladattuja kuvia tai fontteja. Ei maalausten jäljentämistä. | koskee:R7 | saannot.md#Ei tekoälykuvia |
@@ -92,7 +96,10 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K8 | hylätty | Vene (v9): mies vetää perittyä venettä köydellä maata pitkin. Outo asetelma, jota pitää selittää; taas yksi esine venytettynä koko elokuvaksi. | johtuu:V17 | tuotanto.md#Vene ei mahdu bussiin |
 | K10 | ydin | **Hyväksytty (Niko 22.12.): Kullervo etsii paikkaansa.** Nuori mies kulkee Suomen läpi; joka paikassa hän yrittää, hänen voimansa pilaa sen, ja hän joutuu lähtemään. Runko "sopii mulle". | johtuu:P2, johtuu:P1, johtuu:T2, johtuu:V17 | tuotanto.md#On, kirjoita käsis |
 | L1 | hylätty | Lanka "valo, jonka luona ei ole ketään": muutin taas Nikon ajatuksen yhdeksi esineeksi. | johtuu:V7 | tuotanto.md#ei valo |
-| L2 | ydin | **Yhdistävä lanka (Nikon sanat): mikä on ihmisen rooli vuonna 2027 ja mikä se oli Kalevalan aikana.** Joka kohtauksessa Kullervo tekee sen, mikä olisi silloin ollut oikein ja on nyt väärin, liikaa tai turhaa. Lanka on teoissa, ei esineessä. | johtuu:V20, johtuu:T4, koskee:K10 | tuotanto.md#mikä on ihmisen rooli vuonna 2027 |
+| L2 | ydin | **Yhdistävä lanka (Nikon sanat): miten Kullervo pärjäisi vuonna 2027.** Ihminen on sama, hänen pitää yhä uskaltaa, osata ja tehdä. Maailma on muuttunut. Se kirjoitetaan tapahtumiin (puhelin, tekoäly: uhat ja mahdollisuudet), ei vain asentoihin. | johtuu:V20, johtuu:T4 | tuotanto.md#elinympäristö on muuttunut |
+| K11 | hylätty | Käsikirjoitus v11 (ihmisen rooli silloin ja nyt, röykkiö, sulka ja kivi): väärä tulkinta, ei juonta. | johtuu:L2 | tuotanto.md#Sulla on väärä tulkinta tuosta asiasta |
+| K12 | hylätty | Käsikirjoitus v12 "Kuvajainen": peilikuva ystävänä, vedenpinta musiikkina. Ei päämäärää, kohtaukset eivät liittyneet toisiinsa. | johtuu:V23 | tuotanto.md#Mistä sä nyt keksit sille jonkun ystävän |
+| K13 | avoin | **Käsikirjoitus v13 "Kullervo etsii kotiaan":** hän kysyy puhelimelta, mistä hän tulee, saa kuvan kodista ja lähtee etsimään sitä; on kerran perillä (E-duuri, joutsenet) eikä huomaa; perillä ei ole mitään; valitsee lopussa linnun. | johtuu:V23, johtuu:L2, johtuu:P2 | kasikirjoitus.md#Tarina yhdellä lauseella |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -169,31 +176,30 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | W7 | voimassa | Nikon sanat kirjataan lokiin sanatarkasti ja lisätään tänne solmuksi samalla kertaa. | koskee:F6 | tuotanto.md#knowledge graph |
 
 ## Kohtaukset
-Käsikirjoitus v11.
+Käsikirjoitus v13 (tarina, odottaa Nikoa). Ajat ovat nykyisen levytyksen.
 
 | id | tila | tieto | suhteet | lähde |
 |---|---|---|---|---|
-| S0 | avoin | [0:00–0:07] Alkuruutu: tumma järvi ja teoksen nimi. | soi:M0, nayttaa:H9 | kasikirjoitus.md#**0 · Alkuruutu |
-| S1 | avoin | [0:07–1:29] Harju: pyöräilee iloisena, polkee niin kovaa että ketju katkeaa. | soi:M1, soi:M2, nayttaa:H0 | kasikirjoitus.md#**1 · Harju |
-| S2 | avoin | [1:29–1:55] Ranta: laulaa itsekseen; vastarannan nuotio hiipuu; saa idean viedä puita. | soi:M3, nayttaa:H3, nayttaa:H4, johtuu:S1 | kasikirjoitus.md#**2 · Ranta |
-| S3 | avoin | [1:55–2:42] Halot: lastaa veneen ja soutaa täysillä; airo ja vene hajoavat; tuli sammuu. | soi:M4, nayttaa:H2, nayttaa:H6, johtuu:S2, johtuu:P1 | kasikirjoitus.md#**3 · Halot |
-| S4 | avoin | [2:42–3:45] Kiviröykkiö: nostaa suurimman kiven ja huutaa; röykkiö sortuu, sumu eksyttää. | soi:M5, soi:M6, nayttaa:H5, johtuu:S3 | kasikirjoitus.md#**4 · Kiviröykkiö |
-| S5 | avoin | [3:45–5:02] Jäljet: seuraa jalanjälkiä, jotka ovat hänen omiaan; juoksee valoa kohti, pitkospuut katkeavat. | soi:M7, nayttaa:H3, johtuu:S4 | kasikirjoitus.md#**5 · Jäljet |
-| S6 | avoin | [5:02–5:29] Pysäkki: hakkaa lähtevän bussin kylkeä; se hidastaa jo, ikkuna särkyy, bussi kiihdyttää pois. | soi:M8, nayttaa:H7, johtuu:S5, johtuu:P4 | kasikirjoitus.md#**6 · Pysäkki |
-| S7 | avoin | [5:29–6:28] Joutsenet: hetken yksi niistä, juoksee sekaan ja ajaa ne pois. | soi:M9, nayttaa:H3, johtuu:S6, johtuu:P3 | kasikirjoitus.md#**7 · Joutsenet |
-| S8 | avoin | [6:28–7:18] Ensilumi: maisema, sulka kämmenellä, puristaa sen rikki; talvi tulee. Ainoa hetki, jolloin hänellä ei ole roolia eikä mikään hajoa. | soi:M11, soi:M12, nayttaa:H0, johtuu:S7 | kasikirjoitus.md#**8 · Ensilumi |
-| S9 | avoin | [7:18–8:04] Harju talvella: sama kuva, kahlaa, katkaisee ladun, potkaisee pyörän jäälle; vastarannalla tuli. | soi:M13, nayttaa:H5, lunastaa:S1, johtuu:S8, johtuu:P5 | kasikirjoitus.md#**9 · Harju talvella |
-| S10 | avoin | [8:04–8:57] Jää: seuraa viitoitettua jäätietä melkein perille, oikaisee ja juoksee. | soi:M14, nayttaa:H4, lunastaa:S2, johtuu:S9 | kasikirjoitus.md#**10 · Jää |
-| S11 | avoin | [8:57–9:33] Railo: jää repeää, hän hyppää, mutta ei pääse yli; tuli sammuu. | soi:M15, nayttaa:H2, lunastaa:S3, johtuu:S10 | kasikirjoitus.md#**11 · Railo |
-| S12 | avoin | [9:33–10:15] Röykkiö uudestaan: rakentaa suuremman, ja se pysyy; huuto. | soi:M15, nayttaa:H6, lunastaa:S4, johtuu:S11, johtuu:P9 | kasikirjoitus.md#**12 · Röykkiö uudestaan |
-| S13 | avoin | [10:15–11:13] Odotus: juoksee liikkuvaa valoa vastaan, se kääntyy pois; kivi putoaa. | soi:M16, nayttaa:H3, johtuu:S12 | kasikirjoitus.md#**13 · Odotus |
-| S14 | avoin | [11:13–12:02] Punainen: hajottaa itse ainoan, joka kesti; punainen taivas vaihtuu vihreäksi. | soi:M17, soi:M18, nayttaa:H7, lunastaa:S12, johtuu:S13, johtuu:P7 | kasikirjoitus.md#**14 · Punainen |
-| S15 | avoin | [12:02–12:54] Kivi: puristaa kiven, se kestää; astuu ladun yli; hänen jälkensä ja suora latu. Kysymys jää auki. | soi:M19, nayttaa:H0, lunastaa:S8, johtuu:S14 | kasikirjoitus.md#**15 · Kivi |
+| S0 | avoin | [0:00–0:07] Alkuruutu: teoksen nimi. | soi:M0 | kasikirjoitus.md#Mitä musiikissa tapahtuu |
+| S1 | avoin | [0:07–1:29] Harju: iloinen ajo, on ajaa joutsenen poikasen yli, kantaa sen omiensa luo, jää yksin. | soi:M1, soi:M2, nayttaa:H0 | kasikirjoitus.md#1. Harju. |
+| S2 | avoin | [1:29–1:59] Ranta: laulaa yksin, kysyy puhelimelta, mistä hän tulee; hiljaisuus. | soi:M3, nayttaa:H3, nayttaa:H4, johtuu:S1 | kasikirjoitus.md#2. Ranta. |
+| S3 | avoin | [1:59–2:42] Vastaus: kuva kodista ja piste; riemu; soutaa veneen hajalle. | soi:M4, nayttaa:H2, johtuu:S2, johtuu:P1 | kasikirjoitus.md#3. Vastaus. |
+| S4 | avoin | [2:42–3:45] Tunturi: huutaa; kuva katoaa; valitsee pisteen, ei tietä. | soi:M5, soi:M6, nayttaa:H5, johtuu:S3 | kasikirjoitus.md#4. Tunturi. |
+| S5 | avoin | [3:45–5:02] Suo: puhelin auttaa, sitten johtaa harhaan; hän uskoo ruutua, ei jalkaansa. | soi:M7, nayttaa:H5, johtuu:S4 | kasikirjoitus.md#5. Suo. |
+| S6 | avoin | [5:02–5:29] Pysäkki: kuva muuttuu hänen kaipauksensa mukaan; syksy ja bussit menevät ohi. | soi:M8, johtuu:S5, johtuu:P4 | kasikirjoitus.md#6. Pysäkki. |
+| S7 | avoin | [5:29–6:28] Joutsenet: juoksee parven alla; ruutu sammuu; parvi laskeutuu hänen ympärilleen. | soi:M9, johtuu:S6, johtuu:P3 | kasikirjoitus.md#7. Joutsenet. |
+| S8 | avoin | [6:28–6:55] Ensilumi: nuori joutsen tulee hänen luokseen; hän on perillä eikä tiedä sitä. | soi:M11, nayttaa:H0, johtuu:S7 | kasikirjoitus.md#8. Ensilumi. |
+| S9 | avoin | [6:55–7:18] Valinta: lämmittää puhelimen henkiin, käskee linnun odottaa ja lähtee. | soi:M12, johtuu:S8 | kasikirjoitus.md#9. Valinta. |
+| S10 | avoin | [7:18–8:04] Harju talvella: sama paikka, hän ei tunnista sitä; myrsky. | soi:M13, nayttaa:H5, lunastaa:S1, johtuu:S9, johtuu:P5 | kasikirjoitus.md#10. Harju talvella. |
+| S11 | avoin | [8:04–10:15] Viimeinen matka: laulaa ruudulle, juoksee järven yli, ohittaa linnun; pisteet koskettavat. | soi:M14, soi:M15, nayttaa:H4, lunastaa:S2, johtuu:S10 | kasikirjoitus.md#11. Viimeinen matka. |
+| S12 | avoin | [10:15–11:13] Perillä: ei mitään; talo on vain ruudulla; sama järvi; piste siirtyy. | soi:M16, nayttaa:H3, lunastaa:S8, johtuu:S11 | kasikirjoitus.md#12. Perillä. |
+| S13 | avoin | [11:13–12:02] Viha: punainen taivas, hakkaa jäätä, halkeamat juoksevat lintua kohti; vihreä, hetken rauha. | soi:M17, soi:M18, nayttaa:H7, johtuu:S12, johtuu:P7, johtuu:P9 | kasikirjoitus.md#13. Viha. |
+| S14 | avoin | [12:02–12:54] Lintu: puhelimen viimeinen valo näyttää linnun; hän valitsee sen; emme tiedä, elääkö se. | soi:M19, nayttaa:H0, lunastaa:S9, johtuu:S13 | kasikirjoitus.md#14. Lintu. |
 
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---|---|---|
-| F1 | ydin | `docs/kasikirjoitus.md`: v11 "Kullervo etsii paikkaansa", koko 12:54 kohtauksittain cueineen (luonnos). | koskee:K10 | kasikirjoitus.md#v11 |
+| F1 | ydin | `docs/kasikirjoitus.md`: v13 "Kullervo etsii kotiaan", tarina (odottaa Nikoa). Cuet liitetään kuunteluoppaasta hyväksynnän jälkeen. | koskee:K13 | kasikirjoitus.md#v13 |
 | F2 | voimassa | `docs/kuunteluopas.md`: musiikki; §7 teemakirja (Niko hyväksyi 6.12.), §8 jaksot K01–K21. | koskee:M10 | tuotanto.md#teemakirja hyväksytty |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
 | F4 | voimassa | `docs/saannot.md`: agenttien säännöt; §0, A, B, D ja E ovat voimassa. | | saannot.md#Agenttien säännöt |
@@ -205,5 +211,5 @@ Käsikirjoitus v11.
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---|---|---|
-| A1 | avoin | Hyväksyykö Niko käsikirjoituksen v11 ja tyyliohjeen v7? | koskee:F1, koskee:L2, koskee:F3 | kasikirjoitus.md#LUONNOS |
+| A1 | avoin | Hyväksyykö Niko tarinan v13? | koskee:F1, koskee:K13 | kasikirjoitus.md#odottaa Nikon vastausta |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |
