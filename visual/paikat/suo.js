@@ -38,7 +38,7 @@ function jana(S) {
     x += d + DXC; irti = irtiU;
   });
   const vika = loikat[loikat.length - 1], tH = lahin(aika('triangeli_trilli')), xP = vika.x1 + DXC + 0.55;   // suuren loikan ponnistuspaikka
-  const iso = { t0: t15, t1: tH, x0: xP, x1: xP + 3.0, h: 1.15 };
+  const iso = { t0: t15, t1: tH, x0: xP, x1: xP + 3.0, h: 0.6 };
   // alastulon jälkeen kävely, juoksu, hidastus: nopeuksista matka
   const jat = I.matka([[tH, 0.55], [tH + 0.5, 0.15], [tH + 1.3, 0.62], [tLE - 0.35, 0.65], [tLE + 0.7, 3.5], [tNO, 3.7], [tNO + 1.0, 1.0], [tA31, 0.32], [tA31 + 0.3, 0.0]], iso.x1);
   // tömistävät askeleet: viimeinen (lähijalka) iskulla isku_fis
@@ -388,7 +388,7 @@ const o8C = tee((j, t) => { const t0 = aika('kaanon_fis') + 2.25, u = smooth(t0,
   let x = 0; for (let i = -4; i <= 4; i++) x += paikka(j, t + i * 0.13).x; x /= 9;
   return { kam: kam(x + lerp(0.2, 0.7, u), 1.62, z, 0.02, ZH - z, 4), kuuX: -0.95, kuuY: 0.50 }; });
 const APEX = (j) => (j.iso.x0 + j.iso.x1) / 2;
-const o8D = tee((j, t) => { const x = APEX(j) + 0.95 + 0.25 * (paikka(j, Math.min(t, j.iso.t1)).x - APEX(j)); return { kam: kam(x, 1.12, -5.3, -0.36, 5.4, 3), kuuX: -0.52, kuuY: 0.36, kuuR: 0.40, omavalo: 0.34 }; });
+const o8D = tee((j, t) => { const x = APEX(j) + 0.95 + 0.25 * (paikka(j, Math.min(t, j.iso.t1)).x - APEX(j)); return { kam: kam(x, 0.3, -5.3, -0.36, 5.4, 3), kuuX: -0.52, kuuY: 0.36, kuuR: 0.40, omavalo: 0.34 }; });
 const oLahi = tee((j, t) => { const x = paikka(j, t).x, u = smooth(j.iso.t1 + 0.9, j.iso.t1 + 2.4, t); return { kam: kam(x + lerp(0.16, 0.20, u), 1.86, lerp(-1.45, -1.55, u), 0.0, ZH + 1.55, 6), iso: { k: 2.0, x: 0.08, y: 1.45 }, kuuX: -1.10, kuuY: 0.55, omavalo: 0.26, hengitys: 1.0, huuru: 0.45 }; });
 const o8E = tee((j, t) => { const x = paikka(j, t).x, u = smooth(j.iso.t1 + 0.4, j.tLE, t); return { kam: kam(x + lerp(0.30, 0.45, u), 1.32, lerp(-3.15, -3.45, u), 0.0, ZH + 3.4, 5), kuuX: -1.05, kuuY: 0.52, omavalo: 0.24, hengitys: 1.0, huuru: 0.65 }; });
 const o8F = tee((j, t) => { let x = 0; for (let i = -3; i <= 3; i++) x += paikka(j, t + i * 0.2).x; x /= 7; const u = smooth(j.tLE, j.tNO + 1, t); return { kam: kam(x + lerp(0.5, 0.9, u), lerp(1.45, 1.35, u), lerp(-5.6, -4.9, u), -0.06, 5.2, 4), kuuX: -0.95, kuuY: 0.50 }; });
