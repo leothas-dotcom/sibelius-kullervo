@@ -140,9 +140,9 @@ export function julkisivu(c, w = TW, h = TH, o = {}) {
   for (const m of IKM) {
     const a = m - 0.275, y0 = y1 - 0.95;
     r(a - 0.09, y0 - 0.08, 0.73, 1.11, '#FFF6E4'); r(a - 0.13, y1 + 0.09, 0.81, 0.07, '#FBF3E2'); r(a - 0.13, y1 + 0.05, 0.81, 0.04, 'rgba(90,55,20,0.35)');
-    r(a, y0, 0.55, 0.95, rg(c, X(m), Y(y0 + 0.30), 0, 0.75 / TM * w, [[0, '#FFF6CE'], [0.5, '#FFDF9A'], [1, '#EDA64E']]));
-    for (const q of [1, -1]) { const u = q > 0 ? a : a + 0.55; c.fillStyle = al('#C4564A', 0.9); c.beginPath(); c.moveTo(X(u), Y(y1)); c.lineTo(X(u + q * 0.23), Y(y1)); c.quadraticCurveTo(X(u + q * 0.19), Y(y0 + 0.52), X(u + q * 0.06), Y(y0 + 0.45)); c.quadraticCurveTo(X(u + q * 0.12), Y(y0 + 0.25), X(u + q * 0.11), Y(y0)); c.lineTo(X(u), Y(y0)); c.fill(); }
-    r(a, y1 - 0.07, 0.55, 0.07, '#B2483E'); r(m - 0.022, y0, 0.044, 0.95, '#FFF6E4'); r(a, y0 + 0.52, 0.55, 0.05, '#FFF6E4'); r(a - 0.13, y0 - 0.14, 0.81, 0.07, '#FBF3E2');
+    r(a, y0, 0.55, 0.95, lg(c, 0, Y(y1), 0, Y(y0), [[0, '#FFE6A8'], [1, '#F2B05A']]));
+    for (const q of [1, -1]) { const u = q > 0 ? a : a + 0.55; c.fillStyle = al('#F3E6C8', 0.38); c.beginPath(); c.moveTo(X(u), Y(y1)); c.lineTo(X(u + q * 0.23), Y(y1)); c.quadraticCurveTo(X(u + q * 0.19), Y(y0 + 0.52), X(u + q * 0.06), Y(y0 + 0.45)); c.quadraticCurveTo(X(u + q * 0.12), Y(y0 + 0.25), X(u + q * 0.11), Y(y0)); c.lineTo(X(u), Y(y0)); c.fill(); }
+    r(a, y1 - 0.07, 0.55, 0.07, '#EAD9B4'); r(m - 0.022, y0, 0.044, 0.95, '#FFF6E4'); r(a, y0 + 0.52, 0.55, 0.05, '#FFF6E4'); r(a - 0.13, y0 - 0.14, 0.81, 0.07, '#FBF3E2');
     c.fillStyle = '#F4F8FF'; c.beginPath(); c.moveTo(X(a - 0.14), Y(y0 - 0.08)); c.bezierCurveTo(X(a), Y(y0 + 0.03), X(a + 0.22), Y(y0 - 0.06), X(a + 0.34), Y(y0 - 0.02)); c.bezierCurveTo(X(a + 0.50), Y(y0 + 0.02), X(a + 0.66), Y(y0 - 0.02), X(a + 0.69), Y(y0 - 0.08)); c.fill();
   }
   // ovi 0,9 x 2,05 kivijalan päällä
@@ -155,7 +155,7 @@ export function julkisivu(c, w = TW, h = TH, o = {}) {
     r(0.24, 1.53, 0.14, 0.05, '#E7C268'); c.fillStyle = '#E7C268'; c.beginPath(); c.arc(X(0.35), Y(1.555), 9 * px, 0, 2 * PI); c.fill();
   }
   // katto: harja julkisivun suuntainen, edestä näkyy lappeen suorakaide; punaiset pellit reunoissa, päällä paksu lumi
-  c.fillStyle = '#A8433A'; polku(c, [[X(-3.40), Y(3.20)], [X(-3.26), Y(4.94)], [X(3.26), Y(4.94)], [X(3.40), Y(3.20)]]); c.fill(); r(-3.40, 3.16, 6.80, 0.16, lg(c, 0, Y(3.32), 0, Y(3.16), [[0, '#B94C42'], [1, '#7C2B29']]));
+  c.fillStyle = '#7E4A3E'; polku(c, [[X(-3.40), Y(3.20)], [X(-3.26), Y(4.94)], [X(3.26), Y(4.94)], [X(3.40), Y(3.20)]]); c.fill(); r(-3.40, 3.16, 6.80, 0.16, lg(c, 0, Y(3.32), 0, Y(3.16), [[0, '#8A5A4C'], [1, '#5A3630']]));
   const lumi = [[-3.26, 3.34], [-3.17, 4.90], [-3.02, 5.05]]; for (let i = 1; i < 20; i++) lumi.push([-3.02 + 6.04 * i / 20, 5.08 + 0.025 * Math.sin(i * 1.9) + 0.015 * Math.sin(i * 4.3)]); lumi.push([3.02, 5.05], [3.17, 4.90], [3.26, 3.34]); for (let i = 15; i >= 1; i--) lumi.push([-3.26 + 6.52 * i / 16, 3.34 - (i % 2 ? 0.07 : 0)]);
   kaari(c, lumi.map(([a, b]) => [X(a), Y(b)])); c.fillStyle = lg(c, 0, Y(5.1), 0, Y(3.3), [[0, '#FFFFFF'], [0.55, '#E4ECFB'], [1, '#BCCDEE']]); c.fill();
   c.save(); c.clip(); c.lineCap = 'round'; for (let i = 0; i < 80; i++) { const x = -3.2 + 6.1 * R(), y = 3.5 + 1.5 * R(); c.strokeStyle = al(i % 2 ? '#FFFFFF' : '#9DB2DF', 0.42); c.lineWidth = (5 + 8 * R()) * px; c.beginPath(); c.moveTo(X(x), Y(y)); c.quadraticCurveTo(X(x + 0.22), Y(y + 0.05), X(x + 0.50), Y(y - 0.02)); c.stroke(); } c.restore();
@@ -337,7 +337,7 @@ function o11E(S, t, tr, o) {
   a = { ...a, s2: a.s2 + 3 + 3.5 * hh * (1 - 0.5 * smooth(1.2, 2.5, v)), olat: (a.olat || 0) + 0.07 * (1 + hh), paa: a.paa + 4 * puu - 4, kaula: a.kaula + 3 * puu,
     ilme: sekoita({ ...ILMEET.ihmetys, katseX: 0.6, katseY: -0.1, suuAukko: 0.25 }, { ...ILMEET.lepo, katseX: 0.6, katseY: 0, suuAukko: 0.22 }, smooth(a0 + 1.5, a0 + 4, tr)) };
   const k = hahmo('selkaE', tr, { x: xt, y: 0.004, asento: a, kuura: 0.36, kulta: 0.6 * hiipuu, kultaDx: -12 });
-  const u = smoother(a0 - 0.3, aika('silta_huilu') - 0.3, t), kam = { x: lerp(m.x(a0) + 2.8, -6.8, u), y: 1.60, z: lerp(-8.8, -8.9, u), f: 0.37, sy: -0.04, kohd: 8.5, aukko: 3 };
+  const u = smoother(a0 - 0.3, aika('silta_huilu') - 0.3, t), kam = { x: lerp(m.x(a0) + 2.8, -4.4, u), y: 1.60, z: lerp(-8.8, -10.4, u), f: 0.37, sy: -0.04, kohd: 8.5, aukko: 3 };
   const pohja = sekoitaV(V, YO, smoother(a0 + 0.5, a0 + 5.5, t)), val = valaiseV(pohja, KULTA, 0.30 * hiipuu);
   // viimeiset kipinät putoavat ja sammuvat: lyhyet häntäiset viirut kahdessa sammuvassa kukassa
   const kip = [], R = rnd(63); for (let i = 0; i < 46; i++) { const c = i % 3 ? [-0.55, 0.66] : [0.45, 0.72], an = 2 * PI * R(), sade = 0.10 + 0.36 * Math.sqrt(R()), elo = 0.8 + 2.6 * R(), d = t - a0, f = 1 - d / elo; if (f <= 0) continue; const tw = 0.7 + 0.3 * Math.sin(t * 17 + i * 2.3);
