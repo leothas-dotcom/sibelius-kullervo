@@ -86,7 +86,7 @@ const ilma = (x, y, kulma) => [x, y, kulma];
 const OLETUS = {
   lx: 0, ly: 4.05, lk: 0, s1: 0, s2: 0, kaula: 6, paa: 0, kallistus: 0, olat: 0, olkaEteen: 0, kaanto: 0.62, ilme: 'lepo',
   vE: [0, 8, 0], vT: [0, 8, 0], kE: 0.35, kT: 0.35, jE: tasa(0.15), jT: tasa(-0.15), ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0],
-  kPeiliE: 0, kPeiliT: 0, kKiertoE: 0, kKiertoT: 0, kpwE: 0, kpwT: 0, kpE: [22, 12, 8, 8], kpT: [22, 12, 8, 8], korttiKierto: 0, korttiVapaa: 0, kynaE: 0, kynaT: 0, kynaMitta: 1,
+  kPeiliE: 0, kPeiliT: 0, kKiertoE: 0, kKiertoT: 0, kpwE: 0, kpwT: 0, kpE: [22, 12, 8, 8], kpT: [22, 12, 8, 8], korttiKierto: 0, korttiVapaa: 0, kynaE: 0, kynaT: 0, kynaMitta: 1, puhelin: 0, puhKulma: 4, puhKierto: 54, puhOte: 0.30, puhValo: 0, puhTaakse: 0,
   torvi: 0, torviKulma: 15, esine: 0, oksa: 0, istuin: 0, istuinLaji: 'mattas', zT: 0, zE: 9, selin: 0,
   paino: 0, nousu: 0, lasku: 0, tuuliEdesta: 0, olatE: 0, olatT: 0,
   lyhE: 0, lyhT: 0, lyhKE: 0, lyhKT: 0, kLyhE: 0, kLyhT: 0, k3E: [0, 0, 0, 0, 0, 0], k3T: [0, 0, 0, 0, 0, 0], kasiErikseenT: 0, korttiKoko: 1,   // k3: käden asento kolmiulotteisena [sormien suunta x,y,z, kämmenen normaali x,y,z] (x eteen kuvassa, y ylös, z katsojaa kohti); pituus = paino 0..1
@@ -474,6 +474,22 @@ function korttiTaskuun(pohja, vaihe = 0, p = {}) {
   b.zE = 9;
   return b;
 }
+// PUHELIN (tuottaja 22.12.2026): lähikäsi pitää puhelinta rinnan alapuolella, kyynärpää kyljessä, pää painuu ruutua kohti. vaihe 0..1 = lepo -> katsoo.
+// p.istuu 0..1. p.alas 0..1 = käsi laskee puhelimen reidelle (ruudun sammutus kuuluu kohtaukselle: puhValo). Puhelin on rigin esine: se seuraa otetta.
+function puhelinAsento(vaihe = 1, p = {}) {
+  const e = pehmea(vaihe), b = korttiAsento(vaihe, p), al = pehmea(p.alas ?? 0);
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), W = add(k0.SE, [0.98, -1.08]);
+  b.kortti = 0; b.puhelin = 1; b.puhKulma = 4; b.puhKierto = 54; b.puhOte = 0.30;
+  b.ikE = [W[0], W[1], 148, e]; b.kE = lerp(0, 2, e);
+  if (al > 0) { const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0] + 0.10, al), lerp(W[1], R[1] + 0.16, al), lerp(148, 78, al), 1]; b.kaula = lerp(b.kaula, 6, al); b.paa = lerp(b.paa, -4, al); b.puhKulma = lerp(4, 0, al); b.puhKierto = lerp(54, 62, al); }
+  return b;
+}
+// puhelin taskuun: sama liike kuin kortilla; levy kääntyy syrjälleen ja liukuu takin rintamuksen alle (piirretään vartalon taakse), käsi palaa pohjaan.
+function puhelinTaskuun(pohja, vaihe = 0, p = {}) {
+  const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
+  b.kortti = 0; b.puhelin = u < 0.62 ? 1 : 0; b.puhKulma = 4; b.puhOte = 0.30; b.puhKierto = lerp(54, 82, sst(0.1, 0.5, u)); b.puhTaakse = u > 0.30 ? 1 : 0; b.puhValo = 0;
+  return b;
+}
 // ---------------- yhteiset käsitoiminnot (P53, 15.12.2026): kohtaus ei aseta käsiä omilla ik-vakioillaan ----------------
 // Kaikki: vaihe v 0..1 (pehmeä), p.pohja = asento, josta lähdetään (oletus ASENNOT.seisoo tai toiminnon oma), p.kasi 'E' (lähi, oletus) | 'T' (kauko).
 // Paluu = asento piirraKeho:lle. v = 0 antaa pohjan (kädet pohjan asennossa), v = 1 valmis ele. Kohde-ik: ranne ei taitu yli rigin rajan (ranneKulma).
@@ -799,7 +815,7 @@ const kaari = (f) => (v = 1, ...r) => {
   if (b1.puuttuu != null) o.puuttuu = b1.puuttuu * e;
   return o;
 };
-export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun,
+export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAsento, kortti: korttiAsento, kirjoitus, korttiTaskuun, puhelin: puhelinAsento, puhelinTaskuun,
   kasiSilmille: kaari(kasiSilmille), kasiKorvalle: kaari(kasiKorvalle), kadetSuulle: kaari(kadetSuulle), kadetPolvilla: kaari(kadetPolvilla), paaKasiin: kaari(paaKasiin),
   kammenet: kaari(kammenet), lammittely: kaari(lammittely), kammenPintaan: (v = 1, kohde, p = {}) => kaari((u) => kammenPintaan(u, kohde, p))(v), kadetLevalle: kaari(kadetLevalle), nyrkit: kaari(nyrkit), kanto: kaari(kanto), kuulaKanto: kaari(kuulaKanto) };
 
@@ -1742,6 +1758,32 @@ export function piirraKeho(ctx, o) {
       cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
       cx.transform(X[0] / w, X[1] / w, Yd[0] / h, Yd[1] / h, TL[0], TL[1]); kuva(cx, w, h); cx.restore();
     } });
+  }
+  if (a.puhelin > 0.5) {
+    // PUHELIN lähikädessä (tuottaja 22.12.2026; Niko: "kun liikutetaan jotain asiaa, niin se liikkuu loogisesti siinä suhteessa, kuka sitä liikuttaa").
+    // Tumma levy, jonka paikka ja kulma lasketaan joka ruudussa lähikäden otekohdasta: sillä ei ole omaa liikerataa. Pitkä sivu puhKulma astetta
+    // käden suunnasta (oletus 4 = kämmentä ja sormia pitkin, yläpää sormenpäiden yli). Nähdään viistosti: puhKierto 0 = ruutu suoraan katsojaan, 90 = syrjä, yli 90 = takakansi.
+    // puhValo 0..1 = ruudun valo; puhKuva(ctx, w, h) = ruudun kuva pystyssä. puhTaakse 1 = levy piirretään vartalon taakse (liukuu takin alle).
+    const kk = k.kE, G = add(kk.W, add(mul(kk.hx, KASI_OTE[0]), mul(kk.hy, KASI_OTE[1])));
+    const pit = rot(kk.hx, (a.puhKulma ?? 4) * D), lev = [-pit[1], pit[0]];   // pit = pitkä sivu (alhaalta ylös), lev = ruudun leveys
+    const PH = 0.62, PW = 0.30, kr = (a.puhKierto ?? 54) * D, kc = cos(kr), taka = kc < 0, ac = max(0.05, abs(kc)), e = 0.036 * abs(sin(kr)), w = PW * ac, valo = clamp(a.puhValo ?? 0, 0, 1);
+    const o0 = add(G, add(mul(pit, -(a.puhOte ?? 0.30) * PH), mul(lev, -0.5 * (w + e))));
+    const Q = (x, y) => add(o0, add(mul(lev, x), mul(pit, y)));
+    const pyo = (x0, y0, x1, y1, r) => { const rx = min(r * ac + 0.004, (x1 - x0) / 2), ry = min(r, (y1 - y0) / 2), ps = []; for (const [cx, cy, a0] of [[x1 - rx, y1 - ry, 0], [x0 + rx, y1 - ry, 90], [x0 + rx, y0 + ry, 180], [x1 - rx, y0 + ry, 270]]) for (let i = 0; i <= 4; i++) { const q = (a0 + 22.5 * i) * D; ps.push(Q(cx + cos(q) * rx, cy + sin(q) * ry)); } return ps; };
+    const zP = a.puhTaakse > 0.5 ? 2.95 : a.zE - 0.5;
+    U(zP, [{ muoto: [pyo(-0.012, -0.012, w + e + 0.012, PH + 0.012, 0.055)], vari: '#8E96B4' }, { muoto: [pyo(0, 0, w + e, PH, 0.05)], vari: '#232838', varjo: '#11141F', siirto: 0.01 }]);
+    if (!taka) U(zP + 0.05, [], { piirra: (cx, Yy) => {
+      const m = 0.028; let [TL, TR, BL] = [Q(e + m * ac, PH - m), Q(e + w - m * ac, PH - m), Q(e + m * ac, m)];
+      if (s < 0) [TL, TR, BL] = [TR, TL, Q(e + w - m * ac, m)];
+      [TL, TR, BL] = Yy.vaanna([TL, TR, BL]);
+      const X = sub(TR, TL), Yd = sub(BL, TL), h = len(Yd) * Hpx, wp = len(X) * Hpx / ac;
+      cx.save(); cx.beginPath(); polku(cx, [TL, TR, add(TR, Yd), BL]); cx.clip();
+      cx.transform(X[0] / wp, X[1] / wp, Yd[0] / h, Yd[1] / h, TL[0], TL[1]);
+      const g = cx.createLinearGradient(0, 0, wp, h); g.addColorStop(0, '#7C86AE'); g.addColorStop(0.35, '#3A4260'); g.addColorStop(1, '#161A28'); cx.fillStyle = g; cx.fillRect(0, 0, wp, h);
+      if (valo > 0.004) { cx.globalAlpha = valo; const kuva = o.puhKuva || a.puhKuva; if (kuva) kuva(cx, wp, h); else { cx.fillStyle = '#DDE7FF'; cx.fillRect(0, 0, wp, h); } cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = 1; cx.fillStyle = `rgba(190,208,255,${(0.42 * valo).toFixed(3)})`; cx.fillRect(0, 0, wp, h); }
+      cx.restore();
+    } });
+    else U(zP + 0.05, [{ muoto: [pyo(e + w * 0.56, PH * 0.80, e + w * 0.86, PH * 0.93, 0.03)], vari: '#0B0D15' }]);
   }
   if (a.kuula > 0.5 && (o.kuulaPiirto || a.kuulaPiirto)) {
     // Lasikuula (tuottaja 17.12.2026): lepää kämmenillä (kanto) lähi- ja kaukokäden otepisteiden välissä, vartalon ja kaukokäden EDESSÄ,
