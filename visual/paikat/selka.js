@@ -324,6 +324,4 @@ export const otokset = [
   { id: '11A3', alku: 'T_basso_askeltaa', f: o11A3 },
   { id: '11B', alku: 'T_vetaytyy', f: o11B },
   { id: '11C', alku: 'T_paisutus', f: o11C },
-  { id: '11E', alku: 'laajennus_laskee', f: o11E },
-  { id: '12A', alku: 'silta_huilu', f: o12A },
 ];
