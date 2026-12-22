@@ -53,7 +53,7 @@ lueteltu lopussa. **Osa B:** säkeet sanatarkasti (6.12.2026). Osa A korjaa vanh
 - **Nykytulkintoja:** nuori mies hukassa omassa elämässään, jonka trauma purkautuu raivona (Koivunen 2026) [4]; väkivalta siirtyy sukupolvelta toiselle (Wallgren, Turku 2021) [5];
   syrjäytetty nuori, huostaanotot (bloggaaja Villikka oopperasta 2014) [6].
 - **Sibelius:** I osalle lähteet eivät nimeä tapahtumia; se esittää sankarin ja hänen maailmansa. II osa kertoo nuoruuden, III sisaren, IV sotaanlähdön, V kuoleman [7].
-  **Koko tarinan kertominen I osan aikana on siis Nikon ja meidän ratkaisu, ei Sibeliuksen ohjelma.**
+  **I osassa ei siis kerrota näitä tapahtumia, vaan esitellään hahmo (Niko 22.12.2026).**
 
 **Lähteet:** Kalevala 1849, [Project Gutenberg #7000](https://www.gutenberg.org/cache/epub/7000/pg7000.txt) ·
 [1] Niina Hämäläinen, [Kullervo-runo ja Kalevalan eri versiot](https://editiot.finlit.fi/exist/apps/kalevala/artikkelit/kalevala-ja-kansanrunousaineisto/08_kullervo-runo_ja_kalevalan_eri_versiot.xml), Avoin Kalevala, SKS ·

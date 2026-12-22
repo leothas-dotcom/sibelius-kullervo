@@ -1,4 +1,6 @@
-# Visuaalinen tyyli – Kullervo 2027: Sisäkkäin (SITOVA, tuottaja 22.12.2026, versio 6)
+# Visuaalinen tyyli – Kullervo 2027: Sisäkkäin (EI VOIMASSA; versio 6, elokuva hylätty 22.12.2026)
+
+Uusi tyyliohje kirjoitetaan, kun käsikirjoitus on hyväksytty. Voimassa olevat yleiset säännöt: `docs/saannot.md` ja `analysis/graafi.py ydin`.
 
 Korvaa version 5 (Lasikuula, vedos 1, jonka Niko hylkäsi 22.12.: `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`). Tarina ja cuet: `docs/kasikirjoitus.md` (v6).
 Hyväksymiskriteeri: `saannot.md` §0. Tyyliopas voittaa briefin.

@@ -46,7 +46,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. "Kullervo 2027 – Lasikuula" (Nikon suunnanmuutos 17.12., `tuotanto.md` P78): sisältö `docs/kasikirjoitus.md` versio 4, tyyli `docs/visuaalinen_tyyli.md` versio 5. Aiemmat tyylit ja juonet (postikortit, kudos, maalattu 3D-maailma, pohjoinen monumentti) EIVÄT ole voimassa. Säästetty punainen vain K19:ssä.
+14. Voimassa olevaa tyyliä ei ole (22.12.2026): Sisäkkäin, Lasikuula, postikortit ja aiemmat on hylätty. Uusi tyyliohje tehdään, kun käsikirjoitus on hyväksytty. Yleiset kiellot ja vaatimukset: `analysis/graafi.py ydin`. Punainen säästetään huippuun 11:13.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
@@ -92,7 +92,7 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
    Jos kriitikko löytää vian, joka meni portaiden 1–4 läpi, portaan tarkistuslistaa täydennetään.
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
-## F. Rakentajan ohje: Sisäkkäin (tuottaja 22.12.2026; SITOVA)
+## F. Rakentajan ohje: Sisäkkäin (EI VOIMASSA, elokuva hylätty 22.12.2026; jää moottorin käyttöohjeeksi)
 Edellinen ohje (Lasikuula): `docs/hylatyt/visuaalinen_tyyli_v5_lasikuula.md`, lopussa.
 1. **Koodi:** `visual/pino.js` (tasopinon moottori: tasot, maa, hiutaleet, lasikuula, sirpaleet), `visual/maalaus.js` (maalatut kuvat), `visual/maailmat.js` (paikat, hiutaleiden laki, kamerareitti, kävely, jäljet),
    `visual/kohtaukset/sisakkain.js` (kohtausten järjestys ja rajat cueista) ja sen kohtaukset `piha.js` (K01, K03–K06, K14), `kasissa.js` (K02, K09, K15–K19, K21), `maki.js` (K07, K08, K10), `jaa.js` (K11–K13), `sirpaleet.js` (K20).

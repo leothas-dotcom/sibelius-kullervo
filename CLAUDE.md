@@ -3,6 +3,14 @@
 Teos: Jean Sibelius, *Kullervo* op. 7 (1892). Ensin **I osa (Johdanto), vedos 1**.
 Käyttäjä (Niko) on orkesterimuusikko. Vastaa suomeksi, lyhyesti.
 
+## AINA ENSIN: tietograafi (Niko 22.12.2026)
+**Ennen jokaista vastausta, ideaa tai briefiä: `.venv\Scripts\python.exe analysis\graafi.py ydin`** (tehtävä, vaatimukset, kiellot, musiikin runko; pari sivua).
+Yksityiskohdat: `graafi.py hae sana`, `solmu ID` (Nikon sanat lokista), `aika m:ss`. Ennen kuin mitään näytetään Nikolle: `graafi.py portti`.
+Lokia ei lueta kokonaan. Uusi päätös tai palaute kirjataan samalla kertaa lokiin sanatarkasti ja graafiin solmuksi; sen jälkeen `graafi.py tarkista`.
+
+**Tehtävä, joka on unohdettu liian monta kertaa:** I osa on Johdanto (1/5). Se **esittelee Kullervon: millainen ihminen hän on**. Se ei kerro Kalevalan
+tapahtumia. 0–7 s on alkuruutu. Jokaisessa kohtauksessa on yksi paikka, yksi teko ja yksi seuraus, ja tilanne on arkijärjellä ymmärrettävä.
+
 ## Roolit (käyttäjän päätös 6.12.2026)
 - **Pääistunto on tuottaja**: omistaa kokonaisuuden, päättää, kirjoittaa yhteiset tiedostot.
 - Aliagentit ovat kevyitä ja halvemmalla mallilla (`model: sonnet`, yksinkertaisiin `haiku`) ja `effort: medium` (haut `low`; Niko 22.12.2026: ei extraa aliagenteille). Jokainen saa
@@ -51,9 +59,11 @@ tiedosto on välttämätön, tuottaja lisää sen ENSIN tähän karttaan (nimi +
 Uusi tieto viedään aina siihen tiedostoon, johon se kuuluu; rinnakkaisia versioita, raportteja ja muistioita ei tehdä.
 Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiivistetä pois); korvattu tiedosto menee `docs/hylatyt/`:iin.
 
+**Muisti:** `docs/tietograafi.md` (projektin tiedot verkkona: päätökset, vaatimukset, kiellot, hylätyt konseptit, musiikki, hahmo, tiedostot) · `analysis/graafi.py` (haku ja portti).
+
 **Kolme tiedostoa kertoo, mitä videossa tapahtuu (agentit lukevat nämä + `docs/saannot.md`):**
-- `docs/kasikirjoitus.md` – tarina ja kohtaukset K01–K21: mitä tapahtuu, missä cuessa, mitä hän tekee.
-- `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää (voittaa briefit).
+- `docs/kasikirjoitus.md` – mitä tapahtuu, missä cuessa, mitä hän tekee (22.12.: ei voimassa olevaa versiota, vain ehdotettu perusidea).
+- `docs/visuaalinen_tyyli.md` – miltä kaikki näyttää (voittaa briefit; v6 kuvaa hylättyä elokuvaa, uusi tehdään käsikirjoituksen jälkeen).
 - `docs/kuunteluopas.md` – musiikki: tausta, rakenne, mitä soi milloinkin (§6, sis. mittausten luotettavuus), teemakirja (§7).
 
 **Ohjaus:** `CLAUDE.md` (tämä) · `docs/saannot.md` (agenttien säännöt, vaatimuslista §0, rakentajan ohje F, kartta G) ·
@@ -65,7 +75,7 @@ varit_kuvasto) · `docs/references/` (kuvaviitteet ja ladatut lähteet: PDF:t ei
 `teemarajat_kullervo1.md` (teemaesiintymät) · `cuet_kullervo1.json` (cue-id:t) · `tapahtumat_kullervo1.json` (aksentit + soitinlaji, iskut,
 fermaatit …) · `soitinryhmat_kullervo1.json` (soitinryhmät JA rytmikuviot). Kanavat `build/kullervo1/`: `ohjaus`, `melodia`, `soitin` (.f32 + .json).
 **Koodi:** `analysis/` (`putki.py`, `cuet.py`, `jaksot.py` + `teemat.py` + `cuet2.py` (tuottavat ankkurit, teemat ja cuet; siirretty `runs/analyysi/`:sta 7.12.), `soittimet_rytmi.py`, `kortit.py`, `kellot.py`, `kuuntele.py`) · `render/` (`lukittu.mjs` aina) ·
-`visual/`: **hylätty elokuva (Sisäkkäin, Niko 22.12.2026; koodi jää työkaluiksi, uusi elokuva tehdään käsikirjoituksen v7 mukaan, kun Niko on hyväksynyt sen)** = `pino.js` (tasopinon moottori: tasot, hiutaleet, lasikuula, sirpaleet), `maalaus.js` (maalatut kuvat), `maailmat.js` (paikat, hiutaleiden laki, kamerareitti), `kohtaukset/sisakkain.js` (järjestys ja rajat cueista) + `piha.js`, `kasissa.js`, `maki.js`, `jaa.js`, `sirpaleet.js` (kohtaukset; ohje `docs/saannot.md` F) ·
+`visual/`: **hylätty elokuva (Sisäkkäin, Niko 22.12.2026; koodi jää työkaluiksi, uusi elokuva tehdään, kun Niko on hyväksynyt käsikirjoituksen)** = `pino.js` (tasopinon moottori: tasot, hiutaleet, lasikuula, sirpaleet), `maalaus.js` (maalatut kuvat), `maailmat.js` (paikat, hiutaleiden laki, kamerareitti), `kohtaukset/sisakkain.js` (järjestys ja rajat cueista) + `piha.js`, `kasissa.js`, `maki.js`, `jaa.js`, `sirpaleet.js` (kohtaukset; ohje `docs/saannot.md` F) ·
 yhteinen runko ja arkisto (`index.html`, `runko.js`, `data.js`, `kortti.js`, `keho.js`, `hahmo.js`, `aikajana.js`, `kuula.js` (Lasikuula: lasin optiikka pallolle esineenä ja siirtymille, kimalle ja maailmojen aineet, särö; ei kaarta); Lasikuula-kohtaukset `kohtaukset/pysakki.js` (T1), `kuula_harju.js`, `kuula_sauna.js`, `kuula_tunturi.js` (T2), `huone.js` (T0 hiljainen huone; tuottaja 17.12.2026); vanhat postikorttiversion kohtaukset `kohtaukset/k01…k21.js`,
 yhteiset `katu.js`, `tunturi.js`, `kortti_esine.js`; 3D-pilotti `kohtaukset/kyla3d.js` (Three.js-kylä K18:n alusta, nukke tasona 3D-maailmassa; Niko 16.12.2026); ohjeet `KORTTI.md`, `RUNKO.md`, `KEHO_ASENNOT.md`; `visual/hylatyt/` arkisto).
 **Työtulosteet (saa syntyä vapaasti, ei pysyvää tietoa):** `runs/kortit/KNN.md` (cue-kortit) · `runs/kortti/<id>/` (stillit, pätkät) ·
