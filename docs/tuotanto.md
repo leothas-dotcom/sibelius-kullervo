@@ -2312,3 +2312,8 @@ Vastaus kysymykseen: onko "Kullervo etsii paikkaansa" oikea perusidea. Hyväksyt
 - **Maisemat:** kolme palaavaa (harju, järvi, tunturi), kullakin pysyvä tunnusmerkki ja sama kamerapaikka. Kahdeksan kohtaa, joissa on vain maisema, yhteensä noin 90 s.
 - **Iskujen säännöt** (`docs/visuaalinen_tyyli.md` luku 4) Tapiolan opeista: yksi ääni – yksi elementti, ääni on voima, vastaaja on jo kuvassa, harvoin on vahvemmin; neljä luokkaa ja mitattu määrä. Tapiolasta luettiin `docs/projekti.md` luvut 2 ja 3, tyyliohjeen luvut 7, 7b ja 4d sekä muistiinpanot; tyyliä ei kopioitu.
 - **Kriitikko** vertaa vain toteutusta käsikirjoitukseen (`docs/saannot.md` osa E). Tätä versiota kriitikko ei ole lukenut.
+
+### 22.12.2026 klo n. 13.15 – Niko: lanka on ihmisen rooli, ei valo (sanatarkasti)
+> "Mikä tämä nyt on tämä perusidea, yhdistävä lanka, valo, jonka luona ei ole ketään? Ei se nyt ole yhdistävä lanka. Yhdistävä lanka on se, että mikä on ihmisen rooli vuonna 2027 versus se, mikä oli ihmisen rooli Kalevalan aikana. Jumalauta, mistä helvetistä sä nyt keksit jotain tuollaista vitun paskaa?"
+
+**Tuottaja:** valo-lanka hylätty. Virhe oli sama kuin kortissa, pallossa ja veneessä: muutin Nikon ajatuksen yhdeksi esineeksi. Hän oli sanonut langan jo edellisessä viestissä ("me ollaan vielä näitä Kalevalan aikaisia ihmisiä, mutta sitten meillä on tämä moderni maailma ympärillä, mikä vaatii meiltä vähän eri asioita"). **Sääntö:** lanka on kysymys, jonka jokainen kohtaus esittää hänen teollaan. Se ei ole asia, jota kuvassa toistetaan.

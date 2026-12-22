@@ -19,7 +19,7 @@ Joka kuvassa on yksi nimetty valonlähde, ja varjot lankeavat siitä poispäin. 
 |---|---|---|---|
 | 0 | taivaanranta ennen aurinkoa | tumma sininen | aallot |
 | 1 | matala aamuaurinko | vihreä, kulta | aamu-usva harjun yli, valo männynrungoissa |
-| 2 | viimeinen iltavalo, lamput, nuotio | sininen, yksi oranssinkeltainen piste | heijastukset |
+| 2 | viimeinen iltavalo, nuotio | sininen, yksi oranssinkeltainen piste | heijastukset |
 | 3 | kuu ja kuunsilta | tumma sininen, hopea | kuunsillan hajoaminen, roiskeet |
 | 4 | ilta-aurinko, sitten sumu | ruska, sitten harmaa | kimallus järvissä, sumu |
 | 5 | kuu takaviistosta, lamppu | sinivihreä, hopea | kaksi usvakerrosta, kuun säteet |
@@ -27,7 +27,7 @@ Joka kuvassa on yksi nimetty valonlähde, ja varjot lankeavat siitä poispäin. 
 | 7 | aamuaurinko usvan läpi | hopea, vaalea persikka | usva vedestä, siivet, kimallus |
 | 8 | tasainen lumivalo | vaaleansininen, valkoinen | hiutaleet ja renkaat, jään kasvu |
 | 9 | pyryn harmaa päivä | valkoinen, siniharmaa | pyry, tuisku tiellä |
-| 10–11 | sininen hetki, vastarannan lamppu | syvä sininen, yksi valkoinen piste | lumipöly valossa, jään säröt |
+| 10–11 | sininen hetki, vastarannan tuli | syvä sininen, yksi oranssinkeltainen piste | tulen heijastus jäässä, jään säröt |
 | 12 | kuu myrskyn läpi, sitten tähdet | teräksensininen | pyry, linnunrata |
 | 13 | tähdet ja lumi, liikkuva valokeila | mustansininen | kuura, hengitys |
 | 14 | revontulet | **punainen, sitten vihreä** | revontulten verhot, hanki heijastaa |
@@ -98,10 +98,11 @@ Aiemmin efektit ovat olleet ensin liikaa tai liian vähän. Siksi jokaisella efe
 - **Paluukuvat (9, 10, 12)** alkavat täsmälleen samasta kamerapaikasta ja sommitelmasta kuin ensimmäisellä kerralla.
 - Leikkaus osuu cueen. Kohtaus loppuu katseeseen tai suuntaan, joka jatkuu seuraavassa.
 
-## 7. Yhdistävä lanka: valo, jonka luona ei ole ketään
-- Nämä valot palavat **tasaisesti**, viileän valkoisina. Vain nuotio elää ja lepattaa. Se on ainoa vihje erosta.
-- Kukaan ei näy niiden luona. Kamera ei koskaan osoita sitä, ei zoomaa eikä viivy siinä.
-- Muut vihjeet (latu, viitat, tuulivoimalat, lentokoneen vana) ovat maisemassa pieninä ja kauniina.
+## 7. Yhdistävä lanka: ihmisen rooli silloin ja nyt
+- Lanka on hänen teoissaan (käsikirjoitus luku 1), ei esineessä, värissä eikä toistuvassa kuvassa.
+- Hänen tekonsa kuvataan aina kauniina ja väkevinä: silloin ne olisivat olleet oikein. Niille ei naureta.
+- Nykyaika näkyy pienenä ja siistinä maiseman osana: latu, viitat, pitkospuut, tuulivoimalat, bussi. Enintään yksi kohtauksessa. Kamera ei osoita sitä.
+- Ei vastakkainasettelua "luonto hyvä, nykyaika paha". Molemmat ovat kauniita.
 
 ## 8. Kiellot
 Ei lisähahmoja · ei tekstiä paitsi alkuruudussa ("Jean Sibelius · Kullervo op. 7 · I") · ei postikortteja, lasipalloja eikä hilettä · ei tekoälykuvia, ladattuja kuvia tai fontteja · ei maalausten

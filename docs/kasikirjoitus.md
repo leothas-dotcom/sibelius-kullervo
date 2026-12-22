@@ -1,6 +1,6 @@
-# Kullervo, I osa – käsikirjoitus v11 "Kullervo etsii paikkaansa" (LUONNOS 1, 22.12.2026)
+# Kullervo, I osa – käsikirjoitus v11 "Kullervo etsii paikkaansa" (LUONNOS 2, 22.12.2026)
 
-Perusidea ja runko: Nikon hyväksymät 22.12.2026. Tässä versiossa: yhdistävä lanka, tunnistettavat maisemat, pelkät maisemakohdat, ei yhtään lisähahmoa.
+Perusidea ja runko: Nikon hyväksymät 22.12.2026. Tässä versiossa: yhdistävä lanka (ihmisen rooli silloin ja nyt), tunnistettavat maisemat, pelkät maisemakohdat, ei yhtään lisähahmoa.
 Miten musiikin iskut näkyvät: `docs/visuaalinen_tyyli.md`. Vanhat versiot: `docs/hylatyt/`.
 
 ## 1. Perusidea ja lanka
@@ -8,14 +8,29 @@ Miten musiikin iskut näkyvät: `docs/visuaalinen_tyyli.md`. Vanhat versiot: `do
 **Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.**
 I osa esittelee hänet. Mitä hänelle tapahtuu, on osissa II–V.
 
-**Yhdistävä lanka: valo, jonka luona ei ole ketään.** Hän on Kalevalan ajan ihminen. Hänelle valo pimeässä tarkoittaa tulta, ja tuli tarkoittaa ihmistä. Vuonna 2027 valot syttyvät
-ja sammuvat itsestään. Hän juoksee valolta valolle, eikä yhdenkään luona näy ketään: pihalamput, bussipysäkki, tyhjä valaistu bussi, liiketunnistimen lamppu, latukone.
-Sitä ei koskaan osoiteta. Katsoja, joka hoksaa sen, ymmärtää koko elokuvan uudestaan: hän rikkoi kaiken matkalla valoihin, jotka eivät palaneet ketään varten.
-Se on myös kivi leivässä nykyaikana: ulkoa lämmin, sisällä ei mitään.
+**Yhdistävä lanka (Niko 22.12.2026): mikä on ihmisen rooli vuonna 2027, ja mikä se oli Kalevalan aikana.**
+Kalevalan aikana ihmisen arvo oli siinä, mitä hän jaksoi, osasi ja uskalsi. Kullervo on yhä se ihminen. Joka kohtauksessa hän tekee sen, mikä olisi silloin ollut oikein. Vuonna 2027 sama
+teko on väärä, liikaa tai turha, koska maailma pyytää muuta: säästä voimaa, odota vuoroasi, luota merkittyyn reittiin, tuo pieni kivi.
 
-**Toinen puoli samasta asiasta:** maailma on valmis. Reitit on merkitty ja ladut ajettu. Hänen voimansa tehtiin maailmaan, jossa tie piti raivata itse.
+| # | Ihmisen rooli silloin | Mitä 2027 pyytää | Mitä Kullervo tekee |
+|---|---|---|---|
+| 1 | hän oli itse se voima, joka vei eteenpäin | kone kulkee kevyesti, kun sitä ei pakota | polkee ketjun poikki |
+| 2 | laululla oli voima, ja laulajaa kuunneltiin | laulu on oma asia | laulaa yksin |
+| 3 | mies toi puut ja souti perille | kukaan ei ole pyytänyt | tekee sen silti, täysillä |
+| 4 | väkevin sai kunnian | merkki on yhteinen: jokaiselta pieni kivi | tuo suurimman |
+| 5 | hän tunsi metsän ja löysi tiensä | polku on tehty valmiiksi | eksyy, ja rikkoo valmiin polun |
+| 6 | matkaan pääsi omin voimin | pitää odottaa vuoroaan | yrittää pysäyttää bussin voimalla |
+| 7 | hän oli osa luontoa | hän on katsoja | juoksee sekaan |
+| 8 | – | – | **ei ole mitään roolia. Hän vain on, eikä mikään hajoa** |
+| 9 | talvi voitettiin tarpomalla | vieressä kulkee ajettu latu | tarpoo |
+| 10 | piti itse tietää, mikä jää kantaa | reitti on merkitty, siihen pitää luottaa | oikaisee |
+| 11 | rohkea hyppäsi | rohkeus vain pahentaa | hyppää |
+| 12 | miehen työ jäi näkyviin, ja hänet muistettiin siitä | kukaan ei tarvitse sitä | rakentaa sen silti |
+| 13 | työllä ansaitsi paikkansa | työ ei tuo ketään luo | odottaa |
+| 14 | sankarin vihaa pelättiin ja siitä laulettiin | vihalla ei ole vastustajaa | rikkoo oman työnsä |
+| 15 | – | – | ei tiedä, mikä hänen tehtävänsä on. **Kysymys jää auki** |
 
-**Annostus:** enintään yksi pieni yksityiskohta kohtauksessa, aina maisemassa, ei koskaan kuvan pääasiana. Kolmessa kohtauksessa ei ole mitään.
+Lankaa ei selitetä eikä toisteta esineenä. Se on hänen teoissaan. Joka kohtauksessa on lisäksi enintään yksi pieni asia maisemassa, josta näkee, miten sama hoidetaan nykyään.
 
 ## 2. Tarina
 
@@ -24,19 +39,17 @@ palaa nuotio, mutta se on hiipumassa. Rannassa on halkoja, kirves ja vene, ja h�
 Nuotio sammuu.
 
 Hän lähtee tunturille. Laella on kiviröykkiö, johon jokainen kulkija on tuonut kiven. Hän nostaa sen päälle suurimman ja huutaa ylpeänä. Röykkiö sortuu, ja ilman maamerkkiä hän eksyy
-sumuun. Yöllä metsässä hän löytää tuoreet jalanjäljet ja ilahtuu, kunnes hänen oma kenkänsä sopii niihin. Suon takana syttyy valo, ja hän juoksee sitä kohti niin, että pitkospuut
+sumuun. Yöllä metsässä hän löytää tuoreet jalanjäljet ja ilahtuu, kunnes hänen oma kenkänsä sopii niihin. Suon takana näkyy valo, ja hän juoksee sitä kohti niin, että pitkospuut
 katkeavat. Valo on bussipysäkki. Bussi on juuri lähdössä, ja hän hakkaa sen kylkeä. Se hidastaa jo, mutta seuraava lyönti särkee ikkunan, ja bussi kiihdyttää pois.
 
 Aamulla hän löytää joutsenet. Hetken hän on yksi niistä. Sitten hän juoksee niiden sekaan, ja ne lähtevät. Sataa ensilumi. Yksi sulka laskeutuu hänen kämmenelleen, eikä hän liiku.
 Kun tuuli tarttuu siihen, hän puristaa kätensä nyrkkiin, ja sulka on rikki.
 
-Talvella hän palaa. Vastarannalla on taas valo, ja nyt järvi kantaa. Hän kävelee varovasti viitoitettua jäätietä. Lamppu kirkastuu häntä kohti: joku näki hänet! Hän oikaisee
-viittojen ohi ja juoksee, ja jää repeää. Kun hän seisoo railon reunalla liikkumatta, lamppu sammuu. Hän nousee tunturille ja rakentaa röykkiön uudestaan, suurempana kuin ennen.
-Tällä kertaa se pysyy. Rinteessä liikkuu valo, ja hän juoksee sitä vastaan, mutta se kulkee omaa rataansa pois. Silloin hän repii alas ainoan asian, jonka hän on saanut pysymään.
-Taivas on punainen.
+Talvella hän palaa. Vastarannalla on taas tuli, ja nyt järvi kantaa. Hän kävelee varovasti viitoitettua jäätietä, melkein perille. Sitten hän ei malta, vaan oikaisee viittojen ohi ja
+juoksee, ja jää repeää. Hän nousee tunturille ja rakentaa röykkiön uudestaan, suurempana kuin ennen. Tällä kertaa se pysyy. Alhaalla liikkuu valo, ja hän juoksee sitä vastaan, mutta se
+kääntyy pois. Silloin hän repii alas ainoan asian, jonka hän on saanut pysymään. Taivas on punainen.
 
-Aamulla hän poimii pienen kiven ja puristaa nyrkkinsä. Kivi kestää. Hän lähtee, astuu varovasti ladun yli ja kulkee valojen ohi. Viimeisellä äänellä kaikki valot sammuvat yhtä aikaa,
-niin kuin ne sammuvat joka aamu.
+Aamulla hän poimii pienen kiven ja puristaa nyrkkinsä. Kivi kestää. Hän lähtee ja astuu varovasti ladun yli. Lumeen jäävät hänen jälkensä, ja niiden vieressä kulkee suora latu.
 
 ## 3. Maisemat
 
@@ -46,7 +59,7 @@ hetkellä palaa myös musiikin teema. Vain vuodenaika ja hän ovat muuttuneet.
 | Maisema | Tunnusmerkki, aina samassa kohdassa kuvaa | Ensin | Palaa |
 |---|---|---|---|
 | **Harju** | kaksi mäntyä, joista toinen on kallellaan toista vasten; tie kaartuu niiden alta, järvi molemmin puolin | 1: elokuun aamuaurinko | 9: tykkylumi ja pyry |
-| **Järvi** | halkeama-kivi ja laavu vasemmalla, yksi valo vastarannalla | 2–3: tyyni ilta | 10–11: sininen jää |
+| **Järvi** | halkeama-kivi ja laavu vasemmalla, nuotion paikka vastarannalla | 2–3: tyyni ilta | 10–11: sininen jää |
 | **Tunturi** | paljas laki ja röykkiö, takana kaksi järveä kuin silmät | 4: ruska | 12–14: tykky, tähdet, revontulet |
 
 Kerran nähtävät: kuutamometsä ja suo (5), sateinen pysäkki (6), joutsenjärvi aamu-usvassa (7), ensilumi peilityyneen veteen (8), kaamoksen aamu (15).
@@ -65,7 +78,7 @@ hil = hiljaisuus, pz = pizzicato, py = pyyhkäisy, tri = triangeli, lau = lautan
 Tumma järvi ennen auringonnousua. Aallot kulkevat jousten tahdissa (0:00,5 A1). Teksti "Jean Sibelius · Kullervo op. 7 · I". Teksti häipyy, kun klarinetti alkaa.
 
 **1 · Harju (0:07,1–1:28,9)** · pääteema ja silta · hänestä: voima ja ilo
-Maisema: harjutie kahden järven välissä, elokuun aamu. Lanka: kaukaisella vaaralla pyörii hitaasti muutama tuulivoimala: voimaa, joka ei tarvitse ketään.
+Maisema: harjutie kahden järven välissä, elokuun aamu. Nykyaika: kaukaisella vaaralla pyörii hitaasti muutama tuulivoimala.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -85,14 +98,14 @@ Maisema: harjutie kahden järven välissä, elokuun aamu. Lanka: kaukaisella vaa
 Siksi: matka loppuu tähän rantaan.
 
 **2 · Ranta (1:28,9–1:55,4)** · käyrätorvi yksin · hänestä: yksinäisyys
-Maisema: tyyni järvi, viimeinen iltavalo. Lanka: vastarannan pihalamput syttyvät itsestään, tasaisin välein.
+Maisema: tyyni järvi, viimeinen iltavalo. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
 | 1:29,6 | fer3 | Pyörä nojaa mäntyyn, hän istuu halkeama-kivellä. Vesi on peili |
-| 1:30,7 / 1:31,6 / 1:32,3 | pz2 / pz3 / pz4 | Vastarannalla syttyy kolme lamppua, yksi kerrallaan. Kolme pitkää heijastusta veteen |
+| 1:30,7 / 1:31,6 / 1:32,3 | pz2 / pz3 / pz4 | Kolme rengasta peilityyneen veteen |
 | 1:33,6 | sf1, A5 | Lähikuva: **hän laulaa itsekseen** |
-| 1:41,5 | sf2 | Laulu kasvaa, ja hän nostaa katseensa: **lamppujen vieressä palaa nuotio.** Se on ainoa valo, joka elää |
+| 1:41,5 | sf2 | Laulu kasvaa, ja hän nostaa katseensa: **vastarannalla palaa nuotio** |
 | 1:45,6 | sp1 | Hän vaikenee ja kuuntelee |
 | 1:49,2 | fer5 | Nuotio hiipuu |
 | 1:51,8 | fer6 | **Hänen katseensa siirtyy hiipuvasta tulesta laavun halkoihin, kirveeseen ja veneeseen.** Hän keksii jotain ja nousee |
@@ -100,7 +113,7 @@ Maisema: tyyni järvi, viimeinen iltavalo. Lanka: vastarannan pihalamput syttyv�
 Siksi: tuli tarvitsee puita, ja hän vie ne.
 
 **3 · Halot (1:55,4–2:42,0)** · iskut ja pasuunat · hänestä: voima ilman mittaa
-Maisema: elokuun yö, kuunsilta järvellä. Lanka: nuotio sammuu, lamput eivät.
+Maisema: elokuun yö, kuunsilta järvellä. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -118,12 +131,12 @@ Maisema: elokuun yö, kuunsilta järvellä. Lanka: nuotio sammuu, lamput eivät.
 | 2:27,9 | B46 | **Airo katkeaa** |
 | 2:34,4 | A13 | Hän kiskoo toisella airolla. Laidan lauta irtoaa |
 | 2:35,1 | A14 | **Vene hajoaa hänen altaan** |
-| 2:41,1 | taso43 | Hän seisoo rintaa myöten vedessä halkojen keskellä. **Vastarannalla tuli sammuu. Lamput palavat ennallaan.** Hän kääntyy: takana nousee tunturi |
+| 2:41,1 | taso43 | Hän seisoo rintaa myöten vedessä halkojen keskellä. **Vastarannalla tuli sammuu.** Hän kääntyy: takana nousee tunturi |
 
 Siksi: hän ei ehtinyt. Hän ei jää häpeämään.
 
 **4 · Kiviröykkiö (2:42,0–3:44,9)** · ensimmäinen huippu, sitten kymmenen f/p-vaihtoa · hänestä: ylpeys
-Maisema: tunturin ruska ja ilta-aurinko. Lanka: ei mitään.
+Maisema: tunturin ruska ja ilta-aurinko. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -147,7 +160,7 @@ Maisema: tunturin ruska ja ilta-aurinko. Lanka: ei mitään.
 Siksi: hän rikkoi sen, mikä olisi näyttänyt tien.
 
 **5 · Jäljet (3:44,9–5:02,2)** · kaksi kaanonia · hänestä: kaipaa seuraa, kiirehtii
-Maisema: kuutamo kuuraisessa metsässä, usvaa ja sitten avara suo. Lanka: suon takana lamppu syttyy itsestään.
+Maisema: kuutamo kuuraisessa metsässä, usvaa ja sitten avara suo. Nykyaika: pitkospuut suon yli.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -169,7 +182,7 @@ Maisema: kuutamo kuuraisessa metsässä, usvaa ja sitten avara suo. Lanka: suon 
 Siksi: takana ei ole enää polkua. Hän kahlaa valolle.
 
 **6 · Pysäkki (5:02,2–5:28,9)** · c-molli, pääteema hitaana · hänestä: hätä, joka on liian kova
-Maisema: sade lampun valokeilassa, valo märässä asfaltissa. Lanka: valaistun bussin kaikki penkit ovat tyhjiä.
+Maisema: sade lampun valokeilassa, valo märässä asfaltissa. Nykyaika: aikataulun mukaan kulkeva bussi.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -183,7 +196,7 @@ Maisema: sade lampun valokeilassa, valo märässä asfaltissa. Lanka: valaistun 
 Siksi: se oli jo pysähtymässä.
 
 **7 · Joutsenet (5:28,9–6:28,0)** · suurin jännite · hänestä: kaipuu kuulua joukkoon
-Maisema: joutsenjärvi aamu-usvassa. Lanka: ylhäällä lentokoneen vana samaan suuntaan kuin parven matka.
+Maisema: joutsenjärvi aamu-usvassa. Nykyaika: ylhäällä lentokoneen vana samaan suuntaan kuin parven matka.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -200,7 +213,7 @@ Maisema: joutsenjärvi aamu-usvassa. Lanka: ylhäällä lentokoneen vana samaan 
 Siksi: hän halusi olla yksi niistä ja ajoi ne pois.
 
 **8 · Ensilumi (6:28,0–7:17,8)** · E-duuri, sitten väärä alku · hänestä: hellyys
-Maisema: ensilumi peilityyneen järveen. Lanka: ei mitään ennen loppua, jossa vastarannan lamppu syttyy taas.
+Maisema: ensilumi peilityyneen järveen. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -212,12 +225,12 @@ Maisema: ensilumi peilityyneen järveen. Lanka: ei mitään ennen loppua, jossa 
 | 6:58,0 | rit6 | Hän avaa nyrkin. Sulka on rikki |
 | 7:03,9 | A42 | Hän nousee vedestä ja kävelee ulos kuvasta |
 | 7:07,0 | kr38 | **MAISEMA: talvi tulee.** Alun matala jousikuvio palaa: jää kasvaa rannoista, lumi taivuttaa oksat. Päivä pimenee |
-| 7:12,0 | kr39 | Kaukana vastarannalla syttyy valo |
+| 7:12,0 | kr39 | Kaukana vastarannalla syttyy tuli |
 
-Siksi: linnut ovat poissa, mutta siellä on taas valo.
+Siksi: linnut ovat poissa, mutta siellä on taas tuli.
 
 **9 · Harju talvella (7:17,8–8:04,0)** · pääteema palaa · hänestä: ei anna periksi
-Maisema: sama harju, tykkylumi ja pyry. Lanka: tien vieressä kulkee suora, koneella ajettu latu. Hänen syvä vakonsa katkaisee sen.
+Maisema: sama harju, tykkylumi ja pyry. Nykyaika: tien vieressä kulkee suora, koneella ajettu latu. Hänen syvä vakonsa katkaisee sen.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -227,40 +240,40 @@ Maisema: sama harju, tykkylumi ja pyry. Lanka: tien vieressä kulkee suora, kone
 | 7:46,8 | FF3 | **Myrsky iskee, kun hän tulee rantaan** |
 | 7:47,5 | A44, lau3 | Hangesta pistää esiin pyörän tanko |
 | 7:52,1 | A45 | **Hän potkaisee pyörän jäälle.** Se liukuu pois |
-| 7:58,5 | fr110 | **Myrsky raottuu: vastarannan valo.** Se palaa tasaisesti eikä lepata, mutta hän ei huomaa eroa |
+| 7:58,5 | fr110 | **Myrsky raottuu: vastarannalla palaa tuli** |
 
 Siksi: tällä kertaa hän ei tarvitse venettä.
 
 **10 · Jää (8:04,0–8:56,5)** · käyrätorven teema jousilla, 79 s:n paisutus alkaa · hänestä: toivo
-Maisema: sininen jää ja lumen valo. Lanka: havuviitat merkitsevät kantavan jäätien, ja lampussa on liiketunnistin.
+Maisema: sininen jää ja lumen valo. Nykyaika: havuviitat merkitsevät kantavan jäätien.
 
 | aika | cue | kuvassa |
 |---|---|---|
 | 8:09,5 | ka8 | **Hän astuu jäälle, ja se kantaa.** Hän seuraa viittoja ja laulaa samaa laulua kuin kesällä. Rikkinäinen vene on jäätynyt rantaan |
 | 8:18,2 / 8:21,1 / 8:23,2 | fer29 / fer30 / fer31 | Jää kumahtaa kolmesti. Joka kerta hän pysähtyy ja laskee jalan varovammin |
-| 8:32,3 | fr116 | **Lamppu kirkastuu ja valaisee hänet. Joku näki hänet!** |
-| 8:42,4 | taso148 | Lähikuva: hän ei ole uskoa sitä. Askel nopeutuu |
-| 8:49,5 | B171 | **Hän oikaisee viittojen ohi, suoraan valoa kohti, ja juoksee** |
+| 8:32,3 | fr116 | **Tuli on jo niin lähellä, että sen valo osuu hänen kasvoihinsa** |
+| 8:42,4 | taso148 | Lähikuva: hän on melkein perillä. Askel nopeutuu |
+| 8:49,5 | B171 | **Hän oikaisee viittojen ohi, suoraan tulta kohti, ja juoksee** |
 | 8:55,7 | acc9 | Valkoinen viiru juoksee jäässä hänen edelleen |
 
 Siksi: merkittyä tietä hän olisi päässyt perille.
 
 **11 · Railo (8:56,5–9:33,0)** · ff-aallot · hänestä: ei usko, että se on ohi
-Maisema: musta railo ja lumipöly valossa. Lanka: kun hän ei liiku, lamppu sammuu.
+Maisema: musta railo ja tulen heijastus siinä. Nykyaika: viittarivi jatkuu ehjänä sivummalla.
 
 | aika | cue | kuvassa |
 |---|---|---|
-| 8:56,5 | FF4 | **Jää repeää hänen ja valon välistä** |
+| 8:56,5 | FF4 | **Jää repeää hänen ja tulen välistä** |
 | 9:00,2 | rit9 | Hän pysähtyy reunalle. Musta vesi levenee |
 | 9:09,2 | FF5 | **Hän hyppää lautalle.** Se kallistuu, ja hän saa juuri tasapainon |
-| 9:19,9 | kr47 | Lautta ajautuu poispäin valosta |
+| 9:19,9 | kr47 | Lautta ajautuu poispäin tulesta |
 | 9:27,8 | FF6 | Hän hyppää takaisin omalle puolelleen ja jää seisomaan |
-| 9:29,0 | A46 | **Lamppu sammuu.** Hän kääntyy: tunturin laki näkyy joka paikkaan |
+| 9:29,0 | A46 | **Tuli sammuu.** Hän kääntyy: tunturin laki näkyy joka paikkaan |
 
-Siksi: hän luulee säikäyttäneensä senkin, joka näki hänet.
+Siksi: toinen kerta samalla järvellä, eikä hän päässyt perille.
 
 **12 · Röykkiö uudestaan (9:33,0–10:14,9)** · kertauksen huippu · hänestä: rakentaa, jotta joku näkisi
-Maisema: sama tunturi, lumimyrsky ja sen jälkeen tähdet. Lanka: ei mitään.
+Maisema: sama tunturi, lumimyrsky ja sen jälkeen tähdet. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -276,7 +289,7 @@ Maisema: sama tunturi, lumimyrsky ja sen jälkeen tähdet. Lanka: ei mitään.
 Siksi: ensimmäisen kerran jokin, minkä hän on tehnyt, kestää. Se näkyy kauas.
 
 **13 · Odotus (10:14,9–11:12,7)** · lähes hiljaisuus · hänestä: toivoo, että joku tulee
-Maisema: tähtiyö, kuura ja laakso. Lanka: liikkuva valo on latukone, joka ajaa rataansa.
+Maisema: tähtiyö, kuura ja laakso. Nykyaika: liikkuva valo on latukone, jonka perään jää latu.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -292,7 +305,7 @@ Maisema: tähtiyö, kuura ja laakso. Lanka: liikkuva valo on latukone, joka ajaa
 Siksi: hän rakensi sen, jotta joku tulisi. Kukaan ei tullut.
 
 **14 · Punainen (11:12,7–12:01,9)** · osan kovin kohta, F-duuri, romahdus · hänestä: raivo
-Maisema: revontulet. Lanka: ei mitään. Mikään ei kilpaile tämän kanssa.
+Maisema: revontulet. Nykyaika: ei mitään.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -306,12 +319,12 @@ Maisema: revontulet. Lanka: ei mitään. Mikään ei kilpaile tämän kanssa.
 | 11:47,5 / 11:48,3 / 11:50,6 | A68 / A69 / A70 | Voima loppuu: polvi, käsi, selkä hankeen |
 | 11:52,5 | fer49 | **MAISEMA: punainen vaihtuu vihreäksi.** Koko maa ylhäältä: harju, järvi ja tunturi samassa kuvassa kuin alussa |
 | 11:59,3 | A71 | Vihreä sammuu |
-| 12:00,2 / 12:00,6 | pud5 / tau4 | Pimeä. Kaukana laaksossa palavat tasaiset valot |
+| 12:00,2 / 12:00,6 | pud5 / tau4 | Pimeä |
 
 Siksi: ensimmäinen kerta, kun hän rikkoi tahallaan.
 
 **15 · Kivi (12:01,9–12:54,2)** · kolme hiljaista fraasia ja viimeinen ääni · hänestä: mitä jää
-Maisema: kaamoksen sininen aamu. Lanka ratkeaa: valot sammuvat itsestään.
+Maisema: kaamoksen sininen aamu. Nykyaika: sama latu.
 
 | aika | cue | kuvassa |
 |---|---|---|
@@ -321,15 +334,15 @@ Maisema: kaamoksen sininen aamu. Lanka ratkeaa: valot sammuvat itsestään.
 | 12:15,5 | A74, sf27 | **Hän poimii pienen kiven.** Sama kuva kuin sulasta: avoin kämmen, lähikuva |
 | 12:19,7 | A75, sf28 | **Hän puristaa nyrkin. Kivi kestää** |
 | 12:25,8 | A76, sf29 | Laaja kuva: hän kulkee alas ja **astuu ladun yli pitkällä askeleella, rikkomatta sitä** |
-| 12:34,0 | A77, sf30 | Laaksossa palaa rivi valoja. **Ensimmäistä kertaa hän ei käänny niitä kohti** |
-| 12:44,4 | A78, sf31 | **MAISEMA: viimeinen ääni, ja kaikki valot sammuvat yhtä aikaa.** Hiljaisuudessa sininen aamu ja yhdet jäljet lumessa |
+| 12:34,0 | A77, sf30 | Laaksossa näkyy kylän valoja. **Ensimmäistä kertaa hän ei lähde valoa kohti** |
+| 12:44,4 | A78, sf31 | **MAISEMA: viimeinen ääni.** Sininen aamu. Lumessa on suora latu ja hänen omat jälkensä, jotka kulkevat toiseen suuntaan |
 
 ## 5. Mitä palaa ja mikä on muuttunut
 
 | Syksy | Talvi |
 |---|---|
 | Harju: rikkoo pyörän ilosta (1) | Harju: potkaisee sen pois (9) |
-| Järvi: hajottaa veneen, tuli sammuu (2–3) | Järvi: valo syttyy hänelle, ja jää repeää (10–11) |
+| Järvi: hajottaa veneen, tuli sammuu (2–3) | Järvi: melkein perillä, ja jää repeää (10–11) |
 | Tunturi: röykkiö sortuu vahingossa (4) | Tunturi: röykkiö kestää, ja hän hajottaa sen itse (12–14) |
 | Sulka ei kestä nyrkkiä (8) | Kivi kestää (15) |
 | Katkaisee ladun huomaamattaan (9) | Astuu sen yli (15) |
@@ -342,7 +355,7 @@ Maisema: kaamoksen sininen aamu. Lanka ratkeaa: valot sammuvat itsestään.
 - **Kokeillaan liikkeessä ensin:** kirveen isku, soutaminen, lohkareen nosto ja työntö hartialla, askel ladun yli.
 - **Lähikuvat maalataan erikseen:** katkeava ketju, kenkä ja jälki, kämmen ja sulka, kämmen ja kivi.
 - **Leikkaus ohittaa hankalat vaiheet:** pyörän selkään nousua ja veneeseen astumista ei näytetä.
-- **Väri:** tuli ja lamput ovat keltaisia tai valkoisia. Punainen tulee ensimmäistä kertaa 11:12,7, vihreä 11:52,5. Bussissa ja latukoneessa ei näy punaisia valoja.
+- **Väri:** tuli ja lamput ovat keltaisia. Punainen tulee ensimmäistä kertaa 11:12,7, vihreä 11:52,5. Bussissa ja latukoneessa ei näy punaisia valoja.
 - **Kaikki muut mitatut cuet** saavat kuvan vastineen kohtauskortteihin, kun käsikirjoitus on hyväksytty.
 
 ## 7. Tausta
