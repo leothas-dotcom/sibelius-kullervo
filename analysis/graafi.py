@@ -229,11 +229,12 @@ def portti(solmut, args):
     if abs(ed - KESTO) > 0.15:
         vikoja.append("loppu puuttuu")
     puuttuu = []
+    riviajat = [t for k in kk for r in k["rivit"] for t in r[0]]  # oppaan ankkurin rivi kattaa samalla hetkella olevan cuen
     for lyh, nimi in (("A", "aksentti_A"), ("sf", "subito_f"), ("pud", "pudotus"), ("FF", "tasanne_ff"), ("lau", "lau")):
         for cid, t in ajat.items():
             if (m := re.fullmatch(rf"{nimi}_?(\d+)", cid)) and f"{lyh}{int(m[1])}" not in kaytetyt:
                 samaan = [x for x in kaytetyt if (o := cueaika(ajat, x)) is not None and abs(o - t) <= 0.6]
-                if not samaan:
+                if not samaan and not any(abs(x - t) <= 0.6 for x in riviajat):
                     puuttuu.append(f"{lyh}{int(m[1])} ({mmss(t)})")
     print(f"ISOT CUET ILMAN KUVAA: {', '.join(puuttuu) or 'ei yhtään'}")
     runko = teksti.split("## 4.")[1].split("## 5.")[0] if "## 4." in teksti else teksti

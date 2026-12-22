@@ -8,9 +8,11 @@ Käyttäjä (Niko) on orkesterimuusikko. Vastaa suomeksi, lyhyesti.
 Yksityiskohdat: `graafi.py hae sana`, `solmu ID` (Nikon sanat lokista), `aika m:ss` (mitä oppaan mukaan soi juuri silloin). Ennen kuin mitään näytetään Nikolle: `graafi.py portti`.
 Lokia ei lueta kokonaan. Uusi päätös tai palaute kirjataan samalla kertaa lokiin sanatarkasti ja graafiin solmuksi; sen jälkeen `graafi.py tarkista`.
 
-**Kullervo on ainoa hahmo** (Niko 22.12.2026): ei ihmisiä, ei eläimiä, joilla on rooli, ei ihmisiä ruudulla. Juonta ei mietitä ennen kuin opas, säännöt, tyyliohje ja taustatutkimus on luettu.
+**Kullervo on ainoa hahmo** (Niko 22.12.2026): ei ihmisiä, ei eläimiä, joilla on rooli, ei ihmisiä ruudulla. Joutsenparvi saa olla mukana maisemana.
+**Kritiikki ei ole kielto** (Niko 22.12.2026): sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista; perustelu kirjataan käsikirjoitukseen. Juonta ei mietitä ennen kuin opas, säännöt, tyyliohje ja taustatutkimus on luettu.
 
-**Tehtävä, joka on unohdettu liian monta kertaa:** I osa on Johdanto (1/5). Se **esittelee Kullervon: millainen ihminen hän on**. Se ei kerro Kalevalan
+**Tehtävä, joka on unohdettu liian monta kertaa:** I osa on Johdanto (1/5). Se **esittelee Kullervon: millainen ihminen hän on**. Tarinan pointti on musiikki, joka esittelee hänet; **teema** on sanoma, **juoni** on se, miten se kerrotaan.
+Some, puhelin ja nykyajan haasteet ovat tausta, eivät aihe (Niko 22.12.2026, "ehkä kymmenennen kerran"). Se ei kerro Kalevalan
 tapahtumia. 0–7 s on alkuruutu. Jokaisessa kohtauksessa on yksi paikka, yksi teko ja yksi seuraus, ja tilanne on arkijärjellä ymmärrettävä.
 
 ## Roolit (käyttäjän päätös 6.12.2026)
@@ -69,7 +71,7 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 |---|---|---|
 | Mitä musiikissa kuuluu, kuka soittaa, miltä se tuntuu? | `docs/kuunteluopas.md`: 76 palaa, 223 nimettyä kohtaa (ankkuria) | sekunteja, kuvaa, tarinaa |
 | Milloin se tapahtuu tässä levytyksessä? | `annotations/ajat_kullervo1.json`: ankkurien ajat ja tahtikartta; luettava versio `runs/opas/kuunteluopas_kullervo1.md` | selityksiä |
-| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (22.12.2026: ei voimassa olevaa versiota) | musiikin analyysia, tyyliohjeita |
+| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (v16 "Katso", odottaa Nikon hyväksyntää) | musiikin analyysia, tyyliohjeita |
 | Miltä se näyttää? | `docs/visuaalinen_tyyli.md` (voittaa briefit; luku 4 = säännöt musiikin iskuille) | tapahtumia |
 | Mitä saa ja ei saa tehdä? | `docs/saannot.md` | tyylin ja tarinan sisältöä |
 | Kuka Kullervo on, mitä teemat merkitsevät? | `docs/tutkimus/` (`sakeet.md`, `hahmot.md`, `teemat_kirjallisuus.md`) | meidän tarinaamme |

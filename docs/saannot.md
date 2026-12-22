@@ -12,6 +12,8 @@ toteutatte piirulleen. Ja se pitää tulla taustatutkimuksesta, visuaalisesta ty
 Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten, numeroittain.
 
 ## A. Työtapa
+0. **Kritiikki ei ole kielto** (Niko 22.12.2026). Se koskee sitä toteutusta, jonka hän näki, ei asiaa ikuisesti. **Sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista.**
+   Rikkomus kirjoitetaan käsikirjoitukseen: mikä sääntö, missä kohtauksessa ja miksi. Tekijänoikeus, tietoturva ja se, että vain Niko hyväksyy tarinan, pysyvät ehdottomina.
 1. **Yksi tehtävä.** Teet täsmälleen briefin tehtävän. Et laajenna, et korjaa muiden työtä, et keksi omia linjauksia.
    Jos brief on ristiriidassa näiden sääntöjen tai tyyliohjeen kanssa, pysähdy ja raportoi ristiriita.
 2. **Omat tiedostot.** Kirjoitat vain briefissä nimettyihin tiedostoihin. Yhteisiin tiedostoihin (`visual/runko.js`,
@@ -46,14 +48,14 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (ei voimassa olevaa versiota 22.12.2026). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
+14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (v16 "Katso", odottaa Nikon hyväksyntää; rakennetaan vasta sen jälkeen). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
 
 ## D. Hahmot
 16b. **Kullervo on ainoa hahmo** (Niko 22.12.2026, kahdesti). Ei muita ihmisiä, ei edes kaukana; ei eläimiä, joilla on rooli; ei ihmisiä valokuvassa,
-    ruudulla tai peilissä. Lintuparvi taivaalla on maisemaa, jos se ei tee mitään hänelle eikä hän sille. Koskee myös käsikirjoitusta.
+    ruudulla tai peilissä. Koskee myös käsikirjoitusta. **Joutsenet saavat olla mukana** (Niko 22.12.2026): parvena, osana maisemaa, ei nimettynä ystävänä eikä komiikkana.
 17. Kullervo on **oikea hahmo, ei pelkkä siluetti**: monipuolinen, hyvännäköinen, ilmaisuvoimainen (Niko 6.12.2026).
     Ilmaisu tulee sekä kasvoista ja ilmeistä (Niko hyväksyi maalatun kasvotyylin `runs/hahmo/v1d`) että asennosta ja
     sen linjasta, painosta, liikkeestä, mittakaavasta, sommittelusta, väristä, tukasta ja vaatteesta. I osa on Kullervon
