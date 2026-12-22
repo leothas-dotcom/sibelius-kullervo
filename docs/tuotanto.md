@@ -2570,3 +2570,7 @@ Kolme tuoretta tarkastajaa ilman projektin tietoja (A kädet, jalat ja esineet; 
 4. "Ootko sä vetänyt jotain sieniä?"
 
 **Tuottaja:** kyse oli käsikirjoituksen taulukon "Mitä muutettiin" rivistä 11, 13, 16, jonka sarakkeessa "Ennen" luki "kuusiaita peittää ihmiset, varjot lankeavat kuusista". Se oli edellisen mallin poistettu ratkaisu, mutta taulukosta sitä ei voinut erottaa nykyisestä suunnitelmasta. Sarakkeet nimetty uudestaan ("Poistettu (ei enää elokuvassa)" ja "Nyt voimassa") ja rivi kirjoitettu selväksi. Auki edelleen ja Nikon päätettävä: nykyisessä käsikirjoituksessa muut juhlijat näkyvät K11, K13 ja K16:ssa lumella varjoina kuvan reunan takaa (harkittu poikkeus sääntöön "Kullervo on ainoa hahmo"). Tuottajan suositus: ei varjoja; juhla näytetään jäljillä (tulien rivi, monen saappaan polku, potkukelkat, höyryävät mukit, nuotion valo reunan takaa, raketit).
+
+5. "Ihan oikeesti perustellaan nyt tämän, että sä oot käyttänyt 4 miljoonaa tokenia johonkin jalan läpimenemisestä johonkin yhdestä laudasta."
+
+**Tuottaja:** ei ole perusteltavissa. Tulos oli K1–K2 eli 47 sekuntia 774:stä (6 %). Kulut: kuusi raatikierrosta, 18 agenttiajoa, joissa kussakin 24–32 kuvaa; tuottaja katsoi samat kuvat täydessä koossa joka kierroksella ja kirjoitti koodin itse pääistunnossa. Sääntö F 18 on tehty estämään tämä.
