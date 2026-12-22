@@ -146,61 +146,91 @@ def aika(solmut, args):
             print(f"   {c:6.1f}  {cid}")
 
 
+LYH = {"A": "aksentti_A", "B": "aksentti_B", "sf": "subito_f", "sp": "subito_p", "fer": "fermaatti", "FF": "tasanne_ff", "fr": "fraasi_alku",
+       "kr": "cresc_aalto", "dim": "dim_aalto", "ka": "cresc_kaari", "rit": "ritardando", "acc": "accelerando", "pud": "pudotus", "tau": "tauko",
+       "hil": "hiljaisuus", "pz": "pizz_ehdokas", "taso": "taso_askel", "ryt": "pintarytmi_tiheys"}
+
+
+def tapahtumat():
+    """Lyhenne -> aika: cuet, lautaset, pyyhkäisyt ja triangelijaksot."""
+    ajat = {i: t for t, i in cuet()}
+    t = json.loads((JUURI / "annotations/tapahtumat_kullervo1.json").read_text(encoding="utf-8"))
+    for lyh, lista in (("lau", t["lautaset"]), ("py", t["pyyhkaisyt"]), ("tri", [x for x in t["triangeli"] if x["laji"] == "jakso"])):
+        for n, x in enumerate(lista, 1):
+            ajat[f"{lyh}{n}"] = x.get("t", x.get("alku"))
+    return ajat
+
+
+def cueaika(ajat, lyh):
+    m = re.fullmatch(r"([A-Za-z]+)(\d+)", lyh)
+    return None if not m else ajat.get(lyh, ajat.get(f"{LYH.get(m[1])}_{int(m[2]):03d}"))
+
+
 def kohtaukset(teksti):
-    """Kohtausten otsikot muodossa **N · Nimi (alku–loppu).** ja luetelmakohtien alussa olevat ajat."""
+    """Otsikko **N · Nimi (m:ss,s–m:ss,s)** ja taulukon rivit | aika / aika | cue / cue | kuvassa |. Lihavoitu rivi = tapahtuma."""
     tulos, nyt = [], None
     for r in teksti.splitlines():
-        m = re.match(r"\*\*(\d+) · (.+?) \(([\d,]+)–([\d,]+)\)", r)
+        m = re.match(r"\*\*(\d+) · (.+?) \((\d+:[\d,]+)–(\d+:[\d,]+)\)", r)
         if m:
-            nyt = dict(nro=int(m[1]), nimi=m[2], alku=float(m[3].replace(",", ".")), loppu=float(m[4].replace(",", ".")), ajat=[])
+            nyt = dict(nro=int(m[1]), nimi=m[2], alku=sek(m[3]), loppu=sek(m[4]), rivit=[])
             tulos.append(nyt)
-            continue
-        if r.startswith("## "):
+        elif r.startswith("## "):
             nyt = None
-        if nyt and r.startswith("- ") and not r.startswith("- **Seuraus"):
-            for a in re.findall(r"(?<![\d:,])(\d{1,3}(?:,\d)?)(?=(?:–\d{1,3}(?:,\d)?)?(?: / |:| \([^)]*\):))", r):
-                nyt["ajat"].append(float(a.replace(",", ".")))
+        elif nyt and re.match(r"\| \d+:", r):
+            k = [x.strip() for x in r[1:-1].split("|")]
+            nyt["rivit"].append(([sek(x) for x in k[0].split(" / ")], k[1].split(" / "), k[2]))
     return tulos
 
 
 def portti(solmut, args):
     teksti = (JUURI / args[0] if args else DOCS / "kasikirjoitus.md").read_text(encoding="utf-8")
-    kk, vikoja = kohtaukset(teksti), 0
+    kk, ajat, kaytetyt = kohtaukset(teksti), tapahtumat(), set(re.findall(r"\b(?:A|sf|pud|FF|lau|tau)\d+\b", teksti))
     if not kk:
         sys.exit("Käsikirjoituksesta ei löytynyt kohtauksia.")
-    c = [t for t, _ in cuet()]
-    print("KOHTAUKSET (kesto, ajoitettuja tapahtumia, sekuntia tapahtumaa kohti)")
-    ed = 7.1
+    vikoja, ed = [], 0.0
+    print("KOHTAUKSET: kesto · tapahtumia · sekuntia tapahtumaa kohti · pisin väli rivien välillä")
     for k in kk:
-        kesto = k["loppu"] - k["alku"]
-        n = len(k["ajat"]) or 1
-        h = []
+        kesto, h = k["loppu"] - k["alku"], []
         if abs(k["alku"] - ed) > 0.15:
-            h.append(f"aikajanassa aukko: edellinen loppui {ed}")
-        if kesto / n < MIN_S_PER_TAPAHTUMA:
-            h.append("LIIAN TIHEÄ")
-        irti = [a for a in k["ajat"] if min(abs(a - x) for x in c) > 0.6]
-        if irti:
-            h.append(f"ei cueta lähellä: {irti}")
-        ulkona = [a for a in k["ajat"] if not k["alku"] - 0.6 <= a <= k["loppu"] + 0.6]
-        if ulkona:
-            h.append(f"aika kohtauksen ulkopuolella: {ulkona}")
-        vikoja += len(h)
-        print(f"  {k['nro']:>2} {k['nimi']:<30} {kesto:5.1f} s  {n:>2}  {kesto / n:4.1f}  {' · '.join(h)}")
+            h.append("aikajanassa aukko")
         ed = k["loppu"]
+        n = sum("**" in kuva for _, _, kuva in k["rivit"])
+        kaikki = [k["alku"]] + sorted(t for r in k["rivit"] for t in r[0]) + [k["loppu"]]
+        vali = max(b - a for a, b in zip(kaikki, kaikki[1:]))
+        for rt, rc, kuva in k["rivit"]:
+            if len(rt) != len(rc):
+                h.append(f"{mmss(rt[0])}: {len(rt)} aikaa, {len(rc)} cueta")
+            for t, c in zip(rt, rc):
+                for lyh in c.split(", "):
+                    oikea = cueaika(ajat, lyh.replace(" ", ""))
+                    if oikea is not None and abs(oikea - t) > 0.35:
+                        h.append(f"{lyh} on {mmss(oikea)}, ei {mmss(t)}")
+                    elif oikea is None and re.fullmatch(r"[A-Za-z]+\d+", lyh):
+                        h.append(f"cueta {lyh} ei ole")
+                if not k["alku"] - 0.2 <= t <= k["loppu"] + 0.2:
+                    h.append(f"{mmss(t)} on kohtauksen ulkopuolella")
+        if n and kesto / n < MIN_S_PER_TAPAHTUMA:
+            h.append("LIIAN TIHEÄ")
+        if n and kesto / n > 20:
+            h.append("LIIAN TYHJÄ")
+        vikoja += h
+        if k["rivit"]:
+            print(f"  {k['nro']:>2} {k['nimi']:<22}{kesto:5.1f} s · {n} · {kesto / n if n else 0:4.1f} · {vali:4.1f}  {' · '.join(h)}")
     if abs(ed - KESTO) > 0.15:
-        vikoja += 1
-        print(f"  Loppu puuttuu: {ed} / {KESTO}")
+        vikoja.append("loppu puuttuu")
+    puuttuu = []
+    for lyh, nimi in (("A", "aksentti_A"), ("sf", "subito_f"), ("pud", "pudotus"), ("FF", "tasanne_ff"), ("lau", "lau")):
+        for cid, t in ajat.items():
+            if (m := re.fullmatch(rf"{nimi}_?(\d+)", cid)) and f"{lyh}{int(m[1])}" not in kaytetyt:
+                samaan = [x for x in kaytetyt if (o := cueaika(ajat, x)) is not None and abs(o - t) <= 0.6]
+                if not samaan:
+                    puuttuu.append(f"{lyh}{int(m[1])} ({mmss(t)})")
+    print(f"ISOT CUET ILMAN KUVAA: {', '.join(puuttuu) or 'ei yhtään'}")
     runko = teksti.split("## 4.")[1].split("## 5.")[0] if "## 4." in teksti else teksti
-    print("KIELLETYT SANAT KOHTAUKSISSA")
-    for s in solmut.values():
-        for r, w in s["suhteet"]:
-            if r == "sanat":
-                loydot = [x for x in w.split("/") if re.search(rf"\b{re.escape(x)}", runko, re.I)]
-                if loydot:
-                    vikoja += 1
-                    print(f"  {s['id']}: {loydot} – {s['tieto']}")
-    print(f"KONEEN LÖYDÖT: {vikoja}\n\nVASTAA NÄIHIN ITSE ENNEN KUIN NÄYTÄT NIKOLLE")
+    sanaviat = [f"{s['id']}: {l}" for s in solmut.values() for r, w in s["suhteet"] if r == "sanat"
+                if (l := [x for x in w.split("/") if re.search(rf"\b{re.escape(x)}", runko, re.I)])]
+    print(f"KIELLETYT SANAT: {', '.join(sanaviat) or 'ei yhtään'}")
+    print(f"KONEEN LÖYDÖT: {len(vikoja) + len(puuttuu) + len(sanaviat)}\n\nVASTAA NÄIHIN ITSE ENNEN KUIN NÄYTÄT NIKOLLE")
     for s in solmut.values():
         if s["tila"] == "ydin" and s["osio"].startswith(("Tehtävä", "Vaatimukset", "Kiellot")):
             print("  [ ] " + rivi(s))

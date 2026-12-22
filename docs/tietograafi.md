@@ -84,7 +84,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K6 | hylätty | Linja (v7): sähkölinja ja keksitty huoltomies. | johtuu:E2 | tuotanto.md#Linja |
 | K7 | hylätty | Kalevalan tarina modernina (v8): koko Kullervon tarina 12 minuutissa, 5–8 tapahtumaa kohtausta kohti. Väärä tehtävä (T2) ja mahdottomat ajat (V3). | johtuu:T2, johtuu:V3 | tuotanto.md#v8 ei kelpaa |
 | K8 | hylätty | Vene (v9): mies vetää perittyä venettä köydellä maata pitkin. Outo asetelma, jota pitää selittää; taas yksi esine venytettynä koko elokuvaksi. | johtuu:V17 | tuotanto.md#Vene ei mahdu bussiin |
-| K10 | avoin | **Ehdotus: Kullervo etsii paikkaansa.** Nuori mies kulkee Suomen läpi; joka paikassa hän yrittää, hänen voimansa pilaa sen, ja hän joutuu lähtemään. Tavallisia paikkoja ja tekoja. Odottaa Nikon vastausta. | johtuu:P2, johtuu:P1, johtuu:T2, johtuu:V17 | kasikirjoitus.md#Ehdotettu perusidea |
+| K10 | ydin | **Hyväksytty perusidea (Niko 22.12.): Kullervo etsii paikkaansa.** Nuori mies kulkee Suomen läpi; joka paikassa hän yrittää, hänen voimansa pilaa sen, ja hän joutuu lähtemään. Tavallisia paikkoja ja tekoja. | johtuu:P2, johtuu:P1, johtuu:T2, johtuu:V17 | tuotanto.md#On, kirjoita käsis |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -149,12 +149,31 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | W7 | voimassa | Nikon sanat kirjataan lokiin sanatarkasti ja lisätään tänne solmuksi samalla kertaa. | koskee:F6 | tuotanto.md#knowledge graph |
 
 ## Kohtaukset
-Tyhjä, kunnes käsikirjoitus on hyväksytty. Tunnus S1, S2 …, tieto alkaa ajalla [m:ss–m:ss].
+Käsikirjoitus v10. Punainen lanka: muiden valo kaukana, ja hän sen ulkopuolella.
+
+| id | tila | tieto | suhteet | lähde |
+|---|---|---|---|---|
+| S0 | avoin | [0:00–0:07] Alkuruutu: tumma järvi ja teoksen nimi. | soi:M0, nayttaa:H9 | kasikirjoitus.md#**0 · Alkuruutu |
+| S1 | avoin | [0:07–1:29] Harju: pyöräilee iloisena, polkee niin kovaa että ketju katkeaa. | soi:M1, soi:M2, nayttaa:H0 | kasikirjoitus.md#**1 · Harju |
+| S2 | avoin | [1:29–1:55] Ranta: laulaa itsekseen; vastarannan nuotio hiipuu; saa idean viedä puita. | soi:M3, nayttaa:H3, nayttaa:H4, johtuu:S1 | kasikirjoitus.md#**2 · Ranta |
+| S3 | avoin | [1:55–2:42] Halot: lastaa veneen ja soutaa täysillä; airo ja vene hajoavat; kukaan ei tiedä, että hän oli tulossa. | soi:M4, nayttaa:H2, nayttaa:H6, johtuu:S2, johtuu:P1 | kasikirjoitus.md#**3 · Halot |
+| S4 | avoin | [2:42–3:45] Kiviröykkiö: nostaa suurimman kiven ja huutaa; röykkiö sortuu, sumu eksyttää. | soi:M5, soi:M6, nayttaa:H5, johtuu:S3 | kasikirjoitus.md#**4 · Kiviröykkiö |
+| S5 | avoin | [3:45–5:02] Jäljet: seuraa jalanjälkiä, jotka ovat hänen omiaan; juoksee valoa kohti, pitkospuut katkeavat. | soi:M7, nayttaa:H3, johtuu:S4 | kasikirjoitus.md#**5 · Jäljet |
+| S6 | avoin | [5:02–5:29] Pysäkki: hakkaa lähtevän bussin kylkeä; ihmiset säikähtävät, bussi kiihdyttää pois. | soi:M8, nayttaa:H7, johtuu:S5, johtuu:P4 | kasikirjoitus.md#**6 · Pysäkki |
+| S7 | avoin | [5:29–6:28] Joutsenet: hetken yksi niistä, juoksee sekaan ja ajaa ne pois. | soi:M9, nayttaa:H3, johtuu:S6, johtuu:P3 | kasikirjoitus.md#**7 · Joutsenet |
+| S8 | avoin | [6:28–7:18] Ensilumi: sulka kämmenellä, puristaa sen rikki; talvi tulee. | soi:M11, soi:M12, nayttaa:H0, johtuu:S7 | kasikirjoitus.md#**8 · Ensilumi |
+| S9 | avoin | [7:18–8:04] Harju talvella: kahlaa, potkaisee pyörän jäälle; nuotio palaa taas. | soi:M13, nayttaa:H5, lunastaa:S1, johtuu:S8, johtuu:P5 | kasikirjoitus.md#**9 · Harju talvella |
+| S10 | avoin | [8:04–8:57] Jää: kävelee varovasti yli, joku näkee hänet, hän alkaa juosta. | soi:M14, nayttaa:H4, lunastaa:S2, johtuu:S9 | kasikirjoitus.md#**10 · Jää |
+| S11 | avoin | [8:57–9:33] Railo: jää repeää, ihmiset perääntyvät ja lähtevät. | soi:M15, nayttaa:H2, lunastaa:S3, johtuu:S10 | kasikirjoitus.md#**11 · Railo |
+| S12 | avoin | [9:33–10:15] Röykkiö uudestaan: rakentaa suuremman, ja se pysyy; huuto. | soi:M15, nayttaa:H6, lunastaa:S4, johtuu:S11, johtuu:P9 | kasikirjoitus.md#**12 · Röykkiö uudestaan |
+| S13 | avoin | [10:15–11:13] Odotus: juoksee lamppua vastaan, se kääntyy pois; kivi putoaa. | soi:M16, nayttaa:H3, johtuu:S12 | kasikirjoitus.md#**13 · Odotus |
+| S14 | avoin | [11:13–12:02] Punainen: hajottaa itse ainoan, joka kesti; punainen taivas vaihtuu vihreäksi. | soi:M17, soi:M18, nayttaa:H7, lunastaa:S12, johtuu:S13, johtuu:P7 | kasikirjoitus.md#**14 · Punainen |
+| S15 | avoin | [12:02–12:54] Kivi: puristaa kiven, se kestää; kulkee valojen ohi yksin. | soi:M19, nayttaa:H0, lunastaa:S8, johtuu:S14 | kasikirjoitus.md#**15 · Kivi |
 
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---|---|---|
-| F1 | ydin | `docs/kasikirjoitus.md`: voimassa olevaa käsikirjoitusta ei ole; siinä on vain ehdotettu perusidea. | koskee:K10 | kasikirjoitus.md#Voimassa olevaa käsikirjoitusta ei ole |
+| F1 | ydin | `docs/kasikirjoitus.md`: v10 "Kullervo etsii paikkaansa", koko 12:54 kohtauksittain cueineen. | koskee:K10 | kasikirjoitus.md#v10 |
 | F2 | voimassa | `docs/kuunteluopas.md`: musiikki; §7 teemakirja (Niko hyväksyi 6.12.), §8 jaksot K01–K21. | koskee:M10 | tuotanto.md#teemakirja hyväksytty |
 | F3 | kumottu | `docs/visuaalinen_tyyli.md` v6: kuvaa hylättyä Sisäkkäin-elokuvaa. Uusi tyyliohje kirjoitetaan, kun käsikirjoitus on hyväksytty. | koskee:K5 | visuaalinen_tyyli.md#Sisäkkäin |
 | F4 | voimassa | `docs/saannot.md`: agenttien säännöt; §0, A, B, D ja E ovat voimassa. | | saannot.md#Agenttien säännöt |
@@ -166,5 +185,5 @@ Tyhjä, kunnes käsikirjoitus on hyväksytty. Tunnus S1, S2 …, tieto alkaa aja
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---|---|---|
-| A1 | avoin | Hyväksyykö Niko perusidean K10? Mitään ei kirjoiteta eikä rakenneta ennen sitä. | koskee:K10 | kasikirjoitus.md#odottaa Nikon vastausta |
-| A2 | avoin | Hyväksynnän jälkeen: käsikirjoitus koko 12:54:lle, portti ja kriitikko, uusi tyyliohje, sitten kuvat. | koskee:F3, koskee:W1 | tuotanto.md#hyväksytetään Nikolla yhdellä lauseella |
+| A1 | avoin | Hyväksyykö Niko käsikirjoituksen v10? Kuvia ei tehdä ennen sitä. | koskee:F1 | kasikirjoitus.md#odottaa hyväksyntää |
+| A2 | avoin | Hyväksynnän jälkeen: tyyliohje, hankalien liikkeiden koe (kirves, soutu, kiven nosto), kohtauskortit kaikille cueille, sitten kuvat. | koskee:F3, koskee:W1 | kasikirjoitus.md#Kokeillaan liikkeessä ensin |

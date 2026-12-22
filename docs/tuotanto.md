@@ -2293,3 +2293,12 @@ Kesken työn (sanatarkasti):
 > "Siis mitä vittua sä oikein hallusinoit? Vene ei mahdu bussiin. Mitä ihmettä? Vene on jumissa 2 männyn välissä. Siis onko se veneessä niinku metsässä? Mitä ihmettä sä niinku kelaat nyt?"
 
 **Tuottaja:** v9 hylätty ja arkistoitu. Syy: mies, joka vetää venettä asfaltilla ja metsässä, on asetelma, jonka joutuu selittämään. Myös kriitikko sanoi: "Miksi mies vetää venettä asfaltilla? Katsoja näkee vain tyypin, jolla on vene." Keksin yhden esineen ja venytin sen koko elokuvaksi, vaikka sama virhe oli tehty kortilla ja pallolla. **Sääntö:** tilanteen pitää olla arkijärjellä uskottava ja ymmärrettävä heti. Perusidea hyväksytetään Nikolla yhdellä lauseella ennen kuin käsikirjoitusta kirjoitetaan.
+
+### 22.12.2026 klo n. 11.30 – Niko hyväksyi perusidean
+> "On, kirjoita käsis"
+
+Vastaus kysymykseen: onko "Kullervo etsii paikkaansa" oikea perusidea. Hyväksytty lause: "Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään." Samassa viestissä hän näki rungon: harju, ranta, työt ja vene, tunturi, yö ja bussipysäkki, joutsenet, ensilumi, talvi, punainen ja vihreä, matka jatkuu yksin.
+
+**Tuottaja:** käsikirjoitus v10 kirjoitettu (`docs/kasikirjoitus.md`): 15 kohtausta ja alkuruutu, joka rivillä aika ja cue. Uutta runkoon nähden: muiden valo kaukana punaisena lankana, kiviröykkiö tunturilla (sortuu vahingossa, rakennetaan uudestaan, hajotetaan itse), sulka ja kivi nyrkissä. `graafi.py portti` tarkistaa nyt taulukoista jokaisen ajan cueta vasten, tapahtumien tiheyden ja sen, ettei yksikään iso cue jää ilman kuvaa.
+
+**Kriitikko v10:lle (kaksi lukukertaa) ja tuottajan päätökset:** ensimmäinen luku löysi kahdeksan vikaa, kaikki hyväksyttiin. Tärkeimmät muutokset: hiipuva nuotio kertoo, miksi puita tarvitaan · hän lastaa veneen ja soutu kestää yhdeksän sekuntia (viisi täyttä vetoa kolmessa sekunnissa olisi ollut koominen) · metsässä hän seuraa omia jälkiään, ei myöhästyvää varjoa · bussin kylkeen hakkaaminen tielle ryntäämisen tilalla · hän juoksee lamppua vastaan eikä vain odota · lopussa hän kulkee valojen ohi, ei niitä kohti. Toinen luku löysi pieniä jatkuvuusvikoja (merkkikivet sumussa, aamun valo lopussa, lastauksen kiire); korjattu. Portti: 0 löydöstä.
