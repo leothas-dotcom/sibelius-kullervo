@@ -198,6 +198,7 @@ def portti(solmut, args):
     if not kk:
         sys.exit("Käsikirjoituksesta ei löytynyt kohtauksia.")
     vikoja, ed = [], 0.0
+    kestot = {i: x["loppu"] for i, x in json.loads((JUURI / "annotations/ajat_kullervo1.json").read_text(encoding="utf-8"))["ajat"].items() if x.get("loppu")}
     print("KOHTAUKSET: kesto · tapahtumia · sekuntia tapahtumaa kohti · pisin väli rivien välillä")
     for k in kk:
         kesto, h = k["loppu"] - k["alku"], []
@@ -213,7 +214,7 @@ def portti(solmut, args):
             for t, c in zip(rt, rc):
                 for lyh in c.split(", "):
                     oikea = cueaika(ajat, lyh.replace(" ", ""))
-                    if oikea is not None and abs(oikea - t) > 0.35:
+                    if oikea is not None and abs(oikea - t) > 0.35 and not oikea <= t <= kestot.get(lyh, 0) + 0.35:  # kestava ankkuri: mika tahansa hetki sen aikana
                         h.append(f"{lyh} on {mmss(oikea)}, ei {mmss(t)}")
                     elif oikea is None and re.fullmatch(r"[A-Za-z]+\d+", lyh):
                         h.append(f"cueta {lyh} ei ole")

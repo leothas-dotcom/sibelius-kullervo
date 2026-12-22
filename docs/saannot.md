@@ -49,7 +49,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
     tummempia ja saavat reunavalon. Ei kahta varjoa yhdestä valosta, ei tummia kiekkoja jalkojen alla, ei hehkua ilman lähdettä.
 
 ## C. Tyyli
-14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (ei hyväksyttyä versiota; kokeilu v19 "Uudenvuodenilta"; rakennetaan vasta, kun Niko on hyväksynyt). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
+14. Tyyli: `docs/visuaalinen_tyyli.md` versio 7 (luonnos 22.12.2026), sisältö: `docs/kasikirjoitus.md` (v20 "Uudenvuodenilta", odottaa Nikon hyväksyntää; rakennetaan vasta sen jälkeen). Aiemmat tyylit (Sisäkkäin, Lasikuula, postikortit, kudos, monumentti) eivät ole voimassa. Musiikin iskut: tyyliohjeen luku 4. Punainen säästetään huippuun 11:12,7.
 15. Testit pysäytyskuvalle: kuin maalattu taulu, yksi selvä pääasia; ei "lattea", ei "päälle liimattu hahmo", ei
     fotorealismia, ei mutaa, ei lukukelvotonta puhelimella.
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
