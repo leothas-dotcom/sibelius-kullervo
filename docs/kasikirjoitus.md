@@ -1,5 +1,7 @@
 # Käsikirjoitus v6: SISÄKKÄIN (tuottaja 22.12.2026)
 
+> **HYLÄTTY, Niko 22.12.2026 klo 8.51. Ei rakenneta tästä.** Syyt: `tuotanto.md`, 22.12. klo 8.51. Uusi käsikirjoitus alkaa Kullervon hahmosta (2027) ja teemakirjasta (`kuunteluopas.md` §7).
+
 Määräävä dokumentti: mitä tapahtuu, missä cuessa, miksi, ja miten seuraavaan mennään. Ulkoasu: `visuaalinen_tyyli.md`. Musiikki: `kuunteluopas.md`.
 Vanhat versiot: `docs/hylatyt/`. Lähtökohta: Nikon palaute 22.12.2026 (sanatarkasti `tuotanto.md`).
 
