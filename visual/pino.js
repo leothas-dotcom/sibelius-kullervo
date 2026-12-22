@@ -343,7 +343,7 @@ export function kuva(nimi, w, h, piirto) {
 export function elava(nimi, w, h, avain, piirto) {
   let k = elavat.get(nimi);
   if (!k || k.w !== w || k.h !== h) { const c = new OffscreenCanvas(w, h); k = { c, ctx: c.getContext('2d'), tex: uusiTex(), w, h, avain: null }; elavat.set(nimi, k); }
-  if (k.avain !== avain) { const x = k.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h); x.save(); piirto(x, w, h); x.restore(); lataaTex(k.tex, k.c); k.avain = avain; }
+  if (k.avain !== avain) { const x = k.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.lineCap = 'round'; x.lineJoin = 'round'; x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h); x.save(); piirto(x, w, h); x.restore(); lataaTex(k.tex, k.c); k.avain = avain; }
   return k;
 }
 export const lin = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); };

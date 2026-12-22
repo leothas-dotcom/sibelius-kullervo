@@ -3,7 +3,7 @@
 // Yksikkö = metri. Kamera katsoo +z. Koti on aina vasemmalla ja juhla oikealla. Ei satunnaisuutta (rnd, hash1).
 import { kuva, elava, lin, ker, sek3 } from './pino.js';
 import * as M from './maalaus.js';
-import { piirraKeho, otePiste, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraPyora, piirraKasi } from './keho.js';
+import { KEHOVARIT, piirraKeho, otePiste, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraPyora, piirraKasi } from './keho.js';
 import { piirraKasvot, ILMEET, sekoita } from './hahmo.js';
 import { rnd, hash1 } from './data.js';
 import { palikka } from './kortti.js';
@@ -13,6 +13,7 @@ export { clamp, smooth, smoother, lerp, reitti, jousi, sammuu, syttyy, kulje } f
 // oppaan ankkurien ajat (annotations/ajat_kullervo1.json): aika('teema_huippu') -> sekunteina, loppu('...') -> kestävän ankkurin loppu
 let AJAT = null; export async function lataaAjat() { AJAT ||= (await (await fetch(new URL('../annotations/ajat_kullervo1.json', import.meta.url))).json()).ajat; }
 export const aika = (n) => { if (!AJAT[n]) throw new Error('tuntematon ankkuri: ' + n); return AJAT[n].t; }, loppu = (n) => AJAT[n].loppu ?? AJAT[n].t;
+Object.assign(KEHOVARIT, { kortti: '#161922', korttiV: '#0C0E15' });   // kädessä on puhelin, ei kortti: tumma kehys
 const PI = Math.PI, { lg, rg, al, sek, kaari, polku, lumipallo } = M;
 
 // ------------------------------------------------------------------ VALO: illan kulku (lineaarinen). ymp = joka suunnasta, yla = ylhäältä, sumu = kaukaisuuden väri
@@ -60,8 +61,8 @@ export function vaarat(c, w, h, o = {}) {
 export const vaaraTaso = (nimi, x, y, z, w, h, o = {}) => ({ l: 'kuva', kuva: kuva('vaara_' + nimi, o.px ?? 4096, Math.round((o.px ?? 4096) * h / w), (c, a, b) => vaarat(c, a, b, o)), x, y, z, w, h, savy: o.savy, sumuK: o.sumuK ?? 1 });
 
 // ------------------------------------------------------------------ PALIKAT: vanhojen kohtausten hyväksytyt piirrokset (kortti.js) tasoina. Mitat: h = korkeus metreinä, kuva on 2 kertaa leveämpi kuin puu
-const mantyP = (siemen, V) => kuva(`mantyP${siemen}|${V.vari}|${V.valoVari}|${V.runko}`, 1400, 1400, (c, w, h) => { palikka('manty', c, { x: w / 2, y: h * 0.985, h: h * 0.90, siemen, vari: V.vari, valoVari: V.valoVari, runko: V.runko, valo: V.reuna ?? 0.05 }, V.valo); if (V.lumi) { const o = new OffscreenCanvas(w, h), m = o.getContext('2d'); m.drawImage(c.canvas, 0, 0); m.globalCompositeOperation = 'source-in'; m.fillStyle = V.lumi; m.fillRect(0, 0, w, h); m.globalCompositeOperation = 'destination-out'; m.drawImage(c.canvas, 0, h * (V.lumiP ?? 0.016)); c.drawImage(o, 0, 0); } });
-export const manty2 = (siemen, x, y, z, h, V, o = {}) => ({ l: 'kuva', kuva: mantyP(siemen, V), x, y: y - 0.015 * h / 0.90, z, w: h / 0.90, h: h / 0.90, jaa: o.jaa, savy: o.savy, sumuK: o.sumuK ?? 1, peili: o.peili });
+const mantyP = (siemen, V, pieni) => kuva(`mantyP${siemen}|${V.vari}|${V.valoVari}|${V.runko}|${pieni ? 1 : 0}`, 1400, 1400, (c, w, h) => { palikka('manty', c, { x: w / 2, y: h * 0.985, h: h * 0.80, siemen, vari: V.vari, valoVari: V.valoVari, runko: V.runko, valo: V.reuna ?? 0.05 }, V.valo); if (pieni) { const q = new OffscreenCanvas(w, h); q.getContext('2d').drawImage(c.canvas, 0, 0); for (const d of [-14, -7, 7, 14]) c.drawImage(q, d, 0); } if (V.lumi) { const o = new OffscreenCanvas(w, h), m = o.getContext('2d'); m.drawImage(c.canvas, 0, 0); m.globalCompositeOperation = 'source-in'; m.fillStyle = V.lumi; m.fillRect(0, 0, w, h); m.globalCompositeOperation = 'destination-out'; m.drawImage(c.canvas, 0, h * (V.lumiP ?? 0.016)); c.drawImage(o, 0, 0); } });
+export const manty2 = (siemen, x, y, z, h, V, o = {}) => ({ l: 'kuva', kuva: mantyP(siemen, V, o.pieni), x, y: y - 0.015 * h / 0.80, z, w: h / 0.80, h: h / 0.80, jaa: o.jaa, savy: o.savy, sumuK: o.sumuK ?? 1, peili: o.peili });
 
 // ------------------------------------------------------------------ PUUT: kuusi (M.kuusi) ja mänty
 export const kuusiTaso = (siemen, x, y, z, h, o = {}) => ({ l: 'kuva', kuva: kuva('kuusi' + siemen, 1100, 2000, (c, w, k) => M.kuusi(c, w, k, { siemen: siemen * 7, kapea: 0.36 + 0.03 * (siemen % 3) })), x, y: y - 0.02 * h, z, w: h * 0.55, h, til: 0.5, jaa: o.jaa, savy: o.savy, heil: o.heil });
