@@ -141,6 +141,17 @@ void main(){
 const KEHRA_F = V3 + `
 uniform vec4 uVari; uniform float uPot, uLisa; in vec2 vU; in vec3 vP; out vec4 o;
 void main(){ float d = length(vU * 2.0 - 1.0); float a = pow(max(1.0 - d, 0.0), uPot) * uVari.a; o = vec4(uVari.rgb * a, a * (1.0 - uLisa)); }`;
+// heittovarjo: esineen oma kuva kaadettuna maahan valosta poispäin (uSuunta = siirtymä x,z metriä kohti korkeutta); terävä juuressa, pehmenee ylöspäin
+const HEITTO_V = V3 + PROJ + `
+uniform vec4 uRect; uniform float uZ, uMaaY; uniform vec2 uSuunta; out vec2 vU; out float vK;
+void main(){ int sol = gl_VertexID / 6, k = gl_VertexID % 6; ivec2 c = ivec2(sol % 4, sol / 4); ivec2 o2 = k == 0 ? ivec2(0,0) : k == 1 || k == 3 ? ivec2(1,0) : k == 2 || k == 5 ? ivec2(0,1) : ivec2(1,1);
+  vU = vec2(c + o2) / vec2(4.0, 16.0); vec2 q = mix(uRect.xy, uRect.zw, vU); float h = max(q.y - uMaaY, 0.0); vK = h;
+  gl_Position = proj(vec3(q.x + h * uSuunta.x, uMaaY + 0.004, uZ + h * uSuunta.y)); }`;
+const HEITTO_F = V3 + `
+uniform sampler2D uT; uniform vec2 uTk; uniform vec4 uVari; uniform vec3 uPeh; uniform vec4 uRect; uniform float uMaaY; in vec2 vU; in float vK; out vec4 o;
+void main(){ if (mix(uRect.y, uRect.w, vU.y) < uMaaY - 0.02) discard; vec2 g = fwidth(vU) * uTk; float lod = max(log2(max(max(g.x, g.y), 1.0)), uPeh.x + uPeh.y * vK);
+  float r = exp2(lod) * 0.7; vec2 d = r / uTk; float a = 0.28 * textureLod(uT, vU, lod).a + 0.18 * (textureLod(uT, vU + d * vec2(0.9, 0.4), lod).a + textureLod(uT, vU + d * vec2(-0.4, 0.9), lod).a + textureLod(uT, vU + d * vec2(-0.9, -0.4), lod).a + textureLod(uT, vU + d * vec2(0.4, -0.9), lod).a);
+  a *= uVari.a * exp(-vK * uPeh.z); o = vec4(uVari.rgb * a, a); }`;
 const LAIKKA_V = V3 + PROJ + MAA_KORK + `
 uniform vec4 uRect; uniform float uKier; out vec2 vU; out vec3 vP;
 void main(){ int sol = gl_VertexID / 6, k = gl_VertexID % 6; ivec2 c = ivec2(sol % 6, sol / 6); ivec2 o2 = k == 0 ? ivec2(0,0) : k == 1 || k == 3 ? ivec2(1,0) : k == 2 || k == 5 ? ivec2(0,1) : ivec2(1,1);
@@ -298,7 +309,7 @@ function alustaGL(g) {
   if (gl === g && P) return;
   gl = g; vao = gl.createVertexArray(); aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   P = { kuva: ohj(KUVA_V, KUVA_F, 'kuva'), maa: ohj(MAA_V, MAA_F, 'maa'), taivas: ohj(KOKO_V, TAIVAS_F, 'taivas'), kehra: ohj(KUVA_V, KEHRA_F, 'kehra'), laikka: ohj(LAIKKA_V, KEHRA_F, 'laikka'),
-    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi'), sirp: ohj(SIRP_V, SIRP_F, 'sirpale') };
+    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi'), sirp: ohj(SIRP_V, SIRP_F, 'sirpale'), heitto: ohj(HEITTO_V, HEITTO_F, 'heitto') };
 }
 function kohde(taso) {
   let r = RTt[taso]; if (r && r.w === W && r.h === H) return r;
@@ -368,7 +379,7 @@ const tex0 = (o, nimi, tex, y = 0) => { gl.activeTexture(gl.TEXTURE0 + y); gl.bi
 
 // maailma: {valo, maa: {y0, kaar, kumpu, zk}, tasot: [...], linssi}
 function piirraMaailma(m, kam, syv) {
-  const tasot = m.tasot.filter(Boolean).slice().sort((a, b) => (b.z ?? 0) - (a.z ?? 0) || (a.jarj || 0) - (b.jarj || 0));
+  const tasot = m.tasot.filter(Boolean).slice().sort((a, b) => (b.jz ?? b.z ?? 0) - (a.jz ?? a.z ?? 0) || (a.jarj || 0) - (b.jarj || 0));   // jz = piirtojärjestys, jos eri kuin syvyys z
   // sisämaailmat ensin omaan kohteeseensa (yksi kuula per maailma)
   for (const q of tasot) if (q.l === 'kuula' && syv < 6) {
     const [cx, cy, z] = projisoi(kam, [q.x, q.y, q.z]); if (z <= 0.001) continue;
@@ -384,7 +395,7 @@ function piirraMaailma(m, kam, syv) {
   let zEd = 1e9;
   const sataa = (a, b) => { for (const h of hiut) piirraHiutaleet(h, m, kam, a, b); };
   for (const q of muut) {
-    const zq = q.z ?? 0;
+    const zq = q.jz ?? q.z ?? 0;
     if (q.jaa && zEd - zq > 0.02) { sataa(zq, zEd); zEd = zq; }
     piirraTaso(q, m, kam, mk, syv);
   }
@@ -400,7 +411,7 @@ function piirraTaso(q, m, kam, mk, syv) {
     aseta(o, 'uOmavalo', q.omavalo || 0); aseta(o, 'uTil', q.til ?? 0); aseta(o, 'uSumuK', q.sumuK ?? 1); aseta(o, 'uKiilto', q.kiilto || 0); aseta(o, 'uVesi', q.vesi || 0); aseta(o, 'uHavi', q.havi || [0, 0, 0, 0]);
     if (q.lisaava) gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (q.lisaava) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   } else if (q.l === 'maa') {
-    const k = q.kuva, o = P.maa; gl.useProgram(o.p); kameraU(o, kam); valoU(o, q.valo || v); aseta(o, 'uMk', mk);
+    const k = q.kuva, o = P.maa; gl.useProgram(o.p); kameraU(o, kam); valoU(o, q.valo || v); aseta(o, 'uMk', q.mk || mk);
     const n = q.verkko || [56, 56]; aseta(o, 'uRect', q.rect); aseta(o, 'uN', n); tex0(o, 'uT', k.tex); aseta(o, 'uTk', [k.w, k.h]); const s = q.savy || [1, 1, 1]; aseta(o, 'uSavy', [s[0], s[1], s[2], q.alfa ?? 1]);
     aseta(o, 'uKaus', q.kaus || 0); aseta(o, 'uKausV', q.kausV || [1, 1, 1]); aseta(o, 'uTimantti', q.timantti || 0); aseta(o, 'uSumuK', q.sumuK ?? 1); gl.drawArrays(gl.TRIANGLES, 0, n[0] * n[1] * 6);
   } else if (q.l === 'taivas') {
@@ -410,8 +421,11 @@ function piirraTaso(q, m, kam, mk, syv) {
   } else if (q.l === 'kehra') {
     if (!(q.v[3] > 0.001)) return; const o = P.kehra; gl.useProgram(o.p); kameraU(o, kam); const rx = q.r, ry = q.ry ?? q.r; aseta(o, 'uRect', [q.x - rx, q.y - ry, q.x + rx, q.y + ry]); aseta(o, 'uZ', q.z); aseta(o, 'uKier', q.kier || 0); aseta(o, 'uKesk', [q.x, q.y]); aseta(o, 'uHeil', [0, 0]);
     aseta(o, 'uVari', q.v); aseta(o, 'uPot', q.pot ?? 2); aseta(o, 'uLisa', q.lisa ?? 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  } else if (q.l === 'heitto') {
+    if (!(q.v[3] > 0.001)) return; const o = P.heitto, k = q.kuva; gl.useProgram(o.p); kameraU(o, kam); const x0 = q.x - q.w * (q.ax ?? 0.5); aseta(o, 'uRect', q.peili ? [x0 + q.w, q.y, x0, q.y + q.h] : [x0, q.y, x0 + q.w, q.y + q.h]); aseta(o, 'uZ', q.pz); aseta(o, 'uMaaY', q.maa ?? 0); aseta(o, 'uSuunta', q.suunta);
+    tex0(o, 'uT', k.tex); aseta(o, 'uTk', [k.w, k.h]); aseta(o, 'uVari', q.v); aseta(o, 'uPeh', q.peh || [1.0, 1.2, 0.12]); gl.drawArrays(gl.TRIANGLES, 0, 384);
   } else if (q.l === 'laikka') {
-    if (!(q.v[3] > 0.001)) return; const o = P.laikka; gl.useProgram(o.p); kameraU(o, kam); aseta(o, 'uMk', mk); aseta(o, 'uRect', [q.x, q.pz ?? q.z, q.w, q.d]); aseta(o, 'uKier', q.kier || 0); aseta(o, 'uVari', q.v); aseta(o, 'uPot', q.pot ?? 1.2); aseta(o, 'uLisa', q.lisa ?? 0); gl.drawArrays(gl.TRIANGLES, 0, 216);
+    if (!(q.v[3] > 0.001)) return; const o = P.laikka; gl.useProgram(o.p); kameraU(o, kam); aseta(o, 'uMk', q.mk || mk); aseta(o, 'uRect', [q.x, q.pz ?? q.z, q.w, q.d]); aseta(o, 'uKier', q.kier || 0); aseta(o, 'uVari', q.v); aseta(o, 'uPot', q.pot ?? 1.2); aseta(o, 'uLisa', q.lisa ?? 0); gl.drawArrays(gl.TRIANGLES, 0, 216);
   } else if (q.l === 'kuula') {
     if (!q._k) return; const o = P.kuula, [cx, cy, R, d] = q._k; gl.useProgram(o.p); aseta(o, 'uAsp', [W / H, 1 / H]); aseta(o, 'uJit', nyt.jit); aseta(o, 'uKe', [cx, cy, R, d]); aseta(o, 'uHpx', H); aseta(o, 'uT0', nyt.t);
     const e = Math.min(1, Math.max(0, (d - 1.02) / 1.3)), k = e * e * (3 - 2 * e); aseta(o, 'uLasi', [k * (q.linssi ?? 1), q.reuna ?? 1, (q.heijastus ?? 1) * Math.min(1, k * 1.6), q.alfa ?? 1]);

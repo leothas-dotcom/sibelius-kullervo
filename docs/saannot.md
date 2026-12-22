@@ -103,7 +103,7 @@ Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus 
 
 ## F. Rakentajan ohje: Uudenvuodenilta, koekuvavaihe (22.12.2026)
 1. **Mitä tehdään:** yksi kuvauspaikka = yksi tiedosto `visual/paikat/<nimi>.js`, joka vie taulukon `kuvat = [{ id, t, nimi, f: (S, t, tr) => ({ maailma, kam }) }]`. Kuvat ja ajat: `docs/kasikirjoitus.md` luku 8. Vain pysäytyskuvia, ei vielä liikettä.
-2. **Millä:** `visual/ilta.js` (yhteinen: valot, taivas, Otava, kuu, raketit, talot, kuuset, männyt, maa, tulet, Kullervo, huuru, jäljet) ja `visual/teot.js` (Kullervon teot). Malli: `visual/paikat/lahti.js`. Moottori: `visual/pino.js` (tasot eri syvyyksillä). Näihin ei kosketa; puute kerrotaan raportissa.
+2. **Millä:** `visual/ilta.js` (yhteinen: valot, taivas, Otava, kuu, raketit, talot, kuuset, männyt, maa, tulet, Kullervo, huuru, jäljet) ja `visual/teot.js` (Kullervon teot). Malli: `visual/paikat/laituri.js`. Moottori: `visual/pino.js` (tasot eri syvyyksillä). Näihin ei kosketa; puute kerrotaan raportissa.
 3. **Koordinaatit:** metrejä, x oikealle, y ylös, z syvyyteen; Kullervo 1,8 m, hänen tasonsa z = 0. Näkyvä korkeus etäisyydellä d on 0,74 · d (f = 0,37). Suurempi z piirretään ensin; `laikka` (varjo, valo, jäljet) tarvitsee z:n, joka on pienempi kuin maan z mutta suurempi kuin kaiken maan päällä olevan.
 4. **Reunat:** mikään taso ei saa näyttää leikatulta. Alareuna häipyy maahan (`havi: [y0, y1, 0, 1]`), sivut jatkuvat kuvan ulkopuolelle tai laskevat maahan.
 5. **Jokaisessa kuvassa:** etuala, Kullervon taso, keskitaso ja kaukaisuus · yksi nimetty valonlähde · yksi selvä pääasia · Kullervo luettavissa (vähintään neljännes kuvan korkeudesta, ellei kuva ole nimenomaan maisema) · jalat maassa · ilme ja asento käsikirjoituksen mukaan.

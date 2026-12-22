@@ -6,6 +6,8 @@ import * as M from './maalaus.js';
 import { piirraKeho, otePiste, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, piirraPyora, piirraKasi } from './keho.js';
 import { piirraKasvot, ILMEET, sekoita } from './hahmo.js';
 import { rnd, hash1 } from './data.js';
+import { palikka } from './kortti.js';
+export { palikka };
 export { kuva, elava, lin, ker, sek3, M, piirraKeho, piirraKasi, piirraKasvot, piirraPyora, ILMEET, sekoita, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, rnd, hash1 };
 export { clamp, smooth, smoother, lerp, reitti, jousi, sammuu, syttyy, kulje } from './maailmat.js';
 const PI = Math.PI, { lg, rg, al, sek, kaari, polku, lumipallo } = M;
@@ -54,6 +56,10 @@ export function vaarat(c, w, h, o = {}) {
 }
 export const vaaraTaso = (nimi, x, y, z, w, h, o = {}) => ({ l: 'kuva', kuva: kuva('vaara_' + nimi, o.px ?? 4096, Math.round((o.px ?? 4096) * h / w), (c, a, b) => vaarat(c, a, b, o)), x, y, z, w, h, savy: o.savy, sumuK: o.sumuK ?? 1 });
 
+// ------------------------------------------------------------------ PALIKAT: vanhojen kohtausten hyväksytyt piirrokset (kortti.js) tasoina. Mitat: h = korkeus metreinä, kuva on 2 kertaa leveämpi kuin puu
+const mantyP = (siemen, V) => kuva(`mantyP${siemen}|${V.vari}|${V.valoVari}|${V.runko}`, 1400, 1400, (c, w, h) => { palikka('manty', c, { x: w / 2, y: h * 0.985, h: h * 0.90, siemen, vari: V.vari, valoVari: V.valoVari, runko: V.runko, valo: V.reuna ?? 0.05 }, V.valo); if (V.lumi) { const o = new OffscreenCanvas(w, h), m = o.getContext('2d'); m.drawImage(c.canvas, 0, 0); m.globalCompositeOperation = 'source-in'; m.fillStyle = V.lumi; m.fillRect(0, 0, w, h); m.globalCompositeOperation = 'destination-out'; m.drawImage(c.canvas, 0, h * (V.lumiP ?? 0.016)); c.drawImage(o, 0, 0); } });
+export const manty2 = (siemen, x, y, z, h, V, o = {}) => ({ l: 'kuva', kuva: mantyP(siemen, V), x, y: y - 0.015 * h / 0.90, z, w: h / 0.90, h: h / 0.90, jaa: o.jaa, savy: o.savy, sumuK: o.sumuK ?? 1, peili: o.peili });
+
 // ------------------------------------------------------------------ PUUT: kuusi (M.kuusi) ja mänty
 export const kuusiTaso = (siemen, x, y, z, h, o = {}) => ({ l: 'kuva', kuva: kuva('kuusi' + siemen, 1100, 2000, (c, w, k) => M.kuusi(c, w, k, { siemen: siemen * 7, kapea: 0.36 + 0.03 * (siemen % 3) })), x, y: y - 0.02 * h, z, w: h * 0.55, h, til: 0.5, jaa: o.jaa, savy: o.savy, heil: o.heil });
 export const mantyTaso = (siemen, x, y, z, h, o = {}) => ({ l: 'kuva', kuva: kuva('manty' + siemen, 1500, 2400, (c, w, k) => manty(c, w, k, { siemen })), x, y: y - 0.015 * h, z, w: h * 0.625, h, til: 0.4, jaa: o.jaa, savy: o.savy, peili: o.peili, heil: o.heil });
@@ -80,7 +86,10 @@ export function jaa(c, w, h, o = {}) {   // järven jää: tummempi kiiltävä j
   (o.lisa || (() => {}))(c, w, h);
 }
 export const lumiTaso = (nimi, rect, z, o = {}) => maaTaso('lumi_' + nimi, rect, z, { timantti: 0.8, ...o, piirto: (c, w, h) => { M.maa(c, w, h, { siemen: o.siemen ?? 23, lisa: o.lisa }); c.globalCompositeOperation = 'destination-in'; const m = new OffscreenCanvas(w, h), x = m.getContext('2d'); x.filter = `blur(${Math.round(Math.min(w, h) * 0.055)}px)`; x.fillStyle = '#000'; x.beginPath(); x.roundRect(w * 0.12, h * 0.14, w * 0.76, h * 0.72, Math.min(w, h) * 0.2); x.fill(); c.drawImage(m, 0, 0); c.globalCompositeOperation = 'source-over'; } });   // tarkka lumipinta laajan maan päälle, reunat häipyvät
-export const varjo = (x, pz, w, d, z, k = 0.45) => ({ l: 'laikka', z, x, pz, w, d, v: [0.006, 0.012, 0.035, k] });                 // pehmeä kosketusvarjo
+// VARJO: esineen oma siluetti maassa valosta poispäin. EI soikioita jalkojen alla (Niko, saannot 13b). taso = {l:'kuva', ...}; s = {dx, dz, k, vari, peh, maa, z (piirtojärjestys)}
+export const varjot = (tasot, s) => (s ? [tasot].flat(9).filter((q) => q && q.l === 'kuva' && !q.lisaava && !q.kier && (q.h ?? 1) > 0).map((q) => ({ l: 'heitto', kuva: q.kuva, x: q.x, y: q.y, w: q.w, h: q.h ?? (q.w * q.kuva.h / q.kuva.w), ax: q.ax, peili: q.peili, pz: q.z, z: s.z ?? 100, maa: s.maa ?? 0, mk: s.mk, suunta: [s.dx, s.dz], v: [...(s.vari || [0.05, 0.05, 0.14]), s.k ?? 0.4], peh: s.peh })) : []);
+// PEILAUS kirkkaaseen jäähän tai veteen: sama kuva ylösalaisin pinnan alla, haalistuu ja pehmenee
+export const peilaus = (tasot, s = {}) => [tasot].flat(9).filter((q) => q && q.l === 'kuva' && !q.kier).map((q) => { const h = q.h ?? (q.w * q.kuva.h / q.kuva.w), m = s.maa ?? 0; return { ...q, jaa: false, y: 2 * m - q.y, h: -h, z: q.z, jz: s.jz ?? 95, jarj: -5, alfa: (q.alfa ?? 1) * (s.k ?? 0.3), til: 0, savy: s.savy || q.savy, havi: [m - (s.syvyys ?? 6), m - 0.02, 0, 1], sumuK: 0.6 }; });
 export const valolaikka = (x, pz, w, d, z, vari, k) => ({ l: 'laikka', z, x, pz, w, d, v: [...vari, k], pot: 1.4, lisa: 1 });          // lampun tai tulen valo lumella
 export const kinosTaso = (siemen, x, y, z, w, h, o = {}) => ({ l: 'kuva', kuva: kuva('kinos' + siemen, 1800, 420, (c, a, b) => M.kinos(c, a, b, { siemen })), x, y, z, w, h, jaa: true, savy: o.savy, havi: o.havi || [y + 0.02 * h, y + 0.42 * h, 0, 1] });
 // jäljet: pisteet [[x,z],...] -> kuoppia; o.monet = leveä polku monista saappaista
@@ -138,11 +147,13 @@ export const raketinValo = (d) => (d <= 0 ? 0 : Math.min(1, d / 0.05) * (0.45 * 
 
 // ------------------------------------------------------------------ KULLERVO: kuva 1700 x 1500 px, 1,8 m = 1120 px. Palauttaa {tasot, suu, E, T, paa} (paikat maailmassa metreinä)
 const HK = { w: 1700, h: 1500, jalat: 1330, kork: 1120 }, paikatM = new Map();
+// o.leikkaa [[x0, y0, x1, y1], ...] metreinä jaloista: tämä osa hänestä jää pinnan taakse (laiturin kansi, kinos, kynnys)
+// o.iso {k, x, y}: lähikuva tarkkana: kuvan keskikohta (x, y) metreinä jaloista, k = suurennos (3 = kasvot ja kädet terävinä); muut mitat ennallaan
 export function kullervo(nimi, tr, o) {   // o: {x, y, z, asento, suunta 1|-1, tuuli, pit, taakse(ctx,HK), paalle(ctx,HK), savy, kier, varjo (z-järjestys), pyora: true jos asento sisältää pyörän, talvi 1 = huivi}
-  const s = o.pit ?? 1.8, pm = s / HK.kork, av = tr + '|' + (o.avain ?? ''), n = 'kull_' + nimi, su = o.suunta ?? 1;
-  const k = elava(n, HK.w, HK.h, av, (c) => { o.taakse?.(c, HK); const q = piirraKeho(c, { x: HK.w / 2, y: HK.jalat, korkeus: HK.kork, asento: { ...o.asento, istuinLaji: o.asento.istuinLaji === undefined || o.asento.istuin ? 'ei' : o.asento.istuinLaji }, suunta: su, tuuli: o.tuuli ?? 0, talvi: o.talvi ?? 1, maa: false, alhaalta: o.alhaalta || 0, korttiKuva: o.korttiKuva }); paikatM.set(n, q); o.paalle?.(c, HK, q); });
-  const q = paikatM.get(n), P = (p) => p && [o.x + (p[0] - HK.w / 2) * pm, o.y + (HK.jalat - p[1]) * pm, o.z];
-  const tasot = [{ l: 'kuva', kuva: k, x: o.x, y: o.y - (HK.h - HK.jalat) * pm, z: o.z, w: HK.w * pm, h: HK.h * pm, til: o.til ?? 0.55, jaa: true, savy: o.savy, alfa: o.alfa, kier: o.kier, kesk: o.kesk || [o.x, o.y], sumuK: o.sumuK, omavalo: o.omavalo ?? 0.10 }, o.varjo !== undefined && varjo(o.x, o.z, o.varjoW ?? 1.5, 0.6, o.varjo, 0.5)];
+  const zi = o.iso?.k ?? 1, s = o.pit ?? 1.8, pm = s / HK.kork / zi, X0 = o.iso ? HK.w / 2 - o.iso.x / pm : HK.w / 2, Y0 = o.iso ? HK.h / 2 + o.iso.y / pm : HK.jalat, av = tr + '|' + (o.avain ?? ''), n = 'kull_' + nimi, su = o.suunta ?? 1;
+  const k = elava(n, HK.w, HK.h, av, (c) => { o.taakse?.(c, HK); const q = piirraKeho(c, { x: X0, y: Y0, korkeus: HK.kork * zi, asento: { ...o.asento, istuinLaji: o.asento.istuinLaji === undefined || o.asento.istuin ? 'ei' : o.asento.istuinLaji }, suunta: su, tuuli: o.tuuli ?? 0, talvi: o.talvi ?? 1, maa: false, alhaalta: o.alhaalta || 0, korttiKuva: o.korttiKuva }); paikatM.set(n, q); o.paalle?.(c, HK, q); for (const [ax, ay, bx, by] of o.leikkaa || []) c.clearRect(X0 + ax / pm, Y0 - by / pm, (bx - ax) / pm, (by - ay) / pm); });
+  const q = paikatM.get(n), P = (p) => p && [o.x + (p[0] - X0) * pm, o.y + (Y0 - p[1]) * pm, o.z];
+  const tasot = [{ l: 'kuva', kuva: k, x: o.x + (HK.w / 2 - X0) * pm, y: o.y - (HK.h - Y0) * pm, z: o.z, w: HK.w * pm, h: HK.h * pm, til: o.til ?? 0.55, jaa: true, savy: o.savy, alfa: o.alfa, kier: o.kier, kesk: o.kesk || [o.x, o.y], sumuK: o.sumuK, omavalo: o.omavalo ?? 0.10 }];
   return { tasot, suu: P(q.suuKuva), E: P(q.otteet?.E), T: P(q.otteet?.T), pm };
 }
 export const huuru = (suu, suunta, k = 1, o = {}) => suu ? [0, 1, 2].map((i) => ({ l: 'kehra', x: suu[0] + suunta * (0.10 + 0.13 * i) * (o.pit ?? 1), y: suu[1] + 0.03 + 0.05 * i, z: suu[2] - 0.03 - 0.001 * i, r: (0.10 + 0.07 * i) * (o.pit ?? 1), ry: (0.07 + 0.05 * i) * (o.pit ?? 1), v: [0.55, 0.62, 0.78, (0.34 - 0.09 * i) * k], pot: 1.5, lisa: 0.15 })) : [];

@@ -600,3 +600,6 @@ function piirraReppu(b, k, o, [vari, variV, hihna]) {
   b.beginPath(); b.moveTo(a[0], a[1]); b.quadraticCurveTo(m[0], m[1], e[0], e[1]); b.stroke();
   b.restore();
 }
+
+// Samat hyväksytyt piirrokset muualle (ilta.js, tasopino): palikka(nimi, ctx, parametrit, valo)
+export const palikka = (nimi, c, o, valo = {}) => PALIKAT[nimi](c, o || {}, { valo: { kohti: [-0.8, -0.6], vari: '#FFE7B8', varjo: '#2E2440', heitto: [0.5, 0.2], reuna: 0.6, savy: 0.3, ...valo } });

@@ -48,6 +48,8 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | V29 | voimassa | Luonto, joutsenet ja revontulet ovat mukana jollakin tavalla ("kyllä siellä saa olla joutsenia"). "Suomen postikortit" on taustalla. | koskee:E14, koskee:V19, koskee:P3, koskee:P7 | tuotanto.md#mä halusin siihen niitä joutsenia |
 | V30 | ydin | **Pelkän kuvan pitää riittää.** Video esittää Kullervon eri puolet musiikin visualisointina. Animaation pitää pystyä siihen, katsojan tunnistaa se ilman selitystä, eikä se saa mennä koomiseksi. Tarinan voi ymmärtää tekstistä, vaikka se ei välittyisi videosta. | johtuu:T5, koskee:V17, koskee:V24 | tuotanto.md#ei oikein välity varmaan siitä videosta |
 | V31 | ydin | **Uudenvuodenillan ehdot (Niko):** alkaa järven rannan maisemakuvasta, josta zoomataan Kullervoon · epäröinti näkyy selvästi · vauhti kiihtyy musiikin mukana · vuodenaika ei vaihdu · Kalevala-elementtejä taustalle · tunteet kehosta ja kasvoista · kameran käyttö mietitään · erehdyksen pitää olla kuvassa uskottava. | koskee:V30, koskee:V24, koskee:K19 | tuotanto.md#maisema-alku ja zoomaus |
+| V32 | ydin | **Matka on oikea matka (Niko: "ne on niin kuin naapurissa"):** yli 20 km erämaata, 15:00–24:00. Kotia ja juhlataloa ei näe samassa kuvassa. Määränpää on alussa valopiste ja kasvaa matkan mukana. Mittakaava ja dramaturgia mietitään ennen kuvaa. | koskee:K19, koskee:V31, koskee:V17 | tuotanto.md#niin kuin naapurissa |
+| V33 | ydin | **Alku on laiturin nokassa (Nikon toive):** K02:n paikka uudella tasolla, valot todella kaukana horisontissa, matka näyttää pitkältä. | koskee:K19, koskee:V32 | tuotanto.md#siellä laiturin nokassa |
 | V8 | voimassa | Muutokset dynamiikassa, sävellajissa, rytmissä ja soittimissa näkyvät kuvassa. Tärkeimmät: lautaset, triangeli, pizzicatot, jousten linjat, huippu 7:48. | koskee:M10 | tuotanto.md#kaikki tämän graafin muutokset |
 | V9 | voimassa | Musiikin soitinkartta (10 kanavaa) näkyy koko ajan jollain tavalla kuvassa. | koskee:F7, koskee:V5 | tuotanto.md#P75 |
 | V10 | voimassa | Siirtymät ovat selviä: katsoja tietää, mistä mennään minne. Leikkaus osuu musiikin taitteeseen. | koskee:M10 | tuotanto.md#pitää panostaa siirtymiin |
@@ -166,7 +168,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | R4 | voimassa | Valo tulee yhdestä nimetystä lähteestä, ja varjo alkaa kosketuskohdasta. | koskee:E13 | saannot.md#Valo on looginen |
 | R5 | voimassa | Renderi: aina `node render/lukittu.mjs`, yksi kerrallaan. Stillit `--stills`, nykäysmittari `--nykays`, tahdistus `analysis/kellot.py`. | koskee:W5 | tyokalut.md#lukittu.mjs |
 | R6 | voimassa | Tuuli ja virta ovat voimia: paikka on kertynyt matka, ei tuuli kertaa aika (muuten lumi hyppii). | johtuu:E10 | tuotanto.md#Lumi edestakaisin |
-| R7 | voimassa | Syvyys: maalattujen tasojen moottori `visual/pino.js` + `visual/maalaus.js`. Käytettävissä uuteen elokuvaan. | koskee:K5 | saannot.md#tasopinon moottori |
+| R7 | voimassa | Syvyys: maalattujen tasojen moottori `visual/pino.js` + `visual/maalaus.js`. Käytettävissä uuteen elokuvaan. | koskee:K5 | saannot.md#visual/pino.js |
 
 ## Musiikin iskut (opit Tapiolasta)
 | id | tila | tieto | suhteet | lähde |
