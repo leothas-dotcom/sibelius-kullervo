@@ -481,6 +481,7 @@ function puhelinAsento(vaihe = 1, p = {}) {
   const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), W = add(k0.SE, [0.98, -1.08]);
   b.kortti = 0; b.puhelin = 1; b.puhKulma = 4; b.puhKierto = 54; b.puhOte = 0.30;
   b.ikE = [W[0], W[1], 148, e]; b.kE = lerp(0, 2, e);
+  if ((p.istuu ?? 0) > 0.5) { const H = k0.HT, K = k0.KT, ax = nrm(sub(K, H)); b.ikT = ikOte(add(add(H, mul(sub(K, H), 0.42)), mul(perp(ax), -0.16)), ax, 1); b.kT = 1; b.kPeiliT = 0; }   // istuen kaukokäsi nojaa penkkiin reiden vieressä: sivukuvassa se jää lähemmän reiden taakse (litteä käsi reiden päällä näytti pötköltä)
   if (al > 0) { const R = reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0] + 0.10, al), lerp(W[1], R[1] + 0.16, al), lerp(148, 78, al), 1]; b.kaula = lerp(b.kaula, 6, al); b.paa = lerp(b.paa, -4, al); b.puhKulma = lerp(4, 0, al); b.puhKierto = lerp(54, 62, al); }
   return b;
 }
