@@ -4,7 +4,7 @@
 //
 // Rajapinta:
 //   piirraKeho(ctx, {x, y, korkeus, asento, suunta(-1|1), tuuli(-1..1), siluetti(väri), maa(bool), alhaalta(0..0.6), luut(bool),
-//     asu('moderni' oletus | 'kalevala'), talvi(0..1)}) -> luuranko k; k.suuKuva = suun kohta kankaalla (px)
+//     asu('moderni' oletus | 'kalevala'), talvi(0..1), reppu(false = ei reppua)}) -> luuranko k; k.suuKuva = suun kohta kankaalla (px)
 //     x, y = maan taso jalkojen kohdalla (px), korkeus = seisovan hahmon korkeus (px) = 7,5 pään mittaa.
 //     alhaalta = kameran alakulma (lähellä maata oleva on suurempi, pää pienempi).
 //   ASENNOT (nimetty kirjasto niveldataa), sekoitaAsento(a, b, k) (pehmeä väliasento), kavely(v) (v 0..1 = kaksi askelta).
@@ -1423,7 +1423,7 @@ function vartaloOsat(k, tuuliU, lod) {
     // reppu selässä (rungon takana: näkyy selän ääriviivan ulkopuolella) ja olkahihnat rinnan päällä
     const reppu = kayra([[...at(0.36, -0.4), 1], at(0.38, -0.86), at(0.5, -0.97), at(0.78, -0.95), at(0.9, -0.82), at(0.93, -0.62), [...at(0.92, -0.4), 1]], true, 5);
     const kansi = viiva([at(0.74, -0.55), at(0.72, -0.78), at(0.76, -0.97)], 0.016, KV.reppuV, 0.2);
-    ext.push([2.95, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [kansi] }]]);
+    if (k.reppu !== false) ext.push([2.95, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [kansi] }]]);
     // hihnat kaartuvat kainaloon (lähikäsivarren alle) ja rinnan etureunan taakse, päät kapenevat
     const hihna = (pts, w) => ({ pts: nauha(kayra(pts, false, 5), (s) => w * (s < 0.75 ? 1 : 1 - 0.75 * (s - 0.75) / 0.25)), vari: KV.hihna });
     const h1 = hihna([C(-0.52, 0.0), C(-0.36, 0.06), C(-0.2, -0.2), C(-0.2, -0.6), C(-0.38, -0.92)], 0.04);
@@ -1431,7 +1431,7 @@ function vartaloOsat(k, tuuliU, lod) {
     ext.push([3.08, [{ muoto: [h1.pts, h2.pts], vari: KV.hihna, varjo: KV.hihnaV, siirto: 0.04, oma: true }]]);
   } else {
     const reppu = kayra([[...C(-0.34, -0.42), 1], C(0.3, -0.42), [...C(0.34, -1.3), 1], [...C(-0.36, -1.3), 1]], true, 4);
-    ext.push([3.6, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [viiva([C(-0.32, -0.7), C(0.0, -0.74), C(0.3, -0.7)], 0.016, KV.reppuV, 0.2)] }]]);
+    if (k.reppu !== false) ext.push([3.6, [{ muoto: [reppu], vari: KV.reppu, varjo: KV.reppuV, siirto: 0.14, oma: true, viivat: [viiva([C(-0.32, -0.7), C(0.0, -0.74), C(0.3, -0.7)], 0.016, KV.reppuV, 0.2)] }]]);
   }
   // talvi: harmaa villahuivi kaulan ympärillä, pää riippuu rinnalla ja liehuu tuulen suuntaan
   if (k.talvi > 0.3 && !selin) {
@@ -1709,7 +1709,7 @@ export function piirraKeho(ctx, o) {
   // asu: 'moderni' (oletus: anorakki, reppu, vaelluskengät) tai 'kalevala' (vanha tunika, vyö ja torvi vyöllä).
   // talvi 0..1 (valinta tai asento): > 0,3 = villahuivi; palautetaan k.suuKuva (suun kohta kankaalla, hengityshöyryä varten).
   k.moderni = (o.asu ?? a.asu ?? 'moderni') !== 'kalevala';
-  k.talvi = clamp(o.talvi ?? a.talvi ?? 0, 0, 1);
+  k.talvi = clamp(o.talvi ?? a.talvi ?? 0, 0, 1); k.reppu = (o.reppu ?? a.reppu) !== false;   // reppu: false = ei reppua (juhlijoiden siluetit)
   // tuuli kuvatasossa (+ = oikealle); tuuliEdesta-asennossa tuuli 0..1 puhaltaa hahmon taakse. Helma ja tukka voivat
   // saada eri viiveellä tasoitetun arvon (tuuliHelma, tuuliTukka).
   const ws = a.tuuliEdesta ? -s : 1;

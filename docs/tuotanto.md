@@ -2592,3 +2592,34 @@ Kolme tuoretta tarkastajaa ilman projektin tietoja (A kädet, jalat ja esineet; 
 **Tehty:** koko elokuvasta renderöity yksi pieni kuva per otos (107 kuvaa, `runs/kortti/ilta/koko1/`, kohtauksittain kansioissa `K01`…`K17`). 17 tarkastajaa (sonnet, medium), yksi per kohtaus, ohje `runs/kortti/ilta/koko1/TARKASTAJA.md`: käsikirjoituksen ja speksin kohdat, jotka eivät käy järkeen, kuvien viat vakavuuksineen, ja mitä käsikirjoituksen teoista kuvista puuttuu.
 
 **Tuottajan vastaus kysymykseen 4 (ehdotus, odottaa Nikon vastausta):** tyhmennysmoodia ei ole. Syyt: (a) sääntöjä on noin 170 solmua ja 36 muistiinpanoa, lähes kaikki ehdottomia ("aina", "nolla vikaa", "joka kuva täydessä koossa"), ja tuottaja on noudattanut niitä kirjaimellisesti harkitsematta mittasuhteita; (b) kirjanpito: sama asia kirjataan 4–6 tiedostoon joka viestistä; (c) käsikirjoitus pyytää tekoja, joita nukke ei osaa halvalla (jalka laudan läpi, puhelin taskuun, sytytin, oven nosto), ja tuottaja päästi ne läpi toteutettavuuskierroksella. Ehdotettu työtapa: 1) käsikirjoitus sovitetaan nukkeen: paikka, teko ja seuraus pysyvät, mutta teko kuvataan sillä, minkä nukke jo osaa, ja vaikea teko näytetään laajassa kuvassa, leikkauksella tai seurauksesta; 2) koko elokuva karkeana ja katsotaan videona musiikin kanssa, sitten korjataan haitan mukaisessa järjestyksessä; 3) budjetti joka vaiheelle etukäteen, sen täytyttyä pysähdys ja tilanne Nikolle; 4) "nolla vikaa" → "katsoja ymmärtää eikä näe mahdotonta"; arkit ensin, täysi koko vain epäilyttävistä ja ennen lopullista renderiä; rakentaja saa yhden tiedoston ja korjaa omat virheensä; Nikon sanat lokiin heti, muu kirjanpito kerran istunnon lopussa.
+
+### 22.12.2026 yö – Koko elokuvan tarkastus: 17 tarkastajan löydöt ja tuottajan oma katselu
+
+Raportit kokonaan: `runs/kortti/ilta/koko1/raportit/K01.md`…`K17.md` (ei gitissä). Tuottaja katsoi kaikki 107 kuvaa arkeilta ja vahvisti alla olevat. Kierros maksoi noin 1,4 miljoonaa sonnet-tokenia (17 × noin 80 000).
+
+**Pysäyttävät viat (PAHA tai Nikon oma sääntö), tiedostoittain:**
+
+| paikka (tiedosto) | kohtaukset | pysäyttävä vika |
+|---|---|---|
+| `ilmakuva.js`, `talo.js` takaranta | K11 D, K13 C, K16 B | **kuusirivi, josta lankeaa ihmisten varjot; juhlijoita ei näy.** Korjaus: kuuset pois, 6 juhlijaa mustina siluetteina nuotion äärellä, varjot heidän jaloistaan nuotiosta poispäin. Ilmakuvassa lisäksi musta kolmio oikeassa yläkulmassa. |
+| `talo.js` ulkokuvat | K12 B–I, K13 A/D/E, K14 A/B, K16 C/D, K17 B–D | **talon seinä puuttuu:** ulkoa näkee suoraan sisään, ovi seisoo irrallaan ilman karmia, kuistin tolpat eivät kannata mitään, oven väri vaihtuu (vihreä / sininen). K12 I: lauta menee vartalon läpi. K17 B/C: kahva leijuu oven vieressä. |
+| `talo.js` sisäkuvat | K13 B, K14 C, K15, K16 A/B2, K17 A | kaatunut ovi näyttää matolta; K13 B: hän näkyy kokonaan seinän läpi; K15 D/E: uutta tähtisädetikkua ei näy esineenä; K16 B2: ikkuna on puolen ruudun aukko; K16 C/D/E: Kullervoa ei näy; K16 E: pelkkä tolppa vihreässä kuvassa. |
+| `selka.js` | K11 E, K12 A | K11 E: talo ja ranta ovat kadonneet. |
+| `ilta.js` `juhlatalo` | K12 A (ja kutsu) | ikkunoiden vaaleat kartiot näyttävät kynttilöiltä (kielletty). |
+| `sula.js` | K10 | G: pää rajautuu pois kuvasta, jäätä ei erota; C: hiutale on epämääräinen läiskä. |
+| `vaara.js` | K9 | A: hahmo ilmassa avannon päällä; Bb/Dc/E: haalea irrallinen kenkä, jalat eivät osu maahan; Bc: huuru kiinteänä möykkynä irti suusta; Gb: makaava hahmo ei hahmotu. |
+| `suo.js` | K8 | G: toinen polvi ilmassa aukon päällä, mikään ei kannattele. |
+| `korpi.js` | K6 F, K7 | 6F: jalat katkeavat kuvan sisällä; 7A/E: pää kääntynyt 180°; 7A: keila lähtee pään molemmilta puolilta; 7E: kallo irti rungosta ilmassa. |
+| `pyora.js` | K4, K5, K6 A–B | 4G: pyörä ilmassa vaakasuorassa; 4I2: irrotettu vanne taas haarukassa, käsi leijuu satulan yllä, paikka vaihtuu takaisin alun männyille; 5B: kolme valkoista palloa rinnan edessä; 5C: jalat katkeavat kuvan sisällä, sytytintä ei näy; 5E: savu näyttää valokeilalta; 6A2/B/B2: otsalampun linssi irti pannasta. |
+| `harju.js` | K3 | G (ja A/D/F): rengasura eri korkeudella kuin renkaat, näyttää kiskoilta. |
+| `laituri.js` | K1, K2 | ei pysäyttäviä. |
+
+**Tuottajan oma arvio arkeilta:** matka K3–K10 on luettava ja maisemat toimivat; viat ovat yksittäisiä otoksia. Talo K12–K17 on rikki juuresta: sama rakenneongelma joka otoksessa.
+
+**Päätös talosta (tuottaja):** kaukokuvissa talo on kutsun talo suoraan edestä (`juhlatalo`, ei muuteta). Lähikuvissa kamera on kääntynyt 90°: hän kulkee vasemmalta oikealle kohti julkisivua, julkisivu ovineen näkyy kapeana lyhennettynä kaistana, ja sen oikealla puolella on talon **ehjä päätyseinä** ulkoa (keltainen lauta, valkoiset nurkat, kivijalka, yksi ikkuna, räystäs). Sisälle ei näe ennen kuin ovi kaatuu. Sisäkuvissa kamera on tuvassa ja huone täyttää kuvan.
+
+**Käsikirjoituksen ja speksin ristiriidat:** noin 60 kohtaa raporttien A-osissa (kuvakoot, esineiden nimet, ajat: esim. K13 koputuksia on taulukossa 21, tekstissä kuusitoista; K14 sivusaranoitu ovi ei kaadu alareunansa ympäri; K2, K7 ja K9 puhuvat kontista, hahmolla on reppu). Korjataan yhdellä kertaa kuvakorjausten jälkeen, kun tiedetään, miten teot lopulta kuvataan.
+
+**Loppuhionnan listaan (KESKI ja PIENI):** kaikki muu raporttien B- ja C-osista.
+
+**Järjestys ja katto:** 1) juhlijat, 2) talon ulkoseinä ja ovi, 3) talon sisäkuvat ja K16, 4) selka ja ikkunat, 5) sula, vaara, suo, korpi, pyora, harju elokuvan lopusta alkuun. Yksi rakentaja (sonnet, medium) per tiedosto, yksi kerrallaan (yksi renderi kerrallaan), yksi korjauskierros, tuottaja katsoo muuttuneet kuvat. Katto: noin 250 000 tokenia per rakentaja, yhteensä enintään noin 2,5 miljoonaa sonnet-tokenia; jos ylittyy, pysähdys ja tilanne Nikolle.
