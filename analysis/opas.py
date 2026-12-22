@@ -2,6 +2,7 @@ r"""Kuunteluoppaan työkalu: kuvat ja tiedot pieninä paloina, ankkurien ajat ja
 
   opas.py kuvat [--alku S --loppu S]   runs/opas/kuvat/NNN.png + NNN.txt: 12 s palat (sävelet, kirkas kaista, iskut, äänekkyys + mitatut tapahtumat)
   opas.py lue [levytys]                opas ajoilla: docs/kuunteluopas.md + annotations/ajat_<levytys>.json -> runs/opas/kuunteluopas_<levytys>.md
+  opas.py hakemisto                    päivittää oppaan luvun 5 (ankkurit lajeittain)
   opas.py tarkista [levytys]           jokaisella oppaan ankkurilla on aika, järjestys on oikea, oppaassa ei ole sekunteja eikä käsikirjoituksen asioita
 """
 import argparse
@@ -185,15 +186,121 @@ def kuvat(p, alku, loppu):
     print(f"{n} palaa -> {ulos}")
 
 
+OPAS = JUURI / "docs/kuunteluopas.md"
+LAJIT = ["teema", "soitin", "rytmi", "isku", "paisutus", "hiljennys", "tauko", "juoksu", "tremolo", "pizzicato", "lautanen", "triangeli", "patarumpu", "urkupiste", "sävy"]
+# oppaassa saa olla vain se, mitä kuuluu
+KIELLETYT = r"käsikirjoit|\bkuvassa\b|\bkamera|kohtau|\bkatsoja|\bvideo|\banimaa|\b\d{1,2}:\d\d\b|\b\d+,\d+ s\b|\bcue"
+
+
+def lue_opas(levytys="kullervo1"):
+    """Opas paloina: [(numero, otsikko, rivit, ankkurit)], ankkuri = dict(id, tahti, laji, mita, kuka, tieto, t, loppu)."""
+    ajat = json.loads((JUURI / f"annotations/ajat_{levytys}.json").read_text(encoding="utf-8"))["ajat"]
+    palat, nyt = [], None
+    for r in OPAS.read_text(encoding="utf-8").splitlines():
+        if m := re.match(r"#### (\d+)\. (.+)", r):
+            nyt = dict(nro=int(m[1]), nimi=m[2], rivit=[], ankkurit=[])
+            palat.append(nyt)
+        elif r.startswith(("### ", "## ")):
+            nyt = None
+        elif nyt is not None and (m := re.match(r"\| `(\w+)` \|", r)):
+            k = [x.strip() for x in r.strip("|").split("|")]
+            nyt["ankkurit"].append(dict(id=m[1], tahti=k[1], laji=k[2], mita=k[3], kuka=k[4], tieto=k[5]) | ajat.get(m[1], {}))
+        elif nyt is not None and r.startswith("**"):
+            nyt["rivit"].append(r.strip())
+    return palat
+
+
+def palan_aika(palat, i, kesto):
+    a = min(x["t"] for x in palat[i]["ankkurit"])
+    return a, (min(x["t"] for x in palat[i + 1]["ankkurit"]) if i + 1 < len(palat) else kesto)
+
+
+def kohta(t, levytys="kullervo1"):
+    """Mikä pala soi hetkellä t: (pala, alku, loppu, menneet ankkurit, seuraava ankkuri)."""
+    palat = lue_opas(levytys)
+    i = max((k for k in range(len(palat)) if min(x["t"] for x in palat[k]["ankkurit"]) <= t + 0.05), default=0)
+    a, b = palan_aika(palat, i, 1e9)
+    kaikki = sorted((x for p in palat for x in p["ankkurit"]), key=lambda x: x["t"])
+    return palat[i], a, b, [x for x in kaikki if x["t"] <= t + 0.05][-3:], next((x for x in kaikki if x["t"] > t + 0.05), None)
+
+
+def hakemisto(_):
+    s = OPAS.read_text(encoding="utf-8")
+    laji = {}
+    for p in lue_opas():
+        for x in p["ankkurit"]:
+            laji.setdefault(x["laji"], []).append(f"`{x['id']}`")
+    t = "\n".join(f"- **{k}** ({len(laji[k])}): {' · '.join(laji[k])}" for k in LAJIT if k in laji)
+    s = re.sub(r"<!-- hakemisto -->.*<!-- /hakemisto -->", lambda _: f"<!-- hakemisto -->\n{t}\n<!-- /hakemisto -->", s, flags=re.S)
+    OPAS.write_text(s, encoding="utf-8", newline="\n")
+    print("Hakemisto päivitetty:", ", ".join(f"{k} {len(v)}" for k, v in laji.items()))
+
+
+def lue(levytys):
+    """Kuunneltava versio: sama opas, jokaisella kohdalla aika ja palan voima (▁ = pp, █ = ff)."""
+    db = piirteet(levytys)["db"].astype("f4")
+    palat, kesto, u = lue_opas(levytys), len(db) * 0.01, []
+    lo, hi = np.percentile(db, 3), np.percentile(db, 99)
+    for i, p in enumerate(palat):
+        a, b = palan_aika(palat, i, kesto)
+        osat = [10 * np.log10(np.mean(10 ** (x / 10))) for x in np.array_split(db[int(a * 100):int(b * 100)], 12)]
+        voima = "".join("▁▂▃▄▅▆▇█"[int(np.clip((x - lo) / (hi - lo) * 8, 0, 7))] for x in osat)
+        u += [f"## {mmss(a)}–{mmss(b)} · {p['nimi']}", f"voima `{voima}`", "", *[r + "  " for r in p["rivit"]], ""]
+        for x in p["ankkurit"]:
+            u.append(f"- **{mmss(x['t'])}**" + (f"–{mmss(x['loppu'])}" if x.get("loppu") else "") + f" {x['mita']} *{x['kuka']}* · `{x['id']}`")
+        u.append("")
+    ulos = JUURI / f"runs/opas/kuunteluopas_{levytys}.md"
+    otsikko = f"# Kuunteluopas ajoilla: {levytys}\n\nTehty oppaasta `docs/kuunteluopas.md` ja ajoista `annotations/ajat_{levytys}.json`. Älä muokkaa tätä: aja `opas.py lue`.\n\n"
+    ulos.write_text(otsikko + "\n".join(u), encoding="utf-8", newline="\n")
+    print(ulos)
+
+
+def tarkista(levytys):
+    data = json.loads((JUURI / f"annotations/ajat_{levytys}.json").read_text(encoding="utf-8"))
+    palat, ajat, tahdit, v = lue_opas(levytys), data["ajat"], {int(k): x for k, x in data["tahdit"].items()}, []
+    kaikki = [x for p in palat for x in p["ankkurit"]]
+    idt = [x["id"] for x in kaikki]
+    v += [f"sama ankkuri kahdesti: {i}" for i in set(idt) if idt.count(i) > 1]
+    v += [f"ankkurilta puuttuu aika: {i}" for i in idt if i not in ajat] + [f"aika ilman ankkuria: {i}" for i in ajat if i not in idt]
+    if v:
+        sys.exit("\n".join(v))
+    v += [f"pala {p['nro']}: puuttuu Kuuluu, Rytmi tai Tunne" for p in palat if len(p["rivit"]) != 3]
+    v += [f"{x['id']}: outo laji {x['laji']}" for x in kaikki if x["laji"] not in LAJIT]
+    alut = [min(x["t"] for x in p["ankkurit"]) for p in palat]
+    v += [f"palat väärässä järjestyksessä: {palat[i]['nro']} ja {palat[i + 1]['nro']}" for i in range(len(alut) - 1) if alut[i + 1] < alut[i]]
+    for x in kaikki:
+        if x.get("loppu") and x["loppu"] <= x["t"]:
+            v.append(f"{x['id']}: loppu ennen alkua")
+        if m := re.match(r"(\d+)(½)?", x["tahti"]):  # tahtinumero ja aika täsmäävät tahtikarttaan
+            n = int(m[1])
+            if n in tahdit and n + 1 in tahdit:
+                odotus = tahdit[n] + (0.5 if m[2] else 0) * (tahdit[n + 1] - tahdit[n])
+                if abs(odotus - x["t"]) > 1.0:
+                    v.append(f"{x['id']}: tahti {x['tahti']} on {mmss(odotus)}, aika {mmss(x['t'])}")
+    teksti = OPAS.read_text(encoding="utf-8")
+    v += [f"tuntematon ankkuri tekstissä: {i}" for i in sorted(set(re.findall(r"`(\w+)`", teksti)) - set(idt)) if not i[0].isdigit()]
+    runko = teksti.split("## 4.")[1].split("## 5.")[0]
+    v += [f"ei kuulu oppaaseen: '{m[0]}' … {runko[max(0, m.start() - 30):m.end() + 20]!r}" for m in re.finditer(KIELLETYT, runko, re.I)]
+    t = sorted(x["t"] for x in kaikki)
+    print(f"{len(palat)} palaa, {len(kaikki)} ankkuria · palan keskipituus {np.mean(np.diff(alut)):.1f} s · ankkuri keskimäärin {np.mean(np.diff(t)):.1f} s välein")
+    print("Pitkät välit ilman ankkuria:", ", ".join(f"{mmss(a)} ({b - a:.0f} s)" for a, b in zip(t, t[1:]) if b - a > 8) or "ei yhtään")
+    print("\n".join(v) or "Eheä.")
+    return not v
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("komento", choices=["kuvat", "lue", "tarkista"])
+    ap.add_argument("komento", choices=["kuvat", "lue", "tarkista", "hakemisto"])
     ap.add_argument("levytys", nargs="?", default="kullervo1")
     ap.add_argument("--alku", type=float, default=0)
     ap.add_argument("--loppu", type=float, default=1e9)
     a = ap.parse_args()
     if a.komento == "kuvat":
         kuvat(a.levytys, a.alku, a.loppu)
+    elif a.komento == "tarkista":
+        sys.exit(0 if tarkista(a.levytys) else 1)
+    else:
+        dict(lue=lue, hakemisto=hakemisto)[a.komento](a.levytys)
 
 
 if __name__ == "__main__":
