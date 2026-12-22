@@ -90,13 +90,13 @@ Jokainen aihe esitellään omalla soittimellaan. Saumat kuuluvat: ennen uutta ai
 | `torven_painot` | 13, 15, 17 | soitin | Torvi painaa pitkän sävelen joka toisen tahdin alkuun. | yksi torvi kerrallaan | P |
 
 #### 4. Puhaltimet vetävät henkeä · t. 20–22
-**Kuuluu:** Kaikki puupuhaltimet ja neljä torvea pysähtyvät yhteen sointuun, joka kasvaa kolme tahtia.  
+**Kuuluu:** Kaikki puupuhaltimet ja neljä torvea pysähtyvät yhteen sointuun kolmeksi tahdiksi. Se vetäytyy ensin hiukan ja paisuu sitten.  
 **Rytmi:** Melodia seisoo, jousten kahdeksasosat jatkavat alla.  
 **Tunne:** kuin sisäänhengitys ennen suurta lausetta.
 
 | ankkuri | tahti | laji | mitä tapahtuu | kuka soittaa | tieto |
 |---|---|---|---|---|---|
-| `puhallinpaisutus` | 20 | paisutus | Pidetty sointu paisuu suoraan seuraavaan alkuun. | puupuhaltimet, neljä torvea | P M |
+| `puhallinpaisutus` | 20 | paisutus | Pidetty sointu; paisutus alkaa puolivälissä ja johtaa suoraan seuraavaan alkuun. | puupuhaltimet, neljä torvea | P M |
 
 #### 5. Kirjain A: koko jousisto laulaa · t. 23–29
 **Kuuluu:** Puhaltimet vaikenevat, ja jousisto laulaa pääteeman voimakkaasti yhtenä äänenä. Patarumpu jyrähtää lyhyesti, pasuunat ja tuuba pitävät alla hyvin hiljaista sointua.  
@@ -235,7 +235,6 @@ Jokainen aihe esitellään omalla soittimellaan. Saumat kuuluvat: ennen uutta ai
 | `isku_2` | 102 | isku | Äkillinen sisääntulo. | koko orkesteri | P M |
 | `vastaiskut` | 102½ | rytmi | Matala isku joka tahdin jälkipuoliskolla, kahdeksan tahtia. | matalat vasket ja jouset | M K |
 | `kolme_aksenttia` | 104 | isku | Kolme kovaa iskua puolinuotin välein. | orkesteri | M |
-| `teravin_isku` | 107½ | isku | Jakson terävin vastaisku. | orkesteri | M |
 | `jankutus` | 107½ | rytmi | H, A, G yhä uudestaan, kerran tahdissa. | korkeat puhaltimet tai viulut | M K |
 | `viisi_iskua` | 108½ | isku | Viisi tasaista iskua puolinuotin välein. | matalat soittimet | M |
 
@@ -309,7 +308,7 @@ Jokainen aihe esitellään omalla soittimellaan. Saumat kuuluvat: ennen uutta ai
 |---|---|---|---|---|---|
 | `triangeli_1` | 134 | triangeli | Yhtäjaksoinen tremolo ff kuusi tahtia. | triangeli | P M |
 | `laukka` | 134 | rytmi | Laukkarytmi ja torvien vuorottelu alkavat. | matalat jouset, fagotit, neljä torvea, viulut | P M |
-| `laukka_puupuhaltimet` | 137 | soitin | Liittyvät viulujen laskeviin säveliin ff. | huilut, oboet, klarinetit | P M |
+| `laukka_puupuhaltimet` | 137 | soitin | Puupuhaltimet liittyvät viulujen laskeviin säveliin ff. | huilut, oboet, klarinetit | P M |
 
 #### 25. Fermaatti · t. 139–140
 **Kuuluu:** Laukka katkeaa kesken. Kaiku häipyy, ja sitten on aivan hiljaista.  
@@ -329,7 +328,7 @@ Jokainen aihe esitellään omalla soittimellaan. Saumat kuuluvat: ennen uutta ai
 |---|---|---|---|---|---|
 | `lautanen_hiljaa` | 140 | lautanen | Yksi hiljainen isku, joka jää soimaan. | lautanen | P M |
 | `paatos_huilu` | 140 | teema | Päätösteema 1 kevyenä. | huilu, fagotti, viulujen tremolo | P M |
-| `paatos_altto` | 143 | rytmi | Tuovat väreilyyn triolisykkeen. | alttoviulut | P M |
+| `paatos_altto` | 143 | rytmi | Alttoviulut tuovat väreilyyn triolisykkeen. | alttoviulut | P M |
 
 #### 27. Kirjain I: sellot laulavat · t. 144–147
 **Kuuluu:** Sama teema siirtyy selloille, laulavana ja tummana. Fagotit, kaksi torvea ja yksi trumpetti pitävät sointua hyvin hiljaa.  
@@ -525,9 +524,9 @@ Pääteema hajoaa paloiksi ja kulkee vieraissa sävellajeissa. Musiikki jää ka
 | ankkuri | tahti | laji | mitä tapahtuu | kuka soittaa | tieto |
 |---|---|---|---|---|---|
 | `purkaus_3` | 266 | paisutus | Nousu alkaa. | matalat puhaltimet, jouset | M K |
-| `purkaus_3_huippu` | 270 | isku | Ensimmäinen täysi purkaus. | koko orkesteri, vasket | M |
+| `purkaus_3_huippu` | 270 | isku | Ensimmäisen purkauksen huippu; kirkkaus syttyy jo tahtia aiemmin. | koko orkesteri, vasket | M |
 | `purkaus_4` | 272 | paisutus | Sama nousu uudestaan. | matalat puhaltimet, jouset | M K |
-| `purkaus_4_huippu` | 276 | isku | Toinen, terävämpi purkaus. | koko orkesteri, vasket | M |
+| `purkaus_4_huippu` | 276 | isku | Toisen, terävämmän purkauksen huippu; kirkkaus syttyy jo tahtia aiemmin. | koko orkesteri, vasket | M |
 | `viime_notkahdus` | 278 | hiljennys | Vain jylinä ja väreily jäävät. | – | M |
 
 #### 45. Viimeinen paisutus · t. 279–284
@@ -905,7 +904,7 @@ Pääteema palaa kaksi kertaa hitaampana ja koko orkesterin voimalla. Sen jälke
 - **teema** (58): `teema_klarinetti` · `teema_oktaavi` · `klarinetti_laskee` · `teema_oboet` · `A_jouset` · `teema_jatko` · `teema_huippu` · `silta_lasku` · `torvi` · `torvi_toisto` · `torvi_painuu` · `torvi_huippu` · `kaiku_torvesta` · `kaiku_ylempana` · `huippu_tutti` · `pasuunat` · `paatos_huilu` · `I_sellot` · `huokaus_a` · `huokaus_b` · `muisto_huilu` · `muisto_oboe` · `muisto_klarinetti` · `K_kaanon` · `K_sellot` · `sellot_esiin` · `kaanon_fis` · `c_teema` · `c_teema_taysi` · `c_kaari` · `O_huilu` · `S_teema` · `vaara_alku` · `T_kertaus` · `T_jatko` · `laajennus` · `laulu` · `laulu_laskee` · `laulu_fis` · `laulu_a` · `laulu_kaantyy` · `laulu_c` · `laulu_e_molli` · `kaari_1` · `kaari_1_huippu` · `kaari_2_e` · `kaari_huippu` · `kaari_4` · `syke_linja` · `syke_huokaus` · `syke_viimeinen_aani` · `kooda_oktaavi` · `kooda_huokaukset` · `F_huokaukset` · `loppuhuokaus_1` · `loppuhuokaus_2` · `loppuhuokaus_3` · `loppukuvio`
 - **soitin** (23): `alku_viulut` · `torvisointu` · `torven_painot` · `A_pasuunat` · `silta_basso` · `kasvu_h` · `laukka_puupuhaltimet` · `nikottelu_vastaus` · `K_tihenee` · `kaanon_fis_2` · `kaanon_fis_3` · `c_matala` · `S_matala` · `puupuhaltimet_yksin` · `T_pasuunat` · `lapimurto_ylhaalla` · `nousu_kirkas` · `pauhu` · `syke_keski` · `sointu_1` · `sointu_2` · `sointu_3` · `viimeinen`
 - **rytmi** (22): `alku` · `basso_liikkuu` · `basso_askeltaa` · `silta` · `viulut_syoksy` · `vastaiskut` · `jankutus` · `H_sekstolit` · `laukka` · `paatos_altto` · `nikottelu` · `muisto_pysahtyy` · `askellus` · `hakkaus` · `askellus_2` · `hakkaus_2` · `c_kudos` · `vaara_alku_keinuu` · `T_basso_askeltaa` · `laajennus_trioli` · `silta_huilu` · `tahtilaji_6_4`
-- **isku** (26): `silta_aksentti` · `torvi_painot` · `isku_h` · `isku_2` · `kolme_aksenttia` · `teravin_isku` · `viisi_iskua` · `isku_3` · `askellus_katko` · `isku_fis` · `c_isku` · `purkaus_3_huippu` · `purkaus_4_huippu` · `ketju_1` · `ketju_2` · `ketju_3` · `ketju_4` · `puupuhaltimet_painot` · `lapimurto` · `kooda` · `kooda_kohotahti` · `kooda_lasku` · `kooda_2` · `kooda_askeleet` · `kooda_basso_laskee` · `loppuisku`
+- **isku** (25): `silta_aksentti` · `torvi_painot` · `isku_h` · `isku_2` · `kolme_aksenttia` · `viisi_iskua` · `isku_3` · `askellus_katko` · `isku_fis` · `c_isku` · `purkaus_3_huippu` · `purkaus_4_huippu` · `ketju_1` · `ketju_2` · `ketju_3` · `ketju_4` · `puupuhaltimet_painot` · `lapimurto` · `kooda` · `kooda_kohotahti` · `kooda_lasku` · `kooda_2` · `kooda_askeleet` · `kooda_basso_laskee` · `loppuisku`
 - **paisutus** (22): `puhallinpaisutus` · `A_kaari` · `huippu_nousu` · `silta_tyonto` · `torvi_nousu` · `kaanon_huippu` · `fis_leimahdus` · `nousu_fis` · `purkaus_1` · `purkaus_2` · `purkaus_3` · `purkaus_4` · `loppupaisutus` · `vaara_alku_paisuu` · `T_kaari` · `T_paisutus` · `laulu_nousu` · `pitka_paisutus` · `kaari_2` · `kaari_3` · `huippu_h` · `syke_aalto`
 - **hiljennys** (13): `A_hengahdys` · `huippu_laskee` · `torvi_haipuu` · `valike` · `fis_notkahdus` · `viime_notkahdus` · `E_hiipuu` · `puupuhaltimet_pito` · `T_vetaytyy` · `laajennus_laskee` · `kaari_tummuu` · `vaisto` · `syke_ohenee`
 - **tauko** (7): `valike_katko` · `fermaatti` · `katko` · `suuri_tauko` · `tauko_1` · `tauko_2` · `tauko_3`

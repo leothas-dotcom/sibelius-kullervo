@@ -187,7 +187,7 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
 | F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa ovat lähtökohdat ja järjestys. | koskee:K13, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
-| F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 224 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
+| F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
 | F4 | voimassa | `docs/saannot.md`: agenttien säännöt; §0, A, B, D ja E ovat voimassa. | | saannot.md#Agenttien säännöt |

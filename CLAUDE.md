@@ -67,7 +67,7 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 
 | kysymys | tiedosto | siinä EI ole |
 |---|---|---|
-| Mitä musiikissa kuuluu, kuka soittaa, miltä se tuntuu? | `docs/kuunteluopas.md`: 76 palaa, 224 nimettyä kohtaa (ankkuria) | sekunteja, kuvaa, tarinaa |
+| Mitä musiikissa kuuluu, kuka soittaa, miltä se tuntuu? | `docs/kuunteluopas.md`: 76 palaa, 223 nimettyä kohtaa (ankkuria) | sekunteja, kuvaa, tarinaa |
 | Milloin se tapahtuu tässä levytyksessä? | `annotations/ajat_kullervo1.json`: ankkurien ajat ja tahtikartta; luettava versio `runs/opas/kuunteluopas_kullervo1.md` | selityksiä |
 | Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (22.12.2026: ei voimassa olevaa versiota) | musiikin analyysia, tyyliohjeita |
 | Miltä se näyttää? | `docs/visuaalinen_tyyli.md` (voittaa briefit; luku 4 = säännöt musiikin iskuille) | tapahtumia |
