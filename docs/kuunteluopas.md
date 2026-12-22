@@ -124,7 +124,7 @@ Jokainen aihe esitellään omalla soittimellaan. Saumat kuuluvat: ennen uutta ai
 | `basso_askeltaa` | 37 | rytmi | Pohja alkaa liikkua: basso vaihtaa säveltä tiheään. | sellot, bassot | M |
 
 #### 7. Teeman huippu ja lasku · t. 41–52
-**Kuuluu:** Sointi ohenee hetkeksi ja kasvaa teoksen ensimmäiseen suureen huippuun. Sitten ylärekisteri sammuu pala kerrallaan ja linja painuu alas.  
+**Kuuluu:** Sointi ohenee hetkeksi ja kasvaa osan ensimmäiseen suureen huippuun. Sitten ylärekisteri sammuu pala kerrallaan ja linja painuu alas.  
 **Rytmi:** Huipulla pitkät sävelet ylhäällä ja tiheä liike alhaalla. Laskussa liike harvenee.  
 **Tunne:** ponnistus, leveä riemu, lopuksi raukeus.
 
@@ -538,7 +538,7 @@ Pääteema hajoaa paloiksi ja kulkee vieraissa sävellajeissa. Musiikki jää ka
 | ankkuri | tahti | laji | mitä tapahtuu | kuka soittaa | tieto |
 |---|---|---|---|---|---|
 | `loppupaisutus` | 279 | paisutus | Kasvu kohti kehittelyn huippua. | koko orkesteri | P M |
-| `lautanen_1` | 284 | lautanen | Teoksen ensimmäinen kova lautasisku. | lautaset | M |
+| `lautanen_1` | 284 | lautanen | Osan ensimmäinen kova lautasisku. | lautaset | M |
 
 #### 46. Laskevat mollisoinnut · t. 285–295
 **Kuuluu:** Huipulla koko orkesteri lyö leveän mollisoinnun, ja sitten kolme kertaa uuden, aina alempaa.  
