@@ -2234,3 +2234,8 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 - Korjattu: hän ei enää ilmesty kesäpöytään, vaan tulee ja istuutuu (K14); K03–K04 pään kääntö ja K10 lopun asento sulavat; kaikki asennot hengittävät (tahti ja syvyys soinnista, sama kello kuin hiutaleilla).
 - Mittarin mukaan hahmo on yhä pitkiä jaksoja lähes paikallaan (hengitys on pieni): liike tulee silloin kamerasta ja lumesta.
 - Suurista stilleistä löytyi ja korjattiin: istuinkinoksen, kaatuneiden kuusien tyvien ja pallon etukinosten suorat leikkausreunat; katon paljas kohta ulottuu räystäälle; lumipilvi peittää nousun pöydästä (K06); asento ei hyppää jään murtuessa (K13).
+
+### 22.12.2026 – Tuottaja: VEDOS 1 (Sisäkkäin) valmis
+- Toimitus: `runs/vedokset/kullervo1_sisakkain_vedos1.mp4` (koko I osa 12:54, 1920x1080, 30 r/s, 1,28 Gt), WhatsApp-versio `…_whatsapp.mp4` (720p) ja yhteenvetoarkki `…_kontakti.jpg`. Synkroni `kellot.py`: 0,0 ms alussa, keskellä ja lopussa.
+- Valmis video katsottu kokonaan tiheinä kuvasarjoina (2 ruutua sekunnissa, loppu 1,25). Löytyi ja korjattiin: hihojen päät ilmassa pallon noustessa (K17), oletusistuimen mätäs istuutuessa ja noustessa (K15, K17), sumeiden taustakuusien suorat tyvet (K17–K19). Uusittu kohta 407,5–692,7 s liitettiin osarajoista; saumat katsottu ruutu ruudulta.
+- Tuottajan oma arvio, avoinna Nikolle: hahmo on rauhallisissa jaksoissa lähes paikallaan (liike tulee kamerasta ja lumesta); K17–K19:ssä palataan samaan käsikuvaan monta kertaa; ääni on YouTube-testiäänite, ei julkaisuun.
