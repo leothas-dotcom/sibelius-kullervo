@@ -479,8 +479,8 @@ Pohja: illan kaikki paikat renderöitiin ja katsottiin täydessä koossa (`runs/
 
 **Ei koskaan:** lähikuva pelkästä kädestä tai jalasta · rakentajan itse piirtämä käsi, jalka tai esine, joka kuuluu yhteisiin (luku 2 speksissä) · läpinäkyvä hahmo · esine, joka ei kosketa mitään · varjo, jonka heittäjä ei voi olla siinä.
 
-**Mitä muutettiin (rivit on jo korjattu yllä):**
-| # | Ennen | Nyt | Miksi |
+**Mitä muutettiin (rivit on jo korjattu yllä). Sarake "Poistettu" on vanhaa versiota, eikä sitä ole enää elokuvassa:**
+| # | Poistettu (ei enää elokuvassa) | Nyt voimassa | Miksi |
 |---|---|---|---|
 | 1 | puhelin penkillä lapasia vasten, lähikuva penkin tasalta | puhelin laudalla suoraan ylhäältä, ei lapasia | lapanen näytti irtokädeltä ja puhelin leijui |
 | 1 | puhelin kädessä kuva katsojaan päin | puhelin pystyssä tummana levynä, ruutu häneen päin, valo kasvoilla | oli rigin postikortti ("kirje") |
@@ -492,7 +492,7 @@ Pohja: illan kaikki paikat renderöitiin ja katsottiin täydessä koossa (`runs/
 | 6 | lamppu irrotetaan ja lämmitetään kämmenissä | lamppu pysyy otsalla; hän lämmittää kätensä ja painaa kytkintä | irtolamppu ei pysynyt käsissä |
 | 7–10 | lähikuvat jaloista, lankusta ja kämmenestä | matala sivukuva tai puolikuva | sama |
 | 11 | hän ja talo samassa kuvassa, talo katsojaan päin | hänen katseensa: talo jään yli ilman häntä | talo ei voi olla yhtä aikaa hänen edessään ja kasvot meihin päin |
-| 11, 13, 16 | kuusiaita peittää ihmiset, varjot lankeavat kuusista | ihmiset ja nuotio kuvan reunan takana, varjot lankeavat kuvaan | "puista tulee ihmisten varjoja" |
+| 11, 13, 16 | kuusiaita, jonka takaa lankesi ihmisten varjoja (edellisen mallin ratkaisu) | kuusiaitaa ei ole. Avoin, Nikon päätettävä (luku 7, harkittu poikkeus): näkyvätkö muut juhlijat lumella varjoina kuvan reunan takaa vai ei lainkaan | "puista tulee ihmisten varjoja" |
 | 12 | puhelimen ruudulla talo; puhelin peilinä; portaiden nousu jaloista kasvoihin | ruudun valo kasvoilla; huivi ja tukka; nousu leikkauksessa | ruutua ei voi näyttää kädessä; porraskävelyä ei ole |
 | 13–17 | talo halki | pihakuva ja huone, luku 8 | hylätty |
 | 15 | lähikuvat lautasesta ja kädestä | kattaus suoraan ylhäältä; puolikuva pöydän päässä | sama |

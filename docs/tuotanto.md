@@ -2564,3 +2564,9 @@ Kolme tuoretta tarkastajaa ilman projektin tietoja (A kädet, jalat ja esineet; 
 - askeljäljen syntyminen jalan alle ja renkaan ura: tarkista liikkeessä
 - harju.js ja pyora.js: renkaan vaihe ja kammet samoin kuin laiturilla
 - jätetty perustellusti: esinekuvan suunta (hänen näkökulmansa), vilkaisu penkille (käsikirjoituksen epäröinti), pyörän ketju (hyväksytty piirros, ei piirretä uudestaan)
+
+**Niko (sanatarkasti; puheentunnistus kirjoitti sanan "kuusi" numerona 6), kun käsikirjoitus oli auki:**
+3. "Minkähän vitun takia tuolla on jotain kuusia, mistä tulee ihmisten varjoja? Siis 6 puita, josta tulee. Siis 6 puu, ymmärrätkö? Ei numero 6, vaan semmoinen 6 puu. Miten et voi ymmärtää, niin kuin, että puusta tulee ihmisen varjo? Mitä helvettiä sä nyt kokkaat ihan oikeasti?"
+4. "Ootko sä vetänyt jotain sieniä?"
+
+**Tuottaja:** kyse oli käsikirjoituksen taulukon "Mitä muutettiin" rivistä 11, 13, 16, jonka sarakkeessa "Ennen" luki "kuusiaita peittää ihmiset, varjot lankeavat kuusista". Se oli edellisen mallin poistettu ratkaisu, mutta taulukosta sitä ei voinut erottaa nykyisestä suunnitelmasta. Sarakkeet nimetty uudestaan ("Poistettu (ei enää elokuvassa)" ja "Nyt voimassa") ja rivi kirjoitettu selväksi. Auki edelleen ja Nikon päätettävä: nykyisessä käsikirjoituksessa muut juhlijat näkyvät K11, K13 ja K16:ssa lumella varjoina kuvan reunan takaa (harkittu poikkeus sääntöön "Kullervo on ainoa hahmo"). Tuottajan suositus: ei varjoja; juhla näytetään jäljillä (tulien rivi, monen saappaan polku, potkukelkat, höyryävät mukit, nuotion valo reunan takaa, raketit).
