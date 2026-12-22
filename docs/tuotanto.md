@@ -2681,3 +2681,13 @@ Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuv
 **Tuottaja katsoi kuvan 586.5 täydessä koossa:** Niko on oikeassa myös ulkokuvista. Julkisivun kaista on jyrkkä suunnikas, ovi sen vieressä lähes suoraan edestä, päätyseinä täysin suoraan edestä, kuistin pylväät seisovat järvessä ilman lattiaa ja kattoa. Talo on koottu suoraan edestä maalatuista levyistä ja oikeassa perspektiivissä olevista nelikulmioista, joilla on eri pakopisteet. Ilmakuvassa talo on suoraan edestä piirretty levy ylhäältä nähdyn maan päällä.
 
 **Ehdotus Nikolle (odottaa vastausta):** talo rakennetaan kerran oikeana kolmiulotteisena mallina kutsun julkisivusta (ovi keskellä, neljä ikkunaa, mitat metreinä; seinät ja lappeet `nelio`-pintoina), ja samaa mallia käytetään joka kuvassa (kaukaa, ovella, ilmasta): perspektiivi tulee kamerasta eikä piirtäjän arviosta. Sisäkuvia ei tehdä.
+
+**Niko 23.12.2026 (vastaus kysymykseen, mitä ovelle tapahtuu musiikin huipussa, kun kukaan ei tule avaamaan):** "Ovi murtuu auki"
+
+**Päätös:** sisäkuvat pois. Huipussa (10:04,7) ovi murtuu auki, valo lankeaa hänen päälleen, kuva pysyy pihalla eikä hän mene sisään. Loppu: istuu portaille selkä oveen (vuoden viimeinen minuutti), keskiyöllä raketit talon takaa, hän näkee muut rannassa, huutaa pihalla, kävelee portille, palaa ja jää istumaan portaille. Talo rakennetaan yhtenä 3D-mallina kutsun julkisivusta ja sama malli joka kuvaan.
+
+**Niko 23.12.2026 (sanatarkasti):** "No niin, tasan tarkkaan, mitkä kohtaukset sä oot tehnyt? Ja onko paljon niissä virheitä?" · "Ja montako kohtausta käsikirjoitus pyytää." · "Siis oot 6 tuntia vääntänyt nyt kohtausta 1-2. Näinkö tämä voi tulkita? Ja käsikirjoitus pyytää 17. Olisitko sä voinut pikkasen suunnitella sun työtäsi?"
+
+**Tuottajan vastaus:** kyllä. Noin neljä tuntia meni kohtauksiin 1–2 ja kaksi tuntia kohtausten 3–17 korjauskierrokseen, josta talon osuus meni hukkaan. Kuuden tunnin jälkeen näyttökelpoisia on 2 kohtausta 17:stä. Suunnitelma olisi pitänyt tehdä ennen ensimmäistä kuvaa: ensin se, mistä moni kohtaus riippuu (talo on kuudessa kohtauksessa, 37 % elokuvasta), sitten kaikki 17 karkeasti aikarajalla per kohtaus, vasta sitten hionta. Tein päinvastoin.
+
+**Työjärjestys tästä eteenpäin (raportti Nikolle joka vaiheen jälkeen, vaihe enintään noin 300 000 sonnet-tokenia):** 1) talon 3D-malli ja neljä koekuvaa, Niko näkee ne ennen muuta rakentamista; 2) K12–K17 uudelle talolle, kaksi kohtausta per rakentaja, yksi kierros; 3) sama talo kaukokuviin, ilmakuvaan ja kutsuun; 4) K3–K10 täydessä koossa, korjataan vain se, mikä näyttää väärältä; 5) koko elokuva karkeana videona.
