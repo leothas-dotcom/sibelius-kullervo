@@ -39,12 +39,12 @@ Vene käännettynä rannalla lumen alla (runo 35: hän soutaa veneen hajalle) ·
 | 0:00,5 | A1 | **Valtava peilikirkas jäinen järvi auringonlaskussa. Pitkä laituri, sen nokassa pieni mies ja pyörä. Todella kaukana horisontissa, monen vaaran takana, pieni rivi valoja**; alkuruudun teksti | – | laaja, paikallaan |
 | 0:03,0 | alku_viulut | Tuuli kuljettaa ohutta lunta jään yli kohti kaukaisia valoja | – | liuku laituria pitkin alkaa |
 | 0:07,2 | teema_oktaavi | Teksti häipyy; aurinko koskettaa metsän reunaa, valot horisontissa tuikkivat | – | liuku jatkuu |
-| 0:11,4 | torvisointu | Kullervo istuu laiturin nokassa penkillä kasvot kohti valoja, kontti selässä; pimeä puhelin penkillä hänen vieressään, termospulloa vasten | lepo; hartiat alhaalla, hengitys huuruaa | liuku jatkuu |
+| 0:11,4 | torvisointu | Kullervo istuu laiturin nokassa penkillä kasvot kohti valoja, kontti selässä; pimeä puhelin penkillä hänen vieressään, villalapasia vasten | lepo; hartiat alhaalla, hengitys huuruaa | liuku jatkuu |
 | 0:12,7 | klarinetti_laskee | Pyörä nojaa laiturin tolppaan penkin takana | katse laiturin lankuissa | liuku pysähtyy kokokuvaan |
 | 0:16,1 | teema_oboet | **Puhelin syttyy penkillä: keltainen talo, valonauha, kaksi tulta ja ilotulitus** | ei kuvassa | leikkaus lähikuvaan puhelimesta penkillä; horisontin valot epäterävinä takana |
 | 0:16,8 | basso_liikkuu | Ruudun valo leviää penkin lumiselle laudalle | ei kuvassa | sama kuva, hidas liuku kohti ruutua |
-| 0:20,0 | torven_painot | Puhelin on hänen kädessään, valo kasvoilla. Hän kääntää sen nurin polvelleen, ja kasvot pimenevät | ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus puolikuvaan, valot kaukana oikealla |
-| 0:25,7 | A2 | Puhelimen valo osuu uudestaan hänen kasvoihinsa: hän on kääntänyt sen takaisin | orpo; huulet yhteen | sama puolikuva |
+| 0:20,0 | torven_painot | Puhelin on hänen kädessään, valo kasvoilla. Hän laskee sen polvelleen, ruutu sammuu ja kasvot pimenevät | ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus puolikuvaan, valot kaukana oikealla |
+| 0:25,7 | A2 | Puhelimen valo osuu uudestaan hänen kasvoihinsa: hän on nostanut sen takaisin | orpo; huulet yhteen | sama puolikuva |
 | 0:26,2 | puhallinpaisutus | **Hän nousee penkiltä** ja jää katsomaan horisontin valoja | nousu kestää kaksi sekuntia; syvä hengitys, leuka nousee | leikkaus laajaan: hän on pieni, järvi valtava, valot todella kaukana |
 
 Vaikein kohta: katsojan pitää yhdistää puhelimen talo ja kaukainen valopiste. Puhelimen kuvasta leikataan hänen katseeseensa, ja katseen suunnassa on kuvan ainoa valo.

@@ -58,12 +58,12 @@
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
 | A | 0:00,0–0:16,1 | koko järvi: laituri, sen nokassa penkki, pyörä tolppaa vasten, saaret, harju, aurinko, valorivi; alkuteksti ja sen häipyminen; lumi liukuu jään yli oikealle | istuu penkillä jalat kannella, kasvot kohti valoja, `laulaa`-pohja suu kiinni, huuru | laaja 2,5 s paikallaan, sitten yksi 10 s liuku laituria pitkin kokokuvaan |
-| B | 0:16,1–0:20,0 | puhelin penkillä termospulloa vasten: pimeä → kutsun kuva syttyy → valo leviää penkin laudalle | ei kuvassa | lähikuva penkin tasalta, valorivi epäterävänä samassa kuvassa |
+| B | 0:16,1–0:20,0 | puhelin penkillä villalapasia vasten: pimeä → kutsun kuva syttyy → valo leviää penkin laudalle | ei kuvassa | lähikuva penkin tasalta, valorivi epäterävänä samassa kuvassa |
 | C | 0:20,0–0:26,2 | puhelimen valo kasvoilla: päällä → pois → päällä | istuu puhelin kädessä (`kortti` istuen) → nurin polvelle (`kadetPolvilla`) → takaisin | puolikuva, valorivi hänen katseensa suunnassa |
 | D | 0:26,2–0:30,4 | pieni mies ja valtava järvi | nousee penkiltä 2 s, katsoo valoja sivusta (selkäasento ei toimi: kaulaliina puuttuu) | laaja |
 
 **Tila:** `teksti` · `puhelin` pimeä/kutsu · `puhelinvalo` kasvoilla · `tuulilumi` · `valot` tuike · `aurinko` laskee hitaasti koko kohtauksen.
-**On jo:** laituri, jää, harju, saaret, aurinko, pyörä, puhelimen kuva, teksti. **Puuttuu:** penkki, termospullo, tuulilumi, liike.
+**On jo:** laituri, jää, harju, saaret, aurinko, pyörä, puhelimen kuva, teksti. **Puuttuu:** penkki, villalapaset, tuulilumi, liike.
 **Hyväksytään, kun:** valorivin huomaa kolmessa sekunnissa, ja se on selvästi kaukana · on talvi ensi silmäyksellä · puhelimen talo tunnistetaan taloksi, johon on juhlakutsu.
 
 ### K2 · Lähtö · paikat `laituri` (sivulta) ja `harju`
