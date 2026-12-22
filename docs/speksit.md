@@ -34,7 +34,14 @@
 | 12–17 | 23.50–00.10 | juhlatalo | 0 | – |
 
 **Suunta:** matka kulkee aina vasemmalta oikealle. Vasemmalle kääntyminen tarkoittaa luovuttamista (1:54,7), häpeää tai lähtöä pois (11:27,8).
-**Järjestys perillä, aina sama:** järvi – portti – piha – kuisti – ovi (x = 0) – tupa (7 m) – takaseinä – piha – takaranta.
+**Järjestys perillä, aina sama:** järvi – portti – piha – portaat – ovi (x = 0) – tupa (7 m) – takaikkuna – ranta.
+
+**TALO, mitat kaikille rakentajille (22.12.2026 klo 19.35; poikkileikkaus hylätty):** tavallinen yksikerroksinen keltainen lautatalo, sama kuin puhelimen kutsukuvassa. Portti on julkisivun edessä.
+- Julkisivu (portille päin): leveys 6,0 m, seinän korkeus 2,7 m, sen alla kivijalka 0,55 m. Keskellä sinivihreä ovi 0,9 x 2,05 m, jossa on valaistu ruutu ylhäällä, ja valkoiset karmit. Oven kummallakin puolella kaksi valkokarmista ikkunaa (0,55 x 0,95 m, keskikohdat 1,2 ja 2,2 m ovesta), joista tulee lämmin valo. Valkoiset nurkkalaudat.
+- Oven edessä avoportaat: taso 1,5 m syvä ja 1,9 m leveä, kolme askelmaa portille päin. **Ei kuistin kattoa eikä pylväitä.**
+- Pitkä räystäs julkisivun yläreunassa: valosarja, jääpuikkoja ja paksu lumi. Harja on julkisivun suuntainen, piippu harjan oikealla puolella portilta katsottuna. Syvyys portilta rantaan päin 7,2 m; päädyissä kaksi ikkunaa.
+- Rannan puolella takaseinä, jossa on yksi leveä ikkuna keskellä. Portti ja sen kaksi pylvästä 9,5 m oven edessä; ulkotulet pylväiden ulkopuolella, kuten puhelimessa.
+- **Ulkokuvassa sisälle ei näe koskaan muuten kuin ikkunoiden ja oviaukon valona. Sisäkuvassa kamera on huoneessa eikä ulkoseinän reunaa näy.**
 **Kullervon asu kuluu:** 1–3 siisti; 4–6 lunta takissa; 8 → oikea sukka ja lahje märät; 9 → lahje jäässä, kuura tukassa ja hartioilla; 12 (8:23,2) hän pudistaa lumen; 13–17 siisti mutta tukka märkä.
 
 ## 2. Yhteiset osat (rakennetaan ennen paikkoja; omistaja tuottaja)
@@ -212,36 +219,36 @@
 ### K12 · Portti · paikat `selka` (talo edestä) ja `talo` (piha sivulta)
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
-| A | 8:08,3–8:13,4 | portti, kaksi ulkotulta ja talo **täsmälleen samassa rajauksessa kuin puhelimessa** | selin portilla, huuru | suoraan takaa |
-| B | 8:13,4–8:23,2 | piha sivulta: portti vasemmalla, kuisti oikealla; puhelimen ruudussa sama talo | laulaa, nostaa puhelimen, laskee taskuun | sivulta, sitten lähikuva kasvoista tulten valossa |
-| C | 8:23,2–8:30,8 | lumi putoaa hartioilta ja kimaltaa; mustassa näytössä hänen kasvonsa | pudistaa lumen, pieni hymy, joka sammuu | puolikuva, lähikuva näytöstä |
-| D | 8:30,8–8:43,6 | portista kuistille ja takaisin; ikkunan valo lumella | kävelee, pysähtyy portaille, on taas portilla | sivulta mukana, leikkaus portille |
+| A | 8:08,3–8:13,4 | portti, kaksi ulkotulta ja talo **täsmälleen samassa rajauksessa kuin puhelimessa** | pienenä portin luona, huuru | suoraan edestä |
+| B | 8:13,4–8:23,2 | piha sivulta: portti vasemmalla, talon ehjä pääty, julkisivu ja portaat oikealla; puhelimen ruudussa sama talo | laulaa, nostaa puhelimen, laskee taskuun | sivulta, sitten lähikuva kasvoista tulten valossa |
+| C | 8:23,2–8:30,8 | lumi putoaa hartioilta ja kimaltaa | pudistaa lumen, vilkaisee sammunutta puhelinta, pieni hymy, joka sammuu | puolikuva |
+| D | 8:30,8–8:43,6 | portilta portaille ja takaisin; ikkunan valo lumella | kävelee, pysähtyy portaille, on taas portilla | sivulta mukana, leikkaus portille |
 | E | 8:43,6–8:54,2 | monien jälkien polku portailta talon taakse; portaat | kulkee jälkien ohi, nousee portaat | jäljistä jalkoihin, jaloista kasvoihin |
 
 **Tila:** `kuura` 1 → 0 · `tulet` lepatus · `polku` · `puhelin` · `porras` 0..3 (askel kerrallaan, jalat askelmilla).
-**On jo:** ulkotuli, laulu. **Puuttuu:** piha sivulta, talon pääty ulkoa (sisus ei vielä näy), kuisti portaineen, porraskävely.
+**On jo:** ulkotuli, laulu. **Puuttuu:** piha ja talo sivulta, portaat, porraskävely.
 **Hyväksytään, kun:** A ja puhelimen kuva ovat sama kuva · monien jälkien polun huomaa, mutta hän ei katso sitä.
 
 ### K13 · Koputus · paikka `talo`
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
-| A | 8:54,2–9:09,2 | kuisti ja ovi sivulta, valoviiva oven raossa, jääpuikot helähtävät joka koputuksesta, liekki lepattaa | `koputus` voima 0..0,3, askel taakse, käsi kohti kahvaa ja pois, kallistaa päätään | laaja, puolikuva, kahva, kasvot ja räystäs |
-| B | 9:09,2–9:22,4 | **talo halki:** ulkoseinä aukeaa leikkauspinnaksi, tyhjä lämmin huone; lasit värähtävät | pieni hahmo oven takana koputtaa kolme kertaa kolmesti | liukuu seinän läpi, sitten pöytää pitkin |
-| C | 9:22,4–9:27,8 | liuku takaseinän läpi rantaan: nuotio, teline, mukit, varjot; mikään ei käänny | kaukana vasemmalla | laaja |
+| A | 8:54,2–9:09,2 | portaat ja suljettu ovi ehjässä seinässä sivulta, valoviiva oven raossa, jääpuikot helähtävät joka koputuksesta, liekki lepattaa | `koputus` voima 0..0,3, askel taakse, käsi kohti kahvaa ja pois, kallistaa päätään | laaja, puolikuva, kahva, kasvot ja räystäs |
+| B | 9:09,2–9:22,4 | **leikkaus sisään:** tyhjä lämmin huone, ovi vasemmassa seinässä kiinni; ovi ja lasit värähtävät joka lyönnillä | vain tumma pää oven ruudussa | huoneesta, liuku pöytää pitkin takaikkunaa kohti |
+| C | 9:22,4–9:27,8 | leikkaus talon taakse: vasemmalla takaseinä ja valaistu ikkuna, oikealla nuotio, teline, mukit, varjot; mikään ei käänny | ei kuvassa | laaja |
 | D | 9:27,8–9:35,3 | valoviiva kirkastuu, ovi pysyy kiinni, liekki painuu, lumikasa putoaa portaalle | hymy valmiina → jähmettyy → orpo; kolme hidasta koputusta; pää vasemmalle | puolikuva, lähikuva kasvoista |
 | E | 9:35,3–9:44,2 | ovi kumahtaa; huuru ovilaudassa | kolme ripeää, korva ovea vasten, kolme hiljaista, nyrkki puristuu | puolikuva, lähikuva, nyrkki |
 
-**Tila:** `ovi` ehjä, tärinä 0..1 · `halki` 0 ulkoseinä / 1 leikkaus · `lasit` värinä · `puikot` · `valoviiva` · `rantaVarjot[i]`.
-**On jo:** `koputus`, ulkotuli. **Puuttuu:** koko taloleikkaus. **Koko elokuvan tärkein rakennus.**
-**Hyväksytään, kun:** kuvasta B jokainen katsoja sanoo "siellä ei ole ketään", ja kuvasta C "ne ovat tuolla" · koputukset eroavat toisistaan voimalla, kädellä ja odotuksella.
+**Tila:** `ovi` ehjä, tärinä 0..1 · `kamera` ulkona / sisällä · `lasit` värinä · `puikot` · `valoviiva` · `rantaVarjot[i]`.
+**On jo:** `koputus`, ulkotuli. **Puuttuu:** talo ulkoa ja huone sisältä. **Koko elokuvan tärkein rakennus.**
+**Hyväksytään, kun:** ulkokuvassa kukaan ei kysy, miksi hän ei vain kävele sisään · kuvasta B jokainen katsoja sanoo "siellä ei ole ketään", ja kuvasta C "ne ovat tuolla" · koputukset eroavat toisistaan voimalla, kädellä ja odotuksella.
 
 ### K14 · Ovi · paikka `talo`
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
 | A | 9:44,2–9:49,2 | ovi tärisee, räystäältä vyöryy lumi, puikkoja putoaa, liekki huojuu, karmin maali halkeaa | `hakkaa`, huuto, huuru | sivulta, sitten lähikuva kasvoista ja nyrkeistä |
-| B | 9:49,2–9:58,2 | ovi keskellä: taipuu iskuista, säle repeää karmista, ovi raottuu yläreunasta, lunta sisään, valoa ulos | hakkaa, valo osuu kasvoihin | sama suunta, ovi keskellä, liuku kohti rakoa |
-| C | 9:58,2–10:04,7 | ovi vinossa, rako auki | peräytyy kuistin reunalle, henkeä, syöksyy, `olkapaa` | paikallaan |
-| D | 10:04,7–10:14,8 | **ovi kaatuu sisään alareunansa ympäri kiihtyen, pamahtaa lattiaan, lumi pölähtää**; lämmin valo hänen päälleen; tuuli työntää lunta sisään, lyhdyt heiluvat, varjot kulkevat | seisoo aukossa nyrkit koholla, kädet laskevat, katse kiertää | paikallaan, sitten liuku kasvoihin |
+| B | 9:49,2–9:58,2 | sisältä: suljettu ovi tärisee iskuista, lunta tupruaa raoista, lasit helisevät (9:49,2–9:53,2); ulkoa: karmi halkeaa, ovi raottuu yläreunasta, valo hänen kasvoilleen | varjo ruudussa; hakkaa, valo osuu kasvoihin | huoneesta, sitten ulkona sivulta |
+| C | 9:58,2–10:04,7 | ovi vinossa, rako auki | peräytyy portaiden reunalle, henkeä, syöksyy, `olkapaa` | paikallaan |
+| D | 10:04,7–10:14,8 | **ovi kaatuu sisään alareunansa ympäri kiihtyen, pamahtaa lattiaan, lumi pölähtää**; lämmin valo hänen päälleen; tuuli työntää lunta sisään, lyhdyt heiluvat, varjot kulkevat | seisoo aukossa yö takanaan, nyrkit koholla, kädet laskevat, katse kiertää | huoneesta: leikkaus sisään täsmälleen osumassa, sitten liuku kasvoihin |
 | E | 10:14,8–10:17,5 | liekit sammuvat yksi kerrallaan 0,3 sekunnissa; sininen aukko ja laskeutuva lumi | jähmettyy, yksi huuru | pysähtyy |
 
 **Tila:** `ovi`: `tarina`, `taivutus`, `rako` 0..1, `kulma` 0..90°, `makaa` · `sale` · `lumi` sisällä 0..1 · `lyhdyt` heilunta ja liekki.
@@ -251,7 +258,7 @@
 ### K15 · Viimeinen minuutti · paikka `talo` (tupa pimeänä)
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
-| A | 10:17,5–10:28,1 | pimeä tupa kuunvalossa: heiluri liikkuu, lumi laskeutuu, pöytä erottuu vähitellen; varattu paikka on vielä kuvan ulkopuolella | seisoo aukossa nyrkit kiinni, pää kääntyy | laaja sivulta, liuku alkaa |
+| A | 10:17,5–10:28,1 | pimeä tupa kuunvalossa: heiluri liikkuu, lumi laskeutuu, pöytä erottuu vähitellen; varattu paikka on vielä kuvan ulkopuolella | seisoo aukossa nyrkit kiinni, pää kääntyy | huoneesta laaja, liuku alkaa |
 | B | 10:28,1–10:36,3 | tyhjä naulakko ja märät kengänjäljet | lähikuva, nyrkit löystyvät | kasvot, sitten naulakko |
 | C | 10:36,3–10:40,8 | **ainoa koskematon paikka:** puhdas lautanen, tuoli paikallaan, uusi tähtisädetikku kimaltaa | katse pysähtyy | liukuu pöytää pitkin lautaseen |
 | D | 10:40,8–11:00,6 | oma palanut tikku ja uusi tikku samassa kuvassa; käsi lähestyy, pysähtyy, vetäytyy | tikku vyöltä, vapaa käsi `kammen` vajaana, käsi rinnalle, suru | puolikuva: kädet, lautanen ja kasvot |
@@ -265,7 +272,7 @@
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
 | A | 11:12,8–11:19,2 | suuri punainen raketti oikealla talon takana, valo takaikkunasta huoneen yli; sitten matala, korkein, pieni | pää nousee, nousee pöytään tukeutuen | sivulta, nousee hänen mukanaan |
-| B | 11:19,2–11:27,8 | takaseinä keskellä: vasemmalla hän ikkunalla, oikealla ranta, teline, nuotio ja varjot; raketit lähtevät telineestä; valo vaihtuu kasvoilla | kämmen ruudulla, ymmärrys, silmät kiinni | sivulta, sitten lähikuva kasvoista |
+| B | 11:19,2–11:27,8 | hän takaikkunalla oikeassa seinässä; leikkaus rantaan: teline, nuotio ja varjot, raketit lähtevät telineestä; valo vaihtuu kasvoilla | kämmen ruudulla, ymmärrys, silmät kiinni | huoneesta, ranta laajana, lähikuva kasvoista |
 | C | 11:27,8–11:35,3 | tulee ulos aukosta, raketteja katon yllä, lumi välkkyy punaisena | hoipertelee vasemmalle, olkapää ovenpieleen, `paaKasiin` seisten | sivulta, mukana vasemmalle |
 | D | 11:35,3–11:49,4 | suurimmat raketit koko taivaalla; kolme syvää jälkeä; hänen varjonsa venyy porttia kohti raketeista poispäin | `huuto`, kolme raskasta askelta, pää alas | lähikuva, laaja, jalat |
 | E | 11:49,4–12:05,0 | **vihreä raketti**, kipinät putoavat; viimeinen valkoinen; valo sammuu, savu ajautuu; tyhjä oviaukko, lunta pöydälle | portilla, katsoo talon yli, sitten ovea | lähikuva, laaja, olan yli |
@@ -274,7 +281,7 @@
 **On jo:** raketti, huuto. **Puuttuu:** varjot ja valo, jotka seuraavat jokaista rakettia.
 **Hyväksytään, kun:** B:stä näkee, että hän ymmärtää erehtyneensä · punaista ei ole missään ennen 11:12,8 · huuto on elokuvan voimakkain kuva eikä naurata.
 
-### K17 · Kynnys · paikka `talo` (kuisti, piha, järvi)
+### K17 · Kynnys · paikka `talo` (tupa, portaat, piha, järvi)
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
 | A | 12:05,0–12:15,6 | ovi nousee lattialta pystyyn hänen käsissään, lumi valahtaa siltä | `oviNosto` 0..1, kädet oven reunassa | puolikuva sivulta |
@@ -301,7 +308,7 @@
 | 9→10 6:28,1 | lumen peittämä kumpu, valkoinen | sama kumara hahmo, tuisku lakkaa | asento ja lumi hänen päällään | valkoinen → kuutamo kerralla (lautanen) |
 | 10→11 7:17,8 | perääntyy sulan reunalta | juoksee sulasta poispäin jäällä | kuu, sula takana, kuura takissa | sama kuutamo |
 | 11→12 8:08,3 | hidastaa kävelyyn portin luona | portti edestä | huuru, puuskutus | kuu + tulten lämmin valo |
-| 12→13 8:54,2 | nousee portaat | seisoo ovella | kuisti, tulet | sama |
+| 12→13 8:54,2 | nousee portaat | seisoo ovella | portaat, tulet | sama |
 | 13→14 9:44,2 | nyrkki ovea vasten | hakkaa samaa ovea | ei leikkausta kulmasta | sama |
 | 14→15 10:17,5 | sininen aukko, lyhdyt sammuneet | sama tupa | ovi lattialla, lumi lattialla | vain kuu |
 | 15→16 11:12,8 | kellotaulu | punainen valo ikkunasta | polvillaan paikan vieressä | sininen → punainen kerralla |
@@ -313,7 +320,7 @@
 |---|---|---|---|
 | 1 | tuottaja | yhteiset osat (luku 2) ja `laituri` (K1, K2 alku, K6 E) | – |
 | 2 | A | `harju` (K2–K6) | pyörän osat, tikku, laituri malliksi |
-| 2 | B | `talo`: ovi, kuisti, tupa, takaranta (K12–K17) | raketti, Kullervon asu |
+| 2 | B | `talo`: ulkoa, tupa, takaranta (K12–K17) | raketti, Kullervon asu |
 | 3 | C | `sula` (K10) ja `selka` (K11, K12 A) | talo edestä (sama kuin puhelimessa) |
 | 3 | D | `korpi` (K6 G, K7) ja `suo` (K8) | otsalamppu ja keila |
 | 4 | E | `vaara` (K9) ja `ilmakuva` (K11 D) | tuisku, talon pohjapiirros |
