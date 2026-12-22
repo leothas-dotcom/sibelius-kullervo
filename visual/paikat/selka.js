@@ -297,7 +297,7 @@ function o11A3(S, t, tr, o) {
 // B: valoista erottuu keltainen talo, portti ja tulet; hän hidastaa, nostaa käden silmille ja katsoo
 function o11B(S, t, tr, o) {
   const m = matkaA(S), x = m.x(tr), v = m.v(tr), b = o.t0, c = aika('T_paisutus');
-  const kasi = smoother(b + 0.9, b + 1.9, tr) * (1 - smoother(c - 0.45, c + 0.25, tr));
+  const kasi = 0;   // käsi silmien varjoksi poistettu (tuottaja 23.12.): yöllä ei varjosteta silmiä, ja ele näytti kunnianteolta
   let a = liike(x, v, 0.6); a.ilme = sekoita(juoksuIlme(0.7), { ...ILMEET.ihmetys, katseY: 0.0, katseX: 0.65, suuAukko: 0.2 }, smooth(b + 0.3, b + 1.6, tr));
   if (kasi > 0) { const K = TOIMINNOT.kasiSilmille(1); const il = a.ilme; a = sekoitaAsento(a, { ...K, jE: a.jE, jT: a.jT, ly: a.ly, lx: a.lx, lk: a.lk, ilme: il }, kasi); a.ilme = il; }
   const xt = m.x(t), k = hahmo('selka', tr, { x: xt, asento: a, tuuli: -0.9 * (1 - smooth(b, b + 1.6, tr)) - 0.15, kuura: 0.36 });

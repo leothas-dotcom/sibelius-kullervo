@@ -2650,3 +2650,18 @@ Tarkastuksen pysäyttävät viat on korjattu ja tuottaja on katsonut koko elokuv
 **Kulutus:** tarkastus 1,39 milj. ja korjaukset 1,74 milj. sonnet-tokenia (11 rakentajaa; katto 2,5 milj.). Rakentajien jäljiltä tuottaja korjasi itse neljä pientä kohtaa (smyygit, oven pinta, kävelyn loppupiste, värit).
 
 **Käytäntö, joka toimi:** yhteinen ohjetiedosto rakentajille (`runs/kortti/ilta/koko1/RAKENTAJA.md`), viestissä vain otosten ajat, viat ja hyväksymisehdot; renderilukko (`renderi.sh`), jolloin kuusi rakentajaa voi työskennellä yhtä aikaa eri tiedostoissa ja silti vain yksi renderi pyörii kerrallaan; tuottaja katsoo tuloksen koko elokuvan arkeilta kerralla.
+
+### 23.12.2026 – Käsikirjoituksen ja speksin ristiriidat, liikkeen mittaus, karkea vedos
+
+**Ristiriidat:** yksi agentti kävi tarkastajien A-osat läpi ja teki noin 140 korvausta (`docs/kasikirjoitus.md` luku 4, `docs/speksit.md` luku 3): kuvakoot, esineiden nimet (reppu, ei konttia; tikku ja sytytin takin taskussa, ei vyöllä), ajat (K14 "taas ulkona" 9:53,2; speksin K2 B/C-raja 0:40,6) ja kuvissa tehdyt ratkaisut. `graafi.py speksit`: VIKOJA 0, `tarkista`: Eheä.
+
+**Tuottajan päätökset agentin avoimiin kohtiin:**
+- K13, miksi hän ei kierrä talon taakse: ei muuteta. Hän kulkee jälkien ohi katse ovessa (K12, 8:43,6); katsoja näkee rannan, hän ei.
+- K7, lumi putoaa askelen hänen takanaan: syy kirjattu (reppu ja olkapää hipaisevat alaoksia).
+- K6, lamppu: kuva voittaa. Hän ottaa lampun käsiinsä, lämmittää ja puhaltaa siihen, kylmässä hyytynyt lamppu syttyy, ja hän vetää sen takaisin otsalleen.
+- K14 ja K17, ovi: saranat repeävät irti karmista ja salpa luiskahtaa auki (ei "lukostaan"). K17:ssä hän nojaa oven karmiin, painaa kahvaa ja salpa liukuu kevyesti: ovi ei ollut lukossa.
+- K11, käsi silmien varjoksi: poistettu myös kuvasta (`selka.js` o11B), koska yöllä ei varjosteta silmiä ja ele näytti kunnianteolta. Jään kehät jäävät loppuhionnan listaan (näyttävät vedeltä).
+
+**Liike (nykäysmittari, `runs/nykays/ilta1.md`):** 199 nykäystä, joista 42 leikkausten kohdalla (ei oikeita) ja 157 otosten sisällä. Suurimmat: K8 suon loikat 4:37–4:46 (nilkat), K4 pyörällä ajo 2:15 ja 2:27 (taaempi kyynärpää), K16 portaiden lasku 11:31 (polvi). Jäykät asennot (kyynärpäät lukossa): K15 D käsi ojossa 8 s, K9 kolme tuiskun otosta, K5 E. Loppuhionnan listaan; arvioidaan videosta.
+
+**Karkea vedos:** `runs/vedokset/ilta_karkea1.mp4` (720p, musiikki), renderöity 23.12. korjauskierroksen jälkeen.
