@@ -80,7 +80,7 @@
 |---|---|---|---|---|
 | A | 0:30,4–0:40,3 | laituri sivulta, ranta oikealla, harju takana | tarttuu pyörään, taluttaa, hidastaa, pysähtyy, kääntyy katsomaan taakse | sivulta mukana, pysähtyy hänen kanssaan |
 | B | 0:40,3–0:41,1 | hän ja pyörä läheltä, valot edessä | henkeä, paino eteen (`talutus` + etukeno) | puolikuva |
-| C | 0:41,1–0:47,4 | lankku ehjä → notkuu → poikki (tikut, lumi pöllähtää), jää rikki; ranta oikealla ja siellä ylösalaisin käännetty vene lumen alla | jalka lankulla, horjahdus, vilkaisu, juoksujalkaa rannalle ja harjulle | jalka ja lankku, sitten sivulta mukana |
+| C | 0:41,1–0:47,4 | kaksi lankkua ehjinä → poikki askelen alla: kanteen aukeaa reikä jalan mukana (ei säleitä, ei lumen pöllähdystä), reikä pysyy ja on niin kapea, että kenkä jää sen etureunan taakse; ranta oikealla ja siellä ylösalaisin käännetty vene lumen alla | jalka reikään kengän varren verran (18 cm), takajalka tueksi, lantio 20 cm alas ja pyörä rullaa 17 cm eteen käsien varassa (kädet kahvoissa), pää alas ja katse jalkaan, jalka ylös varpaat alaspäin ja matalana reiän yli (ei korkeaa polvea: näyttää polkemiselta), kantaisku reiän takana, juoksujalkaa rannalle ja harjulle | jalka ja lankku, sitten sivulta mukana |
 | D | 0:47,4–1:06,0 | harjutie: männyt monessa syvyydessä vilahtavat vauhdin mukaan, lumipöly takarenkaasta, notko ja nousu, järvi aukeaa; pieni kultainen raketti valojen yllä | pyöräily kiihtyy, `irti` 0 → 1, nauru | sivulta, vauhti sama kuin hänen; kauimpana 1:01,0 |
 | E | 1:06,0–1:11,6 | raketin kipinä sammuu, valorivi yhtä pieni | kädet takaisin tankoon, hymy pienenee | sama, hidastuu |
 

@@ -143,6 +143,10 @@ export const ASENNOT = {
   laulaa: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 6, s2: 10, kaula: 14, paa: 12, kallistus: 9, olat: 0.05, kaanto: 0.6,
     ilme: { ...ILMEET.lepo, luomiAukko: 0.3, suuAukko: 0.2, suuLeveys: -0.3, kulmaSisa: 0.35, katseY: 0.3 },
     ikE: [0.6, 2.5, 62, 1], ikT: [0.95, 2.35, 62, 1], kE: 0, kT: 0, jE: tasa(1.0), jT: tasa(0.72), zT: 1 }),
+  // istuu penkillä sivukuvassa (laituri): sama kuin laulaa, mutta lähikäsi lepää reiden keskellä. Polven päällä se sulautui polvella lepäävän kaukokäden sormiin (raati 5: sorminippu)
+  penkilla: A({ istuin: 1.55, lx: -0.45, ly: 1.85, s1: 6, s2: 10, kaula: 14, paa: 12, kallistus: 9, olat: 0.05, kaanto: 0.6,
+    ilme: { ...ILMEET.lepo, luomiAukko: 0.3, suuAukko: 0.2, suuLeveys: -0.3, kulmaSisa: 0.35, katseY: 0.3 },
+    ikE: [0.20, 2.52, 62, 1], ikT: [0.95, 2.35, 62, 1], kE: 0, kT: 0, jE: tasa(1.0), jT: tasa(0.72), zT: 1 }),
   // C sivuteeman jatko: kädet tarttuvat edessä olevaan oksaan ja puristavat
   tarttuu: A({ ly: 3.9, s1: 8, s2: 16, kaula: 18, paa: 14, olat: 0.45, olkaEteen: 0.08, ilme: 'raivo', kaanto: 0.66,
     ikE: [0.5, 4.62, 112, 1], ikT: [1.02, 4.98, 112, 1], kE: 2, kT: 2, oksa: 1, zT: 8, jE: tasa(0.75), jT: paka(-0.75, 12) }),
@@ -266,6 +270,9 @@ const pakaP = (x, y, kulma) => { const p = rot(PAKIA, -kulma * D); return [x - p
 const kulmaA = (v) => Math.atan2(v[0], -v[1]) / D;                                // vektori -> kulma alhaalta (+ eteen)
 const pehmea = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
 const ikOte = (G, hx, w = 1) => { const W = sub(G, add(mul(hx, 0.38 * KS), mul(perp(hx), 0.03 * KS))); return [W[0], W[1], kulmaA(hx), w]; };   // otekohta G -> ranne (kämmen 2)
+// ote kahvasta niin, että otekohta pysyy kahvassa myös ranteen taittorajan jälkeen (raja kääntää kättä kyynärvarren mukaan, ja ilman tätä sormet irtoavat kahvasta, kun hartiat
+// tulevat lähelle kahvaa). S = olkapää (luuranko().SE tai .ST). Kun raja ei tule vastaan, tulos on sama kuin ikOte(G, hx0).
+const ikOteSovita = (S, G, hx0, w = 1) => { let r = ikOte(G, hx0, w); for (let i = 0; i < 5; i++) { const [E2, W2] = ik2(S, [r[0], r[1]], OLKA, KYYNAR, -1), hx = ranneKulma(nrm(sub(W2, E2)), hx0).hx; r = ikOte(G, hx, w); } return r; };
 const kyynarSuunta = (S, G, alas = 0.3) => nrm(add(nrm(sub(G, S)), [0, -alas]));
 
 // polkupyörä: yksikkö pään mitta, origo maassa keskiön (poljinakselin) kohdalla; kampi kiertää myötäpäivään (ajo +x)
@@ -461,10 +468,10 @@ function kirjoitus(p = {}) {
 function korttiTaskuun(pohja, vaihe = 0, p = {}) {
   const u = clamp(vaihe, 0, 1), b = A({ ...pohja });
   const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] });
-  const hx = dirA(148), hy = perp(hx), Pk = k0.C(0.3, -0.62), Wp = sub(Pk, add(mul(hx, 0.6 * KS), mul(hy, 0)));   // ranne niin, että sormet ovat takin rintamuksen alla
+  const kTa = p.tasku ?? 148, hx = dirA(kTa), hy = perp(hx), Pk = k0.C(0.3, -0.62), Wp = sub(Pk, add(mul(hx, 0.6 * KS), mul(hy, 0)));   // ranne niin, että sormet ovat takin rintamuksen alla
   const W0 = p.pito ? [p.pito[0], p.pito[1]] : add(k0.SE, [1.12, -0.82]), ang0 = p.pito ? p.pito[2] : 160;        // pito: kortti rinnan edessä (sama kuin TOIMINNOT.kortti(1))
   const f1 = sst(0, 0.55, u), f2 = sst(0.6, 1, u);
-  const W = lerp2(W0, Wp, f1), ang = lerp(ang0, 148, f1);
+  const W = lerp2(W0, Wp, f1), ang = lerp(ang0, kTa, f1);
   b.ikE = [W[0], W[1], ang, 1 - f2]; b.kE = lerp(2, pohja.kE ?? 0, f2);
   if (b.istuin > 0) {   // istuen käsi laskeutuu taskulta reidelle lepäämään (ei palaa pohjan asentoon ilmaan)
     const R = p.lepo || reidelleIK(k0, 'E'); b.ikE = [lerp(W[0], R[0], f2), lerp(W[1], R[1], f2), lerp(ang, R[2], f2), 1]; b.kE = lerp(2, p.lepo ? 0 : 4.6, f2); b.kPeiliE = (p.lepo ? 0 : 0.295) * f2;   // p.lepo = lepoasennon ik (puhelin: sama kuin alkukuvassa)
@@ -495,7 +502,7 @@ function puhelinPenkilta(vaihe = 0, p = {}) {
   const kur = sst(0, 0.40, u) * (1 - sst(0.52, 0.86, u)), nos = sst(0.52, 1, u), ote = sst(0.42, 0.50, u);
   b.s1 = loppu.s1 - (p.noja1 ?? 27) * kur; b.s2 = loppu.s2 - (p.noja2 ?? 23) * kur; b.kaula = lerp(lerp(12, 4, kur), loppu.kaula, nos); b.paa = lerp(lerp(6, 26, kur), loppu.paa, nos);
   b.kaanto = lerp(loppu.kaanto ?? 0.6, 0.34, kur);
-  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), R = ASENNOT.laulaa.ikE, hx = dirA(POIMI_KULMA), G = p.ote || [-1.96, 1.645], Wg = ikOte(G, hx, 1), Wv = loppu.ikE;
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0] }), R = ASENNOT.penkilla.ikE, hx = dirA(POIMI_KULMA), G = p.ote || [-1.96, 1.645], Wg = ikOte(G, hx, 1), Wv = loppu.ikE;
   const f1 = sst(0, 0.42, u), kaari = Math.sin(Math.PI * f1) * 0.30;
   let W = [lerp(R[0], Wg[0], f1), lerp(R[1], Wg[1], f1) + kaari], ang = lerp(R[2], POIMI_KULMA, f1);
   if (u > 0.52) { W = lerp2([Wg[0], Wg[1]], [Wv[0], Wv[1]], nos); ang = lerp(POIMI_KULMA, Wv[2], nos); }
@@ -506,8 +513,8 @@ function puhelinPenkilta(vaihe = 0, p = {}) {
 }
 // puhelin taskuun: sama liike kuin kortilla; levy kääntyy syrjälleen ja liukuu takin rintamuksen alle (piirretään vartalon taakse), käsi palaa pohjaan.
 function puhelinTaskuun(pohja, vaihe = 0, p = {}) {
-  const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { lepo: ASENNOT.laulaa.ikE, pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
-  b.kortti = 0; b.puhelin = u < 0.62 ? 1 : 0; b.puhKulma = 4; b.puhOte = 0.30; b.puhKierto = lerp(54, 60, sst(0.1, 0.5, u)); b.puhTaakse = u > (p.taakse ?? 0.22) ? 1 : 0; b.puhValo = 0;   // levy pysyy levynä: syrjälleen käännettynä se näytti irtoviivalta (raati 3)
+  const u = clamp(vaihe, 0, 1), b = korttiTaskuun(pohja, vaihe, { tasku: 128, lepo: ASENNOT.penkilla.ikE, pito: p.pito ?? [luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[0] + 0.98, luuranko({ ...A({ ...pohja }), ikE: [0, 0, 0, 0] }).SE[1] - 1.08, 148] });
+  b.kortti = 0; b.puhelin = u < 0.37 ? 1 : 0; b.puhKulma = 4; b.puhOte = 0.30; b.puhKierto = lerp(54, 60, sst(0.1, 0.5, u)); b.puhTaakse = u > (p.taakse ?? 0.22) ? 1 : 0; b.puhValo = 0;   // levy pysyy levynä: syrjälleen käännettynä se näytti irtoviivalta (raati 3)
   return b;
 }
 // ---------------- yhteiset käsitoiminnot (P53, 15.12.2026): kohtaus ei aseta käsiä omilla ik-vakioillaan ----------------
@@ -517,7 +524,7 @@ export const KASI_OTE = [0.38 * KS, 0.03 * KS];                    // ranteesta 
 export const KORTTI_MITAT = { W: KORTTI_W, H: KORTTI_H, ote: [0.42 * KS, 0.02 * KS] };   // kortin koko ja pitokohta kädessä
 export const OJENNUS = OLKA + KYYNAR;   // käsivarren enimmäispituus (olkapää -> ranne)
 export const KURKOTUS = sqrt(OLKA * OLKA + KYYNAR * KYYNAR + OLKA * KYYNAR);   // olkapää -> ranne, kun kyynärpään sisäkulma on 120 astetta (kämmen pintaan: käsi ei suoristu)
-export { ikOte, luuranko, kulmaA };
+export { ikOte, ikOteSovita, luuranko, kulmaA };
 // käden otepiste (rigin yksikköä, origo kuten asento) k:sta (piirraKeho:n tai luuranko():n paluuarvo); sama kuin k.otteet px:nä
 export function otePiste(k, puoli = 'E') { const kk = puoli === 'T' ? k.kT : k.kE; return add(kk.W, add(mul(kk.hx, KASI_OTE[0]), mul(kk.hy, KASI_OTE[1]))); }
 // kortin pitokohta (kortin kulmasta laskettu ote) k:sta
@@ -842,7 +849,9 @@ export const TOIMINNOT = { pyoraily, kirves, soutu, tasapaino, kammen: kammenAse
 // ---- esineiden osat (rigin yksikköinä) ----
 const ympyra = (C, r, n = 40) => { const o = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI; o.push([C[0] + r * cos(t), C[1] + r * sin(t)]); } return o; };
 const rengasM = (C, r0, r1, n = 72) => { const a = [], b = []; for (let i = 0; i <= n; i++) { const t = (i / n) * 2 * PI; a.push([C[0] + r0 * cos(t), C[1] + r0 * sin(t)]); b.push([C[0] + r1 * cos(t), C[1] + r1 * sin(t)]); } return a.concat(b.reverse()); };
-const tanko = (A0, B, w) => putki(A0, B, [[0, w, -w], [1, w, -w]], [0.6, 0.6]);
+// pyörän putki: suora, päät pyöreät. (Aiemmin putki() kahdella pisteellä: käyrä ampui päissä yli ja rungon liitoksiin jäi piikit; raati 3 ja 4.)
+const tanko = (A0, B, w) => { const ax = nrm(sub(B, A0)), n = perp(ax), ps = []; for (let i = 0; i <= 6; i++) { const k = -PI / 2 + PI * i / 6; ps.push(add(B, add(mul(ax, 0.6 * w * cos(k)), mul(n, -w * sin(k))))); }
+  for (let i = 0; i <= 6; i++) { const k = PI / 2 + PI * i / 6; ps.push(add(A0, add(mul(ax, 0.6 * w * cos(k)), mul(n, -w * sin(k))))); } return ps; };
 function pyoraOsat(vaihe, lod) {
   const P = PYORA, BB = P.keskio, ph = 2 * PI * vaihe, ps = -ph * P.valitys;
   const pyora = (C) => {

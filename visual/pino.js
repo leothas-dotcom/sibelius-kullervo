@@ -148,16 +148,17 @@ uniform vec4 uVari; uniform float uPot, uLisa; in vec2 vU; in vec3 vP; out vec4 
 void main(){ float d = length(vU * 2.0 - 1.0); float a = pow(max(1.0 - d, 0.0), uPot) * uVari.a; o = vec4(uVari.rgb * a, a * (1.0 - uLisa)); }`;
 // heittovarjo: esineen oma kuva kaadettuna maahan valosta poispäin (uSuunta = siirtymä x,z metriä kohti korkeutta); terävä juuressa, pehmenee ylöspäin
 // raja [x0, z0, x1, z1]: varjo piirtyy vain tämän alueen sisään (esim. laiturin kansi: varjo ei jatku kannen reunan yli ilmaan)
+// rajaP (m): rajan vasen reuna x0 häivytetään tällä matkalla (pinta kaartuu siinä pois, esim. kinoksen harja); 0 = kova reuna
 const HEITTO_V = V3 + PROJ + `
 uniform vec4 uRect; uniform float uZ, uMaaY; uniform vec2 uSuunta; out vec2 vU; out float vK; out vec2 vW;
 void main(){ int sol = gl_VertexID / 6, k = gl_VertexID % 6; ivec2 c = ivec2(sol % 4, sol / 4); ivec2 o2 = k == 0 ? ivec2(0,0) : k == 1 || k == 3 ? ivec2(1,0) : k == 2 || k == 5 ? ivec2(0,1) : ivec2(1,1);
   vU = vec2(c + o2) / vec2(4.0, 16.0); vec2 q = mix(uRect.xy, uRect.zw, vU); float h = max(q.y - uMaaY, 0.0); vK = h;
   vW = vec2(q.x + h * uSuunta.x, uZ + h * uSuunta.y); gl_Position = proj(vec3(vW.x, uMaaY + 0.004, vW.y)); }`;
 const HEITTO_F = V3 + `
-uniform sampler2D uT; uniform vec2 uTk; uniform vec4 uVari; uniform vec3 uPeh; uniform vec4 uRect; uniform vec4 uRaja; uniform float uMaaY; in vec2 vU; in float vK; in vec2 vW; out vec4 o;
+uniform sampler2D uT; uniform vec2 uTk; uniform vec4 uVari; uniform vec3 uPeh; uniform vec4 uRect; uniform vec4 uRaja; uniform float uRajaP; uniform float uMaaY; in vec2 vU; in float vK; in vec2 vW; out vec4 o;
 void main(){ if (mix(uRect.y, uRect.w, vU.y) < uMaaY - 0.02) discard; if (uRaja.z > uRaja.x && (vW.x < uRaja.x || vW.x > uRaja.z || vW.y < uRaja.y || vW.y > uRaja.w)) discard; vec2 g = fwidth(vU) * uTk; float lod = max(log2(max(max(g.x, g.y), 1.0)), uPeh.x + uPeh.y * vK);
   float r = exp2(lod) * 0.7; vec2 d = r / uTk; float a = 0.28 * textureLod(uT, vU, lod).a + 0.18 * (textureLod(uT, vU + d * vec2(0.9, 0.4), lod).a + textureLod(uT, vU + d * vec2(-0.4, 0.9), lod).a + textureLod(uT, vU + d * vec2(-0.9, -0.4), lod).a + textureLod(uT, vU + d * vec2(0.4, -0.9), lod).a);
-  a *= uVari.a * exp(-vK * uPeh.z); o = vec4(uVari.rgb * a, a); }`;
+  a *= uVari.a * exp(-vK * uPeh.z); if (uRajaP > 0.0) a *= smoothstep(uRaja.x, uRaja.x + uRajaP, vW.x); o = vec4(uVari.rgb * a, a); }`;
 const LEIMA_F = V3 + `
 uniform sampler2D uT; uniform vec2 uTk; uniform vec4 uVari; in vec2 vU; in vec3 vP; out vec4 o;
 void main(){ vec2 g = fwidth(vU) * uTk; vec4 c = textureLod(uT, vU, log2(max(max(g.x, g.y) * 0.75, 1.0))); o = vec4(c.rgb * uVari.rgb, c.a) * uVari.a; }`;
@@ -437,7 +438,7 @@ function piirraTaso(q, m, kam, mk, syv) {
     if ((q.alfa ?? 1) < 0.004) return; const o = P.leima; gl.useProgram(o.p); kameraU(o, kam); aseta(o, 'uMk', q.mk || mk); aseta(o, 'uRect', [q.x, q.pz, q.w, q.d]); aseta(o, 'uKier', q.kier || 0); tex0(o, 'uT', q.kuva.tex); aseta(o, 'uTk', [q.kuva.w, q.kuva.h]); aseta(o, 'uVari', [...(q.vari || [1, 1, 1]), q.alfa ?? 1]); gl.drawArrays(gl.TRIANGLES, 0, 216);
   } else if (q.l === 'heitto') {
     if (!(q.v[3] > 0.001)) return; const o = P.heitto, k = q.kuva; gl.useProgram(o.p); kameraU(o, kam); const x0 = q.x - q.w * (q.ax ?? 0.5); aseta(o, 'uRect', q.peili ? [x0 + q.w, q.y, x0, q.y + q.h] : [x0, q.y, x0 + q.w, q.y + q.h]); aseta(o, 'uZ', q.pz); aseta(o, 'uMaaY', q.maa ?? 0); aseta(o, 'uSuunta', q.suunta);
-    tex0(o, 'uT', k.tex); aseta(o, 'uTk', [k.w, k.h]); aseta(o, 'uVari', q.v); aseta(o, 'uPeh', q.peh || [1.0, 1.2, 0.12]); aseta(o, 'uRaja', q.raja || [0, 0, 0, 0]); gl.drawArrays(gl.TRIANGLES, 0, 384);
+    tex0(o, 'uT', k.tex); aseta(o, 'uTk', [k.w, k.h]); aseta(o, 'uVari', q.v); aseta(o, 'uPeh', q.peh || [1.0, 1.2, 0.12]); aseta(o, 'uRaja', q.raja || [0, 0, 0, 0]); aseta(o, 'uRajaP', q.rajaP || 0); gl.drawArrays(gl.TRIANGLES, 0, 384);
   } else if (q.l === 'laikka') {
     if (!(q.v[3] > 0.001)) return; const o = P.laikka; gl.useProgram(o.p); kameraU(o, kam); aseta(o, 'uMk', q.mk || mk); aseta(o, 'uRect', [q.x, q.pz ?? q.z, q.w, q.d]); aseta(o, 'uKier', q.kier || 0); aseta(o, 'uVari', q.v); aseta(o, 'uPot', q.pot ?? 1.2); aseta(o, 'uLisa', q.lisa ?? 0); gl.drawArrays(gl.TRIANGLES, 0, 216);
   } else if (q.l === 'kuula') {

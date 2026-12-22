@@ -1,7 +1,7 @@
 // teot.js: illan tekojen asennot keho.js:n rigille. Puhtaita funktioita: v 0..1 -> asento piirraKeho:lle (ei tilaa, ei satunnaisuutta).
 // Yksikkö = pään mitta (hahmo 7,5 yks. = 1,8 m), x eteen, y ylös maasta, origo hahmon jalkojen kohdalla.
 // Pystypinnat (ovi, aita) ovat hahmon edessä kohdassa x. keho.js:ää ja hahmo.js:ää ei muuteta.
-import { ASENNOT, kavely, TOIMINNOT, PYORA, sekoitaAsento, ikOte, luuranko, kulmaA } from './keho.js';
+import { ASENNOT, kavely, TOIMINNOT, PYORA, sekoitaAsento, ikOte, ikOteSovita, luuranko, kulmaA } from './keho.js';
 import { ILMEET, sekoita } from './hahmo.js';
 
 const DR = Math.PI / 180;
@@ -58,13 +58,17 @@ export function tikunKarki(k, s = 1) {
 /** Pyörän keskiön x-siirto (yks.) hahmon origosta: piirraPyora(ctx, {x: X + PYORA_TALUTUS.dx * H, y, korkeus: 7.5 * H}) ENNEN hahmoa. */
 export const PYORA_TALUTUS = { dx: 0.3 };
 const kahva = (p) => [p[0] + PYORA_TALUTUS.dx, p[1]];
-/** v 0..1 = kaksi askelta; katse -1 (alas, painuksissa) .. 1 (ylös, kauas). */
-export function talutus(v = 0, { katse = 0 } = {}) {
-  const w = kavely(v), c = clamp(katse, -1, 1);
-  const b = asento(w, { s1: w.s1 + 5, s2: w.s2 + 7, kaula: 12 - 8 * c, paa: 8 - 18 * c, olkaEteen: 0.1,
+/** v 0..1 = kaksi askelta; katse -1 (alas, painuksissa) .. 1 (ylös, kauas). putoaa 0..1 = jalka pettää: lantio putoaa PUTOUS yks. suoraan alas ja vartalo jää pystyyn
+ * käsivarsien varaan (kohtaus asettaa jalat). Kädet pysyvät kahvoissa: ote sovitetaan ranteen taittorajaan (ikOteSovita). */
+export const PUTOUS = 0.85, TYONTO = 0.70;   // lantio putoaa 20 cm ja pyörä rullaa samalla 17 cm eteen: käsivarret ojentuvat ja kädet pysyvät kahvoissa (mitattu: kaukokäden kulma 81, tavoite 80; ilman työntöä ranne taittuu yli rajan)
+export function talutus(v = 0, { katse = 0, putoaa = 0 } = {}) {
+  const w = kavely(v), c = clamp(katse, -1, 1), p = clamp(putoaa), ty = TYONTO * p, G = (q) => [q[0] + PYORA_TALUTUS.dx + ty, q[1]];
+  const b = asento(w, { s1: w.s1 + 5 - 6 * p, s2: w.s2 + 7 - 8 * p, ly: w.ly - PUTOUS * p, kaula: 12 - 8 * c, paa: 8 - 18 * c, olkaEteen: 0.1,
     kE: 2, kT: 2, zT: 1, ilme: ilme('lepo', { katseY: -0.5 * c }) });
-  b.ikE = ikOte(kahva(PYORA.kahvaE), suunta(78));
-  b.ikT = ikOte(kahva(PYORA.kahvaT), suunta(80));
+  const k0 = luuranko({ ...b, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] });
+  b.ikE = ikOteSovita(k0.SE, G(PYORA.kahvaE), suunta(78));
+  b.ikT = ikOteSovita(k0.ST, G(PYORA.kahvaT), suunta(80));
+  b.pyoraDx = ty;   // kohtaus piirtää pyörän tämän verran edemmäs (yks.)
   return b;
 }
 
