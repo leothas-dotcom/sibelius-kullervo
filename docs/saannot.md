@@ -55,7 +55,7 @@ Tuottaja ja kriitikko tarkastavat jokaisen työn näitä neljää kohtaa vasten,
 16. Ei maalausten jäljentämistä (ei Gallen-Kallelan sommitelmia, asentoja tai kasvoja). Muotokieli saa periytyä.
 
 ## D. Hahmot
-16b. **Kullervo on ainoa hahmo** (Niko 22.12.2026, kahdesti). Ei muita ihmisiä, ei edes kaukana; ei eläimiä, joilla on rooli; ei ihmisiä valokuvassa,
+16b. **Kullervo on ainoa hahmo** (Niko 22.12.2026, kahdesti). **Poikkeus (Niko 22.12.2026 yö):** juhlijat saavat olla talon takarannassa mustina siluetteina tulta vasten; varjot lankeavat heistä itsestään, ei puista. Ei muita ihmisiä, ei edes kaukana; ei eläimiä, joilla on rooli; ei ihmisiä valokuvassa,
     ruudulla tai peilissä. Koskee myös käsikirjoitusta. **Joutsenet saavat olla mukana** (Niko 22.12.2026): parvena, osana maisemaa, ei nimettynä ystävänä eikä komiikkana.
 17. Kullervo on **oikea hahmo, ei pelkkä siluetti**: monipuolinen, hyvännäköinen, ilmaisuvoimainen (Niko 6.12.2026).
     Ilmaisu tulee sekä kasvoista ja ilmeistä (Niko hyväksyi maalatun kasvotyylin `runs/hahmo/v1d`) että asennosta ja

@@ -9,6 +9,7 @@ Yksityiskohdat: `graafi.py hae sana`, `solmu ID` (Nikon sanat lokista), `aika m:
 Lokia ei lueta kokonaan. Uusi päätös tai palaute kirjataan samalla kertaa lokiin sanatarkasti ja graafiin solmuksi; sen jälkeen `graafi.py tarkista`.
 
 **Kullervo on ainoa hahmo** (Niko 22.12.2026): ei ihmisiä, ei eläimiä, joilla on rooli, ei ihmisiä ruudulla. Joutsenparvi saa olla mukana maisemana.
+**Poikkeus (Niko 22.12.2026 yö):** juhlijat saavat olla talon takarannassa, mutta heistä näkyy vain musta siluetti tulta vasten; varjot lankeavat heistä itsestään, ei puista.
 **Kritiikki ei ole kielto** (Niko 22.12.2026): sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista; perustelu kirjataan käsikirjoitukseen. Juonta ei mietitä ennen kuin opas, säännöt, tyyliohje ja taustatutkimus on luettu.
 
 **Tehtävä, joka on unohdettu liian monta kertaa:** I osa on Johdanto (1/5). Se **esittelee Kullervon: millainen ihminen hän on**. Tarinan pointti on musiikki, joka esittelee hänet; **teema** on sanoma, **juoni** on se, miten se kerrotaan.

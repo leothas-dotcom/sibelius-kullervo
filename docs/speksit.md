@@ -59,6 +59,7 @@
 | **Tikku** | tähtisädetikku: ehjä, palaa (pituus lyhenee), hehkuva kärki, savu, musta; valo kasvoille ja lumelle; kipinävana | puuttuu |
 | **Lumi ja tuuli** | yksittäiset hiutaleet, tuisku (suunta, tiheys), maata pitkin juokseva lumi, lumipöllähdys, oksalta putoava kasa | osin |
 | **Jäljet** | askeljäljet ja pyöränura, jotka syntyvät hänen kuljetusta matkastaan ja kiertävät esineet | osin |
+| **Juhlijat** | 5–8 mustaa siluettia nuotion ympärillä, selin taloon, tulta vasten (Niko 22.12. yö). Rigin `siluetti`-piirto eri kokoisina ja eri asennoissa, ilman reppua, osalla pipo; ei kasvoja eikä yksityiskohtia. Varjo lankeaa jokaisesta siluetista itsestään poispäin tulesta; mikään muu ei heitä ihmisen varjoa | puuttuu |
 | **Huuru** | tahti ja koko hengityksestä, laulu ja huuto | osin |
 
 ## 3. Kohtaukset
@@ -211,10 +212,10 @@
 | A | 7:17,8–7:40,0 | kuutamoinen jäinen selkä, sula jää taakse, valorivi kasvaa, kuu juoksee mukana jäässä, askelista leveä matala väre | `juoksu` kiihtyy, lähikuva sivulta, ilo | sivulta kuten pyöräilyssä, lähikuva, laaja |
 | B | 7:40,0–7:44,3 | valoista erottuu keltainen talo, portti ja kaksi tulta | hidastaa, käsi silmille | hänen silmiensä korkeudelta, talo keskellä |
 | C | 7:44,3–7:47,5 | talo lähenee, kultainen vana nousee | täysi juoksu, pää ylös | sivulta |
-| D | 7:47,5–8:02,0 | **ylhäältä:** vasemmalla jäälakeus ja yksi jälkijono, keskellä talo ja portti, oikealla tulien rivi, monien polku, nuotio, monta pitkää varjoa, telineessä raketit; kultainen valo syttyy ja hiipuu | pieni juokseva hahmo talon vasemmalla puolella | korkealta, hidas liuku oikealle, laajenee vähän |
+| D | 7:47,5–8:02,0 | **ylhäältä:** vasemmalla jäälakeus ja yksi jälkijono, keskellä talo ja portti, oikealla tulien rivi, monien polku, nuotio ja sen ympärillä juhlijat mustina siluetteina, heidän pitkät varjonsa, telineessä raketit; kultainen valo syttyy ja hiipuu | pieni juokseva hahmo talon vasemmalla puolella | korkealta, hidas liuku oikealle, laajenee vähän |
 | E | 8:02,0–8:08,3 | valo hiipuu, talo peittää takarannan | hidastaa kävelyyn, huuru puuskuttaa | sivulta |
 
-**Tila:** `matka` · `talokoko` 0..1 (valorivi → talo) · `rakettivalo` 0..1 · `varjot[i]` liikkuvat nuotion ympärillä.
+**Tila:** `matka` · `talokoko` 0..1 (valorivi → talo) · `rakettivalo` 0..1 · juhlijoiden siluetit seisovat nuotion ympärillä ja liikkuvat vähän; varjot lankeavat heistä.
 **On jo:** juoksu, kuu. **Puuttuu:** talo edestä uudestaan piirrettynä (suora julkisivu, sama kuin puhelimessa), ilmakuva.
 **Hyväksytään, kun:** ilmakuvan ymmärtää viidessä sekunnissa ilman tekstiä: hän on väärällä puolella, juhla on rannassa · järjestys vasemmalta oikealle on sama kuin talossa.
 
@@ -236,7 +237,7 @@
 |---|---|---|---|---|
 | A | 8:54,2–9:09,2 | portaat ja suljettu ovi ehjässä seinässä sivulta, valoviiva oven raossa, jääpuikot helähtävät joka koputuksesta, liekki lepattaa | `koputus` voima 0..0,3, askel taakse, käsi kohti kahvaa ja pois, kallistaa päätään | laaja, puolikuva, kahva, kasvot ja räystäs |
 | B | 9:09,2–9:22,4 | **leikkaus sisään:** tyhjä lämmin huone, ovi vasemmassa seinässä kiinni; ovi ja lasit värähtävät joka lyönnillä | vain tumma pää oven ruudussa | huoneesta, liuku pöytää pitkin takaikkunaa kohti |
-| C | 9:22,4–9:27,8 | leikkaus talon taakse: vasemmalla takaseinä ja valaistu ikkuna, oikealla nuotio, teline, mukit, varjot; mikään ei käänny | ei kuvassa | laaja |
+| C | 9:22,4–9:27,8 | leikkaus talon taakse: vasemmalla takaseinä ja valaistu ikkuna, oikealla nuotio ja sen ympärillä juhlijat mustina siluetteina (varjot heistä), teline, mukit; kukaan ei käänny | ei kuvassa | laaja |
 | D | 9:27,8–9:35,3 | valoviiva kirkastuu, ovi pysyy kiinni, liekki painuu, lumikasa putoaa portaalle | hymy valmiina → jähmettyy → orpo; kolme hidasta koputusta; pää vasemmalle | puolikuva, lähikuva kasvoista |
 | E | 9:35,3–9:44,2 | ovi kumahtaa; huuru ovilaudassa | kolme ripeää, korva ovea vasten, kolme hiljaista, nyrkki puristuu | puolikuva, lähikuva, nyrkki |
 
@@ -274,7 +275,7 @@
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
 | A | 11:12,8–11:19,2 | suuri punainen raketti oikealla talon takana, valo takaikkunasta huoneen yli; sitten matala, korkein, pieni | pää nousee, nousee pöytään tukeutuen | sivulta, nousee hänen mukanaan |
-| B | 11:19,2–11:27,8 | hän takaikkunalla oikeassa seinässä; leikkaus rantaan: teline, nuotio ja varjot, raketit lähtevät telineestä; valo vaihtuu kasvoilla | kämmen ruudulla, ymmärrys, silmät kiinni | huoneesta, ranta laajana, lähikuva kasvoista |
+| B | 11:19,2–11:27,8 | hän takaikkunalla oikeassa seinässä; leikkaus rantaan: teline, nuotio ja juhlijoiden mustat siluetit, raketit lähtevät telineestä; valo vaihtuu kasvoilla | kämmen ruudulla, ymmärrys, silmät kiinni | huoneesta, ranta laajana, lähikuva kasvoista |
 | C | 11:27,8–11:35,3 | tulee ulos aukosta, raketteja katon yllä, lumi välkkyy punaisena | hoipertelee vasemmalle, olkapää ovenpieleen, `paaKasiin` seisten | sivulta, mukana vasemmalle |
 | D | 11:35,3–11:49,4 | suurimmat raketit koko taivaalla; kolme syvää jälkeä; hänen varjonsa venyy porttia kohti raketeista poispäin | `huuto`, kolme raskasta askelta, pää alas | lähikuva, laaja, jalat |
 | E | 11:49,4–12:05,0 | **vihreä raketti**, kipinät putoavat; viimeinen valkoinen; valo sammuu, savu ajautuu; tyhjä oviaukko, lunta pöydälle | portilla, katsoo talon yli, sitten ovea | lähikuva, laaja, olan yli |

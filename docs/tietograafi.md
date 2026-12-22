@@ -68,7 +68,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | E3 | ydin | Ei postikortteja, lasipalloja, lumisadepalloja eikä hilettä. | johtuu:K3, johtuu:K4, johtuu:K5, sanat:postikort/lasikuul/lumisadepal/hile/joulupuk | tuotanto.md#lumipallo ei kanna |
 | E4 | ydin | Ei paluuta pimeään tai tyhjään kotitaloon, eikä kynttilöitä ikkunassa. | johtuu:K3, sanat:kotitalo/kynttil | tuotanto.md#kun koti on pimeä |
 | E5 | ydin | Ei tekstiä kuvassa muualla kuin alkuruudussa: "Jean Sibelius · Kullervo op. 7 · I". Ei kaiverruksia. | koskee:M0, sanat:kaiverr | tuotanto.md#EI MITÄÄN KAIVERRUKSIA |
-| E14 | ydin | **Kullervo on ainoa hahmo.** Ei muita ihmisiä, ei edes kaukana; ei ihmisiä kuvassa tai ruudulla; ei eläintä, joka olisi ystävä tai vitsi. **Joutsenparvi saa olla mukana** osana maisemaa. | koskee:E2, koskee:W10 | tuotanto.md#ei lisähahmoja, ja opas ensin |
+| E14 | ydin | **Kullervo on ainoa hahmo.** Ei muita ihmisiä, ei edes kaukana; ei ihmisiä kuvassa tai ruudulla; ei eläintä, joka olisi ystävä tai vitsi. **Joutsenparvi saa olla mukana** osana maisemaa. **Poikkeus (Niko 22.12. yö): juhlijat saavat olla talon takarannassa, mutta heistä näkyy vain musta siluetti tulta vasten; varjot lankeavat heistä itsestään, ei puista ("kuusesta ei voi tulla ihmisen varjoa").** | koskee:E2, koskee:W10 | tuotanto.md#ei lisähahmoja, ja opas ensin |
 | E6 | voimassa | Ei natsitervehdystä eikä hakaristiä muistuttavia käsien asentoja. | koskee:R2 | saannot.md#19b |
 | E7 | voimassa | Punaista ei käytetä ennen huippua 11:13. | koskee:M17, koskee:P7 | tuotanto.md#säästetty |
 | E8 | voimassa | Ei tekoälykuvia, ladattuja kuvia tai fontteja. Ei maalausten jäljentämistä. | koskee:R7 | saannot.md#Ei tekoälykuvia |
@@ -230,5 +230,5 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Katsooko Niko valmiin elokuvan ja mitä hän siitä sanoo? Tuottajan päätös, joka odottaa hänen kantaansa: muut näkyvät rannalla vain varjoina. | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
+| A1 | avoin | Katsooko Niko valmiin elokuvan ja mitä hän siitä sanoo? Ratkaistu 22.12. yö: juhlijat näkyvät mustina siluetteina tulta vasten (E14:n poikkeus). | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |

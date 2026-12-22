@@ -2574,3 +2574,9 @@ Kolme tuoretta tarkastajaa ilman projektin tietoja (A kädet, jalat ja esineet; 
 5. "Ihan oikeesti perustellaan nyt tämän, että sä oot käyttänyt 4 miljoonaa tokenia johonkin jalan läpimenemisestä johonkin yhdestä laudasta."
 
 **Tuottaja:** ei ole perusteltavissa. Tulos oli K1–K2 eli 47 sekuntia 774:stä (6 %). Kulut: kuusi raatikierrosta, 18 agenttiajoa, joissa kussakin 24–32 kuvaa; tuottaja katsoi samat kuvat täydessä koossa joka kierroksella ja kirjoitti koodin itse pääistunnossa. Sääntö F 18 on tehty estämään tämä.
+
+### 22.12.2026 yö – Niko: juhlijat mustina siluetteina tulta vasten
+
+**Niko (sanatarkasti):** "Siis kuusesta ei voi tulla ihmisen varjoa. Siellä voi olla niitä ihmisiä juhlimassa, mutta niistä näkyy tietysti vain musta silhuetti, koska he ovat kirkkaasti valaistuja edestäpäin jostakin tulen ansiosta. Siis mitä helvettiä oikeasti? Onko tää pitäisikö meidän jotenkin tehdä niin, että mä en enää edes tiedä, mitä mä teen sun kanssa."
+
+**Päätös (Nikon sanoista; tuottajan tulkinta rajauksesta):** talon takarannassa saa olla juhlijoita. Heistä näkyy vain musta siluetti nuotiota vasten: ei kasvoja, ei yksityiskohtia, ei roolia, kukaan ei käänny. Varjot lankeavat heistä itsestään; mikään muu (puu, aita) ei heitä ihmisen varjoa. Tämä on poikkeus sääntöön "Kullervo on ainoa hahmo" (graafi E14), ja se koskee vain juhlijoita K11:n ilmakuvassa, K13:n takarannassa ja K16:n keskiyössä. Aiempi ratkaisu "ihmiset ja nuotio kuvan reunan takana, vain varjot kuvassa" on kumottu; tuottajan suositus "ei varjoja lainkaan" samoin. Kirjattu: käsikirjoitus (rivit 7:52, 7:52,8, 9:22,4, luku 7), speksit (K11 D, K13 C, K16 B, yhteinen osa "Juhlijat"), `CLAUDE.md`, `docs/saannot.md` 16b, graafi E14 ja A1.

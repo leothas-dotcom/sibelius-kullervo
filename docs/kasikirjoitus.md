@@ -15,7 +15,7 @@ Idea: Niko 22.12.2026. Kohtaukset, paikat ja kameran ajatuksen päätti tuottaja
 ## 2. Miten erehdys näkyy ilman selitystä
 | Kohta | Mitä katsoja näkee | Mitä hän näkee |
 |---|---|---|
-| 7:52 | ylhäältä: talon takaovelta vievät jäljet ja tulet rantaan, siellä nuotio ja monen ihmisen varjot | raketin taivaalla |
+| 7:52 | ylhäältä: talon takaovelta vievät jäljet ja tulet rantaan, siellä nuotio ja juhlijat mustina siluetteina tulta vasten | raketin taivaalla |
 | 8:43 | portailta lähtee monien jälkien polku nurkan taa | oven |
 | 9:09 | talo on sisältä tyhjä, lamput palavat | valaistun ovilasin |
 | 9:22 | rannalla varjot, talo kaukana, koputus ei kuulu | – |
@@ -295,8 +295,8 @@ Vaikein kohta: jään notkuminen ilman että se näyttää rikkoutuvan. Ratkaisu
 | 7:44,3 | T_paisutus | Talo lähenee nopeasti. | Lähtee uudestaan täyteen juoksuun. | Takaisin sivukuvaan. |
 | 7:46,8 | FF3 | Kaukaa kylän laidalta nousee yksi paksu kultainen vana. | Pää kääntyy ylös vanan perään. | Sama sivukuva. |
 | 7:47,5 / 7:47,5 | A44 / lau3 | **Suuri raketti aukeaa. Koko järvi, talo ja hänen jälkensä syttyvät kultaisiksi.** | Juoksee kasvot taivaalle, ihmetys. | Leikkaus korkealle: talo keskellä, hän pienenä vasemmalla. |
-| 7:52,1 | A45 | **Talon takaovelta lähtee tulien rivi ja leveä, monien saappaiden polku alas takarantaan. Rannassa on penkit, potkukelkat ja rakettiteline; nuotion valo tulee kuvan oikean reunan takaa, ja lumella liikkuu monen ihmisen pitkä varjo.** | Hän on pieni hahmo talon toisella puolella, katse yhä taivaalla. | Sama kuva, hidas liuku kohti takarantaa. |
-| 7:52,8 | laajennus | Raketit seisovat telineessä, sytyttämättöminä. Ihmiset ja nuotio ovat kuvan reunan ulkopuolella, vain valo ja varjot näkyvät. | Hän juoksee yhä kohti porttia, talon väärällä puolella näkemään. | Pysyy paikallaan, hidas liuku kohti takarantaa. |
+| 7:52,1 | A45 | **Talon takaovelta lähtee tulien rivi ja leveä, monien saappaiden polku alas takarantaan. Rannassa on penkit, potkukelkat ja rakettiteline; rannassa palaa nuotio, ja sen ympärillä seisoo juhlijoita mustina siluetteina tulta vasten; heidän pitkät varjonsa lankeavat lumelle.** | Hän on pieni hahmo talon toisella puolella, katse yhä taivaalla. | Sama kuva, hidas liuku kohti takarantaa. |
+| 7:52,8 | laajennus | Raketit seisovat telineessä, sytyttämättöminä. Juhlijat näkyvät vain mustina siluetteina tulta vasten, selin taloon. | Hän juoksee yhä kohti porttia, talon väärällä puolella näkemään. | Pysyy paikallaan, hidas liuku kohti takarantaa. |
 | 7:55,4 | laajennus_trioli | Hänen yksinäinen jälkijononsa tulee vasemmalta kaukaa jään yli, pimeiden vaarojen suunnasta. | Juoksee talon katveeseen. | Laajenee hieman, takaranta pysyy kuvassa. |
 | 8:02,0 | laajennus_laskee | Raketin kipinät sammuvat ja kultainen valo hiipuu lumesta. Talo peittää takarannan. | Hidastaa kävelyyn, huuru puuskuttaa, lepo. | Leikkaus takaisin hänen tasalleen. |
 
@@ -333,7 +333,7 @@ Vaikein kohta: hymyn kokeilu ja takaisin kääntyminen ilman koomisuutta. Ratkai
 | 9:06,8 | kaari_d | Ei vastausta. Jääpuikot helähtävät jokaisesta koputuksesta, ulkotulen liekki lepattaa. | Kallistaa päätään, odottaa. Hymy pienenee. | kasvokuva, räystään jääpuikot hänen yläpuolellaan |
 | 9:09,2 | FF5 | **Leikkaus sisään: tyhjä, lämmin tupa. Ovi on vasemmassa seinässä kiinni, ja sen ruudussa näkyy hänen tumma päänsä. Lyhdyt palavat, laseja puolillaan, tuolit vedettyinä taakse, seinäkello vähän vaille kaksitoista. Ei ketään.** | Vain varjo oven ruudussa. | huoneesta: ovi vasemmalla, katettu pöytä oikealla |
 | 9:13,2 | kaari_2_e | Sama kuva. Kolme kutsua peräkkäin: joka lyönnillä ovi tärähtää ja lasit pöydällä värähtävät, mutta mikään muu ei liiku. | Varjo ruudussa odottaa, koputtaa taas. | hidas liuku pöytää pitkin oikealle, takaikkunaa kohti |
-| 9:22,4 | kaari_3 | **Leikkaus talon taakse: vasemmalla talon takaseinä ja sen valaistu ikkuna, oikealla ranta, rakettiteline, potkukelkat ja penkillä höyryäviä mukeja. Nuotion valo tulee kuvan oikean reunan takaa, ja lumelle lankeaa monen ihmisen pitkä varjo. Yksikään varjo ei käänny.** | Ei kuvassa: hän on talon toisella puolella. | laaja, paikallaan |
+| 9:22,4 | kaari_3 | **Leikkaus talon taakse: vasemmalla talon takaseinä ja sen valaistu ikkuna, oikealla ranta, rakettiteline, potkukelkat ja penkillä höyryäviä mukeja. Nuotio palaa rannassa, ja sen ympärillä seisoo juhlijoita mustina siluetteina tulta vasten; heidän pitkät varjonsa lankeavat lumelle. Yksikään ei käänny.** | Ei kuvassa: hän on talon toisella puolella. | laaja, paikallaan |
 | 9:27,8 | FF6 | Takaisin ovella. Valoviiva oven raossa näyttää kirkkaimmalta, ikään kuin joku olisi tulossa. | Kasvot kirkastuvat, hän suoristautuu ja pitää hymyn valmiina oveen päin. | puolikuva, taas askeleen lähempänä |
 | 9:29,0 | A46 | Ovi pysyy kiinni. | Hymy jähmettyy, hän vilkaisee kahvaa. | lähikuva kasvoista |
 | 9:29,8 | kaari_tummuu | **Kukaan ei tule. Ulkotulen liekki painuu matalaksi. Seuraavat kolme koputusta ovat hitaat.** | Hymy sammuu vähitellen orvoksi. Hartiat laskevat, käsi jää ovelle koputuksen jälkeen. | pysyy kasvoissa |
@@ -424,7 +424,7 @@ Vaikein kohta: ymmärtäminen yhdellä kuvalla. Sama ranta on nähty kahdesti (7
 Vaikein kohta: oven nosto ja sovitus. Lattialta nousu näytetään käsistä, ja karmiin asettuminen leikataan suoraan ulkoa nähtyyn, jo melkein paikallaan olevaan oveen.
 
 ## 5. Säännöt ja poikkeukset
-- **Harkittu poikkeus, Nikon päätettävä:** ihmisistä näkyy rannalla varjot nuotion valossa, ei koskaan itse ihmisiä. Ilman niitä erehdys ei ole uskottava. **Ihmiset ja nuotio ovat aina kuvan oikean reunan ulkopuolella; varjot lankeavat kuvaan sieltä.** Varjoja ei heitä mikään kuvassa näkyvä (Niko 22.12.2026: "puista tulee ihmisten varjoja").
+- **Juhlijat (Niko 22.12.2026 yö: "Siellä voi olla niitä ihmisiä juhlimassa, mutta niistä näkyy tietysti vain musta silhuetti, koska he ovat kirkkaasti valaistuja edestäpäin jostakin tulen ansiosta"):** juhlijat seisovat takarannassa nuotion ympärillä ja näkyvät vain mustina siluetteina tulta vasten: ei kasvoja, ei yksityiskohtia, ei roolia, kukaan ei käänny. Varjot lankeavat heistä itsestään. Mikään muu (puu, aita) ei heitä ihmisen varjoa ("Siis kuusesta ei voi tulla ihmisen varjoa"). Tämä on poikkeus sääntöön "Kullervo on ainoa hahmo".
 - Punainen vasta 11:12,8, vihreä vain F-duurissa. Tekstiä vain alkuruudussa. Ei kynttilöitä ikkunoissa, ei lippua. Lopussa ei hymyillä.
 - Nykyaika: puhelin, otsalamppu, kylän valot. Puhelin näkyy vain 0:16–0:28 ja 8:13.
 
@@ -492,7 +492,7 @@ Pohja: illan kaikki paikat renderöitiin ja katsottiin täydessä koossa (`runs/
 | 6 | lamppu irrotetaan ja lämmitetään kämmenissä | lamppu pysyy otsalla; hän lämmittää kätensä ja painaa kytkintä | irtolamppu ei pysynyt käsissä |
 | 7–10 | lähikuvat jaloista, lankusta ja kämmenestä | matala sivukuva tai puolikuva | sama |
 | 11 | hän ja talo samassa kuvassa, talo katsojaan päin | hänen katseensa: talo jään yli ilman häntä | talo ei voi olla yhtä aikaa hänen edessään ja kasvot meihin päin |
-| 11, 13, 16 | kuusiaita, jonka takaa lankesi ihmisten varjoja (edellisen mallin ratkaisu) | kuusiaitaa ei ole. Avoin, Nikon päätettävä (luku 7, harkittu poikkeus): näkyvätkö muut juhlijat lumella varjoina kuvan reunan takaa vai ei lainkaan | "puista tulee ihmisten varjoja" |
+| 11, 13, 16 | kuusiaita, jonka takaa lankesi ihmisten varjoja (edellisen mallin ratkaisu) | kuusiaitaa ei ole. Juhlijat seisovat nuotion ympärillä mustina siluetteina tulta vasten, ja varjot lankeavat heistä itsestään (Niko 22.12. yö) | "puista tulee ihmisten varjoja" |
 | 12 | puhelimen ruudulla talo; puhelin peilinä; portaiden nousu jaloista kasvoihin | ruudun valo kasvoilla; huivi ja tukka; nousu leikkauksessa | ruutua ei voi näyttää kädessä; porraskävelyä ei ole |
 | 13–17 | talo halki | pihakuva ja huone, luku 8 | hylätty |
 | 15 | lähikuvat lautasesta ja kädestä | kattaus suoraan ylhäältä; puolikuva pöydän päässä | sama |
