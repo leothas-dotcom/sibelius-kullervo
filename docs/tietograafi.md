@@ -41,6 +41,9 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | V24 | ydin | **Juoni on musiikki:** tarinan käänteet ovat musiikin muodon käänteet, herkkä ja vahva samoissa paikoissa. | johtuu:V5 | tuotanto.md#sen juonen pitää olla se musiikki |
 | V25 | ydin | Tarinankerronnan periaatteet valitaan osalle 1/5: esittele sankari ja panokset, ratkaise osan oma kysymys, jätä suurempi auki. | johtuu:T2 | tuotanto.md#tämmöiselle osalle 1/5 |
 | V26 | ydin | Kuunteluoppaassa on vain se, mitä kuulee: rytmin ja soitinnuksen vaihdot, iskut, paisutukset, tunnelma. Kohdat ankkureina, sekunnit datassa levytyksittäin. Ei käsikirjoituksen asiaa. | koskee:F2 | tuotanto.md#mitä siellä kuuluu milläkin hetkellä |
+| V27 | ydin | **Kullervon haaste on sellainen, jonka kanssa ihmiset oikeasti painivat 2027.** Ajatusleikki: Lönnrot kerää uuden Kalevalan Jodelista, Instagramista ja TikTokista. | johtuu:T4, koskee:L2 | tuotanto.md#moderni Lönnroot lähtisi nyt keräämään |
+| V28 | ydin | **Selvää kieltä:** jokainen lause kertoo, kuka tekee mitä ja mitä siitä seuraa. Ei mietelauseita eikä vertauksia selityksinä. | | tuotanto.md#mikä ei tarkoita yhtään mitään |
+| V29 | voimassa | Luonto, joutsenet ja revontulet ovat mukana jollakin tavalla. "Suomen postikortit" on taustalla. Joutsenet vain maisemana. | koskee:E14, koskee:V19, koskee:P3, koskee:P7 | tuotanto.md#mä halusin siihen niitä joutsenia |
 | V8 | voimassa | Muutokset dynamiikassa, sävellajissa, rytmissä ja soittimissa näkyvät kuvassa. Tärkeimmät: lautaset, triangeli, pizzicatot, jousten linjat, huippu 7:48. | koskee:M10 | tuotanto.md#kaikki tämän graafin muutokset |
 | V9 | voimassa | Musiikin soitinkartta (10 kanavaa) näkyy koko ajan jollain tavalla kuvassa. | koskee:F7, koskee:V5 | tuotanto.md#P75 |
 | V10 | voimassa | Siirtymät ovat selviä: katsoja tietää, mistä mennään minne. Leikkaus osuu musiikin taitteeseen. | koskee:M10 | tuotanto.md#pitää panostaa siirtymiin |
@@ -81,6 +84,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | P7 | voimassa | Revontulet ja koko kuvan muuttuminen punaiseksi huipussa: ainoa kohta, joka hylätyssä Sisäkkäin-elokuvassa reagoi musiikkiin. | koskee:M17 | tuotanto.md#Ainut hyvä asia |
 | P8 | voimassa | Kullervon ilmeet ja pään kääntö: "hieno saavutus". Ei muuteta pyytämättä. | koskee:R1, koskee:R3 | tuotanto.md#hieno saavutus on tuon Kullervon ilmeet |
 | P9 | voimassa | Huuto. | koskee:M5, koskee:M15 | tuotanto.md#huuto on hyvä |
+| P11 | voimassa | Kuunteluopas (76 palaa, ankkurit): "näyttää hyvältä". | koskee:F2 | tuotanto.md#tuo kuunteluopas näyttää hyvältä |
 | P10 | voimassa | Saunan tunnelma (toteutus oli rikki). | koskee:M14 | tuotanto.md#saunakohtaus oli tunnelmaltaan hyvä |
 
 ## Konseptien historia
@@ -100,7 +104,8 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K11 | hylätty | Käsikirjoitus v11 (ihmisen rooli silloin ja nyt, röykkiö, sulka ja kivi): väärä tulkinta, ei juonta. | johtuu:L2 | tuotanto.md#Sulla on väärä tulkinta tuosta asiasta |
 | K12 | hylätty | Käsikirjoitus v12 "Kuvajainen": peilikuva ystävänä, vedenpinta musiikkina. Ei päämäärää, kohtaukset eivät liittyneet toisiinsa. | johtuu:V23 | tuotanto.md#Mistä sä nyt keksit sille jonkun ystävän |
 | K13 | hylätty | Käsikirjoitus v13 "Kullervo etsii kotiaan": puhelimen näyttämä koti ja joutsen. Lisähahmoja (joutsenet, poika ruudulla), ja juoni kirjoitettiin ennen kuin tiedettiin tarkasti, mitä soi. | johtuu:E14, johtuu:W9 | tuotanto.md#hän ei aja joutsenen poikasen |
-| K14 | avoin | **Ehdotus v14 "Saari" (odottaa Nikoa):** häneltä viedään paikka, eikä ole ketään, jolle suuttua; hän haluaa saarelle, josta kukaan ei voi ajaa häntä pois; pääsee sinne, mutta rikkoo jokaisen tien takaisin. | johtuu:V23, johtuu:V24, johtuu:L2, johtuu:K10, koskee:H0 | kasikirjoitus.md#Perusidea yhdellä lauseella |
+| K14 | hylätty | Käsikirjoitus v14 "Saari": hän haluaa saarelle, jossa kukaan ei aja häntä pois. Kalevalaista kuvastoa ilman nykyajan ongelmaa; selitykset olivat mietelauseita. | johtuu:V27, johtuu:V28 | tuotanto.md#ei niin kuin kanna vielä tämä saarijuttu |
+| K15 | avoin | **Ehdotus v15 "Katso" (odottaa Nikoa):** hän lähettää videoita Suomen kauneimmista paikoista ja toivoo vastausta; kukaan ei vastaa, ennen kuin hän raivostuu ja hajottaa veneen; siitä hän oppii, että vastauksen saa vain rikkomalla. | johtuu:V27, johtuu:V23, johtuu:V24, johtuu:L2, johtuu:P1, koskee:H0, koskee:M2, koskee:M3 | kasikirjoitus.md#Perusidea yhdellä lauseella |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -187,7 +192,7 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa on ehdotus v14 "Saari": perusidea ja kaari ankkureina. | koskee:K14, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
+| F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa on ehdotus v15 "Katso": perusidea, lähteet ja kaari ankkureina. | koskee:K15, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -200,5 +205,5 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Hyväksyykö Niko perusidean "Saari"? Sen jälkeen kohtaukset kirjoitetaan auki oppaan ankkureilla. | koskee:F1, koskee:K14 | kasikirjoitus.md#odottaa Nikon vastausta |
+| A1 | avoin | Hyväksyykö Niko perusidean "Katso"? Sen jälkeen kohtaukset kirjoitetaan auki oppaan ankkureilla. | koskee:F1, koskee:K15 | kasikirjoitus.md#odottaa Nikon vastausta |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |

@@ -1,51 +1,71 @@
-# Käsikirjoitus: ei voimassa olevaa versiota · ehdotus v14 "Saari" (odottaa Nikon vastausta)
+# Käsikirjoitus: ei voimassa olevaa versiota · ehdotus v15 "Katso" (odottaa Nikon vastausta)
 
 Tässä on vasta perusidea ja sen kaari. Kohtaukset kirjoitetaan auki ankkureineen, kun Niko on hyväksynyt idean.
 
 ## Perusidea yhdellä lauseella
-**Kullervolta viedään paikka, eikä ole ketään, jolle suuttua; hän näkee järvellä saaren, josta kukaan ei voisi ajaa häntä pois, ja pääsee sinne, mutta rikkoo matkalla jokaisen tien takaisin.**
+**Kullervo lähettää videoita Suomen kauneimmista paikoista ja toivoo, että joku vastaisi; kukaan ei vastaa, ennen kuin hän raivostuu ja hajottaa veneen, ja siitä hän oppii, että vastauksen saa vain rikkomalla.**
 
-- **Haluaa:** oman paikan. **Pelissä:** hänellä ei ole muuta kuin se, mikä mahtuu reppuun, ja talvi tulee.
-- **Este:** järvi ja hän itse. Mitä kovempaa hän yrittää, sitä enemmän hajoaa. Kun hän kevenee, maailma kantaa.
-- **Loppu:** hän saa, mitä halusi, ja on yksin. Alussa hänellä on tavarat mutta ei paikkaa, lopussa paikka mutta ei mitään muuta.
+- **Haluaa:** että joku näkee sen, mitä hän näkee, ja vastaa. **Pelissä:** hän on täysin yksin.
+- **Este:** laulusta ei tule vastausta, raivosta tulee. Mitä enemmän hän saa huomiota, sitä vähemmän hän on oma itsensä.
+- **Loppu:** puhelin on järven pohjassa. Taivas palaa revontulina, eikä ole ketään, jolle näyttää niitä.
+
+## Mistä idea tulee: jos Lönnrot keräisi runonsa puhelimesta
+| Mitä sieltä löytyy | Lähde |
+|---|---|
+| Yksinäisyys. 65 % suomalaisista kokee sitä; nuorista joka kolmas vähintään viikoittain. | [Punainen Risti 2026](https://www.redcross.fi/news/2026/red-cross-loneliness-barometer-2026/), [Verkkouutiset](https://www.verkkouutiset.fi/a/65-prosenttia-kokee-yksinaisyytta-suomessa-nuoret-syvimmassa-ahdingossa/) |
+| Raivo, joka kerää katsojat. Oxfordin vuoden 2025 sana on *rage bait*: sisältö, joka tehdään suututtamaan. | [Oxford University Press](https://corp.oup.com/word-of-the-year/) |
+| Tykkäykset opettavat. 12,7 miljoonaa viestiä: kun suuttumus sai tykkäyksiä, sama ihminen suuttui myöhemmin enemmän. | [Yale 2021](https://news.yale.edu/2021/08/13/likes-and-shares-teach-people-express-more-outrage-online) |
+| Vaaralliset temput videolle. Teiskossa poika putosi radiomastosta ja kuoli 20.12.2025. | [Kaleva](https://www.kaleva.fi/alaikainen-poika-putosi-radiomastosta-ja-kuoli-tam/12470937) |
+| Hajonnut vene, jota tuhannet kuvaavat. Enontekiön Tshahkajärvellä ränsistynyt vene on someilmiö, ja kuvaajia joudutaan pelastamaan. | [Digital Camera World 2025](https://www.digitalcameraworld.com/tech/social-media/influencers-are-happily-trampling-laplands-wilderness-to-photograph-a-decaying-old-boat) |
+
+Suora tilasto siitä, mistä Jodelissa kirjoitetaan, jäi löytymättä.
+
+## Miksi juuri Kullervo
+- Kalevalassa hän kysyy jokaiselta kotonaan: itketkö minua, jos kuolen? Isä, veli ja sisar sanovat ei (runo 36). Vuonna 2027 sama kysymys on video, johon kukaan ei vastaa.
+- Kalevalassa hän soutaa täysillä, kunnes vene hajoaa (runo 35). Tässä se on hetki, jolloin häneen ensi kerran katsotaan.
+- Kalevalan lopussa Väinämöinen sanoo, että väärin kasvatettu lapsi ei saa miehen mieltä (runo 36). Tässä häntä kasvattaa yleisö: hellyydestä ei saa mitään, raivosta saa kaiken.
 
 ## Kaari ja musiikki
+Oppaan muoto: esittelyssä musiikki pysähtyy kahdesti odottamaan. Kertauksessa samat teemat soivat ilman pysähdyksiä, kunnes kaikki katkeaa. Pysähdyksissä hän odottaa vastausta.
+
 | Musiikki (oppaan ankkuri) | Mitä tapahtuu |
 |---|---|
-| **ALKU** `alku` | Alkuruutu: sumumeri ja pieni saareke, kaksi mäntyä. |
-| `teema_klarinetti`, `teema_oboet` | Hän palaa aamulla teltalleen mäntyjen alle. Sumu laskee: se ei ollut järvi, vaan metsä on hakattu. Kuljettajattoman koneen valo pysähtyy hänen kohdalleen, kiertää hänet ja jatkaa. |
-| `A_jouset`, `teema_huippu` | Hän lähtee, kaikki repussa, harjutietä täysillä. Järvi aukeaa, ja keskellä on saari, jossa on kaksi mäntyä niin kuin hänen omalla paikallaan. |
-| `pysahdys_1`, `torvi` | Tie loppuu veteen. Illalla hän laulaa saarelle yksin. |
-| `isku_h`, `isku_2`, `isku_3`, `fis_huokaukset` | Hän ei malta odottaa: vanha vene, yhä kovempia vetoja, airo katkeaa. Vene ajautuu rantaan, ja raivoissaan hän hakkaa sen itse palasiksi. Sitten hän istuu ja katsoo käsiään. |
-| `pasuunat`, `triangeli_1`, `fermaatti` | Hän huutaa saarelle ja lähtee juoksemaan rantaa, uhmakkaana, vesi kimaltaa. Ranta loppuu jyrkänteeseen. |
-| `lautanen_hiljaa`, `nikottelu` | Sumu peittää saaren. Puhelin näkee sumun läpi: ruudulla saari on yhä siinä, ja toisella puolella se on melkein kiinni rannassa. |
-| **KESKIKOHTA** `K_kaanon`, `askellus`, `hakkaus`, `fis_urkupiste` | Suorinta tietä metsän ja kuutamoisen suon yli. Riuhtominen upottaa, kevyt askel kantaa: hän hyppii mättäältä mättäälle ja pääsee yli. |
-| `c_kudos` | Hän kävelee ja katsoo ruudulta saarta, joka on aina lähellä. Hänen ympärillään koko ruska palaa ja putoaa, eikä hän näe sitä. |
-| `O_huilu`, `purkaus_3`, `lautanen_1`, `ketju_1` | Salmi. Hän nostaa katseensa: saari on aivan edessä. Hän kahlaa virtaa vastaan, saa otteen saaren kivestä, ja virta vie hänet neljässä otteessa takaisin. |
-| `E_duuri`, `pizzicatot`, `S_teema` | Tuuli tyyntyy, tulee pakkanen, ja järvi jäätyy itsestään. Ei Kullervoa kuvassa. Aamulla kaikki hohtaa. |
-| `vaara_alku` | Salmen reunalla jää keinuu mustana: täältä ei pääse. Vahva jää on siellä, mistä hän lähti. |
-| **LOPPU** `T_kertaus`, `lautanen_3` | Sama harju talvella. Myrsky on kaatanut ne kaksi mäntyä, jotka jätettiin yksin. Alhaalla on valkoinen järvi ja saari. |
-| `laulu` | Sama ranta, sama laulu. Pyörä ja veneen palat ovat lumen alla. Hän astuu jäälle, ja se kantaa. |
-| `laulu_e_molli`, `patarumpukutsu` | Pitkä matka hämärässä. Jää kumisee askelten alla kuin rumpu. |
-| `vaisto`, `lapimurto`, `juoksu_huipulle`, `lautanen_4`, `katko` | Lähellä saarta jää mustuu ja ohenee. Hän jättää repun, koko omaisuutensa, ja jatkaa kevyesti niin kuin suolla. Repun taskussa puhelin alkaa välkkyä varoitusta, mutta hän ei enää näe sitä. Kun saari on muutaman metrin päässä, hän ei malta vaan juoksee, ja jää pettää. |
-| `syke`, `syke_yksin` | Jään alla. Vain sydän, yhä hiljempaa. |
-| `kooda`, `kooda_2` | Hän murtautuu jään läpi ja kohti saarta, joka sävel yksi isku. Punaiset revontulet. |
-| `F_duuri`, `loppuisku` | Hän on saarella, taivas on vihreä. Viimeinen jää irtoaa hänen takanaan. |
-| `sointu_1`, `sointu_2`, `sointu_3` | Kolme hiljaista katsetta: reppu mustan veden takana · lumi alkaa peittää sen · hänen omat kätensä. |
-| `loppukuvio` | Sama kuva kuin alussa: saari ja kaksi mäntyä. Hän istuu niiden alla yksin. |
+| **ALKU** `teema_klarinetti` | Auringonnousu harjulla. Hän asettaa puhelimen kivelle ja näyttää innoissaan maisemaa. |
+| `A_jouset`, `teema_huippu` | Pyörällä harjutietä. Järvi aukeaa, ja hän nauraa. |
+| `pysahdys_1` | Rannassa hän katsoo ruutua ja odottaa. Ei vastausta. |
+| `torvi` | Illalla hän laulaa hiljaa vanhan veneen vieressä. |
+| `pysahdys_2` | Ei vastausta. Nyt se sattuu. |
+| `isku_h`, `isku_2`, `isku_3` | Hän soutaa raivoissaan, airo katkeaa, ja hän hakkaa veneen kiviin. |
+| `fis_huokaukset` | Hän istuu ja katsoo käsiään. Hän häpeää. |
+| `kasvu_h`, `pasuunat`, `triangeli_1` | Puhelin on kuvannut kaiken. Ruutu välähtää kerran, kymmenen kertaa, ja kohta koko järvi kimaltaa. Hän juoksee kimalluksessa ja nauraa. |
+| `fermaatti` | Kaikki sammuu kerralla. |
+| `nikottelu`, `muisto_huilu` | Hän herättää ruudun yhä uudestaan ja katsoo lähettämänsä videot takaperin. |
+| **KESKIKOHTA** `K_kaanon`, `hakkaus` | Hän näyttää kauneinta, mitä tietää: kuutamoisen suon. Ei vastausta. |
+| `fis_urkupiste`, `triangeli_2` | Hän putoaa vahingossa suohon. Ruutu välähtää. Hän hyppää uudestaan, tahallaan, ja joka hypystä tulee yksi välähdys. |
+| `c_kudos` | Syysmyrsky, ruska putoaa. (Tämä kohta on vielä auki.) |
+| `O_urkupiste`, `triangeli_3`, `lautanen_1`, `ketju_1` | Korkea kallio. Yleisö odottaa. Häntä pelottaa, ja hän perääntyy. Lopulta hän hyppää ja vajoaa syvälle. |
+| `E_duuri`, `pizzicatot`, `S_teema` | Hän nousee pintaan. Puhelin on ylhäällä kalliolla, eikä kukaan katso. Ensilumi putoaa veteen, ja joutsenparvi lentää yli. Hän on onnellinen. |
+| `puupuhaltimet_yksin`, `vaara_alku` | Hän kääntyy näyttääkseen joutsenet jollekin. Ei ketään. Kalliolla välähtää. Hän epäröi ja juoksee sinne. |
+| **LOPPU** `T_kertaus`, `lautanen_3` | Talvi, sama harju, sama kivi. Ruutu välkkyy koko ajan. Hän riehuu sen edessä, selkä maisemaan päin. |
+| `laulu`, `laulu_e_molli`, `patarumpukutsu` | Sama ranta, sama laulu, nyt yleisölle ja täysillä. Hän lyö airon palalla tahtia jäähän, ja jää kumisee. |
+| `vaisto`, `lapimurto`, `lautanen_4` | Välke loppuu. Hän alkaa hakata jäätä, ja välke palaa suurempana kuin koskaan. |
+| `katko` | Jää murtuu puhelimen alta. |
+| `syke`, `syke_yksin` | Hän on polvillaan avannolla ja katsoo, kun ruudun valo vajoaa, sykkii ja himmenee. |
+| `kooda`, `kooda_2` | Kukaan ei katso, ja nyt hän raivoaa tosissaan. Joka iskulla taivas leimahtaa punaisena. |
+| `F_duuri` | Hän lopettaa. Taivas ei sammu, vaan jää palamaan vihreänä, vaikka hän ei tee mitään. |
+| `loppuisku`, `suuri_tauko` | Hän kääntyy ja huutaa: katso! Ei ketään. Pitkä hiljaisuus. |
+| `sointu_1`–`sointu_3` | Hän odottaa. Hän laskee airon palan. Hän istuu rikkinäisen veneen viereen. |
+| `loppukuvio` | Hän laulaa hiljaa laulunsa alun, itselleen. |
 
-## Kullervo silloin ja nyt
-- **Kalevalassa** Untamo poltti hänen kotinsa, ja hänellä oli vihollinen. **Vuonna 2027** kone tekee työnsä ja väistää häntä kohteliaasti. Se huomaa hänet mutta ei näe häntä. Vihalla ei ole osoitetta, joten se osuu siihen, mikä on lähellä: hänen omaan veneeseensä.
-- **Puhelin ja tekoäly** kolmessa kohdassa, joka kerta eri puolelta: näyttää tien sumun läpi (mahdollisuus), vie häneltä koko syksyn (riippuvuus), varoittaa jäästä, kun hän on jo jättänyt sen (apu, jota ei kuulla).
-- **Soutaminen täysillä** (runo 35) ja **aita ilman veräjää** (runo 31): lopussa musta vesi saaren ympärillä on sellainen aita, ja hän on tehnyt sen itse.
-- **Yksin jätetty puu kaatuu ensimmäisessä myrskyssä.** Tätä ei sanota missään; se vain nähdään.
+**Välke:** ruudun valo heijastuu veteen, lumeen ja jäähän. Katsojia ei näytetä missään muodossa. Ruudulla ei näy tekstiä, lukuja eikä kuvakkeita.
 
 ## Tarkistettu sääntöjä vasten
-Kullervo ainoa hahmo (koneesta näkyy vain valo ja jäljet) · ei taloa, ei tekstiä, ei postikortteja, ei Kalevalan tapahtumia järjestyksessä · punainen vasta 11:12,7 · neljä palaavaa maisemaa samoissa kohdissa kuin
-teemat: männyt, harjun näköala, ranta, saari · maisemakohdat ilman Kullervoa: sumu ja jäätyminen · yksi paikka, yksi teko, yksi seuraus.
-**Avoimet riskit:** jään alta selviäminen on tarua, ei arkea · keskikohdassa ei saa olla liikaa samanlaisia epäonnistumisia · vene tehdään vakavasti, ei koomisesti.
+Kullervo on ainoa hahmo · joutsenet ovat taivaalla maisemana · ei tekstiä, ei postikortteja, ei Kalevalan tapahtumia järjestyksessä · punainen vasta 11:12,7 · samat paikat palaavat samojen teemojen kanssa: harju, ranta · Suomen luonto on
+se, mitä hän yrittää näyttää, ei tausta · ei hymyä lopussa.
 
-Koekatsojat (8 tuoretta lukijaa, kolme kierrosta 22.12.2026): viimeisellä kierroksella molemmat osasivat kertoa päämäärän, syyn ja lopun; "ketju pitää", "voitto ei tunnu voitolta". Vuosi 2027 oli heikko, ja sitä vahvistettiin sen jälkeen koneen valolla ja
-puhelimella, joka näkee sumun läpi. Sitä versiota ei ole testattu.
+## Mitä koekatsojat sanoivat (6 tekoälylukijaa, kaksi kierrosta 22.12.2026)
+- Kaikki ymmärsivät itse, mitä välähdykset ovat ja miksi hän rikkoo. "Huomion perässä voi oppia satuttamaan itseään yleisölle." "Hiljainen kauneus ei saa vastausta, väkivalta saa."
+- **Korjattavaa, kun kohtaukset kirjoitetaan auki:** keskikohta toistaa samaa kaavaa · kalliolla ei kolmea yritystä (sketsi) · laulu jäällä ei saa olla musikaalia · hakkaamista vähemmän lopussa · selkä maisemaan päin näytetään, ei
+  alleviivata · `c_kudos` tarvitsee oman tapahtuman · puhelimen kulku kalliolta seuraavaan paikkaan selväksi · hänen taustansa (ei kotia, ei ketään) näkyviin alussa.
 
-Aiemmat versiot: `docs/hylatyt/kasikirjoitus_v*.md` (syyt tietograafissa, solmut K3–K13).
+Aiemmat versiot: `docs/hylatyt/kasikirjoitus_v*.md` (syyt tietograafissa, solmut K3–K14).
