@@ -1,6 +1,6 @@
 # Käsikirjoitus v8: Kalevalan Kullervo vuonna 2027 (I osa, 0:00–12:54)
 
-**TILA: LUONNOS (tuottaja 22.12.2026). Ei rakenneta ennen kuin Niko on hyväksynyt.** Niko 22.12.: "me kerrotaan se Kalevalan tarina tässä näin … ei meidän tarvitse keksiä nyt
+**TILA: LUONNOS 3 (tuottaja 22.12.2026; kriitikko tarkisti kahdesti alkutekstiä vasten). Ei rakenneta ennen kuin Niko on hyväksynyt.** Niko 22.12.: "me kerrotaan se Kalevalan tarina tässä näin … ei meidän tarvitse keksiä nyt
 mitään uutta tarinaa … modernina versiona". Kumoaa aiemman linjan "I osassa ei Kalevalan tapahtumia". v7 ("Linja") on arkistossa.
 Lähde: `docs/tutkimus/sakeet.md` (katsaus ja säkeet). Musiikki: `docs/kuunteluopas.md` §3, §7, §8. Ajat ovat lukemista varten; koodi käyttää cue-id:itä.
 Lyhenteet: A6 = `aksentti_A_006`, sf = `subito_f`, sp = `subito_p`, FF = `tasanne_ff`, ferm = `fermaatti`, rit = `ritardando`, acc = `accelerando`. (M) = kuva ilman häntä.
@@ -30,7 +30,7 @@ Tapahtuma pysyy, väline vaihtuu. Mitään henkilöä tai käännettä ei keksit
 | Koski (35) | Sama: sula koski talvella | Menetys |
 | "Itketkö sinä minua?" (36) | Hän käy lumeen makaamaan kuin kuollut | Kuka jää viereen |
 | Viestinviejät (36) | Puhelin: neljä kertaa kuolleen kasvot | Valitsee koston |
-| Ukolta pyydetty miekka, Untolan tuho (36) | Hän huutaa Ukolle, salama iskee; jäljelle kivet ja pihlaja | Kosto täyttyy |
+| Ukolta pyydetty miekka, Untolan tuho (36) | Hän huutaa Ukolle, salama sytyttää aidan, hän kaataa sen talon päälle; jäljelle kivet ja pihlaja | Kosto täyttyy |
 | Äidin ääni haudasta (36) | Kuuntelematon ääniviesti | Liian myöhään |
 | Tyhjä koti, Musti (36) | Sama: kylmä hella, tyhjä ranta, musta koira | Yksin |
 | Miekka (36) | Isän katkennut puukko, oma kuva terässä | Vastaa itse itselleen |
@@ -52,9 +52,9 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | E-duuri 388–415 | Kohtaaminen: ainoa onnellinen hetki |
 | "Väärä alku" 427–437 | Aamu, jona selviää, keitä he ovat |
 | Pääteema palaa ff:nä 466,8 | Sama harjutie kuin kesällä, nyt pakomatkana kotiin |
-| Kolme taukoa 498 / 501 / 503 | Isä, veli ja sisar kävelevät ohi; äiti jää |
+| Kolme taukoa 498 / 501 / 503 | Isä, veli ja sisar katsovat ja kääntyvät pois; äiti jää |
 | Neljä ff-tasannetta 549–581 | Neljä kuolinviestiä |
-| Kolme kohoavaa aihetta 595–604, huippu 604,8, hiljaisuus 614,9 | Kolme huutoa Ukolle, salama; jäljellä kivet ja pihlaja |
+| Kolme kohoavaa aihetta 595–604, huippu 604,8, hiljaisuus 614,9 | Huuto Ukolle, salama, palava aita kaatuu; jäljellä kivet ja pihlaja |
 | 18 s lähes hiljaisuutta 654–672 | Kuolleen äidin ääniviesti, koira |
 | fff 672,7 | Paikka, jossa ei kasva mitään |
 | F-duuri ja romahdus 712–721 | Loppu |
@@ -73,8 +73,8 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 **K02 · Poika, jota ei saada hengiltä · 7,1–29,6** · pääteema, klarinetti · runo 31 · tunne: uhma lapsen kasvoilla
 | Aika | Cue | Mitä tapahtuu → mitä seuraa |
 |---|---|---|
-| 7,1 | teema | Savun edestä Untamo taluttaa raskaana olevan naisen omaan pihaansa. Mies jää savuun |
-| 10,2 |  | Sama piha, poika n. 6 v. Äiti antaa hänelle isän puukon. **Poika puristaa sen nyrkkiin ja katsoo setää suoraan silmiin** → Untamo näkee, kuka tästä kasvaa |
+| 7,1 | teema | Savun edestä Untamo taluttaa raskaana olevan naisen omaan pihaansa. Isä, keltainen lakki päässä, pakenee savun taakse metsään |
+| 10,2 |  | Sama piha, poika n. 6 v. Äiti antaa hänelle isän puukon. **Poika katsoo pellon takaa nousevaa savua, sitten setää, ja puristaa puukon nyrkkiin** → Untamo vetäytyy ikkunasta |
 | 13,4 | hyppäävä aihe | Vesi: vene työnnetään tyhjälle selälle → **poika istuu siinä ja mittaa järveä kämmenellään** |
 | 21,9 | väri kirkastuu | Tuli: juhannuskokko romahtaa → **poika istuu hiilloksen keskellä ja kohentaa sitä, tukka ehjänä** |
 | 25,7 | A2 | Puu: hänet jätetään korkeaan tammeen → **hän kaivertaa rungon täyteen miehiä ja miekkoja** |
@@ -157,7 +157,7 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | 240 | | Alkaa sataa. **Vetää takin ylleen, lähtee kävelemään sateessa** |
 | 246–253,9 | "jauhaa paikallaan" | Ajatus alkaa jauhaa: Untamo. **Askel kiihtyy, nyrkit sulkeutuvat, sama askel yhä uudestaan** |
 | 253,9 | osan suurin rytminvaihto | **Pysähtyy kuin seinään**: metsätien bussipysäkki, lamppu, vanha nainen sinisessä sadeviitassa |
-| 257–259,1 | laskeva oboe, A26 | Nainen piirtää sormella katoksen huurteiseen lasiin talon, miehen ja naisen, ja osoittaa luoteeseen. **Hän koskee piirrosta:** elossa |
+| 257–259,1 | laskeva oboe, A26 | Nainen piirtää sormella katoksen huurteiseen lasiin talon, naisen ja lakkipäisen miehen, ja osoittaa luoteeseen. **Hän koskee piirrosta:** elossa |
 | 264,9 | A27 | **Kääntyy ympäri ja lähtee juoksuun päinvastaiseen suuntaan** |
 
 **K10 · Kolme päivää, kolme koskea · 268,0–302,2** · kaanon Fis-urkupisteellä · runo 34 · tunne: kiihtyvä toivo
@@ -177,7 +177,7 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 |---|---|---|
 | 302,2 | trioliaaltoilu, sade | **Kävelee sateessa talolle, nousee portaat, koputtaa** |
 | 308,0 | rit5 | **Odottaa hengittäen, astuu puoli askelta taaksepäin** |
-| 313,8 | A33 | Ovi aukeaa: isä, veli, sisar. Kukaan ei tunne häntä. **Hän laskee katseensa ja kääntyy lähteäkseen** |
+| 313,8 | A33 | Ovi aukeaa: isä, sama keltainen lakki, veli ja pikkusisar. Kukaan ei tunne häntä. **Hän laskee katseensa ja kääntyy lähteäkseen** |
 | 321,1 | rytmi vaihtuu | Heidän takaansa tulee äiti (K02:n nainen, vanhempana) ja ottaa hänen kasvonsa käsiinsä |
 | 325–328,9 |  | Seinällä valokuva: pieni tyttö, iso tinakoru rinnassa. Kuvan alla kaksi tyhjää marjatuokkosta. Tyhjä tuoli. **Hän katsoo koruun** |
 
@@ -194,15 +194,15 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | 377,4 / 378,7 / 382,1 / 385,7 | A35–38 | Hanka. Kaari. Laita. Airo: palat kelluvat ohi. **Hän kokoaa niitä vyötäröä myöten vedessä** |
 | 386–388 | laskeva ketju | Isä pudistaa päätään, painaa hänen käteensä kirjekuoren ja osoittaa pohjoiseen: vie sinä verot |
 
-**K13 · Kolmas tyttö · 388,0–415,1** · E-duuri, pizzicatot · runo 35 · tunne: vapaus, ja jotain on pielessä
+**K13 · Kolmas tyttö · 388,0–415,1** · E-duuri, pizzicatot · runo 35 · tunne: valo on kaunis, teko ei
 | Aika | Cue | Mitä tapahtuu → mitä seuraa |
 |---|---|---|
 | 388,0 | A39 | Talvi, aurinko, ensilumi. Kuori on viety perille. **Hän ajaa moottorikelkalla yli valkoisen selän**, hiutaleet osuvat pizzicatoihin |
 | 394,0 |  | **Pysähtyy hiihtäjän viereen, näyttää paikkaa takanaan** → nainen pudistaa päätään ja hiihtää pois |
 | 398,2 | ferm28 | **Pysähtyy jäällä kävelevän viereen** → tämä kääntää selkänsä |
 | 402,0 |  | Kolmas, tunturin alla, tinakoru rinnassa. Tämäkin kieltäytyy. **Hän tarttuu ranteeseen ja nostaa naisen kyytiin** → nainen lyö häntä rintaan |
-| 405,9 | teema duurissa | **Avaa kelkan laatikon: hopeaa, kankaita.** Nainen lakkaa lyömästä ja katsoo. **Hän hymyilee ensi kerran.** Katsoja näkee korun, hän ei |
-| 409,5–415,1 | ostinato palaa | **Ajavat pois**, kelkka pienenee valkoiselle selälle, aurinko laskee |
+| 405,9 | teema duurissa | **Avaa kelkan laatikon: hopeaa, kankaita.** Lähikuva: naisen lyövä käsi pysähtyy kankaalle. Kasvoja ei näytetä, koru näkyy |
+| 409,5–415,1 | ostinato palaa | (M) Kelkka pienenee valkoiselle selälle, valo kylmenee, aurinko laskee |
 
 ### KERTAUS: runot 35–36
 
@@ -232,7 +232,7 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | 484,0 |  | Äiti tulee vastaan. **Hän avaa nyrkkinsä: koru.** Äiti ymmärtää kaiken |
 | 489 | sivuteema | Äiti ei lyö eikä huuda. Ottaa kiinni ja osoittaa metsään: piiloudu, kunnes vuodet auttavat |
 | 494 |  | **Pudistaa päätään.** Pihalla ovat myös isä, veli ja sisar. **Hän käy lumeen makaamaan kuin kuollut:** itkisittekö? |
-| 498,2 / 501,1 / 503,2 | ferm29–31 | Isä kävelee ohi. Veli kävelee ohi. Sisar kävelee ohi |
+| 498,2 / 501,1 / 503,2 | ferm29–31 | Isä pysähtyy, katsoo alas, kääntyy pois. Veli samoin. Pikkusisar samoin |
 | 506–514 | rit7 | Äiti polvistuu ja itkee. Lumi sulaa hänen ympäriltään |
 | 514 | paisutus | **Nousee, katsoo kolmea selkää, irrottaa äidin kädet varovasti ja lähtee** |
 | 520 | paisutus | Musti seuraa portille ja jää. Äiti seisoo sulassa pihassa, kunnes on piste |
@@ -250,9 +250,9 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | 581,3 | A47, ferm34 | Äiti. **Pysähtyy. Katsoo kuvaa. Sen alla on kuuntelematon ääniviesti. Sammuttaa näytön itse** |
 | 584,2 | FF8 | **Kääntyy puoliksi kotiin päin. Kääntyy takaisin** |
 | 589,2 | FF9 | Laaksossa Untamon talo, korkea pihlaja, aita ilman veräjää |
-| 595 / 599 / 604 | sama aihe kolmesti | **Huutaa taivaalle ja pyytää asetta. Lujempaa. Lujimmin** |
-| 604,8 | FF10, A49 | Ukko vastaa: salama iskee, talo leimahtaa. Kuva pysyy kaukana, ihmisiä ei näytetä |
-| 606–612,9 | nouseva pyyhkäisy | Kipinät nousevat koko taivaan korkeuteen. **Hän seisoo mäellä, sarvi putoaa kädestä** |
+| 595 / 599 / 604 | sama aihe kolmesti | **Huutaa Ukolle apua. Huutaa lujempaa** → salama iskee aitaan, jonka hän itse teki; honka syttyy. **Painaa olkapään palavaan aitaan** |
+| 604,8 | FF10, A49 | **Työntää koko voimallaan** → aita ilman veräjää kaatuu Untamon talon päälle, talo leimahtaa. Kuva kaukaa, ihmisiä ei näytetä |
+| 606–612,9 | nouseva pyyhkäisy | Kipinät nousevat koko taivaan korkeuteen. **Hän perääntyy valosta, sarvi putoaa lumeen** |
 | 614,9 | `pudotus_004`, tauko | Hiljaisuus. Jäljellä kiukaan kivet ja pihlaja, jossa keinu |
 
 **K18 · Kylmät hiilet · 614,9–672,7** · odotus, 18 s lähes hiljaisuutta · runo 36 · tunne: tyhjyys
@@ -264,8 +264,8 @@ Kalevalan tarina kertoo saman kahdesti, niin kuin sonaattimuoto: kaksi isää ja
 | 636,3 | A51 | Ovi paukahtaa tuulessa. **Katsoo lattiaa**: lakaisematta. Sisar |
 | 645,4 | rit11 | **Kävelee rantaan**: ei venettä. Veli |
 | 651,3 | ferm43 | **Istuutuu portaille ja itkee** |
-| 654,3 | ferm44 | Hiljaisuus. **Ottaa puhelimen ja avaa äidin ääniviestin.** Näytöllä liikkuu vain äänen viiva. Äidin haudalla Musti nostaa päänsä: se tuntee äänen |
-| 661,6 | A52, ainoa isku | Koira tulee ja laskee päänsä hänen polvelleen: äiti jätti sen hänelle |
+| 654,3 | ferm44 | Hiljaisuus. **Ottaa puhelimen ja avaa äidin ääniviestin.** Näytöllä äidin kasvot ja äänen viiva. Portilla Musti nostaa päänsä: se tuntee äänen |
+| 661,6 | A52, ainoa isku | Musti tulee ja laskee päänsä hänen polvelleen. Se on kaikki, mitä jäi |
 | 667–672 | kuusi katkoa | **Nousevat ja lähtevät metsään, hengitys kerrallaan** |
 
 ### KOODA: runo 36
@@ -303,7 +303,7 @@ pizzicatot: linnut, ikkunat, hiutaleet · dynamiikka: tuuli ja valo · pääteem
 ## 6. Rajaukset ja riskit
 - **Jätetty pois:** rukiin puinti ja nuotan tarpominen (sama asia kuin aita ja vene), karjaloitsut.
 - **Näytetään vain jälki, ei tekoa:** lapsen kuolema (hiljenevä keinu), emännän kuolema (kaatunut sanko), yö laavulla, koski, Untolan ihmiset, hänen kuolemansa (takki ja puukko).
-- **Poikkeamat tekstistä, tiedossa:** miekan tilalla on salama (Untola) ja isän puukko (loppu) · suku selviää piirtämällä eikä puhumalla · K21:n lapsi ja keinu ovat Väinämöisen sanojen kuva.
+- **Poikkeamat tekstistä, tiedossa:** miekan tilalla on hänen oma aitansa (Untola) ja isän puukko (loppu) · suku selviää piirtämällä eikä puhumalla · K21:n lapsi ja keinu ovat Väinämöisen sanojen kuva.
 - **K13–K14:** nainen on aikuinen. Runon pakottaminen näytetään (ranne, lyönti), ei kaunistella eikä näytetä pidemmälle.
 - **Rigi:** kädet pyörän ja kelkan tangossa ovat valmiit; soutu ja veneen hajoaminen on tehty kerran ja Niko piti siitä. Leipä, puukko, koru, puhelin ja piirtävä sormi ovat maalattuja
   lähikuvia, eivät rigin kädessä. Riskit: sarven puhaltaminen, makaaminen lumessa. Uutta: pedot, koira ja muut ihmiset samalla rigillä.

@@ -2275,3 +2275,7 @@ Renderi: sisäkuvat kerran per ruutu, kuulakohtauksissa 2 alinäytettä, hiutale
 modernina. Myös kotiinpaluu tyhjään taloon kuuluu mukaan, koska se on runossa 36; 17.12. kumottu versio oli keksitty. Omista tiedostoista: tarina oli niissä, mutta runo 35 oli
 merkitty tarkistamattomaksi, ja käsikirjoitukset jättivät tapahtumat tarkoituksella pois. Tuottaja luki runot 31, 33–36 kokonaan ja runosta 32 alun ja lopun alkutekstistä.
 Katsaus: `docs/tutkimus/sakeet.md` osa A (24 sitaattia tarkistettu koneellisesti alkutekstiä vasten). Käsikirjoitus v8 luonnos: `docs/kasikirjoitus.md`.
+
+**Käsikirjoitus v8, kriitikon kaksi kierrosta (22.12.).** Hyväksytty: syyt kuvina (raskaana oleva nainen, puukko äidiltä, kiven leipominen, veronvienti), kolmas tyttö runon mukaan (ranne, lyönti,
+hopea; ei kaunistella), ei takaa-ajoa koskelle, "itketkö minua" makaamalla lumessa, Väinämöinen saman keinun kautta. Tuottajan ratkaisu: Ukon apu on salama aitaan, mutta Kullervo kaataa
+palavan aitansa itse, joten kosto on hänen tekonsa. Ei hyväksytty: ääniviestin poisto (se on äidin ääni haudasta, runo 36). **Odottaa Nikon hyväksyntää; ei kuvia eikä koodia.**
