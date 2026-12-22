@@ -10,6 +10,9 @@ import { palikka } from './kortti.js';
 export { palikka };
 export { kuva, elava, lin, ker, sek3, M, piirraKeho, piirraKasi, piirraKasvot, piirraPyora, ILMEET, sekoita, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, rnd, hash1 };
 export { clamp, smooth, smoother, lerp, reitti, jousi, sammuu, syttyy, kulje } from './maailmat.js';
+// oppaan ankkurien ajat (annotations/ajat_kullervo1.json): aika('teema_huippu') -> sekunteina, loppu('...') -> kestävän ankkurin loppu
+let AJAT = null; export async function lataaAjat() { AJAT ||= (await (await fetch(new URL('../annotations/ajat_kullervo1.json', import.meta.url))).json()).ajat; }
+export const aika = (n) => { if (!AJAT[n]) throw new Error('tuntematon ankkuri: ' + n); return AJAT[n].t; }, loppu = (n) => AJAT[n].loppu ?? AJAT[n].t;
 const PI = Math.PI, { lg, rg, al, sek, kaari, polku, lumipallo } = M;
 
 // ------------------------------------------------------------------ VALO: illan kulku (lineaarinen). ymp = joka suunnasta, yla = ylhäältä, sumu = kaukaisuuden väri

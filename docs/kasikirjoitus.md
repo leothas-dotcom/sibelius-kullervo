@@ -39,11 +39,11 @@ Hajalle soudettu vene jäässä laiturin vieressä, airo poikki (runo 35) · kar
 | 0:00,5 | A1 | **Valtava peilikirkas jäinen järvi auringonlaskussa. Pitkä laituri, sen nokassa pieni mies ja pyörä. Todella kaukana horisontissa, monen vaaran takana, pieni rivi valoja**; alkuruudun teksti | – | laaja, paikallaan |
 | 0:03,0 | alku_viulut | Tuuli kuljettaa ohutta lunta jään yli kohti kaukaisia valoja | – | liuku laituria pitkin alkaa |
 | 0:07,2 | teema_oktaavi | Teksti häipyy; aurinko koskettaa metsän reunaa, valot horisontissa tuikkivat | – | liuku jatkuu |
-| 0:11,4 | torvisointu | Kullervo istuu laiturin reunalla jalat jäällä, kontti selässä, pimeä puhelin kädessä | lepo; hartiat alhaalla, hengitys huuruaa | liuku jatkuu |
+| 0:11,4 | torvisointu | Kullervo istuu laiturin reunalla jalat jäällä, kontti selässä, pimeä puhelin vieressä lankuilla | lepo; hartiat alhaalla, hengitys huuruaa | liuku jatkuu |
 | 0:12,7 | klarinetti_laskee | Pyörä nojaa laiturin tolppaan hänen takanaan; vieressä jäähän jäätynyt vene, airo poikki | katse jäässä jalkojen edessä | liuku pysähtyy kokokuvaan |
-| 0:16,1 | teema_oboet | **Puhelin syttyy hänen kädessään: keltainen talo, avoin portti ja kaksi tulta** | käsi ei liiku, vain valo vaihtuu | leikkaus lähikuvaan kädestä ja puhelimesta |
-| 0:16,8 | basso_liikkuu | Kuva pysyy kädessä kolme sekuntia; huuru kulkee ruudun yli | peukalo ruudun reunalla | sama lähikuva |
-| 0:20,0 | torven_painot | Valo on hänen kasvoillaan. Hän kääntää puhelimen nurin polvelleen, ja kasvot pimenevät | ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus puolikuvaan, valot kaukana oikealla |
+| 0:16,1 | teema_oboet | **Puhelin syttyy lankuilla hänen vieressään: keltainen talo, avoin portti ja kaksi tulta** | ei kuvassa | leikkaus lähikuvaan puhelimesta lankuilla; horisontin valot epäterävinä takana |
+| 0:16,8 | basso_liikkuu | Ruudun valo leviää lumiselle lankulle | ei kuvassa | sama kuva, hidas liuku kohti ruutua |
+| 0:20,0 | torven_painot | Puhelin on hänen kädessään, valo kasvoilla. Hän kääntää sen nurin polvelleen, ja kasvot pimenevät | ihmetys liukuu orvoksi; katse nousee horisontin valoihin | leikkaus puolikuvaan, valot kaukana oikealla |
 | 0:25,7 | A2 | Puhelimen valo osuu uudestaan hänen kasvoihinsa: hän on kääntänyt sen takaisin | orpo; huulet yhteen | sama puolikuva |
 | 0:26,2 | puhallinpaisutus | **Hän nousee** ja jää katsomaan horisontin valoja selkä meihin päin | nousu kestää kaksi sekuntia; syvä hengitys | leikkaus laajaan: hän on pieni, järvi valtava, valot todella kaukana |
 
@@ -114,7 +114,7 @@ Vaikein kohta: pyörältä istumaan siirtyminen ja pyörän kääntäminen. Mole
 | 2:16,7 | vastaiskut | Joka matalalla iskulla jalka runnoo polkimen alas, runko taipuu, lunta lentää takapyörästä | koko paino vuorotellen kummallekin jalalle | sivulta, läheltä jalkoja |
 | 2:18,9 / 2:19,5 / 2:20,2 | A9 / A10 / A11 | Kolme polkaisua: ketju nykäisee joka kerta suoraksi ja tärisee | säärijänne kireänä, saapas painaa poljinta | lähikuva ketjusta ja jalasta |
 | 2:22,3 | A12 | Ketju on tiukalla ja hyppää rattaan hampaan yli, poljin jatkaa kovempaa | jalka ei hidasta | lähikuva rattaasta |
-| 2:23,9 | jankutus | Etupyörä alkaa huojua puolelta toiselle | uhma, hampaat yhdessä, katse vain valoissa | edestä viistosti, perääntyy |
+| 2:23,9 | jankutus | Pyörä alkaa keinua puolelta toiselle ja jälki lumessa mutkittelee | uhma, hampaat yhdessä, katse vain valoissa | sivulta, lähempänä |
 | 2:25,1 | viisi_iskua | Viisi raskasta polkaisua, huojunta kasvaa joka kerralla | pää alhaalla, hartiat tekevät työtä | sama kuva |
 | 2:27,2 | valike | **Ketju katkeaa polkaisun alla, pyörä kaatuu ja lumipöllähdys peittää hänet** | uhma katkeaa ihmetykseksi | sivulta; kaatuminen jää lumen taakse |
 | 2:28,7 | valike_syke | Lumi laskeutuu; takapyörä pyörii yksin yhä hitaammin | häntä ei vielä näy | laaja, paikallaan |
@@ -136,12 +136,12 @@ Vaikein kohta: pyörältä istumaan siirtyminen ja pyörän kääntäminen. Mole
 | 2:45,5 | kasvu_h | Männyn takaa avautuu järvenselkä: valopiste on nyt kolme erillistä pistettä, mutta yhä vaarojen takana | suru liukuu ihmetykseksi; pää kääntyy oikealle | hänen takaansa, liukuu eteen |
 | 2:49,7 | kasvu_fis | Pyörä on rikki, ja edessä on vain metsää; hän katsoo sitä pitkään | nousee polvelta, pyyhkii lunta rinnasta | puolikuva sivulta |
 | 2:53,0 | FF1 | **Hän suoristautuu täyteen mittaansa, lumi putoaa hartioilta** | ihmetys liukuu päätökseksi; rinta auki, leuka ylös | matalalta, laaja |
-| 2:55,1 | pasuunat | Lähikuva: hänen kädessään on yksi ainoa tähtisädetikku paperinauhassa | päätös; käsi ei tärise | leikkaus lähikuvaan kädestä |
-| 2:57,8 | H_sekstolit | Toinen käsi tuo tulitikun liekin tikun kärjen alle; liekki värisee | ihmetys, liekin valo kasvoilla | lähikuva kasvoista ja liekistä |
+| 2:55,1 | pasuunat | Hän ottaa vyöltään ainoan tähtisädetikkunsa ja nostaa sen eteensä | päätös; tikku koukistetussa kädessä | puolikuva sivulta |
+| 2:57,8 | H_sekstolit | Pieni tulitikun liekki värisee tikun kärjen alla ja valaisee kasvot | ihmetys, liekin valo kasvoilla | sama puolikuva, hidas liuku kasvoihin |
 | 3:00,5 | triangeli_1 | **Tikku syttyy ja ropisee kultaisia kipinöitä käsien edessä** | ihmetys, suu aukeaa nauruun | lähikuva, sitten vetäytyy |
 | 3:00,5 | laukka | Hän juoksee rantaa oikealle tikku koukistetussa kädessä, kipinät jäävät vanaksi taakse | nauraa suu auki, huuru puuskina, polvet korkealla | sivulta, kulkee mukana |
 | 3:03,9 / 3:04,6 | A15 / A16 | Kaksi kipinäryöppyä tikusta, hanki kimaltaa jalkojen alla | loikkaa pitkän askeleen, sitten toisen | sama sivukuva |
-| 3:06,6 | A17 | Tikku on enää lyhyt pätkä, kipinäpallo leimahtaa vielä kerran | katsoo tikkua juostessaan ja nauraa | puolikuva edestä, perääntyy |
+| 3:06,6 | A17 | Tikku on enää lyhyt pätkä, kipinäpallo leimahtaa vielä kerran | katsoo tikkua juostessaan ja nauraa | puolikuva sivulta |
 | 3:08,9 | pud2 | **Tikku sammuu, jäljelle jää hehkuva kärki ja ohut savu** | jalat pysähtyvät liukuun; suu jää auki | pysähtyy kerralla |
 
 
@@ -184,7 +184,7 @@ Vaikein kohta: ketjun katkeaminen ja kaatuminen; syy näytetään lähikuvissa (
 | 3:53,4 | K_kaanon | **Lumisten korpikuusten rivistöt, pieni lampunkeila kulkee runkojen välissä oikealle** | päätös, varovainen kävely, huuru nousee | laaja, hidas sivuliuku alkaa |
 | 3:58,2 | K_tihenee | Hänen takanaan oksalta putoaa lumikasa, sitten toiselta | pää kääntyy taakse, askel ei katkea | liukuu mukana |
 | 4:03,9 | K_sellot | Keila nousee pitkin korkeita runkoja, latvat katoavat pimeään | katse ylös, hartiat painuvat kasaan | nousee hieman rungon mukana |
-| 4:06,2 | askellus | **Joka askeleelta jää jälki, ja askelta myöhemmin takana putoaa lunta** | askeleet tasan bassojen tahdissa, silmät sivulle | puolilähikuva edestä, peruuttaa |
+| 4:06,2 | askellus | **Joka askeleelta jää jälki, ja askelta myöhemmin takana putoaa lunta** | askeleet tasan bassojen tahdissa, silmät sivulle | puolikuva sivulta, kulkee mukana |
 | 4:09,8 | askellus | Askel, putoava lumi, askel; pudotukset tulevat yhä lähemmäs hänen selkäänsä | orpo, vauhti tihenee, kädet puristavat kontin hihnoja | sama, hieman lähempänä |
 | 4:13,2 | askellus_katko | Viimeinen lumikasa mätkähtää aivan taakse | jähmettyy kesken askeleen, hengitys pidätetty | pysähtyy |
 | 4:13,9 | hakkaus | **Keila osuu suoraan mäntyyn: oksalla vanha karhunkallo katsoo häntä** | kääntää päänsä eteen, nyrkit nousevat koukussa, uhma | leikkaus: kallo keskellä, hän reunassa |
@@ -213,7 +213,7 @@ Vaikein kohta: askelten kaiun näyttäminen ilman seuraajaa. Lumi putoaa aina ta
 | 4:39,7 | triangeli_2 | Loikat vuorotellen vasemmalla ja oikealla jalalla, jokainen äänten sisääntulon tahdissa | suu aukeaa nauruun, tukka pomppaa | sama sivuliuku |
 | 4:42,9 | kaanon_fis_3 | Lankut notkuvat hänen allaan, kimallusjono jää taakse | pidemmät loikat, huuru tiheänä | hieman lähemmäs |
 | 4:46,7 | sf15 | **Suurin loikka: hän on ilmassa kuuta vasten** | kädet levällään, silmät kiinni, nauraa | matalalta, kuu takana |
-| 4:49,8 | triangeli_trilli | Alastulossa koko lankun kuura helisee ilmaan ja leijuu hänen ympärillään | lähikuva: nauravat kasvot, silmät loistavat | peruuttaa kasvojen edellä |
+| 4:49,8 | triangeli_trilli | Alastulossa koko lankun kuura helisee ilmaan ja leijuu hänen ympärillään | lähikuva: nauravat kasvot, silmät loistavat | sivulta, lähikuva |
 | 4:52,1 | fis_leimahdus | Hän juoksee lankkuja pitkin, hiutaleet ja kuura pyörteenä perässä | juoksu, kädet koukussa sivuilla | nopein liuku |
 | 4:56,4 | fis_notkahdus | **Pilvi vie kuun: kimallus sammuu, lankut ja musta suo sulautuvat yhteen** | hymy hyytyy hetkeksi, katse ylös | liuku hidastuu |
 | 4:57,5 | sf16 | Vain lampun keila näyttää seuraavan lankun, harmaan ja halkeilleen | päätös, ottaa vauhtia uudelleen | lähikuva lankusta |
@@ -241,7 +241,7 @@ Vaikein kohta: lankun katkeaminen ja jalan uppoaminen. Loikan alastulo näytetä
 | 5:32,6 | purkaus_1 | Ensimmäinen puuska pyyhkäisee lumiverhon valojen eteen ja päästää ne näkyviin | horjahtaa, ottaa tukevamman askeleen | liukuu mukana |
 | 5:35,7 | purkaus_2 | Toinen puuska peittää valot pidemmäksi aikaa | käsi silmille, etsii valoja | lähemmäs sivulta |
 | 5:40,3 | O_juoksu | **Lumi ryöpsähtää rinnettä ylös hänen ohitseen: tuisku alkaa** | huivi lepattaa, tukka hulmuaa | matalalta |
-| 5:44,0 | triangeli_3 | Jääkiteet kimaltavat lampun keilassa ja tarttuvat ripsiin ja tukkaan | lähikuva: silmät sirrillään, huulet tiukkoina | kasvojen edessä, peruuttaa |
+| 5:44,0 | triangeli_3 | Jääkiteet kimaltavat lampun keilassa ja tarttuvat ripsiin ja tukkaan | lähikuva: silmät sirrillään, huulet tiukkoina | lähikuva sivulta |
 | 5:51,5 | purkaus_3 | Hän puskee vinosti tuuleen, jäljet täyttyvät heti takana | uhma, raskaat askeleet tuplapainolla | puolikuva |
 | 5:56,5 | purkaus_3_huippu | **Puuska kaataa hänet hankeen** | kaatuu kyljelle, kädet uppoavat lumeen | pysyy puolikuvassa, lumiverho peittää törmäyksen |
 | 5:58,8 | purkaus_4 | Lunta kertyy selkään ja konttiin, hän ponnistaa ylös | hampaat yhdessä, polvi, sitten jalat | matalalta, lähellä |
@@ -297,7 +297,7 @@ Vaikein kohta: jään notkuminen ilman että se näyttää rikkoutuvan. Ratkaisu
 | 7:47,5 / 7:47,5 | A44 / lau3 | **Suuri raketti aukeaa. Koko järvi, talo ja hänen jälkensä syttyvät kultaisiksi.** | Juoksee kasvot taivaalle, ihmetys. | Leikkaus korkealle: talo keskellä, hän pienenä vasemmalla. |
 | 7:52,1 | A45 | **Talon takaovelta lähtee tulien rivi ja leveä, monien saappaiden polku alas takarantaan. Siellä hehkuu nuotio, ja lumella liikkuu monta pitkää varjoa.** | Hän on pieni hahmo talon toisella puolella, katse yhä taivaalla. | Sama kuva, hidas liuku kohti takarantaa. |
 | 7:52,8 | laajennus | Nuotion vieressä raketit seisovat telineessä, sytyttämättöminä. Kuuset peittävät ihmiset, vain varjot näkyvät. | Hän juoksee yhä kohti porttia, talon väärällä puolella näkemään. | Pysyy paikallaan, hidas liuku kohti takarantaa. |
-| 7:55,4 | laajennus_trioli | Hänen yksinäinen jälkijononsa tulee kaukaa horisontista, tunturin ja pimeiden metsien takaa. Kotia ei enää näy. | Juoksee talon katveeseen. | Laajenee koko järveen, takaranta pysyy kuvassa. |
+| 7:55,4 | laajennus_trioli | Hänen yksinäinen jälkijononsa tulee vasemmalta kaukaa jään yli, pimeiden vaarojen suunnasta. | Juoksee talon katveeseen. | Laajenee hieman, takaranta pysyy kuvassa. |
 | 8:02,0 | laajennus_laskee | Raketin kipinät sammuvat ja kultainen valo hiipuu lumesta. Talo peittää takarannan. | Hidastaa kävelyyn, huuru puuskuttaa, lepo. | Leikkaus takaisin hänen tasalleen. |
 
 Vaikein kohta: katsojan pitää lukea takaranta yhdellä silmäyksellä. Ratkaisu: kuva kestää 14 sekuntia, polku on leveä ja varjostettu, tulet yhtenä rivinä, teline selvä siluetti valkoista lunta vasten.
@@ -308,45 +308,45 @@ Vaikein kohta: katsojan pitää lukea takaranta yhdellä silmäyksellä. Ratkais
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
 | 8:08,3 | silta_huilu | **Avoin portti, kaksi ulkotulta, keltainen talo: täsmälleen sama kuva kuin puhelimessa.** | Pysähtyy portille, hengittää tiheään, ihmetys. | Laaja, hänen takaansa. |
-| 8:13,4 | laulu | **Hän alkaa hyräillä samaa laulua kuin harjulla, nyt kuuluvammin.** Puhelin nousee talon viereen: samat tulet, sama portti. | Laulava suu, hartiat laskeutuvat. Katsoo kuvaa, taloa, taas kuvaa. | Olan yli: puhelin ja talo rinnakkain. |
+| 8:13,4 | laulu | **Hän alkaa hyräillä samaa laulua kuin harjulla, nyt kuuluvammin.** Hän nostaa puhelimen: ruudulla sama talo kuin hänen edessään. | Laulava suu, hartiat laskeutuvat. Katsoo kuvaa, taloa, taas kuvaa. | Leikkaus sivulta: hän portilla vasemmalla, talon pääty ja kuisti oikealla. |
 | 8:19,7 | laulu_laskee | Puhelin laskee taskuun, huuru nousee sävelten tahdissa. | Ihmetys liukuu lepoon, pää keinuu hiukan. | Lähikuva kasvoista tulten valossa. |
 | 8:23,2 | laulu_fis | Hän pudistaa lumen harteilta. Lumi kimaltaa tulten valossa. | Pyyhkii rintaa kämmenellä. | Puolikuva. |
 | 8:28,3 | laulu_nousu | Sammuneen puhelimen mustasta näytöstä näkyvät hänen kasvonsa. | Kokeilee pientä hymyä; se sammuu heti. | Lähikuva näytöstä. |
-| 8:30,8 | laulu_a | **Hän kävelee portista ovea kohti, pysähtyy portaiden eteen ja kääntyy takaisin.** | Alkuun päätös, portailla orpo; hartiat nousevat, sormet puristavat vyötä. | Liukuu eteenpäin, jää ovelle, kun hän kääntyy. |
+| 8:30,8 | laulu_a | **Hän kävelee portista kuistille, pysähtyy portaiden eteen ja kääntyy takaisin.** | Alkuun päätös, portailla orpo; hartiat nousevat. | Sivulta, liukuu mukana oikealle ja jää kuistille, kun hän kääntyy. |
 | 8:39,3 | laulu_kaantyy | Hän seisoo taas portilla; valaistu ikkuna lankeaa keltaisena lumelle hänen jalkojensa eteen. | Nielaisee, katse maahan, sitten silmät nousevat ikkunaan. | Leikkaus portille, puolikuva. |
-| 8:43,6 | laulu_c | **Portailta lähtee monien jälkien polku talon nurkan taa. Tulten valo värisee jokaisessa kuopassa.** | Hänen varjonsa kulkee jälkien yli. Hän katsoo vain ovea, laulaen hiljaa. | Liukuu alas jälkiin ja viipyy niissä. |
+| 8:43,6 | laulu_c | **Portailta lähtee monien saappaiden polku talon taakse, oikealle. Tulten valo värisee jokaisessa kuopassa.** | Hän kulkee jälkien ohi katse ovessa, laulaen hiljaa. | Liukuu alas jälkiin ja viipyy niissä. |
 | 8:46,1 | pitka_paisutus | Saappaat nousevat portaat askel kerrallaan, ikkunan valo nousee takkia pitkin kasvoille. | Hengittää syvään, leuka nousee, päätös ja arka toivo. | Jaloista kasvoihin, pysähtyy oven eteen. |
 
 Vaikein kohta: hymyn kokeilu ja takaisin kääntyminen ilman koomisuutta. Ratkaisu: yksi pieni hymy ja yksi käännös, ei enempää; käännös on leikkauksen takana.
 
 **13 · Koputus (8:54,2–9:44,2)**
 *Tunne:* varovaisesta toivosta hylätyksi tulemiseen ja kiukun alkuun; sen näkee hymystä, odotuksen pituudesta ja rystysistä, jotka sulkeutuvat nyrkiksi.
-*Kamera:* lähestyy portailla joka palatessaan askeleen lähemmäs ovea, kahdesti muualle leikaten, ja päätyy korvaan ja käteen.
-*Valo:* kaksi ulkotulta ja ovilasin lämmin keltainen, joka ei muutu; hänen kasvojensa ympärillä sininen yö.
+*Kamera:* aina sivulta. Lähestyy ovea joka palatessaan; 9:09 liukuu seinän läpi sisään, 9:22 edelleen talon läpi takarantaan; palaa ovelle ja päätyy korvaan ja nyrkkiin.
+*Valo:* kaksi ulkotulta ja ovenraosta tuleva lämmin viiva, joka ei muutu; hänen ympärillään sininen yö. Sisällä lyhtyjen lämmin valo.
 *Kalevala:* –
 
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
-| 8:54,2 | laulu_e_molli | Ovi, jossa huurteinen lasiruutu. Lasin takana palaa lämmin valo. Räystäällä lunta ja jääpuikkoja. | Seisoo ylimmällä portaalla, suoristaa takin helman, hengitys huuruaa. | laaja, portaat ja ovi sivulta |
+| 8:54,2 | laulu_e_molli | Kuisti sivulta: portaat, ovi, räystäällä lunta ja jääpuikkoja. Oven raosta tulee lämmin valoviiva. | Seisoo ovella, suoristaa takin helman, hengitys huuruaa. | laaja, kuisti ja ovi sivulta |
 | 8:56,5 / 8:56,8 | FF4 / patarumpukutsu | **Kolme varovaista koputusta yhdellä rystysellä. Jääpuikot helähtävät. Sitten ei mitään.** | Päätös ja pieni hymy. Astuu puoli askelta taakse ja odottaa valmiina. | puolikuva, pysyy paikallaan |
 | 9:00,0 | kaari_1_huippu | Toiset kolme, vähän kuuluvammin. Ovenkahva ei liiku. | Hymy pysyy. Käsi lähtee kohti kahvaa, pysähtyy ja vetäytyy: hän ei uskalla. | lähikuva kahvasta, sitten kasvoista |
 | 9:06,8 | kaari_d | Ei vastausta. Jääpuikot helähtävät jokaisesta koputuksesta, ulkotulen liekki lepattaa. | Kallistaa päätään, odottaa. Hymy pienenee. | vain räystäs ja kasvot, koputtavaa kättä ei näy |
-| 9:09,2 | FF5 | **Sisällä: lamput palavat, pöydässä puolityhjiä laseja, tuolit vedettyinä taakse, seinäkello vähän vaille kaksitoista. Ei ketään. Ovilasissa hänen varjonsa.** | Varjon käsi nousee ja koputtaa. Lasit pöydällä värähtävät. | leikkaus sisään, laaja, liikkumaton |
-| 9:13,2 | kaari_2_e | Sama huone. Kolme kutsua peräkkäin, joka kerralla lasit helähtävät. Mikään tuoli ei liiku. | Varjo nojaa lasiin kädet silmillä, vetäytyy, koputtaa, odottaa, koputtaa taas. | hidas liuku tyhjää pöytää pitkin ovelle |
-| 9:22,4 | kaari_3 | **Takaranta: rakettiteline, penkillä höyryäviä mukeja, nuotio, ja lumella monen ihmisen varjot. Talo on kaukana. Yksikään varjo ei käänny.** | Häntä ei näy. Ovi on talon toisella puolella. | leikkaus rantaan, laaja, paikallaan |
-| 9:27,8 | FF6 | Takaisin ovella. Lasin valo näyttää kirkkaimmalta, ikään kuin joku olisi tulossa. | Kasvot kirkastuvat, hän suoristautuu ja pitää hymyn valmiina oveen päin. | puolikuva, taas askeleen lähempänä |
-| 9:29,0 | A46 | Ovi pysyy kiinni. Lasin takana mikään ei liiku. | Hymy jähmettyy, hän vilkaisee kahvaa. | lähikuva kasvoista |
+| 9:09,2 | FF5 | **Talo halki: vasemmalla hän odottaa sinisessä yössä oven takana, oikealla lämmin huone, jossa lyhdyt palavat, laseja puolillaan, tuolit vedettyinä taakse, seinäkello vähän vaille kaksitoista. Ei ketään.** | Pieni hahmo oven takana; nostaa kätensä ja koputtaa. | liukuu seinän läpi sisään ja pysähtyy laajaan |
+| 9:13,2 | kaari_2_e | Sama kuva. Kolme kutsua peräkkäin; joka kerralla lasit pöydällä värähtävät, mutta mikään muu ei liiku. | Koputtaa, odottaa, koputtaa taas. | hidas liuku tyhjää pöytää pitkin oikealle |
+| 9:22,4 | kaari_3 | **Liuku jatkuu takaseinän läpi: takaranta, nuotio, rakettiteline, penkillä höyryäviä mukeja ja lumella monen ihmisen varjot. Yksikään varjo ei käänny.** | Hän on nyt kaukana vasemmalla, talon toisella puolella. | laaja, paikallaan |
+| 9:27,8 | FF6 | Takaisin ovella. Valoviiva oven raossa näyttää kirkkaimmalta, ikään kuin joku olisi tulossa. | Kasvot kirkastuvat, hän suoristautuu ja pitää hymyn valmiina oveen päin. | puolikuva, taas askeleen lähempänä |
+| 9:29,0 | A46 | Ovi pysyy kiinni. | Hymy jähmettyy, hän vilkaisee kahvaa. | lähikuva kasvoista |
 | 9:29,8 | kaari_tummuu | **Kukaan ei tule. Ulkotulen liekki painuu matalaksi. Seuraavat kolme koputusta ovat hitaat.** | Hymy sammuu vähitellen orvoksi. Hartiat laskevat, käsi jää ovelle koputuksen jälkeen. | pysyy kasvoissa |
 | 9:33,0 | FF7 | Räystäältä putoaa lumikasa portaalle hänen viereensä. | Suru. Pää kääntyy järvelle vasemmalle, sinne mistä hän tuli. | puolikuva, järven pimeys vasemmalla |
-| 9:35,3 | kaari_4 | Hän yrittää vielä kerran. Kolme ripeää koputusta, lasi helisee karmissaan. | Katse takaisin oveen, päätös. Leuka ylös, jää odottamaan hengitystä pidättäen. | puolikuva |
-| 9:38,7 | vaisto | **Korva ovea vasten. Kolme hyvin hiljaista koputusta sormenpäällä. Huuru huurruttaa lasia.** | Silmät kiinni, kämmen puuta vasten. Kuuntelee. Suu hiukan auki. | hyvin läheltä: korva, käsi, lasi |
+| 9:35,3 | kaari_4 | Hän yrittää vielä kerran. Kolme ripeää koputusta, ovi kumahtaa. | Katse takaisin oveen, päätös. Leuka ylös, jää odottamaan hengitystä pidättäen. | puolikuva |
+| 9:38,7 | vaisto | **Korva ovea vasten. Kolme hyvin hiljaista koputusta sormenpäällä. Huuru leviää ovilautaan.** | Silmät kiinni, kämmen puuta vasten. Kuuntelee. Suu hiukan auki. | lähikuva: korva, käsi, ovi |
 | 9:41,0 / 9:41,2 / 9:41,2 | kutsu_yksin / sf21 / A47 | Viimeiset kolme koputusta. Jokaisella sormet ovat tiukemmin koukussa. Kuudestoista jää nyrkkiin. | Silmät aukeavat. Orpo vaihtuu uhmaksi, nyrkki puristuu ja jää ovea vasten. | lähikuva nyrkistä, sitten silmistä |
 
 Vaikein kohta: 16 samanlaista kutsua. Ratkaisu: voima, käden muoto, odotus ja kuvakoko muuttuvat, ja kahdesti koputus nähdään tai kuullaan muualta.
 
 **14 · Ovi (9:44,2–10:17,5)**
 *Tunne:* loukatusta uhmasta raivoon ja siitä hämmennykseen; sen näkee nyrkeistä, olkapäästä, huudosta ja käsistä, jotka jäävät roikkumaan.
-*Kamera:* alkaa ulkona sivulta, siirtyy sisään katsomaan ovea ja pysyy siellä, kun ovi antaa periksi.
+*Kamera:* aina sivulta, ovi kuvan keskellä: vasemmalla hän ja yö, oikealla lämmin tupa. Pysyy sisällä, kun ovi antaa periksi.
 *Valo:* ulkona sinistä ja ulkotulet; 10:04,7 kattolyhtyjen lämmin valo valaisee koko hänet ja jää, kunnes tuuli sammuttaa liekit.
 *Kalevala:* –
 
@@ -354,22 +354,22 @@ Vaikein kohta: 16 samanlaista kutsua. Ratkaisu: voima, käden muoto, odotus ja k
 |---|---|---|---|---|
 | 9:44,2 / 9:44,2 | FF8 / sf22 | **Nyrkit hakkaavat ovea vuorotellen. Koko ovi tärisee, räystäältä valuu lunta yhtenä vyörynä.** | Raivo. Kyynärpäät koukussa, koko ylävartalo lyönnin takana. | puolikuva sivulta, ovi ja karmi näkyvissä |
 | 9:45,1 | A48 | Ulkotulen liekki huojuu lyöntien tahdissa. Karmin maaliin aukeaa ensimmäinen halkeama. | Huutaa ovelle, huuru purkautuu suusta. Lyönnit tihenevät. | lähikuva kasvoista ja nyrkeistä |
-| 9:49,2 | FF9 | Sisältä: ovi pullistuu, lasit helisevät pöydällä. | Lasin takana hänen varjonsa lyö. | leikkaus sisään, ovi keskellä, matalalta |
-| 9:53,2 | nousu_kirkas | **Lukon puolelta karmista repeää pitkä säle. Raosta työntyy lunta ja ulkotulen välke.** | Raosta näkyy toinen silmä ja märkä tukka. Raivo, hampaat yhdessä. | hidas liuku kohti rakoa |
-| 9:58,2 / 10:00,0 | juoksu_huipulle / huippu_h | Rako jää auki, ovi on vinossa. Hänen varjonsa väistyy lasista: hän peräytyy. | Raosta näkyy, kun hän vetää syvään henkeä ja laskee olkapään. | paikallaan sisällä |
-| 10:04,5 | FF10 | Varjo kasvaa lasissa, olkapää osuu. | Koko paino ovea vasten, pää alhaalla. | sisältä, ovi täyttää kuvan |
-| 10:04,7 / 10:04,7 / 10:04,7 | lautanen_4 / lau4 / A49 | **Yläsarana repeytyy irti. Raskas ovi kaatuu sisään ja jää lattialle. Lämmin valo valaisee hänet.** | Seisoo aukossa rinta kohoillen, nyrkit yhä koholla. Ei kaadu oven mukana. | sisältä, koko oviaukko, liikkumaton |
+| 9:49,2 | FF9 | Ovi keskellä kuvaa: jokainen isku taivuttaa sitä sisäänpäin, ja lasit helisevät pöydällä. | Vasemmalla hän hakkaa, oikealla tyhjä huone. | leikkaus: ovi keskellä, matalalta |
+| 9:53,2 | nousu_kirkas | **Karmista repeää pitkä säle, ovi raottuu yläreunasta. Raosta työntyy lunta sisään ja lämmin valo ulos hänen kasvoilleen.** | Valo osuu kasvoihin: raivo, hampaat yhdessä. | hidas liuku kohti rakoa |
+| 9:58,2 / 10:00,0 | juoksu_huipulle / huippu_h | Rako jää auki, ovi on vinossa. Hän peräytyy kuistin reunalle. | Vetää syvään henkeä ja laskee olkapään. | paikallaan, ovi oikealla, hän vasemmalla |
+| 10:04,5 | FF10 | Hän syöksyy, olkapää osuu oveen. | Koko paino ovea vasten, pää alhaalla. | sama kuva |
+| 10:04,7 / 10:04,7 / 10:04,7 | lautanen_4 / lau4 / A49 | **Yläsarana repeytyy irti. Raskas ovi kaatuu sisään ja jää lattialle. Lämmin valo valaisee hänet.** | Seisoo aukossa rinta kohoillen, nyrkit yhä koholla. Ei kaadu oven mukana. | sama sivukuva, ovi kaatuu oikealle |
 | 10:05,0 | pauhu | Tuuli työntää lunta lattialle ja pöydälle. Katossa roikkuvat myrskylyhdyt heiluvat, ja varjot kulkevat seinillä. Tuolit tyhjät. | Nyrkit aukeavat hitaasti, kädet laskevat. Raivo liukuu ihmetykseksi, katse kiertää huonetta. | hidas liuku kohti kasvoja |
 | 10:14,8 / 10:14,9 | katko / pud4 | **Tuuli sammuttaa lyhtyjen liekit. Jäljelle jää sininen oviaukko, hänen hahmonsa ja laskeutuva lumi.** | Jähmettyy kynnykselle suu auki, yksi huuru nousee. Tyhjä. | pysähtyy paikalleen |
 
-Vaikein kohta: oven rikkoutumisen paino. Ratkaisu: ovella on kolme selvää tilaa (ehjä, raollaan ja vinossa, kaatunut), se kaatuu kiihtyen eikä pomppaa, ja olkapään osuma nähdään sisältä.
+Vaikein kohta: oven rikkoutumisen paino. Ratkaisu: ovella on kolme selvää tilaa (ehjä, raollaan ja vinossa, kaatunut), se kaatuu kiihtyen eikä pomppaa, ja koko teko näkyy yhdessä sivukuvassa ilman leikkausta.
 
 **15 · Viimeinen minuutti (10:17,5–11:12,8)**
-*Tunne:* tyhjästä ihmetyksen kautta suruun; sen näkee siitä, että nyrkit aukeavat, hartiat laskevat ja käsi pysähtyy kesken. *Kamera:* yksi hidas liuku eteen, ovelta kohti pöydän päätä. *Valo:* vain kuu, joka tulee avoimesta oviaukosta ja etuikkunasta. *Kalevala:* seinällä naulassa kantele, jota kukaan ei soita.
+*Tunne:* tyhjästä ihmetyksen kautta suruun; sen näkee siitä, että nyrkit aukeavat, hartiat laskevat ja käsi pysähtyy kesken. *Kamera:* yksi hidas liuku eteen, ovelta kohti pöydän päätä. *Valo:* vain kuu, joka tulee avoimesta oviaukosta ja takaikkunasta. *Kalevala:* seinällä naulassa kantele, jota kukaan ei soita.
 
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
-| 10:17,5 | A50 | **Pimeä tupa: vain seinäkellon heiluri liikkuu, yksi lyönti jokaisella näppäyksellä** | tyhjä; seisoo ovensuussa, nyrkit kiinni, huuru kulkee | laaja, hän selin oviaukossa |
+| 10:17,5 | A50 | **Pimeä tupa: vain seinäkellon heiluri liikkuu, yksi lyönti jokaisella näppäyksellä** | tyhjä; seisoo ovensuussa, nyrkit kiinni, huuru kulkee | laaja sivulta: hän oviaukossa vasemmalla, huone oikealla |
 | 10:17,7 | syke_viulut | Lumi leijuu ovesta lattialle ja asettuu | hengitys tasaantuu vähitellen | liuku alkaa |
 | 10:20,6 | syke_linja | Pimeydestä erottuu katettu pöytä: lautasia, puolityhjiä laseja, tuoleja vedettyinä taakse | silmät siristyvät, pää kääntyy hitaasti | hänen katseensa, pöydän toinen pää rajattu pois |
 | 10:28,1 | syke_keski | Naulakot oven vieressä erottuvat: kaikki koukut ovat tyhjiä, alla märkiä kengänjälkiä | ihmetys alkaa; nyrkit löystyvät | lähikuva kasvoista, sitten koukut |
@@ -384,16 +384,16 @@ Vaikein kohta: oven rikkoutumisen paino. Ratkaisu: ovella on kolme selvää tila
 Vaikein kohta: että varattu paikka luetaan ilman tekstiä. Muilla paikoilla on selvät käytön jäljet, tämä on ainoa puhdas, ja oma palanut tikku vierellä todistaa yhteyden.
 
 **16 · Keskiyö (11:12,8–12:05,0)**
-*Tunne:* surusta ymmärrykseen, huutoon ja raskaaseen hiljaisuuteen; sen näkee katseesta rantaan, huudosta ja selästä, joka painuu. *Kamera:* yksi taaksepäin vetäytyvä liuku tuvasta pihan poikki portille. *Valo:* rakettien punainen talon takaa, F-duurissa vihreä. *Kalevala:* –
+*Tunne:* surusta ymmärrykseen, huutoon ja raskaaseen hiljaisuuteen; sen näkee katseesta rantaan, huudosta ja selästä, joka painuu. *Kamera:* sivulta: tuvasta takaikkunalle, sitten hänen mukanaan vasemmalle pihan poikki portille. *Valo:* rakettien punainen talon takaa, F-duurissa vihreä. *Kalevala:* –
 
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
-| 11:12,8 | A53 | **Suuri punainen raketti nousee takaikkunan takana aivan läheltä ja värjää tuvan** | pää nousee, silmät suuriksi | hän etualalla, takaikkuna takana |
+| 11:12,8 | A53 | **Suuri punainen raketti nousee talon takaa oikealta; sen valo tulee takaikkunasta ja värjää tuvan** | pää nousee, silmät suuriksi | sivulta: hän keskellä, takaikkuna oikealla |
 | 11:15,5 / 11:16,6 / 11:17,4 | A54 / A55 / A56 | Pieni matala raketti, sitten korkein ja leveä, sitten pieni; valo liikkuu pöydän yli | nousee polvilta pöytään tukeutuen | hänen mukanaan ylös |
-| 11:19,2 / 11:19,8 / 11:20,2 | A57 / A58 / A59 | **Ikkunasta näkyy ranta: raketit lähtevät telineestä, tulien rivi ja jäljet vievät sinne, ja nuotion valossa on monta varjoa** | ihmetys; kämmen ikkunaruutua vasten | ikkunan läpi rantaan |
+| 11:19,2 / 11:19,8 / 11:20,2 | A57 / A58 / A59 | **Hän on takaikkunalla. Seinän toisella puolella näkyy ranta: raketit lähtevät telineestä, tulien rivi ja jäljet vievät sinne, ja nuotion valossa on monta varjoa** | ihmetys; kämmen ruutua vasten | sivulta: takaseinä keskellä, hän vasemmalla, ranta oikealla |
 | 11:21,9 / 11:23,6 / 11:25,2 | A60 / A61 / A62 | Kolme rakettia, kukin edellistä matalampi; valo vaihtuu hänen kasvoillaan | ymmärrys: ihmetys murenee suruksi, silmät sulkeutuvat | lähikuva kasvoista punaisessa valossa |
-| 11:27,8 | FF12 | **Hän hoipertelee etuovesta ulos, poispäin rannasta** | suru, suu auki; olkapää osuu ovenpieleen | ulkoa, liuku taakse alkaa |
-| 11:29,4 | kooda_huokaukset | Pieniä raketteja tiheään katon takana, lumi välkkyy punaisena | askeleet epätasaiset, pää käsiin | edellä taaksepäin |
+| 11:27,8 | FF12 | **Hän hoipertelee etuovesta ulos, poispäin rannasta** | suru, suu auki; olkapää osuu ovenpieleen | kuisti sivulta, hän tulee vasemmalle |
+| 11:29,4 | kooda_huokaukset | Pieniä raketteja tiheään katon takana, lumi välkkyy punaisena | askeleet epätasaiset, pää käsiin | liukuu hänen mukanaan vasemmalle |
 | 11:35,3 / 11:36,5 | A63 / kooda_2 | **Hän huutaa pihalla, ja yläpuolella aukeavat suurimmat raketit** | huuto: suu ammollaan, nyrkit, huuru purkautuu | lähikuva, sitten laaja |
 | 11:38,7 / 11:39,6 / 11:40,4 | A64 / A65 / A66 | Kolme askelta vasemmalle, kolme eri korkuista rakettia; jokaisesta jää syvä jälki | suu sulkeutuu, uupumus; raskaat askeleet | sivulta, jalat ja jäljet |
 | 11:44,3 / 11:47,5 / 11:48,3 | A67 / A68 / A69 | Raketit talon takana, hänen varjonsa venyy lumessa kohti porttia | pää alhaalla, kädet roikkuvat | laaja, talo takana |
@@ -402,7 +402,7 @@ Vaikein kohta: että varattu paikka luetaan ilman tekstiä. Muilla paikoilla on 
 | 12:00,2 | pud5 | Valo sammuu, savu ajautuu katon yli, ulkotulet jäävät | orpo; seisoo liikkumatta | paikallaan |
 | 12:00,3 | suuri_tauko | Tyhjästä oviaukosta näkyy lunta, joka ajautuu pöydän päälle | pää kääntyy hitaasti ovea kohti | hänen olkansa yli ovelle |
 
-Vaikein kohta: ymmärtäminen yhdellä ikkunakuvalla. Sama ranta on nähty kahdesti (7:52 ja 9:22), joten katsoja tunnistaa sen heti.
+Vaikein kohta: ymmärtäminen yhdellä kuvalla. Sama ranta on nähty kahdesti (7:52 ja 9:22), joten katsoja tunnistaa sen heti.
 
 **17 · Kynnys (12:05,0–12:54,2)**
 *Tunne:* häpeästä ja surusta hiljaiseen tekoon, joka ei ratkaise mitään; sen näkee varovaisista käsistä ja suusta, joka ei hymyile. *Kamera:* lähikuvat käsistä, sitten yksi pitkä liuku taaksepäin alun maisemaan. *Valo:* kuu savun hälvetessä, pienet ulkotulet lämpiminä pisteinä. *Kalevala:* Otava taivaalla, kuten harjulla.
@@ -410,15 +410,15 @@ Vaikein kohta: ymmärtäminen yhdellä ikkunakuvalla. Sama ranta on nähty kahde
 | Aika | Ankkuri | Kuvassa | Kasvot ja keho | Kamera |
 |---|---|---|---|---|
 | 12:05,1 | A72 | **Hän nostaa kaatuneen oven lattialta kahdella kädellä** | suru; polvet joustavat, liike hidas ja varova | leikkaus ovelle, puolikuva |
-| 12:08,8 / 12:10,6 | A73 / pud6 | Ovi nousee pystyyn, ja siltä valahtaa lumi | pysähtyy, hengittää, katsoo vielä sisään lautasta | sisään hänen ohitseen |
-| 12:15,6 | A74 | **Hän sovittaa oven karmiin; se jää hieman vinoon, rako auki** | keskittynyt päätös, huulet yhdessä | ulkoa, ovi ja selkä |
+| 12:08,8 / 12:10,6 | A73 / pud6 | Ovi nousee pystyyn, ja siltä valahtaa lumi | pysähtyy, hengittää, katsoo vielä sisään lautasta | sama sivukuva |
+| 12:15,6 | A74 | **Hän sovittaa oven karmiin; se jää hieman vinoon, rako auki** | keskittynyt päätös, huulet yhdessä | sivulta: hän kuistilla, ovi pystyssä |
 | 12:19,6 | A75 | **Hän painaa kahvaa. Salpa liukuu sisään kevyesti: ovi ei ollut lukossa** | käsi jää kahvalle; ihmetys liukuu suruksi | lähikuva kahvasta ja salvasta |
 | 12:25,8 | A76 | **Hän painaa kämmenen ovea vasten ja pitää sen siinä** | suru pehmenee uupumukseksi, silmät kiinni | lähikuva kädestä ja kasvoista |
 | 12:29,6 | loppuhuokaus_3 | Käsi liukuu alas, ovi pysyy | huokaisee, istuutuu hitaasti kynnykselle | puolikuva |
 | 12:34,0 | A77 | **Hän istuu kynnyksellä ja laulaa hiljaa laulunsa alun** | laulava suu, katse järvelle, kädet polvilla | liuku taaksepäin alkaa |
 | 12:37,1 | loppu_nappays_1 | Yksi hiutale putoaa portin ulkotulen ohi | laulaa, huuru nousee | portti tulee kuvaan |
 | 12:40,9 | loppu_nappays_2 | Toinen hiutale; valtava pimeä järvi avautuu, ja jäällä näkyy hänen oma jälkijononsa | ääni vaimenee, suu vielä auki | koko järvi avautuu |
-| 12:44,3 | A78 | **Alun maisema toisesta päästä: nyt talo ja pieni hahmo kynnyksellä ovat lähellä, ja taivaanranta, josta hän tuli, on aivan pimeä** | suu sulkeutuu; istuu liikkumatta | liuku hidastuu |
+| 12:44,3 | A78 | **Sama valtava järvi kuin alussa, mutta toisesta päästä: oikealla talo ja pieni hahmo kynnyksellä, vasemmalla taivaanranta, josta hän tuli, aivan pimeänä** | suu sulkeutuu; istuu liikkumatta | liuku hidastuu |
 | 12:45,4 | viimeinen | Savun rippeet, Otava, ulkotulet; kukaan ei tule kuvaan | pieni huurupilvi, ei muuta | pysähtynyt kuva loppuun |
 
 Vaikein kohta: oven nosto ja sovitus. Lattialta nousu näytetään käsistä, ja karmiin asettuminen leikataan suoraan ulkoa nähtyyn, jo melkein paikallaan olevaan oveen.
@@ -471,11 +471,11 @@ Matka on yli 20 kilometriä: laituri erämaajärvellä → harjutie korkealla j�
 | **suo** | 8 | kuu, kuura ja pitkospuut avoimella suolla | 08a 4:47 · 08b 5:02 |
 | **vaara** | 9 | laelta näkyvät valot, sitten täysi tuisku | 09a 5:30 · 09b 6:04 · 09c 6:23 |
 | **sula** | 10 | musta vesi, tähdet ja joutsenet | 10a 6:31 · 10b 6:39 · 10c 7:08 |
-| **portti** | 11, 12, 16, 17 loppu | juoksu kuutamojäällä, portti ja talo, piha rakettien valossa | 11a 7:30 · 12 8:10 · 16b 11:36 · 16c 11:50 · 17b 12:46 |
-| **talo** | 13–17 | **talo halki kuin näyttämö: vasemmalla yö ja portaat, keskellä ovi sivusta, oikealla lämmin tyhjä tupa** | 13a 8:58 · 13b 9:10 · 14a 9:46 · 14b 10:05 · 15 10:37 · 16a 11:20 · 17a 12:26 |
-| **ranta** | 11, 13 | järvi ylhäältä; takaranta, nuotio ja ihmisten varjot | 11b 7:53 · 13c 9:23 |
+| **selka** (järvenselkä) | 11, 12 alku | juoksu kuutamojäällä, valot kasvavat taloksi; portti ja talo suoraan edestä kuten puhelimessa | 11a 7:30 · 11b 7:41 · 12a 8:10 |
+| **ilmakuva** | 11 | järvi, talo ja takaranta ylhäältä raketin valossa | 11c 7:53 |
+| **talo** | 12–17 | **yksi pitkä poikkileikkaus vasemmalta oikealle: järvi, portti, piha, kuisti, ovi, tupa, takaseinä, takaranta** | 12b 8:32 · 12c 8:44 · 13a 8:58 · 13b 9:11 · 13c 9:24 · 14a 9:46 · 14b 10:05 · 15 10:37 · 16a 11:20 · 16b 11:36 · 16c 11:50 · 17a 12:26 · 17b 12:46 |
 
-**Miksi talo halki:** Kullervo on aina sivukuvassa, joten koputus, hakkaaminen, oven kaatuminen ja oven nosto näyttävät oikeilta. Lisäksi katsoja näkee samassa kuvassa hänet oven takana ja tyhjän huoneen: erehdys on selvä ilman selitystä.
+**Miksi talo halki:** Kullervo on aina sivukuvassa, joten koputus, hakkaaminen, oven kaatuminen ja oven nosto näyttävät oikeilta. Portti, ovi, tupa ja takaranta ovat aina samassa järjestyksessä vasemmalta oikealle, sekä ilmakuvassa että talossa. Siksi erehdys on selvä: hän on vasemmalla, muut oikealla, tyhjä talo välissä.
 
 ## 9. Seuraavaksi
-Koekuvat joka paikasta Nikolle. Kun ne on hyväksytty, tehdään ensimmäinen liikkuva pätkä.
+Speksit rakentajille: `docs/speksit.md` (jokaisesta rivistä, mitä rakentajan pitää pystyä toteuttamaan). Sitten koekuvat joka paikasta Nikolle. Kun ne on hyväksytty, tehdään ensimmäinen liikkuva pätkä.

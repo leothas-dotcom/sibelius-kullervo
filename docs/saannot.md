@@ -102,6 +102,8 @@ Kohtaus on valmis vasta, kun kaikki viisi porrasta on läpäisty, ja jokainen ko
 Rinnakkain työn alla enintään kaksi kohtausta. Commit vain, kun koko kohtaus on läpäissyt portin.
 
 ## F. Rakentajan ohje: Uudenvuodenilta, koekuvavaihe (22.12.2026)
+0. **Käsikirjoitus → speksi → rakentaminen** (Niko 22.12.2026). Rakentaja lukee kohtauksensa käsikirjoituksesta ja speksistä (`docs/speksit.md`) ja sanoo ennen koodia, mitkä rivit hän pystyy toteuttamaan. Jokainen kuva käy läpi järkevyystarkastuksen (`speksit.md` luku 0 kohta 4).
+   Käytä ensin vanhoja hyväksyttyjä piirroksia. Älä piirrä omia käsiä. Ei soikioita varjoina: `varjot()` tekee varjon esineen muodosta.
 1. **Mitä tehdään:** yksi kuvauspaikka = yksi tiedosto `visual/paikat/<nimi>.js`, joka vie taulukon `kuvat = [{ id, t, nimi, f: (S, t, tr) => ({ maailma, kam }) }]`. Kuvat ja ajat: `docs/kasikirjoitus.md` luku 8. Vain pysäytyskuvia, ei vielä liikettä.
 2. **Millä:** `visual/ilta.js` (yhteinen: valot, taivas, Otava, kuu, raketit, talot, kuuset, männyt, maa, tulet, Kullervo, huuru, jäljet) ja `visual/teot.js` (Kullervon teot). Malli: `visual/paikat/laituri.js`. Moottori: `visual/pino.js` (tasot eri syvyyksillä). Näihin ei kosketa; puute kerrotaan raportissa.
 3. **Koordinaatit:** metrejä, x oikealle, y ylös, z syvyyteen; Kullervo 1,8 m, hänen tasonsa z = 0. Näkyvä korkeus etäisyydellä d on 0,74 · d (f = 0,37). Suurempi z piirretään ensin; `laikka` (varjo, valo, jäljet) tarvitsee z:n, joka on pienempi kuin maan z mutta suurempi kuin kaiken maan päällä olevan.

@@ -4,6 +4,7 @@
   graafi.py hae sana sana     solmut, joissa kaikki sanat esiintyvät (sananalku riittää), ja niiden naapurit
   graafi.py solmu ID          solmu, suhteet molempiin suuntiin ja lähteen teksti (Nikon sanat lokista)
   graafi.py aika m:ss         mitä soi, mikä kohtaus on menossa ja mitatut cuet lähellä
+  graafi.py speksit           kattavatko rakentajien speksit jokaisen käsikirjoituksen rivin
   graafi.py portti [tiedosto] käsikirjoituksen tarkistus: ajat, tiheys, cuet, kielletyt sanat, muistilista
   graafi.py tarkista          graafin eheys: suhteet, lähteet ja aikajanan aukot
 """
@@ -248,6 +249,32 @@ def portti(solmut, args):
             print("  [ ] " + rivi(s))
 
 
+def speksit(solmut, _):
+    """Kattaako docs/speksit.md jokaisen käsikirjoituksen rivin: kuvat peräkkäin ilman aukkoja, joka rivin aika jonkin kuvan sisällä."""
+    s = lambda x: int(x.split(':')[0]) * 60 + float(x.split(':')[1].replace(',', '.'))
+    kasi, spek, nyt, viat = {}, {}, None, 0
+    for r in open('docs/kasikirjoitus.md', encoding='utf-8').read().split('\n'):
+        m = re.match(r'\*\*(\d+) · .*\((\S+?)–(\S+?)\)\*\*', r)
+        if m: nyt = int(m[1]); kasi[nyt] = [s(m[2]), s(m[3]), []]; continue
+        if r.startswith('## 5'): nyt = None
+        m = re.match(r'\| (\d+:\d\d,\d)', r)
+        if m and nyt: kasi[nyt][2] += [s(x) for x in re.findall(r'\d+:\d\d,\d', r.split('|')[1])]
+    for r in open('docs/speksit.md', encoding='utf-8').read().split('\n'):
+        m = re.match(r'### K(\d+) ', r)
+        if m: nyt = int(m[1]); spek[nyt] = []; continue
+        m = re.match(r'\| ([A-Z]) \| (\d+:\d\d,\d)–(\d+:\d\d,\d) \|', r)
+        if m: spek[nyt].append((m[1], s(m[2]), s(m[3])))
+    for n, (a, b, rivit) in kasi.items():
+        k = spek.get(n, []); v = []
+        if not k: v.append('ei speksiä')
+        else:
+            if abs(k[0][1] - a) > 0.05 or abs(k[-1][2] - b) > 0.05: v.append(f'rajat eivät täsmää ({mmss(k[0][1])}–{mmss(k[-1][2])}, käsikirjoitus {mmss(a)}–{mmss(b)})')
+            v += [f'aukko tai päällekkäisyys kuvien {x[0]} ja {y[0]} välissä' for x, y in zip(k, k[1:]) if abs(x[2] - y[1]) > 0.05]
+            v += [f'rivi {mmss(x)} ei ole missään kuvassa' for x in rivit if not any(q[1] - 0.05 <= x < q[2] + 0.05 for q in k)]
+        viat += len(v); print(f'K{n:<2} {len(rivit):3} riviä, {len(k)} kuvaa', '· ' + ' · '.join(v) if v else '· kunnossa')
+    print('VIKOJA', viat)
+
+
 def tarkista(solmut, _):
     v = []
     for s in solmut.values():
@@ -275,7 +302,7 @@ def tarkista(solmut, _):
 
 
 if __name__ == "__main__":
-    komennot = dict(ydin=ydin, hae=hae, solmu=solmu, aika=aika, portti=portti, tarkista=tarkista)
+    komennot = dict(ydin=ydin, hae=hae, solmu=solmu, aika=aika, portti=portti, tarkista=tarkista, speksit=speksit)
     a = sys.argv[1:] or ["ydin"]
     if a[0] not in komennot or (a[0] in ("hae", "solmu", "aika") and len(a) < 2):
         sys.exit(__doc__)
