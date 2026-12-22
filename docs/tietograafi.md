@@ -100,6 +100,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | K11 | hylätty | Käsikirjoitus v11 (ihmisen rooli silloin ja nyt, röykkiö, sulka ja kivi): väärä tulkinta, ei juonta. | johtuu:L2 | tuotanto.md#Sulla on väärä tulkinta tuosta asiasta |
 | K12 | hylätty | Käsikirjoitus v12 "Kuvajainen": peilikuva ystävänä, vedenpinta musiikkina. Ei päämäärää, kohtaukset eivät liittyneet toisiinsa. | johtuu:V23 | tuotanto.md#Mistä sä nyt keksit sille jonkun ystävän |
 | K13 | hylätty | Käsikirjoitus v13 "Kullervo etsii kotiaan": puhelimen näyttämä koti ja joutsen. Lisähahmoja (joutsenet, poika ruudulla), ja juoni kirjoitettiin ennen kuin tiedettiin tarkasti, mitä soi. | johtuu:E14, johtuu:W9 | tuotanto.md#hän ei aja joutsenen poikasen |
+| K14 | avoin | **Ehdotus v14 "Saari" (odottaa Nikoa):** häneltä viedään paikka, eikä ole ketään, jolle suuttua; hän haluaa saarelle, josta kukaan ei voi ajaa häntä pois; pääsee sinne, mutta rikkoo jokaisen tien takaisin. | johtuu:V23, johtuu:V24, johtuu:L2, johtuu:K10, koskee:H0 | kasikirjoitus.md#Perusidea yhdellä lauseella |
 | K9 | ydin | Miksi aiemmat kaatuivat, yhteinen syy: konsepti oli esine tai ilme, ei teko; tai se kuvasi maailmaa eikä häntä. Hyvä konsepti on jotain, mitä hän TEKEE, ja se muuttuu joka kohtauksessa. | koskee:K1, koskee:K3, koskee:K5 | tuotanto.md#mikä meni pieleen |
 
 ## Kullervon luonne
@@ -186,7 +187,7 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 ## Tiedostot
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa ovat lähtökohdat ja järjestys. | koskee:K13, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
+| F1 | ydin | `docs/kasikirjoitus.md`: **ei voimassa olevaa versiota.** Tiedostossa on ehdotus v14 "Saari": perusidea ja kaari ankkureina. | koskee:K14, koskee:W9 | kasikirjoitus.md#ei voimassa olevaa versiota |
 | F2 | ydin | `docs/kuunteluopas.md`: **vain se, mitä kuuluu**; 76 palaa, 223 ankkuria, ei sekunteja eikä kuvaa. Ajat `annotations/ajat_kullervo1.json`, luettava versio ajoilla `runs/opas/kuunteluopas_kullervo1.md`. | koskee:M10, koskee:V26 | kuunteluopas.md#Tässä on vain se, mitä kuulija kuulee |
 | F9 | voimassa | Teemakirja (Niko hyväksyi 6.12.): mitä kukin teema merkitsee Kullervolle. Vanhan oppaan luku 7; kuvan vastineet kuuluvat hylättyyn elokuvaan. | koskee:H0, koskee:M1 | hylatyt/kuunteluopas_v1.md#Teemakirja |
 | F3 | ydin | `docs/visuaalinen_tyyli.md`: v7 (luonnos). Luku 3 valo ja väri kohtauksittain, luku 4 säännöt musiikin iskuille, luku 5 elävät maisemat. | koskee:I1, koskee:V18 | visuaalinen_tyyli.md#versio 7 |
@@ -199,5 +200,5 @@ Ei voimassa olevaa käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätää
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Juoni: rakennetaan valmiin kuunteluoppaan päälle. | koskee:F1, koskee:W9 | kasikirjoitus.md#Juoni rakennetaan vasta |
+| A1 | avoin | Hyväksyykö Niko perusidean "Saari"? Sen jälkeen kohtaukset kirjoitetaan auki oppaan ankkureilla. | koskee:F1, koskee:K14 | kasikirjoitus.md#odottaa Nikon vastausta |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |
