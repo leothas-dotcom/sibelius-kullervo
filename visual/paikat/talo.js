@@ -12,7 +12,7 @@ export const kutsuAika = (k) => aika('patarumpukutsu') + k * (aika('lapimurto') 
 
 // ================================================================ RANTA (x 13–24): nuotio, juhlijoiden siluetit ja heidän varjonsa lumella, penkki ja mukit, rakettiteline
 export function takaranta(T, t) { const el = T.ranta ?? 1; if (el < 0.01) return []; const out = [], F = [16.6, 2.6], lep = 0.88 + 0.08 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13.1);
-  out.push({ l: 'kehra', x: F[0], y: 1.1, z: F[1], jz: 3.2, r: 4.6, v: [1.0 * lep, 0.50 * lep, 0.17 * lep, 0.50 * el], pot: 3.0 }, { l: 'laikka', z: 99, x: F[0], pz: 0.2, w: 15, d: 9, v: [1.0, 0.55, 0.22, 0.55 * lep * el], pot: 1.5, lisa: 0.8 }, I.liekki('n1', F[0] - 0.2, 0.55, F[1], 1.9, t, el), I.liekki('n2', F[0] + 0.45, 0.45, F[1] + 0.02, 1.5, t + 3.1, el));
+  out.push({ l: 'kehra', x: F[0], y: 1.1, z: F[1], jz: 3.2, r: 4.6, v: [1.0 * lep, 0.50 * lep, 0.17 * lep, 0.50 * el], pot: 3.0 }, { l: 'laikka', z: 99, x: F[0], pz: 0.2, w: 15, d: 9, v: [1.0, 0.55, 0.22, 0.55 * lep * el], pot: 1.5, lisa: 0.8 }, ...I.nuotio(F[0], 0, F[1], el, t, { koko: 1.25 }));
   // juhlijat: kuusi mustaa siluettia puolikaaressa nuotion ääressä; varjo alkaa jaloista ja osoittaa nuotiosta poispäin (sama kuva kaadettuna)
   const H = [[14.5, 2.2, 1.72, 0], [15.15, 1.45, 1.60, 1], [15.95, 1.05, 1.82, 2], [17.2, 1.0, 1.55, 0], [17.9, 1.6, 1.85, 1], [18.8, 2.3, 1.66, 2]]; H.forEach(([x, z, h, m], i) => { const q = I.juhlija('talo' + i, x, z, { h, m, suunta: x < F[0] ? 1 : -1, alfa: el }), d = Math.hypot(x - F[0], z - F[1]), L = 1.95 + 0.12 * Math.sin(t * 0.5 + i), huoj = 0.05 * Math.sin(t * (0.8 + 0.13 * i) + i * 2.2); out.push({ l: 'heitto', kuva: q.kuva, x, y: 0, w: q.w, h: q.h, pz: z, z: 98, maa: 0, suunta: [(x - F[0]) / d * L + huoj, (z - F[1]) / d * L], v: [0.05, 0.05, 0.18, 0.80 * el * lep], peh: [0.8, 0.7, 0.06] }, q); });
   // penkki ja höyryävät mukit
@@ -57,7 +57,7 @@ function jaljetR(K, T, n) {
     const omat_ = [], raja = n.raja ?? Math.min(n.x, 1290);
     for (let k = -16; ; k++) { const x = -180 + k * SYKLI / 2 + 6; if (x > raja - 12) break; omat_.push({ x, puoli: k & 1, u: clamp((raja - 12 - x) / 14, 0, 1) }); }
     piirraJaljet(c, [{ askeleet: omat_ }], T, K);
-    for (let j = 0; j < 4; j++) { c.save(); c.translate(0, -5 + 9 * j); piirraJaljet(c, [{ askeleet: Array.from({ length: 24 }, (_, i) => ({ x: 1446 + i * 37 + 11 * j + 14 * hash1(i * 7 + j), puoli: (i + j) & 1, u: 1 })) }], T, K); c.restore(); }
+    piirraJaljet(c, [{ polku: true, x0: 1425, x1: 2400, siemen: 5 }], T, K);   // monien kulkijoiden polku portailta oikealle
     if (n.jaljet) piirraJaljet(c, n.jaljet, T, K);
   });
 }
@@ -125,6 +125,7 @@ const kortti = teeKortti({
       kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, talot: R_TALOT, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, liekki: t, savu: 0.3 * t, tuuli: 0.3,
       lumisade: { t, tuuli: 0.3 }, ovet: { T4: ovi_ }, oviValo: { T4: n.oviValo || 0 }, oviHeilu: { T4: n.heilu || 0 }, raystas: n.raystas || [],
       punainen: n.punainen || 0, vihrea: n.vihrea || 0,
+      oviVino: { T4: smooth(0.2, 0.9, ovi_) }, yo: n.yo ?? 1, etupenkka: 0, irtolumi: 1, pehmeaValo: 1, pieniHoyry: 1, jalkaKoko: 0.62,
       verho: { alfa: 0.002, etu: 0 },   // näkymätön verho: piippujen savu piirtyy pehmeänä huntuna eikä kovina kiekkoina
     };
     const taso0 = K.taso;
