@@ -96,6 +96,11 @@ void main(){
   float h = maaY(q), e = 0.05; vN = normalize(vec3(h - maaY(q + vec2(e,0)), e, h - maaY(q + vec2(0,e))));
   vP = vec3(q.x, h, q.y); gl_Position = proj(vP);
 }`;
+// nelio: kuva mielivaltaisessa nelikulmiossa (sivuseinä, kaatuva ovi, katon lape): kulmat p00, p10, p01, p11 (u vaaka, v pysty)
+const NELIO_V = V3 + PROJ + `
+uniform vec3 uKul[4]; uniform vec3 uNor; out vec2 vU; out vec3 vP; out vec3 vN;
+void main(){ int sol = gl_VertexID / 6, k = gl_VertexID % 6; ivec2 c = ivec2(sol % 10, sol / 10); ivec2 o2 = k == 0 ? ivec2(0,0) : k == 1 || k == 3 ? ivec2(1,0) : k == 2 || k == 5 ? ivec2(0,1) : ivec2(1,1);
+  vU = vec2(c + o2) / 10.0; vP = mix(mix(uKul[0], uKul[1], vU.x), mix(uKul[2], uKul[3], vU.x), vU.y); vN = uNor; gl_Position = proj(vP); }`;
 const MAA_F = V3 + GLSL_KIRJASTO.replace(/float px1080[\s\S]*?vec4 yli/, 'vec4 yli') + VALO + `
 uniform sampler2D uT; uniform vec2 uTk; uniform vec3 uKam; uniform vec2 uKoh; uniform float uHpx, uT0;
 uniform vec4 uSavy; uniform float uKaus, uTimantti, uSumuK, uJaa; uniform vec3 uKausV;
@@ -312,7 +317,7 @@ function alustaGL(g) {
   if (gl === g && P) return;
   gl = g; vao = gl.createVertexArray(); aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   P = { kuva: ohj(KUVA_V, KUVA_F, 'kuva'), maa: ohj(MAA_V, MAA_F, 'maa'), taivas: ohj(KOKO_V, TAIVAS_F, 'taivas'), kehra: ohj(KUVA_V, KEHRA_F, 'kehra'), laikka: ohj(LAIKKA_V, KEHRA_F, 'laikka'),
-    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi'), sirp: ohj(SIRP_V, SIRP_F, 'sirpale'), heitto: ohj(HEITTO_V, HEITTO_F, 'heitto'), leima: ohj(LAIKKA_V, LEIMA_F, 'leima') };
+    hiut: ohj(HIUT_V, HIUT_F, 'hiutaleet'), kuula: ohj(KUULA_V, KUULA_F, 'kuula'), linssi: ohj(KOKO_V, LINSSI_F, 'linssi'), sirp: ohj(SIRP_V, SIRP_F, 'sirpale'), heitto: ohj(HEITTO_V, HEITTO_F, 'heitto'), leima: ohj(LAIKKA_V, LEIMA_F, 'leima'), nelio: ohj(NELIO_V, MAA_F, 'nelio') };
 }
 function kohde(taso) {
   let r = RTt[taso]; if (r && r.w === W && r.h === H) return r;
@@ -424,6 +429,9 @@ function piirraTaso(q, m, kam, mk, syv) {
   } else if (q.l === 'kehra') {
     if (!(q.v[3] > 0.001)) return; const o = P.kehra; gl.useProgram(o.p); kameraU(o, kam); const rx = q.r, ry = q.ry ?? q.r; aseta(o, 'uRect', [q.x - rx, q.y - ry, q.x + rx, q.y + ry]); aseta(o, 'uZ', q.z); aseta(o, 'uKier', q.kier || 0); aseta(o, 'uKesk', [q.x, q.y]); aseta(o, 'uHeil', [0, 0]);
     aseta(o, 'uVari', q.v); aseta(o, 'uPot', q.pot ?? 2); aseta(o, 'uLisa', q.lisa ?? 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  } else if (q.l === 'nelio') {   // {p: [[x,y,z] x 4], n: normaali, kuva, savy, alfa, valo}
+    const k = q.kuva, o = P.nelio; if (!k || (q.alfa ?? 1) < 0.004) return; gl.useProgram(o.p); kameraU(o, kam); valoU(o, q.valo || v); aseta(o, 'uKul', q.p.flat()); aseta(o, 'uNor', q.n || [0, 1, 0]); tex0(o, 'uT', k.tex); aseta(o, 'uTk', [k.w, k.h]); const s = q.savy || [1, 1, 1]; aseta(o, 'uSavy', [s[0], s[1], s[2], q.alfa ?? 1]);
+    aseta(o, 'uKaus', 0); aseta(o, 'uKausV', [0, 0, 0]); aseta(o, 'uTimantti', 0); aseta(o, 'uSumuK', q.sumuK ?? 0); gl.drawArrays(gl.TRIANGLES, 0, 600);
   } else if (q.l === 'leima') {   // kuva maassa kierrettynä: x, pz keskikohta, w (pituus kulkusuuntaan), d (leveys), kier
     if ((q.alfa ?? 1) < 0.004) return; const o = P.leima; gl.useProgram(o.p); kameraU(o, kam); aseta(o, 'uMk', q.mk || mk); aseta(o, 'uRect', [q.x, q.pz, q.w, q.d]); aseta(o, 'uKier', q.kier || 0); tex0(o, 'uT', q.kuva.tex); aseta(o, 'uTk', [q.kuva.w, q.kuva.h]); aseta(o, 'uVari', [...(q.vari || [1, 1, 1]), q.alfa ?? 1]); gl.drawArrays(gl.TRIANGLES, 0, 216);
   } else if (q.l === 'heitto') {

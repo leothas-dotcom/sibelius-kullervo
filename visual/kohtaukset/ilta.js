@@ -6,7 +6,7 @@
 import { piirraPino } from '../pino.js';
 import { lataaAjat, aika } from '../ilta.js';
 export const id = 'ilta';
-export const PAIKAT = ['laituri', 'harju', 'korpi', 'suo', 'vaara', 'sula', 'selka', 'ilmakuva', 'talo'];
+export const PAIKAT = ['laituri', 'harju', 'pyora', 'korpi', 'suo', 'vaara', 'sula', 'selka', 'ilmakuva', 'talo'];
 let K = null;
 const hetki = (a) => (a === 'alku' ? 0 : Array.isArray(a) ? aika(a[0]) + a[1] : aika(a));
 export async function alusta() {
