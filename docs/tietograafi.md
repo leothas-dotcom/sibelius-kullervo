@@ -189,6 +189,7 @@ Koko projektin muisti yhtenä verkkona (Niko 22.12.2026). Yksi rivi = yksi tieto
 | W12 | ydin | **Nyt (Niko): koekuvat jokaisesta kohtauksesta ja kuvauspaikasta, ei vielä koe-elokuvaa.** Käsikirjoituksen teot pitää ehtiä tehdä, tunnelman pitää sopia ja käsien ja kasvojen rigin pitää pystyä siihen. | koskee:K19, koskee:R1, koskee:R2 | tuotanto.md#Ei tehdä vielä mitään koeelokuvaa |
 | W13 | ydin | **Käsikirjoitus ajaa buildereita (Niko):** ensin käsikirjoitus, sitten speksi jokaisesta kohtauksesta (`docs/speksit.md`), vasta sitten rakentaminen. | koskee:W12, koskee:F1 | tuotanto.md#käsikirjoituksenhan pitäisi nyt ajaa niitä buildereita |
 | W14 | ydin | **Järkevyysanalyysi jokaiselle kuvalle (Niko):** mikä esine on, millä se seisoo, perspektiivi, mikä peittää minkä, varjot esineen muotoisina, jäljet loogisia, kädet vain rigistä. Vanhoja hyväksyttyjä piirroksia ei piirretä uudestaan. | koskee:W12, koskee:R2 | tuotanto.md#järkevyysanalyysin jotenkin kaikille kuville |
+| W15 | ydin | **Nyt (Niko 22.12. ilta): koko elokuva itsenäisesti loppuun, ei kysymyksiä Nikolle.** Kohtaus on valmis, kun tarkastus löytää nolla vikaa. Joka kuvasta kysytään Nikon äänellä: miksi tämä on tässä, tekisikö oikea ihminen näin, onko tämä mahdollista. Siirtymät: `docs/speksit.md` luku 4. | koskee:W13, koskee:W14, koskee:K19 | tuotanto.md#itsenäistä työskentelyä, kunnes koko leffa on valmis |
 | W1 | ydin | **Järjestys:** graafi ja omat tiedostot → perusidea yhdellä lauseella Nikolle → käsikirjoitus koko ajalle → tuottajan päätös → Niko → koepätkä → kohtaukset → kriitikko vertaa kuvaa käsikirjoitukseen. | koskee:V4 | tuotanto.md#TYÖSKENTELYTAPOJEN |
 | W9 | ydin | **Nyt: ensin kuunteluopas valmiiksi. Sitten luetaan säännöt, tyyliohje ja taustatutkimus. Vasta sen jälkeen juoni**, ja perusidea Nikolle ennen aukikirjoitusta. | koskee:F2, koskee:F1, koskee:W1 | tuotanto.md#kun sä tiedät, mitä siellä soi |
 | W2 | ydin | Ennen kuin käsikirjoitus näytetään Nikolle: `graafi.py portti` ja tuottajan oma lukeminen. | johtuu:K7, koskee:F4 | saannot.md#Laatuportti |
@@ -221,5 +222,5 @@ Ei hyväksyttyä käsikirjoitusta (22.12.2026). Kohtaussolmut S0… lisätään,
 ## Avoinna
 | id | tila | tieto | suhteet | lähde |
 |---|---|---| --- |---|
-| A1 | avoin | Hyväksyykö Niko koekuvat joka paikasta, ja saavatko muut näkyä rannalla varjoina? Sen jälkeen ensimmäinen liikkuva pätkä. | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
+| A1 | avoin | Katsooko Niko valmiin elokuvan ja mitä hän siitä sanoo? Tuottajan päätös, joka odottaa hänen kantaansa: muut näkyvät rannalla vain varjoina. | koskee:F1, koskee:K19 | kasikirjoitus.md#Seuraavaksi |
 | A2 | avoin | Seuraavaksi koepätkä, jossa testataan iskujen säännöt ja määrät ennen kohtausten rakentamista. | koskee:I5, koskee:W1 | visuaalinen_tyyli.md#ensimmäisestä koepätkästä |

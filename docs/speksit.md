@@ -16,7 +16,9 @@
    - Kädet: vain hahmon oma rigi. Kohtaus ei piirrä omia käsiä. Näkyykö ote esineestä, ja onko käsi luonnollinen?
    - Leikkautuuko mikään kuva-alueensa reunaan?
    - Näkeekö kuvasta heti, mitä tapahtuu ja miksi?
-   Yksikin "ei" tarkoittaa korjausta. Tarkastuksen tekee rakentaja, sitten tuore kriitikko, sitten tuottaja.
+   - **Nikon ääni, kysy joka kuvasta:** Miksi tämä esine on juuri tässä? Tekisikö oikea ihminen näin? (Puhelinta ei jätetä lumeen, se on penkillä. Laiturilla istutaan penkillä, ei reunan ulkopuolella jalat jäällä. Talvella veneet ovat rannalla ylösalaisin, eivät jäässä.) Onko tämä mahdollista? Mitä juuri tätä ennen tapahtui, ja mitä seuraavaksi?
+   - **Jatkuvuus edelliseen ja seuraavaan kuvaan:** sama vuorokaudenaika, sama valon suunta, sama asu ja lumi hänessä, sama kulkusuunta, samat esineet samassa tilassa (rikki mennyt pysyy rikki), väri vaihtuu vähitellen, ja leikkaukselle on syy.
+   Yksikin "ei" tarkoittaa korjausta. **Kohtaus on valmis vasta, kun tuore kriitikko löytää nolla vikaa** (Niko 22.12.2026: "mikään asia ei saa mennä läpi"). Tarkastuksen tekee rakentaja, sitten tuore kriitikko, sitten tuottaja.
 
 ## 1. Matkan kartta (sama kaikille)
 | Kohtaus | Kello | Missä | Matkaa jäljellä | Miltä määränpää näyttää |
@@ -55,13 +57,13 @@
 ### K1 · Laiturin nokassa · paikka `laituri`
 | Kuva | Aika | Rakentajan pitää pystyä näyttämään | Kullervo | Kamera |
 |---|---|---|---|---|
-| A | 0:00,0–0:16,1 | koko järvi: laituri, pyörä tolppaa vasten, jäätynyt vene, saaret, harju, aurinko, valorivi; alkuteksti ja sen häipyminen; lumi liukuu jään yli oikealle | istuu laiturin reunalla jalat jäällä, `laulaa`-pohja suu kiinni, huuru | laaja 2,5 s paikallaan, sitten yksi 10 s liuku laituria pitkin kokokuvaan |
-| B | 0:16,1–0:20,0 | puhelin lankuilla: pimeä → kutsun kuva syttyy → valo leviää lumiselle lankulle | ei kuvassa | lähikuva yläviistosta, valorivi epäterävänä samassa kuvassa |
+| A | 0:00,0–0:16,1 | koko järvi: laituri, sen nokassa penkki, pyörä tolppaa vasten, saaret, harju, aurinko, valorivi; alkuteksti ja sen häipyminen; lumi liukuu jään yli oikealle | istuu penkillä jalat kannella, kasvot kohti valoja, `laulaa`-pohja suu kiinni, huuru | laaja 2,5 s paikallaan, sitten yksi 10 s liuku laituria pitkin kokokuvaan |
+| B | 0:16,1–0:20,0 | puhelin penkillä termospulloa vasten: pimeä → kutsun kuva syttyy → valo leviää penkin laudalle | ei kuvassa | lähikuva penkin tasalta, valorivi epäterävänä samassa kuvassa |
 | C | 0:20,0–0:26,2 | puhelimen valo kasvoilla: päällä → pois → päällä | istuu puhelin kädessä (`kortti` istuen) → nurin polvelle (`kadetPolvilla`) → takaisin | puolikuva, valorivi hänen katseensa suunnassa |
-| D | 0:26,2–0:30,4 | pieni mies ja valtava järvi | nousee 2 s, sitten selin (`selin`) | laaja takaa |
+| D | 0:26,2–0:30,4 | pieni mies ja valtava järvi | nousee penkiltä 2 s, katsoo valoja sivusta (selkäasento ei toimi: kaulaliina puuttuu) | laaja |
 
 **Tila:** `teksti` · `puhelin` pimeä/kutsu · `puhelinvalo` kasvoilla · `tuulilumi` · `valot` tuike · `aurinko` laskee hitaasti koko kohtauksen.
-**On jo:** laituri, jää, harju, saaret, aurinko, pyörä, puhelimen kuva. **Puuttuu:** jäätynyt vene (`palikka('vene')` jään tasalla, airo poikki sen vieressä), tuulilumi, teksti.
+**On jo:** laituri, jää, harju, saaret, aurinko, pyörä, puhelimen kuva, teksti. **Puuttuu:** penkki, termospullo, tuulilumi, liike.
 **Hyväksytään, kun:** valorivin huomaa kolmessa sekunnissa, ja se on selvästi kaukana · on talvi ensi silmäyksellä · puhelimen talo tunnistetaan taloksi, johon on juhlakutsu.
 
 ### K2 · Lähtö · paikat `laituri` (sivulta) ja `harju`
@@ -69,7 +71,7 @@
 |---|---|---|---|---|
 | A | 0:30,4–0:40,3 | laituri sivulta, ranta oikealla, harju takana | tarttuu pyörään, taluttaa, hidastaa, pysähtyy, kääntyy katsomaan taakse | sivulta mukana, pysähtyy hänen kanssaan |
 | B | 0:40,3–0:41,1 | hän ja pyörä läheltä, valot edessä | henkeä, paino eteen (`talutus` + etukeno) | puolikuva |
-| C | 0:41,1–0:47,4 | lankku ehjä → notkuu → poikki (pää nousee, tikut, lumi pöllähtää); pala jää siihen | jalka lankulla, horjahdus, vilkaisu, juoksujalkaa rannalle ja harjulle | jalka ja lankku, sitten sivulta mukana |
+| C | 0:41,1–0:47,4 | lankku ehjä → notkuu → poikki (tikut, lumi pöllähtää), jää rikki; ranta oikealla ja siellä ylösalaisin käännetty vene lumen alla | jalka lankulla, horjahdus, vilkaisu, juoksujalkaa rannalle ja harjulle | jalka ja lankku, sitten sivulta mukana |
 | D | 0:47,4–1:06,0 | harjutie: männyt monessa syvyydessä vilahtavat vauhdin mukaan, lumipöly takarenkaasta, notko ja nousu, järvi aukeaa; pieni kultainen raketti valojen yllä | pyöräily kiihtyy, `irti` 0 → 1, nauru | sivulta, vauhti sama kuin hänen; kauimpana 1:01,0 |
 | E | 1:06,0–1:11,6 | raketin kipinä sammuu, valorivi yhtä pieni | kädet takaisin tankoon, hymy pienenee | sama, hidastuu |
 
@@ -284,7 +286,29 @@
 **On jo:** `oviNosto`, `kammenOveen`, laulu. **Puuttuu:** ovi, jota kädet oikeasti pitävät; järvi talon vasemmalla puolella samalla tasolla kuin laiturikuvassa.
 **Hyväksytään, kun:** loppukuva muistuttaa alkukuvaa niin selvästi, että katsoja vertaa niitä · hän ei hymyile · mitään ei ratkea.
 
-## 4. Rakentajat ja järjestys
+## 4. Jatkuvuus: siirtymät kohtauksesta toiseen
+| Raja | Edellisen viimeinen kuva | Seuraavan ensimmäinen kuva | Mikä jatkuu | Väri ja valo |
+|---|---|---|---|---|
+| 1→2 0:30,4 | hän seisoo ja katsoo valoja | tarttuu pyörään samalla laiturilla | paikka, asu, suunta oikealle | sama rusko, aurinko vähän matalammalla |
+| 2 C→D 0:47,4 | juoksee pyörän kanssa harjulle | polkee jo harjutiellä | liikkeen suunta ja vauhti; sama harju, joka näkyi laiturilta | rusko 0,1 → 0,45 kohti sinistä 1:11 mennessä |
+| 2→3 1:11,6 | vauhti hidastuu | sama kuva jatkuu | ei leikkausta | 0,45 → 1 sininen 1:41 mennessä |
+| 3→4 1:59,8 | taluttaa vasemmalle | sama kuva: tempaisee pyörän ympäri | ei leikkausta | sininen hetki |
+| 4→5 2:45,5 | käsi irtoaa satulasta | sama mänty, hän sen edessä | pyörä on rikki ja nojaa samaan mäntyyn samassa asennossa | sininen → yö 0,3 |
+| 5→6 3:10,6 | tikku sammuu | sama paikka ilman valoa | sammunut tikku kädessä | yö 0,5; ainoa lämmin valo katoaa |
+| 6→7 3:53,4 | astuu metsään keila edellä | sama keila metsässä | lamppu, suunta | yö; ainoa valo keila |
+| 7→8 4:30,7 | katsoo taakse metsän reunassa | astuu metsästä suolle | lamppu, omat jäljet | kuu tulee esiin: yö → kuu |
+| 8→9 5:03,1 | jalka vedessä | vetää jalan vedestä | märkä jalka, katkennut lankku | pilvi peitti kuun jo 4:56; kuu → pilvinen |
+| 9→10 6:28,1 | lumen peittämä kumpu, valkoinen | sama kumara hahmo, tuisku lakkaa | asento ja lumi hänen päällään | valkoinen → kuutamo kerralla (lautanen) |
+| 10→11 7:17,8 | perääntyy sulan reunalta | juoksee sulasta poispäin jäällä | kuu, sula takana, kuura takissa | sama kuutamo |
+| 11→12 8:08,3 | hidastaa kävelyyn portin luona | portti edestä | huuru, puuskutus | kuu + tulten lämmin valo |
+| 12→13 8:54,2 | nousee portaat | seisoo ovella | kuisti, tulet | sama |
+| 13→14 9:44,2 | nyrkki ovea vasten | hakkaa samaa ovea | ei leikkausta kulmasta | sama |
+| 14→15 10:17,5 | sininen aukko, lyhdyt sammuneet | sama tupa | ovi lattialla, lumi lattialla | vain kuu |
+| 15→16 11:12,8 | kellotaulu | punainen valo ikkunasta | polvillaan paikan vieressä | sininen → punainen kerralla |
+| 16→17 12:05,0 | katsoo tyhjää aukkoa portilta | nostaa ovea | ovi on yhä siinä, mihin kaatui | savu, kuu palaa |
+| loppu 12:54 | kynnys, järvi, jäljet | – | sama järvi kuin alussa, toisesta päästä | sama sommitelma kuin 0:04, yöllä |
+
+## 5. Rakentajat ja järjestys
 | Vaihe | Rakentaja | Paikka ja kohtaukset | Tarvitsee ensin |
 |---|---|---|---|
 | 1 | tuottaja | yhteiset osat (luku 2) ja `laituri` (K1, K2 alku, K6 E) | – |
