@@ -14,20 +14,24 @@ KEHO = JUURI / "build" / "elokuva" / "keho"
 LIIKE = JUURI / "build" / "elokuva" / "liike"
 VARTALO_N = 13380                       # base.obj: tämän jälkeen apugeometriaa (silmät, vaateapu, nivelet)
 
-# muodon painot: nuori mies, vahvat lihakset, vähän rasvaa
-MUOTO = {"caucasian-male-young": 1.0, "universal-male-young-maxmuscle-averageweight": 0.85, "universal-male-young-maxmuscle-minweight": 0.15,
-         "male-young-maxmuscle-averageweight-idealproportions": 0.7, "torso-vshape-incr": .45, "torso-scale-horiz-incr": .30, "torso-muscle-pectoral-incr": .25,
-         "torso-muscle-dorsi-incr": .5, "neck-scale-horiz-incr": .35, "neck-scale-depth-incr": .25,
-         # kasvot: leveä leuka, korkeat poskipäät, raskaat suorat kulmat, pitkä suora nenä
-         "head-rectangular": .45, "chin-width-incr": .35, "chin-prominent-incr": .35, "chin-bones-incr": .5, "chin-height-incr": .2,
-         "eyebrows-trans-forward": .55, "eyebrows-trans-down": .45, "eyebrows-angle-down": .25, "l-cheek-bones-incr": .6, "r-cheek-bones-incr": .6,
-         "l-cheek-volume-decr": .55, "r-cheek-volume-decr": .55, "nose-greek-incr": .35, "nose-scale-vert-incr": .3, "nose-width1-decr": .3}
+MUODOT = {
+    # aikuinen: nuori väkevä mies; leveä leuka, korkeat poskipäät, raskaat suorat kulmat, pitkä suora nenä
+    "aikuinen": {"caucasian-male-young": 1.0, "universal-male-young-maxmuscle-averageweight": 0.80, "universal-male-young-maxmuscle-minweight": 0.15,
+                 "male-young-maxmuscle-averageweight-idealproportions": 0.6, "torso-vshape-incr": .35, "torso-scale-horiz-incr": .25,
+                 "torso-muscle-dorsi-incr": .3, "neck-scale-horiz-incr": .30, "neck-scale-depth-incr": .2,
+                 "head-rectangular": .35, "chin-width-incr": .25, "chin-prominent-incr": .25, "chin-bones-incr": .4, "chin-height-incr": .1,
+                 "eyebrows-trans-forward": .45, "eyebrows-trans-down": .35, "eyebrows-angle-down": .15, "l-cheek-bones-incr": .5, "r-cheek-bones-incr": .5,
+                 "l-cheek-volume-decr": .30, "r-cheek-volume-decr": .30, "nose-greek-incr": .3, "nose-scale-vert-incr": .2, "nose-width1-decr": .25},
+    # lapsi: sama poika noin seitsemänvuotiaana
+    "lapsi": {"caucasian-male-child": .62, "caucasian-male-baby": .38, "universal-male-child-averagemuscle-averageweight": .30, "universal-male-child-averagemuscle-minweight": .32,
+              "universal-male-baby-averagemuscle-averageweight": .22, "head-rectangular": .12, "eyebrows-trans-forward": .12},
+}
 
 
-def lue_keho():
-    f = KEHO / "keho.npz"
+def lue_keho(muoto="aikuinen"):
+    f = KEHO / f"keho_{muoto}.npz"
     if f.exists():
-        d = np.load(f, allow_pickle=True)
+        d = np.load(f, allow_pickle=False)
         return {k: d[k] for k in d.files}
     v, vt, tahot, tahot_uv, ryhma, nyky = [], [], [], [], [], ""
     for r in open(KEHO / "base.obj"):
@@ -43,7 +47,7 @@ def lue_keho():
             tahot_uv.append([int(a[1]) - 1 for a in o] + [-1] * (4 - len(o)))
             ryhma.append(nyky)
     v = np.array(v)
-    for nimi, p in MUOTO.items():
+    for nimi, p in MUODOT[muoto].items():
         for r in open(KEHO / f"{nimi}.target"):
             if r[0] == "#" or not r.strip():
                 continue
@@ -51,10 +55,69 @@ def lue_keho():
             v[int(a[0])] += p * np.array([float(q) for q in a[1:4]])
     v *= 0.1
     v[:, 1] -= v[:VARTALO_N, 1].min()
-    d = dict(v=v.astype(np.float32), vt=np.array(vt, np.float32), tahot=np.array(tahot, np.int32),
+    d = dict(v=v.astype(np.float64), vt=np.array(vt, np.float32), tahot=np.array(tahot, np.int32),
              tahot_uv=np.array(tahot_uv, np.int32), ryhma=np.array(ryhma))
     np.savez(f, **d)
     return d
+
+
+# ---------- vaatteet ----------
+
+def lue_vaate(kansio, v, painot):
+    """MakeHumanin vaate (.mhclo) tähän kehoon: kärjet, tahot, uv, luupainot [{luu: paino}], piilotettavat kehon kärjet ja kuvat."""
+    kansio = Path(kansio)
+    clo = next(kansio.glob("*.mhclo"))
+    obj, sk, V, piilo, tila = None, {}, [], set(), ""
+    for r in open(clo, encoding="utf8", errors="replace"):
+        a = r.split()
+        if not a or a[0].startswith("#"):
+            continue
+        if a[0] == "obj_file":
+            obj = a[1]
+        elif a[0] in ("x_scale", "y_scale", "z_scale"):
+            sk["xyz".index(a[0][0])] = (int(a[1]), int(a[2]), float(a[3]))
+        elif a[0] == "verts":
+            tila = "v"
+        elif a[0] == "delete_verts":
+            tila = "d"
+        elif a[0][0].isalpha():
+            continue                                    # muut otsikkorivit (material, tag, ...) voivat olla myös verts-rivin jälkeen
+        elif tila == "v":
+            V.append([float(x) for x in a])
+        elif tila == "d":
+            q = r.replace("-", " - ").split()
+            i = 0
+            while i < len(q):
+                if i + 2 < len(q) and q[i + 1] == "-":
+                    piilo.update(range(int(q[i]), int(q[i + 2]) + 1))
+                    i += 3
+                else:
+                    piilo.add(int(q[i]))
+                    i += 1
+    S = np.array([abs(v[sk[k][0], k] - v[sk[k][1], k]) * 10 / sk[k][2] if k in sk else 1.0 for k in range(3)])
+    I = np.array([[int(q[0]), int(q[1]), int(q[2])] if len(q) >= 9 else [int(q[0])] * 3 for q in V])
+    W = np.array([q[3:6] if len(q) >= 9 else [1, 0, 0] for q in V])
+    D = np.array([q[6:9] if len(q) >= 9 else [0, 0, 0] for q in V])
+    P = (v[I] * W[..., None]).sum(1) + D * S * .1
+    vt, F, FU = [], [], []
+    for r in open(kansio / obj, encoding="utf8", errors="replace"):
+        if r.startswith("vt "):
+            vt.append([float(x) for x in r.split()[1:3]])
+        elif r.startswith("f "):
+            o = [x.split("/") for x in r.split()[1:]]
+            F.append([int(x[0]) - 1 for x in o])
+            FU.append([int(x[1]) - 1 if len(x) > 1 and x[1] else 0 for x in o])
+    nimet = list(painot)
+    M = np.zeros((len(v), len(nimet)), np.float32)
+    for j, l in enumerate(nimet):
+        if painot[l]:
+            i, w = np.array(painot[l]).T
+            M[i.astype(int), j] = w
+    Wc = np.clip((M[I] * np.clip(W, 0, None)[..., None]).sum(1), 0, None)
+    j = np.argsort(-Wc, 1)[:, :5]
+    w = np.take_along_axis(Wc, j, 1)
+    w /= w.sum(1, keepdims=True) + 1e-9
+    return dict(v=P, F=F, FU=FU, vt=np.array(vt), j=j, w=w, nimet=nimet, piilo=piilo, kansio=kansio)
 
 
 def lue_luusto(v):
@@ -223,25 +286,30 @@ _LATTIA = {}
 
 def lattia(nimi, luut):
     """Kuinka paljon lantiota lasketaan, jotta liikkeen alin varvas on lattialla: mitataan kehon omista nivelistä siirron jälkeen."""
-    if nimi not in _LATTIA:
+    av = (nimi, round(float(luut["head"]["paa"][1]), 4))
+    if av not in _LATTIA:
         n = len(lue_bvh(nimi)["R"])
         G, H, _ = siirra(nimi, luut, np.arange(1, n - 1, max(1, n // 250)), lattialle=False)
         P = nivelet(luut, G, H)
         y = np.minimum(P["toe2-1.L"][:, 1] - luut["toe2-1.L"]["paa"][1], P["toe2-1.R"][:, 1] - luut["toe2-1.R"]["paa"][1])
-        _LATTIA[nimi] = float(np.percentile(y, 10))
-    return _LATTIA[nimi]
+        _LATTIA[av] = float(np.percentile(y, 10))
+    return _LATTIA[av]
+
+
+def taydenna(luut, G, n):
+    """Kaikkien luiden kierrot: ne, joille ei ole annettu kiertoa, seuraavat vanhempaansa. Ei muuta alkuperäistä G:tä."""
+    T = {}
+    for l, d in luut.items():
+        T[l] = G[l] if l in G else (T[d["vanh"]] if d["vanh"] else np.tile(np.eye(3), (n, 1, 1)))
+    return T
 
 
 def nivelet(luut, G, lantio):
     """Nivelten paikat kierroista: {luu: P[n, 3]}. lantio = juuren paikka."""
-    P, n = {}, len(lantio)
+    P, T = {}, taydenna(luut, G, len(lantio))
     for l, d in luut.items():
-        if d["vanh"] is None:
-            P[l] = lantio.copy()
-        else:
-            q = d["vanh"]
-            P[l] = P[q] + np.einsum("nij,j->ni", G.setdefault(l, G[q]) * 0 + G[q], d["paa"] - luut[q]["paa"])
-        G.setdefault(l, G[d["vanh"]] if d["vanh"] else np.tile(np.eye(3), (n, 1, 1)))
+        q = d["vanh"]
+        P[l] = lantio.copy() if q is None else P[q] + np.einsum("nij,j->ni", T[q], d["paa"] - luut[q]["paa"])
     return P
 
 
@@ -265,9 +333,11 @@ def askeleet(nimi):
 
 
 if __name__ == "__main__":
-    k = lue_keho()
-    luut, painot = lue_luusto(k["v"])
-    print("pituus", k["v"][:VARTALO_N, 1].max(), "luita", len(luut))
+    for m in MUODOT:
+        k = lue_keho(m)
+        luut, painot = lue_luusto(k["v"])
+        print(m, "pituus", k["v"][:VARTALO_N, 1].max(), "luita", len(luut))
+        lue_vaate(JUURI / "build/elokuva/vaate/shirts02_ccby/clothes/elvs_hooded_sweat_jacket1", k["v"], painot)
     print(sorted(set(re.sub(r"[-_].*", "", g) for g in k["ryhma"])))
     print([l for l in luut if not re.search(r"(finger|toe|oculi|oris|levator|tongue|jaw|eye|temporalis|orbicularis|risorius|metacarpal|special|breast)", l)])
     G, H, _ = siirra("05_02", luut, np.arange(1, 1000, 100))

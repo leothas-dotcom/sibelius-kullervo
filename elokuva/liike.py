@@ -1,0 +1,382 @@
+"""Liike musiikkiin: oikea tallennettu liike suoristetaan, venytetään musiikin iskuille, jalat lukitaan maahan ja käsi ohjataan kohteeseen.
+
+Esitys = yhden otoksen liike keholle: G {luu: kierrot (n, 3, 3)}, L lantion paikka (n, 3), kehon akseleissa (y ylös, z eteen, metrejä).
+"""
+import numpy as np
+
+import keho as K
+
+
+def pchip(x, y, xq):
+    """Monotoninen sileä käyrä pisteiden läpi (Fritsch–Carlson); jatkuu suoraan päiden yli."""
+    x, y, xq = np.asarray(x, float), np.asarray(y, float), np.asarray(xq, float)
+    if len(x) == 1:
+        return y[0] + (xq - x[0])
+    h, d = np.diff(x), np.diff(y) / np.diff(x)
+    m = np.empty(len(x))
+    m[0], m[-1] = d[0], d[-1]
+    for i in range(1, len(x) - 1):
+        if d[i - 1] * d[i] <= 0:
+            m[i] = 0
+        else:
+            a, b = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            m[i] = (a + b) / (a / d[i - 1] + b / d[i])
+    i = np.clip(np.searchsorted(x, xq) - 1, 0, len(h) - 1)
+    t = (xq - x[i]) / h[i]
+    r = (1 + 2 * t) * (1 - t) ** 2 * y[i] + t * (1 - t) ** 2 * h[i] * m[i] + t * t * (3 - 2 * t) * y[i + 1] + t * t * (t - 1) * h[i] * m[i + 1]
+    r = np.where(xq < x[0], y[0] + (xq - x[0]) * m[0], r)
+    return np.where(xq > x[-1], y[-1] + (xq - x[-1]) * m[-1], r)
+
+
+def gauss(x, s):
+    if s <= 0:
+        return x
+    n = int(3 * s) + 1
+    k = np.exp(-.5 * (np.arange(-n, n + 1) / s) ** 2)
+    k /= k.sum()
+    y = np.concatenate([np.repeat(x[:1], n, 0), x, np.repeat(x[-1:], n, 0)])
+    return np.apply_along_axis(lambda q: np.convolve(q, k, "valid"), 0, y) if x.ndim > 1 else np.convolve(y, k, "valid")
+
+
+def Ry(a):
+    c, s = np.cos(a), np.sin(a)
+    o, z = np.ones_like(c), np.zeros_like(c)
+    return np.stack([np.stack([c, z, s], -1), np.stack([z, o, z], -1), np.stack([-s, z, c], -1)], -2)
+
+
+def kierto_akselista(ax, a):
+    ax = ax / (np.linalg.norm(ax, axis=-1, keepdims=True) + 1e-12)
+    x, y, z = ax[..., 0], ax[..., 1], ax[..., 2]
+    o = np.zeros_like(x)
+    Kx = np.stack([np.stack([o, -z, y], -1), np.stack([z, o, -x], -1), np.stack([-y, x, o], -1)], -2)
+    s, c = np.sin(a)[..., None, None], np.cos(a)[..., None, None]
+    return np.eye(3) + s * Kx + (1 - c) * (Kx @ Kx)
+
+
+def suunta_kierto(a, b):
+    """Pienin kierto a -> b, vektoroituna (n, 3)."""
+    a = a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-12)
+    b = b / (np.linalg.norm(b, axis=-1, keepdims=True) + 1e-12)
+    v = np.cross(a, b)
+    s = np.linalg.norm(v, axis=-1)
+    return kierto_akselista(np.where(s[..., None] > 1e-9, v, np.array([1.0, 0, 0])), np.arctan2(s, (a * b).sum(-1)))
+
+
+class Esitys:
+    def __init__(self, luut, liike, kartta, t, suorista=0.0, suunta=0.0, paikka=(0, 0), nopeus=1.0, lattialle=True, lukitse=True, kierto_alku=None):
+        """liike: BVH:n nimi. kartta: [(musiikin s, liikkeen s), ...]. t: ruutujen musiikkiajat.
+        suorista > 0: kulkusuunnan hidas kääntyily poistetaan (tasoitus sekunteina), hän kulkee suoraan. suunta: kulkusuunta (0 = +z)."""
+        self.luut, self.t = luut, np.asarray(t, float)
+        tb = pchip([a for a, _ in kartta], [b for _, b in kartta], self.t)
+        self.tb = tb
+        r = tb * 120.0 + 1
+        G, L, _ = K.siirra(liike, luut, r, lattialle)
+        n = len(r)
+        b = K.lue_bvh(liike)
+        N = len(b["R"])
+        if suorista > 0 or kierto_alku is not None or True:
+            # suunta koko liikkeestä 30 kertaa sekunnissa
+            rr = np.arange(1, N - 1, 4.0)
+            Gk, Lk, _ = K.siirra(liike, luut, rr, lattialle)
+            e = Gk["spine05"] @ np.array([0, 0, 1.0])
+            v = np.gradient(gauss(Lk, 12), axis=0)
+            psi_e = np.unwrap(np.arctan2(e[:, 0], e[:, 2]))
+            if suorista > 0:
+                psi = gauss(psi_e, suorista * 30)
+                vl = np.stack([np.cos(psi) * v[:, 0] - np.sin(psi) * v[:, 2], np.sin(psi) * v[:, 0] + np.cos(psi) * v[:, 2]], 1)     # sivu, eteen
+                hieno = Lk - gauss(Lk, 12)
+                hl = np.stack([np.cos(psi) * hieno[:, 0] - np.sin(psi) * hieno[:, 2], np.sin(psi) * hieno[:, 0] + np.cos(psi) * hieno[:, 2]], 1)
+                rata = np.cumsum(vl, 0)
+                rata[:, 0] -= gauss(rata[:, 0], suorista * 30)
+                rata = rata + hl
+                kul = np.interp(r, rr, psi)
+                for l in G:
+                    G[l] = Ry(-kul) @ G[l]
+                L = np.stack([np.interp(r, rr, rata[:, 0]), L[:, 1], np.interp(r, rr, rata[:, 1])], 1)
+            else:
+                a0 = np.interp(r[0], rr, gauss(psi_e, 8)) if kierto_alku is None else kierto_alku
+                R0 = Ry(np.array(-a0))
+                for l in G:
+                    G[l] = R0 @ G[l]
+                L = L @ R0.T
+        L[:, 0] -= L[0, 0]
+        L[:, 2] -= L[0, 2]
+        S = Ry(np.array(suunta))
+        for l in G:
+            G[l] = S @ G[l]
+        self.L = L @ S.T + np.array([paikka[0], 0, paikka[1]])
+        self.G = G
+        self.n = n
+        if lukitse:
+            self.lukitse_jalat(liike)
+
+    # ----- nivelet ja IK -----
+    def P(self):
+        return K.nivelet(self.luut, self.G, self.L)
+
+    def _kaksi(self, a, b, c, ketju_a, ketju_b, ketju_c, kohde, w, napa=None):
+        """Kaksiluinen IK: a-b-c, kohde (n, 3), paino w (n,). ketju_*: luut, joita kierretään. Loppuosan (c) maailmankierto säilyy."""
+        P = self.P()
+        A, B, Cc = P[a], P[b], P[c]
+        T = Cc + (kohde - Cc) * w[:, None]
+        l1, l2 = np.linalg.norm(B - A, axis=1), np.linalg.norm(Cc - B, axis=1)
+        d = T - A
+        D = np.clip(np.linalg.norm(d, axis=1), 1e-3, (l1 + l2) * .999)
+        u = d / np.linalg.norm(d, axis=1, keepdims=True)
+        x = (l1 ** 2 - l2 ** 2 + D ** 2) / (2 * D)
+        h = np.sqrt(np.clip(l1 ** 2 - x ** 2, 0, None))
+        k = B - A if napa is None else (B - A) * (1 - w[:, None] * .85) + napa * w[:, None] * .85 * l1[:, None]
+        k = k - u * (k * u).sum(1, keepdims=True)
+        k /= np.linalg.norm(k, axis=1, keepdims=True) + 1e-9
+        B2 = A + u * x[:, None] + k * h[:, None]
+        R1 = suunta_kierto(B - A, B2 - A)
+        for l in ketju_a:
+            self.G[l] = R1 @ self.G[l]
+        R2 = suunta_kierto(np.einsum("nij,nj->ni", R1, Cc - B), A + u * D[:, None] - B2) @ R1
+        for l in ketju_b:
+            self.G[l] = R2 @ self.G[l]
+
+    def kasi(self, p, kohde, w, kyynar=None, kammen=None):
+        """Ranne kohteeseen (kehon akseleissa). kammen: (sormien suunta, kämmenen normaali) maailmassa, jos käden asento määrätään."""
+        w = np.broadcast_to(np.asarray(w, float), (self.n,)).copy()
+        kohde = np.broadcast_to(np.asarray(kohde, float), (self.n, 3))
+        napa = None if kyynar is None else np.broadcast_to(np.asarray(kyynar, float), (self.n, 3))
+        self._kaksi(f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [], kohde, w, napa)
+        if kammen is not None:
+            f, nn = (np.asarray(x, float) / np.linalg.norm(x) for x in kammen)
+            nn = nn - f * (nn @ f)
+            nn /= np.linalg.norm(nn)
+            j = self.luut
+            f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
+            s0 = j[f"finger2-1.{p}"]["paa"] - j[f"finger5-1.{p}"]["paa"]
+            f0 /= np.linalg.norm(f0)
+            n0 = np.cross(s0, f0) * (-1 if p == "L" else 1)          # kämmenen puoli
+            n0 /= np.linalg.norm(n0)
+            A0 = np.stack([f0, n0, np.cross(f0, n0)], 1)
+            A1 = np.stack([f, nn, np.cross(f, nn)], 1)
+            R = A1 @ A0.T
+            self._sekoita(f"wrist.{p}", R, w)
+            self._sekoita(f"lowerarm02.{p}", None, w, puoli=(f"lowerarm01.{p}", f"wrist.{p}", .5))
+
+    def _sekoita(self, l, R, w, puoli=None):
+        G = self.G[l]
+        if puoli:
+            a, b, t = puoli
+            R = self.G[a] * (1 - t) + self.G[b] * t
+        M = G * (1 - w[:, None, None]) + R * w[:, None, None]
+        U, _, V = np.linalg.svd(M)
+        self.G[l] = U @ V
+
+    def kaanna(self, luut_osuus, R):
+        """Lisää maailmankierto R (n, 3, 3) luille osuuksin {luu: osuus 0..1} (pää, niska, selkä)."""
+        for l, o in luut_osuus.items():
+            M = np.eye(3) * (1 - o) + R * o
+            U, _, V = np.linalg.svd(M)
+            if l in self.G:
+                self.G[l] = (U @ V) @ self.G[l]
+
+    def katso(self, kohde, w):
+        """Pää kääntyy kohti kohdetta (enintään noin 60 astetta), kaula mukana."""
+        w = np.broadcast_to(np.asarray(w, float), (self.n,))
+        P = self.P()
+        e = self.G["head"] @ np.array([0, 0, 1.0])
+        k = np.broadcast_to(np.asarray(kohde, float), (self.n, 3)) - P["head"] - np.array([0, .07, 0])
+        R = suunta_kierto(e, k)
+        a = np.arccos(np.clip((R.trace(axis1=1, axis2=2) - 1) / 2, -1, 1))
+        o = w * np.minimum(1, np.radians(62) / (a + 1e-6))
+        ax = np.stack([R[:, 2, 1] - R[:, 1, 2], R[:, 0, 2] - R[:, 2, 0], R[:, 1, 0] - R[:, 0, 1]], 1)
+        for l, q in (("neck01", .25), ("neck02", .45), ("neck03", .65), ("head", 1.0)):
+            self.G[l] = kierto_akselista(ax, a * o * q) @ self.G[l]
+
+    def katse(self, kohde, w=1.0):
+        """Silmät kohteeseen (enintään 32 astetta pään suunnasta)."""
+        w = np.broadcast_to(np.asarray(w, float), (self.n,))
+        P = self.P()
+        for p in "LR":
+            H = self.G["head"]
+            k = np.broadcast_to(np.asarray(kohde, float), (self.n, 3)) - P[f"eye.{p}"]
+            e = H @ np.array([0, 0, 1.0])
+            R = suunta_kierto(e, k)
+            a = np.arccos(np.clip((R.trace(axis1=1, axis2=2) - 1) / 2, -1, 1))
+            ax = np.stack([R[:, 2, 1] - R[:, 1, 2], R[:, 0, 2] - R[:, 2, 0], R[:, 1, 0] - R[:, 0, 1]], 1)
+            self.G[f"eye.{p}"] = kierto_akselista(ax, np.minimum(a, np.radians(32)) * w) @ H
+
+    def lukitse_jalat(self, liike):
+        """Tukijalan nilkka pysyy paikallaan: paikallaan olevat jaksot etsitään, nilkka keskiarvoon, polvi mukautuu."""
+        P = self.P()
+        fps = 1 / np.median(np.diff(self.t)) if self.n > 1 else 24
+        for p in "LR":
+            v = P[f"toe2-1.{p}"]
+            nil = P[f"foot.{p}"]
+            sp = np.linalg.norm(np.gradient(gauss(v, 1.0), axis=0), axis=1) * fps
+            vauhti = np.linalg.norm(np.gradient(gauss(self.L, 6), axis=0), axis=1) * fps
+            maassa = (sp < .12 + .42 * vauhti) & (v[:, 1] < self.luut[f"toe2-1.{p}"]["paa"][1] + .055)
+            koh = nil.copy()
+            w = np.zeros(self.n)
+            i = 0
+            while i < self.n:
+                if maassa[i]:
+                    j = i
+                    while j < self.n and maassa[j]:
+                        j += 1
+                    if j - i >= 3:
+                        # lukitaan varpaan tyvi: nilkka saa nousta kannan mukana
+                        ero = v[i:j] - np.median(v[i:j], 0)
+                        ero[:, 1] *= .6
+                        koh[i:j] = nil[i:j] - ero
+                        w[i:j] = 1
+                    i = j
+                else:
+                    i += 1
+            wk = np.clip(gauss(w, 1.6) * 1.0, 0, 1)
+            # siirtymissä korjaus häipyy pehmeästi: jatketaan lähimmän lukitun korjauksen vektoria
+            d = koh - nil
+            ix = np.flatnonzero(w > 0)
+            if len(ix) == 0:
+                continue
+            lahin = ix[np.abs(np.arange(self.n)[:, None] - ix[None]).argmin(1)]
+            d = gauss(d[lahin], 1.2) * wk[:, None]
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil + d, np.ones(self.n))
+
+    def sekoita_asentoon(self, toinen, w):
+        """Pehmeä siirtymä toiseen esitykseen (sama pituus): w 0 -> 1."""
+        w = np.asarray(w, float)
+        for l in self.G:
+            M = self.G[l] * (1 - w[:, None, None]) + toinen.G[l] * w[:, None, None]
+            U, _, V = np.linalg.svd(M)
+            self.G[l] = U @ V
+        self.L = self.L * (1 - w[:, None]) + toinen.L * w[:, None]
+
+
+def pehmea(t, a, b):
+    x = np.clip((np.asarray(t, float) - a) / (b - a), 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+_ASK = {}
+
+
+def askeleet(liike):
+    """Kannan osuma maahan (s), vuorojalat: nilkan etenemisen pysähdys, suodatettu."""
+    if liike in _ASK:
+        return _ASK[liike]
+    b = K.lue_bvh(liike)
+    ix = {k: i for i, k in enumerate(b["nimet"])}
+    fps = b["fps"]
+    out = []
+    H = gauss(b["P"][1:, 0].astype(float), 10)
+    for p, n in (("L", "LeftFoot"), ("R", "RightFoot")):
+        X = gauss(b["P"][1:, ix[n]].astype(float), 3)
+        v = np.linalg.norm(np.gradient(X[:, [0, 2]], axis=0), axis=1) * fps
+        ref = np.percentile(v, 92)
+        al = v < .30 * ref
+        i = 1
+        while i < len(v) - 12:
+            if al[i] and not al[i - 1] and al[i:i + 14].mean() > .9:
+                out.append((i / fps, p))
+                i += int(.35 * fps)
+            i += 1
+    _ASK[liike] = sorted(out)
+    return _ASK[liike]
+
+
+def _askelikko(liike, luut, askelia=4):
+    """Suorin ja itseään parhaiten toistava pätkä: [(virhe, i, ajat)], jossa ajat = askelia + 1 peräkkäistä kannan osumaa."""
+    a = askeleet(liike)
+    r = np.arange(1, len(K.lue_bvh(liike)["R"]) - 1, 2.0)
+    G, L, _ = K.siirra(liike, luut, r)
+    P = K.nivelet(luut, G, L)
+    e = G["spine05"] @ np.array([0, 0, 1.0])
+    psi = np.unwrap(np.arctan2(e[:, 0], e[:, 2]))
+    nim = ["foot.L", "foot.R", "lowerleg01.L", "lowerleg01.R", "wrist.L", "wrist.R", "lowerarm01.L", "lowerarm01.R", "head", "spine01"]
+    X = np.stack([np.einsum("nij,nj->ni", Ry(-psi), P[n] - P["root"]) for n in nim], 1)
+    out = []
+    for i in range(len(a) - askelia):
+        q = a[i:i + askelia + 1]
+        if any(q[j][1] == q[j + 1][1] for j in range(askelia)):
+            continue
+        t = np.array([x for x, _ in q])
+        if np.diff(t).max() > 1.6 * np.median(np.diff(t)):
+            continue
+        ia, ib = (np.searchsorted(r / 120, x) for x in (t[0], t[-1]))
+        if ib + 3 >= len(r):
+            continue
+        d = np.linalg.norm(X[ia] - X[ib], axis=1).mean() + np.linalg.norm((X[ia + 3] - X[ia]) - (X[ib + 3] - X[ib]), axis=1).mean() * 2
+        ka = np.abs(gauss(psi, 20)[ia:ib] - np.linspace(psi[ia], psi[ib], ib - ia)).max() + .55 * abs(psi[ib] - psi[ia])
+        mat = np.linalg.norm((L[ib] - L[ia])[[0, 2]])
+        out.append((d + .30 * ka + (.5 if mat < .45 * askelia else 0), i, t, mat))
+    return sorted(out, key=lambda x: x[0])
+
+
+class Kavely(Esitys):
+    """Loputon suora kävely tallenteen parhaasta neljän askeleen jaksosta. Kannat osuvat hetkiin iskut."""
+    N = 160
+
+    def __init__(self, luut, liike, iskut, t, suunta=0.0, paikka=(0, 0), askelia=4, pituus=1.0, siemen=1, vasen_ensin=False, kumara=.09):
+        self.luut, self.t = luut, np.asarray(t, float)
+        self.n = len(self.t)
+        self.virhe, _, ta, self.matka = _askelikko(liike, luut, askelia)[0]
+        # jakso tasavälisenä vaiheena: askel k on vaiheessa k / askelia
+        f = np.arange(self.N) / self.N
+        tb = pchip(np.arange(askelia + 1) / askelia, ta, np.append(f, 1.0))
+        G, L, _ = K.siirra(liike, luut, tb * 120 + 1)
+        e = G["spine05"] @ np.array([0, 0, 1.0])
+        psi = np.unwrap(np.arctan2(e[:, 0], e[:, 2]))
+        d = L[-1] - L[0]
+        kul = math_atan2(d[0], d[2])
+        kaa = psi[-1] - psi[0]
+        x = np.append(f, 1.0)
+        R = Ry(-(kul + kaa * (x - .5)))
+        y0 = L[0, 1]
+        L = np.einsum("nij,nj->ni", np.tile(Ry(np.array(-kul)), (len(x), 1, 1)), L - L[0])
+        for l in G:
+            g = R @ G[l]
+            # sauma kiinni: lopun ja alun ero jaetaan koko jaksolle
+            E = g[0] @ g[-1].T
+            v = np.array([E[2, 1] - E[1, 2], E[0, 2] - E[2, 0], E[1, 0] - E[0, 1]])
+            k = np.arctan2(np.linalg.norm(v), np.trace(E) - 1)
+            g = kierto_akselista(np.tile(v, (len(x), 1)), k * (x * x * (3 - 2 * x))) @ g if np.linalg.norm(v) > 1e-8 else g
+            G[l] = g
+        ete = L[:, 2]
+        D = ete[-1]
+        siv = L[:, 0] - x * L[-1, 0]
+        yy = y0 + L[:, 1] - x * (L[-1, 1] - L[0, 1])
+        # vaihe musiikista
+        k = pchip(iskut, np.arange(len(iskut), dtype=float), self.t) + (1 if vasen_ensin else 0)
+        ph = (k / askelia)
+        q, z = np.floor(ph), (ph - np.floor(ph)) * self.N
+        i0 = z.astype(int)
+        w = z - i0
+        def ota(A):
+            return A[i0] * (1 - w).reshape((-1,) + (1,) * (A.ndim - 1)) + A[i0 + 1] * w.reshape((-1,) + (1,) * (A.ndim - 1))
+        self.G = {}
+        for l in G:
+            U, _, V = np.linalg.svd(ota(G[l]))
+            self.G[l] = U @ V
+        fw = (ota(ete) + q * D) * pituus
+        self.L = np.stack([ota(siv), ota(yy), fw - fw[0]], 1)
+        # pientä elämää: selkä ja pää eivät toista samaa jaksoa
+        r = np.random.default_rng(siemen)
+        fa = r.uniform(0, 6.28, 6)
+        h = lambda j, o: np.sin(self.t * o + fa[j]) * .6 + np.sin(self.t * o * 2.3 + fa[j + 1]) * .4
+        self.kaanna({"spine03": .3, "spine02": .6, "spine01": 1, "neck02": 1, "head": 1.2, "clavicle.L": 1, "clavicle.R": 1}, kierto_akselista(np.stack([h(0, .5), h(2, .37), 0 * self.t], 1) + 1e-9, .030 * np.ones(self.n)))
+        ax = np.tile([1.0, 0, 0], (self.n, 1))
+        self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, kierto_akselista(ax, np.full(self.n, kumara)))
+        S = Ry(np.array(suunta))
+        for l in self.G:
+            self.G[l] = S @ self.G[l]
+        self.L = self.L @ S.T + np.array([paikka[0], 0, paikka[1]])
+        self.lukitse_jalat(liike)
+
+
+def math_atan2(a, b):
+    return float(np.arctan2(a, b))
+
+
+if __name__ == "__main__":
+    import sys
+    for f in sys.argv[1:]:
+        a = askeleet(f)
+        d = np.diff([x for x, _ in a])
+        b = K.lue_bvh(f)
+        print(f, "kesto %.1f" % (len(b["R"]) / 120), "askelia", len(a), "väli mediaani %.2f" % (np.median(d) if len(d) else 0), "vuoro", "".join(p for _, p in a)[:30])

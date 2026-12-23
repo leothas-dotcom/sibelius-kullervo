@@ -1,4 +1,4 @@
-"""Blenderin puoli: Kullervo luustoineen, liikkeen kirjoitus avainruutuihin, renderin asetukset. Ajetaan Blenderin Pythonissa."""
+"""Blenderin puoli: tyhjä näyttämö, renderin asetukset, kamera, valot. Ajetaan Blenderin Pythonissa."""
 import math
 import sys
 from pathlib import Path
@@ -55,126 +55,6 @@ def renderi(s, koko=(1920, 1080), nayte=64, liike=True, suljin=0.5):
     s.render.image_settings.compression = 15
 
 
-class Kullervo:
-    def __init__(self, tarkkuus=1):
-        k = K.lue_keho()
-        self.v = k["v"].astype(float)
-        self.luut, painot = K.lue_luusto(self.v)
-        ryhma, tahot = k["ryhma"], k["tahot"]
-        keep = (ryhma == "body") | (ryhma == "helper-l-eye") | (ryhma == "helper-r-eye")
-        F = tahot[keep]
-        kaytossa = np.unique(F[F >= 0])
-        uusi = -np.ones(len(self.v), int)
-        uusi[kaytossa] = np.arange(len(kaytossa))
-        self.vanha = kaytossa
-        me = bpy.data.meshes.new("Kullervo")
-        faces = [[int(uusi[a]) for a in f if a >= 0] for f in F]
-        me.from_pydata([tuple(p) for p in (self.v[kaytossa] @ C.T)], [], faces)
-        uvl = me.uv_layers.new(name="UV")
-        FU = k["tahot_uv"][keep]
-        uvl.data.foreach_set("uv", k["vt"][np.concatenate([[a for a in f if a >= 0] for f in FU])].ravel())
-        me.polygons.foreach_set("use_smooth", np.ones(len(faces), bool))
-        self.silma = np.array([str(r).startswith("helper") for r in ryhma[keep]])
-        self.ob = bpy.data.objects.new("Kullervo", me)
-        bpy.context.scene.collection.objects.link(self.ob)
-        # luusto
-        arm = bpy.data.armatures.new("Luusto")
-        self.arm = bpy.data.objects.new("Luusto", arm)
-        bpy.context.scene.collection.objects.link(self.arm)
-        bpy.context.view_layer.objects.active = self.arm
-        bpy.ops.object.mode_set(mode="EDIT")
-        for n, d in self.luut.items():
-            b = arm.edit_bones.new(n)
-            b.head, b.tail = Vector(C @ d["paa"]), Vector(C @ d["loppu"])
-            if d["vanh"]:
-                b.parent = arm.edit_bones[d["vanh"]]
-                b.use_connect = False
-        bpy.ops.object.mode_set(mode="OBJECT")
-        self.lepo = {n: np.array(arm.bones[n].matrix_local)[:3, :3] for n in self.luut}
-        for n, w in painot.items():
-            if n not in self.luut:
-                continue
-            g = self.ob.vertex_groups.new(name=n)
-            for i, p in w:
-                if uusi[i] >= 0:
-                    g.add([int(uusi[i])], p, "REPLACE")
-        m = self.ob.modifiers.new("Luusto", "ARMATURE")
-        m.object = self.arm
-        m.use_deform_preserve_volume = True
-        self.ob.parent = self.arm
-        ss = self.ob.modifiers.new("Pehmennys", "SUBSURF")
-        ss.levels = ss.render_levels = tarkkuus
-
-    def liiku(self, ruudut, G, lantio, paikka=(0, 0), suunta=0.0, kourat=0.35, keskita=None):
-        """Kirjoittaa liikkeen avainruutuihin. ruudut: Blenderin ruudut; G, lantio: keho.siirra(); suunta radiaaneina pystyakselin ympäri."""
-        cs, sn = math.cos(suunta), math.sin(suunta)
-        Y = np.array([[cs, 0, sn], [0, 1, 0], [-sn, 0, cs]])
-        L = lantio.copy()
-        o = keskita if keskita is not None else L[0].copy()
-        L[:, 0] -= o[0]
-        L[:, 2] -= o[2]
-        L = L @ Y.T + np.array([paikka[0], 0, paikka[1]])
-        n = len(ruudut)
-        Gb = {l: np.einsum("ij,njk,kl->nil", C @ Y, g, C.T) for l, g in G.items()}
-        Lb = L @ C.T
-        self.lantio = Lb
-        I = np.tile(np.eye(3), (n, 1, 1))
-        a = bpy.data.actions.new("Liike")
-        self.arm.animation_data_create()
-        G_kaikki = {}
-        for l, d in self.luut.items():
-            q = d["vanh"]
-            gp = G_kaikki[q] if q else I
-            g = Gb.get(l, gp)
-            G_kaikki[l] = g
-            pb = self.arm.pose.bones[l]
-            pb.rotation_mode = "QUATERNION"
-            if l not in Gb:
-                continue
-            R = self.lepo[l]
-            loc = np.einsum("ji,nkj,nkl,lm->nim", R, gp, g, R)      # R^T gp^T g R
-            kv = np.array([Quaternion(Matrix(x.tolist()).to_quaternion()) for x in loc])
-            for i in range(1, n):
-                if kv[i] @ kv[i - 1] < 0:
-                    kv[i] = -kv[i]
-            self._kayra(a, f'pose.bones["{l}"].rotation_quaternion', ruudut, kv)
-            if q is None:
-                p = (Lb - C @ d["paa"]) @ R
-                self._kayra(a, f'pose.bones["{l}"].location', ruudut, p)
-        self.arm.animation_data.action = a
-        if hasattr(a, "slots") and len(a.slots):
-            self.arm.animation_data.action_slot = a.slots[0]
-        self.kourat(kourat)
-
-    @staticmethod
-    def _kayra(a, polku, ruudut, arvot):
-        for i in range(arvot.shape[1]):
-            f = a.fcurves.new(polku, index=i)
-            f.keyframe_points.add(len(ruudut))
-            co = np.empty(2 * len(ruudut))
-            co[0::2], co[1::2] = ruudut, arvot[:, i]
-            f.keyframe_points.foreach_set("co", co)
-            f.keyframe_points.foreach_set("interpolation", np.full(len(ruudut), 1))
-            f.update()
-
-    def kourat(self, e):
-        """Sormien koukistus 0 (avoin) .. 1 (nyrkki); rennolla kädellä pikkusormi koukistuu eniten."""
-        for p, m in (("L", 1), ("R", -1)):
-            kam = Vector(C @ (self.luut[f"finger2-1.{p}"]["paa"] - self.luut[f"finger5-1.{p}"]["paa"])).normalized()
-            for s in range(1, 6):
-                for o in range(1, 4):
-                    n = f"finger{s}-{o}.{p}"
-                    if n not in self.luut:
-                        continue
-                    k = (e * (75 if o == 2 else 58) * (1 + .09 * (s - 3))) if s > 1 else e * (12 if o == 1 else 34)
-                    pb = self.arm.pose.bones[n]
-                    pb.rotation_mode = "QUATERNION"
-                    ak = Matrix(self.lepo[n].tolist()).transposed() @ kam
-                    if s == 1:
-                        ak = Matrix(self.lepo[n].tolist()).transposed() @ Vector(C @ np.array([0, -m * 1.0, .3])).normalized()
-                    pb.rotation_quaternion = Quaternion(ak, math.radians(-k * m if s > 1 else k * m * .5))
-
-
 def kohti(ob, p, kallistus=0.0):
     d = Vector(p) - ob.location
     ob.rotation_euler = (d.to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), kallistus)).to_euler()
@@ -202,6 +82,8 @@ def valo(s, paikka, kohde, teho, koko=1.0, vari=(1, 1, 1), nimi="Valo"):
     s.collection.objects.link(o)
     o.location = paikka
     kohti(o, kohde)
+    if nimi in ("Viistovalo", "Taivasvalo", "Lampun kajo", "Tayte"):       # apuvalo ei heijastu lätäköistä neliönä
+        o.visible_glossy = False
     return o
 
 
@@ -215,3 +97,50 @@ def aine(nimi, vari, karheus=.6, metalli=0.0, **muut):
     for k, v in muut.items():
         b.inputs[k].default_value = v
     return m
+
+
+def kompositio(s, koko):
+    """Valojen hehku, kevyt vinjetti ja linssin pieni väriero."""
+    s.use_nodes = True
+    t = s.node_tree
+    t.nodes.clear()
+    r, u = t.nodes.new("CompositorNodeRLayers"), t.nodes.new("CompositorNodeComposite")
+    g = t.nodes.new("CompositorNodeGlare")
+    g.glare_type = "BLOOM"
+    for k, v in (("Threshold", 1.1), ("Strength", .38), ("Size", .62), ("Saturation", .9)):
+        if k in g.inputs:
+            g.inputs[k].default_value = v
+    g.quality = "HIGH"
+    l = t.nodes.new("CompositorNodeLensdist")
+    l.inputs["Dispersion"].default_value = .006
+    e = t.nodes.new("CompositorNodeEllipseMask")
+    for k, v in (("Size", (.98, .98)),):
+        if k in e.inputs:
+            e.inputs[k].default_value = v
+    if hasattr(e, "mask_width"):
+        try:
+            e.mask_width, e.mask_height = .98, .98
+        except Exception:
+            pass
+    b = t.nodes.new("CompositorNodeBlur")
+    try:
+        b.size_x = b.size_y = int(koko[0] * .22)
+        b.filter_type = "FAST_GAUSS"
+    except Exception:
+        pass
+    if "Size" in b.inputs:
+        try:
+            b.inputs["Size"].default_value = (koko[0] * .22,) * 2
+        except Exception:
+            b.inputs["Size"].default_value = 1.0
+    m = t.nodes.new("CompositorNodeMixRGB")
+    m.blend_type = "MULTIPLY"
+    m.inputs[0].default_value = .42
+    t.links.new(r.outputs["Image"], g.inputs[0])
+    t.links.new(g.outputs[0], l.inputs[0])
+    t.links.new(l.outputs[0], m.inputs[1])
+    t.links.new(e.outputs[0], b.inputs[0])
+    t.links.new(b.outputs[0], m.inputs[2])
+    t.links.new(m.outputs[0], u.inputs[0])
+    s.render.image_settings.file_format = "JPEG"
+    s.render.image_settings.quality = 97

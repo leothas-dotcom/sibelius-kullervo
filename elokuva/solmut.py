@@ -69,6 +69,13 @@ class S:
     def halkeama(self, vek, taajuus, epa=1.0):
         return self.n("ShaderNodeTexVoronoi", {"Vector": vek, "Scale": taajuus, "Randomness": epa}, "Distance", feature="DISTANCE_TO_EDGE")
 
+    def arvo(self, nimi, x=0.0):
+        """Nimetty säätö, jota otos muuttaa: materiaali.node_tree.nodes[nimi]."""
+        n = self.t.nodes.new("ShaderNodeValue")
+        n.name = nimi
+        n.outputs[0].default_value = x
+        return n.outputs[0]
+
     def attr(self, nimi, ulos="Vector"):
         return self.n("ShaderNodeAttribute", ulos=ulos, attribute_name=nimi)
 
