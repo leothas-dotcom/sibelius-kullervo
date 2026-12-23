@@ -29,9 +29,9 @@ for n, t0, t1 in aja:
     loppu = t1
 (D / "lista.txt").write_text("\n".join(lista) + "\n")
 kesto = loppu - alku
-cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(D / "lista.txt"), "-ss", f"{alku}", "-t", f"{kesto}", "-i", str(J / "build/kullervo1/soundtrack.wav"),
+cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(D / "lista.txt"), "-ss", f"{max(0, alku)}", "-t", f"{kesto}", "-i", str(J / "build/kullervo1/soundtrack.wav"),
        "-map", "0:v", "-map", "1:a", "-r", "24", "-c:v", "libx264", "-crf", sys.argv[4] if len(sys.argv) > 4 else "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
-       "-af", f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos]
+       "-af", (f"afade=t=in:d=0.12,adelay={round(-alku * 48000)}S:all=1," if alku < 0 else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos]
 subprocess.run(cmd, check=True)
 print("koottu", ulos, "kesto %.2f" % kesto, "ruutuja", len(lista), "puuttuu", puuttuu)
 if puuttuu or tyhjat:                                          # vajaa video ei saa näyttää valmiilta

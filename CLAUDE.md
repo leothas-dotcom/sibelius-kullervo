@@ -19,15 +19,16 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 | Visio, kaari, laadunvarmistus, kiitokset | `docs/VISIO.md` |
 | Mitä musiikissa tapahtuu | `docs/kuunteluopas.md` |
 | Milloin se tapahtuu tässä levytyksessä | `annotations/ajat_kullervo1.json` (tahtikartta loppuu tahtiin 376; koodassa käytetään sekunteja) |
+| Polkaisujen ja iskujen ajat (generoitu, `analysis/iskut.py`) | `annotations/iskut_kullervo1.json`. **Koodiin ei kirjoiteta yhtään aikaa:** kohdat haetaan nimellä (`T("torvi")`, `tahti(22.5)`, `isku(19, 20)`), jotta levytyksen voi vaihtaa |
 | Nikon sanat sanatarkasti | `docs/tuotanto.md` (loki) |
 | Kuka Kullervo on | `docs/tutkimus/sakeet.md`, `hahmot.md` |
 | Vanhat versiot (ei käytössä) | `visual/`, `render/`, `docs/hylatyt/`, `docs/kasikirjoitus.md`, `speksit.md`, `saannot.md`, `visuaalinen_tyyli.md`, `tietograafi.md` |
 
 **Elokuvan koodi, `elokuva/`:**
-- `alku.py` (0:00–1:06) ja `demo.py` (kooda) ovat otoslistoja (`LISTA`: nimi, alkuhetki, funktio). Kumpi ajetaan, valitaan muuttujalla `ELOKUVA=alku` (oletus `demo`).
+- `alku.py` (0:00–1:06), `tunturi.py` (Saana, porot, tuisku) ja `demo.py` (kooda) ovat otoslistoja (`LISTA`: nimi, alkuhetki, funktio). Ajettava valitaan muuttujalla `ELOKUVA=alku` (oletus `demo`). Alussa on 3,5 s hiljaisuutta: ajat ovat musiikin aikaa ja hiljaisuus on negatiivista.
 - `pyora.py` polkupyörä, `ajo.py` ajoasento pyörän mitoista, `ote.py` sormien ote kahvasta. `ranta.py` tie, laituri, puut. `digi.py` digitaalinen Koli.
 - `hahmo.py` Kullervo: keho, ilmeet, hiukset, neule kankaana, nyrkki. `keho.py` luusto. `liike.py` oikea liike, askel iskulle, jalan lukitus maahan.
-- `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista.
+- `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista (`maasto.py lappi` = Saana). `poro_keho.py`, `poro_luut.py` ja `poro_liike.py` tekevät poromallista verkon, seisovat asennot, laukan, kävelyn ja laidunnuksen.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
 - `valokerros.py` + `soi.py` **musiikki näkyviin:** railot renderöidään omaksi mittakerroksekseen (`KERROS=1`), ja `soi.py` tekee niistä äänen voimaa ja aksentteja seuraavan valon neljässä minuutissa ilman uutta renderöintiä. Sama kieli kuin `pilvi/README.md`:ssä.
 - `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin.

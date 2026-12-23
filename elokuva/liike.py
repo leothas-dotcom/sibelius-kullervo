@@ -63,7 +63,7 @@ def suunta_kierto(a, b):
 
 
 class Esitys:
-    def __init__(self, luut, liike, kartta, t, suorista=0.0, suunta=0.0, paikka=(0, 0), nopeus=1.0, lattialle=True, lukitse=True, kierto_alku=None):
+    def __init__(self, luut, liike, kartta, t, suorista=0.0, suunta=0.0, paikka=(0, 0), nopeus=1.0, lattialle=True, lukitse=True, kierto_alku=None, rauha=0.0):
         """liike: BVH:n nimi. kartta: [(musiikin s, liikkeen s), ...]. t: ruutujen musiikkiajat.
         suorista > 0: kulkusuunnan hidas kääntyily poistetaan (tasoitus sekunteina), hän kulkee suoraan. suunta: kulkusuunta (0 = +z)."""
         self.luut, self.t = luut, np.asarray(t, float)
@@ -99,6 +99,12 @@ class Esitys:
                 for l in G:
                     G[l] = R0 @ G[l]
                 L = L @ R0.T
+        if rauha:                                                   # lähikuva suurentaa painonsiirrot tärinäksi: liike tasoitetaan (rauha sekunteina)
+            fps = 1 / np.median(np.diff(self.t))
+            for l in G:
+                U, _, Vt = np.linalg.svd(gauss(G[l].reshape(n, 9), rauha * fps).reshape(n, 3, 3))
+                G[l] = U @ Vt
+            L = gauss(L, rauha * fps)
         L[:, 0] -= L[0, 0]
         L[:, 2] -= L[0, 2]
         S = Ry(np.array(suunta))

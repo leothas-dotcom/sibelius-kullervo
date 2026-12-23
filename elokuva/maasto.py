@@ -41,5 +41,23 @@ def tee():
     im[abs(x).argmin() - 6:abs(x).argmin() + 6, abs(y).argmin() - 6:abs(y).argmin() + 6] = [255, 60, 0]
     Image.fromarray(im).resize((im.shape[1] // 2, im.shape[0] // 2)).save(D / "kartta.png")
     print("ruudukko", z.shape, "x", x.min(), x.max(), "y", y.min(), y.max(), "järveä", j.mean())
+def lappi():
+    """Kilpisjärvi ja Saana -> maasto/lappi/korkeus.npy (rivi 0 = N 7686000, sarake 0 = E 236000). Lehdet: mirrors.nic.funet.fi/index/geodata/mml/dem10m/2019/W3.
+    Norjan ja Ruotsin puoli puuttuu aineistosta: reunan korkeus jatkuu sinne ja muuttuu pehmeiksi tuntureiksi."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    H = np.full((2400, 4800), np.nan, np.float32)
+    for n, (e, k) in {"W3324": (236000, 7662000), "W3413": (236000, 7674000), "W3342": (260000, 7662000), "W3431": (260000, 7674000)}.items():
+        a = np.asarray(Image.open(D / "lappi" / f"{n}.tif")).astype(np.float32)
+        r, c = (7686000 - (k + 12000)) // 10, (e - 236000) // 10
+        H[r:r + 1200, c:c + 2400] = np.where(a < -100, np.nan, a)
+    n = np.isnan(H)
+    d, i = distance_transform_edt(n, return_indices=True)
+    F, r = H[tuple(i)], np.random.default_rng(3)
+    k = sum(gaussian_filter(r.standard_normal(H.shape), s) * s * a for s, a in ((90, 260), (40, 110), (16, 40)))
+    w = np.clip(d / 60, 0, 1)
+    F = np.where(n, F * (1 - w) + w * (np.clip(gaussian_filter(F, 40), 480, 900) + k), F).astype(np.float32)
+    np.save(D / "lappi" / "korkeus.npy", F)
+    print("lappi", F.shape, F.min(), F.max())
 if __name__ == "__main__":
-    tee()
+    import sys
+    lappi() if "lappi" in sys.argv else tee()

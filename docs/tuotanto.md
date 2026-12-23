@@ -2833,3 +2833,20 @@ Tehty: kaikki Nikon sanat luettu alusta, sivu `docs/NIKO.md`, joka latautuu joka
 > "siitä tietysti puuttui ehkä vähän detaileita, kuten että mikään siinä ei seurannut musiikkia, kuten toivoin. eli kun tuli uusia instrumentteja, mikään ei muuttunut. ajoitus oli siis pielessä. eikä jousten paisutukset, aksentit näkyneet mitenkään"
 
 Syy ajoitukseen: alku_v2:sta puuttuivat otokset a02c ja a05, joten kaikki 0:26:n jälkeen oli 4–7 s etuajassa. alku_v3:ssa kaikki otokset ovat mukana. Pilvi-istunto tekee koko elokuvan moottorilla `pilvi/`; alku tulee Blenderistä.
+
+### 23.12.2026 klo 19–20 – Niko: cuet, hiljainen alku, tärinä, koko kaari; tämä istunto vetää (sanatarkasti)
+> "Tässä on cue:t väärin. Iskut ei osu, rengas ei laajene silloin kun klarinetti alkaa soittamaan. Tarkista että ne on oikein"
+
+> "Mitä jos alkuun lisäisi vähän rauhaa? Ihan hiljaisuutta pari sekuntia, mistä sitten ilmestyy tuo Kullervo-teksti, ja nuo korkeuskäyrät. Sitten nuo jään säröt, niistä ei saa rytmiä selvästi irti? (...) Sitten tuossa on monta iskua, jotka pitää saada näkyviin - Esim missä tahdissa poljetaan pyörää"
+
+> "Miksi kullervon sivuprofiilissa kullervo tärisee? Hän lähtee ajamaan "liian hitaasti", on hetken paikoillaan, ei ole mahdollista. Kun näkyy tie, missä on taivas myös esillä, se näyttää hienolta!! Upeaa! Pitäisikö tuon jään värähdellä vähän rauhallisemmin, paremmin musiikin tahtiin?"
+
+> "hyvältä näyttää ylipäänsä ja mikä on nyt niin kuin kokonaissuunnitelmaa? Mä luotan täysin sinuun nyt, mutta (...) millä tavalla tämä täytetään tämä 12 minuuttia (...) mikä on niin kuin draaman kaari? Mitä tässä tapahtuu? Mitä kohtauksia on? Ja teemahan edelleen olisi se Kullervo 2027, niin kuin mä tuossa mobiili-instanssille jo vähän puhuin, se ilmeisesti vähän kokkaili tuolla jo taustalla ja kehitti jonkun oman jutun. Voit päättää, mikäli sun mielestä näyttää hienolta, niin ottaa sieltä juttuja, ei ole pakko. (...) Sinä vedät tästä nyt eteenpäin tätä hommaa."
+
+> "meidän pitäisi kehittää muitakin kohtauksia kuin vain tuo jää, mikä sinänsä on tosi hieno (...) Olisiko siellä vaikka se Lapin jotkut maisemat yksi, missä oli niitä poroja, löytäisikö siihen jotkut julkiset mallit ja työkalut, miten se näyttää hyvältä. Mä haluaisin semmoista tuiskuavaa lunta tettyihin kohtauksiin. (...) pitäisikö nyt käyttää vielä korkeuskäyräjuttua vielä pikkasen vielä pikkusen lisää, että oltaisiko me sittenkin siellä Lapin maisemissa sitten, että kolimaisemissa pyöräilemässä. Ja mitä siellä sitten tapahtuu?"
+
+> "tässähän on siis ollut se idea tosissaan, että sä et niin kuin kovakoodaa noita iskuja sinne koodiin, vaan ne pitäisi aina tulla sitten sieltä JSON-datasta. (...) oltais potentiaalisesti valmiita vaihtamaan myös niin tarvittaessa sitten nauhoitusta, että ne pystytään niin kuin uudelleen analysoimaan (...) jos vaikka on hitaampi tempo jollakin kapelimestarilla"
+
+> "mä haluaisin nähdä ehkä sellaisen niin kuin kokonaiskaaren tästä näin vielä joo. Ja katselepa mitä se mobiili-instanssi sitten mietti, mitä hän kirjoitteli."
+
+Syy vääriin cueihin: rengas oli sidottu oktaavihyppyyn (0:07) eikä klarinetin alkuun (0:05,9) ja kasvoi näkyväksi vasta 0:08; torven painot oli jaettu tasavälein, vaikka oppaassa ne ovat tahtien 13, 15 ja 17 alussa. Tahtikartta itse osuu ääneen (keskipoikkeama −5 ms). Edellisen version tarkistus vertasi leikkauksia samoihin vääriin aikoihin, joten se ei huomannut vikaa.

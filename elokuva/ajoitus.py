@@ -1,30 +1,65 @@
-"""ajoitus.py video.mp4 ruutukansio. Mitataan valmiista videosta, ei koodin luvuista: (1) ääni verrattuna alkuperäiseen, (2) leikkaukset verrattuna nuotin merkkeihin, (3) kuvan muutokset verrattuna äänen iskuihin ja voimaan."""
+"""ajoitus.py video.mp4 ruutukansio. Mitataan valmiista videosta, ei koodin luvuista:
+(1) ääni verrattuna alkuperäiseen, (2) leikkaukset verrattuna äänestä mitattuihin aikoihin, (3) mikä ruutu oikeasti syttyy joka polkaisulla ja iskulla, (4) milloin rengas näkyy, (5) välkkyykö kuva iskujen välissä.
+Aikaleimat ovat musiikin aikaa: videon alun hiljaisuus vähennetään."""
 import json
 import subprocess
 import sys
 
-import librosa
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 from scipy.signal import fftconvolve
 
 sys.stdout.reconfigure(encoding="utf-8")
 V, D = sys.argv[1], sys.argv[2]
-def aani(f,t=None):
-    r=subprocess.run(["ffmpeg","-v","error","-i",f,*(["-t",str(t)] if t else []),"-ac","1","-ar","22050","-f","f32le","-"],capture_output=True).stdout
-    return np.frombuffer(r,np.float32)
-a=aani(V); b=aani("build/kullervo1/soundtrack.wav",66)
-s=slice(22050*25,22050*45); c=fftconvolve(b,a[s][::-1],"valid"); print("ääni siirtynyt %.1f ms"%((np.argmax(c)-s.start)/22.05))
-r=subprocess.run(["ffmpeg","-v","error","-i",V,"-vf","scale=192:108","-pix_fmt","rgb24","-f","rawvideo","-"],capture_output=True).stdout
-X=np.frombuffer(r,np.uint8).reshape(-1,108,192,3).astype(float); n=len(X)
-d=np.abs(np.diff(X,axis=0)).mean((1,2,3))
-L=json.load(open(D + "/otokset.json")); T=json.load(open("annotations/ajat_kullervo1.json",encoding="utf8"))["ajat"]
-for nm,t0,_ in L[1:]:
-    i=int(round(t0*24)); j=max(range(i-12,i+12),key=lambda q:d[q-1]); m=min(T.items(),key=lambda k:abs(k[1]["t"]-j/24))
-    print(f"{nm}: leikkaus kuvassa {j/24:6.2f} s, lähin merkki {m[0]} {m[1]['t']:.2f} (ero {1000*(j/24-m[1]['t']):+.0f} ms)")
-# railojen valo: kirkkaat sinivalkoiset pisteet järvellä
-R=(X[...,2]>X[...,0]+8)&(X.max(-1)>105)
-g=np.array([(x*m).sum()/m.size for x,m in zip(X.mean(-1),R)])
-rms=np.interp(np.arange(n)/24,librosa.times_like(librosa.feature.rms(y=b)[0],sr=22050),librosa.feature.rms(y=b)[0])
-for nm,t0,t1 in L:
-    i,j=int(t0*24)+3,int(t1*24)-1; u,w=d[i:j],rms[i:j]; f=lambda z:z-np.convolve(np.pad(z,12,"edge"),np.ones(25)/25,"valid")[:len(z)]
-    print(nm,"voiman ja kuvan liikkeen yhteys %.2f"%np.corrcoef(w,u)[0,1],"| nopeat vaihtelut %.2f"%np.corrcoef(f(w),f(u))[0,1],"| railojen valo ja voima %.2f"%(np.corrcoef(g[i:j],w)[0,1] if g[i:j].std()>0 else 0))
+L = json.load(open(D + "/otokset.json"))
+A = json.load(open("annotations/ajat_kullervo1.json", encoding="utf8"))
+I = json.load(open("annotations/iskut_kullervo1.json", encoding="utf8"))
+T, P, ISOT = A["ajat"], {float(k): v for k, v in I["puolitahdit"].items()}, [x for x in I["isot"] if 25 < x[0] < 66]
+A0 = -L[0][1]                                                       # hiljaisuus ennen musiikkia
+
+
+def aani(f, *t):
+    r = subprocess.run(["ffmpeg", "-v", "error", *t, "-i", f, "-ac", "1", "-ar", "22050", "-f", "f32le", "-"], capture_output=True).stdout
+    return np.frombuffer(r, np.float32)
+
+
+a, b = aani(V), aani("build/kullervo1/soundtrack.wav", "-t", "70")
+i0 = int((25 + A0) * 22050)
+c = fftconvolve(b, a[i0:i0 + 22050 * 20][::-1], "valid")
+print("ääni siirtynyt %.1f ms, hiljaisuus alussa %.2f s, sen taso %.6f" % ((np.argmax(c) - 25 * 22050) / 22.05, A0, np.abs(a[:int(max(0, A0 - .1) * 22050)]).max() if A0 > .1 else 0))
+W, H = 480, 270
+r = subprocess.run(["ffmpeg", "-v", "error", "-i", V, "-vf", f"scale={W}:{H}:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+X = np.frombuffer(r, np.uint8).reshape(-1, H, W, 3)
+n = len(X)
+t = np.arange(n) / 24 - A0
+d = np.array([np.abs(X[i + 1, ::3, ::3].astype(np.int16) - X[i, ::3, ::3]).mean() for i in range(n - 1)])
+print("ruutuja", n, "kesto %.2f" % (n / 24))
+merkit = {**{k: v["t"] for k, v in T.items()}, **{f"tahti {k:g}": v for k, v in P.items()}}
+for nm, t0, _ in L[1:]:
+    i = int(round((t0 + A0) * 24)); j = max(range(i - 12, i + 12), key=lambda q: d[q - 1]); m = min(merkit.items(), key=lambda k: abs(k[1] - t[j]))
+    print(f"leikkaus {nm}: kuvassa {t[j]:6.2f}, {m[0]} {m[1]:.2f} (ero {1000 * (t[j] - m[1]):+.0f} ms)")
+# mikä ruutu syttyy: valon lisäys verrattuna kahteen edelliseen ruutuun, vain sinivalkoiset ja kultaiset railon pisteet
+Y = np.zeros(n)
+for i in range(2, n):
+    q = X[i].max(-1).astype(np.int16) - np.maximum(X[i - 1].max(-1), X[i - 2].max(-1))
+    Y[i] = np.maximum(q - 14, 0).mean()
+leik = {int(round((x[1] + A0) * 24)) for x in L}
+print("syttyminen (ruudun ero iskuun, ms; k = iskun ruutu on leikkaus):")
+for nimi, lista in (("polkaisut ja tahdit", [(k, v) for k, v in P.items() if 26.2 < v < 65.9]), ("isot iskut", [(f"{x:.2f}", x) for x, _ in ISOT]), ("torven painot", [(k, P[k]) for k in (13, 15, 17)])):
+    out, er = [], []
+    for k, v in lista:
+        i = int(round((v + A0) * 24))
+        if any(abs(i - q) <= 1 for q in leik):
+            out.append(f"{k}:k"); continue
+        w = Y[i - 4:i + 5]; j = int(w.argmax()) - 4; e = 1000 * (t[i + j] - v)
+        out.append(f"{k}:{e:+.0f}({w.max() / (np.median(Y[max(2, i - 12):i + 13]) + .02):.0f}x)"); er.append(e)
+    print(" ", nimi, " ".join(out), "| keskivirhe %.0f ms, yli 60 ms: %d/%d" % (np.mean(np.abs(er)) if er else 0, sum(abs(x) > 60 for x in er), len(er)))
+v = T["teema_klarinetti"]["t"]
+i = int(round((v + A0) * 24))
+for j in range(-3, 13):
+    q = np.abs(X[i + j].astype(np.int16) - X[i + j - 1]).max(-1)
+    print("rengas %+4d ms: muuttuneita pisteitä %d, kirkkain muutos %d" % (1000 * (t[i + j] - v), (q > 40).sum(), q.max())) if j in (-3, -2, -1, 0, 1, 2, 4, 8, 12) else None
+m = X[:, ::2, ::2].mean((1, 2, 3))
+for nm, t0, t1 in L:
+    i, j = int(round((t0 + A0) * 24)), int(round((t1 + A0) * 24)); u = m[i:j]
+    print(f"{nm}: kirkkauden nopea vaihtelu {(u - gaussian_filter1d(u, 6)).std():.2f}", end=" | ")

@@ -7,7 +7,11 @@ Yksi sivu, koottu 23.12.2026 lukemalla kaikki hänen sanansa projektin alusta. L
 
 Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soitin tuo uutta, jousten paisutus ja aksentit näkyvät. Ajoitus tarkistetaan valmiista videosta: jos otos puuttuu, kaikki sen jälkeen on väärässä kohdassa.
 
-Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy.
+**Iskut tulevat JSON-datasta, eivät koodista** (Niko 23.12. klo 20): nauhoitus voi vaihtua, ja kuvan on seurattava. Joka isku ja polkaisu on saatava näkyviin, mutta jää väreilee rauhallisesti.
+
+Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.
+
+**Koko elokuvaan (Niko 23.12. klo 20, "Sinä vedät tästä nyt eteenpäin"):** muitakin kohtauksia kuin jää · Lapin maisemat ja **porot** · **tuiskuavaa lunta** · korkeuskäyriä vähän lisää · Kullervo 2027 -teema säilyy · mobiili-istunnon ideoista saa ottaa, mikä näyttää hienolta. Kaari on `docs/VISIO.md`:ssä.
 
 ## Elokuva yhdellä lauseella
 **Niko on hyväksynyt tämän 22.12. ("On, kirjoita käsis", "Se sopii mulle"):** Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.
@@ -22,10 +26,10 @@ Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hie
 7. **Suomen luonto kauneimmillaan**, elävänä: usva, veden kimallus, valo puissa, joutsenet, revontulet. Samoihin paikkoihin palataan muuttuneina niin kuin teemat palaavat.
 8. **Vau-hetkiä**, jotka pysäyttävät ja osuvat musiikin käänteeseen, esimerkiksi koko värimaailma vaihtuu kerralla. Sibeliuksen nuoruus, into ja uhka.
 9. **Uskottava, ei koominen.** Asiat liikkuvat, koskettavat ja valaistuvat niin kuin oikeasti. Mitä ei osata tehdä hyvin, sitä ei tehdä. "jos et pysty tekemään sitä, niin älä tee".
-10. **Kullervo on ainoa hahmo.**
+10. **Kullervo on ainoa hahmo.** Porot ovat mukana, koska Niko pyysi ne.
 
 ## Mistä hän on pitänyt
-Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli. Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
+Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli · tiekuva, jossa taivas näkyy (0:40, "Upeaa!"). Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
 
 ## Mitä on kokeiltu ja miksi se kaatui
 | Idea | Miksi kaatui |

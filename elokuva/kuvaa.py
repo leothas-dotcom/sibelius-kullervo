@@ -7,7 +7,10 @@ ulos = Path(a[0]); ulos.mkdir(parents=True, exist_ok=True)
 import json, os
 loki = open(ulos / os.environ.get("LOKI", "loki.txt"), "w", buffering=1)
 import importlib
-O = importlib.import_module(os.environ.get("ELOKUVA", "demo"))
+try:
+    O = importlib.import_module(os.environ.get("ELOKUVA", "demo"))
+except Exception:                                                # muuten Blender sulkeutuu hiljaa
+    print("VIRHE osassa: otoslistaa ei voi ladata", traceback.format_exc(), file=loki); raise
 from otos import Otos
 json.dump([[n, t0, t1] for n, t0, t1, _ in O.otokset()], open(ulos / "otokset.json", "w"))
 koko = tuple(int(x) for x in a[2].split("x")); nayte, vali = int(a[3]), int(a[4])

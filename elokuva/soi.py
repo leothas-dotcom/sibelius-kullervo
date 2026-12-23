@@ -1,5 +1,6 @@
 """Musiikki näkyviin valmiisiin ruutuihin: soi.py ruudut kerros ulos [otos@osuus:osuus ... = koekuva]
-Orkesterin voima on railojen valo, aksentti lähtee rannasta pulssina säröä pitkin, torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
+Rytmi luetaan yhdestä asiasta kerrallaan: jokainen polkaisu synnyttää yhden uuden railon, joka välähtää juuri iskulla ja rauhoittuu ennen seuraavaa. Vanhat railot vain hengittävät hitaasti orkesterin voiman mukana.
+Mitattu iso isku (annotations/iskut_kullervo1.json) sytyttää koko jään kerran. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
 Kerros on valokerros.py:n mittatieto (peitto, matka, tuoreus), joten valo jää hänen ja puiden taakse. Säätö ei vaadi uutta renderöintiä."""
 import json
 import sys
@@ -11,9 +12,11 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d, minimum_filter1d
 
 J = Path(__file__).resolve().parent.parent
-MATKA, FPS = 260.0, 24
+FPS = 24
 _a = json.load(open(J / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
 AJAT, TAHDIT = {k: v["t"] for k, v in _a["ajat"].items()}, sorted(_a["tahdit"].values())
+_i = json.load(open(J / "annotations" / "iskut_kullervo1.json", encoding="utf8"))
+PUOLET, ISOT = {float(k): v for k, v in _i["puolitahdit"].items()}, _i["isot"]
 _t = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
 
 
@@ -30,16 +33,11 @@ class Soitto:
         a = e[:300]                                                                                          # alkukeinunta soi hiljaa: sen oma asteikko
         self.d = np.clip((a - np.percentile(a[25:], 5)) / (np.percentile(a[25:], 97) - np.percentile(a[25:], 5)), 0, 1.1)
         self.vask = gaussian_filter1d(s[:, sn["muut_vasket"]].astype(float), 6)
-        q = json.load(open(J / "annotations" / "tapahtumat_kullervo1.json", encoding="utf8"))["aksentit"]
-        ak = []
-        for x in sorted((x for x in q if not x["laulu"] and x["voima01"] > .5), key=lambda x: -x["voima01"]):     # vahvin voittaa, väliä vähintään puolikas isku
-            if all(abs(x["t"] - y[0]) > .42 for y in ak):
-                ak.append((x["t"], x["voima01"]))
-        self.ak = np.array(sorted(ak))
-        self.torvi = [AJAT["torven_painot"] + k * (_a["ajat"]["torven_painot"]["loppu"] - AJAT["torven_painot"]) / 4 for k in range(4)]
+        self.hidas = gaussian_filter1d(self.v, 18)                                                           # pohja hengittää: 0,6 s tasoitus, ei lepatusta
+        self.torvi = [PUOLET[k] for k in (13, 15, 17)]
 
     def voima(self, t):
-        return float(np.interp(t * 30, np.arange(len(self.v)), self.v))
+        return float(np.interp(t * 30, np.arange(len(self.hidas)), self.hidas))
 
     def digi(self, t):
         return float(np.interp(t * 30, np.arange(300), self.d))
@@ -47,11 +45,9 @@ class Soitto:
     def vasket(self, t):
         return float(np.interp(t * 30, np.arange(len(self.vask)), self.vask))
 
-    def aksentit(self, t, kesto=2.2):
-        return [(t - a, (v - .35) / .5) for a, v in self.ak if 0 <= t - a + .02 < kesto]
-
-    def lyonti(self, t, vaim=.16):
-        return min(1.3, sum(v * np.exp(-max(d, 0) / vaim) for d, v in self.aksentit(t, 1.2)))
+    def isku(self, t, vaim=.30):
+        """Ison iskun valo: täysi heti iskun ruudussa, sitten tasainen sammuminen."""
+        return max([w * np.exp(-max(0, t - a) / vaim) for a, w in ISOT if t - a > -.5 / FPS] or [0])
 
 
 def hehku(L):
@@ -65,21 +61,23 @@ def digi(x, t, S):
     """Digitaalinen Koli: korkeuskäyrät ja ruudukko hengittävät jousten voimalla; joka tahdin alku lähtee valona vuorelta katsojaa kohti."""
     h, w = x.shape[:2]
     y = np.linspace(0, 1, h)[:, None]
-    g = np.full((h, 1), .16 + 1.9 * S.digi(t) + .6 * S.lyonti(t, .25))
+    g = np.full((h, 1), .16 + 1.9 * S.digi(t))
     for a in [q for q in TAHDIT if 0 <= t - q < 1.3]:
         u = (t - a) / 1.3
         g += 2.6 * (1 - u) ** 1.2 * np.exp(-((y - (.30 + .80 * u ** 1.4)) / (.05 + .10 * u)) ** 2)
     g = np.repeat(g, w, 1)
     nimi = _t(np.arange(w) / w, .30, .34) * (1 - _t(np.arange(w) / w, .67, .71)) * (_t(y, .09, .12) * (1 - _t(y, .28, .31)))      # nimen teksti palaa tasaisesti
-    return x * (1 + (g - 1) * (1 - nimi * float(_t(t, .9, 1.1) * (1 - _t(t, 6.4, 6.8)))))[..., None]
+    return x * (1 + (g - 1) * (1 - nimi * float(1 - _t(t, AJAT["teema_klarinetti"] - .05, AJAT["teema_klarinetti"] + .05))))[..., None]
 
 
 def soi(im, ker, t, S, nimi):
+    if nimi == "a00":
+        return im
     x = (im[..., ::-1].astype(np.float32) / 255) ** 2.2                                                        # valo lasketaan lineaarisena
-    v, l = S.voima(t), S.lyonti(t)
+    v, l = S.voima(t), S.isku(t)
     h, w = x.shape[:2]
     if nimi == "a01":
-        k = float(1 - _t(t, AJAT["teema_oktaavi"] + 1.6, AJAT["teema_oktaavi"] + 2.9))
+        k = float(1 - _t(t, PUOLET[6.5], PUOLET[7.5]))
         if k > 0:
             z = digi(x, t, S)
             z = z + hehku(np.maximum(z - x, 0).astype(np.float32)) * .9
@@ -94,25 +92,25 @@ def soi(im, ker, t, S, nimi):
         tausta = 1.0
     if ker is not None:
         R, G, B = (ker[..., i].astype(np.float32) / 65535 for i in (2, 1, 0))
-        d = np.where(R > .004, G / np.maximum(R, .004), 0) * MATKA
+        ika = np.where(R > .004, -np.log(np.clip(B / np.maximum(R, .004), 1e-4, 1)) / .8, 9)                    # sekunteja railon synnystä
         if nimi != "a06":
-            x = x * (1 - .60 * np.clip(cv2.GaussianBlur(R, (0, 0), 1.0) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku himmenee, musiikki tilalle
-        syaani = np.full_like(R, .10 + 1.25 * v ** 1.8 + .9 * l) + .9 * B / np.maximum(R, .004) * (R > .004)
+            x = x * (1 - .85 * np.clip(cv2.GaussianBlur(R, (0, 0), 1.0) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku pois, musiikki tilalle
+        uusi = 4.2 * np.exp(-ika / .15) + 1.5 * np.exp(-ika / .55)                                              # polkaisun railo
+        syaani = .28 + .85 * v ** 1.5 + uusi + 2.8 * l
         kulta = np.zeros_like(R)
-        for dt, a in S.aksentit(t):
-            dt = max(dt, 0)
-            syaani += 3.4 * a * np.exp(-dt / .85) * np.exp(-((d - 125 * dt) / (7 + 22 * dt)) ** 2)
         for a in S.torvi:
-            if 0 <= t - a < 3:
-                q = t - a
-                kulta += 3.6 * np.exp(-q / 1.1) * np.exp(-((d - 95 * q) / (9 + 26 * q)) ** 2) + .8 * np.exp(-q / .9)
+            q = t - a
+            if -.5 / FPS < q < 3:
+                kulta += (1.1 + .9 * uusi) * np.exp(-max(q, 0) / .8)
+        if nimi in ("a02", "a02b") and t < PUOLET[18]:                                                         # laiturilla torvi soi yksin: valo on sen
+            syaani = syaani * .45
         val = np.clip(syaani / 3.5, 0, 1)[..., None]
         L = R[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .60, .18]))
         L = L.astype(np.float32) * .62
         x = x + L + hehku(L) * (.9 + .8 * v)
     r = np.clip((x[..., 0] - x[..., 2]) / (x[..., 0] + .02), 0, 1) * _t(x[..., 0], .10, .55)                     # iltarusko ja sen heijastus
     x = x * (1 + tausta * r[..., None] * S.vasket(t) * np.array([.62, .22, .05])).astype(np.float32)
-    x = x * (1 + tausta * (.30 * (v - .55) + .13 * l))                                                           # koko kuvan valo hengittää
+    x = x * (1 + tausta * (.22 * (v - .55) + .10 * l))                                                           # koko kuvan valo hengittää
     x = np.where(x > .8, .8 + .2 * (1 - np.exp(-(x - .8) / .2)), x)
     return (np.clip(x, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)[..., ::-1]
 
@@ -140,8 +138,8 @@ if __name__ == "__main__":
         m = int(round((t1 - t0) * FPS))
         i_ = range(m) if not vain else [min(m - 1, int(q * m)) for q in vain.get(n, [])]
         (U / n).mkdir(exist_ok=True)
-        T += [(str(A / n / f"{i:05d}.jpg"), str(K / n / f"{i:05d}.png"), str(U / n / f"{i:05d}.jpg"), t0 + i / FPS, n) for i in i_]
-        puuttuu = [q[1] for q in T if q[4] == n and n != "a01" and not Path(q[1]).exists()]
+        T += [(str(A / n / f"{i:05d}.jpg"), str(K / n / f"{i:05d}.png"), str(U / n / f"{i:05d}.jpg"), t0 + i / FPS, n) for i in i_ if t0 + i / FPS >= 0 or n == "a00"]
+        puuttuu = [q[1] for q in T if q[4] == n and n not in ("a00", "a01") and not Path(q[1]).exists()]
         if puuttuu:
             print("KERROS PUUTTUU", n, len(puuttuu))
     with ProcessPoolExecutor(10) as p:

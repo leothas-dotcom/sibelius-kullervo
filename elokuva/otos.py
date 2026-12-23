@@ -13,6 +13,8 @@ import paikat as Q
 
 _a = json.load(open(K.JUURI / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
 AJAT, TAHDIT = _a["ajat"], {int(k): v for k, v in _a["tahdit"].items()}
+_i = json.load(open(K.JUURI / "annotations" / "iskut_kullervo1.json", encoding="utf8"))                       # analysis/iskut.py: iskut äänestä, ei koodista
+PUOLET, ISOT = {float(k): v for k, v in _i["puolitahdit"].items()}, _i["isot"]
 
 
 def T(nimi, loppu=False):
@@ -21,6 +23,8 @@ def T(nimi, loppu=False):
 
 def tahti(x):
     """Tahdin (murto-osin) aika sekunteina."""
+    if float(x) in PUOLET:
+        return PUOLET[float(x)]
     i = int(math.floor(x))
     a, b = TAHDIT[i], TAHDIT.get(i + 1, TAHDIT[i] + 1.36)
     return a + (b - a) * (x - i)
@@ -29,6 +33,11 @@ def tahti(x):
 def puolinuotit(t0, t1):
     out = [q for n in sorted(TAHDIT) for q in (tahti(n), tahti(n + .5))]
     return [q for q in out if t0 <= q <= t1]
+
+
+def isku(a, b):
+    """Vahvin äänestä mitattu isku tahtien a ja b välissä."""
+    return max((q for q in ISOT if tahti(a) + .1 < q[0] < tahti(b) - .1), key=lambda q: q[1])[0]
 
 
 def mh(x, y, z=0.0):
@@ -64,7 +73,7 @@ class Otos:
         c.clip_start, c.clip_end = .05, 60000
         P, R, L, D = [], [], [], []
         edel = None
-        r = np.random.default_rng(int(self.t0 * 10))
+        r = np.random.default_rng(abs(int(self.t0 * 10)))
         fa = r.uniform(0, 6.28, 9)
         for i, t in enumerate(self.t):
             p, k, l = fn(t, i)
