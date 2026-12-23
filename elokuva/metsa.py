@@ -132,6 +132,19 @@ def m_tykky():
     return m
 
 
+def m_havu():
+    """Havut: tumma, kylmä vihreä, kärjissä kuuraa. Puuosa ruskea."""
+    m, s, ul = uusi("Havu")
+    P = s.n("ShaderNodeNewGeometry", ulos="Position")
+    vih = s.vari(s.ala(s.kohina(P, 3.0, 4, .6), .3, .7), (.012, .030, .020), (.034, .058, .034))
+    kuura = s.m("MULTIPLY", s.ala(s.kohina(P, 9.0, 4, .7), .46, .66), .55)
+    v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.62, .68, .74)), (.060, .042, .032))
+    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .62, "Specular IOR Level": .30})
+    mx = s.n("ShaderNodeMixShader", {0: .22, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.10, .16, .07)})})
+    usva(s, ul, mx)
+    return m
+
+
 def kuuset(maa, alue=(-75, 75, -45, 170), tiheys=.052, siemen=4, vapaa=2.1, kiellot=(), linjat=(), lisat=()):
     """Puiden paikat: (x, y, z, korkeus). vapaa: matka polun reunasta. kiellot: [(x, y, säde)], esim. kameran paikka."""
     r = np.random.default_rng(siemen)
@@ -174,12 +187,16 @@ class Metsa:
         self.tp = np.full(n, np.inf) if pudotus is None else np.asarray(pudotus, float)
         ko = P[:, 3] / KORK
         self.ml = m_tykky()
+        self.mh = m_havu()
         self.lumet = []
         for k in range(6):
             j = np.flatnonzero(self.laji == k)
             ob = Q.verkko(f"tykky{k}", self.z[f"V{k}"], self.z[f"F{k}"], self.ml, silea=True)
             g = RA.instanssit(f"Tykyt{k}", P[j, :3], np.where(self.tp[j] <= o.t0, 0, ko[j]), self.kierto[j], [ob])
             self.lumet.append((g, j, ko[j]))
+            H = self.z[f"H{k}"]                                                             # oksat ja havut: samat ennen iskua ja sen jälkeen
+            hv = Q.verkko(f"havut{k}", H.reshape(-1, 3), np.arange(len(H) * 3).reshape(-1, 3), self.mh, dict(puu=self.z[f"K{k}"]))
+            RA.instanssit(f"Havut{k}", P[j, :3], ko[j], self.kierto[j], [hv])
         obs = RA._puumallit("fir_tree_01", r"^fir_tree_01_[a-z]_LOD1$")
         for q in obs:
             V = np.empty(len(q.data.vertices) * 3, np.float32)
@@ -191,7 +208,7 @@ class Metsa:
             V[:, :2] -= ke + (la - ke) * (V[:, 2:] / h)
             w = np.percentile(np.hypot(V[:, 0], V[:, 1]), 97)
             print("kuusi", q.name, "keski", ke.round(2), "latva", la.round(2), "leveys", (w / h).round(3))
-            V *= np.array([1.62 / KORK / (w / h), 1.62 / KORK / (w / h), .975]) / h          # havujen kärjet pistävät lumityynyjen välistä
+            V *= np.array([1.30 / KORK / (w / h), 1.30 / KORK / (w / h), .975]) / h          # havujen kärjet pistävät lumityynyjen välistä
             q.data.vertices.foreach_set("co", V.ravel())
             q.data.update()
         RA.instanssit("Puut paljaat", P[:, :3], P[:, 3], self.kierto, obs, .0)
@@ -233,7 +250,7 @@ class Metsa:
         V = np.array([v.co for v in b.data.vertices])
         F = np.array([list(p.vertices) for p in b.data.polygons])
         bpy.data.objects.remove(b)
-        V = V * (1 + .42 * RA.kohina(V[:, 0] * 2.2 + 9, V[:, 1] * 2.2 + V[:, 2] * 3.1, 1.0, 3, 5))[:, None]
+        V = V * (.85 + .85 * RA.kohina(V[:, 0] * 2.6 + 9, V[:, 1] * 2.6 + V[:, 2] * 3.7, 1.0, 4, 5))[:, None]
         ob = Q.verkko("paakku", V, F, self.ml, silea=True)
         self.pg = RA.instanssit("Paakut", self.pa, np.zeros(m), self.pf[:, 2], [ob])
         # pöly: hieno lumi, joka irtoaa paakuista ja jää leijumaan
@@ -313,7 +330,7 @@ def _pilvi(n, vokseli=.22):
     """Lumipilvi: pisteistä tehty tilavuus, jonka läpi aurinko paistaa. Attribuutti sade = pisteen säde."""
     m, s, ul = uusi("Lumipilvi")
     P = s.n("ShaderNodeNewGeometry", ulos="Position")
-    k = s.ala(s.kohina(P, .95, 5, .62), .36, .66)
+    k = s.ala(s.kohina(P, .95 * (.22 / vokseli) ** .85, 6, .66), .38, .66)                    # pienessä pöllähdyksessä myös kuvio on pieni
     d = s.m("MULTIPLY", s.m("MULTIPLY", s.attr("density", "Fac"), k), s.arvo("tiheys", 1.0))
     s.t.links.new(s.n("ShaderNodeVolumePrincipled", {"Color": (.94, .95, .98), "Density": d, "Anisotropy": .45, "Emission Color": (*PILVEN_VARI, 1), "Emission Strength": s.m("MULTIPLY", d, PILVEN_VALO)}).outputs[0], ul.inputs["Volume"])
     me = bpy.data.meshes.new("pilvi")
@@ -760,9 +777,9 @@ def m06(o):
     to = TU.Tokka(o, maa, pa, pako=(t - .02, np.array([-1.5, -1.2]), 10.0), kamera=(0, -6), turkki=4, karvaa=40000)
     o.joka(to.paivita)
     r = np.random.default_rng(8)
-    m = 170
+    m = 520
     q, w = r.uniform(0, 6.28, m), r.uniform(.2, 1.0, m)
-    Pilvet(o, np.column_stack([t + r.uniform(0, .05, m), .85 + .2 * np.cos(q), .2 * np.sin(q), np.full(m, .05), 4.2 * np.cos(q) * w, 3.4 * np.sin(q) * w, r.uniform(.6, 3.4, m) * w, r.uniform(.13, .32, m), r.uniform(1.0, 2.2, m)]), tiheys=1.7, vokseli=.08, pyorre=.15, vajoaa=.4)
+    Pilvet(o, np.column_stack([t + r.uniform(0, .05, m), .85 + .2 * np.cos(q), .2 * np.sin(q), np.full(m, .05), 4.2 * np.cos(q) * w, 3.4 * np.sin(q) * w, r.uniform(.6, 3.4, m) * w, r.uniform(.07, .19, m), r.uniform(.8, 2.2, m)]), tiheys=1.25, vokseli=.055, pyorre=.15, vajoaa=.4)
     lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4)
     lo.isku(t, (.85, 0, .03), (0, 0, 1), 700, 4.2, .014, .95, ala=.32)
     lo.valmis()
@@ -921,14 +938,14 @@ def _vihassa(o, h, maa, suunta, paikka, kumara=.16):
     return e, hit
 
 
-def _iskupilvet(o, P, hit, n=70, voima=1.0, kasvu=0.0):
+def _iskupilvet(o, P, hit, n=170, voima=1.0, kasvu=0.0):
     r, H_ = np.random.default_rng(21), []
     for j, (t, w) in enumerate(hit):
         p = P[int(np.clip(round((t - o.t0) * N.FPS), 0, len(P) - 1))]
         g = 1 + kasvu * j
         for a, u in zip(r.uniform(0, 6.28, int(n * w * g)), r.uniform(.15, 1.0, int(n * w * g))):
-            H_.append((t + r.uniform(0, .04), p[0] + .25 * math.cos(a), p[1] + .25 * math.sin(a), .08, 3.3 * u * voima * math.cos(a), 3.3 * u * voima * math.sin(a), r.uniform(.6, 3.2) * voima * g ** .5, r.uniform(.14, .32) * voima * g ** .5, r.uniform(.9, 2.0) * g ** .5))
-    Pilvet(o, H_, tiheys=1.7, vokseli=.10, pyorre=.18, vajoaa=.5)
+            H_.append((t + r.uniform(0, .04), p[0] + .25 * math.cos(a), p[1] + .25 * math.sin(a), .08, 3.3 * u * voima * math.cos(a), 3.3 * u * voima * math.sin(a), r.uniform(.6, 3.2) * voima * g ** .5, r.uniform(.07, .19) * voima * g ** .5, r.uniform(.9, 2.0) * g ** .5))
+    Pilvet(o, H_, tiheys=1.3, vokseli=.065, pyorre=.18, vajoaa=.5)
     lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4)
     for t, w in hit:
         p = P[int(np.clip(round((t - o.t0) * N.FPS), 0, len(P) - 1))]
@@ -971,7 +988,7 @@ def m09b(o):
     DE.nayttele(o, h, e, .95)
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": 1.0, "huuto": .9 * max([w * math.exp(-max(q - t, 0) / .30) for t, w in hit if q >= t - .06] or [0])}, raapays=False)
     valaise(o, h, 520, 80)
-    f = _iskupilvet(o, h.P["root"], hit, n=60)
+    f = _iskupilvet(o, h.P["root"], hit, n=150)
     k = o.sile(h.P["root"], 1.0)
 
     def kam(q, i):
@@ -988,7 +1005,7 @@ def m09c(o):
     DE.nayttele(o, h, e, .95)
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": 1.0, "huuto": .6}, raapays=False)
     valaise(o, h, 560, 60)
-    f = _iskupilvet(o, h.P["root"], hit, n=90, voima=1.15, kasvu=.55)
+    f = _iskupilvet(o, h.P["root"], hit, n=230, voima=1.15, kasvu=.55)
     k = o.sile(h.P["root"], 1.0)
 
     def kam(q, i):

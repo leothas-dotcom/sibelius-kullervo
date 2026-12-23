@@ -299,7 +299,7 @@ class Tokka:
 
 class Tuisku:
     """Tuulen ajama lumi: hiutaleet ovat lyhyitä viiruja (matka sulkimen aikana), ja maan pinnassa juoksee matalia lumikäärmeitä. voima 0..1."""
-    def __init__(self, o, maa, kam, tuuli=(9.0, 3.2, -.25), n=60000, voima=1.0, valo=.30, matala=70, siemen=3):
+    def __init__(self, o, maa, kam, tuuli=(9.0, 3.2, -.25), n=60000, voima=1.0, valo=.30, matala=0, siemen=3):
         self.o, self.maa, self.kam, self.w, self.voima = o, maa, kam, np.array(tuuli, float), voima if callable(voima) else (lambda t: voima)
         r = np.random.default_rng(siemen)
         self.r = r
@@ -331,7 +331,7 @@ class Tuisku:
         X, Y = np.meshgrid(np.linspace(-70, 70, 141), np.r_[np.linspace(-12, 40, 105), np.linspace(41, 260, 110)], indexing="ij")
         a_ = np.arange(X.size).reshape(X.shape)
         F = np.stack([a_[:-1, :-1], a_[1:, :-1], a_[1:, 1:], a_[:-1, 1:]], -1).reshape(-1, 4)
-        for j, z in enumerate((.05, .15, .30, .52, .85)):
+        for j, z in enumerate((.05, .15, .30, .52, .85) if matala else ()):                      # matalat lumikäärmeet vain kauas: läheltä ne piirtyisivät jalkoihin raitoina
             ob = Q.verkko(f"lumikaarme{j}", np.stack([X, Y, maa(X, Y) + z + .0012 * np.maximum(Y, 0)], -1).reshape(-1, 3), F, m2, dict(h=np.full(X.size, (.80, .62, .46, .30, .17)[j])), silea=True)
             ob.visible_shadow = ob.visible_glossy = ob.visible_diffuse = False
         o.joka(self.paivita)
