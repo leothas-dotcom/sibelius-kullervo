@@ -9,7 +9,7 @@ Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, s
 - **Kasvot rakennetaan mahdollisimman hyvin,** koska ilmeet näkyvät niissä. Niitä ei piiloteta.
 - **Sinisukka** tarkoittaa Nikon tulkinnan mukaan varakkaan perheen poikaa, ei sukkien väriä. Sukat voivat olla siniset, mutta sen pitää olla taiteellinen valinta.
 
-**Tarina tehdään kuunteluoppaasta:** ensin katsotaan, mitä musiikissa tapahtuu, ja tapahtuma johdetaan siitä, ei toisinpäin (Niko klo 14.52, hylkäsi sovitetun tarinan "Valo jäällä"). Ehdotus koko elokuvaksi, raadin valitsemista ideoista: `docs/elokuva.md` ("Maa vastaa"). Niko ei ole vielä hyväksynyt sitä, joten keskiosaa ei rakenneta sen eikä alla olevan kaaren varaan ennen hänen päätöstään.
+**Tarina tehdään kuunteluoppaasta:** ensin katsotaan, mitä musiikissa tapahtuu, ja tapahtuma johdetaan siitä (Niko klo 14.52). Nikon toiveet ja hyväksytty perusidea ovat sivulla `docs/NIKO.md`. Tämän tiedoston juoni ("Liian raskas jäälle") on tarkistettava sitä vasten ennen kuin keskiosaa rakennetaan: siitä puuttuvat vuosi 2027 ja matka Suomen läpi.
 
 ## Yksi lause
 Yksi yö ja yksi matka: Kullervo lähtee pyörällä laiturilta järven ympäri, ja järvi näyttää sen, mitä hän ei itse näytä. Lopussa tie loppuu, hän astuu jäälle, ja jää repeää hänen vihastaan.

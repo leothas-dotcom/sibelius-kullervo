@@ -1,6 +1,6 @@
 # Kullervo, I osa: "Maa vastaa"
 
-**Tila: ehdotus 23.12.2026, odottaa Nikon sanaa.** Tehty järjestyksessä: taustatutkimus, 30 ideaa, viiden hengen raati, kuunteluoppaan 76 kohtaa.
+**Tila: vedetty pois 23.12.2026. Ei käytössä: vuosi 2027 puuttui, ja mukana oli jo hylättyjä ideoita. Katso `docs/NIKO.md`.**
 
 ## Yksi lause
 Yksinäinen Kullervo haluaa, että edes joku vastaisi hänelle. Maa vastaa jokaiseen hänen eleeseensä aina suurempana, kunnes hän näkee, kuka siellä on: hän itse.

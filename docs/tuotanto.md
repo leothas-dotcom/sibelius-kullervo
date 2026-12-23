@@ -2816,3 +2816,10 @@ Raportit: `runs/kortti/ilta/koko1/raportit2/K01…K17.md`. Nykäysmittari: `runs
 > "Esitä vaikka raadille niin kuin 30 vahvinta ideaa ja raati valitsee sit niistä semmoset toimivimmat."
 
 > "niin parhailla perusteluilla, että raadille pitää antaa ne perustelut, miksi tässä nyt näin käy ja näin. Niin sitten raadin pitää olla joko vakuuttunut tai ei vakuuttunut."
+
+### 23.12.2026 klo 15.09–15.10 – Niko: Kullervo 2027 unohtui; miten asiat pysyvät mielessä (sanatarkasti)
+> "Joo, mutta nyt sä oot unohtanut sen koko pointin tästä näin, eli se oli nyt se kullervo vuonna 2027."
+
+> "nyt me ollaan jo tosissaan niinku sanoa, että kohta 29 versiota tehty tästä näin ja yksikään ei ole vielä niinku säväyttänyt. (...) lue vaikka joka ikinen niinku dokumentti, mikä me ollaan tehty tästä asiasta. Niin mä oon yrittänyt koko ajan omasta mielestäni tätä samaa asiaa kertoa, mutta sä koko ajan unohdat ne. Niin miten ne pysyis niinku mielessä? Me tehtiin sit se infografiki ja kaikkea. Niin ei pysy vaan mielessä. Sit sä kehität jotain ihan sutonin juttua nyt."
+
+Tehty: kaikki Nikon sanat luettu alusta, sivu `docs/NIKO.md`, joka latautuu joka istuntoon. Ehdotus "Maa vastaa" vedetty pois (`docs/hylatyt/elokuva_maa_vastaa.md`).
