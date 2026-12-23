@@ -38,12 +38,13 @@ function jana(S) {
     x += d + DXC; irti = irtiU;
   });
   const vika = loikat[loikat.length - 1], tH = lahin(aika('triangeli_trilli')), xP = vika.x1 + DXC + 0.55;   // suuren loikan ponnistuspaikka
-  const iso = { t0: t15, t1: tH, x0: xP, x1: xP + 3.0, h: 0.6 };
+  const iso = { t0: 2 * aika('kaanon_huippu') - tH, t1: tH, x0: xP, x1: xP + 3.0, h: 0.6 };
   // alastulon jälkeen kävely, juoksu, hidastus: nopeuksista matka
-  const jat = I.matka([[tH, 0.55], [tH + 0.5, 0.15], [tH + 1.3, 0.62], [tLE - 0.35, 0.65], [tLE + 0.7, 3.5], [tNO, 3.7], [tNO + 1.0, 1.0], [tA31, 0.32], [tA31 + 0.3, 0.0]], iso.x1);
+  const jat = I.matka([[tH, 0.55], [tH + 0.5, 0.15], [tH + 1.3, 0.62], [tLE - 0.35, 0.65], [tLE + 0.7, 3.5], [tNO, 3.7], [tNO + 0.5, 1.6], [tNO + 0.9, 0.0], [tNO + 1.2, 0.0]], iso.x1);
+  const tS = tNO + 0.9;   // 4:57,3: hän seisoo
   // tömistävät askeleet: viimeinen (lähijalka) iskulla isku_fis
-  const tomi = [...isk.filter((q) => q > tA31 + 0.4 && q < tB - 0.3), tB], xs = jat.x(tA31 + 0.3);
-  const astu = tomi.map((t, i) => ({ t, x: xs + 0.50 + 0.36 * i, E: (tomi.length - 1 - i) % 2 === 0, voima: (i + 1) / tomi.length }));
+  const nf = aika('nousu_fis'), tomi = [0, 1.3, 2.0, 2.6, 3.0, 3.3, 3.6].map((d) => nf + d).concat(tB), xs = jat.x(tS);   // 4:57,8 · 4:59,1 · 4:59,8 · 5:00,4 · 5:00,8 · 5:01,1 · 5:01,4 · katkeaa 5:01,8
+  const astu = tomi.map((t, i) => ({ t, x: xs + 0.45 + 0.27 * i, E: (tomi.length - 1 - i) % 2 === 0, voima: (i + 1) / tomi.length }));
   const xB = astu[astu.length - 1].x;                                                               // katkeamiskohta
   // lankkujen jaot: loikissa puolivälissä alastulojen välissä, muualla 1,9 m välein; kokeiltava lankku alkaa x = -1,75
   const rajat = [-1.75]; for (let q = -1.75 - 1.9; q > -13; q -= 1.9) rajat.push(q);
@@ -56,8 +57,11 @@ function jana(S) {
   rajat.sort((a, b) => a - b); const rj = rajat.filter((v, i) => !i || v - rajat[i - 1] > 0.55);
   // alastulot (lankun notko, kuura, kimallus): t, x, voima
   const osumat = [{ t: tK, x: xKav(tK) + 0.29, v: 0.25 }, ...kav.slice(0, 1).map(() => ({ t: kav[1] - 0.45, x: xKav(kav[1]) + 0.05, v: 0.7 })), ...kav.slice(1).map((t) => ({ t, x: xKav(t) + 0.27, v: 0.3 })),
-    ...loikat.map((l) => ({ t: l.t1, x: l.x1 + 0.13, v: 0.75 })), { t: iso.t1, x: iso.x1 + 0.05, v: 1.6 }, ...astu.slice(0, -1).map((a) => ({ t: a.t, x: a.x, v: 0.45 + 0.9 * a.voima, tomi: 1 }))];
-  return (J = { S, isk, t0, tK, t14, t15, tLE, tNO, tA31, tB, kav, vaihe, xKav, loikat, iso, jat, astu, xB, rj, bA, bB, osumat, TC, DXC, xs });
+    ...loikat.map((l) => ({ t: l.t1, x: l.x1 + 0.13, v: 0.75 })), { t: iso.t1, x: iso.x1 + 0.05, v: 1.6 }, ...astu.slice(0, -1).map((a) => ({ t: a.t, x: a.x, v: 0.35 + 1.7 * a.voima, voima: a.voima, tomi: 1 }))];
+  // ponnahdukset: jalka lähtee, taakse jäänyt lankku ponnahtaa ja heittää kuuransa uudestaan (4:32 · 4:36,4 · 4:42,9)
+  const e3 = loikat.filter((l) => l.t1 < aika('kaanon_fis_3') - 0.3).pop();
+  const ponn = [{ t: kav[0] + 0.3, x: xKav(tK) + 0.29 }, { t: aika('kaanon_fis_2') + 0.4, x: loikat[0].x0 + 0.2 }, { t: aika('kaanon_fis_3'), x: e3.x1 + 0.13 }];
+  return (J = { S, isk, t0, tK, t14, t15, tLE, tNO, tA31, tB, kav, vaihe, xKav, loikat, iso, jat, astu, xB, rj, bA, bB, osumat, ponn, TC, DXC, xs, tS });
 }
 // hänen origonsa x ja ilmakorkeus
 function paikka(j, t) {
@@ -70,8 +74,8 @@ function paikka(j, t) {
   const v = j.loikat[j.loikat.length - 1], n = j.loikat.length - 1, iso = j.iso;
   if (t < iso.t0) { const u = clamp((t - v.t1) / (iso.t0 - v.t1), 0, 1); return { x: v.x1 + (iso.x0 - v.x1) * smoother(0, 0.75, u), y: 0, i: n, u, kyykky: 1 }; }
   if (t < iso.t1) { const u = (t - iso.t0) / (iso.t1 - iso.t0); return { x: lerp(iso.x0, iso.x1, u), y: 4 * iso.h * u * (1 - u), u, suuri: 1 }; }
-  if (t < j.tA31 + 0.3) return { x: j.jat.x(t), y: 0 };
-  const A = j.astu; let x = j.xs, ed = j.tA31 + 0.3, ex = j.xs;
+  if (t < j.tS) return { x: j.jat.x(t), y: 0 };
+  const A = j.astu; let x = j.xs, ed = j.tS, ex = j.xs;
   for (const a of A) { const xo = a.x - 0.26; if (t < a.t) return { x: lerp(ex, xo, smoother(ed + 0.1, a.t, t)), y: 0 }; ex = x = xo; ed = a.t; }
   return { x, y: 0 };
 }
@@ -80,8 +84,9 @@ function notko(j, x, t) {
   let i = 0; while (i < j.rj.length - 2 && x >= j.rj[i + 1]) i++;
   const a = j.rj[i], b = j.rj[i + 1]; if (x < a || x > b) return 0;
   let d = 0; for (const o of j.osumat) { const u = t - o.t; if (u < -0.02 || u > 1.3 || o.x < a || o.x > b) continue; d += 0.052 * o.v * Math.exp(-u / 0.28) * Math.cos(u * 15) * Math.min(1, (u + 0.02) / 0.06); }
+  for (const o of j.ponn) { const u = t - o.t + 0.12; if (u > 0 && u < 1.0 && o.x >= a && o.x < b) d -= 0.11 * Math.exp(-u / 0.3) * Math.sin(u * 13); }
   if (t < j.tB) { const h = paikka(j, t); if (!(h.y > 0.02) && h.x + 0.1 >= a && h.x + 0.1 < b) d += 0.014 + (t > j.tA31 ? 0.010 : 0); }
-  return clamp(d, -0.025, 0.095) * Math.sin(PI * clamp((x - a) / (b - a), 0.04, 0.96)) ** 0.7;
+  return clamp(d, -0.085, 0.15) * Math.sin(PI * clamp((x - a) / (b - a), 0.04, 0.96)) ** 0.7;
 }
 
 // ================================================================ LANKUT: kappale piirretään etupinnan tasoon; yläpinta perspektiivistä
@@ -223,6 +228,7 @@ function loikka(h) {
 }
 // kädet levällään: toinen eteen, toinen taakse, samalla korkeudella hieman olkalinjan alla, kyynärpäät pehmeät
 const levalle = (a, k, heilu = 0) => (k <= 0 ? a : sekoitaAsento(a, { ...a, vE: [-66 + heilu, 24, 6], vT: [66 + heilu, 24, 6], kE: 0.3, kT: 0.3, ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, k));
+const seisoo = () => poh({ lx: -0.05, ly: 4.0, s1: 0, s2: -3, kaula: -2, paa: -10, jE: [0.45, 0.28, 0], jT: [-0.40, 0.28, 0], vE: [-10, 18, 6], vT: [10, 18, 6] });
 function asentoHetki(j, t) {
   const h = paikka(j, t); let a, ilme, kaanto = 0.62;
   const vikaT = j.loikat[j.loikat.length - 1].t1;
@@ -251,7 +257,7 @@ function asentoHetki(j, t) {
       const lasku = poh({ lx: -0.1, ly: 3.25, s1: 16, s2: 22, kaula: 4, paa: -2, jE: [0.45, 0.28, 0], jT: [-0.40, 0.28, 0], vE: [-60, 26, 6], vT: [62, 26, 6] });
       a = sekoitaAsento(sekoitaAsento(kyy, lento, smoother(0, 0.22, u)), lasku, smoother(0.72, 1, u));
       const kiinni = smoother(0.12, 0.35, u) * (1 - smoother(0.86, 1, u)); ilme = sekoita(NAURU, { ...NAURU, luomiAukko: 0, suuAukko: 0.55, leukaAlas: 0.3 }, kiinni); }
-  } else if (t < j.tA31 + 0.3) {               // alastulo, naurava kävely, juoksu, hidastus
+  } else if (t < j.tS) {                       // alastulo, naurava kävely, juoksu, hidastus
     const d = t - j.iso.t1, m = ((j.jat.x(t) - j.iso.x1) / I.KAVELY_M) % 1;
     const lasku = poh({ lx: -0.1, ly: 3.25, s1: 16, s2: 22, kaula: 4, paa: -2, jE: [0.45, 0.28, 0], jT: [-0.40, 0.28, 0], vE: [-60, 26, 6], vT: [62, 26, 6] });
     const kv = { ...kavely(m < 0 ? m + 1 : m), istuinLaji: 'ei' };
@@ -261,13 +267,14 @@ function asentoHetki(j, t) {
     a.s1 += 2 * Math.sin(d * 9) * (1 - smoother(1.2, 2.4, d)); a.s2 += 3 * Math.sin(d * 9) * (1 - smoother(1.2, 2.4, d));   // nauru hytkyttää
     const v = j.jat.v(t), juo = smoother(0.9, 2.3, v);
     if (juo > 0) { const r = juoksu(j.jat.x(t) / I.JUOKSU_M, { ilo: 1 }); a = sekoitaAsento(a, r, juo); a = vastaKadet(a, juo); }
+    a = sekoitaAsento(a, seisoo(), smoother(j.tS - 0.45, j.tS, t));
     const hyy = smoother(j.tNO, j.tNO + 0.8, t);
     ilme = sekoita(NAURU, { ...sekoita('lepo', 'ihmetys', 0.5), katseY: -0.55, suuKaari: -0.05 }, hyy); ilme = sekoita(ilme, ILMEET.uhma, smoother(j.tA31 - 0.5, j.tA31 + 0.25, t));
     a.paa += -16 * hyy * (1 - smoother(j.tA31 - 0.5, j.tA31 + 0.2, t)); a.kaula -= 4 * hyy * (1 - smoother(j.tA31 - 0.5, j.tA31 + 0.2, t));
   } else {                                     // tömistys, katkeaminen
-    const A = j.astu, jalka = (E) => { let x = j.xs + (E ? 0.14 : -0.1), ed = j.tA31 + 0.3;
+    const A = j.astu, jalka = (E) => { let x = j.xs + (E ? 0.11 : -0.096), ed = j.tS;
       for (const s of A) { if (s.E !== E) { ed = s.t; continue; } if (t >= s.t) { x = s.x; ed = s.t; continue; }
-        const u = clamp((t - ed - 0.06) / (s.t - ed - 0.06), 0, 1), n = s.voima, ylos = (0.35 + 1.15 * n) * Math.sin(PI * Math.min(1, u / 0.78) * 0.5) * (1 - smooth(0.80, 1, u));
+        const u = clamp((t - ed - 0.06) / (s.t - ed - 0.06), 0, 1), n = s.voima, ylos = (0.35 + 1.15 * n) * clamp((s.t - ed) / 0.7, 0.45, 1) * Math.sin(PI * Math.min(1, u / 0.78) * 0.5) * (1 - smooth(0.80, 1, u));
         return { x: lerp(x, s.x, smoother(0.05, 0.85, u)), y: ylos, k: -18 * smooth(0.3, 0.8, u) * (1 - smooth(0.85, 1, u)), u, n }; }
       return { x, y: 0, k: 0 }; };
     const E = jalka(true), T = jalka(false), rel = (q) => [(q.x - h.x) / H, 0.28 + q.y, q.k], ylh = Math.max(E.y, T.y);
@@ -277,6 +284,7 @@ function asentoHetki(j, t) {
       vE: [lerp(-26, 34, smoother(0, 1, T.y > 0 ? 1 : 0)), 50 + 20 * raivo, 0], vT: [10, 60, 0], kE: 1, kT: 1 });
     const hE = smoother(0, 0.9, E.y), hT = smoother(0, 0.9, T.y); a.vE = [-14 + 44 * hT - 30 * hE - 14 * ylh * 0.2, 52 + 14 * raivo, 0]; a.vT = [-6 + 44 * hE - 26 * hT, 52 + 14 * raivo, 0];
     ilme = sekoita(ILMEET.uhma, { ...ILMEET.raivo, suuAukko: 0.3, luomiAukko: 0.45, katseY: 0.35 }, raivo);
+    a = sekoitaAsento(seisoo(), a, smoother(j.tS, j.tS + 0.35, t));
     const d = t - (j.tB - 0.03);
     if (d >= 0) {                              // lähijalka polveen asti veteen, toinen polvi lankulle
       const k = smoother(0, 0.30, d), rauha = smoother(0.12, 0.55, d);
@@ -334,9 +342,20 @@ function suoMaailma(S, t, tr, kam, o = {}) {
   });
   // ponnistus: kuura nousee pilvenä jalan alta
   j.loikat.forEach((l, i) => { const d0 = tr - l.t0; if (d0 >= 0 && d0 < 1.3) kuurat.push(...pollahdys(l.x0 + 0.05, Y + 0.015, ZH - 0.02, tr, l.t0 - 0.02, 0.24, { n: 16, siemen: i + 40, k: 0.6, yla: 0.8, kesto: 1.3 })); });
+  // kuura kimaltaa kaksi kertaa tahdissa: 4:30,7 alkaen hänen edessään, 4:34,2 alkaen askelten alla, 4:47,4 asti
+  const k0 = aika('triangeli_2'), k1 = k0 + 3.5, k2 = aika('kaanon_huippu') + 0.3;
+  j.isk.forEach((ti, i) => { const d0 = tr - ti; if (ti < k0 - 0.05 || ti > k2 || d0 < 0 || d0 > 0.6) return;
+    const edessa = ti < k1 - 0.1, hx0 = paikka(j, ti).x, a0 = smooth(0, 0.04, d0) * Math.exp(-d0 / 0.2), n = edessa ? 34 : 16;
+    for (let m = 0; m < n; m++) { const r1 = hash1(i * 37 + m * 7 + 5), r2 = hash1(i * 19 + m * 11 + 6), r3 = hash1(i * 23 + m * 3 + 7);
+      const x = edessa ? Math.max(hx0 + 0.45, -1.7) + (m + r1) / n * 4.6 : hx0 - 0.55 + (m + r1) / n * 1.25;
+      kuurat.push(...kimalle(x, Y + 0.012 + 0.03 * r2, m % 3 ? 0.02 + 0.2 * r2 : 0.5 + 0.2 * r2, 0.016 + 0.020 * r3, a0 * (0.75 + 0.5 * r3))); } });
+  j.ponn.forEach((q, i) => { const d0 = tr - q.t; if (d0 < 0 || d0 > 1.4) return;
+    kuurat.push(...pollahdys(q.x, Y + 0.02, ZH - 0.02, tr, q.t, 0.42, { n: 30, siemen: i + 70, k: 1, yla: 1.1, kesto: 1.4 }));
+    for (let m = 0; m < 16; m++) { const r1 = hash1(i * 41 + m * 7 + 8), r2 = hash1(i * 43 + m * 11 + 9); kuurat.push(...kimalle(q.x + (r1 - 0.5) * 0.9 * (0.4 + d0), Y + 0.03 + 0.55 * r2 * Math.sin(PI * Math.min(1, d0 / 1.2)), ZH - 0.05, 0.014 + 0.012 * r1, (1 - d0 / 1.4) * sammu)); } });
   // suurimman loikan alastulo: koko lankun kuura leijuu
   const dL = tr - j.iso.t1;
-  if (dL > 0 && dL < 3.6) for (let n = 0; n < 150; n++) { const r1 = hash1(n * 7 + 901), r2 = hash1(n * 13 + 902), r3 = hash1(n * 19 + 903), e = 1 - Math.exp(-dL / 0.45); const x = j.iso.x1 + (r1 - 0.5) * 2.3, y = Y + 0.02 + (0.2 + 1.9 * r2) * e - 0.06 * dL * dL * r3, al0 = (1 - dL / 3.6) * (0.5 + 0.5 * Math.sin(tr * (5 + 6 * r3) + n)) * sammu; if (y > Y) kuurat.push(...kimalle(x, y, ZH, 0.006 + 0.010 * r3, al0).map((q) => ({ ...q, z: n % 6 ? ZH + 0.08 + 0.001 * n : ZH - 0.05, jz: undefined }))); }
+  const kesto = 4.0;   // 4:51,8 asti
+  if (dL > 0 && dL < kesto) for (let n = 0; n < 150; n++) { const r1 = hash1(n * 7 + 901), r2 = hash1(n * 13 + 902), r3 = hash1(n * 19 + 903), e = 1 - Math.exp(-dL / 0.45); const x = lerp(j.iso.x1, htr.x, smoother(0.3, 1.6, dL)) + (r1 - 0.5) * 2.3, y = Y + 0.02 + (0.2 + 1.9 * r2) * e - 0.025 * dL * dL * r3, al0 = (1 - 0.35 * dL / kesto) * (1 - smooth(kesto - 0.6, kesto, dL)) * (0.6 + 0.4 * Math.sin(tr * (5 + 6 * r3) + n)) * sammu; if (y > Y) kuurat.push(...kimalle(x, y, ZH, 0.009 + 0.012 * r3, al0).map((q) => ({ ...q, z: n % 6 ? ZH + 0.08 + 0.001 * n : ZH - 0.05, jz: undefined }))); }
   // juoksun kuurapyörre
   if (tr > j.tLE && tr < j.tNO + 1.2) for (let i = 0; i < 30; i++) { const te = Math.floor(tr / 0.085) * 0.085 - i * 0.085, age = tr - te; if (te < j.tLE || j.jat.v(te) < 1.6 || age > 1.5) continue; const xe = j.jat.x(te) - 0.25, f = 1 - age / 1.5;
     kuurat.push({ l: 'kehra', x: xe, y: Y + 0.08 + 0.22 * age, z: ZH + 0.05, r: 0.14 + 0.30 * age, ry: 0.10 + 0.20 * age, v: [0.78, 0.86, 1.0, 0.55 * f * f * sammu + 0.10 * f], pot: 1.5, lisa: 0.2 });
@@ -351,6 +370,13 @@ function suoMaailma(S, t, tr, kam, o = {}) {
     // märkä reuna veden pinnassa säären ympärillä
     roiske.push({ l: 'kehra', x: bx + 0.02, y: 0.018, z: ZH - 0.03, r: 0.14, ry: 0.022, v: [0.60, 0.74, 1.0, 0.7 * smooth(0.04, 0.2, d)], pot: 0.8, lisa: 0.2 });
   }
+  // jokaisella tömistyksellä vesi loiskahtaa lankun reunojen yli, joka kerralla korkeammalle; rengas vedessä
+  j.osumat.forEach((q, i) => { const d0 = tr - q.t; if (!q.tomi || d0 < 0 || d0 > 1.0 || d >= 0) return;
+    const hm = 0.45 + 0.75 * q.voima * q.voima, v0 = Math.sqrt(2 * G * hm);
+    for (let m = 0; m < 44; m++) { const r1 = hash1(i * 61 + m * 3 + 1), r2 = hash1(i * 67 + m * 5 + 2), r3 = hash1(i * 71 + m * 7 + 3), s = m % 2 ? 1 : -1;
+      const x = q.x + s * (0.08 + 0.30 * r1) + s * (0.2 + 0.5 * r3) * d0, y = v0 * (0.55 + 0.45 * r2) * d0 - 0.5 * G * d0 * d0; if (y < 0) continue;
+      roiske.push({ l: 'kehra', x, y, z: m % 4 < 3 ? -0.07 - 0.001 * m : 0.38, r: 0.008 + 0.012 * r3, ry: 0.016 + 0.030 * r3, v: [0.72, 0.84, 1.0, 0.95], pot: 0.6, lisa: 0.3 }); }
+    for (const s of [-1, 1]) roiske.push({ l: 'kehra', x: q.x + s * (0.22 + 0.4 * d0), y: 0.012, z: -0.09, r: 0.16 + 0.3 * d0, ry: 0.018, v: [0.66, 0.80, 1.0, 0.7 * (0.4 + 0.6 * q.voima) * Math.max(0, 1 - d0 / 0.8)], pot: 0.8, lisa: 0.2 }); });
   // keila: heikko kuutamossa, ainoa valo pilven alla; lankun katsominen suuntaa sen
   const kk = lamppu < 0.4 ? 0.07 : lerp(0.25, 0.95, smoother(j.tNO, j.tNO + 1.2, tr)) * (tr < j.t0 + 1.2 ? 1 - 0.7 * avaus : 1);
   const kulma = tr > j.tA31 - 0.6 ? lerp(-0.25, -0.73, smoother(j.tA31 - 0.6, j.tA31 + 0.15, tr)) : k.katse, kk2 = Math.min(kulma, tr > j.tNO ? 0.1 : 0.2), ke = keila(k.otsa, kk2, Math.min(3.6, 1.18 * (k.otsa[1] - Y) / Math.max(0.05, -Math.sin(kk2))), kk, { valo: 0.55 * pilvi });

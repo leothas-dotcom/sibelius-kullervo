@@ -18,7 +18,7 @@
 //   kulkee kallon ohi                                            | askellus_2 + 3 s              | lähtö 0,6 s
 //   valorivi puiden raosta                                       | aksentti_A_027                | syttyy 0,2 s
 //   pysähtyy, katsoo olan yli, mänty tumma                       | hakkaus_2                     | 0,9 s
-//   huokaus, kääntyy eteenpäin                                   | hakkaus_liukuu                | huuru 2,2 s
+//   huokaus, hartiat laskevat, kääntyy eteenpäin (7G)            | hakkaus_liukuu (+1,0 s)       | hartiat 0,8 s
 import * as I from '../ilta.js';
 const { kuva, lin, ker, M, taivas, maaTaso, maailma, piste, kullervo, huuru, hengitys, lumisade, pollahdys, keila, jaljetPolku, ASENNOT, TOIMINNOT, kavely, sekoitaAsento, ILMEET, sekoita, rnd, hash1, aika, smooth, smoother, lerp, clamp, matka } = I;
 const { lg, rg, al, sek, polku, lumipallo } = M, PI = Math.PI;
@@ -210,12 +210,12 @@ function valot(k, o = {}) {
   return { tasot: [q.tasot, maa > 0.02 && I.valolaikka(xl, k.otsa[2], 2.2, 1.2, 53.5, LV, 0.42 * maa)], pisteet: [kajo, p1, p2] };
 }
 // keila kalloon: suunnattu kallon keskelle (kuvassa sama kohta perspektiivistä riippumatta), valoläiskä luussa. Ohi kulkiessa tavallinen keila
-function kalloon(k, kam, painu = 0) {
-  const z = k.otsa[2] - 0.02, m = (z - kam.z) / (ZS - 0.02 - kam.z), tx = kam.x + (KXC - kam.x) * m, ty = kam.y + (KY + KH * 0.55 - kam.y) * m, dx = tx - k.otsa[0], v = smooth(0.15, 0.55, dx);
+function kalloon(k, kam, painu = 0, tar = [0, 0]) {
+  const z = k.otsa[2] - 0.02, m = (z - kam.z) / (ZS - 0.02 - kam.z), tx = kam.x + (KXC - kam.x) * m + tar[0], ty = kam.y + (KY + KH * 0.55 - kam.y) * m + tar[1], dx = tx - k.otsa[0], v = smooth(0.15, 0.55, dx);
   if (v <= 0.01) return valot(k, { kulma: -0.40 - 0.2 * painu });
-  const kulma = Math.atan2(ty - k.otsa[1] - 0.12 * painu, dx), L = Math.hypot(dx, ty - k.otsa[1]);
+  const kulma = lerp(-0.40 - 0.2 * painu, Math.atan2(ty - k.otsa[1] - 0.12 * painu, dx), v), L = lerp(2.2, Math.hypot(dx, ty - k.otsa[1]), v);
   const q = keila([k.otsa[0], k.otsa[1], k.otsa[2]], kulma, L * 1.3, 0.85, { lev: 0.36 });
-  return { tasot: [q.tasot, { l: 'kehra', x: KXC, y: KY + KH * 0.55, z: ZS - 0.05, r: 0.34, v: [...ker(LV, 0.30 * v), 0.30 * v], pot: 2.0 }], pisteet: [piste(k.otsa[0] + 0.34, k.otsa[1] - 0.04, -0.28, LV, 0.55, 0.34), kalloValo(v)] };
+  return { tasot: [q.tasot, { l: 'kehra', x: KXC + 1.6 * tar[0], y: KY + KH * 0.55 + 1.6 * tar[1], z: ZS - 0.05, r: 0.34, v: [...ker(LV, 0.30 * v), 0.30 * v], pot: 2.0 }], pisteet: [piste(k.otsa[0] + 0.34, k.otsa[1] - 0.04, -0.28, LV, 0.55, 0.34), kalloValo(v)] };
 }
 const polly = (x, t, t0, siemen, r = 0.5, z = 0.25) => pollahdys(x, 0.03, z, t, t0, r, { siemen, n: 70, k: 0.5, kesto: 1.4, vari: [0.55, 0.64, 0.86] });
 // lumi irtoaa oksalta irtonaisena pölynä (hiukkaset hajaantuvat pudotessaan) ja jää maahan kasaksi hetkellä tosu
@@ -257,11 +257,16 @@ const o6F = (S, t, tr, o) => {
 };
 // ------------------------------------------------------------------ 6G: lamppu otsalla, astuu metsään
 const o6G = (S, t, tr, o) => {
-  const X = (q) => -0.55 + 0.75 * Math.max(0, q - o.t0), x = X(t), a = kav((X(tr) + 0.3) / I.KAVELY_M); a.ilme = sekoita(ILMEET.paatos, ILMEET.lepo, 0.2); a.s1 = (a.s1 || 0) + 3; a.s2 = (a.s2 || 0) + 3;
+  const x = -0.55, kv = smoother(o.t0 + 0.05, o.t0 + 1.5, tr), siir = smoother(o.t0 + 0.2, o.t0 + 1.8, t);
+  const a = seisonta(); a.paa = lerp(16, -3, kv); a.kaula = (a.kaula || 0) + lerp(8, 0, kv); a.s1 += 2 * kv; a.s2 += 3 * kv; a.lx = (a.lx || 0) + 0.12 * smoother(o.t0 + 0.9, o.t0 + 2, tr);   // paino siirtyy kohti kuusia
+  a.ilme = sekoita(ILMEET.paatos, ILMEET.lepo, 0.2); a.kaanto = lerp(0.95, 0.5, kv);
   const k = hahmo(tr, x, a, { nimi: 'korpiG' }), kam = { x: lerp(1.3, 1.75, smooth(o.t0, o.t0 + 2, t)), y: 1.55, z: -6.0, f: 0.37, sy: -0.03, kohd: 6.4, aukko: 5 };
-  const val = valot(k);
-  return { maailma: korpiMaailma(t, kam, { pisteet: val.pisteet, lisat: [k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 2.2, k: 0.8, alku: 0.3 }), jaljetKohtaan(X, o.t0 - 6, t, -0.55 + 0.3), etu([[-2.3, -1.6, 3], [5.6, -0.6, 6]])] }), kam };
+  const kulma = lerp(-0.62, -0.04, siir), val = valot(k, { kulma, pit: 7 });
+  return { maailma: korpiMaailma(t, kam, { pisteet: val.pisteet, lisat: [k.tasot, val.tasot, keilaPoly(k.otsa, kulma, t, smooth(o.t0 + 0.2, o.t0 + 1.2, t)), hengitys(k.suu, 1, t, { vali: 2.2, k: 0.8, alku: 0.3 }), jaljetKohtaan(() => x, o.t0, t, x - 6 * ASKEL), etu([[-2.3, -1.6, 3], [5.6, -0.6, 6]])] }), kam };
 };
+// hieno lumipöly keilassa: pieniä kimaltavia hiukkasia, jotka vajoavat hitaasti
+const keilaPoly = (otsa, kulma, t, k) => (k < 0.01 ? [] : Array.from({ length: 150 }, (_, i) => { const d = 0.5 + 4.6 * hash1(i * 3 + 11), v = (hash1(i * 5 + 2) + 0.035 * t * (0.5 + hash1(i * 7))) % 1, sivu = (0.5 - v) * 0.30 * d, vilk = 0.25 + 0.75 * Math.sin(t * (2.5 + 2 * hash1(i * 13)) + i * 2.3) ** 2, al_ = k * vilk * (1 - d / 6);
+  return { l: 'kehra', x: otsa[0] + Math.cos(kulma) * d - Math.sin(kulma) * sivu + 0.03 * Math.sin(t * 1.7 + i), y: otsa[1] + Math.sin(kulma) * d + Math.cos(kulma) * sivu, z: otsa[2] - 0.06, r: 0.010 + 0.014 * hash1(i * 17) ** 2, v: [1.9 * al_, 1.7 * al_, 1.35 * al_, al_], pot: 1.0, jarj: 8 }; }));
 // jäljet tasaisesti askelväleillä: jokainen ilmestyy, kun jalka on astunut siihen (x(t) kasvaa)
 function jaljetKohtaan(X, t0, t, alku) {
   const out = [], x = X(t);
@@ -274,18 +279,25 @@ const jaljetKulku = (x, x0 = XB - 24 * ASKEL) => { const out = []; for (let i = 
 // ------------------------------------------------------------------ 7A: laaja sivuliuku
 const o7A = (S, t, tr, o) => {
   const tk = aika('K_tihenee'), ts = aika('K_sellot'), tb = iskut(S)[0];
-  const x = kulkuX(S, t), xr = kulkuX(S, tr);
+  const alku = (q) => kulkuX(S, q) + 0.32 * (1 - clamp((q - o.t0) / 0.8, 0, 1)) ** 2;   // ensimmäinen askel lähtee paikaltaan
+  const x = alku(t), xr = alku(tr);
   const katse = smoother(tk + 0.15, tk + 0.95, tr) * (1 - smoother(tk + 2.1, tk + 2.9, tr));
   const ylos = smoother(ts - 0.1, ts + 1.2, tr) * (1 - smoother(tb - 0.9, tb - 0.1, tr));
-  const a = kav(xr / I.KAVELY_M); a.s1 = (a.s1 || 0) + 7 + 4 * ylos; a.s2 = (a.s2 || 0) + 8 + 5 * ylos; a.paa = (a.paa || 0) - 22 * ylos - 5 * katse; a.kaula = (a.kaula || 0) - 8 * ylos;
+  const a = sekoitaAsento(seisonta(), kav(xr / I.KAVELY_M), smooth(o.t0, o.t0 + 0.7, tr)); a.s1 = (a.s1 || 0) + 7 + 4 * ylos; a.s2 = (a.s2 || 0) + 8 + 5 * ylos; a.paa = (a.paa || 0) - 22 * ylos - 5 * katse; a.kaula = (a.kaula || 0) - 8 * ylos;
   a.ilme = sekoita(sekoita(KV_ILME, ILMEET.ihmetys, 0.6 * katse), ILMEET.orpo, 0.5 * ylos); a.ilme.katseY = -0.7 * ylos; a.kaanto = lerp(0.62, TAAKSE, katse); a.ilme.katseX = lerp(a.ilme.katseX ?? 0, -0.9, katse);
   const k = hahmo(tr, x, a);
-  const val = valot(k, { kulma: -0.40 + 1.18 * ylos + 0.02 * Math.sin(t * 1.3), k: 1 - 0.55 * katse, pit: 8 });
-  const xk = kulkuX(S, t), kam = { x: xk + lerp(1.5, 1.0, smooth(o.t0, tb, t)), y: 1.65 + 0.5 * ylos, z: lerp(-7.6, -6.4, smooth(o.t0, tb, t)), f: 0.37, sy: -0.02 - 0.10 * ylos, kohd: lerp(7.8, 6.8, smooth(o.t0, tb, t)), aukko: 5 };
+  const val = valot(k, { kulma: -0.24 + 1.02 * ylos + 0.02 * Math.sin(t * 1.3), k: 1 - 0.55 * katse, pit: 8 });
+  const xk = x, kam = { x: xk + lerp(1.5, 1.0, smooth(o.t0, tb, t)), y: 1.65 + 0.5 * ylos, z: lerp(-7.6, -6.4, smooth(o.t0, tb, t)), f: 0.37, sy: -0.02 - 0.10 * ylos, kohd: lerp(7.8, 6.8, smooth(o.t0, tb, t)), aukko: 5 };
   // kaksi pudotusta takana, kumpikin omalta oksaltaan
   const p = [[kulkuX(S, tk) - 1.8, tk, 2.55, 3], [kulkuX(S, tk + 1.4) - 1.6, tk + 1.4, 2.25, 5]].map(([px, to, y0, s]) => { const d = pudotus(px, 0.55, y0, t, to, s, 2.0); const xr0 = px - 0.95; return [runkoTaso(xr0, 0.65, s), haaraTaso(xr0, px, y0 + 0.02, 0.6, d.heil), d.tasot]; });
-  return { maailma: korpiMaailma(t, kam, { pisteet: val.pisteet, lisat: [p, k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 2.0, k: 1.2, koko: 1.3 }), jaljetKulku(x), etu([[8.6, -2.3, 2], [12.2, -2.0, 5], [18.7, -2.6, 4], [23.8, -2.0, 7]])] }), kam };
+  // viisi runkoa: keila osuu (tv), ja hetkeä myöhemmin samalta rungolta varisee lumipölyä
+  const valaistut = [0, 1, 2, 3, 4].map((i) => { const tv = o.t0 + 0.8 + 2.45 * i, rx = kulkuX(S, tv) + 3.0, d = rx - x, g = (1 - smooth(2.7, 3.5, d)) * smooth(0.3, 1.6, d) * (1 - ylos), z = 2.2;
+    return [{ ...runkoTaso(rx, z, i + 1, 1.05), jaa: false, omavalo: 0.04 + 0.50 * g, savy: [1, 1 - 0.12 * g, 1 - 0.32 * g] }, g > 0.01 && { l: 'kehra', x: rx, y: 1.15, z: z - 0.05, r: 0.55, ry: 1.3, v: [...ker(LV, 0.34 * g), 0.34 * g], pot: 2.2 }, varisee(rx, z - 0.12, t, tv + 0.9, i + 2)]; });
+  return { maailma: korpiMaailma(t, kam, { pisteet: val.pisteet, lisat: [valaistut, p, k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 2.0, k: 1.2, koko: 1.3 }), jaljetKulku(x), etu([[8.6, -2.3, 2], [12.2, -2.0, 5], [18.7, -2.6, 4], [23.8, -2.0, 7]])] }), kam };
 };
+// rungolta variseva hieno lumipöly: alkaa oksista, putoaa viiruina ja haihtuu
+const varisee = (x, z, t, t0, s) => { const out = []; for (let i = 0; i < 130; i++) { const H = (j) => hash1(s * 97 + i * j + j), d = t - t0 - 0.7 * H(7); if (d < 0 || d > 1.8) continue; const y = 3.0 - 0.9 * H(3) - 0.55 * d - 0.55 * d * d; if (y < 0.05) continue; const a = 0.85 * Math.min(1, d / 0.1) * (1 - d / 1.8), iso = i < 14;
+  out.push({ l: 'kehra', x: x + (H(5) - 0.5) * (0.7 + 0.5 * d), y, z, r: iso ? 0.20 : 0.026 + 0.032 * H(11), ry: iso ? 0.30 : 0.085, v: [1.20 * a, 1.32 * a, 1.60 * a, (iso ? 0.50 : 1) * a], pot: iso ? 1.8 : 1.0, lisa: 0 }); } return out; };
 const runkoTaso = (x, z, s, k = 1) => ({ l: 'kuva', kuva: RUNKO[s % 6](), x, y: -0.04, z, w: PW * k * 0.8, h: PH * k * 0.8, til: 0.55, jaa: true });
 
 // ------------------------------------------------------------------ 7B: askellus – lumi seuraa askeleen myöhässä
@@ -330,22 +342,30 @@ const otsaHiutale = (t, t1) => { const u = clamp((t - (t1 - 2.4)) / 2.4, 0, 1); 
 const seisonta = () => ({ ...ASENNOT.seisoo, istuinLaji: 'ei', s1: 7, s2: 8, vE: [-8, 12, 4], vT: [10, 12, 4], jE: [0.75, 0.28, 0], jT: [-0.8, 0.28, 0] });
 const kalloValo = (v) => ({ p: [KXC - 0.1, KY + 0.35, ZS - 0.55], v: ker(LV, 1.25 * v), r: 0.75 });
 
+// keilan ja pään tärinä (m kallon kohdalla): nopea ja pieni
+const tarina = (t, k) => [0.030 * k * Math.sin(t * 2 * PI * 4.7 + 1.1), 0.060 * k * Math.sin(t * 2 * PI * 6.3)];
+
+// lyhyet tiheät huurupuuskat: erottuvat suun edessä myös lampun kajoa vasten
+const puuskat = (suu, su, t, t0) => { const out = []; for (let i = Math.max(0, Math.floor((t - t0) / 0.45) - 2); i <= (t - t0) / 0.45; i++) for (let j = 0; j < 5; j++) { const d = t - t0 - i * 0.45 - j * 0.04; if (d < 0 || d > 0.7) continue; const u = d / 0.7, a = 0.34 * Math.min(1, d / 0.05) * (1 - u) ** 1.3;
+  out.push({ l: 'kehra', x: suu[0] + su * (0.008 + 0.12 * (1 - (1 - u) ** 2) - 0.006 * j), y: suu[1] - 0.025 + 0.03 * u + 0.012 * Math.sin(i * 5 + j * 2), z: suu[2] - 0.08 - 0.001 * j, r: 0.012 + 0.040 * u, ry: (0.012 + 0.040 * u) * 0.72, v: [0.86, 0.89, 0.98, a], pot: 1.3, lisa: 0, jarj: 10 }); } return out; };
+
 // nyrkit: molemmat nyrkit nousevat koukussa rinnan eteen
 const nyrkit = () => TOIMINNOT.nyrkit(1, { korkeus: 0.85, pohja: seisonta() });
 // ------------------------------------------------------------------ 7C: hakkaus – kallo keilassa
 const o7C = (S, t, tr, o) => {
   const u = tr - o.t0, ph = XSEIS / I.KAVELY_M, m = smoother(0.0, 0.55, u), ny = smoother(0.35, 1.35, u), lahi = t - o.t0 >= 1.7;
   const a = sekoitaAsento(sekoitaAsento(kav(ph), seisonta(), m), nyrkit(), ny);
-  a.paa = (a.paa || 0) - 2; a.ilme = sekoita(ILMEET.ihmetys, ILMEET.uhma, ny * 0.55); a.ilme.luomiAukko = 1; a.ilme.katseY = 0; a.ilme.katseX = 0;
+  const tar = tarina(t, smooth(o.t0 + 0.1, o.t0 + 0.5, t));
+  a.paa = (a.paa || 0) - 2 + 55 * tarina(tr, 1)[1]; a.ilme = sekoita(ILMEET.ihmetys, ILMEET.uhma, ny * 0.55); a.ilme.luomiAukko = 1; a.ilme.katseY = 0; a.ilme.katseX = 0;
   const k = kullervo(lahi ? 'korpiCl' : 'korpiC', tr, { x: XSEIS, y: -0.015, z: 0, asento: a, suunta: 1, lamppu: 1, kuura: 0.16, omavalo: 0.27, iso: lahi ? { k: 2.2, x: 0.1, y: 1.45 } : undefined });
   const s = smoother(o.t0 + 0.3, o.t0 + 1.7, t), q = smooth(o.t0 + 1.7, o.t0 + 3.9, t);
   const kam = lahi ? { x: XSEIS + lerp(0.30, 0.24, q), y: 1.56, z: lerp(-1.25, -1.02, q), f: 0.37, sy: 0.0, kohd: lerp(1.25, 1.02, q), aukko: 7 }
     : { x: XSEIS + 0.75, y: lerp(1.42, 1.50, s), z: lerp(-2.75, -2.35, s), f: 0.37, sy: 0.0, kohd: lerp(2.9, 2.5, s), aukko: 6 };
-  const kv = kalloon(k, kam);
-  return { maailma: korpiMaailma(t, kam, { vapaa: [XS - 0.8, XS + 1.4], pisteet: kv.pisteet, lisat: [honka(), ylaOksa(t, S.cue('aksentti_A_026').aika), otsaHiutale(t, o.t0 + 1.4), k.tasot, kv.tasot, hengitys(k.suu, 1, Math.min(t, o.t0 + 2.7), { vali: 0.8, kesto: 1.0, k: 1.1, koko: lahi ? 0.4 : 0.6, alku: o.t0 }), jaljetKulku(XSEIS)] }), kam };
+  const kv = kalloon(k, kam, 0, tar);
+  return { maailma: korpiMaailma(t, kam, { vapaa: [XS - 0.8, XS + 1.4], pisteet: kv.pisteet, lisat: [honka(), ylaOksa(t, S.cue('aksentti_A_026').aika), otsaHiutale(t, o.t0 + 1.4), k.tasot, kv.tasot, puuskat(k.suu, 1, t, o.t0), jaljetKulku(XSEIS)] }), kam };
 };
 // ------------------------------------------------------------------ 7D: askellus_2 – kunnioitus ja ohi
-let M7 = null; const kulku7 = (S) => { const t0 = aika('askellus_2'); return (M7 ||= matka([[t0 + 2.55, 0], [t0 + 3.15, 1.12], [aika('hakkaus_2') - 0.35, 1.12], [aika('hakkaus_2') + 0.35, 0], [aika('hakkaus_2') + 1.55, 0], [aika('hakkaus_2') + 2.15, 0.9], [aika('hakkaus_2') + 30, 0.9]], XSEIS)); };
+let M7 = null; const kulku7 = (S) => { const t0 = aika('sellot_esiin'), th = aika('hakkaus_2'), tl = aika('hakkaus_liukuu'); return (M7 ||= matka([[t0, 0], [t0 + 0.4, 0.95], [th - 0.45, 0.95], [th + 0.05, 0], [tl + 1.15, 0], [tl + 1.75, 0.9], [tl + 30, 0.9]], XSEIS)); };
 const kavelija = (S, tr) => {
   const m = kulku7(S), x = m.x(tr), w = smooth(0.02, 0.6, m.v(tr));
   return { x, a: sekoitaAsento(seisonta(), kav(x / I.KAVELY_M), w), w };
@@ -354,14 +374,14 @@ const o7D = (S, t, tr, o) => {
   const t26 = S.cue('aksentti_A_026').aika, t0 = o.t0, m = kulku7(S);
   const alas = smoother(t0 + 0.1, t0 + 1.25, tr), nyok = smoother(t26 - 0.05, t26 + 0.75, tr) * (1 - smoother(t26 + 1.35, t26 + 2.15, tr));
   const kv = kavelija(S, tr);
-  let a = sekoitaAsento(nyrkit(), seisonta(), alas);
-  if (tr > t0 + 2.5) a = kv.a;
+  const a0 = sekoitaAsento(nyrkit(), kv.a, alas), jalat = sekoitaAsento(seisonta(), kv.a, smoother(t0, t0 + 0.35, tr));
+  let a = { ...a0, jE: jalat.jE, jT: jalat.jT, lx: jalat.lx, ly: jalat.ly };
   a = { ...a, paa: (a.paa || 0) + 24 * nyok, kaula: (a.kaula || 0) + 14 * nyok, s1: (a.s1 || 0) + 7 * nyok, s2: (a.s2 || 0) + 9 * nyok };
   a.ilme = sekoita(sekoita(sekoita(ILMEET.uhma, ILMEET.ihmetys, alas), ILMEET.lepo, smoother(t26 - 0.2, t26 + 0.5, tr)), ILMEET.paatos, smoother(t26 + 1.5, t26 + 2.6, tr));
   a.ilme.luomiAukko = lerp(a.ilme.luomiAukko ?? 0.65, 0, smoother(t26 + 0.1, t26 + 0.45, tr) * (1 - smoother(t26 + 1.25, t26 + 1.6, tr)));
   const k = hahmo(tr, m.x(t), a);
-    const s = smoother(t0 + 3.0, t0 + 6.6, t);
-  const kam = { x: lerp(XS - 0.34, Math.max(XS - 0.34, m.x(t) - 1.05), s), y: lerp(1.46, 1.45, s), z: lerp(-2.3, -3.3, s) - 0.05 * smooth(t0, t0 + 3, t), f: 0.37, sy: 0, kohd: lerp(2.15, 3.3, s), aukko: 6 };
+    const s = smoother(t0 + 1.4, t0 + 4.6, t);
+  const kam = { x: lerp(XS - 0.45, m.x(t) - 1.25, s), y: lerp(1.46, 1.45, s), z: lerp(-2.6, -3.7, s), f: 0.37, sy: 0, kohd: lerp(2.5, 3.7, s), aukko: 6 };
   const kl = kalloon(k, kam, nyok);
   return { maailma: korpiMaailma(t, kam, { vapaa: [XS - 0.8, XS + 1.4], pisteet: kl.pisteet, lisat: [honka(), ylaOksa(t, t26), otsaHiutale(t, aika('hakkaus') + 1.4), k.tasot, kl.tasot, hengitys(k.suu, 1, t, { vali: 2.3, k: 0.8, koko: 0.65, alku: t0 + 0.6 }), jaljetKulku(m.x(t))] }), kam };
 };
@@ -369,25 +389,44 @@ const o7D = (S, t, tr, o) => {
 const valorivi = (x, y, z, k) => (k < 0.01 ? [] : [{ l: 'kehra', x, y: y + 0.1, z: z + 0.1, r: 3.0, ry: 0.8, v: [...ker(lin('#FFB86A'), 0.30 * k), 0.30 * k], pot: 2.6 }, ...[0.06, 0.12, 0.09, 0.22, 0.10, 0.34, 0.14, 0.11, 0.20, 0.08, 0.05].map((b, i) => ({ l: 'kehra', x: x + (i - 5) * 0.30 + 0.06 * Math.sin(i * 2.7), y: y + b, z, r: 0.13 + 0.05 * (i % 3 === 0), v: [3.0 * k, 2.2 * k, 1.1 * k, k], pot: 1.0 }))]);
 // ------------------------------------------------------------------ 7E: valot puiden raosta; hakkaus_2: katsoo taakse
 const o7E = (S, t, tr, o) => {
-  const m = kulku7(S), th = aika('hakkaus_2'), tl = aika('hakkaus_liukuu'), x = m.x(t), kv = kavelija(S, tr);
-  const taakse = smoother(th + 0.05, th + 0.85, tr) * (1 - smoother(th + 1.55, th + 2.2, tr));
-  const huok = smoother(th + 1.2, th + 1.6, tr) * (1 - smoother(th + 1.7, th + 2.4, tr));
-  const oik = smoother(o.t0 + 0.05, o.t0 + 0.6, tr) * (1 - smooth(th, th + 0.5, tr));
-  const a = { ...kv.a }; a.paa = (a.paa || 0) - 4 * oik + 9 * huok - 2 * taakse; a.olat = (a.olat || 0) + 0.4 * huok - 0.1; a.s1 = (a.s1 || 0) + 3 * huok; a.s2 = (a.s2 || 0) + 5 * huok;
-  a.ilme = sekoita(sekoita(sekoita(ILMEET.paatos, ILMEET.ihmetys, oik * 0.7), ILMEET.orpo, smoother(th + 0.3, th + 0.9, tr)), ILMEET.paatos, smoother(th + 1.6, th + 2.5, tr) * 0.75);
-  a.kaanto = lerp(0.62, TAAKSE, taakse); a.ilme.katseX = lerp(a.ilme.katseX ?? 0, -0.9, taakse);
+  const m = kulku7(S), th = aika('hakkaus_2'), x = m.x(t), kv = kavelija(S, tr);
+  const oik = smoother(o.t0 + 0.05, o.t0 + 0.6, tr);
+  const a = { ...kv.a }; a.paa = (a.paa || 0) - 4 * oik; a.olat = (a.olat || 0) - 0.1;
+  a.ilme = sekoita(ILMEET.paatos, ILMEET.ihmetys, oik * 0.7);
   const k = hahmo(tr, x, a);
-  // yksi keila kasvojen suuntaan: kun pää kääntyy katsojaan päin, keila lyhenee ja himmenee
-  const val = valot(k, { kulma: -0.40 - 0.08 * taakse, k: 1 - 0.55 * taakse });
+  // yksi keila kasvojen suuntaan
+  const val = valot(k);
   const s = smoother(o.t0, th + 1.3, t), kam = { x: m.x(t) + lerp(0.9, -1.45, s), y: 1.5, z: lerp(-4.2, -4.6, s), f: 0.37, sy: -0.03, kohd: lerp(4.2, 4.6, s), aukko: 4 };
   const d = tr - o.t0, lk = smooth(0, 0.18, d) * (1 - 0.35 * smooth(0.4, 0.7, d) + 0.35 * smooth(0.8, 1.0, d));
   const A = { x: m.x(o.t0) + 0.9, z: -4.2 }, B = { x: m.x(th + 1.3) - 1.45, z: -4.6 }, LZ = 38, LX = A.x + 0.74 * 0.66 * (LZ - A.z), LY = 1.55;
   const aukko = [A, B].map((c) => ({ ...c, u: (LX - c.x) / (0.66 * (LZ - c.z)), w: 0.085 }));
-  return { maailma: korpiMaailma(t, kam, { aukko, vapaa: [XS - 2.6, XS + 1.4], pisteet: val.pisteet, lisat: [honka({ dx: -1.3, z: 6.5, kor: 1.9, savy: [0.42, 0.48, 0.70], omavalo: 0.0 }), valorivi(LX, LY, LZ, lk), k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 1.6, k: 1.0, koko: 0.8, alku: o.t0 }), jaljetKulku(x)] }), kam };
+  return { maailma: korpiMaailma(t, kam, { aukko, vapaa: [XS - 2.6, XS + 1.4], pisteet: val.pisteet, lisat: [taustaHonka(), valorivi(LX, LY, LZ, lk), k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 1.6, k: 1.0, koko: 0.8, alku: o.t0 }), jaljetKulku(x)] }), kam };
+};
+
+// ------------------------------------------------------------------ 7F: hakkaus_2 – katsoo taakse: mänty kaukana tummana
+const taustaHonka = () => honka({ dx: 0.2, z: 6.5, kor: 1.9, savy: [0.42, 0.48, 0.70], omavalo: 0.0 });
+const o7F = (S, t, tr, o) => {
+  const m = kulku7(S), tl = aika('hakkaus_liukuu'), x = m.x(t);
+  const var_ = 1 - smooth(tl - 0.1, tl + 0.35, t), lasku = smoother(tl - 0.05, tl + 0.8, tr), eteen = smoother(o.t0, tl, tr);
+  const a = sekoitaAsento(kavelija(S, tr).a, seisonta(), smoother(o.t0, o.t0 + 0.3, tr));
+  a.paa = (a.paa || 0) - 2 + 5 * eteen + 7 * lasku + 2.2 * Math.sin(tr * 2 * PI * 6.3) * var_; a.kaula = (a.kaula || 0) + 8 * eteen * (1 - lasku); a.olat = lerp(1.0, -0.4, lasku); a.s1 = (a.s1 || 0) + 5 * lasku; a.s2 = (a.s2 || 0) + 7 * lasku;
+  a.ilme = sekoita(ILMEET.orpo, ILMEET.paatos, lasku * 0.6); a.kaanto = 0.5;
+  const k = kullervo('korpiT', tr, { x, y: -0.015, z: 0, asento: a, suunta: -1, lamppu: 1, kuura: 0.16, omavalo: 0.27 });
+  const val = valot(k, { su: -1, kulma: -0.34 - 0.06 * lasku + (0.040 * Math.sin(t * 2 * PI * 6.3) + 0.018 * Math.sin(t * 2 * PI * 4.7)) * var_ });
+  const q = smooth(o.t0, o.t0 + 3, t), kam = { x: x - 1.75, y: 1.45, z: lerp(-4.5, -4.3, q), f: 0.37, sy: -0.02, kohd: 4.4, aukko: 4 };
+  const huurut = var_ > 0.5 ? puuskat(k.suu, -1, t, o.t0) : hengitys(k.suu, -1, t, { vali: 2.4, k: 1.8, koko: 1.3, alku: tl + 0.1 });
+  return { maailma: korpiMaailma(t, kam, { vapaa: [XS - 2.6, x + 1.5], pisteet: val.pisteet, lisat: [taustaHonka(), k.tasot, val.tasot, huurut, jaljetKulku(x)] }), kam };
+};
+const o7G = (S, t, tr, o) => {
+  const m = kulku7(S), x = m.x(t), kv = kavelija(S, tr), a = { ...kv.a };
+  a.olat = (a.olat || 0) - 0.3; a.ilme = sekoita(ILMEET.paatos, ILMEET.orpo, 0.2);
+  const k = hahmo(tr, x, a, { nimi: 'korpiH' }), val = valot(k);
+  const kam = { x: x - 0.9, y: 1.45, z: -4.3, f: 0.37, sy: -0.02, kohd: 4.4, aukko: 4 };
+  return { maailma: korpiMaailma(t, kam, { vapaa: [XS - 2.6, x + 1.5], pisteet: val.pisteet, lisat: [taustaHonka(), k.tasot, val.tasot, hengitys(k.suu, 1, t, { vali: 1.8, k: 0.9, koko: 0.75, alku: o.t0 }), jaljetKulku(x)] }), kam };
 };
 
 export const otokset = [
   { id: '6F', alku: 'torvisointu_dis', f: o6F }, { id: '6G', alku: 'viulut_hiipivat', f: o6G }, { id: '7A', alku: 'K_kaanon', f: o7A },
   { id: '7B', alku: 'askellus', f: o7B }, { id: '7C', alku: 'hakkaus', f: o7C }, { id: '7D', alku: 'askellus_2', f: o7D },
-  { id: '7E', alku: ['hakkaus_2', -0.55], f: o7E },
+  { id: '7E', alku: ['hakkaus_2', -0.55], f: o7E }, { id: '7F', alku: 'hakkaus_2', f: o7F }, { id: '7G', alku: ['hakkaus_liukuu', 1.0], f: o7G },
 ];
