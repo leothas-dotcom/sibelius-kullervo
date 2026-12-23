@@ -2,6 +2,15 @@
 
 Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, speksit, tyyliohjeet, sääntölistat ja tietograafin. Lähiö- ja voikukkaversio on hylätty (Niko 23.12.2026).
 
+## Nikon uusin palaute (23.12.2026 klo 14.48), koskee kaikkea seuraavaa työtä
+- **Kullervo ei seiso paikallaan tekemättä mitään.** Jokaisessa otoksessa hän tekee jotain, ja teosta seuraa jotain.
+- **Pelkkä pyöräily järven ympäri ei kanna 12 minuuttia.** Osassa on oltava tunteen kaari, ja asioiden on kehityttävä ja muututtava.
+- **Tarina viedään mahdollisimman pitkälle,** vaikka överiksi. Mitä ihmiset oikeasti haluaisivat nähdä?
+- **Kasvot rakennetaan mahdollisimman hyvin,** koska ilmeet näkyvät niissä. Niitä ei piiloteta.
+- **Sinisukka** tarkoittaa Nikon tulkinnan mukaan varakkaan perheen poikaa, ei sukkien väriä. Sukat voivat olla siniset, mutta sen pitää olla taiteellinen valinta.
+
+Ehdotus koko osan tarinaksi: `docs/tarina_ehdotus.md`. Niko ei ole vielä hyväksynyt sitä, joten keskiosaa ei rakenneta sen eikä alla olevan kaaren varaan ennen hänen päätöstään.
+
 ## Yksi lause
 Yksi yö ja yksi matka: Kullervo lähtee pyörällä laiturilta järven ympäri, ja järvi näyttää sen, mitä hän ei itse näytä. Lopussa tie loppuu, hän astuu jäälle, ja jää repeää hänen vihastaan.
 
