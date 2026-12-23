@@ -29,6 +29,8 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 - `hahmo.py` Kullervo: keho, ilmeet, hiukset, neule kankaana, nyrkki. `keho.py` luusto. `liike.py` oikea liike, askel iskulle, jalan lukitus maahan.
 - `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
+- `valokerros.py` + `soi.py` **musiikki näkyviin:** railot renderöidään omaksi mittakerroksekseen (`KERROS=1`), ja `soi.py` tekee niistä äänen voimaa ja aksentteja seuraavan valon neljässä minuutissa ilman uutta renderöintiä. Sama kieli kuin `pilvi/README.md`:ssä.
+- `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin.
 - `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
 
 ## Komennot (Git Bash, projektin juuresta)
@@ -38,6 +40,8 @@ LAITE=CPU ...                                                        # koekuva p
 LAHI=wrist.L,0.5,20 ./elokuva/kokeile.sh ...                        # suurennos luun kohdalta (etäisyys m, kulma)
 ./elokuva/aja.sh mittaa.py build/elokuva/mit 110 d04,d09             # mittari
 G=3 ./elokuva/luonnos.sh ulos.mp4 640x360 10 2 kansio "d01 d02"      # karkea video äänineen; jatkaa keskeytyneestä
+python elokuva/soi.py ruudut kerros ulos [a03@0.1:0.5]               # musiikin valo valmiisiin ruutuihin; sitten kokoa.py ulos video.mp4 1
+python elokuva/ajoitus.py video.mp4 ruudut                           # ajoitus valmiista videosta, aina ennen kuin Niko näkee sen
 ./elokuva/katso.sh build/elokuva/kansio d04 arkki.jpg 12 4 480       # otoksen liike yhtenä arkkina
 ```
 Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. Täysi koko renderöidään kolmella rinnakkaisella Blenderillä: neljä vuotaa yli näytönohjaimen muistin (12 Gt) ja hidastaa kaikkia. Neljä käy vain pienille koekuville. `kokoa.py` sanoo VAJAA, jos ruutuja puuttuu: silloin videota ei näytetä.

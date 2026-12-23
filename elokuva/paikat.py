@@ -134,7 +134,7 @@ class Halkeamat:
         while jono:
             p, a, L, w, ta, tas = jono.pop()
             pit, kuljettu, a_ = (.045 + .02 * r.random()) * askel, 0.0, a
-            viiva = [(*p, w, ta)]
+            viiva = [(*p, w, ta, (ta - t) * nopeus)]                       # x, y, leveys, syntyhetki, matka iskukohdasta säröä pitkin
             while kuljettu < L:
                 a_ += r.normal(0, .42) + (a - a_) * .35
                 st = pit * r.uniform(.5, 1.5)
@@ -142,7 +142,7 @@ class Halkeamat:
                 f0, f1 = 1 - kuljettu / L, 1 - (kuljettu + st) / L
                 tb = ta + st / nopeus
                 self._piirra(p, q, w * (.18 + .82 * f0), w * (.18 + .82 * max(0, f1)), ta, tb)
-                viiva.append((*q, w * (.18 + .82 * max(0, f1)), tb))
+                viiva.append((*q, w * (.18 + .82 * max(0, f1)), tb, (tb - t) * nopeus))
                 if r.random() < .16:
                     self.pisteet.append((*q, tb))
                 if tas < 3 and r.random() < haaroja * st / (.06 * askel):

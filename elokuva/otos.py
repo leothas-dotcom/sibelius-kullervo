@@ -109,13 +109,15 @@ class Otos:
         N.renderi(self.s, koko, nayte, liike=liike)
         N.kompositio(self.s, koko)
         self.s.view_settings.exposure = getattr(self, "valotus", 0)
+        if getattr(self, "asetus", None):                          # valokerros: omat asetukset (valokerros.py)
+            self.asetus()
         import time
         if getattr(self, "esirulla", None):                       # kangas lasketaan järjestyksessä alusta
             for q in range(self.esirulla[0], self.esirulla[1] + 1):
                 self.s.frame_set(q)
         ruudut = vain if vain is not None else range(alku, self.n if loppu is None else loppu, valista)
         for i in ruudut:
-            f = kansio / f"{i:05d}.jpg"
+            f = kansio / f"{i:05d}{getattr(self, 'paate', '.jpg')}"
             if f.exists() and vain is None:
                 continue                                          # kankaan välivaiheet lasketaan seuraavan puuttuvan ruudun kohdalla
             t1 = time.time()

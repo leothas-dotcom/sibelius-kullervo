@@ -37,13 +37,17 @@ for n, t0, t1, fn in O.otokset():
     try:
         t = time.time(); o = Otos(t0, t1, 24); fn(o)
         if LAHI: suurenna(o)
+        if os.environ.get("KERROS"):
+            import valokerros
+            if not valokerros.passiksi(o):
+                print("ei railoja:", n, file=loki); continue
         k = ulos / (n if osuudet is None else ""); k.mkdir(exist_ok=True)
         rak = time.time() - t
         if osuudet is None:
             o.renderoi(k, koko, nayte, vali)
         else:
             for q in ([float(x) for x in omat[n].split(':')] if n in omat else osuudet):
-                i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); (ulos / f"{i:05d}.jpg").replace(ulos / f"{n}_{int(q * 100):02d}.jpg")
+                i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); pa = getattr(o, "paate", ".jpg"); (ulos / f"{i:05d}{pa}").replace(ulos / f"{n}_{int(q * 100):02d}{pa}")
         print(f"otos {n} {t0:.2f}-{t1:.2f} rakennus {rak:.1f} s, yhteensä {time.time() - t:.1f} s", file=loki)
     except Exception:
         virhe = True; print("OTOSVIRHE", n, traceback.format_exc(), file=loki)

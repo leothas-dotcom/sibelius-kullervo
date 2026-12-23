@@ -239,7 +239,7 @@ def _rosoinen(L, r, askel=.45, voima=.085):
         k = (L[1:] + L[:-1]) / 2
         siirto = np.where(pit > askel, r.normal(0, voima, len(d)) * pit, 0)
         k[:, :2] += np.stack([-d[:, 1], d[:, 0]], 1) / (pit[:, None] + 1e-9) * siirto[:, None]
-        U = np.empty((2 * len(L) - 1, 4))
+        U = np.empty((2 * len(L) - 1, L.shape[1]))
         U[0::2], U[1::2] = L, k
         L = U
     return L
@@ -259,7 +259,7 @@ def railot(hk, hehku=(1.0, .17, .025), ohuin=.011, nimi="jaarailot"):
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": s.vari(s.ala(c, .45, .75), (.55, .66, .74), (.002, .004, .006)), "Roughness": .55, "IOR": 1.31,
                                          "Emission Color": s.vari(s.ala(em, .3, 1.1), hehku, (1.0, .52, .18)), "Emission Strength": s.m("MULTIPLY", em, te)})
     s.t.links.new(s.n("ShaderNodeMixShader", {0: s.ala(c, .02, .30), 1: s.n("ShaderNodeBsdfTransparent"), 2: b}).outputs[0], ul.inputs[0])
-    V, F, sivu, hetki, voima, n = [], [], [], [], [], 0
+    V, F, sivu, hetki, voima, matka, n = [], [], [], [], [], [], 0
     for j, L in enumerate(sorted((x for x in hk.viivat if len(x) > 1), key=lambda x: x[0, 2])):                     # leveimmät päällimmäisiksi
         L = _rosoinen(L, r)
         d = np.diff(L[:, :2], axis=0)
@@ -278,8 +278,9 @@ def railot(hk, hehku=(1.0, .17, .025), ohuin=.011, nimi="jaarailot"):
         sivu.append(np.tile([-1.0, 1.0], len(L)))
         hetki.append(np.repeat(L[:, 3], 2))
         voima.append(np.repeat(np.clip(L[:, 2] / W * 1.5, .22, 1) ** .7, 2))
+        matka.append(np.repeat(L[:, 4], 2))
         n += 2 * len(L)
-    ob = Q.verkko(nimi, np.concatenate(V), np.concatenate(F), m, dict(sivu=np.concatenate(sivu), hetki=np.concatenate(hetki), voima=np.concatenate(voima)))
+    ob = Q.verkko(nimi, np.concatenate(V), np.concatenate(F), m, dict(sivu=np.concatenate(sivu), hetki=np.concatenate(hetki), voima=np.concatenate(voima), matka=np.concatenate(matka)))
     ob.visible_shadow = ob.visible_glossy = ob.visible_diffuse = False                                              # ei peilaudu jäähän omaksi kaksoiskuvakseen
     return m
 

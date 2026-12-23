@@ -18,6 +18,7 @@ dependencies = [
     "demucs==4.1.0",           # stemmit: lyömäsoittimet, basso, "laulu", muu
     "torchcrepe==0.0.24",      # melodian ja basson sävelkorkeus
     "faster-whisper>=1.2.1",
+    "opencv-python-headless>=5.1.0.95",
 ]
 
 [project.optional-dependencies]
