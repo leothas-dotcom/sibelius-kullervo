@@ -131,7 +131,7 @@ def _(T):
         a=t*1.5+RU[:n,0]*6.28;g=K_+b*[R,R,R]*1.4;
         if x>0: g=K_+b*(20+360*(1-np.exp(-x/2.2)))+[0,-6*x,0]
         S.askel(g,k=26,noise=40,ns=.02,t=t,vmax=900);fl=np.exp(-max(0,x)/.8)*(x>=0);co=varit(n,KYL,KUL,(RU[:n,2]<.5))*(.4+.7*e+1.8*fl+.7*w*(x<0))
-        a=.9+.8*u;r=9-3*w+13*sm(604.7,614,t);c=np.array(HU)+[np.sin(a)*r,.7+.8*u,np.cos(a)*r];I=.7+2.4*w*(x<0)+5*fl
+        a=.9+.8*u;r=9-3*w+3.5*sm(604.7,614,t);c=np.array(HU)+[np.sin(a)*r,.7+.8*u,np.cos(a)*r];I=.7+2.4*w*(x<0)+5*fl
         return tarina(p,t,c,(15,254.0+1.6*w,-1965),f=560,hahmot=[(H1,HU[1],1.)],valo=[(S.kuva(co,.15),.8,False)],lights=[(K_[0]*.5,275,K_[2]+20,I*.5,I*.42,I*.40,24.)],expo=1.0,bloom=.42,tahdet=.7,lumi=.8,shake=1.2*fl+.3*e,rim=2.2)
     return f
 # 40 --- syke: yksi valo sydämenä
@@ -147,7 +147,7 @@ def syke(t0,t1,tee,wk=None):
             return tarina(MUSTA,t,c,l,f=fo,hahmot=[(H1,0.,1.)],valo=[(v,0,True)],lights=[(*q,1.1*s,.8*s,.95*s,.9)],expo=1.75,bloom=.42,tahdet=.7*sm(620,640,t),lumi=.7,rim=1.6,fade=1-sm(615.,617.6,t))
         return f
 syke(614.8,632.,lambda T:(askelin("08_01",T,kumara=.20),lambda u,t,ch:(ch+[2.6-3.4*u,.05,4.6-.6*u],ch+[0,-.08,0],900)),.12)
-syke(632.,648.,lambda T:(esitys("49_10",[(631,2.6),(637,4.2),(648.5,9.)],T),lambda u,t,ch:(J+[np.sin(.2+.9*u)*3.0,1.35,np.cos(.2+.9*u)*3.0],ch+[0,.0,0],900)))
+syke(632.,648.,lambda T:(esitys("111_06",[(631.9,6.6),(637,8.2),(643,9.6),(648.5,11.4)],T,lukitse=False),lambda u,t,ch:(ch*[1,0,1]+[np.sin(.2+.9*u)*3.0,.8+.4*u,np.cos(.2+.9*u)*3.0],ch+[0,.05,0],900)))
 syke(648.,672.8,lambda T:(askelin("08_01",T,kumara=.24),lambda u,t,ch:(ch+[1.0-1.2*u,.15+1.8*u**2,2.5+10*u**2],ch+[0,.08+.6*u*u,0],880)),.30)
 # ---- KOODA: jättiläinen valosta
 JP=np.array([20.,-1.5,-1180.]);NG=38000
@@ -208,7 +208,7 @@ def loppu(t0,t1,clip,keys,kam,fo,walk=False,hd=.5):
             H1.aseta(E,i,J+([0,0,0]),hd);c,lk=kam(u,H1.P2[0]);lm=l.mean()*(1+.8*fl)
             return tarina(HILJ,t,c,lk,f=fo,hahmot=[(H1,0.,1.)] ,valo=[(a,1.,True)],lights=[(J[0],2.5,J[2],.06+.10*lm,.08+.20*lm,.12+.18*lm,6.)],expo=1.3,bloom=.4,tahdet=1.3,lumi=.6,rim=1.8,fade=0)
         return f
-loppu(720.3,735.6,"49_10",[(720,3.),(727,4.4),(735.7,8.)],lambda u,h:(J+[3.4-1.2*u,1.2,4.6-.8*u],J+[0,.85,0],),820)
+loppu(720.3,735.6,"113_08",[(720,.3),(723.5,1.3),(728,2.1),(735.7,2.6)],lambda u,h:(J+[3.4-1.2*u,1.0-.2*u,4.4-1.2*u],J+[0,.95-.4*u,0],),820)
 loppu(735.6,745.8,"111_06",[(735,8.9),(740,9.6),(746,10.6)],lambda u,h:(J+[2.6-.5*u,.55,2.7],[h[0],.55+.25*u,h[2]]),900)
 loppu(745.8,757.,"08_01",None,lambda u,h:(J+[1.4,.75+.35*u,-3.6+0*u],[h[0],1.0,h[2]+1]),760,walk=True,hd=0.)
 @otos(757.,764.3)

@@ -22,9 +22,9 @@ def _(T):
     xs,h,pd=harju(-140,90,-1965.);pohjat(pd);valmis(AAMU);E=askelin("08_01",T);y=LK.gauss(np.interp(-90+E.L[:,2],xs,h),6)
     def f(i,t):
         u=(t-T[0])/(T[-1]-T[0]);p=P(mixp(AAMU,PILVI,sm(.05,.95,u)),wet=60);H1.aseta(E,i,(-90,y[i],-1965),np.pi/2);hx=H1.P2[0]
-        c=np.array([hx[0]+14-6*u,hx[1]-1.0+.6*u,-1965-26+4*u]);c[1]=max(c[1],ground(c[0],c[2])+1.)
+        c=np.array([hx[0]+5.5-7.5*u,hx[1]+.1+.9*u,-1965-6.2-2.2*u]);c[1]=max(c[1],ground(c[0],c[2])+1.)
         def en(): linnut(t,lambda s:np.array([hx[0]+60+9*(s-72),hx[1]+22+2.2*(s-72),-1965+130]),110,26,1.5,0,np.array([.04,.035,.045]),refl=False,al=1-sm(.6,1,u))
-        return tarina(p,t,c,hx+[3,2.2,5],f=1150,hahmot=[(H1,y[i],1.)],ennen=en,expo=.8,bloom=.25)
+        return tarina(p,t,c,hx+[1.6-1.2*u,.75,4],f=900,hahmot=[(H1,y[i],1.)],ennen=en,expo=.8,bloom=.25)
     return f
 # 7 --- pysähdys: kasvot
 @otos(88.95,93.6)
@@ -115,7 +115,7 @@ def _(T):
 def _(T):
     pohjat(PH);valmis(MYRSKY);n=26000;S=Parvi(n,2);E=raivo(T,20.);b=BALL[:n];u4=RU[:n]
     def f(i,t):
-        w=sm(165.5,173.4,t);a=u4[:,0]*6.283+t*(1.1-.7*u4[:,1])*(.6+w)+2.5*u4[:,1];R=lerp(230,62+150*u4[:,1]**1.6,w)*(.85+.3*u4[:,2]);y=250+(u4[:,1]*230-25)*(.5+.5*w)
+        w=sm(165.5,173.4,t);a=u4[:,0]*6.283+t*(.40-.24*u4[:,1])+2.5*u4[:,1];R=lerp(230,62+150*u4[:,1]**1.6,w)*(.85+.3*u4[:,2]);y=250+(u4[:,1]*230-25)*(.5+.5*w)
         g=np.c_[15+np.sin(a)*R,y,-1965+np.cos(a)*R];x=sm(0,.25,t-173.6)*np.exp(-max(0,t-173.6)/2.8);g+=b*x*330;e=env(AK,t,.25)
         S.askel(g,k=14,noise=60,ns=.02,t=t,vmax=600);H1.aseta(E,i,HU,.2)
         c=varit(n,KYL,PUN,.35+.65*sm(173.4,175.2,t)*(u4[:,3]>.25))*(.55+1.1*e+aalto(n,t,1.4)*.6)[:,None]

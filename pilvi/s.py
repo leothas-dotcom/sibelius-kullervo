@@ -33,9 +33,18 @@ q=_r.standard_normal((40000,3));BALL=q/np.linalg.norm(q,axis=1,keepdims=True)*_r
 RU=_r.random((40000,4))
 q=_r.standard_normal((2600,3));q/=np.linalg.norm(q,axis=1,keepdims=True);q[:,1]=np.abs(q[:,1])
 STAR=f32(np.c_[q,np.minimum(.10*(1-_r.random(2600))**-1.1,2.6),_r.random(2600)])
-def esitys(clip,keys,t,**k): return LK.Esitys(H1.luut,clip,keys,t,**k)
+def esitys(clip,keys,t,**k):
+    e=LK.Esitys(H1.luut,clip,keys,t,**k)
+    if not k.get('lukitse',True):                 # maassa: jalat tai vartalo jaahan, kadet eivat uppoa
+        P_=e.P();ala=np.min([e._ilmaa(P_,'L'),e._ilmaa(P_,'R'),P_['root'][:,1]-.13,P_['spine02'][:,1]-.13,P_['lowerleg01.L'][:,1]-.055,P_['lowerleg01.R'][:,1]-.055,P_['head'][:,1]-.09],0)
+        e.L=e.L-np.c_[0*ala,LK.gauss(ala,1.5),0*ala]
+        for p in 'LR':
+            P_=e.P();karki=np.min([P_[f'finger{q}-3.{p}'][:,1] for q in (2,3,4)]+[P_[f'wrist.{p}'][:,1]-.02],0)-.022
+            d=np.clip(-karki,0,None);d=np.maximum(d,LK.gauss(d,2))
+            e._kaksi(f"upperarm01.{p}",f"lowerarm01.{p}",f"wrist.{p}",[f"upperarm01.{p}",f"upperarm02.{p}"],[f"lowerarm01.{p}",f"lowerarm02.{p}"],[],P_[f"wrist.{p}"]+np.c_[0*d,d,0*d],np.ones(e.n))
+    return e
 def askelin(clip,t,jako=1,**k):
-    b=BE[(BE>t[0]-3)&(BE<t[-1]+3)];m=np.median(np.diff(b));tav=.34 if jako==2 else .66;q=2.**np.round(np.log2(m/tav));x=np.arange(0,len(b)-1+1e-9,1/q);return LK.Kavely(H1.luut,clip,np.interp(x,np.arange(len(b)),b),t,**k)
+    b=BE[(BE>t[0]-3)&(BE<t[-1]+3)];b=b if len(b)>4 and b[0]<t[0]+1 and b[-1]>t[-1]-1 else np.arange(t[0]-3,t[-1]+3,.70);m=np.median(np.diff(b));tav=.34 if jako==2 else .66;q=2.**np.round(np.log2(m/tav));x=np.arange(0,len(b)-1+1e-9,1/q);return LK.Kavely(H1.luut,clip,np.interp(x,np.arange(len(b)),b),t,**k)
 def harju(x0,x1,z,n=62):    # polku harjulla: tasoitettu korkeus
     pohjat([]);xs=np.linspace(x0,x1,n);h=np.array([ground(x,z) for x in xs]);h=LK.gauss(np.pad(h,8,'edge'),4)[8:-8];return xs,h,[(x,z,y,2.6,9) for x,y in zip(xs,h)]
 class Parvi:
