@@ -231,6 +231,59 @@ def m_jaa(lahi=None, kauko=None, lumi=.42, nimi="Jaa", hehku=(1.0, .17, .025), l
     return m
 
 
+def _rosoinen(L, r, askel=.45, voima=.085):
+    """Murtoviivan (x, y, leveys, hetki) jokainen väli jaetaan ja kärkiä siirretään sivuun: railo mutkittelee kuin oikea särö, ei kuin viivoitin."""
+    for _ in range(3):
+        d = np.diff(L[:, :2], axis=0)
+        pit = np.linalg.norm(d, axis=1)
+        k = (L[1:] + L[:-1]) / 2
+        siirto = np.where(pit > askel, r.normal(0, voima, len(d)) * pit, 0)
+        k[:, :2] += np.stack([-d[:, 1], d[:, 0]], 1) / (pit[:, None] + 1e-9) * siirto[:, None]
+        U = np.empty((2 * len(L) - 1, 4))
+        U[0::2], U[1::2] = L, k
+        L = U
+    return L
+
+
+def railot(hk, hehku=(1.0, .17, .025), ohuin=.011, nimi="jaarailot"):
+    """Railot nauhoina aivan jään pinnalla: viiva on ehjä miltä etäisyydeltä tahansa. Päärailo on leveä ja kirkas, haarat hiuksenohuita ja himmeitä. Säädöt kuten jäässä: aika, hehkuteho."""
+    r = np.random.default_rng(4)
+    W = max(x[0, 2] for x in hk.viivat)
+    m, s, ul = uusi("Railo")
+    aika, te = s.arvo("aika", 0.0), s.arvo("hehkuteho", 0.0)
+    ika = s.m("SUBTRACT", aika, s.attr("hetki", "Fac"))
+    c = s.m("SUBTRACT", 1.15, s.m("MULTIPLY", s.m("ABSOLUTE", s.attr("sivu", "Fac")), 1.15), raja=True)
+    c = s.m("MULTIPLY", c, s.ala(ika, 0, .04))
+    em = s.m("MULTIPLY", s.m("POWER", s.ala(c, .30, 1.0), 1.6), s.m("ADD", .22, s.m("MULTIPLY", s.m("EXPONENT", s.m("MULTIPLY", s.m("MAXIMUM", ika, 0), -.32)), .9)))
+    em = s.m("MULTIPLY", em, s.attr("voima", "Fac"))
+    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": s.vari(s.ala(c, .45, .75), (.55, .66, .74), (.002, .004, .006)), "Roughness": .55, "IOR": 1.31,
+                                         "Emission Color": s.vari(s.ala(em, .3, 1.1), hehku, (1.0, .52, .18)), "Emission Strength": s.m("MULTIPLY", em, te)})
+    s.t.links.new(s.n("ShaderNodeMixShader", {0: s.ala(c, .02, .30), 1: s.n("ShaderNodeBsdfTransparent"), 2: b}).outputs[0], ul.inputs[0])
+    V, F, sivu, hetki, voima, n = [], [], [], [], [], 0
+    for j, L in enumerate(sorted((x for x in hk.viivat if len(x) > 1), key=lambda x: x[0, 2])):                     # leveimmät päällimmäisiksi
+        L = _rosoinen(L, r)
+        d = np.diff(L[:, :2], axis=0)
+        kul = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
+        d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+        ta = np.vstack([d[:1], d[:-1] + d[1:], d[-1:]])
+        ta /= np.linalg.norm(ta, axis=1, keepdims=True) + 1e-9
+        no = np.stack([-ta[:, 1], ta[:, 0]], 1)
+        co = np.abs((ta[1:] * d).sum(1))
+        w = np.maximum(ohuin, L[:, 2] * .62) / np.clip(np.r_[1, co], .6, 1) * r.uniform(.72, 1.2, len(L))
+        w *= np.clip(kul / 5, .12, 1) * np.clip((kul[-1] - kul) / 5, .10, 1)                                        # molemmat päät suippenevat
+        z = np.full(len(L), .004 + 1.5e-4 * j)
+        V.append(np.stack([np.column_stack([L[:, :2] - no * w[:, None], z]), np.column_stack([L[:, :2] + no * w[:, None], z])], 1).reshape(-1, 3))
+        i = n + 2 * np.arange(len(L) - 1)
+        F.append(np.stack([i, i + 2, i + 3, i + 1], 1))
+        sivu.append(np.tile([-1.0, 1.0], len(L)))
+        hetki.append(np.repeat(L[:, 3], 2))
+        voima.append(np.repeat(np.clip(L[:, 2] / W * 1.5, .22, 1) ** .7, 2))
+        n += 2 * len(L)
+    ob = Q.verkko(nimi, np.concatenate(V), np.concatenate(F), m, dict(sivu=np.concatenate(sivu), hetki=np.concatenate(hetki), voima=np.concatenate(voima)))
+    ob.visible_shadow = ob.visible_glossy = ob.visible_diffuse = False                                              # ei peilaudu jäähän omaksi kaksoiskuvakseen
+    return m
+
+
 def jaa(m, z=0.0, reika=None):
     """Jään pinta: reika = säde, jonka sisällä pinta puuttuu (lautat tilalla)."""
     if reika is None:

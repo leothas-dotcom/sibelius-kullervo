@@ -90,13 +90,13 @@ def pyoraile(o, x_alku, iskut, tarkkuus=1, kangas=True, ilme=None, katso=None, v
 
 def jarvi(o, iskut, paikat, vari=(.30, .78, 1.0), hehku=1.1, x0=-60, x1=420, siemen=9):
     """Jää, johon jokaisesta iskusta lähtee railo rannasta ulapalle. paikat: x jokaiselle iskulle."""
-    hk = Q.Halkeamat(x0, x1, -14, 420, o.t0 - 6, o.t1 + 1, .12, siemen)
+    hk = Q.Halkeamat(x0, x1, -14, 420, o.t0 - 6, o.t1 + 1, .12, siemen, kuvana=False)
     r = np.random.default_rng(siemen)
     for t, x in zip(iskut, paikat):
         hk.isku(x, -5.5, t, 1, r.uniform(90, 230), .17, 210, haaroja=.16, askel=22, suunta=math.pi / 2, hajonta=.42)
-    m = J.m_jaa(hk, None, .40, hehku=vari, raja=0)
+    J.jaa(J.m_jaa(None, None, .40))
+    m = J.railot(hk, vari)
     DE._saada(m, "hehkuteho", hehku)
-    J.jaa(m)
     o.joka(lambda t, i: DE._saada(m, "aika", t))
     return m
 
@@ -342,13 +342,13 @@ def _kehys(o, e, sile):
     return k
 
 
-def raivaa(P, K_, sade=3.4, linja=1.9, hanta=None):
+def raivaa(P, K_, sade=3.4, linja=1.9, hanta=None, kauas=11):
     """Poistaa puut, joiden läpi kamera kulkisi tai jotka peittäisivät hänet: reitti on aina vapaa."""
     d = K_ - P
     pit = np.linalg.norm(d[:, :2], axis=1, keepdims=True)
-    T_ = P[:, None, :2] + (d[:, None, :2] * np.minimum(1, 11 / pit)[:, None]) * np.linspace(0, 1, 12)[None, :, None]
+    T_ = P[:, None, :2] + (d[:, None, :2] * np.minimum(1, kauas / pit)[:, None]) * np.linspace(0, 1, 12 if kauas < 12 else 36)[None, :, None]
     if hanta is not None:                                                                     # ja koko väli kamerasta häneen
-        T_ = np.concatenate([T_, P[:, None, :2] + (hanta[:, None, :2] - P[:, None, :2]) * np.linspace(0, 1, 12)[None, :, None]])
+        T_ = np.concatenate([T_, P[:, None, :2] + (hanta[:, None, :2] - P[:, None, :2]) * np.linspace(0, 1, T_.shape[1])[None, :, None]])
     for ob in [q for q in bpy.context.scene.objects if q.name.startswith("Puut")]:
         me = ob.data
         n = len(me.vertices)
@@ -379,7 +379,7 @@ def runkorivi(o, P, ha, iskut, osuus=.40):
     RA.instanssit("Runkorivi", pp, r.uniform(15, 18, len(pp)), r.uniform(0, 6.28, len(pp)), obs, .012)
 
 
-def _irti(o, kam, vara=.30, e=None, rungot=None):
+def _irti(o, kam, vara=.30, e=None, rungot=None, **k):
     """Kamera ei voi upota penkkaan: korkeus on aina vähintään vara maan yläpuolella, ja nosto on pehmeä."""
     R = [kam(t, i) for i, t in enumerate(o.t)]
     P = np.array([r[0] for r in R])
@@ -388,7 +388,7 @@ def _irti(o, kam, vara=.30, e=None, rungot=None):
     nosto = np.array([nosto[max(0, i - lev):i + lev + 1].max() for i in range(len(nosto))])
     nosto = M.gauss(nosto, 5) if len(nosto) > 12 else nosto
     ha = None if e is None else e.X[:len(P)] @ N.C.T
-    raivaa(P, np.array([r[1] for r in R]), hanta=ha)
+    raivaa(P, np.array([r[1] for r in R]), hanta=ha, **k)
     if rungot is not None:
         runkorivi(o, P, ha, rungot)
     return lambda t, i: (P[i] + np.array([0, 0, nosto[i]]), R[i][1], R[i][2])
@@ -514,7 +514,7 @@ def a08(o):
         a = S_(t, o.t0 + .4, tu + 2.6)
         c = S_(t, o.t0 - .5, o.t1 + .5)
         return k(i, [-3.6 - 8.5 * a, -2.2 - 5.6 * a, 1.25 + 5.0 * a]), k(i, [5.0 + 21 * a, 7.0 + 34 * a, .95 - .7 * a]), 25
-    o.kamera(_irti(o, kam, e=e), None, keinu=.6)
+    o.kamera(_irti(o, kam, e=e, kauas=60, linja=4.5), None, keinu=.6)                         # huipulla järvi näkyy vapaana
 
 
 LISTA = [("a01", .02, a01), ("a02", T("teema_oboet"), a02), ("a02b", PAINOT[2] - .06, a02b), ("a02c", T("puhallinpaisutus"), a02c), ("a03", T("A_jouset"), a03), ("a04", T("A_kaari"), a04),

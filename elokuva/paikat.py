@@ -84,20 +84,24 @@ def taso(nimi, x0, x1, y0, y1, z, mat):
 
 class Halkeamat:
     """Halkeamaverkko tasossa (u, v): jokaisella halkeamalla syntyhetki. Kuva: R = leveys (0..1), G = hetki (0..1 välillä t0..t1), B = etäisyyden häivytys."""
-    def __init__(self, u0, u1, v0, v1, t0, t1, tark=.006, siemen=0):
-        self.a = (u0, u1, v0, v1)
+    def __init__(self, u0, u1, v0, v1, t0, t1, tark=.006, siemen=0, kuvana=True):
+        """kuvana=False: railot jäävät vain viivoiksi (self.viivat), jotka jarvi.railot tekee geometriaksi. Laaja järvi tarvitsee sen: kuvan ruutu olisi viivaa leveämpi, ja viiva katkeilisi helminauhaksi."""
+        self.a, self.kuvana, self.viivat = (u0, u1, v0, v1), kuvana, []
         self.t0, self.t1, self.tark = t0, t1, tark
         self.W, self.H = int((u1 - u0) / tark), int((v1 - v0) / tark)
         m = max(self.W, self.H)
         if m > 8192:
             self.tark = tark * m / 8192
             self.W, self.H = int((u1 - u0) / self.tark), int((v1 - v0) / self.tark)
-        self.lev = np.zeros((self.H, self.W), np.float32)
-        self.aika = np.ones((self.H, self.W), np.float32)
+        if kuvana:
+            self.lev = np.zeros((self.H, self.W), np.float32)
+            self.aika = np.ones((self.H, self.W), np.float32)
         self.r = np.random.default_rng(siemen)
         self.pisteet = []                                       # (u, v, t) kukkia varten
 
     def _piirra(self, p, q, w0, w1, ta, tb):
+        if not self.kuvana:
+            return
         T = self.tark
         a = np.array([(p[0] - self.a[0]) / T, (p[1] - self.a[2]) / T])
         b = np.array([(q[0] - self.a[0]) / T, (q[1] - self.a[2]) / T])
@@ -130,6 +134,7 @@ class Halkeamat:
         while jono:
             p, a, L, w, ta, tas = jono.pop()
             pit, kuljettu, a_ = (.045 + .02 * r.random()) * askel, 0.0, a
+            viiva = [(*p, w, ta)]
             while kuljettu < L:
                 a_ += r.normal(0, .42) + (a - a_) * .35
                 st = pit * r.uniform(.5, 1.5)
@@ -137,11 +142,13 @@ class Halkeamat:
                 f0, f1 = 1 - kuljettu / L, 1 - (kuljettu + st) / L
                 tb = ta + st / nopeus
                 self._piirra(p, q, w * (.18 + .82 * f0), w * (.18 + .82 * max(0, f1)), ta, tb)
+                viiva.append((*q, w * (.18 + .82 * max(0, f1)), tb))
                 if r.random() < .16:
                     self.pisteet.append((*q, tb))
                 if tas < 3 and r.random() < haaroja * st / (.06 * askel):
                     jono.append((q.copy(), a_ + r.choice([-1, 1]) * r.uniform(.45, 1.15), (L - kuljettu) * r.uniform(.25, .65), w * f0 * .62, tb, tas + 1))
                 p, ta, kuljettu = q, tb, kuljettu + st
+            self.viivat.append(np.array(viiva, float))
         for k in range(rengas):
             R = pituus * (.10 + .15 * k) * r.uniform(.8, 1.2)
             n = 26

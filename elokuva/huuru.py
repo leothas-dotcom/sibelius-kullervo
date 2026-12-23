@@ -32,10 +32,15 @@ class Huuru:
         dt = 1 / o.fps if hasattr(o, "fps") else 1 / 24
         nop = np.gradient(su, dt, axis=0) if n > 2 else np.zeros_like(su)
         m, self.obs = _aine(vari, valo), []
+        vau = float(np.linalg.norm(nop, axis=1).mean())                              # liikkeessä pilvet niin tiheään, että ne sulavat yhdeksi vanaksi
+        askel = .13 if vau < 1 else min(.13, .11 / vau)
+        if vau >= 1:
+            kerralla = int(.60 / askel)
+        ohut = (askel / .13) ** .6
         t0 = o.t[0] - 1.6
         while t0 < o.t[-1]:
             for j in range(kerralla):
-                a0 = t0 + .13 * j + r.uniform(0, .05)
+                a0 = t0 + askel * j + r.uniform(0, .05 * askel / .13)
                 i0 = int(np.clip(round((a0 - o.t[0]) / dt), 0, n - 1))
                 a = o.t - a0
                 elo = np.clip(a, 0, kesto)
@@ -45,7 +50,7 @@ class Huuru:
                 P = P0 + v0 * ((1 - np.exp(-k * elo)) / k)[:, None] + (np.array(tuuli) + [0, 0, .05]) * elo[:, None]
                 P = np.where((a < 0)[:, None], su, P)
                 koko = np.where((a < 0) | (a > kesto), .0005, (.028 + .15 * np.sqrt(elo)) * r.uniform(.8, 1.2))
-                al = np.where((a < 0) | (a > kesto), 0, .34 * voima * np.clip(elo / .10, 0, 1) * np.exp(-elo / .75) * np.clip((kesto - elo) / .5, 0, 1))
+                al = np.where((a < 0) | (a > kesto), 0, .34 * voima * ohut * (1 if vau < 1 else 1.25 - .9 * j / kerralla) * np.clip(elo / .10, 0, 1) * np.exp(-elo / .75) * np.clip((kesto - elo) / .5, 0, 1))
                 if al.max() < .004:
                     continue
                 ob = Q.verkko("huuru", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], m)

@@ -29,7 +29,7 @@ Nämä ohjeet korvaavat kaikki aiemmat (Niko 23.12.2026: "Unohda kaikki edellise
 - `hahmo.py` Kullervo: keho, ilmeet, hiukset, neule kankaana, nyrkki. `keho.py` luusto. `liike.py` oikea liike, askel iskulle, jalan lukitus maahan.
 - `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
-- `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset.
+- `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
 
 ## Komennot (Git Bash, projektin juuresta)
 ```
@@ -37,10 +37,10 @@ Nämä ohjeet korvaavat kaikki aiemmat (Niko 23.12.2026: "Unohda kaikki edellise
 LAITE=CPU ...                                                        # koekuva prosessorilla, kun näytönohjain renderöi
 LAHI=wrist.L,0.5,20 ./elokuva/kokeile.sh ...                        # suurennos luun kohdalta (etäisyys m, kulma)
 ./elokuva/aja.sh mittaa.py build/elokuva/mit 110 d04,d09             # mittari
-G=4 ./elokuva/luonnos.sh ulos.mp4 640x360 10 2 kansio "d01 d02"      # karkea video äänineen; jatkaa keskeytyneestä
+G=3 ./elokuva/luonnos.sh ulos.mp4 640x360 10 2 kansio "d01 d02"      # karkea video äänineen; jatkaa keskeytyneestä
 ./elokuva/katso.sh build/elokuva/kansio d04 arkki.jpg 12 4 480       # otoksen liike yhtenä arkkina
 ```
-Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. Neljä rinnakkaista Blenderiä täyttää näytönohjaimen muistin (12 Gt), enempää ei ajeta.
+Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. Täysi koko renderöidään kolmella rinnakkaisella Blenderillä: neljä vuotaa yli näytönohjaimen muistin (12 Gt) ja hidastaa kaikkia. Neljä käy vain pienille koekuville. `kokoa.py` sanoo VAJAA, jos ruutuja puuttuu: silloin videota ei näytetä.
 
 ## Git ja lähteet
 - Haara `main`. Commit ja `git push origin main` jokaisen tarkastetun vaiheen jälkeen, kumpikin omana komentonaan (Nikon pysyvä lupa 7.12.2026). Ei force-pushia.
