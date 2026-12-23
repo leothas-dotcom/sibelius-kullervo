@@ -10,6 +10,7 @@ Lokia ei lueta kokonaan. Uusi päätös tai palaute kirjataan samalla kertaa lok
 
 **Kullervo on ainoa hahmo** (Niko 22.12.2026): ei ihmisiä, ei eläimiä, joilla on rooli, ei ihmisiä ruudulla. Joutsenparvi saa olla mukana maisemana.
 **Poikkeus (Niko 22.12.2026 yö):** juhlijat saavat olla rannassa nuotiolla (v24: kylän raitin päässä), mutta heistä näkyy vain musta siluetti tulta vasten; varjot lankeavat heistä itsestään, ei puista.
+**Rakennukset suurennettuna (Niko 23.12.2026 yö):** jokaisesta rakennuskuvasta katsotaan koko ruudun lisäksi 2–3-kertaiset suurennokset (tausta, katot, räystäät, puut talojen takana); virhe pysäytetään heti, ennen kuin sen varaan rakennetaan. Tarkastus tehdään edullisesti: koneellinen ankkuritarkistus, lyhyet pakolliset listat, tuottaja katsoo itse lihavoidut teot (graafi W26, W27).
 **Valmiit assetit ensin (Niko 23.12.2026):** ennen kuin mitään paikkaa tai esinettä rakennetaan, katsotaan kartasta ja `runs/kortti/`-kuvista, onko se jo tehty vanhassa elokuvassa (`kohtaukset/k01…k21.js`, `katu.js`, `tunturi.js`), ja käytetään sitä. Elokuvan loppu (K11–K17) tapahtuu valmiilla puutalokadulla (`kohtaukset/katu.js`); rakennus ei seiso tyhjän keskellä; sisätilaa ei näytetä; jäähän ei tule renkaita (halkeamia saa tulla).
 **Kritiikki ei ole kielto** (Niko 22.12.2026): sääntöä saa rikkoa harkitusti, jos se on tyylin mukaista; perustelu kirjataan käsikirjoitukseen. Juonta ei mietitä ennen kuin opas, säännöt, tyyliohje ja taustatutkimus on luettu.
 
@@ -77,7 +78,7 @@ Yhdistettäessä tai arkistoitaessa sisältö siirretään kokonaan (ei tiiviste
 |---|---|---|
 | Mitä musiikissa kuuluu, kuka soittaa, miltä se tuntuu? | `docs/kuunteluopas.md`: 76 palaa, 223 nimettyä kohtaa (ankkuria) | sekunteja, kuvaa, tarinaa |
 | Milloin se tapahtuu tässä levytyksessä? | `annotations/ajat_kullervo1.json`: ankkurien ajat ja tahtikartta; luettava versio `runs/opas/kuunteluopas_kullervo1.md` | selityksiä |
-| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (v24 "Uudenvuodenilta": loppu kylän raitilla, ei sisäkuvia; luku 8 kuvauspaikat) | musiikin analyysia, tyyliohjeita |
+| Mitä videossa tapahtuu? | `docs/kasikirjoitus.md`: viittaa oppaan ankkureihin (v25 "Uudenvuodenilta": jokaisella kuunteluoppaan kohdalla vastine oikealla hetkellä; loppu kylän raitilla edestä kuvattuna, ovella hän on selin, ei sisä- eikä sivukuvia talosta; luku 8 kuvauspaikat) | musiikin analyysia, tyyliohjeita |
 | Mitä rakentajan pitää pystyä toteuttamaan? | `docs/speksit.md`: jokaisesta kohtauksesta kuvat, tilat, esineet ja hyväksymisehto; järkevyystarkastus (luku 0). Luetaan ennen kuin mitään rakennetaan; `graafi.py speksit` tarkistaa kattavuuden | tarinaa |
 | Miltä se näyttää? | `docs/visuaalinen_tyyli.md` (voittaa briefit; luku 4 = säännöt musiikin iskuille) | tapahtumia |
 | Mitä saa ja ei saa tehdä? | `docs/saannot.md` | tyylin ja tarinan sisältöä |
