@@ -2823,3 +2823,13 @@ Raportit: `runs/kortti/ilta/koko1/raportit2/K01…K17.md`. Nykäysmittari: `runs
 > "nyt me ollaan jo tosissaan niinku sanoa, että kohta 29 versiota tehty tästä näin ja yksikään ei ole vielä niinku säväyttänyt. (...) lue vaikka joka ikinen niinku dokumentti, mikä me ollaan tehty tästä asiasta. Niin mä oon yrittänyt koko ajan omasta mielestäni tätä samaa asiaa kertoa, mutta sä koko ajan unohdat ne. Niin miten ne pysyis niinku mielessä? Me tehtiin sit se infografiki ja kaikkea. Niin ei pysy vaan mielessä. Sit sä kehität jotain ihan sutonin juttua nyt."
 
 Tehty: kaikki Nikon sanat luettu alusta, sivu `docs/NIKO.md`, joka latautuu joka istuntoon. Ehdotus "Maa vastaa" vedetty pois (`docs/hylatyt/elokuva_maa_vastaa.md`).
+
+### 23.12.2026 klo 15.26 – Niko: päätä itse, aloita tyhjältä pöydältä (sanatarkasti, tiivistetty)
+> "Saat tehdä niin hienon elokuvan kuin osaat" · "tiivistettynä toivon, että teet mahdollisimman hyvän musiikkivideon tai visualisaation"
+
+### 23.12.2026 klo 16.17–16.25 – Niko: alku upea, mutta musiikki ei näy (sanatarkasti)
+> "Wau tuo alku on tosi hieno! Upea"
+
+> "siitä tietysti puuttui ehkä vähän detaileita, kuten että mikään siinä ei seurannut musiikkia, kuten toivoin. eli kun tuli uusia instrumentteja, mikään ei muuttunut. ajoitus oli siis pielessä. eikä jousten paisutukset, aksentit näkyneet mitenkään"
+
+Syy ajoitukseen: alku_v2:sta puuttuivat otokset a02c ja a05, joten kaikki 0:26:n jälkeen oli 4–7 s etuajassa. alku_v3:ssa kaikki otokset ovat mukana. Pilvi-istunto tekee koko elokuvan moottorilla `pilvi/`; alku tulee Blenderistä.
