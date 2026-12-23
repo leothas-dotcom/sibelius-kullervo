@@ -37,16 +37,19 @@ def renderi(s, koko=(1920, 1080), nayte=64, liike=True, suljin=0.5):
     c.use_denoising = True
     c.denoiser = "OPTIX" if c.device == "GPU" else "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    c.max_bounces = 6
-    c.diffuse_bounces = 3
+    c.max_bounces = 4
+    c.diffuse_bounces = 2
     c.glossy_bounces = 3
     c.transmission_bounces = 6
     c.volume_bounces = 0
-    c.transparent_max_bounces = 64                                # huuru, revontulet ja neulaset ovat läpinäkyviä kerroksia
+    c.volume_step_rate, c.volume_max_steps = 3.0, 96               # lumipilvet: karkeampi askel, kohinanpoisto hoitaa loput
+    c.transparent_max_bounces = 28                                # huuru, revontulet ja neulaset ovat läpinäkyviä kerroksia
     c.caustics_reflective = False
     c.caustics_refractive = False
     c.sample_clamp_indirect = 6
     s.render.use_persistent_data = True
+    for m in bpy.data.materials:                                  # hehkuvat pinnat (usva, käyrät, kiteet) näkyvät mutta eivät valaise: muuten jokainen puu olisi valonlähde ja ruutu maksaisi yli sekunnin turhaan
+        m.cycles.emission_sampling = "NONE"
     s.render.resolution_x, s.render.resolution_y = koko
     s.render.resolution_percentage = 100
     s.render.use_motion_blur = liike

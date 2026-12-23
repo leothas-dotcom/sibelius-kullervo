@@ -25,13 +25,23 @@ def taivaskuva(nimi, aurinko, teho=.55, savy=(1, 1, 1), katto=6.0, nakyva=2.2, h
     mp = s.n("ShaderNodeMapping", {"Vector": s.n("ShaderNodeTexCoord", ulos="Generated")})
     mp.inputs["Rotation"].default_value = (0, 0, -math.radians(az) - (math.pi / 2 + aurinko))
     t = s.n("ShaderNodeTexEnvironment", {"Vector": mp.outputs[0]})
-    t.image = bpy.data.images.load(str(HDR / f"{f}.hdr"), check_existing=True)
+    e = HDR / f"{f}_6k.hdr"                                                                 # kevennetty, jotta rinnakkaiset Blenderit mahtuvat muistiin
+    t.image = bpy.data.images.load(str(e if e.exists() else HDR / f"{f}.hdr"), check_existing=True)
+    w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 1024
     v = s.v("MULTIPLY", s.v("MINIMUM", t.outputs[0], (katto,) * 3), savy)
     lp = s.n("ShaderNodeLightPath", ulos="Is Camera Ray")                                   # taivas näkyy kirkkaampana kuin se valaisee: aurinko ja varjot johtavat kuvaa
     b = s.n("ShaderNodeBackground", {"Color": s.v("MULTIPLY", v, hajavari), "Strength": s.arvo("hajavalo", teho)})
     c = s.n("ShaderNodeBackground", {"Color": v, "Strength": s.arvo("nakyva", teho * nakyva)})
     s.t.links.new(s.n("ShaderNodeMixShader", {0: lp, 1: b, 2: c}).outputs[0], ul.inputs[0])
     return w
+
+
+def kajo(s, aurinko, korkeus=.09, vari=(1.0, .60, .28), voima=.55):
+    """Usvan väri katseen suunnan mukaan: aurinkoa kohti kultainen, muualla pohjasävy. Sama ilme kuin tilavuudella, mutta ilman askellusta. Palauttaa värin lisän."""
+    su = (-math.sin(aurinko) * math.cos(korkeus), math.cos(aurinko) * math.cos(korkeus), math.sin(korkeus))
+    c = s.m("MAXIMUM", s.m("MULTIPLY", s.v("DOT_PRODUCT", s.n("ShaderNodeNewGeometry", ulos="Incoming"), su), -1), 0)
+    g = s.m("ADD", s.m("MULTIPLY", s.m("POWER", c, 5), .55), s.m("MULTIPLY", s.m("POWER", c, 40), .75))
+    return s.v("SCALE", vari, sk=s.m("MULTIPLY", g, voima))
 
 
 def ilmaa(tiheys=.0035, koko=(150, 170, 26), keski=(0, 45), vari=(1.0, .97, .95), suunta=.55):

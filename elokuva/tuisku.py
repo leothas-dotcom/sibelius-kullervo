@@ -32,7 +32,7 @@ def yo(o, kuu=.16, valotus=.9, tahdet=0.0, taivas=.75, usva=1 / 70.0):
     ME.NYKY, o.valotus, ME.PILVEN_VALO, ME.PILVEN_VARI = o, valotus, .034, (.26, .38, .74)
     ME.USVA = ((.010 * taivas, .015 * taivas, .032 * taivas), usva)
     IL.taivaskuva("kuu", KUU, .085 * taivas, (.70, .84, 1.12), katto=1.2, nakyva=1.5 if tahdet else 1.0)          # kuutaivas; myrskyssä se jää lumen taakse
-    IL.ilmaa(.010 if usva > 1 / 200 else .0025, vari=(.80, .90, 1.0), suunta=.45)                       # lyhdyn valo piirtyy keilaksi lumisateeseen
+    ME.AURINKO_NYT[:] = [KUU, .6, 0.0]
     a = N.valo(o.s, (0, 0, 50), (0, 0, 0), 1, 1, (.50, .66, 1.0), "Kuu")
     a.data.type, a.data.angle, a.data.energy = "SUN", math.radians(3), kuu
     a.rotation_euler = (math.radians(-52), 0, KUU)
@@ -690,7 +690,7 @@ def kyykky(e, alas):
 
 def paiva(o, **k):
     """E-duuri: kaamos loppuu. Kulta ja valkoinen, haloilmiö auringon ympärillä."""
-    ME.USVA = ((.62, .46, .30), 1 / 900.0)
+    ME.USVA = ((.50, .42, .36), 1 / 700.0)
     return ME.valaistus(o, taivasnimi="aamu", **{**dict(korkeus=13, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0), **k})
 
 
@@ -729,7 +729,7 @@ HALO_SUUNTA = math.radians(-14)
 def y13(o):
     """E-DUURI: aurinko. Koko värimaailma vaihtuu yhdessä ruudussa. Tuhannet lumiset puut hänen allaan, haloilmiö taivaalla."""
     t = T("E_duuri")
-    ME.USVA = ((.62, .46, .30), 1 / 1500.0)
+    ME.USVA = ((.50, .42, .36), 1 / 1100.0)
     maa, P = ME._laki(o, taivasnimi="aamu", kulma=HALO_SUUNTA, alue=(-420, 420, 26, 900), lisat=[(-13.5, 12, 11), (12.5, 10, 12), (-9.5, 19, 9), (16, 17, 11)], korkeus=12, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0)
     ME.ei_pudotusta(o, maa, P)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")

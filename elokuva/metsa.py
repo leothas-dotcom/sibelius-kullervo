@@ -89,11 +89,15 @@ def m_hanki():
     return m
 
 
-USVA = ((.23, .17, .23), 1 / 420.0)                                                   # pakkasusva: kaukaiset puut häipyvät ruskoon, joten metsällä on syvyys
+USVA = ((.20, .165, .215), 1 / 250.0)                                                   # pakkasusva: kaukaiset puut häipyvät ruskoon, joten metsällä on syvyys
+
+
+AURINKO_NYT = [AUR, .09, .55]                                                         # suunta, korkeus ja kajon voima: valaistus asettaa
 
 
 def usva(s, ul, b):
-    J.usvalla(s, ul, b, *USVA)
+    ve = s.v("ADD", USVA[0], IL.kajo(s, *AURINKO_NYT[:2], voima=AURINKO_NYT[2])) if AURINKO_NYT[2] else USVA[0]
+    J.usvalla(s, ul, b, ve, USVA[1])
 
 
 NYKY = None                                                                          # otos, jota rakennetaan (valaistus asettaa)
@@ -435,8 +439,7 @@ def valaistus(o, korkeus=8.5, aurinko=7.0, vari=(1.0, .50, .22), teho=3.0, koitt
         J.taivas(koitto=koitto, teho=teho, tahdet=tahdet, yo=(.026, .036, .085))
     else:
         IL.taivaskuva(taivasnimi, k, taivas, (1.0, .97, .96) if taivasnimi == "ilta" else (1.08, 1.0, .92))
-        if ilma:
-            IL.ilmaa(ilma, suunta=.70)
+        AURINKO_NYT[:] = [k, math.radians(korkeus), .55 if ilma else 0.0]
         aurinko, valotus = aurinko * 1.9, valotus + .10
     a = N.valo(o.s, (0, 0, 50), (0, 0, 0), 1, 1, vari, "Aurinko")
     a.data.type, a.data.angle, a.data.energy = "SUN", math.radians(2.2), aurinko
