@@ -1,10 +1,10 @@
 # CLAUDE.md – Kullervo-video
 
 Musiikkivideo Jean Sibeliuksen *Kullervosta* op. 7 (1892). Ensin **I osa, Johdanto (12:54)**. Käyttäjä (Niko) on orkesterimuusikko: vastaa suomeksi, lyhyesti, muusikon sanastolla.
-Nämä ohjeet korvaavat kaikki aiemmat (Niko 23.12.2026: "Unohda kaikki edelliset ohjeet"). Vanhat löytyvät gitistä.
+## Lue tämä ensin, joka istunnossa
+@docs/NIKO.md
 
-## Lue tämä ensin
-**`docs/VISIO.md`** on ainoa ohjaava asiakirja: mitä video kertoo, mitä kuvassa saa olla, miten musiikki näkyy ja miten laatu tarkistetaan. Muualta ei etsitä sääntöjä.
+Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsikirjoitus tai tekniikka vaihtuu. `docs/VISIO.md` kertoo, miten elokuva tehdään tällä hetkellä.
 
 ## Viisi asiaa, jotka ratkaisevat
 1. **Johdanto esittelee Kullervon:** herkkä, mutta liian vahva tähän maailmaan, äkkipikainen, rikkoo sen mihin koskee. Lapsuutta ei näytetä.

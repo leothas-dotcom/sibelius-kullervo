@@ -1,0 +1,39 @@
+# Mitä Niko haluaa
+
+Yksi sivu, koottu 23.12.2026 lukemalla kaikki hänen sanansa projektin alusta. Lue tämä ennen kuin ehdotat tai teet mitään. Kun Niko sanoo jotain pysyvää, se lisätään tähän samalla hetkellä, ja vanha kohta korjataan. Sivu ei saa kasvaa yli kahden ruudun.
+
+## Elokuva yhdellä lauseella
+**Niko on hyväksynyt tämän 22.12. ("On, kirjoita käsis", "Se sopii mulle"):** Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.
+
+## Mitä hän on pyytänyt koko ajan
+1. **Osa 1 esittelee Kullervon.** Millainen mies hän on, hänen eri puolensa: herkkä ja vihainen, väkevä, leikkisä. "osassa 1 esitellä kullervo hahmona" ja "hänelle pitää tapahtua jotain siinä tarinassa".
+2. **Kullervo 2027.** Ihminen on sama kuin Kalevalassa, maailma ympärillä on muuttunut. "maailma on muuttunut". Puhelin ja tekoäly, uhat ja mahdollisuudet, näkyvät metaforana ja hienovaraisesti. "älä aliarvioi sitä katsojaa".
+3. **Musiikki on juoni.** Ensin katsotaan oppaasta, mitä soi, sitten mietitään, mitä tapahtuu. Kun musiikissa alkaa uutta, kuvassa alkaa uutta. Iskut, taitteet ja soitinryhmät näkyvät. "sen juonen pitää olla se musiikki".
+4. **Kohtaus johtuu edellisestä.** Alku, haaste, loppu, ja jotain on pelissä. "jollakin teolla pitää olla joku seuraus".
+5. **Tunne näkyy**, ja katsoja ymmärtää sen ilman selitystä.
+6. **Hän tekee koko ajan jotain**, ja jokaisella eleellä on syy. Tauonkin aikana tapahtuu jotain. Maisemakohdissa hänen ei tarvitse olla kuvassa.
+7. **Suomen luonto kauneimmillaan**, elävänä: usva, veden kimallus, valo puissa, joutsenet, revontulet. Samoihin paikkoihin palataan muuttuneina niin kuin teemat palaavat.
+8. **Vau-hetkiä**, jotka pysäyttävät ja osuvat musiikin käänteeseen, esimerkiksi koko värimaailma vaihtuu kerralla. Sibeliuksen nuoruus, into ja uhka.
+9. **Uskottava, ei koominen.** Asiat liikkuvat, koskettavat ja valaistuvat niin kuin oikeasti. Mitä ei osata tehdä hyvin, sitä ei tehdä. "jos et pysty tekemään sitä, niin älä tee".
+10. **Kullervo on ainoa hahmo.**
+
+## Mistä hän on pitänyt
+Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli. Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
+
+## Mitä on kokeiltu ja miksi se kaatui
+| Idea | Miksi kaatui |
+|---|---|
+| Postikortit | kortti oli koko ajan kädessä, ja hän vain katseli |
+| Lumisadepallo | vanhat kohtaukset, joiden päälle liimattiin kimalletta |
+| Vene bussissa ja metsässä | mahdoton tilanne |
+| Valo, jonka luona ei ole ketään | esine langan paikalla: "Ei se nyt ole yhdistävä lanka" |
+| Kuvajainen ystävänä | keksitty ystävä, irrallisia kohtauksia |
+| Saari, Kärki, Uudenvuodenilta | ei 2027:n ongelmaa · keikkatyö ei ole Kullervo · talo ei toiminut |
+| Pelkkä pyöräily järven ympäri | ei kanna 12 minuuttia |
+| Valo jäällä, Kantaako se, Maa vastaa (23.12.) | tarina keksittiin ensin tai ilman vuotta 2027; mukana taas valo, kuvajainen ja yksinäisyys, jotka oli jo hylätty |
+
+## Virhe, joka on tehty joka kerta
+Niko sanoo ajatuksen, ja siitä tehdään **esine**, joka venytetään koko elokuvaksi: kortti, pallo, vene, valo, jää. Kun esine ei kanna, kaikki heitetään pois ja aloitetaan alusta. Hänen sanansa ovat suunta, eivät rakennusaine. Kritiikki ei ole kielto eikä kehu ole lukitus.
+
+## Ennen kuin mitään näytetään Nikolle
+Vastaa jokaiseen kymmeneen kohtaan yhdellä lauseella: missä se näkyy? Jos johonkin ei ole vastausta tai idea on yllä olevassa taulukossa, sitä ei näytetä. Uutta perusideaa ei keksitä, vaan hyväksyttyä parannetaan.
