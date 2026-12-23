@@ -136,12 +136,13 @@ def a01(o):
     ka = np.tile(e.P()["head"].mean(0) + np.array([.3, .30, -9.0]), (o.n + 1, 1))              # katse Kolille, kameraa kohti
     e.katso(ka, .6)
     e.katse(ka, 1.0)
-    DE.nayttele(o, h, e, .3, kangas=False)
+    DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35, "vakava": .4})
     pyora_laiturilla(o, o.laituri[1] - 5.2)
-    HU.Huuru(o, h, voima=1.2)
-    ke = N.valo(o.s, (1.6, o.laituri[1] + 2.5, 3.4), (0, o.laituri[1] - 1, 2.1), 60, 1.2, (1.0, .66, .40), "Iltavalo")
-    vain(o, (ke,), h.osat)
+    HU.Huuru(o, h, voima=.6)
+    ke = N.valo(o.s, (3.4, o.laituri[1] + 1.2, 3.0), (0, o.laituri[1] - 1, 1.9), 90, .9, (1.0, .66, .40), "Iltavalo")
+    re = N.valo(o.s, (-2.6, o.laituri[1] - 4.2, 3.6), (0, o.laituri[1] - 1, 1.9), 150, .7, (.62, .78, 1.0), "Reunavalo")
+    vain(o, (ke, re), h.osat)
     for n, l in (("Vaara", "maa"), ("Rantalumi", "maa"), ("Jaa", "vesi"), ("Kuusi", "puu")):
         if bpy.data.materials.get(n):
             DG.digitoi(bpy.data.materials[n], l)
@@ -182,9 +183,9 @@ def a01(o):
     paa = np.array([.05, y1 - 1.0, RA.LAITURI_Z + 1.62])
     # reitti etäisyyden mukaan: viivytään Kolin huipun yllä, ylitetään järvi ja hidastetaan hänen eteensä
     u = np.array([0, .20, .37, .47, .60, .72, .82, .90, .96, 1.0])
-    dd = np.array([2620, 2420, 2050, 1600, 800, 250, 70, 20, 6.0, 2.5])
-    zz = np.array([395, 372, 330, 268, 110, 24, 6.5, 3.0, 2.42, 2.30])
-    xx = np.array([-230, -170, -70, 20, 70, 40, 12, 3.4, 1.0, .42])
+    dd = np.array([2620, 2420, 2050, 1600, 800, 250, 70, 25, 11.0, 7.4])
+    zz = np.array([395, 372, 330, 268, 110, 24, 6.5, 3.1, 2.30, 2.00])
+    xx = np.array([-230, -170, -70, 20, 70, 40, 12, 4.2, 2.5, 2.1])
     ky = np.array([1000, 760, 420, 150, 20, 0, 0, 0, 0, 0])                                 # katseen kohde: ensin järvenselkä, sitten hän
     L_ = np.log(dd)
 

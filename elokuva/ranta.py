@@ -208,7 +208,7 @@ def puusto(x0, x1, siemen=3, tiheys=.040, raja=4.6):
             for v in o.data.vertices:
                 v.co /= h
         n = int(ok.sum())
-        out.append(instanssit("Puut " + nimi, P[ok], np.clip(r.normal(12.5, 3.2, n), 6, 19), r.uniform(0, 6.28, n), obs, .02))
+        out.append(instanssit("Puut " + nimi, P[ok] - [0, 0, .24], np.clip(r.normal(12.5, 3.2, n), 6, 19), r.uniform(0, 6.28, n), obs, .02))
     return out
 
 
