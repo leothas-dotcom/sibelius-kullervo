@@ -35,13 +35,14 @@ def digitoi(m, laji):
             le = s.m("MULTIPLY", s.m("MULTIPLY", w, pak), s.m("ADD", ti, .02))
             return s.m("SUBTRACT", 1, s.ala(s.m("DIVIDE", q, le), .6, 1.5))
         e = s.m("MAXIMUM", s.m("MULTIPLY", kayra(10.0, 1.0), .42), kayra(50.0, 1.7))
-        # käyrät syttyvät järvestä ylöspäin; yli menevä pyyhkäisy kirkastaa juuri syttyneen
+        # yli menevä pyyhkäisy kirkastaa juuri syttyneen
         kor = s.m("DIVIDE", z, 255)
-        nak = s.m("SUBTRACT", 1, s.ala(s.m("SUBTRACT", kor, s.m("MULTIPLY", ka, 1.25)), -.10, .0))
-        juuri = s.m("EXPONENT", s.m("MULTIPLY", s.m("ABSOLUTE", s.m("SUBTRACT", kor, s.m("MULTIPLY", ka, 1.25))), -16))
+        ylh = s.m("SUBTRACT", 1, kor)                                                                 # käyrät syttyvät huipulta alaspäin
+        nak = s.m("SUBTRACT", 1, s.ala(s.m("SUBTRACT", ylh, s.m("MULTIPLY", ka, 1.25)), -.10, .0))
+        juuri = s.m("EXPONENT", s.m("MULTIPLY", s.m("ABSOLUTE", s.m("SUBTRACT", ylh, s.m("MULTIPLY", ka, 1.25))), -16))
         e = s.m("MULTIPLY", s.m("MULTIPLY", e, nak), s.m("ADD", 1, s.m("MULTIPLY", juuri, 3.0)))
         v = s.vari(s.ala(kor, .05, .95), (.05, .42, .62), (1.0, .62, .22))
-        e = s.m("ADD", s.m("MULTIPLY", e, 1.25), s.m("MULTIPLY", s.m("MULTIPLY", s.m("SUBTRACT", 1, nz), nak), .050))
+        e = s.m("ADD", s.m("MULTIPLY", e, 1.9), s.m("MULTIPLY", s.m("MULTIPLY", s.m("SUBTRACT", 1, nz), nak), .050))
     elif laji == "vesi":
         def ruutu(vali, pak):
             q = [s.m("MULTIPLY", s.m("SUBTRACT", .5, s.m("ABSOLUTE", s.m("SUBTRACT", s.m("FRACT", s.m("DIVIDE", c, vali)), .5))), vali) for c in (x, y)]
@@ -52,7 +53,7 @@ def digitoi(m, laji):
         # aaltoileva kuvio: valo kulkee ruudukossa jousten kahdeksasosien tahdissa
         vai = s.m("SUBTRACT", s.m("MULTIPLY", s.m("ADD", s.m("MULTIPLY", x, .8), s.m("MULTIPLY", y, .6)), 2 * math.pi / 1500), ai)
         al = s.m("POWER", s.m("ADD", .5, s.m("MULTIPLY", s.m("SINE", vai), .5)), 3)
-        e = s.m("MULTIPLY", s.m("ADD", s.m("MULTIPLY", s.m("MAXIMUM", a, b), .10), s.m("MULTIPLY", pis, s.m("ADD", .30, s.m("MULTIPLY", al, 2.6)))), aa)
+        e = s.m("MULTIPLY", s.m("ADD", s.m("MULTIPLY", s.m("MAXIMUM", a, b), .17), s.m("MULTIPLY", pis, s.m("ADD", .30, s.m("MULTIPLY", al, 4.0)))), aa)
         v = (.06, .46, .70)
     else:
         kr = s.attr("karki", "Fac")

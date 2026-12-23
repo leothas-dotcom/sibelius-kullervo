@@ -23,6 +23,7 @@ ILTA = dict(koitto=((1.0, .40, .13), 1.9), teho=2.6, tahdet=.25)
 
 def ilta(o, metsa=True, aurinko=1.5, maasto={}, **k):
     """Sininen hetki: aurinko on juuri laskenut Kolin taakse."""
+    o.valotus = getattr(o, "valotus", .25)
     w = J.taivas(**{**ILTA, **k})
     if metsa:
         J.maasto(o, **maasto)
@@ -102,6 +103,25 @@ def jarvi(o, iskut, paikat, vari=(.30, .78, 1.0), hehku=1.1, x0=-60, x1=420, sie
 
 # ---------- otokset ----------
 
+def nimi(o, rivit, paalle, pois):
+    """Alkuruudun nimi kameran edessä: ohut kirjain, joka syttyy ja sammuu."""
+    from solmut import uusi
+    m, s, ul = uusi("Nimi")
+    te = s.arvo("teho", 0)
+    s.t.links.new(s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeBsdfTransparent"), 1: s.n("ShaderNodeEmission", {"Color": (1.0, .86, .66), "Strength": te})}).outputs[0], ul.inputs[0])
+    for teksti, koko, y, vali in rivit:
+        c = bpy.data.curves.new("nimi", "FONT")
+        c.font = bpy.data.fonts.load("C:/Windows/Fonts/segoeuil.ttf", check_existing=True)
+        c.body, c.size, c.space_character, c.align_x, c.align_y = teksti, koko, vali, "CENTER", "CENTER"
+        ob = bpy.data.objects.new("nimi", c)
+        c.materials.append(m)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = o.kam
+        ob.location = (0, y, -10)
+        ob.visible_glossy = ob.visible_diffuse = ob.visible_shadow = False
+    o.joka(lambda t, i: DE._saada(m, "teho", .95 * S_(t, *paalle) * (1 - S_(t, *pois))))
+
+
 def a01(o):
     """Alkuruutu: musta. Koli piirtyy korkeuskäyrinä järvestä ylöspäin, ruudukko aaltoilee jousten tahdissa. Teeman huipulta maailma muuttuu oikeaksi hänestä alkaen, ja laskeudutaan laiturille."""
     o.puukatto = 150000
@@ -156,7 +176,7 @@ def a01(o):
         bg.inputs[1].default_value = teho * x
         au.energy = 1.5 * x
         kasvata(R)
-        DG.saada(kaikki, rintama=R, aika=(t - o.t0) / (kahd * 4) * 2 * math.pi, kaynti=S_(t, .35, 5.2) * 1.02, aalto=S_(t, .2, 1.2), pisteet=S_(t, T("alku_viulut") - .1, T("alku_viulut") + 1.6), reunahehku=.42 * (1 - S_(t, ta + 2.2, ta + 4.5)))
+        DG.saada(kaikki, rintama=R, aika=(t - o.t0) / (kahd * 4) * 2 * math.pi, kaynti=.10 + .92 * S_(t, .05, 3.4), aalto=S_(t, 1.4, 3.2), pisteet=S_(t, T("alku_viulut") - .1, T("alku_viulut") + 1.6), reunahehku=.42 * (1 - S_(t, ta + 2.2, ta + 4.5)))
     o.joka(paiv)
     y1 = o.laituri[1]
     paa = np.array([.05, y1 - 1.0, RA.LAITURI_Z + 1.62])
@@ -176,6 +196,7 @@ def a01(o):
         return np.array([paa[0] + g(xx), paa[1] + d, g(zz)]), paa + np.array([-.06 * min(1, 3 / d), g(ky), -.04 - 60 * S_(d, 900, 2600)]), 27 + 16 * S_(a[0], .62, 1.0)
     DE._ei_heijastu(o)
     o.kamera(kam, None, keinu=.15)
+    nimi(o, [("KULLERVO", .78, 2.55, 1.75), ("Jean Sibelius, op. 7   ·   I Johdanto", .225, 1.80, 1.30)], (1.0, 2.4), (5.2, 6.6))
 
 
 def seisoo_laiturilla(o, h, kesto=None, x=.05):
@@ -304,9 +325,14 @@ def valaise(o, h, p, puoli=-1, teho=1.0):
 
 def _kehys(o, e, sile):
     """Kameran paikat ajajan omassa kehikossa: k(i, [eteen, vasemmalle, ylös]) -> piste maailmassa. Tien mutkat ja mäet kulkevat mukana."""
-    P = o.sile(e.X @ N.C.T, sile)
-    n = len(P)
-    su = M.gauss(np.unwrap(e.suunta[:n]), 12)                                                 # Blenderissä kulkusuunta = (sin, -cos)
+    X = e.X @ N.C.T
+    n = len(X)
+    u = np.linspace(0, 1, n)[:, None]
+    lin = X[0] + (X[-1] - X[0]) * u                                                           # tasoitetaan vain poikkeama suorasta: seuranta ei jää jälkeen otoksen päissä
+    P = lin + o.sile(X - lin, sile)
+    a0 = e.suunta[:n]
+    al = a0[0] + (a0[-1] - a0[0]) * u[:, 0]
+    su = al + M.gauss(np.unwrap(a0) - al, 12)                                                 # Blenderissä kulkusuunta = (sin, -cos)
     f = np.stack([np.sin(su), -np.cos(su), 0 * su], 1)
     v = np.stack([-f[:, 1], f[:, 0], 0 * su], 1)
 
@@ -316,11 +342,13 @@ def _kehys(o, e, sile):
     return k
 
 
-def raivaa(P, K_, sade=3.4, linja=1.9):
+def raivaa(P, K_, sade=3.4, linja=1.9, hanta=None):
     """Poistaa puut, joiden läpi kamera kulkisi tai jotka peittäisivät hänet: reitti on aina vapaa."""
     d = K_ - P
     pit = np.linalg.norm(d[:, :2], axis=1, keepdims=True)
     T_ = P[:, None, :2] + (d[:, None, :2] * np.minimum(1, 11 / pit)[:, None]) * np.linspace(0, 1, 12)[None, :, None]
+    if hanta is not None:                                                                     # ja koko väli kamerasta häneen
+        T_ = np.concatenate([T_, P[:, None, :2] + (hanta[:, None, :2] - P[:, None, :2]) * np.linspace(0, 1, 12)[None, :, None]])
     for ob in [q for q in bpy.context.scene.objects if q.name.startswith("Puut")]:
         me = ob.data
         n = len(me.vertices)
@@ -337,7 +365,21 @@ def raivaa(P, K_, sade=3.4, linja=1.9):
         me.update()
 
 
-def _irti(o, kam, vara=.30):
+def runkorivi(o, P, ha, iskut, osuus=.40):
+    """Männynrungot kameran ja hänen väliinsä: runko pyyhkäisee hänen editseen täsmälleen jokaisella iskulla."""
+    obs = RA._puumallit("pine_tree_01", r"^pine_tree_01_[a-z]_LOD1$")
+    for q in obs:
+        h = max(c[2] for c in q.bound_box)
+        for v in q.data.vertices:
+            v.co /= h
+    f = lambda A, t: np.array([np.interp(t, o.t[:len(A)], A[:, j]) for j in range(3)])
+    pp = np.array([f(P, t) + (f(ha, t) - f(P, t)) * osuus for t in iskut])
+    pp[:, 2] = RA.korkeus(pp[:, 0], pp[:, 1])[0] - .12
+    r = np.random.default_rng(6)
+    RA.instanssit("Runkorivi", pp, r.uniform(15, 18, len(pp)), r.uniform(0, 6.28, len(pp)), obs, .012)
+
+
+def _irti(o, kam, vara=.30, e=None, rungot=None):
     """Kamera ei voi upota penkkaan: korkeus on aina vähintään vara maan yläpuolella, ja nosto on pehmeä."""
     R = [kam(t, i) for i, t in enumerate(o.t)]
     P = np.array([r[0] for r in R])
@@ -345,7 +387,10 @@ def _irti(o, kam, vara=.30):
     lev = 9
     nosto = np.array([nosto[max(0, i - lev):i + lev + 1].max() for i in range(len(nosto))])
     nosto = M.gauss(nosto, 5) if len(nosto) > 12 else nosto
-    raivaa(P, np.array([r[1] for r in R]))
+    ha = None if e is None else e.X[:len(P)] @ N.C.T
+    raivaa(P, np.array([r[1] for r in R]), hanta=ha)
+    if rungot is not None:
+        runkorivi(o, P, ha, rungot)
     return lambda t, i: (P[i] + np.array([0, 0, nosto[i]]), R[i][1], R[i][2])
 
 
@@ -405,7 +450,7 @@ def a05(o):
     vau = lambda t: 5.0 + 4.6 * S_(t, o.t0 + .3, o.t1)
     h, e, p, v = pyoraile(o, 172, _iskut(o), nopeus=vau, kumara=1.0, tarkkuus=1, ilme=ILO(o, .8))
     valaise(o, h, p, teho=1.5)
-    ta = DE.seuraa(o, h, (-4.0, -2.4, 2.4), (0, 0, 1.0), 120, 1.8, (.62, .78, 1.0))
+    ta = DE.seuraa(o, h, (-4.0, -2.4, 2.4), (0, 0, 1.0), 260, 1.8, (.62, .78, 1.0))
     vain(o, (ta,), [*h.osat, *p.osat])
     DE._ei_heijastu(o)
     ox = lambda t: float(np.interp(t, o.t, e.X[:, 0]))
@@ -447,8 +492,9 @@ def a07(o):
     k = _kehys(o, e, .9)
     def kam(t, i):
         a = S_(t, o.t0 - .5, o.t1 + .5)
-        return k(i, [3.4 - 6.4 * a, -9.6 - 1.0 * a, 1.8 + .5 * a]), k(i, [1.0 - 1.6 * a, 3.0, 1.15]), 34
-    o.kamera(_irti(o, kam), None, keinu=.8)
+        return k(i, [2.6 - 4.6 * a, -8.4 + .5 * a, 1.55 + .35 * a]), k(i, [.7 - 1.0 * a, 2.0, 1.10]), 46
+    tahdit = [x for m_ in range(20, 80) for x in [tahti(m_)] if o.t0 + .3 < x < o.t1 - .1]              # tahdin ykköset
+    o.kamera(_irti(o, kam, e=e, rungot=tahdit), None, keinu=.8)
 
 
 def a08(o):
@@ -468,7 +514,7 @@ def a08(o):
         a = S_(t, o.t0 + .4, tu + 2.6)
         c = S_(t, o.t0 - .5, o.t1 + .5)
         return k(i, [-3.6 - 8.5 * a, -2.2 - 5.6 * a, 1.25 + 5.0 * a]), k(i, [5.0 + 21 * a, 7.0 + 34 * a, .95 - .7 * a]), 25
-    o.kamera(_irti(o, kam), None, keinu=.6)
+    o.kamera(_irti(o, kam, e=e), None, keinu=.6)
 
 
 LISTA = [("a01", .02, a01), ("a02", T("teema_oboet"), a02), ("a02b", PAINOT[2] - .06, a02b), ("a02c", T("puhallinpaisutus"), a02c), ("a03", T("A_jouset"), a03), ("a04", T("A_kaari"), a04),

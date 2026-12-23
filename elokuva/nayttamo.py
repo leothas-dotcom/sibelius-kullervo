@@ -42,6 +42,7 @@ def renderi(s, koko=(1920, 1080), nayte=64, liike=True, suljin=0.5):
     c.glossy_bounces = 3
     c.transmission_bounces = 6
     c.volume_bounces = 0
+    c.transparent_max_bounces = 64                                # huuru, revontulet ja neulaset ovat läpinäkyviä kerroksia
     c.caustics_reflective = False
     c.caustics_refractive = False
     c.sample_clamp_indirect = 6
