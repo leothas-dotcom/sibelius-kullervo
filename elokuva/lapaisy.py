@@ -162,3 +162,34 @@ def raportti(h, ass, muut=()):
             lahin = min(h.P, key=lambda l: np.linalg.norm(np.asarray(h.P[l])[min(max(f_ - 1, 0), len(h.P[l]) - 1)] - m.mean(0)) if (f_ := bpy.context.scene.frame_current) else 9)
             out.append((o.name.split("_", 1)[-1], "takin läpi", n, round(mm, 1), lahin, np.round(m.min(0), 2).tolist(), np.round(m.max(0), 2).tolist()))
     return out
+
+
+def pyora(h, p, raja_mm=1.5):
+    """Osuuko hän pyörään muualla kuin kahvoissa, polkimissa ja satulassa? Syvyys mm. Sallitut kosketukset raportoidaan vain, jos ne uppoavat liikaa."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    d = {o.name.split("_", 1)[1]: o for o in h.vaatteet}
+    oma = {"keho": h.ob, "housut": d["housut"], "kengat": d["kengat"], "neule": d.get("huppari") or d.get("neule")}
+    sallittu = {("keho", "kahvat"): 2.5, ("kengat", "polkimen kumit"): 6.0, ("kengat", "polkimen runko"): 6.0, ("housut", "satula"): 45.0, ("neule", "satula"): 45.0}
+    A_ = {n: _puu(o, dg) for n, o in oma.items()}
+    out = []
+    for o in p.osat:
+        osa = o.name.split(".")[0]
+        if osa in ("ketju", "napa ja pinnat"):
+            continue
+        V, F, T = _puu(o, dg)
+        lo, hi = V.min(0) - .03, V.max(0) + .03
+        for n, (Vh, Fh, Th) in A_.items():
+            parit = Th.overlap(T)
+            if not parit:
+                continue
+            # syvyys: kuinka syvällä pyörän osan sisällä hänen pintansa kärjet ovat (ja päinvastoin)
+            syv = 0.0
+            for X, Y, k, VV, FF in ((Vh, T, 0, Vh, Fh), (V, Th, 1, V, F)):
+                ks = {q for a in parit[:6000] for q in FF[a[k]]}
+                for q in list(ks)[:2500]:
+                    c, nn, _, e = Y.find_nearest(VV[q].tolist())
+                    if c is not None and (np.array(VV[q]) - np.array(c)) @ np.array(nn) < 0:
+                        syv = max(syv, e)
+            if syv * 1000 > sallittu.get((n, osa), raja_mm):
+                out.append((n, "<->", osa, round(syv * 1000, 1)))
+    return out

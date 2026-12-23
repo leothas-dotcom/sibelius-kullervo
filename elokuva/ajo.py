@@ -63,7 +63,7 @@ class Mitat:
         th = np.atleast_1d(np.asarray(th, float))
         R = _rx(self.nilkkakulma(th))
         import_ = np.array([.196, .072, .019])
-        e = import_ - self.C + np.array([0, POLJIN_PAKS, 0])
+        e = import_ - self.C + np.array([0, POLJIN_PAKS + .0075, 0])          # kengän pohja lepää polkimen kumilla
         return self.poljin(th) + np.einsum("nij,j->ni", R, e)
 
 

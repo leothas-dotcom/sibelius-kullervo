@@ -342,6 +342,11 @@ class Pyora:
         L = self.kl
         return (p[:, None] + L[None, :, 0:1] * np.array([1.0, 0, 0]) * lev[:, None, None] + L[None, :, 1:2] * n[:, None] + L[None, :, 2:3] * e[:, None]).reshape(-1, 3)
 
+    def tuki(self):
+        """Seisontatuki alhaalla (vasemmalla)."""
+        O = [_putki([A.KESKIO + [.03, -.035, -.055], [.175, .012, -.075]], .0075, 10), _putki([[.168, .010, -.075], [.205, .006, -.075]], .0085, 10)]
+        self._osa("seisontatuki", _kasaa(O), bpy.data.materials["Kromi"], self.juuri)
+
     # ----- liike -----
     def esita(self, o, e, ruudut):
         """e: ajo.Ajo. Kaikki kierrot avainkehyksinä, joten liike-epäterävyys lasketaan oikein."""

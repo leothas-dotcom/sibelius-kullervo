@@ -34,6 +34,8 @@ ASUT["jaa"] = dict(ASUT["aikuinen"], huivi=False, reppu=0, lahje=.165, vaatteet=
     ASUT["aikuinen"]["vaatteet"][2],
 ])
 
+ASUT["pyora"] = dict(ASUT["jaa"], helma=.095)                      # pyöräillessä selkä kumartuu: helma pidempi
+
 # kasvojen lihakset: (ilmeyksikkö, paino). L/R tarkoittaa molempia puolia.
 _LR = lambda n, w: [(n.replace("*", p), w) for p in ("left", "right")]
 ILMEET = {
@@ -241,7 +243,7 @@ class Ihminen:
             if nimi_ == "neule":
                 yy = q["v"][:, 1] / self.ko
                 y0 = yy.min()
-                q["v"][:, 1] -= .055 * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
+                q["v"][:, 1] -= asu.get("helma", .055) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
                 yy = q["v"][:, 1] / self.ko
                 q["v"] = q["v"] + self._normaalit(q) * self.ko * (np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.044, .041, .027, .017, .008]) - .004 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .22) / .06, 0, 1) - .012 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .56) / .08, 0, 1))[:, None]
             
@@ -490,7 +492,7 @@ class Ihminen:
         x = m.collision_settings
         x.collision_quality, x.distance_min, x.use_self_collision = 3, .005, False
         m.point_cache.frame_start, m.point_cache.frame_end = alku, loppu
-        takki.cycles.use_motion_blur = False                       # kangas lasketaan kokonaisille ruuduille
+        takki.cycles.use_motion_blur, takki.cycles.use_deform_motion = True, False      # kangas lasketaan kokonaisille ruuduille; sumennus vain hahmon kulusta
         self.takki = takki
 
     # ----- huivi ja reppu -----
@@ -683,6 +685,9 @@ class Ihminen:
         I = np.tile(np.eye(3), (n, 1, 1))
         a = bpy.data.actions.new(f"{self.nimi}_liike")
         self.arm.animation_data_create()
+        # kantaja: koko hahmo kulkee luurangon paikan mukana, joten myös kankaan liike-epäterävyys seuraa häntä eikä maailmaa
+        self.kantaja = self.P["root"] - self.P["root"][0] * 0 - (C @ self.luut["root"]["paa"])
+        self._kayra(a, "location", ruudut, self.kantaja)
         for l, d in self.luut.items():
             q = d["vanh"]
             g, gp = self.Gb[l], self.Gb[q] if q else I
@@ -692,7 +697,7 @@ class Ihminen:
             loc = np.einsum("ji,nkj,nkl,lm->nim", R, gp, g, R)
             self._kvkayra(a, l, ruudut, loc)
             if q is None:
-                self._kayra(a, f'pose.bones["{l}"].location', ruudut, (self.P[l] - C @ d["paa"]) @ R)
+                self._kayra(a, f'pose.bones["{l}"].location', ruudut, (self.P[l] - self.kantaja - C @ d["paa"]) @ R)
         self._hiukset(a, ruudut)
         self._sormet(a, ruudut, e.t, kourat)
         for nimi_, rv in getattr(e, "sormet", {}).items():            # laskettu ote (ote.py): kiinteät nivelkulmat
@@ -784,7 +789,7 @@ class Ihminen:
                             q.normalize()
                 R[i] = self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo
             self._kvkayra(a, f"hius{t}", ruudut, R)
-            self._kayra(a, f'pose.bones["hius{t}"].location', ruudut, (paa - self.hius_paa) @ self.hius_lepo)
+            self._kayra(a, f'pose.bones["hius{t}"].location', ruudut, (paa - self.kantaja - self.hius_paa) @ self.hius_lepo)
 
     @staticmethod
     def _tavoite(H, q, roik):

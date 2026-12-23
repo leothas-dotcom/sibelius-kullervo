@@ -3,7 +3,13 @@
 Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, speksit, tyyliohjeet, sääntölistat ja tietograafin. Lähiö- ja voikukkaversio on hylätty (Niko 23.12.2026).
 
 ## Yksi lause
-Nuori mies kulkee yöllä järven yli. Jää kantaa, kun hän on varovainen, ja repeää, kun hän suuttuu.
+Yksi yö ja yksi matka: Kullervo lähtee pyörällä laiturilta järven ympäri, ja järvi näyttää sen, mitä hän ei itse näytä. Lopussa tie loppuu, hän astuu jäälle, ja jää repeää hänen vihastaan.
+
+## Kantava idea
+- **Matka.** Hän polkee liian lujaa, nauttii vauhdista hetken ja rikkoo lopulta senkin, mikä häntä kantaa: ensin pyörän, sitten jään.
+- **Järvi on hänen sisimpänsä.** Tyynenä se kantaa ja peilaa. Ilosta siihen piirtyy sinisiä valorailoja jokaisella polkaisulla. Vihasta railot muuttuvat punaisiksi ja jää halkeaa lautoiksi.
+- **Hän ei katso taakseen.** Katsoja näkee järvessä jäljen, jonka hän jättää. Hän itse näkee sen vasta E-duurissa ja uudestaan lopussa.
+- **Pyöräily on näyttö.** Se kuuluisa tekoälytesti, jossa pelikaani ajaa pyörällä, tehdään tässä oikein: pyörä mitoitetaan hänen luustostaan, ote lasketaan ihon pinnasta, renkaat pyörivät kuljetun matkan verran.
 
 ## Kuka hän on
 Kullervo nyt, noin 25-vuotias. Herkkä, mutta liian vahva tähän maailmaan: mihin hän koskee, se hajoaa. Äkkipikainen: isku tulee ennen ajatusta, ja sitten hän katsoo käsiään. Keltaiset hiukset ja siniset sukat ovat
@@ -14,13 +20,25 @@ Pielinen ja Koli, Maanmittauslaitoksen oikeasta korkeusmallista. Sibelius oli h�
 
 ## Mitä kuvassa saa olla
 Vain sellaista, minkä kone laskee itse oikein. Tämä on tärkein sääntö: aiempi versio kaatui otteisiin ja päällekkäisiin vaatteisiin, joita paikattiin käsin.
-- **Kyllä:** oikeasta ihmisestä tallennettu liike (kävely, juoksu, polkaisu, seisominen), kasvojen ilmeet, tyhjät kädet, neule kankaana, järvi, jää, railot, lautat, metsä, taivas, revontulet, lumi, valo.
-- **Ei:** esineitä käsissä, otteita, huivia, reppua, muita ihmisiä, tanssia, tekstiä, taloja, mitään Tapiolasta.
+- **Kyllä:** oikeasta ihmisestä tallennettu liike (kävely, polkaisu, seisominen), pyöräily (kädet ja jalat lasketaan pyörästä, eivät voi irrota), ilmeet, tyhjät kädet, neule kankaana, järvi, jää, railot, lautat, metsä, tie, laituri, taivas, revontulet, lumi.
+- **Ei:** muita otteita tai esineitä käsissä, huivia, reppua, muita ihmisiä, tanssia, taloja, mitään Tapiolasta. Pyörän selkään nousua ja kaatumista ei näytetä, ne jäävät leikkaukseen.
 
 ## Miten musiikki näkyy
 - Kohtaus vaihtuu, kun musiikissa alkaa uusi asia (`annotations/ajat_kullervo1.json`).
 - **Näppäys** = askel. **Isku** = railo tai lauttojen aalto, joka lähtee hänen jalastaan. **Dynamiikka** = revontulten kirkkaus. **Sävelkorkeus** = missä kohtaa taivasta ne palavat. **Hiljaisuus** = kaikki pysähtyy.
-- **Väri:** yö on sininen, viha punainen. Vihreä taivas on säästetty F-duurille.
+- **Kampi pyörii musiikissa:** jokaisella puolinuotilla toinen poljin on voimavaiheessa, ja vauhti tulee siitä. Dynamolamppu kirkastuu vauhdin mukaan.
+- **Väri:** ilta on roosa ja sininen, ilon railot sinisiä, viha punainen. Vihreä taivas on säästetty F-duurille.
+
+## Alku, 0:00–1:06 (`elokuva/alku.py`)
+| Otos | Musiikissa | Kuvassa |
+|---|---|---|
+| a01 | matalat jouset, klarinetin teema | **Alkuruutu.** Kolin huippu, kansallismaisema vuonna 2027: korkeuskäyrät piirtyvät valona mustaan, järvi on ruudukko, jossa valo aaltoilee jousten tahdissa, metsä syttyy pisteinä. Teeman huipulta (0:07) maailma muuttuu oikeaksi renkaana, jonka keskellä on Kullervo. Lento järven yli hänen kasvojensa eteen. |
+| a02, a02b | oboet, torvien painot | Mies laiturin nokassa, pyörä odottaa. Järvi vastaa torvien painoihin. |
+| a02c | puhallinpaisutus | Jalka polkimella, pyörä kiihtyy paikaltaan. |
+| a03–a04 | jouset, koko teema | Matka lähtee. Jokaisella polkaisulla railo ulapalle. Kasvoilla melkein hymy. |
+| a05 | hengähdys ja syöksy | Alamäki, kampi seisoo, pyörät laulavat. |
+| a06–a07 | teeman jatko, basso askeltaa | Ketju, siniset sukat; hän nousee polkimille. |
+| a08 | huippu | Harjun laella koko järvi on täynnä hänen jälkiään. Hän ei katso taakseen. |
 
 ## Näytösdemo: kooda, 10:54–12:05 (`elokuva/demo.py`)
 | Otos | Musiikissa | Kuvassa |
@@ -36,20 +54,21 @@ Vain sellaista, minkä kone laskee itse oikein. Tämä on tärkein sääntö: ai
 | d09 | F-duuri | Vihreä taivas. Hän katsoo käsiään ja sitten sitä, mitä teki. |
 | d10 | loppuisku | Hän yksin lautallaan mustan järven keskellä. |
 
-## Koko osan kaari (ehdotus, Niko ei ole vielä nähnyt)
+## Koko osan kaari (suunnitelma, tarkentuu Nikon kommenteista)
 | Musiikissa | Hänestä | Kuvassa |
 |---|---|---|
-| **Pääteema** | kulkija | Hän kävelee jäällä ennen aamua, askel puolinuotilla. |
-| **Torven laulu** | yksinäinen | Hän pysähtyy. Musta jää on peili, ja siinä on vain hän. |
-| **Syöksy ja iskut** | viha, heti perään häpeä | Polkaisu, railo, omat kädet. |
-| **Pasuunat, huippu** | voima ilman kohdetta | Kolin huipulla, koko järvi alla. |
-| **Triangelin laukka** | riemu | Hän juoksee jäällä, lumi pöllyää. |
-| **Huilu ja fagotti** | tyhjyys | Lumisade, tuskin erottuva hahmo. |
-| **Kaanon** | ei pääse itsestään | Kuvajaiset jään alla seuraavat myöhässä. |
-| **G-urkupiste** | pidättelee | Hän seisoo liikkumatta, railot kiertävät häntä. |
-| **E-duuri** (vain hetken) | se, mitä hän ei tiedä | Aurinko nousee: hänen railonsa hehkuvat kultaisina jään poikki. Hän näkee ne ensimmäisen kerran. |
-| **Patarummun kutsu, pauhu** | pakenee itseään | Hän juoksee omaa railoaan karkuun lumimyrskyssä. |
-| **Syke ja kooda** | | Näytösdemo. |
+| **Silta**, 1:06–1:29 | uhma | Hän polkee liian lujaa, vauhti ei enää laula vaan kolisee. Tie päättyy jäälle, hän pysähtyy. |
+| **Torven laulu**, 1:33 | yksinäinen | Hän seisoo pyörän vieressä. Musta jää on peili, ja siinä on vain hän. |
+| **Isku ja syöksy**, 1:59 | viha, heti perään häpeä | Polkaisu jäähän. Railo on ensimmäistä kertaa punainen. Omat kädet. |
+| **Pasuunat ja laukka**, 2:55 | riemu | Takaisin satulaan, täyttä vauhtia lumen pöllytessä. |
+| **Huokaukset ja muistot**, 3:10 | tyhjyys | Tie, metsä ja laituri ilman häntä, sama kuin alussa. |
+| **Kaanon, askellus**, 3:53 | ei pääse itsestään | Kuvajainen jäässä polkee mukana, mutta myöhässä. |
+| **Pitkä nousu**, 5:29 | pidättelee | Railot kiertävät tietä yhä lähempänä. |
+| **E-duuri**, 6:28 | se, mitä hän ei tiedä | Aurinko nousee hetkeksi: hänen jälkensä hehkuvat kultaisina koko järvellä. Hän näkee ne ensimmäisen kerran. |
+| **Kertaus**, 7:18 | raskaampi kuin alussa | Sama tie yöllä, lampun valossa. |
+| **Laulu**, 8:13 | herkkä | Revontulet. Hän ajaa hitaasti, melkein rauhassa. |
+| **Patarummun kutsu, pauhu**, 8:57 | rikkoo sen, mikä kantaa | Hän polkee niin lujaa, että pyörä hajoaa (leikkaus). Pyörä makaa tiellä, pyörä pyörii vielä. |
+| **Syke ja kooda**, 10:17 | | Tie on lopussa, hän kävelee jäälle. Näytösdemo. |
 
 ## Työtapa
 1. Yksi maailma ja yksi moottori. Virhe korjataan moottorista, jolloin se korjaantuu kaikkialta.

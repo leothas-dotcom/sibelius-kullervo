@@ -70,7 +70,7 @@ def putki(nimi, pisteet, sade, mat, sivuja=10):
     A /= np.linalg.norm(A, axis=1, keepdims=True)
     B = np.cross(T, A)
     a = np.linspace(0, 2 * np.pi, sivuja, endpoint=False)
-    V = (P[:, None] + sade * (np.cos(a)[None, :, None] * A[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3)
+    V = (P[:, None] + np.broadcast_to(np.asarray(sade, float), (len(P),))[:, None, None] * (np.cos(a)[None, :, None] * A[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3)
     i = np.arange(len(P) - 1)[:, None] * sivuja + np.arange(sivuja)[None]
     j = np.arange(len(P) - 1)[:, None] * sivuja + (np.arange(sivuja)[None] + 1) % sivuja
     return verkko(nimi, V, np.stack([i, j, j + sivuja, i + sivuja], -1).reshape(-1, 4), mat, silea=True)

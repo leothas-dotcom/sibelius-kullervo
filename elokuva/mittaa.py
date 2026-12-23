@@ -14,12 +14,20 @@ tehdyt = []
 def seuraa(self, *x, **k):
     oikea(self, *x, **k); tehdyt.append(self)
 hahmo.Ihminen.__init__ = seuraa
+import pyora
+pyorat, alku_p = [], pyora.Pyora.__init__
+def seuraa_p(self, *x, **k):
+    alku_p(self, *x, **k); pyorat.append(self)
+pyora.Pyora.__init__ = seuraa_p
+if os.environ.get("ELOKUVA") == "alku":                       # puut, ruoko ja kivet eivät vaikuta mittaukseen
+    import ranta
+    ranta.puusto = ranta.ruovikko = ranta.rantakivet = lambda *a, **k: None
 jarvi.maasto = lambda *x, **k: (None, 0)                     # maisema ei vaikuta mittaukseen
 for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue
     try:
-        tehdyt.clear(); o = Otos(t0, t1, 24); fn(o)
+        tehdyt.clear(); pyorat.clear(); o = Otos(t0, t1, 24); fn(o)
         e0 = getattr(o, "esirulla", (1, 0))[0]
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
@@ -29,7 +37,7 @@ for n, t0, t1, fn in O.otokset():
                 o.s.frame_set(f)
             if f in kohdat:
                 for h in tehdyt:
-                    for v in Lp.raportti(h, None):
+                    for v in Lp.raportti(h, None) + (Lp.pyora(h, pyorat[-1]) if pyorat and n not in ('a01', 'a02', 'a02b') else []):
                         viat.append((f, *v))
         for h in tehdyt:
             H = np.asarray(h.P["head"]); nyk = np.abs(np.diff(H, 3, axis=0)).max() if len(H) > 4 else 0

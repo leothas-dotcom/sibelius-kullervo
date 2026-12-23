@@ -24,7 +24,8 @@ Nämä ohjeet korvaavat kaikki aiemmat (Niko 23.12.2026: "Unohda kaikki edellise
 | Vanhat versiot (ei käytössä) | `visual/`, `render/`, `docs/hylatyt/`, `docs/kasikirjoitus.md`, `speksit.md`, `saannot.md`, `visuaalinen_tyyli.md`, `tietograafi.md` |
 
 **Elokuvan koodi, `elokuva/`:**
-- `demo.py` otokset (lista `LISTA`: nimi, alkuhetki, funktio). Uusi otos lisätään tänne.
+- `alku.py` (0:00–1:06) ja `demo.py` (kooda) ovat otoslistoja (`LISTA`: nimi, alkuhetki, funktio). Kumpi ajetaan, valitaan muuttujalla `ELOKUVA=alku` (oletus `demo`).
+- `pyora.py` polkupyörä, `ajo.py` ajoasento pyörän mitoista, `ote.py` sormien ote kahvasta. `ranta.py` tie, laituri, puut. `digi.py` digitaalinen Koli.
 - `hahmo.py` Kullervo: keho, ilmeet, hiukset, neule kankaana, nyrkki. `keho.py` luusto. `liike.py` oikea liike, askel iskulle, jalan lukitus maahan.
 - `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
@@ -33,6 +34,7 @@ Nämä ohjeet korvaavat kaikki aiemmat (Niko 23.12.2026: "Unohda kaikki edellise
 ## Komennot (Git Bash, projektin juuresta)
 ```
 ./elokuva/kokeile.sh kuva.jpg 960x540 20 0.5 d04@0.13:0.25 d09      # koekuvia, 4 Blenderiä rinnakkain
+LAITE=CPU ...                                                        # koekuva prosessorilla, kun näytönohjain renderöi
 LAHI=wrist.L,0.5,20 ./elokuva/kokeile.sh ...                        # suurennos luun kohdalta (etäisyys m, kulma)
 ./elokuva/aja.sh mittaa.py build/elokuva/mit 110 d04,d09             # mittari
 G=4 ./elokuva/luonnos.sh ulos.mp4 640x360 10 2 kansio "d01 d02"      # karkea video äänineen; jatkaa keskeytyneestä
