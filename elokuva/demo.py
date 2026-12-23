@@ -9,10 +9,11 @@ import jarvi as J
 import liike as M
 import nayttamo as N
 import paikat as Q
+from otos import SYKE as _SYKE
 from otos import T, mh, tahti
 
 S_ = M.pehmea
-SYKE = [660.87, 661.61, 662.40, 663.17, 663.94, 664.72, 665.48, 666.29, 667.06, 667.81, 668.62]       # bassojen näppäykset (mitattu)
+SYKE = [q for q in _SYKE if T("syke_yksin") - .2 < q < T("syke", True) - 3.5]                            # bassojen näppäykset (analysis/iskut.py)
 VALI = (SYKE[-1] - SYKE[0]) / (len(SYKE) - 1)
 ASKEL = [SYKE[0] - VALI * k for k in range(14, 0, -1)] + SYKE + [SYKE[-1] + VALI * k for k in range(1, 60)]
 ISKUT = [672.78, 675.52, 676.45, 679.25, 680.19, 681.82, 683.53, 685.20]

@@ -15,6 +15,7 @@ _a = json.load(open(K.JUURI / "annotations" / "ajat_kullervo1.json", encoding="u
 AJAT, TAHDIT = _a["ajat"], {int(k): v for k, v in _a["tahdit"].items()}
 _i = json.load(open(K.JUURI / "annotations" / "iskut_kullervo1.json", encoding="utf8"))                       # analysis/iskut.py: iskut äänestä, ei koodista
 PUOLET, ISOT = {float(k): v for k, v in _i["puolitahdit"].items()}, _i["isot"]
+SYKE, KUTSUT = _i.get("syke", []), _i.get("kutsut", [])                                                      # bassojen näppäykset ja patarummun kutsut
 
 
 def T(nimi, loppu=False):

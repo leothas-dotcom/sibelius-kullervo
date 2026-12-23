@@ -23,6 +23,14 @@ if os.environ.get("ELOKUVA") == "alku":                       # puut, ruoko ja k
     import ranta
     ranta.puusto = ranta.ruovikko = ranta.rantakivet = lambda *a, **k: None
 jarvi.maasto = lambda *x, **k: (None, 0)                     # maisema ei vaikuta mittaukseen
+if os.environ.get("ELOKUVA") in ("metsa", "tuisku"):          # metsä, pilvet, kiteet ja porot eivät vaikuta hänen kehonsa mittaukseen
+    import metsa, tunturi
+    class Tyhja:
+        def __init__(self, *a, **k): self.p, self.ob = [], None
+        def __getattr__(self, n): return lambda *a, **k: []
+    metsa.Metsa = metsa.Pilvet = metsa.Kiteet = tunturi.Tuisku = Tyhja
+    metsa.ei_pudotusta = metsa.maa_verkot = lambda *a, **k: None
+    if hasattr(O, "Syttyvat"): O.Syttyvat = Tyhja
 for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue

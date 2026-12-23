@@ -25,18 +25,22 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 | Vanhat versiot (ei käytössä) | `visual/`, `render/`, `docs/hylatyt/`, `docs/kasikirjoitus.md`, `speksit.md`, `saannot.md`, `visuaalinen_tyyli.md`, `tietograafi.md` |
 
 **Elokuvan koodi, `elokuva/`:**
-- `alku.py` (0:00–1:06), `tunturi.py` (Saana, porot, tuisku) ja `demo.py` (kooda) ovat otoslistoja (`LISTA`: nimi, alkuhetki, funktio). Ajettava valitaan muuttujalla `ELOKUVA=alku` (oletus `demo`). Alussa on 3,5 s hiljaisuutta: ajat ovat musiikin aikaa ja hiljaisuus on negatiivista.
+- `alku.py` (0:00–1:06), `metsa.py` (aalto 2, 1:06–3:30: karttasauma ja lumimetsä) ja `demo.py` (kooda) ovat otoslistoja (`LISTA`: nimi, alkuhetki, funktio). Ajettava valitaan muuttujalla `ELOKUVA=alku` (oletus `demo`). `saumat.py` = kaikki karttasiirtymät (korkeuskäyrät vain niissä). `hanki.py` = lumi, joka painuu jalkojen alta, ja raskas kahlaaminen. `tuisku.py` (aalto 3, 3:30–7:07) ja `paluu.py` (aalto 4, 7:07–10:54). `tykky.py` tekee lumiset kuuset. `tunturi.py`: sen otoksia ei käytetä, mutta porot (`Tokka`), tuisku ja Saanan maasto tulevat sieltä. Alussa on 3,5 s hiljaisuutta: ajat ovat musiikin aikaa ja hiljaisuus on negatiivista.
 - `pyora.py` polkupyörä, `ajo.py` ajoasento pyörän mitoista, `ote.py` sormien ote kahvasta. `ranta.py` tie, laituri, puut. `digi.py` digitaalinen Koli.
 - `hahmo.py` Kullervo: keho, ilmeet, hiukset, neule kankaana, nyrkki. `keho.py` luusto. `liike.py` oikea liike, askel iskulle, jalan lukitus maahan.
 - `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista (`maasto.py lappi` = Saana). `poro_keho.py`, `poro_luut.py` ja `poro_liike.py` tekevät poromallista verkon, seisovat asennot, laukan, kävelyn ja laidunnuksen.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
 - `valokerros.py` + `soi.py` **musiikki näkyviin:** railot renderöidään omaksi mittakerroksekseen (`KERROS=1`), ja `soi.py` tekee niistä äänen voimaa ja aksentteja seuraavan valon neljässä minuutissa ilman uutta renderöintiä. Sama kieli kuin `pilvi/README.md`:ssä.
+- `perustelu.py` mittaa ruuduista molempiin suuntiin: näkyykö musiikin muutos kuvassa ja onko kuvan muutokselle syy musiikissa. Musiikin puoli tulee mittauksesta `analysis/draama.py` → `annotations/draama_kullervo1.json`.
 - `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin.
 - `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
 
 ## Komennot (Git Bash, projektin juuresta)
 ```
 ./elokuva/kokeile.sh kuva.jpg 960x540 20 0.5 d04@0.13:0.25 d09      # koekuvia, 4 Blenderiä rinnakkain
+E=metsa ./elokuva/rinnan.sh "m01@0.5,m02@0.3:0.9 m06@0.2" kuva.jpg 4 480     # nopeat koekuvat: jokainen sana oma Blender, enintään kolme sanaa
+./elokuva/liikearkki.sh metsa m03 .2 .95 18 kuva.jpg                 # yhden otoksen liike arkkina puolessa minuutissa
+python elokuva/perustelu.py build/elokuva/aalto2                      # ohjaako musiikki kuvaa, molempiin suuntiin
 LAITE=CPU ...                                                        # koekuva prosessorilla, kun näytönohjain renderöi
 LAHI=wrist.L,0.5,20 ./elokuva/kokeile.sh ...                        # suurennos luun kohdalta (etäisyys m, kulma)
 ./elokuva/aja.sh mittaa.py build/elokuva/mit 110 d04,d09             # mittari

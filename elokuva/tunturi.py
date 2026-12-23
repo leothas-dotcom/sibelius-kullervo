@@ -142,7 +142,7 @@ class Tokka:
         h, w = kuva.shape[:2]
         c = kuva[np.clip(((uv[:, 1] % 1) * h).astype(int), 0, h - 1), np.clip(((uv[:, 0] % 1) * w).astype(int), 0, w - 1)]
         har = c.mean(1, keepdims=True)
-        self.c = np.clip((har + (c - har) * .55) * np.array([.80, .80, .86]), 0, 1) ** 1.25        # maalattu väri luonnollisemmaksi
+        self.c = np.clip((har + (c - har) * .85) * np.array([.86, .76, .68]), 0, 1) ** 1.35        # maalattu väri luonnollisemmaksi
         self.sarvi = (self.V[0, :, 2] > 1.52) & (np.abs(self.V[0, :, 0]) > .03)
         self.naama = (self.V[0, :, 1] < -.44) & (self.V[0, :, 2] > .98)
         r = np.random.default_rng(siemen)
@@ -153,6 +153,9 @@ class Tokka:
         j = np.argsort([np.hypot(q["x"] - kam[0], q["y"] - kam[1]) for q in self.p])
         for n_, i in enumerate(j):
             self._luo(self.p[i], n_, int(karvaa / (1 + n_ * .4)) if n_ < turkki else 0, r)
+        if getattr(o, "hanki", None):                                                           # painuva lumi: sorkat jättävät jäljet
+            import hanki as HK
+            HK.poron_jaljet(o, self)
 
     def _aine(self, nimi, karva):
         m, s, ul = uusi(nimi)
@@ -160,7 +163,7 @@ class Tokka:
         if not karva:
             k = s.kohina(s.n("ShaderNodeTexCoord", ulos="Object"), 26, 6, .65)
             v = s.vari(s.ala(k, .3, .7), s.v("SCALE", v, sk=.62), v)
-        b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .75, "Specular IOR Level": .25, "Sheen Weight": .5, "Sheen Roughness": .4, "Sheen Tint": (.8, .85, 1.0, 1)})
+        b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .92, "Specular IOR Level": .08, "Sheen Weight": .10, "Sheen Roughness": .6, "Sheen Tint": (.9, .88, .85, 1)})
         s.t.links.new(b.outputs[0], ul.inputs[0])
         return m
 
@@ -223,7 +226,7 @@ class Tokka:
         c, s = math.cos(an), math.sin(an)
         v = v * q["s"] @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
         x, y = q["X"][i]
-        return v + np.array([x, y, float(self.maa(x, y)) - .05])
+        return v + np.array([x, y, float(self.maa(x, y)) - getattr(self.maa, 'uppo', .05)])
 
     def _luo(self, q, n, karvaa, r):
         v = self.asento(q, 0)
@@ -473,7 +476,7 @@ def renkaat(o, m, hetket, P, alku=.5, vauhti=9.0, voima=3.2, vaim=2.6, kartta=.7
 def lumipala():
     m = N.aine("Hanki", (.86, .90, .96), .8)
     b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (.60, .68, .88, 1), .22        # valo kulkee lumen läpi: palat eivät mustu vastavalossa
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (.60, .68, .88, 1), .05        # valo kulkee lumen läpi: palat eivät mustu vastavalossa
     return m
 
 
@@ -484,13 +487,13 @@ def isot(a, b, raja=.55):
 TORVI = ["torvi", "torvi_toisto", "torvi_painuu", "torvi_nousu", "torvi_huippu", "torvi_haipuu"]
 
 
-def pyoralla(o, maa, p0, suunta, iskut, tarkkuus=1, kumara=.55, seisoo=0.0, ilme=None, mutka=0.0, kangas=True, huuru=True):
+def pyoralla(o, maa, p0, suunta, iskut, tarkkuus=1, kumara=.55, seisoo=0.0, ilme=None, mutka=0.0, kangas=True, huuru=True, rata=None):
     """Pyöräily tunturissa: rata suuntaan suunta (Blenderin kulma: 0 = +x, pi/2 = +y), korkeus maastosta. Kampi osuu iskuihin."""
     h = H.Ihminen("aikuinen", tarkkuus, asu="pyora", nimi="Kullervo")
     th, v = AL.poljenta(o, 0, iskut)
     s_ = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2 * np.diff(o.t))])
     q = np.arange(-6, s_.max() + 8, .05)
-    an = suunta + mutka * np.sin(q / 17.0)
+    an = suunta + mutka * np.sin(q / 17.0) if rata is None else rata(q)                    # rata(matka) -> suunta: vapaa kaari
     r = np.stack([np.cumsum(np.cos(an)) * .05, np.cumsum(np.sin(an)) * .05], 1)
     r += np.asarray(p0, float) - np.array([np.interp(0, q, r[:, 0]), np.interp(0, q, r[:, 1])])
     z = M.gauss(np.asarray(maa(r[:, 0], r[:, 1]), float), 8)

@@ -9,6 +9,16 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 
 **Iskut tulevat JSON-datasta, eivät koodista** (Niko 23.12. klo 20): nauhoitus voi vaihtua, ja kuvan on seurattava. Joka isku ja polkaisu on saatava näkyviin, mutta jää väreilee rauhallisesti.
 
+**Tekijä vie loppuun itse, ei kysy** (Niko 23.12. klo 21.40): tekijä suunnittelee koko elokuvan ja tavat, joilla se syntyy, toimivan kritiikkiluupin ja toimivat käytännöt. Nikolle saa näyttää, häneltä ei kysytä, mitä tehdään; hän huutelee väliin, jos suunta on väärä. Samalla hän sanoi:
+- **"Musiikki ohjaa kuvaa, ja jos ei se musiikissa tapahdu, se ei ole perusteltu."** Musiikin draama katsotaan tarkasti analysaattorin cueista.
+- Tunteellinen, Sibeliuksen musiikin luonteeseen sopiva ja musiikkia kunnioittava lopputulos.
+- Vain kohtauksia, jotka tekijä osaa oikeasti toteuttaa niin, että ne näyttävät hyvältä.
+- **Ei tyhjää:** ensimmäiset porokuvat olivat "tosi tyhjä (...) käytännössä ei ollut muuta kuin tyhjyyttä ja taustalla tuo Saana".
+- **Korkeuskäyrät** ovat hienot, mutta niillä on oltava sääntö: "jossakin siirtymissä ne voisi näkyä (...) taas mennään digitaalisen maailman kautta uuteen maailmaan". Kohtauksen keskellä ne näyttivät oudoilta.
+- **Lumi on oikeaa lunta** (klo 23.40): jalka uppoaa hankeen, kävely on raskasta, hänestä ja poroista jää jäljet ja varjot, eikä paksussa lumessa ajeta pyörällä. Pyörä kulkee vain auratulla tiellä tai jäällä.
+- Joka kohtauksella on pointti: mitä hän tekee ja mitä se kertoo hänestä.
+- Ei jättiläisiä. Mobiili-istunnon tulos oli "aika ala-arvosta", Blender-linja jatkuu.
+
 Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.
 
 **Koko elokuvaan (Niko 23.12. klo 20, "Sinä vedät tästä nyt eteenpäin"):** muitakin kohtauksia kuin jää · Lapin maisemat ja **porot** · **tuiskuavaa lunta** · korkeuskäyriä vähän lisää · Kullervo 2027 -teema säilyy · mobiili-istunnon ideoista saa ottaa, mikä näyttää hienolta. Kaari on `docs/VISIO.md`:ssä.
@@ -29,7 +39,7 @@ Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hie
 10. **Kullervo on ainoa hahmo.** Porot ovat mukana, koska Niko pyysi ne.
 
 ## Mistä hän on pitänyt
-Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli · tiekuva, jossa taivas näkyy (0:40, "Upeaa!"). Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
+Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli · tiekuva, jossa taivas näkyy (0:40, "Upeaa!") · korkeuskäyrät ("se on hieno"). Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
 
 ## Mitä on kokeiltu ja miksi se kaatui
 | Idea | Miksi kaatui |
@@ -41,6 +51,8 @@ Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · jout
 | Kuvajainen ystävänä | keksitty ystävä, irrallisia kohtauksia |
 | Saari, Kärki, Uudenvuodenilta | ei 2027:n ongelmaa · keikkatyö ei ole Kullervo · talo ei toiminut |
 | Pelkkä pyöräily järven ympäri | ei kanna 12 minuuttia |
+| Tyhjä tunturi ja käyrät Saanan päällä (23.12.) | ei muuta kuin tyhjyyttä; käyrät väärässä paikassa |
+| Jättiläinen, valoparvi (mobiili-istunto) | "ei ehkä mitään jättiläisiä" |
 | Valo jäällä, Kantaako se, Maa vastaa (23.12.) | tarina keksittiin ensin tai ilman vuotta 2027; mukana taas valo, kuvajainen ja yksinäisyys, jotka oli jo hylätty |
 
 ## Virhe, joka on tehty joka kerta

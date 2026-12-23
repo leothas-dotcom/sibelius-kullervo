@@ -4,6 +4,8 @@ Lukee   build/<levytys>/soundtrack.wav, annotations/ajat_<levytys>.json (ankkuri
 Kirjoittaa annotations/iskut_<levytys>.json (GENEROITU, ei muokata käsin):
   puolitahdit  tahti tai puolitahti -> sekunti. Tahtikartta tarkennetaan soinnin nousuun (enintään 160 ms, tempo pysyy tasaisena); kartta voittaa, kun ero on alle 40 ms
   isot         [sekunti, voima 0-1]: nousu neljällä kaistalla + oppaan ankkuri + cue-listan aksentti
+  syke         bassojen tasainen näppäys H:lla (`syke`): jokaisen lyönnin sekunti, seurattu 123 Hz:n nousuista
+  kutsut       patarummun kutsu (`patarumpukutsu`): [kolmen lyönnin sekunnit] kerta kerralta
 Kuva lukee vain tätä: yhtään iskun aikaa ei kirjoiteta kohtauskoodiin. Uusi levytys: uusi ajat_<levytys>.json (ankkurit ja tahdit siirretään siihen), sitten tämä komento."""
 import json
 import sys
@@ -73,6 +75,48 @@ def tarkenna(g, vuo):
     return off[np.array(k[::-1])]
 
 
+def matala(y, sr, a, b):
+    """H-sävelen (62 ja 123 Hz) äkillinen nousu 5 ms:n välein ajalla a..b, dB."""
+    ulos, k = 0, 14
+    for lo, hi in ((52, 72), (110, 138)):
+        z = sosfiltfilt(butter(3, [lo, hi], "band", fs=sr, output="sos"), y[int((a - 1) * sr):int((b + 1) * sr)].astype(float))
+        m = sr // FS
+        e = 10 * np.log10(gaussian_filter1d((z[:len(z) // m * m] ** 2).reshape(-1, m).mean(1), 3) + 1e-12)
+        d = np.zeros_like(e)
+        d[k // 2:-k // 2] = e[k:] - e[:-k]
+        ulos = ulos + np.clip(d, 0, 18)
+    return a - 1 + np.arange(len(ulos)) / FS, ulos
+
+
+def ketju(t, pist, alku, vali, sallittu, loppu):
+    """Tasainen lyöntien ketju: jokaisen väli on lähellä edellistä, ja lyönnit osuvat nousuihin (dynaaminen ohjelmointi)."""
+    i0, v = int(np.argmin(np.abs(t - alku))), np.arange(int((vali - sallittu) * FS), int((vali + sallittu) * FS) + 1)
+    n = int(np.argmin(np.abs(t - loppu)))
+    S, E = np.full(n + 1, -1e9), np.zeros(n + 1, int)
+    S[i0] = 0
+    for i in range(i0 + v[0], n + 1):
+        j = i - v[v <= i - i0]
+        q = S[j] + pist[i] - 60 * ((i - j) / FS - vali) ** 2 / sallittu ** 2 * .1
+        k = int(q.argmax())
+        S[i], E[i] = q[k], j[k]
+    i, out = n - v[-1] + int(np.argmax(S[n - v[-1]:n + 1])), []
+    while i > i0:
+        out.append(i); i = E[i]
+    return [round(float(t[q]), 3) for q in [i0, *out[::-1]]]
+
+
+def syke_ja_kutsut(y, sr, A):
+    a, b = A["syke"]["t"], A["syke"]["loppu"]
+    t, d = matala(y, sr, a, b)
+    syke = ketju(t, d, a, .755, .055, b - .3)
+    a, b = A["patarumpukutsu"]["t"], A["lapimurto"]["t"]
+    t, d = matala(y, sr, a, b + 1)
+    paras = max(((g, d + np.roll(d, -int(g * FS)) + np.roll(d, -int(2 * g * FS))) for g in np.arange(.46, .60, .01)), key=lambda q: np.sort(q[1])[-400:].mean())
+    g, p = paras
+    alku = float(t[(np.abs(t - a) < .35) * p == ((np.abs(t - a) < .35) * p).max()][0])
+    return syke, [[round(q + k * float(g), 3) for k in range(3)] for q in ketju(t, p, alku, 3.17, .22, b - .2)]
+
+
 def main(n):
     y, sr = lataa(n)
     A = json.load(open(J / "annotations" / f"ajat_{n}.json", encoding="utf8"))
@@ -106,13 +150,15 @@ def main(n):
         if all(abs(t - q) >= .6 for q, _ in isot):
             isot.append((t, s))
     isot = [[round(t, 3), round(float(np.clip((s - .5) / .7, .4, 1)), 2)] for t, s in sorted(isot)]
-    ulos = {"_ohje": "GENEROITU (analysis/iskut.py), ei muokata käsin. puolitahdit: tahti -> s. isot: [s, voima 0-1].", "levytys": n, "puolitahdit": puoli, "isot": isot}
+    syke, kutsut = syke_ja_kutsut(y, sr, A["ajat"])
+    ulos = {"_ohje": "GENEROITU (analysis/iskut.py), ei muokata käsin. puolitahdit: tahti -> s. isot: [s, voima 0-1].", "levytys": n, "puolitahdit": puoli, "isot": isot, "syke": syke, "kutsut": kutsut}
     s = json.dumps(ulos, ensure_ascii=False, indent=1)
     import re
     s = re.sub(r"\[\s+([\d.]+),\s+([\d.]+)\s+\]", r"[\1, \2]", s)
+    s = re.sub(r"\[\s+([\d.]+),\s+([\d.]+),\s+([\d.]+)\s+\]", r"[\1, \2, \3]", s)
     (J / "annotations" / f"iskut_{n}.json").write_text(s + "\n", encoding="utf8")
     d = np.array([puoli[f"{k:g}"] for k in nimet]) - g
-    print(f"puolinuotteja {len(g)}, tarkennettu {int(siirra.sum())}, suurin siirto {1000 * np.abs(d).max():.0f} ms, keskipoikkeama kartasta {1000 * o.mean():+.0f} ms; isoja iskuja {len(isot)}")
+    print(f"puolinuotteja {len(g)}, tarkennettu {int(siirra.sum())}, suurin siirto {1000 * np.abs(d).max():.0f} ms, keskipoikkeama kartasta {1000 * o.mean():+.0f} ms; isoja iskuja {len(isot)}, sykkeen lyöntejä {len(syke)}, kutsuja {len(kutsut)}")
     return isot
 
 
