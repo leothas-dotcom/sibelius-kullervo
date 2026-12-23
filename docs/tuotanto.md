@@ -2809,3 +2809,10 @@ Raportit: `runs/kortti/ilta/koko1/raportit2/K01…K17.md`. Nykäysmittari: `runs
 
 ### 23.12.2026 klo 14.52 – Niko: tarinaehdotus "Valo jäällä" hylätty (sanatarkasti)
 > "No ei näin. Ei todellakaan näin. Siis sun piti katsoa sieltä kuunteluoppaasta, että mitä siinä musiikissa tapahtuu ja sovittaa se tarina sitten siihen eikä toistepäin."
+
+### 23.12.2026 klo 15.01–15.03 – Niko: tausta ensin, wow-tapahtumat, raati (sanatarkasti)
+> "Yritä vielä uudelleen. Vähän niinku siten, että teet vaikka ensiksi taustatutkimuksen ja sitten yrität sovittaa taustatutkimuksesta. (...) nyt väännät sellaisen niin upeen leffan kun pystyt. Siis niin hienoja tapahtumia kun pystyt vaan ajatella. Sellaisia, että kaikki kun katsoo sitä, ne on sellainen wow ja 10 kertaa wow. (...) Ja sitten sen jälkeen katso sitä kuunteluopasta, missä niinku kerrotaan, että niinku sitä musiikin intensiteettiä, niin sitten sen täytyisi mätsätä siihen ja niinku ne taitteet on tärkeitä, että niinku aina kun musiikissa tapahtuu jotain uutta, niin sitten siinä leffaskin tapahtuu jotain uutta. Ja sitten kun siellä on joku soitiryhmä soi, niin sitten se tarkoittaa jotain uutta asiaa (...) se Sibeliuksen rikas, nuorekas, innokas musiikki, mikä siinä on, niin pitäisi niinku näkyä siinä ja semmosena myös semmosena uhkana, mikä siinä on se uhka."
+
+> "Esitä vaikka raadille niin kuin 30 vahvinta ideaa ja raati valitsee sit niistä semmoset toimivimmat."
+
+> "niin parhailla perusteluilla, että raadille pitää antaa ne perustelut, miksi tässä nyt näin käy ja näin. Niin sitten raadin pitää olla joko vakuuttunut tai ei vakuuttunut."
