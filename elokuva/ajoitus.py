@@ -1,4 +1,4 @@
-"""ajoitus.py video.mp4 ruutukansio. Mitataan valmiista videosta, ei koodin luvuista:
+"""ajoitus.py video.mp4 ruutukansio [valokerros]. Mitataan valmiista videosta, ei koodin luvuista:
 (1) ääni verrattuna alkuperäiseen, (2) leikkaukset verrattuna äänestä mitattuihin aikoihin, (3) mikä ruutu oikeasti syttyy joka polkaisulla ja iskulla, (4) milloin rengas näkyy, (5) välkkyykö kuva iskujen välissä.
 Aikaleimat ovat musiikin aikaa: videon alun hiljaisuus vähennetään."""
 import json
@@ -38,6 +38,25 @@ merkit = {**{k: v["t"] for k, v in T.items()}, **{f"tahti {k:g}": v for k, v in 
 for nm, t0, _ in L[1:]:
     i = int(round((t0 + A0) * 24)); j = max(range(i - 12, i + 12), key=lambda q: d[q - 1]); m = min(merkit.items(), key=lambda k: abs(k[1] - t[j]))
     print(f"leikkaus {nm}: kuvassa {t[j]:6.2f}, {m[0]} {m[1]:.2f} (ero {1000 * (t[j] - m[1]):+.0f} ms)")
+K = sys.argv[3] if len(sys.argv) > 3 else None
+if K:                                                               # railojen oma kirkkaus: valokerros kertoo, missä pisteessä railo on, joten puut ja kameran liike eivät sotke mittaa
+    import cv2
+    Z = np.full(n, np.nan)
+    for nm, t0, t1 in L:
+        for i in range(int(round((t1 - t0) * 24))):
+            f = cv2.imread(f"{K}/{nm}/{i:05d}.png", -1) if t0 > 16 else None
+            j = int(round((t0 + A0) * 24)) + i
+            if f is not None and j < n:
+                w = cv2.resize(f[..., 2].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_AREA)
+                if w.sum() > 60:
+                    Z[j] = (X[j].max(-1) * w).sum() / w.sum()
+    er, ok = [], 0
+    for k, v in P.items():
+        i = int(round((v + A0) * 24))
+        if 26.2 < v < 65.9 and (k == int(k) or k >= 22.5) and np.isfinite(Z[i - 4:i + 4]).all():
+            d_ = np.diff(Z[i - 4:i + 4]); j = int(d_.argmax()) - 3
+            er.append(1000 * (t[i + j] - v)); ok += d_.max() > 6
+    print("railojen valo polkaisuilla: mitattu %d, syttyy selvästi %d, keskivirhe %.0f ms, yli 60 ms: %d" % (len(er), ok, np.mean(np.abs(er)), sum(abs(x) > 60 for x in er)), [round(x) for x in er])
 # mikä ruutu syttyy: valon lisäys verrattuna kahteen edelliseen ruutuun, vain sinivalkoiset ja kultaiset railon pisteet
 Y = np.zeros(n)
 for i in range(2, n):

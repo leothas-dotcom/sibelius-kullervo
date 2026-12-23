@@ -9,8 +9,9 @@ from solmut import S as _S
 KESKUS = (0.0, -1.0)
 
 
-def digitoi(m, laji):
-    """Lisää aineeseen digitaalisen puolen. laji: maa, vesi, puu. Säädöt: rintama (m), aika (s), kaynti (0..1 käyrät piirtyvät alhaalta ylös), aalto (0..1)."""
+def digitoi(m, laji, pohja=0.0):
+    """Lisää aineeseen digitaalisen puolen. laji: maa, vesi, puu. Säädöt: rintama (m), aika (s), kaynti (0..1 käyrät piirtyvät alhaalta ylös), aalto (0..1).
+    pohja: tätä matalammalla (m) ei piirretä käyriä, jotta tasainen järvi ei täplity omasta kohinastaan."""
     s = _S(m.node_tree)
     ul = next(n for n in m.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
     alku = ul.inputs[0].links[0].from_socket
@@ -40,6 +41,8 @@ def digitoi(m, laji):
         ylh = s.m("SUBTRACT", 1, kor)                                                                 # käyrät syttyvät huipulta alaspäin
         nak = s.m("SUBTRACT", 1, s.ala(s.m("SUBTRACT", ylh, s.m("MULTIPLY", ka, 1.25)), -.10, .0))
         juuri = s.m("EXPONENT", s.m("MULTIPLY", s.m("ABSOLUTE", s.m("SUBTRACT", ylh, s.m("MULTIPLY", ka, 1.25))), -16))
+        if pohja:
+            e = s.m("MULTIPLY", e, s.ala(s.m("ABSOLUTE", z), pohja * .6, pohja))
         e = s.m("MULTIPLY", s.m("MULTIPLY", e, nak), s.m("ADD", 1, s.m("MULTIPLY", juuri, 3.0)))
         v = s.vari(s.ala(kor, .05, .95), (.05, .42, .62), (1.0, .62, .22))
         e = s.m("ADD", s.m("MULTIPLY", e, 1.9), s.m("MULTIPLY", s.m("MULTIPLY", s.m("SUBTRACT", 1, nz), nak), .050))

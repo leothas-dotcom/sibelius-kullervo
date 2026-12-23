@@ -13,6 +13,7 @@ from scipy.ndimage import gaussian_filter1d, maximum_filter1d, minimum_filter1d
 
 J = Path(__file__).resolve().parent.parent
 FPS = 24
+SUMEA = {"a02": 6.0, "a04": 3.0, "a06": 3.0, "a06b": 2.5}                                                    # otokset, joissa järvi on epätarkka (pikseleitä, 1920 leveä kuva)
 _a = json.load(open(J / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
 AJAT, TAHDIT = {k: v["t"] for k, v in _a["ajat"].items()}, sorted(_a["tahdit"].values())
 _i = json.load(open(J / "annotations" / "iskut_kullervo1.json", encoding="utf8"))
@@ -35,6 +36,7 @@ class Soitto:
         self.vask = gaussian_filter1d(s[:, sn["muut_vasket"]].astype(float), 6)
         self.hidas = gaussian_filter1d(self.v, 18)                                                           # pohja hengittää: 0,6 s tasoitus, ei lepatusta
         self.torvi = [PUOLET[k] for k in (13, 15, 17)]
+        self.polku = [t for k, t in PUOLET.items() if 20 <= k <= 49 and (k == int(k) or k >= 22.5)]            # polkaisut: ensin tahdeittain, t. 22,5:stä puolinuotein
 
     def voima(self, t):
         return float(np.interp(t * 30, np.arange(len(self.hidas)), self.hidas))
@@ -44,6 +46,10 @@ class Soitto:
 
     def vasket(self, t):
         return float(np.interp(t * 30, np.arange(len(self.vask)), self.vask))
+
+    def polkaisu(self, t, vaim=.13):
+        """Kevyt sykäys koko jäässä tasan polkaisun ruudussa: uusi railo tulee penkan takaa näkyviin vasta 1-2 ruutua myöhemmin."""
+        return max([np.exp(-max(0, t - a) / vaim) for a in self.polku if t - a > -.5 / FPS] or [0])
 
     def isku(self, t, vaim=.30):
         """Ison iskun valo: täysi heti iskun ruudussa, sitten tasainen sammuminen."""
@@ -92,20 +98,22 @@ def soi(im, ker, t, S, nimi):
         tausta = 1.0
     if ker is not None:
         R, G, B = (ker[..., i].astype(np.float32) / 65535 for i in (2, 1, 0))
+        if nimi in SUMEA:                                                                                      # epätarkassa taustassa kerros on rakeinen: tasoitetaan samaan sumeuteen
+            R, G, B = (cv2.GaussianBlur(q, (0, 0), SUMEA[nimi] * w / 1920) for q in (R, G, B))
         ika = np.where(R > .004, -np.log(np.clip(B / np.maximum(R, .004), 1e-4, 1)) / .8, 9)                    # sekunteja railon synnystä
         if nimi != "a06":
             x = x * (1 - .85 * np.clip(cv2.GaussianBlur(R, (0, 0), 1.0) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku pois, musiikki tilalle
         uusi = 4.2 * np.exp(-ika / .15) + 1.5 * np.exp(-ika / .55)                                              # polkaisun railo
-        syaani = .28 + .85 * v ** 1.5 + uusi + 2.8 * l
         kulta = np.zeros_like(R)
+        syaani = .28 + .85 * v ** 1.5 + 2.8 * l
+        laituri = nimi in ("a02", "a02b") and t < PUOLET[18]                                                   # laiturilla torvi soi yksin: uusi railo on sen kultaa
+        syaani = .45 * syaani + 0 * R if laituri else syaani + uusi + 1.5 * S.polkaisu(t)
         for a in S.torvi:
             q = t - a
             if -.5 / FPS < q < 3:
-                kulta += (1.1 + .9 * uusi) * np.exp(-max(q, 0) / .8)
-        if nimi in ("a02", "a02b") and t < PUOLET[18]:                                                         # laiturilla torvi soi yksin: valo on sen
-            syaani = syaani * .45
+                kulta += (1.0 + .75 * uusi) * np.exp(-max(q, 0) / .9)
         val = np.clip(syaani / 3.5, 0, 1)[..., None]
-        L = R[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .60, .18]))
+        L = R[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .50, .10]))
         L = L.astype(np.float32) * .62
         x = x + L + hehku(L) * (.9 + .8 * v)
     r = np.clip((x[..., 0] - x[..., 2]) / (x[..., 0] + .02), 0, 1) * _t(x[..., 0], .10, .55)                     # iltarusko ja sen heijastus

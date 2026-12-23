@@ -2850,3 +2850,10 @@ Syy ajoitukseen: alku_v2:sta puuttuivat otokset a02c ja a05, joten kaikki 0:26:n
 > "mä haluaisin nähdä ehkä sellaisen niin kuin kokonaiskaaren tästä näin vielä joo. Ja katselepa mitä se mobiili-instanssi sitten mietti, mitä hän kirjoitteli."
 
 Syy vääriin cueihin: rengas oli sidottu oktaavihyppyyn (0:07) eikä klarinetin alkuun (0:05,9) ja kasvoi näkyväksi vasta 0:08; torven painot oli jaettu tasavälein, vaikka oppaassa ne ovat tahtien 13, 15 ja 17 alussa. Tahtikartta itse osuu ääneen (keskipoikkeama −5 ms). Edellisen version tarkistus vertasi leikkauksia samoihin vääriin aikoihin, joten se ei huomannut vikaa.
+
+### 23.12.2026 klo 21.11 – Niko: mitä käsikirjoitus sanoo (sanatarkasti)
+> "Öö, siis mitä sä niin kun nyt teet? Eli sä rupesit tekemään jotain tämmöistä porohommaa. Niinku... Mitäs käsikirjoitus sanoo?"
+
+alku_v5 valmis ja lähetetty klo 21.25: hiljaisuus 3,5 s, rengas klarinetin alkuun, torven painot kultaisina, polkaisut syttyvät keskimäärin 11 ms:n tarkkuudella (42 mitattua, kaikki näkyvissä).
+
+Tilanne: `docs/VISIO.md`:n kaari on lähetetty Nikolle kuvana, mutta hän ei ole erikseen hyväksynyt sitä. Tunturijakso (`elokuva/tunturi.py`, 18 otosta, koekuvat otettu) odottaa hänen vastaustaan; täyttä renderöintiä ei aloiteta ennen sitä.
