@@ -241,17 +241,6 @@ wheels = [
 ]
 
 [[package]]
-name = "glcontext"
-version = "3.3.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c2/75/e83c77da721dc70ecbfb83912c15845371796987fcc7e0ef08c75b81df4b/glcontext-3.3.0.tar.gz", hash = "sha256:ccc71fd1a3a5b931994af2175eca05e703f7a48ef44fe6327db841848d35659b", size = 16596, upload-time = "2026-12-18T11:28:13.457Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/57/620ad902125772796af75ada2d02cab08fc7f10c147e066122012752694a/glcontext-3.3.0-cp312-cp312-win32.whl", hash = "sha256:066fe67af27c8edaecc611f501cedcc4a54be1fc67aa24ff87e281cc94253dcb", size = 11846, upload-time = "2026-12-18T11:28:51.022Z" },
-    { url = "https://files.pythonhosted.org/packages/63/61/fc16aff9d8ecb8c2a8a4b9bedeecd2bba9b56f68c3eae3541cf1ec09f08a/glcontext-3.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:a8fe8b995e2128257d4c8e0898b2828b343fe6858fcd8b1c69e746e5d84690d9", size = 12684, upload-time = "2026-12-18T11:28:52.024Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/3e/d6a847430820b01f52bee1ab98d62339e6982a71217569e7856ac82f1ac4/glcontext-3.3.0-cp312-cp312-win_arm64.whl", hash = "sha256:b42d02a8874f1f682316a6ecaa3407ac1c2f4ff255493208f8ab7bc358f47b8a", size = 12410, upload-time = "2026-12-18T11:28:53.049Z" },
-]
-
-[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -459,19 +448,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/e7/c8/9aa712a0afb882649
 wheels = [
     { url = "https://files.pythonhosted.org/packages/04/93/0d239bde12b308262265c2d98909b2f0ecad2b5deeae96241642e822e9c7/matplotlib-3.11.2-cp312-cp312-win_amd64.whl", hash = "sha256:c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43", size = 9349409, upload-time = "2026-09-11T19:03:34.195Z" },
     { url = "https://files.pythonhosted.org/packages/49/a8/06baf901c02246c8a222b655cc4540ef9c15e1549a04e07927f9cde716c3/matplotlib-3.11.2-cp312-cp312-win_arm64.whl", hash = "sha256:643ff850d8e0f5b8319337f87ed3cb59506afb3df3cc48de777d85871233be7b", size = 9028084, upload-time = "2026-09-11T19:03:37.032Z" },
-]
-
-[[package]]
-name = "moderngl"
-version = "5.13.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "glcontext", marker = "sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/92/8a/c39cf051226c51105aac20bbe613a0ef05d006c2f2b2403fad25ca80a23c/moderngl-5.13.0.tar.gz", hash = "sha256:7e8b39e85702e097c4d680f6cc0c51aabf0c1eac741719a159ac405d37c95404", size = 204155, upload-time = "2026-10-07T11:56:26.639Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/67/bb1e4e43b85dc1eb3b04172a02e3f8f499ab76303ecc9483fe0bc5bf3b45/moderngl-5.13.0-cp312-cp312-win32.whl", hash = "sha256:4d715f876b1cd430d76ca12aa2744ff2e120a6ef9e89446777bd8e1cddb96fce", size = 103266, upload-time = "2026-10-07T11:55:30.724Z" },
-    { url = "https://files.pythonhosted.org/packages/50/c2/36775568c48af98997d8abfdcc3ea0af254af1ef2d1128b152f948207ea6/moderngl-5.13.0-cp312-cp312-win_amd64.whl", hash = "sha256:9fa18165d2e1d4c2e7587540fb7938b45f576c66cf14dc2ca672dc63dd124d64", size = 110202, upload-time = "2026-10-07T11:55:32.259Z" },
 ]
 
 [[package]]
@@ -809,7 +785,6 @@ dependencies = [
     { name = "faster-whisper", marker = "sys_platform == 'win32'" },
     { name = "librosa", marker = "sys_platform == 'win32'" },
     { name = "matplotlib", marker = "sys_platform == 'win32'" },
-    { name = "moderngl", marker = "sys_platform == 'win32'" },
     { name = "numpy", marker = "sys_platform == 'win32'" },
     { name = "panns-inference", marker = "sys_platform == 'win32'" },
     { name = "scipy", marker = "sys_platform == 'win32'" },
@@ -834,7 +809,6 @@ requires-dist = [
     { name = "faster-whisper", specifier = ">=1.2.1" },
     { name = "librosa", specifier = ">=0.10" },
     { name = "matplotlib" },
-    { name = "moderngl", specifier = ">=5.13.0" },
     { name = "numpy" },
     { name = "panns-inference", specifier = "==0.1.1" },
     { name = "pymupdf", marker = "extra == 'partituuri'", specifier = ">=1.24" },

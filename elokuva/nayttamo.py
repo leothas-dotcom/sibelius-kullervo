@@ -1,5 +1,6 @@
 """Blenderin puoli: tyhjä näyttämö, renderin asetukset, kamera, valot. Ajetaan Blenderin Pythonissa."""
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -29,12 +30,12 @@ def renderi(s, koko=(1920, 1080), nayte=64, liike=True, suljin=0.5):
     for d in p.devices:
         d.use = d.type == "OPTIX"
     c = s.cycles
-    c.device = "GPU"
+    c.device = os.environ.get("LAITE", "GPU")                 # LAITE=CPU: koekuva, kun näytönohjain on varattu
     c.samples = nayte
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.03
     c.use_denoising = True
-    c.denoiser = "OPTIX"
+    c.denoiser = "OPTIX" if c.device == "GPU" else "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     c.max_bounces = 6
     c.diffuse_bounces = 3

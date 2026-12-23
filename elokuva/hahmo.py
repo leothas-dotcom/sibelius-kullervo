@@ -695,6 +695,16 @@ class Ihminen:
                 self._kayra(a, f'pose.bones["{l}"].location', ruudut, (self.P[l] - C @ d["paa"]) @ R)
         self._hiukset(a, ruudut)
         self._sormet(a, ruudut, e.t, kourat)
+        for nimi_, rv in getattr(e, "sormet", {}).items():            # laskettu ote (ote.py): kiinteät nivelkulmat
+            rv = self.lepo[nimi_].T @ (C @ np.asarray(rv, float))
+            ku = np.linalg.norm(rv) + 1e-12
+            polku = f'pose.bones["{nimi_}"].rotation_quaternion'
+            for i in range(4):
+                fc = a.fcurves.find(polku, index=i)
+                if fc:
+                    a.fcurves.remove(fc)
+            self.arm.pose.bones[nimi_].rotation_mode = "QUATERNION"
+            self._kayra(a, polku, np.asarray(ruudut)[:1], np.concatenate([[np.cos(ku / 2)], np.sin(ku / 2) * rv / ku])[None])
         self.arm.animation_data.action = a
         if hasattr(a, "slots") and len(a.slots):
             self.arm.animation_data.action_slot = a.slots[0]
