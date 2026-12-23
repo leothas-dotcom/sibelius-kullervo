@@ -439,7 +439,7 @@ class Ihminen:
         nr = np.empty(len(v) * 3, np.float32)
         me.vertices.foreach_get("normal", nr)
         y = v[:, 1] / self.ko
-        paks = np.interp(y, [.0, .55, .95, 1.02, 1.2, 1.5], [.012, .012, .018, .016, .005, .003])
+        paks = np.interp(y, [.0, .55, .72, .90, 1.02, 1.2, 1.5], [.012, .013, .022, .022, .016, .005, .003])
         me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * paks[:, None]).astype(np.float32).ravel())
         tor = bpy.data.objects.new(self.nimi + "_tormays", me)
         bpy.context.scene.collection.objects.link(tor)
@@ -638,6 +638,17 @@ class Ihminen:
                 for y in ("eye-left-closure", "eye-right-closure"):
                     P[y] = np.maximum(P[y], k * 1.0)
                 x += r.uniform(2.4, 5.2)
+        # elävä ilme: lihakset eivät ole koskaan täysin paikallaan eivätkä täysin symmetrisiä, ja hengitys näkyy sieraimissa ja huulissa
+        q = np.random.default_rng(int(abs(t[0]) * 7) + 3)
+        ko = lambda ta, vo: vo * sum(np.sin(t * ta * z + q.uniform(0, 6.28)) / z ** .5 for z in (1.0, 1.73, 2.9)) / 1.9
+        for n in P:
+            if n.startswith(("eyebrows", "mouth", "nose")):
+                P[n] = P[n] * (1 + ko(1.5, .16) + (.07 if "left" in n else -.05 if "right" in n else 0))
+        he = .5 + .5 * np.sin(t * 2 * np.pi / 2.7)
+        for n, x in (("eyebrows-left-down", ko(.9, .07)), ("eyebrows-right-down", ko(.8, .07)), ("eyebrows-left-inner-up", ko(.7, .06)), ("eyebrows-right-inner-up", ko(.75, .06)),
+                     ("nose-left-dilatation", .16 * he), ("nose-right-dilatation", .16 * he), ("mouth-parling", .05 * he + ko(1.1, .02))):
+            if n in P:
+                P[n] = np.maximum(P[n] + x, 0)
         for ob in self.kasvot:
             sk = ob.data.shape_keys
             for kb in sk.key_blocks[1:]:

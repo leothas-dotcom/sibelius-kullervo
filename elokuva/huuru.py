@@ -1,0 +1,70 @@
+"""Hengityshuuru: jokaisella uloshengityksellä muutama pehmeä pilvi suusta. Pilvi lähtee hänen vauhdillaan ja jää ilmaan, joten pyöräillessä se jää taakse."""
+import bpy
+import numpy as np
+
+import paikat as Q
+from solmut import uusi
+
+
+def _aine(vari, valo):
+    m, s, ul = uusi("Huuru")
+    p = s.n("ShaderNodeTexCoord", ulos="Object")
+    oi = s.n("ShaderNodeObjectInfo")
+    r = s.v("LENGTH", p)
+    k = s.kohina(s.v("ADD", s.v("SCALE", p, sk=1.0), s.v("SCALE", (17.0, 31.0, 7.0), sk=oi.outputs["Random"])), 1.5, 5, .62)
+    f = s.m("MULTIPLY", s.m("SUBTRACT", 1, s.ala(s.m("ADD", r, s.m("MULTIPLY", s.m("SUBTRACT", k, .5), 1.5)), .05, .95)), s.m("SUBTRACT", 1, s.ala(r, .70, 1.0)))
+    f = s.m("MULTIPLY", f, oi.outputs["Alpha"])
+    e = s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeEmission", {"Color": vari, "Strength": valo}), 1: s.n("ShaderNodeBsdfTranslucent", {"Color": (.55, .58, .62)})})
+    mx = s.n("ShaderNodeMixShader", {0: f, 1: s.n("ShaderNodeBsdfTransparent"), 2: e})
+    s.t.links.new(mx.outputs[0], ul.inputs[0])
+    return m
+
+
+class Huuru:
+    def __init__(self, o, h, vali=2.7, voima=1.0, vari=(.50, .56, .70), valo=.28, tuuli=(.05, .04, .02), siemen=2, kesto=2.4, kerralla=6):
+        from hahmo import Ihminen
+        r = np.random.default_rng(siemen)
+        n = len(o.t)
+        su = (h.P["oris05"] if "oris05" in h.P else h.P["head"])[:n]
+        G = h.Gb["head"][-n:]
+        ete = G @ np.array([0, -1.0, 0])
+        su = su + ete * .035
+        dt = 1 / o.fps if hasattr(o, "fps") else 1 / 24
+        nop = np.gradient(su, dt, axis=0) if n > 2 else np.zeros_like(su)
+        m, self.obs = _aine(vari, valo), []
+        t0 = o.t[0] - 1.6
+        while t0 < o.t[-1]:
+            for j in range(kerralla):
+                a0 = t0 + .13 * j + r.uniform(0, .05)
+                i0 = int(np.clip(round((a0 - o.t[0]) / dt), 0, n - 1))
+                a = o.t - a0
+                elo = np.clip(a, 0, kesto)
+                k = 3.2                                                              # ilmanvastus: vauhti sammuu nopeasti
+                v0 = nop[i0] + ete[i0] * r.uniform(.7, 1.2) + r.normal(0, .06, 3)
+                P0 = su[i0] if a0 >= o.t[0] else su[0] + nop[0] * (a0 - o.t[0])
+                P = P0 + v0 * ((1 - np.exp(-k * elo)) / k)[:, None] + (np.array(tuuli) + [0, 0, .05]) * elo[:, None]
+                P = np.where((a < 0)[:, None], su, P)
+                koko = np.where(a < 0, .001, (.028 + .15 * np.sqrt(elo)) * r.uniform(.8, 1.2))
+                al = np.where((a < 0) | (a > kesto), 0, .34 * voima * np.clip(elo / .10, 0, 1) * np.exp(-elo / .75) * np.clip((kesto - elo) / .5, 0, 1))
+                if al.max() < .004:
+                    continue
+                ob = Q.verkko("huuru", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], m)
+                ob.visible_shadow = ob.visible_glossy = ob.visible_diffuse = False
+                ac = bpy.data.actions.new("huuru")
+                ob.animation_data_create()
+                Ihminen._kayra(ac, "location", o.ruudut, P)
+                Ihminen._kayra(ac, "scale", o.ruudut, np.repeat(koko[:, None], 3, 1))
+                Ihminen._kayra(ac, "color", o.ruudut, np.stack([0 * al + 1, 0 * al + 1, 0 * al + 1, al], 1))
+                ob.animation_data.action = ac
+                if len(ac.slots):
+                    ob.animation_data.action_slot = ac.slots[0]
+                self.obs.append(ob)
+            t0 += vali * r.uniform(.9, 1.12)
+        self.o = o
+        o.joka(self.paivita)
+
+    def paivita(self, t, i):
+        if self.obs and not self.obs[0].constraints:
+            for ob in self.obs:
+                c = ob.constraints.new("TRACK_TO")
+                c.target, c.track_axis, c.up_axis = self.o.kam, "TRACK_Z", "UP_Y"

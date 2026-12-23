@@ -57,11 +57,11 @@ def maasto(o, y1=8500, x0=-5600, x1=5600, y0=-1200):
     ko = np.clip(rng.normal(17, 4.5, len(i)), 6, 28) * np.interp(np.hypot(px, py), [0, 5000, 12000], [1, 1.12, 1.6]) * np.where(z[i, k_] > 200, .7, 1)
     P3 = np.stack([px, py, zz[i, k_] - .4], 1)
     mob, kie = metsa(P3, ko, rng)
-    o.karsi = lambda kP, kS, puoli: karsi(mob, P3, ko, kie, kP, kS, puoli)
+    o.karsi = lambda kP, kS, puoli: karsi(mob, P3, ko, kie, kP, kS, puoli, getattr(o, "puukatto", None))
     return ob, len(i)
 
 
-def karsi(ob, P, ko, kie, kP, kS, puoli):
+def karsi(ob, P, ko, kie, kP, kS, puoli, katto=None):
     """Jättää vain puut, jotka näkyvät otoksen kamerasta: kuva-alan sisällä eivätkä rinteen tai edempien puiden takana. Ruutu nopeutuu 8 s -> alle 1 s."""
     ok = np.zeros(len(P), bool)
     for c, d, h in zip(kP, kS, puoli):
@@ -78,6 +78,12 @@ def karsi(ob, P, ko, kie, kP, kS, puoli):
         yla = np.arctan2(q[i, 2] + ko[i], r) + b * 10.0
         m = np.maximum.accumulate(np.concatenate([[-9.0], el]))[:-1]
         ok[i[yla > m - 4e-4]] = True
+    if katto and ok.sum() > katto:                                  # lennossa puita on liikaa: kaukaisia harvennetaan ja jäljelle jääviä kasvatetaan vastaavasti
+        lahi = np.hypot(P[:, 0], P[:, 1]) < 1000
+        kau = np.flatnonzero(ok & ~lahi)
+        os_ = max(.05, (katto - (ok & lahi).sum()) / len(kau))
+        ok[kau] = np.random.default_rng(4).random(len(kau)) < os_
+        ko = np.where(lahi, ko, ko * min(1.35, os_ ** -.25))
     me = bpy.data.meshes.new("puupisteet")
     me.vertices.add(int(ok.sum()))
     me.vertices.foreach_set("co", P[ok].astype(np.float32).ravel())

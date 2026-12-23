@@ -8,6 +8,7 @@ import ajo as A
 import demo as DE
 import digi as DG
 import hahmo as H
+import huuru as HU
 import jarvi as J
 import liike as M
 import nayttamo as N
@@ -82,6 +83,7 @@ def pyoraile(o, x_alku, iskut, tarkkuus=1, kangas=True, ilme=None, katso=None, v
     DE.nayttele(o, h, e, .3, kangas, 34)
     if ilme:
         h.ilmeile(o.ruudut, o.t, ilme)
+    HU.Huuru(o, h, vali=1.36, voima=1.25)
     return h, e, p, v
 
 
@@ -102,6 +104,7 @@ def jarvi(o, iskut, paikat, vari=(.30, .78, 1.0), hehku=1.1, x0=-60, x1=420, sie
 
 def a01(o):
     """Alkuruutu: musta. Koli piirtyy korkeuskäyrinä järvestä ylöspäin, ruudukko aaltoilee jousten tahdissa. Teeman huipulta maailma muuttuu oikeaksi hänestä alkaen, ja laskeudutaan laiturille."""
+    o.puukatto = 150000
     w = ilta(o, maasto=dict(y0=-6800, y1=3700, x0=-5200, x1=5200))
     RA.maa(-20, 30, .16)
     RA.puusto(-100, 560, tiheys=.026)
@@ -116,6 +119,7 @@ def a01(o):
     DE.nayttele(o, h, e, .3, kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35, "vakava": .4})
     pyora_laiturilla(o, o.laituri[1] - 5.2)
+    HU.Huuru(o, h, voima=1.2)
     ke = N.valo(o.s, (1.6, o.laituri[1] + 2.5, 3.4), (0, o.laituri[1] - 1, 2.1), 60, 1.2, (1.0, .66, .40), "Iltavalo")
     vain(o, (ke,), h.osat)
     for n, l in (("Vaara", "maa"), ("Rantalumi", "maa"), ("Jaa", "vesi"), ("Kuusi", "puu")):
@@ -224,6 +228,7 @@ def a02(o):
     DE.nayttele(o, h, e, .35)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .45, "vakava": .35})
     jarvi(o, PAINOT, [-9, -16, -5, -24], hehku=1.5)
+    HU.Huuru(o, h, voima=1.3)
     p = h.P["head"].mean(0)
     v = (N.valo(o.s, tuple(p + [.6, 2.6, .9]), tuple(p), 46, .9, (1.0, .62, .34)), N.valo(o.s, tuple(p + [2.4, -1.2, .8]), tuple(p), 22, 2.0, (.55, .74, 1.0)))
     vain(o, v, h.osat)
@@ -364,11 +369,11 @@ def a03(o):
     h, e, p, v = pyoraile(o, 33.8, b, kumara=.55, ilme=lambda t: {"vakava": .5})
     valaise(o, h, p)
     ox = lambda t: float(np.interp(t, o.t, e.X[:, 0]))
-    jarvi(o, b, [ox(t) + 7 for t in b])
+    jarvi(o, b, [ox(t) + 7 for t in b], hehku=2.0)
     k = _kehys(o, e, .8)
     def kam(t, i):
         a = S_(t, o.t0 - .5, o.t1 + .5)
-        return k(i, [1.6 - 2.8 * a, -5.7 - .5 * a, 1.05 + .15 * a]), k(i, [.75 - .6 * a, 2.0, 1.02]), 30
+        return k(i, [1.9 - 3.0 * a, -4.9 - .7 * a, 1.55 + .45 * a]), k(i, [.75 - .6 * a, 2.0, .98 - .05 * a]), 28
     o.kamera(_irti(o, kam), None, keinu=1.0)
 
 

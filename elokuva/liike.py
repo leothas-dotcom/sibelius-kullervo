@@ -190,6 +190,20 @@ class Esitys:
         for l, q in (("neck01", .25), ("neck02", .45), ("neck03", .65), ("head", 1.0)):
             self.G[l] = kierto_akselista(ax, a * o * q) @ self.G[l]
 
+    def _sakkadit(self, koko=.030):
+        """Silmien pienet hypyt: katse siirtyy 0,4-1,8 s välein parin asteen verran, kuten oikeilla silmillä."""
+        if not hasattr(self, "_sak"):
+            r = np.random.default_rng(int(abs(self.t[0]) * 11) + 5)
+            x, out, t = np.zeros(3), np.zeros((self.n, 3)), self.t[0]
+            seur = t + r.uniform(.3, 1.0)
+            for i, q in enumerate(self.t):
+                if q >= seur:
+                    x = r.normal(0, koko, 3) * [1.0, .55, 1.0]
+                    seur = q + r.uniform(.4, 1.8)
+                out[i] = x
+            self._sak = out
+        return self._sak
+
     def katse(self, kohde, w=1.0):
         """Silmät kohteeseen (enintään 32 astetta pään suunnasta)."""
         w = np.broadcast_to(np.asarray(w, float), (self.n,))
@@ -197,6 +211,7 @@ class Esitys:
         for p in "LR":
             H = self.G["head"]
             k = np.broadcast_to(np.asarray(kohde, float), (self.n, 3)) - P[f"eye.{p}"]
+            k = k + self._sakkadit() * np.linalg.norm(k, axis=1, keepdims=True)
             e = H @ np.array([0, 0, 1.0])
             R = suunta_kierto(e, k)
             a = np.arccos(np.clip((R.trace(axis1=1, axis2=2) - 1) / 2, -1, 1))
