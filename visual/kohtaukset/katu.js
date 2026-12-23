@@ -893,7 +893,7 @@ function rinneKyla(c, K, T, t) {
     c.beginPath(); c.moveTo(-700, 860); for (let x = -700; x <= 2700; x += 40) c.lineTo(x, reuna(x)); c.lineTo(2700, 860); c.closePath(); c.fillStyle = vari; c.fill();
     c.beginPath(); for (let x = -700; x <= 2700; x += 40) c.lineTo(x, reuna(x)); for (let x = 2700; x >= -700; x -= 40) c.lineTo(x, reuna(x) + 5 + 2 * Math.sin(x * 0.03)); c.closePath(); c.fillStyle = harja; c.fill();   // kuun valo kaistan harjalla
     for (const [x, rr, h] of RINNE_PUUT) if (rr === r) K.kuusi(c, { x, y: reuna(x) + 3, h, siemen: x * 0.01 + 3, vari: valaise(sek(P.puu, HAZE, 0.25), T), valoVari: valaise(sek('#2A3A66', HAZE, 0.2), T), leveys: 0.45 });
-    for (const H of RINNE_TALOT) if (H.r === r) rinneTalo(c, H, T, Tw, vaihe);
+    if (T.rinnetalot !== 0) for (const H of RINNE_TALOT) if (H.r === r) rinneTalo(c, H, T, Tw, vaihe);   /* rinnetalot:0 = rinteessä vain lumi ja kuuset */
   }
 }
 
@@ -935,6 +935,7 @@ export function piirraKatu(K, t, T) {
   });
   // puut takapihoilla
   K.taso(2.6, (c) => {
+    if (T.takapuut === 0) return;   /* takapuut:0 = ei puita talojen takana (näyttivät kasvavan kattojen läpi) */
     for (let i = 0; i < 14; i++) {
       const x = -500 + i * 210 + 80 * hash(i * 2.3), y = yS(2.6) + 4;
       if (hash(i * 5.1) < 0.55) K.kuusi(c, { x, y, h: 170 + 90 * hash(i), siemen: i + 2, vari: valaise(P.puu, T), valoVari: valaise('#2A3A66', T), leveys: 0.36 });

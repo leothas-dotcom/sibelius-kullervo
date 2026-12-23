@@ -339,7 +339,7 @@ export function talonPortaat(c, w, h) {
 export function portinTolppa(c, w, h) { c.fillStyle = lg(c, w * 0.1, 0, w * 0.9, 0, [[0, '#8A8498'], [0.45, '#6A6478'], [1, '#3C3850']]); c.fillRect(w * 0.14, h * 0.13, w * 0.72, h * 0.87); c.fillStyle = '#4A4660'; polku(c, [[w * 0.04, h * 0.14], [w * 0.5, h * 0.045], [w * 0.96, h * 0.14], [w * 0.96, h * 0.17], [w * 0.04, h * 0.17]]); c.fill(); c.fillStyle = '#F6F9FF'; c.beginPath(); c.moveTo(w * 0.02, h * 0.135); c.bezierCurveTo(w * 0.20, h * 0.0, w * 0.80, h * 0.0, w * 0.98, h * 0.135); c.fill(); c.strokeStyle = 'rgba(30,26,48,0.45)'; c.lineWidth = Math.max(1, w * 0.04); for (const u of [0.38, 0.64]) { c.beginPath(); c.moveTo(w * u, h * 0.2); c.lineTo(w * u, h); c.stroke(); } }
 /** KUTSU: puhelimen ruudun kuva pystyssä: kylän raitin keltainen juhlatalo samalla piirroksella kuin perillä (katu.js, T4) yöllä suoraan edestä ja iso ilotulitus
  *  talon yllä (kulta ja valkoinen: punainen ja vihreä ovat säästettyjä värejä). Ei tekstiä eikä kuvamerkkejä (Niko 22.12.2026). */
-const KUTSU_T = { talot: { T4: { laji: 'okra', kortin: false }, T5: { laji: 'harmaa' } }, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, langat: 0 };
+const KUTSU_T = { takapuut: 0, rinnetalot: 0, talot: { T4: { laji: 'okra', kortin: false }, T5: { laji: 'harmaa' } }, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, langat: 0 };
 export function kutsukuva(c, w, h) {
   const X = (q) => w * q, Y = (q) => h * q;
   const LEV = 500, kork = LEV * h / w, ALA = 965;   // rajaus: talo 380 + naapurien reunat; alareuna kadulla

@@ -122,7 +122,7 @@ const kortti = teeKortti({
   kamera: () => ({ x: NYT.cam.x, y: NYT.cam.y, zoom: NYT.cam.z, kehys: 0 }),
   piirra: (K, t) => {
     const n = NYT, ovi_ = n.ovi || 0, T = {
-      kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, talot: R_TALOT, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, liekki: t, savu: 0.3 * t, tuuli: 0.3,
+      takapuut: 0, rinnetalot: 0, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, talot: R_TALOT, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } }, liekki: t, savu: 0.3 * t, tuuli: 0.3,
       lumisade: { t, tuuli: 0.3 }, ovet: { T4: ovi_ }, oviValo: { T4: n.oviValo || 0 }, oviHeilu: { T4: n.heilu || 0 }, raystas: n.raystas || [],
       punainen: n.punainen || 0, vihrea: n.vihrea || 0,
       oviVino: { T4: smooth(0.2, 0.9, ovi_) }, yo: n.yo ?? 1, etupenkka: 0, irtolumi: 1, pehmeaValo: 1, pieniHoyry: 1, jalkaKoko: 0.62,

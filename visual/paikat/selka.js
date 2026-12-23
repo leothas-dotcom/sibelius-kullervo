@@ -156,7 +156,7 @@ function rantaKuva(c, w, h) {
   c.restore();
 }
 // ---------------- KYLÄ vastarannalla: puhelimen kutsun raitti (katu.js) yhtenä leveänä kuvana ilman taivasta ja etualaa ----------------
-const KYLA_T = { kynttilat: 0, lippu: 0, langat: 0, luukku: false, polkujaljet: 0, talot: { T1: { laji: 'sininen' }, T5: { laji: 'harmaa' }, T4: { laji: 'okra', kortin: false } }, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } } };
+const KYLA_T = { takapuut: 0, rinnetalot: 0, kynttilat: 0, lippu: 0, langat: 0, luukku: false, polkujaljet: 0, talot: { T1: { laji: 'sininen' }, T5: { laji: 'harmaa' }, T4: { laji: 'okra', kortin: false } }, valosarja: { T4: 1 }, ikkunat: { Wk: { pala: 1 } } };
 const KX0 = -560, KX1 = 2360, KY0 = 240, KY1 = 885, KM = 60, KMID = (KX0 + KX1) / 2;   // sommitelman yksikköä metriä kohti: talo ~6 m, rivi ~48 m
 function kylaKuva(c, w, h) {
   const valo = { kohti: [-0.92, -0.39], vari: '#C9D8F0', varjo: '#2A3560', heitto: [0.5, 0.1], reuna: 0.45, savy: 0.3 };
