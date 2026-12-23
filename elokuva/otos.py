@@ -4,7 +4,7 @@ import math
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 import keho as K
 import liike as M
@@ -61,7 +61,7 @@ class Otos:
         o = bpy.data.objects.new("Kamera", c)
         self.s.collection.objects.link(o)
         self.s.camera = o
-        c.clip_start, c.clip_end = .02, 2000
+        c.clip_start, c.clip_end = .05, 60000
         P, R, L, D = [], [], [], []
         edel = None
         r = np.random.default_rng(int(self.t0 * 10))
@@ -92,6 +92,10 @@ class Otos:
         if len(a.slots):
             o.animation_data.action_slot = a.slots[0]
         self.kP, self.kL, self.kD, self.kam = np.array(P), L, D, o
+        if hasattr(self, "karsi"):
+            S = np.array([list(Quaternion(q) @ Vector((0, 0, -1))) for q in R])
+            j = np.unique(np.linspace(0, len(P) - 1, 7).astype(int))
+            self.puita = self.karsi(self.kP[j], S[j], [math.atan(18.0 / L[a] * 1.05) + .05 for a in j])
         if aukko:
             c.dof.use_dof = True
             c.dof.aperture_fstop = aukko
@@ -104,13 +108,21 @@ class Otos:
     def renderoi(self, kansio, koko, nayte, valista=1, alku=0, loppu=None, loki=None, liike=True, vain=None):
         N.renderi(self.s, koko, nayte, liike=liike)
         N.kompositio(self.s, koko)
+        self.s.view_settings.exposure = getattr(self, "valotus", 0)
         import time
+        if getattr(self, "esirulla", None):                       # kangas lasketaan järjestyksessä alusta
+            for q in range(self.esirulla[0], self.esirulla[1] + 1):
+                self.s.frame_set(q)
         ruudut = vain if vain is not None else range(alku, self.n if loppu is None else loppu, valista)
         for i in ruudut:
             f = kansio / f"{i:05d}.jpg"
             if f.exists() and vain is None:
-                continue
+                continue                                          # kankaan välivaiheet lasketaan seuraavan puuttuvan ruudun kohdalla
             t1 = time.time()
+            if getattr(self, "esirulla", None):
+                for q in range(getattr(self, "_edel", 0) + 1, int(self.ruudut[i])):
+                    self.s.frame_set(q)
+                self._edel = int(self.ruudut[i])
             self.s.frame_set(int(self.ruudut[i]))
             for fn in self.paivitykset:
                 fn(self.t[i], i)

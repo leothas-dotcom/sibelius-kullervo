@@ -6,12 +6,29 @@ a = sys.argv[sys.argv.index("--") + 1:]
 ulos = Path(a[0]); ulos.mkdir(parents=True, exist_ok=True)
 import json, os
 loki = open(ulos / os.environ.get("LOKI", "loki.txt"), "w", buffering=1)
-import otokset as O
+import importlib
+O = importlib.import_module(os.environ.get("ELOKUVA", "demo"))
 from otos import Otos
 json.dump([[n, t0, t1] for n, t0, t1, _ in O.otokset()], open(ulos / "otokset.json", "w"))
 koko = tuple(int(x) for x in a[2].split("x")); nayte, vali = int(a[3]), int(a[4])
 osuudet = [float(x) for x in a[5].split(",")] if len(a) > 5 else None
 virhe = False
+LAHI = os.environ.get("LAHI")                                    # suurennos: LAHI=wrist.L,0.6[,kulma asteina]
+import hahmo as H_
+hahmot, alku_ = [], H_.Ihminen.__init__
+def init_(self, *x, **k):
+    alku_(self, *x, **k); hahmot.append(self)
+H_.Ihminen.__init__ = init_
+def suurenna(o):
+    import numpy as np
+    q = LAHI.split(","); P = np.asarray(hahmot[-1].P[q[0]]); d = float(q[1]); a = np.radians(float(q[2]) if len(q) > 2 else 0)
+    v = np.array([d * np.sin(a), -d * np.cos(a), d * .15])
+    for ob in [x for x in o.s.objects if x.type == "CAMERA"]:
+        o.s.collection.objects.unlink(ob)
+    o.paivitykset.pop() if o.paivitykset else None
+    o.kamera(lambda t, i: (P[i] + v, P[i], 50), None, keinu=0)
+    import nayttamo as N_
+    N_.valo(o.s, tuple(P[0] + v * 2 + [.4, 0, .6]), tuple(P[0]), 30, 1.5, (1, .95, .9))
 omat = dict(x.split("@") for x in a[1].split(",") if "@" in x)          # esim. 18@0.02:0.1 = vain nämä kohdat tästä otoksesta
 a[1] = ",".join(x.split("@")[0] for x in a[1].split(","))
 for n, t0, t1, fn in O.otokset():
@@ -19,6 +36,7 @@ for n, t0, t1, fn in O.otokset():
         continue
     try:
         t = time.time(); o = Otos(t0, t1, 24); fn(o)
+        if LAHI: suurenna(o)
         k = ulos / (n if osuudet is None else ""); k.mkdir(exist_ok=True)
         rak = time.time() - t
         if osuudet is None:

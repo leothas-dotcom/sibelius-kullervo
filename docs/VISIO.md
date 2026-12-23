@@ -1,59 +1,60 @@
-# VISIO: Kullervo, I osa – "Voikukka"
+# VISIO: Kullervo, I osa – "Liian raskas jäälle"
 
-Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, speksit, tyyliohjeet, sääntölistat ja tietograafin.
+Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, speksit, tyyliohjeet, sääntölistat ja tietograafin. Lähiö- ja voikukkaversio on hylätty (Niko 23.12.2026).
 
 ## Yksi lause
-Mies, joka rikkoo kaiken, mihin koskee, yrittää koskea voikukkaa.
+Nuori mies kulkee yöllä järven yli. Jää kantaa, kun hän on varovainen, ja repeää, kun hän suuttuu.
 
 ## Kuka hän on
-Kullervo nyt, noin 25-vuotias, yksin yöllisessä lähiössä. Herkkä, mutta liian vahva tähän maailmaan: asfaltti halkeaa askeleen alla, kaide vääntyy otteessa. Äkkipikainen: isku tulee ennen ajatusta,
-ja sitten hän katsoo käsiään. Hänen jättämistään halkeamista kasvaa voikukkia, mutta hän ei katso taakseen eikä tiedä sitä. Voikukka on kuin hän: murtaa asfaltin, mutta yksi henkäys hajottaa sen.
+Kullervo nyt, noin 25-vuotias. Herkkä, mutta liian vahva tähän maailmaan: mihin hän koskee, se hajoaa. Äkkipikainen: isku tulee ennen ajatusta, ja sitten hän katsoo käsiään. Keltaiset hiukset ja siniset sukat ovat
+runoista (31–36). Menneisyys näkyy vain siitä, miten hän kulkee ja säpsähtää. **Lapsuutta ei näytetä:** se on teoksen toinen osa. Tämä on Johdanto, joka esittelee hänet.
 
-Hänen lapsuuttaan ei näytetä: se on teoksen toinen osa. Tämä on Johdanto. Menneisyys näkyy vain siitä, miten hän säpsähtää, puristaa kätensä nyrkkiin ja vetäytyy.
+## Missä ollaan
+Pielinen ja Koli, Maanmittauslaitoksen oikeasta korkeusmallista. Sibelius oli häämatkalla Pielisen rannalla 1892, samana vuonna kuin *Kullervo* valmistui. Tuon vuoden kansallinen herääminen on taustahenki, ei aihe.
 
-## Mistä tämä tulee
-- **Vastavirtaan.** Kun teos esitettiin tanssina (Tero Saarinen, Kansallisooppera), arvostelijat nostivat esiin avauskuvan: kaikki juoksevat kehää, vain Kullervo toiseen suuntaan (The Criticulture, Yle).
-- **Hahmokuva, ei juoni.** Sibelius: tiukka sonaattimuoto (kirje Ainolle, Hyperion). Salmenhaara: leveitä siveltimenvetoja (Sibelius-seura). Hyperion: loppu on painostava tappio.
-- **Voimaa ilman malttia:** äkkipikainen, vahva, vailla harkintaa (Time Out 2026). Vaeltava maanpakolainen, mutta musiikissa on myös riemua (MusicWeb).
-- **Runot 31–36:** rikkoo kätkyen, soutaa veneen rikki: "Veänkö väen mukahan". "Hivus keltainen, korea", "sinisukka äijön lapsi": keltaiset hiukset ja siniset sukat.
-
-## Mitä musiikki on kuvassa
-| Musiikissa | Kuvassa: Kullervon puoli |
-|---|---|
-| **Pääteema** (kohtaloteema) | **Kulkija.** Hän kävelee, askel osuu puolinuotille, maa halkeaa. |
-| **Torven laulu** (huojuu kahden sävelen väliä, jakso 2,6 s) | **Yksinäinen.** Hän istuu liian pienessä keinussa. Oikea keinu heiluu samaa vauhtia. |
-| **Syöksy ja iskut** | **Viha,** ja heti perään häpeä. Nyrkki, betoni, omat kädet. |
-| **Pasuunat, huippu** | **Voima** ilman kohdetta: hän seisoo kaupungin yllä. |
-| **Triangelin laukka** | **Riemu.** Hän juoksee sateessa lätäköihin kuin kukaan ei näkisi. |
-| **Huilu ja fagotti, huokaukset** | **Tyhjyys.** Tyhjä asunto, jossa ei ole mitään rikottavaa. |
-| **Kaanon** | Omat kuvajaiset lasissa seuraavat myöhässä. |
-| **G-urkupiste** | Hän kannattelee sortuvaa. |
-| **E-duuri** (vain hetken) | Aamu: halkeamat ovat täynnä voikukkia. Hän näkee ensimmäisen kerran, mitä jää jälkeen. |
-| **Patarummun kutsu, pauhu** | Hän juoksee omia halkeamiaan pakoon, ja kaupunki murtuu. |
-| **Syke** | Pimeä. Hän on käpertynyt yhden kukan suojaksi. |
-| **Kooda, teema jättiläisenä** | Viha on kasvanut häntä suuremmaksi: hän astelee talojen korkuisena. |
-| **F-duuri** | Vihreä valo: alhaalla pihalla yksi keltainen piste. Jalka pysähtyy. |
-| **Kolme sointua ja huokausta** | Kolme yritystä koskea voikukkaa rikkomatta sitä. Kolmannella sormet sulkeutuvat, eikä se katkea. |
+## Mitä kuvassa saa olla
+Vain sellaista, minkä kone laskee itse oikein. Tämä on tärkein sääntö: aiempi versio kaatui otteisiin ja päällekkäisiin vaatteisiin, joita paikattiin käsin.
+- **Kyllä:** oikeasta ihmisestä tallennettu liike (kävely, juoksu, polkaisu, seisominen), kasvojen ilmeet, tyhjät kädet, neule kankaana, järvi, jää, railot, lautat, metsä, taivas, revontulet, lumi, valo.
+- **Ei:** esineitä käsissä, otteita, huivia, reppua, muita ihmisiä, tanssia, tekstiä, taloja, mitään Tapiolasta.
 
 ## Miten musiikki näkyy
-- **Kohtaus vaihtuu, kun musiikissa alkaa uusi asia.** Leikkaus on musiikin saumassa (`annotations/ajat_kullervo1.json`).
-- **Liike sovitetaan musiikkiin:** oikean ihmisen askel ja isku venytetään osumaan iskulle.
-- **Isku** = halkeama, pöly, särkyvä lamppu. **Hiljaisuus** = kuva pysähtyy. **Voima** ohjaa valoa ja pölyä. **Kasvot ja kädet** kertovat saman tunteen: nyrkki aukeaa, kun viha vaihtuu häpeäksi.
+- Kohtaus vaihtuu, kun musiikissa alkaa uusi asia (`annotations/ajat_kullervo1.json`).
+- **Näppäys** = askel. **Isku** = railo tai lauttojen aalto, joka lähtee hänen jalastaan. **Dynamiikka** = revontulten kirkkaus. **Sävelkorkeus** = missä kohtaa taivasta ne palavat. **Hiljaisuus** = kaikki pysähtyy.
+- **Väri:** yö on sininen, viha punainen. Vihreä taivas on säästetty F-duurille.
 
-## Otokset 1–26 (0:00–3:00), tehdään ensin
-1. `alku` Käsi liukuu tunnelin seinää, sormenpäistä lähtee halkeamia. · 2. `teema_klarinetti` Kävelee tunnelissa kohti; oktaavilla katse nousee. · 3. `teema_oboet` Piha, sininen hetki; torven painoilla syttyy
-kolme lamppua. · 4. `puhallinpaisutus` Pysähtyy, katsoo muiden ikkunoita. · 5. `A_jouset` Ylhäältä: maa halkeaa jokaisen askeleen alla. · 6. `A_syoksy` Halkeamasta nousee voikukka, hän kävelee pois eikä näe. ·
-7. `basso_askeltaa` Vastavirtaan: juna kiitää toiseen suuntaan. · 8. `huippu_nousu` Katto, kaupunki avautuu. · 9. `huippu_laskee` Tuuli, katse painuu. · 10. `silta_patarumpu` Kaide vääntyy otteessa; hän katsoo
-käsiään. · 11. `silta_basso` Jumiutunut ovi antaa periksi, musta. · 12. `pysahdys_1` Pimeä leikkipuisto, tyhjä keinu. · 13. `torvi` Hän keinuu yksin. · 14. `torvi_huippu` Kasvot. · 15. `torvi_painot` Neljä painoa,
-neljä ikkunaa sammuu. · 16. `pysahdys_2` Voikukan hahtuvapallo halkeamassa; hän ojentaa kätensä. · 17. `isku_h` Kukka hajoaa sormiin täsmälleen iskulla. · 18. `viulut_syoksy` Nyrkki pilariin. ·
-19. `kaiku_torvesta` Pöly laskeutuu, hän katsoo kättään. · 20.–22. `isku_2`… Lyönti jokaisella vastaiskulla, viidellä iskulla särkyy viisi lamppua. · 23. `valike` Istuu pilaria vasten, yksi lamppu heiluu. ·
-24. `isku_3` Vielä yksi purkaus. · 25. `fis_huokaukset` Kasvot käsissä. · 26. `kasvu_h` Kävelee valoa kohti. · 27. `huippu_tutti` Seisoo katolla, laatta halkeaa säteinä.
+## Näytösdemo: kooda, 10:54–12:05 (`elokuva/demo.py`)
+| Otos | Musiikissa | Kuvassa |
+|---|---|---|
+| d01 | syke hiljenee | Koko järvi ja Koli yöllä. Hän on pieni ja kävelee varovasti. |
+| d02 | syke yksin | Jalat mustalla jäällä, askel jokaisella näppäyksellä. Ohut säie valoa, mutta jää kantaa. |
+| d03 | viimeiset näppäykset | Kasvot. Viha nousee ennen kuin mitään tapahtuu. |
+| d04 | kooda iskee | Hän polkaisee, ja jää repeää hänen altaan. |
+| d05 | oktaavin huippu | Ylhäältä: railot juoksevat Kolille asti ja taivas syttyy. |
+| d06 | neljä askelta alas | Lautat nousevat ja kallistuvat joka iskulla. |
+| d07 | huokaukset H:n päällä | Kasvot vihan keskellä. |
+| d08 | toinen julistus | Kaarto ylhäällä: koko järvi on lauttoina, hän yhdellä niistä. |
+| d09 | F-duuri | Vihreä taivas. Hän katsoo käsiään ja sitten sitä, mitä teki. |
+| d10 | loppuisku | Hän yksin lautallaan mustan järven keskellä. |
+
+## Koko osan kaari (ehdotus, Niko ei ole vielä nähnyt)
+| Musiikissa | Hänestä | Kuvassa |
+|---|---|---|
+| **Pääteema** | kulkija | Hän kävelee jäällä ennen aamua, askel puolinuotilla. |
+| **Torven laulu** | yksinäinen | Hän pysähtyy. Musta jää on peili, ja siinä on vain hän. |
+| **Syöksy ja iskut** | viha, heti perään häpeä | Polkaisu, railo, omat kädet. |
+| **Pasuunat, huippu** | voima ilman kohdetta | Kolin huipulla, koko järvi alla. |
+| **Triangelin laukka** | riemu | Hän juoksee jäällä, lumi pöllyää. |
+| **Huilu ja fagotti** | tyhjyys | Lumisade, tuskin erottuva hahmo. |
+| **Kaanon** | ei pääse itsestään | Kuvajaiset jään alla seuraavat myöhässä. |
+| **G-urkupiste** | pidättelee | Hän seisoo liikkumatta, railot kiertävät häntä. |
+| **E-duuri** (vain hetken) | se, mitä hän ei tiedä | Aurinko nousee: hänen railonsa hehkuvat kultaisina jään poikki. Hän näkee ne ensimmäisen kerran. |
+| **Patarummun kutsu, pauhu** | pakenee itseään | Hän juoksee omaa railoaan karkuun lumimyrskyssä. |
+| **Syke ja kooda** | | Näytösdemo. |
 
 ## Työtapa
-1. Oikea liike (CMU:n liiketietokanta), oikea ihmiskeho ja vaatteet (MakeHuman), oikea valo ja pinnat (Blender Cycles, Poly Haven). Ei piirretä käsin.
-2. Yksi moottori, yksi lähiö ja yksi otosluettelo (`elokuva/otokset.py`). Virhe korjataan moottorista, jolloin se korjaantuu kaikkialta.
-3. Ensin kolme minuuttia. Karkeana äänen kanssa, sitten hiotaan. Arvio liikkeestä, ei pysäytyskuvista.
-4. Ei tekstiä, ei muita ihmisiä, ei tanssia, ei mitään Tapiolasta.
+1. Yksi maailma ja yksi moottori. Virhe korjataan moottorista, jolloin se korjaantuu kaikkialta.
+2. Ennen katselua kone mittaa jokaisen otoksen (`elokuva/mittaa.py`): läpimenot, jalan liuku, nykäykset. Läpimenoja saa olla nolla.
+3. Karkea video äänen kanssa ennen hiomista. Arvio liikkeestä, ei pysäytyskuvista.
 
 ## Laadunvarmistus: räikkä, ei vikalista
 Vanha luuppi pyysi kriitikolta virheitä, korjasi ne yksitellen ja hyväksyi uuden version vertaamatta vanhaan. Siksi se ei koskaan loppunut ja video huononi.
@@ -65,4 +66,4 @@ Vanha luuppi pyysi kriitikolta virheitä, korjasi ne yksitellen ja hyväksyi uud
 5. **Kahdesti epäonnistunut otos vaihdetaan yksinkertaisempaan** tai poistetaan. Sitä ei hiota.
 
 ## Kiitokset videon kuvaukseen
-Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Huppari: Elvaerwyn, neule: Mindfront (CC BY, MakeHuman Community). Pinnat: Poly Haven (CC0).
+Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Maasto: Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).

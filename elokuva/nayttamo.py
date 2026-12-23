@@ -144,3 +144,12 @@ def kompositio(s, koko):
     t.links.new(m.outputs[0], u.inputs[0])
     s.render.image_settings.file_format = "JPEG"
     s.render.image_settings.quality = 97
+
+
+def himmenna(o, a, b, x0, x1):
+    """Koko kuvan valotus hetkestä a hetkeen b (0 = musta, 1 = täysi)."""
+    def f(t, i):
+        x = min(1.0, max(0.0, (t - a) / (b - a)))
+        k = x0 + (x1 - x0) * x * x * (3 - 2 * x)
+        o.s.view_settings.exposure = getattr(o, "valotus", 0) + (0 if k > .999 else max(-14, math.log2(max(k, 1e-4))))
+    o.joka(f)

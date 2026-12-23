@@ -119,7 +119,7 @@ class Halkeamat:
         A[:] = np.where(m > .02, np.where(o > .02, np.minimum(A, k), k), A)
         np.maximum(o, m, out=o)
 
-    def isku(self, u, v, t, sateita=6, pituus=1.0, leveys=.010, nopeus=9.0, haaroja=.28, suunta=None, hajonta=np.pi, rengas=0):
+    def isku(self, u, v, t, sateita=6, pituus=1.0, leveys=.010, nopeus=9.0, haaroja=.28, suunta=None, hajonta=np.pi, rengas=0, askel=1.0):
         """Säteittäiset, haarautuvat halkeamat pisteestä. nopeus m/s."""
         r = self.r
         a0 = r.uniform(0, 6.28)
@@ -129,17 +129,17 @@ class Halkeamat:
             jono.append((np.array([u, v]), a, pituus * r.uniform(.45, 1.15), leveys * r.uniform(.6, 1.1), t, 0))
         while jono:
             p, a, L, w, ta, tas = jono.pop()
-            askel, kuljettu, a_ = .045 + .02 * r.random(), 0.0, a
+            pit, kuljettu, a_ = (.045 + .02 * r.random()) * askel, 0.0, a
             while kuljettu < L:
                 a_ += r.normal(0, .42) + (a - a_) * .35
-                st = askel * r.uniform(.5, 1.5)
+                st = pit * r.uniform(.5, 1.5)
                 q = p + st * np.array([np.cos(a_), np.sin(a_)])
                 f0, f1 = 1 - kuljettu / L, 1 - (kuljettu + st) / L
                 tb = ta + st / nopeus
                 self._piirra(p, q, w * (.18 + .82 * f0), w * (.18 + .82 * max(0, f1)), ta, tb)
                 if r.random() < .16:
                     self.pisteet.append((*q, tb))
-                if tas < 3 and r.random() < haaroja * st / .06:
+                if tas < 3 and r.random() < haaroja * st / (.06 * askel):
                     jono.append((q.copy(), a_ + r.choice([-1, 1]) * r.uniform(.45, 1.15), (L - kuljettu) * r.uniform(.25, .65), w * f0 * .62, tb, tas + 1))
                 p, ta, kuljettu = q, tb, kuljettu + st
         for k in range(rengas):

@@ -28,14 +28,20 @@ ASUT = {
     ]),
 }
 
+ASUT["jaa"] = dict(ASUT["aikuinen"], huivi=False, reppu=0, lahje=.165, vaatteet=[
+    ASUT["aikuinen"]["vaatteet"][0],
+    ("neule", VAATE / "shirts02_ccby/clothes/mindfront_knitted_sweater_01", None, None, dict(savy=(1, 1, 1), pohja=(.016, .054, .108), karheus=.95, untuva=.35, alue=(.10, .52), kohouma=2.2)),
+    ASUT["aikuinen"]["vaatteet"][2],
+])
+
 # kasvojen lihakset: (ilmeyksikkö, paino). L/R tarkoittaa molempia puolia.
 _LR = lambda n, w: [(n.replace("*", p), w) for p in ("left", "right")]
 ILMEET = {
     "vakava": _LR("eyebrows-*-down", .35) + [("mouth-compression", .20)],
-    "suru": _LR("eyebrows-*-inner-up", 1.0) + _LR("eyebrows-*-down", .15) + [("mouth-depression", .75), ("mouth-compression", .15)] + _LR("eye-*-slit", .35),
-    "viha": _LR("eyebrows-*-down", 1.15) + _LR("nose-*-elevation", .55) + _LR("nose-*-dilatation", .6) + [("nose-compression", .4), ("mouth-compression", .55), ("mouth-retraction", .35)] + _LR("eye-*-slit", .45),
+    "suru": _LR("eyebrows-*-inner-up", 1.0) + _LR("eyebrows-*-down", .15) + [("mouth-depression", .75), ("mouth-compression", .15)] + _LR("eye-*-slit", .12),
+    "viha": _LR("eyebrows-*-down", 1.15) + _LR("nose-*-elevation", .55) + _LR("nose-*-dilatation", .6) + [("nose-compression", .4), ("mouth-compression", .55), ("mouth-depression", .45)] + _LR("eye-*-slit", .30),
     "huuto": _LR("eyebrows-*-down", 1.0) + _LR("nose-*-elevation", .9) + _LR("nose-*-dilatation", .8) + [("mouth-open", .95), ("mouth-upward-retraction", .6), ("mouth-depression-retraction", .5), ("neck-platysma", .8)] + _LR("eye-*-slit", .5),
-    "hapea": _LR("eyebrows-*-inner-up", .8) + _LR("eyebrows-*-down", .4) + [("mouth-compression", .75), ("mouth-depression", .35)] + _LR("eye-*-closure", .38),
+    "hapea": _LR("eyebrows-*-inner-up", .8) + _LR("eyebrows-*-down", .4) + [("mouth-compression", .75), ("mouth-depression", .35)] + _LR("eye-*-closure", .24),
     "hellyys": _LR("eyebrows-*-inner-up", .55) + [("mouth-corner-puller", .30), ("mouth-parling", .10)] + _LR("eye-*-slit", .15),
     "pelko": _LR("eyebrows-*-up", .7) + _LR("eyebrows-*-inner-up", .8) + _LR("eye-*-opened-up", .9) + [("mouth-parling", .45), ("mouth-open", .12)],
     "ilo": _LR("eyebrows-*-up", .3) + _LR("eye-*-slit", .4) + [("mouth-corner-puller", 1.0), ("mouth-open", .35), ("mouth-upward-retraction", .15)],
@@ -93,7 +99,7 @@ def m_kiilto(nimi, vari, karheus):
     return m
 
 
-def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, pohja=None):
+def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, pohja=None, alue=(.0, .12), kohouma=1.3):
     """Kangas kuvasta. sukka: tämän korkeuden (m, lepoasento) yläpuolella pinta värjätään siniseksi villaksi. Säädöt: marka, polya."""
     m, s, ulos = uusi(nimi)
     uv = s.n("ShaderNodeUVMap", ulos="UV")
@@ -104,7 +110,7 @@ def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, 
     v = s.v("MULTIPLY", t, savy)
     if pohja:                                              # kuvasta vain valoisuusvaihtelu, väri annetaan
         hv = s.n("ShaderNodeRGBToBW", {"Color": t}, "Val")
-        v = s.v("SCALE", pohja, sk=s.ala(hv, .0, .12, .55, 1.7))
+        v = s.v("SCALE", pohja, sk=s.ala(hv, *alue, .45, 1.6))
     hieno = s.kohina(p, 420, 3, .7)
     if sukka:
         y = s.n("ShaderNodeSeparateXYZ", {"Vector": p}, "Y")
@@ -118,7 +124,7 @@ def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, 
     if nor:
         nt = s.n("ShaderNodeTexImage", {"Vector": uv}, "Color")
         nt.node.image = kuva(nor, True)
-        n0 = s.n("ShaderNodeNormalMap", {"Color": nt, "Strength": 1.3}, "Normal")
+        n0 = s.n("ShaderNodeNormalMap", {"Color": nt, "Strength": kohouma}, "Normal")
     else:
         n0 = None
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": s.m("SUBTRACT", karheus, s.m("MULTIPLY", ma, .45)), "Specular IOR Level": s.m("ADD", .22, s.m("MULTIPLY", ma, .3)),
@@ -196,28 +202,48 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25):
     return ob
 
 
+def K_Ry(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+PEUKALO = ((.252, .332, .257), (.307, -.171, .047), (.276, .115, .164))      # nyrkin peukalo: kiertovektorit nivelittäin (vasen, lepoasennon akselit)
+
+
 class Ihminen:
-    def __init__(self, muoto="aikuinen", tarkkuus=1, hiukset=1.0, nimi=None):
+    def __init__(self, muoto="aikuinen", tarkkuus=1, hiukset=1.0, nimi=None, asu=None):
         self.muoto, self.nimi = muoto, nimi or muoto
         k = K.lue_keho(muoto)
         self.v = k["v"].astype(float)
+        self.ko = self.v[:K.VARTALO_N, 1].max() / 1.747
         self.luut, self.painot = K.lue_luusto(self.v)
         self._luusto()
-        asu = ASUT[muoto]
+        asu = ASUT[asu or muoto]
         self.vaatteet, piilo = [], self._alla()
         self.materiaalit = {}
         for nimi_, kansio, d, n, om in asu["vaatteet"]:
             if d is None:
                 kuvat = {p.name: p for p in Path(kansio).glob("*.png")}
-                d = next((q for q in kuvat if "norm" not in q.lower() and "ao" not in q.lower() and "bump" not in q.lower() and "spec" not in q.lower()), None)
-                n = next((q for q in kuvat if "norm" in q.lower()), None)
+                d = next((q for q in kuvat if "norm" not in q.lower() and "nrm" not in q.lower() and "ao" not in q.lower() and "bump" not in q.lower() and "spec" not in q.lower()), None)
+                n = next((q for q in kuvat if "norm" in q.lower() or "nrm" in q.lower()), None)
             if n and not (Path(kansio) / n).exists():
                 n = None
             q = K.lue_vaate(kansio, self.v, self.painot)
             if nimi_ == "housut":
                 self._lyhenna(q, asu["lahje"])
+                self._leikkaa(q, lambda c: c[:, 1] < self.luut["spine05"]["paa"][1] + .045 * self.ko)
+                yy = q["v"][:, 1] / self.ko                          # vyötärö kapenee neuleen alla: kangas ja housut eivät voi osua toisiinsa
+                x = np.clip((yy - .885) / .07, 0, 1)
+                q["v"] = q["v"] - self._normaalit(q) * (.022 * self.ko * x * x * (3 - 2 * x))[:, None]
+            if nimi_ == "huppari":
+                nk = self.luut["neck01"]["paa"]
+                self._leikkaa(q, lambda c: (c[:, 1] < nk[1] + .022 * self.ko - .30 * np.clip(c[:, 2] - nk[2], 0, .1)) & (np.linalg.norm((c - nk)[:, [0, 2]], axis=1) + 9 * (c[:, 1] < nk[1] - .10 * self.ko) > .062 * self.ko))
             if nimi_ == "neule":
-                q["v"] = q["v"] + self._normaalit(q) * (.004 + .012 * np.clip((.78 - q["v"][:, 1]) / .25, 0, 1))[:, None]
+                yy = q["v"][:, 1] / self.ko
+                y0 = yy.min()
+                q["v"][:, 1] -= .055 * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
+                yy = q["v"][:, 1] / self.ko
+                q["v"] = q["v"] + self._normaalit(q) * self.ko * (np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.044, .041, .027, .017, .008]) - .004 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .22) / .06, 0, 1) - .012 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .56) / .08, 0, 1))[:, None]
             
             m = m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
             self.materiaalit[nimi_] = m
@@ -232,8 +258,6 @@ class Ihminen:
             q = K.lue_vaate(kansio, self.v, self.painot)
             self.vaatteet.append(self._osa(nimi_, q, m, 0))
             self.kasvo_osat = getattr(self, "kasvo_osat", []) + [(self.vaatteet[-1], kansio)]
-        if asu["huivi"]:
-            self._huivi()
         if asu["reppu"]:
             self._reppu(asu["reppu"])
         self._ilmeet(k)
@@ -251,6 +275,18 @@ class Ihminen:
             a, b, c = q["v"][f[0]], q["v"][f[1]], q["v"][f[2]]
             n[f] += np.cross(b - a, c - a)
         return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
+
+    @staticmethod
+    def _leikkaa(q, ehto):
+        """Jättää tahot, joiden keskipiste täyttää ehdon, ja poistaa irralliset kärjet."""
+        c = np.array([q["v"][f].mean(0) for f in q["F"]])
+        ok = np.flatnonzero(ehto(c))
+        q["F"], q["FU"] = [q["F"][i] for i in ok], [q["FU"][i] for i in ok]
+        kay = np.unique(np.concatenate([np.array(f) for f in q["F"]]))
+        u = -np.ones(len(q["v"]), int)
+        u[kay] = np.arange(len(kay))
+        q["v"], q["j"], q["w"] = q["v"][kay], q["j"][kay], q["w"][kay]
+        q["F"] = [[int(u[a]) for a in f] for f in q["F"]]
 
     @staticmethod
     def _lyhenna(q, y):
@@ -273,13 +309,13 @@ class Ihminen:
         niska = j["neck01"]["paa"]
         out = np.zeros(len(v), bool)
         jalka = np.array([l.startswith(("upperleg", "lowerleg", "pelvis", "root", "spine05")) for l in luu])
-        out |= jalka & (v[:, 1] > (.20 if self.muoto == "aikuinen" else .23))
+        out |= jalka | (v[:, 1] < .30 * ko)
         kasi = np.array([l.startswith(("upperarm", "lowerarm")) for l in luu])
         ranne = np.minimum(*[np.linalg.norm(v - j[f"wrist.{p}"]["paa"], axis=1) for p in "LR"])
         out |= kasi & (ranne > .085 * ko)
         vart = np.array([l.startswith(("spine0", "breast", "clavicle", "shoulder")) for l in luu])
         aukko = (v[:, 2] > niska[2] - .02) & (np.abs(v[:, 0]) < .13 * ko) & (v[:, 1] > niska[1] - .27 * ko)
-        out |= vart & (np.linalg.norm(v - niska, axis=1) > .14 * ko) & ~aukko
+        out |= (vart | (np.abs(v[:, 0]) < .2 * ko)) & (v[:, 1] < niska[1] - .035 * ko)
         return set(np.flatnonzero(out).tolist())
 
     def _luusto(self):
@@ -386,6 +422,77 @@ class Ihminen:
             if n:
                 n.outputs[0].default_value = float(x)
 
+    # ----- vaatteet oikeana kankaana -----
+    def kangas(self, alku, loppu, laatu=6):
+        """Takki lasketaan kankaana kehon, housujen ja repun päälle ruudut alku..loppu (esirulla lepoasennosta mukana)."""
+        d = {o.name.split("_", 1)[1]: o for o in self.vaatteet}
+        takki = d.get("huppari") or d.get("neule")
+        # törmäyspinta: koko keho hieman paksunnettuna, jalat housujen paksuudella
+        me = bpy.data.meshes.new(self.nimi + "_tormays")
+        k = K.lue_keho(self.muoto)
+        F = k["tahot"][k["ryhma"] == "body"]
+        v = self.v[:K.VARTALO_N]
+        me.from_pydata([tuple(p) for p in v @ C.T], [], [[int(a) for a in f if a >= 0] for f in F if max(f) < K.VARTALO_N])
+        me.update()
+        nr = np.empty(len(v) * 3, np.float32)
+        me.vertices.foreach_get("normal", nr)
+        y = v[:, 1] / self.ko
+        paks = np.interp(y, [.0, .55, .95, 1.02, 1.2, 1.5], [.012, .012, .018, .016, .005, .003])
+        me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * paks[:, None]).astype(np.float32).ravel())
+        tor = bpy.data.objects.new(self.nimi + "_tormays", me)
+        bpy.context.scene.collection.objects.link(tor)
+        for n, w in self.painot.items():
+            if n in self.luut:
+                g = tor.vertex_groups.new(name=n)
+                for i, p in w:
+                    if i < len(v):
+                        g.add([i], p, "REPLACE")
+        self._luuta_pitkin(tor, 0)
+        tor.hide_render = True
+        self.tor = tor
+        for o, ulko in ((tor, .004), (d.get("reppu"), .003)):
+            if o:
+                c = o.modifiers.new("Tormays", "COLLISION")
+                c.settings.thickness_outer, c.settings.thickness_inner, c.settings.cloth_friction = ulko, .02, 12
+        # kiinni: olkapäiden harja ja niska; muu vapaata
+        co = np.empty(len(takki.data.vertices) * 3, np.float32)
+        takki.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        nk = C @ self.luut["neck01"]["paa"]
+        r = np.linalg.norm((co - nk)[:, :2], axis=1)
+        pin = np.clip(1 - (r - .085 * self.ko) / (.05 * self.ko), 0, 1) * (co[:, 2] > nk[2] - .10 * self.ko)
+        # hihansuut pysyvät ranteessa
+        for p in "LR":
+            q = C @ self.luut[f"wrist.{p}"]["paa"]
+            pin = np.maximum(pin, .85 * np.clip(1 - (np.linalg.norm(co - q, axis=1) - .045 * self.ko) / (.03 * self.ko), 0, 1))
+        # hihat kulkevat luuston mukana (sama painotus kuin iholla, joten käsi ei voi karata hihasta); vapaana vain vartalo ja helma
+        x_ = np.abs(co[:, 0]) / self.ko
+        x0 = np.interp(co[:, 2] / self.ko, [1.20, 1.32], [.215, .150])                        # lantiolla helma pysyy vapaana
+        pin = np.maximum(pin, np.clip((x_ - x0) / .055, 0, 1))
+        # vartalo seuraa kehoa pehmeästi ja helma tiukemmin: neule elää mutta ei nouse eikä jätä vyötäröä paljaaksi
+        zh = co[:, 2] / self.ko
+        pin = np.maximum(pin, np.interp(zh, [zh.min() + .02, zh.min() + .14], [.62, .34]))
+        g = takki.vertex_groups.new(name="_kiinni")
+        for i in np.flatnonzero(pin > .01):
+            g.add([int(i)], float(pin[i]), "REPLACE")
+        m = takki.modifiers.new("Kangas", "CLOTH")
+        while takki.modifiers.find("Kangas") > takki.modifiers.find("Luusto") + 1:
+            with bpy.context.temp_override(object=takki):
+                bpy.ops.object.modifier_move_up(modifier="Kangas")
+        c = m.settings
+        c.quality, c.mass, c.air_damping = laatu, .35, 1.5
+        c.tension_stiffness, c.compression_stiffness = 22, 9
+        c.shear_stiffness, c.bending_stiffness = 6, .35
+        c.tension_damping = c.compression_damping = c.shear_damping = 12
+        c.bending_damping = .8
+        c.vertex_group_mass, c.pin_stiffness = "_kiinni", 4.0
+        c.time_scale = 1.0
+        x = m.collision_settings
+        x.collision_quality, x.distance_min, x.use_self_collision = 3, .005, False
+        m.point_cache.frame_start, m.point_cache.frame_end = alku, loppu
+        takki.cycles.use_motion_blur = False                       # kangas lasketaan kokonaisille ruuduille
+        self.takki = takki
+
     # ----- huivi ja reppu -----
     def _lahipainot(self, P, rajaa=None):
         """Luupainot lähimmästä kehon kärjestä (P kehon akseleissa)."""
@@ -406,59 +513,6 @@ class Ihminen:
         j = np.argsort(-w, 1)[:, :4]
         q = np.take_along_axis(w, j, 1)
         return j, q / (q.sum(1, keepdims=True) + 1e-9), nimet
-
-    def _huivi(self):
-        """Harmaa villahuivi: kaksi kierrosta kaulan ympäri ja kaksi roikkuvaa päätä rinnalla."""
-        ko = self.v[:K.VARTALO_N, 1].max() / 1.747
-        nk = self.luut["neck01"]["paa"]
-        r = np.random.default_rng(3)
-        V, F, UV = [], [], []
-        def nauha(kesk, sisa, lev, pak, m=14):
-            """Litteä pehmeä putki: kesk (n, 3), sisa = suunta kaulasta ulos."""
-            n0 = len(V)
-            n = len(kesk)
-            T = np.gradient(kesk, axis=0)
-            T /= np.linalg.norm(T, axis=1, keepdims=True)
-            B = np.cross(T, sisa)
-            B /= np.linalg.norm(B, axis=1, keepdims=True) + 1e-9
-            O = np.cross(B, T)
-            for i in range(n):
-                for k in range(m):
-                    a = 2 * np.pi * k / m
-                    ry = 1 + .16 * np.sin(3 * a + i * .21) + .10 * np.sin(5 * a - i * .37)
-                    V.append(kesk[i] + B[i] * np.cos(a) * lev[i] * ry + O[i] * np.sin(a) * pak[i] * ry)
-                    UV.append((i / n * 9, k / m))
-            for i in range(n - 1):
-                for k in range(m):
-                    F.append([n0 + i * m + k, n0 + i * m + (k + 1) % m, n0 + (i + 1) * m + (k + 1) % m, n0 + (i + 1) * m + k])
-        for kier, (R, yy, kal) in enumerate(((.103, .008, .030), (.120, -.024, .046))):
-            a = np.linspace(0, 2 * np.pi * 1.04, 64) + kier * 1.3
-            e = np.stack([np.sin(a), np.zeros(64), np.cos(a)], 1)
-            c = nk + np.array([0, yy, .012]) * ko + e * np.array([R * 1.02, 0, R * .96]) * ko
-            c[:, 1] += (-kal * np.cos(a) + .008 * np.sin(2 * a + kier)) * ko
-            nauha(c, e, np.full(64, .034 * ko) * (1 + .12 * np.sin(a * 3 + kier)), np.full(64, .019 * ko))
-        vv = self.v[:K.VARTALO_N]
-        for sx, y1, a0 in ((.052, -.34, .0), (-.020, -.27, .4)):
-            n = 34
-            s = np.linspace(0, 1, n)
-            x = nk[0] + (sx + .012 * np.sin(s * 3 + a0)) * ko
-            y = nk[1] + (-.055 + y1 * s) * ko
-            z = np.array([vv[(np.abs(vv[:, 0] - xi) < .04 * ko) & (np.abs(vv[:, 1] - yi) < .03 * ko), 2].max() for xi, yi in zip(x, y)])
-            z = np.convolve(np.pad(z, 4, mode="edge"), np.ones(9) / 9, "valid") + .034 * ko + .030 * ko * (1 - s) ** 3
-            nauha(np.stack([x, y, z], 1), np.tile([0, 0, 1.0], (n, 1)), np.full(n, .047 * ko) * (1 + .1 * s), np.full(n, .0085 * ko))
-        P = np.array(V)
-        j, w, nimet = self._lahipainot(P, {"spine01", "spine02", "neck01", "clavicle.L", "clavicle.R", "spine03"})
-        m, s, ulos = uusi("Huivi")
-        uv = s.n("ShaderNodeUVMap", ulos="UV")
-        ne = s.n("ShaderNodeTexWave", {"Vector": uv, "Scale": 7.0, "Distortion": 1.2, "Detail": 2}, "Fac", bands_direction="X")
-        n2 = s.n("ShaderNodeTexWave", {"Vector": s.v("MULTIPLY", uv, (1, 9, 1)), "Scale": 2.0, "Distortion": 1.5, "Detail": 2}, "Fac", bands_direction="Y")
-        hie = s.kohina(s.attr("lepo"), 380, 3, .7)
-        v = s.vari(s.m("MULTIPLY", ne, n2), (.115, .118, .125), (.29, .29, .30))
-        b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .95, "Sheen Weight": .7, "Sheen Roughness": .4, "Specular IOR Level": .1,
-                                             "Normal": s.kuoppa(s.m("ADD", s.m("MULTIPLY", ne, n2), s.m("MULTIPLY", hie, .5)), .8, .004)})
-        s.t.links.new(b.outputs[0], ulos.inputs[0])
-        self.materiaalit["huivi"] = m
-        self.vaatteet.append(self._osa("huivi", dict(v=P, F=F, FU=F, vt=np.array(UV), j=j, w=w, nimet=nimet), m, 1))
 
     def _reppu(self, koko):
         """Okrankeltainen reppu: pyöristetty säkki, läppä, tasku ja kaksi olkahihnaa, jotka myötäilevät olkapäitä."""
@@ -482,42 +536,42 @@ class Ihminen:
             for i in range(nv):
                 for jn in range(nu):
                     F.append([n0 + i * nu + jn, n0 + i * nu + (jn + 1) % nu, n0 + (i + 1) * nu + (jn + 1) % nu, n0 + (i + 1) * nu + jn])
-        c = np.array([0, yk, zs - d * .92 - .030 * ko])
+        c = np.array([0, yk, zs - d * .92 - .040 * ko])
         sakki(c, w, h, d)
         sakki(c + np.array([0, -h * .42, -d * .80]), w * .72, h * .40, d * .50)                    # tasku
         sakki(c + np.array([0, h * .70, -d * .10]), w * 1.03, h * .36, d * 1.08, e=.5)              # läppä
         n_sakki = len(V)
+        self.hihna_rata, self.hihna_ulos, self.hihna_sivu, self.hihna_luu = [], [], [], []
         for sx in (-1, 1):                                                                          # hihnat
+            # selästä olan yli rinnalle, siitä kylkeä pitkin kainalon alta takaisin repun alareunaan
             pis = []
-            for q in np.linspace(0, 1, 30):
-                a = np.interp(q, [0, .35, .62, 1], [0, 1, 2, 3])
-                y = np.interp(a, [0, 1, 2, 3], [yk + h * .55, self.luut["shoulder01.L"]["paa"][1] + .06 * ko, self.luut["shoulder01.L"]["paa"][1] - .05 * ko, yk - h * .45])
-                x = sx * np.interp(a, [0, 1, 2, 3], [.075, .108, .122, .150]) * ko
-                eteen = q > .35
-                lah = vv[(np.abs(vv[:, 0] - x) < .03 * ko) & (np.abs(vv[:, 1] - y) < .035 * ko)]
-                z = (lah[:, 2].max() + .026 * ko if eteen else lah[:, 2].min() - .024 * ko) if len(lah) else 0
-                if abs(q - .35) < .08:
-                    z = np.interp(q, [.27, .43], [zs * .3, 0.06 * ko])
-                    y = self.luut["shoulder01.L"]["paa"][1] + .088 * ko
+            ol = self.luut["shoulder01.L"]["paa"]
+            for q in np.linspace(0, 1, 44):
+                if q < .52:
+                    a = q / .52
+                    x = sx * np.interp(a, [0, .45, 1], [.078, .105, .122]) * ko
+                    y = np.interp(a, [0, .30, .50, .70, 1], [yk + h * .62, ol[1] + .045 * ko, ol[1] + .075 * ko, ol[1] + .035 * ko, ol[1] - .10 * ko])
+                    z = np.interp(a, [0, .30, .50, .70, 1], [zs - .01, zs * .55, .010 * ko, .075 * ko, .110 * ko])
+                else:
+                    a = (q - .52) / .48
+                    fi = np.radians(np.interp(a, [0, .35, .7, 1], [47, 72, 112, 142]))
+                    y = np.interp(a, [0, .5, 1], [ol[1] - .10 * ko, yk - h * .30, yk - h * .62])
+                    x, z = sx * .165 * ko * np.sin(fi), .150 * ko * np.cos(fi) + .01
                 pis.append([x, y, z])
             pis = np.array(pis)
             for _ in range(5):
                 pis[1:-1] = (pis[:-2] + 2 * pis[1:-1] + pis[2:]) / 4
             T = np.gradient(pis, axis=0)
             T /= np.linalg.norm(T, axis=1, keepdims=True)
-            ul = pis - np.array([0, self.luut["spine01"]["paa"][1], self.luut["spine01"]["paa"][2]])
-            ul[:, 0] = 0
+            kesk_ = np.stack([.55 * pis[:, 0] * (pis[:, 1] > ol[1] - .06 * ko), np.minimum(pis[:, 1], ol[1] - .02 * ko), np.zeros(len(pis))], 1)
+            ul = pis - kesk_
             S = np.cross(T, ul)
             S /= np.linalg.norm(S, axis=1, keepdims=True) + 1e-9
-            O = np.cross(S, T)
-            n0 = len(V)
-            for i in range(len(pis)):
-                for (u, o) in ((-1, 0), (1, 0), (1, 1), (-1, 1)):
-                    V.append(pis[i] + S[i] * u * .021 * ko + O[i] * (o * .009 - .002) * ko * np.sign((O[i] * ul[i]).sum() + 1e-9))
-                    UV.append((i / 6, .5 + .1 * u))
-            for i in range(len(pis) - 1):
-                for a in range(4):
-                    F.append([n0 + 4 * i + a, n0 + 4 * i + (a + 1) % 4, n0 + 4 * i + 4 + (a + 1) % 4, n0 + 4 * i + 4 + a])
+            ul /= np.linalg.norm(ul, axis=1, keepdims=True) + 1e-9
+            self.hihna_rata.append(pis @ C.T)
+            self.hihna_ulos.append(ul @ C.T)
+            self.hihna_sivu.append(S @ C.T)
+            self.hihna_luu.append(np.exp(-((np.linspace(0, 1, len(pis)) - .38) / .3) ** 2))
         P = np.array(V)
         j, w_, nimet = self._lahipainot(P, {"spine01", "spine02", "clavicle.L", "clavicle.R", "shoulder01.L", "shoulder01.R", "spine03"})
         i2 = nimet.index("spine02")
@@ -596,6 +650,27 @@ class Ihminen:
                 sk.animation_data.action_slot = a.slots[0]
 
     # ----- liike -----
+    def esirulla(self, e, m=34):
+        """Lisää alkuun m ruutua, joissa hän siirtyy lepoasennosta ensimmäiseen asentoon: kangas asettuu ilman läpimenoa."""
+        T = K.taydenna(self.luut, e.G, e.n)
+        f = e.G["spine05"][0] @ np.array([0, 0, 1.0])
+        Y = K_Ry(math.atan2(f[0], f[2]))
+        w = np.linspace(0, 1, m + 1)[:-1]
+        w = np.clip((w - .12) / .70, 0, 1)
+        w = w * w * (3 - 2 * w)
+        G = {}
+        for l in e.G:
+            A = Y[None] * (1 - w)[:, None, None] + e.G[l][:1] * w[:, None, None]
+            U, _, V = np.linalg.svd(A)
+            G[l] = np.concatenate([U @ V, e.G[l]])
+        h0 = self.luut["root"]["paa"][1]
+        L0 = e.L[0]
+        L = np.stack([np.full(m, L0[0]), h0 * (1 - w) + L0[1] * w, np.full(m, L0[2])], 1)
+        e.G, e.L, e.n = G, np.concatenate([L, e.L]), e.n + m
+        dt = e.t[1] - e.t[0]
+        e.t = np.concatenate([e.t[0] - dt * np.arange(m, 0, -1), e.t])
+        return e
+
     def esita(self, e, ruudut, kourat=.3):
         """e: liike.Esitys. ruudut: Blenderin ruudut. kourat: sormien koukistus, luku tai (vasen, oikea) tai funktio t -> luku."""
         L = e.L + np.array([0, self.pohja, 0])
@@ -663,6 +738,14 @@ class Ihminen:
                     else:
                         k_ = m * np.radians(e * (10 if o == 1 else 32))
                     kv = np.stack([np.cos(k_ / 2), *(np.sin(k_ / 2) * ak[i] for i in range(3))], 1)
+                    if s == 1 and e.max() > .55:                   # nyrkissä peukalo taittuu sormien päälle (kulmat laskettu luuston mitoista)
+                        rv = np.array(PEUKALO[o - 1]) * [1, m, m]
+                        rv = self.lepo[n].T @ (C @ rv)
+                        x = np.clip((e - .55) / .40, 0, 1)
+                        x = (x * x * (3 - 2 * x))[:, None]
+                        rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
+                        ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9
+                        kv = np.concatenate([np.cos(ku / 2), np.sin(ku / 2) * rv / ku], 1)
                     self.arm.pose.bones[n].rotation_mode = "QUATERNION"
                     self._kayra(a, f'pose.bones["{n}"].rotation_quaternion', np.asarray(ruudut)[harvat], kv[harvat])
 

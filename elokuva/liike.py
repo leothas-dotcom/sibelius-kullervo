@@ -157,6 +157,8 @@ class Esitys:
             R = A1 @ A0.T
             self._sekoita(f"wrist.{p}", R, w)
             self._sekoita(f"lowerarm02.{p}", None, w, puoli=(f"lowerarm01.{p}", f"wrist.{p}", .5))
+        else:                                                      # ranne suoraksi kyynärvarren jatkoksi
+            self._sekoita(f"wrist.{p}", self.G[f"lowerarm02.{p}"], w * .85)
 
     def _sekoita(self, l, R, w, puoli=None):
         G = self.G[l]
@@ -205,6 +207,15 @@ class Esitys:
         """Tukijalan nilkka pysyy paikallaan: paikallaan olevat jaksot etsitään, nilkka keskiarvoon, polvi mukautuu."""
         P = self.P()
         fps = 1 / np.median(np.diff(self.t)) if self.n > 1 else 24
+        # tukijalan pohja täsmälleen maassa: ensin koko keho oikealle korkeudelle, sitten jalka IK:lla
+        ilma = {p: self._ilmaa(P, p) for p in "LR"}
+        d0 = np.minimum(ilma["L"], ilma["R"])
+        for p in "LR":                                              # molemmat jalat tukena: lantio laskee ylemmän jalan mukaan, toinen polvi joustaa
+            q = np.linalg.norm(np.gradient(gauss(P[f"toe2-1.{p}"], 1.0), axis=0), axis=1) * fps if self.n > 3 else np.zeros(self.n)
+            d0 = np.where((q < .10) & (ilma[p] < .035), np.maximum(d0, ilma[p]), d0)
+        d0 = gauss(d0, 3.0) if self.n > 8 else d0
+        self.L = self.L - np.stack([0 * d0, d0, 0 * d0], 1)
+        P = self.P()
         for p in "LR":
             v = P[f"toe2-1.{p}"]
             nil = P[f"foot.{p}"]
@@ -222,7 +233,7 @@ class Esitys:
                     if j - i >= 3:
                         # lukitaan varpaan tyvi: nilkka saa nousta kannan mukana
                         ero = v[i:j] - np.median(v[i:j], 0)
-                        ero[:, 1] *= .6
+                        ero[:, 1] = self._ilmaa(P, p)[i:j]
                         koh[i:j] = nil[i:j] - ero
                         w[i:j] = 1
                     i = j
@@ -236,7 +247,21 @@ class Esitys:
                 continue
             lahin = ix[np.abs(np.arange(self.n)[:, None] - ix[None]).argmin(1)]
             d = gauss(d[lahin], 1.2) * wk[:, None]
-            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil + d, np.ones(self.n))
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil + d, np.ones(self.n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))      # polvi osoittaa aina reiden etupuolelle
+        # kenkä ei uppoa: jos kanta tai päkiä jää pinnan alle, nilkkaa nostetaan juuri sen verran
+        P = self.P()
+        for p in "LR":
+            c = np.clip(-self._ilmaa(P, p), 0, None)
+            if c.max() > .0005:
+                c = np.maximum(c, gauss(c, 1.2)) if self.n > 8 else c
+                self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], P[f"foot.{p}"] + np.stack([0 * c, c, 0 * c], 1), np.ones(self.n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+
+    def _ilmaa(self, P, p):
+        """Kuinka paljon kengän alimman kohdan (kanta tai päkiä) alla on ilmaa, m."""
+        n, v = self.luut[f"foot.{p}"]["paa"], self.luut[f"toe2-1.{p}"]["paa"]
+        kanta = np.array([0, -n[1], -.045])                       # nilkasta kannan pohjaan lepoasennossa
+        kp = P[f"foot.{p}"] + self.G[f"foot.{p}"] @ kanta
+        return np.minimum(kp[:, 1], P[f"toe2-1.{p}"][:, 1] - v[1])
 
     def sekoita_asentoon(self, toinen, w):
         """Pehmeä siirtymä toiseen esitykseen (sama pituus): w 0 -> 1."""
