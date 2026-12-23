@@ -2,6 +2,13 @@
 
 Yksi sivu, koottu 23.12.2026 lukemalla kaikki hänen sanansa projektin alusta. Lue tämä ennen kuin ehdotat tai teet mitään. Kun Niko sanoo jotain pysyvää, se lisätään tähän samalla hetkellä, ja vanha kohta korjataan. Sivu ei saa kasvaa yli kahden ruudun.
 
+## Ohje yhdessä lauseessa (Niko 23.12. klo 15.26)
+**Kullervo 2027. Musiikki johtaa. Niin hieno kuin mahdollista.** Tekijä päättää itse, miten: ei kysytä Nikolta ohjausta, ei tehdä monen tunnin korjauskierroksia. Mikä menee rikki, jätetään pois.
+
+Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soitin tuo uutta, jousten paisutus ja aksentit näkyvät. Ajoitus tarkistetaan valmiista videosta: jos otos puuttuu, kaikki sen jälkeen on väärässä kohdassa.
+
+Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy.
+
 ## Elokuva yhdellä lauseella
 **Niko on hyväksynyt tämän 22.12. ("On, kirjoita käsis", "Se sopii mulle"):** Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.
 

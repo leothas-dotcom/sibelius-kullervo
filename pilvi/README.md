@@ -1,0 +1,24 @@
+# Pilvimoottori: koko elokuva ilman näytönohjainta
+
+Piirtää I osan (12:54) noin 0,3–0,5 sekunnissa ruutua kohti kahdella ytimellä. Samat aineistot kuin Blender-versiossa: `build/elokuva/keho`, `liike`, `vaate`, `maasto/koli.npz`, `build/kullervo1`.
+
+- `m.c` piirtää: taivas, Koli, metsä, jää, hahmo, valoparvet, linnut, jälkikäsittely.
+- `h.py` hahmo (MakeHuman + CMU-liike), `w.py` maailma, `s.py` kalusto ja **orkesteri maisemassa**.
+- `f1.py` esittely, `f2.py` kehittely, `f3.py` kertaus ja kooda: jokainen otos alkaa kuunteluoppaan ankkurista.
+- `alkuvalo.py`, `alku_aja.py`: Blenderillä tehty alku (0:00–1:01) saa musiikin mukaan elävät valot.
+- `pk.py kuva.jpg 61.3 104.3`: koekuvat näistä hetkistä. `ohj.py aja`: koko renderi osiin.
+
+## Orkesteri maisemassa (`s.py`, `orkesteri`)
+Kuka soittaa, luetaan suoraan oppaan taulukosta (`kuka soittaa`), voima ja aksentit äänestä.
+
+| Ryhmä | Näkyy näin |
+|---|---|
+| jouset | syaanit valosuonet jäässä, kultaiset korkeuskäyrät rinteillä |
+| puupuhaltimet | pienet valot puiden latvoissa |
+| käyrätorvet | kultainen rengas pojasta ulospäin |
+| vasket | punainen hehku horisontin takaa |
+| patarummut, iskut | paineaalto jäätä pitkin |
+| pizzicato | yksittäiset kipinät |
+| paisutus / aksentti | koko kuvan valo kasvaa / lyö |
+
+Polut (`/home/claude/...`) ovat pilvi-istunnon omat; muuta ne, jos ajat muualla.
