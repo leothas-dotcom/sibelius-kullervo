@@ -9,7 +9,7 @@ Tämä on ainoa ohjaava asiakirja. Se korvaa kaikki aiemmat käsikirjoitukset, s
 - **Kasvot rakennetaan mahdollisimman hyvin,** koska ilmeet näkyvät niissä. Niitä ei piiloteta.
 - **Sinisukka** tarkoittaa Nikon tulkinnan mukaan varakkaan perheen poikaa, ei sukkien väriä. Sukat voivat olla siniset, mutta sen pitää olla taiteellinen valinta.
 
-Ehdotus koko osan tarinaksi: `docs/tarina_ehdotus.md`. Niko ei ole vielä hyväksynyt sitä, joten keskiosaa ei rakenneta sen eikä alla olevan kaaren varaan ennen hänen päätöstään.
+**Tarina tehdään kuunteluoppaasta:** ensin katsotaan, mitä musiikissa tapahtuu, ja tapahtuma johdetaan siitä, ei toisinpäin (Niko klo 14.52, hylkäsi sovitetun tarinan "Valo jäällä"). Uusi ehdotus: `docs/tarina_musiikista.md`. Niko ei ole vielä hyväksynyt sitä, joten keskiosaa ei rakenneta sen eikä alla olevan kaaren varaan ennen hänen päätöstään.
 
 ## Yksi lause
 Yksi yö ja yksi matka: Kullervo lähtee pyörällä laiturilta järven ympäri, ja järvi näyttää sen, mitä hän ei itse näytä. Lopussa tie loppuu, hän astuu jäälle, ja jää repeää hänen vihastaan.
