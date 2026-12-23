@@ -1,0 +1,117 @@
+"""Filmilaboratorio: valmiit ruudut kehitetään kuin filmi. Ei vaadi uutta renderöintiä, joten ilmettä voi säätää minuuteissa.
+filmi.py ruudut ulos [otos,otos...]   |   filmi.py kuva.jpg ulos.jpg metsa      (yksi kuva)
+Kehitys: valojen pehmeä hehku ja lämmin reunus (halaatio), paikallinen kontrasti, värit aaltoa kohti, vinjetti, hieno rae. Mikään ei liiku eikä välky: ainoastaan rae elää."""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+L = "cuda" if torch.cuda.is_available() else "cpu"
+# varjot ja valot: sävy (lisätään), kontrasti, kylläisyys, hehku, halaatio, valotus
+ILMEET = {
+    "ilta": dict(varjo=(-.010, .000, .022), valo=(.030, .008, -.024), kontrasti=1.10, kylla=1.08, hehku=.16, hala=.10, valotus=1.00),
+    "metsa": dict(varjo=(-.022, .008, .022), valo=(.030, .012, -.030), kontrasti=1.26, kylla=1.10, hehku=.18, hala=.12, valotus=.90),
+    "yo": dict(varjo=(-.008, .003, .020), valo=(.034, .010, -.026), kontrasti=1.16, kylla=1.05, hehku=.22, hala=.16, valotus=1.08),
+    "aamu": dict(varjo=(-.012, .004, .024), valo=(.030, .012, -.030), kontrasti=1.16, kylla=1.12, hehku=.26, hala=.10, valotus=.94),
+    "jaa": dict(varjo=(-.010, .004, .018), valo=(.020, .010, -.014), kontrasti=1.16, kylla=1.10, hehku=.22, hala=.14, valotus=1.04),
+    "kartta": dict(varjo=(0, 0, .004), valo=(.010, .004, -.006), kontrasti=1.04, kylla=1.05, hehku=.42, hala=.16, valotus=1.04),
+}
+
+
+def ilme(n):
+    if n[0] == "s" or n == "k07":
+        return "kartta"
+    if n in ("y13", "y14", "y15", "y16"):
+        return "aamu"
+    return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
+
+
+def sumenna(x, s):
+    """Nopea Gaussin sumennus: isot säteet pienennetyssä kuvassa."""
+    p = max(1, int(s // 6))
+    y = F.avg_pool2d(x, p) if p > 1 else x
+    s = s / p
+    r = int(3 * s) + 1
+    k = torch.exp(-.5 * (torch.arange(-r, r + 1, device=x.device, dtype=x.dtype) / s) ** 2)
+    k = (k / k.sum()).view(1, 1, 1, -1)
+    y = F.conv2d(F.pad(y.view(-1, 1, *y.shape[2:]), (r, r, 0, 0), mode="replicate"), k)
+    y = F.conv2d(F.pad(y, (0, 0, r, r), mode="replicate"), k.transpose(2, 3))
+    y = y.view(x.shape[0], x.shape[1], *y.shape[2:])
+    return F.interpolate(y, x.shape[2:], mode="bilinear", align_corners=False) if p > 1 else y
+
+
+@torch.no_grad()
+def kehita(x, q, siemen):
+    """x: (n, 3, h, w) RGB 0-1."""
+    sk = x.shape[3] / 1920
+    w = torch.tensor([.2126, .7152, .0722], device=x.device).view(1, 3, 1, 1)
+    li = x.clamp(0, 1) ** 2.2 * q["valotus"]
+    y = (li * w).sum(1, keepdim=True)
+    kir = li * ((y - .42) / .5).clamp(0, 1) ** 1.5
+    he = sumenna(kir, 10 * sk) * .5 + sumenna(kir, 36 * sk) * .32 + sumenna(kir, 110 * sk) * .18
+    li = li + q["hehku"] * he * (1 - li).clamp(0, 1)
+    ha = (sumenna((kir * w).sum(1, keepdim=True), 15 * sk) - (kir * w).sum(1, keepdim=True) * .6).clamp(0, 1)
+    li = li + q["hala"] * ha * torch.tensor([1.0, .34, .10], device=x.device).view(1, 3, 1, 1)
+    v = li.clamp(1e-5, 4) ** (1 / 2.2)
+    y = (v * w).sum(1, keepdim=True)
+    # paikallinen kontrasti: muodot erottuvat, reunoihin ei synny haloa
+    pa = sumenna(y, 42 * sk)
+    v = v * (1 + .30 * (y - pa).clamp(-.14, .14) / (y + .12))
+    # filmin käyrä: pehmeä varpa ja olka
+    k = q["kontrasti"]
+    v = v.clamp(0, 1.6)
+    v = torch.where(v < .42, .42 * (v / .42) ** k, 1 - (1 - .42) * ((1.05 - v).clamp(0) / (1.05 - .42)) ** (1.0 + .55 * (k - 1)) + .0)
+    y = (v * w).sum(1, keepdim=True)
+    v = y + (v - y) * (q["kylla"] + .10 * (1 - ((v - y).abs().amax(1, keepdim=True) * 4).clamp(0, 1)))
+    s, h = (1 - y / .55).clamp(0, 1) ** 1.2, ((y - .45) / .55).clamp(0, 1)
+    t = lambda c: torch.tensor(c, device=x.device, dtype=x.dtype).view(1, 3, 1, 1)
+    v = v + t(q["varjo"]) * 1.6 * s * (y * 8).clamp(0, 1) + t(q["valo"]) * 1.4 * h
+    # vinjetti
+    H, W = x.shape[2:]
+    yy, xx = torch.meshgrid(torch.linspace(-1, 1, H, device=x.device), torch.linspace(-1, 1, W, device=x.device), indexing="ij")
+    v = v * (1 - .16 * ((xx ** 2 * .8 + yy ** 2 * .6) ** 1.3).clamp(0, 1))
+    # terävyys ja rae
+    v = v + .35 * (v - sumenna(v, max(.8, 1.1 * sk)))
+    out = []
+    for i in range(v.shape[0]):
+        g = torch.Generator(device=x.device).manual_seed(int(siemen[i]))
+        r = torch.randn((1, 1, H, W), generator=g, device=x.device)
+        r = sumenna(r, .7) * 1.9
+        yl = (v[i:i + 1] * w).sum(1, keepdim=True)
+        out.append(v[i:i + 1] + r * .0085 * (1 - (2 * yl - .8).abs().clamp(0, 1) * .7))
+    return torch.cat(out).clamp(0, 1)
+
+
+def lue(f):
+    return torch.from_numpy(cv2.imread(str(f))[..., ::-1].copy()).to(L).permute(2, 0, 1)[None].float() / 255
+
+
+def kirjoita(f, x):
+    cv2.imwrite(str(f), (x.permute(1, 2, 0).cpu().numpy()[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 97])
+
+
+if __name__ == "__main__":
+    a, b = Path(sys.argv[1]), Path(sys.argv[2])
+    if a.is_file():
+        kirjoita(b, kehita(lue(a), ILMEET[sys.argv[3]], [1])[0])
+        sys.exit()
+    b.mkdir(parents=True, exist_ok=True)
+    shutil.copy(a / "otokset.json", b / "otokset.json")
+    vain = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+    n = 0
+    for nm, *_ in json.load(open(a / "otokset.json")):
+        if not (a / nm).is_dir() or (vain and nm not in vain):
+            continue
+        (b / nm).mkdir(exist_ok=True)
+        ff = sorted((a / nm).glob("*.jpg"))
+        for i in range(0, len(ff), 4):
+            o = kehita(torch.cat([lue(f) for f in ff[i:i + 4]]), ILMEET[ilme(nm)], [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + 4]])
+            for f, x in zip(ff[i:i + 4], o):
+                kirjoita(b / nm / f.name, x)
+            n += len(o)
+    print("kehitetty", n, "ruutua")

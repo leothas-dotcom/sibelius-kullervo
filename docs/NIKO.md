@@ -16,6 +16,7 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 - **Ei tyhjää:** ensimmäiset porokuvat olivat "tosi tyhjä (...) käytännössä ei ollut muuta kuin tyhjyyttä ja taustalla tuo Saana".
 - **Korkeuskäyrät** ovat hienot, mutta niillä on oltava sääntö: "jossakin siirtymissä ne voisi näkyä (...) taas mennään digitaalisen maailman kautta uuteen maailmaan". Kohtauksen keskellä ne näyttivät oudoilta.
 - **Lumi on oikeaa lunta** (klo 23.40): jalka uppoaa hankeen, kävely on raskasta, hänestä ja poroista jää jäljet ja varjot, eikä paksussa lumessa ajeta pyörällä. Pyörä kulkee vain auratulla tiellä tai jäällä.
+- **Kuvan laatu kuin GTA 6** (24.12. klo 0.15): valot, varjot, hiukkaset, heijastukset. Mutta **tyylikkäästi**: "mä en halua, että kaikki kimaltaa (...) vaan että niiden täytyy nimenomaan olla siitä musiikista tulleita juttuja". Pohja on rauhallinen, tehoste on musiikin ele.
 - Joka kohtauksella on pointti: mitä hän tekee ja mitä se kertoo hänestä.
 - Ei jättiläisiä. Mobiili-istunnon tulos oli "aika ala-arvosta", Blender-linja jatkuu.
 

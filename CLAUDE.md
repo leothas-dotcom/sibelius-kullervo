@@ -31,6 +31,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 - `jarvi.py` Koli, metsä, jää, lautat, vesi, taivas, revontulet. `maasto.py` tekee maaston korkeusmallista (`maasto.py lappi` = Saana). `poro_keho.py`, `poro_luut.py` ja `poro_liike.py` tekevät poromallista verkon, seisovat asennot, laukan, kävelyn ja laidunnuksen.
 - `paikat.py` railot ja sirut. `otos.py` kamera ja ruudut. `nayttamo.py` renderin asetukset ja valot. `solmut.py` apuri pinnoille.
 - `valokerros.py` + `soi.py` **musiikki näkyviin:** railot renderöidään omaksi mittakerroksekseen (`KERROS=1`), ja `soi.py` tekee niistä äänen voimaa ja aksentteja seuraavan valon neljässä minuutissa ilman uutta renderöintiä. Sama kieli kuin `pilvi/README.md`:ssä.
+- `ilma.py` valokuvattu taivas ja usva. `filmi.py ruudut ulos` = filmikehitys valmiille ruuduille: ilme säätyy ilman uutta renderöintiä. Taivaat ladataan kansioon `build/elokuva/taivaat/hdr/` (Poly Haven 8k .hdr, nimet `ilma.py`:ssä).
 - `perustelu.py` mittaa ruuduista molempiin suuntiin: näkyykö musiikin muutos kuvassa ja onko kuvan muutokselle syy musiikissa. Musiikin puoli tulee mittauksesta `analysis/draama.py` → `annotations/draama_kullervo1.json`.
 - `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin.
 - `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
@@ -38,6 +39,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 ## Komennot (Git Bash, projektin juuresta)
 ```
 ./elokuva/kokeile.sh kuva.jpg 960x540 20 0.5 d04@0.13:0.25 d09      # koekuvia, 4 Blenderiä rinnakkain
+E=metsa ./elokuva/arkki_filmi.sh "m01@0.5,m02@0.3 m06@0.2" kuva.jpg 4 480   # koekuvat filmikehitettyinä
 E=metsa ./elokuva/rinnan.sh "m01@0.5,m02@0.3:0.9 m06@0.2" kuva.jpg 4 480     # nopeat koekuvat: jokainen sana oma Blender, enintään kolme sanaa
 ./elokuva/liikearkki.sh metsa m03 .2 .95 18 kuva.jpg                 # yhden otoksen liike arkkina puolessa minuutissa
 python elokuva/perustelu.py build/elokuva/aalto2                      # ohjaako musiikki kuvaa, molempiin suuntiin

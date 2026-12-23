@@ -29,7 +29,10 @@ if os.environ.get("ELOKUVA") in ("metsa", "tuisku"):          # metsä, pilvet, 
         def __init__(self, *a, **k): self.p, self.ob = [], None
         def __getattr__(self, n): return lambda *a, **k: []
     metsa.Metsa = metsa.Pilvet = metsa.Kiteet = tunturi.Tuisku = Tyhja
-    metsa.ei_pudotusta = metsa.maa_verkot = lambda *a, **k: None
+    metsa.ei_pudotusta = lambda *a, **k: None
+    metsa.maa_verkot = lambda *a, **k: setattr(metsa.NYKY, "hanki", Tyhja())
+    import hanki
+    hanki.Hanki = Tyhja
     if hasattr(O, "Syttyvat"): O.Syttyvat = Tyhja
 for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):

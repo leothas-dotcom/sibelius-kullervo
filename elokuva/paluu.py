@@ -44,7 +44,7 @@ class Jaakentta:
 
 def yojarvi(o, myrsky=1.0, kajo=.30, valotus=.75, kuu=.35, rev=None, metsa=True):
     """Sama järvi yöllä. myrsky 1 = ei horisonttia, 0 = kirkas yö ja revontulet."""
-    o.valotus = valotus
+    ME.NYKY, o.valotus, ME.PILVEN_VALO, ME.PILVEN_VARI = o, valotus, .034, (.26, .38, .74)
     w = J.taivas(koitto=((.55, .30, .28), kajo * (1 - .8 * myrsky)), yo=(.012, .020, .050), teho=1.1, tahdet=1.6 * (1 - myrsky))
     if metsa:
         J.maasto(o)
@@ -426,7 +426,7 @@ def _kaarikuva(o, ryhmat, sade, a0, suunta, kork, rev, kork2=None, uudestaan=Non
     def kam(t, i):
         a, q = S_(t, o.t0 - .5, o.t1 + .5), k[min(i, len(k) - 1)]
         z = kork + ((kork2 or kork) - kork) * a
-        return np.array([q[0] * .45, q[1] * .45 - z * .85, z]), np.array([q[0] * .62, q[1] * .62 + z * .18, 0]), 27
+        return np.array([q[0] * .80, q[1] * .80 - z * .80, z]), np.array([q[0] * .90, q[1] * .90 + z * .10, 0]), 27
     o.kamera(kam, None, keinu=.3)
     return h, X
 

@@ -2873,3 +2873,12 @@ Mitä tehtiin: musiikin draama mitattiin (`analysis/draama.py`): viisi aaltoa, j
 > "Polkupyörällä ei varmaan pysty ajaa tommosessa paksussa lumessa. Ja näyttää siltä, että nuo poroilla ei ole varjoja eikä ole jälkiä. Eikä jalka uppoa lumeen, vaan kävellään lumen pinnalla. Sillä tavalla ei se onnistu siellä lumessa se kävely. Ja täytyisi olla semmoinen raskas kävely kanssa tuolla ukolla mahdollista. Niin voisiko se sillä tavalla mennä tuolla lumessa ja näin. Eli mitä tuossa niinku kohtauksessa tapahtuu? Mikä on sen pointti? Mitä kullervo tekee ja miten se esittelee kullervon hahmona?"
 
 Korjaus moottoriin: `hanki.py`. Hangen pinta painuu jokaisen jalan ja sorkan alta, jälki jää, ja hän kahlaa (jalka nostetaan reiästä pinnan yli). Metsään tuli aurattu tie valleineen, ja pyörä jää sen päähän.
+
+### 24.12.2026 klo 0.10–0.20 – Niko: laatu potenssiin kymmenen, tyylikkäästi ja musiikista (sanatarkasti)
+> "No niin, nyt näyttää tosi hyvältä, mutta mä haluaisin, että sä veisit vielä ton niin kuin animaation niin kuin laadullisesti vielä paljon pidemmälle (...) Että pystytkö sä keksiä sinne jonkunnäköisiä niin kuin vielä semmoisia ehkä sanotaanko nyt cheattejä tai shortcutteja siihen, että miten (...) tämä maailma näyttää vielä hienommalta, että nyt se näyttää niin kuin jo tosi upealta, mutta mä haluaisin siitä vielä (...) semmoisen niin kuin potenssin 10 tason noston."
+
+> "voisiko ne olla vaikka jotain varjoja ja valoja ja niin kuin, erinäköisiä niin kuin partikkeliheijastuksia (...) semmoiseksi niin kuin GTA 6."
+
+> "Joo, hyvä, mutta vielä niin kuin tyylikkäästi. (...) mikä on niin kuin musiikin mukaista, että mä en halua, että kaikki kimaltaa tai jotain, vaan että niiden täytyy nimenomaan olla siitä musiikista tulleita juttuja."
+
+Mitä tehtiin: valokuvattu taivas (Poly Haven, CC0), usva, tykkykuuset uudestaan, valokiila torven sävelille, filmikehitys. Kimallus poistettiin 14 otoksesta, joissa triangeli tai näppäys ei soi. Sokea katsoja arvioi aallon 2 ja pyysi kolme asiaa: teko ja seuraus samaan kuvaan (m06, m07b), juoksu lähemmäs ja ilo kasvoille (m16a, m16b), tyhjään kohtaan tapahtumia (kartta, poro harjalla, pyörä odottamassa).

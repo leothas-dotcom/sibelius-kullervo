@@ -55,6 +55,12 @@ Sama ääni on koko elokuvan ajan sama asia. Jos kuvassa tapahtuu jotain, mitä 
 | Urkupiste | Horisontti ja kamera pysyvät paikallaan. |
 | Tauko | Lumi seisoo ilmassa. Aika pysähtyy. |
 
+## Kuvan taso: pohja ja ele
+Pohja on kaunis ja rauhallinen, eikä se liiku itsestään. Tehoste tulee vain musiikista.
+- **Pohja:** valokuvattu taivas, jonka aurinko on kuvan valon suunnassa (`ilma.py`) · matala aurinko ja pitkät varjot · ohut usva, jossa valolla on tilaa · tykkylumi, joka on rosoista läheltäkin · filmikehitys (`filmi.py`: hehku, lämmin reunus, värit aaltoa kohti, hieno rae).
+- **Ele:** valokiila syttyy torven sävelellä · kiteet välähtävät vain triangelilla, ja näppäyksellä syttyy yksi · koko valo vaihtuu lautasella · lumi lentää iskulla · muualla mikään ei kimalla.
+- Kuvasuhde on 2:1.
+
 ## Käsikirjoitus
 Joka rivillä: ankkuri → mitä musiikissa → mitä kuvassa. Iso muutos musiikissa on iso muutos kuvassa.
 
@@ -165,9 +171,9 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 4. **Kone mittaa videosta, molempiin suuntiin** (`elokuva/perustelu.py`): näkyykö jokainen iso muutos musiikissa myös kuvassa, ja onko jokaiselle isolle muutokselle kuvassa syy musiikissa. Lisäksi `mittaa.py` (läpimenot, jalan liuku) ja `ajoitus.py`.
 5. **Katsoja.** Uusi agentti, joka ei ole nähnyt käsikirjoitusta, saa ruudut järjestyksessä. Hän kertoo, mitä tapahtui, mitä tunsi ja missä olisi lopettanut, ja antaa otoksille arvosanan 1–5. Vikalistaa ei pyydetä.
 6. **Kolme korjausta,** ne jotka muuttavat jaksoa eniten. Uusi versio jää vain, jos se voittaa vanhan sokkona rinnakkain. Enintään kaksi kierrosta.
-7. **Commit, push, video Nikolle, seuraava jakso.** Koko 12:54 ensin karkeana, sitten täysi koko ja hionta.
+7. **Filmikehitys** (`elokuva/filmi.py ruudut ulos`), sitten commit, push, video Nikolle, seuraava jakso. Koko 12:54 ensin karkeana, sitten täysi koko ja hionta.
 
 **Järjestys:** aalto 2 ja sauma ennen sitä → aalto 3 → aalto 4 (käyttää alun paikkoja) → aalto 5 uudella valolla ja lopulla → saumat 3 ja 4 → koko elokuva täydessä koossa.
 
 ## Kiitokset videon kuvaukseen
-Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Poro: "Low Poly: Reindeer - Anim Test", best3deu (CC BY 4.0, Sketchfab); sen liike: Quaternius, Ultimate Animated Animals (CC0). Puut, kivet ja pinnat: Poly Haven (CC0). Maasto (Koli ja Saana): Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).
+Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Poro: "Low Poly: Reindeer - Anim Test", best3deu (CC BY 4.0, Sketchfab); sen liike: Quaternius, Ultimate Animated Animals (CC0). Puut, kivet, pinnat ja taivaat (Belfast Sunset, Wasteland Clouds, Qwantani Moon Noon): Poly Haven (CC0). Maasto (Koli ja Saana): Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).

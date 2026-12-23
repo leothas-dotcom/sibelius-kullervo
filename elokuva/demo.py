@@ -9,6 +9,7 @@ import jarvi as J
 import liike as M
 import nayttamo as N
 import paikat as Q
+from otos import ISOT
 from otos import SYKE as _SYKE
 from otos import T, mh, tahti
 
@@ -16,8 +17,17 @@ S_ = M.pehmea
 SYKE = [q for q in _SYKE if T("syke_yksin") - .2 < q < T("syke", True) - 3.5]                            # bassojen näppäykset (analysis/iskut.py)
 VALI = (SYKE[-1] - SYKE[0]) / (len(SYKE) - 1)
 ASKEL = [SYKE[0] - VALI * k for k in range(14, 0, -1)] + SYKE + [SYKE[-1] + VALI * k for k in range(1, 60)]
-ISKUT = [672.78, 675.52, 676.45, 679.25, 680.19, 681.82, 683.53, 685.20]
-JULISTUS2 = [696.45, 698.63, 699.57, 700.36, 701.89, 704.35, 705.85, 707.42]
+def _isoja(a, b, vali=.6):
+    """Isot iskut hetkien a ja b välissä datasta (analysis/iskut.py), väliä vähintään vali."""
+    out = []
+    for t, w in ISOT:
+        if a <= t <= b and w >= .44 and (not out or t - out[-1] >= vali):
+            out.append(t)
+    return out
+
+
+ISKUT = [T("kooda"), T("kooda_kohotahti"), T("kooda_oktaavi"), T("kooda_patarumpu")] + _isoja(T("kooda_lasku") - .1, T("kooda_h_pohja") - 1.2, 1.2)[:4]
+JULISTUS2 = _isoja(T("kooda_2") - .15, T("F_duuri") - 1.3)
 KAVELY = "104_02"
 TAHDET = 3.0
 
@@ -425,7 +435,7 @@ def d09(o):
     w.node_tree.nodes["vihrea"].outputs[0].default_value = .055
     _lautoilla(o, [(o.t0 - 7, (0, 0), 1.3)], [(o.t0 - 1.2, 9)], 0, kauko=False)
     p = h.P["spine01"].mean(0)
-    b = [710.6, 711.85, 713.2, 714.4, 715.6, 716.8, 718.0]
+    b = list(np.linspace(T("F_huokaukset"), T("F_huokaukset", True) - 1.0, 7))                                    # huokaus seitsemän kertaa (opas)
     v = N.valo(o.s, tuple(p + [-1.4, 1.5, 1.6]), tuple(p), 90, 1.0, (.22, 1.0, .46))
     N.valo(o.s, tuple(p + [.5, -1.6, -.75]), tuple(p + [0, 0, .28]), 9, .8, (1.0, .84, .66))        # heijastus jäästä kasvoihin
     v2 = N.valo(o.s, tuple(p + [1.8, -1.6, 1.7]), tuple(p + [0, 0, .1]), 60, 1.4, (.80, .98, .86))
@@ -460,9 +470,9 @@ def d10(o):
     N.himmenna(o, o.t1 - 1.6, o.t1 - .1, 1, 0)
 
 
-LISTA = [("d01", 654.5, d01), ("d02", T("syke_yksin"), d02), ("d03", 666.65, d03), ("d04", T("kooda") - .60, d04), ("d05", T("kooda_oktaavi"), d05), ("d06", 680.15, d06),
-         ("d07", T("kooda_h_pohja"), d07), ("d07b", _huokaukset()[2] - .04, d07b), ("d08", T("kooda_2") - .08, d08), ("d08b", 701.85, d08b), ("d09", T("F_duuri"), d09), ("d10", T("loppuisku"), d10)]
-LOPPU = 725.4
+LISTA = [("d01", T("syke_viimeinen_aani"), d01), ("d02", T("syke_yksin"), d02), ("d03", T("syke", True) - 5.85, d03), ("d04", T("kooda") - .60, d04), ("d05", T("kooda_oktaavi"), d05), ("d06", T("kooda_lasku") - .05, d06),
+         ("d07", T("kooda_h_pohja"), d07), ("d07b", _huokaukset()[2] - .04, d07b), ("d08", T("kooda_2") - .08, d08), ("d08b", T("kooda_basso_laskee"), d08b), ("d09", T("F_duuri"), d09), ("d10", T("loppuisku"), d10)]
+LOPPU = T("sointu_1")
 
 
 def otokset():

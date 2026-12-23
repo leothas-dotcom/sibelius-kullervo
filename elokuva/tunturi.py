@@ -145,6 +145,16 @@ class Tokka:
         self.c = np.clip((har + (c - har) * .85) * np.array([.86, .76, .68]), 0, 1) ** 1.35        # maalattu väri luonnollisemmaksi
         self.sarvi = (self.V[0, :, 2] > 1.52) & (np.abs(self.V[0, :, 0]) > .03)
         self.naama = (self.V[0, :, 1] < -.44) & (self.V[0, :, 2] > .98)
+        q0 = self.V[0]                                                                          # oikean poron väritys: vaalea kaula ja perä, harmaanruskea selkä, tummat jalat ja naama
+        yy, zz = q0[:, 1], q0[:, 2]
+        def vyo(x, a, b, r): return S_(x, a - r, a + r) * (1 - S_(x, b - r, b + r))
+        kaula = vyo(yy, -.62, -.16, .10) * S_(zz, .62, .86) * (1 - self.naama)
+        pera = S_(yy, .52, .66) * S_(zz, .60, .74)
+        jalat = 1 - S_(zz, .36, .62)
+        kirk = self.c.mean(1, keepdims=True)
+        def sek(w, v): self.c[:] = self.c * (1 - w[:, None]) + np.array(v) * (.75 + .6 * kirk) * w[:, None]
+        sek(np.full(len(q0), .55), (.17, .135, .115)); sek(jalat * .8, (.075, .060, .052)); sek(kaula * .85, (.50, .46, .42)); sek(pera * .8, (.52, .49, .46)); sek(self.naama * .7, (.085, .066, .055))
+        self.V[..., 0] *= np.where(self.sarvi, 1, .88)                                            # malli on leveä: solakammaksi
         r = np.random.default_rng(siemen)
         self.p = [dict(x=x, y=y, a=a, k=k, s=s, savy=r.uniform(.62, 1.15)) for x, y, a, k, s in paikat]
         self.m, self.mk = self._aine("Poro", False), self._aine("Karva", True)
@@ -267,7 +277,7 @@ class Tokka:
         an = q["A"][min(getattr(self, "i", 0), len(q["A"]) - 1)]
         taka = np.array([-math.sin(an), math.cos(an), 0])                          # mallissa pää on -y:ssä: karva kallistuu +y:hyn, taaksepäin
         kau = np.clip((v[f[:, 0], 2] - v[:, 2].min()) / (1.1 * q["s"]), .25, 1) * np.where(self.naama[f[:, 0]], .22, 1)       # jaloissa ja naamassa lyhyt, kaulassa pitkä karva
-        L_ = (.045 * l * kau)[:, None] * q["s"]
+        L_ = (.030 * l * kau)[:, None] * q["s"]
         d = n * .75 + taka * .75 + np.array([0, 0, -.35]) + e
         d /= np.linalg.norm(d, axis=1, keepdims=True)
         X = np.stack([P - n * .004, P + (n * .45 + d * .55) * L_ * .33, P + (n * .25 + d * .8) * L_ * .68, P + d * L_ - np.array([0, 0, .15]) * L_], 1)
@@ -438,7 +448,7 @@ def kay(o, h, maa, askeleet, suunta, paikka, liike="104_02", askelia=4, kumara=.
 
 def puolet(jako=2):
     """Askelten hetket: jako 1 = tahti, 2 = puolinuotti, 4 = neljäsosa."""
-    return [tahti(1 + k / jako) for k in range(0, 260 * jako)]
+    return [tahti(1 + k / jako) for k in range(0, 375 * jako)]
 
 
 def valot(o, h, takaa=420, edesta=60, muut=()):

@@ -9,6 +9,7 @@ import demo as DE
 import hahmo as H
 import hanki as HK
 import huuru as HU
+import ilma as IL
 import jarvi as J
 import liike as M
 import metsa as ME
@@ -28,9 +29,10 @@ KUU = math.radians(52)
 
 def yo(o, kuu=.16, valotus=.9, tahdet=0.0, taivas=.75, usva=1 / 70.0):
     """Lumimyrskyn yö: ei horisonttia, vain hanki, joka hohtaa vähän, ja hänen lyhtynsä."""
-    ME.NYKY, o.valotus = o, valotus
+    ME.NYKY, o.valotus, ME.PILVEN_VALO, ME.PILVEN_VARI = o, valotus, .034, (.26, .38, .74)
     ME.USVA = ((.010 * taivas, .015 * taivas, .032 * taivas), usva)
-    J.taivas(koitto=((.20, .30, .60), .05), yo=(.013, .020, .046), teho=taivas, tahdet=tahdet)
+    IL.taivaskuva("kuu", KUU, .085 * taivas, (.70, .84, 1.12), katto=1.2, nakyva=1.5 if tahdet else 1.0)          # kuutaivas; myrskyssä se jää lumen taakse
+    IL.ilmaa(.010 if usva > 1 / 200 else .0025, vari=(.80, .90, 1.0), suunta=.45)                       # lyhdyn valo piirtyy keilaksi lumisateeseen
     a = N.valo(o.s, (0, 0, 50), (0, 0, 0), 1, 1, (.50, .66, 1.0), "Kuu")
     a.data.type, a.data.angle, a.data.energy = "SUN", math.radians(3), kuu
     a.rotation_euler = (math.radians(-52), 0, KUU)
@@ -44,7 +46,7 @@ def lyhty(o, h, p, teho=1.0, sammuu=None):
     lo.data.spot_size = math.radians(58)
     lo.visible_glossy = False
     k = lambda t: 1.0 if sammuu is None else (1.0 if t < sammuu - .02 else max(0.0, .28 * math.exp(-(t - sammuu) / .07)))
-    o.joka(lambda t, i: (setattr(lo.data, "energy", 900 * teho * k(t)), DE._saada(p.lasi, "teho", 32 * k(t))))
+    o.joka(lambda t, i: (setattr(lo.data, "energy", 430 * teho * k(t)), DE._saada(p.lasi, "teho", 32 * k(t))))
     X = h.P["root"]
     ha = DE.seuraa(o, h, (.1, .1, 2.9), (0, 0, 1.0), 14, .8, (1.0, .74, .46), "Hajavalo")                      # lumesta takaisin heijastuva valo hänen kasvoillaan
     ku = DE.seuraa(o, h, (2.2, -2.6, 3.4), (0, 0, 1.1), 44, 1.6, (.48, .64, 1.0), "Kuutamo")
@@ -159,12 +161,12 @@ def _taluttaa(o, tarkkuus, yl=1.45, kumara=.12, punainen=0.0, porot=((.9, -3.2),
 def _talutusvalot(o, h, to):
     ly = DE.seuraa(o, h, (.55, .55, .95), (.4, 7, .2), 0, .06, (1.0, .74, .42), "Lyhty")
     ly.data.type = "SPOT"
-    ly.data.spot_size, ly.data.spot_blend, ly.data.energy = math.radians(64), .8, 900
+    ly.data.spot_size, ly.data.spot_blend, ly.data.energy = math.radians(64), .9, 430
     ha = DE.seuraa(o, h, (.7, 1.5, .9), (0, 0, 1.5), 30, .5, (1.0, .72, .42), "Hajavalo")
     ku = DE.seuraa(o, h, (2.4, -2.8, 3.2), (0, 0, 1.2), 90, 1.4, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (ha, ku), h.osat)
     pv = DE.seuraa(o, h, (2.6, -4.0, 4.5), (0, -7, .8), 420, 3.0, (.48, .64, 1.0), "Porojen kuu")
-    pl = DE.seuraa(o, h, (.2, -.8, 2.2), (0, -6, .8), 120, 1.0, (1.0, .72, .42), "Porojen lyhty")
+    pl = DE.seuraa(o, h, (.2, -.8, 2.2), (0, -6, .8), 34, 1.0, (1.0, .72, .42), "Porojen lyhty")
     AL.vain(o, (pv, pl), TU.turkit(to))
     DE._ei_heijastu(o)
 
@@ -689,7 +691,7 @@ def kyykky(e, alas):
 def paiva(o, **k):
     """E-duuri: kaamos loppuu. Kulta ja valkoinen, haloilmiö auringon ympärillä."""
     ME.USVA = ((.62, .46, .30), 1 / 900.0)
-    return ME.valaistus(o, **{**dict(korkeus=13, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0), **k})
+    return ME.valaistus(o, taivasnimi="aamu", **{**dict(korkeus=13, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0), **k})
 
 
 def halo(o, kam, voima):
@@ -728,8 +730,7 @@ def y13(o):
     """E-DUURI: aurinko. Koko värimaailma vaihtuu yhdessä ruudussa. Tuhannet lumiset puut hänen allaan, haloilmiö taivaalla."""
     t = T("E_duuri")
     ME.USVA = ((.62, .46, .30), 1 / 1500.0)
-    maa, P = ME._laki(o, alue=(-420, 420, 26, 900), lisat=[(-13.5, 12, 11), (12.5, 10, 12), (-9.5, 19, 9), (16, 17, 11)], korkeus=12, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0)
-    bpy.data.objects["Aurinko"].rotation_euler[2] = HALO_SUUNTA
+    maa, P = ME._laki(o, taivasnimi="aamu", kulma=HALO_SUUNTA, alue=(-420, 420, 26, 900), lisat=[(-13.5, 12, 11), (12.5, 10, 12), (-9.5, 19, 9), (16, 17, 11)], korkeus=12, aurinko=13.0, vari=(1.0, .70, .42), koitto=((1.0, .56, .26), 2.6), teho=3.6, valotus=.75, tahdet=0)
     ME.ei_pudotusta(o, maa, P)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = ME.seisoo(o, h, maa, math.pi, (0, 0), a=3.0, nop=.5, rauha=.6)
@@ -745,7 +746,7 @@ def y13(o):
         a = S_(q, t - .3, o.t1 + .3)
         return np.array([1.2 - .9 * a, -4.6 - 2.6 * a, 1.0 + 2.2 * a]), np.array([.4, 60, 6.5 - 2.6 * a]), 25
     halo(o, kam, lambda q: 1.0)
-    ME.Kiteet(o, (0, 5, 3.4), (10, 12, 4.4), n=6000, koko=.0024, putoa=.10, tuuli=(-.1, 0), valke=lambda q: .9 * S_(q, t, t + .3))
+    ME.Kiteet(o, (0, 5, 3.4), (10, 12, 4.4), n=6000, koko=.0024, putoa=.10, tuuli=(-.1, 0))
     o.joka(lambda q, i: setattr(o.s.view_settings, "exposure", o.valotus + 2.4 * math.exp(-max(q - t, 0) / .5)))
     o.kamera(kam, None, keinu=.3)
 
@@ -819,7 +820,7 @@ def y14(o):
     DE._ei_heijastu(o)
     k = o.sile(h.P["head"], 1.4)
     Syttyvat(o, pz, c + [0, .5, .15], (1.35, 1.2, .62))
-    ME.Kiteet(o, c + [0, 1.4, .3], (3.2, 4.0, 2.2), n=2600, koko=.0017, putoa=.10, tuuli=(.03, 0), valke=lambda t: .35)
+    ME.Kiteet(o, c + [0, 1.4, .3], (3.2, 4.0, 2.2), n=2600, koko=.0017, putoa=.10, tuuli=(.03, 0))
     o.kamera(lambda t, i: (k[min(i, len(k) - 1)] + np.array([.30 - .30 * S_(t, o.t0, o.t1), -2.35 + .45 * S_(t, o.t0, o.t1), -.02]), k[min(i, len(k) - 1)] + np.array([0, 0, .03]), 46), 2.6, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([0, -.09, .04]), keinu=.2)
 
 
@@ -838,7 +839,7 @@ def y15(o):
     ME.valaise(o, h, 560, 50)
     TU.tokan_valo(o, to, (-4, -5, 4), (1.5, 4, .8), 420)
     Syttyvat(o, pizzit(o), (0, 2, 2.0), (3.2, 3.5, 1.4), koko=.014)
-    ME.Kiteet(o, (0, 2, 2), (5, 6, 2.6), n=2600, putoa=.10, tuuli=(.03, 0), valke=lambda t: .4)
+    ME.Kiteet(o, (0, 2, 2), (5, 6, 2.6), n=2600, putoa=.10, tuuli=(.03, 0))
     o.kamera(lambda t, i: (np.array([-1.7 + .3 * S_(t, o.t0, o.t1), -4.9 + .5 * S_(t, o.t0, o.t1), 1.45]), np.array([.35, 3, 1.35]), 33), 5.6, lambda t, i: np.array([.4, 2.0, 1.1]), keinu=.25)
 
 
@@ -889,7 +890,7 @@ def y16(o):
     b = DE.seuraa(o, h, (-2.6, -2.6, 2.8), (0, 0, 1.2), 160, 1.6, (.70, .82, 1.0), "Reuna")
     AL.vain(o, (a, b), h.osat)
     TU.tokan_valo(o, to, (4, 6, 4), (2, 0, .8), 420)
-    ME.Kiteet(o, (0, 0, 2), (5, 6, 2.6), n=1800, putoa=.10, tuuli=(.03, 0), valke=lambda t: .25 * (1 - S_(t, o.t0, o.t1)))
+    ME.Kiteet(o, (0, 0, 2), (5, 6, 2.6), n=1800, putoa=.10, tuuli=(.03, 0))
     o.kamera(lambda t, i: (np.array([.75 - .35 * S_(t, o.t0, o.t1), 3.3 - .5 * S_(t, o.t0, o.t1), 1.48]), np.array([-.05, 0, 1.38]), 36), 2.8, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 
 

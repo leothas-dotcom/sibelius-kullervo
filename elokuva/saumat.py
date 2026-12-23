@@ -203,10 +203,10 @@ def s02(o):
     y = lambda t: float(np.interp(t, [o.t0 - 9, o.t0, o.t1], [-4100, -1750, 1500]))
     rata = lambda t: np.array([-420 + 260 * math.sin(y(t) / 900.0) + 120 * math.sin(y(t) / 330.0), y(t)])
     helmet = [tahti(n + j / 8) for n in range(47, 66) for j in range(8)]
-    o.joka(lambda t, i: (k.aseta(1 - .92 * portaat(t, lasku, .8) - .08 * portaat(t, nousu, .45), portaat(t, nousu, .45)), DE._saada(k.m, "teho", 2.0 + 5.0 * math.exp(-max(t - ak, 0) / .45) * (t >= ak - .02) + 2.0 * S_(t, ty, o.t1)))[0])
+    o.joka(lambda t, i: (k.aseta(1 - .58 * portaat(t, lasku, .8) - .42 * portaat(t, nousu, .45), portaat(t, nousu, .45)), DE._saada(k.m, "teho", 2.0 + 5.0 * math.exp(-max(t - ak, 0) / .45) * (t >= ak - .02) + 2.0 * S_(t, ty, o.t1)))[0])
     Reitti(o, k, rata, helmet)
     u = np.array([0, .25, .55, .80, .93, 1.0])
-    d, z = np.log([900, 1500, 1750, 1500, 700, 90]), np.array([260, 620, 760, 640, 330, 35])
+    d, z = np.log([800, 1150, 1300, 1400, 700, 90]), np.array([240, 430, 520, 600, 330, 35])
     sx = np.array([-300, -420, 200, 420, 150, 12])
 
     def kam(t, i):

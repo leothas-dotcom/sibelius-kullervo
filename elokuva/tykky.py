@@ -18,27 +18,37 @@ def paakut(siemen):
     lev, taipuu, ta = r.uniform(1.25, 1.75), r.uniform(.1, .9), r.uniform(0, 6.28)
     P, S, A = [], [], []
     keski = lambda z: np.array([math.cos(ta), math.sin(ta)]) * taipuu * (z / KORKEUS) ** 4
-    z = .35
-    while z < KORKEUS - .5:
+    z = .30
+    while z < KORKEUS - .45:                                                                # oksakiehkurat: jokainen oksa painuu, ja sen päällä on litteä lumityyny, joka murenee kärkeä kohti
         u = z / KORKEUS
-        L = lev * (1 - u) ** .72 * r.uniform(.82, 1.12) + .16
-        n = max(4, int(round(4 + 5 * (1 - u))))
+        L = lev * (1 - u) ** .74 * r.uniform(.78, 1.12) + .15
+        n = max(5, int(round(5 + 6 * (1 - u))))
         a0 = r.uniform(0, 6.28)
         for k in range(n):
-            a = a0 + 2 * math.pi * k / n + r.normal(0, .16)
-            l = L * r.uniform(.62, 1.15)
-            if r.random() < .10:                                                            # paikoin oksa on pudottanut lumensa: tumma kolo
+            a = a0 + 2 * math.pi * k / n + r.normal(0, .18)
+            l = L * r.uniform(.55, 1.18)
+            if r.random() < .13:                                                            # paikoin oksa on pudottanut lumensa: tumma kolo, josta havut näkyvät
                 continue
-            m = max(2, int(l / .30))
+            m = max(3, int(l / .15))
+            pai = r.uniform(.45, .80) * (1 - .35 * u)
             for j in range(m):
-                q = (j + .6) / m
+                q = (j + .5) / m
                 d = l * q
                 c = keski(z)
-                P.append([c[0] + math.cos(a) * d, c[1] + math.sin(a) * d, z + .10 - .55 * d * (.35 + q * .8) * (1 - .35 * u)])
-                w = (.17 + .19 * (1 - u)) * (1.15 - .45 * q) * r.uniform(.8, 1.25)
-                S.append([w * 1.35, w * r.uniform(.85, 1.15), w * r.uniform(.62, .85)])
-                A.append(a)
-        z += (.36 + .16 * (1 - u)) * r.uniform(.85, 1.15)
+                zz = z + .12 - pai * d * (.30 + q * .75)
+                w = (.115 + .125 * (1 - u)) * (1.18 - .62 * q) * r.uniform(.72, 1.25)
+                si = r.normal(0, .055 + .07 * q, 2) * (1 + (1 - u))
+                P.append([c[0] + math.cos(a) * d - math.sin(a) * si[0], c[1] + math.sin(a) * d + math.cos(a) * si[0], zz + si[1] * .5])
+                S.append([w * r.uniform(1.0, 1.5), w * r.uniform(.8, 1.2), w * r.uniform(.42, .72)])
+                A.append(a + r.normal(0, .3))
+                if r.random() < .30:                                                        # tyynyn alta roikkuva kokkare
+                    v = w * r.uniform(.45, .8)
+                    P.append([P[-1][0] + r.normal(0, .05), P[-1][1] + r.normal(0, .05), zz - w * r.uniform(.5, 1.1)]); S.append([v, v * .9, v * r.uniform(.9, 1.5)]); A.append(a)
+        z += (.27 + .11 * (1 - u)) * r.uniform(.85, 1.15)
+    for q in np.linspace(.1, .9, 26):                                                       # runko sitoo tyynyt yhteen
+        c = keski(q * KORKEUS)
+        w = .20 + .42 * (1 - q)
+        P.append([c[0], c[1], q * KORKEUS]); S.append([w, w, .30]); A.append(0.0)
     for q in np.linspace(0, 1, 12):                                                         # latva: kapea, vähän kumartunut lumikynttilä
         zz = KORKEUS - 1.1 + 1.1 * q
         c = keski(zz)
@@ -50,7 +60,7 @@ def paakut(siemen):
     return np.array(P), np.array(S), np.array(A)
 
 
-def sulata(P, S, A, vokseli=.055):
+def sulata(P, S, A, vokseli=.040):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
     b = bpy.context.object
@@ -66,8 +76,8 @@ def sulata(P, S, A, vokseli=.055):
     bpy.context.scene.collection.objects.link(ob)
     bpy.context.view_layer.objects.active = ob
     m = ob.modifiers.new("r", "REMESH"); m.mode, m.voxel_size, m.use_smooth_shade = "VOXEL", vokseli, True
-    m = ob.modifiers.new("s", "SMOOTH"); m.factor, m.iterations = .5, 5
-    for koko, voima, d in ((.45, .10, 2), (.13, .040, 2)):
+    m = ob.modifiers.new("s", "SMOOTH"); m.factor, m.iterations = .5, 3
+    for koko, voima, d in ((.50, .11, 2), (.17, .075, 2), (.065, .030, 1)):
         t = bpy.data.textures.new("t", "CLOUDS"); t.noise_scale, t.noise_depth = koko, d
         m = ob.modifiers.new("d", "DISPLACE"); m.texture, m.strength, m.mid_level, m.texture_coords = t, voima, .5, "LOCAL"
     e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
