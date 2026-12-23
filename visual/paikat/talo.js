@@ -372,7 +372,7 @@ function syke(t) {
   const a = aika('syke'), SP = (aika('kooda') - a) / 73, loppu = aika('kooda') - 0.3, ys = aika('syke_yksin'), n = Math.floor((t - a) / SP), tn = a + n * SP, d = t - tn;
   if (n < 0 || tn > loppu - 0.5 || t > loppu) return 0;
   const koko = tn < ys ? 1 : 1 - (tn - ys) / (loppu - ys);
-  return koko * (d < 0.08 ? smooth(0, 0.08, d) : Math.exp(-(d - 0.08) / 0.16));
+  return koko * (d < 0.08 ? smooth(0, 0.08, d) : Math.exp(-(d - 0.08) / 0.28));   /* hitaampi palautus: nytkähdys ehtii näkyä */
 }
 // yksi ruutu keskiyön raitilta: ovi auki, valo kadulla
 const yo = (S, tr, n) => raitti(S, tr, { ovi: 1, oviValo: 1, raja: 1290, lahilumi: n.cam.z < 1.6, savy: 0.26 + 0.18 * (n.punainen || 0) + 0.5 * (n.vihrea || 0), ...n });
@@ -525,7 +525,7 @@ const o16D = (S, t, tr, o) => {
   if (hu > 0) a = sekoitaAsento(a, { ...UHMA, istuinLaji: 'ei', ikE: [0, 0, 0, 0], ikT: [0, 0, 0, 0] }, hu);
   if (ny > 0) a = TOIMINNOT.nyrkit(ny, { pohja: a, korkeus: 0 });
   a.ilme = sekoita(sekoita(ILMEET.suru, ILMEET.uupumus, smooth(ask, ask + 2, tr)), { ...ILMEET.raivo, huuto: 1, luomiAukko: 0.6, suuAukko: 0.95, leukaAlas: 0.75, suuLeveys: 0.35 }, hu);
-  const cam = tr < h2 - 0.05 ? rKam([[o.t0, 3.4, 1008, 762], [h2, 4.4, 1003, 752]], tr) : tr < ask - 0.2 ? { z: 1.15, x: 960, y: 545 } : tr < bl ? { z: 3.4, x: 945, y: 775 } : rKam([[bl, 1.3, 880, 600], [F, 1.3, 760, 600]], tr);
+  const cam = tr < h2 + 0.9 ? rKam([[o.t0, 3.4, 1008, 762], [h2, 4.4, 1003, 752], [h2 + 0.9, 4.7, 1003, 748]], tr) :   /* huuto alkaa puolikuvassa, laaja vasta 0,9 s iskun jälkeen */ tr < ask - 0.2 ? { z: 1.15, x: 960, y: 545 } : tr < bl ? { z: 3.4, x: 945, y: 775 } : rKam([[bl, 1.3, 880, 600], [F, 1.3, 760, 600]], tr);
   // varjo pitenee ja haalenee jokaisella viidellä raketilla
   const vj = [bl, S.cue('aksentti_A_067').aika, bl + 4.1, S.cue('aksentti_A_068').aika, S.cue('aksentti_A_069').aika].reduce((s, q) => s + smooth(q, q + 0.4, tr), 0);
   return ry(S, tr, { x: k.x, y: k.y, suunta: k.suunta, a, huuto: hu, hoyry: 1, heitto: [0.5 + 0.42 * vj, 0.1 + 0.025 * vj], varjoAlfa: tr < bl ? undefined : 0.75 - 0.11 * vj, cam });

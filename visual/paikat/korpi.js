@@ -343,7 +343,7 @@ const seisonta = () => ({ ...ASENNOT.seisoo, istuinLaji: 'ei', s1: 7, s2: 8, vE:
 const kalloValo = (v) => ({ p: [KXC - 0.1, KY + 0.35, ZS - 0.55], v: ker(LV, 1.25 * v), r: 0.75 });
 
 // keilan ja pään tärinä (m kallon kohdalla): nopea ja pieni
-const tarina = (t, k) => [0.030 * k * Math.sin(t * 2 * PI * 4.7 + 1.1), 0.060 * k * Math.sin(t * 2 * PI * 6.3)];
+const tarina = (t, k) => [0.07 * k * Math.sin(t * 2 * PI * 4.7 + 1.1), 0.16 * k * Math.sin(t * 2 * PI * 6.3)];   /* suurempi: tärinän pitää näkyä kallolla */
 
 // lyhyet tiheät huurupuuskat: erottuvat suun edessä myös lampun kajoa vasten
 const puuskat = (suu, su, t, t0) => { const out = []; for (let i = Math.max(0, Math.floor((t - t0) / 0.45) - 2); i <= (t - t0) / 0.45; i++) for (let j = 0; j < 5; j++) { const d = t - t0 - i * 0.45 - j * 0.04; if (d < 0 || d > 0.7) continue; const u = d / 0.7, a = 0.34 * Math.min(1, d / 0.05) * (1 - u) ** 1.3;
@@ -356,7 +356,7 @@ const o7C = (S, t, tr, o) => {
   const u = tr - o.t0, ph = XSEIS / I.KAVELY_M, m = smoother(0.0, 0.55, u), ny = smoother(0.35, 1.35, u), lahi = t - o.t0 >= 1.7;
   const a = sekoitaAsento(sekoitaAsento(kav(ph), seisonta(), m), nyrkit(), ny);
   const tar = tarina(t, smooth(o.t0 + 0.1, o.t0 + 0.5, t));
-  a.paa = (a.paa || 0) - 2 + 55 * tarina(tr, 1)[1]; a.ilme = sekoita(ILMEET.ihmetys, ILMEET.uhma, ny * 0.55); a.ilme.luomiAukko = 1; a.ilme.katseY = 0; a.ilme.katseX = 0;
+  a.paa = (a.paa || 0) - 2 + 26 * tarina(tr, 1)[1]; a.ilme = sekoita(ILMEET.ihmetys, ILMEET.uhma, ny * 0.55); a.ilme.luomiAukko = 1; a.ilme.katseY = 0; a.ilme.katseX = 0;
   const k = kullervo(lahi ? 'korpiCl' : 'korpiC', tr, { x: XSEIS, y: -0.015, z: 0, asento: a, suunta: 1, lamppu: 1, kuura: 0.16, omavalo: 0.27, iso: lahi ? { k: 2.2, x: 0.1, y: 1.45 } : undefined });
   const s = smoother(o.t0 + 0.3, o.t0 + 1.7, t), q = smooth(o.t0 + 1.7, o.t0 + 3.9, t);
   const kam = lahi ? { x: XSEIS + lerp(0.30, 0.24, q), y: 1.56, z: lerp(-1.25, -1.02, q), f: 0.37, sy: 0.0, kohd: lerp(1.25, 1.02, q), aukko: 7 }
