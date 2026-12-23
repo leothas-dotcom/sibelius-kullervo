@@ -167,7 +167,7 @@ const kortti = teeKortti({
   kamera: () => ({ x: NYT.cam.x, y: NYT.cam.y, zoom: NYT.cam.z, kehys: 0 }),
   piirra: (K, t) => {
     const n = NYT, ovi_ = n.ovi || 0, T = {
-      takapuut: 0, rinnetalot: 0, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, talot: R_TALOT, valosarja: { T4: n.sarja === undefined ? 1 : null }, ikkunat: { Wk: { pala: 1 } }, liekki: t, savu: 0.3 * t, tuuli: 0.3,
+      takapuut: 0, rinnetalot: 0, langat: 0, kynttilat: 0, lippu: 0, luukku: false, polkujaljet: 0, talot: R_TALOT, valosarja: { T4: n.sarja === undefined ? 1 : null }, ikkunat: { Wk: { pala: 1 } }, liekki: t, savu: 0.3 * t, tuuli: 0.3,
       lumisade: { t, tuuli: 0.3 }, ovet: { T4: ovi_ }, oviValo: { T4: n.kiila ? 0 : n.oviValo || 0 }, oviHeilu: { T4: n.heilu || 0 }, raystas: n.raystas || [],
       punainen: n.punainen || 0, vihrea: n.vihrea || 0,
       oviVino: { T4: n.vino ?? smooth(0.2, 0.9, ovi_) }, yo: n.yo ?? 1, etupenkka: 0, irtolumi: 1, pehmeaValo: 1, pieniHoyry: 1, jalkaKoko: 0.62,
@@ -353,7 +353,7 @@ const kaannos = (u, a, b) => ({ suunta: u < 0.5 ? a : b, kaanto: u < 0.5 ? lerp(
 function efektitB(K, t, n) {
   const hiutale = (c, x, y, r, a) => { c.fillStyle = `rgba(236,244,255,${clamp(a, 0, 1)})`; c.beginPath(); c.arc(x, y, r, 0, 2 * PI); c.fill(); };
   // oviaukon valokiila portailla: leveys = oven rako
-  if (n.kiila) K.taso(0.99835, (c) => { const [e, a] = n.kiila, x1 = 1417, w = Math.max(2.5, x1 - e), cx = x1 - w / 2, g = c.createLinearGradient(0, Y_OVI, 0, Y_OVI + 120); g.addColorStop(0, `rgba(255,206,122,${0.62 * a})`); g.addColorStop(0.55, `rgba(255,196,104,${0.36 * a})`); g.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(cx - w / 2, Y_OVI - 2); c.lineTo(cx + w / 2, Y_OVI - 2); c.lineTo(cx + w * 1.25, Y_OVI + 120); c.lineTo(cx - w * 1.25, Y_OVI + 120); c.closePath(); c.fill(); });
+  if (n.kiila) K.taso(0.99835, (c) => { const [e, a] = n.kiila, x1 = 1417, w = Math.max(2.5, x1 - e), cx = x1 - w / 2, PL = 22 + 98 * Math.min(1, Math.max(0, (w - 4) / 40)) /* kapea rako: valo vain ylimmälle portaalle */, g = c.createLinearGradient(0, Y_OVI, 0, Y_OVI + PL); g.addColorStop(0, `rgba(255,206,122,${0.62 * a})`); g.addColorStop(0.55, `rgba(255,196,104,${0.36 * a})`); g.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(cx - w / 2, Y_OVI - 2); c.lineTo(cx + w / 2, Y_OVI - 2); c.lineTo(cx + w * 1.25, Y_OVI + PL); c.lineTo(cx - w * 1.25, Y_OVI + PL); c.closePath(); c.fill(); });
   K.taso(R_D.hahmo - 0.0008, (c) => {
     // hieno lumipöly leijuu oviaukon valossa (tummempi sävy, jotta erottuu keltaista vasten)
     if (n.poly > 0.01) for (let i = 0; i < 90; i++) { const u = (t * (0.035 + 0.03 * hash1(i)) + hash1(i * 3)) % 1, x = 1384 + 31 * hash1(i * 5) + 4 * Math.sin(t * 0.9 + i), y = 645 + 150 * u + 2 * Math.sin(t * 2 + i * 3); hiutale(c, x, y, 0.45 + 0.75 * hash1(i * 7), n.poly * (0.65 + 0.35 * Math.sin(t * 3 + i))); }
@@ -534,7 +534,7 @@ const o16E = (S, t, tr, o) => {
   const F = aika('F_duuri'), Fh = aika('F_huokaukset'), li = aika('loppuisku'), ta = aika('suuri_tauko'), ylos = sm(F + 0.4, F + 1.6, tr), ov = sm(ta + 1.2, ta + 2.6, tr), ny = sm(li, li + 0.1, tr) * Math.exp(-Math.max(0, tr - li) / 0.4);
   const k = kulkija(S, tr, { paa: lerp(lerp(14, -16, ylos), 2, ov), kaula: lerp(lerp(16, -2, ylos), 8, ov), s2: 8, olat: -0.12 + 0.3 * ny, kE: 2.2, kT: 2.2 });
   k.a.ilme = { ...sekoita(ILMEET.uupumus, ILMEET.orpo, ylos), katseY: lerp(-0.25, 0.1, ov) };
-  const cam = tr < Fh - 0.4 ? rKam([[F, 1.35, 720, 590], [Fh - 0.4, 1.42, 700, 595]], tr) : tr < li - 0.4 ? { z: 1.8 + 0.008 * (tr - Fh), x: 735, y: 530 } : rKam([[li - 0.4, 1.05, 940, 545], [ta + 1.5, 1.05, 940, 548], [ta + 4.6, 1.3, 880, 630]], tr);
+  const cam = tr < Fh - 0.4 ? rKam([[F, 1.35, 720, 590], [Fh - 0.4, 1.42, 700, 595]], tr) : tr < li - 0.4 ? { z: 1.5 + 0.006 * (tr - Fh), x: 760, y: 560 } : rKam([[li - 0.4, 1.05, 940, 545], [ta + 1.5, 1.05, 940, 548], [ta + 4.6, 1.3, 880, 630]], tr);
   const R = taivas16(S, tr);
   return ry(S, tr, { x: k.x, y: k.y, suunta: k.suunta, a: k.a, ...R, savut: R.savut * (1 - 0.3 * smooth(ta, ta + 5, tr)), puuskat: [0, 1, 2, 3, 4, 5, 6].map((i) => [tr - Fh - 1.2 * i, 1.7]), cam });
 };

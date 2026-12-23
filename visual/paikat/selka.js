@@ -23,7 +23,7 @@ function reunavalo(c, lahde, w, h, dx, dy, vari, alfa) {
   c.save(); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = alfa; c.drawImage(o, 0, 0); c.restore();
 }
 const paalle = (o) => (c, HK) => { const t = new OffscreenCanvas(HK.w, HK.h); t.getContext('2d').drawImage(c.canvas, 0, 0); reunavalo(c, t, HK.w, HK.h, -7, -6, '#BFD6FF', 0.6); if (o.kulta > 0.02) { reunavalo(c, t, HK.w, HK.h, o.kultaDx ?? 14, -6, '#FFB040', o.kulta); } };
-const hahmo = (nimi, tr, o) => { const kulta = Math.round((o.kulta ?? 0) * 20) / 20; return kullervo(nimi, tr, { y: -0.015, z: 0, suunta: 1, omavalo: 0.22, til: 0.45, ...o, paalle: paalle({ kulta, kultaDx: o.kultaDx }), avain: kulta }); };
+const hahmo = (nimi, tr, o) => { const kulta = Math.round((o.kulta ?? 0) * 20) / 20; return kullervo(nimi, tr, { y: -0.015, z: 0, suunta: 1, omavalo: 0.22, til: 0.45, lamppu: 0.001, ...o, paalle: paalle({ kulta, kultaDx: o.kultaDx }), avain: kulta }); };
 
 // juoksusyklin vaihe kuljetusta matkasta: puolisykli = 1,0 m, josta tukivaihe 0,504 m (jalka paikallaan maassa) ja loput lentoa
 const ASKEL = 1.0, TUKI = 0.504;
