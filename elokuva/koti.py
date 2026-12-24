@@ -328,7 +328,7 @@ def p07b(o):
     ko = Koti(o, metsa=False, jarvi=False)
     h = mies(o, 2)
     vi, ni = ko.ta.kohdat["viivat"], ko.ta.kohdat["nimi"]
-    e = ME.seisoo(o, h, ko.maa, 1.96, (-.30, -.40), a=1.4, nop=.3, rauha=.7, syv=0.0)
+    e = ME.seisoo(o, h, ko.maa, 1.96, (-.10, -.40), a=1.4, nop=.3, rauha=.7, syv=0.0)
     ylin = np.array([TA.PIELI_X, TA.PIELI_Y, LAT + 1.03])
     tk = T("laulu_c")
     w = S_(o.t, o.t0 - .6, o.t0 + .8)
@@ -350,9 +350,9 @@ def pielella(e, p, z, w, x=None):
     e.kasi(p, koh, w, kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.95, .30, -.10]), np.array([.05, .05, -1.0])), akselilla=True)
 
 
-def avain(o, h, p="R", siirto=(0, 0, 0)):
-    """Vanha rautainen avain kämmenellä: liikkuu käden mukana."""
-    m = N.aine("Vanha avain", (.17, .125, .085), .42, .9)
+def avain(o, h, p="R", siirto=(0, 0, 0), kiinni=lambda t: 0.0):
+    """Vanha rautainen avain kämmenellä: liikkuu käden mukana. kiinni(t) 0..1: sormien sulkeutuessa avain painuu kämmeneen ja jää niiden alle."""
+    m = N.aine("Vanha avain", (.30, .225, .15), .36, .9)
     a = np.linspace(0, 2 * PI, 20)
     osat = [PY.Q.putki("avaimen rengas", [(.0, .013 * math.cos(q), .013 * math.sin(q)) for q in a], .0026, m, 10),
             PY.Q.putki("avaimen varsi", [(0, -.013, 0), (0, -.030, 0), (0, -.066, 0)], [.0030, .0034, .0026], m, 12),
@@ -372,8 +372,10 @@ def avain(o, h, p="R", siirto=(0, 0, 0)):
         siv /= np.linalg.norm(siv)
         nor = np.cross(siv, pit) * (1 if p == "R" else -1)                               # kämmenestä ulos
         nor = nor if nor[2] > -2 else -nor
-        c = W[j] * .30 + (P1[j] + P2[j]) / 2 * .70 + nor * .020 + pit * siirto[0] + siv * siirto[1] + nor * siirto[2]
+        c = W[j] * .30 + (P1[j] + P2[j]) / 2 * .70 + nor * (.020 - .013 * min(1.0, float(kiinni(t)) * 1.6)) + pit * siirto[0] + siv * siirto[1] + nor * siirto[2]
         R = np.column_stack([nor, -(siv * .82 + pit * .57), np.cross(nor, -(siv * .82 + pit * .57))])
+        for q in osat:
+            q.hide_render = float(kiinni(t)) > .62
         ju.matrix_world = Matrix([[*R[k], c[k]] for k in range(3)] + [[0, 0, 0, 1]])
     o.joka(f)
     return ju
@@ -390,7 +392,7 @@ def p07c(o):
     e.katso(koh, .9)
     ts = o.t1 - .9
     DE.nayttele(o, h, e, (lambda t: .16 + .78 * float(S_(t, ts, ts + .7)), .3), kangas=False)
-    avain(o, h, "L")
+    avain(o, h, "L", kiinni=lambda t: float(S_(t, ts, ts + .7)))
     valaise(o, h, 5, 14)
     t = N.valo(o.s, (1.1, -1.7, LAT + 1.9), tuple(pl), 11, .30, (1.0, .74, .48), "Avaimen valo")
     t.visible_glossy = False
@@ -654,6 +656,8 @@ def p13(o):
     valaise(o, h, 1, 90)
     p = ko.ta.kohdat["rasta"]
     tl = T("syke_linja")
+    Lahipisara(o, (1.24, -1.84, 0), 2.80, 1.50, SYKE, lambda t: 1.0, r=.0062)
+    p = np.array([1.24, -1.84, 1.60])
     w = lambda t: float(S_(t, tl - .4, tl + 1.0))
     k = np.array([2.15, -4.0, 1.55])
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - 5.0 * (1 - float(S_(t, o.t0 - .3, o.t0 + 1.8)))))
@@ -663,7 +667,7 @@ def p13(o):
 def p14(o):
     """Dis ja D vuorotellen: hänen päälakensa on pojan mittaviivojen kohdalla, nimi juuri yläpuolella. Sormi kulkee kahden viivan väliä sävelten mukana. Juoksulla hän nousee, ja käsi hakee seuraavaa viivaa: puu on tyhjää."""
     le = T("syke_leimahdus")
-    ko = Koti(o, metsa=False, jarvi=False, kuu=.75)
+    ko = Koti(o, metsa=False, jarvi=False, kuu=1.15)
     h = mies(o, 2)
     v1, v2 = LAT + 1.03, LAT + .97
     dis = [T("syke_huokaus") - 1.8, T("syke_huokaus") + 1.5, T("syke_huokaus") + 3.0, T("syke_huokaus") + 7.4, T("syke_huokaus") + 9.0]
@@ -686,9 +690,10 @@ def p14(o):
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .6 + .3 * S_(t, le + 1.2, o.t1), "hellyys": .3})
     HU.Huuru(o, h, vali=2.6, voima=1.2)
     valaise(o, h, 1, 60)
-    t_ = N.valo(o.s, (-1.6, -2.6, LAT + 2.0), (TA.PIELI_X, 0, LAT + 1.1), 34, .8, (.52, .68, 1.0), "Kuu pieleen")
+    t_ = N.valo(o.s, (-1.6, -2.6, LAT + 2.0), (TA.PIELI_X, 0, LAT + 1.1), 85, .8, (.52, .68, 1.0), "Kuu pieleen")
     t_.visible_glossy = False
     c = np.array([.33, -.10, LAT + 1.02])
+    Lahipisara(o, (.02, -1.10, 0), 2.80, LAT + 1.05, SYKE, lambda t: .8, r=.0042)       # sama syke jatkuu etualalla
     o.kamera(lambda t, i: (c + np.array([-.12, -1.72, .06]), c + np.array([0, 0, .03]), 40), 3.5, lambda t, i: np.array([TA.PIELI_X - .1, -.12, LAT + 1.0]), keinu=.15)
 
 
@@ -843,7 +848,7 @@ def k05(o):
     tm = T("kooda_basso_laskee") - 1.4 if len(het) < 3 else het[-1]
     ko = Koti(o, metsa=False, jarvi=False, iskut=iskut_oveen() + [(q, (.24 + .03 * j, 1.30 + .08 * j), .22) for j, q in enumerate(het)], railon_valo=railon_valo, murtuu=tm, kuu=.5)
     h = mies(o, 2)
-    e = ME.seisoo(o, h, ko.maa, 1.96, (-.30, -.40), a=2.0, nop=.3, rauha=.6, syv=0.0)
+    e = ME.seisoo(o, h, ko.maa, 1.96, (-.10, -.40), a=2.0, nop=.3, rauha=.6, syv=0.0)
     pielella(e, "L", LAT + .98, S_(o.t, tm + .55, tm + 1.15), x=TA.PIELI_X + .02)
     DE.nayttele(o, h, e, (.12, .4), kangas=False)
     a = DE.seuraa(o, h, (1.8, -1.8, 2.2), (0, 0, 1.2), 40, 1.0, (.50, .66, 1.0), "Kuutamo")
@@ -968,7 +973,7 @@ def k07(o):
     kasi = keho((.38, -3.26, .90))
     e.kasi("L", np.tile(kasi, (e.n, 1)), ny, kyynar=np.array([.3, -.8, .3]))
     ka = keho((.60, -5.0, .1))
-    e.katso(np.tile(ka, (e.n, 1)), .85 * (1 - S_(o.t, tk - .2, tk + .2)))
+    e.katso(np.tile(ka, (e.n, 1)), .45 * (1 - S_(o.t, tk - .2, tk + .2)))
     DE.nayttele(o, h, e, (lambda t: .30 - .16 * float(S_(t, hu[2], hu[3])) + .80 * float(S_(t, tk - .3, tk + .1)), .35), kangas=False)
     # toinen kynnyksellä: kamera ei näe häntä, vain hänen varjonsa
     h2 = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
@@ -1076,15 +1081,20 @@ def k11(o):
     h = mies(o, 2)
     e = ME.seisoo(o, h, ko.maa, .10, (-1.1, -12.4), a=2.2, nop=.15, rauha=.9, syv=0.0)
     P0 = e.P()
-    koh = P0["wrist.R"] * 0 + P0["upperarm01.R"] + np.array([.10, -.20, .33])
-    e.kasi("R", koh, S_(o.t, o.t0 + .8, n1 - .1), kyynar=np.array([-.5, -.85, -.1]), kammen=(np.array([.82, .22, .52]), np.array([-.10, 1.0, .12])), akselilla=True)
+    koh = P0["upperarm01.R"] + np.array([.155, -.045, .335])
+    e.kasi("R", koh, S_(o.t, o.t0 + .8, n1 - .1), kyynar=np.array([-.45, -.9, -.05]), kammen=(np.array([.78, .50, -.16]), np.array([-.24, .62, .74])), akselilla=True)
     n = S_(o.t, n2 - .2, n2 + .9)[:, None]
     P1 = e.P()["wrist.R"]
     ka = (P1 + np.array([.06, 0, .1])) * (1 - n) + np.array([-3.2, 1.7, 17.0]) * n
-    e.katso(ka, .75)
+    e.katso(ka, .42 + .33 * S_(o.t, n2 - .2, n2 + .9))                                  # alas katsotaan silmillä: pää ei painu kaulukseen
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, (.35, lambda t: .92 - .76 * float(S_(t, n1 - .05, n1 + .45)) + .78 * float(S_(t, n2 - .03, n2 + .22))))
-    avain(o, h)
+    av = avain(o, h, kiinni=lambda t: max(1.0 - float(S_(t, n1 - .05, n1 + .40)), float(S_(t, n2 - .03, n2 + .22))))
+    va = N.valo(o.s, (0, 0, 2), (0, 0, 1), 7, .22, (.80, .88, 1.0), "Kuu avaimessa")
+    va.visible_glossy = False
+    W = h.P["wrist.R"]
+    o.joka(lambda t, i: (setattr(va, "location", tuple(W[min(i, len(W) - 1)] + [-.45, -.75, .55])), N.kohti(va, tuple(W[min(i, len(W) - 1)] + [.05, 0, .06]))))
+    AL.vain(o, (va,), [*h.osat, *av.children])
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .8 * float(1 - S_(t, n2, n2 + .8)) + .15, "viha": .45 * float(S_(t, n2, n2 + .9))}, raapays=False)
     HU.Huuru(o, h, vali=2.6, voima=1.5)
     a = DE.seuraa(o, h, (1.6, -1.8, 2.0), (0, 0, 1.4), 40, .8, (.52, .68, 1.0), "Kuutamo")

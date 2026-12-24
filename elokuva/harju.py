@@ -526,7 +526,14 @@ def y08(o):
     valaise(o, h, ps, 30)
     osuma(o, h, pol := PO.Pollo(o, PO.lentaa(rata, o.t0, o.t1, lahto=t0 + .35, suunta_alku=.35 - 1.5, paa=lambda t: (0, 0, 0)), kiilto=tuple(ps.lampun_paikka)), rata, 40)
     PY.yoilma(o, keski=(-3, 14, 3), koko=(40, 50, 9), tiheys=.006)
-    o.kamera(lambda t, i: (np.array([3.1 - .5 * S_(t, o.t0, o.t1), -4.0 + 1.2 * S_(t, o.t0, o.t1), 1.60]), np.array([3.2, 5, 2.15]) * (1 - S_(t, lah - .6, lah + 1.8)) + np.array([-2.2, 9, 2.05]) * S_(t, lah - .6, lah + 1.8), 34), None, keinu=.7)
+    kk = o.sile(h.P["root"], .8)
+
+    def kam(t, i):                                                                     # kun hän lähtee, kamera lähtee mukaan ja jää pari metriä jälkeen
+        c, u = kk[min(i, len(kk) - 1)], float(S_(t, lah - .3, lah + 2.2))
+        d = np.array([-.62, .78, 0])
+        g = np.array([3.2, 5, 2.15]) * (1 - u) + (c + d * 6.0 + [0, 0, 1.15]) * u
+        return np.array([3.1, -4.0, 1.60]) * (1 - u) + (c - d * 4.6 + np.array([.9, .3, .62])) * u, g, 32
+    o.kamera(kam, None, keinu=.8)
 
 
 REITTI = [(-9.0, 26.0), (-13.5, 33.0), (-9.5, 40.5), (-14.0, 48.0), (-10.5, 56.0), (-14.5, 64.0), (-12, 74)]
@@ -554,6 +561,10 @@ def y08b(o):
     DE._ei_heijastu(o)
     pol = PO.Pollo(o, PO.lentaa(r, o.t0, o.t1), kiilto=lambda t: tuple(h.P["head"][min(int(round((t - o.t0) * N.FPS)), len(h.P["head"]) - 1)]))
     osuma(o, h, pol, r, 70)
+    ed = N.valo(o.s, (0, 0, 2), (0, 0, 3), 30, .5, (.60, .74, 1.0), "Kuu pollossa")
+    ed.visible_glossy = False
+    o.joka(lambda t, i: (setattr(ed, "location", tuple(np.asarray(r(t), float) + [1.0, 2.0, 1.2])), N.kohti(ed, tuple(np.asarray(r(t), float) + [0, 0, .2]))))
+    AL.vain(o, (ed,), [pol.ob])
     z = float(maa(*kam))
     PY.yoilma(o, keski=(-11, 44, z + 3), koko=(34, 40, 9), tiheys=.010)
     o.kamera(lambda t, i: (np.array([*kam, z + 1.15]), np.array([-11.4, 40, z + 1.9]), 30), None, keinu=.6)
