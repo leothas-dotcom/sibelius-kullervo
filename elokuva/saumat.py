@@ -1,4 +1,6 @@
 """Kartta: korkeuskäyrät näkyvät vain saumoissa, joissa musiikkikin siirtyy paikasta toiseen (docs/VISIO.md, Kartan sääntö). Hän on kartalla yksi valopiste, jonka perään piirtyy reitti."""
+import functools
+import heapq
 import math
 
 import bpy
@@ -68,30 +70,107 @@ def s01(o):
     o.kamera(AL._irti(o, kam, e=e, kauas=60, linja=4.5), None, keinu=.5)
 
 
+# ---------- pysyvä maasto ja tie ----------
+
+LAPPI = (5500.0, 900.0)                                                               # tunturimallin origo kartalla; Saana on siitä 4,5 km pohjoiseen
+ASKEL = 16.0
+
+
+@functools.lru_cache(1)
+def maailma():
+    """Koko matka yhtenä maastona, joka ei koskaan muutu: Koli ja Pielinen etelässä, vaaroja ja järviä välissä, Saana pohjoisessa. +x = pohjoinen, +y = länsi, samat metrit kuin alun Kolissa."""
+    x, y = np.arange(-3600, 13201, ASKEL), np.arange(-5200, 6801, ASKEL)
+    X, Y = np.meshgrid(x, y, indexing="ij")
+    d = np.load(J.D / "maasto" / "koli.npz")
+    i, j = (np.clip(np.searchsorted(-d[a], -q), 0, len(d[a]) - 1) for a, q in (("x", x), ("y", y)))
+    z = np.where(d["jarvi"], 0, np.maximum(d["z"], 0))[np.ix_(i, j)]
+    koli = np.where(z < 1.5, 0, z)
+    vali = np.maximum(58 + 150 * RA.kohina(X + .5 * Y, Y - .5 * X, 2300, 2, 21) + 95 * RA.kohina((X + .8 * Y) / 2.2, Y - .8 * X, 620, 3, 5), 0)      # vaarat ovat jään suuntaan pitkiä, painanteet järviä
+    lappi = np.maximum(TU.Maa()._z(LAPPI[1] - Y, X - LAPPI[0]) - 474, 0)
+    k, l = 1 - S_(X + 700 * RA.kohina(X, Y, 1500, 2, 3), 2600, 4600), 1 - S_(np.hypot(X - LAPPI[0] - 3600, Y - LAPPI[1]), 3600, 6000)
+    z = koli * k + (vali * (1 - l) + lappi * l) * (1 - k)
+    z = M.gauss(M.gauss(z, 1.5).T, 1.5).T
+    ha = np.linspace(RA.X0, RA.X1, 60)                                                    # harju, jolla hän ajoi, ja sen kannas rantaan
+    ha = np.vstack([np.column_stack([ha, RA.tie_y(ha)]), [(720, 40), (860, 250), (980, 600), (1070, 1000), (1190, 1400), (1330, 1780)]])
+    ha = M.gauss(np.column_stack([np.interp(np.arange(0, len(ha) - 1, .1), np.arange(len(ha)), ha[:, c]) for c in (0, 1)]), 4)[::4]
+    q = np.full(X.shape, 1e9)
+    for a, b in zip(ha[:-1], ha[1:]):
+        u = np.clip(((X - a[0]) * (b[0] - a[0]) + (Y - a[1]) * (b[1] - a[1])) / ((b - a) @ (b - a)), 0, 1)
+        q = np.minimum(q, np.hypot(X - a[0] - u * (b[0] - a[0]), Y - a[1] - u * (b[1] - a[1])))
+    return x, y, np.maximum(z, 13 * np.exp(-(q / 48) ** 2))
+
+
+def korkeus(px, py):
+    """Pysyvän maaston korkeus pisteissä."""
+    x, y, z = maailma()
+    u, v = np.clip((np.asarray(px) - x[0]) / ASKEL, 0, len(x) - 1.001), np.clip((np.asarray(py) - y[0]) / ASKEL, 0, len(y) - 1.001)
+    i, j = u.astype(int), v.astype(int)
+    f, g = u - i, v - j
+    return (z[i, j] * (1 - g) + z[i, j + 1] * g) * (1 - f) + (z[i + 1, j] * (1 - g) + z[i + 1, j + 1] * g) * f
+
+
+@functools.lru_cache(1)
+def tie():
+    """Tie Kolin rannasta Saanan metsärinteelle, pisteet 2 m:n välein: halvin reitti (A*), kun nousu maksaa neliönä ja järvet ovat kiellettyjä. Siksi tie seuraa korkeuskäyriä ja kiertää rinteet."""
+    x, y, z = (q[::3] if q.ndim == 1 else q[::3, ::3] for q in maailma())
+    h = 3 * ASKEL
+    solu = lambda p: (int(round((p[0] - x[0]) / h)), int(round((p[1] - y[0]) / h)))
+    sx = LAPPI[0] + np.arange(2200, 4400, 20.0)                                          # loppu: rinne Saanan alla, 230 m järven yläpuolella
+    loppu = (float(sx[np.argmax(korkeus(sx, LAPPI[1] - 150) > 230)]), LAPPI[1] - 150)
+    a, b = solu((RA.X1, float(RA.tie_y(RA.X1)))), solu(loppu)
+    naap = [(i, j) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]
+    hinta, mista, jono = {a: 0.0}, {}, [(0.0, a)]
+    while jono:
+        _, s = heapq.heappop(jono)
+        if s == b:
+            break
+        for i, j in naap:
+            n = (s[0] + i, s[1] + j)
+            if not (0 <= n[0] < len(x) and 0 <= n[1] < len(y)) or z[n] < 2.5:
+                continue
+            m = h * math.hypot(i, j)
+            c = hinta[s] + m * (1 + ((z[n] - z[s]) / m / .035) ** 2)
+            if c < hinta.get(n, 1e18):
+                hinta[n], mista[n] = c, s
+                heapq.heappush(jono, (c + h * math.hypot(n[0] - b[0], n[1] - b[1]), n))
+    r = [b]
+    while r[-1] != a:
+        r.append(mista[r[-1]])
+    ha = np.arange(RA.X0 + 10, RA.X1 - 20, 20.0)
+    P = np.vstack([np.column_stack([ha, RA.tie_y(ha)]), [(x[i], y[j]) for i, j in r[::-1]]])
+
+    def tasaa(P, vali):
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        q = np.arange(0, s[-1], vali)
+        return np.column_stack([np.interp(q, s, P[:, c]) for c in (0, 1)])
+    return tasaa(M.gauss(tasaa(P, 10.0), 8), 2.0)
+
+
+def tien_kohta(x):
+    """Matka tien alusta kohtaan, jossa alun rantatie on x:ssä."""
+    return 2.0 * int(np.argmin(np.abs(tie()[:400, 0] - x)))
+
+
+def matkalla(t):
+    """Hänen matkansa tiellä sillan aikana (m): jokainen laskevan linjan sävel ja basson askel työntää eteenpäin, työntö tuo perille."""
+    ty = T("silta_tyonto")
+    a = tien_kohta(336 + 5.0 * (T("silta") - T("huippu_nousu")))
+    u = .34 * S_(t, T("silta") - .4, ty) + .24 * portaat(t, LASKU, 1.0) + .42 * portaat(t, NOUSU, .60)
+    return a + (2.0 * (len(tie()) - 1) - a) * u
+
+
+LASKU, NOUSU = [tahti(55 + j) for j in range(4)], [tahti(60.5 + .5 * j) for j in range(8)]          # sillan laskeva linja ja basson portaat
+HELMET = [tahti(n + j / 8) for n in range(53, 65) for j in range(8)]                    # helmi jokaisella kahdeksasosalla
+
+
 # ---------- lento kartalla ----------
 
-def _korkeudet(x, y):
-    """Kolin ja Lapin korkeudet samassa ruudukossa, reunoilta häivytettyinä."""
-    d = np.load(J.D / "maasto" / "koli.npz")
-    i = np.clip(np.searchsorted(-d["x"], -x), 0, len(d["x"]) - 1)
-    j = np.clip(np.searchsorted(-d["y"], -(y + 1965)), 0, len(d["y"]) - 1)
-    koli = np.where(d["jarvi"][np.ix_(i, j)], 0, np.maximum(d["z"][np.ix_(i, j)], 0))
-    tu = TU.Maa()
-    X, Y = np.meshgrid(x, y, indexing="ij")
-    lappi = np.maximum(tu._z(X, Y + 2600) - tu.z0, 0)
-    reuna = S_(6200 - np.hypot(X, Y * .9), 0, 2200)
-    f = lambda z: M.gauss(M.gauss(z, 1.0).T, 1.0).T * reuna
-    return X, Y, f(koli), f(lappi)
-
-
 class Kartta:
-    """Yksi verkko, joka muuttuu paikasta toiseen. Käyrät tulevat pinnan omasta korkeudesta, joten ne virtaavat, kun maa nousee tai laskee."""
-    def __init__(self, o, askel=26.0):
-        self.o = o
-        x, y = np.arange(-6000, 6001, askel), np.arange(-5200, 5801, askel)
-        self.x, self.y = x, y
-        self.X, self.Y, self.A, self.B = _korkeudet(x, y)
-        n, k = self.X.shape
+    """Pysyvä maasto korkeuskäyrinä. Muoto ei muutu koskaan: vain valo elää. Säädöt: teho, etela ja pohjoinen (Kolin ja tunturin oma kirkkaus), kantama (m)."""
+    def __init__(self, o):
+        x, y, zz = maailma()
+        X, Y = np.meshgrid(x, y, indexing="ij")
+        n, k = zz.shape
         a = np.arange(n * k).reshape(n, k)
         F = np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4)
         m, s, ul = uusi("Karttapinta")
@@ -117,39 +196,33 @@ class Kartta:
         ra, rb = ruutu(250.0, .9)
         pa, pb = ruutu(250.0, 2.6)
         e = s.m("MAXIMUM", e, s.m("ADD", s.m("MULTIPLY", s.m("MAXIMUM", ra, rb), .055), s.m("MULTIPLY", s.m("MULTIPLY", pa, pb), .5)))       # kartan ruudukko: tyhjäkin maa on koneelle paikka
-        e = s.m("MULTIPLY", e, s.m("EXPONENT", s.m("MULTIPLY", d, -1 / 5200)))
+        e = s.m("MULTIPLY", e, s.m("EXPONENT", s.m("DIVIDE", d, s.m("MULTIPLY", s.arvo("kantama", 5200), -1))))
+        po = s.ala(k_.outputs[0], 2800, 5600)
+        e = s.m("MULTIPLY", e, s.m("ADD", s.m("MULTIPLY", s.arvo("pohjoinen", 1), po), s.m("MULTIPLY", s.arvo("etela", 1), s.m("SUBTRACT", 1, po))))
         v = s.vari(s.ala(z, 10, 420), (.05, .42, .62), (1.0, .62, .22))
         s.t.links.new(s.n("ShaderNodeEmission", {"Color": v, "Strength": s.m("MULTIPLY", e, s.arvo("teho", 2.0))}).outputs[0], ul.inputs[0])
-        self.m, self.z = m, self.A
-        self.ob = Q.verkko("kartta", np.stack([self.X, self.Y, self.A], -1).reshape(-1, 3), F, m, silea=True)
-        self.co = np.stack([self.X, self.Y, self.A], -1).astype(np.float32)
-
-    def aseta(self, a, b):
-        self.z = self.A * a + self.B * b
-        self.co[..., 2] = self.z
-        self.ob.data.vertices.foreach_set("co", self.co.ravel())
-        self.ob.data.update()
+        self.m = m
+        self.ob = Q.verkko("kartta", np.stack([X, Y, zz], -1).reshape(-1, 3), F, m, silea=True)
 
     def __call__(self, x, y):
-        u, v = np.clip((np.asarray(x) - self.x[0]) / (self.x[1] - self.x[0]), 0, len(self.x) - 1.001), np.clip((np.asarray(y) - self.y[0]) / (self.y[1] - self.y[0]), 0, len(self.y) - 1.001)
-        i, j = u.astype(int), v.astype(int)
-        f, g, z = u - i, v - j, self.z
-        return (z[i, j] * (1 - g) + z[i, j + 1] * g) * (1 - f) + (z[i + 1, j] * (1 - g) + z[i + 1, j + 1] * g) * f
+        return korkeus(x, y)
 
 
 class Reitti:
-    """Valopiste ja sen jättämä reitti: helmi jokaisella kahdeksasosalla, ohut viiva niiden välissä."""
-    def __init__(self, o, kartta, rata, helmet, koko=1.0):
+    """Valopiste tiellä ja sen jättämä reitti: helmi jokaisella kahdeksasosalla, ohut viiva niiden välissä. matka(t) = piste tiellä (m); valmis = koko reitti on jo piirretty."""
+    def __init__(self, o, matka, valmis=False):
         import pinta as PP
-        self.k, self.rata = kartta, rata
-        tt = np.arange(o.t0 - 9, o.t1 + .2, .012)
-        he = np.asarray(helmet)
-        self.t = np.r_[tt, he]
-        self.P = np.array([rata(q) for q in self.t])
-        self.r = np.r_[np.full(len(tt), 1.0), np.full(len(he), 3.4)] * koko
-        self.h = np.r_[np.zeros(len(tt)), np.ones(len(he))]
+        self.o, self.matka, self.valmis = o, matka, valmis
+        he = np.asarray(HELMET)
+        hs = matkalla(he)
+        pit = 2.0 * (len(tie()) - 1)
+        vi = np.r_[np.arange(0, 900, .2), np.arange(900, pit - 150, 1.5), np.arange(pit - 150, pit, .2)]        # päissä kamera on lähellä: siellä viiva on tiheämpi
+        self.s = np.r_[vi, hs]
+        self.t = np.r_[np.full(len(vi), -1e9), he]
+        self.P = paikka(self.s)
+        self.h = np.r_[np.zeros(len(vi)), np.ones(len(he))]
         self.obs = []
-        for nimi, te, n in (("Reitti", 3.0, len(self.t)), ("Piste", 26.0, 1)):
+        for nimi, te, n in (("Reitti", 3.0, len(self.s)), ("Piste", 26.0, 1)):
             m, s, ul = uusi(nimi)
             s.t.links.new(s.n("ShaderNodeEmission", {"Color": (1.0, .62, .25) if nimi == "Reitti" else (1.0, .84, .62), "Strength": s.arvo("teho", te)}).outputs[0], ul.inputs[0])
             me = bpy.data.meshes.new(nimi)
@@ -159,29 +232,40 @@ class Reitti:
             o.s.collection.objects.link(ob)
             PP.pallot(ob, m)
             self.obs.append(ob)
-        self.koko, self.o = koko, o
         o.joka(self.paivita)
 
     def paivita(self, t, i):
         c = np.array(self.o.kam.location)
-        z = self.k(self.P[:, 0], self.P[:, 1]) + 7 * self.koko
-        q = np.column_stack([self.P, z])
-        d = np.linalg.norm(q - c, axis=1)
-        a = t - self.t
-        k = np.maximum(self.r, d * .00085 * (1 + 1.4 * self.h)) * (a >= 0) * (1 + 1.6 * self.h * np.exp(-np.maximum(a, 0) / .22))
-        p = np.asarray(self.rata(t))
-        pz = float(self.k(p[0], p[1])) + 9 * self.koko
-        pd = np.linalg.norm(np.array([*p, pz]) - c)
-        for ob, co, kk in ((self.obs[0], q, k), (self.obs[1], np.array([[*p, pz]]), np.array([max(5.0 * self.koko, pd * .0042)]))):
+        d = np.linalg.norm(self.P - c, axis=1)
+        q = self.P + np.column_stack([0 * d, 0 * d, np.minimum(7, .4 + d * .012)])
+        raja = 1e9 if self.valmis else self.matka(t)
+        k = np.maximum(.10, d * .00085) * (1 + 1.4 * self.h) * (self.s <= raja) * (1 + 1.6 * self.h * np.exp(-np.clip(t - self.t, 0, 99) / .22))
+        p = paikka(self.matka(t))
+        pd = np.linalg.norm(p - c)
+        p = p + [0, 0, min(9, .5 + pd * .014)]
+        for ob, co, kk in ((self.obs[0], q, k), (self.obs[1], p[None], np.array([max(.15, pd * .0042)]))):
             ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
             ob.data.attributes["koko"].data.foreach_set("value", kk.astype(np.float32))
             ob.data.update(); ob.update_tag()
 
 
-def _b(k, x, y):
-    """Lapin korkeus pehmeästi kameran alla."""
-    i, j = np.clip(np.searchsorted(k.x, [x - 300, x + 300]), 0, len(k.x)), np.clip(np.searchsorted(k.y, [y - 300, y + 300]), 0, len(k.y))
-    return k.B[i[0]:i[1] + 1, j[0]:j[1] + 1].mean()
+def paikka(s):
+    """Tien pisteet matkan s kohdalla, maan pinnalla."""
+    P = tie()
+    x, y = (np.interp(np.asarray(s) / 2.0, np.arange(len(P)), P[:, c]) for c in (0, 1))
+    return np.stack([x, y, korkeus(x, y)], -1)
+
+
+def lento(o, C, K, mm, vara):
+    """Kamera radalleen: nousee pehmeästi maaston yli, jos vara (m, joka ruudulle) alittuisi, eikä mäki jää hänen ja katseen väliin. Tulostaa pienimmän korkeuden."""
+    kulma = np.linspace(0, 2 * np.pi, 12, endpoint=False)
+    ymp = lambda p, r: max(float(np.max(korkeus(p[0] + r * f * np.cos(kulma), p[1] + r * f * np.sin(kulma)))) for f in (0, .5, 1))
+    nosto = np.array([max(0, ymp(p, min(400, 2.0 * v)) + v - p[2]) for p, v in zip(C, vara)])
+    lev = 14
+    nosto = M.gauss(np.array([nosto[max(0, i - lev):i + lev + 1].max() for i in range(len(nosto))]), 6)
+    C = C + np.column_stack([0 * nosto, 0 * nosto, nosto])
+    print("LENTO kameran korkeus maasta: pienin %.1f m, suurin %.0f m; nosto enintään %.0f m" % (*(lambda h: (h.min(), h.max()))(C[:, 2] - korkeus(C[:, 0], C[:, 1])), nosto.max()))
+    o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
 
 
 def musta(o):
@@ -192,32 +276,29 @@ def musta(o):
 
 
 def s02(o):
-    """Silta: valopiste kiitää kartalla ja vetää reittiä perässään, helmi joka kahdeksasosalla. Koli painuu laskevan linjan sävelillä, Lapin tunturit nousevat basson portaissa. Aksentilla käyrät välähtävät, työnnöllä syöksytään maahan."""
+    """Silta: valopiste kiitää oikeaa tietä Kolin rannalta Lappiin, helmi joka kahdeksasosalla. Kamera nousee hänen luotaan katsomaan maisemaa, painuu laskevan linjan sävelillä, nousee basson portaissa. Aksentilla käyrät välähtävät, työnnöllä syöksytään hänen luokseen metsärinteelle."""
     o.valotus = .1
     musta(o)
     k = Kartta(o)
-    print('Koli', k.A.max(), 'Lappi', k.B.max())
-    lasku = [tahti(55 + j) for j in range(4)]
-    nousu = [tahti(60.5 + .5 * j) for j in range(8)]
     ak, ty = T("silta_aksentti"), T("silta_tyonto")
-    y = lambda t: float(np.interp(t, [o.t0 - 9, o.t0, o.t1], [-4100, -1750, 1500]))
-    rata = lambda t: np.array([-420 + 260 * math.sin(y(t) / 900.0) + 120 * math.sin(y(t) / 330.0), y(t)])
-    helmet = [tahti(n + j / 8) for n in range(47, 66) for j in range(8)]
-    o.joka(lambda t, i: (k.aseta(1 - .58 * portaat(t, lasku, .8) - .42 * portaat(t, nousu, .45), portaat(t, nousu, .45)), DE._saada(k.m, "teho", 2.0 + 5.0 * math.exp(-max(t - ak, 0) / .45) * (t >= ak - .02) + 2.0 * S_(t, ty, o.t1)))[0])
-    Reitti(o, k, rata, helmet)
-    u = np.array([0, .25, .55, .80, .93, 1.0])
-    d, z = np.log([800, 1150, 1300, 1400, 760, 300]), np.array([240, 430, 520, 600, 350, 170])
-    sx = np.array([-300, -420, 200, 420, 190, 70])
-
-    def kam(t, i):
-        a = np.array([np.clip((t - o.t0) / (o.t1 - o.t0), 0, 1)])
-        g = lambda q: float(M.pchip(u, q, a)[0])
-        p = np.array([rata(q) for q in np.linspace(t - .9, t + .9, 9)]).mean(0)
-        b, sy = portaat(t, nousu, 1.2), S_(t, ty - .2, o.t1 - .1)
-        H = lambda x, y: float(_b(k, x, y)) * b                      # kamera nousee maan mukana, syöksyy lopussa sen pintaan
-        c = np.array([p[0] + g(sx), p[1] - math.exp(g(d))])
-        return np.array([*c, max(g(z), 30) + H(*p) * (1 - sy) + H(*c) * sy]), np.array([p[0], p[1] + 700 * (1 - sy), H(*p) * (.75 + .25 * sy)]), 27
-    o.kamera(kam, None, keinu=.1)
+    valo = lambda t: sum(math.exp(-max(t - q, 0) / .30) * (t >= q - .02) for q in LASKU + NOUSU)
+    o.joka(lambda t, i: DE._saada(k.m, "teho", 1.9 + 1.1 * valo(t) + 5.0 * math.exp(-max(t - ak, 0) / .45) * (t >= ak - .02) + 1.5 * S_(t, ty, o.t1)))
+    Reitti(o, matkalla)
+    het = np.array([o.t0, o.t0 + .9, LASKU[0], LASKU[-1] + 1, NOUSU[-1] + .4, ty + .1, o.t1])
+    g = lambda q: M.pchip(het, np.asarray(q, float), o.t)
+    lisa = np.arange(-72, len(o.t) + 72) / N.FPS + o.t0
+    p = M.gauss(paikka(matkalla(lisa)), .75 * N.FPS)[72:-72]
+    oma = paikka(matkalla(o.t))
+    w = S_(o.t, ty - .3, o.t1 - .5)[:, None]                                                 # syöksyssä kamera ottaa hänet kiinni
+    w = np.maximum(w, 1 - S_(o.t, o.t0, o.t0 + 1.4)[:, None])
+    p = p * (1 - w) + oma * w
+    a = np.radians(g([33, 38, 48, 20, -6, 6, 14]))                                        # katseen suunta: Koli, vaarat, Saana
+    d = np.exp(g(np.log([34, 190, 1150, 1050, 1750, 1150, 34])))
+    h = np.exp(g(np.log([26, 130, 1000, 1000, 820, 560, 9])) - .70 * portaat(o.t, LASKU, 1.1) + .70 * portaat(o.t, NOUSU, .9))
+    e = g([.1, .15, .30, .30, .50, .45, .30]) * d
+    su = np.column_stack([np.cos(a), np.sin(a), 0 * a])
+    ez = np.array([0, 0, 1.0])
+    lento(o, p - su * d[:, None] + ez * h[:, None], p + su * e[:, None] + ez * (g([0, 0, 0, 20, 120, 60, 3])[:, None]), np.full(len(o.t), 27.0), np.clip(h * .30, 5, 160))
 
 
 # ---------- kolme muistoa ----------
@@ -254,14 +335,16 @@ def s03(o):
     k = Kartta(o)
     tm, to, tk, tp, tt, tv = (T(x) for x in ("muisto_huilu", "muisto_oboe", "muisto_klarinetti", "muisto_pysahtyy", "torvisointu_dis", "viulut_hiipivat"))
     r = np.random.default_rng(4)
-    lappi = lambda t: S_(t, tm - .6, tm + 1.0) * (1 - S_(t, tk - .9, tk + .5))
-    koli = lambda t: S_(t, tk - .1, tk + 1.6) * (1 - S_(t, tp + .4, tp + 3.6))
-    o.joka(lambda t, i: (k.aseta(koli(t), lappi(t)), DE._saada(k.m, "teho", 2.0 * max(.10, 1 - .9 * S_(t, tp + 1.0, tt)))))
-    y = lambda t: float(np.interp(t, [o.t0 - 30, o.t0, tk, o.t1], [-5200, 700, 760, 780]))
-    rata = lambda t: np.array([-420 + 260 * math.sin(y(t) / 900.0) + 120 * math.sin(y(t) / 330.0), y(t)])
-    hel = [tahti(n + j / 8) for n in range(47, 66) for j in range(8)]
-    Reitti(o, k, rata, [o.t0 - 30 + 30 * (q - hel[0]) / (hel[-1] - hel[0]) for q in hel])
-    han = rata(o.t0)
+
+    def valo(t, i):
+        him = max(.10, 1 - .9 * S_(t, tp + 1.0, tt))
+        DE._saada(k.m, "teho", 2.0 * him)
+        DE._saada(k.m, "pohjoinen", 1 - .75 * S_(t, tk - .4, tk + .8))
+        DE._saada(k.m, "etela", 1 + 7.0 * S_(t, tk - .1, tk + 1.6) * (1 - S_(t, tp + .4, tp + 3.6)))      # klarinetti sytyttää Kolin kaukana etelässä
+    o.joka(valo)
+    perilla = 2.0 * (len(tie()) - 1)
+    Reitti(o, lambda t: perilla, valmis=True)
+    han = paikka(perilla)[:2]
     # huilu: metsä pisteinä, aalto kulkee hänestä ulospäin melodian mukana
     n = 5200
     a, d = r.uniform(0, 6.28, n), 60 + 1900 * r.random(n) ** .6
@@ -276,17 +359,14 @@ def s03(o):
         u, v = S_(t, to, to + 1.9), max(0, t - (to + 2.0))
         x = x0 * (1 - .72 * u) + si * (60 * u + 330 * v ** 1.5)
         yy = y0 * (1 - .60 * u) - 190 * v ** 1.2
-        return han + np.column_stack([x, yy])
+        return han + np.column_stack([yy, -x])
     Pisteet(o, k, n2, tokka, lambda t: np.full(n2, 1.5) * S_(t, to - .1, to + .5) * (1 - S_(t, tk - .4, tk + .5)), (1.0, .60, .24), 7.0, nimi="Tokka kartalla")
     # viulut hiipivät: lumi alkaa väreillä reitin yllä
     ME.Kiteet(o, lambda t, i: np.array(o.kam.location) + [0, 34, -8], (26, 26, 16), n=5000, koko=.02, putoa=3.0, tuuli=(4.0, 0), valke=lambda t: 1.0 * S_(t, tv - .1, o.t1), varina=.3, vari=(.75, .82, 1.0), teho=5.0)
-    u = np.array([0, .30, .55, .75, 1.0])
-    ka, dd, zz = np.array([-.35, -.12, .10, .22, .30]), np.log([1050, 900, 1700, 2100, 2500]), np.array([520, 520, 900, 1400, 2300])
-
-    def kam(t, i):
-        a_ = np.array([np.clip((t - o.t0) / (o.t1 - o.t0), 0, 1)])
-        g = lambda q: float(M.pchip(u, q, a_)[0])
-        q, e = g(ka), math.exp(g(dd))
-        h = _b(k, *han) * S_(t, tm - .6, tm + 1) * (1 - S_(t, tk - .9, tk + 2.5))
-        return np.array([han[0] + e * math.sin(q), han[1] - e * math.cos(q), g(zz) + h]), np.array([han[0], han[1] - 1100 * S_(t, tk - .5, tt), h * .8]), 27
-    o.kamera(kam, None, keinu=.1)
+    g = lambda q: M.pchip(np.array([o.t0, to, tk, tp, o.t1]), np.asarray(q, float), o.t)
+    su = np.radians(g([10, 25, 42, 45, 45]) + 108 * S_(o.t, tk - .6, tp + .5))                 # katse tunturiin; klarinetilla kierretään hänet ja katsotaan tietä pitkin etelään
+    su = np.column_stack([np.cos(su), np.sin(su), 0 * su])
+    et, h = np.exp(g(np.log([1150, 850, 950, 1500, 1750]))), g([520, 430, 520, 760, 840])
+    p, w = paikka(perilla), S_(o.t, tk - .6, tp + .5)
+    ez = np.array([0, 0, 1.0])
+    lento(o, p - su * et[:, None] + ez * h[:, None], p + su * (350 + 1000 * w)[:, None] + ez * (40 - 60 * w)[:, None], 27 + 9 * w, np.full(len(o.t), 150.0))

@@ -72,32 +72,36 @@ def railosto(o, iskut, vari, hehku, x0=-60, x1=420, y0=-14, y1=420, siemen=9, no
 # ---------- sauma: väärä alku ----------
 
 def s04(o):
-    """Väärä alku: teema alkaa väärältä säveleltä, ja kartta alkaa piirtää väärää paikkaa. Se jää keinumaan tunturin ja Kolin väliin, paisuu, ja kertaus lyö siitä järven."""
+    """Väärä alku: teema alkaa väärältä säveleltä, eikä hän tiedä, kummassa paikassa on. Katse keinuu saman kartan yllä tunturin ja Kolin välillä kahden sävelen tahdissa, piste sahaa tiellä niiden välissä, ja paisutus syöksee molemmat Kolin järvelle."""
     o.valotus = .1
     SA.musta(o)
     k = SA.Kartta(o)
+    DE._saada(k.m, "kantama", 9000)
     tk, tp = T("vaara_alku_keinuu"), T("vaara_alku_paisuu")
     het = [tahti(q / 2) for q in range(652, 669)]
-    ph = lambda t: float(M.pchip(het, np.arange(len(het), dtype=float), np.array([np.clip(t, het[0], het[-1])]))[0])
+    ph = M.pchip(het, np.arange(len(het), dtype=float), np.clip(o.t, het[0], het[-1]))
+    ke = np.cos(np.pi * (ph - np.interp(tk, het, np.arange(len(het))))) * S_(o.t, tk - .7, tk + .3)       # +1 = tunturi, -1 = Koli: yksi puolinuotti kummallekin
+    u = np.clip((o.t - tp) / (o.t1 + .1 - tp), 0, 1)[:, None] ** 2.2
+    sy = S_(o.t, tp - .2, tp + 2.6)
+    ke = ke * (1 - S_(o.t, tp + .2, tp + 2.0))
 
-    def paino(t):
-        ke = .5 - .5 * math.cos(math.pi * (ph(t) - ph(tk)))                                   # tunturi ja Koli vuorotellen, yksi puolinuotti kummallekin
-        ke = ke * S_(t, tk, tk + .5)
-        loppu = S_(t, o.t1 - 1.1, o.t1 - .1)
-        return ke * (1 - loppu) + loppu
-    o.joka(lambda t, i: (k.aseta(paino(t), (1 - paino(t)) * S_(t, o.t0 - .1, o.t0 + 1.4)), DE._saada(k.m, "teho", 1.2 + 1.2 * S_(t, tk, tp) + 5.5 * S_(t, tp, o.t1) ** 1.6)))
-    y = lambda t: float(np.interp(t, [o.t0 - 30, o.t0], [3600, 700]))
-    pa = lambda t: np.array([-300 + 90 * math.sin(math.pi * (ph(t) - ph(tk))) * S_(t, tk, tk + .5), 420.0])
-    SA.Reitti(o, k, lambda t: pa(t) if t >= o.t0 else np.array([-300 + 200 * math.sin(y(t) / 700), y(t) - 280]), [])
-    u = np.array([0, .3, .7, 1.0])
-
-    def kam(t, i):
-        a = np.array([np.clip((t - o.t0) / (o.t1 - o.t0), 0, 1)])
-        g = lambda q: float(M.pchip(u, q, a)[0])
-        an = g(np.array([.5, .3, .05, .0])) + .05 * math.sin(math.pi * (ph(t) - ph(tk))) * S_(t, tk, tk + 1)
-        d = g(np.array([2300, 2100, 1900, 1500]))
-        return np.array([-300 + d * math.sin(an), 420 - d * math.cos(an), g(np.array([1250, 1150, 1000, 620]))]), np.array([-300, 700, 120]), 27
-    o.kamera(kam, None, keinu=.1)
+    def valo(t, i):
+        DE._saada(k.m, "teho", 1.4 + 1.0 * S_(t, tk, tp) + 1.6 * S_(t, tp, o.t1) ** 1.6)
+        DE._saada(k.m, "pohjoinen", (1 + .8 * ke[i]) * (1 - .6 * sy[i]))
+        DE._saada(k.m, "etela", 1 - .8 * ke[i] + .8 * sy[i])
+    o.joka(valo)
+    a, b = SA.tien_kohta(33.8), 2.0 * (len(SA.tie()) - 1)
+    keski = .55 * b
+    matka = b + (keski - b) * S_(o.t, o.t0, tk) + 700 * ke * S_(o.t, tk, tk + .4)
+    matka = matka + (a - matka) * S_(o.t, tp, o.t1 - .9)
+    SA.Reitti(o, lambda t: float(np.interp(t, o.t, matka)), valmis=True)
+    G = SA.paikka(a)
+    C0, C1 = np.array([5000.0, -4900.0, 2100.0]), G + [32, -32, 16]
+    et = np.exp(np.log(np.linalg.norm(C0 - C1)) * (1 - u) + math.log(60) * u) - 60 * u              # matka kohteeseen lyhenee suhteessa itseensä: syöksy tuntuu tasaiselta
+    C = C1 + (C0 - C1) / np.linalg.norm(C0 - C1) * et
+    K = np.column_stack([5000 + 1050 * ke, 1500 + 0 * ke, 100 + 0 * ke]) * (1 - sy[:, None]) + (G + [-14, 14, 4]) * sy[:, None]
+    C = C + np.column_stack([260 * ke, 0 * ke, 0 * ke])
+    SA.lento(o, C, K, 22 + 5 * sy, np.clip(et[:, 0] * .15, 8, 400))
 
 
 # ---------- sama tie ----------
