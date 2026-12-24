@@ -1,6 +1,6 @@
 # Mitä Niko haluaa
 
-Yksi sivu, koottu 23.12.2026 lukemalla kaikki hänen sanansa projektin alusta. Lue tämä ennen kuin ehdotat tai teet mitään. Kun Niko sanoo jotain pysyvää, se lisätään tähän samalla hetkellä, ja vanha kohta korjataan. Sivu ei saa kasvaa yli kahden ruudun.
+Yksi sivu, koottu 23.12.2026, täydennetty 24.12., lukemalla kaikki hänen sanansa projektin alusta. Lue tämä ennen kuin ehdotat tai teet mitään. Kun Niko sanoo jotain pysyvää, se lisätään tähän samalla hetkellä, ja vanha kohta korjataan. Sivu ei saa kasvaa yli kahden ruudun.
 
 ## Ohje yhdessä lauseessa (Niko 23.12. klo 15.26)
 **Kullervo 2027. Musiikki johtaa. Niin hieno kuin mahdollista.** Tekijä päättää itse, miten: ei kysytä Nikolta ohjausta, ei tehdä monen tunnin korjauskierroksia. Mikä menee rikki, jätetään pois.
@@ -19,6 +19,17 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 - **Kuvan laatu kuin GTA 6** (24.12. klo 0.15): valot, varjot, hiukkaset, heijastukset. Mutta **tyylikkäästi**: "mä en halua, että kaikki kimaltaa (...) vaan että niiden täytyy nimenomaan olla siitä musiikista tulleita juttuja". Pohja on rauhallinen, tehoste on musiikin ele.
 - Joka kohtauksella on pointti: mitä hän tekee ja mitä se kertoo hänestä.
 - Ei jättiläisiä. Mobiili-istunnon tulos oli "aika ala-arvosta", Blender-linja jatkuu.
+
+**Video 0:00–3:30 (Niko 24.12. klo 2.55): "just semmoinen tasonnosto, mitä mä oon odottanut", "ollaan tosi lähellä jo".** Pysyvät ohjeet siitä:
+- **Kartan maasto ei elä.** Korkeus ei muutu, vain perspektiivi. Reitti kulkee kuin oikea tie, korkeuskäyriä myötäillen. Karttajakson lopussa maailma muuttuu oikeaksi samalla efektillä kuin alussa, juuri kun soitin alkaa (klarinetti 0:16, torvi 1:34).
+- **Railojen valo aaltoilee fraasin kaarena** kuin jousen veto, ei tahdissa 1-2-3-4.
+- **Sama kuvamuoto** koko elokuvassa.
+- **Hillitty mies:** ei jalan tömäytystä, ei marssia, ei käsien huitomista, ei lumen heittelyä. Poro säikähtää itse, ja se on sydäntä särkevämpää. Kädet luonnollisina.
+- **Lumi putoaa, neulaset jäävät.** Ei haruksia, ei liian pitkiä oksia.
+- **Myrsky nousee vähitellen** musiikin mukana, ei yhdessä ruudussa. Porot juoksevat kaukana. Pyörä lähtee liikkeelle raskaasti.
+- **Tuottaja arvioi, ei vain rakenna** (klo 3.10–3.14): Nikon ehdotus suhteutetaan musiikkiin mitatusti, ja jos se ei toimi, se sanotaan suoraan ja ehdotetaan muuta.
+- **Uusi paikka ja uusi asia joka jaksossa,** ei samoja ideoita uudestaan (pyörä, porot, metsä). 3:30–7:07: Punkaharju, bussipysäkki, pöllö, vastatuuli. Musiikin palatessa kuva palaa **muuttuneena**. Aika kuluu talvesta kevääseen.
+- Lempikohtia: Saana näkyy, huuru suusta, poron lähestyminen, tie päättyy lumeen, pyörä sutii hangessa.
 
 Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.
 

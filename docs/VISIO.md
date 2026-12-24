@@ -26,14 +26,14 @@ Kolme asiaa, eikä mitään niistä selitetä:
 - **Talvi, joka ei pidä.** Jää, jonka pitäisi kantaa, ei kanna.
 
 ## Kartan sääntö (korkeuskäyrät)
-Korkeuskäyrät ovat koneen kuva maailmasta: se tuntee jokaisen mäen, ja hän on siinä yksi valopiste, jonka perään piirtyy reitti. **Kartta näkyy vain saumoissa,** joissa musiikkikin siirtyy paikasta toiseen. Kohtauksen aikana maailma on aina oikea, eikä siinä ole yhtään käyrää. Saumoja on viisi:
+Korkeuskäyrät ovat koneen kuva maailmasta: se tuntee jokaisen mäen, ja hän on siinä yksi valopiste, jonka perään piirtyy reitti. **Kartta näkyy vain saumoissa,** joissa musiikkikin siirtyy paikasta toiseen. Kohtauksen aikana maailma on aina oikea, eikä siinä ole yhtään käyrää. **Maasto ei koskaan elä, vain perspektiivi muuttuu** (Niko 24.12.), ja jokaisen sauman lopussa soitin avaa oikean maailman: klarinetti 0:07, torvi 1:34, oboe 3:35, kertaus 7:18. Paikat: Koli, Saana, Punkaharju, Koli. Saumoja on viisi:
 
 | Sauma | Mitä kartta tekee |
 |---|---|
 | `alku` 0:00 | Koli piirtyy mustaan. Klarinetti tekee siitä oikean. |
-| `huippu_laskee` → `silta` 1:06–1:29 | Oikea maailma vetäytyy häneen (alku takaperin). Kolin käyrät muuttuvat Lapin tuntureiksi, ja reitti juoksee sillan kahdeksasosissa. Pysähdys: metsä. |
-| `muisto_huilu` → `K_kaanon` 3:30–3:53 | Kolme muistoa: metsä, valo, järvi. Kartta piirtää kunkin kerran, ja se häipyy. Torvisoinnulla vain reitti jää. |
-| `vaara_alku` 7:07–7:18 | Teema alkaa väärältä säveleltä, ja kartta alkaa piirtää väärää paikkaa. Se keinuu kahden maiseman välissä, kunnes kertaus lyö siitä järven. |
+| `huippu_laskee` → `silta` 1:06–1:34 | Oikea maailma vetäytyy häneen (alku takaperin). Kartan maasto pysyy paikallaan ja vain katse liikkuu: reitti kulkee kuin oikea tie Kolilta Lapin tuntureille. Hiljaisuudessa metsä on vielä kartta; torven ensimmäinen sävel tekee siitä oikean. |
+| `muisto_huilu` 3:30–3:35 | Piste kulkee tunturista etelään Punkaharjulle. Oboen alkaessa maailma muuttuu oikeaksi. |
+| `vaara_alku` 7:07–7:18 | Teema alkaa väärältä säveleltä, ja katse keinuu saman kartan yllä kahden paikan välissä. Reitti kulkee pysäkin kautta, missä pyörä odottaa, ja kertaus lyö kartasta Kolin järven. |
 | `sointu_1` → `viimeinen` 12:05 | Joka soinnulla osa maailmasta palaa kartaksi, kauimmaisesta alkaen. Viimeisenä sammuu hänen pisteensä. |
 
 ## Musiikin kieli: mitä mikäkin ääni on kuvassa
@@ -100,33 +100,45 @@ Tykkylumen peittämä kuusimetsä tunturin alla. Aurinko on juuri horisontissa. 
 | m19 | `I_sellot` 3:16,1 | sellojen lämmin laulu, kaksi huokausta | Hän kävelee takaisin omia jälkiään. Kaksi huokausta, kaksi huurua. |
 | m20 | `nikottelu` 3:24,3 | seitsemän purskausta | Pyörä on lumen peitossa. Hän polkee sen irti, takapyörä sutii seitsemän kertaa ennen kuin se pitää. |
 
-### Sauma: kolme muistoa (3:30–3:53)
-`muisto_huilu` metsä, `muisto_oboe` valo ja poro, `muisto_klarinetti` laituri: kartta piirtää kunkin ja päästää irti. `torvisointu_dis`: jää vain reitti, ja se vie mustaan. `viulut_hiipivat`: reitin päällä alkaa lumi väreillä.
+### Aalto 3: harju, pysäkki, pöllö ja vastatuuli (3:30–7:07, `tuisku.py`, `pysakki.py`, `pollo.py`)
+Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikki palaa alkuun muuttuneena; paikka harju. **Paikka:** Punkaharju, kapea mäntyharju ja tie kahden veden välissä (oikea korkeusmalli). **Pointti:** hän osaa vielä leikkiä, ja leikki vie hänet mukanaan niin, että hän myöhästyy bussista. Lopussa hän osaa olla jahtaamatta, ja pöllö tulee itse. **Sama mutta erilainen:** pääteeman palatessa (3:53) palaa myös alun kuva (sama profiili kuin 0:16), mutta lamppu on auringon tilalla, tie järven tilalla ja yö. **Aika kuluu:** ensimmäinen puolikas on kaamoksen talvea, tästä alkaa kevättalvi: räntää, märkä tie joka heijastaa valot, vettä jään päällä, tippuvat räystäät. Täysi kevät ei tule, koska koodan jää tarvitaan; se on nyt heikkoa ja halkeaa siksi. **Näyttötaulu** kertoo tarinan selittämättä: linja 7, 3 min, 2 min, 1 min, 58 min.
+**Mitattu:** 3:30–4:31 on kehittelyn hiljaisin jakso (−25…−35 dB huipusta) → pieni paikka. 4:56 lähes täysi tyhjyys, 5:02 ainoa iso isku → bussi. 5:29 alkaa hiljaa, voima kasvaa neljänä aaltona (−16, −8, −8, −4 dB) → aava, jossa jokainen aalto muuttaa hänen tilaansa.
 
-### Aalto 3: tuisku (3:53–7:07, `tuisku.py`)
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
-| y01 | `K_kaanon` 3:53 | es-molli, teema kaanonina ppp | Pimeys ja lyhdyn valokeila. Hän ajaa tuiskussa. Valon reunaan ilmestyy poro, joka juoksee samaan suuntaan. `K_tihenee`: toinen, kolmas. Ne seuraavat häntä, kukin edellisen jäljessä niin kuin kaanonin äänet. |
-| y02 | `askellus` 4:06 | kaksi askelta tahdissa, huilut päällä | Hän taluttaa pyörää. Askel joka näppäyksellä, porot jonossa perässä. |
-| y03 | `hakkaus` 4:13,9 | kaikki pois paitsi yksi hakkaava sävel | Tuuli lakkaa. Kaukana rivi punaisia valoja vilkkuu yhtä aikaa. |
-| y04 | `askellus_2` 4:17,8, `hakkaus_2` 4:25 | liike palaa, sellot esiin; sävel painuu | Askeleet jatkuvat, kasvot lyhdyn valossa. Toinen hakkaus: samat valot, nyt ne heijastuvat hänen silmiinsä ja lumeen. |
-| y05 | `fis_urkupiste` 4:30,7 | triangeli, leikkisä takaa-ajo | Lumisade lyhdyn valossa kimaltaa. Hän hyppää satulaan, porot ottavat kisan vastaan. |
-| y06 | `kaanon_huippu` 4:47 | riemu, sitten notkahdus | Kaikki rinnakkain täyttä vauhtia. Hän nauraa ja kiihdyttää. `fis_notkahdus`: hän on ajanut niiden ohi, ja porot jäävät valon ulkopuolelle. |
-| y07 | `nousu_fis` 4:57,8 → `isku_fis` | tihenevät askeleet, isku | Hän kääntyy ja polkee takaisin niiden perään yhä kovempaa. Iskulla lyhty sammuu. |
-| y08 | `c_kudos` 5:03 | nopea kudos ja teema puolta hitaampana | Hän kahlaa pimeässä pienenä ja kiireellä. Tunturia pitkin vyöryy hitaita, pitkiä lumiaaltoja, yksi joka teeman sävelelle. |
-| y09 | `O_urkupiste` 5:29 | G jylisee 46 tahtia, aalto aallolta | Hän kiipeää tunturiin vastatuuleen. Joka purkaus on puuska, joka melkein kaataa hänet. `triangeli_3`: pilvi repeää hetkeksi, tähdet. |
-| y10 | `purkaus_3` 5:51, `purkaus_4` 5:59 | kaksi huutoa | Hän huutaa myrskyä päin kahdesti. Huippusävelellä lumi lentää hänestä poispäin. |
-| y11 | `loppupaisutus` 6:07 → `lautanen_1` | juoksu juoksun perään | Kasvot, joka juoksulla uusi puuska. Lautasella kaikki on valkoista. |
-| y12 | `ketju_1`–`4` 6:15 | neljä laskevaa mollisointua, lähes täysi voima | Neljä puuskaa painaa hänet alas: hän seisoo, kumartuu, putoaa polvelle, molemmille polville. Joka soinnulla kuva tummenee portaan. |
-| y13 | `E_duuri` 6:28 | mollin sijasta duuri, lautanen | **Aurinko.** Koko värimaailma vaihtuu yhdessä ruudussa: kulta ja valkoinen, tuhannet lumiset puut alhaalla. Ylhäällä haloilmiö. |
-| y14 | `pizzicatot` 6:33 | lukemattomia näppäyksiä | Ilma on täynnä jääkiteitä. Joka näppäyksellä yksi syttyy. |
-| y15 | `S_teema` 6:46 | teema duurissa, ainoan kerran | Poro tulee takaisin. Hän ei liiku. **Ainoa kerta, kun hän ei riko mitään.** |
-| y16 | `puupuhaltimet_yksin` 6:55 | kyselevä, hauras | Poro katsoo häntä ja kävelee pois. Hän antaa sen mennä. Kaksi painoa, kaksi katsetta. |
+| y01 | `muisto_huilu` 3:30 | purskeet loppuvat kuin seinään; huilu yksin | Kartta: piste kulkee tunturista etelään järvien yli ja nousee kapealle harjulle. Maasto pysyy, vain katse liikkuu. |
+| y02 | `muisto_oboe` 3:35 | oboe aloittaa | Rintama lähtee hänestä, ja maailma muuttuu oikeaksi (sama efekti kuin klarinetilla 0:07 ja torvella 1:34): yö, bussipysäkki, katulamppu, räntäsade, märkä asfaltti jossa lamppu ja näyttö heijastuvat. Sommittelu kuin laiturilla. Pyörä nojaa katokseen ketju irti, otsalamppu on hänen päässään sammuneena. Näyttö: 7, 3 MIN. |
+| y02b | `muisto_klarinetti` 3:39 | pääteema duurissa, yksin | Hän hengittää katoksen lasiin. Huurussa näkyy aamuinen järvi ja laituri. `muisto_pysahtyy` 3:43: klarinetti jää yhteen säveleen, ja huuru haihtuu reunoilta sisään, kunnes jäljellä on vain märkä lasi ja pimeys. |
+| y03 | `torvisointu_dis` 3:48 | neljä torvea pp, viulut hiipivät | Lampun valo hänen kasvoillaan. Viuluilla lasin takana pimeässä aukeaa kaksi keltaista silmää. |
+| y04 | `K_kaanon` 3:53 | es-molli, kaanon ppp, salaperäinen | Sama profiili kuin alussa. Hän kääntää hitaasti päänsä, ja hetken päästä pöllö pysäkkimerkin päällä kääntää omansa. Vain kerran. Pieni hymy vasta sellojen noustessa. |
+| y05 | `askellus` 4:06 | kaksi näppäystä tahdissa, päällä kolmijako, ilkikurinen | Hän kiertää pysäkkimerkkiä, askel näppäyksellä; pöllön pää kääntyy perässä. |
+| y06 | `hakkaus` 4:14 | yksi sävel hakkaa, muu lakkaa | Molemmat jähmettyvät. Näytön piste vilkkuu sävelen tahdissa: 1 MIN. Hän ei katso sitä. |
+| y07 | `askellus_2` 4:18, `hakkaus_2` 4:25 | liike palaa; sävel painuu | Kierros jatkuu lähempänä. `hakkaus_liukuu`: pöllön pää kallistuu sävelen mukana, ja hän kallistaa omansa. |
+| y08 | `fis_urkupiste` 4:31 | triangeli, leikkisä takaa-ajo | Triangelin ensimmäisellä lyönnillä otsalamppu syttyy, pöllö lähtee äänettömin siivin, ja hän perään mäntyjen lomaan. |
+| y08b, y08c | `kaanon_fis_2`, `_3` 4:36 | uusia ääniä perätysten | Pöllö pujottelee runkojen välistä, valokeila sen perässä, hän keilan perässä: sama reitti hetken jäljessä. |
+| y09 | `kaanon_huippu` 4:47 | riemu, triangelin tremolo | Aukio harjun laella aivan tien vieressä, pysäkin lamppu näkyy runkojen välistä. Pöllö kaartaa valokeilassa, ilma täynnä kiteitä. |
+| y10 | `fis_leimahdus` 4:52 | leimahdus, sitten tyhjää | Kaukana tiellä veden takana liikkuvat valot. `fis_notkahdus` 4:56: pöllö on poissa. Bussi. |
+| y11 | `nousu_fis` 4:58 → `isku_fis` 5:02 | kiihtyvät askeleet, isku | Ajovalot pyyhkivät runkoja, varjot pyörivät, hän juoksee. Iskulla yksi laaja kuva: valaistu tyhjä katos, itseajava bussi menee hidastamatta ohi, ja hän tulee metsästä muutaman metrin liian myöhään. |
+| y12 | `c_kudos` 5:03 | nopea kudos, teema puolta hitaampana | Näyttö: 7, 58 MIN. Bussin nostama räntä ja vesi pyörii nopeasti, punaiset valot loittonevat hitaasti märässä tiessä. |
+| y13 | `c_isku` 5:14 | hidas teema täytenä | Hän lähtee kävelemään harjutietä. Liiketunnistinlamput: hitaan teeman joka sävelellä syttyy yksi lamppu hänen kohdallaan ja edellinen sammuu. |
+| y14 | `as_molli` 5:22 | torven aihe vilahtaa | Viimeisen lampun päällä pöllö, valo hetken kultainen. Se lentää pimeään, sinne minne tie jatkuu. `c_kaari`: hän lähtee perään. |
+| y15 | `O_huilu` 5:29 | basso lukittuu, huilu aloittaa kirkkaan melodian p | Harju loppuu: tie jatkuu penkereenä järvenselälle, molemmin puolin jäätä, jonka päällä on vettä. Melkein tyyntä, horisontissa ohut vaalea juova. `purkaus_1`, `_2`: ensimmäiset puuskat, hän kävelee yhä. |
+| y15b | `O_juoksu` 5:40, `triangeli_3` 5:44 | juoksu ylös, helinä | Puuska nostaa veden ja rännän, tuuli hellittää: tähdet taivaalla ja veden pinnassa. Ei revontulia (ne kuuluvat kohtaan 8:28). |
+| y16 | `purkaus_3` 5:51 → huippu 5:56,5 | nousu ja huuto | Hän nojaa tuuleen, kerää voimaa ja vetää henkeä koko nousun; suu aukeaa vasta huipulla. |
+| y16b | `purkaus_4` 5:59 → huippu 6:03,8 | sama korkeammalta | Sama kaukaa: vesi lähtee jään päältä renkaana hänestä poispäin. |
+| y17 | `loppupaisutus` 6:07 → `lautanen_1` 6:13 | juoksu juoksun perään | Hän ei enää pääse eteenpäin. Lautasella kylmä, harmaa lumiseinä nielee heijastimet ja lampun valon. Kirkas valkoinen säästetään 6:28:aan. |
+| y18 | `ketju_1`–`4` 6:15 | neljä laskevaa mollisointua | Paino, ei tuuli: hän pysähtyy, toinen polvi, toinen polvi, pää painuu ja otsalamppu sammuu. |
+| y19 | `E_duuri` 6:28 | mollin sijasta duuri, lautanen | **Aurinko** järvenselän yli: kevään ensimmäinen aamu. Värimaailma vaihtuu yhdessä ruudussa, koko selkä peilaa taivasta, harju takana kullassa. |
+| y20 | `pizzicatot` 6:33 | lukemattomia näppäyksiä | Kaikki sulaa: joka näppäyksellä yksi pisara putoaa aurausviitasta tai katoksen räystäältä, välähtää auringossa ja tekee renkaan veteen (vesi jään päällä, ei jää). |
+| y21 | `S_teema` 6:46 | teema duurissa, ainoan kerran | Pöllö liukuu auringosta ja laskeutuu aurausviitan päähän hänen viereensä. Hän ei liiku. **Ainoa kerta, kun hän ei jahtaa eikä riko.** |
+| y22 | `puupuhaltimet_yksin` 6:55 | kyselevä, hauras; kaksi painoa | Kaksi painoa: hän kallistaa päätään, pöllö kallistaa. Se nousee ja liukuu pois. Hän antaa sen mennä. |
 
 ### Sauma: väärä alku (7:07–7:18)
 Kartta piirtää tunturin, jossa hän jo oli. Se keinuu tunturin ja Kolin välissä kahden sävelen tahdissa, paisuu, ja kertaus lyö siitä oikean järven.
 
 ### Aalto 4: takaisin (7:18–11:13, `paluu.py`)
+**Kevätjää:** sama järvi, mutta jää on tummunut ja sen päällä on vettä. Katsoja näkee, ettei se kestä, ja hän lähtee silti korjaamaan sitä. Lumi on rannoilla laikkuina, tie märkä. Ei lumituiskua, vaan räntää ja tuulta.
+
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
 | p01 | `T_kertaus` 7:18 | teema täydellä painolla, ei johdantoa | Sama tie ja samat kamerat kuin alussa, nyt yöllä lumituiskussa. Polkaisut painavat. |
@@ -145,6 +157,8 @@ Kartta piirtää tunturin, jossa hän jo oli. Se keinuu tunturin ja Kolin välis
 | p14 | `syke` 10:17 | yksi tasainen näppäys, pieniä tapahtumia sen päällä | Hän kävelee pois railoista ehjälle jäälle, askel joka näppäyksellä. `syke_keski`: kasvot. `syke_leimahdus`: railo välähtää askelen alta. `syke_yksin`: hän pysähtyy, ja viha nousee. (`demo.py` d01–d03) |
 
 ### Aalto 5: kooda (11:13–12:54, `demo.py`)
+**Jäidenlähtö** (Niko 24.12. kysyi, voisiko kooda olla muuta; mitattu vastaus `docs/tuotanto.md`:ssä). Kaari kulkee talvesta kevääseen, ja kooda on se hetki, jossa talvi päättyy: luonnon voima ja hänen voimansa samassa iskussa. Kesää ei tule, koska musiikki jää e-molliin viimeiseen säveleen asti. **Nykyinen toteutus tehdään uusiksi:** lautat ovat epäsäännöllisiä ja raskaita, välissä on mustaa vettä joka loiskuu ja keinuttaa, ja punainen on vain taivaan heijastus vedessä. Neljällä laskevalla askeleella lautat painuvat, ei hehku. `suuri_tauko`: vesi tyyntyy, ja järvi on ensimmäistä kertaa auki.
+
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
 | k01 | `kooda` 11:13 | osan suurin isku | Hän polkaisee, ja jää repeää hänen altaan punaisena. (d04–d06) |

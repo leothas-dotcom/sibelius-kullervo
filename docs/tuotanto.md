@@ -2882,3 +2882,52 @@ Korjaus moottoriin: `hanki.py`. Hangen pinta painuu jokaisen jalan ja sorkan alt
 > "Joo, hyvä, mutta vielä niin kuin tyylikkäästi. (...) mikä on niin kuin musiikin mukaista, että mä en halua, että kaikki kimaltaa tai jotain, vaan että niiden täytyy nimenomaan olla siitä musiikista tulleita juttuja."
 
 Mitä tehtiin: valokuvattu taivas (Poly Haven, CC0), usva, tykkykuuset uudestaan, valokiila torven sävelille, filmikehitys. Kimallus poistettiin 14 otoksesta, joissa triangeli tai näppäys ei soi. Sokea katsoja arvioi aallon 2 ja pyysi kolme asiaa: teko ja seuraus samaan kuvaan (m06, m07b), juoksu lähemmäs ja ilo kasvoille (m16a, m16b), tyhjään kohtaan tapahtumia (kartta, poro harjalla, pyörä odottamassa).
+
+### 24.12.2026 klo 2.55 – Niko katsoi videon 0:00–3:30 (sanatarkasti, sanelu)
+> "Loistavaa. (...) Teksti on edelleenkin erittäin hyvä ja nyt toi klarinetti alkaa soimaan saman tien, kun toi muuttuu toi maailma oikeaksi. Ja vähän niin kuin samantyyppistä efektiä mä niin kuin oletin näkeväni niin kuin seuraavallakin kerralla. Mutta siellä ne korkeuskäyrät jotenkin oudosti eli niin kuin ei niiden pitäisi, koska tietysti asian korkeus ei muutu todellisuudessa."
+
+> (railot) "nyt upeasti niin, noi mun välkkyy vähän niin kuin tahdissa, koska mä toivoisin, että mieluummin toi jousimusiikki on tuollaista aaltoilevaa. Niin, että voisiko ne aaltoilla enemmän (...) nyt ne niin kuin menee (...) 1, 2, 3, 4 tyyppisesti, kun mä haluaisin, että se enemmänkin noudattaisi sitä niin kuin fraasin kaarta tavallaan niin kuin jousisoittimessa."
+
+> "Sitten kohtausten välillä jostain syystä kuvamuoto muuttuu (...) siinä on joku outo niin kuin frame-koon muutos siinä, eli mietin noita taitteet vielä kunnolla."
+
+> "kun kiivetään ylemmäs, niin toi on itse asiassa ihan hyvä toi siirtymä tonne, että tie on päättyy (...) Mutta mietin vähän, että miten se tie kulkisi niin kuin oikeasti noita korkeuskäyriä pitkin ja tietysti se korkeuskäyrähän ei tietystikään elä silloin, kun me siirrytään, että ainoastaan perspektiivi muuttuu."
+
+> "Ja tämä on tosi hyvä, kun lähestytään eläintä, mutta niin kuin toi ele, kun toi säikähtää toi poro, niin ei siinä mun mielestä tarvitse olla jalantömäätystä, vaan niin kuin ne vaan säikähtää jotain. Ja se on niin kuin ehkä kullervolle jopa vielä sydäntä särkevämpää. Sitten kun hän katsoo omaa kättään, mikä oli niin kuin ojossa poroa kohti, niin siinä toi villapaita ei toimi kunnolla."
+
+> "Ja tämä, missä hän raskaasti kävelee ja heittelee jotain lunta edestakaisin, niin se ei oikein toimi kunnolla, se on lähinnä koominen. Se näyttää siltä, että se jotenkin marssii niin kuin armeijassa (...) toi lumi näyttää hyvältä ja näin pois lukien silloin, kun toi marssii toi kullervo, niin silloin se lumi ei oikein näytä yhtään hyvältä. (...) Mutta sitten kun pystyisi vähän hillitsemään, niin se näyttäisi varmaan hyvältä."
+
+> "missä toi puusta tippuu, noi lumet on ihan hyvä, mutta mietis miten puusta tippuu lumet, sillä ei tipu neulaset myöskin. Tietysti se oli vähän tommonen raaka toi efekti (...) taustalla on tuommoisia puita, missä ei ollenkaan neulasia, niin se on vähän outoa (...) ne näyttää enemmän joltakin haruksilta tai joltakin paljailta puilta, missä on liian pitkät oksat."
+
+> "toi kohta, mistä toi saana näkyy, niin on ihan tähän mennessä niin kuin omia niin kuin lempikohtia, että se on niin kuin tosi hieno. Ja miten höyrystyy toi tuosta suusta toi höyry, niin se näyttää tosi hienolta ja tosi upeata."
+
+> "Sitten kun toi lumimyrsky alkaa, niin se pitäisi ehkä olla vähän pidempi kohtaus, että se alkaa niinku tavallaan vähitellen, kun toi musiikki nousee, niin että se ei ole noin niinku äkillinen niinku muutos."
+
+> "yhtäkkiä juostaan porojen kanssa, niin mun mielestä ehkä tämä kohtaus nyt ei oikein toimi. Noi kädet näyttää jotenkin vähän [huonolta]. (...) olisiko se niin, vaikka ne porot juoksis jossakin niin kuin kauempana tuolla. (...) toi tietysti tuohon triangelikohdassa niin kuin sopii hienosti, että noi porot juoksis ja vähän niin kuin säikkyisi tuolla, mutta mietin vähän, että mitä se kullervo sittenkin sen ajan siinä."
+
+> "tää on hyvä idea että toi pyörä on vähän niin kuin hautautunut tuonne lumeen, että se niin kuin aluksi sutii tuossa noin, se sopii tuohon musiikkiin tosi hyvin. (...) mutta yhtäkkiä se niin kuin lähtee siitä niin kuin rakettiin liikkeelle, niin se nyt ei ole kovin luonnollinen."
+
+> "Mutta näyttää tosi hyvältä. Sä oot tehnyt hemmetin hyvää työtä. Tää on just semmoinen tasonnosto, mitä mä oon odottanut (...) tää luonto näyttää hienolta ja toi lumi näyttää hyvältä (...) ollaan tosi lähellä jo. Tosi hyvä, tosi hyvä."
+
+### 24.12.2026 klo 3.05 – Niko: seuraavat kolme minuuttia uuteen paikkaan (sanatarkasti, sanelu)
+> "musta tuntuu, että nämä niinku on käytetty nyt noi ajatukset jo (...) musiikki palaa tavallaan alkuun, kyllä, mutta se palaa niinku vähän muuttuneena. Eli miten se niinku näytettäisi, että musiikki on niinku samaa, mutta erilaista. (...) toistettu vaan niinku näitä samoja ideoita, mitä on jo aikaisemmin. Eli on noi porot ja pyörä ja tuo metsä. (...) Niin mikä on niinku sitten se uusi juttu?"
+
+> "voisiko se olla vaikka 3D, se bussipysäkki, mikä tehtiin siihen aikaisempaan versioon, mutta nyt niin kuin Blenderillä tehtynä. Mun mielestä siinä oli ihan hyvä tunnelma ja mietit, että mitähän siellä bussipysäkillä sitten voisi tapahtua tässä leikkisessä hetkessä, tai sitten (...) bussipysäkki ja se yöllinen metsä, missä oli se, mä tykkäsin siitä pöllöstä, joka sieltä lennähti"
+
+> "voit itse miettiä, että mitäs leikkisää siellä metsässä voisi tapahtua, että mennään tavallaan niin kuin ihan uuteen paikkaan ja niin kuin mistä syystä (...) noin 3 muistoa kartalla. En nyt oikein tiedä. Mitä se ei oikein niin kuin välity tosta nyt. (...) mietin vaikka seuraavaa 3 minuuttia nyt vaan selvästi (...) jotain noita vastatuulijuttuja. Se voisi olla ehkä ihan hyvä asia. Toi näyttää joltakin uudelta asialta (...) Mutta edelleen jo niin kuin lähtien sieltä musiikista nämä kaikki jutut."
+
+Päätös: aalto 3 uusiksi: pysäkki, pöllö ja yömetsä, myöhästyminen bussista, tie ja vastatuuli, aurinko ja pöllön paluu (`docs/VISIO.md`).
+
+### 24.12.2026 klo 3.10 – Niko: tuottaja arvioi, ei vain rakenna (sanatarkasti)
+> "ootko sä samaa mieltä, että tällä niinku projektin tuottajana, että noi mitä ehdotin, niin toimis. (...) Mähän vaan niin ehdotin, että sä et mun mielestä voi olla vaan, että okei, rakennan, vaan että sun täytyy niin kuin oikeasti suhteuttaa nämä mun ehdotukset siihen musiikkiin, että se toimisi. Että onko se oikeasti oikea suunta. Jos ei ole, niin rohkeasti sanot, että ei ole ja ehdotat jotain muuta."
+
+> "kun kerta meillä on ollut nyt tällainen niin kuin paikkajuttu (...) olisiko tämä nyt sitten liittynyt vaikka sitten sinne harjulle, että olisiko se löytänyt siihen harjuunkin sitten sen maastodatan"
+
+Arvio mitattiin (`annotations/draama_kullervo1.json` ja ääni): pysäkki ja pöllö kantavat 3:30–5:02, eivät kohtaa 5:29–6:28, jossa tarvitaan aava. Muusikkokriitikon kuusi löydöstä otettiin käsikirjoitukseen.
+
+> (klo 3.12) "voit kanssa miettiä sellaista asiaa, että ollaanko me vielä talvessa, kuluuko niinku aikaa eteenpäin, onko nyt niinku tullut kevät jo. Mulle käy kaikki."
+
+Päätös: 3:30 alkaa kevättalvi (räntä, märkä tie, vettä jään päällä); täyttä kevättä ei, koska kooda tarvitsee jään.
+
+> (klo 3.14) "edelleen on talvi, okei, mutta niin kuin mennään selvästi kohti kevättä (...) Onko sä miettinyt siis, että se kooda voisi olla siis jotain muutakin kuin jään repeäminen? (...) toimiiko se oikeasti, niin siitä mä en ole varma vielä, mä en ole nähnyt sitä. Elikkä onko vahvempi idea, että mennään kohti talvesta kohti kevättä ja siitä kohti kesää? (...) nyt et voi vaan sanoa, että joo, hyvä idea, vaan sinun täytyy oikeasti katsoa sieltä"
+
+Tuottajan arvio mitattuna: kooda on koko osan suurin äkillinen muutos (−42 → −3 dB, isku 38 dB), teema julistuksena puolta hitaampana ja neljä raskasta askelta alas; e-molli pysyy viimeiseen säveleen, duuri on vain ohimenevä (E 6:28, F 11:49). Siis: kevät kyllä, kesä ei. Kooda on **jäidenlähtö**: sama hetki, jossa talvi päättyy. Nykyinen toteutus näyttää laavakennolta, joten se tehdään uusiksi: vesi lauttojen välissä, punainen vain taivaan heijastuksena.

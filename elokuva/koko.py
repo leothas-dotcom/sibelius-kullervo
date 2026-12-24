@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-E, W, H, FPS = Path("build/elokuva"), 1920, 1080, 24
+E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                                       # koko elokuva samassa 2:1-kuvassa
 # aikajana: jaksot järjestyksessä; jokaisella kansiot parhaasta huonoimpaan
 JAKSOT = [("alku", ["alku_filmi", "alku5v"]), ("metsa", ["aalto2_filmi", "aalto2b_filmi"]), ("tuisku", ["aalto3_filmi", "kuvat_filmi/tuisku"]), ("paluu", ["aalto4_filmi", "kuvat_filmi/paluu"]), ("demo", ["demo_filmi", "demo3"]), ("loppu", ["loppu_filmi", "kuvat_filmi/loppu"])]
 KARKEA = {"aalto2b_filmi"}
@@ -73,15 +73,10 @@ def valitse(n, i, m, ka):
 def lue(f):
     x = cv2.imread(str(f))
     h, w = x.shape[:2]
-    if w == 640:                                                             # karkea 16:9 rajataan samaan kuvasuhteeseen kuin valmis jakso
+    if h > w // 2:                                                           # 16:9 (alku ja kooda) rajataan samaan kuvasuhteeseen kuin muu elokuva
         x = x[(h - w // 2) // 2:(h + w // 2) // 2]
-        h = x.shape[0]
-    k = min(W / w, H / h)
-    x = cv2.resize(x, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-    y = np.zeros((H, W, 3), np.uint8)
-    a, b = (H - x.shape[0]) // 2, (W - x.shape[1]) // 2
-    y[a:a + x.shape[0], b:b + x.shape[1]] = x
-    return y
+    k = W / w
+    return x if k == 1 else cv2.resize(x, (W, H), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
 
 
 def kuva(q):

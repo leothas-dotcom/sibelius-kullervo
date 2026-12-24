@@ -58,6 +58,21 @@ def lappi():
     F = np.where(n, F * (1 - w) + w * (np.clip(gaussian_filter(F, 40), 480, 900) + k), F).astype(np.float32)
     np.save(D / "lappi" / "korkeus.npy", F)
     print("lappi", F.shape, F.min(), F.max())
+def harju():
+    """Punkaharju -> maasto/harju.npz. Lehdet: funet .../dem10m/2019/M5/M54/M5423, M5424 ja N5/N53/N5313. Origo harjutiellä E 625400, N 6850200; +x itään, +y pohjoiseen; z = 0 on järven pinta (Puruvesi ja Pihlajavesi, 76,3 m)."""
+    H = np.zeros((3600, 2400), np.float32)          # rivi 0 = N 6870000, sarake 0 = E 620000
+    for n, (e, k) in {"M5423": (620000, 6834000), "M5424": (620000, 6846000), "N5313": (620000, 6858000)}.items():
+        r = (6870000 - (k + 12000)) // 10
+        H[r:r + 1200] = np.asarray(Image.open(D / "harju" / f"{n}.tif")).astype(np.float32)
+    g = np.hypot(*np.gradient(H))
+    from scipy.ndimage import binary_opening
+    j = binary_opening((np.abs(H - 76.35) < .35) & (g < .05), iterations=2)
+    r0, c0 = (6870000 - 6850200) // 10, (625400 - 620000) // 10
+    r, c = slice(r0 - 700, r0 + 701), slice(c0 - 540, c0 + 701)
+    z, j = (H - 76.3)[r, c][::-1].T, j[r, c][::-1].T                        # [x, y]
+    x, y = 10.0 * np.arange(-540, 701), 10.0 * np.arange(-700, 701)
+    np.savez_compressed(D / "harju.npz", z=np.where(j, 0, z).astype(np.float32), jarvi=j, x=x.astype(np.float32), y=y.astype(np.float32))
+    print("harju", z.shape, "korkein", z.max(), "vettä", j.mean().round(2), "origo", z[540, 700])
 if __name__ == "__main__":
     import sys
-    lappi() if "lappi" in sys.argv else tee()
+    lappi() if "lappi" in sys.argv else harju() if "harju" in sys.argv else tee()
