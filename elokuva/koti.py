@@ -1021,16 +1021,18 @@ def k08(o):
     a, b = T("loppuisku"), T("loppuisku") + .46
     ka = keho((-.15, 1.6, LAT + 1.62)) * np.ones((o.n + 1, 1))
     s1, h1 = T("sointu_1"), T("loppuhuokaus_1")
-    ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=lambda t: .12 * float(t < T("loppuhuokaus_1") + 60), murtuu="poissa", auki=raollaan, oven_valo=lambda t: .62 if t < b + .02 else 0.0, lukko=lambda t: ((1.0, .05, .03), 1.0 if t > b else 0.0), kuu=.5, valotus=1.05)
+    ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=lambda t: .12 * float(t < T("loppuhuokaus_1") + 60), murtuu="poissa", auki=raollaan, oven_valo=lambda t: .24 if t < b + .02 else 0.0, lukko=lambda t: ((1.0, .05, .03), 1.0 if t > b else 0.0), kuu=.5, valotus=1.05)
     h = mies(o, 2)
     n = o.n + 1
     kello = np.minimum(o.t, b + .55) + np.maximum(o.t - s1, 0) * .5                       # tauossa hänkin seisoo
     e = ME.seisoo(o, h, ko.maa, PI, (.02, -1.26), a=2.2, nop=.02, rauha=.9, syv=0.0)
     is_ = S_(o.t, a - .22, a + .05) * (1 - S_(o.t, b + .15, b + .75))
+    iv = S_(o.t, a - .20, a + .03) * (1 - S_(o.t, a + .14, b))                          # vasen lyö, oikea ottaa vastaan
+    io = S_(o.t, a + .18, b) * (1 - S_(o.t, b + .15, b + .75))
     e.L[:, 2] -= .40 * S_(o.t, a + .20, b + .22)                                        # seuraa ovea vasta, kun levy on ohittanut hänet
     nojaa(e, .04 + .16 * is_ + .16 * S_(o.t, b + .1, b + .5))
-    e.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .7, "neck02": .5, "neck03": .3}, M.Ry(.34 * (1 - S_(o.t, a - .05, b)) - .16 * is_))
-    # käsi oven reunan takana, sitten se työntää levyn kiinni ja jää ovea vasten
+    e.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .7, "neck02": .5, "neck03": .3}, M.Ry(.34 * (1 - S_(o.t, a - .05, b)) + .14 * iv - .16 * io))
+    # levyn ulkopinta on kamerasta poispäin: sitä lyö vasen käsi, jonka koko varsi on levyn takana. Oikea nousee vasta, kun levy on ohittanut sen, ja jää ovea vasten
     kul = -1.80 * np.array([raollaan(q) for q in o.t])
     r = np.interp(o.t, [a, b], [.78, .56])
     ul = np.column_stack([np.sin(kul), -np.cos(kul)])                                   # levyn ulkopinnan normaali
@@ -1041,7 +1043,10 @@ def k08(o):
     M.polvistu(e, PI, S_(o.t, h1 - .02, h1 + .75), S_(o.t, h1 + .12, h1 + .95), o.t, askel=np.zeros(n), istuu=S_(o.t, h1 + .7, h1 + 1.8))
     nojaa(e, .30 * polv)
     koh = re * (1 - m) + ovel * m + np.column_stack([0 * o.t, -.62 * polv, 0 * o.t])
-    ny = S_(o.t, o.t0 + .25, o.t0 + .80)                                              # tarttuu oven reunaan ennen iskua
+    veto = S_(o.t, a - .34, a - .12) * (1 - S_(o.t, a - .10, a + .01)) * .15             # käsi irtoaa levystä ja lyö siihen
+    va = np.column_stack([-TA.OVI_L / 2 + .014 + .74 * np.cos(kul) + (.062 + veto) * ul[:, 0], np.full(n, LAT + 1.27), -(TA.OVI_Y - .092 * (kul < -.02) + .74 * np.sin(kul) + (.062 + veto) * ul[:, 1])])
+    e.kasi("L", va, S_(o.t, o.t0 + .20, o.t0 + .75) * (1 - S_(o.t, a + .18, b + .10)), kyynar=np.array([-.75, -.5, .35]), kammen=(np.array([.05, 1.0, -.12]), np.array([.93, 0, -.37])), akselilla=True)
+    ny = S_(o.t, a + .17, b + .02)
     e.kasi("R", koh, ny, kyynar=np.array([.7, -.6, .3]), kammen=(np.array([.05, 1.0, -.05]), np.array([0, 0, -1.0])), akselilla=True)
     e.katso(ka, .55 * (1 - S_(o.t, a - .15, a + .1)))
     e.katse(ka, 1.0 * (1 - S_(o.t, a - .1, a + .2)))
@@ -1050,9 +1055,9 @@ def k08(o):
     kulta = DE.seuraa(o, h, (-.2, 1.6, 1.5), (0, 0, 1.3), 0, .5, KULTA, "Ovesta")
     ku = DE.seuraa(o, h, (1.6, -2.4, 2.4), (0, 0, 1.2), 60, 1.2, (.50, .66, 1.0), "Kuutamo")
     AL.vain(o, (kulta, ku), h.osat)
-    o.joka(lambda t, i: setattr(kulta.data, "energy", 15 * raollaan(t) / RAKO))
+    o.joka(lambda t, i: setattr(kulta.data, "energy", 1.5 * raollaan(t) / RAKO))
     DE._ei_heijastu(o)
-    ME.Kiteet(o, (0, -.9, LAT + 1.3), (1.3, .9, 1.2), n=2600, koko=.0024, putoa=.75, tuuli=(0, -.12), aika=lambda t: min(t, b + .60) + max(t - s1, 0) - o.t0, vari=(.80, .88, 1.0), teho=1.6)
+    ME.Kiteet(o, (0, -.9, LAT + 1.3), (1.3, .9, 1.2), n=2600, koko=.0024, putoa=.75, tuuli=(0, -.12), aika=lambda t: min(t, b + .60) + max(t - s1, 0) - o.t0, vari=(.80, .88, 1.0), teho=1.6, maara=lambda t: .06 + .94 * float(S_(t, a, b + .12)))      # pöly irtoaa iskusta
     r1 = np.random.default_rng(8)
     k = 260
     P = np.column_stack([np.full(k, h1 + .15) + r1.uniform(0, .9, k), .02 + r1.normal(0, .03, k), np.full(k, -.35) + r1.normal(0, .03, k), LAT + .95 + r1.normal(0, .03, k), r1.normal(0, .12, k), r1.uniform(.2, .6, k), r1.normal(.10, .10, k), r1.uniform(.05, .14, k), r1.uniform(1.2, 2.6, k)])

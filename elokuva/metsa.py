@@ -392,13 +392,14 @@ class Pilvet:
 
 
 class Kiteet:
-    """Lumi ja jääkiteet ilmassa. valke(t) 0..1 = kuinka paljon ne kimaltavat (triangeli, näppäykset); aika(t) = oma kello, fermaatissa se seisoo."""
-    def __init__(self, o, keski, ala, n=2500, koko=.0022, putoa=.35, tuuli=(.15, .05), valke=lambda t: 0.0, aika=None, vari=(1.0, .80, .52), siemen=5, varina=.0, teho=7.0):
+    """Lumi ja jääkiteet ilmassa. valke(t) 0..1 = kuinka paljon ne kimaltavat (triangeli, näppäykset); aika(t) = oma kello, fermaatissa se seisoo. maara(t) 0..1 = kuinka suuri osa kiteistä on ilmassa."""
+    def __init__(self, o, keski, ala, n=2500, koko=.0022, putoa=.35, tuuli=(.15, .05), valke=lambda t: 0.0, aika=None, vari=(1.0, .80, .52), siemen=5, varina=.0, teho=7.0, maara=None):
         import pinta as PP
         r = np.random.default_rng(siemen)
         self.o, self.keski, self.ala, self.v, self.valke, self.aika = o, keski, np.asarray(ala, float), np.array([tuuli[0], tuuli[1], -putoa]), valke, aika or (lambda t: t)
         self.p0, self.f = r.uniform(-1, 1, (n, 3)) * self.ala, r.uniform(0, 6.28, (n, 3))
         self.k, self.nop, self.varina = koko * r.lognormal(0, .45, n), r.uniform(.7, 1.4, n), varina
+        self.maara, self.arpa = maara, r.random(n)
         self.obs = []
         for nimi, em in (("Hiutale", .10), ("Valke", teho)):
             m, s, ul = uusi(nimi)
@@ -420,7 +421,9 @@ class Kiteet:
         q = self.p0 + self.v * (a * self.nop)[:, None] + (.12 + self.varina) * np.sin(u * 1.1 * (1 + 3 * self.varina) + self.f)
         q = (q + self.ala) % (2 * self.ala) - self.ala + np.asarray(self.keski(t, i) if callable(self.keski) else self.keski, float)
         d = np.linalg.norm(q - np.asarray(self.o.kam.location), axis=1) if getattr(self.o, "kam", None) else np.full(len(q), 8.0)
-        k = np.maximum(self.k, d * .00028) * S_(d, .5, 1.5)
+        k = np.clip(self.k, d * .00028, d * .0024) * S_(d, .5, 1.5)                               # yläraja: iso hiutale lähellä kameraa näyttäisi lentävältä pallolta
+        if self.maara:
+            k = k * np.clip((float(self.maara(t)) - self.arpa) * 12 + .5, 0, 1)
         w = float(self.valke(t))
         val = np.maximum(0, np.sin(u * 5.0 * self.nop + self.f[:, 0] * 7)) ** 14 * w                 # kukin kide välähtää omalla hetkellään, kun se kääntyy valoon
         for ob, kk in zip(self.obs, (k, k * 1.1 * (val > .05) * np.sqrt(val) * S_(d, 1.6, 3.6))):

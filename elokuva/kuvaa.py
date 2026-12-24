@@ -38,7 +38,7 @@ for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue
     if osuudet is not None and "KERROS" not in os.environ and os.environ.get("JATKA"):             # kuvat, jotka ovat jo tallessa, ohitetaan
-        jo = lambda q: (ulos / f"{n}_{int(q * 100):02d}.jpg").exists()
+        jo = lambda q: (ulos / f"{n}_{round(q * 1000):03d}.jpg").exists()
         omat[n] = ":".join(str(q) for q in ([float(x) for x in omat[n].split(":")] if n in omat else osuudet) if not jo(q))
         if not omat[n]:
             continue
@@ -55,7 +55,7 @@ for n, t0, t1, fn in O.otokset():
             o.renderoi(k, koko, nayte, vali)
         else:
             for q in ([float(x) for x in omat[n].split(':')] if n in omat else osuudet):
-                i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); pa = getattr(o, "paate", ".jpg"); (ulos / f"{i:05d}{pa}").replace(ulos / f"{n}_{int(q * 100):02d}{pa}")
+                i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); pa = getattr(o, "paate", ".jpg"); (ulos / f"{i:05d}{pa}").replace(ulos / f"{n}_{round(q * 1000):03d}{pa}")
         print(f"otos {n} {t0:.2f}-{t1:.2f} rakennus {rak:.1f} s, yhteensä {time.time() - t:.1f} s", file=loki)
     except Exception:
         virhe = True; print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
