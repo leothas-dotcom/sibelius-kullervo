@@ -32,6 +32,8 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 - **Myrsky kuuluu mukaan** (24.12. aamuyöllä): 2:58 metsänrajalla ja 5:29–6:28 takatalvena penkereellä.
 - **Loppu on ovella, ei jäidenlähtöä** (sanottu kahdesti). Bussissa hän ei saa vain istua. Finaalissa saa käyttää kaikkia keinoja, musiikki sanelee.
 - **Teolla on seuraus hänelle** (klo 3.25): poron säikähdys on malliesimerkki. Pelkkä hieno kuva on "mahtailua". Loppu: hän löytää kotinsa, mutta hänet käännytetään; orpous ja itsesääli näkyvät; kaikki jää auki seuraaville osille ("kauhea cliffhangeri").
+- **Koko elokuva katsottu (24.12. klo 9–10): "aivan upeata työtä", "todella koskettava".** Pysyvästi siitä: kartta vain kerran, puissa ei käyriä · lumi ei palaa puihin · mikään ei ilmesty käteen tai katoa siitä: vaikea kohta ratkaistaan leikkauksella · kädet luonnollisina joka kuvassa, koputus rystysillä · oven alla vain varjo · hän ei katoa kuvasta kesken kohtauksen · lopullinen korkealla laadulla, ei tyylikokeita.
+- **Kritiikki koskee yksityiskohtaa, ei ideaa** (klo 10.16): korjataan vika, ei vaihdeta koko asiaa. Yhtä tehostetta yksi, ei kolmea ("mieti mikä on oikea määrä").
 - Lempikohtia: Saana näkyy, huuru suusta, poron lähestyminen, tie päättyy lumeen, pyörä sutii hangessa.
 
 Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.
