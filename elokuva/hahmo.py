@@ -251,6 +251,7 @@ class Ihminen:
                 q["v"][:, 1] -= asu.get("helma", .055) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
                 yy = q["v"][:, 1] / self.ko
                 q["v"] = q["v"] + self._normaalit(q) * self.ko * (np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.044, .041, .027, .017, .008]) - .004 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .22) / .06, 0, 1) - .012 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .56) / .08, 0, 1))[:, None]
+                self._resori(q)
             
             m = m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
             self.materiaalit[nimi_] = m
@@ -275,6 +276,46 @@ class Ihminen:
         self.osat = [self.ob, self.hius, *self.vaatteet]
 
     # ----- rakennus -----
+    def _resori(self, q, vara=.0075, pituus=.085):
+        """Hihansuu kapenee ranteeseen niin kuin neuleen resori: muuten se on leveä tyhjä putki, josta käsi törröttää."""
+        k, j, ko = K.VARTALO_N, self.luut, self.ko
+        for p in "LR":
+            W = j[f"wrist.{p}"]["paa"]
+            a = W - j[f"lowerarm02.{p}"]["paa"]
+            a = a / np.linalg.norm(a)
+            e1 = np.cross(a, [0, 1.0, 0])
+            e1 /= np.linalg.norm(e1)
+            e2 = np.cross(a, e1)
+            luut_ = [n for n in self.painot if n.endswith(f".{p}") and n.startswith(("lowerarm", "wrist", "metacarpal"))]
+            w = np.zeros(k)
+            for n in luut_:
+                for i, x in self.painot[n]:
+                    if i < k:
+                        w[i] += x
+            I = self.v[:k][w > .7] - W                                                      # käsivarren iho ilman sormia
+            sI = I @ a
+            v = q["v"] - W
+            s = v @ a
+            lah = (np.linalg.norm(v - s[:, None] * a, axis=1) < .11 * ko) & (s > -.20 * ko) & (s < .10 * ko)
+            if not lah.any():
+                continue
+            paa = s[lah].max()
+            m = np.clip((s - (paa - pituus * ko)) / (.6 * pituus * ko), 0, 1)
+            m = m * m * (3 - 2 * m) * lah
+            for i in np.flatnonzero(m > 0):
+                g = np.exp(-((sI - s[i]) / (.010 * ko)) ** 2) + 1e-9
+                c = (I * g[:, None]).sum(0) / g.sum()                                       # ihon poikkileikkauksen keskikohta
+                c = c - (c @ a - s[i]) * a
+                d = v[i] - c
+                r = np.linalg.norm(d) + 1e-9
+                R = I - c - ((I - c) @ a)[:, None] * a
+                rI = np.linalg.norm(R, axis=1)
+                ku = (R @ d) / (rI * r + 1e-9)
+                h = g * np.exp((ku - 1) / .06)
+                kohde = (rI * h).sum() / h.sum() + vara * ko
+                v[i] = c + d / r * (r + (kohde - r) * m[i])
+            q["v"] = v + W
+
     @staticmethod
     def _normaalit(q):
         n = np.zeros_like(q["v"])

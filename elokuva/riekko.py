@@ -391,6 +391,8 @@ class _Poly(ME.Pilvet):
     def __init__(self, o, rivit, t, tiheys, **k):
         self.t, self.ti = t, tiheys
         super().__init__(o, rivit, tiheys=tiheys, **k)
+        if getattr(self, "ob", None) is None:                                               # mittarissa pilviä ei rakenneta
+            return
         self.arvo = self.ob.modifiers[0].node_group.nodes["Set Material"].inputs["Material"].default_value.node_tree.nodes["tiheys"].outputs[0]
 
     def paivita(self, t, i):

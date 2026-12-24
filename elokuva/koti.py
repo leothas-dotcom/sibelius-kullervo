@@ -468,7 +468,7 @@ def p08(o):
     koputtaa(e, "R", .13, 1.38, k, w)
     e.katso(keho((.05, .1, LAT + 1.45)), .6)
     e.katse(keho((.05, .1, LAT + 1.42)), 1.0)
-    DE.nayttele(o, h, e, (.3, lambda t: .25 + .70 * float(S_(t, T("h_urkupiste") - 1.6, T("h_urkupiste") - .2))))
+    DE.nayttele(o, h, e, (.52, lambda t: .25 + .70 * float(S_(t, T("h_urkupiste") - 1.6, T("h_urkupiste") - .2))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35, "hellyys": .45})
     HU.Huuru(o, h, vali=2.4, voima=1.3)
     valaise(o, h, 11, 30)
@@ -544,9 +544,9 @@ def p09c(o):
     h = mies(o, 2)
     k12, tp = KUTSUT[11], T("kaari_4")
     maa = type("M", (), dict(uppo=0.0, __call__=lambda s, x, y: 0 * np.asarray(x, float) + .28))()   # kinos ikkunan alla
-    e = ME.seisoo(o, h, maa, PI, (x0 + .06, -.42), a=1.6, nop=.25, rauha=.7, syv=0.0)
+    e = ME.seisoo(o, h, maa, PI, (x0 - .03, -.42), a=1.6, nop=.25, rauha=.7, syv=0.0)
     w = S_(o.t, T("kaari_huippu") - 2.4, T("kaari_huippu") - .9) * (1 - S_(o.t, tp - .3, tp + .8))
-    e.ote("R", "kammen", keho((x0 + .175, .040, za + .50)), (0, 0, 1.0), 0.0, w, kierto=-8)
+    e.ote("R", "kammen", keho((x0 + .185, .040, za + .47)), (0, 0, 1.0), 0.0, w, kierto=-8)
     n = S_(o.t, tp, tp + 1.4)[:, None]
     ka = keho((x0 - .1, 2.4, za + .55)) * (1 - n) + keho((x0 - 4.0, -1.5, 1.2)) * n
     e.katso(ka, .85)
@@ -682,8 +682,9 @@ class Lahipisara:
         self.o, self.p, self.k, self.z0, self.h, self.v, self.r = o, np.asarray(paikka, float), katto, z0, sorted(hetket), voima, r
         m, s, ul = PY.uusi("Lahipisara")
         l = s.n("ShaderNodeLayerWeight", {"Blend": .35}, "Facing")
-        e = s.n("ShaderNodeEmission", {"Color": (.70, .84, 1.0), "Strength": s.m("MULTIPLY", s.m("ADD", .35, s.m("MULTIPLY", s.m("POWER", l, 2.0), 3.0)), s.arvo("teho", 1.0))})
-        s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfGlossy", {"Color": (.8, .9, 1.0), "Roughness": .05})}).outputs[0], ul.inputs[0])
+        # vesi: maisema taittuu pisaran läpi, ja vain reuna kiiltää. Tasainen hohto näytti valkoiselta soikiolta.
+        e = s.n("ShaderNodeEmission", {"Color": (.70, .84, 1.0), "Strength": s.m("MULTIPLY", s.m("ADD", .015, s.m("MULTIPLY", s.m("POWER", l, 3.5), 1.5)), s.arvo("teho", 1.0))})
+        s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfGlass", {"Color": (.90, .95, 1.0), "Roughness": .02, "IOR": 1.33})}).outputs[0], ul.inputs[0])
         self.m, self.ob = m, []
         for j in range(2):                                                             # putoava ja seuraavaksi kasvava
             bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=1.0)
@@ -1092,8 +1093,8 @@ def k07b(o):
     nojaa(e, .05 * (1 - pel) - .06 * pel)
     e.L[:, 2] += .12 * S_(o.t, t + .25, t + 1.0)                                           # askel taaksepäin
     alas = 1 - S_(o.t, o.t0 - .15, o.t0 + .35)                                             # katse nousee varjosta kasvoihin
-    ka = keho((-.05, .10, LAT + 1.64)) * (1 - alas)[:, None] + keho((-.3, -1.9, .3)) * alas[:, None]
-    e.katso(ka, .75)
+    ka = keho((-.05, .10, LAT + 1.64)) * (1 - alas)[:, None] + keho((-.3, -3.4, .5)) * alas[:, None]
+    e.katso(ka, .55)
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .35)
     h.ilmeile(o.ruudut, o.t, lambda q: {"toivo": float(1 - S_(q, t + .05, t + .5)), "kauhu": float(S_(q, t + .10, t + .60))}, raapays=False)
@@ -1132,7 +1133,7 @@ def k08(o):
     r = np.interp(o.t, [a, b], [.78, .56])
     ul = np.column_stack([np.sin(kul), -np.cos(kul)])                                   # levyn ulkopinnan normaali
     re = np.column_stack([-TA.OVI_L / 2 + .014 + r * np.cos(kul) + .062 * ul[:, 0], np.full(n, LAT + 1.30), -(TA.OVI_Y - .092 * (kul < -.02) + r * np.sin(kul) + .062 * ul[:, 1])])
-    ovel = np.tile(keho((.10, TA.OVI_Y - .058, LAT + 1.34)), (n, 1))
+    ovel = np.tile(keho((.10, TA.OVI_Y - .058, LAT + 1.47)), (n, 1))
     m = S_(o.t, b - .06, b + .10)[:, None]
     polv = S_(o.t, h1 - .05, h1 + 1.1)
     M.polvistu(e, PI, S_(o.t, h1 - .02, h1 + .75), S_(o.t, h1 + .12, h1 + .95), o.t, askel=np.zeros(n), istuu=S_(o.t, h1 + .7, h1 + 1.8))

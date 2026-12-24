@@ -333,6 +333,39 @@ class Esitys:
         self.kierrot = getattr(self, "kierrot", {})
         self.kierrot[p] = np.degrees(tau)
 
+    def _ranne(self, p, Rk, w):
+        """Käsi kääntyy asentoon Rk samaa kiertosuuntaa koko matkan ja sitä kautta, jossa ranne taittuu vähemmän. Suora sekoitus hyppäsi puolessa välissä toiselle puolelle."""
+        l, j = f"wrist.{p}", self.luut
+        G0 = self.G[l]
+        D = np.einsum("nij,nkj->nik", np.broadcast_to(Rk, G0.shape), G0)
+        ku = np.arccos(np.clip((np.trace(D, axis1=1, axis2=2) - 1) / 2, -1, 1))
+        ax = np.stack([D[:, 2, 1] - D[:, 1, 2], D[:, 0, 2] - D[:, 2, 0], D[:, 1, 0] - D[:, 0, 1]], 1)
+        pi = ku > np.pi - .05                                                               # lähellä puolta kierrosta akseli luetaan symmetrisestä osasta
+        for i in np.flatnonzero(pi):
+            q = np.linalg.eigh((D[i] + D[i].T) / 2)[1][:, -1]
+            ax[i] = q * (1 if q @ ax[i] >= 0 else -1)
+        ax = ax / (np.linalg.norm(ax, axis=1, keepdims=True) + 1e-12)
+        for i in range(1, self.n):                                                          # sama suunta ruudusta toiseen
+            if ax[i] @ ax[i - 1] < 0:
+                ax[i], ku[i] = -ax[i], -ku[i]
+            ku[i] += 2 * np.pi * np.round((ku[i - 1] - ku[i]) / (2 * np.pi))
+        f0 = j[f"finger3-1.{p}"]["paa"] - j[l]["paa"]
+        P = self.P()
+        kv = P[l] - P[f"lowerarm01.{p}"]
+        kv = kv / np.linalg.norm(kv, axis=1, keepdims=True)
+        paras = None
+        for k in (0, 1, -1):
+            G = kierto_akselista(ax, (ku + 2 * np.pi * k) * w) @ G0
+            v = np.einsum("nij,j->ni", G, f0 / np.linalg.norm(f0))
+            h = np.degrees(np.arccos(np.clip((v * kv).sum(1), -1, 1))).max() + .02 * np.degrees(np.abs(ku + 2 * np.pi * k)).max()
+            if paras is None or h < paras[0]:
+                paras = (h, G)
+        G = paras[1]                                                                        # matkalla (w < 1) ranne ei taitu yli 60 asteen: käsi odottaa kyynärvartta
+        v = np.einsum("nij,j->ni", G, f0 / np.linalg.norm(f0))
+        ra = np.arccos(np.clip((v * kv).sum(1), -1, 1))
+        yli = np.maximum(0, ra - np.radians(60)) * (1 - np.clip((w - .9) / .1, 0, 1))
+        self.G[l] = kierto_akselista(np.cross(v, kv), yli) @ G
+
     def _asento(self, p, laji, ranne, f, Rk, w):
         """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan."""
         n, Y = self.n, np.array([0, 1.0, 0])
@@ -369,7 +402,7 @@ class Esitys:
         ketju = (f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [])
         self._kaksi(*ketju, ranne, w, napa, tasan=True)
         self._sarana(p, w)
-        self._sekoita(f"wrist.{p}", Rk, w)
+        self._ranne(p, Rk, w)
         j = self.luut                                                                       # kyynärvarsi kiertyy pituusakselinsa ympäri käden mukana
         ak = np.einsum("nij,j->ni", self.G[f"lowerarm01.{p}"], j[f"wrist.{p}"]["paa"] - j[f"lowerarm02.{p}"]["paa"])
         ak /= np.linalg.norm(ak, axis=1, keepdims=True)

@@ -33,6 +33,7 @@ if os.environ.get("ELOKUVA") in ("metsa", "tuisku"):          # metsä, pilvet, 
     metsa.maa_verkot = lambda *a, **k: setattr(metsa.NYKY, "hanki", Tyhja())
     import hanki
     hanki.Hanki = Tyhja
+    hanki.tulojalki = hanki.pyoran_jaljet = lambda *a, **k: None
     if hasattr(O, "Syttyvat"): O.Syttyvat = Tyhja
 for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):
@@ -73,7 +74,7 @@ for n, t0, t1, fn in O.otokset():
                 Pw, Pe, Ps, Pf = (np.asarray(h.P[f"{l}.{p}"]) for l in ("wrist", "lowerarm01", "upperarm01", "finger3-1"))
                 kul = lambda u, v: np.degrees(np.arccos(np.clip((u * v).sum(1) / (np.linalg.norm(u, axis=1) * np.linalg.norm(v, axis=1) + 1e-9), -1, 1)))
                 ra, ky = kul(Pw - Pe, Pf - Pw), kul(Pe - Ps, Pw - Pe)
-                kasi.append(f"{p}: ranne {ra.max():.0f} kyynär {ky.min():.0f}-{ky.max():.0f}" + (f" KÄSI VÄÄRIN ruutu {int(ra.argmax())}" if np.percentile(ra, 95) > 58 or ky.max() > 152 else ""))
+                kasi.append(f"{p}: ranne {ra.max():.0f} kyynär {ky.min():.0f}-{ky.max():.0f}" + (f" KÄSI VÄÄRIN ruutu {int(ra.argmax())}" if np.percentile(ra, 95) > 58 or ky.max() > 152 else "") + (f" NYKÄISY yli 80 astetta ruuduissa {np.flatnonzero(ra > 80)[[0, -1]].tolist()}" if (ra > 80).any() else ""))
             d = np.asarray(h.P["upperarm01.L"])[:, :2] - np.asarray(h.P["upperarm01.R"])[:, :2]
             su = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); k = min(12, len(su) - 1)                  # hartiat: suurin kääntyminen puolessa sekunnissa ja koko otoksessa
             ka = (int(np.degrees(np.abs(su[k:] - su[:-k]).max())), int(np.degrees(np.ptp(su)))) if k > 0 else (0, 0)
