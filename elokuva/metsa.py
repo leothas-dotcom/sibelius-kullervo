@@ -144,6 +144,7 @@ def m_havu():
     vih = s.vari(s.ala(s.kohina(P, 3.0, 4, .6), .3, .7), (.012, .030, .020), (.034, .058, .034))
     kuura = s.m("MULTIPLY", s.ala(s.kohina(P, 9.0, 4, .7), .46, .66), .55)
     v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.62, .68, .74)), (.060, .042, .032))
+    v = s.vari(s.m("MULTIPLY", s.attr("puu", "Fac"), -1, raja=True), v, (.80, .84, .90))      # puu < 0: oksalle jäänyt lumi
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .62, "Specular IOR Level": .30})
     mx = s.n("ShaderNodeMixShader", {0: .22, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.10, .16, .07)})})
     usva(s, ul, mx)
@@ -288,7 +289,7 @@ class Metsa:
         ln = np.repeat(np.arange(len(j)), ns)
         i = (ka[ln] + r.random(len(ln)) * (ka[ln + 1] - ka[ln])).astype(int)
         n2 = len(ln)
-        self.pilvi = Pilvet(self.o, np.column_stack([self.pt[i] + r.uniform(-.02, .40, n2), self.pa[i], self.pv[i] * .9 + r.normal(0, .5, (n2, 3)) + [0, 0, -2.2], r.uniform(.30, .74, n2), r.uniform(.5, 1.3, n2) * self.kesto]),
+        self.pilvi = Pilvet(self.o, np.column_stack([self.pt[i] + r.uniform(-.02, .40, n2), self.pa[i], self.pv[i] * .7 + r.normal(0, .28, (n2, 3)) + [0, 0, -2.2], r.uniform(.26, .60, n2), r.uniform(.5, 1.3, n2) * self.kesto]),
                             pohja=self.pz[i], vajoaa=r.uniform(.10, .75, n2), tuuli=self.tu, tiheys=self.tiheys, vokseli=self.vokseli)
         print("paakkuja", m, "pölyhiukkasia", n, "pilven pisteitä", n2)
 
@@ -335,7 +336,7 @@ def _pilvi(n, vokseli=.22):
     """Lumipilvi: pisteistä tehty tilavuus, jonka läpi aurinko paistaa. Attribuutti sade = pisteen säde."""
     m, s, ul = uusi("Lumipilvi")
     P = s.n("ShaderNodeNewGeometry", ulos="Position")
-    k = s.ala(s.kohina(P, .95 * (.22 / vokseli) ** .85, 6, .66), .38, .66)                    # pienessä pöllähdyksessä myös kuvio on pieni
+    k = s.m("MULTIPLY", s.ala(s.kohina(P, .95 * (.22 / vokseli) ** .85, 6, .66), .36, .62), s.ala(s.kohina(P, 3.1 * (.22 / vokseli) ** .7, 5, .68), .40, .60))                    # pienessä pöllähdyksessä myös kuvio on pieni
     d = s.m("MULTIPLY", s.m("MULTIPLY", s.attr("density", "Fac"), k), s.arvo("tiheys", 1.0))
     s.t.links.new(s.n("ShaderNodeVolumePrincipled", {"Color": (.94, .95, .98), "Density": d, "Anisotropy": .45, "Emission Color": (*PILVEN_VARI, 1), "Emission Strength": s.m("MULTIPLY", d, PILVEN_VALO)}).outputs[0], ul.inputs["Volume"])
     me = bpy.data.meshes.new("pilvi")
