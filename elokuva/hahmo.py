@@ -146,7 +146,7 @@ def m_iho(tie, muoto, kam=None):
         kt.image, kt.extension = kuva(kam[0], True), "CLIP"
         kv = s.n("ShaderNodeSeparateColor", {"Color": kt.outputs["Color"]}, None)
         kw = s.attr("kammen", "Fac")
-        poi, pu = s.m("MULTIPLY", kv.outputs[0], kw), s.m("MULTIPLY", kv.outputs[1], kw)
+        poi, pu = s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[0], kw), .62), s.m("MULTIPLY", kv.outputs[1], kw)
         v = s.vari(s.m("MULTIPLY", pu, .55), v, s.v("MULTIPLY", v, (1.0, .70, .64)))
         v = s.vari(s.m("MULTIPLY", poi, .62), v, s.v("MULTIPLY", v, (.70, .42, .36)))
         ker = s.m("SUBTRACT", s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[2], kw), .16), poi)
@@ -329,7 +329,7 @@ class Ihminen:
                 y0 = yy.min()
                 q["v"][:, 1] -= asu.get("helma", .055) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
                 yy = q["v"][:, 1] / self.ko
-                q["v"] = q["v"] + self._normaalit(q) * self.ko * (np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.044, .041, .027, .017, .008]) - .004 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .22) / .06, 0, 1) - .012 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .56) / .08, 0, 1))[:, None]
+                q["v"] = q["v"] + self._normaalit(q) * self.ko * (np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.042, .036, .018, .009, .005]) - .007 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .22) / .06, 0, 1) - .012 * np.clip((np.abs(q["v"][:, 0]) / self.ko - .56) / .08, 0, 1))[:, None]
                 self._resori(q)
             
             m = m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
@@ -941,7 +941,7 @@ class Ihminen:
                         f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
                         nk = np.cross(sivu, f0) * -m
                         nk = self.lepo[n].T @ (C @ (nk / np.linalg.norm(nk)))
-                        ad = m * np.radians({2: -10.5, 4: 6.5, 5: 11.0}[s]) * (1 - .35 * np.clip(e / .8, 0, 1)) / 2      # mitattu lepoasennosta: sormet harottavat 14, 10 ja 8 astetta
+                        ad = 0 * e if getattr(self, "harallaan", False) else m * np.radians({2: -10.5, 4: 6.5, 5: 11.0}[s]) * (1 - .35 * np.clip(e / .8, 0, 1)) / 2      # mitattu lepoasennosta: sormet harottavat 14, 10 ja 8 astetta
                         w2, v2 = np.cos(ad), np.sin(ad)[:, None] * nk
                         w1, v1 = kv[:, 0], kv[:, 1:]
                         kv = np.column_stack([w1 * w2 - (v1 * v2).sum(1), w1[:, None] * v2 + w2[:, None] * v1 + np.cross(v1, v2)])

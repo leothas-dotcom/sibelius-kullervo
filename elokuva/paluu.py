@@ -154,6 +154,10 @@ def p04(o):
     HL._yo(o, .62)
     ts = tahti(361)                                                                    # näyttö vaihtuu tahdin alussa
     HL._sijaistalo(o, 7, 30)
+    for q in o.s.objects:                                                               # huurun läpi ikkuna oli iso valopallo hänen päänsä vieressä
+        if q.name.startswith("ikkuna") and q.type == "MESH":
+            q.scale = (.55, 1, .55)
+            q.location = (7 * .45 + 1.45 * .45, 0, (-.35 + 1.65) * .45)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
     bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "KALERVOLA") if t >= ts else ("7 KOLI", ""), sisa=.8)
     h = mies(o, 1)

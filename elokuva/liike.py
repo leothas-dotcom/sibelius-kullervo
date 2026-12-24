@@ -253,7 +253,7 @@ class Esitys:
         else:
             b = np.radians(kierto)
             v = np.cos(b) * ylos + np.sin(b) * sis
-            a = np.radians(15 if laji == "kammen" else 26) - ka * .5
+            a = np.radians(10 if laji == "kammen" else 26) - ka * .5
             f = np.cos(a) * v + np.sin(a) * D
             nn = np.cos(a) * D - np.sin(a) * v
             c = S[3, 4]                                                                     # sormenpäät pintaan; ranne jää irti, jolloin hihansuu ei painu pinnan sisään

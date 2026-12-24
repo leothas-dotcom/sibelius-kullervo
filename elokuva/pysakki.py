@@ -572,6 +572,7 @@ class Bussi:
         self.isa = _tyhja("bussi")
         _polku(o, self.isa, X[:, :3], np.column_stack([0 * X[:, 3], 0 * X[:, 3], np.unwrap(X[:, 3])]))
         self.osat = [self._kori(), *self._sisus(sisa), *self._pyorat(X)]
+        self.osat.append(Q.laatikot("b_pohja", [(4.95, 0, .235), (.30, 0, .225), (-4.7, 0, .235)], [(1.75, 2.16, .17), (4.6, 2.20, .19), (2.1, 2.16, .17)], N.aine("Bussin pohja", (.012, .013, .015), .8), viiste=.03))      # alustan helma: ilman sitä bussi näytti leijuvan
         v = Pistetaulu(o, 9, 40, .026, lambda t: self._linja(linja), teho=6.0, paikka=(self._nokka(2.62) - .16, 0, 2.62), kulma=math.pi / 2, koko=.40)
         w = Pistetaulu(o, 9, 11 if len(linja.split()[0]) > 1 else 7, .030, lambda t: np.pad(pisteet(linja.split()[0]), 1), teho=5.0, paikka=(-5.985, 0, 2.30), kulma=-math.pi / 2, koko=.40)      # linjan numero perässä
         self.osat += [v.ob, w.ob]
@@ -872,16 +873,19 @@ class Otsalamppu:
         jak = lambda A: np.interp(q, np.r_[a, np.pi], np.r_[A, A[0]])
         ih, ra = jak(iho), jak(R)
         dz = V[:, 1] - Z(q, ra)
-        lisa = .055 * M.pehmea(np.abs(dz), .008, .050)                                                    # tilaa nauhan ylä- ja alapuolella
+        lisa = .036 * M.pehmea(np.abs(dz), .008, .050)                                                    # tilaa nauhan ylä- ja alapuolella
         tila = np.maximum(ra - .0015 - ih, .001) + lisa
         x = np.clip(r - ih, 0, None)
         kv = (np.abs(dz) < .050) & (x > 0)
-        uusi_r = np.where(kv, ih + tila * (1 - np.exp(-x / tila)), r)
+        m = next(i for i in range(2, 60) if len(me.edges) == n - n // i and n % i == 0)                       # pisteitä suortuvassa
+        osuus = np.interp(np.abs(q[m // 2::m][:n // m]), [.9, 1.8, 2.6], [.015, .10, .34])                   # otsalla nauha näkyy, takana tukka valuu sen yli
+        vapaa = np.repeat(np.random.default_rng(8).random(n // m) < osuus, m)                                   # osa suortuvista valuu nauhan yli: muuten sen yläpuoli on yksi lätty kuin baskeri
+        x = np.where(vapaa, np.maximum(x, ra - ih + .004 + .010 * np.repeat(np.random.default_rng(9).random(n // m), m)) * kv, x)
+        uusi_r = np.where(kv & ~vapaa, ih + tila * (1 - np.exp(-x / tila)), np.where(kv & vapaa, ih + x, r))
         V[:, 0] *= uusi_r / np.maximum(r, 1e-6)
         V[:, 2] *= uusi_r / np.maximum(r, 1e-6)
         me.vertices.foreach_set("co", ((V + kes) @ N.C.T).astype(np.float32).ravel())
-        m = next(i for i in range(2, 60) if len(me.edges) == n - n // i and n % i == 0)                       # pisteitä suortuvassa
-        kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06)).reshape(-1, m)
+        kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06) * ~vapaa).reshape(-1, m)
         kiin = np.maximum.accumulate(kiin[:, ::-1], 1)[:, ::-1]                                              # tyvestä nauhaan asti
         for j in range(1, m):
             kiin[:, j] = np.maximum(kiin[:, j], kiin[:, j - 1] - 1.6 / m)
