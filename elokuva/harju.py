@@ -1121,11 +1121,11 @@ def _polville(e, su, maa, a1, tR, tL, istuu, P0, askel=.69):
         e.kaanna({f"foot.{p}": 1.0}, M.kierto_akselista(np.tile(S, (n, 1)), kul[p]))        # varpaat jäävät tietä vasten
 
 
-def _tueksi(e, su, maa, p, kohta, w, nosto=.081, ranta=.15):
+def _tueksi(e, su, maa, p, kohta, w, nosto=.081, ranta=.15, alku=(0, 0, 0)):
     """Kämmen tiehen: kohta (eteen, sivulle) hänen lähtöpaikastaan, w (n) 0..1 = käsi matkalla maahan. Ranne lasketaan vinosta kyynärvarresta, sormet eteen."""
     F, S, Y = M.Ry(np.array(su)) @ np.array([0, 0, 1.0]), M.Ry(np.array(su)) @ np.array([1.0, 0, 0]), np.array([0, 1.0, 0])
     si = 1 if p == "L" else -1
-    k = F * kohta[0] + S * kohta[1]
+    k = np.asarray(alku, float) + F * kohta[0] + S * kohta[1]
     k[1] = float(maa(k[0], -k[2])) + nosto
     r = e.P()[f"wrist.{p}"]
     q = r + (k - r) * w[:, None]
@@ -1190,24 +1190,24 @@ def aamuvalo(o, h, takaa=420, edesta=46):
     DE._ei_heijastu(o)
 
 
-def _polvilla(o, h, maa, su, paikka, nousee=None, a=3.0):
-    """Polvillaan tiellä; nousee = hetki, jolloin hän alkaa nousta seisomaan."""
-    e = ME.seisoo(o, h, maa, su, paikka, a=a, nop=.25, rauha=.5, syv=0.0)
-    w = np.ones(e.n) if nousee is None else 1 - S_(o.t, nousee, nousee + 1.5)
-    w2 = np.ones(e.n) if nousee is None else 1 - S_(o.t, nousee + .7, nousee + 2.5)
-    M.polvistu(e, su, w2, w, o.t, askel=np.maximum(w2, w), istuu=1 - S_(o.t, o.t0 + .4, o.t0 + 2.2) if nousee is None else 1 - S_(o.t, nousee - 1.0, nousee + .3))
-    return e
-
-
 def y19(o):
     """E-DUURI: aurinko järvenselän yli. Koko värimaailma vaihtuu yhdessä ruudussa. Hän on polvillaan ja nostaa päänsä; selkä peilaa taivasta."""
     t = T("E_duuri")
     maa, v, m = aamulla(o, lahi=(-6.5, 6.5, -9, 12), tuuli=lambda q: .5 * math.exp(-max(q - t, 0) / 1.2) + .03)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = _polvilla(o, h, maa, PI, (.3, 0))
-    n = S_(o.t, t + .1, t + 2.4)
-    ax = np.tile(M.Ry(np.array(PI)) @ np.array([1.0, 0, 0]), (e.n, 1))
-    e.kaanna({"spine05": .30, "spine04": .45, "spine03": .65, "spine02": .85, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.1, "neck02": 1.2, "neck03": 1.25, "head": 1.35}, M.kierto_akselista(ax, .80 * (1 - n) - .05 * n))
+    n = S_(o.t, t + .15, t + 2.5)                                                       # sama asento, johon myrsky hänet jätti: polvet ja kämmenet tiessä; siitä selkä suoristuu
+    su, pa = PI, (.3, 0)
+    e = ME.seisoo(o, h, maa, su, pa, a=3.0, nop=.25, rauha=.5, syv=0.0)
+    P0, yksi = e.P(), np.ones(e.n)
+    ax = np.tile(M.Ry(np.array(su)) @ np.array([1.0, 0, 0]), (e.n, 1))
+    e.kaanna({l: 1.0 for l in LANTIO}, M.kierto_akselista(ax, .98 * (1 - n)))
+    _polville(e, su, maa, yksi, yksi, yksi, .55 * (1 - n) + .20 * n, P0)
+    e.kaanna({"spine05": .45, "spine04": .60, "spine03": .75, "spine02": .9, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.05, "neck02": 1.08, "neck03": 1.1, "head": 1.12}, M.kierto_akselista(ax, 1.61 * (1 - n) - .04 * n))
+    e.kaanna({"neck01": .3, "neck02": .5, "neck03": .75, "head": 1}, M.kierto_akselista(ax, -.35 * (1 - n) - .14 * n))
+    irti = 1 - S_(o.t, t + .45, t + 1.35)
+    al = (pa[0], 0, -pa[1])
+    _tueksi(e, su, maa, "R", (.82, -.26), irti, nosto=.096, alku=al)
+    _tueksi(e, su, maa, "L", (.84, .16), irti, nosto=.096, alku=al)
     DE.nayttele(o, h, e, .25)
     HU.Huuru(o, h, vali=2.2, voima=1.6)
     aamuvalo(o, h)
