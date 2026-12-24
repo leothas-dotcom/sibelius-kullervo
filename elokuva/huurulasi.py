@@ -374,7 +374,15 @@ class Osoittava:
                 Rm[n] = Rm[n] @ M.kierto_akselista(v[None], np.array([np.linalg.norm(v)]))[0]
             V += Wm[:, a:a + 1] * ((h.v[idx] - p) @ Rm[n].T + Pm[n])
         V -= J("wrist")
-        ryhma = np.array(luut)[Wm.argmax(1)]
+        self.V, self.ryhma, self.J = V, np.array(luut)[Wm.argmax(1)], J
+        self.ky = None
+        self.suuntaa(suunta)
+        L_ = lambda a, b: np.linalg.norm(np.asarray(j[a]["paa"]) - j[b]["paa"])
+        self.ulottuma = .945 * (L_("upperarm01.R", "lowerarm01.R") + L_("lowerarm01.R", "wrist.R"))
+
+    def suuntaa(self, suunta):
+        """Käden suunta lasiin nähden ja siitä sormenpään kosketuskohta."""
+        lasi, J, V, ryhma = self.lasi, self.J, self.V, self.ryhma
         # lasin suunnat kehon akseleissa
         k = lambda p: PY._kohde(lasi.M(p) - lasi.M((0, 0, 0)))
         ex, ey, ez = k((1, 0, 0)), k((0, 1, 0)), k((0, 0, 1))
@@ -396,10 +404,37 @@ class Osoittava:
         self.karki = self.karki + ey * (syv[ylin].max() - self.karki @ ey)                    # ranteesta kosketuspisteeseen
         self.vara = float(syv[ylin].max() - syv[~np.char.startswith(ryhma, "finger2")].max())
         self.ey = ey
-        L_ = lambda a, b: np.linalg.norm(np.asarray(j[a]["paa"]) - j[b]["paa"])
-        self.ulottuma = .945 * (L_("upperarm01.R", "lowerarm01.R") + L_("lowerarm01.R", "wrist.R"))
 
-    def aseta(self, o, e, viivat=None, paino=1.0, raja=.0004):
+    def luonnollinen(self, o, e, **k):
+        """Haetaan käden suunta ja kyynärpään paikka, joilla ranne pysyy lähes suorana ja kyynärpää alhaalla koko piirtämisen ajan. Muuten käsi roikkuu ranteesta kuin nukella."""
+        import copy
+        ex, ey, ez = (PY._kohde(self.lasi.M(p) - self.lasi.M((0, 0, 0))) for p in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+        paras = None
+        for a in (-1.1, -.75, -.42, -.1, .25, .6):
+            for b in (-.1, .2, .5, .9):
+                self.suuntaa((a, .72, b))
+                if self.vara < .004:
+                    continue
+                for s in (-.7, -.2, .3, .8):
+                    q = copy.copy(e)
+                    q.G, q.L = {l: g.copy() for l, g in e.G.items()}, e.L.copy()
+                    self.ky = -ez * .9 - ey * .35 + ex * s
+                    self.aseta(o, q, hiljaa=True, **k)
+                    P, m = q.P(), q.osoitus_w > .9
+                    if not m.any():
+                        continue
+                    kv = P["wrist.R"] - P["lowerarm01.R"]
+                    ra = np.degrees(np.arccos(np.clip((kv / np.linalg.norm(kv, axis=1, keepdims=True)) @ self.kammen[0], -1, 1)))
+                    yl = (P["lowerarm01.R"] - P["upperarm01.R"])[:, 1]
+                    h_ = (np.percentile(ra[m], 95) / 35) ** 2 + (max(0, np.percentile(yl[m], 95) + .04) / .08) ** 2 + (self.virhe / .004) ** 2
+                    if paras is None or h_ < paras[0]:
+                        paras = (h_, (a, .72, b), self.ky, float(ra[m].max()), float(yl[m].max()), self.virhe)
+        if paras:
+            self.suuntaa(paras[1])
+            self.ky = paras[2]
+            M.VIESTIT.append(f"OTE osoittava.R: suunta {paras[1]}, ranne enintään {paras[3]:.0f} astetta, kyynärpää olkaan nähden enintään {paras[4] * 100:.0f} cm, vajaa {paras[5] * 1000:.0f} mm")
+
+    def aseta(self, o, e, viivat=None, paino=1.0, raja=.0004, hiljaa=False):
         """Ennen nayttele-kutsua: ranne niin, että sormenpää kulkee piirroksen viivoja. paino(t) 0..1 = käsi nousee sylistä ja laskee. Asettaa e.sormen_paa (maailman pisteet, n x 3) katsetta varten."""
         X, d = sormen_rata(viivat or self.lasi.viivat, o.t)
         P = self.lasi.M(np.column_stack([X[:, 0], -(d + raja), X[:, 1]]))
@@ -419,7 +454,7 @@ class Osoittava:
                 e.G[c] = M.kierto_akselista(np.cross(sivu, [0, 1.0, 0]), np.clip(yli * 1.6, 0, .16)) @ e.G[c]
             va = v * [1, 0, 1]
             kaantyy(e, np.clip(yli * 1.6, 0, .20), akseli=np.cross([0, 1.0, 0], va / np.linalg.norm(va, axis=1, keepdims=True)))
-        ky, j = -ez * .9 - ey * .35 + ex * .15, self.h.luut
+        ky, j = -ez * .9 - ey * .35 + ex * .15 if self.ky is None else self.ky, self.h.luut
         G1 = e.G["lowerarm02.R"].copy()
         e.kasi("R", koh - self.karki, w, kyynar=ky, kammen=self.kammen)
         # kyynärvarsi kiertyy vain pituusakselinsa ympäri: kasi() taivuttaisi sen loppupäätä, ja sormi siirtyisi senttejä
@@ -433,7 +468,7 @@ class Osoittava:
         e.sormen_paa, e.osoitus_w, e.sormen_irti = P, w, d
         ran = e.P()["wrist.R"] + self.karki
         self.virhe = float(np.linalg.norm(ran - koh, axis=1)[w > .99].max()) if (w > .99).any() else 0.0          # > 1 mm: käsi ei ylety
-        if self.virhe > .001:
+        if self.virhe > .001 and not hiljaa:
             print(f"SORMI: käsi ei ylety piirrokseen, vajaa {self.virhe * 1000:.0f} mm")
         return P
 
@@ -468,7 +503,20 @@ def kaantyy(e, kulma, reidelle=True, akseli=(0, 1.0, 0)):
             continue
         e.G[l] = M.kierto_akselista(ak, w * os.get(l, 1.0)) @ e.G[l]
     if reidelle:
-        e.kasi("L", va, 1.0, kammen=(e.G["wrist.L"][0] @ (e.luut["finger3-1.L"]["paa"] - e.luut["wrist.L"]["paa"]) * [1, 0, 1], (0, -1.0, 0)))
+        f0 = e.luut["finger3-1.L"]["paa"] - e.luut["wrist.L"]["paa"]
+        su = e.G["wrist.L"][0] @ f0 * [1, 0, 1]
+        su /= np.linalg.norm(su)
+        alku = {l: g.copy() for l, g in e.G.items()}
+        for s in np.arange(0, .29, .04):                                                    # käsi liukuu reittä pitkin polvea kohti, kunnes ranne ei enää taitu
+            e.G = {l: g.copy() for l, g in alku.items()}
+            e.kasi("L", va + su * s, 1.0, kammen=(su, (0, -1.0, 0)))
+            P = e.P()
+            kv, ks = P["wrist.L"] - P["lowerarm01.L"], np.einsum("nij,j->ni", e.G["wrist.L"], f0)
+            ra = np.degrees(np.arccos(np.clip((kv * ks).sum(1) / np.linalg.norm(kv, axis=1) / np.linalg.norm(ks, axis=1), -1, 1))).max()
+            if ra < 58:
+                break
+        if ra > 60:
+            M.VIESTIT.append(f"OTE reidella.L: ranne enintään {ra:.0f} astetta, siirto {s * 100:.0f} cm")
 
 
 # ---------- bussin sisus ----------
@@ -692,6 +740,8 @@ def istu_ikkunaan(o, h, bus, kaanny=.70, noja=.05, **k):
 def piirtaa(o, h, e, lasi, paino=1.0, katse=True, kourat=.3, **k):
     """Koko teko yhdellä kutsulla (korvaa nayttele-kutsun): käsi, katse, liike ja sormet."""
     s = Osoittava(h, lasi, **k)
+    if "suunta" not in k:
+        s.luonnollinen(o, e, paino=paino)
     P = s.aseta(o, e, paino=paino)
     if katse:
         q = o.sile(P, .25)

@@ -28,7 +28,7 @@ RANNE, KASI = .100, .152                                                        
 ASENTOJA = 5
 
 _U = np.array([-.115, -.10, -.07, -.03, .01, .05, .085, .110, .130, .152, .172, .186])
-_R = np.array([.008, .027, .046, .061, .067, .062, .048, .035, .030, .0300, .023, .006])
+_R = np.array([.008, .030, .051, .067, .073, .067, .051, .037, .0305, .0300, .023, .006])
 
 
 def _r(u): return M.pchip(_U, _R, np.clip(u, _U[0], _U[-1]))
@@ -196,7 +196,7 @@ class _Malli:
         """Mustat reunasulat viuhkana, niiden päällä valkoiset keskisulat ja peitinhöyhenet."""
         s, w, F = _ruudukko(9, 3)
         j = np.r_[np.arange(12) - 5.5, -.9, 0, .9]
-        L = np.r_[np.full(12, .112) - .0009 * np.abs(np.arange(12) - 5.5) ** 1.6, .092, .104, .092]
+        L = np.r_[np.full(12, .122) - .0009 * np.abs(np.arange(12) - 5.5) ** 1.6, .092, .104, .092]
         W = np.r_[np.full(12, .0135), np.full(3, .0135)]
         k, n = len(s), 15
         va = np.where((np.arange(n)[:, None] < 12) & (s[None] < .97), 0, 1).reshape(-1)[:, None]
@@ -255,7 +255,7 @@ def _vali(P, a, puut):
     if puut.shape[1] > 3:
         h = puut[None, :, 3]
         z = P[:, 2:3] - puut[None, :, 2]
-        d = np.where(z > h, 9.0, d - .10 * np.clip(h - z, 0, None) * .8 + .5)              # 0,8 m = runkoväli, siihen lisäksi oksat
+        d = np.where(z > h, 9.0, np.minimum(d - h / 9 * .62 - .09 * np.clip(h - z, 0, None) + .8, d + .3))              # oksien säde mitattu tykkymallista; siipi mahtuu ohi, ja runkoon on aina 0,8 m
     return d.min()
 
 
@@ -284,8 +284,8 @@ def _kierra(maa, t0, paikka, suunta, nousu, kaarre, vauhti, puut, vara=.8):
 
 class Riekko:
     """Yksi lähtö. t = isku, paikka = (x, y) hangella, suunta = lentosuunta, nousu asteina, kaarre rad/s, puut = [(x, y, z, korkeus)].
-    lumi=False: ei omaa pölyä (lahdot() tekee sen). terava: 1 = täysi liike-epäterävyys, 0 = pysäytetty."""
-    def __init__(self, o, maa, t, paikka, suunta, nousu=45, kaarre=0.0, vauhti=14.0, koko=1.0, puut=None, poly=1.0, siemen=0, lumi=True, terava=.5):
+    lumi=False: ei omaa pölyä (lahdot() tekee sen). terava: 1 = täysi liike-epäterävyys, 0 = pysäytetty; siivet sumenevat tämän verran, ruumis puolet vähemmän, jotta hahmo pysyy riekkona. liito = ensimmäisen liu'un alku sekunteina lähdöstä."""
+    def __init__(self, o, maa, t, paikka, suunta, nousu=45, kaarre=0.0, vauhti=14.0, koko=1.0, puut=None, poly=1.0, siemen=0, lumi=True, terava=.55, liito=.80):
         global _malli
         _malli = _malli or _Malli()
         self.o, self.maa, self.koko, self.terava = o, maa, koko, terava
@@ -299,7 +299,7 @@ class Riekko:
         self.suunta = float(self.su[0])
         om = M.gauss(np.gradient(self.su, self.a), 12)
         self.kal = np.clip(np.arctan(om * self.v / 9.81), -1.05, 1.05) * S_(self.a, .05, .4)
-        a, l0 = self.a, .80 + r.uniform(-.05, .12)                                     # lyöntisarja, liuku, lyöntisarja...
+        a, l0 = self.a, liito + r.uniform(-.04, .04)                                     # lyöntisarja, liuku, lyöntisarja...
         x = np.where(a > l0, (a - l0) % .78, 9)
         self.liuku = M.gauss(np.where(x < .42, 1.0, 0.0), 7)
         self.laaj = (1 - .28 * S_(a, .3, .8)) * (1 - self.liuku)
@@ -347,16 +347,16 @@ class Riekko:
             fn.alue = lambda: np.array([q[:2] for q in L])                             # verkko tihenee kuopan kohdalla
             hk.lisaa(fn)
 
-    def _nyt(self, a):
-        """Pisteet maailmassa, kun lähdöstä on a sekuntia."""
+    def _nyt(self, a, s=0.0):
+        """Pisteet maailmassa, kun lähdöstä on a sekuntia. s = siipien aika edellä ruumista."""
         f = lambda y: float(np.interp(a, self.a, y))
         p = np.array([f(self.P[:, j]) for j in range(3)])
         if a < 0:
             p = p + np.array([0, 0, 2.0]) * a                                           # suljin auki jo ennen iskua: tulee hangesta ylös
         laaj, li, ka, su = f(self.laaj), f(self.liuku), f(self.kal), f(self.su)
         ny = f(self.k) + math.radians(14 * (1 - float(S_(a, .1, .7))) + 5)
-        pyr = .35 + .65 * (1 - float(S_(a, .15, .6))) + .4 * abs(ka) * li
-        vaihe = self.taaj * a + .02
+        pyr = .55 + .45 * (1 - float(S_(a, .15, .6))) + .4 * abs(ka) * li
+        vaihe = self.taaj * (a + s) + .02
         V = _malli.asento(vaihe, laaj, li, min(pyr, 1.0), .10 - .25 * (1 - float(S_(a, 0, .4))), 1 - float(S_(a, .06, .26)))
         fw, yl = np.array([math.sin(su), -math.cos(su), 0]), np.array([0, 0, 1.0])
         l = np.cross(yl, fw)
@@ -377,7 +377,8 @@ class Riekko:
             return
         me = self.ob.data
         for j, b in enumerate(me.shape_keys.key_blocks):
-            V = self._nyt(a + self.terava * (j / (ASENTOJA - 1) - .5) * .5 / N.FPS).astype(np.float32).ravel()
+            d = self.terava * (j / (ASENTOJA - 1) - .5) * .5 / N.FPS
+            V = self._nyt(a + .45 * d, .55 * d).astype(np.float32).ravel()
             b.data.foreach_set("co", V)
             if j == ASENTOJA // 2:
                 me.vertices.foreach_set("co", V)
@@ -447,21 +448,14 @@ def lahdot(o, maa, lista, puut=None, **k):
 # ---------- koeotokset ----------
 
 def x01(o):
-    """Yksi riekko lähtee 2,5 metrin päässä matalasta kamerasta, takana paljaat kuuset ja ilta-aurinko."""
-    maa = ME.Maa(ME.SUORA, [(0, 0, 4.5)])
+    """Sama kuva kuin elokuvassa (metsa.m11) ilman Kullervoa: kamera neljän metrin päässä kyljestä, yksi lähtö, yksi kuoppa."""
+    maa = ME.Maa(ME.SUORA, [(0, 0, 5.0)])
     ME.valaistus(o, aurinko=9.0)
-    ME.maa_verkot(maa, -5, 5, -4, 9)
-    P = ME.kuuset(maa, alue=(-60, 60, -14, 100), kiellot=[(0, -2.5, 3.0)], linjat=[((0, -2.5), (0, 3), 1.6), ME.valotie(0, 0, 2.2)], lisat=[(-4.4, 7.2, 11), (3.6, 8.0, 12)])
+    ME.maa_verkot(maa, -6, 9, -7, 11)
+    P = ME.kuuset(maa, alue=(-60, 70, -40, 90), kiellot=[(-3.7, .6, 3.0)], linjat=[((-3.7, .6), (6, .6), 2.8), ME.valotie(0, 0, 2.6)], lisat=[(5.8, 3.8, 12), (6.2, -3.6, 12), (7.4, .6, 11.5)])
     ME.ei_pudotusta(o, maa, P, paljaana=True)
-    ri = Riekko(o, maa, o.t0 + .25, (.55, 0), math.pi + 1.50, nousu=36, kaarre=-.50, puut=P)
-    z = float(maa(.55, 0))
-    kk = o.sile(np.array([ri.paikka_nyt(t - .02) for t in o.t]), .05)
-    kam = np.array([0, -2.5, z + .80])
-
-    def kohde(t, i):
-        w = .85 * S_(t, ri.t - .02, ri.t + .28)
-        return kam, np.array([.20, 0, z + .45]) * (1 - w) + kk[i] * w, 26
-    o.kamera(kohde, None, keinu=.3)
+    lahdot(o, maa, [dict(t=o.t0 + .25, paikka=(-.30, .95), suunta=math.pi - .75, nousu=33, kaarre=.3, vauhti=12, liito=.36)], puut=P)
+    o.kamera(lambda t, i: (np.array([-3.9, .15, .92]), np.array([.2, .62, 1.02]), 27), None, keinu=.5)
 
 
 def x03(o):
@@ -485,7 +479,7 @@ def x02(o):
     ri = Riekko(o, lambda x, y: 0.0, o.t0, (0, 0), 0.0, lumi=False, terava=0)
     ri._kuoppa = None
     n = o.n
-    def tila(a):
+    def tila(a, s=0.0):
         q = a * N.FPS / n
         V = _malli.asento(q * 4, 1.0 if q < .75 else 0.0, 0.0 if q < .75 else 1.0, .7 if q < .5 else .25, 0, 1.0 if q < .2 else 0.0)
         return V * [-1, -1, 1] + [0, 0, 1.0]

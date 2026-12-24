@@ -43,7 +43,7 @@ for n, t0, t1, fn in O.otokset():
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
         kangas = hasattr(o, "esirulla")
-        for f in range(e0 if kangas else 1, o.n + 1):
+        for f in range(e0 if kangas else 1, o.n + 1) if not os.environ.get("NOPEA") else ():                 # NOPEA=1: vain asennot luista, ei läpimenoja (sekunteja otokselta)
             if kangas or f in kohdat:
                 o.s.frame_set(f)
             if f in kohdat:
@@ -68,10 +68,16 @@ for n, t0, t1, fn in O.otokset():
             for p in "LR":
                 X = np.asarray(h.P[f"toe2-1.{p}"]); m = X[1:, 2] < X[:, 2].min() + .015; s = np.linalg.norm(np.diff(X[:, :2], axis=0), axis=1) * 24
                 liuku.append(round(float(np.percentile(s[m], 90)) if m.any() else 0, 2))
+            kasi = []
+            for p in "LR":                                                                          # ranne ja kyynärpää: ihmisen rajoissa joka ruudulla
+                Pw, Pe, Ps, Pf = (np.asarray(h.P[f"{l}.{p}"]) for l in ("wrist", "lowerarm01", "upperarm01", "finger3-1"))
+                kul = lambda u, v: np.degrees(np.arccos(np.clip((u * v).sum(1) / (np.linalg.norm(u, axis=1) * np.linalg.norm(v, axis=1) + 1e-9), -1, 1)))
+                ra, ky = kul(Pw - Pe, Pf - Pw), kul(Pe - Ps, Pw - Pe)
+                kasi.append(f"{p}: ranne {ra.max():.0f} kyynär {ky.min():.0f}-{ky.max():.0f}" + (f" KÄSI VÄÄRIN ruutu {int(ra.argmax())}" if np.percentile(ra, 95) > 58 or ky.max() > 152 else ""))
             d = np.asarray(h.P["upperarm01.L"])[:, :2] - np.asarray(h.P["upperarm01.R"])[:, :2]
             su = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); k = min(12, len(su) - 1)                  # hartiat: suurin kääntyminen puolessa sekunnissa ja koko otoksessa
             ka = (int(np.degrees(np.abs(su[k:] - su[:-k]).max())), int(np.degrees(np.ptp(su)))) if k > 0 else (0, 0)
-            print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
+            print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "|", "; ".join(kasi), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
     except Exception:
         print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
 print("VALMIS", file=loki)

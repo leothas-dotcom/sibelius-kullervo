@@ -560,11 +560,11 @@ class Pysakki:
 
 class Bussi:
     """Itseajava matalalattiabussi, 12 x 2,55 x 3,1 m. rata(t) -> (x, y, suunta) tai (x, y, z, suunta): keskipiste ja ajosuunta (0 = +x). Paikallisesti +x eteen.
-    Säädöt: teho (ajovalot), sisa (sisävalo 0..1), poly (lumipöly). Attribuutit: isa, ajovalot, takavalot."""
+    Säädöt: teho (ajovalot), sisa (sisävalo 0..1), poly (lumipöly), kaukaa(t) 0..1 (kaukovalot, ks. _kaukaa), keinu(t) (ajovalojen kirkkaus kaukaa). Attribuutit: isa, ajovalot, takavalot."""
     PIT, LEV, KORK = 12.0, 2.55, 3.05
     AKS = (3.35, -2.75)
 
-    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 KOLI", maa=None):
+    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 KOLI", maa=None, kaukaa=None, keinu=1.0):
         self.o = o
         f = lambda t: (lambda q: (q[0], q[1], 0.0, q[2]) if len(q) == 3 else tuple(q))(tuple(float(x) for x in rata(t)))
         self.rata = f
@@ -586,6 +586,8 @@ class Bussi:
             t_ = N.valo(o.s, (-6.12, y * 1.25, 1.35), (-12, y * 1.4, .4), 16, .5, (1.0, .035, .02), "Takavalo")
             t_.parent, t_["keila"], t_.visible_glossy = self.isa, 1, False
             self.takavalot.append(t_)
+        if kaukaa is not None:
+            self.osat += self._kaukaa(ajassa(kaukaa), ajassa(keinu))
         for q in self.osat:
             q.parent = self.isa
 
@@ -596,6 +598,18 @@ class Bussi:
         _suojaa(o, sisalla)
         if poly:
             self._poly(poly, maa)
+
+    def _kaukaa(self, k, keinu):
+        """Kaukaa bussin tunnistaa valojen paikoista: oranssi kilpi leveänä ylhäällä, äärivalot katon kulmissa, ajovalot matalalla ja leveällä."""
+        kilpi, aari, ajo = Q.m_valo("Kilven_tausta", (1.0, .27, .02), 0), Q.m_valo("Aarivalo", (1.0, .80, .52), 0), Q.m_valo("Kaukovalo", (.90, .95, 1.0), 0)
+        self.o.joka(lambda t, i: [DE._saada(m, "teho", w * float(k(t)) * v) for m, w, v in ((kilpi, 3.0, 1), (aari, 9, 1), (ajo, 26, float(keinu(t))))])
+        x = float(self._nokka(2.62))
+        ulos = [Q.laatikot("b_kilpi", [(x - .20, 0, 2.62)], [(.02, 1.70, .27)], kilpi),
+                Q.laatikot("b_aarivalot", [(float(self._nokka(2.86)) + .01, y, 2.88) for y in (-.86, .86)], [(.05, .15, .07)], aari),
+                Q.laatikot("b_kaukovalot", [(6.0, y, .745) for y in (-.86, .86)], [(.06, .40, .13)], ajo)]
+        for q in ulos:
+            q.visible_diffuse = q.visible_shadow = False
+        return ulos
 
     @staticmethod
     def _nokka(z):
@@ -758,8 +772,10 @@ def _ketju(s, op, a):
 # ---------- otsalamppu ----------
 
 class Otsalamppu:
-    """Nauha ja lamppu Kullervon otsalla: seuraa pään luuta. sytytys(t) 0..1. Kutsutaan nayttele-kutsun jälkeen. valo = SPOT."""
-    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=50):               # kireys: monesko sadasosa hiuksista jää nauhan alle. Kaukaa 50 (löysä nauha näyttää lakin lipalta), lähikuvassa 78
+    """Nauha ja lamppu Kullervon otsalla: seuraa pään luuta. sytytys(t) 0..1. Kutsutaan nayttele-kutsun jälkeen. valo = SPOT.
+    aito: nauha painaa hiukset päätä vasten ja istuu otsalla kumarassakin, ja keila on oikean lampun: kirkas ydin, joka häipyy pehmeästi laajaan hajavaloon."""
+    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=50, aito=False):               # kireys: monesko sadasosa hiuksista jää nauhan alle. Kaukaa 50 (löysä nauha näyttää lakin lipalta), lähikuvassa 78
+        self.o = o
         n, C = len(o.t), N.C
         paa, sil = h.luut["head"]["paa"], (h.luut["eye.L"]["paa"] + h.luut["eye.R"]["paa"]) / 2
         v = np.asarray(h.v[:H.K.VARTALO_N], float)
@@ -775,11 +791,15 @@ class Otsalamppu:
         S_h = np.load(H.K.KEHO / f"hius_{h.muoto}.npz")["S"].reshape(-1, 3) - kes                            # nauha kulkee hiusten päällä: säde hiuksista, ei ihosta
         S_h = S_h[np.abs(S_h[:, 1] - (.10 - S_h[:, 2]) * .12) < .012]
         kh, rh = np.arctan2(S_h[:, 0], S_h[:, 2]), np.hypot(S_h[:, 0], S_h[:, 2])
-        for j, q in enumerate(a):
+        iho = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5)))
+        for j, q in enumerate(a if not aito else ()):
             w = rh[np.abs((kh - q + np.pi) % (2 * np.pi) - np.pi) < .16]
             R[j] = max(R[j] + .004, np.percentile(w, kireys) if len(w) > 20 else 0)                      # nauha painaa hiukset kasaan: uloimmat suortuvat jäävät sen päälle
         R = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5))) + .001             # sileä nauha
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
+        if aito:
+            R = iho + .0035 + .0045 * (1 - np.exp(-(a / .7) ** 2))                                       # otsalla ihoa vasten, muualla ohut hiuskerros alla
+            self._paina_hiukset(h, kes, a, iho, R, Z)
         P = []
         for dr, dz in ((0, -.0095), (.0020, -.0095), (.0020, .0095), (0, .0095)):
             P.append(np.stack([(R + dr) * np.sin(a), Z(a, R) + dz, (R + dr) * np.cos(a)], 1))
@@ -801,7 +821,7 @@ class Otsalamppu:
         e0 = (np.array([0, Z(0, r0) + .002, r0]) + kes - paa) @ C.T                                         # otsan pinta, Blenderin akselein
         mu, ha = N.aine("Lampun runko", (.020, .021, .024), .38), N.aine("Lampun reunus", (.55, .57, .60), .25, .9)
         ru = Q.laatikot("otsalampun_runko", [(0, -.012, 0)], [(.058, .024, .038)], mu, viiste=.008)
-        ku = sorvi("otsalampun_kaulus", [(.0, -.030), (.0165, -.030), (.0170, -.042), (.0150, -.0425), (.0135, -.036), (.0, -.034)], ha, 32)
+        ku = sorvi("otsalampun_kaulus", [(.0, -.022), (.0165, -.022), (.0170, -.042), (.0150, -.0425), (.0135, -.036), (.0, -.034)], ha, 32)
         self.m = Q.m_valo("Otsalampun_linssi", (.94, .97, 1.0), 0)
         li = sorvi("otsalampun_linssi", [(.0, -.0415), (.007, -.0411), (.0134, -.0395)], self.m, 32)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=.0115)
@@ -817,11 +837,102 @@ class Otsalamppu:
         N.kohti(self.valo, e0 + np.array([0, -1.0, -math.tan(math.radians(alas)) - .008]))
         self.haja = _spot(o, "Otsalampun haja", (.93, .96, 1.0), 95, 1.0, .02, self.isa)                      # linssin heikko laaja valo lähilumelle
         self.haja.location, self.haja.rotation_euler, self.haja.visible_glossy = self.valo.location, self.valo.rotation_euler, False
+        if aito:
+            self._pehmea_keila()
         self.osat = [na, ru, ku, li, ku2]
         for q in self.osat:
             q.parent = self.isa
         f = ajassa(sytytys)
-        o.joka(lambda t, i: (setattr(self.valo.data, "energy", teho * float(f(t))), setattr(self.haja.data, "energy", teho * .07 * float(f(t))), DE._saada(self.m, "teho", 45 * float(f(t)))))
+        o.joka(lambda t, i: (setattr(self.valo.data, "energy", teho * float(f(t))), setattr(self.haja.data, "energy", teho * (.03 if aito else .07) * float(f(t))), DE._saada(self.m, "teho", 45 * float(f(t)))))
+
+    def _pehmea_keila(self):
+        """Valon jakauma kulman mukaan: ydin, sen kehä ja laaja haja. Ei reunaa missään."""
+        d = self.valo.data
+        d.spot_size, d.spot_blend, d.use_nodes = math.radians(104), 1.0, True
+        t = d.node_tree
+        em = next(n for n in t.nodes if n.type == "EMISSION")
+        n = lambda op, x, y=None: (lambda q: (setattr(q, "operation", op), [t.links.new(v, q.inputs[j]) if hasattr(v, "links") else setattr(q.inputs[j], "default_value", v) for j, v in enumerate((x, y)) if v is not None], q.outputs[0])[-1])(t.nodes.new("ShaderNodeMath"))
+        xy = t.nodes.new("ShaderNodeSeparateXYZ")
+        t.links.new(t.nodes.new("ShaderNodeTexCoord").outputs["Normal"], xy.inputs[0])
+        k = n("MULTIPLY", n("ARCCOSINE", n("MINIMUM", n("ABSOLUTE", xy.outputs["Z"]), 1.0)), 180 / math.pi)
+        osat = [n("MULTIPLY", n("EXPONENT", n("MULTIPLY", n("POWER", n("DIVIDE", k, s), 2.0), -1.0)), w) for s, w in self.JAKAUMA]
+        t.links.new(n("ADD", n("ADD", osat[0], osat[1]), osat[2]), em.inputs["Strength"])
+
+    JAKAUMA = ((5.5, .74), (12.0, .21), (27.0, .05))                                                        # (kulma asteina, osuus)
+
+    @staticmethod
+    def _paina_hiukset(h, kes, a, iho, R, Z):
+        """Nauha puristaa hiukset päätä vasten: sen kohdalla suortuva on ihon ja nauhan välissä, ylä- ja alapuolella se pullistuu takaisin. Tyvi nauhaan asti ei heilu."""
+        me = h.hius.data
+        n = len(me.vertices)
+        V = np.empty(n * 3)
+        me.vertices.foreach_get("co", V)
+        V = V.reshape(-1, 3) @ N.C - kes
+        q, r = np.arctan2(V[:, 0], V[:, 2]), np.hypot(V[:, 0], V[:, 2])
+        jak = lambda A: np.interp(q, np.r_[a, np.pi], np.r_[A, A[0]])
+        ih, ra = jak(iho), jak(R)
+        dz = V[:, 1] - Z(q, ra)
+        lisa = .055 * M.pehmea(np.abs(dz), .008, .050)                                                    # tilaa nauhan ylä- ja alapuolella
+        tila = np.maximum(ra - .0015 - ih, .001) + lisa
+        x = np.clip(r - ih, 0, None)
+        kv = (np.abs(dz) < .050) & (x > 0)
+        uusi_r = np.where(kv, ih + tila * (1 - np.exp(-x / tila)), r)
+        V[:, 0] *= uusi_r / np.maximum(r, 1e-6)
+        V[:, 2] *= uusi_r / np.maximum(r, 1e-6)
+        me.vertices.foreach_set("co", ((V + kes) @ N.C.T).astype(np.float32).ravel())
+        m = next(i for i in range(2, 60) if len(me.edges) == n - n // i and n % i == 0)                       # pisteitä suortuvassa
+        kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06)).reshape(-1, m)
+        kiin = np.maximum.accumulate(kiin[:, ::-1], 1)[:, ::-1]                                              # tyvestä nauhaan asti
+        for j in range(1, m):
+            kiin[:, j] = np.maximum(kiin[:, j], kiin[:, j - 1] - 1.6 / m)
+        kiin = np.round(kiin.ravel() * 20) / 20
+        ryh = [h.hius.vertex_groups[f"hius{t}"] for t in range(4)]
+        s = np.round(np.clip(np.tile(np.linspace(0, 1, m), n // m) * 1.05, 0, 1) * 3, 4)
+        for sa in np.unique(s):
+            w0 = np.clip(1 - np.abs(sa - np.arange(4)), 0, 1)
+            for ka in np.unique(kiin[s == sa]):
+                if ka > 0:
+                    ix = np.flatnonzero((s == sa) & (kiin == ka)).tolist()
+                    for t, g in enumerate(ryh):
+                        g.add(ix, float(w0[t] * (1 - ka) + (ka if t == 0 else 0)), "REPLACE")
+        me.update()
+
+    def ohita(self, kohteet):
+        """Keila ei osu näihin (esim. hengityshuuru)."""
+        c = bpy.data.collections.new("Keila ohittaa")
+        for q in kohteet:
+            c.objects.link(q)
+        for q in c.collection_objects:
+            q.light_linking.link_state = "EXCLUDE"
+        self.valo.light_linking.receiver_collection = self.haja.light_linking.receiver_collection = c
+
+    def lumeen(self, *tuiskut, voima=1.0):
+        """Hiutale syttyy vain keilan sisällä: lisähehku lasketaan lampun paikasta ja suunnasta joka ruudulla. Muuten tuisku pysyy ennallaan."""
+        for T_ in tuiskut:
+            me, m = T_.ob.data, T_.ob.data.materials[0]
+            at = me.attributes.new("keila", "FLOAT", "POINT")
+            t = m.node_tree
+            lis = next(q for q in t.nodes if q.type == "ADD_SHADER")
+            va, em, yh = t.nodes.new("ShaderNodeAttribute"), t.nodes.new("ShaderNodeEmission"), t.nodes.new("ShaderNodeAddShader")
+            va.attribute_name, em.inputs["Color"].default_value = "keila", (.93, .96, 1.0, 1)
+            t.links.new(va.outputs["Fac"], em.inputs["Strength"])
+            kohteet = [x.to_socket for x in lis.outputs[0].links]
+            t.links.new(lis.outputs[0], yh.inputs[0]); t.links.new(em.outputs[0], yh.inputs[1])
+            for x in kohteet:
+                t.links.new(yh.outputs[0], x)
+
+            def p(aika, i, me=me, at=at):
+                M_ = np.array(self.valo.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world)
+                V = np.empty(len(me.vertices) * 3, np.float32)
+                me.vertices.foreach_get("co", V)
+                d = V.reshape(-1, 4, 3).mean(1) - M_[:3, 3]
+                e = np.linalg.norm(d, axis=1) + 1e-6
+                k = np.degrees(np.arccos(np.clip(d @ (-M_[:3, 2]) / e, -1, 1)))
+                kirk = sum(w * np.exp(-(k / s) ** 2) for s, w in self.JAKAUMA) * (k < 52)
+                L = voima * .0016 * self.valo.data.energy * kirk / np.maximum(e, .45) ** 2
+                at.data.foreach_set("value", np.repeat(np.minimum(L, 6.0), 4).astype(np.float32))
+                me.update()
+            self.o.joka(p)
 
 
 # ---------- näyttämö ----------

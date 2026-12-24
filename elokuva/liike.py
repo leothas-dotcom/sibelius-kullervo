@@ -10,6 +10,11 @@ import keho as K
 VIESTIT = []                                                                          # rigin huomautukset otoksen rakentamisesta: kuvaa.py kirjoittaa ne lokiin
 
 
+def sormien_porras(e, s):
+    """Kuinka paljon sormi s (2 etusormi - 5 pikkusormi) taipuu muihin verrattuna: rennossa kädessä pikkusormi on selvästi koukummassa, nyrkissä erot katoavat."""
+    return 1 + (.10 + .28 * (1 - np.clip(np.asarray(e) / .6, 0, 1))) * (s - 3)
+
+
 def pchip(x, y, xq):
     """Monotoninen sileä käyrä pisteiden läpi (Fritsch–Carlson); jatkuu suoraan päiden yli."""
     x, y, xq = np.asarray(x, float), np.asarray(y, float), np.asarray(xq, float)
@@ -204,7 +209,7 @@ class Esitys:
             ulos[s, 1] = q
             for o in range(1, 4):
                 L = j[f"finger{s}-{o}.{p}"]
-                R = kierto_akselista(ak, np.array(np.radians(kourat * (78 if o == 2 else 60) * (1 + .10 * (s - 3))))) @ R
+                R = kierto_akselista(ak, np.array(np.radians(kourat * (78 if o == 2 else 60) * sormien_porras(kourat, s)))) @ R
                 q = q + R @ (L["loppu"] - L["paa"] if o == 3 else j[f"finger{s}-{o + 1}.{p}"]["paa"] - L["paa"])
                 ulos[s, o + 1] = q
         return f0, n0, ulos

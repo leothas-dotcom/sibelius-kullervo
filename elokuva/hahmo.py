@@ -7,6 +7,7 @@ import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 import keho as K
+import liike as M
 import nayttamo as N
 from solmut import uusi
 
@@ -46,6 +47,8 @@ ILMEET = {
     "hapea": _LR("eyebrows-*-inner-up", .8) + _LR("eyebrows-*-down", .4) + [("mouth-compression", .75), ("mouth-depression", .35)] + _LR("eye-*-closure", .24),
     "hellyys": _LR("eyebrows-*-inner-up", .55) + [("mouth-corner-puller", .30), ("mouth-parling", .10)] + _LR("eye-*-slit", .15),
     "pelko": _LR("eyebrows-*-up", .7) + _LR("eyebrows-*-inner-up", .8) + _LR("eye-*-opened-up", .9) + [("mouth-parling", .45), ("mouth-open", .12)],
+    "toivo": _LR("eyebrows-*-inner-up", 1.25) + _LR("eyebrows-*-up", .35) + _LR("eye-*-opened-up", .35) + [("mouth-parling", .40), ("mouth-corner-puller", .16), ("mouth-open", .06)],
+    "kauhu": _LR("eyebrows-*-inner-up", 1.7) + _LR("eyebrows-*-up", .7) + _LR("eye-*-opened-up", 1.1) + [("mouth-parling", .55), ("mouth-open", .20), ("mouth-depression", .55)],
     "ilo": _LR("eyebrows-*-up", .3) + _LR("eye-*-slit", .4) + [("mouth-corner-puller", 1.0), ("mouth-open", .35), ("mouth-upward-retraction", .15)],
     "kiinni": _LR("eye-*-closure", 1.0),
 }
@@ -763,7 +766,7 @@ class Ihminen:
                     ak = sivu if s > 1 else np.array([0, -m * 1.0, .45])
                     ak = self.lepo[n].T @ (C @ (ak / np.linalg.norm(ak)))
                     if s > 1:
-                        k_ = -m * np.radians(e * (78 if o == 2 else 60) * (1 + .10 * (s - 3)))
+                        k_ = -m * np.radians(e * (78 if o == 2 else 60) * M.sormien_porras(e, s))
                     else:
                         k_ = m * np.radians(e * (10 if o == 1 else 32))
                     kv = np.stack([np.cos(k_ / 2), *(np.sin(k_ / 2) * ak[i] for i in range(3))], 1)
@@ -775,6 +778,14 @@ class Ihminen:
                         rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
                         ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9
                         kv = np.concatenate([np.cos(ku / 2), np.sin(ku / 2) * rv / ku], 1)
+                    if o == 1 and s in (2, 4, 5):                  # rento käsi: sormet ovat vierekkäin, eivät harallaan niin kuin mallin lepoasennossa
+                        f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
+                        nk = np.cross(sivu, f0) * -m
+                        nk = self.lepo[n].T @ (C @ (nk / np.linalg.norm(nk)))
+                        ad = m * np.radians({2: 6.0, 4: -4.0, 5: -9.0}[s]) * (1 - .5 * np.clip(e / .8, 0, 1)) / 2
+                        w2, v2 = np.cos(ad), np.sin(ad)[:, None] * nk
+                        w1, v1 = kv[:, 0], kv[:, 1:]
+                        kv = np.column_stack([w1 * w2 - (v1 * v2).sum(1), w1[:, None] * v2 + w2[:, None] * v1 + np.cross(v1, v2)])
                     self.arm.pose.bones[n].rotation_mode = "QUATERNION"
                     self._kayra(a, f'pose.bones["{n}"].rotation_quaternion', np.asarray(ruudut)[harvat], kv[harvat])
 
