@@ -2967,3 +2967,5 @@ Ratkaisu: talo, jonka hän piirtää huuruiseen lasiin (3:39 haihtuu, 7:47 oikea
 > (24.12. aamuyöllä, listan jälkeen) "Joo, sä olit siis tehnyt jonkun talvimyrskykohtauksenkin siis sinne. Elikkä pitäisikö se ottaa mukaan tähän suunnitelmaan? Sä et sitä maininnut tuossa ollenkaan äsken."
 
 Päätös: myrsky on mukana kahdesti. 2:58 metsänrajalla (rakennettu, jäi listasta, koska lista alkoi 3:30:stä) ja 5:29–6:28 penkereellä oikeana lumimyrskynä eikä räntänä: neljä aaltoa, huippu 6:15, duuri 6:28 sulattaa.
+
+**24.12. klo 6.35:** koko elokuva 12:54 koottu ensimmäisen kerran yhdeksi videoksi (karkea, 3:30→). Katselmus: tuore katsoja kertoi tarinan oikein alusta loppuun; 62 löydöstä, joista vahvistetut tärkeät korjattu. Mitattu valmiista videosta: ääni 0 ms, 106/108 leikkausta kohdallaan, kaksi muuta pehmeitä vaihtoja. Opit: `kansio`-sääntö (otos aina yhdestä kansiosta), enintään kaksi raskasta Blenderiä (viidellä vauhti putosi kymmenesosaan).

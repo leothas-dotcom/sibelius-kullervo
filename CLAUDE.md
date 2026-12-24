@@ -35,7 +35,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 - `ilma.py` valokuvattu taivas ja usva. `filmi.py ruudut ulos` = filmikehitys valmiille ruuduille: ilme säätyy ilman uutta renderöintiä. Taivaat ladataan kansioon `build/elokuva/taivaat/hdr/` (Poly Haven 8k .hdr, nimet `ilma.py`:ssä).
 - `perustelu.py` mittaa ruuduista molempiin suuntiin: näkyykö musiikin muutos kuvassa ja onko kuvan muutokselle syy musiikissa. Musiikin puoli tulee mittauksesta `analysis/draama.py` → `annotations/draama_kullervo1.json`.
 - `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin (railomittari ei enää kelpaa, koska valo ei seuraa polkaisuja).
-- `koko.py ulos.mp4 [t0 t1]` kokoaa koko elokuvan parhaista olemassa olevista ruuduista (valmis, karkea, pysäytyskuva) milloin vain. `jono.sh 2` on yöjono: lukee riveistä `build/elokuva/jono.txt` (moduuli kansio otos LxK näytteet väli), vahtii muistia ja jatkaa katkoksesta.
+- `koko.py ulos.mp4 [t0 t1]` kokoaa koko elokuvan parhaista olemassa olevista ruuduista (valmis, karkea, pysäytyskuva) milloin vain. `jono.sh 2` on yöjono: lukee riveistä `build/elokuva/jono.txt` (moduuli kansio otos LxK näytteet väli), vahtii muistia ja jatkaa katkoksesta. Koko lopullinen lista on `jono_lopullinen.txt`. Lopulliset ruudut (`koti_hd`, `harju_hd`, `paluu_hd` ja niiden `_filmi`-kansiot) ovat C-levyllä `C:\Users\nikok\Kullervo-ruudut`, johon `build/elokuva` viittaa, koska F-levy on täynnä. `arkit.py kansio [t0 t1 väli]` tekee koko elokuvasta arkit katselua varten.
 - `mittaa.py` + `lapaisy.py` mittari: läpimenot, paljaat reunat, jalan liuku, nykäykset. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
 
 ## Komennot (Git Bash, projektin juuresta)
@@ -53,7 +53,7 @@ python elokuva/soi.py ruudut kerros ulos [a03@0.1:0.5]               # musiikin 
 python elokuva/ajoitus.py video.mp4 ruudut [valokerros]             # ajoitus valmiista videosta, aina ennen kuin Niko näkee sen; valokerros = railojen oma kirkkaus polkaisuilla
 ./elokuva/katso.sh build/elokuva/kansio d04 arkki.jpg 12 4 480       # otoksen liike yhtenä arkkina
 ```
-Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. Täysi koko renderöidään kolmella rinnakkaisella Blenderillä: neljä vuotaa yli näytönohjaimen muistin (12 Gt) ja hidastaa kaikkia. Neljä käy vain pienille koekuville. `kokoa.py` sanoo VAJAA, jos ruutuja puuttuu: silloin videota ei näytetä.
+Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. Täysi koko renderöidään enintään kahdella rinnakkaisella Blenderillä (`jono.sh 2`): kun näytönohjaimen muisti (12 Gt) täyttyy, vauhti putoaa kymmenesosaan. `kokoa.py` sanoo VAJAA, jos ruutuja puuttuu: silloin videota ei näytetä.
 
 ## Git ja lähteet
 - Haara `main`. Commit ja `git push origin main` jokaisen tarkastetun vaiheen jälkeen, kumpikin omana komentonaan (Nikon pysyvä lupa 7.12.2026). Ei force-pushia.

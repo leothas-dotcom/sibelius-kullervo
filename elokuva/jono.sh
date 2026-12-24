@@ -7,8 +7,8 @@ tilaa() { v=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits);
 for ((g=1; g<=G; g++)); do ( sleep $((g*45-40)); while true; do
   until tilaa; do sleep 9; done
   r=$(ota); [ "$r" = LOPPU ] && break; [ -z "$r" ] && { sleep 10; continue; }
-  set -- $r; s=$(date +%s); L=j${g}_$s mkdir -p build/elokuva/$2; echo "$(date +%H:%M) alkaa $1 $3" >> $T/loki.txt
-  W=9000 ELOKUVA=$1 ./elokuva/ajaD.sh build/elokuva/$2 $L "$3" $4 $5 ${6:-1} || echo "$r" >> $Q      # kesken jäänyt palaa jonon perälle
+  set -- $r; s=$(date +%s); L=j${g}_$s; mkdir -p build/elokuva/$2; echo "$(date +%H:%M) alkaa $1 $3" >> $T/loki.txt
+  W=9000 ELOKUVA=$1 ./elokuva/ajaD.sh build/elokuva/$2 "$L" "$3" $4 $5 ${6:-1} || echo "$r" >> $Q      # kesken jäänyt palaa jonon perälle
   grep -h -E "OTOSVIRHE|Error" build/elokuva/$2/loki_$L.txt | sed "s/^/$3 /" >> $T/virheet.txt
   echo "$(date +%H:%M) valmis $1 $3 $(ls build/elokuva/$2/$3 2>/dev/null | wc -l) ruutua $(( $(date +%s)-s )) s" >> $T/loki.txt; sleep 4
 done ) & done; wait; echo JONO TYHJÄ
