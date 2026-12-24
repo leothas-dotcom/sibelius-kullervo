@@ -773,8 +773,8 @@ def _ketju(s, op, a):
 
 class Otsalamppu:
     """Nauha ja lamppu Kullervon otsalla: seuraa pään luuta. sytytys(t) 0..1. Kutsutaan nayttele-kutsun jälkeen. valo = SPOT.
-    aito: nauha painaa hiukset päätä vasten ja istuu otsalla kumarassakin, ja keila on oikean lampun: kirkas ydin, joka häipyy pehmeästi laajaan hajavaloon."""
-    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=50, aito=False):               # kireys: monesko sadasosa hiuksista jää nauhan alle. Kaukaa 50 (löysä nauha näyttää lakin lipalta), lähikuvassa 78
+    nauha: painaa hiukset päätä vasten ja istuu otsalla kumarassakin (kaikissa otoksissa). aito: keila on oikean lampun, kirkas ydin, joka häipyy pehmeästi laajaan hajavaloon (myrsky); yömetsän keila on Nikon kehuma ja pysyy ennallaan."""
+    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=50, aito=False, nauha=True):               # kireys: monesko sadasosa hiuksista jää nauhan alle. Kaukaa 50 (löysä nauha näyttää lakin lipalta), lähikuvassa 78
         self.o = o
         n, C = len(o.t), N.C
         paa, sil = h.luut["head"]["paa"], (h.luut["eye.L"]["paa"] + h.luut["eye.R"]["paa"]) / 2
@@ -792,12 +792,12 @@ class Otsalamppu:
         S_h = S_h[np.abs(S_h[:, 1] - (.10 - S_h[:, 2]) * .12) < .012]
         kh, rh = np.arctan2(S_h[:, 0], S_h[:, 2]), np.hypot(S_h[:, 0], S_h[:, 2])
         iho = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5)))
-        for j, q in enumerate(a if not aito else ()):
+        for j, q in enumerate(a if not nauha else ()):
             w = rh[np.abs((kh - q + np.pi) % (2 * np.pi) - np.pi) < .16]
             R[j] = max(R[j] + .004, np.percentile(w, kireys) if len(w) > 20 else 0)                      # nauha painaa hiukset kasaan: uloimmat suortuvat jäävät sen päälle
         R = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5))) + .001             # sileä nauha
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
-        if aito:
+        if nauha:
             R = iho + .0035 + .0045 * (1 - np.exp(-(a / .7) ** 2))                                       # otsalla ihoa vasten, muualla ohut hiuskerros alla
             self._paina_hiukset(h, kes, a, iho, R, Z)
         P = []

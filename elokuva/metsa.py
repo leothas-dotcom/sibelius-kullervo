@@ -804,7 +804,7 @@ def m06(o):
     o.hanki.jalki(HK.jono([(-6, 0), (-.25, 0)], maa, .25, .19, .11, .55, .13))
     DE.nayttele(o, h, e, .10)
     pa = [(TU.PORO_X + .05, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (4.0, 4.6, -1.2, 120, .9), (8.2, 1.2, 1.4, 205, 1.0), (9.6, 3.8, .6, 20, .97)]
-    to = TU.Tokka(o, maa, pa, pako=(t - .02, np.array([-1.5, -1.2]), 10.0), kamera=(0, -6), turkki=4, karvaa=40000)
+    to = TU.Tokka(o, maa, pa, pako=(t - .02, np.array([-1.5, -1.2]), 7.8), kamera=(0, -6), turkki=4, karvaa=40000)
     o.joka(to.paivita)
     kaviopoly(o, to, vali=.06, koko=1.1, vokseli=.07, tiheys=.8)
     valaise(o, h, 330, 44)
@@ -851,7 +851,7 @@ def ohi(o, P, n, x0, x1, y0, y1, siemen=3, kork=1.0, kaarre=None, pito=0.0):
 
 
 def m07(o):
-    """Viulujen syöksy: porot ryntäävät puiden välistä lumipilven läpi, kuvan poikki aurinkoa vasten. Metsä putoaa yhä."""
+    """Viulujen syöksy: porot ryntäävät puiden välistä lumipilven läpi, kuvan poikki aurinkoa vasten. Puut ovat paljaina, ja niiden lumi leijuu yhä pölynä."""
     t = _isku_hetki()
     maa = Maa([(np.array([[-60.0, 1.5], [60.0, 1.5]]), 3.4)], [(0, 0, 4)])
     valaistus(o, aurinko=8.0)
@@ -859,7 +859,10 @@ def m07(o):
     maa_verkot(maa, -14, 14, -5, 8)
     P = kuuset(maa, alue=(-75, 75, -12, 120), siemen=7, vapaa=1.2, kiellot=[(0, -7.5, 5.0)], lisat=[(-5.2, 7.4, 12.5), (4.6, 7.0, 13), (.4, 9.6, 12), (10.4, 7.8, 12), (-10.5, 8.2, 11)])
     r = np.random.default_rng(3)
-    Metsa(o, maa, P, np.where(aukiolla(P, (0, 3)), t + .55 + .035 * np.maximum(P[:, 1], 0) + r.uniform(0, 1.7, len(P)), np.inf), kamera=(0, -7), lahella=46, poly_n=7000)
+    aukion_metsa(o, maa, P, (0, 3))                                                        # aukion puut paljastuivat jo iskulla: vain lumipöly leijuu yhä
+    n = 520
+    x, y = r.uniform(-15, 15, n), r.uniform(2.5, 19, n)
+    Pilvet(o, np.column_stack([o.t0 - r.uniform(.4, 2.4, n), x, y, maa(x, y) + r.uniform(.3, 7.0, n) * r.uniform(.25, 1, n), r.normal(.3, .3, n), r.normal(0, .25, n), 0 * x, r.uniform(1.0, 2.0, n), r.uniform(5, 11, n)]), vajoaa=r.uniform(.2, .6, n), tiheys=.11, vokseli=.24, tuuli=(.25, .05))
     pa, la = ohi(o, P, 32, -34, 1, -1.4, 4.0, pito=.05)
     to = TU.Tokka(o, maa, pa, laukka=la, kamera=(0, -7), turkki=6, karvaa=20000)
     o.joka(to.paivita)

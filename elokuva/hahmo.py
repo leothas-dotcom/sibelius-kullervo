@@ -61,7 +61,73 @@ def kuva(p, data=False):
     return im
 
 
-def m_iho(tie, muoto):
+def kammenkuva(luut, koko=2048):
+    """Kämmenen viivat, sormien nivelpoimut ja punoitus kuvaksi. Tasokuva kämmenen omissa akseleissa: u = etusormen puolelle, v = sormia kohti ranteesta (m); vasen ja oikea ovat peilikuvia. Palauttaa (kuva, ranne, u-akseli, v-akseli, kämmenen normaali) lepoasennossa."""
+    J_ = lambda n: np.asarray(luut[f"{n}.L"]["paa"], float)
+    W = J_("wrist")
+    si, f = J_("finger2-1") - J_("finger5-1"), J_("finger3-1") - W
+    f /= np.linalg.norm(f)
+    n = np.cross(si, f)
+    n /= np.linalg.norm(n)
+    u = np.cross(f, n)
+    if (J_("finger1-3") - W) @ u < 0:
+        u = -u
+    kaya = J_("finger3-3") - J_("finger3-1")                                               # sormet taipuvat kämmenen puolelle: siitä normaalin suunta
+    n = n * (1 if kaya @ n > 0 else -1)
+    tie = K.KEHO / "kammen.png"
+    p2 = lambda nm: np.array([(J_(nm) - W) @ u, (J_(nm) - W) @ f])
+    if not tie.exists():
+        import cv2
+        X, Y = np.meshgrid((np.arange(koko) + .5) / koko * .24 - .12, .22 - (np.arange(koko) + .5) / koko * .24)
+        r = np.random.default_rng(3)
+        g = lambda k, s: cv2.resize(r.normal(0, 1, (k, k)).astype(np.float32), (koko, koko), interpolation=cv2.INTER_CUBIC) * s
+        k = (p2("finger3-1")[1]) / .100                                                     # kämmenen mitta suhteessa 10 cm:n kämmeneen
+
+        def viiva(P, lev, voima, paat=.25):
+            """Murtoviiva kuvaan pehmeänä uurteena: päät ohenevat, viiva elää hiukan."""
+            from scipy.interpolate import PchipInterpolator as I_
+            P = np.asarray(P, float) * .001 * k
+            t, q = np.linspace(0, 1, len(P)), np.linspace(0, 1, 120)
+            Q_ = np.column_stack([(I_(t, P[:, c])(q) if len(P) > 2 else np.interp(q, t, P[:, c])) for c in (0, 1)]) + np.cumsum(r.normal(0, .00003, (120, 2)), 0)
+            px = np.column_stack([(Q_[:, 0] + .12) / .24 * koko, (.22 - Q_[:, 1]) / .24 * koko])
+            sig = lev * .001 / .24 * koko * .7
+            a, b = np.maximum(px.min(0) - 5 * sig - 2, 0).astype(int), np.minimum(px.max(0) + 5 * sig + 3, koko).astype(int)
+            ku = np.zeros((b[1] - a[1], b[0] - a[0]), np.float32)
+            for n1, n2, qa in zip(px[:-1] - a, px[1:] - a, q):
+                cv2.line(ku, tuple(int(x * 16) for x in n1), tuple(int(x * 16) for x in n2), float(np.clip(min(qa, 1 - qa) / paat, .15, 1)), max(1, int(round(sig))), cv2.LINE_8, 4)
+            ku = cv2.GaussianBlur(ku, (0, 0), sig)
+            o = np.zeros((koko, koko), np.float32)
+            o[a[1]:b[1], a[0]:b[0]] = voima * np.clip(ku / max(np.percentile(ku[ku > 0], 97), 1e-6), 0, 1)
+            return o
+        L_ = [viiva([(40, 78), (24, 74), (11, 58), (5, 38), (8, 18), (15, 5)], .75, 1.0), viiva([(40, 79), (22, 74), (2, 64), (-18, 53), (-31, 44)], .65, .85), viiva([(-44, 70), (-26, 74), (-6, 79), (9, 87), (16, 97)], .70, .9),
+              viiva([(-3, 10), (-2, 34), (1, 60), (2, 78)], .45, .35), viiva([(-27, -3), (0, -5), (26, -2)], .55, .6), viiva([(-26, 3), (0, 1), (25, 4)], .40, .35)]
+        for _ in range(26):                                                                  # hienot poikkiviivat
+            a, b, w = r.uniform(-34, 30), r.uniform(12, 88), r.uniform(-.9, .9)
+            l = r.uniform(5, 13)
+            L_.append(viiva([(a, b), (a + l * math.cos(w), b + l * math.sin(w))], .28, r.uniform(.12, .30)))
+        puna = np.zeros(X.shape)
+        for s in range(1, 6):
+            N1, N2, N3 = (p2(f"finger{s}-{o}") / k * 1000 for o in (1, 2, 3))
+            for (A, B), oss in (((N1, N2), (.42, 1.0)), ((N2, N3), (1.0,))) if s > 1 else (((N1, N2), (1.0,)), ((N2, N3), (1.0,))):
+                e = (B - A) / np.linalg.norm(B - A)
+                si_ = np.array([-e[1], e[0]])
+                for os_ in oss:
+                    c = A + (B - A) * os_
+                    for dd, vo in ((-.9, .8), (.9, .55)):
+                        L_.append(viiva([c + e * dd - si_ * 9, c + e * (dd - .8), c + e * dd + si_ * 9], .42, vo, .2))
+            e = (N3 - N2) / np.linalg.norm(N3 - N2)
+            t = (N3 + e * 15) * .001 * k
+            puna += np.exp(-((X - t[0]) ** 2 + (Y - t[1]) ** 2) / .0085 ** 2)                 # sormenpäät
+        for (a, b), s_ in (((25, 32), 17), ((-28, 30), 15), ((-30, 80), 9), ((-8, 90), 9), ((14, 92), 9)):   # tyynyt
+            puna += .75 * np.exp(-((X - a * .001 * k) ** 2 + (Y - b * .001 * k) ** 2) / (s_ * .001) ** 2)
+        puna = np.clip(puna * (.8 + g(24, .25)), 0, 1)
+        poimu = np.clip(1 - np.prod([1 - np.clip(q, 0, 1) for q in L_], 0), 0, 1)
+        hieno = np.clip(.5 + g(700, .22), 0, 1)
+        cv2.imwrite(str(tie), (np.stack([hieno, puna, poimu], -1) * 255).astype(np.uint8))    # B, G, R
+    return tie, W, u, f, n
+
+
+def m_iho(tie, muoto, kam=None):
     """Ihokuva, pinnanalainen valo, huokoset. Säädöt: marka 0..1, polya 0..1 (betonipöly)."""
     m, s, ulos = uusi("Iho")
     uv = s.n("ShaderNodeUVMap", ulos="UV")
@@ -71,12 +137,25 @@ def m_iho(tie, muoto):
     ma, po = s.arvo("marka", 0), s.arvo("polya", 0)
     v = s.vari(.5, t, s.v("MULTIPLY", t, (.97, .86, .82)))
     v = s.vari(s.m("MULTIPLY", s.attr("puna", "Fac"), .35), v, s.v("MULTIPLY", v, (1.0, .62, .56)))
+    ker = None
+    if kam:                                                                                 # kämmenen viivat, nivelpoimut ja punoitus
+        x = s.n("ShaderNodeSeparateXYZ", {"Vector": p}, None)
+        pp = s.n("ShaderNodeCombineXYZ", {"X": s.m("ABSOLUTE", x.outputs["X"]), "Y": x.outputs["Y"], "Z": x.outputs["Z"]})
+        d = s.v("SUBTRACT", pp, tuple(kam[1]))
+        kt = s.n("ShaderNodeTexImage", {"Vector": s.n("ShaderNodeCombineXYZ", {"X": s.m("ADD", s.m("DIVIDE", s.v("DOT_PRODUCT", d, tuple(kam[2])), .24), .5), "Y": s.m("ADD", s.m("DIVIDE", s.v("DOT_PRODUCT", d, tuple(kam[3])), .24), .02 / .24)})}, None, interpolation="Cubic")
+        kt.image, kt.extension = kuva(kam[0], True), "CLIP"
+        kv = s.n("ShaderNodeSeparateColor", {"Color": kt.outputs["Color"]}, None)
+        kw = s.attr("kammen", "Fac")
+        poi, pu = s.m("MULTIPLY", kv.outputs[0], kw), s.m("MULTIPLY", kv.outputs[1], kw)
+        v = s.vari(s.m("MULTIPLY", pu, .55), v, s.v("MULTIPLY", v, (1.0, .70, .64)))
+        v = s.vari(s.m("MULTIPLY", poi, .62), v, s.v("MULTIPLY", v, (.70, .42, .36)))
+        ker = s.m("SUBTRACT", s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[2], kw), .16), poi)
     pm = s.m("MULTIPLY", s.ala(s.m("ADD", s.kohina(p, 9, 7, .65), s.m("MULTIPLY", s.kohina(p, 60, 4), .3)), .50, .78), po)
     v = s.vari(s.m("MULTIPLY", pm, .8), v, (.33, .32, .31))
     huo = s.m("ADD", s.kohina(p, 900, 2, .6), s.m("MULTIPLY", s.kohina(p, 260, 3, .6), .6))
     karh = s.m("ADD", s.m("SUBTRACT", s.m("ADD", .46, s.m("MULTIPLY", s.kohina(p, 40, 4), .14)), s.m("MULTIPLY", ma, .34)), s.m("MULTIPLY", pm, .3))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": karh, "Subsurface Weight": .16, "Subsurface Radius": (.010, .0036, .0018), "Subsurface Scale": 1.0,
-                                         "Specular IOR Level": s.m("ADD", .42, s.m("MULTIPLY", ma, .25)), "Normal": s.kuoppa(huo, .22 if muoto == "aikuinen" else .10, .0012)})
+                                         "Specular IOR Level": s.m("ADD", .42, s.m("MULTIPLY", ma, .25)), "Normal": s.kuoppa(huo, .22 if muoto == "aikuinen" else .10, .0012, s.kuoppa(ker, .55, .0011) if ker is not None else None)})
     s.t.links.new(b.outputs[0], ulos.inputs[0])
     return m
 
@@ -299,7 +378,17 @@ class Ihminen:
             lah = (np.linalg.norm(v - s[:, None] * a, axis=1) < .11 * ko) & (s > -.20 * ko) & (s < .10 * ko)
             if not lah.any():
                 continue
-            paa = s[lah].max()
+            paa, juuri, loppu = s[lah].max(), -.10 * ko, .010 * ko                         # hiha päättyy ranteen taipeeseen eikä kämmenselän päälle: taipuva käsi työntyisi sen läpi
+            if paa > loppu:
+                uusi_s = np.where(s > juuri, juuri + (s - juuri) * (loppu - juuri) / (paa - juuri), s)
+                v[lah] += ((uusi_s - s)[:, None] * a)[lah]
+                s, paa = v @ a, loppu
+            nr = [q["nimet"].index(f"{n}.{p}") for n in ("lowerarm02", "wrist")] if all(f"{n}.{p}" in q["nimet"] for n in ("lowerarm02", "wrist")) else None
+            if nr:                                                                          # resori kulkee kyynärvarren mukana ja vain puolittain käden
+                u = .45 * np.clip((s + .030 * ko) / (.040 * ko), 0, 1)
+                for i in np.flatnonzero(lah & (s > -.045 * ko)):
+                    q["j"][i], q["w"][i] = 0, 0
+                    q["j"][i][:2], q["w"][i][:2] = nr, (1 - u[i], u[i])
             m = np.clip((s - (paa - pituus * ko)) / (.6 * pituus * ko), 0, 1)
             m = m * m * (3 - 2 * m) * lah
             for i in np.flatnonzero(m > 0):
@@ -452,7 +541,21 @@ class Ihminen:
         nena = nena[np.argmax(nena[:, 2])]
         q = q + 1.0 * np.exp(-((v - nena) ** 2).sum(1) / (.024 * ko) ** 2) + (.8 if self.muoto == "lapsi" else .35) * sum(np.exp(-((v - (nena + np.array([sx * .043, .008, -.02]) * ko)) ** 2).sum(1) / (.022 * ko) ** 2) for sx in (-1, 1))
         self._attr(me, "puna", np.clip(q, 0, 1))
-        self.materiaalit["iho"] = m_iho(asu["iho"], self.muoto)
+        kam = kammenkuva(self.luut) if self.muoto == "aikuinen" else None
+        if kam:                                                                             # kämmenen puoli: lepoasennon normaali, vain kädessä
+            nr = np.zeros((len(self.v), 3))
+            T_ = k["tahot"][k["ryhma"] == "body"]
+            a_, b_, c_ = (self.v[T_[:, q]] for q in (0, 1, 2))
+            nn = np.cross(b_ - a_, c_ - a_)
+            for q in (0, 1, 2):
+                np.add.at(nr, T_[:, q], nn)
+            nr = nr[kay] / (np.linalg.norm(nr[kay], axis=1, keepdims=True) + 1e-12)
+            pe = np.where(v[:, :1] < 0, -1.0, 1.0) * np.array([1.0, 0, 0]) + np.array([0, 1.0, 1.0])
+            x = np.clip(((nr * pe) @ kam[4] - .05) / .45, 0, 1)
+            et = ((v * pe) - kam[1]) @ kam[3]
+            si_ = np.linalg.norm((v * pe) - kam[1], axis=1)
+            self._attr(me, "kammen", x * x * (3 - 2 * x) * np.clip((et + .016) / .010, 0, 1) * (si_ < .24))
+        self.materiaalit["iho"] = m_iho(asu["iho"], self.muoto, kam)
         me.materials.append(self.materiaalit["iho"])
         self.ob = bpy.data.objects.new(f"{self.nimi}_keho", me)
         bpy.context.scene.collection.objects.link(self.ob)
@@ -757,7 +860,7 @@ class Ihminen:
             if q is None:
                 self._kayra(a, f'pose.bones["{l}"].location', ruudut, (self.P[l] - self.kantaja - C @ d["paa"]) @ R)
         self._hiukset(a, ruudut)
-        self._sormet(a, ruudut, e.t, kourat)
+        self._sormet(a, ruudut, e.t, kourat, getattr(e, "ohjattu", {}))
         for nimi_, rv in getattr(e, "sormet", {}).items():            # laskettu ote (ote.py): kiinteät nivelkulmat
             rv = self.lepo[nimi_].T @ (C @ np.asarray(rv, float))
             ku = np.linalg.norm(rv) + 1e-12
@@ -791,11 +894,15 @@ class Ihminen:
             f.keyframe_points.foreach_set("interpolation", np.full(len(ruudut), 1))
             f.update()
 
-    def _sormet(self, a, ruudut, t, kourat):
+    def _sormet(self, a, ruudut, t, kourat, ohjattu={}):
         for ip, p in enumerate("LR"):
             k = kourat[ip] if isinstance(kourat, (tuple, list)) else kourat
             e = np.array([k(x) for x in t]) if callable(k) else np.full(len(t), float(k))
-            harvat = slice(None) if callable(k) else slice(0, 1)
+            oh = np.asarray(ohjattu.get(p, np.zeros(1)), float)                              # vapaana roikkuva käsi on puoliksi koukussa; ohjattu käsi (ote, kasi) pysyy niin kuin otos määrää
+            oh = np.concatenate([np.full(max(0, len(e) - len(oh)), oh[0]), oh])[-len(e):]
+            vapaa = np.maximum(e, .50)
+            e = e + (vapaa - e) * (1 - oh)
+            harvat = slice(None) if callable(k) or np.ptp(e) > 1e-6 else slice(0, 1)
             m = 1 if p == "L" else -1
             j = self.luut
             sivu = j[f"finger2-1.{p}"]["paa"] - j[f"finger5-1.{p}"]["paa"]
@@ -823,7 +930,7 @@ class Ihminen:
                         f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
                         nk = np.cross(sivu, f0) * -m
                         nk = self.lepo[n].T @ (C @ (nk / np.linalg.norm(nk)))
-                        ad = m * np.radians({2: 6.0, 4: -4.0, 5: -9.0}[s]) * (1 - .5 * np.clip(e / .8, 0, 1)) / 2
+                        ad = m * np.radians({2: -10.5, 4: 6.5, 5: 11.0}[s]) * (1 - .35 * np.clip(e / .8, 0, 1)) / 2      # mitattu lepoasennosta: sormet harottavat 14, 10 ja 8 astetta
                         w2, v2 = np.cos(ad), np.sin(ad)[:, None] * nk
                         w1, v1 = kv[:, 0], kv[:, 1:]
                         kv = np.column_stack([w1 * w2 - (v1 * v2).sum(1), w1[:, None] * v2 + w2[:, None] * v1 + np.cross(v1, v2)])

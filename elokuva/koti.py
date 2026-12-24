@@ -453,7 +453,7 @@ def p07c(o):
     valaise(o, h, 5, 14)
     t = N.valo(o.s, (1.1, -1.7, LAT + 1.9), tuple(pl), 6, .30, (1.0, .74, .48), "Avaimen valo")
     t.visible_glossy = False
-    o.kamera(lambda q, i: (pl + np.array([.02, -.98, .62]), pl + np.array([.02, -.10, .06]), 45), 4.0, lambda q, i: pl + np.array([-.05, -.17, .04]) if q < ts else pl, keinu=.25)
+    o.kamera(lambda q, i: (pl + np.array([.02, -.98, .62]), pl + np.array([-.045, -.10, .105]), 40), 4.0, lambda q, i: pl + np.array([-.05, -.17, .04]) if q < ts else pl, keinu=.25)
 
 
 # ---------- koputus ----------
@@ -1083,21 +1083,21 @@ RAKO = .66                                                                      
 
 
 def k07b(o):
-    """Viimeinen F-duurin huokaus, isän silmin: kamera on oviaukossa sen paikalla, jonka varjon me näimme. Kullervo nostaa katseensa varjosta häneen. Hetken hänen kasvoillaan on toivo; sitten hän näkee saman, minkä poro näki hänessä, ja pelkää, mitä hänen omat kätensä tekevät. Hän astuu taaksepäin. Isää ei näytetä."""
+    """Viimeinen F-duurin huokaus, isän silmin: kamera on oviaukossa sen paikalla, jonka varjon me näimme. Kullervo katsoo hänen ojennettua kättään ja nostaa katseensa siitä kasvoihin. Hetken hänen kasvoillaan on toivo; sitten hän näkee saman, minkä poro näki hänessä, ja pelkää, mitä hänen omat kätensä tekevät. Hän astuu taaksepäin. Isää ei näytetä."""
     t = HU7[4]
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), murtuu="poissa", lumipeite=True, auki=1.0, oven_valo=.07, lukko=lukko_loppu, kuu=.34, valotus=1.0)
     o.joka(lambda q, i: [setattr(v, "hide_render", True) for v in (ko.ta.oven_lamppu, ko.ta.oven_haja)])      # hänen kasvonsa valaisee yksi valo, muuten ne palavat puhki
     h = mies(o, 2)
     e = ovella(o, h, ko.maa, y=-1.02, x=.0, a=2.2, nop=.1, rauha=.9)
-    pel = S_(o.t, t + .08, t + .60)
+    pel = S_(o.t, t + .28, t + .80)
     nojaa(e, .05 * (1 - pel) - .06 * pel)
-    e.L[:, 2] += .12 * S_(o.t, t + .25, t + 1.0)                                           # askel taaksepäin
-    alas = 1 - S_(o.t, o.t0 - .15, o.t0 + .35)                                             # katse nousee varjosta kasvoihin
-    ka = keho((-.05, .10, LAT + 1.64)) * (1 - alas)[:, None] + keho((-.3, -3.4, .5)) * alas[:, None]
+    e.L[:, 2] += .12 * S_(o.t, t + .40, t + 1.1)                                           # askel taaksepäin
+    alas = 1 - S_(o.t, o.t0 + .05, o.t0 + .60)                                             # katse nousee isän ojennetusta kädestä kasvoihin
+    ka = keho((-.05, .10, LAT + 1.64)) * (1 - alas)[:, None] + keho((.10, -.12, LAT + 1.02)) * alas[:, None]
     e.katso(ka, .55)
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .35)
-    h.ilmeile(o.ruudut, o.t, lambda q: {"toivo": float(1 - S_(q, t + .05, t + .5)), "kauhu": float(S_(q, t + .10, t + .60))}, raapays=False)
+    h.ilmeile(o.ruudut, o.t, lambda q: {"toivo": float(1 - S_(q, t + .28, t + .66)), "kauhu": float(S_(q, t + .30, t + .76))}, raapays=False)
     HU.Huuru(o, h, vali=1.45, voima=.8)
     a = DE.seuraa(o, h, (-1.05, 1.15, 2.20), (0, 0, 1.6), 2.3, .40, KULTA, "Ovesta")
     b = DE.seuraa(o, h, (1.6, -1.6, 2.2), (0, 0, 1.5), 34, .8, (.48, .64, 1.0), "Kuutamo")

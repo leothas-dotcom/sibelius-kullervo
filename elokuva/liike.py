@@ -160,11 +160,17 @@ class Esitys:
         for l in ketju_b:
             self.G[l] = R2 @ self.G[l]
 
+    def _merkitse(self, p, w):
+        """Muistiin, milloin kättä ohjataan: silloin rigi ei koske sormien koukistukseen."""
+        self.ohjattu = getattr(self, "ohjattu", {})
+        self.ohjattu[p] = np.maximum(self.ohjattu.get(p, np.zeros(self.n)), w)
+
     def kasi(self, p, kohde, w, kyynar=None, kammen=None, akselilla=False):
         """Ranne kohteeseen (kehon akseleissa). kammen: (sormien suunta, kämmenen normaali) maailmassa, jos käden asento määrätään."""
         w = np.broadcast_to(np.asarray(w, float), (self.n,)).copy()
         kohde = np.broadcast_to(np.asarray(kohde, float), (self.n, 3))
         napa = None if kyynar is None else np.broadcast_to(np.asarray(kyynar, float), (self.n, 3))
+        self._merkitse(p, w)
         self._kaksi(f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [], kohde, w, napa)
         if kammen is not None:
             f, nn = (np.asarray(x, float) / np.linalg.norm(x) for x in kammen)
@@ -259,7 +265,7 @@ class Esitys:
         A0 = np.stack([f0, n0, np.cross(f0, n0)], 1)
         Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ A0.T
         ranne = koh + N_ * (d + paksu)[:, None] - np.einsum("nij,j->ni", Rk, c)
-        return self._asento(p, laji, ranne, f, Rk, w)
+        return self._asento(p, laji, ranne, f, Rk, w, taso=(koh, N_))
 
     def kammenelle(self, p, suunta, w=1.0, korkeus=-.30, eteen=.30, sisaan=.10, kaanto=35.0, kallista=14.0):
         """Hän katsoo jotain kämmenellään: kyynärpää kyljessä, kyynärvarsi eteen ja vähän ylös, kämmen ylöspäin rinnan alapuolella keskellä kehoa. suunta(n) = mihin hän on kasvot päin; korkeus ja eteen mitataan hartioiden keskikohdasta."""
@@ -366,9 +372,10 @@ class Esitys:
         yli = np.maximum(0, ra - np.radians(60)) * (1 - np.clip((w - .9) / .1, 0, 1))
         self.G[l] = kierto_akselista(np.cross(v, kv), yli) @ G
 
-    def _asento(self, p, laji, ranne, f, Rk, w):
-        """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan."""
+    def _asento(self, p, laji, ranne, f, Rk, w, taso=None):
+        """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan. taso = (piste, normaali): pinta, jonka läpi kyynärpää ei saa mennä."""
         n, Y = self.n, np.array([0, 1.0, 0])
+        self._merkitse(p, w)
         self._hartia(p, ranne, w)
         # kyynärpää: kierretään olka-ranne-akselin ympäri ja valitaan luonnollisin asento
         P = self.P()
@@ -395,6 +402,9 @@ class Esitys:
         q = E - A[:, None]
         siv, tak, yli = (q * ulk[:, None]).sum(2), -(q * eteen[:, None]).sum(2), q[..., 1]
         hinta = (ran / 38) ** 2 + (np.maximum(0, yli + .06) / .12) ** 2 + ((siv - .06) / .16) ** 2 + (np.maximum(0, tak - .10) / .12) ** 2
+        if taso is not None:                                                                # hihan paksuus mukaan lukien
+            vali = ((E - taso[0][:, None]) * taso[1]).sum(2)
+            hinta = hinta + (np.maximum(0, .105 - vali) / .025) ** 2
         hinta = gauss(hinta, 3.0) if n > 8 else hinta
         k = np.degrees(fi)[hinta.argmin(1)]
         k = np.radians(gauss(k, 3.0) if n > 8 else k)[:, None]

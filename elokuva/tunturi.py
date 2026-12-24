@@ -191,6 +191,10 @@ class Tokka:
             for q, u in zip(self.p, LA.juokse(t, [(q["x"], q["y"], q["a"], q["k"], q["s"]) for q in self.p], **laukka)):
                 q.update(u, w=np.ones(len(t)))
             return
+        if pako is not None:
+            import lauma as LA
+            self.lepo = z["V"][0] / MITTA - ka - [0, 0, z["V"][0, :, 2].min() / MITTA]
+            self.askel = LA.taulut(self.La, self.lepo)
         for q in self.p:
             n = len(t)
             q["X"], q["A"], q["w"], q["ph"], q["v"] = np.tile([q["x"], q["y"]], (n, 1)).astype(float), np.full(n, q["a"]), np.zeros(n), np.zeros(n), np.zeros(n)
@@ -204,8 +208,11 @@ class Tokka:
                 a2 = q["a"] + (a2 - q["a"] + math.pi) % (2 * math.pi) - math.pi
                 q["A"] = q["a"] + (a2 - q["a"]) * S_(t, tl, tl + .42) + .10 * np.sin(t * 1.3 + r.uniform(0, 6)) * S_(t, tl, tl + 2)
                 q["v"] = vau * r.uniform(.88, 1.15) * S_(t, tl + .05, tl + .95)
-                q["w"], f = S_(t, tl, tl + .22), 1.9 * r.uniform(.92, 1.08)
-                q["ph"] = np.maximum(t - tl, 0) * f + .55
+                q["w"] = S_(t, tl, tl + .22)                                                      # sama askel kuin laumalla: vaihe kuljetusta matkasta, joten sorkka pysyy maassa paikallaan
+                g = np.sqrt(np.clip(q["v"] / (LA.ASKEL * q["k"] * 2.9), .5, 1.6))
+                ra = q["v"] / (LA.ASKEL * q["k"] * g)
+                q["ph"] = .55 + np.r_[0, np.cumsum((ra[1:] + ra[:-1]) / 2 * np.diff(t))]
+                q.update(g=g, K=np.zeros(n), kie=np.zeros(n), ts=tl)
             elif laukka is not None:
                 vau, het = laukka
                 q["A"] = q["a"] + .06 * np.sin(t * r.uniform(.6, 1.1) + r.uniform(0, 6))
@@ -240,7 +247,7 @@ class Tokka:
             f = (q["ph"][i] % 1) * 24
             k = int(f) % 24
             if "kie" in q:                                                                       # lauma.py: askelen pituus vauhdista, jalat ristiin kaarteessa, kallistus sisäkaarteeseen
-                v = sum(b * (a[k] + (a[(k + 1) % 24] - a[k]) * (f - int(f))) for a, b in zip(self.askel, (1, q["g"][i] - 1, q["kie"][i])))
+                v = v * (1 - w) + w * sum(b * (a[k] + (a[(k + 1) % 24] - a[k]) * (f - int(f))) for a, b in zip(self.askel, (1, q["g"][i] - 1, q["kie"][i])))
                 r = q["K"][i]
                 v = v @ np.array([[math.cos(r), 0, -math.sin(r)], [0, 1, 0], [math.sin(r), 0, math.cos(r)]])
             else:
