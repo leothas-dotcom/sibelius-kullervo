@@ -23,6 +23,11 @@ def T(nimi, loppu=False):
     return AJAT[nimi]["loppu" if loppu else "t"]
 
 
+def irrotus(nimi):
+    """Katkon todellinen alku: hetki, jolla orkesteri irrottaa (analysis/iskut.py), ei seuraava tahtiviiva."""
+    return _i.get("irrotukset", {}).get(nimi, T(nimi))
+
+
 def tahti(x):
     """Tahdin (murto-osin) aika sekunteina."""
     if float(x) in PUOLET:

@@ -5,6 +5,7 @@ Kirjoittaa annotations/iskut_<levytys>.json (GENEROITU, ei muokata käsin):
   puolitahdit  tahti tai puolitahti -> sekunti. Tahtikartta tarkennetaan soinnin nousuun (enintään 160 ms, tempo pysyy tasaisena); kartta voittaa, kun ero on alle 40 ms
   isot         [sekunti, voima 0-1]: nousu neljällä kaistalla + oppaan ankkuri + cue-listan aksentti
   syke         bassojen tasainen näppäys H:lla (`syke`): jokaisen lyönnin sekunti, seurattu 123 Hz:n nousuista
+  irrotukset   ankkuri -> sekunti, jolla orkesteri irrottaa ennen katkoa (yli 1 kHz putoaa): kuva leikkaa tähän eikä tahtiviivaan
   kutsut       patarummun kutsu (`patarumpukutsu`): [kolmen lyönnin sekunnit] kerta kerralta
 Kuva lukee vain tätä: yhtään iskun aikaa ei kirjoiteta kohtauskoodiin. Uusi levytys: uusi ajat_<levytys>.json (ankkurit ja tahdit siirretään siihen), sitten tämä komento."""
 import json
@@ -117,6 +118,25 @@ def syke_ja_kutsut(y, sr, A):
     return syke, [[round(q + k * float(g), 3) for k in range(3)] for q in ketju(t, p, alku, 3.17, .22, b - .2)]
 
 
+def irrotukset(y, sr, A):
+    """Generaalipaussien ja katkojen todellinen alku: viimeinen hetki, jolla ylä-äänet (yli 1 kHz) vielä soivat. Kaiku ja matala tremolo eivät sotke."""
+    m, ulos = sr // FS, {}
+    for k in ("pysahdys_1", "pysahdys_2", "valike_katko", "fermaatti", "katko", "suuri_tauko", "tauko_1", "tauko_2", "tauko_3"):
+        if k not in A:
+            continue
+        t = A[k]["t"]
+        i = int((t - 2.0) * sr)
+        z = sosfiltfilt(butter(4, 1000, "high", fs=sr, output="sos"), y[i:int((t + 1.2) * sr)].astype(float))
+        e = 10 * np.log10(gaussian_filter1d((z[:len(z) // m * m] ** 2).reshape(-1, m).mean(1), 3) + 1e-12)
+        q = t - 2.0 + np.arange(len(e)) / FS
+        w = (q > t - .9) & (q < t + .6)
+        ennen = np.median(e[(q > t - 1.3) & (q < t - .5)])
+        soi = np.flatnonzero(w & (e > ennen - 5))
+        if len(soi) and e[(q > t + .5) & (q < t + .9)].mean() < ennen - 12:                     # vain todellinen katko
+            ulos[k] = round(float(q[soi[-1]]), 3)
+    return ulos
+
+
 def main(n):
     y, sr = lataa(n)
     A = json.load(open(J / "annotations" / f"ajat_{n}.json", encoding="utf8"))
@@ -151,7 +171,7 @@ def main(n):
             isot.append((t, s))
     isot = [[round(t, 3), round(float(np.clip((s - .5) / .7, .4, 1)), 2)] for t, s in sorted(isot)]
     syke, kutsut = syke_ja_kutsut(y, sr, A["ajat"])
-    ulos = {"_ohje": "GENEROITU (analysis/iskut.py), ei muokata käsin. puolitahdit: tahti -> s. isot: [s, voima 0-1].", "levytys": n, "puolitahdit": puoli, "isot": isot, "syke": syke, "kutsut": kutsut}
+    ulos = {"_ohje": "GENEROITU (analysis/iskut.py), ei muokata käsin. puolitahdit: tahti -> s. isot: [s, voima 0-1].", "levytys": n, "puolitahdit": puoli, "isot": isot, "irrotukset": irrotukset(y, sr, A["ajat"]), "syke": syke, "kutsut": kutsut}
     s = json.dumps(ulos, ensure_ascii=False, indent=1)
     import re
     s = re.sub(r"\[\s+([\d.]+),\s+([\d.]+)\s+\]", r"[\1, \2]", s)

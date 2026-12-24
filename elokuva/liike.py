@@ -7,6 +7,9 @@ import numpy as np
 import keho as K
 
 
+VIESTIT = []                                                                          # rigin huomautukset otoksen rakentamisesta: kuvaa.py kirjoittaa ne lokiin
+
+
 def pchip(x, y, xq):
     """Monotoninen sileä käyrä pisteiden läpi (Fritsch–Carlson); jatkuu suoraan päiden yli."""
     x, y, xq = np.asarray(x, float), np.asarray(y, float), np.asarray(xq, float)
@@ -120,7 +123,7 @@ class Esitys:
     def P(self):
         return K.nivelet(self.luut, self.G, self.L)
 
-    def _kaksi(self, a, b, c, ketju_a, ketju_b, ketju_c, kohde, w, napa=None):
+    def _kaksi(self, a, b, c, ketju_a, ketju_b, ketju_c, kohde, w, napa=None, tasan=False):
         """Kaksiluinen IK: a-b-c, kohde (n, 3), paino w (n,). ketju_*: luut, joita kierretään. Loppuosan (c) maailmankierto säilyy."""
         P = self.P()
         A, B, Cc = P[a], P[b], P[c]
@@ -131,7 +134,7 @@ class Esitys:
         u = d / np.linalg.norm(d, axis=1, keepdims=True)
         x = (l1 ** 2 - l2 ** 2 + D ** 2) / (2 * D)
         h = np.sqrt(np.clip(l1 ** 2 - x ** 2, 0, None))
-        k = B - A if napa is None else (B - A) * (1 - w[:, None] * .85) + napa * w[:, None] * .85 * l1[:, None]
+        k = B - A if napa is None else (B - A) * (1 - w[:, None] * (1 if tasan else .85)) + napa * w[:, None] * (1 if tasan else .85) * l1[:, None]
         k = k - u * (k * u).sum(1, keepdims=True)
         k /= np.linalg.norm(k, axis=1, keepdims=True) + 1e-9
         B2 = A + u * x[:, None] + k * h[:, None]
@@ -174,6 +177,145 @@ class Esitys:
             ku = 2 * np.arctan2(si, 1 + np.trace(E, axis1=1, axis2=2))
             self.G[f"lowerarm02.{p}"] = kierto_akselista(ak, ku * .6 * w) @ self.G[f"lowerarm01.{p}"]
             self._kaksi(f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [], kohde, w, napa)
+
+    def _kasi_mitat(self, p, kourat):
+        """Käden lepoasento omissa akseleissaan: (sormien suunta f0, kämmenen normaali n0, {(sormi, nivel): paikka ranteesta}), kun sormet ovat koukussa niin kuin hahmo._sormet ne taivuttaa."""
+        j = self.luut
+        r0 = j[f"wrist.{p}"]["paa"]
+        f0 = j[f"finger3-1.{p}"]["paa"] - r0
+        s0 = j[f"finger2-1.{p}"]["paa"] - j[f"finger5-1.{p}"]["paa"]
+        f0 = f0 / np.linalg.norm(f0)
+        n0 = np.cross(s0, f0) * (-1 if p == "L" else 1)
+        n0 /= np.linalg.norm(n0)
+        ak = np.cross(f0, n0)
+        ulos = {}
+        for s in range(2, 6):
+            q, R = j[f"finger{s}-1.{p}"]["paa"] - r0, np.eye(3)
+            ulos[s, 1] = q
+            for o in range(1, 4):
+                L = j[f"finger{s}-{o}.{p}"]
+                R = kierto_akselista(ak, np.array(np.radians(kourat * (78 if o == 2 else 60) * (1 + .10 * (s - 3))))) @ R
+                q = q + R @ (L["loppu"] - L["paa"] if o == 3 else j[f"finger{s}-{o + 1}.{p}"]["paa"] - L["paa"])
+                ulos[s, o + 1] = q
+        return f0, n0, ulos
+
+    def ote(self, p, laji, kohta, normaali=(0, 0, 1.0), etaisyys=0.0, w=1.0, kourat=None, kallistus=0.0, kierto=0.0, lepo=None):
+        """Käsi pinnalle niin kuin ihminen sen vie. laji: 'rystyt' = koputus etu- ja keskisormen rystysillä, 'syrja' = nyrkin pikkusormen puoli (hakkaaminen), 'kammen' = kämmen litteänä, 'sormet' = sormenpäät.
+        kohta (n, 3) pinnalla ja normaali pinnasta ihmiseen päin (kehon akseleissa), etaisyys(n) irti pinnasta. kallistus(n) = käsi taakse vedossa (asteina), kierto = käden kierto pinnan tasossa (astetta, + = peukalon puolelle).
+        Kosketuskohta lasketaan sormien nivelistä, ja kyynärpää etsitään: ranne lähes suorana, kyynärpää alhaalla ja kyljen vieressä. Palauttaa ranteen taivutuksen asteina joka ruudulle."""
+        n = self.n
+        koh = np.broadcast_to(np.asarray(kohta, float), (n, 3))
+        N_ = np.asarray(normaali, float) / np.linalg.norm(normaali)
+        d = np.broadcast_to(np.asarray(etaisyys, float), (n,))
+        w = np.broadcast_to(np.asarray(w, float), (n,)).copy()
+        ka = np.radians(np.broadcast_to(np.asarray(kallistus, float), (n,)))[:, None]
+        D, Y = -N_, np.array([0, 1.0, 0])
+        oik = np.cross(D, Y)
+        oik /= np.linalg.norm(oik)
+        ylos = np.cross(oik, D)
+        sis = -oik if p == "R" else oik                                                     # kehon keskiviivaa kohti
+        kr = {"rystyt": .95, "syrja": 1.1, "kammen": .10, "sormet": .30}[laji] if kourat is None else kourat
+        f0, n0, S = self._kasi_mitat(p, kr)
+        if laji == "rystyt":
+            a = np.radians(40) + ka
+            f = np.cos(a) * D + np.sin(a) * ylos
+            nn = np.sin(a) * D - np.cos(a) * ylos
+            nn = np.cos(np.radians(32)) * nn + np.sin(np.radians(32)) * sis
+            c = (S[2, 2] + S[3, 2]) / 2
+            paksu = .010
+        elif laji == "syrja":
+            a = np.radians(24) - ka
+            f = np.sin(a) * D + np.cos(a) * ylos
+            nn = np.tile(sis, (n, 1)) * .94 + .34 * (np.cos(a) * D - np.sin(a) * ylos)
+            c = (S[5, 1] + S[5, 2]) / 2
+            paksu = .014
+        else:
+            b = np.radians(kierto)
+            v = np.cos(b) * ylos + np.sin(b) * sis
+            a = np.radians(4 if laji == "kammen" else 26) - ka * .5
+            f = np.cos(a) * v + np.sin(a) * D
+            nn = np.cos(a) * D - np.sin(a) * v
+            c = (S[2, 1] + S[4, 1]) / 2 if laji == "kammen" else S[3, 4]
+            paksu = .015 if laji == "kammen" else .007
+        f, nn = (np.broadcast_to(q, (n, 3)) for q in (f, nn))
+        f = f / np.linalg.norm(f, axis=1, keepdims=True)
+        nn = nn - f * (nn * f).sum(1, keepdims=True)
+        nn = nn / np.linalg.norm(nn, axis=1, keepdims=True)
+        A0 = np.stack([f0, n0, np.cross(f0, n0)], 1)
+        Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ A0.T
+        ranne = koh + N_ * (d + paksu)[:, None] - np.einsum("nij,j->ni", Rk, c)
+        return self._asento(p, laji, ranne, f, Rk, w)
+
+    def kammenelle(self, p, suunta, w=1.0, korkeus=-.30, eteen=.30, sisaan=.10, kaanto=35.0, kallista=14.0):
+        """Hän katsoo jotain kämmenellään: kyynärpää kyljessä, kyynärvarsi eteen ja vähän ylös, kämmen ylöspäin rinnan alapuolella keskellä kehoa. suunta(n) = mihin hän on kasvot päin; korkeus ja eteen mitataan hartioiden keskikohdasta."""
+        n = self.n
+        w = np.broadcast_to(np.asarray(w, float), (n,)).copy()
+        a = np.broadcast_to(np.asarray(suunta, float), (n,))
+        ete, siv = np.stack([np.sin(a), 0 * a, np.cos(a)], 1), np.stack([np.cos(a), 0 * a, -np.sin(a)], 1)       # siv = hänen vasemmalleen
+        Y = np.array([0, 1.0, 0])
+        sis = siv if p == "R" else -siv
+        P = self.P()
+        kes = (P["upperarm01.L"] + P["upperarm01.R"]) / 2
+        q, r = np.radians(kaanto), np.radians(kallista)
+        f = (np.cos(q) * ete + np.sin(q) * sis) * np.cos(r) + Y * np.sin(r)
+        nn = Y - f * (f @ Y)[:, None] - .22 * ete                                           # kämmen vähän kasvoja kohti
+        nn = nn - f * (nn * f).sum(1, keepdims=True)
+        nn /= np.linalg.norm(nn, axis=1, keepdims=True)
+        f0, n0, S = self._kasi_mitat(p, .2)
+        Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ np.stack([f0, n0, np.cross(f0, n0)], 1).T
+        ranne = kes + Y * korkeus + ete * eteen - sis * sisaan
+        return self._asento(p, "avain", ranne, f, Rk, w)
+
+    def _asento(self, p, laji, ranne, f, Rk, w):
+        """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan."""
+        n, Y = self.n, np.array([0, 1.0, 0])
+        # kyynärpää: kierretään olka-ranne-akselin ympäri ja valitaan luonnollisin asento
+        P = self.P()
+        A = P[f"upperarm01.{p}"]
+        l1 = np.linalg.norm(P[f"lowerarm01.{p}"] - A, axis=1)
+        l2 = np.linalg.norm(P[f"wrist.{p}"] - P[f"lowerarm01.{p}"], axis=1)
+        u = ranne - A
+        L = np.linalg.norm(u, axis=1)
+        u = u / L[:, None]
+        L = np.clip(L, abs(l1 - l2) + .02, (l1 + l2) * .985)
+        x = (l1 ** 2 - l2 ** 2 + L ** 2) / (2 * L)
+        h = np.sqrt(np.clip(l1 ** 2 - x ** 2, 1e-6, None))
+        e1 = -Y - u * (-Y * u).sum(1, keepdims=True)
+        e1 = e1 / (np.linalg.norm(e1, axis=1, keepdims=True) + 1e-9)
+        e2 = np.cross(u, e1)
+        v = P["upperarm01.R"] - P["upperarm01.L"]                                         # hartialinja: ulospäin ja selän taakse
+        ulk = v / np.linalg.norm(v, axis=1, keepdims=True) * (1 if p == "R" else -1)
+        eteen = np.cross(ulk, Y) * (-1 if p == "R" else 1)
+        fi = np.radians(np.arange(-110, 111, 5.0))
+        E = (A + u * x[:, None])[:, None] + h[:, None, None] * (np.cos(fi)[None, :, None] * e1[:, None] + np.sin(fi)[None, :, None] * e2[:, None])
+        g = ranne[:, None] - E
+        g = g / np.linalg.norm(g, axis=2, keepdims=True)
+        ran = np.degrees(np.arccos(np.clip((g * f[:, None]).sum(2), -1, 1)))
+        q = E - A[:, None]
+        siv, tak, yli = (q * ulk[:, None]).sum(2), -(q * eteen[:, None]).sum(2), q[..., 1]
+        hinta = (ran / 38) ** 2 + (np.maximum(0, yli + .06) / .12) ** 2 + ((siv - .06) / .16) ** 2 + (np.maximum(0, tak - .10) / .12) ** 2
+        hinta = gauss(hinta, 3.0) if n > 8 else hinta
+        k = np.degrees(fi)[hinta.argmin(1)]
+        k = np.radians(gauss(k, 3.0) if n > 8 else k)[:, None]
+        napa = np.cos(k) * e1 + np.sin(k) * e2
+        ketju = (f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [])
+        self._kaksi(*ketju, ranne, w, napa, tasan=True)
+        self._sekoita(f"wrist.{p}", Rk, w)
+        j = self.luut                                                                       # kyynärvarsi kiertyy pituusakselinsa ympäri käden mukana
+        ak = np.einsum("nij,j->ni", self.G[f"lowerarm01.{p}"], j[f"wrist.{p}"]["paa"] - j[f"lowerarm02.{p}"]["paa"])
+        ak /= np.linalg.norm(ak, axis=1, keepdims=True)
+        Er = np.einsum("nij,nkj->nik", self.G[f"wrist.{p}"], self.G[f"lowerarm01.{p}"])
+        si = (np.stack([Er[:, 2, 1] - Er[:, 1, 2], Er[:, 0, 2] - Er[:, 2, 0], Er[:, 1, 0] - Er[:, 0, 1]], 1) * ak).sum(1)
+        self.G[f"lowerarm02.{p}"] = kierto_akselista(ak, 2 * np.arctan2(si, 1 + np.trace(Er, axis1=1, axis2=2)) * .6 * w) @ self.G[f"lowerarm01.{p}"]
+        self._kaksi(*ketju, ranne, w, napa, tasan=True)
+        P = self.P()
+        g = P[f"wrist.{p}"] - P[f"lowerarm01.{p}"]
+        g = g / np.linalg.norm(g, axis=1, keepdims=True)
+        t = np.degrees(np.arccos(np.clip((g * f).sum(1), -1, 1)))
+        if (w > .9).any():
+            m = w > .9
+            VIESTIT.append(f"OTE {laji}.{p}: ranne enintään {t[m].max():.0f} astetta, ohi kohteesta {1000 * np.linalg.norm(P[f'wrist.{p}'] - ranne, axis=1)[m].max():.0f} mm, kyynärpää olkaa alempana vähintään {100 * (A - P[f'lowerarm01.{p}'])[m, 1].min():.0f} cm, sivulla enintään {100 * ((P[f'lowerarm01.{p}'] - A) * ulk).sum(1)[m].max():.0f} cm")
+        return t
 
     def _sekoita(self, l, R, w, puoli=None):
         G = self.G[l]

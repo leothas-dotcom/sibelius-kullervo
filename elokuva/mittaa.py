@@ -48,6 +48,15 @@ for n, t0, t1, fn in O.otokset():
                 o.s.frame_set(f)
             if f in kohdat:
                 for h in tehdyt:
+                    if os.environ.get("ELOKUVA") == "koti" and n[0] in "pk" and n not in ("p05", "p06", "p09c", "k06", "k07", "k08"):          # suljettu ovi ja ovenpieli ovat tasossa: mikään hänestä ei saa mennä niiden läpi
+                        import talo as TA
+                        dg = bpy.context.evaluated_depsgraph_get()
+                        for ob in h.osat:
+                            if ob.type != "MESH": continue
+                            V = np.array([ob.matrix_world @ q.co for q in ob.evaluated_get(dg).data.vertices])
+                            q = V[(np.abs(V[:, 0]) < .61) & (V[:, 2] > TA.LAT) & (V[:, 2] < TA.LAT + 2.0) & (V[:, 1] > -.9)]
+                            if len(q) and q[:, 1].max() > TA.OVI_Y + .006:
+                                viat.append((f, "OVEN LÄPI", ob.name, int((q[:, 1] > TA.OVI_Y + .006).sum()), f"{1000 * (q[:, 1].max() - TA.OVI_Y):.0f} mm"))
                     for v in Lp.raportti(h, None) + (Lp.pyora(h, pyorat[-1]) if pyorat and n not in ('a01', 'a02', 'a02b') else []):
                         viat.append((f, *v))
         for h in tehdyt:

@@ -56,6 +56,9 @@ for n, t0, t1, fn in O.otokset():
         else:
             for q in ([float(x) for x in omat[n].split(':')] if n in omat else osuudet):
                 i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); pa = getattr(o, "paate", ".jpg"); (ulos / f"{i:05d}{pa}").replace(ulos / f"{n}_{round(q * 1000):03d}{pa}")
+        import liike as _M
+        for q in _M.VIESTIT: print(n, q, file=loki)
+        _M.VIESTIT.clear()
         print(f"otos {n} {t0:.2f}-{t1:.2f} rakennus {rak:.1f} s, yhteensä {time.time() - t:.1f} s", file=loki)
     except Exception:
         virhe = True; print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
