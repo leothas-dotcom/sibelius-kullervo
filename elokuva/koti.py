@@ -1099,7 +1099,7 @@ def k07b(o):
     DE.nayttele(o, h, e, .35)
     h.ilmeile(o.ruudut, o.t, lambda q: {"toivo": float(1 - S_(q, t + .05, t + .5)), "kauhu": float(S_(q, t + .10, t + .60))}, raapays=False)
     HU.Huuru(o, h, vali=1.45, voima=.8)
-    a = DE.seuraa(o, h, (-.85, 1.35, 2.15), (0, 0, 1.6), 4.6, .40, KULTA, "Ovesta")
+    a = DE.seuraa(o, h, (-1.05, 1.15, 2.20), (0, 0, 1.6), 2.3, .40, KULTA, "Ovesta")
     b = DE.seuraa(o, h, (1.6, -1.6, 2.2), (0, 0, 1.5), 34, .8, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (a, b), h.osat)
     DE._ei_heijastu(o)

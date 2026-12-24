@@ -1,6 +1,7 @@
 """koko.py ulos.mp4 [alku loppu]: koko elokuva yhdeksi videoksi siitä, mitä on valmiina. Ajat sekunteina musiikissa.
 Jokaiselle hetkelle otetaan paras olemassa oleva kuva: valmis ruutu, sitten karkea ruutu, sitten pysäytyskuva (merkitään 'luonnos'). Mitään ei renderöidä, joten tämän voi ajaa milloin vain."""
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -90,7 +91,7 @@ def kuva(q):
     if not v:
         return np.zeros((H, W, 3), np.uint8)
     x = lue(v[0][0]) if len(v) == 1 else cv2.addWeighted(lue(v[0][0]), v[0][1], lue(v[1][0]), v[1][1], 0)
-    if laji != "valmis":
+    if laji != "valmis" and os.environ.get("MERKIT", "1") == "1":                 # MERKIT=0: katseluversio ilman sanaa "karkea"
         x = x.copy()
         cv2.putText(x, laji, (W - 150, H - 22), cv2.FONT_HERSHEY_DUPLEX, .7, (150, 150, 150), 1, cv2.LINE_AA)
     return x
