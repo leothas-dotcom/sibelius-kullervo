@@ -13,8 +13,8 @@ Mittaus näyttää viisi aaltoa. Jokainen on edellistä kovempi, ja jokainen put
 | 1 | `teema_huippu` 1:01 (−8 dB) | `pysahdys_1` 1:29 | järvi, iltarusko | lähteä | järvi täynnä railoja, joita hän ei huomaa |
 | 2 | `isku_h` 2:00, `huippu_tutti` 2:54 (−4) | `fermaatti` 3:09 | lumimetsä | päästä lähelle | metsä ilman lunta, jäljet kahteen suuntaan |
 | 3 | `ketju_1` 6:15 (−2) | `pizzicatot_yksin` 6:38 | Punkaharju, kevätyö | leikkiä, ehtiä bussiin, voittaa tuuli | aamu, jossa hän ei jahtaa ketään |
-| 4 | `pauhu` 10:05 (−1) | `katko` 10:15 | koti Kolin rannassa | päästä sisään | pimeä ovi ja tippuva räystäs |
-| 5 | `kooda` 11:13 (0) | `suuri_tauko` 12:00 | kotiranta, jäidenlähtö | ei enää mitään: viha | avovesi hänen ja kodin välissä |
+| 4 | `pauhu` 10:05 (−1) | `katko` 10:15 | bussi, piha ja kuisti Kolilla | päästä kotiin | pimeä ovi ja tippuva räystäs |
+| 5 | `kooda` 11:13 (0) | `suuri_tauko` 12:00 | ovi | ei enää mitään: viha | suljettu ovi, jonka hän itse löi kiinni, ja nimi, joka on irti |
 
 ## Kuka hän on
 Kullervo nyt, noin 25-vuotias. Herkkä, mutta liian vahva tähän maailmaan. Äkkipikainen: isku tulee ennen ajatusta, ja sitten hän katsoo käsiään. Keltaiset hiukset ja siniset sukat ovat runoista (31–36). Lapsuutta ei näytetä: se on teoksen toinen osa. Hän on ainoa ihminen. Porot ovat mukana, koska Niko pyysi ne.
@@ -26,14 +26,14 @@ Kolme asiaa, eikä mitään niistä selitetä:
 - **Talvi, joka ei pidä.** Jää, jonka pitäisi kantaa, ei kanna.
 
 ## Kartan sääntö (korkeuskäyrät)
-Korkeuskäyrät ovat koneen kuva maailmasta: se tuntee jokaisen mäen, ja hän on siinä yksi valopiste, jonka perään piirtyy reitti. **Kartta näkyy vain saumoissa,** joissa musiikkikin siirtyy paikasta toiseen. Kohtauksen aikana maailma on aina oikea, eikä siinä ole yhtään käyrää. **Maasto ei koskaan elä, vain perspektiivi muuttuu** (Niko 24.12.), ja jokaisen sauman lopussa soitin avaa oikean maailman: klarinetti 0:07, torvi 1:34, oboe 3:35, kertaus 7:18. Paikat: Koli, Saana, Punkaharju, Koli. Saumoja on neljä; lopussa karttaa ei ole, koska Niko ei saanut siitä selvää (24.12.):
+Korkeuskäyrät ovat koneen kuva maailmasta: se tuntee jokaisen mäen, ja hän on siinä yksi valopiste, jonka perään piirtyy reitti. **Kartta näkyy vain saumoissa,** joissa musiikkikin siirtyy paikasta toiseen. Kohtauksen aikana maailma on aina oikea, eikä siinä ole yhtään käyrää. **Maasto ei koskaan elä, vain perspektiivi muuttuu** (Niko 24.12.), ja jokaisen sauman lopussa soitin avaa oikean maailman: klarinetti 0:07, torvi 1:34, oboe 3:35, kertaus 7:18. Paikat: Koli, Saana, Punkaharju, Koli. Kolmannen kerran Kolille mennään bussilla, ei kartalla, ja lopussa karttaa ei ole, koska Niko ei saanut siitä selvää (24.12.). Saumoja on kolme:
 
 | Sauma | Mitä kartta tekee |
 |---|---|
 | `alku` 0:00 | Koli piirtyy mustaan. Klarinetti tekee siitä oikean. |
 | `huippu_laskee` → `silta` 1:06–1:34 | Oikea maailma vetäytyy häneen (alku takaperin). Kartan maasto pysyy paikallaan ja vain katse liikkuu: reitti kulkee kuin oikea tie Kolilta Lapin tuntureille. Hiljaisuudessa metsä on vielä kartta; torven ensimmäinen sävel tekee siitä oikean. |
 | `muisto_huilu` 3:30–3:35 | Piste kulkee tunturista etelään Punkaharjulle. Oboen alkaessa maailma muuttuu oikeaksi. |
-| `vaara_alku` 7:07–7:18 | Teema alkaa väärältä säveleltä, ja katse keinuu saman kartan yllä kahden paikan välissä. Paikallaan palava piste Kolin rannassa vetää, ja reitti kääntyy viimein sitä kohti. Kertaus lyö kartasta Kolin järven. |
+
 
 ## Musiikin kieli: mitä mikäkin ääni on kuvassa
 Sama ääni on koko elokuvan ajan sama asia. Jos kuvassa tapahtuu jotain, mitä musiikissa ei ole, se poistetaan.
@@ -100,14 +100,14 @@ Tykkylumen peittämä kuusimetsä tunturin alla. Aurinko on juuri horisontissa. 
 | m20 | `nikottelu` 3:24,3 | seitsemän purskausta | Pyörä on lumen peitossa. Hän polkee sen irti, takapyörä sutii seitsemän kertaa ennen kuin se pitää. |
 
 ### Aalto 3: harju, pysäkki, pöllö ja vastatuuli (3:30–7:07, `tuisku.py`, `pysakki.py`, `pollo.py`)
-Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikki palaa alkuun muuttuneena; paikka harju. **Paikka:** Punkaharju, kapea mäntyharju ja tie kahden veden välissä (oikea korkeusmalli). **Pointti:** hän osaa vielä leikkiä, ja leikki vie hänet mukanaan niin, että hän myöhästyy bussista. Lopussa hän osaa olla jahtaamatta, ja pöllö tulee itse. **Sama mutta erilainen:** pääteeman palatessa (3:53) palaa myös alun kuva (sama profiili kuin 0:16), mutta lamppu on auringon tilalla, tie järven tilalla ja yö. **Aika kuluu:** ensimmäinen puolikas on kaamoksen talvea, tästä alkaa kevättalvi: räntää, märkä tie joka heijastaa valot, vettä jään päällä, tippuvat räystäät. Täysi kevät ei tule, koska koodan jää tarvitaan; se on nyt heikkoa ja halkeaa siksi. **Näyttötaulu** kertoo tarinan selittämättä: linja 7, 3 min, 2 min, 1 min, 58 min.
+Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikki palaa alkuun muuttuneena; paikka harju. **Paikka:** Punkaharju, kapea mäntyharju ja tie kahden veden välissä (oikea korkeusmalli). **Pointti:** hän osaa vielä leikkiä, ja leikki vie hänet mukanaan niin, että hän myöhästyy bussista. Lopussa hän osaa olla jahtaamatta, ja pöllö tulee itse. **Sama mutta erilainen:** pääteeman palatessa (3:53) palaa myös alun kuva (sama profiili kuin 0:16), mutta lamppu on auringon tilalla, tie järven tilalla ja yö. **Aika kuluu:** ensimmäinen puolikas on kaamoksen talvea, tästä alkaa kevättalvi: räntää, märkä tie joka heijastaa valot, vettä jään päällä, tippuvat räystäät. Täyttä kevättä ei tule, koska musiikki jää e-molliin. **Näyttötaulu** kertoo tarinan selittämättä: linja 7, 3 min, 2 min, 1 min, 58 min.
 **Mitattu:** 3:30–4:31 on kehittelyn hiljaisin jakso (−25…−35 dB huipusta) → pieni paikka. 4:56 lähes täysi tyhjyys, 5:02 ainoa iso isku → bussi. 5:29 alkaa hiljaa, voima kasvaa neljänä aaltona (−16, −8, −8, −4 dB) → aava, jossa jokainen aalto muuttaa hänen tilaansa.
 
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
 | y01 | `muisto_huilu` 3:30 | purskeet loppuvat kuin seinään; huilu yksin | Kartta: piste kulkee tunturista etelään järvien yli ja nousee kapealle harjulle. Maasto pysyy, vain katse liikkuu. |
 | y02 | `muisto_oboe` 3:35 | oboe aloittaa | Rintama lähtee hänestä, ja maailma muuttuu oikeaksi (sama efekti kuin klarinetilla 0:07 ja torvella 1:34): yö, bussipysäkki, katulamppu, räntäsade, märkä asfaltti jossa lamppu ja näyttö heijastuvat. Sommittelu kuin laiturilla. Pyörä nojaa katokseen ketju irti, otsalamppu on hänen päässään sammuneena. Näyttö: 7, 3 MIN. |
-| y02b | `muisto_klarinetti` 3:39 | pääteema duurissa, yksin | Hän hengittää katoksen lasiin. Huurussa näkyy aamuinen järvi ja laituri. `muisto_pysahtyy` 3:43: klarinetti jää yhteen säveleen, ja huuru haihtuu reunoilta sisään, kunnes jäljellä on vain märkä lasi ja pimeys. |
+| y02b | `muisto_klarinetti` 3:39 | pääteema duurissa, yksin | **Koti istutetaan.** Hän hengittää katoksen lasiin ja piirtää huuruun sormella talon niin kuin lapsi: seinät, katto, ovi, ikkuna. `muisto_pysahtyy` 3:43: klarinetti jää yhteen säveleen, ja piirros haihtuu reunoilta sisään, viimeisenä ovi. |
 | y03 | `torvisointu_dis` 3:48 | neljä torvea pp, viulut hiipivät | Lampun valo hänen kasvoillaan. Viuluilla lasin takana pimeässä aukeaa kaksi keltaista silmää. |
 | y04 | `K_kaanon` 3:53 | es-molli, kaanon ppp, salaperäinen | Sama profiili kuin alussa. Hän kääntää hitaasti päänsä, ja hetken päästä pöllö pysäkkimerkin päällä kääntää omansa. Vain kerran. Pieni hymy vasta sellojen noustessa. |
 | y05 | `askellus` 4:06 | kaksi näppäystä tahdissa, päällä kolmijako, ilkikurinen | Hän kiertää pysäkkimerkkiä, askel näppäyksellä; pöllön pää kääntyy perässä. |
@@ -132,44 +132,44 @@ Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikk
 | y21 | `S_teema` 6:46 | teema duurissa, ainoan kerran | Pöllö liukuu auringosta ja laskeutuu aurausviitan päähän hänen viereensä. Hän ei liiku. **Ainoa kerta, kun hän ei jahtaa eikä riko.** |
 | y22 | `puupuhaltimet_yksin` 6:55 | kyselevä, hauras; kaksi painoa | Kaksi painoa: hän kallistaa päätään, pöllö kallistaa. Se nousee ja liukuu pois. Hän antaa sen mennä. |
 
-### Sauma: väärä alku (7:07–7:18)
-Kartta piirtää tunturin, jossa hän jo oli. Se keinuu tunturin ja Kolin välissä kahden sävelen tahdissa, paisuu, ja kertaus lyö siitä oikean järven.
+### Väärä alku (7:07–7:18)
+Teema alkaa väärältä säveleltä ja keinuu (`vaara_alku_keinuu`). Tiellä näkyvät valot: ne keinuvat, katoavat mäen taakse, tulevat takaisin (`vaara_alku_paisuu`). Seuraava bussi, 7 KOLI. Se pysähtyy, ja ovet aukeavat juuri ennen kertausta.
 
-### Aalto 4: koti (7:18–11:13, `paluu.py`, `talo.py`)
-Niko 24.12.: kooda oli "mahtailua", jossa hänelle ei tapahdu mitään; hän etsii kotiaan ja löytää sen, mutta hänet käännytetään; orpous näkyy; loppu jää auki. **Musiikin peruste:** patarummun kolmen iskun kutsu (16 kertaa 8:57–9:43) on koputus, `kutsu_yksin` 9:41 koputus hiljaisuuteen ja `lapimurto` 9:44 hakkaaminen. Kodin on siis löydyttävä ennen koodaa. **Paikka:** Koli. Koti on alun laiturin takana: hän seisoi 0:16 oman kotinsa laiturilla selkä taloon päin. **Kuka siellä asuu:** ihmistä ei näytetä. Merkit: höyryävä kuppi, verho vedetään kiinni, valo sammuu, ja lopussa (k04) yksi varjo, joka on hänen omansa näköinen. **Ojennettu käsi on koko elokuvan lanka:** poro 1:55 (pakenee), pöllö 6:46 (tulee, kun hän ei kurota), ovi 8:57 (ei aukea), varjo 11:51 (ojentaa kätensä hänelle, ja hän puristaa nyrkin). **Kalevalan tuntijalle:** postilaatikossa KALERVO, päälle liimattu UNTAMO. **Ettei hän ole kenen tahansa pihalla** (Nikon riski klo 3.35), esineet todistavat sen, ei näytteleminen: (1) kartalla on joka saumassa kaksi pistettä, hän, joka liikkuu, ja toinen, joka palaa paikallaan Kolin rannassa; 7:07 hänen reittinsä kääntyy viimein sitä kohti; (2) laituri on sama kuin alussa; (3) vanha rauta-avain hänen kämmenellään, ja ovessa avaimenreiän paikalla on peitelevy ja sen yllä älylukko, jossa palaa punainen valo; (4) ovenpielessä KULLERVO ja mittaviivat. Hän kuuluu sukuun, jolle hänen pitäisi kostaa: siksi asia ei ratkea. Hän kulkee jalan (pyörä jäi Punkaharjulle). **Kevättalvi:** laikkuinen lumi, tippuvat räystäät, tummunut jää jonka päällä on vettä.
+### Aalto 4: paluu kotiin (7:18–11:13, `paluu.py`, `talo.py`)
+Niko 24.12.: **ei jäidenlähtöä; finaali on ovella.** Hän etsii kotiaan ja löytää sen, mutta hänet käännytetään; orpous näkyy; loppu jää auki. Sama ovikohtaus ei saa venyä koko loppuelokuvaksi, joten jokaisella musiikin jaksolla on oma paikkansa ja tekonsa. **Peruste musiikissa:** patarummun kolmen iskun kutsu (16 kertaa 8:57–9:43) on koputus, 9:44 hakkaaminen, 10:15 kaikki katkeaa. **Paikka:** Koli, Pohjois-Karjala. Koti on alun laiturin takana: hän seisoi 0:16 oman kotinsa laiturilla selkä taloon päin. **Ettei hän ole kenen tahansa pihalla,** esineet todistavat sen: sama laituri; talo, jonka hän piirtää huuruun kahdesti ja joka osuu piirrokseen (3:39, 7:47); pysäkin nimi KALERVOLA; vanha rauta-avain hänen kämmenellään, ja ovessa avaimenreiän paikalla peitelevy ja älylukko; ovenpielessä KULLERVO ja mittaviivat. **Kuka siellä asuu:** ihmistä ei näytetä. Merkit: höyryävä kuppi, verho liikahtaa, lukko kääntyy, valo sammuu, lopussa yksi varjo. Kalevalan tuntijalle postilaatikossa KALERVO, päälle liimattu UNTAMO. **Ojennettu käsi on koko elokuvan lanka:** poro 1:55 (pakenee), pöllö 6:46 (tulee, kun hän ei kurota), ovi 8:57 (ei aukea), varjo 11:51 (ojentaa kätensä hänelle).
 
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
-| p01 | `T_kertaus` 7:18 | teema täydellä painolla, ei johdantoa | Sama tie ja samat kamerat kuin 0:30–1:06, mutta hän tulee jalan, nopeasti ja raskaasti, kevätyössä. Jäässä vanhat railot tummina. |
-| p02 | `T_syoksy`, `T_jatko` 7:28 | toinen lause, basso askeltaa | Kasvot: katse osuu omaan vanhaan pyöränjälkeen sulavassa tiessä, sitten puiden välistä laituriin. Askel kiihtyy vasta siitä. |
-| p03 | `lautanen_3` 7:47 | teeman huippu, nyt lautasella | Harjun laki, josta hän alussa ajoi ohi katsomatta. Alhaalla rannassa sama laituri, ja nyt kamera kääntyy: sen takana talo ja yksi valaistu ikkuna. |
-| p04 | `laajennus` 7:53 | viulut jäävät huipulle, voima valuu | Kamera pysyy hänen kasvoissaan: hän ei uskalla lähteä alas. Valo ikkunassa kaukana. |
-| p05 | `silta_huilu` 8:08 | huilun ryöpyt | Vain postilaatikko: kulunut, kaiverrettu KALERVO, vinosti sen päällä kiiltävä uusi tarra UNTAMO, jonka kulma on irti. Hän kulkee ohi taustalla. |
-| p06 | `laulu` 8:13 | torven laulu jousilla, lähellä | Piha. Ikkunan kultainen valo lumella: torven valo. Hän pysähtyy sen reunalle eikä astu siihen heti. |
-| p07 | `laulu_nousu` 8:28 | laulu kiipeää portaittain | Kuisti: joka portaalla yksi rappunen. Ovenpielessä pojan mittaviivat, jotka loppuvat lantion korkeudelle. Nimi KULLERVO viivojen yllä. Hänen kätensä viimeisen viivan kohdalla. `laulu_c`: kämmen aukeaa, siinä on vanha avain; ovessa on peitelevy ja älylukko, punainen valo. |
-| p08 | `pitka_paisutus` 8:46 → 1. kutsu 8:57 | paisutus, kolmen iskun kutsu | Käsi nousee koko paisutuksen ajan. Kolme koputusta tasan patarummun iskuilla (ajat `KUTSUT`-listasta, ei ankkureista); leikkaus vasta niiden jälkeen. |
-| p09 | `kaari_1`–`kaari_4` 8:58–9:39 | neljä kaarta, ylväs ja itsepäinen; kutsu jatkuu alla | Yksi teko kaarta kohti. **1:** odotus lähikuvassa, sisällä liikahtaa verho. **2** (9:09): kovempi koputus 6. kutsulla; lukko kääntyy sisäpuolelta. **3** (9:22): hän menee ikkunalle: lämmin huone, pöydällä höyryävä kuppi. Tämä yksi ikkuna pimenee hänen kasvojensa edessä 12. kutsulla (`kaari_tummuu`). **4** (9:35): takaisin ovelle. Muut kutsut näkyvät pienesti: pisara, ovilampun heilahdus. |
+| p01 | `T_kertaus` 7:18 | teema täydellä painolla, leveä laulu, kulkeva basso | **Bussimatka.** Sama rantatie ja sama kamera kuin pyörällä 0:50, nyt keväällä: bussi, valaistut ikkunat, ja hän ainoana matkustajana. |
+| p02 | `T_syoksy`, `T_jatko` 7:28 | toinen lause, basso askeltaa | Ulkoa ikkunan läpi: hänen kasvonsa huuruisen lasin takana, järvi kulkee heijastuksena yli. Hän piirtää saman talon kuin pysäkillä, viiva melodian askelta kohti. Hän ei istu tekemättä mitään. |
+| p03 | `T_paisutus` 7:44 → `lautanen_3` 7:47 | teeman huippu, nyt lautasella | **Piirros käy toteen.** Sisältä: bussi kääntyy lahden ympäri, ja oikea talo valaistuine ikkunoineen osuu täsmälleen piirroksen viivojen sisään, alapuolella alun laituri. Näyttö: SEURAAVA KALERVOLA. Pysäytysnappi syttyy punaisena koko bussiin. |
+| p04 | `laajennus` 7:53 | viulut jäävät huipulle, voima valuu | Ovet. Hän astuu ulos, bussi lähtee tyhjänä, ja piirretty talo ikkunassa loittonee pimeään. |
+| p05 | `silta_huilu` 8:08 | huilun ryöpyt | Vain postilaatikko: kulunut, kaiverrettu KALERVO, vinosti sen päällä kiiltävä tarra UNTAMO. Hän kulkee ohi taustalla. |
+| p06 | `laulu` 8:13 | torven laulu jousilla, lähellä | Piha ja talo. Ikkunan kultainen valo lumella: torven valo. Hän pysähtyy sen reunalle eikä astu siihen heti. |
+| p07 | `laulu_nousu` 8:28 | laulu kiipeää portaittain | Kuisti: joka portaalla yksi rappunen. Ovenpielessä nimi KULLERVO ja pojan mittaviivat, jotka loppuvat lantion korkeudelle. `laulu_c`: kämmen aukeaa, vanha avain; ovessa peitelevy ja älylukko, punainen valo. |
+| p08 | `pitka_paisutus` 8:46 → 1. kutsu 8:57 | paisutus, kolmen iskun kutsu | Käsi nousee koko paisutuksen ajan. Kolme koputusta tasan patarummun iskuilla (`KUTSUT`); leikkaus vasta niiden jälkeen. |
+| p09 | `kaari_1`–`kaari_4` 8:58–9:39 | neljä kaarta, ylväs ja itsepäinen; kutsu jatkuu alla | Yksi teko kaarta kohti. **1:** odotus lähikuvassa, verho liikahtaa. **2** (9:09): kovempi koputus 6. kutsulla; lukko kääntyy sisäpuolelta. **3** (9:22): hän menee ikkunalle: lämmin huone, höyryävä kuppi. Ikkuna pimenee hänen kasvojensa edessä 12. kutsulla. **4** (9:35): takaisin ovelle. |
 | p10 | `vaisto` 9:39, kutsu 15 | kaikki pois, kutsu yksin | Pää painuneena oven edessä. Kolme koputusta, kaksi sekuntia hiljaisuutta. |
-| p11 | kutsu 16 → `lapimurto` 9:44 | kutsu ei lopu, orkesteri päälle | Koputus kasvaa hakkaamiseksi. Kuvattu takaa: hartiat peittävät kädet, ovi tärisee, lumi putoaa räystäältä. |
-| p12 | `juoksu_huipulle` 9:58, `lautanen_4`, `pauhu` 10:05 | kovin kohta ennen koodaa, ei purkaudu | Ulkoa, etääntyen: pieni mies ja iso musta talo, revontulet täynnä taivasta. Ovi ei anna periksi. |
+| p11 | kutsu 16 → `lapimurto` 9:44 | kutsu ei lopu, orkesteri päälle | Koputus kasvaa hakkaamiseksi. Takaa: hartiat peittävät kädet, ovi tärisee. |
+| p12 | `juoksu_huipulle` 9:58, `lautanen_4`, `pauhu` 10:05 | täysi voima, ei purkaudu | Ulkoa, etääntyen: pieni mies ja iso musta talo, revontulet täynnä taivasta. Ovi pitää. |
 | p13 | `katko` 10:15 | kaikki loppuu kesken | Viimeinen valo sammuu. |
 | p14 | `syke` 10:17 | yksi tasainen näppäys, ei muutu kertaakaan | Räystäs tippuu: yksi pisara joka näppäyksellä. Hän istuu portailla. `syke_keski`: kasvot. `syke_huokaus`: käsi mittaviivojen vieressä. |
-| p14b | `syke_yksin` 11:00 | osan hiljaisin kohta | Laaja kuva: jäljet johtavat tyhjiltä portailta laiturin ohi jäälle, ja hän seisoo siellä selin pimeään taloon. Viimeisillä näppäyksillä hän kääntää päänsä taloon, ja käsi sulkeutuu. Tästä tiedetään, miksi hän polkaisee. |
+| p14b | `syke_ohenee` 10:48, `syke_yksin` 11:00 | äänet jäävät pois, osan hiljaisin kohta | Hän luovuttaa ja lähtee: pieni selkä pihatiellä poispäin talosta. Vain pisara. Hän pysähtyy. Käsi sulkeutuu. |
 
-### Aalto 5: kooda (11:13–12:54, `demo.py`, `loppu.py`)
-**Jäidenlähtö, jolla on seuraus.** Hän lyö voimansa kevätjäähän kotirannassa, ja jäät lähtevät hänen ja kodin välistä: oma viha vie häneltä kodin. Lautat ovat epäsäännöllisiä ja raskaita, välissä on mustaa vettä, punaista on vain taivaan heijastus. Talo on kuvassa joka hetki, jotta välimatka näkyy. Kesää ei tule: musiikki jää e-molliin. **Loppu jää auki** (tämä on vasta johdanto).
+### Aalto 5: finaali ovella (11:13–12:54, `loppu.py`, `talo.py`)
+**Oma voima vie häneltä viimeisen todisteen.** Hän on liian vahva tähän maailmaan: hän ei saa ovea auki, vaan särkee ovenpielen, jossa hänen nimensä on. Alun railot palaavat: ovi halkeilee samoin kuin jää 0:16, ja raoista vuotaa sisältä kultainen valo. **Loppu jää auki.** Tarkka ohjaus tulee lopun ohjaustyöstä (musiikki sekunneittain, kolme ohjausta, tuomaristo).
 
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
-| k01 | `kooda` 11:13 | osan suurin isku hiljaisuudesta, teema jättiläisenä | Hän on kääntynyt taloa päin ja polkaisee jäähän sitä kohti, talo samassa kuvassa. Kevätjää antaa periksi joka suuntaan. |
-| k01b | `kooda_lasku` 11:20 | neljä leveää askelta alas | Joka askelella lauttarivi painuu ja vesi nousee yli. |
-| k02 | `kooda_huokaukset` 11:29 | hätäinen huokaus kerta toisensa jälkeen | Kasvot: viha ja itku yhtä aikaa. |
-| k03 | `kooda_2` 11:36, `kooda_basso_laskee` 11:42 | kolme askelta, basso laskeutuu | Halkeama juoksee kotirantaan ja irrottaa jään laiturista. Basson laskiessa hän huomaa, että lautta liikkuu, ja katsoo taloon. |
-| k04 | `F_duuri` 11:49, `F_huokaukset` 11:51 | vieras sointu, seitsemän huokausta | **Elokuvan ydin.** Hänen olkansa yli: ovi aukeaa, aukko palaa niin kirkkaana, ettei sisään näe. Valokaistaan lumella ja vedessä tulee pitkä varjo, jolla on hänen oma hahmonsa: samat hartiat, sama tukka. Varjo ojentaa kätensä. Kukaan ei ole ennen ojentanut kättä hänelle, ja nyt sen tekee se, joka vei hänen kotinsa. Hänen kätensä nousee puoliväliin, samalla eleellä kuin porolle. Joka huokauksella vettä on enemmän. |
-| k05 | `loppuisku` 11:59, `suuri_tauko` | viimeinen isku, pisin hiljaisuus | Hänen kätensä puristuu nyrkiksi. Samassa iskussa ovi kiinni ja pimeys. Vesi tyyntyy. |
-| k06 | `sointu_1`–`3`, `loppuhuokaus_1`–`3` 12:05 | sointu, huokaus, hiljaisuus, kolmesti | Lautta ajelehtii koko ajan hitaasti, ei nykien; joka soinnulla leikataan laajempaan kuvaan, talo aina mukana. Huokaukset ovat hänen hengityksensä, joka kerta pienempi. Revontulet hiipuvat. |
-| k07 | `loppukuvio` 12:34, näppäykset | sama aihe hiljaa, kaksi näppäystä | Lähikuva: nyrkki ei aukea. Kasvot kovettuvat, katse pois talosta. |
-| k08 | `viimeinen` 12:44 | viimeinen näppäys | Samassa kuvassa kaukana hänen takanaan, hänen näkemättään, ikkunaan syttyy valo. Musta. |
+| k01 | `kooda` 11:13 | osan suurin isku hiljaisuudesta, teema jättiläisenä | Hän on kääntynyt ja tullut takaisin: koko voima oveen. Talo tärähtää, koko katon lumi lähtee kerralla. Ovi halkeaa kuin jää, raoista valo. |
+| k01b | `kooda_lasku` 11:20 | neljä leveää askelta alas | Neljä iskua. Joka iskulla halkeama kasvaa ylöspäin, kohti ovenpieltä. |
+| k02 | `kooda_huokaukset` 11:29 | hätäinen huokaus kerta toisensa jälkeen | Kasvot raoista vuotavassa valossa: viha ja itku yhtä aikaa. |
+| k03 | `kooda_2` 11:36, `kooda_basso_laskee` 11:42 | kolme askelta, basso laskeutuu | Kolme viimeistä iskua. Ovenpieli murtuu, ja pala, jossa on KULLERVO ja mittaviivat, putoaa lumeen. Hän näkee, mitä teki. |
+| k04 | `F_duuri` 11:49, `F_huokaukset` 11:51 | vieras sointu, seitsemän huokausta | **Elokuvan ydin.** Lukko kääntyy, ja ovi aukeaa itsestään sisäpuolelta. Aukko on niin kirkas, ettei sisään näe. Valokaistaan tulee pitkä varjo, jolla on hänen oma hahmonsa: samat hartiat, sama tukka. Varjo ojentaa kätensä. Kukaan ei ole ennen ojentanut kättä hänelle, ja nyt sen tekee se, joka vei hänen kotinsa. Hänen kätensä nousee puoliväliin, samalla eleellä kuin porolle. |
+| k05 | `loppuisku` 11:59, `suuri_tauko` | viimeinen isku, pisin hiljaisuus | Käsi puristuu nyrkiksi, ja **hän itse lyö oven kiinni.** Pimeys. |
+| k06 | `sointu_1`–`3`, `loppuhuokaus_1`–`3` 12:05 | sointu, huokaus, hiljaisuus, kolmesti | Mitä jää: ehjä ovi, jossa halkeama ilman valoa · painauma lumessa, josta ovenpielen pala on otettu · hän pihatiellä, pala kädessään. Huokaukset ovat hänen hengityksensä, joka kerta pienempi. Revontulet hiipuvat. |
+| k07 | `loppukuvio` 12:34, näppäykset | sama aihe hiljaa, kaksi näppäystä | Lähikuva: nyrkki palan ympärillä ei aukea. Kasvot kovettuvat. |
+| k08 | `viimeinen` 12:44 | viimeinen näppäys | Kaukana hänen takanaan, hänen näkemättään, ikkunaan syttyy valo. Musta. |
 
 ## Mitä kuvassa saa olla
 Vain sellaista, minkä kone laskee itse oikein. Mitä ei saada hyväksi kahdella yrityksellä, vaihdetaan toiseen.

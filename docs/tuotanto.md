@@ -2950,3 +2950,16 @@ Ratkaisu: esineet todistavat kodin (kartan paikallaan palava piste, sama laituri
 > (klo 3.38) "sen pitää olla niin kuin tunteellisesti yhtä vahva hetki, kun se luke tapaa niin kuin Darth Vaderin. (...) Mutta ei tietenkään nyt tehdä mitään Darth Vaderia tänne. Tämä nyt oli vaan niin kuin esimerkki siitä, että tajuat niin kuin minkälaisista tunteellisista panoksista tässä nyt pitäisi pystyä käsittelemään."
 
 Ratkaisu: se, mitä hän kaipaa (koti, suku), ja se, mitä hänen pitäisi vihata (Untamo), ovat samassa ovessa. Varjo, jolla on hänen oma hahmonsa, ojentaa kätensä; hän puristaa nyrkin. Ojennettu käsi on koko elokuvan lanka.
+
+### 24.12.2026 klo 3.40 – Niko: loppu ovella, ei jäidenlähtöä (sanatarkasti)
+> "sä oot tehnyt hemmetin..." (aiemmin) · "Mä oon superylpeä tästä, mitä oot tähän asti tehnyt. Nyt meidän täytyisi vielä puristaa niin kuin se ihan viimeinen timantti sitten sinne loppuun, että jengi on sillä, että mitä ihmettä. (...) yrität vielä kehittää jotkut keinot (...) kaikki mahdolliset kliseet tai siis eli parhaat keinot käyttöön, että millä me saadaan niin kuin tästä semmoinen järisyttävä tästä lopusta. Ja tarkoitan siis tunteellisesti. Ja (...) musiikki sitten sanelee sen. (...) saat nyt itse valita ne keinot."
+
+> "me emme tee mitään jäidenlähtöä sinne loppuun. Mä jo kerran hylkäsin sen jäidenlähdön. Vaan että se loppu on niin kuin se, missä se on siellä ovella. Ja se on niin kuin se dramaattinen finaali. (...) mitä tuossa kohtauksessa 4 nyt tapahtuu. Eli se nyt on aika ajallisesti suhteellisen pitkä"
+
+> "Palataanpa nyt taas siihen, että katsot sieltä musiikin kaarista nyt ne asiat. Ja mikä on niin kuin dramaattisesti korkein kohta ja mikä on leikkisä kohta" · "en vieläkään tiedä, mitä tapahtuu niin kun sen välillä, kun hän on nyt tavannut sen pöllön ja hän saapuu kotiin. Niin siinä mun laskujen mukaan on yhtä paljon materiaalia kuin mitä tähän asti on tuotettu."
+
+Päätös: 7:07 seuraava bussi pysähtyy, 7:18–8:08 bussimatka Kolille (sama maisema muuttuneena), finaali ovella; oma voima särkee ovenpielen, jossa on hänen nimensä.
+
+> (klo 3.45, bussista) "ei se nyt voi istua minuuttia niin kuin (bussissa) tekemättä mitään. Se nyt on ehkä vähän tylsä kohtaus. Eli olisiko sitten siinä jotain sellaista, että se saa jotenkin niin kuin tuoda jotenkin katsojille siinä kohtaa idea sit siitä kodista (...) Kullervo 2027 teemaan (...) sinun tehtävä on nyt miettiä nyt tämä juttu niin kuin oikeasti läpi sillä tavalla niin kuin kohtaus kohtaukselta (...) samalla tarkkuudella niin kuin loppuun asti."
+
+Ratkaisu: talo, jonka hän piirtää huuruiseen lasiin (3:39 haihtuu, 7:47 oikea talo osuu piirrokseen); pysäkin nimi KALERVOLA bussin näytössä.
