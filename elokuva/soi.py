@@ -114,7 +114,7 @@ def soi(im, ker, t, S, nimi):
                 kulta += (1.3 + 1.6 * uusi) * _t(q, 0, .30) * np.exp(-q / 1.1)
         val = np.clip(syaani / 3.5, 0, 1)[..., None]
         L = (R * synty)[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .50, .10]))
-        L = L.astype(np.float32) * .62
+        L = L.astype(np.float32) * .62 * (1 - float(_t(t, AJAT["huippu_laskee"] + .5, AJAT["silta"] - .30)) if nimi == "a08" else 1)      # a08: ilta sammuu, ja railot sen mukana
         x = x + L + hehku(L) * (.9 + .8 * v)
     r = np.clip((x[..., 0] - x[..., 2]) / (x[..., 0] + .02), 0, 1) * _t(x[..., 0], .10, .55)                     # iltarusko ja sen heijastus
     x = x * (1 + tausta * r[..., None] * S.vasket(t) * np.array([.62, .22, .05])).astype(np.float32)

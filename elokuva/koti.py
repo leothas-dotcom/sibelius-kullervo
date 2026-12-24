@@ -1059,7 +1059,7 @@ def k07(o):
     # toinen kynnyksellä: kamera ei näe häntä, vain hänen varjonsa
     h2 = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
     tu = S_(o.t, o.t0 + .45, o.t0 + 1.75)
-    e2 = ME.seisoo(o, h2, type("M", (), dict(uppo=0.0, __call__=lambda s_, a, b: 0 * np.asarray(a, float) + LAT))(), .0, (-.17, .55), a=3.4, nop=.2, rauha=.9, syv=0.0)
+    e2 = ME.seisoo(o, h2, type("M", (), dict(uppo=0.0, __call__=lambda s_, a, b: 0 * np.asarray(a, float) + LAT))(), .0, (-.10, .16), a=3.4, nop=.2, rauha=.9, syv=0.0)
     e2.L[:, 0] -= .75 * (1 - tu)
     P2 = e2.P()
     oj = S_(o.t, hu[1] - .1, hu[2] + .2)

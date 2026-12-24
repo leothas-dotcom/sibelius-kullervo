@@ -536,28 +536,82 @@ def a07(o):
 
 
 def a08(o):
-    """Huippu: ylämäki harjun laelle. Kamera nousee hänen ylitseen, ja koko järvi näkyy: jokainen railo, jonka hän on jättänyt. Hän ei katso taakseen."""
+    """Huippu ja lasku samassa katkeamattomassa kuvassa: ylämäki harjun laelle, kamera nousee hänen ylitseen, ja koko järvi näkyy: jokainen railo, jonka hän on jättänyt. Kun ylä-äänet sammuvat, kamera jatkaa nousuaan ja kääntyy alas, ilta pimenee, ja lopulta näkyy vain hänen lamppunsa: yksi valopiste mustassa. Siitä kartta alkaa (saumat.s02)."""
     b = _iskut(o)
-    ilta(o)
-    rannan(o, 318, 440, tark=.13)
+    w = ilta(o)
+    tl, ts = T("huippu_laskee"), T("silta")
+    rannan(o, 318, 452, tark=.13)
     n1 = 1 - S_(o.t, T("teema_huippu") - .3, T("teema_huippu") + .8)
     h, e, p, v = pyoraile(o, 336, b, kumara=.7, seisoo=.85 * n1, ilme=lambda t: {"ilo": .7}, tarkkuus=1)
     valaise(o, h, p, teho=1.4)
     ox = lambda t: float(np.interp(t, o.t, e.X[:, 0]))
     vanhat = [o.t0 - 5.5 + .1 * i for i in range(13)]                                      # matkan aikana syntyneet railot ovat jo jäässä
-    jarvi(o, vanhat + b, [150 + 14.5 * i for i in range(13)] + [ox(t) + 6 for t in b], x0=20, x1=640, hehku=2.2)
+    ra = jarvi(o, vanhat + b, [150 + 14.5 * i for i in range(13)] + [ox(t) + 6 for t in b], x0=20, x1=640, hehku=2.2)
     k = _kehys(o, e, 1.2)
     tu = T("teema_huippu")
+    # ilta sammuu ylä-äänten mukana; viimeisenä hänen lamppunsa
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    teho, au = bg.inputs[1].default_value, bpy.data.objects["Kajo"].data
+    kajo = au.energy
+    muut = [(q.data, q.data.energy) for q in o.s.objects if q.type == "LIGHT" and q.data.type == "AREA"]
+    kiilat = [(q.data, q.data.energy) for q in o.s.objects if q.type == "LIGHT" and q.data.type == "SPOT"]
+    piste = _valopiste(o, e.X @ N.C.T, lambda t: float(S_(t, ts - .95, ts - .15)))
+
+    def hiipuu(t, i):
+        x = float(1 - S_(t, tl + .5, ts - .30))
+        bg.inputs[1].default_value, au.energy = teho * x, kajo * x
+        DE._saada(ra, "hehkuteho", 2.2 * x)
+        for d, q in muut:
+            d.energy = q * x
+        for d, q in kiilat:
+            d.energy = q * float(1 - S_(t, ts - 1.1, ts - .25))
+    o.joka(hiipuu)
+
     def kam(t, i):
         a = S_(t, o.t0 + .4, tu + 2.6)
-        c = S_(t, o.t0 - .5, o.t1 + .5)
-        return k(i, [-3.6 - 8.5 * a, -2.2 - 5.6 * a, 1.25 + 5.0 * a]), k(i, [5.0 + 21 * a, 7.0 + 34 * a, .95 - .7 * a]), 25
+        c = float(S_(t, tl - 1.0, ts + .10))                                                  # toinen nousu alkaa ennen kuin ensimmäinen on pysähtynyt
+        C = k(i, [-3.6 - 8.5 * a - 3.0 * c, -2.2 - 5.6 * a - 1.8 * c, 1.25 + 5.0 * a + 12.0 * c])
+        X = e.X[min(i, len(e.X) - 1)] @ N.C.T
+        d = X - C
+        r = float(np.hypot(*d[:2]))
+        ku = math.atan2(-d[2], r) - math.atan(.142 * 18 / 27 / 2)                              # lopussa valopiste on samassa kohdassa kuvaa kuin kartan ensimmäisessä ruudussa
+        K1 = np.array([*(C[:2] + d[:2] / r * (-d[2] / math.tan(ku))), X[2]])
+        K0 = k(i, [5.0 + 21 * a, 7.0 + 34 * a, .95 - .7 * a])
+        s0, s1 = (q - C for q in (K0, K1))
+        s0, s1 = s0 / np.linalg.norm(s0), s1 / np.linalg.norm(s1)
+        g = math.acos(float(np.clip(s0 @ s1, -1, 1)))
+        s = (math.sin((1 - c) * g) * s0 + math.sin(c * g) * s1) / max(math.sin(g), 1e-6)       # katse kääntyy alas tasaisella kaarella
+        return C, C + 20 * s, 25 + 2 * c
     o.kamera(_irti(o, kam, e=e, kauas=60, linja=4.5), None, keinu=.6)                         # huipulla järvi näkyy vapaana
+
+
+def _valopiste(o, X, voima):
+    """Hänen valonsa kaukaa: sama piste kuin kartalla (saumat.Reitti)."""
+    import pinta as PP
+    from solmut import uusi
+    m, s, ul = uusi("Piste")
+    s.t.links.new(s.n("ShaderNodeEmission", {"Color": (1.0, .84, .62), "Strength": 26.0}).outputs[0], ul.inputs[0])
+    me = bpy.data.meshes.new("Piste")
+    me.vertices.add(1)
+    me.attributes.new("koko", "FLOAT", "POINT")
+    ob = bpy.data.objects.new("Piste", me)
+    o.s.collection.objects.link(ob)
+    PP.pallot(ob, m)
+    ob.visible_diffuse = ob.visible_glossy = False
+
+    def f(t, i):
+        p, v = X[min(i, len(X) - 1)] + [0, 0, .9], voima(t)
+        ob.hide_render = v < .02
+        me.vertices.foreach_set("co", p.astype(np.float32))
+        me.attributes["koko"].data.foreach_set("value", np.array([max(.05, .0042 * np.linalg.norm(p - np.array(o.kam.location))) * v], np.float32))
+        me.update(); ob.update_tag()
+    o.joka(f)
+    return ob
 
 
 LISTA = [("a00", -HILJAA, a00), ("a01", 0, a01), ("a02", T("teema_oboet"), a02), ("a02b", PAINOT[1], a02b), ("a02c", T("puhallinpaisutus"), a02c), ("a03", T("A_jouset"), a03), ("a04", T("A_kaari"), a04),
          ("a05", T("A_hengahdys"), a05), ("a06", tahti(32), a06), ("a06b", tahti(35), a06b), ("a07", T("basso_askeltaa") - .05, a07), ("a08", T("huippu_nousu"), a08)]
-LOPPU = T("huippu_laskee")
+LOPPU = T("silta")
 
 
 def otokset():

@@ -80,6 +80,257 @@ class Hanki:
         self.ob.data.update()
 
 
+class Puuteri:
+    """Puuterilumen hanki: harva verkko, joka tihenee jälkien kohdalla (jako kertaa) kameran lähellä. Jälki: kengän painallus pohjalla, vino seinämä, pyöristynyt yläreuna ja irtopaakkuja. Pinta on aina jalan ja renkaan alapuolella.
+    Painajat palauttavat jalan painalluksia (x, y, z, a, b, suunta) tai nimettyjä jälkiä ("rengas", ...), ("kuoppa", ...), ("kasa", ...), ("ura", ...)."""
+    LAATTA = 6                                                                            # tihennettävän palan koko harvoina ruutuina
+
+    def __init__(self, o, maa, mat, x0, x1, y0, y1, tark=.045, jako=3, reuna=.022, lahella=18.0):
+        self.o, self.maa, self.mat, self.x0, self.y0, self.f, self.reuna, self.lahella = o, maa, mat, x0, y0, jako, reuna, lahella
+        self.X, self.Y = np.meshgrid(np.arange(x0, x1 + tark, tark), np.arange(y0, y1 + tark, tark), indexing="ij")
+        self.dk, self.d = tark, tark / jako
+        self.painajat, self.vanhat, self.i, self.I = [], [], -1, None
+        self.ob = bpy.data.objects.new("hanki_lahi", bpy.data.meshes.new("hanki_lahi"))
+        bpy.context.scene.collection.objects.link(self.ob)
+        o.joka(self.paivita)
+
+    def lisaa(self, fn):
+        self.painajat.append(fn)
+
+    def jalki(self, lista):
+        """Valmiit jäljet ennen otosta."""
+        self.vanhat += list(lista)
+
+    # ----- verkko -----
+    def _tiheat(self):
+        """Mitkä palat tihennetään: ne, joihin tulee jälki ja jotka ovat kameran lähellä."""
+        n, k, c = self.X.shape[0] - 1, self.X.shape[1] - 1, self.LAATTA
+        M_ = np.zeros((n // c + 1, k // c + 1), bool)
+        P = [np.asarray(q[1], float)[:, :2] if q[0] == "ura" else np.array([[q[1], q[2]] if isinstance(q[0], str) else q[:2]], float) for q in self.vanhat]
+        P += [np.asarray(fn.alue(), float) for fn in self.painajat if hasattr(fn, "alue")]
+        if P:
+            P = np.concatenate(P)
+            K = getattr(self.o, "kP", None)
+            if K is not None:
+                j = np.unique(np.linspace(0, len(K) - 1, 7).astype(int))
+                z = np.asarray(self.maa(P[:, 0], P[:, 1]), float)
+                P = P[np.min([np.linalg.norm(np.column_stack([P, z]) - K[a], axis=1) * 28 / self.o.kL[a] for a in j], 0) < self.lahella]
+            for dx in np.linspace(-.36, .36, 5):
+                for dy in np.linspace(-.36, .36, 5):
+                    a, b = np.floor((P[:, 0] + dx - self.x0) / self.dk / c).astype(int), np.floor((P[:, 1] + dy - self.y0) / self.dk / c).astype(int)
+                    s = (a >= 0) & (b >= 0) & (a < M_.shape[0]) & (b < M_.shape[1])
+                    M_[a[s], b[s]] = True
+        return M_.repeat(c, 0).repeat(c, 1)[:n, :k]
+
+    def _rakenna(self):
+        C, f = self._tiheat(), self.f
+        n, k = C.shape
+        nur = lambda A: np.pad(A, ((0, 1), (0, 1))) | np.pad(A, ((1, 0), (0, 1))) | np.pad(A, ((0, 1), (1, 0))) | np.pad(A, ((1, 0), (1, 0)))      # ruudut -> niiden kulmat
+        C2 = C.repeat(f, 0).repeat(f, 1)
+        on = nur(C2)
+        on[::f, ::f] = True
+        self.I = I = np.full(on.shape, -1, np.int32)
+        I[on] = np.arange(on.sum())
+        i, j = np.nonzero(on)
+        nelio = lambda i, j, w: np.stack([I[i, j], I[i + w, j], I[i + w, j + w], I[i, j + w]], -1)
+        a, b = np.nonzero(~C)
+        F = np.concatenate([nelio(*np.nonzero(C2), 1), nelio(a * f, b * f, f)])
+        # tiheän ja harvan raja: välikärjet harvan ruudun reunaviivalle, joten rakoa ei synny
+        H = np.pad(~C, 1)                                                                  # harvat ruudut, reunat mukana
+        S = []
+        for ak in (0, 1):
+            p, q = (i, j) if ak == 0 else (j, i)
+            s = np.flatnonzero((p % f > 0) & (q % f == 0))
+            ci, cj = i[s] // f, j[s] // f
+            r = H[ci + 1, cj + 1] | (H[ci + 1, cj] if ak == 0 else H[ci, cj + 1])
+            s, ci, cj = s[r], ci[r], cj[r]
+            S.append((s, I[ci * f, cj * f], I[(ci + 1) * f, cj * f] if ak == 0 else I[ci * f, (cj + 1) * f], (p[s] % f) / f))
+        self.sauma = [np.concatenate(q) for q in zip(*S)]
+        self.x, self.y = self.x0 + i * self.d, self.y0 + j * self.d
+        self.Z00 = np.asarray(self.maa(self.x, self.y), float)
+        self.n1, self.n2 = RA.kohina(self.x, self.y, .085, 2, 5), RA.kohina(self.x, self.y, .03, 2, 9)
+        self.co = np.stack([self.x, self.y, self.Z00], -1).astype(np.float32)
+        ob = Q.verkko("hanki_lahi", self.co, F, self.mat, dict(tie=self.maa.tieosuus(self.x, self.y)) if hasattr(self.maa, "tieosuus") else None, silea=True)
+        vanha, self.ob.data = self.ob.data, ob.data
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(vanha)
+        self._paakut(np.flatnonzero(nur(C2)[on]))
+
+    def _paakut(self, tih):
+        """Irtopaakut: pieniä lumipaloja, jotka näkyvät vain siellä, missä jäljen reuna on noussut."""
+        r = np.random.default_rng(8)
+        self.pk = r.choice(tih, min(len(tih) // 45, 6000), replace=False) if len(tih) else tih
+        n = len(self.pk)
+        if not n:
+            return
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        U, F = np.array([v.co[:] for v in bm.verts]), np.array([[v.index for v in f.verts] for f in bm.faces])
+        bm.free()
+        d = r.normal(size=(n, 6, 3))
+        d /= np.linalg.norm(d, axis=2, keepdims=True)
+        s = 1 + np.einsum("nmk,nk->nm", np.exp((np.einsum("mc,nkc->nmk", U, d) - 1) * 4.0), r.uniform(-.40, .35, (n, 6)))
+        self.pV = U[None] * s[..., None] * r.uniform(.65, 1.15, (n, 1, 3)) * np.minimum(.0065 * r.lognormal(0, .5, n), .016)[:, None, None]
+        self.pp, self.pk_raja = r.uniform(-.5, .5, (n, 2)) * self.d, r.uniform(.25, 1.1, n)
+        self.pob = Q.verkko("hanki_paakut", self.pV.reshape(-1, 3), (F[None] + np.arange(n)[:, None, None] * len(U)).reshape(-1, 3), self.mat, dict(tie=np.repeat(self.maa.tieosuus(self.x[self.pk], self.y[self.pk]), len(U))) if hasattr(self.maa, "tieosuus") else None, silea=True)
+
+    def _alusta(self):
+        self.Z0, self.P, self.R, self.K, self.i = self.Z00.copy(), self.Z00.copy(), np.zeros_like(self.Z00), np.zeros_like(self.Z00), -1
+        for q in self.vanhat:
+            self.tee(q)
+
+    # ----- jäljet -----
+    def tee(self, q):
+        getattr(self, "_" + q[0])(*q[1:]) if isinstance(q[0], str) else self.paina(*q)
+
+    def _ikkuna(self, x0, x1, y0, y1):
+        a, b = max(int((x0 - self.x0) / self.d), 0), max(int((y0 - self.y0) / self.d), 0)
+        c, d = int((x1 - self.x0) / self.d) + 2, int((y1 - self.y0) / self.d) + 2
+        s = self.I[a:max(c, 0), b:max(d, 0)]
+        return s[s >= 0]
+
+    def _paikallinen(self, x, y, su, s):
+        """Kärjet ruudussa pisteen ympärillä: (indeksit, matka eteen, matka sivulle). su = suunta (0 = -y, kuten hahmoilla)."""
+        k = self._ikkuna(x - s, x + s, y - s, y + s)
+        dx, dy, c, si = self.x[k] - x, self.y[k] - y, math.sin(su), -math.cos(su)
+        return k, dx * c + dy * si, dy * c - dx * si
+
+    def _painu(self, k, d, pohja, w, valli):
+        """Pinta laskee pohjaan, kun d < 0; siitä vino seinämä, joka loivenee pyöreäksi yläreunaksi matkalla w."""
+        u = np.clip(d / w, 0, 1)
+        koh = pohja + np.maximum(self.Z0[k] - pohja, 0) * (1 - (1 - u) ** 2.3)
+        self.P[k] = np.where(u < 1, np.minimum(self.P[k], koh), self.P[k])
+        self.R[k] = np.maximum(self.R[k], valli * np.exp(-((d - w - .012) / .032) ** 2) * np.clip(.55 + .9 * self.n1[k] + .3 * self.n2[k], .08, 1.25))
+
+    def paina(self, x, y, z, a, b, su):
+        """Yksi jalka: puolipituus a, puolileveys b. Kantapää ja päkiä painuvat syvimmälle."""
+        k, p, q = self._paikallinen(x, y, su, a + .24)
+        if not len(k):
+            return
+        syv = float((self.Z0[k] - z).max())
+        if syv < .012:
+            return
+        b_ = b * (1 - .15 * np.exp(-((p + .02) / .05) ** 2)) if a > .15 else b
+        d = np.hypot(np.maximum(np.abs(p) - (a - b), 0), q) - b_ + .025 + .010 * self.n1[k] + .005 * self.n2[k]
+        pohja = z - .012 * np.exp(-((p - .45 * a) / (.36 * a)) ** 2 - (q / (.6 * b)) ** 2) - .014 * np.exp(-((p + .62 * a) / (.24 * a)) ** 2 - (q / (.5 * b)) ** 2) - .003 * (1 + self.n2[k])
+        self._painu(k, d, pohja, .028 + .24 * min(syv, .35), self.reuna * min(syv / .20, 1))
+
+    def _ura(self, rata, lev=.019):
+        """Renkaan ura: rata [(x, y, pohjan z)]. Kapea ja siisti."""
+        ra = np.asarray(rata, float)
+        for A_, B_ in zip(ra[:-1], ra[1:]):
+            k = self._ikkuna(min(A_[0], B_[0]) - .12, max(A_[0], B_[0]) + .12, min(A_[1], B_[1]) - .12, max(A_[1], B_[1]) + .12)
+            ab = B_[:2] - A_[:2]
+            u = np.clip(((self.x[k] - A_[0]) * ab[0] + (self.y[k] - A_[1]) * ab[1]) / (ab @ ab), 0, 1)
+            d = np.hypot(self.x[k] - A_[0] - u * ab[0], self.y[k] - A_[1] - u * ab[1]) - lev + .0015 * self.n1[k]
+            self._painu(k, d, A_[2] + u * (B_[2] - A_[2]), .020, self.reuna * .30)
+
+    def _rengas(self, x, y, z, su, kall=0.0, sade=.345, lev=.023):
+        """Rengas hangessa: pinta kulkee renkaan kaaren alla. z = renkaan alin kohta, kall = kallistus sivulle (m/m)."""
+        k, p, q = self._paikallinen(x, y, su, sade)
+        s = np.abs(p) < sade
+        k, p, q = k[s], p[s], q[s]
+        ko = sade - np.sqrt(sade ** 2 - p ** 2)
+        self._painu(k, np.abs(q - kall * ko) - lev + .002 * self.n1[k], z - .004 + ko, .024, self.reuna * .30)
+
+    def _kuoppa(self, x, y, z, su, pit, lev=.030):
+        """Sutivan renkaan kaivama kuoppa: syvin renkaan alla, nousee taaksepäin matkalla pit."""
+        k, p, q = self._paikallinen(x, y, su, pit + .12)
+        s = (p < .06) & (p > -pit)
+        k, u, q = k[s], np.clip(-p[s] / pit, 0, 1), q[s]
+        self._painu(k, np.abs(q) - lev * (1 - .35 * u) + .007 * self.n1[k] + .004 * self.n2[k], z - .004 + (self.Z0[k] - z) * u ** 1.6, .045, self.reuna)
+
+    def _kasa(self, x, y, h, a, b, su):
+        """Lennähtänyt lumi kasana: nostaa pintaa."""
+        k, p, q = self._paikallinen(x, y, su, 2.6 * max(a, b))
+        g = h * np.exp(-(p / a) ** 2 - (q / b) ** 2) * np.clip(1 + .42 * self.n1[k] + .12 * self.n2[k], .3, 1.6)
+        d = np.maximum(g - self.K[k], 0)
+        self.K[k] += d
+        self.Z0[k] += d
+        self.P[k] = np.minimum(self.Z0[k], self.P[k] + 2.2 * d)                              # täyttää myös vanhan uran
+
+    # ----- ruutu -----
+    def paivita(self, t, i):
+        if self.I is None:
+            self._rakenna()
+            self._alusta()
+        if i < self.i:
+            self._alusta()
+        for k in range(self.i + 1, i + 1):
+            for fn in self.painajat:
+                for q in fn(k):
+                    self.tee(q)
+        self.i = max(i, self.i)
+        nousu = self.R * (1 - np.clip((self.Z0 - self.P) / .05, 0, 1))
+        z = self.P + nousu
+        h, a, b, w = self.sauma
+        z[h] = z[a] * (1 - w) + z[b] * w
+        self.co[:, 2] = z
+        self.ob.data.vertices.foreach_set("co", self.co.ravel())
+        self.ob.data.update()
+        if len(self.pk):
+            k = self.pk
+            s = np.clip((nousu[k] / self.reuna + self.K[k] / .03 - self.pk_raja) * 6, 0, 1)
+            c = np.column_stack([self.x[k] + self.pp[:, 0], self.y[k] + self.pp[:, 1], z[k] + .0015])
+            self.pob.data.vertices.foreach_set("co", (self.pV * s[:, None, None] + c[:, None]).astype(np.float32).ravel())
+            self.pob.data.update()
+
+
+def pyoran_jaljet(X, B, ohjaus, kuoppa=None):
+    """Pyörän renkaat painajina: X, B, ohjaus = pyörän origo, asento (kehon akselit) ja ohjauskulma joka ruudulle. kuoppa(i) -> takana olevan kuopan pituus m."""
+    import ajo as A
+    X, B = np.asarray(X, float), np.asarray(B, float)
+    Bo = B @ A.ohjauskierto(np.asarray(ohjaus, float))[0]
+
+    def kosketus(napa, R):
+        """Renkaan alin kohta, kulkusuunta ja kallistus navan paikasta ja akselin suunnasta."""
+        n = R @ np.array([1.0, 0, 0])
+        v = np.array([0, 1.0, 0]) - n * n[:, 1:2]
+        v /= np.linalg.norm(v, axis=1, keepdims=True)
+        e = np.cross(n, v)
+        return napa - A.R_PYORA * v, np.arctan2(e[:, 0], e[:, 2]), -n[:, 1]
+    ta, su, kt = kosketus(X + B @ A.TAKA, B)
+    et, se, ke = kosketus(X + B @ A.OHJ_P + Bo @ (A.ETU - A.OHJ_P), Bo)
+    e = B @ np.array([0, 0, 1.0])
+
+    def fn(i):
+        i = min(max(i, 0), len(X) - 1)
+        out = [("rengas", p[i][0], -p[i][2], p[i][1], s[i], k[i]) for p, s, k in ((ta, su, kt), (et, se, ke))]
+        if kuoppa and kuoppa(i) > .05:
+            out.append(("kuoppa", ta[i][0], -ta[i][2], ta[i][1], su[i], kuoppa(i)))
+        return out
+    fn.alue = lambda: np.concatenate([np.column_stack([p[:, 0] + e[:, 0] * s, -p[:, 2] - e[:, 2] * s]) for p in (ta, et) for s in (-.5, -.25, 0, .25)])
+    fn.taka, fn.etu, fn.su = ta, et, su
+    return fn
+
+
+def kasautuu(jl, maara, koko):
+    """Sutivan renkaan heittämä lumi kasana kuopan takana. maara(i) 0..1 kasvaa sutaisuista; koko = (korkeus, puolipituus, puolileveys)."""
+    def fn(i):
+        i = min(max(i, 0), len(jl.taka) - 1)
+        m, p, su = maara(i), jl.taka[i], jl.su[i]
+        s = .52 + .20 * m
+        return [("kasa", p[0] - s * math.sin(su), -p[2] + s * math.cos(su), koko[0] * m, koko[1] * (.7 + .3 * m), koko[2], su)] if m > .02 else []
+    fn.alue = lambda: np.concatenate([np.column_stack([jl.taka[:, 0] - s * np.sin(jl.su), -jl.taka[:, 2] + s * np.cos(jl.su)]) for s in (.4, .7, 1.0)])
+    return fn
+
+
+def tulojalki(maa, tulo, jl, heitto=.014, vali=.08):
+    """Pyörän tulojälki: kummankin renkaan ura lähes päällekkäin. tulo = pisteet (x, y), jotka jatkuvat takarenkaan ja eturenkaan alle; ura on yhtä syvä kuin rengas siinä, missä pyörä nyt on."""
+    ta, et = jl.taka[0], jl.etu[0]
+    P = np.vstack([np.asarray(tulo, float), [ta[0], -ta[2]], [et[0], -et[2]]])
+    L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    l = np.linspace(0, L[-1], max(3, int(L[-1] / vali)))
+    p = np.column_stack([M.gauss(np.interp(l, L, P[:, k]) - np.interp(l, l[[0, -1]], P[[0, -1], k]), 3) + np.interp(l, l[[0, -1]], P[[0, -1], k]) for k in (0, 1)])
+    sy = np.mean([float(maa(q[0], -q[2])) - q[1] for q in (ta, et)])
+    n = np.gradient(p, axis=0)
+    n = np.column_stack([-n[:, 1], n[:, 0]]) / np.linalg.norm(n, axis=1, keepdims=True)
+    h = heitto * (np.sin(l * 2.1) + .5 * np.sin(l * 5.3)) * np.clip((L[-1] - l - 1.2) / .8, 0, 1)
+    z = np.asarray(maa(p[:, 0], p[:, 1]), float) - sy * np.clip(.86 + .10 * np.sin(l * 1.7), 0, 1)
+    return [("ura", np.column_stack([p, z])), ("ura", np.column_stack([p + n * h[:, None], z]))]
+
+
 def kengat(h, e, n):
     """Hänen jalkansa painajina: kenkä ja sen yläpuolella oleva sääri. Luetaan esityksestä, joten pinta on aina jalan alla."""
     P = e.P()
@@ -94,7 +345,9 @@ def kengat(h, e, n):
             kx, kz = nil[0] + d[0] * .38, nil[2] + d[2] * .38
             rivi.append((kx, -kz, po, .185, .092, su))
         ulos.append(rivi)
-    return lambda i: ulos[min(max(i, 0), n - 1)]
+    fn = lambda i: ulos[min(max(i, 0), n - 1)]
+    fn.alue = lambda: np.array([q[:2] for rivi in ulos for q in rivi])
+    return fn
 
 
 def poron_jaljet(o, to, siemen=6):
@@ -134,6 +387,12 @@ def sorkat(to):
                     m = c.mean(0)
                     out.append((m[0], m[1], c[:, 2].min(), .085, .070, q["A"][min(i, len(q["A"]) - 1)]))
         return out
+
+    def alue():
+        """Porojen kulkema alue hangen tihentämistä varten."""
+        P = np.concatenate([np.asarray(q["X"], float)[::3, :2] for q in to.p] or [np.zeros((0, 2))])
+        return np.concatenate([P + [a, b] for a in (-.5, 0, .5) for b in (-.5, 0, .5)])
+    fn.alue = alue
     return fn
 
 
