@@ -50,27 +50,29 @@ def ruudut(k, n):
     return {int(f.stem): f for f in (D / n).glob("[0-9]*.jpg")} if (D / n).exists() else {}
 
 
+@lru_cache(None)
+def kansio(n, m, ka):
+    """Yksi otos tulee aina yhdestä kansiosta: ensimmäisestä, jossa se on kokonaan, muuten täydellisimmästä. Muuten kuva vaihtuisi kesken otoksen."""
+    ka = [k for k in ka if ruudut(k, n)]
+    osuus = [min(1.0, len(ruudut(k, n)) * (3 if k in KARKEA and k != "aalto2b_filmi" else 2 if k in KARKEA else 1) / max(m, 1)) for k in ka]
+    for k, q in zip(ka, osuus):
+        if q > .97:
+            return k
+    return ka[osuus.index(max(osuus))] if ka else None
+
+
 def valitse(n, i, m, ka):
     """-> [(tiedosto, paino)], laji"""
-    for k in ka:
-        R = ruudut(k, n)
-        if not R:
-            continue
-        if k.startswith("kuvat"):
-            o = sorted(R)
-            p = (i + .5) / m
-            j = min(range(len(o)), key=lambda q: abs(o[q] - p))
-            rajat = [(o[q] + o[q + 1]) / 2 for q in range(len(o) - 1)]
-            v = 5.0 / m                                                      # ristikuva puolen sekunnin aikana
-            for q, r in enumerate(rajat):
-                if abs(p - r) < v:
-                    w = (p - r + v) / (2 * v)
-                    return [(R[o[q]], 1 - w), (R[o[q + 1]], w)], "luonnos"
-            return [(R[o[j]], 1.0)], "luonnos"
-        for d in range(0, 3):                                                # karkeassa videossa on vain joka toinen ruutu
-            if i - d in R:
-                return [(R[i - d], 1.0)], "karkea" if k in KARKEA else "valmis"
-    return [], "puuttuu"
+    k = kansio(n, m, tuple(ka))
+    if k is None:
+        return [], "puuttuu"
+    R = ruudut(k, n)
+    for d in range(0, 4):                                                    # karkeassa videossa on vain joka kolmas ruutu
+        for q in (i - d, i + d):
+            if q in R:
+                return [(R[q], 1.0)], "karkea" if k in KARKEA else "valmis"
+    e = min(R, key=lambda q: abs(q - i))
+    return [(R[e], 1.0)], "vajaa"
 
 
 @lru_cache(64)

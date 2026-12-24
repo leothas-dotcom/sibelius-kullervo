@@ -905,7 +905,6 @@ def m08(o):
     x, y = r.uniform(-16, 18, n), r.uniform(-6, 34, n)
     Pilvet(o, np.column_stack([o.t0 - r.uniform(1.0, 5.0, n), x, y, maa(x, y) + r.uniform(.3, 6.5, n) * r.uniform(.2, 1, n), 0 * x, 0 * x, 0 * x, r.uniform(.7, 1.5, n), r.uniform(9, 17, n)]), vajoaa=r.uniform(.05, .30, n), tiheys=.20, vokseli=.24, tuuli=(-.14, .05))
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    luminen(h)
     e = seisoo(o, h, maa, math.pi - .5, (0, 0), rauha=.6)
     e.katso(e.P()["head"] + np.array([1.2, 1.4, -5.0]), .7)
     DE.nayttele(o, h, e, .2, kangas=False)
@@ -1115,7 +1114,7 @@ def m12(o):
     e = kahlaa(o, h, maa, TU.puolet(1), math.pi, (0, -.6), kumara=.24, takana=False)
     DE.nayttele(o, h, e, .35)
     import tuisku as Y
-    to = Y.kavelija(o, maa, [(1.3, 17.0), (.9, 18.2), (.3, 23.0), (-.6, 34.0)], [q for q in TU.puolet(1) if o.t0 - 2 < q < o.t1 + 6], o.t1 + 4.5, kamera=(0, 0), karvaa=30000)      # yksi poro harjalla: se katsoo taakseen ja jatkaa
+    to = Y.kavelija(o, maa, [(-1.2, 17.6), (.9, 18.0), (3.4, 18.6), (7.5, 20.5)], [q for q in TU.puolet(1) if o.t0 - 2 < q < o.t1 + 6], o.t1 + 4.5, kamera=(0, 0), karvaa=30000)      # yksi poro harjalla: se katsoo taakseen ja jatkaa
     TU.tokan_valo(o, to, (-3, 10, 5), (0, 20, .8), 700)
     kulta(o, (1.0, 18.0, .9), o.t0 - 2, teho=12000, sade=3.0, vaim=90)
     HU.Huuru(o, h, vali=2.7, voima=1.4)
@@ -1143,12 +1142,12 @@ def m13(o):
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .5)
     h.ilmeile(o.ruudut, o.t, lambda t: {"vakava": .6 * (1 - S_(t, o.t0 + 3, o.t1)), "suru": .3 * (1 - S_(t, o.t0 + 2, o.t1 - 2)), "ilo": .35 * S_(t, o.t1 - 3, o.t1)})
-    HU.Huuru(o, h, vali=1.4, voima=1.4)
+    HU.Huuru(o, h, vali=1.9, voima=.55)
     b = DE.seuraa(o, h, (1.7, 3.6, 1.6), (0, 0, 1.4), 60, .9, (1.0, .58, .26), "Valo edestä")
     c = DE.seuraa(o, h, (-2.6, -2.4, 2.8), (0, 0, 1.2), 200, 1.6, (.55, .70, 1.0), "Reuna")
     AL.vain(o, (b, c), h.osat)
     DE._ei_heijastu(o)
-    o.joka(lambda t, i: setattr(b.data, "energy", 18 + 24 * S_(t, T("kasvu_h"), T("kasvu_fis")) + 30 * S_(t, T("kasvu_fis"), o.t1)))
+    o.joka(lambda t, i: setattr(b.data, "energy", 10 + 26 * S_(t, T("kasvu_h"), T("kasvu_fis")) + 95 * S_(t, T("kasvu_fis"), o.t1)))
     k = o.sile(h.P["root"], .9)
     Kiteet(o, lambda t, i: k[min(i, len(k) - 1)] + [0, 0, 1], (4, 6, 2.6), n=2600, putoa=.3, tuuli=(-.8, -.9), varina=.05)
 
@@ -1236,8 +1235,8 @@ def m14(o):
 
     def kam(t, i):
         a, b = S_(t, o.t0 - .5, t1 + 1.6), S_(t, t2 - 1.0, o.t1 + .6)
-        return np.array([1.3 - 1.5 * a, -4.2 - 4.0 * a + 2.2 * b, 1.5 + 2.9 * a - 1.3 * b]), np.array([-.2 - .4 * a, 60, 1.0 - 4.4 * a + .4 * b]), 24
-    pyry(o, maa, kam, (-13.0, -5.0, -.4), verho=2.3, n=90000)
+        return np.array([1.3 - 1.5 * a, -4.2 - 4.0 * a + 2.2 * b, 1.5 + 2.9 * a - 1.3 * b]), np.array([-.2 - .4 * a, 60, 1.0 - 11.5 * a + 3.0 * b]), 23
+    pyry(o, maa, kam, (-13.0, -5.0, -.4), verho=1.7, n=90000)
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus + .85 * float(S_(t, t2 + .6, o.t1))))      # lopussa kaikki on melkein valkoista
     o.kamera(kam, None, keinu=.5)
 
@@ -1294,6 +1293,10 @@ def m16(o):
     vo = lambda t: 1 - S_(t, o.t0 - .25, o.t0 + 1.5)
     TU.Tuisku(o, maa, kam, tuuli=(-11.0, -4.0, -.4), voima=lambda t: .10 + .8 * vo(t), n=60000, valo=.30)
     Y.Lumiverho(o, maa, kam, (-11.0, -4.0, -.4), vo, 1.25, vari=(.84, .68, .64), valo=.36)
+    # triangeli: ilma hänen ympärillään täyttyy kiteistä, jotka välähtävät lyönneillä
+    tri = TU.isot(o.t0 - .3, o.t1, .4)
+    vk = lambda t: S_(t, o.t0 - .1, o.t0 + .5) * (.22 + .78 * max([w * math.exp(-max(t - q, 0) / .28) for q, w in tri if t >= q - .02] or [0]))
+    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=7000, koko=.0036, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=11.0)
     o.kamera(kam, None, keinu=.8)
 
 
@@ -1338,6 +1341,10 @@ def m16b(o):
         p, a = k[min(i, len(k) - 1)], S_(t, o.t0 - .3, o.t1 + .3)
         return np.array([1.15 - .3 * a, p[1] - 4.4 - .5 * a, p[2] + .75 + .1 * a]), np.array([4.0 + 3.0 * a, 49, -3.2]), 36
     TU.Tuisku(o, maa, kam, tuuli=(-6.0, -2.0, -.4), voima=.10, n=40000, valo=.25)
+    # triangeli: ilma hänen ympärillään täyttyy kiteistä, jotka välähtävät lyönneillä
+    tri = TU.isot(o.t0 - .3, o.t1, .4)
+    vk = lambda t: S_(t, o.t0 - .1, o.t0 + .5) * (.22 + .78 * max([w * math.exp(-max(t - q, 0) / .28) for q, w in tri if t >= q - .02] or [0]))
+    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=7000, koko=.0036, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=11.0)
     o.kamera(kam, None, keinu=.8)
 
 
@@ -1504,7 +1511,7 @@ def m20(o):
 
     def kam(q, i):
         a = S_(q, o.t0 - .3, o.t1)
-        return np.array([-1.35 + .5 * a, -2.7, .52 + .15 * a]), np.array([-.10 + .4 * a, 0, .66 + .10 * a - .16 * S_(q, pu[6] + .1, o.t1)]), 30
+        return np.array([-1.35 + .5 * a, -3.15, .66 + .12 * a]), np.array([-.05 + .35 * a, 0, .86 + .06 * a - .05 * S_(q, pu[6] + .1, o.t1)]), 29
     o.kamera(kam, None, keinu=.8)
 
 

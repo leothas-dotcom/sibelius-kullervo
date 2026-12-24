@@ -28,29 +28,41 @@ def mies(o, tarkkuus=1):
     return H.Ihminen("aikuinen", tarkkuus, asu="jaa", nimi="Kullervo")
 
 
-def p01(o):
-    """Teema palaa täydellä painolla: bussi harjutiellä aamuauringossa, petäjien varjot tien yli, vesi molemmin puolin. Hän on ainoa matkustaja."""
-    HM.aamu(o)
-    maa, P, m = HM.harju(o, lahi=(-7, 9, 18, 40), kaista=(-20, 300), alue=(-60, 60, -30, 420), pysakki=False, tuuli=.05, kiellot=[(-4.6, 19.0, 3.0)], linjat=[((-4.6, 19.0), (0, 60), 2.2)])
-    v = 15.0
-    y = lambda t: 26.0 + v * (t - o.t0 - .3)
+def _harjulla(o, v, y0, lahi, kiellot=(), **k):
+    """Bussi harjutiellä aamuauringossa. Palauttaa (maa, paikka(t) -> (x, y, z), suunta(y))."""
+    HM.aamu(o, **k)
+    o.valotus += .55                                                                   # vastavaloon ajetaan: varjojen on silti elettävä
+    maa, P, m = HM.harju(o, lahi=lahi, kaista=(-20, 330), alue=(-70, 70, -30, 460), pysakki=False, tuuli=.05, kiellot=kiellot)
+    y = lambda t: y0 + v * (t - o.t0)
     su = lambda q: math.atan2(1.0, float(maa.kaista(q + 3) - maa.kaista(q - 3)) / 6)
-    PY.Bussi(o, lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))), su(y(t))), maa=maa, poly=.4)
+    pa = lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))))
+    return maa, pa, su
+
+
+def p01(o):
+    """Teema palaa täydellä painolla: kamera ajaa bussin perässä harjutietä, aurinko välähtää petäjien välistä ja märkä tie hohtaa. Hän on ainoa matkustaja."""
+    maa, pa, su = _harjulla(o, 15.0, 34.0, (-7, 9, 16, 60))
+    PY.Bussi(o, lambda t: (*pa(t), su(pa(t)[1])), maa=maa, poly=.35)
     DE._ei_heijastu(o)
-    z = float(maa(-4.6, 19.0))
-    o.kamera(lambda t, i: (np.array([-4.6, 19.0, z + 1.35]), np.array([2.0 - 2.6 * S_(t, o.t0, o.t0 + 2.6), 33 + 22 * S_(t, o.t0, o.t0 + 2.6), z + 2.5]), 27), None, keinu=.5)
+
+    def kam(t, i):
+        x, y, z = pa(t)
+        u = float(S_(t, o.t0, o.t1))
+        yk = y - 15.5 + 5.0 * u                                                       # ottaa bussia kiinni jousten mukana
+        return np.array([float(maa.kaista(yk)) - 1.9 - .5 * u, yk, float(maa.tie_z(yk)) + 1.55 + .5 * u]), np.array([float(maa.kaista(y + 12)) + .1, y + 12, z + 1.9]), 27
+    o.kamera(kam, None, keinu=.8)
 
 
 def p01b(o):
-    """Teeman kaari: ilmasta. Bussi kulkee pienenä kapealla nauhalla kahden veden välissä, ja koko selkä hohtaa."""
-    HM.aamu(o, usva=1 / 4200.0)
-    maa, P, m = HM.harju(o, lahi=(-6, 8, -5, 6), tark=.15, kaista=(-300, 520), alue=(-190, 170, -560, 810), tiheys=.030, pysakki=False, tuuli=.04)
-    v = 17.0
-    y = lambda t: 10.0 + v * (t - o.t0)
-    su = lambda q: math.atan2(1.0, float(maa.kaista(q + 3) - maa.kaista(q - 3)) / 6)
-    PY.Bussi(o, lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))), su(y(t))), maa=None, poly=0)
-    a = lambda t: float(S_(t, o.t0 - 2, o.t1 + 2))
-    o.kamera(lambda t, i: (np.array([-26.0 + 6 * a(t), -112 + 46 * a(t), 84 - 6 * a(t)]), np.array([-4, 62 + 44 * a(t), 0]), 27), None, keinu=.2)
+    """Teeman kaari: kamera nousee latvojen yli ja seuraa bussia. Kapea harju kahden veden välissä, ja koko selkä hohtaa auringossa."""
+    maa, pa, su = _harjulla(o, 17.0, 60.0, (-6, 8, -5, 6), usva=1 / 4200.0)
+    PY.Bussi(o, lambda t: (*pa(t), su(pa(t)[1])), maa=None, poly=0)
+
+    def kam(t, i):
+        x, y, z = pa(t)
+        u = float(S_(t, o.t0 - .4, o.t1 + .6))
+        return np.array([x - 6 - 6 * u, y - 44 - 9 * u, 25 + 12 * u]), np.array([x - 2.0, y + 32 + 8 * u, 0.0]), 22
+    o.kamera(kam, None, keinu=.3)
 
 
 class Maisema:
@@ -94,12 +106,14 @@ def p02b(o):
     """Viulut kuiskaavat: sisältä. Ilta on pimentynyt, piirros on melkein valmis, ja maisema kulkee sen läpi. Käsi laskee syliin."""
     Maisema(o, valotus=.62)
     vi = HL.talo_viivat(VIIVAT, HL.talo_kulmat((-.02, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.95, piirros=vi, sakeus=.35), sisa=.7, teksti=("7 KOLI", ""))
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.86, piirros=vi, sakeus=.08), sisa=1.6, teksti=("7 KOLI", ""))
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.60)
     HL.piirtaa(o, h, e, bus.lasi, paino=lambda t: float(1 - S_(t, VIIVAT[-1] + .1, VIIVAT[-1] + 1.0)))
-    k, g = bus.M((1.42, .30, 1.60)), bus.M((.12, .84, 1.50))
-    o.kamera(lambda t, i: (k + np.array([-.10, .0, 0]) * S_(t, o.t0, o.t1), g, 31), 5.6, lambda t, i: bus.lasi.M((0, 0, 0)), keinu=.4)
+    v = N.valo(o.s, tuple(bus.lasi.M((-.9, 1.4, .5))), tuple(bus.lasi.M((-.1, -.4, 0))), 5, .5, (.62, .76, 1.0), "Ulkovalo")
+    v.visible_glossy = v.visible_transmission = v.visible_camera = False
+    k, g = bus.lasi.M((.44, .74, .10)), bus.lasi.M((-.06, -.06, .02))                     # ulkoa viistosta: hiha ei peitä kasvoja
+    o.kamera(lambda t, i: (k + (g - k) * .12 * S_(t, o.t0, o.t1), g, 33), 5.6, lambda t, i: bus.lasi.M((0, 0, 0)), keinu=.4)
 
 
 def p03(o):

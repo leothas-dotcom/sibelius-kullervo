@@ -157,6 +157,68 @@ def kelo(x, y, maa, h, r=.11):
     return p + [0, 0, .015]
 
 
+class Tahdet:
+    """Oikeita valopisteitä kaukana taivaalla: ne peilautuvat tyyneen veteen. voima(t) 0..1, tuike(t) = triangelin lisä."""
+    def __init__(self, o, voima, tuike=lambda t: 0.0, n=2600, keski=(0, 0), R=2600.0, siemen=4):
+        import pinta as PP
+        r = np.random.default_rng(siemen)
+        az, kor = r.uniform(0, 2 * PI, n), np.arcsin(r.uniform(.035, .97, n))
+        self.p = np.column_stack([keski[0] + R * np.cos(az) * np.cos(kor), keski[1] + R * np.sin(az) * np.cos(kor), R * np.sin(kor)])
+        self.k, self.f, self.v, self.tu = R * .00050 * r.lognormal(-.25, .50, n), r.uniform(0, 6.28, n), voima, tuike
+        m, s, ul = PY.uusi("Tahti")
+        s.t.links.new(s.n("ShaderNodeEmission", {"Color": (.86, .92, 1.0), "Strength": s.arvo("teho", 6.0)}).outputs[0], ul.inputs[0])
+        self.m = m
+        me = bpy.data.meshes.new("tahdet")
+        me.vertices.add(n)
+        me.attributes.new("koko", "FLOAT", "POINT")
+        self.ob = bpy.data.objects.new("tahdet", me)
+        o.s.collection.objects.link(self.ob)
+        PP.pallot(self.ob, m)
+        self.ob.visible_diffuse = self.ob.visible_shadow = False
+        me.vertices.foreach_set("co", self.p.astype(np.float32).ravel())
+        o.joka(self.paivita)
+
+    def paivita(self, t, i):
+        v, q = float(self.v(t)), float(self.tu(t))
+        self.ob.hide_render = v < .02
+        k = self.k * (.35 + .65 * v) * (1 + .22 * np.sin(t * 5.3 + self.f) + .9 * q * (np.sin(self.f * 7 + math.floor(t * 9) * 1.7) > .55))
+        self.ob.data.attributes["koko"].data.foreach_set("value", k.astype(np.float32))
+        self.ob.data.update(); self.ob.update_tag()
+        DE._saada(self.m, "teho", 7.0 * v * (1 + .8 * q))
+
+
+def kulje(o, h, maa, pisteet, askeleet, hetket, seis_suunta=None, kumara=.12, pituus=.80, a=1.4, sile=5, rauha=.7):
+    """Kävelee murtoviivaa pitkin (maailman x, y) ja seisoo ennen ja jälkeen. hetket = (lähtö, pysähdys). Askel osuu annettuihin iskuihin, ja jalka pysyy paikallaan; matka säätyy askelista, joten viimeinen piste on aina perillä."""
+    l0, l1 = hetket
+    b = [q for q in askeleet if o.t0 - 4 < q < o.t1 + 4]
+    e = M.Kavely(h.luut, "104_02", b, o.t, suunta=0.0, paikka=(0, 0), kumara=kumara, siemen=3, askelia=4, pituus=pituus)
+    s = ME.seisoo(o, h, type("M", (), dict(uppo=0.0, __call__=lambda q, x, y: 0 * np.asarray(x, float)))(), 0.0, (0, 0), a=a, nop=.3, rauha=rauha, syv=0.0)
+    w = S_(o.t, l0 - .25, l0 + .35) * (1 - S_(o.t, l1 - .35, l1 + .25))
+    ds = np.cumsum(np.r_[0, np.linalg.norm(np.diff(e.L[:, [0, 2]], axis=0), axis=1)] * w)
+    P = np.asarray(pisteet, float)
+    L_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    u = np.linspace(0, L_[-1], 200)
+    Q_ = np.column_stack([M.gauss(np.interp(u, L_, P[:, j]), 9) for j in (0, 1)])
+    Q_[0], Q_[-1] = P[0], P[-1]
+    m = L_[-1] - ds[-1] + ds                                                          # lasketaan lopusta: viimeinen piste on perillä
+    x, y = (np.interp(m, u, Q_[:, j]) for j in (0, 1))
+    alle = m < 0
+    d0 = (Q_[1] - Q_[0]) / np.linalg.norm(Q_[1] - Q_[0])
+    x, y = np.where(alle, Q_[0, 0] + d0[0] * m, x), np.where(alle, Q_[0, 1] + d0[1] * m, y)
+    dx, dy = np.gradient(Q_[:, 0]), np.gradient(Q_[:, 1])
+    su = np.interp(np.clip(m, 0, L_[-1]), u, np.unwrap(np.arctan2(dx, -dy)))
+    if seis_suunta is not None:
+        loppu = seis_suunta + round((su[-1] - seis_suunta) / (2 * PI)) * 2 * PI
+        k = S_(o.t, l1 - .3, l1 + .8)
+        su = su * (1 - k) + loppu * k
+    R = M.Ry(su)
+    for l in e.G:
+        U, _, V = np.linalg.svd(s.G[l] * (1 - w)[:, None, None] + e.G[l] * w[:, None, None])
+        e.G[l] = R @ (U @ V)
+    e.L = np.column_stack([x, s.L[:, 1] * (1 - w) + e.L[:, 1] * w, -y])
+    return TU.maahan(e, maa, sile=sile)
+
+
 # ---------- pysäkki ----------
 
 def _harjukartta():
@@ -308,8 +370,13 @@ def y03(o):
     PY.Otsalamppu(o, h, sytytys=0.0)
     valaise(o, h, ps, 34)
     # silmät metsän pimeässä lasin takana
-    p = PO.Pollo(o, PO.istuu(tuple(kelo(8.75, 2.30, maa, .95)), -1.05, silma=lambda t: 1 - S_(t, tv, tv + .5)), hohto=0.0)
-    o.joka(lambda t, i: p.hohda(5.0 * float(S_(t, tv, tv + .5))))
+    kp = kelo(8.75, 2.30, maa, .95)
+    lah = tv + 1.05                                                                    # avaa silmät, katsoo hetken ja lähtee äänettä merkille
+    ra = rata_pisteista([tuple(kp), kp + np.array([-.3, .9, .35]), (7.6, 4.6, 2.75), (6.2, 5.6, 3.2), (4.4, 6.2, 3.3), (2.5, 6.4, 3.2)], lahto=lah, v=4.6)
+    p = PO.Pollo(o, PO.lentaa(ra, o.t0, o.t1, lahto=lah, suunta_alku=-1.05), hohto=0.0)
+    alku = p.tila
+    p.tila = lambda t: {**alku(t), "silma": float(1 - S_(t, tv, tv + .5))}
+    o.joka(lambda t, i: p.hohda(5.0 * float(S_(t, tv, tv + .5) * (1 - S_(t, lah + .2, lah + .8)))))
     k = o.sile(h.P["head"], 1.4)
     o.kamera(lambda t, i: (k[min(i, len(k) - 1)] + np.array([-1.75 + .15 * S_(t, o.t0, o.t1), -1.35, .06]), k[min(i, len(k) - 1)] + np.array([.55, .42, .06]), 46), 2.6, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([-.08, 0, .04]) if t < tv + .4 else np.array([8.6, 2.3, 1.9]), keinu=.25)
 
@@ -373,7 +440,7 @@ KOLMIOT = [tahti(q + j / 6) for q in range(170, 202) for j in range(6)]
 
 def y05(o):
     """Askellus: hän kiertää merkkiä, askel joka näppäyksellä. Pöllön pää kääntyy perässä huilujen kolmijaossa."""
-    maa, ps = pysakilla(o, (.1, 8.4), lahi=(-4, 9, -4, 12), pyora=False)
+    maa, ps = pysakilla(o, (.1, 8.4), lahi=(-4, 9, -4, 12))
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = kiertaa(o, h, maa, 1.45, math.radians(-38), 1, TU.puolet())
     e.katso(keho((*MERKKI, 2.8)), .8)
@@ -384,7 +451,7 @@ def y05(o):
     valaise(o, h, ps, 34)
     f = kohti_miesta(h, o, ps, jako=KOLMIOT)
     pollo_merkilla(o, ps, lambda t: (*f(t), 0.0))
-    o.kamera(lambda t, i: (np.array([-.2 + .5 * S_(t, o.t0, o.t1), 8.7 - .7 * S_(t, o.t0, o.t1), 2.35]), np.array([4.35, 3.5, 1.78]), 35), None, keinu=.35)
+    o.kamera(lambda t, i: (np.array([-.9 + .4 * S_(t, o.t0, o.t1), 9.3 - .5 * S_(t, o.t0, o.t1), 2.25]), np.array([4.15, 3.7, 1.52]), 30), None, keinu=.35)
 
 
 def _jahmetty(o, kulma, R, siirto):
@@ -626,13 +693,13 @@ def y09(o):
 def y10(o):
     """Leimahdus ja tyhjää: hän katsoo yhä ylös, kun kaukana tiellä veden takana liikkuvat valot. Pöllö on poissa. Bussi."""
     tn = T("fis_notkahdus")
-    kam = AUKIO + [1.5, 2.6]
-    maa = metsassa(o, (-20, 4, 66, 90), kam, (-46, 34, 0, 150), kiellot=[(*AUKIO, 3.4)], linjat=[(tuple(kam), (4, -40), 2.4), (tuple(AUKIO), (0, 20), 1.5)], sade=.5, ala=((*AUKIO, 3.0), (7, 8, 3.6)), kaista=(-120, 120))
+    kam = AUKIO + [.15, 3.1]
+    maa = metsassa(o, (-20, 4, 66, 90), kam, (-46, 34, 0, 150), kiellot=[(*AUKIO, 3.4)], linjat=[(tuple(kam), (1.5, -110), 2.2), (tuple(AUKIO + [.8, 0]), (1.5, -110), 1.6)], sade=.5, ala=((*AUKIO, 3.0), (7, 8, 3.6)), kaista=(-120, 120))
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     z = float(maa(*AUKIO))
     e = ME.seisoo(o, h, maa, PI - .5, AUKIO, a=1.6, nop=.35, rauha=.9, syv=0.0)
     n1, n2 = S_(o.t, o.t0 + 1.2, o.t0 + 2.4)[:, None], S_(o.t, tn + .2, tn + .8)[:, None]
-    ka = keho((*(AUKIO + [1.5, 3]), z + 5.0)) * (1 - n1) + keho((*(AUKIO + [-2.5, 3]), z + 3.4)) * (n1 - n2) + keho((AUKIO[0] + 9, AUKIO[1] - 6, z + 1.6)) * n2
+    ka = keho((*(AUKIO + [1.5, 3]), z + 5.0)) * (1 - n1) + keho((*(AUKIO + [-2.5, 3]), z + 3.4)) * (n1 - n2) + keho((AUKIO[0] + 7, AUKIO[1] - 5, z + 1.6)) * n2
     e.katso(ka, .9)
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .3)
@@ -649,11 +716,11 @@ def y10(o):
         q.visible_glossy = False
         f = lambda t, sx=sx: (float(maa.kaista(-105 + 13 * (t - o.t0))) + 1.55 + sx, -105 + 13 * (t - o.t0), .9)
         o.joka(lambda t, i, q=q, f=f: (setattr(q, "location", f(t)), setattr(q.data, "energy", 5200 * float(S_(t, o.t0 + .4, o.t0 + 1.4))), N.kohti(q, (f(t)[0], f(t)[1] + 40, .4))))
-        ob = PY.Q.laatikot("ajovalo", [(0, 0, 0)], [(.34, .05, .16)], PY.Q.m_valo("Kaukovalo_m", (.90, .95, 1.0), 260))
+        ob = PY.Q.laatikot("ajovalo", [(0, 0, 0)], [(.62, .08, .30)], PY.Q.m_valo("Kaukovalo_m", (.90, .95, 1.0), 260))
         o.joka(lambda t, i, ob=ob, f=f: setattr(ob, "location", f(t)))
     PY.yoilma(o, keski=(-6, 30, 3), koko=(40, 150, 10), tiheys=.006)
     k = o.sile(h.P["head"], 1.4)
-    o.kamera(lambda t, i: (np.array([*(kam - [.0, .3 * S_(t, o.t0, o.t1)]), z + 1.50]), k[min(i, len(k) - 1)] + np.array([.42, 0, .02]), 40), 2.8, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.4)
+    o.kamera(lambda t, i: (np.array([*(kam - [.0, .3 * S_(t, o.t0, o.t1)]), z + 1.50]), k[min(i, len(k) - 1)] + np.array([.30, 0, .02]), 42), 2.8, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.4)
 
 
 def bussin_rata(t_ohi, v=17.0, x=1.55):
@@ -781,22 +848,22 @@ def otsavalo(o, h, voima=1.0):
 def y13(o):
     """Hidas teema täytenä: hän lähtee kävelemään harjutietä. Jokaisella teeman sävelellä syttyy kauempana yksi lamppu, ja tie aukeaa valo kerrallaan pimeään."""
     HM.yo(o)
-    kam = (-1.9, 27.0)
+    kam = (1.7, 27.0)
     maa, P, m = HM.harju(o, lahi=(-7, 7, 26, 50), kaista=(-10, 330), alue=(-60, 60, 0, 420), kiellot=[(*kam, 3.0)], pysakki=False)
     HM.rantasade(o, (0, 38, 3.4), (8, 13, 4.0), maa, m, .45)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = tiella(o, h, maa, .5, 31.5, TU.puolet())
+    e = tiella(o, h, maa, -.9, 31.2, TU.puolet())
     DE.nayttele(o, h, e, .3, kangas=False)
     HU.Huuru(o, h, vali=1.9, voima=1.4)
     valokeila(o, h, teho=500)
     for j, q in enumerate(HITAAT):
-        y = 52 + 27 * j
+        y = 50 + 21 * j
         pylvas(o, maa, float(maa.kaista(y)) + 4.4, y, syttyy(tahti(q)))
     b = DE.seuraa(o, h, (2.2, 2.4, 2.8), (0, 0, 1.2), 60, 1.2, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (b,), h.osat)
     DE._ei_heijastu(o)
     PY.yoilma(o, keski=(-3, 110, 4), koko=(40, 190, 10), tiheys=.0035)
-    o.kamera(lambda t, i: (np.array([-1.9, 27.0 + 1.6 * S_(t, o.t0 - 1, o.t1 + 1), 1.15]), np.array([-.2, 60, 2.7]), 30), None, keinu=.5)
+    o.kamera(lambda t, i: (np.array([1.7, 27.0 + 1.6 * S_(t, o.t0 - 1, o.t1 + 1), 1.15]), np.array([-.2, 60, 2.7]), 30), None, keinu=.5)
 
 
 def y14(o):
@@ -828,15 +895,17 @@ def y14(o):
     DE.nayttele(o, h, e, .3)
     HU.Huuru(o, h, vali=2.0, voima=1.4)
     valokeila(o, h, teho=600)
-    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.2, paa=lambda t: ((1 - S_(t, lah - .3, lah)) * .1, .5 * (1 - S_(t, lah - .3, lah)), .25 * S_(t, o.t0 + .7, o.t0 + 1.2) * (1 - S_(t, lah - .5, lah)))), kiilto=(xl - 1.5, yl - 3, pp[2] - 3))
+    pol = PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.2, paa=lambda t: ((1 - S_(t, lah - .3, lah)) * .1, .5 * (1 - S_(t, lah - .3, lah)), .25 * S_(t, o.t0 + .7, o.t0 + 1.2) * (1 - S_(t, lah - .5, lah)))), kiilto=(xl - 1.5, yl - 3, pp[2] - 3))
     a = DE.seuraa(o, h, (1.6, 2.2, 3.4), (0, 0, 1.4), 60, .5, PY.LAMMIN, "Lampusta")
     AL.vain(o, (a,), h.osat)
-    q = N.valo(o.s, (xl - 2.2, yl - 2.6, pp[2] + .4), tuple(pp + [0, 0, .35]), 46, .5, PY.LAMMIN, "Pollon valo")
+    q = N.valo(o.s, (xl - 2.2, yl - 2.6, pp[2] + .4), tuple(pp + [0, 0, .35]), 150, .5, PY.LAMMIN, "Pollon valo")
     q.visible_glossy = False
+    AL.vain(o, (q,), [pol.ob])
     DE._ei_heijastu(o)
+    DE._saada(bpy.data.materials[f"Pylvas_{yl:.0f}"], "teho", 9)                        # lampun lasi himmeämmäksi, ettei pöllö huku hehkuun
     PY.yoilma(o, keski=(-3, yl + 40, 4), koko=(40, 110, 12), tiheys=.005)
     u = lambda t: float(S_(t, lah + .3, lah + 2.2))
-    o.kamera(lambda t, i: (np.array([kam[0], kam[1] + .8 * S_(t, o.t0, o.t1), 1.35]), np.array([xl - 1.9, yl, 5.55]) * (1 - u(t)) + np.array([.6, yl + 14, 3.9]) * u(t), 41), None, keinu=.5)
+    o.kamera(lambda t, i: (np.array([kam[0], kam[1] + .8 * S_(t, o.t0, o.t1), 1.35]), np.array([xl - 1.9, yl, 5.55]) * (1 - u(t)) + np.array([.6, yl + 14, 3.9]) * u(t), 62 - 24 * u(t)), None, keinu=.5)
 
 
 # ---------- penger ja takatalven myrsky ----------
@@ -948,6 +1017,8 @@ def y15b(o):
     AL.vain(o, (b,), h.osat)
     DE._ei_heijastu(o)
     k = o.sile(np.column_stack([e.L[:, 0], -e.L[:, 2]])[:len(o.t)], 2.0)
+    tr_ = [q for q in TU.puolet(4) if q >= tr]
+    Tahdet(o, lambda t: float(S_(t, tr - .5, tr + 1.3)), lambda t: max([math.exp(-(t - q) / .12) for q in tr_ if 0 <= t - q < .7] or [0.0]))
     kam = lambda t, i: (np.array([-27.0, k[min(i, len(k) - 1), 1] - 5.0, maa.JZ + .50]), np.array([0, k[min(i, len(k) - 1), 1] + 1.8, maa.JZ + 1.05]), 43)
     TU.Tuisku(o, maa, kam, tuuli=(-5.5, -8.5, .5), voima=lambda t: .9 * float(S_(t, j0 - .1, j0 + 1.0) * (1 - S_(t, j1 + .3, tr + .7))) + .03, n=42000, valo=.10)
     Ajolumi(o, maa, kam, (-5.5, -8.5, -.4), lambda t: .02 + .9 * float(S_(t, j0 - .1, j0 + .9) * (1 - S_(t, j1 + .2, tr + .6))), n=26000, ala=(34, 34, 12), koko=.005)
@@ -969,7 +1040,7 @@ def y16(o):
     e.katse(e.P()["head"] + (M.Ry(np.array(su)) @ np.array([0, .9, 3.0])), 1.0)
     DE.nayttele(o, h, e, lambda q: .5 + .5 * S_(q, t - 1.5, t - .3))
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": .25 + .6 * S_(q, t - 2.5, t), "huuto": float(np.interp(q, o.t, n)), "suru": .5 * S_(q, t + 1.6, o.t1)}, raapays=False)
-    PY.Otsalamppu(o, h, sytytys=1.0, teho=700)
+    PY.Otsalamppu(o, h, sytytys=1.0, teho=700, kireys=60)
     Y.kylmavalo(o, h, 260, 50)
     k = o.sile(h.P["head"], 1.2)
     ME.Pilvet(o, Y.paineaalto(o, t, (0, 0), maa, .8), tiheys=1.3, vokseli=.16, pyorre=.3)
@@ -996,7 +1067,8 @@ def y16b(o):
     e.kaanna({"spine04": .5, "spine03": .7, "spine02": .85, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .8, "neck02": .7, "neck03": .6, "head": .4}, M.kierto_akselista(ax, .24 * S_(o.t, o.t0 - .3, t - .6) * (1 - .3 * S_(o.t, t + 1, o.t1))))
     Y.huuto(o, h, e, t, su, 1.2)
     DE.nayttele(o, h, e, 1.0, kangas=False)
-    PY.Otsalamppu(o, h, sytytys=1.0, teho=2600)
+    ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=2600, kireys=60)
+    ol.valo.data.volume_factor = ol.haja.data.volume_factor = .08                       # keila ei saa polttaa lumipilveä puhki
     v.valaise(otsavalo(o, h))
     Y.kylmavalo(o, h, 420, 40)
     ME.Pilvet(o, Y.paineaalto(o, t, (0, 0), maa, 1.5, 900), tiheys=1.3, vokseli=.24, pyorre=.4)
@@ -1025,7 +1097,8 @@ def y17(o):
     isk = sum(np.exp(-np.clip(o.t - t, 0, None) / .6) * S_(o.t, t - .05, t + .25) * (.5 + .1 * j) for j, t in enumerate(het + [tl]))
     e.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .9, "neck02": .9, "neck03": .9, "head": .8}, M.kierto_akselista(ax, .14 * isk))
     DE.nayttele(o, h, e, 1.0)
-    ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=2600)
+    ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=2600, kireys=60)
+    ol.valo.data.volume_factor = ol.haja.data.volume_factor = .08
     raja = lambda t: float(np.interp(t, np.ravel([[q - .05, q + .25] for q in [*het, tl]]), np.ravel([[a, b] for a, b in zip((230, 165, 125, 85, 45, 24), (165, 125, 85, 45, 24, 2))])))
     v.valaise(otsavalo(o, h), teho=22)
 
@@ -1066,8 +1139,8 @@ def y18(o):
     e.kaanna({"spine05": .30, "spine04": .45, "spine03": .65, "spine02": .85, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.1, "neck02": 1.2, "neck03": 1.25, "head": 1.35}, M.kierto_akselista(ax, .10 + .62 * ta))
     DE.nayttele(o, h, e, lambda t: .8 - .5 * S_(t, c3, c4))
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .4 + .6 * S_(t, c2, c4), "viha": .4 * (1 - S_(t, c1, c2))})
-    HU.Huuru(o, h, vali=1.7, voima=1.5)
-    PY.Otsalamppu(o, h, sytytys=lambda t: 1.0 - float(S_(t, c4 + .9, c4 + 1.0)) if t < c4 + .55 or t > c4 + .68 else .25, teho=900)
+    HU.Huuru(o, h, vali=1.7, voima=.35)
+    PY.Otsalamppu(o, h, sytytys=lambda t: 1.0 - float(S_(t, c4 + .9, c4 + 1.0)) if t < c4 + .55 or t > c4 + .68 else .25, teho=900, kireys=60)
     Y.kylmavalo(o, h, 300, 44)
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - .32 * sum(float(S_(t, q - .02, q + .20)) for q in (c2, c3, c4)) - 2.6 * float(S_(t, o.t1 - 1.0, o.t1 - .1))))
     f = lambda q: sum(.010 * math.exp(-max(q - t, 0) * 4) * math.sin((q - t) * 44) * (q >= t) for t in (c2, c3))
@@ -1193,7 +1266,7 @@ def y20(o):
     """Näppäykset alkavat: kaikki sulaa. Hän nousee seisomaan, ja viittojen, tien ja lumen reunoilta putoilee pisaroita, jokainen näppäyksellä."""
     maa, v, m = aamulla(o, lahi=(-6.5, 6.5, -5, 16), tuuli=.04)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = _polvilla(o, h, maa, PI + .35, (-.3, 3.0), nousee=o.t0 + .7)
+    e = ME.seisoo(o, h, maa, PI + .35, (-.3, 3.0), a=1.4, nop=.35, rauha=.8, syv=0.0)
     ka = keho((14, 30, 4.0))
     e.katso(ka, .7 * S_(o.t, o.t0, o.t0 + 1.5))
     DE.nayttele(o, h, e, .2)
@@ -1211,22 +1284,21 @@ def y20(o):
 
 def y20b(o):
     """Näppäykset yksin: tien lätäkkö läheltä. Jokainen näppäys on pisara ja rengas, ja renkaiden välissä vesi tyyntyy hetkeksi hänen kuvakseen."""
-    maa, v, m = aamulla(o, lahi=(-4, 4, -4, 5), tuuli=.03)
-    o.valotus += 1.0                                                                   # vesi peilaa taivaan tummaa puolta: aamun on silti näyttävä
+    maa, v, m = aamulla(o, lahi=(-5, 5, -4, 9), tuuli=.03)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = ME.seisoo(o, h, maa, .25, (.05, 1.55), a=1.2, nop=.3, rauha=.7, syv=0.0)
-    e.katso(keho((.1, .0, .0)), .9)
-    e.katse(keho((.1, .0, .0)), 1.0)
+    e = ME.seisoo(o, h, maa, .12, (.0, 4.1), a=1.2, nop=.3, rauha=.7, syv=0.0)
+    e.katso(keho((.1, 1.2, .0)), .9)
+    e.katse(keho((.1, 1.2, .0)), 1.0)
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .6, "ilo": .25 * S_(t, o.t0 + 3, o.t0 + 5)})
     PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 340, 150)
     r = np.random.default_rng(9)
     z = float(maa(0, 0)) + .014
-    D = [(t, r.uniform(-.55, .60), r.uniform(-.55, .55), .35 + 1.1 * w) for t, w in nappaykset(o.t0 - .3, o.t1, .24, .16)]
-    Lampi(o, (0, .05, z), (2.6, 2.3), D, tark=.007)
+    D = [(t, r.uniform(-1.1, 1.1), r.uniform(-.7, 2.3), .45 + 1.3 * w) for t, w in nappaykset(o.t0 - .3, o.t1, .24, .16)]
+    Lampi(o, (0, .95, z), (4.6, 4.6), D, tark=.011, syv=.0024)
     Pisarat(o, D, np.array([z + 1.2] * len(D)), z)
-    o.kamera(lambda t, i: (np.array([-.12 + .10 * S_(t, o.t0, o.t1), -1.35, .86]), np.array([.02, -.10, 0.0]), 30), None, keinu=.2)
+    o.kamera(lambda t, i: (np.array([-.25 + .20 * S_(t, o.t0, o.t1), -1.65, .50]), np.array([.0, 1.15, 0.0]), 31), None, keinu=.2)
 
 
 VIITTA = 40.0                                                                          # viittojen väli: pöllö laskeutuu tähän viittaan
@@ -1283,35 +1355,52 @@ def y22(o):
     k1, k2 = o.t0 + 2.6, o.t0 + 4.3
     n = S_(o.t, k1, k1 + .7) * (1 - S_(o.t, lah - .2, lah + .8))
     d = M.Ry(np.array(su)) @ np.array([0, 0, 1.0])
-    e.kaanna({"neck02": .3, "neck03": .6, "head": 1.0}, M.kierto_akselista(np.tile(d, (e.n, 1)), .26 * n))
+    e.kaanna({"neck02": .3, "neck03": .6, "head": 1.0}, M.kierto_akselista(np.tile(d, (e.n, 1)), .46 * n))
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .45 - .25 * S_(t, lah, lah + 2), "suru": .30 * S_(t, lah + .6, lah + 2.2)})
     HU.Huuru(o, h, vali=2.8, voima=1.0)
     PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 300, 110)
     f = kohti_miesta(h, o, type("P", (), dict(merkin_paa=pp))(), suunta=-.9)
-    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.9, paa=lambda t: tuple(np.array([f(o.t0 + 1)[0], f(o.t0 + 1)[1], .42 * S_(t, k2, k2 + .5)]) * (1 - S_(t, lah - .5, lah)))), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
-    c = np.array([pp[0] - .50, pp[1] - .05, 2.12])
-    o.kamera(lambda t, i: (c + np.array([-.30, -2.95 + .15 * S_(t, o.t0, o.t1), -.10]), c + np.array([.10 + .5 * S_(t, lah + .2, lah + 2.0), 0, .02]), 30), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
+    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.9, paa=lambda t: tuple(np.array([f(o.t0 + 1)[0], f(o.t0 + 1)[1], .62 * S_(t, k2, k2 + .5)]) * (1 - S_(t, lah - .5, lah)))), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
+    c = np.array([pp[0] - .52, pp[1] - .05, 1.98])
+    o.kamera(lambda t, i: (c + np.array([-.55, -3.55 + .15 * S_(t, o.t0, o.t1), -.42]), c + np.array([.10 + .5 * S_(t, lah + .2, lah + 2.0), 0, .0]), 31), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 
 
 def v01(o):
-    """Väärä alku: valot tulevat tiellä, keinuvat ja katoavat pengertien notkoon, ja palaavat lähempänä. Seuraava bussi pysähtyy, ovet aukeavat juuri ennen kertausta."""
-    te, k2 = T("T_kertaus"), T("vaara_alku_paisuu")
+    """Väärä alku: tiellä kaksi valoa, jotka keinuvat teeman mukana ja melkein sammuvat, kunnes paisutuksessa ne tulevat kohti. Seuraava bussi pysähtyy hänen kohdalleen, ja oven valo osuu häneen juuri ennen kertausta."""
+    te, k1, k2 = T("T_kertaus"), T("vaara_alku_keinuu"), T("vaara_alku_paisuu")
     maa, v, m = aamulla(o, lahi=(-6.5, 6.5, -8, 14), tuuli=.03)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = ME.seisoo(o, h, maa, PI + .1, (2.9, -1.0), a=1.0, nop=.35, rauha=.8, syv=0.0)
-    s_ = lambda t: float(np.interp(t, [o.t0, k2, te - 2.6, te - .9, te], [150, 78, 16, 7.4, 7.2]))
+    e = ME.seisoo(o, h, maa, PI - .25, (-3.55, -.6), a=1.0, nop=.35, rauha=.8, syv=0.0)
     x = np.linspace(o.t0 - 3, o.t1 + 1, 700)
-    ys = M.gauss(np.array([s_(q) if q >= o.t0 else 150 + (o.t0 - q) * 15 for q in x]), 22)
+    ys = np.interp(x, [o.t0 - 3, o.t0, k2, te - 2.7, te - 1.5, te - .75, te + 1], [420, 330, 175, 34, 11.5, 7.2, 7.0])
+    ys = M.gauss(ys, 16)
     ra = lambda t: (-1.4, float(np.interp(t, x, ys)), -PI / 2)
-    e.katso(keho((-1.4, 20, 1.7)), .7)
+    e.katso(np.array([keho((-1.4, max(ra(t)[1], 9), 1.8)) for t in np.r_[o.t, o.t[-1]]])[: e.n], .75)
     DE.nayttele(o, h, e, .2, kangas=False)
     HU.Huuru(o, h, vali=2.6, voima=1.2)
     PY.Otsalamppu(o, h, sytytys=0.0)
-    b = PY.Bussi(o, ra, maa=maa)
+    PY.Bussi(o, ra, maa=maa)
+    # kaukana näkyvät vain valot: ne keinuvat puolinuoteilla
+    pu = [q for q in TU.puolet(2) if k1 - .2 < q < k2 + 1]
+    kei = lambda t: 1.0 - .82 * max([math.exp(-((t - q) / .26) ** 2) for q in pu[1::2]] or [0.0]) * float(S_(t, k1, k1 + .3) * (1 - S_(t, k2, k2 + .8)))
+    mv = PY.Q.m_valo("Kaukovalo_v", (.96, .97, 1.0), 200)
+    for sx in (-.88, .88):
+        ob = PY.Q.laatikot("kaukovalo", [(0, 0, 0)], [(.5, .06, .26)], mv)
+
+        def f(t, i, ob=ob, sx=sx):
+            y = ra(t)[1] - 6.4
+            k = 1 + y / 45.0                                                           # kaukaa valo häikäisee: se näyttää lamppua isommalta
+            ob.location, ob.scale = (-1.4 + sx, y, .78), (k, 1, k)
+            ob.hide_render = y < 26
+            DE._saada(mv, "teho", 150 * kei(t))
+        o.joka(f)
     aamuvalo(o, h, 380, 60)
-    o.kamera(lambda t, i: (np.array([4.3, -8.8 + .8 * S_(t, o.t0, o.t1), 1.55]), np.array([-.2, 14, 1.85]), 30), None, keinu=.35)
+    ov = N.valo(o.s, (-2.8, 5.0, 2.1), (-3.6, -.4, 1.2), 0, .9, (.92, .96, 1.0), "Oven valo")
+    ov.visible_glossy = False
+    o.joka(lambda t, i: (setattr(ov, "location", (-2.75, ra(t)[1] - 3.4, 2.2)), setattr(ov.data, "energy", 260 * float(S_(t, te - .75, te - .45))), N.kohti(ov, (-3.55, -.6, 1.3))))
+    o.kamera(lambda t, i: (np.array([-4.9, -8.6 + .8 * S_(t, o.t0, o.t1), 1.55]), np.array([-.9, 14, 1.85]), 30), None, keinu=.35)
 
 
 LISTA = [("y01", T("muisto_huilu"), y01), ("y02", T("muisto_oboe"), y02), ("y02b", T("muisto_klarinetti"), y02b), ("y03", T("torvisointu_dis"), y03), ("y04", T("K_kaanon"), y04), ("y04b", T("K_tihenee"), y04b), ("y04c", T("K_sellot"), y04c), ("y05", T("askellus"), y05), ("y06", T("hakkaus"), y06), ("y07", T("askellus_2"), y07),

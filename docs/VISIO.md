@@ -91,9 +91,8 @@ Tykkylumen peittämä kuusimetsä tunturin alla. Aurinko on juuri horisontissa. 
 | m11 | `isku_3` 2:34,4 | rysäys, kaksi vastaiskua | Yksi oksa oli vielä pitänyt. Se antaa periksi, ja viimeinen lumi kaatuu hänen päälleen. |
 | m12 | `fis_huokaukset` 2:37,2 | puoliaskelen huokaus, hento väreily | Porojen jäljet vievät ylämäkeen. Hän lähtee niiden perään, askel joka näppäyksellä. |
 | m13 | `kasvu_h` 2:45,5 | matala väreily, kaikki kasvaa | Hän kiipeää metsänrajaa kohti. Valo kasvaa edessä basson mukana. |
-| m14 | `huippu_tutti` 2:53,6 | orkesterin huippu, pasuunat | Metsä loppuu, ja maisema avautuu: tuhansia lumisia puita, Saana ja matala aurinko. |
-| m15 | `H_sekstolit` 2:57,8 | jousten myrsky | Tuuli tarttuu joka latvaan. Koko metsä savuaa lunta. |
-| m16 | `laukka` 3:00,5 | triangeli ja laukka, osan tihein kohta | Tokka laukkaa rinnettä alas, ja hän juoksee sen vieressä. Ilma on täynnä kimaltavia kiteitä. Hän nauraa. `laukka_puupuhaltimet` 3:04,6: innoissaan hän kiihdyttää liian lähelle, ja tokka jakautuu kahtia hänen ympäriltään. |
+| m14 | `huippu_tutti` 2:53,6 → `H_sekstolit` 2:57,8 | orkesterin huippu, pasuunat; jousten myrsky | Yksi pitkä kuva: metsä loppuu, ja maisema avautuu, Saana. Jousten sekstoleissa tuuli nousee vähitellen, ja Saana katoaa pyryyn. |
+| m16 | `laukka` 3:00,5 | triangeli ja laukka, osan tihein kohta | Myrsky väistyy kuin verho. Kaukana koko tokka laukkaa auringossa aukean poikki, ja ilma hänen ympärillään täyttyy kiteistä, jotka välähtävät triangelin lyönneillä. `laukka_puupuhaltimet` 3:04,6: hän lähtee alas niiden perään, ja tokka kaartaa metsään. |
 | m17 | `fermaatti` 3:08,9 | laukka katkeaa kesken, kaikki seis | Kiteet pysähtyvät ilmaan. Ylhäältä: jäljet eroavat hänestä kahteen suuntaan, ja hän seisoo haarassa yksin. |
 | m18 | `lautanen_hiljaa` 3:10,6 | hiljainen lautanen, huilu ja fagotti | Kiteet lähtevät yhtä aikaa hitaasti putoamaan. Hän katsoo ympärilleen. |
 | m19 | `I_sellot` 3:16,1 | sellojen lämmin laulu, kaksi huokausta | Hän kävelee takaisin omia jälkiään. Kaksi huokausta, kaksi huurua. |
@@ -109,8 +108,8 @@ Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikk
 | y01 | `muisto_huilu` 3:30 | purskeet loppuvat kuin seinään; huilu yksin | Kartta: piste kulkee tunturista etelään järvien yli ja nousee kapealle harjulle. Maasto pysyy, vain katse liikkuu. |
 | y02 | `muisto_oboe` 3:35 | oboe aloittaa | Rintama lähtee hänestä, ja maailma muuttuu oikeaksi (sama efekti kuin klarinetilla 0:07 ja torvella 1:34): yö, bussipysäkki, katulamppu, räntäsade, märkä asfaltti jossa lamppu ja näyttö heijastuvat. Sommittelu kuin laiturilla. Pyörä nojaa katokseen ketju irti, otsalamppu on hänen päässään sammuneena. Näyttö: 7, 3 MIN. |
 | y02b | `muisto_klarinetti` 3:39 | pääteema duurissa, yksin | **Koti istutetaan.** Hän hengittää katoksen lasiin ja piirtää huuruun sormella talon niin kuin lapsi: seinät, katto, ovi, ikkuna. `muisto_pysahtyy` 3:43: klarinetti jää yhteen säveleen, ja piirros haihtuu reunoilta sisään, viimeisenä ovi. |
-| y03 | `torvisointu_dis` 3:48 | neljä torvea pp, viulut hiipivät | Lampun valo hänen kasvoillaan. Viuluilla lasin takana pimeässä aukeaa kaksi keltaista silmää. |
-| y04 | `K_kaanon` 3:53 | es-molli, kaanon ppp, salaperäinen | Sama profiili kuin alussa. Hän kääntää hitaasti päänsä, ja hetken päästä pöllö pysäkkimerkin päällä kääntää omansa. Vain kerran. Pieni hymy vasta sellojen noustessa. |
+| y03 | `torvisointu_dis` 3:48 | neljä torvea pp, viulut hiipivät | Lampun valo hänen kasvoillaan. Viuluilla lasin takana pimeässä aukeaa kaksi keltaista silmää. Hetken päästä pöllö lähtee äänettä kannoltaan kohti merkkiä. |
+| y04 | `K_kaanon` 3:53 | es-molli, kaanon ppp, salaperäinen | Hän kääntää hitaasti päänsä, ja hetken päästä pöllö pysäkkimerkin päällä kääntää omansa. Vain kerran. Pieni hymy vasta sellojen noustessa. |
 | y05 | `askellus` 4:06 | kaksi näppäystä tahdissa, päällä kolmijako, ilkikurinen | Hän kiertää pysäkkimerkkiä, askel näppäyksellä; pöllön pää kääntyy perässä. |
 | y06 | `hakkaus` 4:14 | yksi sävel hakkaa, muu lakkaa | Molemmat jähmettyvät. Näytön piste vilkkuu sävelen tahdissa: 1 MIN. Hän ei katso sitä. |
 | y07 | `askellus_2` 4:18, `hakkaus_2` 4:25 | liike palaa; sävel painuu | Kierros jatkuu lähempänä. `hakkaus_liukuu`: pöllön pää kallistuu sävelen mukana, ja hän kallistaa omansa. |
@@ -120,7 +119,7 @@ Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikk
 | y10 | `fis_leimahdus` 4:52 | leimahdus, sitten tyhjää | Kaukana tiellä veden takana liikkuvat valot. `fis_notkahdus` 4:56: pöllö on poissa. Bussi. |
 | y11 | `nousu_fis` 4:58 → `isku_fis` 5:02 | kiihtyvät askeleet, isku | Ajovalot pyyhkivät runkoja, varjot pyörivät, hän juoksee. Iskulla yksi laaja kuva: valaistu tyhjä katos, itseajava bussi menee hidastamatta ohi, ja hän tulee metsästä muutaman metrin liian myöhään. |
 | y12 | `c_kudos` 5:03 | nopea kudos, teema puolta hitaampana | Näyttö: 7, 58 MIN. Bussin nostama räntä ja vesi pyörii nopeasti, punaiset valot loittonevat hitaasti märässä tiessä. |
-| y13 | `c_isku` 5:14 | hidas teema täytenä | Hän lähtee kävelemään harjutietä. Liiketunnistinlamput: hitaan teeman joka sävelellä syttyy yksi lamppu hänen kohdallaan ja edellinen sammuu. |
+| y13 | `c_isku` 5:14 | hidas teema täytenä | Hän lähtee kävelemään harjutietä. Teeman jokaisella sävelellä syttyy yksi lamppu kauempana, ja tie aukeaa valo kerrallaan pimeään. |
 | y14 | `as_molli` 5:22 | torven aihe vilahtaa | Viimeisen lampun päällä pöllö, valo hetken kultainen. Se lentää pimeään, sinne minne tie jatkuu. `c_kaari`: hän lähtee perään. |
 | y15 | `O_huilu` 5:29 | basso lukittuu, huilu aloittaa kirkkaan melodian p | Harju loppuu: tie jatkuu penkereenä järvenselälle, molemmin puolin jäätä, jonka päällä on vettä. Melkein tyyntä, horisontissa ohut vaalea juova. Räntä harvenee yksittäisiksi lumihiutaleiksi. `purkaus_1`, `_2`: ensimmäiset puuskat, lumi juoksee tien yli matalana, hän kävelee yhä. |
 | y15b | `O_juoksu` 5:40, `triangeli_3` 5:44 | juoksu ylös, helinä | Puuska nostaa lumen ilmaan, tuuli hellittää: tähdet taivaalla ja veden pinnassa. Ei revontulia (ne kuuluvat kohtaan 8:28). |
@@ -141,12 +140,12 @@ Niko 24.12.: **ei jäidenlähtöä; finaali on ovella.** Hän etsii kotiaan ja l
 
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
-| p01 | `T_kertaus` 7:18 | teema täydellä painolla, leveä laulu, kulkeva basso | **Bussimatka.** Sama rantatie ja sama kamera kuin pyörällä 0:50, nyt keväällä: bussi, valaistut ikkunat, ja hän ainoana matkustajana. |
+| p01 | `T_kertaus` 7:18 | teema täydellä painolla, leveä laulu, kulkeva basso | **Bussimatka.** Kamera ajaa bussin perässä harjutietä aamuauringossa ja nousee teeman kaaressa latvojen yli: kapea harju kahden veden välissä. Hän on ainoa matkustaja. Matkan aikana päivä kuluu iltaan. |
 | p02 | `T_syoksy`, `T_jatko` 7:28 | toinen lause, basso askeltaa | Ulkoa ikkunan läpi: hänen kasvonsa huuruisen lasin takana, järvi kulkee heijastuksena yli. Hän piirtää saman talon kuin pysäkillä, viiva melodian askelta kohti. Hän ei istu tekemättä mitään. |
 | p03 | `T_paisutus` 7:44 → `lautanen_3` 7:47 | teeman huippu, nyt lautasella | **Piirros käy toteen.** Sisältä: bussi kääntyy lahden ympäri, ja oikea talo valaistuine ikkunoineen osuu täsmälleen piirroksen viivojen sisään, alapuolella alun laituri. Näyttö: SEURAAVA KALERVOLA. Pysäytysnappi syttyy punaisena koko bussiin. |
 | p04 | `laajennus` 7:53 | viulut jäävät huipulle, voima valuu | Ovet. Hän astuu ulos, bussi lähtee tyhjänä, ja piirretty talo ikkunassa loittonee pimeään. |
 | p05 | `silta_huilu` 8:08 | huilun ryöpyt | Vain postilaatikko: kulunut, kaiverrettu KALERVO, vinosti sen päällä kiiltävä tarra UNTAMO. Hän kulkee ohi taustalla. |
-| p06 | `laulu` 8:13 | torven laulu jousilla, lähellä | Piha ja talo. Ikkunan kultainen valo lumella: torven valo. Hän pysähtyy sen reunalle eikä astu siihen heti. |
+| p06 | `laulu` 8:13 | torven laulu jousilla, lähellä | Piha ja talo. Ikkunan kultainen valo lumella: torven valo. Hän pysähtyy pihalle sen reunaan eikä astu siihen heti. |
 | p07 | `laulu_nousu` 8:28 | laulu kiipeää portaittain | Kuisti: joka portaalla yksi rappunen. Ovenpielessä nimi KULLERVO ja pojan mittaviivat, jotka loppuvat lantion korkeudelle. `laulu_c`: kämmen aukeaa, vanha avain; ovessa peitelevy ja älylukko, punainen valo. |
 | p08 | `pitka_paisutus` 8:46 → 1. kutsu 8:57 | paisutus on epäröintiä, kutsu on koputus | Kuisti puhtaasti sivulta: sama puoli, etäisyys ja käsi kuin poron luona. Käsi nousee koko paisutuksen ajan ja pysähtyy kämmenen päähän ovesta. Kolme koputusta patarummun iskuilla. **Tämä pieni kuva palaa suurena 11:59.** |
 | p09a | `kaari_1` 8:58, kutsut 2–4 | ylväs laulu, kutsu jatkuu alla | Kasvot oven suunnasta. Lukon punainen valo välähtää joka kutsulla kolmesti hänen poskellaan: kone vastaa ihmisen puolesta. Katse painuu oven alareunaan. |
@@ -172,7 +171,7 @@ Niko 24.12.: **ei jäidenlähtöä; finaali on ovella.** Hän etsii kotiaan ja l
 | k07 | `F_huokaukset` 11:51,8–11:59 | vieras lämpö, huokaukset | **Elokuvan ydin, yksi otos.** Valokaistalla hänen varjonsa ja nimi. Viereen tulee toinen, isompi varjo, jolla on samat hartiat ja sama tukka, ja se ojentaa kätensä. Hänen kätensä nousee samalla eleellä kuin porolle. Hän kääntyy valoon. |
 | k08 | `loppuisku` 11:59,2 ja 59,64, `suuri_tauko`, `sointu_1` 12:05 | kaksiosainen isku; pisin hiljaisuus; huokaus | Sama sivukuva kuin 8:57. **Hän itse lyö oven kiinni:** käsi ensimmäisellä, karmi toisella. Lumipöly jää seisomaan ilmaan, eikä mikään liiku. Soinnulla lumi putoaa taas, ja huokauksella polvet pettävät. |
 | k09 | `sointu_2` 12:15,6 | sointu, huokaus kahdessa aallossa, tauko | Sama kynnys kuin 9:09. Oven alla toisen jalat: hän odotti yhä. Huokauksen kahdella aallolla ne lähtevät. Kullervo ei näe. |
-| k10 | `sointu_3` 12:25,8 | enää matala ääni | Nimi lumessa pimeässä, tyhjä kuisti, jäljet palan ohi pois. Oven alta sammuu valo. Hän jätti nimensä. |
+| k10 | `sointu_3` 12:25,8 | enää matala ääni | Nimi lumessa pimeässä, tyhjä kuisti, jäljet palan ohi pois. Kuva seisoo; oven alta sammuu valo. Hän jätti nimensä. |
 | k11 | `loppukuvio` 12:34, näppäykset 12:37,2 ja 12:41,05 | yksi hiljainen linja, kaksi näppäystä | Edestä pihan reunassa, koti epäterävänä takana. Ensimmäisellä kämmen aukeaa: vanha avain. Toisella nyrkki sulkeutuu sen ympärille. |
 | k12 | `viimeinen` 12:44,25 | lyhyt sointu, jää terssille | Hänen takanaan ikkunaan syttyy valo. Hän ei näe sitä. Musta. |
 

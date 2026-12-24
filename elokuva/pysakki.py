@@ -759,7 +759,7 @@ def _ketju(s, op, a):
 
 class Otsalamppu:
     """Nauha ja lamppu Kullervon otsalla: seuraa pään luuta. sytytys(t) 0..1. Kutsutaan nayttele-kutsun jälkeen. valo = SPOT."""
-    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0):
+    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=88):               # kireys: monesko sadasosa hiuksista jää nauhan alle; kumarassa hiukset valuvat eteen, silloin 60
         n, C = len(o.t), N.C
         paa, sil = h.luut["head"]["paa"], (h.luut["eye.L"]["paa"] + h.luut["eye.R"]["paa"]) / 2
         v = np.asarray(h.v[:H.K.VARTALO_N], float)
@@ -777,7 +777,7 @@ class Otsalamppu:
         kh, rh = np.arctan2(S_h[:, 0], S_h[:, 2]), np.hypot(S_h[:, 0], S_h[:, 2])
         for j, q in enumerate(a):
             w = rh[np.abs((kh - q + np.pi) % (2 * np.pi) - np.pi) < .16]
-            R[j] = max(R[j] + .004, np.percentile(w, 88) if len(w) > 20 else 0)
+            R[j] = max(R[j] + .004, np.percentile(w, kireys) if len(w) > 20 else 0)                      # nauha painaa hiukset kasaan: uloimmat suortuvat jäävät sen päälle
         R = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5))) + .001             # sileä nauha
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
         P = []
@@ -804,7 +804,11 @@ class Otsalamppu:
         ku = sorvi("otsalampun_kaulus", [(.0, -.030), (.0165, -.030), (.0170, -.042), (.0150, -.0425), (.0135, -.036), (.0, -.034)], ha, 32)
         self.m = Q.m_valo("Otsalampun_linssi", (.94, .97, 1.0), 0)
         li = sorvi("otsalampun_linssi", [(.0, -.0415), (.007, -.0411), (.0134, -.0395)], self.m, 32)
-        for q in (ru, ku, li):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=.0115)
+        ku2 = bpy.context.object                                                                             # linssin kupu: valopiste erottuu myös sivulta
+        ku2.data.materials.append(self.m)
+        ku2.data.transform(__import__("mathutils").Matrix.Translation((0, -.040, 0)))
+        for q in (ru, ku, li, ku2):
             q.location, q.rotation_euler = tuple(e0), (math.radians(alas), 0, 0)
         self.valo = _spot(o, "Otsalampun keila", (.93, .96, 1.0), aste, .55, .012, self.isa)
         self.valo["keila"] = 1
@@ -813,7 +817,7 @@ class Otsalamppu:
         N.kohti(self.valo, e0 + np.array([0, -1.0, -math.tan(math.radians(alas)) - .008]))
         self.haja = _spot(o, "Otsalampun haja", (.93, .96, 1.0), 95, 1.0, .02, self.isa)                      # linssin heikko laaja valo lähilumelle
         self.haja.location, self.haja.rotation_euler, self.haja.visible_glossy = self.valo.location, self.valo.rotation_euler, False
-        self.osat = [na, ru, ku, li]
+        self.osat = [na, ru, ku, li, ku2]
         for q in self.osat:
             q.parent = self.isa
         f = ajassa(sytytys)

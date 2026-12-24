@@ -253,7 +253,7 @@ class Ihminen:
         self.pohja = max(0.0, -min(q.min() for q in [np.array([v.co.z for v in o.data.vertices]) for o in self.vaatteet]))
         self._keho(k, asu, piilo, tarkkuus)
         for nimi_, kansio, m in (("silmat", SYS / "eyes/high-poly", m_silma(SYS / "eyes/materials" / asu["silma"])),
-                                 ("hampaat", SYS / "teeth/teeth_base", m_kiilto("Hampaat", (.62, .58, .50), .25)),
+                                 ("hampaat", SYS / "teeth/teeth_base", m_kiilto("Hampaat", (.27, .235, .185), .45)),
                                  ("kieli", SYS / "tongue/tongue01", m_kiilto("Kieli", (.35, .10, .09), .3)),
                                  ("ripset", SYS / "eyelashes/eyelashes01", m_karva(SYS / "eyelashes/eyelashes01/eyelashes01.png", (.10, .055, .025))),
                                  ("kulmat", SYS / "eyebrows/eyebrow010", m_karva(SYS / "eyebrows/eyebrow010/eyebrow010.png", (.20, .105, .035)))):
@@ -318,6 +318,7 @@ class Ihminen:
         vart = np.array([l.startswith(("spine0", "breast", "clavicle", "shoulder")) for l in luu])
         aukko = (v[:, 2] > niska[2] - .02) & (np.abs(v[:, 0]) < .13 * ko) & (v[:, 1] > niska[1] - .27 * ko)
         out |= (vart | (np.abs(v[:, 0]) < .2 * ko)) & (v[:, 1] < niska[1] - .035 * ko)
+        out |= vart & (np.hypot(v[:, 0] - niska[0], v[:, 2] - niska[2]) > .092 * ko) & (v[:, 1] < niska[1] + .03 * ko)      # hartian kukkula: käden noustessa iho tuli neuleen läpi
         return set(np.flatnonzero(out).tolist())
 
     def _luusto(self):
