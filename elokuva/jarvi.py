@@ -579,6 +579,7 @@ class Taivaanpalo:
         q = s.n("ShaderNodeSeparateXYZ", {"Vector": uv})
         uv = s.n("ShaderNodeCombineXYZ", {"X": q.outputs[0], "Y": s.m("MINIMUM", s.m("MAXIMUM", q.outputs[1], .001), .999)})
         c = s.n("ShaderNodeTexImage", {"Vector": uv}, "Color", image=self.im, extension="REPEAT", interpolation="Linear")
+        self.kuvasolmu = c.node
         te, vi, vo = s.arvo("revontuli_teho", teho), s.arvo("revontuli_vihrea", 0), s.arvo("revontuli_viha", 0)
         lu = s.v("DOT_PRODUCT", c, (.35, .55, .35))
         c = s.vari(vi, c, s.v("SCALE", (.12, 1.0, .32), sk=lu))
@@ -739,8 +740,13 @@ class Taivaanpalo:
     def _laske(self):
         if self.t is not None and self.tehty != self.t and self.arvot["teho"].default_value > 1e-4:
             self.px[..., :3] = self.kuva(self.t) * self.VALO
-            self.im.pixels.foreach_set(self.px.ravel())
-            self.im.update()
+            # joka ruudulle uusi kuva: Cycles pitää sarjarenderissä saman nimisen kuvan muistissa, jolloin verhot jäivät paikalleen (tai kokonaan näkymättä)
+            uusi_, vanha = bpy.data.images.new("Revontulikartta", self.NA, self.NS, float_buffer=True, alpha=False), self.im
+            uusi_.colorspace_settings.name = "Non-Color"
+            uusi_.pixels.foreach_set(self.px.ravel())
+            uusi_.update()
+            self.im = self.kuvasolmu.image = uusi_
+            bpy.data.images.remove(vanha)
             self.tehty = self.t
 
     VALO = .30
