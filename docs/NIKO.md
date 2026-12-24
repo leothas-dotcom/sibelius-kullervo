@@ -29,6 +29,7 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 - **Myrsky nousee vähitellen** musiikin mukana, ei yhdessä ruudussa. Porot juoksevat kaukana. Pyörä lähtee liikkeelle raskaasti.
 - **Tuottaja arvioi, ei vain rakenna** (klo 3.10–3.14): Nikon ehdotus suhteutetaan musiikkiin mitatusti, ja jos se ei toimi, se sanotaan suoraan ja ehdotetaan muuta.
 - **Uusi paikka ja uusi asia joka jaksossa,** ei samoja ideoita uudestaan (pyörä, porot, metsä). 3:30–7:07: Punkaharju, bussipysäkki, pöllö, vastatuuli. Musiikin palatessa kuva palaa **muuttuneena**. Aika kuluu talvesta kevääseen.
+- **Teolla on seuraus hänelle** (klo 3.25): poron säikähdys on malliesimerkki. Pelkkä hieno kuva on "mahtailua". Loppu: hän löytää kotinsa, mutta hänet käännytetään; orpous ja itsesääli näkyvät; kaikki jää auki seuraaville osille ("kauhea cliffhangeri").
 - Lempikohtia: Saana näkyy, huuru suusta, poron lähestyminen, tie päättyy lumeen, pyörä sutii hangessa.
 
 Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.

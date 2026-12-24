@@ -295,6 +295,8 @@ class Pyora:
         O.append(_putki([m.satula + [-.03, -.056, -.018], m.satula + [.03, -.056, -.018]], .0105, 12))
         self._osa("satulan jouset", _kasaa(O), A_["kromi"], self.juuri)
 
+    ketju_irti = None                                                       # t -> (valahdus m, maan korkeus): ketju on pudonnut eturattaalta
+
     def _ketju(self, A_):
         """Lenkit kulkevat rataspolkua pitkin; siirtymä = kammen kierto * rattaan säde."""
         c1, c2 = A.KESKIO, A.TAKA
@@ -332,9 +334,19 @@ class Pyora:
             F += [tuple(q + 8 * k for q in t) for t in _laatikko([0, 0, 0], [1, 1, 1])[1]]
         self.ketju = self._osa("ketju", (self._ketjun_paikat(0.0), F), A_["musta"], self.juuri)
 
-    def _ketjun_paikat(self, siirto):
+    def _ketjun_paikat(self, siirto, irto=0.0, maa=.012):
+        """irto (m): kuinka paljon eturattaalta pudonnut ketju on valahtanut; takana se jää rattaalle, edessä se kasautuu maahan."""
         q = (np.arange(self.kn) * self.kj - siirto) % self.ks[-1]
-        f = lambda x: np.stack([np.interp(x % self.ks[-1], self.ks, self.kp[:, i]) for i in range(3)], 1)
+
+        def f(x):
+            p = np.stack([np.interp(x % self.ks[-1], self.ks, self.kp[:, i]) for i in range(3)], 1)
+            if irto > 0:
+                z0, z1 = A.TAKA[2], A.KESKIO[2]
+                w = np.clip((p[:, 2] - z0) / (z1 - z0), 0, 1.2)
+                p[:, 1] = np.maximum(p[:, 1] - 1.7 * w ** .8 * irto, np.minimum(p[:, 1], maa + .006 * (1 + np.sin(x * 61)) * (w > .1)))
+                p[:, 2] = z0 + (p[:, 2] - z0) * (1 - .42 * min(irto / .30, 1) * w)
+                p[:, 0] += .030 * min(irto / .30, 1) * w * np.sin(x * 17)
+            return p
         p, e = f(q), f(q + .004) - f(q - .004)
         e /= np.linalg.norm(e, axis=1, keepdims=True)
         n = np.cross(e, [1.0, 0, 0])
@@ -384,7 +396,7 @@ class Pyora:
         vauhti = np.gradient(e.matka, e.t) if n > 1 else np.zeros(n)
 
         def paiv(t, i):
-            V = self._ketjun_paikat(e.kampi[i] * self.r1) @ C.T
+            V = self._ketjun_paikat(e.kampi[i] * self.r1, *(self.ketju_irti(t) if self.ketju_irti else ())) @ C.T
             self.ketju.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
             self.ketju.data.update()
             x = float(np.clip(vauhti[i] / 6.0, 0, 1.5))                          # dynamo: valo kirkastuu vauhdin mukaan

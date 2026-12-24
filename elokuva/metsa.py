@@ -22,7 +22,7 @@ from otos import ISOT, T, tahti
 from solmut import uusi
 
 S_ = M.pehmea
-PUU = J.D / "puut" / os.environ.get("TYKKY", "tykky.npz")                                      # TYKKY = toinen mallitiedosto koetta varten
+PUU = J.D / "puut" / os.environ.get("TYKKY", "tykky2.npz")                                      # TYKKY = toinen mallitiedosto koetta varten
 KORK = 9.0                                                                            # tykkymallin korkeus, m
 AUR = math.radians(-62)                                                              # auringon suunta: +y:stä oikealle
 
@@ -1298,7 +1298,7 @@ def m16(o):
 def m16a(o):
     """Hänen kasvonsa: hän seuraa tokkaa katseellaan, ja hetkeksi hänelle tulee hyvä olla."""
     maa = Maa(SUORA, [(0, 0, 3.0)])
-    valaistus(o, aurinko=8.0, korkeus=12, valotus=.80)
+    valaistus(o, aurinko=4.2, korkeus=12, valotus=.72)
     maa_verkot(maa, -6, 6, -12, 5)
     P = kuuset(maa, alue=(-60, 60, -110, 10), kiellot=[(.8, 2.2, 2.6)], linjat=[((.8, 2.2), (0, 0), 1.3)])
     ei_pudotusta(o, maa, P)
@@ -1312,7 +1312,7 @@ def m16a(o):
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .10 + .24 * S_(t, o.t0, o.t0 + .9)})
     HU.Huuru(o, h, vali=1.6, voima=1.5)
     c = h.P["head"].mean(0)
-    v = (N.valo(o.s, tuple(c + [1.9, 2.0, .6]), tuple(c), 22, .6, (1.0, .60, .28), "Kasvokulta"), N.valo(o.s, tuple(c + [-1.6, 1.4, .7]), tuple(c), 14, 1.8, (.50, .66, 1.0)), N.valo(o.s, tuple(c + [-.9, -1.9, 1.0]), tuple(c), 40, .8, (1.0, .62, .36)))
+    v = (N.valo(o.s, tuple(c + [1.9, 2.0, .6]), tuple(c), 22, .6, (1.0, .60, .28), "Kasvokulta"), N.valo(o.s, tuple(c + [-1.6, 1.4, .7]), tuple(c), 14, 1.8, (.50, .66, 1.0)), N.valo(o.s, tuple(c + [-.9, -1.9, 1.0]), tuple(c), 24, .8, (1.0, .62, .36)))
     AL.vain(o, v, h.osat)
     DE._ei_heijastu(o)
     k = o.sile(h.P["head"], 1.4)
@@ -1348,8 +1348,8 @@ def m17(o):
     ei_pudotusta(o, maa, P)
     r, ra = np.random.default_rng(2), []
     x = np.linspace(-24, 24, 70)
-    for j in range(20):
-        y0 = r.uniform(1.0, 5.4)
+    for j in range(9):
+        y0 = 1.0 + .52 * j + r.uniform(-.2, .2)
         ra.append(np.column_stack([x, y0 + .18 * np.sin(x * .4 + j) + .030 * np.maximum(x + 1.0, 0) ** 1.75]))
     for q in ra:
         o.hanki.jalki(HK.jono(q, maa, .15, .10, .085, .40, .13))
@@ -1457,7 +1457,7 @@ def m19b(o):
 
 
 def m20(o):
-    """Nikottelu: pyörä on juuttunut hankeen. Takapyörä sutii joka purskauksella, lumi lentää, ja puupuhaltimien vastauksella se viimein pitää."""
+    """Nikottelu: pyörä on juuttunut hankeen. Takapyörä sutii joka purskauksella ja lumi lentää. Viimeisellä purskauksella ketju putoaa: poljin pyörähtää tyhjää, ja hän katsoo sitä."""
     import ajo as A
     import pyora as PY
     maa = Maa([], [], tiet=[(np.array([[-60.0, -1.1], [60.0, -1.1]]), 3.3)], tz=0.0)
@@ -1467,23 +1467,21 @@ def m20(o):
     ei_pudotusta(o, maa, P)
     pu = [tahti(150 + .5 * k) for k in range(7)]
     t = o.t
-    ta = np.maximum(t - pu[6], 0)
-    matka = .5 * .62 * ta ** 2 * (1 + .10 * np.sin(2 * np.pi * ta / 1.38))                      # pito löytyy: raskas pyörä hinautuu liikkeelle poljin kerrallaan (noin 0,6 m/s2)
-    ph = sum(.42 * S_(t, q - .10, q + .13) for q in pu[:6]) + matka / (2 * np.pi * A.R_PYORA * A.VALITYS)
-    th = 2 * np.pi * (ph + .05)
+    ph = sum(.42 * S_(t, q - .10, q + .13) for q in pu[:6]) + .07 * S_(t, pu[6] - .10, pu[6])
     s_ = ph * 2 * np.pi * A.R_PYORA * A.VALITYS
-    x = .10 * sum(S_(t, q, q + .18) - .75 * S_(t, q + .2, q + .55) for q in pu[:6]) + matka      # nytkähtää, valahtaa takaisin; lopussa pito
+    th = 2 * np.pi * (ph + .05 + .56 * S_(t, pu[6] - .02, pu[6] + .24))                          # ketju on poikki: kampi pyörähtää vastuksetta alas asti
+    x = .10 * sum(S_(t, q, q + .18) - .75 * S_(t, q + .2, q + .55) for q in pu[:6]) + .03 * (S_(t, pu[6], pu[6] + .1) - S_(t, pu[6] + .15, pu[6] + .5))      # nytkähtää, valahtaa takaisin
     n = len(t)
     h = H.Ihminen("aikuinen", 1, asu="pyora", nimi="Kullervo")
     m = A.Mitat(h.luut, h.pohja)
-    up = .075 * (1 - S_(t, pu[6], pu[6] + .7))
+    up = .075 + .012 * S_(t, pu[6] + .02, pu[6] + .2)
     X = np.stack([x, -up, 0 * x], 1)
     ny = sum(np.exp(-np.clip(t - q, 0, None) / .14) * (t >= q - .03) for q in pu)
-    e = A.Ajo(h.luut, t, th, s_, X, np.full(n, math.pi / 2), kallistus=.05 * np.sin(np.pi * np.interp(t, pu, np.arange(7))), nousu=0 * t, ohjaus=.10 * np.sin(np.pi * np.interp(t, pu, np.arange(7)) + .5), seisoo=.9 * (1 - S_(t, pu[6] + .3, pu[6] + 1.2)), kumara=.8, mitat=m)
-    taka = np.stack([X[:, 0] - 4.0, np.full(n, 1.5), np.full(n, -5.5)], 1)                        # kun pyörä pitää, hän katsoo vielä kerran metsään
-    w = S_(t, pu[4], pu[4] + .5) * (1 - S_(t, pu[6] + .1, pu[6] + .7))
-    e.katso(taka, .8 * w)
+    e = A.Ajo(h.luut, t, th, s_, X, np.full(n, math.pi / 2), kallistus=.05 * np.sin(np.pi * np.interp(t, pu, np.arange(7))), nousu=0 * t, ohjaus=.10 * np.sin(np.pi * np.interp(t, pu, np.arange(7)) + .5), seisoo=.9 - .35 * S_(t, pu[6] + .05, pu[6] + .5), kumara=.8, mitat=m)
+    w = S_(t, pu[6] + .22, pu[6] + .75)
+    e.katso(np.stack([X[:, 0] - .25, np.full(n, .15), np.full(n, .25)], 1), .8 * w)                  # katse putoaa ketjuun
     p = PY.Pyora(m)
+    p.ketju_irti = lambda q: (min(.30, 4.9 * max(q - pu[6] - .03, 0) ** 2), .10)
     p.esita(o, e, o.ruudut)
     DE.nayttele(o, h, e, .3, True, 34)
     HU.Huuru(o, h, vali=1.0, voima=1.2)
@@ -1504,7 +1502,7 @@ def m20(o):
 
     def kam(q, i):
         a = S_(q, o.t0 - .3, o.t1)
-        return np.array([-1.35 + .5 * a, -2.7, .52 + .15 * a]), np.array([-.10 + .4 * a + .9 * float(np.interp(q, t, M.gauss(np.maximum(x, 0), 6))), 0, .66 + .10 * a]), 30
+        return np.array([-1.35 + .5 * a, -2.7, .52 + .15 * a]), np.array([-.10 + .4 * a, 0, .66 + .10 * a - .16 * S_(q, pu[6] + .1, o.t1)]), 30
     o.kamera(kam, None, keinu=.8)
 
 

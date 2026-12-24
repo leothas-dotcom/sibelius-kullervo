@@ -2931,3 +2931,22 @@ Päätös: 3:30 alkaa kevättalvi (räntä, märkä tie, vettä jään päällä
 > (klo 3.14) "edelleen on talvi, okei, mutta niin kuin mennään selvästi kohti kevättä (...) Onko sä miettinyt siis, että se kooda voisi olla siis jotain muutakin kuin jään repeäminen? (...) toimiiko se oikeasti, niin siitä mä en ole varma vielä, mä en ole nähnyt sitä. Elikkä onko vahvempi idea, että mennään kohti talvesta kohti kevättä ja siitä kohti kesää? (...) nyt et voi vaan sanoa, että joo, hyvä idea, vaan sinun täytyy oikeasti katsoa sieltä"
 
 Tuottajan arvio mitattuna: kooda on koko osan suurin äkillinen muutos (−42 → −3 dB, isku 38 dB), teema julistuksena puolta hitaampana ja neljä raskasta askelta alas; e-molli pysyy viimeiseen säveleen, duuri on vain ohimenevä (E 6:28, F 11:49). Siis: kevät kyllä, kesä ei. Kooda on **jäidenlähtö**: sama hetki, jossa talvi päättyy. Nykyinen toteutus näyttää laavakennolta, joten se tehdään uusiksi: vesi lauttojen välissä, punainen vain taivaan heijastuksena.
+
+### 24.12.2026 klo 3.25–3.35 – Niko katsoi koodan 10:54–12:54 (sanatarkasti)
+> "Mä en oikein pidä tästä, että se kävelee tonne jäälle ja sit se jää muuttuu niinku laavaksi. (...) Mistä mä taas tykkään on noi revontulet on tuolla hienosti. (...) ei tässä oikein ole mitään tunteellista, niinku, koska ei tälle niinku kullervolle tapahdu tässä niinku mitään. (...) Tuossa esimerkiksi vaikka missä hän yrittää tavoitella sitä poroa ja sitten se poro säikähtää, niin siinä on niinku esimerkki (...) hyvästä kohtauksesta, koska siinä niinku teolla on niinku seuraus (...) mutta tämä nyt on vaan tämmöistä mahtailua."
+
+> "missä noi kamera nousee jäältä ylöspäin ja alkaa näyttää noita revontulia. Se näyttää niinku hienolta kohtaukselta. (...) Tykkää miten noi tavallaan hiipuu noi revontulet (...) mä en oikein saa selvää, että mitä tuolla taustametsässä tapahtuu."
+
+> "se niin kuin se idea, että se etsii sitä kotiaan (...) löytäisi sitten siinä viimeisessä kohtauksessa (...) siellä on joku kotitalo (...) mutta sitten se niin kuin käännytetään tai hylätään, että se ei pääsekään niin kuin sisään ja se suuttuu tietysti mahtavasti (...) se orpous pitää jotenkin näkyä siinä (...) hän vähän itseäänsäkin säälii (...) lupaa kostaa sitten niin kuin isänsä tekemät vääryydet jotenkin."
+
+> "missä se voisi olla se hänen viimeinen koti, olisiko se sitten jossakin Karjalassa (...) Inkerin mailla (...) joku sellainen maaston kohta, joka tietää karttaa, niin jotenkin tunnistaisi sen. (...) dramaattinen loppukohtaus, mikä jättää kuitenkin asiat sitten niin kuin auki seuraaville osille. (...) tämä on niin kuin vasta introduction (...) Kauhea cliffhangeri."
+
+Päätös: aallot 4 ja 5 uusiksi (`docs/VISIO.md`): koti Kolin laiturin takana, patarummun kutsu = koputus, jäidenlähtö hänen ja kodin välissä, ovi aukeaa liian myöhään, viimeisellä näppäyksellä valo ikkunaan.
+
+> (klo 3.35) "tossa nyt on vaan se riski, että se menee siis riehumaan jonkun randomin pihalle (...) saisko ton nyt jotenkin ton nukkemallin niin hyväksi näyttelijäksi mukaan yhtäkkiä, että siitä saisi jotenkin selville, että se on jotenkin pitkään niin kuin tätä karttadataa tutkien niin kuin sitten vihdoinkin päässyt kotiinsa (...) silti hän kokee silti olevansa osa sitä sukua (...) joku siis sellainen kova cliffhanger vähän niin kuin sen tyyppisesti, että asia ei ratkea vähän niin kuin tyyliin Star Warsin ykkösosassa, eli tietysti 4. osassa."
+
+Ratkaisu: esineet todistavat kodin (kartan paikallaan palava piste, sama laituri, vanha avain ja uusi älylukko, nimi ja mittaviivat ovenpielessä).
+
+> (klo 3.38) "sen pitää olla niin kuin tunteellisesti yhtä vahva hetki, kun se luke tapaa niin kuin Darth Vaderin. (...) Mutta ei tietenkään nyt tehdä mitään Darth Vaderia tänne. Tämä nyt oli vaan niin kuin esimerkki siitä, että tajuat niin kuin minkälaisista tunteellisista panoksista tässä nyt pitäisi pystyä käsittelemään."
+
+Ratkaisu: se, mitä hän kaipaa (koti, suku), ja se, mitä hänen pitäisi vihata (Untamo), ovat samassa ovessa. Varjo, jolla on hänen oma hahmonsa, ojentaa kätensä; hän puristaa nyrkin. Ojennettu käsi on koko elokuvan lanka.
