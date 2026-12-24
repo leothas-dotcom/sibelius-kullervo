@@ -1,4 +1,4 @@
-"""Blenderissä: mittaa.py -- <uloskansio> <otokset pilkuin>. Jokaisesta otoksesta 9 kohtaa: läpimenot (lapaisy.raportti), jalan liuku ja leijunta, pään nykäys."""
+"""Blenderissä: mittaa.py -- <uloskansio> <otokset pilkuin>. Jokaisesta otoksesta 9 kohtaa: läpimenot (lapaisy.raportti), jalan liuku ja leijunta, pään nykäys, kääntymisnopeus."""
 import importlib, os, sys, time, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -56,7 +56,10 @@ for n, t0, t1, fn in O.otokset():
             for p in "LR":
                 X = np.asarray(h.P[f"toe2-1.{p}"]); m = X[1:, 2] < X[:, 2].min() + .015; s = np.linalg.norm(np.diff(X[:, :2], axis=0), axis=1) * 24
                 liuku.append(round(float(np.percentile(s[m], 90)) if m.any() else 0, 2))
-            print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), file=loki)
+            d = np.asarray(h.P["upperarm01.L"])[:, :2] - np.asarray(h.P["upperarm01.R"])[:, :2]
+            su = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); k = min(12, len(su) - 1)                  # hartiat: suurin kääntyminen puolessa sekunnissa ja koko otoksessa
+            ka = (int(np.degrees(np.abs(su[k:] - su[:-k]).max())), int(np.degrees(np.ptp(su)))) if k > 0 else (0, 0)
+            print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
     except Exception:
         print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
 print("VALMIS", file=loki)

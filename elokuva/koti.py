@@ -306,7 +306,7 @@ def p07(o):
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .5 + .3 * S_(t, t1, t1 + 2), "suru": .3, "ilo": .25 * S_(t, t1 + .3, t1 + 1.5)})
     HU.Huuru(o, h, vali=2.2, voima=1.3)
-    valaise(o, h, 7, 26)
+    valaise(o, h, 3.2, 26)
     k = o.sile(h.P["head"], 1.0)
     o.kamera(lambda t, i: (np.array([1.02, -.30, LAT + 1.30]) + np.array([.1, 0, .12]) * S_(t, o.t0, o.t1), k[min(i, len(k) - 1)] + np.array([.02, 0, -.05]), 34), 3.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.4)
 
@@ -624,6 +624,7 @@ class Lahipisara:
             for x in q.data.polygons:
                 x.use_smooth = True
             q.visible_shadow = q.visible_diffuse = False
+            q.cycles.use_motion_blur = False                                          # sulkimen venytys tekisi siitä kynttilän näköisen juovan
             self.ob.append(q)
         self.T = math.sqrt(2 * (katto - z0) / 9.81)
         o.joka(self.paivita)
@@ -633,7 +634,7 @@ class Lahipisara:
         irti = [h - self.T for h in self.h]
         j = int(np.searchsorted(irti, t)) - 1
         w = float(self.v(t))
-        DE._saada(self.m, "teho", 1.6 * w)
+        DE._saada(self.m, "teho", .75 * w)
         r = self.r * (.55 + .45 * w)
         x = t - irti[j] if j >= 0 else 9.0
         a.hide_render = not 0 <= x < .75
@@ -649,7 +650,7 @@ class Lahipisara:
 
 def p13(o):
     """Syke: mustasta erottuu pisara, joka putoaa räystäältä joka näppäyksellä. Terävyys siirtyy taakse: hän istuu kuistin lattialla ovenpieltä vasten."""
-    ko = Koti(o, metsa=False, jarvi=False, kuu=.8, tipan_valo=6.0)
+    ko = Koti(o, metsa=False, jarvi=False, kuu=.8, tippa=())
     h = mies(o, 2)
     e = istumassa(o, h, ko)
     e.katso(keho((.8, -2.4, LAT + .2)), .6)
@@ -704,7 +705,7 @@ def p14(o):
 def p14b(o):
     """Osan hiljaisin kohta, yksi leikkaamaton kuva kuistilta pihalle: oven reuna oikealla, pisara edessä. Hän kävelee pois ja pysähtyy pihan reunaan, kun viimeinen sävel sammuu. Vain pisara. Hän kääntyy hitaasti taloa kohti. Viimeisen näppäyksen jälkeen mikään ei liiku."""
     ts, tk = T("syke_yksin"), T("syke_yksin") + 8.6
-    ko = Koti(o, kuu=.62, valotus=1.15, tipan_valo=6.0)
+    ko = Koti(o, kuu=.62, valotus=1.15, tipan_valo=2.5)
     h = mies(o, 1)
     su = -.44
     e = M.Kavely(h.luut, "104_02", [q for q in SYKE if o.t0 - 4 < q < o.t1 + 3] + [o.t1 + 1, o.t1 + 1.8, o.t1 + 2.6], o.t, suunta=0.0, paikka=(0, 0), kumara=.24, siemen=5, askelia=4, pituus=.92)
@@ -835,7 +836,7 @@ def k04(o):
     va = DE.seuraa(o, h, (.10, .62, 1.52), (0, 0, 1.50), 0, .03, KULTA, "Raosta")
     a = DE.seuraa(o, h, (1.8, -1.8, 2.2), (0, 0, 1.4), 50, 1.0, (.50, .66, 1.0), "Kuutamo")
     AL.vain(o, (va, a), h.osat)
-    o.joka(lambda t, i: setattr(va.data, "energy", 22 * railon_valo(t)))
+    o.joka(lambda t, i: setattr(va.data, "energy", 9 * railon_valo(t)))
     DE._ei_heijastu(o)
     k = o.sile(h.P["head"], 1.0)
     o.kamera(lambda t, i: (np.array([1.55, -.40, LAT + 1.44]), k[min(i, len(k) - 1)] + np.array([0, .05, -.04]), 40), 2.8, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
@@ -971,7 +972,7 @@ def k07(o):
     s = ME.seisoo(o, h, ko.maa, 0.0, (0, 0), a=1.8, nop=.2, rauha=.8, syv=0.0)
     e = M.Kavely(h.luut, "104_02", [tk - 1.5, tk - .95, tk - .4, *ast], o.t, suunta=0.0, paikka=(0, 0), kumara=.14, siemen=3, askelia=4, pituus=.80)
     w = S_(o.t, tk + .10, tk + .65)
-    su = -1.75 + (PI + .30 + 1.75) * S_(o.t, tk - .15, tk + .70)
+    su = -1.75 + (.30 - PI + 1.75) * S_(o.t, tk - .15, tk + .80)                         # lyhyttä tietä: noin 60 astetta oikealle
     for l in e.G:
         U, _, V = np.linalg.svd(s.G[l] * (1 - w)[:, None, None] + e.G[l] * w[:, None, None])
         e.G[l] = M.Ry(su) @ (U @ V)
@@ -1126,8 +1127,8 @@ def k11(o):
     AL.vain(o, (va,), [*h.osat, *av.children])
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .8 * float(1 - S_(t, n2, n2 + .8)) + .15, "viha": .45 * float(S_(t, n2, n2 + .9))}, raapays=False)
     HU.Huuru(o, h, vali=2.6, voima=1.5)
-    a = DE.seuraa(o, h, (1.6, -1.8, 2.0), (0, 0, 1.4), 40, .8, (.52, .68, 1.0), "Kuutamo")
-    b = DE.seuraa(o, h, (-1.8, 2.4, 2.4), (0, 0, 1.4), 60, 1.0, (.46, .62, 1.0), "Reunavalo")
+    a = DE.seuraa(o, h, (-2.2, -1.0, 1.8), (0, 0, 1.5), 24, .45, (.74, .83, 1.0), "Kuutamo")      # sivulta: edestä hiukset litistyisivät karvahatuksi
+    b = DE.seuraa(o, h, (1.7, 1.7, 2.3), (0, 0, 1.55), 170, .6, (.60, .74, 1.0), "Reunavalo")
     AL.vain(o, (a, b), h.osat)
     DE._ei_heijastu(o)
     k = o.sile(h.P["head"], 1.6)

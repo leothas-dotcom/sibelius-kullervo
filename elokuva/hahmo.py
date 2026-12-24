@@ -129,8 +129,10 @@ def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, 
         n0 = s.n("ShaderNodeNormalMap", {"Color": nt, "Strength": kohouma}, "Normal")
     else:
         n0 = None
+    nurja = s.n("ShaderNodeNewGeometry", ulos="Backfacing")                          # hihan sisäpuoli on varjossa eikä kiillä nukkaa: muuten hihansuu näyttää valkoiselta
+    v = s.vari(nurja, v, s.v("MULTIPLY", v, (.22, .22, .25)))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": s.m("SUBTRACT", karheus, s.m("MULTIPLY", ma, .45)), "Specular IOR Level": s.m("ADD", .22, s.m("MULTIPLY", ma, .3)),
-                                         "Sheen Weight": untuva, "Sheen Roughness": .45, "Normal": s.kuoppa(hieno, .35, .0016, n0)})
+                                         "Sheen Weight": s.m("MULTIPLY", untuva, s.m("SUBTRACT", 1, nurja)), "Sheen Roughness": .45, "Normal": s.kuoppa(hieno, .35, .0016, n0)})
     s.t.links.new(b.outputs[0], ulos.inputs[0])
     return m
 
