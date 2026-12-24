@@ -48,16 +48,59 @@ def lyhty(o, h, p, teho=1.0, sammuu=None):
     k = lambda t: 1.0 if sammuu is None else (1.0 if t < sammuu - .02 else max(0.0, .28 * math.exp(-(t - sammuu) / .07)))
     o.joka(lambda t, i: (setattr(lo.data, "energy", 430 * teho * k(t)), DE._saada(p.lasi, "teho", 32 * k(t))))
     X = h.P["root"]
-    ha = DE.seuraa(o, h, (.1, .1, 2.9), (0, 0, 1.0), 14, .8, (1.0, .74, .46), "Hajavalo")                      # lumesta takaisin heijastuva valo hänen kasvoillaan
-    ku = DE.seuraa(o, h, (2.2, -2.6, 3.4), (0, 0, 1.1), 44, 1.6, (.48, .64, 1.0), "Kuutamo")
+    ha = DE.seuraa(o, h, (.35, .5, 2.6), (0, 0, 1.35), 46, .7, (1.0, .74, .46), "Hajavalo")                      # lumesta takaisin heijastuva valo hänen kasvoillaan
+    ku = DE.seuraa(o, h, (2.2, -2.6, 3.4), (0, 0, 1.1), 110, 1.6, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (ha, ku), [*h.osat, *p.osat])
-    o.joka(lambda t, i: setattr(ha.data, "energy", 14 * teho * k(t)))
+    o.joka(lambda t, i: setattr(ha.data, "energy", 46 * teho * k(t)))
     DE._ei_heijastu(o)
     return X
 
 
-def tuisku(o, maa, kam, tuuli=(-6.0, -4.0, -.6), voima=1.0, n=42000, valo=.05):
-    TU.Tuisku(o, maa, kam, tuuli=tuuli, voima=voima, n=n, valo=valo)
+def tuisku(o, maa, kam, tuuli=(-6.0, -4.0, -.6), voima=1.0, n=42000, valo=.05, verho=0.0):
+    """Lentävä lumi viiruina. verho > 0: lisäksi pyryn verhot, joiden peitto seuraa samaa voimaa."""
+    TU.Tuisku(o, maa, kam, tuuli=tuuli, voima=voima, n=n, valo=valo if not verho else valo * 2.4)
+    if verho:
+        Lumiverho(o, maa, kam, tuuli, voima, verho)
+
+
+class Lumiverho:
+    """Pyry: tuulen ajamia lumiverhoja usealla etäisyydellä kamerasta. Kuvio on kiinni ilmassa eikä kamerassa, joten verhot liukuvat toistensa ohi oikein ja näkyvyys huononee kauas mentäessä."""
+    def __init__(self, o, maa, kam, tuuli, voima, peitto=1.0, matkat=(3.4, 5.2, 8.0, 12.5, 20.0, 32.0, 52.0), vari=(.40, .53, .86), valo=.060):
+        self.o, self.kam, self.voima, self.d = o, kam, voima if callable(voima) else (lambda t: voima), np.array(matkat)
+        w = np.array(tuuli, float)
+        v, su = float(np.linalg.norm(w)), w / np.linalg.norm(w)
+        si = np.cross(su, [0, 0, 1.0]); si /= np.linalg.norm(si)
+        m, s, ul = uusi("Lumiverho")
+        P = s.n("ShaderNodeNewGeometry", ulos="Position")
+        aj, sk, no = s.arvo("aika", 0), s.attr("sk", "Fac"), s.attr("no", "Fac")
+        u = s.m("SUBTRACT", s.v("DOT_PRODUCT", P, tuple(su)), s.m("MULTIPLY", aj, v))
+        q, z = s.v("DOT_PRODUCT", P, tuple(si)), s.n("ShaderNodeSeparateXYZ", {"Vector": P}, "Z")
+        yht = lambda a, b, c: s.n("ShaderNodeCombineXYZ", {"X": s.m("ADD", s.m("MULTIPLY", u, a), no), "Y": s.m("MULTIPLY", q, b), "Z": s.m("ADD", s.m("MULTIPLY", z, c), s.m("MULTIPLY", aj, .22))})
+        hieno = s.kohina(s.v("SCALE", yht(.11, .50, .72), sk=sk), 1.0, 7, .64)
+        iso = s.kohina(yht(.030, .055, .085), 1.0, 3, .5)                                          # puuskan muoto: välillä lähes kirkasta, välillä ei näe mitään
+        a = s.m("MULTIPLY", s.ala(hieno, .43, .80), s.m("ADD", .18, s.m("MULTIPLY", s.ala(iso, .38, .66), .95)))
+        mz = s.m("ADD", .55, s.m("MULTIPLY", s.m("EXPONENT", s.m("MULTIPLY", s.m("MAXIMUM", s.m("SUBTRACT", z, s.arvo("maa", 0)), 0), -.30)), .75))      # tihein lähellä hankea
+        a = s.m("MULTIPLY", s.m("MULTIPLY", s.m("MULTIPLY", a, mz), s.attr("al", "Fac")), s.arvo("voima", 0), raja=True)
+        e = s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeEmission", {"Color": vari, "Strength": valo}), 1: s.n("ShaderNodeBsdfTranslucent", {"Color": (.70, .76, .90)})})
+        s.t.links.new(s.n("ShaderNodeMixShader", {0: a, 1: s.n("ShaderNodeBsdfTransparent"), 2: e}).outputs[0], ul.inputs[0])
+        k, self.m, self.maa, self.peitto = len(matkat), m, maa, peitto
+        self.ob = Q.verkko("lumiverho", np.zeros((k * 4, 3)), np.arange(k * 4).reshape(-1, 4), m, dict(sk=np.repeat((9.0 / self.d) ** .7, 4), no=np.repeat(np.arange(k) * 7.31, 4), al=np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]), 4)))
+        self.ob.visible_shadow = self.ob.visible_glossy = self.ob.visible_diffuse = False
+        o.joka(self.paivita)
+
+    def paivita(self, t, i):
+        x = self.kam(t, i)
+        c, g, f = np.asarray(x[0], float), np.asarray(x[1], float), float(x[2])
+        e = (g - c) / np.linalg.norm(g - c)
+        r = np.cross(e, [0, 0, 1.0]); r /= np.linalg.norm(r)
+        y = np.cross(r, e)
+        k = 18.0 / f * 1.35                                                                          # puolikas kuva-ala ja vara käsivaran keinunnalle
+        V = np.array([[c + d * (e + sx * k * r + sy * k * y) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for d in self.d])
+        self.ob.data.vertices.foreach_set("co", V.reshape(-1).astype(np.float32))
+        self.ob.data.update()
+        nn = self.m.node_tree.nodes
+        nn["aika"].outputs[0].default_value, nn["voima"].outputs[0].default_value = t, self.peitto * float(self.voima(t))
+        nn["maa"].outputs[0].default_value = float(np.asarray(self.maa(g[0], g[1])))
 
 
 TIE = [(np.array([[0.0, -160.0], [0.0, 160.0]]), 2.7)]
@@ -398,14 +441,15 @@ def juoksee(o, h, maa, suunta, paikka, kumara=.32, pituus=1.1):
     return ME.kahlaa(o, h, maa, TU.puolet(2), suunta, paikka, syv=.22, kumara=kumara, pituus=pituus, tyo=1.7, takana=True)
 
 
-def lumiaallot(o, hetket, maa, suunta=-1, y=(3, 60), x0=30.0, vauhti=6.5, koko=2.6, tiheys=.9, siemen=5, n=230):
+def lumiaallot(o, hetket, maa, suunta=-1, y=(3, 60), x0=30.0, vauhti=6.5, koko=2.6, tiheys=.62, siemen=5, n=460):
     """Teeman hidas aika: jokaisesta pitkästä sävelestä vyöryy yksi matala lumiaalto rinteen poikki."""
     r, H_ = np.random.default_rng(siemen), []
     for t in hetket:
         yy = r.uniform(*y, n)
-        xx = -suunta * x0 + .28 * yy * suunta + r.normal(0, 1.6, n)
-        H_.append(np.column_stack([t + r.uniform(-.1, .5, n), xx, yy, maa(xx, yy) + r.uniform(.1, 1.0, n), 0 * xx, 0 * xx, r.uniform(0, .8, n), koko * r.uniform(.5, 1.1, n) * (1 + yy / 60), r.uniform(6, 10, n)]))
-    ME.Pilvet(o, np.concatenate(H_), tiheys=tiheys, vokseli=.45, tuuli=(suunta * vauhti, -.5), pyorre=.8, vajoaa=.02)
+        u = r.exponential(1.0, n)                                                            # etureuna on jyrkkä, helma laahaa perässä ja harvenee
+        xx = -suunta * x0 + .28 * yy * suunta - suunta * 3.6 * u + r.normal(0, .7, n) + 1.5 * np.sin(yy * .55 + t)
+        H_.append(np.column_stack([t + r.uniform(-.1, .5, n), xx, yy, maa(xx, yy) + r.exponential(.55, n) + .16 * u, 0 * xx, 0 * xx, r.uniform(0, 1.0, n), koko * r.uniform(.20, .62, n) * (1 + yy / 60), r.uniform(6, 10, n)]))
+    ME.Pilvet(o, np.concatenate(H_), tiheys=tiheys, vokseli=.36, tuuli=(suunta * vauhti, -.5), pyorre=.55, vajoaa=.02)
 
 
 def kylmavalo(o, h, takaa=200, edesta=16):
@@ -435,7 +479,7 @@ def y08(o):
         a = S_(t, o.t0 - .5, o.t1 + .5)
         x = k[min(i, len(k) - 1), 0]
         return np.array([x * .55 + 1, -13.0, 2.0 + .5 * a]), np.array([x * .75, 6, 2.6]), 29
-    tuisku(o, maa, kam, tuuli=(-11.0, -2.0, -.6), n=60000, voima=.8)
+    tuisku(o, maa, kam, tuuli=(-11.0, -2.0, -.6), n=60000, voima=.8, verho=0.9)
     o.kamera(kam, None, keinu=.7)
 
 
@@ -457,7 +501,7 @@ def y08b(o):
         a = S_(t, o.t0 - .4, o.t1 + .4)
         x = k[min(i, len(k) - 1), 0]
         return np.array([x + 2.0 - 1.4 * a, -5.0 + .8 * a, 1.15]), np.array([x + .5, 0, 1.25]), 32
-    tuisku(o, maa, kam, tuuli=(-12.0, -2.0, -.6), n=60000, voima=.9)
+    tuisku(o, maa, kam, tuuli=(-12.0, -2.0, -.6), n=60000, voima=.9, verho=1.0)
     o.kamera(kam, None, keinu=1.3)
 
 
@@ -483,7 +527,7 @@ def y08c(o):
     o.joka(lambda t, i: setattr(v[0].data, "energy", 30 * S_(t, T("as_molli"), T("as_molli") + .8) * (1 - S_(t, T("c_kaari") + .8, T("c_kaari") + 3.0))))
     k = o.sile(h.P["head"], 1.4)
     kam = lambda t, i: (k[min(i, len(k) - 1)] + np.array([.30 - .15 * S_(t, o.t0, o.t1), -1.85 + .2 * S_(t, o.t0, o.t1), .02]), k[min(i, len(k) - 1)] + np.array([.03, 0, .01]), 52)
-    tuisku(o, maa, kam, tuuli=(-7.0, 1.0, -.6), voima=.6)
+    tuisku(o, maa, kam, tuuli=(-7.0, 1.0, -.6), voima=.6, verho=0.55)
     o.kamera(kam, 2.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([.02, -.09, .04]), keinu=.5)
 
 
@@ -522,7 +566,7 @@ def y09(o):
         p, a = k[min(i, len(k) - 1)], S_(t, o.t0 - .5, o.t1 + .5)
         return p + np.array([1.6 - .8 * a, -4.6 - .4 * a, -.35]), p + np.array([0, 3, .75]), 28
     puuskat(o, maa, k, het)
-    tuisku(o, maa, kam, tuuli=(-3.0, -11.0, -.8), n=70000, voima=lambda t: .45 + .5 * max([w * math.exp(-max(t - q, 0) / 1.3) for q, w in het if t >= q - .1] or [0]))
+    tuisku(o, maa, kam, tuuli=(-3.0, -11.0, -.8), n=70000, voima=lambda t: .45 + .5 * max([w * math.exp(-max(t - q, 0) / 1.3) for q, w in het if t >= q - .1] or [0]), verho=1.15)
     o.kamera(kam, None, keinu=1.4)
 
 
@@ -551,7 +595,7 @@ def y09b(o):
     def kam(t, i):
         a = S_(t, tj, tt + 3)
         return np.array([1.1, -6.6, 1.2 - .25 * a]), np.array([.2, 10, 2.0 + 3.4 * a]), 24
-    tuisku(o, maa, kam, tuuli=(-3.0, -9.0, -.6), voima=lambda t: .9 * (1 - S_(t, tj, tt)))
+    tuisku(o, maa, kam, tuuli=(-3.0, -9.0, -.6), voima=lambda t: .9 * (1 - S_(t, tj, tt)), verho=1.0)
     o.kamera(kam, None, keinu=.5)
 
 
@@ -592,7 +636,7 @@ def y10(o):
         a = S_(q, o.t0 - .5, t)
         b = S_(q, t, o.t1 + .5)
         return k[min(i, len(k) - 1)] + np.array([.8 - .35 * a, -3.0 + .95 * a - .7 * b, -.12 + f(q)]), k[min(i, len(k) - 1)] + np.array([.02, 0, -.10 + f(q)]), 42
-    tuisku(o, maa, kam, tuuli=(-4.0, 9.0, -.6), n=60000, voima=lambda q: .3 + .7 * S_(q, o.t0, t) * (1 - .6 * S_(q, t + .5, o.t1)))
+    tuisku(o, maa, kam, tuuli=(-4.0, 9.0, -.6), n=60000, voima=lambda q: .3 + .7 * S_(q, o.t0, t) * (1 - .6 * S_(q, t + .5, o.t1)), verho=1.0)
     o.kamera(kam, 2.8, lambda q, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.9)
 
 
@@ -618,7 +662,7 @@ def y10b(o):
     def kam(q, i):
         a, b = S_(q, o.t0 - .5, t), S_(q, t - .05, t + 1.6)
         return np.array([1.2 - .4 * a, -5.6 + .8 * a - 3.8 * b, .9 + 1.0 * b + f(q)]), np.array([.2, 8, 1.9 + .4 * b + f(q)]), 27
-    tuisku(o, maa, kam, tuuli=(-3.0, -10.0, -.6), n=70000, voima=lambda q: .35 + .65 * S_(q, o.t0, t))
+    tuisku(o, maa, kam, tuuli=(-3.0, -10.0, -.6), n=70000, voima=lambda q: .35 + .65 * S_(q, o.t0, t), verho=1.0)
     o.kamera(kam, None, keinu=.9)
 
 
@@ -645,7 +689,7 @@ def y11(o):
         a = S_(t, o.t0 - .3, tl)
         an = -.75 + 1.1 * a
         return np.array([2.9 * math.sin(an), 2.9 * math.cos(an), 1.35]), np.array([0, 0, 1.38]), 34 + 8 * a
-    tuisku(o, maa, kam, tuuli=(-3.0, -12.0, -.6), n=80000, voima=lambda t: .5 + .5 * SA.portaat(t, het, .3))
+    tuisku(o, maa, kam, tuuli=(-3.0, -12.0, -.6), n=80000, voima=lambda t: .5 + .5 * SA.portaat(t, het, .3), verho=1.2)
     o.kamera(kam, None, keinu=1.8)
 
 
@@ -671,7 +715,7 @@ def y12(o):
     def kam(q, i):
         a = S_(q, o.t0 - .5, o.t1)
         return np.array([1.5 - .8 * a, -5.4 + .5 * a, .85 - .2 * a + f(q)]), np.array([0, 0, 1.35 - .35 * a + f(q)]), 31
-    tuisku(o, maa, kam, tuuli=(-3.0, -10.0, -.9), n=70000, voima=lambda t: .3 + .7 * max([math.exp(-max(t - q, 0) / 1.3) for q in het if t >= q - .05] or [0]))
+    tuisku(o, maa, kam, tuuli=(-3.0, -10.0, -.9), n=70000, voima=lambda t: .3 + .7 * max([math.exp(-max(t - q, 0) / 1.3) for q in het if t >= q - .05] or [0]), verho=1.15)
     o.kamera(kam, None, keinu=.8)
 
 

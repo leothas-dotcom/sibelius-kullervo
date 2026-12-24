@@ -783,7 +783,7 @@ def m06(o):
     m = 520
     q, w = r.uniform(0, 6.28, m), r.uniform(.2, 1.0, m)
     Pilvet(o, np.column_stack([t + r.uniform(0, .05, m), .85 + .2 * np.cos(q), .2 * np.sin(q), np.full(m, .05), 4.2 * np.cos(q) * w, 3.4 * np.sin(q) * w, r.uniform(.6, 3.4, m) * w, r.uniform(.07, .19, m), r.uniform(.8, 2.2, m)]), tiheys=1.25, vokseli=.055, pyorre=.15, vajoaa=.4)
-    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4)
+    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4, lumi=True)
     lo.isku(t, (.85, 0, .03), (0, 0, 1), 700, 4.2, .014, .95, ala=.32)
     lo.valmis()
     o.joka(lambda q, i: lo.paivita(q))
@@ -907,7 +907,6 @@ def m08b(o):
     P = kuuset(maa, alue=(-60, 60, -20, 100), kiellot=[(-1.4, -2.4, 3.2)], linjat=[((-1.4, -2.4), (0, 0), 1.6)])
     ei_pudotusta(o, maa, P, paljaana=True)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    luminen(h)
     su = .5
     e = seisoo(o, h, maa, su, (0, 0), rauha=.7)
     R = M.Ry(np.array(su))
@@ -916,8 +915,9 @@ def m08b(o):
     e.kasi("R", P0["spine01"] + R @ np.array([-.13, -.12, .36]), n1, kyynar=R @ np.array([-.55, -.8, -.2]), kammen=(R @ np.array([.25, .45, .75]), R @ np.array([0, .75, -.60])))
     P1 = e.P()
     ka = P1["wrist.R"] + R @ np.array([.03, .06, .08])
-    e.katso(ka, .75)
-    e.katse(ka, 1.0)
+    ka = ka[-1] + (ka - ka[-1]) * (.15 + .85 * n1[:, None]) + R @ np.array([0, .10, .10])      # pää odottaa kättä sen tulevassa paikassa: leuka ei painu kaulukseen
+    e.katso(ka, .55)
+    e.katse(P1["wrist.R"] * n1[:, None] + ka * (1 - n1[:, None]), 1.0)
     DE.nayttele(o, h, e, lambda t: .12 + .5 * S_(t, o.t1 - 1.4, o.t1))
     h.ilmeile(o.ruudut, o.t, lambda t: {"hapea": .8, "suru": .55})
     HU.Huuru(o, h, voima=1.1)
@@ -949,7 +949,7 @@ def _iskupilvet(o, P, hit, n=170, voima=1.0, kasvu=0.0):
         for a, u in zip(r.uniform(0, 6.28, int(n * w * g)), r.uniform(.15, 1.0, int(n * w * g))):
             H_.append((t + r.uniform(0, .04), p[0] + .25 * math.cos(a), p[1] + .25 * math.sin(a), .08, 3.3 * u * voima * math.cos(a), 3.3 * u * voima * math.sin(a), r.uniform(.6, 3.2) * voima * g ** .5, r.uniform(.07, .19) * voima * g ** .5, r.uniform(.9, 2.0) * g ** .5))
     Pilvet(o, H_, tiheys=1.3, vokseli=.065, pyorre=.18, vajoaa=.5)
-    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4)
+    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4, lumi=True)
     for t, w in hit:
         p = P[int(np.clip(round((t - o.t0) * N.FPS), 0, len(P) - 1))]
         lo.isku(t, (p[0], p[1], .03), (0, 0, 1), int(420 * w), 3.8 * w, .012, .95, ala=.30)
@@ -1495,7 +1495,7 @@ def m20(o):
             u = r.uniform(.2, 1)
             H_.append((q + r.uniform(0, .20), xx + r.normal(-.05, .05), r.normal(0, .05), .05, -4.2 * u, r.normal(0, .5), 3.0 * u * r.uniform(.4, 1), r.uniform(.05, .15), r.uniform(.5, 1.3)))
     Pilvet(o, H_, tiheys=2.4, vokseli=.05, pyorre=.12, vajoaa=.9)
-    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4)
+    lo = Q.Lohkareet("lumilohkareet", TU.lumipala(), 4, lumi=True)
     for q in pu:
         lo.isku(q, (float(np.interp(q, t, x)) - .55, 0, .04), (-.8, 0, .6), 320, 4.4, .005, .35, ala=.05)
     lo.valmis()

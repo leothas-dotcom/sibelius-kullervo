@@ -440,9 +440,9 @@ def polypilvi(nimi, paikka, koko=2.0):
 
 
 class Lohkareet:
-    """Iskusta irtoavat betonin palat: lento, kimmoke, asettuminen. Jokainen pala jäykkä."""
-    def __init__(self, nimi, mat, siemen=0):
-        self.osat, self.nimi, self.mat, self.r = [], nimi, mat, np.random.default_rng(siemen)
+    """Iskusta irtoavat betonin palat: lento, kimmoke, asettuminen. Jokainen pala jäykkä. lumi=True: pyöreät, muhkuraiset paakut, joita ilma jarruttaa."""
+    def __init__(self, nimi, mat, siemen=0, lumi=False):
+        self.osat, self.nimi, self.mat, self.r, self.lumi = [], nimi, mat, np.random.default_rng(siemen), lumi
 
     def isku(self, t, paikka, suunta, n=60, nopeus=3.0, koko=.03, hajonta=.6, lattia=0.0, ala=.12):
         r = self.r
@@ -453,6 +453,30 @@ class Lohkareet:
     def valmis(self):
         self.t, self.p, self.v, self.k, self.w, self.la = (np.concatenate([o[i] for o in self.osat]) for i in range(6))
         n, r = len(self.t), self.r
+        if self.lumi:
+            self.k = np.minimum(self.k, np.median(self.k) * 1.9)                              # iso paakku lähellä kameraa näyttäisi esineeltä
+            self._paakut(n, r)
+        else:
+            self._sirut(n, r)
+        self._lento(n, r)
+
+    def _paakut(self, n, r):
+        """Lumipaakku: pallo, jonka pinta on muhkurainen ja jota yksi suunta litistää."""
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        U, F = np.array([v.co[:] for v in bm.verts]), np.array([[v.index for v in f.verts] for f in bm.faces])
+        bm.free()
+        d = r.normal(size=(n, 7, 3))
+        d /= np.linalg.norm(d, axis=2, keepdims=True)
+        c = np.einsum("mc,nkc->nmk", U, d)
+        s = 1 + np.einsum("nmk,nk->nm", np.exp((c - 1) * 5.0), r.uniform(-.42, .38, (n, 7))) + r.normal(0, .035, (n, len(U)))
+        V = U[None] * s[..., None] * r.uniform(.62, 1.12, (n, 1, 3))
+        self.V0 = V * self.k[:, None, None]
+        m = len(U)
+        self.ob = verkko(self.nimi, self.V0.reshape(-1, 3), (F[None] + np.arange(n)[:, None, None] * m).reshape(-1, 3), self.mat, dict(sat=np.repeat(r.random(n), m)), silea=True)
+
+    def _sirut(self, n, r):
         a = np.linspace(0, 2 * np.pi, 5, endpoint=False)
         V = []
         for i in range(n):
@@ -464,8 +488,11 @@ class Lohkareet:
         kol = np.concatenate([np.concatenate([F4[:, [0, 1, 2]], F4[:, [0, 2, 3]]]), F3[:, :3]])
         F = (kol[None] + np.arange(n)[:, None, None] * 10).reshape(-1, 3)
         self.ob = verkko(self.nimi, self.V0.reshape(-1, 3), F, self.mat, dict(sat=np.repeat(r.random(n), 10)))
-        # lento lasketaan valmiiksi: kimmokkeet lattiasta
+
+    def _lento(self, n, r):
+        """Lento lasketaan valmiiksi: kimmokkeet lattiasta."""
         self.dt, T = 1 / 96, 4.0
+        ilma = np.clip(.012 / self.k, .5, 5.0)[:, None] if self.lumi else .25                   # kevyt lumi jarruuntuu ilmaan, pienin nopeimmin
         m = int(T / self.dt)
         P, A = np.empty((m, n, 3)), np.empty((m, n))
         p, v, ang, om = self.p.copy(), self.v.copy(), np.zeros(n), np.linalg.norm(self.w, axis=1) * r.uniform(3, 9, n)
@@ -473,12 +500,12 @@ class Lohkareet:
         for i in range(m):
             P[i], A[i] = p, ang
             v[:, 2] -= 9.81 * self.dt
-            v *= 1 - .25 * self.dt
+            v *= 1 - ilma * self.dt
             p = p + v * self.dt
             ang = ang + om * self.dt
             osuu = p[:, 2] < self.la + self.k * .4
             p[osuu, 2] = (self.la + self.k * .4)[osuu]
-            v[osuu, 2] = np.where(np.abs(v[osuu, 2]) < .5, 0, -v[osuu, 2] * .28)
+            v[osuu, 2] = np.where(np.abs(v[osuu, 2]) < .5, 0, -v[osuu, 2] * (.05 if self.lumi else .28))
             v[osuu, :2] *= .62
             om[osuu] *= .55
         self.P, self.A = P, A

@@ -56,7 +56,7 @@ def s01(o):
         DE._saada(m, "hehkuteho", 2.0 * x)
         for d, q in valot:
             d.energy = q * (1.6 - .6 * x)
-        DG.saada(kaikki, rintama=R, aika=t * 4.0, kaynti=1.2, aalto=.8, pisteet=.8, reunahehku=.10 + .5 * S_(math.log(R), 6, 8))
+        DG.saada(kaikki, rintama=R, aika=t * 4.0, kaynti=1.2, aalto=.8, pisteet=.8, reunahehku=.8 - .2 * S_(math.log(R), 6, 8), reunakapea=1 + 149 * S_(t, het[2], het[3]))
     o.joka(paiv)
     la = DE.seuraa(o, h, (.3, .6, 4.2), (0, 0, .6), 0, 1.0, (1.0, .74, .44), 'Hänen valonsa')
     o.joka(lambda t, i: setattr(la.data, 'energy', 420 * S_(t, het[1], het[-1])))
@@ -206,8 +206,8 @@ def s02(o):
     o.joka(lambda t, i: (k.aseta(1 - .58 * portaat(t, lasku, .8) - .42 * portaat(t, nousu, .45), portaat(t, nousu, .45)), DE._saada(k.m, "teho", 2.0 + 5.0 * math.exp(-max(t - ak, 0) / .45) * (t >= ak - .02) + 2.0 * S_(t, ty, o.t1)))[0])
     Reitti(o, k, rata, helmet)
     u = np.array([0, .25, .55, .80, .93, 1.0])
-    d, z = np.log([800, 1150, 1300, 1400, 700, 90]), np.array([240, 430, 520, 600, 330, 35])
-    sx = np.array([-300, -420, 200, 420, 150, 12])
+    d, z = np.log([800, 1150, 1300, 1400, 760, 300]), np.array([240, 430, 520, 600, 350, 170])
+    sx = np.array([-300, -420, 200, 420, 190, 70])
 
     def kam(t, i):
         a = np.array([np.clip((t - o.t0) / (o.t1 - o.t0), 0, 1)])

@@ -25,6 +25,7 @@ def digitoi(m, laji, pohja=0.0):
     lev = s.m("ADD", 6, s.m("MULTIPLY", ri, .10))
     f = s.m("SUBTRACT", 1, s.ala(s.m("DIVIDE", s.m("SUBTRACT", reuna, ri), lev), -1, 0))                 # 1 = oikea maailma
     hr = s.m("MULTIPLY", s.m("MULTIPLY", f, s.m("SUBTRACT", 1, f)), 4)                                    # rintaman hehkuva reuna
+    hr = s.m("POWER", hr, s.arvo("reunakapea", 1))                                                        # 1 = leveä hehku, 14 = ohut valorengas
     w = s.m("MULTIPLY", d, .00075)                                                                        # viivan leveys: noin pikseli joka etäisyydellä
     himm = s.m("MULTIPLY", s.m("SUBTRACT", 1, s.ala(r, 4200, 8200)), s.m("EXPONENT", s.m("MULTIPLY", d, -1 / 9000)))      # mallin reunat häipyvät mustaan
     if laji == "maa":

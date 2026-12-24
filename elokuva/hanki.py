@@ -215,7 +215,7 @@ def poyhy(o, e, hetket, maa, voima=1.0, siemen=5):
     """Pieni lumi, joka lentää jalan osuessa hankeen, ja paakut, jotka vyöryvät reiän reunalta."""
     import metsa as ME
     r, P, H_ = np.random.default_rng(siemen), e.P(), []
-    lo = Q.Lohkareet("askellumi", TU.lumipala(), siemen)
+    lo = Q.Lohkareet("askellumi", TU.lumipala(), siemen, lumi=True)
     for t in hetket:
         if not o.t0 - .02 <= t < o.t1:
             continue
@@ -226,7 +226,7 @@ def poyhy(o, e, hetket, maa, voima=1.0, siemen=5):
         for _ in range(int(16 * voima)):
             a = r.uniform(0, 6.28)
             H_.append((t + r.uniform(-.02, .05), p[0] + .12 * math.cos(a), -p[2] + .12 * math.sin(a), z + .02, .8 * math.cos(a) * voima, .8 * math.sin(a) * voima, r.uniform(.1, .7) * voima, r.uniform(.05, .12) * voima, r.uniform(.4, 1.0)))
-        lo.isku(t, (p[0], -p[2], z + .02), (0, 0, 1), int(60 * voima), 1.1 * voima, .009, .9, ala=.16)
+        lo.isku(t, (p[0], -p[2], z + .02), (0, 0, 1), int(60 * voima), 1.1 * voima, .009, .9, lattia=z - .02, ala=.16)
     lo.valmis()
     o.joka(lambda t, i: lo.paivita(t))
     if H_:
