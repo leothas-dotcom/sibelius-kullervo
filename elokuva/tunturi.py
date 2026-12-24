@@ -134,7 +134,8 @@ MITTA = 43.0                                                                    
 class Tokka:
     """Porot omina verkkoinaan: asennot mallin omasta tallenteesta, turkki lyhyinä karvoina lähimmille. paikat: (x, y, suunta, asento 0..349, koko)."""
     def __init__(self, o, maa, paikat, karvaa=26000, turkki=4, siemen=5, pako=None, laukka=None, kamera=(0.0, -8.0)):
-        """pako = (hetki, keskus, vauhti): tokka syöksyy pois keskuksesta. laukka = (vauhti, hetket): kaikki laukkaavat koko otoksen, yksi laukka-askel per hetki."""
+        """pako = (hetki, keskus, vauhti): tokka syöksyy pois keskuksesta. laukka = (vauhti, hetket): kaikki laukkaavat koko otoksen, yksi laukka-askel per hetki.
+        laukka = dict(sykkeet, ...): lauma.py laskee radat, ja askel ja vauhti kulkevat yhdessä (kaviot eivät liu'u)."""
         z = np.load(J.D / "porot" / "poro.npz")
         self.V, self.F, self.o, self.maa = z["V"] * (1.0 / MITTA), z["F"], o, maa               # säkäkorkeus noin 1,05 m
         self.V = self.V - np.array([self.V[..., 0].mean(), self.V[..., 1].mean(), self.V[0, :, 2].min()])
@@ -183,6 +184,13 @@ class Tokka:
         ka = np.array([z["V"][..., 0].mean(), z["V"][..., 1].mean(), 0]) / MITTA
         self.La = zl["laukka"][:24] / MITTA - ka
         t = o.t
+        if isinstance(laukka, dict):
+            import lauma as LA
+            self.lepo = z["V"][0] / MITTA - ka - [0, 0, z["V"][0, :, 2].min() / MITTA]
+            self.askel = LA.taulut(self.La, self.lepo)
+            for q, u in zip(self.p, LA.juokse(t, [(q["x"], q["y"], q["a"], q["k"], q["s"]) for q in self.p], **laukka)):
+                q.update(u, w=np.ones(len(t)))
+            return
         for q in self.p:
             n = len(t)
             q["X"], q["A"], q["w"], q["ph"], q["v"] = np.tile([q["x"], q["y"]], (n, 1)).astype(float), np.full(n, q["a"]), np.zeros(n), np.zeros(n), np.zeros(n)
@@ -231,7 +239,12 @@ class Tokka:
         if w > 0:
             f = (q["ph"][i] % 1) * 24
             k = int(f) % 24
-            v = v * (1 - w) + (self.La[k] + (self.La[(k + 1) % 24] - self.La[k]) * (f - int(f))) * w
+            if "kie" in q:                                                                       # lauma.py: askelen pituus vauhdista, jalat ristiin kaarteessa, kallistus sisäkaarteeseen
+                v = sum(b * (a[k] + (a[(k + 1) % 24] - a[k]) * (f - int(f))) for a, b in zip(self.askel, (1, q["g"][i] - 1, q["kie"][i])))
+                r = q["K"][i]
+                v = v @ np.array([[math.cos(r), 0, -math.sin(r)], [0, 1, 0], [math.sin(r), 0, math.cos(r)]])
+            else:
+                v = v * (1 - w) + (self.La[k] + (self.La[(k + 1) % 24] - self.La[k]) * (f - int(f))) * w
         an = q["A"][i]
         c, s = math.cos(an), math.sin(an)
         v = v * q["s"] @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
