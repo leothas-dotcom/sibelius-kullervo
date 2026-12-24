@@ -1030,14 +1030,26 @@ def pala_lumeen(ko):
     q.hide_render = q.hide_viewport = True
     ko.ta.pala.hide_viewport = True
     bpy.context.view_layer.update()
-    dg, zz = bpy.context.evaluated_depsgraph_get(), []
-    for u, w in ((0, 0), (-.05, -.18), (.05, -.18), (-.05, .18), (.05, .18)):
-        c = p + R @ np.array([u, 0, w])
-        ok, osuma, *_ = bpy.context.scene.ray_cast(dg, tuple(c + [0, 0, .45]), (0, 0, -1))
+    dg, osu = bpy.context.evaluated_depsgraph_get(), []
+    pit = R[:, 2] * [1, 1, 0]
+    pit = pit / np.linalg.norm(pit)                                                        # laudan pituus pihan suunnassa
+    lev = np.array([pit[1], -pit[0], 0])
+    for u, w in ((0, 0), (-.06, -.21), (.06, -.21), (-.06, .21), (.06, .21), (0, .12), (0, -.12)):
+        c = p + lev * u + pit * w
+        ok, osuma, *_ = bpy.context.scene.ray_cast(dg, tuple(c + [0, 0, .60]), (0, 0, -1))
         if ok:
-            zz.append(osuma[2] - (c[2] - p[2]))
-    if zz:
-        p = np.array([p[0], p[1], float(np.mean(zz)) + .006])
+            osu.append(tuple(osuma))
+            M.VIESTIT.append(f"OTE lauta: osuma {_[2].name if len(_) > 2 and _[2] else ''} z {osuma[2]:.3f}")
+    if len(osu) > 3:                                                                       # lauta pinnan suuntaisesti lumen päällä, nimi ylöspäin
+        O_ = np.array(osu)
+        a_, *_ = np.linalg.lstsq(np.column_stack([O_[:, :2] - p[:2], np.ones(len(O_))]), O_[:, 2], rcond=None)
+        yl = np.array([-a_[0], -a_[1], 1.0])
+        yl /= np.linalg.norm(yl)
+        z_ = pit - yl * (pit @ yl)
+        z_ /= np.linalg.norm(z_)
+        R = np.column_stack([np.cross(-yl, z_), -yl, z_])
+        nouse = float((O_[:, 2] - (O_[:, :2] - p[:2]) @ a_[:2] - a_[2]).max())                # ylin nyppylä kantaa lautaa
+        p = np.array([p[0], p[1], float(a_[2])]) + yl * (.013 + .5 * nouse)
     ko.ta.pala.hide_viewport = False
     q.matrix_world = Matrix([[*map(float, R[i]), float(p[i])] for i in range(3)] + [[0, 0, 0, 1]])
     q.hide_render = q.hide_viewport = False
@@ -1077,6 +1089,10 @@ def k06(o):
     a = DE.seuraa(o, h, (2.4, 3.0, 2.6), (0, 0, 1.2), 50, 1.2, (.50, .66, 1.0), "Kuutamo")
     AL.vain(o, (a,), h.osat)
     pp = ko.ta.pala_paikka()
+    mitta = pala_lumeen(ko)                                                                # lento päättyi hangen yläpuolelle: viimeiset sentit lumen pintaan asti
+    d_, P_, _r = ko.ta.lento
+    tl = float(ko.ta.murtuu) + d_ * (len(P_) - 1)
+    o.joka(lambda t, i: (setattr(mitta, "hide_render", t < tl - .03), setattr(ko.ta.pala, "hide_render", t >= tl - .03)))      # osuessaan lauta asettuu lumen pinnan mukaan
     t_ = N.valo(o.s, tuple(pp + [-.9, -1.3, 1.5]), tuple(pp), 16, .5, (.55, .70, 1.0), "Kuu nimeen")
     t_.visible_glossy = False
     DE._ei_heijastu(o)
@@ -1186,9 +1202,17 @@ def k07b(o):
     DE.nayttele(o, h, e, .35)
     h.ilmeile(o.ruudut, o.t, lambda q: {"toivo": float(1 - S_(q, t + .28, t + .66)), "kauhu": float(S_(q, t + .30, t + .76))}, raapays=False)
     HU.Huuru(o, h, vali=1.45, voima=.8)
-    a = DE.seuraa(o, h, (-1.05, 1.15, 2.20), (0, 0, 1.6), 2.3, .40, KULTA, "Ovesta")
+    a = DE.seuraa(o, h, (.62, .80, 1.98), (0, 0, 1.6), 6.0, .45, KULTA, "Ovesta")
     b = DE.seuraa(o, h, (1.6, -1.6, 2.2), (0, 0, 1.5), 34, .8, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (a, b), h.osat)
+    muut = bpy.data.collections.new("Ei muita valoja")                                      # vain nämä kaksi valoa osuvat häneen: ovensuun muut lamput paloivat kasvoihin puhki
+    for q in h.osat:
+        muut.objects.link(q)
+    for q in muut.collection_objects:
+        q.light_linking.link_state = "EXCLUDE"
+    for q in o.s.objects:
+        if q.type == "LIGHT" and q not in (a, b) and q.light_linking.receiver_collection is None:
+            q.light_linking.receiver_collection = muut
     DE._ei_heijastu(o)
     k = o.sile(h.P["head"], 1.6)
     o.kamera(lambda q, i: (np.array([-.05, .16, LAT + 1.50]), k[0] + np.array([.03, 0, .035]), 47), 2.0, lambda q, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([0, .09, .03]), keinu=.35)
@@ -1292,7 +1316,7 @@ def k10(o):
     o.joka(lambda t, i: setattr(t_.data, "energy", 16 - 13 * float(S_(t, hk, hk + 1.4))))
     DE._ei_heijastu(o)
     k = pp + np.array([.10, -1.52, .60])
-    g = pp * np.array([.45, .30, 0]) + np.array([0, 0, .06])
+    g = pp * np.array([.62, .55, 0]) + np.array([0, 0, .05])
     o.kamera(lambda t, i: (k, g, 33), 8.0, lambda t, i: pp + [0, .4, 0], keinu=.10)
 
 

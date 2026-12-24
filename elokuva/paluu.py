@@ -150,16 +150,22 @@ def p03(o):
 
 
 def p04(o):
-    """Viulut jäävät huipulle, voima valuu pois: bussin näyttö vaihtuu, SEURAAVA KALERVOLA, ja pysäytysnappi palaa punaisena. Hän katsoo taloa piirroksensa läpi."""
+    """Viulut jäävät huipulle, voima valuu pois: bussin näyttö vaihtuu, SEURAAVA ÄIJÖLÄ, ja pysäytysnappi palaa punaisena. Hän katsoo taloa piirroksensa läpi."""
     HL._yo(o, .62)
     ts = tahti(361)                                                                    # näyttö vaihtuu tahdin alussa
     HL._sijaistalo(o, 7, 30)
-    for q in o.s.objects:                                                               # huurun läpi ikkuna oli iso valopallo hänen päänsä vieressä
-        if q.name.startswith("ikkuna") and q.type == "MESH":
-            q.scale = (.55, 1, .55)
-            q.location = (7 * .45 + 1.45 * .45, 0, (-.35 + 1.65) * .45)
+    for m in __import__("bpy").data.materials:                                              # huurun läpi ikkuna oli iso valopallo hänen päänsä vieressä: himmeä kajo riittää
+        if m.name.startswith("Ikkunan valo"):
+            for q in m.node_tree.nodes:
+                if q.type == "EMISSION":
+                    for x in list(q.inputs["Strength"].links):
+                        m.node_tree.links.remove(x)
+                    q.inputs["Strength"].default_value = .35
+    for q in o.s.objects:
+        if q.type == "LIGHT" and q.name.startswith("Ikkunan kajo"):
+            q.visible_transmission = q.visible_camera = False
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "KALERVOLA") if t >= ts else ("7 KOLI", ""), sisa=.8)
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "ÄIJÖLÄ") if t >= ts else ("7 KOLI", ""), sisa=.8)
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.45)
     n = S_(o.t, ts + .9, ts + 2.0)[:, None]

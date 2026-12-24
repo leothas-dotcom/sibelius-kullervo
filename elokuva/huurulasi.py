@@ -616,7 +616,7 @@ class BussinSisus:
     Luettavaa: M(p), penkki, istuin_z, suunta (hahmon istumasuunta), lasi (Huurulasi), nappi, naytto_paikka (maailman pisteitä)."""
     LATTIA, IKKUNA_X, VALI, LASI = .35, .34, 1.50, (1.42, 1.28)
 
-    def __init__(self, o, paikka=(0, 0, -.25), suunta=0.0, puoli=1, lasi=None, stop=0.0, teksti=("SEURAAVA", "KALERVOLA"), sisa=1.0, muut_huuru=.55, x0=-3.6, x1=5.2):
+    def __init__(self, o, paikka=(0, 0, -.25), suunta=0.0, puoli=1, lasi=None, stop=0.0, teksti=("SEURAAVA", "ÄIJÖLÄ"), sisa=1.0, muut_huuru=.55, x0=-3.6, x1=5.2):
         self.o, self.M, self.puoli = o, PY._maail(paikka, suunta), puoli
         self.isa = PY._tyhja("bussin_sisus", paikka, suunta)
         self.stop, self.teksti, self.sisa = ajassa(stop), teksti if callable(teksti) else (lambda t: teksti), ajassa(sisa)
@@ -870,7 +870,7 @@ def x04(o):
     _sijaistalo(o, 7, 26)
     ts = o.t0 + .4 * (o.t1 - o.t0)
     vi = talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), talo_kulmat((.10, -.04)))
-    bus = BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "KALERVOLA") if t >= ts else ("7 KOLI", ""), sisa=.8)
+    bus = BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "ÄIJÖLÄ") if t >= ts else ("7 KOLI", ""), sisa=.8)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = istu_ikkunaan(o, h, bus, kaanny=.45)
     e.katso(PY._kohde(bus.lasi.M((.2, 2.0, -.05))), .8)
