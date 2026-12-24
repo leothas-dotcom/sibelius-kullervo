@@ -1192,7 +1192,6 @@ def y19(o):
     e.kaanna({"spine05": .30, "spine04": .45, "spine03": .65, "spine02": .85, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.1, "neck02": 1.2, "neck03": 1.25, "head": 1.35}, M.kierto_akselista(ax, .80 * (1 - n) - .05 * n))
     DE.nayttele(o, h, e, .25)
     HU.Huuru(o, h, vali=2.2, voima=1.6)
-    PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h)
     o.joka(lambda q, i: setattr(o.s.view_settings, "exposure", o.valotus + 2.6 * math.exp(-max(q - t, 0) / .45)))
     o.kamera(lambda q, i: (np.array([-1.3 - .5 * S_(q, t - .3, o.t1 + .3), -4.2 - 1.8 * S_(q, t - .3, o.t1 + .3), .95 + .75 * S_(q, t - .3, o.t1 + .3)]), np.array([2.2, 40, 3.4]), 25), None, keinu=.3)
@@ -1271,7 +1270,6 @@ def y20(o):
     e.katso(ka, .7 * S_(o.t, o.t0, o.t0 + 1.5))
     DE.nayttele(o, h, e, .2)
     HU.Huuru(o, h, vali=2.4, voima=1.3)
-    PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 380, 60)
     r = np.random.default_rng(4)
     na = nappaykset(o.t0 - .2, o.t1, .15)
@@ -1291,7 +1289,6 @@ def y20b(o):
     e.katse(keho((.1, 1.2, .0)), 1.0)
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .6, "ilo": .25 * S_(t, o.t0 + 3, o.t0 + 5)})
-    PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 340, 150)
     r = np.random.default_rng(9)
     z = float(maa(0, 0)) + .014
@@ -1332,7 +1329,6 @@ def y21(o):
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .15 + .25 * S_(t, las, las + 1.5)})
     HU.Huuru(o, h, vali=2.6, voima=1.1)
-    PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 380, 90)
     PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lasku=las, suunta_loppu=-.5, liukuu=lambda t: 1.0 if t < las - 1.2 else 0.0, paa=lambda t: (-.9 * S_(t, las + .7, las + 1.4), .1, 0.0)), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
     o.kamera(lambda t, i: (np.array([pp[0] - 3.7, pp[1] - 5.1 + .5 * S_(t, o.t0, o.t1), 1.42]), np.array([pp[0] - .75, pp[1] + 2.0, 2.05]), 30), None, keinu=.3)
@@ -1359,7 +1355,6 @@ def y22(o):
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .45 - .25 * S_(t, lah, lah + 2), "suru": .30 * S_(t, lah + .6, lah + 2.2)})
     HU.Huuru(o, h, vali=2.8, voima=1.0)
-    PY.Otsalamppu(o, h, sytytys=0.0)
     aamuvalo(o, h, 300, 110)
     f = kohti_miesta(h, o, type("P", (), dict(merkin_paa=pp))(), suunta=-.9)
     PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.9, paa=lambda t: tuple(np.array([f(o.t0 + 1)[0], f(o.t0 + 1)[1], .62 * S_(t, k2, k2 + .5)]) * (1 - S_(t, lah - .5, lah)))), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
@@ -1380,7 +1375,6 @@ def v01(o):
     e.katso(np.array([keho((-1.4, max(ra(t)[1], 9), 1.8)) for t in np.r_[o.t, o.t[-1]]])[: e.n], .75)
     DE.nayttele(o, h, e, .2, kangas=False)
     HU.Huuru(o, h, vali=2.6, voima=1.2)
-    PY.Otsalamppu(o, h, sytytys=0.0)
     PY.Bussi(o, ra, maa=maa)
     # kaukana näkyvät vain valot: ne keinuvat puolinuoteilla
     pu = [q for q in TU.puolet(2) if k1 - .2 < q < k2 + 1]

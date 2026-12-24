@@ -1296,7 +1296,7 @@ def m16(o):
     # triangeli: ilma hänen ympärillään täyttyy kiteistä, jotka välähtävät lyönneillä
     tri = TU.isot(o.t0 - .3, o.t1, .4)
     vk = lambda t: S_(t, o.t0 - .1, o.t0 + .5) * (.22 + .78 * max([w * math.exp(-max(t - q, 0) / .28) for q, w in tri if t >= q - .02] or [0]))
-    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=7000, koko=.0036, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=11.0)
+    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=15000, koko=.0040, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=19.0)
     o.kamera(kam, None, keinu=.8)
 
 
@@ -1344,7 +1344,7 @@ def m16b(o):
     # triangeli: ilma hänen ympärillään täyttyy kiteistä, jotka välähtävät lyönneillä
     tri = TU.isot(o.t0 - .3, o.t1, .4)
     vk = lambda t: S_(t, o.t0 - .1, o.t0 + .5) * (.22 + .78 * max([w * math.exp(-max(t - q, 0) / .28) for q, w in tri if t >= q - .02] or [0]))
-    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=7000, koko=.0036, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=11.0)
+    Kiteet(o, lambda t, i: [float(kam(t, i)[0][0]) + .6, float(kam(t, i)[0][1]) + 7.5, float(kam(t, i)[0][2]) + .3], (7.0, 6.0, 3.0), n=15000, koko=.0040, putoa=.22, tuuli=(-.5, -.1), valke=vk, vari=(1.0, .84, .58), teho=19.0)
     o.kamera(kam, None, keinu=.8)
 
 

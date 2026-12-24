@@ -640,7 +640,7 @@ class Lahipisara:
         if not a.hide_render:
             ve = 9.81 * x
             a.location = (self.p[0], self.p[1], self.k - 4.905 * x * x)
-            a.scale = (r, r, r + ve / 96.0)
+            a.scale = (r, r, r * 1.25 + ve / 420.0)                                       # lyhyt venymä: pisara erottuu pisarana eikä viivana
         seur = irti[j + 1] if j + 1 < len(irti) else None
         g = 0.0 if seur is None else float(S_(t, max(seur - .55, irti[j] + .08 if j >= 0 else 0), seur))
         b.hide_render = g < .05
@@ -696,7 +696,7 @@ def p14(o):
     t_ = N.valo(o.s, (-1.6, -2.6, LAT + 2.0), (TA.PIELI_X, 0, LAT + 1.1), 85, .8, (.52, .68, 1.0), "Kuu pieleen")
     t_.visible_glossy = False
     c = np.array([.33, -.10, LAT + 1.02])
-    Lahipisara(o, (.02, -1.10, 0), 2.80, LAT + 1.05, SYKE, lambda t: .8, r=.0042)       # sama syke jatkuu etualalla
+    Lahipisara(o, (-.13, -.62, 0), 2.80, LAT + 1.00, SYKE, lambda t: .7, r=.0046)       # sama syke jatkuu etualalla
     yl = lambda t: np.array([0, 0, -.13 + .66 * float(S_(t, le - .05, le + 1.25))])      # alussa silmät ja viivat, lopussa käsi tyhjällä puulla
     o.kamera(lambda t, i: (c + np.array([-.12, -1.80, .06]) + yl(t), c + np.array([-.02, 0, .03]) + yl(t), 38), 3.5, lambda t, i: np.array([TA.PIELI_X - .1, -.12, LAT + 1.0]), keinu=.15)
 
@@ -726,7 +726,7 @@ def p14b(o):
     AL.vain(o, (b,), h.osat)
     DE._ei_heijastu(o)
     a, g, f = KUISTILTA
-    Lahipisara(o, (.86, -.92, 0), 2.86, LAT + 1.36, SYKE, lambda t: 1.0 - .55 * float(S_(t, ts + 2, SYKE[-1] - 1.0)))      # hiljenee näppäysten mukana
+    Lahipisara(o, (.84, -.98, 0), 2.86, LAT + 1.36, SYKE, lambda t: 1.0 - .55 * float(S_(t, ts + 2, SYKE[-1] - 1.0)))      # hiljenee näppäysten mukana
     o.kamera(lambda t, i: (a, g, f), None, keinu=.10)
 
 
