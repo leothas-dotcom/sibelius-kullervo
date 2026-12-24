@@ -663,7 +663,7 @@ def p12(o):
     """Juoksu huipulle ja pauhu: kamera vetäytyy, ja näkyviin tulee iso musta talo, katto täynnä lunta, ja pieni mies kuistin lampun alla. Lautasella revontulet täyttävät koko taivaan, ja kamera nostaa katseensa niihin: maailma vastaa hänelle, mutta hän hakkaa ovea eikä näe. Katkossa lamppu ja taivas sammuvat."""
     la, ka = T("lautanen_4"), T("katko")
     het = sorted(set(isot(o.t0, ka) + [q for q in TU.puolet(2) if o.t0 - .2 < q < ka - .2]))
-    ko, h, e = pihalta(o, het, lambda t: (.25 + 1.6 * float(S_(t, la - .25, la + .08))) * float(1 - S_(t, ka, ka + .9)))
+    ko, h, e = pihalta(o, het, lambda t: (.25 + 2.1 * float(S_(t, la - .25, la + .08))) * float(1 - S_(t, ka, ka + .9)))
     jaljet(o, ko, None, TULOJALJET)
     a, b, f = PIHA
     a0, b0 = np.array([-1.7, -4.4, 1.75]), np.array([.1, 0, LAT + 1.5])
@@ -1165,7 +1165,7 @@ def isan_varjo(o, tulo, x=ISA[0]):
 def k07(o):
     """ELOKUVAN YDIN, yksi otos isän silmin: kamera on oviaukossa sen paikalla, jonka varjon me näemme. Kullervo seisoo selin valokaistassa. Varjo lankeaa hänen ylitseen, ja hän kääntyy. Hän tulee raput ylös kohti meitä ja nousee samalla varjosta valoon: epäusko, toivo, melkein hymy. Kolmannella huokauksella katse osuu ovenpieleen, jonka hän rikkoi, ja hymy sammuu. Hän katsoo isäänsä, pelkää omia käsiään ja lyö oven kiinni meidän edestämme. Isää ei näytetä. Revontulet täyttävät taivaan hänen takanaan; hän ei näe niitä."""
     A, (h1, h2, h3) = _takaisin()
-    ko = Koti(o, metsa=False, iskut=iskut_oveen(), murtuu="poissa", lumipeite=True, auki=paiskautuu, oven_valo=.10, lukko=lukko_loppu, kuu=.30, valotus=1.0, rev=lambda t: 1.1)
+    ko = Koti(o, metsa=False, iskut=iskut_oveen(), murtuu="poissa", lumipeite=True, auki=paiskautuu, oven_valo=.10, lukko=lukko_loppu, kuu=.30, valotus=1.0, rev=lambda t: 1.4 + .9 * float(S_(t, h1, h2 + 1)))
     o.joka(lambda q, i: [setattr(v, "hide_render", True) for v in (ko.ta.oven_lamppu, ko.ta.oven_haja)])      # valo tulee yhdestä paikasta: kaukaa eteisen perältä
     pala = pala_lumeen(ko)
     h = mies(o, 2)
@@ -1262,7 +1262,7 @@ def k08b(o):
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=.0, murtuu="poissa", kuu=.5, valotus=1.05)
     h = mies(o, 2)
     e = ovelle_polvilleen(o, h, ko, S_(o.t, h1 - .05, h1 + 1.1), h1)
-    DE.nayttele(o, h, e, (.95, .5), kangas=False)
+    DE.nayttele(o, h, e, .5, kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": 1.0, "kiinni": .8}, raapays=False)
     huokaus(o, h, h1 + .1, voima=1.2)
     ku = DE.seuraa(o, h, (1.6, -2.4, 2.4), (0, 0, 1.2), 60, 1.2, (.50, .66, 1.0), "Kuutamo")
@@ -1278,7 +1278,7 @@ def k09(o):
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.45)
     h = mies(o, 2)
     e = ovelle_polvilleen(o, h, ko, np.ones(o.n + 1), o.t0 - 9)
-    DE.nayttele(o, h, e, (.95, .45), kangas=False)
+    DE.nayttele(o, h, e, .5, kangas=False)
     a1, a2 = alukkeet("loppuhuokaus_2")
     ja = lambda t: [(-.20, float(1 - S_(t, a1 - .06, a1 + .14))), (-.03, float(1 - S_(t, a2 - .06, a2 + .14)))]
     Valojuova(o, lambda t: .75, ja)
@@ -1327,11 +1327,11 @@ def k10b(o):
     """Loppukuvio: hänen olkansa yli alas kämmenelle. Siinä on vanha avain, joka ei sovi enää mihinkään. Näppäyksellä sormet kaartuvat sen ympärille."""
     ko, h, e, av = _avainkasi(o, 2)
     W, F_ = h.P["wrist.R"], h.P["finger3-1.R"]
-    va = N.valo(o.s, (0, 0, 2), (0, 0, 1), 11, .55, (.86, .90, 1.0), "Kuu avaimessa")
+    va = N.valo(o.s, (0, 0, 2), (0, 0, 1), 10, 1.4, (.86, .90, 1.0), "Kuu avaimessa")       # iso valo: pienestä sormien varjot näyttivät lialta sormenpäissä
     va.visible_glossy = False
     kes = lambda i: (W[min(i, len(W) - 1)] + F_[min(i, len(F_) - 1)]) / 2
-    o.joka(lambda t, i: (setattr(va, "location", tuple(kes(i) + [-.75, .10, .30])), N.kohti(va, tuple(kes(i)))))
-    a = DE.seuraa(o, h, (-2.2, -1.0, 1.8), (0, 0, 1.3), 16, .45, (.74, .83, 1.0), "Kuutamo")
+    o.joka(lambda t, i: (setattr(va, "location", tuple(kes(i) + [-.45, .05, 1.0])), N.kohti(va, tuple(kes(i)))))
+    a = DE.seuraa(o, h, (-2.2, -1.0, 1.8), (0, 0, 1.3), 18, 1.4, (.74, .83, 1.0), "Kuutamo")
     AL.vain(o, (va, a), [*h.osat, *av.children])
     DE._ei_heijastu(o)
     HU.Huuru(o, h, vali=2.6, voima=1.0)

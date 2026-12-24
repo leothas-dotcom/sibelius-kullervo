@@ -549,7 +549,7 @@ class Taivaanpalo:
               ([(12, -7), (7.0, -5.6), (3.6, -4.4), (.8, -4.9), (-3.0, -6.6), (-7.5, -5.6), (-13, -6)], .80, .5, .50, .6),
               ([(-10, 1.5), (-5.2, .6), (-3.4, -1.0), (-4.2, -3.0), (-8.0, -5.0)], .55, .4, .40, .8),
               ([(9.5, .5), (4.8, -.4), (3.2, -1.8), (4.0, -3.6), (8.0, -6.0)], .55, .4, .40, .8)]
-    VIHREA, VIOLETTI, PUNA, HELMA = np.array([(.035, .92, .44), (.17, .10, .95), (.75, .08, .38), (1.0, .22, .62)], np.float32)
+    VIHREA, VIOLETTI, PUNA = np.array([(.035, .92, .44), (.17, .10, .95), (.75, .08, .38)], np.float32)
 
     def __init__(self, o, verhoja=5, teho=1.0, kajo=2.2, tahdet=1.0):
         import json
@@ -660,7 +660,7 @@ class Taivaanpalo:
             X, _ = self._verho(q, p, poimu, u, t)
             dl = np.hypot(*np.diff(X, axis=0).T)
             m = np.r_[0, np.cumsum(dl / np.maximum(np.hypot(*X[1:].T), .05) / da + 1e-4)]
-            u = np.interp(np.arange(0, m[-1], 1.0), m, u)
+            u = np.interp(np.arange(0, m[-1], .8), m, u)
             X, L = self._verho(q, p, poimu, u, t)
             dX = np.gradient(X, axis=0)
             pit = np.hypot(*dX.T)
@@ -674,7 +674,7 @@ class Taivaanpalo:
             ma, ko = g * (1 - .62 * elo * (1 - sade)), pituus * g * (.24 + .30 * elo + 1.0 * elo * (sade - .3))
             le = .030 + .05 * (1 - elo)
             lahi = np.hypot(*X.T) < 1.6
-            for v, k in ((~lahi, 11), (lahi, 25)):
+            for v, k in ((~lahi, 13), (lahi, 31)):
                 if not v.any():
                     continue
                 c = ((np.arange(k)[None] + np.arange(len(L))[v][:, None] * .618034 % 1) / k - .5) * 4.6          # verhon paksuus: rivit limittäin, ettei synny raitoja
@@ -712,17 +712,16 @@ class Taivaanpalo:
         ds = (self.S1 - self.S0) / NS
         # korkeusprofiilit h^-a: juokseva summa ylhäältä alas; kahden erotus nousee vähitellen (väri vaihtuu korkeuden mukana, ei rajana)
         ra = lambda a: math.exp(-(a - 1) * ds)
-        k = np.array([ra(6.0), ra(3.3), ra(2.6), ra(5.2), ra(1.9), ra(4.2), ra(26.0)], np.float32)
-        e = [np.zeros(NA, np.float32) for _ in k]
+        k = np.array([ra(6.0), ra(3.3), ra(2.6), ra(5.2), ra(1.9), ra(4.2)], np.float32)
+        e, G = np.zeros((6, NA), np.float32), np.stack([ma, ko], 1)[:, [0, 1, 1, 1, 1, 1]]
+        sav = np.array([1.0 * self.VIHREA, .26 * self.VIHREA, .60 * self.VIOLETTI, -.60 * self.VIOLETTI, .11 * self.PUNA, -.11 * self.PUNA], np.float32)
         ul = np.empty((NS, NA, 3), np.float32)
         s = self.S0 + (np.arange(NS) + .5) * ds
         ilma = ds * np.sqrt(1 + np.exp(2 * s)) * np.exp(-.055 * np.exp(s))                          # matka verhon läpi ja ilman himmennys horisontissa
         for j in range(NS - 1, -1, -1):
-            for x, (f, kk) in enumerate(zip((ma, ko, ko, ko, ko, ko, ma), k)):
-                e[x] *= kk
-                e[x] += f[j]
-            v, vi, pu = 1.0 * e[0] + .26 * e[1], .60 * (e[2] - e[3]), .11 * (e[4] - e[5])
-            ul[j] = (v[:, None] * self.VIHREA + vi[:, None] * self.VIOLETTI + pu[:, None] * self.PUNA) * ilma[j]
+            e *= k[:, None]
+            e += G[j]
+            ul[j] = (e.T @ sav) * ilma[j]
         # hajahehku: sama valo pehmeänä verhojen ympärillä
         q = 16
         pi = ul.reshape(NS // q, q, NA // q, q, 3).mean((1, 3))

@@ -1051,12 +1051,12 @@ def y17(o):
     het = [tahti(q) for q in LAHESTYY]
     e = tiella(o, h, maa, .35, -.6, TU.puolet(), pituus=.42, kumara=.42)
     ax = np.tile(M.Ry(np.array(PI)) @ np.array([1.0, 0, 0]), (e.n, 1))
-    isk = sum(np.exp(-np.clip(o.t - t, 0, None) / .6) * S_(o.t, t - .05, t + .25) * (.5 + .1 * j) for j, t in enumerate(het + [tl]))
+    isk = sum(np.exp(-np.clip(o.t - t, 0, None) / .6) * S_(o.t, t - .22, t + .05) * (.5 + .1 * j) for j, t in enumerate(het + [tl]))
     e.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .9, "neck02": .9, "neck03": .9, "head": .8}, M.kierto_akselista(ax, .14 * isk))
     DE.nayttele(o, h, e, 1.0)
     ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=4500, aito=True, alas=-22)
     ol.valo.data.volume_factor = ol.haja.data.volume_factor = .08
-    raja = lambda t: float(np.interp(t, np.ravel([[q - .05, q + .25] for q in [*het, tl]]), np.ravel([[a, b] for a, b in zip((230, 165, 125, 85, 45, 24), (165, 125, 85, 45, 24, 2))])))
+    raja = lambda t: float(np.interp(t, np.ravel([[q - .22, q + .05] for q in [*het, tl]]), np.ravel([[a, b] for a, b in zip((230, 165, 125, 85, 45, 24), (165, 125, 85, 45, 24, 2))])))
     v.valaise(otsavalo(o, h), teho=22)
 
     def katoaa(t, i):                                                                  # heijastin näkyy vain myrskyn rajaan asti
@@ -1076,10 +1076,10 @@ def y17(o):
         c = k[min(i, len(k) - 1)]
         a = S_(t, o.t0 - .3, tl)
         return np.array([-1.15 + .3 * a, c[1] - 3.3 + .9 * a, 1.72]), np.array([.25, c[1] + 20, 1.35]), 30
-    vo = lambda t: .40 + .60 * sum(float(S_(t, q - .05, q + .3)) for q in het) / len(het)
+    vo = lambda t: .40 + .60 * sum(float(S_(t, q - .22, q + .08)) for q in het) / len(het)
     Y.Lumiverho(o, maa, kam, (-2.2, -12.0, -.5), vo, 1.0)
     ol.lumeen(Ajolumi(o, maa, kam, (-2.6, -13.0, -1.0), vo, n=44000, ala=(18, 18, 7)))
-    harmaa(o, kam, lambda t: .96 * float(S_(t, tl - .10, tl + .45)))
+    harmaa(o, kam, lambda t: .96 * float(S_(t, tl - .30, tl + .10)))
     o.kamera(kam, None, keinu=1.7)
 
 
