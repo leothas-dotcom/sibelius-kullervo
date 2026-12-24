@@ -1,4 +1,5 @@
 """Kartta: korkeuskäyrät näkyvät vain saumoissa, joissa musiikkikin siirtyy paikasta toiseen (docs/VISIO.md, Kartan sääntö). Hän on kartalla yksi valopiste, jonka perään piirtyy reitti."""
+import contextlib
 import functools
 import heapq
 import math
@@ -167,7 +168,7 @@ HELMET = [tahti(n + j / 8) for n in range(53, 65) for j in range(8)]            
 
 class Kartta:
     """Pysyvä maasto korkeuskäyrinä. Muoto ei muutu koskaan: vain valo elää. Säädöt: teho, etela ja pohjoinen (Kolin ja tunturin oma kirkkaus), kantama (m)."""
-    def __init__(self, o):
+    def __init__(self, o, valit=(20.0, 100.0, 5.0), lahi=(2600, 900), kantama=5200):
         x, y, zz = maailma()
         X, Y = np.meshgrid(x, y, indexing="ij")
         n, k = zz.shape
@@ -185,8 +186,8 @@ class Kartta:
             q = s.m("MULTIPLY", s.m("SUBTRACT", .5, q), vali)
             le = s.m("MULTIPLY", s.m("MULTIPLY", d, .00075 * pak), s.m("ADD", ti, .015))
             return s.m("SUBTRACT", 1, s.ala(s.m("DIVIDE", q, le), .6, 1.5))
-        e = s.m("MAXIMUM", s.m("MULTIPLY", kayra(20.0, 1.0), .45), kayra(100.0, 1.7))
-        e = s.m("MAXIMUM", e, s.m("MULTIPLY", s.m("MULTIPLY", kayra(5.0, .8), .16), s.ala(d, 2600, 900)))      # lähellä myös viiden metrin käyrät
+        e = s.m("MAXIMUM", s.m("MULTIPLY", kayra(valit[0], 1.0), .45), kayra(valit[1], 1.7))
+        e = s.m("MAXIMUM", e, s.m("MULTIPLY", s.m("MULTIPLY", kayra(valit[2], .8), .16), s.ala(d, *lahi)))      # lähellä myös viiden metrin käyrät
         e = s.m("MULTIPLY", e, s.ala(z, 2.0, 5.0))                                          # tasainen maa ei täplity
         k_ = s.n("ShaderNodeSeparateXYZ", {"Vector": P})
 
@@ -196,10 +197,10 @@ class Kartta:
         ra, rb = ruutu(250.0, .9)
         pa, pb = ruutu(250.0, 2.6)
         e = s.m("MAXIMUM", e, s.m("ADD", s.m("MULTIPLY", s.m("MAXIMUM", ra, rb), .055), s.m("MULTIPLY", s.m("MULTIPLY", pa, pb), .5)))       # kartan ruudukko: tyhjäkin maa on koneelle paikka
-        e = s.m("MULTIPLY", e, s.m("EXPONENT", s.m("DIVIDE", d, s.m("MULTIPLY", s.arvo("kantama", 5200), -1))))
+        e = s.m("MULTIPLY", e, s.m("EXPONENT", s.m("DIVIDE", d, s.m("MULTIPLY", s.arvo("kantama", kantama), -1))))
         po = s.ala(k_.outputs[0], 2800, 5600)
         e = s.m("MULTIPLY", e, s.m("ADD", s.m("MULTIPLY", s.arvo("pohjoinen", 1), po), s.m("MULTIPLY", s.arvo("etela", 1), s.m("SUBTRACT", 1, po))))
-        v = s.vari(s.ala(z, 10, 420), (.05, .42, .62), (1.0, .62, .22))
+        v = s.vari(s.ala(z, valit[0] / 2, valit[0] * 21), (.05, .42, .62), (1.0, .62, .22))
         s.t.links.new(s.n("ShaderNodeEmission", {"Color": v, "Strength": s.m("MULTIPLY", e, s.arvo("teho", 2.0))}).outputs[0], ul.inputs[0])
         self.m = m
         self.ob = Q.verkko("kartta", np.stack([X, Y, zz], -1).reshape(-1, 3), F, m, silea=True)
@@ -247,6 +248,18 @@ class Reitti:
             ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
             ob.data.attributes["koko"].data.foreach_set("value", kk.astype(np.float32))
             ob.data.update(); ob.update_tag()
+
+
+@contextlib.contextmanager
+def toinen_maa(maa, reitti):
+    """Sama kartta toisesta paikasta otoksen rakentamisen ajaksi: maa = (x, y, z), reitti = pisteet 2 m:n välein."""
+    global maailma, tie
+    a, b = maailma, tie
+    maailma, tie = (lambda: maa), (lambda: reitti)
+    try:
+        yield
+    finally:
+        maailma, tie = a, b
 
 
 def paikka(s):

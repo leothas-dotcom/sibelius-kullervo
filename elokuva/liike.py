@@ -426,3 +426,35 @@ if __name__ == "__main__":
         d = np.diff([x for x, _ in a])
         b = K.lue_bvh(f)
         print(f, "kesto %.1f" % (len(b["R"]) / 120), "askelia", len(a), "väli mediaani %.2f" % (np.median(d) if len(d) else 0), "vuoro", "".join(p for _, p in a)[:30])
+
+
+def polvistu(e, su, tR, tL, t, askel=None, istuu=0.0):
+    """Polvilleen niin kuin raskaasti kaatuva ihminen: oikea polvi maahan painolla tR(n), vasen painolla tL(n), kumpikin 0..1. askel (n) = vasen jalka astuu ensin eteen. istuu (n) = paino valuu kantapäille.
+    Nilkat ovat maassa koko ajan, polvi osuu maahan lantion alle. Kutsutaan seisovalle asennolle ennen vaatteita."""
+    n = e.n
+    F, S = Ry(np.array(su)) @ np.array([0, 0, 1.0]), Ry(np.array(su)) @ np.array([1.0, 0, 0])
+    Y = np.array([0, 1.0, 0])
+    askel, tR, tL, istuu = (np.broadcast_to(np.asarray(x, float), (n,)) for x in (tR if askel is None else askel, tR, tL, istuu))
+    P = e.P()
+    aR, aL = P["foot.R"].copy(), P["foot.L"].copy()
+    lon = (P["upperleg01.L"] + P["upperleg01.R"]) / 2
+    l1, l2 = (float(np.linalg.norm(P[a][0] - P[b][0])) for a, b in (("upperleg01.R", "lowerleg01.R"), ("lowerleg01.R", "foot.R")))
+    lat = np.minimum(aR[:, 1], aL[:, 1])                                                    # nilkan korkeus seistessä
+    polvi = lat - .02                                                                       # polvinivelen korkeus, kun polvi on maassa
+    kaar = lambda w: np.sin(np.pi * np.clip(w, 0, 1))
+    u = np.maximum(tR, tL)
+    ede = (aR - lon) @ F                                                                    # oikea nilkka lantioon nähden kulkusuunnassa
+    maali_e, maali_y = ede + l2 * .97, polvi + l1 * .985
+    d = F[None] * ((.20 * askel * (1 - u) + u * (maali_e - .22 * istuu * l1))[:, None]) + Y[None] * ((-.05 * askel * (1 - u) + u * (maali_y - lon[:, 1] - .30 * istuu * l1))[:, None])
+    e.L = e.L + d
+    eteen = np.broadcast_to(F, (n, 3))
+    RL = aR + ((aL - aR) @ S)[:, None] * S[None]                                             # vasen polvistuneena: oikean vieressä
+    edessa = aL + F[None] * (.52 * askel)[:, None] + Y[None] * (.10 * kaar(askel))[:, None]
+    kohde = {"R": aR + Y[None] * (.035 * tR)[:, None], "L": edessa * (1 - tL)[:, None] + (RL + Y * .035) * tL[:, None] + Y[None] * (.06 * kaar(tL))[:, None]}
+    for p, w in (("R", tR), ("L", tL)):
+        e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], kohde[p], np.ones(n), eteen - Y[None] * .25 * w[:, None])
+        R = kierto_akselista(np.tile(S, (n, 1)), 1.05 * w)                                    # kantapää nousee, varpaat jäävät maahan
+        luut = [l for l in e.G if l == f"foot.{p}"]
+        e.kaanna({l: 1.0 for l in luut}, R)
+        e.kaanna({l: .35 for l in e.G if l.startswith("toe") and l.endswith(p)}, R)
+    return e

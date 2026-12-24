@@ -13,8 +13,10 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                                       # koko elokuva samassa 2:1-kuvassa
 # aikajana: jaksot järjestyksessä; jokaisella kansiot parhaasta huonoimpaan
-JAKSOT = [("alku", ["alku_filmi", "alku5v"]), ("metsa", ["aalto2_filmi", "aalto2b_filmi"]), ("tuisku", ["aalto3_filmi", "kuvat_filmi/tuisku"]), ("paluu", ["aalto4_filmi", "kuvat_filmi/paluu"]), ("demo", ["demo_filmi", "demo3"]), ("loppu", ["loppu_filmi", "kuvat_filmi/loppu"])]
-KARKEA = {"aalto2b_filmi"}
+JAKSOT = [("alku", ["alku6_filmi"]), ("metsa", ["metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi", "kuvat_filmi/harju"]),
+          ("paluu", ["paluu_filmi", "paluu_luonnos_filmi", "kuvat_filmi/paluu"]), ("koti", ["koti_filmi", "koti_luonnos_filmi", "kuvat_filmi/koti"])]
+KARKEA = {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
+UUSITTU = {"aalto2_filmi": {"s01", "s02", "m01", "m02", "m06", "m09", "m09b", "m09c", "m14", "m16", "m16a", "m16b", "m17", "m20"}, "aalto2b_filmi": {"m16", "m14"}}     # vanhat ruudut, joita ei enää käytetä
 
 
 def lista(ka):
@@ -41,6 +43,8 @@ def janat():
 def ruudut(k, n):
     """{ruudun numero: tiedosto}; pysäytyskuville numero on niiden kohta otoksessa."""
     D = E / k
+    if n in UUSITTU.get(k, ()):
+        return {}
     if k.startswith("kuvat"):
         return {int(f.stem.rsplit("_", 1)[1]) / 100: f for f in D.glob(f"osa*/{n}_*.jpg")}
     return {int(f.stem): f for f in (D / n).glob("[0-9]*.jpg")} if (D / n).exists() else {}

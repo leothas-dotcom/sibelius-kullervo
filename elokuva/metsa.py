@@ -1238,6 +1238,7 @@ def m14(o):
         a, b = S_(t, o.t0 - .5, t1 + 1.6), S_(t, t2 - 1.0, o.t1 + .6)
         return np.array([1.3 - 1.5 * a, -4.2 - 4.0 * a + 2.2 * b, 1.5 + 2.9 * a - 1.3 * b]), np.array([-.2 - .4 * a, 60, 1.0 - 4.4 * a + .4 * b]), 24
     pyry(o, maa, kam, (-13.0, -5.0, -.4), verho=2.3, n=90000)
+    o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus + .85 * float(S_(t, t2 + .6, o.t1))))      # lopussa kaikki on melkein valkoista
     o.kamera(kam, None, keinu=.5)
 
 
