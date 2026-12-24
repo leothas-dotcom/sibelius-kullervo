@@ -52,7 +52,7 @@ def _kulku(P, n=140, pyor=.004):
     return Y, s[-1]
 
 
-def talo_viivat(hetket, kulmat=None, kasi=1.0, lev=LEVEYS, siemen=3):
+def talo_viivat(hetket, kulmat=None, kasi=1.0, lev=LEVEYS, siemen=3, vain=None):
     """Talo sormella piirrettynä. hetket: [(alku, loppu), ...] tai nousevat hetket (n + 1 kpl); yhdeksän viivaa jaetaan niille järjestyksessä pituuden mukaan.
     kulmat: talo_kulmat() tai sovita(...). kasi: käden vapina 0..1 (oikeaan taloon sovitettaessa noin .4). Palauttaa viivalistan Huurulasille ja sormelle."""
     k = kulmat or talo_kulmat()
@@ -61,6 +61,7 @@ def talo_viivat(hetket, kulmat=None, kasi=1.0, lev=LEVEYS, siemen=3):
         savu = sovita(k)["savu"]
     V = [("maaviiva", ["maa_v", "maa_o"]), ("vasen", ["seina_vy", "seina_va"]), ("oikea", ["seina_oy", "seina_oa"]), ("katto", ["raystas_v", "harja", "raystas_o"]), ("ovi", ["ovi_va", "ovi_vy", "ovi_oy", "ovi_oa"]),
          ("ikkuna", ["ikkuna_vy", "ikkuna_va", "ikkuna_oa", "ikkuna_oy", "ikkuna_vy"]), ("risti", None), ("piippu", ["piippu_va", "piippu_vy", "piippu_oy", "piippu_oa"]), ("savu", None)]
+    V = [q for q in V if vain is None or q[0] in vain]                                    # vain = vain nämä viivat: rauhallinen käsi ehtii piirtää vain muutaman
     r = np.random.default_rng(siemen)
     mitta = np.linalg.norm(k["maa_o"] - k["maa_v"]) / .30
     out = []

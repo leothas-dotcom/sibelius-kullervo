@@ -539,6 +539,7 @@ def seisoo(o, h, maa, suunta, paikka=(0, 0), a=.8, nop=.4, rauha=.5, syv=None):
     """Hän seisoo hangessa: jalat ovat painuneet lumeen. Jäällä ja tiellä ei painuta."""
     syv = (.20 if getattr(maa, "uppo", 0) else 0.0) if syv is None else syv
     e = TU.maahan(M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * nop)], o.t, suunta=suunta, paikka=(paikka[0], -paikka[1]), rauha=rauha), maa, vara=syv)
+    e.rennot(suunta)
     if getattr(o, "hanki", None) and syv > .05:
         o.hanki.lisaa(HK.kengat(h, e, len(o.t)))
     return e

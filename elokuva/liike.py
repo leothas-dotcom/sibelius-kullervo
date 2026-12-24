@@ -220,7 +220,7 @@ class Esitys:
                 ulos[s, o + 1] = q
         return f0, n0, ulos
 
-    def ote(self, p, laji, kohta, normaali=(0, 0, 1.0), etaisyys=0.0, w=1.0, kourat=None, kallistus=0.0, kierto=0.0, lepo=None):
+    def ote(self, p, laji, kohta, normaali=(0, 0, 1.0), etaisyys=0.0, w=1.0, kourat=None, kallistus=0.0, kierto=0.0, kyynar=None, sormet=None):
         """Käsi pinnalle niin kuin ihminen sen vie. laji: 'rystyt' = koputus etu- ja keskisormen rystysillä, 'syrja' = nyrkin pikkusormen puoli (hakkaaminen), 'kammen' = kämmen litteänä, 'sormet' = sormenpäät.
         kohta (n, 3) pinnalla ja normaali pinnasta ihmiseen päin (kehon akseleissa), etaisyys(n) irti pinnasta. kallistus(n) = käsi taakse vedossa (asteina), kierto = käden kierto pinnan tasossa (astetta, + = peukalon puolelle).
         Kosketuskohta lasketaan sormien nivelistä, ja kyynärpää etsitään: ranne lähes suorana, kyynärpää alhaalla ja kyljen vieressä. Palauttaa ranteen taivutuksen asteina joka ruudulle."""
@@ -231,7 +231,7 @@ class Esitys:
         w = np.broadcast_to(np.asarray(w, float), (n,)).copy()
         ka = np.radians(np.broadcast_to(np.asarray(kallistus, float), (n,)))[:, None]
         D, Y = -N_, np.array([0, 1.0, 0])
-        oik = np.cross(D, Y)
+        oik = np.cross(D, Y if sormet is None else np.asarray(sormet, float))                 # sormet = sormien suunta pinnan tasossa: lattialla on annettava, seinällä ylös
         oik /= np.linalg.norm(oik)
         ylos = np.cross(oik, D)
         sis = -oik if p == "R" else oik                                                     # kehon keskiviivaa kohti
@@ -265,7 +265,8 @@ class Esitys:
         A0 = np.stack([f0, n0, np.cross(f0, n0)], 1)
         Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ A0.T
         ranne = koh + N_ * (d + paksu)[:, None] - np.einsum("nij,j->ni", Rk, c)
-        return self._asento(p, laji, ranne, f, Rk, w, taso=(koh, N_))
+        napa = None if kyynar is None else np.broadcast_to(np.asarray(kyynar, float), (n, 3))       # kyynär = kyynärpään suunta olasta, kun kuva vaatii sen näkyviin
+        return self._asento(p, laji, ranne, f, Rk, w, taso=(koh, N_), napa=napa)
 
     def kammenelle(self, p, suunta, w=1.0, korkeus=-.30, eteen=.30, sisaan=.10, kaanto=35.0, kallista=14.0):
         """Hän katsoo jotain kämmenellään: kyynärpää kyljessä, kyynärvarsi eteen ja vähän ylös, kämmen ylöspäin rinnan alapuolella keskellä kehoa. suunta(n) = mihin hän on kasvot päin; korkeus ja eteen mitataan hartioiden keskikohdasta."""
@@ -372,10 +373,37 @@ class Esitys:
         yli = np.maximum(0, ra - np.radians(60)) * (1 - np.clip((w - .9) / .1, 0, 1))
         self.G[l] = kierto_akselista(np.cross(v, kv), yli) @ G
 
-    def _asento(self, p, laji, ranne, f, Rk, w, taso=None):
-        """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan. taso = (piste, normaali): pinta, jonka läpi kyynärpää ei saa mennä."""
+    def rennot(self, suunta, heilu=0.0, w=1.0, koukku=13.0, puolet="LR"):
+        """Vapaat kädet niin kuin ne oikeasti roikkuvat: olkavarsi alas, kyynärpää vähän koukussa, kämmen reittä kohti. heilu = {puoli: kulma(n) eteen (rad)}, kävellessä vastakkaisen jalan mukaan. Tallenteen kädet jäivät koukkuun vartalon eteen."""
         n, Y = self.n, np.array([0, 1.0, 0])
-        self._merkitse(p, w)
+        a = np.broadcast_to(np.asarray(suunta, float), (n,))
+        w = np.broadcast_to(np.asarray(w, float), (n,)).copy()
+        ete, siv = np.stack([np.sin(a), 0 * a, np.cos(a)], 1), np.stack([np.cos(a), 0 * a, -np.sin(a)], 1)
+        for p in puolet:
+            h = np.broadcast_to(np.asarray(heilu.get(p, 0.0) if isinstance(heilu, dict) else heilu, float), (n,))
+            ulk = siv * (1 if p == "L" else -1)
+            P = self.P()
+            A, B, C_ = (P[f"{l}.{p}"] for l in ("upperarm01", "lowerarm01", "wrist"))
+            l1, l2 = np.linalg.norm(B - A, axis=1), np.linalg.norm(C_ - B, axis=1)
+            suuntaan = lambda k, o: (-Y * (np.cos(k) * np.cos(o))[:, None] + ete * np.sin(k)[:, None] + ulk * np.sin(o)[:, None])
+            k1, k2 = h - .02, h * 1.15 + np.radians(koukku) + .35 * np.maximum(h, 0)
+            o1, o2 = np.full(n, np.radians(10.0)), np.full(n, np.radians(1.5))
+            u, v = (q / np.linalg.norm(q, axis=1, keepdims=True) for q in (suuntaan(k1, o1), suuntaan(k2, o2)))
+            f = suuntaan(k2 + .10, o2 - .06)
+            f = f / np.linalg.norm(f, axis=1, keepdims=True)
+            nn = -ulk * np.cos(np.radians(24)) - ete * np.sin(np.radians(24))
+            nn = nn - f * (nn * f).sum(1, keepdims=True)
+            nn = nn / np.linalg.norm(nn, axis=1, keepdims=True)
+            f0, n0, _ = self._kasi_mitat(p, .45)
+            Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ np.stack([f0, n0, np.cross(f0, n0)], 1).T
+            self._asento(p, "rento", A + u * l1[:, None] + v * l2[:, None], f, Rk, w, napa=u * l1[:, None])
+        return self
+
+    def _asento(self, p, laji, ranne, f, Rk, w, taso=None, napa=None):
+        """Ranne paikkaan, käsi asentoon Rk (sormet suuntaan f) ja kyynärpää luonnolliseen kohtaan. taso = (piste, normaali): pinta, jonka läpi kyynärpää ei saa mennä. napa = kyynärpään suunta olasta, jos se tiedetään."""
+        n, Y = self.n, np.array([0, 1.0, 0])
+        if laji != "rento":
+            self._merkitse(p, w)
         self._hartia(p, ranne, w)
         # kyynärpää: kierretään olka-ranne-akselin ympäri ja valitaan luonnollisin asento
         P = self.P()
@@ -408,7 +436,11 @@ class Esitys:
         hinta = gauss(hinta, 3.0) if n > 8 else hinta
         k = np.degrees(fi)[hinta.argmin(1)]
         k = np.radians(gauss(k, 3.0) if n > 8 else k)[:, None]
-        napa = np.cos(k) * e1 + np.sin(k) * e2
+        if napa is None:
+            napa = np.cos(k) * e1 + np.sin(k) * e2
+        else:
+            napa = napa - u * (napa * u).sum(1, keepdims=True)
+            napa = napa / (np.linalg.norm(napa, axis=1, keepdims=True) + 1e-9)
         ketju = (f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [])
         self._kaksi(*ketju, ranne, w, napa, tasan=True)
         self._sarana(p, w)

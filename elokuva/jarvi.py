@@ -470,7 +470,11 @@ def taivas(koitto=((.90, .26, .07), .10), yo=YO, teho=1.0, tahdet=1.0):
 
 class Revontulet:
     """Verhot Kolin yllä. Jokainen säde on oma sävelensä: matalat etelässä (vasemmalla), korkeat pohjoisessa; kirkkaus = sävelen voima äänitteessä juuri nyt."""
-    def __init__(self, o, verhoja=5, teho=1.0):
+    def __new__(cls, o, verhoja=5, teho=1.0, taivas=False, **k):
+        """taivas=True: uusi ilme, koko taivas ja valo maisemaan (Taivaanpalo). Oletus on vanha, koska alun kuvat on hyväksytty sillä."""
+        return Taivaanpalo(o, verhoja, teho, **k) if taivas else super().__new__(cls)
+
+    def __init__(self, o, verhoja=5, teho=1.0, taivas=False):
         self.S = np.load(D / "spektri.npy", mmap_mode="r")
         self.o, self.v = o, []
         m, s, ul = uusi("Revontuli")
@@ -521,3 +525,232 @@ class Revontulet:
     def saada(self, **k):
         for n, x in k.items():
             self.m.node_tree.nodes[n].outputs[0].default_value = float(x)
+
+
+def _elo(x, t, siemen, _taulu={}):
+    """Pehmeä kohina 0..1, joka elää ajassa: sama hetki antaa aina saman kuvan, joten rinnakkaiset Blenderit sopivat yhteen."""
+    T_ = _taulu.setdefault(siemen, np.random.default_rng(900 + siemen).random((256, 256), np.float32))
+    i, j = np.floor(x).astype(np.int64), int(math.floor(t))
+    a, b = (x - i).astype(np.float32), t - j
+    a, b = a * a * (3 - 2 * a), b * b * (3 - 2 * b)
+    r = T_[j % 256] * (1 - b) + T_[(j + 1) % 256] * b
+    return r[i % 256] * (1 - a) + r[(i + 1) % 256] * a
+
+
+class Taivaanpalo:
+    """Koko taivaan revontulet maailman valona: näkyvät joka suuntaan, peilaavat jäästä ja valaisevat lumen ilman omaa lamppua.
+    Verhot ovat ohuita levyjä, joiden jalanjälki on kartalla (yksikkö 100 km, katsoja origossa, x oikealle, y eteen), ja jokainen katseen suunta summaa valon oikeasti ilman läpi. Siksi poimun reuna kirkastuu,
+    säteet yhtyvät katsojan yllä koronaksi ja verho kapenee horisonttiin itsestään. Kartta on napakoordinaateissa (suunta, ln etäisyys): silloin korkeussumma on pelkkä juokseva summa eikä maksa mitään."""
+    NA, NS, S0, S1 = 3072, 720, -3.2, 2.93
+    KALLISTUS = (.05, -.20)                                                            # säteet kaatuvat magneettikentän mukaan
+    # polku kartalla, voima, keskikohdan paikka polulla (iskun aalto lähtee siitä), poimujen koko, säteiden pituus
+    VERHOT = [([(10, 7.5), (5.6, 4.9), (3.1, 3.6), (1.3, 2.9), (-.4, 2.7), (-1.7, 1.9), (-.8, .6), (.5, -.6), (.3, -2.4), (-1.6, -4.0), (-1.0, -6.2), (3.0, -10)], 1.0, .27, .50, 1.0),
+              ([(-13, 5), (-7.5, 7), (-3.5, 5.4), (0, 6.6), (3.4, 8.4), (6.0, 6.8), (9.5, 6.4), (13, 3)], .70, .5, .50, .35),
+              ([(12, -7), (7.0, -5.6), (3.6, -4.4), (.8, -4.9), (-3.0, -6.6), (-7.5, -5.6), (-13, -6)], .80, .5, .50, .6),
+              ([(-10, 1.5), (-5.2, .6), (-3.4, -1.0), (-4.2, -3.0), (-8.0, -5.0)], .55, .4, .40, .8),
+              ([(9.5, .5), (4.8, -.4), (3.2, -1.8), (4.0, -3.6), (8.0, -6.0)], .55, .4, .40, .8)]
+    VIHREA, VIOLETTI, PUNA, HELMA = np.array([(.035, .92, .44), (.17, .10, .95), (.75, .08, .38), (1.0, .22, .62)], np.float32)
+
+    def __init__(self, o, verhoja=5, teho=1.0, kajo=2.2, tahdet=1.0):
+        import json
+        from otos import ISOT
+        self.S = np.load(D / "spektri.npy", mmap_mode="r")
+        f = K.JUURI / "annotations" / "fraasi_kullervo1.json"
+        self.kaaret = np.array(json.load(open(f, encoding="utf8"))["kaaret"], float)
+        self.isot, self.verhot = ISOT, [(np.array(p, float), *q) for p, *q in self.VERHOT[:verhoja]]
+        self.t, self.tehty = None, None
+        self.im = bpy.data.images.new("Revontulikartta", self.NA, self.NS, float_buffer=True, alpha=False)
+        self.im.colorspace_settings.name = "Non-Color"
+        self.px = np.ones((self.NS, self.NA, 4), np.float32)
+        self._solmut(teho, kajo, tahdet)
+
+    def _solmut(self, teho, kajo, tahdet):
+        w = bpy.context.scene.world
+        s = S(w.node_tree)
+        ul = next(n for n in w.node_tree.nodes if n.type == "OUTPUT_WORLD")
+        vanha = ul.inputs[0].links[0].from_socket
+        d = s.n("ShaderNodeTexCoord", ulos="Generated")
+        k = s.n("ShaderNodeSeparateXYZ", {"Vector": d})
+        z = s.m("MAXIMUM", k.outputs[2], .012)
+        x, y = (s.m("SUBTRACT", s.m("DIVIDE", k.outputs[i], z), self.KALLISTUS[i]) for i in (0, 1))
+        r = s.m("SQRT", s.m("ADD", s.m("MULTIPLY", x, x), s.m("MULTIPLY", y, y)))
+        uv = s.n("ShaderNodeCombineXYZ", {"X": s.m("ADD", s.m("DIVIDE", s.m("ARCTAN2", x, y), 2 * math.pi), .5), "Y": s.m("DIVIDE", s.m("SUBTRACT", s.m("LOGARITHM", r, math.e), self.S0), self.S1 - self.S0)})
+        # suunta kiertää ympäri, etäisyys ei: y pidetään kartan sisällä, ettei zeniitti vuoda horisonttiin
+        q = s.n("ShaderNodeSeparateXYZ", {"Vector": uv})
+        uv = s.n("ShaderNodeCombineXYZ", {"X": q.outputs[0], "Y": s.m("MINIMUM", s.m("MAXIMUM", q.outputs[1], .001), .999)})
+        c = s.n("ShaderNodeTexImage", {"Vector": uv}, "Color", image=self.im, extension="REPEAT", interpolation="Linear")
+        te, vi, vo = s.arvo("revontuli_teho", teho), s.arvo("revontuli_vihrea", 0), s.arvo("revontuli_viha", 0)
+        lu = s.v("DOT_PRODUCT", c, (.35, .55, .35))
+        c = s.vari(vi, c, s.v("SCALE", (.12, 1.0, .32), sk=lu))
+        c = s.vari(vo, c, s.v("SCALE", s.vari(s.ala(k.outputs[2], .1, .6), (1.0, .20, .03), (.60, .02, .04)), sk=s.m("MULTIPLY", lu, 1.3)))
+        c = s.v("SCALE", c, sk=s.m("MULTIPLY", te, s.ala(k.outputs[2], .015, .13)))
+        c = s.v("SCALE", c, sk=s.m("DIVIDE", 1, s.m("ADD", 1, s.m("MULTIPLY", s.v("DOT_PRODUCT", c, (.35, .55, .35)), .80))))      # pehmeä yläraja: kirkkainkin poimu säilyttää värinsä
+        # tähdet: harvat ja pienet; verhon alla ne hukkuvat valoon niin kuin oikeasti
+        for sc, sa, vo_ in ((75, .030, 3.2), (170, .050, 1.1)):
+            n = s.n("ShaderNodeTexVoronoi", {"Vector": d, "Scale": sc}, None, feature="F1")
+            kir = s.m("POWER", s.n("ShaderNodeSeparateColor", {"Color": n.outputs["Color"]}, "Red"), 5)
+            c = s.v("ADD", c, s.v("SCALE", (.80, .90, 1.0), sk=s.m("MULTIPLY", s.m("MULTIPLY", s.m("SUBTRACT", 1, s.ala(n.outputs["Distance"], 0, sa)), s.ala(k.outputs[2], .06, .35)), s.m("MULTIPLY", kir, vo_ * tahdet))))
+        # taivaanrannan usva hohtaa samaa vihreää
+        c = s.v("ADD", c, s.v("SCALE", (.012, .26, .24), sk=s.m("MULTIPLY", s.m("MULTIPLY", s.m("SUBTRACT", te, s.m("MULTIPLY", s.m("MULTIPLY", te, te), .10)), .045), s.m("EXPONENT", s.m("MULTIPLY", s.m("MAXIMUM", k.outputs[2], 0), -7.0)))))
+        lp = s.n("ShaderNodeLightPath")
+        nak = s.m("MAXIMUM", lp.outputs["Is Camera Ray"], lp.outputs["Is Glossy Ray"])
+        b = s.n("ShaderNodeBackground", {"Color": c, "Strength": s.m("ADD", nak, s.m("MULTIPLY", s.m("SUBTRACT", 1, nak), kajo))})
+        s.t.links.new(s.n("ShaderNodeAddShader", {0: vanha, 1: b}).outputs[0], ul.inputs[0])
+        w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 256
+        n = w.node_tree.nodes
+        self.arvot = {a: n["revontuli_" + a].outputs[0] for a in ("teho", "vihrea", "viha")}
+
+    # ---------- musiikki ----------
+
+    def fraasi(self, t):
+        """Jousen veto 0..1: nousee kaaren alusta huippuun ja laskee loppuun."""
+        a, h, b, v = self.kaaret.T
+        x = np.clip(np.where(t < h, (t - a) / np.maximum(h - a, .1), (b - t) / np.maximum(b - h, .1)), 0, 1)
+        return float(np.max(x * x * (3 - 2 * x) * v))
+
+    def _voima(self, L, L0, t):
+        """Valo verhon kohdassa L: rauhallinen pohja, fraasi, soiva sävel ja iskun aalto, joka lähtee kohdasta L0 kumpaankin suuntaan."""
+        i = int(np.clip(t * 30, 0, len(self.S) - 1))
+        sa = np.asarray(self.S[max(0, i - 24):i + 1]).mean(0)                              # lähes sekunnin keskiarvo: sävel siirtää valoa, ei välky
+        sa = np.convolve(sa, np.hanning(41) / np.hanning(41).sum(), "same")
+        sa = np.interp(np.abs(((L * .055 + .15) % 2) - 1) * 215, np.arange(len(sa)), sa)
+        g = .50 + .38 * self.fraasi(t) + .55 * np.clip(sa, 0, 1)
+        d = np.abs(L - L0)
+        for h, w in self.isot:
+            if not -.1 < t - h < 5:
+                continue
+            a = t - h - d / 5.5 + .04
+            g = g + 1.15 * w * np.where(a > 0, (1 - np.exp(-np.maximum(a, 0) / .05)) * np.exp(-np.maximum(a, 0) / .85), 0) * np.exp(-d / 9)
+        return g
+
+    # ---------- verhot ----------
+
+    @staticmethod
+    def _polku(p, u):
+        """Catmull-Rom pisteiden läpi, u 0..1."""
+        n = len(p) - 1
+        q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+        x = np.clip(u, 0, 1 - 1e-9) * n
+        i = x.astype(int)
+        f = (x - i)[:, None]
+        a, b, c, d = q[i], q[i + 1], q[i + 2], q[i + 3]
+        return .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3)
+
+    def _verho(self, q, p, poimu, u, t):
+        """Poimuileva jalanjälki: isot mutkat vaeltavat hitaasti, pienet laskokset kiertyvät niiden päällä."""
+        X = self._polku(p, u)
+        d = np.gradient(X, axis=0)
+        L = np.r_[0, np.cumsum(np.hypot(*np.diff(X, axis=0).T))]
+        ta = d / (np.hypot(*d.T)[:, None] + 1e-9)
+        no = np.column_stack([-ta[:, 1], ta[:, 0]])
+        n = lambda f, v, k: _elo(L * f + 40 + t * v, t * abs(v) * 1.3 + 9 * k, 10 * q + k) - .5
+        vilkas = np.clip(2.6 * (n(.55, .03, 5) + .5) - .5, .25, 1.35)                                       # laskoksia ryppäinä, välissä sileää
+        si = poimu * (2.4 * n(.42, .020, 0) + vilkas * (1.5 * n(1.3, -.045, 1) + .62 * n(3.4, .09, 2) + .16 * n(8.0, -.15, 6)))
+        ta_ = poimu * vilkas * (1.7 * n(1.1, .035, 3) + 1.0 * n(3.0, -.07, 4) + .10 * n(8.0, .13, 7))
+        return X + no * si[:, None] + ta * ta_[:, None], L
+
+    def _kartta(self, t):
+        """Verhojen jalanjäljet napakartalle: (matala vihreä, korkeat säteet)."""
+        NA, NS = self.NA, self.NS
+        da, ds = 2 * math.pi / NA, (self.S1 - self.S0) / NS
+        F = np.zeros((2, NS * NA))
+        for q, (p, voima, u0, poimu, pituus) in enumerate(self.verhot):
+            # näytteet tasavälein kartan kuvapisteinä: ensin karkea polku, sitten tiheys sen mukaan
+            u = np.linspace(0, 1, 3000)
+            X, _ = self._verho(q, p, poimu, u, t)
+            dl = np.hypot(*np.diff(X, axis=0).T)
+            m = np.r_[0, np.cumsum(dl / np.maximum(np.hypot(*X[1:].T), .05) / da + 1e-4)]
+            u = np.interp(np.arange(0, m[-1], 1.0), m, u)
+            X, L = self._verho(q, p, poimu, u, t)
+            dX = np.gradient(X, axis=0)
+            pit = np.hypot(*dX.T)
+            no = np.column_stack([-dX[:, 1], dX[:, 0]]) / (pit[:, None] + 1e-9)
+            n = lambda f, v, k: _elo(L * f + 60 + t * v, t * .22 + 7 * k, 10 * q + k)
+            laik = np.clip(2.5 * n(.33, .015, 5) * (.5 + n(.8, -.03, 6)) - .50, .03, None)                      # verho kirkastuu ja haipuu pitkin matkaansa
+            elo = np.clip(2.2 * n(.7, .05, 7) - .55, 0, 1)                                                   # missä säteitä on ja missä verho on sileä
+            sade = .45 * n(3.3, .10, 8) + .33 * n(9.0, -.16, 9) + .22 * n(23.0, .22, 4)
+            sade = np.clip(.5 + (sade - .5) * 2.4, 0, 1.3) ** 1.4
+            g = voima * laik * self._voima(L, L[-1] * u0, t) * np.minimum(1, 7 * np.minimum(u, 1 - u)) ** 1.5
+            ma, ko = g * (1 - .62 * elo * (1 - sade)), pituus * g * (.24 + .30 * elo + 1.0 * elo * (sade - .3))
+            le = .030 + .05 * (1 - elo)
+            lahi = np.hypot(*X.T) < 1.6
+            for v, k in ((~lahi, 11), (lahi, 25)):
+                if not v.any():
+                    continue
+                c = ((np.arange(k)[None] + np.arange(len(L))[v][:, None] * .618034 % 1) / k - .5) * 4.6          # verhon paksuus: rivit limittäin, ettei synny raitoja
+                w = np.exp(-.5 * c * c)
+                w /= w.sum(1, keepdims=True)
+                Y = X[v][:, None] + no[v][:, None] * (c * le[v][:, None])[..., None]
+                r = np.hypot(Y[..., 0], Y[..., 1]) + 1e-6
+                a = (np.arctan2(Y[..., 0], Y[..., 1]) / da + NA / 2 - .5).ravel()
+                b = ((np.log(r) - self.S0) / ds - .5).ravel()
+                ok = (b >= 0) & (b < NS - 1)
+                pa = (pit[v][:, None] * w / np.maximum(r, .03) ** 2 / (da * ds)).ravel()[ok]
+                a, b = a[ok], b[ok]
+                ia, ib = np.floor(a).astype(np.int64), b.astype(np.int64)
+                fa, fb = a - ia, b - ib
+                x = [np.broadcast_to(z[v][:, None], (int(v.sum()), k)).ravel()[ok] * pa for z in (ma, ko)]
+                for j, wj in ((0, 1 - fa), (1, fa)):
+                    for l, wl in ((0, 1 - fb), (1, fb)):
+                        al = int(ib.min() + l) * NA                                        # vain ne rivit, joilla verho kulkee
+                        I = (ib + l) * NA + (ia + j) % NA - al
+                        for h in (0, 1):
+                            y = np.bincount(I, x[h] * wj * wl)
+                            F[h, al:al + len(y)] += y
+        F = F.reshape(2, NS, NA).astype(np.float32)
+        F = .5 * F + .25 * (np.roll(F, 1, 2) + np.roll(F, -1, 2))
+        F[:, 1:-1] = .5 * F[:, 1:-1] + .25 * (F[:, 2:] + F[:, :-2])
+        z = int((math.log(.7) - self.S0) / ds)                                           # lähellä zeniittiä näytteet harvenevat ja verho on muutenkin leveä: pehmennys poistaa kudoksen
+        for q in (9, 14, 21):
+            F[:, :z] = (np.roll(F[:, :z], q, 2) + F[:, :z] + np.roll(F[:, :z], -q, 2) + np.roll(F[:, :z], q // 2, 2) + np.roll(F[:, :z], -(q // 2), 2)) / 5
+        return F
+
+    def kuva(self, t):
+        """Taivaan kirkkaus kartalla (NS, NA, 3)."""
+        ma, ko = self._kartta(t)
+        NS, NA = self.NS, self.NA
+        ds = (self.S1 - self.S0) / NS
+        # korkeusprofiilit h^-a: juokseva summa ylhäältä alas; kahden erotus nousee vähitellen (väri vaihtuu korkeuden mukana, ei rajana)
+        ra = lambda a: math.exp(-(a - 1) * ds)
+        k = np.array([ra(6.0), ra(3.3), ra(2.6), ra(5.2), ra(1.9), ra(4.2), ra(26.0)], np.float32)
+        e = [np.zeros(NA, np.float32) for _ in k]
+        ul = np.empty((NS, NA, 3), np.float32)
+        s = self.S0 + (np.arange(NS) + .5) * ds
+        ilma = ds * np.sqrt(1 + np.exp(2 * s)) * np.exp(-.055 * np.exp(s))                          # matka verhon läpi ja ilman himmennys horisontissa
+        for j in range(NS - 1, -1, -1):
+            for x, (f, kk) in enumerate(zip((ma, ko, ko, ko, ko, ko, ma), k)):
+                e[x] *= kk
+                e[x] += f[j]
+            v, vi, pu = 1.0 * e[0] + .26 * e[1], .60 * (e[2] - e[3]), .11 * (e[4] - e[5])
+            ul[j] = (v[:, None] * self.VIHREA + vi[:, None] * self.VIOLETTI + pu[:, None] * self.PUNA) * ilma[j]
+        # hajahehku: sama valo pehmeänä verhojen ympärillä
+        q = 16
+        pi = ul.reshape(NS // q, q, NA // q, q, 3).mean((1, 3))
+        for x, (n, le) in enumerate(((NS // q, 3.2), (NA // q, 5.0))):
+            d = np.arange(n * q)[:, None] / q - np.arange(n)[None] - .5 + .5 / q
+            if x:
+                d = (d + n / 2) % n - n / 2
+            w = np.exp(-.5 * (d / le) ** 2) + .25 * np.exp(-.5 * (d / (3 * le)) ** 2)
+            w = (w / w.sum(1, keepdims=True)).astype(np.float32)
+            pi = np.einsum("ab,b...->a...", w, pi, optimize=True) if x == 0 else np.einsum("cb,abk->ack", w, pi, optimize=True)
+        return ul + .15 * pi
+
+    # ---------- rajapinta ----------
+
+    def _laske(self):
+        if self.t is not None and self.tehty != self.t and self.arvot["teho"].default_value > 1e-4:
+            self.px[..., :3] = self.kuva(self.t) * self.VALO
+            self.im.pixels.foreach_set(self.px.ravel())
+            self.im.update()
+            self.tehty = self.t
+
+    VALO = .30
+
+    def paivita(self, t, i=0):
+        self.t = float(t)
+        self._laske()
+
+    def saada(self, **k):
+        for n, x in k.items():
+            self.arvot[n].default_value = float(x)
+        self._laske()

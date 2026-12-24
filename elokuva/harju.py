@@ -238,14 +238,16 @@ def y02b(o):
                 q.hide_render = True
     keski, kulma = (p0 + p1) / 2, 0.0
     print("PAATYLASI", keski.round(3), (p1 - p0).round(3))
-    vi = HL.talo_viivat(np.linspace(o.t0 + 1.0, tp - .15, 11), HL.talo_kulmat((KOTI[0] - keski[0] - .04, 1.285 - keski[2])))
+    # vain neljä viivaa, rauhallisesti: seinät, katto (harja klarinetin pitkällä sävelellä) ja ovi. Ikkunan ja savun hän muistaa vasta bussissa
+    th = tahti(165.5) + .3
+    vi = HL.talo_viivat([(tahti(161.5) + .25, tahti(162.5) - .15), (tahti(162.5), tahti(163) + .15), (tahti(163) + .35, tahti(164.5) + .10), (tahti(164.5) + .30, th)], HL.talo_kulmat((KOTI[0] - keski[0] - .04, 1.285 - keski[2])), vain=("vasen", "oikea", "katto", "ovi"))
     kk = (KOTI[0] - keski[0] - .02, 1.38 - keski[2])
-    g = HL.Huurulasi(o, tuple(keski), (float(p1[0] - p0[0]), float(p1[2] - p0[2])), kulma, huuru=.05, hengitys=[(o.t0 - .2, kk, .25, 60)], piirros=vi, haihtuu=(tp + .1, o.t1 - tp - .5, .50), sakeus=.22)
+    g = HL.Huurulasi(o, tuple(keski), (float(p1[0] - p0[0]), float(p1[2] - p0[2])), kulma, huuru=.05, hengitys=[(o.t0 - .2, kk, .25, 60)], piirros=vi, haihtuu=(tahti(166), o.t1 - tahti(166) - .15, .50), sakeus=.17)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e = istumassa(o, h, ps, rauha=1.0)
     HL.kaantyy(e, -.85)
-    HL.piirtaa(o, h, e, g, paino=lambda t: float(S_(t, o.t0 - .3, o.t0 + .9) * (1 - S_(t, tp + .3, tp + 1.3))))
-    h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .65, "ilo": .35 * float(S_(t, o.t0 + 1, o.t0 + 2.5) * (1 - S_(t, tp, tp + 2))), "suru": .55 * float(S_(t, tp + .8, tp + 3))})
+    HL.piirtaa(o, h, e, g, paino=lambda t: float(S_(t, o.t0 - .3, o.t0 + .9) * (1 - S_(t, th + .1, th + 1.1))))
+    h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .65, "ilo": .35 * float(S_(t, o.t0 + 1, tp) * (1 - S_(t, th, th + 1.4))), "suru": .55 * float(S_(t, th + .4, th + 1.9))})
     PY.Otsalamppu(o, h, sytytys=0.0, kireys=78)
     valaise(o, h, ps, 34)
     c = np.array([KOTI[0] - .04, keski[1], 1.36])

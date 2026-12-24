@@ -34,6 +34,7 @@ Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soit
 - **Teolla on seuraus hänelle** (klo 3.25): poron säikähdys on malliesimerkki. Pelkkä hieno kuva on "mahtailua". Loppu: hän löytää kotinsa, mutta hänet käännytetään; orpous ja itsesääli näkyvät; kaikki jää auki seuraaville osille ("kauhea cliffhangeri").
 - **Koko elokuva katsottu (24.12. klo 9–10): "aivan upeata työtä", "todella koskettava".** Pysyvästi siitä: kartta vain kerran, puissa ei käyriä · lumi ei palaa puihin · mikään ei ilmesty käteen tai katoa siitä: vaikea kohta ratkaistaan leikkauksella · kädet luonnollisina joka kuvassa, koputus rystysillä · oven alla vain varjo · hän ei katoa kuvasta kesken kohtauksen · lopullinen korkealla laadulla, ei tyylikokeita.
 - **Kritiikki koskee yksityiskohtaa, ei ideaa** (klo 10.16): korjataan vika, ei vaihdeta koko asiaa. Yhtä tehostetta yksi, ei kolmea ("mieti mikä on oikea määrä").
+- **Karkean version 2 jälkeen (klo 17.20):** huipulla ilmeen on ehdittävä näkyä · askeleen pituus = kuljettu matka · hän ei hyppää paikasta toiseen kuvien välissä · käsi näkyy aina kiinni ruumiissa · piirtäminen on hidasta kuin oikealla sormella · oikeat jäljet ja varjot lumessa · **revontulia enemmän, koko taivas**.
 - Lempikohtia: Saana näkyy, huuru suusta, poron lähestyminen, tie päättyy lumeen, pyörä sutii hangessa.
 
 Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.

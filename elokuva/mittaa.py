@@ -78,6 +78,8 @@ for n, t0, t1, fn in O.otokset():
             d = np.asarray(h.P["upperarm01.L"])[:, :2] - np.asarray(h.P["upperarm01.R"])[:, :2]
             su = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); k = min(12, len(su) - 1)                  # hartiat: suurin kääntyminen puolessa sekunnissa ja koko otoksessa
             ka = (int(np.degrees(np.abs(su[k:] - su[:-k]).max())), int(np.degrees(np.ptp(su)))) if k > 0 else (0, 0)
+            R_ = np.asarray(h.P["root"]); su_ = np.degrees(su + 0.0)                                  # jatkuvuus: missä hän on ja minne päin, otoksen alussa ja lopussa (verrataan edelliseen otokseen)
+            print(f"PAIKKA {n} {getattr(h, 'nimi', '')} t {t0:.2f}-{t1:.2f} alku {R_[0, 0]:.2f} {R_[0, 1]:.2f} z {R_[0, 2]:.2f} suunta {su_[0]:.0f} loppu {R_[-1, 0]:.2f} {R_[-1, 1]:.2f} z {R_[-1, 2]:.2f} suunta {su_[-1]:.0f}", file=loki)
             print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "|", "; ".join(kasi), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
     except Exception:
         print("OTOSVIRHE", n, traceback.format_exc(), file=loki)

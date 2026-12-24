@@ -17,8 +17,8 @@ E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                             
 JAKSOT = [("alku", ["alku7_filmi", "alku6_filmi"]), ("metsa", ["metsa3_filmi", "metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi"]),
           ("paluu", ["paluu_filmi", "paluu_luonnos_filmi"]), ("koti", ["koti_filmi", "koti_luonnos_filmi"])]
 if os.environ.get("KARKEA"):                                                                # KARKEA=k2: vain tämän karkean kierroksen ruudut (alun valmiit otokset sellaisinaan)
-    JAKSOT = [(j, [f"{os.environ['KARKEA']}_{j}_filmi"] + (["alku6_filmi"] if j == "alku" else [])) for j, _ in JAKSOT]
-KARKEA = {f"{os.environ.get('KARKEA', 'k2')}_{j}_filmi" for j in ("alku", "metsa", "harju", "paluu", "koti")} | {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
+    JAKSOT = [(j, [f"{q}_{j}_filmi" for q in os.environ["KARKEA"].split(",")] + (["alku6_filmi"] if j == "alku" else [])) for j, _ in JAKSOT]      # KARKEA=k3,k2: uusin kierros ensin, puuttuvat edellisestä
+KARKEA = {f"{q}_{j}_filmi" for q in os.environ.get("KARKEA", "k2").split(",") for j in ("alku", "metsa", "harju", "paluu", "koti")} | {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
 UUSITTU = {"aalto2_filmi": {"s01", "s02", "m01", "m02", "m06", "m09", "m09b", "m09c", "m14", "m16", "m16a", "m16b", "m17", "m20"}, "aalto2b_filmi": {"m16", "m14"}}     # vanhat ruudut, joita ei enää käytetä
 
 

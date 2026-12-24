@@ -23,6 +23,11 @@ def T(nimi, loppu=False):
     return AJAT[nimi]["loppu" if loppu else "t"]
 
 
+def alukkeet(nimi):
+    """Äänestä mitatut alukkeet jakson sisällä (loppuiskun kolme iskua, huokaukset): ele OSUU näihin, ei ala niistä."""
+    return AJAT[nimi]["alukkeet"]
+
+
 def irrotus(nimi):
     """Katkon todellinen alku: hetki, jolla orkesteri irrottaa (analysis/iskut.py), ei seuraava tahtiviiva."""
     return _i.get("irrotukset", {}).get(nimi, T(nimi))
