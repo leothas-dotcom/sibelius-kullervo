@@ -232,11 +232,11 @@ class Esitys:
         else:
             b = np.radians(kierto)
             v = np.cos(b) * ylos + np.sin(b) * sis
-            a = np.radians(4 if laji == "kammen" else 26) - ka * .5
+            a = np.radians(15 if laji == "kammen" else 26) - ka * .5
             f = np.cos(a) * v + np.sin(a) * D
             nn = np.cos(a) * D - np.sin(a) * v
-            c = (S[2, 1] + S[4, 1]) / 2 if laji == "kammen" else S[3, 4]
-            paksu = .015 if laji == "kammen" else .007
+            c = S[3, 4]                                                                     # sormenpäät pintaan; ranne jää irti, jolloin hihansuu ei painu pinnan sisään
+            paksu = .009
         f, nn = (np.broadcast_to(q, (n, 3)) for q in (f, nn))
         f = f / np.linalg.norm(f, axis=1, keepdims=True)
         nn = nn - f * (nn * f).sum(1, keepdims=True)

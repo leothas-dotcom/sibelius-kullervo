@@ -589,14 +589,14 @@ def p10(o):
     ta = max(math.exp(0), 1)
     ko = Koti(o, metsa=False, jarvi=False, tarina=lambda t: (.35 if t < lm - .5 else 1.0) * max([math.exp(-(t - q) / .12) for q in [*k15, *k16, *iso] if 0 <= t - q < .9] or [0.0]))
     h = mies(o, 2)
-    e = ovella(o, h, ko.maa, y=-.58, a=1.2, nop=.6, rauha=.5)
+    e = ovella(o, h, ko.maa, y=-.63, a=1.2, nop=.6, rauha=.5)
     het_r = [*k15, *k16] + iso
     het_l = [q + .0 for q in iso]
     nl = S_(o.t, k16[2] + .1, lm - .1)
     ryntaa(o, e, iso)
     nojaa(e, .16 * (1 - S_(o.t, k16[0] - .8, k16[0])) * S_(o.t, o.t0 - .5, o.t0 + .5), luut={"neck01": .4, "neck02": .7, "neck03": .9, "head": 1.4})
     koputtaa(e, "R", .13, 1.40, [*k15, *k16], S_(o.t, k15[0] - 1.0, k15[0] - .3))
-    hakkaa_nyrkilla(e, "R", .16, 1.56, iso, nl)                                          # koputus kasvaa hakkaamiseksi
+    hakkaa_nyrkilla(e, "R", .21, 1.56, iso, nl)                                          # koputus kasvaa hakkaamiseksi
     hakkaa_nyrkilla(e, "L", -.18, 1.58, het_l, nl)
     DE.nayttele(o, h, e, .95)
     valaise(o, h, 34, 60)
@@ -830,8 +830,8 @@ def k01(o):
     e.L[:, 2] -= .12 * n
     nojaa(e, .06 + .24 * n)
     e.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .7, "neck02": .5, "neck03": .3}, M.Ry(.42 * n))
-    hakkaa_nyrkilla(e, "R", .16, 1.58, [o.t0, o.t1], np.ones(e.n), .26)
-    hakkaa_nyrkilla(e, "L", -.18, 1.60, [o.t0 + .02, o.t1 + .3], np.ones(e.n), .24)
+    hakkaa_nyrkilla(e, "R", .20, 1.58, [o.t0, o.t1], np.ones(e.n), .26)
+    hakkaa_nyrkilla(e, "L", -.26, 1.60, [o.t0 + .02, o.t1 + .3], np.ones(e.n), .24)
     e.katse(keho((0, .4, LAT + 1.5)), 1.0)
     DE.nayttele(o, h, e, .95)
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": 1.0, "huuto": .8 * float(1 - S_(q, t + .7, t + 1.6)), "suru": .5}, raapays=False)
@@ -872,8 +872,8 @@ def k03(o):
     e = ovella(o, h, ko.maa, y=-.62, x=-.10, a=1.6, nop=.5, rauha=.4)
     ryntaa(o, e, het, .12, .18)
     w = np.ones(e.n)
-    hakkaa_nyrkilla(e, "R", .08, 1.56, het, w, .28)
-    hakkaa_nyrkilla(e, "L", -.26, 1.58, het, w, .28)
+    hakkaa_nyrkilla(e, "R", .11, 1.56, het, w, .28)
+    hakkaa_nyrkilla(e, "L", -.36, 1.58, het, w, .28)
     DE.nayttele(o, h, e, .95)
     HU.Huuru(o, h, vali=1.3, voima=.35)
     a = DE.seuraa(o, h, (2.0, -2.6, 2.4), (0, 0, 1.4), 70, 1.0, (.50, .66, 1.0), "Kuutamo")
@@ -893,12 +893,12 @@ def k04(o):
     """Huokaukset: hän nojaa oveen kämmenillä ja otsalla, ohut valojuova posken yli. Jokaisella huokauksella hartiat putoavat ja huuru osuu puuhun."""
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=railon_valo, kuu=.5)
     h = mies(o, 2)
-    e = ovella(o, h, ko.maa, y=-.50, x=-.06, a=2.6, nop=.2, rauha=.7)
+    e = ovella(o, h, ko.maa, y=-.575, x=-.06, a=2.6, nop=.2, rauha=.7)
     hu = sum(S_(o.t, q - .05, q + .35) * (1 - S_(o.t, q + .5, q + 1.1)) * (.6 + .07 * j) for j, q in enumerate(HUOKAUKSET))
     nojaa(e, .26 + .045 * hu)
     e.L[:, 1] -= .018 * hu
     for p, x in (("R", .20), ("L", -.24)):
-        e.ote(p, "kammen", keho((x, TA.OVI_Y, LAT + 1.44)))
+        e.ote(p, "kammen", keho((x, TA.OVI_Y, LAT + 1.52)))
     DE.nayttele(o, h, e, .10)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .85, "silmat": 1.0} if "silmat" in getattr(H, "ILMEET", {}) else {"suru": .9})
     HU.Huuru(o, h, vali=1.17, voima=1.8)
