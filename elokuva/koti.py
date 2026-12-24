@@ -610,7 +610,8 @@ def istumassa(o, h, ko, x=.20, y=-.24, su=-.10, a=1.0, polvet=(.36, .30)):
 
 class Lahipisara:
     """Pisara läheltä kameraa: roikkuu palkin reunassa, irtoaa ja kulkee kuvan keskikorkeuden (z0) ohi tasan näppäyksellä. voima(t) = kirkkaus ja koko; venyy sulkimen ajan mitan."""
-    def __init__(self, o, paikka, katto, z0, hetket, voima, r=.0034):
+    def __init__(self, o, paikka, katto, z0, hetket, voima, r=.0034, loiste=lambda t: 1.0):
+        self.loiste = loiste
         self.o, self.p, self.k, self.z0, self.h, self.v, self.r = o, np.asarray(paikka, float), katto, z0, sorted(hetket), voima, r
         m, s, ul = PY.uusi("Lahipisara")
         l = s.n("ShaderNodeLayerWeight", {"Blend": .35}, "Facing")
@@ -634,7 +635,7 @@ class Lahipisara:
         irti = [h - self.T for h in self.h]
         j = int(np.searchsorted(irti, t)) - 1
         w = float(self.v(t))
-        DE._saada(self.m, "teho", .75 * w)
+        DE._saada(self.m, "teho", .75 * w * float(self.loiste(t)))
         r = self.r * (.55 + .45 * w)
         x = t - irti[j] if j >= 0 else 9.0
         a.hide_render = not 0 <= x < .75
@@ -660,7 +661,7 @@ def p13(o):
     valaise(o, h, 1, 90)
     p = ko.ta.kohdat["rasta"]
     tl = T("syke_linja")
-    Lahipisara(o, (1.24, -1.84, 0), 2.80, 1.50, SYKE, lambda t: 1.0, r=.0062)
+    Lahipisara(o, (1.24, -1.84, 0), 2.80, 1.50, SYKE, lambda t: 1.0, r=.0062, loiste=lambda t: 2.0 ** (4.6 * (1 - float(S_(t, o.t0 - .3, o.t0 + 1.8)))))      # mustasta erottuu ensin vain pisara
     p = np.array([1.24, -1.84, 1.60])
     w = lambda t: float(S_(t, tl - .4, tl + 1.0))
     k = np.array([2.15, -4.0, 1.55])

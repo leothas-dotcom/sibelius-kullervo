@@ -164,7 +164,7 @@ class Tahdet:
         r = np.random.default_rng(siemen)
         az, kor = r.uniform(0, 2 * PI, n), np.arcsin(r.uniform(.035, .97, n))
         self.p = np.column_stack([keski[0] + R * np.cos(az) * np.cos(kor), keski[1] + R * np.sin(az) * np.cos(kor), R * np.sin(kor)])
-        self.k, self.f, self.v, self.tu = R * .00050 * r.lognormal(-.25, .50, n), r.uniform(0, 6.28, n), voima, tuike
+        self.k, self.f, self.v, self.tu = R * .00026 * np.minimum(r.lognormal(-.25, .75, n), 3.2), r.uniform(0, 6.28, n), voima, tuike
         m, s, ul = PY.uusi("Tahti")
         s.t.links.new(s.n("ShaderNodeEmission", {"Color": (.86, .92, 1.0), "Strength": s.arvo("teho", 6.0)}).outputs[0], ul.inputs[0])
         self.m = m
@@ -1205,9 +1205,13 @@ class Lampi:
         self.X, self.Y = np.meshgrid(np.linspace(-koko[0] / 2, koko[0] / 2, nx) + keski[0], np.linspace(-koko[1] / 2, koko[1] / 2, ny) + keski[1], indexing="ij")
         i = np.arange(nx * ny).reshape(nx, ny)
         F = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
-        self.z = keski[2]
+        ko = lambda k, s: (lambda q: (q - q.mean()) / q.std())(HM.RA.kohina(self.X, self.Y, k, 3, s))           # vapaa rantaviiva: suora reuna paljastaisi levyn
+        u = (np.abs((self.X - keski[0]) / (koko[0] / 2)) ** 2.6 + np.abs((self.Y - keski[1]) / (koko[1] / 2)) ** 2.6) ** (1 / 2.6)
+        ra = (.80 - u) * min(koko) / 2 + .10 * ko(.9, 5) + .030 * ko(.22, 6)
+        F = F[(ra.ravel()[F] > 0).any(1)]
+        self.z = keski[2] - .016 * (1 - S_(ra, 0, .07))                                 # reuna laskeutuu asfalttiin
         m = N.aine("Sulavesi", (.020, .024, .028), .02)
-        self.ob = PY.Q.verkko("lampi", np.column_stack([self.X.ravel(), self.Y.ravel(), np.full(nx * ny, self.z)]), F, m, silea=True)
+        self.ob = PY.Q.verkko("lampi", np.column_stack([self.X.ravel(), self.Y.ravel(), self.z.ravel()]), F, m, silea=True)
         o.joka(self.paivita)
 
     def paivita(self, t, i):
@@ -1219,7 +1223,7 @@ class Lampi:
             f = .42 * q                                                                # renkaan reuna etenee 42 cm sekunnissa
             Z += w * np.exp(-((r - f) / (.030 + .045 * q)) ** 2) * np.cos((r - f) * 150 / (1 + .8 * q)) * math.exp(-q * 1.5) / (1 + 5 * r)
         me = self.ob.data
-        me.vertices.foreach_set("co", np.column_stack([self.X.ravel(), self.Y.ravel(), self.z + self.s * 3.2 * Z.ravel()]).astype(np.float32).ravel())
+        me.vertices.foreach_set("co", np.column_stack([self.X.ravel(), self.Y.ravel(), (self.z + self.s * 3.2 * Z).ravel()]).astype(np.float32).ravel())
         me.update()
 
 
@@ -1275,7 +1279,7 @@ def y20(o):
     na = nappaykset(o.t0 - .2, o.t1, .15)
     z = float(maa(1.35, .2)) + .012
     D = [(t, 1.25 + r.uniform(-.75, .75), .3 + r.uniform(-1.0, 1.0), .5 + w) for t, w in na]
-    Lampi(o, (1.25, .3, z), (2.0, 2.6), D, tark=.010, syv=.0020)
+    Lampi(o, (1.25, .3, z), (3.0, 3.8), D, tark=.010, syv=.0020)
     Pisarat(o, D, np.array([z + 1.6 + .5 * r.random() for _ in D]), z)
     o.kamera(lambda t, i: (np.array([1.9, -2.1 + .3 * S_(t, o.t0, o.t1), .42]), np.array([.35, 3.2, .95]), 28), 4.0, lambda t, i: np.array([1.0, .9, .1]) if t < o.t0 + 1.4 else np.array([0, 3.0, 1.0]), keinu=.25)
 
@@ -1293,7 +1297,7 @@ def y20b(o):
     r = np.random.default_rng(9)
     z = float(maa(0, 0)) + .014
     D = [(t, r.uniform(-1.1, 1.1), r.uniform(-.7, 2.3), .45 + 1.3 * w) for t, w in nappaykset(o.t0 - .3, o.t1, .24, .16)]
-    Lampi(o, (0, .95, z), (4.6, 4.6), D, tark=.011, syv=.0024)
+    Lampi(o, (0, .95, z), (6.0, 6.0), D, tark=.011, syv=.0024)
     Pisarat(o, D, np.array([z + 1.2] * len(D)), z)
     o.kamera(lambda t, i: (np.array([-.25 + .20 * S_(t, o.t0, o.t1), -1.65, .50]), np.array([.0, 1.15, 0.0]), 31), None, keinu=.2)
 

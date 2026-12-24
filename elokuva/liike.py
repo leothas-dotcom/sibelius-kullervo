@@ -220,7 +220,7 @@ class Esitys:
         return self._sak
 
     def katse(self, kohde, w=1.0):
-        """Silmät kohteeseen (enintään 32 astetta pään suunnasta)."""
+        """Silmät kohteeseen (enintään 24 astetta pään suunnasta: siitä yli jää näkyviin vain valkuaista)."""
         w = np.broadcast_to(np.asarray(w, float), (self.n,))
         P = self.P()
         for p in "LR":
@@ -231,7 +231,7 @@ class Esitys:
             R = suunta_kierto(e, k)
             a = np.arccos(np.clip((R.trace(axis1=1, axis2=2) - 1) / 2, -1, 1))
             ax = np.stack([R[:, 2, 1] - R[:, 1, 2], R[:, 0, 2] - R[:, 2, 0], R[:, 1, 0] - R[:, 0, 1]], 1)
-            self.G[f"eye.{p}"] = kierto_akselista(ax, np.minimum(a, np.radians(32)) * w) @ H
+            self.G[f"eye.{p}"] = kierto_akselista(ax, np.minimum(a, np.radians(24)) * w) @ H
 
     def lukitse_jalat(self, liike):
         """Tukijalan nilkka pysyy paikallaan: paikallaan olevat jaksot etsitään, nilkka keskiarvoon, polvi mukautuu."""
