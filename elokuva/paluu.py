@@ -50,7 +50,7 @@ def p01b(o):
     su = lambda q: math.atan2(1.0, float(maa.kaista(q + 3) - maa.kaista(q - 3)) / 6)
     PY.Bussi(o, lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))), su(y(t))), maa=None, poly=0)
     a = lambda t: float(S_(t, o.t0 - 2, o.t1 + 2))
-    o.kamera(lambda t, i: (np.array([-88.0 + 14 * a(t), -120 + 46 * a(t), 62 + 8 * a(t)]), np.array([-6, 70 + 40 * a(t), 0]), 29), None, keinu=.2)
+    o.kamera(lambda t, i: (np.array([-26.0 + 6 * a(t), -112 + 46 * a(t), 84 - 6 * a(t)]), np.array([-4, 62 + 44 * a(t), 0]), 27), None, keinu=.2)
 
 
 class Maisema:
@@ -98,8 +98,8 @@ def p02b(o):
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.60)
     HL.piirtaa(o, h, e, bus.lasi, paino=lambda t: float(1 - S_(t, VIIVAT[-1] + .1, VIIVAT[-1] + 1.0)))
-    k, g = bus.M((-.95, -.62, 1.62)), bus.lasi.M((-.02, 0, -.10))
-    o.kamera(lambda t, i: (k + np.array([.10, .02, 0]) * S_(t, o.t0, o.t1), g, 30), 5.6, lambda t, i: bus.lasi.M((0, 0, 0)), keinu=.4)
+    k, g = bus.M((1.42, .30, 1.60)), bus.M((.12, .84, 1.50))
+    o.kamera(lambda t, i: (k + np.array([-.10, .0, 0]) * S_(t, o.t0, o.t1), g, 31), 5.6, lambda t, i: bus.lasi.M((0, 0, 0)), keinu=.4)
 
 
 def p03(o):
@@ -132,7 +132,7 @@ def p03(o):
     val = N.valo(o.s, (x + 2.2, TA.PAATY[0], 2.2), (x, TA.PAATY[0], 1.8), 60, .8, KO.KULTA, "Ikkunan kajo")
     val.visible_glossy = False
     g = bus.lasi.M((float(ku["seina_va"][0] + ku["seina_oy"][0]) / 2, 0, .02))
-    o.kamera(lambda t, i: (k + [0, dy(t), 0], g + [0, dy(t), 0], 40), 9, lambda t, i: g + [0, dy(t), 0], keinu=0)
+    o.kamera(lambda t, i: (k + [0, dy(t), 0], g + [0, dy(t), 0], 40), 16, lambda t, i: (g + [0, dy(t), 0]) * (1 - S_(t, tl - .2, tl + 1.2)) + np.array([k[0] - 3.4, k[1] + dy(t), 1.4]) * S_(t, tl - .2, tl + 1.2), keinu=0)
 
 
 def p04(o):

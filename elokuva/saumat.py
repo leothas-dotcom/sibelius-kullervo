@@ -253,13 +253,13 @@ class Reitti:
 @contextlib.contextmanager
 def toinen_maa(maa, reitti):
     """Sama kartta toisesta paikasta otoksen rakentamisen ajaksi: maa = (x, y, z), reitti = pisteet 2 m:n välein."""
-    global maailma, tie
-    a, b = maailma, tie
-    maailma, tie = (lambda: maa), (lambda: reitti)
+    global maailma, tie, ASKEL
+    a, b, c = maailma, tie, ASKEL
+    maailma, tie, ASKEL = (lambda: maa), (lambda: reitti), float(maa[0][1] - maa[0][0])
     try:
         yield
     finally:
-        maailma, tie = a, b
+        maailma, tie, ASKEL = a, b, c
 
 
 def paikka(s):

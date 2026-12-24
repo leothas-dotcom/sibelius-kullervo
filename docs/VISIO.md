@@ -203,3 +203,5 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 ## Kiitokset videon kuvaukseen
 Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Poro: "Low Poly: Reindeer - Anim Test", best3deu (CC BY 4.0, Sketchfab); sen liike: Quaternius, Ultimate Animated Animals (CC0). Puut, kivet, pinnat ja taivaat (Belfast Sunset, Wasteland Clouds, Qwantani Moon Noon): Poly Haven (CC0). Maasto (Koli ja Saana): Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).
+
+Punkaharjun ja Puruveden korkeusmalli: Maanmittauslaitos, Korkeusmalli 10 m (CC BY 4.0), palvelun Funet Paituli kautta.
