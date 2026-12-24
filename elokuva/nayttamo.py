@@ -158,3 +158,14 @@ def himmenna(o, a, b, x0, x1):
         k = x0 + (x1 - x0) * x * x * (3 - 2 * x)
         o.s.view_settings.exposure = getattr(o, "valotus", 0) + (0 if k > .999 else max(-14, math.log2(max(k, 1e-4))))
     o.joka(f)
+
+
+def ehja(f):
+    """Onko ruutu tallessa kokonaan: kesken katkennut jpg päättyy ilman loppumerkkiä ja tehdään uudestaan."""
+    if not f.exists() or f.stat().st_size < 1000:
+        return False
+    if f.suffix != ".jpg":
+        return True
+    with open(f, "rb") as q:
+        q.seek(-2, 2)
+        return q.read() == b"\xff\xd9"

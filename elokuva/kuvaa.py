@@ -37,6 +37,11 @@ a[1] = ",".join(x.split("@")[0] for x in a[1].split(","))
 for n, t0, t1, fn in O.otokset():
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue
+    if osuudet is not None and "KERROS" not in os.environ and os.environ.get("JATKA"):             # kuvat, jotka ovat jo tallessa, ohitetaan
+        jo = lambda q: (ulos / f"{n}_{int(q * 100):02d}.jpg").exists()
+        omat[n] = ":".join(str(q) for q in ([float(x) for x in omat[n].split(":")] if n in omat else osuudet) if not jo(q))
+        if not omat[n]:
+            continue
     try:
         t = time.time(); o = Otos(t0, t1, 24); fn(o)
         if LAHI: suurenna(o)

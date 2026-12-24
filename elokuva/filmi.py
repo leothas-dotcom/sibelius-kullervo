@@ -102,13 +102,23 @@ if __name__ == "__main__":
         sys.exit()
     b.mkdir(parents=True, exist_ok=True)
     shutil.copy(a / "otokset.json", b / "otokset.json")
+    kuvat = [f for f in sorted(a.glob("osa*/*_[0-9]*.jpg")) if not f.name.startswith("osa_")]       # luonnoskuvat (luonnoskuvat.sh): osaN/otos_kohta.jpg
+    for f in kuvat:
+        g = b / f.parent.name / f.name
+        if g.exists() and g.stat().st_mtime > f.stat().st_mtime:
+            continue
+        g.parent.mkdir(exist_ok=True)
+        kirjoita(g, kehita(lue(f), ILMEET[ilme(f.stem.rsplit("_", 1)[0])], [1])[0])
+    if kuvat:
+        print("kehitetty", len(kuvat), "kuvaa")
+        sys.exit()
     vain = sys.argv[3].split(",") if len(sys.argv) > 3 else None
     n = 0
     for nm, *_ in json.load(open(a / "otokset.json")):
         if not (a / nm).is_dir() or (vain and nm not in vain):
             continue
         (b / nm).mkdir(exist_ok=True)
-        ff = sorted((a / nm).glob("*.jpg"))
+        ff = [f for f in sorted((a / nm).glob("[0-9]*.jpg")) if vain or not (b / nm / f.name).exists() or (b / nm / f.name).stat().st_mtime < f.stat().st_mtime]      # vain uudet ruudut
         for i in range(0, len(ff), 4):
             o = kehita(torch.cat([lue(f) for f in ff[i:i + 4]]), ILMEET[ilme(nm)], [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + 4]])
             for f, x in zip(ff[i:i + 4], o):

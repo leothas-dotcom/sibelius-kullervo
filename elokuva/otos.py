@@ -1,6 +1,7 @@
 """Otoksen runko: aika, kamera avainruutuina, joka ruudun päivitykset, voikukat, renderi."""
 import json
 import math
+import os
 
 import bpy
 import numpy as np
@@ -128,7 +129,7 @@ class Otos:
         ruudut = vain if vain is not None else range(alku, self.n if loppu is None else loppu, valista)
         for i in ruudut:
             f = kansio / f"{i:05d}{getattr(self, 'paate', '.jpg')}"
-            if f.exists() and vain is None:
+            if vain is None and N.ehja(f):
                 continue                                          # kankaan välivaiheet lasketaan seuraavan puuttuvan ruudun kohdalla
             t1 = time.time()
             if getattr(self, "esirulla", None):
@@ -138,8 +139,10 @@ class Otos:
             self.s.frame_set(int(self.ruudut[i]))
             for fn in self.paivitykset:
                 fn(self.t[i], i)
-            self.s.render.filepath = str(f)
+            osa = f.with_name(f"osa_{os.getpid()}{f.suffix}")             # ruutu saa oikean nimensä vasta valmiina: katkennut ajo ei jätä puolikasta ruutua, ja jatkaminen on turvallista
+            self.s.render.filepath = str(osa)
             bpy.ops.render.render(write_still=True)
+            os.replace(osa, f)
             if loki:
                 print(f"{i} {time.time() - t1:.2f}", file=loki)
 
