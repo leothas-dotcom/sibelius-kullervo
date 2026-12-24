@@ -209,8 +209,8 @@ class Tokka:
                 q["A"] = q["a"] + (a2 - q["a"]) * S_(t, tl, tl + .42) + .10 * np.sin(t * 1.3 + r.uniform(0, 6)) * S_(t, tl, tl + 2)
                 q["v"] = vau * r.uniform(.88, 1.15) * S_(t, tl + .05, tl + .95)
                 q["w"] = S_(t, tl, tl + .22)                                                      # sama askel kuin laumalla: vaihe kuljetusta matkasta, joten sorkka pysyy maassa paikallaan
-                g = np.sqrt(np.clip(q["v"] / (LA.ASKEL * q["k"] * 2.9), .5, 1.6))
-                ra = q["v"] / (LA.ASKEL * q["k"] * g)
+                g = np.sqrt(np.clip(q["v"] / (LA.ASKEL * q["s"] * 2.9), .5, 1.6))
+                ra = q["v"] / (LA.ASKEL * q["s"] * g)
                 q["ph"] = .55 + np.r_[0, np.cumsum((ra[1:] + ra[:-1]) / 2 * np.diff(t))]
                 q.update(g=g, K=np.zeros(n), kie=np.zeros(n), ts=tl)
             elif laukka is not None:
@@ -284,6 +284,38 @@ class Tokka:
             cu.attributes.new("vari", "FLOAT_COLOR", "CURVE").data.foreach_set("color", np.column_stack([cv, np.ones(karvaa)]).astype(np.float32).ravel())
             q["turkki"] = ko
             self._karvat(q, v)
+            self._silmat(q, n)
+
+    def _silmat(self, q, n):
+        """Silmät: mallissa niitä ei ole. Tumma kiiltävä muna ja vaalea luomi sen ympärillä, kiinni pään verkossa."""
+        L = self.V[0]
+        q["silmat"] = []
+        if not hasattr(self, "mm"):
+            self.mm = [uusi(x) for x in ("Poron silma", "Poron luomi")]
+            for (m, s, ul), k in zip(self.mm, (dict(vari=(.012, .008, .006), ka=.05, sp=.9), dict(vari=(.30, .25, .21), ka=.8, sp=.1))):
+                b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": k["vari"], "Roughness": k["ka"], "Specular IOR Level": k["sp"], "Coat Weight": .8 if k["ka"] < .1 else 0.0, "Coat Roughness": .03})
+                s.t.links.new(b.outputs[0], ul.inputs[0])
+        for sg in (1, -1):
+            d = np.linalg.norm(L - np.array([sg * .062, -.505, 1.325]), axis=1) + 9 * self.sarvi
+            i = int(np.argmin(d))
+            T_ = self.F[(self.F == i).any(1)]
+            for (m, s, ul), sade, syv in zip(self.mm, (.0165, .0225), (.0045, .0135)):
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=sade)
+                ob = bpy.context.object
+                ob.data.materials.append(m)
+                for p in ob.data.polygons:
+                    p.use_smooth = True
+                q["silmat"].append((ob, i, T_, sg, syv))
+        self._silmat_paikoilleen(q, self.asento(q, 0))
+
+    def _silmat_paikoilleen(self, q, v):
+        for ob, i, T_, sg, syv in q["silmat"]:
+            nn = np.cross(v[T_[:, 1]] - v[T_[:, 0]], v[T_[:, 2]] - v[T_[:, 0]]).sum(0)
+            nn = nn / (np.linalg.norm(nn) + 1e-9)
+            a = q["A"][min(self.i, len(q["A"]) - 1)] if hasattr(self, "i") else q["A"][0]
+            if nn @ (sg * np.array([math.cos(a), math.sin(a), 0])) < 0:                       # normaali ulos päästä
+                nn = -nn
+            ob.location = tuple(v[i] - nn * syv * q["s"])
 
     def _karvat(self, q, v):
         f, b, e, l = q["kar"]
@@ -313,6 +345,7 @@ class Tokka:
             q["ob"].data.update()
             if "kar" in q:
                 self._karvat(q, v)
+                self._silmat_paikoilleen(q, v)
 
 
 # ---------- tuisku ----------

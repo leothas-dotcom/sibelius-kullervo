@@ -51,6 +51,8 @@ def mies(o, tarkkuus=1, kangas=True):
 
 def nayttele(o, h, e, kourat=.3, kangas=True, rulla=34):
     """Liike ja kangas. Kankaan esirulla ajetaan ennen otoksen alkua (ruudut 1-rulla .. 0)."""
+    if getattr(h, "nimi", "") != "Sukulainen":
+        o.mies = h
     if kangas:
         h.esirulla(e, rulla)
         r = np.arange(1 - rulla, o.n + 2)

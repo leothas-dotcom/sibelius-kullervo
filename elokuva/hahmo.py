@@ -643,6 +643,16 @@ class Ihminen:
         x.collision_quality, x.distance_min, x.use_self_collision = 3, .005, False
         m.point_cache.frame_start, m.point_cache.frame_end = alku, loppu
         takki.cycles.use_motion_blur, takki.cycles.use_deform_motion = True, False      # kangas lasketaan kokonaisille ruuduille; sumennus vain hahmon kulusta
+        # laskettu kangas painuu rinnan alta teräväksi poikkisaumaksi: rinnus ja selkä silitetään laskun jälkeen
+        gs = takki.vertex_groups.new(name="_silea")
+        wv = np.clip((.185 - np.abs(co[:, 0]) / self.ko) / .05, 0, 1) * np.clip((zh - zh.min() - .02) / .06, 0, 1) * np.clip((1.40 - zh) / .08, 0, 1)
+        for i in np.flatnonzero(wv > .01):
+            gs.add([int(i)], float(wv[i]), "REPLACE")
+        si = takki.modifiers.new("Siloitus", "SMOOTH")
+        si.factor, si.iterations, si.vertex_group = .5, 9, "_silea"
+        while takki.modifiers.find("Siloitus") > takki.modifiers.find("Kangas") + 1:
+            with bpy.context.temp_override(object=takki):
+                bpy.ops.object.modifier_move_up(modifier="Siloitus")
         self.takki = takki
 
     # ----- huivi ja reppu -----
@@ -918,10 +928,11 @@ class Ihminen:
                     else:
                         k_ = m * np.radians(e * (10 if o == 1 else 32))
                     kv = np.stack([np.cos(k_ / 2), *(np.sin(k_ / 2) * ak[i] for i in range(3))], 1)
-                    if s == 1 and e.max() > .55:                   # nyrkissä peukalo taittuu sormien päälle (kulmat laskettu luuston mitoista)
+                    if s == 1 and e.max() > .30:                   # nyrkissä peukalo taittuu sormien päälle (kulmat laskettu luuston mitoista)
                         rv = np.array(PEUKALO[o - 1]) * [1, m, m]
                         rv = self.lepo[n].T @ (C @ rv)
                         x = np.clip((e - .55) / .40, 0, 1)
+                        x = np.maximum(x, .74 * np.clip((e - .30) / .20, 0, 1))      # rento käsi: peukalo etusormen vieressä, ei pihtiotteessa sitä vastapäätä
                         x = (x * x * (3 - 2 * x))[:, None]
                         rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
                         ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9

@@ -101,6 +101,13 @@ class Lumiverho:
         q = c + e * self.d[:, None]
         self.ob.data.attributes["mk"].data.foreach_set("value", np.repeat(np.asarray(self.maa(q[:, 0], q[:, 1]), np.float32), 4))
         self.ob.data.update()
+        mies = getattr(self.o, "mies", None)                                                       # verho hänen edessään on ohut: muuten hän haalistuu haamuksi, mutta varjo jää
+        if mies is not None and "root" in mies.P:
+            r_ = np.asarray(mies.P["root"][min(i, len(mies.P["root"]) - 1)], float)
+            ed = float((r_ - c) @ e)
+            al = np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]) * np.where(self.d < ed + .4, .30, 1.0), 4)
+            self.ob.data.attributes["al"].data.foreach_set("value", al.astype(np.float32))
+            self.ob.data.update()
         nn = self.m.node_tree.nodes
         nn["aika"].outputs[0].default_value, nn["voima"].outputs[0].default_value = t, self.peitto * float(self.voima(t))
         nn["maa"].outputs[0].default_value = float(np.asarray(self.maa(g[0], g[1])))

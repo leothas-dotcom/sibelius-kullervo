@@ -21,7 +21,7 @@ def _aine(vari, valo):
 
 
 class Huuru:
-    def __init__(self, o, h, vali=2.7, voima=1.0, vari=(.50, .56, .70), valo=.17, tuuli=(.05, .04, .02), siemen=2, kesto=2.4, kerralla=6):
+    def __init__(self, o, h, vali=2.7, voima=1.0, vari=(.50, .56, .70), valo=.17, tuuli=(.05, .04, .02), siemen=2, kesto=2.0, kerralla=7):
         from hahmo import Ihminen
         r = np.random.default_rng(siemen)
         n = len(o.t)
@@ -44,13 +44,13 @@ class Huuru:
                 i0 = int(np.clip(round((a0 - o.t[0]) / dt), 0, n - 1))
                 a = o.t - a0
                 elo = np.clip(a, 0, kesto)
-                k = 3.2                                                              # ilmanvastus: vauhti sammuu nopeasti
-                v0 = nop[i0] + ete[i0] * r.uniform(.7, 1.2) + r.normal(0, .06, 3)
+                k = 2.4                                                              # ilmanvastus: vauhti sammuu nopeasti
+                v0 = nop[i0] + ete[i0] * (1.45 - .95 * j / max(kerralla - 1, 1)) * r.uniform(.85, 1.15) + r.normal(0, .10, 3)      # puhalluksen alku lentää pisimmälle: vana suusta poispäin, ei pallo
                 P0 = su[i0] if a0 >= o.t[0] else su[0] + nop[0] * (a0 - o.t[0])
                 P = P0 + v0 * ((1 - np.exp(-k * elo)) / k)[:, None] + (np.array(tuuli) + [0, 0, .05]) * elo[:, None]
                 P = np.where((a < 0)[:, None], su, P)
-                koko = np.where((a < 0) | (a > kesto), .0005, (.028 + .15 * np.sqrt(elo)) * r.uniform(.8, 1.2))
-                al = np.where((a < 0) | (a > kesto), 0, .34 * voima * ohut * (1 if vau < 1 else 1.25 - .9 * j / kerralla) * np.clip(elo / .10, 0, 1) * np.exp(-elo / .75) * np.clip((kesto - elo) / .5, 0, 1))
+                koko = np.where((a < 0) | (a > kesto), .0005, (.022 + .19 * np.sqrt(elo)) * r.uniform(.6, 1.35))
+                al = np.where((a < 0) | (a > kesto), 0, .34 * voima * ohut * (1 if vau < 1 else 1.25 - .9 * j / kerralla) * np.clip(elo / .10, 0, 1) * np.exp(-elo / .52) * np.clip((kesto - elo) / .5, 0, 1))
                 if al.max() < .004:
                     continue
                 ob = Q.verkko("huuru", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], m)

@@ -431,11 +431,15 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia
     e.kaanna(yla, M.kierto_akselista(np.tile([0, 1.0, 0], (n, 1)), -.10 * tyo * puoli))
     e.kaanna(yla, M.kierto_akselista(np.tile(sivu, (n, 1)), .07 * tyo * M.gauss(np.maximum(nosto["L"], nosto["R"]), 3)))
     for q in "LR":
-        koh = P[f"foot.{q}"] + np.array([0, 1.0, 0]) * ((syv + .07) * nosto[q])[:, None] - ete[None] * (.05 * nosto[q])[:, None]
+        koh = P[f"foot.{q}"] + np.array([0, 1.0, 0]) * ((.70 * syv + .05) * nosto[q])[:, None] + ete[None] * (.19 * nosto[q])[:, None]      # jalka nousee kuopasta polvi edellä, ei kantapää takana
         e._kaksi(f"upperleg01.{q}", f"lowerleg01.{q}", f"foot.{q}", [f"upperleg01.{q}", f"upperleg02.{q}"], [f"lowerleg01.{q}", f"lowerleg02.{q}"], [], koh, np.ones(n), np.tile(ete, (n, 1)))
+        f = np.einsum("nij,j->ni", e.G[f"foot.{q}"], (lambda x: x / np.linalg.norm(x))(h.luut[f"toe2-1.{q}"]["paa"] - h.luut[f"foot.{q}"]["paa"]))
+        tav = np.tile(ete * .94 - np.array([0, .34, 0]), (n, 1))                             # ilmassa jalkaterä lähes vaakaan: pohja ei näy taakse
+        ku = np.arccos(np.clip((f * tav).sum(1), -1, 1)) * .75 * nosto[q]
+        e.kaanna({f"foot.{q}": 1.0}, M.kierto_akselista(np.cross(f, tav), ku))
     # kädet tasapainona: vähän irti kyljistä
     for q, sg in (("L", 1), ("R", -1)):
-        e.kaanna({f"upperarm01.{q}": 1, f"upperarm02.{q}": 1, f"lowerarm01.{q}": .6, f"lowerarm02.{q}": .6, f"wrist.{q}": .5}, M.kierto_akselista(np.tile(ete, (n, 1)), sg * (.13 + .10 * M.gauss(nosto["R" if q == "L" else "L"], 3)) * tyo))
+        e.kaanna({f"upperarm01.{q}": 1, f"upperarm02.{q}": 1, f"lowerarm01.{q}": .6, f"lowerarm02.{q}": .6, f"wrist.{q}": .5}, M.kierto_akselista(np.tile(ete, (n, 1)), sg * (.035 + .055 * M.gauss(nosto["R" if q == "L" else "L"], 3)) * tyo))
     e.nosto, e.syv = nosto, syv
     # aiemmat askeleet: jälki tulee kuvaan jostakin
     as_ = np.linalg.norm(e.L[-1, [0, 2]] - e.L[0, [0, 2]]) / max(1, sum(o.t0 <= q <= o.t1 for q in b))
@@ -502,7 +506,7 @@ def poyhy(o, e, hetket, maa, voima=1.0, siemen=5):
         for _ in range(int(16 * voima)):
             a = r.uniform(0, 6.28)
             H_.append((t + r.uniform(-.02, .05), p[0] + .12 * math.cos(a), -p[2] + .12 * math.sin(a), z + .02, .8 * math.cos(a) * voima, .8 * math.sin(a) * voima, r.uniform(.1, .7) * voima, r.uniform(.05, .12) * voima, r.uniform(.4, 1.0)))
-        lo.isku(t, (p[0], -p[2], z + .02), (0, 0, 1), int(60 * voima), 1.1 * voima, .009, .9, lattia=z - .02, ala=.16)
+        lo.isku(t, (p[0], -p[2], z + .02), (0, 0, 1), int(20 * voima), 1.1 * voima, .0055, .9, lattia=z - .02, ala=.16)
     lo.valmis()
     o.joka(lambda t, i: lo.paivita(t))
     if H_:
