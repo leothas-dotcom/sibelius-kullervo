@@ -1,6 +1,6 @@
 """Musiikki näkyviin valmiisiin ruutuihin: soi.py ruudut kerros ulos [otos@osuus:osuus ... = koekuva]
-Rytmi luetaan yhdestä asiasta kerrallaan: jokainen polkaisu synnyttää yhden uuden railon, joka välähtää juuri iskulla ja rauhoittuu ennen seuraavaa. Vanhat railot vain hengittävät hitaasti orkesterin voiman mukana.
-Mitattu iso isku (annotations/iskut_kullervo1.json) sytyttää koko jään kerran. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
+Valo on jousen veto: fraasin kaari (annotations/fraasi_kullervo1.json) kasvaa ja laskee 2-6 sekunnissa, ja sen harja kulkee railoja pitkin rannalta ulapalle. Kaaren huippu on kuvan keskellä silloin, kun se soi.
+Polkaisu synnyttää railon, joka piirtyy ja lämpenee valon sisään ilman välähdystä. Vain isoin orkesterin isku (annotations/iskut_kullervo1.json) kohottaa koko jään valoa, pehmeästi. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
 Kerros on valokerros.py:n mittatieto (peitto, matka, tuoreus), joten valo jää hänen ja puiden taakse. Säätö ei vaadi uutta renderöintiä."""
 import json
 import sys
@@ -15,14 +15,16 @@ J = Path(__file__).resolve().parent.parent
 FPS = 24
 SUMEA = {"a02": 6.0, "a04": 3.0, "a06": 3.0, "a06b": 2.5}                                                    # otokset, joissa järvi on epätarkka (pikseleitä, 1920 leveä kuva)
 _a = json.load(open(J / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
-AJAT, TAHDIT = {k: v["t"] for k, v in _a["ajat"].items()}, sorted(_a["tahdit"].values())
+AJAT = {k: v["t"] for k, v in _a["ajat"].items()}
 _i = json.load(open(J / "annotations" / "iskut_kullervo1.json", encoding="utf8"))
-PUOLET, ISOT = {float(k): v for k, v in _i["puolitahdit"].items()}, _i["isot"]
+PUOLET = {float(k): v for k, v in _i["puolitahdit"].items()}
+KAARET = json.load(open(J / "annotations" / "fraasi_kullervo1.json", encoding="utf8"))["kaaret"]
+ISOT = [(a, w) for a, w in _i["isot"] if w >= .8 and min(abs(a - q) for q in AJAT.values()) < .11]           # vain isku, josta oppaankin mukaan alkaa uusi asia; muut kuuluvat fraasin kaareen
 _t = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
 
 
 class Soitto:
-    """Voima (paisutukset), aksentit ja ryhmät äänestä."""
+    """Voima (paisutukset), fraasin kaaret, isot iskut ja ryhmät äänestä."""
     def __init__(self):
         def lue(n):
             o = json.load(open(J / "build/kullervo1" / f"{n}.json", encoding="utf8"))
@@ -31,29 +33,25 @@ class Soitto:
         e = gaussian_filter1d(o[:, on["orkesteri_taso"]].astype(float), 3)
         lo, hi = (gaussian_filter1d(f(e, 30 * 7), 30) for f in (minimum_filter1d, maximum_filter1d))
         self.v = .6 * np.clip((e - lo) / (hi - lo + .05), 0, 1) + .4 * np.clip((e - .35) / .5, 0, 1)          # paikallinen paisutus + todellinen taso
-        a = e[:300]                                                                                          # alkukeinunta soi hiljaa: sen oma asteikko
-        self.d = np.clip((a - np.percentile(a[25:], 5)) / (np.percentile(a[25:], 97) - np.percentile(a[25:], 5)), 0, 1.1)
         self.vask = gaussian_filter1d(s[:, sn["muut_vasket"]].astype(float), 6)
         self.hidas = gaussian_filter1d(self.v, 18)                                                           # pohja hengittää: 0,6 s tasoitus, ei lepatusta
         self.torvi = [PUOLET[k] for k in (13, 15, 17)]
-        self.polku = [t for k, t in PUOLET.items() if 20 <= k <= 49 and (k == int(k) or k >= 22.5)]            # polkaisut: ensin tahdeittain, t. 22,5:stä puolinuotein
+        q = np.arange(int(KAARET[-1][2] * 50) + 1) / 50
+        self.k = sum(w * _t(q, a, h) * (1 - _t(q, h, b)) for a, h, b, w in KAARET)
 
     def voima(self, t):
         return float(np.interp(t * 30, np.arange(len(self.hidas)), self.hidas))
 
-    def digi(self, t):
-        return float(np.interp(t * 30, np.arange(300), self.d))
+    def kaari(self, t):
+        """Fraasin kaari 0-1 hetkellä t; t saa olla kuva, jossa jokaisella pisteellä on oma viiveensä."""
+        return np.interp(t, np.arange(len(self.k)) / 50, self.k)
 
     def vasket(self, t):
         return float(np.interp(t * 30, np.arange(len(self.vask)), self.vask))
 
-    def polkaisu(self, t, vaim=.13):
-        """Kevyt sykäys koko jäässä tasan polkaisun ruudussa: uusi railo tulee penkan takaa näkyviin vasta 1-2 ruutua myöhemmin."""
-        return max([np.exp(-max(0, t - a) / vaim) for a in self.polku if t - a > -.5 / FPS] or [0])
-
-    def isku(self, t, vaim=.30):
-        """Ison iskun valo: täysi heti iskun ruudussa, sitten tasainen sammuminen."""
-        return max([w * np.exp(-max(0, t - a) / vaim) for a, w in ISOT if t - a > -.5 / FPS] or [0])
+    def isku(self, t, nousu=.10, vaim=.55):
+        """Ison iskun valo: nousee kymmenesosasekunnissa ja sammuu yli sekunnin."""
+        return max([w * _t(t, a, a + nousu) * np.exp(-max(0, t - a - nousu) / vaim) for a, w in ISOT if t > a] or [0])
 
 
 def hehku(L):
@@ -64,13 +62,10 @@ def hehku(L):
 
 
 def digi(x, t, S):
-    """Digitaalinen Koli: korkeuskäyrät ja ruudukko hengittävät jousten voimalla; joka tahdin alku lähtee valona vuorelta katsojaa kohti."""
+    """Digitaalinen Koli: korkeuskäyrät ja ruudukko hengittävät fraasin kaarella, jonka harja kulkee vuorelta katsojaa kohti."""
     h, w = x.shape[:2]
     y = np.linspace(0, 1, h)[:, None]
-    g = np.full((h, 1), .16 + 1.9 * S.digi(t))
-    for a in [q for q in TAHDIT if 0 <= t - q < 1.3]:
-        u = (t - a) / 1.3
-        g += 2.6 * (1 - u) ** 1.2 * np.exp(-((y - (.30 + .80 * u ** 1.4)) / (.05 + .10 * u)) ** 2)
+    g = .20 + 3.0 * S.kaari(t - 1.7 * ((y - .30) / .75 - .5)) ** 1.3
     g = np.repeat(g, w, 1)
     nimi = _t(np.arange(w) / w, .30, .34) * (1 - _t(np.arange(w) / w, .67, .71)) * (_t(y, .09, .12) * (1 - _t(y, .28, .31)))      # nimen teksti palaa tasaisesti
     return x * (1 + (g - 1) * (1 - nimi * float(1 - _t(t, AJAT["teema_klarinetti"] - .05, AJAT["teema_klarinetti"] + .05))))[..., None]
@@ -103,17 +98,22 @@ def soi(im, ker, t, S, nimi):
         ika = np.where(R > .004, -np.log(np.clip(B / np.maximum(R, .004), 1e-4, 1)) / .8, 9)                    # sekunteja railon synnystä
         if nimi != "a06":
             x = x * (1 - .85 * np.clip(cv2.GaussianBlur(R, (0, 0), 1.0) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku pois, musiikki tilalle
-        uusi = 4.2 * np.exp(-ika / .15) + 1.5 * np.exp(-ika / .55)                                              # polkaisun railo
+        synty = 1 - np.exp(-ika / .25)                                                                          # polkaisun railo piirtyy ensin tummana ja lämpenee sitten
+        uusi = 1.3 * synty * np.exp(-ika / 1.2)
+        P, Q = (cv2.GaussianBlur(q, (0, 0), 2.5 * w / 1920) for q in (R, G))
+        matka = 260 * Q / np.maximum(P, 1e-4)                                                                  # metrejä iskukohdasta (valokerros.MATKA)
+        viive = 1.15 * (np.log1p(matka / 8) - 1.1) + 1.0 * (np.arange(w, dtype=np.float32) / w - .5)            # harja kulkee rannalta ulapalle ja ajosuuntaan; kuvan keskellä se on fraasin huipulla
+        K = S.kaari(t - viive).astype(np.float32)
         kulta = np.zeros_like(R)
-        syaani = .28 + .85 * v ** 1.5 + 2.8 * l
+        syaani = .14 + 2.7 * K ** 1.4 + .9 * l
         laituri = nimi in ("a02", "a02b") and t < PUOLET[18]                                                   # laiturilla torvi soi yksin: uusi railo on sen kultaa
-        syaani = .45 * syaani + 0 * R if laituri else syaani + uusi + 1.5 * S.polkaisu(t)
+        syaani = .45 * syaani if laituri else syaani + uusi * (.35 + .65 * K)
         for a in S.torvi:
             q = t - a
-            if -.5 / FPS < q < 3:
-                kulta += (1.0 + .75 * uusi) * np.exp(-max(q, 0) / .9)
+            if 0 < q < 4:
+                kulta += (1.3 + 1.6 * uusi) * _t(q, 0, .30) * np.exp(-q / 1.1)
         val = np.clip(syaani / 3.5, 0, 1)[..., None]
-        L = R[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .50, .10]))
+        L = (R * synty)[..., None] * (syaani[..., None] * (np.array([.16, .60, .92]) * (1 - val) + np.array([.62, .92, 1.0]) * val) + kulta[..., None] * np.array([1.0, .50, .10]))
         L = L.astype(np.float32) * .62
         x = x + L + hehku(L) * (.9 + .8 * v)
     r = np.clip((x[..., 0] - x[..., 2]) / (x[..., 0] + .02), 0, 1) * _t(x[..., 0], .10, .55)                     # iltarusko ja sen heijastus
