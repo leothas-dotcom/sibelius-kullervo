@@ -152,7 +152,7 @@ def p03(o):
 def p04(o):
     """Viulut jäävät huipulle, voima valuu pois: bussin näyttö vaihtuu, SEURAAVA KALERVOLA, ja pysäytysnappi palaa punaisena. Hän katsoo taloa piirroksensa läpi."""
     HL._yo(o, .62)
-    ts = o.t0 + .55
+    ts = tahti(361)                                                                    # näyttö vaihtuu tahdin alussa
     HL._sijaistalo(o, 7, 30)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
     bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(t >= ts), teksti=lambda t: ("SEURAAVA", "KALERVOLA") if t >= ts else ("7 KOLI", ""), sisa=.8)
@@ -172,7 +172,7 @@ def p04b(o):
     maa, P, m = HM.harju(o, lahi=(-6, 8, -10, 14), kaista=(-30, 220), alue=(-60, 60, -40, 330), pysakki=False, kiellot=[(*kam, 3.4)], linjat=[(kam, (2, 60), 3.0)])
     h = mies(o, 1)
     e = ME.seisoo(o, h, maa, PI + .10, (3.65, -.4), a=1.4, nop=.3, rauha=.9, syv=0.0)
-    lah = o.t0 + 1.2
+    lah = tahti(366)                                                                   # bussi lähtee tahdin alussa
     y = lambda t: 2.6 + (0 if t < lah else .5 * 1.25 * min(t - lah, 7.0) ** 2 + max(t - lah - 7.0, 0) * 8.75)
     su = lambda q: math.atan2(1.0, float(maa.kaista(q + 3) - maa.kaista(q - 3)) / 6)
     PY.Bussi(o, lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))), su(y(t))), maa=maa)
@@ -185,7 +185,7 @@ def p04b(o):
     o.kamera(lambda t, i: (np.array([-2.9, -8.2 + .7 * S_(t, o.t0, o.t1), 1.50]), np.array([2.0, 9, 1.95]), 30), None, keinu=.35)
 
 
-LISTA = [("p01", T("T_kertaus"), p01), ("p01b", T("T_kaari"), p01b), ("p02", T("T_syoksy"), p02), ("p02b", T("T_basso_askeltaa"), p02b), ("p03", T("T_paisutus"), p03), ("p04", T("laajennus"), p04), ("p04b", T("laajennus_trioli") + 3.3, p04b)]
+LISTA = [("p01", T("T_kertaus"), p01), ("p01b", T("T_kaari"), p01b), ("p02", T("T_syoksy"), p02), ("p02b", T("T_basso_askeltaa"), p02b), ("p03", T("T_paisutus"), p03), ("p04", T("laajennus"), p04), ("p04b", tahti(365), p04b)]
 LOPPU = T("silta_huilu")
 
 

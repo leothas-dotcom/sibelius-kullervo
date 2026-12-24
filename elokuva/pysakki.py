@@ -759,7 +759,7 @@ def _ketju(s, op, a):
 
 class Otsalamppu:
     """Nauha ja lamppu Kullervon otsalla: seuraa pään luuta. sytytys(t) 0..1. Kutsutaan nayttele-kutsun jälkeen. valo = SPOT."""
-    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=88):               # kireys: monesko sadasosa hiuksista jää nauhan alle; kumarassa hiukset valuvat eteen, silloin 60
+    def __init__(self, o, h, sytytys=1.0, teho=1000, aste=30, alas=9.0, kireys=50):               # kireys: monesko sadasosa hiuksista jää nauhan alle. Kaukaa 50 (löysä nauha näyttää lakin lipalta), lähikuvassa 78
         n, C = len(o.t), N.C
         paa, sil = h.luut["head"]["paa"], (h.luut["eye.L"]["paa"] + h.luut["eye.R"]["paa"]) / 2
         v = np.asarray(h.v[:H.K.VARTALO_N], float)
@@ -781,7 +781,7 @@ class Otsalamppu:
         R = np.real(np.fft.ifft(np.fft.fft(R) * (np.abs(np.fft.fftfreq(72, 1 / 72)) < 5))) + .001             # sileä nauha
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
         P = []
-        for dr, dz in ((0, -.0125), (.0022, -.0125), (.0022, .0125), (0, .0125)):
+        for dr, dz in ((0, -.0095), (.0020, -.0095), (.0020, .0095), (0, .0095)):
             P.append(np.stack([(R + dr) * np.sin(a), Z(a, R) + dz, (R + dr) * np.cos(a)], 1))
         V = np.stack(P, 1).reshape(-1, 3) + kes - paa
         i = np.arange(72)[:, None] * 4 + np.arange(4)
