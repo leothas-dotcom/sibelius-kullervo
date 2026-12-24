@@ -99,9 +99,10 @@ Tykkylumen peittämä kuusimetsä tunturin alla. Aurinko on juuri horisontissa. 
 | m19 | `I_sellot` 3:16,1 | sellojen lämmin laulu, kaksi huokausta | Hän kävelee takaisin omia jälkiään. Kaksi huokausta, kaksi huurua. |
 | m20 | `nikottelu` 3:24,3 | seitsemän purskausta | Pyörä on lumen peitossa. Hän polkee sen irti, takapyörä sutii seitsemän kertaa ennen kuin se pitää. |
 
-### Aalto 3: harju, pysäkki, pöllö ja vastatuuli (3:30–7:07, `tuisku.py`, `pysakki.py`, `pollo.py`)
+### Aalto 3: harju, pysäkki, pöllö ja takatalven myrsky (3:30–7:07, `harju.py`, `harju_maa.py`, `pysakki.py`, `pollo.py`)
 Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikki palaa alkuun muuttuneena; paikka harju. **Paikka:** Punkaharju, kapea mäntyharju ja tie kahden veden välissä (oikea korkeusmalli). **Pointti:** hän osaa vielä leikkiä, ja leikki vie hänet mukanaan niin, että hän myöhästyy bussista. Lopussa hän osaa olla jahtaamatta, ja pöllö tulee itse. **Sama mutta erilainen:** pääteeman palatessa (3:53) palaa myös alun kuva (sama profiili kuin 0:16), mutta lamppu on auringon tilalla, tie järven tilalla ja yö. **Aika kuluu:** ensimmäinen puolikas on kaamoksen talvea, tästä alkaa kevättalvi: räntää, märkä tie joka heijastaa valot, vettä jään päällä, tippuvat räystäät. Täyttä kevättä ei tule, koska musiikki jää e-molliin. **Näyttötaulu** kertoo tarinan selittämättä: linja 7, 3 min, 2 min, 1 min, 58 min.
 **Mitattu:** 3:30–4:31 on kehittelyn hiljaisin jakso (−25…−35 dB huipusta) → pieni paikka. 4:56 lähes täysi tyhjyys, 5:02 ainoa iso isku → bussi. 5:29 alkaa hiljaa, voima kasvaa neljänä aaltona (−16, −8, −8, −4 dB) → aava, jossa jokainen aalto muuttaa hänen tilaansa.
+**Myrsky (Niko 24.12.: "pitäisikö se ottaa mukaan tähän suunnitelmaan?"):** kyllä. Ensimmäinen myrsky on 2:58 metsänrajalla, toinen 5:29–6:28 penkereellä. Räntä muuttuu lumeksi: talvi iskee vielä kerran takaisin, neljänä aaltona musiikin mukana, ja vasta duuri 6:28 sulattaa sen. Aallot erottaa näkyvyys, ei pelkkä lumen määrä.
 
 | Otos | Ankkuri | Musiikissa | Kuvassa |
 |---|---|---|---|
@@ -121,11 +122,11 @@ Niko 24.12.: uusi paikka, ei enää pyörää, poroja ja samaa metsää; musiikk
 | y12 | `c_kudos` 5:03 | nopea kudos, teema puolta hitaampana | Näyttö: 7, 58 MIN. Bussin nostama räntä ja vesi pyörii nopeasti, punaiset valot loittonevat hitaasti märässä tiessä. |
 | y13 | `c_isku` 5:14 | hidas teema täytenä | Hän lähtee kävelemään harjutietä. Liiketunnistinlamput: hitaan teeman joka sävelellä syttyy yksi lamppu hänen kohdallaan ja edellinen sammuu. |
 | y14 | `as_molli` 5:22 | torven aihe vilahtaa | Viimeisen lampun päällä pöllö, valo hetken kultainen. Se lentää pimeään, sinne minne tie jatkuu. `c_kaari`: hän lähtee perään. |
-| y15 | `O_huilu` 5:29 | basso lukittuu, huilu aloittaa kirkkaan melodian p | Harju loppuu: tie jatkuu penkereenä järvenselälle, molemmin puolin jäätä, jonka päällä on vettä. Melkein tyyntä, horisontissa ohut vaalea juova. `purkaus_1`, `_2`: ensimmäiset puuskat, hän kävelee yhä. |
-| y15b | `O_juoksu` 5:40, `triangeli_3` 5:44 | juoksu ylös, helinä | Puuska nostaa veden ja rännän, tuuli hellittää: tähdet taivaalla ja veden pinnassa. Ei revontulia (ne kuuluvat kohtaan 8:28). |
-| y16 | `purkaus_3` 5:51 → huippu 5:56,5 | nousu ja huuto | Hän nojaa tuuleen, kerää voimaa ja vetää henkeä koko nousun; suu aukeaa vasta huipulla. |
-| y16b | `purkaus_4` 5:59 → huippu 6:03,8 | sama korkeammalta | Sama kaukaa: vesi lähtee jään päältä renkaana hänestä poispäin. |
-| y17 | `loppupaisutus` 6:07 → `lautanen_1` 6:13 | juoksu juoksun perään | Hän ei enää pääse eteenpäin. Lautasella kylmä, harmaa lumiseinä nielee heijastimet ja lampun valon. Kirkas valkoinen säästetään 6:28:aan. |
+| y15 | `O_huilu` 5:29 | basso lukittuu, huilu aloittaa kirkkaan melodian p | Harju loppuu: tie jatkuu penkereenä järvenselälle, molemmin puolin jäätä, jonka päällä on vettä. Melkein tyyntä, horisontissa ohut vaalea juova. Räntä harvenee yksittäisiksi lumihiutaleiksi. `purkaus_1`, `_2`: ensimmäiset puuskat, lumi juoksee tien yli matalana, hän kävelee yhä. |
+| y15b | `O_juoksu` 5:40, `triangeli_3` 5:44 | juoksu ylös, helinä | Puuska nostaa lumen ilmaan, tuuli hellittää: tähdet taivaalla ja veden pinnassa. Ei revontulia (ne kuuluvat kohtaan 8:28). |
+| y16 | `purkaus_3` 5:51 → huippu 5:56,5 | nousu ja huuto | **Myrsky.** Lumi tulee vaakasuoraan. Hän nojaa tuuleen, kerää voimaa ja vetää henkeä koko nousun; suu aukeaa vasta huipulla. |
+| y16b | `purkaus_4` 5:59 → huippu 6:03,8 | sama korkeammalta | Sama kaukaa: pieni mies ja lamppu myrskyn keskellä. Lumi väistyy hänestä renkaana poispäin ja sulkeutuu takaisin. |
+| y17 | `loppupaisutus` 6:07 → `lautanen_1` 6:13 | juoksu juoksun perään | Hän ei enää pääse eteenpäin. Aurausviitat katoavat yksi kerrallaan kaukaa lähelle, ja lautasella kylmä, harmaa lumiseinä nielee lampun valon. Kirkas valkoinen säästetään 6:28:aan. |
 | y18 | `ketju_1`–`4` 6:15 | neljä laskevaa mollisointua | Paino, ei tuuli: hän pysähtyy, toinen polvi, toinen polvi, pää painuu ja otsalamppu sammuu. |
 | y19 | `E_duuri` 6:28 | mollin sijasta duuri, lautanen | **Aurinko** järvenselän yli: kevään ensimmäinen aamu. Värimaailma vaihtuu yhdessä ruudussa, koko selkä peilaa taivasta, harju takana kullassa. |
 | y20 | `pizzicatot` 6:33 | lukemattomia näppäyksiä | Kaikki sulaa: joka näppäyksellä yksi pisara putoaa aurausviitasta tai katoksen räystäältä, välähtää auringossa ja tekee renkaan veteen (vesi jään päällä, ei jää). |

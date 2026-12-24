@@ -2963,3 +2963,7 @@ Päätös: 7:07 seuraava bussi pysähtyy, 7:18–8:08 bussimatka Kolille (sama m
 > (klo 3.45, bussista) "ei se nyt voi istua minuuttia niin kuin (bussissa) tekemättä mitään. Se nyt on ehkä vähän tylsä kohtaus. Eli olisiko sitten siinä jotain sellaista, että se saa jotenkin niin kuin tuoda jotenkin katsojille siinä kohtaa idea sit siitä kodista (...) Kullervo 2027 teemaan (...) sinun tehtävä on nyt miettiä nyt tämä juttu niin kuin oikeasti läpi sillä tavalla niin kuin kohtaus kohtaukselta (...) samalla tarkkuudella niin kuin loppuun asti."
 
 Ratkaisu: talo, jonka hän piirtää huuruiseen lasiin (3:39 haihtuu, 7:47 oikea talo osuu piirrokseen); pysäkin nimi KALERVOLA bussin näytössä.
+
+> (24.12. aamuyöllä, listan jälkeen) "Joo, sä olit siis tehnyt jonkun talvimyrskykohtauksenkin siis sinne. Elikkä pitäisikö se ottaa mukaan tähän suunnitelmaan? Sä et sitä maininnut tuossa ollenkaan äsken."
+
+Päätös: myrsky on mukana kahdesti. 2:58 metsänrajalla (rakennettu, jäi listasta, koska lista alkoi 3:30:stä) ja 5:29–6:28 penkereellä oikeana lumimyrskynä eikä räntänä: neljä aaltoa, huippu 6:15, duuri 6:28 sulattaa.
