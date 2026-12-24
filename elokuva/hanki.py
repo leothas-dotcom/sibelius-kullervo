@@ -470,6 +470,23 @@ def jono(rata, maa, syv, a=.10, b=.075, vali=.42, sivu=.13, siemen=3):
     return out
 
 
+def laukkajono(rata, maa, syv=.15, siemen=0, askel=2.6):
+    """Laukkaavan poron jäljet: neljä sorkkaa ryppäänä ja sitten pitkä väli, jokainen askel vähän erilainen. Tasavälinen jono näyttää pisteviivalta."""
+    ra, r = np.asarray(rata, float), np.random.default_rng(siemen)
+    L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(ra, axis=0).T))])
+    f = lambda q: np.array([np.interp(q, L, ra[:, 0]), np.interp(q, L, ra[:, 1])])
+    out, l, k = [], r.uniform(0, askel), r.uniform(.88, 1.10)
+    while l < L[-1] - 1.6:
+        for e, s in ((0, -.13), (.34, .10), (.98, -.08), (1.42, .12)):
+            q = l + (e + r.normal(0, .07)) * k
+            d = f(q + .1) - f(q - .1)
+            d /= np.linalg.norm(d) + 1e-9
+            p = f(q) + np.array([-d[1], d[0]]) * (s + r.normal(0, .045))
+            out.append((p[0], p[1], float(maa(p[0], p[1])) - syv * r.uniform(.55, 1.15), .105 * r.uniform(.85, 1.25), .065 * r.uniform(.85, 1.15), math.atan2(d[0], -d[1]) + r.normal(0, .16)))
+        l += askel * k * r.uniform(.88, 1.12)
+    return out
+
+
 def poyhy(o, e, hetket, maa, voima=1.0, siemen=5):
     """Pieni lumi, joka lentää jalan osuessa hankeen, ja paakut, jotka vyöryvät reiän reunalta."""
     import metsa as ME

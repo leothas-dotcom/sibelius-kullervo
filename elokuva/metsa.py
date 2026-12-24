@@ -1409,11 +1409,11 @@ def m17(o):
     ei_pudotusta(o, maa, P)
     r, ra = np.random.default_rng(2), []
     x = np.linspace(-24, 24, 70)
-    for j in range(9):
-        y0 = 1.0 + .52 * j + r.uniform(-.2, .2)
-        ra.append(np.column_stack([x, y0 + .18 * np.sin(x * .4 + j) + .030 * np.maximum(x + 1.0, 0) ** 1.75]))
-    for q in ra:
-        o.hanki.jalki(HK.jono(q, maa, .15, .10, .085, .40, .13))
+    for j in range(17):                                                                     # jokainen poro omaa rataansa: tiheintä keskellä, ja radat risteävät
+        y0 = 1.15 + 4.3 * r.beta(1.7, 1.9)
+        ra.append(np.column_stack([x, y0 + r.uniform(.10, .30) * np.sin(x * r.uniform(.25, .5) + r.uniform(0, 6)) + r.normal(0, .012) * x + .030 * np.maximum(x + 1.0, 0) ** 1.75]))
+    for j, q in enumerate(ra):
+        o.hanki.jalki(HK.laukkajono(q, maa, .15, j))
     y = np.linspace(-16, -.35, 30)
     o.hanki.jalki(HK.jono(np.column_stack([-.030 * (y + .35) ** 2 * .25, y]), maa, .20, .19, .11, .66, .13))
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
