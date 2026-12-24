@@ -145,6 +145,12 @@ if __name__ == "__main__":
     for n, t0, t1 in O:
         m = int(round((t1 - t0) * FPS))
         i_ = range(m) if not vain else [min(m - 1, int(q * m)) for q in vain.get(n, [])]
+        on = {int(q.stem) for q in (A / n).glob("[0-9]*.jpg")} if (A / n).is_dir() else set()
+        if not vain and len(on) < m:                                                        # karkea versio (joka toinen ruutu) tai otos, jota ei ole tässä kansiossa
+            print("ruutuja", n, len(on), "/", m)
+            i_ = sorted(on)
+        if not i_:
+            continue
         (U / n).mkdir(exist_ok=True)
         T += [(str(A / n / f"{i:05d}.jpg"), str(K / n / f"{i:05d}.png"), str(U / n / f"{i:05d}.jpg"), t0 + i / FPS, n) for i in i_ if t0 + i / FPS >= 0 or n == "a00"]
         puuttuu = [q[1] for q in T if q[4] == n and n not in ("a00", "a01") and not Path(q[1]).exists()]

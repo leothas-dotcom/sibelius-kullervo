@@ -80,11 +80,12 @@ class Lumiverho:
         iso = s.kohina(yht(.030, .055, .085), 1.0, 3, .5)                                          # puuskan muoto: välillä lähes kirkasta, välillä ei näe mitään
         a = s.m("MULTIPLY", s.ala(hieno, .43, .80), s.m("ADD", .18, s.m("MULTIPLY", s.ala(iso, .38, .66), .95)))
         mz = s.m("ADD", .55, s.m("MULTIPLY", s.m("EXPONENT", s.m("MULTIPLY", s.m("MAXIMUM", s.m("SUBTRACT", z, s.arvo("maa", 0)), 0), -.30)), .75))      # tihein lähellä hankea
+        a = s.m("MULTIPLY", a, s.ala(s.m("SUBTRACT", z, s.attr("mk", "Fac")), .02, 1.1))                  # verho haihtuu maata kohti: taso leikkaisi tien suorana vaakaviivana
         a = s.m("MULTIPLY", s.m("MULTIPLY", s.m("MULTIPLY", a, mz), s.attr("al", "Fac")), s.arvo("voima", 0), raja=True)
         e = s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeEmission", {"Color": vari, "Strength": valo}), 1: s.n("ShaderNodeBsdfTranslucent", {"Color": (.70, .76, .90)})})
         s.t.links.new(s.n("ShaderNodeMixShader", {0: a, 1: s.n("ShaderNodeBsdfTransparent"), 2: e}).outputs[0], ul.inputs[0])
         k, self.m, self.maa, self.peitto = len(matkat), m, maa, peitto
-        self.ob = Q.verkko("lumiverho", np.zeros((k * 4, 3)), np.arange(k * 4).reshape(-1, 4), m, dict(sk=np.repeat((9.0 / self.d) ** .7, 4), no=np.repeat(np.arange(k) * 7.31, 4), al=np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]), 4)))
+        self.ob = Q.verkko("lumiverho", np.zeros((k * 4, 3)), np.arange(k * 4).reshape(-1, 4), m, dict(sk=np.repeat((9.0 / self.d) ** .7, 4), no=np.repeat(np.arange(k) * 7.31, 4), al=np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]), 4), mk=np.zeros(k * 4)))
         self.ob.visible_shadow = self.ob.visible_glossy = self.ob.visible_diffuse = False
         o.joka(self.paivita)
 
@@ -97,6 +98,8 @@ class Lumiverho:
         k = 18.0 / f * 1.35                                                                          # puolikas kuva-ala ja vara käsivaran keinunnalle
         V = np.array([[c + d * (e + sx * k * r + sy * k * y) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for d in self.d])
         self.ob.data.vertices.foreach_set("co", V.reshape(-1).astype(np.float32))
+        q = c + e * self.d[:, None]
+        self.ob.data.attributes["mk"].data.foreach_set("value", np.repeat(np.asarray(self.maa(q[:, 0], q[:, 1]), np.float32), 4))
         self.ob.data.update()
         nn = self.m.node_tree.nodes
         nn["aika"].outputs[0].default_value, nn["voima"].outputs[0].default_value = t, self.peitto * float(self.voima(t))
