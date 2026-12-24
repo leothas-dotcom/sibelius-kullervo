@@ -13,8 +13,8 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                                       # koko elokuva samassa 2:1-kuvassa
 # aikajana: jaksot järjestyksessä; jokaisella kansiot parhaasta huonoimpaan
-JAKSOT = [("alku", ["alku6_filmi"]), ("metsa", ["metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi", "kuvat_filmi/harju"]),
-          ("paluu", ["paluu_filmi", "paluu_luonnos_filmi", "kuvat_filmi/paluu"]), ("koti", ["koti_filmi", "koti_luonnos_filmi", "kuvat_filmi/koti"])]
+JAKSOT = [("alku", ["alku6_filmi"]), ("metsa", ["metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi"]),
+          ("paluu", ["paluu_filmi", "paluu_luonnos_filmi"]), ("koti", ["koti_filmi", "koti_luonnos_filmi"])]
 KARKEA = {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
 UUSITTU = {"aalto2_filmi": {"s01", "s02", "m01", "m02", "m06", "m09", "m09b", "m09c", "m14", "m16", "m16a", "m16b", "m17", "m20"}, "aalto2b_filmi": {"m16", "m14"}}     # vanhat ruudut, joita ei enää käytetä
 
@@ -94,9 +94,15 @@ def kuva(q):
     return x
 
 
+def aanen_kesto():
+    """Video kestää äänen loppuun: viimeisen kuvan jälkeen on mustaa."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "build/kullervo1/soundtrack.wav"], capture_output=True, text=True)
+    return float(r.stdout)
+
+
 if __name__ == "__main__":
     J = janat()
-    ulos, t0, t1 = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else J[0][1], float(sys.argv[3]) if len(sys.argv) > 3 else J[-1][2]
+    ulos, t0, t1 = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else J[0][1], float(sys.argv[3]) if len(sys.argv) > 3 else aanen_kesto()
     ty, tila = [], {}
     nykyinen = 0
     for f in range(round(t0 * FPS), round(t1 * FPS)):

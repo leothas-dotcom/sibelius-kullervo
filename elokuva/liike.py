@@ -142,7 +142,7 @@ class Esitys:
         for l in ketju_b:
             self.G[l] = R2 @ self.G[l]
 
-    def kasi(self, p, kohde, w, kyynar=None, kammen=None):
+    def kasi(self, p, kohde, w, kyynar=None, kammen=None, akselilla=False):
         """Ranne kohteeseen (kehon akseleissa). kammen: (sormien suunta, kämmenen normaali) maailmassa, jos käden asento määrätään."""
         w = np.broadcast_to(np.asarray(w, float), (self.n,)).copy()
         kohde = np.broadcast_to(np.asarray(kohde, float), (self.n, 3))
@@ -165,6 +165,15 @@ class Esitys:
             self._sekoita(f"lowerarm02.{p}", None, w, puoli=(f"lowerarm01.{p}", f"wrist.{p}", .5))
         else:                                                      # ranne suoraksi kyynärvarren jatkoksi
             self._sekoita(f"wrist.{p}", self.G[f"lowerarm02.{p}"], w * .85)
+        if kammen is not None and akselilla:                       # kyynärvarsi kiertyy vain pituusakselinsa ympäri: hihansuu ei taitu, ja ranne pysyy kohdassaan
+            j = self.luut
+            ak = np.einsum("nij,j->ni", self.G[f"lowerarm01.{p}"], j[f"wrist.{p}"]["paa"] - j[f"lowerarm02.{p}"]["paa"])
+            ak /= np.linalg.norm(ak, axis=1, keepdims=True)
+            E = np.einsum("nij,nkj->nik", self.G[f"wrist.{p}"], self.G[f"lowerarm01.{p}"])
+            si = (np.stack([E[:, 2, 1] - E[:, 1, 2], E[:, 0, 2] - E[:, 2, 0], E[:, 1, 0] - E[:, 0, 1]], 1) * ak).sum(1)
+            ku = 2 * np.arctan2(si, 1 + np.trace(E, axis1=1, axis2=2))
+            self.G[f"lowerarm02.{p}"] = kierto_akselista(ak, ku * .6 * w) @ self.G[f"lowerarm01.{p}"]
+            self._kaksi(f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [], kohde, w, napa)
 
     def _sekoita(self, l, R, w, puoli=None):
         G = self.G[l]

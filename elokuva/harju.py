@@ -121,7 +121,7 @@ def kaarelle(e, keskus, R, a0, k=1):
     return e
 
 
-def kiertaa(o, h, maa, R, a0, k, askeleet, pituus=.62, kumara=.16):
+def kiertaa(o, h, maa, R, a0, k, askeleet, pituus=.76, kumara=.16):                    # alle .75: jalka alkaa liukua (mitattu)
     b = [q for q in askeleet if o.t0 - 4 < q < o.t1 + 4]
     e = M.Kavely(h.luut, "104_02", b, o.t, suunta=0.0, paikka=(0, 0), kumara=kumara, siemen=3, askelia=4, pituus=pituus)
     return TU.maahan(kaarelle(e, MERKKI, R, a0, k), maa)

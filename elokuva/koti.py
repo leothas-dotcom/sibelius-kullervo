@@ -208,7 +208,7 @@ def nyrkilla(e, p, x, z, d, w, kyynar=(-.55, -.75, .30)):
     n = e.n
     koh = np.column_stack([np.full(n, x), np.full(n, LAT + z), -(TA.OVI_Y - RYSTY - d)])
     s = 1 if p == "R" else -1
-    e.kasi(p, koh, w, kyynar=np.array([kyynar[0] * -s, kyynar[1], kyynar[2]]), kammen=KOPUTA)
+    e.kasi(p, koh, w, kyynar=np.array([kyynar[0] * -s, kyynar[1], kyynar[2]]), kammen=KOPUTA, akselilla=True)
     return e
 
 
@@ -270,7 +270,7 @@ def p06(o):
     ko = Koti(o)
     h = mies(o, 1)
     s1 = o.t1 - 4.2
-    e = M.Kavely(h.luut, "104_02", [q for q in TU.puolet() if o.t0 - 3 < q < o.t1 + 3], o.t, suunta=0.0, paikka=(0, 0), kumara=.10, siemen=3, askelia=4, pituus=.62)
+    e = M.Kavely(h.luut, "104_02", [q for q in TU.puolet() if o.t0 - 3 < q < o.t1 + 3], o.t, suunta=0.0, paikka=(0, 0), kumara=.10, siemen=3, askelia=4, pituus=.78)
     s = ME.seisoo(o, h, ko.maa, 0.0, (0, 0), a=1.0, nop=.3, rauha=.7, syv=0.0)
     w = 1 - S_(o.t, s1 - .5, s1 + .3)
     su = PI + .30
@@ -347,7 +347,7 @@ def pielella(e, p, z, w, x=None):
     """Sormet ovenpielen viivalla korkeudella z (n): käsivarsi kulkee seinän suuntaisesti, joten se ei peitä nimeä kameralta."""
     z = np.broadcast_to(np.asarray(z, float), (e.n,))
     koh = np.column_stack([np.full(e.n, (TA.PIELI_X if x is None else x) - .085), z - .045, np.full(e.n, -(TA.PIELI_Y - .040))])
-    e.kasi(p, koh, w, kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.95, .30, -.10]), np.array([.05, .05, -1.0])))
+    e.kasi(p, koh, w, kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.95, .30, -.10]), np.array([.05, .05, -1.0])), akselilla=True)
 
 
 def avain(o, h, p="R", siirto=(0, 0, 0)):
@@ -386,7 +386,7 @@ def p07c(o):
     pl = ko.ta.kohdat["peitelevy"]
     e = ME.seisoo(o, h, ko.maa, 1.96, (-.34, -.44), a=1.4 + o.t0 - T("laulu_kaantyy"), nop=.3, rauha=.7, syv=0.0)
     koh = keho(pl + np.array([-.13, -.17, .02]))
-    e.kasi("L", np.tile(koh, (e.n, 1)), np.ones(e.n), kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.97, .02, -.05]), np.array([.02, 1.0, .22])))
+    e.kasi("L", np.tile(koh, (e.n, 1)), np.ones(e.n), kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.97, .02, -.05]), np.array([.02, 1.0, .22])), akselilla=True)
     e.katso(koh, .9)
     ts = o.t1 - .9
     DE.nayttele(o, h, e, (lambda t: .16 + .78 * float(S_(t, ts, ts + .7)), .3), kangas=False)
@@ -413,7 +413,7 @@ def p08(o):
     DE.nayttele(o, h, e, (.3, lambda t: .25 + .70 * float(S_(t, T("h_urkupiste") - 1.6, T("h_urkupiste") - .2))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35, "hellyys": .45})
     HU.Huuru(o, h, vali=2.4, voima=1.3)
-    valaise(o, h, 30, 30)
+    valaise(o, h, 11, 30)
     a, b, f = SIVU
     o.kamera(lambda t, i: (a + np.array([.55, 0, 0]) * (1 - S_(t, o.t0 - 1, T("h_urkupiste"))), b, f), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.2)
 
@@ -475,7 +475,7 @@ def p09c(o):
     maa = type("M", (), dict(uppo=0.0, __call__=lambda s, x, y: 0 * np.asarray(x, float) + .28))()   # kinos ikkunan alla
     e = ME.seisoo(o, h, maa, PI, (x0 + .46, -.42), a=1.6, nop=.25, rauha=.7, syv=0.0)
     w = S_(o.t, o.t0 + .3, o.t0 + 1.6) * (1 - S_(o.t, tp - .3, tp + .8))
-    e.kasi("R", np.tile(keho((x0 + .66, .045 - .052, za + .42)), (e.n, 1)), w, kyynar=np.array([.7, -.6, .3]), kammen=(np.array([.10, 1.0, -.03]), np.array([0, 0, -1.0])))
+    e.kasi("R", np.tile(keho((x0 + .66, .045 - .052, za + .42)), (e.n, 1)), w, kyynar=np.array([.7, -.6, .3]), kammen=(np.array([.10, 1.0, -.03]), np.array([0, 0, -1.0])), akselilla=True)
     n = S_(o.t, tp, tp + 1.4)[:, None]
     ka = keho((x0 - .1, 2.4, za + .55)) * (1 - n) + keho((x0 - 4.0, -1.5, 1.2)) * n
     e.katso(ka, .85)
@@ -603,6 +603,45 @@ def istumassa(o, h, ko, x=.20, y=-.24, su=-.10, a=1.0, polvet=(.36, .30)):
     return e
 
 
+class Lahipisara:
+    """Pisara läheltä kameraa: roikkuu palkin reunassa, irtoaa ja kulkee kuvan keskikorkeuden (z0) ohi tasan näppäyksellä. voima(t) = kirkkaus ja koko; venyy sulkimen ajan mitan."""
+    def __init__(self, o, paikka, katto, z0, hetket, voima, r=.0034):
+        self.o, self.p, self.k, self.z0, self.h, self.v, self.r = o, np.asarray(paikka, float), katto, z0, sorted(hetket), voima, r
+        m, s, ul = PY.uusi("Lahipisara")
+        l = s.n("ShaderNodeLayerWeight", {"Blend": .35}, "Facing")
+        e = s.n("ShaderNodeEmission", {"Color": (.70, .84, 1.0), "Strength": s.m("MULTIPLY", s.m("ADD", .35, s.m("MULTIPLY", s.m("POWER", l, 2.0), 3.0)), s.arvo("teho", 1.0))})
+        s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfGlossy", {"Color": (.8, .9, 1.0), "Roughness": .05})}).outputs[0], ul.inputs[0])
+        self.m, self.ob = m, []
+        for j in range(2):                                                             # putoava ja seuraavaksi kasvava
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=1.0)
+            q = bpy.context.object
+            q.data.materials.append(m)
+            for x in q.data.polygons:
+                x.use_smooth = True
+            q.visible_shadow = q.visible_diffuse = False
+            self.ob.append(q)
+        self.T = math.sqrt(2 * (katto - z0) / 9.81)
+        o.joka(self.paivita)
+
+    def paivita(self, t, i):
+        a, b = self.ob
+        irti = [h - self.T for h in self.h]
+        j = int(np.searchsorted(irti, t)) - 1
+        w = float(self.v(t))
+        DE._saada(self.m, "teho", 1.6 * w)
+        r = self.r * (.55 + .45 * w)
+        x = t - irti[j] if j >= 0 else 9.0
+        a.hide_render = not 0 <= x < .75
+        if not a.hide_render:
+            ve = 9.81 * x
+            a.location = (self.p[0], self.p[1], self.k - 4.905 * x * x)
+            a.scale = (r, r, r + ve / 96.0)
+        seur = irti[j + 1] if j + 1 < len(irti) else None
+        g = 0.0 if seur is None else float(S_(t, max(seur - .55, irti[j] + .08 if j >= 0 else 0), seur))
+        b.hide_render = g < .05
+        b.location, b.scale = (self.p[0], self.p[1], self.k - .4 * r * g), (r * (.5 + .5 * g),) * 3
+
+
 def p13(o):
     """Syke: mustasta erottuu pisara, joka putoaa räystäältä joka näppäyksellä. Terävyys siirtyy taakse: hän istuu kuistin lattialla ovenpieltä vasten."""
     ko = Koti(o, metsa=False, jarvi=False, kuu=.8, tipan_valo=6.0)
@@ -639,7 +678,7 @@ def p14(o):
     e.L = e.L * (1 - ny)[:, None] + s.L * ny[:, None]
     w = S_(o.t, dis[0] - 1.4, dis[0] - .2)
     koh = np.column_stack([np.full(e.n, TA.PIELI_X - .035), z - .115, np.full(e.n, -(TA.PIELI_Y - .045))])
-    e.kasi("L", koh, w, kyynar=np.array([.7, -.4, .5]), kammen=(np.array([.12, .97, -.22]), np.array([0, .1, -1.0])))
+    e.kasi("L", koh, w, kyynar=np.array([.7, -.4, .5]), kammen=(np.array([.12, .97, -.22]), np.array([0, .1, -1.0])), akselilla=True)
     ka = np.column_stack([np.full(e.n, TA.PIELI_X), z, np.full(e.n, .05)])
     n = S_(o.t, dis[0] - 1.6, dis[0] - .4)[:, None]
     e.katso(keho((.4, -3.0, LAT + .5)) * (1 - n) + ka * n, .8)
@@ -678,6 +717,7 @@ def p14b(o):
     AL.vain(o, (b,), h.osat)
     DE._ei_heijastu(o)
     a, g, f = KUISTILTA
+    Lahipisara(o, (.86, -.92, 0), 2.86, LAT + 1.36, SYKE, lambda t: 1.0 - .55 * float(S_(t, ts + 2, SYKE[-1] - 1.0)))      # hiljenee näppäysten mukana
     o.kamera(lambda t, i: (a, g, f), None, keinu=.10)
 
 
@@ -756,7 +796,7 @@ def k03(o):
     nyrkilla(e, "R", .14, 1.36, lyonti(o.t, het, .30, .26, .26), w, kyynar=(-.8, -.35, .45))
     nyrkilla(e, "L", -.30, 1.40, lyonti(o.t, het, .30, .26, .26) + .02, w, kyynar=(-.8, -.35, .45))
     DE.nayttele(o, h, e, .95)
-    HU.Huuru(o, h, vali=.9, voima=1.6)
+    HU.Huuru(o, h, vali=1.3, voima=.35)
     a = DE.seuraa(o, h, (2.0, -2.6, 2.4), (0, 0, 1.4), 70, 1.0, (.50, .66, 1.0), "Kuutamo")
     AL.vain(o, (a,), h.osat)
     t_ = N.valo(o.s, (2.4, -3.4, 3.0), (0, 0, LAT + 1.4), 26, 1.0, (.50, .66, 1.0), "Kuu oveen")
@@ -779,7 +819,7 @@ def k04(o):
     nojaa(e, .26 + .045 * hu)
     e.L[:, 1] -= .018 * hu
     for p, x in (("R", .20), ("L", -.24)):
-        e.kasi(p, np.tile(keho((x, TA.OVI_Y - .058, LAT + 1.36)), (e.n, 1)), np.ones(e.n), kyynar=np.array([.7 if p == "R" else -.7, -.7, .35]), kammen=(np.array([.06 if p == "R" else -.06, 1.0, -.05]), np.array([0, 0, -1.0])))
+        e.kasi(p, np.tile(keho((x, TA.OVI_Y - .058, LAT + 1.36)), (e.n, 1)), np.ones(e.n), kyynar=np.array([.7 if p == "R" else -.7, -.7, .35]), kammen=(np.array([.06 if p == "R" else -.06, 1.0, -.05]), np.array([0, 0, -1.0])), akselilla=True)
     DE.nayttele(o, h, e, .10)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .85, "silmat": 1.0} if "silmat" in getattr(H, "ILMEET", {}) else {"suru": .9})
     HU.Huuru(o, h, vali=1.17, voima=1.8)
@@ -975,7 +1015,7 @@ def k08(o):
     M.polvistu(e, PI, S_(o.t, h1 - .02, h1 + .75), S_(o.t, h1 + .12, h1 + .95), o.t, askel=np.zeros(n), istuu=S_(o.t, h1 + .7, h1 + 1.8))
     nojaa(e, .30 * polv)
     koh = re * (1 - m) + ovel * m + np.column_stack([0 * o.t, -.62 * polv, 0 * o.t])
-    e.kasi("R", koh, np.ones(n), kyynar=np.array([.7, -.6, .3]), kammen=(np.array([.05, 1.0, -.05]), np.array([0, 0, -1.0])))
+    e.kasi("R", koh, np.ones(n), kyynar=np.array([.7, -.6, .3]), kammen=(np.array([.05, 1.0, -.05]), np.array([0, 0, -1.0])), akselilla=True)
     DE.nayttele(o, h, e, (.35, lambda t: .15), kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .8 * float(1 - S_(t, b + .3, s1)), "suru": .5 + .5 * float(S_(t, b, h1 + .5))}, raapays=False)
     kulta = DE.seuraa(o, h, (-.2, 1.6, 1.5), (0, 0, 1.3), 0, .5, KULTA, "Ovesta")
@@ -1001,7 +1041,7 @@ def k09(o):
     e = ME.seisoo(o, h, ko.maa, PI, (-.12, -.72), a=2.6, nop=.1, rauha=.9, syv=0.0)
     M.polvistu(e, PI, 1.0, 1.0, o.t, askel=0.0, istuu=1.0)
     nojaa(e, .42 + .02 * np.sin(o.t * 1.6))
-    e.kasi("R", np.tile(keho((.10, -.30, LAT + .055)), (e.n, 1)), np.ones(e.n), kyynar=np.array([.6, .2, .6]), kammen=(np.array([.05, -.10, -1.0]), np.array([0, -1.0, .1])))
+    e.kasi("R", np.tile(keho((.10, -.30, LAT + .055)), (e.n, 1)), np.ones(e.n), kyynar=np.array([.6, .2, .6]), kammen=(np.array([.05, -.10, -1.0]), np.array([0, -1.0, .1])), akselilla=True)
     DE.nayttele(o, h, e, (.4, .25), kangas=False)
     ja = lambda t: [(-.20, float(1 - S_(t, h2 + .35, h2 + .55))), (-.03, float(1 - S_(t, h2 + 1.45, h2 + 1.65)))]
     Valojuova(o, lambda t: .75, ja)
@@ -1037,7 +1077,7 @@ def k11(o):
     e = ME.seisoo(o, h, ko.maa, .10, (-1.1, -12.4), a=2.2, nop=.15, rauha=.9, syv=0.0)
     P0 = e.P()
     koh = P0["wrist.R"] * 0 + P0["upperarm01.R"] + np.array([.10, -.20, .33])
-    e.kasi("R", koh, S_(o.t, o.t0 + .8, n1 - .1), kyynar=np.array([-.5, -.85, -.1]), kammen=(np.array([.82, .22, .52]), np.array([-.10, 1.0, .12])))
+    e.kasi("R", koh, S_(o.t, o.t0 + .8, n1 - .1), kyynar=np.array([-.5, -.85, -.1]), kammen=(np.array([.82, .22, .52]), np.array([-.10, 1.0, .12])), akselilla=True)
     n = S_(o.t, n2 - .2, n2 + .9)[:, None]
     P1 = e.P()["wrist.R"]
     ka = (P1 + np.array([.06, 0, .1])) * (1 - n) + np.array([-3.2, 1.7, 17.0]) * n
