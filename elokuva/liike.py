@@ -220,7 +220,7 @@ class Esitys:
                 ulos[s, o + 1] = q
         return f0, n0, ulos
 
-    def ote(self, p, laji, kohta, normaali=(0, 0, 1.0), etaisyys=0.0, w=1.0, kourat=None, kallistus=0.0, kierto=0.0, kyynar=None, sormet=None):
+    def ote(self, p, laji, kohta, normaali=(0, 0, 1.0), etaisyys=0.0, w=1.0, kourat=None, kallistus=0.0, kierto=0.0, kyynar=None, sormet=None, nojaa=False):
         """Käsi pinnalle niin kuin ihminen sen vie. laji: 'rystyt' = koputus etu- ja keskisormen rystysillä, 'syrja' = nyrkin pikkusormen puoli (hakkaaminen), 'kammen' = kämmen litteänä, 'sormet' = sormenpäät.
         kohta (n, 3) pinnalla ja normaali pinnasta ihmiseen päin (kehon akseleissa), etaisyys(n) irti pinnasta. kallistus(n) = käsi taakse vedossa (asteina), kierto = käden kierto pinnan tasossa (astetta, + = peukalon puolelle).
         Kosketuskohta lasketaan sormien nivelistä, ja kyynärpää etsitään: ranne lähes suorana, kyynärpää alhaalla ja kyljen vieressä. Palauttaa ranteen taivutuksen asteina joka ruudulle."""
@@ -253,11 +253,11 @@ class Esitys:
         else:
             b = np.radians(kierto)
             v = np.cos(b) * ylos + np.sin(b) * sis
-            a = np.radians(10 if laji == "kammen" else 26) - ka * .5
+            a = np.radians((2 if nojaa else 10) if laji == "kammen" else 26) - ka * .5
             f = np.cos(a) * v + np.sin(a) * D
             nn = np.cos(a) * D - np.sin(a) * v
-            c = S[3, 4]                                                                     # sormenpäät pintaan; ranne jää irti, jolloin hihansuu ei painu pinnan sisään
-            paksu = .009
+            c = S[3, 1] if nojaa else S[3, 4]                                               # sormenpäät pintaan; ranne jää irti, jolloin hihansuu ei painu pinnan sisään. nojaa = koko kämmen pinnassa, paino sen varassa
+            paksu = .017 if nojaa else .009
         f, nn = (np.broadcast_to(q, (n, 3)) for q in (f, nn))
         f = f / np.linalg.norm(f, axis=1, keepdims=True)
         nn = nn - f * (nn * f).sum(1, keepdims=True)
@@ -386,8 +386,10 @@ class Esitys:
             A, B, C_ = (P[f"{l}.{p}"] for l in ("upperarm01", "lowerarm01", "wrist"))
             l1, l2 = np.linalg.norm(B - A, axis=1), np.linalg.norm(C_ - B, axis=1)
             suuntaan = lambda k, o: (-Y * (np.cos(k) * np.cos(o))[:, None] + ete * np.sin(k)[:, None] + ulk * np.sin(o)[:, None])
-            k1, k2 = h - .02, h * 1.15 + np.radians(koukku) + .35 * np.maximum(h, 0)
-            o1, o2 = np.full(n, np.radians(10.0)), np.full(n, np.radians(1.5))
+            q_ = 1.0 if p == "L" else -1.0                                                 # kädet eivät ole toistensa peilikuvia, ja ne elävät hengityksen mukana
+            el = .022 * np.sin(self.t * .83 + 1.7 * q_) + .012 * np.sin(self.t * 1.9 + q_)
+            k1, k2 = h - .02 - .035 * q_ + el, h * 1.15 + np.radians(koukku + 5.0 * q_) + .35 * np.maximum(h, 0) + 1.6 * el
+            o1, o2 = np.radians(8.5 + 1.8 * q_) + .4 * el, np.radians(1.0 - 2.0 * q_) + .5 * el
             u, v = (q / np.linalg.norm(q, axis=1, keepdims=True) for q in (suuntaan(k1, o1), suuntaan(k2, o2)))
             f = suuntaan(k2 + .10, o2 - .06)
             f = f / np.linalg.norm(f, axis=1, keepdims=True)

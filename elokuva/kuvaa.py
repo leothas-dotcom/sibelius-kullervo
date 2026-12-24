@@ -45,6 +45,9 @@ for n, t0, t1, fn in O.otokset():
     try:
         t = time.time(); o = Otos(t0, t1, 24); fn(o)
         if LAHI: suurenna(o)
+        for q_ in [x for x in os.environ.get("PIILO", "").split(",") if x]:             # vianhaku: kappaleet, joiden nimessä on tämä, piiloon
+            for ob in o.s.objects:
+                if q_.lower() in ob.name.lower(): ob.hide_render = True; print("piilossa", ob.name, file=loki)
         if os.environ.get("KERROS"):
             import valokerros
             if not valokerros.passiksi(o):

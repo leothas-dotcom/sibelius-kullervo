@@ -214,7 +214,8 @@ class Askellus(M.Esitys):
         # kädet heiluvat vastakkaisen jalan mukaan, sen verran kuin askel on pitkä
         F = np.column_stack([np.sin(su), 0 * su, np.cos(su)])
         ero = M.gauss(((self.NIL["R"] - self.NIL["L"]) * F).sum(1), .06 * fps)
-        self.rennot(su, {"L": .52 * kadet * ero, "R": -.52 * kadet * ero})
+        nouse = sum(np.exp(-((t - tk + .12) / .22) ** 2) * (1 if p == "R" else -1) * .10 for tk, p, *_ in ask)      # lyhyessäkin askeleessa ja rapulla vastakkainen käsi liikahtaa
+        self.rennot(su, {"L": kadet * (.52 * ero + nouse), "R": -kadet * (.52 * ero + nouse)})
         P = self.P()
         ohi = max(np.linalg.norm(P[f"foot.{p}"] - self.NIL[p], axis=1).max() for p in "LR") * 1000
         nak = [i for i, q in enumerate(ask) if t[0] - .3 < q[0] < t[-1] + .3]

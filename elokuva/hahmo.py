@@ -48,7 +48,7 @@ ILMEET = {
     "hellyys": _LR("eyebrows-*-inner-up", .55) + [("mouth-corner-puller", .30), ("mouth-parling", .10)] + _LR("eye-*-slit", .15),
     "pelko": _LR("eyebrows-*-up", .7) + _LR("eyebrows-*-inner-up", .8) + _LR("eye-*-opened-up", .9) + [("mouth-parling", .45), ("mouth-open", .12)],
     "toivo": _LR("eyebrows-*-inner-up", 1.25) + _LR("eyebrows-*-up", .35) + _LR("eye-*-opened-up", .35) + [("mouth-parling", .40), ("mouth-corner-puller", .16), ("mouth-open", .06)],
-    "kauhu": _LR("eyebrows-*-inner-up", 1.7) + _LR("eyebrows-*-up", .7) + _LR("eye-*-opened-up", 1.1) + [("mouth-parling", .55), ("mouth-open", .20), ("mouth-depression", .55)],
+    "kauhu": _LR("eyebrows-*-inner-up", 1.7) + _LR("eyebrows-*-up", .7) + _LR("eye-*-opened-up", 1.1) + [("mouth-parling", .55), ("mouth-open", .20), ("mouth-depression", .22)],
     "ilo": _LR("eyebrows-*-up", .3) + _LR("eye-*-slit", .4) + [("mouth-corner-puller", 1.0), ("mouth-open", .35), ("mouth-upward-retraction", .15)],
     "kiinni": _LR("eye-*-closure", 1.0),
 }
@@ -244,7 +244,7 @@ def m_neule(nimi, pohja=(.016, .046, .088), untuva=.16, silmukka=.0052):
     r, g = bw(r), bw(g)
     sauma = s.ala(s.m("ABSOLUTE", s.m("SUBTRACT", s.attr("hiha", "Fac"), .5)), .0, .05)      # raglansauma hihan ja vartalon välissä
     nyppy = s.kohina(p, 700, 3, .7)
-    kork = s.m("ADD", s.m("ADD", s.m("MULTIPLY", r, .72), s.m("MULTIPLY", g, .15)), s.m("ADD", s.m("MULTIPLY", nyppy, .16), s.m("MULTIPLY", sauma, .55)))
+    kork = s.m("ADD", s.m("ADD", s.m("MULTIPLY", r, .72), s.m("MULTIPLY", g, .15)), s.m("ADD", s.m("MULTIPLY", nyppy, .16), s.m("MULTIPLY", sauma, .22)))
     lanka = s.vari(s.ala(s.kohina(p, 160, 4, .7), .30, .72), s.v("SCALE", pohja, sk=.78), s.v("SCALE", pohja, sk=1.25))      # meleerattu lanka
     v = s.vari(s.m("SUBTRACT", 1.0, r), lanka, s.v("SCALE", pohja, sk=.42))
     v = s.vari(s.ala(s.kohina(p, 5, 4, .5), .35, .7), s.v("MULTIPLY", v, (.88, .88, .90)), v)
@@ -372,6 +372,7 @@ class Ihminen:
                 q["v"] = q["v"] + self._normaalit(q) * self.ko * (lambda x_: np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.042, .036, .018, .009, .005]) * (1 - x_) + .007 * x_)(np.clip((np.abs(q["v"][:, 0]) / self.ko - .21) / .07, 0, 1))[:, None]
                 self._tasoita(q)
                 self._resori(q)
+                self._kaulus(q)
                 self._neulekuvio(q)
 
             m = m_neule(f"{self.nimi}_neule", **({"pohja": om["pohja"]} if "pohja" in om else {})) if nimi_ == "neule" else m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
@@ -414,6 +415,37 @@ class Ihminen:
                 np.add.at(S, e[ok, a], q["v"][e[ok, b]])
                 np.add.at(k, e[ok, a], 1)
             q["v"] = q["v"] + lam * (S / np.maximum(k, 1)[:, None] - q["v"])
+
+    def _kaulus(self, q, vara=.0075, nousu=.016):
+        """Kaulus istuu kaulaa vasten ja nousee vähän: muuten sen ja kaulan väliin jää musta rako, josta näkee paidan sisään."""
+        k, ko = K.VARTALO_N, self.ko
+        A = self.luut["neck01"]["paa"]
+        a = self.luut["head"]["paa"] - A
+        a = a / np.linalg.norm(a)
+        I = self.v[:k] - A
+        sI = I @ a
+        rI = np.linalg.norm(I - sI[:, None] * a, axis=1)
+        ok = (rI < .13 * ko) & (sI > -.09 * ko) & (sI < .09 * ko)
+        I, sI = I[ok], sI[ok]
+        v = q["v"] - A
+        s = v @ a
+        d = v - s[:, None] * a
+        rv = np.linalg.norm(d, axis=1)
+        m = np.clip((s + .050 * ko) / (.045 * ko), 0, 1) * np.clip((.125 * ko - rv) / (.03 * ko), 0, 1)
+        m = m * m * (3 - 2 * m)
+        for i in np.flatnonzero(m > 0):
+            si = s[i] + nousu * ko * m[i]
+            g = np.exp(-((sI - si) / (.008 * ko)) ** 2) + 1e-9
+            c = (I * g[:, None]).sum(0) / g.sum()
+            c = c - (c @ a) * a
+            e = d[i] - c
+            l = np.linalg.norm(e) + 1e-9
+            R = I - sI[:, None] * a - c
+            rR = np.linalg.norm(R, axis=1)
+            h = g * np.exp(((R @ e) / (rR * l + 1e-9) - 1) / .05)
+            kohde = (rR * h).sum() / h.sum() + vara * ko
+            v[i] = c + si * a + e / l * (l + (kohde - l) * m[i])
+        q["v"] = v + A
 
     def _neulekuvio(self, q):
         """Neuleen suunnat joka kärkeen: kulma ja matka vartalon ja hihan ympäri. Varjostin tekee niistä resorin, joten kyljet kulkevat vartaloa ja hihaa pitkin eivätkä veny."""
@@ -551,7 +583,7 @@ class Ihminen:
         vart = np.array([l.startswith(("spine0", "breast", "clavicle", "shoulder")) for l in luu])
         aukko = (v[:, 2] > niska[2] - .02) & (np.abs(v[:, 0]) < .13 * ko) & (v[:, 1] > niska[1] - .27 * ko)
         out |= (vart | (np.abs(v[:, 0]) < .2 * ko)) & (v[:, 1] < niska[1] - .035 * ko)
-        out |= vart & (np.hypot(v[:, 0] - niska[0], v[:, 2] - niska[2]) > .092 * ko) & (v[:, 1] < niska[1] + .03 * ko)      # hartian kukkula: käden noustessa iho tuli neuleen läpi
+        out |= vart & (np.hypot(v[:, 0] - niska[0], v[:, 2] - niska[2]) > .080 * ko) & (v[:, 1] < niska[1] + .03 * ko)      # hartian kukkula: käden noustessa iho tuli neuleen läpi
         return set(np.flatnonzero(out).tolist())
 
     def _luusto(self):
@@ -613,6 +645,15 @@ class Ihminen:
             for i, w in l:
                 vg.add([i], w, "REPLACE")
         self._luuta_pitkin(ob, tarkkuus)
+        if nimi == "neule":                                                                # neule laskeutuu hartioilta ja kainaloista pehmeästi: tilavuutta säilyttävä taivutus teki hartioista pallot
+            import os
+            ob.modifiers["Luusto"].use_deform_preserve_volume = os.environ.get("NDQ", "0") == "1"
+            if os.environ.get("NCS", "1") == "1":
+                c = ob.modifiers.new("Laskos", "CORRECTIVE_SMOOTH")
+                c.factor, c.iterations, c.smooth_type, c.rest_source = .5, int(os.environ.get("NIT", "8")), "LENGTH_WEIGHTED", "ORCO"
+                while ob.modifiers.find("Laskos") > ob.modifiers.find("Luusto") + 1:
+                    with bpy.context.temp_override(object=ob):
+                        bpy.ops.object.modifier_move_up(modifier="Laskos")
         return ob
 
     def _keho(self, k, asu, piilo, tarkkuus):
@@ -1040,7 +1081,7 @@ class Ihminen:
                         rv = np.array(PEUKALO[o - 1]) * [1, m, m]
                         rv = self.lepo[n].T @ (C @ rv)
                         x = np.clip((e - .55) / .40, 0, 1)
-                        x = np.maximum(x, .34 + .40 * np.clip((e - .30) / .20, 0, 1)) if not getattr(self, "harallaan", False) else x      # rento käsi: peukalo etusormen vieressä, ei pihtiotteessa sitä vastapäätä; litteälläkin kämmenellä se on lähellä
+                        x = np.maximum(x, .34 + .22 * np.clip((e - .30) / .20, 0, 1)) if not getattr(self, "harallaan", False) else x      # rento käsi: peukalo etusormen vieressä, ei pihtiotteessa sitä vastapäätä; litteälläkin kämmenellä se on lähellä
                         x = (x * x * (3 - 2 * x))[:, None]
                         rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
                         ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9
