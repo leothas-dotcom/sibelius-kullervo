@@ -66,12 +66,12 @@ Muoto A–B–A¹–B¹–A² on Tawaststjernalta (toissijainen lähde). Prosent
 | **A · 2 Käsi vaihtuu** | epätoivoinen laskeva aihe katkaisee laulun; koko orkesterin huudahdukset | Sininen valo ikkunassa. Äidin varjo työntää kapaloon puukon ja katoaa. Isompi varjo tulee, ja **kehto keinuu samassa tahdissa** | hän huomaa eron, laulu ei |
 | **A · 3 Kapalo katkeaa** | huudahdus katkaisee sykkeen | Hän potkaisee, punainen vyö katkeaa ja kehto hajoaa. Hän on ylpeä. Varjo perääntyy | ensimmäinen rikkoutunut asia; varjo päättää päästä hänestä |
 | **B · 4 Meri** n. 31 % | puupuhaltimet, vilkkaampi | Tynnyri aalloilla. Hän onkii, ja meri keinuttaa paremmin kuin aikuinen | vesi ei ota häntä |
-| **B · 5 Hiillos ja kivet** | luonto, staccato | Rannalla rovio. Hän kohentaa hiiliä, vierittää kivimöhkäleitä kilpaa itsensä kanssa ja kasvaa (Merikanto 1892) | tuli jättää kylkeen hiiltyneen jäljen |
+| **B · 5 Hiillos ja kivet** | luonto, staccato | Rannalla rovio. Hän kohentaa hiiliä, vierittää kivimöhkäleitä kilpaa itsensä kanssa ja kasvaa (Merikanto 1892) | tuli jättää kylkeen noen ja arven |
 | **B · 6 Tammi** t. 157 | englannintorven runoaihe, lähes hypnoottinen toisto | Köysi rinnan ympäri, ja hän keinuu. Joka toistolla uusi kuva runkoon isän puukolla. **Kuvat alkavat liikkua:** miehet, miekat, vene, lopuksi talo, sama jonka hän piirtää I osassa. Alhaalla pieni valkoinen valo | hän piirtää kodin, jota ei muista |
 | **A¹ · 7 Hän tuudittaa** n. 44 % | änkyttävät vasket; kehtolaulu palaa raskaampana | Sama kuva kuin alussa, mutta nyt kehtoa keinuttaa hän, niin kuin häntä keinutettiin. Seuraavassa kuvassa kehto on tyhjä ja paikallaan. Mitään ei näytetä | hän katsoo käsiään |
 | **A¹ · 8 Työt** | nousu, huippuja, trumpetit | Kolme työtä, kolme nousua, joka kerta riemukas alku: metsä kaatuu hänestä poispäin aaltona, vilja jauhautuu pölyksi, ja huipulla **aita nousee, kunnes se sulkee taivaan** | hän on aidannut itsensä sisään |
 | **A¹ · 9 Vaaka** | huipun jälkeinen purkaus | Hänet punnitaan romua vastaan. Hän painaa enemmän, ja kauppa tehdään silti | hän tietää nyt hintansa |
-| **B¹ · 10 Paimen** | hiljaisempaa luontomusiikkia | Aamu ja puulehmät. Hän laulaa auringolle. Osan kaunein ja rauhallisin maisema | hän uskoo vielä iltaan ja kotiin |
+| **B¹ · 10 Paimen** | hiljaisempaa luontomusiikkia | Aamu ja karja metsälaitumella. Hän laulaa auringolle. Osan kaunein ja rauhallisin maisema | hän uskoo vielä iltaan ja kotiin |
 | **B¹ · 11 Kivi leivässä** | huilun tai englannintorven yksinäisyys, hiljaisuus | Kaunis leipä. Terä katkeaa. Hän sovittaa palaa takaisin, ei onnistu, ja poskea pitkin valuu **yksi pihkapisara** | ainoa todiste siitä, että hän on jonkun lapsi, on rikki |
 | **A² · 12 Karhut kotiin** | vaskisoinnut ja hiljaiset jouset vuorottelevat | Vaskilla kulkue auringon edessä, joka soinnulla lähempänä taloa. Jousilla hänen kasvonsa. Viimeisellä soinnulla talon valo sammuu. Väkivaltaa ei näytetä | hän ei enää itke |
 | **A² · 13 Kuka tuudittaa** viimeiset n. 2 min | vaimenee, "pehmeä ja hellä" | Kaukana syttyy ikkunoita, muut menevät kotiin. Hän istuu alun huoneessa ja keinuu. Varjo on aikuisen | hän lähtee etsimään taloa, jonka piirsi → I osa |
@@ -85,9 +85,9 @@ Sama kivi on ensin leikkikalu (5) ja sitten pilkka (11). Sama puukko piirtää t
 |---|---|---|
 | Kuuntelu ensin, kuva vasta sitten | I osa, Tapiola | Kohtauksia ei rakenneta ennen kuin II osan ankkurit on mitattu |
 | Yksi esine ei kanna koko elokuvaa | `docs/NIKO.md`, virhe joka tehtiin joka kerta | Läpi kulkee liike (keinunta), ei esine. Tammi, veitsi ja leipä ovat hetkiä |
-| Kuusi tuntia kohtauksissa 1–2 | loki 23.12. | Koko osa ensin harmailla nukeilla alusta loppuun, vasta sitten yhtään viimeisteltyä kuvaa |
+| Kuusi tuntia kohtauksissa 1–2 | loki 23.12. | Koko osa ensin harmailla hahmoilla alusta loppuun, vasta sitten yhtään viimeisteltyä kuvaa |
 | Teko ja seuraus; pelkkä hieno kuva on mahtailua | Niko 24.12. | Taulukossa oma sarake jokaiselle kohtaukselle |
-| Mikään ei mene toisen läpi | I osa | Jäykät osat, joten törmäyksen voi laskea eikä sitä tarvitse katsoa silmällä |
+| Mikään ei mene toisen läpi | I osa | Ihmiskeho tuo vian takaisin, joten kone tarkistaa joka ruudun ennen kuin se maalataan. Maali ei saa olla tapa piilottaa virhettä |
 | Yksittäinen kuva ei todista liikettä | loki 24.12. | Jokaisesta otoksesta liikekoe ennen hyväksyntää |
 | Ajat datasta, ei koodista | Niko 23.12. | Sama ketju, oma paketti II osalle; levytys valitaan yhdestä asetuksesta alusta asti |
 | Tekijä löytää läpimenot, leijunnan ja otteet itse | Niko 25.12. | Kone laskee joka ruudusta, koskettavatko jalat, istuin ja kädet sitä, mitä pitää (kokeiltu kuvassa `7_varjo.jpg`) |
@@ -95,17 +95,18 @@ Sama kivi on ensin leikkikalu (5) ja sitten pilkka (11). Sama puukko piirtää t
 | Karkea ensin Nikolle, lopullinen vasta sitten | Niko 24.12. | Sama järjestys |
 
 ## 8. Työkalut ja järjestys
-Blender 4.5 ja sama analyysiketju kuin I osassa. Ihmisen liikedataa ei tarvita, koska nukke asetetaan asentoihin. Kuvasuhde 2:1. 12 kuvaa sekunnissa on Berglundin 14:02:n kestolla noin 10 100 ruutua; I osan ensimmäisessä versiossa niitä oli noin 18 700. Renderöintiaika ruutua kohti mitataan vasta näytönohjaimella.
+Blender 4.5 ja sama analyysiketju kuin I osassa. Hahmo ja liikedata tulevat I osan moottorista, mutta lapsen mitoissa. Kuvasuhde 2:1. 12 kuvaa sekunnissa on Berglundin 14:02:n kestolla noin 10 100 ruutua; I osan ensimmäisessä versiossa niitä oli noin 18 700. Renderöintiaika ruutua kohti mitataan vasta näytönohjaimella.
 
 1. II osan ääni samalta levyltä kuin I osan versio 2, eli Berglund 1970 (14:02). Mittaus samoilla välineillä (`analysis/putki.py`, `mittari.cjs`), oma paketti II osalle, ankkurit ja kuunteluopas. Muoto tarkistetaan korvalla ja nuotista.
 2. Kohtausluettelo mitattujen aikojen päälle.
-3. Nukke, varjot ja keinunta: yksi liikesääntö, joka saa sykkeen datasta.
+3. Hahmo, varjot ja keinunta: yksi liikesääntö, joka saa sykkeen datasta.
 4. Koko osa harmaana äänen kanssa, katsoja joka ei tunne tarinaa.
 5. Viimeistely, karkea versio Nikolle, lopullinen.
 
 ## 9. Riskit
 - **Väkivalta lasta kohtaan.** Köysi on rinnan ympärillä kuin keinussa, tyhjä kehto näytetään mutta ei tapahtumaa, eikä emäntää näytetä.
-- **Nukke voi näyttää söpöltä tai koomiselta.** Vastalääke on hidas liike, tumma valo ja pitkät tauot. Testataan katsojalla ensimmäisestä liikekokeesta.
+- **Maalaus voi välkkyä tai jäädä pelkäksi suodattimeksi valokuvan päällä.** Viiden sekunnin koe ratkaisee tämän ennen kuin muuta rakennetaan.
+- **Lapsen kasvot ja kädet** ovat vaikein osa. Ilme pidetään pienenä, ja kasvot ovat lähellä vain, kun musiikki sitä vaatii.
 - **Keinunta voi puuduttaa 15 minuutissa.** Se kuuluu ja näkyy vain kehtolaulujaksoissa; paimenjaksoissa se hellittää.
 - **Muoto on varmistamatta.** Jos nuotti sanoo muuta kuin Tawaststjerna, kohtaukset siirtyvät musiikin mukaan.
 - **Oikeudet** kuten I osassa: sävellys on suojattu vuoden 2027 loppuun.
