@@ -1,6 +1,6 @@
 # Ehdotus: II osa, Kullervon nuoruus ("Kuka tuudittaa")
 
-**Tila 25.12.2026: tekijän ehdotus, Niko ei ole vielä nähnyt eikä hyväksynyt.** Nikon toimeksianto samana päivänä: aloitetaan kirjallisuudesta, katsotaan mitä Sibelius, aikalaiset ja muut ovat sanoneet ja tehneet, valitaan itse tyyli, työkalut ja kohtaukset oppien perusteella. "ei tehdä niin kuin samaa videota uudestaan, vaan tehdään joku erilainen video, mikä kertoo sit siitä nuoruudesta ja (…) miksi hän on sellainen kuin se on."
+**Tila 25.12.2026 ilta: Niko näki ehdotuksen ja hylkäsi tyylin (puunukke).** Tarinaan ja kohtauksiin hän ei ottanut kantaa. Uusi tyyli on luvussa 4. Nikon toimeksianto samana päivänä: aloitetaan kirjallisuudesta, katsotaan mitä Sibelius, aikalaiset ja muut ovat sanoneet ja tehneet, valitaan itse tyyli, työkalut ja kohtaukset oppien perusteella. "ei tehdä niin kuin samaa videota uudestaan, vaan tehdään joku erilainen video, mikä kertoo sit siitä nuoruudesta ja (…) miksi hän on sellainen kuin se on."
 
 Taustat: `tutkimus/musiikki_ja_aikalaiset.md`, `tutkimus/taide_ja_tulkinnat.md`, `tutkimus/kalevala_lapsuus.md`. Koekuvat: `koekuvat/`.
 
@@ -17,16 +17,31 @@ Lasta tuudittaa aina väärä käsi, ja hän oppii siitä ainoan tavan, jolla ko
 ## 3. Mistä katsoja ymmärtää sen ilman selitystä
 1. **Sama keinunta koko ajan.** Kehto, meri, köysi, vaaka ja lopussa hän itse keinuvat musiikin samassa sykkeessä. Kun syke muuttuu, keinunta muuttuu.
 2. **Aikuiset ovat vain varjoja.** I osassa isä oli varjo oven alla, ja tässä sama sääntö koskee kaikkia. Kullervo on yhä ainoa hahmo.
-3. **Jäljet jäävät häneen.** Köyden painama ura, hiiltynyt kylki ja lovet pysyvät puussa kohtauksesta toiseen. I osassa jäljet jäivät lumeen, tässä poikaan.
+3. **Jäljet jäävät häneen.** Köyden painama ura, noki ja arvet pysyvät hänessä kohtauksesta toiseen. I osassa jäljet jäivät lumeen, tässä poikaan.
 4. **Viimeinen kuva:** hän istuu yksin alun huoneessa ja keinuu. Seinällä on aikuisen varjo, ja se on hänen omansa. I osassa hän keinuu samalla tavalla kuistilla (`syke_keski`).
 
-## 4. Tyyli: veistetty puu ja nukketeatteri
-Kaikki, mikä on hänen, on veistettyä puuta: hän itse, kehto, meri, metsä ja karhut. Hiukset ovat höylänlastuja, sukat siniset ja kapalovyö punainen. Nukkeanimaation tahti on 12 kuvaa sekunnissa.
-- **Peruste runossa:** hirtetty poika piirtää itse puuhun, "koko puu kuvia täynnä" (31).
-- **Uusi suhteessa aiempiin:** Heldenleben oli painettu mustefriisi, Tapiola metsä ilman ihmisiä, Kullervo I realistinen 3D.
-- **Poistaa I osan pahimmat viat:** iho neuleen läpi, ranteet, sormet, vaatteen lommot ja jalan liuku johtuivat pehmeästä kehosta. Puunukessa on jäykät osat ja pallonivelet.
-- **Puu on tekniikka, ei tarinan aihe.** Niko hylkäsi aiemmin pojan, joka oli "tehty langasta", koska vertauskuvasta oli tehty esine. Kukaan ei tässä elokuvassa huomaa, että poika on puuta.
-- **Kasvot eivät liiku.** Ilme syntyy pään kulmasta, valosta ja tauosta. Ainoa poikkeus on yksi pihkapisara.
+## 4. Tyyli: animoitu kansallistaide (Niko 25.12. ilta)
+> "No en ihan oikein pidä tästä tyylistä nyt. (...) Me tehtiin nyt tuossa ensimmäisessä osassa toi Kullervo niinku modernina, niin olisiko se nyt niinku taas sitten comeback semmoinen niinku historiaan? Joo, siis kansallisromanttinen taidesuuntaus, tämä Halonen Edelfelt-tyyliin. (...) Ja se voisiko olla niin, että se olisi vaikka animoitu kansallistaide. Eli mä laitan sulle yhden kuvan, niin otappa tosta."
+
+**Kuva ei tullut perille.** Se on tyylin tärkein lähde, joten koekuvia ei tehdä ennen kuin se on nähty.
+
+I osa on vuosi 2027, II osa on menneisyys öljymaalauksena, joka liikkuu. Hahmo on ihminen, ei nukke. Vertailuteokset ovat valon, värin, siveltimen ja sommittelun oppaita; niitä ei jäljennetä.
+
+| Kohtaus | Teos | Mitä siitä otetaan |
+|---|---|---|
+| Meri, kivet | Edelfelt, *Leikkiviä poikia rannalla* (1884, Ateneum) | lapset vedessä, matala valo, kaarnavene |
+| Tyhjä kehto | Edelfelt, *Lapsen ruumissaatto* (1879, Ateneum) | suru ilman eleitä, avara vesi |
+| Työt: kaski | Järnefelt, *Raatajat rahanalaiset (Kaski)* (1893, Ateneum) | noki, savu, lapsi joka katsoo suoraan meihin. Runo 32 sanoo Kullervosta "raaolle rahan-alainen" (yhteys on oma havaintomme, lähdettä nimen alkuperälle ei löytynyt) |
+| Työt: aita, metsä | Halonen, *Tienraivaajia Karjalassa* (1900, Ateneum) | raskas työ rauhallisena sommitelmana |
+| Paimen, kivi leivässä | Gallen-Kallela, *Poika ja varis* (1884, Ateneum) | poika yksin nurmella. Runossa 33 juuri varis puhuu hänelle, kun veitsi on katkennut |
+
+**Mitä tyylistä seuraa muihin lukuihin:** luvun 5 sähkövalot jäävät pois, koska ollaan menneisyydessä. Pihkapisara on oikea kyynel. Aikuiset ovat yhä varjoja. Keinunta ja muoto eivät muutu.
+
+**Tekniikka (suunnitelma, kokeilematta):** pohjana I osan 3D-ihminen ja maisemat, joiden pinnat maalataan siveltimenvedoilla. Vedot kiinnittyvät pintaan, jotta kuva ei välky. Peruste: Niko 24.12. klo 10.05, "se näyttää niinku maalaukselta (...) se niinku peittää ne jotkut virheet". Piirretty 2D-hahmo ei kantanut I osan alussa, joten sitä ei yritetä uudestaan.
+
+**Ensimmäinen koe:** yksi kohtaus, *kivi leivässä*, viisi sekuntia liikkeessä. Siinä ovat vaikeimmat asiat: lapsen kasvot, kädet ja nurmi. Jos se ei toimi, vaihdetaan tekniikkaa ennen kuin muuta rakennetaan.
+
+*Hylätty 25.12.: veistetty puu ja nukketeatteri. Kuvat ja koodi jäävät kansioihin `koekuvat/` ja `koe/` malliksi sommittelusta ja valosta, ei tyylistä.*
 
 ## 4b. Kytkökset I osan versioon 2 (`docs/VISIO.md`, 25.12. ilta)
 - **Itkijän keinunta.** I osassa hän keinuu näppäyksillä niin kuin itkuvirren laulaja. II osa kertoo, mistä keinunta on peräisin.
@@ -35,7 +50,7 @@ Kaikki, mikä on hänen, on veistettyä puuta: hän itse, kehto, meri, metsä ja
 - **Pisara:** I osan räystäspisara ja II osan pihkapisara.
 - **Revontulia ei ole.** Ne on säästetty I osan koodaan. Myöskään karttaa, porojen lähestymistä tai pöllöä ei toisteta.
 
-## 5. Vuosi 2027
+## 5. Vuosi 2027 (pois käytöstä, ks. luku 4)
 Kaikki hänen on puuta, ja **kaikki 2027 on kylmää sähkövaloa**, joka tulee kuvan ulkopuolelta. Kolme kertaa, ei selitetä:
 1. **Sininen vilkkuva valo ikkunassa,** kun hänet haetaan. Runossa miniä kysyy, onko se savua vai pilvi (31).
 2. **Pieni valkoinen valo pimeässä tammen luona:** joku kuvaa eikä auta. Runossa orja käy katsomassa ja vie sanan takaisin (31). Sama valo palaa, kun veitsi katkeaa.
