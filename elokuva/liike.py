@@ -124,6 +124,36 @@ class Esitys:
         if lukitse:
             self.lukitse_jalat(liike)
 
+        if rauha and lukitse and liike in SEISOVAT:
+            self._elava()
+
+    def _elava(self, maara=1.0):
+        """Seisova ihminen ei ole patsas: paino vaihtuu hitaasti jalalta toiselle (3-6 s), lonkka laskee vapaan jalan puolelta ja hartiat vastaavat, hän hengittää. Jalat pysyvät maassa, liike on vain sivusuunnassa: matka oveen tai seinään ei muutu."""
+        n, P = self.n, self.P()
+        f = self.G["spine05"] @ np.array([0, 0, 1.0])
+        su = np.arctan2(f[:, 0].mean(), f[:, 2].mean())
+        siv, ete = np.array([np.cos(su), 0, -np.sin(su)]), np.array([np.sin(su), 0, np.cos(su)])
+        v = painonvaihto(self.t) * maara
+        nil = {p: P[f"foot.{p}"].copy() for p in "LR"}
+        self.L = self.L + siv[None] * (.020 * v)[:, None] - np.stack([0 * v, .006 * np.abs(v), 0 * v], 1)
+        kal = kierto_akselista(np.tile(ete, (n, 1)), np.radians(1.8) * v)
+        self.kaanna({l: o for l, o in (("root", 1), ("pelvis.L", 1), ("pelvis.R", 1), ("spine05", 1), ("spine04", .5)) if l in self.G}, kal)
+        yla = {"spine02": .5, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .8, "neck02": .5, "neck03": .3}
+        self.kaanna(yla, kierto_akselista(np.tile(ete, (n, 1)), -np.radians(1.3) * v))
+        for p in "LR":
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil[p], np.ones(n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+        self._hengita(maara)
+
+    def _hengita(self, maara=1.0):
+        """Hengitys nostaa rintaa ja hartioita 4,2 sekunnin välein, ja pää elää hiljaa. maara: luku tai (n,)."""
+        t, n = self.t, self.n
+        m = np.broadcast_to(np.asarray(maara, float), (n,))
+        siv = self.G["spine01"] @ np.array([1.0, 0, 0])
+        he = np.sin(2 * np.pi * t / 4.2) + .25 * np.sin(4 * np.pi * t / 4.2 + .8)
+        self.kaanna({"spine02": .6, "spine01": 1, "clavicle.L": 1.6, "clavicle.R": 1.6, "shoulder01.L": 1.4, "shoulder01.R": 1.4, "neck01": .5}, kierto_akselista(siv, -np.radians(.75) * he * m))
+        ele = lambda a, b, c: np.sin(t * a + c) * .6 + np.sin(t * b + 2.1 * c) * .4
+        self.kaanna({"neck02": .4, "neck03": .7, "head": 1.0}, kierto_akselista(np.stack([.7 * ele(.61, 1.43, 1.0), ele(.47, 1.17, 2.3), .5 * ele(.38, .93, .4)], 1) + 1e-9, np.radians(1.5) * m * np.linalg.norm(np.stack([.7 * ele(.61, 1.43, 1.0), ele(.47, 1.17, 2.3), .5 * ele(.38, .93, .4)], 1), axis=1)))
+
     # ----- nivelet ja IK -----
     def P(self):
         return K.nivelet(self.luut, self.G, self.L)
@@ -399,6 +429,49 @@ class Esitys:
             f0, n0, _ = self._kasi_mitat(p, .45)
             Rk = np.stack([f, nn, np.cross(f, nn)], 2) @ np.stack([f0, n0, np.cross(f0, n0)], 1).T
             self._asento(p, "rento", A + u * l1[:, None] + v * l2[:, None], f, Rk, w, napa=u * l1[:, None])
+        if np.min(w) > .99:
+            self.kadet_irti(puolet)
+        return self
+
+    def kadet_irti(self, puolet="LR", w=1.0):
+        """Vapaat kädet eivät kulje reiden eivätkä vartalon läpi: käsivarsi aukeaa olkapäästä sivulle juuri sen verran kuin tarvitaan."""
+        n, j = self.n, self.luut
+        for p in puolet:
+            for _ in range(3):
+                P = self.P()
+                A = P[f"upperarm01.{p}"]
+                x = P["upperleg01.L"] - P["upperleg01.R"] + .5 * (P["upperarm01.L"] - P["upperarm01.R"])
+                x[:, 1] = 0
+                ulk = x / np.linalg.norm(x, axis=1, keepdims=True) * (1 if p == "L" else -1)
+                ete = np.cross(ulk, np.array([0, 1.0, 0])) * (1 if p == "L" else -1)
+                ran, kyy = P[f"wrist.{p}"], P[f"lowerarm01.{p}"]
+                f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
+                f = np.einsum("nij,j->ni", self.G[f"wrist.{p}"], f0 / np.linalg.norm(f0))
+                hip, pol = P[f"upperleg01.{p}"], P[f"lowerleg01.{p}"]
+                r_ = pol - hip
+                kul = np.zeros(n)
+                for piste in (ran, ran + f * .07 - ulk * .015, ran + f * .13 - ulk * .04):        # käsi ja reisi; sormet ovat koukussa reittä kohti
+                    s = np.clip(((piste - hip) * r_).sum(1) / (r_ * r_).sum(1), -.15, 1.0)
+                    d = piste - hip - s[:, None] * r_
+                    lat = (d * ulk).sum(1)
+                    R = .152 - .045 * np.clip(s, 0, 1)
+                    tar = np.sqrt(np.clip(R ** 2 - np.clip((d * d).sum(1) - lat ** 2, 0, None), 0, None)) - lat
+                    kul = np.maximum(kul, np.clip(tar, 0, .2) / np.maximum(.25, (A - piste)[:, 1]))
+                root, rin = P["spine05"], P["spine01"]
+                for o in (.35, .75):                                                       # kyynärvarsi ja vartalo (neule mukana)
+                    piste = kyy + (ran - kyy) * o
+                    s = np.clip((piste - root)[:, 1] / (rin - root)[:, 1], -.4, 1.0)
+                    d = piste - root - s[:, None] * (rin - root)
+                    tar = .235 * np.sqrt(np.clip(1 - (((d * ete).sum(1) - .05) / .21) ** 2, 0, None)) - (d * ulk).sum(1)
+                    kul = np.maximum(kul, np.clip(tar, 0, .2) / np.maximum(.2, (A - piste)[:, 1]))
+                if kul.max() < .002:
+                    break
+                if n > 12:
+                    y = np.max([np.r_[np.full(max(0, -q), kul[0]), kul[max(0, q):n + min(0, q)], np.full(max(0, q), kul[-1])] for q in range(-3, 4)], 0)
+                    kul = gauss(y, 2.0)
+                K_ = kierto_akselista(ete * (1 if p == "L" else -1), np.minimum(kul, .5) * w)
+                for l in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist"):
+                    self.G[f"{l}.{p}"] = K_ @ self.G[f"{l}.{p}"]
         return self
 
     def _asento(self, p, laji, ranne, f, Rk, w, taso=None, napa=None):
@@ -592,6 +665,23 @@ class Esitys:
         self.L = self.L * (1 - w[:, None]) + toinen.L * w[:, None]
 
 
+SEISOVAT = ("77_02",)                                                                 # tallenteet, joissa seistään: niihin lisätään painonvaihto ja hengitys
+
+
+def painonvaihto(t, siemen=3):
+    """Seisovan painopiste -1 (oikealla) .. 1 (vasemmalla): vaihtuu 3-6 s välein, siirto kestää noin 1,5 s. Sama hetki antaa aina saman arvon, joten asento jatkuu leikkauksen yli."""
+    t = np.asarray(t, float)
+    r = np.random.default_rng(siemen)
+    v, q, m, ed = 0 * t + .6, -20.0, 1.0, .6
+    while q < t.max() + 2:
+        q += r.uniform(3.0, 6.0)
+        m = -m
+        uus = m * r.uniform(.45, 1.0)
+        u = np.clip((t - q) / 1.5, 0, 1)
+        v, ed = v + (uus - ed) * u ** 3 * (10 - 15 * u + 6 * u * u), uus
+    return v
+
+
 def pehmea(t, a, b):
     x = np.clip((np.asarray(t, float) - a) / (b - a), 0, 1)
     return x * x * (3 - 2 * x)
@@ -699,6 +789,22 @@ class Kavely(Esitys):
             self.G[l] = U @ V
         fw = (ota(ete) + q * D) * pituus
         self.L = np.stack([ota(siv), ota(yy), fw - fw[0]], 1)
+        if abs(pituus - 1) > .01:                                                          # lyhyempi askel: jalan oma rata lyhenee samassa suhteessa kuin matka, joten maassa oleva jalka pysyy paikallaan eikä liu'u
+            P = self.P()
+            oik = np.linalg.norm(P["lowerleg01.L"][0] - P["upperleg01.L"][0]) + np.linalg.norm(P["foot.L"][0] - P["lowerleg01.L"][0])
+            koh, nousu = {}, []
+            for p in "LR":
+                lon, q = P[f"upperleg01.{p}"], P[f"foot.{p}"].copy()
+                q[:, 2] = self.L[:, 2] + (q[:, 2] - self.L[:, 2]) * pituus
+                d2 = ((lon - P[f"foot.{p}"]) ** 2).sum(1) - ((lon - q)[:, [0, 2]] ** 2).sum(1)            # polvi saa saman kulman kuin tallenteessa: lyhyellä askeleella keho kulkee ylempänä
+                nousu.append(np.sqrt(np.clip(d2, .04, None)) - (lon - q)[:, 1])
+                koh[p] = q
+            self.L[:, 1] += gauss(np.minimum(*nousu), 2.0) if self.n > 6 else np.minimum(*nousu)
+            P = self.P()
+            for p in "LR":
+                lon, q = P[f"upperleg01.{p}"], koh[p]
+                q = lon + (q - lon) * np.minimum(1, .996 * oik / np.linalg.norm(q - lon, axis=1))[:, None]
+                self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], q, np.ones(self.n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
         # pientä elämää: selkä ja pää eivät toista samaa jaksoa
         r = np.random.default_rng(siemen)
         fa = r.uniform(0, 6.28, 6)
@@ -711,6 +817,7 @@ class Kavely(Esitys):
             self.G[l] = S @ self.G[l]
         self.L = self.L @ S.T + np.array([paikka[0], 0, paikka[1]])
         self.lukitse_jalat(liike)
+        self.kadet_irti()
 
 
 def math_atan2(a, b):

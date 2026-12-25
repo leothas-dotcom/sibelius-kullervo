@@ -28,11 +28,27 @@ MUODOT = {
 }
 
 
+HARTIA = .018                            # m, kuinka paljon kumpikin olkapää on lähempänä keskilinjaa kuin lihaksikkaassa mallissa
+
+
+def _kapea(v):
+    """Hartiat ihmisen levyisiksi: olkanivelten väli oli 44 cm (miehellä noin 39), ja neule sen päällä teki siluetista pallon. Käsivarret siirtyvät sellaisinaan, joten käden mitat eivät muutu; luusto lasketaan samoista kärjistä."""
+    x, y = np.abs(v[:, 0]), v[:, 1]
+    a, b = np.interp(y, [1.10, 1.32], [.24, .10]), np.interp(y, [1.10, 1.32], [.36, .205])
+    m = np.clip((x - a) / (b - a), 0, 1) * np.clip((y - .60) / .10, 0, 1)
+    v = v.copy()
+    v[:, 0] -= np.sign(v[:, 0]) * HARTIA * m * m * (3 - 2 * m)
+    k = np.arange(len(v)) < VARTALO_N                       # epäkäslihaksen kumpu kaulan ja olkapään väliltä pois: hartialinja on suora ja päättyy olkapään kulmaan (nivelet pysyvät)
+    v[k, 1] -= np.interp(np.abs(v[k, 0]), [.070, .100, .140, .180, .215, .255], [0, .010, .016, .013, .006, 0]) * np.clip((v[k, 1] - 1.385) / .055, 0, 1) * np.clip((1.56 - v[k, 1]) / .05, 0, 1)
+    return v
+
+
 def lue_keho(muoto="aikuinen"):
     f = KEHO / f"keho_{muoto}.npz"
     if f.exists():
         d = np.load(f, allow_pickle=False)
-        return {k: d[k] for k in d.files}
+        d = {k: d[k] for k in d.files}
+        return dict(d, v=_kapea(d["v"])) if muoto == "aikuinen" else d
     v, vt, tahot, tahot_uv, ryhma, nyky = [], [], [], [], [], ""
     for r in open(KEHO / "base.obj"):
         if r.startswith("v "):
@@ -58,7 +74,7 @@ def lue_keho(muoto="aikuinen"):
     d = dict(v=v.astype(np.float64), vt=np.array(vt, np.float32), tahot=np.array(tahot, np.int32),
              tahot_uv=np.array(tahot_uv, np.int32), ryhma=np.array(ryhma))
     np.savez(f, **d)
-    return d
+    return lue_keho(muoto)
 
 
 # ---------- vaatteet ----------

@@ -1,4 +1,5 @@
-"""Blenderissä: mittaa.py -- <uloskansio> <otokset pilkuin>. Jokaisesta otoksesta 9 kohtaa: läpimenot (lapaisy.raportti), jalan liuku ja leijunta, pään nykäys, kääntymisnopeus."""
+"""Blenderissä: mittaa.py -- <uloskansio> <otokset pilkuin | kaikki>. Joka ruudulta kehon osat kapseleina toisiaan, maata, taloa ja kädessä olevaa esinettä vasten (lapaisy.Pikamittari), pahimmat ruudut tarkistetaan oikeista verkoista.
+Loki: LÄPI <otos> ruutu <n> <osa> -> <osa> <syvyys mm>, lopussa kaikki pahin ensin. ruutu = kuvatiedoston numero. NOPEA=1: vain tämä ja asennot (5-8 s otosta kohti; koko jakso parissa minuutissa, kun JAA=1/3, 2/3 ja 3/3 ajetaan rinnakkain); ilman sitä lisäksi 9 kohtaa verkoista (lapaisy.raportti): vaatteet, vyötärö, ranne, pyörä."""
 import importlib, os, sys, time, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,6 +21,46 @@ pyorat, alku_p = [], pyora.Pyora.__init__
 def seuraa_p(self, *x, **k):
     alku_p(self, *x, **k); pyorat.append(self)
 pyora.Pyora.__init__ = seuraa_p
+# maa, jolla hän on, ja talon laudat talteen sitä mukaa kun otos rakennetaan
+import askel, talo, tunturi
+maat, talot = {}, []
+def seuraa_maa(luokka, nimi, luut, maa):
+    vanha = getattr(luokka, nimi)
+    def f(*x, **k):
+        q = vanha(*x, **k); maat[id(luut(x))] = maa(x)
+        return q
+    setattr(luokka, nimi, f)
+seuraa_maa(tunturi, "maahan", lambda x: x[0].luut, lambda x: x[1])
+seuraa_maa(askel.Askellus, "__init__", lambda x: x[2].luut, lambda x: x[3])
+import harju_maa
+vanha_h = harju_maa.Harju.__init__
+def harju_(self, *x, **k):                                    # pysäkillä hän istuu tai seisoo ilman maahan-kutsua: silti samalla harjulla
+    vanha_h(self, *x, **k); maat["harju"] = self
+harju_maa.Harju.__init__ = harju_
+if hasattr(O, "seisoo_laiturilla"):
+    import ranta
+    seuraa_maa(O, "seisoo_laiturilla", lambda x: x[1].luut, lambda x: lambda a, b: 0 * np.asarray(a, float) + ranta.LAITURI_Z)
+def laudat(self, _v=talo.Laudat.valmis):
+    Lp.Talonpinnat.kaikki += [(self.nimi, q[0]) for q in self.osat]
+    return _v(self)
+talo.Laudat.valmis = laudat
+def talo_(self, *x, _v=talo.Talo.__init__, **k):
+    _v(self, *x, **k); talot.append(self)
+talo.Talo.__init__ = talo_
+if os.environ.get("NOPEA"):                                  # rakennetaan vain se, mitä mitataan: ei ilmeitä, puita eikä vastarantaa; vaatteet ja laudan lento lasketaan kerran
+    import copy, keho, metsa
+    hahmo.Ihminen._ilmeet = hahmo.Ihminen.ilmeile = lambda *x, **k: None
+    metsa.ei_pudotusta = harju_maa.rannat = lambda *x, **k: None
+    def kerran(f, avain):
+        muisti = {}
+        def g(*x, **k):
+            q = avain(*x, **k)
+            if q not in muisti: muisti[q] = f(*x, **k)
+            return copy.deepcopy(muisti[q])
+        return g
+    keho.lue_vaate = kerran(keho.lue_vaate, lambda kansio, v, painot: (str(kansio), len(v), round(float(v.sum()), 4)))
+    talo.palan_lento = kerran(talo.palan_lento, lambda *x, **k: str((x, k)))
+LAPI, t_otos = [], [0.0]
 if os.environ.get("ELOKUVA") == "alku":                       # puut, ruoko ja kivet eivät vaikuta mittaukseen
     import ranta
     ranta.puusto = ranta.ruovikko = ranta.rantakivet = lambda *a, **k: None
@@ -36,11 +77,50 @@ if os.environ.get("ELOKUVA") in ("metsa", "tuisku"):          # metsä, pilvet, 
     hanki.Hanki = Tyhja
     hanki.tulojalki = hanki.pyoran_jaljet = lambda *a, **k: None
     if hasattr(O, "Syttyvat"): O.Syttyvat = Tyhja
-for n, t0, t1, fn in O.otokset():
+def lapi(n, o):
+    """Joka ruutu kapseleilla, pahin ruutu joka jaksosta oikeista verkoista. Hälytys jää voimaan vain, jos oikea verkkokin menee läpi."""
+    for h in tehdyt:
+        if h.nimi == "Sukulainen" or not hasattr(h, "P"):                                  # isä on vain varjo
+            continue
+        ju = bpy.data.objects.get("avain")
+        m = Lp.Pikamittari(o, h, Lp.Talonpinnat(talot[-1]) if talot else None, maat.get(id(h.luut), maat.get("harju")), [("avain", Lp.avaimen_pisteet(o, ju))] if ju else [])
+        m.t_alku = t_otos[0]; t = time.time(); tehtavat = {}; V = m.aja(int(os.environ.get("VALI", "1"))); t1 = time.time()
+        nahty, ko = {}, lambda p: [round(float(x), 2) for x in p]
+        for (a_, b_), q in sorted(V.items(), key=lambda x: -max(y[1] for y in x[1])):
+            J_ = sorted(Lp.jaksot(q), key=lambda x: (-x[4], -x[3]))
+            for j, (e0, e1, i, d, ku) in enumerate(J_[:2]):                          # kaksi pahinta jaksoa joka parista
+                r = {x[0]: x[1] for x in q}
+                i = next((x for x in nahty if r.get(x, 0) > .92 * d and e0 <= x <= e1), i)      # jo laskettu ruutu kelpaa, jos vika on siinä melkein yhtä syvä
+                nahty[i] = 1; tehtavat.setdefault(i, []).append((a_, b_, e0, e1, d, ku, len(J_) if j == 0 else 0))
+        for i, L_ in tehtavat.items():
+            for a_, b_, e0, e1, d, ku, kpl in L_:
+                d2, p = m.tarkista(a_, b_, i) if os.environ.get("TARKKA", "1") == "1" else (d, None)
+                LAPI.append((d2 > m.raja(a_, b_), ku, d2, n, i, a_, b_, e0, e1, d, None if p is None else ko(p), kpl))
+        r5 = sorted({int(o.n * q) for q in (.05, .5, .95)})
+        if pyorat and n not in ("a01", "a02", "a02b"):                                     # pyörä kolmesta ruudusta: kädet kahvoissa, jalat polkimilla
+            for i in r5:
+                m._oikeat(i)
+                for q in [h.ob, *h.vaatteet, *pyorat[-1].osat]: q.hide_viewport = False
+                o.s.frame_set(int(o.ruudut[i]))                                              # piilossa ollut pyörä seuraa avainruutujaan vasta uudesta ruudusta
+                for a_, _, b_, mm in (q for q in Lp.pyora(h, pyorat[-1]) if q[3] > 1000 * Lp.KOSKETUS):
+                    LAPI.append((True, True, mm / 1000, n, i, a_, f"pyörän {b_}", i, i, mm / 1000, None, 1))
+                for q in [h.ob, *h.vaatteet, *pyorat[-1].osat]: q.hide_viewport = True
+        else:
+            for a_, b_, i, d, p in Lp.esineet_lahella(m, r5):
+                LAPI.append((True, m.kuvassa(p, i), d, n, i, a_, b_, i, i, d, ko(p), 1))
+        print(f"MITTA {n}: {o.n} ruutua, kapselit {t1 - t:.1f} s, tarkistus {time.time() - t1:.1f} s, epäilyjä {sum(len(Lp.jaksot(q)) for q in V.values())}, neuleen väljyys kyljessä {1000 * m.k.valjyys:.0f} ja hihassa {1000 * m.k.hiha:.0f} mm, maa {type(m.maa).__name__}, rakennus {t - m.t_alku:.1f} s", file=loki)
+
+
+J1, J2 = (int(q) for q in os.environ.get("JAA", "1/1").split("/"))                      # JAA=2/3: joka kolmas otos, alkaen toisesta: kolme Blenderiä rinnakkain eri kansioihin
+for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue
     try:
-        tehdyt.clear(); pyorat.clear(); o = Otos(t0, t1, 24); fn(o)
+        t_otos[0] = time.time(); tehdyt.clear(); pyorat.clear(); maat.clear(); talot.clear(); Lp.Talonpinnat.kaikki = []; o = Otos(t0, t1, 24)
+        if os.environ.get("PROFIILI") == "rakennus":
+            import cProfile, io, pstats
+            pr = cProfile.Profile(); pr.runcall(fn, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("cumtime").print_stats(60); print(b.getvalue(), file=loki); continue
+        fn(o)
         e0 = getattr(o, "esirulla", (1, 0))[0]
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
@@ -63,18 +143,6 @@ for n, t0, t1, fn in O.otokset():
                 o.s.frame_set(f)
             if f in kohdat:
                 for h in tehdyt:
-                    if os.environ.get("ELOKUVA") == "koti" and n[0] in "pk" and n not in ("p05", "p06", "p09c", "k06", "k07", "k08"):          # suljettu ovi ja ovenpieli ovat tasossa: mikään hänestä ei saa mennä niiden läpi
-                        import bpy, talo as TA
-                        dg = bpy.context.evaluated_depsgraph_get()
-                        for ob in h.osat:
-                            if ob.type != "MESH": continue
-                            me = ob.evaluated_get(dg).data
-                            V = np.empty(len(me.vertices) * 3, np.float32)
-                            me.vertices.foreach_get("co", V)
-                            V = V.reshape(-1, 3) @ np.array(ob.matrix_world)[:3, :3].T + np.array(ob.matrix_world)[:3, 3]
-                            q = V[(np.abs(V[:, 0]) < .61) & (V[:, 2] > TA.LAT) & (V[:, 2] < TA.LAT + 2.0) & (V[:, 1] > -.9)]
-                            if len(q) and q[:, 1].max() > TA.OVI_Y + .006:
-                                viat.append((f, "OVEN LÄPI", ob.name, int((q[:, 1] > TA.OVI_Y + .006).sum()), f"{1000 * (q[:, 1].max() - TA.OVI_Y):.0f} mm", min(h.P, key=lambda l: np.linalg.norm(np.asarray(h.P[l])[min(f - 1, len(h.P[l]) - 1)] - q[q[:, 1].argmax()])), [round(float(x), 2) for x in q[q[:, 1].argmax()]]))
                     for v in Lp.raportti(h, None) + (Lp.pyora(h, pyorat[-1]) if pyorat and n not in ('a01', 'a02', 'a02b') else []):
                         viat.append((f, *v))
         for h in tehdyt:
@@ -95,6 +163,13 @@ for n, t0, t1, fn in O.otokset():
             R_ = np.asarray(h.P["root"]); su_ = np.degrees(su + 0.0)                                  # jatkuvuus: missä hän on ja minne päin, otoksen alussa ja lopussa (verrataan edelliseen otokseen)
             print(f"PAIKKA {n} {getattr(h, 'nimi', '')} t {t0:.2f}-{t1:.2f} alku {R_[0, 0]:.2f} {R_[0, 1]:.2f} z {R_[0, 2]:.2f} suunta {su_[0]:.0f} loppu {R_[-1, 0]:.2f} {R_[-1, 1]:.2f} z {R_[-1, 2]:.2f} suunta {su_[-1]:.0f}", file=loki)
             print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "|", "; ".join(kasi), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
+        if os.environ.get("PROFIILI"):
+            import cProfile, io, pstats
+            pr = cProfile.Profile(); pr.runcall(lapi, n, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("tottime").print_stats(18); print(b.getvalue(), file=loki)
+        else:
+            lapi(n, o)
     except Exception:
         print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
+for ok, ku, d2, n, i, a_, b_, e0, e1, d, p, kpl in sorted(LAPI, key=lambda q: (not q[0], not q[1], -q[2])):
+    print(f"{'LÄPI' if ok else 'KARSITTU'} {n} ruutu {i} {a_} -> {b_} {1000 * d2:.0f} mm" + f" | ruudut {e0}-{e1}, kapseleista {1000 * d:.0f} mm{f', jaksoja {kpl}' if kpl > 1 else ''}{'' if ku else ', kuvan ulkopuolella'}{'' if p is None else f', kohdassa {p}'}", file=loki)
 print("VALMIS", file=loki)

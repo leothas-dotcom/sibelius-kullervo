@@ -878,7 +878,7 @@ class Otsalamppu:
         x = np.clip(r - ih, 0, None)
         kv = (np.abs(dz) < .050) & (x > 0)
         m = next(i for i in range(2, 60) if len(me.edges) == n - n // i and n % i == 0)                       # pisteitä suortuvassa
-        osuus = np.interp(np.abs(q[m // 2::m][:n // m]), [.9, 1.8, 2.6], [.015, .10, .34])                   # otsalla nauha näkyy, takana tukka valuu sen yli
+        osuus = np.interp(np.abs(q[m // 2::m][:n // m]), [.7, 1.3, 2.2], [.03, .45, .85])                   # otsalla nauha näkyy, takana tukka valuu sen yli
         vapaa = np.repeat(np.random.default_rng(8).random(n // m) < osuus, m)                                   # osa suortuvista valuu nauhan yli: muuten sen yläpuoli on yksi lätty kuin baskeri
         x = np.where(vapaa, np.maximum(x, ra - ih + .004 + .010 * np.repeat(np.random.default_rng(9).random(n // m), m)) * kv, x)
         uusi_r = np.where(kv & ~vapaa, ih + tila * (1 - np.exp(-x / tila)), np.where(kv & vapaa, ih + x, r))
@@ -889,16 +889,16 @@ class Otsalamppu:
         kiin = np.maximum.accumulate(kiin[:, ::-1], 1)[:, ::-1]                                              # tyvestä nauhaan asti
         for j in range(1, m):
             kiin[:, j] = np.maximum(kiin[:, j], kiin[:, j - 1] - 1.6 / m)
-        kiin = np.round(kiin.ravel() * 20) / 20
-        ryh = [h.hius.vertex_groups[f"hius{t}"] for t in range(4)]
-        s = np.round(np.clip(np.tile(np.linspace(0, 1, m), n // m) * 1.05, 0, 1) * 3, 4)
-        for sa in np.unique(s):
-            w0 = np.clip(1 - np.abs(sa - np.arange(4)), 0, 1)
-            for ka in np.unique(kiin[s == sa]):
-                if ka > 0:
-                    ix = np.flatnonzero((s == sa) & (kiin == ka)).tolist()
-                    for t, g in enumerate(ryh):
-                        g.add(ix, float(w0[t] * (1 - ka) + (ka if t == 0 else 0)), "REPLACE")
+        import hahmo
+        W = np.zeros((n, len(hahmo.HIUSLUUT)), np.float32)
+        nimet = [hahmo.HIUSLUUT.index(g.name) for g in h.hius.vertex_groups]
+        for v in me.vertices:
+            for g in v.groups:
+                W[v.index, nimet[g.group]] = g.weight
+        kiin = kiin.ravel()[:, None]
+        W *= 1 - kiin
+        W[:, :1] += kiin
+        hahmo.painota_hiukset(h.hius, W)
         me.update()
 
     def ohita(self, kohteet):

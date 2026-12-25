@@ -14,7 +14,9 @@ from solmut import uusi
 VAATE = K.JUURI / "build" / "elokuva" / "vaate"
 SYS = VAATE / "makehuman_system_assets_cc0"
 C = N.C
-TASOT = [(.0, 9.0, .9), (.22, 5.2, .55), (.42, 3.7, .42), (.58, 2.8, .36)]   # (roikunta, ominaistaajuus Hz, vaimennus) hiuksen juuresta kärkeen
+TASOT = [(.0, 9.0, .9, 0), (.34, 2.9, .50, .26), (.68, 1.95, .42, .42), (.92, 1.40, .36, .58)]   # (roikunta, ominaistaajuus Hz, vaimennus, enimmäiskulma rad) hiuksen juuresta latvaan
+SEKTORIT = 6                                                                          # tukka heiluu kuutena lohkona pään ympäri, kukin hieman omaan tahtiinsa
+HIUSLUUT = ["hius0"] + [f"hius{t}_{k}" for t in range(1, len(TASOT)) for k in range(SEKTORIT)]
 
 ASUT = {
     "aikuinen": dict(iho=SYS / "skins/young_caucasian_male2/young_lightskinned_male_diffuse2.png", silma="blue_eye.png", lahje=.185, huivi=True, reppu=1.0, vaatteet=[
@@ -45,11 +47,11 @@ ILMEET = {
     "viha": _LR("eyebrows-*-down", 1.15) + _LR("nose-*-elevation", .55) + _LR("nose-*-dilatation", .6) + [("nose-compression", .4), ("mouth-compression", .55), ("mouth-depression", .45)] + _LR("eye-*-slit", .30),
     "huuto": _LR("eyebrows-*-down", 1.0) + _LR("nose-*-elevation", .9) + _LR("nose-*-dilatation", .8) + [("mouth-open", .95), ("mouth-upward-retraction", .6), ("mouth-depression-retraction", .5), ("neck-platysma", .8)] + _LR("eye-*-slit", .5),
     "hapea": _LR("eyebrows-*-inner-up", .8) + _LR("eyebrows-*-down", .4) + [("mouth-compression", .75), ("mouth-depression", .35)] + _LR("eye-*-closure", .24),
-    "hellyys": _LR("eyebrows-*-inner-up", .55) + [("mouth-corner-puller", .30), ("mouth-parling", .10)] + _LR("eye-*-slit", .15),
+    "hellyys": _LR("eyebrows-*-inner-up", .55) + [("mouth-corner-puller", .24), ("mouth-parling", .04)] + _LR("eye-*-slit", .18),
     "pelko": _LR("eyebrows-*-up", .7) + _LR("eyebrows-*-inner-up", .8) + _LR("eye-*-opened-up", .9) + [("mouth-parling", .45), ("mouth-open", .12)],
     "toivo": _LR("eyebrows-*-inner-up", 1.25) + _LR("eyebrows-*-up", .35) + _LR("eye-*-opened-up", .35) + [("mouth-parling", .40), ("mouth-corner-puller", .16), ("mouth-open", .06)],
     "kauhu": _LR("eyebrows-*-inner-up", 1.7) + _LR("eyebrows-*-up", .7) + _LR("eye-*-opened-up", 1.1) + [("mouth-parling", .55), ("mouth-open", .20), ("mouth-depression", .22)],
-    "ilo": _LR("eyebrows-*-up", .3) + _LR("eye-*-slit", .4) + [("mouth-corner-puller", 1.0), ("mouth-open", .35), ("mouth-upward-retraction", .15)],
+    "ilo": _LR("eyebrows-*-up", .12) + _LR("eye-*-slit", .55) + [("mouth-corner-puller", .42), ("mouth-compression", .12)],      # hillitty: suu kiinni, suupielet vähän ylös, silmät mukana
     "kiinni": _LR("eye-*-closure", 1.0),
 }
 
@@ -74,10 +76,16 @@ def kammenkuva(luut, koko=2048):
         u = -u
     kaya = J_("finger3-3") - J_("finger3-1")                                               # sormet taipuvat kämmenen puolelle: siitä normaalin suunta
     n = n * (1 if kaya @ n > 0 else -1)
-    tie = K.KEHO / "kammen.png"
+    tie = K.KEHO / "kammen2.png"
     p2 = lambda nm: np.array([(J_(nm) - W) @ u, (J_(nm) - W) @ f])
     if not tie.exists():
-        import cv2
+        try:
+            import cv2
+        except ImportError:                                                                 # Blenderin Pythonissa ei ole cv2:ta: projektin oma Python piirtää kuvan
+            import subprocess
+            koodi = "import sys, types\nfor m in ('bpy', 'mathutils', 'nayttamo', 'solmut'):\n    q = types.ModuleType(m); q.__getattr__ = lambda n: None; sys.modules[m] = q\nsys.path.insert(0, sys.argv[1])\nimport hahmo as H\nH.kammenkuva(H.K.lue_luusto(H.K.lue_keho()['v'].astype(float))[0])"
+            subprocess.run([str(K.JUURI / ".venv/Scripts/python.exe"), "-c", koodi, str(K.JUURI / "elokuva")], check=True)
+            return tie, W, u, f, n
         X, Y = np.meshgrid((np.arange(koko) + .5) / koko * .24 - .12, .22 - (np.arange(koko) + .5) / koko * .24)
         r = np.random.default_rng(3)
         g = lambda k, s: cv2.resize(r.normal(0, 1, (k, k)).astype(np.float32), (koko, koko), interpolation=cv2.INTER_CUBIC) * s
@@ -101,7 +109,7 @@ def kammenkuva(luut, koko=2048):
             return o
         L_ = [viiva([(40, 78), (24, 74), (11, 58), (5, 38), (8, 18), (15, 5)], .75, 1.0), viiva([(40, 79), (22, 74), (2, 64), (-18, 53), (-31, 44)], .65, .85), viiva([(-44, 70), (-26, 74), (-6, 79), (9, 87), (16, 97)], .70, .9),
               viiva([(-3, 10), (-2, 34), (1, 60), (2, 78)], .45, .35), viiva([(-27, -3), (0, -5), (26, -2)], .55, .6), viiva([(-26, 3), (0, 1), (25, 4)], .40, .35)]
-        for _ in range(26):                                                                  # hienot poikkiviivat
+        for _ in range(60):                                                                  # hienot poikkiviivat
             a, b, w = r.uniform(-34, 30), r.uniform(12, 88), r.uniform(-.9, .9)
             l = r.uniform(5, 13)
             L_.append(viiva([(a, b), (a + l * math.cos(w), b + l * math.sin(w))], .28, r.uniform(.12, .30)))
@@ -120,7 +128,12 @@ def kammenkuva(luut, koko=2048):
             puna += np.exp(-((X - t[0]) ** 2 + (Y - t[1]) ** 2) / .0085 ** 2)                 # sormenpäät
         for (a, b), s_ in (((25, 32), 17), ((-28, 30), 15), ((-30, 80), 9), ((-8, 90), 9), ((14, 92), 9)):   # tyynyt
             puna += .75 * np.exp(-((X - a * .001 * k) ** 2 + (Y - b * .001 * k) ** 2) / (s_ * .001) ** 2)
+        puna += .55 * np.clip(g(11, .5) + g(26, .4), 0, 1) + .5 * np.clip((np.abs(X) - .026 * k) / (.016 * k), 0, 1)      # veri paistaa läpi laikkuina, ja kämmenen reunat punoittavat
         puna = np.clip(puna * (.8 + g(24, .25)), 0, 1)
+        for _ in range(420):                                                                 # ihon hiusviivat: kämmen ei ole sileä missään kohdassa
+            a, b, w = r.uniform(-48, 44), r.uniform(-6, 178), r.normal(0, .55) + (math.pi / 2 if r.random() < .35 else 0)
+            l = r.uniform(2.5, 7)
+            L_.append(viiva([(a, b), (a + l * math.cos(w), b + l * math.sin(w))], .16, r.uniform(.05, .15)))
         poimu = np.clip(1 - np.prod([1 - np.clip(q, 0, 1) for q in L_], 0), 0, 1)
         hieno = np.clip(.5 + g(700, .22), 0, 1)
         cv2.imwrite(str(tie), (np.stack([hieno, puna, poimu], -1) * 255).astype(np.uint8))    # B, G, R
@@ -137,6 +150,17 @@ def m_iho(tie, muoto, kam=None):
     ma, po = s.arvo("marka", 0), s.arvo("polya", 0)
     v = s.vari(.5, t, s.v("MULTIPLY", t, (.97, .86, .82)))
     v = s.vari(s.m("MULTIPLY", s.attr("puna", "Fac"), .35), v, s.v("MULTIPLY", v, (1.0, .62, .56)))
+    ka = s.attr("kasi", "Fac")                                                              # käsissä veri on lähellä pintaa: rystyset ja sormenpäät punaiset, iho laikukas, selässä haaleat suonet
+    v = s.vari(s.m("MULTIPLY", s.m("MULTIPLY", s.ala(s.kohina(p, 55, 4, .6), .42, .68), ka), .38), v, s.v("MULTIPLY", v, (1.0, .72, .66)))
+    v = s.vari(s.m("MULTIPLY", s.attr("rysty", "Fac"), .46), v, s.v("MULTIPLY", v, (1.0, .56, .50)))
+    ky = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("kynsi")}, None)                    # kynnen omat akselit: x poikki -1..1, y pituus 0..1 viimeistä niveltä pitkin, z kynnen puoli
+    kx, kp = ky.outputs["X"], ky.outputs["Y"]
+    ku = s.m("DIVIDE", s.m("SUBTRACT", kp, .74), .27)                                       # soikio: tyvi pyöreä, kärki sormenpäässä
+    kr = s.m("ADD", s.m("POWER", s.m("ABSOLUTE", s.m("DIVIDE", kx, .74)), 2.6), s.m("POWER", s.m("ABSOLUTE", ku), 2.6))
+    kyn = s.m("MULTIPLY", s.ala(kr, .80, 1.0, 1.0, 0.0), s.ala(ky.outputs["Z"], .05, .30))
+    reu = s.m("MULTIPLY", s.m("MULTIPLY", s.ala(kr, .75, 1.0), s.ala(kr, 1.0, 1.5, 1.0, 0.0)), s.ala(ky.outputs["Z"], .05, .30))
+    v = s.vari(s.m("MULTIPLY", reu, .45), v, s.v("MULTIPLY", v, (.74, .42, .36)))
+    v = s.vari(s.m("MULTIPLY", kyn, .8), v, s.vari(s.ala(kp, .90, .95), (.70, .40, .33), (.72, .60, .50)))
     ker = None
     if kam:                                                                                 # kämmenen viivat, nivelpoimut ja punoitus
         x = s.n("ShaderNodeSeparateXYZ", {"Vector": p}, None)
@@ -147,15 +171,20 @@ def m_iho(tie, muoto, kam=None):
         kv = s.n("ShaderNodeSeparateColor", {"Color": kt.outputs["Color"]}, None)
         kw = s.attr("kammen", "Fac")
         poi, pu = s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[0], kw), .62), s.m("MULTIPLY", kv.outputs[1], kw)
-        v = s.vari(s.m("MULTIPLY", pu, .55), v, s.v("MULTIPLY", v, (1.0, .70, .64)))
-        v = s.vari(s.m("MULTIPLY", poi, .62), v, s.v("MULTIPLY", v, (.70, .42, .36)))
+        v = s.vari(s.m("MULTIPLY", pu, .70), v, s.v("MULTIPLY", v, (1.0, .60, .53)))
+        v = s.vari(s.m("MULTIPLY", poi, .62), v, s.v("MULTIPLY", v, (.80, .46, .38)))
         ker = s.m("SUBTRACT", s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[2], kw), .16), poi)
     v = s.vari(s.m("MULTIPLY", s.attr("paanahka", "Fac"), .88), v, (.150, .080, .024))
     pm = s.m("MULTIPLY", s.ala(s.m("ADD", s.kohina(p, 9, 7, .65), s.m("MULTIPLY", s.kohina(p, 60, 4), .3)), .50, .78), po)
     v = s.vari(s.m("MULTIPLY", pm, .8), v, (.33, .32, .31))
     huo = s.m("ADD", s.kohina(p, 900, 2, .6), s.m("MULTIPLY", s.kohina(p, 260, 3, .6), .6))
+    uurre = s.m("ABSOLUTE", s.m("SUBTRACT", s.kohina(p, 420, 2, .5), .5))                    # ihon ruudukko lähikuvassa: hienot uurteet solujen välissä
+    ker = s.m("ADD", ker if ker is not None else 0.0, s.m("MULTIPLY", s.m("MULTIPLY", s.ala(uurre, .0, .10), ka), .10))
+    ker = s.m("ADD", s.m("MULTIPLY", s.m("SUBTRACT", ker, .05), s.m("SUBTRACT", 1.0, kyn)), s.m("SUBTRACT", s.m("MULTIPLY", kyn, .25), s.m("MULTIPLY", reu, .55)))
     karh = s.m("ADD", s.m("SUBTRACT", s.m("ADD", .46, s.m("MULTIPLY", s.kohina(p, 40, 4), .14)), s.m("MULTIPLY", ma, .34)), s.m("MULTIPLY", pm, .3))
-    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": karh, "Subsurface Weight": .16, "Subsurface Radius": (.010, .0036, .0018), "Subsurface Scale": 1.0,
+    karh = s.m("SUBTRACT", karh, s.m("MULTIPLY", kyn, .16))
+    huo = s.m("MULTIPLY", huo, s.m("SUBTRACT", 1.0, kyn))
+    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": karh, "Subsurface Weight": s.m("ADD", .16, s.m("MULTIPLY", ka, .22)), "Subsurface Radius": (.010, .0034, .0016), "Subsurface Scale": 1.0,
                                          "Specular IOR Level": s.m("ADD", .42, s.m("MULTIPLY", ma, .25)), "Normal": s.kuoppa(huo, .22 if muoto == "aikuinen" else .10, .0012, s.kuoppa(ker, .55, .0011) if ker is not None else None)})
     s.t.links.new(b.outputs[0], ulos.inputs[0])
     return m
@@ -263,14 +292,68 @@ def m_hius():
     """Keltainen, vähän takkuinen tukka. Säätö: marka."""
     m, s, ulos = uusi("Hius")
     sav, ma = s.attr("sav", "Fac"), s.arvo("marka", 0)
-    v = s.vari(sav, (.43, .235, .065), (.84, .60, .25))
+    kau = s.ala(s.n("ShaderNodeCameraData", ulos="View Distance"), 1.2, 5.0)                 # kaukaa yksittäinen hius on kymmenesosa pikselistä: sen oma sävy ja kiilto häipyvät tukan pintaan, muuten ne välkkyvät
+    sav = s.m("ADD", s.m("MULTIPLY", sav, s.m("SUBTRACT", 1.0, s.m("MULTIPLY", kau, .15))), s.m("MULTIPLY", kau, .075))
+    v = s.vari(sav, (.36, .235, .098), (.80, .615, .345))
+    v = s.vari(s.ala(s.attr("kohta", "Fac"), .0, .55), s.v("MULTIPLY", v, (.50, .44, .38)), v)      # juuri on tummempi: tukka saa syvyyttä
     v = s.vari(ma, v, s.v("MULTIPLY", v, (.45, .42, .40)))
-    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": s.m("SUBTRACT", .40, s.m("MULTIPLY", ma, .22)), "Specular IOR Level": .65, "Sheen Weight": .15})
+    # valo lasketaan enimmäkseen tukan omasta pinnasta eikä jokaisen hiuksen kyljestä: hius on kaukaa kymmenesosa pikselistä, ja kylkien kiilto välkkyi ruudusta toiseen, koska kohinanpoisto arvasi sen joka kerta uudestaan
+    pinta = s.m("ADD", .50, s.m("MULTIPLY", kau, .40))
+    ul = s.n("ShaderNodeVectorTransform", {"Vector": s.attr("ulos")}, "Vector", vector_type="NORMAL", convert_from="OBJECT", convert_to="WORLD")
+    no = s.v("NORMALIZE", s.v("ADD", s.v("SCALE", s.n("ShaderNodeNewGeometry", ulos="Normal"), sk=s.m("SUBTRACT", 1.0, pinta)), s.v("SCALE", ul, sk=pinta)))
+    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Normal": no, "Roughness": s.m("SUBTRACT", .52, s.m("MULTIPLY", ma, .30)), "Specular IOR Level": .42, "Sheen Weight": .15})
     s.t.links.new(s.n("ShaderNodeMixShader", {0: .24, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": s.v("MULTIPLY", v, (1.1, .95, .8))})}).outputs[0], ulos.inputs[0])
     return m
 
 
-def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25):
+def painota_hiukset(ob, W):
+    """Luiden painot suortuvan pisteille kerralla: W = (pisteet, HIUSLUUT)."""
+    W = np.round(W * 25) / 25
+    ob.vertex_groups.clear()
+    for j, nimi in enumerate(HIUSLUUT):
+        g = ob.vertex_groups.new(name=nimi)
+        for arvo in np.unique(W[:, j]):
+            if arvo > 0:
+                g.add(np.flatnonzero(W[:, j] == arvo).tolist(), float(arvo), "REPLACE")
+
+
+def _vaista(ng, geo, esteet):
+    """Tukka ei mene neuleen eikä kasvojen läpi: joka ruudulla pinnan sisään jäänyt hiuksen kohta siirretään pinnan päälle (vali = etäisyys pinnasta, vap = kuinka vapaa kohta on)."""
+    L, nn = ng.links, ng.nodes
+    def ero(op, *x):
+        q = nn.new("ShaderNodeVectorMath"); q.operation = op
+        for i, v in enumerate(x):
+            L.new(v, q.inputs[i])
+        return q
+    def luku(op, x, y=None, z=None):
+        q = nn.new("ShaderNodeMath"); q.operation = op
+        for i, v in enumerate((x, y, z)):
+            if v is not None:
+                (L.new(v, q.inputs[i]) if hasattr(v, "links") else setattr(q.inputs[i], "default_value", v))
+        return q.outputs[0]
+    auki = lambda ss, nimi: next(q for q in ss if q.name == nimi and q.enabled)
+    at = {}
+    for a in ("vali", "vap"):
+        q = nn.new("GeometryNodeInputNamedAttribute"); q.data_type = "FLOAT"; q.inputs[0].default_value = a; at[a] = auki(q.outputs, "Attribute")
+    vara = nn.new("ShaderNodeMapRange"); vara.interpolation_type = "SMOOTHSTEP"
+    L.new(at["vap"], vara.inputs[0]); vara.inputs[1].default_value, vara.inputs[2].default_value = .02, .22
+    for ob, kerroin in esteet:
+        oi, pr, sa, no, fd, po, se = (nn.new(x) for x in ("GeometryNodeObjectInfo", "GeometryNodeProximity", "GeometryNodeSampleNearestSurface", "GeometryNodeInputNormal", "GeometryNodeFieldOnDomain", "GeometryNodeInputPosition", "GeometryNodeSetPosition"))
+        oi.transform_space = "RELATIVE"; oi.inputs["Object"].default_value = ob
+        pr.target_element, sa.data_type, fd.data_type, fd.domain = "FACES", "FLOAT_VECTOR", "FLOAT_VECTOR", "POINT"
+        L.new(oi.outputs["Geometry"], pr.inputs[0]); L.new(oi.outputs["Geometry"], sa.inputs[0])
+        L.new(no.outputs[0], next(q for q in fd.inputs if q.enabled)); L.new(next(q for q in fd.outputs if q.enabled), auki(sa.inputs, "Value"))
+        n_ = ero("NORMALIZE", auki(sa.outputs, "Value")).outputs[0]
+        syv = ero("DOT_PRODUCT", ero("SUBTRACT", po.outputs[0], pr.outputs["Position"]).outputs[0], n_).outputs["Value"]
+        tyonto = luku("MULTIPLY", luku("MULTIPLY", luku("MAXIMUM", luku("SUBTRACT", luku("MULTIPLY", at["vali"], kerroin), syv), 0.0), vara.outputs[0]), luku("LESS_THAN", pr.outputs["Distance"], .09))
+        sk = nn.new("ShaderNodeVectorMath"); sk.operation = "SCALE"
+        L.new(n_, sk.inputs[0]); L.new(tyonto, sk.inputs["Scale"])
+        L.new(geo, se.inputs["Geometry"]); L.new(sk.outputs[0], se.inputs["Offset"]); L.new(luku("GREATER_THAN", at["vap"], .12), se.inputs["Selection"])
+        geo = se.outputs[0]
+    return geo
+
+
+def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, keskus=None, esteet=()):
     """Käyrät luuston mukana: verkko, jossa on vain särmiä -> armature -> geometriasolmut -> käyrä."""
     n, m, _ = S.shape
     me = bpy.data.meshes.new(nimi)
@@ -286,18 +369,26 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25):
     a.data.foreach_set("value", (np.tile(prof, n) * sade).astype(np.float32))
     a = me.attributes.new("sav", "FLOAT", "POINT")
     a.data.foreach_set("value", np.repeat(sav if sav is not None else np.zeros(n), m).astype(np.float32))
+    a = me.attributes.new("kohta", "FLOAT", "POINT")
+    a.data.foreach_set("value", np.tile(np.linspace(0, 1, m), n).astype(np.float32))
     me.update()
     ob = bpy.data.objects.new(nimi, me)
     bpy.context.scene.collection.objects.link(ob)
     s = np.tile(np.linspace(0, 1, m), n)
     if tasot > 1:
-        x = np.clip(s * 1.05, 0, 1) * (tasot - 1)
-        for t in range(tasot):
+        va = s if vap is None else np.asarray(vap, float).ravel()                  # vapaan osan pituus ratkaisee, kuinka paljon kohta heiluu
+        x = np.clip(va * 1.05, 0, 1) * (tasot - 1)
+        q = np.repeat(np.arctan2(S[:, -1, 0] - keskus[0], S[:, -1, 2] - keskus[2]), m) / (2 * math.pi) * SEKTORIT % SEKTORIT
+        W = np.zeros((n * m, len(HIUSLUUT)))
+        W[:, 0] = np.clip(1 - x, 0, 1)
+        for t in range(1, tasot):
             w = np.clip(1 - np.abs(x - t), 0, 1)
-            g = ob.vertex_groups.new(name=f"hius{t}")
-            for arvo in np.unique(np.round(w, 4)):
-                if arvo > 0:
-                    g.add(np.flatnonzero(np.abs(w - arvo) < 1e-4).tolist(), float(arvo), "REPLACE")
+            for k in range(SEKTORIT):
+                W[:, 1 + (t - 1) * SEKTORIT + k] = w * np.clip(1 - np.abs((q - k + SEKTORIT / 2) % SEKTORIT - SEKTORIT / 2), 0, 1)
+        painota_hiukset(ob, W)
+        for nimi_, arvo in (("vap", va), ("vali", .003 + .011 * np.repeat(np.random.default_rng(3).random(n), m))):      # hiukset lepäävät olkapäällä eri korkeuksilla: muuten ne painuisivat yhdeksi pinnaksi
+            at = me.attributes.new(nimi_, "FLOAT", "POINT")
+            at.data.foreach_set("value", np.asarray(arvo, np.float32))
     elif tasot == 1:
         ob.vertex_groups.new(name="head").add(list(range(n * m)), 1.0, "REPLACE")
     ob.modifiers.new("Luusto", "ARMATURE").object = arm
@@ -307,13 +398,27 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25):
     ng.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry")
     L, nn = ng.links, ng.nodes
     i0, o0 = nn.new("NodeGroupInput"), nn.new("NodeGroupOutput")
+    alku = _vaista(ng, i0.outputs[0], esteet) if tasot > 1 and esteet else i0.outputs[0]
     mc, sr, sm, na = nn.new("GeometryNodeMeshToCurve"), nn.new("GeometryNodeSetCurveRadius"), nn.new("GeometryNodeSetMaterial"), nn.new("GeometryNodeInputNamedAttribute")
     na.data_type = "FLOAT"
     na.inputs[0].default_value = "sade"
     sm.inputs["Material"].default_value = mat
     ym, cm, ss = nn.new("GeometryNodeCurvePrimitiveCircle"), nn.new("GeometryNodeCurveToMesh"), nn.new("GeometryNodeSetShadeSmooth")
     ym.inputs["Resolution"].default_value, ym.inputs["Radius"].default_value = 3, 1.0
-    L.new(i0.outputs[0], mc.inputs[0])
+    if tasot > 1:                                                    # suunta tukan keskeltä ulos, joka ruudulla uudestaan
+        po, ka, er, no, ta = (nn.new(x) for x in ("GeometryNodeInputPosition", "GeometryNodeAttributeStatistic", "ShaderNodeVectorMath", "ShaderNodeVectorMath", "GeometryNodeStoreNamedAttribute"))
+        ka.data_type, er.operation, no.operation, ta.data_type = "FLOAT_VECTOR", "SUBTRACT", "NORMALIZE", "FLOAT_VECTOR"
+        ta.inputs["Name"].default_value = "ulos"
+        L.new(alku, ka.inputs["Geometry"])
+        L.new(po.outputs[0], next(q for q in ka.inputs if q.name == "Attribute" and q.enabled))
+        L.new(po.outputs[0], er.inputs[0])
+        L.new(next(q for q in ka.outputs if q.name == "Mean" and q.enabled), er.inputs[1])
+        L.new(er.outputs[0], no.inputs[0])
+        L.new(alku, ta.inputs["Geometry"])
+        L.new(no.outputs[0], next(q for q in ta.inputs if q.name == "Value" and q.enabled))
+        L.new(ta.outputs[0], mc.inputs[0])
+    else:
+        L.new(i0.outputs[0], mc.inputs[0])
     L.new(mc.outputs[0], sr.inputs["Curve"])
     L.new(na.outputs[0], sr.inputs["Radius"])
     L.new(sr.outputs[0], cm.inputs["Curve"])
@@ -323,7 +428,8 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25):
     L.new(cm.outputs[0], ss.inputs[0])
     L.new(ss.outputs[0], sm.inputs[0])
     L.new(sm.outputs[0], o0.inputs[0])
-    ob.modifiers.new("Kayrat", "NODES").node_group = ng
+    k_ = ob.modifiers.new("Kayrat", "NODES")
+    k_.node_group, k_.show_viewport = ng, False                                   # suortuvat lasketaan vain renderissä: kankaan esirulla ja mittarit eivät tarvitse niitä
     me.materials.append(mat)
     return ob
 
@@ -367,10 +473,12 @@ class Ihminen:
             if nimi_ == "neule":
                 yy = q["v"][:, 1] / self.ko
                 y0 = yy.min()
-                q["v"][:, 1] -= asu.get("helma", .055) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
+                q["v"][:, 1] -= asu.get("helma", .070) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
                 yy = q["v"][:, 1] / self.ko
                 q["v"] = q["v"] + self._normaalit(q) * self.ko * (lambda x_: np.interp(yy, [.84, 1.05, 1.25, 1.42, 1.50], [.042, .036, .018, .009, .005]) * (1 - x_) + .007 * x_)(np.clip((np.abs(q["v"][:, 0]) / self.ko - .21) / .07, 0, 1))[:, None]
                 self._tasoita(q)
+                if muoto == "aikuinen":
+                    self._istuvuus(q)
                 self._resori(q)
                 self._kaulus(q)
                 piilo |= set(np.flatnonzero(self._kauluksen_alla(q) > .024 * self.ko).tolist())
@@ -402,7 +510,8 @@ class Ihminen:
         h = np.load(K.KEHO / f"hius_{muoto}.npz")
         n = int(len(h["S"]) * hiukset)
         self.materiaalit["hius"] = m_hius()
-        self.hius = _suortuvat(f"{self.nimi}_hius", h["S"][:n], (.00021 if muoto == "aikuinen" else .00017) / max(.2, hiukset) ** .5, self.materiaalit["hius"], len(TASOT), self.arm, h["sav"][:n])
+        self.hius = _suortuvat(f"{self.nimi}_hius", h["S"][:n], (.000125 if muoto == "aikuinen" else .00017) / max(.2, hiukset) ** .5, self.materiaalit["hius"], len(TASOT), self.arm, h["sav"][:n],
+                               vap=h["vap"][:n] if "vap" in h else None, keskus=self.luut["head"]["paa"] + self.hius_kesk, esteet=[(self._este(), .55)] + [(q, 1.0) for q in self.vaatteet if q.name.endswith("neule")])
         self.osat = [self.ob, self.hius, *self.vaatteet]
 
     # ----- rakennus -----
@@ -423,6 +532,196 @@ class Ihminen:
                 np.add.at(S, e[ok, a], q["v"][e[ok, b]])
                 np.add.at(k, e[ok, a], 1)
             q["v"] = q["v"] + lam * (S / np.maximum(k, 1)[:, None] - q["v"])
+
+    def _hihalla(self, v):
+        """Missä kohdassa hihaa kärki on: (matka olkanivelestä käsivartta pitkin, etäisyys luusta, lähin piste luulla)."""
+        j = self.luut
+        matka, et, luu = np.zeros(len(v)), np.full(len(v), 9.0), v.copy()
+        for p in "LR":
+            A = [j[f"{n}.{p}"]["paa"] for n in ("upperarm01", "lowerarm01", "wrist")]
+            m = v[:, 0] > 0 if p == "L" else v[:, 0] <= 0
+            s0 = 0.0
+            for i in range(2):
+                d = A[i + 1] - A[i]
+                l = np.linalg.norm(d)
+                d = d / l
+                t = np.clip((v - A[i]) @ d, -.10 if i == 0 else 0, l if i == 0 else l + .06)
+                c = A[i] + t[:, None] * d
+                r = np.linalg.norm(v - c, axis=1)
+                ok = m & (r < et)
+                matka[ok], et[ok], luu[ok] = (s0 + t)[ok], r[ok], c[ok]
+                s0 += l
+        return matka, et, luu
+
+    def _istuvuus(self, q):
+        """Vartalonmyötäisestä puserosta villapaita: harteilta suora linja olkapäälle, hiha samanpaksuinen putki eikä hauiksen muotoinen, ja rinnus sekä selkä putoavat rinnasta ja lapaluista suoraan alas. Näin lihakset eivät piirry kankaaseen."""
+        ko, j = self.ko, self.luut
+        v = q["v"]
+        W = np.zeros(len(v))                                                                # osuus, jolla kärki kuuluu käsivarteen
+        for k, n in enumerate(q["nimet"]):
+            if n.startswith(("upperarm", "lowerarm", "wrist", "metacarpal", "finger")):
+                W += (q["w"] * (q["j"] == k)).sum(1)
+        # vartalo: säde kulman ja korkeuden mukaan
+        c0, c1 = j["spine05"]["paa"], j["neck01"]["paa"]
+        E = {}
+        for f in q["F"]:
+            for a, b in zip(f, f[1:] + f[:1]):
+                E[min(a, b), max(a, b)] = E.get((min(a, b), max(a, b)), 0) + 1
+        re = np.unique([k for k, n in E.items() if n == 1])
+        re = re[(np.abs(v[re, 0]) < .30 * ko) & (v[re, 1] < 1.10 * ko)]                       # helman reuna: tasainen, takaa vähän pidempi, jotta se lepää lantiolla
+        ku_ = np.arctan2(v[re, 0], v[re, 2] - c0[2])
+        jr = np.argsort(ku_)
+        kaikki = np.arctan2(v[:, 0], v[:, 2] - c0[2])
+        hy = np.interp(kaikki, ku_[jr], v[re, 1][jr], period=2 * np.pi)
+        tavoite = v[re, 1].mean() - .012 * ko + .022 * ko * np.cos(kaikki)
+        x = np.clip(1 - (v[:, 1] - hy) / (.22 * ko), 0, 1) * (W < .3)
+        v = v.copy()
+        v[:, 1] += (tavoite - hy) * x * x * (3 - 2 * x)
+        z0 = np.interp(v[:, 1], [c0[1], j["spine01"]["paa"][1], c1[1]], [c0[2] + .01, .02 * ko, c1[2]])
+        kul, r = np.arctan2(v[:, 0], v[:, 2] - z0), np.hypot(v[:, 0], v[:, 2] - z0)
+        va = np.clip(1 - W * 2.5, 0, 1)
+        KU, KO = np.arange(72) * 2 * np.pi / 72, np.arange(v[:, 1].min(), 1.46 * ko, .012)
+        ok = va > .3
+        dk = np.angle(np.exp(1j * (KU[:, None] - kul[ok])))
+        g = np.exp(-(dk / .16) ** 2)[:, None] * np.exp(-((KO[:, None] - v[ok, 1]) / (.018 * ko)) ** 2)[None] * va[ok] + 1e-12
+        R = (g * r[ok]).sum(2) / g.sum(2)                                                   # (kulma, korkeus)
+        sil = lambda X, s, ak: np.apply_along_axis(lambda x: np.convolve(np.pad(x, 12, mode="wrap" if ak == 0 else "edge"), np.exp(-(np.arange(-12, 13) / s) ** 2) / np.exp(-(np.arange(-12, 13) / s) ** 2).sum(), "valid"), ak, X)
+        Q_ = np.maximum(R, sil(R, 5.0, 0))                                                  # kangas ei seuraa rintalihasten väliä eikä selkärangan uraa
+        for k in range(len(KO) - 2, -1, -1):
+            Q_[:, k] = np.maximum(Q_[:, k], Q_[:, k + 1] - .30 * .012)                       # riippuu ylemmästä kohdasta
+        Q_ = sil(sil(Q_, 3.0, 0), 3.5, 1)
+        i, u = np.floor(kul / (2 * np.pi) * 72).astype(int), kul / (2 * np.pi) * 72 % 1
+        f = np.clip((v[:, 1] - KO[0]) / .012, 0, len(KO) - 1.001)
+        k, w = f.astype(int), f % 1
+        ota = lambda a: Q_[a % 72, k] * (1 - w) + Q_[a % 72, k + 1] * w
+        kohde = ota(i) * (1 - u) + ota(i + 1) * u
+        m = va * np.clip((1.42 * ko - v[:, 1]) / (.10 * ko), 0, 1)
+        I = self.v[:K.VARTALO_N]
+        I = I[(np.abs(I[:, 0]) < .22 * ko) & (np.abs(I[:, 1] - KO[0]) < .16 * ko)]
+        zi = np.interp(I[:, 1], [c0[1], c1[1]], [c0[2] + .01, c1[2]])
+        ki, ri = np.arctan2(I[:, 0], I[:, 2] - zi), np.hypot(I[:, 0], I[:, 2] - zi)
+        iho = np.zeros(len(v))
+        for a_ in np.flatnonzero((va > .3) & (v[:, 1] < KO[0] + .13 * ko)):                  # lantion säde samassa suunnassa ja korkeudessa
+            g_ = np.exp(-(np.angle(np.exp(1j * (ki - kul[a_]))) / .24) ** 2 - ((I[:, 1] - v[a_, 1]) / (.022 * ko)) ** 2) + 1e-12
+            iho[a_] = ((g_ * ri ** 16).sum() / g_.sum()) ** (1 / 16)                         # uloin kohta: kangas kulkee pakaroiden ja reisien välin yli
+        hel = np.clip((tavoite + .085 * ko - v[:, 1]) / (.060 * ko), 0, 1)             # helman resori ottaa kiinni lantioon, ja kangas lepää sen päällä
+        hel = hel * hel * (3 - 2 * hel) * (iho > 0)
+        kohde = kohde + (np.minimum(kohde, iho + .016 * ko) - kohde) * hel
+        uusi_r = r + (kohde - r) * m
+        v = v.copy()
+        v[:, 0] *= uusi_r / (r + 1e-9)
+        v[:, 2] = z0 + (v[:, 2] - z0) * uusi_r / (r + 1e-9)
+        # hiha: putki luun ympärillä
+        s, et, luu = self._hihalla(v)
+        s = s / ko
+        S_, R_ = [-.10, .0, .05, .10, .16, .25, .34, .42, .52], [.044, .046, .049, .051, .050, .047, .048, .046, .042]
+        w = np.clip((s + .05) / .10, 0, 1) * np.clip(W * 1.5, 0, 1)
+        rr = np.interp(s, S_, R_) * ko
+        uusi_r = et + (rr + .25 * (et - rr) - et) * w
+        v = luu + (v - luu) * (uusi_r / (et + 1e-9))[:, None]
+        # hartialinja: lihaksen kumpu pois kaulan ja olkapään väliltä
+        x, ol = np.abs(v[:, 0]) / ko, j["upperarm01.L"]["paa"]
+        lasku = np.interp(x, [.085, .13, .17, .21, .25, .30], [0, .002, .004, .006, .008, .006]) * ko
+        v[:, 1] -= lasku * np.clip((v[:, 1] - ol[1]) / (.045 * ko), 0, 1)
+        q["v"] = v
+
+    def _poimut(self, ob):
+        """Villapaidan poimut geometriana: kyynärtaipeessa sitä syvemmät, mitä enemmän käsi on koukussa, hihansuun yläpuolella kasaan painuneet renkaat, kainalosta lähtevät vedot ja helman päällä lepäävä kangas. Kuvio on kiinni kankaassa (attribuutit ymp_v, ymp_h), joten se ei ui."""
+        ng = bpy.data.node_groups.new("Poimut", "GeometryNodeTree")
+        ng.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry")
+        self._koukku_id = [ng.interface.new_socket(f"koukku_{p}", in_out="INPUT", socket_type="NodeSocketFloat").identifier for p in "LR"]
+        ng.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        L_, nn, ko = ng.links, ng.nodes, self.ko
+        i0, o0 = nn.new("NodeGroupInput"), nn.new("NodeGroupOutput")
+
+        def kytke(so, x):
+            if hasattr(x, "is_output"):
+                L_.new(x, so)
+            else:
+                so.default_value = x
+
+        def m_(op, a, b=0.0):
+            n = nn.new("ShaderNodeMath")
+            n.operation = op
+            kytke(n.inputs[0], a)
+            kytke(n.inputs[1], b)
+            return n.outputs[0]
+
+        def attr(nimi, t="FLOAT"):
+            n = nn.new("GeometryNodeInputNamedAttribute")
+            n.data_type = t
+            n.inputs[0].default_value = nimi
+            return n.outputs[0]
+
+        def osat_(x):
+            n = nn.new("ShaderNodeSeparateXYZ")
+            L_.new(x, n.inputs[0])
+            return n.outputs
+
+        def ala(x, a, b, c=0.0, d=1.0):
+            n = nn.new("ShaderNodeMapRange")
+            n.interpolation_type = "SMOOTHSTEP"
+            for k, y in enumerate((x, a, b, c, d)):
+                kytke(n.inputs[k], y)
+            return n.outputs[0]
+
+        def kumpu(x, c, lev):                                                               # 1 kohdassa c, 0 etäisyydellä lev
+            return ala(m_("ABSOLUTE", m_("SUBTRACT", x, c)), 0.0, lev, 1.0, 0.0)
+
+        def poimu(x, y, z, siemen):
+            """Pyöreitä harjanteita ja kapeita laaksoja, 0..1."""
+            c, n = nn.new("ShaderNodeCombineXYZ"), nn.new("ShaderNodeTexNoise")
+            for k, q in enumerate((x, y, m_("ADD", z, siemen))):
+                kytke(c.inputs[k], q)
+            L_.new(c.outputs[0], n.inputs["Vector"])
+            n.inputs["Scale"].default_value, n.inputs["Detail"].default_value, n.inputs["Roughness"].default_value = 1.0, 1.0, .4
+            return ala(m_("ABSOLUTE", m_("SUBTRACT", fak(n), .5)), -.02, .20)
+        fak = lambda n: next(q for q in n.outputs if q.name in ("Fac", "Factor", "Value"))
+        h, r = osat_(attr("ymp_h", "FLOAT_VECTOR")), osat_(attr("ymp_v", "FLOAT_VECTOR"))
+        hi, x = ala(attr("hiha"), .45, .75), osat_(attr("lepo", "FLOAT_VECTOR"))
+        s = m_("DIVIDE", h[2], ko)
+        ky, ra = self._hihamitat
+        kou = nn.new("GeometryNodeSwitch")
+        kou.input_type = "FLOAT"
+        L_.new(m_("GREATER_THAN", x[0], 0.0), kou.inputs[0])
+        L_.new(i0.outputs[2], kou.inputs[1])
+        L_.new(i0.outputs[1], kou.inputs[2])
+        kou = kou.outputs[0]
+        # hiha: renkaat, jotka kiertävät käsivartta vinosti
+        vino = m_("ADD", s, m_("MULTIPLY", h[1], .022))
+        f1 = poimu(m_("MULTIPLY", h[0], .9), m_("MULTIPLY", h[1], .9), m_("MULTIPLY", vino, 17.0), 3.0)
+        f2 = poimu(m_("MULTIPLY", h[0], .8), m_("MULTIPLY", h[1], .8), m_("MULTIPLY", vino, 27.0), 11.0)
+        taive = ala(h[0], -.55, .75)                                                       # taipeen puoli (lepoasennossa eteen)
+        a_ky = m_("MULTIPLY", kumpu(s, ky, .105), m_("ADD", .007, m_("MULTIPLY", kou, m_("ADD", .004, m_("MULTIPLY", taive, .007)))))
+        a_ra = m_("MULTIPLY", kumpu(s, ra - .115, .080), .0090)
+        a_ol = m_("MULTIPLY", kumpu(s, .20, .14), .0080)
+        d1 = m_("MULTIPLY", m_("SUBTRACT", f1, .55), m_("ADD", a_ky, a_ol))
+        d2 = m_("MULTIPLY", m_("SUBTRACT", f2, .45), a_ra)
+        hiha = m_("MULTIPLY", m_("ADD", d1, d2), hi)
+        # vartalo: kainalosta säteittäin, helman päällä vaakaan
+        ax, ay = m_("DIVIDE", m_("ABSOLUTE", x[0]), ko), m_("DIVIDE", x[1], ko)
+        dx, dy = m_("SUBTRACT", .165, ax), m_("SUBTRACT", 1.315, ay)
+        ka = m_("ARCTAN2", dy, dx)
+        et = m_("SQRT", m_("ADD", m_("MULTIPLY", dx, dx), m_("MULTIPLY", dy, dy)))
+        puoli = m_("ADD", m_("MULTIPLY", m_("SIGN", x[0]), 4.0), m_("MULTIPLY", m_("SIGN", x[2]), 9.0))
+        f3 = poimu(m_("MULTIPLY", ka, 3.6), m_("MULTIPLY", et, 5.0), puoli, 21.0)
+        a_ka = m_("MULTIPLY", m_("MULTIPLY", ala(et, .035, .10), ala(et, .12, .26, 1.0, 0.0)), .0100)
+        a_ka = m_("MULTIPLY", a_ka, m_("MULTIPLY", ala(ax, .01, .07), ala(m_("ABSOLUTE", x[2]), .01, .05)))      # puolikkaiden rajalla nolla: muuten keskelle rintaa repeää kuoppa
+        f4 = poimu(m_("MULTIPLY", r[0], 1.5), m_("MULTIPLY", r[1], 1.5), m_("MULTIPLY", m_("ADD", ay, m_("MULTIPLY", r[0], .02)), 15.0), 31.0)
+        a_he = m_("MULTIPLY", kumpu(ay, self._helma_y / ko + .13, .13), .0110)
+        vart = m_("MULTIPLY", m_("ADD", m_("MULTIPLY", m_("SUBTRACT", f3, .5), a_ka), m_("MULTIPLY", m_("SUBTRACT", f4, .4), a_he)), m_("SUBTRACT", 1.0, hi))
+        sp, no, ve = nn.new("GeometryNodeSetPosition"), nn.new("GeometryNodeInputNormal"), nn.new("ShaderNodeVectorMath")
+        ve.operation = "SCALE"
+        L_.new(no.outputs[0], ve.inputs[0])
+        L_.new(m_("MULTIPLY", m_("ADD", hiha, vart), ko), ve.inputs["Scale"])
+        L_.new(i0.outputs[0], sp.inputs["Geometry"])
+        L_.new(ve.outputs[0], sp.inputs["Offset"])
+        L_.new(sp.outputs[0], o0.inputs[0])
+        mo = ob.modifiers.new("Poimut", "NODES")
+        mo.node_group = ng
+        for k in self._koukku_id:
+            mo[k] = .2
+        self.neule = ob
 
     def _kaulus(self, q, vara=.0075, nousu=.016):
         """Kaulus istuu kaulaa vasten ja nousee vähän: muuten sen ja kaulan väliin jää musta rako, josta näkee paidan sisään."""
@@ -521,6 +820,7 @@ class Ihminen:
             et = np.where(y < ka[1], x - ka[0] - .35 * (ka[1] - y), et)
             paino = np.where(m, .5 + np.clip(et / (.12 * ko), -.5, .5), paino)
         q["ymp_h"], q["hiha"] = H_, paino
+        self._hihamitat, self._helma_y = (pit[2] / ko, pit[3] / ko), v[:, 1].min()               # kyynärpää ja ranne hihaa pitkin, helma
 
     def _resori(self, q, vara=.0075, pituus=.085):
         """Hihansuu kapenee ranteeseen niin kuin neuleen resori: muuten se on leveä tyhjä putki, josta käsi törröttää."""
@@ -634,9 +934,12 @@ class Ihminen:
             b.head, b.tail = Vector(C @ d["paa"]), Vector(C @ d["loppu"])
             if d["vanh"]:
                 b.parent = arm.edit_bones[d["vanh"]]
-        p = C @ self.luut["head"]["paa"]
-        for t in range(len(TASOT)):
-            b = arm.edit_bones.new(f"hius{t}")
+        kk = self.v[:K.VARTALO_N]                                      # hiukset kiertyvät kallon keskipisteen ympäri: niskanivelen ympäri kierretty tukka nousi pystyyn, kun pää painui
+        kk = kk[(kk[:, 1] > self.luut["head"]["paa"][1]) & (np.abs(kk[:, 0]) < .09 * self.ko)]
+        self.hius_kesk = np.array([0, kk[:, 1].max() - .105 * self.ko, (kk[:, 2].min() + kk[:, 2].max()) / 2 - .012]) - self.luut["head"]["paa"]
+        p = C @ (self.luut["head"]["paa"] + self.hius_kesk)
+        for t in HIUSLUUT:
+            b = arm.edit_bones.new(t)
             b.head, b.tail = tuple(p), tuple(p + np.array([0, 0, .1]))
         bpy.ops.object.mode_set(mode="OBJECT")
         self.lepo = {n: np.array(arm.bones[n].matrix_local)[:3, :3] for n in self.luut}
@@ -647,6 +950,29 @@ class Ihminen:
     def _attr(me, nimi, x, tyyppi="FLOAT"):
         a = me.attributes.new(nimi, tyyppi, "POINT")
         a.data.foreach_set("vector" if tyyppi == "FLOAT_VECTOR" else "value", np.asarray(x, np.float32).ravel())
+
+    def _este(self):
+        """Pään, kaulan ja hartioiden karkea pinta, jota tukka väistää."""
+        k = K.lue_keho(self.muoto)
+        v, r = self.v[:K.VARTALO_N], 1.36 * self.ko
+        F = [[int(a) for a in f if a >= 0] for f in k["tahot"][k["ryhma"] == "body"]]
+        F = [f for f in F if max(f) < K.VARTALO_N and v[f, 1].min() > r]
+        kay = np.unique(np.concatenate([np.array(f) for f in F]))
+        uusi_ = {int(a): i for i, a in enumerate(kay)}
+        me = bpy.data.meshes.new(self.nimi + "_este")
+        me.from_pydata([tuple(p) for p in v[kay] @ C.T], [], [[uusi_[a] for a in f] for f in F])
+        me.update()
+        ob = bpy.data.objects.new(self.nimi + "_este", me)
+        bpy.context.scene.collection.objects.link(ob)
+        for n, w in self.painot.items():
+            if n in self.luut:
+                g = ob.vertex_groups.new(name=n)
+                for i, p in w:
+                    if i in uusi_:
+                        g.add([uusi_[i]], p, "REPLACE")
+        self._luuta_pitkin(ob, 0)
+        ob.hide_render = True
+        return ob
 
     def _luuta_pitkin(self, ob, tarkkuus):
         a = ob.modifiers.new("Luusto", "ARMATURE")
@@ -685,16 +1011,18 @@ class Ihminen:
             g_ = ob.vertex_groups.new(name="_kaulus")
             for i in np.flatnonzero(q["kaulus"] > .01):
                 g_.add([int(i)], float(q["kaulus"][i]), "REPLACE")
-        self._luuta_pitkin(ob, tarkkuus)
+        self._luuta_pitkin(ob, 2 if nimi == "neule" and tarkkuus else tarkkuus)              # neuleen poimut tarvitsevat tiheän verkon
         if nimi == "neule":                                                                # neule laskeutuu hartioilta ja kainaloista pehmeästi: tilavuutta säilyttävä taivutus teki hartioista pallot
             import os
             ob.modifiers["Luusto"].use_deform_preserve_volume = os.environ.get("NDQ", "0") == "1"
             if os.environ.get("NCS", "1") == "1":
                 c = ob.modifiers.new("Laskos", "CORRECTIVE_SMOOTH")
-                c.factor, c.iterations, c.smooth_type, c.rest_source = .5, int(os.environ.get("NIT", "8")), "LENGTH_WEIGHTED", "ORCO"
+                c.factor, c.iterations, c.smooth_type, c.rest_source = .5, int(os.environ.get("NIT", "14")), "LENGTH_WEIGHTED", "ORCO"
                 while ob.modifiers.find("Laskos") > ob.modifiers.find("Luusto") + 1:
                     with bpy.context.temp_override(object=ob):
                         bpy.ops.object.modifier_move_up(modifier="Laskos")
+            if self.muoto == "aikuinen":
+                self._poimut(ob)
         return ob
 
     def _keho(self, k, asu, piilo, tarkkuus):
@@ -726,6 +1054,16 @@ class Ihminen:
         nena = nena[np.argmax(nena[:, 2])]
         q = q + 1.0 * np.exp(-((v - nena) ** 2).sum(1) / (.024 * ko) ** 2) + (.8 if self.muoto == "lapsi" else .35) * sum(np.exp(-((v - (nena + np.array([sx * .043, .008, -.02]) * ko)) ** 2).sum(1) / (.022 * ko) ** 2) for sx in (-1, 1))
         self._attr(me, "puna", np.clip(q, 0, 1))
+        ry, ks = 0.0, 0.0
+        for p in "LR":
+            W_ = self.luut[f"wrist.{p}"]["paa"]
+            for f_ in range(1, 6):
+                a_, b_, c_ = (self.luut[f"finger{f_}-{o_}.{p}"] for o_ in (1, 2, 3))
+                for x_, r_, w_ in ((a_["paa"], .012, 1.0 if f_ > 1 else .4), (b_["paa"], .009, .8), (c_["paa"], .007, .6), (c_["loppu"], .010, 1.0)):
+                    ry = ry + w_ * np.exp(-((v - x_) ** 2).sum(1) / (r_ * ko) ** 2)
+            ks = np.maximum(ks, np.clip((.215 * ko - np.linalg.norm(v - (W_ + .5 * (self.luut[f"finger3-1.{p}"]["paa"] - W_)), axis=1)) / (.10 * ko), 0, 1))
+        self._attr(me, "rysty", np.clip(ry, 0, 1))
+        self._attr(me, "kasi", ks)
         kam = kammenkuva(self.luut) if self.muoto == "aikuinen" else None
         if kam:                                                                             # kämmenen puoli: lepoasennon normaali, vain kädessä
             nr = np.zeros((len(self.v), 3))
@@ -739,6 +1077,25 @@ class Ihminen:
             x = np.clip(((nr * pe) @ kam[4] - .05) / .45, 0, 1)
             et = ((v * pe) - kam[1]) @ kam[3]
             si_ = np.linalg.norm((v * pe) - kam[1], axis=1)
+            KY = np.tile([9.0, 9.0, 0.0], (len(v), 1))                                          # kynnet: paikka jokaisen sormenpään omissa akseleissa
+            for p in "LR":
+                pk = np.array([1.0 if p == "L" else -1.0, 1, 1])
+                for f_ in range(1, 6):
+                    J2, J3 = (self.luut[f"finger{f_}-{o_}.{p}"]["paa"] for o_ in (2, 3))
+                    kk = self.luut[f"finger{f_}-3.{p}"]["loppu"]
+                    a_ = (kk - J3) / np.linalg.norm(kk - J3)
+                    se = -kam[4] * pk if f_ > 1 else (J3 - J2) / np.linalg.norm(J3 - J2) - a_          # selkäpuoli: peukalolla taipumisen vastainen suunta
+                    se = se - a_ * (se @ a_)
+                    se = se / np.linalg.norm(se)
+                    d_ = v - J3
+                    t_ = d_ @ a_
+                    rr = d_ - t_[:, None] * a_
+                    ok = (np.linalg.norm(rr, axis=1) < .016 * ko) & (t_ > -.004) & (t_ < np.linalg.norm(kk - J3) + .012)
+                    if ok.any():
+                        po = np.cross(a_, se)
+                        lev, pit_ = np.percentile(np.abs(rr[ok] @ po), 95), t_[ok].max()
+                        KY[ok] = np.column_stack([rr[ok] @ po / lev, t_[ok] / pit_, nr[ok] @ se])
+            self._attr(me, "kynsi", KY, "FLOAT_VECTOR")
             self._attr(me, "kammen", x * x * (3 - 2 * x) * np.clip((et + .016) / .010, 0, 1) * (si_ < .24))
         S = np.load(K.KEHO / f"hius_{self.muoto}.npz")["S"][:, 0]                                # päänahka hiusten juurien kohdalla hiusten väriseksi: muuten se kuultaa kaljuna laikkuna läpi
         ln = np.zeros(len(v))
@@ -779,7 +1136,7 @@ class Ihminen:
         nr = np.empty(len(v) * 3, np.float32)
         me.vertices.foreach_get("normal", nr)
         y = v[:, 1] / self.ko
-        paks = np.interp(y, [.0, .55, .72, .90, 1.02, 1.2, 1.5], [.012, .013, .022, .022, .016, .005, .003])
+        paks = np.interp(y, [.0, .55, .72, .90, 1.02, 1.2, 1.5], [.012, .013, .020, .014, .012, .004, .002])
         me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * paks[:, None]).astype(np.float32).ravel())
         tor = bpy.data.objects.new(self.nimi + "_tormays", me)
         bpy.context.scene.collection.objects.link(tor)
@@ -1074,6 +1431,17 @@ class Ihminen:
         self.arm.animation_data.action = a
         if hasattr(a, "slots") and len(a.slots):
             self.arm.animation_data.action_slot = a.slots[0]
+        if getattr(self, "neule", None):                             # kyynärpään koukku ohjaa hihan poimuja
+            b = bpy.data.actions.new(f"{self.nimi}_poimut")
+            self.neule.animation_data_create()
+            for p, k in zip("LR", self._koukku_id):
+                o_, k_, r_ = (self.P[f"{n}.{p}"] for n in ("upperarm01", "lowerarm01", "wrist"))
+                u_, w_ = k_ - o_, r_ - k_
+                x = np.degrees(np.arccos(np.clip((u_ * w_).sum(1) / (np.linalg.norm(u_, axis=1) * np.linalg.norm(w_, axis=1)), -1, 1)))
+                self._kayra(b, f'modifiers["Poimut"]["{k}"]', ruudut, np.clip((x - 10) / 90, 0, 1)[:, None], yksi=True)
+            self.neule.animation_data.action = b
+            if hasattr(b, "slots") and len(b.slots):
+                self.neule.animation_data.action_slot = b.slots[0]
 
     def _kvkayra(self, a, l, ruudut, R):
         kv = np.array([Matrix(x.tolist()).to_quaternion() for x in R])
@@ -1138,39 +1506,75 @@ class Ihminen:
                     self.arm.pose.bones[n].rotation_mode = "QUATERNION"
                     self._kayra(a, f'pose.bones["{n}"].rotation_quaternion', np.asarray(ruudut)[harvat], kv[harvat])
 
+    def tuulessa(self, suunta, voima=.5, puuska=.45, siemen=2):
+        """Tuuli tukkaan: suunta = mihin tuuli puhaltaa (x, y), voima painovoiman osina (.1 henkäys, .5 tuulinen, 1.5 myrsky; myös funktio sekunneista otoksen alusta). Kutsutaan ennen esitystä."""
+        d = np.array([suunta[0], suunta[1], 0.0]) / max(1e-9, math.hypot(suunta[0], suunta[1]))
+        si = np.array([-d[1], d[0], .35])
+        r = np.random.default_rng(siemen).uniform(0, 6.283, 6)
+        def f(t):
+            v = voima(t) if callable(voima) else voima + 0 * t
+            pu = .5 * np.sin(2.1 * t + r[0]) + .3 * np.sin(4.7 * t + r[1]) + .2 * np.sin(9.1 * t + r[2])
+            sv = .6 * np.sin(3.3 * t + r[3]) + .4 * np.sin(7.3 * t + r[4])
+            return (v * (1 + puuska * pu))[:, None] * d + (v * puuska * .55 * sv)[:, None] * si
+        self.tuuli = f
+
     def _hiukset(self, a, ruudut):
-        paa, H = self.P["head"], self.Gb["head"]
+        """Tukka on heiluri: latvat hakeutuvat sinne, minne painovoima, pään kiihtyvyys ja tuuli niitä vetävät, ja ylittävät kohtansa ennen kuin asettuvat."""
+        H = self.Gb["head"]
+        paa = self.P["head"] + H @ (C @ self.hius_kesk)
         n, ali = len(ruudut), 6
-        kvH = [Matrix(h.tolist()).to_quaternion() for h in H]
         dt = 1 / N.FPS / ali
-        for t, (roik, taaj, vaim) in enumerate(TASOT):
-            q, om, lk = self._tavoite(H[0], kvH[0], roik), np.zeros(3), 2 * math.pi * taaj
-            R = np.empty((n, 3, 3))
-            for i in range(n):
-                tav = self._tavoite(H[i], kvH[i], roik)
-                if t == 0:
-                    q = tav
-                elif i:
-                    for _ in range(ali):
-                        e = tav @ q.inverted()
-                        if e.w < 0:
-                            e = -e
+        kvH = [Matrix(h.tolist()).to_quaternion() for h in H]
+        yd = np.exp(-.5 * (np.arange(-6, 7) / 1.6) ** 2); yd /= yd.sum()
+        sil = np.stack([np.convolve(np.pad(paa[:, i], 6, mode="reflect", reflect_type="odd") if n > 7 else np.pad(paa[:, i], 6, mode="edge"), yd, "valid") for i in range(3)], 1)
+        ki = np.gradient(np.gradient(sil, axis=0), axis=0) * N.FPS ** 2 / 9.81 if n > 3 else 0 * paa
+        ki *= np.minimum(1, 1.1 / (np.linalg.norm(ki, axis=1, keepdims=True) + 1e-9))
+        veto = np.array([0, 0, -1.0]) - .8 * ki
+        if getattr(self, "tuuli", None):
+            veto = veto + self.tuuli(np.asarray(ruudut, float) / N.FPS)
+        veto[:, 2] = np.minimum(veto[:, 2], -.25)
+        z = np.array([0, 0, 1.0])
+        kul = np.arange(SEKTORIT) / SEKTORIT * 2 * math.pi
+        ulos = np.stack([np.sin(kul), 0 * kul, np.cos(kul)], 1) @ C.T
+        etu = .30 + .70 * (.5 - .5 * np.cos(kul)) ** .8                                         # kasvojen puolella hiukset ovat korvien takana: ne eivät valahda silmille, kun pää painuu
+        tavo = [[None] * n for _ in range(SEKTORIT)]
+        for i in range(n):
+            ylos = H[i] @ z
+            pysty = (K.pienin_kierto(ylos, z) if ylos[2] > -.95 else np.eye(3)) @ H[i]
+            py = Matrix(pysty.tolist()).to_quaternion()
+            py = -py if py.dot(kvH[i]) < 0 else py
+            for k in range(SEKTORIT):
+                u = pysty @ ulos[k]
+                v = veto[i].copy()
+                v[:2] -= .8 * min(0.0, float(v[:2] @ u[:2])) * u[:2]                    # päätä kohti tukka ei pääse: se painuu vain vasten
+                q = Matrix(K.pienin_kierto(-z, v / np.linalg.norm(v)).tolist()).to_quaternion() @ kvH[i].slerp(py, float(etu[k]))
+                tavo[k][i] = -q if q.dot(kvH[i]) < 0 else q
+        siir = (paa - self.kantaja - self.hius_paa) @ self.hius_lepo
+        def talteen(nimi, R):
+            self._kvkayra(a, nimi, ruudut, R)
+            self._kayra(a, f'pose.bones["{nimi}"].location', ruudut, siir)
+        talteen("hius0", np.stack([self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo for q in kvH]))
+        for t, (roik, taaj, vaim, raja) in enumerate(TASOT):
+            for k in range(SEKTORIT if t else 0):
+                lk = 2 * math.pi * taaj * (1 + .11 * math.sin(2.4 * k + t))
+                q, om, R = kvH[0].slerp(tavo[k][0], roik), np.zeros(3), np.empty((n, 3, 3))
+                ed = q
+                for i in range(n):
+                    tav = kvH[i].slerp(tavo[k][i], roik)
+                    for j in range(ali if i else 0):
+                        e = ed.slerp(tav, (j + 1) / ali) @ q.inverted()
+                        e = -e if e.w < 0 else e
                         ax, an = e.to_axis_angle()
                         om += (np.array(ax) * an * lk * lk - 2 * vaim * lk * om) * dt
                         w = np.linalg.norm(om)
                         if w > 1e-6:
                             q = Quaternion(tuple(om / w), float(w * dt)) @ q
                             q.normalize()
-                R[i] = self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo
-            self._kvkayra(a, f"hius{t}", ruudut, R)
-            self._kayra(a, f'pose.bones["hius{t}"].location', ruudut, (paa - self.kantaja - self.hius_paa) @ self.hius_lepo)
-
-    @staticmethod
-    def _tavoite(H, q, roik):
-        """Kärjet pyrkivät roikkumaan: kierto pystyyn (vain pään suunta säilyy) osuudella roik."""
-        ylos = H @ np.array([0, 0, 1.0])
-        a = K.pienin_kierto(ylos, np.array([0, 0, 1.0])) if ylos[2] > -.95 else np.eye(3)
-        pysty = Matrix((a @ H).tolist()).to_quaternion()
-        if pysty.dot(q) < 0:
-            pysty = -pysty
-        return q.slerp(pysty, roik)
+                        e = tav @ q.inverted()                                                   # tukka ei irtoa päälaelta kovassakaan nykäyksessä
+                        e = -e if e.w < 0 else e
+                        ax, an = e.to_axis_angle()
+                        if an > raja:
+                            q, om = Quaternion(ax, -raja) @ tav, om * .5
+                    ed = tav
+                    R[i] = self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo
+                talteen(f"hius{t}_{k}", R)
