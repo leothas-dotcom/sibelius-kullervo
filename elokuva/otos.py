@@ -50,7 +50,7 @@ def puolinuotit(t0, t1):
 
 def isku(a, b):
     """Vahvin äänestä mitattu isku tahtien a ja b välissä."""
-    return max((q for q in ISOT if tahti(a) + .1 < q[0] < tahti(b) - .1), key=lambda q: q[1])[0]
+    return max((q for q in ISOT if tahti(a) + .1 < q[0] < tahti(b) - .1), key=lambda q: q[1], default=(tahti((a + b) / 2), 0))[0]             # pehmeässä levytyksessä iskua ei aina ole: silloin välin puoliväli
 
 
 def mh(x, y, z=0.0):

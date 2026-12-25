@@ -46,10 +46,7 @@ def rannan(o, x0, x1, tark=.09, metsaa=None, raja=4.6):
 def poljenta(o, x_alku, iskut, kierros=.5, rulla=(), siemen=1, **k):
     """Kampi osuu iskuihin: jokaisella iskulla toinen poljin on edessä vaakasuorassa (voimavaihe). rulla: [(t0, t1)] = vapaarullaus, kampi pysähtyy, matka jatkuu."""
     t = o.t
-    b = np.asarray(iskut, float)
-    vali = np.median(np.diff(b))
-    b = np.r_[b[0] - vali * np.arange(6, 0, -1), b, b[-1] + vali * np.arange(1, 7)]
-    ph = M.pchip(b, np.arange(len(b)) * kierros, t)                                    # kierroksina
+    ph = np.interp(t, *A.KULKU[:2])                                                    # kierroksina
     th = 2 * np.pi * ph + np.pi / 2
     v = np.gradient(ph, t) * 2 * np.pi * A.R_PYORA * A.VALITYS
     return th, v
@@ -417,9 +414,9 @@ def _iskut(o, a=-1.5, b=1.5):
     return [q for q in puolinuotit(o.t0 + a, o.t1 + b)]
 
 
-def _jatkuu(o, x_alku=33.8, v0=5.0):
+def _jatkuu(o, x_alku=33.8):
     """Paikka tiellä otoksen alussa, kun ajo on jatkunut A_jousista asti samaa tahtia."""
-    return x_alku + v0 * (o.t0 - T("A_jouset"))
+    return x_alku + A.matka(o.t0) - A.matka(T("A_jouset"))
 
 
 ILO = lambda o, a=.6: (lambda t: {"vakava": .3 * (1 - S_(t, o.t0, o.t1)), "ilo": a * S_(t, o.t0 + .4, o.t1 - .3)})
@@ -466,7 +463,8 @@ def a05(o):
     ilta(o)
     rannan(o, 160, 232)
     h = None
-    vau = lambda t: 5.0 + 4.6 * S_(t, o.t0 + .3, o.t0 + 2.792)
+    v0 = float((A.matka(o.t0) - A.matka(o.t0 - 1)))                                             # sama vauhti kuin edellisessä kuvassa, sitten mäki vie
+    vau = lambda t: v0 + 3.6 * S_(t, T("A_syoksy") - .1, o.t1 + .4)
     h, e, p, v = pyoraile(o, 172, _iskut(o), nopeus=vau, kumara=1.0, tarkkuus=1, ilme=ILO(o, .8))
     valaise(o, h, p, teho=1.5)
     ta = DE.seuraa(o, h, (-4.0, -2.4, 2.4), (0, 0, 1.0), 260, 1.8, (.62, .78, 1.0))
@@ -477,7 +475,7 @@ def a05(o):
     jarvi(o, b, [ox(q) + 9 + 2.0 * i for i, q in enumerate(b)], hehku=1.6, x0=100, x1=420)
     k = _kehys(o, e, .5)
     def kam(t, i):
-        a = S_(t, o.t0 - .2, o.t0 + 3.092)
+        a = S_(t, o.t0 - .2, o.t1 + .3)
         return k(i, [-3.9 + .7 * a, -1.75, .42 + .12 * a]), k(i, [1.3, .75, .98]), 25
     o.kamera(_irti(o, kam), None, keinu=1.6)
 
@@ -502,7 +500,7 @@ def a06b(o):
     """Toinen juoksu ylös: katse nousee polkimista kasvoihin. Hän ajaa kilpaa valon kanssa ja hymyilee."""
     b = _iskut(o)
     ilta(o)
-    x0 = 228 + 5.0 * (o.t0 - tahti(32))
+    x0 = 228 + A.matka(o.t0) - A.matka(tahti(32))
     rannan(o, x0 - 16, x0 + 40)
     h, e, p, v = pyoraile(o, x0, b, tarkkuus=2, kumara=.6, ilme=ILO(o, .7))
     valaise(o, h, p, teho=.8)

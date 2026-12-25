@@ -2,21 +2,24 @@
 import contextlib
 import functools
 import heapq
+import json
 import math
 
 import bpy
 import numpy as np
 
+import ajo as A
 import alku as AL
 import demo as DE
 import digi as DG
 import jarvi as J
+import levytys as LV
 import liike as M
 import nayttamo as N
 import paikat as Q
 import ranta as RA
 import tunturi as TU
-from otos import T, tahti
+from otos import T, irrotus, puolinuotit, tahti
 from solmut import uusi
 
 S_ = M.pehmea
@@ -100,7 +103,8 @@ def tie():
         s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
         q = np.arange(0, s[-1], vali)
         return np.column_stack([np.interp(q, s, P[:, c]) for c in (0, 1)])
-    return tasaa(M.gauss(tasaa(P, 10.0), 8), 2.0)
+    P = tasaa(M.gauss(tasaa(P, 10.0), 8), 2.0)
+    return P[:int(np.argmax((P[:, 0] > LAPPI[0] + 500) & (korkeus(P[:, 0], P[:, 1]) > 8)))]               # matka päättyy, kun Saana on vasta horisontissa: seuraavassa kuvassa hän seisoo tien päässä kaukana siitä
 
 
 def tien_kohta(x):
@@ -108,12 +112,24 @@ def tien_kohta(x):
     return 2.0 * int(np.argmin(np.abs(tie()[:400, 0] - x)))
 
 
+@functools.lru_cache(8)
+def soiva_kulku(alku, loppu, tyonto):
+    """Pallon vauhti on musiikin vauhti: orkesterin voima (mitattu) kertaa jokaisen puolinuotin sysäys, työnnöstä alkaen kaksinkertainen, ja katkoon se pysähtyy. -> (ajat, kuljettu osuus 0-1)"""
+    k = json.load(open(LV.koonti("ohjaus.json"), encoding="utf8"))
+    x = np.fromfile(LV.koonti("ohjaus.f32"), np.float32).reshape(-1, k["kanavia"])[:, [q["nimi"] for q in k["kanavat"]].index("orkesteri_taso")].astype(float)
+    g = np.arange(alku - 3, loppu + .5, .01)
+    v = np.interp(g, np.arange(len(x)) / k["fps"], M.gauss(x, 5)); a, b = np.percentile(v, (3, 97)); v = .30 + np.clip((v - a) / (b - a), 0, 1)
+    v = v * (.72 + sum(np.exp(-np.maximum(g - q, 0) / .30) * S_(g, q - .07, q + .03) for q in puolinuotit(alku - 3, loppu)))
+    v = v * (1 + 1.3 * S_(g, tyonto - .3, tyonto + .8)) * (1 - S_(g, loppu - .7, loppu)) * S_(g, alku - 3.2, alku - 2.6)
+    u = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2 * .01)])
+    u0 = np.interp(alku, g, u)
+    return g, (u - u0) / (u[-1] - u0)
+
+
 def matkalla(t):
-    """Hänen matkansa tiellä sillan aikana (m): jokainen laskevan linjan sävel ja basson askel työntää eteenpäin, työntö tuo perille."""
-    ty = T("silta_tyonto")
-    a = tien_kohta(336 + 5.0 * (T("silta") - T("huippu_nousu")))
-    u = .34 * S_(t, T("silta") - .4, ty) + .24 * portaat(t, LASKU, 1.0) + .42 * portaat(t, NOUSU, .60)
-    return a + (2.0 * (len(tie()) - 1) - a) * u
+    """Hänen matkansa tiellä sillan aikana (m)."""
+    a = tien_kohta(336 + A.matka(T("silta")) - A.matka(T("huippu_nousu")))
+    return a + (2.0 * (len(tie()) - 1) - a) * np.interp(t, *soiva_kulku(T("silta"), irrotus("pysahdys_1"), T("silta_tyonto")))
 
 
 LASKU, NOUSU = [tahti(55 + j) for j in range(4)], [tahti(60.5 + .5 * j) for j in range(8)]          # sillan laskeva linja ja basson portaat
@@ -266,7 +282,9 @@ def s02(o):
     w = S_(o.t, ty - .3, o.t1 - .5)[:, None]                                                 # syöksyssä kamera ottaa hänet kiinni
     w = np.maximum(w, 1 - S_(o.t, o.t0, o.t0 + 1.4)[:, None])
     p = p * (1 - w) + oma * w
-    a = np.radians(g([33, 38, 48, 20, -6, 6, 14]))                                        # katseen suunta: Koli, vaarat, Saana
+    pp = tie()[-1]
+    sk = math.degrees(math.atan2(LAPPI[1] - pp[1], LAPPI[0] + 4500 - pp[0]))                  # Saanan suunta tien päästä
+    a = np.radians(g([33, 38, 48, 20, sk - 8, sk - 2, sk + 2]))                                        # katseen suunta: Koli, vaarat, Saana
     d = np.exp(g(np.log([34, 190, 1150, 1050, 1750, 1150, 34])))
     h = np.exp(g(np.log([26, 130, 1000, 1000, 820, 560, 9])) - .70 * portaat(o.t, LASKU, 1.1) + .70 * portaat(o.t, NOUSU, .9))
     e = g([.1, .15, .30, .30, .50, .45, .30]) * d

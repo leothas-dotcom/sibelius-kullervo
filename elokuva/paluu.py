@@ -11,7 +11,7 @@ import hahmo as H
 import harju as HA
 import harju_maa as HM
 import huurulasi as HL
-import koti as KO
+import kotipiha as KO
 import liike as M
 import metsa as ME
 import nayttamo as N

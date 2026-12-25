@@ -4,12 +4,32 @@ import numpy as np
 
 import keho as K
 import liike as M
+from otos import PUOLET, T
 
 R_PYORA = .345                                                  # renkaan säde
 KESKIO = np.array([0, .290, 0.0])
 TAKA, ETU = np.array([0, R_PYORA, -.470]), np.array([0, R_PYORA, .640])
 KAMPI, POLJIN_X, POLJIN_PAKS = .170, .142, .012                 # kammen pituus, polkimen keskikohta sivulla, polkimen puolipaksuus
 VALITYS = 2.35                                                  # 40/17
+
+
+def _kulku():
+    """Matka ajassa: puolinuotti = puoli kammen kierrosta, mutta vauhti seuraa tempoa tasoitettuna (1,8 s). Yksittäisen iskun rubato ei nykäise pyörää: poljin osuu iskulle noin 50 ms:n tarkkuudella, ja vauhti pysyy silti tasaisena. -> (ajat, vaihe kierroksina)"""
+    b = np.array(sorted(PUOLET.values())); b = b[(b > T("alku_viulut")) & (b < T("torvi"))]
+    g = np.arange(b[0], b[-1], .02)
+    r = M.gauss(np.interp(g, (b[1:] + b[:-1]) / 2, .5 / np.diff(b)), 90)
+    ph = np.concatenate([[0], np.cumsum((r[1:] + r[:-1]) / 2 * .02)])
+    ero = np.interp(b, g, ph) - np.arange(len(b)) * .5                                 # kertynyt ero iskuihin korjataan hitaasti, ei nykäyksenä
+    return g, ph - np.interp(g, b, M.gauss(ero, 5)), b
+
+
+KULKU = _kulku()
+KIERROS = 2 * np.pi * R_PYORA * VALITYS                                            # metriä kammen kierrosta kohti
+
+
+def matka(t):
+    return np.interp(t, KULKU[0], KULKU[1]) * KIERROS
+
 KAHVA_SADE = .0150
 
 

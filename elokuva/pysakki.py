@@ -510,25 +510,25 @@ class Pysakki:
 
     def _merkki(self, p, te, lu):
         x, y = p
-        sin, val, tak = N.aine("Merkin sininen", (.010, .055, .30), .35), N.aine("Merkin valkoinen", (.80, .82, .84), .35), N.aine("Merkin tausta", (.22, .23, .24), .5, .6)
-        si = N.aine("Sinkki", (.36, .38, .40), .45, .8)
+        kel, mus, tak = N.aine("Merkin keltainen", (.83, .47, .012), .35), N.aine("Merkin musta", (.012, .012, .013), .4), N.aine("Merkin tausta", (.22, .23, .24), .5, .6)
+        si, Z = N.aine("Sinkki", (.36, .38, .40), .45, .8), 2.25
         self.merkin_paa = self.M((x, y, 2.6))
-        self.merkin_keski = self.M((x, y, 2.18))
+        self.merkin_keski = self.M((x, y, Z))
         ulos = [Q.putki("merkin_tolppa", [(x, y, -.2), (x, y, 1.2), (x, y, 2.59)], .030, si, 20), Q.putki("tolpan_hattu", [(x, y, 2.575), (x, y, 2.597), (x, y, 2.600)], [.034, .034, .001], N.aine("Hattu", (.02, .02, .022), .6), 20)]
-        # merkki katsoo tien suuntaan molempiin suuntiin (kuten oikeasti kohti tulevaa bussia): x-normaali
+        # suomalainen linja-autopysäkin merkki: leveä keltainen kilpi, musta reunaviiva ja musta bussi sivulta. Katsoo tien suuntaan molempiin suuntiin: x-normaali
         for sg in (1, -1):
             fx = x + sg * .034
-            f = lambda c, k, mat, vii, d: Q.laatikot("merkki", [(fx + sg * d, y + a_, 2.18 + b_) for a_, b_ in c], [(.0016, w, h) for w, h in k], mat, viiste=vii)
-            ulos += [Q.laatikot("merkki_pohja", [(fx - sg * .003, y, 2.18)], [(.004, .60, .60)], tak, viiste=.0015),
-                     f([(0, 0)], [(.60, .60)], val, 0, .0000), f([(0, 0)], [(.565, .565)], sin, 0, .0012),
-                     f([(0, .030)], [(.40, .235)], val, 0, .0024),                                                    # bussin kylki
-                     f([(-.135, .060), (-.045, .060), (.045, .060), (.137, .052)], [(.076, .088), (.076, .088), (.076, .088), (.074, .105)], sin, 0, .0036)]
+            f = lambda c, k, mat, vii, d: Q.laatikot("merkki", [(fx + sg * d, y + a_, Z + b_) for a_, b_ in c], [(.0016, w, h) for w, h in k], mat, viiste=vii)
+            ulos += [Q.laatikot("merkki_pohja", [(fx - sg * .003, y, Z)], [(.004, .66, .42)], tak, viiste=.0015),
+                     f([(0, 0)], [(.66, .42)], kel, 0, .0000), f([(0, 0)], [(.630, .390)], mus, 0, .0012), f([(0, 0)], [(.606, .366)], kel, 0, .0024),
+                     f([(0, .030)], [(.440, .190)], mus, 0, .0036),                                                                                          # bussin kylki
+                     f([(-.158, .062), (-.066, .062), (.026, .062), (.118, .062), (.192, .046)], [(.080, .070)] * 4 + [(.040, .102)], kel, 0, .0048)]          # ikkunat ja tuulilasi
             n = 28
             an = np.linspace(0, 2 * np.pi, n, endpoint=False)
-            for r_, mat, d in ((.047, sin, .0036), (.036, val, .0044)):
-                V = [(fx + sg * d, y + a_ + r_ * math.cos(q), 2.18 - .092 + r_ * math.sin(q)) for a_ in (-.115, .115) for q in an]
+            for r_, mat, d in ((.050, kel, .0048), (.040, mus, .0060)):
+                V = [(fx + sg * d, y + a_ + r_ * math.cos(q), Z - .072 + r_ * math.sin(q)) for a_ in (-.130, .130) for q in an]
                 ulos += [Q.verkko("merkin_pyora", V, np.arange(2 * n).reshape(2, n), mat)]
-        ulos += [lumipatja("merkin_lumi", x - .036, x + .036, y - .29, y + .29, 2.48, .030, lu, tark=.012, yli=.004, kinos=.3, siemen=6)]
+        ulos += [lumipatja("merkin_lumi", x - .036, x + .036, y - .32, y + .32, Z + .21, .030, lu, tark=.012, yli=.004, kinos=.3, siemen=6)]
         ulos += [lumipatja("tolpan_kinos", x - .22, x + .22, y - .2, y + .2, -.01, .09, lu, siemen=8)]
         return ulos
 

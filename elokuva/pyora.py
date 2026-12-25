@@ -179,12 +179,12 @@ class Pyora:
         for ob, taka in ((self.taka, 1), (self.etu, 0)):
             self._pyora(ob, A_, taka)
         # lokasuojat (pellit runkoon ja ohjaukseen)
-        V, F = _kaarilevy(.372, math.radians(-118), math.radians(28), .027)
+        V, F = _kaarilevy(.372, math.radians(-90), math.radians(28), .027)
         self._osa("takalokasuoja", (V + A.TAKA, F), A_["pelti"], self.juuri)
         V, F = _kaarilevy(.372, math.radians(-88), math.radians(28), .027)
         self._osa("etulokasuoja", (V + A.ETU, F), A_["pelti"], self.ohjaus, A.OHJ_P)
         O = []
-        for kes, ks in ((A.TAKA, (-112, -60)), (A.ETU, (-80,))):
+        for kes, ks in ((A.TAKA, (-84, -48)), (A.ETU, (-80,))):
             for q in ks:
                 e = kes + [0, .366 * math.cos(math.radians(q)), .366 * math.sin(math.radians(q))]
                 for sg in (1, -1):

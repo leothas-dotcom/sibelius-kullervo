@@ -5,7 +5,9 @@ import time
 import numpy as np
 
 import harju_maa as HM
-import koti as KO
+import koti as KT
+import kooda as KD
+import kotipiha as KO
 import jaljet as JA
 import liike as M
 import nayttamo as N
@@ -15,7 +17,7 @@ REITTI_LUMI = [(-1.6, -3.2), (-2.3, -4.6), (-2.6, -6.5), (-2.9, -9.5), (-3.2, -1
 
 
 def nayttamo(o, peite=True, jaljet=True, kuu=.42, metsa=False):
-    ko = KO.Koti(o, metsa=metsa, jarvi=False, iskut=KO.iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=peite, kuu=kuu, valotus=1.05)
+    ko = KO.Koti(o, metsa=metsa, jarvi=False, iskut=KD.iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=peite, kuu=kuu, valotus=1.05)
     ra = REITTI if peite else REITTI_LUMI
     jl = None
     if jaljet:
@@ -85,20 +87,20 @@ def kenka(o):
 
 def kaista(o):
     nayttamo(o, True, kuu=.13)
-    KO.varjovalo(o, 30000)
+    KD.varjovalo(o, 30000)
     o.kamera(lambda t, i: (np.array([-.10, -.30, 2.74]), np.array([.22, -6.6, .30]), 24), None, keinu=0)
 
 
 def luisuu(o):
     """Katon lumi putoaa vanhojen jälkien päälle: jäljet laskevat uuteen pintaan eikä verkko hajoa."""
-    ko = KO.Koti(o, metsa=False, jarvi=False, iskut=KO.iskut_oveen(), railon_valo=0.0, luisu=o.t0, kuu=.42, valotus=1.05)
+    ko = KO.Koti(o, metsa=False, jarvi=False, iskut=KD.iskut_oveen(), railon_valo=0.0, luisu=o.t0, kuu=.42, valotus=1.05)
     jl = JA.Jaljet(o, ko.maa, JA.jaljet_polusta([(-1.3, -2.4), (-2.3, -4.6), (-2.6, -6.5)]))
     o.kamera(lambda t, i: (np.array([-1.2, -6.8, 1.5]), np.array([-1.9, -3.4, 0]), 28), None, keinu=0)
 
 
 def pihan_reuna(o):
     """Reitti pihan verkon yli ympäristön verkkoon: jälki jatkuu sauman yli."""
-    ko = KO.Koti(o, metsa=False, jarvi=False, iskut=KO.iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=True, kuu=.42, valotus=1.05)
+    ko = KO.Koti(o, metsa=False, jarvi=False, iskut=KD.iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=True, kuu=.42, valotus=1.05)
     jl = JA.Jaljet(o, ko.maa, JA.jaljet_polusta([(-1.0, -11.0), (-1.3, -16.5)]))
     jl.paivita(o.t0, 0)
     M.VIESTIT.append(f"reuna {[(p.v.ob.name, len(p.x)) for p in jl.paikat]} syvyydet {[round(s, 3) for s in jl.syv]}")
