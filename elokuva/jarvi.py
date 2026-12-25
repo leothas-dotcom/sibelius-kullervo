@@ -5,6 +5,7 @@ import bpy
 import numpy as np
 
 import keho as K
+import levytys as LV
 import paikat as Q
 from solmut import S, uusi
 
@@ -475,7 +476,7 @@ class Revontulet:
         return Taivaanpalo(o, verhoja, teho, **k) if taivas else super().__new__(cls)
 
     def __init__(self, o, verhoja=5, teho=1.0, taivas=False):
-        self.S = np.load(D / "spektri.npy", mmap_mode="r")
+        self.S = np.load(LV.koonti("spektri.npy"), mmap_mode="r")
         self.o, self.v = o, []
         m, s, ul = uusi("Revontuli")
         ko, sa, om = s.attr("kor", "Fac"), s.attr("sae", "Fac"), s.attr("oma", "Fac")
@@ -554,9 +555,8 @@ class Taivaanpalo:
     def __init__(self, o, verhoja=5, teho=1.0, kajo=2.2, tahdet=1.0):
         import json
         from otos import ISOT
-        self.S = np.load(D / "spektri.npy", mmap_mode="r")
-        f = K.JUURI / "annotations" / "fraasi_kullervo1.json"
-        self.kaaret = np.array(json.load(open(f, encoding="utf8"))["kaaret"], float)
+        self.S = np.load(LV.koonti("spektri.npy"), mmap_mode="r")
+        self.kaaret = np.array(LV.data("fraasi")["kaaret"], float)
         self.isot, self.verhot = ISOT, [(np.array(p, float), *q) for p, *q in self.VERHOT[:verhoja]]
         self.t, self.tehty = None, None
         self.im = bpy.data.images.new("Revontulikartta", self.NA, self.NS, float_buffer=True, alpha=False)

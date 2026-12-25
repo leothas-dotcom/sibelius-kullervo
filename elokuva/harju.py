@@ -1272,8 +1272,8 @@ class Pisarat:
 
 def nappaykset(t0, t1, raja=.20, vali=.10):
     """Jousten näppäykset datasta: [(hetki, voima)]."""
-    import json
-    d = json.load(open(H.K.JUURI / "annotations" / "tapahtumat_kullervo1.json", encoding="utf8"))
+    import levytys
+    d = levytys.data("tapahtumat")
     ulos = []
     for q in d["aksentit"]:
         if t0 <= q["t"] < t1 and q["voima01"] > raja and (not ulos or q["t"] - ulos[-1][0] > vali):

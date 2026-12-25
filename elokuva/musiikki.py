@@ -8,8 +8,10 @@ from pathlib import Path
 
 import numpy as np
 
+import levytys as LV
+
 JUURI = Path(__file__).resolve().parent.parent
-DATA = JUURI / "build" / "kullervo1"
+DATA = JUURI / "build" / LV.LEV
 VALI = JUURI / "build" / "elokuva"
 FPS = 30
 MIDI0 = 28.0          # revontulen matalin sävel (E1)
@@ -20,7 +22,7 @@ OKT = 7               # oktaavia
 def laske_spektri():
     """VQT 30 kuvaa/s: sr 15360, hop 512. Tulos 0..1, sävelet erottuvat taustasta."""
     import librosa
-    ulos = VALI / "spektri.npy"
+    ulos = DATA / "spektri.npy"
     if ulos.exists():
         return np.load(ulos)
     y, _ = librosa.load(DATA / "soundtrack.wav", sr=15360, mono=True)
@@ -52,7 +54,7 @@ class Musiikki:
         s = json.load(open(DATA / "soitin.json", encoding="utf8"))
         self.s = np.fromfile(DATA / "soitin.f32", np.float32).reshape(-1, s["kanavia"])
         self.s_n = {k["nimi"]: i for i, k in enumerate(s["kanavat"])}
-        a = json.load(open(JUURI / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
+        a = LV.data("ajat")
         self.ajat, self.tahdit = a["ajat"], {int(k): v for k, v in a["tahdit"].items()}
         self.kesto = o["kesto_s"]
         self.spektri = laske_spektri()

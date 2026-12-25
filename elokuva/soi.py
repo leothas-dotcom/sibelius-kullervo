@@ -1,6 +1,6 @@
 """Musiikki näkyviin valmiisiin ruutuihin: soi.py ruudut kerros ulos [otos@osuus:osuus ... = koekuva]
-Valo on jousen veto: fraasin kaari (annotations/fraasi_kullervo1.json) kasvaa ja laskee 2-6 sekunnissa, ja sen harja kulkee railoja pitkin rannalta ulapalle. Kaaren huippu on kuvan keskellä silloin, kun se soi.
-Polkaisu synnyttää railon, joka piirtyy ja lämpenee valon sisään ilman välähdystä. Vain isoin orkesterin isku (annotations/iskut_kullervo1.json) kohottaa koko jään valoa, pehmeästi. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
+Valo on jousen veto: fraasin kaari (annotations/fraasi_<levytys>.json) kasvaa ja laskee 2-6 sekunnissa, ja sen harja kulkee railoja pitkin rannalta ulapalle. Kaaren huippu on kuvan keskellä silloin, kun se soi.
+Polkaisu synnyttää railon, joka piirtyy ja lämpenee valon sisään ilman välähdystä. Vain isoin orkesterin isku (annotations/iskut_<levytys>.json) kohottaa koko jään valoa, pehmeästi. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
 Kerros on valokerros.py:n mittatieto (peitto, matka, tuoreus), joten valo jää hänen ja puiden taakse. Säätö ei vaadi uutta renderöintiä."""
 import json
 import sys
@@ -11,14 +11,16 @@ import cv2
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d, minimum_filter1d
 
+import levytys as LV
+
 J = Path(__file__).resolve().parent.parent
 FPS = 24
 SUMEA = {"a02": 6.0, "a04": 3.0, "a06": 3.0, "a06b": 2.5}                                                    # otokset, joissa järvi on epätarkka (pikseleitä, 1920 leveä kuva)
-_a = json.load(open(J / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
+_a = LV.data("ajat")
 AJAT = {k: v["t"] for k, v in _a["ajat"].items()}
-_i = json.load(open(J / "annotations" / "iskut_kullervo1.json", encoding="utf8"))
+_i = LV.data("iskut")
 PUOLET = {float(k): v for k, v in _i["puolitahdit"].items()}
-KAARET = json.load(open(J / "annotations" / "fraasi_kullervo1.json", encoding="utf8"))["kaaret"]
+KAARET = LV.data("fraasi")["kaaret"]
 ISOT = [(a, w) for a, w in _i["isot"] if w >= .8 and min(abs(a - q) for q in AJAT.values()) < .11]           # vain isku, josta oppaankin mukaan alkaa uusi asia; muut kuuluvat fraasin kaareen
 _t = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
 
@@ -27,8 +29,8 @@ class Soitto:
     """Voima (paisutukset), fraasin kaaret, isot iskut ja ryhmät äänestä."""
     def __init__(self):
         def lue(n):
-            o = json.load(open(J / "build/kullervo1" / f"{n}.json", encoding="utf8"))
-            return np.fromfile(J / "build/kullervo1" / f"{n}.f32", np.float32).reshape(-1, o["kanavia"]), {k["nimi"]: i for i, k in enumerate(o["kanavat"])}
+            o = json.load(open(LV.koonti(f"{n}.json"), encoding="utf8"))
+            return np.fromfile(LV.koonti(f"{n}.f32"), np.float32).reshape(-1, o["kanavia"]), {k["nimi"]: i for i, k in enumerate(o["kanavat"])}
         (o, on), (s, sn) = lue("ohjaus"), lue("soitin")
         e = gaussian_filter1d(o[:, on["orkesteri_taso"]].astype(float), 3)
         lo, hi = (gaussian_filter1d(f(e, 30 * 7), 30) for f in (minimum_filter1d, maximum_filter1d))

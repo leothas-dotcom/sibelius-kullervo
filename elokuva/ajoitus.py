@@ -9,11 +9,13 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import fftconvolve
 
+import levytys as LV
+
 sys.stdout.reconfigure(encoding="utf-8")
 V, D = sys.argv[1], sys.argv[2]
 L = json.load(open(D + "/otokset.json"))
-A = json.load(open("annotations/ajat_kullervo1.json", encoding="utf8"))
-I = json.load(open("annotations/iskut_kullervo1.json", encoding="utf8"))
+A = LV.data("ajat")
+I = LV.data("iskut")
 T, P, ISOT = A["ajat"], {float(k): v for k, v in I["puolitahdit"].items()}, [x for x in I["isot"] if 25 < x[0] < 66]
 A0 = -L[0][1]                                                       # hiljaisuus ennen musiikkia
 
@@ -23,7 +25,7 @@ def aani(f, *t):
     return np.frombuffer(r, np.float32)
 
 
-a, b = aani(V), aani("build/kullervo1/soundtrack.wav", "-t", "70")
+a, b = aani(V), aani(str(LV.aani()), "-t", "70")
 i0 = int((25 + A0) * 22050)
 c = fftconvolve(b, a[i0:i0 + 22050 * 20][::-1], "valid")
 print("ääni siirtynyt %.1f ms, hiljaisuus alussa %.2f s, sen taso %.6f" % ((np.argmax(c) - 25 * 22050) / 22.05, A0, np.abs(a[:int(max(0, A0 - .1) * 22050)]).max() if A0 > .1 else 0))

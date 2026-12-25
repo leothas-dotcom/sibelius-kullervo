@@ -3,6 +3,8 @@ import subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
+
+import levytys as LV
 D, ulos, vali = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
 J = Path(__file__).resolve().parent.parent
 aja = json.load(open(D / "otokset.json"))
@@ -29,7 +31,7 @@ for n, t0, t1 in aja:
     loppu = t1
 (D / "lista.txt").write_text("\n".join(lista) + "\n")
 kesto = loppu - alku
-cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(D / "lista.txt"), "-ss", f"{max(0, alku)}", "-t", f"{kesto}", "-i", str(J / "build/kullervo1/soundtrack.wav"),
+cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(D / "lista.txt"), "-ss", f"{max(0, alku)}", "-t", f"{kesto}", "-i", str(LV.aani()),
        "-map", "0:v", "-map", "1:a", "-r", "24", "-c:v", "libx264", "-crf", sys.argv[4] if len(sys.argv) > 4 else "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
        "-af", (f"afade=t=in:d=0.12,adelay={round(-alku * 48000)}S:all=1," if alku < 0 else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos]
 subprocess.run(cmd, check=True)

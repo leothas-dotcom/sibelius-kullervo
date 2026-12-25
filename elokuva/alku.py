@@ -122,7 +122,8 @@ def nimi(o, rivit, paalle, pois):
     o.joka(lambda t, i: DE._saada(m, "teho", .95 * S_(t, *paalle) * (1 - S_(t, *pois))))
 
 
-HILJAA = 3.5                                                                         # hiljaisuus ennen ensimmäistä säveltä
+SAVEL = T("alku") - .42                                                                  # ensimmäinen kuva musiikista alkaa juuri ennen ensimmäistä säveltä
+HILJAA = 3.5 - SAVEL                                                                 # hiljaisuus ennen ensimmäistä säveltä
 NIMI = [("KULLERVO", .78, 2.55, 1.75), ("Jean Sibelius, op. 7   ·   I Johdanto", .225, 1.80, 1.30)]
 
 
@@ -132,7 +133,7 @@ def a00(o):
     w = J.taivas(**ILTA)
     next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs[1].default_value = 0
     o.kamera(lambda t, i: (np.zeros(3), np.array([0, -10.0, 0]), 27), None, keinu=0)
-    nimi(o, NIMI, (-1.8, -.3), (90, 91))
+    nimi(o, NIMI, (o.t0 + 1.7, o.t0 + 3.2), (o.t0 + 90, o.t0 + 91))
 
 
 def a01(o):
@@ -212,7 +213,7 @@ def a01(o):
         return np.array([paa[0] + g(xx), paa[1] + d, g(zz)]), paa + np.array([-.06 * min(1, 3 / d), g(ky), -.04 - 60 * S_(d, 900, 2600)]), 27 + 16 * S_(a[0], .62, 1.0)
     DE._ei_heijastu(o)
     o.kamera(kam, None, keinu=.15)
-    nimi(o, NIMI, (-2.0, -1.0), (tahti(4) + .2, ta - .05))
+    nimi(o, NIMI, (o.t0 - 2.0, o.t0 - 1.0), (tahti(4) + .2, ta - .05))
 
 
 def seisoo_laiturilla(o, h, kesto=None, x=.05, rauha=.35):
@@ -609,7 +610,7 @@ def _valopiste(o, X, voima):
     return ob
 
 
-LISTA = [("a00", -HILJAA, a00), ("a01", 0, a01), ("a02", T("teema_oboet"), a02), ("a02b", PAINOT[1], a02b), ("a02c", T("puhallinpaisutus"), a02c), ("a03", T("A_jouset"), a03), ("a04", T("A_kaari"), a04),
+LISTA = [("a00", -HILJAA, a00), ("a01", SAVEL, a01), ("a02", T("teema_oboet"), a02), ("a02b", PAINOT[1], a02b), ("a02c", T("puhallinpaisutus"), a02c), ("a03", T("A_jouset"), a03), ("a04", T("A_kaari"), a04),
          ("a05", T("A_hengahdys"), a05), ("a06", tahti(32), a06), ("a06b", tahti(35), a06b), ("a07", T("basso_askeltaa") - .05, a07), ("a08", T("huippu_nousu"), a08)]
 LOPPU = T("silta")
 

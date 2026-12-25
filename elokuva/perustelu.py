@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-D, LEV = Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "kullervo1"
+D, LEV = Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else __import__("levytys").LEV
 L = json.load(open(D / "otokset.json"))
 DR = json.load(open(f"annotations/draama_{LEV}.json", encoding="utf8"))
 IS = json.load(open(f"annotations/iskut_{LEV}.json", encoding="utf8"))

@@ -8,13 +8,14 @@ import numpy as np
 from mathutils import Quaternion, Vector
 
 import keho as K
+import levytys as LV
 import liike as M
 import nayttamo as N
 import paikat as Q
 
-_a = json.load(open(K.JUURI / "annotations" / "ajat_kullervo1.json", encoding="utf8"))
+_a = LV.data("ajat")
 AJAT, TAHDIT = _a["ajat"], {int(k): v for k, v in _a["tahdit"].items()}
-_i = json.load(open(K.JUURI / "annotations" / "iskut_kullervo1.json", encoding="utf8"))                       # analysis/iskut.py: iskut äänestä, ei koodista
+_i = LV.data("iskut")                       # analysis/iskut.py: iskut äänestä, ei koodista
 PUOLET, ISOT = {float(k): v for k, v in _i["puolitahdit"].items()}, _i["isot"]
 SYKE, KUTSUT = _i.get("syke", []), _i.get("kutsut", [])                                                      # bassojen näppäykset ja patarummun kutsut
 

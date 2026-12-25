@@ -1,0 +1,721 @@
+{
+"_ohje": "GENEROITU (analysis/kuvadata.py): melodian fraasien alut siirretty",
+"fraasit": [
+{
+"alku": 2.74,
+"luotettavuus": 0.52
+},
+{
+"alku": 8.822,
+"luotettavuus": 0.6
+},
+{
+"alku": 14.595,
+"luotettavuus": 0.4
+},
+{
+"alku": 18.458,
+"luotettavuus": 0.58
+},
+{
+"alku": 21.538,
+"luotettavuus": 0.38
+},
+{
+"alku": 30.377,
+"luotettavuus": 0.49
+},
+{
+"alku": 35.237,
+"luotettavuus": 0.45
+},
+{
+"alku": 39.718,
+"luotettavuus": 0.49
+},
+{
+"alku": 43.894,
+"luotettavuus": 0.49
+},
+{
+"alku": 49.723,
+"luotettavuus": 0.28
+},
+{
+"alku": 53.607,
+"luotettavuus": 0.3
+},
+{
+"alku": 59.798,
+"luotettavuus": 0.34
+},
+{
+"alku": 64.398,
+"luotettavuus": 0.26
+},
+{
+"alku": 67.316,
+"luotettavuus": 0.31
+},
+{
+"alku": 70.848,
+"luotettavuus": 0.05
+},
+{
+"alku": 74.546,
+"luotettavuus": 0.1
+},
+{
+"alku": 77.786,
+"luotettavuus": 0.27
+},
+{
+"alku": 84.434,
+"luotettavuus": 0.54
+},
+{
+"alku": 90.127,
+"luotettavuus": 0.42
+},
+{
+"alku": 94.419,
+"luotettavuus": 0.31
+},
+{
+"alku": 106.596,
+"luotettavuus": 0.82
+},
+{
+"alku": 108.844,
+"luotettavuus": 0.92
+},
+{
+"alku": 111.762,
+"luotettavuus": 0.91
+},
+{
+"alku": 115.264,
+"luotettavuus": 0.88
+},
+{
+"alku": 120.129,
+"luotettavuus": 0.85
+},
+{
+"alku": 125.494,
+"luotettavuus": 0.8
+},
+{
+"alku": 128.363,
+"luotettavuus": 0.4
+},
+{
+"alku": 133.277,
+"luotettavuus": 0.41
+},
+{
+"alku": 135.613,
+"luotettavuus": 0.39
+},
+{
+"alku": 145.399,
+"luotettavuus": 0.39
+},
+{
+"alku": 152.76,
+"luotettavuus": 0.26
+},
+{
+"alku": 156.934,
+"luotettavuus": 0.36
+},
+{
+"alku": 159.788,
+"luotettavuus": 0.3
+},
+{
+"alku": 165.562,
+"luotettavuus": 0.36
+},
+{
+"alku": 171.681,
+"luotettavuus": 0.3
+},
+{
+"alku": 178.891,
+"luotettavuus": 0.41
+},
+{
+"alku": 181.474,
+"luotettavuus": 0.21
+},
+{
+"alku": 188.103,
+"luotettavuus": 0.1
+},
+{
+"alku": 195.429,
+"luotettavuus": 0.18
+},
+{
+"alku": 198.693,
+"luotettavuus": 0.21
+},
+{
+"alku": 204.718,
+"luotettavuus": 0.34
+},
+{
+"alku": 210.443,
+"luotettavuus": 0.71
+},
+{
+"alku": 213.88,
+"luotettavuus": 0.59
+},
+{
+"alku": 216.921,
+"luotettavuus": 0.53
+},
+{
+"alku": 224.779,
+"luotettavuus": 0.52
+},
+{
+"alku": 226.458,
+"luotettavuus": 0.5
+},
+{
+"alku": 235.879,
+"luotettavuus": 0.34
+},
+{
+"alku": 239.243,
+"luotettavuus": 0.48
+},
+{
+"alku": 243.492,
+"luotettavuus": 0.64
+},
+{
+"alku": 250.18,
+"luotettavuus": 0.82
+},
+{
+"alku": 253.825,
+"luotettavuus": 0.64
+},
+{
+"alku": 259.783,
+"luotettavuus": 0.84
+},
+{
+"alku": 264.38,
+"luotettavuus": 0.55
+},
+{
+"alku": 270.277,
+"luotettavuus": 0.67
+},
+{
+"alku": 276.799,
+"luotettavuus": 0.42
+},
+{
+"alku": 279.97,
+"luotettavuus": 0.66
+},
+{
+"alku": 284.934,
+"luotettavuus": 0.65
+},
+{
+"alku": 288.614,
+"luotettavuus": 0.44
+},
+{
+"alku": 293.051,
+"luotettavuus": 0.72
+},
+{
+"alku": 297.29,
+"luotettavuus": 0.7
+},
+{
+"alku": 301.682,
+"luotettavuus": 0.58
+},
+{
+"alku": 306.985,
+"luotettavuus": 0.49
+},
+{
+"alku": 309.294,
+"luotettavuus": 0.55
+},
+{
+"alku": 313.2,
+"luotettavuus": 0.67
+},
+{
+"alku": 316.211,
+"luotettavuus": 0.63
+},
+{
+"alku": 321.41,
+"luotettavuus": 0.57
+},
+{
+"alku": 327.782,
+"luotettavuus": 0.48
+},
+{
+"alku": 331.289,
+"luotettavuus": 0.35
+},
+{
+"alku": 336.11,
+"luotettavuus": 0.3
+},
+{
+"alku": 339.686,
+"luotettavuus": 0.6
+},
+{
+"alku": 345.255,
+"luotettavuus": 0.52
+},
+{
+"alku": 350.102,
+"luotettavuus": 0.44
+},
+{
+"alku": 353.107,
+"luotettavuus": 0.33
+},
+{
+"alku": 361.111,
+"luotettavuus": 0.42
+},
+{
+"alku": 365.607,
+"luotettavuus": 0.33
+},
+{
+"alku": 372.895,
+"luotettavuus": 0.32
+},
+{
+"alku": 378.458,
+"luotettavuus": 0.41
+},
+{
+"alku": 382.077,
+"luotettavuus": 0.26
+},
+{
+"alku": 383.528,
+"luotettavuus": 0.02
+},
+{
+"alku": 388.46,
+"luotettavuus": 0.19
+},
+{
+"alku": 392.252,
+"luotettavuus": 0.35
+},
+{
+"alku": 403.386,
+"luotettavuus": 0.29
+},
+{
+"alku": 406.544,
+"luotettavuus": 0.37
+},
+{
+"alku": 410.508,
+"luotettavuus": 0.36
+},
+{
+"alku": 412.679,
+"luotettavuus": 0.43
+},
+{
+"alku": 415.577,
+"luotettavuus": 0.36
+},
+{
+"alku": 418.933,
+"luotettavuus": 0.28
+},
+{
+"alku": 422.834,
+"luotettavuus": 0.35
+},
+{
+"alku": 426.815,
+"luotettavuus": 0.36
+},
+{
+"alku": 431.057,
+"luotettavuus": 0.13
+},
+{
+"alku": 433.904,
+"luotettavuus": 0.37
+},
+{
+"alku": 438.183,
+"luotettavuus": 0.4
+},
+{
+"alku": 442.8,
+"luotettavuus": 0.51
+},
+{
+"alku": 445.891,
+"luotettavuus": 0.58
+},
+{
+"alku": 453.108,
+"luotettavuus": 0.69
+},
+{
+"alku": 458.028,
+"luotettavuus": 0.52
+},
+{
+"alku": 461.44,
+"luotettavuus": 0.49
+},
+{
+"alku": 465.234,
+"luotettavuus": 0.48
+},
+{
+"alku": 470.761,
+"luotettavuus": 0.62
+},
+{
+"alku": 474.959,
+"luotettavuus": 0.62
+},
+{
+"alku": 479.616,
+"luotettavuus": 0.41
+},
+{
+"alku": 485.148,
+"luotettavuus": 0.55
+},
+{
+"alku": 498.107,
+"luotettavuus": 0.5
+},
+{
+"alku": 504.504,
+"luotettavuus": 0.28
+},
+{
+"alku": 508.454,
+"luotettavuus": 0.24
+},
+{
+"alku": 514.781,
+"luotettavuus": 0.37
+},
+{
+"alku": 520.087,
+"luotettavuus": 0.28
+},
+{
+"alku": 523.91,
+"luotettavuus": 0.25
+},
+{
+"alku": 526.459,
+"luotettavuus": 0.15
+},
+{
+"alku": 531.903,
+"luotettavuus": 0.14
+},
+{
+"alku": 538.553,
+"luotettavuus": 0.28
+},
+{
+"alku": 542.97,
+"luotettavuus": 0.21
+},
+{
+"alku": 550.672,
+"luotettavuus": 0.37
+},
+{
+"alku": 556.111,
+"luotettavuus": 0.65
+},
+{
+"alku": 567.648,
+"luotettavuus": 0.63
+},
+{
+"alku": 571.682,
+"luotettavuus": 0.66
+},
+{
+"alku": 576.417,
+"luotettavuus": 0.71
+},
+{
+"alku": 582.016,
+"luotettavuus": 0.62
+},
+{
+"alku": 590.943,
+"luotettavuus": 0.64
+},
+{
+"alku": 593.575,
+"luotettavuus": 0.56
+},
+{
+"alku": 596.641,
+"luotettavuus": 0.53
+},
+{
+"alku": 599.272,
+"luotettavuus": 0.59
+},
+{
+"alku": 604.444,
+"luotettavuus": 0.35
+},
+{
+"alku": 607.058,
+"luotettavuus": 0.38
+},
+{
+"alku": 612.065,
+"luotettavuus": 0.58
+},
+{
+"alku": 615.458,
+"luotettavuus": 0.41
+},
+{
+"alku": 618.028,
+"luotettavuus": 0.4
+},
+{
+"alku": 622.105,
+"luotettavuus": 0.22
+},
+{
+"alku": 626.115,
+"luotettavuus": 0.26
+},
+{
+"alku": 630.948,
+"luotettavuus": 0.24
+},
+{
+"alku": 633.599,
+"luotettavuus": 0.33
+},
+{
+"alku": 636.53,
+"luotettavuus": 0.36
+},
+{
+"alku": 638.84,
+"luotettavuus": 0.41
+},
+{
+"alku": 640.587,
+"luotettavuus": 0.38
+},
+{
+"alku": 643.346,
+"luotettavuus": 0.2
+},
+{
+"alku": 647.207,
+"luotettavuus": 0.36
+},
+{
+"alku": 654.047,
+"luotettavuus": 0.35
+},
+{
+"alku": 656.915,
+"luotettavuus": 0.18
+},
+{
+"alku": 659.72,
+"luotettavuus": 0.08
+},
+{
+"alku": 665.025,
+"luotettavuus": 0.26
+},
+{
+"alku": 672.192,
+"luotettavuus": 0.44
+},
+{
+"alku": 675.698,
+"luotettavuus": 0.4
+},
+{
+"alku": 678.762,
+"luotettavuus": 0.5
+},
+{
+"alku": 683.681,
+"luotettavuus": 0.61
+},
+{
+"alku": 688.941,
+"luotettavuus": 0.65
+},
+{
+"alku": 692.348,
+"luotettavuus": 0.55
+},
+{
+"alku": 697.161,
+"luotettavuus": 0.44
+},
+{
+"alku": 700.354,
+"luotettavuus": 0.57
+},
+{
+"alku": 703.681,
+"luotettavuus": 0.33
+},
+{
+"alku": 707.886,
+"luotettavuus": 0.78
+},
+{
+"alku": 711.746,
+"luotettavuus": 0.77
+},
+{
+"alku": 718.645,
+"luotettavuus": 0.4
+},
+{
+"alku": 720.793,
+"luotettavuus": 0.38
+},
+{
+"alku": 724.425,
+"luotettavuus": 0.31
+},
+{
+"alku": 726.822,
+"luotettavuus": 0.3
+},
+{
+"alku": 728.582,
+"luotettavuus": 0.19
+},
+{
+"alku": 731.743,
+"luotettavuus": 0.1
+},
+{
+"alku": 735.55,
+"luotettavuus": 0.11
+},
+{
+"alku": 741.76,
+"luotettavuus": 0.28
+},
+{
+"alku": 746.143,
+"luotettavuus": 0.27
+},
+{
+"alku": 750.335,
+"luotettavuus": 0.16
+},
+{
+"alku": 756.039,
+"luotettavuus": 0.3
+},
+{
+"alku": 762.642,
+"luotettavuus": 0.13
+},
+{
+"alku": 765.876,
+"luotettavuus": 0.12
+},
+{
+"alku": 769.347,
+"luotettavuus": 0.15
+},
+{
+"alku": 774.405,
+"luotettavuus": 0.1
+},
+{
+"alku": 780.142,
+"luotettavuus": 0.35
+},
+{
+"alku": 785.471,
+"luotettavuus": 0.46
+},
+{
+"alku": 787.496,
+"luotettavuus": 0.36
+},
+{
+"alku": 791.854,
+"luotettavuus": 0.44
+},
+{
+"alku": 795.32,
+"luotettavuus": 0.4
+},
+{
+"alku": 796.586,
+"luotettavuus": 0.41
+},
+{
+"alku": 806.765,
+"luotettavuus": 0.34
+},
+{
+"alku": 808.195,
+"luotettavuus": 0.35
+},
+{
+"alku": 813.265,
+"luotettavuus": 0.4
+},
+{
+"alku": 814.812,
+"luotettavuus": 0.55
+},
+{
+"alku": 819.356,
+"luotettavuus": 0.57
+},
+{
+"alku": 826.216,
+"luotettavuus": 0.41
+},
+{
+"alku": 831.22,
+"luotettavuus": 0.26
+}
+]
+}

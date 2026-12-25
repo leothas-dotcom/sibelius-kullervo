@@ -807,8 +807,8 @@ def y13(o):
 
 def pizzit(o):
     """Jousten näppäykset analysaattorilta: jokaisella yksi kide syttyy."""
-    import json
-    d = json.load(open(J.K.JUURI / "annotations" / "tapahtumat_kullervo1.json", encoding="utf8"))
+    import levytys
+    d = levytys.data("tapahtumat")
     return [q["t"] for q in d["aksentit"] if o.t0 - .5 <= q["t"] < o.t1 and q["voima01"] > .30]
 
 

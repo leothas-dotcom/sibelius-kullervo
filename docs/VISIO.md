@@ -202,12 +202,46 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 **Tila 25.12. klo 12:** lopullinen elokuva on valmis, koko 12:54 (`katsottavaa/Kullervo_koko_elokuva_lopullinen.mp4`, 1920x960, ja sama Google Drivessa). Nikon korjaukset tehdään otos kerrallaan: vika koodiin, otoksen ruudut `*_hd`-kansiosta syrjään, rivi jonoon, `filmi.py`, `koko.py`. Seuraava iso askel on Nikon oman orkesterin levytys: ajat luetaan silloin uudesta äänitteestä, ja koodista etsitään ensin loput vakioajat. **Oikeudet:** valmiita levytyksiä ei voi käyttää julkaisussa (Berglundin 1971 suoja päättyy vuoden 2041 lopussa), ja itse sävellys on suojattu vuoden 2027 loppuun: ennen 1.1.2028 julkaisuun tarvitaan kustantajan tai Teoston lupa.
 
-## Seuraava kierros: Berglund ja Nikon korjaukset (kirjattu 25.12. ilta, ei vielä aloitettu)
-**Selvitys.** Bournemouth 1970 on 61 s pidempi (13:55), Helsinki 1985 on 10 s lyhyempi (12:44). Ero ei ole tasainen: alku +25 %, F-duuri +35 % (oven kohtaus saa 4 s lisää), patarumpukutsut −13 %. Asennot ajettiin koodin kopiossa 1970-ajoilla: 110 otoksesta 105 toimii, a02b, k02, k06, k07 ja k10 kaatuvat (olettavat tietyn määrän iskuja). Koodin katselmuksessa 69 kohtaa, jotka eivät seuraa levytystä: 12 voi kaatua, 25 näkyy selvästi, 32 pientä. Lopullinen renderöinti toteutuneilla ajoilla 16 h (nyt 14,6 h). Videoon tarvitaan levyn ääni laillisesta lähteestä; mittaus tehtiin soitosta, ääntä ei tallennettu.
-**Mittausvirhe:** patarummun kutsut olivat datassa jopa 0,9 s väärässä kohdassa ja yli kaksi kertaa liian hitaina (0,54 s, oikea 0,25 s). `iskut.py` korjattu; `iskut_kullervo1.json` on ennallaan, koska valmis elokuva käyttää sitä.
-**Järjestys:** 1) moottori: levytys valittavaksi, mittari näkemään käsi–jalka, polvi–lattia, pää–ovi ja avain–sormi joka ruudulla · 2) hahmo: paita, joka roikkuu kankaana, hiukset (värinä, jäykkyys), metsän kävely kaikkialle, ilmeet · 3) loppu ovella · 4) uusi kohtaus sykkeeseen · 5) muut kohdat järjestyksessä · 6) karkea versio, sitten lopullinen.
-**Ehdotus sykkeen kauniiseen kohtaan (57 s):** talvipisarasta kesäpisaraan. Sama kuisti kesällä, ovi auki, maali ehjä. Hän istuu samalla portaalla aikuisena, lasta ei näytetä. Valoon hänen viereensä lankeaa isän varjo, ensi kertaa lämpimänä. Kun nopea nousu katkeaa (`syke_leimahdus`), hän kurottaa ovea kohti ja on taas talviyössä suljetun oven edessä. Koodan raivo saa syyn, ja lopun varjo tunnetaan.
-**Muut linjaukset:** revontulet vasta koodassa · kartta vain alussa, muut siirtymät mustan kautta · pöllö pois aamusta, tilalle maisemaa ja käsi aurinkoa vasten · hidas trioli myrskyssä: nyrkki tiehen · ketjun katkeaminen pois.
+## Versio 2: Berglund 1970 (päätetty 25.12. ilta, tekeillä)
+**Levytys** valitaan tiedostossa `annotations/levytys.txt`; koodi lukee sen `elokuva/levytys.py`:n kautta. Kuva kestää 13:48. Jokainen elokuvan käyttämä hetki on tarkistettu sointikuvista (`annotations/tarkistetut_berglund1970.json`), ja ensimmäinen sävel on levyllä vasta 3,16 s:n kohdalla. Uudet ruudut omiin kansioihin `berglund1970_<jakso>_*`; vanhan elokuvan ruutuihin ei kosketa. Levyn ääni tarvitaan Nikolta (`build/berglund1970/soundtrack.wav`), siihen asti koeversiossa on `koeaani.wav`. Vanhan datan virhe: patarummun kutsut olivat jopa 0,9 s väärässä kohdassa ja liian hitaat; oikea trioli on 0,25 s:n väliä.
+
+**Nikon päätökset:** paita pysyy, siitä korjataan pahimmat · kesäkohtaus tehdään · revontulet vasta koodassa · siirtymä Äijölään on ajan ja paikan siirtymä: bussi aikaisemmin, lisää yleiskuvaa, zoomaus ulos karttaan ja alas järven rantaan · suomalais-ugrilaisuus näkyviin.
+
+**Kartan sääntö:** kartta kuuluu siltateemaan. Se näkyy, kun silta soi: `silta` (1:24, Koli → Lappi) ja sama teema leveänä, `laajennus` (8:53, Punkaharju → Äijölä). Muualla siirtymä on mustan tai valon kautta.
+
+**Suomalais-ugrilaisuus, kolme asiaa, ei enempää, ei selitetä:** 1) *Itkijän keinunta*: runon ja itkun rytmi on kehossa, hän keinuu Dis–D:llä niin kuin itkuvirren laulaja. 2) *Taivas*: tähdet triangelilla piirtävät Linnunradan, lintujen tien; koodan revontuli syttyy matalana juoksevana kipinävanana lumen rajasta niin kuin tulikettu, ja vasta siitä se täyttää taivaan. 3) *Koti*: karjalainen vuorilauta auringonpyörineen ovenpielessä ja punakirjottu käspaikka oviaukossa; kesällä ehjinä ja liikkeessä, talvella rikki ja poissa.
+
+**Uudet ja muuttuvat otokset (aika musiikissa, 1970)**
+| Aika | Otos | Mitä |
+|---|---|---|
+| 3:47–3:53 | m20 → y02 | sutiminen jää, ketju pois. Nikottelun viimeinen purskaus sammuttaa kuvan mustaan, huilulla pysäkin lamppu syttyy pimeästä |
+| 5:38–5:50 | y12 | bussi seuraa tien mutkaa, katse luonnolliseen suuntaan, bussia katsotaan lyhyemmin |
+| 6:59–7:14 | y18 | polvet, sitten nyrkki tiehen hitaan triolin lyönneillä (mitataan), jää säröilee kerran, lamppu sammuu |
+| 7:14–7:26 | y19, y20 | E-duuri: hän nostaa kasvonsa ja avaa kädet aurinkoon, hitaasti, ei huitomista |
+| 7:35–8:00 | y21, y22 | pöllö pois. Yleiskuvat: penger, tulva, joutsenet kaukana. `puupuhaltimet_yksin`: hän huomaa tien päässä kaksi valoa, bussi tulee jo |
+| 8:00–8:12 | v01 | bussi pysähtyy, pysäkkikyltti paikallaan, ovi aukeaa paisutuksella, hän nousee kyytiin |
+| 8:12–8:25 | p01, p01b | harjun yleiskuvat (Nikon lempikuva), pidempinä |
+| 8:25–8:44 | p02, p02b | hän piirtää talon huuruun, päivä kääntyy iltaan |
+| 8:44–8:48 | p03 | sisällä näyttö vaihtuu: SEURAAVA ÄIJÖLÄ |
+| 8:48–8:53 | p03b | lautanen: kamera irtoaa bussista ylös, ja sama rengas kuin alussa muuttaa iltamaiseman kartaksi |
+| 8:53–9:10 | p04 | kartta: valopiste kulkee tietä harjulta pohjoiseen järvien yli, tähdet kiertyvät, tunnit ja vuodet kuluvat; laskeutuu järven rantaan, ja huilulla rengas tekee siitä oikean yön |
+| 9:10–9:15 | p05 | tienvarsi: bussi lähtee tyhjänä, sen ikkunassa piirros osuu hetken talon päälle, edessä postilaatikko KALERVO |
+| 9:15–9:44 | p06, p07 | piha ja raput, kävely kuin metsässä: paino, nosto, kantapää |
+| 9:47–10:50 | p07c–p10 | avain ja lukko; koputus on nopea trioli yhden iskun aikana, jokainen kutsu datasta; oven alla yksi varjo, joka tulee kerran ja lähtee kerran |
+| 10:54–11:10 | p12 | ei revontulia. Lautasella hänen lyöntinsä varistavat lumen kaikista pihan kuusista, katkossa lamppu sammuu |
+| 11:12–11:24 | p13 | talvipisara putoaa näppäyksellä, hän istuu ovea vasten |
+| 11:24–11:32 | p14 | pisara putoaa kesään: sama kuisti sateen jälkeen, ovi auki, maali, vuorilauta ja nimi ehjinä, käspaikka liikkuu, järvi kimaltaa. Hän istuu portaalla, sama mies |
+| 11:32–11:43 | p14k | hän keinuu Dis–D:llä. Isän varjo laskeutuu lankuille hänen viereensä ja aallolla varjon käsi hänen olalleen. Hän ei käänny, hän sulkee silmänsä |
+| 11:43–11:45 | p14k | nopea nousu: hän nousee ja kurottaa ovea kohti, ja nousu katkeaa |
+| 11:45–11:58 | p14b | yö: sama ele, ovi kiinni. Käsi on ilmassa, laskeutuu, silmissä lukon punainen piste |
+| 11:58–12:09 | p14c | räystään pisara läheltä: viimeinen ei enää putoa vaan jäätyy. Epäterävänä sen takana hän kääntyy oveen ja nostaa nyrkin |
+| 12:09–12:17 | k01, k02 | ensimmäinen lyönti soinnulla, ei juoksua. k02: koko taivas, tulikettu ja revontulet ensi kertaa, katto vyöryy |
+| 12:48–13:02 | k06, k07 | ovi aukeaa F-duurissa. Isän varjo tulee lampun suunnasta kohti ovea: suuri ja pehmeä, tarkentuu ihmiseksi, ei liu'u sivulta |
+| 13:02–13:29 | k08–k09 | silmät sulkeutuvat heti, niska retkahtaa, polvet kuistin pinnalle; juovassa yksi varjo, joka lähtee kerran |
+| 13:29–13:35 | k10 | hän on kuvassa: pieni, polvillaan ovella pimeässä talossa; huokauksella valo oven alta sammuu |
+| 13:35–13:48 | k10b, k11 | avain avoimella kämmenellä, käsi elää (vapina, veri, lumihiutale sulaa), nyrkki sulkeutuu; hän lähtee, ja ikkunaan syttyy valo, jota hän ei näe. Kuva sammuu viimeisen soinnun mukana, ei ennen |
+
+**Muut korjaukset Nikon listasta:** alun puut ja hiukset värisevät · jään aallot lähtevät jousen vedosta · pyörän vauhti tasainen, lokasuoja lyhyempi, hymy hillitty · kartan pallo musiikin tahdissa, loppu kauemmas, Saana horisonttiin · jalanjäljet pienemmiksi · riekko hitaammaksi ja iskulle · nopeat sekstolit (`H_sekstolit`) näkyviin · myrsky nousee vähitellen ja sataa koko kuvaan, vasta lautasten jälkeen täysi · pyörä uppoaa lumeen · suomalainen keltainen pysäkkikyltti · ilme pöllön luona ja ylös katsoessa · hän huomaa pöllön lähdön ennen kuin lähtee · tuuban valot iskulle · ikkunakäsi · hiusten jäykkyys · hakkaavat kädet.
 
 ## Kiitokset videon kuvaukseen
 Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Poro: "Low Poly: Reindeer - Anim Test", best3deu (CC BY 4.0, Sketchfab); sen liike: Quaternius, Ultimate Animated Animals (CC0). Puut, kivet, pinnat ja taivaat (Belfast Sunset, Wasteland Clouds, Qwantani Moon Noon): Poly Haven (CC0). Maasto (Koli ja Saana): Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).

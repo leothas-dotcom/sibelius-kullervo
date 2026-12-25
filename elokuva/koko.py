@@ -12,11 +12,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import levytys as LV
+
 sys.stdout.reconfigure(encoding="utf-8")
 E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                                       # koko elokuva samassa 2:1-kuvassa
 # aikajana: jaksot järjestyksessä; jokaisella kansiot parhaasta huonoimpaan
 JAKSOT = [("alku", ["alku7_filmi", "alku6_filmi"]), ("metsa", ["metsa3_filmi", "metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi"]),
           ("paluu", ["paluu_filmi", "paluu_luonnos_filmi"]), ("koti", ["koti_filmi", "koti_luonnos_filmi"])]
+if LV.LEV != "kullervo1":                                                                      # uusi levytys: omat kansiot, vanhan elokuvan ruutuihin ei kosketa
+    JAKSOT = [(j, [f"{LV.LEV}_{j}_filmi", f"{LV.LEV}_{j}_luonnos_filmi"]) for j, _ in JAKSOT]
 if os.environ.get("KARKEA"):                                                                # KARKEA=k2: vain tämän karkean kierroksen ruudut (alun valmiit otokset sellaisinaan)
     JAKSOT = [(j, [f"{q}_{j}_filmi" for q in os.environ["KARKEA"].split(",")] + (["alku6_filmi"] if j == "alku" else [])) for j, _ in JAKSOT]      # KARKEA=k3,k2: uusin kierros ensin, puuttuvat edellisestä
 KARKEA = {f"{q}_{j}_filmi" for q in os.environ.get("KARKEA", "k2").split(",") for j in ("alku", "metsa", "harju", "paluu", "koti")} | {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
@@ -102,7 +106,7 @@ def kuva(q):
 
 def aanen_kesto():
     """Video kestää äänen loppuun: viimeisen kuvan jälkeen on mustaa."""
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "build/kullervo1/soundtrack.wav"], capture_output=True, text=True)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(LV.aani())], capture_output=True, text=True)
     return float(r.stdout)
 
 
@@ -122,7 +126,7 @@ if __name__ == "__main__":
     for (j, l), x in tila.items():
         print(f"{j:7s} {l:8s} {len(x) / FPS:6.1f} s   {int(x[0] // 60)}:{x[0] % 60:04.1f}-{int(x[-1] // 60)}:{x[-1] % 60:04.1f}")
     kesto, hilj = (round(t1 * FPS) - round(t0 * FPS)) / FPS, max(0, -t0)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{max(0, t0)}", "-t", f"{kesto}", "-i", "build/kullervo1/soundtrack.wav", "-map", "0:v", "-map", "1:a",
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{max(0, t0)}", "-t", f"{kesto}", "-i", str(LV.aani()), "-map", "0:v", "-map", "1:a",
                           "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", os.environ.get("CRF", "20"), "-preset", os.environ.get("ESIASETUS", "veryfast"), "-pix_fmt", "yuv420p",
                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", os.environ.get("AANI", "256k"), "-af", (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
     with ThreadPoolExecutor(8) as ex:                                        # luetaan etukäteen, mutta enintään 48 ruutua muistissa
