@@ -373,6 +373,7 @@ class Ihminen:
                 self._tasoita(q)
                 self._resori(q)
                 self._kaulus(q)
+                piilo |= set(np.flatnonzero(self._kauluksen_alla(q) > .024 * self.ko).tolist())
                 self._neulekuvio(q)
 
             m = m_neule(f"{self.nimi}_neule", **({"pohja": om["pohja"]} if "pohja" in om else {})) if nimi_ == "neule" else m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
@@ -380,6 +381,13 @@ class Ihminen:
             self.vaatteet.append(self._osa(nimi_, q, m, tarkkuus))
         self.pohja = max(0.0, -min(q.min() for q in [np.array([v.co.z for v in o.data.vertices]) for o in self.vaatteet]))
         self._keho(k, asu, piilo, tarkkuus)
+        ne = next((o for o in self.vaatteet if o.name.endswith("_neule")), None)
+        if ne and "_kaulus" in ne.vertex_groups:                                        # kaulus väistää kaulaa: leuan noustessa kurkun iho työntyi reunan yli
+            w = ne.modifiers.new("Kaulus", "SHRINKWRAP")
+            w.target, w.wrap_method, w.wrap_mode, w.offset, w.vertex_group = self.ob, "NEAREST_SURFACEPOINT", "OUTSIDE", .0035, "_kaulus"
+            while "Pehmennys" in ne.modifiers and ne.modifiers.find("Kaulus") > ne.modifiers.find("Pehmennys"):
+                with bpy.context.temp_override(object=ne):
+                    bpy.ops.object.modifier_move_up(modifier="Kaulus")
         for nimi_, kansio, m in (("silmat", SYS / "eyes/high-poly", m_silma(SYS / "eyes/materials" / asu["silma"])),
                                  ("hampaat", SYS / "teeth/teeth_base", m_kiilto("Hampaat", (.27, .235, .185), .45)),
                                  ("kieli", SYS / "tongue/tongue01", m_kiilto("Kieli", (.35, .10, .09), .3)),
@@ -446,6 +454,35 @@ class Ihminen:
             kohde = (rR * h).sum() / h.sum() + vara * ko
             v[i] = c + si * a + e / l * (l + (kohde - l) * m[i])
         q["v"] = v + A
+
+    def _kauluksen_alla(self, q):
+        """Kuinka syvällä kauluksen reunan alla kehon kärki on (m). Neuleen alla ei ole ihoa kuin kaistale kauluksen sisällä: käden noustessa hartian iho työntyi neuleen läpi viiltona."""
+        ko, n = self.ko, len(self.v)
+        A = self.luut["neck01"]["paa"]
+        a = self.luut["head"]["paa"] - A
+        a = a / np.linalg.norm(a)
+        e1 = np.cross(a, [0, 0, 1.0])
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(a, e1)
+        E = {}
+        for f in q["F"]:
+            for x, y in zip(f, f[1:] + f[:1]):
+                E[min(x, y), max(x, y)] = E.get((min(x, y), max(x, y)), 0) + 1
+        r = q["v"][np.unique([k for k, m in E.items() if m == 1])] - A
+        r = r[(np.linalg.norm(r - (r @ a)[:, None] * a, axis=1) < .13 * ko) & (np.abs(r @ a) < .12 * ko)]
+        kul = np.arctan2(r @ e2, r @ e1)
+        i = np.argsort(kul)
+        kul, reuna = kul[i], (r @ a)[i]
+
+        def syvyys(v):
+            d = v - A
+            s = np.interp(np.arctan2(d @ e2, d @ e1), kul, reuna, period=2 * np.pi) - d @ a
+            return np.where((np.linalg.norm(d - (d @ a)[:, None] * a, axis=1) < .24 * ko) & (d @ a > -.20 * ko), s, -1.0)      # hartiat ja kaula; muusta huolehtii _alla
+        y = syvyys(q["v"])
+        q["kaulus"] = np.where(y > -.004 * ko, np.clip((.022 * ko - y) / (.010 * ko), 0, 1), 0)      # reunasta 12 mm täysi ote, 22 mm kohdalla nolla
+        s = syvyys(self.v)
+        s[K.VARTALO_N:] = -1
+        return s[:n]
 
     def _neulekuvio(self, q):
         """Neuleen suunnat joka kärkeen: kulma ja matka vartalon ja hihan ympäri. Varjostin tekee niistä resorin, joten kyljet kulkevat vartaloa ja hihaa pitkin eivätkä veny."""
@@ -644,6 +681,10 @@ class Ihminen:
             vg = ob.vertex_groups.new(name=q["nimet"][j])
             for i, w in l:
                 vg.add([i], w, "REPLACE")
+        if "kaulus" in q:
+            g_ = ob.vertex_groups.new(name="_kaulus")
+            for i in np.flatnonzero(q["kaulus"] > .01):
+                g_.add([int(i)], float(q["kaulus"][i]), "REPLACE")
         self._luuta_pitkin(ob, tarkkuus)
         if nimi == "neule":                                                                # neule laskeutuu hartioilta ja kainaloista pehmeästi: tilavuutta säilyttävä taivutus teki hartioista pallot
             import os

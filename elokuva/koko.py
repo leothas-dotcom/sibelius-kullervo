@@ -1,5 +1,6 @@
 """koko.py ulos.mp4 [alku loppu]: koko elokuva yhdeksi videoksi siitä, mitä on valmiina. Ajat sekunteina musiikissa.
-Jokaiselle hetkelle otetaan paras olemassa oleva kuva: valmis ruutu, sitten karkea ruutu, sitten pysäytyskuva (merkitään 'luonnos'). Mitään ei renderöidä, joten tämän voi ajaa milloin vain."""
+Jokaiselle hetkelle otetaan paras olemassa oleva kuva: valmis ruutu, sitten karkea ruutu, sitten pysäytyskuva (merkitään 'luonnos'). Mitään ei renderöidä, joten tämän voi ajaa milloin vain.
+Lopullinen: CRF=17 ESIASETUS=medium AANI=320k koko.py ... Väri merkitään bt709:ksi, jotta se näkyy joka laitteessa samana kuin ruuduissa."""
 import json
 import os
 import subprocess
@@ -122,7 +123,8 @@ if __name__ == "__main__":
         print(f"{j:7s} {l:8s} {len(x) / FPS:6.1f} s   {int(x[0] // 60)}:{x[0] % 60:04.1f}-{int(x[-1] // 60)}:{x[-1] % 60:04.1f}")
     kesto, hilj = (round(t1 * FPS) - round(t0 * FPS)) / FPS, max(0, -t0)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{max(0, t0)}", "-t", f"{kesto}", "-i", "build/kullervo1/soundtrack.wav", "-map", "0:v", "-map", "1:a",
-                          "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-af", (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
+                          "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", os.environ.get("CRF", "20"), "-preset", os.environ.get("ESIASETUS", "veryfast"), "-pix_fmt", "yuv420p",
+                          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", os.environ.get("AANI", "256k"), "-af", (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
     with ThreadPoolExecutor(8) as ex:                                        # luetaan etukäteen, mutta enintään 48 ruutua muistissa
         jono = []
         for q in ty:

@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 a = sys.argv[sys.argv.index("--") + 1:]
 ulos = Path(a[0]); ulos.mkdir(parents=True, exist_ok=True)
 loki = open(ulos / os.environ.get("LOKI", "loki.txt"), "w", buffering=1)
+import bpy
 import numpy as np
 import hahmo, lapaisy as Lp, jarvi
 O = importlib.import_module(os.environ.get("ELOKUVA", "demo"))
@@ -44,6 +45,19 @@ for n, t0, t1, fn in O.otokset():
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
         kangas = hasattr(o, "esirulla")
+        if os.environ.get("KUVASSA"):                                                    # KUVASSA=1: missä niska on kuvassa joka 6. ruudulla (hartiat.py leikkaa niistä lähikuvat)
+            import json
+            from bpy_extras.object_utils import world_to_camera_view as WC
+            from mathutils import Vector
+            o.s.render.resolution_x, o.s.render.resolution_y = 1920, 960
+            for h in tehdyt[-1:]:
+                for i in range(0, o.n, 6):
+                    if not getattr(o, "esirulla", None): o.s.frame_set(int(o.ruudut[i]))
+                    for fn_ in o.paivitykset: fn_(o.t[i], i)
+                    bpy.context.view_layer.update()
+                    A, B = (WC(o.s, o.s.camera, Vector(np.asarray(h.P[l])[i].tolist())) for l in ("neck01", "head"))
+                    print("KUVASSA", json.dumps([n, i, A.x, A.y, A.z, B.x, B.y]), file=loki)
+            continue
         for f in range(e0 if kangas else 1, o.n + 1) if not os.environ.get("NOPEA") else ():                 # NOPEA=1: vain asennot luista, ei läpimenoja (sekunteja otokselta)
             if kangas or f in kohdat:
                 o.s.frame_set(f)
