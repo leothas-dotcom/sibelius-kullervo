@@ -1,6 +1,6 @@
 # Kullervo, II osa: Kullervon nuoruus
 
-Aloitettu 25.12.2026. **Vaihe: ehdotus 2 "Honkain humina" odottaa Nikon palautetta; seuraava askel on 10 sekunnin Blender-koe.** Säännöt ovat samat kuin I osassa: `../docs/NIKO.md` voittaa kaiken.
+Aloitettu 25.12.2026. **Vaihe: Niko piti ehdotuksesta 2, "Honkain humina" (25.12. ilta). Seuraava askel on 10 sekunnin Blender-koe. Näyte, kohtaukset ja viitemaalaukset kuvina: https://claude.ai/artifact/3fRVnuckVX7c7bQ1cY3PPt (vain Niko näkee).** Säännöt ovat samat kuin I osassa: `../docs/NIKO.md` voittaa kaiken.
 
 | Mitä | Missä |
 |---|---|

@@ -1,6 +1,6 @@
 # II osa, Kullervon nuoruus: ehdotus 2, "Honkain humina"
 
-**Tila 25.12.2026 ilta: tekijän ehdotus Nikon ohjeiden päälle, ei vielä hyväksytty.** Versio 1 (puunukke ja kehto) on kansiossa `hylatyt/`. Taustat: `tutkimus/`. Säännöt: `../docs/NIKO.md` voittaa.
+**Tila 25.12.2026 ilta: Niko piti ehdotuksesta, suunta on tämä.** Hänen sanansa: "jos tän saat videoksi, niin tää on niinku aivan älyttömän hieno. (...) herätti musta semmosia vaikea edes pukea sanoiksi, miten hieno se on." Kehu koskee kokonaisuutta sivulla (näyte, kohtaukset, viitemaalaukset); yksittäisiä kohtauksia hän ei ole vielä kommentoinut. Versio 1 (puunukke ja kehto) on kansiossa `hylatyt/`. Taustat: `tutkimus/`. Säännöt: `../docs/NIKO.md` voittaa.
 
 ## 1. Mitä Niko sanoi (25.12. ilta, sanatarkasti)
 > "Me tehtiin nyt tuossa ensimmäisessä osassa toi Kullervo niinku modernina, niin olisiko se nyt niinku taas sitten comeback semmoinen niinku historiaan? (...) kansallisromanttinen taidesuuntaus, tämä Halonen Edelfelt-tyyliin. (...) se olisi vaikka animoitu kansallistaide."
