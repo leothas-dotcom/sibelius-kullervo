@@ -447,7 +447,7 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia
     return e
 
 
-def polku_takana(e, suunta, syv=.25, n=16, leveys=.11):
+def polku_takana(e, suunta, syv=.25, n=16, leveys=.075):
     """Jäljet, jotka hän on jo tehnyt ennen otosta."""
     P = e.P()
     ete = M.Ry(np.array(suunta)) @ np.array([0, 0, 1.0])
@@ -456,7 +456,7 @@ def polku_takana(e, suunta, syv=.25, n=16, leveys=.11):
         a = P[f"foot.{q}"][0]
         for k in range(1, n):
             p = a - ete * 2 * e.askel * k
-            out.append((p[0] + .03 * math.sin(k * 5.1), -p[2] + .04 * math.cos(k * 3.7), p[1] - .085, .19, leveys, suunta + .1 * math.sin(k * 2.3)))
+            out.append((p[0] + .03 * math.sin(k * 5.1), -p[2] + .04 * math.cos(k * 3.7), p[1] - .085, .155, leveys, suunta + .1 * math.sin(k * 2.3)))
     return out
 
 

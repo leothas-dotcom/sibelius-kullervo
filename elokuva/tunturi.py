@@ -352,13 +352,13 @@ class Tokka:
 
 class Tuisku:
     """Tuulen ajama lumi: hiutaleet ovat lyhyitä viiruja (matka sulkimen aikana), ja maan pinnassa juoksee matalia lumikäärmeitä. voima 0..1."""
-    def __init__(self, o, maa, kam, tuuli=(9.0, 3.2, -.25), n=60000, voima=1.0, valo=.30, matala=0, siemen=3):
+    def __init__(self, o, maa, kam, tuuli=(9.0, 3.2, -.25), n=60000, voima=1.0, valo=.30, matala=0, siemen=3, maassa=2.6):
         self.o, self.maa, self.kam, self.w, self.voima = o, maa, kam, np.array(tuuli, float), voima if callable(voima) else (lambda t: voima)
         r = np.random.default_rng(siemen)
         self.r = r
         self.n, self.L = n, np.array([46.0, 64.0, 9.0])
         self.q = r.random((n, 3)) * [1, 1, 1]
-        self.q[:, 2] = r.random(n) ** 2.6                                                       # suurin osa lentää lähellä maata
+        self.q[:, 2] = r.random(n) ** maassa                                                    # 2,6: suurin osa lentää lähellä maata; 1: sataa koko kuvaan
         self.f, self.koko, self.vv = r.uniform(0, 6.28, (n, 3)), .0019 * r.lognormal(0, .45, n), r.uniform(.65, 1.25, n)
         m, s, ul = uusi("Tuisku")
         u, w_ = s.attr("pit", "Fac"), s.attr("lev", "Fac")                                        # viiru häipyy päistään ja reunoiltaan

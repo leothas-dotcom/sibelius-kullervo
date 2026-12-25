@@ -4,6 +4,7 @@ Kehitys: valojen pehmeä hehku ja lämmin reunus (halaatio), paikallinen kontras
 import json
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -24,9 +25,9 @@ ILMEET = {
 
 
 def ilme(n):
-    if n[0] == "s" or n == "k07":
+    if n[0] == "s" or n == "p04":
         return "kartta"
-    if n in ("y13", "y14", "y15", "y16"):
+    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p14", "p14k"):                   # aurinko ja kesämuisto
         return "aamu"
     return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
 
@@ -91,6 +92,27 @@ def lue(f):
     return torch.from_numpy(cv2.imread(str(f))[..., ::-1].copy()).to(L).permute(2, 0, 1)[None].float() / 255
 
 
+def _virta(a, b):
+    g = lambda x: cv2.cvtColor(x, cv2.COLOR_BGR2GRAY)
+    return cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(g(a), g(b), None)
+
+
+def vakaa(ff, i, s=.035):
+    """Ruutu, josta värinä on poissa: kohinanpoisto arvaa hiukset ja oksat joka ruudulla vähän eri tavalla. Naapuriruudut (±2) siirretään liikkeen mukana päälle ja keskiarvoistetaan vain siellä, missä ne ovat samaa kuvaa (ero < s). Välke putoaa kolmasosaan, terävyys säilyy."""
+    a = cv2.imread(str(ff[i]))
+    h, w = a.shape[:2]
+    X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    af = a.astype(np.float32) / 255
+    ka, pa = af.copy(), np.ones((h, w), np.float32)
+    for k in (-2, -1, 1, 2):
+        if 0 <= i + k < len(ff):
+            b = cv2.imread(str(ff[i + k])); v = _virta(a, b)
+            q = cv2.remap(b.astype(np.float32) / 255, X + v[..., 0], Y + v[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            p = np.exp(-(cv2.GaussianBlur(np.abs(q - af).max(2), (0, 0), 1.6) / s) ** 2) * (1.0 if abs(k) == 1 else .7)
+            ka += q * p[..., None]; pa += p
+    return torch.from_numpy((ka / pa[..., None]).clip(0, 1)[..., ::-1].copy()).to(L).permute(2, 0, 1)[None]
+
+
 def kirjoita(f, x):
     cv2.imwrite(str(f), (x.permute(1, 2, 0).cpu().numpy()[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 97])
 
@@ -118,9 +140,13 @@ if __name__ == "__main__":
         if not (a / nm).is_dir() or (vain and nm not in vain):
             continue
         (b / nm).mkdir(exist_ok=True)
-        ff = [f for f in sorted((a / nm).glob("[0-9]*.jpg")) if vain or not (b / nm / f.name).exists() or (b / nm / f.name).stat().st_mtime < f.stat().st_mtime]      # vain uudet ruudut
+        kaikki = sorted((a / nm).glob("[0-9]*.jpg"))
+        vali = len(kaikki) > 1 and int(kaikki[1].stem) - int(kaikki[0].stem)                             # karkeassa (joka toinen ruutu) ei tasoiteta
+        ff = [f for f in kaikki if vain or not (b / nm / f.name).exists() or (b / nm / f.name).stat().st_mtime < f.stat().st_mtime]      # vain uudet ruudut
         for i in range(0, len(ff), 4):
-            o = kehita(torch.cat([lue(f) for f in ff[i:i + 4]]), ILMEET[ilme(nm)], [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + 4]])
+            with ThreadPoolExecutor(4) as ex:
+                x4 = list(ex.map(lambda f: vakaa(kaikki, kaikki.index(f)) if vali == 1 else lue(f), ff[i:i + 4]))
+            o = kehita(torch.cat(x4), ILMEET[ilme(nm)], [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + 4]])
             for f, x in zip(ff[i:i + 4], o):
                 kirjoita(b / nm / f.name, x)
             n += len(o)

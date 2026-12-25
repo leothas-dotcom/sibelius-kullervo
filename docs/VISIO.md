@@ -202,14 +202,15 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 **Tila 25.12. klo 12:** lopullinen elokuva on valmis, koko 12:54 (`katsottavaa/Kullervo_koko_elokuva_lopullinen.mp4`, 1920x960, ja sama Google Drivessa). Nikon korjaukset tehdään otos kerrallaan: vika koodiin, otoksen ruudut `*_hd`-kansiosta syrjään, rivi jonoon, `filmi.py`, `koko.py`. Seuraava iso askel on Nikon oman orkesterin levytys: ajat luetaan silloin uudesta äänitteestä, ja koodista etsitään ensin loput vakioajat. **Oikeudet:** valmiita levytyksiä ei voi käyttää julkaisussa (Berglundin 1971 suoja päättyy vuoden 2041 lopussa), ja itse sävellys on suojattu vuoden 2027 loppuun: ennen 1.1.2028 julkaisuun tarvitaan kustantajan tai Teoston lupa.
 
-## Versio 2: Berglund 1970 (päätetty 25.12. ilta, tekeillä)
+## Versio 2: Berglund (päätetty 25.12. ilta, tekeillä)
+**Kumpi Berglund:** ensin 1970; illalla löytyi 1985:n LP, jolla Nikon äijö soittaa, joten **oletus on 1985** (12:44), ellei Niko sano toisin. Kaikki kohdat haetaan ankkureista, joten alla olevan taulukon ajat (1970) siirtyvät itsestään. Molempien data on `annotations/`-kansiossa.
 **Levytys** valitaan tiedostossa `annotations/levytys.txt`; koodi lukee sen `elokuva/levytys.py`:n kautta. Kuva kestää 13:48. Jokainen elokuvan käyttämä hetki on tarkistettu sointikuvista (`annotations/tarkistetut_berglund1970.json`), ja ensimmäinen sävel on levyllä vasta 3,16 s:n kohdalla. Uudet ruudut omiin kansioihin `berglund1970_<jakso>_*`; vanhan elokuvan ruutuihin ei kosketa. Levyn ääni tarvitaan Nikolta (`build/berglund1970/soundtrack.wav`), siihen asti koeversiossa on `koeaani.wav`. Vanhan datan virhe: patarummun kutsut olivat jopa 0,9 s väärässä kohdassa ja liian hitaat; oikea trioli on 0,25 s:n väliä.
 
 **Nikon päätökset:** paita pysyy, siitä korjataan pahimmat · kesäkohtaus tehdään · revontulet vasta koodassa · siirtymä Äijölään on ajan ja paikan siirtymä: bussi aikaisemmin, lisää yleiskuvaa, zoomaus ulos karttaan ja alas järven rantaan · suomalais-ugrilaisuus näkyviin.
 
 **Kartan sääntö:** kartta kuuluu siltateemaan. Se näkyy, kun silta soi: `silta` (1:24, Koli → Lappi) ja sama teema leveänä, `laajennus` (8:53, Punkaharju → Äijölä). Muualla siirtymä on mustan tai valon kautta.
 
-**Suomalais-ugrilaisuus, kolme asiaa, ei enempää, ei selitetä:** 1) *Itkijän keinunta*: runon ja itkun rytmi on kehossa, hän keinuu Dis–D:llä niin kuin itkuvirren laulaja. 2) *Taivas*: tähdet triangelilla piirtävät Linnunradan, lintujen tien; koodan revontuli syttyy matalana juoksevana kipinävanana lumen rajasta niin kuin tulikettu, ja vasta siitä se täyttää taivaan. 3) *Koti*: karjalainen vuorilauta auringonpyörineen ovenpielessä ja punakirjottu käspaikka oviaukossa; kesällä ehjinä ja liikkeessä, talvella rikki ja poissa.
+**Suomalais-ugrilaisuus, kolme asiaa, ei enempää, ei selitetä:** 1) *Itkijän keinunta*: Sibelius kuuli Larin Parasken itkuvirret kesällä 1891 juuri ennen Kullervoa; hän keinuu Dis–D:llä niin kuin itkuvirren laulaja. 2) *Taivas*: tähdet triangelilla piirtävät Linnunradan, lintujen tien; koodan revontuli syttyy matalana juoksevana kipinävanana lumen rajasta niin kuin tulikettu, ja vasta siitä se täyttää taivaan. 3) *Koti*: karjalainen vuorilauta auringonpyörineen ovenpielessä ja punakirjottu käspaikka oviaukossa; alkukesällä ehjinä ja liikkeessä, talvella rikki ja poissa.
 
 **Uudet ja muuttuvat otokset (aika musiikissa, 1970)**
 | Aika | Otos | Mitä |
@@ -235,7 +236,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 | 11:43–11:45 | p14k | nopea nousu: hän nousee ja kurottaa ovea kohti, ja nousu katkeaa |
 | 11:45–11:58 | p14b | yö: sama ele, ovi kiinni. Käsi on ilmassa, laskeutuu, silmissä lukon punainen piste |
 | 11:58–12:09 | p14c | räystään pisara läheltä: viimeinen ei enää putoa vaan jäätyy. Epäterävänä sen takana hän kääntyy oveen ja nostaa nyrkin |
-| 12:09–12:17 | k01, k02 | ensimmäinen lyönti soinnulla, ei juoksua. k02: koko taivas, tulikettu ja revontulet ensi kertaa, katto vyöryy |
+| 12:09–12:17 | k01, k02 | ensimmäinen lyönti soinnulla, ei juoksua. k02: **Kullervon kirous** (Gallen-Kallela 1899, levyn kansi): nyrkki ylös, toinen käsi taakse, pää taaksepäin, tukka lentää; koko taivas, tulikettu ja revontulet ensi kertaa, katto vyöryy |
 | 12:48–13:02 | k06, k07 | ovi aukeaa F-duurissa. Isän varjo tulee lampun suunnasta kohti ovea: suuri ja pehmeä, tarkentuu ihmiseksi, ei liu'u sivulta |
 | 13:02–13:29 | k08–k09 | silmät sulkeutuvat heti, niska retkahtaa, polvet kuistin pinnalle; juovassa yksi varjo, joka lähtee kerran |
 | 13:29–13:35 | k10 | hän on kuvassa: pieni, polvillaan ovella pimeässä talossa; huokauksella valo oven alta sammuu |

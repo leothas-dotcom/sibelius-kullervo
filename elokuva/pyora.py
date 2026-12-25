@@ -400,6 +400,7 @@ class Pyora:
             self.ketju.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
             self.ketju.data.update()
             x = float(np.clip(vauhti[i] / 6.0, 0, 1.5))                          # dynamo: valo kirkastuu vauhdin mukaan
+            x *= getattr(self, "dynamo", 1)                                       # dynamo = 0: päivänvalossa lamppu ei saa tehdä läiskää lumelle
             self.valo.energy = 260 * x ** 1.6
             self.lasi.node_tree.nodes["teho"].outputs[0].default_value = 30 * x ** 1.6
         o.joka(paiv)
