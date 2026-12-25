@@ -440,6 +440,7 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia
     # kädet tasapainona: vähän irti kyljistä
     for q, sg in (("L", 1), ("R", -1)):
         e.kaanna({f"upperarm01.{q}": 1, f"upperarm02.{q}": 1, f"lowerarm01.{q}": .6, f"lowerarm02.{q}": .6, f"wrist.{q}": .5}, M.kierto_akselista(np.tile(ete, (n, 1)), sg * (.035 + .055 * M.gauss(nosto["R" if q == "L" else "L"], 3)) * tyo))
+    e.kadet_irti()                                                                        # polvi nousee hangesta käden korkeudelle: käsi väistää
     e.nosto, e.syv = nosto, syv
     # aiemmat askeleet: jälki tulee kuvaan jostakin
     as_ = np.linalg.norm(e.L[-1, [0, 2]] - e.L[0, [0, 2]]) / max(1, sum(o.t0 <= q <= o.t1 for q in b))

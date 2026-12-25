@@ -1530,6 +1530,9 @@ class Ihminen:
         ki = np.gradient(np.gradient(sil, axis=0), axis=0) * N.FPS ** 2 / 9.81 if n > 3 else 0 * paa
         ki *= np.minimum(1, 1.1 / (np.linalg.norm(ki, axis=1, keepdims=True) + 1e-9))
         veto = np.array([0, 0, -1.0]) - .8 * ki
+        if getattr(self, "ajossa", False) and n > 3:                                            # pyörän selässä tukka lentää taakse: ilmavirta kasvaa vauhdin neliönä
+            v_ = np.gradient(sil, axis=0) * N.FPS
+            veto = veto - .017 * np.linalg.norm(v_, axis=1, keepdims=True) * v_
         if getattr(self, "tuuli", None):
             veto = veto + self.tuuli(np.asarray(ruudut, float) / N.FPS)
         veto[:, 2] = np.minimum(veto[:, 2], -.25)

@@ -454,7 +454,7 @@ class Esitys:
                     s = np.clip(((piste - hip) * r_).sum(1) / (r_ * r_).sum(1), -.15, 1.0)
                     d = piste - hip - s[:, None] * r_
                     lat = (d * ulk).sum(1)
-                    R = .152 - .045 * np.clip(s, 0, 1)
+                    R = .160 - .045 * np.clip(s, 0, 1)
                     tar = np.sqrt(np.clip(R ** 2 - np.clip((d * d).sum(1) - lat ** 2, 0, None), 0, None)) - lat
                     kul = np.maximum(kul, np.clip(tar, 0, .2) / np.maximum(.25, (A - piste)[:, 1]))
                 root, rin = P["spine05"], P["spine01"]

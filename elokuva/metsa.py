@@ -535,11 +535,18 @@ def pyora_lumessa(o, x, y, kulma, upotus=0.0, tulo=None):
     return p
 
 
+def _tukka(o, h):
+    """Sama tuuli, joka nostaa lumen, tarttuu tukkaan: metsässä vain henkäys, huipulla koko voima, laukan auringossa se tyyntyy."""
+    if not getattr(h, "tuuli", None):
+        h.tuulessa((-.92, -.38), lambda s: np.array([.05 + 1.35 * myrsky(o.t0 + q) * (1 - .85 * float(S_(o.t0 + q, T("laukka"), T("laukka") + 3))) for q in np.atleast_1d(s)]))
+
+
 def seisoo(o, h, maa, suunta, paikka=(0, 0), a=.8, nop=.4, rauha=.5, syv=None):
     """Hän seisoo hangessa: jalat ovat painuneet lumeen. Jäällä ja tiellä ei painuta."""
     syv = (.20 if getattr(maa, "uppo", 0) else 0.0) if syv is None else syv
     e = TU.maahan(M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * nop)], o.t, suunta=suunta, paikka=(paikka[0], -paikka[1]), rauha=rauha), maa, vara=syv)
     e.rennot(suunta)
+    _tukka(o, h)
     if getattr(o, "hanki", None) and syv > .05:
         o.hanki.lisaa(HK.kengat(h, e, len(o.t)))
     return e
@@ -548,6 +555,7 @@ def seisoo(o, h, maa, suunta, paikka=(0, 0), a=.8, nop=.4, rauha=.5, syv=None):
 def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, takana=True, poyhy=1.0, **k):
     """Raskas kävely umpihangessa: jäljet jäävät, lumi pöllähtää joka askelella."""
     e = HK.kahlaa(o, h, maa, askeleet, suunta, paikka, syv=syv, **k)
+    _tukka(o, h)
     if takana:
         o.hanki.jalki(HK.polku_takana(e, suunta, syv))
     o.hanki.lisaa(HK.kengat(h, e, len(o.t)))
@@ -593,7 +601,7 @@ def m01(o):
     P = kuuset(maa, kiellot=[(.9, -12, 3.0)], linjat=[((.9, -12), (0, 1), 2.0), valotie(0, 0, 2.2)], lisat=[(-4.6, -5.6, 11.5), (5.9, -5.0, 9.0), (-5.6, 3.5, 13.0), (4.9, 4.6, 12.0)])
     ei_pudotusta(o, maa, P)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = seisoo(o, h, maa, math.pi + .15, (-.25, .0), rauha=.7, syv=.02)
+    e = seisoo(o, h, maa, math.pi + .15, (-.25, .0), rauha=.7, syv=-.008)
     n1 = S_(o.t, o.t0 + 1.2, o.t0 + 3.2)[:, None]
     e.katso(e.P()["head"] + np.array([.3, -.5, -5.0]) * (1 - n1) + np.array([.6, 1.9, -5.0]) * n1, .8)
     DE.nayttele(o, h, e, .3, kangas=False)
@@ -807,7 +815,7 @@ def m06(o):
     maa = Maa(POIKKI, [(0, 0, 3.0), (6, 2, 4.5)])
     valaistus(o, aurinko=8.0, korkeus=13, valotus=.95)
     maa_verkot(maa, -8, 12, -5, 9)
-    lis = [(-5.0, 6.2, 11.5), (-.9, 7.6, 12.5), (4.4, 8.6, 10.5), (9.8, 6.2, 12), (-2.9, 9.8, 11), (2.0, 11.5, 12), (7.4, 10.8, 11)]
+    lis = [(-5.0, 6.2, 11.5), (-.9, 7.6, 12.5), (4.4, 8.6, 10.5), (13.2, 8.2, 12), (-2.9, 9.8, 11), (2.0, 11.5, 12), (8.4, 14.5, 11)]
     P = kuuset(maa, alue=(-60, 60, -14, 110), siemen=9, kiellot=[(0, -5, 5.0)], linjat=[((0, -6), (0, 3), 3.6), valotie(.6, 0, 3.0)], lisat=lis)
     d = np.hypot(P[:, 0] - .3, P[:, 1])
     r = np.random.default_rng(8)
@@ -1301,6 +1309,7 @@ def m14(o):
     ax = np.tile(M.Ry(np.array(su)) @ np.array([1.0, 0, 0]), (e.n, 1))
     yla = {"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.7}
     e.kaanna(yla, M.kierto_akselista(ax, -.11 * S_(o.t, t1 - .6, t1 + .6) * (1 - S_(o.t, t2 - .8, t2 + .6)) + .16 * S_(o.t, t2 - .6, o.t1)))        # rinta avautuu, sitten hän nojaa tuuleen
+    e.kadet_irti()
     DE.nayttele(o, h, e, lambda t: .6 * (1 - S_(t, t1 - .5, t1 + .3)) + .4 * S_(t, t2, o.t1))
     HU.Huuru(o, h, vali=1.6, voima=1.5)
     valaise(o, h, 420, 40)

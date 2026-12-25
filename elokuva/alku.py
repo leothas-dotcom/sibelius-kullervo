@@ -78,6 +78,7 @@ def pyoraile(o, x_alku, iskut, tarkkuus=1, kangas=True, ilme=None, katso=None, v
         e.katse(P, 1.0)
     p = PY.Pyora(e.m)
     p.esita(o, e, o.ruudut)                                                             # ennen kankaan esirullaa, joka pidentää esitystä
+    h.ajossa = True
     DE.nayttele(o, h, e, .3, kangas, 34)
     if ilme:
         h.ilmeile(o.ruudut, o.t, ilme)
@@ -217,7 +218,8 @@ def seisoo_laiturilla(o, h, kesto=None, x=.05, rauha=.35):
     y0, y1 = getattr(o, "laituri", None) or (float(RA.tie_y(0)) + 5.0, float(RA.tie_y(0)) + 20.0)
     o.laituri = (y0, y1)
     e = M.Esitys(h.luut, "77_02", [(o.t0, .8), (o.t1, .8 + min(5.5, (o.t1 - o.t0) * .4))], o.t, suunta=math.pi, paikka=(x, -(y1 - 1.0)), rauha=rauha)
-    e.L[:, 1] += RA.LAITURI_Z + .004
+    e.L[:, 1] += RA.LAITURI_Z + .014
+    e.rennot(math.pi)
     return e
 
 
@@ -311,6 +313,7 @@ def a02c(o):
     e = A.Ajo(h.luut, t, th, s_, X, su, kallistus=.05 * np.sin(th) * ke, nousu=no, ohjaus=np.arctan(1.11 * ka) + .05 * np.sin(th + .6) * ke, seisoo=.75 * ke, kumara=.7, mitat=m)
     p = PY.Pyora(m)
     p.esita(o, e, o.ruudut)
+    h.ajossa = True
     DE.nayttele(o, h, e, .3, True, 34)
     valaise(o, h, p, teho=1.1)
     b = [q for q in po if o.t0 - .1 < q < o.t1 + 1]
