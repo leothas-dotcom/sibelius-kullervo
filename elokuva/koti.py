@@ -141,6 +141,13 @@ class Koti:
     def _lamppu(self):
         o, p = self.o, np.array([0, -.95, 2.86])
         m = PY.Q.m_valo("Kuistin kupu", (1.0, .70, .40), 14)
+        t_ = m.node_tree                                                                 # sammuneena kupu on maitolasia, joka saa valonsa kuusta: pelkkä hohto näkyi litteänä kiekkona
+        ul = next(q for q in t_.nodes if q.type == "OUTPUT_MATERIAL")
+        la, su = t_.nodes.new("ShaderNodeBsdfPrincipled"), t_.nodes.new("ShaderNodeAddShader")
+        la.inputs["Base Color"].default_value, la.inputs["Roughness"].default_value = (.62, .60, .55, 1), .22
+        t_.links.new(ul.inputs[0].links[0].from_socket, su.inputs[0])
+        t_.links.new(la.outputs[0], su.inputs[1])
+        t_.links.new(su.outputs[0], ul.inputs[0])
         k = PY.Q.laatikot("kuistilampun kanta", [p + [0, 0, .085]], [(.09, .09, .05)], N.aine("Lampun kanta", (.03, .03, .032), .5), viiste=.01)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=14, radius=.062, location=tuple(p))
         ku = bpy.context.object
@@ -157,7 +164,7 @@ class Koti:
             x = kuistilamppu(t)
             v.data.energy = 46 * x
             v.hide_render = x < 1e-3
-            DE._saada(m, "teho", 14 * x + .02)
+            DE._saada(m, "teho", 14 * x)
         o.joka(f)
 
 
@@ -1256,14 +1263,17 @@ def huokaus(o, h, t, n=240, voima=1.0):
     ME.Pilvet(o, P, tiheys=.8, vokseli=.04, tuuli=(0, -.05), pyorre=.35, vajoaa=-.03)
 
 
-def ovelle_polvilleen(o, h, ko, polv, t1):
-    """Pää ovea vasten, kädet voimattomina sivuilla; sitten polvet pettävät hetkestä t1 (polv 0..1) ja hän valuu ovea pitkin lattialle. Sama asento kahdessa kuvassa."""
+def ovelle_polvilleen(o, h, ko, polv, t1, roikkuu=False):
+    """Pää ovea vasten, kädet voimattomina sivuilla; sitten polvet pettävät hetkestä t1 (polv 0..1) ja hän valuu ovea pitkin lattialle. Sama asento kahdessa kuvassa.
+    roikkuu: kädet jäävät sivuille. Takaviistosta reidellä lepäävästä kädestä näkyisi vain kämmenen kanta, kuin käsi olisi poikki."""
     e = ovella(o, h, ko.maa, y=-.56, x=-.02, a=2.9, nop=.05, rauha=1.0)
     n = o.n + 1
     nojaa(e, .24)
     M.polvistu(e, PI, S_(o.t, t1 - .02, t1 + .75), S_(o.t, t1 + .12, t1 + .95), o.t, askel=np.zeros(n), istuu=S_(o.t, t1 + .7, t1 + 1.8))
     nojaa(e, .16 * polv)
     ovea_vasten(e, kaanto=-.55)
+    if roikkuu:
+        return e.rennot(PI, koukku=16.0)
     P = e.P()
     for p, sg in (("L", 1), ("R", -1)):                                                 # polvillaan kädet lepäävät reisillä
         re = P[f"upperleg01.{p}"] * .42 + P[f"lowerleg01.{p}"] * .58
@@ -1292,7 +1302,7 @@ def k09(o):
     """Toinen sointu: sama kynnys. Hän on polvillaan ovea vasten, ja oven toisella puolella, kämmenen päässä hänen polvistaan, seisoo isä: oven alla ohut valojuova ja siinä varjo. Huokauksen kahdella aallolla varjo lähtee, ensin toinen jalka, sitten toinen."""
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.45)
     h = mies(o, 2)
-    e = ovelle_polvilleen(o, h, ko, np.ones(o.n + 1), o.t0 - 9)
+    e = ovelle_polvilleen(o, h, ko, np.ones(o.n + 1), o.t0 - 9, roikkuu=True)
     DE.nayttele(o, h, e, .22, kangas=False)
     a1, a2 = alukkeet("loppuhuokaus_2")
     ja = lambda t: [(-.20, float(1 - S_(t, a1 - .06, a1 + .14))), (-.03, float(1 - S_(t, a2 - .06, a2 + .14)))]
@@ -1368,6 +1378,7 @@ def k11(o):
     k = o.sile(h.P["head"], 1.6)
     w = lambda t: float(S_(t, vi - .25, vi + .5))                                         # terävyys pysyy kasvoissa siihen asti, kun ikkunaan syttyy valo
     o.kamera(lambda t, i: (k[min(i, len(k) - 1)] + np.array([.0, -1.22, -.05]), k[min(i, len(k) - 1)] + np.array([.27, 1.2, .02]), 35), 2.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] * (1 - w(t)) + np.array([1.6, 0, 2.0]) * w(t), keinu=.2)
+    ko.ta.levita_led(lambda t: 1 + 4.5 * (1 - w(t)))
     lo = vi + 1.15
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - 12.0 * float(S_(t, lo, lo + .05))))
 

@@ -1114,7 +1114,7 @@ class Talo:
         a, b = .031, .068
         L = Q.verkko("lukon_lasi", [(x - a, -.0245, 1.245 - b), (x + a, -.0245, 1.245 - b), (x + a, -.0245, 1.245 + b), (x - a, -.0245, 1.245 + b)], [(0, 1, 2, 3)], m, dict(paikka=[(-a, 0, -b), (a, 0, -b), (a, 0, b), (-a, 0, b)]))
         self.m_lukko, self.m_led = m, Q.m_valo("Lukon valo", (1, 1, 1), 1.0)
-        le = Q.laatikot("lukon_led", [(x, -.0248, 1.245 + .052)], [(.0060, .0012, .0060)], self.m_led, viiste=.0016)
+        le = self.led = Q.laatikot("lukon_led", [(x, -.0248, 1.245 + .052)], [(.0060, .0012, .0060)], self.m_led, viiste=.0016)
         d = bpy.data.lights.new("Lukon valo", "POINT")
         d.shadow_soft_size = .004
         lv = self.lukon_valo = bpy.data.objects.new("Lukon valo", d)
@@ -1131,6 +1131,17 @@ class Talo:
             d.color, d.energy = c, .045 * v
             self.kahvan_isa.rotation_euler = (0, -.62 * float(kahva(t)), 0)
         o.joka(f)
+
+    def levita_led(self, koko):
+        """Epätarkkana merkkivalo piirtyy rakeisena, koska pieneen pisteeseen osuu liian harva säde. koko(t) = kuinka moninkertaisena se näkyy; kirkkaus laskee samassa suhteessa, joten linssin läpi tulee yhtä paljon valoa."""
+        x, z = OVI_L / 2 + .375, 1.245 + .052
+
+        def f(t, i):
+            k = float(koko(t))
+            self.led.scale, self.led.location = (k, 1, k), (x * (1 - k), 0, z * (1 - k))
+            n = self.m_led.node_tree.nodes["teho"].outputs[0]
+            n.default_value /= k * k
+        self.o.joka(f)
 
     def _ruuvi(self, x, y, z, r, mat):
         q = PY.sorvi("ruuvi", [(.0001, -r * .55), (r * .7, -r * .45), (r, 0), (r, r * .5)], mat, 16)

@@ -1350,7 +1350,7 @@ def y21(o):
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .15 + .25 * S_(t, las, las + 1.5)})
     HU.Huuru(o, h, vali=2.6, voima=1.1)
     aamuvalo(o, h, 380, 90)
-    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lasku=las, suunta_loppu=-.5, liukuu=lambda t: 1.0 if t < las - 1.2 else 0.0, paa=lambda t: (-.9 * S_(t, las + .7, las + 1.4), .1, 0.0)), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
+    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lasku=las, suunta_loppu=-.5, liukuu=lambda t: 1.0 if t < las - 1.2 else 0.0, paa=lambda t: (-.9 * S_(t, las + .7, las + 1.4), .1, 0.0)), jalkavali=.014)
     o.kamera(lambda t, i: (np.array([pp[0] - 3.7, pp[1] - 5.1 + .5 * S_(t, o.t0, o.t1), 1.42]), np.array([pp[0] - .75, pp[1] + 2.0, 2.05]), 30), None, keinu=.3)
 
 
@@ -1377,7 +1377,7 @@ def y22(o):
     HU.Huuru(o, h, vali=2.8, voima=1.0)
     aamuvalo(o, h, 300, 110)
     f = kohti_miesta(h, o, type("P", (), dict(merkin_paa=pp))(), suunta=-.9)
-    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.9, paa=lambda t: tuple(np.array([f(o.t0 + 1)[0], f(o.t0 + 1)[1], .62 * S_(t, k2, k2 + .5)]) * (1 - S_(t, lah - .5, lah)))), kiilto=tuple(np.array([AUR[0] * 40, AUR[1] * 40, 8])))
+    PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.9, paa=lambda t: tuple(np.array([f(o.t0 + 1)[0], f(o.t0 + 1)[1], .62 * S_(t, k2, k2 + .5)]) * (1 - S_(t, lah - .5, lah)))), jalkavali=.014)      # aurinko on pöllön takana: silmään ei synny kiiltoa, joka näytti reiältä päässä
     c = np.array([pp[0] - .52, pp[1] - .05, 1.98])
     o.kamera(lambda t, i: (c + np.array([-.55, -3.55 + .15 * S_(t, o.t0, o.t1), -.42]), c + np.array([.10 + .5 * S_(t, lah + .2, lah + 2.0), 0, .0]), 31), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 

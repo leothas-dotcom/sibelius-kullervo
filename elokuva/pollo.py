@@ -272,8 +272,8 @@ def _paan_pinta(d):
 
 class Pollo:
     """Lapinpöllö. tila(t) -> dict(paikka, suunta, nousu, kallistus, levitys, isku, laajuus, paa, silma[, jalat, pyrsto]). hohto = pimeässä hehkuvat silmät (0 = pois). kiilto = valonlähteen paikka (piste tai fn(t)), joka heijastuu silmistä."""
-    def __init__(self, o, tila, nimi="Pollo", siemen=7, hohto=0.0, koko=1.0, tiheys=1.0, kiilto=None, kiillon_voima=22.0):
-        self.kiilto, self.kv = kiilto, kiillon_voima
+    def __init__(self, o, tila, nimi="Pollo", siemen=7, hohto=0.0, koko=1.0, tiheys=1.0, kiilto=None, kiillon_voima=22.0, jalkavali=.030):
+        self.kiilto, self.kv, self.jv = kiilto, kiillon_voima, jalkavali                  # jalkaväli: tolpan päässä jalat ovat lähellä toisiaan
         self.o, self.tila, self.koko, self.r = o, tila, koko, np.random.default_rng(siemen)
         self.j = _Joukko()
         self._keho(tiheys); self._paa(tiheys); self._siivet(); self._pyrsto(); self._jalat()
@@ -525,9 +525,9 @@ class Pollo:
         r, J_ = self.r, self.j
         self.kynnet = []
         for si in (-1, 1):
-            keski = np.array([si * .030, 0.0, 0.0])
+            keski = np.array([si * self.jv, 0.0, 0.0])
             z = np.linspace(.012, .115, 10)
-            self._putki("jalka", np.stack([np.full(10, keski[0]) + si * .012 * (z / .115), np.zeros(10) - .10 * (z - .012), z], 1), np.interp(z, [.012, .05, .115], [.0125, .017, .034]), (.36, .33, .295))
+            self._putki("jalka", np.stack([np.full(10, keski[0]) + si * (.042 - self.jv) * (z / .115), np.zeros(10) - .10 * (z - .012), z], 1), np.interp(z, [.012, .05, .115], [.0125, .017, .034]), (.36, .33, .295))
             for a, L in ((-.42, .036), (.10, .040), (.62, .034), (math.pi - .25, .026)):
                 a = a * si if abs(a) < 1 else a
                 v = np.linspace(0, 1, 7)
@@ -545,7 +545,7 @@ class Pollo:
             n = 420
             zz, kk = r.uniform(.010, .112, n), r.uniform(0, 6.28, n)
             Nn = np.stack([np.cos(kk), np.sin(kk), np.zeros(n)], 1)
-            P = np.stack([keski[0] + si * .012 * zz / .115, -.10 * (zz - .012), zz], 1) + Nn * np.interp(zz, [.012, .05, .115], [.0115, .016, .033])[:, None]
+            P = np.stack([keski[0] + si * (.042 - self.jv) * zz / .115, -.10 * (zz - .012), zz], 1) + Nn * np.interp(zz, [.012, .05, .115], [.0115, .016, .033])[:, None]
             J_.kortit("jalka", P, np.tile([0, 0, -1.0], (n, 1)) + r.normal(0, .12, (n, 3)), Nn, np.interp(zz, [0, .11], [.017, .036]), .0060, r, np.array([.42, .385, .345]), 4, 3, nosto=.24, fr=.75, ra=.45, tih=800.0)
 
     def _putki(self, ryhma, P, sade, vari, sivuja=10):
