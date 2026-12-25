@@ -52,7 +52,7 @@ class Mittari {
   loppu() { this.pane(new Float32Array(this.B)); return { voima: this.voima.ulos(), sointi: this.sointi.ulos(), savel: this.savel.ulos(), nk: this.kaistat.length, ns: this.fb.length, np: this.sk.length }; }
 }
 if (typeof module !== 'undefined') module.exports = { Mittari };
-// Äänitiedostosta: node analysis/mittari.js build/<levytys>/soundtrack.wav build/<levytys>/mitat   (selaimessa sama luokka mittaa soiton aikana)
+// Äänitiedostosta: node analysis/mittari.cjs build/<levytys>/soundtrack.wav build/<levytys>/mitat   (selaimessa sama luokka mittaa soiton aikana)
 if (typeof require !== 'undefined' && require.main === module) {
   const fs = require('fs'), [, , src, ulos] = process.argv, m = new Mittari();
   const b = require('child_process').spawnSync('ffmpeg', ['-v', 'error', '-i', src, '-ac', '2', '-ar', '48000', '-f', 'f32le', '-'], { maxBuffer: 2 ** 31 - 1 }).stdout;

@@ -1,6 +1,6 @@
 r"""Kuunteluoppaan ajat levytyksestä toiseen: .venv\Scripts\python.exe analysis\siirra.py kullervo1 berglund1970 "Berglund / Bournemouth SO 1970" berglund1985
 
-Lukee   build/<levytys>/mitat.{voima,sointi,savel,json} (analysis/mittari.js: vain mittauslukuja, ei ääntä) sekä annotations/ajat_ ja iskut_<vanha>.json
+Lukee   build/<levytys>/mitat.{voima,sointi,savel,json} (analysis/mittari.cjs: vain mittauslukuja, ei ääntä) sekä annotations/ajat_ ja iskut_<vanha>.json
 Kirjoittaa annotations/ajat_<uusi>.json (samat ankkurit, tahdit ja alukkeet) ja iskut_<uusi>.json. Kolmas sana on levytyksen koko nimi, neljäs tukilevytys.
 1) Karkea kohdistus: puolisävelten voima 5 kertaa sekunnissa (dynaaminen ohjelmointi).  2) Tarkka: 40 kertaa sekunnissa karkean polun ympärillä, sävelet ja alukkeet.
 3) Tukilevytyksen kautta sama uudestaan: keskiarvo on tarkempi ja ero kertoo epävarmuuden.  4) Puolinuotit tarttuvat uuden levytyksen omiin alukkeisiin (iskut.py)."""
