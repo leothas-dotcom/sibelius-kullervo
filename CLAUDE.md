@@ -20,6 +20,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 | Mitä musiikissa tapahtuu | `docs/kuunteluopas.md` |
 | Milloin se tapahtuu tässä levytyksessä | `annotations/ajat_kullervo1.json` (tahtikartta loppuu tahtiin 376; koodassa käytetään sekunteja) |
 | Polkaisujen ja iskujen ajat (generoitu, `analysis/iskut.py`) | `annotations/iskut_kullervo1.json`. **Koodiin ei kirjoiteta yhtään aikaa:** kohdat haetaan nimellä (`T("torvi")`, `tahti(22.5)`, `isku(19, 20)`, `irrotus("fermaatti")` = hetki, jolloin orkesteri päästää irti), jotta levytyksen voi vaihtaa |
+| **Levytykset:** `kullervo1` = Spano / Atlanta 2006 (nykyinen elokuva), `berglund1970` = Bournemouth, `berglund1985` = Helsingin kaupunginorkesteri | `annotations/ajat_`, `iskut_<levytys>.json`. Uusi levytys: `analysis/mittari.js` mittaa äänestä luvut, `analysis/siirra.py` siirtää tahdit ja ankkurit (kentässä `epavarmat` korvalla tarkistettavat). Elokuvan koodi lukee vielä kiinteästi nimeä `kullervo1` |
 | Nikon sanat sanatarkasti | `docs/tuotanto.md` (loki) |
 | Kuka Kullervo on | `docs/tutkimus/sakeet.md`, `hahmot.md` |
 | Vanhat versiot (ei käytössä) | `visual/`, `render/`, `docs/hylatyt/`, `docs/kasikirjoitus.md`, `speksit.md`, `saannot.md`, `visuaalinen_tyyli.md`, `tietograafi.md` |

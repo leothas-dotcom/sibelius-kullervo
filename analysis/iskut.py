@@ -6,7 +6,7 @@ Kirjoittaa annotations/iskut_<levytys>.json (GENEROITU, ei muokata käsin):
   isot         [sekunti, voima 0-1]: nousu neljällä kaistalla + oppaan ankkuri + cue-listan aksentti
   syke         bassojen tasainen näppäys H:lla (`syke`): jokaisen lyönnin sekunti, seurattu 123 Hz:n nousuista
   irrotukset   ankkuri -> sekunti, jolla orkesteri irrottaa ennen katkoa (yli 1 kHz putoaa): kuva leikkaa tähän eikä tahtiviivaan
-  kutsut       patarummun kutsu (`patarumpukutsu`): [kolmen lyönnin sekunnit] kerta kerralta
+  kutsut       patarummun kutsu (`patarumpukutsu`): [kolmen nopean lyönnin sekunnit] kerta kerralta, viimeinen on läpimurto
 Kuva lukee vain tätä: yhtään iskun aikaa ei kirjoiteta kohtauskoodiin. Uusi levytys: uusi ajat_<levytys>.json (ankkurit ja tahdit siirretään siihen), sitten tämä komento."""
 import json
 import sys
@@ -106,16 +106,49 @@ def ketju(t, pist, alku, vali, sallittu, loppu):
     return [round(float(t[q]), 3) for q in [i0, *out[::-1]]]
 
 
+def ketju_n(p, a, b, n, vali, sallittu, alkuvara=1.2):
+    """Tasan n hetkeä ajalla a..b, väli vali ± sallittu, pisteet p joka 5 ms (dynaaminen ohjelmointi)."""
+    i0, i1 = max(0, int(a * FS)), min(len(p), int(b * FS)); s = p[i0:i1]
+    S, E = np.full((n, len(s)), -1e9), np.zeros((n, len(s)), int)
+    S[0, :int(alkuvara * FS)] = s[:int(alkuvara * FS)]
+    v = np.arange(int((vali - sallittu) * FS), int((vali + sallittu) * FS) + 1); sakko = .6 * ((v / FS - vali) / sallittu) ** 2
+    for q in range(1, n):
+        for j in range(v[0], len(s)):
+            m = int((v <= j).sum()); c = S[q - 1, j - v[:m]] - sakko[:m]; k = int(c.argmax())
+            S[q, j], E[q, j] = c[k] + s[j], j - v[k]
+    j = int(S[-1].argmax()); ulos = [j]
+    for q in range(n - 1, 0, -1):
+        j = E[q, j]; ulos.append(j)
+    return [(i0 + j) / FS for j in ulos[::-1]]
+
+
+def kutsut(x, a, b, n=16):
+    """Patarummun kutsu on kolme nopeaa lyöntiä yhden iskun aikana (trioli, noin 0,25 s:n välein), n kertaa kahden tahdin välein; viimeinen on läpimurto (b).
+    x = H-patarummun osaäänten 187-234 Hz voima 5 ms:n välein. Vanha haku tunsi vain 0,46-0,60 s:n välit ja osui siksi väärään (Niko kuuli sen 25.12.)."""
+    e = gaussian_filter1d(x, 1.6); d = np.zeros_like(e); d[3:-3] = np.clip(e[6:] - e[:-6], 0, None)
+    c, i = np.r_[0, np.cumsum(e)], np.arange(len(e))
+    ka = lambda p, q: (c[np.clip(i + q, 0, len(e))] - c[np.clip(i + p, 0, len(e))]) / (q - p)
+    G = np.arange(42, 66); hu = lambda k: np.maximum.reduce([np.interp(i + k + o, i, d) for o in (-2, 0, 2)])
+    T = np.stack([hu(0) * 1.2 + hu(g) + hu(2 * g) for g in G]); k = T.argmax(0)
+    p = 1.6 * T.max(0) + np.clip(ka(4, 130) - ka(-70, -8), 0, None) + .5 * np.clip(ka(4, 130) - ka(190, 300), 0, None)
+    vali = (b - a) / (n - 1)
+    return [[round(t + q * float(G[k[int(t * FS)]]) / FS, 3) for q in range(3)] for t in ketju_n(p, a - .45, b + .6, n, vali, .14 * vali, .9)]
+
+
+def kutsukaista(y, sr):
+    W, H = 2048, sr // FS
+    y = np.pad(y, (W // 2, W)); n = (len(y) - W) // H; w = np.hanning(W + 1)[:-1]; ulos = np.empty(n)
+    f = np.fft.rfftfreq(W, 1 / sr); s = (f > 176) & (f < 246)
+    for k in range(0, n, 4000):
+        j = np.arange(k, min(n, k + 4000))
+        ulos[j] = np.log1p(200 * np.abs(np.fft.rfft(y[j[:, None] * H + np.arange(W)] * w, axis=1)[:, s]) / (W / 2)).mean(1)
+    return ulos
+
+
 def syke_ja_kutsut(y, sr, A):
     a, b = A["syke"]["t"], A["syke"]["loppu"]
     t, d = matala(y, sr, a, b)
-    syke = ketju(t, d, a, .755, .055, b - .3)
-    a, b = A["patarumpukutsu"]["t"], A["lapimurto"]["t"]
-    t, d = matala(y, sr, a, b + 1)
-    paras = max(((g, d + np.roll(d, -int(g * FS)) + np.roll(d, -int(2 * g * FS))) for g in np.arange(.46, .60, .01)), key=lambda q: np.sort(q[1])[-400:].mean())
-    g, p = paras
-    alku = float(t[(np.abs(t - a) < .35) * p == ((np.abs(t - a) < .35) * p).max()][0])
-    return syke, [[round(q + k * float(g), 3) for k in range(3)] for q in ketju(t, p, alku, 3.17, .22, b - .2)]
+    return ketju(t, d, a, .755, .055, b - .3), kutsut(kutsukaista(y, sr), A["patarumpukutsu"]["t"], A["lapimurto"]["t"])
 
 
 def irrotukset(y, sr, A):
