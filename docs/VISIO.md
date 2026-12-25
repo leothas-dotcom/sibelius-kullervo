@@ -200,7 +200,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 **Järjestys:** aalto 2 ja sauma ennen sitä → aalto 3 → aalto 4 (käyttää alun paikkoja) → aalto 5 uudella valolla ja lopulla → saumat 3 ja 4 → koko elokuva täydessä koossa.
 
-**Tila 24.12. yöllä:** kaikki otokset on koodattu alusta loppuun (`alku`, `metsa`, `tuisku`, `paluu`, `demo`, `loppu`). Aalto 2 on käynyt läpi mittarin ja katsojan ja renderöityy isona. Aallot 3, 4 ja loppu on katsottu vasta pieninä pysäytyskuvina, vanhalla ilmeellä: seuraavaksi niille uusi ilme (yötaivas, usva), karkea video, mittari ja katsoja. Alku ja kooda kehitetään samassa filmissä.
+**Tila 25.12. klo 12:** lopullinen elokuva on valmis, koko 12:54 (`katsottavaa/Kullervo_koko_elokuva_lopullinen.mp4`, 1920x960, ja sama Google Drivessa). Nikon korjaukset tehdään otos kerrallaan: vika koodiin, otoksen ruudut `*_hd`-kansiosta syrjään, rivi jonoon, `filmi.py`, `koko.py`. Seuraava iso askel on Nikon oman orkesterin levytys: ajat luetaan silloin uudesta äänitteestä, ja koodista etsitään ensin loput vakioajat.
 
 ## Kiitokset videon kuvaukseen
 Liikedata: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Keho, iho, housut ja kengät: MakeHuman (CC0). Neule: Mindfront (CC BY, MakeHuman Community). Poro: "Low Poly: Reindeer - Anim Test", best3deu (CC BY 4.0, Sketchfab); sen liike: Quaternius, Ultimate Animated Animals (CC0). Puut, kivet, pinnat ja taivaat (Belfast Sunset, Wasteland Clouds, Qwantani Moon Noon): Poly Haven (CC0). Maasto (Koli ja Saana): Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0).

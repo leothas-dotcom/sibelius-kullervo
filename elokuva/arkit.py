@@ -1,4 +1,6 @@
-"""arkit.py kansio [t0 t1 väli]: koko elokuva arkkeina (30 kuvaa arkilla, aika jokaisen kulmassa) samoista ruuduista kuin koko.py. Kriitikoille ja omaan katseluun."""
+"""arkit.py kansio [t0 t1 väli]: koko elokuva arkkeina (30 kuvaa arkilla, aika jokaisen kulmassa) samoista ruuduista kuin koko.py. Kriitikoille ja omaan katseluun.
+ISO=1: 16 isompaa kuvaa arkilla. Viimeinen läpikäynti ennen lopullista tehdään näillä 1,5 s välein: pienistä ei näe tynkäkättä eikä kattoon jäänyttä kiekkoa."""
+import os
 import sys
 from pathlib import Path
 
@@ -12,7 +14,8 @@ import koko  # noqa: E402
 
 ulos, t0, t1, vali = Path(A[0]), float(A[1]) if len(A) > 1 else 0.0, float(A[2]) if len(A) > 2 else koko.aanen_kesto(), float(A[3]) if len(A) > 3 else 1.0
 ulos.mkdir(parents=True, exist_ok=True)
-J, w, h, sar, riv = koko.janat(), 384, 192, 5, 6
+J = koko.janat()
+w, h, sar, riv = (640, 320, 4, 4) if os.environ.get("ISO") else (384, 192, 5, 6)
 hetket = np.arange(t0, t1, vali)
 for a in range(0, len(hetket), sar * riv):
     K = np.zeros((h * riv, w * sar, 3), np.uint8)
