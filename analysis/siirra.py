@@ -1,9 +1,9 @@
 r"""Kuunteluoppaan ajat levytyksestä toiseen: .venv\Scripts\python.exe analysis\siirra.py kullervo1 berglund1970 "Berglund / Bournemouth SO 1970" berglund1985
 
-Lukee   build/<levytys>/mitat.{voima,sointi,savel,json} (analysis/mittari.cjs: vain mittauslukuja, ei ääntä) sekä annotations/ajat_ ja iskut_<vanha>.json
+Lukee   build/<levytys>/mitat.{voima,sointi,savel,json} (analysis/mittari.cjs: vain mittauslukuja, ei ääntä) sekä annotations/ajat_ ja iskut_<vanha>.json; jos on, tarkistetut_<uusi>.json (silmällä varmistetut hetket)
 Kirjoittaa annotations/ajat_<uusi>.json (samat ankkurit, tahdit ja alukkeet) ja iskut_<uusi>.json. Kolmas sana on levytyksen koko nimi, neljäs tukilevytys.
 1) Karkea kohdistus: puolisävelten voima 5 kertaa sekunnissa (dynaaminen ohjelmointi).  2) Tarkka: 40 kertaa sekunnissa karkean polun ympärillä, sävelet ja alukkeet.
-3) Tukilevytyksen kautta sama uudestaan: keskiarvo on tarkempi ja ero kertoo epävarmuuden.  4) Puolinuotit tarttuvat uuden levytyksen omiin alukkeisiin (iskut.py)."""
+3) Tahti kerrallaan: tahdin sävelet etsitään uudesta kahta reittiä (suoraan ja tukilevytyksen kautta), tempo ei saa nykiä; reittien ero kertoo epävarmuuden.  4) Puolinuotit tarttuvat uuden levytyksen omiin alukkeisiin (iskut.py)."""
 import json
 import sys
 from pathlib import Path
@@ -91,24 +91,103 @@ def polku(a, b):
     return t, gaussian_filter1d(np.interp(t, u, y), 5)                                                 # 125 ms:n tasoitus
 
 
+def savelet(m):
+    """Sävelkuva 5 ms:n välein: sointiväri ja yleisvoima pois, vain mitkä sävelet soivat."""
+    S = m["savel"] - np.percentile(m["savel"], 20, axis=0)[None]
+    x = np.clip(S - (np.percentile(S, 99.5) - 45), 0, None) / 45
+    x = gaussian_filter1d(np.clip(x - uniform_filter1d(x, 9, 1) * .8, 0, None), 1.0, axis=0)
+    return np.ascontiguousarray(np.repeat(x, 5, 0)[:len(m["sointi"])].astype(np.float32))
+
+
+@numba.njit(parallel=True, cache=True)
+def samuus(Xa, Xb, ta, C, Q):
+    """S[k, i, j]: kuinka hyvin vanhan levytyksen tahti k vastaa uuden levytyksen väliä C[k, i] ... C[k+1, j]"""
+    K, I = C.shape
+    S = np.full((K - 1, I, I), -9.0, np.float32)
+    for k in numba.prange(K - 1):
+        A = np.zeros((Q, Xa.shape[1]), np.float32)
+        for q in range(Q):
+            A[q] = Xa[min(len(Xa) - 1, int((ta[k] + (q + .5) / Q * (ta[k + 1] - ta[k])) * 200))]
+        na = np.sqrt((A * A).sum()) + .3
+        for i in range(I):
+            for j in range(I):
+                d = C[k + 1, j] - C[k, i]
+                if not .62 < d / (ta[k + 1] - ta[k]) < 1.75:
+                    continue
+                s, n = 0.0, 0.0
+                for q in range(Q):
+                    v = max(0, min(len(Xb) - 1, int((C[k, i] + (q + .5) / Q * d) * 200)))
+                    for p in range(A.shape[1]):
+                        s += A[q, p] * Xb[v, p]; n += Xb[v, p] ** 2
+                S[k, i, j] = s / (na * (np.sqrt(n) + .3))
+    return S
+
+
+@numba.njit(cache=True)
+def ketjuta(S, ta, C, jous, lam):
+    """Paras tahtien ketju: samuus miinus tempon nykäykset (tempo verrataan vanhan levytyksen rubatoon; taukojen kohdalla jous on pieni)."""
+    K, I = C.shape
+    V, E = S[0].copy(), np.zeros((K - 1, I, I), np.int16)
+    for k in range(1, K - 1):
+        U = np.full((I, I), -1e9, np.float32)
+        for i in range(I):
+            for j in range(I):
+                if S[k, i, j] < -8:
+                    continue
+                r, b, bi = np.log((C[k + 1, j] - C[k, i]) / (ta[k + 1] - ta[k])), -1e9, 0
+                for h in range(I):
+                    if V[h, i] < -1e8 or S[k - 1, h, i] < -8:
+                        continue
+                    q = np.log((C[k, i] - C[k - 1, h]) / (ta[k] - ta[k - 1])); v = V[h, i] - lam * jous[k] * min((r - q) ** 2 / .0036, 30.0)
+                    if v > b:
+                        b, bi = v, h
+                U[i, j] = b + S[k, i, j]; E[k, i, j] = bi
+        V = U
+    f = int(V.argmax()); i, j = f // I, f % I
+    o = [j, i]
+    for k in range(K - 2, 0, -1):
+        h = E[k, i, j]; o.append(h); i, j = h, i
+    return o[::-1]
+
+
+TAUOT = ("pysahdys_1", "pysahdys_2", "valike_katko", "fermaatti", "katko", "suuri_tauko", "tauko_1", "tauko_2", "tauko_3", "kooda", "syke", "sointu_1", "sointu_2", "sointu_3", "loppukuvio", "viimeinen", "muisto_huilu", "F_duuri")
+
+
 class Siirto:
-    """s(t) = sama musiikin kohta uudessa levytyksessä. Kolmas levytys (tuki) antaa toisen reitin: niiden keskiarvo on tarkempi, ja ero kertoo, missä kohdistus on epävarma."""
-    def __init__(self, vanha, uusi, tuki=None):
-        self.a, self.b, self.P, self.tuki = mitat(vanha), mitat(uusi), {}, tuki
-        for p, q in [(vanha, uusi)] + ([(vanha, tuki), (tuki, uusi)] if tuki else []):
+    """s(t) = sama musiikin kohta uudessa levytyksessä. Yksikkö on tahti: sen sävelet etsitään uudesta niin, että tempo elää uskottavasti.
+    Kolmas levytys (tuki) antaa toisen riippumattoman reitin: ero kertoo, missä kohdistus on epävarma, ja lopullinen haku käyttää molempia malleina."""
+    def __init__(self, vanha, uusi, tuki):
+        self.b = mitat(uusi)
+        a = json.load(open(J / "annotations" / f"ajat_{vanha}.json", encoding="utf8"))
+        T = [a["tahdit"][k] for k in sorted(a["tahdit"], key=int)]
+        for t in sorted({v["t"] for v in a["ajat"].values() if v["t"] > T[-1] + .7}):                  # tahtikartan jälkeen ankkurien välit jaetaan tahdin mittaisiin paloihin
+            if t - T[-1] >= .75:
+                p, m = T[-1], max(1, round((t - T[-1]) / 1.45)); T += [p + (t - p) * q / m for q in range(1, m + 1)]
+        self.T = T = np.array(T)
+        jous = np.array([.12 if min(abs(t - a["ajat"][k]["t"]) for k in TAUOT if k in a["ajat"]) < 2.2 else 1.0 for t in T])
+        P = {}
+        for p, q in ((vanha, uusi), (vanha, tuki), (tuki, uusi)):
             f = J / "build" / q / f"polku_{p}.npy"
             if not f.exists() or f.stat().st_mtime < max((J / "build" / n / "mitat.json").stat().st_mtime for n in (p, q)):
                 np.save(f, np.stack(polku(mitat(p), mitat(q))))
-            self.P[p, q] = np.load(f)
-        self.n = vanha, uusi
+            P[p, q] = np.load(f)
+        X = {n: savelet(mitat(n)) for n in (vanha, uusi, tuki)}
+
+        def hae(mallit, arvio, var, dt, Q):
+            C = np.maximum(arvio[:, None] + np.arange(-var, var + 1e-6, dt)[None], 0.0) + np.arange(int(2 * var / dt + 1.5))[None] * 1e-6
+            S = sum(samuus(X[n], X[u], ta, C, Q) for n, ta, u in mallit) / len(mallit)
+            return C[np.arange(len(T)), ketjuta(S.astype(np.float32), T, C, jous, .1)]
+        st = np.interp(T, *P[vanha, tuki]); su = .6 * np.interp(T, *P[vanha, uusi]) + .4 * np.interp(st, *P[tuki, uusi])
+        yt = hae([(vanha, T, tuki)], st, .6, .02, 12)
+        y1, y2 = hae([(vanha, T, uusi)], su, .6, .02, 12), hae([(tuki, yt, uusi)], su, .6, .02, 12)
+        self.ero = np.abs(y1 - y2)
+        self.y = hae([(vanha, T, uusi), (tuki, yt, uusi)], (y1 + y2) / 2, max(.12, min(.3, float(np.percentile(self.ero, 95)))), .01, 24)
 
     def __call__(self, t):
         """-> (ajat uudessa, epävarmuus s)"""
-        v, u = self.n; suora = np.interp(t, *self.P[v, u])
-        if not self.tuki:
-            return suora, np.zeros(np.shape(t))
-        kierto = np.interp(np.interp(t, *self.P[v, self.tuki]), *self.P[self.tuki, u])
-        return .6 * suora + .4 * kierto, np.abs(suora - kierto)
+        k = np.clip(np.searchsorted(self.T, t, side="right") - 1, 0, len(self.T) - 2)
+        r = (self.y[k + 1] - self.y[k]) / (self.T[k + 1] - self.T[k])                                 # reunojen yli jatketaan viimeisellä tempolla
+        return self.y[k] + (np.asarray(t) - self.T[k]) * r, np.interp(t, self.T, self.ero)
 
 
 def iskut_mitoista(n, m):
@@ -149,14 +228,21 @@ def iskut_mitoista(n, m):
     return I
 
 
-def main(vanha, uusi, nimi, tuki=None):
+def main(vanha, uusi, nimi, tuki):
     lue = lambda f: json.load(open(J / "annotations" / f"{f}_{vanha}.json", encoding="utf8"))
     s, a, i = Siirto(vanha, uusi, tuki), lue("ajat"), lue("iskut")
     A, ajat, epa = a["ajat"], {}, []
+    f = J / "annotations" / f"tarkistetut_{uusi}.json"
+    V = json.load(open(f, encoding="utf8")) if f.exists() else {"ajat": {}, "alukkeet": {}, "loput": {}}
+    if V["ajat"]:                                                                                  # tarkistettu hetki taivuttaa tahteja ympärillään, vaikutus loppuu 2,8 sekunnissa
+        t = np.array(sorted({A[k]["t"]: y for k, y in V["ajat"].items()}.items())); x, r = t[:, 0], t[:, 1] - s(t[:, 0])[0]
+        n = [q for q in np.r_[x - 2.8, x + 2.8] if np.abs(x - q).min() > 2.79]; j = np.argsort(np.r_[x, n]); s.y = s.y + np.interp(s.T, np.r_[x, n][j], np.r_[r, np.zeros(len(n))][j])
     I = iskut_mitoista(uusi, s.b)
     # tahdit ensin: puolinuotit tarttuvat uuden levytyksen omiin alukkeisiin, ja ankkuri, joka on tahdin alussa, seuraa niitä
     ta = np.array(sorted(a["tahdit"].values())); nt = s(ta)[0]
     puoli = np.sort(np.r_[ta, (ta[1:] + ta[:-1]) / 2]); g = s(puoli)[0]
+    tark = I.tarkenna
+    I.tarkenna = lambda q, vuo: (lambda o: np.where(np.abs(o) <= .10, o, 0))(tark(q, vuo))              # kohdistus on jo ruudun tarkka: yli 0,1 s:n siirto olisi naapuriääni
     o = I.tarkenna(g, I.spektrivuo()); uusi_p = g + np.where(np.abs(o) >= .04, o, 0)
 
     def hetki(t):
@@ -168,10 +254,16 @@ def main(vanha, uusi, nimi, tuki=None):
             q["loppu"] = round(max(hetki(v["loppu"]), q["t"] + .05), 2)
         if "alukkeet" in v:
             q["alukkeet"] = [round(hetki(t), 2) for t in v["alukkeet"]]
+        if k in V["ajat"]:
+            q["t"] = V["ajat"][k]
+        if k in V["alukkeet"]:
+            q["alukkeet"] = V["alukkeet"][k]
+        if "loppu" in q:
+            q["loppu"] = V["loput"].get(k, max(q["loppu"], round(q["t"] + .05, 2)))
         ajat[k] = q
-        if s(v["t"])[1] > .15:
+        if s(v["t"])[1] > .10 and k not in V["ajat"]:
             epa.append(k)
-    ulos = {"levytys": uusi, "nimi": nimi, "huom": f"GENEROITU (analysis/siirra.py {vanha} {uusi}): kuunteluoppaan ankkurit ja tahdit siirretty soinnin perusteella. Mitattu soitosta, ei äänitiedostosta: aika 0 = levyn ensimmäinen ääni. epavarmat = kaksi reittiä eroaa yli 0,15 s, tarkista korvalla.",
+    ulos = {"levytys": uusi, "nimi": nimi, "huom": f"GENEROITU (analysis/siirra.py {vanha} {uusi}): kuunteluoppaan ankkurit ja tahdit siirretty soinnin perusteella. Mitattu soitosta, ei äänitiedostosta: aika 0 = levyn ensimmäinen ääni. epavarmat = kaksi reittiä eroaa yli 0,10 s, tarkista korvalla.",
             "epavarmat": epa, "tahdit": {k: round(float(q), 2) for k, q in zip(sorted(a["tahdit"], key=int), nt)}}
     rivit = ",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}" for k, v in ajat.items())
     (J / "annotations" / f"ajat_{uusi}.json").write_text(json.dumps(ulos, ensure_ascii=False)[:-1].replace('"epavarmat"', '\n"epavarmat"').replace('"tahdit"', '\n"tahdit"') + ',\n"ajat": {\n' + rivit + "\n}}\n", encoding="utf8")
