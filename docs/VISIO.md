@@ -212,7 +212,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 **Suomalais-ugrilaisuus, kolme asiaa, ei enempää, ei selitetä:** 1) *Itkijän keinunta*: Sibelius kuuli Larin Parasken itkuvirret kesällä 1891 juuri ennen Kullervoa; hän keinuu Dis–D:llä niin kuin itkuvirren laulaja. 2) *Taivas*: tähdet triangelilla piirtävät Linnunradan, lintujen tien; koodan revontuli syttyy matalana juoksevana kipinävanana lumen rajasta niin kuin tulikettu, ja vasta siitä se täyttää taivaan. 3) *Koti*: karjalainen vuorilauta auringonpyörineen ovenpielessä ja punakirjottu käspaikka oviaukossa; alkukesällä ehjinä ja liikkeessä, talvella rikki ja poissa.
 
-**Uudet ja muuttuvat otokset (aika musiikissa, 1970)**
+**Uudet ja muuttuvat otokset (ajat 1970-levyllä; 1985:llä 10–70 s aikaisemmin, `elokuva/listaa.py` tulostaa voimassa olevat)**
 | Aika | Otos | Mitä |
 |---|---|---|
 | 3:47–3:53 | m20 → y02 | sutiminen jää, ketju pois. Nikottelun viimeinen purskaus sammuttaa kuvan mustaan, huilulla pysäkin lamppu syttyy pimeästä |

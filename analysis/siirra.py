@@ -179,6 +179,10 @@ class Siirto:
             return C[np.arange(len(T)), ketjuta(S.astype(np.float32), T, C, jous, .1)]
         st = np.interp(T, *P[vanha, tuki]); su = .6 * np.interp(T, *P[vanha, uusi]) + .4 * np.interp(st, *P[tuki, uusi])
         yt = hae([(vanha, T, tuki)], st, .6, .02, 12)
+        if (J / "annotations" / f"tarkistetut_{tuki}.json").exists():                               # tuen hetket on jo varmistettu silmällä: käytetään niitä
+            b = json.load(open(J / "annotations" / f"ajat_{tuki}.json", encoding="utf8"))
+            q = np.array(sorted({**{a["tahdit"][k]: b["tahdit"][k] for k in a["tahdit"]}, **{v["t"]: b["ajat"][k]["t"] for k, v in a["ajat"].items()}}.items()))
+            yt = np.interp(T, q[:, 0], np.maximum.accumulate(q[:, 1]))
         y1, y2 = hae([(vanha, T, uusi)], su, .6, .02, 12), hae([(tuki, yt, uusi)], su, .6, .02, 12)
         self.ero = np.abs(y1 - y2)
         self.y = hae([(vanha, T, uusi), (tuki, yt, uusi)], (y1 + y2) / 2, max(.12, min(.3, float(np.percentile(self.ero, 95)))), .01, 24)
