@@ -48,6 +48,14 @@ class Soitto:
         """Fraasin kaari 0-1 hetkellä t; t saa olla kuva, jossa jokaisella pisteellä on oma viiveensä."""
         return np.interp(t, np.arange(len(self.k)) / 50, self.k)
 
+    def veto(self, t, D):
+        """Jousen veto: jokaisen kaaren alussa valon rintama lähtee rannasta täsmälleen vedon hetkellä ja juoksee railoja ulapalle; kaaren huipulla se on keskellä järveä. D = log-etäisyys iskukohdasta."""
+        r = np.zeros_like(D)
+        for a, h, b, w in KAARET:
+            if a - .03 < t < b + 1.5:
+                r += w * _t(t, a - .03, a + .09) * (1 - _t(t, b, b + 1.5)) * np.exp(-((D - 2.2 * (t - a) / max(h - a, .6)) / .48) ** 2)
+        return r
+
     def vasket(self, t):
         return float(np.interp(t * 30, np.arange(len(self.vask)), self.vask))
 
@@ -105,7 +113,7 @@ def soi(im, ker, t, S, nimi):
         P, Q = (cv2.GaussianBlur(q, (0, 0), 2.5 * w / 1920) for q in (R, G))
         matka = 260 * Q / np.maximum(P, 1e-4)                                                                  # metrejä iskukohdasta (valokerros.MATKA)
         viive = 1.15 * (np.log1p(matka / 8) - 1.1) + 1.0 * (np.arange(w, dtype=np.float32) / w - .5)            # harja kulkee rannalta ulapalle ja ajosuuntaan; kuvan keskellä se on fraasin huipulla
-        K = S.kaari(t - viive).astype(np.float32)
+        K = (.55 * S.kaari(t - viive) + .85 * S.veto(t, np.log1p(matka / 8))).astype(np.float32)
         kulta = np.zeros_like(R)
         syaani = .14 + 2.7 * K ** 1.4 + .9 * l
         laituri = nimi in ("a02", "a02b") and t < PUOLET[18]                                                   # laiturilla torvi soi yksin: uusi railo on sen kultaa
