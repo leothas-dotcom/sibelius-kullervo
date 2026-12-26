@@ -720,9 +720,12 @@ def _lahto():
 POIS = -.34                                                                             # lähtösuunta: kameran ohi, ei sitä kohti
 
 
+LOPPUVALO = 4.55                                                                       # sekuntia viimeisen soinnun alusta kuvan loppuun: sointu soi ensimmäiset, sitten palaa vain ikkuna
+
+
 def _poispain(o):
     """Toisesta näppäyksestä hän kävelee: raskaita askelia viistosti kameran ohi ja pois talolta. Askelia on niin monta kuin aikaan mahtuu, eikä hän pysähdy ennen kuin kuva on musta."""
-    t0, t1 = T("loppu_nappays_2") + .50, T("viimeinen", True) + 1.2
+    t0, t1 = T("loppu_nappays_2") + .50, T("viimeinen") + LOPPUVALO + .4
     n = max(3, int(round((t1 - t0) / .80)))
     x, y = PIHALLA
     s, c = math.sin(POIS), math.cos(POIS)
@@ -830,7 +833,7 @@ AVAIN = ((.0130, -.0245, .004), (.978, .21), .74, (.001, -.026, .030))          
 
 
 def k11(o):
-    """Toinen näppäys: hän kävelee pois talolta viistosti kameran ohi, pää painuksissa, avain nyrkissä. Viimeisellä soinnulla ikkunaan hänen takanaan syttyy valo. Hän ei näe sitä. Kuva sammuu soinnun mukana, viimeisenä ikkuna."""
+    """Toinen näppäys: hän kävelee pois talolta viistosti kameran ohi, pää painuksissa, avain nyrkissä. Viimeisellä soinnulla ikkunaan hänen takanaan syttyy valo. Hän ei näe sitä. Yö tummuu soinnun mukana, ja hiljaisuudessa palaa enää ikkuna. Sitten sekin sammuu."""
     n2, vi, lo = T("loppu_nappays_2"), T("viimeinen"), T("viimeinen", True)
     ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.50, valotus=1.05, lumipeite=True)
     h = mies(o, 2)
@@ -855,7 +858,25 @@ def k11(o):
     hq = h.P["head"]
     o.kamera(lambda t, i: (np.array([x + .55, y - 5.9, 1.28]), np.array([x - .25, y, 1.55]), 36), 2.8, lambda t, i: hq[min(i, len(hq) - 1)] * (1 - w(t)) + np.array([2.6, 0, 2.0]) * w(t), keinu=.2)
     ko.ta.levita_led(lambda t: 1 + 3.5 * (1 - w(t)))
-    o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - 10.0 * max(0.0, min(1.0, (t - vi - .22 * (lo - vi)) / (.78 * (lo - vi)))) ** 2.6))
+    muut = [(v.data, v.data.energy) for v in o.s.objects if v.type == "LIGHT" and not any(q in v.name.lower() for q in ("kkuna", "lukko", "lukon", "led"))]      # kuu ja taivas sammuvat, ikkunan valo jää
+    nt, kerroin = o.s.world.node_tree, []
+    for q in [q for q in nt.nodes if q.type in ("BACKGROUND", "VOLUME_SCATTER", "PRINCIPLED_VOLUME")]:
+        so = q.inputs["Strength" if q.type == "BACKGROUND" else "Density"]
+        k_ = nt.nodes.new("ShaderNodeMath")
+        k_.operation, k_.inputs[0].default_value, k_.inputs[1].default_value = "MULTIPLY", so.default_value, 1.0
+        if so.is_linked:
+            nt.links.new(so.links[0].from_socket, k_.inputs[0])
+        nt.links.new(k_.outputs[0], so)
+        kerroin.append(k_.inputs[1])
+
+    def tummuu(t, i):
+        y = 1 - .985 * float(S_(t, vi + .75, lo + 1.1))
+        for v, e_ in muut:
+            v.energy = e_ * y
+        for q in kerroin:
+            q.default_value = y
+        o.s.view_settings.exposure = o.valotus - 12.0 * max(0.0, min(1.0, (t - vi - 3.1) / 1.2)) ** 2
+    o.joka(tummuu)
 
 
 LISTA = [("k01", T("kooda") - .30, k01),

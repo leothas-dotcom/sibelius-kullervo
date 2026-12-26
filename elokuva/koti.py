@@ -330,7 +330,8 @@ LISTA = [("p06", T("laulu"), p06),
          ("p11", T("nousu_kirkas"), p11),
          ("p12", T("juoksu_huipulle"), p12)]
 LISTA += kesa.LISTA + kooda.LISTA
-LOPPU = T("viimeinen") + 1.6
+LOPPUVALO = kooda.LOPPUVALO
+LOPPU = T("viimeinen") + LOPPUVALO                                                       # viimeinen sointu loppuu, mutta ikkunassa palaa valo vielä hetken hiljaisuudessa
 
 
 def otokset():
