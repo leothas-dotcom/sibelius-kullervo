@@ -299,7 +299,7 @@ def m_hius():
     v = s.vari(ma, v, s.v("MULTIPLY", v, (.45, .42, .40)))
     # valo lasketaan enimmäkseen tukan omasta pinnasta eikä jokaisen hiuksen kyljestä: hius on kaukaa kymmenesosa pikselistä, ja kylkien kiilto välkkyi ruudusta toiseen, koska kohinanpoisto arvasi sen joka kerta uudestaan
     pinta = s.m("ADD", .50, s.m("MULTIPLY", kau, .40))
-    ul = s.n("ShaderNodeVectorTransform", {"Vector": s.attr("ulos")}, "Vector", vector_type="NORMAL", convert_from="OBJECT", convert_to="WORLD")
+    ul = s.n("ShaderNodeVectorTransform", {"Vector": s.v("ADD", s.attr("ulos"), s.v("SCALE", s.attr("kal"), sk=.30))}, "Vector", vector_type="NORMAL", convert_from="OBJECT", convert_to="WORLD")
     no = s.v("NORMALIZE", s.v("ADD", s.v("SCALE", s.n("ShaderNodeNewGeometry", ulos="Normal"), sk=s.m("SUBTRACT", 1.0, pinta)), s.v("SCALE", ul, sk=pinta)))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Normal": no, "Roughness": s.m("SUBTRACT", .52, s.m("MULTIPLY", ma, .30)), "Specular IOR Level": .42, "Sheen Weight": .15})
     s.t.links.new(s.n("ShaderNodeMixShader", {0: .24, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": s.v("MULTIPLY", v, (1.1, .95, .8))})}).outputs[0], ulos.inputs[0])
@@ -353,7 +353,7 @@ def _vaista(ng, geo, esteet):
     return geo
 
 
-def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, keskus=None, esteet=()):
+def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, keskus=None, esteet=(), kal=None):
     """Käyrät luuston mukana: verkko, jossa on vain särmiä -> armature -> geometriasolmut -> käyrä."""
     n, m, _ = S.shape
     me = bpy.data.meshes.new(nimi)
@@ -389,6 +389,9 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, ke
         for nimi_, arvo in (("vap", va), ("vali", .003 + .011 * np.repeat(np.random.default_rng(3).random(n), m))):      # hiukset lepäävät olkapäällä eri korkeuksilla: muuten ne painuisivat yhdeksi pinnaksi
             at = me.attributes.new(nimi_, "FLOAT", "POINT")
             at.data.foreach_set("value", np.asarray(arvo, np.float32))
+        if kal is not None:
+            at = me.attributes.new("kal", "FLOAT_VECTOR", "POINT")
+            at.data.foreach_set("vector", np.repeat(np.asarray(kal, float) @ C.T, m, 0).astype(np.float32).ravel())
     elif tasot == 1:
         ob.vertex_groups.new(name="head").add(list(range(n * m)), 1.0, "REPLACE")
     ob.modifiers.new("Luusto", "ARMATURE").object = arm
@@ -511,7 +514,7 @@ class Ihminen:
         n = int(len(h["S"]) * hiukset)
         self.materiaalit["hius"] = m_hius()
         self.hius = _suortuvat(f"{self.nimi}_hius", h["S"][:n], (.000125 if muoto == "aikuinen" else .00017) / max(.2, hiukset) ** .5, self.materiaalit["hius"], len(TASOT), self.arm, h["sav"][:n],
-                               vap=h["vap"][:n] if "vap" in h else None, keskus=self.luut["head"]["paa"] + self.hius_kesk, esteet=[(self._este(), .55)] + [(q, 1.0) for q in self.vaatteet if q.name.endswith("neule")])
+                               vap=h["vap"][:n] if "vap" in h else None, kal=h["kal"][:n] if "kal" in h else None, keskus=self.luut["head"]["paa"] + self.hius_kesk, esteet=[(self._este(), .55)] + [(q, 1.0) for q in self.vaatteet if q.name.endswith("neule")])
         self.osat = [self.ob, self.hius, *self.vaatteet]
 
     # ----- rakennus -----

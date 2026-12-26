@@ -305,18 +305,18 @@ def _pielen_merkit():
     return _kuva("Pielen merkit", (ura, np.zeros_like(ura), np.zeros_like(ura)))
 
 
-def m_pieli():
+def m_pieli(ehja=False):
     """Vaalea kulunut lauta: maali on hioutunut pois siitä, mihin käsi on osunut, ja peittää nimen osittain. tuore = murtopinta."""
     m, s, ul = uusi("Ovenpieli")
     q = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("paikka")})
     x, z = q.outputs[0], q.outputs[2]
     kasi = s.m("ADD", s.ala(z, 1.28, 1.62), s.m("SUBTRACT", 1, s.ala(z, .30, .62)), raja=True)
-    v, ro, ko, pe = _puu(s, (.50, .48, .43), (.33, .255, .175), kulunut=.42, marka=.18, lika=.25, maalattu=kasi)
+    v, ro, ko, pe = _puu(s, (.50, .48, .43), (.33, .255, .175), kulunut=.05 if ehja else .42, marka=.05 if ehja else .18, lika=.05 if ehja else .25, maalattu=None if ehja else kasi)
     et = s.m("LESS_THAN", q.outputs[1], .003)                                                           # vain etupinta on kaiverrettu
     k = _kuvasta(s, _pielen_merkit(), x, z, PIELI_ALA)
     ura = s.m("MULTIPLY", k.outputs[0], et)
     yli = s.ala(s.kohina(s.v("MULTIPLY", s.attr("paikka"), (60, 1, 34)), 1.0, 4, .6), .44, .54)            # vanha maali on täyttänyt uran paikoin
-    ura = s.m("MULTIPLY", ura, s.m("SUBTRACT", 1, s.m("MULTIPLY", yli, .68)))
+    ura = s.m("MULTIPLY", ura, s.m("SUBTRACT", 1, s.m("MULTIPLY", yli, .0 if ehja else .68)))
     v = s.vari(s.ala(ura, .05, .55, 0, .80), v, (.050, .034, .022))                                      # vuosien lika urassa
     tu = s.attr("tuore", "Fac")
     g = s.kohina(s.v("MULTIPLY", s.attr("paikka"), (420, 420, 16)), 1.0, 5, .7)
@@ -458,12 +458,13 @@ class Puuhalkeamat:
 
 
 OVI_VARI = (.030, .066, .066)                                                          # kulunut sinivihreä
+KESAOVI = (.030, .125, .068)                                                           # sama ovi vastamaalattuna
 
 
-def _oven_aine(hk, t0):
+def _oven_aine(hk, t0, vari=OVI_VARI, kulunut=.80):
     """Oven etupinta: vanha maali, ja railot, joiden sisällä palaa sisältä tuleva kulta. Säädöt: aika, leveys, valo."""
     m, s, ul = uusi("Ovi")
-    v, ro, ko, pe = _puu(s, OVI_VARI, (.20, .155, .11), kulunut=.80, marka=.35, lika=.45)
+    v, ro, ko, pe = _puu(s, vari, (.20, .155, .11), kulunut=kulunut, marka=.35 if kulunut > .5 else .10, lika=.45 if kulunut > .5 else .08)
     if hk is not None:
         q = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("paikka")})
         ala = (-OVI_L / 2, OVI_L / 2, 0, OVI_K)
@@ -710,6 +711,125 @@ def m_jaa():
     return m
 
 
+# ---------- karjalainen vuorilauta ja käspaikka ----------
+
+VUORI_L, VUORI_VALI = .200, .460                                                       # laudan leveys ja auringonpyörien väli
+
+
+def m_vuorilauta():
+    """Vaalea lauta, johon on veistetty ja punattu auringonpyöriä: kehä, kahdeksan sädettä ja napa, pyörien välissä vinoneliö ja reunassa hammastus."""
+    H_, W_ = 920, 400
+    K, ala = np.zeros((H_, W_), np.float32), (-.1, .1, 0, VUORI_VALI)
+    a = np.linspace(0, 2 * np.pi, 49)
+    c = np.array([0, VUORI_VALI / 2])
+    ympyra = lambda r, k=c: [(*(k + r * np.array([math.cos(p), math.sin(p)])), *(k + r * np.array([math.cos(q), math.sin(q)]))) for p, q in zip(a, a[1:])]
+    _piirra(K, ala, ympyra(.072), .0085, 1, False)
+    _piirra(K, ala, ympyra(.012), .016, 1, False)
+    sat = [(p, .024, .062) for p in np.arange(8) * np.pi / 4]
+    _piirra(K, ala, [(*(c + r0 * np.array([math.cos(p), math.sin(p)])), *(c + r1 * np.array([math.cos(p), math.sin(p)]))) for p, r0, r1 in sat], .0095, 1, False)
+    for z0 in (0, VUORI_VALI):                                                         # vinoneliö pyörien välissä, sauma sen keskellä
+        q = [(0, z0 - .062), (.045, z0), (0, z0 + .062), (-.045, z0)]
+        _piirra(K, ala, [(*u, *w) for u, w in zip(q, q[1:] + q[:1])], .008, 1, False)
+        _piirra(K, ala, ympyra(.008, np.array([0, z0])), .014, 1, False)
+    for sg in (-1, 1):
+        z = np.arange(0, VUORI_VALI + .001, VUORI_VALI / 20)
+        _piirra(K, ala, [(sg * (.082 + .008 * (i % 2)), u, sg * (.082 + .008 * ((i + 1) % 2)), w) for i, (u, w) in enumerate(zip(z, z[1:]))], .0038, 1, False)
+    m, s, ul = uusi("Vuorilauta")
+    P = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("paikka")})
+    uv = s.n("ShaderNodeCombineXYZ", {"X": s.m("DIVIDE", s.m("ADD", P.outputs[0], .1), .2), "Y": s.m("DIVIDE", P.outputs[2], VUORI_VALI)})
+    k = s.n("ShaderNodeSeparateColor", {"Color": s.n("ShaderNodeTexImage", {"Vector": uv}, "Color", image=_kuva("Auringonpyorat", (K, K, K)), extension="REPEAT")}, "Red")
+    v, ro, ko, _ = _puu(s, (.63, .59, .49), (.33, .255, .175), kulunut=.10, marka=.05, lika=.06)
+    v = s.vari(s.ala(k, .25, .75), v, (.27, .026, .016))
+    s.t.links.new(s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": ro, "Specular IOR Level": .45, "Normal": s.kuoppa(s.m("SUBTRACT", s.m("MULTIPLY", ko, .4), s.m("MULTIPLY", k, 1.6)), .8, .004)}).outputs[0], ul.inputs[0])
+    return m
+
+
+def vuorilauta(sg, mat, isa, korkeus=2.30):
+    """Lauta ovenpielen ulkopuolella (sg = puoli); ulkoreuna on sahattu kaariksi."""
+    n = int(korkeus / .004)
+    z = np.linspace(0, korkeus, n)
+    ulko = VUORI_L / 2 - .022 * np.abs(np.sin(np.pi * z / (VUORI_VALI / 5))) ** .6 * 1.0
+    x0, y0, y1 = PIELI_X + PIELI_L / 2 + VUORI_L / 2 + .003, -.076, -.044
+    V = np.stack([np.stack([x, np.full(n, y), z], 1) for x, y in ((np.full(n, -VUORI_L / 2), y0), (ulko, y0), (ulko, y1), (np.full(n, -VUORI_L / 2), y1))], 1)      # (n, 4, 3)
+    i, j = np.arange(n - 1)[:, None] * 4 + np.arange(4), np.arange(n - 1)[:, None] * 4 + (np.arange(4) + 1) % 4
+    F = np.concatenate([np.stack([i, j, j + 4, i + 4], -1).reshape(-1, 4), [[3, 2, 1, 0]], np.arange(4)[None] + (n - 1) * 4])
+    P = V.reshape(-1, 3)
+    W = P * [sg, 1, 1]
+    ob = Q.verkko("vuorilauta", W + [sg * x0, 0, LAT - .10], F if sg > 0 else F[:, ::-1], mat, dict(paikka=P * [1, 1, 1], syy=P + 7 * sg, lankku=np.stack([.35 + P[:, 0] * .5, P[:, 2] / 1.45, 0 * P[:, 0]], 1), sat=np.full(len(P), .5)))
+    ob.parent = isa
+    return ob
+
+
+def _kaspaikan_kuvio(n=45):
+    """Punakirjonta ruutuina: hammasreunat, kahdeksankantaiset tähdet ja lintupari elämänpuun vieressä. Kuvio on symmetrinen niin kuin käspaikoissa."""
+    lintu = ["......XX...", ".....XXXX..", "X....XX.X..", "XX...XX....", "XXX.XXXX...", ".XXXXXXXX..", "..XXXXXXX..", "...XXXXX...", "....X.X....", "....X.X....", "...XX.XX..."]
+    puu = ["....X....", "...XXX...", ".X..X..X.", ".XX.X.XX.", "..XXXXX..", "X...X...X", "XX..X..XX", ".XXXXXXX.", "....X....", "...XXX...", "..XXXXX.."]
+    rivit = []
+    tyhja = lambda k: [np.zeros(n)] * k
+    ham = lambda: [np.array([float((x % 4) in q) for x in range(n)]) for q in ((0,), (0, 1, 3), (0, 1, 2, 3))]
+    def tahti_():
+        R = np.zeros((13, n))
+        for c in range(n // 2 % 15 - 15, n + 15, 15):
+            for y in range(13):
+                for x in range(-6, 7):
+                    a, b = abs(x), abs(y - 6)
+                    if 0 <= c + x < n and ((a + b <= 6 and max(a, b) > 1 and (a == b or min(a, b) >= 1 or a + b <= 3)) or a + b == 6 or (a + b == 0)):
+                        R[y, c + x] = 1
+        return list(R)
+    def linnut():
+        R, c = np.zeros((11, n)), n // 2
+        for y in range(11):
+            for x, q in enumerate(puu[y]):
+                R[y, c - 4 + x] = q == "X"
+            for x, q in enumerate(lintu[y]):
+                if q == "X":
+                    R[y, c + 7 + 10 - x] = R[y, c - 7 - 10 + x] = 1
+        return list(R)
+    rivit = tyhja(3) + ham() + tyhja(2) + tahti_() + tyhja(2) + ham()[::-1] + tyhja(3) + linnut() + tyhja(3) + ham() + tyhja(1) + [np.ones(n)] * 2 + tyhja(2)
+    return np.array(rivit, np.float32)[::-1]                                             # alin rivi ensin
+
+
+class Kaspaikka:
+    """Punakirjottu pellavaliina oviaukon yläkarmista: riippuu vapaana ja elää ilmavirrassa. veto(t) 0..1 = kuinka paljon ilma liikuttaa sitä."""
+    def __init__(self, o, isa, x=-.215, lev=.33, pit=1.28, y=-.02, veto=.5, siemen=3):
+        K = _kaspaikan_kuvio()
+        H_, W_ = K.shape
+        self.kuvio_k = lev * H_ / W_
+        m, s, ul = uusi("Kaspaikka")
+        P = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("kangas")})
+        im = _kuva("Kirjonta", (np.kron(K, np.ones((8, 8), np.float32)),) * 3)
+        uv = s.n("ShaderNodeCombineXYZ", {"X": s.m("DIVIDE", P.outputs[0], lev), "Y": s.m("DIVIDE", s.m("SUBTRACT", P.outputs[2], .035), self.kuvio_k)})
+        k = s.n("ShaderNodeSeparateColor", {"Color": s.n("ShaderNodeTexImage", {"Vector": uv}, "Color", image=im, extension="CLIP")}, "Red")
+        pisto = s.m("MULTIPLY", s.m("SINE", s.m("MULTIPLY", P.outputs[0], 2 * math.pi * W_ / lev)), s.m("SINE", s.m("MULTIPLY", P.outputs[2], 2 * math.pi * W_ / lev)))
+        v = s.vari(k, (.74, .70, .61), s.vari(s.ala(pisto, -.8, .8), (.42, .014, .012), (.58, .030, .022)))
+        lan = s.m("MULTIPLY", s.m("SINE", s.m("MULTIPLY", P.outputs[0], 2600)), s.m("SINE", s.m("MULTIPLY", P.outputs[2], 2600)))
+        hapsu = s.m("MAXIMUM", s.m("GREATER_THAN", P.outputs[2], .035), s.m("GREATER_THAN", s.m("SINE", s.m("MULTIPLY", P.outputs[0], 900)), -.2))      # alareunan hapsut
+        b = s.n("ShaderNodeMixShader", {0: .35, 1: s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .8, "Specular IOR Level": .2, "Normal": s.kuoppa(s.m("ADD", lan, s.m("MULTIPLY", k, 3)), .25, .0008)}), 2: s.n("ShaderNodeBsdfTranslucent", {"Color": v})})
+        s.t.links.new(s.n("ShaderNodeMixShader", {0: hapsu, 1: s.n("ShaderNodeBsdfTransparent"), 2: b}).outputs[0], ul.inputs[0])
+        nx, nz = 24, 70
+        self.U, self.W = np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, 1, nz), indexing="ij")      # W = 0 alhaalla, 1 kiinni karmissa
+        self.x, self.lev, self.pit, self.y, self.veto = x, lev, pit, y, ajassa(veto)
+        self.f = np.random.default_rng(siemen).uniform(0, 6.28, 6)
+        i = np.arange(nx * nz).reshape(nx, nz)
+        self.ob = Q.verkko("kaspaikka", self.paikat(o.t0), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), m, dict(kangas=np.stack([self.U * lev, 0 * self.U, self.W * pit], -1).reshape(-1, 3)), silea=True)
+        self.ob.parent = isa
+        o.joka(self.paivita)
+
+    def paikat(self, t):
+        U, d, f, v = self.U, 1 - self.W, self.f, float(self.veto(t))
+        kul = v * (.10 + .10 * math.sin(.9 * t + f[0]) + .05 * math.sin(2.1 * t + f[1]))      # koko liina kallistuu pihalle päin ja palaa
+        th = kul * (.35 + .65 * d) + v * .10 * np.sin(3.1 * t - 5.0 * d + f[2] + .8 * U) * d
+        ds = self.pit / (U.shape[1] - 1)
+        ka = lambda q: np.cumsum((q * ds)[:, ::-1], 1)[:, ::-1] - q[:, -1:] * ds
+        poimu = .008 * np.sin(U * 9 + f[3] + .5 * d) * (1 - .4 * d) + v * .010 * np.sin(U * 5 + 2.3 * t - 3 * d + f[4]) * d
+        siv = v * .035 * math.sin(1.3 * t + f[5]) * d ** 1.4
+        return np.stack([self.x + (U - .5) * self.lev * (1 - .03 * np.sin(3 * d) ** 2) + siv, self.y - ka(np.sin(th)) + poimu, LAT + OVI_K - .02 - ka(np.cos(th))], -1).reshape(-1, 3)
+
+    def paivita(self, t, i):
+        self.ob.data.vertices.foreach_set("co", self.paikat(t).astype(np.float32).ravel())
+        self.ob.data.update()
+
+
 # ---------- talo ----------
 
 def _aukoton(x0, x1, z0, z1, aukot):
@@ -739,7 +859,9 @@ class Talo:
     lumipeite = False
 
     def __init__(self, o, paikka=(0, 0, 0), suunta=0.0, auki=0.0, oven_valo=0.0, ikkunat=None, lukko=((1.0, .05, .03), 1.0), kahva=0.0, tarina=0.0, verho=0.0, iskut=(), railon_valo=1.0,
-                 murtuu=None, luisu=None, tippa=(), tipan_valo=.25, piha=True, siemen=0):
+                 murtuu=None, luisu=None, tippa=(), tipan_valo=.25, piha=True, siemen=0, kesa=False):
+        """kesa=True: sama talo ehjänä alkukesällä: tuore maali, ei lunta eikä jääpuikkoja, vanha avainlukko älylukon paikalla, ovenpielissä karjalaiset vuorilaudat."""
+        self.kesa = kesa
         self.o, self.paikka, self.suunta, self.M = o, np.asarray(paikka, float), suunta, PY._maail(paikka, suunta)
         self.isa = PY._tyhja("talo", paikka, suunta)
         self.siemen, self.iskut = siemen, sorted((float(t), tuple(k), float(v)) for t, k, v in iskut)
@@ -747,6 +869,10 @@ class Talo:
         self.puna = m_puu("Punamulta", (.150, .026, .015), (.120, .098, .082), kulunut=.78, marka=.65, lika=.6)
         self.valk = m_puu("Valkoinen lauta", (.50, .49, .45), (.17, .145, .12), kulunut=.76, marka=.45, lika=.45)
         self.harmaa = m_puu("Harmaa lauta", (.10, .095, .09), (.150, .130, .110), kulunut=.9, marka=.95, lika=.3)
+        if kesa:
+            self.puna = m_puu("Punamulta", (.205, .032, .017), (.120, .098, .082), kulunut=.18, marka=.12, lika=.12)
+            self.valk = m_puu("Valkoinen lauta", (.60, .575, .50), (.17, .145, .12), kulunut=.10, marka=.08, lika=.08)
+            self.harmaa = m_puu("Harmaa lauta", (.16, .135, .105), (.195, .160, .120), kulunut=.7, marka=.45, lika=.12)
         self.lumi, self.jaa = m_kevatlumi(), m_jaa()
         self.tumma = N.aine("Pimea", (.006, .005, .004), .9)
         self.aukot = {"ovi": (-OVI_L / 2 - .04, OVI_L / 2 + .04, LAT, LAT + OVI_K + .05)}
@@ -762,6 +888,8 @@ class Talo:
         self._tippa(tippa, tipan_valo)
         self.piha = self._piha(murtuu, luisu) if piha else None
         self._kohdat()
+        if kesa:
+            self._kesaksi()
 
     # ----- paikat -----
     def R(self, v):
@@ -907,6 +1035,22 @@ class Talo:
             va.lisaa(M(x, -.050, z), k, R)
         va.lisaa(M((a + b) / 2, -.062, c - .022), (b - a + 2 * w + .05, .115, .034), R)       # vesipenkki
 
+    # ----- kesä -----
+    def _kesaksi(self):
+        """Lumi ja jää pois, älylukko pois, tilalle avaimenreikä; ovenpieliin vuorilaudat, joita talvella ei enää ole."""
+        for q in self.isa.children_recursive:
+            if q.type == "MESH" and any(m in (self.lumi, self.jaa) for m in q.data.materials):
+                q.hide_render = True
+        for q in self.saranat.children_recursive:
+            if q.name.startswith(("lukko", "lukon", "Lukon", "peitelevy", "ruuvi")):
+                q.hide_render = True
+        rauta, tumma = N.aine("Avainkilpi", (.055, .045, .035), .45, .8), self.tumma
+        x = OVI_L / 2 + .375
+        for nimi, k, koko, m in (("avainkilpi", (x, -.0035, .795), (.040, .006, .095), rauta), ("avaimenreika", (x, -.0070, .795), (.008, .002, .026), tumma)):
+            Q.laatikot(nimi, [k], [koko], m, viiste=.0015).parent = self.saranat
+        m = m_vuorilauta()
+        self.vuorilaudat = [vuorilauta(sg, m, self.isa) for sg in (-1, 1)]
+
     # ----- kuisti -----
     def _kuisti(self):
         isa, g, r = self.isa, Laudat("kuisti", self.harmaa, self.isa, .005, 11), np.random.default_rng(7)
@@ -1022,11 +1166,11 @@ class Talo:
         idx = np.arange(nx * nz).reshape(nx, nz)
         F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
         V = np.stack([Xg + OVI_L / 2, Y0, Zg], -1)
-        self.m_ovi = _oven_aine(hk, self.iskut[0][0] if self.iskut else 0)
+        self.m_ovi = _oven_aine(hk, self.iskut[0][0] if self.iskut else 0, *((KESAOVI, .12) if self.kesa else ()))
         lev = self.ovilevy = Q.verkko("ovi", V.reshape(-1, 3), F, self.m_ovi, dict(paikka=np.stack([Xg, 0 * Xg, Zg], -1).reshape(-1, 3), syy=(np.stack([Xg, 0 * Xg, Zg], -1) + si[:, None]).reshape(-1, 3),
                                       lankku=np.stack([np.broadcast_to(us[:, None], Xg.shape), Zg / 1.45 + si[:, None, 0], 0 * Xg], -1).reshape(-1, 3), sat=np.repeat(r.random(5)[lau], nz)))
         lev.parent = sa
-        ru = Laudat("ovirunko", m_puu("Oven sisapuoli", OVI_VARI, kulunut=.4), sa, .002, 23)
+        ru = Laudat("ovirunko", m_puu("Oven sisapuoli", KESAOVI if self.kesa else OVI_VARI, kulunut=.12 if self.kesa else .4), sa, .002, 23)
         ru.lisaa((OVI_L / 2, .029, K_ / 2), (OVI_L - .001, .040, K_ - .001)); ru.valmis()
         self._heloitus(sa, luk, kahva)
         # railojen valo hänen kasvoilleen ja kuistille
@@ -1152,7 +1296,7 @@ class Talo:
     def _pieli(self, murtuu):
         self.murtuu = murtuu
         self.lento = palan_lento(**PALA_ALKU)
-        m, isa = m_pieli(), self.isa
+        m, isa = m_pieli(self.kesa), self.isa
         self.m_pieli = m
         a, b, zk = _murto(0), _murto(1), sum(PALA_Z) / 2
         y = PIELI_Y + PIELI_P / 2
@@ -1522,6 +1666,10 @@ class Talo:
         m, s, ul = uusi("Latakko")
         P = s.n("ShaderNodeNewGeometry", ulos="Position")
         s.t.links.new(s.n("ShaderNodeBsdfPrincipled", {"Base Color": (.010, .009, .008), "Roughness": .025, "IOR": 1.33, "Specular IOR Level": .6, "Normal": s.kuoppa(s.kohina(P, 5, 2), .03, .01)}).outputs[0], ul.inputs[0])
+        if self.kesa:                                                                      # kesällä matala sadevesi: savinen pohja kuultaa, ja valoisa seinä ja taivas peilautuvat
+            peili = s.m("ADD", .34, s.m("MULTIPLY", s.n("ShaderNodeFresnel", {"IOR": 1.33}), .66, raja=True), raja=True)
+            pohja = s.n("ShaderNodeBsdfDiffuse", {"Color": s.vari(s.ala(s.kohina(P, 9, 4, .6), .3, .7), (.075, .058, .036), (.170, .132, .086))})
+            s.t.links.new(s.n("ShaderNodeMixShader", {0: peili, 1: pohja, 2: s.n("ShaderNodeBsdfGlossy", {"Color": (.95, .97, 1.0), "Roughness": .03, "Normal": s.kuoppa(s.kohina(P, 5, 2), .03, .01)})}).outputs[0], ul.inputs[0])
         ve = self.vesi = Q.verkko("latakko", np.stack([X, Y, 0 * X - .004], -1).reshape(-1, 3), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), m, silea=True)
         ve.parent = isa
         if not self.tipat:
@@ -1541,7 +1689,7 @@ class Talo:
         m, s, ul = uusi("Pisara")
         g = s.n("ShaderNodeBsdfPrincipled", {"Base Color": (.95, .98, 1.0), "Roughness": .0, "IOR": 1.33, "Transmission Weight": 1.0, "Emission Color": (1.0, .78, .48), "Emission Strength": s.arvo("teho", 0)})
         s.t.links.new(g.outputs[0], ul.inputs[0])
-        z1, z0 = KAT_Z1 - .162, .0
+        z1, z0 = KAT_Z1 - (.110 if self.kesa else .162), .0                                  # kesällä pisara lähtee räystäslaudasta, talvella puikosta
         tf = math.sqrt(2 * (z1 - z0) / 9.81)
         self.putoamisaika, kpl = tf, 3
         val = ajassa(valo)

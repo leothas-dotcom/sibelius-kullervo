@@ -156,10 +156,10 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
     raja = np.interp(fz, [-1, -.45, .05, .35, .62, .86, 1], [-.62, -.52, -.12, .22, .50, .60, .62]) + .05 * np.sin(sx * 9)
     A = np.linalg.norm(fn, axis=1) * ((d[:, 1] > raja) & (w[tri].min(1) > .35))
     k_t = v[tri].mean(1)
-    A *= 1 + 1.6 * np.exp(-(np.linalg.norm(k_t - C - np.array([-.012, .074, -.052]), axis=1) / .030) ** 2) + .9 * np.exp(-((k_t[:, 0] + .020) / .014) ** 2) * (k_t[:, 2] > C[2] - .05) * (k_t[:, 1] > C[1])      # päälaella ja jakauksella hiukset lähtevät eri suuntiin: tiheämpään, ettei päänahka paista
+    A *= 1 + 1.6 * np.exp(-(np.linalg.norm(k_t - C - np.array([-.012, .074, -.052]), axis=1) / .030) ** 2) + .9 * np.exp(-((k_t[:, 0] + .028) / .014) ** 2) * (k_t[:, 2] > C[2] - .05) * (k_t[:, 1] > C[1])      # päälaella ja jakauksella hiukset lähtevät eri suuntiin: tiheämpään, ettei päänahka paista
     vh, nh = v[:K.VARTALO_N], nr[:K.VARTALO_N]
     puu = cKDTree(vh)
-    JAK, LAKI = -.020, C + np.array([-.012, .074, -.052])
+    JAK, LAKI = -.028, C + np.array([-.012, .074, -.052])
     def juuret(q):
         t = rng.choice(len(tri), q, p=A / A.sum())
         a, b = rng.random(q), rng.random(q)
@@ -173,18 +173,19 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
         r = p - C
         puoli = np.where(p[:, 0] + rng.normal(0, .003, q) > JAK, 1.0, -1.0)
         otsa = (r[:, 2] > .066) & (np.abs(p[:, 0]) < .058)
-        lyhyt = otsa & (rng.random(q) < .55)                                    # muutama suortuva otsalle, loput sivuun: kasvot jäävät auki
+        lyhyt = otsa & (rng.random(q) < np.where(puoli > 0, .60, .22))                                    # muutama suortuva otsalle, loput sivuun: kasvot jäävät auki
         kerros = np.clip(pe(r[:, 1], -.02, .09) * .75 + .25 * rng.random(q), 0, 1)     # päälaen hiukset ovat päällimmäisinä
         return puoli, lyhyt, kerros
     def kasvata(p, n0, puoli, lyhyt, kerros, loppu, L, kih, askel=.008):
         q, r = len(p), p - C
         f = pe(r[:, 2], -.045, .015)
-        eteen = np.stack([puoli, .10 + 0 * f, np.interp(r[:, 2], [0, .06, .10], [-.35, -.30, -.22])], 1)
+        oik = puoli < 0                                                              # jakauksen kapeampi puoli (hänen oikea) on korvan takana, leveä puoli putoaa poskelle: kasvot eivät ole tukan kehyksessä kuin kypärässä
+        eteen = np.stack([puoli, .10 + 0 * f, np.where(oik, -.95, np.interp(r[:, 2], [0, .06, .10], [-.35, -.22, -.05]))], 1)
         taakse = p - LAKI
         taakse -= n0 * (taakse * n0).sum(1)[:, None]
         taakse /= np.linalg.norm(taakse, axis=1, keepdims=True) + .012
         d = eteen * f[:, None] + taakse * (1 - f)[:, None]
-        d[lyhyt] = np.stack([puoli[lyhyt] * 1.0, 0 * r[lyhyt, 0] - .05, 0 * r[lyhyt, 0] + .42], 1)
+        d[lyhyt] = np.stack([puoli[lyhyt] * 1.35, 0 * r[lyhyt, 0] - .02, 0 * r[lyhyt, 0] + .30], 1)
         d -= n0 * (d * n0).sum(1)[:, None]
         d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
         d += n0 * (.10 + .30 * np.exp(-((p[:, 0] - JAK) / .022) ** 2) * f)[:, None]
@@ -197,7 +198,7 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
             ns = nh[i0]
             d -= ns * (d * ns).sum(1)[:, None] * np.where(r0 < .030, .34 * yl + .10, .03)[:, None]          # päätä pitkin, korvien alta vapaana
             d = d * (1 - g[:, None]) + np.array([0, -1.0, 0]) * g[:, None] + kih * .030
-            eri = np.stack([np.clip(np.abs(x[:, 0]) - np.interp(x[:, 1], [1.53, 1.62], [.071, .089]), 0, .05) * np.sign(x[:, 0]), 0 * g, np.clip(x[:, 2] - C[2] - np.where(lyhyt, .125, np.interp(x[:, 1], [1.60, 1.69], [.022, .075])), 0, .05) + np.clip(x[:, 2] - C[2] + .118, -.05, 0)], 1)
+            eri = np.stack([np.clip(np.abs(x[:, 0]) - np.interp(x[:, 1], [1.53, 1.62], [.071, .089]), 0, .05) * np.sign(x[:, 0]), 0 * g, np.clip(x[:, 2] - C[2] - np.where(lyhyt, .125, np.interp(x[:, 1], [1.60, 1.69], [.022, .075]) - np.where(oik, .034, 0)), 0, .05) + np.clip(x[:, 2] - C[2] + .118, -.05, 0)], 1)
             d -= eri * 14.0                                                    # tukka pysyy pään ympärillä: sivut korvien kohdalla, ei kasvojen edessä
             d /= np.linalg.norm(d, axis=1, keepdims=True)
             x = x + d * askel
@@ -258,9 +259,10 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
         S[:, 2:] = x.reshape(n, m - 2, 3)
     ark = np.concatenate([np.zeros((n, 1)), np.linalg.norm(np.diff(S, axis=1), axis=2).cumsum(1)], 1)
     vap = np.clip((ark - .045) / .20, 0, 1)
-    sav = np.clip(.78 * rng.random(ng)[gi] + .22 * rng.random(n), 0, 1)
+    sav = np.clip((.78 * rng.random(ng)[gi] + .22 * rng.random(n)) * (.55 + .45 * ke), 0, 1)      # alemmat hiukset ovat tummempia
+    kal = rng.normal(0, 1, (ng, 3))[gi]                                          # joka tupsu kääntyy valoon omalla tavallaan
     vanha = np.load(K.KEHO / "hius_aikuinen.npz")
-    np.savez(K.KEHO / "hius_aikuinen.npz", S=S.astype(np.float32), sav=sav.astype(np.float32), vap=vap.astype(np.float32), kulma=vanha["kulma"])
+    np.savez(K.KEHO / "hius_aikuinen.npz", S=S.astype(np.float32), sav=sav.astype(np.float32), vap=vap.astype(np.float32), kal=kal.astype(np.float32), kulma=vanha["kulma"])
     print("pitkä tukka", S.shape, "pituus", np.percentile(ark[:, -1], [5, 50, 95]).round(3), "alin", np.percentile(S[..., 1].min(1), [1, 50]).round(3))
 
 

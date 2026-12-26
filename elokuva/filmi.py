@@ -27,7 +27,7 @@ ILMEET = {
 def ilme(n):
     if n[0] == "s" or n == "p04":
         return "kartta"
-    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p14", "p14k"):                   # aurinko ja kesämuisto
+    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p14", "p14k", "p14l"):                   # aurinko ja kesämuisto
         return "aamu"
     return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
 
