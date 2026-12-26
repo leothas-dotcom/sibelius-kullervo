@@ -442,6 +442,11 @@ def K_Ry(a):
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
 
+NYRKKI = {(1, 1): (0.278, -0.037, -0.007), (1, 2): (0.487, 0.281, 0.328), (1, 3): (0.405, 0.231, 0.273),
+          (2, 1): (0.587, -0.812, -0.527), (2, 2): (0.652, -0.75, -0.669), (2, 3): (0.326, -0.375, -0.334),
+          (3, 1): (0.522, -0.698, -0.914), (3, 2): (0.555, -0.645, -0.833), (3, 3): (0.255, -0.298, -0.414),
+          (4, 1): (0.363, -0.572, -0.971), (4, 2): (0.444, -0.524, -0.931), (4, 3): (0.222, -0.264, -0.564),
+          (5, 1): (0.233, -0.328, -0.896), (5, 2): (0.302, -0.363, -0.899), (5, 3): (0.234, -0.283, -0.762)}      # kiinni puristettu nyrkki luiden mitoista (sormi, nivel): kiertovektorit lepoasennosta, vasen käsi. Sormet vierekkäin, kärjet kämmenessä, peukalo päällä
 PEUKALO = ((.252, .332, .257), (.307, -.171, .047), (.276, .115, .164))      # nyrkin peukalo: kiertovektorit nivelittäin (vasen, lepoasennon akselit)
 
 
@@ -591,7 +596,7 @@ class Ihminen:
         sil = lambda X, s, ak: np.apply_along_axis(lambda x: np.convolve(np.pad(x, 12, mode="wrap" if ak == 0 else "edge"), np.exp(-(np.arange(-12, 13) / s) ** 2) / np.exp(-(np.arange(-12, 13) / s) ** 2).sum(), "valid"), ak, X)
         Q_ = np.maximum(R, sil(R, 5.0, 0))                                                  # kangas ei seuraa rintalihasten väliä eikä selkärangan uraa
         for k in range(len(KO) - 2, -1, -1):
-            Q_[:, k] = np.maximum(Q_[:, k], Q_[:, k + 1] - .30 * .012)                       # riippuu ylemmästä kohdasta
+            Q_[:, k] = np.maximum(Q_[:, k], Q_[:, k + 1] - .70 * .012)                       # riippuu ylemmästä kohdasta
         Q_ = sil(sil(Q_, 3.0, 0), 3.5, 1)
         i, u = np.floor(kul / (2 * np.pi) * 72).astype(int), kul / (2 * np.pi) * 72 % 1
         f = np.clip((v[:, 1] - KO[0]) / .012, 0, len(KO) - 1.001)
@@ -600,14 +605,14 @@ class Ihminen:
         kohde = ota(i) * (1 - u) + ota(i + 1) * u
         m = va * np.clip((1.42 * ko - v[:, 1]) / (.10 * ko), 0, 1)
         I = self.v[:K.VARTALO_N]
-        I = I[(np.abs(I[:, 0]) < .22 * ko) & (np.abs(I[:, 1] - KO[0]) < .16 * ko)]
+        I = I[(np.abs(I[:, 0]) < .22 * ko) & (np.abs(I[:, 1] - KO[0]) < .24 * ko)]
         zi = np.interp(I[:, 1], [c0[1], c1[1]], [c0[2] + .01, c1[2]])
         ki, ri = np.arctan2(I[:, 0], I[:, 2] - zi), np.hypot(I[:, 0], I[:, 2] - zi)
         iho = np.zeros(len(v))
-        for a_ in np.flatnonzero((va > .3) & (v[:, 1] < KO[0] + .13 * ko)):                  # lantion säde samassa suunnassa ja korkeudessa
+        for a_ in np.flatnonzero((va > .3) & (v[:, 1] < KO[0] + .20 * ko)):                  # lantion säde samassa suunnassa ja korkeudessa
             g_ = np.exp(-(np.angle(np.exp(1j * (ki - kul[a_]))) / .24) ** 2 - ((I[:, 1] - v[a_, 1]) / (.022 * ko)) ** 2) + 1e-12
             iho[a_] = ((g_ * ri ** 16).sum() / g_.sum()) ** (1 / 16)                         # uloin kohta: kangas kulkee pakaroiden ja reisien välin yli
-        hel = np.clip((tavoite + .085 * ko - v[:, 1]) / (.060 * ko), 0, 1)             # helman resori ottaa kiinni lantioon, ja kangas lepää sen päällä
+        hel = np.clip((tavoite + .175 * ko - v[:, 1]) / (.150 * ko), 0, 1)             # helman resori ottaa kiinni lantioon, ja kangas lepää sen päällä
         hel = hel * hel * (3 - 2 * hel) * (iho > 0)
         kohde = kohde + (np.minimum(kohde, iho + .016 * ko) - kohde) * hel
         uusi_r = r + (kohde - r) * m
@@ -1506,6 +1511,15 @@ class Ihminen:
                         w2, v2 = np.cos(ad), np.sin(ad)[:, None] * nk
                         w1, v1 = kv[:, 0], kv[:, 1:]
                         kv = np.column_stack([w1 * w2 - (v1 * v2).sum(1), w1[:, None] * v2 + w2[:, None] * v1 + np.cross(v1, v2)])
+                    if (s, o) in NYRKKI and e.max() > .78:       # nyrkki sulkeutuu loppuun asti: jokainen sormi kämmeneen ja peukalo niiden päälle
+                        rv = self.lepo[n].T @ (C @ (np.array(NYRKKI[s, o]) * [1, m, m]))
+                        ku = np.linalg.norm(rv)
+                        lop = np.r_[np.cos(ku / 2), np.sin(ku / 2) * rv / ku]
+                        w_ = np.clip((e - .78) / .15, 0, 1)
+                        w_ = (w_ * w_ * (3 - 2 * w_))[:, None]
+                        kv = kv * np.where(kv @ lop < 0, -1, 1)[:, None]
+                        kv = kv * (1 - w_) + lop * w_
+                        kv /= np.linalg.norm(kv, axis=1, keepdims=True)
                     self.arm.pose.bones[n].rotation_mode = "QUATERNION"
                     self._kayra(a, f'pose.bones["{n}"].rotation_quaternion', np.asarray(ruudut)[harvat], kv[harvat])
 

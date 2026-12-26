@@ -32,6 +32,20 @@ def ilme(n):
     return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
 
 
+LIUKU = {"p03b": ("jaa", "kartta", .15, .75), "p05": ("kartta", "jaa", .0, .14)}                             # maisema muuttuu kartaksi ja takaisin saman otoksen sisällä: sävy liukuu mukana (osuudet otoksesta)
+
+
+def ilmeet(n, osuus):
+    """Otoksen filmisävy; siirtymäotoksissa kahden ilmeen välistä."""
+    if n not in LIUKU:
+        return ILMEET[ilme(n)]
+    a, b, x, y = LIUKU[n]
+    u = float(np.clip((osuus - x) / (y - x), 0, 1))
+    u = u * u * (3 - 2 * u)
+    s = lambda p, q: tuple(s(i, j) for i, j in zip(p, q)) if isinstance(p, tuple) else p * (1 - u) + q * u
+    return {k: s(ILMEET[a][k], ILMEET[b][k]) for k in ILMEET[a]}
+
+
 def sumenna(x, s):
     """Nopea Gaussin sumennus: isot säteet pienennetyssä kuvassa."""
     p = max(1, int(s // 6))
@@ -143,11 +157,13 @@ if __name__ == "__main__":
         kaikki = sorted((a / nm).glob("[0-9]*.jpg"))
         vali = len(kaikki) > 1 and int(kaikki[1].stem) - int(kaikki[0].stem)                             # karkeassa (joka toinen ruutu) ei tasoiteta
         ff = [f for f in kaikki if vain or not (b / nm / f.name).exists() or (b / nm / f.name).stat().st_mtime < f.stat().st_mtime]      # vain uudet ruudut
-        for i in range(0, len(ff), 4):
+        er = 1 if nm in LIUKU else 4
+        loppu = max(1, int(kaikki[-1].stem)) if kaikki else 1
+        for i in range(0, len(ff), er):
             with ThreadPoolExecutor(4) as ex:
-                x4 = list(ex.map(lambda f: vakaa(kaikki, kaikki.index(f)) if vali == 1 else lue(f), ff[i:i + 4]))
-            o = kehita(torch.cat(x4), ILMEET[ilme(nm)], [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + 4]])
-            for f, x in zip(ff[i:i + 4], o):
+                x4 = list(ex.map(lambda f: vakaa(kaikki, kaikki.index(f)) if vali == 1 else lue(f), ff[i:i + er]))
+            o = kehita(torch.cat(x4), ilmeet(nm, int(ff[i].stem) / loppu), [hash((nm, int(f.stem))) % 2 ** 31 for f in ff[i:i + er]])
+            for f, x in zip(ff[i:i + er], o):
                 kirjoita(b / nm / f.name, x)
             n += len(o)
     print("kehitetty", n, "ruutua")
