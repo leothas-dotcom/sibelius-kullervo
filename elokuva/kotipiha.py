@@ -330,10 +330,10 @@ def hakkaa_raivolla(e, p, x, z, het, w, veto=.28):
     return e.ote(p, "syrja", k, etaisyys=d, w=w, kallistus=-20 + 62 * u)
 
 
-def hakkaa_nyrkilla(e, p, x, z, het, w, veto=.22, alku=0.0):
-    """Hakkaaminen: nyrkin syrjä osuu oveen hetkillä het. Veto kaartaa taakse ja ylös kyynärpään ympäri."""
+def hakkaa_nyrkilla(e, p, x, z, het, w, veto=.22, alku=0.0, sivu=0.0):
+    """Hakkaaminen: nyrkin syrjä osuu oveen hetkillä het. Veto kaartaa taakse ja ylös kyynärpään ympäri. sivu = kuinka paljon veto avautuu kehosta ulospäin (m), jottei nyrkki kulje kasvojen edestä."""
     d = np.maximum(lyonti(e.t, het, veto, .24, .26), alku)
-    k = np.column_stack([np.full(e.n, x), LAT + z + .30 * d, np.full(e.n, -TA.OVI_Y)])
+    k = np.column_stack([x + sivu * (1 if p == "R" else -1) * d / max(veto, 1e-3), LAT + z + .30 * d, np.full(e.n, -TA.OVI_Y)])
     return e.ote(p, "syrja", k, etaisyys=d, w=w, kallistus=60 * d / max(veto, .2))
 
 
@@ -507,8 +507,8 @@ def jalat_paikallaan(e, P0):
         e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], P0[f"foot.{p}"], np.ones(e.n), ete, tasan=True)
 
 
-def ryntaa(o, e, het, matka=.10, kulma=.16, kierto=0.0):
-    """Isolla lyönnillä koko vartalo menee mukana: hän vetää ensin taakse, painaa oveen ja palaa. Jalat pysyvät paikallaan ja polvet joustavat. het = hetkiä tai (hetki, voima); kierto = hartiat kiertyvät lyövän nyrkin mukana, joka toinen oikea."""
+def ryntaa(o, e, het, matka=.10, kulma=.16, kierto=0.0, yhdella=False):
+    """Isolla lyönnillä koko vartalo menee mukana: hän vetää ensin taakse, painaa oveen ja palaa. Jalat pysyvät paikallaan ja polvet joustavat. het = hetkiä tai (hetki, voima); kierto = hartiat kiertyvät lyövän nyrkin mukana, joka toinen oikea (yhdella: aina oikea)."""
     het = [q if isinstance(q, (tuple, list)) else (q, 1.0) for q in het]
     P0 = {k: np.array(x) for k, x in e.P().items() if k.startswith("foot.")}
     n, r = np.zeros(e.n), np.zeros(e.n)
@@ -516,7 +516,7 @@ def ryntaa(o, e, het, matka=.10, kulma=.16, kierto=0.0):
         eteen = S_(o.t, q - .20, q) * (1 - S_(o.t, q + .10, q + .75))
         taakse = S_(o.t, q - .52, q - .22) * (1 - S_(o.t, q - .20, q - .02))
         n += w * (eteen - .35 * taakse)
-        r += (1 if j % 2 == 0 else -1) * w * (eteen - .8 * taakse)
+        r += (1 if yhdella or j % 2 == 0 else -1) * w * (eteen - .8 * taakse)
     n, r = np.clip(n, -.4, 1), np.clip(r, -1, 1)
     e.L[:, 2] -= matka * n
     e.L[:, 1] -= .022 * np.abs(n)

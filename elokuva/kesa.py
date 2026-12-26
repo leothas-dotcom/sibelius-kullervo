@@ -64,11 +64,12 @@ def istuu(o, h, paikka, su, jalat, selka=(-.30, .26), a=1.0, keinu=None, istuin=
 
 class Lahipisara:
     """Räystään pisara läheltä: täyttyy puikon kärjessä, irtoaa ja putoaa vapaasti maahan asti. irti = irtoamishetket, taysi(t) 0..1 = kuinka täynnä kärjessä roikkuva pisara on, vire(t) = sen värähdys näppäyksestä.
-    voima(t) = kirkkaus, jaa(t) 0..1 = pisara jäätyy: kiilto muuttuu huurteeksi ja kirkkaaksi ytimeksi."""
+    voima(t) = kirkkaus, jaa(t) 0..1 = pisara jäätyy: kiilto muuttuu huurteeksi ja kirkkaaksi ytimeksi.
+    putoava = putoavan pisaran oma kirkkaus: se on silloin sileä ja oikean kokoinen. kide(t) 0..1 = roikkuvan pisaran sisällä kasvaa kuusihaarainen jääkide."""
     PROFIILI = [(.0002, -1.0), (.42, -.92), (.76, -.66), (.97, -.22), (1.0, .10), (.90, .48), (.66, .92), (.42, 1.36), (.27, 1.80), (.20, 2.2)]
     PUTOAA = [(.0002, -1.0), (.42, -.92), (.76, -.66), (.97, -.22), (1.0, .10), (.90, .46), (.66, .80), (.36, 1.08), (.12, 1.28), (.0002, 1.36)]
 
-    def __init__(self, o, irti, taysi, vire=lambda t: 0.0, voima=lambda t: 1.0, jaa=lambda t: 0.0, koko=lambda t: 1.0, r=.0062, paikka=RASTA, maa=0.0, vari=(.70, .84, 1.0)):
+    def __init__(self, o, irti, taysi, vire=lambda t: 0.0, voima=lambda t: 1.0, jaa=lambda t: 0.0, koko=lambda t: 1.0, r=.0062, paikka=RASTA, maa=0.0, vari=(.70, .84, 1.0), putoava=None, kide=None):
         self.o, self.irti, self.taysi, self.vire, self.voima, self.jaa, self.koko, self.r0, self.p, self.maa = o, sorted(irti), taysi, vire, voima, jaa, koko, r, np.asarray(paikka, float), maa
         m, s, ul = uusi("Lahipisara")
         l = s.n("ShaderNodeLayerWeight", {"Blend": .35}, "Facing")
@@ -76,18 +77,51 @@ class Lahipisara:
         P = s.n("ShaderNodeTexCoord", ulos="Object")
         hal = s.m("SUBTRACT", 1, s.ala(s.halkeama(P, 2.2), .01, .06))                   # jään sisäiset halkeamat
         kuu = s.n("ShaderNodeSeparateXYZ", {"Vector": P}).outputs
-        lasi = s.n("ShaderNodeBsdfGlass", {"Color": (.90, .95, 1.0), "Roughness": s.m("MULTIPLY", ja, .16), "IOR": 1.33, "Normal": s.kuoppa(s.kohina(P, 5, 4, .7), s.m("MULTIPLY", ja, .55), .25)})
+        lasi = s.n("ShaderNodeBsdfGlass", {"Color": (.90, .95, 1.0), "Roughness": s.m("MULTIPLY", ja, .16 if kide is None else .03), "IOR": 1.33, "Normal": s.kuoppa(s.kohina(P, 5, 4, .7), s.m("MULTIPLY", ja, .55 if kide is None else .12), .25)})
         reuna = s.m("ADD", .015, s.m("MULTIPLY", s.m("POWER", l, 3.2), 1.5))
-        ydin = s.m("MULTIPLY", ja, s.m("ADD", s.m("MULTIPLY", hal, .16), s.m("ADD", .015, s.m("MULTIPLY", s.m("POWER", l, 2.4), .8))))
+        ydin = s.m("MULTIPLY", s.m("MULTIPLY", ja, 1.0 if kide is None else .30), s.m("ADD", s.m("MULTIPLY", hal, .16), s.m("ADD", .015, s.m("MULTIPLY", s.m("POWER", l, 2.4), .8))))
         e = s.n("ShaderNodeEmission", {"Color": vari, "Strength": s.m("MULTIPLY", s.m("ADD", reuna, ydin), teho)})
         s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: lasi}).outputs[0], ul.inputs[0])
         self.m = m
-        self.roikkuu, self.putoaa = PY.sorvi("roikkuva pisara", self.PROFIILI, m, 28), PY.sorvi("putoava pisara", self.PUTOAA, m, 28)
+        tark = lambda p: p if kide is None else [(max(float(a), .0002), float(b)) for a, b in zip(*(M.pchip(np.arange(len(p)), [q[c] for q in p], np.linspace(0, len(p) - 1, 60)) for c in (0, 1)))]      # lähikuvassa sileä ääriviiva
+        self.roikkuu, self.putoaa = PY.sorvi("roikkuva pisara", tark(self.PROFIILI), m, 28 if kide is None else 64), PY.sorvi("putoava pisara", tark(self.PUTOAA), m if putoava is None else self._silea(putoava, vari), 28 if kide is None else 64)
+        self.oma_koko, self.kide = putoava is not None, kide
+        if kide is not None:
+            self._kide()
         for q in (self.roikkuu, self.putoaa):
             q.rotation_euler = (math.pi / 2, 0, 0)                                       # sorvin akseli y -> z
             q.visible_shadow = q.visible_diffuse = False
             q.cycles.use_motion_blur = False                                          # sulkimen venytys tekisi siitä kynttilän näköisen juovan
         o.joka(self.paivita)
+
+    @staticmethod
+    def _silea(teho, vari):
+        """Kirkas vesipisara kaukaa: tasainen lasi ja ohut valoreuna. Roikkuvan pisaran kirkas aine rikkoi pienen putoavan pisaran rosoiseksi valkoiseksi läiskäksi."""
+        m, s, ul = uusi("Putoava pisara")
+        l = s.n("ShaderNodeLayerWeight", {"Blend": .35}, "Facing")
+        e = s.n("ShaderNodeEmission", {"Color": vari, "Strength": s.m("MULTIPLY", s.m("ADD", .10, s.m("MULTIPLY", s.m("POWER", l, 2.0), .9)), teho)})
+        s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfTransparent", {"Color": (.62, .68, .76)})}).outputs[0], ul.inputs[0])
+        return m
+
+    def _kide(self):
+        """Jääkide pisaran sisällä kohtisuorassa kameraan: kuusi haaraa sivuoksineen. Se kasvaa keskeltä ulos, ja kasvava reuna hohtaa."""
+        m, s, ul = uusi("Jaakide")
+        r = s.v("LENGTH", s.n("ShaderNodeTexCoord", ulos="Object"))
+        ka = s.arvo("kasvu", 0.0)
+        esiin = s.m("LESS_THAN", r, ka)
+        hoh = s.m("ADD", .75, s.m("MULTIPLY", s.ala(s.m("SUBTRACT", ka, r), 0, .16, 1, 0), 1.6))
+        s.t.links.new(s.n("ShaderNodeMixShader", {0: esiin, 1: s.n("ShaderNodeBsdfTransparent"), 2: s.n("ShaderNodeEmission", {"Color": (.78, .90, 1.0), "Strength": hoh})}).outputs[0], ul.inputs[0])
+        self.mk, osat = m, []
+        for j in range(6):
+            a, v = j * PI / 3 + PI / 2 + .16, (1.0, .82, .94, .78, .97, .86)[j]              # luonnon kide ei ole aivan tasainen
+            e, n = np.array([math.cos(a), 0, math.sin(a)]), np.array([-math.sin(a), 0, math.cos(a)])
+            osat.append(Q.putki("kide", np.linspace(0, 1, 6)[:, None] * e * .80 * v, np.linspace(.050, .016, 6), m, 6))
+            for u, l in ((.24, .20), (.42, .26), (.60, .17)):
+                for sg in (-1, 1):
+                    d = e * .5 + n * sg * .866
+                    osat.append(Q.putki("kide", e * u * v + np.linspace(0, 1, 4)[:, None] * d * l * v, np.linspace(.030, .012, 4), m, 5))
+        self.kiteet = HM._liita("jaakide", osat)
+        self.kiteet.visible_shadow = self.kiteet.visible_diffuse = False
 
     def korkeus(self, t):
         """Putoavan pisaran korkeus hetkellä t."""
@@ -100,15 +134,24 @@ class Lahipisara:
         DE._saada(self.m, "jaa", float(self.jaa(t)))
         z, self.r = self.korkeus(t), self.r0 * float(self.koko(t))
         a.hide_render = z is None or z < self.maa
+        if self.oma_koko:
+            self.r = self.r0
         if not a.hide_render:
             x = t - self.irti[int(np.searchsorted(self.irti, t, side="right")) - 1]
             v = 1 + min(.55, 9.81 * x / 14) + .16 * math.exp(-x / .07) * math.cos(x * 95)
             a.location, a.scale = (*self.p[:2], z), (self.r * .94 / v ** .5, self.r * .94 * v, self.r * .94 / v ** .5)
+        self.r = self.r0 * float(self.koko(t))
         g, q = float(np.clip(self.taysi(t), 0, 1)), float(self.vire(t))
         b.hide_render = g < .02
         k = self.r * (.34 + .66 * g ** .5)
         ven = .55 + .45 * g + q
         b.location, b.scale = (*self.p[:2], self.p[2] + .003 - 1.9 * k * ven), (k * (1 - .5 * q), k * ven, k * (1 - .5 * q))
+        if self.kide is not None:
+            x = float(self.kide(t))
+            self.kiteet.location, self.kiteet.scale, self.kiteet.hide_render = b.location, (k * .92, k * .92, k * .92 * ven), x < .01
+            v = self.o.kP[min(i, len(self.o.kP) - 1)] - np.asarray(b.location)
+            self.kiteet.rotation_euler = (0, 0, math.atan2(v[0], -v[1]))
+            DE._saada(self.mk, "kasvu", .84 * x)
 
 
 def tasainen(irti, kesto=.50):
@@ -313,7 +356,7 @@ def riippa(kohta, mt, ml, siemen=5, n=9, pit=.75, suunta=(1, 0)):
 
 class Kesakoti:
     """Sama talo ja piha alkukesän iltana heti sateen jälkeen: matala aurinko järven yllä, ovi auki, kaikki ehjää."""
-    def __init__(self, o, tippa=(), veto=.5, jarvi=True, takapuu=True, pisara=1.35, ruoho=dict(), aurinko=4.6, valotus=.95, taivas=.42):
+    def __init__(self, o, tippa=(), veto=.5, jarvi=True, takapuu=True, pisara=1.35, putoava=None, ruoho=dict(), aurinko=4.6, valotus=.95, taivas=.42):
         self.aurinko = HM.aamu(o, korkeus=11.0, aurinko=aurinko, suunta=KESAN_AURINKO, valotus=valotus, usva=1 / 5200.0, taivas=.46)
         DE._saada(bpy.context.scene.world, "nakyva", bpy.context.scene.world.node_tree.nodes["nakyva"].outputs[0].default_value * taivas)
         self.o, self.maa = o, Kesamaa()
@@ -323,7 +366,7 @@ class Kesakoti:
         o.joka(lambda t, i: [setattr(q, "hide_render", True) for q in pis])               # talo tekee renkaat ja roiskeen; itse pisara on terävä eikä liikkeen juova
         z = TA.KAT_Z1 - .110
         lento = math.sqrt(2 * (z - .010) / 9.81)
-        Lahipisara(o, [q - lento for q in tippa if q > o.t0 + .1], tasainen([q - lento for q in tippa]) if tippa else (lambda t: 0.0), voima=lambda t: 2.6, koko=lambda t: pisara, paikka=(*TA.TIPPA_XY, z), vari=(1.0, .86, .66))
+        Lahipisara(o, [q - lento for q in tippa if q > o.t0 + .1], tasainen([q - lento for q in tippa]) if tippa else (lambda t: 0.0), voima=lambda t: 2.6, koko=lambda t: pisara, paikka=(*TA.TIPPA_XY, z), vari=(1.0, .86, .66), putoava=putoava)
         self._eteinen()
         TA.Kaspaikka(o, self.ta.isa, veto=veto)
         m, at = m_nurmi(), lambda X, Y: dict(polku=self.maa.polku(X, Y))
@@ -461,16 +504,17 @@ def p13(o):
     irti = [q for q in lyonteja(o.t0 - 1, vika - .30)] + [vika]
     tl = T("syke_linja")
     ko = Koti(o, metsa=False, jarvi=False, kuu=1.15, tippa=())
+    o.valotus += .50                                                                    # yö näkyy puhelimellakin
     h = mies(o, 2)
     e = istuu(o, h, (.20, -.25), -.10, {"L": (.36, -.92, LAT), "R": (.02, -.78, LAT)}, selka=(-.30, .24))
     e.katso(keho((.7, -2.2, LAT + .1)), .55)
     DE.nayttele(o, h, e, KASI[2], kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .7})
     HU.Huuru(o, h, vali=2.6, voima=1.3)
-    a_ = DE.seuraa(o, h, (2.6, -3.4, 2.4), (0, 0, .5), 62, 1.2, (.48, .64, 1.0), "Kuutamo")
-    b_ = DE.seuraa(o, h, (-2.4, -1.3, 1.3), (0, 0, .5), 26, .8, (.42, .58, 1.0), "Kuun reuna")
+    a_ = DE.seuraa(o, h, (2.6, -3.4, 2.4), (0, 0, .5), 74, 1.2, (.48, .64, 1.0), "Kuutamo")
+    b_ = DE.seuraa(o, h, (-2.2, -1.0, 1.35), (0, 0, .62), 58, .7, (.46, .62, 1.0), "Kuun reuna")
     AL.vain(o, (a_, b_), h.osat)
-    t_ = N.valo(o.s, (-2.4, -4.2, 4.2), (.2, 0, LAT + 1.0), 120, 1.4, (.48, .64, 1.0), "Kuu oveen")
+    t_ = N.valo(o.s, (-2.4, -4.2, 4.2), (.2, 0, LAT + 1.0), 185, 1.4, (.48, .64, 1.0), "Kuu oveen")
     DE._ei_heijastu(o)
     auki = lambda t: float(S_(t, o.t0 - .2, o.t0 + 1.3))
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - 2.6 * (1 - auki(t))))
@@ -478,7 +522,7 @@ def p13(o):
     k1, g1, f = SAMA
     las = np.array([RASTA[0], RASTA[1], .06])
     w = lambda t: float(M.pehmea(t, irti[1] if len(irti) > 1 else o.t0, tl + .55 * (o.t1 - tl)))
-    Lahipisara(o, irti, tasainen(irti), voima=lambda t: 1.15 + 4.0 * w(t), koko=lambda t: 1 + .55 * w(t), r=.0060)      # kamera loittonee: pisara erottuu silti joka näppäyksellä
+    Lahipisara(o, irti, tasainen(irti), voima=lambda t: 1.15 + 4.0 * w(t), koko=lambda t: 1 + .55 * w(t), r=.0060, putoava=1.5)      # kamera loittonee: pisara erottuu silti joka näppäyksellä
     sy, al = lambda t: float(S_(t, tl - .2, tl + 1.3)), lambda t: float(S_(t, vika + .10, o.t1 + .04))
 
     def kam(t, i):
@@ -494,7 +538,7 @@ def p13(o):
 
 def p14(o):
     """Pisara osuu kesään, ja koko värimaailma vaihtuu yhdessä ruudussa. Kamera nousee lätäköstä samaan kuvaan, jossa talvi äsken oli: sama kuisti sateen jälkeen, matala aurinko, ovi auki. Vihreä maali, vuorilaudan auringonpyörät ja nimi ovat ehjiä, käspaikka elää ilmavirrassa. Hän istuu rapulla, sama mies samassa paidassa, ja räystäs tippuu yhä samassa sykkeessä."""
-    ko = Kesakoti(o, tippa=[o.t0 + .5 / N.FPS] + lyonteja(o.t0 + .3, o.t1 + .6), veto=lambda t: .55 + .25 * math.sin((t - o.t0) * 1.1), jarvi=False, valotus=1.35)
+    ko = Kesakoti(o, tippa=[o.t0 + .5 / N.FPS] + lyonteja(o.t0 + .3, o.t1 + .6), veto=lambda t: .55 + .25 * math.sin((t - o.t0) * 1.1), jarvi=False, valotus=1.35, putoava=.45)
     h = mies(o, 2)
     e = kesalla(o, h, 0.0 * o.t)
     e.katso(keho((-2.5, -6.5, .9)), .6)
@@ -541,7 +585,7 @@ def istunta(o, h):
 def p14k(o):
     """Dis ja D: hän keinuu hiljaa, sävel eteen, sävel taakse, niin kuin itkuvirren laulaja. Oviaukosta tulee valo avoimelle ovelle hänen selkänsä taakse, ja siihen nousee isän varjo: askel askeleelta lähemmäs, seisova ihminen. Aallolla varjon käsi laskeutuu hänen olalleen. Hän ei käänny: silmät sulkeutuvat, suupieli pehmenee."""
     hu, aa, le = T("syke_huokaus"), T("syke_aalto"), T("syke_leimahdus")
-    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .35 + .30 * float(S_(t, aa - .4, aa + .8)), jarvi=False, pisara=.62, valotus=1.15)
+    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .35 + .30 * float(S_(t, aa - .4, aa + .8)), jarvi=False, pisara=.62, valotus=1.15, putoava=.45)
     h = mies(o, 2)
     e = istunta(o, h)
     e.katso(keho(ALAS), .60)
@@ -549,6 +593,8 @@ def p14k(o):
     h.tuulessa((.6, 1.0), .10)
     DE.nayttele(o, h, e, KASI[2], kangas=False)
     kii = lambda t: float(S_(t, aa + .10, aa + .85))
+    import kooda
+    kooda.luomet(h)                                                                       # suljettu luomi on poskea vaalea, ei tumma aukko
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .45 + .55 * kii(t), "ilo": .55 * kii(t), "kiinni": .96 * kii(t), "suru": .35 * float(1 - S_(t, aa - .5, aa + .5))}, raapays=False)
     s_ = lyonteja(hu - .5, aa - .2)
     ha = AS.MAAILMA(e.P()["upperarm01.L"][min(int(np.searchsorted(o.t, aa + .6)), e.n - 1)]) + [.0, -.07, .035]      # hänen olkapäänsä päällys, kun käsi laskeutuu
@@ -584,12 +630,12 @@ def OVEN_VALO(t):
 def p14l(o):
     """Nopea nousu: hän on jo jaloillaan, kääntyy ja kurottaa avointa ovea kohti. Kuva on hänen takaviistostaan, joten käsi osuu oviaukkoon, jossa ei näy ketään; varjo on poissa ovilevyltä. Nousu katkeaa kesken."""
     k_ = o.t1 - o.t0
-    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .65 + .5 * float(S_(t, o.t0, o.t1)))
+    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .65 + .5 * float(S_(t, o.t0, o.t1)), putoava=.45)
     h = mies(o, 2)
     e = istunta(o, h)
     alas, ovi = keho(ALAS), keho((.34, .3, LAT + 1.45))
     e.katso(alas, .60)
-    x, y = ISTUU[0] + .19, ISTUU[1] + .08
+    x, y = ISTUU[0] + .35, ISTUU[1] + .08                                                # hän nousee oviaukon keskelle, ei liinan taakse
     A = AS.jatka(AS.askeleet((x, y), 0.0, [(x, y)], [o.t0 - 6]), AS.kaannos((x, y), 0.0, 2.9, o.t0 - .12 * k_, kesto=1.05 * k_))
     s = AS.Askellus(o, h, ko.maa, A, kumara=.10, a=1.4, nop=.3, rauha=.7, kadet=.6)
     e.sekoita_asentoon(s, S_(o.t, o.t0 + .02 * k_, o.t0 + .55 * k_))
@@ -598,7 +644,7 @@ def p14l(o):
     e.katso(ovi, .75 * S_(o.t, o.t0 + .15 * k_, o.t0 + .65 * k_))
     e.katse(alas * (1 - ku)[:, None] + ovi * ku[:, None], 1.0)
     e.kadet_irti("LR", S_(o.t, o.t0 + .15 * k_, o.t0 + .55 * k_))
-    kurotus(e, KASI_EDESSA + [x, y, 0], ku)
+    kurotus(e, KASI_EDESSA + [x + .15, y - .03, 0], ku, (.50, -.25, .60))                           # kämmen auki eteiseen päin, liinasta sivuun
     h.tuulessa((.6, 1.0), .10)
     DE.nayttele(o, h, e, lambda t: KASI[2] + .16 * float(S_(t, o.t0 + .2 * k_, o.t0 + .5 * k_)), kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": 1 - float(S_(t, o.t0, o.t0 + .4)), "kiinni": .96 * float(1 - S_(t, o.t0 + .05, o.t0 + .28)), "toivo": .95 * float(S_(t, o.t0 + .1, o.t0 + .5 * k_))}, raapays=False)
@@ -614,12 +660,12 @@ KULMA = 34                                                                      
 KASI_EDESSA = np.array([.16, .65, LAT + 1.25])                                          # avoin kämmen hänen paikastaan ovelle päin; sama kesällä ja talvella
 
 
-def kurotus(e, kohta, w):
+def kurotus(e, kohta, w, normaali=(.64, -.76, 0)):
     """Oikea käsi ojentuu ovea kohti avoimena, kämmen ylöspäin ja vähän sisään, sormet käsivarren jatkona: hän pyytää sisään."""
     koh = np.broadcast_to(np.asarray(kohta, float), (e.n, 3))
     so = keho_(koh[-1] - AS.MAAILMA(e.P()["upperarm01.R"])[-1])
     so = so / np.linalg.norm(so) + [0, .10, 0]
-    return e.ote("R", "kammen", keho_(koh), (.64, -.76, 0), 0.0, w, kourat=.17, sormet=tuple(so), kyynar=(.45, -.9, .1), nojaa=True)
+    return e.ote("R", "kammen", keho_(koh), normaali, 0.0, w, kourat=.17, sormet=tuple(so), kyynar=(.45, -.9, .1), nojaa=True)
 
 
 def p14b(o):
@@ -696,41 +742,45 @@ def harveneva(het):
 
 
 def p14c(o):
-    """Pelkkä syke: räystään pisara aivan läheltä. Jokainen näppäys tuo siihen vähän vettä ja värähdyksen, mutta se täyttyy yhä hitaammin, ja viimeinen ei enää putoa vaan jäätyy kirkkaaksi. Epäterävänä sen takana hän kääntyy oveen ja nostaa nyrkit. Kooda alkaa lyönnistä."""
+    """Pelkkä syke: räystään pisara aivan läheltä. Jokainen näppäys tuo siihen vähän vettä ja värähdyksen, mutta se täyttyy yhä hitaammin, ja viimeinen ei enää putoa vaan jäätyy: se kirkastuu, ja sen sisään kasvaa kide. Kamera lähestyy sitä hitaasti koko ajan. Epäterävänä sen takana hän kääntyy oveen ja nostaa nyrkit. Kooda alkaa lyönnistä."""
     k = T("kooda")
     het = lyonteja(o.t0 + .15, k - .2)
     j = harveneva(het)
     irti, n = [het[q] for q in j], len(het)
-    jaalle = 3                                                                          # kolme viimeistä näppäystä jäädyttävät
+    jaalle = 4                                                                          # neljä viimeistä näppäystä jäädyttävät; niistä ensimmäinen vielä täyttää
 
     def taysi(t):
         a = int(np.searchsorted(irti, t, side="right")) - 1
-        ed, seu = (j[a] if a >= 0 else -1), (j[a + 1] if a + 1 < len(j) else n - jaalle)
+        ed, seu = (j[a] if a >= 0 else -1), (j[a + 1] if a + 1 < len(j) else n - jaalle + 1)
         osat = [float(S_(t, het[q], het[q] + .22)) for q in range(ed + 1, seu)]
         return (.22 * float(S_(t, irti[a] + .05, irti[a] + .35)) if a >= 0 else .7) + (.78 if a >= 0 else .3) * (sum(osat) + float(S_(t, het[seu] - .35, het[seu]) if a + 1 < len(j) else 0)) / (len(osat) + (1 if a + 1 < len(j) else 0) or 1)
     jaassa = lambda t: sum(float(S_(t, q, q + .28)) for q in het[-jaalle:]) / jaalle
     vire = lambda t: sum(.11 * math.exp(-(t - q) / .13) * math.cos((t - q) * 36) for q in het if 0 <= t - q < .8) * (1 - jaassa(t))
-    kirkas = lambda t: .95 + .25 * jaassa(t) + 1.3 * math.exp(-max(t - het[-1], 0) / .5) * float(S_(t, het[-1] - .02, het[-1] + .10))
+    kirkas = lambda t: .95 + .35 * jaassa(t) + .55 * math.exp(-max(t - het[-1], 0) / .5) * float(S_(t, het[-1] - .02, het[-1] + .10))
     ko = Koti(o, metsa=False, jarvi=False, kuu=1.05, tippa=())
+    o.valotus += .45
     h = mies(o, 1)
-    tk = o.t0 + .36 * (k - o.t0)
+    tk = o.t0 + .20 * (k - o.t0)
     A = AS.jatka(AS.askeleet(OVELLA, KAANTYNYT, [OVELLA], [o.t0 - 6]), AS.kaannos(OVELLA, KAANTYNYT, PI, tk, kesto=1.6))
     A = AS.jatkuu(A, [(*SEISOO, PI), (*SEISOO, PI)], [tk + 2.2, tk + 2.8])                   # yksi pieni askel oven eteen
     e = AS.Askellus(o, h, ko.maa, A, kumara=.08, a=1.2, nop=.2, rauha=.9, kadet=.4)
     nojaa(e, .06 - .02 * S_(o.t, o.t0 + .5 * (k - o.t0), k))
     e.katso(keho((1.2, -1.1, LAT + .9)), .4 * (1 - S_(o.t, tk - .3, tk + .8)))
-    ylos = S_(o.t, o.t0 + .60 * (k - o.t0), o.t0 + .80 * (k - o.t0))
-    for p, x, z, w, v in (("R", .19, 1.55, ylos, .27), ("L", -.27, 1.57, S_(o.t, o.t0 + .72 * (k - o.t0), o.t0 + .90 * (k - o.t0)), .23)):      # nyrkit jäävät koholle samaan asentoon, josta kooda.k01 lyö
+    ylos = S_(o.t, o.t0 + .44 * (k - o.t0), o.t0 + .74 * (k - o.t0))
+    for p, x, z, w, v in (("R", .19, 1.55, ylos, .27), ("L", -.27, 1.57, S_(o.t, o.t0 + .62 * (k - o.t0), o.t0 + .88 * (k - o.t0)), .23)):      # nyrkit jäävät koholle samaan asentoon, josta kooda.k01 lyö
         hakkaa_nyrkilla(e, p, x, z, [k], w, v)
-    DE.nayttele(o, h, e, lambda t: .3 + .65 * float(S_(t, o.t0 + .5 * (k - o.t0), o.t0 + .75 * (k - o.t0))), kangas=False)
+    DE.nayttele(o, h, e, lambda t: .3 + .65 * float(S_(t, o.t0 + .40 * (k - o.t0), o.t0 + .62 * (k - o.t0))), kangas=False)
     a = DE.seuraa(o, h, (2.2, -3.0, 2.4), (0, 0, 1.4), 120, 1.2, (.50, .66, 1.0), "Kuutamo")
-    AL.vain(o, (a,), h.osat)
+    b = DE.seuraa(o, h, (2.3, .10, 1.9), (0, 0, 1.5), 60, .7, (.50, .66, 1.0), "Kuun reuna")
+    AL.vain(o, (a, b), h.osat)
     N.valo(o.s, (2.6, -3.8, 3.2), (.1, 0, LAT + 1.4), 70, 1.0, (.50, .66, 1.0), "Kuu oveen")
     DE._ei_heijastu(o)
-    Lahipisara(o, irti, taysi, vire, kirkas, jaassa, r=.0072)
-    c = RASTA + [0, 0, -.018]
+    Lahipisara(o, irti, taysi, vire, kirkas, jaassa, koko=lambda t: 1 + .30 * jaassa(t), r=.0072, kide=jaassa)      # jäätyvä vesi laajenee
+    c = RASTA + [0, 0, -.012]
     su = np.array([.84, -.54, -.02])
-    o.kamera(lambda t, i: (c + su * (.50 - .07 * float(M.pehmea(t, o.t0, o.t1))), c + np.array([.0, .012, -.052]), 42), 3.2, lambda t, i: c, keinu=.03)
+    et = lambda t: .50 - .32 * float(np.clip((t - o.t0) / (o.t1 - o.t0), 0, 1)) ** 1.15           # kamera lähestyy tasaisesti koko otoksen; tausta pysyy paikallaan, pisara kasvaa
+    o.kamera(lambda t, i: (c + su * et(t), c + np.array([.026, .050, -.056]) * et(t) / .50, 42), 3.2, lambda t, i: c, keinu=.03)
+    o.joka(lambda t, i: setattr(o.kam.data.dof, "aperture_fstop", 3.2 * (.50 / et(t)) ** 1.35))      # tausta ei sumene lisää, kun tarkennus tulee lähelle: nyrkin nousu näkyy
 
 
 LISTA = [("p13", T("syke"), p13),

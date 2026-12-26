@@ -273,19 +273,65 @@ def _seisomatila(bus, a=-1.1, b=1.35):
         ti.inputs[0].default_value = (.90, .94, .95, 1)
 
 
+class Kotiranta(HM.Harju):
+    """Harju, mutta talon pihassa ja sen metsässä on yhtenäinen hanki niin kuin kotipihalla. hanki = [(x, y, säde)]."""
+    hanki = ()
+
+    def lumi(self, x, y, d=None):
+        l = super().lumi(x, y, d)
+        for a, b, r in self.hanki:
+            l = np.maximum(l, .97 * (1 - S_(np.hypot(np.asarray(x, float) - a, np.asarray(y, float) - b), .72 * r, r)))
+        return l
+
+
+def _paksu_katto(ta, kerroin=1.9):
+    """Katon lumi yhtä paksuna kuin kotipihalla: se kasvaa kohtisuoraan lapetta vasten, reunat pysyvät kiinni."""
+    c, q = math.cos(TA.KALT), math.sin(TA.KALT)
+    for ob, taka in ((ta.kattolumi, False), (ta.takalumi, True)):
+        V = np.empty(len(ob.data.vertices) * 3, np.float32)
+        ob.data.vertices.foreach_get("co", V)
+        V = V.reshape(-1, 3)
+        y = TA.SYV - V[:, 1] if taka else V[:, 1]
+        h = (V[:, 2] - TA.RAY_Z) * c - (y + TA.ULKO) * q
+        lisa = np.maximum(h, 0) * (kerroin - 1)
+        V[:, 1] += lisa * q * (1 if taka else -1)
+        V[:, 2] += lisa * c
+        ob.data.vertices.foreach_set("co", V.ravel())
+        ob.data.update()
+
+
+def _kotikuuset(o, maa, C, G):
+    """Kotipihan lumiset kuuset tieltä nähtynä: tiheä metsä talon takana (kuvassa oikealla) ja muutama päädyn vieressä. Talo ja pala järveä jäävät näkyviin."""
+    lin = [(C, G + d, 4.6) for d in ((0, -3), (0, 0), (0, 3))]
+    P = ME.kuuset(maa, alue=(-38.5, -17, 15, 74), tiheys=.16, siemen=6, vapaa=1.0, kiellot=[(*G, 9.5)], linjat=lin, lisat=[(-35.0, 18.5, 11.5), (-31.5, 20.5, 12.5), (-27.0, 21.5, 11.0), (-37.0, 22.0, 13.0), (-33.0, -.5, 11.0), (-36.0, 2.6, 9.5), (-28.5, -4.5, 12.5), (-37.0, -3.0, 12.0)])
+    P = P[maa.ranta(P[:, 0], P[:, 1]) > 1.5]
+    ME.ei_pudotusta(o, maa, P)
+
+
 def p05(o):
     """Silta huilulla: huilun ryöpyllä rengas tekee kartasta oikean talviyön. Tienvarsi. Hän on noussut bussista, ja tyhjän bussin ikkunassa hänen piirroksensa on hetken täsmälleen rannassa olevan talon päällä. Bussi lähtee ja vie piirroksen, talo jää. Edessä vanha postilaatikko, KALERVO. Hän seisoo tiellä ja katsoo valaistua ikkunaa."""
     HM.yo(o, usva=1 / 2600.0, kuu=.8, taivas=1.3)
     hu, lah, lop = T("silta_huilu"), tahti(373.5), o.t1                                    # bussi lähtee puolinuotilla: piirros ehtii olla talon päällä
     C0, C1 = np.array([7.4, -5.6, 1.62]), np.array([7.25, -5.45, 1.62])
     G, pk, mk = np.array([-29.0, 9.6]), np.array([5.92, -3.48]), np.array([3.62, -2.35])
-    maa, P, m = HM.harju(o, lahi=(-5, 9, -8, 12), kaista=(-40, 90), alue=(-50, 50, -60, 110), pysakki=False, tuuli=.04, kiellot=[(*C0[:2], 3.4), (*G, 13.0), (*pk, 2.0)], linjat=[(C0[:2], G + d, 3.2) for d in ((0, -4), (0, 0), (0, 4))])
+    alkup = HM.Harju
+    HM.Harju = Kotiranta
+    Kotiranta.hanki = [(*G, 19.0), (-29.0, 26.0, 17.0), (-28.0, 45.0, 20.0)]
+    try:
+        maa, P, m = HM.harju(o, lahi=(-5, 9, -8, 12), kaista=(-40, 90), alue=(-50, 50, -60, 110), pysakki=False, tuuli=.04, kiellot=[(*C0[:2], 3.4), (*G, 13.0), (*pk, 2.0), (-30.0, 22.0, 11.0), (-30.0, 36.0, 12.0)], linjat=[(C0[:2], G + d, 3.2) for d in ((0, -4), (0, 0), (0, 4))])
+    finally:
+        HM.Harju = alkup
+    Kotiranta.hanki, hanki_ = (), Kotiranta.hanki                                          # talo seisoo samalla korkeudella kuin ennen hankea: piirros on mitattu siihen
+    pohja_z = float(maa(*G))
+    Kotiranta.hanki = hanki_
     # talo rannassa: pääty tielle päin
     ko = .82
     sk = math.atan2(*(C0[:2] - G)[::-1]) + .10
-    ju = np.array([*G, float(maa(*G)) + 1.0]) - ko * np.array([math.cos(sk) * TA.X1 - math.sin(sk) * TA.SYV / 2, math.sin(sk) * TA.X1 + math.cos(sk) * TA.SYV / 2, 0])
+    ju = np.array([*G, pohja_z + 1.0]) - ko * np.array([math.cos(sk) * TA.X1 - math.sin(sk) * TA.SYV / 2, math.sin(sk) * TA.X1 + math.cos(sk) * TA.SYV / 2, 0])
     ta = TA.Talo(o, paikka=tuple(ju), suunta=sk, ikkunat={"iso": 1.0, "paaty": 1.0}, piha=False)
     ta.isa.scale = (ko,) * 3
+    _paksu_katto(ta)
+    _kotikuuset(o, maa, C0[:2], G)
     talo = lambda x, y, z: ta.M(ko * np.array([x, y, z]))
     # bussi lähtee liikkeelle, ja sen vasemmassa ikkunassa on piirros
     a = 2 * 15.0 / (lop - lah) ** 2                                                       # laulun alkaessa bussi on 15 metrin päässä

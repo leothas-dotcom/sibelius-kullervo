@@ -928,11 +928,18 @@ class Otsalamppu:
         uusi_r = uusi_r * (1 - taka) + r * taka
         V[:, 0] *= uusi_r / np.maximum(r, 1e-6)
         V[:, 2] *= uusi_r / np.maximum(r, 1e-6)
+        rk, nk = np.random.default_rng(12), n // m                                                          # nauhan yläpuolella tukka pullistuu tupsuina, jokainen eri verran: sileänä se näytti uimalakilta
+        qs = q.reshape(-1, m)[np.arange(nk), np.abs(dz.reshape(-1, m)).argmin(1)]                             # missä kohdassa päätä suortuva kohtaa nauhan
+        tup = sum(w * np.sin(k * qs + rk.uniform(0, 6.28)) for k, w in ((5, .30), (11, .40), (19, .30)))
+        kohouma = np.repeat(.010 + .009 * tup + .007 * rk.random(nk) ** 2, m) * M.pehmea(dz, .008, .040) * (1 - .75 * M.pehmea(dz, .055, .130))
+        su_ = V - [0, -.02, 0]
+        V += su_ / np.linalg.norm(su_, axis=1, keepdims=True) * np.maximum(kohouma, 0)[:, None]
         me.vertices.foreach_set("co", ((V + kes) @ N.C.T).astype(np.float32).ravel())
         kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06) * ~vapaa * (1 - taka)).reshape(-1, m)
         kiin = np.maximum.accumulate(kiin[:, ::-1], 1)[:, ::-1]                                              # tyvestä nauhaan asti
         for j in range(1, m):
             kiin[:, j] = np.maximum(kiin[:, j], kiin[:, j - 1] - 1.6 / m)
+        kiin *= 1 - .65 * M.pehmea(dz, .012, .050).reshape(-1, m)                                              # ja elää liikkeen mukana: vain nauhan kohta on kiinni
         import hahmo
         W = np.zeros((n, len(hahmo.HIUSLUUT)), np.float32)
         nimet = [hahmo.HIUSLUUT.index(g.name) for g in h.hius.vertex_groups]

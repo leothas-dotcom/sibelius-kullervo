@@ -251,7 +251,7 @@ def p09c(o):
 
 
 def p10(o):
-    """Kutsu yksin: kolme hiljaista koputusta ja odotus, pää painuksissa. Viimeinen kutsu ei enää lopu, vaan koputus kasvaa hakkaamiseksi, kun orkesteri tulee päälle. Yksi kuva viistosti takaa, niin että rystyset ja nyrkit näkyvät ovea vasten."""
+    """Kutsu yksin: kolme hiljaista koputusta ja odotus, pää painuksissa. Viimeinen kutsu ei enää lopu, vaan koputus kasvaa hakkaamiseksi, kun orkesteri tulee päälle. Hän koputtaa ja lyö oikealla kädellä, vasen kämmen nojaa oveen rinnan korkeudella koko ajan. Yksi kuva viistosti takaa, niin että molemmat kädet näkyvät ovea vasten."""
     ka, kb, lm = KUTSUT[-2], KUTSUT[-1], T("lapimurto_ylhaalla")
     iso = lyonnit(lm - .1, o.t1 + .1, .80)
     kaikki = [(q, .3) for q in ka] + [(q, .55) for q in kb] + iso
@@ -259,15 +259,13 @@ def p10(o):
     h = mies(o, 2)
     e = ovella(o, h, ko.maa, y=-.63, a=1.2, nop=.6, rauha=.5)
     nl = S_(o.t, kb[2] + .02, iso[0][0] - .18)
-    ryntaa(o, e, iso, .11, .16, .20)
+    ryntaa(o, e, iso, .10, .15, .16, yhdella=True)
     nojaa(e, .16 * (1 - S_(o.t, kb[0] - .8, kb[0])) * S_(o.t, o.t0 - .5, o.t0 + .5), luut={"neck01": .4, "neck02": .7, "neck03": .9, "head": 1.4})
     koputtaa(e, "R", .13, 1.40, ka, S_(o.t, ka[0] - 1.3, ka[0] - .5), .7)
     koputtaa(e, "R", .13, 1.42, kb, S_(o.t, ka[2] + .5, kb[0] - .6), 1.3, odotus=.03)
-    hakkaa_raivolla(e, "R", .25, 1.50, [q for q, _ in iso[::2]], nl)                     # koputus kasvaa hakkaamiseksi
-    hakkaa_raivolla(e, "L", -.27, 1.54, [q for q, _ in iso[1::2]], S_(o.t, kb[2] + .1, iso[0][0] + .35))
-    DE.nayttele(o, h, e, .95)
-    for p in "LR":
-        kooda.nyrkki_kiinni(h, o, lambda t, s: float(S_(t, kb[2] + .02, iso[0][0] - .10)), p)
+    hakkaa_nyrkilla(e, "R", .24, 1.50, [q for q, _ in iso], nl, .40, sivu=.26)            # koputus kasvaa hakkaamiseksi: veto olkapään yli sivulle ja taakse
+    e.ote("L", "kammen", keho((-.27, TA.OVI_Y, LAT + 1.50)), kierto=8, etaisyys=.006, kyynar=(.45, -.9, .25))      # paino on vasemman kämmenen varassa
+    DE.nayttele(o, h, e, (.12, .95), kangas=False)
     valaise(o, h, 34, 60)
     o.kamera(lambda t, i: (np.array([2.25, -1.36, LAT + 1.58]) + np.array([-.12, .06, 0]) * S_(t, o.t0, o.t1), np.array([.02, -.26, LAT + 1.36]), 40), 5.0, lambda t, i: h.P["neck03"][min(i, len(h.P["head"]) - 1)], keinu=.4)
 
@@ -278,13 +276,11 @@ def p11(o):
     ko = Koti(o, metsa=False, tarina=lambda t: tarahdys(t, het))
     h = mies(o, 2)
     e = ovella(o, h, ko.maa, y=-.62, a=2.0, nop=.6, rauha=.4)
-    ryntaa(o, e, het, .13, .19, .24)
-    hakkaa_raivolla(e, "R", .24, 1.52, [q for q, _ in het[::2]], 1.0)
-    hakkaa_raivolla(e, "L", -.27, 1.56, [q for q, _ in het[1::2]], 1.0)
+    ryntaa(o, e, het, .13, .19, .24, yhdella=True)
+    hakkaa_nyrkilla(e, "R", .24, 1.52, [q for q, _ in het], np.ones(e.n), .44, sivu=.28)                 # sama käsi kuin edellisessä kuvassa, nyt koko voimalla
+    e.ote("L", "kammen", keho((-.27, TA.OVI_Y, LAT + 1.50)), kierto=8, etaisyys=.006, kyynar=(.45, -.9, .25))
     e.katse(keho((0, .3, LAT + 1.5)), 1.0)
-    DE.nayttele(o, h, e, .95)
-    for p in "LR":
-        kooda.nyrkki_kiinni(h, o, lambda t, s: 1.0, p)
+    DE.nayttele(o, h, e, (.12, .95))
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .80 + .25 * S_(t, o.t0, o.t1), "huuto": .45 * max([math.exp(-max(t - q, 0) / .22) * (t >= q - .10) for q, _ in het] or [0.0]), "suru": .20}, raapays=False)
     HU.Huuru(o, h, vali=1.0, voima=1.6)
     Rapina(o, [(q + .05, .35 * w) for q, w in het])
