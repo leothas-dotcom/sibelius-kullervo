@@ -157,6 +157,8 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
     A = np.linalg.norm(fn, axis=1) * ((d[:, 1] > raja) & (w[tri].min(1) > .35))
     k_t = v[tri].mean(1)
     A *= 1 + 1.6 * np.exp(-(np.linalg.norm(k_t - C - np.array([-.012, .074, -.052]), axis=1) / .030) ** 2) + .9 * np.exp(-((k_t[:, 0] + .028) / .014) ** 2) * (k_t[:, 2] > C[2] - .05) * (k_t[:, 1] > C[1])      # päälaella ja jakauksella hiukset lähtevät eri suuntiin: tiheämpään, ettei päänahka paista
+    reuna = np.clip((d[:, 1] - raja) / .17, 0, 1)                                    # hiusraja harvenee otsalla: tiheä reuna teki siitä peruukin
+    A *= np.where(fz > .30, .10 + .90 * reuna ** 1.3, 1.0)
     vh, nh = v[:K.VARTALO_N], nr[:K.VARTALO_N]
     puu = cKDTree(vh)
     JAK, LAKI = -.028, C + np.array([-.012, .074, -.052])
@@ -173,7 +175,7 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
         r = p - C
         puoli = np.where(p[:, 0] + rng.normal(0, .003, q) > JAK, 1.0, -1.0)
         otsa = (r[:, 2] > .066) & (np.abs(p[:, 0]) < .058)
-        lyhyt = otsa & (rng.random(q) < np.where(puoli > 0, .60, .22))                                    # muutama suortuva otsalle, loput sivuun: kasvot jäävät auki
+        lyhyt = otsa & (rng.random(q) < np.where(puoli > 0, .48, .18))                                    # muutama suortuva otsalle, loput sivuun: kasvot jäävät auki
         kerros = np.clip(pe(r[:, 1], -.02, .09) * .75 + .25 * rng.random(q), 0, 1)     # päälaen hiukset ovat päällimmäisinä
         return puoli, lyhyt, kerros
     def kasvata(p, n0, puoli, lyhyt, kerros, loppu, L, kih, askel=.008):
@@ -224,7 +226,7 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
     loppu = lambda p, haj: ylaraja + .034 * np.clip((p[:, 2] - C[2] + .03) / .09, 0, 1) + rng.normal(0, haj, len(p))
     gp, gn = juuret(ng)
     gu, gl, gk = ominaisuudet(gp)
-    G, GS = kasvata(gp, gn, gu, gl, gk, loppu(gp, .013) + np.where(rng.random(ng) < .60, rng.uniform(.01, .095, ng), 0), rng.uniform(.060, .125, ng), np.clip(rng.normal(0, 1, (ng, 3)), -1.3, 1.3))
+    G, GS = kasvata(gp, gn, gu, gl, gk, loppu(gp, .013) + np.where(rng.random(ng) < .60, rng.uniform(.01, .095, ng), 0), rng.uniform(.045, .150, ng), np.clip(rng.normal(0, 1, (ng, 3)), -1.3, 1.3))
     # laine: tupsu kerrallaan, vapaassa osassa enemmän
     s = np.linspace(0, 1, m)
     ark = GS[:, None] * s

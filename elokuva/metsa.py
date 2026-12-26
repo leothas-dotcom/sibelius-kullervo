@@ -1266,7 +1266,7 @@ def _laki(o, alue=(-420, 420, 9, 900), tiheys=.024, lisat=(), **k):
             cx, cy = X.ravel()[F].mean(1), Y.ravel()[F].mean(1)
             F = F[~((cx > pois[0]) & (cx < pois[1]) & (cy > pois[2]) & (cy < pois[3]))]
         Q.verkko(nimi, np.stack([X, Y, f(X, Y)], -1).reshape(-1, 3), F, mat, silea=True)
-    NYKY.hanki = HK.Puuteri(NYKY, maa, m, -16, 16, -14, 22, .06)
+    NYKY.hanki = HK.Puuteri(NYKY, maa, m, -16, 16, -14, 22, .045)
     ruudukko("laakso", np.arange(-700, 701, 2.5), np.arange(-40, 1701, 2.5), maa, m, (-13.5, 13.5, -11.5, 19.5))
     tu = TU.Maa()                                                                       # Saana ja sen naapurit oikeasta korkeusmallista, ilman käyriä
     ruudukko("tunturit", np.arange(-7000, 7001, 25), np.arange(1650, 9500, 25), lambda x, y: tu._z(x + 700, y + 300) - tu.z0 - 45, TU.m_tunturi())
@@ -1405,7 +1405,7 @@ def m16a(o):
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .25)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .8, "ilo": .10 + .24 * S_(t, o.t0, o.t0 + .9)})
-    HU.Huuru(o, h, vali=1.6, voima=1.5)
+    HU.Huuru(o, h, vali=1.6, voima=.6)
     c = h.P["head"].mean(0)
     v = (N.valo(o.s, tuple(c + [1.9, 2.0, .6]), tuple(c), 22, .6, (1.0, .60, .28), "Kasvokulta"), N.valo(o.s, tuple(c + [-1.6, 1.4, .7]), tuple(c), 14, 1.8, (.50, .66, 1.0)), N.valo(o.s, tuple(c + [-.9, -1.9, 1.0]), tuple(c), 24, .8, (1.0, .62, .36)))
     AL.vain(o, v, h.osat)
@@ -1486,7 +1486,7 @@ def m18(o):
     e = _katse_ymparille(o, h, maa, .15)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"ilo": .5 * (1 - S_(t, o.t0 + .2, o.t0 + 1.8)), "suru": .8 * S_(t, o.t0 + 1.2, o.t0 + 4.2), "vakava": .3})
-    HU.Huuru(o, h, vali=2.0, voima=1.6)
+    HU.Huuru(o, h, vali=2.6, voima=.7)
     c = h.P["head"].mean(0)
     v = (N.valo(o.s, tuple(c + [1.7, 1.9, .8]), tuple(c), 90, .9, (1.0, .58, .28)), N.valo(o.s, tuple(c + [-1.4, -1.7, .7]), tuple(c), 26, 1.7, (.52, .70, 1.0)))
     AL.vain(o, v, h.osat)
