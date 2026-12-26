@@ -120,7 +120,7 @@ def p07d(o):
     kooda.nyrkit(h, o, "L", KOURA)
     avain(o, h, "L", sormissa=True)
     valaise(o, h, 5, 14)
-    t = N.valo(o.s, (1.15, -1.1, LAT + 1.45), tuple(pl + [-.05, 0, 0]), 12, .30, (1.0, .74, .48), "Avaimen valo")
+    t = N.valo(o.s, (1.15, -1.1, LAT + 1.45), tuple(pl + [-.05, 0, 0]), 7.5, .30, (1.0, .74, .48), "Avaimen valo")
     t.visible_glossy = False
     u = lambda q: float(S_(q, tc + .15 * L_, tc + .75 * L_))                              # ensin avain ja levy, sitten kuva nousee niin, että uusi lukko näkyy
     o.kamera(lambda q, i: (pl + np.array([.44, -1.16, .36]), pl + np.array([-.05 + .06 * u(q), 0, .06 + .19 * u(q)]), 62 - 27 * u(q)), 4.0, lambda q, i: pl, keinu=.2)
@@ -236,6 +236,7 @@ def p09c(o):
     e.katso(keho((x0 - .1, 2.4, za + .48)) * (1 - n) + .30 * np.column_stack([hae, 0 * hae, 0 * hae]) + keho((x0 - 4.0, -1.5, 1.2)) * n, .85)
     e.katse(ka, 1.0)
     e.kadet_irti("LR")
+    h.tuulessa((-.8, .3), .30, puuska=.6)                                                      # tuuli järveltä: tukka elää, vaikka hän on hiljaa
     DE.nayttele(o, h, e, .16)
     h.ilmeile(o.ruudut, o.t, lambda t: {"toivo": .75 * float(S_(t, n1, hu) * (1 - S_(t, ks[0], ks[2] + .4))), "suru": .30 + .55 * float(S_(t, ks[0], ks[2] + 1.0))})
     HU.Huuru(o, h, vali=2.6, voima=.25)
@@ -301,7 +302,7 @@ def p12(o):
     ko, h, e = pihalta(o, het, pudotus=lambda P: la + .10 + np.maximum(np.hypot(P[:, 0], P[:, 1]) - 9, 0) / 9, vyory=1.5, pilvi=.26, kamera=a[:2])
     jaljet(o, ko, None, TULOJALJET)
     Rapina(o, [(q + .05, .30 * w) for q, w in het], koko=.0045)
-    Rapina(o, [(la, 1.0), (la + .22, .5)], x=(TA.X0 - .3, TA.X1 + .3), y=-TA.ULKO - .03, z=TA.RAY_Z + .04, n=26000, koko=.0048, siemen=8, vauhti=3.1)
+    Rapina(o, [(la, 1.0), (la + .22, .5)], x=(TA.X0 - .3, TA.X1 + .3), y=-TA.ULKO - .03, z=TA.RAY_Z + .04, n=8000, koko=.0055, siemen=8, vauhti=2.4)
     ta = HA.Tahdet(o, lambda t: .35 + .65 * float(S_(t, ka + .1, ka + 1.2)), n=9000)
     ta.k = ta.k * .55
     a0, b0 = np.array([-1.7, -4.4, 1.75]), np.array([.1, 0, LAT + 1.5])

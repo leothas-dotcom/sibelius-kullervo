@@ -359,7 +359,7 @@ def valaise(o, h, lampusta=26, kuu=34, puoli=1, ikkuna=0.0):
             q.light_linking.receiver_collection = c
     a = DE.seuraa(o, h, (1.25 * puoli, .32, 2.20), (0, 0, 1.35), lampusta, .6, (1.0, .72, .44), "Lampusta")
     b = DE.seuraa(o, h, (2.6 * puoli, -3.4, 2.6), (0, 0, 1.2), kuu, 1.4, (.48, .64, 1.0), "Kuutamo")
-    o.joka(lambda t, i: setattr(a.data, "energy", 1.3 * lampusta * max(kuistilamppu(t), 1e-4)))
+    o.joka(lambda t, i: setattr(a.data, "energy", .72 * lampusta * max(kuistilamppu(t), 1e-4)))
     AL.vain(o, (a, b), h.osat)
     DE._ei_heijastu(o)
     return a, b
