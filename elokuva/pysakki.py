@@ -508,7 +508,7 @@ class Pysakki:
         c, s = math.cos(self.suunta), math.sin(self.suunta)
         return (np.asarray(P, float) - self.paikka) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
 
-    def _merkki(self, p, te, lu):
+    def _merkki(self, p, te, lu, lumi=True):
         x, y = p
         kel, mus, tak = N.aine("Merkin keltainen", (.83, .47, .012), .35), N.aine("Merkin musta", (.012, .012, .013), .4), N.aine("Merkin tausta", (.22, .23, .24), .5, .6)
         si, Z = N.aine("Sinkki", (.36, .38, .40), .45, .8), 2.25
@@ -528,6 +528,8 @@ class Pysakki:
             for r_, mat, d in ((.050, kel, .0048), (.040, mus, .0060)):
                 V = [(fx + sg * d, y + a_ + r_ * math.cos(q), Z - .072 + r_ * math.sin(q)) for a_ in (-.130, .130) for q in an]
                 ulos += [Q.verkko("merkin_pyora", V, np.arange(2 * n).reshape(2, n), mat)]
+        if not lumi:
+            return ulos
         ulos += [lumipatja("merkin_lumi", x - .036, x + .036, y - .32, y + .32, Z + .21, .030, lu, tark=.012, yli=.004, kinos=.3, siemen=6)]
         ulos += [lumipatja("tolpan_kinos", x - .22, x + .22, y - .2, y + .2, -.01, .09, lu, siemen=8)]
         return ulos
@@ -556,22 +558,34 @@ class Pysakki:
         return ulos
 
 
+class Merkki:
+    """Pelkkä keltainen linja-autopysäkin kilpi tolpassaan (sama kuin katoksella): paikka = tolpan juuri. Kilpi katsoo tien suuntaan molempiin suuntiin."""
+    def __init__(self, o, paikka, suunta=SUUNTA, lumi=False):
+        self.M, self.isa = _maail(paikka, suunta), _tyhja("merkki", paikka, suunta)
+        self.osat = Pysakki._merkki(self, (0.0, 0.0), None, m_pehmealumi(), lumi)
+        for q in self.osat:
+            q.parent = self.isa
+
+
 # ---------- bussi ----------
 
 class Bussi:
     """Itseajava matalalattiabussi, 12 x 2,55 x 3,1 m. rata(t) -> (x, y, suunta) tai (x, y, z, suunta): keskipiste ja ajosuunta (0 = +x). Paikallisesti +x eteen.
-    Säädöt: teho (ajovalot), sisa (sisävalo 0..1), poly (lumipöly), kaukaa(t) 0..1 (kaukovalot, ks. _kaukaa), keinu(t) (ajovalojen kirkkaus kaukaa). Attribuutit: isa, ajovalot, takavalot."""
+    Säädöt: teho (ajovalot), sisa (sisävalo 0..1), poly (lumipöly), kaukaa(t) 0..1 (kaukovalot, ks. _kaukaa), keinu(t) (ajovalojen kirkkaus kaukaa), ovi(t) 0..1 = etuovi aukeaa: lehdet työntyvät ulos ja liukuvat sivuille, aukko on oikea. Attribuutit: isa, ajovalot, takavalot."""
     PIT, LEV, KORK = 12.0, 2.55, 3.05
     AKS = (3.35, -2.75)
+    OVI_X = 4.55                                                                                         # etuoven keskikohta, oikea kylki (-y)
 
-    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 KOLI", maa=None, kaukaa=None, keinu=1.0):
+    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 KOLI", maa=None, kaukaa=None, keinu=1.0, ovi=None):
         self.o = o
         f = lambda t: (lambda q: (q[0], q[1], 0.0, q[2]) if len(q) == 3 else tuple(q))(tuple(float(x) for x in rata(t)))
         self.rata = f
         X = np.array([f(t) for t in o.t])
         self.isa = _tyhja("bussi")
         _polku(o, self.isa, X[:, :3], np.column_stack([0 * X[:, 3], 0 * X[:, 3], np.unwrap(X[:, 3])]))
-        self.osat = [self._kori(), *self._sisus(sisa), *self._pyorat(X)]
+        self.osat = [self._kori(ovi is not None), *self._sisus(sisa), *self._pyorat(X)]
+        if ovi is not None:
+            self.osat += self._ovi(ajassa(ovi))
         self.osat.append(Q.laatikot("b_pohja", [(4.95, 0, .235), (.30, 0, .225), (-4.7, 0, .235)], [(1.75, 2.16, .17), (4.6, 2.20, .19), (2.1, 2.16, .17)], N.aine("Bussin pohja", (.012, .013, .015), .8), viiste=.03))      # alustan helma: ilman sitä bussi näytti leijuvan
         v = Pistetaulu(o, 9, 40, .026, lambda t: self._linja(linja), teho=6.0, paikka=(self._nokka(2.62) - .16, 0, 2.62), kulma=math.pi / 2, koko=.40)
         w = Pistetaulu(o, 9, 11 if len(linja.split()[0]) > 1 else 7, .030, lambda t: np.pad(pisteet(linja.split()[0]), 1), teho=5.0, paikka=(-5.985, 0, 2.30), kulma=-math.pi / 2, koko=.40)      # linjan numero perässä
@@ -625,7 +639,31 @@ class Bussi:
         A[1:8, k:k + p.shape[1]] = p
         return A
 
-    def _kori(self):
+    def _ovi(self, f):
+        """Etuoven kaksi lehteä: ensin ulos kyljestä, sitten kumpikin omalle puolelleen. Kiinni ollessa ovi on kyljen pinnassa (_m_kori)."""
+        ke, la = N.aine("Oven kehys", (.012, .013, .015), .35), uusi("Oven lasi")
+        m, s, ul = la
+        s.t.links.new(s.n("ShaderNodeMixShader", {0: s.m("MULTIPLY", s.n("ShaderNodeFresnel", {"IOR": 1.45}), .8), 1: s.n("ShaderNodeBsdfTransparent", {"Color": (.62, .68, .70)}), 2: s.n("ShaderNodeBsdfGlossy", {"Roughness": .04})}).outputs[0], ul.inputs[0])
+        ulos, L, z0, z1, kor = [], .60, .40, 2.44, self.isa
+        for sg in (-1, 1):
+            c = (z0 + z1) / 2
+            leh = _tyhja("b_ovi", isa=kor)
+            for q in (Q.laatikot("b_ovi_kehys", [(-L / 2 + .025, 0, c), (L / 2 - .025, 0, c), (0, 0, z0 + .05), (0, 0, z1 - .035)], [(.05, .035, z1 - z0), (.05, .035, z1 - z0), (L, .035, .10), (L, .035, .07)], ke, viiste=.006),
+                      Q.laatikot("b_ovi_lasi", [(0, 0, c)], [(L - .08, .008, z1 - z0 - .14)], m),
+                      Q.putki("b_ovi_kahva", [(-sg * (L / 2 - .07), .05, 1.0), (-sg * (L / 2 - .07), .05, 1.2), (-sg * (L / 2 - .07), .05, 1.45)], .013, N.aine("Tanko", (.80, .42, .03), .35), 10)):
+                q.parent = leh
+                ulos.append(q)
+
+            def p(t, i, leh=leh, sg=sg):
+                x = float(f(t))
+                leh.location = (self.OVI_X + sg * (L / 2 + (L + .02) * float(S_(x, .22, 1.0))), -1.262 - .085 * float(S_(x, 0, .30)), 0)
+                for q in leh.children:
+                    q.hide_render = x < .004
+            self.o.joka(p)
+        self.o.joka(lambda t, i: DE._saada(self.m_kori, "ovi", 1.0 if float(f(t)) >= .004 else 0.0))
+        return ulos
+
+    def _kori(self, ovi=False):
         r0 = .30                                                                                         # katon pyöristys
         Z = np.r_[np.linspace(.27, self.KORK - r0, 60), self.KORK - r0 + r0 * np.sin(np.linspace(0, np.pi / 2, 12))[1:]]
         sis = np.r_[np.zeros(60), r0 * (1 - np.cos(np.linspace(0, np.pi / 2, 12)))[1:]]                    # paljonko ulkoreuna vetäytyy katolla
@@ -645,9 +683,9 @@ class Bussi:
         V = np.concatenate([np.column_stack([q, np.full(n, z)]) for q, z in zip(R_, Z)])
         i = np.arange(len(Z) - 1)[:, None] * n + np.arange(n)
         j = np.arange(len(Z) - 1)[:, None] * n + (np.arange(n) + 1) % n
-        return Q.verkko("bussin_kori", V, np.stack([i, j, j + n, i + n], -1).reshape(-1, 4), self._m_kori(), silea=True)
+        return Q.verkko("bussin_kori", V, np.stack([i, j, j + n, i + n], -1).reshape(-1, 4), self._m_kori(ovi), silea=True)
 
-    def _m_kori(self):
+    def _m_kori(self, ovi=False):
         m, s, ul = uusi("Bussin kori")
         P = s.n("ShaderNodeTexCoord", ulos="Object")
         o3 = s.n("ShaderNodeSeparateXYZ", {"Vector": P})
@@ -687,7 +725,10 @@ class Bussi:
         taka = J_(pera, TAI(J_(vali(z, .85, 2.05), vali(ay, 1.06, 1.125)), J_(vali(z, 2.62, 2.645), s.ala(ay, .5, .49))))
         e = s.v("ADD", s.v("ADD", s.v("SCALE", (.88, .94, 1.0), sk=s.m("MULTIPLY", etu, 26)), s.v("SCALE", (.85, .93, 1.0), sk=s.m("MULTIPLY", paiva, 9))), s.v("SCALE", (1.0, .020, .012), sk=s.m("MULTIPLY", taka, 9)))
         x_ = s.n("ShaderNodeMixShader", {0: TAI(etu, paiva, taka), 1: x_, 2: s.n("ShaderNodeEmission", {"Color": e, "Strength": 1.0})})
+        if ovi:                                                                                          # avoimen oven kohdalla kyljessä on reikä
+            kaari = TAI(kaari, J_(vali(x, self.OVI_X - .60, self.OVI_X + .60), vali(z, .37, 2.44), s.ala(y, -1.0, -1.02), s.arvo("ovi", 0.0)))
         s.t.links.new(s.n("ShaderNodeMixShader", {0: kaari, 1: x_, 2: s.n("ShaderNodeBsdfTransparent")}).outputs[0], ul.inputs[0])
+        self.m_kori = m
         return m
 
     def _sisus(self, sisa):
@@ -755,7 +796,7 @@ class Bussi:
             c, s = math.cos(a[3]), math.sin(a[3])
             for _ in range(3):
                 x, y = -6.2 + r.uniform(-.3, .5), r.choice([-1, 1]) * r.uniform(.3, 1.35)
-                z = a[2] + (0 if maa is None else float(maa(a[0], a[1]))) + r.uniform(.12, .5)
+                z = (a[2] if maa is None else float(maa(a[0], a[1]))) + r.uniform(.12, .5)                 # maa(x, y) on jo tien korkeus: sitä ei lasketa kahdesti
                 si = r.normal(0, .8) + np.sign(y) * .7
                 H_.append((t, a[0] + c * x - s * y, a[1] + s * x + c * y, z, v[0] * .30 - s * si, v[1] * .30 + c * si, r.uniform(.3, 1.3), r.uniform(.30, .62) * min(1.2, nop / 12), r.uniform(1.6, 3.4)))
         if H_:
@@ -800,6 +841,7 @@ class Otsalamppu:
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
         if nauha:
             R = iho + .0035 + .0045 * (1 - np.exp(-(a / .7) ** 2))                                       # otsalla ihoa vasten, muualla ohut hiuskerros alla
+            R = R - (R - iho + .004) * M.pehmea(np.abs(a), 1.0, 1.7)                                     # korvien takana nauha jää kokonaan tukan alle: päälaella se näytti mustalta raolta
             self._paina_hiukset(h, kes, a, iho, R, Z)
         P = []
         for dr, dz in ((0, -.0095), (.0020, -.0095), (.0020, .0095), (0, .0095)):
@@ -817,7 +859,7 @@ class Otsalamppu:
             ed = e
             E.append(tuple(e))
         _polku(o, self.isa, Pp, E)
-        na = Q.verkko("otsanauha", V @ C.T, np.stack([i, j, k(j), k(i)], -1).reshape(-1, 4), N.aine("Otsanauha", (.018, .020, .024), .9), silea=False)
+        na = Q.verkko("otsanauha", V @ C.T, np.stack([i, j, k(j), k(i)], -1)[(np.abs(a + np.pi / 72) < 1.62) | (not nauha)].reshape(-1, 4), N.aine("Otsanauha", (.018, .020, .024), .9), silea=False)
         r0 = float(R[np.argmin(np.abs(a))])
         e0 = (np.array([0, Z(0, r0) + .002, r0]) + kes - paa) @ C.T                                         # otsan pinta, Blenderin akselein
         mu, ha = N.aine("Lampun runko", (.020, .021, .024), .38), N.aine("Lampun reunus", (.55, .57, .60), .25, .9)
@@ -882,10 +924,12 @@ class Otsalamppu:
         vapaa = np.repeat(np.random.default_rng(8).random(n // m) < osuus, m)                                   # osa suortuvista valuu nauhan yli: muuten sen yläpuoli on yksi lätty kuin baskeri
         x = np.where(vapaa, np.maximum(x, ra - ih + .004 + .010 * np.repeat(np.random.default_rng(9).random(n // m), m)) * kv, x)
         uusi_r = np.where(kv & ~vapaa, ih + tila * (1 - np.exp(-x / tila)), np.where(kv & vapaa, ih + x, r))
+        taka = M.pehmea(np.abs(q), .95, 1.5)
+        uusi_r = uusi_r * (1 - taka) + r * taka
         V[:, 0] *= uusi_r / np.maximum(r, 1e-6)
         V[:, 2] *= uusi_r / np.maximum(r, 1e-6)
         me.vertices.foreach_set("co", ((V + kes) @ N.C.T).astype(np.float32).ravel())
-        kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06) * ~vapaa).reshape(-1, m)
+        kiin = (np.exp(-(dz / .022) ** 2) * (r < ra + .06) * ~vapaa * (1 - taka)).reshape(-1, m)
         kiin = np.maximum.accumulate(kiin[:, ::-1], 1)[:, ::-1]                                              # tyvestä nauhaan asti
         for j in range(1, m):
             kiin[:, j] = np.maximum(kiin[:, j], kiin[:, j - 1] - 1.6 / m)
@@ -977,9 +1021,13 @@ def istuu(o, h, penkki, suunta, istuin_z, a=.8, rauha=.9, noja=.16, jalat=(.40, 
         e.G[f"foot.{p}"] = np.tile(M.Ry(np.array(suunta + sg * .16)), (n, 1, 1))
         e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], ko, np.ones(n), np.tile(ete + y * .55 + siv * sg * .10, (n, 1)))
     P = e.P()
-    for p, sg in (("L", 1), ("R", -1)):
-        re = P[f"lowerleg01.{p}"] * .70 + P[f"upperleg01.{p}"] * .30
-        e.kasi(p, re + y * .115 - siv * sg * .02, 1.0, kyynar=siv * sg * .8 - y * .5 - ete * .3, kammen=(ete - siv * sg * .35 - y * .22, -y))
+    for p, sg in (("L", 1), ("R", -1)):                                                                      # kämmen lepää reiden päällä: kohta ja normaali reidestä itsestään
+        r, po = P[f"upperleg01.{p}"], P[f"lowerleg01.{p}"]
+        u = (po - r).mean(0)
+        u /= np.linalg.norm(u)
+        nv = y - u * (y @ u) - siv * sg * .12
+        nv /= np.linalg.norm(nv)
+        e.ote(p, "kammen", r + (po - r) * .86 + nv * .140 + siv * sg * .012, nv, sormet=u - siv * sg * .16, nojaa=True, kourat=.16, kyynar=siv * sg * .32 - y * .92 - ete * .25)
     return e
 
 
