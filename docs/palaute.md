@@ -27,9 +27,10 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
-| Istuminen | 5 6 | `askel.istuva` + tallenne: 14_31 (penkki), 13_05 + `kyynarpaat_reisilla` (portaat), 82_05 (maassa). Tuki mitataan: `KUVA=1 mittaa.py` tulostaa TUKI-rivit (istuin, kengät, selkä mm pinnasta) |
+| Istuminen | 5 6 | tallenne 13_05 (portaat, etukumarassa), 14_31 (penkki), 82_05 (maassa) + `askel.istuva`. Vartalon kumarrus sovitetaan istuimen korkeuteen (`askel.oikaise`), ja kyynärvarret lepäävät polvilla mitatusta kohdasta (`askel.kasivarret_polvilla`). Kädet eivät makaa polvilla eivätkä mene niiden läpi. Tuki mitataan: `KUVA=1 mittaa.py` (TUKI-rivit) |
 | Seisominen rauhassa | 5 | tallenne 113_16 ja `.nollaa()`: CMU-tallenteissa polvet ovat seistessä 14–28 astetta koukussa, nollakohta on väärä. Haara-asento (77_02) jää muualle |
-| Mikään ei mene läpi | 2 4 5 | asento valitaan niin, että väliin jää ilmaa; ei korjata jälkikäteen senteillä |
+| Mikään ei mene läpi | 2 4 5 6 | **mitataan ennen kuin mitään näytetään:** `sovitus.py` näyttää ja mittaa asennon hänen oikealla vaatteisella kehollaan ilman Blenderiä, `mittaa.py` (NOPEA=1, ei ASENNOT) mittaa jokaisen ruudun, ja `tarkistus.py lapi` kertoo, onko kaikki mitattu nykyisestä koodista. `koko.py` ei anna videolle puhdasta nimeä ilman sitä. Tikku-ukko tai arvattu säde ei ole mittaus |
+| Kartta (korkeuskäyrät) | 1 2 4 6 | aina sama musta kartta kuin 1:24:ssä (`saumat.s02`): turkoosit käyrät, kultainen reitti kuvan reunaan asti, ei järveä, ei aurinkoa, ei päivää, reitti kulkee maalla. Karttaan leikataan suoraan. Ajan kulun kertovat vain koko taivaan täyttävät tähdet |
 | Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
 | Pyörän vauhti | 1 2 4 5 | yksi nopeuskäyrä koko ajolle (`ajo.py`), musiikki näkyy railoissa ja kamerassa |
 | Myrsky ja sää | 1 4 5 | yksi voimakäyrä yli leikkausten, alkaa ennen huippua |
@@ -47,17 +48,19 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 |---|---|---|---|---|
 | 1 | 3:13 | m14 | myrsky peittää Saanan, joka oli kohtauksen pointti: vähän vähemmän myrskyä | tehty: lumi matalana, Saana näkyy koko otoksen |
 | 2 | 3:47 | m20 | ketjun katkeaminen puuttuu kokonaan: takaisin niin, että se näkyy | tehty: oma lähikuva m20b, ketju katkeaa puhaltimien vastauksella (tahti 152.5) |
-| 3 | 8:12–9:15 | p01–p05 | vuorokausi: aamu bussiin ja bussissa → päivä kuluu kartalla → ilta, kun lukee SEURAAVA ÄIJÖLÄ | tehty: aamu bussissa → päivä kartalla → aurinko laskee kartalla → iltahämärä bussissa |
+| 3 | 8:12–9:15 | p01–p05 | vuorokausi: aamu bussiin ja bussissa → päivä kuluu kartalla → ilta, kun lukee SEURAAVA ÄIJÖLÄ | tehty: aamu bussissa → kartta ja tähdet (aika kuluu) → ilta, kun näytössä lukee SEURAAVA ÄIJÖLÄ. Kartalla ei ole päivää |
 | 4 | 8:48 | p03b | ei ympyrää, leikkaus suoraan karttaan | tehty: suora leikkaus lautasella |
 | 5 | 8:53 | p04 | tähtitaivas täyteen, maailman reuna ei näy; pyörimissuunta tarkistetaan | tehty: tähdet taivaanrantaan asti, maasto jatkuu; kamera katsoo etelä-kaakkoon, joten tähdet nousevat vasemmalta ja laskevat oikealle (Niko oli oikeassa) |
 | 6 | 9:15 | p06, p07 | kävely vaivalloinen, kädet villapaidan läpi | tehty: harjutien kävely, kangas päällä |
 | 7 | 10:14 | p09b | isän jalkojen varjo välkkyy, mustia laatikoita; tulee kerran, seisoo ja lähtee | tehty: varjo 10:19–10:22, lautojen tärinä pois |
-| 8 | 11:13 | p14–p14k | istuessa kädet staattiset ja polvien läpi | tehty: tallenne 13_05 omassa vauhdissa, kyynärpäät reisillä, kädet polvien välissä (`askel.kyynarpaat_reisilla`) |
+| 8 | 11:13 | p14–p14k | istuessa kädet staattiset ja polvien läpi | tehty uudestaan 15.5x: kyynärvarret polvilla, ranteet löysästi ristissä; mitattu joka ruudulta oikeasta kehosta, 0 läpimenoa (ensimmäisessä korjauksessa kädet olivat 8 cm reisien sisällä) |
 | 9 | 11:36 | p14k | isän varjo alien, ojentaa kättä, alkaa ilmasta | tehty: tulee oviaukosta, lippalakki, kädet sivuilla |
 | 10 | 11:43 | p14l–p14b | paluu: ei nousua; hän istuu, maailma vaihtuu, hän havahtuu | tehty: sama kuva kesällä ja talvella, hän istuu, säpsähtää (sama tallenne takaperin) ja katsoo ovelle; nousu jää leikkaukseen |
 | 11 | 11:58 | p14c | lumihiutale pisarassa pois, pisarat luonnollisiksi | tehty: kirkas pisara jääpuikon kärjessä |
 | 12 | 12:12 | k02 | huudon villapaita putki, hartiat miten sattuu | tehty: kangas päällä, molemmat kädet ylös tallenteesta 19_10 |
-| 13 | 12:50 | k06, k07 | jalkaterä pystyssä, jalat yhdessä: oma haara-asento | tehty: jalkaterät tasan, haara-asento |
+| 13 | 12:50 | k06, k07 | jalkaterä pystyssä, jalat yhdessä: oma haara-asento | tehty: jalkaterät tasan, haara-asento; portaissa jalka ei uppoa askelmaan |
+
+**Koekuvista klo 15.2x:** 1) kädet menivät yhä reisien läpi, vaikka sanoin asennon olevan kunnossa → en ollut mitannut sitä; nyt mittaus on pakollinen · 2) kartassa oli järvi, aurinko ja päivä → "samannäköinen kuin ne aikaisemmat korkeuskäyrät, plus nuo tähdet" · 3) tie meni järveen → penger ja lähtö maalta · 4) "päivä kuluu kartalla" tarkoitti, että **aika kuluu**, ei että kuvassa on päivä: kun Nikon lauseen voi ymmärtää kahdella tavalla, valitaan se, joka muuttaa vähiten hyväksyttyä kuvaa.
 
 **Hyvää tässä katselussa:** käsien nosto auringossa · myrskyn nousu · koputukset ("oikeassa taimissa") ja ilmeet · siirtymä takaumaan · punainen silmä ("äärettömän hyvä") · tähdet kohokohdassa · lopun varjot · bussi · lopun kääntyminen.
 **Opit:** yhden ruudun vika ei näy kuvasarjasta → `elokuva/valke.py` ajetaan aina ennen kokoamista · `kangas=False` tekee neuleesta jäykän putken → lähikuvissa ja käsien noustessa kangas on päällä · tallennetta ei venytetä: neljän sekunnin istuminen puolessa minuutissa on patsas, tallenne soitetaan omassa vauhdissaan edestakaisin · kun Niko sanoo, ettei jokin näy kunnolla, se tehdään näkyväksi eikä jätetä pois.

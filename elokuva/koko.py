@@ -115,6 +115,12 @@ if __name__ == "__main__":
     ulos, t0, t1 = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else J[0][1], float(sys.argv[3]) if len(sys.argv) > 3 else aanen_kesto()
     if not LV.LEIMA.exists() or LV.LEIMA.read_text().strip() != LV.jalki():                                      # docs/palaute.md: Niko näkee vain tarkistetun version
         ulos = str(Path(ulos).with_name(Path(ulos).stem + "_TARKISTAMATTA" + Path(ulos).suffix)); print("TARKISTAMATTA: koodi on muuttunut viimeisen läpimenneen tarkistuksen jälkeen (elokuva/tarkistus.py)")
+    import tarkistus
+    pu, vi = tarkistus.lapimenot([q[0] for q in J], LV.jalki())
+    if pu or vi:
+        print(f"LÄPIMENOT: mittaamatta {len(pu)} otosta {' '.join(pu[:12])}; vikoja {len(vi)}: " + "; ".join(f"{q[0]} {q[1]} -> {q[2]} {q[3]} mm" for q in vi[:8]))
+        if "TARKISTAMATTA" not in ulos:
+            ulos = str(Path(ulos).with_name(Path(ulos).stem + "_TARKISTAMATTA" + Path(ulos).suffix))
     ty, tila = [], {}
     nykyinen = 0
     for f in range(round(t0 * FPS), round(t1 * FPS)):

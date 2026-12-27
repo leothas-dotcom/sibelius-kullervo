@@ -32,6 +32,7 @@ def seuraa_maa(luokka, nimi, luut, maa):
     setattr(luokka, nimi, f)
 seuraa_maa(tunturi, "maahan", lambda x: x[0].luut, lambda x: x[1])
 seuraa_maa(askel.Askellus, "__init__", lambda x: x[2].luut, lambda x: x[3])
+seuraa_maa(askel.Tallenne, "__init__", lambda x: x[2].luut, lambda x: x[3])
 # käsin laskettu askellus merkitään: ensin haetaan tallenne, oma liike kelpaa vain, jos se on varmasti laadukas (Niko 27.12.2026). Paikallaan seisova Askellus ilman askelia on tallenne, se käy.
 keksitty = {}
 def laskettu(self, o, h, maa, A, *x, _v=askel.Askellus.__init__, **k):
@@ -87,8 +88,12 @@ if os.environ.get("ELOKUVA") in ("metsa", "tuisku"):          # metsä, pilvet, 
     hanki.Hanki = Tyhja
     hanki.tulojalki = hanki.pyoran_jaljet = lambda *a, **k: None
     if hasattr(O, "Syttyvat"): O.Syttyvat = Tyhja
+mitatut = []
+
+
 def lapi(n, o):
     """Joka ruutu kapseleilla, pahin ruutu joka jaksosta oikeista verkoista. Hälytys jää voimaan vain, jos oikea verkkokin menee läpi."""
+    mitatut.append(n)
     for h in tehdyt:
         if h.nimi == "Sukulainen" or not hasattr(h, "P"):                                  # isä on vain varjo
             continue
@@ -209,6 +214,7 @@ def kuvat(n, o):
     s.render.use_motion_blur = False; s.render.film_transparent = False; s.view_settings.view_transform = "Standard"; s.world = None; s.render.image_settings.file_format = "PNG"
     ca = bpy.data.cameras.new("tarkistus"); ko = bpy.data.objects.new("tarkistus", ca); s.collection.objects.link(ko); ca.type = "ORTHO"; ca.clip_start = .01
     ajat = [min(o.n - 1, int(o.n * q)) for q in ((.04, .35, .65, .96) if o.n > 30 else (.1, .8))]
+    if os.environ.get("TUKI"): ajat = list(range(0, o.n, int(os.environ["TUKI"])))            # TUKI=12: vain tukirivit joka 12. ruudulta, ei kuvia
     for j_, i in enumerate(ajat):
         s.frame_set(int(o.ruudut[i]))
         for fn_ in o.paivitykset:
@@ -219,6 +225,7 @@ def kuvat(n, o):
             if q not in nay: q.hide_render = True
         try: tuki(n, o, h, i, nay)
         except Exception as ex: print("TUKI", n, "ei mitattu", repr(ex)[:120], file=loki)
+        if os.environ.get("TUKI"): continue
         for r_, (koh, lev) in enumerate((((P["head"] + (P["foot.L"] + P["foot.R"]) / 2) / 2 + [0, 0, .06], 2.05), (P["wrist.L"] * .45 + P["finger3-1.L"] * .55, .34), (P["wrist.R"] * .45 + P["finger3-1.R"] * .55, .34))):
             su = koh - X[:3, 3]; su = su / np.linalg.norm(su); xx = np.cross(su, [0, 0, 1.0]); xx = xx / (np.linalg.norm(xx) + 1e-9); yy = np.cross(xx, su); m = np.column_stack([xx, yy, -su])
             ko.matrix_world = Matrix([[*map(float, m[b]), float((koh - su * (3.0 if lev > 1 else .45))[b])] for b in range(3)] + [[0, 0, 0, 1]]); ca.ortho_scale = lev; s.camera = ko
@@ -242,7 +249,9 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
         if os.environ.get("KUVA"):
             kuvat(n, o); continue
         if os.environ.get("ASENNOT"):
-            asennot(n, o); continue
+            asennot(n, o)
+            print(f"LÄPIMENOJA EI MITATTU {n}: ASENNOT=1 mittaa vain liikkeen", file=loki)      # hiljaisuus ei ole hyväksyntä (27.12.2026: kädet olivat 8 cm reisien sisällä, eikä kukaan huomannut)
+            continue
         e0 = getattr(o, "esirulla", (1, 0))[0]
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
@@ -284,7 +293,7 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
             ka = (int(np.degrees(np.abs(su[k:] - su[:-k]).max())), int(np.degrees(np.ptp(su)))) if k > 0 else (0, 0)
             R_ = np.asarray(h.P["root"]); su_ = np.degrees(su + 0.0)                                  # jatkuvuus: missä hän on ja minne päin, otoksen alussa ja lopussa (verrataan edelliseen otokseen)
             print(f"PAIKKA {n} {getattr(h, 'nimi', '')} t {t0:.2f}-{t1:.2f} alku {R_[0, 0]:.2f} {R_[0, 1]:.2f} z {R_[0, 2]:.2f} suunta {su_[0]:.0f} loppu {R_[-1, 0]:.2f} {R_[-1, 1]:.2f} z {R_[-1, 2]:.2f} suunta {su_[-1]:.0f}", file=loki)
-            print(n, "läpimenot:", viat or "EI YHTÄÄN", "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "|", "; ".join(kasi), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
+            print(n, "läpimenot:", viat or ("mitataan lopussa (LÄPI-rivit)" if os.environ.get("NOPEA") else "EI YHTÄÄN"), "| jalan liuku m/s (p90)", liuku, "| pään nykäys", round(float(nyk), 4), "|", "; ".join(kasi), "| kääntyy ° (½ s, koko)", ka, "PYÖRÄHDYS" if ka[0] > 100 or ka[1] > 200 else "", file=loki)
         if os.environ.get("PROFIILI"):
             import cProfile, io, pstats
             pr = cProfile.Profile(); pr.runcall(lapi, n, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("tottime").print_stats(18); print(b.getvalue(), file=loki)
@@ -296,4 +305,9 @@ for ok, ku, d2, n, i, a_, b_, e0, e1, d, p, kpl in sorted(LAPI, key=lambda q: (n
     print(f"{'LÄPI' if ok else 'KARSITTU'} {n} ruutu {i} {a_} -> {b_} {1000 * d2:.0f} mm" + f" | ruudut {e0}-{e1}, kapseleista {1000 * d:.0f} mm{f', jaksoja {kpl}' if kpl > 1 else ''}{'' if ku else ', kuvan ulkopuolella'}{'' if p is None else f', kohdassa {p}'}", file=loki)
 for o_, k_ in keksitty.items():
     print(f"TARKISTA LIIKE {getattr(o_, 'nimi_', '')} {o_.t0:.1f}-{o_.t1:.1f} s: {k_} käsin laskettua askelta: onko tälle tallenne (liike.Kavely, hanki.kahlaa, askel.Kaanto)", file=loki)
+if mitatut and int(os.environ.get("VALI", "1")) == 1 and os.environ.get("TARKKA", "1") == "1":              # tulos talteen otos kerrallaan: koko.py ei anna videolle puhdasta nimeä ilman tätä (tarkistus.py: lapimenot)
+    import json, levytys
+    k_ = Path("build/elokuva/asennot/lapi"); k_.mkdir(parents=True, exist_ok=True)
+    for n in mitatut:
+        (k_ / f"{n}.json").write_text(json.dumps(dict(jalki=levytys.jalki(), viat=[[a_, b_, round(1000 * d2), i, e0, e1] for ok, ku, d2, m, i, a_, b_, e0, e1, *_ in LAPI if m == n and ok and ku]), ensure_ascii=False), encoding="utf-8")
 print("VALMIS", file=loki)

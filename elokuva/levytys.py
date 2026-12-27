@@ -31,5 +31,5 @@ def jalki():
     import hashlib
     h = hashlib.sha1()
     for f in sorted([*(JUURI / "elokuva").glob("*.py"), *(JUURI / "annotations").glob(f"*_{LEV}.json")]):
-        if f.name not in ("tarkistus.py", "mittaa.py", "lapaisy.py", "koko.py", "arkit.py", "ajoitus.py", "listaa.py"): h.update(f.name.encode() + f.read_bytes().replace(b"\r\n", b"\n"))
+        if f.name not in ("tarkistus.py", "mittaa.py", "lapaisy.py", "koko.py", "arkit.py", "ajoitus.py", "listaa.py", "sovitus.py", "valke.py", "kadet.py", "hartiat.py", "tallennehaku.py"): h.update(f.name.encode() + f.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]

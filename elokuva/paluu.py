@@ -203,26 +203,28 @@ def p03(o):
 
 
 def _kartalla(o):
-    """Kotimatka kartalla (p03b ja p04 ovat sama kuva ja sama rata): yksi päivä aamusta tähtiin."""
+    """Kotimatka kartalla (p03b ja p04 ovat sama kuva ja sama rata). Täsmälleen sama musta kartta kuin 1:24:ssä (SA.s02): turkoosit käyrät, kultainen reitti, ei järveä eikä päivää. Ajan kulun kertovat vain tähdet, jotka täyttävät koko taivaan ja kiertävät.
+    Niko 27.12.2026: "korkeuskäyrällä, joka on samannäköinen kuin ne aikaisemmat korkeuskäyrät, plus nuo tähdet, niin se tarkoittaa sitä, että aika kuluu"."""
     o.valotus = .1
+    SA.musta(o)
+    tl = T("lautanen_3")
     with SA.kotikartta():
-        k = SA.Kartta(o, **{**SA.KARTTA_KOTI, "kantama": 12000})
+        k = SA.Kartta(o, **SA.KARTTA_KOTI)
         SA.kartan_jatke(k)
-        SA.Paivataivas(o, k, SA.kotipaiva)
         SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Tahtikaaret(o, SA.kotikierto, lambda t: float(S_(SA.kotipaiva(t), .76, .94)), SA.NAPA, n=2800, suunta=-1, ranta=(-.020, -.004), teho=1.0, pisin=.50)
-        o.joka(lambda t, i: DE._saada(k.m, "teho", SA.kotivalo(t) * (1.5 - .5 * float(S_(SA.kotipaiva(t), .6, .9)))))
+        SA.Tahtikaaret(o, SA.kotikierto, lambda t: .55 + .45 * float(S_(t, tl + 1.0, T("laajennus"))), SA.NAPA, n=2800, suunta=-1, ranta=(-.028, -.012), teho=.85, pisin=.50)
+        o.joka(lambda t, i: DE._saada(k.m, "teho", SA.kotivalo(t) + 3.0 * math.exp(-max(t - tl, 0) / .5)))      # käyrät välähtävät lautasella, johon leikataan
         C, K, mm = SA.kotilento()(o)
     o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
 
 
 def p03b(o):
-    """Lautanen, teeman huippu: suora leikkaus karttaan. Aamu kartalla: valopiste lähtee harjulta, aurinko nousee vasemmalta ja kulkee keskipäivään ja iltapäivään, ja varjot kiertävät maastossa (Niko 27.12.2026: ei rengasta, päivä kuluu kartalla)."""
+    """Lautanen, teeman huippu: suora leikkaus karttaan niin kuin 1:24:ssä. Valopiste on matkalla, ja koko taivas on täynnä tähtiä."""
     _kartalla(o)
 
 
 def p04(o):
-    """Laajennus, sama siltateema kuin alussa mutta leveänä: aurinko laskee oikealle, tähdet syttyvät ja kiertävät vasemmalta oikealle niin kuin etelätaivaalla. Kun teema laskeutuu, on ilta ja ollaan taas bussissa (p04b)."""
+    """Laajennus, sama siltateema kuin alussa mutta leveänä: tähdet kiertävät vasemmalta oikealle niin kuin etelätaivaalla, ja aika kuluu. Kun teema laskeutuu, on ilta ja ollaan taas bussissa (p04b)."""
     _kartalla(o)
 
 

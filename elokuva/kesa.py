@@ -572,7 +572,7 @@ def p14y(o):
 
 
 KESAN_ISTUMA = ("13_05", 19.2, 23.2)                                                    # hän istuu kyynärpäät reisillä, kädet riippuvat polvien välissä. 14_31:n kyynärvarret leijuivat reisien päällä, ja kolme sekuntia oli venytetty puoleen minuuttiin: patsas (Niko, katselu 6). 13_04:n kädet penkillä vetivät hartiat taakse
-VAIPUU, SUORANA = 18.62, 18.10                                                         # sama tallenne takaperin: kyynärpäät irtoavat polvilta ja selkä suoristuu (0,7 s) = hän hätkähtää
+VAIPUU, SUORANA = 18.62, 18.18                                                         # sama tallenne takaperin: kyynärpäät irtoavat polvilta ja selkä suoristuu (0,7 s) = hän hätkähtää
 
 
 def istuman_kartta():
@@ -588,15 +588,25 @@ def istuman_kartta():
     return L
 
 
-def kesalla(o, h, kosketus=True):
-    """Hän istuu kuistin reunalla, jalat toisella rapulla: asento ja elo ovat oikean ihmisen tallenteesta. Kyynärpäät lepäävät reisillä (AS.kyynarpaat_reisilla sovittaa ne Kullervon reisien mittoihin).
-    Sama musiikin hetki antaa aina saman asennon, joten se jatkuu leikkausten yli, myös kesästä talveen. kosketus=False: kutsuja sovittaa kyynärpäät itse käännöksen jälkeen (istuma_kosketus)."""
-    e = AS.istuva(o, h, KESAN_ISTUMA[0], istuman_kartta(), ISTUU, 0.0, LAT, LAT - 2 * TA.NOUSU, kohta=21.0, reisille=False)
-    return istuma_kosketus(e) if kosketus else e
+OIKAISU = 28                                                                           # näin paljon ylempänä hänen vartalonsa on kuin tallenteen ihmisellä: hänen polvensa ovat matalalla rapulla lantion korkeudella, tallenteessa jakkaran korkeudella
 
 
-def istuma_kosketus(e):
-    return AS.kyynarpaat_reisilla(e, S_(e.tb, 17.98, 18.36))
+def kesalla(o, h, kaanny=None):
+    """Hän istuu kuistin reunalla, jalat toisella rapulla: asento ja elo ovat oikean ihmisen tallenteesta, ja vain mittasuhteet sovitetaan. Kyynärvarret lepäävät polvilla ja ranteet ovat löysästi ristissä (AS.kasivarret_polvilla, mitattu hänen omasta kehostaan).
+    Sama musiikin hetki antaa aina saman asennon, joten se jatkuu leikkausten yli, myös kesästä talveen. kaanny(e) = vartalon käännös, joka tehdään ennen kuin kädet lasketaan polville."""
+    ta, a, _ = KESAN_ISTUMA
+    istuu_ = lambda kartta: AS.istuva(o, h, ta, kartta, ISTUU, 0.0, LAT, LAT - 2 * TA.NOUSU, kohta=21.0, reisille=False)
+    e, kadet = istuu_(istuman_kartta()), istuu_([(t, max(b, a)) for t, b in istuman_kartta()])      # säpsähdyksessä tallenteen kädet irtoavat toisistaan: silloin vain vartalo liikkuu, käsien asento on rauhallisesta kohdasta
+    for p in "LR":
+        R = e.G[f"shoulder01.{p}"] @ np.swapaxes(kadet.G[f"shoulder01.{p}"], 1, 2)
+        for l in e.G:
+            if l.endswith("." + p) and l.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")):
+                e.G[l] = R @ kadet.G[l]
+    AS.oikaise(e, OIKAISU)
+    ennen = {l: g.copy() for l, g in e.G.items()}, e.P()
+    if kaanny:
+        kaanny(e)
+    return AS.kasivarret_polvilla(e, elo=.8 * S_(e.tb, 18.55, 19.2), ennen=ennen)
 
 
 # Kameran paikka hänen päästään: kesän viimeinen ja talven ensimmäinen kuva ovat sama kuva
@@ -667,9 +677,7 @@ def p14b(o):
     oh, va = T("syke_ohenee"), T("syke_viimeinen_aani")
     ko = Koti(o, kuu=.95, tippa=(), usva=1 / 2600.0)
     h = mies(o, 2)
-    e = kesalla(o, h, kosketus=False)
-    AS.kierra(e, math.radians(40) * S_(o.t, oh + 1.75, oh + 3.0) * (1 - .80 * S_(o.t, oh + 4.9, va + .3)))      # hän katsoo olkansa yli ovea ja kääntyy hitaasti takaisin
-    istuma_kosketus(e)
+    e = kesalla(o, h, lambda e: AS.kierra(e, math.radians(40) * S_(o.t, oh + 1.75, oh + 3.0) * (1 - .80 * S_(o.t, oh + 4.9, va + .3))))      # hän katsoo olkansa yli ovea ja kääntyy hitaasti takaisin
     alas = S_(o.t, oh + 4.9, va)
     ov = keho((.30, -.02, LAT + 1.40))
     kat = S_(o.t, oh + 1.6, oh + 2.7) * (1 - S_(o.t, oh + 4.9, va + .2))

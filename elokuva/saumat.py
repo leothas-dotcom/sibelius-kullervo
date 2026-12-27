@@ -519,9 +519,21 @@ def kotitie():
     return tasaa(M.gauss(tasaa(np.vstack([np.column_stack([hx, ha]), [(x[i], y[j]) for i, j in r[1:]]]), 10.0), 6), 2.0)
 
 
+@functools.lru_cache(1)
+def kotimaa():
+    """Kotimatkan maasto, jossa tie ei kulje missään järven poikki: matalat salmet ylitetään kapealla penkereellä (Niko 27.12.2026: "tuo tie menisi tuonne järveen")."""
+    x, y, z = kotimaailma()
+    P, z = kotitie(), z.copy()
+    for a, b in P[korkeus(P[:, 0], P[:, 1], (x, y, z)) < 3.0][::4]:
+        i, j = (slice(max(0, int((q - c[0] - 60) / KOTIASKEL)), int((q - c[0] + 60) / KOTIASKEL) + 2) for q, c in ((a, x), (b, y)))
+        d = np.hypot(x[i][:, None] - a, y[j][None] - b)
+        z[i, j] = np.maximum(z[i, j], 3.2 * (1 - S_(d, 16, 44)))
+    return x, y, z
+
+
 def kotikartta():
     """Kotimatkan kartta voimaan otoksen rakentamisen ja mittaamisen ajaksi."""
-    return toinen_maa(kotimaailma(), kotitie())
+    return toinen_maa(kotimaa(), kotitie())
 
 
 @functools.lru_cache(1)
@@ -529,7 +541,7 @@ def _kotimatka():
     """Pallon matka: karttaan leikataan lautasella, ja piste kulkee heti musiikin vauhtia, joka hidastuu laajennuksen mukana ja pysähtyy huilulle."""
     tl, la, lk, si = (T(q) for q in ("lautanen_3", "laajennus", "laajennus_laskee", "silta_huilu"))
     g = np.arange(tl - 3, si + 1, .01)
-    s0 = 2.0 * int(np.argmin(np.abs(kotitie()[:400, 1] - LAHTO)))
+    s0 = LAHTO
     p = s0 + BUSSI * np.r_[0, np.cumsum(1 - S_(g[1:], la, la + 1.5))] * .01
     p -= np.interp(tl, g, p) - s0
     a = tl
@@ -538,7 +550,7 @@ def _kotimatka():
     return g, p + (2.0 * (len(kotitie()) - 1) - p[-1]) * q
 
 
-LAHTO = 60.0                                                                           # bussin paikka harjutiellä (y), kun lautanen lyö
+LAHTO, VANA = 1500.0, 1290.0                                                         # missä kohdassa tietä valopiste on, kun lautanen lyö (m), ja kuinka pitkä reitti sen takana jo näkyy: se jatkuu kuvan alareunan yli eikä ala tyhjästä
 
 
 def kotimatkalla(t):
@@ -555,11 +567,11 @@ def kotilento():
     lisa = np.arange(n0 - 72, n1 + 73) / N.FPS
     p = M.gauss(paikka(kotimatkalla(lisa)), .75 * N.FPS)[72:-72]
     a = KATSE + np.radians(g([4, 3, 2, 1, 0, 0, 0]))
-    d, h = np.exp(g(np.log([950, 1080, 1350, 1700, 1850, 1900, 1900]))), np.exp(g(np.log([330, 400, 480, 560, 580, 580, 580])))
+    d, h = np.exp(g(np.log([1300, 1320, 1450, 1700, 1850, 1900, 1900]))), np.exp(g(np.log([350, 400, 480, 560, 580, 580, 580])))
     su = np.column_stack([np.cos(a), np.sin(a), 0 * a])
     ez = np.array([0, 0, 1.0])
     C = nostettu(p - su * d[:, None] + ez * h[:, None], np.clip(h * .35, 6, 160))
-    K = p + su * 2600 + ez * (C[:, 2:] - (d[:, None] + 2600) * np.tan(np.radians(g([12.5, 9.5, 7, 3.5, 2.5, 2.5, 2.5])))[:, None] - p[:, 2:])       # katse näin monta astetta horisontin alla
+    K = p + su * 2600 + ez * (C[:, 2:] - (d[:, None] + 2600) * np.tan(np.radians(g([8, 7, 5, 3, 2.5, 2.5, 2.5])))[:, None] - p[:, 2:])       # katse näin monta astetta horisontin alla
     mm = g([26, 26, 26, 25, 24, 24, 24])
 
     def f(o):
@@ -570,7 +582,7 @@ def kotilento():
 
 def kotialku():
     """Reitti piirtyy bussin perästä alkaen (m)."""
-    return float(kotimatkalla(T("lautanen_3"))) - 4
+    return float(kotimatkalla(T("lautanen_3"))) - VANA
 
 
 def kotihelmet():
@@ -579,7 +591,7 @@ def kotihelmet():
     return [tahti(k + j / 4) for k in n for j in range(4)]
 
 
-KARTTA_KOTI = dict(valit=(10.0, 50.0, 2.5), lahi=(1500, 350), kantama=6500, rantatie=False, rantaviiva=.75, hieno=.24, ruudun_alku=95.0, vesi=.012)      # harju on matala: käyrät viiden ja kymmenen metrin välein
+KARTTA_KOTI = dict(valit=(10.0, 50.0, 2.5), lahi=(1500, 350), kantama=9000, rantatie=False, rantaviiva=.45, hieno=.24, ruudun_alku=95.0)      # harju on matala: käyrät viiden ja kymmenen metrin välein
 
 
 class Piirrostalo:
@@ -609,10 +621,9 @@ class Piirrostalo:
 
 
 def kotikierto(t):
-    """Tähtien kulkema kulma: tunnit kuluvat laajennuksesta alkaen."""
-    a, b = T("laajennus") + .35 * (T("laajennus_trioli") - T("laajennus")), T("laajennus_laskee")
-    u = max(0.0, (t - a) / (b - a))
-    return 1.15 * min(u, 1.4)
+    """Tähtien kulkema kulma (rad): tunnit kuluvat koko matkan ajan, nopeimmin silloin, kun teema laajenee."""
+    x = [T(q) for q in ("lautanen_3", "laajennus", "laajennus_trioli", "laajennus_laskee")]
+    return float(M.pchip(np.array([x[0] - 1.5, *x]), np.array([0, .12, .42, .78, 1.45]), np.array([min(max(t, x[0] - 1.5), x[-1])]))[0])
 
 
 # Harjun näyttämön +y on oikeassa maailmassa kaakko (harju/pohja.npz: su = 133 astetta) ja etelä on atsimuutissa ETELA. Kamera katsoo melkein etelään, joten tähdet nousevat vasemmalta ja laskevat oikealle: myötäpäivään.
@@ -621,100 +632,10 @@ KATSE = math.radians(60)
 NAPA = (ETELA + math.pi, math.radians(62))                                             # pohjantähti selän takana, Suomen korkeudella
 
 
-# ---------- päivä kartalla ----------
-
-# päivän vaihe: (taivaanranta, ylempi taivas, auringon kajo, auringon valo maahan)
-PAIVA = [(0.00, (.95, .56, .30), (.24, .33, .47), (1.0, .58, .26), (1.00, .62, .34)),
-         (0.18, (.82, .76, .66), (.16, .35, .66), (.80, .62, .38), (1.05, .88, .66)),
-         (0.38, (.50, .68, .88), (.10, .28, .66), (.40, .38, .32), (1.10, 1.04, .94)),
-         (0.58, (.86, .68, .44), (.15, .28, .52), (.80, .54, .26), (1.05, .80, .50)),
-         (0.74, (.66, .29, .15), (.045, .080, .21), (1.0, .36, .11), (.60, .20, .08)),
-         (0.88, (.085, .050, .090), (.009, .019, .058), (.22, .060, .026), (0, 0, 0)),
-         (1.00, (.020, .030, .072), (.0030, .0065, .021), (.060, .018, .012), (0, 0, 0))]
-
-
-def kotipaiva(t):
-    """Päivän vaihe kotimatkalla 0..1: lautasella aamu, keskipäivä nousussa, laajennuksen alussa aurinko on laskemassa, triolilla on ilta."""
-    x = [T(q) for q in ("lautanen_3", "laajennus", "laajennus_trioli", "laajennus_laskee")]
-    return float(np.clip(M.pchip(np.array(x), np.array([0, .72, .93, 1.0]), np.array([min(max(t, x[0]), x[-1])]))[0], 0, 1))
-
-
-class Paivataivas:
-    """Yksi päivä kartan yllä: taivas, auringon kulku vasemmalta (itä) oikealle (länsi), maaston oma varjostus ja ilma, johon maa häipyy ennen horisonttia. Taivaanranta ja kaukainen maa ovat samaa väriä, joten kartalla ei ole reunaa.
-    kartta = Kartta, vaihe(t) 0..1, ilma = etäisyys (m), jolla maa on puoliksi häipynyt."""
-    NIMET = ("ranta", "yla", "kajo", "valo")
-
-    def __init__(self, o, kartta, vaihe, ilma=6400.0):
-        self.vaihe, self.puut, self.kartta, self.ilma = vaihe, [], kartta, ilma
-        w = bpy.data.worlds.new("Paivataivas")
-        o.s.world = w
-        w.use_nodes = True
-        w.node_tree.nodes.clear()
-        s = self._s(w.node_tree)
-        d = s.n("ShaderNodeTexCoord", ulos="Generated")
-        v = self._savy(s, d, kiekko=True)
-        s.t.links.new(s.n("ShaderNodeBackground", {"Color": v, "Strength": 1.0}).outputs[0], s.n("ShaderNodeOutputWorld").inputs[0])
-        t = kartta.m.node_tree
-        ul = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL")
-        em = ul.inputs[0].links[0].from_node
-        s = self._s(t)
-        viiva = s.v("SCALE", em.inputs["Color"].links[0].from_socket, sk=em.inputs["Strength"].links[0].from_socket)
-        g = s.n("ShaderNodeNewGeometry")
-        n = s.v("NORMALIZE", s.v("MULTIPLY", g.outputs["Normal"], (2.6, 2.6, 1)))                # matala maa: varjostus hieman jyrkempänä
-        z = s.n("ShaderNodeSeparateXYZ", {"Vector": s.n("ShaderNodeTexCoord", ulos="Object")}, "Z")
-        kat = s.v("SCALE", g.outputs["Incoming"], sk=-1.0)
-        maa = s.vari(s.ala(z, 4, 190), (.060, .082, .074), (.30, .29, .26))
-        va = s.v("ADD", s.v("SCALE", self._vari(s, "valo"), sk=s.m("MAXIMUM", s.v("DOT_PRODUCT", n, self._aurinko(s)), 0)), s.v("ADD", s.v("SCALE", self._vari(s, "yla"), sk=.75), s.v("SCALE", self._vari(s, "ranta"), sk=.22)))
-        maa = s.v("MULTIPLY", maa, va)
-        vesi = s.v("SCALE", self._savy(s, s.v("MULTIPLY", kat, (1, 1, -1))), sk=.62)                 # järvet peilaavat saman taivaan
-        maa = s.vari(s.ala(z, .8, 1.6), vesi, maa)
-        vaaka = s.v("NORMALIZE", s.v("MULTIPLY", kat, (1, 1, 0)))
-        dd = s.m("DIVIDE", s.n("ShaderNodeCameraData", ulos="View Distance"), s.arvo("ilma", ilma))
-        hai = s.m("SUBTRACT", 1, s.m("EXPONENT", s.m("MULTIPLY", s.m("MULTIPLY", dd, dd), -.7)))
-        em2 = s.n("ShaderNodeEmission", {"Color": s.vari(hai, s.v("ADD", maa, viiva), self._savy(s, vaaka)), "Strength": 1.0})
-        t.links.new(em2.outputs[0], ul.inputs[0])
-        o.joka(self.paivita)
-
-    def _s(self, tree):
-        for q in self.NIMET:
-            n = tree.nodes.new("ShaderNodeRGB")
-            n.name = "paiva_" + q
-        n = tree.nodes.new("ShaderNodeCombineXYZ")
-        n.name = "paiva_aurinko"
-        self.puut.append(tree)
-        return _S(tree)
-
-    def _vari(self, s, nimi):
-        return s.t.nodes["paiva_" + nimi].outputs[0]
-
-    def _aurinko(self, s):
-        return s.t.nodes["paiva_aurinko"].outputs[0]
-
-    def _savy(self, s, d, kiekko=False):
-        """Taivaan väri suunnassa d."""
-        z = s.m("MAXIMUM", s.n("ShaderNodeSeparateXYZ", {"Vector": d}, "Z"), 0)
-        v = s.vari(s.m("SUBTRACT", 1, s.m("EXPONENT", s.m("DIVIDE", z, -.105))), self._vari(s, "ranta"), self._vari(s, "yla"))
-        c = s.m("MAXIMUM", s.v("DOT_PRODUCT", d, self._aurinko(s)), 0)
-        g = s.m("ADD", s.m("MULTIPLY", s.m("POWER", c, 7), .38), s.m("MULTIPLY", s.m("POWER", c, 110), .85))
-        if kiekko:
-            g = s.m("ADD", g, s.m("MULTIPLY", s.ala(c, .99985, .99992), 14))
-        return s.v("ADD", v, s.v("SCALE", self._vari(s, "kajo"), sk=g))
-
-    def paivita(self, t, i):
-        u = float(self.vaihe(t))
-        x = [q[0] for q in PAIVA]
-        az = KATSE + math.radians(np.interp(u, [0, .74, 1], [30, -27, -40]))                     # vasemmasta reunasta oikeaan: itä -> länsi
-        ko = math.radians(np.interp(u, [0, .20, .38, .56, .74, 1], [3.5, 19, 27, 17, .2, -7]))
-        DE._saada(self.kartta.m, "ilma", self.ilma * (1 + .75 * float(S_(u, .78, .97))))                 # yöllä näkyy kauemmas: käyrät ja tähdet kohtaavat taivaanrannassa
-        for tr in self.puut:
-            for j, q in enumerate(self.NIMET):
-                tr.nodes["paiva_" + q].outputs[0].default_value = (*(float(np.interp(u, x, [p[1 + j][c] for p in PAIVA])) for c in range(3)), 1)
-            for j, q in enumerate((math.cos(az) * math.cos(ko), math.sin(az) * math.cos(ko), math.sin(ko))):
-                tr.nodes["paiva_aurinko"].inputs[j].default_value = q
-
+# ---------- maailma ja taivas täyteen ----------
 
 def kartan_jatke(k, leveys=16000.0, harva=6):
-    """Kartta jatkuu joka suuntaan peilattuna maastona, kunnes ilma peittää sen: maailman reuna ei tule vastaan."""
+    """Kartta jatkuu joka suuntaan peilattuna maastona, ja käyrät himmenevät kaukana: maailman reuna ei tule vastaan."""
     x, y, z = k.maa
     a = harva * float(x[1] - x[0])
     z = z[::harva, ::harva]

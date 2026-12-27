@@ -136,7 +136,9 @@ class Tallenne(M.Esitys):
             jal[p], poh[p] = _lukko(u.copy(), self.G[f"foot.{p}"], maassa, h.luut, p), maassa
             if haara is not None:
                 jal[p] = self._haarallaan(jal[p], maassa, p, haara)
-            mj[p] = mz(jal[p] + self.G[f"foot.{p}"] @ (h.luut[f"toe2-1.{p}"]["paa"] - h.luut[f"foot.{p}"]["paa"])) - alla
+            mj[p] = mz(jal[p] + self.G[f"foot.{p}"] @ (h.luut[f"toe2-1.{p}"]["paa"] - h.luut[f"foot.{p}"]["paa"]))
+            kanta = mz(jal[p] + self.G[f"foot.{p}"] @ np.array([0, -h.luut[f"foot.{p}"]["paa"][1], -.05]))
+            mj[p] = np.where(kanta > mj[p] + .05, kanta, mj[p]) - alla                                      # portaissa varpaat saavat olla reunan yli: jalka lepää sillä askelmalla, jolla kantapää on
         self.L[:, 1] += M.gauss(np.minimum(mj["L"], mj["R"]) * .5 + (mj["L"] + mj["R"]) * .25, .10 * fps) if len(t) > 3 else (mj["L"] + mj["R"]) / 2
         for p in "LR":
             koh = jal[p] + np.array([0, 1.0, 0]) * (M.gauss(mj[p], 1.2) if len(t) > 3 else mj[p])[:, None]
@@ -183,31 +185,65 @@ def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None, r
     return e
 
 
-def kyynarpaat_reisilla(e, w=1.0, vara=.050):
-    """Kyynärpäät lepäävät reisillä ja kädet riippuvat polvien välissä niin kuin tallenteen ihmisellä (13_05), mutta Kullervon reisien mitoilla: kyynärpää siirtyy reiden pinnalle sitä kohtaa, johon olkavarsi yltää, eikä mikään mene toisen läpi.
-    w (n) = kosketus; 0 = kädet ovat ilmassa tallenteen mukaan (hän hätkähtää)."""
-    P, w = e.P(), np.broadcast_to(np.asarray(w, float), (e.n,))
-    y = np.array([0, 1.0, 0])
-    kes = (P["lowerleg01.L"] + P["lowerleg01.R"]) / 2
-    siv = P["lowerleg01.L"] - P["lowerleg01.R"]
-    siv = siv * [1, 0, 1]
-    siv /= np.linalg.norm(siv, axis=1, keepdims=True)
-    ete = np.cross(siv, y)
-    for q, sg in (("L", 1.0), ("R", -1.0)):
-        H_, K_, S, E0, W0 = (P[f"{l}.{q}"] for l in ("upperleg01", "lowerleg01", "upperarm01", "lowerarm01", "wrist"))
-        l1, l2 = np.linalg.norm(E0 - S, axis=1), np.linalg.norm(W0 - E0, axis=1)
-        u = K_ - H_
-        n = y - u * ((u @ y) / (u * u).sum(1))[:, None]
+# Kyynärvarret polvilla, ranteet löysästi ristissä: haettu Kullervon omasta vaatteisesta kehosta (sovitus.py), ei arvattu. kohta = missä kyynärvarren akseli kulkee polven yli (polven akseleissa: reittä pitkin, ylös, sivulle; m),
+# suunta = kyynärvarren suunta (sivulle, ylös, eteen), liuku = matka kyynärpäästä siihen kohtaan
+POLVILLA = {
+    "L": dict(kohta=[-.0329, .1453, .0483], suunta=[-0.7065, -0.0656, 0.7047], liuku=.056),
+    "R": dict(kohta=[-.0267, .0815, -.1159], suunta=[0.2995, -0.628, 0.7182], liuku=.102)}
+RANNE0 = np.array([-.002, .245, .118])                                                 # tallenteen 13_05 ranteiden keskipaikka polvien keskeltä, kun vartalo on oikaistu 28 astetta (19,2-23,2 s)
+SELKA = {"spine05": .40, "spine04": .65, "spine03": .85, "neck01": .9, "neck02": .7, "neck03": .5, "head": .25}
+
+
+def oikaise(e, aste):
+    """Istuva vartalo nousee etukumarasta aste astetta, pää kallistuu takaisin, joten katse pysyy. Kullervon polvet ovat matalalla rapulla ylempänä kuin tallenteen ihmisen jakkaralla: samalla kumarruksella kyynärvarret painuvat reisien sisään."""
+    P = e.P()
+    x = (P["upperleg01.L"] - P["upperleg01.R"]) * [1, 0, 1]
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    R = {q: M.kierto_akselista(x, np.full(e.n, -math.radians(aste) * q)) for q in {1.0, *SELKA.values()}}
+    for l in e.G:
+        if l.startswith(("spine", "neck", "head", "clavicle", "shoulder", "upperarm", "lowerarm", "wrist", "finger", "metacarpal")):
+            e.G[l] = R[SELKA.get(l, 1.0)] @ e.G[l]
+    return e
+
+
+def kasivarret_polvilla(e, V=POLVILLA, elo=.8, raja=.045, ennen=None):
+    """Kyynärvarret lepäävät polvien päällä ja kädet riippuvat vapaina niiden edessä. Kosketuskohta pysyy polvessa joka ruudulla, ja kyynärpää liukuu sen verran kuin olkapää liikkuu, joten mikään ei mene läpi eikä leiju.
+    elo (luku tai joka ruudulle oma) = kuinka paljon tallenteen käsien liikkeestä jää (enintään raja metriä): kädet liikkuvat yhdessä, eivät toistensa läpi. Kutsutaan viimeisenä, vartalon käännösten jälkeen; ennen = (G, P) ennen käännöstä: kädet lepäävät paikallaan, vaikka hartiat kääntyvät."""
+    P, y = e.P(), np.array([0, 1.0, 0])
+    var = sum(P[f"wrist.{p}"] - P[f"lowerleg01.{p}"] for p in "LR") / 2 - RANNE0
+    var = var * np.broadcast_to(np.asarray(elo, float), (e.n,))[:, None]
+    var = var * (np.tanh(np.linalg.norm(var, axis=1) / raja) * raja / (np.linalg.norm(var, axis=1) + 1e-9))[:, None]
+    for p in "LR":
+        H_, K_, S, E0, W0 = (P[f"{l}.{p}"] for l in ("upperleg01", "lowerleg01", "upperarm01", "lowerarm01", "wrist"))
+        t = K_ - H_
+        t = t / np.linalg.norm(t, axis=1, keepdims=True)
+        n = y - t * (t @ y)[:, None]
         n /= np.linalg.norm(n, axis=1, keepdims=True)
-        o_ = np.linspace(.40, .95, 56)
-        T_ = H_[:, None] + u[:, None] * o_[None, :, None] + (n[:, None] + .12 * sg * siv[:, None]) * (.090 - .020 * o_ + vara)[None, :, None]
-        i = np.abs(np.linalg.norm(T_ - S[:, None], axis=2) - l1[:, None]).argmin(1)
-        E_ = T_[np.arange(e.n), i]
-        if e.n > 12:
-            E_ = M.gauss(E_, 2.0)
-        v = kes + siv * sg * .062 + ete * .085 + y * .035 - E_
-        W_ = E_ + v / np.linalg.norm(v, axis=1, keepdims=True) * l2[:, None]
-        e.kasi(q, W_, w, kyynar=E_ - (S + W_) / 2)
+        c = V[p]["kohta"]
+        X = K_ + t * c[0] + n * c[1] + np.cross(t, n) * c[2]
+        l1, l2 = np.linalg.norm(E0 - S, axis=1), np.linalg.norm(W0 - E0, axis=1)
+        f = np.array(V[p]["suunta"]) * (l2 - V[p]["liuku"])[:, None] + var
+        f /= np.linalg.norm(f, axis=1, keepdims=True)
+        d = X - S
+        m = np.linalg.norm(d, axis=1)                                                     # olkavarsi yltää vain, jos kyynärvarren linja kulkee tarpeeksi läheltä olkapäätä: muuten kyynärvarsi kääntyy pehmeästi kohti sitä
+        d1 = d / m[:, None]
+        si = f - d1 * (f * d1).sum(1)[:, None]
+        ku, yl = np.arctan2(np.linalg.norm(si, axis=1), (f * d1).sum(1)), np.arcsin(np.clip(.97 * l1 / m, 0, 1))
+        ku = ku - .05 * np.logaddexp(0, (ku - yl) / .05 + 1)
+        f = d1 * np.cos(ku)[:, None] + si / np.linalg.norm(si, axis=1, keepdims=True) * np.sin(ku)[:, None]
+        b = (d * f).sum(1)
+        j = np.sqrt(np.maximum(b * b - (d * d).sum(1) + l1 ** 2, 0))                      # |X - s f - S| = olkavarren pituus
+        s = b - j                                                                         # kyynärpää on kosketuskohdan takana
+        E = X - s[:, None] * f
+        R1 = M.suunta_kierto(E0 - S, E - S)
+        G, Q = ennen or (e.G, P)
+        d = Q[f"wrist.{p}"] - Q[f"lowerarm01.{p}"]
+        R2 = M.suunta_kierto(d, f)
+        for l in e.G:
+            if l.endswith("." + p) and l.startswith("upperarm"):
+                e.G[l] = R1 @ e.G[l]
+            elif l.endswith("." + p) and l.startswith(("lowerarm", "wrist", "finger", "metacarpal")):
+                e.G[l] = R2 @ G[l]
     return e
 
 
@@ -277,6 +313,8 @@ def _tallenne_haarallaan(self, jal, maassa, p, haara):
         if l == f"foot.{p}" or (l.startswith("toe") and l.endswith(f".{p}")):
             U, _, V = np.linalg.svd(self.G[l] * (1 - w) + y * w)
             self.G[l] = U @ V
+    jal = jal.copy()
+    jal[:, 1] += (self.luut[f"foot.{p}"]["paa"][1] - jal[:, 1]) * w[:, 0, 0]                # tasaisen jalan nilkka on lepokorkeudella: muuten pohja jäi varpailla seisovan nilkan korkeudelle ilmaan tai upposi
     return jal + M.gauss(s_, 1.0)
 
 

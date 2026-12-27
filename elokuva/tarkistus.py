@@ -243,7 +243,44 @@ def ero(A, B):
     return pahin
 
 
+# Läpimenot, jotka on katsottu isona valmiista kuvasta ja hyväksytty: (otos tai *, osa, kohde): (enintään mm, miksi). Muu näkyvä läpimeno estää puhtaan nimen (koko.py).
+HYVAKSYTYT = {
+    ("m*", "kyynärvarsi", "vartalo"): (70, "hiha hipaisee löysää neuletta kävellessä; Niko on kehunut kohtausta"),
+    ("a0*", "sormet", "reisi"): (35, "hän on kuvassa muutaman kuvapisteen kokoinen"),
+    ("*", "sormet", "reisi"): (22, "sormet housunkankaan poimussa, ei erotu kuvasta"),
+    ("k02", "sormet", "reisi"): (40, "käsi on pylvään takana kolme ruutua"),
+    ("k02", "kämmen", "reisi"): (12, "sama"),
+    ("k08b", "sormet", "pää"): (12, "hän pyyhkii silmäänsä"),
+    ("k08b", "sormet", "kämmen"): (16, "kädet sivuavat toisiaan kolme ruutua"),
+    ("p12", "sormet", "pää"): (18, "kaukokuva talosta"),
+    ("p10", "kyynärvarsi", "vartalo"): (52, "käsi laskeutuu kylkeä pitkin kaksi ruutua, katsottu"),
+    ("*", "jalkaterä", "maa"): (26, "kenkä painuu lumeen"), ("*", "jalkaterä", "lumi"): (300, "kenkä painuu lumeen"),
+    ("*", "jalkaterä", "rappu"): (12, "kengän reuna askelmalla")}
+
+
+def lapimenot(otokset, jalki):
+    """(mittaamatta, viat): läpimenot on mitattava juuri tästä koodista. 27.12.2026 kädet olivat 8 cm reisien sisällä, eikä kukaan huomannut, koska mittaus oli jätetty pois."""
+    import fnmatch
+    puuttuu, viat, k = [], [], Path("build/elokuva/asennot/lapi")
+    for n in otokset:
+        f = k / f"{n}.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        if d.get("jalki") != jalki:
+            puuttuu.append(n)
+        for a, b, mm, i, e0, e1 in d.get("viat", []):
+            if mm > 6 and not any(fnmatch.fnmatch(n, q[0]) and a.startswith(q[1]) and b.startswith(q[2]) and mm <= r[0] for q, r in HYVAKSYTYT.items()):
+                viat.append((n, a, b, mm, i, e0, e1))
+    return puuttuu, viat
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["lapi"]:                                                                                  # python elokuva/tarkistus.py lapi: läpimenojen tila koko elokuvasta
+        sys.path.insert(0, str(Path(__file__).parent)); import levytys as LV
+        O = [q[0] for j in ("alku", "metsa", "harju", "paluu", "koti") for q in json.load(open(f"build/elokuva/{LV.LEV}_{j}_luonnos/otokset.json"))]
+        pu, vi = lapimenot(O, LV.jalki())
+        print(f"LÄPIMENOT: {len(O)} otosta, mittaamatta nykyisestä koodista {len(pu)}: {' '.join(pu)}")
+        for n, a, b, mm, i, e0, e1 in vi: print(f"  LÄPI {n} {a} -> {b} {mm} mm, ruudut {e0}-{e1}, pahin {i}")
+        sys.exit(1 if pu or vi else 0)
     if len(sys.argv) < 2:
         for m, v in vertailutaso("UUSIKSI" in os.environ).items(): print(f"{m:18s}", " ".join(f"{q:7.2f}" for q in v))
         sys.exit()
