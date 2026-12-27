@@ -1606,6 +1606,8 @@ class Ihminen:
             e, x, k = (np.empty(len(self.hius.data.vertices), np.float32) for _ in range(3))
             for nimi, q in (("edessa", e), ("paksu", x), ("kimppu", k)):
                 at[nimi].data.foreach_get("value", q)
+            huippu = float(np.max(voima(np.linspace(0, 12, 60)))) if callable(voima) else float(voima)
+            e = 1 - (1 - e) * np.float32(np.interp(huippu, [.6, 1.3], [0, 1]))                     # vain kovassa tuulessa; kevyt tuuli ei vie tukkaa silmille
             at["paksu"].data.foreach_set("value", x * e)
             at["kimppu"].data.foreach_set("value", np.where(x > 0, .5 + (k - .5) * e, k))
 
