@@ -133,6 +133,10 @@ class Tallenne(M.Esitys):
             nop = np.maximum(np.gradient(tb) * fps, .05) if len(t) > 3 else np.ones(len(t))                     # venytetyssä ajassa sama jalka näyttää hitaammalta
             alla = askelma(v_[:, 1] - lepo[p]) if askelma else np.zeros(len(t))                                  # tallenteen oma askelma jalan alla
             maassa = (v_[:, 1] - alla < lepo[p] + .03) & (vk < .22 * np.clip(nop, .3, 1.2))
+            if haara is not None and len(t) > 3:                                          # paikallaan oleva jalka on maassa, vaikka tallenteessa sen kanta tai varpaat jäivät koholle ("jalkaterä jää omituisesti pystyyn"); nopeus tallenteen omassa ajassa, jotta venytetty askel ei näytä seisomiselta
+                kan = (u + self.G[f"foot.{p}"] @ np.array([0, -h.luut[f"foot.{p}"]["paa"][1], -.06]))[:, 1]
+                vn = np.linalg.norm(np.gradient(M.gauss(u, 1.0), axis=0), axis=1) * fps
+                maassa |= (np.minimum(kan, v_[:, 1] - lepo[p]) < .05) & (np.maximum(vk, vn) < .14 * nop)
             jal[p], poh[p] = _lukko(u.copy(), self.G[f"foot.{p}"], maassa, h.luut, p), maassa
             if haara is not None:
                 jal[p] = self._haarallaan(jal[p], maassa, p, haara)

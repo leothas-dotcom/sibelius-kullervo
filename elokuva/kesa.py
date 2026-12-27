@@ -481,8 +481,8 @@ class IsanVarjo:
         isa, haja = [], lambda t: math.radians(3)
         if het:                                                                            # oikea ihminen tallenteesta: kävelee ovelle ja pysähtyy. Kädet riippuvat; varjo ei kurota eikä kosketa (Niko 27.12.2026)
             h2 = self.h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
-            kannat = [8.88, 9.79, 10.75, 11.75, 12.50][-len(het):]                           # tallenteen kannat: neljä askelta ja viimeinen jalka viereen
-            e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.60)], self.SEISOO, 0.0, 12.50, kumara=.02)
+            kannat = [8.88, 9.79, 10.75, 11.75, 12.70][-len(het):]                           # tallenteen kannat: neljä askelta ja viimeinen jalka viereen; 12,70-12,84 molemmat jalat ovat maassa (12,50 oli kesken askeleen)
+            e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.84)], self.SEISOO, 0.0, 12.80, kumara=.02, haara=lambda b: .03 * float(S_(b, 11.8, 12.4)))
             DE.nayttele(o, h2, e, .72, kangas=False)
             h2.osat.remove(h2.hius)
             h2.hius.hide_render = True

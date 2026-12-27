@@ -254,6 +254,11 @@ HYVAKSYTYT = {
     ("k08b", "sormet", "kämmen"): (16, "kädet sivuavat toisiaan kolme ruutua"),
     ("p12", "sormet", "pää"): (18, "kaukokuva talosta"),
     ("p10", "kyynärvarsi", "vartalo"): (52, "käsi laskeutuu kylkeä pitkin kaksi ruutua, katsottu"),
+    ("y02", "kyynärvarsi", "reisi"): (40, "kaukokuva pysäkistä: hän on 60 kuvapistettä korkea"),
+    ("y17", "kyynärvarsi", "vartalo"): (52, "kolme ruutua kuvan reunassa selin"),
+    ("y18", "kämmen", "reisi"): (24, "käsi lepää reidellä, kun hän laskeutuu"), ("y18", "sormet", "reisi"): (24, "sama"), ("y18", "kyynärvarsi", "reisi"): (18, "sama"),
+    ("*", "pää", "otsa"): (10, "otsalampun nauha on päässä"), ("y16b", "pää", "Sphere"): (8, "otsalampun lasi"),
+    ("y1*", "jalkaterä", "sääri"): (15, "kengän reuna hipaisee lahjetta kävellessä"), ("k06", "jalkaterä", "sääri"): (8, "sama"),
     ("*", "jalkaterä", "maa"): (26, "kenkä painuu lumeen"), ("*", "jalkaterä", "lumi"): (300, "kenkä painuu lumeen"),
     ("*", "jalkaterä", "rappu"): (12, "kengän reuna askelmalla")}
 

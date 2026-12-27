@@ -496,12 +496,13 @@ def _pois_ovelta(o, h, maa):
     """k06 ja k07 ovat sama oikea ihminen samasta tallenteesta (CMU 91_10): hän kävelee väsyneenä pois, pysähtyy, kääntyy takaisin, seisoo ja lähtee kohti ovea.
     Kannat osuvat bassoon; kääntyminen lähtee, kun toinen varjo tulee lumelle (HU_F[1])."""
     b, (h1, h2, h3, h4, h5) = BASSO, HU_F
+    # hän pysähtyy tallenteen kohtaan 12,70-12,90, jossa molemmat jalat ovat maassa. 12,45-12,60 oli kesken askeleen: vasen jalka leijui 5 cm lumen yllä koko seisomisen ajan (Niko, katselu 6)
     if o.t0 < F_:
-        kartta = [(b[2] - .93, 9.79), (b[2], 10.75), (b[2] + (b[3] - b[2]) / 2, 11.75), (b[3], 12.45), (F_ + 4, 12.55)]
+        kartta = [(b[2] - .93, 9.79), (b[2], 10.75), (b[2] + (b[3] - b[2]) / 2, 11.75), (b[3], 12.70), (F_ + 4, 12.82)]
     else:
-        kartta = [(o.t0 - .1, 12.52), (h2 + .10, 12.60), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
+        kartta = [(o.t0 - .1, 12.80), (h2 + .10, 12.90), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
     haara = lambda b_: .085 * float(S_(b_, 11.0, 11.6) * (1 - S_(b_, 16.3, 17.2)))          # viimeiset askeleet, kääntyminen ja seisominen hänen omassa haara-asennossaan
-    return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.55, kumara=.10, haara=haara)
+    return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.80, kumara=.10, haara=haara)
 
 
 def lahdon_jaljet():
