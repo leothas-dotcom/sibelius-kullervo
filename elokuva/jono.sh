@@ -1,7 +1,7 @@
 #!/bin/bash
 # Yöjono: jono.sh [tekijöitä]   Ottaa rivejä tiedostosta build/elokuva/jono.txt (moduuli kansio otos LxK näytteet väli) ylhäältä alkaen, yksi tuore Blender otosta kohti.
 # Joka työllä on oma loki: edellisen lokin VALMIS ei saa kuitata uutta. Rivejä voi lisätä ja järjestää kesken ajon. Uusi työ alkaa vasta, kun keskusmuistia on vapaana 8 Gt ja näytönohjaimen muistia käytössä alle 8 Gt. Rivi LOPPU lopettaa. Valmiit ruudut ohitetaan, joten jono jatkuu katkoksen jälkeen samalla tiedostolla.
-Q=build/elokuva/jono.txt; T=build/elokuva/jono; mkdir -p $T; touch $Q; G=${1:-2}
+Q=${JONO:-build/elokuva/jono.txt}; T=${JONO:+${JONO%.txt}_tila}; T=${T:-build/elokuva/jono}; mkdir -p $T; touch $Q; G=${1:-2}
 ota() { while ! mkdir $T/lukko 2>/dev/null; do sleep .3; done; r=$(head -1 $Q); [ -n "$r" ] && [ "$r" != LOPPU ] && sed -i 1d $Q; rmdir $T/lukko; echo "$r"; }
 tilaa() { v=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits); m=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB)" | tr -d '\r'); [ "$v" -lt ${VMAX:-8000} ] && [ "$m" -ge ${RMIN:-8} ]; }
 for ((g=1; g<=G; g++)); do ( sleep $((g*45-40)); while true; do

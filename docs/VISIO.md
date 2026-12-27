@@ -212,7 +212,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 
 **Suomalais-ugrilaisuus, kolme asiaa, ei enempää, ei selitetä:** 1) *Itkijän keinunta*: Sibelius kuuli Larin Parasken itkuvirret kesällä 1891 juuri ennen Kullervoa; hän keinuu Dis–D:llä niin kuin itkuvirren laulaja. 2) *Taivas*: tähdet triangelilla piirtävät Linnunradan, lintujen tien; koodan revontuli syttyy matalana juoksevana kipinävanana lumen rajasta niin kuin tulikettu, ja vasta siitä se täyttää taivaan. 3) *Koti*: karjalainen vuorilauta auringonpyörineen ovenpielessä ja punakirjottu käspaikka oviaukossa; alkukesällä ehjinä ja liikkeessä, talvella rikki ja poissa.
 
-**Mitä elokuvassa on (toteutunut, ajat 1985-levyllä; voimassa olevat tulostaa `elokuva/listaa.py`)**
+**Mitä elokuvassa on (toteutunut; ajat vanhalla 1985-levyllä, järjestys pätee; voimassa olevat ajat tulostaa `elokuva/listaa.py`; muutettu Nikon katselun 5 mukaan 27.12.)**
 | Alkaa | Otokset | Mitä |
 |---|---|---|
 | 3:33.2 | m20–y02 | sutiminen sammuu mustaan, huilulla pysäkin lamppu syttyy pimeästä |
@@ -220,24 +220,24 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 | 5:02.2 | y10–y12b | bussi tulee tietä pitkin, hän juoksee takaisin (y11), myöhästyy; 2 s perävaloja, sitten hän seisoo hengästyneenä katoksen ja pyörän vieressä (y12b) |
 | 5:24.0 | y13–y15b | kuusi lamppua teeman sävelillä. Tähdet triangelilla piirtävät Linnunradan hänen eteensä |
 | 6:02.2 | y16–y17 | myrsky kasvaa; vasta lautasella (lautanen_1) maisema katoaa |
-| 6:25.8 | y18–y18b | yksi raskas liike polvilleen (ketju_1–3), sitten nyrkki jäähän hitaan triolin kuudella lyönnillä; särö pitenee, lamppu sammuu viimeisellä |
-| 6:38.5 | y19–y20b | E-duuri: aurinko, kasvot ja kädet aukeavat valoon (y19b); hän nousee väsyneenä seisomaan, pisarat näppäyksillä. Sammunut otsalamppu on päässä bussiin asti |
+| 6:25.8 | y18–y18b | hän hidastuu ja vajoaa polvilleen tallenteen rytmissä (ketju_1–3), sitten nyrkki jäähän hitaan triolin kuudella lyönnillä; särö pitenee, lamppu sammuu viimeisellä |
+| 6:38.5 | y19–y20b | E-duuri: aurinko, yksi syvä henkäys ja kasvot valoon, kädet jäävät reisille (y19b); hän nousee väsyneenä seisomaan, pisarat näppäyksillä. Sammunut otsalamppu on päässä bussiin asti |
 | 6:57.8 | y21–v01b | yleiskuva: penger, tulva, kaksi joutsenta; keltainen kilpi; hän varjostaa silmiään, bussi tulee, ovi aukeaa paisutuksella ja hän astuu sisään |
-| 7:32.9 | p01–p03 | harju, talo huuruun, näyttö: SEURAAVA ÄIJÖLÄ |
-| 8:07.0 | p03b–p04 | lautanen: bussista lähtee sama rengas kuin alussa, maisemasta tulee kartta, bussista valopiste, tähdet kiertyvät; perillä piirtyy sama talo järven rantaan |
-| 8:27.5 | p05 | huilu: kartasta talviyö, piirros bussin ikkunassa osuu talon päälle, bussi vie sen mennessään, KALERVO |
-| 8:32.8 | p06–p07d | jäljet hankeen, raput, kaiverrettu nimi, vanha avain; kärki osuu teräslevyyn, uudessa lukossa palaa punainen piste (p07d) |
-| 9:04.9 | p08–p09c | koputus nopeana triolina, lukko vastaa punaisella, oven alla yksi varjo kerran; ikkunassa hän etsii katseellaan, kunnes lamput sammuvat (ei kättä lasilla: se näytti vilkutukselta) |
+| 7:32.9 | p01–p03 | harju, talo huuruun, tyhjä bussi iltaan: näytössä vain 7 KOLI, ei määränpäätä |
+| 8:07.0 | p03b–p04 | lautanen: bussista lähtee sama rengas kuin alussa, maisemasta tulee kartta, bussista valopiste, tähdet kiertyvät; reitti kulkee järven rantaan. Kartalla ei ole kodin merkkiä |
+| 8:27.5 | p05 | perillä: kartasta talviyö, pysäkin kilvessä ÄIJÖLÄ, bussi lähtee ja sen takaa paljastuu talo, jossa palaa yksi ikkuna; KALERVO laatikossa |
+| 8:32.8 | p06–p07d | kävely pihan poikki metsän tavalla (p06, p07), yleiskuva talosta rannalla (p07y), hän kuistilla (p07a), kaiverrettu nimi, vanha avain kämmenellä; lukon paikalla sileä levy ja sen yllä uusi lukko, jossa punainen piste (p07d, ei kättä) |
+| 9:04.9 | p08–p09c | hän seisoo oven edessä, käsi nousee vasta lopussa; koputus nopeana triolina, lukko vastaa punaisella, oven alla yksi varjo kerran; ikkunassa hän etsii katseellaan, kunnes lamput sammuvat |
 | 9:48.1 | p10–p12 | hakkaaminen OIKEALLA kädellä, vasen kämmen ovessa; lautasella kaikki pihan kuuset varistavat lumensa, katkossa lamppu sammuu, tähdet jäävät. Ei revontulia |
-| 10:18.0 | p13 | talvipisara näppäyksillä, hän istuu ovea vasten |
-| 10:28.6 | p14–p14l | pisara putoaa kesään: ehjä talo, käspaikka, vuorilauta. Isän varjo nousee avoimen vihreän oven pintaan hänen selkänsä takana ja laskee kätensä hänen olalleen; hän sulkee silmänsä; nousee ja kurottaa oviaukkoon |
-| 10:46.9 | p14b–p14c | sama ele yöllä, ovi kiinni; räystään pisara täyttyy ja jäätyy, sen sisään kasvaa kide; nyrkit nousevat |
+| 10:18.0 | p14–p14y | takauma alkaa ensimmäisestä näppäyksestä: tähdistä suoraan kesään, pisara osuu lätäkköön; ehjä talo, sitten sama eteisestä ulos, järvi ilta-auringossa ja käspaikka (sama paikka kuin k07:ssä) |
+| 10:28.6 | p14k–p14l | isän varjo kävelee avoimen vihreän oven pintaan ja pysähtyy: tavallinen seisova ihminen, ei kurota eikä kosketa; hän sulkee silmänsä. Nopealla nousulla kamera ryntää avoimelle ovelle, hän seisoo sen edessä |
+| 10:46.9 | p14b–p14c | täsmälleen sama kuva yöllä, ovi kiinni; kämmen oveen, katse lukkoon; räystään pisara täyttyy ja jäätyy, sen sisään kasvaa kide; nyrkit nousevat |
 | 11:08.0 | k01–k02 | ensimmäinen lyönti soinnulla; hän työntyy ovesta ulos ja **Kullervon kirous** (levyn kansi): pää taakse, nyrkki nousee, tukka vaakasuorassa; tulikettu ja revontulet ensi kertaa; katon lumi peittää kuvan ja vie takaisin ovelle |
 | 11:13.8 | k03–k05b | hakkaaminen yhdellä nyrkillä, halkeama, huokaukset, nimilauta irtoaa, viha putoaa kasvoilta |
-| 11:35.3 | k06–k07 | raput alas basson mukana, F-duurissa ovi aukeaa. Yksi otos isän silmin: hänen varjonsa tulee lumelle Kullervon varjon viereen, kasvoilla epäusko ja toivo, ovi suljetaan |
-| 11:56.5 | k08–k09 | silmät kiinni heti; yksi pitkä vajoaminen ovea pitkin, niska retkahtaa; juovassa yksi varjo, joka lähtee kerran |
-| 12:22.3 | k10–k10b | pieni mies pimeässä talossa; sormet sulkeutuvat avaimen ympärille 1,5 s:ssa, rengas jää näkyviin |
-| 12:35.5 | k11 | hän kävelee pois; viimeisellä soinnulla ikkuna syttyy hänen takanaan. Yö tummuu ja hän katoaa pimeään; **musiikin jälkeen hiljaisuudessa palaa vielä pelkkä ikkuna**, valossa jäljet ja nimilauta (LOPPUVALO, kooda.py) |
+| 11:35.3 | k06–k07 | nimilauta putoaa lumeen; hän on jo pihalla, kävelee sen ohi ja pysähtyy basson mukana; F-duurissa ovi aukeaa hänen selkänsä takana. Yksi otos isän silmin: varjo tulee hänen varjonsa viereen, hän kääntyy, seisoo ja lähtee kohti ovea, kunnes se suljetaan. Kaikki liike yhdestä tallenteesta (91_10) |
+| 11:56.5 | k08–k09 | tauko: pimeä talo ja hän pihalla selin; soinnulla hän istuu selkä ovea vasten, pää painuu huokauksella; valojuovassa hänen takanaan yksi varjo, joka lähtee kerran. Hän ei näe sitä |
+| 12:22.3 | k10–k10b | pieni istuva mies pimeän talon ovella, valo oven alta sammuu; sormet sulkeutuvat avaimen ympärille 1,5 s:ssa |
+| 12:35.5 | k11 | hän kävelee pois metsän kävelyllä; viimeisellä soinnulla ikkuna syttyy hänen takanaan. Yö tummuu ja hän katoaa pimeään; **musiikin jälkeen hiljaisuudessa palaa vielä pelkkä ikkuna**, valossa jäljet ja nimilauta (LOPPUVALO, kooda.py) |
 
 **Muut korjaukset Nikon listasta:** alun puut ja hiukset värisevät · jään aallot lähtevät jousen vedosta · pyörän vauhti tasainen, lokasuoja lyhyempi, hymy hillitty · kartan pallo musiikin tahdissa, loppu kauemmas, Saana horisonttiin · jalanjäljet pienemmiksi · riekko hitaammaksi ja iskulle · nopeat sekstolit (`H_sekstolit`) näkyviin · myrsky nousee vähitellen ja sataa koko kuvaan, vasta lautasten jälkeen täysi · pyörä uppoaa lumeen · suomalainen keltainen pysäkkikyltti · ilme pöllön luona ja ylös katsoessa · hän huomaa pöllön lähdön ennen kuin lähtee · tuuban valot iskulle · ikkunakäsi · hiusten jäykkyys · hakkaavat kädet.
 

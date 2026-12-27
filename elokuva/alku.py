@@ -43,21 +43,14 @@ def rannan(o, x0, x1, tark=.09, metsaa=None, raja=4.6):
 
 # ---------- ajo musiikissa ----------
 
-def poljenta(o, x_alku, iskut, kierros=.5, rulla=(), siemen=1, **k):
-    """Kampi osuu iskuihin: jokaisella iskulla toinen poljin on edessä vaakasuorassa (voimavaihe). rulla: [(t0, t1)] = vapaarullaus, kampi pysähtyy, matka jatkuu."""
-    t = o.t
-    ph = np.interp(t, *A.KULKU[:2])                                                    # kierroksina
-    th = 2 * np.pi * ph + np.pi / 2
-    v = np.gradient(ph, t) * 2 * np.pi * A.R_PYORA * A.VALITYS
-    return th, v
+def poljenta(o, x_alku, iskut, **k):
+    """Kampi ja vauhti ajon yhteisestä kulusta (ajo._kulku): vauhti tulee massasta, ei iskuista."""
+    return A.kampi(o.t), A.nopeus(o.t)
 
 
-def ajaja(o, h, x_alku, iskut, kierros=.5, nopeus=None, kumara=.4, seisoo=0.0, ohjaus_elo=1.0, siemen=1):
-    th, v = poljenta(o, x_alku, iskut, kierros)
-    if nopeus is not None:                                                             # vapaarullaus: vauhti annetaan, kampi seisoo
-        v = np.array([nopeus(q) for q in o.t])
-        th = np.full_like(th, th[0])
-    s = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2 * np.diff(o.t))])
+def ajaja(o, h, x_alku, iskut, kumara=.4, seisoo=0.0, ohjaus_elo=1.0, siemen=1):
+    th, v = poljenta(o, x_alku, iskut)
+    s = A.matka(o.t) - A.matka(o.t0)
     X, su, no, ka = RA.reitti(x_alku, s)
     n = len(o.t)
     huoj = ohjaus_elo * (.010 * np.sin(th) + .008 * np.sin(o.t * 1.7 + siemen))        # pieni tasapainoilu: ohjaus ja kallistus kulkevat yhdessä
@@ -295,19 +288,16 @@ def a02b(o):
 
 
 def a02c(o):
-    """Paisutus: pyörä rullaa jo, kun kuva alkaa, ja kiihtyy koko paisutuksen ajan. Polkaisu tahdin alkuun, lopussa puolinuotein: osuu A-kirjaimeen täydessä vauhdissa."""
+    """Paisutus: pyörä rullaa jo, kun kuva alkaa, ja kiihtyy tasaisesti koko paisutuksen ajan (ajo._kulku). Kampi kulkee renkaan mukana; polkaisu osuu A-kirjaimeen."""
     ilta(o)
     rannan(o, 14, 48)
     h = H.Ihminen("aikuinen", 1, asu="pyora", nimi="Kullervo")
     t = o.t
     u = np.clip((t - o.t0 - .35) / (o.t1 - o.t0 - .35), 0, 1)
-    po = [tahti(x) for x in (18, 19, 20, 21, 22, 22.5, 23, 23.5, 24)]                   # polkaisut
-    ph = M.pchip(po, np.arange(len(po)) * .5, np.linspace(t[0] - 1, t[-1] + 1, 24 * 8))
-    ph = np.interp(t, np.linspace(t[0] - 1, t[-1] + 1, 24 * 8), M.gauss(ph, 5))
-    th = 2 * np.pi * (ph - 1.0) + np.pi / 2
-    s_ = (ph - ph[0]) * 2 * np.pi * A.R_PYORA * A.VALITYS                               # matka tulee kammesta: vauhti ja poljenta sopivat aina yhteen
-    print("vauhti", np.round(np.gradient(s_, t)[[0, len(t) // 2, -1]], 1))
-    X, su, no, ka = RA.reitti(33.8 - s_[-1], s_)
+    po = [tahti(x) for x in (18, 19, 20, 21, 22, 22.5, 23, 23.5, 24)]                   # iskut, joista railot syttyvät
+    th = A.kampi(t)
+    s_ = A.matka(t) - A.matka(o.t0)
+    X, su, no, ka = RA.reitti(33.8 + A.matka(o.t0), s_)
     m = A.Mitat(h.luut, h.pohja)
     ke = 1 - S_(u, .3, .9)
     e = A.Ajo(h.luut, t, th, s_, X, su, kallistus=.05 * np.sin(th) * ke, nousu=no, ohjaus=np.arctan(1.11 * ka) + .05 * np.sin(th + .6) * ke, seisoo=.75 * ke, kumara=.7, mitat=m)
@@ -346,7 +336,8 @@ def _kehys(o, e, sile):
     """Kameran paikat ajajan omassa kehikossa: k(i, [eteen, vasemmalle, ylös]) -> piste maailmassa. Tien mutkat ja mäet kulkevat mukana."""
     X = e.X @ N.C.T
     n = len(X)
-    u = np.linspace(0, 1, n)[:, None]
+    u = np.asarray(e.matka[:n], float) - e.matka[0]                                             # kamera kulkee saman matkan kuin pyörä: kiihdytys ei siirrä häntä kuvassa
+    u = (u / u[-1] if u[-1] > 0 else np.linspace(0, 1, n))[:, None]
     lin = X[0] + (X[-1] - X[0]) * u                                                           # tasoitetaan vain poikkeama suorasta: seuranta ei jää jälkeen otoksen päissä
     P = lin + o.sile(X - lin, sile)
     a0 = e.suunta[:n]
@@ -462,13 +453,11 @@ def a04(o):
 
 
 def a05(o):
-    """Hengähdys ja syöksy: mäen päältä alas. Kampi seisoo, pyörät laulavat, railo juoksee järvellä kilpaa hänen kanssaan."""
+    """Hengähdys ja syöksy: mäen päältä alas. Vauhti alkaa hitaasti kasvaa, ja railo juoksee järvellä kilpaa hänen kanssaan."""
     ilta(o)
     rannan(o, 160, 232)
     h = None
-    v0 = float((A.matka(o.t0) - A.matka(o.t0 - 1)))                                             # sama vauhti kuin edellisessä kuvassa, sitten mäki vie
-    vau = lambda t: v0 + 3.6 * S_(t, T("A_syoksy") - .1, o.t1 + .4)
-    h, e, p, v = pyoraile(o, 172, _iskut(o), nopeus=vau, kumara=1.0, tarkkuus=1, ilme=ILO(o, .8))
+    h, e, p, v = pyoraile(o, 172, _iskut(o), kumara=1.0, tarkkuus=1, ilme=ILO(o, .8))
     valaise(o, h, p, teho=1.5)
     ta = DE.seuraa(o, h, (-4.0, -2.4, 2.4), (0, 0, 1.0), 260, 1.8, (.62, .78, 1.0))
     vain(o, (ta,), [*h.osat, *p.osat])

@@ -132,6 +132,22 @@ def aukot(puut, y0, x0, x1, syva=11.0, silma=None):
     return out
 
 
+RUNKO = (-1.0, .56, .42)                                                               # rungon keskiviiva perästä turpaan ja kahden kyljen yhteinen paksuus, m
+VALI, TYONTO, JARRU = .50, 7.0, .6                                                                # tätä lähempänä kyljet työntyvät erilleen, m ja 1/s
+
+
+def rungot(X, A, s):
+    """Joka parin lyhin väli rungosta runkoon (kapseleina) ja sen suunta j -> i. Luku alle nollan = poro menee toisen läpi."""
+    u = np.linspace(RUNKO[0], RUNKO[1], 7)
+    P = X[:, None] + (u[:, None] * suunta(A)[:, None]) * s[:, None, None]                    # (n, 7, 2)
+    E = P[:, None, :, None] - P[None, :, None, :]                                           # (n, n, 7, 7, 2)
+    d = np.sqrt((E ** 2).sum(-1)).reshape(len(X), len(X), -1)
+    k = d.argmin(-1)
+    dm = np.take_along_axis(d, k[..., None], -1)[..., 0]
+    N_ = np.take_along_axis(E.reshape(len(X), len(X), -1, 2), k[..., None, None], 2)[:, :, 0] / np.maximum(dm, 1e-6)[..., None]
+    return dm - RUNKO[2] + np.eye(len(X)) * 99, N_
+
+
 def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
     """Lauman radat. t: ruutujen hetket; pa: lähtöpaikat; sykkeet: hetket, joille laukka-askel osuu; saikky = (hetki, aukot): johtaja säikähtää ja säikähdys leviää.
     Palauttaa joka porolle X, A, v, ph (askelia), K (kallistus), ts (oma säikähdyshetki)."""
@@ -187,15 +203,19 @@ def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
             b = pai.argmax(1)
             i_ = np.arange(n)
             vaisto = vaisto - np.where(qs[i_, b] >= 0, 1, -1) * pai[i_, b] * 3.2
+        dr, Nr = rungot(X, A, s)
+        jono = (np.clip((1.6 - dr) / 1.6, 0, 1) * np.clip(-(Nr * h[:, None]).sum(-1), 0, 1)).max(1) * w        # aukossa takana tuleva antaa edellä menevälle tilaa
         oma = np.clip(3.2 * kulma(toivo - A) + 1.6 * vaisto, -kaar, kaar)
         om += (oma - om) * min(dt / .13, 1)
         A = A + om * dt
-        vt = ASKEL * s * syk[j] * (1 + w * (rohk - 1)) * (1 - .25 * esta) * (1 - .10 * np.abs(om) / 2.1)
+        vt = ASKEL * s * syk[j] * (1 + w * (rohk - 1)) * (1 - .25 * esta) * (1 - JARRU * jono) * (1 - .10 * np.abs(om) / 2.1)
         v += np.clip(vt - v, -9 * dt, 6 * dt)
         X = X + suunta(A) * v[:, None] * dt
         d = np.hypot(D[..., 0], D[..., 1]) + np.eye(n) * 99                                 # viimeinen vara: kylki kylkeä vasten siirtyy sivuun
         X = X - (np.where(ell < .92, (.92 - ell) * 2.2, 0)[..., None] * D / d[..., None]).sum(1) * dt * 3
         X = X - (np.maximum(1.30 - d, 0)[..., None] * D / d[..., None]).sum(1) * min(10 * dt, .4)
+        dr, Nr = rungot(X, A, s)                                                           # rungot eivät mene toistensa läpi: kylki työntää kylkeä sivulle ennen kosketusta
+        X = X + (np.maximum(VALI - dr, 0)[..., None] * Nr).sum(1) * min(TYONTO * dt, .5)
         if puut is not None:
             Q = X[:, None] - puut[None, :, :2]
             d = np.hypot(Q[..., 0], Q[..., 1])
@@ -232,6 +252,8 @@ def mittaa(t, rad, koot, puut, L=None, lepo=None, silma=np.array([.4, -5.5])):
         out["puuhun m"], out["oksiin m"] = float(d.min()), float((d - .155 * puut[:, 3]).min())
     d = np.hypot(X[:, :, None, 0] - X[:, None, :, 0], X[:, :, None, 1] - X[:, None, :, 1]) + np.eye(X.shape[1]) * 99
     out["väli m"] = float(d.min())
+    dr = np.stack([rungot(q, a, np.asarray(koot, float))[0] for q, a in zip(X, np.stack([q["A"] for q in rad], 1))])
+    out["runkojen väli m"], out["pareja läpi"], out["pariruutuja läpi"] = round(float(dr.min()), 2), int((dr < 0).any(0).sum() // 2), int((dr < 0).sum() // 2)
     out["vauhti m/s"] = [round(float(q), 1) for q in np.percentile([q["v"] for q in rad], (5, 50, 95))]
     out["askelia/s"] = round(float(np.median([np.diff(q["ph"]).mean() / (t[1] - t[0]) for q in rad])), 2)
     alku = []

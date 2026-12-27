@@ -103,6 +103,55 @@ def jatka(A, B):
 KAANNOKSET = {"91_10": (12.95, 14.95), "91_35": (12.25, 13.75)}                           # oikean ihmisen puoli kierrosta vasemmalle: seisoo, katse ja pää edellä, vartalo perässä, kääntyy tukijalan päkiällä ja tuo toisen jalan yhdellä askeleella viereen
 
 
+class Tallenne(M.Esitys):
+    """Mikä tahansa pätkä oikeaa liiketallennetta kohtaukseen sellaisenaan: kävely, pysähdys, kääntyminen ja lähtö tulevat samasta ihmisestä eikä niitä koota paloista.
+    kartta = [(musiikin hetki, tallenteen hetki), ...]: kohdat, joiden pitää osua yhteen. Väli 1:1 on tallenteen oma vauhti; seisoessa aikaa saa venyttää (hän hengittää ja paino vaihtuu), liikkeessä pidetään 0,8-1,1.
+    kohta = tallenteen hetki, jolloin hän on paikassa (maailman x, y) ja kulkee tai katsoo suuntaan (0 = -y).
+    Hyviä pätkiä (CMU): 91_10: 0-2,8 seisoo, 3-12,4 hidas väsynyt kävely (0,55 m/s), 12,5-14,9 puoli kierrosta vasemmalle, 15,2-16,2 seisoo, 16,4-24 kävelee pois · 15_02: 0,5-3,3 kävelee ja nousee kaksi 20 cm:n askelmaa (paluu alas on TAKAPERIN, ei käy) · 91_35: reippaampi kävely (0,9 m/s), kääntyy 12,3-13,7."""
+    def __init__(self, o, h, maa, liike, kartta, paikka, suunta, kohta, kumara=0.0, elo=1.0, peili=False, askelma=None):
+        t = np.asarray(o.t, float)
+        tb = M.pchip([q for q, _ in kartta], [q for _, q in kartta], t)
+        nayta = np.linspace(kohta - .4, kohta + .4, 9)
+        x = np.r_[kohta, nayta, tb]
+        K_ = M.Esitys(h.luut, liike, [(0.0, 0.0), (1000.0, 1000.0)], x, lukitse=False, kierto_alku=0.0)
+        if peili:
+            K_ = _peilaa(K_)
+        e = K_.G["spine05"] @ np.array([0, 0, 1.0])
+        psi = float(np.arctan2(e[1:10, 0].mean(), e[1:10, 2].mean()))
+        R = M.Ry(np.array(suunta - psi))
+        self.luut, self.t, self.n, self.tb = h.luut, t, len(t), tb
+        self.G = {l: R @ g[10:] for l, g in K_.G.items()}
+        self.L = ((K_.L - K_.L[0]) * [1, 0, 1])[10:] @ R.T + np.array([paikka[0], 0, -paikka[1]]) + K_.L[10:, 1:2] * np.array([0, 1.0, 0])
+        P0 = self.P()
+        fps = 1 / np.median(np.diff(t)) if len(t) > 1 else 24.0
+        mz = lambda q: np.asarray(maa(np.asarray(q[:, 0], float), -np.asarray(q[:, 2], float)), float).reshape(-1)
+        lepo = {p: h.luut[f"toe2-1.{p}"]["paa"][1] for p in "LR"}
+        jal, mj, poh = {}, {}, {}
+        for p in "LR":
+            v_, u = P0[f"toe2-1.{p}"], P0[f"foot.{p}"]
+            vk = np.linalg.norm(np.gradient(M.gauss(v_[:, [0, 2]], 1.0), axis=0), axis=1) * fps if len(t) > 3 else np.zeros(len(t))
+            nop = np.maximum(np.gradient(tb) * fps, .05) if len(t) > 3 else np.ones(len(t))                     # venytetyssä ajassa sama jalka näyttää hitaammalta
+            alla = askelma(v_[:, 1] - lepo[p]) if askelma else np.zeros(len(t))                                  # tallenteen oma askelma jalan alla
+            maassa = (v_[:, 1] - alla < lepo[p] + .03) & (vk < .22 * np.clip(nop, .3, 1.2))
+            jal[p], poh[p] = _lukko(u.copy(), self.G[f"foot.{p}"], maassa, h.luut, p), maassa
+            mj[p] = mz(jal[p] + self.G[f"foot.{p}"] @ (h.luut[f"toe2-1.{p}"]["paa"] - h.luut[f"foot.{p}"]["paa"])) - alla
+        self.L[:, 1] += M.gauss(np.minimum(mj["L"], mj["R"]) * .5 + (mj["L"] + mj["R"]) * .25, .10 * fps) if len(t) > 3 else (mj["L"] + mj["R"]) / 2
+        for p in "LR":
+            koh = jal[p] + np.array([0, 1.0, 0]) * (M.gauss(mj[p], 1.2) if len(t) > 3 else mj[p])[:, None]
+            f = {l: g.copy() for l, g in self.G.items() if l.endswith(f".{p}") and l.startswith(("foot", "toe"))}
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], koh, np.ones(self.n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+            self.G.update(f)
+        if kumara is not None and np.any(kumara):
+            ax = np.einsum("nij,j->ni", self.G["spine05"], np.array([1.0, 0, 0]))
+            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.broadcast_to(np.asarray(kumara, float), (self.n,))))
+        if elo and len(t) > 6:                                                                                    # kun aika on venytetty seisomiseen, hengitys ja pieni painonvaihto jatkuvat
+            hidas = np.clip(1 - np.gradient(tb) * fps / .7, 0, 1)
+            self._hengita(M.gauss(hidas, .3 * fps) * elo)
+        fs = M.gauss((self.G["spine05"] @ np.array([0, 0, 1.0])), 3.0) if len(t) > 6 else self.G["spine05"] @ np.array([0, 0, 1.0])
+        self.suunta = np.unwrap(np.arctan2(fs[:, 0], fs[:, 2]))
+        self.kadet_irti()
+
+
 class Kaanto(M.Esitys):
     """Kääntyminen paikallaan OIKEASTA liiketallenteesta. Korvaa kaannos-listan: pienet askeleet paikallaan olivat töpöttelyä, "ei kukaan ihminen käänny noin" (Niko 27.12.2026).
     paikka = missä hän seisoo ennen kääntymistä (maailman x, y), su0 -> su1 suunnat (0 = -y), t0 = hetki, jolloin katse lähtee, nop 1 = tallenteen vauhti (koko kääntyminen noin 2,2 s, siitä vartalo 1,1 s), .8 = väsynyt.

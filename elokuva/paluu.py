@@ -5,6 +5,7 @@ import math
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 import alku as AL
 import demo as DE
@@ -144,51 +145,22 @@ def p02b(o):
     o.kamera(lambda t, i: (k + (g - k) * .12 * S_(t, o.t0, o.t1), g, 33), 5.6, lambda t, i: bus.lasi.M((0, 0, 0)), keinu=.4)
 
 
-ISOT = dict(A="..XXXX.. .XX..XX. XX....XX XX....XX XXXXXXXX XXXXXXXX XX....XX XX....XX XX....XX", O="..XXXX.. .XX..XX. XX....XX XX....XX XX....XX XX....XX XX....XX .XX..XX. ..XXXX..", I="XX " * 9,
-            J="......XX ......XX ......XX ......XX ......XX XX....XX XX....XX .XX..XX. ..XXXX..", L="XX...... " * 7 + "XXXXXXXX XXXXXXXX")
-
-
-def _pysakin_nimi(bus, ts):
-    """Näytön toinen sivu: SEURAAVA pienellä ja himmeämpänä, ÄIJÖLÄ isona. Pisteet ovat irti kirjaimesta, joten Ä ja Ö lukevat kaukaakin."""
-    A, x = np.zeros((bus.RIV, bus.SAR), np.float32), 3
-    p = PY.pisteet("SEURAAVA")
-    A[0:7, 3:3 + p.shape[1]] = .26 * p
-    for c in "ÄIJÖLÄ":
-        k = np.array([[q == "X" for q in r] for r in ISOT[{"Ä": "A", "Ö": "O"}.get(c, c)].split()], np.float32)
-        A[11:20, x:x + k.shape[1]] = k
-        if c in "ÄÖ":
-            A[8:10, x + 1:x + 3] = A[8:10, x + 5:x + 7] = 1
-        x += k.shape[1] + 2
-    vanha = bus.taulu.sis
-    bus.taulu.sis = lambda t: A if t >= ts else vanha(t)
-
-
-def _naytto_lahemmas(bus, dx):
-    """Näyttö roikkuu käytävän päällä pari penkkiriviä lähempänä: nimi on tämän otoksen asia."""
-    for q in [*bus.osat, bus.taulu.ob, *(q for q in bpy.data.objects if q.type == "FONT" and bus.m_kt.name in q.data.materials)]:
-        if q.name.startswith(("s_naytto", "s_nayton", "s_kilpi", "pisteet", "teksti")):
-            q.location.x -= dx
-    bus.naytto_paikka = bus.naytto_paikka - (bus.M((dx, 0, 0)) - bus.M((0, 0, 0)))
-
-
 def p03(o):
-    """Paisutus: sisällä. Näyttö vaihtuu tahdin alussa, SEURAAVA ÄIJÖLÄ, ja seuraavalla tahdilla pysäytysnappi syttyy punaisena. Hän nostaa katseensa piirroksestaan näyttöön."""
+    """Paisutus: sisällä. Hän on ainoa matkustaja, piirros on jo haihtumassa, ulkona tulee yö. Hän katsoo talostaan ikkunan taakse, ja kamera perääntyy käytävää pitkin musiikin kasvaessa. Näytössä on vain linja: määränpäätä ei kerrota ennen kuin ollaan perillä (Niko 27.12.2026)."""
     Maisema(o, valotus=.62)
-    ts, tn = tahti(354), tahti(355)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=lambda t: float(S_(t, tn - .02, tn + .06)), teksti=("7 KOLI", ""), sisa=.8)
-    _pysakin_nimi(bus, ts)
-    _naytto_lahemmas(bus, .95)
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 KOLI", ""), sisa=.8)
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.45)
     sylissa(e)
-    n = S_(o.t, ts + .25, ts + 1.2)[:, None]
-    ka = PY._kohde(bus.lasi.M((.2, 2.0, -.05))) * (1 - n) + PY._kohde(bus.naytto_paikka) * n
+    n = S_(o.t, o.t0 + .9, o.t0 + 2.2)[:, None]
+    ka = PY._kohde(bus.lasi.M((.2, 2.0, -.05))) * (1 - n) + PY._kohde(bus.lasi.M((2.6, 6.0, .10))) * n
     e.katso(ka, .8)
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .12, kangas=False)
-    k, g = bus.M((-.78, -.86, 1.74)), bus.M((.62, .36, 1.68))
-    o.kamera(lambda t, i: (k + (g - k) * .10 * S_(t, o.t0 - .5, o.t1 + .5), g + [0, 0, .10 * S_(t, ts, o.t1)], 22 + 2 * S_(t, ts, o.t1)), 5.6, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] * (1 - n[min(i, len(n) - 1)]) + bus.naytto_paikka * n[min(i, len(n) - 1)], keinu=.4)
+    k, g = bus.M((-.55, -.80, 1.66)), bus.M((.62, .42, 1.42))
+    u = lambda t: float(S_(t, o.t0 - 1.0, o.t1 + .4))
+    o.kamera(lambda t, i: (k - (g - k) * [.62, .10, 0] * u(t), g, 27), 5.6, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 
 
 def p03b(o):
@@ -235,12 +207,8 @@ def p04(o):
     with SA.kotikartta():
         k = SA.Kartta(o, **SA.KARTTA_KOTI)
         SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Pisteet(o, k, 1, lambda t: np.array([SA.KOTI]), lambda t: np.array([1.0 + 2.2 * S_(t, T("laajennus_laskee"), o.t1)]) * S_(t, T("laajennus_laskee") - 1.2, T("laajennus_laskee") + 1.5), (1.0, .56, .20), 22.0, korkeus=3.0, nimi="Ikkunapiste")
         SA.Tahtikaaret(o, SA.kotikierto, lambda t: 1.0, SA.NAPA)
         lk = T("laajennus_laskee")
-        pi = [q for q in SA.kotihelmet() if lk + .25 * (o.t1 - lk) < q < o.t1 - .12 * (o.t1 - lk)]
-        pe = SA.paikka(SA.kotimatkalla(o.t1))
-        SA.Piirrostalo(o, HL.talo_viivat(pi, HL.talo_kulmat(), kasi=.45), math.atan2(pe[1] - SA.KOTI[1], pe[0] - SA.KOTI[0]))
 
         def ranta(t, i):                                                                      # perillä käyrät tihenevät ja järvi erottuu maasta
             u = float(S_(t, lk, lk + .7 * (o.t1 - lk)))
@@ -308,8 +276,28 @@ def _kotikuuset(o, maa, C, G):
     ME.ei_pudotusta(o, maa, P)
 
 
+def _pysakin_nimi(o, maa, C0, x=4.55, y=-1.55):
+    """Perillä: pysäkin keltainen kilpi ja sen alla nimi ÄIJÖLÄ. Vasta tässä katsoja lukee, minne hän on matkalla. Palauttaa materiaalien nimet."""
+    z = float(maa(x, y))
+    su = math.atan2(C0[1] - y, C0[0] - x) + PI / 2                                             # kilpi katsoo kameraan
+    k = PY.Merkki(o, (x, y, z), su - PI / 2, puoli=-1)
+    sin, val = N.aine("Nimikilven sininen", (.010, .045, .16), .4), N.aine("Nimikilven valkoinen", (.82, .84, .86), .5)
+    W = np.array([math.cos(su), math.sin(su), 0]); nn = np.array([math.cos(su - PI / 2), math.sin(su - PI / 2), 0]); c = np.array([x, y, z + 1.86]) + nn * .050
+    suora = lambda w, h_, d, m_, nimi: Q.verkko(nimi, [tuple(c + W * a * w / 2 + np.array([0, 0, b * h_ / 2]) + nn * d) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], m_)
+    ob = [suora(.62, .20, .0, val, "nimikilpi"), suora(.60, .18, .002, sin, "nimikilpi_pohja")]
+    f = bpy.data.curves.new("nimi", "FONT")
+    f.body, f.size, f.align_x, f.align_y, f.extrude = "ÄIJÖLÄ", .150, "CENTER", "CENTER", .0006
+    t_ = bpy.data.objects.new("nimikilpi_teksti", f)
+    o.s.collection.objects.link(t_)
+    f.materials.append(val)
+    t_.matrix_world = Matrix([[W[i], (0, 0, 1)[i], nn[i], (c + nn * .004)[i]] for i in range(3)] + [[0, 0, 0, 1]])
+    v = N.valo(o.s, tuple(c + nn * 1.6 + [0, 0, 1.1]), tuple(c + [0, 0, .25]), 16, .5, (.70, .80, 1.0), "Kuu kilvessä")
+    v.visible_glossy = False
+    return {q.name for ob_ in [*k.osat, *ob, t_] if hasattr(ob_, "data") for q in ob_.data.materials if q}
+
+
 def p05(o):
-    """Silta huilulla: huilun ryöpyllä rengas tekee kartasta oikean talviyön. Tienvarsi. Hän on noussut bussista, ja tyhjän bussin ikkunassa hänen piirroksensa on hetken täsmälleen rannassa olevan talon päällä. Bussi lähtee ja vie piirroksen, talo jää. Edessä vanha postilaatikko, KALERVO. Hän seisoo tiellä ja katsoo valaistua ikkunaa."""
+    """Silta huilulla: huilun ryöpyllä rengas tekee kartasta oikean talviyön. Tienvarsi, ja pysäkin kilvessä lukee ÄIJÖLÄ. Hän on noussut bussista. Bussi lähtee ja vie piirroksen, talo jää. Edessä vanha postilaatikko, KALERVO. Hän seisoo tiellä ja katsoo valaistua ikkunaa."""
     HM.yo(o, usva=1 / 2600.0, kuu=.8, taivas=1.3)
     hu, lah, lop = T("silta_huilu"), tahti(373.5), o.t1                                    # bussi lähtee puolinuotilla: piirros ehtii olla talon päällä
     C0, C1 = np.array([7.4, -5.6, 1.62]), np.array([7.25, -5.45, 1.62])
@@ -342,22 +330,8 @@ def p05(o):
     ra = lambda t: (float(maa.kaista(y(t))) + 1.55, y(t), float(maa.tie_z(y(t))), PI / 2)
     bus = PY.Bussi(o, ra, maa=None, poly=0, sisa=.8)
     _seisomatila(bus)
-    x, _, z, _ = ra(hu)
-    sis = lambda p: np.array([p[1] - y(hu), x - p[0], p[2] - z])                            # maailma -> bussin akselit sillä hetkellä
-    pan = HL.Huurulasi(o, tuple(lasi), HL.BussinSisus.LASI, isa=bus.isa, huuru=0)
-    X, w0, w1 = TA.X1, TA.PAATY[0] - TA.PAATY[1] / 2, TA.PAATY[0] + TA.PAATY[1] / 2
-    pist = dict(seina_va=(X, 0, .25), seina_vy=(X, 0, TA.RAY_Z), seina_oa=(X, TA.SYV, .25), seina_oy=(X, TA.SYV, TA.RAY_Z), harja=(X, TA.SYV / 2, float(ta.harja_z)), raystas_v=(X, -TA.ULKO, TA.RAY_Z - .38), raystas_o=(X, TA.SYV + TA.ULKO, TA.RAY_Z - .38),
-                ikkuna_va=(X, w0, TA.PAATY[3]), ikkuna_vy=(X, w0, TA.PAATY[3] + TA.PAATY[2]), ikkuna_oy=(X, w1, TA.PAATY[3] + TA.PAATY[2]), ikkuna_oa=(X, w1, TA.PAATY[3]))
+    X = TA.X1
     kam = lambda t: C0 + (C1 - C0) * S_(t, o.t0 - 1, o.t1 + 1)
-    ku = HL.sovita(pan.lasin_tasoon(sis(kam(lah)), {n: sis(talo(*p)) for n, p in pist.items()}))
-    bpy.data.objects.remove(pan.ob)
-    o.paivitykset.remove(pan.paivita)
-    vi = HL.talo_viivat(np.linspace(o.t0 - 9, o.t0 - 2, 8), ku, kasi=.45, lev=.018)
-    HL.Huurulasi(o, tuple(lasi), HL.BussinSisus.LASI, isa=bus.isa, huuru=.10, sakeus=.0, pisaroita=0, piirros=vi)
-    ve = Q.m_valo("Piirroksen vesi", (.80, .90, 1.0), 1.1)                                    # vesihelmet sormen jäljen reunoilla keräävät bussin valon: viiva on vaalea tummaa taloa vasten
-    for q in vi:
-        u = Q.putki("piirros", np.column_stack([q["P"][:, 0], 0 * q["P"][:, 0] - .008, q["P"][:, 1]]), .0050 * q["lev"] / .018, ve, 6)
-        u.parent, u.location = bus.isa, tuple(lasi)
     # hän
     h = mies(o, 1)
     e = ME.seisoo(o, h, maa, -1.95, mk, a=1.2, nop=.3, rauha=.8, syv=0.0)
@@ -371,6 +345,7 @@ def p05(o):
     omat = {q.name for ob in [*bus.osat, *bus.isa.children_recursive, *h.osat] if ob.type == "MESH" for q in ob.data.materials if q}      # bussi, hän ja laatikko kulkivat kartan läpi: ne ovat oikeita koko ajan
     ju_, te = TA.postilaatikko(o, (*pk, float(maa(*pk)) - .02), math.atan2(C0[0] - pk[0], pk[1] - C0[1]) + .10)
     omat |= {q.name for ob in [ju_, *ju_.children_recursive] if ob.type == "MESH" for q in ob.data.materials if q}
+    omat |= _pysakin_nimi(o, maa, C0)
     v = N.valo(o.s, tuple(np.array([*pk, 0]) + [-.2, -1.5, 2.3]), tuple(te), 9, .5, (.62, .76, 1.0), "Kuu laatikolla")
     v.visible_glossy = False
     b = DE.seuraa(o, h, (2.6, 1.4, 2.8), (0, 0, 1.2), 60, 1.2, (.48, .64, 1.0), "Kuutamo")

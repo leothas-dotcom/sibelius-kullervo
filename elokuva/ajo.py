@@ -13,22 +13,48 @@ KAMPI, POLJIN_X, POLJIN_PAKS = .170, .142, .012                 # kammen pituus,
 VALITYS = 2.35                                                  # 40/17
 
 
+KIERROS = 2 * np.pi * R_PYORA * VALITYS                         # metriä kammen kierrosta kohti
+KIIHTYVYYS = .41                                                # lähtö, m/s2: seisten polkeva mies
+ASKEL_T = .01
+
+
 def _kulku():
-    """Matka ajassa: puolinuotti = puoli kammen kierrosta, mutta vauhti seuraa tempoa tasoitettuna (1,8 s). Yksittäisen iskun rubato ei nykäise pyörää: poljin osuu iskulle noin 50 ms:n tarkkuudella, ja vauhti pysyy silti tasaisena. -> (ajat, vaihe kierroksina)"""
-    b = np.array(sorted(PUOLET.values())); b = b[(b > T("alku_viulut")) & (b < T("torvi"))]
-    g = np.arange(b[0], b[-1], .02)
-    r = M.gauss(np.interp(g, (b[1:] + b[:-1]) / 2, .5 / np.diff(b)), 90)
-    ph = np.concatenate([[0], np.cumsum((r[1:] + r[:-1]) / 2 * .02)])
-    ero = np.interp(b, g, ph) - np.arange(len(b)) * .5                                 # kertynyt ero iskuihin korjataan hitaasti, ei nykäyksenä
-    return g, ph - np.interp(g, b, M.gauss(ero, 5)), b
+    """Koko ajomatkan yksi nopeuskäyrä a02c:n alusta sillalle, leikkausten yli. Pyörällä on massa: v(t) syntyy kiihtyvyydestä eikä iskuista, eikä vauhti koskaan laske ja nouse edestakaisin.
+    Lähtö kiihtyy tasaisesti ja asettuu matkavauhtiin A-kirjaimen jälkeen; mäen päältä huippunousuun vauhti nousee hitaasti. Matkavauhdit ovat ne, joilla poljin osuu puolinuottiin keskimäärin.
+    Kampi kulkee renkaan mukana; rubaton ero iskuihin korjataan vain kammessa, usean sekunnin aikana. -> (ajat, matka m, kammen vaihe kierroksina, vauhti)"""
+    S = lambda x, a, b: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+    alku, A_, maki, nousu, lasku = T("puhallinpaisutus"), T("A_jouset"), T("A_hengahdys"), T("huippu_nousu"), T("huippu_laskee")
+    b = np.array(sorted(PUOLET.values())); b = b[(b > A_ - .1) & (b < lasku + .1)]
+    tahtiin = lambda t0, t1: (lambda q: KIERROS * .5 * (len(q) - 1) / (q[-1] - q[0]))(b[(b > t0 - .1) & (b < t1 + .1)])       # vauhti, jolla poljin osuu puolinuottiin
+    v1 = tahtiin(A_, maki)
+    v2 = max(v1, tahtiin(nousu, lasku))
+    g = np.arange(alku - 3, T("torvi") + 1, ASKEL_T)
+    integ = lambda y: np.concatenate([[0], np.cumsum((y[1:] + y[:-1]) / 2 * ASKEL_T)])
+    dv = integ(KIIHTYVYYS * (1 - S(g, A_ - .8, A_ + 1.8)))
+    v = np.maximum(v1 - dv[-1] + dv, .3) + (v2 - v1) * S(g, maki, nousu)
+    s = integ(v)
+    s -= np.interp(A_, g, s)
+    ero = np.arange(len(b)) * .5 - np.interp(b, g, s / KIERROS)                         # kampi jäljessä tai edellä iskusta
+    c = M.gauss(np.interp(g, b, ero), 2.2 / ASKEL_T)
+    return g, s, s / KIERROS + c, v
 
 
 KULKU = _kulku()
-KIERROS = 2 * np.pi * R_PYORA * VALITYS                                            # metriä kammen kierrosta kohti
 
 
 def matka(t):
-    return np.interp(t, KULKU[0], KULKU[1]) * KIERROS
+    """Matka (m) A-kirjaimesta; pyörä, kamera ja kartta käyttävät samaa."""
+    return np.interp(t, KULKU[0], KULKU[1])
+
+
+def kampi(t):
+    """Kammen kulma (rad): puolinuotilla toinen poljin on edessä vaakasuorassa."""
+    return 2 * np.pi * np.interp(t, KULKU[0], KULKU[2]) + np.pi / 2
+
+
+def nopeus(t):
+    return np.interp(t, KULKU[0], KULKU[3])
+
 
 KAHVA_SADE = .0150
 

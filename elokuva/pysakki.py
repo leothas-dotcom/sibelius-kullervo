@@ -508,29 +508,37 @@ class Pysakki:
         c, s = math.cos(self.suunta), math.sin(self.suunta)
         return (np.asarray(P, float) - self.paikka) @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
 
-    def _merkki(self, p, te, lu, lumi=True):
+    KILPI_K = (.80, .34)                                                                                       # kilven leveys ja korkeus, m (letterbox, 2,35:1)
+
+    def _merkki(self, p, te, lu, lumi=True, puoli=-1):
+        """Suomalainen linja-autopysäkin merkki E6 lippuna: kilpi on kiinni tolpan päässä toisesta reunastaan ja koko kilpi on tolpan yhdellä puolella (puoli: -1 = tielle päin, 1 = tiestä poispäin). Kuva katsoo tien suuntaan molempiin suuntiin (x-normaali). merkin_paa = tolpan pää, jolla pöllö istuu."""
         x, y = p
-        kel, mus, tak = N.aine("Merkin keltainen", (.83, .47, .012), .35), N.aine("Merkin musta", (.012, .012, .013), .4), N.aine("Merkin tausta", (.22, .23, .24), .5, .6)
-        si, Z = N.aine("Sinkki", (.36, .38, .40), .45, .8), 2.25
+        W, K = Pysakki.KILPI_K
+        kel, mus, tak = N.aine("Merkin keltainen", (.83, .47, .012), .35), N.aine("Merkin musta", (.012, .012, .013), .4), N.aine("Merkin tausta", (.42, .43, .44), .45, .3)
+        si, Z, y0 = N.aine("Sinkki", (.36, .38, .40), .45, .8), 2.565 - K / 2, .105                              # y0 = kiinnityslevyn leveys tolpasta kilven reunaan
+        yc = y + puoli * (y0 + W / 2)
         self.merkin_paa = self.M((x, y, 2.6))
-        self.merkin_keski = self.M((x, y, Z))
+        self.merkin_keski = self.M((x, yc, Z))
         ulos = [Q.putki("merkin_tolppa", [(x, y, -.2), (x, y, 1.2), (x, y, 2.59)], .030, si, 20), Q.putki("tolpan_hattu", [(x, y, 2.575), (x, y, 2.597), (x, y, 2.600)], [.034, .034, .001], N.aine("Hattu", (.02, .02, .022), .6), 20)]
-        # suomalainen linja-autopysäkin merkki: leveä keltainen kilpi, musta reunaviiva ja musta bussi sivulta. Katsoo tien suuntaan molempiin suuntiin: x-normaali
+        ulos += [Q.laatikot("merkki_pohja", [(x, y + puoli * (y0 + W) / 2, Z)], [(.010, y0 + W, K)], tak, viiste=.002)]      # yksi levy: kiinnityskaista tolpan kyljessä, loput kilven taustana
+        zk = (Z - K * .30, Z + K * .30)
+        ulos += [Q.laatikot("merkin_panta", [(x, y, z) for z in zk], [(.072, .072, .030)] * 2, si, viiste=.008), Q.laatikot("merkin_pultti", [(x, y + puoli * .070, z) for z in zk], [(.030, .018, .018)] * 2, si, viiste=.003)]
         for sg in (1, -1):
-            fx = x + sg * .034
-            f = lambda c, k, mat, vii, d: Q.laatikot("merkki", [(fx + sg * d, y + a_, Z + b_) for a_, b_ in c], [(.0016, w, h) for w, h in k], mat, viiste=vii)
-            ulos += [Q.laatikot("merkki_pohja", [(fx - sg * .003, y, Z)], [(.004, .66, .42)], tak, viiste=.0015),
-                     f([(0, 0)], [(.66, .42)], kel, 0, .0000), f([(0, 0)], [(.630, .390)], mus, 0, .0012), f([(0, 0)], [(.606, .366)], kel, 0, .0024),
-                     f([(0, .030)], [(.440, .190)], mus, 0, .0036),                                                                                          # bussin kylki
-                     f([(-.158, .062), (-.066, .062), (.026, .062), (.118, .062), (.192, .046)], [(.080, .070)] * 4 + [(.040, .102)], kel, 0, .0048)]          # ikkunat ja tuulilasi
-            n = 28
-            an = np.linspace(0, 2 * np.pi, n, endpoint=False)
-            for r_, mat, d in ((.050, kel, .0048), (.040, mus, .0060)):
-                V = [(fx + sg * d, y + a_ + r_ * math.cos(q), Z - .072 + r_ * math.sin(q)) for a_ in (-.130, .130) for q in an]
-                ulos += [Q.verkko("merkin_pyora", V, np.arange(2 * n).reshape(2, n), mat)]
+            P = lambda uv, d: [(x + sg * (.0055 + d), yc + sg * u, Z + v) for u, v in uv]                      # u = katsojasta oikealle, joten bussi on oikein päin kummaltakin puolelta
+            mk = lambda uvs, mat, d: Q.verkko("merkki", [q for uv in uvs for q in P(uv, d)], np.arange(sum(map(len, uvs))).reshape(len(uvs), -1), mat)
+
+            def levy(w, h, r, u=0.0, v=0.0):
+                a_ = [(cu, cv, q) for cu, cv, q0 in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3)) for q in np.linspace(q0, q0 + 1, 7) * np.pi / 2]
+                return [(u + cu * (w / 2 - r) + r * math.cos(q), v + cv * (h / 2 - r) + r * math.sin(q)) for cu, cv, q in a_]
+            pyora = lambda r: [[(c + r * math.cos(q), -.074 + r * math.sin(q)) for q in np.linspace(0, 2 * np.pi, 28, endpoint=False)] for c in (-.172, .150)]
+            ulos += [mk([levy(W, K, .030)], kel, 0), mk([levy(W - .028, K - .028, .026)], mus, .0012), mk([levy(W - .072, K - .072, .014)], kel, .0024),
+                     mk([[(-.290, -.074), (.290, -.074), (.290, .096), (-.262, .096), (-.290, .000)]], mus, .0036),                         # bussin kylki, viisto keula vasemmalla
+                     mk([[(-.272, .008), (-.196, .008), (-.182, .084), (-.250, .084)]] + [[(u, .022), (u + .100, .022), (u + .100, .084), (u, .084)] for u in (-.166, -.054, .058, .176)], kel, .0048),
+                     mk(pyora(.050), kel, .0048), mk(pyora(.038), mus, .0060)]
         if not lumi:
             return ulos
-        ulos += [lumipatja("merkin_lumi", x - .036, x + .036, y - .32, y + .32, Z + .21, .030, lu, tark=.012, yli=.004, kinos=.3, siemen=6)]
+        ya, yb = sorted((y + puoli * .045, y + puoli * (y0 + W + .004)))
+        ulos += [lumipatja("merkin_lumi", x - .026, x + .026, ya, yb, Z + K / 2, .028, lu, tark=.010, yli=.004, kinos=.3, siemen=6)]
         ulos += [lumipatja("tolpan_kinos", x - .22, x + .22, y - .2, y + .2, -.01, .09, lu, siemen=8)]
         return ulos
 
@@ -559,10 +567,11 @@ class Pysakki:
 
 
 class Merkki:
-    """Pelkkä keltainen linja-autopysäkin kilpi tolpassaan (sama kuin katoksella): paikka = tolpan juuri. Kilpi katsoo tien suuntaan molempiin suuntiin."""
-    def __init__(self, o, paikka, suunta=SUUNTA, lumi=False):
+    """Pelkkä keltainen linja-autopysäkin kilpi tolpassaan (sama kuin katoksella): paikka = tolpan juuri; puoli = 1: penkereen länsireunalla kilpi osoittaa tielle päin ja erottuu taivasta vasten irti aurauskepistä. Kilpi katsoo tien suuntaan molempiin suuntiin."""
+    def __init__(self, o, paikka, suunta=SUUNTA, lumi=False, puoli=1):
+        paikka = np.asarray(paikka, float) - [0, 0, .15]                                                     # pientareella tolppa on lyhyempi: koko kilpi mahtuu kuvaan hänen päänsä yläpuolelle
         self.M, self.isa = _maail(paikka, suunta), _tyhja("merkki", paikka, suunta)
-        self.osat = Pysakki._merkki(self, (0.0, 0.0), None, m_pehmealumi(), lumi)
+        self.osat = Pysakki._merkki(self, (0.0, 0.0), None, m_pehmealumi(), lumi, puoli)
         for q in self.osat:
             q.parent = self.isa
 

@@ -875,7 +875,7 @@ def m07b(o):
 def ohi(o, P, n, x0, x1, y0, y1, siemen=3, kork=1.0, kaarre=None, pito=0.0):
     """Tokka, joka laukkaa +x-suuntaan (lauma.py): yksi laukka-askel neljäsosaa kohti, vauhti tulee askelesta. kaarre = hetki, jolloin johtaja säikähtää ja lauma kaartaa metsän aukkoihin. P: puut, jotka kierretään."""
     het = [q for q in TU.puolet(4) if o.t0 - 1.5 < q < o.t1 + 1.5]
-    return LA.paikat(n, x0, x1, y0, y1, siemen, kork), dict(sykkeet=het, puut=P, pito=pito, saikky=(kaarre, LA.aukot(P, 64.0, -24, 46, silma=np.array([.4, -5.5]))) if kaarre else None)
+    return LA.paikat(n, x0, x1, y0, y1, siemen, kork), dict(sykkeet=het, puut=P, pito=pito, saikky=(kaarre, LA.aukot(P, 64.0, -24, 46, silma=np.array([.4, -5.5]))) if kaarre else None, siemen=8 if kaarre else 5)      # siemen 8: yksikään poro ei mene toisen läpi (lauma.py: pareja läpi 0)
 
 
 def m07(o):
@@ -1209,6 +1209,8 @@ def m12(o):
     def kam(t, i):
         a = S_(t, o.t0 - 1, o.t1 + 1)
         return np.array([.62 - .25 * a, -5.3 + 1.0 * a, .42 + .10 * a]), np.array([.05, 8, 2.15 + .25 * a]), 28
+    latvapoly(o, P[P[:, 1] >= 9.0], T("fis_huokaukset") + .58 * (T("kasvu_h") - T("fis_huokaukset")), kaukana=70.0, tiheys=1.4, vokseli=.4, nopeus=.7, maara=2.6)      # puuska tarttuu ylämäen lumisiin latvoihin ennen kuin se on hänen kohdallaan
+    pyry(o, maa, kam, (-8.5, -3.3, -.5), verho=4.5, n=220000, valo=.60, koko=1.5, ala=(36, 44, 9))
     o.kamera(kam, None, keinu=.35)
 
 
@@ -1239,7 +1241,8 @@ def m13(o):
         p = k[min(i, len(k) - 1)]
         a = S_(t, o.t0 - .4, o.t1 + .4)
         return p + np.array([.95 - .7 * a, 3.6 - .9 * a, .55 - .15 * a]), p + np.array([0, 0, .16 + .22 * a]), 34
-    pyry(o, maa, kam, (-7.0, 3.5, -.6))
+    latvapoly(o, P, o.t0 - 2.2, kaukana=60.0, silma=(1.0, 2.0), tiheys=1.3, vokseli=.4, nopeus=.7, lahin=9.0, maara=1.7)
+    pyry(o, maa, kam, (-10.5, -4.0, -.45), verho=5.0, n=220000, valo=.60, koko=1.5, ala=(36, 44, 9))                                                     # sama vastatuuli kuin huipulla ja tukassa
     o.kamera(kam, 3.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.9)
 
 
@@ -1275,9 +1278,32 @@ def _laki(o, alue=(-420, 420, 9, 900), tiheys=.024, lisat=(), **k):
 
 
 def myrsky(t):
-    """Myrskyn voima 0..1: ensimmäiset hiutaleet jo huokauksissa, tuuli herää kasvussa, voima nousee orkesterin mukana 25 sekuntia ja on täysi vasta jousten sekstolien lopussa."""
-    a = T("fis_huokaukset") + 3
-    return float(M.pchip(np.array([a, T("kasvu_h"), T("kasvu_fis"), T("huippu_tutti"), T("pasuunat"), T("H_sekstolit"), T("laukka")]), np.array([.0, .09, .20, .38, .52, .80, 1.0]), np.array([np.clip(t, a, T("laukka"))]))[0])
+    """Myrskyn voima 0..1 äänitteen voimakkuuden mukaan (RMS): ensin hiljaisuus, sitten jouset ja bassot kasvavat viidessä sekunnissa ennen kasvua (-33 -> -18 dB), taso kantaa koko kasvun ja nousee huippuun.
+    Ensimmäiset viirut ja puuskat näkyvät siis jo huokausten loppupuolella, eikä voima hyppää missään leikkauksessa."""
+    f, k = T("fis_huokaukset"), T("kasvu_h")
+    a = f + .58 * (k - f)
+    return float(M.pchip(np.array([a, f + .85 * (k - f), k, T("kasvu_fis"), T("huippu_tutti"), T("pasuunat"), T("H_sekstolit"), T("laukka")]), np.array([.0, .07, .20, .33, .50, .58, .80, 1.0]), np.array([np.clip(t, a, T("laukka"))]))[0])
+
+
+def puuska(t):
+    """Tuulenpuuskat ennen huippua: voima aaltoilee kahden tahdin välein, ja huipulla tuuli on jo tasainen."""
+    return 1 - .35 * (1 - S_(t, T("kasvu_fis"), T("huippu_tutti"))) * (.5 + .5 * math.cos(2 * math.pi * (t - T("kasvu_h")) / (tahti(130) - tahti(128)) + math.pi))
+
+
+def latvapoly(o, P, t0, kaukana=135.0, silma=(0.0, -6.0), tiheys=.50, vokseli=.5, nopeus=1.0, siemen=6, lahin=0.0, maara=1.0):
+    """Lumi irtoaa puista sitä mukaa kuin tuuli yltyy: hyvin vähän huokausten lopussa, kaikista latvoista huipulla."""
+    d = np.hypot(P[:, 0] - silma[0], P[:, 1] - silma[1])
+    r, H_ = np.random.default_rng(siemen), []
+    for i in np.flatnonzero((d < kaukana) & (d > lahin)):
+        n = int((46 if d[i] < 50 else 22) * max(o.t1 - t0, 0) / 6.8) + 1
+        q = np.sort(r.uniform(t0, o.t1, n))
+        w = np.minimum(np.array([myrsky(x) for x in q]) * maara, 1)
+        ok = r.random(n) < w
+        q, w, n = q[ok], w[ok], int(ok.sum())
+        if n:
+            H_.append(np.column_stack([q, P[i, 0] + r.normal(0, .3, n), P[i, 1] + r.normal(0, .3, n), P[i, 2] + P[i, 3] * r.uniform(.55, 1.0, n), r.normal(-5, 1, n) * w * nopeus, r.normal(-2, .6, n) * w * nopeus, r.uniform(.2, 1.4, n) * nopeus, r.uniform(.9, 2.0, n) * (.35 + .65 * w) * (1 + d[i] / 130), r.uniform(1.0, 2.2, n)]))
+    if H_:
+        Pilvet(o, np.concatenate(H_), tiheys=tiheys, vokseli=vokseli, tuuli=(-7.5 * nopeus, -3.0 * nopeus), pyorre=.9)
 
 
 SEKSTOLIT = [tahti(n + k / 4) for n in range(132, 134) for k in range(4)]                   # kuusi nopeaa säveltä jokaisella neljäsosalla
@@ -1288,19 +1314,60 @@ def sekstoli(t):
     return max([math.exp(-max(t - q, 0) / .16) * float(S_(t, q - .05, q + .03)) for q in SEKSTOLIT if q > T("H_sekstolit") - .1] or [0.0])
 
 
-def pyry(o, maa, kam, tuuli, verho=1.0, n=60000, valo=.30):
+class Viirut(TU.Tuisku):
+    """Tuisku, jonka lumilaatikko on siellä, minne kamera katsoo. TU.Tuisku olettaa kameran katsovan +y-suuntaan: vastakkaiseen suuntaan katsovassa kuvassa (m13) ei näkynyt yhtään viirua, ja siksi myrsky tuli yllätyksenä."""
+    def __init__(self, o, maa, kam, koko=1.0, ala=None, **k):
+        self.et = 1.0 if kam(o.t0, 0)[1][1] >= kam(o.t0, 0)[0][1] else -1.0
+        super().__init__(o, _Peili(maa) if self.et < 0 else maa, self._peilaa(kam) if self.et < 0 else kam, **{**k, "tuuli": (k["tuuli"][0], self.et * k["tuuli"][1], k["tuuli"][2])})
+        self.koko = self.koko * koko
+        self.L = self.L if ala is None else np.array(ala, float)                         # pienempi laatikko = tiheämpi lumi lähellä kameraa
+        if self.et < 0:
+            self.ob.scale[1] = -1                                                       # lasketaan peilattuna y:n suhteen ja käännetään takaisin
+
+    @staticmethod
+    def _peilaa(kam):
+        m = np.array([1.0, -1.0, 1.0])
+        return lambda t, i: (np.asarray(kam(t, i)[0], float) * m, np.asarray(kam(t, i)[1], float) * m, kam(t, i)[2])
+
+
+class _Peili:
+    """Maa y-akselin suhteen peilattuna (Viirut)."""
+    def __init__(self, maa):
+        self.maa, self.z0 = maa, maa.z0
+
+    def _z(self, x, y):
+        return self.maa._z(x, -y)
+
+    def __call__(self, x, y):
+        return self.maa(x, -np.asarray(y, float))
+
+
+def pyry(o, maa, kam, tuuli, verho=1.0, n=60000, valo=.30, peite=lambda t: 1.0, vari=(.80, .66, .66), edessa=1.0, **k):
     """Päivänvalon pyry: viirut ja lumiverhot (tuisku.py), joiden voima on myrsky(t)."""
     import tuisku as Y
-    TU.Tuisku(o, maa, kam, tuuli=tuuli, voima=lambda t: myrsky(t) ** .8 * (.82 + .18 * (t < T("H_sekstolit"))) + .30 * sekstoli(t), n=n, valo=valo, maassa=1.5)
+    Viirut(o, maa, kam, tuuli=tuuli, voima=lambda t: puuska(t) * myrsky(t) ** .8 * (.82 + .18 * (t < T("H_sekstolit"))) + .30 * sekstoli(t), n=n, valo=valo, maassa=1.5, **k)
     if verho:
-        Y.Lumiverho(o, maa, kam, tuuli, lambda t: myrsky(t) ** 1.3 * (.70 + .30 * (t < T("H_sekstolit"))) + .45 * sekstoli(t), verho, vari=(.80, .66, .66), valo=.34)
+        L = Y.Lumiverho(o, maa, kam, tuuli, lambda t: puuska(t) * myrsky(t) ** 1.3 * (.70 + .30 * (t < T("H_sekstolit"))) * peite(t) + .45 * sekstoli(t), verho, vari=vari, valo=.34)
+        if edessa < 1:                                                                      # sakeassa pyryssä hänen edestään kiitävä verho harmaannuttaisi hänet välkkyen: siellä se on vielä ohuempi
+            def ohenna(t, i):
+                c, g = (np.asarray(q, float) for q in kam(t, i)[:2])
+                ed = float((o.mies.P["root"][min(i, len(o.mies.P["root"]) - 1)] - c) @ (g - c) / np.linalg.norm(g - c))
+                a = L.ob.data.attributes["al"].data
+                q = np.empty(len(a), np.float32)
+                a.foreach_get("value", q)
+                a.foreach_set("value", q * np.repeat(np.where(L.d < ed + .4, edessa, 1.0), 4).astype(np.float32))
+                L.ob.data.update()
+            o.joka(ohenna)
 
 
 def m14(o):
     """Huippu: metsä loppuu, ja maisema avautuu: Saana ja tuhannet lumiset puut. Yksi pitkä kuva, jossa myrsky nousee: ensin hanki savuaa, sitten latvat, ja jousten sekstoleissa Saana katoaa valkoiseen."""
     lis = [(-13.5, 12, 11), (12.5, 10, 12), (-9.5, 19, 9), (16, 17, 11)]
-    maa, P = _laki(o, alue=(-420, 420, 26, 900), lisat=lis)
+    global USVA
+    vanha, USVA = USVA, ((.19, .175, .235), 1 / 120.0)                                      # lentävä lumi on ilmassa jo leikkauksessa: laakso häipyy siihen, ja aurinko on pilven takana niin kuin edellisessä kuvassa
+    maa, P = _laki(o, alue=(-420, 420, 26, 900), lisat=lis, aurinko=3.0)
     ei_pudotusta(o, maa, P)
+    USVA = vanha
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     su = math.pi - .1
     e = seisoo(o, h, maa, su, (0, 0), a=3.0, nop=.5, rauha=.4, syv=.14)
@@ -1313,24 +1380,14 @@ def m14(o):
     DE.nayttele(o, h, e, lambda t: .6 * (1 - S_(t, t1 - .5, t1 + .3)) + .4 * S_(t, t2, o.t1))
     HU.Huuru(o, h, vali=1.6, voima=1.5)
     valaise(o, h, 420, 40)
-    # latvat alkavat savuta: lumi irtoaa puista sitä mukaa kuin tuuli yltyy
-    d = np.hypot(P[:, 0], P[:, 1] + 6)
-    r, H_ = np.random.default_rng(6), []
-    for i in np.flatnonzero(d < 135):
-        n = 46 if d[i] < 50 else 22
-        t0 = np.sort(r.uniform(t1 - .8, o.t1, n))
-        w = np.array([myrsky(q) for q in t0])
-        o_ = r.random(n) < w
-        t0, w, n = t0[o_], w[o_], int(o_.sum())
-        if n:
-            H_.append(np.column_stack([t0, P[i, 0] + r.normal(0, .3, n), P[i, 1] + r.normal(0, .3, n), P[i, 2] + P[i, 3] * r.uniform(.55, 1.0, n), r.normal(-5, 1, n) * w, r.normal(-2, .6, n) * w, r.uniform(.2, 1.4, n), r.uniform(.9, 2.0, n) * (.35 + .65 * w) * (1 + d[i] / 130), r.uniform(1.0, 2.2, n)]))
-    Pilvet(o, np.concatenate(H_), tiheys=.50, vokseli=.5, tuuli=(-7.5, -3.0), pyorre=.9)
+    latvapoly(o, P, o.t0 - 2.2)                                                            # latvat savuavat jo leikkauksessa niin kuin edellisessä kuvassa
     Kiteet(o, (0, 4, 3), (9, 12, 4), n=2600, putoa=.15, tuuli=(-.6, -.3))
 
     def kam(t, i):
         a, b = S_(t, o.t0 - .5, t1 + 1.6), S_(t, t2 - 1.0, o.t1 + .6)
         return np.array([1.3 - 1.5 * a, -4.2 - 4.0 * a + 2.2 * b, 1.5 + 2.9 * a - 1.3 * b]), np.array([-.2 - .4 * a, 60, 1.0 - 11.5 * a + 3.0 * b]), 23
-    pyry(o, maa, kam, (-13.0, -5.0, -.4), verho=2.7, n=150000)
+    # huipulla yhtä sakea kuin edellisen kuvan lopussa, siitä tasaisesti ylöspäin: laaja kuva tarvitsee saman verhon ja yhtä tiheät viirut kuin lähikuva
+    pyry(o, maa, kam, (-13.0, -5.0, -.4), verho=5.0, n=260000, valo=.60, koko=1.6, ala=(40, 40, 9), vari=(.60, .62, .78), edessa=.22, peite=lambda t: 1.9 - 1.1 * float(S_(t, T("huippu_tutti"), T("H_sekstolit"))))
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus + .85 * float(S_(t, t2 + .6, o.t1))))      # lopussa kaikki on melkein valkoista
     o.kamera(kam, None, keinu=.5)
 
