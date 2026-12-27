@@ -1,4 +1,4 @@
-"""Tarkistus ennen kuin Niko näkee mitään: samat asiat, joista hän on huomauttanut, mitattuna joka otoksesta ja verrattuna oikeisiin ihmisiin.
+"""Yksi nopea tarkistus korjauserän jälkeen: muuttuiko jokin kohtaus, jonka ei pitänyt muuttua, ja missä muualla voi olla samaa vikaa, josta Niko on huomauttanut.
 
 1) NOPEA=1 ASENNOT=1 ELOKUVA=<jakso> ./elokuva/aja.sh mittaa.py <kansio>/<jakso> 900 kaikki      -> joka otoksen liike tiedostoon
 2) python elokuva/tarkistus.py <kansio> [vertailukansio]                                             -> virheet, ja jos vertailu on annettu, kaikki otokset, joiden liike muuttui
@@ -252,7 +252,7 @@ if __name__ == "__main__":
     print(f"LIIKE: {len(V)} otosta, virheitä {sum(map(len, V.values()))} otoksissa {sum(bool(v) for v in V.values())}")
     for n, v in V.items():
         for nimi, sel, t in v: print(f"  {n:5s} {t:5.1f} s  {nimi:14s} {sel}")
-    huonot = {n for n, v in V.items() if v}
+    huonot = set()                                                                                                 # viat ovat vihjeitä, ei jahdattava lista (Niko 27.12.2026): este on vain se, että korjaus muutti jotain muuta
     if len(sys.argv) > 2:                                                                                         # vertailu edelliseen hyväksyttyyn: mikä muuttui, vaikka ei pitänyt
         B, sallitut = lue(sys.argv[2]), set(os.environ.get("ODOTETUT", "").split(",")); E = {n: ero(A[n], B[n]) for n in A if n in B}; m = {n: e for n, e in E.items() if e[0] > .03}
         print(f"MUUTOKSET edelliseen: {len(m)} otosta {len(E)}:sta; odotettuja {len(set(m) & sallitut)}")
@@ -262,7 +262,8 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent)); import levytys as LV
     J = {f.read_text().strip() for f in Path(sys.argv[1]).rglob("jalki.txt")}
     if len(V) < 85: print(f"Vain {len(V)} otosta: leimaa ei anneta, koko elokuva tarkistetaan kerralla.")
-    elif huonot: print(f"EI LÄPI: {len(huonot)} otosta. Videota ei näytetä Nikolle.")
+    elif len(sys.argv) < 3: print("Leimaa ei anneta ilman vertailua edelliseen versioon.")
+    elif huonot: print(f"EI LÄPI: {len(huonot)} otosta muuttui, vaikka ei pitänyt. Peru tai lisää ODOTETUT-listaan.")
     elif J != {LV.jalki()}: print("Koodi on muuttunut mittauksen jälkeen: mittaa uudestaan.")
-    else: LV.LEIMA.write_text(LV.jalki()); print("LÄPI: koko.py saa tehdä katseltavan videon. Vielä sokea katsoja ja omin silmin (docs/palaute.md).")
+    else: LV.LEIMA.write_text(LV.jalki()); print("LÄPI: mikään muu ei muuttunut. Katso korjatut otokset kerran liikkeessä äänen kanssa.")
     sys.exit(1 if huonot else 0)

@@ -194,8 +194,8 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 2. **Koekuva** jokaisesta otoksesta (640×360). Tekijä vertaa sitä tämän sivun riviin. Kaksi yritystä, sitten yksinkertaisempi ratkaisu.
 3. **Karkea video äänen kanssa.**
 4. **Kone mittaa videosta, molempiin suuntiin** (`elokuva/perustelu.py`): näkyykö jokainen iso muutos musiikissa myös kuvassa, ja onko jokaiselle isolle muutokselle kuvassa syy musiikissa. Lisäksi `mittaa.py` (läpimenot, jalan liuku) ja `ajoitus.py`.
-5. **Katsoja.** Uusi agentti, joka ei ole nähnyt käsikirjoitusta, saa ruudut järjestyksessä. Hän kertoo, mitä tapahtui, mitä tunsi ja missä olisi lopettanut, ja antaa otoksille arvosanan 1–5. Vikalistaa ei pyydetä.
-6. **Kolme korjausta,** ne jotka muuttavat jaksoa eniten. Uusi versio jää vain, jos se voittaa vanhan sokkona rinnakkain. Enintään kaksi kierrosta.
+5. **Ei katsoja-agentteja eikä kriitikkokierroksia** (Niko 27.12.2026): ne löytävät joka kerta uutta, ja siitä tulee ikuinen luuppi. Virhe estetään ennen rakentamista `docs/palaute.md`:n kuudella kysymyksellä.
+6. **Tekijä katsoo korjatun otoksen kerran liikkeessä äänen kanssa.** Enintään yksi korjaus, sitten yksinkertaisempi ratkaisu.
 7. **Filmikehitys** (`elokuva/filmi.py ruudut ulos`), sitten commit, push, video Nikolle, seuraava jakso. Koko 12:54 ensin karkeana, sitten täysi koko ja hionta.
 
 **Järjestys:** aalto 2 ja sauma ennen sitä → aalto 3 → aalto 4 (käyttää alun paikkoja) → aalto 5 uudella valolla ja lopulla → saumat 3 ja 4 → koko elokuva täydessä koossa.

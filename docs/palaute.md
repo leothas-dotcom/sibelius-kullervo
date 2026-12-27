@@ -1,31 +1,40 @@
-# Nikon palaute: jokainen asia, sen tila ja miten se tarkistetaan
+# Nikon palaute: jokainen asia, sen tila ja miten se tehdään oikein heti
 
-Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä, ja sille kirjoitetaan tarkistus (mittari tai kysymys katsojalle). Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
+Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
 Katselut: **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
-## Toistuvat asiat
-Nämä palaavat, koska korjasin aina sen yhden kohdan enkä etsinyt samaa vikaa muualta. Nyt jokaisella on tarkistus, joka ajetaan **kaikkiin** otoksiin joka muutoksen jälkeen.
+## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
+Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
+1. **Onko tämä jo onnistunut jossakin?** Alla oleva taulukko. Jos on, käytetään täsmälleen samaa funktiota, ei uutta.
+2. **Mikä on oikea malli?** Liikkeelle tallenne, otteelle ja esineelle valokuva oikeasta. Ilman mallia ei aloiteta.
+3. **Mitä hän tekee ja miksi?** Yksi lause, jossa on järkeä myös ilman musiikkia. Avainta ei työnnetä lukkoon, jossa ei ole reikää; varjo ei kosketa.
+4. **Mikä koskettaa mitä?** Jalat, polvet, kädet, esine: jokainen kosketus lasketaan pinnasta, ei arvatusta luvusta.
+5. **Olenko varma, että tästä tulee hyvä?** Jos en ole, valitaan yksinkertaisempi: leikkaus, kauempi kuva tai pois.
+6. **Koskeeko muutos muita kohtauksia?** Yhteistä moottoria ei muuteta kohtauksen takia. Uusi tapa tehdään sen viereen, ja kohtaus vaihdetaan siihen yksi kerrallaan.
 
-| Asia | Katselut | Tarkistus (`elokuva/tarkistus.py`, ellei muuta) |
+Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja vasta sitten sama muihin kohtiin. **Enintään yksi korjaus.** Jos se ei riitä, tapa on väärä: valitaan kohdan 5 yksinkertaisempi ratkaisu eikä hiota.
+
+## Toistuvat asiat ja tapa, joka toimii
+| Asia | Katselut | Näin se tehdään oikein |
 |---|---|---|
-| Käsien asennot | 1 2 3 4 5 | `mittaa.py` ranne ja kyynärpää ihmisen rajoissa; katsojan kysymys jokaisesta kuvasta, jossa kädet näkyvät |
-| Kävely: marssi, hiihto, hiippailu | 1 3 4 5 | kävelyn sormenjälki verrattuna oikeisiin kävelijöihin ja metsäkohtaukseen |
-| Isän varjo | 2 3 4 5 | varjon käsi ja reitti katsojalle erikseen; varjo ei kosketa |
-| Siirtymä paikasta toiseen, Äijölä | 1 2 4 5 | katsojan kysymys: missä hän on nyt ja miten hän tuli sinne? |
-| Kuva osuu musiikkiin (railot, lamput, trioli, pisarat) | 1 2 4 5 | `ajoitus.py`, `analysis/tarkista.py` |
-| Villapaita | 1 2 3 4 | `hartiat.py`; katselussa 5 ei enää huomautusta |
-| Pyörän vauhti | 1 2 4 5 | kiihtyvyys joka ruudulta |
-| Mikään ei mene läpi | 2 4 5 | `mittaa.py`, LÄPI-rivit |
-| Myrsky tulee yllättäen | 1 4 5 | lumen määrä kuvassa sekunti sekunnilta |
-| Pysäkin kyltti | 2 4 5 | kuva rinnakkain oikean kyltin kuvan kanssa |
-| Avain kädessä | 2 4 5 | ote verrattuna valokuvaan; läpimenomittari |
-| Liian nopea tai äkillinen liike | 3 4 5 | pään, lantion ja käsien kiihtyvyys |
-| Kyykky, polvet ja kädet maassa | 2 4 5 | polven ja kämmenen korkeus maasta, vajoamisen nopeus |
-| Puut (haruksia, värisevät, kesän puut) | 1 4 5 | katsojan kysymys |
-| Kääntyminen, töpöttely | 4 5 | askelia neljänneskierrosta kohti |
-| Hän hyppää paikasta toiseen | 3 4 | `mittaa.py` PAIKKA-rivi: edellisen otoksen loppu = seuraavan alku |
-| Ilme ("urpo", ei ehdi lukea) | 3 4 | katsojan kysymys; huipulla vähintään 2,5 s |
+| Kävely: marssi, hiihto, hiippailu | 1 3 4 5 | tallenne. Lumessa `metsa.kahlaa` (m03, m04, m12), tiellä `harju.tiella` (y15), pihalla `kotipiha.kavelee`. Ei `Askellus`-kävelyä |
+| Kääntyminen, töpöttely | 4 5 | tallenne `askel.Kaanto`; pieni käännös: katse ja pää, jalat paikallaan. Tai leikkaus, jolloin hän on jo kääntynyt |
+| Käsien asennot | 1 2 3 4 5 | kädet roikkuvat rentoina, ellei niillä ole tehtävää. Tehtävään rigin `ote`: `rystyt`, `syrja`, `kammen`. Malli valokuvasta, toinen käsi ei koskaan samassa tahdissa |
+| Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
+| Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
+| Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
+| Mikään ei mene läpi | 2 4 5 | asento valitaan niin, että väliin jää ilmaa; ei korjata jälkikäteen senteillä |
+| Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
+| Pyörän vauhti | 1 2 4 5 | yksi nopeuskäyrä koko ajolle (`ajo.py`), musiikki näkyy railoissa ja kamerassa |
+| Myrsky ja sää | 1 4 5 | yksi voimakäyrä yli leikkausten, alkaa ennen huippua |
+| Siirtymä paikasta toiseen | 1 2 4 5 | ensin lähtö, sitten matka, viimeisenä perillä. Mitään ei selitetä kahdesti |
+| Kuva osuu musiikkiin | 1 2 4 5 | hetki datasta nimellä; ele osuu iskuun, ei ala siitä |
+| Pysäkin kyltti ja muut oikeat esineet | 2 4 5 | oikea kuva viereen ennen mallintamista |
+| Puut | 1 4 5 | samat puut kuin kehutuissa kuvissa (lumiset kuuset, harju); jos ei ole, puu jätetään kuvasta |
+| Villapaita | 1 2 3 4 | nykyinen neule, ei muutoksia |
+| Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
+| Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
 
 ## Katselun 5 asiat (27.12.) ja niiden tila
 Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **tekemättä**
@@ -68,12 +77,7 @@ y13, y14, y21 konekävely · y10, p14b, p14c töpöttelevä kääntyminen · a05
 ## Tätä ei saa rikkoa (Niko kehunut)
 Alku 0:00–0:16 · hymy ja nousu huipulle 1:06 · fermaatti tien päässä · porokohtaus m03–m09: kävely ja kädet · riekko · porot juoksevat kaukana · sutiminen · pöllö · bussin ohiajo ja katoaminen, hänen reaktionsa · tuuban valot · lumi tien yli ja tähdet triangelilla (lempikohta) · huuto · auringon tulo · bussi harjulla · talon piirtäminen huuruun · lumi putoaa kuusista, valot sammuvat, tähdet · kesän ruoho · nousu ja kiinni oleva ovi osuvat musiikkiin · oven hakkaaminen, hengitys ja voima, joka hajottaa maailman · epäselvyys siitä, kumpi sulkee oven · lopun ikkunavalo.
 
-## Näin virhe ei enää palaa (joka muutoksen jälkeen, tässä järjestyksessä)
-1. **Mitä korjataan:** yksi rivi tästä listasta. Vika haetaan mittarilla myös kaikista muista otoksista, ja korjaus tehdään moottoriin.
-2. **Mittari koko elokuvaan:** `mittaa.py` (ASENNOT=1) ja `tarkistus.py <uusi> <edellinen>`. Kaksi vastausta: löytyykö virheitä, ja **muuttuiko mikään otos, jonka ei pitänyt muuttua**. Yksikin odottamaton muutos katsotaan tai perutaan ennen kuin jatketaan.
-3. **Sokea katsoja:** otosarkit (12–20 kuvaa otosta kohti, ei yhtä kuvaa sekunnissa) ja kysymykset yllä olevasta taulukosta. Hän ei tiedä, mitä korjattiin.
-4. **Omin silmin liikkeessä äänen kanssa,** rinnalla edellinen versio.
-5. **Vasta sitten Nikolle.** `koko.py` merkitsee videon nimeen TARKISTAMATTA, jos koodi on muuttunut viimeisen läpimenneen tarkistuksen jälkeen.
-6. **Kun Niko huomauttaa uudesta asiasta,** siitä tulee rivi ja tarkistus. Tarkistus kelpaa vasta, kun se löytää vian siitä versiosta, jonka Niko katsoi, eikä hälytä kohtauksista, joita hän kehui.
+## Yksi nopea tarkistus korjauksen jälkeen (ei kierroksia)
+`tarkistus.py <uusi> <edellinen>` kertoo yhden asian: **muuttuiko mikään kohtaus, jonka ei pitänyt muuttua.** Jos muuttui, muutos perutaan. Listan muut rivit ovat vihjeitä siitä, missä otoksessa sama vika voi olla; niitä ei jahdata tyhjäksi. `koko.py` merkitsee videon nimeen TARKISTAMATTA, jos tätä ei ole ajettu.
 
-**Koe 27.12.:** mittari ajettiin karkeaan 2, jonka Niko katsoi. Se löysi kaikki 13 otosta, joiden liikkeestä hän huomautti (a02c, y08, y18, y19b, v01, p06, p14l, k06, k07, k08b, k09, k10, k11), ja lisäksi yhdeksän, joissa on samaa vikaa. Rajat on viritetty samaan versioon, joten varsinainen koe on seuraava karkea. Mittari ei näe hartioita, sormia, varjoja, kylttiä, puita eikä tarinan järjestystä: ne ovat sokean katsojan ja omien silmien varassa.
+Mittarin koe 27.12.: karkeasta 2 löytyivät kaikki 13 otosta, joiden liikkeestä Niko huomautti. Rajat on viritetty samaan versioon. Hartioita, sormia, varjoja, puita ja tarinaa se ei näe.
