@@ -23,6 +23,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kävely: marssi, hiihto, hiippailu | 1 3 4 5 | tallenne. Lumessa `metsa.kahlaa` (m03, m04, m12), tiellä `harju.tiella` (y15), pihalla `kotipiha.kavelee`. Ei `Askellus`-kävelyä |
 | Kääntyminen, töpöttely | 4 5 | tallenne `askel.Kaanto`; pieni käännös: katse ja pää, jalat paikallaan. Tai leikkaus, jolloin hän on jo kääntynyt |
 | Käsien asennot | 1 2 3 4 5 | kädet roikkuvat rentoina, ellei niillä ole tehtävää. Tehtävään rigin `ote`: `rystyt`, `syrja`, `kammen`. Malli valokuvasta, toinen käsi ei koskaan samassa tahdissa |
+| Käsien nosto ilmaan | 5 | tallenne sellaisenaan: `tallennehaku.py nosto`, valinta tikku-ukosta, sitten `harju.tallenteesta` (ylävartalo tallenteesta, jalat kohtauksesta). Jos hyvää tallennetta ei löydy, käsiä ei nosteta |
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
@@ -55,7 +56,7 @@ Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **te
 | 7 | y02–y07, v01 | pysäkkikyltti: levy tolpan päästä sivulle, matala letterbox | tehty: lippukilpi 80 x 34 cm, oikean merkin mukaan |
 | 8 | y08 | pöllön lähtö: katse ja ylävartalo ensin, ei töpöttelyä | tehty: lähtö tallenteesta, yksi askel |
 | 9 | y18 | polvistuminen: ei outoa askelta eikä terävää kyykkyä | tehty: vajoaminen tallenteen rytmissä |
-| 10 | y19b | kädet nousevat kuin demonilla | tehty: kädet jäävät reisille, yksi syvä henkäys |
+| 10 | y19, y19b | molemmat kädet ylös auringossa: ei kuin demonilla | tehty 27.12. klo 13.40: oikea tallenne 113_23, ylävartalo sellaisenaan ja ihmisen omassa vauhdissa (`harju.tallenteesta`) |
 | 11 | y20–y20b | vedenrenkaat täsmälleen pizzicatoihin | tehty datassa, liikkeessä katsomatta |
 | 12 | v01 | kääntyminen pysäkillä | tehty: jalat paikallaan, katse seuraa bussia |
 | 13 | p03–p05 | ensin matka, ÄIJÖLÄ vasta lopussa: kartalla kuluu yö ja päivä → p04b bussin sisältä auringonlasku järven yllä, näyttö SEURAAVA ÄIJÖLÄ → perillä sininen hämärä, ei kylttejä | tehty |

@@ -641,7 +641,7 @@ def kurotus(e, kohta, w, normaali=(.64, -.76, 0)):
 
 
 def p14b(o):
-    """Sama ele, sama kuva, mutta yö: ovi on kiinni, maali lohkeillut, vuorilauta ja liina poissa. Käsi on ilmassa oven edessä eikä osu mihinkään. Kun viimeinen pitkä sävel jää yksin, se laskeutuu. Hän kääntyy pois ovelta, ja silmissä palaa lukon punainen piste."""
+    """Sama mies, sama paikka, sama asento, mutta yö: ovi on kiinni, maali lohkeillut, vuorilauta ja liina poissa. Kädet roikkuvat niin kuin kesällä: kättä ei nosteta ilmaan, koska siihen ei ole tallennetta (Niko 27.12.2026: "demoni summonoitu käsiin"). Toivo valuu pois, pää painuu, ja viimeisellä pitkällä sävelellä kuva tulee kasvoihin: silmissä palaa lukon punainen piste."""
     va, ts = T("syke_viimeinen_aani"), o.t1
     ko = Koti(o, metsa=False, kuu=.95, tippa=(), usva=1 / 2600.0)
     h = mies(o, 2)
@@ -649,10 +649,6 @@ def p14b(o):
     e = _oven_edessa(o, h, ko.maa)
     alh = S_(o.t, o.t0 + .45 * (va - o.t0), va)                                             # toivo valuu pois: pää painuu
     nojaa(e, .05 * alh)
-    ko_ = keho((.25, TA.OVI_Y, LAT + 1.42)) + np.zeros((e.n, 3))
-    w = S_(o.t, o.t0 + .30 * (va - o.t0), o.t0 + .72 * (va - o.t0))                          # hitaasti kämmen oveen, joka äsken oli auki
-    e.ote("R", "kammen", ko_, kierto=6, etaisyys=.006 + .10 * (1 - S_(w, .75, 1.0)), w=w)
-    e.kadet_irti("L")
     ov, lu = keho((.05, .3, LAT + 1.45)), keho((.36, -.03, LAT + 1.34))                       # viimeisellä pitkällä sävelellä katse siirtyy uuteen lukkoon
     e.katso(ov * (1 - alh)[:, None] + lu * alh[:, None], .45)
     e.katse(ov * (1 - alh)[:, None] + lu * alh[:, None], .9)

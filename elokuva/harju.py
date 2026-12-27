@@ -1262,7 +1262,7 @@ def y16b(o):
     ol.valo.data.volume_factor = ol.haja.data.volume_factor = .08                       # keila ei saa polttaa lumipilveä puhki
     v.valaise(otsavalo(o, h))
     Y.kylmavalo(o, h, 420, 40)
-    ME.Pilvet(o, Y.paineaalto(o, t, (0, 0), maa, .95, 300), tiheys=.42, vokseli=.24, pyorre=.4)
+    ME.Pilvet(o, Y.paineaalto(o, t, (0, 0), maa, 1.5, 520), tiheys=.65, vokseli=.24, pyorre=.4)      # sama kuin versiossa 2, jonka huutoa Niko kehui: heikompi pilvi ei näkynyt huudon seurauksena
     f = lambda q: .05 * math.exp(-max(q - t, 0) * 2.5) * math.sin((q - t) * 48) * (q >= t)
 
     def kam(q, i):
@@ -1597,29 +1597,36 @@ def aamuvalo(o, h, takaa=420, edesta=46):
     DE._ei_heijastu(o)
 
 
+KADET_YLOS = "113_23"                                                                  # oikea ihminen nousee venytykseen: kyynärpäät lähtevät sivuille, kädet aukeavat pään yläpuolelle ja lepäävät siellä
+
+
+def tallenteesta(e, h, liike, kartta, w, suunta, paikka):
+    """Ylävartalo suoraan liiketallenteesta: selkä, hartiat, kädet ja pää sellaisinaan, jalat ja lantio jäävät asentoon e (polvillaan). kartta = [(musiikin s, tallenteen s)], w (n) = siirtymä asennosta tallenteeseen."""
+    x = M.Esitys(h.luut, liike, kartta, e.t, suunta=suunta, paikka=(paikka[0], -paikka[1]), lukitse=False)
+    for l in e.G:
+        if l.startswith(("spine", "neck", "head", "clavicle", "shoulder", "upperarm", "lowerarm", "wrist")) and l in x.G:
+            U, _, V = np.linalg.svd(e.G[l] * (1 - w)[:, None, None] + x.G[l] * w[:, None, None])
+            e.G[l] = U @ V
+    return e
+
+
 def _auringossa(o, h, maa, t0, t1):
-    """E-duuri samana eleenä kahdessa otoksessa (t0 = sointu, t1 = näppäykset): helpotus, ei käsien nostoa. Selkä nousee nikama kerrallaan alhaalta ylös ja pää viimeisenä (rytmi tallenteesta 02_10, mies oikenee kumarasta), nyrkit laahautuvat tieltä reisille. Rinta täyttyy, kasvot kääntyvät valoon, ja uloshengityksellä hartiat laskevat ja nyrkit aukeavat reisille, ensin vasen, sitten oikea. Palauttaa (e, suunta, sormien koukistus)."""
-    q = (t1 - t0) / 5.3
+    """E-duuri samana eleenä kahdessa otoksessa (t0 = sointu, t1 = näppäykset): hän oikenee kumarasta (rytmi tallenteesta 02_10), nyrkit nousevat tieltä reisille, ja sitten molemmat kädet nousevat ylös valoa kohti tallenteen KADET_YLOS mukaan sen omassa vauhdissa. Nousu alkaa takaa kuvattuna ja on ylhäällä kasvokuvassa; kädet jäävät auki näppäyksiin asti. Palauttaa (e, suunta, sormien koukistus)."""
+    q = (t1 - t0) / 6.0
     su, pa = PI - .35, (.12, 0)
-    v = np.interp(o.t, [t0 + .20 * q, t0 + 3.25 * q], [3.95, 5.30])
+    v = np.interp(o.t, [t0 + .10 * q, t0 + 2.10 * q], [3.95, 5.30])
     ku, k0, k1 = (M.kumarrus(h.luut, "02_10", x) for x in (v, np.array([3.95]), np.array([5.30])))
     pr = {l: M.gauss(np.clip((ku[l] - k1[l]) / (k0[l] - k1[l]), 0, 1.02), 1.5) for l in ku}
-    sisaan, ulos = S_(o.t, t0 + 1.7 * q, t0 + 3.05 * q), S_(o.t, t0 + 3.2 * q, t0 + 4.7 * q)      # yksi syvä henkäys
-    ri = sisaan * (1 - 1.35 * ulos)
-    e = polvillaan(o, h, maa, su, 1.0, 1.0, 1.0, TAKANA - .10 * S_(o.t, t0 + .5 * q, t0 + 2.6 * q) + .14 * ulos, VAJOAA * pr["root"], pa, paa=PAA_YLOS * pr["head"] + .42 * S_(o.t, t0 + 1.6 * q, t0 + 3.5 * q), selka={l: VAJOAA * x - .06 * ri * (l != "head") for l, x in pr.items()})
-    F, S, Y_ = M.Ry(np.array(su)) @ np.array([0, 0, 1.0]), M.Ry(np.array(su)) @ np.array([1.0, 0, 0]), np.array([0, 1.0, 0])
-    for p_, sg in (("L", 1), ("R", -1)):
-        e.kaanna({f"clavicle.{p_}": .8, f"shoulder01.{p_}": 1.0}, M.kierto_akselista(np.tile(F, (e.n, 1)), sg * (.15 if p_ == "L" else .12) * ri))
-    ylh = {"L": 0.0, "R": .25 * q}                                                           # oikea käsi tulee aina vähän myöhemmin
-    aukeaa = {"L": S_(o.t, t0 + 3.05 * q, t0 + 4.1 * q), "R": S_(o.t, t0 + 3.6 * q, t0 + 4.9 * q)}
-    for p_, k in (("L", 1), ("R", 0)):                                                      # alussa nyrkit ovat vielä jäätä vasten
+    e = polvillaan(o, h, maa, su, 1.0, 1.0, 1.0, TAKANA - .30 * S_(o.t, t0 + .4 * q, t0 + 3.4 * q), VAJOAA * pr["root"], pa, paa=PAA_YLOS * pr["head"], selka={l: VAJOAA * x for l, x in pr.items()})
+    F, Y_ = M.Ry(np.array(su)) @ np.array([0, 0, 1.0]), np.array([0, 1.0, 0])
+    for p_, k, d in (("L", 1, 0.0), ("R", 0, .12 * q)):                                      # alussa nyrkit ovat vielä jäätä vasten; oikea käsi tulee vähän myöhemmin
         c = _iskukohta(e, su, 0)[k]
         c[1] = float(maa(c[0], -c[2])) + JAAN_PINTA
-        d = ylh[p_]
-        e.ote(p_, "syrja", c, Y_, w=1 - S_(o.t, t0 + .35 * q + d, t0 + 1.35 * q + d), sormet=F, kallistus=-24)
-        _reidelle(e, su, p_, S_(o.t, t0 + .75 * q + d, t0 + 2.0 * q + d), laji="syrja", osuus=.70 if p_ == "L" else .62)
-        _reidelle(e, su, p_, aukeaa[p_], osuus=.76 if p_ == "L" else .66, sisaan=.0 if p_ == "L" else .02, irti=.144 if p_ == "L" else .155)
-    kou = tuple((lambda t, x=aukeaa[p_]: 1.0 - .86 * float(np.interp(t, o.t, x))) for p_ in "LR")
+        e.ote(p_, "syrja", c, Y_, w=1 - S_(o.t, t0 + .15 * q + d, t0 + .95 * q + d), sormet=F, kallistus=-24)
+        _reidelle(e, su, p_, S_(o.t, t0 + .50 * q + d, t0 + 1.45 * q + d), laji="syrja", osuus=.62)
+    al = t0 + 2.00 * q                                                                       # tästä kädet lähtevät ylös, tallenteen oma vauhti
+    e = tallenteesta(e, h, KADET_YLOS, [(al, .35), (al + 4.2, 4.55)], S_(o.t, al - .35 * q, al + .45 * q), su, pa)
+    kou = tuple((lambda t, d=d: 1.0 - .80 * float(S_(t, al - .3 * q + d, al + 1.2 * q + d))) for d in (0.0, .15 * q))
     return e, su, kou
 
 
@@ -1640,15 +1647,13 @@ def y19(o):
 
 
 def y19b(o):
-    """Valo hänen kasvoillaan: silmät siristyvät, hän hengittää syvään, hartiat laskevat, ja nyrkit, jotka äsken takoivat jäätä, aukeavat reisille."""
+    """Valo hänen kasvoillaan: kädet, jotka äsken takoivat jäätä, nousevat auki valoa kohti ja jäävät sinne. Silmät siristyvät."""
     t, t1 = T("E_duuri"), T("pizzicatot")
     maa, v, m = aamulla(o, lahi=(-6.5, 6.5, -9, 12), tuuli=.04)
     o.valotus += .35
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e, su, kou = _auringossa(o, h, maa, t, t1)
     F, S = np.array([math.sin(su), -math.cos(su), 0]), np.array([math.cos(su), math.sin(su), 0])
-    pa = e.P()["head"]
-    e.katso(pa + keho((*(np.array([math.sin(su), -math.cos(su)]) * 4), 1.9)), .95 * S_(o.t, t + .20 * (t1 - t), t + .72 * (t1 - t)))      # kasvot nousevat valoon
     e.katse(e.P()["head"] + keho((AUR[0] * 20, AUR[1] * 20, 4.0)), 1.0)
     tukka_tuulessa(o, h, (.4, -1.0), lambda q: .10)
     DE.nayttele(o, h, e, kou)
@@ -1657,9 +1662,9 @@ def y19b(o):
     HU.Huuru(o, h, vali=2.2, voima=1.0)
     aamuvalo(o, h, 520, 60)
     k = o.sile(h.P["head"], 1.0)
-    c = k[len(k) // 2] * [1, 1, 0] + [0, 0, .73]
-    kp = c + F * 2.45 + S * 1.95 + np.array([0, 0, .30])
-    o.kamera(lambda q, i: (kp - (F * 2.45 + S * 1.95) * .10 * float(S_(q, o.t0 - .5, o.t1 + .5)), c, 52), 3.2, lambda q, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
+    c = k[len(k) // 2] * [1, 1, 0] + [0, 0, 1.12]                                         # polvilta kohotettuihin käsiin
+    kp = c + F * 2.75 + S * 2.0 + np.array([0, 0, -.12])
+    o.kamera(lambda q, i: (kp - (F * 2.75 + S * 2.0) * .10 * float(S_(q, o.t0 - .5, o.t1 + .5)), c, 44), 3.2, lambda q, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 
 
 class Lampi:

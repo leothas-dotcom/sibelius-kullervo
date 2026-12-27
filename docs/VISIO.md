@@ -221,7 +221,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 | 5:24.0 | y13–y15b | kuusi lamppua teeman sävelillä. Tähdet triangelilla piirtävät Linnunradan hänen eteensä |
 | 6:02.2 | y16–y17 | myrsky kasvaa; vasta lautasella (lautanen_1) maisema katoaa |
 | 6:25.8 | y18–y18b | hän hidastuu ja vajoaa polvilleen tallenteen rytmissä (ketju_1–3), sitten nyrkki jäähän hitaan triolin kuudella lyönnillä; särö pitenee, lamppu sammuu viimeisellä |
-| 6:38.5 | y19–y20b | E-duuri: aurinko, yksi syvä henkäys ja kasvot valoon, kädet jäävät reisille (y19b); hän nousee väsyneenä seisomaan, pisarat näppäyksillä. Sammunut otsalamppu on päässä bussiin asti |
+| 6:38.5 | y19–y20b | E-duuri: aurinko, hän oikenee, ja molemmat kädet nousevat valoa kohti ja jäävät auki (y19–y19b, tallenne 113_23); hän nousee väsyneenä seisomaan, pisarat näppäyksillä. Sammunut otsalamppu on päässä bussiin asti |
 | 6:57.8 | y21–v01b | yleiskuva: penger, tulva, kaksi joutsenta; keltainen kilpi; hän varjostaa silmiään, bussi tulee, ovi aukeaa paisutuksella ja hän astuu sisään |
 | 7:32.9 | p01–p03 | harju, talo huuruun, tyhjä bussi iltaan: näytössä vain 7 KOLI, ei määränpäätä |
 | 8:07.0 | p03b–p04 | lautanen: bussista lähtee sama rengas kuin alussa, maisemasta tulee kartta, bussista valopiste. Matka kestää yli vuorokauden: tähdet kiertyvät ja sammuvat, tulee päivä. Kartalla ei ole kodin merkkiä |
@@ -232,7 +232,7 @@ Tekijä vie jaksot läpi tässä järjestyksessä eikä kysy välissä. Niko nä
 | 9:48.1 | p10–p12 | hakkaaminen OIKEALLA kädellä, vasen kämmen ovessa; lautasella kaikki pihan kuuset varistavat lumensa, katkossa lamppu sammuu, tähdet jäävät. Ei revontulia |
 | 10:18.0 | p14–p14y | takauma alkaa ensimmäisestä näppäyksestä: tähdistä suoraan kesään, pisara osuu lätäkköön; ehjä talo ilta-auringossa, hän istuu portailla ja katsoo järvelle; sitten sama eteisestä ulos (sama paikka kuin k07:ssä) |
 | 10:28.6 | p14k–p14l | isän varjo kävelee avoimen vihreän oven pintaan ja pysähtyy: tavallinen seisova ihminen, ei kurota eikä kosketa; hän sulkee silmänsä. Nopealla nousulla kamera ryntää avoimelle ovelle, hän seisoo sen edessä |
-| 10:46.9 | p14b–p14c | täsmälleen sama kuva yöllä, ovi kiinni; kämmen oveen, katse lukkoon; räystään pisara täyttyy ja jäätyy, sen sisään kasvaa kide; nyrkit nousevat |
+| 10:46.9 | p14b–p14c | täsmälleen sama kuva yöllä, ovi kiinni, kädet alhaalla niin kuin kesällä; pää painuu, katse lukkoon; räystään pisara täyttyy ja jäätyy, sen sisään kasvaa kide; nyrkit nousevat |
 | 11:08.0 | k01–k02 | ensimmäinen lyönti soinnulla; hän työntyy ovesta ulos ja **Kullervon kirous** (levyn kansi): pää taakse, nyrkki nousee, tukka vaakasuorassa; tulikettu ja revontulet ensi kertaa; katon lumi peittää kuvan ja vie takaisin ovelle |
 | 11:13.8 | k03–k05b | hakkaaminen yhdellä nyrkillä, halkeama, huokaukset, nimilauta irtoaa, viha putoaa kasvoilta |
 | 11:35.3 | k06–k07 | nimilauta putoaa lumeen; hän on jo pihalla, kävelee sen ohi ja pysähtyy basson mukana; F-duurissa ovi aukeaa hänen selkänsä takana. Yksi otos isän silmin: varjo tulee hänen varjonsa viereen, hän kääntyy, seisoo ja lähtee kohti ovea, kunnes se suljetaan. Kaikki liike yhdestä tallenteesta (91_10) |
