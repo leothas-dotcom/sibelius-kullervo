@@ -17,7 +17,8 @@ PISTEET = KULMAT + LUOMET + SUU + MUUT; PAINO = np.array([1.6] * len(KULMAT) + [
 YKSIKOT = {"luomi_kiinni": ["eye-left-closure", "eye-right-closure"], "luomi_auki": ["eye-left-opened-up", "eye-right-opened-up"], "siristys": ["eye-left-slit", "eye-right-slit"], "kulma_alas": ["eyebrows-left-down", "eyebrows-right-down"], "kulma_ylos": ["eyebrows-left-up", "eyebrows-right-up"], "kulma_sisa": ["eyebrows-left-inner-up", "eyebrows-right-inner-up"], "kulma_ulko": ["eyebrows-left-extern-up", "eyebrows-right-extern-up"],
            "suu_auki": ["mouth-open"], "suupielet": ["mouth-corner-puller"], "suu_alas": ["mouth-depression"], "suu_raollaan": ["mouth-parling"], "huulet_yhteen": ["mouth-compression"], "huulet_eteen": ["mouth-pursing"], "suu_leveaksi": ["mouth-retraction"], "ylahuuli": ["mouth-upward-retraction"], "suu_ylos": ["mouth-elevation"]}
 # pätkä: neutraali hetki samasta kuvakulmasta, käytetty alue
-PATKAT = dict(hammastys=(181.95, (182.0, 187.0)), ilo=(801.38, (801.35, 802.78)), suru=(602.05, (601.2, 606.15)))
+EI = dict(hymy=("suu_ylos", "huulet_yhteen", "ylahuuli", "suu_alas", "suu_raollaan"))                    # nämä lihakset tekevät lapselle aikuisen poimut: hymy ratkaistaan suupielillä ja silmillä
+PATKAT = dict(hammastys=(181.95, (182.0, 187.0)), suru=(602.05, (601.5, 606.15)), hymy=(412.75, (412.30, 414.50)))
 
 
 def kohdista(A, B):
@@ -49,8 +50,8 @@ def laske():
         f = np.load(MO / f"{p}.npz"); t = f["t"]; P = f["L"] * [640, 480, 640]; k = (t >= ta - .1) & (t <= tb + .1); ref = np.median(P[np.abs(t - t0) < .09], 0); le = np.linalg.norm(ref[234] - ref[454]); Q, kul, kat = [], [], []; e = lambda x, a, b, i: ((x[i] - (x[a] + x[b]) / 2) / np.linalg.norm(x[a] - x[b]))[:2]
         for x in P[k]:
             s, R, tr = kohdista(x[VAKAA], ref[VAKAA]); y = s * (R @ x.T).T + tr; Q.append((y[:468] - ref[:468])[PISTEET] / le); R = R.T; kul.append([math.degrees(math.asin(np.clip(-R[1, 2], -1, 1))), math.degrees(math.atan2(R[0, 2], R[2, 2])), math.degrees(math.atan2(R[1, 0], R[1, 1]))]); kat.append(((e(y, 33, 133, 468) + e(y, 362, 263, 473)) / 2 - (e(ref, 33, 133, 468) + e(ref, 362, 263, 473)) / 2) * 105)
-        Q, kul, kat = tasoita(np.array(Q)), tasoita(np.array(kul), 1.6), tasoita(np.array(kat), .7); X = []; ww = np.zeros(len(ni)); vi_ = []
-        for d in Q: d = (d * W).ravel(); ww = ratkaise(G0 + .12 * tau * np.eye(len(ni)), A.T @ d + .12 * tau * ww, ww); X.append(ww); vi_.append(1 - ((A @ ww - d) ** 2).sum() / ((d ** 2).sum() + 1e-9))
+        est = np.array([k_ not in EI.get(p, ()) for k_ in ni]); Q, kul, kat = tasoita(np.array(Q)), tasoita(np.array(kul), 1.6), tasoita(np.array(kat), .7); X = []; ww = np.zeros(len(ni)); vi_ = []
+        for d in Q: d = (d * W).ravel(); Ae = A * est; ww = ratkaise(Ae.T @ Ae + np.diag(reg * tau * 4) + .12 * tau * np.eye(len(ni)), Ae.T @ d + .12 * tau * ww, ww); X.append(ww); vi_.append(1 - ((A @ ww - d) ** 2).sum() / ((d ** 2).sum() + 1e-9))
         X = np.array(X); ulos.update({f"{p}_t": t[k], f"{p}_w": X.astype(np.float32), f"{p}_kul": kul.astype(np.float32), f"{p}_kat": kat.astype(np.float32)}); print("##", p, len(X), "selitetty", round(float(np.median(vi_)), 2), "pää (nyökkäys, kääntö, kallistus)", kul[::max(1, len(X) // 6)].round(0).tolist(), "katse", kat[::max(1, len(X) // 6)].round(0).tolist())
         for i in np.argsort(-X.max(0))[:9]: print("   ", f"{ni[i]:14s}", " ".join(f"{v:.2f}" for v in X[::max(1, len(X) // 11), i]))
     np.savez_compressed(MO / "lihakset.npz", **ulos)

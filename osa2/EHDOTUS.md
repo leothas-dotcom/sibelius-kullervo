@@ -118,26 +118,24 @@ I osan esimerkkejä (pöllö, poro, bussi) ei toisteta, vain niiden rakenne.
 | Kirveen hionta (7:20) | kasvot ja hartiat, kipinät valaisevat leuan alta | 3, 5 |
 | Ainoa muisto isästä menee rikki (10:06) | esine yksin maassa kahtena, ja vasta sitten hänen kasvonsa, jotka eivät muutu | 1, 3, 5 |
 
-## 4a. Kohtaus 1: Leipiä järvelle (0:00–0:53, kehto 1) – ehdotus Nikolle 27.12.
-**Paikka:** järven ranta kesäillassa, sama kuin tyylikokeessa. Poika on noin kahdeksan (niin kuin maalausten pojat), yksin.
-**Hän haluaa** jonkun, joka vastaa. **Hän tekee** sen, minkä osaa: heittää leipiä. **Seuraus:** joutsenperhe tulee, hän haluaa pitää sen luonaan, heittää liian kovaa ja jää yksin.
-**Mikä johtaa:** basson keinu koko ajan ja 0:26 laulu. Heittoja on kaksi: ensimmäinen on iloa, toisella on seuraus. Muut viisikot ovat varjo, joka käy kesässä.
+## 4a. Kohtaus 1: Näkikö kukaan? (0:00–0:53, kehto 1; versio 2, järki tarkistettu 27.12.)
+**Ydin:** pieni poika tekee jotain hienoa ja katsoo, näkikö kukaan. Ei nähnyt. Sitten joku katsoo häntä.
+**Mitä korjattiin:** oikeat joutsenet eivät tule kiviä heittävän lapsen luo, vaan ne tulevat, koska hän seisoo hiljaa. Toinen heitto ei ole tyhmyyttä vaan lapsen logiikkaa: *heitin kiven, ja ne tulivat*. Kun ne lähtevät, hän tekee saman taian uudestaan. Vilkaisu taakse istuttaa koko osan teeman heti alkuun.
 
-| Aika | Mitä soi | Mitä näkyy |
-|---|---|---|
-| 0:00 | hiljaisuus | tyhjä pellavakangas |
-| 0:02,6 | basson keinu alkaa, sordinojouset | Siveltimenveto maalaa veden kankaan poikki, ja se jää keinumaan. Sama hidas keinu kulkee koko kohtauksen läpi vedessä, puussa ja hänessä |
-| 0:05,6 | jouset | Ranta ja poika ovat maalautuneet. Hän heittää kiven, ja vesi räpsähtää. Kivi on nyrkin sisällä eikä näy ennen sitä |
-| 0:08,5–0:11,6 | laskeva vastaus | Vastaranta maalautuu, ja niemen takaa liukuu joutsenperhe: kaksi valkoista ja harmaa poikanen. Hän jähmettyy: joku vastasi |
-| 0:14–0:19 | sama kuvio, sointu hankaavampi | **Uhka:** pilven varjo liukuu rannan yli, värit kylmenevät hetkeksi, joutsenet nostavat kaulansa. Hän vilkaisee taakseen. Siellä ei ole ketään |
-| 0:20,5 | vastaus | Joutsenet kääntyvät ja tulevat häntä kohti |
-| 0:21–0:26 | paisutus (−36 → −26 dB) | Loput kankaasta täyttyy: honka, kanerva, kumpupilvet nousevat |
-| 0:26,3 | jousten laulu täytenä | **Vau:** värit avautuvat täyteen kesään ja tuuli lähtee. Uusi taulu vedeltä päin: hänen kasvonsa, ja joutsenperhe lipuu läheltä ohi. Hän ei heitä. Neljä tuulen aaltoa bassossa: 28,6 · 31,3 · 34,2 · 37,1, vesi → kaislat → honka → paita ja tukka. Hän on onnellinen, ainoan kerran koko osassa |
-| 0:38–0:43 | laulu on loppunut, varjo palaa | Perhe on jo menossa. Hän heittää toisen kerran, jotta ne jäisivät, ja kivi osuu veteen aivan poikasen viereen |
-| 0:44,3–0:49,8 | vastaus, pitempänä ja painavampana | Vanhemmat sulkevat poikasen väliinsä, kääntyvät ja liukuvat niemen taakse. Ei pakoa eikä räiskettä |
-| 0:50–0:53 | jakson hiljaisin kohta (−43 dB) | Tyhjä vesi. Viimeinen rengas tulee hänen varpailleen. Kivi on vielä kädessä |
+| Aika | Mitä soi | Mitä tapahtuu | Liike |
+|---|---|---|---|
+| 0:00–0:05 | hiljaisuus; 0:02,5 koko sointu turpoaa kerralla | Paljas pellava vain hiljaisuuden ajan, sitten koko kuva nousee kerralla: poika yksin nilkkoja myöten vedessä. Ei reunusta: sille ei ole syytä musiikissa (Niko 27.12.) | 111_33 |
+| 0:05,6–0:07 | avaus toistuu | Hän heittää, ja kivi hyppii viisi kertaa. Hieno heitto | 111_33 |
+| 0:08,5–0:14 | laskeva lause, sointu kirkastuu ja asettuu | **Hän vilkaisee olkansa yli: näkikö kukaan?** Näemme ensimmäisen kerran hänen kasvonsa. Ranta on tyhjä | 40_10 |
+| 0:14–0:20 | sama alku voimakkaampana; 0:16,4 sointu vaihtuu fis-molliin | Hän kääntyy takaisin, ja vedessä on joutsenperhe, joka katsoo häntä. Hän ei uskalla liikkua | 113_16 |
+| 0:20,5–0:26 | laskeva lause E-duurina, basso liikahtaa ensi kerran, sitten kasvu | Koska hän on hiljaa, ne tulevat lähemmäs | 113_16 |
+| 0:26,4–0:38 | **laulu**; 0:28,2 basso löytää kotisävelen | Ne lipuvat aivan läheltä ohi. Hänen kasvonsa: hämmästys, sitten ilo. Tuuli käy vedessä ja paidassa. Muuta ei tapahdu | kasvot filmistä |
+| 0:38–0:44 | alku palaa kuin laulua ei olisi ollut | Ne ovat jo menossa. Hän heittää uudestaan, samalla tavalla, koska kivi toi ne viimeksikin | 111_33 |
+| 0:44,3–0:49 | laskeva lause pitempänä | Se osuu liian lähelle. Vanhemmat ottavat poikasen väliinsä ja uivat pois | – |
+| 0:51,3–0:53 | paljas tritonus F–H, osan oudoin sointu | Ilo on poissa hänen kasvoiltaan. Hän katsoo pois vedeltä, taloon päin | suru filmistä |
 
-**Sauma kohtaukseen 2:** loitsun alkaessa 0:53,4 hän kääntyy pois vedeltä ja nostaa katseensa taloon.
+**Siitä seuraa kohtaus 2:** kivi ei tuonut ketään jäämään, siis pitää tehdä jotain parempaa.
+
 **Niko 27.12.: "rakenna karkeena"**, ja kasvoista: "sun täytyy löytää niihin ne motion capturet" · "ei tarvitse niin 20 freimiä sekunnissa (...) tyylitelty piirros, niin se peittää vähän niin kuin niitä virheitä" · "Disney teki niin, että otti (...) oikeasta (...) videosta kuvaa ja sitten tavallaan läpipiirsi sen" · "hämmästyksen ja ilon ja surun (...) että se nyt oikeasti reagoi niin kuin aidosti, ettei koodata niitä irvistyksiä".
 **Ensimmäinen poika hylättiin (Niko 27.12.):** "toi vauva on (...) aivan naurettava" · "minkä takia sillä on tollainen tyynyt päällä" · "eihän toi ollut ollenkaan sen tyylin mukainen, mitä me pyydettiin. Katsoitko niitä lähdekuvia, missä oli vaikka niitä lapsia, jotka leikki niinku siellä vedessä?" Syy: poika tehtiin I osan lapsimallista eikä verrattu maalauksiin ennen näyttämistä.
 **Pojan malli on maalauksissa** (`build/osa2/viitteet/`, linkit `tutkimus/viitekuvat.md`). Mitään poikaa ei näytetä Nikolle ennen kuin se on pantu näiden viereen:
@@ -147,9 +145,6 @@ I osan esimerkkejä (pöllö, poro, bussi) ei toisteta, vain niiden rakenne.
 - **Schjerfbeck, *Pellavapäinen poika*:** jos kasvot näytetään edestä, ne ovat näin yksinkertaiset: isot muodot, vähän viivoja.
 - Siis: ohut kangas eikä pullea, lyhyt tukka eikä peruukki, pitkät raajat eikä iso pää, kasvot sivulta, poika vedessä eikä kalliolla.
 **Kasvojen lähde:** *Angry Boy* (Mental Health Film Board, ohjaus Alexander Hammid, 1950; Internet Archive `AngryBoy1950` ja `AngryBoy1950_2`, merkitty public domainiksi). Hämmästys 1. kela 3:02–3:07, ilo 2. kela 13:20–13:23, suru 2. kela 10:01–10:06. Filmistä luetaan 95 kasvopistettä ruudulta (MediaPipe), ja `kohtaus1/kasvosiirto.py` ratkaisee niistä Kullervon kasvolihakset. **Heitto:** CMU 124_12 (alakautta heitto). Asennot pysyvät paikallaan 2–6 ruutua (`kohtaus1/piirros.py`).
-**Kuusi kysymystä** (`../docs/palaute.md`): 1) ranta, poika ja joutsenet on tehty kokeessa · 2) heiton malli on sivusta heitto, CMU 124_09 (frisbee), hakematta ja katsomatta · 3) yllä · 4) jalat kalliolla, kivi kädessä jo kuvan alkaessa, kivi ja vesi · 5) epävarmin on maalattu lapsen kasvo läheltä: jos se ei onnistu, taulu on hänen selkänsä takaa ja ilo näkyy siitä, että käsi laskeutuu · 6) uusi oma moottori, ei koske I osaan.
-**Tiedossa oleva riski:** kohtaus on sukua I osan porolle. Se on tarkoitus (sama mies pienenä), mutta teko, paikka ja seuraus ovat omansa.
-**Muuttaa myöhempää:** äänestä kuuluu, että laskeva vastaus palaa myös lopussa (12:10, 12:23, 12:48). Alla oleva "harju ei vastaa" perustui nuottiin ja mietitään uudestaan, kun loppuun tullaan. Lopussa järvi on jäässä: kivi hyppii viisi kertaa eikä uppoa, eikä rengasta tule.
 
 ## 4. Kaari (tekijän ehdotus 27.12.; kohtaukset mietitään Nikon kanssa yksi kerrallaan)
 Hän kasvaa osan aikana: noin 8-vuotias → noin 12 → noin 16. Samaan rantaan palataan kolmesti.

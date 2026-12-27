@@ -87,6 +87,8 @@ class Poika8(H.Ihminen):
         ob = self.paita; n = len(ob.data.vertices); co = np.empty(n * 3, np.float32); ob.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3); nk = C @ self.luut["neck01"]["paa"]; r = np.linalg.norm((co - nk)[:, :2], axis=1)
         pin = np.clip(1 - (r - .055) / .03, 0, 1) * (co[:, 2] > nk[2] - .05); g = ob.vertex_groups.new(name="_kiinni")
         for p in "LR": q = C @ self.luut[f"upperarm01.{p}"]["paa"]; pin = np.maximum(pin, .5 * np.clip(1 - np.linalg.norm(co - q - [0, 0, .03], axis=1) / .05, 0, 1))
+        for p in "LR":                                                                     # hiha seuraa käsivartta (luustoa), vain vartalo ja olkapää elävät kankaana: laskettuna hiha putosi käsivarren läpi rätiksi (Niko 27.12.2026)
+            q, e_ = C @ self.luut[f"upperarm01.{p}"]["paa"], C @ self.luut[f"lowerarm01.{p}"]["paa"]; d = (e_ - q) / np.linalg.norm(e_ - q); x_ = (co - q) @ d; si = np.linalg.norm(co - q - x_[:, None] * d, axis=1); u_ = np.clip((x_ - .015) / .05, 0, 1); pin = np.maximum(pin, u_ * u_ * (3 - 2 * u_) * (si < .13))
         for i in np.flatnonzero(pin > .01): g.add([int(i)], float(pin[i]), "REPLACE")
         m = ob.modifiers.new("Kangas", "CLOTH")
         with bpy.context.temp_override(object=ob, active_object=ob):

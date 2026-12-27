@@ -29,7 +29,8 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
 | Heitto liikkeessä 0:04,5–0:10 | `runs/osa2_heitto/` | noin 6 Mt | Nikolle |
 | Pojan kuva ja vertailu maalauksiin | `runs/osa2_poika/` | alle 2 Mt | Nikolle |
-| Heiton laskettu paita | `build/osa2/poika/` | 10 Mt | kunnes heitto on hyväksytty |
+| Otosten lasketut paidat | `build/osa2/poika/` | alle 100 Mt | kunnes kohtaus 1 on hyväksytty |
+| Kohtaus 1 karkeana 0:00–0:53 | `runs/osa2_kohtaus1/` | noin 20 Mt | Nikolle |
 | Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
@@ -41,15 +42,15 @@ BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 .venv/Scripts/python.exe osa2/koe/maalari.py <ruudut> <maalatut> 0:259:2     # lisää halonen tai gallen = koko pätkä yhdellä tavalla
 ```
 
-**Poika** (`osa2/kohtaus1/`): `poika8.py` vartalo, kankaana laskettu paita ja tukka · `rantavesi.py` ranta ja valo · `maalaa_kuva.py` maalaus. Asento on tallenteen CMU 111_33 hetki 6,10 s sellaisenaan:
+**Kohtaus 1, "Näkikö kukaan?" (0:00–0:53,4), `osa2/kohtaus1/`:** kaikki ohjataan yhdestä tiedostosta `otokset.py` (seitsemän otosta: tallenne, kamera, joutsenten reitit, ilme).
 ```
-./elokuva/aja.sh ../osa2/kohtaus1/poikakuva.py build/osa2/ruudut/poika 200 1080x720 48 kuva 6.10 65 111_33
-.venv/Scripts/python.exe osa2/kohtaus1/maalaa_kuva.py build/osa2/ruudut/poika runs/osa2_poika/poika_v1.jpg
+bash osa2/kohtaus1/aja.sh "1 5 2 6 3 4 7"                       # renderöi ja maalaa otokset kaksi kerrallaan
+.venv/Scripts/python.exe osa2/kohtaus1/kokoa.py arkki build/osa2/ruudut/arkki.jpg 38 46 .5
+.venv/Scripts/python.exe osa2/kohtaus1/kokoa.py runs/osa2_kohtaus1/kohtaus1_v1.mp4
 ```
+`poika8.py` + `poika8_muoto.py` vartalo ja kankaana laskettu paita · `rantavesi.py` ranta ja valo · `otokset1.py` soitetut tapahtumat datasta · `kuvaus.py` renderöijä · `kasvosiirto.py` filmin ilme pojan kasvoihin, `ilmeet.py` ilme otokseen · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` koko otos (kankaan täyttyminen, renkaat, tuuli, valo) · `kokoa.py` video ja katseluarkki. Kiveä ei näytetä kädessä.
 
-**Heitto:** `bash osa2/kohtaus1/aja_heitto.sh` (paita, ruudut, maalaus; ajoitus `heittoaika.py`, noin 6 min). Kiveä ei näytetä kädessä.
-
-**Seuraavaksi:** Nikon ajatukset teemasta ja kaaresta (`EHDOTUS.md`, luvut 2 ja 4). Sitten: vasikan liikkeen koe, ilon ilme paremmasta filmikohdasta (hämmästys ja suru toimivat, `kohtaus1/ilmeet.py`), kohtaus 1 karkeana.
+**Seuraavaksi:** Nikon sanat kohtauksesta 1 (`runs/osa2_kohtaus1/`, näytetty 27.12.). Avoinna: joutsenten tulolle 0:11,6 ei ole omaa tapahtumaa musiikissa. Sitten kohtaus 2 (muuri) ja vasikan liikkeen koe.
 
 **Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
 
