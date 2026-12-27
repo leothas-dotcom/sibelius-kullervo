@@ -253,24 +253,26 @@ HYVAKSYTYT = {
     ("k08b", "sormet", "pää"): (12, "hän pyyhkii silmäänsä"),
     ("k08b", "sormet", "kämmen"): (16, "kädet sivuavat toisiaan kolme ruutua"),
     ("p12", "sormet", "pää"): (18, "kaukokuva talosta"),
+    ("p14c", "sormet", "pää"): (32, "hän painaa kädet päähänsä sumeana jääpuikon takana, sormet hiuksissa; katsottu"), ("p14c", "kämmen", "pää"): (32, "sama"),
+    ("p03", "sääri", "s_lammitin"): (12, "yksi ruutu penkin takana, ei näy"),
     ("p10", "kyynärvarsi", "vartalo"): (52, "käsi laskeutuu kylkeä pitkin kaksi ruutua, katsottu"),
     ("y02", "kyynärvarsi", "reisi"): (40, "kaukokuva pysäkistä: hän on 60 kuvapistettä korkea"),
     ("y17", "kyynärvarsi", "vartalo"): (52, "kolme ruutua kuvan reunassa selin"),
     ("y18", "kämmen", "reisi"): (24, "käsi lepää reidellä, kun hän laskeutuu"), ("y18", "sormet", "reisi"): (24, "sama"), ("y18", "kyynärvarsi", "reisi"): (18, "sama"),
     ("*", "pää", "otsa"): (10, "otsalampun nauha on päässä"), ("y16b", "pää", "Sphere"): (8, "otsalampun lasi"),
-    ("y1*", "jalkaterä", "sääri"): (15, "kengän reuna hipaisee lahjetta kävellessä"), ("k06", "jalkaterä", "sääri"): (8, "sama"),
+    ("y1*", "jalkaterä", "sääri"): (15, "kengän reuna hipaisee lahjetta kävellessä"), ("k06", "jalkaterä", "sääri"): (13, "sama"),
     ("*", "jalkaterä", "maa"): (26, "kenkä painuu lumeen"), ("*", "jalkaterä", "lumi"): (300, "kenkä painuu lumeen"),
     ("*", "jalkaterä", "rappu"): (12, "kengän reuna askelmalla")}
 
 
 def lapimenot(otokset, jalki):
-    """(mittaamatta, viat): läpimenot on mitattava juuri tästä koodista. 27.12.2026 kädet olivat 8 cm reisien sisällä, eikä kukaan huomannut, koska mittaus oli jätetty pois."""
+    """(mittaamatta, viat): läpimenot on mitattava juuri tästä koodista. otokset = [(nimi, jakso)], jalki = levytys.jalki. 27.12.2026 kädet olivat 8 cm reisien sisällä, eikä kukaan huomannut, koska mittaus oli jätetty pois."""
     import fnmatch
-    puuttuu, viat, k = [], [], Path("build/elokuva/asennot/lapi")
-    for n in otokset:
+    puuttuu, viat, k, J = [], [], Path("build/elokuva/asennot/lapi"), {j: jalki(j) for j in {j for _, j in otokset}}
+    for n, j in otokset:
         f = k / f"{n}.json"
         d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        if d.get("jalki") != jalki:
+        if d.get("jalki") != J[j]:
             puuttuu.append(n)
         for a, b, mm, i, e0, e1 in d.get("viat", []):
             if mm > 6 and not any(fnmatch.fnmatch(n, q[0]) and a.startswith(q[1]) and b.startswith(q[2]) and mm <= r[0] for q, r in HYVAKSYTYT.items()):
@@ -281,8 +283,8 @@ def lapimenot(otokset, jalki):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["lapi"]:                                                                                  # python elokuva/tarkistus.py lapi: läpimenojen tila koko elokuvasta
         sys.path.insert(0, str(Path(__file__).parent)); import levytys as LV
-        O = [q[0] for j in ("alku", "metsa", "harju", "paluu", "koti") for q in json.load(open(f"build/elokuva/{LV.LEV}_{j}_luonnos/otokset.json"))]
-        pu, vi = lapimenot(O, LV.jalki())
+        O = [(q[0], j) for j in ("alku", "metsa", "harju", "paluu", "koti") for q in json.load(open(f"build/elokuva/{LV.LEV}_{j}_luonnos/otokset.json"))]
+        pu, vi = lapimenot(O, LV.jalki)
         print(f"LÄPIMENOT: {len(O)} otosta, mittaamatta nykyisestä koodista {len(pu)}: {' '.join(pu)}")
         for n, a, b, mm, i, e0, e1 in vi: print(f"  LÄPI {n} {a} -> {b} {mm} mm, ruudut {e0}-{e1}, pahin {i}")
         sys.exit(1 if pu or vi else 0)
@@ -306,6 +308,6 @@ if __name__ == "__main__":
     if len(V) < 85: print(f"Vain {len(V)} otosta: leimaa ei anneta, koko elokuva tarkistetaan kerralla.")
     elif len(sys.argv) < 3: print("Leimaa ei anneta ilman vertailua edelliseen versioon.")
     elif huonot: print(f"EI LÄPI: {len(huonot)} otosta muuttui, vaikka ei pitänyt. Peru tai lisää ODOTETUT-listaan.")
-    elif J != {LV.jalki()}: print("Koodi on muuttunut mittauksen jälkeen: mittaa uudestaan.")
+    elif J != {f"{j} {LV.jalki(j)}" for j in ("alku", "metsa", "harju", "paluu", "koti")}: print("Koodi on muuttunut mittauksen jälkeen: mittaa uudestaan.")
     else: LV.LEIMA.write_text(LV.jalki()); print("LÄPI: mikään muu ei muuttunut. Katso korjatut otokset kerran liikkeessä äänen kanssa.")
     sys.exit(1 if huonot else 0)

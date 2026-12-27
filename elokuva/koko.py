@@ -116,7 +116,7 @@ if __name__ == "__main__":
     if not LV.LEIMA.exists() or LV.LEIMA.read_text().strip() != LV.jalki():                                      # docs/palaute.md: Niko näkee vain tarkistetun version
         ulos = str(Path(ulos).with_name(Path(ulos).stem + "_TARKISTAMATTA" + Path(ulos).suffix)); print("TARKISTAMATTA: koodi on muuttunut viimeisen läpimenneen tarkistuksen jälkeen (elokuva/tarkistus.py)")
     import tarkistus
-    pu, vi = tarkistus.lapimenot([q[0] for q in J], LV.jalki())
+    pu, vi = tarkistus.lapimenot([(q[0], q[3]) for q in J], LV.jalki)
     if pu or vi:
         print(f"LÄPIMENOT: mittaamatta {len(pu)} otosta {' '.join(pu[:12])}; vikoja {len(vi)}: " + "; ".join(f"{q[0]} {q[1]} -> {q[2]} {q[3]} mm" for q in vi[:8]))
         if "TARKISTAMATTA" not in ulos:

@@ -438,31 +438,15 @@ class Kesakoti:
 VALO_SUUNTA = np.array([-.69, -.72, -.17])                                             # eteisen perältä oikealta oviaukon läpi avoimen ovilevyn sisäpintaan, lampun korkeudelta melkein vaakasuoraan: varjo on ihmisen mittainen ja seisoo pystyssä
 
 
-def lippalakki(o, h):
-    """Lippalakki isän päässä: vain varjoa varten. Kupu ja lippa seuraavat päätä."""
-    j = h.luut["head"]
-    ko = j["paa"] + np.array([0, .118, .012])                                              # kallon keskikohta kehon lepoakseleissa
-    V, F = [], []
-    n, m = 24, 7
-    for a in range(m + 1):                                                                 # kupu
-        k = a / m * PI / 2
-        for b in range(n):
-            q = 2 * PI * b / n
-            V.append(ko + np.array([.090 * math.cos(k) * math.sin(q), .012 + .098 * math.sin(k), .108 * math.cos(k) * math.cos(q)]))
-    F += [(a * n + b, a * n + (b + 1) % n, (a + 1) * n + (b + 1) % n, (a + 1) * n + b) for a in range(m) for b in range(n)]
-    i0 = len(V)
-    for r in (0.0, 1.0):                                                                   # lippa eteen ja vähän alas
-        for b in range(9):
-            q = math.radians(-62 + 124 * b / 8)
-            V.append(ko + np.array([(.090 + .004 * r) * math.sin(q), .016 - .026 * r, (.108 + .075 * r * math.cos(q) ** .5) * math.cos(q)]))
-    F += [(i0 + b, i0 + b + 1, i0 + 9 + b + 1, i0 + 9 + b) for b in range(8)]
-    ob = Q.verkko("lippalakki", (np.asarray(V) - j["paa"]) @ H.C.T, F, N.aine("Lakki", (.05, .05, .05), .9))
-    ob.rotation_mode = "QUATERNION"
+def lyhyt_tukka(o, h):
+    """Lyhyt tukka isän päässä, vain varjoa varten: soikio pään ympärillä, ei lippaa eikä reunaa."""
+    n, m = 24, 12
+    V = [(.096 * math.cos(a) * math.sin(q), .100 + .112 * math.sin(a), .004 + .104 * math.cos(a) * math.cos(q)) for a in np.linspace(-PI / 2, PI / 2, m + 1) for q in np.linspace(0, 2 * PI, n, endpoint=False)]
+    F = [(a * n + b, a * n + (b + 1) % n, (a + 1) * n + (b + 1) % n, (a + 1) * n + b) for a in range(m) for b in range(n)]
+    ob = Q.verkko("lyhyt_tukka", np.asarray(V) @ H.C.T, F, N.aine("Tukka varjoon", (.05, .05, .05), .9))
 
     def f(t, i):
-        i = min(i, len(h.P["head"]) - 1)
-        ob.location = h.P["head"][i]
-        ob.rotation_quaternion = H.Matrix(h.Gb["head"][i].tolist()).to_quaternion()
+        ob.location = h.P["head"][min(i, len(h.P["head"]) - 1)]
     o.joka(f)
     return ob
 
@@ -471,51 +455,64 @@ H.ILMEET.setdefault("tarkkana", [("eye-left-opened-up", .42), ("eye-right-opened
 
 
 class IsanVarjo:
-    """Oviaukosta lankeava lämmin valo ja siinä isän varjo avoimella ovella, hänen selkänsä takana. Isä kävelee eteisessä kynnystä kohti seinän takana, mihin kamera ei näe, ja valo tulee hänen takaansa viistosti:
-    varjo tulee siksi ovelle oviaukon puoleisesta reunasta askel askeleelta ja pysähtyy, niin kuin oikea varjo. (Ennen hän käveli valon suuntaan näkymättömänä keskellä kuistia, ja varjo syttyi keskelle ovea; Niko 27.12.2026, katselu 6.)
-    Lyhyt tukka ja lippalakki, kädet sivuilla: varjosta näkee heti, että se on toinen ihminen. voima(t) = valon kirkkaus. het = askelten hetket (None = ei ketään, pelkkä valo)."""
-    SEISOO = (.80, .78)                                                                   # eteisessä, kameralta piilossa oikean seinän takana; varjo osuu ovilevyn keskelle
+    """Oviaukosta lankeava lämmin valo ja siinä isän varjo avoimella ovella, hänen selkänsä takana.
+    **Varjo syntyy niin kuin oikeasti** (Niko 27.12.2026: "miten jonkun henkilön varjo ilmestyy ovelle, jos valo tulee takaa ja se henkilö liikkuu eteenpäin"): lamppu on kaukana hänen takanaan (LAMPPU), ja hän kävelee tallenteen mukaan valosta poispäin ovea
+    kohti, seinän takana, mihin kamera ei näe. Siksi varjo tulee oviaukon puolelta ensin isona, matalana ja pehmeänä, ja joka askeleella se nousee, pienenee ja terävöityy ihmisen kokoiseksi; jalkojen varjo jatkuu lattialla. Kun valo tulee suoraan takaa, kädet ovat
+    varjossa kyljillä niin kuin seisovalla ihmisellä. **Mitään ei aseteta, litistetä eikä liikuteta itse:** viisto yhdensuuntainen valo jätti käden roikkumaan irralleen ("joku slerssi"), ja litistetty hahmo liukui oven poikki ("Slenderman").
+    voima(t) = valon kirkkaus. het = askelten hetket (None = ei ketään, pelkkä valo). Tulon voi piirtää ilman Blenderiä: keho lampusta ovilevylle ja sieltä kameraan."""
+    LEVY = np.array([-.461, -.537, LAT + 1.10])                                           # avoimen ovilevyn keskikohta
+    SUUNTA = VALO_SUUNTA[:2] / math.hypot(*VALO_SUUNTA[:2])                                # sama suunta kuin muissa kesäkuvissa
+    ETAISYYS, KALTEVUUS, SADE = 17.0, .17, .34                                              # lamppu levystä, sen korkeus matkaa kohti ja varjostimen säde
+    SEISOO, KATSE = LEVY[:2] - SUUNTA * 1.45 + np.array([.0072, -.0069]), -.93            # puolitoista metriä levystä, seinän takana, kasvot ovelle päin; varjo osuu levyn keskelle. Hartiat ovat kuvassa oikean miehen levyiset
 
     def __init__(self, o, h, ta, voima, het=None):
         d = VALO_SUUNTA / np.linalg.norm(VALO_SUUNTA)
-        isa, haja = [], lambda t: math.radians(3)
-        if het:                                                                            # oikea ihminen tallenteesta: kävelee ovelle ja pysähtyy. Kädet riippuvat; varjo ei kurota eikä kosketa (Niko 27.12.2026)
+        isa = []
+        if het:                                                                            # oikea ihminen tallenteesta: kävelee ovelle ja pysähtyy
             h2 = self.h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
             kannat = [8.88, 9.79, 10.75, 11.75, 12.70][-len(het):]                           # tallenteen kannat: neljä askelta ja viimeinen jalka viereen; 12,70-12,84 molemmat jalat ovat maassa (12,50 oli kesken askeleen)
-            e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.84)], self.SEISOO, 0.0, 12.80, kumara=.02, haara=lambda b: .03 * float(S_(b, 11.8, 12.4)))
-            DE.nayttele(o, h2, e, .72, kangas=False)
+            e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.84)], self.SEISOO, self.KATSE, 12.80, peili=True, haara=lambda b: .08 * float(S_(b, 11.8, 12.4)))
+            DE.nayttele(o, h2, e, .5, kangas=False)
             h2.osat.remove(h2.hius)
             h2.hius.hide_render = True
-            h2.osat.append(lippalakki(o, h2))
+            h2.osat.append(lyhyt_tukka(o, h2))
             for q in h2.osat:
                 for a in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
                     setattr(q, a, False)
-            isa, haja = list(h2.osat), lambda t: math.radians(1.7)                         # reuna on ihmisen reuna koko ajan: sumea läiskä, joka tarkentuu, ei näyttänyt keneltäkään
-        # valo: yhdensuuntainen. Oveen ja lankuille se tulee aukon rajaamana, häneen ilman karmin varjoa, jotta käsi hartialla näkyy
-        a, a2, b = TA.OVI_L / 2 - .01, .80, LAT + TA.OVI_K + .62                       # aukko on vähän oviaukkoa leveämpi, jotta valo yltää ovilevyn ulkoreunaan ja varjon käteen asti
+            isa = list(h2.osat)
+        # valo: oveen ja lankuille se tulee aukon rajaamana, häneen ilman karmin varjoa. Kun isä kävelee, oven valo on oikea lamppu; muuten yhdensuuntainen
+        a, a2, b = TA.OVI_L / 2 - .01, .80, LAT + TA.OVI_K + .62                       # aukko on vähän oviaukkoa leveämpi, jotta valo yltää ovilevyn ulkoreunaan asti
         V = [(x, .012, z) for x, z in ((-4, 0), (-a, 0), (-a, 6), (-4, 6), (a2, 0), (5, 0), (5, 6), (a2, 6), (-a, b), (a2, b), (-a, LAT), (a2, LAT))]
         self.aukko = Q.verkko("aukon_varjostin", V, [(0, 1, 2, 3), (4, 5, 6, 7), (8, 9, 7, 2), (1, 4, 11, 10)], ta.tumma)
         for q in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission"):
             setattr(self.aukko, q, False)
         kohteet = [q for q in ta.isa.children_recursive if q.type == "MESH" and q.name.startswith(("kuisti", "ovi", "vuorilauta"))]
         self.valot = []
-        for nimi, esteet, ottaa in (("Isän valo", [*isa, *h.osat, self.aukko], kohteet), ("Isän valo häneen", [*isa, *h.osat], list(h.osat))):
+        for nimi, esteet, ottaa, k in (("Isän valo", [*isa, *h.osat, self.aukko], kohteet, 1.0), ("Isän valo häneen", list(h.osat), list(h.osat), .62)):
             v = N.valo(o.s, tuple(-d * 10), (0, 0, 0), 1, 1, (1.0, .60, .27), nimi)
-            v.data.type = "SUN"
+            if het and nimi == "Isän valo":
+                v.data.type = "POINT"
+                v.data.shadow_soft_size = self.SADE
+                v.location = (*(self.LEVY[:2] - self.SUUNTA * self.ETAISYYS), self.LEVY[2] + self.KALTEVUUS * self.ETAISYYS)
+                k *= 4 * PI * self.ETAISYYS ** 2 * (1 + self.KALTEVUUS ** 2)                # sama kirkkaus ovella kuin yhdensuuntaisella valolla
+            else:
+                v.data.type = "SUN"
+                v.data.angle = math.radians(3)
             v.visible_glossy = False
             v.light_linking.blocker_collection = self._kokoelma(nimi + ": varjostajat", esteet)
             v.light_linking.receiver_collection = self._kokoelma(nimi + ": kohteet", ottaa)
-            self.valot.append(v)
+            self.valot.append((v, k))
         c = self._kokoelma("Ei isän varjoa", [*isa, self.aukko])
         for x in c.collection_objects:
             x.light_linking.link_state = "EXCLUDE"
+        omat = [v for v, _ in self.valot]
         for q in o.s.objects:                                                             # muut valot eivät tiedä hänestä
-            if q.type == "LIGHT" and q not in self.valot and q.light_linking.blocker_collection is None:
+            if q.type == "LIGHT" and q not in omat and q.light_linking.blocker_collection is None:
                 q.light_linking.blocker_collection = c
 
         def f(t, i):
-            for v, k in zip(self.valot, (1.0, .62)):
-                v.data.energy, v.data.angle = max(1e-5, k * float(voima(t))), float(haja(t))
+            for v, k in self.valot:
+                v.data.energy = max(1e-5, k * float(voima(t)))
         o.joka(f)
 
     @staticmethod
@@ -676,6 +673,10 @@ def p14b(o):
     """Paluu: sama kuva ja sama asento, mutta maailma on vaihtunut. Yö, lumi, ovi kiinni, isä poissa. Hän istuu yhä kuistin reunalla, silmät kiinni. Sitten hän havahtuu: silmät aukeavat, hän hätkähtää suoraksi (tallenteen oma liike), henki höyryää, ja katse hakee ovea, jossa isä äsken oli. Toivo valuu pois (Niko 27.12.2026: "miksei se voi vaan istua siinä ja sitten se muuttuu; se voisi havahtua, että hetkinen, mä oonkin todellisessa maailmassa")."""
     oh, va = T("syke_ohenee"), T("syke_viimeinen_aani")
     ko = Koti(o, kuu=.95, tippa=(), usva=1 / 2600.0)
+    for q in [q for q in bpy.data.objects if q.name.startswith("riekale") and min(v.co.x for v in q.data.vertices) < -1.2]:      # kuistin nurkan lumi osui kuvassa hänen kämmeneensä ja näytti valkoiselta esineeltä kädessä: nurkka on jo sulanut
+        for v in q.data.vertices:
+            k = float(M.pehmea(v.co.y, -1.05, -.90))
+            v.co.z = LAT + (v.co.z - LAT) * k - .012 * (1 - k)
     h = mies(o, 2)
     e = kesalla(o, h, lambda e: AS.kierra(e, math.radians(40) * S_(o.t, oh + 1.75, oh + 3.0) * (1 - .80 * S_(o.t, oh + 4.9, va + .3))))      # hän katsoo olkansa yli ovea ja kääntyy hitaasti takaisin
     alas = S_(o.t, oh + 4.9, va)

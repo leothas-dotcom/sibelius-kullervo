@@ -9,6 +9,8 @@ loki = open(ulos / os.environ.get("LOKI", "loki.txt"), "w", buffering=1)
 import bpy
 import numpy as np
 import hahmo, lapaisy as Lp, jarvi
+import levytys as LV_
+JALKI = LV_.jalki(os.environ.get("ELOKUVA", "demo"))                  # leima otetaan heti: jos koodi muuttuu kesken mittauksen, tulos kuuluu vanhaan koodiin
 O = importlib.import_module(os.environ.get("ELOKUVA", "demo"))
 from otos import Otos
 oikea = hahmo.Ihminen.__init__
@@ -235,7 +237,7 @@ def kuvat(n, o):
 
 if os.environ.get("ASENNOT"):
     import levytys
-    (ulos / "jalki.txt").write_text(levytys.jalki() if hasattr(levytys, "jalki") else "vanha")                    # millä koodilla liike on tehty
+    (ulos / "jalki.txt").write_text(f'{os.environ["ELOKUVA"]} {JALKI}')                    # millä koodilla liike on tehty
 J1, J2 = (int(q) for q in os.environ.get("JAA", "1/1").split("/"))                      # JAA=2/3: joka kolmas otos, alkaen toisesta: kolme Blenderiä rinnakkain eri kansioihin
 for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
     if a[1] != "kaikki" and n not in a[1].split(","):
@@ -311,5 +313,5 @@ if mitatut and int(os.environ.get("VALI", "1")) == 1 and os.environ.get("TARKKA"
     import json, levytys
     k_ = Path("build/elokuva/asennot/lapi"); k_.mkdir(parents=True, exist_ok=True)
     for n in mitatut:
-        (k_ / f"{n}.json").write_text(json.dumps(dict(jalki=levytys.jalki(), viat=[[a_, b_, round(1000 * d2), i, e0, e1] for ok, ku, d2, m, i, a_, b_, e0, e1, *_ in LAPI if m == n and ok and ku]), ensure_ascii=False), encoding="utf-8")
+        (k_ / f"{n}.json").write_text(json.dumps(dict(jalki=JALKI, viat=[[a_, b_, round(1000 * d2), i, e0, e1] for ok, ku, d2, m, i, a_, b_, e0, e1, *_ in LAPI if m == n and ok and ku]), ensure_ascii=False), encoding="utf-8")
 print("VALMIS", file=loki)

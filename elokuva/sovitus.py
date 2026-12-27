@@ -3,6 +3,7 @@ Syy: 27.12.2026 kesän istuminen sovitettiin arvatuilla säteillä, ja kyynärva
 
 ./elokuva/aja.sh sovitus.py build/elokuva/asennot/keho 100                      vie kehon mitat (kapselit ja verkot) tiedostoon; uudestaan vain, jos hahmo tai vaatteet muuttuvat
 python elokuva/sovitus.py tallenne ulos.jpg 13_05@19.2:23.2 [istuin lattia]     tallenteen pätkä hänen kehollaan kolmesta suunnasta ja läpimenot; istuin ja lattia (m), jos hän istuu
+python elokuva/sovitus.py varjo ulos.jpg                                        isän varjon tulo kesällä 0,1 s välein (kesa.IsanVarjo): varjo piirretään auki lampusta pinnalle ja sieltä kameraan ennen renderöintiä
 Koodista: taulu(e) = {(osa, kohde): (syvyys m, ruutu)}, nayta(taulu), piirra(e, ruutu, kamera, kohde, mm), sovita_kasi(e, ruutu, puoli, toive) hakee käsivarren, joka koskettaa muttei mene läpi. e = liike.Esitys (AS.istuva, Kavely...)."""
 import math
 import pickle
@@ -185,6 +186,67 @@ def sovita_kasi(e, i, p, toive, paino=(.3, 1, 6, 3), kosketa=True, varo_toista=T
     return (np.degrees(r.x), *hinta(r.x, True))
 
 
+def varjo(e, i, lamppu, pinnat, kamera, kohde, mm, koko=(960, 480), sade=.3, lisa=()):
+    """Varjo niin kuin se syntyy: oikea keho, lamppu (paikka ja varjostimen säde) ja tasot, joille varjo lankeaa, kameran näkemänä. pinnat = [(neljä nurkkaa, (b, g, r)), ...], lähin viimeisenä; lisa = [(pisteet, tahot)] maailmassa, esim. tukka."""
+    import cv2
+    R, T = matriisit(e)
+    W, H = koko
+    L, kam, koh = (np.array(q, float) for q in (lamppu, kamera, kohde))
+    f = (koh - kam) / np.linalg.norm(koh - kam)
+    s = np.cross(f, [0, 0, 1.0])
+    s /= np.linalg.norm(s)
+    y = np.cross(s, f)
+    kuvaan = lambda q: np.stack([((q - kam) @ s) / ((q - kam) @ f) * mm / 36 * W + W / 2, H / 2 - ((q - kam) @ y) / ((q - kam) @ f) * mm / 36 * W], -1)
+    K = [(np.einsum("nk,nkab,nb->na", w, R[i][j], v) + np.einsum("nk,nka->na", w, T[i][j]), F) for _, v, j, w, F in D["verkot"]] + list(lisa)
+    im = np.full((H, W, 3), 205.0)
+    for nurkat, vari in pinnat:
+        N_ = np.array(nurkat, float)
+        n = np.cross(N_[1] - N_[0], N_[2] - N_[0])
+        m, pinta = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
+        cv2.fillConvexPoly(pinta, (kuvaan(N_) * 8).astype(np.int32), 255, cv2.LINE_AA, 3)
+        for p, F in K:
+            c = ((N_[0] - L) @ n) / np.where(np.abs((p - L) @ n) < 1e-6, 1e-6, (p - L) @ n)
+            q = L + (p - L) * c[:, None]
+            ok = (c > 1) & ((q - kam) @ f > .15)
+            u = np.clip(kuvaan(np.where(ok[:, None], q, koh)), -4000, 4000)
+            for t in F[ok[F].all(1)]:
+                cv2.fillConvexPoly(m, (u[t] * 8).astype(np.int32), 255, 8, 3)
+        c = K[0][0].mean(0)
+        a, b = np.linalg.norm(c - L), np.linalg.norm(N_.mean(0) - c)                      # puolivarjo levenee, kun hän on kaukana pinnasta
+        m = cv2.GaussianBlur(m, (0, 0), max(.6, sade * b / a * mm / 36 * W / np.linalg.norm(N_.mean(0) - kam) * .5)) / 255.0
+        o = (pinta / 255.0)[..., None]
+        im = im * (1 - o) + np.array(vari, float) * (1 - .84 * m[..., None]) * o
+    return im.astype(np.uint8)
+
+
+def isan_varjo(ulos, vali=.1):
+    """Kesän isän varjon koko tulo samoilla luvuilla kuin kohtauksessa: katsotaan liikkeenä, ei vain loppuasentona (Niko 27.12.2026)."""
+    import types
+
+    import cv2
+    _lataa()
+    import kesa as KE
+    I, L, (hu, aa) = KE.IsanVarjo, KE.LAT, (KE.T("syke_huokaus"), KE.T("syke_aalto"))
+    het = KE.lyonteja(hu - .5, aa - .2)[-5:]
+    t = np.arange(het[0] - .5, het[-1] + .5, 1 / 24)
+    o = types.SimpleNamespace(t=t, t0=t[0], t1=t[-1])
+    e = AS.Tallenne(o, hahmo, lambda a, b: 0 * np.asarray(a, float) + L, "91_10", [*zip(het, [8.88, 9.79, 10.75, 11.75, 12.70][-len(het):]), (het[-1] + 30, 12.84)], I.SEISOO, I.KATSE, 12.80, peili=True, haara=lambda b: .08 * float(KE.S_(b, 11.8, 12.4)))
+    x, y0, y1 = I.LEVY[0], I.LEVY[1] + .475, I.LEVY[1] - .475
+    pinnat = [([(x, 0, L), (x, -1.35, L), (.46, -1.35, L), (.46, 0, L)], (120, 150, 175)), ([(x, y0, L + .03), (x, y1, L + .03), (x, y1, L + 2.08), (x, y0, L + 2.08)], (62, 140, 72))]
+    lam = (*(I.LEVY[:2] - I.SUUNTA * I.ETAISYYS), I.LEVY[2] + I.KALTEVUUS * I.ETAISYYS)
+    a, q = np.linspace(-math.pi / 2, math.pi / 2, 13)[:, None], np.linspace(0, 2 * math.pi, 24, endpoint=False)[None]
+    V = np.stack([.096 * np.cos(a) * np.sin(q), .100 + .112 * np.sin(a) + 0 * q, .004 + .104 * np.cos(a) * np.cos(q)], -1).reshape(-1, 3) @ C.T          # kesa.lyhyt_tukka
+    F = np.array([(k * 24 + b, k * 24 + (b + 1) % 24, (k + 1) * 24 + (b + 1) % 24) for k in range(12) for b in range(24)] + [(k * 24 + b, (k + 1) * 24 + (b + 1) % 24, (k + 1) * 24 + b) for k in range(12) for b in range(24)])
+    r = []
+    for i in range(0, e.n, max(1, round(vali * 24))):
+        k = varjo(e, i, lam, pinnat, KE.KUVA_K[0] + np.array([-.10, .06, -.02]), KE.KUVA_K[1], 26.5, sade=I.SADE, lisa=[(V + C @ e.P()["head"][i], F)])[:, 420:620]
+        cv2.putText(k, f"{t[i] - het[-1]:+.1f} s", (24, 16), 0, .42, (0, 0, 200), 1, cv2.LINE_AA)
+        r.append(k)
+    while len(r) % 11:
+        r.append(r[0] * 0 + 255)
+    cv2.imwrite(ulos, np.vstack([np.hstack(r[j:j + 11]) for j in range(0, len(r), 11)]))
+
+
 def tallenne(ulos, nimi, a, b, istuin=None, lattia=0.0, n=6):
     """Tallenteen pätkä hänen kehollaan: edestä, sivulta ja etuviistosta."""
     import types
@@ -229,5 +291,8 @@ if __name__ == "__main__":
                 print("VIRHE", traceback.format_exc(), file=loki)
     else:
         sys.stdout.reconfigure(encoding="utf-8")
+        if sys.argv[1] == "varjo":
+            isan_varjo(sys.argv[2])
+            sys.exit()
         n, _, r = sys.argv[3].partition("@")
         tallenne(sys.argv[2], n, *map(float, r.split(":")), *map(float, sys.argv[4:6]))

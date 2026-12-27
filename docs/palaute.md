@@ -7,7 +7,7 @@ Katselut: **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
 1. **Onko tämä jo onnistunut jossakin?** Alla oleva taulukko. Jos on, käytetään täsmälleen samaa funktiota, ei uutta.
-2. **Mikä on oikea malli?** Liikkeelle tallenne, otteelle ja esineelle valokuva oikeasta. Ilman mallia ei aloiteta.
+2. **Mikä on oikea malli?** Liikkeelle tallenne, otteelle ja esineelle valokuva oikeasta. Valolle ja varjolle tilanne piirretään auki: missä lamppu on, missä ihminen, mihin suuntaan hän kulkee ja mitä siitä seuraa (Niko 27.12.2026). Lopputulosta ei muotoilla. Ilman mallia ei aloiteta.
 3. **Mitä hän tekee ja miksi?** Yksi lause, jossa on järkeä myös ilman musiikkia. Avainta ei työnnetä lukkoon, jossa ei ole reikää; varjo ei kosketa.
 4. **Mikä koskettaa mitä?** Jalat, polvet, kädet, esine: jokainen kosketus lasketaan pinnasta, ei arvatusta luvusta.
 5. **Olenko varma, että tästä tulee hyvä?** Jos en ole, valitaan yksinkertaisempi: leikkaus, kauempi kuva tai pois.
@@ -26,7 +26,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Käsien nosto ilmaan | 5 | tallenne sellaisenaan: `tallennehaku.py nosto`, valinta tikku-ukosta, sitten `harju.tallenteesta` (ylävartalo tallenteesta, jalat kohtauksesta). Jos hyvää tallennetta ei löydy, käsiä ei nosteta |
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
-| Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
+| Isän varjo | 2 3 4 5 6 | **varjoa ei muotoilla, se lasketaan niin kuin se syntyy** (`kesa.IsanVarjo`): lamppu kaukana suoraan hänen takanaan, hän kävelee tallenteen mukaan ovea kohti. Silloin varjo tulee oviaukosta ensin isona ja pehmeänä, nousee ja terävöityy joka askeleella, ja kädet ovat kyljillä itsestään. Viisto valo jättää käden roikkumaan ("slerssi"), litistetty hahmo liukuu ("Slenderman"). Koko tulo piirretään ensin 0,1 s välein ilman Blenderiä. Varjo ei kurota, ei veny eikä kosketa |
 | Istuminen | 5 6 | tallenne 13_05 (portaat, etukumarassa), 14_31 (penkki), 82_05 (maassa) + `askel.istuva`. Vartalon kumarrus sovitetaan istuimen korkeuteen (`askel.oikaise`), ja kyynärvarret lepäävät polvilla mitatusta kohdasta (`askel.kasivarret_polvilla`). Kädet eivät makaa polvilla eivätkä mene niiden läpi. Tuki mitataan: `KUVA=1 mittaa.py` (TUKI-rivit) |
 | Seisominen rauhassa | 5 | tallenne 113_16 ja `.nollaa()`: CMU-tallenteissa polvet ovat seistessä 14–28 astetta koukussa, nollakohta on väärä. Haara-asento (77_02) jää muualle |
 | Pysähtyminen tallenteessa | 6 | aikaa saa venyttää vain kohdassa, jossa **molemmat jalat ovat maassa**: tarkista tallenteesta ennen käyttöä (91_10: 12,70–12,90 ja 15,25–16,35; ei 12,45–12,60). Paikallaan oleva jalka lasketaan tasaiseksi (`askel.Tallenne(haara=...)`), ja kengän korkeus mitataan: `TUKI=12 NOPEA=1 KUVA=1 mittaa.py` |
@@ -55,7 +55,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | 6 | 9:15 | p06, p07 | kävely vaivalloinen, kädet villapaidan läpi | tehty: harjutien kävely, kangas päällä |
 | 7 | 10:14 | p09b | isän jalkojen varjo välkkyy, mustia laatikoita; tulee kerran, seisoo ja lähtee | tehty: varjo 10:19–10:22, lautojen tärinä pois |
 | 8 | 11:13 | p14–p14k | istuessa kädet staattiset ja polvien läpi | tehty uudestaan 15.5x: kyynärvarret polvilla, ranteet löysästi ristissä; mitattu joka ruudulta oikeasta kehosta, 0 läpimenoa (ensimmäisessä korjauksessa kädet olivat 8 cm reisien sisällä) |
-| 9 | 11:36 | p14k | isän varjo alien, ojentaa kättä, alkaa ilmasta | tehty: tulee oviaukosta, lippalakki, kädet sivuilla |
+| 9 | 11:36 | p14k | isän varjo alien, ojentaa kättä, alkaa ilmasta | tehty kolmannen kerran 17.5x: ensin käsi roikkui irrallaan (17.2x), sitten hahmo liukui (17.4x). Nyt oikea lamppu hänen takanaan ja oikea kävely, ei lakkia eikä aseteltuja käsiä |
 | 10 | 11:43 | p14l–p14b | paluu: ei nousua; hän istuu, maailma vaihtuu, hän havahtuu | tehty: sama kuva kesällä ja talvella, hän istuu, säpsähtää (sama tallenne takaperin) ja katsoo ovelle; nousu jää leikkaukseen |
 | 11 | 11:58 | p14c | lumihiutale pisarassa pois, pisarat luonnollisiksi | tehty: kirkas pisara jääpuikon kärjessä |
 | 12 | 12:12 | k02 | huudon villapaita putki, hartiat miten sattuu | tehty: kangas päällä, molemmat kädet ylös tallenteesta 19_10 |
@@ -64,7 +64,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 **Koekuvista klo 15.2x:** 1) kädet menivät yhä reisien läpi, vaikka sanoin asennon olevan kunnossa → en ollut mitannut sitä; nyt mittaus on pakollinen · 2) kartassa oli järvi, aurinko ja päivä → "samannäköinen kuin ne aikaisemmat korkeuskäyrät, plus nuo tähdet" · 3) tie meni järveen → penger ja lähtö maalta · 4) "päivä kuluu kartalla" tarkoitti, että **aika kuluu**, ei että kuvassa on päivä: kun Nikon lauseen voi ymmärtää kahdella tavalla, valitaan se, joka muuttaa vähiten hyväksyttyä kuvaa.
 
 **Hyvää tässä katselussa:** käsien nosto auringossa · myrskyn nousu · koputukset ("oikeassa taimissa") ja ilmeet · siirtymä takaumaan · punainen silmä ("äärettömän hyvä") · tähdet kohokohdassa · lopun varjot · bussi · lopun kääntyminen.
-**Opit:** yhden ruudun vika ei näy kuvasarjasta → `elokuva/valke.py` ajetaan aina ennen kokoamista · `kangas=False` tekee neuleesta jäykän putken → lähikuvissa ja käsien noustessa kangas on päällä · tallennetta ei venytetä: neljän sekunnin istuminen puolessa minuutissa on patsas, tallenne soitetaan omassa vauhdissaan edestakaisin · kun Niko sanoo, ettei jokin näy kunnolla, se tehdään näkyväksi eikä jätetä pois.
+**Opit:** yhden ruudun vika ei näy kuvasarjasta → `elokuva/valke.py` ajetaan aina ennen kokoamista · `kangas=False` tekee neuleesta jäykän putken → lähikuvissa ja käsien noustessa kangas on päällä · tallennetta ei venytetä: neljän sekunnin istuminen puolessa minuutissa on patsas, tallenne soitetaan omassa vauhdissaan edestakaisin · kun Niko sanoo, ettei jokin näy kunnolla, se tehdään näkyväksi eikä jätetä pois · jokainen uusi otos katsotaan isona myös käsien kohdalta: taustan lumi osui p14b:ssä kämmeneen ja näytti valkoiselta esineeltä kädessä, eikä se erottunut pienestä kuvasta.
 
 ## Katselun 5 asiat (27.12.) ja niiden tila
 **Kaikki alla oleva on versiossa 3** (`runs/elokuva_v3/Kullervo_v3.mp4`, lähetetty 27.12. iltapäivällä): Niko katsoo, ja hänen sanansa siitä ovat katselu 6.

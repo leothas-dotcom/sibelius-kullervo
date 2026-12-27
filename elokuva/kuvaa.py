@@ -55,7 +55,9 @@ for n, t0, t1, fn in O.otokset():
         k = ulos / (n if osuudet is None else ""); k.mkdir(exist_ok=True)
         rak = time.time() - t
         if osuudet is None:
-            o.renderoi(k, koko, nayte, vali)
+            g, m = (int(x) for x in os.environ.get("OSA", "1/1").split("/"))       # OSA=2/3: otoksen keskimmäinen kolmannes, kun yksi otos jaetaan rinnakkaisille Blendereille
+            r = list(range(0, o.n, vali)); r = r[len(r) * (g - 1) // m:len(r) * g // m]
+            o.renderoi(k, koko, nayte, vali, r[0], r[-1] + 1)
         else:
             for q in ([float(x) for x in omat[n].split(':')] if n in omat else osuudet):
                 i = min(o.n - 1, int(q * o.n)); o.renderoi(ulos, koko, nayte, vain=[i]); pa = getattr(o, "paate", ".jpg"); (ulos / f"{i:05d}{pa}").replace(ulos / f"{n}_{round(q * 1000):03d}{pa}")
