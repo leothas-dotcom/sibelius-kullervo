@@ -43,6 +43,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
 
 ## Katselun 5 asiat (27.12.) ja niiden tila
+**Kaikki alla oleva on versiossa 3** (`runs/elokuva_v3/Kullervo_v3.mp4`, lähetetty 27.12. iltapäivällä): Niko katsoo, ja hänen sanansa siitä ovat katselu 6.
 Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **tekemättä**
 
 | # | Kohta | Asia | Tila |
@@ -57,7 +58,7 @@ Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **te
 | 8 | y08 | pöllön lähtö: katse ja ylävartalo ensin, ei töpöttelyä | tehty: lähtö tallenteesta, yksi askel |
 | 9 | y18 | polvistuminen: ei outoa askelta eikä terävää kyykkyä | tehty: vajoaminen tallenteen rytmissä |
 | 10 | y19, y19b | molemmat kädet ylös auringossa: ei kuin demonilla | tehty 27.12. klo 13.40: oikea tallenne 113_23, ylävartalo sellaisenaan ja ihmisen omassa vauhdissa (`harju.tallenteesta`) |
-| 11 | y20–y20b | vedenrenkaat täsmälleen pizzicatoihin | tehty datassa, liikkeessä katsomatta |
+| 11 | y20–y20b | vedenrenkaat täsmälleen pizzicatoihin | tehty: ajat mitatusta äänestä, katsottu valmiista kuvista |
 | 12 | v01 | kääntyminen pysäkillä | tehty: jalat paikallaan, katse seuraa bussia |
 | 13 | p03–p05 | ensin matka, ÄIJÖLÄ vasta lopussa: kartalla kuluu yö ja päivä → p04b bussin sisältä auringonlasku järven yllä, näyttö SEURAAVA ÄIJÖLÄ → perillä sininen hämärä, ei kylttejä | tehty |
 | 14 | p04 | kodin ikoni pois kartalta | tehty |
@@ -65,7 +66,7 @@ Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **te
 | 16 | p06–p07 | kävely kotiin metsäkohtauksen tavalla | tehty: metsän kävely |
 | 17 | p07c, k10b | avain: hän vain katsoo sitä, oikea ote | tehty: `kotipiha.avainkuva` (koestudio valokuvan mukaan), sama kuva ovella ja lopussa |
 | 18 | p08–p10 | käsien ja koputuksen tarkkuus | tehty: käsi nousee ihmisen vauhdilla, hän seisoo kauempana ovesta |
-| 19 | p10–p12 | lyönnit oveen orkesterin sykkeeseen | tehty datassa, liikkeessä katsomatta |
+| 19 | p10–p12 | lyönnit oveen orkesterin sykkeeseen | tehty: mitattu 1–2 ruudun päässä äänestä |
 | 20 | p13–p14 | takauma alkaa siitä, missä oboe ja viulu alkavat (`syke`) | tehty: alkaa ensimmäisestä näppäyksestä |
 | 21 | p14l | liian nopeat liikkeet siirtymässä nuoruuteen | tehty: kamera liikkuu, ei hän |
 | 22 | p14, p14k | kesän taustapuut rumat, ruoho hyvä: puut tehdään hyvin, niitä ei oteta pois | tehty: tuuheat koivut ja kuuset 35–60 m päässä, latvat kuvassa, auringon linja vapaana |
