@@ -18,6 +18,16 @@
 
 > (27.12. iltapäivä; "vaan mun mielipiteitä, ei tarvitse fiksatoitua (...) käytät omaa harkintaa (...) ja lähteitä") "lapsuusosassa tarvitsisi tuoda esiin (...) että se oli vähän traumaattinen (...) hän joutui orjaksi ja hän ei ollut tavallaan minkään arvoinen. Hän yritti osoittaa oman arvonsa sillä työllä (...) mutta silti hän ajoi sitten ne lehmät sinne susien syötäväksi" · "sukupolvien ylikantava trauma (...) sä annat omille lapsille (...) isän ja isän traumat" · "Kullervo on vähän niin kuin (...) Suomen (...) kansallissankari" · "1905-1917 (...) synkkiä aikoja. Ja sitten se näkyy (...) sen ajan taiteilijoiden töissä (...) nyt me tehdään tässä samaa" · "Suomi on pitkään valittu maailman onnellisemmaksi maaksi (...) mutta silti täällä on lapsia, jotka ei voi hyvin. Et mistä se sitten johtuu?" · "kohtaukset voi olla sen näköisiä kuin ne olisi niistä maalauksista (...) nuo liikekapturet on kyllä iso lisä (...) niitä ei pidä tehdä enää millään muulla tavalla" · "mä haluaisin nähdä vielä niitä naaman ilmeitä (...) surun ja ilon ja hämmästyksen (...) rotoskopialla" · "kuunteluopas on vähän vielä laiha (...) tässä tapahtuu satoja asioita" · "miten moderni katsoja sen ymmärtäisi (...) mä en tarkoita, että sille tulee kännykkä käteen (...) Mieti vähän pikkasen pidemmälle" · "miten moderni yhteiskunta tulkitsee Kullervon lapsuutta"
 
+## 2a. Suunta 27.12.2026 ilta (korvaa luvut 2, 4, 4c ja 4d)
+- **Oma, moderni tulkinta.** Taiteilijat ovat aina lukeneet Kullervoa oman aikansa kautta, ja niin tehdään nytkin, vaikka maalaustapa on Halosen ja Gallen-Kallelan. Runoista otetaan hahmon luonne, ei tapahtumia. Hänestä ei tehdä orjaa eikä kurjaa.
+- **Kysymys, johon osa vastaa:** miksi Kullervo on suomalaisuuden perikuva, ja millainen hän olisi lapsena nyt?
+- **Jokaisessa kohtauksessa tapahtuu jotain, mikä herättää tunteen ja mistä seuraa jotain hänelle.** Ohi kävelevä aikuinen ei herätä tunnetta, joten 4c hylättiin. Vene (4d) rakentui sen varaan ja on hyllyllä.
+- **Järjestys:** ensin kuunteluopas (mitä tässä kohdassa soi), siitä tapahtuma, vasta sitten kuvat.
+- **I osan aiheita ei käytetä uudestaan** (poro, pyörä, bussi, pöllö).
+- **Maisemat pidetään:** metsä, niitty ja talo ovat juuri oikeanlaiset. Niihin tarvitaan vain tapahtuma.
+
+**Voimassa oleva tarina, teema ja kohtaukset: `KASIKIRJOITUS.md`** (28.12.2026). Alla olevat luvut 2, 4, 4c ja 4d ovat vanhoja luonnoksia, joita ei käytetä.
+
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**
 
@@ -158,9 +168,9 @@ Hän kasvaa osan aikana: noin 8-vuotias → noin 12 → noin 16. Samaan rantaan 
 | 0:00 Kehto 1 | laulu, jonka sisällä on pieni hankaus | Ranta (4a). Joutsenperhe katsoo häntä, ja hän on onnellinen. Hän yrittää pitää ne luonaan ja karkottaa ne | hän jää yksin ja päättää tehdä jotain, minkä takia joku jäisi |
 | 0:53 Loitsu 1 | junnaava sävelmä kolmesti, basso askeltaa, korkea C syttyy kolme kertaa | **Kohtaus 2 "Ohi" (4c).** Hän kulkee yksin pimeän metsän läpi kotiin. Kolme kertaa hän kulkee kohdassa, johon ilta-aurinko pääsee; kolmannella valoa tulee enää nimeksi | on pimeää, ja siksi hän juoksee |
 | 1:16 Kehto 2 | laulu loistaa oktaavia ylempänä, 1:28 jää kaksi ääntä, 1:51 basso yksin | Hän on ulkona auringossa: niitty ja koti. Talolta tulee joku. Hän menee vastaan ja jää keskelle polkua. Miehen pitkä varjo koskettaa varpaita D-duurilla, peittää kasvot basson alla ja menee ohi | hymy vaihtuu uhmaan: ensi kerralla hän on niin iso, ettei ohi kävellä |
-| 1:54 Loitsu 2 | sama matalana, ylempi ääni vastaa; 2:11 lattia pettää; 2:22 juoksut ylös | Hän harppoo miehen pitkiä askelia heinikossa (matala ääni on miehen askel, ylempi hänen). 2:11 aurinko laskee, ja kaikki varjot katoavat. 2:22 hän juoksee kalliolle, sinne minne valo tulee ensin | hän haluaa olla yhtä suuri |
-| 2:33 Kehto 3 | laulu täydellä äänellä, 2:49 kovin hetki, 2:56 kaikki sammuu | Aurinko nousee, ja hänen oma varjonsa ulottuu niityn yli talolle asti, pidempänä kuin miehen | ovi pysyy kiinni, pilvi tulee eteen ja varjo katoaa |
-| 3:17–4:11 | kysyvä sointu; kiertävä sävelmä katkeaa; kaksi sointua ja tyhjää | Hän avaa suunsa ja sulkee sen. Aamulla hän seisoo rivissä kuluneiden työkalujen kanssa | hänet lähetetään pois metsälaitumelle |
+| 1:54 Loitsu 2 | sama matalana, ylempi ääni vastaa; 2:11 lattia pettää, basso keinuu; 2:22 juoksut ylös | **Kohtaus 3 "Vene" (4d).** Mies meni ohi, siksi hän lähtee järvelle. Talon vene on keulastaan hiekalla. Se keinahtaa hänen allaan, ja hän alkaa itse keinuttaa, joka juoksulla enemmän | ensimmäisen kerran koko iltana jokin vastaa hänelle |
+| 2:33 Kehto 3 | laulu täydellä äänellä, matala aalto velloo tahdin mittaisina kaarina; 2:49 kovin hetki; 2:56 kaikki sammuu | Vene irtoaa, ja koko järvi, aurinko ja koti keinuvat hänen ympärillään. Hän on onnellisempi kuin kertaakaan ja huitoo kotiin: katsokaa! Kukaan ei tule | hänen oma voimansa irrotti veneen, ja hän huomaa sen vasta, kun ranta on kaukana |
+| 2:57–4:11 | puhaltimet yksin; kiertävä sävelmä viidesti, viides katkeaa; kaksi sointua ja tyhjää | Kesäyö yhtenä otoksena: vene kääntyy hitaasti, ja hän kääntää päätään, jotta näkisi kodin, kunnes nukahtaa. Aamulla köli osuu vieraaseen rantaan | kukaan ei hakenut, siksi hän kävelee itse metsään |
 | 4:12 Paimen 1 | räjähdys valoon, vauhti, riemu 4:59 | Hän on nyt noin 12. Rangaistus onkin vapaus: metsä, vesi, juoksu. Heikoin vasikka jää jälkeen ja katsoo häntä, ja hän odottaa sitä | joku seuraa häntä omasta tahdostaan |
 | 5:28 | ratkaisematon sointu | Varjo metsän reunassa. Hänet haetaan takaisin | hänen on todistettava, että on jo mies |
 | 5:35 Kehto 4 | koko orkesteri lyö, voima kasvaa porras kerrallaan, 6:35 laulu iskujen keskellä | Kaski. Puut kaatuvat, savu, ja hän on valtava. Hetken hän on kaunis: valo savun läpi | hän tekee enemmän kuin kukaan pyysi |
@@ -190,6 +200,20 @@ Niko antoi vapaat kädet ("sä saat nyt tästä eteenpäin vetää tästä nyt i
 6. Basso liukuu puolisävelen alas (1:53,8): varjo siirtyy sivuun ja jatkaa matkaansa, aurinko palaa kasvoille, eikä hymyä enää ole. Matala loitsu alkaa hänen kasvoillaan.
 
 Miestä ei näytetä koskaan, kukaan ei ole pojalle ilkeä, eikä mikään kosketa. Tyyli vaihtuu samassa maailmassa: auringossa pehmeä Halonen, varjossa Gallen-Kallelan ääriviiva. Kantaa pitemmälle: 11:16 hän itse kulkee vasikan ohi samalla kävelyllä, ja 11:53 hän näkee oman varjonsa. Otokset ja mitat: `kohtaus2/otokset.py`.
+
+## 4d. Kohtaus 3 "Vene" (1:57–4:12), tekijän päätös 27.12.2026
+**Ydin:** basson keinu on veneen keinu. Kehtolaulussa on nyt kehto, ja hän keinuttaa sitä itse. Kolme ohjaajaa suunnitteli erikseen, viides kokosi ja kuudes yritti kumota; ajat, otokset, tallenteet ja kaikki löydetyt viat ovat tiedostossa `kohtaus3_suunnitelma.json`.
+
+1. (1:57) Poika seisoo polulla kasvot kovina, kääntyy järvelle päin ja kävelee heinän läpi rantaan. Siellä on talon vene, keula hiekalla ja airot rannalla.
+2. (2:11) Hän seisoo veneessä, ja se keinahtaa hänen allaan basson tahdissa. Hän jähmettyy, siirtää itse painoaan, ja vene vastaa.
+3. (2:22) Hän keinuttaa, joka juoksulla enemmän. Keula luistaa hiekalta, ja viimeisellä juoksulla vene irtoaa.
+4. (2:32,6) **Vau-hetki:** koko järvi, auringon tie, harju ja koti keinuvat hänen ympärillään, yksi kaari tahdissa.
+5. (2:38–2:48) Hymy, osan suurin, ja ensimmäinen vilkutus kotiin **samassa kuvassa, kasvot meihin päin**, jotta ele on ilo eikä hätämerkki. (2:49) Molemmat kädet: katsokaa! Kukaan ei tule. (2:56) Hän laskee katseensa: ranta on kaukana.
+6. (2:57) Aurinko sammuu puiden taakse, vene on pieni piste. (3:17–3:47) Kesäyö yhtenä otoksena: vene kääntyy, hän kääntää päätään kotiin päin, viidennellä kerralla sävelmä katkeaa ja hän on nukahtanut.
+7. (3:47) Usvassa näkyy vieras ranta. (4:00) Köli osuu pohjaan, hän katsoo taakseen, ja siellä on vain usvaa. Hän lähtee karjapolkua metsään. 4:12 räjähtää valo.
+
+**Tarkistajan korjaukset, jotka otetaan:** yksi tuuli koko kohtaukseen, niityltä järvelle (savu, heinä, vene) · rannalta katsottuna ei auringon kimallusta, se säästyy 2:32:een · otoksessa 2:49 horisontti on suorassa ja vene keinuu · lähikuvassa ei enää samaa haikeutta kolmatta kertaa · ei nojata kiinni olevaan oveen (I osan loppu) · täydessä hiljaisuudessa mikään ei liiku · vieraalla rannalla on karjapolku ja riukuaitaa, jotta 4:12 seuraa siitä.
+**Kokeillaan ensin:** keinuva maisema 2:29–2:39. Jos se tuntuu merisairaudelta eikä kehdolta, horisontti pysyy suorassa ja vene keinuu.
 
 ## 4b. Valo (mitattu maalauksista, `tutkimus/suomalaisuus_valo_teemat.md`)
 - **Halosen lumi:** valo kermaa `#e5ddd0`, varjo sinistä ja violettia `#939baf`, ei koskaan mustaa eikä puhtaan valkoista. Siniset varjot vain auringossa; pilvellä varjo on harmaa ja ero melkein katoaa.

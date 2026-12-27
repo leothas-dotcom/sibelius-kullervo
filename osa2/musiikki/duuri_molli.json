@@ -1,0 +1,3037 @@
+{
+"selitys": "Arvio äänestä, ei nuotista. duuri_osuus = kuinka suuren osan viidestä sekunnista duuri selittää paremmin kuin molli.",
+"viisi_sekuntia": [
+{
+"alku": 0,
+"duuri_osuus": 0.4,
+"voima_db": -44.9
+},
+{
+"alku": 5,
+"duuri_osuus": 0.8,
+"voima_db": -34.5
+},
+{
+"alku": 10,
+"duuri_osuus": 0.75,
+"voima_db": -33.6
+},
+{
+"alku": 15,
+"duuri_osuus": 0.95,
+"voima_db": -34.1
+},
+{
+"alku": 20,
+"duuri_osuus": 0.5,
+"voima_db": -31.4
+},
+{
+"alku": 25,
+"duuri_osuus": 0.75,
+"voima_db": -28.4
+},
+{
+"alku": 30,
+"duuri_osuus": 0.6,
+"voima_db": -29.6
+},
+{
+"alku": 35,
+"duuri_osuus": 0.55,
+"voima_db": -34.2
+},
+{
+"alku": 40,
+"duuri_osuus": 1.0,
+"voima_db": -33.2
+},
+{
+"alku": 45,
+"duuri_osuus": 0.6,
+"voima_db": -33.6
+},
+{
+"alku": 50,
+"duuri_osuus": 0.55,
+"voima_db": -37.4
+},
+{
+"alku": 55,
+"duuri_osuus": 0.2,
+"voima_db": -36.4
+},
+{
+"alku": 60,
+"duuri_osuus": 0.2,
+"voima_db": -34.0
+},
+{
+"alku": 65,
+"duuri_osuus": 0.3,
+"voima_db": -34.4
+},
+{
+"alku": 70,
+"duuri_osuus": 0.6,
+"voima_db": -31.9
+},
+{
+"alku": 75,
+"duuri_osuus": 0.25,
+"voima_db": -30.6
+},
+{
+"alku": 80,
+"duuri_osuus": 0.2,
+"voima_db": -30.2
+},
+{
+"alku": 85,
+"duuri_osuus": 0.1,
+"voima_db": -35.5
+},
+{
+"alku": 90,
+"duuri_osuus": 0.65,
+"voima_db": -40.0
+},
+{
+"alku": 95,
+"duuri_osuus": 0.4,
+"voima_db": -35.3
+},
+{
+"alku": 100,
+"duuri_osuus": 0.3,
+"voima_db": -40.3
+},
+{
+"alku": 105,
+"duuri_osuus": 0.45,
+"voima_db": -35.2
+},
+{
+"alku": 110,
+"duuri_osuus": 0.3,
+"voima_db": -34.3
+},
+{
+"alku": 115,
+"duuri_osuus": 0.1,
+"voima_db": -32.1
+},
+{
+"alku": 120,
+"duuri_osuus": 0.2,
+"voima_db": -30.9
+},
+{
+"alku": 125,
+"duuri_osuus": 0.1,
+"voima_db": -33.1
+},
+{
+"alku": 130,
+"duuri_osuus": 0.25,
+"voima_db": -40.5
+},
+{
+"alku": 135,
+"duuri_osuus": 0.4,
+"voima_db": -37.1
+},
+{
+"alku": 140,
+"duuri_osuus": 0.6,
+"voima_db": -36.4
+},
+{
+"alku": 145,
+"duuri_osuus": 0.9,
+"voima_db": -35.2
+},
+{
+"alku": 150,
+"duuri_osuus": 0.7,
+"voima_db": -27.1
+},
+{
+"alku": 155,
+"duuri_osuus": 0.8,
+"voima_db": -25.8
+},
+{
+"alku": 160,
+"duuri_osuus": 0.8,
+"voima_db": -28.2
+},
+{
+"alku": 165,
+"duuri_osuus": 0.9,
+"voima_db": -27.3
+},
+{
+"alku": 170,
+"duuri_osuus": 0.55,
+"voima_db": -27.5
+},
+{
+"alku": 175,
+"duuri_osuus": 0.65,
+"voima_db": -36.8
+},
+{
+"alku": 180,
+"duuri_osuus": 0.35,
+"voima_db": -42.9
+},
+{
+"alku": 185,
+"duuri_osuus": 0.95,
+"voima_db": -43.1
+},
+{
+"alku": 190,
+"duuri_osuus": 0.5,
+"voima_db": -42.5
+},
+{
+"alku": 195,
+"duuri_osuus": 0.0,
+"voima_db": -42.0
+},
+{
+"alku": 200,
+"duuri_osuus": 0.4,
+"voima_db": -45.6
+},
+{
+"alku": 205,
+"duuri_osuus": 1.0,
+"voima_db": -41.9
+},
+{
+"alku": 210,
+"duuri_osuus": 1.0,
+"voima_db": -42.9
+},
+{
+"alku": 215,
+"duuri_osuus": 1.0,
+"voima_db": -43.5
+},
+{
+"alku": 220,
+"duuri_osuus": 1.0,
+"voima_db": -40.4
+},
+{
+"alku": 225,
+"duuri_osuus": 0.4,
+"voima_db": -44.8
+},
+{
+"alku": 230,
+"duuri_osuus": 0.25,
+"voima_db": -47.2
+},
+{
+"alku": 235,
+"duuri_osuus": 0.9,
+"voima_db": -44.2
+},
+{
+"alku": 240,
+"duuri_osuus": 0.0,
+"voima_db": -42.7
+},
+{
+"alku": 245,
+"duuri_osuus": 0.5,
+"voima_db": -46.7
+},
+{
+"alku": 250,
+"duuri_osuus": 0.75,
+"voima_db": -41.9
+},
+{
+"alku": 255,
+"duuri_osuus": 0.55,
+"voima_db": -38.0
+},
+{
+"alku": 260,
+"duuri_osuus": 0.85,
+"voima_db": -36.2
+},
+{
+"alku": 265,
+"duuri_osuus": 0.95,
+"voima_db": -36.7
+},
+{
+"alku": 270,
+"duuri_osuus": 1.0,
+"voima_db": -38.0
+},
+{
+"alku": 275,
+"duuri_osuus": 0.95,
+"voima_db": -38.2
+},
+{
+"alku": 280,
+"duuri_osuus": 0.8,
+"voima_db": -38.1
+},
+{
+"alku": 285,
+"duuri_osuus": 1.0,
+"voima_db": -38.4
+},
+{
+"alku": 290,
+"duuri_osuus": 1.0,
+"voima_db": -35.2
+},
+{
+"alku": 295,
+"duuri_osuus": 0.5,
+"voima_db": -32.4
+},
+{
+"alku": 300,
+"duuri_osuus": 0.45,
+"voima_db": -35.8
+},
+{
+"alku": 305,
+"duuri_osuus": 0.55,
+"voima_db": -36.1
+},
+{
+"alku": 310,
+"duuri_osuus": 0.8,
+"voima_db": -36.6
+},
+{
+"alku": 315,
+"duuri_osuus": 0.6,
+"voima_db": -36.8
+},
+{
+"alku": 320,
+"duuri_osuus": 0.6,
+"voima_db": -39.5
+},
+{
+"alku": 325,
+"duuri_osuus": 0.3,
+"voima_db": -44.4
+},
+{
+"alku": 330,
+"duuri_osuus": 0.7,
+"voima_db": -41.5
+},
+{
+"alku": 335,
+"duuri_osuus": 1.0,
+"voima_db": -22.5
+},
+{
+"alku": 340,
+"duuri_osuus": 0.35,
+"voima_db": -23.7
+},
+{
+"alku": 345,
+"duuri_osuus": 1.0,
+"voima_db": -24.4
+},
+{
+"alku": 350,
+"duuri_osuus": 0.6,
+"voima_db": -25.1
+},
+{
+"alku": 355,
+"duuri_osuus": 0.6,
+"voima_db": -22.2
+},
+{
+"alku": 360,
+"duuri_osuus": 0.55,
+"voima_db": -21.0
+},
+{
+"alku": 365,
+"duuri_osuus": 0.4,
+"voima_db": -20.0
+},
+{
+"alku": 370,
+"duuri_osuus": 0.55,
+"voima_db": -19.8
+},
+{
+"alku": 375,
+"duuri_osuus": 0.7,
+"voima_db": -18.7
+},
+{
+"alku": 380,
+"duuri_osuus": 0.85,
+"voima_db": -15.5
+},
+{
+"alku": 385,
+"duuri_osuus": 0.4,
+"voima_db": -15.4
+},
+{
+"alku": 390,
+"duuri_osuus": 0.95,
+"voima_db": -15.2
+},
+{
+"alku": 395,
+"duuri_osuus": 0.65,
+"voima_db": -16.3
+},
+{
+"alku": 400,
+"duuri_osuus": 1.0,
+"voima_db": -14.7
+},
+{
+"alku": 405,
+"duuri_osuus": 0.15,
+"voima_db": -22.2
+},
+{
+"alku": 410,
+"duuri_osuus": 0.45,
+"voima_db": -29.4
+},
+{
+"alku": 415,
+"duuri_osuus": 0.35,
+"voima_db": -34.5
+},
+{
+"alku": 420,
+"duuri_osuus": 0.55,
+"voima_db": -41.1
+},
+{
+"alku": 425,
+"duuri_osuus": 0.8,
+"voima_db": -39.7
+},
+{
+"alku": 430,
+"duuri_osuus": 0.7,
+"voima_db": -42.8
+},
+{
+"alku": 435,
+"duuri_osuus": 0.75,
+"voima_db": -42.2
+},
+{
+"alku": 440,
+"duuri_osuus": 0.5,
+"voima_db": -37.7
+},
+{
+"alku": 445,
+"duuri_osuus": 0.9,
+"voima_db": -37.2
+},
+{
+"alku": 450,
+"duuri_osuus": 0.75,
+"voima_db": -37.7
+},
+{
+"alku": 455,
+"duuri_osuus": 0.7,
+"voima_db": -36.8
+},
+{
+"alku": 460,
+"duuri_osuus": 0.7,
+"voima_db": -37.7
+},
+{
+"alku": 465,
+"duuri_osuus": 0.6,
+"voima_db": -35.0
+},
+{
+"alku": 470,
+"duuri_osuus": 0.55,
+"voima_db": -35.3
+},
+{
+"alku": 475,
+"duuri_osuus": 0.5,
+"voima_db": -35.5
+},
+{
+"alku": 480,
+"duuri_osuus": 0.35,
+"voima_db": -33.3
+},
+{
+"alku": 485,
+"duuri_osuus": 0.85,
+"voima_db": -25.5
+},
+{
+"alku": 490,
+"duuri_osuus": 0.75,
+"voima_db": -23.2
+},
+{
+"alku": 495,
+"duuri_osuus": 0.4,
+"voima_db": -23.6
+},
+{
+"alku": 500,
+"duuri_osuus": 0.65,
+"voima_db": -22.4
+},
+{
+"alku": 505,
+"duuri_osuus": 0.05,
+"voima_db": -23.7
+},
+{
+"alku": 510,
+"duuri_osuus": 0.2,
+"voima_db": -21.8
+},
+{
+"alku": 515,
+"duuri_osuus": 0.75,
+"voima_db": -17.7
+},
+{
+"alku": 520,
+"duuri_osuus": 0.45,
+"voima_db": -20.8
+},
+{
+"alku": 525,
+"duuri_osuus": 0.4,
+"voima_db": -38.7
+},
+{
+"alku": 530,
+"duuri_osuus": 0.9,
+"voima_db": -35.7
+},
+{
+"alku": 535,
+"duuri_osuus": 0.9,
+"voima_db": -36.1
+},
+{
+"alku": 540,
+"duuri_osuus": 0.95,
+"voima_db": -39.4
+},
+{
+"alku": 545,
+"duuri_osuus": 0.5,
+"voima_db": -36.7
+},
+{
+"alku": 550,
+"duuri_osuus": 0.4,
+"voima_db": -37.1
+},
+{
+"alku": 555,
+"duuri_osuus": 0.95,
+"voima_db": -36.3
+},
+{
+"alku": 560,
+"duuri_osuus": 1.0,
+"voima_db": -39.3
+},
+{
+"alku": 565,
+"duuri_osuus": 1.0,
+"voima_db": -38.6
+},
+{
+"alku": 570,
+"duuri_osuus": 1.0,
+"voima_db": -39.3
+},
+{
+"alku": 575,
+"duuri_osuus": 1.0,
+"voima_db": -38.3
+},
+{
+"alku": 580,
+"duuri_osuus": 0.7,
+"voima_db": -34.8
+},
+{
+"alku": 585,
+"duuri_osuus": 0.55,
+"voima_db": -33.0
+},
+{
+"alku": 590,
+"duuri_osuus": 0.2,
+"voima_db": -33.4
+},
+{
+"alku": 595,
+"duuri_osuus": 0.65,
+"voima_db": -38.4
+},
+{
+"alku": 600,
+"duuri_osuus": 0.5,
+"voima_db": -32.1
+},
+{
+"alku": 605,
+"duuri_osuus": 0.65,
+"voima_db": -34.7
+},
+{
+"alku": 610,
+"duuri_osuus": 0.5,
+"voima_db": -38.8
+},
+{
+"alku": 615,
+"duuri_osuus": 0.95,
+"voima_db": -31.1
+},
+{
+"alku": 620,
+"duuri_osuus": 0.85,
+"voima_db": -28.8
+},
+{
+"alku": 625,
+"duuri_osuus": 0.95,
+"voima_db": -29.4
+},
+{
+"alku": 630,
+"duuri_osuus": 0.8,
+"voima_db": -28.5
+},
+{
+"alku": 635,
+"duuri_osuus": 0.9,
+"voima_db": -32.1
+},
+{
+"alku": 640,
+"duuri_osuus": 0.6,
+"voima_db": -27.7
+},
+{
+"alku": 645,
+"duuri_osuus": 0.2,
+"voima_db": -26.6
+},
+{
+"alku": 650,
+"duuri_osuus": 0.1,
+"voima_db": -24.5
+},
+{
+"alku": 655,
+"duuri_osuus": 0.1,
+"voima_db": -21.5
+},
+{
+"alku": 660,
+"duuri_osuus": 0.1,
+"voima_db": -16.9
+},
+{
+"alku": 665,
+"duuri_osuus": 0.1,
+"voima_db": -16.3
+},
+{
+"alku": 670,
+"duuri_osuus": 0.05,
+"voima_db": -25.7
+},
+{
+"alku": 675,
+"duuri_osuus": 0.15,
+"voima_db": -23.2
+},
+{
+"alku": 680,
+"duuri_osuus": 0.55,
+"voima_db": -17.0
+},
+{
+"alku": 685,
+"duuri_osuus": 0.35,
+"voima_db": -17.3
+},
+{
+"alku": 690,
+"duuri_osuus": 0.0,
+"voima_db": -19.0
+},
+{
+"alku": 695,
+"duuri_osuus": 0.85,
+"voima_db": -24.7
+},
+{
+"alku": 700,
+"duuri_osuus": 0.7,
+"voima_db": -20.9
+},
+{
+"alku": 705,
+"duuri_osuus": 1.0,
+"voima_db": -39.1
+},
+{
+"alku": 710,
+"duuri_osuus": 0.6,
+"voima_db": -24.9
+},
+{
+"alku": 715,
+"duuri_osuus": 1.0,
+"voima_db": -39.8
+},
+{
+"alku": 720,
+"duuri_osuus": 0.7,
+"voima_db": -43.0
+},
+{
+"alku": 725,
+"duuri_osuus": 0.7,
+"voima_db": -38.9
+},
+{
+"alku": 730,
+"duuri_osuus": 0.3,
+"voima_db": -37.5
+},
+{
+"alku": 735,
+"duuri_osuus": 0.75,
+"voima_db": -36.1
+},
+{
+"alku": 740,
+"duuri_osuus": 0.55,
+"voima_db": -34.5
+},
+{
+"alku": 745,
+"duuri_osuus": 0.75,
+"voima_db": -31.1
+},
+{
+"alku": 750,
+"duuri_osuus": 0.75,
+"voima_db": -31.9
+},
+{
+"alku": 755,
+"duuri_osuus": 0.2,
+"voima_db": -36.2
+},
+{
+"alku": 760,
+"duuri_osuus": 0.3,
+"voima_db": -39.2
+},
+{
+"alku": 765,
+"duuri_osuus": 0.75,
+"voima_db": -35.6
+},
+{
+"alku": 770,
+"duuri_osuus": 0.65,
+"voima_db": -37.4
+},
+{
+"alku": 775,
+"duuri_osuus": 0.4,
+"voima_db": -39.8
+},
+{
+"alku": 780,
+"duuri_osuus": 0.45,
+"voima_db": -41.3
+},
+{
+"alku": 785,
+"duuri_osuus": 0.75,
+"voima_db": -40.0
+},
+{
+"alku": 790,
+"duuri_osuus": 0.85,
+"voima_db": -41.2
+},
+{
+"alku": 795,
+"duuri_osuus": 0.75,
+"voima_db": -40.6
+},
+{
+"alku": 800,
+"duuri_osuus": 0.85,
+"voima_db": -38.0
+},
+{
+"alku": 805,
+"duuri_osuus": 0.65,
+"voima_db": -40.5
+},
+{
+"alku": 810,
+"duuri_osuus": 0.4,
+"voima_db": -43.9
+},
+{
+"alku": 815,
+"duuri_osuus": 0.0,
+"voima_db": -45.8
+},
+{
+"alku": 820,
+"duuri_osuus": 0.2,
+"voima_db": -44.7
+},
+{
+"alku": 825,
+"duuri_osuus": 0.0,
+"voima_db": -45.5
+},
+{
+"alku": 830,
+"duuri_osuus": 0.0,
+"voima_db": -46.1
+},
+{
+"alku": 835,
+"duuri_osuus": 0.0,
+"voima_db": -57.3
+}
+],
+"soinnut": [
+{
+"alku": 0.0,
+"loppu": 1.75,
+"sointu": "E-molli",
+"varmuus": 0.13
+},
+{
+"alku": 1.75,
+"loppu": 3.0,
+"sointu": "H-molli",
+"varmuus": 0.05
+},
+{
+"alku": 3.0,
+"loppu": 9.0,
+"sointu": "H-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 9.0,
+"loppu": 10.5,
+"sointu": "H-molli",
+"varmuus": 0.34
+},
+{
+"alku": 10.5,
+"loppu": 11.25,
+"sointu": "D-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 11.25,
+"loppu": 12.0,
+"sointu": "H-molli",
+"varmuus": 0.2
+},
+{
+"alku": 12.0,
+"loppu": 17.5,
+"sointu": "H-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 17.75,
+"loppu": 20.25,
+"sointu": "H-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 20.25,
+"loppu": 21.5,
+"sointu": "E-duuri",
+"varmuus": 0.75
+},
+{
+"alku": 21.5,
+"loppu": 24.0,
+"sointu": "H-molli",
+"varmuus": 0.16
+},
+{
+"alku": 24.0,
+"loppu": 27.25,
+"sointu": "H-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 27.25,
+"loppu": 28.5,
+"sointu": "E-molli",
+"varmuus": 0.13
+},
+{
+"alku": 28.5,
+"loppu": 30.75,
+"sointu": "H-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 30.75,
+"loppu": 31.75,
+"sointu": "H-molli",
+"varmuus": 0.03
+},
+{
+"alku": 31.75,
+"loppu": 32.75,
+"sointu": "E-molli",
+"varmuus": 0.2
+},
+{
+"alku": 32.75,
+"loppu": 36.5,
+"sointu": "G-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 36.5,
+"loppu": 38.75,
+"sointu": "H-molli",
+"varmuus": 0.31
+},
+{
+"alku": 38.75,
+"loppu": 44.0,
+"sointu": "H-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 44.0,
+"loppu": 45.5,
+"sointu": "E-duuri",
+"varmuus": 0.57
+},
+{
+"alku": 45.5,
+"loppu": 47.5,
+"sointu": "H-molli",
+"varmuus": 0.3
+},
+{
+"alku": 47.5,
+"loppu": 49.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 49.75,
+"loppu": 51.25,
+"sointu": "H-duuri",
+"varmuus": 0.01
+},
+{
+"alku": 52.25,
+"loppu": 53.25,
+"sointu": "H-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 53.25,
+"loppu": 56.5,
+"sointu": "A-molli",
+"varmuus": 0.29
+},
+{
+"alku": 56.75,
+"loppu": 58.25,
+"sointu": "A-molli",
+"varmuus": 0.13
+},
+{
+"alku": 59.0,
+"loppu": 63.25,
+"sointu": "A-molli",
+"varmuus": 0.15
+},
+{
+"alku": 63.25,
+"loppu": 64.25,
+"sointu": "F-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 64.25,
+"loppu": 65.25,
+"sointu": "A-molli",
+"varmuus": 0.22
+},
+{
+"alku": 65.25,
+"loppu": 66.25,
+"sointu": "D-molli",
+"varmuus": 0.07
+},
+{
+"alku": 66.25,
+"loppu": 67.0,
+"sointu": "H-molli",
+"varmuus": 0.04
+},
+{
+"alku": 67.0,
+"loppu": 67.75,
+"sointu": "G-duuri",
+"varmuus": 0.14
+},
+{
+"alku": 67.75,
+"loppu": 68.75,
+"sointu": "A-molli",
+"varmuus": 0.18
+},
+{
+"alku": 70.0,
+"loppu": 71.0,
+"sointu": "A-molli",
+"varmuus": 0.09
+},
+{
+"alku": 71.0,
+"loppu": 72.0,
+"sointu": "A-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 72.0,
+"loppu": 73.0,
+"sointu": "D-molli",
+"varmuus": 0.04
+},
+{
+"alku": 73.0,
+"loppu": 73.75,
+"sointu": "C-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 74.0,
+"loppu": 75.25,
+"sointu": "D-duuri",
+"varmuus": 0.05
+},
+{
+"alku": 75.25,
+"loppu": 76.75,
+"sointu": "A-molli",
+"varmuus": 0.24
+},
+{
+"alku": 76.75,
+"loppu": 77.75,
+"sointu": "H-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 77.75,
+"loppu": 78.75,
+"sointu": "E-molli",
+"varmuus": 0.11
+},
+{
+"alku": 78.75,
+"loppu": 80.0,
+"sointu": "Fis-molli",
+"varmuus": 0.35
+},
+{
+"alku": 80.25,
+"loppu": 81.25,
+"sointu": "G-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 81.25,
+"loppu": 86.25,
+"sointu": "E-molli",
+"varmuus": 0.29
+},
+{
+"alku": 86.5,
+"loppu": 88.25,
+"sointu": "Fis-molli",
+"varmuus": 0.19
+},
+{
+"alku": 88.5,
+"loppu": 89.75,
+"sointu": "Fis-molli",
+"varmuus": 0.11
+},
+{
+"alku": 89.75,
+"loppu": 90.75,
+"sointu": "H-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 90.75,
+"loppu": 92.5,
+"sointu": "Fis-molli",
+"varmuus": 0.35
+},
+{
+"alku": 92.5,
+"loppu": 93.75,
+"sointu": "H-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 93.75,
+"loppu": 95.25,
+"sointu": "E-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 95.25,
+"loppu": 98.0,
+"sointu": "H-molli",
+"varmuus": 0.46
+},
+{
+"alku": 98.0,
+"loppu": 99.75,
+"sointu": "H-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 100.25,
+"loppu": 103.0,
+"sointu": "E-molli",
+"varmuus": 0.41
+},
+{
+"alku": 103.0,
+"loppu": 104.5,
+"sointu": "A-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 104.5,
+"loppu": 105.25,
+"sointu": "E-molli",
+"varmuus": 0.31
+},
+{
+"alku": 105.25,
+"loppu": 106.5,
+"sointu": "D-duuri",
+"varmuus": 0.48
+},
+{
+"alku": 106.5,
+"loppu": 109.0,
+"sointu": "A-molli",
+"varmuus": 0.39
+},
+{
+"alku": 109.0,
+"loppu": 110.5,
+"sointu": "E-duuri",
+"varmuus": 0.27
+},
+{
+"alku": 111.0,
+"loppu": 112.75,
+"sointu": "A-molli",
+"varmuus": 0.26
+},
+{
+"alku": 113.5,
+"loppu": 118.25,
+"sointu": "G-molli",
+"varmuus": 0.34
+},
+{
+"alku": 118.75,
+"loppu": 123.5,
+"sointu": "G-molli",
+"varmuus": 0.3
+},
+{
+"alku": 123.5,
+"loppu": 124.5,
+"sointu": "Dis-duuri",
+"varmuus": 0.05
+},
+{
+"alku": 124.5,
+"loppu": 126.5,
+"sointu": "G-molli",
+"varmuus": 0.24
+},
+{
+"alku": 127.0,
+"loppu": 128.75,
+"sointu": "G-molli",
+"varmuus": 0.29
+},
+{
+"alku": 128.75,
+"loppu": 129.75,
+"sointu": "C-molli",
+"varmuus": 0.2
+},
+{
+"alku": 129.75,
+"loppu": 132.0,
+"sointu": "G-molli",
+"varmuus": 0.29
+},
+{
+"alku": 132.0,
+"loppu": 133.25,
+"sointu": "C-duuri",
+"varmuus": 0.05
+},
+{
+"alku": 133.25,
+"loppu": 135.75,
+"sointu": "G-molli",
+"varmuus": 0.4
+},
+{
+"alku": 136.25,
+"loppu": 137.25,
+"sointu": "C-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 137.25,
+"loppu": 138.0,
+"sointu": "D-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 138.25,
+"loppu": 142.0,
+"sointu": "A-molli",
+"varmuus": 0.22
+},
+{
+"alku": 142.5,
+"loppu": 144.0,
+"sointu": "D-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 144.5,
+"loppu": 145.25,
+"sointu": "A-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 145.25,
+"loppu": 147.75,
+"sointu": "D-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 147.75,
+"loppu": 149.0,
+"sointu": "A-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 150.0,
+"loppu": 151.75,
+"sointu": "D-duuri",
+"varmuus": 0.32
+},
+{
+"alku": 151.75,
+"loppu": 152.75,
+"sointu": "H-molli",
+"varmuus": 0.32
+},
+{
+"alku": 152.75,
+"loppu": 154.5,
+"sointu": "Cis-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 155.0,
+"loppu": 157.75,
+"sointu": "A-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 157.75,
+"loppu": 158.75,
+"sointu": "Fis-molli",
+"varmuus": 0.11
+},
+{
+"alku": 158.75,
+"loppu": 162.0,
+"sointu": "A-duuri",
+"varmuus": 0.27
+},
+{
+"alku": 162.0,
+"loppu": 163.25,
+"sointu": "E-duuri",
+"varmuus": 0.1
+},
+{
+"alku": 163.25,
+"loppu": 164.25,
+"sointu": "Cis-molli",
+"varmuus": 0.19
+},
+{
+"alku": 164.25,
+"loppu": 169.5,
+"sointu": "Cis-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 169.5,
+"loppu": 172.25,
+"sointu": "Cis-molli",
+"varmuus": 0.36
+},
+{
+"alku": 172.25,
+"loppu": 177.0,
+"sointu": "Cis-duuri",
+"varmuus": 0.41
+},
+{
+"alku": 177.0,
+"loppu": 178.25,
+"sointu": "Fis-molli",
+"varmuus": 0.58
+},
+{
+"alku": 178.25,
+"loppu": 179.5,
+"sointu": "Cis-duuri",
+"varmuus": 0.05
+},
+{
+"alku": 180.0,
+"loppu": 181.75,
+"sointu": "H-molli",
+"varmuus": 0.02
+},
+{
+"alku": 181.75,
+"loppu": 182.5,
+"sointu": "G-duuri",
+"varmuus": 0.02
+},
+{
+"alku": 182.5,
+"loppu": 184.0,
+"sointu": "H-molli",
+"varmuus": 0.23
+},
+{
+"alku": 184.0,
+"loppu": 189.75,
+"sointu": "H-duuri",
+"varmuus": 0.07
+},
+{
+"alku": 189.75,
+"loppu": 191.25,
+"sointu": "H-molli",
+"varmuus": 0.21
+},
+{
+"alku": 191.5,
+"loppu": 194.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 194.0,
+"loppu": 200.0,
+"sointu": "Cis-molli",
+"varmuus": 0.18
+},
+{
+"alku": 200.0,
+"loppu": 202.75,
+"sointu": "E-molli",
+"varmuus": 0.03
+},
+{
+"alku": 203.0,
+"loppu": 205.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.4
+},
+{
+"alku": 205.25,
+"loppu": 206.25,
+"sointu": "D-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 206.25,
+"loppu": 211.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.37
+},
+{
+"alku": 212.0,
+"loppu": 217.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.35
+},
+{
+"alku": 217.0,
+"loppu": 218.25,
+"sointu": "D-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 218.25,
+"loppu": 223.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 223.75,
+"loppu": 227.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 227.5,
+"loppu": 233.75,
+"sointu": "E-molli",
+"varmuus": 0.5
+},
+{
+"alku": 233.75,
+"loppu": 236.75,
+"sointu": "H-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 237.0,
+"loppu": 239.75,
+"sointu": "A-duuri",
+"varmuus": 0.68
+},
+{
+"alku": 239.75,
+"loppu": 245.25,
+"sointu": "E-molli",
+"varmuus": 0.14
+},
+{
+"alku": 245.25,
+"loppu": 247.0,
+"sointu": "D-molli",
+"varmuus": 0.06
+},
+{
+"alku": 247.0,
+"loppu": 249.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 249.5,
+"loppu": 251.25,
+"sointu": "D-molli",
+"varmuus": 0.03
+},
+{
+"alku": 251.25,
+"loppu": 255.25,
+"sointu": "Ais-duuri",
+"varmuus": 0.51
+},
+{
+"alku": 255.25,
+"loppu": 256.75,
+"sointu": "F-molli",
+"varmuus": 0.06
+},
+{
+"alku": 256.75,
+"loppu": 257.5,
+"sointu": "D-molli",
+"varmuus": 0.02
+},
+{
+"alku": 257.5,
+"loppu": 260.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.35
+},
+{
+"alku": 260.5,
+"loppu": 261.25,
+"sointu": "F-molli",
+"varmuus": 0.09
+},
+{
+"alku": 261.25,
+"loppu": 267.25,
+"sointu": "Ais-duuri",
+"varmuus": 0.29
+},
+{
+"alku": 267.5,
+"loppu": 276.25,
+"sointu": "G-duuri",
+"varmuus": 0.43
+},
+{
+"alku": 276.5,
+"loppu": 282.75,
+"sointu": "Ais-duuri",
+"varmuus": 0.43
+},
+{
+"alku": 282.75,
+"loppu": 283.75,
+"sointu": "Dis-molli",
+"varmuus": 0.36
+},
+{
+"alku": 283.75,
+"loppu": 285.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.69
+},
+{
+"alku": 285.5,
+"loppu": 294.25,
+"sointu": "Dis-duuri",
+"varmuus": 0.27
+},
+{
+"alku": 294.25,
+"loppu": 297.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.14
+},
+{
+"alku": 297.5,
+"loppu": 302.0,
+"sointu": "F-molli",
+"varmuus": 0.25
+},
+{
+"alku": 302.25,
+"loppu": 303.0,
+"sointu": "F-molli",
+"varmuus": 0.08
+},
+{
+"alku": 303.0,
+"loppu": 305.75,
+"sointu": "Ais-duuri",
+"varmuus": 0.22
+},
+{
+"alku": 305.75,
+"loppu": 308.0,
+"sointu": "F-molli",
+"varmuus": 0.14
+},
+{
+"alku": 308.0,
+"loppu": 310.75,
+"sointu": "Ais-duuri",
+"varmuus": 0.23
+},
+{
+"alku": 310.75,
+"loppu": 311.75,
+"sointu": "Dis-molli",
+"varmuus": 0.26
+},
+{
+"alku": 311.75,
+"loppu": 315.75,
+"sointu": "Ais-duuri",
+"varmuus": 0.36
+},
+{
+"alku": 315.75,
+"loppu": 317.75,
+"sointu": "Gis-molli",
+"varmuus": 0.21
+},
+{
+"alku": 318.0,
+"loppu": 320.75,
+"sointu": "Ais-duuri",
+"varmuus": 0.6
+},
+{
+"alku": 321.0,
+"loppu": 322.5,
+"sointu": "Cis-molli",
+"varmuus": 0.2
+},
+{
+"alku": 322.5,
+"loppu": 324.5,
+"sointu": "Gis-duuri",
+"varmuus": 0.22
+},
+{
+"alku": 324.5,
+"loppu": 328.5,
+"sointu": "G-molli",
+"varmuus": 0.06
+},
+{
+"alku": 328.5,
+"loppu": 332.5,
+"sointu": "G-duuri",
+"varmuus": 0.0
+},
+{
+"alku": 332.5,
+"loppu": 334.0,
+"sointu": "G-molli",
+"varmuus": 0.0
+},
+{
+"alku": 334.0,
+"loppu": 335.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 335.5,
+"loppu": 337.25,
+"sointu": "E-duuri",
+"varmuus": 0.37
+},
+{
+"alku": 337.25,
+"loppu": 338.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 338.25,
+"loppu": 340.75,
+"sointu": "E-duuri",
+"varmuus": 0.34
+},
+{
+"alku": 340.75,
+"loppu": 343.5,
+"sointu": "H-molli",
+"varmuus": 0.25
+},
+{
+"alku": 344.0,
+"loppu": 346.75,
+"sointu": "H-duuri",
+"varmuus": 0.25
+},
+{
+"alku": 346.75,
+"loppu": 348.5,
+"sointu": "E-duuri",
+"varmuus": 0.32
+},
+{
+"alku": 348.5,
+"loppu": 349.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.2
+},
+{
+"alku": 349.5,
+"loppu": 353.0,
+"sointu": "E-duuri",
+"varmuus": 0.22
+},
+{
+"alku": 353.25,
+"loppu": 355.25,
+"sointu": "H-molli",
+"varmuus": 0.27
+},
+{
+"alku": 355.25,
+"loppu": 357.5,
+"sointu": "H-duuri",
+"varmuus": 0.38
+},
+{
+"alku": 357.5,
+"loppu": 359.25,
+"sointu": "H-molli",
+"varmuus": 0.1
+},
+{
+"alku": 359.25,
+"loppu": 360.75,
+"sointu": "D-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 360.75,
+"loppu": 362.25,
+"sointu": "Fis-molli",
+"varmuus": 0.07
+},
+{
+"alku": 362.75,
+"loppu": 363.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.04
+},
+{
+"alku": 365.25,
+"loppu": 366.75,
+"sointu": "Fis-molli",
+"varmuus": 0.11
+},
+{
+"alku": 367.25,
+"loppu": 368.0,
+"sointu": "H-molli",
+"varmuus": 0.16
+},
+{
+"alku": 368.0,
+"loppu": 369.5,
+"sointu": "D-duuri",
+"varmuus": 0.2
+},
+{
+"alku": 369.75,
+"loppu": 372.75,
+"sointu": "D-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 372.75,
+"loppu": 375.5,
+"sointu": "H-molli",
+"varmuus": 0.33
+},
+{
+"alku": 375.75,
+"loppu": 378.0,
+"sointu": "A-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 378.5,
+"loppu": 379.5,
+"sointu": "Cis-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 380.0,
+"loppu": 381.25,
+"sointu": "A-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 381.5,
+"loppu": 382.25,
+"sointu": "Cis-duuri",
+"varmuus": 0.1
+},
+{
+"alku": 382.25,
+"loppu": 383.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 384.25,
+"loppu": 385.0,
+"sointu": "A-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 385.5,
+"loppu": 386.25,
+"sointu": "H-duuri",
+"varmuus": 0.27
+},
+{
+"alku": 386.75,
+"loppu": 388.0,
+"sointu": "A-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 388.0,
+"loppu": 389.75,
+"sointu": "Fis-molli",
+"varmuus": 0.31
+},
+{
+"alku": 390.0,
+"loppu": 394.75,
+"sointu": "H-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 394.75,
+"loppu": 396.0,
+"sointu": "Fis-molli",
+"varmuus": 0.41
+},
+{
+"alku": 396.5,
+"loppu": 397.25,
+"sointu": "E-duuri",
+"varmuus": 0.34
+},
+{
+"alku": 397.25,
+"loppu": 399.0,
+"sointu": "H-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 399.25,
+"loppu": 405.75,
+"sointu": "H-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 405.75,
+"loppu": 407.75,
+"sointu": "Fis-molli",
+"varmuus": 0.17
+},
+{
+"alku": 407.75,
+"loppu": 410.25,
+"sointu": "A-molli",
+"varmuus": 0.23
+},
+{
+"alku": 410.25,
+"loppu": 411.5,
+"sointu": "A-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 411.5,
+"loppu": 412.5,
+"sointu": "A-molli",
+"varmuus": 0.07
+},
+{
+"alku": 412.5,
+"loppu": 413.25,
+"sointu": "A-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 413.25,
+"loppu": 414.75,
+"sointu": "Fis-molli",
+"varmuus": 0.1
+},
+{
+"alku": 415.5,
+"loppu": 416.75,
+"sointu": "Cis-duuri",
+"varmuus": 0.28
+},
+{
+"alku": 416.75,
+"loppu": 418.75,
+"sointu": "D-molli",
+"varmuus": 0.16
+},
+{
+"alku": 419.0,
+"loppu": 421.0,
+"sointu": "D-molli",
+"varmuus": 0.13
+},
+{
+"alku": 421.0,
+"loppu": 421.75,
+"sointu": "G-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 421.75,
+"loppu": 422.75,
+"sointu": "H-molli",
+"varmuus": 0.07
+},
+{
+"alku": 423.0,
+"loppu": 426.5,
+"sointu": "F-duuri",
+"varmuus": 0.59
+},
+{
+"alku": 426.5,
+"loppu": 427.5,
+"sointu": "A-molli",
+"varmuus": 0.16
+},
+{
+"alku": 427.5,
+"loppu": 431.75,
+"sointu": "F-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 431.75,
+"loppu": 433.25,
+"sointu": "D-molli",
+"varmuus": 0.13
+},
+{
+"alku": 433.25,
+"loppu": 438.0,
+"sointu": "F-duuri",
+"varmuus": 0.35
+},
+{
+"alku": 439.0,
+"loppu": 440.5,
+"sointu": "H-molli",
+"varmuus": 0.2
+},
+{
+"alku": 440.5,
+"loppu": 442.5,
+"sointu": "E-duuri",
+"varmuus": 0.38
+},
+{
+"alku": 442.5,
+"loppu": 443.5,
+"sointu": "A-molli",
+"varmuus": 0.26
+},
+{
+"alku": 444.0,
+"loppu": 445.0,
+"sointu": "H-molli",
+"varmuus": 0.15
+},
+{
+"alku": 445.0,
+"loppu": 446.0,
+"sointu": "D-duuri",
+"varmuus": 0.25
+},
+{
+"alku": 446.0,
+"loppu": 448.25,
+"sointu": "E-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 448.75,
+"loppu": 450.0,
+"sointu": "E-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 450.25,
+"loppu": 451.5,
+"sointu": "D-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 451.75,
+"loppu": 452.75,
+"sointu": "E-duuri",
+"varmuus": 0.01
+},
+{
+"alku": 453.25,
+"loppu": 454.75,
+"sointu": "E-duuri",
+"varmuus": 0.25
+},
+{
+"alku": 455.25,
+"loppu": 456.25,
+"sointu": "Fis-molli",
+"varmuus": 0.12
+},
+{
+"alku": 456.25,
+"loppu": 457.25,
+"sointu": "D-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 457.75,
+"loppu": 461.75,
+"sointu": "E-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 462.25,
+"loppu": 463.75,
+"sointu": "E-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 463.75,
+"loppu": 465.5,
+"sointu": "Cis-molli",
+"varmuus": 0.08
+},
+{
+"alku": 465.5,
+"loppu": 466.75,
+"sointu": "E-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 467.5,
+"loppu": 468.75,
+"sointu": "Cis-molli",
+"varmuus": 0.24
+},
+{
+"alku": 469.75,
+"loppu": 470.5,
+"sointu": "E-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 470.5,
+"loppu": 471.5,
+"sointu": "Cis-molli",
+"varmuus": 0.25
+},
+{
+"alku": 471.5,
+"loppu": 472.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 472.25,
+"loppu": 473.0,
+"sointu": "C-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 473.5,
+"loppu": 474.25,
+"sointu": "E-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 474.25,
+"loppu": 475.25,
+"sointu": "A-molli",
+"varmuus": 0.25
+},
+{
+"alku": 475.25,
+"loppu": 476.75,
+"sointu": "F-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 476.75,
+"loppu": 478.0,
+"sointu": "A-molli",
+"varmuus": 0.2
+},
+{
+"alku": 478.0,
+"loppu": 478.75,
+"sointu": "E-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 478.75,
+"loppu": 479.75,
+"sointu": "E-molli",
+"varmuus": 0.11
+},
+{
+"alku": 481.5,
+"loppu": 482.5,
+"sointu": "Cis-molli",
+"varmuus": 0.09
+},
+{
+"alku": 483.25,
+"loppu": 484.25,
+"sointu": "E-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 484.25,
+"loppu": 485.75,
+"sointu": "H-molli",
+"varmuus": 0.12
+},
+{
+"alku": 485.75,
+"loppu": 491.25,
+"sointu": "E-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 491.25,
+"loppu": 492.0,
+"sointu": "Cis-molli",
+"varmuus": 0.3
+},
+{
+"alku": 492.0,
+"loppu": 493.25,
+"sointu": "Dis-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 494.0,
+"loppu": 495.5,
+"sointu": "H-duuri",
+"varmuus": 0.28
+},
+{
+"alku": 495.75,
+"loppu": 496.75,
+"sointu": "Ais-molli",
+"varmuus": 0.12
+},
+{
+"alku": 497.25,
+"loppu": 498.0,
+"sointu": "Gis-molli",
+"varmuus": 0.12
+},
+{
+"alku": 498.5,
+"loppu": 499.75,
+"sointu": "Dis-molli",
+"varmuus": 0.16
+},
+{
+"alku": 499.75,
+"loppu": 502.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.25
+},
+{
+"alku": 502.5,
+"loppu": 503.5,
+"sointu": "Dis-molli",
+"varmuus": 0.23
+},
+{
+"alku": 503.5,
+"loppu": 504.25,
+"sointu": "Dis-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 504.25,
+"loppu": 505.0,
+"sointu": "Dis-molli",
+"varmuus": 0.03
+},
+{
+"alku": 505.0,
+"loppu": 506.75,
+"sointu": "Ais-molli",
+"varmuus": 0.19
+},
+{
+"alku": 507.0,
+"loppu": 508.75,
+"sointu": "Ais-molli",
+"varmuus": 0.21
+},
+{
+"alku": 508.75,
+"loppu": 510.25,
+"sointu": "Fis-molli",
+"varmuus": 0.19
+},
+{
+"alku": 510.75,
+"loppu": 512.0,
+"sointu": "Cis-molli",
+"varmuus": 0.26
+},
+{
+"alku": 512.0,
+"loppu": 513.0,
+"sointu": "Fis-molli",
+"varmuus": 0.11
+},
+{
+"alku": 514.0,
+"loppu": 515.25,
+"sointu": "H-molli",
+"varmuus": 0.06
+},
+{
+"alku": 515.25,
+"loppu": 517.0,
+"sointu": "H-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 517.0,
+"loppu": 518.0,
+"sointu": "H-molli",
+"varmuus": 0.07
+},
+{
+"alku": 518.0,
+"loppu": 520.0,
+"sointu": "H-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 520.5,
+"loppu": 523.25,
+"sointu": "H-molli",
+"varmuus": 0.67
+},
+{
+"alku": 523.25,
+"loppu": 524.0,
+"sointu": "H-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 524.0,
+"loppu": 525.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 526.25,
+"loppu": 528.5,
+"sointu": "Ais-molli",
+"varmuus": 0.13
+},
+{
+"alku": 528.5,
+"loppu": 529.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.07
+},
+{
+"alku": 529.5,
+"loppu": 530.25,
+"sointu": "Ais-molli",
+"varmuus": 0.04
+},
+{
+"alku": 530.25,
+"loppu": 532.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 532.25,
+"loppu": 536.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.27
+},
+{
+"alku": 537.0,
+"loppu": 543.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.32
+},
+{
+"alku": 543.25,
+"loppu": 546.25,
+"sointu": "Dis-duuri",
+"varmuus": 0.3
+},
+{
+"alku": 546.25,
+"loppu": 547.5,
+"sointu": "Ais-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 547.5,
+"loppu": 553.0,
+"sointu": "Ais-molli",
+"varmuus": 0.31
+},
+{
+"alku": 553.0,
+"loppu": 557.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.23
+},
+{
+"alku": 557.25,
+"loppu": 559.25,
+"sointu": "E-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 559.5,
+"loppu": 560.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 560.5,
+"loppu": 562.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.14
+},
+{
+"alku": 562.5,
+"loppu": 564.75,
+"sointu": "H-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 564.75,
+"loppu": 566.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.14
+},
+{
+"alku": 566.25,
+"loppu": 570.25,
+"sointu": "H-duuri",
+"varmuus": 0.29
+},
+{
+"alku": 570.25,
+"loppu": 573.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 573.5,
+"loppu": 574.5,
+"sointu": "H-duuri",
+"varmuus": 0.23
+},
+{
+"alku": 574.5,
+"loppu": 575.25,
+"sointu": "E-duuri",
+"varmuus": 0.23
+},
+{
+"alku": 575.25,
+"loppu": 576.0,
+"sointu": "H-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 576.0,
+"loppu": 578.0,
+"sointu": "E-duuri",
+"varmuus": 0.49
+},
+{
+"alku": 578.25,
+"loppu": 580.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 580.0,
+"loppu": 581.25,
+"sointu": "E-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 581.25,
+"loppu": 582.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 582.5,
+"loppu": 584.0,
+"sointu": "E-duuri",
+"varmuus": 0.32
+},
+{
+"alku": 584.0,
+"loppu": 585.75,
+"sointu": "Gis-molli",
+"varmuus": 0.26
+},
+{
+"alku": 586.5,
+"loppu": 588.25,
+"sointu": "G-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 588.5,
+"loppu": 589.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.31
+},
+{
+"alku": 589.25,
+"loppu": 591.0,
+"sointu": "E-molli",
+"varmuus": 0.33
+},
+{
+"alku": 592.25,
+"loppu": 594.0,
+"sointu": "E-molli",
+"varmuus": 0.09
+},
+{
+"alku": 594.25,
+"loppu": 595.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 595.75,
+"loppu": 597.0,
+"sointu": "H-molli",
+"varmuus": 0.13
+},
+{
+"alku": 597.0,
+"loppu": 599.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.4
+},
+{
+"alku": 599.5,
+"loppu": 600.5,
+"sointu": "H-molli",
+"varmuus": 0.22
+},
+{
+"alku": 601.5,
+"loppu": 603.0,
+"sointu": "E-molli",
+"varmuus": 0.22
+},
+{
+"alku": 603.0,
+"loppu": 606.0,
+"sointu": "A-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 606.5,
+"loppu": 608.75,
+"sointu": "G-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 608.75,
+"loppu": 610.25,
+"sointu": "E-molli",
+"varmuus": 0.54
+},
+{
+"alku": 611.75,
+"loppu": 612.75,
+"sointu": "Cis-molli",
+"varmuus": 0.09
+},
+{
+"alku": 612.75,
+"loppu": 613.5,
+"sointu": "H-molli",
+"varmuus": 0.07
+},
+{
+"alku": 613.5,
+"loppu": 619.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 619.75,
+"loppu": 621.25,
+"sointu": "E-duuri",
+"varmuus": 0.0
+},
+{
+"alku": 621.25,
+"loppu": 622.0,
+"sointu": "H-molli",
+"varmuus": 0.17
+},
+{
+"alku": 622.0,
+"loppu": 626.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 626.75,
+"loppu": 627.5,
+"sointu": "D-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 627.5,
+"loppu": 631.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 631.75,
+"loppu": 633.0,
+"sointu": "E-duuri",
+"varmuus": 0.03
+},
+{
+"alku": 633.5,
+"loppu": 636.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 636.5,
+"loppu": 638.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.12
+},
+{
+"alku": 638.5,
+"loppu": 642.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 642.75,
+"loppu": 644.75,
+"sointu": "H-molli",
+"varmuus": 0.18
+},
+{
+"alku": 645.0,
+"loppu": 647.75,
+"sointu": "Fis-molli",
+"varmuus": 0.53
+},
+{
+"alku": 648.25,
+"loppu": 649.5,
+"sointu": "H-molli",
+"varmuus": 0.13
+},
+{
+"alku": 649.5,
+"loppu": 650.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.08
+},
+{
+"alku": 650.5,
+"loppu": 653.75,
+"sointu": "Fis-molli",
+"varmuus": 0.41
+},
+{
+"alku": 654.5,
+"loppu": 655.5,
+"sointu": "H-molli",
+"varmuus": 0.3
+},
+{
+"alku": 655.5,
+"loppu": 659.0,
+"sointu": "Fis-molli",
+"varmuus": 0.37
+},
+{
+"alku": 659.5,
+"loppu": 662.25,
+"sointu": "Fis-molli",
+"varmuus": 0.15
+},
+{
+"alku": 662.5,
+"loppu": 664.0,
+"sointu": "H-molli",
+"varmuus": 0.11
+},
+{
+"alku": 664.25,
+"loppu": 669.25,
+"sointu": "H-molli",
+"varmuus": 0.12
+},
+{
+"alku": 669.75,
+"loppu": 671.5,
+"sointu": "H-molli",
+"varmuus": 0.09
+},
+{
+"alku": 671.75,
+"loppu": 679.25,
+"sointu": "H-molli",
+"varmuus": 0.26
+},
+{
+"alku": 679.25,
+"loppu": 680.25,
+"sointu": "E-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 680.25,
+"loppu": 682.5,
+"sointu": "H-molli",
+"varmuus": 0.15
+},
+{
+"alku": 682.5,
+"loppu": 686.25,
+"sointu": "G-duuri",
+"varmuus": 0.34
+},
+{
+"alku": 686.25,
+"loppu": 687.75,
+"sointu": "H-molli",
+"varmuus": 0.07
+},
+{
+"alku": 688.25,
+"loppu": 692.75,
+"sointu": "H-molli",
+"varmuus": 0.27
+},
+{
+"alku": 693.0,
+"loppu": 695.75,
+"sointu": "H-molli",
+"varmuus": 0.22
+},
+{
+"alku": 695.75,
+"loppu": 698.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.26
+},
+{
+"alku": 698.5,
+"loppu": 700.5,
+"sointu": "C-duuri",
+"varmuus": 0.35
+},
+{
+"alku": 700.5,
+"loppu": 702.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.17
+},
+{
+"alku": 702.25,
+"loppu": 703.75,
+"sointu": "Fis-molli",
+"varmuus": 0.23
+},
+{
+"alku": 703.75,
+"loppu": 707.5,
+"sointu": "H-duuri",
+"varmuus": 0.28
+},
+{
+"alku": 707.5,
+"loppu": 711.75,
+"sointu": "G-duuri",
+"varmuus": 0.35
+},
+{
+"alku": 711.75,
+"loppu": 713.75,
+"sointu": "Fis-molli",
+"varmuus": 0.26
+},
+{
+"alku": 713.75,
+"loppu": 717.5,
+"sointu": "H-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 717.5,
+"loppu": 722.75,
+"sointu": "G-duuri",
+"varmuus": 0.25
+},
+{
+"alku": 722.75,
+"loppu": 724.25,
+"sointu": "H-molli",
+"varmuus": 0.09
+},
+{
+"alku": 724.25,
+"loppu": 726.0,
+"sointu": "H-duuri",
+"varmuus": 0.06
+},
+{
+"alku": 726.0,
+"loppu": 727.5,
+"sointu": "H-molli",
+"varmuus": 0.04
+},
+{
+"alku": 727.5,
+"loppu": 730.5,
+"sointu": "H-duuri",
+"varmuus": 0.07
+},
+{
+"alku": 730.5,
+"loppu": 734.0,
+"sointu": "H-molli",
+"varmuus": 0.27
+},
+{
+"alku": 734.0,
+"loppu": 738.75,
+"sointu": "H-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 738.75,
+"loppu": 739.5,
+"sointu": "Fis-molli",
+"varmuus": 0.12
+},
+{
+"alku": 739.5,
+"loppu": 740.25,
+"sointu": "H-molli",
+"varmuus": 0.03
+},
+{
+"alku": 740.25,
+"loppu": 742.0,
+"sointu": "H-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 742.0,
+"loppu": 742.75,
+"sointu": "Fis-molli",
+"varmuus": 0.21
+},
+{
+"alku": 742.75,
+"loppu": 743.75,
+"sointu": "E-duuri",
+"varmuus": 0.42
+},
+{
+"alku": 743.75,
+"loppu": 745.25,
+"sointu": "H-molli",
+"varmuus": 0.23
+},
+{
+"alku": 745.75,
+"loppu": 746.75,
+"sointu": "H-molli",
+"varmuus": 0.22
+},
+{
+"alku": 746.75,
+"loppu": 753.75,
+"sointu": "H-duuri",
+"varmuus": 0.24
+},
+{
+"alku": 754.0,
+"loppu": 755.25,
+"sointu": "E-molli",
+"varmuus": 0.13
+},
+{
+"alku": 755.25,
+"loppu": 756.0,
+"sointu": "G-duuri",
+"varmuus": 0.13
+},
+{
+"alku": 756.0,
+"loppu": 757.0,
+"sointu": "H-molli",
+"varmuus": 0.03
+},
+{
+"alku": 757.25,
+"loppu": 759.5,
+"sointu": "H-molli",
+"varmuus": 0.1
+},
+{
+"alku": 760.25,
+"loppu": 762.0,
+"sointu": "H-molli",
+"varmuus": 0.18
+},
+{
+"alku": 762.0,
+"loppu": 763.5,
+"sointu": "H-duuri",
+"varmuus": 0.05
+},
+{
+"alku": 763.5,
+"loppu": 765.0,
+"sointu": "H-molli",
+"varmuus": 0.03
+},
+{
+"alku": 765.0,
+"loppu": 767.25,
+"sointu": "H-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 767.25,
+"loppu": 768.75,
+"sointu": "E-duuri",
+"varmuus": 0.49
+},
+{
+"alku": 768.75,
+"loppu": 771.25,
+"sointu": "H-molli",
+"varmuus": 0.25
+},
+{
+"alku": 771.25,
+"loppu": 773.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.19
+},
+{
+"alku": 773.75,
+"loppu": 777.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.2
+},
+{
+"alku": 777.0,
+"loppu": 782.75,
+"sointu": "Cis-molli",
+"varmuus": 0.14
+},
+{
+"alku": 782.75,
+"loppu": 785.0,
+"sointu": "Fis-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 785.5,
+"loppu": 786.75,
+"sointu": "D-duuri",
+"varmuus": 0.23
+},
+{
+"alku": 786.75,
+"loppu": 787.5,
+"sointu": "Cis-molli",
+"varmuus": 0.19
+},
+{
+"alku": 787.5,
+"loppu": 791.25,
+"sointu": "Fis-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 791.25,
+"loppu": 792.0,
+"sointu": "Fis-molli",
+"varmuus": 0.09
+},
+{
+"alku": 792.0,
+"loppu": 793.0,
+"sointu": "D-duuri",
+"varmuus": 0.18
+},
+{
+"alku": 793.0,
+"loppu": 797.75,
+"sointu": "Fis-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 798.0,
+"loppu": 799.0,
+"sointu": "D-duuri",
+"varmuus": 0.22
+},
+{
+"alku": 799.5,
+"loppu": 800.25,
+"sointu": "Cis-molli",
+"varmuus": 0.15
+},
+{
+"alku": 800.25,
+"loppu": 803.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.16
+},
+{
+"alku": 803.5,
+"loppu": 804.25,
+"sointu": "Cis-duuri",
+"varmuus": 0.21
+},
+{
+"alku": 804.75,
+"loppu": 805.5,
+"sointu": "D-duuri",
+"varmuus": 0.11
+},
+{
+"alku": 805.5,
+"loppu": 807.5,
+"sointu": "Fis-duuri",
+"varmuus": 0.09
+},
+{
+"alku": 807.5,
+"loppu": 808.5,
+"sointu": "Fis-molli",
+"varmuus": 0.14
+},
+{
+"alku": 808.5,
+"loppu": 809.25,
+"sointu": "D-duuri",
+"varmuus": 0.15
+},
+{
+"alku": 809.25,
+"loppu": 810.5,
+"sointu": "H-molli",
+"varmuus": 0.16
+},
+{
+"alku": 810.5,
+"loppu": 811.25,
+"sointu": "H-duuri",
+"varmuus": 0.0
+},
+{
+"alku": 811.25,
+"loppu": 812.75,
+"sointu": "H-molli",
+"varmuus": 0.02
+},
+{
+"alku": 812.75,
+"loppu": 814.0,
+"sointu": "H-duuri",
+"varmuus": 0.02
+},
+{
+"alku": 814.0,
+"loppu": 822.25,
+"sointu": "H-molli",
+"varmuus": 0.06
+},
+{
+"alku": 822.25,
+"loppu": 823.25,
+"sointu": "H-duuri",
+"varmuus": 0.01
+},
+{
+"alku": 823.25,
+"loppu": 835.0,
+"sointu": "H-molli",
+"varmuus": 0.06
+},
+{
+"alku": 835.0,
+"loppu": 841.5,
+"sointu": "E-molli",
+"varmuus": 0.14
+}
+]
+}

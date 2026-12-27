@@ -10,7 +10,9 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
-| Ehdotus: ajatus, tyyli, kohtaukset, työtapa, riskit | `EHDOTUS.md` |
+| **Käsikirjoitus: teema, tarina ja kaikki kohtaukset** (odottaa Nikon mielipidettä) | `KASIKIRJOITUS.md` |
+| Duuri ja molli koko osassa äänestä mitattuna | `musiikki/duuri_molli.json`, `duuri_molli.py` |
+| Tyyli, valo, työtapa (vanhat tarinaluonnokset eivät ole voimassa) | `EHDOTUS.md` |
 | Sibelius, vuoden 1892 arvostelut, tutkijat (osan kulku luvussa 1 on vanhentunut) | `tutkimus/musiikki_ja_aikalaiset.md` |
 | Kuvataide, näyttämö, elokuva, animaatioesikuvat | `tutkimus/taide_ja_tulkinnat.md` |
 | **Runot suomeksi ja englanniksi: mitä ne oikeasti sanovat** | `tutkimus/runot_suomi_englanti.md` |
