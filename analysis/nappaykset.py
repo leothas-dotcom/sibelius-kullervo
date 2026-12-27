@@ -1,4 +1,4 @@
-"""Jousten näppäykset äänestä: nappaykset.py <levytys>  -> annotations/iskut_<levytys>.json, avain "nappaykset" [[hetki, voima 0..1]].
+"""Jousten näppäykset ja läpimurron pohjasyke äänestä: nappaykset.py <levytys>  -> annotations/iskut_<levytys>.json, avaimet "nappaykset" ja "pohjasyke" [[hetki, voima 0..1]]. Ajetaan aina siirra.py:n jälkeen.
 Pizzicatot (t. 300-316) tulevat tasaisesti kolme tahdissa (~0,49 s). Pelkkä aksenttien haku löysi niitä kaksinkertaisen määrän (puhaltimien alukkeet ja huojunta mukana), ja vedenrenkaat syntyivät väärillä hetkillä (Niko 27.12.2026).
 Siksi haetaan vahvin selvä näppäys ja kuljetaan siitä molempiin suuntiin sykkeen askelin: jokainen hetki tarkennetaan äänen omaan alukkeeseen (tarkkuus 5 ms). Heikko näppäys, jolla ei ole omaa huippua, jää pois."""
 import json, subprocess, sys
@@ -47,6 +47,35 @@ def jono(t, o, a, b, vali, ikkuna=.085):
     return [[k, round(float(w), 2)] for (k, _), w in zip(h, y)]
 
 
+def pohjasyke(ä, A):
+    """Läpimurrosta katkoon: orkesterin pohjasyke, johon Kullervon lyönnit oveen osuvat. [[hetki, voima 0..1]], väli noin 0,6-0,85 s; hidastuu lautasen jälkeen.
+    Aksentteja on tässä jaksossa vähän (jyrinä soi läpi), ja pelkkä aksenttien haku antoi lyöntejä hetkille, joissa mitään ei tapahdu (27.12.2026)."""
+    a, b = A["lapimurto_ylhaalla"]["t"], A["katko"]["t"]
+    t, o = alukkeet(ä, a - 3, b + 1, lo=60, hi=9000)
+    n = int((b + .5 - (a - 2)) * 200); q = a - 2 + np.arange(n) / 200
+    e = np.zeros(n)
+    for x, v in zip(t, o):
+        k = int(round((x - q[0]) * 200))
+        if 0 <= k < n: e[k] = max(e[k], v)
+    m = np.array([np.median(e[max(0, i - 400):i + 400][e[max(0, i - 400):i + 400] > 0]) if (e[max(0, i - 400):i + 400] > 0).any() else 1 for i in range(0, n, 40)]).repeat(40)[:n]
+    e = np.minimum(e / (m + 1e-9), 4.0); g = np.exp(-.5 * (np.arange(-8, 9) / 3.5) ** 2); e = np.convolve(e, g, "same") / 2
+    for k in ("lapimurto_ylhaalla", "nousu_kirkas", "juoksu_huipulle", "lautanen_4"):                     # oppaan omat iskut ovat sykkeessä varmasti
+        j = int((A[k]["t"] - q[0]) * 200); e[max(0, j - 6):j + 7] += {"lautanen_4": 8, "lapimurto_ylhaalla": 8}.get(k, 4)
+    P = np.arange(118, 172, 2); V = np.full((len(P), n), -1e9); E = np.zeros((len(P), n), np.int32); i0 = int((a - q[0]) * 200); V[:, i0 - 4:i0 + 5] = e[i0 - 4:i0 + 5]
+    sak = .9 * (np.log(P[:, None] / P[None]) / .045) ** 2                                             # tempo saa elää, ei hypätä
+    for i in range(i0 + 5, n):
+        for pi, per in enumerate(P):
+            j = i - per
+            if j >= 0:
+                c = V[:, j] - sak[pi]; h = int(c.argmax()); V[pi, i], E[pi, i] = c[h] + e[i], h
+    i1 = int((b - .25 - q[0]) * 200); R = V[:, i1 - 170:i1]; pi, i = np.unravel_index(R.argmax(), R.shape); i += i1 - 170
+    u = []
+    while i >= i0 - 4 and V[pi, i] > -1e8:
+        u.append(i); pi, i = E[pi, i], i - P[pi]
+    u = u[::-1]
+    return [[round(float(q[k]), 3), round(float(min(1, e[max(0, k - 6):k + 7].max() / 4)), 2)] for k in u]
+
+
 if __name__ == "__main__":
     lev = sys.argv[1]
     ä = J / "build" / lev / "soundtrack.wav"
@@ -58,6 +87,8 @@ if __name__ == "__main__":
     p = J / f"annotations/iskut_{lev}.json"
     d = json.load(open(p, encoding="utf-8"))
     d["nappaykset"] = N
+    d["pohjasyke"] = pohjasyke(ä, A["ajat"])
+    print("pohjasyke", " ".join(f"{q:.2f}({w})" for q, w in d["pohjasyke"]))
     json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     v = np.diff([q[0] for q in N])
     print(len(N), "näppäystä, väli", np.round(v, 2).tolist())

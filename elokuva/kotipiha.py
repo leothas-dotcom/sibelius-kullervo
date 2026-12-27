@@ -55,7 +55,12 @@ def kutsu_alkaen(t):
 
 
 def lyonnit(a, b, vali=.7):
-    """Hänen lyöntinsä jyrinän päällä: äänestä mitatut aksentit, voimakkaimmat ensin ja vähintään vali sekuntia toisistaan. [(hetki, voima 0..1)]"""
+    """Hänen lyöntinsä jyrinän päällä: orkesterin pohjasyke (analysis/nappaykset.py), väli vähintään noin vali sekuntia. [(hetki, voima 0..1)]"""
+    pohja = LV.data("iskut").get("pohjasyke", [])
+    if pohja:                                                                               # joka lyönti on sykkeessä: harvemmassa jaksossa joka toisella iskulla läpimurrosta laskien, tiheässä jokaisella, paitsi hiljaisimmilla
+        vali_ = np.median(np.diff([t for t, _ in pohja]))
+        n = max(1, math.ceil(vali / vali_ - .12))
+        return [(t, .60 + .40 * w) for k, (t, w) in enumerate(pohja) if a <= t < b and k % n == 0 and (n > 1 or w > .5)]
     q = sorted([(1.0 + w, t) for t, w in ISOT if a <= t < b] + [(x["voima01"], x["t"]) for x in LV.data("tapahtumat")["aksentit"] if a <= x["t"] < b and x["voima01"] > .24], reverse=True)
     ulos = []
     for w, t in q:

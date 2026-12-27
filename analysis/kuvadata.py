@@ -6,7 +6,7 @@ import json
 import sys
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.signal import find_peaks
 
 import fraasi as F
@@ -60,10 +60,14 @@ def main(vanha, uusi, tuki):
     json.dump({"_ohje": "GENEROITU (analysis/kuvadata.py): melodian fraasien alut siirretty", "fraasit": [dict(alku=round(float(vie(q["alku"])), 3), luotettavuus=q["luotettavuus"]) for q in te["fraasit"]]}, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=0)
     F.main(uusi)
 
-    # 3) näppäykset ja aksentit: sävelten nousut 70 ms:n välein, voima 0-1
-    I = X.iskut_mitoista(uusi, mb); w, h = I.spektrivuo(), I.nousut()
-    p = find_peaks(w, height=np.percentile(w, 60), distance=14)[0]; v = np.clip(.12 + .5 * (w[p] - np.percentile(w, 60)) / (np.percentile(w, 99) - np.percentile(w, 60)) + h[p] / 90, 0, 1)
-    json.dump({"_ohje": "GENEROITU (analysis/kuvadata.py)", "aksentit": [dict(t=round(q / 200, 3), voima01=round(float(a), 3)) for q, a in zip(p, v)]}, open(J / "annotations" / f"tapahtumat_{uusi}.json", "w", encoding="utf8"), ensure_ascii=False)
+    # 3) aksentit: vain ne alukkeet, jotka erottuvat selvästi ympäristöstään (ennen lista sisälsi myös kohinan, ja lyönnit ja vedenrenkaat osuivat vääriin hetkiin, Niko 27.12.2026)
+    I = X.iskut_mitoista(uusi, mb); w, h = I.spektrivuo(), I.nousut(); k = min(len(w), len(h))
+    def erottuu(x):                                                                                # kuinka monta tavallista vaihtelua yli paikallisen tason (4 s)
+        m = median_filter(x[::10], 81).repeat(10)[:len(x)]; x, m = x[:len(m)], m
+        return (x - m) / (median_filter(np.abs(x - m)[::10], 81).repeat(10)[:len(m)] + .02 * x.std())
+    z = .6 * erottuu(w[:k]) + .4 * erottuu(gaussian_filter1d(h[:k], 1.5))
+    p = find_peaks(z, height=3.0, distance=16)[0]; v = np.clip((z[p] - 2.0) / 12, 0, 1)
+    json.dump({"_ohje": "GENEROITU (analysis/kuvadata.py)", "aksentit": [dict(t=round(q / 200, 3), voima01=round(float(a), 3)) for q, a in zip(p, v)]}, open(J / "annotations" / f"tapahtumat_{uusi}.json", "w", encoding="utf8"))
 
     # 4) revontulien sävelkuva 30 kuvaa/s, kolme sädettä puolisävelelle, sama kirkkausjakauma kuin vanhassa
     v = np.load(J / "build" / "elokuva" / "spektri.npy", mmap_mode="r")

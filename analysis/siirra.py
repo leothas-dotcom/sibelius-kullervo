@@ -239,7 +239,7 @@ def main(vanha, uusi, nimi, tuki):
     f = J / "annotations" / f"tarkistetut_{uusi}.json"
     V = json.load(open(f, encoding="utf8")) if f.exists() else {"ajat": {}, "alukkeet": {}, "loput": {}}
     if V["ajat"]:                                                                                  # tarkistettu hetki taivuttaa tahteja ympärillään, vaikutus loppuu 2,8 sekunnissa
-        t = np.array(sorted({A[k]["t"]: y for k, y in V["ajat"].items()}.items())); x, r = t[:, 0], t[:, 1] - s(t[:, 0])[0]
+        t = np.array(sorted({**{A[k]["t"]: y for k, y in V["ajat"].items()}, **{a["tahdit"][k]: y for k, y in V.get("tahdit", {}).items()}}.items())); x, r = t[:, 0], t[:, 1] - s(t[:, 0])[0]
         n = [q for q in np.r_[x - 2.8, x + 2.8] if np.abs(x - q).min() > 2.79]; j = np.argsort(np.r_[x, n]); s.y = s.y + np.interp(s.T, np.r_[x, n][j], np.r_[r, np.zeros(len(n))][j])
     I = iskut_mitoista(uusi, s.b)
     # tahdit ensin: puolinuotit tarttuvat uuden levytyksen omiin alukkeisiin, ja ankkuri, joka on tahdin alussa, seuraa niitä
@@ -267,7 +267,7 @@ def main(vanha, uusi, nimi, tuki):
         ajat[k] = q
         if s(v["t"])[1] > .10 and k not in V["ajat"]:
             epa.append(k)
-    ulos = {"levytys": uusi, "nimi": nimi, "huom": f"GENEROITU (analysis/siirra.py {vanha} {uusi}): kuunteluoppaan ankkurit ja tahdit siirretty soinnin perusteella. Mitattu soitosta, ei äänitiedostosta: aika 0 = levyn ensimmäinen ääni. epavarmat = kaksi reittiä eroaa yli 0,10 s, tarkista korvalla.",
+    ulos = {"levytys": uusi, "nimi": nimi, "huom": f"GENEROITU (analysis/siirra.py {vanha} {uusi}): kuunteluoppaan ankkurit ja tahdit siirretty soinnin perusteella. Mitattu äänestä (analysis/mittari.cjs), varmistetut hetket tarkistetut_{uusi}.json: aika 0 = levyn ensimmäinen ääni. epavarmat = kaksi reittiä eroaa yli 0,10 s, tarkista korvalla.",
             "epavarmat": epa, "tahdit": {k: round(float(q), 2) for k, q in zip(sorted(a["tahdit"], key=int), nt)}}
     rivit = ",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}" for k, v in ajat.items())
     (J / "annotations" / f"ajat_{uusi}.json").write_text(json.dumps(ulos, ensure_ascii=False)[:-1].replace('"epavarmat"', '\n"epavarmat"').replace('"tahdit"', '\n"tahdit"') + ',\n"ajat": {\n' + rivit + "\n}}\n", encoding="utf8")
@@ -275,7 +275,10 @@ def main(vanha, uusi, nimi, tuki):
     def syke_ja_kutsut(*_):
         v = lambda k: np.clip(gaussian_filter1d(np.roll(e := 10 * np.log10(gaussian_filter1d(s.b["voima"][:, k].astype(float), 6)[2::5] + 1e-12), -7) - np.roll(e, 7), 1), 0, 18)
         x, n = np.array(i["syke"]), len(i["syke"]); y = s(x)[0]; vali = float((y[-1] - y[0]) / (n - 1))
-        return [round(t, 3) for t in I.ketju_n((v(4) + v(5)) / 12, y[0] - .2, y[-1] + .4, n, vali, .10 * vali, .4)], I.kutsut(s.b["sointi"][:, 3:6].mean(1), ajat["patarumpukutsu"]["t"], ajat["lapimurto"]["t"])
+        ly = [round(t, 3) for t in I.ketju_n((v(4) + v(5)) / 12, y[0] - .2, y[-1] + .4, n, vali, .10 * vali, .4)]
+        ly[0] = ajat["syke"]["t"] if abs(ly[0] - ajat["syke"]["t"]) < .35 else ly[0]                 # ensimmäinen näppäys alkaa hiljaisuudesta: se on tarkistettu hetki
+        ku = V.get("kutsut") or None                                                                  # silmällä varmistetut patarummun kutsut voittavat haun
+        return ly, ku or I.kutsut(s.b["sointi"][:, 3:6].mean(1), ajat["patarumpukutsu"]["t"], ajat["lapimurto"]["t"])
     I.syke_ja_kutsut = syke_ja_kutsut
     I.main(uusi)
     print(f"{nimi}: epävarmoja ankkureita {len(epa)}/{len(A)}: {epa}")
