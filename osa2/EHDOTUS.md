@@ -1,6 +1,6 @@
 # II osa, Kullervon nuoruus: ehdotus 2, "Honkain humina"
 
-**Tila 27.12.2026 yö: musiikki on mitattu (`musiikki/kuunteluopas.md`), ja tyyli ja kohtaukset on sovitettu siihen. Niko ei ole vielä nähnyt luvuissa 3–6 olevaa.** Yhtenä kuvana: `naytteet/musiikki_ja_tyyli.jpg`.
+**Tila 27.12.2026 yö: musiikki on mitattu (`musiikki/kuunteluopas.md`), ja tyyli ja kohtaukset on sovitettu siihen. Tyylikoe on nähty ja tyyli hyväksytty ("näyttää oikein hyvältä"). Nyt mietitään kohtauksia yksi kerrallaan, ensimmäinen on luvussa 4a.** Yhtenä kuvana: `naytteet/musiikki_ja_tyyli.jpg`.
 
 **Tila 25.12.2026 ilta: Niko piti ehdotuksesta, suunta on tämä.** Hänen sanansa: "jos tän saat videoksi, niin tää on niinku aivan älyttömän hieno. (...) herätti musta semmosia vaikea edes pukea sanoiksi, miten hieno se on." Kehu koskee kokonaisuutta sivulla (näyte, kohtaukset, viitemaalaukset); yksittäisiä kohtauksia hän ei ole vielä kommentoinut. Versio 1 (puunukke ja kehto) on kansiossa `hylatyt/`. Taustat: `tutkimus/`. Säännöt: `../docs/NIKO.md` voittaa.
 
@@ -13,6 +13,8 @@
 > (27.12.) "tämä on niin kuin hyvin dramaattinen tarina itse asiassa. (...) lue ne suomenkieliset ja englanninkieliset versiot, että ymmärrät (...) oikeasti, mistä siinä on kyse (...) oli se Untamo, joka niin kuin tappoi koko Kalervon suvun. (...) Kullervolla oli sitten isästään (...) dramaattisia muistoja, mutta myös traumaattisia muistoja, mutta myös niin kuin ylpeyttä (...) ja saanut siltä sen puukon." · "ollaan kovia tekemään työtä, mutta sitten niin kuin myöskin se epäonnistumisen pelko (...) ja sitten semmoinen äkkipikaisuus" · "haluaisin erityisesti, jos saisit ton Halosen lumen (...) ja tietysti Akseli Kallelaa ja (...) toi pohjoismaalainen valo" · "Mä tykkään, miten se vaihtuu niin kuin kesästä talveksi. Toi hongan humina" · "Mitä te Sibeliuksen kappale haluaa tuoda erityisesti esiin siitä lapsuudesta? (...) sen pitäytyisi niin kuin meitä nyt liikuttaa tässä ja olla niin kuin se ajava voima."
 
 > (27.12. yö) "tärkeintä on mun mielestä tässä kakkososassa (...) että se on (...) selkeästi (...) tyylillisesti eroaa siitä ekasta osasta, missä oli (...) tämä moderni 2027 kullervo, ja nyt mennään (...) kansallisromanttiseen Akseli Kallelan maisemaan ja Pekka Halosen maisemaan ja heidän niin kuin fiilikseen, niin mun mielestä ei ole hyvä uutinen se, että käytät valmista koodia. Tai siis totta kai se on hyvä siinä mielessä, että ei sun tarvitse kirjoittaa toimivia osia uudelleen, mutta mä haluan kuitenkin, että kakkososa on (...) kokonaisuudessaan niin kuin uusi asia, erilainen video." · "ota ne käyttöön ne opit, mitä opittiin siinä ekan osan tekemisessä" · "lähdetään liikkeelle siitä musiikista (...) kun me tiedetään, että mitä siellä kuuluu, niin me voidaan päättää se visuaalinen tyyli."
+
+> (27.12., tyylikokeen jälkeen) "Tyyli no, omasta mielestäni näyttää oikein hyvältä. (...) mitä tyyliä käytetään, niin sinun täytyy päättää ne. Sinä olet nyt tämän taiteilijan johtaja (...) löydät vastauksen (...) meidän luomassa tyylioppaasta ja tämän projektin dokumentaatiosta" · "se nyt ei reagoinut tuohon soitettuun ääneen millään tavalla. Elikkä nyt toi tyyli on hyvä, niin lähdetään sitten seuraavaksi niin kuin miettimään, että mitä niissä kohtauksissa sitten tapahtuu" · "ensin mietittiin ensimmäinen kohtaus, sitten toinen kohtaus, sitten kolmas kohtaus (...) mietitään vaikka se ensimmäinen kohtaus. Mitä siinä tapahtuu? Onko se nyt järven rannalla sitten vai missä?"
 
 ## 2. Yhdellä lauseella
 Äidin laulu pitää kesää yllä talossa, jonka isäntä tappoi hänen sukunsa, ja kun laulu muuttuu iskuiksi, talvi tulee takaisin.
@@ -44,7 +46,54 @@ Loitsu sopii runoon: runo 32 on suurimmaksi osaksi karjaloitsua, ja runossa 33 K
 - **Puumerkki (oma keksintömme).** Puukon kahvassa on isän puumerkki. Poika kaivertaa sen joka työhönsä: *tämän teki Kalervon poika*. Joka kerta työ hylätään.
 - **Suomalaisuus** syntyy tästä, ei sanoista: hän yrittää kelvata työllä, häpeää epäonnistumista ja räjähtää. Säveltäjä Aulis Sallinen näki oopperassaan "tragedian olosuhteiden pakosta". Salonen ei säveltänyt eikä johtanut oopperaa, eikä hänen lausettaan Kullervosta suomalaisuuden kuvana löytynyt (`tutkimus/suomalaisuus_valo_teemat.md`).
 
+## 3c. Kuvan kieli: sama ääni on aina sama asia
+Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi ja puu eivät tehneet mitään, kun soitettiin. Siksi joka äänellä on tehtävä kuvassa, niin kuin I osassa (`../docs/VISIO.md`, "Musiikin kieli"). Tämä on tekijän tulkinta äänestä, ei partituurista.
+
+| Musiikissa | Kuvassa |
+|---|---|
+| **Viisikko:** pitkä ääni ja viisi lyhyttä | hänen kätensä: yksi pitkä ele ja viisi kosketusta maailmaan. Ensin leikki, sitten työ, sitten raivo |
+| **Laskeva vastaus:** pitkä, pudotus, askel alas | mitä maailma vastaa hänelle |
+| **Laskeva laulu** | tuuli, joka kulkee koko taulun läpi: vesi, kaislat, honka, paita |
+| Basson keinu, yksi tahti | yksi tuulen aalto |
+| **Loitsu:** viisi hidasta ääntä | ääriviiva, joka syntyy hänen kädestään |
+| Huuto | viiva karkaa ylös, linnut lähtevät |
+| Paimensävelmä ja trilli | eläimet ja valo |
+| Sointu yksin | joku katsoo, kaikki muu pysähtyy |
+| Tauko | mikään ei liiku |
+
+**Tyyli on päätetty (tekijä, 27.12.):** kehto Halosena, loitsu Gallen-Kallelana, paimen ulkoilmamaalauksena. Peruste: musiikissa on kolme eri ainesta, ja vaihto itsessään kertoo, että hänessä kasvaa jotain.
+
+## 3d. Näin I osa onnistui, ja näin tehdään nytkin
+- Kehutut kohtaukset syntyivät, kun ensin kirjattiin jakson äänet, sitten paikka, sitten **mitä hän haluaa, mitä hän tekee ja mitä siitä seuraa** (poro, pöllö, ovi). Kaatuneet alkoivat esineestä tai hienosta kuvasta.
+- Kohtaus kerrallaan. Niko sanoo mielipiteensä ennen kuin rakennetaan, tekijä arvioi sen musiikkiin mitattuna.
+- Seuraava kohtaus alkaa siitä, mitä edellinen jätti.
+
+## 4a. Kohtaus 1: Leipiä järvelle (0:00–0:53, kehto 1) – ehdotus Nikolle 27.12.
+**Paikka:** järven ranta kesäillassa, sama kuin tyylikokeessa. Poika on noin kuusi, yksin.
+**Hän haluaa** jonkun, joka vastaa. **Hän tekee** sen, minkä osaa: heittää leipiä. **Seuraus:** joutsenperhe tulee, hän haluaa pitää sen luonaan, heittää liian kovaa ja jää yksin.
+**Keksintö:** viisikko on leipien heitto. Pitkä ääni on heitto ja kiven lento, viisi lyhyttä ovat viisi hyppyä veden pintaan (0,15 s välein), ja sitten kivi uppoaa: kuudes jää tulematta.
+
+| Aika | Mitä soi | Mitä näkyy |
+|---|---|---|
+| 0:00 | hiljaisuus | tyhjä pellavakangas |
+| 0:02,6 | pitkä ääni, 3,7 viisi lyhyttä | Yksi pitkä siveltimenveto maalaa veden kankaan poikki. Viisi rengasta syttyy siihen peräkkäin. Kukaan ei vielä näy heittävän |
+| 0:05,6 | sama, 6,6 | Ranta ja poika ovat maalautuneet, ja hän heittää. Nyt ymmärretään, mistä renkaat tulivat |
+| 0:08,5–0:11,6 | laskeva vastaus | Vastaranta maalautuu, ja niemen takaa liukuu joutsenperhe: kaksi valkoista ja harmaa poikanen. Hän jähmettyy: joku vastasi |
+| 0:14,4 ja 0:17,4 | viisikot uudestaan, hankaavammin | Kaksi heittoa lisää, nyt joutsenia kohti |
+| 0:20,5 | vastaus | Joutsenet kääntyvät ja tulevat häntä kohti |
+| 0:21–0:26 | paisutus (−36 → −26 dB) | Loput kankaasta täyttyy: honka, kanerva, kumpupilvet nousevat |
+| 0:26,3 | jousten laulu täytenä | **Vau:** värit avautuvat täyteen kesään ja tuuli lähtee. Uusi taulu vedeltä päin: hänen kasvonsa, ja joutsenperhe lipuu läheltä ohi. Hän ei heitä. Neljä tuulen aaltoa bassossa: 28,6 · 31,3 · 34,2 · 37,1, vesi → kaislat → honka → paita ja tukka. Hän on onnellinen, ainoan kerran koko osassa |
+| 0:38,4 ja 0:41,3 | viisikot takaisin, heikompina | Perhe on jo menossa ohi. Hän heittää, jotta ne jäisivät. Toinen kivi menee liian pitkälle: viides hyppy osuu veteen aivan poikasen viereen |
+| 0:44,3–0:49,8 | vastaus, pitempänä ja painavampana | Vanhemmat sulkevat poikasen väliinsä, kääntyvät ja liukuvat niemen taakse. Ei pakoa eikä räiskettä |
+| 0:50–0:53 | jakson hiljaisin kohta (−43 dB) | Tyhjä vesi. Viimeinen rengas tulee hänen varpailleen. Kivi on vielä kädessä |
+
+**Sauma kohtaukseen 2:** loitsun ensimmäisellä äänellä 0:53,4 hän kääntyy hongan puoleen. Jos kukaan ei jää, hän tekee perheen itse: ensimmäinen viiva kaarnaan.
+**Kuusi kysymystä** (`../docs/palaute.md`): 1) ranta, poika ja joutsenet on tehty kokeessa · 2) heiton malli on sivusta heitto, CMU 124_09 (frisbee), hakematta ja katsomatta · 3) yllä · 4) jalat kalliolla, kivi kädessä jo kuvan alkaessa, kivi ja vesi · 5) epävarmin on maalattu lapsen kasvo läheltä: jos se ei onnistu, taulu on hänen selkänsä takaa ja ilo näkyy siitä, että käsi laskeutuu · 6) uusi oma moottori, ei koske I osaan.
+**Tiedossa oleva riski:** kohtaus on sukua I osan porolle. Se on tarkoitus (sama mies pienenä), mutta teko, paikka ja seuraus ovat omansa.
+**Muuttaa myöhempää:** äänestä kuuluu, että laskeva vastaus palaa myös lopussa (12:10, 12:23, 12:48). Alla oleva "harju ei vastaa" perustui nuottiin ja mietitään uudestaan, kun loppuun tullaan. Lopussa järvi on jäässä: kivi hyppii viisi kertaa eikä uppoa, eikä rengasta tule.
+
 ## 4. Kohtaukset mitatun musiikin päällä (luonnos, tekijän ehdotus)
+**Rivi 0:03 on vanhentunut: voimassa on luku 4a.** Muut rivit käydään Nikon kanssa läpi yksi kerrallaan, eikä puumerkki ole vielä päätetty.
 Joukkosurma siirtyi johdannosta kohtaan 2:33: alussa soi sordinolla kehtolaulu, eikä siinä ole mitään, mihin surma osuisi.
 
 | Aika | Musiikissa | Kuvassa | Teko → seuraus |
