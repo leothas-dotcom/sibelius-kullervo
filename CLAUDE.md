@@ -3,6 +3,7 @@
 Musiikkivideo Jean Sibeliuksen *Kullervosta* op. 7 (1892). Ensin **I osa, Johdanto (12:54)**. Käyttäjä (Niko) on orkesterimuusikko: vastaa suomeksi, lyhyesti, muusikon sanastolla.
 ## Lue tämä ensin, joka istunnossa
 @docs/NIKO.md
+@docs/palaute.md
 
 Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsikirjoitus tai tekniikka vaihtuu. `docs/VISIO.md` kertoo, miten elokuva tehdään tällä hetkellä.
 
@@ -12,7 +13,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 3. **Mikään ei mene toisen läpi.** Käytetään vain sellaista, minkä kone laskee itse oikein. Jos jokin vaatii käsin paikkaamista, se jätetään pois tai yksinkertaistetaan.
 4. **Liike haetaan ensin valmiista tallenteista** (Niko 27.12.2026). Kävely, kääntyminen, polvistuminen, nouseminen ja eleet: ensin oikea liiketallenne (`build/elokuva/liike/`, CMU). Järjestys: a) onko sama liike jo onnistunut toisessa kohtauksessa → käytä täsmälleen sitä tapaa (kävely = metsä: `M.Kavely` / `HK.kahlaa`) b) etsi tallenne ja katso se tikku-ukkona c) oma liike kelpaa vain, jos olet varma, että siitä tulee yhtä laadukas: katso se tiheänä arkkina tallenteen rinnalla d) jos et ole varma, mieti, kannattaako edes yrittää: leikkaus, rajaus tai toinen ratkaisu. `mittaa.py` luettelee käsin lasketut askeleet (`Askellus`, `kaannos`) rivillä TARKISTA LIIKE.
 5. **Vika korjataan moottorista,** ei otoksesta. Kahdesti epäonnistunut asia vaihdetaan toiseen.
-6. **Nikolle näytetään vasta, kun** otos on mitattu, katsottu liikkeessä äänen kanssa ja verrattu edelliseen versioon.
+6. **Nikolle näytetään vasta, kun** koko elokuva on mennyt läpi `docs/palaute.md`:n kuudesta kohdasta: mittari kaikkiin otoksiin, vertailu edelliseen (mikään muu ei muuttunut), sokea katsoja, omat silmät äänen kanssa. Sana "valmis" sanotaan vasta sen jälkeen.
 
 ## Missä mikin on
 | Mitä | Missä |
@@ -40,6 +41,7 @@ Tuo sivu on Nikon omat toiveet ja voittaa kaiken muun. Se ei vanhene, kun käsik
 - `perustelu.py` mittaa ruuduista molempiin suuntiin: näkyykö musiikin muutos kuvassa ja onko kuvan muutokselle syy musiikissa. Musiikin puoli tulee mittauksesta `analysis/draama.py` → `annotations/draama_kullervo1.json`.
 - `ajoitus.py` tarkistaa valmiista videosta äänen, leikkaukset ja kuvan yhteyden musiikkiin (railomittari ei enää kelpaa, koska valo ei seuraa polkaisuja).
 - `koko.py ulos.mp4 [t0 t1]` (lopullinen: `CRF=17 ESIASETUS=medium AANI=320k`) kokoaa koko elokuvan parhaista olemassa olevista ruuduista (valmis, karkea, pysäytyskuva) milloin vain. `jono.sh 2` on yöjono: lukee riveistä `build/elokuva/jono.txt` (moduuli kansio otos LxK näytteet väli), vahtii muistia ja jatkaa katkoksesta. Koko lopullinen lista on `jono_lopullinen.txt`. Karkea kierros: 960x480, 8 näytettä, väli 2 kansioihin `kN_jakso`; `KARKEA=k3,k2 MERKIT=0 koko.py` ottaa uusimman ja täyttää edellisestä. Puhelimeen menee enintään 30 MiB:n tiedosto. Lopulliset ruudut (1920x960, 28 näytettä: `alku7_hd`, `metsa3_hd`, `harju_hd`, `paluu_hd`, `koti_hd` ja niiden `_filmi`-kansiot) ovat C-levyllä `C:\Users\nikok\Kullervo-ruudut`, johon `build/elokuva` viittaa, koska F-levy on täynnä. `arkit.py kansio [t0 t1 väli]` tekee koko elokuvasta arkit katselua varten (`ISO=1` = isot kuvat, viimeinen läpikäynti ennen lopullista).
+- **`tarkistus.py` = Nikon toistuvat huomautukset mittareina** (töpöttely, konekävely, polvi ilmassa, putoaminen kyykkyyn, liian nopea liike, kädet narussa, pyörän vauhti), rajat 187 oikean ihmisen tallenteesta. Ensin liikkeet talteen: `NOPEA=1 ASENNOT=1 JAA=1/2 ELOKUVA=koti ./elokuva/aja.sh mittaa.py <kansio>/koti_1 900 kaikki` (kaikki viisi jaksoa, kaksi rinnakkain, noin 8 min), sitten `ODOTETUT=y08,y18 python elokuva/tarkistus.py <kansio> <edellinen kansio>`: virheet ja otokset, jotka muuttuivat vaikka ei pitänyt. Vertailukohta: `C:\Users\nikok\Kullervo-ruudut\ennen_as` (27.12. ennen palautekierroksen 5 korjauksia).
 - `mittaa.py` + `lapaisy.py` mittari: joka ruudun käsi, jalka, pää ja esine kapseleina kehoa, maata ja taloa vasten; lokin LÄPI-rivit kertovat osan, mm:t, ruudut ja näkyykö kohta kuvassa. `NOPEA=1` mittaa vain asennot (jakso parissa minuutissa). `KUVASSA=1` + `hartiat.py`: kaikkien otosten kaulukset ja hartiat lähikuvina, aina ennen lopullista kokoamista (iho neuleen läpi ei näy koko kuvasta). `kosketus.py` mittaa kädet ja polvet maata vasten. `profiili.py` kertoo, mihin yhden ruudun renderöintiaika menee.
 
 ## Komennot (Git Bash, projektin juuresta)

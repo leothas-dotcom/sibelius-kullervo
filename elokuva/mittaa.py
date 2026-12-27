@@ -118,6 +118,36 @@ def lapi(n, o):
         print(f"MITTA {n}: {o.n} ruutua, kapselit {t1 - t:.1f} s, tarkistus {time.time() - t1:.1f} s, epäilyjä {sum(len(Lp.jaksot(q)) for q in V.values())}, neuleen väljyys kyljessä {1000 * m.k.valjyys:.0f} ja hihassa {1000 * m.k.hiha:.0f} mm, maa {type(m.maa).__name__}, rakennus {t - m.t_alku:.1f} s", file=loki)
 
 
+LUUT_T = ("root", "spine05", "spine03", "spine01", "neck01", "neck03", "head", *(f"{l}.{p}" for p in "LR" for l in ("clavicle", "shoulder01", "upperarm01", "lowerarm01", "wrist", "finger3-1", "finger3-3", "upperleg01", "lowerleg01", "foot", "toe2-1", "toe2-3")))
+
+
+def asennot(n, o):
+    """ASENNOT=1: liikkeen tiedosto otoksesta (ulos/<otos>.npz) tarkistusta varten (elokuva/tarkistus.py): luiden paikat joka ruudulla, maan korkeus niiden alla, mitkä näkyvät kuvassa, ja pyörän paikka."""
+    kam = o.kam; piilo = [(q, q.hide_viewport) for q in o.s.objects]; pyo = pyorat[-1] if pyorat else None
+    run = next((q for q in getattr(pyo, "osat", []) if q.parent is None), None) if pyo else None
+    for q, _ in piilo: q.hide_viewport = q is not kam
+    KM, KL, PY = [], [], []
+    for i in range(o.n):
+        o.s.frame_set(int(o.ruudut[i])); KM.append(np.array(kam.matrix_world)); KL.append(o.kL[min(i, len(o.kL) - 1)])
+        if pyo is not None:
+            q = getattr(pyo, "runko", None) or run; PY.append(list(q.matrix_world.translation) if q else [0, 0, 0])
+    for q, v in piilo: q.hide_viewport = v
+    KM, KL = np.array(KM), np.array(KL)
+    for j, h in enumerate(tehdyt):
+        if not hasattr(h, "P"): continue
+        L = [l for l in LUUT_T if l in h.P]; P = np.stack([np.asarray(h.P[l])[:o.n] for l in L], 1).astype(np.float32); k = min(len(P), len(KM)); P = P[:k]
+        q = np.einsum("nbi,nij->nbj", P - KM[:k, None, :3, 3], KM[:k, :3, :3]); z = np.minimum(q[..., 2], -1e-3)
+        ku = (q[..., 2] < -.02) & (np.abs(q[..., 0] / z) < 18 / KL[:k, None] * 1.01) & (np.abs(q[..., 1] / z) < 9 / KL[:k, None] * 1.01)
+        maa = maat.get(id(h.luut), maat.get("harju"))
+        try: M_ = np.asarray(maa(P[..., 0].ravel().astype(float), P[..., 1].ravel().astype(float)), float).reshape(P.shape[:2]) if maa is not None else np.full(P.shape[:2], np.nan)
+        except Exception: M_ = np.full(P.shape[:2], np.nan)
+        np.savez_compressed(ulos / f"{n}{'' if getattr(h, 'nimi', '') != 'Sukulainen' else '_isa'}.npz", luut=np.array(L), P=P, maa=M_.astype(np.float32), kuvassa=ku, t=np.asarray(o.t[:k], float), koko=(np.abs(q[..., 2]) / KL[:k, None]).astype(np.float32), py=np.array(PY[:k], np.float32), kam=KM[:k].astype(np.float32), laskettu=keksitty.get(o, 0))
+        print(f"ASENNOT {n} {getattr(h, 'nimi', '')} {k} ruutua", file=loki)
+
+
+if os.environ.get("ASENNOT"):
+    import levytys
+    (ulos / "jalki.txt").write_text(levytys.jalki() if hasattr(levytys, "jalki") else "vanha")                    # millä koodilla liike on tehty
 J1, J2 = (int(q) for q in os.environ.get("JAA", "1/1").split("/"))                      # JAA=2/3: joka kolmas otos, alkaen toisesta: kolme Blenderiä rinnakkain eri kansioihin
 for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
     if a[1] != "kaikki" and n not in a[1].split(","):
@@ -128,6 +158,8 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
             import cProfile, io, pstats
             pr = cProfile.Profile(); pr.runcall(fn, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("cumtime").print_stats(60); print(b.getvalue(), file=loki); continue
         fn(o)
+        if os.environ.get("ASENNOT"):
+            asennot(n, o); continue
         e0 = getattr(o, "esirulla", (1, 0))[0]
         kohdat = {int(o.n * q) + 1 for q in (.0, .1, .2, .35, .5, .65, .8, .9, .99)}
         viat = []
