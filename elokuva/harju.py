@@ -59,7 +59,7 @@ def pysakilla(o, kam, lahi=(-7, 9, -9, 12), sade=.7, lamppu=1.0, katos=9.0, kiel
     """Pysäkki harjulla yöllä. kam = (x, y) kameran kohta, joka pidetään auki. Palauttaa (maa, pysäkki)."""
     HM.yo(o)
     maa, P, m = HM.harju(o, lahi=lahi, kiellot=[(kam[0], kam[1], 3.2), (*MERKKI, 2.8), *kiellot], linjat=linjat, alue=alue, **k)
-    ps = PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa, lampun_teho=lamppu, katosvalo=katos)
+    ps = PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa, lampun_teho=lamppu, katosvalo=katos, maa=maa)
     o.tien_lamppu = ps.lamppu
     o.joka(lambda t, i: setattr(ps.lamppu, "visible_glossy", True))                    # lampun valo venyy märkään tiehen
     HM.rantasade(o, (2.6, 1.0, 3.6), (9, 12, 4.0), maa, m, sade)
@@ -758,7 +758,7 @@ def y10(o):
     p10 = np.array([-6.0, AUKIO[1]])                                                    # tien pientareella: tie jatkuu hänen vierestään pysäkille asti
     kam = p10 + [.75, 3.3]
     maa = metsassa(o, (-12, 5, 60, 84), kam, (-46, 34, -30, 130), kiellot=[(*p10, 3.4)], linjat=[(tuple(kam), (5.0, -8), 2.6), (tuple(kam), (-3.0, 10), 2.0)], sade=.5, ala=((*p10, 3.0), (7, 8, 3.6)), kaista=(-160, 120), pysakki=True)
-    PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa).lamppu.visible_glossy = True
+    PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa, maa=maa).lamppu.visible_glossy = True
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     z = float(maa(*p10))
     # bussi tulee tien omaa kaarretta pitkin ja on otoksen lopussa juuri ennen pysäkkiä
@@ -807,7 +807,7 @@ def y11(o):
     sv = np.array([-d[1], d[0]])
     loppu = p0 + d * 22
     maa = metsassa(o, (-20, 2, 14, 48), p0 - d * 4, (-44, 34, -70, 70), linjat=[(tuple(p0 - d * 6), tuple(loppu), 1.7), (tuple(p0 + d * 4), (1.6, -30), 1.1)], sade=.7, ala=((-9, 26, 2.6), (7, 12, 3.6)), kaista=(-130, 90), tiheys=.055, pysakki=True)
-    PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa).lamppu.visible_glossy = True
+    PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa, maa=maa).lamppu.visible_glossy = True
     ME.pyora_lumessa(o, maa, 3.96, -2.745, -.06).ketju_irti = lambda t: (.30, .010)          # sama pyörä nojaa katokseen kuin seuraavassa kuvassa
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e = juoksee(o, h, maa, su, tuple(p0), kumara=.24, pituus=1.25)

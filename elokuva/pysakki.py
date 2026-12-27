@@ -438,9 +438,10 @@ class Pysakki:
     sulat: {"taka0" | "taka1" | "taka2" | "vasen" | "oikea": [sulat]} (ks. Huurrelasi). lampun_teho(t) 0..1."""
     L, S, K_ = 3.6, 1.5, 2.40
 
-    def __init__(self, o, paikka=PAIKKA, suunta=SUUNTA, sulat=None, huurre=.85, lampun_teho=1.0, rivit=("7 KOLI", "3 MIN"), piste=0.0, lampun_valo=2600, katosvalo=9.0, lamppu=(-2.55, -1.05), merkki=(-4.1, -1.15)):
+    def __init__(self, o, paikka=PAIKKA, suunta=SUUNTA, sulat=None, huurre=.85, lampun_teho=1.0, rivit=("7 KOLI", "3 MIN"), piste=0.0, lampun_valo=2600, katosvalo=9.0, lamppu=(-2.55, -1.05), merkki=(-4.1, -1.15), maa=None):
         self.o, self.M, self.paikka, self.suunta, sulat = o, _maail(paikka, suunta), np.asarray(paikka, float), suunta, sulat or {}
         self.isa = _tyhja("pysakki", paikka, suunta)
+        self.maa_z = lambda x, y: 0.0 if maa is None else float(np.asarray(maa(*self.M((x, y, 0))[:2]), float))      # maan pinta: tie on pysäkillä 5 cm laatan nollakohdan alapuolella, ja lumikasat leijuivat (28.12.2026)
         te, be, pu, lu = _m_teras(), Q.m_yks("Betonilaatta", (.24, .25, .27), .85, kuoppa=.3), _m_puu(), m_pehmealumi()
         L, S, K_ = self.L, self.S, self.K_
         a, osat, z0 = .055, [], .10
@@ -470,7 +471,7 @@ class Pysakki:
         for n_, x, s_ in (("vasen", X[0], 5), ("oikea", X[-1], 6)):
             self.lasit[n_] = Huurrelasi(o, (x, (yt + ye) / 2, lz), (yt - ye - a - .012, lk), math.pi / 2, huurre=huurre, sulat=sulat.get(n_, ()), siemen=s_, nimi=f"lasi_{n_}", isa=self.isa)
         # lunta lasien alareunalla ulkopuolella ja laatalla
-        osat += [lumipatja("alalumi", -L / 2 + .02, L / 2 - .02, yt + .035, yt + .42, -.03, .30, lu, kinos=-.35, siemen=2)]
+        osat += [lumipatja("alalumi", -L / 2 + .02, L / 2 - .02, yt + .035, yt + .42, self.maa_z(0, yt + .2) - .03, .30 - self.maa_z(0, yt + .2), lu, kinos=-.35, siemen=2)]
         osat += [lumipatja("laatan_lumi", -L / 2 - .2, L / 2 + .2, -S / 2 - .20, -S / 2 + .42, z0 - .006, .016, lu, yli=.0, kinos=.6, siemen=3)]
         # penkki: rimat, sivulle jätetty paikka roskikselle
         self.istuin_z = z0 + .46
@@ -539,7 +540,7 @@ class Pysakki:
             return ulos
         ya, yb = sorted((y + puoli * .045, y + puoli * (y0 + W + .004)))
         ulos += [lumipatja("merkin_lumi", x - .026, x + .026, ya, yb, Z + K / 2, .028, lu, tark=.010, yli=.004, kinos=.3, siemen=6)]
-        ulos += [lumipatja("tolpan_kinos", x - .22, x + .22, y - .2, y + .2, -.01, .09, lu, siemen=8)]
+        ulos += [lumipatja("tolpan_kinos", x - .22, x + .22, y - .2, y + .2, self.maa_z(x, y) - .015, .095 - self.maa_z(x, y), lu, siemen=8)]
         return ulos
 
     def _lamppu(self, p, teho, k):
@@ -554,7 +555,7 @@ class Pysakki:
         self.m_lamppu = Q.m_valo("Lampun_m", LAMMIN, 40)
         ulos += [Q.laatikot("lampun_lasi", [c - [0, 0, .044]], [(.20, .46, .012)], self.m_lamppu, viiste=.005)]
         ulos += [lumipatja("lampun_lumi", x - .14, x + .14, y - 1.80, y - 1.20, 6.565, .10, m_pehmealumi(), kinos=.2, siemen=9)]
-        ulos += [lumipatja("lampun_kinos", x - .3, x + .3, y - .3, y + .3, -.01, .16, m_pehmealumi(), siemen=10)]
+        ulos += [lumipatja("lampun_kinos", x - .3, x + .3, y - .3, y + .3, self.maa_z(x, y) - .015, .165 - self.maa_z(x, y), m_pehmealumi(), siemen=10)]
         self.lampun_paikka = self.M(c - [0, 0, .06])
         v = self.lamppu = _spot(o, "Katulamppu", LAMMIN, 138, .85, .11)
         v["keila"] = 1
@@ -570,7 +571,7 @@ class Merkki:
     """Pelkkä keltainen linja-autopysäkin kilpi tolpassaan (sama kuin katoksella): paikka = tolpan juuri; puoli = 1: penkereen länsireunalla kilpi osoittaa tielle päin ja erottuu taivasta vasten irti aurauskepistä. Kilpi katsoo tien suuntaan molempiin suuntiin."""
     def __init__(self, o, paikka, suunta=SUUNTA, lumi=False, puoli=1):
         paikka = np.asarray(paikka, float) - [0, 0, .15]                                                     # pientareella tolppa on lyhyempi: koko kilpi mahtuu kuvaan hänen päänsä yläpuolelle
-        self.M, self.isa = _maail(paikka, suunta), _tyhja("merkki", paikka, suunta)
+        self.M, self.isa, self.maa_z = _maail(paikka, suunta), _tyhja("merkki", paikka, suunta), lambda x, y: 0.0
         self.osat = Pysakki._merkki(self, (0.0, 0.0), None, m_pehmealumi(), lumi, puoli)
         for q in self.osat:
             q.parent = self.isa

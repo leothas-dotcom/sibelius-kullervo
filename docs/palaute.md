@@ -52,6 +52,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | 2 | 0:10 | a01, a02, a02b, m01, m19, y-otokset | pyörä nojaa tukijalasta poispäin | tehty: nojaa tukijalkaansa |
 | 3 | 1:33 | m01 | lumiselle tielle renkaanjäljet siihen, mistä on ajettu | tehty: ura kaartuu tietä pitkin kameran vierestä pyörän alle |
 | 4 | – | y12, y22b, v01b, p01 | itse löydetty: bussin vasemmat renkaat 3–4 cm ilmassa | tehty: kori kallistuu tien mukana |
+| 4b | 3:50 | y02 ja muut pysäkkikuvat | itse löydetty: merkin ja lampun juuren lumikasat 4 cm ilmassa | tehty: lasketaan maan pintaan (`Pysakki(maa=...)`) |
 | 5 | – | lähikuvat | itse löydetty: päälaen suortuvat risteilivät kuin tikut (vain 4K) | tehty: suortuvaksi vain hius, joka kulkee naapuriensa suuntaan |
 
 **Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä.
