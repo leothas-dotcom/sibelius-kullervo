@@ -19,7 +19,19 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Siveltimenvetojen näyte ja koodi | `naytteet/` |
 | Hylätty versio 1 (puunukke, kehto) | `hylatyt/` |
 
-**Kokeen ajo** (ruudut C-levylle, F on täynnä):
+**Missä tavarat ovat (kirjanpito, päivitetään samalla kun jotain syntyy tai poistuu):**
+
+| Mitä | Missä | Koko | Säilytys |
+|---|---|---|---|
+| Levytyksen wav ja mittaukset | `build/berglund1970_osa2/` | 288 Mt | pysyvä, tarvitaan ajoitukseen |
+| Vuoden 1950 filmi ja siitä luetut kasvopisteet | `build/osa2/mocap/` | 195 Mt | kunnes kasvot on hyväksytty |
+| 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
+| Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
+| Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
+
+Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`, poistetaan, kun video on koottu.
+
+**Kokeen ajo:**
 ```
 BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 .venv/Scripts/python.exe osa2/koe/maalari.py <ruudut> <maalatut> 0:259:2     # lisää halonen tai gallen = koko pätkä yhdellä tavalla

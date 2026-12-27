@@ -5,7 +5,7 @@
 "nimi": "Viisikko",
 "tuntomerkki": "Pitkä ääni (noin 1 s) ja heti perään viisi lyhyttä lyöntiä samalla sävelellä, sitten tyhjää tai vastaus. Lyöntien väli on 0,13–0,16 s, purkauksissa 0,19–0,20 s. Kulkee yleensä pareittain peräkkäisissä tahdeissa. Sama rytmi muuttaa luonnettaan: hiljainen kehto, koko orkesterin isku, torvikutsu, raskas purkaus.",
 "varmuus": "varma",
-"todiste": "Viisi lyöntiä laskettu voiman noususta paljaissa kohdissa: 0:06, 5:57, 6:27, 6:30, 6:33, 8:35, 8:38, 9:44, 9:46, 11:43, 11:53. Yhdistämisessä katsottu uudestaan kuvista a.png, d.png, e.png, f.png, h.png, z1.png ja z2.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista. Hiljaisissa kohdissa parin pitkä ääni näkyy selvästi, mutta lyöntien lukumäärä ei aina.",
+"todiste": "Viisi lyöntiä laskettu voiman noususta paljaissa kohdissa: 0:06, 5:57, 6:27, 6:30, 6:33, 8:35, 8:38, 9:44, 9:46, 11:43, 11:53. Yhdistämisessä katsottu uudestaan kuvista a.png, d.png, e.png, f.png, h.png, z1.png ja z2.png Hiljaisissa kohdissa parin pitkä ääni näkyy selvästi, mutta lyöntien lukumäärä ei aina.",
 "esiintymat": [
 {
 "alku": 2.58,
@@ -288,7 +288,7 @@
 "nimi": "Loitsu",
 "tuntomerkki": "Ahdas, junnaava sävelmä: viisi tasaista neljäsosaa (yksi alempi, kolme samaa ylempää, paluu alas), väli 0,45–0,48 s, sitten kaksi nopeampaa säveltä ja pitkä ääni. Siis hidas viisikko, noin kolme kertaa lyöntiviisikkoa hitaampi. Koko lause noin 5,7 s; toinen ääni vastaa usein puolivälissä. Ajat alla koskevat viittä neljäsosaa.",
 "varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi saman sävelmän toisistaan riippumatta (mallihaku 0,69–0,86). Tarkistettu kuvista b.png, c.png ja g.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista.",
+"todiste": "Kaksi kuuntelijaa löysi saman sävelmän toisistaan riippumatta (mallihaku 0,69–0,86). Tarkistettu kuvista b.png, c.png ja g.png",
 "esiintymat": [
 {
 "alku": 53.4,
@@ -461,7 +461,7 @@
 "nimi": "Laskeva laulu",
 "tuntomerkki": "Pitkä kehtolaulu ylä-äänessä: lähtee ylhäältä, laskee, hypähtää takaisin ylös ja laskee taas alemmas. Sävelet noin 1–1,5 s, koko laulu noin 12 s.",
 "varmuus": "varma",
-"todiste": "Sama sävelkulku mallihaussa eri korkeuksilta (0,53–0,72) ja luettu kuvista. Tarkistettu alut kuvista a.png, b.png ja h.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista.",
+"todiste": "Sama sävelkulku mallihaussa eri korkeuksilta (0,53–0,72) ja luettu kuvista. Tarkistettu alut kuvista a.png, b.png ja h.png",
 "esiintymat": [
 {
 "alku": 26.3,
@@ -494,7 +494,7 @@
 "nimi": "Laskeva vastaus",
 "tuntomerkki": "Viisikkoparin perään tuleva lyhyt lause: pitkä sävel, pudotus ja vielä askel alas pitkälle äänelle (Gis–E–D). Outo ja painava. Kesto 3–5 s, pitemmässä muodossa vielä kaksi säveltä.",
 "varmuus": "varma",
-"todiste": "Mallihaku 0,61–0,77. Tulee lähes aina samassa paikassa: noin 5,5–6,5 s viisikkoparin alusta. Tarkistettu kuvista a.png, d.png, h.png, q.png ja z2.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista.",
+"todiste": "Mallihaku 0,61–0,77. Tulee lähes aina samassa paikassa: noin 5,5–6,5 s viisikkoparin alusta. Tarkistettu kuvista a.png, d.png, h.png, q.png ja z2.png",
 "esiintymat": [
 {
 "alku": 8.5,
@@ -562,7 +562,7 @@
 "nimi": "Huuto",
 "tuntomerkki": "Yksi korkea, kirkas, paikallaan pysyvä ääni noin 1–1,4 s loitsun lauseen loppuäänen päällä, usein perässä nopea syöksy alas. Toistuu noin 5,6 s välein.",
 "varmuus": "varma",
-"todiste": "Suora kirkas viiva muun kudoksen yläpuolella. Kiistanalaiset kohdat katsottu uudestaan kuvista b.png, c.png ja g.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista.",
+"todiste": "Suora kirkas viiva muun kudoksen yläpuolella. Kiistanalaiset kohdat katsottu uudestaan kuvista b.png, c.png ja g.png",
 "esiintymat": [
 {
 "alku": 57.4,
@@ -655,7 +655,7 @@
 "nimi": "Isku ja katkos",
 "tuntomerkki": "Koko orkesteri lyö täydellä voimalla ja lopettaa kerralla. Jäljelle jää salin kaiku tai yksi ainoa ääni.",
 "varmuus": "varma",
-"todiste": "Voimakäyrän pudotukset mitattu (30 dB noin 1,2 sekunnissa kolmessa viimeisessä). Kuvat C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/z_voima.png ja s11.png sekä yhdista/i.png.",
+"todiste": "Voimakäyrän pudotukset mitattu (30 dB noin 1,2 sekunnissa kolmessa viimeisessä). Kuvat ja s11.png sekä yhdista/i.png.",
 "esiintymat": [
 {
 "alku": 406.05,
@@ -688,7 +688,7 @@
 "nimi": "Yksinäinen sointu",
 "tuntomerkki": "Muu orkesteri vaikenee ja muutama puhallin pitää sointua 4–5,5 s. Neljässä kohdassa kolmen soinnun ele: sointu, naapurisointu, sama sointu takaisin ja jää soimaan.",
 "varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kolmen soinnun ele mallihaussa 0,74–0,76. Kuvat C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/melodia/y_soinnut.png ja eleet/s11.png. Soitinta ei voi varmistaa.",
+"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kolmen soinnun ele mallihaussa 0,74–0,76. Kuvat ja eleet/s11.png. Soitinta ei voi varmistaa.",
 "esiintymat": [
 {
 "alku": 179.8,
@@ -736,7 +736,7 @@
 "nimi": "Paimensävelmä",
 "tuntomerkki": "Kevyt puupuhallinaihe: pitkä sävel ja viisi keinuvaa säveltä alas (D–C–D–C–B), noin 1,1 s. Perässä usein hyppy ylös ja trilli.",
 "varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa luki samat sävelet; 5:03 mallihaussa 0,74. Katsottu uudestaan kuvasta C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista/z3.png.",
+"todiste": "Kaksi kuuntelijaa luki samat sävelet; 5:03 mallihaussa 0,74. Katsottu uudestaan kuvasta",
 "esiintymat": [
 {
 "alku": 254,
@@ -769,7 +769,7 @@
 "nimi": "Kiertävä sävelmä",
 "tuntomerkki": "Hiljainen, sidottu sävelmä liikkumattoman matalan Fis-äänen päällä: nousee pikkuaskelin, palaa, hypähtää ja huokaa puolisävelen alas (Cis–D–E–Cis–E–G–Fis). Lause 5–6 s, jakso noin 25 s.",
 "varmuus": "varma",
-"todiste": "Mallihaku 0,79–0,80, sävelet samat rinnakkain kuvassa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/melodia/y_kierto.png.",
+"todiste": "Mallihaku 0,79–0,80, sävelet samat rinnakkain kuvassa",
 "esiintymat": [
 {
 "alku": 203.5,
@@ -787,7 +787,7 @@
 "nimi": "Trilli",
 "tuntomerkki": "Korkea ääni värisee tiheästi kahden sävelen välillä. Paimenessa sitä edeltää kaksi lyhyttä nousevaa ääntä kuin linnulla; lopulla se muuttuu uhkaavaksi.",
 "varmuus": "varma",
-"todiste": "Sahalaita sointikuvassa. Myös 11:20–11:32 trillit näkyvät leveinä värisevinä nauhoina kuvissa q.png ja g.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista. Että uhkaavat trillit ovat samaa lintua, on tulkinta.",
+"todiste": "Sahalaita sointikuvassa. Myös 11:20–11:32 trillit näkyvät leveinä värisevinä nauhoina kuvissa q.png ja g.png Että uhkaavat trillit ovat samaa lintua, on tulkinta.",
 "esiintymat": [
 {
 "alku": 260,
@@ -840,7 +840,7 @@
 "nimi": "Kiepahdus",
 "tuntomerkki": "Korkealla pysyvästä äänestä nopea pieni kieppi alas, alle sekunti. Huilumainen; jää lopulta yksin.",
 "varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kiepit näkyvät vinoina viivoina kuvissa f.png ja z3.png kansiossa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista.",
+"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kiepit näkyvät vinoina viivoina kuvissa f.png ja z3.png",
 "esiintymat": [
 {
 "alku": 313.2,
@@ -868,7 +868,7 @@
 "nimi": "Matala aalto",
 "tuntomerkki": "Matalat jouset juoksevat kaarena ylös ja alas kerran tahdissa (noin 2,8 s) täyden orkesterin alla. Molemmilla kerroilla sen aloittavat limittäiset nousevat juoksut.",
 "varmuus": "varma",
-"todiste": "Siniaaltomaiset kaaret kuvissa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/z_aalto1.png ja z_aalto2.png; nousut kuvissa yhdista/b.png ja q.png.",
+"todiste": "Siniaaltomaiset kaaret kuvissa ja z_aalto2.png; nousut kuvissa yhdista/b.png ja q.png.",
 "esiintymat": [
 {
 "alku": 152.7,
@@ -886,7 +886,7 @@
 "nimi": "Yksin jäävä linja",
 "tuntomerkki": "Kaikki muu lakkaa ja korkea linja laskeutuu yksin hitaasti alas. Alla ei ole mitään. Perästä alkaa molemmilla kerroilla loitsu.",
 "varmuus": "todennäköinen",
-"todiste": "Alarekisteri musta linjan alla: C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/yhdista/i.png. Sama ele ja paikka muodossa, mutta eri sävelet.",
+"todiste": "Alarekisteri musta linjan alla: Sama ele ja paikka muodossa, mutta eri sävelet.",
 "esiintymat": [
 {
 "alku": 407,
@@ -904,7 +904,7 @@
 "nimi": "Sekunnin hiljaisuus",
 "tuntomerkki": "Kaikki vaikenee, vain sali kuuluu. Lähes joka kerta noin sekunnin mittainen.",
 "varmuus": "varma",
-"todiste": "Taso mitattu alle +4 dB:n, kun huiput ovat noin 50 dB. Kuvat C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/s03.png, s04.png, s05.png, s11.png ja s13.png.",
+"todiste": "Taso mitattu alle +4 dB:n, kun huiput ovat noin 50 dB. Kuvat s04.png, s05.png, s11.png ja s13.png.",
 "esiintymat": [
 {
 "alku": 202.7,
@@ -982,7 +982,7 @@
 "nimi": "Viisi loppusointua",
 "tuntomerkki": "Sama H-sointu paisuu tyhjästä ja vaipuu takaisin kuin hengitys, viisi kertaa. Määrä on sama kuin viisikossa, mutta yhteys on tulkinta.",
 "varmuus": "varma",
-"todiste": "Viisi paisutusta ja neljä taukoa: C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/s13.png. Kuuntelijoiden alkuajoista (0,3–0,7 s ero) valittu tasomittaukseen perustuvat.",
+"todiste": "Viisi paisutusta ja neljä taukoa: Kuuntelijoiden alkuajoista (0,3–0,7 s ero) valittu tasomittaukseen perustuvat.",
 "esiintymat": [
 {
 "alku": 809.8,
@@ -1015,7 +1015,7 @@
 "nimi": "Kehdon keinu",
 "tuntomerkki": "Basson hidas kahden äänen keinu (H ja Fis), noin 1 s välein, kolme keinahdusta tahdissa. Välillä pelkistyy kahdeksi matalaksi askeleeksi tai yhdeksi syväksi ääneksi tahdissa.",
 "varmuus": "todennäköinen",
-"todiste": "Jaksollisuus 0,98 / 1,97 / 2,96 s; askelparit näkyvät kuvissa C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/z_pari.png ja yhdista/q.png. Kahden matalan askeleen liittäminen tähän on yhdistäjän ratkaisu: samat sävelet ja sama tahti.",
+"todiste": "Jaksollisuus 0,98 / 1,97 / 2,96 s; askelparit näkyvät kuvissa ja yhdista/q.png. Kahden matalan askeleen liittäminen tähän on yhdistäjän ratkaisu: samat sävelet ja sama tahti.",
 "esiintymat": [
 {
 "alku": 2.5,
@@ -1063,7 +1063,7 @@
 "nimi": "Loitsun askel",
 "tuntomerkki": "Basson tasainen lyhyt kävely loitsun alla, askel noin 0,93 s välein. Lauseen lopussa kolme raskasta syvää ääntä. Myöhemmin askel muuttuu jyskeeksi.",
 "varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi saman kuvion; mallihaku 0,73–0,75. Kuva C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/melodia/x_basso.png ja yhdista/b.png. Myöhempien kohtien yhteys on tulkinta.",
+"todiste": "Kaksi kuuntelijaa löysi saman kuvion; mallihaku 0,73–0,75. Kuva ja yhdista/b.png. Myöhempien kohtien yhteys on tulkinta.",
 "esiintymat": [
 {
 "alku": 53.2,
@@ -1091,7 +1091,7 @@
 "nimi": "Matala ryöppy",
 "tuntomerkki": "Bassojen ja sellojen lyhyt, sakea juoksu alhaalta, noin sekunti, joka työntää seuraavan äänen liikkeelle.",
 "varmuus": "varma",
-"todiste": "Tumma läikkä matalassa rekisterissä juuri ennen kirkastumista: C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/z_huuto1.png ja z_purk.png, myös yhdista/d.png. Yksittäisiä säveliä ei erota.",
+"todiste": "Tumma läikkä matalassa rekisterissä juuri ennen kirkastumista: ja z_purk.png, myös yhdista/d.png. Yksittäisiä säveliä ei erota.",
 "esiintymat": [
 {
 "alku": 26.3,
@@ -1144,7 +1144,7 @@
 "nimi": "Luonnon solina",
 "tuntomerkki": "Kahden sävelen nopea tasainen keinunta keskirekisterissä paimenen alla, ääniä noin 0,19–0,20 s välein. Tausta, ei melodia.",
 "varmuus": "varma",
-"todiste": "Helminauhamainen kuvio ja jaksollisuus 0,19/0,38 s: C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/z_murina1.png ja z_murina2.png. Mitattu, ettei se ryhmity viisikoiksi.",
+"todiste": "Helminauhamainen kuvio ja jaksollisuus 0,19/0,38 s: ja z_murina2.png. Mitattu, ettei se ryhmity viisikoiksi.",
 "esiintymat": [
 {
 "alku": 263,
@@ -1182,7 +1182,7 @@
 "nimi": "Liikkumaton Fis",
 "tuntomerkki": "Matala Fis soi pohjalla taukoamatta, vaikka kaikki yläpuolella vaihtuu. Lopussa se asettuu H-sävelelle.",
 "varmuus": "varma",
-"todiste": "Yhtenäinen viiva 92 Hz:n kohdalla, yli 9 dB naapurisävelten yläpuolella: C:/Users/nikok/AppData/Local/Temp/claude/s/487661719868/scratchpad/teemat/eleet/s00.png, s06.png, s08.png, s10.png ja s12.png.",
+"todiste": "Yhtenäinen viiva 92 Hz:n kohdalla, yli 9 dB naapurisävelten yläpuolella: s06.png, s08.png, s10.png ja s12.png.",
 "esiintymat": [
 {
 "alku": 2.5,

@@ -69,7 +69,7 @@ Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi
 - Seuraava kohtaus alkaa siitä, mitä edellinen jätti.
 
 ## 4a. Kohtaus 1: Leipiä järvelle (0:00–0:53, kehto 1) – ehdotus Nikolle 27.12.
-**Paikka:** järven ranta kesäillassa, sama kuin tyylikokeessa. Poika on noin kuusi, yksin.
+**Paikka:** järven ranta kesäillassa, sama kuin tyylikokeessa. Poika on noin kahdeksan (niin kuin maalausten pojat), yksin.
 **Hän haluaa** jonkun, joka vastaa. **Hän tekee** sen, minkä osaa: heittää leipiä. **Seuraus:** joutsenperhe tulee, hän haluaa pitää sen luonaan, heittää liian kovaa ja jää yksin.
 **Keksintö:** viisikko on leipien heitto. Pitkä ääni on heitto ja kiven lento, viisi lyhyttä ovat viisi hyppyä veden pintaan (0,15 s välein), ja sitten kivi uppoaa: kuudes jää tulematta.
 
@@ -89,6 +89,13 @@ Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi
 
 **Sauma kohtaukseen 2:** loitsun ensimmäisellä äänellä 0:53,4 hän kääntyy hongan puoleen. Jos kukaan ei jää, hän tekee perheen itse: ensimmäinen viiva kaarnaan.
 **Niko 27.12.: "rakenna karkeena"**, ja kasvoista: "sun täytyy löytää niihin ne motion capturet" · "ei tarvitse niin 20 freimiä sekunnissa (...) tyylitelty piirros, niin se peittää vähän niin kuin niitä virheitä" · "Disney teki niin, että otti (...) oikeasta (...) videosta kuvaa ja sitten tavallaan läpipiirsi sen" · "hämmästyksen ja ilon ja surun (...) että se nyt oikeasti reagoi niin kuin aidosti, ettei koodata niitä irvistyksiä".
+**Ensimmäinen poika hylättiin (Niko 27.12.):** "toi vauva on (...) aivan naurettava" · "minkä takia sillä on tollainen tyynyt päällä" · "eihän toi ollut ollenkaan sen tyylin mukainen, mitä me pyydettiin. Katsoitko niitä lähdekuvia, missä oli vaikka niitä lapsia, jotka leikki niinku siellä vedessä?" Syy: poika tehtiin I osan lapsimallista eikä verrattu maalauksiin ennen näyttämistä.
+**Pojan malli on maalauksissa** (`build/osa2/viitteet/`, linkit `tutkimus/viitekuvat.md`). Mitään poikaa ei näytetä Nikolle ennen kuin se on pantu näiden viereen:
+- **Edelfelt, *Leikkiviä poikia rannalla* 1884 = päämalli.** Laiha, pitkäraajainen, noin 8–9-vuotias, lapaluut ja polvet näkyvät. Seisoo nilkkoja myöten vedessä, jalat harallaan, paino toisella jalalla. Vastavalo matalalta: valoreunus tukassa, hartioissa ja paidassa, vesi kimaltaa takana. Pyöreät rantakivet, ei kanervapenkkiä.
+- **Halonen, *Poika rannalla*:** lyhyt, melkein valkoinen tukka, päivettynyt iho, ohut paita joka myötäilee selkää, polviin kääritty lahje. Vesi vaaleaa ja lähes tyhjää.
+- **Gallen-Kallela, *Poika ja varis* 1884:** kuluneet, paikatut vaatteet, lyhyeksi leikattu tukka, seisoo aivan hiljaa ja katsoo. Tunne on asennossa ja sivuprofiilissa.
+- **Schjerfbeck, *Pellavapäinen poika*:** jos kasvot näytetään edestä, ne ovat näin yksinkertaiset: isot muodot, vähän viivoja.
+- Siis: ohut kangas eikä pullea, lyhyt tukka eikä peruukki, pitkät raajat eikä iso pää, kasvot sivulta, poika vedessä eikä kalliolla.
 **Kasvojen lähde:** *Angry Boy* (Mental Health Film Board, ohjaus Alexander Hammid, 1950; Internet Archive `AngryBoy1950` ja `AngryBoy1950_2`, merkitty public domainiksi). Hämmästys 1. kela 3:02–3:07, ilo 2. kela 13:20–13:23, suru 2. kela 10:01–10:06. Filmistä luetaan 95 kasvopistettä ruudulta (MediaPipe), ja `kohtaus1/kasvosiirto.py` ratkaisee niistä Kullervon kasvolihakset. **Heitto:** CMU 124_12 (alakautta heitto). Asennot pysyvät paikallaan 2–6 ruutua (`kohtaus1/piirros.py`).
 **Kuusi kysymystä** (`../docs/palaute.md`): 1) ranta, poika ja joutsenet on tehty kokeessa · 2) heiton malli on sivusta heitto, CMU 124_09 (frisbee), hakematta ja katsomatta · 3) yllä · 4) jalat kalliolla, kivi kädessä jo kuvan alkaessa, kivi ja vesi · 5) epävarmin on maalattu lapsen kasvo läheltä: jos se ei onnistu, taulu on hänen selkänsä takaa ja ilo näkyy siitä, että käsi laskeutuu · 6) uusi oma moottori, ei koske I osaan.
 **Tiedossa oleva riski:** kohtaus on sukua I osan porolle. Se on tarkoitus (sama mies pienenä), mutta teko, paikka ja seuraus ovat omansa.
