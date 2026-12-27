@@ -26,6 +26,8 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Levytyksen wav ja mittaukset | `build/berglund1970_osa2/` | 288 Mt | pysyvä, tarvitaan ajoitukseen |
 | Vuoden 1950 filmi ja siitä luetut kasvopisteet | `build/osa2/mocap/` | 195 Mt | kunnes kasvot on hyväksytty |
 | 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
+| Pojan kuva ja vertailu maalauksiin | `runs/osa2_poika/` | alle 2 Mt | Nikolle |
+| Pojan laskettu paita | `build/osa2/poika/` | alle 1 Mt | kunnes poika on hyväksytty |
 | Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
@@ -35,6 +37,12 @@ Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`
 ```
 BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 .venv/Scripts/python.exe osa2/koe/maalari.py <ruudut> <maalatut> 0:259:2     # lisää halonen tai gallen = koko pätkä yhdellä tavalla
+```
+
+**Poika** (`osa2/kohtaus1/`): `poika8.py` vartalo, kankaana laskettu paita ja tukka · `rantavesi.py` ranta ja valo · `maalaa_kuva.py` maalaus. Asento on tallenteen CMU 111_33 hetki 6,10 s sellaisenaan:
+```
+./elokuva/aja.sh ../osa2/kohtaus1/poikakuva.py build/osa2/ruudut/poika 200 1080x720 48 kuva 6.10 65 111_33
+.venv/Scripts/python.exe osa2/kohtaus1/maalaa_kuva.py build/osa2/ruudut/poika runs/osa2_poika/poika_v1.jpg
 ```
 
 **Seuraavaksi:** Nikon sana kohtauksesta 1, sitten se karkeana äänen kanssa. Tarkista valmiista videosta, että joka viisikko, vastaus ja tuulen aalto näkyy. Sen jälkeen kohtaus 2 (loitsu, 0:53).
