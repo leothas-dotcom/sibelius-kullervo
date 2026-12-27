@@ -1,5 +1,5 @@
 """Kohtauksen 1 ruudut videoksi äänen kanssa. Jokainen ruutu haetaan musiikin kellosta, joten leikkaukset eivät liu'u. Kamera-ajo on liuku ison taulun yli (otos["ajo"]): siveltimenvedot pysyvät maisemassa kiinni.
-kokoa.py <ulos.mp4> [t0 t1]   |   kokoa.py arkki <kuva.jpg> <t0> <t1> <väli> [leveys]        LAHDE=k: raakaversio ilman maalausta"""
+kokoa.py <ulos.mp4> [t0 t1]   |   kokoa.py arkki <kuva.jpg> <t0> <t1> <väli> [leveys]        LAHDE=r: raakaversio ilman maalausta   KOHTAUS=2 pelkkä kohtaus 2, KOHTAUS=12 molemmat yhteen menoon"""
 import os
 import subprocess
 import sys
@@ -10,10 +10,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 J = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe")]
+import importlib.util
 import otokset as OT
 from maalari import S_
 
-R = J / "build/osa2/ruudut"; AANI = J / "build/berglund1970_osa2/soundtrack.wav"; LAHDE = os.environ.get("LAHDE", "m"); W, H = 960, 640; LOPPU = OT.OTOKSET[OT.JARJESTYS[-1]]["t"][1]; HILJAA = getattr(OT, "HILJAA", 0.0); _v = {}
+KOHTAUS = os.environ.get("KOHTAUS", "1")
+if "2" in KOHTAUS:                                                                       # kohtauksen 2 otokset ovat isoilla kirjaimilla ja ruudut kansiossa ruudut2
+    _s = importlib.util.spec_from_file_location("otokset_2", J / "osa2/kohtaus2/otokset.py"); O2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(O2); OT.OTOKSET = {**OT.OTOKSET, **O2.OTOKSET}
+    if KOHTAUS == "2": OT.JARJESTYS, OT.HILJAA, OT.NIMI_AIKA = O2.JARJESTYS, -OT.OTOKSET[O2.JARJESTYS[0]]["t"][0], None
+    else: OT.JARJESTYS = OT.JARJESTYS + O2.JARJESTYS
+R = lambda o: J / "build/osa2" / ("ruudut" if o.islower() else "ruudut2"); AANI = J / "build/berglund1970_osa2/soundtrack.wav"; LAHDE = os.environ.get("LAHDE", "m"); W, H = 960, 640; LOPPU = OT.OTOKSET[OT.JARJESTYS[-1]]["t"][1]; HILJAA = getattr(OT, "HILJAA", 0.0); _v = {}
 
 
 def otos(t): return [o for o in OT.JARJESTYS if OT.OTOKSET[o]["t"][0] - 1e-6 <= t][-1]
@@ -21,7 +27,7 @@ def otos(t): return [o for o in OT.JARJESTYS if OT.OTOKSET[o]["t"][0] - 1e-6 <= 
 
 def tiedosto(o, t):
     """Lähin valmis piirros ajan t kohdalla tai sitä ennen: piirrokset pidetään paikallaan (12 sekunnissa, heitoissa 24)."""
-    D = R / f"{LAHDE}{o}"
+    D = R(o) / f"{LAHDE}{o}"
     if o not in _v: _v[o] = np.array(sorted(int(f.stem) for f in D.glob("0*.jpg")))
     i = int((t - OT.OTOKSET[o]["t"][0]) * 24 + 1e-3); k = _v[o]
     if not len(k): return None

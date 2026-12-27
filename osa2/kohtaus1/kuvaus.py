@@ -4,7 +4,7 @@ J = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/k
 a = sys.argv[sys.argv.index("--") + 1:]; ulos = pathlib.Path(a[0]); ulos.mkdir(parents=True, exist_ok=True); loki = open(ulos / "loki.txt", "w", buffering=1)
 try:
     import bpy, numpy as np, poika8 as P8, liike as M, piirros, rantavesi as RV, maisema as MS, keho as K, otokset as OT, ilmeet as IL, liikkeet as LI, joutsen as JO, nayttamo as NA; from otos import Otos
-    nimi = a[1]; q = OT.OTOKSET[nimi]; T0, T1 = q["t"]; koko = tuple(int(round(x * float(a[2]) / 2)) * 2 for x in q.get("koko", (960, 640)));      # a[2] = kerroin otoksen omaan kokoon
+    nimi = a[1]; q = dict(OT.OTOKSET[nimi], **eval(os.environ.get("KOE", "{}"))); T0, T1 = q["t"]; koko = tuple(int(round(x * float(a[2]) / 2)) * 2 for x in q.get("koko", (960, 640)));      # a[2] = kerroin otoksen omaan kokoon
     luonnos = os.environ.get("LUONNOS") == "1"; t0 = time.time(); o = Otos(T0, T1 + .04, 24); n = len(o.ruudut); h = P8.Poika8()
     e = LI.esitys(q, o, h, lambda k, t: (*OT.rata(nimi, k)(t)[:2], .7)); paa = e.P()["head"].copy()
     mitat = [e.P()[l] for l in ("head", "wrist.L", "wrist.R", "lowerarm01.L", "lowerarm01.R", "foot.L", "foot.R")] + [e.G["head"][:, :, 2] * .25]; A = None

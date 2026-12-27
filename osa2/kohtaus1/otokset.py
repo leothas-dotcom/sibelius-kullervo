@@ -1,7 +1,7 @@
-"""Kohtaus 1, "Jonon viimeinen" (0:00-0:53,4): yhdeksän otosta. Niko 27.12.2026 versiosta 2: "siinä tapahtuu nyt liikaa juttuja (...) musiikki on kuitenkin semirauhallinen (...) ensiksi vaan kuvata vähän yleismaisemaa, pidempää", ei jatkumoa, ilmeet eivät uskottavia, vesi reagoi aina kun jalka liikkuu.
+"""Kohtaus 1, "Jonon viimeinen" (0:00-0:53,4): kahdeksan otosta. Niko 27.12.2026 versiosta 3: joutsenet lähtevät vain kerran, leikkaus 0:21 jatkuvaksi, vielä enemmän rauhaa. Versiosta 2: "siinä tapahtuu nyt liikaa juttuja (...) musiikki on kuitenkin semirauhallinen (...) ensiksi vaan kuvata vähän yleismaisemaa, pidempää", ei jatkumoa, ilmeet eivät uskottavia, vesi reagoi aina kun jalka liikkuu.
 Kesäpäivä. Poika kahlaa rannassa yksin, pysähtyy ja heittää kiven. Renkaiden perästä niemen takaa tulee joutsenperhe hänen luokseen. Kun laulu alkaa, perhe lipuu rantaa pitkin, ja hän lähtee kävelemään jonon viimeisenä, poikasen perässä.
-Kun laulu sammuu, jono kääntyy syvään veteen, eikä hän pääse mukaan. Poikanen katsoo kerran taakseen. Hän jää, ja lähtee kotiin päin.
-Kolme tekoa: heittää, kävelee mukana, jää. Kävely on koko kohtauksessa samaa tallennetta 142_01 (seisoo, lähtee, kävelee, pysähtyy neljä kertaa). Kasvoja ei näytetä läheltä.
+Kun laulu sammuu, vesi syvenee, hän pysähtyy ja jono jatkaa. Poikanen katsoo kerran taakseen. Hän jää, ja lähtee kotiin päin.
+Kolme tekoa: heittää, kävelee mukana, jää. Kävely on koko kohtauksessa samaa tallennetta 142_01 (seisoo, lähtee, kävelee, pysähtyy neljä kertaa). Yksi lähikuva, jossa hymy sammuu.
 liike = (tallenne, [(musiikin hetki, tallenteen hetki)...]) tai ("kavely", [askelten hetket]) tai ("seiso", None); suunta asteina (90 = oikealle, 180 = järvelle, 0 = rantaan); paikka = jalkojen paikka hetkellä "ankkuri" (oletus otoksen alku); jatko = hetki, josta alkaen hän seisoo
 katso = [(hetki, kohde)]: kohde (x, y, z) tai joutsenen numero; heijaste = [(hetki, teho)]: auringon heijastus vedestä; poika=False: hän ei ole kuvassa; ajo = rajaus ison taulun yli [(hetki, keskikohta x, y, leveys)] taulun osina."""
 import math
@@ -14,33 +14,31 @@ _h = V3[0] - .335
 HILJAA = 1.5
 NIMI = [("KULLERVO", 74, 128, 26), ("II  Kullervon nuoruus", 25, 196, 5), ("Jean Sibelius, op. 7", 19, 232, 4)]
 NIMI_AIKA = (-1.2, .2, 3.0, 4.4)
-P1, P2, P3 = (-.32, .15), (2.72, .62), (6.25, 4.35)                                      # heittopaikka · otosten e ja f sauma · minne asti hän pääsee
+P1, P2, P3 = (-.32, .15), (1.62, .73), (2.80, 2.86)                                      # heittopaikka · otosten d ja e sauma · minne asti hän pääsee
 SUURI = ((1.9, -14.5, 5.6), (-1.0, 6.0, 6.3), 25)                                       # avaus ja loppu: sama iso maisema
 OTOKSET = {
     "a": dict(t=(-1.5, 8.5), liike=("142_01", [(-1.6, .02), (2.5, 1.95), (8.7, 8.15)]), suunta=266, paikka=(3.9, .75), kamera=SUURI, kourat=.3, koko=(1344, 2100), ruudut=[(0, 90, 30), (90, 241, 2)], ajo=[(-1.5, .5, .213, 1), (2.45, .5, .213, 1), (7.6, .47, .612, .78), (8.5, .47, .615, .775)]),
     "b": dict(t=(8.5, 14.4), rantaan=True, liike=("142_01", [(8.4, 7.85), (14.5, 13.95)]), suunta=268, paikka=P1, ankkuri=14.3, kamera=((3.4, 9.6, .80), (.75, .2, 1.30), 34), kourat=.3, koko=(1152, 768), ajo=[(8.5, .53, .51, .86), (14.4, .49, .50, .86)]),
-    "c": dict(t=(14.4, 20.5), liike=("111_33", [(14.3, IRTI + 14.3 - _h), (20.6, IRTI + 20.6 - _h)]), suunta=150, paikka=P1, kamera=((.95, -4.70, 2.15), (.75, 3.5, 1.10), 29), kourat=(.35, .95), heitto=V3, joutsenet=True),
-    "d": dict(t=(20.5, 26.4), liike=("seiso", None), suunta=160, paikka=P1, katso=[(20.5, 0)], kamera=((1.60, -2.60, 1.50), (.42, 3.27, .95), 28), kourat=.3, joutsenet=True),
-    "e": dict(t=(26.4, 31.3), liike=("142_01", [(26.3, 25.15), (31.4, 30.25)]), suunta=100, paikka=P1, katso=[(26.4, 1)], kamera=((2.1, -9.6, 3.60), (1.6, 5.0, 2.55), 26), kourat=.3, joutsenet=True, koko=(1248, 832), ajo=[(26.4, .47, .52, .90), (31.3, .53, .54, .84)]),
-    "f": dict(t=(31.3, 38.1), liike=("142_01", [(31.2, 17.55), (36.0, 22.35), (38.2, 22.6)]), suunta=124, paikka=P2, jatko=36.0, katso=[(31.3, 1)], kamera=((3.6, -4.9, 1.45), (4.4, 3.2, .92), 28), kourat=.3, joutsenet=True, koko=(1536, 768), ajo=[(31.3, .40, .52, .72), (36.0, .56, .52, .72), (38.1, .58, .52, .72)]),
-    "g": dict(t=(38.1, 44.2), liike=("142_01", [(38.0, 38.0), (41.8, 41.8), (44.3, 42.1)]), suunta=150, paikka=P3, ankkuri=42.2, jatko=41.6, katso=[(38.1, 1)], kamera=((8.5, -3.0, 2.00), (7.50, 5.0, .95), 31), kourat=.3, joutsenet=True),
-    "h": dict(t=(44.2, 49.0), rantaan=True, liike=("seiso", None), suunta=150, paikka=P3, katso=[(44.2, 1)], kamera=((12.4, 12.6, 2.90), (6.74, 6.94, .24), 50), kourat=.3, joutsenet=True),
-    "i": dict(t=(49.0, 53.4), liike=("82_10", [(48.9, .02), (51.3, .60), (53.6, 2.90)]), suunta=60, paikka=P3, kamera=SUURI, kourat=.3, joutsenet=True, koko=(1344, 2100), ajo=[(49.0, .60, .612, .74), (53.4, .59, .60, .80)]),
+    # yksi katkeamaton otos heitosta siihen, että joutsenet ovat hänen luonaan (Niko: leikkaus 0:21 ei ollut jatkuva)
+    "c": dict(t=(14.4, 26.4), liike=("111_33", [(14.3, IRTI + 14.3 - _h), (20.4, IRTI + 20.4 - _h), (26.6, IRTI + 21.0 - _h)]), suunta=150, paikka=P1, jatko=18.6, katso=[(18.4, 0), (24.6, 1)], kamera=((1.15, -5.0, 2.15), (1.05, 3.5, 1.05), 27), kourat=.3, heitto=V3, joutsenet=True, koko=(1344, 896), ruudut=[(0, 72, 1), (72, 289, 2)], ajo=[(14.4, .50, .50, 1.0), (17.5, .50, .50, .98), (26.4, .47, .56, .72)]),
+    "d": dict(t=(26.4, 31.3), liike=("142_01", [(26.3, 1.75), (31.4, 6.85)]), suunta=112, paikka=(-.08, .44), katso=[(26.4, 1)], kamera=((2.1, -9.6, 3.60), (1.6, 5.0, 2.55), 26), kourat=.3, joutsenet=True, koko=(1248, 832), ajo=[(26.4, .47, .52, .90), (31.3, .50, .54, .82)]),
+    # yksi lähtö: hän kävelee mukana, vesi syvenee, hän pysähtyy ja jono jatkaa (Niko: "se 1 kerta riittää")
+    "e": dict(t=(31.3, 40.1), liike=("142_01", [(31.2, 6.65), (36.6, 12.05), (40.2, 12.2)]), suunta=138, paikka=P2, jatko=36.6, katso=[(31.3, 1)], kamera=((6.6, -4.3, 1.75), (3.3, 3.4, .95), 26), kourat=.3, joutsenet=True, koko=(1728, 864), ajo=[(31.3, .36, .53, .56), (37.4, .47, .52, .56), (40.1, .50, .51, .62)]),
+    # ainoa lähikuva: hymy sammuu, kun alun musiikki palaa (oikea 9-vuotias, UpStory)
+    "f": dict(t=(40.1, 44.2), liike=("seiso", None), suunta=152, paikka=P3, katso=[(40.1, (4.6, 6.6, .7))], kamera=((2.18, 4.54, 1.03), (2.79, 2.86, .94), 62), kourat=.3, ilme=[(40.1, "haikeus_poika", .05)], koko=(1152, 768), ajo=[(40.1, .47, .425, .85), (44.2, .46, .415, .79)]),
+    "g": dict(t=(44.2, 49.0), rantaan=True, liike=("seiso", None), suunta=150, paikka=P3, katso=[(44.2, 1)], kamera=((8.6, 13.4, 2.50), (3.6, 6.0, .60), 42), kourat=.3, joutsenet=True),
+    "h": dict(t=(49.0, 53.4), liike=("82_10", [(48.9, .02), (51.3, .60), (53.6, 2.90)]), suunta=60, paikka=P3, kamera=SUURI, kourat=.3, joutsenet=True, koko=(1344, 2100), ajo=[(49.0, .55, .612, .74), (53.4, .54, .60, .80)]),
     # kasvokoe, ei kuulu kohtaukseen: hymy syntyy, laantuu ja sammuu haikeudeksi
     "z": dict(t=(0.0, 10.0), liike=("seiso", None), suunta=150, paikka=(2.72, .62), katso=[(0.0, (6.0, 5.5, .7))], kamera=((4.35, 1.35, 1.16), (2.70, .66, 1.10), 62), kourat=.3, ilme=[(0.0, "hymy_hidas", .1), (4.9, "haikeus_poika", .25)]),
 }
-JARJESTYS = "abcdefghi"
+JARJESTYS = "abcdefgh"
 MATKAT = (3.6, 5.3, 6.7, 7.9, 8.8)                                                       # kiven hyppyjen matkat (m)
 
-# emo, isä ja poikanen järjestyksessä 0 = emo, 1 = poikanen, 2 = isä: [(hetki, x, y)] tai [(hetki, x, y, suunta asteina)]. Laskeva lause on joutsenet: 20,5 ne tulevat luo, 44,2 ne lähtevät
-JOUTSENET = {
-    "c": ([(15.4, 7.2, 28.0), (16.8, 6.0, 26.6), (20.6, 3.6, 23.0)], [(16.6, 8.4, 28.8), (18.0, 6.9, 27.4), (20.6, 5.2, 25.0)], [(16.0, 7.8, 28.4), (17.4, 6.5, 27.0), (20.6, 4.4, 24.0)]),
-    "d": ([(20.4, 1.9, 7.6), (23.2, .90, 4.6), (24.8, 1.5, 2.7), (26.6, 3.3, 1.7)], [(20.4, 2.6, 10.0), (23.2, 1.5, 7.0), (25.2, .95, 4.6), (26.6, 1.2, 3.0)], [(20.4, 2.3, 8.8), (23.2, 1.1, 5.8), (25.0, 1.2, 3.6), (26.6, 2.3, 2.2)]),
-}
-# laulusta alkaen koko perhe ja poika kulkevat samaa reittiä: kaari metreinä, ja poikasen paikka sillä. Poika tulee puolitoista metriä poikasen perässä ja pysähtyy, reitti jatkuu ulos selälle
-REITTI = [(-.2, .3), (1.3, .5), (2.7, .72), (3.9, 1.35), (5.0, 2.45), (5.8, 3.8), (6.5, 5.5), (7.3, 7.7), (8.2, 10.1), (9.3, 13.0), (10.5, 16.5), (11.6, 20.5), (12.4, 25.0)]
-KULKU = [(26.0, 1.20), (31.3, 4.45), (35.0, 6.70), (38.1, 8.90), (44.2, 13.30), (46.3, 13.90), (49.0, 16.0), (53.6, 20.6)]
-VALIT = (2.95, 0.0, 1.5)                                                                  # emo, poikanen, isä: matka poikasen edellä
+# koko perhe kulkee YHTÄ reittiä koko kohtauksen ajan, joten lintu ei hyppää leikkauksessa: vasemmalta ulapalta hänen eteensä, rantaa pitkin ja ulos selälle. Järjestys emo, isä, poikanen; hän tulee viimeisenä
+REITTI = [(-11.5, 9.6), (-9.0, 8.1), (-6.4, 6.5), (-3.9, 5.1), (-1.7, 3.75), (-.1, 2.55), (1.15, 1.80), (2.25, 1.85), (3.10, 2.60), (3.75, 3.95), (4.40, 5.80), (5.20, 8.20), (6.20, 11.1), (7.40, 14.6), (8.70, 18.8), (9.70, 23.5)]
+JOUTSENET = {}
+KULKU = [(14.0, .1), (16.0, 1.4), (18.5, 4.2), (22.0, 8.5), (24.8, 11.8), (26.4, 13.4), (31.3, 17.0), (36.0, 19.3), (40.1, 21.1), (44.2, 22.9), (46.3, 23.55), (49.0, 25.6), (53.6, 29.6)]      # poikasen matka reitillä
+VALIT = (3.0, 0.0, 1.5)                                                                  # emo, poikanen, isä: matka poikasen edellä
 
 
 # haarapääskyt alun maisemassa: (siemen, [(hetki, x, y, z)]). Ensimmäinen laulava ele 8,5 Gis-E-D on niiden kaarros: syöksy, liuku pinnan yli, hipaisu pitkällä D:llä 9,8
@@ -49,7 +47,7 @@ LINNUT = {
     "b": [(1, [(8.45, 5.2, 3.6, 2.3), (9.2, 2.9, 3.2, .75), (9.8, 1.0, 3.0, .06), (10.5, -1.4, 3.1, .55), (11.3, -4.4, 3.8, 1.9), (12.2, -8.0, 5.2, 3.0)]), (2, [(8.75, 6.2, 2.9, 1.9), (9.6, 3.3, 2.4, .60), (10.4, .7, 2.1, .40), (11.2, -2.1, 2.4, 1.1), (12.0, -5.6, 3.2, 2.4)]), (6, [(11.4, -5.0, 1.8, 2.8), (12.4, -1.6, 2.2, 2.1), (13.4, 2.0, 2.8, 2.2), (14.4, 5.8, 4.2, 3.0)])],
 }
 # minne lintu katsoo: [(hetki alkaen, kohde)]; "poika" = pojan pää, None = eteen
-KATSE = {"d": {0: [(20.0, "poika"), (25.4, None)], 1: [(20.0, None), (24.4, "poika")]}, "e": {1: [(26.0, None), (28.2, "poika"), (30.2, None)]}, "f": {1: [(31.0, None), (32.4, "poika"), (34.1, None)]}, "g": {1: [(38.0, None)]}, "h": {1: [(44.0, "poika"), (46.4, None)], 0: [(44.0, None)]}}
+KATSE = {"c": {0: [(14.0, None), (22.6, "poika"), (25.0, None)], 1: [(14.0, None), (23.6, "poika")]}, "d": {1: [(26.0, "poika"), (27.6, None), (29.4, "poika"), (30.6, None)]}, "e": {1: [(31.0, None), (32.6, "poika"), (34.2, None)]}, "g": {1: [(44.0, "poika"), (46.5, None)], 0: [(44.0, None)]}}
 
 
 def _pchip(X, Y, x):

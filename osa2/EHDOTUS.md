@@ -121,21 +121,22 @@ I osan esimerkkejä (pöllö, poro, bussi) ei toisteta, vain niiden rakenne.
 ## 4a. Kohtaus 1: Jonon viimeinen (0:00–0:53, kehto 1) – VOIMASSA 27.12. ilta
 **Ydin:** yksinäinen poika saa hetken kävellä joutsenperheen jonossa viimeisenä. Hän on onnellinen, kun saa kuulua joukkoon. Sitten jono kääntyy syvään veteen, eikä hän pääse mukaan.
 **Niko versiosta 2 ("Leikkikaveri"), miksi se vaihtui:** "siinä tapahtuu nyt liikaa juttuja, se on sekava (...) musiikki on kuitenkin semirauhallinen (...) ensiksi vaan kuvata vähän yleismaisemaa, pidempää (...) jotkut pienemmät linnut" · "siinä ei ole mitään jatkumoa" · joutsenet kuin flamingoja · ei pohjoismaalaista valoa · pusero kuin pussi · ilmeet haukkoivat henkeä · "aina kun jalka liikkuu vedessä, niin veden pitää reagoida" · pilvet eivät saa kasvaa ilman syytä.
-**Kolme tekoa: heittää, kävelee mukana, jää.** Koko kävely on samaa tallennetta (142_01: seisoo, lähtee, kävelee, pysähtyy neljä kertaa; kolmas kävely kestää yhtä kauan kuin viulujen laulu). Kasvoja ei näytetä läheltä.
+**Kolme tekoa: heittää, kävelee mukana, jää.** Koko kävely on samaa tallennetta (142_01: seisoo, lähtee, kävelee, pysähtyy neljä kertaa; kolmas kävely kestää yhtä kauan kuin viulujen laulu). Yksi lähikuva.
 
 | Aika | Mitä soi | Mitä tapahtuu | Kuva | Liike |
 |---|---|---|---|---|
 | −1,5–8,5 | hiljaisuus; 2,5 sointu turpoaa, basso keinuu | nimi taivaalla, laskeudutaan hitaasti pilvien ja hongan ohi; poika kahlaa pienenä rannassa | taivas → yleiskuva | 142_01 |
 | 8,5–14,4 | ensimmäinen laulava ele, H-duuriin | pääskyset kaartavat veden yli, yksi hipaisee pintaa pitkällä D:llä; poika kävelee ja pysähtyy | järveltä rantaan | 142_01 |
-| 14,4–20,5 | alku voimakkaampana, viisi lyhyttä; 16,4 tummempi vastaus | hän heittää kiven, viisi hyppyä; niemen takaa tulee joutsenperhe | kokokuva takaa | 111_33 |
-| 20,5–26,4 | ele toisen kerran, basso lähtee liikkeelle | joutsenet tulevat hänen luokseen, hän seisoo ja katsoo | hänen takaansa | 113_16 |
+| 14,4–26,4 | alku voimakkaampana, viisi lyhyttä; sitten ele toisen kerran, basso lähtee liikkeelle | **yksi katkeamaton otos:** hän heittää kiven, viisi hyppyä; renkaiden perästä joutsenperhe lipuu hänen luokseen, ja hän vain seisoo ja katsoo | hänen takaansa, hidas lähestyminen | 111_33 → 113_16 |
 | 26,4–31,3 | **viulujen laulu**, 28,2 syvä H | perhe lipuu rantaa pitkin, hän lähtee kävelemään jonon viimeisenä | yleiskuva | 142_01 |
-| 31,3–38,1 | laulu jatkuu ja sammuu | kävelee poikasen perässä; jono kaartuu ulos, hän pysähtyy | sivulta | 142_01 |
-| 38,1–44,2 | alun musiikki palaa | hän ottaa vielä muutaman askeleen, vesi nousee, hän jää | takaa | 142_01 |
+| 31,3–40,1 | laulu jatkuu ja sammuu | kävelee poikasen perässä; vesi syvenee, hän pysähtyy ja jono jatkaa. **Tämä on ainoa lähtö** | sivulta, pitkä | 142_01 → 113_16 |
+| 40,1–44,2 | alun musiikki palaa | hymy sammuu haikeudeksi (oikea 9-vuotias, UpStory) | ainoa lähikuva | 113_16 |
 | 44,2–49,0 | ele kolmannen kerran | poikanen katsoo kerran taakseen ja lähtee muiden perään | järveltä rantaan | 113_16 |
 | 49,0–53,4 | hiljenee, outo sointu | alun iso maisema; pilven varjo; hän kääntyy ja lähtee kotiin päin | yleiskuva | 82_10 |
 
-**Balanssi:** viiden äänen aihe näkyy vain kiven hypyissä. **Seuraa kohtaukseen 2:** hän sai hetken kuulua joukkoon ja haluaa sen uudestaan, siksi hän alkaa tehdä jotain, mikä saisi jonkun jäämään.
+**Niko versiosta 3 (27.12.): "Toi näyttää mun mielestä oikein hyvältä."** Versioon 4 muuttuivat vain hänen kolme huomiotaan: joutsenet lähtivät kahdesti ("se 1 kerta riittää"), lisää rauhaa, ja leikkaus 0:21 ei tuntunut jatkuvalta.
+
+**Balanssi:** viiden äänen aihe näkyy vain kiven hypyissä. **Seuraa kohtaukseen 2:** hän sai hetken kuulua joukkoon ja jäi yksin, siksi hän lähtee kotiin (4c).
 **Valo:** matala aurinko viistosti järven yltä, hopeinen taivas ja vesi (Edelfelt 1879 ja 1884). **Paita housuissa** kuten Halosen *Poika rannalla*. **Joutsenet** kahdeksan valokuvan mukaan (`build/osa2/viitteet/joutsen/lahteet.md`).
 
 **Pojan malli on maalauksissa** (`build/osa2/viitteet/`, linkit `tutkimus/viitekuvat.md`). Mitään poikaa ei näytetä Nikolle ennen kuin se on pantu näiden viereen:
@@ -155,10 +156,10 @@ Hän kasvaa osan aikana: noin 8-vuotias → noin 12 → noin 16. Samaan rantaan 
 | Aika | Mitä soi | Mitä hänelle tapahtuu | Mitä siitä seuraa |
 |---|---|---|---|
 | 0:00 Kehto 1 | laulu, jonka sisällä on pieni hankaus | Ranta (4a). Joutsenperhe katsoo häntä, ja hän on onnellinen. Hän yrittää pitää ne luonaan ja karkottaa ne | hän jää yksin ja päättää tehdä jotain, minkä takia joku jäisi |
-| 0:53 Loitsu 1 | junnaava sävelmä neljästi, basso askeltaa | Hän alkaa rakentaa kivimuuria talon pellon laitaan. Näemme hänet kaukaa, ja muuri kasvaa rivin joka lauseella | työ vie hänet mukanaan |
-| 1:16 Kehto 2 | laulu loistaa oktaavia ylempänä, 1:28 jää kaksi ääntä | Muuri on valmis ja kaunis iltavalossa. Hän astuu sivuun, jotta se näkyisi, ja odottaa. Pitkä varjo kulkee muurin yli pysähtymättä | hymy sammuu. Hän ei itke, vaan päättää tehdä paremman |
-| 1:54 Loitsu 2 | sama matalana; 2:11 lattia pettää; 2:30 kiipeäminen | Korkeampi muuri, yöllä, liian nopeasti. 2:11 hän on lopen väsynyt. Hän jatkaa silti | muuri on liian korkea |
-| 2:33 Kehto 3 | laulu täydellä äänellä, 2:49 kovin hetki | Hän seisoo sen edessä ylpeänä, ja se romahtaa. Hänen oma intonsa teki siitä liian raskaan | varjo pysähtyy ensimmäisen kerran, mutta katsoo muuria eikä poikaa |
+| 0:53 Loitsu 1 | junnaava sävelmä kolmesti, basso askeltaa, korkea C syttyy kolme kertaa | **Kohtaus 2 "Ohi" (4c).** Hän kulkee yksin pimeän metsän läpi kotiin. Kolme kertaa hän kulkee kohdassa, johon ilta-aurinko pääsee; kolmannella valoa tulee enää nimeksi | on pimeää, ja siksi hän juoksee |
+| 1:16 Kehto 2 | laulu loistaa oktaavia ylempänä, 1:28 jää kaksi ääntä, 1:51 basso yksin | Hän on ulkona auringossa: niitty ja koti. Talolta tulee joku. Hän menee vastaan ja jää keskelle polkua. Miehen pitkä varjo koskettaa varpaita D-duurilla, peittää kasvot basson alla ja menee ohi | hymy vaihtuu uhmaan: ensi kerralla hän on niin iso, ettei ohi kävellä |
+| 1:54 Loitsu 2 | sama matalana, ylempi ääni vastaa; 2:11 lattia pettää; 2:22 juoksut ylös | Hän harppoo miehen pitkiä askelia heinikossa (matala ääni on miehen askel, ylempi hänen). 2:11 aurinko laskee, ja kaikki varjot katoavat. 2:22 hän juoksee kalliolle, sinne minne valo tulee ensin | hän haluaa olla yhtä suuri |
+| 2:33 Kehto 3 | laulu täydellä äänellä, 2:49 kovin hetki, 2:56 kaikki sammuu | Aurinko nousee, ja hänen oma varjonsa ulottuu niityn yli talolle asti, pidempänä kuin miehen | ovi pysyy kiinni, pilvi tulee eteen ja varjo katoaa |
 | 3:17–4:11 | kysyvä sointu; kiertävä sävelmä katkeaa; kaksi sointua ja tyhjää | Hän avaa suunsa ja sulkee sen. Aamulla hän seisoo rivissä kuluneiden työkalujen kanssa | hänet lähetetään pois metsälaitumelle |
 | 4:12 Paimen 1 | räjähdys valoon, vauhti, riemu 4:59 | Hän on nyt noin 12. Rangaistus onkin vapaus: metsä, vesi, juoksu. Heikoin vasikka jää jälkeen ja katsoo häntä, ja hän odottaa sitä | joku seuraa häntä omasta tahdostaan |
 | 5:28 | ratkaisematon sointu | Varjo metsän reunassa. Hänet haetaan takaisin | hänen on todistettava, että on jo mies |
@@ -175,8 +176,20 @@ Hän kasvaa osan aikana: noin 8-vuotias → noin 12 → noin 16. Samaan rantaan 
 | 12:04 Kehto 6 | alku palaa, vastauksen paikalla vain basso; 12:29 laulu hauraana | Sama ranta talvella. Hän on noin 16. Rannalla seisoo pieni poika ja heittää kiven. **Hän pysähtyy. Ensimmäinen, joka katsoo poikaa, on hän itse** | liian myöhään, mutta joku näki |
 | 13:04–14:02 | sävelmä jää kesken; Fis purkautuu H:lle; viisi sointua hengittää | Poikaa ei enää ole. Hän istuu alas ja keinuu, niin kuin I osan ovella. Kaukana syttyy yksi ikkuna | hän lähtee sitä kohti → I osa |
 
-**Auki:** vasikan malli ja liike (kokeillaan ennen kuin kohtaus lukitaan; varalla muu eläin) · mitä 10:06 menee rikki ilman käsilähikuvaa · muurin romahdus (kivet laskee kone) · onko muuri oikea työ.
+**Auki:** vasikan malli ja liike (kokeillaan ennen kuin kohtaus lukitaan; varalla muu eläin) · mitä 10:06 menee rikki ilman käsilähikuvaa.
 **Väkivaltaa ei näytetä.** Sudet ovat silmiä ja liikettä puiden välissä, ja seuraus on tyhjä laidun.
+
+## 4c. Kohtaus 2 "Ohi" (0:53–1:57), päätetty 27.12.2026
+Niko antoi vapaat kädet ("sä saat nyt tästä eteenpäin vetää tästä nyt ihan semmoisella tyylillä kuin haluat"). Kolme ohjaajaa suunnitteli kohtauksen erikseen musiikista, tarinasta ja kuvasta, neljäs katsoi liikkeet tallenteista ja viides kokosi. **Kivimuuri jäi pois:** basso kävelee eikä rakenna, muuri vaatii kosketusta ja aikahyppyjä, ja katsojan pitäisi arvata, miksi lapsi rakentaa.
+
+1. Poika lähtee rannasta kotiin polkua, joka kulkee tiheän kuusimetsän läpi. Basson näppäykset ovat hänen askeleensa.
+2. Kun viuluissa syttyy korkea C (0:57,3 ja 1:02,8), hän on kohdassa, johon ilta-aurinko pääsee puiden välistä. Kolmannella (1:08,8) valoa tulee enää nimeksi.
+3. Siksi hän juoksee loppumatkan: orkesterin työnnöt (1:11,1, 1:11,5, 1:11,9) ovat hänen askeleensa. Kun laulu palaa oktaavia ylempänä (1:16,4), hän on ulkona auringossa: iso niitty ja koti.
+4. Laulusta on jäljellä kaksi ääntä ja bassosta pari näppäystä (1:28,4, 1:30,1): talon varjon reunasta nousee niitylle miehen varjo. Siksi hän menee tulijaa vastaan ja jää keskelle polkua (1:38,9).
+5. D-duurissa (1:45,7) varjon kärki koskettaa hänen varpaitaan, ja hän hymyilee. Varjo nousee jalkoja pitkin ja peittää kasvot, kun basso on yksin (1:52,4).
+6. Basso liukuu puolisävelen alas (1:53,8): varjo siirtyy sivuun ja jatkaa matkaansa, aurinko palaa kasvoille, eikä hymyä enää ole. Matala loitsu alkaa hänen kasvoillaan.
+
+Miestä ei näytetä koskaan, kukaan ei ole pojalle ilkeä, eikä mikään kosketa. Tyyli vaihtuu samassa maailmassa: auringossa pehmeä Halonen, varjossa Gallen-Kallelan ääriviiva. Kantaa pitemmälle: 11:16 hän itse kulkee vasikan ohi samalla kävelyllä, ja 11:53 hän näkee oman varjonsa. Otokset ja mitat: `kohtaus2/otokset.py`.
 
 ## 4b. Valo (mitattu maalauksista, `tutkimus/suomalaisuus_valo_teemat.md`)
 - **Halosen lumi:** valo kermaa `#e5ddd0`, varjo sinistä ja violettia `#939baf`, ei koskaan mustaa eikä puhtaan valkoista. Siniset varjot vain auringossa; pilvellä varjo on harmaa ja ero melkein katoaa.

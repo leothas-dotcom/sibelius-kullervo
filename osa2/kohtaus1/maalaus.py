@@ -18,12 +18,13 @@ import otokset1 as O
 import taulu as T
 from maalari import S_, hx, kohina
 
+VETO = [None]                                                                           # vedessä olevien vetojen mitta valmiissa kuvassa: renkaat ja pisarat ovat yhtä vahvat, oli taulu kuinka iso tahansa
 LAULU = O.LAULU; AALLOT = O.AALLOT; VASTAUKSET = [q[0] for q in O.VASTAUKSET]
 
 
 def rengas(kam, t, tb, x, y, W, H, koko, voima, s0, ela=2.6):
     """Leviävä rengas pieninä, tiheinä vetoina, joiden voima vaihtelee pehmeästi kehää pitkin: vaalea harja ja tumma laakso, ei katkoviivaa."""
-    a = t - tb; R = []; sk = W / 1440
+    a = t - tb; R = []; sk = VETO[0] or W / 1440
     if a < 0 or a > ela: return R
     al = voima * (1 - S_(a, .13 * ela, ela))
     for q, (vari, le) in enumerate((("#f1f2ec", 1.0), ("#56636a", .88))):
@@ -86,7 +87,7 @@ def linnut(im, hg, o, t, kam, W, H):
 
 def roiske(kam, t, t0, x, y, koko, W, H, s0, este):
     """Vesi: kaulus nousee sormina, siitä irtoaa pisaroita ja pintaan jää vaahtoa. Kaikki putoaa painovoiman mukaan. Lyhyitä, erikokoisia siveltimen töpäyksiä. este(px, py, etäisyys) -> pisara jää pojan taakse."""
-    a = t - t0; sk = W / 1440
+    a = t - t0; sk = VETO[0] or W / 1440
     if a < -.02 or a > 1.5: return []
     r = np.random.default_rng(int(1000 * t0) % 9973 + s0); a = max(a, .02); k = .60 + .40 * min(koko, 1.3); so = r.uniform(0, 2 * np.pi, int(9 + 7 * koko)); sv = r.uniform(.55, 1.15, len(so)); U = []
     def lisaa(f, vr, vz, r0, lev, piko, al, sin):
@@ -105,7 +106,8 @@ def roiske(kam, t, t0, x, y, koko, W, H, s0, este):
 
 def ruutu(o, D, i, raja):
     q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; irti, TA, RO = tapahtumat(o, D); kam = q["kamera"]; joutsenet = [OT.rata(o, k)(t) for k in range(3)] if q.get("joutsenet") else []; ed_ = [OT.rata(o, k)(t - .5) for k in range(3)] if joutsenet else []; vauhti = [math.hypot(a[0] - b[0], a[1] - b[1]) * 2 for a, b in zip(joutsenet, ed_)]
-    jalat = np.load(D / "kohdat.npz")["jalka"]; oma = np.linalg.norm(np.array([*jalat[min(i, len(jalat) - 1)].mean(0)[:2], .6]) - np.array(kam[0])); Hk = np.load(D / f"{i:05d}.npz")["esi"].shape[0]
+    jalat = np.load(D / "kohdat.npz")["jalka"]; oma = np.linalg.norm(np.array([*jalat[min(i, len(jalat) - 1)].mean(0)[:2], .6]) - np.array(kam[0])); Hk, Wk = np.load(D / f"{i:05d}.npz")["esi"].shape
+    H_ = q.get("ajo"); VETO[0] = 1.15 / 1.5 * Wk / 960 * (float(np.interp(t, [x[0] for x in H_], [x[3] for x in H_])) if H_ else 1.0)
     def lisa(im, hg, B, E, R):
         H, W = E.shape; sk = W / 1440; S = sum((rengas(kam, t, tb, x, y, W, H, ko, vo, 3 + j, el) for j, (tb, x, y, ko, vo, el) in enumerate(TA) if 0 <= t - tb <= el), []); K = []
         for j in range(len(joutsenet)):                                                   # vana: linnun oikeaa kulkureittiä pitkin aukeavat pienet laineet
