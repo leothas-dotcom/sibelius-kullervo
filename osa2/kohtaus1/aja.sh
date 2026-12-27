@@ -1,4 +1,7 @@
-# Kohtaus 1 karkeana. aja.sh "3 5 1 7 4 6 2" : renderöi ja maalaa otokset neljä rinnakkain (paidat lasketaan ensimmäisellä kerralla kansioon build/osa2/poika)
-export R=build/osa2/ruudut
-yksi() { declare -A N=([1]=202 [2]=78 [3]=372 [4]=118 [7]=166 [5]=284 [6]=106); BMAX=4 ./elokuva/aja.sh ../osa2/kohtaus1/kuvaus.py $R/k$1 1500 $1 960x640 16 0:${N[$1]}:2 | tail -1; N=5 .venv/Scripts/python.exe osa2/kohtaus1/maalaus.py $1 $R/k$1 $R/m$1 0:${N[$1]}:2 | tail -1; }
-export -f yksi; printf '%s\n' $1 | xargs -P 4 -I{} bash -c 'yksi {}'
+# Kohtaus 1.  aja.sh "a b c" luonnos : raakaversio ilman maalausta (kansiot k*, sitten LAHDE=k kokoa.py)
+#             aja.sh "a b c"         : renderöi ja maalaa otokset kaksi rinnakkain (RINNAN) (paidat lasketaan kerran kansioon build/osa2/poika)
+export R=build/osa2/ruudut T=${2:-karkea}
+yksi() {
+  if [ $T = luonnos ]; then LUONNOS=1 BMAX=4 ./elokuva/aja.sh ../osa2/kohtaus1/kuvaus.py $R/k$1 600 $1 .5 6 0:999:4 | tail -1; return; fi
+  BMAX=4 ./elokuva/aja.sh ../osa2/kohtaus1/kuvaus.py $R/k$1 1800 $1 1 16 | tail -1; N=5 .venv/Scripts/python.exe osa2/kohtaus1/maalaus.py $1 $R/k$1 $R/m$1 kaikki | tail -1; }
+export -f yksi; printf '%s\n' $1 | xargs -P ${RINNAN:-2} -I{} bash -c 'yksi {}'

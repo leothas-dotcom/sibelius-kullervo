@@ -131,9 +131,12 @@ def _sulata(V, F, mat, vokseli=.0055, sile=7):
     return uus
 
 
+S_KAARI = (.62, .30, -.62, -.72, .42)                                                      # kaulan taitto taakse ja takaisin eteen, pää vaakaan
+
+
 class Joutsen:
     """rata(t) -> (x, y, suunta). katse(t) -> pään kierto radiaaneina (+ = joutsenen vasemmalle) tai (kierto, nyökkäys); ilman sitä pää kääntyy silloin tällöin itse. vesi = vedenpinnan z. osat = kappaleet, osat[0] on luuranko."""
-    def __init__(self, o, rata, nimi="Joutsen", koko=1.0, siemen=1, katse=None, vesi=0.0):
+    def __init__(self, o, rata, nimi="Joutsen", koko=1.0, siemen=1, katse=None, vesi=0.0, kaari=0.0, paa=1.0):
         self.o, self.nimi, sc = o, nimi, o.s
         mat = bpy.data.materials.get("Joutsen") or m_valkea()
         keho = _sulata(*_yhdista([_umpi(_R, 90, 56), _kaula(), _umpi(_P + [PAA[1], 0, PAA[2], PAA[2]], 70, 32)]), mat)
@@ -155,6 +158,8 @@ class Joutsen:
             self._painot(ob, lj, luu)
             ob.name = f"{nimi}_{ob.name.split('_')[1].split('.')[0]}"
         luu.scale = (koko,) * 3
+        self.kaari = kaari                                                                # kaulan S-kaari 0..1: 0 = suora ja valpas, 1 = lepokaula
+        luu.pose.bones["Paa"].scale = (paa,) * 3                                          # poikasella on isompi pää vartaloon nähden
         self._liike(o, luu, rata, siemen, katse, vesi)
 
     @staticmethod
@@ -244,7 +249,7 @@ class Joutsen:
         # pystyluun akselit: X = oikea, Y = ylös (kierto), Z = taakse
         for n, kn, kk, ks, py in (("Kaula1", .45, .00, .4, .4), ("Kaula2", .35, .08, .3, .3), ("Kaula3", .20, .16, .2, .2), ("Kaula4", .0, .22, .1, .1), ("Paa", -.9, .54, -.7, -.8)):
             luu.pose.bones[n].rotation_mode = "XYZ"
-            ny = -noja * kn - (a[:, 1] if n == "Paa" else 0) - (nyok * .8 if n == "Kaula1" else 0)
+            ny = self.kaari * {"Kaula1": S_KAARI[0], "Kaula2": S_KAARI[1], "Kaula3": S_KAARI[2], "Kaula4": S_KAARI[3], "Paa": S_KAARI[4]}[n] - noja * kn - (a[:, 1] if n == "Paa" else 0) - (nyok * .8 if n == "Kaula1" else 0)
             kayra(f'pose.bones["{n}"].rotation_euler', np.stack([ny, a[:, 0] * kk, sivu * ks], 1))
         luu.animation_data.action = A
         if len(A.slots):

@@ -17,8 +17,8 @@ def tila(t, jaksot):
         T = _d[f"{n}_t"]
         if f > T[-1]: j = .5 * abs(((f - T[-1]) % 2.4) - 1.2) / 1.2; f = T[-1] - .5 + j                                                            # loppuun ehtinyt ilme elää viimeisen puolen sekunnin sisällä
         i = int(np.clip(np.searchsorted(T, f), 0, len(T) - 1)); return np.r_[_d[f"{n}_w"][i] * VOIMA.get(n, KORKO), _d[f"{n}_kul"][i], _d[f"{n}_kat"][i]]
-    k = max(i for i, j in enumerate(jaksot) if t >= j[0] - 1e-6); a, n, f = jaksot[k]; x = pat(n, f + t - a)
-    if k and t - a < .6: e = jaksot[k - 1]; u = (t - a) / .6; u = u * u * (3 - 2 * u); x = pat(e[1], e[2] + t - e[0]) * (1 - u) + x * u
+    k = max(i for i, j in enumerate(jaksot) if t >= j[0] - 1e-6); v = lambda j: j[3] if len(j) > 3 else 1.0; a, n, f = jaksot[k][:3]; x = pat(n, f + (t - a) * v(jaksot[k]))      # neljäs luku = filmin vauhti: pieni luku pitää alun rauhallisen kasvon
+    if k and t - a < .6: e = jaksot[k - 1]; u = (t - a) / .6; u = u * u * (3 - 2 * u); x = pat(e[1], e[2] + (t - e[0]) * v(e)) * (1 - u) + x * u
     return {l: min(1.05, float(w)) for n, w in zip(_d["nimet"], x[:-5]) for l in YKSIKOT[str(n)]}, x[-5:-2], x[-2:]
 
 

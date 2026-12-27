@@ -17,5 +17,5 @@ def _viisikko(alku):
 VIISIKOT = [_viisikko(a) for a, _ in _t["Viisikko"] if a < 43]                             # kuusi heittoa: 2,6 5,6 14,4 17,4 38,4 41,3
 VASTAUKSET = [q for q in _t["Laskeva vastaus"] if q[0] < 50]                               # 8,5 20,5 44,3
 LAULU = _t["Laskeva laulu"][0]                                                              # 26,3-38,2
-AALLOT = [28.6, 31.3, 34.2, 37.1]                                                           # basson H kerran tahdissa (teemat.json, Kehdon keinu)
+AALLOT = [28.2, 31.3, 34.1, 37.1]                                                           # basson H kerran tahdissa (teemat.json, Kehdon keinu)
 LOITSU = _t["Loitsu"][0][0]                                                                 # 53,4: tähän kohtaus loppuu
