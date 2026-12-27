@@ -25,14 +25,14 @@ ILMEET = {
 
 
 def ilme(n):
-    if n[0] == "s" or n == "p04":
+    if n[0] == "s" or n in ("p03b", "p04"):
         return "kartta"
-    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p14", "p14k", "p14l"):                   # aurinko ja kesämuisto
+    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p02", "p02b", "p03", "p14", "p14k"):                   # aurinko ja kesämuisto
         return "aamu"
     return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
 
 
-LIUKU = {"p03b": ("jaa", "kartta", .15, .75), "p05": ("kartta", "jaa", .0, .14)}                             # maisema muuttuu kartaksi ja takaisin saman otoksen sisällä: sävy liukuu mukana (osuudet otoksesta)
+LIUKU = {}                                                                                                    # otos: (ilme, ilme, alku, loppu), jos sävy vaihtuu otoksen sisällä (osuudet otoksesta)
 
 
 def ilmeet(n, osuus):

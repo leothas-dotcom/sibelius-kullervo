@@ -108,7 +108,7 @@ class Tallenne(M.Esitys):
     kartta = [(musiikin hetki, tallenteen hetki), ...]: kohdat, joiden pitää osua yhteen. Väli 1:1 on tallenteen oma vauhti; seisoessa aikaa saa venyttää (hän hengittää ja paino vaihtuu), liikkeessä pidetään 0,8-1,1.
     kohta = tallenteen hetki, jolloin hän on paikassa (maailman x, y) ja kulkee tai katsoo suuntaan (0 = -y).
     Hyviä pätkiä (CMU): 91_10: 0-2,8 seisoo, 3-12,4 hidas väsynyt kävely (0,55 m/s), 12,5-14,9 puoli kierrosta vasemmalle, 15,2-16,2 seisoo, 16,4-24 kävelee pois · 15_02: 0,5-3,3 kävelee ja nousee kaksi 20 cm:n askelmaa (paluu alas on TAKAPERIN, ei käy) · 91_35: reippaampi kävely (0,9 m/s), kääntyy 12,3-13,7."""
-    def __init__(self, o, h, maa, liike, kartta, paikka, suunta, kohta, kumara=0.0, elo=1.0, peili=False, askelma=None):
+    def __init__(self, o, h, maa, liike, kartta, paikka, suunta, kohta, kumara=0.0, elo=1.0, peili=False, askelma=None, haara=None):
         t = np.asarray(o.t, float)
         tb = M.pchip([q for q, _ in kartta], [q for _, q in kartta], t)
         nayta = np.linspace(kohta - .4, kohta + .4, 9)
@@ -134,6 +134,8 @@ class Tallenne(M.Esitys):
             alla = askelma(v_[:, 1] - lepo[p]) if askelma else np.zeros(len(t))                                  # tallenteen oma askelma jalan alla
             maassa = (v_[:, 1] - alla < lepo[p] + .03) & (vk < .22 * np.clip(nop, .3, 1.2))
             jal[p], poh[p] = _lukko(u.copy(), self.G[f"foot.{p}"], maassa, h.luut, p), maassa
+            if haara is not None:
+                jal[p] = self._haarallaan(jal[p], maassa, p, haara)
             mj[p] = mz(jal[p] + self.G[f"foot.{p}"] @ (h.luut[f"toe2-1.{p}"]["paa"] - h.luut[f"foot.{p}"]["paa"])) - alla
         self.L[:, 1] += M.gauss(np.minimum(mj["L"], mj["R"]) * .5 + (mj["L"] + mj["R"]) * .25, .10 * fps) if len(t) > 3 else (mj["L"] + mj["R"]) / 2
         for p in "LR":
@@ -152,7 +154,7 @@ class Tallenne(M.Esitys):
         self.kadet_irti()
 
 
-def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None):
+def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None, reisille=True):
     """Istuva ihminen tallenteesta sellaisenaan: selkä, pää, kädet ja jalkojen asento ovat oikean ihmisen (Niko 27.12.2026: asennot motion capturesta, ei koodata). Laskettu istuminen näytti hiipparilta ja sormet kynsiltä.
     kartta = [(musiikin hetki, tallenteen hetki)]. paikka = (x, y) lantio, suunta 0 = -y, istuin = istuinpinnan korkeus, lattia = korkeus, jolla kengät ovat. Vain korkeus sovitetaan paikkaan: lantio istuimelle ja pohjat lattialle.
     Hyviä pätkiä (CMU): 13_04 4,5-6,7 matala istuin, kyynärvarret reisillä, kädet roikkuvat · 14_31 3,0-6,5 sama ryhdikkäämpänä · 13_05 18,5-23,5 kädet yhdessä (menevät toistensa läpi) · 82_05 maassa: 8,0-9,6 käsi kasvoilla, 9,8-10,8 käsi putoaa, 11-12,6 kyynärvarret polvilla."""
@@ -176,7 +178,36 @@ def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None):
                 e.G[l] = np.tile(M.Ry(np.array(k)), (e.n, 1, 1))
         e._kaksi(f"upperleg01.{q}", f"lowerleg01.{q}", f"foot.{q}", [f"upperleg01.{q}", f"upperleg02.{q}"], [f"lowerleg01.{q}", f"lowerleg02.{q}"], [], np.tile([n0[0], z, n0[2]], (e.n, 1)), np.ones(e.n), e.G[f"upperleg01.{q}"] @ np.array([0, 0, 1.0]))
     e._hengita()
-    _reisien_paalle(e)
+    if reisille:                                                                          # False: tallenteen kädet ovat istuimella eivätkä reisillä
+        _reisien_paalle(e)
+    return e
+
+
+def kyynarpaat_reisilla(e, w=1.0, vara=.050):
+    """Kyynärpäät lepäävät reisillä ja kädet riippuvat polvien välissä niin kuin tallenteen ihmisellä (13_05), mutta Kullervon reisien mitoilla: kyynärpää siirtyy reiden pinnalle sitä kohtaa, johon olkavarsi yltää, eikä mikään mene toisen läpi.
+    w (n) = kosketus; 0 = kädet ovat ilmassa tallenteen mukaan (hän hätkähtää)."""
+    P, w = e.P(), np.broadcast_to(np.asarray(w, float), (e.n,))
+    y = np.array([0, 1.0, 0])
+    kes = (P["lowerleg01.L"] + P["lowerleg01.R"]) / 2
+    siv = P["lowerleg01.L"] - P["lowerleg01.R"]
+    siv = siv * [1, 0, 1]
+    siv /= np.linalg.norm(siv, axis=1, keepdims=True)
+    ete = np.cross(siv, y)
+    for q, sg in (("L", 1.0), ("R", -1.0)):
+        H_, K_, S, E0, W0 = (P[f"{l}.{q}"] for l in ("upperleg01", "lowerleg01", "upperarm01", "lowerarm01", "wrist"))
+        l1, l2 = np.linalg.norm(E0 - S, axis=1), np.linalg.norm(W0 - E0, axis=1)
+        u = K_ - H_
+        n = y - u * ((u @ y) / (u * u).sum(1))[:, None]
+        n /= np.linalg.norm(n, axis=1, keepdims=True)
+        o_ = np.linspace(.40, .95, 56)
+        T_ = H_[:, None] + u[:, None] * o_[None, :, None] + (n[:, None] + .12 * sg * siv[:, None]) * (.090 - .020 * o_ + vara)[None, :, None]
+        i = np.abs(np.linalg.norm(T_ - S[:, None], axis=2) - l1[:, None]).argmin(1)
+        E_ = T_[np.arange(e.n), i]
+        if e.n > 12:
+            E_ = M.gauss(E_, 2.0)
+        v = kes + siv * sg * .062 + ete * .085 + y * .035 - E_
+        W_ = E_ + v / np.linalg.norm(v, axis=1, keepdims=True) * l2[:, None]
+        e.kasi(q, W_, w, kyynar=E_ - (S + W_) / 2)
     return e
 
 
@@ -210,6 +241,46 @@ def _reisien_paalle(e, reisi=(.092, .072), saari=.060, hiha=.046, kasi=.026):
             if vara > -.004:
                 break
         M.VIESTIT.append(f"ISTUU {q}: käsivarsi {aste:.0f} astetta ylös, vara reiteen {1000 * vara:.0f} mm")
+
+
+def _tallenne_haarallaan(self, jal, maassa, p, haara):
+    """Hahmon olemus on haara-asento (Niko): jalka laskeutuu haara(tallenteen hetki) metriä ulommas kuin tallenteen ihmisellä. Siirto muuttuu vain jalan ollessa ilmassa, joten tukijalka ei liu'u, ja suunta on se, mihin hän jalan laskiessaan oli päin.
+    Samalla jalkaterä lasketaan tasan maahan, kun se on siinä pitkään: tallenteessa taaempi jalka jäi kääntymisen jälkeen varpailleen."""
+    n, sg = self.n, 1.0 if p == "L" else -1.0
+    f = self.G["spine05"] @ np.array([0, 0, 1.0])
+    psi = np.unwrap(np.arctan2(f[:, 0], f[:, 2]))
+    siv = np.stack([np.cos(psi), 0 * psi, -np.sin(psi)], 1) * sg
+    m = np.array([float(haara(q)) for q in self.tb])
+    fps = 1 / np.median(np.diff(self.t))
+    ix, ar, tasa, i = [], [], np.zeros(n), 0
+    while i < n:
+        if maassa[i]:
+            j = i
+            while j + 1 < n and maassa[j + 1]:
+                j += 1
+            k = min(j, i + 2)
+            ix += [i, j] if j > i else [i]
+            ar += [siv[k] * m[k]] * (2 if j > i else 1)
+            if (j - i) / fps > .55:
+                tasa[i:j + 1] = 1
+            i = j + 1
+        else:
+            i += 1
+    if not ix:
+        return jal
+    s_ = np.stack([np.interp(np.arange(n), ix, np.array(ar)[:, c]) for c in range(3)], 1)
+    w = M.gauss(tasa, .09 * fps)[:, None, None]
+    g = self.G[f"foot.{p}"]
+    z = g @ np.array([0, 0, 1.0])
+    y = M.Ry(np.unwrap(np.arctan2(z[:, 0], z[:, 2])))
+    for l in list(self.G):
+        if l == f"foot.{p}" or (l.startswith("toe") and l.endswith(f".{p}")):
+            U, _, V = np.linalg.svd(self.G[l] * (1 - w) + y * w)
+            self.G[l] = U @ V
+    return jal + M.gauss(s_, 1.0)
+
+
+Tallenne._haarallaan = _tallenne_haarallaan
 
 
 class Kaanto(M.Esitys):

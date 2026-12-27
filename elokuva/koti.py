@@ -9,17 +9,17 @@ TULO_ALKU, PORTAILLE = np.array([5.25, -15.7]), np.array([.95, -4.4])           
 
 
 def _askeleet(o):
-    """Kannan osumat kahden otoksen yli: raskas askel 0,82 s:n välein, laulun alusta."""
-    return T("laulu") + .10 + .82 * np.arange(-3, int((o.t1 - T("laulu")) / .82) + 4)
+    """Kannan osumat kahden otoksen yli: sama askelväli kuin harjutiellä (0,72 s), laulun alusta."""
+    return T("laulu") + .10 + .72 * np.arange(-4, int((o.t1 - T("laulu")) / .72) + 5)
 
 
 def p06(o):
-    """Torven laulu jousilla: koti. Ikkunan kultainen valo lumella, kuuset lumen painamina. Hän kävelee tieltä pihan poikki valoa kohti raskaasti, niin kuin metsässä, ja jäljet jäävät hänen taakseen."""
+    """Torven laulu jousilla: koti. Ikkunan kultainen valo lumella, kuuset lumen painamina. Hän kävelee tieltä pihan poikki valoa kohti samalla askeleella kuin harjutiellä, ja jäljet jäävät hänen taakseen."""
     ko = Koti(o)
     h = mies(o, 1)
-    e = kavelee(o, h, ko, TULO_ALKU, TULOSUUNTA, _askeleet(o), pituus=.80, kumara=.18)
+    e = kavelee_maata(o, h, ko, TULO_ALKU, TULOSUUNTA, _askeleet(o))
     e.katso(keho(ko.ta.kohdat["iso"]), .55)
-    DE.nayttele(o, h, e, .3, kangas=False)
+    DE.nayttele(o, h, e, .3)                                                              # kangas päällä: jäykkä helma ja hihat menivät toistensa läpi
     kavelyn_jaljet(o, ko, h, takajaljet(TULO_ALKU, TULOSUUNTA, .58, 5))
     HU.Huuru(o, h, vali=2.2, voima=1.4)
     a = DE.seuraa(o, h, (1.0, 3.4, 1.9), (0, 0, 1.2), 40, 1.0, KULTA, "Ikkunasta")
@@ -34,7 +34,7 @@ def p07(o):
     """Laulu nousee: hän on jo lähellä, viimeiset askeleet valoa kohti. Kuistilta nähtynä: lumi, järvi ja hänen kasvonsa, joihin ikkunan valo osuu."""
     ko = Koti(o)
     h = mies(o, 2)
-    e = kavelee(o, h, ko, PORTAILLE, TULOSUUNTA, _askeleet(o), pituus=.70, kumara=.12)
+    e = kavelee_maata(o, h, ko, PORTAILLE, TULOSUUNTA, _askeleet(o), pituus=.78)
     e.katso(keho((.1, .4, LAT + 1.3)), .7)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .5, "suru": .3})
@@ -191,17 +191,18 @@ def yksi_varjo(tulo, lahto, x=-.10, kesto=.95):
 
 def p09b(o):
     """Toinen kaari: kynnys lattian tasalta. Kutsut tässä kuvassa järjestyksessä: hän koputtaa, hän koputtaa kovempaa, valojuovaan tulee varjo (joku seisoo oven takana ja kuuntelee), varjo lähtee. Ovi ei aukea, ja lopuksi lähtee hänkin: kengät kulkevat kuvasta ikkunaa kohti."""
-    K_ = kutsut(o.t0, o.t1 - 1.5)
+    K_ = kutsut(o.t0 - .25, o.t1 - 1.5)                                                    # ensimmäinen kutsu voi alkaa ruudun verran ennen leikkausta: ilman sitä isän tulo ja lähtö osuivat samaan hetkeen, ja varjo välähti (Niko 27.12.2026)
     ka, kb, tulo, lahto = (K_[min(j, len(K_) - 1)] for j in range(4))
-    iskut = [(q, .5) for q in ka] + [(q, 1.0) for q in kb]
-    ko = Koti(o, metsa=False, tarina=lambda t: tarahdys(t, iskut, .10))
+    if lahto[0] - tulo[0] < 1.5:
+        raise RuntimeError(f"p09b: kutsuja on vain {len(K_)}, isän varjo ei ehdi tulla ja lähteä")
+    ko = Koti(o, metsa=False)                                                              # lauta ei tärise tässä kuvassa: tärinä nosti ja laski lautoja valojuovan eteen mustiksi laatikoiksi
     h = mies(o, 2)
     A = AS.askeleet((-.05, -.52), PI, [(.12, -.60, 2.2), (.60, -.70, PI / 2), (1.10, -.75, PI / 2)], [o.t1 - 1.45, o.t1 - .72, o.t1 + .06], eka="R")
     e = AS.Askellus(o, h, ko.maa, A, a=1.2, rauha=1.0)
     koputtaa(e, "R", .10, 1.40, ka, S_(o.t, o.t0 - 1.5, o.t0 - .8) * (1 - S_(o.t, ka[2] + 1.0, ka[2] + 1.3)), .8)
     koputtaa(e, "R", .10, 1.40, kb, S_(o.t, ka[2] + .3, ka[2] + .9) * (1 - S_(o.t, kb[2] + .5, kb[2] + 1.6)), 1.15)
     DE.nayttele(o, h, e, (.3, .9), kangas=False)
-    Valojuova(o, lambda t: 1.0 + .25 * tarahdys(t, iskut, .10), yksi_varjo(tulo[0], lahto[0]))
+    Valojuova(o, lambda t: .75, yksi_varjo(tulo[0], lahto[0]))                              # sama valo ja varjo kuin lopussa (kooda.k09), joka toimii
     valaise(o, h, 9, 14)
     a, b, f = KYNNYS
     o.kamera(lambda t, i: (a, b, f), 4.0, lambda t, i: np.array([.1, 0, LAT + .04]), keinu=.12)

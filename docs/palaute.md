@@ -2,7 +2,7 @@
 
 Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -27,7 +27,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
-| Istuminen | 5 | `askel.istuva` + tallenne: 14_31 (penkki, portaat), 82_05 (maassa). Tuki mitataan: `KUVA=1 mittaa.py` tulostaa TUKI-rivit (istuin, kengät, selkä mm pinnasta) |
+| Istuminen | 5 6 | `askel.istuva` + tallenne: 14_31 (penkki), 13_05 + `kyynarpaat_reisilla` (portaat), 82_05 (maassa). Tuki mitataan: `KUVA=1 mittaa.py` tulostaa TUKI-rivit (istuin, kengät, selkä mm pinnasta) |
 | Seisominen rauhassa | 5 | tallenne 113_16 ja `.nollaa()`: CMU-tallenteissa polvet ovat seistessä 14–28 astetta koukussa, nollakohta on väärä. Haara-asento (77_02) jää muualle |
 | Mikään ei mene läpi | 2 4 5 | asento valitaan niin, että väliin jää ilmaa; ei korjata jälkikäteen senteillä |
 | Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
@@ -41,6 +41,26 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 6 asiat (27.12. klo 14.4x, versio 3: "Aivan tosi upeata, hienoa työtä")
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | 3:13 | m14 | myrsky peittää Saanan, joka oli kohtauksen pointti: vähän vähemmän myrskyä | tehty: lumi matalana, Saana näkyy koko otoksen |
+| 2 | 3:47 | m20 | ketjun katkeaminen puuttuu kokonaan: takaisin niin, että se näkyy | tehty: oma lähikuva m20b, ketju katkeaa puhaltimien vastauksella (tahti 152.5) |
+| 3 | 8:12–9:15 | p01–p05 | vuorokausi: aamu bussiin ja bussissa → päivä kuluu kartalla → ilta, kun lukee SEURAAVA ÄIJÖLÄ | tehty: aamu bussissa → päivä kartalla → aurinko laskee kartalla → iltahämärä bussissa |
+| 4 | 8:48 | p03b | ei ympyrää, leikkaus suoraan karttaan | tehty: suora leikkaus lautasella |
+| 5 | 8:53 | p04 | tähtitaivas täyteen, maailman reuna ei näy; pyörimissuunta tarkistetaan | tehty: tähdet taivaanrantaan asti, maasto jatkuu; kamera katsoo etelä-kaakkoon, joten tähdet nousevat vasemmalta ja laskevat oikealle (Niko oli oikeassa) |
+| 6 | 9:15 | p06, p07 | kävely vaivalloinen, kädet villapaidan läpi | tehty: harjutien kävely, kangas päällä |
+| 7 | 10:14 | p09b | isän jalkojen varjo välkkyy, mustia laatikoita; tulee kerran, seisoo ja lähtee | tehty: varjo 10:19–10:22, lautojen tärinä pois |
+| 8 | 11:13 | p14–p14k | istuessa kädet staattiset ja polvien läpi | tehty: tallenne 13_05 omassa vauhdissa, kyynärpäät reisillä, kädet polvien välissä (`askel.kyynarpaat_reisilla`) |
+| 9 | 11:36 | p14k | isän varjo alien, ojentaa kättä, alkaa ilmasta | tehty: tulee oviaukosta, lippalakki, kädet sivuilla |
+| 10 | 11:43 | p14l–p14b | paluu: ei nousua; hän istuu, maailma vaihtuu, hän havahtuu | tehty: sama kuva kesällä ja talvella, hän istuu, säpsähtää (sama tallenne takaperin) ja katsoo ovelle; nousu jää leikkaukseen |
+| 11 | 11:58 | p14c | lumihiutale pisarassa pois, pisarat luonnollisiksi | tehty: kirkas pisara jääpuikon kärjessä |
+| 12 | 12:12 | k02 | huudon villapaita putki, hartiat miten sattuu | tehty: kangas päällä, molemmat kädet ylös tallenteesta 19_10 |
+| 13 | 12:50 | k06, k07 | jalkaterä pystyssä, jalat yhdessä: oma haara-asento | tehty: jalkaterät tasan, haara-asento |
+
+**Hyvää tässä katselussa:** käsien nosto auringossa · myrskyn nousu · koputukset ("oikeassa taimissa") ja ilmeet · siirtymä takaumaan · punainen silmä ("äärettömän hyvä") · tähdet kohokohdassa · lopun varjot · bussi · lopun kääntyminen.
+**Opit:** yhden ruudun vika ei näy kuvasarjasta → `elokuva/valke.py` ajetaan aina ennen kokoamista · `kangas=False` tekee neuleesta jäykän putken → lähikuvissa ja käsien noustessa kangas on päällä · tallennetta ei venytetä: neljän sekunnin istuminen puolessa minuutissa on patsas, tallenne soitetaan omassa vauhdissaan edestakaisin · kun Niko sanoo, ettei jokin näy kunnolla, se tehdään näkyväksi eikä jätetä pois.
 
 ## Katselun 5 asiat (27.12.) ja niiden tila
 **Kaikki alla oleva on versiossa 3** (`runs/elokuva_v3/Kullervo_v3.mp4`, lähetetty 27.12. iltapäivällä): Niko katsoo, ja hänen sanansa siitä ovat katselu 6.

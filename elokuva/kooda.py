@@ -218,7 +218,7 @@ class Tulikettu:
 
 
 def k02(o):
-    """KULLERVON KIROUS, koko osan huippu, rajattuna niin kuin Gallen-Kallela: puolikuva edestä, ja kaikki on siinä yhtä aikaa. Kohotahdilla hän on kääntynyt ovelta rappusille ja nyrkki nousee; hänen takanaan hangen rajaa pitkin juoksee tulikettu, matala kipinävana. Oktaavin huipulla nyrkki on ylhäällä, toinen käsi alhaalla takana, pää takana, tukka lentää, hän huutaa, ja koko taivas hänen takanaan syttyy ensimmäisen kerran. Kasvot pysyvät kuvassa patarumpuun asti; silloin katon lumi vyöryy hänen vierestään maahan."""
+    """KULLERVON KIROUS, koko osan huippu: puolikuva edestä, ja kaikki on siinä yhtä aikaa. Kohotahdilla hän on kääntynyt ovelta rappusille; hänen takanaan hangen rajaa pitkin juoksee tulikettu, matala kipinävana. Oktaavin huipulla hän paiskaa kätensä auki taivasta vasten nyrkit puristettuina (sama ele kuin auringossa y19b, nyt raivona), pää takana, tukka lentää, hän huutaa, ja koko taivas hänen takanaan syttyy ensimmäisen kerran. Kasvot pysyvät kuvassa patarumpuun asti; silloin katon lumi vyöryy hänen vierestään maahan."""
     ks, hu = T("kooda_kohotahti"), T("kooda_oktaavi")
     pa = T("kooda_patarumpu")
     ko = Koti(o, pilvi=.13, rev=lambda t: 3.2 * float(S_(t, hu - .10, hu + .10)) * (.62 + .38 * math.exp(-max(t - hu, 0) / 1.6)), kajo=2.2, luisu=pa - .38, kuu=.85, iskut=iskut_oveen(), railon_valo=railon_valo)
@@ -227,18 +227,10 @@ def k02(o):
     F0, V0 = np.array([math.sin(su), -math.cos(su)]), np.array([math.cos(su), math.sin(su)])      # eteen, hänen vasemmalleen
     h.tuulessa(tuple(.86 * V0 - .50 * F0), puuska=.16, voima=lambda t: .30 + 1.95 * S_(t, hu - o.t0 - .30, hu - o.t0 + .15) * (.88 + .12 * np.exp(-np.maximum(t - (hu - o.t0), 0) / 1.1)))      # tuuli käy hänen oikealtaan: tukka lentää pois kasvoilta, kun taivas syttyy
     e = AS.Askellus(o, h, ko.maa, _kiroukseen(), kumara=0.0, a=1.6, nop=.2, rauha=.6, kadet=.4)
-    u = .78 * S_(o.t, ks - .05, hu + .14) + .22 * S_(o.t, hu - .20, o.t1 + .9) / float(S_(o.t1, hu - .20, o.t1 + .9))      # nyrkki nousee koko otoksen ajan
-    n = S_(o.t, ks + .05, hu + .10) * .84 + .16 * S_(o.t, hu, o.t1)                         # rinta aukeaa ja pää kääntyy taakse samalla, hitaasti loppuun asti
-    va = .010 * np.sin(o.t * 21) * n                                                     # jännitys värisee käsivarressa
-    F, S = np.stack([np.sin(e.suunta), 0 * e.suunta, np.cos(e.suunta)], 1), np.stack([np.cos(e.suunta), 0 * e.suunta, -np.sin(e.suunta)], 1)      # eteen, hänen vasemmalleen
-    ax = -S
-    runko = {"spine05": .10, "spine04": .30, "spine03": .55, "spine02": .80, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1, "neck02": 1, "neck03": 1, "head": 1}
-    e.kaanna(runko, M.kierto_akselista(ax, .30 * n))
-    e.kaanna(runko, M.kierto_akselista(F, -.10 * n))                                       # vartalo kaartuu nyrkistä alas vasempaan käteen
-    e.kaanna({"neck01": .10, "neck02": .40, "neck03": .75, "head": 1.0}, M.kierto_akselista(ax, (.46 + .02 * np.sin(o.t * 9)) * n))
-    paa_taakse(e, su, o.t, S_(o.t, ks + .05, hu + .10), np.radians(41 + 9 * S_(o.t, hu, o.t1)))
-    ylos(e, F, S, u, n, va)
-    DE.nayttele(o, h, e, .95, kangas=False)
+    # ylävartalo oikeasta riidasta (CMU 19_10): ihminen paiskaa kätensä auki ja ylös puolessa sekunnissa. Huippu oktaavilla; siitä ele jatkuu hitaasti. Laskettu nyrkki repi hartiat ja teki paidasta putken (Niko, katselu 6)
+    e = HA.tallenteesta(e, h, "19_10", [(hu - .66, 11.62), (hu + .04, 12.26), (hu + 1.4, 12.33), (o.t1 + .5, 12.38)], S_(o.t, ks - .05, hu - .42), su, KIROUS)
+    paa_taakse(e, su, o.t, S_(o.t, ks + .05, hu + .10), np.radians(27 + 7 * S_(o.t, hu, o.t1)))
+    DE.nayttele(o, h, e, .95)                                                              # kangas päällä: ilman sitä neule on jäykkä putki
     tukka_lentaa(h, o, .88 * V0 - .38 * F0, F0, lambda t: S_(t, hu - .30, hu + .20))
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .7 * (1 - float(S_(t, hu - .35, hu + .05))), "tuska": float(S_(t, hu - .30, hu + .04)), "suru": .35}, raapays=False)
     Tulikettu(o, ko.maa.maa, [(-40, -9), (-27, -7), (-15, -3.2), (-7, 2.0), (-5, 7.9), (7, 7.9), (16, 4.4), (28, -2)], ks - .15, hu + .12)
@@ -251,9 +243,9 @@ def k02(o):
     jaljet(o, ko, None, TULOJALJET)
     f = lambda t: .02 * math.exp(-max(t - hu, 0) * 2.6) * math.sin((t - hu) * 40) * (t >= hu)
     w = lambda t: float(S_(t, ks, o.t1))                                                   # kamera painuu hitaasti häntä kohti: ilme on kuvan asia
-    k0, k1, g0, g1 = np.array([3.62, -2.62, 1.36]), np.array([2.98, -2.46, 1.46]), np.array([.40, -1.74, 1.82]), np.array([.44, -1.88, 1.96])
+    k0, k1, g0, g1 = np.array([4.05, -2.55, 1.26]), np.array([3.35, -2.42, 1.34]), np.array([.12, -1.80, 1.98]), np.array([.18, -1.88, 2.06])      # kauempana ja vähän sivummalta: molemmat kädet ja taivas mahtuvat kuvaan
     lumi_peittaa(o, k1, g1)
-    o.kamera(lambda t, i: (k0 + (k1 - k0) * w(t) + [0, 0, f(t)], g0 + (g1 - g0) * w(t) + [0, 0, f(t)], 44), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.25)
+    o.kamera(lambda t, i: (k0 + (k1 - k0) * w(t) + [0, 0, f(t)], g0 + (g1 - g0) * w(t) + [0, 0, f(t)], 41), 4.0, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.25)
 
 
 def paa_taakse(e, su, t, w, nosto):
@@ -319,19 +311,6 @@ def tukka_lentaa(h, o, tuuli, eteen, w):
 def K_kierto(a, b):
     """Pienin kierto suunnasta a suuntaan b."""
     return H.K.pienin_kierto(np.asarray(a, float), np.asarray(b, float))
-
-
-def ylos(e, F, S, u, n, vapina=0.0):
-    """Kirouksen kädet (Gallen-Kallela 1899): oikea nyrkki nousee kaaressa kyljeltä viistosti ylös ja sivulle, vasen nyrkki painuu alas ja taakse. Kumpikin rigin otteella ilmassa olevaan pisteeseen. u = nousu 0..1, n = vasen käsi ja rinta 0..1."""
-    Y = np.array([0, 1.0, 0])
-    P = e.P()
-    c = np.clip(u, 0, 1)[:, None]
-    a_, b_, c_ = (-S * q[0] + F * q[1] + Y * q[2] for q in ((.27, .20, -.30), (.50, .38, .10), (.30, .02, .64)))
-    r = P["upperarm01.R"] + (1 - c) ** 2 * a_ + 2 * c * (1 - c) * b_ + c ** 2 * c_ + Y * (vapina * np.ones(e.n))[:, None]
-    l = P["upperarm01.L"] + S * .30 - F * .36 - Y * .42
-    f, s = F[-1], S[-1]
-    e.ote("R", "rystyt", r, -(f * .85 - s * .5), w=S_(u, 0, .22), kallistus=-34 + 78 * S_(u, 0, .75))
-    e.ote("L", "rystyt", l, -(s * .62 - f * .28 - Y * .74), w=S_(n, .05, .85), kallistus=-34, kyynar=s * .8 - f * .5 - Y * .3)
 
 
 VALKEA = .55                                                                           # lumipilven oma hajavalo kohdassa, jossa se täyttää kuvan
@@ -521,7 +500,8 @@ def _pois_ovelta(o, h, maa):
         kartta = [(b[2] - .93, 9.79), (b[2], 10.75), (b[2] + (b[3] - b[2]) / 2, 11.75), (b[3], 12.45), (F_ + 4, 12.55)]
     else:
         kartta = [(o.t0 - .1, 12.52), (h2 + .10, 12.60), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
-    return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.55, kumara=.10)
+    haara = lambda b_: .085 * float(S_(b_, 11.0, 11.6) * (1 - S_(b_, 16.3, 17.2)))          # viimeiset askeleet, kääntyminen ja seisominen hänen omassa haara-asennossaan
+    return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.55, kumara=.10, haara=haara)
 
 
 def lahdon_jaljet():

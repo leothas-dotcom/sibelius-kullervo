@@ -347,12 +347,79 @@ class Pyora:
                 p[:, 2] = z0 + (p[:, 2] - z0) * (1 - .42 * min(irto / .30, 1) * w)
                 p[:, 0] += .030 * min(irto / .30, 1) * w * np.sin(x * 17)
             return p
-        p, e = f(q), f(q + .004) - f(q - .004)
-        e /= np.linalg.norm(e, axis=1, keepdims=True)
+        return self._lenkit(f(q), f(q + .004) - f(q - .004))
+
+    def _lenkit(self, p, e):
+        """Lenkkien kärjet: p = lenkkien paikat, e = lenkin suunta."""
+        e = e / np.linalg.norm(e, axis=1, keepdims=True)
         n = np.cross(e, [1.0, 0, 0])
         lev = np.where(np.arange(self.kn) % 2, 1.0, .72)
         L = self.kl
-        return (p[:, None] + L[None, :, 0:1] * np.array([1.0, 0, 0]) * lev[:, None, None] + L[None, :, 1:2] * n[:, None] + L[None, :, 2:3] * e[:, None]).reshape(-1, 3)
+        return (p[:, None] + L[None, :, 0:1] * np.array([1.0, 0, 0]) * lev[:, None, None] + L[None, :, 1:2] * n[:, None] * np.where(np.arange(self.kn) % 2, 1.0, self.lenkin_vyotaro)[:, None, None] + L[None, :, 2:3] * e[:, None]).reshape(-1, 3)
+
+    lenkin_vyotaro = 1.0                                                    # joka toisen lenkin korkeus: lähikuvassa alle 1, jotta ketju näyttää lenkeiltä eikä vaijerilta
+    ketju_poikki = None                                                     # t -> (paikat, suunnat): ketju on katkennut (katkaise)
+
+    def katkaise(self, hetki, t, kampi, maa, kohta=.23, siemen=4):
+        """Ketju katkeaa hetkellä `hetki` ylhäältä vetävältä puolelta (kohta = matka eturattaan laelta taakse) ja putoaa omalla painollaan: lenkit ovat massoja, joiden väli ei veny, ratas ja lumi (korkeus maa pyörän koordinaatistossa) ottavat vastaan.
+        Takarattaalle jäänyt osa pysyy hampaissa, joten molemmat päät jäävät roikkumaan ja loppu makaa hangella."""
+        n, dt, C1, C2 = self.kn, 1 / 960, A.KESKIO, A.TAKA
+        ka = np.interp(hetki, t, kampi)
+        q = (np.arange(n) * self.kj - ka * self.r1) % self.ks[-1]
+        jar = np.argsort((q - kohta) % self.ks[-1])                          # katkenneesta päästä taakse, takarattaan ympäri, alas ja eturattaan ympäri toiseen päähän
+        q = q[jar]
+        p = np.stack([np.interp(q, self.ks, self.kp[:, i]) for i in range(3)], 1)
+        r = np.random.default_rng(siemen)
+        kiinni = (np.hypot(p[:, 1] - C2[1], p[:, 2] - C2[2]) < self.r2 + .002) & (p[:, 2] < C2[2] + .012)
+        a, b = np.flatnonzero(kiinni)[[0, -1]]
+        s = np.arange(n) * self.kj
+        v = np.zeros((n, 3))
+        w = np.clip(1 - s / (a * self.kj), 0, 1)[:, None]                     # jännitys laukeaa: takapää sinkoaa taakse ja ylös, etupää eteen rattaan yli
+        v += w ** 1.5 * [-.5, 2.3, -2.6]
+        w = np.clip(1 - (s[-1] - s) / .30, 0, 1)[:, None]
+        v += w ** 1.2 * [-.10, 1.5, 2.4]
+        v[:, 0] += r.normal(0, .05, n)
+        v[kiinni] = 0
+        vapaa = np.where(kiinni, 0.0, 1.0)
+        # sivulle: ylhäältä putoava pää menee takahaarukan putken ulkopuolelta, ei sen läpi
+        sivu = np.where(np.arange(n) < a, -.036 * np.clip((a - np.arange(n)) * self.kj / .05, 0, 1), 0.0)
+        mutka = -.045 + .040 * np.sin(np.linspace(0, 15, n)) + .012 * np.sin(np.linspace(0, 41, n))      # hangella ketju makaa mutkilla
+        ed, X, m = p - v * dt, [], int(math.ceil((t[-1] - hetki + .1) / dt))
+        par = [np.arange(0, n - 1, 2), np.arange(1, n - 1, 2)]
+        for k in range(m):
+            X.append(p.copy()) if k % 8 == 0 else None
+            u = (p - ed) * .9985
+            maassa = p[:, 1] < maa + .0065
+            u[maassa] *= [.90, .5, .90]                                       # lumi jarruttaa heti
+            u[:, 1] -= 9.81 * dt * dt
+            ed, p = p, p + u * vapaa[:, None]
+            x0 = np.where(np.arange(n) < a, self.kx + sivu * min(k * dt / .05, 1), np.where(p[:, 2] < -.075, self.kx + mutka * np.clip((C1[1] - p[:, 1]) / .18, 0, 1), self.kx))
+            p[:, 0] += (x0 - p[:, 0]) * .03 * vapaa
+            for _ in range(24):
+                for i in par:
+                    d = p[i + 1] - p[i]
+                    L = np.linalg.norm(d, axis=1)
+                    wa, wb = vapaa[i], vapaa[i + 1]
+                    g = (d * ((L - self.kj) / L / np.maximum(wa + wb, 1e-9))[:, None])
+                    p[i] += g * wa[:, None]
+                    p[i + 1] -= g * wb[:, None]
+                y, z = p[:, 1] - C1[1], p[:, 2] - C1[2]
+                L = np.hypot(y, z)
+                k_ = np.where((L < self.r1) & (vapaa > 0), self.r1 / np.maximum(L, 1e-6), 1.0)
+                p[:, 1], p[:, 2] = C1[1] + y * k_, C1[2] + z * k_
+                p[:, 1] = np.maximum(p[:, 1], maa + .004)
+        X = np.array(X)
+
+        def paikat(t_):
+            if t_ < hetki:
+                return None
+            j = min((t_ - hetki) / dt / 8, len(X) - 1.001)
+            i = int(j)
+            q = X[i] * (1 - j + i) + X[i + 1] * (j - i)
+            e = np.vstack([q[1:] - q[:-1], q[-1:] - q[-2:-1]])
+            return q, e
+        self.ketju_poikki, self.ketju_X = paikat, X
+        return X
 
     def tuki(self):
         """Seisontatuki alhaalla (vasemmalla)."""
@@ -396,7 +463,8 @@ class Pyora:
         vauhti = np.gradient(e.matka, e.t) if n > 1 else np.zeros(n)
 
         def paiv(t, i):
-            V = self._ketjun_paikat(e.kampi[i] * self.r1, *(self.ketju_irti(t) if self.ketju_irti else ())) @ C.T
+            po = self.ketju_poikki(t) if self.ketju_poikki else None
+            V = (self._lenkit(*po) if po else self._ketjun_paikat(e.kampi[i] * self.r1, *(self.ketju_irti(t) if self.ketju_irti else ()))) @ C.T
             self.ketju.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
             self.ketju.data.update()
             x = float(np.clip(vauhti[i] / 6.0, 0, 1.5))                          # dynamo: valo kirkastuu vauhdin mukaan

@@ -1,4 +1,4 @@
-"""Aalto 4 alkaa, 7:18-8:08: bussimatka kotiin. Aamu harjulla, sitten ilta: hän piirtää huuruiseen lasiin saman talon kuin pysäkillä, ja teeman huipulla oikea talo osuu piirroksen viivoihin.
+"""Aalto 4 alkaa, 7:18-8:08: bussimatka kotiin. Aamu harjulla ja bussissa: hän piirtää huuruiseen lasiin saman talon kuin pysäkillä, päivä kuluu kartalla, ja perille tullaan illalla.
 Sisällä hahmo ei liiku, vaan maisema kulkee (Maisema); ulkona liikkuu bussi."""
 import math
 
@@ -24,6 +24,7 @@ import saumat as SA
 import talo as TA
 from harju import S_, keho
 from otos import T, tahti
+from solmut import S
 
 PI = math.pi
 VIIVAT = [tahti(342 + j) for j in range(11)]                                           # kymmenen viivaa, yksi tahtia kohti
@@ -33,10 +34,10 @@ def mies(o, tarkkuus=1):
     return H.Ihminen("aikuinen", tarkkuus, asu="jaa", nimi="Kullervo")
 
 
-def _harjulla(o, v, y0, lahi, kiellot=(), **k):
+def _harjulla(o, v, y0, lahi, kiellot=(), kirkkaus=.55, **k):
     """Bussi harjutiellä aamuauringossa. Palauttaa (maa, paikka(t) -> (x, y, z), suunta(y))."""
     HM.aamu(o, **k)
-    o.valotus += .55                                                                   # vastavaloon ajetaan: varjojen on silti elettävä
+    o.valotus += kirkkaus                                                                   # vastavaloon ajetaan: varjojen on silti elettävä
     maa, P, m = HM.harju(o, lahi=lahi, kaista=(-20, 330), alue=(-70, 70, -30, 460), pysakki=False, tuuli=.05, kiellot=kiellot)
     y = lambda t: y0 + v * (t - o.t0)
     su = lambda q: math.atan2(1.0, float(maa.kaista(q + 3) - maa.kaista(q - 3)) / 6)
@@ -46,7 +47,7 @@ def _harjulla(o, v, y0, lahi, kiellot=(), **k):
 
 def p01(o):
     """Teema palaa täydellä painolla: kamera ajaa bussin perässä harjutietä, aurinko välähtää petäjien välistä ja märkä tie hohtaa. Hän on ainoa matkustaja."""
-    maa, pa, su = _harjulla(o, 15.0, 34.0, (-7, 9, 16, 60))
+    maa, pa, su = _harjulla(o, 15.0, 34.0, (-7, 9, 16, 60), kirkkaus=1.25)
     PY.Bussi(o, lambda t: (*pa(t), su(pa(t)[1])), maa=maa, poly=.35)
     DE._ei_heijastu(o)
 
@@ -60,7 +61,7 @@ def p01(o):
 
 def p01b(o):
     """Teeman kaari: kamera nousee latvojen yli ja seuraa bussia. Kapea harju kahden veden välissä, ja koko selkä hohtaa auringossa."""
-    maa, pa, su = _harjulla(o, 17.0, 60.0, (-6, 8, -5, 6), usva=1 / 4200.0)
+    maa, pa, su = _harjulla(o, 17.0, 60.0, (-6, 8, -5, 6), usva=1 / 4200.0, kirkkaus=.90)
     PY.Bussi(o, lambda t: (*pa(t), su(pa(t)[1])), maa=None, poly=0)
 
     def kam(t, i):
@@ -70,26 +71,58 @@ def p01b(o):
     o.kamera(kam, None, keinu=.3)
 
 
-class Maisema:
-    """Iltainen ranta kulkee ikkunan ohi: petäjiä lähellä, järvi ja vastaranta kauempana. vauhti m/s, puoli: kummalla puolella bussia (y-suunta)."""
-    def __init__(self, o, vauhti=13.0, valotus=.8, siemen=3, puolet=(1, -1)):
-        HL._yo(o, valotus)
-        ME.USVA, ME.AURINKO_NYT[2] = ((.012, .018, .034), 1 / 420.0), 0.0                    # iltausva: puut haalistuvat siniseen, ei edellisen otoksen valoon
+class Jarvenranta:
+    """Järvi bussin ikkunoista valon asettamisen jälkeen: sulavaa jäätä molemmin puolin, vastaranta, ja rannan petäjät kulkevat ohi. vauhti m/s, puolet: millä puolilla bussia petäjiä on (y-suunta), metsa: oikealla on metsänreuna eikä järveä."""
+    def __init__(self, o, vauhti=13.0, siemen=5, puolet=(1,), metsa=False, lumi=(.42, .46, .54)):
+        m = HM.m_jaa()
+        aj = lambda X, Y_: dict(ranta=np.full(X.shape, 60.0))
+        HM._ruudukko("jarvi_lahi", np.arange(-120, 400, 2.0), np.arange(9, 300, 2.0), -1.7, m, aj)
+        HM._ruudukko("jarvi_kauka", np.arange(-3000, 5001, 40.0), np.arange(-3000, 5001, 40.0), -1.75, m, aj, (-118, 398, 9, 298))
+        Q.taso("penkka", -120, 400, -70 if metsa else -14, 9.5, -.42, Q.m_yks("Penkan lumi", lumi, .85))
+        if metsa:                                                                              # oikealla puolella on metsänreuna: tumma tausta, jota vasten huuru ja piirros erottuvat
+            r_ = np.random.default_rng(2)
+            X = np.linspace(-120, 400, 3600)
+            k = 6.2 + 1.3 * np.sin(X * .21) + .9 * np.sin(X * .067 + 1) - 3.4 * np.abs((X * .55 + .35 * np.sin(X * 1.3)) % 1 - .5) + r_.uniform(0, .5, 3600)
+            V = np.vstack([np.column_stack([X, 0 * X - 46, 0 * X - 1]), np.column_stack([X, 0 * X - 46, k])])
+            i = np.arange(3599)
+            q = Q.verkko("metsanreuna", V, np.stack([i, i + 1, i + 3601, i + 3600], 1), N.aine("Metsanreuna", (.016, .017, .018), 1.0))
+            o.joka(lambda t, i, q=q: setattr(q, "location", (-vauhti * (t - o.t0), 0, 0)))
         r = np.random.default_rng(siemen)
-        self.ob = []
-        n = 90
-        P = []
-        for s in puolet:
-            x = r.uniform(-60, 210, n)
-            y = s * (5.5 + r.exponential(9.0, n))
-            P.append(np.column_stack([x, y, np.full(n, -.55), r.uniform(.45, .85, n)]))
-        P = np.concatenate(P)
+        a = np.linspace(-.6, PI + .6, 2600) if -1 not in puolet else np.linspace(-PI, PI, 4400)
+        k = 11 + 5 * np.sin(a * 9 + 1) + 3 * np.sin(a * 23) + r.uniform(0, 3.4, len(a))
+        V = np.vstack([np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), 0 * a - 2]), np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), k])])
+        i, n = np.arange(len(a) - 1), len(a)
+        Q.verkko("vastaranta", V, np.stack([i, i + 1, i + n + 1, i + n], 1), N.aine("Vastaranta", (.030, .026, .030), 1.0))
+        P = np.concatenate([np.column_stack([np.arange(17) * 15.0 - 40 + r.uniform(-5, 5, 17), q * (6.5 + r.exponential(1.6, 17)), np.full(17, -.5), r.uniform(.5, .8, 17)]) for q in puolet])
         q = HM.istuta(P, 2, siemen)
-        self.ob = [q] if hasattr(q, "location") else list(q)
-        t1 = o.t1
-        for b in self.ob:
-            a = tuple(b.location)
-            o.joka(lambda t, i, b=b, a=a: setattr(b, "location", (a[0] - vauhti * (t - o.t0), a[1], a[2])))
+        for b in ([q] if hasattr(q, "location") else list(q)):
+            a_ = tuple(b.location)
+            o.joka(lambda t, i, b=b, a_=a_: setattr(b, "location", (a_[0] - vauhti * (t - o.t0), a_[1], a_[2])))
+
+
+def aamujarvi(o, suunta=.62, korkeus=3.0, valotus=-.45, puolet=(1,)):
+    """Sama aamu kuin pysäkillä (v01b) ja harjutiellä (p01): matala kultainen aurinko järven yllä. suunta = auringon suunta ajosuunnasta vasemmalle (rad)."""
+    a = HM.aamu(o, korkeus=korkeus, aurinko=1.5, suunta=suunta - PI / 2, valotus=valotus, usva=1 / 5200.0, taivas=.34)
+    Jarvenranta(o, puolet=puolet, metsa=-1 in puolet, lumi=(.82, .58, .40) if -1 in puolet else (.72, .60, .50))
+    return a
+
+
+def iltajarvi(o, suunta=.72, valotus=1.0):
+    """Aurinko on juuri laskenut: syvä sininen taivas niin kuin perillä (p05), ja vastarannan yllä kapea tumma puna, joka peilautuu järveen."""
+    HM.yo(o, usva=1 / 2600.0, kuu=.35, taivas=1.3, valotus=valotus)
+    t = o.s.world.node_tree
+    s = S(t)
+    d = s.n("ShaderNodeTexCoord", ulos="Generated")
+    z = s.m("ABSOLUTE", s.n("ShaderNodeSeparateXYZ", {"Vector": d}, "Z"))
+    c = s.m("MAXIMUM", s.v("DOT_PRODUCT", d, (math.cos(suunta), math.sin(suunta), 0)), 0)
+    g = s.m("MULTIPLY", s.m("EXPONENT", s.m("DIVIDE", z, -.030)), s.m("ADD", .22, s.m("MULTIPLY", s.m("POWER", c, 5), .78)))
+    for b in [n for n in t.nodes if n.type == "BACKGROUND"]:
+        p = b.inputs["Color"]
+        s.kiinni(p, s.v("ADD", p.links[0].from_socket, s.v("SCALE", PUNA, sk=g)))
+    Jarvenranta(o)
+
+
+PUNA = (.85, .115, .035)                                                               # iltaruskon viimeinen juova
 
 
 def sylissa(e):
@@ -104,8 +137,8 @@ def sylissa(e):
 
 
 def p02(o):
-    """Toinen lause, basso askeltaa: ulkoa ikkunan läpi. Hänen kasvonsa huuruisen lasin takana, rannan puut kulkevat heijastuksena yli. Hän piirtää saman talon kuin pysäkillä, viiva tahtia kohti."""
-    Maisema(o)
+    """Toinen lause, basso askeltaa: ulkoa ikkunan läpi, sama aamu. Hänen kasvonsa huuruisen lasin takana, rannan puut kulkevat heijastuksena yli. Hän piirtää saman talon kuin pysäkillä, viiva tahtia kohti."""
+    aamujarvi(o, puolet=(1, -1), valotus=.15)
     vi = HL.talo_viivat(VIIVAT, HL.talo_kulmat((-.06, -.04)))
     bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.2, teksti=("7 KOLI", ""))
     h = mies(o, 1)
@@ -123,23 +156,23 @@ def p02(o):
     s.sormet(o, e)
     print("SORMI virhe", s.virhe)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .6, "ilo": .15})
-    v = N.valo(o.s, tuple(bus.lasi.M((-.35, 1.3, .10))), tuple(bus.lasi.M((-.05, -.35, 0))), 9, .6, (.72, .82, 1.0), "Ulkovalo")
-    AL.vain(o, (v,), h.osat)                                                             # hämärä osuu kasvoihin ja käteen silmien korkeudelta, ei huuruun
+    v = N.valo(o.s, tuple(bus.lasi.M((-.35, 1.3, .10))), tuple(bus.lasi.M((-.05, -.35, 0))), 14, .6, (1.0, .84, .66), "Ulkovalo")
+    AL.vain(o, (v,), h.osat)                                                             # aamun valo osuu kasvoihin ja käteen silmien korkeudelta, ei huuruun
     v.visible_glossy = v.visible_transmission = v.visible_camera = False
     k0, k1, g = bus.lasi.M((.10, 1.05, .0)), bus.lasi.M((-.02, .86, -.03)), bus.lasi.M((-.10, 0, -.01))
     o.kamera(lambda t, i: (k0 + (k1 - k0) * S_(t, o.t0 - 1, o.t1), g, 34), 5.6, lambda t, i: bus.lasi.M((-.05, -.05, 0)), keinu=.35)
 
 
 def p02b(o):
-    """Viulut kuiskaavat: sisältä. Ilta on pimentynyt, piirros on melkein valmis, ja maisema kulkee sen läpi. Käsi laskee syliin."""
-    Maisema(o, valotus=.62)
+    """Viulut kuiskaavat: sisältä. Aamuaurinko paistaa järven yli, piirros on melkein valmis, ja maisema kulkee sen läpi. Käsi laskee syliin."""
+    aamujarvi(o, puolet=(1, -1), valotus=.15)
     vi = HL.talo_viivat(VIIVAT, HL.talo_kulmat((-.02, -.04)))
     bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.0, teksti=("7 KOLI", ""))
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.60)
     sylissa(e)
     HL.piirtaa(o, h, e, bus.lasi, paino=lambda t: float(1 - S_(t, VIIVAT[-1] + .1, VIIVAT[-1] + 1.0)))
-    v = N.valo(o.s, tuple(bus.lasi.M((-.35, 1.3, .10))), tuple(bus.lasi.M((-.05, -.35, 0))), 6, .6, (.72, .82, 1.0), "Ulkovalo")
+    v = N.valo(o.s, tuple(bus.lasi.M((-.35, 1.3, .10))), tuple(bus.lasi.M((-.05, -.35, 0))), 12, .6, (1.0, .84, .66), "Ulkovalo")
     AL.vain(o, (v,), h.osat)
     v.visible_glossy = v.visible_transmission = v.visible_camera = False
     k, g = bus.lasi.M((.44, .74, .10)), bus.lasi.M((-.06, -.06, .02))                     # ulkoa viistosta: hiha ei peitä kasvoja
@@ -147,11 +180,16 @@ def p02b(o):
 
 
 def p03(o):
-    """Paisutus: sisällä. Hän on ainoa matkustaja, piirros on jo haihtumassa, ulkona tulee yö. Hän katsoo talostaan ikkunan taakse, ja kamera perääntyy käytävää pitkin musiikin kasvaessa. Näytössä on vain linja: määränpäätä ei kerrota ennen kuin ollaan perillä (Niko 27.12.2026)."""
-    Maisema(o, valotus=.62)
+    """Paisutus: sisällä. Hän on ainoa matkustaja, piirros on jo haihtumassa, ja aamuaurinko on järven yllä. Hän katsoo talostaan ikkunan taakse, ja kamera perääntyy käytävää pitkin musiikin kasvaessa. Näytössä on vain linja: määränpäätä ei kerrota ennen kuin ollaan perillä (Niko 27.12.2026)."""
+    aamujarvi(o)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 KOLI", ""), sisa=.8)
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 KOLI", ""), sisa=1.7, muut_huuru=.16)
     h = mies(o, 1)
+    q = Q.laatikot("s_matto", [(1.45, .80, bus.LATTIA + .004)], [(1.1, .80, .006)], N.aine("Lattiamatto", (.006, .006, .007), .9))      # aurinko osuu lattiaan penkkien raossa: kirkas läikkä veisi katseen
+    q.parent = bus.isa
+    v = N.valo(o.s, tuple(bus.M((-1.0, -.5, 2.1))), tuple(bus.M((0, .9, 1.35))), 16, .7, (1.0, .84, .66), "Aamun kajo")
+    AL.vain(o, (v,), h.osat)                                                             # vastavalossa hiukset ja paita pysyvät väreissään
+    v.visible_glossy = False
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.45)
     sylissa(e)
     n = S_(o.t, o.t0 + .9, o.t0 + 2.2)[:, None]
@@ -164,53 +202,28 @@ def p03(o):
     o.kamera(lambda t, i: (k - (g - k) * [.62, .10, 0] * u(t), g, 27), 5.6, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
 
 
-def p03b(o):
-    """Lautanen, teeman huippu: kamera irtoaa bussista ylös, ja iltainen harju aukeaa kahden veden välissä. Iskulla bussista lähtee sama rengas kuin alussa, mutta nyt se tekee oikeasta maisemasta kartan. Bussista jää jäljelle yksi valopiste."""
-    HM.yo(o, kuu=1.2, taivas=2.4, usva=1 / 5000.0, valotus=1.2)                              # sininen hetki: sama ilta kuin ikkunan takana
-    maa, P, m = HM.harju(o, lahi=(-6, 8, SA.LAHTO - 14, SA.LAHTO + 12), kaista=(-10, 380), alue=(-70, 70, -30, 460), pysakki=False, tuuli=.05)
-    tl, dz = T("lautanen_3"), np.array([0, 0, maa.JZ - .3])                               # kartta jään pinnan alla: pinnat eivät osu päällekkäin
-    q = (T("laajennus") - tl) / 5.4                                                       # renkaan vauhti suhteessa levytykseen
-    ren = [tl + x * q for x in (0, .3, .8, 1.4, 2.1, 2.9, 3.9, 5.0)], np.log([3, 9, 27, 110, 420, 1700, 6500, 15000])
-    R = lambda t: 0.0 if t < tl - .02 else math.exp(float(M.pchip(*ren, np.array([min(t, ren[0][-1])]))[0]))
+def _kartalla(o):
+    """Kotimatka kartalla (p03b ja p04 ovat sama kuva ja sama rata): yksi päivä aamusta tähtiin."""
+    o.valotus = .1
     with SA.kotikartta():
-        su = lambda y: math.atan2(1.0, float(maa.kaista(y + 3) - maa.kaista(y - 3)) / 6)
-
-        def rata(t):
-            y = float(SA.LAHTO + SA.BUSSI * (t - tl))
-            return float(maa.kaista(y)) + 1.55, y, float(maa.tie_z(y)), su(y)
-        bu = PY.Bussi(o, rata, maa=None, poly=0, sisa=1.3)
-        k = SA.Kartta(o, dz=dz[2], **SA.KARTTA_KOTI)
-        esiin = lambda t: float(S_(R(t), 120, 900))
-        SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet(), dz=dz[2], esiin=esiin)
-        bussin = {q_ for ob in [*bu.osat, *bu.isa.children_recursive] if ob.type == "MESH" for q_ in ob.data.materials if q_}
-        SA.pyyhi(o, rata(tl)[:2], R, k, "ulkona", lambda t: (.8 + 3.0 * math.exp(-max(0, t - tl) / .5)) * float(1 - S_(R(t), 3000, 12000)), ohita=("Reitti", "Piste", *(q_.name for q_ in bussin)))
-        pois = lambda t: float(S_(math.log(max(R(t), 1)), math.log(500), math.log(9000)))
-        SA.taivas_pois(o, pois)
-        SA.Tahtikaaret(o, SA.kotikierto, pois, SA.NAPA)
-        au = [(v, v.data.energy) for v in o.s.objects if v.type == "LIGHT" and v.data.type == "SUN"]
-
-        def kaikki(t, i):
-            DE._saada(k.m, "teho", SA.kotivalo(t))
-            for v, w in au:
-                v.data.energy = w * (1 - .9 * pois(t))
-            for ob in bu.isa.children_recursive:                                             # kaukaa bussi on vain valopiste
-                ob.hide_render = esiin(t) > .6
-        o.joka(kaikki)
+        k = SA.Kartta(o, **{**SA.KARTTA_KOTI, "kantama": 12000})
+        SA.kartan_jatke(k)
+        SA.Paivataivas(o, k, SA.kotipaiva)
+        SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
+        SA.Tahtikaaret(o, SA.kotikierto, lambda t: float(S_(SA.kotipaiva(t), .76, .94)), SA.NAPA, n=2800, suunta=-1, ranta=(-.020, -.004), teho=1.0, pisin=.50)
+        o.joka(lambda t, i: DE._saada(k.m, "teho", SA.kotivalo(t) * (1.5 - .5 * float(S_(SA.kotipaiva(t), .6, .9)))))
         C, K, mm = SA.kotilento()(o)
-    DE._ei_heijastu(o)
-    o.kamera(lambda t, i: (C[i] + dz, K[i] + dz, mm[i]), None, keinu=0)
+    o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
+
+
+def p03b(o):
+    """Lautanen, teeman huippu: suora leikkaus karttaan. Aamu kartalla: valopiste lähtee harjulta, aurinko nousee vasemmalta ja kulkee keskipäivään ja iltapäivään, ja varjot kiertävät maastossa (Niko 27.12.2026: ei rengasta, päivä kuluu kartalla)."""
+    _kartalla(o)
 
 
 def p04(o):
-    """Laajennus, sama siltateema kuin alussa mutta leveänä: valopiste kulkee kartalla saaresta toiseen, vaaran ympäri ja kohti pohjoista. Tähdet kiertyvät, yö kuluu ja tähdet sammuvat: tulee päivä. Kun teema laskeutuu, ollaan taas bussissa (p04b)."""
-    o.valotus = .1
-    SA.musta(o)
-    with SA.kotikartta():
-        k = SA.Kartta(o, **SA.KARTTA_KOTI)
-        SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Tahtikaaret(o, SA.kotikierto, lambda t: 1.0 - .96 * float(S_(t, o.t0 + .50 * (o.t1 - o.t0), o.t1 - .4)), SA.NAPA)      # yö kuluu ja vaihtuu päiväksi: tähdet sammuvat ennen seuraavaa iltaa (p04b)
-        C, K, mm = SA.kotilento()(o)
-    o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
+    """Laajennus, sama siltateema kuin alussa mutta leveänä: aurinko laskee oikealle, tähdet syttyvät ja kiertävät vasemmalta oikealle niin kuin etelätaivaalla. Kun teema laskeutuu, on ilta ja ollaan taas bussissa (p04b)."""
+    _kartalla(o)
 
 
 def _seisomatila(bus, a=-1.1, b=1.35):
@@ -298,31 +311,9 @@ def _naytto_lahemmas(bus, dx):
     bus.naytto_paikka = bus.naytto_paikka - (bus.M((dx, 0, 0)) - bus.M((0, 0, 0)))
 
 
-class Iltajarvi:
-    """Auringonlasku järven yllä bussin ikkunasta (matkaan on mennyt yö ja päivä): aurinko matalalla vastarannan yllä, sulavaa jäätä, ja rannan petäjät kulkevat ohi. suunta = auringon suunta ajosuunnasta vasemmalle (rad)."""
-    def __init__(self, o, suunta=.72, korkeus=3.0, vauhti=13.0, valotus=-.45, siemen=5):
-        HM.aamu(o, korkeus=korkeus, aurinko=1.5, suunta=suunta - PI / 2, valotus=valotus, usva=1 / 5200.0, taivas=.34)
-        m = HM.m_jaa()
-        aj = lambda X, Y_: dict(ranta=np.full(X.shape, 60.0))
-        HM._ruudukko("jarvi_lahi", np.arange(-120, 400, 2.0), np.arange(9, 300, 2.0), -1.7, m, aj)
-        HM._ruudukko("jarvi_kauka", np.arange(-3000, 5001, 40.0), np.arange(-3000, 5001, 40.0), -1.75, m, aj, (-118, 398, 9, 298))
-        Q.taso("penkka", -120, 400, -14, 9.5, -.42, Q.m_yks("Penkan lumi", (.42, .46, .54), .85))
-        r = np.random.default_rng(siemen)
-        a = np.linspace(-.6, PI + .6, 2600)
-        k = 11 + 5 * np.sin(a * 9 + 1) + 3 * np.sin(a * 23) + r.uniform(0, 3.4, len(a))
-        V = np.vstack([np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), 0 * a - 2]), np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), k])])
-        i, n = np.arange(len(a) - 1), len(a)
-        Q.verkko("vastaranta", V, np.stack([i, i + 1, i + n + 1, i + n], 1), N.aine("Vastaranta", (.030, .026, .030), 1.0))
-        P = np.column_stack([np.arange(17) * 15.0 - 40 + r.uniform(-5, 5, 17), 6.5 + r.exponential(1.6, 17), np.full(17, -.5), r.uniform(.5, .8, 17)])
-        q = HM.istuta(P, 2, siemen)
-        for b in ([q] if hasattr(q, "location") else list(q)):
-            a_ = tuple(b.location)
-            o.joka(lambda t, i, b=b, a_=a_: setattr(b, "location", (a_[0] - vauhti * (t - o.t0), a_[1], a_[2])))
-
-
 def p04b(o):
-    """Teema laskeutuu, matka on ohi: sama kuva bussin sisältä kuin illalla (p03), mutta nyt on seuraava ilta: aurinko laskee järven yllä ja valo osuu häneen. Näyttö vaihtuu tahdin alussa, SEURAAVA ÄIJÖLÄ, ja seuraavalla tahdilla pysäytysvalo syttyy. Hän nostaa katseensa näyttöön (Nikon järjestys 27.12.2026: ensin matka kartalla, sitten vasta määränpää)."""
-    Iltajarvi(o)
+    """Teema laskeutuu, matka on ohi: sama kuva bussin sisältä kuin aamulla (p03), mutta nyt on ilta: aurinko on laskenut, taivas on syvän sininen ja bussin valot palavat. Näyttö vaihtuu tahdin alussa, SEURAAVA ÄIJÖLÄ, ja seuraavalla tahdilla pysäytysvalo syttyy. Hän nostaa katseensa näyttöön (Nikon järjestys 27.12.2026: ensin matka kartalla, sitten vasta määränpää)."""
+    iltajarvi(o)
     b = [q for q in (tahti(j) for j in range(360, 376)) if o.t0 + 1.2 < q < o.t1]
     ts, tn = b[0], b[1]
     bus = HL.BussinSisus(o, lasi=dict(huuru=.14), stop=lambda t: float(S_(t, tn - .02, tn + .06)), teksti=("7 KOLI", ""), sisa=1.0, muut_huuru=.10)

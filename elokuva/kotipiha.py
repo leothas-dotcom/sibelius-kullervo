@@ -421,6 +421,13 @@ def kavelee(o, h, ko, paikka, suunta, hetket, pituus=.80, kumara=.18, syva=1.5, 
     return e
 
 
+def kavelee_maata(o, h, ko, paikka, suunta, hetket, pituus=.85, kumara=.12, liike="104_02"):
+    """Tavallinen kävely pihalla, jossa lunta on vain ohuelti: täsmälleen sama tapa ja tallenne kuin harjutiellä (harju.tiella, y13 ja y15), jota Niko kehui. Umpihangen kahlaus (kavelee) näytti täällä vaivalloiselta (Niko 27.12.2026, katselu 6)."""
+    import harju as HA
+    e = HA.tiella(o, h, lumi(o, ko, .5), paikka[0], paikka[1], hetket, pituus=pituus, kumara=kumara, suunta=suunta, liike=liike)
+    return e.kadet_irti()
+
+
 def kavelyn_jaljet(o, ko, h, *aiemmat):
     """Kutsutaan nayttele-kutsun jälkeen: jälki siihen, missä kenkä oikeasti seisoi."""
     K_ = [q for a in aiemmat for q in (a() if callable(a) else a)] + JL.jaljet_hahmosta(o, h)
