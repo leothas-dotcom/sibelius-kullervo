@@ -1,0 +1,662 @@
+{
+"huom": "GENEROITU (osa2/musiikki/viisikko.py): pitkän äänen alku, viiden lyönnin hetket, soittaja, peruste. varmuus alle 0.5 = aika arvioitu tahdista",
+"viisikot": [
+{
+"pitka": 2.58,
+"lyonnit": [
+3.707,
+3.857,
+4.007,
+4.157,
+4.307
+],
+"kuka": "viulut ja altot, sordino",
+"peruste": "nuotti",
+"varmuus": 0.66
+},
+{
+"pitka": 5.6,
+"lyonnit": [
+6.635,
+6.77,
+6.905,
+7.04,
+7.175
+],
+"kuka": "viulut ja altot, sordino",
+"peruste": "nuotti",
+"varmuus": 0.69
+},
+{
+"pitka": 8.6,
+"lyonnit": [
+9.6,
+9.755,
+9.91,
+10.065,
+10.22
+],
+"kuka": "torvet 3 ja 4",
+"peruste": "nuotti",
+"varmuus": 0.45
+},
+{
+"pitka": 11.55,
+"lyonnit": [
+12.5,
+12.655,
+12.81,
+12.965,
+13.12
+],
+"kuka": "torvet 1 ja 2",
+"peruste": "nuotti",
+"varmuus": 0.47
+},
+{
+"pitka": 14.43,
+"lyonnit": [
+15.515,
+15.65,
+15.785,
+15.92,
+16.055
+],
+"kuka": "1. viulut",
+"peruste": "nuotti",
+"varmuus": 0.68
+},
+{
+"pitka": 17.4,
+"lyonnit": [
+18.458,
+18.593,
+18.728,
+18.863,
+18.998
+],
+"kuka": "1. viulut",
+"peruste": "nuotti",
+"varmuus": 0.58
+},
+{
+"pitka": 20.45,
+"lyonnit": [
+21.4,
+21.555,
+21.71,
+21.865,
+22.02
+],
+"kuka": "torvet 3 ja 4",
+"peruste": "nuotti",
+"varmuus": 0.45
+},
+{
+"pitka": 23.4,
+"lyonnit": [
+24.4,
+24.555,
+24.71,
+24.865,
+25.02
+],
+"kuka": "torvet 1 ja 2",
+"peruste": "nuotti",
+"varmuus": 0.41
+},
+{
+"pitka": 53.2,
+"lyonnit": [
+54.2,
+54.355,
+54.51,
+54.665,
+54.82
+],
+"kuka": "torvet 1 ja 2, pp",
+"peruste": "nuotti",
+"varmuus": 0.43
+},
+{
+"pitka": 56.25,
+"lyonnit": [
+57.2,
+57.355,
+57.51,
+57.665,
+57.82
+],
+"kuka": "torvet 3 ja 4, pp",
+"peruste": "nuotti",
+"varmuus": 0.46
+},
+{
+"pitka": 88.43,
+"lyonnit": [
+89.342,
+89.482,
+89.622,
+89.762,
+89.902
+],
+"kuka": "jouset",
+"peruste": "ääni",
+"varmuus": 0.64
+},
+{
+"pitka": 91.31,
+"lyonnit": [
+92.29,
+92.425,
+92.56,
+92.695,
+92.83
+],
+"kuka": "jouset",
+"peruste": "ääni",
+"varmuus": 0.68
+},
+{
+"pitka": 100.1,
+"lyonnit": [
+101.085,
+101.225,
+101.365,
+101.505,
+101.645
+],
+"kuka": "jouset",
+"peruste": "ääni",
+"varmuus": 0.63
+},
+{
+"pitka": 102.9,
+"lyonnit": [
+103.874,
+104.009,
+104.144,
+104.279,
+104.414
+],
+"kuka": "jouset",
+"peruste": "ääni",
+"varmuus": 0.66
+},
+{
+"pitka": 183.53,
+"lyonnit": [
+184.45,
+184.605,
+184.76,
+184.915,
+185.07
+],
+"kuka": "1. viulut, pp",
+"peruste": "nuotti",
+"varmuus": 0.43
+},
+{
+"pitka": 186.3,
+"lyonnit": [
+187.2,
+187.355,
+187.51,
+187.665,
+187.82
+],
+"kuka": "1. viulut, pp",
+"peruste": "nuotti",
+"varmuus": 0.4
+},
+{
+"pitka": 189.1,
+"lyonnit": [
+190.0,
+190.155,
+190.31,
+190.465,
+190.62
+],
+"kuka": "torvet 3 ja 4, ppp",
+"peruste": "nuotti",
+"varmuus": 0.37
+},
+{
+"pitka": 191.9,
+"lyonnit": [
+192.8,
+192.955,
+193.11,
+193.265,
+193.42
+],
+"kuka": "torvet 1 ja 2, ppp",
+"peruste": "nuotti",
+"varmuus": 0.36
+},
+{
+"pitka": 334.89,
+"lyonnit": [
+336.011,
+336.161,
+336.311,
+336.461,
+336.611
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.51
+},
+{
+"pitka": 337.8,
+"lyonnit": [
+338.8,
+338.935,
+339.07,
+339.205,
+339.34
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.58
+},
+{
+"pitka": 346.2,
+"lyonnit": [
+347.261,
+347.401,
+347.541,
+347.681,
+347.821
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.54
+},
+{
+"pitka": 349.1,
+"lyonnit": [
+350.039,
+350.184,
+350.329,
+350.474,
+350.619
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.59
+},
+{
+"pitka": 357.59,
+"lyonnit": [
+358.51,
+358.665,
+358.82,
+358.975,
+359.13
+],
+"kuka": "koko orkesteri, vasket edessä",
+"peruste": "ääni",
+"varmuus": 0.77
+},
+{
+"pitka": 360.33,
+"lyonnit": [
+361.209,
+361.359,
+361.509,
+361.659,
+361.809
+],
+"kuka": "koko orkesteri, vasket edessä",
+"peruste": "ääni",
+"varmuus": 0.75
+},
+{
+"pitka": 368.4,
+"lyonnit": [
+369.271,
+369.421,
+369.571,
+369.721,
+369.871
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.69
+},
+{
+"pitka": 371.0,
+"lyonnit": [
+371.92,
+372.065,
+372.21,
+372.355,
+372.5
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.74
+},
+{
+"pitka": 373.63,
+"lyonnit": [
+374.524,
+374.669,
+374.814,
+374.959,
+375.104
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.66
+},
+{
+"pitka": 376.2,
+"lyonnit": [
+377.098,
+377.243,
+377.388,
+377.533,
+377.678
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.7
+},
+{
+"pitka": 378.85,
+"lyonnit": [
+379.742,
+379.892,
+380.042,
+380.192,
+380.342
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.69
+},
+{
+"pitka": 381.5,
+"lyonnit": [
+382.406,
+382.556,
+382.706,
+382.856,
+383.006
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.63
+},
+{
+"pitka": 389.54,
+"lyonnit": [
+390.507,
+390.662,
+390.817,
+390.972,
+391.127
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.73
+},
+{
+"pitka": 392.31,
+"lyonnit": [
+393.246,
+393.396,
+393.546,
+393.696,
+393.846
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.76
+},
+{
+"pitka": 400.51,
+"lyonnit": [
+401.383,
+401.533,
+401.683,
+401.833,
+401.983
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.57
+},
+{
+"pitka": 403.23,
+"lyonnit": [
+404.201,
+404.356,
+404.511,
+404.666,
+404.821
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.67
+},
+{
+"pitka": 406.0,
+"lyonnit": [],
+"kuka": "koko orkesteri: pitkä ääni, viisi jää tulematta",
+"peruste": "ääni",
+"varmuus": null
+},
+{
+"pitka": 503.2,
+"lyonnit": [
+504.1,
+504.255,
+504.41,
+504.565,
+504.72
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.48
+},
+{
+"pitka": 506.0,
+"lyonnit": [
+507.003,
+507.153,
+507.303,
+507.453,
+507.603
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.52
+},
+{
+"pitka": 508.88,
+"lyonnit": [
+509.8,
+509.955,
+510.11,
+510.265,
+510.42
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.48
+},
+{
+"pitka": 511.61,
+"lyonnit": [
+512.615,
+512.76,
+512.905,
+513.05,
+513.195
+],
+"kuka": "koko orkesteri",
+"peruste": "ääni",
+"varmuus": 0.52
+},
+{
+"pitka": 514.51,
+"lyonnit": [
+515.583,
+515.733,
+515.883,
+516.033,
+516.183
+],
+"kuka": "koko orkesteri, vasket edessä",
+"peruste": "ääni",
+"varmuus": 0.63
+},
+{
+"pitka": 517.28,
+"lyonnit": [
+518.432,
+518.587,
+518.742,
+518.897,
+519.052
+],
+"kuka": "koko orkesteri, vasket edessä",
+"peruste": "ääni",
+"varmuus": 0.68
+},
+{
+"pitka": 583.87,
+"lyonnit": [
+584.706,
+584.846,
+584.986,
+585.126,
+585.266
+],
+"kuka": "torvet",
+"peruste": "ääni",
+"varmuus": 0.83
+},
+{
+"pitka": 586.26,
+"lyonnit": [
+587.116,
+587.256,
+587.396,
+587.536,
+587.676
+],
+"kuka": "torvet",
+"peruste": "ääni",
+"varmuus": 0.76
+},
+{
+"pitka": 593.7,
+"lyonnit": [
+594.519,
+594.654,
+594.789,
+594.924,
+595.059
+],
+"kuka": "vasket tai puhaltimet, epävarma",
+"peruste": "ääni",
+"varmuus": 0.77
+},
+{
+"pitka": 596.1,
+"lyonnit": [
+596.988,
+597.123,
+597.258,
+597.393,
+597.528
+],
+"kuka": "vasket tai puhaltimet, epävarma",
+"peruste": "ääni",
+"varmuus": 0.6
+},
+{
+"pitka": 702.85,
+"lyonnit": [
+704.439,
+704.629,
+704.819,
+705.009,
+705.199
+],
+"kuka": "koko orkesteri, tuuba ja patarumpu",
+"peruste": "nuotti",
+"varmuus": 0.58
+},
+{
+"pitka": 712.69,
+"lyonnit": [
+714.292,
+714.492,
+714.692,
+714.892,
+715.092
+],
+"kuka": "koko orkesteri, tuuba ja patarumpu",
+"peruste": "nuotti",
+"varmuus": 0.7
+},
+{
+"pitka": 723.65,
+"lyonnit": [
+724.698,
+724.848,
+724.998,
+725.148,
+725.298
+],
+"kuka": "viulut ja altot, patarumpu alla",
+"peruste": "nuotti",
+"varmuus": 0.66
+},
+{
+"pitka": 726.9,
+"lyonnit": [
+728.0,
+728.16,
+728.32,
+728.48,
+728.64
+],
+"kuka": "viulut ja altot, patarumpu alla",
+"peruste": "nuotti",
+"varmuus": 0.67
+},
+{
+"pitka": 736.74,
+"lyonnit": [
+737.649,
+737.789,
+737.929,
+738.069,
+738.209
+],
+"kuka": "1. viulut",
+"peruste": "nuotti",
+"varmuus": 0.52
+},
+{
+"pitka": 739.9,
+"lyonnit": [
+740.95,
+741.105,
+741.26,
+741.415,
+741.57
+],
+"kuka": "1. viulut",
+"peruste": "nuotti",
+"varmuus": 0.39
+}
+]
+}

@@ -1,0 +1,454 @@
+{
+"huom": "Jaksojen likiajat ja tahdit (Peattie 1996), ja viisikot: [pitkän äänen alku, viiden alku, soittaja, peruste nuotti/ääni]. Katsottu sointikuvista ja partituurisivuilta 27.12.2026.",
+"jaksot": [
+{
+"nimi": "kehto_1",
+"t": 2.8,
+"tahti": 1
+},
+{
+"nimi": "loitsu_1",
+"t": 53.0,
+"tahti": 18
+},
+{
+"nimi": "kehto_2",
+"t": 76.0,
+"tahti": 26
+},
+{
+"nimi": "kuvio_30",
+"t": 88.43,
+"haku": 0.2,
+"tahti": 30
+},
+{
+"nimi": "loitsu_2",
+"t": 113.7,
+"tahti": 39
+},
+{
+"nimi": "kehto_3",
+"t": 153.0,
+"tahti": 53
+},
+{
+"nimi": "kuiskaus",
+"t": 183.53,
+"haku": 0.2,
+"tahti": 64
+},
+{
+"nimi": "kuiskaus_2",
+"t": 203.32,
+"haku": 0.2,
+"tahti": 71
+},
+{
+"nimi": "paimen_1",
+"t": 252.5,
+"tahti": 88
+},
+{
+"nimi": "kehto_4",
+"t": 335.0,
+"tahti": 121
+},
+{
+"nimi": "lyonnit",
+"t": 357.59,
+"haku": 0.2,
+"tahti": 129
+},
+{
+"nimi": "viisi_puuttuu",
+"t": 406.0,
+"haku": 0.2,
+"tahti": 147
+},
+{
+"nimi": "loitsu_3",
+"t": 440.0,
+"tahti": 157
+},
+{
+"nimi": "kehto_5",
+"t": 474.0,
+"tahti": 169,
+"haku": 0.6
+},
+{
+"nimi": "lyonnit_2",
+"t": 514.51,
+"haku": 0.2,
+"tahti": 183
+},
+{
+"nimi": "paimen_2",
+"t": 528.07,
+"tahti": 188,
+"haku": 0.3
+},
+{
+"nimi": "kutsu",
+"t": 583.87,
+"haku": 0.2
+},
+{
+"nimi": "loitsu_4",
+"t": 614.4,
+"tahti": 224,
+"vapaa": true
+},
+{
+"nimi": "katkos",
+"t": 673.5
+},
+{
+"nimi": "loitsu_jatko",
+"t": 676.5
+},
+{
+"nimi": "purkaus_1",
+"t": 703.0
+},
+{
+"nimi": "purkaus_2",
+"t": 713.0
+},
+{
+"nimi": "kehto_6",
+"t": 723.8,
+"tahti": 256,
+"vapaa": true
+},
+{
+"nimi": "sointu_1",
+"t": 810.0
+},
+{
+"nimi": "sointu_2",
+"t": 817.0
+},
+{
+"nimi": "sointu_3",
+"t": 822.5
+},
+{
+"nimi": "sointu_4",
+"t": 826.0
+},
+{
+"nimi": "sointu_5",
+"t": 830.3
+}
+],
+"viisikot": [
+[
+2.58,
+3.7,
+"viulut ja altot, sordino",
+"nuotti"
+],
+[
+5.6,
+6.6,
+"viulut ja altot, sordino",
+"nuotti"
+],
+[
+8.6,
+9.6,
+"torvet 3 ja 4",
+"nuotti"
+],
+[
+11.55,
+12.5,
+"torvet 1 ja 2",
+"nuotti"
+],
+[
+14.43,
+15.5,
+"1. viulut",
+"nuotti"
+],
+[
+17.4,
+18.4,
+"1. viulut",
+"nuotti"
+],
+[
+20.45,
+21.4,
+"torvet 3 ja 4",
+"nuotti"
+],
+[
+23.4,
+24.4,
+"torvet 1 ja 2",
+"nuotti"
+],
+[
+53.2,
+54.2,
+"torvet 1 ja 2, pp",
+"nuotti"
+],
+[
+56.25,
+57.2,
+"torvet 3 ja 4, pp",
+"nuotti"
+],
+[
+88.43,
+89.34,
+"jouset",
+"ääni"
+],
+[
+91.31,
+92.29,
+"jouset",
+"ääni"
+],
+[
+100.1,
+101.09,
+"jouset",
+"ääni"
+],
+[
+102.9,
+103.87,
+"jouset",
+"ääni"
+],
+[
+183.53,
+184.45,
+"1. viulut, pp",
+"nuotti"
+],
+[
+186.3,
+187.2,
+"1. viulut, pp",
+"nuotti"
+],
+[
+189.1,
+190.0,
+"torvet 3 ja 4, ppp",
+"nuotti"
+],
+[
+191.9,
+192.8,
+"torvet 1 ja 2, ppp",
+"nuotti"
+],
+[
+334.89,
+336.0,
+"koko orkesteri",
+"ääni"
+],
+[
+337.8,
+338.75,
+"koko orkesteri",
+"ääni"
+],
+[
+346.2,
+347.26,
+"koko orkesteri",
+"ääni"
+],
+[
+349.1,
+350.02,
+"koko orkesteri",
+"ääni"
+],
+[
+357.59,
+358.51,
+"koko orkesteri, vasket edessä",
+"ääni"
+],
+[
+360.33,
+361.21,
+"koko orkesteri, vasket edessä",
+"ääni"
+],
+[
+368.4,
+369.27,
+"koko orkesteri",
+"ääni"
+],
+[
+371.0,
+371.92,
+"koko orkesteri",
+"ääni"
+],
+[
+373.63,
+374.52,
+"koko orkesteri",
+"ääni"
+],
+[
+376.2,
+377.1,
+"koko orkesteri",
+"ääni"
+],
+[
+378.85,
+379.74,
+"koko orkesteri",
+"ääni"
+],
+[
+381.5,
+382.41,
+"koko orkesteri",
+"ääni"
+],
+[
+389.54,
+390.51,
+"koko orkesteri",
+"ääni"
+],
+[
+392.31,
+393.25,
+"koko orkesteri",
+"ääni"
+],
+[
+400.51,
+401.4,
+"koko orkesteri",
+"ääni"
+],
+[
+403.23,
+404.2,
+"koko orkesteri",
+"ääni"
+],
+[
+406.0,
+null,
+"koko orkesteri: pitkä ääni, viisi jää tulematta",
+"ääni"
+],
+[
+503.2,
+504.1,
+"koko orkesteri",
+"ääni"
+],
+[
+506.0,
+507.0,
+"koko orkesteri",
+"ääni"
+],
+[
+508.88,
+509.8,
+"koko orkesteri",
+"ääni"
+],
+[
+511.61,
+512.6,
+"koko orkesteri",
+"ääni"
+],
+[
+514.51,
+515.58,
+"koko orkesteri, vasket edessä",
+"ääni"
+],
+[
+517.28,
+518.43,
+"koko orkesteri, vasket edessä",
+"ääni"
+],
+[
+583.87,
+584.71,
+"torvet",
+"ääni"
+],
+[
+586.26,
+587.12,
+"torvet",
+"ääni"
+],
+[
+593.7,
+594.52,
+"vasket tai puhaltimet, epävarma",
+"ääni"
+],
+[
+596.1,
+596.99,
+"vasket tai puhaltimet, epävarma",
+"ääni"
+],
+[
+702.85,
+704.44,
+"koko orkesteri, tuuba ja patarumpu",
+"nuotti"
+],
+[
+712.69,
+714.29,
+"koko orkesteri, tuuba ja patarumpu",
+"nuotti"
+],
+[
+723.65,
+724.7,
+"viulut ja altot, patarumpu alla",
+"nuotti"
+],
+[
+726.9,
+728.0,
+"viulut ja altot, patarumpu alla",
+"nuotti"
+],
+[
+736.74,
+737.75,
+"1. viulut",
+"nuotti"
+],
+[
+739.9,
+740.95,
+"1. viulut",
+"nuotti"
+]
+]
+}
