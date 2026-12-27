@@ -61,7 +61,7 @@ OTOKSET = {
 JARJESTYS = "LABCPKTUOV"
 VALOTUS = dict(L=-.45, K=-.40, U=-.45, V=-.35)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, ja maalari nostaa maiseman takaisin
 # linnut maalataan (maalaus.py): otos -> parvet. lahto = latva ja kaarto = missä parvi kääntyy syöksyyn, taulun osina (0-1); n = lintuja; hetket huudosta: syttyy, syöksy, pohjalla
-LINNUT = {"A": [dict(huuto=0, lahto=(.335, .06), kaarto=(.455, .035), pohja=(.60, .40), n=7)], "B": [dict(huuto=1, lahto=(.30, .10), kaarto=(.47, .05), pohja=(.585, .36), n=8), dict(huuto=2, lahto=(.42, .06), kaarto=(.50, .05), pohja=(.565, .20), n=1)]}
+LINNUT = {"A": [dict(huuto=0, lahto=(.350, .30), kaarto=(.435, .19), pohja=(.405, .60), n=9)], "B": [dict(huuto=1, lahto=(.350, .30), kaarto=(.395, .225), pohja=(.375, .50), n=10), dict(huuto=2, lahto=(.355, .27), kaarto=(.39, .21), pohja=(.41, .36), n=1)]}
 
 
 def polku(maa, x, y):

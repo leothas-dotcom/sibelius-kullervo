@@ -1,4 +1,4 @@
-"""Blenderissä yksi otos kohtauksesta 2 (otokset.py). -- <ulos> <otos A-H> <koon kerroin> <näytteet> [alku:loppu:väli]
+"""Blenderissä yksi otos kohtauksesta 2 (otokset.py). -- <ulos> <otos> <koon kerroin> <näytteet> [alku:loppu:väli]
 Sama ketju kuin kohtauksessa 1 (kohtaus1/kuvaus.py): tallenne -> piirrokset pidetään -> paita -> renderöinti ja maalarin ohjeet. Lisäksi kaksi ohjetta: auringon suora valo ("val") ja syvyys ("syv"), joista maalari tietää, missä on varjo."""
 import importlib.util, math, os, pathlib, sys, time, traceback
 J = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe"), str(J / "elokuva")]
@@ -36,7 +36,6 @@ try:
     jj = np.r_[np.arange(m0), m0 + idx]; f0 = int(o.ruudut[0]); ru = np.arange(f0 - m0, f0 + n); h.esita(e, ru, kourat=q.get("kourat", .3)); o.s.frame_start = int(ru[0]); print("piirroksia", len(set(idx[::2])), "/", n // 2, file=loki)
     nak = not luonnos; nak and h.laske_paita(int(ru[0]), int(ru[-1]), J / f"build/osa2/poika/paita_{nimi}2.npy", loki, liike_alku=f0); P8.numerot(h); jalka = np.stack([h.P["foot.L"][m0:], h.P["foot.R"][m0:]], 1); e.G, e.L = {l: g[jj] for l, g in e.G.items()}, e.L[jj]; h.esita(e, ru, kourat=q.get("kourat", .3))
     if A is not None: IL.avaimet(h, o.ruudut, {l: w[idx] for l, w in A.items()})
-    if q["maa"] == "niitty" and nimi != "D": LI.mies_nayttamolle(o)                        # vain varjo; kulkee tasaisesti, ei pidettyinä piirroksina
     k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos); o.s.view_settings.exposure = OT.VALOTUS.get(nimi, 0); np.savez(ulos / "kohdat.npz", jalka=jalka, idx=idx)
     for i in (range(*(int(x) for x in a[4].split(":"))) if len(a) > 4 else [i for x in q.get("ruudut", [(0, n, 2)]) for i in range(*x)]):
         if i >= n or (ulos / f"{i:05d}_valo.npz").exists(): continue
