@@ -250,6 +250,8 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
             kuvat(n, o); continue
         if os.environ.get("ASENNOT"):
             asennot(n, o)
+            if os.environ.get("LAPI") == "1":                                                # ASENNOT=1 LAPI=1: liike ja läpimenot samalla rakentamisella
+                lapi(n, o); continue
             print(f"LÄPIMENOJA EI MITATTU {n}: ASENNOT=1 mittaa vain liikkeen", file=loki)      # hiljaisuus ei ole hyväksyntä (27.12.2026: kädet olivat 8 cm reisien sisällä, eikä kukaan huomannut)
             continue
         e0 = getattr(o, "esirulla", (1, 0))[0]

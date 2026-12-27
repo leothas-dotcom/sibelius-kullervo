@@ -501,7 +501,7 @@ def _pois_ovelta(o, h, maa):
         kartta = [(b[2] - .93, 9.79), (b[2], 10.75), (b[2] + (b[3] - b[2]) / 2, 11.75), (b[3], 12.70), (F_ + 4, 12.82)]
     else:
         kartta = [(o.t0 - .1, 12.80), (h2 + .10, 12.90), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
-    haara = lambda b_: .085 * float(S_(b_, 11.0, 11.6) * (1 - S_(b_, 16.3, 17.2)))          # viimeiset askeleet, kääntyminen ja seisominen hänen omassa haara-asennossaan
+    haara = lambda b_: (.140 * float(S_(b_, 11.0, 11.6)) + .030 * float(S_(b_, 14.2, 14.8))) * float(1 - S_(b_, 16.3, 17.2))      # viimeiset askeleet, kääntyminen ja seisominen hänen omassa haara-asennossaan: nilkat 39 cm ja polvet 30 cm toisistaan niin kuin tallenteessa 77_02 (tämän tallenteen ihminen seisoo jalat yhdessä)
     return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.80, kumara=.10, haara=haara)
 
 

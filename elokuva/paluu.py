@@ -73,7 +73,7 @@ def p01b(o):
 
 class Jarvenranta:
     """Järvi bussin ikkunoista valon asettamisen jälkeen: sulavaa jäätä molemmin puolin, vastaranta, ja rannan petäjät kulkevat ohi. vauhti m/s, puolet: millä puolilla bussia petäjiä on (y-suunta), metsa: oikealla on metsänreuna eikä järveä."""
-    def __init__(self, o, vauhti=13.0, siemen=5, puolet=(1,), metsa=False, lumi=(.42, .46, .54)):
+    def __init__(self, o, vauhti=13.0, siemen=5, puolet=(1,), metsa=False, lumi=(.42, .46, .54), auringon_tie=None):
         m = HM.m_jaa()
         aj = lambda X, Y_: dict(ranta=np.full(X.shape, 60.0))
         HM._ruudukko("jarvi_lahi", np.arange(-120, 400, 2.0), np.arange(9, 300, 2.0), -1.7, m, aj)
@@ -94,16 +94,21 @@ class Jarvenranta:
         i, n = np.arange(len(a) - 1), len(a)
         Q.verkko("vastaranta", V, np.stack([i, i + 1, i + n + 1, i + n], 1), N.aine("Vastaranta", (.030, .026, .030), 1.0))
         P = np.concatenate([np.column_stack([np.arange(17) * 15.0 - 40 + r.uniform(-5, 5, 17), q * (6.5 + r.exponential(1.6, 17)), np.full(17, -.5), r.uniform(.5, .8, 17)]) for q in puolet])
+        if auringon_tie is not None:                                                       # aurinko näkyy kuvassa: puu, joka kulkisi sen editse, sammuttaisi häikäisyn yhden ruudun ajaksi (elokuva/valke.py)
+            ylitys = o.t0 + (P[:, 0] - P[:, 1] / math.tan(auringon_tie)) / vauhti
+            P = P[(ylitys < o.t0 - .5) | (ylitys > o.t1 + .5)]
         q = HM.istuta(P, 2, siemen)
         for b in ([q] if hasattr(q, "location") else list(q)):
+            for c in (b, *b.children_recursive):
+                c.visible_shadow = False                                                   # ohi kulkeva runko ei katkaise auringon valoa: kasvot ja huuru välkkyivät yhden ruudun ajan
             a_ = tuple(b.location)
             o.joka(lambda t, i, b=b, a_=a_: setattr(b, "location", (a_[0] - vauhti * (t - o.t0), a_[1], a_[2])))
 
 
-def aamujarvi(o, suunta=.62, korkeus=3.0, valotus=-.45, puolet=(1,)):
+def aamujarvi(o, suunta=.62, korkeus=3.0, valotus=-.45, puolet=(1,), aurinko_kuvassa=False):
     """Sama aamu kuin pysäkillä (v01b) ja harjutiellä (p01): matala kultainen aurinko järven yllä. suunta = auringon suunta ajosuunnasta vasemmalle (rad)."""
     a = HM.aamu(o, korkeus=korkeus, aurinko=1.5, suunta=suunta - PI / 2, valotus=valotus, usva=1 / 5200.0, taivas=.34)
-    Jarvenranta(o, puolet=puolet, metsa=-1 in puolet, lumi=(.82, .58, .40) if -1 in puolet else (.72, .60, .50))
+    Jarvenranta(o, puolet=puolet, metsa=-1 in puolet, lumi=(.82, .58, .40) if -1 in puolet else (.72, .60, .50), auringon_tie=suunta if aurinko_kuvassa else None)
     return a
 
 
@@ -181,7 +186,7 @@ def p02b(o):
 
 def p03(o):
     """Paisutus: sisällä. Hän on ainoa matkustaja, piirros on jo haihtumassa, ja aamuaurinko on järven yllä. Hän katsoo talostaan ikkunan taakse, ja kamera perääntyy käytävää pitkin musiikin kasvaessa. Näytössä on vain linja: määränpäätä ei kerrota ennen kuin ollaan perillä (Niko 27.12.2026)."""
-    aamujarvi(o)
+    aamujarvi(o, aurinko_kuvassa=True)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
     bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 KOLI", ""), sisa=1.7, muut_huuru=.16)
     h = mies(o, 1)
