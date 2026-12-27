@@ -71,11 +71,12 @@ class Poika8(H.Ihminen):
             s2 = ob.modifiers.new("Pehmennys", "SUBSURF"); s2.levels, s2.render_levels = 0, 1
         return ob
 
-    def laske_paita(self, alku, loppu, talteen, loki=None):
+    def laske_paita(self, alku, loppu, talteen, loki=None, liike_alku=None):
         """Pellava lasketaan kankaana: kiinni vain niskasta ja olkasaumoista, muu roikkuu. Lopuksi viimeinen muoto jää voimaan."""
-        if talteen.exists(): return self.jaadyta_paita(talteen)
+        if talteen.exists(): return self.jaadyta_paita(talteen) if liike_alku is None else self.liikkuva_paita(np.load(talteen))
+        muodot = []
         k = K.lue_keho(NIMI); F = k["tahot"][k["ryhma"] == "body"]; v = self.v[:K.VARTALO_N]; me = bpy.data.meshes.new("tormays"); me.from_pydata([tuple(p) for p in v @ C.T], [], [[int(a) for a in f if a >= 0] for f in F if max(f) < K.VARTALO_N]); me.update()
-        nr = np.empty(len(v) * 3, np.float32); me.vertices.foreach_get("normal", nr); kor = v[:, 1].max(); pak = np.interp(v[:, 1] / kor, [0, .20, .30, .40, .57, .64, .8], [.004, .016, .022, .024, .024, .006, .002]); me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * pak[:, None]).astype(np.float32).ravel())
+        nr = np.empty(len(v) * 3, np.float32); me.vertices.foreach_get("normal", nr); kor = v[:, 1].max(); pak = np.interp(v[:, 1] / kor, [0, .20, .30, .40, .57, .64, .8], [.004, .010, .012, .011, .009, .004, .002]); me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * pak[:, None]).astype(np.float32).ravel())
         tor = bpy.data.objects.new("tormays", me); bpy.context.scene.collection.objects.link(tor); tor.hide_render = True
         for n, w in self.painot.items():
             if n in self.luut:
@@ -98,18 +99,22 @@ class Poika8(H.Ihminen):
         for f in range(alku, loppu + 1):
             bpy.context.scene.frame_set(f)
             if (f - alku) % 10 == 0: print("kangas", f, file=loki)
+            if liike_alku is not None and f >= liike_alku: muodot.append(self._muoto())
         for q in self.osat: q.hide_viewport = False
+        if liike_alku is not None: talteen.parent.mkdir(parents=True, exist_ok=True); np.save(talteen, np.array(muodot, np.float32)); return self.liikkuva_paita(np.array(muodot, np.float32))
         self.jaadyta_paita(talteen)
 
-    def jaadyta_paita(self, f):
-        """Laskettu muoto talteen ja paita paikalleen: sama laskos joka katselukerralla ilman uutta laskua."""
-        ob = self.paita
-        if not f.exists():
-            s2 = ob.modifiers["Pehmennys"]; s2.show_viewport = False; g = bpy.context.evaluated_depsgraph_get(); g.update(); ev = ob.evaluated_get(g); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); mw = np.array(ev.matrix_world); co = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]; f.parent.mkdir(parents=True, exist_ok=True); np.save(f, co)
-        co = np.load(f)
+    def _muoto(self):
+        s2 = self.paita.modifiers["Pehmennys"]; s2.show_viewport = False; ev = self.paita.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); mw = np.array(ev.matrix_world); ev.to_mesh_clear(); return co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+
+    def liikkuva_paita(self, muodot):
+        """Kankaan muoto joka ruudulta: aseta_paita(i) vaihtaa sen."""
+        ob = self.paita; self.muodot = muodot
         for q in list(ob.modifiers):
             if q.name != "Pehmennys": ob.modifiers.remove(q)
-        ob.parent = None; ob.matrix_world = PO.H.Matrix.Identity(4); ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel()); ob.data.update(); ob.modifiers["Pehmennys"].show_viewport = True
+        ob.parent = None; ob.matrix_world = PO.H.Matrix.Identity(4); ob.modifiers["Pehmennys"].show_viewport = True; self.aseta_paita(0)
+
+    def aseta_paita(self, i): self.paita.data.vertices.foreach_set("co", self.muodot[i].astype(np.float32).ravel()); self.paita.data.update()
 
 
 def numerot(h):

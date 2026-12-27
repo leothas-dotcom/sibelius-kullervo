@@ -30,9 +30,19 @@ Vanha viisiosainen muoto oli liian karkea. Musiikissa on kolme ainesta, ja kukin
 
 Loitsu sopii runoon: runo 32 on suurimmaksi osaksi karjaloitsua, ja runossa 33 Kullervo itse lumoaa sudet ja karhut lehmiksi. Yhteys on Peattien (1996), sen käyttö kuvassa meidän.
 
-**Viisikko on osan ydin** (Niko huomasi 27.12., `musiikki/kuunteluopas.md`, luku 1): pitkä ääni ja viisi lyhyttä, kuudes puuttuu aina. Se on Sibeliuksen oma kehtolaulun teema. Alussa viulut kysyvät ja torvet vastaavat; keskellä koko orkesteri lyö sen; lopussa kysymys jää ilman vastausta. Loitsu alkaa samoilla viidellä äänellä kolme kertaa hitaammin.
+**Tasapaino (Niko 27.12.):** "Nyt sä oot fiksatoitunut (...) se on vaan yksi asia siellä Sibeliuksen äärimmäisen rikkaassa musiikkimaailmassa, jossa on 20 muutakin asiaa (...) lähinnä niin kuin (...) tällaista uhkaa tai jännitettä (...) voi silloin tällöin ottaa esiin (...) mutta ei koko ajan. (...) milloin jotakin on tarpeeksi ja milloin jotakin on liian vähän." Mitattuna viisikko soi 11 % osasta (`musiikki/teemat.json`). **Se ei ole ydin vaan varjo kehtolaulussa:** jotain, mikä ei kuulu sinne.
 
-**Kuvassa viisikko on isän puumerkki (ehdotus): yksi pitkä viilto ja viisi lyhyttä, ja kuudennen paikka on tyhjä.** Sama rytmi on viilto kaarnassa, kaiku harjulta ja kirveen isku. Se on jälki ja ele, ei esine, jota kannetaan läpi elokuvan.
+| Jakso | Mikä johtaa kuvaa | Mikä on taustalla |
+|---|---|---|
+| Kehto 1, 2, 6 | **laulu** ja sen alla basson keinu: tuuli, vesi, lepo, syli jota ei ole | viisikko varjona, vastaus |
+| Kehto 3 | matala aalto ja laulu väärällä korkeudella, sitten kiertävä sävelmä | liikkumaton Fis, yksinäiset soinnut |
+| Loitsu 1–4 | **junnaava sävelmä** ja basson askel: itsepäisyys, joka kasvaa joka kerralla | huuto, trilli |
+| Paimen 1, 2 | **solina, paimensävelmä, trilli:** eläimet, valo, vauhti | – |
+| Kehto 4 (5:35–6:46) ja purkaukset (11:43, 11:53) | tässä orkesteri itse lyö viisikkoa, ja se saa olla pääasia | – |
+
+**Sääntö:** kuvaa johtaa yksi asia kerrallaan. Viisikko näkyy iskuina vain kohdissa 0:06, 5:35–6:46 ja 11:43–11:53. Muualla se on enintään vilaus: varjo veden yli, lintu nostaa päänsä, valo himmenee.
+
+**Puumerkki ei ole viisikko** eikä sitä lasketa lyönteinä: se on vain merkki, jos sitä tarvitaan.
 
 **Katsojan kysymys, joka kantaa 14 minuuttia: vastaako kukaan?**
 
@@ -51,11 +61,11 @@ Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi
 
 | Musiikissa | Kuvassa |
 |---|---|
-| **Viisikko:** pitkä ääni ja viisi lyhyttä | hänen kätensä: yksi pitkä ele ja viisi kosketusta maailmaan. Ensin leikki, sitten työ, sitten raivo |
+| Viisikko | uhka tai jännite kehtolaulussa: varjo veden yli, kylmä väre, lintu nostaa päänsä. Iskuina vain kolmessa kohdassa (luku 3) |
 | **Laskeva vastaus:** pitkä, pudotus, askel alas | mitä maailma vastaa hänelle |
-| **Laskeva laulu** | tuuli, joka kulkee koko taulun läpi: vesi, kaislat, honka, paita |
+| **Laskeva laulu** (kehtolaulun sydän) | tuuli, joka kulkee koko taulun läpi: vesi, kaislat, honka, paita. Tässä mikään ei tapahdu iskuissa |
 | Basson keinu, yksi tahti | yksi tuulen aalto |
-| **Loitsu:** viisi hidasta ääntä | ääriviiva, joka syntyy hänen kädestään |
+| **Loitsu**, junnaava sävelmä | ääriviiva, joka piirtyy sävelmän kaarena ja palaa aina samaan kohtaan |
 | Huuto | viiva karkaa ylös, linnut lähtevät |
 | Paimensävelmä ja trilli | eläimet ja valo |
 | Sointu yksin | joku katsoo, kaikki muu pysähtyy |
@@ -68,22 +78,43 @@ Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi
 - Kohtaus kerrallaan. Niko sanoo mielipiteensä ennen kuin rakennetaan, tekijä arvioi sen musiikkiin mitattuna.
 - Seuraava kohtaus alkaa siitä, mitä edellinen jätti.
 
+## 3e. Kosketus kerrotaan leikkauksella ja kuvakulmalla (Niko 27.12.)
+"Mietit, että miten ne (...) leikkauksella tai kuvauksella tai muuten (...) voidaan esittää." Käsi ja esine eivät ole koskaan samassa lähikuvassa. Kuusi keinoa:
+1. **Leikkaus äänellä:** liike alkaa yhdessä kuvassa, ja soitettu lyönti leikkaa seuraukseen. Katsoja yhdistää ne itse.
+2. **Selkä kameraan:** hän tekee jotain edessään, vartalo peittää kädet. Näemme hartiat ja tuloksen.
+3. **Rajaus hartioista ylös:** kasvot ja hartioiden liike, työ jää kuvan alapuolelle.
+4. **Siluetti kaukana:** pieni tumma hahmo valoa vasten, kuten Edelfeltin ja Halosen taustojen ihmiset.
+5. **Jälki ilman tekijää:** viiva syntyy kaarnaan, lastut lentävät, vesi räpsähtää.
+6. **Siveltimenveto on teko:** maalaus itse piirtää viivan juuri lyönnillä. Tämän voi tehdä vain maalattu elokuva.
+
+| Kohta | Näin se näytetään | Keino |
+|---|---|---|
+| Kivi veteen (0:06) | nyrkki, heitto kokonaan → vesi räpsähtää. Vain kerran tällä tavalla | 1, 5 |
+| Kaiverrus honkaan (0:53) | hän seisoo selin rungon edessä → pelkkä kaarna, johon viiva piirtyy loitsun sävelmän kaarena, ei lyönteinä → hän astuu sivuun, ja kuva paljastuu | 2, 5, 6 |
+| Onki järvellä (4:12) | poika kiven päällä kaukana selin → koho, renkaat, uikku sukeltaa | 4, 5 |
+| Hänelle annetaan kirves (5:28) | pitkä varjo pysähtyy hänen eteensä maahan, hän katsoo alas. Seuraavassa kuvassa hän on jo metsässä | 1, 3 |
+| Kaski (5:35) | siluetti savua vasten, koko orkesterin lyönnillä leikkaus: lastut, latva tärisee, puu kaatuu | 1, 4, 5 |
+| Kirveen hionta (7:20) | kasvot ja hartiat, kipinät valaisevat leuan alta | 3, 5 |
+| Honka kaatuu (7:54–8:44) | hän juoksee sitä kohti → runko lähikuvassa ilman häntä, syvenevä haava joka lyönnillä → kaukaa: puu kaatuu, pieni hahmo seisoo | 1, 4, 5 |
+| Leipä ja puukko (9:58 tai 10:06) | leipä kivellä yksin; isku; puukon terä putoaa kahtena heinään. Hänen kasvonsa vasta sen jälkeen | 1, 3, 5 |
+| Kanto talvella (12:04) | hän istuu selin kannolla lumessa, kehtolaulu palaa: lumi sataa hiljaa siihen, missä honka oli | 2 |
+
 ## 4a. Kohtaus 1: Leipiä järvelle (0:00–0:53, kehto 1) – ehdotus Nikolle 27.12.
 **Paikka:** järven ranta kesäillassa, sama kuin tyylikokeessa. Poika on noin kahdeksan (niin kuin maalausten pojat), yksin.
 **Hän haluaa** jonkun, joka vastaa. **Hän tekee** sen, minkä osaa: heittää leipiä. **Seuraus:** joutsenperhe tulee, hän haluaa pitää sen luonaan, heittää liian kovaa ja jää yksin.
-**Keksintö:** viisikko on leipien heitto. Pitkä ääni on heitto ja kiven lento, viisi lyhyttä ovat viisi hyppyä veden pintaan (0,15 s välein), ja sitten kivi uppoaa: kuudes jää tulematta.
+**Mikä johtaa:** basson keinu koko ajan ja 0:26 laulu. Heittoja on kaksi: ensimmäinen on iloa, toisella on seuraus. Muut viisikot ovat varjo, joka käy kesässä.
 
 | Aika | Mitä soi | Mitä näkyy |
 |---|---|---|
 | 0:00 | hiljaisuus | tyhjä pellavakangas |
-| 0:02,6 | pitkä ääni, 3,7 viisi lyhyttä | Yksi pitkä siveltimenveto maalaa veden kankaan poikki. Viisi rengasta syttyy siihen peräkkäin. Kukaan ei vielä näy heittävän |
-| 0:05,6 | sama, 6,6 | Ranta ja poika ovat maalautuneet, ja hän heittää. Nyt ymmärretään, mistä renkaat tulivat |
+| 0:02,6 | basson keinu alkaa, sordinojouset | Siveltimenveto maalaa veden kankaan poikki, ja se jää keinumaan. Sama hidas keinu kulkee koko kohtauksen läpi vedessä, puussa ja hänessä |
+| 0:05,6 | jouset | Ranta ja poika ovat maalautuneet. Hän heittää kiven, ja vesi räpsähtää. Kivi on nyrkin sisällä eikä näy ennen sitä |
 | 0:08,5–0:11,6 | laskeva vastaus | Vastaranta maalautuu, ja niemen takaa liukuu joutsenperhe: kaksi valkoista ja harmaa poikanen. Hän jähmettyy: joku vastasi |
-| 0:14,4 ja 0:17,4 | viisikot uudestaan, hankaavammin | Kaksi heittoa lisää, nyt joutsenia kohti |
+| 0:14–0:19 | sama kuvio, sointu hankaavampi | **Uhka:** pilven varjo liukuu rannan yli, värit kylmenevät hetkeksi, joutsenet nostavat kaulansa. Hän vilkaisee taakseen. Siellä ei ole ketään |
 | 0:20,5 | vastaus | Joutsenet kääntyvät ja tulevat häntä kohti |
 | 0:21–0:26 | paisutus (−36 → −26 dB) | Loput kankaasta täyttyy: honka, kanerva, kumpupilvet nousevat |
 | 0:26,3 | jousten laulu täytenä | **Vau:** värit avautuvat täyteen kesään ja tuuli lähtee. Uusi taulu vedeltä päin: hänen kasvonsa, ja joutsenperhe lipuu läheltä ohi. Hän ei heitä. Neljä tuulen aaltoa bassossa: 28,6 · 31,3 · 34,2 · 37,1, vesi → kaislat → honka → paita ja tukka. Hän on onnellinen, ainoan kerran koko osassa |
-| 0:38,4 ja 0:41,3 | viisikot takaisin, heikompina | Perhe on jo menossa ohi. Hän heittää, jotta ne jäisivät. Toinen kivi menee liian pitkälle: viides hyppy osuu veteen aivan poikasen viereen |
+| 0:38–0:43 | laulu on loppunut, varjo palaa | Perhe on jo menossa. Hän heittää toisen kerran, jotta ne jäisivät, ja kivi osuu veteen aivan poikasen viereen |
 | 0:44,3–0:49,8 | vastaus, pitempänä ja painavampana | Vanhemmat sulkevat poikasen väliinsä, kääntyvät ja liukuvat niemen taakse. Ei pakoa eikä räiskettä |
 | 0:50–0:53 | jakson hiljaisin kohta (−43 dB) | Tyhjä vesi. Viimeinen rengas tulee hänen varpailleen. Kivi on vielä kädessä |
 
@@ -102,20 +133,20 @@ Tyylikokeen virhe (Niko 27.12.): vain ääriviivat vaihtuivat, mutta poika, vesi
 **Muuttaa myöhempää:** äänestä kuuluu, että laskeva vastaus palaa myös lopussa (12:10, 12:23, 12:48). Alla oleva "harju ei vastaa" perustui nuottiin ja mietitään uudestaan, kun loppuun tullaan. Lopussa järvi on jäässä: kivi hyppii viisi kertaa eikä uppoa, eikä rengasta tule.
 
 ## 4. Kohtaukset mitatun musiikin päällä (luonnos, tekijän ehdotus)
-**Rivi 0:03 on vanhentunut: voimassa on luku 4a.** Muut rivit käydään Nikon kanssa läpi yksi kerrallaan, eikä puumerkki ole vielä päätetty.
+**Rivi 0:03 on vanhentunut: voimassa on luku 4a.** **Käteen ottaminen ja koskettaminen on kielletty, ellei siitä olla täysin varmoja (Niko 27.12.).** Siksi alla olevat kohdat, joissa hän viiltää puukolla, hioo tai lyö kirveellä, naputtaa runkoa, syö leipää tai saa jotain käteensä, mietitään uudestaan: näytetään liike kaukaa tai siluettina ja lähikuvassa vain jälki (viiva ilmestyy kaarnaan, lastut lentävät, puu kaatuu). Muut rivit käydään Nikon kanssa läpi yksi kerrallaan, eikä puumerkki ole vielä päätetty.
 Joukkosurma siirtyi johdannosta kohtaan 2:33: alussa soi sordinolla kehtolaulu, eikä siinä ole mitään, mihin surma osuisi.
 
 | Aika | Musiikissa | Kuvassa | Teko → seuraus |
 |---|---|---|---|
-| 0:03 Kehto 1 | sordinojouset, paisutus 0:26 | Talviranta maalautuu kesäksi. Pieni poika nojaa ikihonkaan ja huojuu sen mukana. Hän naputtaa runkoon viisikon, ja harju vastaa (torvet). Järvi, joutsenet | hän luulee olevansa kotona |
-| 0:53 Loitsu 1 | viisi hidasta ääntä, neljästi | Hän viiltää puukolla kaarnaan puumerkin: pitkä ja viisi lyhyttä. Viereen yksi mies. Viiva on kuvan ensimmäinen ääriviiva | hän kysyy, kuka hänen isänsä on |
+| 0:03 Kehto 1 | luku 4a | luku 4a | hän saa perheen luokseen ja ajaa sen pois |
+| 0:53 Loitsu 1 | junnaava sävelmä neljästi | Hän seisoo hongan edessä selin, ja kaarnaan piirtyy perhe, joka ei lähde pois. Viiva on kuvan ensimmäinen ääriviiva | hän kysyy, kuka hänen isänsä on |
 | 1:16 Kehto 2 | laulu täytenä, sitten palasina | Hän näyttää työtään rannalle ja aidan taa. Kukaan ei vastaa | – |
 | 1:54 Loitsu 2 | aihe joka tahdissa | Lisää miehiä, miekkoja ja keihäitä. Kuvat lähtevät liikkeelle | hän piirtää sodan, jota ei ole nähnyt |
 | 2:33 Kehto 3 | huuto väärässä sävellajissa | **Pilvi harjun takana onkin miehiä.** Kaiverrettu sota täyttää kuvan: suvun surma ääriviivoina, ei verta | se, mitä laulu ei ole kertonut |
 | 2:57 | neljä sointua yksin, välissä tyhjää | Untamon pitkä varjo pysähtyy hongan juurelle, puumerkin päälle. Joka soinnulla lähempänä | Untamo päättää päästä hänestä |
 | 4:12 Paimen 1 | klarinetti, vauhti | Järvi, onki, silkkiuikku, kivet. Riemu 4:55–5:01 | luonto ei suostu tappamaan häntä, hän löytää voimansa |
 | 5:28 | korkea sointu jää soimaan | Kaikki pysähtyy. Hänelle ojennetaan kirves (vain varjo) | "Äsken lienen mies minäki" |
-| 5:35 Kehto 4 | koko orkesteri lyö viisikkoa | Kaski. Pitkä ääni on kirveen isku, viisi lyhyttä lentävät lastut ja kaiku. Savu, tuli, hän ei osaa lopettaa | hän haluaa kelvata |
+| 5:35 Kehto 4 | koko orkesteri lyö viisikkoa | Kaski. Koko orkesteri lyö, ja joka lyönti on puu, joka vavahtaa. Savu, tuli, hän ei osaa lopettaa | hän haluaa kelvata |
 | 6:46 | pitkä ääni, mutta viisi jää tulematta; viulut yksin | Viimeinen isku, ja kaiku puuttuu. Hän katsoo, näkikö kukaan. Varjo kääntyy pois | työ ei kelpaa |
 | 7:20 Loitsu 3 | itsepäinen basso, kaanon | Hän hioo kirvestä ja mutisee. Ääriviiva on nyt käsissä ja terässä | häpeä muuttuu vihaksi |
 | 7:54 Kehto 5 | hyöky, kuusi viisikkoa, 8:40 loitsu vaskilla | Hän hakkaa honkaa, joka tuuditti häntä, puumerkin läpi. Vaskien loitsulla se kallistuu ja kaatuu 8:44 | hän on itse lopettanut laulun |
@@ -125,8 +156,8 @@ Joukkosurma siirtyi johdannosta kohtaan 2:33: alussa soi sordinolla kehtolaulu, 
 | 11:14 | täysi hiljaisuus | Lauma on hänen edessään. Mikään ei liiku | – |
 | 11:16 | täysi voima, joka hiljenee | Lauma vyöryy hänen ohitseen, lumi alkaa sataa ja peittää jäljet | kosto lähti, hän jäi |
 | 11:43 ja 11:53 | kaksi huutoa, kaksi kuiskausta | **Kullervon kirous**, aurinko ja siniset varjot. Kuiskauksessa pilvi, varjot katoavat ja jäljellä on lapsi | kostaja ja lapsi ovat sama ihminen |
-| 12:04 Kehto 6 | alku lähes nuotilleen, patarumpu alla | **Sama kuva kuin 0:03, talvella.** Hongan paikalla kanto. Hän naputtaa siihen viisikon. **Harju ei vastaa** (torvet on jätetty pois) | orpo |
-| 13:30 | viisi sointua | Sininen hetki. Viisi ikkunaa syttyy kaukana niin kuin viisi lyöntiä, viides harjun takana: "On sulla iso elossa" | hän nousee ja lähtee → I osan ovelle |
+| 12:04 Kehto 6 | alku lähes nuotilleen, patarumpu alla | **Sama kuva kuin 0:03, talvella.** Hongan paikalla kanto. Kehtolaulu soi, mutta ketään ei ole. | orpo |
+| 13:30 | viisi sointua | Sininen hetki. Joka sointu hengittää: valo laskee ja nousee lumella. Viimeisellä yksi ikkuna syttyy harjun takana: "On sulla iso elossa" | hän nousee ja lähtee → I osan ovelle |
 
 **Vau-hetket:** laulu maalaa talven kesäksi · kaiverrettu sota täyttää kuvan · honka kaatuu vaskien loitsulla · kelosta tulee susi · kaksi sekuntia hiljaa lauman edessä · kirous kahdesti · alun kuva palaa ilman honkaa eikä harju vastaa.
 **Auki:** millä sekunnilla puukko katkeaa (9:58 vai 10:06), päätetään korvalla.

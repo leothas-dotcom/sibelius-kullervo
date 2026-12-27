@@ -77,7 +77,7 @@ Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · jout
 | Valo jäällä, Kantaako se, Maa vastaa (23.12.) | tarina keksittiin ensin tai ilman vuotta 2027; mukana taas valo, kuvajainen ja yksinäisyys, jotka oli jo hylätty |
 
 ## Virhe, joka on tehty joka kerta
-Niko sanoo ajatuksen, ja siitä tehdään **esine**, joka venytetään koko elokuvaksi: kortti, pallo, vene, valo, jää. Kun esine ei kanna, kaikki heitetään pois ja aloitetaan alusta. Hänen sanansa ovat suunta, eivät rakennusaine. Kritiikki ei ole kielto eikä kehu ole lukitus.
+Niko sanoo ajatuksen, ja siitä tehdään **esine**, joka venytetään koko elokuvaksi: kortti, pallo, vene, valo, jää. Kun esine ei kanna, kaikki heitetään pois ja aloitetaan alusta. Hänen sanansa ovat suunta, eivät rakennusaine. Kritiikki ei ole kielto eikä kehu ole lukitus. **Sama virhe II osassa (27.12.):** viiden äänen aiheesta tehtiin kaiken avain (kivet, viillot, ikkunat). Niko: "Sun täytyy aina miettiä (...) balanssia (...) milloin jotakin on tarpeeksi ja milloin jotakin on liian vähän." Yksi löytö saa näkyä muutaman kerran, ei koko ajan.
 
 ## Ennen kuin mitään näytetään Nikolle
 Vastaa jokaiseen kymmeneen kohtaan yhdellä lauseella: missä se näkyy? Jos johonkin ei ole vastausta tai idea on yllä olevassa taulukossa, sitä ei näytetä. Uutta perusideaa ei keksitä, vaan hyväksyttyä parannetaan.
