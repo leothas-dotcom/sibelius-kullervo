@@ -408,6 +408,27 @@ def jaljet(o, ko, e=None, *aiemmat):
     return JL.Jaljet(o, lumi(o, ko), K_)
 
 
+def kavelee(o, h, ko, paikka, suunta, hetket, pituus=.80, kumara=.18, syva=1.5, tyo=.55, liike="104_02", siemen=3):
+    """Kävely pihalla SAMALLA tallenteella ja tavalla kuin metsässä (hanki.kahlaa), jota Niko kehui: jalka nousee hangesta, paino siirtyy, hartiat vastaavat. Suora reitti: paikka = missä hän on otoksen alussa (maailman x, y), suunta (0 = -y), hetket = kannan osumat. Palauttaa (e, jäljet): jäljet ovat täsmälleen kengän alla."""
+    import hanki as HK
+    lm = lumi(o, ko, syva)
+    e = HK.kahlaa(o, h, lm, hetket, suunta, paikka, syv=0.0, liike=liike, pituus=pituus, kumara=kumara, tyo=tyo, siemen=siemen, nosto=.055)
+    return e
+
+
+def kavelyn_jaljet(o, ko, h, *aiemmat):
+    """Kutsutaan nayttele-kutsun jälkeen: jälki siihen, missä kenkä oikeasti seisoi."""
+    K_ = [q for a in aiemmat for q in (a() if callable(a) else a)] + JL.jaljet_hahmosta(o, h)
+    return JL.Jaljet(o, lumi(o, ko), K_)
+
+
+def takajaljet(paikka, suunta, askel, n=14, leveys=.17):
+    """Jäljet, jotka hän on jo tehnyt ennen otosta: samaa reittiä taaksepäin."""
+    F = np.array([math.sin(suunta), -math.cos(suunta)])
+    a = np.array(paikka, float) - F * askel * .5
+    return JL.jaljet_polusta([a - F * askel * n, a], askel=askel, leveys=leveys)
+
+
 def askelten_jaljet(A):
     """Askellistan jäljet valmiina: samat paikat, joihin hän edellisessä otoksessa astui."""
     return [(x, y, math.atan2(-math.cos(r), math.sin(r)), -1e6, -1e6, p) for _, p, x, y, r in A["askel"]]

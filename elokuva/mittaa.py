@@ -32,6 +32,13 @@ def seuraa_maa(luokka, nimi, luut, maa):
     setattr(luokka, nimi, f)
 seuraa_maa(tunturi, "maahan", lambda x: x[0].luut, lambda x: x[1])
 seuraa_maa(askel.Askellus, "__init__", lambda x: x[2].luut, lambda x: x[3])
+# käsin laskettu askellus merkitään: ensin haetaan tallenne, oma liike kelpaa vain, jos se on varmasti laadukas (Niko 27.12.2026). Paikallaan seisova Askellus ilman askelia on tallenne, se käy.
+keksitty = {}
+def laskettu(self, o, h, maa, A, *x, _v=askel.Askellus.__init__, **k):
+    q = [s for s in A["askel"] if o.t0 - .2 < s[0] < o.t1 + .2]
+    if q: keksitty[o] = len(q)
+    return _v(self, o, h, maa, A, *x, **k)
+askel.Askellus.__init__ = laskettu
 import harju_maa
 vanha_h = harju_maa.Harju.__init__
 def harju_(self, *x, **k):                                    # pysäkillä hän istuu tai seisoo ilman maahan-kutsua: silti samalla harjulla
@@ -116,7 +123,7 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
     if a[1] != "kaikki" and n not in a[1].split(","):
         continue
     try:
-        t_otos[0] = time.time(); tehdyt.clear(); pyorat.clear(); maat.clear(); talot.clear(); Lp.Talonpinnat.kaikki = []; o = Otos(t0, t1, 24)
+        t_otos[0] = time.time(); tehdyt.clear(); pyorat.clear(); maat.clear(); talot.clear(); Lp.Talonpinnat.kaikki = []; o = Otos(t0, t1, 24); o.nimi_ = n
         if os.environ.get("PROFIILI") == "rakennus":
             import cProfile, io, pstats
             pr = cProfile.Profile(); pr.runcall(fn, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("cumtime").print_stats(60); print(b.getvalue(), file=loki); continue
@@ -172,4 +179,6 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
         print("OTOSVIRHE", n, traceback.format_exc(), file=loki)
 for ok, ku, d2, n, i, a_, b_, e0, e1, d, p, kpl in sorted(LAPI, key=lambda q: (not q[0], not q[1], -q[2])):
     print(f"{'LÄPI' if ok else 'KARSITTU'} {n} ruutu {i} {a_} -> {b_} {1000 * d2:.0f} mm" + f" | ruudut {e0}-{e1}, kapseleista {1000 * d:.0f} mm{f', jaksoja {kpl}' if kpl > 1 else ''}{'' if ku else ', kuvan ulkopuolella'}{'' if p is None else f', kohdassa {p}'}", file=loki)
+for o_, k_ in keksitty.items():
+    print(f"TARKISTA LIIKE {getattr(o_, 'nimi_', '')} {o_.t0:.1f}-{o_.t1:.1f} s: {k_} käsin laskettua askelta: onko tälle tallenne (liike.Kavely, hanki.kahlaa, askel.Kaanto)", file=loki)
 print("VALMIS", file=loki)

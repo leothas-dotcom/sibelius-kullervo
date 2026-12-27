@@ -396,8 +396,9 @@ def sorkat(to):
     return fn
 
 
-def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia=4, pituus=.80, kumara=.22, tyo=1.35, siemen=3):
+def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia=4, pituus=.80, kumara=.22, tyo=1.35, siemen=3, nosto=None):
     """Raskas kävely hangessa. Kanta osuu pohjaan annetuilla hetkillä, jalka nostetaan reiästä pinnan yli, hartiat ja lantio heiluvat työn mukana."""
+    nosto_ = nosto                                                                        # None = hangen syvyydestä; pihan matalassa lumessa vain muutama sentti
     b = [q for q in askeleet if o.t0 - 6 < q < o.t1 + 6]
     e = M.Kavely(h.luut, liike, b, o.t, suunta=suunta, paikka=(paikka[0], -paikka[1]), kumara=kumara, siemen=siemen, askelia=askelia, pituus=pituus)
     TU.maahan(e, maa, vara=syv)
@@ -431,7 +432,7 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia
     e.kaanna(yla, M.kierto_akselista(np.tile([0, 1.0, 0], (n, 1)), -.10 * tyo * puoli))
     e.kaanna(yla, M.kierto_akselista(np.tile(sivu, (n, 1)), .07 * tyo * M.gauss(np.maximum(nosto["L"], nosto["R"]), 3)))
     for q in "LR":
-        koh = P[f"foot.{q}"] + np.array([0, 1.0, 0]) * ((.70 * syv + .05) * nosto[q])[:, None] + ete[None] * (.19 * nosto[q])[:, None]      # jalka nousee kuopasta polvi edellä, ei kantapää takana
+        koh = P[f"foot.{q}"] + np.array([0, 1.0, 0]) * ((.70 * syv + .05 if nosto_ is None else nosto_) * nosto[q])[:, None] + ete[None] * ((.19 if nosto_ is None else .05) * nosto[q])[:, None]      # jalka nousee kuopasta polvi edellä, ei kantapää takana
         e._kaksi(f"upperleg01.{q}", f"lowerleg01.{q}", f"foot.{q}", [f"upperleg01.{q}", f"upperleg02.{q}"], [f"lowerleg01.{q}", f"lowerleg02.{q}"], [], koh, np.ones(n), np.tile(ete, (n, 1)))
         f = np.einsum("nij,j->ni", e.G[f"foot.{q}"], (lambda x: x / np.linalg.norm(x))(h.luut[f"toe2-1.{q}"]["paa"] - h.luut[f"foot.{q}"]["paa"]))
         tav = np.tile(ete * .94 - np.array([0, .34, 0]), (n, 1))                             # ilmassa jalkaterä lähes vaakaan: pohja ei näy taakse

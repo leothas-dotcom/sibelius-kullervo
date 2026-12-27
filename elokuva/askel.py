@@ -100,6 +100,133 @@ def jatka(A, B):
     return {"alku": A["alku"], "askel": A["askel"] + B["askel"]}
 
 
+KAANNOKSET = {"91_10": (12.95, 14.95), "91_35": (12.25, 13.75)}                           # oikean ihmisen puoli kierrosta vasemmalle: seisoo, katse ja pää edellä, vartalo perässä, kääntyy tukijalan päkiällä ja tuo toisen jalan yhdellä askeleella viereen
+
+
+class Kaanto(M.Esitys):
+    """Kääntyminen paikallaan OIKEASTA liiketallenteesta. Korvaa kaannos-listan: pienet askeleet paikallaan olivat töpöttelyä, "ei kukaan ihminen käänny noin" (Niko 27.12.2026).
+    paikka = missä hän seisoo ennen kääntymistä (maailman x, y), su0 -> su1 suunnat (0 = -y), t0 = hetki, jolloin katse lähtee, nop 1 = tallenteen vauhti (koko kääntyminen noin 2,2 s, siitä vartalo 1,1 s), .8 = väsynyt.
+    Sopii 100-200 asteen käännöksiin kumpaankin suuntaan. Pienempi kuin noin 75 astetta tehdään ilman askelia: katse, pää ja hartiat (kierra). Ennen ja jälkeen hän seisoo omassa tallenteessaan (paino vaihtuu, hengittää), jalat täsmälleen siinä, missä käännös alkaa ja loppuu."""
+    def __init__(self, o, h, maa, paikka, su0, su1, t0, nop=.9, tallenne="91_10", a=1.6, seiso=.25, rauha=.8, kumara=.05, elo=1.0):
+        t = np.asarray(o.t, float)
+        d = float(su1 - su0)
+        a0, a1 = KAANNOKSET[tallenne]
+        t1 = t0 + (a1 - a0) / nop
+        K_ = M.Esitys(h.luut, tallenne, [(t0 - 60, a0 - 1e-3), (t0, a0), (t1, a1), (t1 + 60, a1 + 1e-3)], np.r_[min(t0, t[0]) - 1, t], lukitse=False)      # ensimmäinen ruutu on aina ennen käännöstä: suunta ja paikka siitä, vaikka otos alkaisi kesken
+        K_.G, K_.L = {l: g[1:] for l, g in K_.G.items()}, K_.L[1:] - K_.L[0] * [1, 0, 1]
+        kaikki = M.Esitys(h.luut, tallenne, [(0, a0), (1, a1)], np.linspace(0, 1, 60), lukitse=False)
+        psi = lambda G: (lambda e: np.unwrap(np.arctan2(e[:, 0], e[:, 2])))(G["spine05"] @ np.array([0, 0, 1.0]))
+        q = psi(kaikki.G)
+        koko = float(q[-1] - q[0])                                                       # tallenteen oma kääntymiskulma (vasemmalle, +)
+        peili = d * koko < 0
+        if peili:                                                                          # oikealle: sama liike peilikuvana
+            K_ = _peilaa(K_)
+        q = np.interp(t, np.interp(np.linspace(0, 1, 60), [0, 1], [t0, t1]), (q - q[0]) / koko)      # osuus 0..1
+        lisa = (abs(d) - abs(koko)) * np.sign(d) * q                                      # puuttuva tai liika kulma jaetaan koko käännökselle
+        R = M.Ry(lisa + su0)
+        self.luut, self.t, self.n = h.luut, t, len(t)
+        self.G = {l: R @ g for l, g in K_.G.items()}
+        ero = np.einsum("nij,nj->ni", M.Ry(np.full(len(t), su0)), K_.L * [1, 0, 1])
+        self.L = ero + np.array([paikka[0], 0, -paikka[1]]) + np.array([0, 1.0, 0]) * K_.L[:, 1:2]
+        # seisominen ennen ja jälkeen: sama tallenne kuin muualla, sekoitetaan pehmeästi
+        w = M.pehmea(t, t0 - .25, t0 + .30) * (1 - M.pehmea(t, t1 - .45, t1 + .35))
+        P0 = self.P()
+        jal = {p: (P0[f"foot.{p}"].copy(), self.G[f"foot.{p}"].copy()) for p in "LR"}
+        for su, p_, maski in ((su0, np.array([paikka[0], -paikka[1]]), t < (t0 + t1) / 2), (su1, np.array([paikka[0], -paikka[1]]) + (ero[np.argmax(t >= t1)] if (t >= t1).any() else ero[-1])[[0, 2]], t >= (t0 + t1) / 2)):
+            if not maski.any() or elo <= 0:
+                continue
+            S = M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * seiso)], t, suunta=float(su), paikka=(float(p_[0]), float(p_[1])), rauha=rauha)
+            v = ((1 - w) * maski)[:, None]
+            v = np.where(maski[:, None], v, 0)
+            ma = S.L + (np.array([p_[0], 0, p_[1]]) - S.L[len(t) // 2 if maski.all() else (0 if su == su0 else -1)]) * [1, 0, 1]
+            self.L = self.L * (1 - v) + ma * v
+            for l in self.G:
+                if l in S.G:
+                    U, _, V = np.linalg.svd(self.G[l] * (1 - v[..., None]) + S.G[l] * v[..., None])
+                    self.G[l] = U @ V
+        # maan korkeus, sitten jalat tallenteen omille paikoille: tukijalka kiertyy päkiällä, ei liu'u
+        z = np.array([float(np.asarray(maa(np.array([x]), np.array([y]))).ravel()[0]) for x, y in zip(self.L[:, 0], -self.L[:, 2])])
+        self.L[:, 1] += z
+        for p in "LR":
+            koh, G_ = jal[p]
+            koh = koh + np.array([0, 1.0, 0]) * z[:, None]
+            pk_ = P0[f"toe2-1.{p}"]
+            fps = 1 / np.median(np.diff(t)) if len(t) > 1 else 24.0
+            vk = np.linalg.norm(np.gradient(M.gauss(pk_[:, [0, 2]], 1.0), axis=0), axis=1) * fps if len(t) > 3 else np.zeros(len(t))
+            maassa = (pk_[:, 1] < h.luut[f"toe2-1.{p}"]["paa"][1] + .03) & (vk < .22)            # jalka, joka vaihtaa paikkaa hipoen maata, ei ole tukijalka
+            koh = _lukko(koh, G_, maassa, h.luut, p)
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], koh, np.ones(len(t)), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+            for l in self.G:                                                               # jalkaterä ja varpaat tallenteesta
+                if l.endswith(f".{p}") and l.startswith(("foot", "toe")):
+                    self.G[l] = R @ K_.G[l]
+        if kumara:
+            ax = np.einsum("nij,j->ni", self.G["spine05"], np.array([1.0, 0, 0]))
+            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.full(self.n, kumara)))
+        self.suunta = np.interp(t, [t0, t1], [0, 1]) * 0 + su0 + d * q
+        self.t0, self.t1 = t0, t1
+        self.kadet_irti()
+
+
+def _lukko(koh, G, maassa, luut, p):
+    """Tukijalan päkiä pysyy paikallaan niin kauan kuin jalka on maassa: nilkka kiertää päkiää."""
+    v = luut[f"toe2-1.{p}"]["paa"] - luut[f"foot.{p}"]["paa"]
+    pak = koh + np.einsum("nij,j->ni", G, v)
+    ero, w, i, n = np.zeros_like(koh), np.zeros(len(koh)), 0, len(koh)
+    while i < n:
+        if maassa[i]:
+            j = i
+            while j < n and maassa[j]:
+                j += 1
+            ero[i:j] = np.median(pak[i:j], 0) - pak[i:j]
+            w[i:j] = 1
+            i = j
+        else:
+            i += 1
+    ero[:, 1] = 0
+    ix = np.flatnonzero(w > 0)
+    if len(ix) in (0, n):
+        return koh + ero
+    e = np.stack([np.interp(np.arange(n), ix, ero[ix, k]) for k in range(3)], 1)
+    return koh + M.gauss(e, 1.2)
+
+
+def _peilaa(e):
+    """Liike peilikuvana: vasen ja oikea vaihtuvat."""
+    F = np.diag([-1.0, 1, 1])
+    vaihda = lambda l: l[:-1] + {"L": "R", "R": "L"}[l[-1]] if l.endswith((".L", ".R")) else l
+    e.G = {vaihda(l): F @ g @ F for l, g in e.G.items()}
+    e.L = e.L * [-1, 1, 1]
+    return e
+
+
+def kierra(e, kulma, su=None):
+    """Alle 75 asteen kääntyminen ilman askelia: kulma(t) radiaaneina (n,) jakautuu niin, että silmät ja pää ovat edellä, hartiat ja vyötärö seuraavat ja lantio vain vähän; jalat pysyvät. Anna kulma sileänä käyränä; pää on noin 0,25 s edellä, lantio 0,2 s perässä."""
+    fps = 1 / np.median(np.diff(e.t)) if e.n > 1 else 24.0
+    vii = lambda s: np.interp(e.t + s, e.t, kulma)
+    y = np.tile([0, 1.0, 0], (e.n, 1))
+    P = e.P()
+    jal = {p: P[f"foot.{p}"].copy() for p in "LR"}
+    lan = .22 * vii(-.20)
+    hart = .60 * vii(-.05)
+    paa = 1.0 * vii(.25)
+    R = M.kierto_akselista(y, lan)
+    for l in e.G:
+        if not l.startswith(("foot", "toe")):
+            e.G[l] = R @ e.G[l]
+    osat = [("spine05", .12), ("spine04", .22), ("spine03", .25), ("spine02", .23), ("spine01", .18)]
+    kert, s = {}, 0
+    for l, o_ in osat:
+        s += o_
+        kert[l] = s
+    kert.update({l: 1.0 for l in ("clavicle.L", "clavicle.R", "shoulder01.L", "shoulder01.R", "neck01", "neck02", "neck03", "head")})
+    e.kaanna(kert, M.kierto_akselista(y, hart - lan))
+    e.kaanna({"neck01": .25, "neck02": .5, "neck03": .75, "head": 1.0}, M.kierto_akselista(y, np.clip(paa - hart, -1.05, 1.05)))
+    for p in "LR":
+        e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], jal[p], np.ones(e.n), e.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+    e.kadet_irti()
+    return e
+
+
 class Askellus(M.Esitys):
     HEILAHDUS = .60                                                                    # jalka on ilmassa enintään näin kauan
     TALLENNE = "91_10"                                                                 # hidas kävely: lantion ja hartioiden vastakierto
