@@ -12,17 +12,17 @@ import taulu as T
 from maalari import S_, hx, kohina, sumea
 
 # (pituus, leveys, tiheys, sävyvaihtelu, maalin paksuus) 1440 pisteen leveydelle
-V = {0: (44, 12, 1.0, .012, .35), 2: (17, 6.5, 1.2, .018, .7), 3: (12, 4, 1.6, .03, .4), 4: (34, 5.0, 1.7, .030, .55), 5: (17, 6.5, 1.8, .045, .85), 6: (22, 6.0, 2.2, .040, .90), 7: (12, 4.2, 2.8, .040, .80), 13: (13, 2.6, 2.8, .045, .60), 8: (5, 1.6, 2.8, .008, .22), 9: (17, 3.6, 2.8, .016, .60), 10: (15, 4.0, 2.2, .025, .55), 11: (8, 1.5, 2.8, .028, .5), 12: (8, 2.2, 2.8, .010, .5), 14: (7, 2.0, 2.8, .012, .5)}
+V = {0: (44, 12, 1.0, .012, .35), 2: (24, 8.5, 1.3, .010, .45), 3: (12, 4, 1.6, .03, .4), 4: (34, 5.0, 1.7, .030, .55), 5: (17, 6.5, 1.8, .045, .85), 6: (22, 6.0, 2.2, .040, .90), 7: (12, 4.2, 2.8, .040, .80), 13: (13, 2.6, 2.8, .045, .60), 8: (5, 1.6, 2.8, .008, .22), 9: (17, 3.6, 2.8, .016, .60), 10: (15, 4.0, 2.2, .025, .55), 11: (8, 1.5, 2.8, .028, .5), 12: (8, 2.2, 2.8, .010, .5), 14: (7, 2.0, 2.8, .012, .5)}
 
 
 def paletti(C, E):
     L = (C @ np.array([.30, .59, .11], np.float32))[..., None]; h = L + (C - L) * .92; h = .03 + .97 * np.clip(h, 0, 1.2) ** .90; m = (E == 8)[..., None]; h = np.where(m, h * np.array([1.05, .99, .91]), h)
-    va = np.clip(1 - L / .40, 0, 1) ** 1.2 * np.where(np.isin(E, (8, 9, 11)), .30, .40)[..., None]; h = h * (1 - va) + va * np.array([.44, .40, .50]) * (.35 + 1.0 * L ** .5)      # varjo on väriä, ei mustaa
-    m = (E == 14)[..., None]; h = np.where(m, h * .45 + .55 * L ** .92 * np.array([.98, .97, .97]), h)      # poikanen: untuvan harmaa, vain aavistus lämpöä
+    va = np.clip(1 - L / .40, 0, 1) ** 1.2 * np.where(np.isin(E, (0, 2, 3)), .40, .30)[..., None]; h = h * (1 - va) + va * np.array([.415, .420, .470]) * (.35 + 1.0 * L ** .5)      # varjo on viileää väriä, ei mustaa eikä violettia
+    m = (E == 14)[..., None]; h = np.where(m, h * .70 + .30 * L ** .92 * np.array([.98, .97, .97]), h)      # poikanen: untuvan harmaa, vain aavistus lämpöä
     m = (E == 11)[..., None]; h = np.where(m, h * .74 + .26 * hx("#ecd9a0") * (.50 + .75 * L ** .6), h)
     m = (E == 9)[..., None]; k = (L - L[E == 9].mean()) * .80 + .74 + 1.0 * (L - cv2.GaussianBlur(L[..., 0], (0, 0), 9 * E.shape[1] / 1440)[..., None]) if (E == 9).any() else L; k = np.clip(k, .46, .97); h = np.where(m, k * (np.array([1.02, .985, .89]) * S_(k, .45, .85) + np.array([.97, .945, .90]) * (1 - S_(k, .45, .85))), h)      # paita: valossa kermaa, varjossa lämmintä harmaata, laskokset korostettuna
-    m = (E == 0)[..., None]; h = np.where(m, np.clip(h * 1.13 + .02, 0, 1) * np.array([.985, 1.0, 1.02]), h); m = (E == 4)[..., None]; y = np.linspace(0, 1, E.shape[0], dtype=np.float32)[:, None, None]; h = np.where(m, h * (1 + (np.array([1.02, 1.0, .96]) - 1) * S_(y, .60, 1.0)), h)      # matala vesi lämpimänä ruskeana
-    va = S_(L, .60, .98); return np.clip(h * (1 + va * (np.array([1.03, 1.0, .92]) - 1)), 0, 1).astype(np.float32)
+    m = (E == 4)[..., None]; y = np.linspace(0, 1, E.shape[0], dtype=np.float32)[:, None, None]; h = np.where(m, h * (1 + (np.array([1.035, 1.0, .93]) - 1) * S_(y, .60, 1.0)), h)      # matala vesi lämpimänä ruskeana
+    va = S_(L, .60, .98) * (1 - .75 * np.isin(E, (0, 2, 4)))[..., None]; return np.clip(h * (1 + va * (np.array([1.03, 1.0, .92]) - 1)), 0, 1).astype(np.float32)
 
 
 def maalaa(D, nimi="raaka", ohjeet="ohjeet", lisa=None, savy=None, yks_raja=None, synty=None, t=0.0, savytys=None):

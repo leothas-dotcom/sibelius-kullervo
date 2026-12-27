@@ -29,8 +29,7 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
 | Heitto liikkeessä 0:04,5–0:10 | `runs/osa2_heitto/` | noin 6 Mt | Nikolle |
 | Pojan kuva ja vertailu maalauksiin | `runs/osa2_poika/` | alle 2 Mt | Nikolle |
-| Otosten lasketut paidat | `build/osa2/poika/` | alle 100 Mt | kunnes kohtaus 1 on hyväksytty |
-| Kohtaus 1 "Leikkikaveri", versio 2 | `runs/osa2_kohtaus1/` | 24 Mt | Nikolle |
+| Kohtaus 1, versio 2 "Leikkikaveri" ja 3 "Jonon viimeinen" | `runs/osa2_kohtaus1/` | 24 Mt | Nikolle |
 | Kohtauksen 1 ruudut (raaka ja maalattu) | `build/osa2/ruudut/` | noin 1,2 Gt | poistetaan, kun Niko on katsonut version 2 |
 | Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
@@ -43,7 +42,7 @@ BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 .venv/Scripts/python.exe osa2/koe/maalari.py <ruudut> <maalatut> 0:259:2     # lisää halonen tai gallen = koko pätkä yhdellä tavalla
 ```
 
-**Kohtaus 1, "Leikkikaveri" (0:00–0:53,4), `osa2/kohtaus1/`:** kaikki ohjataan tiedostosta `otokset.py` (kuusitoista otosta a–p: tallenne, paikka, kamera, joutsenten reitit ja katseet, ilme, kamera-ajo). Järjestys: kartta → raakaversio → maalaus.
+**Kohtaus 1, "Jonon viimeinen" (0:00–0:53,4), `osa2/kohtaus1/`:** kaikki ohjataan tiedostosta `otokset.py` (yhdeksän otosta a–i: tallenne, paikka, kamera, joutsenten yhteinen reitti `REITTI`, pääskyset, kamera-ajo). Järjestys: kartta → raakaversio → maalaus.
 ```
 BMAX=4 ./elokuva/aja.sh ../osa2/kohtaus1/kartta.py build/osa2/ruudut/kartta 200                   # reitit; sitten sama tiedosto: kartta.py piirra <kansio> <kuva>
 bash osa2/kohtaus1/aja.sh "a b c" luonnos      # raakaversio ilman maalausta; LAHDE=k kokoa.py
@@ -51,9 +50,9 @@ bash osa2/kohtaus1/aja.sh "a b c"              # paidat, ruudut ja maalaus, kaks
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py arkki build/osa2/ruudut/arkki.jpg 26 38 .5
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py runs/osa2_kohtaus1/kohtaus1_v2.mp4
 ```
-`maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (hihat seuraavat käsivartta, vartalo-osa lasketaan kankaana) · `kuvaus.py` renderöijä · `kasvosiirto.py`, `ilmeet.py` ilmeet filmistä · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
+`maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (laskokset muotoiltu, kangasta ei lasketa; paita housuissa) · `kuvaus.py` renderöijä · `kasvosiirto.py`, `ilmeet.py` ilmeet filmistä · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
 
-**Seuraavaksi:** Nikon sanat kohtauksesta 1 (versio 2, `runs/osa2_kohtaus1/`). Sitten kohtaus 2 (muuri) samalla työtavalla: ohjaajat erikseen, liikkeet katsotaan, kartta, raakaversio, maalaus.
+**Seuraavaksi:** Nikon sanat kohtauksesta 1 (versio 3, `runs/osa2_kohtaus1/`). Sitten kohtaus 2 (muuri) samalla työtavalla: ohjaajat erikseen, liikkeet katsotaan, kartta, raakaversio, maalaus.
 
 **Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
 

@@ -118,31 +118,25 @@ I osan esimerkkejä (pöllö, poro, bussi) ei toisteta, vain niiden rakenne.
 | Kirveen hionta (7:20) | kasvot ja hartiat, kipinät valaisevat leuan alta | 3, 5 |
 | Ainoa muisto isästä menee rikki (10:06) | esine yksin maassa kahtena, ja vasta sitten hänen kasvonsa, jotka eivät muutu | 1, 3, 5 |
 
-## 4a. Kohtaus 1: Leikkikaveri (0:00–0:53, kehto 1) – VOIMASSA 27.12. ilta
-**Näin se syntyi:** Niko antoi suunnittelun tekijälle ("mä nyt luovutan tästä käteni (...) sun täytyy itse keksiä"). Kolme ohjaajaa (musiikki, tarina, elokuvan kieli) suunnitteli toisistaan tietämättä, neljäs katsoi oikeat liikkeet, viides vertasi. Tekijä päätti.
-**Ydin:** yksinäinen poika saa kesäpäivänä leikkikaverin, joutsenen poikasen, ja on niin onnellinen, että hyppää liian lähelle ja säikäyttää sen pois. Hän ei tee mitään pahaa, hän on vain liian iloinen: sama mies kuin I osassa.
-**Mikä muuttui 27.12. aamulla hyväksytystä ("Leipiä järvelle"):** toinen kivenheitto jäi pois (katsojan olisi pitänyt ymmärtää väärinkäsitys, ja poika näytti ilkeältä), ja tilalla on hyppy liian lähelle. Pilven varjo siirtyi kohdasta 0:14 kohtaan 0:51. Taakse vilkaisu ja tyhjä pellavakangas jäivät pois. Ranta, honka, kumpupilvet, niemi, joutsenperhe ja heitto säilyivät.
+## 4a. Kohtaus 1: Jonon viimeinen (0:00–0:53, kehto 1) – VOIMASSA 27.12. ilta
+**Ydin:** yksinäinen poika saa hetken kävellä joutsenperheen jonossa viimeisenä. Hän on onnellinen, kun saa kuulua joukkoon. Sitten jono kääntyy syvään veteen, eikä hän pääse mukaan.
+**Niko versiosta 2 ("Leikkikaveri"), miksi se vaihtui:** "siinä tapahtuu nyt liikaa juttuja, se on sekava (...) musiikki on kuitenkin semirauhallinen (...) ensiksi vaan kuvata vähän yleismaisemaa, pidempää (...) jotkut pienemmät linnut" · "siinä ei ole mitään jatkumoa" · joutsenet kuin flamingoja · ei pohjoismaalaista valoa · pusero kuin pussi · ilmeet haukkoivat henkeä · "aina kun jalka liikkuu vedessä, niin veden pitää reagoida" · pilvet eivät saa kasvaa ilman syytä.
+**Kolme tekoa: heittää, kävelee mukana, jää.** Koko kävely on samaa tallennetta (142_01: seisoo, lähtee, kävelee, pysähtyy neljä kertaa; kolmas kävely kestää yhtä kauan kuin viulujen laulu). Kasvoja ei näytetä läheltä.
 
 | Aika | Mitä soi | Mitä tapahtuu | Kuva | Liike |
 |---|---|---|---|---|
-| −1,5–5,6 | hiljaisuus; 2,5 sointu turpoaa; 4,6 matala H–Fis | nimi taivaalla, laskeudutaan pilvien ja hongan ohi; poika juoksee rantaan ja jarruttaa veteen | taivas → yleiskuva | 127_05 |
-| 5,6 | pitkä ääni ja viisi lyhyttä | hän heittää kiven, viisi hyppyä niemeä kohti | kokokuva takaa | 111_33 |
-| 8,5 | laskeva lause, ensimmäinen laulava ele | niemen takaa liukuu joutsenperhe, poikanen viimeisenä | yleiskuva | – |
-| 11,6 | e-mollista H-duuriin | hän näkee ne | lähikuva | ilme filmistä |
-| 14,4 | alku voimakkaampana; 16,4 matala vastaus | hän ottaa neljä askelta ja pysähtyy, poikanen tekee saman | kokokuva | 16_33 |
-| 17,5 | sama; 19,4 vastaus | hän hyppii yhdellä jalalla takaisin, poikanen kääntyy perään | kokokuva | 132_23 |
-| 20,5 | lause toisen kerran, basso lähtee liikkeelle | poikanen ui aivan eteen ja katsoo | poikasen lähikuva | – |
-| 23,4 | kadenssi; 25,3 koko jousisto paisuu | **hän hymyilee**, valo kirkastuu | lähikuva edestä | hymy filmistä |
-| 26,4 | **laulu aukeaa**; 28,2 kontrabasson syvä H | koko kesä; hän hyppää tasajalkaa veteen syvälle bassolle | yleiskuva | 105_42 |
-| 29,5 | laulu uudestaan ylhäältä; 31,3 basso | hän matkii joutsenta, juoksee kädet siipinä | poikasen vierestä | 143_36 |
-| 32,4 | 34,1 laulun viimeinen aalto | hän hyppää aivan poikasen viereen, vesi lentää, poikanen pakenee emon luo | sivulta | 105_39 |
-| 35,4 | kaikki sammuu, yläsävelet ensin | hymy katoaa | sama rajaus kuin hymyssä | filmi |
-| 38,1 | alun musiikki palaa | hän kahlaa perään | takaa | 104_02 |
-| 41,2 | 44,2 lause kolmannen kerran | poikanen katsoo taakseen, emo ui väliin | järveltä rantaan | 16_33 |
-| 47,3 | lause jää auki; 48,2 viisi heikkoa sykäystä; 49,0 vajoaa | hän vilkuttaa, kukaan ei käänny, käsi ja katse laskevat | puolikuva | 113_27 |
-| 51,3 | outo sointu, hiljenee | pilven varjo tulee hänen päälleen, hän kääntää järvelle selkänsä | alun yleiskuva | 82_10 |
+| −1,5–8,5 | hiljaisuus; 2,5 sointu turpoaa, basso keinuu | nimi taivaalla, laskeudutaan hitaasti pilvien ja hongan ohi; poika kahlaa pienenä rannassa | taivas → yleiskuva | 142_01 |
+| 8,5–14,4 | ensimmäinen laulava ele, H-duuriin | pääskyset kaartavat veden yli, yksi hipaisee pintaa pitkällä D:llä; poika kävelee ja pysähtyy | järveltä rantaan | 142_01 |
+| 14,4–20,5 | alku voimakkaampana, viisi lyhyttä; 16,4 tummempi vastaus | hän heittää kiven, viisi hyppyä; niemen takaa tulee joutsenperhe | kokokuva takaa | 111_33 |
+| 20,5–26,4 | ele toisen kerran, basso lähtee liikkeelle | joutsenet tulevat hänen luokseen, hän seisoo ja katsoo | hänen takaansa | 113_16 |
+| 26,4–31,3 | **viulujen laulu**, 28,2 syvä H | perhe lipuu rantaa pitkin, hän lähtee kävelemään jonon viimeisenä | yleiskuva | 142_01 |
+| 31,3–38,1 | laulu jatkuu ja sammuu | kävelee poikasen perässä; jono kaartuu ulos, hän pysähtyy | sivulta | 142_01 |
+| 38,1–44,2 | alun musiikki palaa | hän ottaa vielä muutaman askeleen, vesi nousee, hän jää | takaa | 142_01 |
+| 44,2–49,0 | ele kolmannen kerran | poikanen katsoo kerran taakseen ja lähtee muiden perään | järveltä rantaan | 113_16 |
+| 49,0–53,4 | hiljenee, outo sointu | alun iso maisema; pilven varjo; hän kääntyy ja lähtee kotiin päin | yleiskuva | 82_10 |
 
-**Balanssi:** viiden äänen aihe näkyy vain kiven hypyissä ja vilkutuksessa. **Seuraa kohtaukseen 2:** ilo karkotti ne, siksi hän ei jää leikkimään vaan tekee työtä, jotta joku jäisi; basson ensimmäinen näppäys 0:53,2 on hänen askeleensa pois rannasta.
+**Balanssi:** viiden äänen aihe näkyy vain kiven hypyissä. **Seuraa kohtaukseen 2:** hän sai hetken kuulua joukkoon ja haluaa sen uudestaan, siksi hän alkaa tehdä jotain, mikä saisi jonkun jäämään.
+**Valo:** matala aurinko viistosti järven yltä, hopeinen taivas ja vesi (Edelfelt 1879 ja 1884). **Paita housuissa** kuten Halosen *Poika rannalla*. **Joutsenet** kahdeksan valokuvan mukaan (`build/osa2/viitteet/joutsen/lahteet.md`).
 
 **Pojan malli on maalauksissa** (`build/osa2/viitteet/`, linkit `tutkimus/viitekuvat.md`). Mitään poikaa ei näytetä Nikolle ennen kuin se on pantu näiden viereen:
 - **Edelfelt, *Leikkiviä poikia rannalla* 1884 = päämalli.** Laiha, pitkäraajainen, noin 8–9-vuotias, lapaluut ja polvet näkyvät. Seisoo nilkkoja myöten vedessä, jalat harallaan, paino toisella jalalla. Vastavalo matalalta: valoreunus tukassa, hartioissa ja paidassa, vesi kimaltaa takana. Pyöreät rantakivet, ei kanervapenkkiä.

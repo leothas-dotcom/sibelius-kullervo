@@ -25,10 +25,10 @@ def rengas(kam, t, tb, x, y, W, H, koko, voima, s0, ela=2.6):
     """Leviävä rengas pieninä, tiheinä vetoina, joiden voima vaihtelee pehmeästi kehää pitkin: vaalea harja ja tumma laakso, ei katkoviivaa."""
     a = t - tb; R = []; sk = W / 1440
     if a < 0 or a > ela: return R
-    al = voima * (1 - S_(a, .35, ela))
-    for q, (vari, le) in enumerate((("#dfe7ea", 1.0), ("#3f5a70", .88))):
-        r = (.12 + 1.05 * a ** .70) * le * koko; n = int(36 + 60 * r); f = np.linspace(0, 2 * np.pi, n, endpoint=False) + .4 * s0; u = (np.sin(np.arange(n) * 12.9898 + 7 * s0 + q) * 43758.5453) % 1.0; rr = r * (1 + .025 * np.sin(5 * f + s0) + .018 * (u - .5)); P = lambda f: T.kuvaan(kam, np.stack([x + rr * np.cos(f), y + rr * np.sin(f), 0 * f], 1), W, H); (p, z), (p2, _) = P(f), P(f + .05); d = p2 - p
-        L = np.linalg.norm(d, axis=1) * (np.pi / n) / .05 * (.7 + .6 * u); w = (2.0 if q == 0 else 2.2) * sk * np.clip(8 / z, .45, 1.7) * (.7 + .6 * u); vo = np.clip(.45 + .40 * np.sin(2 * f + 1.7 * s0) + .30 * np.sin(5 * f + s0), .05, 1); R.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, w, 0 * L, np.tile(hx(vari), (n, 1)), (.80 if q == 0 else .45) * al * vo, np.full(n, .45), (97 * s0 + np.arange(n)) % 997]))
+    al = voima * (1 - S_(a, .13 * ela, ela))
+    for q, (vari, le) in enumerate((("#f1f2ec", 1.0), ("#56636a", .88))):
+        r = (.12 + 1.05 * a ** .70) * le * koko; n = int(16 + 62 * r); f = np.linspace(0, 2 * np.pi, n, endpoint=False) + .4 * s0; u = (np.sin(np.arange(n) * 12.9898 + 7 * s0 + q) * 43758.5453) % 1.0; rr = r * (1 + .025 * np.sin(5 * f + s0) + .018 * (u - .5)); P = lambda f: T.kuvaan(kam, np.stack([x + rr * np.cos(f), y + rr * np.sin(f), 0 * f], 1), W, H); (p, z), (p2, _) = P(f), P(f + .05); d = p2 - p
+        L = np.linalg.norm(d, axis=1) * (np.pi / n) / .05 * (.7 + .6 * u); w = (2.0 if q == 0 else 2.2) * sk * np.clip(8 / z, .45, 1.7) * (.7 + .6 * u); vo = np.clip(.45 + .40 * np.sin(2 * f + 1.7 * s0) + .30 * np.sin(5 * f + s0), .05, 1); R.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, w, 0 * L, np.tile(hx(vari), (n, 1)), (.72 if q == 0 else .66) * al * vo, np.full(n, .45), (97 * s0 + np.arange(n)) % 997]))
     return R
 
 
@@ -43,21 +43,45 @@ def tipat(im, hg, S):
 
 
 def tapahtumat(o, D):
-    """Renkaat vedessä [(hetki, x, y, koko, voima)] ja roiskeet [(hetki, x, y, koko)]: kiven hypyt, tasajalkahypyt ja askeleet, joissa jalka oikeasti painuu veteen."""
+    """Renkaat vedessä [(hetki, x, y, koko, voima, elinaika)] ja roiskeet [(hetki, x, y, koko)]. Vesi reagoi AINA, kun jalka liikkuu siinä (Niko 27.12.2026): sääri työntää pientä aaltoa joka piirroksessa, jalan osuma pintaan rengastaa ja roiskahtaa, nousu tiputtaa."""
     k = np.load(D / "kohdat.npz"); q = OT.OTOKSET[o]; R, S = [], []; A = k["jalka"]; tt = q["t"][0] + np.arange(len(A)) / 24
-    if "heitto" in q: R = [(t, x, y, 1.0 - .07 * j, 1.0) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]
-    if "heitto" in q: S = [(t, x, y, .50 - .04 * j) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]
+    if "heitto" in q: R = [(t, x, y, 1.0 - .07 * j, 1.0, 2.6) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]; S = [(t, x, y, .50 - .04 * j) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]
+    for _, P in getattr(OT, "LINNUT", {}).get(o, ()):                                    # pääsky hipaisee pintaa
+        R += [(t, x, y, .34, .8, 2.0) for t, x, y, z in P if z < .09]; S += [(t, x, y, .10) for t, x, y, z in P if z < .09]
     if not q.get("poika", True): return k["irti"], R, S
-    iso = [t for t, _ in q.get("roiskeet", ())]
-    for t, ko in q.get("roiskeet", ()):
-        i = int(np.clip(round((t - q["t"][0]) * 24) + 1, 0, len(A) - 1)); x, y = A[i].mean(0)[:2]; S.append((t, x, y, ko)); R += [(t, x, y, 1.9 * ko, 1.0), (t + .22, x, y, 1.4 * ko, .7)]
+    for t, ko in q.get("roiskeet", ()): i = int(np.clip(round((t - q["t"][0]) * 24) + 1, 0, len(A) - 1)); x, y = A[i].mean(0)[:2]; S.append((t, x, y, ko)); R += [(t, x, y, 1.9 * ko, 1.0, 2.6), (t + .22, x, y, 1.4 * ko, .7, 2.6)]
     for j in (0, 1):
-        z = A[:, j, 2]; pohja = np.array([z[max(0, i - 14):i + 15].min() for i in range(len(z))]); ed = -9
-        for i in range(2, len(z)):
-            if z[i] - pohja[i] < .025 <= z[i - 1] - pohja[i - 1] and tt[i] - ed > .30 and pohja[i] < -.02 and all(abs(tt[i] - t) > .3 for t in iso):
-                R.append((tt[i], A[i, j, 0], A[i, j, 1], .42, .60)); ed = tt[i]
-                if q.get("askelroiskeet"): S.append((tt[i], A[i, j, 0], A[i, j, 1], .26))
+        x, y, z = A[:, j].T; v = np.convolve(np.r_[0, np.hypot(np.diff(x), np.diff(y))] * 24, np.ones(3) / 3, "same"); vedessa = z < .03; ed = -9.0
+        for i in range(1, len(z)):
+            if vedessa[i] and v[i] > .10 and tt[i] - ed >= .11: R.append((tt[i], x[i], y[i], .13 + .11 * min(v[i], 1.6), .22 + .34 * min(v[i], 1.4), 1.15)); ed = tt[i]                          # sääri työntää vettä
+            pohja = z[max(0, i - 14):i + 15].min()
+            if pohja < -.02 and z[i] - pohja < .028 <= z[i - 1] - pohja: R.append((tt[i], x[i], y[i], .40, .70, 1.9)); S.append((tt[i], x[i], y[i], .11 + .06 * min(v[max(0, i - 3):i + 1].max(), 1.5)))      # jalka painuu
+            if pohja < -.02 and vedessa[i - 1] and not vedessa[i]: S.append((tt[i], x[i], y[i], .07)); R.append((tt[i], x[i], y[i], .26, .5, 1.4))                                       # jalka nousee ja tiputtaa
+        for t in np.arange(q["t"][0] + .37 * j, q["t"][1], 1.35):                          # seistessäkin nilkan ympärillä elää
+            i = int(np.clip(round((t - q["t"][0]) * 24), 0, len(z) - 1))
+            if vedessa[i] and v[i] < .10: R.append((t, x[i], y[i], .16, .26, 1.5))
     return k["irti"], R, S
+
+
+def linnut(im, hg, o, t, kam, W, H):
+    """Haarapääskyt muutamana siveltimen vetona: runko, taakse kaartuvat siivet ja haarapyrstö. Siivet lyövät noustessa ja ovat levällään liidossa; asento vaihtuu joka piirroksessa."""
+    sk = W / 1440; tumma, vaalea = hx("#2a3342"), hx("#e9dfcf"); U = []
+    for si, P in getattr(OT, "LINNUT", {}).get(o, ()):
+        T_ = np.array([q[0] for q in P], float)
+        if not T_[0] + .07 <= t <= T_[-1] - .07: continue
+        f = lambda a: np.array([float(OT._pchip(T_, [q[j] for q in P], np.array([np.clip(a, T_[0], T_[-1])]))[0]) for j in (1, 2, 3)]); c, e = f(t), f(t + .06) - f(t - .06); vz = e[2] / .12; e = e / (np.linalg.norm(e) + 1e-6); sivu = np.cross(e, [0, 0, 1.0]); sivu /= np.linalg.norm(sivu) + 1e-6; kaarre = f(t + .15) - 2 * c + f(t - .15); kal = np.clip(kaarre @ sivu * 9, -.9, .9); ylos = np.cross(sivu, e); sivu, ylos = sivu * math.cos(kal) + ylos * math.sin(kal), ylos * math.cos(kal) - sivu * math.sin(kal)
+        k = int(t * 12 + si); be = [.75, .15, -.45, .10][k % 4] if vz > .25 or k % 14 < 5 else .12; Q = []
+        vali = lambda a, b, w, va, al=.96: Q.append((a, b, w, va, al))
+        vali(c - e * .055, c + e * .060, .040, tumma); vali(c - e * .040 - ylos * .012, c + e * .040 - ylos * .012, .024, vaalea, .85)
+        for g in (-1, 1):
+            s_ = np.linspace(0, 1, 6); X = [c + e * (.015 + .030 * a - .115 * a * a) + g * sivu * .165 * a * math.cos(be * (.4 + .6 * a)) + ylos * .165 * a * math.sin(be * (.4 + .6 * a)) for a in s_]
+            for a, b, u in zip(X[:-1], X[1:], s_): vali(a, b, .034 * (1 - .72 * u), tumma)
+            vali(c - e * .055, c - e * .135 + g * sivu * .022, .008, tumma, .9)
+        for a, b, w, va, al in Q:
+            (p0, p1), z = T.kuvaan(kam, np.array([a, b]), W, H)
+            if not np.isfinite([*p0, *p1]).all(): continue
+            d = p1 - p0; mit = W * kam[2] / 36 / z[0]; U.append([*((p0 + p1) / 2), math.atan2(d[1], d[0]), np.hypot(*d) * .58 + .3 * sk, 0, max(w * mit, 1.1 * sk), 0, *va, al])
+    if U: tipat(im, hg, np.array(U, np.float32))
 
 
 def roiske(kam, t, t0, x, y, koko, W, H, s0, este):
@@ -83,11 +107,11 @@ def ruutu(o, D, i, raja):
     q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; irti, TA, RO = tapahtumat(o, D); kam = q["kamera"]; joutsenet = [OT.rata(o, k)(t) for k in range(3)] if q.get("joutsenet") else []; ed_ = [OT.rata(o, k)(t - .5) for k in range(3)] if joutsenet else []; vauhti = [math.hypot(a[0] - b[0], a[1] - b[1]) * 2 for a, b in zip(joutsenet, ed_)]
     jalat = np.load(D / "kohdat.npz")["jalka"]; oma = np.linalg.norm(np.array([*jalat[min(i, len(jalat) - 1)].mean(0)[:2], .6]) - np.array(kam[0])); Hk = np.load(D / f"{i:05d}.npz")["esi"].shape[0]
     def lisa(im, hg, B, E, R):
-        H, W = E.shape; sk = W / 1440; S = sum((rengas(kam, t, tb, x, y, W, H, ko, vo, 3 + j) for j, (tb, x, y, ko, vo) in enumerate(TA)), []); K = []
+        H, W = E.shape; sk = W / 1440; S = sum((rengas(kam, t, tb, x, y, W, H, ko, vo, 3 + j, el) for j, (tb, x, y, ko, vo, el) in enumerate(TA) if 0 <= t - tb <= el), []); K = []
         for j in range(len(joutsenet)):                                                   # vana: linnun oikeaa kulkureittiä pitkin aukeavat pienet laineet
             ta = np.linspace(.22, 2.4, 26); Q_ = np.array([OT.rata(o, j)(t - a) for a in ta]); v_ = np.gradient(Q_[:, :2], axis=0) / -(ta[1] - ta[0]); vv = np.hypot(*v_.T); no = np.stack([-v_[:, 1], v_[:, 0]], 1) / (vv[:, None] + 1e-6)
             for g in (-1, 1):
-                X = np.column_stack([Q_[:, :2] + g * no * (.10 + .26 * ta * np.minimum(vv, 1))[:, None], 0 * ta]); p, z = T.kuvaan(kam, X, W, H); d = np.gradient(p, axis=0); L = np.linalg.norm(d, axis=1) * .55; S.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, 1.9 * sk * np.clip(8 / z, .45, 1.6), 0 * L, np.tile(hx("#dfe6e8"), (26, 1)), .50 * np.clip((vv - .12) / .5, 0, 1) * (1 - ta / 2.5), np.full(26, .4), np.arange(26) + 31 * j]))
+                X = np.column_stack([Q_[:, :2] + g * no * (.10 + .26 * ta * np.minimum(vv, 1))[:, None], 0 * ta]); p, z = T.kuvaan(kam, X, W, H); d = np.gradient(p, axis=0); L = np.linalg.norm(d, axis=1) * .55; S.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, 1.9 * sk * np.clip(8 / z, .45, 1.6), 0 * L, np.tile(hx("#f2f2ec" if g > 0 else "#5d6a70"), (26, 1)), .55 * np.clip((vv - .12) / .5, 0, 1) * (1 - ta / 2.5), np.full(26, .4), np.arange(26) + 31 * j]))
         if S:
             S = np.concatenate(S).astype(np.float32); S = S[np.isfinite(S).all(1)]; S = S[(S[:, 0] > 1) & (S[:, 1] > 1) & (S[:, 0] < W - 2) & (S[:, 1] < H - 2)]; b, a = S[:, 1].astype(int), S[:, 0].astype(int); S = S[(E[b, a] == 4) & (True if R is None else R[b, a] < t)]; ed = im.copy(); tipat(im, hg, S); im = np.where((E == 4)[..., None], im, ed)
         if "heitto" in q:
@@ -99,19 +123,20 @@ def ruutu(o, D, i, raja):
         if K:
             K = np.concatenate(K).astype(np.float32)
             if len(K): tipat(im, hg, K)
-        return im
+        linnut(im, hg, o, t, kam, W, H); return im
     def savy(x, y, e, r):
         H = Hk; u = (t - 2.5) / .984; v = np.where(r > .5, u % 2, (u + 1) % 2); r2 = (r * 7919) % 1.0; k = (r2 < .22) * .10 * np.exp(-1.5 * v) * S_(v, 0, .12)       # basson keinu
         for tb in AALLOT:                                                                 # laulussa tuuli kulkee veden yli kaukaa lähelle kerran tahdissa
             a = t - tb
-            if -.4 < a < 2.2: k = k + (r2 > .35) * .13 * np.exp(-((y / H - (.26 + .34 * a)) / .11) ** 2) * S_(a, -.4, .2)
+            if -.4 < a < 2.2: k = k + (r2 > .35) * .08 * np.exp(-((y / H - (.26 + .34 * a)) / .11) ** 2) * S_(a, -.4, .2)
         return ((e == 4) * k)[:, None] * np.array([1.0, .95, .80])
     def savytys(P, E):                                                                    # värit aukeavat laulussa täyteen kesään ja sammuvat 35,5-38 yläsävelten mukana; 51,3 outo sointu tuo kohtauksen ainoan pilven varjon
-        H, W = E.shape; g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; la = S_(t, LAULU[0] - 1.1, LAULU[0] + .5) * (1 - S_(t, 35.5, 38.1)); k = 1 - .10 + .20 * la - .12 * S_(t, 47.3, 51.5); va = np.array([1.0, 1.0, 1.0]) * (1 + .03 * la) + np.array([.022, .008, -.024]) * la + np.array([-.030, -.006, .022]) * S_(t, 36.5, 50.0)
+        H, W = E.shape; g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; la = S_(t, LAULU[0] - 1.1, LAULU[0] + .5) * (1 - S_(t, 35.5, 38.1)); k = 1 + .10 * la - .08 * S_(t, 47.3, 51.5); va = np.array([1.0, 1.0, 1.0]) * (1 + .03 * la) + np.array([.014, .006, -.012]) * la + np.array([-.014, -.003, .010]) * S_(t, 36.5, 50.0)
         k = np.where((E == 8)[..., None], k * (1 - .16 * la), k).astype(np.float32); im = (g + (P - g) * k) * np.where(np.isin(E, (8, 9))[..., None], 1 + (va - 1) * .35, va)      # iho ja paita eivät kellastu
         im = np.where((E == 8)[..., None], np.where(im > .74, .74 + .235 * np.tanh((im - .74) / .235), im), im)      # kirkas iho ei pala puhki
+        if OT.OTOKSET[o].get("rantaan"): im = np.clip((im - .56) * 1.16 + .535, 0, 1); g = (im @ np.array([.3, .59, .11], np.float32))[..., None]; im = (g + (im - g) * .84) * np.array([.985, 1.0, 1.03])                  # järveltä rantaan katsottaessa aurinko on selän takana: hiukan lisää kontrastia
         if t > 51.0:                                                                      # varjo nousee rannalta hänen ylitseen ja pysähtyy: joutsenet jäävät aurinkoon
-            y, x = np.mgrid[0:H, 0:W].astype(np.float32); reuna = 1.02 - .397 * S_(t, 51.1, 52.6) + .004 * np.sin(11 * x / W) + .003 * np.sin(29 * x / W + 1); m = S_(y / H - reuna, -.012, .016) * (E != 0) * (E != 2); im = im * (1 - m[..., None] * np.array([.50, .43, .30]))
+            y, x = np.mgrid[0:H, 0:W].astype(np.float32); reuna = 1.02 - .397 * S_(t, 51.1, 52.6) + .004 * np.sin(11 * x / W) + .003 * np.sin(29 * x / W + 1); m = S_(y / H - reuna, -.012, .016) * (E != 0) * (E != 2); im = im * (1 - m[..., None] * np.array([.30, .27, .21]))
         return im
     return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys)
 

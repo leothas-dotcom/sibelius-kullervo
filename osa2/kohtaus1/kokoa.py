@@ -57,7 +57,7 @@ def nimi(im, t):
             f = ImageFont.truetype("C:/Windows/Fonts/segoeuil.ttf", ko * 2); le = [d.textlength(c, font=f) + va * 2 for c in te]; x = W - (sum(le) - va * 2) / 2
             for c, l in zip(te, le): d.text((x, y * 2), c, font=f, fill=255, anchor="lm"); x += l
         _v["nimi"] = cv2.resize(np.array(m), (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
-    a = float(S_(t, q[0], q[1]) * (1 - S_(t, q[2], q[3]))); return (im * (1 - a * _v["nimi"]) + np.array([232, 243, 250]) * a * _v["nimi"]).astype(np.uint8)
+    a = float(S_(t, q[0], q[1]) * (1 - S_(t, q[2], q[3]))); return (im * (1 - a * _v["nimi"]) + np.array([74, 64, 54]) * a * _v["nimi"]).astype(np.uint8)
 
 
 if __name__ == "__main__":
