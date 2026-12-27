@@ -383,6 +383,9 @@ def y04c(o):
     e.katso(ka, .85)
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .3)
+    for q in h.osat:                                                                    # pää ylös kallellaan: kurkun iho puski neuleen läpi pilkkuna kauluksen alta
+        if "Kaulus" in q.modifiers:
+            q.modifiers["Kaulus"].offset = .006
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .6, "ilo": .08 + .30 * S_(t, o.t0 + .2, o.t0 + 1.4)})
     HU.Huuru(o, h, vali=2.4, voima=1.2)
     PY.Otsalamppu(o, h, sytytys=0.0, kireys=78)
