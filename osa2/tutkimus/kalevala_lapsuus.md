@@ -2,6 +2,8 @@
 
 Luettu 25.12.2026 alkutekstistä: runot 31–34 kokonaan, runoista 35 ja 36 alla lainatut kohdat (Kalevala 1849, [Project Gutenberg #7000](https://www.gutenberg.org/cache/epub/7000/pg7000.txt)), sekä Kantelettaren toisen kirjan kehtolaulut ([Project Gutenberg #7078](https://www.gutenberg.org/cache/epub/7078/pg7078.txt)). Säkeet on kopioitu, ei muistettu. Yleinen Kullervo-tausta on tiedostossa `docs/tutkimus/sakeet.md`; tässä on vain se, mikä koskee lapsuutta. Kohdat **Tulkinta** ovat omiamme.
 
+> **Korjattu 27.12.2026:** osa tulkinnoista oli liian kirjaimellisia (tuuittaja = kasvattaja, joutsenet, kaski). Voimassa on `runot_suomi_englanti.md`, luku 4.
+
 ## 1. Tärkein löytö: Kalevalan oma vastaus kysymykseen "miksi hän on sellainen" on kehto
 
 Kalevala sanoo syyn kahdesti, ja kummallakin kerralla sana on *tuudittaa*:
