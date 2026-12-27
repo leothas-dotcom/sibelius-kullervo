@@ -62,6 +62,12 @@ python elokuva/ajoitus.py video.mp4 ruudut [valokerros]             # ajoitus va
 ```
 Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `.venv\Scripts\python.exe`. `aja.sh` päästää koko koneella enintään neljä Blenderiä kerralla (`BMAX`), muut jonottavat. Täysi koko renderöidään enintään kahdella rinnakkaisella Blenderillä (`jono.sh 2`): kun näytönohjaimen muisti (12 Gt) täyttyy, vauhti putoaa kymmenesosaan. `kokoa.py` sanoo VAJAA, jos ruutuja puuttuu: silloin videota ei näytetä.
 
+## Levytila (Niko 27.12.2026: "mietit, mitä tiedostoja pitää ja mitä hävitetään")
+- **Ennen isoa ajoa** lasketaan, paljonko se tuottaa, ja katsotaan vapaa tila. Alle 25 Gt vapaana C-levyllä: siivotaan ensin.
+- **Pysyvää:** koodi, data, valmis video ja viimeisin hyväksytty versio ruuduista. **Väliaikaista:** koekuvat, ohjetiedostot (npz), EXR:t, vanhat kierrokset. Ne poistetaan samassa vaiheessa, kun kohta on päätetty, ei "myöhemmin".
+- **Enintään kaksi kierrosta** ruutuja per jakso: uusin ja edellinen. II osan kansio (`Kullervo-ruudut/osa2`) pysyy alle 10 Gt:n.
+- Toisen istunnon tai vanhan version kansiota ei poisteta kysymättä: ensin luettelo ja koot Nikolle.
+
 ## Git ja lähteet
 - Haara `main`. Commit ja `git push origin main` jokaisen tarkastetun vaiheen jälkeen, kumpikin omana komentonaan (Nikon pysyvä lupa 7.12.2026). Ei force-pushia.
 - `audio/`, `build/` ja `models/` eivät ole gitissä. Testiäänite ei mene julkaisuun; lopullinen ääni on Nikon oman orkesterin levytys.
