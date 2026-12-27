@@ -276,13 +276,16 @@ def k02(o):
     h = mies(o, 2)
     su = SUUNTA
     F0, V0 = np.array([math.sin(su), -math.cos(su)]), np.array([math.cos(su), math.sin(su)])      # eteen, hänen vasemmalleen
-    h.tuulessa(tuple(.86 * V0 - .50 * F0), puuska=.16, voima=lambda t: .30 + 1.95 * S_(t, hu - o.t0 - .30, hu - o.t0 + .15) * (.88 + .12 * np.exp(-np.maximum(t - (hu - o.t0), 0) / 1.1)))      # tuuli käy hänen oikealtaan: tukka lentää pois kasvoilta, kun taivas syttyy
+    h.tuulessa(tuple(.86 * V0 - .50 * F0), puuska=.16, ohenna=False, voima=lambda t: .30 + 1.95 * S_(t, hu - o.t0 - .30, hu - o.t0 + .15) * (.88 + .12 * np.exp(-np.maximum(t - (hu - o.t0), 0) / 1.1)))      # tuuli käy hänen oikealtaan: tukka lentää pois kasvoilta, kun taivas syttyy
     e = AS.Askellus(o, h, ko.maa, _kiroukseen(), kumara=0.0, a=1.6, nop=.2, rauha=.6, kadet=.4)
     # ylävartalo oikeasta riidasta (CMU 19_10): ihminen paiskaa kätensä auki ja ylös puolessa sekunnissa. Huippu oktaavilla; siitä ele jatkuu hitaasti. Laskettu nyrkki repi hartiat ja teki paidasta putken (Niko, katselu 6)
     e = HA.tallenteesta(e, h, "19_10", [(hu - .66, 11.62), (hu + .04, 12.26), (hu + 1.4, 12.33), (o.t1 + .5, 12.38)], S_(o.t, ks - .05, hu - .42), su, KIROUS)
     paa_taakse(e, su, o.t, S_(o.t, ks + .05, hu + .10), np.radians(27 + 7 * S_(o.t, hu, o.t1)))
     DE.nayttele(o, h, e, .95)                                                              # kangas päällä: ilman sitä neule on jäykkä putki
     iho_hihan_alta(h)
+    kaula_kauluksen_alle(h)
+    if H.TARKKA:                                                                           # 4K: lentävä tukka erottuu suortuviksi vain ilman liike-epäterävyyttä ja kahdeksalla näytteellä; kahdella se on huopaa
+        h.hius.cycles.use_motion_blur = h.hius.cycles.use_deform_motion = False
     tukka_lentaa(h, o, .88 * V0 - .38 * F0, F0, lambda t: S_(t, hu - .30, hu + .20))
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .7 * (1 - float(S_(t, hu - .35, hu + .05))), "tuska": float(S_(t, hu - .30, hu + .04)), "suru": .35}, raapays=False)
     Tulikettu(o, ko.maa.maa, [(-40, -9), (-27, -7), (-15, -3.2), (-7, 2.0), (-5, 7.9), (7, 7.9), (16, 4.4), (28, -2)], ks - .15, hu + .12)
@@ -317,6 +320,41 @@ def iho_hihan_alta(h):
     m = ob.modifiers.new("Hihan alla", "MASK")
     m.vertex_group, m.invert_vertex_group = "_hihan_alla", True
     M.VIESTIT.append(f"hihan alla {int(alla.sum())} / {len(alla)} kärkeä, korkein {co[alla][:, 2].max():.2f} m, lähin pää {np.abs(co[alla][:, 0]).min():.2f} m keskiviivasta")
+
+
+def kaula_kauluksen_alle(h, syv=.007):
+    """Vain huutoon (k02): kun pää on takakenossa, kaulan etuosa pullistui kauluksen reunan yli pieneksi ihonväriseksi läpäksi (erottuu 4K:ssa). Kauluksen kohdalla kaulan ihoa vedetään sisäänpäin; reunan yläpuolella mikään ei muutu."""
+    ob, j = h.ob, h.luut
+    ne = next(q for q in h.vaatteet if q.name.endswith("neule"))
+
+    def lue(kohde):
+        co = np.empty(len(kohde) * 3, np.float32)
+        kohde.foreach_get("co", co)
+        return co.reshape(-1, 3)
+    al, yl = (H.C @ np.asarray(j[l]["paa"], float) for l in ("neck01", "head"))
+    ak = (yl - al) / np.linalg.norm(yl - al)
+    et = H.C @ np.array([0, 0, 1.0])
+    et = et - ak * (et @ ak)
+    et /= np.linalg.norm(et)
+    si = np.cross(ak, et)
+
+    def osat(P):
+        t = (P - al) @ ak
+        r = P - al - t[:, None] * ak
+        return t, r, np.linalg.norm(r, axis=1), (np.arctan2(r @ si, r @ et) / (2 * np.pi) * 32).astype(int) % 32
+    tn, _, dn, kn = osat(lue(ne.data.vertices))
+    lahi = (dn < .10) & (tn > -.08) & (tn < .16)
+    reuna = np.array([tn[lahi & (kn == q)].max() if (lahi & (kn == q)).any() else np.nan for q in range(32)])
+    reuna = np.where(np.isnan(reuna), np.nanmedian(reuna), reuna)
+    V = lue(ob.data.vertices)
+    tv, rv, dv, kv = osat(V)
+    w = S_(reuna[kv] + .008 - tv, 0, .014) * S_(tv - reuna[kv] + .10, 0, .03) * (dv < .105)
+    siirto = (-rv / np.maximum(dv, 1e-6)[:, None] * (syv * w)[:, None]).astype(np.float32)
+    ob.data.vertices.foreach_set("co", (V + siirto).ravel())
+    if ob.data.shape_keys:                                                                # ilmeet ovat muotoavaimia: sama siirto kaikkiin
+        for a in ob.data.shape_keys.key_blocks:
+            a.data.foreach_set("co", (lue(a.data) + siirto).ravel())
+    M.VIESTIT.append(f"kaula kauluksen alla: {int((w > .5).sum())} kärkeä, reuna {reuna.min() * 100:.1f}..{reuna.max() * 100:.1f} cm kaulan juuresta")
 
 
 def paa_taakse(e, su, t, w, nosto):

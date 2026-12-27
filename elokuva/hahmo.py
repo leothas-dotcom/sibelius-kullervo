@@ -1617,8 +1617,8 @@ class Ihminen:
                     self.arm.pose.bones[n].rotation_mode = "QUATERNION"
                     self._kayra(a, f'pose.bones["{n}"].rotation_quaternion', np.asarray(ruudut)[harvat], kv[harvat])
 
-    def tuulessa(self, suunta, voima=.5, puuska=.45, siemen=2):
-        """Tuuli tukkaan: suunta = mihin tuuli puhaltaa (x, y), voima painovoiman osina (.1 henkäys, .5 tuulinen, 1.5 myrsky; myös funktio sekunneista otoksen alusta). Kutsutaan ennen esitystä."""
+    def tuulessa(self, suunta, voima=.5, puuska=.45, siemen=2, ohenna=True):
+        """Tuuli tukkaan: suunta = mihin tuuli puhaltaa (x, y), voima painovoiman osina (.1 henkäys, .5 tuulinen, 1.5 myrsky; myös funktio sekunneista otoksen alusta). Kutsutaan ennen esitystä. ohenna=False: suortuvat pysyvät, vaikka tuuli on kova (tukka lentää kasvoista poispäin)."""
         d = np.array([suunta[0], suunta[1], 0.0]) / max(1e-9, math.hypot(suunta[0], suunta[1]))
         si = np.array([-d[1], d[0], .35])
         r = np.random.default_rng(siemen).uniform(0, 6.283, 6)
@@ -1628,7 +1628,7 @@ class Ihminen:
             sv = .6 * np.sin(3.3 * t + r[3]) + .4 * np.sin(7.3 * t + r[4])
             return (v * (1 + puuska * pu))[:, None] * d + (v * puuska * .55 * sv)[:, None] * si
         self.tuuli = f
-        if TARKKA and "edessa" in self.hius.data.attributes:                                  # paksu suortuva näyttäisi tikulta silmän päällä
+        if TARKKA and ohenna and "edessa" in self.hius.data.attributes:                                  # paksu suortuva näyttäisi tikulta silmän päällä
             at = self.hius.data.attributes
             e, x, k = (np.empty(len(self.hius.data.vertices), np.float32) for _ in range(3))
             for nimi, q in (("edessa", e), ("paksu", x), ("kimppu", k)):

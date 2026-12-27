@@ -54,6 +54,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | 4 | – | y12, y22b, v01b, p01 | itse löydetty: bussin vasemmat renkaat 3–4 cm ilmassa | tehty: kori kallistuu tien mukana |
 | 4b | 3:50 | y02 ja muut pysäkkikuvat | itse löydetty: merkin ja lampun juuren lumikasat 4 cm ilmassa | tehty: lasketaan maan pintaan (`Pysakki(maa=...)`) |
 | 5 | – | lähikuvat | itse löydetty: päälaen suortuvat risteilivät kuin tikut (vain 4K) | tehty: suortuvaksi vain hius, joka kulkee naapuriensa suuntaan |
+| 6 | 12:12 | k02 | itse löydetty: huudossa ihoa pilkisti kauluksen reunan yli, ja lentävä tukka näytti 4K:ssa huovalta | tehty: `kaula_kauluksen_alle`, ja tukka suortuvina ilman liike-epäterävyyttä kahdeksalla näytteellä |
 
 **Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä.
 

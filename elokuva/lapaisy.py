@@ -178,7 +178,10 @@ def pyora_maassa(o, p, ruudut):
     for i in ruudut:
         s.frame_set(int(o.ruudut[i]))
         for fn in o.paivitykset:
-            fn(o.t[i], i)
+            try:
+                fn(o.t[i], i)
+            except (KeyError, TypeError, AttributeError, IndexError):                         # NOPEA=1 ei rakenna metsää eikä lunta: niiden päivitys ohitetaan
+                pass
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         for osa, L in osat.items():
@@ -186,17 +189,21 @@ def pyora_maassa(o, p, ruudut):
             if not V:
                 continue
             V = np.concatenate(V)
-            c, tulos = V[V[:, 2].argmin()], None
-            z = float(c[2]) + .9
-            for _ in range(120):
-                ok, q, _n, _i, ob, _m = s.ray_cast(dg, (float(c[0]), float(c[1]), z), (0, 0, -1), distance=6)
-                if not ok:
-                    break
-                if ob.name.startswith(MAAT):
-                    tulos = float(c[2]) - q.z
-                    break
-                z = q.z - 7e-4
-            ulos.append((osa, i, tulos))
+            c, valit = V[V[:, 2].argmin()], []
+            for dx, dy in ((0, 0), (.035, 0), (-.035, 0), (0, .035), (0, -.035)):                  # keskeltä ja viereltä: aivan renkaan alla säde voi livahtaa renkaan ja tien välistä
+                z = float(c[2]) + .9
+                for _ in range(120):
+                    ok, q, _n, _i, ob, _m = s.ray_cast(dg, (float(c[0]) + dx, float(c[1]) + dy, z), (0, 0, -1), distance=6)
+                    if not ok:
+                        break
+                    if ob.name.startswith(MAAT):
+                        valit.append(float(c[2]) - q.z)
+                        break
+                    z = q.z - 7e-4
+            maa = getattr(getattr(o, "hanki", None), "maa", None)
+            if not valit and maa is not None:                                                  # lumi rakentuu vasta kuvassa: silloin verrataan maan korkeusfunktioon
+                valit.append(float(c[2]) - float(np.asarray(maa(float(c[0]), float(c[1])), float).ravel()[0]))
+            ulos.append((osa, i, min(valit) if valit else None))
     for q in piilossa:
         q.hide_viewport = True
     return ulos
