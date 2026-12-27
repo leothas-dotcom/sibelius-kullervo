@@ -1,0 +1,32 @@
+r"""Kuunteluopas tapahtumista: .venv\Scripts\python.exe osa2\musiikki\opas.py  (tapahtumat.json -> kuunteluopas.md). Korjaukset tehdään tapahtumat.json:iin ja alla oleviin teksteihin."""
+import json
+import re
+from pathlib import Path
+
+D = Path(__file__).resolve().parent; E = json.load(open(D / "tapahtumat.json", encoding="utf8"))["tapahtumat"]; aika = lambda t: f"{int(t) // 60}:{t % 60:04.1f}".replace(".", ",")
+JAKSOT = [
+    (0, 53.2, "Kehto 1", "Laulu lapselle, mutta sen sisällä on koko ajan pieni hankaus: G painaa Fis:ää vasten ja antaa sitten periksi. Pohja on Fis:n varassa, joten koti (H) ei ole vielä alla. Se tulee vasta 0:28, kun laulu on jo alkanut."),
+    (53.2, 76.4, "Loitsu 1", "Kaikki ahtautuu muutaman sävelen ympärille, basso askeltaa näppäillen. Kolme kertaa yksi korkea ääni syttyy yksin ja syöksyy alas."),
+    (76.4, 114, "Kehto 2", "Laulu palaa oktaavia korkeammalta ja loistaa. Sitten kaikki riisutaan: 1:28 jäljellä on kaksi ääntä tyhjän päällä."),
+    (114, 152.6, "Loitsu 2", "Sama junnaava sävelmä matalana ja tummana. 2:11 lattia pettää kesken kasvun. Lopussa neljä juoksua kiipeää, viimeinen ei enää palaa alas."),
+    (152.6, 252, "Kehto 3, tyhjyys ja kaksi sointua", "Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 jakson kovimpana hetkenä. Sitten yli minuutti lähes tyhjää: kiertävä sävelmä, joka katkeaa kesken, ja kaksi yksinäistä sointua, joiden välissä ei ole mitään."),
+    (252, 334.5, "Paimen 1", "Räjähdys tyhjästä uuteen sävellajiin ja nopeampaan tahtiin. Riemu huipentuu 4:59. Sitten orkesteri riisutaan soitin kerrallaan, kunnes ilmaan jää yksi ratkaisematon sointu."),
+    (334.5, 440, "Kehto 4", "Koko orkesteri lyö. Fis lukittuu pohjaksi 50 sekunniksi, ja iskut kovenevat porras kerrallaan. Iskujen keskellä 6:35 on yllättäen neljän pitkän äänen laulu. Viimeisen iskun sisältä jää yksi korkea A, joka laskeutuu osan hiljaisimpaan kohtaan."),
+    (440, 491.5, "Loitsu 3", "Kysymys ja vastaus, alla levoton vesi. Huippusävel nousee joka lauseessa: E, Fis, Gis."),
+    (491.5, 527.5, "Kehto 5", "Laulu hyökynä. Iskut katkaisevat sen, vasket vaihtavat soinnun, ja 8:44 koko orkesteri putoaa pois."),
+    (527.5, 614, "Paimen 2", "Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe matalampana ja tummempana. 9:44 torvikutsu, jonka toinen kerta on väärässä sävellajissa. Seitsemän sekunnin trilli jää ilman pohjaa."),
+    (614, 702.5, "Loitsu 4 ja lasku", "Minuutin nousu kolmella portaalla: Fis, G, A. 11:13 se katkaistaan kesken lauseen, on täysi hiljaisuus, ja jatkuu kuin mitään ei olisi tapahtunut. Sitten basso laskee portaittain H–G–E–D–C, ja loitsu kutistuu yhteen ainoaan säveleen."),
+    (702.5, 723.3, "Kaksi purkausta", "Osan kovimmat hetket, kumpikin tyhjästä. Kummankin perään jää hiljainen sointu kuin toisesta maailmasta."),
+    (723.3, 842.5, "Kehto 6", "Alku palaa samoilla sävelillä, mutta vastauksen paikalla keinuu vain basso. Pitkä Fis, jonka varassa koko osa on odottanut, purkautuu H:lle vasta 13:30. Viisi sointua hengittää, eikä yhdessäkään ole aksenttia."),
+]
+tx = lambda s: re.sub(r"(?<![\d:,.])([1-8]?\d{2}(?:\.\d+)?)(?=:n|:stä|:ää|:tä|:een|:llä|:lla| palaa| toist| uudest|$|[ ,;.)])(?! ?(?:Hz|hert|desib|dB|s\b|sek|%|millis))", lambda m: aika(float(m[1])) if 60 <= float(m[1]) < 842.5 and "." in m[1] else m[1], s)
+o = ["# II osa, Kullervon nuoruus: kuunteluopas", "", "Berglund / Bournemouth 1970, 14:02. **Kolmas versio 27.12.2026:** koko levytys kuunneltu 10 sekunnin paloina äänestä mitattujen kuvien avulla (`kuuntele.py`), " + f"{len(E)} tapahtumaa. Partituuria ei ole käytetty. Tämä sivu on generoitu (`opas.py`); täydellinen luettelo yksityiskohtineen on `tapahtumat.json`, toistuvat teemat `teemat.json`.", "",
+     "**Merkit:** **lihavoitu** = jokainen salissa huomaa · tavallinen = muusikko huomaa · (?) = epävarma tai todennäköinen. Soittimet ovat arvioita, koska kone erottaa puhaltimet heikosti. Levyn noin 50 hertsin hurina (G1) kuuluu läpi koko osan eikä ole soittoa.", "",
+     "## Mitä koko osassa tapahtuu", "1. **Kehtolaulussa on alusta asti pieni hankaus:** G Fis:ää vasten. Sama G on purkausten sisällä 11:43 ja viimeisissä huokauksissa 13:25. Osan kovin ja hiljaisin hetki on tehty samasta aineesta.", "2. **Koko osa odottaa kotia.** Matala Fis on pohjana kolmanneksen ajasta, ja se purkautuu H:lle kunnolla vasta aivan lopussa, 13:30.", "3. **Hiljaisin ele kasvaa kovimmaksi:** laskeva lause 0:08,5 kuiskataan ja 2:49 se on täysi orkesteri.", "4. **Luonto alkaa väkivallan kaiusta:** molemmat paimenet syttyvät siitä, mihin edellinen jäi.", "5. **Asiat jäävät kesken:** kiertävä sävelmä 3:46, nousu 11:13, viimeinen kierros 13:27. Vastaukset hiipuvat, ja lopussa niitä ei enää kuulu selvästi.", "6. **Mikään ei palaa samana.** Laulu on tumma (0:26), loistava (1:16), hyökyvä (2:33 ja 8:11) ja lopuksi hauras (12:29).", ""]
+for a, b, n, t in JAKSOT:
+    R = [e for e in E if a - .05 <= e["t"] < b - .05]; o += [f"## {aika(a)[:-2]}–{aika(b)[:-2]} {n}", t, "", f"*{len(R)} tapahtumaa, tässä {sum(e['paino'] >= 2 for e in R)}.*", ""]
+    for e in R:
+        if e["paino"] < 2: continue
+        m = tx(e["mita"].strip()); so = (e.get("soitin") or "").strip(); su = tx((e.get("suhde") or "").strip()); o.append(f"- {aika(e['t'])} " + (f"**{m}**" if e["paino"] == 3 else m) + (f" *{so}*" if so else "") + (f" · {su}" if su else "") + ("" if e["varmuus"] == "varma" else " (?)"))
+    o.append("")
+open(D / "kuunteluopas.md", "w", encoding="utf8", newline="\n").write("\n".join(o)); print(len(o), "riviä", sum(len(x) for x in o) // 1000, "kt")

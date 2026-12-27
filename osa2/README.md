@@ -8,6 +8,7 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Toistuvat teemat, soittajat ja ajat (20 teemaa; toinen tarkistus kesken) | `musiikki/teemat.json` |
 | **Tyylikoe:** `ranta.py` paikka, `hahmot.py` poika ja joutsenet, `kuvaa.py` renderöi ruudut ja ohjeet, `maalari.py` maalaa ne vedoiksi ja ääriviivoiksi | `koe/` |
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
+| **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
 | Ehdotus: ajatus, tyyli, kohtaukset, työtapa, riskit | `EHDOTUS.md` |
 | Sibelius, vuoden 1892 arvostelut, tutkijat (osan kulku luvussa 1 on vanhentunut) | `tutkimus/musiikki_ja_aikalaiset.md` |
@@ -48,7 +49,7 @@ BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 
 **Heitto:** `bash osa2/kohtaus1/aja_heitto.sh` (paita, ruudut, maalaus; ajoitus `heittoaika.py`, noin 6 min). Kiveä ei näytetä kädessä.
 
-**Seuraavaksi:** Nikon sana kohtauksesta 1, sitten se karkeana äänen kanssa. Tarkista valmiista videosta, että joka viisikko, vastaus ja tuulen aalto näkyy. Sen jälkeen kohtaus 2 (loitsu, 0:53).
+**Seuraavaksi:** Nikon ajatukset teemasta ja kaaresta (`EHDOTUS.md`, luvut 2 ja 4). Sitten: vasikan liikkeen koe, ilon ilme paremmasta filmikohdasta (hämmästys ja suru toimivat, `kohtaus1/ilmeet.py`), kohtaus 1 karkeana.
 
 **Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
 

@@ -13,7 +13,7 @@ import liike as M
 import poika as PO
 
 C, NIMI = H.C, "poika8"
-K.MUODOT[NIMI] = {"caucasian-male-child": .95, "caucasian-male-young": .05, "universal-male-child-averagemuscle-minweight": .85, "universal-male-child-averagemuscle-averageweight": .10, "universal-male-young-averagemuscle-minweight": .05}
+import poika8_muoto                                                                  # noqa: E402,F401
 LAHJE, HELMA, HIHA = .235, .15, .62                                                       # lahkeen suu (osuus pituudesta), paidan lisäpituus (m), hihan pituus (osuus käsivarresta)
 H.ASUT[NIMI] = dict(H.ASUT["lapsi"], reppu=0, lahje=-9, vaatteet=[("housut", H.VAATE / "pants01_cc0/clothes/toigo_wool_pants", "Pants_wool.png", None, {}), ("paita", H.VAATE / "shirts02_ccby/clothes/elvs_male_boho_top1", "bohotop1.png", None, {})])
 
@@ -106,6 +106,11 @@ class Poika8(H.Ihminen):
 
     def _muoto(self):
         s2 = self.paita.modifiers["Pehmennys"]; s2.show_viewport = False; ev = self.paita.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); mw = np.array(ev.matrix_world); ev.to_mesh_clear(); return co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+
+    def jaadyta_paita(self, f):
+        """Laskettu muoto talteen ja paita paikalleen: sama laskos joka katselukerralla ilman uutta laskua."""
+        if not f.exists(): f.parent.mkdir(parents=True, exist_ok=True); np.save(f, self._muoto().astype(np.float32))
+        self.liikkuva_paita(np.load(f)[None])
 
     def liikkuva_paita(self, muodot):
         """Kankaan muoto joka ruudulta: aseta_paita(i) vaihtaa sen."""

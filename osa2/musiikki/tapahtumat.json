@@ -1,0 +1,6441 @@
+{
+"huom": "Tarkka kuuntelu 27.12.2026 äänestä (Berglund 1970), viisi kuuntelijaa, 10 s:n palat; partituuria ei käytetty. t = sekunti, paino 3 = jokainen huomaa, 2 = muusikko huomaa, 1 = yksityiskohta.",
+"tapahtumat": [
+{
+"t": 0,
+"loppu": 2.4,
+"mita": "Hiljaisuus, vain nauhan kohina ja tasainen hurina noin G1:n korkeudella (-64...-61 dB).",
+"laji": "tauko",
+"soitin": "ei kukaan",
+"paino": 2,
+"suhde": "Sama hurina kulkee ohuena viivana koko jakson pohjalla, se ei ole soittoa",
+"varmuus": "varma"
+},
+{
+"t": 2.5,
+"loppu": 3,
+"mita": "Osa alkaa ilman iskua: sointu turpoaa puolessa sekunnissa kohinasta noin -34 dB:iin.",
+"laji": "aluke",
+"soitin": "jouset, matalat ja keskiäänet",
+"paino": 3,
+"suhde": "Kaikki kehdon äänet ovat heti läsnä",
+"varmuus": "varma"
+},
+{
+"t": 2.6,
+"loppu": 26,
+"mita": "Pohjana soi avoin kvartti Fis2–H2: Fis alimpana, H sen päällä, joten h-sointu ei seiso omalla pohjallaan.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Pysyy yli 20 s ja väistyy vain kerran, 0:20,7",
+"varmuus": "varma"
+},
+{
+"t": 2.6,
+"loppu": 3.6,
+"mita": "Pitkä avausääni on hankaava: G ja Fis soivat vieretysten (G4/Fis4), alla Cis4 ja H3.",
+"laji": "sointu",
+"soitin": "viulut ja altot",
+"paino": 2,
+"suhde": "Dissonanssi purkautuu vasta viiden lyhyen kohdalla",
+"varmuus": "todennäköinen"
+},
+{
+"t": 3.7,
+"loppu": 4.5,
+"mita": "Lyhyiden toistojen alla G väistyy ja Dis4 kirkastaa soinnun H-duuriksi, voima laskee noin 5 dB.",
+"laji": "sointu",
+"soitin": "viulut ja altot",
+"paino": 2,
+"suhde": "Purkaa edellisen hankauksen: toistot ovat rauha, eivät jännite",
+"varmuus": "todennäköinen"
+},
+{
+"t": 4.6,
+"loppu": 5.5,
+"mita": "Yläjouset vaikenevat, ja pehmeä matala H–Fis (H3, Fis3, H2, Fis2) paisuu yksin -44:stä -32 dB:iin.",
+"laji": "voima",
+"soitin": "sellot ja bassot, ehkä torvi ?",
+"paino": 2,
+"suhde": "Tahdin loppupuolen keinahdus on kovempi kuin itse teema",
+"varmuus": "varma"
+},
+{
+"t": 4.7,
+"loppu": 5.4,
+"mita": "Väri tummuu äkisti: kirkkaus putoaa noin tuhannesta 540 hertsiin.",
+"laji": "vari",
+"soitin": "matalat",
+"paino": 1,
+"suhde": "Sama tummuminen toistuu 0:08 ja 0:16,5",
+"varmuus": "varma"
+},
+{
+"t": 5.6,
+"loppu": 7.4,
+"mita": "Avaustahti toistuu samoilla sävelillä: hankaava G/Fis, sitten Dis4 ja toistuvat sykäykset.",
+"laji": "melodia",
+"soitin": "viulut ja altot",
+"paino": 2,
+"suhde": "Toisto, alun -35 dB mutta alukkeet erottuvat selvemmin",
+"varmuus": "varma"
+},
+{
+"t": 7.6,
+"loppu": 8.5,
+"mita": "Matala H–Fis keinahtaa taas esiin -45:stä -34 dB:iin yläjousten vaietessa.",
+"laji": "voima",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Pari kohdalle 0:04,6",
+"varmuus": "varma"
+},
+{
+"t": 8.5,
+"loppu": 11.5,
+"mita": "Laskeva lause Gis4–E4–D4: Gis noin sekunnin, E lyhyt, D jää pitkäksi.",
+"laji": "melodia",
+"soitin": "keskiäänet, torvi tai altto ?",
+"paino": 3,
+"suhde": "Ensimmäinen laulava ele kahden paikallaan pysyvän tahdin jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 10.5,
+"loppu": 11.5,
+"mita": "D4:n alle liittyy A3: sointu kääntyy D-duurin väriin, vaikka bassossa soi yhä Fis ja H.",
+"laji": "sointu",
+"soitin": "altot tai toiset viulut ?",
+"paino": 2,
+"suhde": "Gis:n tilalla A, valo vaihtuu kesken lauseen",
+"varmuus": "varma"
+},
+{
+"t": 11.6,
+"loppu": 12.4,
+"mita": "Ylhäällä H4 ja sen alla E4 ja G4: lyhyt e-molli-varjo.",
+"laji": "sointu",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Vastaus ei jäänytkään D:hen vaan jatkuu",
+"varmuus": "varma"
+},
+{
+"t": 12.4,
+"loppu": 14.3,
+"mita": "E ja G liukuvat Dis4:ksi ja Fis4:ksi, ja sointu asettuu H-duuriin.",
+"laji": "sointu",
+"soitin": "viulut ja altot",
+"paino": 2,
+"suhde": "Purkaus kotiin ennen kertausta",
+"varmuus": "varma"
+},
+{
+"t": 13.4,
+"loppu": 14.2,
+"mita": "Pitkä sointu työntyy vielä kerran esiin noin -40:stä -32 dB:iin ja vaimenee.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Hengenveto ennen toista kierrosta",
+"varmuus": "varma"
+},
+{
+"t": 14.4,
+"loppu": 16.3,
+"mita": "Avaus palaa: G4 hankaa Fis:ää vasten voimakkaammin kuin ensi kerralla, huippu -31,5 dB, sitten Dis4 ja sykäykset.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Kertaus, G selvemmin päällä",
+"varmuus": "varma"
+},
+{
+"t": 16.4,
+"loppu": 17.4,
+"mita": "Matala vastaus on nyt eri värinen: A3 ja Cis4 Fis:n päällä, fis-molli H:n sijaan.",
+"laji": "sointu",
+"soitin": "keskiäänet ja matalat, torvi ?",
+"paino": 2,
+"suhde": "Samassa paikassa 0:04,6 oli pelkkä H ja Fis: ensimmäinen todellinen muutos",
+"varmuus": "varma"
+},
+{
+"t": 17.5,
+"loppu": 19.3,
+"mita": "G4 neljännen kerran, sen perässä Dis4 ja sykäykset, voima laskee -33:sta -41 dB:iin.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 1,
+"suhde": "Väsyneempi kuin edellinen",
+"varmuus": "varma"
+},
+{
+"t": 19.4,
+"loppu": 20.3,
+"mita": "Fis-mollin A3–Cis4 palaa vastauksena ja johtaa eteenpäin.",
+"laji": "sointu",
+"soitin": "keskiäänet ja matalat",
+"paino": 1,
+"suhde": "Toisto kohdasta 0:16,4",
+"varmuus": "varma"
+},
+{
+"t": 20.5,
+"loppu": 23.3,
+"mita": "Laskeva lause toisen kerran: Gis4–E4 ja pitkä D4, nyt alla kirkas E3.",
+"laji": "melodia",
+"soitin": "keskiäänet",
+"paino": 3,
+"suhde": "Voimakkaampi kuin 0:08,5 (-31 vastaan -36 dB)",
+"varmuus": "varma"
+},
+{
+"t": 20.7,
+"loppu": 21.7,
+"mita": "Basso irtoaa ensimmäisen kerran paikaltaan: Fis2–E2–Gis2–Fis2.",
+"laji": "basso",
+"soitin": "sellot",
+"paino": 2,
+"suhde": "Pohjan liikahdus muuttaa saman lauseen E-duuriksi; ensi kerralla basso pysyi paikallaan",
+"varmuus": "varma"
+},
+{
+"t": 22.4,
+"loppu": 23.2,
+"mita": "D4 ja A3 paisuvat lyhyesti -37:stä -31 dB:iin.",
+"laji": "voima",
+"soitin": "keskiäänet",
+"paino": 1,
+"suhde": "D-duuriväri kuten 0:10,5",
+"varmuus": "varma"
+},
+{
+"t": 23.4,
+"loppu": 25,
+"mita": "H4–E4, sitten G4 hiertyy Fis4:ään ja Dis4 palaa: sama kadenssi kuin ensi kierroksella.",
+"laji": "sointu",
+"soitin": "viulut ja altot",
+"paino": 1,
+"suhde": "Toisto kohdasta 0:11,6",
+"varmuus": "varma"
+},
+{
+"t": 25.3,
+"loppu": 26.3,
+"mita": "Kaikki kasvaa kymmenen desibeliä sekunnissa, basson päälle nousee Cis3 ja ylhäällä sisään tulee rosoista kohinaa.",
+"laji": "voima",
+"soitin": "koko jousisto",
+"paino": 3,
+"suhde": "Ensimmäinen crescendo; 25 sekunnin rauha loppuu",
+"varmuus": "varma"
+},
+{
+"t": 26.2,
+"loppu": 26.9,
+"mita": "Matala ryöppy syöksyy ylöspäin Fis2:sta noin D4:ään taitteen yli.",
+"laji": "kuvio",
+"soitin": "sellot ja altot",
+"paino": 2,
+"suhde": "Myöhempien basson ryöppyjen ensimmäinen esiaste",
+"varmuus": "todennäköinen"
+},
+{
+"t": 26.4,
+"loppu": 29.4,
+"mita": "Laulu aukeaa: pitkä H4, josta A:n kautta G4 ja lopulta Fis4.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Ensimmäinen oikea laulu; edelliset lauseet olivat vain kolmen sävelen eleitä",
+"varmuus": "varma"
+},
+{
+"t": 26.5,
+"loppu": 38,
+"mita": "Laulun alla koko kenttä A3:sta ylös rakeistuu tiheäksi, tremolon näköiseksi värinäksi.",
+"laji": "vari",
+"soitin": "toiset viulut ja altot",
+"paino": 2,
+"suhde": "Uusi pinta: alun soinnut olivat sileitä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 27.4,
+"loppu": 28.2,
+"mita": "Matala rekisteri tyhjenee: laulun alle jää vain H2 ja värinä.",
+"laji": "basso",
+"soitin": "matalat jouset",
+"paino": 1,
+"suhde": "Raivaa tilan bassolle",
+"varmuus": "varma"
+},
+{
+"t": 28.2,
+"loppu": 29.9,
+"mita": "Syvä H1 tulee sisään ryöpyn kanssa: nyt vasta h-molli seisoo omalla pohjallaan.",
+"laji": "basso",
+"soitin": "kontrabassot",
+"paino": 3,
+"suhde": "Alun 26 s olivat Fis:n varassa",
+"varmuus": "varma"
+},
+{
+"t": 29.5,
+"loppu": 32.4,
+"mita": "Laulu hyppää takaisin H4:ään ja laskee nyt syvemmälle: Fis4, E4.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Sama lähtö, pitempi lasku",
+"varmuus": "varma"
+},
+{
+"t": 31.3,
+"loppu": 32.5,
+"mita": "H1 paisuu basson pohjalta toisen kerran.",
+"laji": "basso",
+"soitin": "kontrabassot",
+"paino": 1,
+"suhde": "Toistuu noin kolmen sekunnin välein: 0:28,3, 0:31,3, 0:34,1, 0:37,1",
+"varmuus": "varma"
+},
+{
+"t": 32.4,
+"loppu": 34.6,
+"mita": "Laulu käy G4:ssä ja putoaa kvartin D4:ään, jonka vieressä soi E4.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Uusi yritys ylös jää matalammaksi kuin H",
+"varmuus": "varma"
+},
+{
+"t": 33.2,
+"loppu": 35.2,
+"mita": "E3 ja G3 nousevat sisä-ääneen: tenorirekisteri täyttyy ja sointi lämpenee.",
+"laji": "vari",
+"soitin": "altot ja sellot",
+"paino": 1,
+"suhde": "Aiemmin tällä korkeudella oli aukko",
+"varmuus": "varma"
+},
+{
+"t": 34.1,
+"loppu": 34.6,
+"mita": "Laskun keskellä vielä yksi aalto: voima -36:sta -29 dB:iin.",
+"laji": "voima",
+"soitin": "jouset ja basso H1",
+"paino": 2,
+"suhde": "Laulun viimeinen nousu ennen hiipumista",
+"varmuus": "varma"
+},
+{
+"t": 34.6,
+"loppu": 38,
+"mita": "Melodia jää junnaamaan Cis4:ään, kurottaa kerran G4:ään (0:35,4) ja vajoaa takaisin Cis:ään.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Tritonus G–Cis jää auki",
+"varmuus": "varma"
+},
+{
+"t": 35.5,
+"loppu": 38.2,
+"mita": "Sammuminen: -32:sta -42 dB:iin lähes kolmessa sekunnissa, yläsävelet katoavat ensin.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Paluu alun hiljaisuuteen",
+"varmuus": "varma"
+},
+{
+"t": 38.1,
+"loppu": 40,
+"mita": "Basso vaihtuu H1:stä takaisin Fis2:een, ja sen päälle palaa avauksen G/Fis-hankaus.",
+"laji": "taite",
+"soitin": "matalat, viulut",
+"paino": 2,
+"suhde": "Alku palaa kuin laulua ei olisi ollut",
+"varmuus": "varma"
+},
+{
+"t": 40.1,
+"loppu": 41.1,
+"mita": "Vastaus A3–Cis4 paisuu -40:stä -33 dB:iin.",
+"laji": "sointu",
+"soitin": "keskiäänet, torvi ?",
+"paino": 1,
+"suhde": "Fis-molliversio (0:16,4), alkuperäinen H-versio ei palaa",
+"varmuus": "varma"
+},
+{
+"t": 41.2,
+"loppu": 43.1,
+"mita": "Avaustahti vielä kerran: G4 ja Fis4, sitten Dis4, hiljentyen -32:sta -39 dB:iin.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 1,
+"suhde": "Kuudes kerta",
+"varmuus": "varma"
+},
+{
+"t": 44.2,
+"loppu": 47.2,
+"mita": "Laskeva lause Gis4–(Fis)–D4 kirkkaan E3:n päällä, D4 venyy tahdin loppuun.",
+"laji": "melodia",
+"soitin": "keskiäänet",
+"paino": 2,
+"suhde": "Kolmas kerta; bassokin tekee saman E2–G2–Fis2-koukun kuin 0:20,7",
+"varmuus": "varma"
+},
+{
+"t": 47.3,
+"loppu": 49.2,
+"mita": "Lause ei palaa kotiin vaan jää dominanttiin: E4 ja Ais4 Fis:n päällä, ylä-ääni valahtaa Cis4:ään.",
+"laji": "sointu",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Aiemmin tässä tuli H-duurin purkaus (0:12,4, 0:24,5); nyt se jää puuttumaan",
+"varmuus": "varma"
+},
+{
+"t": 48.2,
+"loppu": 49,
+"mita": "Cis:n päällä sykkii viisi heikkoa pistettä samalla korkeudella: 48,24, 48,44, 48,59, 48,76, 48,90.",
+"laji": "rytmi",
+"soitin": "viulut tai torvi ?",
+"paino": 2,
+"suhde": "Piilossa oleva viisikko, jota teemaluettelossa ei ole; väli 0,16 s",
+"varmuus": "todennäköinen"
+},
+{
+"t": 49,
+"loppu": 49.5,
+"mita": "Lyhyt vajoama -42 dB:iin, vain Fis2 ja Cis4 kantavat.",
+"laji": "tauko",
+"soitin": "matalat",
+"paino": 1,
+"suhde": "Kehto hajoaa",
+"varmuus": "varma"
+},
+{
+"t": 50.6,
+"loppu": 51.4,
+"mita": "Basso putoaa Cis2:een H:n ja Fis:n alle.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Uusi pohja, joka ei kuulu kumpaankaan sointuun",
+"varmuus": "varma"
+},
+{
+"t": 51.3,
+"loppu": 52.3,
+"mita": "Basso ja tenori liukuvat F:ään (F2, F3), H:t jäävät päälle: paljas tritonus F–H.",
+"laji": "sointu",
+"soitin": "matalat jouset",
+"paino": 3,
+"suhde": "Jakson oudoin sointu; se ei purkaudu, vaan vie uuteen sävellajiin",
+"varmuus": "varma"
+},
+{
+"t": 51.8,
+"loppu": 53.4,
+"mita": "Putoaminen -36:sta -47 dB:iin; lopuksi jää vain H2–Ais2 häilymään ja H4 ohuena ylhäällä.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Hiljaisin kohta alun jälkeen, saumakohta",
+"varmuus": "varma"
+},
+{
+"t": 53.2,
+"loppu": 56.3,
+"mita": "Uusi kudos: basso näppäilee vuorotellen A2:ta ja E3:a tasaisina iskuina, noin 0,45 s välein.",
+"laji": "rytmi",
+"soitin": "sellot ja bassot, näppäily",
+"paino": 3,
+"suhde": "Kestävä bassopohja vaihtuu askelluksi; a-molli h-mollin tilalle",
+"varmuus": "varma"
+},
+{
+"t": 53.4,
+"loppu": 56.5,
+"mita": "Junnaava sävelmä H–C–C–C–A, sitten nopeammin H–G ja pitkä A, oktaaveissa.",
+"laji": "melodia",
+"soitin": "viulut kahdessa oktaavissa (C4 ja C5)",
+"paino": 3,
+"suhde": "Kaikki mahtuu pienen terssin ympärille, laulun leveän kaaren vastakohta",
+"varmuus": "varma"
+},
+{
+"t": 56.2,
+"loppu": 59.2,
+"mita": "Basso siirtyy D2:een kolmeksi raskaaksi keinahdukseksi (56,3, 57,3, 58,3), välissä F3:n näppäyksiä.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Säestyksen toinen puolisko: a-mollista d-molliin",
+"varmuus": "varma"
+},
+{
+"t": 57.3,
+"loppu": 58.5,
+"mita": "Yksi kirkas C6 syttyy tyhjään yläilmaan, puolitoista oktaavia muun yläpuolelle.",
+"laji": "aluke",
+"soitin": "ensiviulut",
+"paino": 3,
+"suhde": "Kirkkaus hyppää noin 1000:sta 3040 hertsiin",
+"varmuus": "varma"
+},
+{
+"t": 57.4,
+"loppu": 58.5,
+"mita": "C6 tekee D–F–A:sta septimisoinnun, ylin ääni ei kuulu perussointuun.",
+"laji": "sointu",
+"soitin": "viulu yllä, basso D",
+"paino": 1,
+"suhde": "Jännite ei purkaudu, ääni putoaa pois",
+"varmuus": "todennäköinen"
+},
+{
+"t": 58.5,
+"loppu": 59.2,
+"mita": "Huuto ryöppyää alas C6:sta noin D4:ään 0,7 sekunnissa.",
+"laji": "kuvio",
+"soitin": "ensiviulut",
+"paino": 3,
+"suhde": "Laskeutuu suoraan sävelmän seuraavaan alkuun",
+"varmuus": "varma"
+},
+{
+"t": 59.3,
+"loppu": 62.2,
+"mita": "Sama sävelmä uudestaan H–C–C–C–A–H–G–A, nyt noin 5 dB voimakkaampana.",
+"laji": "melodia",
+"soitin": "viulut oktaaveissa",
+"paino": 2,
+"suhde": "Kerrattu lähes muuttumatta",
+"varmuus": "varma"
+},
+{
+"t": 62,
+"loppu": 64.7,
+"mita": "D2 tulee taas basson alle, sen yllä syncopoivat F3-näppäykset.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Sama vastakeinahdus kuin 0:56,3",
+"varmuus": "varma"
+},
+{
+"t": 62.8,
+"loppu": 64.3,
+"mita": "Toinen huuto nousee nyt portaittain H5:n kautta C6:een ja soi pitempään.",
+"laji": "melodia",
+"soitin": "ensiviulut",
+"paino": 3,
+"suhde": "Ensimmäinen syttyi suoraan C:hen; tämä kurottaa",
+"varmuus": "varma"
+},
+{
+"t": 64.3,
+"loppu": 64.9,
+"mita": "Toinen syöksy alas C6:sta D4:ään, voima samalla -45 dB:iin.",
+"laji": "kuvio",
+"soitin": "ensiviulut",
+"paino": 2,
+"suhde": "Terävämpi alku kuin ensimmäisellä (kohdan voimakkain aluke 64,40)",
+"varmuus": "varma"
+},
+{
+"t": 65,
+"loppu": 68,
+"mita": "Sävelmä siirtyy askeleen ylös: C–D–D–D–H, sitten C ja pitkä A.",
+"laji": "melodia",
+"soitin": "viulut, alempi oktaavi D4 nyt johdossa",
+"paino": 2,
+"suhde": "Kolmas kerta, ahtaus alkaa paineistua",
+"varmuus": "varma"
+},
+{
+"t": 65,
+"loppu": 67.5,
+"mita": "Basso samenee: E2, G2 ja D3 soivat yhdessä A:n vieressä.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Selvä näppäily A–E katoaa sumuun",
+"varmuus": "varma"
+},
+{
+"t": 68.8,
+"loppu": 70.6,
+"mita": "Kolmas C6-huuto ja syöksy, joka häviää jo H4:n paikkeilla tyhjään (-44 dB).",
+"laji": "melodia",
+"soitin": "ensiviulut",
+"paino": 2,
+"suhde": "Heikompi; tämän jälkeen huutoa ei enää tule",
+"varmuus": "varma"
+},
+{
+"t": 70.5,
+"loppu": 73,
+"mita": "Sävelmästä irtoaa kaksi säveltä, ja ne heiluvat edestakaisin: D–E–D–E–D.",
+"laji": "kuvio",
+"soitin": "keskirekisteri, viulut soinnun G-kielellä ?",
+"paino": 2,
+"suhde": "Aihe pilkkoutuu, lauseet katkeavat kesken",
+"varmuus": "varma"
+},
+{
+"t": 71,
+"loppu": 72,
+"mita": "Kolme työntöä peräkkäin, joka kerta kovempi: 71,1, 71,5, 71,9 (-30, -28,5, -27,5 dB).",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 3,
+"suhde": "16 dB:n nousu edellisestä pohjasta",
+"varmuus": "varma"
+},
+{
+"t": 71,
+"loppu": 75,
+"mita": "Basso jauhaa E2:ta noin yhden sekunnin välein, D ja G hankaavat sen päällä.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Odottava pohja: vie kohti H:ta",
+"varmuus": "varma"
+},
+{
+"t": 73,
+"loppu": 75.9,
+"mita": "Sama heiluminen kerrataan: C4–G4, E4–D4, C4–G4 ja nyt A4.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Toinen kerta pääsee sävelen pitemmälle",
+"varmuus": "varma"
+},
+{
+"t": 74.3,
+"loppu": 74.9,
+"mita": "Kaksi viimeistä työntöä (74,35 ja 74,8, huippu -28 dB), sitten pohja katoaa.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Kohdan 1:11 kaiku",
+"varmuus": "varma"
+},
+{
+"t": 75.3,
+"loppu": 76.4,
+"mita": "Basso astuu Fis2:een ja lakkaa; viulut kiipeävät yksin A4–C5–E5–A5, käyden C6:ssa.",
+"laji": "kuvio",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Tilan avaaminen laulun paluulle; kirkkaus kaksinkertaistuu",
+"varmuus": "varma"
+},
+{
+"t": 76.4,
+"loppu": 79.3,
+"mita": "Laulu palaa oktaavia korkeammalta: H5, sitten G5 ja Fis5.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Kohdan 0:26,4 laulu, nyt loistava eikä tumma",
+"varmuus": "varma"
+},
+{
+"t": 76.4,
+"loppu": 78.2,
+"mita": "Kahden sekunnin ajan alla on vain yksi ohut H2, sen alla tyhjää.",
+"laji": "vari",
+"soitin": "sello",
+"paino": 2,
+"suhde": "Äärimmäinen väli laulun ja pohjan välillä",
+"varmuus": "varma"
+},
+{
+"t": 78.2,
+"loppu": 79.4,
+"mita": "Basson syvyyksistä nousee ryöppy C2:sta H2:een ja ylös G3:een.",
+"laji": "kuvio",
+"soitin": "sellot ja bassot",
+"paino": 3,
+"suhde": "Täyttää äskeisen tyhjyyden; samalla basso saa oman äänensä",
+"varmuus": "varma"
+},
+{
+"t": 79.4,
+"loppu": 82.3,
+"mita": "Laulun toinen säe H5–Fis5–E5, sisä-ääni kulkee alla Cis4–G3.",
+"laji": "melodia",
+"soitin": "viulut, altto alla",
+"paino": 2,
+"suhde": "Sama lasku kuin 0:29,5",
+"varmuus": "varma"
+},
+{
+"t": 81.2,
+"loppu": 82.5,
+"mita": "Toinen ryöppy H1:stä ylös, päättyy kirkkaaseen A2:een.",
+"laji": "kuvio",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Tulee laulun sävelten väliin kuin vastaus",
+"varmuus": "varma"
+},
+{
+"t": 82.3,
+"loppu": 85.2,
+"mita": "Laulu G5–D5–Cis5.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Vastaa kohtaa 0:32,4",
+"varmuus": "varma"
+},
+{
+"t": 82.4,
+"loppu": 84.2,
+"mita": "Väliääni nousee laulua vastaan: A3–H3 kohti D4–E4-paria.",
+"laji": "melodia",
+"soitin": "altot tai toiset viulut",
+"paino": 1,
+"suhde": "Vastaliike, jota ensimmäisessä laulussa ei erottunut",
+"varmuus": "todennäköinen"
+},
+{
+"t": 84.2,
+"loppu": 85.6,
+"mita": "Kolmas ryöppy C2:sta E3:een ja A2:een, voimahuippu -30 dB.",
+"laji": "kuvio",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Kolmen sekunnin väli pysyy",
+"varmuus": "varma"
+},
+{
+"t": 85.3,
+"loppu": 88.2,
+"mita": "Viimeinen kurotus G5, sitten pitkä Cis5 (ja Cis4) Fis:n päällä, joka sammuu.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Sama avoin tritonus kuin 0:35,4",
+"varmuus": "varma"
+},
+{
+"t": 87.1,
+"loppu": 88.4,
+"mita": "Neljäs ryöppy jää kesken: Cis2 humahtaa ja vaipuu, voima -45 dB:iin.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Muut nousivat, tämä ei pääse enää ylös",
+"varmuus": "varma"
+},
+{
+"t": 88.4,
+"loppu": 90,
+"mita": "Jää kaksi ääntä, Fis4 ja A4, tyhjän päällä; sitten toistot Fis:llä, lähes 15 dB hiljempaa.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Avaustahti riisuttuna: ei bassoa, ei hankaavaa G:tä",
+"varmuus": "varma"
+},
+{
+"t": 90.1,
+"loppu": 91,
+"mita": "Kaksi näppäystä vastaa: H2 (90,1) ja kvinttiä kvarttia alempana Fis2 (90,5).",
+"laji": "rytmi",
+"soitin": "sellot ja bassot, näppäily",
+"paino": 2,
+"suhde": "Alun kestävä vastaus on kutistunut kahteen näppäykseen",
+"varmuus": "varma"
+},
+{
+"t": 91.2,
+"loppu": 92.1,
+"mita": "Fis4–A4 uudestaan, paisuu -35 dB:iin ja sammuu -52 dB:iin alle sekunnissa.",
+"laji": "voima",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Toisto, jyrkempi hiipuminen",
+"varmuus": "varma"
+},
+{
+"t": 92.3,
+"loppu": 93,
+"mita": "Toistot alkavat terävällä yhteisalukkeella lähes hiljaisuudesta, ylä-ääni vaihtuu A:sta H:ksi.",
+"laji": "rytmi",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Pätkän terävin aluke, vaikka voimaa on tuskin -45 dB",
+"varmuus": "varma"
+},
+{
+"t": 93.1,
+"loppu": 94.1,
+"mita": "Näppäykset H2–H3 ja Fis2, sitten tyhjää noin puoli sekuntia (-52 dB).",
+"laji": "tauko",
+"soitin": "näppäily, sitten ei kukaan",
+"paino": 2,
+"suhde": "Hiljaisin väli koko ensimmäisessä kahdessa minuutissa alun jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 94.2,
+"loppu": 97,
+"mita": "Laskeva lause melkein yksin: Gis4–E4–Fis4, sitten pitkä D4, H3 ja H4 kehyksenä.",
+"laji": "melodia",
+"soitin": "viulu johtaa (koneen arvio vahvin viululle)",
+"paino": 3,
+"suhde": "Kohdan 0:08,5 lause ilman bassopohjaa",
+"varmuus": "varma"
+},
+{
+"t": 95.9,
+"loppu": 96.7,
+"mita": "Näppäyspari H2–Fis2 lauseen keskellä, nyt kudoksen alla.",
+"laji": "rytmi",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Kolmen sekunnin kello: 90,1, 93,1, 95,9, 98,9",
+"varmuus": "varma"
+},
+{
+"t": 97.1,
+"loppu": 99.4,
+"mita": "G4 ja E4 asettuvat Fis4:ään, H soi molemmin puolin: kadenssi ilman Dis:ää, siis ilman duurin valoa.",
+"laji": "sointu",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Kohdissa 0:12,4 ja 0:24,5 Dis oli selvä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 98.9,
+"loppu": 99.9,
+"mita": "Neljäs näppäyspari H2–Fis2 on vahvin, ja ylhäällä vilahtaa A4.",
+"laji": "rytmi",
+"soitin": "sellot ja bassot",
+"paino": 1,
+"suhde": "Vie alas uuteen sävellajiin",
+"varmuus": "varma"
+},
+{
+"t": 100,
+"loppu": 113,
+"mita": "Basso alkaa vaeltaa lakkaamatta: Cis2–A2–H2–E2–Cis3 ja edelleen, noin puolen sekunnin välein.",
+"laji": "basso",
+"soitin": "sellot ja bassot, näppäily ?",
+"paino": 2,
+"suhde": "Kahden näppäyksen vastauksesta kasvaa jatkuva liike",
+"varmuus": "todennäköinen"
+},
+{
+"t": 100.1,
+"loppu": 101.8,
+"mita": "Avausaihe sävelaskelta matalammalla: E4 ja G4 pitkänä, sitten toistot rosoisina.",
+"laji": "melodia",
+"soitin": "viulut ja altot",
+"paino": 2,
+"suhde": "Kohdan 1:28 siirto, sumuisempi",
+"varmuus": "varma"
+},
+{
+"t": 102,
+"loppu": 102.9,
+"mita": "Yksi G4 (oktaavi G5) vastaa korkeammalta ja kasvaa yksin.",
+"laji": "melodia",
+"soitin": "viulu ?",
+"paino": 1,
+"suhde": "Vastaus tulee nyt ylhäältä, ei bassosta; toistuu 1:44,8 G:llä ja H:lla",
+"varmuus": "varma"
+},
+{
+"t": 103,
+"loppu": 104.7,
+"mita": "E4 ja A4, päällä hetken F4:n hankaus, sitten toistot E:llä.",
+"laji": "melodia",
+"soitin": "viulut ja altot",
+"paino": 1,
+"suhde": "Parin toinen, sointu muuttunut",
+"varmuus": "varma"
+},
+{
+"t": 105.7,
+"loppu": 109.6,
+"mita": "D-duuri Fis4–D4–A4 aukeaa pitkäksi E4:ksi, jonka alla C4 laskee H3:een.",
+"laji": "melodia",
+"soitin": "viulut, sisä-ääni altto ?",
+"paino": 2,
+"suhde": "Laskeva lause sävelaskelta matalammalla",
+"varmuus": "varma"
+},
+{
+"t": 105.7,
+"loppu": 106.6,
+"mita": "Voima kasvaa -45:stä -34 dB:iin sekunnissa.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Pitkän hiljaisen jakson (1:29–1:45) ensimmäinen lämpeneminen",
+"varmuus": "varma"
+},
+{
+"t": 107.1,
+"loppu": 109.2,
+"mita": "Kolme kumahtavaa ääntä C3:n korkeudella liikkuvan basson päällä (107,2, 108,1, 109,0).",
+"laji": "rytmi",
+"soitin": "sello, näppäily ?",
+"paino": 1,
+"suhde": "Tasainen 0,9 s:n syke jää elämään seuraavaan jaksoon",
+"varmuus": "varma"
+},
+{
+"t": 109.6,
+"loppu": 111.4,
+"mita": "Ylä-äänet haihtuvat D4:ään ja Gis4:ään, voima painuu -47 dB:iin.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Uusi sauma",
+"varmuus": "varma"
+},
+{
+"t": 111.3,
+"loppu": 113.8,
+"mita": "Basso ottaa tilan yksin: A2, matala E2 (isku 112,35) ja leveä Gis2 (-29,5 dB).",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 3,
+"suhde": "Kirkkaus putoaa 550 hertsiin, jakson tummin kohta",
+"varmuus": "varma"
+},
+{
+"t": 113.8,
+"loppu": 114.4,
+"mita": "Gis liukuu G:ksi: puolisävel alas ja ollaan g-mollissa, G2 ja D3 keinuvat.",
+"laji": "sointu",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Loitsun toinen kerta kokosävelen alempana kuin ensimmäinen (a-molli)",
+"varmuus": "varma"
+},
+{
+"t": 114.5,
+"loppu": 117,
+"mita": "Sävelmä matalana ja tummana: A–B–B–B–G, sitten A–F ja G4.",
+"laji": "melodia",
+"soitin": "sellot tai altot, B3-korkeus",
+"paino": 3,
+"suhde": "Nyt mieskuoron korkeudella, ensi kerralla viuluissa",
+"varmuus": "varma"
+},
+{
+"t": 115.1,
+"loppu": 115.7,
+"mita": "Kaksi terävää naksahdusta (115,14 ja 115,61), jotka leikkaavat koko spektrin läpi.",
+"laji": "aluke",
+"soitin": "näppäys tai kielen isku",
+"paino": 2,
+"suhde": "Osuvat toistuvien B-sävelten kohdalle; uutta ensimmäiseen loitsuun nähden",
+"varmuus": "varma"
+},
+{
+"t": 117,
+"loppu": 119.4,
+"mita": "Ylempi ääni vastaa samalla aiheella: G–A–B–B–B–G (B4), bassossa C2:n keinunta.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Vuoropuhelu: matala g-mollissa, korkea c-mollissa",
+"varmuus": "varma"
+},
+{
+"t": 117.9,
+"loppu": 119,
+"mita": "B5 ja sen yläsävelet syttyvät vastauksen päälle; kolme aluketta 0,47 s välein, ei syöksyä.",
+"laji": "vari",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "C6-huudon lempeämpi sukulainen",
+"varmuus": "varma"
+},
+{
+"t": 119.4,
+"loppu": 122.4,
+"mita": "Matala ääni uudestaan A–B–B–B–A–F, basso G2:lla lähes -30 dB, naksut 120,73 ja 121,19.",
+"laji": "melodia",
+"soitin": "sellot tai altot",
+"paino": 2,
+"suhde": "Toisto tukevammin; naksut ovat jakson terävimmät",
+"varmuus": "varma"
+},
+{
+"t": 122.4,
+"loppu": 125,
+"mita": "Ylä-ääni vastaa taas G4:n ja B4:n varassa, alla kolme leveää C2-keinahdusta (122,7, 123,7, 124,5).",
+"laji": "melodia",
+"soitin": "viulut, basso",
+"paino": 2,
+"suhde": "Vuorottelu tahdin välein pysyy tarkkana",
+"varmuus": "varma"
+},
+{
+"t": 125.4,
+"loppu": 127.8,
+"mita": "Matala ääni nousee askeleen: B–C–C–C–A–B, naksut 126,2 ja 126,7.",
+"laji": "melodia",
+"soitin": "sellot",
+"paino": 2,
+"suhde": "Sama kiristys kuin ensimmäisessä loitsussa 1:05",
+"varmuus": "varma"
+},
+{
+"t": 127.8,
+"loppu": 130.2,
+"mita": "Ylä-ääni seuraa perässä C5:een, ja 128,9 aukeaa korkea H5–B5-säihke.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Vuoropuhelun huippu",
+"varmuus": "todennäköinen"
+},
+{
+"t": 130.2,
+"loppu": 131.2,
+"mita": "Kaikki valuu alas: rosoinen putous B4:stä D4:ään.",
+"laji": "kuvio",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "C6-huutojen syöksy palaa, mutta matalampana ja hitaampana",
+"varmuus": "varma"
+},
+{
+"t": 131.2,
+"loppu": 133,
+"mita": "Yhtäkkiä lähes tyhjää: D4 ja C4 vierekkäin, voima alimmillaan -50 dB.",
+"laji": "tauko",
+"soitin": "keskiäänet, torvi ?",
+"paino": 3,
+"suhde": "Kesken kasvun lattia pettää; 15 dB pudotus",
+"varmuus": "varma"
+},
+{
+"t": 131.2,
+"loppu": 138.2,
+"mita": "Basso keinuu tritonusta Cis2–G1 seitsemän sekuntia, noin 0,9 s välein.",
+"laji": "basso",
+"soitin": "kontrabassot",
+"paino": 3,
+"suhde": "G-mollin pohja on myrkytetty; Cis vie lopulta D-duurin suuntaan",
+"varmuus": "todennäköinen"
+},
+{
+"t": 133.2,
+"loppu": 136,
+"mita": "Viulu etsii yksin yllä: G4–C5–B4–G4–A4 ja takaisin kohti C5:tä, D soi koko ajan.",
+"laji": "melodia",
+"soitin": "viulu",
+"paino": 2,
+"suhde": "Loitsun sävelet ilman loitsun rytmiä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 136.2,
+"loppu": 138.2,
+"mita": "E4 ja D4 vuorottelevat, voima kasvaa -35 dB:iin.",
+"laji": "kuvio",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Täsmälleen kohdan 1:11 heiluva pari samoilla sävelillä",
+"varmuus": "varma"
+},
+{
+"t": 138,
+"loppu": 138.8,
+"mita": "Kumea näppäys E3–F3:n paikkeilla ja basso hyppää Cis2:sta E2:een: tritonus laukeaa.",
+"laji": "basso",
+"soitin": "sellot ja bassot",
+"paino": 2,
+"suhde": "Seitsemän sekunnin jännitys päättyy",
+"varmuus": "varma"
+},
+{
+"t": 138.6,
+"loppu": 141.2,
+"mita": "Kaksi ääntä limittyy: C4–A3–E4 alla, C5–A4–D5 yllä, jatkona C5–A4–H4.",
+"laji": "melodia",
+"soitin": "viulut kahdessa ryhmässä",
+"paino": 2,
+"suhde": "Vuoropuhelu muuttuu päällekkäin puhumiseksi",
+"varmuus": "todennäköinen"
+},
+{
+"t": 141.3,
+"loppu": 142.4,
+"mita": "Pitkä E4, sitten D4, ja basso astuu E:stä Fis:ään.",
+"laji": "sointu",
+"soitin": "viulut, basso",
+"paino": 1,
+"suhde": "Fis palaa ja sointu kirkastuu D-duuriin",
+"varmuus": "varma"
+},
+{
+"t": 142.2,
+"loppu": 151.3,
+"mita": "Fis3-näppäys alkaa lyödä 0,9 s välein kuin kello, alla A2 ja Fis2 kestävinä.",
+"laji": "rytmi",
+"soitin": "sellot, näppäily",
+"paino": 2,
+"suhde": "Yhdeksän sekunnin kiinteä pohja nousevien juoksujen alla",
+"varmuus": "varma"
+},
+{
+"t": 142.4,
+"loppu": 144.1,
+"mita": "Pieni juoksu ylös A4–H4–Cis5 ja heti uudestaan A4–H4–Cis5–D5.",
+"laji": "kuvio",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Uusi nouseva ele; toinen yritys pääsee sävelen ylemmäs",
+"varmuus": "varma"
+},
+{
+"t": 144.1,
+"loppu": 145.1,
+"mita": "E4 lyödään kahdesti (-35 dB) ja se putoaa D4:ään.",
+"laji": "melodia",
+"soitin": "alempi viuluryhmä ?",
+"paino": 1,
+"suhde": "Loitsun toistosävel vastaa juoksuun",
+"varmuus": "varma"
+},
+{
+"t": 145.2,
+"loppu": 147.5,
+"mita": "Juoksu lähtee oktaavia alempaa A3–H3–Cis4–D4 ja jää pitkälle, kirkkaalle A:lle (A4 ja A5).",
+"laji": "kuvio",
+"soitin": "altot tai toiset viulut, yllä viulut",
+"paino": 2,
+"suhde": "Rekisteri vaihtuu, kirkkaus 1400:sta 2000 hertsiin",
+"varmuus": "varma"
+},
+{
+"t": 146.9,
+"loppu": 149.8,
+"mita": "Tahti venyy: noin 3,0 s, kun edelliset olivat 2,75 s.",
+"laji": "rytmi",
+"soitin": "kaikki",
+"paino": 1,
+"suhde": "Tempo levenee ennen huippua, vaikka juoksut tihenevät",
+"varmuus": "todennäköinen"
+},
+{
+"t": 148.8,
+"loppu": 149.9,
+"mita": "Kolmas juoksu A3–H3–Cis4–D4 kaikuu ylempänä H4–Cis5–D5, voima -32,5 dB.",
+"laji": "kuvio",
+"soitin": "jouset kahdessa oktaavissa",
+"paino": 2,
+"suhde": "Alla ja yllä samaa nousua",
+"varmuus": "varma"
+},
+{
+"t": 150,
+"loppu": 151.7,
+"mita": "Viimeinen kiipeäminen ei enää palaa alas: H3–Cis–D–E–Fis–G–A4–H4.",
+"laji": "kuvio",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Kokoaa kolme edellistä juoksua yhdeksi tikapuiksi",
+"varmuus": "varma"
+},
+{
+"t": 151.4,
+"loppu": 152.5,
+"mita": "Isku -28 dB, ja basso siirtyy A:sta Gis:ään: Gis–H–D–Fis, jännittynyt johtosointu.",
+"laji": "sointu",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "Vie Cis:ään; Fis3-kello lakkaa",
+"varmuus": "varma"
+},
+{
+"t": 152.6,
+"loppu": 153.2,
+"mita": "Pohja repeää auki: Cis2, Cis3 ja ryöppy ylös, kaikki rekisterit täyttyvät, noin +7 dB.",
+"laji": "taite",
+"soitin": "koko jousisto ja muuta orkesteria ?",
+"paino": 3,
+"suhde": "Kahden ja puolen minuutin suurin purkaus tähän asti",
+"varmuus": "varma"
+},
+{
+"t": 152.7,
+"loppu": 163.8,
+"mita": "Matala aalto velloo Cis2:sta Fis3:n yli ja takaisin, yksi edestakainen kaari tahdissa.",
+"laji": "kuvio",
+"soitin": "sellot, bassot ja altot",
+"paino": 3,
+"suhde": "1:18:n yksittäiset ryöpyt ovat kasvaneet yhtenäiseksi aaltoiluksi",
+"varmuus": "varma"
+},
+{
+"t": 152.8,
+"loppu": 155.4,
+"mita": "Laulu täydellä äänellä: H4:stä pitkä Cis5, sitten lasku Gis4:ään.",
+"laji": "melodia",
+"soitin": "viulut ja mahdollisesti puhaltimia ?",
+"paino": 3,
+"suhde": "Kehtolaulun laulu kolmannen kerran, sävelaskelta korkeammalta",
+"varmuus": "varma"
+},
+{
+"t": 155.5,
+"loppu": 157.4,
+"mita": "A4 ja A3 soivat kirkkaina ja suorina läpi kohinan, kaksi sekuntia.",
+"laji": "melodia",
+"soitin": "viulut, suora ääni voi olla puhallin ?",
+"paino": 2,
+"suhde": "Poikkeaa aiemmasta laulusta: sen toinen säe palasi lähtösäveleen, tämä jää A:han",
+"varmuus": "todennäköinen"
+},
+{
+"t": 156,
+"loppu": 156.9,
+"mita": "Kumahdus aivan pohjalla (E1:n ympärillä), epämääräinen korkeus.",
+"laji": "aluke",
+"soitin": "patarumpu tai bassorumpu ?",
+"paino": 2,
+"suhde": "Uusi syvyys: tähän asti alin musiikki oli G1:ssä",
+"varmuus": "epävarma"
+},
+{
+"t": 157,
+"loppu": 157.4,
+"mita": "Voima putoaa äkisti kuusi desibeliä huipun (-24,5 dB) jälkeen.",
+"laji": "voima",
+"soitin": "kaikki",
+"paino": 1,
+"suhde": "Huippu kesti neljä sekuntia, siitä alkaa purku",
+"varmuus": "varma"
+},
+{
+"t": 157.7,
+"loppu": 160.3,
+"mita": "Laulu jatkaa Fis4–H4–A4 ja vajoaa E4:ään, päällä H4 ja Cis5 heikosti.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Kurotus jää terssin matalammaksi kuin alku",
+"varmuus": "todennäköinen"
+},
+{
+"t": 159.1,
+"loppu": 161,
+"mita": "Rauhallisempi lakso: voima -33 dB, aalto harvenee ja Cis4–Dis4 häilyy keskellä.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Hengitys kahden aallon välissä",
+"varmuus": "varma"
+},
+{
+"t": 161,
+"loppu": 163,
+"mita": "Pitkä kirkas E4 (yllä A4) A-duurin päällä, kestää kaksi sekuntia ja himmenee.",
+"laji": "melodia",
+"soitin": "viulut tai puhallin ?",
+"paino": 2,
+"suhde": "Laulun loppusävel; ensi kerroilla loppu jäi auki Cis:ään",
+"varmuus": "varma"
+},
+{
+"t": 161.4,
+"loppu": 162.2,
+"mita": "Toinen epämääräinen kumahdus pohjalla (D1–G1).",
+"laji": "aluke",
+"soitin": "patarumpu tai bassorumpu ?",
+"paino": 1,
+"suhde": "Pari kohdalle 2:36, viisi ja puoli sekuntia myöhemmin",
+"varmuus": "epävarma"
+},
+{
+"t": 162.9,
+"loppu": 163.6,
+"mita": "Voima laskee -35 dB:iin, aalto jää matalaksi kohinaksi.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Laulu loppuu, avausaihe on tulossa",
+"varmuus": "varma"
+},
+{
+"t": 163.7,
+"loppu": 165.4,
+"mita": "A4 hankaa Gis4:ää vasten ja purkautuu, F (Eis) valaisee Cis-duurin: avaussoinnun ele sävelaskelta ylempänä.",
+"laji": "sointu",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "Sama hankaus ja purkaus kuin aivan alussa G–Fis, Dis",
+"varmuus": "varma"
+},
+{
+"t": 164.1,
+"loppu": 170,
+"mita": "Pohjaksi jäävät avoimet Gis2 ja Cis3, kaikki niiden alla katoaa.",
+"laji": "basso",
+"soitin": "sellot",
+"paino": 2,
+"suhde": "Alun kvartti Fis2–H2 kokosävelen ylempänä",
+"varmuus": "varma"
+},
+{
+"t": 164.2,
+"loppu": 168.8,
+"mita": "Aalto on siirtynyt ylös keskirekisteriin: nousee G3:sta Gis4:ään (164,3–165,3 ja 167,0–167,9) ja putoaa takaisin.",
+"laji": "kuvio",
+"soitin": "altot ja toiset viulut",
+"paino": 2,
+"suhde": "Kehto ei ole enää tyyni; sen sisällä kuohuu yhä",
+"varmuus": "varma"
+},
+{
+"t": 166.4,
+"loppu": 168.1,
+"mita": "A/Gis-hankaus uudestaan ja purkaus F:n (Eis) värittämään toistoon, alku -28 dB.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Parin toinen, vähän kovempi",
+"varmuus": "varma"
+},
+{
+"t": 168.1,
+"loppu": 169,
+"mita": "Hetken vetäytyminen -34 dB:iin, aalto valuu alas.",
+"laji": "voima",
+"soitin": "jouset",
+"paino": 1,
+"suhde": "Ponnistus seuraavaan",
+"varmuus": "varma"
+},
+{
+"t": 169,
+"loppu": 170,
+"mita": "Laskeva lause iskee sisään leveänä: Ais ja Cis kolmessa oktaavissa, voima kymmenen desibeliä ylös huippuun -24 dB.",
+"laji": "aluke",
+"soitin": "viulut ja muuta orkesteria ?",
+"paino": 3,
+"suhde": "Alun hiljaisin ele (0:08,5) on nyt koko jakson kovin hetki",
+"varmuus": "varma"
+},
+{
+"t": 170,
+"loppu": 171.8,
+"mita": "Täysi orkesteri soi cis-mollia (Cis–E–Gis), basso kuitenkin Gis:llä eikä pohjasävelellä; taso tasainen noin -30 dB.",
+"soitin": "jouset ja täysi orkesteri",
+"laji": "sointu",
+"paino": 2,
+"suhde": "edellisen huipun jatkoa, leveä kudos",
+"varmuus": "varma"
+},
+{
+"t": 171.9,
+"loppu": 172.9,
+"mita": "Ylä-ääni astuu Gis:ltä Fis:lle (Fis4 ja Fis5), sointu hankaa Cis–Gis-pohjaa vasten.",
+"soitin": "ylä- ja keskirekisteri, viuluja?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "laskevan vastauksen häntä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 172,
+"loppu": 173.3,
+"mita": "Matala aalto syöksyy noin G4:stä alas E3:n seudulle yhdessä sekunnissa.",
+"soitin": "matalat jouset",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "toiseksi viimeinen aalto",
+"varmuus": "varma"
+},
+{
+"t": 172.9,
+"loppu": 174.2,
+"mita": "E vaihtuu F:ksi (Eis): cis-molli kirkastuu Cis-duuriksi täydessä soinnissa.",
+"soitin": "täysi orkesteri",
+"laji": "sointu",
+"paino": 2,
+"suhde": "molli muuttuu duuriksi juuri ennen sammumista",
+"varmuus": "varma"
+},
+{
+"t": 173.5,
+"loppu": 174.6,
+"mita": "Aalto kohoaa takaisin alhaalta keskirekisteriin.",
+"soitin": "matalat jouset",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "edellisen syöksyn vastaliike",
+"varmuus": "varma"
+},
+{
+"t": 174.1,
+"loppu": 175.4,
+"mita": "Kirkas H (H4 ja H5) tulee päälle ja tekee Cis-duurista jännitteisen septimisoinnun.",
+"soitin": "viulut?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "septimi ei purkaudu, vaan sointu sammuu sen alle",
+"varmuus": "varma"
+},
+{
+"t": 174.9,
+"loppu": 176.1,
+"mita": "Viimeinen aalto laskee samaa reittiä, mutta taso putoaa jo sen aikana noin -32:sta -37 dB:iin.",
+"soitin": "matalat jouset",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "aaltosarjan viimeinen, hiipuva",
+"varmuus": "varma"
+},
+{
+"t": 176,
+"loppu": 177.4,
+"mita": "Koko kudos ohenee: ylärekisteri sammuu ensin, taso putoaa noin -47 dB:iin.",
+"soitin": "koko orkesteri",
+"laji": "voima",
+"paino": 3,
+"suhde": "noin 17 dB hiljenee kolmessa sekunnissa; suuri laulu on ohi",
+"varmuus": "varma"
+},
+{
+"t": 176.3,
+"loppu": 176.6,
+"mita": "Matala lyhyt töytäys F3:n seudulla kuin aallon viimeinen nykäys.",
+"soitin": "sellot?",
+"laji": "aluke",
+"paino": 1,
+"suhde": "aalto yrittää vielä kerran eikä nouse",
+"varmuus": "todennäköinen"
+},
+{
+"t": 177.3,
+"loppu": 178.8,
+"mita": "Syvä Cis2 paisuu yksin pohjalle ja sammuu puolentoista sekunnin jälkeen.",
+"soitin": "matala vaski tai basso?",
+"laji": "basso",
+"paino": 2,
+"suhde": "fis-mollin alla väärä sävel pohjana, sointu jää leijumaan",
+"varmuus": "varma"
+},
+{
+"t": 177.4,
+"loppu": 178.4,
+"mita": "Uusi pyöreä sointi astuu häipyvän kaiun läpi: Fis–A–Cis, ylhäällä A.",
+"soitin": "käyrätorvet? muuta vaskea?",
+"laji": "vari",
+"paino": 3,
+"suhde": "jouset väistyvät, puhaltimet ottavat puheenvuoron; taso nousee 6–8 dB",
+"varmuus": "todennäköinen"
+},
+{
+"t": 178.4,
+"loppu": 179.7,
+"mita": "Ylä-ääni laskee A:lta Gis:lle, sointuun jää vain Gis ja Cis ilman terssiä; pieni paisutus noin -36 dB:iin.",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "A–Gis on huokaus, ontto purkaus",
+"varmuus": "varma"
+},
+{
+"t": 179.8,
+"loppu": 183.2,
+"mita": "Ylä-ääni hyppää Gis:ltä H:lle ja jäljelle jää sointu H–D: Cis-maailma vaihtuu h-molliin ilman valmistusta.",
+"soitin": "käyrätorvi- tai vaskisointi?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "osan pääsävellaji palaa kuin kauempaa",
+"varmuus": "varma"
+},
+{
+"t": 181,
+"loppu": 183.1,
+"mita": "Pidetty sointu ohenee sisältä: H3 häviää noin 182,3, D3 noin 183, lopuksi soivat vain H4 ja D4.",
+"soitin": "puhaltimet?",
+"laji": "vari",
+"paino": 1,
+"suhde": "taso -41:stä -55 dB:iin, aika pysähtyy",
+"varmuus": "varma"
+},
+{
+"t": 183.2,
+"loppu": 184,
+"mita": "Jouset hiipivät Fis:llä sammuvan H:n alle, pieni kohouma 183,7 noin -45 dB:iin.",
+"soitin": "viulut, jouset",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "kehdon sävel palaa, viisikon lyöntejä en erota varmasti",
+"varmuus": "todennäköinen"
+},
+{
+"t": 183.5,
+"loppu": 191.4,
+"mita": "Pohjalle asettuvat Fis2 ja H2, jotka vuorotellen vahvistuvat: kehdon keinu kuiskauksena.",
+"soitin": "sellot ja bassot",
+"laji": "basso",
+"paino": 2,
+"suhde": "sama pohja kuin osan alussa, paljon hiljempaa",
+"varmuus": "varma"
+},
+{
+"t": 184.4,
+"loppu": 185.6,
+"mita": "Sisä-ääni kiemurtelee D:n, Cis:n ja H:n välillä pohjan päällä.",
+"soitin": "altto?",
+"laji": "melodia",
+"paino": 1,
+"suhde": "melkein huomaamaton liike pidetyn soinnun sisällä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 185.9,
+"loppu": 186.7,
+"mita": "G4 nykäisee ja putoaa heti Fis:lle, joka jää soimaan: kitkaääni ja huokaus, huippu -39 dB.",
+"soitin": "viulut",
+"laji": "aluke",
+"paino": 2,
+"suhde": "alun hankaava G palaa kuiskauksena; noin 10 dB kovempi kuin ympäristö",
+"varmuus": "varma"
+},
+{
+"t": 187,
+"loppu": 188.5,
+"mita": "Sisä-ääni häilyy taas Cis:n ja D:n välillä ja taso vajoaa noin -50 dB:iin.",
+"soitin": "altto tai sello?",
+"laji": "melodia",
+"paino": 1,
+"suhde": "varjostaa 184,4:n kiemuraa",
+"varmuus": "todennäköinen"
+},
+{
+"t": 188.6,
+"loppu": 189.6,
+"mita": "Laskeva vastaus alkaa: Gis4 ja sen alla H, molemmat pitkinä.",
+"soitin": "viulut ja toinen ääni",
+"laji": "melodia",
+"paino": 2,
+"suhde": "alun vastaus palaa ilman edeltävää kysymystä; noin 9 dB ylös kuiskauksesta",
+"varmuus": "varma"
+},
+{
+"t": 189.8,
+"loppu": 191.3,
+"mita": "Vastaus vajoaa Fis:lle ja edelleen D:n ja Cis:n seudulle, jossa se hajoaa pohjaan.",
+"soitin": "viulut",
+"laji": "melodia",
+"paino": 1,
+"suhde": "lause ei saa selvää loppua",
+"varmuus": "todennäköinen"
+},
+{
+"t": 191.4,
+"loppu": 197.3,
+"mita": "Basson toinen ääni siirtyy H:lta Cis:lle: h-mollin tilalle tulee jännite Fis–Cis ja E.",
+"soitin": "sellot ja bassot",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kääntää kehdon dominantille, joka ei purkaudu",
+"varmuus": "varma"
+},
+{
+"t": 191.8,
+"loppu": 193.4,
+"mita": "E4 ja Cis4 vuorottelevat keskirekisterissä: E pitkä, sitten Cis.",
+"soitin": "toinen viulu tai puhallin?",
+"laji": "melodia",
+"paino": 1,
+"suhde": "kahden sävelen ahdas keinu, kiertävän sävelmän sävelet valmiina",
+"varmuus": "todennäköinen"
+},
+{
+"t": 194.6,
+"loppu": 195.4,
+"mita": "E4 pullahtaa kahdesti esiin (194,7 ja 195,1–195,3), noin -39 dB muuten -48:n hämärässä.",
+"soitin": "keskirekisteri, epäselvä",
+"laji": "voima",
+"paino": 2,
+"suhde": "kuin joku yrittäisi puhua",
+"varmuus": "varma"
+},
+{
+"t": 195.3,
+"loppu": 196.1,
+"mita": "Gis4 käväisee E:n yllä ja katoaa.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 1,
+"suhde": "kaiku 188,6:n Gis:stä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 197.3,
+"loppu": 198.1,
+"mita": "Puhallinsointu B–E–B irtoaa kudoksesta: tritonus eli Fis-dominantin ydin (Ais–E).",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "kolmen soinnun eleen ensimmäinen; Fis-basso sammuu sen alta vasta noin 198",
+"varmuus": "varma"
+},
+{
+"t": 198.1,
+"loppu": 199.2,
+"mita": "Selvä uusi aluke: sointu siirtyy naapuriin (Cis, E, H ylhäällä), hieman hiljempaa.",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "ylä-ääni nousee puoliaskelen B:ltä H:lle",
+"varmuus": "varma"
+},
+{
+"t": 199.3,
+"loppu": 202.5,
+"mita": "Sama B–E–B palaa ja jää täysin yksin, tasaisena noin -45 dB:ssä yli kolme sekuntia.",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "kysymys toistetaan, ei vastata",
+"varmuus": "varma"
+},
+{
+"t": 202.5,
+"loppu": 203.3,
+"mita": "Sointu lakkaa, ja noin puolen sekunnin ajan on tyhjää (-65 dB).",
+"soitin": "ei kukaan",
+"laji": "tauko",
+"paino": 3,
+"suhde": "ensimmäinen kolmesta lähes samanlaisesta aukosta tässä jaksossa",
+"varmuus": "varma"
+},
+{
+"t": 203.3,
+"loppu": 227.4,
+"mita": "Fis asettuu pohjalle, ja sen päällä soivat paikallaan Cis, Fis ja B (Ais).",
+"soitin": "matalat jouset ja pidettyjä ääniä",
+"laji": "basso",
+"paino": 2,
+"suhde": "sama dominantti kuin yksinäinen sointu, nyt jousten kannattamana; 24 s liikkumatta",
+"varmuus": "varma"
+},
+{
+"t": 203.7,
+"loppu": 207,
+"mita": "Sävelmä heräilee: E lyhyenä, Cis, sitten pitkä D ja E.",
+"soitin": "keskirekisteri, soitin epävarma",
+"laji": "melodia",
+"paino": 3,
+"suhde": "kiertävän sävelmän 1. lauseen alku, pikkuaskelin ylös",
+"varmuus": "varma"
+},
+{
+"t": 206.9,
+"loppu": 207,
+"mita": "Lyhyt matala tömähdys, joka näkyy pystysuorana läikkänä pohjalla.",
+"soitin": "näppäys tai rummun hipaisu?",
+"laji": "aluke",
+"paino": 1,
+"suhde": "ainoa isku muuten sidotussa kudoksessa",
+"varmuus": "epävarma"
+},
+{
+"t": 207.2,
+"loppu": 210.2,
+"mita": "Lause palaa Cis:lle, nousee E:n kautta G:lle ja huokaa puolisävelen alas pitkälle Fis:lle.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 3,
+"suhde": "1. lauseen kohta, jossa G hankaa Fis-pohjaa vasten; huippu noin -39 dB",
+"varmuus": "varma"
+},
+{
+"t": 210.8,
+"loppu": 213,
+"mita": "Toinen lause samoin askelin Cis–D–E, E painokkaampi (-40 dB).",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kertaa ensimmäistä",
+"varmuus": "varma"
+},
+{
+"t": 213,
+"loppu": 216,
+"mita": "Lause menee toisin: Cis–E–Fis–E, G jää pois eikä huokausta tule.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "odotettu huippu kierretään, taso vajoaa -50 dB:iin",
+"varmuus": "varma"
+},
+{
+"t": 216.1,
+"loppu": 218.9,
+"mita": "Kolmas lause: pitkä Cis, sitten D ja E, jotka paisuvat noin -41 dB:iin.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "sama nousu kolmannen kerran, alku pidempi",
+"varmuus": "varma"
+},
+{
+"t": 219,
+"loppu": 221.9,
+"mita": "Cis–E–G ja huokaus pitkälle Fis:lle.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "G palaa, mutta vain noin -46 dB:llä, hiljempaa kuin 1. lauseessa",
+"varmuus": "varma"
+},
+{
+"t": 220.5,
+"loppu": 224.7,
+"mita": "Kudokseen tulee lisää jousta, sointi täytyy ja taso nousee -48:sta -37 dB:iin.",
+"soitin": "jouset",
+"laji": "voima",
+"paino": 2,
+"suhde": "jakson ainoa pitkä paisutus",
+"varmuus": "varma"
+},
+{
+"t": 222,
+"loppu": 224.8,
+"mita": "Neljäs lause tiivistyy: Cis–D–E lyhyinä ja suoraan G–Fis, ilman paluuta Cis:lle.",
+"soitin": "keskirekisteri ja jouset",
+"laji": "melodia",
+"paino": 3,
+"suhde": "sävelmän kovin huokaus 223,7; aiemmat kierrokset johtivat tähän",
+"varmuus": "varma"
+},
+{
+"t": 225,
+"loppu": 227.2,
+"mita": "Viides yritys Cis–D–E hiipuu ja katkeaa E:lle.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "G ja huokaus puuttuvat, lause jää kesken; -43:sta -52 dB:iin",
+"varmuus": "varma"
+},
+{
+"t": 227.4,
+"loppu": 233.4,
+"mita": "Fis-pohja antaa periksi ja laskee E:lle: seisova e-molli, jossa mukana D (E–G–H–D).",
+"soitin": "jouset",
+"laji": "sointu",
+"paino": 3,
+"suhde": "24 sekunnin urkupisteen jälkeen ensimmäinen bassoaskel",
+"varmuus": "varma"
+},
+{
+"t": 228,
+"loppu": 233.2,
+"mita": "Melodiaa ei ole, vain e-mollisointu hengittää 2–4 dB:n laineina, kohoumat 228,6, 231,0 ja 232,5.",
+"soitin": "jouset",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "kuuden sekunnin pysähdys sävelmän jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 233.4,
+"loppu": 233.9,
+"mita": "Sointu irtoaa ja syntyy lyhyt notko, noin -57 dB.",
+"soitin": "jouset",
+"laji": "tauko",
+"paino": 1,
+"suhde": "hengitys kahden soinnun välissä",
+"varmuus": "varma"
+},
+{
+"t": 233.9,
+"loppu": 236.6,
+"mita": "Basso siirtyy H:lle: H–Fis ja mukana Cis, ilman terssiä, avoin ja viileä.",
+"soitin": "matalat jouset",
+"laji": "sointu",
+"paino": 2,
+"suhde": "ei kerro, onko duuri vai molli",
+"varmuus": "varma"
+},
+{
+"t": 234.6,
+"loppu": 236.5,
+"mita": "Fis4 nousee esiin (huippu 235,5, -41 dB) ja H3 vastaa sen perään.",
+"soitin": "keskirekisteri",
+"laji": "melodia",
+"paino": 1,
+"suhde": "kahden sävelen kutsu ja vastaus soinnun sisällä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 236.7,
+"loppu": 239.4,
+"mita": "Pohja laskee A:lle ja sointu täyttyy A-duuriksi (A–Cis–E).",
+"soitin": "jouset",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kulku Fis–E–H–A; kaksi viimeistä sointua kestävät noin puolet e-mollista",
+"varmuus": "varma"
+},
+{
+"t": 238,
+"loppu": 238.8,
+"mita": "A3 syttyy duurisoinnun keskelle ja taso kohoaa noin -44 dB:iin.",
+"soitin": "keskirekisteri",
+"laji": "vari",
+"paino": 1,
+"suhde": "lyhyt lämmin hetki",
+"varmuus": "varma"
+},
+{
+"t": 239,
+"loppu": 239.8,
+"mita": "Jouset sammuvat noin -58 dB:iin.",
+"soitin": "jouset",
+"laji": "voima",
+"paino": 1,
+"suhde": "tekee tilan puhaltimille",
+"varmuus": "varma"
+},
+{
+"t": 239.9,
+"loppu": 240.8,
+"mita": "Tumma puhallinsointu astuu yksin: E ja G, päällä E5 ja D5.",
+"soitin": "käyrätorvet tai matala vaski?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "kolmen soinnun ele uudestaan, nyt e-mollin seudulla; 15 dB ylös",
+"varmuus": "todennäköinen"
+},
+{
+"t": 240.8,
+"loppu": 241.9,
+"mita": "Naapurisointu E–H, hiljempi ja ontto, notko 241,4 noin -52 dB.",
+"soitin": "samat puhaltimet",
+"laji": "sointu",
+"paino": 2,
+"suhde": "eleen keskimmäinen; G väistyy",
+"varmuus": "varma"
+},
+{
+"t": 241.9,
+"loppu": 244.6,
+"mita": "E–G palaa ja seisoo tasaisena noin -43 dB:ssä vajaat kolme sekuntia.",
+"soitin": "samat puhaltimet",
+"laji": "sointu",
+"paino": 2,
+"suhde": "eleen kolmas, kuten 199,3",
+"varmuus": "varma"
+},
+{
+"t": 244.6,
+"loppu": 246,
+"mita": "Sointu loppuu nopeasti (yli 15 dB noin puolessa sekunnissa) ja jää sekunnin tyhjä.",
+"soitin": "ei kukaan",
+"laji": "tauko",
+"paino": 3,
+"suhde": "pisempi kuin 202,7:n aukko",
+"varmuus": "varma"
+},
+{
+"t": 246,
+"loppu": 247,
+"mita": "Sama ele säveltä alempaa ja kevyempänä: D–F, päällä D5.",
+"soitin": "puhaltimia, puupuhaltimia mukana?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "d-molli e-mollin perään, 3–4 dB hiljempaa",
+"varmuus": "varma"
+},
+{
+"t": 247,
+"loppu": 248.3,
+"mita": "Naapurisointu B–D–A: suuri septimi hankaa hiljaa.",
+"soitin": "samat puhaltimet",
+"laji": "sointu",
+"paino": 2,
+"suhde": "eleen keskimmäinen, ensimmäinen vihje tulevasta B:stä",
+"varmuus": "varma"
+},
+{
+"t": 248.3,
+"loppu": 250.7,
+"mita": "D–F palaa, päällä D5 ja C5, ja hiipuu -45:stä -58 dB:iin.",
+"soitin": "samat puhaltimet",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kolmas ja viimeinen kysymys",
+"varmuus": "varma"
+},
+{
+"t": 251,
+"loppu": 252,
+"mita": "Tyhjää noin sekunti, D4 kuuluu enää haamuna.",
+"soitin": "ei kukaan",
+"laji": "tauko",
+"paino": 3,
+"suhde": "kolmas aukko; D jää yhteiseksi säveleksi seuraavaan sointuun",
+"varmuus": "varma"
+},
+{
+"t": 252,
+"loppu": 253.6,
+"mita": "B-pohja räjähtää tyhjästä: B–F–C–D, noin 33 dB alle puolessa sekunnissa, sitten heti hiipuen.",
+"soitin": "matalat jouset ja muu orkesteri",
+"laji": "aluke",
+"paino": 3,
+"suhde": "uusi sävellaji ja väri; kvintit ja lisätty C kuin säkkipillin pohja",
+"varmuus": "varma"
+},
+{
+"t": 252.2,
+"loppu": 334,
+"mita": "Tahti lyhenee noin 2,9 sekunnista 2,45:een: askel kevenee noin 15 prosenttia.",
+"soitin": "koko orkesteri",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "pysyy paimenen loppuun asti, palaa hitaaksi 334,9",
+"varmuus": "varma"
+},
+{
+"t": 254,
+"loppu": 255,
+"mita": "Paimensävelmä: D5–C–D–C–B, ensimmäinen D pisin, muut lyhyitä keinahduksia.",
+"soitin": "klarinetti",
+"laji": "melodia",
+"paino": 3,
+"suhde": "ensimmäinen kirkas soolo koko jaksossa",
+"varmuus": "varma"
+},
+{
+"t": 255.1,
+"loppu": 255.4,
+"mita": "Sävelmä putoaa B:ltä yli oktaavin syvälle As3:lle.",
+"soitin": "klarinetin matala rekisteri",
+"laji": "melodia",
+"paino": 2,
+"suhde": "yllättävä tumma häntä vaalealle aiheelle, As tekee B:stä septimisoinnun",
+"varmuus": "todennäköinen"
+},
+{
+"t": 255.5,
+"loppu": 256.2,
+"mita": "D5 uudestaan ja sen perään painotettu pitkä C (huippu -36 dB).",
+"soitin": "klarinetti",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kaksi säveltä kuudesta: aihe pysähtyy kesken",
+"varmuus": "varma"
+},
+{
+"t": 256.2,
+"loppu": 257,
+"mita": "Matala nouseva juoksu B3–C–D–F kuin vauhdinotto.",
+"soitin": "klarinetti, matala rekisteri?",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "vie takaisin seuraavaan D:hen 257,05",
+"varmuus": "todennäköinen"
+},
+{
+"t": 257,
+"loppu": 258.6,
+"mita": "Pitkä D, jonka alta keskirekisterin sävelet kohoavat uudestaan.",
+"soitin": "klarinetti ja toinen puupuhallin?",
+"laji": "melodia",
+"paino": 1,
+"suhde": "soolon välike; varsinainen aihe palaa vasta 258,7",
+"varmuus": "todennäköinen"
+},
+{
+"t": 258.7,
+"loppu": 259.7,
+"mita": "Sama laskeva kuvio C–D–C–B ja pudotus As3:lle.",
+"soitin": "klarinetti",
+"laji": "melodia",
+"paino": 2,
+"suhde": "toistaa 254,0:n hännän",
+"varmuus": "varma"
+},
+{
+"t": 260,
+"loppu": 260.6,
+"mita": "Hyppy ylös: F5, sitten G5.",
+"soitin": "klarinetti?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kaksi lyhyttä ponnistusta trilliin",
+"varmuus": "varma"
+},
+{
+"t": 260.6,
+"loppu": 262.3,
+"mita": "Es5 (Dis) värisee tiheänä trillinä ja vaimenee vähitellen.",
+"soitin": "puupuhallin",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "linnun kaltainen lopuke paimenlauseelle",
+"varmuus": "varma"
+},
+{
+"t": 261.5,
+"loppu": 267.4,
+"mita": "B4 tulee trillin alle ja jää soimaan lähes kuudeksi sekunniksi, taso nousee 4–5 dB.",
+"soitin": "keskirekisterin puhallin, torvi?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "urkupiste nyt myös keskellä kudosta",
+"varmuus": "varma"
+},
+{
+"t": 263,
+"loppu": 264,
+"mita": "F vaihtuu Es:ksi ja Ges:ksi: tumma es-molli käväisee B-pohjan päällä.",
+"soitin": "jouset ja puhaltimia",
+"laji": "sointu",
+"paino": 2,
+"suhde": "varjo idyllin yli, palaa B:lle noin 264",
+"varmuus": "varma"
+},
+{
+"t": 263,
+"loppu": 267.5,
+"mita": "Keskirekisterissä alkaa solista nopea kahden sävelen keinunta, helmiä B:n ja sen yläsävelen välillä.",
+"soitin": "viulut tai altot?",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "tausta, joka palaa 278,5",
+"varmuus": "varma"
+},
+{
+"t": 265.1,
+"loppu": 266.1,
+"mita": "Es-molli uudestaan ja takaisin B-duuriin.",
+"soitin": "jouset ja puhaltimia",
+"laji": "sointu",
+"paino": 1,
+"suhde": "kertaa 263,0:n varjon kahden sekunnin päästä",
+"varmuus": "varma"
+},
+{
+"t": 267.5,
+"loppu": 269.2,
+"mita": "Pohja hypähtää B:ltä G:lle ja syttyy G-duuri (G–D–H), taso -43:sta -34 dB:iin.",
+"soitin": "bassot ja jouset",
+"laji": "sointu",
+"paino": 3,
+"suhde": "B vaihtuu H:ksi, koko väri kirkastuu yhdessä iskussa",
+"varmuus": "varma"
+},
+{
+"t": 268.1,
+"loppu": 271.1,
+"mita": "Laskeva murtosointu kiertää: G4–E4–Cis4–A3, alkaa noin 268,4 ja uudestaan 269,8.",
+"soitin": "klarinetin matala rekisteri?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "Cis hankaa G–D-pohjaa vasten; kierros noin 1,4 s eli ei osu tahtiin",
+"varmuus": "todennäköinen"
+},
+{
+"t": 271.1,
+"loppu": 273,
+"mita": "Vastaus: F–E, sitten kaksi A4:ää, G ja laskeva F–E–D.",
+"soitin": "klarinetti",
+"laji": "melodia",
+"paino": 2,
+"suhde": "F duurisoinnun yllä kääntää värin takaisin haikeaksi",
+"varmuus": "todennäköinen"
+},
+{
+"t": 273,
+"loppu": 277,
+"mita": "Korkea D (D5 ja D6) jää pitkänä kellumaan ylös.",
+"soitin": "huilu tai viulut?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "yläurkupiste G-pohjalle, neljä sekuntia",
+"varmuus": "varma"
+},
+{
+"t": 273.3,
+"loppu": 274.3,
+"mita": "A–A–G–F–E oktaavia ylempänä ja kirkkaampana, huippu -36 dB.",
+"soitin": "kirkas puupuhallin?",
+"laji": "melodia",
+"paino": 3,
+"suhde": "kaiku klarinetin vastauksesta 271,8",
+"varmuus": "varma"
+},
+{
+"t": 275,
+"loppu": 275.9,
+"mita": "G-duurisointu paisuu paikallaan noin -37 dB:iin ja painuu heti takaisin.",
+"soitin": "puupuhaltimet ja jouset",
+"laji": "voima",
+"paino": 1,
+"suhde": "kirkas G-saareke päättyy",
+"varmuus": "varma"
+},
+{
+"t": 276.3,
+"loppu": 278.3,
+"mita": "Paimensävelmä D–C–D–C–B ja pudotus As:lle, sitten pelkkä häntä C–B–As uudestaan.",
+"soitin": "klarinetti",
+"laji": "melodia",
+"paino": 3,
+"suhde": "aihe palaa alkaen jo G-soinnun päällä, häntä kerrataan",
+"varmuus": "varma"
+},
+{
+"t": 276.4,
+"loppu": 277,
+"mita": "Pohja palaa G:ltä B:lle liukuen, ilman iskua.",
+"soitin": "matalat jouset",
+"laji": "basso",
+"paino": 2,
+"suhde": "yhdeksän sekunnin poikkeama ohi",
+"varmuus": "varma"
+},
+{
+"t": 278.5,
+"loppu": 279.2,
+"mita": "F5–G5 ponnahtavat ylös.",
+"soitin": "puupuhallin tai viulu?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "sama hyppy kuin 260,0, nyt heti hännän perään",
+"varmuus": "varma"
+},
+{
+"t": 278.5,
+"loppu": 282.8,
+"mita": "Solina palaa, B:n helmet noin 0,38 s:n välein.",
+"soitin": "jouset?",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "tästä se jatkuu kudoksena riemuun asti",
+"varmuus": "varma"
+},
+{
+"t": 279.2,
+"loppu": 283,
+"mita": "Es5-trilli värisee lähes neljä sekuntia ja himmenee.",
+"soitin": "puupuhallin?",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "yli kaksi kertaa pitempi kuin ensimmäinen",
+"varmuus": "varma"
+},
+{
+"t": 283.1,
+"loppu": 284,
+"mita": "Pyöreä kaksoisääni Es4–Ges4 astuu esiin, taso +5 dB.",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "es-molli, nyt melodiana",
+"varmuus": "todennäköinen"
+},
+{
+"t": 284,
+"loppu": 285.4,
+"mita": "Kaksoisääni laskee D–F:lle, mukana As: B-septimisointu.",
+"soitin": "käyrätorvet?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "tummin väri paimenessa (kirkkaus noin 850 Hz)",
+"varmuus": "varma"
+},
+{
+"t": 285.4,
+"loppu": 286.4,
+"mita": "Lopuksi yksi Es4 jää pitkänä ja sammuu solinaan.",
+"soitin": "käyrätorvi?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kolmen askeleen huokaus Ges/Es–F/D–Es",
+"varmuus": "varma"
+},
+{
+"t": 285.4,
+"loppu": 290,
+"mita": "Syke terävöityy: tasaisia lyöntejä noin 0,19 s:n välein, joka lyönti 4–5 dB:n huippuna.",
+"soitin": "jouset",
+"laji": "rytmi",
+"paino": 3,
+"suhde": "solina muuttuu taustasta moottoriksi",
+"varmuus": "varma"
+},
+{
+"t": 285.4,
+"loppu": 287,
+"mita": "Korkeita yksittäisiä pisteitä syttyy sykkeen päälle: G5, C6 (286,05) ja B5.",
+"soitin": "huilu?",
+"laji": "aluke",
+"paino": 2,
+"suhde": "kuin linnun näykkäisyjä",
+"varmuus": "varma"
+},
+{
+"t": 287.5,
+"loppu": 289.5,
+"mita": "As5 laskee G5:lle, joka jää pitkäksi yli sykkeen.",
+"soitin": "korkea puupuhallin?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "pisteet yhdistyvät linjaksi",
+"varmuus": "varma"
+},
+{
+"t": 290,
+"loppu": 291.4,
+"mita": "Matalampi ääni napsii G4–F4–G ja C6 välähtää yllä; taso hyppää noin 7 dB.",
+"soitin": "viulut ja puupuhaltimia?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kertosäkeen kaltainen vastaus ylemmälle G:lle",
+"varmuus": "todennäköinen"
+},
+{
+"t": 291.4,
+"loppu": 292.3,
+"mita": "Es–D-läikkä kahdessa oktaavissa nykäisee sykkeen läpi.",
+"soitin": "keski- ja yläääniä",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "valmistaa seuraavaa tihentymää",
+"varmuus": "todennäköinen"
+},
+{
+"t": 292.3,
+"loppu": 294.4,
+"mita": "A5 iskee kolmesti noin 0,7 s:n välein (292,35, 293,05, 293,8), G4 vastaa sen alla joka kerta.",
+"soitin": "kirkas puhallin?",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "A hankaa B-pohjaa vasten ja kiristää ennen riemua",
+"varmuus": "varma"
+},
+{
+"t": 294.6,
+"loppu": 297.3,
+"mita": "Es-pohja poistuu, F ja As avaavat soinnun (B–D–F–As) koko leveydeltä.",
+"soitin": "koko orkesteri",
+"laji": "sointu",
+"paino": 2,
+"suhde": "riemu alkaa; sointi levenee, voima ei vielä kasva",
+"varmuus": "varma"
+},
+{
+"t": 294.6,
+"loppu": 296.2,
+"mita": "Korkea riemusävelmä lähtee F6:sta ja putoilee Es–C–B–G–F.",
+"soitin": "korkeat puupuhaltimet?",
+"laji": "melodia",
+"paino": 3,
+"suhde": "viisisävelinen kansanlaulumainen kulku, joka on uusi",
+"varmuus": "varma"
+},
+{
+"t": 296.3,
+"loppu": 297.4,
+"mita": "Sama lasku uudestaan: Es–F–C–B–B–G.",
+"soitin": "korkeat puupuhaltimet?",
+"laji": "melodia",
+"paino": 2,
+"suhde": "varioitu toisto, sointi hetkeksi ohuempi (-40 dB)",
+"varmuus": "varma"
+},
+{
+"t": 297.5,
+"loppu": 298.4,
+"mita": "F6 huudahtaa kolmasti, välissä Es, taso ylös noin -31 dB:iin.",
+"soitin": "korkeat puupuhaltimet, muutakin mukana",
+"laji": "aluke",
+"paino": 3,
+"suhde": "laskun sijaan jäädään hakkaamaan huippua",
+"varmuus": "varma"
+},
+{
+"t": 298.4,
+"loppu": 299,
+"mita": "As5 ja As6 välähtävät G:n kanssa.",
+"soitin": "korkeat puupuhaltimet",
+"laji": "melodia",
+"paino": 1,
+"suhde": "septimisävel ylimpänä vie huippuun",
+"varmuus": "varma"
+},
+{
+"t": 299,
+"loppu": 300.8,
+"mita": "Paimenen huippu: F6 (299,1, -28 dB), pudotus C6:lle ja 300,0 uusi pitkä F6.",
+"soitin": "koko orkesteri, puupuhaltimet päällä",
+"laji": "voima",
+"paino": 3,
+"suhde": "koko keskivaiheen kovin ja kirkkain kohta",
+"varmuus": "varma"
+},
+{
+"t": 300.5,
+"loppu": 302.3,
+"mita": "Riemu sulaa: noin 12 dB pois kahdessa sekunnissa, syke jää alle.",
+"soitin": "koko orkesteri",
+"laji": "voima",
+"paino": 2,
+"suhde": "ei katkosta vaan pakkasen haihtuminen",
+"varmuus": "varma"
+},
+{
+"t": 301.2,
+"loppu": 303.5,
+"mita": "A5 kuuluu kahdesti, 301,2 ja 303,15, pitkänä solinan yllä.",
+"soitin": "puupuhallin?",
+"laji": "melodia",
+"paino": 1,
+"suhde": "muisto 292,3:n hankaavasta A:sta",
+"varmuus": "varma"
+},
+{
+"t": 303.7,
+"loppu": 304.6,
+"mita": "Basso häviää kokonaan alta: vajaan sekunnin ajan soi vain keski- ja ylärekisteri.",
+"soitin": "matalat jouset pois",
+"laji": "vari",
+"paino": 2,
+"suhde": "melodia jää hetkeksi ilmaan",
+"varmuus": "varma"
+},
+{
+"t": 303.8,
+"loppu": 305.1,
+"mita": "Paimensävelmä D–C–D–C–B–As pohjattomana, kahdessa oktaavissa.",
+"soitin": "puupuhaltimia ja viuluja?",
+"laji": "melodia",
+"paino": 3,
+"suhde": "aihe palaa riemun jälkeen; nyt As on oktaavia ylempänä, ei syvällä",
+"varmuus": "varma"
+},
+{
+"t": 304.6,
+"loppu": 306,
+"mita": "B–F-pohja laskeutuu takaisin alle ja paisuu -35 dB:iin.",
+"soitin": "matalat jouset",
+"laji": "basso",
+"paino": 2,
+"suhde": "osuu juuri sävelmän viimeiselle äänelle",
+"varmuus": "varma"
+},
+{
+"t": 305.4,
+"loppu": 306.9,
+"mita": "D–C pitkinä ja hyppy G5:lle.",
+"soitin": "puupuhallin",
+"laji": "melodia",
+"paino": 2,
+"suhde": "lyhennetty 255,5:n ja 260,0:n yhdistelmä",
+"varmuus": "varma"
+},
+{
+"t": 306.9,
+"loppu": 308.4,
+"mita": "Kolmas Es5-trilli, lyhyt ja solinan peittämä.",
+"soitin": "puupuhallin?",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "loppuu juuri harmonian vaihtoon",
+"varmuus": "varma"
+},
+{
+"t": 308.4,
+"loppu": 311.8,
+"mita": "Es-mollivarjo käy pohjan päällä kahdesti (308,4 ja 310,8), välissä B kirkastuu.",
+"soitin": "jouset ja puhaltimia",
+"laji": "sointu",
+"paino": 2,
+"suhde": "sama vuorottelu kuin 263 ja 265, idylli jää epävarmaksi",
+"varmuus": "varma"
+},
+{
+"t": 312.4,
+"loppu": 313.3,
+"mita": "Solina vaimenee ja lakkaa, helmien tilalle jää liikkumaton sointu B–D–As.",
+"soitin": "jouset",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "moottori sammuu ensi kerran sitten 278,5:n",
+"varmuus": "varma"
+},
+{
+"t": 313.2,
+"loppu": 314.4,
+"mita": "Pitkä D6, sitten C6 ja nopea kiepahdus B–As.",
+"soitin": "huilu",
+"laji": "melodia",
+"paino": 3,
+"suhde": "paimensävelmä kutistuneena oktaavia ylempänä",
+"varmuus": "varma"
+},
+{
+"t": 314.9,
+"loppu": 315.2,
+"mita": "Pelkkä kiepahdus C–B–As uudestaan, As jää soimaan.",
+"soitin": "huilu",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "aiheesta on jäljellä kolme säveltä",
+"varmuus": "varma"
+},
+{
+"t": 315.8,
+"loppu": 317,
+"mita": "B nousee puoliaskelen H:lle ja alle tulee Dis–Fis: vieras, tumma sointu paisuu noin -36 dB:iin.",
+"soitin": "keski- ja matala rekisteri, torvia?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "63 sekuntia hallinnut B horjahtaa ensi kerran puolisävelen",
+"varmuus": "varma"
+},
+{
+"t": 317,
+"loppu": 318.5,
+"mita": "Tumma värisevä sumu kulkee matalan ja keskirekisterin läpi, H painuu takaisin B:lle ja kaikki hiipuu -45 dB:iin.",
+"soitin": "jousten tremolo?",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "kuin pilvi; alla ei enää bassoa",
+"varmuus": "todennäköinen"
+},
+{
+"t": 318.6,
+"loppu": 319.7,
+"mita": "D6–C–D–C–B–As leveämpänä, melkein koko aihe.",
+"soitin": "huilu",
+"laji": "melodia",
+"paino": 3,
+"suhde": "kokonaisin muisto paimenesta ennen loppua; B–F-pohja hiipii vielä alle",
+"varmuus": "varma"
+},
+{
+"t": 320.3,
+"loppu": 320.6,
+"mita": "Kiepahdus C–B–As kerran perään.",
+"soitin": "huilu",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "kaiku edellisestä",
+"varmuus": "varma"
+},
+{
+"t": 321.2,
+"loppu": 322.3,
+"mita": "Basso putoaa Cis2:lle, päällä A–Cis–E–Gis: hämärä sointu täysin väärässä sävellajissa.",
+"soitin": "matalat jouset, muuta matalaa?",
+"laji": "sointu",
+"paino": 3,
+"suhde": "B-maailma murtuu; kirkkaus noin 730 Hz, koko jakson tummin",
+"varmuus": "varma"
+},
+{
+"t": 322.3,
+"loppu": 323.6,
+"mita": "A painuu Gis:lle, pohja väreilee Dis:n ja E:n sumussa ja sammuu -51 dB:iin.",
+"soitin": "matalat jouset, tremolo?",
+"laji": "sointu",
+"paino": 2,
+"suhde": "viimeinen basso ennen räjähdystä; Gis jää jäljelle",
+"varmuus": "varma"
+},
+{
+"t": 323.9,
+"loppu": 324.3,
+"mita": "D6–C–B kiepahtaa lähes tyhjässä, alla enää ohut Gis4 (As).",
+"soitin": "huilu, muita puupuhaltimia mukana",
+"laji": "kuvio",
+"paino": 3,
+"suhde": "lintu ilman metsää",
+"varmuus": "varma"
+},
+{
+"t": 324.8,
+"loppu": 325.2,
+"mita": "Sama kiepahdus viimeisen kerran, nyt alla oktaavin D5.",
+"soitin": "huilu ja toinen puupuhallin",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "kieppien sarja loppuu tähän",
+"varmuus": "varma"
+},
+{
+"t": 325.2,
+"loppu": 327,
+"mita": "D5 ja D6 jäävät soimaan yksin ja sammuvat -46:sta alle -60 dB:iin.",
+"soitin": "puupuhaltimet",
+"laji": "voima",
+"paino": 2,
+"suhde": "D on paimensävelmän ensimmäinen sävel ja nyt myös viimeinen",
+"varmuus": "varma"
+},
+{
+"t": 327,
+"loppu": 328.3,
+"mita": "Yli sekunti tyhjää, noin -64 dB.",
+"soitin": "ei kukaan",
+"laji": "tauko",
+"paino": 3,
+"suhde": "neljäs aukko tässä jaksossa",
+"varmuus": "varma"
+},
+{
+"t": 328.3,
+"loppu": 333.2,
+"mita": "Kirkas ja kova D–As–D (Gis): pelkkä tritonus, ei bassoa eikä terssiä.",
+"soitin": "huilu, klarinetti ja muut puupuhaltimet",
+"laji": "sointu",
+"paino": 3,
+"suhde": "sama tritonusydin kuin 197,3:n B–E-soinnussa, nyt korkealla; ei purkaudu",
+"varmuus": "varma"
+},
+{
+"t": 328.3,
+"loppu": 328.6,
+"mita": "Äänet tulevat porrastetusti: As5, sitten D6 ja viimeisenä D5.",
+"soitin": "puupuhaltimet",
+"laji": "aluke",
+"paino": 1,
+"suhde": "sointu avautuu kolmessa kymmenesosassa keskeltä ulospäin",
+"varmuus": "varma"
+},
+{
+"t": 329,
+"loppu": 333,
+"mita": "Sointu seisoo ja huojuu parin desibelin laineina, vähitellen -37:stä -43 dB:iin.",
+"soitin": "puupuhaltimet",
+"laji": "voima",
+"paino": 2,
+"suhde": "viisi sekuntia odotusta ilman tahdin tuntua",
+"varmuus": "varma"
+},
+{
+"t": 333.3,
+"loppu": 334.7,
+"mita": "Sointu lakkaa, As ensin ja D:t vähän myöhemmin, sitten tyhjää noin sekunti.",
+"soitin": "puupuhaltimet pois",
+"laji": "tauko",
+"paino": 3,
+"suhde": "tyyntä juuri ennen räjähdystä",
+"varmuus": "varma"
+},
+{
+"t": 334.7,
+"loppu": 335.9,
+"mita": "Matala ryöppy syöksyy pohjalta ja repäisee koko orkesterin Fis:lle: lähes 30 dB parissa kymmenesosassa.",
+"soitin": "matalat jouset ja koko orkesteri",
+"laji": "aluke",
+"paino": 3,
+"suhde": "jakson jyrkin aluke; tahti palaa samalla hitaaksi",
+"varmuus": "varma"
+},
+{
+"t": 336,
+"loppu": 336.8,
+"mita": "E–Gis–H lyödään Fis:n päälle, taso -20 dB: iskujen ryöppy eikä yksi sointu.",
+"soitin": "koko orkesteri",
+"laji": "sointu",
+"paino": 3,
+"suhde": "kehdon viisikko huutona; Fis ja Gis hankaavat, lyöntejä ei voi laskea varmasti",
+"varmuus": "varma"
+},
+{
+"t": 336.9,
+"loppu": 337.7,
+"mita": "Toinen ryhmä vastaa matalammalta: Fis-pohja ja E–B päällä, noin 5 dB hiljempaa.",
+"soitin": "jousia, muuta epävarmaa",
+"laji": "sointu",
+"paino": 2,
+"suhde": "sama Fis-dominantin tritonus (B/Ais–E) kuin yksinäisessä soinnussa 197,3",
+"varmuus": "varma"
+},
+{
+"t": 337.8,
+"loppu": 338.7,
+"mita": "Uusi matala ryöppy ja pitkä Fis, päällä kirkas Cis6.",
+"soitin": "matalat jouset ja koko orkesteri",
+"laji": "aluke",
+"paino": 3,
+"suhde": "huudon toinen kerta alkaa",
+"varmuus": "varma"
+},
+{
+"t": 338.7,
+"loppu": 339.5,
+"mita": "E–Gis-isku palaa yhtä kovana, ylhäällä Dis5 entistä terävämpänä.",
+"soitin": "koko orkesteri",
+"laji": "sointu",
+"paino": 3,
+"suhde": "toistaa 336,0:n",
+"varmuus": "varma"
+},
+{
+"t": 339.6,
+"loppu": 340,
+"mita": "Vastaaja tulee taas E–B:llä koko orkesterin perään.",
+"soitin": "epävarma, vaskea?",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "kysymys ja vastaus samassa tahdissa, kuten 336,9; jatkuu jakson yli",
+"varmuus": "varma"
+},
+{
+"t": 340,
+"loppu": 340.5,
+"soitin": "keskirekisteri, torvi/vaski?",
+"mita": "Vastausryhmän sointu E–B–E soi Fis-basson päällä kuin Fis-septimisointu, ja jää auki.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "edellisen huudon kaiku, sama sointu palaa 348,2 ja 350,9",
+"varmuus": "varma"
+},
+{
+"t": 340.5,
+"loppu": 343.3,
+"soitin": "keskiäänet, jouset?",
+"mita": "Laskeva vastaus: pitkä Gis4, Fis4 (341,4) ja pudotus D4:lle (342,4).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "palaa voimakkaampana 352,0",
+"varmuus": "varma"
+},
+{
+"t": 340.5,
+"loppu": 343.3,
+"soitin": "basso",
+"mita": "Fis2 ja heikompi H1 pysyvät paikallaan koko vastauksen alla.",
+"laji": "basso",
+"paino": 2,
+"suhde": "sama pohja 351,0–354,8",
+"varmuus": "varma"
+},
+{
+"t": 342.4,
+"loppu": 343.3,
+"soitin": "ylä-äänet",
+"mita": "D4:n yllä D5 ja A5 kirkastuvat ja voima kasvaa noin 7 dB seuraavaan tahtiin.",
+"laji": "voima",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 343.4,
+"loppu": 344.2,
+"soitin": "keskirekisteri",
+"mita": "Sointu on hetken e-molli: E, G ja H päällekkäin, basso siirtyy Fis:ltä pois.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "sama käänne 354,7",
+"varmuus": "varma"
+},
+{
+"t": 344.2,
+"loppu": 346.2,
+"soitin": "koko kudos, viulut?",
+"mita": "e-molli purkautuu H-duuriin: Fis4, H4 ja Dis4 soivat tasaisesti, Fis3 vahvana sisällä.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "laskevan vastauksen määränpää, palaa 355,6",
+"varmuus": "varma"
+},
+{
+"t": 346.2,
+"loppu": 347.2,
+"soitin": "sellot ja bassot",
+"mita": "H-duurin alta nousee sakea matala ryöppy D2:n tienoilta, samalla kokonaisvoima painuu -35 dB:iin.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "työntää huudon liikkeelle, uudestaan 349,1",
+"varmuus": "varma"
+},
+{
+"t": 347.2,
+"loppu": 348.1,
+"soitin": "koko orkesteri",
+"mita": "Huuto: Gis4, E4 ja kirkas Dis5 iskevät yhtä aikaa, voima hyppää noin 12 dB.",
+"laji": "sointu",
+"paino": 3,
+"suhde": "toistuu 350,0",
+"varmuus": "varma"
+},
+{
+"t": 348.2,
+"loppu": 349,
+"soitin": "torvi/vaski?",
+"mita": "Toinen ryhmä vastaa nopeilla lyönneillä soinnulla E–B–E, ja Fis-basso palaa heti alle.",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "vastaus edelliseen huutoon",
+"varmuus": "varma"
+},
+{
+"t": 349.1,
+"loppu": 350,
+"soitin": "matalat jouset, yläpuolella puhaltimia?",
+"mita": "Ryöppy nousee uudestaan leveämpänä, ja sen päällä soivat G4, G5 ja Cis6 vieraana sointuna.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "kuten 346,2, sakeampi",
+"varmuus": "varma"
+},
+{
+"t": 350,
+"loppu": 350.9,
+"soitin": "koko orkesteri",
+"mita": "Huuto tulee uudestaan: Gis4–E4–Dis5, noin -22 dB, sitten nopea pudotus.",
+"laji": "sointu",
+"paino": 3,
+"suhde": "347,2 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 350.9,
+"loppu": 351.8,
+"soitin": "vastausryhmä",
+"mita": "Vastaus E–B–E neljästi tai viidesti sykähtäen; viimeinen kerta tällä soinnulla.",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "kuten 348,2, tämän jälkeen katoaa",
+"varmuus": "varma"
+},
+{
+"t": 351.9,
+"loppu": 352.8,
+"soitin": "jouset",
+"mita": "Yläreuna tyhjenee ja kudos ohenee: vain Gis4, E4 ja Fis-basso, -34 dB.",
+"laji": "vari",
+"paino": 2,
+"suhde": "hengähdys ennen laulun toista kertaa",
+"varmuus": "varma"
+},
+{
+"t": 352,
+"loppu": 354.7,
+"soitin": "viulut?",
+"mita": "Laskeva vastaus toisen kerran: Gis4, sitten E ja Fis yhdessä (352,8), ja D4 (353,7).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "340,5 uudestaan, voima kasvaa -34:stä -25 dB:iin",
+"varmuus": "varma"
+},
+{
+"t": 354.7,
+"loppu": 355.6,
+"soitin": "keskiäänet",
+"mita": "e-molli taas: E3, G3, H3 ja E4; Fis-basso väistyy hetkeksi alta.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kuten 343,4",
+"varmuus": "varma"
+},
+{
+"t": 355.6,
+"loppu": 356.5,
+"soitin": "koko kudos",
+"mita": "H-duuri aukeaa Fis4:n ja H4:n varaan, Fis-basso palaa ja sointu paisuu 8 dB.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kuten 344,2, kovempana",
+"varmuus": "varma"
+},
+{
+"t": 356.5,
+"loppu": 357.5,
+"soitin": "viulut tai puupuhaltimet?",
+"mita": "Nopea nousu keskeltä ylös, noin Gis4:stä D5:een, rikkoo levollisen H-duurin.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "johtaa suoraan iskuihin",
+"varmuus": "varma"
+},
+{
+"t": 357.6,
+"loppu": 358.4,
+"soitin": "koko orkesteri, vaskia",
+"mita": "Uusi vaihe alkaa: Fis-basson päällä kirkas hankaus Gis, Cis, D ja Dis6, sointi kirkastuu 1700:sta 2360 hertsiin.",
+"laji": "taite",
+"paino": 3,
+"suhde": "laulu loppuu, iskut alkavat",
+"varmuus": "varma"
+},
+{
+"t": 357.6,
+"loppu": 406.9,
+"soitin": "matalat jouset ja patarumpu?",
+"mita": "Fis2 lukittuu urkupisteeksi lähes 50 sekunniksi, mikä tahansa sointu sen päällä vaihtuukin.",
+"laji": "basso",
+"paino": 3,
+"suhde": "kestää viimeiseen iskuun asti, H liittyy välillä mukaan",
+"varmuus": "varma"
+},
+{
+"t": 357.6,
+"loppu": 378.8,
+"soitin": "altot tai 2. viulut?",
+"mita": "Sisällä Cis4 ja D4 huojuvat taukoamatta puolisävelen väliä kuin hidas trilli.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "yhtenäinen aaltoviiva kuuden iskutahdin läpi",
+"varmuus": "todennäköinen"
+},
+{
+"t": 358.5,
+"loppu": 360.2,
+"soitin": "korkea rekisteri",
+"mita": "Lyöntien yläsävel pysyy D6:lla ja valahtaa lopussa Cis6:lle (359,7).",
+"laji": "melodia",
+"paino": 2,
+"suhde": "seuraavassa tahdissa sama askel ylempää: Dis–Cis–H",
+"varmuus": "varma"
+},
+{
+"t": 360.3,
+"loppu": 361.1,
+"soitin": "koko orkesteri",
+"mita": "Seuraava pitkä isku on 5 dB kovempi, ylimpänä Dis6 ja Gis4 keskellä.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "357,6 korotettuna",
+"varmuus": "varma"
+},
+{
+"t": 361.2,
+"loppu": 362.9,
+"soitin": "korkea rekisteri",
+"mita": "Lyöntien jälkeen yläääni laskee Cis6:lle ja H5:lle, voima vajoaa -21:stä -29 dB:iin.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "jatkaa kohdan 359,7 laskua",
+"varmuus": "varma"
+},
+{
+"t": 363,
+"loppu": 363.8,
+"soitin": "korkeat puupuhaltimet tai trumpetti?",
+"mita": "Yllätys: korkea F6 ja B4–B5 leikkaavat Fis-pohjaa vasten, räikein sointu tähän asti.",
+"laji": "sointu",
+"paino": 3,
+"suhde": "ei viisikkoa tässä tahdissa, melodia ottaa paikan",
+"varmuus": "varma"
+},
+{
+"t": 363,
+"loppu": 365.6,
+"soitin": "ylä- ja keskiäänet",
+"mita": "Välilaulu laskee pitkin äänin: B4, Gis4 (363,9) ja E4 (364,7).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "laskevan vastauksen sukua, B-alulla",
+"varmuus": "varma"
+},
+{
+"t": 365.6,
+"loppu": 366.4,
+"soitin": "matalat ja keskijouset?",
+"mita": "Juoksu pyyhkäisee Fis3:sta ylös H4:n tuntumaan, melodia seisoo Fis4:llä.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "ensimmäinen kolmesta peräkkäisestä noususta",
+"varmuus": "varma"
+},
+{
+"t": 365.8,
+"loppu": 368.3,
+"soitin": "korkea rekisteri",
+"mita": "Ylääääni kiipeää askelin Cis6, D6 (366,9), Dis6 (367,7), E6 (368,0).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "kääntää edellisten tahtien laskun nousuksi",
+"varmuus": "varma"
+},
+{
+"t": 366.4,
+"loppu": 366.9,
+"soitin": "basso",
+"mita": "Yksittäinen matala Cis2 pilkahtaa Fis-pohjan alla ja katoaa.",
+"laji": "basso",
+"paino": 1,
+"varmuus": "todennäköinen"
+},
+{
+"t": 366.7,
+"loppu": 368.3,
+"soitin": "keskiäänet",
+"mita": "Kaksi uutta nousevaa pyyhkäisyä (366,7 ja 367,4) kasaa kudosta.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "365,8:n juoksu tihentyneenä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 368.4,
+"loppu": 369.2,
+"soitin": "koko orkesteri, patarumpu",
+"mita": "Nousu räjähtää: Fis5, A4 ja D4 yhdessä, noin -18,7 dB.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "kuuden iskutahdin ketjun alku",
+"varmuus": "varma"
+},
+{
+"t": 369.3,
+"loppu": 370.9,
+"soitin": "keskirekisteri",
+"mita": "Gis ja A hankaavat vierekkäin D:tä vasten, ja voima valuu 8 dB alas ennen seuraavaa iskua.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "hankaus ei purkaudu",
+"varmuus": "varma"
+},
+{
+"t": 371,
+"loppu": 371.8,
+"soitin": "koko orkesteri",
+"mita": "Sama iso sointu uudestaan jyrkemmin alukkein, -20 dB.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "368,4 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 371.1,
+"loppu": 371.6,
+"soitin": "keskiäänet",
+"mita": "Soinnun sisältä syöksyy lyhyt kuvio A4:stä alas D4:lle.",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "vastaliike 368:n nousuille",
+"varmuus": "todennäköinen"
+},
+{
+"t": 373.1,
+"loppu": 373.6,
+"soitin": "korkea rekisteri",
+"mita": "H5 syttyy jo ennen tahdinalkua kohotahtina, muu kudos on ohut.",
+"laji": "aluke",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 373.6,
+"loppu": 375.3,
+"soitin": "koko orkesteri",
+"mita": "Harmonia siirtyy: H on nyt sekä ylhäällä että bassossa Fis:n päällä, sointu kirkastuu.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "yläsävel nousee edellisestä tahdista",
+"varmuus": "varma"
+},
+{
+"t": 376.2,
+"loppu": 377,
+"soitin": "koko orkesteri",
+"mita": "A4, E4 ja E6 vaihtavat värin Fis-molliseptimiksi, huippu -18 dB.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kolmas eri sointu saman basson päällä",
+"varmuus": "varma"
+},
+{
+"t": 377.8,
+"loppu": 378.8,
+"soitin": "kudos",
+"mita": "Äkillinen ohennus: A laskee Gis4:lle ja voima putoaa -28 dB:iin.",
+"laji": "voima",
+"paino": 2,
+"suhde": "syvin notko juuri ennen kovinta sysäystä",
+"varmuus": "varma"
+},
+{
+"t": 378.9,
+"loppu": 379.7,
+"soitin": "koko orkesteri",
+"mita": "Jättimäinen sysäys: Cis5 ja Gis4 leveänä, voima hyppää 12 dB noin -15,5 dB:iin.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "vaihe siirtyy uudelle voimatasolle",
+"varmuus": "varma"
+},
+{
+"t": 378.9,
+"loppu": 381.4,
+"soitin": "matalat jouset",
+"mita": "Iskun alta nousee juoksu F3:n seudulle, ja 380,7 kuuluu toinen matala pyörähdys.",
+"laji": "kuvio",
+"paino": 1,
+"suhde": "palaa 383,4",
+"varmuus": "todennäköinen"
+},
+{
+"t": 380,
+"loppu": 381.4,
+"soitin": "korkea rekisteri",
+"mita": "E5 jää kirkkaana soimaan Cis5:n päälle lyöntien yli ja haipuu.",
+"laji": "melodia",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 381.5,
+"loppu": 384.1,
+"soitin": "trumpetti tai torvi?",
+"mita": "Keskellä laulaa Gis4, joka nousee B4:lle (382,3) ja pysyy siinä.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "vastaliike muiden äänten laskulle",
+"varmuus": "varma"
+},
+{
+"t": 383.4,
+"loppu": 384.1,
+"soitin": "korkea rekisteri",
+"mita": "F5 pistää B4:n ja Cis:n päälle, sointu kiristyy ja voima hiipuu -26 dB:iin.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "B–F-hankaus kuten 363,0",
+"varmuus": "varma"
+},
+{
+"t": 384.2,
+"loppu": 385.9,
+"soitin": "trumpetti ja pasuuna",
+"mita": "Vaskien huokaus: pitkä E4 (E5) valahtaa puolisävelen Dis4:lle (385,1).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "tahti ilman viisikkoa, välilaulu",
+"varmuus": "todennäköinen"
+},
+{
+"t": 384.4,
+"loppu": 394.9,
+"soitin": "huilut, piccolo tai viulut?",
+"mita": "Yläreunassa Fis6 ja G6 värisevät leveänä nauhana kolmen tahdin läpi.",
+"laji": "vari",
+"paino": 2,
+"suhde": "loppuu kerralla, kun laulu alkaa 395,1",
+"varmuus": "varma"
+},
+{
+"t": 385.9,
+"loppu": 386.8,
+"soitin": "ylä-äänet",
+"mita": "Huokaus jää H4:n ja Fis4:n varaan, A3 säilyy septiminä alla.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "odottaa purkausta, joka tulee vain osittain",
+"varmuus": "varma"
+},
+{
+"t": 386.8,
+"loppu": 389.4,
+"soitin": "koko orkesteri",
+"mita": "Isku Cis5–E4–A3, jonka jälkeen viisi lyöntiä sulautuu tasaiseen -17 dB:n seinään.",
+"laji": "rytmi",
+"paino": 3,
+"suhde": "kolmen ketjun alku",
+"varmuus": "varma"
+},
+{
+"t": 388.8,
+"loppu": 389.5,
+"soitin": "kudos",
+"mita": "Seinä sortuu vajaassa sekunnissa -27 dB:iin, E5 ja A5 jäävät viimeisiksi.",
+"laji": "voima",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 389.6,
+"loppu": 390.4,
+"soitin": "koko orkesteri, matala isku",
+"mita": "Fis4–Fis5 iskee oktaaveina, alla lyhyt tömähdys H1:n tuntumassa, -15 dB.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "sävel nousee Cis:stä Fis:ään",
+"varmuus": "varma"
+},
+{
+"t": 390.8,
+"loppu": 392.1,
+"soitin": "ylä-äänet",
+"mita": "Lyönneistä paljastuu Dis5: iskujen seassa soi hetken puhdas H-duuri.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "muistuma 344:n ja 355:n H-duurista",
+"varmuus": "varma"
+},
+{
+"t": 392.3,
+"loppu": 393.2,
+"soitin": "koko orkesteri",
+"mita": "Sama isku: Fis ja Cis5 avokvinttinä, terssi puuttuu.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "389,6 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 393.3,
+"loppu": 394.9,
+"soitin": "ylä-äänet",
+"mita": "Dis5 täyttää soinnun taas H-duuriksi, sitten kaikki vaimenee -26 dB:iin.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "390,8 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 395.1,
+"loppu": 398.4,
+"soitin": "trumpetti tai torvet?",
+"mita": "Yllätys: iskujen sijaan leveä laulu neljällä pitkällä äänellä, A4, Gis4 (396,0), E4 (396,8), Fis4 (397,8).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "laskeva vastaus täydellä voimalla, lopussa nousu takaisin",
+"varmuus": "varma"
+},
+{
+"t": 397.8,
+"loppu": 398.4,
+"soitin": "koko kudos",
+"mita": "Laulun päätösääni Fis lepää H-duurisoinnulla, H liittyy bassoon.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "lyhyt purkaus ennen viimeistä paria",
+"varmuus": "varma"
+},
+{
+"t": 398.4,
+"loppu": 400.4,
+"soitin": "kudos",
+"mita": "Voima vajoaa -23 dB:n tasangolle kahdeksi sekunniksi, vain H–Fis-pohja jatkuu.",
+"laji": "voima",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 399,
+"loppu": 400.4,
+"soitin": "viulut?",
+"mita": "Pitkä nousuasteikko Gis5–A5–H5 ja edelleen E6:n yli kiipeää yksin kirkkauteen.",
+"laji": "kuvio",
+"paino": 3,
+"suhde": "pisin nousu iskujaksossa",
+"varmuus": "varma"
+},
+{
+"t": 400.5,
+"loppu": 401.3,
+"soitin": "koko orkesteri",
+"mita": "Jakson kovin isku, noin -12,5 dB: E, Fis, H ja Cis pinottuina ilman terssiä.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "nousun päämäärä",
+"varmuus": "varma"
+},
+{
+"t": 402.1,
+"loppu": 403.2,
+"soitin": "kudos",
+"mita": "Lyöntien jälkeen sointu valuu -28 dB:iin, H ja Fis jäävät pohjalle.",
+"laji": "voima",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 403.2,
+"loppu": 405.1,
+"soitin": "koko orkesteri",
+"mita": "Sama kvarttisointu uudestaan, lyönnit alkavat jyrkästi 404,2.",
+"laji": "rytmi",
+"paino": 3,
+"suhde": "400,5 toistuu hiukan heikompana",
+"varmuus": "varma"
+},
+{
+"t": 406,
+"loppu": 406.9,
+"soitin": "koko orkesteri",
+"mita": "Viimeinen isku: Fis4, Dis5 ja Cis, bassoon ilmestyy A; aluke on parin sekunnin huippu.",
+"laji": "aluke",
+"paino": 3,
+"suhde": "viisi lyöntiä jää tulematta",
+"varmuus": "varma"
+},
+{
+"t": 406.5,
+"loppu": 407.6,
+"soitin": "koko orkesteri",
+"mita": "Kaikki alle C5:n katkeaa runsaassa sekunnissa, salin kaiku sammuu ylhäältä alas.",
+"laji": "taite",
+"paino": 3,
+"suhde": "50 sekunnin Fis-pohja loppuu",
+"varmuus": "varma"
+},
+{
+"t": 407,
+"loppu": 414.2,
+"soitin": "viulut",
+"mita": "Korkea A5 jää yksin ja seisoo seitsemän sekuntia hieman sykkien.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "kasvaa esiin iskun sisältä",
+"varmuus": "varma"
+},
+{
+"t": 407,
+"loppu": 409.5,
+"soitin": "viulut, tremolo?",
+"mita": "A:n alla värisevä ääni liukuu alas Fis5–E5–Dis5, ja C6 soi yllä: A–C–Dis.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "vähennetty sointu ilman pohjaa",
+"varmuus": "todennäköinen"
+},
+{
+"t": 410.4,
+"loppu": 412.4,
+"soitin": "viulut",
+"mita": "Hento siirtymä: C6 nousee Cis6:lle ja Dis5 E5:lle, sointu muuttuu A-duuriksi.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "valoisa hetki, joka kestää kaksi sekuntia",
+"varmuus": "varma"
+},
+{
+"t": 411.3,
+"loppu": 414,
+"soitin": "ylimmät viulut",
+"mita": "Ylääääni käy Dis6:lla, nousee E6:lle (412,0) ja palaa Dis6:lle (413,0).",
+"laji": "melodia",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 412.4,
+"loppu": 416.9,
+"soitin": "alempi viuluääni",
+"mita": "Alaääni laskee askel askeleelta: Cis5, C5 (413,5), H4 (414,6), A4 (415,2), Gis4 (415,8).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "koko jakson laskeva linja",
+"varmuus": "varma"
+},
+{
+"t": 414.2,
+"loppu": 414.5,
+"soitin": "viulut",
+"mita": "A5 päästää irti ja voima notkahtaa 8 dB, kuin jousen vaihto tai hengitys.",
+"laji": "tauko",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 414.7,
+"loppu": 416.4,
+"soitin": "ylimmät viulut",
+"mita": "Yläääni aloittaa uudestaan H5:ltä ja nousee Cis6:lle, kun alaääni jatkaa laskua.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "äänet loittonevat toisistaan",
+"varmuus": "varma"
+},
+{
+"t": 416,
+"loppu": 421,
+"soitin": "viulut",
+"mita": "Gis4, H, D5 ja F5 muodostavat leijuvan vähennetyn soinnun, joka ei purkaudu.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "sama hajoamisen väri kuin 407",
+"varmuus": "varma"
+},
+{
+"t": 416.2,
+"loppu": 416.45,
+"soitin": "viulut",
+"mita": "Lyhyt paisutus -31 dB:iin katkeaa heti, kun Cis6 putoaa H5:lle.",
+"laji": "voima",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 417.3,
+"loppu": 421,
+"soitin": "sisä-ääni",
+"mita": "Sisällä pieni kaarre: H4 soi, laskee A4:lle (419,0) ja Gis4:lle (419,3).",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kaiku kohdan 414,6 laskusta",
+"varmuus": "varma"
+},
+{
+"t": 418,
+"loppu": 421.2,
+"soitin": "ylimmät viulut",
+"mita": "Yläääni etsii reittiä: Gis5–A5–H5–Cis6 (419,4) ja takaisin H5:lle.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "toistaa kohdan 414,7 huipun hiljempaa",
+"varmuus": "varma"
+},
+{
+"t": 420,
+"loppu": 423.3,
+"soitin": "viulut",
+"mita": "Hidas sammuminen -36:sta -50 dB:iin, yläsävelet karisevat pois.",
+"laji": "voima",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 421.3,
+"loppu": 424.1,
+"soitin": "ylimmät viulut",
+"mita": "Viimeinen kiipeäminen Gis5–A5–H5 päätyy nyt C6:lle eikä Cis6:lle.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "varioi 418,0:aa, puolisävelen ero muuttaa sävyn",
+"varmuus": "varma"
+},
+{
+"t": 423.3,
+"loppu": 426,
+"soitin": "jouset?",
+"mita": "Pimeästä löytyy F-duuri: F5 ja A4, sitten C5 liittyy (424,4).",
+"laji": "sointu",
+"paino": 3,
+"suhde": "ensimmäinen puhdas kolmisointu iskujen jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 426.1,
+"loppu": 427,
+"soitin": "yläääni",
+"mita": "F5 huokaa puolisävelen E5:lle, ja voima putoaa -50 dB:iin.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "sama huokaus 436,3",
+"varmuus": "varma"
+},
+{
+"t": 427,
+"loppu": 433.5,
+"soitin": "puhaltimet tai jaetut jouset?",
+"mita": "Uusi matalampi ryhmä: H3, F4 ja A4 yhdessä, F-duuri myrkyttyy tritonuksella.",
+"laji": "sointu",
+"paino": 3,
+"suhde": "seisoo yli kuusi sekuntia purkautumatta",
+"varmuus": "varma"
+},
+{
+"t": 428.1,
+"loppu": 429.2,
+"soitin": "sama ryhmä",
+"mita": "Sointu paisuu puolessa sekunnissa 12 dB ja vajoaa heti takaisin.",
+"laji": "voima",
+"paino": 3,
+"suhde": "heikommat henkäykset 429,9 ja 431,5",
+"varmuus": "varma"
+},
+{
+"t": 432.3,
+"loppu": 433.6,
+"soitin": "ohut yläääni",
+"mita": "Hiljainen D5 syttyy soinnun sisään ja johtaa C5:lle.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "valmistaa F-duurin paluuta",
+"varmuus": "varma"
+},
+{
+"t": 433.4,
+"loppu": 433.9,
+"soitin": "kaikki",
+"mita": "Osuuden hiljaisin kohta, -54 dB: H3 lakkaa ja melkein mitään ei soi.",
+"laji": "tauko",
+"paino": 3,
+"suhde": "noin 40 dB iskujen huipun alapuolella",
+"varmuus": "varma"
+},
+{
+"t": 433.8,
+"loppu": 436.3,
+"soitin": "jouset?",
+"mita": "F-duuri palaa: C5 esiin ensin, sitten A4 ja F5 (434,6).",
+"laji": "sointu",
+"paino": 2,
+"suhde": "423,3 hiljempana ja toisessa järjestyksessä",
+"varmuus": "varma"
+},
+{
+"t": 436.3,
+"loppu": 436.9,
+"soitin": "yläääni",
+"mita": "F5 laskee taas E5:lle.",
+"laji": "melodia",
+"paino": 1,
+"suhde": "kuten 426,1",
+"varmuus": "varma"
+},
+{
+"t": 436.9,
+"loppu": 440.1,
+"soitin": "puhaltimet tai jouset?",
+"mita": "H palaa kahdessa oktaavissa ja yläääni nousee Fis5:lle, vaikka F4 soi alla: jäytävä F–Fis-riitasointu.",
+"laji": "sointu",
+"paino": 3,
+"suhde": "427,0 varioituna, nyt ylöspäin",
+"varmuus": "varma"
+},
+{
+"t": 438.8,
+"loppu": 439,
+"soitin": "matala tömähdys, näppäys tai salin ääni?",
+"mita": "Lyhyt kumea töksähdys pohjalla, heikompi samanlainen jo 437,5.",
+"laji": "aluke",
+"paino": 1,
+"varmuus": "epävarma"
+},
+{
+"t": 440.1,
+"loppu": 446,
+"soitin": "altot tai sellot, tremolo?",
+"mita": "Riitasointu katkeaa ja sen tilalle syttyy rakeinen värinä E3:n ja Gis3:n välille.",
+"laji": "taite",
+"paino": 3,
+"suhde": "loitsu 3 alkaa, Gis3 pysyy 490:een asti",
+"varmuus": "varma"
+},
+{
+"t": 440.2,
+"loppu": 443.1,
+"soitin": "englannintorvi tai altto?",
+"mita": "Loitsun lause vahvoin yläsävelin: lyhyt D, pitkä sykkivä E (440,7), D (442,2), C (442,85), päätös A:lle.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "palaa lähes samana 445,9",
+"varmuus": "todennäköinen"
+},
+{
+"t": 440.7,
+"loppu": 440.9,
+"soitin": "näppäys tai aksentti?",
+"mita": "Terävä E4 aloittaa E-äänen, sama napsahdus toistuu 443,5, 446,35 ja 449,2.",
+"laji": "aluke",
+"paino": 1,
+"suhde": "noin 2,8 s välein",
+"varmuus": "varma"
+},
+{
+"t": 443.1,
+"loppu": 445.6,
+"soitin": "trumpetti ja klarinetti?",
+"mita": "Toinen ääni vastaa: A4, toistuva H4 (443,6–445,0) ja paluu A4:lle, D ja E soivat kvintteinä alla.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "alempi, kolme ylempää, paluu alas; vastaa 440,2:een",
+"varmuus": "varma"
+},
+{
+"t": 444.1,
+"loppu": 445.2,
+"soitin": "trumpetti?",
+"mita": "Kirkas liikkumaton Fis5 huutaa vastauksen päälle, voima +5 dB.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "palaa 449,7 ja 455,3",
+"varmuus": "varma"
+},
+{
+"t": 445.4,
+"loppu": 445.9,
+"soitin": "huudon soitin tai viulut?",
+"mita": "Huuto ryöppyää nopeana kuviona C5:n tienoilta alas C4:lle.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "kuten 451,1 ja 456,7",
+"varmuus": "varma"
+},
+{
+"t": 445.8,
+"loppu": 491.4,
+"soitin": "sellot ja bassot",
+"mita": "Pohjalle alkaa levoton juoksutus D2:n ja H2:n välillä, aallot noin puolen sekunnin välein.",
+"laji": "basso",
+"paino": 3,
+"suhde": "sakeuttaa kaiken loitsun loppuun asti",
+"varmuus": "varma"
+},
+{
+"t": 445.9,
+"loppu": 448.7,
+"soitin": "englannintorvi tai altto?",
+"mita": "Lause toisen kerran: pitkä E (446,4), D (447,8), C (448,5) ja A.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "440,2 uudestaan, nyt basson yllä",
+"varmuus": "varma"
+},
+{
+"t": 448.7,
+"loppu": 451,
+"soitin": "trumpetti ja klarinetti?",
+"mita": "Vastaus A4–H4–A4 (450,6), päällä huuto Fis5 449,7–450,7.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "443,1 toistuu lähes samana",
+"varmuus": "varma"
+},
+{
+"t": 451,
+"loppu": 451.4,
+"soitin": "viulut tai puupuhaltimet?",
+"mita": "Ryöppy alas H4:stä C4:n alle, ja voima laskee 7 dB.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "445,4 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 451.7,
+"loppu": 454.3,
+"soitin": "englannintorvi tai altto?",
+"mita": "Kolmas lause nousee: E vain ohimennen, pitkä Fis (452,0–453,4), sitten D–E–C.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "huippu askelta ylempänä kuin ennen",
+"varmuus": "todennäköinen"
+},
+{
+"t": 454.3,
+"loppu": 456.2,
+"soitin": "trumpetti, vaskia?",
+"mita": "Vastaus alkaa nyt suoraan H4:ltä ja nousee Cis5:lle (455,3), yllä Fis5 0,9 s.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "varioi 443,1:tä, vastaus nousee samalla kuin kysymys",
+"varmuus": "varma"
+},
+{
+"t": 456.2,
+"loppu": 457.1,
+"soitin": "trumpetti, sitten ryöppy",
+"mita": "A4 jää soimaan, sen ali putoaa kolmas ryöppy (456,7).",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "tämän jälkeen Fis5-huudot loppuvat",
+"varmuus": "varma"
+},
+{
+"t": 457.3,
+"loppu": 462.6,
+"soitin": "kaksi keskiääntä",
+"mita": "Kysymys ja vastaus alkavat sulautua: Fis4 (457,3 ja 459,7), välissä E, lopuksi E4 (461,2) ja D4 (461,9).",
+"laji": "melodia",
+"paino": 2,
+"suhde": "selvä vuorottelu hämärtyy",
+"varmuus": "todennäköinen"
+},
+{
+"t": 462.4,
+"loppu": 465,
+"soitin": "jouset",
+"mita": "Kudos himmenee ja ohenee -45 dB:iin, vain Fis4 ja ohut Cis6 soivat basson yllä.",
+"laji": "vari",
+"paino": 2,
+"suhde": "notko ennen Gis-nousua",
+"varmuus": "varma"
+},
+{
+"t": 465.3,
+"loppu": 466.8,
+"soitin": "viulut?",
+"mita": "Melodia murtautuu Gis4:lle ja pitää sen puolitoista sekuntia, voima kasvaa 6 dB.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "huippuääni on kiivennyt E–Fis–Gis",
+"varmuus": "varma"
+},
+{
+"t": 466.8,
+"loppu": 469.6,
+"soitin": "viulut ja toinen ääni",
+"mita": "Fis4, taas Gis4 (467,7), Fis4 (468,6) ja E4 (469,1): lauseet limittyvät ilman taukoa.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kaanonmainen tihennys",
+"varmuus": "varma"
+},
+{
+"t": 469.4,
+"loppu": 470.5,
+"soitin": "kudos",
+"mita": "Yhtäkkinen vajoama -35:stä -46 dB:iin, matala jyrinä jää paljaaksi.",
+"laji": "voima",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 470.5,
+"loppu": 472.7,
+"soitin": "keskirekisteri",
+"mita": "Laskeva lause: Gis4, Fis4 (471,0), E4 (471,95) ja pudotus selvälle C4:lle (472,3).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "loitsun häntä pitkänä ja paljaana",
+"varmuus": "varma"
+},
+{
+"t": 473.2,
+"loppu": 474.4,
+"soitin": "viulut?",
+"mita": "Vastaliike ylös: H4–C5 (473,45) ja E5 (473,9), voima +7 dB.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "kääntää edellisen laskun",
+"varmuus": "varma"
+},
+{
+"t": 474.3,
+"loppu": 480.2,
+"soitin": "sellot ja bassot",
+"mita": "Basso lakkaa kiipeämästä ja takertuu kahteen ääneen, Dis2 ja H2.",
+"laji": "basso",
+"paino": 2,
+"suhde": "juoksutus palaa väljempänä 480,4",
+"varmuus": "todennäköinen"
+},
+{
+"t": 474.9,
+"loppu": 476.9,
+"soitin": "kaksi ääntä oktaaveina?",
+"mita": "C soi kahdesti (474,9 ja 476,4), välissä D ja F: C ja F hankaavat basson H:ta ja Dis:iä vasten.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "kirein kohta loitsun keskellä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 477.1,
+"loppu": 479.5,
+"soitin": "keskirekisteri",
+"mita": "A4 ja H4 vilahtavat, ja alle jää E4:n ja F4:n puolisävelhankaus, joka hiipuu.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "purkautuu alas C:n kautta D4:lle 479,7",
+"varmuus": "varma"
+},
+{
+"t": 479.7,
+"loppu": 481.2,
+"soitin": "viulu?",
+"mita": "D4 seisoo lähes yksin puolitoista sekuntia ja sointi tummenee.",
+"laji": "vari",
+"paino": 2,
+"suhde": "hengähdys ennen nousua",
+"varmuus": "varma"
+},
+{
+"t": 481.3,
+"loppu": 483.1,
+"soitin": "keskiäänet",
+"mita": "Gis4–Fis4 (482,0)–E4 (482,7): loitsun häntä vielä kerran, voima -43 dB.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "470,5 lyhennettynä",
+"varmuus": "varma"
+},
+{
+"t": 482.4,
+"loppu": 485.2,
+"soitin": "viulut, kaikki jouset",
+"mita": "Paisutus -43:sta -26 dB:iin alle kolmessa sekunnissa, kirkkaus lähes kaksinkertaistuu.",
+"laji": "voima",
+"paino": 3,
+"suhde": "jaksoa hallinnut hiljainen taso murtuu",
+"varmuus": "varma"
+},
+{
+"t": 483,
+"loppu": 490.6,
+"soitin": "altot tai torvet?",
+"mita": "Keskellä Gis3 alkaa sykkiä irrallisina töytäisyinä vajaan puolen sekunnin välein.",
+"laji": "rytmi",
+"paino": 2,
+"suhde": "tasainen värinä muuttunut jyskeeksi",
+"varmuus": "varma"
+},
+{
+"t": 483.1,
+"loppu": 485.5,
+"soitin": "viulut",
+"mita": "Paisutuksen päällä laskeva Gis5–Fis5 (483,6), jota alempi oktaavi toistaa: Gis4 (484,1) ja Fis4 (484,6).",
+"laji": "melodia",
+"paino": 3,
+"suhde": "sama ele kahdessa korkeudessa",
+"varmuus": "varma"
+},
+{
+"t": 484.7,
+"loppu": 486.4,
+"soitin": "viulut",
+"mita": "Ensimmäinen nousujuoksu H4–C5–D5–E5 ja ylös A5:lle.",
+"laji": "kuvio",
+"paino": 3,
+"suhde": "aloittaa limittäisten nousujen sarjan",
+"varmuus": "varma"
+},
+{
+"t": 485.7,
+"loppu": 487.3,
+"soitin": "altot tai sellot?",
+"mita": "Oktaavia alempi ryhmä vastaa: H3–C4–D4–E4–Fis4–Gis4.",
+"laji": "kuvio",
+"paino": 3,
+"suhde": "imitoi 484,7:ää",
+"varmuus": "varma"
+},
+{
+"t": 487.5,
+"loppu": 488.4,
+"soitin": "viulut",
+"mita": "Ylempi ryhmä nousee taas H4–C5–D5.",
+"laji": "kuvio",
+"paino": 2,
+"suhde": "484,7 toistuu",
+"varmuus": "varma"
+},
+{
+"t": 488.6,
+"loppu": 490.1,
+"soitin": "altot tai sellot?",
+"mita": "Alempi nousu H3:sta Gis4:lle, mutta nyt Cis C:n paikalla: sävy kirkastuu.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "485,7 varioituna, vie kohti uutta sävellajia",
+"varmuus": "varma"
+},
+{
+"t": 490.6,
+"loppu": 491.5,
+"soitin": "kudos",
+"mita": "Juoksut pysähtyvät Cis-mollisointuun Gis4–Cis–E5, basso painuu B2:lle.",
+"laji": "sointu",
+"paino": 2,
+"suhde": "odotussointu laulun edellä",
+"varmuus": "varma"
+},
+{
+"t": 491.2,
+"loppu": 491.6,
+"soitin": "matalat jouset",
+"mita": "45 sekuntia jyrissyt pohja vaikenee hetkeksi, sointu roikkuu tyhjän päällä.",
+"laji": "tauko",
+"paino": 2,
+"suhde": "katkaisee loitsun, laulu alkaa heti perään",
+"varmuus": "varma"
+},
+{
+"t": 491.6,
+"loppu": 493.7,
+"soitin": "täydet jouset ja muita",
+"mita": "Laulu syöksyy sisään: Cis5:n jälkeen leveä Dis4 kantaa, basso ryöppyää alhaalta ylös.",
+"laji": "taite",
+"paino": 3,
+"suhde": "kehto palaa täytenä loitsun jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 491.7,
+"loppu": 502.9,
+"soitin": "matalat jouset",
+"mita": "Iso kaari ylös ja alas kerran tahdissa; huipuilla (493,3, 496,4, 498,9, 501,7) alarekisteri tyhjenee kokonaan.",
+"laji": "basso",
+"paino": 3,
+"suhde": "puolen sekunnin aallot venyvät kolmen sekunnin hyökyiksi",
+"varmuus": "varma"
+},
+{
+"t": 493.7,
+"loppu": 497.3,
+"soitin": "keski- ja ylä-äänet",
+"mita": "Laulu jatkuu Cis–H (494,6)–Cis (495,6), ja F4 pistää väliin 496,4.",
+"laji": "melodia",
+"paino": 2,
+"suhde": "voima hellittää -23:sta -30 dB:iin",
+"varmuus": "todennäköinen"
+},
+{
+"t": 497.4,
+"loppu": 499.2,
+"soitin": "täysi kudos",
+"mita": "Uusi sysäys: H4 vaihtuu B4:ksi (497,9) ja Dis4 jää pitkäksi, huippu -22,5 dB.",
+"laji": "melodia",
+"paino": 3,
+"suhde": "laulun toinen kaari lähtee ylhäältä",
+"varmuus": "varma"
+},
+{
+"t": 499.3,
+"loppu": 500,
+"soitin": "keskiäänet",
+"mita": "Gis4 ja Cis5 käväisevät ja palaavat Dis:n ja B:n sointuun.",
+"laji": "sointu",
+"paino": 1,
+"varmuus": "todennäköinen"
+},
+{
+"t": 510,
+"loppu": 510.6,
+"mita": "Pitkä Cis5 kaksinnettuna oktaavilla Cis6, alla A ja Fis: fis-mollin väri.",
+"laji": "melodia",
+"soitin": "korkeat jouset ja puhaltimet?",
+"paino": 2,
+"suhde": "jatkaa nousevaa viisikkojen sarjaa ennen täysiä iskuja",
+"varmuus": "varma"
+},
+{
+"t": 510.7,
+"loppu": 512.4,
+"mita": "Matala aalto laskeutuu A2:n seudulta Cis2:een ja kääntyy.",
+"laji": "basso",
+"soitin": "sellot ja bassot?",
+"paino": 2,
+"suhde": "aallon toiseksi viimeinen kaari ennen iskuja",
+"varmuus": "varma"
+},
+{
+"t": 510.8,
+"loppu": 511.6,
+"mita": "Melodia putoaa Cis5:stä Gis-säveleen (Gis5), ja alle tulevat H ja E; voima laskee noin 5 dB.",
+"laji": "melodia",
+"soitin": "korkea rekisteri, jouset?",
+"paino": 2,
+"suhde": "vastaus edelliseen pitkään Cisiin",
+"varmuus": "varma"
+},
+{
+"t": 511.7,
+"loppu": 513.4,
+"mita": "Cis5 palaa pitkänä, ja kello 512,6 sen päälle syttyy Cis6 ja A5: sama sävel kirkastuu kesken soinnin.",
+"laji": "vari",
+"soitin": "korkeat jouset, päälle puhaltimia?",
+"paino": 2,
+"suhde": "toistaa edellisen tahdin, kirkkaampana",
+"varmuus": "varma"
+},
+{
+"t": 512.6,
+"loppu": 513.3,
+"mita": "Matala aalto nousee huippuunsa Cis3–Fis3 samalla hetkellä, kun ylä-ääni kirkastuu.",
+"laji": "basso",
+"soitin": "sellot?",
+"paino": 1,
+"suhde": "aallon viimeinen huippu",
+"varmuus": "todennäköinen"
+},
+{
+"t": 513.55,
+"loppu": 514.45,
+"mita": "Toinen pudotus Gis5:lle, ja koko sointi vajoaa noin -33 dB:iin: hengenveto ennen iskua.",
+"laji": "voima",
+"soitin": "koko kudos",
+"paino": 2,
+"suhde": "kuoppa, josta isku hyppää 13 dB",
+"varmuus": "varma"
+},
+{
+"t": 514.5,
+"loppu": 515.4,
+"mita": "Koko orkesteri lyö H–Fis-soinnin, jonka sisällä hankaa Cis4; voima hyppää 13 dB.",
+"laji": "aluke",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "aallon päätös: juoksu lakkaa kuin seinään",
+"varmuus": "varma"
+},
+{
+"t": 514.5,
+"loppu": 527.5,
+"mita": "Basso lukittuu Fis2:een eikä enää aaltoile; H-sointu seisoo kvarttisekstinä dominanttinsa päällä.",
+"laji": "basso",
+"soitin": "bassot, sellot, matalat vasket?",
+"paino": 3,
+"suhde": "liike muuttuu paikallaan seisovaksi urkupisteeksi",
+"varmuus": "varma"
+},
+{
+"t": 515.43,
+"loppu": 516.2,
+"mita": "Viisi nopeaa lyöntiä (515.43, .59, .73, .88, 516.04), ja soinnun väliin ilmestyy Dis4: hankaus aukeaa H-duuriksi.",
+"laji": "kuvio",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "viisikko täysin paljaana",
+"varmuus": "varma"
+},
+{
+"t": 516.3,
+"loppu": 517.2,
+"mita": "Yläpää katkeaa, ja jäljelle jää tumma Fis2–H3, joka hiipuu iskujen tasolta -33 dB:iin ennen seuraavaa iskua.",
+"laji": "tauko",
+"soitin": "matala kaiku, torvia?",
+"paino": 2,
+"suhde": "kuoppa kahden iskun välissä",
+"varmuus": "varma"
+},
+{
+"t": 517.29,
+"loppu": 518.1,
+"mita": "Sama isku uudestaan jyrkemmin: jakson terävin aluke ja huippu noin -14 dB, Fis6 leikkaa päällä.",
+"laji": "aluke",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "kovempi ja kirkkaampi kuin 514.5",
+"varmuus": "varma"
+},
+{
+"t": 518.26,
+"loppu": 519.1,
+"mita": "Toiset viisi lyöntiä, nyt leveänä kohisevana pintana, ja Dis4 on taas mukana.",
+"laji": "kuvio",
+"soitin": "koko orkesteri, patarumpu",
+"paino": 3,
+"suhde": "parin toinen, lyönnit tasaisemmin kovia",
+"varmuus": "varma"
+},
+{
+"t": 519.2,
+"loppu": 520.05,
+"mita": "Sointi putoaa taas mataliin H–Fis-ääniin ja vajoaa noin 20 dB.",
+"laji": "tauko",
+"soitin": "matalat vasket?",
+"paino": 2,
+"suhde": "odotus: tällä kertaa ei tulekaan viisikkoa",
+"varmuus": "varma"
+},
+{
+"t": 520.08,
+"loppu": 521,
+"mita": "Vaski-isku E–Gis–H Fis-basson päällä: E-duuri väärällä bassolla, ylinnä E5–E6.",
+"laji": "sointu",
+"soitin": "trumpetit ja pasuunat",
+"paino": 3,
+"suhde": "katkaisee viisikkoparit, uusi väri kerralla",
+"varmuus": "varma"
+},
+{
+"t": 521.04,
+"loppu": 522.75,
+"mita": "Yläsävel astuu E:stä D:hen, ja sointu tummuu h-molliksi H–D–Fis.",
+"laji": "sointu",
+"soitin": "trumpetit ja pasuunat",
+"paino": 3,
+"suhde": "edellisen H-duurin Dis on vaihtunut D:ksi",
+"varmuus": "varma"
+},
+{
+"t": 521.04,
+"loppu": 523.8,
+"mita": "Tasainen isku noin 0,46 sekunnin välein (521.04, .48, .97, 522.40, .81, 523.28, .75).",
+"laji": "rytmi",
+"soitin": "vasket",
+"paino": 2,
+"suhde": "loitsun neljäsosakävely vaskilla ennen aikojaan",
+"varmuus": "varma"
+},
+{
+"t": 522.81,
+"loppu": 523.7,
+"mita": "Yläsävel nousee takaisin E:lle H:n ja Fisin päällä, ja sointi alkaa ohentua.",
+"laji": "melodia",
+"soitin": "trumpetti?",
+"paino": 2,
+"suhde": "kaarros E–D–E sulkeutuu",
+"varmuus": "varma"
+},
+{
+"t": 523.75,
+"loppu": 524.4,
+"mita": "Viimeinen tömäys: melodia nousee Fisille, E4 loistaa ja alle tulee B: sointu kääntyy Fis-septimiksi.",
+"laji": "sointu",
+"soitin": "patarumpu ja matalat, vasket väistyvät",
+"paino": 3,
+"suhde": "H-sointu vaihtuu dominantiksi, joka jää auki yli kolmeksikymmeneksi sekunniksi",
+"varmuus": "varma"
+},
+{
+"t": 524.2,
+"loppu": 525.5,
+"mita": "Koko orkesteri putoaa pois: noin 20 dB runsaassa sekunnissa, ja kirkkaus puolittuu.",
+"laji": "taite",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "voiman maailma päättyy, luonto alkaa kaiun sisältä",
+"varmuus": "varma"
+},
+{
+"t": 525,
+"loppu": 528,
+"mita": "Kaiun alta paljastuu hiljainen Fis–B–Cis–E, joka on ollut siellä jo iskun aikana.",
+"laji": "sointu",
+"soitin": "matalat jouset ja puhaltimet?",
+"paino": 2,
+"suhde": "sama sointu kuin iskussa, vain kuori puuttuu",
+"varmuus": "varma"
+},
+{
+"t": 525.8,
+"loppu": 527.9,
+"mita": "Keskellä vuorottelevat B4 ja H4 tuskin kuuluvasti, noin -44 dB.",
+"laji": "kuvio",
+"soitin": "keskiääni, klarinetti tai altot?",
+"paino": 1,
+"suhde": "tausta alkaa hiljaa ennen melodiaa",
+"varmuus": "todennäköinen"
+},
+{
+"t": 528.08,
+"loppu": 529,
+"mita": "Paimen alkaa: vähän pitempi B4, perään lyhyitä H:n, B:n ja Cisin keinahduksia.",
+"laji": "melodia",
+"soitin": "klarinetti?",
+"paino": 3,
+"suhde": "paimensävelmä palaa matalampana ja tummempana",
+"varmuus": "varma"
+},
+{
+"t": 528.9,
+"loppu": 529.4,
+"mita": "Aiheen lopussa keskiääni liukuu Gisin seudulta E4:lle.",
+"laji": "melodia",
+"soitin": "klarinetti tai fagotti?",
+"paino": 1,
+"suhde": "lauseen häntä, laskeva",
+"varmuus": "todennäköinen"
+},
+{
+"t": 529.68,
+"loppu": 530.4,
+"mita": "Paimen aloittaa saman B4:n uudestaan, voimakkaammin (-37 dB).",
+"laji": "melodia",
+"soitin": "klarinetti?",
+"paino": 2,
+"suhde": "kertaa 528.1:n, lause ei jatku vielä",
+"varmuus": "varma"
+},
+{
+"t": 530.46,
+"loppu": 531.1,
+"mita": "Oktaavia ylempää vastataan: B5–Gis5–B5, kirkas pieni kieppi.",
+"laji": "melodia",
+"soitin": "ylempi puupuhallin?",
+"paino": 2,
+"suhde": "vastaus alemmalle paimenelle",
+"varmuus": "varma"
+},
+{
+"t": 531.3,
+"loppu": 532,
+"mita": "Kieppi jatkuu: käväisy Dis6:n ja Cis6:n seudulla, sitten Gis5 ja B5 uudestaan.",
+"laji": "melodia",
+"soitin": "ylempi puupuhallin?",
+"paino": 2,
+"suhde": "muunnelma edellisestä vastauksesta",
+"varmuus": "todennäköinen"
+},
+{
+"t": 531.8,
+"loppu": 532.7,
+"mita": "Alempi ääni kipuaa C5:een ja valuu E4:lle: terssin mittainen liuku toisen äänen alla.",
+"laji": "melodia",
+"soitin": "keskiääni?",
+"paino": 1,
+"suhde": "kaksi ääntä limittyy",
+"varmuus": "todennäköinen"
+},
+{
+"t": 532.9,
+"loppu": 534.4,
+"mita": "Yksi ääni pysähtyy Fis5:lle puoleksitoista sekunniksi, ja muu keinuu sen alla.",
+"laji": "melodia",
+"soitin": "puupuhallin tai viulu?",
+"paino": 2,
+"suhde": "ensimmäinen levähdys paimenen lauseissa",
+"varmuus": "varma"
+},
+{
+"t": 534.47,
+"loppu": 535.4,
+"mita": "Uusi yritys: C5 ja Cis6 yhtä aikaa, nykäisy ylös 5 dB:n kuopasta, sitten E5–Dis5–Cis5 alas.",
+"laji": "melodia",
+"soitin": "kaksi puupuhallinta?",
+"paino": 2,
+"suhde": "lause lyhenee, vuorottelu tihenee",
+"varmuus": "todennäköinen"
+},
+{
+"t": 535.95,
+"loppu": 537.6,
+"mita": "Korkein ääni kiepahtaa Fis6–E6–Fis6–E6 ja laskeutuu Dis6:lle: paimen on noussut oktaaveja ylös.",
+"laji": "melodia",
+"soitin": "klarinetti ja muita puupuhaltimia",
+"paino": 3,
+"suhde": "kolmas ja korkein porras saman aiheen nousussa",
+"varmuus": "varma"
+},
+{
+"t": 537.8,
+"loppu": 538.7,
+"mita": "Paimen vaikenee, ja sointu vaihtuu kerralla: Fis-basson päällä H ja D, h-molli.",
+"laji": "sointu",
+"soitin": "jouset?",
+"paino": 2,
+"suhde": "dominantti yrittää purkautua, mutta basso ei liiku",
+"varmuus": "varma"
+},
+{
+"t": 538.8,
+"loppu": 540.3,
+"mita": "Sointu keinahtaa takaisin Cis–E-äänille; Cis4 hehkuu keskellä.",
+"laji": "sointu",
+"soitin": "keskirekisteri",
+"paino": 1,
+"suhde": "purkaus perutaan",
+"varmuus": "todennäköinen"
+},
+{
+"t": 540.4,
+"loppu": 541.1,
+"mita": "H–D kolahtaa toisen kerran, vain vähäksi aikaa.",
+"laji": "sointu",
+"soitin": "keskirekisteri",
+"paino": 1,
+"suhde": "toistaa 537.8:n heikompana",
+"varmuus": "varma"
+},
+{
+"t": 541.2,
+"loppu": 542.7,
+"mita": "Pelkkää taustaa ilman melodiaa: B4 ja H4 vuorottelevat, E4 jää yksin soimaan.",
+"laji": "kuvio",
+"soitin": "keskiäänet",
+"paino": 1,
+"suhde": "tyhjä hetki ennen soinnunvaihtoa",
+"varmuus": "varma"
+},
+{
+"t": 542.8,
+"loppu": 543.4,
+"mita": "Basso liukuu Fis2:lta Dis2:lle, ja sointi muuttuu Es–G–B–Des-soinnuksi.",
+"laji": "sointu",
+"soitin": "matalat jouset, basso",
+"paino": 3,
+"suhde": "28 sekunnin Fis-pohja irtoaa, pieni terssi alas",
+"varmuus": "varma"
+},
+{
+"t": 542.8,
+"loppu": 547,
+"mita": "Väri kirkastuu hiljaa: ylös syttyy D6 ja B5, vaikka voima pysyy -43 dB:ssä.",
+"laji": "vari",
+"soitin": "jouset, kone kuulee myös basson",
+"paino": 2,
+"suhde": "sama tausta toisessa valossa",
+"varmuus": "varma"
+},
+{
+"t": 543.4,
+"loppu": 546.6,
+"mita": "Keinunta H3:n alla: G3 ja F3 vilahtavat vuoron perään sekunnin välein B3:n alla.",
+"laji": "kuvio",
+"soitin": "altot tai sellot?",
+"paino": 1,
+"suhde": "sisä-ääni, joka vain täällä nousee esiin",
+"varmuus": "todennäköinen"
+},
+{
+"t": 546.9,
+"loppu": 547.5,
+"mita": "Melodia herää: D6 ja B5, pieni pudotus A5:lle, voima +5 dB.",
+"laji": "melodia",
+"soitin": "klarinetti?",
+"paino": 2,
+"suhde": "päättää neljän sekunnin melodiattoman kohdan",
+"varmuus": "varma"
+},
+{
+"t": 547.6,
+"loppu": 548.6,
+"mita": "Kiepit kipuavat B5:stä Cis6:n ja D6:n kautta F6:lle.",
+"laji": "melodia",
+"soitin": "puupuhaltimia",
+"paino": 2,
+"suhde": "vastaa 535.9:n korkeaa huippua Es-soinnussa",
+"varmuus": "varma"
+},
+{
+"t": 548.8,
+"loppu": 549.9,
+"mita": "Alempi ääni laulaa B4–Cis5–C5 ja nousee B5:n kanssa oktaaviksi.",
+"laji": "melodia",
+"soitin": "klarinetti?",
+"paino": 2,
+"suhde": "paimen ottaa vuoron alempaa",
+"varmuus": "todennäköinen"
+},
+{
+"t": 550,
+"loppu": 550.5,
+"mita": "Kirkas F5 seisoo puoli sekuntia: soinnun nooni, ei purkaudu heti.",
+"laji": "melodia",
+"soitin": "puupuhallin, vaski?",
+"paino": 2,
+"suhde": "kieputuksen pysäyttävä sävel",
+"varmuus": "varma"
+},
+{
+"t": 550.55,
+"loppu": 551,
+"mita": "Nopea kiepahdus alas: Dis5–Cis5–C5–Cis5.",
+"laji": "kuvio",
+"soitin": "sama puupuhallin",
+"paino": 2,
+"suhde": "purkaa edellisen pitkän F:n",
+"varmuus": "varma"
+},
+{
+"t": 551.7,
+"loppu": 552.5,
+"mita": "Yksinäinen puhdas Cis6 kaukana muiden yläpuolella.",
+"laji": "melodia",
+"soitin": "huilu?",
+"paino": 3,
+"suhde": "kutsu, johon ei vielä vastata",
+"varmuus": "varma"
+},
+{
+"t": 552.48,
+"loppu": 553,
+"mita": "Basso nousee takaisin Fis2:lle, ja Fis–B–Cis–E palaa; B4 pitää yhteyden sointujen välillä.",
+"laji": "sointu",
+"soitin": "matalat jouset",
+"paino": 2,
+"suhde": "Es-retki oli kymmenen sekuntia, nyt kotona",
+"varmuus": "varma"
+},
+{
+"t": 553,
+"loppu": 554.8,
+"mita": "Hiipuu -46 dB:iin; Gis4 ja E4 sipisevät tasaisin sykäyksin noin 0,2 s välein.",
+"laji": "voima",
+"soitin": "keskiäänet",
+"paino": 1,
+"suhde": "tyhjennys ennen paimenen paluuta",
+"varmuus": "varma"
+},
+{
+"t": 554.87,
+"loppu": 555.4,
+"mita": "Paimen palaa ylempää: B5 ja sen päällä Cis6, terävä aluke.",
+"laji": "melodia",
+"soitin": "klarinetti",
+"paino": 3,
+"suhde": "528.1:n aihe oktaavia ylempänä",
+"varmuus": "varma"
+},
+{
+"t": 555.5,
+"loppu": 556,
+"mita": "Häntä putoaa Gis5–Fis5–E5.",
+"laji": "kuvio",
+"soitin": "puupuhallin",
+"paino": 2,
+"suhde": "paimenen lause taittuu alas",
+"varmuus": "varma"
+},
+{
+"t": 556.55,
+"loppu": 556.95,
+"mita": "Sama häntä Gis5–Fis5–E5 uudestaan, hiljempaa.",
+"laji": "kuvio",
+"soitin": "puupuhallin",
+"paino": 2,
+"suhde": "kaiku edellisestä",
+"varmuus": "varma"
+},
+{
+"t": 557.3,
+"loppu": 558.4,
+"mita": "Samalla alarekisteri täyttyy sameaksi, D3 ja H2 kohisevat, ja basso alkaa vajota Fisiltä.",
+"laji": "vari",
+"soitin": "matalat jouset",
+"paino": 2,
+"suhde": "kevyt pohja vaihtuu sakeaksi",
+"varmuus": "varma"
+},
+{
+"t": 557.4,
+"loppu": 558.05,
+"mita": "Hyppy Cis6:lle ja siitä Dis6–E6; voima nousee -32 dB:iin.",
+"laji": "melodia",
+"soitin": "huilu",
+"paino": 3,
+"suhde": "vie loppuun 551.7:n yksinäisen kutsun",
+"varmuus": "varma"
+},
+{
+"t": 558.1,
+"loppu": 560.3,
+"mita": "Korkea H5 jää värisemään B5:n kanssa ja sammuu yli kahdessa sekunnissa.",
+"laji": "kuvio",
+"soitin": "huilu?",
+"paino": 2,
+"suhde": "trilli paimenen lauseen perässä",
+"varmuus": "varma"
+},
+{
+"t": 558.5,
+"loppu": 560,
+"mita": "Basso käy Cis2:lla, ja keskelle jää Cis4–E4.",
+"laji": "basso",
+"soitin": "bassot ja sellot",
+"paino": 2,
+"suhde": "uusi pohjasävel, jonka jälkeen basso heiluu Fis–H–Cis",
+"varmuus": "varma"
+},
+{
+"t": 560,
+"loppu": 562.2,
+"mita": "Melodia poissa. Sointi vajoaa -47 dB:iin, ja vain tasainen 0,2 s:n syke jää H4:n ja Gis4:n seudulle.",
+"laji": "rytmi",
+"soitin": "keskiäänet, näppäilyä?",
+"paino": 2,
+"suhde": "tausta astuu etualalle",
+"varmuus": "varma"
+},
+{
+"t": 560,
+"loppu": 578.8,
+"mita": "Pohjana sumea matto Fis2–H2–Cis3, jossa yksittäiset äänet eivät enää erotu.",
+"laji": "vari",
+"soitin": "matalat jouset, tremolo tai nopea kuvio?",
+"paino": 2,
+"suhde": "sakeampi kuin ensimmäinen paimenjakso",
+"varmuus": "varma"
+},
+{
+"t": 562.3,
+"loppu": 562.75,
+"mita": "Pehmeä Fis4 paisuu hämärästä ja vetäytyy: +9 dB ja takaisin.",
+"laji": "melodia",
+"soitin": "torvi tai alttoääni?",
+"paino": 2,
+"suhde": "uuden, hitaan sisämelodian ensimmäinen sävel",
+"varmuus": "varma"
+},
+{
+"t": 563.7,
+"loppu": 564.3,
+"mita": "Ylhäällä pieni kieppi Cis6–D6 ja takaisin, ohut kuin linnun ääni.",
+"laji": "kuvio",
+"soitin": "korkea puupuhallin tai viulu?",
+"paino": 1,
+"suhde": "jäänne paimenen koristeista",
+"varmuus": "todennäköinen"
+},
+{
+"t": 564.4,
+"loppu": 566.4,
+"mita": "Lyhyt Gis4 ja siitä pitkä Fis4, joka kantaa lähes kaksi sekuntia.",
+"laji": "melodia",
+"soitin": "torvi tai alttoääni?",
+"paino": 2,
+"suhde": "562.3:n sävel saa etusävelen",
+"varmuus": "varma"
+},
+{
+"t": 566.8,
+"loppu": 567.8,
+"mita": "Kevyempi vastaus ylempää: Gis4 ja H4 paksuuntuvat, päällä Fis5 ja E6.",
+"laji": "sointu",
+"soitin": "ylä-äänet",
+"paino": 1,
+"suhde": "H–E-sävy tunkee Fis-pohjan päälle",
+"varmuus": "todennäköinen"
+},
+{
+"t": 568.6,
+"loppu": 571.8,
+"mita": "Sisämelodia nousee hitaasti Dis4–E4–Fis4 ja jää Fisille.",
+"laji": "melodia",
+"soitin": "viulut tai altot",
+"paino": 2,
+"suhde": "kokoaa aiemmat irtosävelet yhdeksi lauseeksi",
+"varmuus": "varma"
+},
+{
+"t": 571.7,
+"loppu": 573,
+"mita": "Basso siirtyy selvästi Cis2:lle runsaaksi sekunniksi.",
+"laji": "basso",
+"soitin": "kontrabassot",
+"paino": 2,
+"suhde": "dominantin dominantti käväisee",
+"varmuus": "varma"
+},
+{
+"t": 573,
+"loppu": 574.1,
+"mita": "Jakson hiljaisin pohja, -48 dB; sykkeen kovimmat pisteet osuvat 573.7:ään ja 574.1:een.",
+"laji": "voima",
+"soitin": "kaikki",
+"paino": 1,
+"suhde": "kuoppa ennen uutta väriä",
+"varmuus": "varma"
+},
+{
+"t": 574.12,
+"loppu": 575.5,
+"mita": "Kirkas Gis5 napsahtaa, ja sen alle aukeaa H3–E4–Gis4: E-duuri H-pohjalla.",
+"laji": "sointu",
+"soitin": "puupuhaltimet ja jouset?",
+"paino": 3,
+"suhde": "ensimmäinen kunnon valonvaihdos yli 15 sekuntiin",
+"varmuus": "varma"
+},
+{
+"t": 574.75,
+"loppu": 575.8,
+"mita": "Hyppelevä linja: Cis6–H5–Fis5–Gis5–Cis5–E5, irtonaisia pisteitä.",
+"laji": "melodia",
+"soitin": "huilu tai klarinetti?",
+"paino": 2,
+"suhde": "uusi, kulmikas aihe paimenen kierteiden sijaan",
+"varmuus": "todennäköinen"
+},
+{
+"t": 576.4,
+"loppu": 578.1,
+"mita": "Hyppely kertautuu: Cis6, B5 kahdesti, sitten Fis5 kahdesti; alla sama H–E–Gis.",
+"laji": "melodia",
+"soitin": "huilu tai klarinetti?",
+"paino": 2,
+"suhde": "varioi 574.7:ää, laajempi pudotus",
+"varmuus": "todennäköinen"
+},
+{
+"t": 578.4,
+"loppu": 578.9,
+"mita": "Linja päätyy kahteen lyhyeen Cis5:een kuin koputukseen.",
+"laji": "kuvio",
+"soitin": "sama puupuhallin?",
+"paino": 1,
+"suhde": "valmistaa seuraavan pitkän Cisin",
+"varmuus": "varma"
+},
+{
+"t": 579,
+"loppu": 579.75,
+"mita": "Cis soi kerralla neljässä oktaavissa (Cis2–Cis5) Fisin kanssa, +7 dB.",
+"laji": "sointu",
+"soitin": "jouset ja torvia?",
+"paino": 2,
+"suhde": "syke pysähtyy hetkeksi pitkään ääneen",
+"varmuus": "varma"
+},
+{
+"t": 579.8,
+"loppu": 581.3,
+"mita": "H4 ottaa vallan E4:n ja Gisin kanssa, syke jatkuu tiheämpänä.",
+"laji": "sointu",
+"soitin": "keskiäänet",
+"paino": 1,
+"suhde": "purkaa Cisin askeleen alas",
+"varmuus": "varma"
+},
+{
+"t": 581.4,
+"loppu": 582.3,
+"mita": "Cis2 ja Cis4 palaavat pehmeämmin, ja melodia lepää Cisillä.",
+"laji": "basso",
+"soitin": "kontrabassot ja keskiääni",
+"paino": 2,
+"suhde": "toistaa 579.0:n heikompana",
+"varmuus": "varma"
+},
+{
+"t": 582.6,
+"loppu": 584.6,
+"mita": "Gis4 kasvaa kudoksen sisältä kahdessa sekunnissa -43 dB:stä -31 dB:iin.",
+"laji": "voima",
+"soitin": "viulu ensin, sitten torvi?",
+"paino": 3,
+"suhde": "kutsun pitkä alkuääni, ei iskua vaan paisutus",
+"varmuus": "varma"
+},
+{
+"t": 584.7,
+"loppu": 585.7,
+"mita": "Kutsu putoaa kvartin Gis4–Dis4, ja samalla viisi nopeaa lyöntiä sykkii.",
+"laji": "melodia",
+"soitin": "käyrätorvi",
+"paino": 3,
+"suhde": "kehdon viisikko tunkeutuu luontoon",
+"varmuus": "varma"
+},
+{
+"t": 585.75,
+"loppu": 586.2,
+"mita": "Dis4 taittuu Cis4:lle, ja ääni häviää.",
+"laji": "melodia",
+"soitin": "käyrätorvi",
+"paino": 2,
+"suhde": "kutsun häntä, puuttuu alkuosan viisikoista",
+"varmuus": "varma"
+},
+{
+"t": 586.26,
+"loppu": 587,
+"mita": "Kutsu toistuu puolisävelaskelta alempaa G4:ltä, ja alla soi yllättäen C-duuri C–E–G.",
+"laji": "sointu",
+"soitin": "käyrätorvi, matalat puhaltimet?",
+"paino": 3,
+"suhde": "vieras sävellaji Fis-pohjan päällä",
+"varmuus": "varma"
+},
+{
+"t": 587.1,
+"loppu": 588.15,
+"mita": "Pudotus G4–D4, bassossa G2: sointu avautuu G–D-kvintiksi, viisikko sykkii alla.",
+"laji": "melodia",
+"soitin": "käyrätorvi",
+"paino": 3,
+"suhde": "sama kvarttiputous kuin 584.7",
+"varmuus": "varma"
+},
+{
+"t": 588.2,
+"loppu": 588.75,
+"mita": "D4 vajoaa Cis4:lle, ja kaikki hupenee -45 dB:iin.",
+"laji": "voima",
+"soitin": "käyrätorvi",
+"paino": 2,
+"suhde": "molemmat kutsut päätyvät samaan Cisiin",
+"varmuus": "varma"
+},
+{
+"t": 588.85,
+"loppu": 589.55,
+"mita": "Hiljainen B3 paikkaa kohdan, bassossa Cis2: Fis-sointu pilkahtaa.",
+"laji": "sointu",
+"soitin": "altot tai fagotti?",
+"paino": 1,
+"suhde": "kutsun G-maailma pyyhitään pois",
+"varmuus": "todennäköinen"
+},
+{
+"t": 589.6,
+"loppu": 591,
+"mita": "E6:n alla sisä-ääni laskee G4–H3–D4–Cis4.",
+"laji": "melodia",
+"soitin": "keskiääni?",
+"paino": 1,
+"suhde": "vastaliike paikallaan olevalle katolle",
+"varmuus": "todennäköinen"
+},
+{
+"t": 589.62,
+"loppu": 593.65,
+"mita": "Korkea E6 syttyy ja pysyy neljä sekuntia liikkumatta, E5 kaksintaa.",
+"laji": "melodia",
+"soitin": "huilu tai viulut?",
+"paino": 3,
+"suhde": "kattosävel, joka ei välitä alla olevista soinnuista",
+"varmuus": "varma"
+},
+{
+"t": 591.15,
+"loppu": 592.4,
+"mita": "Sisä-ääni nousee E4–Fis4 ja lepää; basso käväisee Cis2:lla.",
+"laji": "melodia",
+"soitin": "alttoääni, bassot",
+"paino": 2,
+"suhde": "palauttaa 562–571:n Fis-melodian",
+"varmuus": "varma"
+},
+{
+"t": 593.72,
+"loppu": 594.7,
+"mita": "E6 katkeaa, ja kutsun vastaus tulee H3:lla ja Cisillä, pehmeänä.",
+"laji": "melodia",
+"soitin": "puhaltimia?",
+"paino": 2,
+"suhde": "vastaa 583.9:n kutsuun kaukaa",
+"varmuus": "varma"
+},
+{
+"t": 594.51,
+"loppu": 595.4,
+"mita": "Viisi hentoa lyöntiä, ja Fis4 jää soimaan; voima valuu 6 dB.",
+"laji": "kuvio",
+"soitin": "puhaltimia?",
+"paino": 2,
+"suhde": "kutsun kaiku, vain varjo",
+"varmuus": "varma"
+},
+{
+"t": 595.7,
+"loppu": 596.1,
+"mita": "Lauseen häntä: Fis4 laskee E4:lle.",
+"laji": "melodia",
+"soitin": "torvi?",
+"paino": 1,
+"suhde": "kuten kutsun Dis–Cis",
+"varmuus": "varma"
+},
+{
+"t": 596.21,
+"loppu": 598.05,
+"mita": "Kaiku toisen kerran: Cis4 vaihtuu Fis4:ksi, viisi lyöntiä alkaa 597.0 ja melkein katoaa.",
+"laji": "kuvio",
+"soitin": "torvi?",
+"paino": 2,
+"suhde": "hiljaisin koko kutsujen sarjasta",
+"varmuus": "todennäköinen"
+},
+{
+"t": 598.1,
+"loppu": 598.6,
+"mita": "E4 yksin ja -48 dB: luonto lähes sammuu.",
+"laji": "tauko",
+"soitin": "torvi?",
+"paino": 2,
+"suhde": "solina päättyy tähän",
+"varmuus": "varma"
+},
+{
+"t": 598.6,
+"loppu": 605.5,
+"mita": "E6 hyppää esiin ja alkaa väristä Fis6:n kanssa, seitsemän sekuntia katkeamatta.",
+"laji": "kuvio",
+"soitin": "huilu",
+"paino": 3,
+"suhde": "paikallaan ollut E6 herää eloon",
+"varmuus": "varma"
+},
+{
+"t": 598.7,
+"loppu": 600,
+"mita": "Trillin alle asettuu Fis–B–Cis, matala H väistyy.",
+"laji": "sointu",
+"soitin": "puhaltimia ja matalia jousia?",
+"paino": 2,
+"suhde": "dominantti, jota on odotettu jaksosta 528 asti",
+"varmuus": "varma"
+},
+{
+"t": 600,
+"loppu": 600.8,
+"mita": "Sointu siirtyy G–H–D:lle, ja Fis2 häipyy: pohja lähtee kokonaan alta.",
+"laji": "sointu",
+"soitin": "puupuhaltimet",
+"paino": 3,
+"suhde": "basso ei palaa ennen kello 614:ää",
+"varmuus": "varma"
+},
+{
+"t": 601.1,
+"loppu": 601.85,
+"mita": "Keskiäänet kiipeävät E4–Fis4–B4, sointuna Fis–B–E.",
+"laji": "melodia",
+"soitin": "klarinetteja ja muita puupuhaltimia?",
+"paino": 2,
+"suhde": "sointukävely trillin alla alkaa",
+"varmuus": "varma"
+},
+{
+"t": 602,
+"loppu": 602.85,
+"mita": "Takaisin G–H–D:hen, D5 päällimmäisenä.",
+"laji": "sointu",
+"soitin": "puupuhaltimet",
+"paino": 1,
+"suhde": "keinahdus kahden soinnun välillä",
+"varmuus": "varma"
+},
+{
+"t": 602.9,
+"loppu": 603.4,
+"mita": "D–Fis–A valaisee trillin: D-duuri.",
+"laji": "sointu",
+"soitin": "puupuhaltimet",
+"paino": 2,
+"suhde": "kolmas sointu ylöspäin",
+"varmuus": "varma"
+},
+{
+"t": 603.7,
+"loppu": 605.5,
+"mita": "Kaikki tiivistyy A:han kolmessa oktaavissa (A3, A4, A5), ja trillin sykäykset terävöityvät -31 dB:iin.",
+"laji": "vari",
+"soitin": "puupuhaltimet",
+"paino": 3,
+"suhde": "sointu riisutaan yhdeksi säveleksi",
+"varmuus": "varma"
+},
+{
+"t": 605.5,
+"loppu": 606.25,
+"mita": "Trilli pysähtyy E6:lle, ja nopea nousu E–Fis–G–A vie H5:lle.",
+"laji": "kuvio",
+"soitin": "huilu luovuttaa viuluille",
+"paino": 2,
+"suhde": "pyrähdys sulkee koko paimenjakson",
+"varmuus": "varma"
+},
+{
+"t": 606.3,
+"loppu": 607.1,
+"mita": "Viulut jäävät yksin H5:lle ja G5:lle, pohja on tyhjä.",
+"laji": "taite",
+"soitin": "viulut",
+"paino": 3,
+"suhde": "kuten ensimmäisen paimenen jälkeen, lyhyempi",
+"varmuus": "varma"
+},
+{
+"t": 607.15,
+"loppu": 608.3,
+"mita": "Ylä-ääni on G5:llä, alempi A4 nousee H4:lle: sekunti hankaa ja aukeaa.",
+"laji": "melodia",
+"soitin": "viulut kahtena äänenä",
+"paino": 2,
+"suhde": "kaksi linjaa vastaliikkeessä",
+"varmuus": "varma"
+},
+{
+"t": 608.25,
+"loppu": 609.55,
+"mita": "Pieni kohotus A5:lle ja paluu G5:lle; alla H4 ja hipaisu Cis5:llä.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "viimeinen kurotus ylös",
+"varmuus": "varma"
+},
+{
+"t": 609.6,
+"loppu": 611.3,
+"mita": "Melodia astuu E5:lle, sitten nopea D5–Fis–E; alla Fis4 ja A4.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "lasku jatkuu, voima vähenee",
+"varmuus": "varma"
+},
+{
+"t": 611.3,
+"loppu": 613.4,
+"mita": "Cis5 ja G4 jäävät ristiriitaan (tritonus), alla Cis4 nousee D4:lle.",
+"laji": "sointu",
+"soitin": "viulut ja altot?",
+"paino": 2,
+"suhde": "jää auki, kunnes basso palaa",
+"varmuus": "varma"
+},
+{
+"t": 613.45,
+"loppu": 614,
+"mita": "Pieni käännös H4–Cis5, ja linja jää Cisille -47 dB:ssä.",
+"laji": "melodia",
+"soitin": "viulut",
+"paino": 2,
+"suhde": "Cis sidotaan loitsun pohjasointuun",
+"varmuus": "varma"
+},
+{
+"t": 614.05,
+"loppu": 617,
+"mita": "Fis2–Cis3–Fis3 astuu alle: tumma avoin kvintti, kirkkaus putoaa puoleen.",
+"laji": "basso",
+"soitin": "matalat jouset",
+"paino": 3,
+"suhde": "Fis-pohja palaa 14 sekunnin poissaolon jälkeen",
+"varmuus": "varma"
+},
+{
+"t": 614.6,
+"loppu": 662,
+"mita": "Matala tasainen askel noin 0,47 s:n välein pohjasoinnun sisällä.",
+"laji": "rytmi",
+"soitin": "sellot ja bassot, näppäillen?",
+"paino": 2,
+"suhde": "kulkee koko nousun alla ja kovenee",
+"varmuus": "varma"
+},
+{
+"t": 617.05,
+"loppu": 619.3,
+"mita": "Loitsu: E4–Fis4–Fis4–Fis4–E4 tasaisin askelin, H4 värittää kulmasäveliä.",
+"laji": "melodia",
+"soitin": "käyrätorvi ja alttorekisterin jousia?",
+"paino": 3,
+"suhde": "neljäs loitsu alkaa matalana",
+"varmuus": "varma"
+},
+{
+"t": 619.5,
+"loppu": 621.8,
+"mita": "Loitsun häntä: D4 ja A4 nopeasti, sitten pitkä E4 kolmin sykäyksin; huippu -26 dB.",
+"laji": "melodia",
+"soitin": "torvi ja jousia?",
+"paino": 2,
+"suhde": "lauseen paino on lopussa",
+"varmuus": "varma"
+},
+{
+"t": 621,
+"loppu": 622.1,
+"mita": "Pitkän E:n päälle syttyy ohut Fis5 oktaaveineen, alla D4 hankaa.",
+"laji": "vari",
+"soitin": "viulut tai puupuhallin?",
+"paino": 2,
+"suhde": "huuto 1, ei syöksyä alas",
+"varmuus": "varma"
+},
+{
+"t": 622.8,
+"loppu": 625,
+"mita": "Toinen ääni vastaa hiljempaa: Cis4–Fis4–Fis4–Fis4–E4.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "alku kvartilla, ei sekunnilla kuten 617",
+"varmuus": "varma"
+},
+{
+"t": 625.2,
+"loppu": 627.7,
+"mita": "Vastauksen häntä: Fis/D, pitkä E4, sitten D4 paisuu Fis5-huudon alla.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "huuto 2 alkaa 626.6",
+"varmuus": "varma"
+},
+{
+"t": 628.5,
+"loppu": 630.9,
+"mita": "Loitsu takaisin täydempänä: E4 jyrkästi +7 dB, sitten Fis kolmesti.",
+"laji": "melodia",
+"soitin": "torvi ja jousia?",
+"paino": 3,
+"suhde": "kertaa 617:n kovempana",
+"varmuus": "varma"
+},
+{
+"t": 631.05,
+"loppu": 633.1,
+"mita": "Häntä D4–A4 ja pitkä leveä E4 kahtena paisutuksena, -25 dB, katolla Fis5.",
+"laji": "voima",
+"soitin": "torvi ja jousia?",
+"paino": 2,
+"suhde": "huuto 3 (632.2)",
+"varmuus": "varma"
+},
+{
+"t": 633,
+"loppu": 634.2,
+"mita": "Putoaa 10 dB yhdessä sekunnissa pelkkään Fis–Cis-pohjaan.",
+"laji": "voima",
+"soitin": "kaikki",
+"paino": 2,
+"suhde": "kasvu nollataan yllättäen",
+"varmuus": "varma"
+},
+{
+"t": 634.15,
+"loppu": 636,
+"mita": "Hiljainen vastaus nousee: Fis4–G4–G4–G4, päällä D5. G hankaa Fis-pohjaa vasten.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 3,
+"suhde": "loitsun toistosävel ensi kertaa puoliaskelta ylempänä",
+"varmuus": "varma"
+},
+{
+"t": 636,
+"loppu": 637.8,
+"mita": "E4–Fis4, lyhyt A4 ja pitkä E4: häntä tummemmalla värillä.",
+"laji": "melodia",
+"soitin": "torvi?",
+"paino": 2,
+"suhde": "vaskiväri palaa vastaukseen",
+"varmuus": "todennäköinen"
+},
+{
+"t": 637.9,
+"loppu": 638.95,
+"mita": "Fis5-huuto D4:n ja D5:n kanssa, kasvua pohjaan 5 dB.",
+"laji": "vari",
+"soitin": "viulut tai puupuhallin?",
+"paino": 1,
+"suhde": "huuto 4",
+"varmuus": "varma"
+},
+{
+"t": 639.76,
+"loppu": 642,
+"mita": "Fis4–G4–G4–G4–E4 oktaavin täyteisenä, D5 kirkkaana.",
+"laji": "melodia",
+"soitin": "jouset ja puhaltimia?",
+"paino": 3,
+"suhde": "vahvistaa 634:n, 10 dB kovempi",
+"varmuus": "varma"
+},
+{
+"t": 642.1,
+"loppu": 644.6,
+"mita": "Fis4–A4 ja pitkä E4–H4; huuto Fis5 alkaa 643.5, ja sisällä E vaihtuu D:ksi.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "huuto 5, voima ei enää putoa niin alas",
+"varmuus": "varma"
+},
+{
+"t": 645.33,
+"loppu": 647.2,
+"mita": "Toistosävel nousee taas: G4–A4–A4–A4, A3 oktaavina alla.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 3,
+"suhde": "kolmas porras Fis–G–A",
+"varmuus": "varma"
+},
+{
+"t": 647.21,
+"loppu": 649,
+"mita": "Fis4, D5–G ja lyhyt A4, sitten terävä isku E4–H4:lle 648.13.",
+"laji": "aluke",
+"soitin": "jouset, matalia?",
+"paino": 2,
+"suhde": "häntä saa ensi kerran aksentin",
+"varmuus": "varma"
+},
+{
+"t": 649.1,
+"loppu": 650.3,
+"mita": "Fis5-huuto Fis7:ään asti kirkkaana, alla D4.",
+"laji": "vari",
+"soitin": "viulut tai puupuhallin?",
+"paino": 2,
+"suhde": "huuto 6, sarjan viimeinen tällä korkeudella",
+"varmuus": "varma"
+},
+{
+"t": 650.94,
+"loppu": 653.2,
+"mita": "G4–A4–A4–A4–Fis4, joka A oma 7 dB:n aaltonsa.",
+"laji": "melodia",
+"soitin": "jouset ja puhaltimia?",
+"paino": 3,
+"suhde": "sama porras kuin 645, raskaampi",
+"varmuus": "varma"
+},
+{
+"t": 653.3,
+"loppu": 655.8,
+"mita": "Häntä D5–G4 ja pitkä H4–E4, joka ei enää hiivu; huutoa ei kuulu odotetussa kohdassa.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 2,
+"suhde": "H on nyt E:tä vahvempi, sävelikkö laajenee",
+"varmuus": "todennäköinen"
+},
+{
+"t": 656.1,
+"loppu": 657,
+"mita": "Uusi ylä-ääni tunkee päälle Cis5:llä ja A5:llä ennen kuin edellinen lause loppuu.",
+"laji": "melodia",
+"soitin": "viulut?",
+"paino": 2,
+"suhde": "vuorottelu muuttuu limitykseksi",
+"varmuus": "varma"
+},
+{
+"t": 656.6,
+"loppu": 659,
+"mita": "G4–A4–A4–A4–Fis4 täydessä kudoksessa, huippu -20 dB.",
+"laji": "melodia",
+"soitin": "jouset ja puhaltimet",
+"paino": 3,
+"suhde": "kolmas kerta samalla portaalla",
+"varmuus": "varma"
+},
+{
+"t": 659.05,
+"loppu": 660.1,
+"mita": "D–G ja H–E ahtautuvat puoleen aikaan; bassossa D3 Fisin vieressä.",
+"laji": "rytmi",
+"soitin": "jouset, torvet ja patarumpu?",
+"paino": 2,
+"suhde": "häntä lyhenee, kiire alkaa",
+"varmuus": "varma"
+},
+{
+"t": 659.6,
+"loppu": 661.55,
+"mita": "A5 ja E6 seisovat katolla, iskut 660.59 ja 661.04 alta.",
+"laji": "aluke",
+"soitin": "viulut, alla matalat",
+"paino": 3,
+"suhde": "huuto on noussut Fis5:stä A5:een ja E6:een",
+"varmuus": "varma"
+},
+{
+"t": 661.6,
+"loppu": 662.65,
+"mita": "Fis5–Cis6, D6 ja nopea ryöppy ylös.",
+"laji": "kuvio",
+"soitin": "viulut ja puupuhaltimet?",
+"paino": 2,
+"suhde": "heitto huipulle",
+"varmuus": "varma"
+},
+{
+"t": 662.65,
+"loppu": 663.2,
+"mita": "Basso siirtyy vihdoin Fis2:lta H1:lle ja H2:lle.",
+"laji": "basso",
+"soitin": "bassot, matalat vasket?",
+"paino": 3,
+"suhde": "päättää lähes 50 sekunnin Fis-pohjan",
+"varmuus": "varma"
+},
+{
+"t": 662.8,
+"loppu": 664.9,
+"mita": "Fis5 ja Fis6 loitsun kattona, keskellä Fis–Gis–A hankaa H-pohjaa vasten.",
+"laji": "sointu",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "perille tullaan, mutta sointu ei purkaudu",
+"varmuus": "varma"
+},
+{
+"t": 663.3,
+"loppu": 672.5,
+"mita": "Keskirekisteri huojuu Gis4–A4–Fis4 tiheänä kohinana.",
+"laji": "kuvio",
+"soitin": "jousitremoloa ja torvia?",
+"paino": 2,
+"suhde": "syke on sulanut jatkuvaksi vapinaksi",
+"varmuus": "todennäköinen"
+},
+{
+"t": 665,
+"loppu": 666.8,
+"mita": "Melodia taittuu Fis5–E5–D5–E5, voima antaa hetkeksi periksi 4 dB.",
+"laji": "melodia",
+"soitin": "viulut?",
+"paino": 2,
+"suhde": "kierto E–D–E kuten vaskilla 520–523",
+"varmuus": "todennäköinen"
+},
+{
+"t": 666.95,
+"loppu": 668.1,
+"mita": "Fis6 ja Cis7 leikkaavat koko orkesterin läpi, kirkkaus hyppää 1500:sta 2600 Hz:iin.",
+"laji": "melodia",
+"soitin": "viulut ja huilut?",
+"paino": 3,
+"suhde": "huudon kovin ja korkein muoto",
+"varmuus": "varma"
+},
+{
+"t": 668.05,
+"loppu": 668.9,
+"mita": "Syöksy alas Fis6:lta Cis6:n ohi, ja samalla toinen juoksu nousee sitä vastaan; huippu -14 dB.",
+"laji": "kuvio",
+"soitin": "viulut ja puupuhaltimet?",
+"paino": 3,
+"suhde": "syöksy palaa ensimmäisestä loitsusta, nyt ristiin",
+"varmuus": "varma"
+},
+{
+"t": 669,
+"loppu": 669.6,
+"mita": "Ryöpyn jälkeen painuma -24 dB:iin, patarumpu kuuluu alta.",
+"laji": "voima",
+"soitin": "patarumpu?",
+"paino": 1,
+"suhde": "hengähdys huipun sisällä",
+"varmuus": "todennäköinen"
+},
+{
+"t": 669.75,
+"loppu": 671.1,
+"mita": "Fis uudestaan kolmessa oktaavissa, mutta ylin loiste on poissa.",
+"laji": "melodia",
+"soitin": "koko orkesteri",
+"paino": 2,
+"suhde": "kertaa huudon matalampana",
+"varmuus": "varma"
+},
+{
+"t": 671.2,
+"loppu": 672.4,
+"mita": "E kolmessa oktaavissa, Fis ja Cis: loitsun häntä levenee.",
+"laji": "melodia",
+"soitin": "koko orkesteri, vaskia?",
+"paino": 3,
+"suhde": "valmistaa viimeisen iskun",
+"varmuus": "varma"
+},
+{
+"t": 672.55,
+"loppu": 673.1,
+"mita": "Viimeinen isku D:llä: H–D–Fis–A yhtä aikaa, noin -15 dB.",
+"laji": "aluke",
+"soitin": "koko orkesteri ja patarumpu",
+"paino": 3,
+"suhde": "kesken lauseen, ei lopetusta",
+"varmuus": "varma"
+},
+{
+"t": 673.1,
+"loppu": 674.8,
+"mita": "Kaikki lopettaa. H2 soi kaiussa pisimpään, ja voima putoaa 40 dB.",
+"laji": "taite",
+"soitin": "salin kaiku, patarumpu?",
+"paino": 3,
+"suhde": "minuutin nousu katkaistaan",
+"varmuus": "varma"
+},
+{
+"t": 674.8,
+"loppu": 675.95,
+"mita": "Runsas sekunti täyttä hiljaisuutta, noin -60 dB.",
+"laji": "tauko",
+"soitin": "-",
+"paino": 3,
+"suhde": "jakson ainoa todellinen hiljaisuus",
+"varmuus": "varma"
+},
+{
+"t": 676,
+"loppu": 676.6,
+"mita": "Orkesteri iskee takaisin tyhjästä: Fis5 ja H-pohja, nousu 40 dB alle sekunnissa.",
+"laji": "aluke",
+"soitin": "koko orkesteri",
+"paino": 3,
+"suhde": "jatkaa samasta soinnusta kuin mitään ei olisi tapahtunut",
+"varmuus": "varma"
+},
+{
+"t": 676,
+"loppu": 680,
+"mita": "H1 puuttuu: pohja soi nyt vain H2:lla, joten paluu on kova mutta kevyempi alhaalta.",
+"laji": "vari",
+"soitin": "matalat soittimet",
+"paino": 2,
+"suhde": "alin oktaavi jäi katkokseen",
+"varmuus": "varma"
+},
+{
+"t": 676.6,
+"loppu": 679.9,
+"mita": "Loitsu leveämpänä: Fis–Gis–Fis ja häntä E:lle, aallot noin sekunnin välein.",
+"laji": "melodia",
+"soitin": "jouset",
+"paino": 3,
+"suhde": "askel hidastunut puoleen sekuntiin ja yli",
+"varmuus": "todennäköinen"
+},
+{
+"t": 680,
+"loppu": 682.4,
+"laji": "basso",
+"mita": "Matala H (H1+H2) kantaa koko orkesterin sointia liikkumatta.",
+"soitin": "matalat vasket ja jouset ?",
+"suhde": "lähtöpiste basson pitkälle laskulle, joka päättyy samaan H:hon 702.9",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 680.4,
+"loppu": 682.3,
+"laji": "vari",
+"mita": "Kirkas trilli leimahtaa ylimmäksi Fis6–G6:n korkeudelle ja sama väreily soi oktaavia alempana.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "ensimmäinen neljästä uhkaavasta trillistä, korkein",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 681,
+"loppu": 682.3,
+"laji": "melodia",
+"mita": "Trillin alla A4 hallitsee keskiääntä leveänä ja itsepäisenä.",
+"soitin": "jouset ?",
+"suhde": "loitsun jatkoa katkoksen jälkeen",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 682.4,
+"loppu": 685.6,
+"laji": "basso",
+"mita": "Basso putoaa H:sta G:hen, ja sointu tummuu kerralla, vaikka H jää soimaan sen päälle.",
+"soitin": "matalat vasket ja bassot ?",
+"suhde": "laskun ensimmäinen askel",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 682.5,
+"loppu": 683.7,
+"laji": "melodia",
+"mita": "Trilli lakkaa ja tilalle jää suora, pitkä H5.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "suora ääni kahden trillin välissä",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 683.2,
+"loppu": 683.4,
+"laji": "voima",
+"mita": "D5 välähtää esiin, ja voima käy hetkeksi noin -17,5 dB:ssä kuopan (-23 dB) jälkeen.",
+"soitin": "keskirekisteri, ?",
+"suhde": "",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 683.7,
+"loppu": 685.6,
+"laji": "vari",
+"mita": "Trilli syttyy uudestaan, nyt H5–Cis6.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "palaa matalammalla kuin 680.4",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 685.6,
+"loppu": 688.8,
+"laji": "basso",
+"mita": "Basso laskee G:stä E:hen, ja E saa allensa vielä matalan oktaavin.",
+"soitin": "matalat vasket ja bassot ?",
+"suhde": "laskun toinen askel, taas noin 3 s edellisestä",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 685.7,
+"loppu": 686.7,
+"laji": "melodia",
+"mita": "Ylin ääni nousee D6:een ja pysyy siinä: ylälinja on kiivennyt H–Cis–D juuri, kun basso laskee.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "vastaliike bassoa vasten",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 686.1,
+"loppu": 686.5,
+"laji": "voima",
+"mita": "Sointi vajoaa -24 dB:iin ja ponnahtaa heti takaisin -18 dB:iin.",
+"soitin": "koko orkesteri",
+"suhde": "sama hengitys kuin 682.9 ja 689.0, noin 3 s:n välein",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 686.8,
+"loppu": 688.8,
+"laji": "vari",
+"mita": "Kolmas trilli alkaa D6:n tuntumasta ja vajoaa Cis6:een ja H5:een.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "varioitu: trilli ei enää nouse vaan painuu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 687,
+"loppu": 688.6,
+"laji": "melodia",
+"mita": "Sisä-ääni tekee saman laskun: D4 pitkänä, sitten Cis4.",
+"soitin": "keskirekisteri, jouset tai torvet ?",
+"suhde": "kaksintaa ylälinjan laskun kaksi oktaavia alempana",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 688.8,
+"loppu": 695.3,
+"laji": "basso",
+"mita": "Basso laskeutuu D:lle ja jää siihen yli kuudeksi sekunniksi.",
+"soitin": "matalat vasket ja bassot ?",
+"suhde": "laskun kolmas askel; tahti pitenee, aiemmat askeleet kestivät 3 s",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 689,
+"loppu": 690.9,
+"laji": "melodia",
+"mita": "Loitsu palaa kirkkaasti Fis4:llä, ja Fis5 kaksintaa sitä oktaavia ylempänä.",
+"soitin": "trumpetti ? tai jouset",
+"suhde": "loitsun junnaava sävel taas kuultavissa trillien pauhun jälkeen",
+"paino": 3,
+"varmuus": "todennäköinen"
+},
+{
+"t": 690.05,
+"loppu": 692.1,
+"laji": "vari",
+"mita": "Viimeinen trilli H5–Cis6 iskee terävällä alukkeella.",
+"soitin": "korkeat puupuhaltimet ?",
+"suhde": "neljäs ja viimeinen; sen jälkeen ylärekisteri tyhjenee",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 690.7,
+"loppu": 690.9,
+"laji": "voima",
+"mita": "Jakson viimeinen huippu, noin -17 dB, trillin sisällä; tästä alkaa pitkä hiipuminen.",
+"soitin": "koko orkesteri",
+"suhde": "12 sekunnissa voima putoaa yli 25 dB",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 691.1,
+"loppu": 692,
+"laji": "melodia",
+"mita": "Loitsu taipuu kokoaskelen alas E4:lle ja palaa Fis4:lle.",
+"soitin": "trumpetti ? tai jouset",
+"suhde": "loitsusta on jäljellä vain kaksi säveltä",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 692.1,
+"loppu": 692.8,
+"laji": "taite",
+"mita": "Trilli sammuu ja kohinainen täysi sointi ohenee niin, että yksittäiset äänet alkavat erottua.",
+"soitin": "korkeat soittimet poistuvat",
+"suhde": "kirkkaus laskee 1900 hertsistä 1650:een",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 692.3,
+"loppu": 693.2,
+"laji": "melodia",
+"mita": "E4 kahdesti ja välissä H3: loitsu käy hetken alempana.",
+"soitin": "keskirekisteri ?",
+"suhde": "muunnos edellisestä Fis–E-heilahduksesta",
+"paino": 1,
+"varmuus": "todennäköinen"
+},
+{
+"t": 692.5,
+"loppu": 695.8,
+"laji": "vari",
+"mita": "Matala jyrinä nousee esiin D-pohjan alta.",
+"soitin": "patarumpu ?",
+"suhde": "kuuluu sitä paremmin, mitä hiljempaa muut soittavat",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 693.3,
+"loppu": 694.3,
+"laji": "melodia",
+"mita": "Fis4 vahvistuu ja huipentuu 694.1 (-19 dB) hiipumista vastaan.",
+"soitin": "trumpetti tai pasuuna ?",
+"suhde": "viimeinen yritys nousta",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 694.4,
+"loppu": 696.1,
+"laji": "melodia",
+"mita": "Terävä aluke ja vaskimainen lauseen loppu: E4, Fis4, D4, E4.",
+"soitin": "trumpetti ja pasuuna ?",
+"suhde": "loitsun häntä venytettynä; koneen arvio nousee vaskiin vain tässä",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 695.5,
+"loppu": 702.8,
+"laji": "basso",
+"mita": "Basso vajoaa D:ltä C:lle ja jää siihen seitsemäksi sekunniksi.",
+"soitin": "matalat vasket tai bassot ?",
+"suhde": "laskun neljäs askel; C on puolisävelen H:n yläpuolella ja odottaa pudotusta",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 696,
+"loppu": 702.7,
+"laji": "sointu",
+"mita": "C-pohjan päälle asettuu Fis, E ja B: tritonus C–Fis soi paljaana ja epävakaana.",
+"soitin": "keski- ja matala rekisteri",
+"suhde": "ei purkaudu ennen purkauksen H-sointua",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 696.2,
+"loppu": 697.8,
+"laji": "melodia",
+"mita": "Fis4 toistuu yhä hiljempaa samalla paikalla.",
+"soitin": "trumpetti ?",
+"suhde": "loitsun viimeinen kerta alkaa",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 697.8,
+"loppu": 700,
+"laji": "melodia",
+"mita": "Viimeinen häntä: E4, Fis4, D4 lyhyesti ja pitkä E4.",
+"soitin": "trumpetti ?",
+"suhde": "loitsun taite viimeisen kerran, noin puolet hitaampana kuin nousussa",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 700.3,
+"loppu": 702.7,
+"laji": "melodia",
+"mita": "Loitsu jähmettyy pelkäksi Fis4:ksi eikä enää taivu.",
+"soitin": "trumpetti ?",
+"suhde": "sama sävel, joka hetken päästä huutaa purkauksessa",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 701,
+"loppu": 701.9,
+"laji": "voima",
+"mita": "Voima putoaa -36 dB:iin, ja ylä-äänet katoavat lähes kokonaan.",
+"soitin": "kaikki",
+"suhde": "hiljaisin hetki ennen iskua",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 702,
+"loppu": 702.4,
+"laji": "basso",
+"mita": "Matala C turpoaa kerran (+5 dB) ja painuu taas.",
+"soitin": "matala rekisteri, patarumpu ?",
+"suhde": "varoitus juuri ennen iskua",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 702.8,
+"loppu": 704.3,
+"laji": "voima",
+"mita": "PURKAUS: koko orkesteri iskee -43 dB:stä -14 dB:iin yhdessä hetkessä, eikä mikään nousu valmista sitä.",
+"soitin": "koko orkesteri, patarumpu",
+"suhde": "viisikon pitkä ääni jättiläisenä",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 702.9,
+"loppu": 705.4,
+"laji": "sointu",
+"mita": "Basso putoaa C:ltä H:lle, ja H–Fis-kehyksen sisällä hankaavat G ja A.",
+"soitin": "koko orkesteri",
+"suhde": "sama G hankaa kehdon viisikossa Fis:ää vasten",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 703.6,
+"loppu": 704.4,
+"laji": "voima",
+"mita": "Pitkä sointu hellittää noin 12 dB juuri ennen lyöntejä.",
+"soitin": "koko orkesteri",
+"suhde": "hengenveto",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 704.4,
+"loppu": 705.3,
+"laji": "rytmi",
+"mita": "Viisi raskasta lyöntiä noin 0,19 s:n välein, voima koko ajan täysi.",
+"soitin": "koko orkesteri, patarumpu",
+"suhde": "viisikko hidastettuna; kehdossa väli on 0,15 s",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 705.4,
+"loppu": 707,
+"laji": "voima",
+"mita": "Orkesteri katkeaa ja sali kaikuu: 40 dB alas puolessatoista sekunnissa, viimeisenä jää matala H.",
+"soitin": "kaiku, patarummun jälkisointi ?",
+"suhde": "",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 707,
+"loppu": 708.3,
+"laji": "tauko",
+"mita": "Hiljaisuus 1,3 s.",
+"soitin": "–",
+"suhde": "kuilu purkauksen ja hiljaisen soinnun välissä",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 708.35,
+"loppu": 712,
+"laji": "sointu",
+"mita": "Pieni puhallinryhmä pitää suoraa sointua G–D–G–B–D–G, jonka päällä A ja H hankaavat.",
+"soitin": "klarinetit ja fagotit (oppaan mukaan)",
+"suhde": "H-soinnun jälkeen aivan vieras sävellaji",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 708.4,
+"loppu": 708.6,
+"laji": "aluke",
+"mita": "Sointu ei ala yhtä aikaa: H4 ja D5 tulevat ensin, G4 ja A4 noin kymmenesosan myöhemmin.",
+"soitin": "puupuhaltimet",
+"suhde": "toisella kerralla (718.4) kaikki alkavat yhdessä",
+"paino": 1,
+"varmuus": "todennäköinen"
+},
+{
+"t": 708.8,
+"loppu": 711.9,
+"laji": "vari",
+"mita": "Suora, vibratoton ja ohut sointi, joka hiipuu tasaisesti -40:stä -45 dB:iin.",
+"soitin": "puupuhaltimet",
+"suhde": "purkauksen kohinan täysi vastakohta",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 712,
+"loppu": 712.5,
+"laji": "tauko",
+"mita": "Sointu lakkaa ja puoli sekuntia on lähes tyhjää (-60 dB).",
+"soitin": "–",
+"suhde": "lyhyempi kuin iskun jälkeinen hiljaisuus: isku ei anna aikaa varautua",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 712.6,
+"loppu": 714.2,
+"laji": "voima",
+"mita": "PURKAUS toisen kerran: -60 dB:stä -13 dB:iin, jyrkin nousu koko osassa.",
+"soitin": "koko orkesteri, patarumpu",
+"suhde": "sama kuin 702.8, vähän kovempi ja syvemmästä hiljaisuudesta",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 714.25,
+"loppu": 715.2,
+"laji": "rytmi",
+"mita": "Viisi lyöntiä taas, noin 0,20 s:n välein, tasaisen kovina.",
+"soitin": "koko orkesteri, patarumpu",
+"suhde": "toistuu vielä hiukan leveämpänä",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 715.3,
+"loppu": 716.9,
+"laji": "voima",
+"mita": "Kaiku kuolee ylhäältä alas: ensin kirkkaus, viimeiseksi matala H ja E.",
+"soitin": "kaiku",
+"suhde": "kuten 705.4",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 716.9,
+"loppu": 718.3,
+"laji": "tauko",
+"mita": "Hiljaisuus 1,4 s, pohja -65 dB.",
+"soitin": "–",
+"suhde": "jakson syvin ja pisin tauko",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 718.35,
+"loppu": 722.1,
+"laji": "sointu",
+"mita": "Sama g-mollinen sointu palaa, mutta kaikki alkavat yhdessä ja alku on selvempi.",
+"soitin": "klarinetit, fagotit ja englannintorvi (oppaan mukaan)",
+"suhde": "toistaa 708.35, kestää 0,1 s pidempään",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 719,
+"loppu": 722,
+"laji": "vari",
+"mita": "Soinnun keskellä A4 ja H4 huojuvat toisiaan vasten, ja D4 on vahvempi kuin ensimmäisellä kerralla.",
+"soitin": "puupuhaltimet",
+"suhde": "varioitu väri",
+"paino": 1,
+"varmuus": "todennäköinen"
+},
+{
+"t": 722.1,
+"loppu": 723.4,
+"laji": "tauko",
+"mita": "Sointu irrotetaan vähitellen ylhäältä alas, ja sitten on noin 0,9 s hiljaa.",
+"soitin": "–",
+"suhde": "kolmas tyhjä kohta 17 sekunnissa; tästä kehto syntyy uudestaan",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 723.4,
+"loppu": 724,
+"laji": "voima",
+"mita": "Matala Fis ja H hiipivät esiin tyhjästä ilman aluketta: 25 dB puolessa sekunnissa.",
+"soitin": "matalat jouset, patarumpu ?",
+"suhde": "kehdon pohja palaa",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 723.6,
+"loppu": 724.6,
+"laji": "melodia",
+"mita": "KEHTO: pitkä ääni, jossa G4 hankaa Fis4:ää ja H4:ää vasten.",
+"soitin": "viulut ja altot",
+"suhde": "alun viisikko palaa; sama G kuin purkauksessa, nyt kuiskaten",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 724.65,
+"loppu": 725.5,
+"laji": "rytmi",
+"mita": "Viisi hiljaista lyöntiä, ja sointi avautuu Dis–Fis–H:lle: G purkautuu.",
+"soitin": "viulut ja altot",
+"suhde": "samat viisi, jotka äsken löi koko orkesteri",
+"paino": 3,
+"varmuus": "todennäköinen"
+},
+{
+"t": 725.7,
+"loppu": 726.7,
+"laji": "basso",
+"mita": "Yläjouset vaikenevat, ja pelkkä matala Fis–H keinahtaa (+9 dB, sointi tummuu).",
+"soitin": "sellot, bassot, patarumpu ?",
+"suhde": "tässä kohdassa alussa vastasivat torvet; nyt vastausta ei kuulu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 726.85,
+"loppu": 727.7,
+"laji": "melodia",
+"mita": "Pitkä G4 toisen kerran, 3 dB vahvempana ja pelkän keinun yllä.",
+"soitin": "viulut ja altot",
+"suhde": "parin toinen puolisko",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 727.95,
+"loppu": 728.8,
+"laji": "rytmi",
+"mita": "Viisi lyöntiä Dis–Fis-soinnulla, vähän venyen.",
+"soitin": "viulut ja altot",
+"suhde": "hitaampi kuin alussa",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 729.1,
+"loppu": 730,
+"laji": "basso",
+"mita": "Taas jää vain matala keinu, kaksi pientä aaltoa.",
+"soitin": "sellot, bassot",
+"suhde": "toinen vastaamaton kohta",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 730.15,
+"loppu": 731.1,
+"laji": "melodia",
+"mita": "Laskeva vastaus alkaa: Gis4 nousee selvänä keinun yli, H4 kirkastuu sen lopussa.",
+"soitin": "viulut",
+"suhde": "alun vastaus alkuperäiseltä korkeudelta; G:n tilalla nyt Gis",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 731.2,
+"loppu": 732.4,
+"laji": "melodia",
+"mita": "Pudotus D4:lle: tritonus Gis–D tekee lauseesta oudon.",
+"soitin": "viulut",
+"suhde": "vastauksen toinen sävel",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 732.4,
+"loppu": 733.3,
+"laji": "voima",
+"mita": "D4 ja A paisuvat 8 dB: vastauksen painavin hetki on sen lopussa.",
+"soitin": "viulut ja sellot ?",
+"suhde": "",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 733.3,
+"loppu": 734.3,
+"laji": "melodia",
+"mita": "Lause nousee vielä E4:n ja G4:n kautta H4:lle.",
+"soitin": "viulut",
+"suhde": "välike, jatko ennen uutta viisikkoparia",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 734.4,
+"loppu": 736.2,
+"laji": "sointu",
+"mita": "Liike asettuu Dis–Fis-sointuun, ja mollin sekaan tulee hetkeksi duurin valoa.",
+"soitin": "jouset",
+"suhde": "sama sointi kuin viisikon lyönneissä",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 736.4,
+"loppu": 737.4,
+"laji": "melodia",
+"mita": "Uusi viisikkopari: pitkä G4 ja H4 yhdessä, selvempinä kuin 723.6.",
+"soitin": "viulut ja altot, sello mukana ?",
+"suhde": "palaa vahvempana",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 737.5,
+"loppu": 738.3,
+"laji": "rytmi",
+"mita": "Viisi lyöntiä sulautuu lähes yhteen Dis4–H3-sointiin.",
+"soitin": "viulut ja altot",
+"suhde": "lyönnit epäselvempiä kuin 724.65",
+"paino": 1,
+"varmuus": "epävarma"
+},
+{
+"t": 738.5,
+"loppu": 739.5,
+"laji": "melodia",
+"mita": "Tyhjään kohtaan tulee nyt sisä-ääni A3, joka paisuu 7 dB.",
+"soitin": "altot tai sellot ?",
+"suhde": "725.7:ssä sama kohta oli tyhjä; nyt joku täyttää sen",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 739.6,
+"loppu": 740.6,
+"laji": "melodia",
+"mita": "Pitkä G4 vielä kerran.",
+"soitin": "viulut ja altot",
+"suhde": "parin toinen; seuraavat lyönnit ovat enää varjoja",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 740.6,
+"loppu": 741.6,
+"laji": "rytmi",
+"mita": "Viisi lyöntiä tuskin erottuu, ja sointi vajoaa -42 dB:iin.",
+"soitin": "viulut ja altot",
+"suhde": "heikkenee joka kerralla",
+"paino": 1,
+"varmuus": "epävarma"
+},
+{
+"t": 741.8,
+"loppu": 742.7,
+"laji": "melodia",
+"mita": "A3 ja A4 oktaaveina täyttävät välin.",
+"soitin": "jouset",
+"suhde": "738.5:n sisä-ääni laajempana",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 742.8,
+"loppu": 744.2,
+"laji": "kuvio",
+"mita": "Matala, samea ryöppy E:stä ylöspäin Gis:n seudulle; Fis-pohja sekoittuu hetkeksi.",
+"soitin": "sellot ja bassot",
+"suhde": "ensimmäinen liike pohjassa 20 sekuntiin",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 742.9,
+"loppu": 743.9,
+"laji": "melodia",
+"mita": "Vastaus toisen kerran: Gis4 ja H4, alla E.",
+"soitin": "viulut",
+"suhde": "kuten 730.15, 4–5 dB voimakkaampana ja ryöpyn kantamana",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 744.2,
+"loppu": 746,
+"laji": "melodia",
+"mita": "D4 pitkänä, kaksi kertaa paisuen.",
+"soitin": "viulut, sellot",
+"suhde": "vastauksen pudotus",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 745.5,
+"loppu": 745.9,
+"laji": "vari",
+"mita": "Ohut, suora D6 välähtää lauseen lopun yllä.",
+"soitin": "huilu tai huiluääni ?",
+"suhde": "sama välähdys palaa vastaavassa kohdassa 770.3",
+"paino": 1,
+"varmuus": "epävarma"
+},
+{
+"t": 746.1,
+"loppu": 747,
+"laji": "voima",
+"mita": "Hetken pidättely: sointi ohenee keinuksi ja himmeäksi G4–H4:ksi.",
+"soitin": "jouset",
+"suhde": "hiljenee ennen laulua",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 747,
+"loppu": 749.6,
+"laji": "voima",
+"mita": "Kasvu -40:stä -29 dB:iin, ja kirkkaus nousee 990 hertsistä 1430:een.",
+"soitin": "jouset",
+"suhde": "paluun suurin nousu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 747.3,
+"loppu": 748.7,
+"laji": "melodia",
+"mita": "Fis4 pitkänä toistuen vie kohti laulua.",
+"soitin": "viulut",
+"suhde": "kohotahti H4:lle",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 748.2,
+"loppu": 749.6,
+"laji": "kuvio",
+"mita": "Bassoryöppy A–Fis–D-alueella sysää laulun liikkeelle; Fis-urkupiste katkeaa.",
+"soitin": "sellot ja bassot",
+"suhde": "isompi kuin 742.8",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 749.3,
+"loppu": 750.4,
+"laji": "melodia",
+"mita": "LASKEVA LAULU: H4 puhkeaa kirkkaana, alla A3 ja Dis4.",
+"soitin": "viulut",
+"suhde": "alun 0:26 laulu, hiljempaa; paluun voimakkain hetki",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 750.6,
+"loppu": 752,
+"laji": "melodia",
+"mita": "Laulu laskee G4:n kautta Fis4:lle.",
+"soitin": "viulut",
+"suhde": "",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 751.1,
+"loppu": 752.2,
+"laji": "basso",
+"mita": "Syvä H1 tulee ensimmäisen kerran kehdon paluussa, yhtenä pitkänä äänenä.",
+"soitin": "kontrabassot",
+"suhde": "keinu muuttuu yhdeksi syväksi askeleeksi tahdissa",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 752.05,
+"loppu": 753.4,
+"laji": "melodia",
+"mita": "Laulu hypähtää takaisin H4:lle ja vibroi täytenä (huippu -29 dB).",
+"soitin": "viulut",
+"suhde": "laulun toinen huippu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 753.4,
+"loppu": 756,
+"laji": "melodia",
+"mita": "Toinen lasku: Fis4 ja G4, H4 enää heijastuksena, G4 jää pitkäksi.",
+"soitin": "viulut",
+"suhde": "laulu alkaa vajota",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 754.1,
+"loppu": 755.2,
+"laji": "basso",
+"mita": "Syvä H1 toisen kerran.",
+"soitin": "kontrabassot",
+"suhde": "3 s edellisestä",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 756.2,
+"loppu": 758.1,
+"laji": "melodia",
+"mita": "Laulu painuu matalaan rekisteriin: D4 pitkänä ja puoliaskel Cis4:lle.",
+"soitin": "viulut",
+"suhde": "laulun pohja, melkein oktaavi lähdön alla",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 756.9,
+"loppu": 758.2,
+"laji": "basso",
+"mita": "Syvä H1 kolmannen kerran.",
+"soitin": "kontrabassot",
+"suhde": "tasainen tahti jatkuu",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 758.2,
+"loppu": 760.8,
+"laji": "melodia",
+"mita": "Laulun häntä: G4 himmeänä, Fis4 ja pitkä Cis4, joka jää auki.",
+"soitin": "viulut",
+"suhde": "ei pääty perussävelelle",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 760,
+"loppu": 760.9,
+"laji": "basso",
+"mita": "Neljäs ja viimeinen syvä H1, sitten pohja palaa Fis:lle.",
+"soitin": "kontrabassot",
+"suhde": "seuraava syvä H1 kuullaan vasta loppusoinnuissa",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 761.2,
+"loppu": 762.1,
+"laji": "melodia",
+"mita": "Kehdon pitkä ääni G4–H4 haaleana.",
+"soitin": "viulut ja altot",
+"suhde": "kuten 723.6, väri kulunut pois",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 762.2,
+"loppu": 763.2,
+"laji": "rytmi",
+"mita": "Viisi lyöntiä häviää melkein kohinaan (-46 dB).",
+"soitin": "viulut ja altot",
+"suhde": "heikompi kuin kertaakaan aiemmin",
+"paino": 1,
+"varmuus": "epävarma"
+},
+{
+"t": 763.4,
+"loppu": 764.1,
+"laji": "basso",
+"mita": "Matala keinu jää yksin ja kumahtaa, sointi on lähes pelkkää bassoa.",
+"soitin": "bassot, patarumpu ?",
+"suhde": "tummin kohta paluussa (663 Hz)",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 764.5,
+"loppu": 765.4,
+"laji": "melodia",
+"mita": "Pitkä G4 viimeisen kerran, selvällä alukkeella hiljaisuudesta.",
+"soitin": "viulut ja altot",
+"suhde": "koko osan viimeinen kehtoviisikko alkaa",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 765.5,
+"loppu": 766.4,
+"laji": "rytmi",
+"mita": "Viimeiset lyönnit ovat enää hengitystä Dis4–Fis4:llä.",
+"soitin": "viulut ja altot",
+"suhde": "viisikko ei enää palaa",
+"paino": 2,
+"varmuus": "epävarma"
+},
+{
+"t": 767.3,
+"loppu": 769,
+"laji": "kuvio",
+"mita": "Bassoryöppy E:stä Gis:n seudulle työntää viimeisen vastauksen liikkeelle.",
+"soitin": "sellot ja bassot",
+"suhde": "sama kuin 742.8",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 767.6,
+"loppu": 768.7,
+"laji": "melodia",
+"mita": "Viimeinen vastaus: Gis4 E-soinnun päällä.",
+"soitin": "viulut",
+"suhde": "kuten 730.15 ja 742.9, nyt pitempi lause",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 769.5,
+"loppu": 770.8,
+"laji": "melodia",
+"mita": "Pudotus D4:lle, mukana A; huippu -34 dB 770.6.",
+"soitin": "viulut, sellot",
+"suhde": "vastauksen painavin sävel",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 770.4,
+"loppu": 770.9,
+"laji": "kuvio",
+"mita": "Lyhyt bassosyöksy leikkaa D:n alta, ja sointi putoaa heti 6 dB.",
+"soitin": "sellot ja bassot",
+"suhde": "kehdon viimeinen matala liike",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 770.85,
+"loppu": 772.9,
+"laji": "melodia",
+"mita": "Lause ei lopukaan: E4 pitkänä, sitten Cis4 ja Gis4 yhdessä.",
+"soitin": "viulut, altot ?",
+"suhde": "tässä syntyvät kiertävän sävelmän sävelet ennen sen alkua",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 772.95,
+"loppu": 776.2,
+"laji": "voima",
+"mita": "E4 jää Fis-pohjan päälle ja hiipuu 15 dB kolmessa sekunnissa.",
+"soitin": "jouset",
+"suhde": "kehto sammuu tähän",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 776.9,
+"loppu": 777.85,
+"laji": "sointu",
+"mita": "Yksinäinen sointu nousee esiin: B, E ja ylhäällä B4 Fis-pohjan päällä, dominantin odotusta.",
+"soitin": "puhaltimia, torvet ?",
+"suhde": "sama kolmen soinnun ele kuin 3:17",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 777.9,
+"loppu": 779.05,
+"laji": "sointu",
+"mita": "Naapurisointu: B nousee puoliaskelen H:lle ja Cis tulee mukaan, 5 dB hiljempaa.",
+"soitin": "puhaltimia, torvet ?",
+"suhde": "kuin käynti oven raossa",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 779.1,
+"loppu": 782.9,
+"laji": "sointu",
+"mita": "Ensimmäinen sointu palaa ja E4 soi suorana lähes neljä sekuntia.",
+"soitin": "puhaltimia, torvet ?",
+"suhde": "ele sulkeutuu, mutta sointu ei purkaudu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 782.3,
+"loppu": 783.3,
+"laji": "voima",
+"mita": "Sointu haihtuu -53 dB:iin; vain Fis jää.",
+"soitin": "matala Fis, jouset ?",
+"suhde": "rajakohta ennen osan viimeistä sävelmää",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 783.4,
+"loppu": 784.2,
+"laji": "melodia",
+"mita": "E4 alkaa uudestaan, nyt jousimaisena: sama sävel vaihtaa soittajaa.",
+"soitin": "viulut ?",
+"suhde": "soinnun ylijäämästä tulee sävelmän alku",
+"paino": 2,
+"varmuus": "todennäköinen"
+},
+{
+"t": 784.3,
+"loppu": 787.3,
+"laji": "melodia",
+"mita": "KIERTÄVÄ SÄVELMÄ: Cis4, D4, E4, noin sekunti kullakin.",
+"soitin": "viulut, sellot ?",
+"suhde": "tuttu Fis-pohjan sävelmä, viimeinen kerta",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 784.4,
+"loppu": 786.4,
+"laji": "sointu",
+"mita": "Toinen ääni kulkee kvintin yläpuolella: Cis–Gis, D–A. Rinnakkaiset kvintit soivat onttoina ja vanhanaikaisina.",
+"soitin": "jouset",
+"suhde": "sama kaksinnus joka säkeessä",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 787.4,
+"loppu": 788.4,
+"laji": "melodia",
+"mita": "Sävelmä palaa lähtöönsä Cis4:lle.",
+"soitin": "viulut ?",
+"suhde": "kierros sulkeutuu",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 788.6,
+"loppu": 790.5,
+"laji": "melodia",
+"mita": "Hypähdys E4:stä G4:lle ja huokaus puoliaskel alas Fis4:lle.",
+"soitin": "viulut",
+"suhde": "sama G–Fis, joka on kehdon hankauksessa",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 790.6,
+"loppu": 793.6,
+"laji": "melodia",
+"mita": "Toinen säe: Cis4 kvintteineen, D4, E4.",
+"soitin": "sello ja basso vahvistuvat ?",
+"suhde": "toistuu 784.3:sta",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 791.2,
+"loppu": 791.6,
+"laji": "voima",
+"mita": "Cis paisuu lyhyesti -37 dB:iin ja jää yksittäiseksi kohoumaksi.",
+"soitin": "matalat jouset ?",
+"suhde": "",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 793.8,
+"loppu": 795.9,
+"laji": "melodia",
+"mita": "Vastauksessa G jää pois: Cis4, E4 ja suoraan Fis4.",
+"soitin": "viulut ?",
+"suhde": "huokaus puuttuu, ja lause jää ohuemmaksi",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 796,
+"loppu": 800.1,
+"laji": "melodia",
+"mita": "Kierros vielä kerran: E4, Cis4, D4, E4.",
+"soitin": "viulut, sello ja basso ?",
+"suhde": "kolmas samanlainen nousu",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 800.2,
+"loppu": 803.2,
+"laji": "melodia",
+"mita": "Cis4, E4, G4 ja huokaus Fis4:lle.",
+"soitin": "viulut",
+"suhde": "huokaus palaa; sama kuin 788.6",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 803.2,
+"loppu": 804.4,
+"laji": "voima",
+"mita": "Ainoa todellinen paisutus: Cis–Gis kasvaa 10 dB (-34 dB 804.25).",
+"soitin": "jouset",
+"suhde": "sävelmän huippu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 804.4,
+"loppu": 805.6,
+"laji": "rytmi",
+"mita": "Nousu tihenee: D4, E4 ja G4 tulevat puolessa ajassa.",
+"soitin": "viulut",
+"suhde": "Cis–D–E ja E–G puristuvat yhdeksi kaareksi",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 805.6,
+"loppu": 806.7,
+"laji": "melodia",
+"mita": "Viimeinen huokaus Fis4:lle, pitkä ja kahdesti hengittävä.",
+"soitin": "viulut ja sellot ?",
+"suhde": "kolmas ja vahvin huokaus",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 806.8,
+"loppu": 809.7,
+"laji": "melodia",
+"mita": "Cis4, D4 ja E4 enää himmenevänä; E4 häviää kesken eikä jatko tule.",
+"soitin": "viulut ?",
+"suhde": "kierros jää vajaaksi",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 808.6,
+"loppu": 809.9,
+"laji": "basso",
+"mita": "Yli 30 sekuntia soinut matala Fis sammuu, ja voima laskee -60 dB:iin.",
+"soitin": "matalat jouset, patarumpu ?",
+"suhde": "dominantti päästää irti",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 810,
+"loppu": 815.7,
+"laji": "sointu",
+"mita": "LOPPUSOINTU 1: basso siirtyy Fis:ltä H:lle, ja h-molli kohoaa hiljaisuudesta ilman aluketta.",
+"soitin": "jouset",
+"suhde": "vasta tässä pitkä Fis purkautuu",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 810.5,
+"loppu": 815.4,
+"laji": "vari",
+"mita": "Soinnussa on lähes pelkkiä H:ta ja Fis:ää viidessä kerroksessa; mollin D4 jää 10–15 dB niiden alle.",
+"soitin": "jouset",
+"suhde": "sama asettelu kaikissa viidessä",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 812.7,
+"loppu": 814.3,
+"laji": "voima",
+"mita": "Sointu hengittää sisältä kahdesti: huippu 812.9, notkahdus 813.2 ja uusi aalto 814.",
+"soitin": "jouset",
+"suhde": "",
+"paino": 1,
+"varmuus": "varma"
+},
+{
+"t": 815.7,
+"loppu": 816.5,
+"laji": "tauko",
+"mita": "Hiljaisuus 0,8 s.",
+"soitin": "–",
+"suhde": "loppusointujen ensimmäinen väli",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 816.5,
+"loppu": 821.9,
+"laji": "sointu",
+"mita": "LOPPUSOINTU 2: sama sointu, H4 päällimmäisenä, paisuu 818:aan ja aaltoilee vielä 820.2.",
+"soitin": "jouset",
+"suhde": "ensimmäisen toisto lähes samalla voimalla",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 821.9,
+"loppu": 822.9,
+"laji": "tauko",
+"mita": "Hiljaisuus 1,0 s, pohja -62 dB.",
+"soitin": "–",
+"suhde": "pitempi kuin edellinen",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 822.8,
+"loppu": 825.8,
+"laji": "sointu",
+"mita": "LOPPUSOINTU 3 nousee jyrkemmin, -40 dB:iin 824.0, ja kestää vain kolme sekuntia.",
+"soitin": "jouset",
+"suhde": "viidestä voimakkain, puolet lyhyempi kuin kaksi ensimmäistä",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 825.8,
+"loppu": 826.2,
+"laji": "tauko",
+"mita": "Vain 0,4 s hiljaa: kaiku ei ehdi kadota.",
+"soitin": "–",
+"suhde": "väli puolittuu, soinnut tulevat lähemmäs toisiaan",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 826.3,
+"loppu": 829.2,
+"laji": "sointu",
+"mita": "LOPPUSOINTU 4 nousee hitaammin, huippu vasta 827.7–828.2, ja loppuu jyrkästi.",
+"soitin": "jouset, matalat vahvimmillaan ?",
+"suhde": "sama sointu, painopiste siirtynyt loppuun",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 829.3,
+"loppu": 830.3,
+"laji": "tauko",
+"mita": "Hiljaisuus 1,0 s ennen viimeistä.",
+"soitin": "–",
+"suhde": "",
+"paino": 2,
+"varmuus": "varma"
+},
+{
+"t": 830.2,
+"loppu": 834.4,
+"laji": "sointu",
+"mita": "LOPPUSOINTU 5: matala H1–H2 edellä, H4 vasta sen perässä, yksi kaari -40 dB:iin 831.8 ja alas.",
+"soitin": "jouset",
+"suhde": "viimeinen; syttyy alhaalta ylös",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 833.4,
+"loppu": 834.8,
+"laji": "voima",
+"mita": "Sointu sammuu ylhäältä alas, viimeisenä kuuluvat Fis3 ja H2.",
+"soitin": "jouset",
+"suhde": "ei aksenttia, ei iskua: osa vain lakkaa",
+"paino": 3,
+"varmuus": "varma"
+},
+{
+"t": 834.8,
+"loppu": 842.4,
+"laji": "tauko",
+"mita": "Yli seitsemän sekuntia salia ja nauhakohinaa (-60 dB); matala G on tallenteen huminaa, ei musiikkia.",
+"soitin": "–",
+"suhde": "osan pisin hiljaisuus",
+"paino": 2,
+"varmuus": "varma"
+}
+]
+}

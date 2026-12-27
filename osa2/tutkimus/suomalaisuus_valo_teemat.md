@@ -197,3 +197,92 @@ Kaksi ensimmäistä ovat elokuvan omia kuvia: niissä ei jäljennetä ketään [
 28. Kanteletar, Velisurmaaja: https://www.gutenberg.org/cache/epub/7078/pg7078.txt (teoksen Kanteletar-yhteys: Wikipedia, toissijainen)
 29. https://en.wikipedia.org/wiki/Burnt_Village
 30. https://fi.wikipedia.org/wiki/Raatajat_rahanalaiset
+
+## Kullervon lapsuus tämän päivän silmin (27.12.2026)
+
+**TEHTÄVÄ B: Kullervon lapsuus tämän päivän silmin**
+
+Merkinnät: **[S]** = luin sivulta tai raportista (verkkosivut haun koneellisena tiivistelmänä). **[H]** = vain hakutuloksen tiivistelmä. **[Y]** = yleistietoni, tarkistamatta.
+
+### 1. Myydyt lapset
+- Kunta antoi orvon tai köyhän lapsen sille, joka pyysi hoidosta vähiten. Tapa oli vilkkaimmillaan 1870–80-luvuilla. [S: [MTV, J. Halmekosken haastattelu](https://www.mtvuutiset.fi/artikkeli/tiesitko-taman-vaietun-asian-historiasta-suomessa-myytiin-lapsia-orjiksi/134256)]
+- Vuoden 1922 köyhäinhoitolaki lopetti sen virallisesti. Joissain kunnissa huutokaupat jatkuivat 1930-luvulle, ja osa lapsista kantoi nimityksen häpeää aikuisena. [S: [STM 2016:22, Jyväskylän yliopisto](https://jyx.jyu.fi/handle/123456789/51794)]
+- Muistelijat kertovat navetta- ja peltotöistä koulun ohella, nukkumisesta lattialla ja paljasjalkaisista paimenista syyskylmässä. [S: [MTV 2011](https://www.mtvuutiset.fi/artikkeli/lapset-joutuivat-lammittamaan-jalkojaan-omalla-virtsallaan/134550)]
+- Eräs mummo huudettiin Alavudella 1916. Hän puhui itsestään vain "kasvattilapsena" ja kuoli kertomatta totuutta. Lapset eivät useinkaan uskaltaneet kertoa huonosta kohtelusta valvojille. [S: [Yle](https://yle.fi/a/74-20087832)]
+- Vuoden 1918 jälkeen 585 punaorpoa sijoitettiin sijaiskoteihin, 392 heistä Pohjanmaalle. Paimentaminen kuului usein tehtäviin. Eduskunnassa pelättiin, että lapsista tulee työjuhtia. [S: [KU, M. Kaarninen](https://www.ku.fi/artikkeli/2092800-punaorvot-tyojuhtina-pohjalaisisantien-pelloilla)]
+
+**Kuinka lähellä Kullervoa?** Lähellä: orpo, vieras talo, paimenen työ, ruoka ansaitaan, arvo sanotaan ääneen. Ero: Ilmarinen maksoi Kullervosta romulla, mutta huutolaisesta kunta maksoi ottajalle. Kullervo on runossa orja, huutolainen köyhäinhoidon varassa. Yhteistä on se, että lapsella on hinta ja se on pieni. Rinnastus on minun, en löytänyt sille tutkimusta.
+
+### 2. Siirtyykö trauma?
+**Näyttöä on:**
+- Ruotsiin lähetettyjen sotalasten perheissä äitinä olleiden tyttärillä oli yli nelinkertainen riski joutua sairaalaan mielialahäiriön takia. Poikien riski ei noussut, eikä isien lasten. Syytä ei löydetty. [S: [NIH 2017](https://www.nichd.nih.gov/newsroom/releases/112917-mental-illness)] Riski siis siirtyy joskus, ei aina.
+- Vuonna 1987 syntyneistä psykiatrista erikoissairaanhoitoa oli käyttänyt 28 % matalasti ja 18 % korkeasti koulutettujen vanhempien lapsista. [S: [KU 2013, THL:n aineisto](https://ku.fi/?p=34393)] Sukupolvelta toiselle kulkee siis muutakin kuin trauma, myös huono-osaisuus.
+
+**Liioiteltua:**
+- "Trauma periytyy geeneissä." Katsausten mukaan ihmisistä ei ole riittävää näyttöä, ja päätelmä on ennenaikainen. [H: Yehuda & Lehrner 2018; [Environmental Epigenetics 2018](https://academic.oup.com/eep/article/4/2/dvy018/5055599)]
+- "Kaikki isät vaikenivat." Kivimäen mukaan yleinen vaikeneminen osoittautuu usein myytiksi, ja hiljaisuus voi myös suojella. [H: [Kivimäki](https://koneensaatio.fi/wp-content/uploads/Kivimäki_Sodanjälkeisiä_hiljaisuuksiaLappiPalaaSodasta_.pdf)]
+- "Uhrista tulee tekijä." Selvityksen haastatelluista useimmat olivat hyviä vanhempia omille lapsilleen, vaikka epäilivät kykyjään. [S: STM 2016:22]
+
+**Arjen muodot:** Kirjoituskeruussa kerrotaan häpeästä, juomisesta, äkkipikaisista isistä, lasten vähättelystä, isästä joka harvoin kehui ja sisaruksista jotka suojelivat pienempiä. [S: [Laurén & Malinen, UEF 2021](https://www.uef.fi/en/article/the-trauma-of-war-was-passed-on-in-families)] Sari Näreen mukaan lapset aistivat vanhempiensa pahan olon ja oppivat olemaan itkemättä. [S: [MTV 2013](https://www.mtvuutiset.fi/artikkeli/suomalaisissa-edelleen-sodan-arpia-armottomuus-heikkoutta-kohtaan/228384)] Työ ainoana arvon mittana näkyy suoraan luvussa 4.
+
+### 3. Onnellisin maa, ja silti
+- Suomi oli 2026 maailman onnellisin maa yhdeksättä kertaa peräkkäin. [H: [Smithsonian](https://www.smithsonianmag.com/smart-news/finland-is-named-the-happiest-country-in-the-world-for-the-ninth-year-in-a-row-180988388/)] Vuonna 2024 alle 30-vuotiaissa sija oli 7. [H: [Time Out](https://www.timeout.com/news/revealed-the-european-country-named-the-worlds-happiest-for-under-30s-032224)]
+- UNICEFin vertailussa 2025 Suomen lasten hyvinvointi on sijalla 17 ja mielenterveys sijalla 21. [S: [Report Card 19](https://www.unicef.or.jp/library/pdf/labo_rc19_en.pdf)]
+- 8.–9.-luokkalaisista tytöistä 34 % ja pojista 9 % kertoi ahdistuneisuudesta 2023. [H: [MTV](https://www.mtvuutiset.fi/artikkeli/surullinen-tulos-ylakoululaisten-ahdistuneisuus-ja-kiusaamisen-kokemukset-vain-lisaantyneet-korona-ajoista/8713022)] Helsingissä 2025 luvut olivat 34 % ja 10 %. Siellä yksinäisyys väheni: 17,5 % (2021) → 12,4 %. [H: [hel.fi](https://www.hel.fi/fi/uutiset/kouluterveyskyselyn-ennakkotulokset-monet-helsinkilaisnuoret-kokevat-terveydentilansa-hyvaksi)]
+- Hyvääkin on: noin 70 % voi puhua huolistaan vanhemmilleen. Vuosituhannen vaihteessa osuus oli noin 40 %. [S: [THL 2025](https://www.sttinfo.fi/tiedote/71453701/kouluterveyskysely-2025-lapset-ja-nuoret-tarvitsevat-aikuisten-tukea-terveellisiin-elintapoihin-yha-useampi-voi-puhua-asioistaan-vanhempiensa-kanssa?publisherId=69817778)]
+- Vuonna 2025 kodin ulkopuolella oli sijoitettuna 17 100 lasta. Heistä 5 200 on ollut sijoitettuna vähintään puolet elämästään. [S: [Lastensuojelun Keskusliitto, luvut THL](https://www.sttinfo.fi/tiedote/72586445/lastensuojelua-tulee-vahvistaa-ei-heikentaa?publisherId=1950)]
+
+**Mistä se johtuu?** Yhtä syytä ei ole. Tutkimuksissa mainitaan perheen huono-osaisuus, yksinäisyys, vanhempien päihteet, suorituskeskeinen koulu ja digitaalinen media. Osa tutkijoista huomauttaa, että avun hakeminen on lisääntynyt enemmän kuin oireet. [H: [Tiedeakatemia 2024](https://acadsci.fi/wp-content/uploads/2024/06/Ilmiokartta_Lasten-ja-nuorten-kiusaaminen-ja-vakivalta.pdf); L. Lempinen] Ristiriita on osin näennäinen: onnellisuusmittaus kysyy ihmisiltä keskimäärin, kuinka hyvä elämä on, eikä keskiarvo näytä heitä, jotka jäävät ulkopuolelle. (Oma päätelmäni.) Koulusurmat jätin pois, koska ne eivät selitä tätä aihetta.
+
+### 4. Valtion hoivassa 1937–1983 [S: STM 2016:22]
+- 299 haastattelua. Kaltoinkohtelua oli kaikissa hoitomuodoissa. Haastatellut ilmoittautuivat itse, joten tulos ei kerro, kuinka yleistä se oli.
+- Osa koki olleensa perheessä vain työvoimaa ja rahan lähde. Sijoitettu lapsi teki tavallisesti enemmän työtä kuin talon omat.
+- Yksi mies muisti olleensa pellolla, kun kyyti haki naapurin pojat kouluun. Toisen luokkatoverit tekivät työtä omalle tilalleen, hän vieraille ja ruokapalkalla.
+- Tarkastaja katsoi puitteita tai puhui aikuisten kanssa. Apua pyytänyttä lasta ei läheskään aina uskottu.
+- Valtio pyysi anteeksi 20.11.2016. Ministeri Rehula sanoi lasten hädästä: "sitä ei ole kuultu tai mikä vielä pahempaa, ei ole uskottu". [S: [puhe](https://stm.fi/documents/1271139/3502516/Valtiollinen+anteeksipyynt%C3%B6+kaltoinkohdellulle+18112016+PUHUTTU.pdf/661b78b8-a002-4192-8f00-0857844287b7/Valtiollinen+anteeksipyynt%C3%B6+kaltoinkohdellulle+18112016+PUHUTTU.pdf)]
+
+### 5. Miten taide on näyttänyt sen ilman väkivaltaa
+**Elokuvat**
+1. *Mehiläispesän henki* (Erice 1973): perhe ei ole juuri koskaan samassa kuvassa. Isä on askelia ja varjo seinällä. [S: [Deep Focus](https://deepfocusreview.com/definitives/the-spirit-of-the-beehive)]
+2. *Father and Daughter* (Dudok de Wit 2000, animaatio, ei puhetta): sama pyörämatka toistuu läpi elämän, vain maisema ja ikä muuttuvat. Pieni hahmo, paljon tyhjää. [S: [B. Zhun opiskelijaessee](https://bzhu.myblog.arts.ac.uk/files/2026/01/ZHU-BInbin-1.2-fiinal-essay.pdf)]
+3. *Sinna Mann* (Killi 2009, pala-animaatio): huone pimenee ja hahmo muuttuu niin kuin lapsi sen tuntee. [S: Killin tuotantoyhtiön [Trollfilmin teksti](https://www.trollfilm.no/post/on-what-cannot-be-said-and-what-animation-might-show), joka kuvaa hänen keinojaan yleisesti]
+4. *Ivanin lapsuus* (Tarkovski 1962): valoisa koivikko on unta, jota ehkä ei koskaan ollut. [H: [Criterion](https://www.criterion.com/current/posts/589-ivan-s-childhood-dream-come-true)]
+5. *Äideistä parhain* (Härö 2005): sotalapsi kahden äidin välissä, kumpikin tuntuu hylkäävän. [H]
+6. *Tulikärpästen hauta* (Takahata 1988): pienet esineet ja tyhjä paikka leikin jälkeen. [Y]
+7. *Nobody Knows* (Kore-eda 2004): kädet, kengät ja kuluvat tavarat kertovat ajan. [Y]
+8. *Tulitikkutehtaan tyttö* (Kaurismäki 1990): työn toisto ja sanaton ruokapöytä. [Y]
+
+**Maalaukset**
+
+9. Järnefelt, *Kaski* (1893): työ pysähtyy hetkeksi, ja nokinen tyttö katsoo suoraan meihin. Malli oli Johanna Kokkonen, jonka Järnefelt valokuvasi kaskella. [S: [Kaleva](https://www.kaleva.fi/kaski-teoksen-esikuvaksi-paasi-johanna-kokkonen-no/11264067), [Yle](https://yle.fi/a/74-20082180); sommittelu Y]
+10. Simberg, *Haavoittunut enkeli* (1903): kaksi totista poikaa kantaa, eikä syytä kerrota. [H; tulkinta Y]
+11. Schjerfbeck, *Toipilas* (1888): sairaus on ohi, lapsi keskittyy pieneen oksaan. [Y] J. Mikkolan mukaan sairaiden lasten kuvat liittyivät kasvavaan huoleen lasten asemasta. [S: [Tahiti 1/2022](https://taidehistoria.journal.fi/article/download/113569/68153/226503)]
+12. Edelfelt, *Lapsen ruumissaatto* (1879): suru on veneessä istuvien hiljaisuutta kirkkaassa valossa. [teos H, kuvaus Y]
+13. Gallen-Kallela, *Poika ja varis* (1884): lapsi yksin, eläin ainoana seurana. [teos H, kuvaus Y]
+14. Halonen: lapset osana talon työtä ja rantaa, ei erikseen surullisina. [Y]
+
+**Aikakaudesta:** nämä köyhyyden ja lapsuuden kuvat ovat pääosin vuosilta 1879–1903, eivät 1905–1917. Mikkolan mukaan lapsi kuvattiin ennen vuosisadan vaihdetta enimmäkseen ihannoiden, ja realismi toi rinnalle toisenlaisen lapsen. Taiteilijat puhuivat omasta ajastaan asettamalla lapsen katseen tai asennon keskelle kaunista maisemaa.
+
+### Kahdeksan havaintoa, jotka voisivat näkyä kuvana ilman sanoja
+Ne ovat tulkintojani lähteistä, eivät ohjeita. Kaksi tai kolme riittää.
+
+1. **Muut tekevät omaansa, hän vieraille.** Talon lapset lähtevät kesään, hän jää työhön. Kukaan ei ole ilkeä, he vain menevät. (STM 2016:22)
+2. **Valmis työ, eikä kukaan katso.** Hän astuu sivuun, jotta työ näkyisi, ja odottaa. Pitkä varjo kulkee pysähtymättä ohi. (Laurén & Malinen: isä joka harvoin kehui)
+3. **Hinta.** Vaihdossa hän seisoo samassa rivissä kuluneiden työkalujen kanssa ja samassa valossa. (huutolaisuus; runo 31)
+4. **Katse, joka ei ylety lapseen.** Aikuinen katsoo taloa ja karjaa, ei poikaa. Poika avaa suunsa ja sulkee sen. (STM: valvonta ja uskomatta jättäminen)
+5. **Peritty ele.** Poika seisoo tai laskee työkalun kädestään samalla tavalla kuin pitkä varjo aiemmin. Hän ei itse huomaa sitä, katsoja huomaa. Tutkimus sanoo "joskus", joten kerran riittää. (NIH 2017; Laurén & Malinen)
+6. **Hän on oppinut olemaan itkemättä.** Kun jokin menee rikki, kasvot eivät muutu. Kädet pysähtyvät, ja sitten hän jatkaa työtä. Raivo tulee myöhemmin väärässä paikassa. (Näre)
+7. **Kaunis maa, yksi lapsi varjossa.** Koko maisema on kesän valossa ja vain hänen paikkansa jää pilven alle. Tämä on onnellisin maa -ristiriita sanomatta sitä. (UNICEF 2025; Järnefeltin *Kaski*)
+8. **Sama paikka, eri ikä.** Hän palaa samaan paikkaan samassa asennossa vuodesta toiseen. Puu kasvaa, hän kasvaa, vastausta ei tule. (*Father and Daughter*; 5 200 lasta puolet elämästään poissa kotoa)
+
+**Vahvin kokonaisuus: 2 + 5 + 7.** Hän yrittää kelvata työllä, ele on peritty, ja kaikki tapahtuu kauniissa maisemassa. Havainnot 3 ja 4 ovat lähimpänä kirjaimellista, joten niitä kannattaa käyttää varoen.
+
+### Mitä en voinut tarkistaa
+- Koko maan ahdistuneisuusluvut 2025 ja THL:n oma lastensuojelutilasto. Sivut eivät auenneet.
+- Suomen nuorten sija vuoden 2026 onnellisuusraportissa.
+- Kivimäen tekstin ja epigenetiikkakatsausten koko sisältö: vain hakutiivistelmät.
+- Juha Siltalan väitteet isistä, häpeästä ja lapsuudesta. Löysin vain teostietoja ja arvioita *Sisällissodan psykohistoriasta* (2009), joten en vetoa häneen.
+- Huutolaislasten kokonaismäärä. Lukua ei löytynyt.
+- Museoiden omat teostekstit. Myös väite, että *Kasken* tytön vatsa on nälästä turvonnut, jäi vahvistamatta.
+- Suomalaista sanatonta animaatiota lapsen traumasta ei löytynyt.
+- Tutkimusta, joka lukisi Kullervon nimenomaan huutolaislapsena, ei löytynyt. Se ei todista, ettei sitä ole.

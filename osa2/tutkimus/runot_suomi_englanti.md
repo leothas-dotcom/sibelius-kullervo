@@ -167,3 +167,98 @@ Muuten siteeraukset ja tapahtumat pitävät. Veronvienti (A1, runo 35) oli jo oi
 ## 6. Mitä ei löytynyt
 - Kuka antoi veitsen ja milloin, mitä äidille tapahtui Untamolassa ja miten vanhemmat pääsivät pakoon. Runo ei kerro.
 - Turusen, Jussilan ja Kaukosen kirjoja en ole avannut: ne tunnetaan tässä vain AK:n kautta. Kuva-aiheiden ikäarviot ja kaikki kohdat "Muutos (ehdotus)" ovat omia ehdotuksia.
+
+## 8. Lapsuus luettuna uudestaan: kuka näki hänet (27.12.2026 iltapäivä)
+
+**Pääväite.** Kullervo ei peri vihaa, vaan tehtävän ("kosta") ja hinnan ("romun arvoinen"). Hän kysyy ja yrittää monta kertaa, ja vastaus on melkein aina isku, pilkka tai vähättely.
+
+Luin runot 31 ja 33–36 kokonaan molemmilla kielillä ja runosta 32 alun ja lopun. Kohdat **[päätelmä]** ovat minun.
+
+### 1. Lapsuus hetkinä
+
+| Säe | Suomi | Kirby | Lapselle |
+|---|---|---|---|
+| 31:77–82 | "emollen osattomalle"; "Emo kutsui Kullervoksi, / Untamo sotijaloksi" | *a most unhappy mother; Untamo, the Battle-hero* | Kaksi nimeä: äidiltä nimi, tappajalta pilkka. *Osaton* = vailla osaa; *unhappy* kadottaa sen |
+| 31:97–104 | "Nähtihin hyvä tulevan" – "sataisen orjan" | *As a servant worth a hundred* | Ensimmäinen kehu on hinta |
+| 31:109–116 | "Kunpa saisin suuremmaksi"; "tästä kasvavi Kalervo!" | *Presently when I am bigger*; *Kalervo reborn is in him* | Toive on Kirbyllä uhkaus. Untamo näkee lapsessa veljensä |
+| 31:121–192 | vesi, tuli, hirsipuu; "Laittoi orjan katsomahan" | *Then he sent a servant forward* | Häntä käydään katsomassa vain siksi, että nähtäisiin, onko hän kuollut |
+| 31:201–212 | "orja poikana omana"; "vyöhyt vyöllesi korea / tahi korvalle kolahus" | *As a slave beneath his orders*; *Or upon your ear a buffet* | Poika ja orja samassa säkeessä. Kirbyltä puuttuu poika. Paikka talossa on ehdollinen |
+| 31:213–228 | "käen katkoi, silmän kaivoi"; "kätkyen tulella poltti" | *Broke his hands, and gouged his eyes out* | Lapsi pannaan hoitamaan lasta. Vauva kuolee. Tätä ei pidä pehmentää |
+| 31:239–242 | "Äsken lienen mies minäki"; "entistäni armahampi" | *Far more noble than aforetime* | *Armas* on rakas, suloinen. Hän uskoo kelpaavansa, kun on työkalu |
+| 31:356–374 | "Ei ole tästä raatajasta!"; "miehestä mitättömästä" | *As a labourer he is useless*; *a man the most unskilful* | Tuomio ja romuhinta. *Mitätön* on arvoton, ei taitamaton |
+| 32:6–24 | "kysyi työtä iltasella"; "keskelle kiven kutovi" | *Asked for work that very evening; between, a stone inserted* | Hän pyytää työtä ja saa kiven. Kirby lisää pyyntöön *to me the wretched*, jota suomessa ei ole |
+| 33:19–62 | "Paistapa, Jumalan päivä"; "Päästä paimenta kotihin" | *O shine thou*; *Lead thou then the herdsman homeward* | Hän pyytää lämpöä, voita ja kotia ja saa ruoan, josta koira on syönyt rasvan |
+| 33:89–92 | "itse päätyi itkemähän"; "yksi rauta rakkautta" | *he burst out weeping*; *Nought to love except this iron* | Ensimmäinen itku. Lintu ja varis näkevät sen, eivät ihmiset |
+| 33:231 | "Pahoin tein mä, paimen parka" | *Ill I did, a wicked herd-boy* | **Kirbyn pahin harhautus:** *parka* on raukka, ei paha. Sama 33:143 ("pahainen paimen raiska" → *wicked*) ja 33:226 |
+| 34:55–60 | "Ellöspä, hyvä Jumala, (…) luoko lasta luonnotointa" | *Never, Jumala (…) Form a child thus mis-created* | Hän pyytää, ettei kenellekään muulle kävisi näin |
+| 34:181–192 | "Mistä vieras veen takoa"; "Etkö tunne poikoasi" | *From what lake has come the stranger* | Oma koti pitää häntä vieraana. **Hän kertoo itse, kuka on**, ja vasta sitten äiti tervehtii |
+| 35:17–40 | "Veänkö väen mukahan"; "Ei sinusta soutajaksi!" | *Shall I pull with all my efforts*; *you understand not rowing* | Hän kysyy ensin. Neuvo on väärä ja syy hänen |
+| 35:75–76 | "Vietyä vetoperänsä, / maajyväset maksettua" | *When he now had paid the taxes* | **Ainoa työ, joka onnistuu.** Kukaan ei sano mitään |
+| 35:202–204 | "Kalervon katala poika, / tuhma poika tuiretuinen" | *Worthless child, and good for nothing* | Näin hän kutsuu itseään: *kurja*, ei petollinen. Sisar sanoo itsestään lähes samoin (35:214–216) |
+| 36:59–80, 257 | "Itketkö sinä minua"; "ei tulla likistämähän" | *Shall you perhaps be weeping*; *No one forward came to greet him* | Isä, veli ja sisar kieltävät, vain äiti lupaa itkeä. *Likistää* on halata; Kirbyltä puuttuu halaus |
+
+**Pyynnöt, joihin hän saa kunnon vastauksen, ovat harvassa:** kirves sepältä (31:253–256), tie kotiin (34:141–161), äidin itku (36:137) ja miekka (36:243).
+
+### 2. Perintö askel askeleelta
+
+1. **Riidan syy on pieni.** "toran nosti totkusilta, / artin ahvenmaimasilta" (31:27–28; Kirby: *for fishes' entrails*). Kumpikin loukkaa. Vanhemmista sanotaan vain, että Untamo kasvoi "ison päiviksi pahoiksi" (31:17). **Runo ei kerro, mitä isoisä teki pojilleen.**
+2. **Veli tuhoaa veljen:** "talon polttivat poroksi" (31:69).
+3. **Lapsi kantaa velkaa:** "isoni kohlut (…) emoni mahlat" (31:111–112). Kirbyn *slaughter* on väärin, *kohlut* ovat kolhuja. Velka toistuu 34:98–100 ja 35:369–372, jolloin mukaan tulevat hänen omat vaivansa.
+4. **Lapsi poltetaan roviolla** (31:157–170), ja **hän polttaa toisen lapsen kehdon** (31:228).
+5. **Oikea isä toistaa Untamoa:** "Ei ole tästä raatajasta!" (31:356) → "Ei sinusta soutajaksi!" (35:35). Isä antaa kuitenkin kolme yritystä eikä lyö.
+6. **Hän toivoo samaa itselleen.** Hän sanoo äidille: "luonut tuutusen tulehen" (35:305). Äidin olisi pitänyt surmata hänet "kaksiöisnä", siis ennen kuin hän rikkoi kehdon kolmantena päivänä. Yhteys kehtoon on [päätelmä].
+7. **Isä korvaa pojan:** "poika toinen tehtänehe, / poika paljoa parempi". Poika vastaa samalla mitalla: "suun savesta, pään kivestä" (36:68–76).
+8. **Hän tekee Untamolle saman lähes samoin sanoin:** "Tuvat poltteli poroksi" (36:247). Ympyrä sulkeutuu.
+9. **Äiti rakastaa mutta ei suojaa.** Hän neuvoo piiloutumaan (35:351–358). Kun äiti kuolee, poika kysyy: "Lie kuollut kovin viluhun / vainko leivän puuttehesen?" (36:221–222). Hän pelkää äidille sitä, mitä itse on kokenut [päätelmä].
+
+**Kertojan tuomio** on 35:5–10 ja Väinämöisen 36:351–360 lähes samoin sanoin.
+- Syy pannaan kasvattajalle, mutta lapselle ei jätetä toivoa: "ei tule älyämähän".
+- Kirby keksii kasvattajiksi *foster-father* ja *foster-mother*. Suomessa on vain "kalton kasvattajan (…) tuhman tuuittajan".
+- "vierahan väsyttelijän" on vieras nukuttaja, ei *like strangers*.
+- Väinämöinen ei tavannut poikaa kertaakaan. Hän puhuu vasta, kun poika on kuollut.
+
+### 3. Kuka näki mitä
+
+**Lönnrot ja 1800-luku**
+- **Lönnrot 1848:** onnettomien olojen uhri, jonka väärä kasvatus tuhoaa ([Hämäläinen, SKS](https://editiot.finlit.fi/exist/apps/kalevala/artikkelit/kalevala-ja-kansanrunousaineisto/08_kullervo-runo_ja_kalevalan_eri_versiot.xml)). Loppuvaroitus on hänen omansa, ja SKS:n kommentaarin mukaan se voi koskea koko kansakuntaa ([runo 36](https://editiot.finlit.fi/exist/apps/kalevala/runot/runo_36.xml)).
+- **Hämäläinen 2012 (väitöskirja):** valitusten hallitseva tunne on **osattomuus**. Vika on vanhemmissa, erityisesti äidissä ([Turun yliopisto](https://www.utupub.fi/bitstreams/074365bf-baf1-407a-a438-c1b982d225c8/download)).
+- **Kivi 1864:** orjan merkki poltettu otsaan. Isä: "Hän lapsemme? Peto" ([Gutenberg](https://www.gutenberg.org/cache/epub/11773/pg11773.txt)).
+
+**1890-luku ja sortovuodet**
+- **J. H. Erkko, *Kullervo* 1895:** "Orjan leima on minussa! / Minut myrkytti elämä: / Minä myrkytän elämän." Näytelmä on jälkikäteen luettu työväenkysymykseksi. Lähde näkee siinä ennalta vuosien 1905 ja 1918 asetelmat ([Kalevalaseura](https://kaku.kalevalaseura.fi/j-h-erkon-trilogia-ja-kansallisteatterin-avajaiset/)).
+- **Gallen-Kallela 1899 ja 1901:** *Kirous* syntyi helmikuun manifestin vuonna, ja sen *voidaan tulkita* kuvaavan katkeruutta venäläistämiseen ([Wikipedia](https://fi.wikipedia.org/wiki/Kullervon_kirous)). Taiteilijan omaa lausuntoa en löytänyt.
+- **Sortovuosien luenta:** Kullervo on Suomi ja Untamo on Venäjä ([Ranki 2008, gradu](https://trepo.tuni.fi/bitstream/handle/10024/79381/gradu02806.pdf?sequence=1), s. 12, osin Kupiaisen 1999 mukaan). Silloin nähtiin soturi, ei lasta [päätelmä].
+- **Leino 1911:** *Kalevala näyttämöllä III* tuo lapsuuden lavalle: surmayritykset kerrotaan, työt esitetään kuoron, Untamon ja Kullervon vuorosanoin ([Gutenberg](https://www.gutenberg.org/cache/epub/52527/pg52527.txt)).
+- **Launis, ooppera:** kantaesitys 28.2.1917, pohjana Kivi ([Kalevalaseura](https://kaku.kalevalaseura.fi/aleksis-kivi-kullervo/)).
+
+**Oma aikamme**
+- **Haavikko 1982:** "I was a boy out of which they made Kullervo" ([Books from Finland](https://www.booksfromfinland.fi/?p=31821)).
+- **Sallinen, valmis 1988:** varhaisin muisto on kodin palo, ja sydämen paikalla on kivi. Äiti näkee "ihmishirviössä" yhä pienen poikansa ([Ondinen vihko](https://eclassical.textalk.se/shop/17115/art18/4854418-009827-761195125823.pdf)).
+- **Pirkko Siltala 2016, psykoanalyytikko, *Taakkasiirtymä*: lähin osuma Nikon ajatukseen.** Setäperheen pelko ja viha siirtyivät lapseen. Hän ei voinut jakaa eikä surra kokemaansa, ja jäljelle jäivät viha ja arvottomuus. Kirjan lähtölause on Martti Siiralan: "Se, mikä ei tule yhdessä jaetuksi, tulee jonkun kannettavaksi". Luin arvion, en kirjaa ([Hautamäki, *Psykologia* 2018](https://journal.fi/psy/article/download/69826/101914/378553)).
+- **Kaunisvaara 2013, rikosoikeuden gradu:** lukee tarinan lapseen kohdistuvina rikoksina (murhan yritys, ihmiskauppa) ja puuttuvana kiintymyssuhteena. Hän väittää silti pojan tuntuvan "paha jo syntyessään" ([Lapin yliopisto](https://lauda.ulapland.fi/bitstream/10024/60132/1/Kaunisvaara.Veera.pdf)). Runo ei tue tätä: suku on jo tapettu [päätelmä].
+- **Wallgren 2021, Turku:** "sukupolvet ylittävästä väkivallasta (…) Kullervo ei ole poikkeusyksilö" ([teatteri](https://tkteatteri.fi/ohjelmisto/esitykset/kullervo/)).
+- **Dawson 2024:** Tolkienin Kullervo on esimerkki huonosta sijaishoidosta, jossa on väkivaltaa ja laiminlyöntiä (vain tiivistelmä, [JTR](https://scholar.valpo.edu/journaloftolkienresearch/vol19/iss1/11)).
+- **Elokuva 2026:** Koivusen mukaan trauma purkautuu raivona, mutta elokuva ohittaa oman aikamme ulkopuolisuuden ([STT](https://www.sss.fi/2026/01/kullervo-elokuva-esittaa-vakivallan-olevan-meilla-verissa-sanoo-elokuvatutkija-anu-koivunen/)). Terapeutti Aavaluoma näkee siinä suremisen mahdottomuuden ja halun tulla nähdyksi ([Suhteessa](https://www.suhteessa.fi/l/kalevala-kullervon-tarina/)).
+
+**Päätelmäni elokuvaan:** 1900-luvun alku kysyi, *ketä vastaan* hän nousee. Meidän aikamme kysyy, *kuka näki hänet*. Runossa näkijöitä on: orja, lintu, varis, emäntä. Kukaan ei auta. Tämä vastaa Nikon kysymykseen onnellisesta maasta ilman yhtään selittävää kuvaa.
+
+### 4. Virheet omissa muistiinpanoissa
+
+1. `sakeet.md` A1: "Kotona kukaan ei tunne häntä. Äiti tuntee." Hän esittäytyy ensin itse (34:183–188). Sama epätarkkuus on `runot_suomi_englanti.md`:n taulukossa.
+2. `runot_suomi_englanti.md`: "Kirby on luotettava yleiskuvaan". Kirby tekee pojasta kolmesti *wicked* juuri itkun ja koston kohdalla. Tämä puuttuu, samoin *entistäni armahampi* ja *likistämähän*.
+3. Sama tiedosto, 31:202 "kuin oman poikansa": liian lempeä yksinään. Heti perään tulevat "orjan töitä" ja lyönti.
+4. Verojen vienti mainitaan, mutta ei sitä, että se onnistui. SKS: "Ainoastaan verojen vieminen onnistuu" ([runo 35](https://editiot.finlit.fi/exist/apps/kalevala/runot/runo_35.xml)).
+5. `sakeet.md` A1: "lupaa kostaa". Hän toivoo. Virhe on korjattu vain toisessa tiedostossa.
+6. `taide_ja_tulkinnat.md`: kiintymykseen perustuvaa tutkimusta "en löytänyt". Sitä on: Siltala, Kaunisvaara ja Dawson.
+7. Sama tiedosto, "Näyttämö ja elokuva ohittavat lapsuuden": Leino 1911 ei ohita. Erkko 1895 ja Leino puuttuvat kokonaan.
+8. `hahmot.md`: lopussa "lasta ei ole vielä kasvatettu kaltoin". Sellaista aikaa runossa ei ole, koska hän syntyy vankeuteen (tiedosto on jo merkitty osin vanhentuneeksi).
+
+### 5. Mitä en voinut varmistaa
+
+- Siltalan, Kupiaisen, Cygnaeuksen ja van der Hoevenin kirjat: vain toisten kautta.
+- Lönnrotin kirjoitus 1848: vain SKS:n siteeraamana.
+- Ojanperän artikkeli 2016: vain hakutiivistelmä. Sen mukaan tarinaa on luettu varoituksena nuorelle kansalle huonosta kasvatuksesta. Linkki ei enää toimi.
+- Aikalaisen oma lausunto 1905–1917 siitä, että Kullervon *lapsuus* olisi Suomen kuva: en löytänyt yhtään.
+- Runon 32 loitsuosa (n. 33–480): ei luettu nyt.
+- Runo ei kerro pojan ikää, veitsen antajaa eikä sitä, miten äiti pääsi pois Untamolasta.
+- Suomen lasten nykytilanne ja onnellisuustilastot eivät kuuluneet tähän tehtävään, eikä niistä ole tässä mitään tarkistettua.
