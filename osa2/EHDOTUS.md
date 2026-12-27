@@ -18,15 +18,64 @@
 
 > (27.12. iltapäivä; "vaan mun mielipiteitä, ei tarvitse fiksatoitua (...) käytät omaa harkintaa (...) ja lähteitä") "lapsuusosassa tarvitsisi tuoda esiin (...) että se oli vähän traumaattinen (...) hän joutui orjaksi ja hän ei ollut tavallaan minkään arvoinen. Hän yritti osoittaa oman arvonsa sillä työllä (...) mutta silti hän ajoi sitten ne lehmät sinne susien syötäväksi" · "sukupolvien ylikantava trauma (...) sä annat omille lapsille (...) isän ja isän traumat" · "Kullervo on vähän niin kuin (...) Suomen (...) kansallissankari" · "1905-1917 (...) synkkiä aikoja. Ja sitten se näkyy (...) sen ajan taiteilijoiden töissä (...) nyt me tehdään tässä samaa" · "Suomi on pitkään valittu maailman onnellisemmaksi maaksi (...) mutta silti täällä on lapsia, jotka ei voi hyvin. Et mistä se sitten johtuu?" · "kohtaukset voi olla sen näköisiä kuin ne olisi niistä maalauksista (...) nuo liikekapturet on kyllä iso lisä (...) niitä ei pidä tehdä enää millään muulla tavalla" · "mä haluaisin nähdä vielä niitä naaman ilmeitä (...) surun ja ilon ja hämmästyksen (...) rotoskopialla" · "kuunteluopas on vähän vielä laiha (...) tässä tapahtuu satoja asioita" · "miten moderni katsoja sen ymmärtäisi (...) mä en tarkoita, että sille tulee kännykkä käteen (...) Mieti vähän pikkasen pidemmälle" · "miten moderni yhteiskunta tulkitsee Kullervon lapsuutta"
 
-## 2a. Suunta 27.12.2026 ilta (korvaa luvut 2, 4, 4c ja 4d)
-- **Oma, moderni tulkinta.** Taiteilijat ovat aina lukeneet Kullervoa oman aikansa kautta, ja niin tehdään nytkin, vaikka maalaustapa on Halosen ja Gallen-Kallelan. Runoista otetaan hahmon luonne, ei tapahtumia. Hänestä ei tehdä orjaa eikä kurjaa.
-- **Kysymys, johon osa vastaa:** miksi Kullervo on suomalaisuuden perikuva, ja millainen hän olisi lapsena nyt?
-- **Jokaisessa kohtauksessa tapahtuu jotain, mikä herättää tunteen ja mistä seuraa jotain hänelle.** Ohi kävelevä aikuinen ei herätä tunnetta, joten 4c hylättiin. Vene (4d) rakentui sen varaan ja on hyllyllä.
-- **Järjestys:** ensin kuunteluopas (mitä tässä kohdassa soi), siitä tapahtuma, vasta sitten kuvat.
-- **I osan aiheita ei käytetä uudestaan** (poro, pyörä, bussi, pöllö).
-- **Maisemat pidetään:** metsä, niitty ja talo ovat juuri oikeanlaiset. Niihin tarvitaan vain tapahtuma.
+## 2a. Suunta 28.12.2026 (VOIMASSA; luvut 2, 4, 4c ja 4d ovat vanhoja)
+- **Teema: yksinäisyys.** Hän haluaisi leikkiä, mutta ei ole ketään, kenen kanssa. Sillä tavalla hän on orpo. Monen pojan ja miehen ongelma nyt.
+- **Yksi hahmo.** Muita ihmisiä ei näytetä, ei edes varjoina. Yksi poika saadaan uskottavaksi, monta ei.
+- **Yksi kohtaus kerrallaan.** Kohtaus 1 pidetään, siitä korjataan vain kasvot.
+- **Oma, moderni tulkinta** kansallisromanttisessa maisemassa. Runoista otetaan luonne, ei tapahtumia; ei orjaa eikä kurjaa.
+- **I osan aiheita ei käytetä uudestaan** (poro, pyörä, bussi, pöllö, ovi).
 
-**Voimassa oleva tarina, teema ja kohtaukset: `KASIKIRJOITUS.md`** (28.12.2026). Alla olevat luvut 2, 4, 4c ja 4d ovat vanhoja luonnoksia, joita ei käytetä.
+**Miten I osassa päästiin perille (loki 23.–24.12.):**
+1. Yksinkertainen idea, jonka osaan toteuttaa ja joka on kaunis: yksi paikka, yksi poika, yksi halu, yksi teko, yksi seuraus.
+2. **Luonto on hänen vastanäyttelijänsä ja vastaa musiikin iskuilla** (metsä pudottaa lumensa, valo osuu torven sävelellä). Sama ääni on aina sama asia.
+3. Mitattu musiikki ensin, tarina sen päälle. Iso muutos musiikissa on iso muutos kuvassa.
+4. Vain kohtauksia, jotka osataan. Karkea liikkuva versio äänen kanssa heti, ei luonnosten sarjaa.
+5. Tekijä päättää ja näyttää. Jos idea ei toimi, se sanotaan ja vaihdetaan.
+
+## 2b. Työtapa (päätetty 28.12.2026 yöllä, I osan lokista 23.–24.12.; voimassa koko II osassa)
+**Mikä muuttui, kun I osa alkoi toimia.** 23.12. klo 15 asti oli tehty noin 29 ideaa, taustatutkimuksia ja raateja, eikä mikään liikkunut. Klo 15.26 yksi tekijä alkoi alusta, teki **yhden minuutin kunnolla** ja sai ensimmäisen "wau". Siitä jatkettiin: iskut mitatusta datasta, draama mitattiin (aalto = hän yrittää, hiljaisuus = mitä jäi), jokaiselle kohtaukselle **yhden lauseen pointti** ("hän haluaa lähelle, astuu askeleen liikaa, kaikki pakenee"), luettelo siitä, mitä kuvassa saa olla, viat moottoriin eikä kuviin, ja liikkuva video äänen kanssa samana yönä.
+**Mitä tein II osassa väärin:** pitkä käsikirjoitus ennen kuvaa, monta agenttia keksimässä tarinaa, uusia hahmoja, joita en osaa tehdä, ja tarina ensin, musiikki sen selityksenä.
+
+**Järjestys jokaisessa kohtauksessa:**
+1. **Kuuntelen kohdan** (opas, tapahtumat.json, sointikuva äänestä) ja kirjoitan enintään 12 riviä: mitä katsoja kuulee.
+2. **Pointti yhdellä lauseella:** hän haluaa → tekee → siitä seuraa. Kolme koetta: tunnistaako katsoja sen omasta elämästään, puuttuisiko jotain, jos kohtauksen ottaisi pois, ja näkeekö sen pelkästä kuvasta.
+3. **Sama ääni on aina sama asia** (taulukko alla), ja luonto on hänen vastanäyttelijänsä.
+4. **Osaanko tehdä sen?** Yksi poika, ei muita ihmisiä, ei kosketusta, ei kasvojen lähikuvaa ennen kuin kasvot ovat kunnossa. Enintään kaksi tai kolme uutta rakennettavaa, ja vaikein kokeillaan ensin. Valmista käytetään uudestaan.
+5. **Yksi tekijä pitää langat.** Agentit saavat vain rajattuja tehtäviä: liikkeen haku, yhden esineen rakentaminen, kasvot, riippumaton mittaus. Tarinaa ne eivät keksi.
+6. **Karkea liikkuva versio koko kohtauksesta äänen kanssa** ennen kuin mitään maalataan. Katson sen tiheänä arkkina ja mittaan molempiin suuntiin: onko musiikin isolle muutokselle kuva ja kuvan muutokselle syy musiikissa.
+7. **Yksi korjaus.** Jos se ei riitä, idea tai otos vaihdetaan yksinkertaisempaan, ei hiota.
+8. **Maalaus yöllä, valmis minuutti Nikolle,** hänen sanansa ylös, sitten seuraava kohtaus.
+
+**Musiikin kieli II osassa:**
+| Musiikissa | Kuvassa |
+|---|---|
+| Kehtolaulu, viulujen teema | avara maisema, tuuli tai vesi, joka liikkuu yhtenä kaarena |
+| Basson tasainen näppäily | hänen askeleensa tai laskemisensa |
+| Basson ryöppy | yksi tuulen aalto heinässä tai vedessä |
+| Huuto: korkea ääni, joka syöksyy alas | linnut lehahtavat latvasta ja kaartavat alas |
+| **Kvintoli** | viisi samanlaista nopeaa asiaa: kiven hypyt (kohtaus 1), viisi tikkua (kohtaus 2) |
+| Laskeva vastaus | hän katsoo ympärilleen, eikä kukaan vastaa |
+| Duuri vaihtuu molliin | pilven varjo liukuu hänen ylitseen; duurissa aurinko palaa |
+| Tauko | mikään ei liiku |
+
+## 4f. Kohtaus 2 "Kymmenen tikkua" (0:53–1:54)
+**Pointti:** hän haluaa leikkiä piilosta, leikkii sitä yksin niin kuin muita olisi, ja jää lopulta itse piiloon odottamaan, että joku etsisi.
+
+| Otos | Aika | Mitä soi | Mitä näkyy | Uutta vai valmista |
+|---|---|---|---|---|
+| L | 0:53,2–0:57,3 | basso alkaa näppäillä tasaisesti | metsän reuna: hän potkaisee laudan, tikut lentävät, hän kääntyy puuta kohti selkä meihin ja laskee | uusi |
+| A | 0:57,3–0:59,3 | ensimmäinen huuto syttyy ja syöksyy alas | metsässä, linnut lehahtavat latvasta, hän etsii ja katoaa rungon taakse | valmis, linnut lisää maalari |
+| B | 0:59,3–1:10,6 | sävelmä kahdesti, toinen huuto pitempi, kolmas häviää | yksi pitkä kuva: hän etsii runkojen välistä, pysähtyy kuuntelemaan, vilkaisee sivulle; toisella huudolla linnut, kolmannella yksi lintu | valmis |
+| C | 1:10,6–1:16,4 | kolme työntöä, basso lakkaa | hän juoksee valoon | lähes valmis |
+| P | 1:16,4–1:26,6 | viuluteema, duuri ja molli, ryöpyt kolmen sekunnin välein | niitty: tuuli juoksee heinässä kuin joku, ja hän juoksee sen perässä; mollissa pilven varjo | uusi liike vanhassa maisemassa |
+| K | 1:26,6–1:29,3 | neljäs ryöppy jää kesken, kaksi ääntä tyhjän päällä | korkealta: iso niitty, pieni poika, ja heinässä **vain yhdet jäljet** | uusi |
+| T | 1:29,3–1:34,2 | **kvintoli kahdesti**, näppäykset, tyhjää | lauta läheltä: viisi tikkua riviin, toiset viisi, kymmenen valmiina | uusi |
+| S | 1:34,2–1:40,0 | laskeva lause melkein yksin | hän seisoo laudan vieressä ja katsoo kauas kumpaankin suuntaan | uusi |
+| U | 1:40,0–1:45,7 | uusi asia: basso kävelee, kvintoli ja vastaus ylhäältä kahdesti | sama kuva kuin L: hän potkaisee taas ja menee itse puun taakse; tikut putoavat viisi ja viisi, ja kummankin jälkeen hän kurkistaa | uusi |
+| O | 1:45,7–1:51,3 | D-duuri, sitten a-molli, kolme kumahdusta | tuuli tulee niityltä suoraan hänen piiloaan kohti kuin joku etsisi, ja menee ohi | uusi |
+| V | 1:51,3–1:54,5 | basso yksin, puolisävel alas | ilta: lauta ja hajallaan olevat tikut varjossa, puun takana näkyy vielä vähän valkoista paitaa | uusi |
+
+**Uutta rakennettavaa kolme asiaa:** lauta ja tikut, jälki heinässä, linnut (maalarin vetoina kuin kohtauksen 1 pääskyset). **Vaikein, kokeillaan ensin:** ymmärtääkö K-kuvasta, että jälkiä on vain yhdet.
 
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**

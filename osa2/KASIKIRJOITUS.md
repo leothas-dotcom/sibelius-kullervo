@@ -1,6 +1,6 @@
 # II osa, Kullervon nuoruus: käsikirjoitus
 
-28.12.2026, odottaa Nikon mielipidettä. Kolme agenttia haki teeman (musiikista, hahmosta ja nykyajasta), dramaturgi valitsi, kolme käsikirjoittajaa kirjoitti koko tarinan erikseen, päätoimittaja kokosi ja musiikin tarkistaja mittasi ajat levyltä. Duuri ja molli ovat koneen arvio äänestä: Nikon korva ratkaisee. Lyhyt tausta: `EHDOTUS.md`. Musiikki: `musiikki/kuunteluopas.md`.
+**EI KÄYTÖSSÄ (28.12.2026).** Liian monta hahmoa: talon lapsia ei saada uskottaviksi. Voimassa on `EHDOTUS.md` luku 2a: teema on yksinäisyys, yksi hahmo, yksi kohtaus kerrallaan. Tästä saa poimia yksittäisiä havaintoja musiikista. Kirjoitettu 28.12.2026. Kolme agenttia haki teeman (musiikista, hahmosta ja nykyajasta), dramaturgi valitsi, kolme käsikirjoittajaa kirjoitti koko tarinan erikseen, päätoimittaja kokosi ja musiikin tarkistaja mittasi ajat levyltä. Duuri ja molli ovat koneen arvio äänestä: Nikon korva ratkaisee. Lyhyt tausta: `EHDOTUS.md`. Musiikki: `musiikki/kuunteluopas.md`.
 
 ## Tarina kymmenellä lauseella
 1. Yhdeksänvuotias poika saa kulkea hetken joutsenperheen jonossa viimeisenä, mutta perhe ui syvälle ja hän jää rantaan; siksi hän on innoissaan, kun talon lapset ottavat hänet piilosille etsijäksi.

@@ -22,7 +22,7 @@ if "2" in KOHTAUS:                                                              
 R = lambda o: J / "build/osa2" / ("ruudut" if o.islower() else "ruudut2"); AANI = J / "build/berglund1970_osa2/soundtrack.wav"; LAHDE = os.environ.get("LAHDE", "m"); W, H = 960, 640; LOPPU = OT.OTOKSET[OT.JARJESTYS[-1]]["t"][1]; HILJAA = getattr(OT, "HILJAA", 0.0); _v = {}
 
 
-def otos(t): return [o for o in OT.JARJESTYS if OT.OTOKSET[o]["t"][0] - 1e-6 <= t][-1]
+def otos(t): return [o for o in OT.JARJESTYS if OT.OTOKSET[o].get("nakyy", OT.OTOKSET[o]["t"][0]) - 1e-6 <= t][-1]      # nakyy = otosta näytetään vasta siitä alkaen
 
 
 def tiedosto(o, t):

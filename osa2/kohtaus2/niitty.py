@@ -155,7 +155,7 @@ def ajassa(t):
             if not 0 <= a < 7.5: continue
             e = ALKU + NOPEUS * a + d["viive"] - y; q = np.exp(-(e / np.where(e < 0, 1.3, 2.3)) ** 2) - .22 * np.exp(-((e - 5.0) / 1.8) ** 2)      # harja noin 4 m, sen perässä pieni takaisinheilahdus
             w += q * ((1 - S_(y, -1.0, 6.0)) * float(1 - S_(a, .75, 1.28)) if j == 3 else 1.0) * min(1.0, .35 + a / .5)
-        lepo = .022 if t < OT.OTOKSET["D"]["t"][1] else .005; b = lepo * np.sin(2.1 * t + .55 * x + .35 * y) + lepo * .6 * np.sin(3.4 * t - .8 * x + 1.3 * y); ta, si = -(w * .52 * d["oma"] + b) * d["jaykka"], (.10 * w * np.sin(3 * x) + .7 * b) * d["jaykka"]; c, s = np.cos(d["ki"]), np.sin(d["ki"])
+        lepo = .022 if t < OT.OTOKSET["P"]["t"][1] else .005; b = lepo * np.sin(2.1 * t + .55 * x + .35 * y) + lepo * .6 * np.sin(3.4 * t - .8 * x + 1.3 * y); ta, si = -(w * .52 * d["oma"] + b) * d["jaykka"], (.10 * w * np.sin(3 * x) + .7 * b) * d["jaykka"]; c, s = np.cos(d["ki"]), np.sin(d["ki"])
         uusi_ = np.stack([d["x0"] + ta * c + si * s, d["y0"] - ta * s + si * c, np.clip(w, 0, 1.1) * .92]).astype(np.float32)
         if "nyt" in d and np.abs(uusi_ - d["nyt"]).max() < .005: continue                 # alle parin millimetrin liikettä ei viedä Blenderiin: tyynellä niityllä instansseja ei rakenneta joka ruudussa uudestaan
         for k, v in zip(("kax", "kay", "vaal"), uusi_): d["ob"].data.attributes[k].data.foreach_set("value", v)
@@ -212,7 +212,7 @@ def kuuset(KR, r, P, koko, nimi, mt, numero, malleja=(0, 2, 3, 5)):
 
 def metsa(KR, loki):
     """Kolme reunaa: takana tumma kuusikko, josta poika tuli (polku katoaa sen aukkoon), oikealla niityn reuna ja talon takana etäinen metsä vastavalossa. Vain takareuna varjostaa, ja sen varjo lankeaa poispäin."""
-    r = np.random.default_rng(33); mt = aine("Kuusi", lambda q, P: q.vari(q.attr("puu", "Fac"), q.vari(q.ala(q.kohina(P, .9, 3, .6), .3, .7), (.027, .046, .028), (.064, .086, .041)), (.036, .034, .029)), utu=.30, karheus=1.0); c = OT.OTOKSET["D"]["kamera"][0]
+    r = np.random.default_rng(33); mt = aine("Kuusi", lambda q, P: q.vari(q.attr("puu", "Fac"), q.vari(q.ala(q.kohina(P, .9, 3, .6), .3, .7), (.027, .046, .028), (.064, .086, .041)), (.036, .034, .029)), utu=.30, karheus=1.0); c = OT.OTOKSET["P"]["kamera"][0]
     x, y = r.uniform(-46, 48, 1000), -12.6 - 17 * r.random(1000) ** 1.3; ok = np.abs(x) > np.where(y > -23, 2.3 + .10 * (-12.6 - y), 0); ok &= (np.abs(x - c[0]) > np.maximum((y - c[1]) * .74 + 3.6, 3.4)) | (y < c[1] - 4.5); x, y = x[ok], y[ok]; o = []
     for i in range(len(x)):
         if all((x[i] - x[j]) ** 2 + (y[i] - y[j]) ** 2 > 2.0 ** 2 for j in o): o.append(i)
@@ -249,7 +249,7 @@ def taivas(o, KR):
     """Kohtauksen 1 taivas: lämmin puoli on nyt suoraan talon takana. Aurinko näkyy vaaleana kiekkona udun läpi, ja samat kumpupilvet ovat sen molemmin puolin."""
     vanha = RV.AURINKO; RV.AURINKO = (AZ, OT.KORKEUS); a = MS.valo(o); a.data.angle, a.data.color = AURINGON_KOKO, AURINGON_VARI; q = MS.S(o.s.world.node_tree); bg = next(n for n in q.t.nodes if n.type == "BACKGROUND"); v = bg.inputs["Color"].links[0].from_socket
     su = np.array([-math.sin(AZ) * math.cos(OT.KORKEUS), math.cos(AZ) * math.cos(OT.KORKEUS), math.sin(OT.KORKEUS)]); k = q.m("ARCCOSINE", q.m("MINIMUM", q.v("DOT_PRODUCT", q.n("ShaderNodeTexCoord", ulos="Generated"), tuple(su)), 1.0)); q.t.links.new(q.vari(q.ala(k, .02, .36, .70, 0), v, (.90, .81, .62)), bg.inputs["Color"])
-    c = np.array(OT.OTOKSET["D"]["kamera"][0]); a_ = np.arange(48) * 2 * math.pi / 48; e = np.cross(su, [0, 0, 1.0]); e /= np.linalg.norm(e); mt, k_, ul = uusi("Auringon kiekko"); k_.t.links.new(k_.n("ShaderNodeEmission", {"Color": (1.0, .955, .80)}).outputs[0], ul.inputs[0])
+    c = np.array(OT.OTOKSET["P"]["kamera"][0]); a_ = np.arange(48) * 2 * math.pi / 48; e = np.cross(su, [0, 0, 1.0]); e /= np.linalg.norm(e); mt, k_, ul = uusi("Auringon kiekko"); k_.t.links.new(k_.n("ShaderNodeEmission", {"Color": (1.0, .955, .80)}).outputs[0], ul.inputs[0])
     ki = Q.verkko("auringon kiekko", np.vstack([c + su * 7500, c + su * 7500 + 7500 * math.tan(math.radians(.85)) * (np.cos(a_)[:, None] * e + np.sin(a_)[:, None] * np.cross(e, su))]), np.array([[0, 1 + n, 1 + (n + 1) % 48] for n in range(48)]), mt); KR.aseta_id(ki, "pilvi"); ki.visible_shadow = ki.visible_diffuse = ki.visible_glossy = False
     RV.AURINKO = (math.radians(-25), OT.KORKEUS); em = MS.pilvet(KR); em.rotation_euler.z = math.radians(-7.9); RV.AURINKO = vanha; return a                     # pilvikuva tarvitsee auringon sivulta: sama vastavalo, joka jättää reunan hohtamaan
 
