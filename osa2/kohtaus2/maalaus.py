@@ -17,7 +17,7 @@ import maalari as MA
 from maalari import S_, hx, sumea
 
 _s = importlib.util.spec_from_file_location("k2_otokset", J / "osa2/kohtaus2/otokset.py"); OT = importlib.util.module_from_spec(_s); _s.loader.exec_module(OT)
-AURINKO_TEHO = 8.5 / math.pi                                                             # maisema.AURINGON_TEHO kohtisuoralla pinnalla "val"-kerroksessa
+AURINKO_TEHO = dict(metsa=3.8 / math.pi, niitty=8.5 / math.pi)                                                             # maisema.AURINGON_TEHO kohtisuoralla pinnalla "val"-kerroksessa
 LOITSU = [(53.4, .75), (59.3, .90), (65.0, 1.0)]                                          # junnaava sävelmä palaa kovempana: viiva vahvistuu joka kerralla
 
 
@@ -28,20 +28,31 @@ def viivan_voima(o, t):
     return .70, 0.0
 
 
-def varjo(D, i, E, nor, sk):
-    """0 = täydessä auringossa, 1 = varjossa. Suora valo verrattuna siihen, mitä aurinko antaisi tällaiselle pinnalle; pehmennetty siveltimen kokoiseksi."""
+def tasoita(x, m, s):
+    """Pehmennys vain maskin m sisällä: reunan yli ei vuoda mitään."""
+    m = m.astype(np.float32); return sumea(x * m, s) / np.maximum(sumea(m, s), 1e-3)
+
+
+def varjo(D, i, E, nor, sk, teho):
+    """0 = täydessä auringossa, 1 = varjossa. Suora valo verrattuna siihen, mitä aurinko antaisi tällaiselle pinnalle; pehmennetty siveltimen kokoiseksi. Heinän omat pienet varjot eivät ole varjoa, ja hiuksissa valoa ei mitata: ne ovat varjossa silloin, kun ihokin on."""
     f = D / f"{i:05d}_valo.npz"
     if not f.exists(): return np.zeros(E.shape, np.float32), np.ones(E.shape, np.float32)
-    d = np.load(f); v = d["val"].astype(np.float32); m = 1 - S_(v, .10 * AURINKO_TEHO, .34 * AURINKO_TEHO); m[np.isin(E, (0, 2, 3))] = 0; return sumea(m.astype(np.float32), 3.0 * sk), d["syv"].astype(np.float32)
+    d = np.load(f); v = d["val"].astype(np.float32); m = (1 - S_(v, .10 * teho, .34 * teho)).astype(np.float32); m[np.isin(E, (0, 2, 3))] = 0; maa = np.isin(E, (5, 13)); iho = np.isin(E, (8, 9)); u = sumea(m, 3.0 * sk); u = np.where(maa, S_(tasoita(m, maa, 9 * sk), .52, .88), u)
+    if iho.any(): u = np.where(E == 11, tasoita(m, iho, 14 * sk), u)
+    return u.astype(np.float32), d["syv"].astype(np.float32)
 
 
 def ruutu(o, D, i, raja):
-    q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; d = np.load(D / f"{i:05d}.npz"); E0 = d["esi"].astype(np.int32); sk = E0.shape[1] / 1440; nor = d["nor"].astype(np.float32) / 127; m, z = varjo(D, i, E0, nor, sk); v0, v1 = viivan_voima(o, t)
+    q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; d = np.load(D / f"{i:05d}.npz"); E0 = d["esi"].astype(np.int32); sk = E0.shape[1] / 1440; nor = d["nor"].astype(np.float32) / 127; m, z = varjo(D, i, E0, nor, sk, AURINKO_TEHO[q["maa"]]); vv = 2 ** (-OT.VALOTUS.get(o, 0) / 2.2); v0, v1 = viivan_voima(o, t)
     def lisa(im, hg, B, E, R):
-        V, om = MA.viivat(E, nor, z, sk, i // 8); poika = np.isin(om, (8, 9, 10, 11)); k = V * np.clip(v0 * m + v1 * poika, 0, 1) * np.array([1.0, 0, .75, .5, .6, .85, 1, .55, .55, 1, 1, .85, .9, .35] + [1] * 6, np.float32)[om]
+        V, om = MA.viivat(E, nor, z, sk, i // 8); poika = np.isin(om, (8, 9, 10, 11)); k = V * np.clip(v0 * m + v1 * poika + .55 * (om == 10) + .45 * ((om == 3) & (z < 90)), 0, 1) * np.array([1.0, 0, .75, .8, .6, .85 if q["maa"] == "metsa" else .10, 1, .55, .55, .9, 1, .20, .9, .35 if q["maa"] == "metsa" else .05] + [1] * 6, np.float32)[om]
         va = np.zeros((20, 3), np.float32) + hx("#2c211d"); va[3] = va[0] = hx("#1d2a2c"); va[4] = hx("#22384c"); va[7] = va[13] = hx("#22291f"); k = k[..., None].astype(np.float32); return im * (1 - k) + k * va[om]
     def savytys(P, E):                                                                    # varjo on viileää ja luettavaa, aurinko kermaa; kirkas paita ja iho eivät pala puhki
-        g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; a = m[..., None]; im = P * (1 - a) + a * (g + (P - g) * .90) * np.array([.94, 1.0, 1.05]); h_ = np.isin(E, (8, 9, 11))[..., None]; return np.where(h_ & (im > .76), .76 + .20 * np.tanh((im - .76) / .20), im)
+        if q["maa"] == "metsa": P = np.clip(P, 0, 1) ** .90                                # metsän varjo on luettava, ei musta
+        P = np.where((E == 11)[..., None], P * np.array([1.05, 1.0, .87]), P).astype(np.float32)      # pellavatukka on lämmin eikä harmaa
+        if (E == 10).any():                                                              # housut: taaempi lahje tummuu etummaisen vieressä, jotta kaksi lahjetta erottuu
+            ho = E == 10; e_ = z - tasoita(z, ho, 11 * sk); P = P * (1 - ho * np.clip(e_ / .045, 0, 1) * .55 + ho * np.clip(-e_ / .06, 0, 1) * .10)[..., None].astype(np.float32)
+        h_ = np.isin(E, (8, 9, 10, 11))[..., None]; P = P * np.where(h_, vv ** .30, vv).astype(np.float32); g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; a = m[..., None]; im = P * (1 - a) + a * (g + (P - g) * .90) * np.where(h_, np.array([.96, 1.0, 1.04]), np.array([.94, 1.0, 1.05])).astype(np.float32); return np.where(h_ & (im > .76), .76 + .20 * np.tanh((im - .76) / .20), im)
     return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys)
 
 

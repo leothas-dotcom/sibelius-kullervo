@@ -14,7 +14,7 @@ HILJAA = 0.0
 KORKEUS = math.radians(10)                                                               # auringon korkeus
 AURINKO = dict(metsa=(math.sin(math.radians(54)), math.cos(math.radians(54))), niitty=(0.0, 1.0))      # vaakasuunta aurinkoon päin kummassakin paikassa
 MIES_PITUUS, MIES_V, MIES_T0, MIES_Y0 = 1.80, 1.05, 105.7, 10.09                              # D-duurilla 105,7 varjon kärki on pojan varpailla; vauhti ja lähtöpaikka mitattu oikealla keholla (varjo.py mittaa)
-MIES_X, MIES_ASKEL, MIES_OHI = 0.0, 106.26, dict(x=-1.17, alku=2.08, sivulla=-.05, paluu=-1.5, kaarre=.75)      # sivupaikka polulla · yhden kannan osuman hetki · ohitus: mihin väistää, missä kaarre alkaa, missä hän on kokonaan sivussa ja mistä palaa
+MIES_X, MIES_ASKEL, MIES_OHI = -.05, 106.26, dict(x=-1.17, alku=2.08, sivulla=-.05, paluu=-1.5, kaarre=.75)      # sivupaikka polulla · yhden kannan osuman hetki · ohitus: mihin väistää, missä kaarre alkaa, missä hän on kokonaan sivussa ja mistä palaa
 HATTU = .185                                                                              # miehen huopahatun lierin säde (m); vain varjossa
 JALKA = .002                                                                              # pojan paljas jalka maan pintaan: Blenderissä mitattu, että jalkapohja on tasan maassa (0,026 upotti jalan, kohtauksessa 1 se seisoi hiekassa)
 TALO = dict(y=50.0, harja=5.98, reuna=16.1)                                               # talon varjon terävä reuna on niityllä kohdassa y = 16,1 (harja 5,98 m nollatasosta); miehen pää nousee sen takaa 90,1
@@ -28,14 +28,14 @@ KUMAHDUKSET = [107.2, 108.1, 109.0]
 # ankkuri = (hetki, jalkojen paikka) · katso = [(hetki, "tulija" tai piste, voima)] · kadet = kuinka tiukasti kädet ovat kyljissä (pienempi = lähempänä) · reitti = lantion mitattu paikka alussa ja lopussa, välillä vauhti vaihtelee: täsmällinen paikka tulee liikkeet.esitys-funktiosta
 OTOKSET = {
     "A": dict(t=(53.2, 59.3), maa="metsa", mita="kävelee rannasta metsän varjoon kohti kameraa, askel joka näppäyksellä; auringossa 57,3-58,5; katoaa lähellä olevan rungon taakse 59,2",
-              suunta=90, liike=("kavely", "142_08", 53.1, 59.4, .83), nolla=(("kavely", .06), -.06), kadet=.76, ankkuri=(59.25, (-.35, 0)), jaloista=False,
+              suunta=90, liike=("kavely", "142_08", 53.1, 59.4, .78, 5), nolla=(("kavely", .06), -.06), kadet=.76, ankkuri=(59.25, (-.35, 0)), jaloista=False,
               reitti=[(53.2, -6.9), (59.3, -.3)], kamera=((2.3, -1.15, 1.20), (-6.0, .55, 1.02), 34), koko=(1248, 832), ajo=[(53.2, .50, .50, .98), (59.3, .50, .49, .84)]),
     "B": dict(t=(59.3, 70.6), maa="metsa", mita="yksi pitkä otos sivulta: seisoo auringossa toisen huudon ajan, jatkaa hitaammin, vilkaisee sivulle ja pysähtyy kahden mustan rungon väliin",
               suunta=90, liike=[("91_18", [(57.6, 0.0), (77.6, 20.0)], False, 0)], nolla=(("kavely", 59.3, 59.9), 0.0), ankkuri=(59.3, (-.12, 0)),
               reitti=[(59.3, -.15), (70.6, 3.63)], kamera=((1.9, -6.6, 1.45), (1.9, 3.0, 1.16), 30), koko=(1440, 960), ajo=[(59.3, .43, .53, .80), (70.6, .55, .53, .76)]),
     "C": dict(t=(70.6, 76.4), maa="metsa", mita="juoksee: kolme työntöä ovat kolme ensimmäistä juoksuaskelta, 74,35 ja 74,8 hidastavat askeleet jo valon puolella; 75,3 seisoo auringossa, ja kuva nousee latvoihin",
               suunta=90, liike=[("104_08", [(69.88, 0.0), (72.31, 2.49)], False, 0), ("104_09", [(72.31, .29), (73.21, 1.19)], True, .10), ("104_09", [(73.21, .35), (74.35, 1.51), (74.80, 1.91), (75.8, 2.88), (99, 2.89)], True, .10)], ankkuri=(70.6, (3.55, .15)),
-              reitti=[(70.6, 3.67), (75.2, 11.45)], kamera=((7.95, -6.2, 1.45), (7.95, 3.0, 1.95), 22), koko=(2016, 1344), ajo=[(70.6, .24, .60, .46), (74.8, .72, .60, .46), (75.3, .73, .59, .47), (76.4, .74, .33, .52)]),
+              reitti=[(70.6, 3.67), (75.2, 11.45)], kamera=((7.95, -6.2, 1.45), (7.95, 3.0, 1.95), 22), koko=(2016, 1344), ajo=[(70.6, .24, .60, .46), (71.6, .33, .60, .46), (74.8, .72, .60, .46), (75.3, .73, .59, .47), (76.4, .74, .33, .52)]),
     "D": dict(t=(76.4, 88.4), maa="niitty", mita="avara niitty takaa: seisoo ja hengittää, lähtee 79,4, kävelee rauhassa taloa kohti ja pysähtyy 86,5; jokaisella basson ryöpyllä tuulen aalto kulkee heinän yli",
               suunta=180, liike=[("142_13", [(76.4, 1.4), (77.8, .05), (79.1, 1.35)], False, 0), ("142_13", [(78.9, 30.80), (81.72, 33.62)], False, .35), ("142_13", [(81.72, 35.30), (86.17, 39.75), (89, 39.9)], False, .12), ("142_13", [(86.3, .1), (87.6, 1.4), (88.9, .1)], False, .4)], nolla=(("kavely", 76.4, 78.5), 0.0), kadet=.74, ankkuri=(88.4, (0, -3.3)),
               reitti=[(79.6, -6.4), (86.2, -3.3)], kamera=((1.3, -15.5, 3.0), (-1.2, 30.0, 4.2), 26), koko=(1440, 960), ajo=[(76.4, .50, .50, 1.0), (88.4, .49, .51, .84)]),
@@ -43,8 +43,8 @@ OTOKSET = {
               suunta=180, liike=[("seisoo", "113_16", 2.25, 5.68)], nolla=(True, 0.0), ankkuri=(88.4, (0, -3.3)),
               reitti=[(88.4, -3.3), (94.2, -3.3)], kamera=((2.2, 27.0, 5.6), (-.3, 6.0, .3), 30), koko=(1344, 896), ajo=[(88.4, .47, .56, .87), (94.2, .47, .55, .72)]),
     "F": dict(t=(94.2, 100.0), maa="niitty", mita="kävelee tulijaa vastaan kohti kameraa, viimeinen askel 98,9; selkä suoristuu, katse ylös tulijaan",
-              suunta=180, liike=[("104_02", [(93.38, 0.0), (103.38, 10.0)], False, 0)], nolla=(("kavely", 99.5, 100.0), -.06), ankkuri=(100.0, (0, 0)), katso=[(94.2, "tulija", .55), (98.5, "tulija", .9)],
-              reitti=[(94.2, -3.4), (98.9, 0.0)], kamera=((.35, 4.1, 1.14), (-.05, -2.0, .98), 42), koko=(1248, 832), ajo=[(94.2, .50, .50, .96), (100.0, .50, .47, .90)]),
+              suunta=180, liike=[("104_02", [(93.38, 0.0), (103.38, 10.0)], False, 0)], nolla=(("kavely", 99.5, 100.0), -.06), kadet=.76, ankkuri=(100.0, (0, 0)), katso=[(94.2, "tulija", .55), (98.5, "tulija", .9)],
+              reitti=[(94.2, -3.4), (98.9, 0.0)], kamera=((.35, 4.1, 1.14), (-.05, -2.0, .98), 42), koko=(1248, 832), ajo=[(94.2, .50, .50, .96), (100.0, .50, .50, .93)]),
     "G": dict(t=(100.0, 109.6), maa="niitty", mita="varjon kärki tulee alareunasta, koskettaa varpaita 105,7; katse varpaisiin ja takaisin tulijaan; kumahduksilla nilkat, polvet, reidet",
               suunta=180, liike=[("seisoo", "82_08", .1, 8.5)], nolla=(True, .1), kadet=.72, ankkuri=(100.0, (0, 0)), katso=[(100.0, "tulija", .85), (105.5, (0, .9, 0), .75), (107.0, "tulija", .85)],
               reitti=[(100.0, 0.0), (109.6, 0.0)], kamera=((1.3, 7.2, 3.1), (-.05, 1.2, .35), 36), koko=(1248, 832), ajo=[(100.0, .50, .50, .97), (109.6, .50, .46, .86)]),
@@ -53,6 +53,7 @@ OTOKSET = {
               reitti=[(109.6, 0.0), (117.0, 0.0)], kamera=((.50, 1.85, 1.17), (.17, .0, 1.10), 58), koko=(1248, 832), ajo=[(109.6, .50, .50, .98), (114.8, .50, .48, .95), (117.0, .50, .41, .78)]),
 }
 JARJESTYS = "ABCDEFGH"
+VALOTUS = dict(E=-.45, F=-.75, G=-.55, H=-.85)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, jotta paita ja iho eivät pala puhki, ja maalari nostaa maiseman takaisin
 
 
 def _rata():

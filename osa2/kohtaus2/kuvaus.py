@@ -37,7 +37,7 @@ try:
     nak = not luonnos; nak and h.laske_paita(int(ru[0]), int(ru[-1]), J / f"build/osa2/poika/paita_{nimi}2.npy", loki, liike_alku=f0); P8.numerot(h); jalka = np.stack([h.P["foot.L"][m0:], h.P["foot.R"][m0:]], 1); e.G, e.L = {l: g[jj] for l, g in e.G.items()}, e.L[jj]; h.esita(e, ru, kourat=q.get("kourat", .3))
     if A is not None: IL.avaimet(h, o.ruudut, {l: w[idx] for l, w in A.items()})
     if q["maa"] == "niitty" and nimi != "D": LI.mies_nayttamolle(o)                        # vain varjo; kulkee tasaisesti, ei pidettyinä piirroksina
-    k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos); np.savez(ulos / "kohdat.npz", jalka=jalka, idx=idx)
+    k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos); o.s.view_settings.exposure = OT.VALOTUS.get(nimi, 0); np.savez(ulos / "kohdat.npz", jalka=jalka, idx=idx)
     for i in (range(*(int(x) for x in a[4].split(":"))) if len(a) > 4 else [i for x in q.get("ruudut", [(0, n, 2)]) for i in range(*x)]):
         if i >= n or (ulos / f"{i:05d}_valo.npz").exists(): continue
         o.s.frame_set(f0 + i); nak and h.aseta_paita(int(idx[i])); t = T0 + i / 24
