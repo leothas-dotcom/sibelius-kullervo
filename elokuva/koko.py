@@ -76,7 +76,7 @@ def valitse(n, i, m, ka):
         return [], "puuttuu"
     R = ruudut(k, n)
     for d in range(0, 4):                                                    # karkeassa videossa on vain joka kolmas ruutu
-        for q in (i - d, i + d):
+        for q in (i + d, i - d):                                              # joka toinen ruutu: näytetään seuraava eikä edellinen, jolloin isku osuu ruutuun ±42 ms eikä myöhästy 0-83 ms
             if q in R:
                 return [(R[q], 1.0)], "karkea" if k in KARKEA else "valmis"
     e = min(R, key=lambda q: abs(q - i))

@@ -294,15 +294,15 @@ def m_hius():
     sav, ma = s.attr("sav", "Fac"), s.arvo("marka", 0)
     kau = s.ala(s.n("ShaderNodeCameraData", ulos="View Distance"), 1.2, 5.0)                 # kaukaa yksittäinen hius on kymmenesosa pikselistä: sen oma sävy ja kiilto häipyvät tukan pintaan, muuten ne välkkyvät
     sav = s.m("ADD", s.m("MULTIPLY", sav, s.m("SUBTRACT", 1.0, s.m("MULTIPLY", kau, .15))), s.m("MULTIPLY", kau, .075))
-    v = s.vari(sav, (.36, .235, .098), (.80, .615, .345))
-    v = s.vari(s.ala(s.attr("kohta", "Fac"), .0, .55), s.v("MULTIPLY", v, (.50, .44, .38)), v)      # juuri on tummempi: tukka saa syvyyttä
+    v = s.vari(sav, (.47, .385, .240), (.93, .830, .610))      # vaalea blondi: lämmin valo teki kullankeltaisesta punertavan (Niko 27.12.)
+    v = s.vari(s.ala(s.attr("kohta", "Fac"), .0, .55), s.v("MULTIPLY", v, (.56, .52, .47)), v)      # juuri on tummempi: tukka saa syvyyttä
     v = s.vari(ma, v, s.v("MULTIPLY", v, (.45, .42, .40)))
     # valo lasketaan enimmäkseen tukan omasta pinnasta eikä jokaisen hiuksen kyljestä: hius on kaukaa kymmenesosa pikselistä, ja kylkien kiilto välkkyi ruudusta toiseen, koska kohinanpoisto arvasi sen joka kerta uudestaan
     pinta = s.m("ADD", .50, s.m("MULTIPLY", kau, .40))
     ul = s.n("ShaderNodeVectorTransform", {"Vector": s.v("ADD", s.attr("ulos"), s.v("SCALE", s.attr("kal"), sk=.30))}, "Vector", vector_type="NORMAL", convert_from="OBJECT", convert_to="WORLD")
     no = s.v("NORMALIZE", s.v("ADD", s.v("SCALE", s.n("ShaderNodeNewGeometry", ulos="Normal"), sk=s.m("SUBTRACT", 1.0, pinta)), s.v("SCALE", ul, sk=pinta)))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Normal": no, "Roughness": s.m("SUBTRACT", .52, s.m("MULTIPLY", ma, .30)), "Specular IOR Level": .42, "Sheen Weight": .15})
-    s.t.links.new(s.n("ShaderNodeMixShader", {0: .24, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": s.v("MULTIPLY", v, (1.1, .95, .8))})}).outputs[0], ulos.inputs[0])
+    s.t.links.new(s.n("ShaderNodeMixShader", {0: .24, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": s.v("MULTIPLY", v, (1.02, .98, .90))})}).outputs[0], ulos.inputs[0])
     return m
 
 
