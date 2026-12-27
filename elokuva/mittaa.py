@@ -126,6 +126,11 @@ def lapi(n, o):
             for a_, b_, i, d, p in Lp.esineet_lahella(m, r5):
                 LAPI.append((True, m.kuvassa(p, i), d, n, i, a_, b_, i, i, d, ko(p), 1))
         print(f"MITTA {n}: {o.n} ruutua, kapselit {t1 - t:.1f} s, tarkistus {time.time() - t1:.1f} s, epäilyjä {sum(len(Lp.jaksot(q)) for q in V.values())}, neuleen väljyys kyljessä {1000 * m.k.valjyys:.0f} ja hihassa {1000 * m.k.hiha:.0f} mm, maa {type(m.maa).__name__}, rakennus {t - m.t_alku:.1f} s", file=loki)
+    for p in pyorat:                                                                        # onko pyörä maassa: renkaat ja seisontatuki oikeaa maan verkkoa vasten (Niko 28.12.2026)
+        G = Lp.pyora_maassa(o, p, sorted({int(o.n * q) for q in (.02, .5, .97)}))
+        print("PYÖRÄ", n, " ".join(f"{a_} {i}: {'EI MAATA' if g is None else f'{1000 * g:+.0f} mm'}" for a_, i, g in G), file=loki)
+        LAPI.extend((True, True, g, n, i, f"pyörän {a_}", "ilmassa", i, i, g, None, 1) for a_, i, g in G if g is not None and g > .012)
+
 
 
 LUUT_T = ("root", "spine05", "spine03", "spine01", "neck01", "neck03", "head", *(f"{l}.{p}" for p in "LR" for l in ("clavicle", "shoulder01", "upperarm01", "lowerarm01", "wrist", "finger3-1", "finger3-3", "upperleg01", "lowerleg01", "foot", "toe2-1", "toe2-3")))

@@ -2,7 +2,7 @@
 
 Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -28,6 +28,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 6 | **varjoa ei muotoilla, se lasketaan niin kuin se syntyy** (`kesa.IsanVarjo`): lamppu kaukana suoraan hänen takanaan, hän kävelee tallenteen mukaan ovea kohti. Silloin varjo tulee oviaukosta ensin isona ja pehmeänä, nousee ja terävöityy joka askeleella, ja kädet ovat kyljillä itsestään. Viisto valo jättää käden roikkumaan ("slerssi"), litistetty hahmo liukuu ("Slenderman"). Koko tulo piirretään ensin 0,1 s välein ilman Blenderiä. Varjo ei kurota, ei veny eikä kosketa |
 | Istuminen | 5 6 | tallenne 13_05 (portaat, etukumarassa), 14_31 (penkki), 82_05 (maassa) + `askel.istuva`. Vartalon kumarrus sovitetaan istuimen korkeuteen (`askel.oikaise`), ja kyynärvarret lepäävät polvilla mitatusta kohdasta (`askel.kasivarret_polvilla`). Kädet eivät makaa polvilla eivätkä mene niiden läpi. Tuki mitataan: `KUVA=1 mittaa.py` (TUKI-rivit) |
+| Esine maassa (pyörä, bussi) | 8 | **korkeutta ei arvata, se lasketaan pinnasta:** pysäköity pyörä aina `pyora.Pyora.seisova(o, x, y, kulma, maa)` (kaksi rengasta ja tukijalka maassa, pyörä nojaa tukijalkaansa), bussi `pysakki.Bussi(maa=...)` (neljä rengasta, kallistuu tien mukana). Lumiselle tielle jää ajosta jälki (`tulo=`). `mittaa.py` kirjoittaa PYÖRÄ-rivit, ja yli 12 mm ilmassa on vika. Ennen kuvan näyttämistä jokaisesta esineestä kysytään: mihin se koskee, pysyisikö se oikeasti pystyssä, mistä se on tullut |
 | Seisominen rauhassa | 5 | tallenne 113_16 ja `.nollaa()`: CMU-tallenteissa polvet ovat seistessä 14–28 astetta koukussa, nollakohta on väärä. Haara-asento (77_02) jää muualle |
 | Pysähtyminen tallenteessa | 6 | aikaa saa venyttää vain kohdassa, jossa **molemmat jalat ovat maassa**: tarkista tallenteesta ennen käyttöä (91_10: 12,70–12,90 ja 15,25–16,35; ei 12,45–12,60). Paikallaan oleva jalka lasketaan tasaiseksi (`askel.Tallenne(haara=...)`), ja kengän korkeus mitataan: `TUKI=12 NOPEA=1 KUVA=1 mittaa.py` |
 | Mikään ei mene läpi | 2 4 5 6 | **mitataan ennen kuin mitään näytetään:** `sovitus.py` näyttää ja mittaa asennon hänen oikealla vaatteisella kehollaan ilman Blenderiä, `mittaa.py` (NOPEA=1, ei ASENNOT) mittaa jokaisen ruudun, ja `tarkistus.py lapi` kertoo, onko kaikki mitattu nykyisestä koodista. `koko.py` ei anna videolle puhdasta nimeä ilman sitä. Tikku-ukko tai arvattu säde ei ole mittaus |
@@ -43,6 +44,17 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 8 asiat (28.12. klo 0.1x–0.3x, 4K-näytekuvat)
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | 3:50 | y02 (ja y11, y12, y12b) | pyörä leijuu ilmassa | tehty: oli 8 cm maan yläpuolella, koska korkeus oli arvattu luku; nyt renkaat ja tukijalka maassa |
+| 2 | 0:10 | a01, a02, a02b, m01, m19, y-otokset | pyörä nojaa tukijalasta poispäin | tehty: nojaa tukijalkaansa |
+| 3 | 1:33 | m01 | lumiselle tielle renkaanjäljet siihen, mistä on ajettu | tehty: ura kaartuu tietä pitkin kameran vierestä pyörän alle |
+| 4 | – | y12, y22b, v01b, p01 | itse löydetty: bussin vasemmat renkaat 3–4 cm ilmassa | tehty: kori kallistuu tien mukana |
+| 5 | – | lähikuvat | itse löydetty: päälaen suortuvat risteilivät kuin tikut (vain 4K) | tehty: suortuvaksi vain hius, joka kulkee naapuriensa suuntaan |
+
+**Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä.
 
 ## Katselun 7 asiat (27.12. klo 18.2x, versio 4: "Nyt ollaan jo tosi lähellä")
 | # | Aika | Kohta | Asia | Tila |

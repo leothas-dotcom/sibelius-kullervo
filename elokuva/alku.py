@@ -216,20 +216,13 @@ def seisoo_laiturilla(o, h, kesto=None, x=.05, rauha=.35):
     return e
 
 
-def pyora_laiturilla(o, y, x=.42):
-    """Pyörä seisontatuellaan laiturilla."""
-    v = H.K.lue_keho("aikuinen")["v"].astype(float)
-    luut, _ = H.K.lue_luusto(v)
-    m = A.Mitat(luut, .012)
-    p = PY.Pyora(m)
-    n = len(o.t)
-    e = type("E", (), {})()
-    e.t, e.kampi, e.matka, e.ohjaus = o.t, np.full(n, .9), np.zeros(n), np.full(n, -.22)
-    e.X = np.tile([x, RA.LAITURI_Z + .012, -y], (n, 1))
-    e.B = np.tile(M.Ry(np.array(math.pi)) @ A._rz(np.array(.10)), (n, 1, 1))
-    p.esita(o, e, o.ruudut)
-    p.tuki()
-    return p
+def pyora_laiturilla(o, y, x=.51):
+    """Pyörä seisontatuellaan laiturin lumessa."""
+    me = next(q for q in o.s.objects if q.name.startswith("laiturilumi")).data
+    v = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3)
+    return PY.Pyora.seisova(o, x, y, math.pi, lambda a, b: v[np.argmin((v[:, 0] - a) ** 2 + (v[:, 1] - b) ** 2), 2], .005)
 
 
 def _laituripaikka(o, tark=.10):

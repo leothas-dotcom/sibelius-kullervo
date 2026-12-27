@@ -421,10 +421,35 @@ class Pyora:
         self.ketju_poikki, self.ketju_X = paikat, X
         return X
 
-    def tuki(self):
-        """Seisontatuki alhaalla (vasemmalla)."""
-        O = [_putki([A.KESKIO + [.03, -.035, -.055], [.175, .012, -.075]], .0075, 10), _putki([[.168, .010, -.075], [.205, .006, -.075]], .0085, 10)]
+    NOJA = -.10                                                       # seisontatuellaan pyörä kallistuu tukensa puolelle (vasemmalle)
+
+    def tuki(self, maassa=0.0):
+        """Seisontatuki alhaalla vasemmalla. Sen jalka lepää maassa silloin, kun pyörä on kallistunut kulman NOJA verran; maassa = kuinka paljon ylempänä (+) maa on tuen kuin renkaiden kohdalla."""
+        y = lambda x: x * math.tan(-self.NOJA) + maassa + .0085
+        O = [_putki([A.KESKIO + [.03, -.035, -.055], [.175, y(.175), -.075]], .0075, 10), _putki([[.168, y(.168), -.075], [.205, y(.205), -.075]], .0085, 10)]
         self._osa("seisontatuki", _kasaa(O), bpy.data.materials["Kromi"], self.juuri)
+
+    @classmethod
+    def seisova(cls, o, x, y, kulma, pinta, painuu=.004):
+        """Pyörä seisontatuellaan: molemmat renkaat ja tuen jalka lasketaan maan oikeaan pintaan, ja pyörä nojaa tukeensa. pinta(x, y) = maan korkeus, painuu = kuinka syvälle lumeen tai kuraan ne vajoavat, (x, y) = missä satula ja ohjaustanko ovat; renkaat ovat siitä 9 cm tuen vastakkaisella puolella.
+        Niko 28.12.2026: pysäkillä pyörä leijui 8 cm ilmassa, koska korkeus oli arvattu luku. Se myös nojasi tuestaan poispäin."""
+        import liike as M
+        from hahmo import K
+        luut, _ = K.lue_luusto(K.lue_keho("aikuinen")["v"].astype(float))
+        p, n, e = cls(A.Mitat(luut, .012)), len(o.t), type("E", (), {})()
+        c, s = math.cos(kulma), math.sin(kulma)
+        x, y = x + .9 * math.sin(cls.NOJA) * c, y + .9 * math.sin(cls.NOJA) * s
+        z = lambda sivu, eteen: float(np.asarray(pinta(x + sivu * c + eteen * s, y + sivu * s - eteen * c), float))
+        zt, ze, zs = z(0, A.TAKA[2]), z(0, A.ETU[2]), z(.187, -.075)
+        vali = A.ETU[2] - A.TAKA[2]
+        z0 = zt - (ze - zt) * A.TAKA[2] / vali
+        e.t, e.kampi, e.matka, e.ohjaus = o.t, np.full(n, .9), np.zeros(n), np.full(n, -.22)
+        e.X = np.tile([x, z0 - painuu, -y], (n, 1))
+        e.B = np.tile(M.Ry(np.array(kulma)) @ A._rx(np.array(-math.atan2(ze - zt, vali))) @ A._rz(np.array(cls.NOJA)), (n, 1, 1))
+        p.esita(o, e, o.ruudut)
+        p.tuki(zs - z0 - (ze - zt) * -.075 / vali)
+        p.asento = e
+        return p
 
     # ----- liike -----
     def esita(self, o, e, ruudut):

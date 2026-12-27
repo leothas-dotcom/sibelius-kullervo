@@ -85,6 +85,7 @@ def m_hanki():
     nor = s.kuoppa(s.m("ADD", s.kohina(P, 6, 6, .66), s.m("MULTIPLY", s.kohina(P, 42, 5, .7), .45)), .50, .030, nor)
     tie = s.attr("tie", "Fac")                                                              # aurattu tie: tiivis, harmaampi ja kiiltävämpi
     lumi = s.vari(tie, lumi, s.vari(s.ala(s.kohina(P, 1.6, 6, .65), .35, .68), (.40, .45, .54), (.66, .70, .78)))
+    lumi = s.vari(s.m("MULTIPLY", s.m("MULTIPLY", s.attr("ura", "Fac"), tie), .80), lumi, (.20, .235, .30))      # pyörän renkaan jälki tiellä (hanki.Puuteri)
     nor = s.v("NORMALIZE", s.v("ADD", nor, s.v("SCALE", s.v("SUBTRACT", kim, (.5, .5, .5)), sk=s.m("MULTIPLY", kide, 1.1))))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": lumi, "Roughness": s.m("SUBTRACT", s.m("SUBTRACT", .62, s.m("MULTIPLY", tie, .20)), s.m("MULTIPLY", kide, .42)), "Specular IOR Level": .45, "Subsurface Weight": .35, "Subsurface Radius": (.05, .08, .13), "Subsurface Scale": .4, "Normal": nor})
     usva(s, ul, b)
@@ -531,24 +532,16 @@ def valaise(o, h, takaa=260, edesta=30, muut=()):
     TU.valot(o, h, takaa, edesta, muut)
 
 
-def pyora_lumessa(o, x, y, kulma, upotus=0.0, tulo=None):
-    """Hänen pyöränsä seisontatuella. tulo = pisteet (x, y), joiden kautta se työnnettiin paikalleen: renkaiden ura jää hankeen."""
-    import ajo as A
+def pyora_lumessa(o, maa, x, y, kulma, painuu=.004, tulo=None):
+    """Hänen pyöränsä seisontatuella maan pinnalla (pyora.Pyora.seisova). painuu = kuinka syvällä lumessa se on. tulo = pisteet (x, y), joiden kautta se työnnettiin paikalleen: renkaiden ura jää hankeen."""
     import pyora as PY
-    v = H.K.lue_keho("aikuinen")["v"].astype(float)
-    luut, _ = H.K.lue_luusto(v)
-    p = PY.Pyora(A.Mitat(luut, .012))
-    n, e = len(o.t), type("E", (), {})()
-    e.t, e.kampi, e.matka, e.ohjaus = o.t, np.full(n, .9), np.zeros(n), np.full(n, -.22)
-    e.X = np.tile([x, .012 - upotus, -y], (n, 1))
-    e.B = np.tile(M.Ry(np.array(kulma)) @ A._rz(np.array(.10)), (n, 1, 1))
-    p.esita(o, e, o.ruudut)
-    p.tuki()
+    p = PY.Pyora.seisova(o, x, y, kulma, maa, painuu)
     if tulo is not None:
+        e = p.asento
         jl = HK.pyoran_jaljet(e.X, e.B, e.ohjaus)
         o.hanki.jalki(HK.tulojalki(o.hanki.maa, tulo, jl))
-        ta = e.X[0] + e.B[0] @ np.array([.187, 0, -.075])
-        o.hanki.jalki([(ta[0], -ta[2], ta[1] - .012, .065, .055, kulma + math.pi / 2)])                 # seisontatuen painama kuoppa
+        ta = e.X[0] + e.B[0] @ np.array([.187, .187 * math.tan(-p.NOJA), -.075])
+        o.hanki.jalki([(ta[0], -ta[2], ta[1] + .003, .065, .055, kulma + math.pi / 2)])                 # seisontatuen painama kuoppa
         o.hanki.lisaa(jl)
     return p
 
@@ -623,7 +616,8 @@ def m01(o):
     n1 = S_(o.t, o.t0 + 1.2, o.t0 + 3.2)[:, None]
     e.katso(e.P()["head"] + np.array([.3, -.5, -5.0]) * (1 - n1) + np.array([.6, 1.9, -5.0]) * n1, .8)
     DE.nayttele(o, h, e, .3, kangas=False)
-    p = pyora_lumessa(o, .75, -.4, math.pi - .35, .43)
+    y = np.linspace(-15.0, -1.3, 60)                                                      # hän ajoi tänne aurattua tietä: kapea ura tulee kameran vierestä pyörän alle
+    p = pyora_lumessa(o, maa, .835, -.431, math.pi - .35, .016, np.column_stack([.03 + .057 * np.maximum(y + 4.5, 0) ** 2 + .05 * np.sin(y * .55) * S_(-y, 2.0, 5.0), y]))
     HU.Huuru(o, h, vali=2.2, voima=1.5)
     valaise(o, h, 420, 40, p.osat)
     Kiteet(o, (0, -4, 3.5), (9, 9, 3.6), n=2600, putoa=.10, varina=.10)
@@ -1604,7 +1598,7 @@ def m19(o):
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .8})
     HU.Huuru(o, h, vali=2.1, voima=1.5)
     y = np.linspace(-6.8, -.75, 40)
-    py = pyora_lumessa(o, -.86, .36, math.pi + .85, .09, np.column_stack([1.15 - .80 * S_(y, -3.4, -.4) + .05 * np.sin(y * 1.3), y]))      # pyörä odottaa siinä, mihin hän sen työnsi: ura tulee etualalta sen luo
+    py = pyora_lumessa(o, maa, -.801, .428, math.pi + .85, .085, np.column_stack([1.15 - .80 * S_(y, -3.4, -.4) + .05 * np.sin(y * 1.3), y]))      # pyörä odottaa siinä, mihin hän sen työnsi: ura tulee etualalta sen luo
     c = DE.seuraa(o, h, (-1.8, -3.4, 2.2), (0, 0, 1.2), 60, 2.0, (.52, .70, 1.0), "Taivasvalo")
     AL.vain(o, (c,), [*h.osat, *py.osat])
     DE._ei_heijastu(o)

@@ -64,7 +64,7 @@ def pysakilla(o, kam, lahi=(-7, 9, -9, 12), sade=.7, lamppu=1.0, katos=9.0, kiel
     o.joka(lambda t, i: setattr(ps.lamppu, "visible_glossy", True))                    # lampun valo venyy märkään tiehen
     HM.rantasade(o, (2.6, 1.0, 3.6), (9, 12, 4.0), maa, m, sade)
     if pyora:                                                                          # pyörä nojaa katoksen päätyyn, ketju poikki
-        p = ME.pyora_lumessa(o, 4.05, -2.75, -.06, -.02)
+        p = ME.pyora_lumessa(o, maa, 3.96, -2.745, -.06)
         p.ketju_irti = lambda t: (.30, .010)
     return maa, ps
 
@@ -808,7 +808,7 @@ def y11(o):
     loppu = p0 + d * 22
     maa = metsassa(o, (-20, 2, 14, 48), p0 - d * 4, (-44, 34, -70, 70), linjat=[(tuple(p0 - d * 6), tuple(loppu), 1.7), (tuple(p0 + d * 4), (1.6, -30), 1.1)], sade=.7, ala=((-9, 26, 2.6), (7, 12, 3.6)), kaista=(-130, 90), tiheys=.055, pysakki=True)
     PY.Pysakki(o, huurre=.30, rivit=rivit, piste=hakkaa).lamppu.visible_glossy = True
-    ME.pyora_lumessa(o, 4.05, -2.75, -.06, -.02).ketju_irti = lambda t: (.30, .010)          # sama pyörä nojaa katokseen kuin seuraavassa kuvassa
+    ME.pyora_lumessa(o, maa, 3.96, -2.745, -.06).ketju_irti = lambda t: (.30, .010)          # sama pyörä nojaa katokseen kuin seuraavassa kuvassa
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e = juoksee(o, h, maa, su, tuple(p0), kumara=.24, pituus=1.25)
     r = bussin_rata(ti, maa)

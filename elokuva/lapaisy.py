@@ -164,6 +164,44 @@ def raportti(h, ass, muut=()):
     return out
 
 
+MAAT = ("hanki", "harju_", "penger", "ranta_tarkka", "laiturilumi")
+
+
+def pyora_maassa(o, p, ruudut):
+    """Renkaiden ja seisontatuen alin kohta oikeaan maan verkkoon nähden: [(osa, ruutu, m)], + = ilmassa, - = maan sisässä.
+    Niko huomasi 28.12.2026, että pyörä leijui pysäkillä: 8 cm. Mikään mittari ei ollut katsonut esineen ja maan väliä."""
+    s, ulos = o.s, []
+    osat = {"takarengas": p.taka.children_recursive, "eturengas": p.etu.children_recursive, "seisontatuki": [q for q in p.osat if q.name.startswith("seisontatuki")]}
+    piilossa = [q for q in s.objects if q.hide_viewport and (q.name.startswith(MAAT) or q in p.osat)]
+    for q in piilossa:
+        q.hide_viewport = False
+    for i in ruudut:
+        s.frame_set(int(o.ruudut[i]))
+        for fn in o.paivitykset:
+            fn(o.t[i], i)
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        for osa, L in osat.items():
+            V = [_puu(q, dg)[0] for q in L if q.type == "MESH"]
+            if not V:
+                continue
+            V = np.concatenate(V)
+            c, tulos = V[V[:, 2].argmin()], None
+            z = float(c[2]) + .9
+            for _ in range(120):
+                ok, q, _n, _i, ob, _m = s.ray_cast(dg, (float(c[0]), float(c[1]), z), (0, 0, -1), distance=6)
+                if not ok:
+                    break
+                if ob.name.startswith(MAAT):
+                    tulos = float(c[2]) - q.z
+                    break
+                z = q.z - 7e-4
+            ulos.append((osa, i, tulos))
+    for q in piilossa:
+        q.hide_viewport = True
+    return ulos
+
+
 def pyora(h, p, raja_mm=1.5):
     """Osuuko hän pyörään muualla kuin kahvoissa, polkimissa ja satulassa? Syvyys mm. Sallitut kosketukset raportoidaan vain, jos ne uppoavat liikaa."""
     dg = bpy.context.evaluated_depsgraph_get()

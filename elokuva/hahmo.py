@@ -359,6 +359,33 @@ def _vaista(ng, geo, esteet):
     return geo
 
 
+def _suuntaiset(S, osuus, siemen=7):
+    """Mitkä hiukset ovat näkyviä suortuvia: joka paikasta ne, jotka kulkevat samaan suuntaan kuin naapurinsa eivätkä taitu. Umpimähkään valitut risteilivät päälaella kuin tikut (4K, 28.12.2026).
+    Palauttaa (valitut, paksuuskerroin 0..1: poikkeava suortuva jää ohueksi)."""
+    n, m, _ = S.shape
+    d = np.diff(S, axis=1)
+    P = np.linalg.norm(d, axis=2)
+    u, c = d / np.maximum(P, 1e-9)[..., None], (S[:, 1:] + S[:, :-1]) / 2
+    q = np.floor(c / .007).astype(np.int64)
+    q -= q.reshape(-1, 3).min(0)
+    D = q.reshape(-1, 3).max(0) + 1
+    ix = (q[..., 0] * D[1] + q[..., 1]) * D[2] + q[..., 2]
+    w = np.stack([np.bincount(ix.ravel(), (u[..., i] * P).ravel(), minlength=int(D.prod())) for i in range(3)], 1)        # hiusten keskimääräinen suunta 7 mm:n kuutiossa
+    w /= np.maximum(np.linalg.norm(w, axis=1), 1e-12)[:, None]
+    ero = np.where(P > .002, np.degrees(np.arccos(np.clip((u * w[ix]).sum(2), -1, 1))), 0)[:, 1:11].max(1)
+    taite = np.where((P[:, 1:] > .003) & (P[:, :-1] > .003), np.degrees(np.arccos(np.clip((u[:, 1:] * u[:, :-1]).sum(2), -1, 1))), 0)[:, 1:11].max(1)
+    piste = np.maximum(ero / 28, taite / 24) + np.random.default_rng(siemen).random(n) * .5
+    so = np.floor(S[:, int(m * .45)] / .02).astype(np.int64)                                  # parhaat jokaisesta 2 cm:n palasta: suortuvia on tasaisesti koko päässä
+    so -= so.min(0)
+    so = (so[:, 0] * (so[:, 1].max() + 1) + so[:, 1]) * (so[:, 2].max() + 1) + so[:, 2]
+    j = np.lexsort((piste, so))
+    alku = np.r_[0, np.flatnonzero(np.diff(so[j])) + 1]
+    kpl = np.diff(np.r_[alku, n])
+    valitut = np.zeros(n, bool)
+    valitut[j] = np.arange(n) - np.repeat(alku, kpl) < np.repeat(kpl, kpl) * osuus
+    return valitut, np.clip((46 - np.maximum(ero, taite)) / 18, 0, 1)
+
+
 def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, keskus=None, esteet=(), kal=None):
     """Käyrät luuston mukana: verkko, jossa on vain särmiä -> armature -> geometriasolmut -> käyrä."""
     n, m, _ = S.shape
@@ -385,11 +412,11 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, ke
             h = ((h ^ (h >> 16)) * 0x45D9F3B) & 0xFFFFFFFF
             return ((h ^ (h >> 16)) & 0xFFFFFF) / 0xFFFFFF
         r = np.random.default_rng(7)
-        pk = r.random(n) < SUORTUVIA                                                         # joka kymmenes hius paksunee etäisyyden mukaan noin pisteen levyiseksi: se on se suortuva, jonka katsoja näkee
+        pk, ohut = _suuntaiset(S, SUORTUVIA)                                                 # joka kymmenes hius paksunee etäisyyden mukaan noin pisteen levyiseksi: se on se suortuva, jonka katsoja näkee
         et = np.interp(S[:, :, 2].max(1) - S[:, 0, 2].mean(), [.06, .10], [1, .15])          # otsan ja kasvojen edessä kasvavat: tuulessa ne lentävät silmien yli ja jäävät ohuiksi (tuulessa)
         pit = np.interp(np.linspace(0, 1, m), [0, .1, .6, 1], [.6, 1, 1, .15])                     # suortuva ohenee latvaan
         ki = np.where(pk, r.random(n), .55 * solu(.0022, 1) + .45 * solu(.0060, 2))
-        for nimi_, arvo in (("kimppu", np.repeat(ki, m)), ("paksu", (pk[:, None] * pit).ravel()), ("edessa", np.repeat(et, m))):
+        for nimi_, arvo in (("kimppu", np.repeat(ki, m)), ("paksu", ((pk * ohut)[:, None] * pit).ravel()), ("edessa", np.repeat(et, m))):
             a = me.attributes.new(nimi_, "FLOAT", "POINT")
             a.data.foreach_set("value", np.asarray(arvo, np.float32))
     me.update()

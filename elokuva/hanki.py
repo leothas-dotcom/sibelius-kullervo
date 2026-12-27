@@ -179,6 +179,24 @@ class Puuteri:
         self.Z0, self.P, self.R, self.K, self.i = self.Z00.copy(), self.Z00.copy(), np.zeros_like(self.Z00), np.zeros_like(self.Z00), -1
         for q in self.vanhat:
             self.tee(q)
+        self._merkitse_urat()
+
+    def _merkitse_urat(self, lev=.021):
+        """Renkaan ura attribuuttina "ura": aurattu tie on kova, joten sinne jää tummempi, tiivis viiva eikä juuri kuoppaa."""
+        u = np.zeros(len(self.x), np.float32)
+        for q in self.vanhat:
+            if q[0] != "ura":
+                continue
+            ra = np.asarray(q[1], float)
+            for A_, B_ in zip(ra[:-1], ra[1:]):
+                k = self._ikkuna(min(A_[0], B_[0]) - .08, max(A_[0], B_[0]) + .08, min(A_[1], B_[1]) - .08, max(A_[1], B_[1]) + .08)
+                ab = B_[:2] - A_[:2]
+                t = np.clip(((self.x[k] - A_[0]) * ab[0] + (self.y[k] - A_[1]) * ab[1]) / (ab @ ab), 0, 1)
+                d = np.hypot(self.x[k] - A_[0] - t * ab[0], self.y[k] - A_[1] - t * ab[1])
+                u[k] = np.maximum(u[k], np.clip((lev + .010 - d) / .014, 0, 1) * np.clip(.78 + .5 * self.n1[k], .35, 1))
+        if u.any():
+            a = self.ob.data.attributes.get("ura") or self.ob.data.attributes.new("ura", "FLOAT", "POINT")
+            a.data.foreach_set("value", u)
 
     # ----- jäljet -----
     def tee(self, q):

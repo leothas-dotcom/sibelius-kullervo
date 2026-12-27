@@ -590,8 +590,10 @@ class Bussi:
         f = lambda t: (lambda q: (q[0], q[1], 0.0, q[2]) if len(q) == 3 else tuple(q))(tuple(float(x) for x in rata(t)))
         self.rata = f
         X = np.array([f(t) for t in o.t])
-        self.isa = _tyhja("bussi")
-        _polku(o, self.isa, X[:, :3], np.column_stack([0 * X[:, 3], 0 * X[:, 3], np.unwrap(X[:, 3])]))
+        self.isa, R = _tyhja("bussi"), np.column_stack([0 * X[:, 3], 0 * X[:, 3], np.unwrap(X[:, 3])])
+        if maa is not None:
+            X[:, 2], R[:, 0], R[:, 1] = self._tielle(X, maa)
+        _polku(o, self.isa, X[:, :3], R)
         self.osat = [self._kori(ovi is not None), *self._sisus(sisa), *self._pyorat(X)]
         if ovi is not None:
             self.osat += self._ovi(ajassa(ovi))
@@ -622,6 +624,15 @@ class Bussi:
         _suojaa(o, sisalla)
         if poly:
             self._poly(poly, maa)
+
+    def _tielle(self, X, maa):
+        """Bussi lepää neljällä renkaallaan: tie viettää sivulle, ja kori kallistuu sen mukana (28.12.2026: vaakasuorassa vasemmat renkaat olivat 3-4 cm ilmassa). Palauttaa (korkeus, kallistus, nokan nousu)."""
+        c, s = np.cos(X[:, 3]), np.sin(X[:, 3])
+        P = [(a, b) for a in self.AKS for b in (-1.09, 1.09)]
+        Z = np.stack([np.asarray(maa(X[:, 0] + a * c - b * s, X[:, 1] + a * s + b * c), float) for a, b in P])
+        z, p, r = np.linalg.lstsq(np.array([(1.0, a, b) for a, b in P]), Z, rcond=None)[0]
+        sile = lambda q: M.gauss(q, 5) if len(q) > 16 else q
+        return X[:, 2] + sile(z - X[:, 2]), np.arctan(sile(r)), -np.arctan(sile(p))
 
     def _kaukaa(self, k, keinu):
         """Kaukaa bussin tunnistaa valojen paikoista: oranssi kilpi leveänä ylhäällä, äärivalot katon kulmissa, ajovalot matalalla ja leveällä."""
