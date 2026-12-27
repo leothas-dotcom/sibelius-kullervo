@@ -1,0 +1,199 @@
+# Suomalaisuus, pohjoinen valo ja maalausten teemat
+
+Koottu 27.12.2026. [n] = lähde lopussa, itse luettu. **(toissijainen)** = joku muu siteeraa. **(epävarma)** = vain hakuote tai heikko lähde. **[päätelmä]** = oma johtopäätös. Suomennokset omia. Ei toista tiedostoja `musiikki_ja_aikalaiset.md`, `taide_ja_tulkinnat.md` ja `runot_suomi_englanti.md`.
+
+## Tiivistys
+1. **Kullervo-oopperan sävelsi Aulis Sallinen, ei Salonen.** Salonen johti samassa talossa samassa kuussa Sibeliuksen Kullervon. Siitä muisto luultavasti syntyy.
+2. **Salosen lausetta Kullervosta suomalaisuuden kuvana ei löytynyt.** Lähin on Sallisen: "oman aikamme Kullervoja ase kourassa".
+3. **Suomalaisuuden ydin:** kaltoin kohdeltu lapsi, joka yrittää kelvata työllä ja epäonnistuu siinä. Puhumattomuus on myöhempi lisä: Kalevalan Kullervo puhuu paljon.
+4. **Halosen lumi mitattuna:** valo ei ole valkoista vaan kermaa, varjo ei ole harmaata vaan sinistä. Ja sinistä on vain, kun aurinko paistaa.
+5. **Kuvissa on lähes koko tarina, mutta ei isää, joka lähtee, eikä itkua veitsen jälkeen.**
+
+## 1. Ooppera ja Salonen
+
+| Kysymys | Vastaus |
+|---|---|
+| Säveltäjä ja teksti | **Aulis Sallinen**, 1986–88, Kalevalan ja Kiven näytelmän pohjalta [1] |
+| Kantaesitys | 25.2.1992 Los Angeles, Suomen Kansallisoopperan vierailu. Oma talo Helsingissä oli kesken [1][2] |
+| Kapellimestari, ohjaaja | **Ulf Söderblom**, Kalle Holmberg [3] |
+| Kullervo | Jorma Hynninen, **samassa kuussa molemmissa teoksissa** [2] |
+| Salonen | Filharmonikkojen tuleva ylikapellimestari. Orkesteri soitti Sibeliuksen Kullervon helmikuun puolivälissä ja levytti sen heti perään Sonylle [2]. Oopperassa hän ei ollut mukana. Los Angeles Timesin kriitikko Martin Bernheimer: *"He isn't involved in this project--in fact, he has distanced himself from it"* (hän ei ole mukana tässä hankkeessa, hän on itse asiassa ottanut siihen etäisyyttä) [3] |
+| Suomessa | 30.11.1993, uuden oopperatalon avajaisviikko [4] |
+
+### Mitä he sanoivat
+- **Sallinen, Los Angeles Times 24.2.1992:** *"'Kullervo' is a very contemporary story. You can find these sort of fellows everywhere today."* (Hyvin nykyaikainen tarina. Tällaisia kavereita on nyt joka puolella.) Suomesta: taide on pienelle maalle *"extremely important for the identity of the country"* (äärimmäisen tärkeää maan identiteetille) [5]
+- **Sallinen 1988, levyn vihko:** "Ihmishirviön, onnettoman miehen hahmossa äiti erottaa **pienen pojan**, muinoin kadotetun, jonka pojantukka sädehti keltaista pellavanväriä." [1]
+- **Pekka Hako samassa vihkossa:** Kullervo kantaa "sydämen paikalla kiveä; hän ei pysty muovaamaan ympärillään olevaa maailma, vaan maailma muovaa hänet". Tarina kiinnostaa, koska se on hyvä, ei koska se on suomalainen [1].
+- **Sallinen, Savonlinna 4.7.2014:** "Syntyy tragedia **olosuhteiden pakosta**." ja "Näemme lähes päivittäin uutislähetyksissä oman aikamme Kullervoja ase kourassa." [6]
+- **Hynninen 1992:** *"At the end in this opera, it is not all bad. There is hope and some kind of salvation for Kullervo."* (Lopussa kaikki ei ole pahaa. On toivoa ja jonkinlainen pelastus.) [2]
+- **Hannu-Ilari Lampila, HS:** Hynninen "on sisäistänyt niin monet suomalaiset oopperamyytit, että hänen olemuksessaan alkaa olla jotakin myyttistä" [7, toissijainen]. Yle otsikoi hänet "suomalaisen miehen kärsimyksen tulkitsijaksi" [7].
+- **Andrew Porter, The New Yorker 16.3.1992:** 1800-luvun suomalaiset näkivät Kullervossa oman aiskhyloslaisen sankarinsa: lapsena vailla perheen rakkautta, kasvanut kivisydämiseksi [8].
+- **Yle, Frankfurt 2011:** libretto selittää väkivallan lapsuudella [9].
+
+### Salonen suomalaisuudesta
+Ainoa löytämäni osuva lausunto on lähes päinvastainen kuin muisto (Seura 15/2010): *"En edes tiedä, mitä alkuvoimainen suomalaisuus on. Kenties se on jotain sellaista, että perkele, me mennään vaikka seinän läpi ja tehdään siihen ovi. **En tunnista itseäni sellaisesta.**"* Hänelle suomalaisuus on hyvinvointiyhteiskunta, kulttuuri ja koulutus [10].
+
+**Yksi paikka tarkistaa itse:** Philharmonian kuvausten takana -filmi Salosesta valmistamassa Kullervoa, syyskuu 2011, 4 min 37 s: https://vimeo.com/28987246. En saanut ääntä enkä tekstitystä auki. Jos hän on puhunut Kullervosta hahmona, se on todennäköisin paikka. **Ei löytynyt:** Holmbergin omia sanoja Kullervosta, Hynnisen sanoja sen suomalaisuudesta, HS:n vuoden 1992 juttuja. New York Times ei auennut.
+
+## 2. Kullervo ja suomalaisuus
+
+| Teema | Kuka sanoo mitä | Laji |
+|---|---|---|
+| **Kasvatus** | **Lönnrot 1848:** Kullervo on onnettomien olosuhteiden uhri, jonka vääränlainen kasvatus tuhoaa. Kalevalassa ei ole traagisempaa ihmistä [11, toissijainen] | tekijän oma kanta, tutkijan esittämänä |
+| **Työ ja epäonnistuminen** | Hanna Karhu: hänellä on kaksi isähahmoa, Untamo ja oikea isä, "joiden teettämissä töissä Kullervo **epäonnistuu**" [12] | tutkimus |
+| **Häpeä, viha, itsetuho** | Arto Jokinen (2000) jäljittää suomalaisen miehen ja väkivallan yhteyden Lemminkäiseen ja Kullervoon: vaikeus säädellä tunteita, väkivalta, itsetuho, häpeä. Hän näkee tarinoissa myös katkeraa huumoria ja parodiaa [13, toissijainen] | tutkimus |
+| **Häpeä nykylauluissa** | Atte Oksanen 2011: suomalaisessa metallissa häpeä on yhteinen nimittäjä ja juomisen juuri, ja loppu on toivoton [14, tiivistelmä luettu] | tutkimus, aineistona sanoitukset, ei ihmiset |
+| **Itsemurha, "parempi syntymättä"** | Niina Hämäläinen: Lönnrot kirjoitti syntymäänsä surevan valituksen Kullervon suuhun vasta 1849 ja kohdisti opetuksen vanhemmille. Kullervo edustaa perhettä, joka ei huolehdi lapsistaan [15] | tutkimus |
+| **Orpous** | Juha Hurme: Kullervo on sotalapsi, "Kullervon kohtalo on vaihtoehdoton" [16] | mielipide |
+| **Orja ja kieli** | Kari Sallamaa: suomenkielinen rahvas saattoi 1860-luvulla samaistua "orjaan, kahlehdittuun jättiläiseen" [17] | tutkimus |
+| **Viha verissä** | Anu Koivunen elokuvasta 2026: Kullervo on "kansallinen metatarina" ja "nuori mies hukassa omassa elämässään". Elokuva antaa hänestä ymmärtää, "että väkivalta on meillä verissä" [18] | asiantuntijan arvio |
+| **Sisu** | Henttonen ym. 2022: sisulla on kaksi puolta. Haitallinen sisu on oma tekijänsä ja liittyy stressiin ja masennusoireisiin [19] | mittaustutkimus |
+| **Puhumattomuus** | Olbertz-Siitonen ja Siitonen 2015: käsitys hiljaisesta suomalaisesta on **akateeminen myytti**, jolta puuttuu näyttö [20] | tutkimus |
+| **Epäonnistumisen pelko** | PISA 2018: suomalaisnuoret pelkäsivät epäonnistumista *vähemmän* kuin OECD-maissa keskimäärin [21, epävarma, vain hakuote] | mittaus, vain koululaiset |
+
+### Ydin elokuvalle [päätelmä]
+1. **Hän ei ole syntynyt pahaksi.** Lönnrot 1848 ja Sallinen 2014 sanovat saman. Siksi osan alussa näkyy ehjä lapsi.
+2. **Työ on hänen tapansa kysyä: kelpaanko?** Käyttäjän "kova työ ja epäonnistumisen pelko" on runossa kysymyksenä "Veänkö väen mukahan" (35). Kuvassa: joka työn jälkeen hän katsoo, näkikö kukaan. Kukaan ei nähnyt.
+3. **Häpeä tulee ennen vihaa.** Järjestys on yritys, nauru, itku, nyrkki. Äkkipikaisuus ei ala tyhjästä.
+4. **Puhumattomuus on meidän aikamme lisä.** Runossa hän puhuu auringolle, veitselle ja äidille. II osassa on pelkkä orkesteri, joten hänen puheensa on soittimissa: englannintorven runoaihe on ainoa kohta, jossa hän sanoo jotain.
+5. **Sisu kääntyy häntä vastaan.** Hän ei osaa lopettaa. Kaskessa honka on jo kaatumassa, mutta isku jatkuu.
+
+**Varoitus:** "suomalaisen miehen viha" on elokuvien ja kolumnien vakiokuva, ja sitä on jo arvosteltu [18]. Vahvempi on lapsi, joka yrittää.
+
+## 3. Pohjoinen valo
+
+### Mitä taidehistoria sanoo
+- **Käsite on nuori.** *Northern Light* 1982–83 (Varnedoe, 96 teosta, 36 taiteilijaa) etsi yhteistä nimittäjää "ainutlaatuisen pohjoismaisen valon" käsittelystä [22]. Luetteloa en saanut auki. Alsen ja Landmann (2016) pitävät tapaa selittää pohjoinen taide luonnolla ja valolla juuri tästä näyttelystä alkaneena, seudun **brändäyksenä** [23]. Thor Mednick: Pohjolan "mystinen valo" vakiintui puheeseen vasta 1900-luvun alussa [24].
+- **Havainto on silti tosi:** kesäyö ei pimene ja talviaurinko jää matalaksi (kulmat alla).
+- **Kaksi valoa yhtä aikaa.** Krøyerin sinisissä kuvissa laskeva aurinko lämmittää ihmisiä katsojan takaa, ja kuu vastaa meren yllä [24]. Tämä on käyttökelpoisin yksittäinen keino.
+- **Halosella on kolme lunta.** *1899:* japanilainen pystykuva ilman horisonttia ja vähän värejä, "vaikutelma hiljaisuudesta". *1910-luku:* kevään jäinen aurinko, paksu siveltimenjälki, varjot sinertäviä tai violetteja. *1920-luku:* lähes abstrakti valkoinen [25]. Halosenniemen museo ajoittaa siniset varjot vuosiin noin 1908–1916 [26].
+- **Järnefelt:** savu tekee *Raatajien* tytölle sädekehän, joka pyhittää kovan elämän. Hän ei silti maalannut protestia, sillä hän kannatti kaskeamista [27].
+- **Halonen Kolilla:** "joutsenparvet lensivät joikuen ylitseni pohjoiseen valkoisin siivin (…) Siinä oli kokonainen symfonia" [26]. Suora tuki joutsenille.
+
+### Auringon korkeus (laskettu leveysasteesta)
+
+| | Tuusula 60,4° | Koli 63° | Varjo / esineen pituus |
+|---|---|---|---|
+| Keskipäivä 21.12. | 6° | 3,5° | 9–16 kertaa |
+| Keskipäivä, tasauspäivä | 30° | 27° | 2 kertaa |
+| Keskipäivä 21.6. | 53° | 50° | 0,8 kertaa |
+| Keskiyö 21.6. | −6° | −3,5° | ei varjoa, taivas valaisee |
+
+Kun aurinko on 5 asteessa, 1,8 metrin mies heittää 20 metrin varjon. Se on heinikkoon lankeava varjo ilman temppua.
+
+### Mitattu lumi
+Digikuvista (artvee), Lab-värit. L = vaaleus 0–100. Valo = lumialueen kirkkain 15 %, varjo = tummin 15 %; alle L50:n pikselit (puut, kivet) on jätetty pois. Luvut ovat suuntaa antavia, ero valon ja varjon välillä luotettavin.
+
+| Teos | Valo | Varjo | Ero L | Sää |
+|---|---|---|---|---|
+| Halonen, Sunlit Winter Landscape 1911 | `#e5ddd0` L89 | `#939baf` L64, sinisin veto `#8290ad` | 25 | aurinko |
+| Halonen, Kinahmi 1923 | `#d1ceca` L83 | `#9ba0ad`, sinisin `#9ca6bb` | 17 | aurinko, etuala varjossa |
+| Halonen, Myllykylä 1896 | `#ded2c2` L85 | `#8d949e` L61 | 24 | aurinko |
+| Halonen, Day in March 1910 | `#e3e3d8` L90 | `#b8b6bd` (violetti) L74 | 16 | kevät |
+| Gallen-Kallela, Konginkangas 1906 | `#f1efe0` L94 | `#798593`, sinisin `#6c8ca6` | 39 | kova kevätaurinko |
+| Gallen-Kallela, Skaters 1896 | `#c2c7ca` L80 | `#77808a` L53 | 27 | matala aurinko, etuala varjossa |
+| Halonen, Pine Saplings 1899 | `#e8eae7` L92 | `#adaeab` **harmaa** | 21 | pilvi |
+| Halonen, Snow-decked Pine 1919 | `#dedbd9` L88 | `#9f9995` **lämmin harmaa** | 24 | pilvi |
+| Halonen, Washing on the Ice 1900 | `#d0c9c1` L81 | `#c2b7ab` | **6** | pilvi |
+| Halonen, Lynx Hunter 1900 | `#c9d3cb` L84 | `#b5bcb5` | **8** | pilvi |
+| Halonen, Lumberjacks 1893 | tulen valossa `#bd9f86` | `#8f9595` | – | nuotio lumella |
+
+**Muut avainvalot:** kesäillan auringonsilta `#e3c87f`, harju `#31719d`, ruusupilvi `#deb199` (Gallen-Kallela, Sunset) · oranssi taivas `#d68632`, violetti vesi `#4b455c` (Järnefelt 1894) · kuu `#e7c46e` harmaalla taivaalla `#81786d` (1889) · pilven valo `#d9cebc`, varjo `#a79c98`, taivas `#5e7fa6` (Cloud Study 1893) · kaskessa liekki `#8a5244`, savu `#a8a8a8`, kaukometsä `#2b4f6e`, kasvot `#7b5845` (1893) · vastavalossa posken varjo `#a17052`, hiusten reuna `#d1c5b0` (Halonen, Boy on the Shore).
+
+### Valaisusäännöt [päätelmä mittauksista]
+1. **Lumi ei ole koskaan puhdasta valkoista eikä varjo mustaa.** Valo L80–95, yleensä kerman sävy; varjo L53–75. Halosen maalausten lumialueista 97–100 % on vaaleampaa kuin L50.
+2. **Sininen varjo vaatii auringon.** Aurinko: ero 16–27, varjon sävykulma 255–300° (sinisestä violettiin). Kova kevätaurinko: lähes 40. Pilvi: varjo on saman värinen kuin valo, ja levollisimmissa kuvissa ero on vain 6–8.
+3. **Iho pysyy lämpimänä varjossakin.** Vastavalossa taivas on kylmä, poski ruskeanpunainen, reuna keltainen.
+4. **Yksi lämmin asia kylmässä kuvassa:** kuu, liekki, hame, ikkuna. Ei kahta.
+5. **Kaksoisvalo** hämärään: lämmin valo ihmiseen katsojan takaa, viileä taivas edessä.
+
+| Jakso (EHDOTUS) | Aurinko | Valo ja varjo |
+|---|---|---|
+| Johdanto, aamuyö | −4…0° | Ei varjoja. Taivas on ainoa lamppu, vesi `#4b455c`, taivaanraja ruusu |
+| A Kesä | 8–12°, takana | Vastavalo, reunat `#d1c5b0`. Savun kohdalla aurinko laskee 5 asteeseen ja varjot venyvät |
+| B Laidun | 40–50° tai ohut pilvi | Tasainen valo, ei varjoja, `#9e8856`. Ainoa huoleton valo |
+| A¹ Kaski | näkymätön savun takana | Savu on lamppu: valo tulee pojan pään takaa, liekki ainoa lämmin |
+| B¹ Syyslaidun | 15°, sivulta | Pitkä selkeä valo. Itku tapahtuu auringossa, ei sateessa |
+| A² Talvi | 3–6° | Varjot 9–16-kertaiset, `#e5ddd0` / `#939baf` |
+| Viimeiset 2 min | laskenut | Sininen hetki, ero alle 10. Lämmin väri vain joutsenessa tai ihossa |
+
+**Lumi, joka soittaa.** A²:ssa vaskisoinnut ja hiljaiset jouset vuorottelevat. Halosella on lumi kummallekin: vaskilla aurinko tulee esiin ja puiden siniset varjot iskeytyvät hangelle, jousilla pilvi vie varjot ja jää vain harmaa hiljaisuus. Musiikki kytkee auringon.
+
+## 4. Mitä tarinaa 74 maalausta kertovat
+Kaikki katsottu itse. Nimet ovat artveen. **Kolme korjausta oletuksiin:**
+- ***First Lesson* ei ole veistoa eikä puukkoa.** Mies paikkaa verkkoa ja opettaa letitettyä lasta lukemaan.
+- ***The Fratricide* ei näytä veljiä.** Se on Kantelettaren balladi: äiti pitelee poikansa veristä kättä ja kysyy "Mist' on miekkasi vereen tullut" [28].
+- **Lost-kuvan eksynyt on tyttö.** Hän sopii myös kadonneeksi sisareksi.
+
+| # | Teema | Teos | Hetki ja valo | Elokuvaan |
+|---|---|---|---|---|
+| 1 | **Suvun surma, palanut koti** | Edelfelt, *Study for Burned Village* 1878–79. Aihe nuijasota 1596 [29] | Perhe piilossa kiven takana, vauva sylissä, vanhus nojaa aseeseen. Yksi makaa hangella ja **tähyää joukkoa keihäineen**. Pilvi, likainen lumi `#bbb3a1`, yksi punainen hame | Sama hetki kuin runossa 31: "ne oli Untamon urohot". Taistelua ei näytetä, vaan se, joka katsoo. Punainen vain kerran |
+| 2 | **Orjatyö** | Järnefelt, *Under the Yoke* 1893 | Nokinen lapsi katsoo suoraan meihin. Nimi on Kalevalan säkeestä, ja kuvaan on nähty myös kodin palo ja poltettu kylä [30, toissijainen] | A¹:n avainkuva. **Kaski ja kotipalo samalla sommitelmalla.** Katse kameraan kerran koko osassa |
+| 3 | **Eksynyt** | Gallen-Kallela, *Lost* 1886 | Istuu mustan kannon vieressä, epäluuloinen katse sivulle, tyhjä koura. Syysmetsä L9, paita ainoa valo | Hetki heti kodin jälkeen. Ei itke, vaan ei luota |
+| 4 | **Isä** | Gallen-Kallela, *First Lesson* 1887–89 | Isän käsi kirjalla. Kuvasta 70 % on lähes mustaa, ikkunassa kylmä valo | Kuviteltu muisto kaiverruksessa: hän ei ole nähnyt isäänsä, joten huone jää pimeäksi ja vain kädet näkyvät. **Verkko** on riidan alku (31) |
+| 5 | **Veisto ja puukko** | Soldan-Brofeldt, *Antti Carving a Bark Boat* 1907; Halonen, *Boy on the Shore* | Pää alhaalla, kädet työssä, rannan vastavalo | Isän puukko käytössä ennen kuin se katkeaa. Kädet lähikuvassa englannintorvella |
+| 6 | **Yksin paimenessa** | Gallen-Kallela, *Boy with a Crow* 1884 | Paikatut housut, paljaat jalat, ei horisonttia, ei varjoja | Pieni poika, suuri maa. Sama rajaus palaa itkussa, ja varis on tullut lähemmäs |
+| 7 | **Eläin on ainoa lämmin** | Gallen-Kallela, *Cow and Boy* 1885 | Lehmä täyttää kuvan, poika haaleana takana | Lehmät ovat hänelle perhe. Siksi niiden vaihtaminen susiin on menetys |
+| 8 | **Itku** | Gallen-Kallela, *The Swan of Tuonela* 1904–05 | Alaston selkä kaarella, kasvot käsissä, musta vesi | Itku ilman kasvoja: selkä riittää. Ratkaisee vaikeimman animoitavan |
+| 9 | **Viha** | Gallen-Kallela, *Kullervo Cursing* 1899 | Nyrkki, kirkas päivä, sininen järvi | Vasta itkun jälkeen ja vain hetki |
+| 10 | **Susilauma** | Gallen-Kallela, *Kullervo Herding His Wild Flocks* 1917 | Ruskeaa, luunvalkoisia keloja | Kelojen muodot alkavat näyttää eläimiltä ennen kuin eläimiä on |
+| 11 | **Veljesviha, veri** | Gallen-Kallela, *The Fratricide* 1897 | Punainen tausta, äidin ja pojan kädet | Käsi, jota kukaan ei pitele. Untamon ja Kalervon tarina hänen omissa käsissään |
+| 12 | **Kuoleman saatto** | Edelfelt, *Conveying the Child's Coffin* 1879 | Vene, arkku, lapsi kukka kädessä, **kirkas aurinko** | Suru ei tarvitse harmaata säätä. Vene lipuu kaukaa ohi, ja hän näkee, miten muita surraan |
+| 13 | **Äiti** | Gallen-Kallela, *Lemminkäinen's Mother* 1897 | Musta virta, joutsen, kultasäteet | Emojoutsen katsoo ylös samalla kaulan kulmalla |
+| 14 | **Sisar** | Schjerfbeck, *A Boy Feeding His Little Sister* 1881 | Jaettu lusikka, tumma nurkka | Hellyys, jota hän ei saanut. Voi näkyä kaiverruksena, ei kohtauksena |
+| 15 | **Koti toisella puolella aitaa** | Järnefelt, *Summer Night Moon* 1889 | Polku, veräjä, tummat ikkunat, kuu | "Kotihinsa muut menevät." Suora silta I osan ovelle |
+| 16 | **Luonnon lohtu** | Järnefelt, *Landscape from Koli* 1928; Gallen-Kallela, *Sunset over Lake Ruovesi* | Vanha honka, lämmin runko, avoin sininen | Honka on isän paikalla: ainoa, johon voi nojata |
+| 17 | **Joutsenet** | Liljefors, *Swans in Reeds* 1907, *Evening Landscape* 1902 | Valkoinen mustansinisessä, ruusutaivas | Parvi iltavalossa ennen hajoamista |
+| 18 | **Talven yksinäisyys** | Halonen, *Snow-Covered Pine Saplings* 1899, *Sunlit Winter Landscape* 1911 | Puu painuu lumen alla; pitkät varjot ilman niiden heittäjää | Kesän honka on nyt taimi, joka painuu kuin kumartuva lapsi. Loppukuvassa hangella on yksi varjo |
+
+**Huomio:** muut ihmiset vain kaukana, varjoina tai kaiverruksina, koska Kullervo on ainoa hahmo (`docs/NIKO.md`).
+
+**Loput ryhmittäin.** *Voima ja kivet:* Raud (Kalevipoeg heittää kiveä), Halonen *Pioneers*. Halosen mukaan *Pioneers* kuvaa suomalaisen työn "rauhallista, tyyntä ja loputonta" luonnetta [25, ranskaksi], eli työtä yhdessä: juuri sitä Kullervo ei saa. *Leikki, jota hänellä ei ole:* Edelfelt *Boys Playing*, Soldan-Brofeldt *Boys on a Skerry*, Halonen *Two Boys*. *Laulu ja muisti:* Halonen *Kantele Player*, Gallen-Kallela *Lamenting Boat* (vene itkee, vanhus painaa päänsä siihen). *Toipuminen:* Schjerfbeck *The Convalescent*. *Lähtö sotaan* (1901) kuuluu myöhempiin osiin. *Pilvet, puut, kelot, vesi:* Järnefelt, Churberg, von Wright. *Virolaiset* Mägi ja Triik: väriin, eivät tarinaan.
+
+### Mitä kuvissa EI ole
+- **Isää, joka lähtee tai kuolee.** Isä on vain lukemisen opettajana.
+- **Veitsen katkeamista ja itkua sen luona.** *Kirouksessa* leipä on jo maassa ja viha päällä.
+- **Untamoa.** Kukaan ei tee väkivaltaa kuvassa: sen jäljet näkyvät (piilo, veri, arkku), ei tekijää.
+- **Kolmea surmayritystä,** kehtoa ja kaiverrettua puuta.
+- **Naurua hänelle.** Häpeän hetkeä ei ole näissä kuvissa.
+- **Joutsenta lumessa** ja silkkiuikkua ulapalla: Liljeforsin uikku ui rantaheinikossa.
+- **Yöllistä paloa.** Tuli on kaskea tai nuotiota.
+
+Kaksi ensimmäistä ovat elokuvan omia kuvia: niissä ei jäljennetä ketään [päätelmä].
+
+## 5. Aukot
+- Varnedoen luettelo, Jokisen kirja (Trepo), Ojanperä 2016, Oksasen koko artikkeli ja von Bonsdorffin väitöskirja Halosen väreistä torjuivat koneen. Selaimella ne luultavasti aukeavat.
+- Paula Rankin gradu "Kullervon kahdet kasvot" (Tampere) käsittelee juuri sitä, miksi suomalaiset miehet ovat samaistuneet Kullervoon (epävarma, vain hakuote): https://trepo.tuni.fi/bitstream/handle/10024/79381/gradu02806.pdf
+- Järnefeltin valosta ei löytynyt tutkijan tekstiä, joten säännöt nojaavat kuviin.
+
+## Lähteet
+1. Pekka Hako, Ondine-vihko: https://eclassical.textalk.se/shop/17115/art18/4854418-009827-761195125823.pdf
+2. J. Henken, LA Times 14.2.1992: https://www.latimes.com/archives/la-xpm-1992-02-14-ca-2212-story.html
+3. M. Bernheimer, LA Times 27.2.1992: https://www.latimes.com/archives/la-xpm-1992-02-27-ca-3883-story.html
+4. Yle, Sallinen: https://yle.fi/aihe/a/20-283075
+5. J. Henken, LA Times 24.2.1992: https://www.latimes.com/archives/la-xpm-1992-02-24-ca-2133-story.html
+6. S. Toijonen 4.7.2014: https://www.ku.fi/artikkeli/3195896-musiikki-on-ihmiskunnan-korkeatasoisin-ilmentyma
+7. Yle, Hynninen: https://yle.fi/aihe/a/20-283072
+8. The New Yorker 16.3.1992: https://www.newyorker.com/magazine/1992/03/16/1992-03-16-082-tny-cards-000147399
+9. L. Eilittä, Yle 14.6.2011: https://yle.fi/a/3-5375486
+10. Seura 15/2010: https://seura.fi/viihde/julkkikset/esa-pekka-salonen-kayn-yha-silloin-talloin-baanalla/
+11. N. Hämäläinen, Avoin Kalevala: https://editiot.finlit.fi/exist/apps/kalevala/artikkelit/kalevala-ja-kansanrunousaineisto/08_kullervo-runo_ja_kalevalan_eri_versiot.xml
+12. H. Karhu, Avoin Kalevala: https://editiot.finlit.fi/exist/apps/kalevala/artikkelit/kalevala-ja-kirjallisuus/06_kullervo_ja_kirjallinen_tragediaperinne.xml
+13. Doesburg ja Valijärvi 2023, s. 83–84: https://discovery.ucl.ac.uk/id/eprint/10168785/1/doesburg_valijarvi.pdf
+14. A. Oksanen 2011: https://doi.org/10.2478/v10199-011-0030-3
+15. N. Hämäläinen 2012: https://www.folklore.ee/regilaul/kogumik2012/hamalainen.pdf
+16. J. Hurme, Yle: https://yle.fi/aihe/a/20-295586
+17. K. Sallamaa, Kalevalaseura: https://kaku.kalevalaseura.fi/aleksis-kivi-kullervo/
+18. A. Koivunen, STT 1/2026: https://www.sss.fi/2026/01/kullervo-elokuva-esittaa-vakivallan-olevan-meilla-verissa-sanoo-elokuvatutkija-anu-koivunen/
+19. Henttonen ym., Heliyon 2022: https://pmc.ncbi.nlm.nih.gov/articles/PMC9667267
+20. Olbertz-Siitonen ja Siitonen 2015: https://jyx.jyu.fi/bitstreams/e782bf11-eac5-4e51-84be-773d6e63c578/download
+21. OECD, PISA 2018 III (ei auennut): https://www.oecd.org/en/publications/pisa-2018-results-volume-iii_acd78851-en/full-report/component-19.html
+22. https://harriet-backer.no/en/exhibition/88
+23. Alsen ja Landmann, *Nordic Painting*, s. 14–15: https://prestelpublishing.penguinrandomhouse.de/leseprobe/Nordic-Painting/leseprobe_9783791381312.pdf
+24. T. J. Mednick 2011: https://www.19thc-artworldwide.org/spring11/danish-internationalism-peder-severin-kroyer-in-copenhagen-and-paris
+25. Petit Palais, lehdistöaineisto 11/2025: https://www.petitpalais.paris.fr/sites/default/files/document/2026-08/dp_pekka_halonen_nov2025_compressed_0.pdf
+26. Halosenniemi: https://www.halosenniemi.fi/museo/taitelija-pekka-halonen/tunnettuja-teoksia/
+27. Irish Times, kultakauden näyttely Dublinissa: https://www.irishtimes.com/news/artistic-light-of-the-north-1.907476
+28. Kanteletar, Velisurmaaja: https://www.gutenberg.org/cache/epub/7078/pg7078.txt (teoksen Kanteletar-yhteys: Wikipedia, toissijainen)
+29. https://en.wikipedia.org/wiki/Burnt_Village
+30. https://fi.wikipedia.org/wiki/Raatajat_rahanalaiset
