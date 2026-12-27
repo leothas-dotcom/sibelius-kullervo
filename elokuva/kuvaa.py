@@ -44,6 +44,7 @@ for n, t0, t1, fn in O.otokset():
             continue
     try:
         t = time.time(); o = Otos(t0, t1, 24); fn(o)
+        o.s.cycles.use_auto_tile = False                          # 4K yhtenä laattana: laatoitus kirjoittaisi väliaikaisia tiedostoja C-levylle
         if LAHI: suurenna(o)
         for q_ in [x for x in os.environ.get("PIILO", "").split(",") if x]:             # vianhaku: kappaleet, joiden nimessä on tämä, piiloon
             for ob in o.s.objects:

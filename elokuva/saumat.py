@@ -4,6 +4,7 @@ import functools
 import heapq
 import json
 import math
+import os
 
 import bpy
 import numpy as np
@@ -212,7 +213,7 @@ class Reitti:
         he = np.asarray(HELMET if helmet is None else helmet)
         hs = matka(he)
         pit = 2.0 * (len(tie()) - 1)
-        vi = np.r_[np.arange(0, 900, .2), np.arange(900, pit - 150, 1.5), np.arange(pit - 150, pit, .2)]        # päissä kamera on lähellä: siellä viiva on tiheämpi
+        vi = np.r_[np.arange(0, 900, .2), np.arange(900, pit - 150, .5 if os.environ.get("TARKKA") == "1" else 1.5), np.arange(pit - 150, pit, .2)]        # päissä kamera on lähellä: siellä viiva on tiheämpi
         self.s = np.r_[vi, hs]
         self.t = np.r_[np.full(len(vi), -1e9), he]
         self.P = paikka(self.s) + self.dz

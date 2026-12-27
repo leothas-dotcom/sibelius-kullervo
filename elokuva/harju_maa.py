@@ -2,6 +2,7 @@
 Näyttämö: +y = harjutie kaakkoon (kohti harjun päätä), origo bussipysäkillä, tie z = 0, järven pinta z = Harju.JZ. Koneisto, ei kohtauksia: hetket annetaan funktioina ajasta.
 Maaston pohja: .venv/Scripts/python.exe elokuva/harju_maa.py (syntyy itsestään, jos se puuttuu)."""
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +15,8 @@ LATVAT = POHJA.with_name("latvat.npz")
 KESKI = [(-1650, 860), (-850, 567), (-650, 370), (-450, 210), (-250, 80), (-50, 40)]                # harjunauhan keskilinja aineistossa
 ASKEL = 2.5                                                                                         # lähikartan ruutu, m
 PENGER_O = (0.0, 2800.0)                                                                            # penkereen origo aineistossa: Puruveden aava selkä
+TARKKA = os.environ.get("TARKKA") == "1"                                                            # 4K-renderöinti; muuten kaikki ennallaan
+UV = "kuvakohta" if TARKKA else "uv"                                                                # "uv" on Cyclesin varaama nimi: se lukee nollaa, joten neulasten väleissä ei ollut reikiä eikä räntäviirulla pehmeää reunaa. 960-kuvat hyväksyttiin niin
 
 
 def pohja():
@@ -67,8 +70,42 @@ def pohja():
     print("origo", o.round(1), "suunta", su.round(3), "järvi", -z0, "tie x", tx[::20].round(0), "tie z", (tz - z0)[::20].round(1), "maata tien kohdalla y <", paa)
 
 
+HAVUT = POHJA.with_name("havut4k.png")
+
+
+def havukuva():
+    """4K-tilan männynoksa: valmiin kuvan neulaset olisivat 4K:ssa pisteen levyisiä ja kohinanpoisto sulattaisi ne sileäksi läikäksi. Sama oksa, sama koko ja peitto, mutta harvemmat ja paksummat neulaset."""
+    import cv2
+    from scipy.ndimage import distance_transform_edt
+    k = JUURI / "build/elokuva/pinnat/pine_tree_01/textures"
+    A = cv2.imread(str(k / "pine_tree_01_twig_alpha_1k.png"), cv2.IMREAD_UNCHANGED)[..., 2] / 65535.0
+    D, K, n0 = cv2.imread(str(k / "pine_tree_01_twig_diff_1k.png")), 2, 1024
+    B = cv2.resize(A.astype(np.float32), (n0 * K, n0 * K), interpolation=cv2.INTER_LINEAR)
+    tausta = cv2.morphologyEx((A < .4).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((41, 41), np.uint8)) > 0
+    for (y0, y1, x0, x1), juuri, karki, tyvi, n, pit, lev, kulma, si in (((0, 462, 0, 262), (140, 445), (130, 88), .28, 12, 126, 15, 46, 3), ((318, 545, 636, 1016), (676, 478), (905, 436), .12, 11, 114, 13, 44, 5)):
+        r, u8 = np.random.default_rng(si), np.zeros(B.shape, np.uint8)
+        j, e = np.array(juuri, float) * K, np.array(karki, float) * K
+        L = np.linalg.norm(e - j)
+        ax = (e - j) / L
+        cv2.line(u8, tuple(int(q) for q in j), tuple(int(q) for q in e), 255, 9 * K)
+        for i in range(n):
+            for puoli in (-1, 1):
+                u = tyvi + (1 - tyvi) * (i + r.uniform(-.25, .25) + .5) / n
+                c = puoli * math.radians(np.interp(u, [tyvi, .8, 1], [kulma, kulma * .8, kulma * .28]) + r.normal(0, 5))
+                d = np.array([ax[0] * math.cos(c) - ax[1] * math.sin(c), ax[0] * math.sin(c) + ax[1] * math.cos(c)])
+                l, nv, w, q = pit * K * np.interp(u, [tyvi, tyvi + .2, 1], [.7, 1, .75]) * r.uniform(.85, 1.1), np.array([-d[1], d[0]]), lev * K / 2, j + ax * L * u
+                cv2.fillPoly(u8, [np.array([q - nv * w * .7, q + d * l * .35 - nv * w, q + d * l, q + d * l * .35 + nv * w, q + nv * w * .7]).round().astype(np.int32)], 255, cv2.LINE_AA)
+        m = np.zeros((n0, n0), np.uint8)
+        m[y0:y1, x0:x1] = tausta[y0:y1, x0:x1]
+        m = cv2.resize(m, u8.shape[::-1], interpolation=cv2.INTER_NEAREST) > 0
+        B[m] = u8[m] / 255.0
+    j = distance_transform_edt(~((A > .6) & (D.max(2) > 12)), return_distances=False, return_indices=True)             # väri lähimmästä oikeasta neulasesta, myös niiden väliin
+    HAVUT.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(HAVUT), np.dstack([cv2.resize(D[j[0], j[1]], u8.shape[::-1], interpolation=cv2.INTER_LINEAR), (B * 255).clip(0, 255).astype(np.uint8)]))
+
+
 if __name__ == "__main__" and "bpy" not in sys.modules:
-    pohja()
+    havukuva() if "havut" in sys.argv else pohja()
     sys.exit()
 
 import bpy  # noqa: E402
@@ -456,8 +493,33 @@ def _kaukopuu(m, siemen):
             V.extend([[c[0] + a * w * r.uniform(.6, 1.3) * math.cos(b), c[1] + a * w * r.uniform(.6, 1.3) * math.sin(b), c[2] + h * (zz + r.uniform(-.12, .12))] for b in q])
         for j in range(2):
             F.extend([[k + j * n + i, k + j * n + (i + 1) % n, k + (j + 1) * n + (i + 1) % n, k + (j + 1) * n + i] for i in range(n)])
+    def tupsut(c, a, h, n, alas=0.0, pit=(.45, .85)):
+        """4K: lohkon pinnasta ulos sojottavat havutupsut. Ilman niitä läheisen kaukopuun reuna on kulmikas monitahokas."""
+        q, z = r.uniform(0, 6.283, n), r.uniform(-.95, .95, n)
+        su = np.column_stack([np.cos(q) * np.sqrt(1 - z ** 2), np.sin(q) * np.sqrt(1 - z ** 2), z])
+        d = su * [1, 1, .6] - [0, 0, alas]
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        p, L_ = np.asarray(c) + su * [a * .75, a * .75, h * .42], a * r.uniform(*pit, n)[:, None]
+        t = np.cross(d, r.normal(size=(n, 3)))
+        t *= .15 * L_ / np.linalg.norm(t, axis=1)[:, None]
+        k = len(V)
+        V.extend(np.stack([p - t, p + t, p + d * L_ + t * .12, p + d * L_ - t * .12], 1).reshape(-1, 3).tolist())
+        F.extend((k + np.arange(n * 4).reshape(-1, 4)).tolist())
     lohko((0, 0, .32), .012, .64, 4)
     manty = siemen % 3
+    if TARKKA:
+        for i in range(9 if manty else 24):
+            if manty:
+                z = .55 + .43 * i / 8
+                c, w = (r.normal(0, .045), r.normal(0, .045), z), .12 * (1.15 - abs(i - 3.2) / 6.5)
+                lohko(c, w * .72, .085)
+                tupsut(c, w, .12, 170)
+            else:
+                z = .10 + .87 * i / 23
+                w = .165 * (1 - z) ** .85 + .010
+                lohko((0, 0, z), w * .42, .05)
+                tupsut((0, 0, z), w * .80, .02, 60, alas=.32, pit=(.55, .95))
+        return Q.verkko("kaukopuu", V, F, m)
     for i in range(7):
         z = .55 + .43 * i / 6 if manty else .14 + .82 * i / 6
         w = (.13 * (1.15 - abs(i - 2.5) / 5)) if manty else .17 * (1.05 - i / 6.5)
@@ -495,7 +557,15 @@ def rannat(maa, alue=None, sade=6200, puut=3200, siemen=3):
         la = (x > q[0]) & (x < q[1]) & (y > q[2]) & (y < q[3]) | (np.abs(maa.sivu(x, y)) < 7) & (np.abs(x) < 316) & (y > -890) & (y < 900)
     ok = (s > 3) & ((s < 45) | (r.random(len(s)) < .30)) & (np.hypot(x, y) < puut) & ~la
     x, y, h, s = x[ok], y[ok], h[ok], s[ok]
-    RA.instanssit("Kaukopuut", np.column_stack([x, y, h * S_(s, 0, 30) + maa.JZ - .3]), np.clip(r.normal(15, 3.6, len(x)), 7, 23), r.uniform(0, 6.28, len(x)), [_kaukopuu(m, q) for q in range(6)], .03)
+    pit = np.clip(r.normal(15, 3.6, len(x)), 7, 23)
+    if TARKKA and getattr(istuta, "mallit", None):                                             # 4K: metsän jatkeena lähellä kasvavat puut ovat samoja petäjiä kuin kuvan alueella
+        q = alue or (-60, 60, -130, 260)
+        la = np.hypot(np.maximum(np.maximum(q[0] - x, x - q[1]), 0), np.maximum(np.maximum(q[2] - y, y - q[3]), 0)) < 150
+        if la.any():
+            RA.instanssit("Lahipetajat", np.column_stack([x, y, h * S_(s, 0, 30) + maa.JZ - .3])[la], np.clip(pit[la] / 17.5, .70, 1.14), r.uniform(0, 6.28, int(la.sum())), [q_.copy() for q_ in istuta.mallit], .016)
+            print("lähipetäjiä", int(la.sum()))
+        x, y, h, s, pit, istuta.mallit = x[~la], y[~la], h[~la], s[~la], pit[~la], None
+    RA.instanssit("Kaukopuut", np.column_stack([x, y, h * S_(s, 0, 30) + maa.JZ - .3]), pit, r.uniform(0, 6.28, len(x)), [_kaukopuu(m, q) for q in range(6)], .03)
     return len(x)
 
 
@@ -537,16 +607,21 @@ def m_kaarna():
 def m_neulaset():
     m, s, ul = uusi("Mannynneula")
     d = Q.PIN / "pine_tree_01" / "textures"
-    uv = s.attr("uv")
+    uv = s.attr(UV)
     k = s.n("ShaderNodeTexImage", {"Vector": uv}, "Color")
     k.node.image = bpy.data.images.load(str(d / "pine_tree_01_twig_diff_1k.png"), check_existing=True)
     a = s.n("ShaderNodeTexImage", {"Vector": uv}, "Color")
     a.node.image = bpy.data.images.load(str(d / "pine_tree_01_twig_alpha_1k.png"), check_existing=True)
     a.node.image.colorspace_settings.name = "Non-Color"
+    if TARKKA:
+        if not HAVUT.exists():
+            subprocess.run([str(JUURI / ".venv/Scripts/python.exe"), str(Path(__file__).resolve()), "havut"], check=True)
+        k.node.image = bpy.data.images.load(str(HAVUT), check_existing=True)
+        k.node.image.alpha_mode = "CHANNEL_PACKED"
     v = s.v("MULTIPLY", k, (.50, .66, .50))
     b = s.n("ShaderNodeMixShader", {0: .28, 1: s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .5, "Specular IOR Level": .35}), 2: s.n("ShaderNodeBsdfTranslucent", {"Color": v})})
     cd = s.n("ShaderNodeCameraData", ulos="View Distance")
-    al = s.m("GREATER_THAN", s.n("ShaderNodeSeparateColor", {"Color": a}, "Red"), .4)
+    al = s.m("GREATER_THAN", k.node.outputs["Alpha"] if TARKKA else s.n("ShaderNodeSeparateColor", {"Color": a}, "Red"), .4)
     mx = s.n("ShaderNodeMixShader", {0: al, 1: s.n("ShaderNodeBsdfTransparent"), 2: b})
     ME.usva(s, ul, b)
     for l in list(ul.inputs[0].links):                                                                       # usva vain neulasiin, ei niiden väleihin
@@ -658,7 +733,7 @@ def mantymallit(harva=1):
             raja = alku * H_ + 1.3 * np.sin(kul * 2 + si) + .9 * np.sin(kul * 5 + si * 2)
             F = F[(z[F].mean(1) > raja) & (np.arange(len(F)) % harva == 0 if k and harva > 1 else True)]
             u, inv = np.unique(F, return_inverse=True)
-            at = dict(uv=np.column_stack([U[u], 0 * U[u, 0]])) if k else dict(vako=np.full(len(u), .25), puna=np.full(len(u), .75), laatta=np.zeros(len(u)))
+            at = {UV: np.column_stack([U[u], 0 * U[u, 0]])} if k else dict(vako=np.full(len(u), .25), puna=np.full(len(u), .75), laatta=np.zeros(len(u)))
             ulos.append(Q.verkko(f"petaja_{'neulaset' if k else 'oksat'}{si}", W[u], inv.reshape(-1, 3), mn if k else mk, at, silea=not k))
         # kuivat oksantyngät rungossa latvan alla
         for w in range(9):
@@ -708,7 +783,8 @@ def mannyt(maa, alue=(-60, 60, -130, 190), tiheys=.030, siemen=4, vapaa=2.8, kie
 def istuta(P, harva=1, siemen=7):
     """Petäjät paikoilleen instansseina."""
     r = np.random.default_rng(siemen)
-    return RA.instanssit("Petajat", P[:, :3], P[:, 3], r.uniform(0, 6.28, len(P)), mantymallit(harva), .016)
+    istuta.mallit = mantymallit(harva)
+    return RA.instanssit("Petajat", P[:, :3], P[:, 3], r.uniform(0, 6.28, len(P)), istuta.mallit, .016)
 
 
 # ---------- maan pienet: varvut, neulaset, kävyt ----------
@@ -902,13 +978,15 @@ class Ranta:
         self.p0, self.f, self.nro = r.uniform(-1, 1, (n, 3)) * self.ala, r.uniform(0, 6.28, (n, 2)), r.permutation(n) / n
         self.k, self.v = koko * r.lognormal(0, .35, n), np.column_stack([tuuli[0] * r.uniform(.8, 1.2, n), tuuli[1] * r.uniform(.8, 1.2, n), -putoa * r.uniform(.8, 1.25, n)])
         m, s, ul = uusi("Ranta")
-        c = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("uv")})
+        c = s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr(UV)})
         reu = s.m("MULTIPLY", s.ala(s.m("ABSOLUTE", c.outputs[0]), .25, 1, 1, 0), s.ala(s.m("ABSOLUTE", c.outputs[1]), .35, 1, 1, 0))
+        if TARKKA:                                                                     # 4K: suorakaiteen kulmat näkyisivät valossa lautana, joten viirulla on pyöreät päät
+            reu = s.ala(s.m("ADD", s.m("POWER", s.m("ABSOLUTE", c.outputs[0]), 2), s.m("POWER", s.m("ABSOLUTE", c.outputs[1]), 3)), .12, 1, 1, 0)
         w = s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeMixShader", {0: .6, 1: s.n("ShaderNodeBsdfDiffuse", {"Color": (.75, .79, .85)}), 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.80, .84, .90)})}), 1: s.n("ShaderNodeEmission", {"Color": (.6, .7, 1.0), "Strength": oma})})
         s.t.links.new(s.n("ShaderNodeMixShader", {0: s.m("MULTIPLY", reu, .62), 1: s.n("ShaderNodeBsdfTransparent"), 2: w}).outputs[0], ul.inputs[0])
         F = np.array([[0, 1, 3, 2], [2, 3, 5, 4]])[None] + np.arange(n)[:, None, None] * 6
         uv = np.tile([[-1, -1, 0], [1, -1, 0], [-1, 0, 0], [1, 0, 0], [-1, 1, 0], [1, 1, 0]], (n, 1))
-        self.ob = Q.verkko("ranta", np.zeros((n * 6, 3)), F.reshape(-1, 4), m, dict(uv=uv))
+        self.ob = Q.verkko("ranta", np.zeros((n * 6, 3)), F.reshape(-1, 4), m, {UV: uv})
         self.ob.visible_shadow = self.ob.visible_diffuse = False
         o.joka(self.paivita)
 

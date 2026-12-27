@@ -3,6 +3,7 @@ Valo on jousen veto: fraasin kaari (annotations/fraasi_<levytys>.json) kasvaa ja
 Polkaisu synnyttää railon, joka piirtyy ja lämpenee valon sisään ilman välähdystä. Vain isoin orkesterin isku (annotations/iskut_<levytys>.json) kohottaa koko jään valoa, pehmeästi. Torvi on kultaa, vasket syventävät iltaruskon. Sama kieli kuin pilvi/README.md.
 Kerros on valokerros.py:n mittatieto (peitto, matka, tuoreus), joten valo jää hänen ja puiden taakse. Säätö ei vaadi uutta renderöintiä."""
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -65,8 +66,9 @@ class Soitto:
 
 
 def hehku(L):
-    """Valon leviäminen linssissä: kolme sädettä."""
-    p = cv2.resize(L, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+    """Valon leviäminen linssissä: kolme sädettä, suhteessa kuvaan samat kaikissa ko'oissa (hyväksytty ilme on 960 pisteen kuvasta)."""
+    k = max(1.0, L.shape[1] / 960)
+    p = cv2.resize(L, None, fx=.25 / k, fy=.25 / k, interpolation=cv2.INTER_AREA)
     q = .55 * cv2.GaussianBlur(p, (0, 0), 1.2) + .32 * cv2.GaussianBlur(p, (0, 0), 4) + .22 * cv2.GaussianBlur(p, (0, 0), 12)
     return cv2.resize(q, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR)
 
@@ -102,12 +104,14 @@ def soi(im, ker, t, S, nimi):
     else:
         tausta = 1.0
     if ker is not None:
+        if ker.shape[:2] != (h, w):                                                                            # kerros saa olla pienempi kuin kuva: railojen valo on pehmeä
+            ker = cv2.resize(ker, (w, h), interpolation=cv2.INTER_LINEAR)
         R, G, B = (ker[..., i].astype(np.float32) / 65535 for i in (2, 1, 0))
         if nimi in SUMEA:                                                                                      # epätarkassa taustassa kerros on rakeinen: tasoitetaan samaan sumeuteen
             R, G, B = (cv2.GaussianBlur(q, (0, 0), SUMEA[nimi] * w / 1920) for q in (R, G, B))
         ika = np.where(R > .004, -np.log(np.clip(B / np.maximum(R, .004), 1e-4, 1)) / .8, 9)                    # sekunteja railon synnystä
         if nimi != "a06":
-            x = x * (1 - .85 * np.clip(cv2.GaussianBlur(R, (0, 0), 1.0) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku pois, musiikki tilalle
+            x = x * (1 - .85 * np.clip(cv2.GaussianBlur(R, (0, 0), max(1.0, w / 960)) * 1.3, 0, 1))[..., None]                # railon oma tasainen hehku pois, musiikki tilalle
         synty = 1 - np.exp(-ika / .25)                                                                          # polkaisun railo piirtyy ensin tummana ja lämpenee sitten
         uusi = 1.3 * synty * np.exp(-ika / 1.2)
         P, Q = (cv2.GaussianBlur(q, (0, 0), 2.5 * w / 1920) for q in (R, G))
@@ -166,6 +170,6 @@ if __name__ == "__main__":
         puuttuu = [q[1] for q in T if q[4] == n and n not in ("a00", "a01") and not Path(q[1]).exists()]
         if puuttuu:
             print("KERROS PUUTTUU", n, len(puuttuu))
-    with ProcessPoolExecutor(10) as p:
+    with ProcessPoolExecutor(int(os.environ.get("TYOT", 10))) as p:                                                 # 4K: TYOT=4, muuten keskusmuisti loppuu
         list(p.map(_yksi, T, chunksize=4))
     print("valmis", len(T), "ruutua ->", U)

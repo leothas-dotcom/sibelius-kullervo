@@ -1,6 +1,7 @@
 """Tunturi, 1:06-3:11: kartta vie pohjoiseen, sitten Saana, porotokka ja tuisku. Origo Tsahkaljärven jäällä Saanan edessä; +y osoittaa Saanalle (luoteeseen), +x koilliseen, z = 0 on jään pinta.
 Maasto: Maanmittauslaitos, korkeusmalli 10 m (CC BY 4.0). Poro: best3deu (CC BY 4.0)."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -29,6 +30,9 @@ def _korkeusmalli():
     if not f.exists():
         raise FileNotFoundError("aja ensin: .venv/Scripts/python.exe elokuva/maasto.py lappi")
     return np.load(f)
+
+
+TARKKA = os.environ.get("TARKKA") == "1"                                                    # 4K-renderointi: hienommat karvat; muuten kaikki ennallaan
 
 
 class Maa:
@@ -274,13 +278,21 @@ class Tokka:
             u = r.random((karvaa, 2))
             u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u)
             q["kar"] = (f, np.column_stack([1 - u.sum(1), u]), r.normal(0, .25, (karvaa, 3)), r.uniform(.6, 1.15, karvaa))
+            savyt, ohut = r.uniform(.75, 1.2, (karvaa, 1)), 1.0
+            if TARKKA:                                                                       # 4K: 1,6 mm:n karvat näkyisivät yksittäisinä piikkeinä, joten niitä on kahdeksan kertaa enemmän ja ne ovat kolmasosan paksuisia; oma arvonta, jotta muu lauma pysyy samana
+                rt, karvaa, ohut = np.random.default_rng(4000 + n), 8 * karvaa, .34
+                f = tri[rt.choice(len(tri), karvaa, p=A / A.sum())]
+                u = rt.random((karvaa, 2))
+                u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u)
+                q["kar"] = (f, np.column_stack([1 - u.sum(1), u]), rt.normal(0, .25, (karvaa, 3)), rt.uniform(.6, 1.15, karvaa))
+                savyt = rt.uniform(.75, 1.2, (karvaa, 1))
             cu = bpy.data.hair_curves.new(f"turkki{n}")
             cu.add_curves([4] * karvaa)
             ko = bpy.data.objects.new(f"turkki{n}", cu)
             bpy.context.scene.collection.objects.link(ko)
             cu.materials.append(self.mk)
-            cu.attributes.new("radius", "FLOAT", "POINT").data.foreach_set("value", np.tile(np.array([.0016, .0014, .0010, .0002], np.float32), karvaa))
-            cv = (c[f] * q["kar"][1][..., None]).sum(1) * r.uniform(.75, 1.2, (karvaa, 1))
+            cu.attributes.new("radius", "FLOAT", "POINT").data.foreach_set("value", np.tile(np.array([.0016, .0014, .0010, .0002], np.float32) * np.float32(ohut), karvaa))
+            cv = (c[f] * q["kar"][1][..., None]).sum(1) * savyt
             cu.attributes.new("vari", "FLOAT_COLOR", "CURVE").data.foreach_set("color", np.column_stack([cv, np.ones(karvaa)]).astype(np.float32).ravel())
             q["turkki"] = ko
             self._karvat(q, v)

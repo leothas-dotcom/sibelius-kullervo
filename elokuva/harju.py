@@ -1,5 +1,6 @@
 """Aalto 3, 3:30-7:18, Punkaharju kevättalvella: pysäkki ja pöllö, yömetsä ja bussi, harjutie, vastatuuli penkereellä, aurinko. Maisema harju_maa.py, pysäkki ja bussi pysakki.py, pöllö pollo.py, myrskyn verhot tuisku.py."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -1508,7 +1509,7 @@ class Tienjaa:
     def __init__(self, o, maa, kohta, hetket, koko=2.6, siemen=3):
         x, y = kohta
         a = koko / 2
-        hk = PY.Q.Halkeamat(x - a, x + a, y - a, y + a, hetket[0] - .1, hetket[-1] + 1.0, .0012, siemen)
+        hk = PY.Q.Halkeamat(x - a, x + a, y - a, y + a, hetket[0] - .1, hetket[-1] + 1.0, .0007 if os.environ.get("TARKKA") == "1" else .0012, siemen)
         for j, t in enumerate(hetket):
             u = (j + 1) / len(hetket)
             hk.isku(x + .012 * math.sin(5 * j), y + .012 * math.cos(3 * j), t, 3 + j % 2, .10 + .52 * u ** 1.3, .0035 + .0045 * u, 7.0, haaroja=.22, askel=.55, rengas=1 if j else 0)
@@ -1671,6 +1672,7 @@ class Lampi:
     """Sulavesi tien pinnassa: jokainen pisara tekee renkaan juuri osumahetkellään. pisarat [(hetki, x, y, voima)]."""
     def __init__(self, o, keski, koko, pisarat, tark=.006, syv=.0016):
         self.o, self.D, self.s = o, np.asarray(pisarat, float), syv
+        tark = tark * .45 if os.environ.get("TARKKA") == "1" else tark                          # 4K: renkaan aalto on 4 cm, ja harva verkko näkyisi heijastuksessa kulmina
         nx, ny = int(koko[0] / tark), int(koko[1] / tark)
         self.X, self.Y = np.meshgrid(np.linspace(-koko[0] / 2, koko[0] / 2, nx) + keski[0], np.linspace(-koko[1] / 2, koko[1] / 2, ny) + keski[1], indexing="ij")
         i = np.arange(nx * ny).reshape(nx, ny)
@@ -1914,18 +1916,16 @@ def y22(o):
 
 
 def bussin_tulo():
-    """Seuraava bussi samana ajona kolmessa otoksessa: kaukana kahden painon kohdalla, jarruttaa ja on pysähtynyt juuri ennen kuin paisutus alkaa. -> rata(t): keskikohta (x, y, suunta)"""
-    ta, tb = T("puupuhaltimet_painot"), T("vaara_alku_paisuu") - .15
-    ja, v = .58 * (tb - ta), 0.0                                                              # jarrutusmatka-aika
+    """Seuraava bussi samana ajona kolmessa otoksessa: kaksi valoa kaukana kahden painon kohdalla, tasainen ajo väärän alun ajan, jarrutus koko paisutuksen mitalta, ja se on pysähtynyt juuri ennen kertausta. -> rata(t): keskikohta (x, y, suunta)"""
+    ta, tb = T("puupuhaltimet_painot"), T("T_kertaus") - .35
+    ja, v = 7.6, 16.7                                                                      # 60 km/h ja tavallinen pysäkkijarrutus: massalla on hitaus
     y1 = OVELLE + 4.55
-    v = 132.0 / ((tb - ta) - ja / 2)
 
     def r(t):
         if t < tb - ja:
             s = v * (tb - ja - t) + v * ja / 2
         else:
-            u = np.clip((tb - t) / ja, 0, 1)
-            s = v * ja / 2 * u ** 2 * (1 + .0 * u)
+            s = v * ja / 2 * np.clip((tb - t) / ja, 0, 1) ** 2
         return -1.4, y1 + float(s), -PI / 2
     return r
 
@@ -1949,68 +1949,55 @@ def y22b(o):
 
 
 def v01(o):
-    """Väärä alku: tiellä kaksi valoa, jotka keinuvat teeman mukana. Bussi jarruttaa keltaisen kilven kohdalle, ja hänen katseensa seuraa sitä."""
+    """Väärä alku: hänen kasvonsa läheltä. Edellinen bussi ajoi hänen ohitseen (y07), joten hän laskee katseensa: ei tuokaan pysähdy. Kun teema jää keinumaan, kahden valon keinunta osuu hänen poskelleen; hän nostaa silmänsä, sitten päänsä, vetää henkeä, ja epäily vaihtuu toivoksi."""
     k1, k2 = T("vaara_alku_keinuu"), T("vaara_alku_paisuu")
+    maa, v, m = aamulla(o, lahi=(-6.5, 5, -6, 10), tuuli=.02)
+    o.valotus += .12
+    penkereen_pysakki(o, maa)
+    h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
+    e = seisoo(o, h, maa, PI - .12, PYSAKILLA, a=2.0, nop=.25, rauha=.8)
+    tie, alas = keho((-3.67, 6.40, 1.62)), keho((-2.75, 5.9, .55))                            # suunta valoihin tien päässä ja märkä tie hänen edessään; molemmat kolmen metrin päässä, jotta pää kääntyy tasaisesti eikä putoa
+    si = S_(o.t, o.t0 + .7, o.t0 + 1.2) * (1 - S_(o.t, k1 + .10, k1 + .50))                       # silmät laskeutuvat ja nousevat ennen päätä
+    pa = S_(o.t, o.t0 + .9, o.t0 + 2.0) * (1 - S_(o.t, k1 + .30, k1 + 1.30))
+    e.katso(tie * (1 - pa)[:, None] + alas * pa[:, None], .85)
+    e.katse(tie * (1 - si)[:, None] + alas * si[:, None], .95)
+    hen = S_(o.t, k1 + 1.0, k1 + 1.9) * (1 - .5 * S_(o.t, k2 - .5, k2 + .3))                     # hän vetää henkeä, kun valot yhä tulevat
+    e.kaanna({"clavicle.L": 1, "clavicle.R": 1, "spine02": -.5}, M.kierto_akselista(np.einsum("nij,j->ni", e.G["spine05"], np.array([1.0, 0, 0])), -math.radians(2.6) * hen))
+    tukka_tuulessa(o, h, (.5, -1.0), lambda q: .14 + .20 * float(S_(q, k1 + .5, k2)))
+    DE.nayttele(o, h, e, .3)
+    PY.Otsalamppu(o, h, sytytys=0.0, kireys=78)
+    HU.Huuru(o, h, vali=2.8, voima=1.0)
+    al, x = (lambda t: float(S_(t, o.t0 + .8, o.t0 + 1.8) * (1 - S_(t, k1 + .1, k1 + .9)))), (lambda t: float(S_(t, k1 + .5, k2 - .7)))
+    h.ilmeile(o.ruudut, o.t, lambda t: {"vakava": .45 * (1 - x(t)), "suru": .38 * al(t), "tarkkana": .55 * float(S_(t, k1 + .1, k1 + .6)) * (1 - .4 * x(t)), "toivo": 1.0 * x(t), "hellyys": .30 * x(t)}, raapays=False)
+    aamuvalo(o, h, 230, 60)
+    pu = [q for q in TU.puolet(2) if k1 - 1.5 < q < k2 + 1.5]                               # valot keinuvat teeman mukana: joka toinen puolinuotti kirkas, joka toinen himmeä
+    kei = lambda t: .5 + .5 * math.cos(PI * float(np.interp(t, pu, np.arange(len(pu)) - next(i for i, q in enumerate(pu) if q > k1 - .2)))) * float(S_(t, k1 - .5, k1 + .2))
+    va = DE.seuraa(o, h, (1.5, 6.0, 1.45), (0, 0, 1.6), 0, .6, (.88, .94, 1.0), "Bussin valot")
+    AL.vain(o, (va,), h.osat)
+    o.joka(lambda t, i: setattr(va.data, "energy", (140 + 760 * float(S_(t, k1 - .4, o.t1 - .4))) * (.18 + .82 * kei(t))))
+    k = o.sile(h.P["head"], 1.4)
+    c = k[len(k) // 2] * [1, 1, 0] + [0, 0, 1.675]
+    kp = c + np.array([1.12, 1.72, -.07])
+    o.kamera(lambda t, i: (kp + np.array([-.14, -.21, 0]) * float(S_(t, o.t0 - 1.0, o.t1 + 1.0)), c + np.array([.05, -.02, 0]), 48), 2.8, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.3)
+
+
+def v01b(o):
+    """Paisutus: bussi tulee. Se kasvaa tien päästä kuvan kokoiseksi samassa mitassa kuin musiikki, jarruttaa keltaisen kilven kohdalle ja on pysähtynyt juuri ennen kertausta; hänen katseensa seuraa sitä.
+    Kyytiin nousemista ei näytetä (Niko 27.12.2026: "ei sen tarvitse nousta sinne bussiin (...) kyllä me uskotaan, että se nousee sinne bussin kyytiin"): kertauksessa bussi jo ajaa."""
     maa, v, m = aamulla(o, lahi=(-6.5, 6.5, -8, 14), tuuli=.03)
     penkereen_pysakki(o, maa, (-2.75, -5.2))
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     ra = bussin_tulo()
     e = seisoo(o, h, maa, PI - .55, PYSAKILLA, a=1.0, nop=.25, rauha=.8)                        # hän seisoo puoliksi tielle päin ja seuraa bussia katseella ja päällä; ei astele paikallaan
     e.katso(np.array([keho((-1.4, max(ra(t)[1] - 6, OVELLE), 1.9)) for t in np.r_[o.t, o.t[-1]]])[: e.n], .8)
-    tukka_tuulessa(o, h, (.5, -1.0), lambda q: .10 + .5 * math.exp(-((q - k2 + .4) / .7) ** 2))
+    tukka_tuulessa(o, h, (.5, -1.0), lambda q: .10 + .5 * math.exp(-((q - o.t1 + 1.1) / .7) ** 2))      # bussin tuoma ilma
     DE.nayttele(o, h, e, .3, kangas=False)
     PY.Otsalamppu(o, h, sytytys=0.0)
     HU.Huuru(o, h, vali=2.6, voima=1.2)
-    pu = [q for q in TU.puolet(2) if k1 - .2 < q < k2 + 1]                                # ajovalot keinuvat puolinuoteilla; kilpi pysyy, joten se on bussi alusta asti
-    kei = lambda t: 1.0 - .75 * max([math.exp(-((t - q) / .26) ** 2) for q in pu[1::2]] or [0.0]) * float(S_(t, k1, k1 + .3) * (1 - S_(t, k2 - .8, k2)))
-    PY.Bussi(o, ra, maa=maa, kaukaa=lambda t: float(S_(ra(t)[1], 16, 60)), keinu=kei, poly=.25)
+    PY.Bussi(o, ra, maa=maa, kaukaa=lambda t: float(S_(ra(t)[1], 16, 60)), poly=.25)
     aamuvalo(o, h, 380, 60)
     u = lambda t: float(S_(t, o.t0, o.t1))
     o.kamera(lambda t, i: (np.array([-2.75 - .1 * u(t), -5.2 + .6 * u(t), 1.58]), np.array([-2.35, 14, 1.95]), 30), None, keinu=.35)
-
-
-def v01b(o):
-    """Paisutus: ovi aukeaa keltaisen kilven vieressä, sisältä tuleva valo osuu häneen, ja hän nousee kyytiin. Ovi sulkeutuu juuri ennen kertausta."""
-    te = o.t1
-    q = (o.t1 - o.t0) / 6.4                                                                 # eleet paisutuksen mitassa
-    t = lambda s: o.t0 + s * q
-    maa, v, m = aamulla(o, lahi=(-7, 6.5, -5, 12), tuuli=.03)
-    penkereen_pysakki(o, maa, (-7.4, .1))
-    ovi = lambda x: float(S_(x, t(.35), t(1.5)) * (1 - S_(x, te - 1.0 * q, te - .1 * q)))
-    ra = lambda x: (-1.4, OVELLE + 4.55, -PI / 2)
-    h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    x0, y0 = PYSAKILLA
-    b = [t(q_) for q_ in (1.75, 2.35, 3.0, 3.6, 4.15, 4.7, 5.25, 5.8, 6.35)]
-    as_ = [(x, y0 + .03, PI / 2) for x in (x0 + .44, -2.92, -2.42, -1.98)] + [(-1.60, y0 + .14, PI / 2 + .55), (-1.42, y0 + .50, PI - .25), (-1.40, y0 + .98, PI), (-1.40, y0 + 1.48, PI), (-1.40, y0 + 1.98, PI)]      # käytävää taakse, istuimille
-    lattia = BussinLattia(maa)
-    e = AS.Askellus(o, h, lattia, AS.askeleet((x0, y0), PI / 2 + .12, as_, b, "R"), a=1.0, rauha=.8, kumara=.08)
-    ka = keho((-1.4, y0 + .3, 1.55))
-    e.katso(ka, .6 * (1 - S_(o.t, t(2.2), t(3.0))))
-    e.kadet_irti()
-    DE.nayttele(o, h, e, .25)
-    PY.Otsalamppu(o, h, sytytys=0.0)
-    HU.Huuru(o, h, vali=2.6, voima=.3)
-    PY.Bussi(o, ra, maa=maa, poly=0, ovi=ovi)
-    aamuvalo(o, h, 380, 70)
-    ov = N.valo(o.s, (-2.45, OVELLE + .1, 2.46), (-3.5, OVELLE, .6), 0, .7, (.92, .96, 1.0), "Oven valo")
-    ov.visible_glossy = False
-    o.joka(lambda x, i: setattr(ov.data, "energy", 55 * ovi(x)))
-    for p_, k_, w_ in (((-2.30, OVELLE - .75, 2.42), (-1.5, OVELLE + .3, 1.2), 20), ((-1.95, OVELLE + 1.0, 2.50), (-1.4, OVELLE + 1.6, 1.0), 16)):      # sisävalo oven yltä ja käytävältä: koko pää ja lattia näkyvät vielä sisälläkin
-        va = N.valo(o.s, p_, k_, w_, .8, (.90, .95, 1.0), "Eteisen valo")
-        va.visible_glossy = False
-    u = lambda x: float(S_(x, o.t0, o.t1))
-    o.kamera(lambda x, i: (np.array([-7.4 + .5 * u(x), .1 + .3 * u(x), 1.55]), np.array([-2.75, 3.15, 1.66]), 27), 6.3, lambda x, i: np.array([-3.0, 3.5, 1.4]), keinu=.3)
-
-
-class BussinLattia:
-    """Maa, jolla hän astuu bussiin: tie, ja oven kohdalta bussin lattia."""
-    def __init__(self, maa, x=-2.66, z=.352):
-        self.maa, self.x, self.z = maa, x, z
-
-    def __call__(self, x, y):
-        x = np.asarray(x, float)
-        tie = np.max([np.asarray(self.maa(x + d, y), float) for d in (-.13, 0, .13)], 0)                 # pientareen rinteessä kenkä on korkeimman kohdan varassa eikä uppoa siihen
-        return np.where(x > self.x, self.z, tie)
 
 
 def _ennen():

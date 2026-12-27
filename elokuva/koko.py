@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import sys
+import threading
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -15,12 +17,16 @@ import numpy as np
 import levytys as LV
 
 sys.stdout.reconfigure(encoding="utf-8")
-E, W, H, FPS = Path("build/elokuva"), 1920, 960, 24                                       # koko elokuva samassa 2:1-kuvassa
+W = int(os.environ.get("LEVEYS", 1920))                                                    # LEVEYS=3840 KANSIO=4k: YouTube-versio 4K-ruuduista
+E, H, FPS = Path("build/elokuva"), W // 2, 24                                               # koko elokuva samassa 2:1-kuvassa
 # aikajana: jaksot järjestyksessä; jokaisella kansiot parhaasta huonoimpaan
 JAKSOT = [("alku", ["alku7_filmi", "alku6_filmi"]), ("metsa", ["metsa3_filmi", "metsa2_filmi", "aalto2_filmi", "metsa2_luonnos_filmi", "aalto2b_filmi"]), ("harju", ["harju_filmi", "harju_luonnos_filmi"]),
           ("paluu", ["paluu_filmi", "paluu_luonnos_filmi"]), ("koti", ["koti_filmi", "koti_luonnos_filmi"])]
 if LV.LEV != "kullervo1":                                                                      # uusi levytys: omat kansiot, vanhan elokuvan ruutuihin ei kosketa
     JAKSOT = [(j, [f"{LV.LEV}_{j}_filmi", f"{LV.LEV}_{j}_luonnos_filmi"]) for j, _ in JAKSOT]
+KEHITA = os.environ.get("KEHITA") == "1"                                                       # filmikehitys vasta kokoamisessa: 4K:n kehitetyt välikuvat veisivät levyltä 45 Gt
+if os.environ.get("KANSIO"):                                                                # vain tämän kierroksen ruudut, ei hiljaisia varakuvia pienemmästä koosta
+    JAKSOT = [(j, [f"{LV.LEV}_{j}_{os.environ['KANSIO']}" + ("_filmi" if not KEHITA else "_soi" if j == "alku" else "")]) for j, _ in JAKSOT]
 if os.environ.get("KARKEA"):                                                                # KARKEA=k2: vain tämän karkean kierroksen ruudut (alun valmiit otokset sellaisinaan)
     JAKSOT = [(j, [f"{q}_{j}_filmi" for q in os.environ["KARKEA"].split(",")] + (["alku6_filmi"] if j == "alku" else [])) for j, _ in JAKSOT]      # KARKEA=k3,k2: uusin kierros ensin, puuttuvat edellisestä
 KARKEA = {f"{q}_{j}_filmi" for q in os.environ.get("KARKEA", "k2").split(",") for j in ("alku", "metsa", "harju", "paluu", "koti")} | {"aalto2b_filmi", "metsa2_luonnos_filmi", "harju_luonnos_filmi", "paluu_luonnos_filmi", "koti_luonnos_filmi"}
@@ -83,9 +89,21 @@ def valitse(n, i, m, ka):
     return [(R[e], 1.0)], "vajaa"
 
 
+def _kehita(x, f, vuoro=threading.Lock()):
+    """Ruutu filmikehityksen läpi samoilla sävyillä kuin filmi.py; yksi kerrallaan, jotta näytönohjaimen muisti riittää."""
+    import torch
+    import filmi
+    with vuoro:
+        y = torch.from_numpy(x[..., ::-1].copy()).to(filmi.L).permute(2, 0, 1)[None].float() / 255
+        y = filmi.kehita(y, filmi.ilmeet(f.parent.name, 0), [zlib.crc32(f"{f.parent.name}{f.stem}".encode()) % 2 ** 31])[0]
+        return (y.permute(1, 2, 0) * 255 + .5).to(torch.uint8).cpu().numpy()[..., ::-1]
+
+
 @lru_cache(64)
 def lue(f):
     x = cv2.imread(str(f))
+    if KEHITA:
+        x = _kehita(x, f)
     h, w = x.shape[:2]
     if h > w // 2:                                                           # 16:9 (alku ja kooda) rajataan samaan kuvasuhteeseen kuin muu elokuva
         x = x[(h - w // 2) // 2:(h + w // 2) // 2]

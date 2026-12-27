@@ -1,5 +1,6 @@
 """Kullervo aikuisena ja lapsena: keho, iho, vaatteet, hiukset, ja liikkeen (liike.Esitys) kirjoitus luustoon."""
 import math
+import os
 from pathlib import Path
 
 import bpy
@@ -13,6 +14,8 @@ from solmut import uusi
 
 VAATE = K.JUURI / "build" / "elokuva" / "vaate"
 SYS = VAATE / "makehuman_system_assets_cc0"
+TARKKA = os.environ.get("TARKKA") == "1"                                                            # 4K-renderöinti; muuten kaikki ennallaan
+SUORTUVIA, SUORTUVAN_SADE = .10, .00021                                                              # 4K: kuinka moni hius on näkyvä suortuva, ja sen säde metreinä kameran etäisyyden metriä kohti
 C = N.C
 TASOT = [(.0, 9.0, .9, 0), (.34, 2.9, .50, .26), (.68, 1.95, .42, .42), (.92, 1.40, .36, .58)]   # (roikunta, ominaistaajuus Hz, vaimennus, enimmäiskulma rad) hiuksen juuresta latvaan
 SEKTORIT = 6                                                                          # tukka heiluu kuutena lohkona pään ympäri, kukin hieman omaan tahtiinsa
@@ -292,10 +295,13 @@ def m_hius():
     """Keltainen, vähän takkuinen tukka. Säätö: marka."""
     m, s, ulos = uusi("Hius")
     sav, ma = s.attr("sav", "Fac"), s.arvo("marka", 0)
-    kau = s.ala(s.n("ShaderNodeCameraData", ulos="View Distance"), 1.2, 5.0)                 # kaukaa yksittäinen hius on kymmenesosa pikselistä: sen oma sävy ja kiilto häipyvät tukan pintaan, muuten ne välkkyvät
+    kau = s.ala(s.n("ShaderNodeCameraData", ulos="View Distance"), *((4.8, 20.0) if TARKKA else (1.2, 5.0)))                 # kaukaa yksittäinen hius on kymmenesosa pikselistä: sen oma sävy ja kiilto häipyvät tukan pintaan, muuten ne välkkyvät
     sav = s.m("ADD", s.m("MULTIPLY", sav, s.m("SUBTRACT", 1.0, s.m("MULTIPLY", kau, .15))), s.m("MULTIPLY", kau, .075))
     v = s.vari(sav, (.47, .385, .240), (.93, .830, .610))      # vaalea blondi: lämmin valo teki kullankeltaisesta punertavan (Niko 27.12.)
     v = s.vari(s.ala(s.attr("kohta", "Fac"), .0, .55), s.v("MULTIPLY", v, (.56, .52, .47)), v)      # juuri on tummempi: tukka saa syvyyttä
+    if TARKKA:                                                                              # 4K: yksittäinen hius on silti alle pisteen levyinen ja tasoittuisi villaksi; tukka näyttää tukalta, kun suortuvat (2-6 mm) erottuvat toisistaan. Keskiarvo ei muutu. Lähikuvassa hiukset riittävät
+        ki = s.m("MULTIPLY", s.m("SUBTRACT", s.attr("kimppu", "Fac"), .5), s.m("MULTIPLY", s.ala(s.n("ShaderNodeCameraData", ulos="View Distance"), .7, 2.0), s.m("ADD", .60, s.m("MULTIPLY", s.attr("paksu", "Fac"), s.arvo("suortuva", .70)))))
+        v = s.v("MINIMUM", s.v("SCALE", v, sk=s.m("ADD", 1.0, ki)), (.97, .93, .84))
     v = s.vari(ma, v, s.v("MULTIPLY", v, (.45, .42, .40)))
     # valo lasketaan enimmäkseen tukan omasta pinnasta eikä jokaisen hiuksen kyljestä: hius on kaukaa kymmenesosa pikselistä, ja kylkien kiilto välkkyi ruudusta toiseen, koska kohinanpoisto arvasi sen joka kerta uudestaan
     pinta = s.m("ADD", .50, s.m("MULTIPLY", kau, .40))
@@ -371,6 +377,21 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, ke
     a.data.foreach_set("value", np.repeat(sav if sav is not None else np.zeros(n), m).astype(np.float32))
     a = me.attributes.new("kohta", "FLOAT", "POINT")
     a.data.foreach_set("value", np.tile(np.linspace(0, 1, m), n).astype(np.float32))
+    if TARKKA and tasot > 1:
+        kp = S[:, int(m * .55)]                                                              # vierekkäiset hiukset puolivälissä matkaa = sama suortuva koko matkan
+        def solu(k, siemen):
+            c = np.floor(kp / k + np.random.default_rng(siemen).random(3)).astype(np.int64)
+            h = (c * np.array([73856093, 19349663, 83492791])).sum(1) & 0xFFFFFFFF
+            h = ((h ^ (h >> 16)) * 0x45D9F3B) & 0xFFFFFFFF
+            return ((h ^ (h >> 16)) & 0xFFFFFF) / 0xFFFFFF
+        r = np.random.default_rng(7)
+        pk = r.random(n) < SUORTUVIA                                                         # joka kymmenes hius paksunee etäisyyden mukaan noin pisteen levyiseksi: se on se suortuva, jonka katsoja näkee
+        et = np.interp(S[:, :, 2].max(1) - S[:, 0, 2].mean(), [.06, .10], [1, .15])          # otsan ja kasvojen edessä kasvavat: tuulessa ne lentävät silmien yli ja jäävät ohuiksi (tuulessa)
+        pit = np.interp(np.linspace(0, 1, m), [0, .1, .6, 1], [.6, 1, 1, .15])                     # suortuva ohenee latvaan
+        ki = np.where(pk, r.random(n), .55 * solu(.0022, 1) + .45 * solu(.0060, 2))
+        for nimi_, arvo in (("kimppu", np.repeat(ki, m)), ("paksu", (pk[:, None] * pit).ravel()), ("edessa", np.repeat(et, m))):
+            a = me.attributes.new(nimi_, "FLOAT", "POINT")
+            a.data.foreach_set("value", np.asarray(arvo, np.float32))
     me.update()
     ob = bpy.data.objects.new(nimi, me)
     bpy.context.scene.collection.objects.link(ob)
@@ -428,6 +449,23 @@ def _suortuvat(nimi, S, sade, mat, tasot, arm, sav=None, karki=.25, vap=None, ke
     L.new(ym.outputs[0], cm.inputs["Profile Curve"])
     if "Scale" in cm.inputs:
         L.new(na.outputs[0], cm.inputs["Scale"])
+        if TARKKA and tasot > 1:                                                             # suortuvan säde kasvaa kameran etäisyyden mukana: 4K-pisteen puolikas on noin .00016 x etäisyys
+            ak, oi, vd, pa = nn.new("GeometryNodeInputActiveCamera"), nn.new("GeometryNodeObjectInfo"), nn.new("ShaderNodeVectorMath"), nn.new("GeometryNodeInputNamedAttribute")
+            oi.transform_space, vd.operation, pa.data_type = "RELATIVE", "DISTANCE", "FLOAT"
+            pa.inputs[0].default_value = "paksu"
+            L.new(ak.outputs[0], oi.inputs["Object"])
+            L.new(oi.outputs["Location"], vd.inputs[0])
+            L.new(next(q for q in ka.outputs if q.name == "Mean" and q.enabled), vd.inputs[1])
+            def mt(op, x, y):
+                q = nn.new("ShaderNodeMath")
+                q.operation = op
+                for i_, w in enumerate((x, y)):
+                    (L.new(w, q.inputs[i_]) if hasattr(w, "links") else setattr(q.inputs[i_], "default_value", w))
+                return q.outputs[0]
+            kr = mt("MULTIPLY", next(q for q in vd.outputs if q.name == "Value" and q.enabled), SUORTUVAN_SADE / .000125)
+            kr.node.name = "suortuvan säde"
+            kr = mt("ADD", 1.0, mt("MULTIPLY", mt("SUBTRACT", mt("MAXIMUM", kr, 1.0), 1.0), next(q for q in pa.outputs if q.name == "Attribute" and q.enabled)))
+            L.new(mt("MULTIPLY", na.outputs[0], kr), cm.inputs["Scale"])
     L.new(cm.outputs[0], ss.inputs[0])
     L.new(ss.outputs[0], sm.inputs[0])
     L.new(sm.outputs[0], o0.inputs[0])
@@ -1324,6 +1362,8 @@ class Ihminen:
             if self.muoto == "lapsi":
                 d *= .82
             self.yksikot[f.stem[5:]] = d
+        if TARKKA and self.muoto == "aikuinen":
+            self._suun_sisus(k)
         obt = [(self.ob, None)] + self.kasvo_osat
         for ob, kansio in obt:
             pohja = self.v[self.kay] if kansio is None else K.lue_vaate(kansio, self.v, self.painot)["v"]
@@ -1337,6 +1377,32 @@ class Ihminen:
                 sk.slider_max, sk.slider_min = 2.0, -1.0
                 sk.data.foreach_set("co", ((pohja + e) @ C.T).astype(np.float32).ravel())
         self.kasvot = [ob for ob, _ in obt]
+
+    def _suun_sisus(self, k, kavennus=.18):
+        """4K: suun sisäpinta tuli huudossa posken läpi molemmissa suupielissä punaisena läiskänä (960-kuvassa pari pistettä, 4K:ssa 10 x 25). Sisäpinta kapenee, kun suu aukeaa, eikä levene suupielten mukana. Sisäpinta = kärjet, joiden tahot ovat ihokuvassa suun punaista."""
+        im = next(n.image for n in self.materiaalit["iho"].node_tree.nodes if n.type == "TEX_IMAGE" and n.image and "diffuse" in n.image.name)
+        W, H_ = im.size
+        px = np.empty(W * H_ * 4, np.float32)
+        im.pixels.foreach_get(px)
+        px, F, U, vt = px.reshape(H_, W, 4), k["tahot"], k["tahot_uv"], k["vt"]
+        ok = np.array([str(g) == "body" for g in k["ryhma"]])
+        ok &= self.v[F[:, 0], 1] > self.v[F[ok][:, 0], 1].max() - .30 * self.ko
+        F, U = F[ok], U[ok]
+        nelio = F[:, 3] >= 0
+        T_, Tu = (np.concatenate([a[:, [0, 1, 2]], a[nelio][:, [0, 2, 3]]]) for a in (F, U))
+        uv = vt[Tu].mean(1)
+        c = px[(uv[:, 1] * H_).astype(int).clip(0, H_ - 1), (uv[:, 0] * W).astype(int).clip(0, W - 1)]
+        au = self.yksikot["mouth-open"]
+        liik = np.flatnonzero(np.abs(au).max(1) > 1e-5)
+        suu = self.v[liik[self.v[liik, 2].argmax()]]
+        pun = (c[:, 0] - c[:, 1] > .294) & (np.linalg.norm(self.v[T_].mean(1) - suu, axis=1) < .11)
+        s_ = np.setdiff1d(np.unique(T_[pun]), np.unique(T_[~pun]))
+        x = self.v[s_, 0]
+        for n, d in self.yksikot.items():
+            if n.startswith("mouth"):
+                d[s_, 0] *= np.where(d[s_, 0] * x > 0, 0.0, 1.0)
+        au[s_, 0] -= kavennus * x
+        M.VIESTIT.append(f"suun sisäpinta {len(s_)} kärkeä")
 
     def ilmeile(self, ruudut, t, ilme, raaputus=1, raapays=True):
         """ilme: funktio t -> {ilmeen nimi: 0..1}. Räpäytykset lisätään itsestään (3-5 s välein), paitsi raapays=False."""
@@ -1535,6 +1601,13 @@ class Ihminen:
             sv = .6 * np.sin(3.3 * t + r[3]) + .4 * np.sin(7.3 * t + r[4])
             return (v * (1 + puuska * pu))[:, None] * d + (v * puuska * .55 * sv)[:, None] * si
         self.tuuli = f
+        if TARKKA and "edessa" in self.hius.data.attributes:                                  # paksu suortuva näyttäisi tikulta silmän päällä
+            at = self.hius.data.attributes
+            e, x, k = (np.empty(len(self.hius.data.vertices), np.float32) for _ in range(3))
+            for nimi, q in (("edessa", e), ("paksu", x), ("kimppu", k)):
+                at[nimi].data.foreach_get("value", q)
+            at["paksu"].data.foreach_set("value", x * e)
+            at["kimppu"].data.foreach_set("value", np.where(x > 0, .5 + (k - .5) * e, k))
 
     def _hiukset(self, a, ruudut):
         """Tukka on heiluri: latvat hakeutuvat sinne, minne painovoima, pään kiihtyvyys ja tuuli niitä vetävät, ja ylittävät kohtansa ennen kuin asettuvat."""

@@ -27,7 +27,7 @@ ILMEET = {
 def ilme(n):
     if n[0] == "s" or n in ("p03b", "p04"):
         return "kartta"
-    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "p01", "p01b", "p02", "p02b", "p03", "p14", "p14k"):                   # aurinko ja kesämuisto
+    if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "v01b", "p01", "p01b", "p02", "p02b", "p03", "p14", "p14k"):                   # aurinko ja kesämuisto
         return "aamu"
     return {"a": "ilta", "m": "metsa", "y": "yo", "p": "jaa", "d": "jaa", "k": "jaa"}.get(n[0], "ilta")
 
@@ -90,13 +90,16 @@ def kehita(x, q, siemen):
     H, W = x.shape[2:]
     yy, xx = torch.meshgrid(torch.linspace(-1, 1, H, device=x.device), torch.linspace(-1, 1, W, device=x.device), indexing="ij")
     v = v * (1 - .16 * ((xx ** 2 * .8 + yy ** 2 * .6) ** 1.3).clamp(0, 1))
-    # terävyys ja rae
-    v = v + .35 * (v - sumenna(v, max(.8, 1.1 * sk)))
+    # terävyys ja rae: suhteessa kuvaan samat kaikissa ko'oissa. Hyväksytty ilme on 960 pisteen kuvasta, joten rae tehdään aina siinä koossa ja suurennetaan (Niko 27.12.2026: karkea tyyli on lopullinen tyyli)
+    v = v + .35 * (v - sumenna(v, max(.8 * max(1.0, W / 960), 1.1 * sk)))
     out = []
+    pw = min(W, 960)
     for i in range(v.shape[0]):
         g = torch.Generator(device=x.device).manual_seed(int(siemen[i]))
-        r = torch.randn((1, 1, H, W), generator=g, device=x.device)
+        r = torch.randn((1, 1, H * pw // W, pw), generator=g, device=x.device)
         r = sumenna(r, .7) * 1.9
+        if pw < W:
+            r = F.interpolate(r, (H, W), mode="bicubic", align_corners=False)
         yl = (v[i:i + 1] * w).sum(1, keepdim=True)
         out.append(v[i:i + 1] + r * .0085 * (1 - (2 * yl - .8).abs().clamp(0, 1) * .7))
     return torch.cat(out).clamp(0, 1)
@@ -157,7 +160,7 @@ if __name__ == "__main__":
         kaikki = sorted((a / nm).glob("[0-9]*.jpg"))
         vali = len(kaikki) > 1 and int(kaikki[1].stem) - int(kaikki[0].stem)                             # karkeassa (joka toinen ruutu) ei tasoiteta
         ff = [f for f in kaikki if vain or not (b / nm / f.name).exists() or (b / nm / f.name).stat().st_mtime < f.stat().st_mtime]      # vain uudet ruudut
-        er = 1 if nm in LIUKU else 4
+        er = 1 if nm in LIUKU or (kaikki and cv2.imread(str(kaikki[0])).shape[1] > 1920) else 4                      # iso kuva yksi kerrallaan: neljä täyttäisi näytönohjaimen muistin
         loppu = max(1, int(kaikki[-1].stem)) if kaikki else 1
         for i in range(0, len(ff), er):
             with ThreadPoolExecutor(4) as ex:

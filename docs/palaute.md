@@ -2,7 +2,7 @@
 
 Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -35,7 +35,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
 | Pyörän vauhti | 1 2 4 5 | yksi nopeuskäyrä koko ajolle (`ajo.py`), musiikki näkyy railoissa ja kamerassa |
 | Myrsky ja sää | 1 4 5 | yksi voimakäyrä yli leikkausten, alkaa ennen huippua |
-| Siirtymä paikasta toiseen | 1 2 4 5 | ensin lähtö, sitten matka, viimeisenä perillä. Mitään ei selitetä kahdesti |
+| Siirtymä paikasta toiseen | 1 2 4 5 7 | ensin lähtö, sitten matka, viimeisenä perillä. Mitään ei selitetä kahdesti. Bussiin tai huoneeseen astumista ei näytetä: leikkaus riittää ("kyllä me uskotaan") |
 | Kuva osuu musiikkiin | 1 2 4 5 | hetki datasta nimellä; ele osuu iskuun, ei ala siitä |
 | Pysäkin kyltti ja muut oikeat esineet | 2 4 5 | oikea kuva viereen ennen mallintamista |
 | Puut | 1 4 5 | samat puut kuin kehutuissa kuvissa (lumiset kuuset, harju); jos ei ole, puu jätetään kuvasta |
@@ -43,6 +43,16 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 7 asiat (27.12. klo 18.2x, versio 4: "Nyt ollaan jo tosi lähellä")
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | 8:06–8:13 | v01, v01b | bussiin nouseminen: robottikävely, ovi ei toimi, jalat lattian läpi. Ei tarvitse näyttää: bussi tulee vähän myöhemmin, ja seuraavaksi hän on kyydissä ("kyllä me uskotaan") | tehty, pätkä lähetetty klo 19.20: nousu pois; bussi kasvaa paisutuksen mukana ja pysähtyy juuri ennen kertausta, ja seuraavassa kuvassa se jo ajaa. Väliin hänen kasvonsa: edellinen bussi ajoi ohi, joten hän ei usko tähänkään, ennen kuin valot osuvat poskeen |
+| 2 | 11:32 | p14k | isän varjo | **hyväksytty** ("toimii oikein") |
+| 3 | 12:10–12:17 | k01, k02 (ja k03–k07) | revontulet vain ilmestyvät, liian nopeasti ja yhteen kohtaan; pitäisi alkaa syttyä heti 12:10 ja täyttää koko taivas | tehty, pätkä lähetetty klo 19.50: `kooda.KoodanTaivas`: matala kaari syttyy ensimmäisestä lyönnistä järven ylle ja valo juoksee sitä pitkin, säteet nousevat kohotahdilla, koko taivas palaa oktaavilla, ja kajo jää loppuun asti |
+| 4 | – | koko elokuva | 4K-versio YouTubeen, kun edelliset on korjattu | tekeillä |
+
+**Opit:** taivas suunnitellaan kameran suuntiin, ei kartalle: koko taivaan revontuli oli olemassa, mutta kamera katsoi juuri siihen suuntaan, jossa oli yksi verho · asia, joka alkaa musiikissa, alkaa kuvassa samasta sävelestä pienenä ja kasvaa huippuun, ei syty huipulla · yhteiseen hahmoon tehty korjaus rikkoi heti toisen kohtauksen kasvot: korjaus tehdään kohtaukseen, ja ensimmäiset valmiit ruudut katsotaan aina ennen kuin jono jatkaa · hahmon kasvoja lähikuvassa ei saa kadottaa kääntämällä hänet poispäin · **suuri koko paljastaa sen, mitä pieni peittää:** jokaisesta otoksesta katsotaan yksi 4K-ruutu läheltä ennen isoa ajoa. Näin löytyi, että männynoksat olivat umpinaisia lehtiä ja räntä suorakaiteita (ominaisuuden nimi `uv` on Blenderin renderöijän varaama ja antoi nollaa) ja että yömetsän taustapuut olivat kulmikkaita kokkareita.
 
 ## Katselun 6 asiat (27.12. klo 14.4x, versio 3: "Aivan tosi upeata, hienoa työtä")
 **Kaikki alla oleva on versiossa 4** (`runs/elokuva_v4/Kullervo_v4.mp4`, lähetetty 27.12. illalla): Niko katsoo, ja hänen sanansa siitä ovat katselu 7.

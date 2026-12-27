@@ -2,6 +2,7 @@
 Koneisto, ei kohtauksia: hetket ja kirkkaudet annetaan funktioina ajasta. Akselit talon omat: x julkisivua pitkin oikealle, -y pihalle, z ylös; origo maassa oven kohdalla. Talo.M(p) vie ne maailmaan.
 .venv/Scripts/python.exe elokuva/talo.py = palan lennon koe ilman Blenderiä."""
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -1244,7 +1245,7 @@ class Talo:
         # älylukko
         mu = N.aine("Lukon runko", (.012, .012, .014), .38, .3)
         q += [Q.laatikot("lukko", [(x, -.012, 1.245)], [(.070, .024, .152)], mu, viiste=.009)]
-        W, H_ = 200, 440
+        W, H_ = (800, 1760) if os.environ.get("TARKKA") == "1" else (200, 440)
         ala, K = (-.031, .031, -.068, .068), np.zeros((H_, W), np.float32)
         px, V7 = .062 / W, {"1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg", "0": "abcdef"}
         J = dict(a=(0, 1, 1, 1), b=(1, 1, 1, .5), c=(1, .5, 1, 0), d=(0, 0, 1, 0), e=(0, .5, 0, 0), f=(0, 1, 0, .5), g=(0, .5, 1, .5))

@@ -194,6 +194,19 @@ def kuuset(maa, alue=(-75, 75, -45, 170), tiheys=.052, siemen=4, vapaa=2.1, kiel
     return np.column_stack([x, y, maa(x, y) - .12, k])
 
 
+def _neulasiksi(H, K, siemen, m=5):
+    """4K (TARKKA=1): havutupsu on kahden sentin levyinen viuhkakolmio, joka näyttäisi lehdeltä. Se jaetaan viideksi ohueksi neulaseksi; peitto ja väri pysyvät samoina. H (n, 3, 3), K (3n) = 1 puuta, 0 havua, alle 0 lunta."""
+    r, kt = np.random.default_rng(siemen), K.reshape(-1, 3)[:, 0]
+    ha = kt < .5
+    a, b, c = H[ha, 0], H[ha, 1], H[ha, 2]
+    u = ((np.arange(m) + .5) / m - .5)[None, :, None]
+    kes, lev = ((a + b) / 2)[:, None], (b - a)[:, None]
+    kanta = kes + lev * u
+    karki = c[:, None] + lev * u * 2.6 + (c[:, None] - kes) * r.uniform(-.28, .08, (len(a), m, 1))
+    N_ = np.stack([kanta - lev * .11, kanta + lev * .11, karki], 2).reshape(-1, 3, 3)
+    return np.concatenate([H[~ha], N_]).astype(np.float32), np.concatenate([np.repeat(kt[~ha], 3), np.repeat(kt[ha], 3 * m)]).astype(np.float32)
+
+
 class Metsa:
     """Kuuset lumineen. pudotus(i) = hetki, jolloin puu i pudottaa lumensa (inf = ei koskaan). Ennen: valkoinen tykkykuusi. Jälkeen: tumma kuusi, ja lumi on putoavina paakkuina ja pölynä."""
     def __init__(self, o, maa, P, pudotus=None, lahella=34.0, kamera=(0, 0), poly_n=9000, siemen=2, tuuli=(.35, .15), kesto=6.0, tiheys=1.15, vokseli=.22, kesa=False):
@@ -217,8 +230,10 @@ class Metsa:
             at = g.data.attributes.new("tp", "FLOAT", "POINT")
             at.data.foreach_set("value", np.clip(self.tp[j], -1e5, 1e5).astype(np.float32))
             self.lumet.append((g, j, ko[j]))
-            H = self.z[f"H{k}"]                                                             # oksat ja havut: samat ennen iskua ja sen jälkeen
-            hv = Q.verkko(f"havut{k}", H.reshape(-1, 3), np.arange(len(H) * 3).reshape(-1, 3), self.mh, dict(puu=self.z[f"K{k}"]))
+            H, K_ = self.z[f"H{k}"], self.z[f"K{k}"]                                           # oksat ja havut: samat ennen iskua ja sen jälkeen
+            if os.environ.get("TARKKA") == "1":
+                H, K_ = _neulasiksi(H, K_, 40 + k)
+            hv = Q.verkko(f"havut{k}", H.reshape(-1, 3), np.arange(len(H) * 3).reshape(-1, 3), self.mh, dict(puu=K_))
             RA.instanssit(f"Havut{k}", P[j, :3], ko[j], self.kierto[j], [hv])
         obs = RA._puumallit("fir_tree_01", r"^fir_tree_01_[a-z]_LOD1$")
         for q in obs:
@@ -424,7 +439,10 @@ class Kiteet:
         for nimi, em in (("Hiutale", .10), ("Valke", teho)):
             m, s, ul = uusi(nimi)
             e = s.n("ShaderNodeEmission", {"Color": (.72, .76, 1.0) if nimi == "Hiutale" else vari, "Strength": em})
-            s.t.links.new(s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfDiffuse", {"Color": (.9, .92, .96)})}).outputs[0], ul.inputs[0])
+            ad = s.n("ShaderNodeAddShader", {0: e, 1: s.n("ShaderNodeBsdfDiffuse", {"Color": (.9, .92, .96)})})
+            if os.environ.get("TARKKA") == "1":                                                        # 4K: hiutale on usean pisteen kokoinen, ja kova reuna tekisi siitä kiekon
+                ad = s.n("ShaderNodeMixShader", {0: s.m("POWER", s.m("SUBTRACT", 1, s.n("ShaderNodeLayerWeight", {"Blend": .5}, "Facing"), raja=True), 1.6), 1: s.n("ShaderNodeBsdfTransparent"), 2: ad})
+            s.t.links.new(ad.outputs[0], ul.inputs[0])
             me = bpy.data.meshes.new(nimi)
             me.vertices.add(n)
             me.attributes.new("koko", "FLOAT", "POINT")
