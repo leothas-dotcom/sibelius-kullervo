@@ -5,7 +5,7 @@ import numpy as np
 
 KORKO = 1.35                                                                             # piirretty ilme on hieman suurempi kuin filmattu
 VIIVAT = [([33, 246, 161, 160, 159, 158, 157, 173, 133], 1.5), ([263, 466, 388, 387, 386, 385, 384, 398, 362], 1.5), ([70, 63, 105, 66, 107], 1.3), ([300, 293, 334, 296, 336], 1.3), ([78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308], 1.3), ([78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308], .7), ([98, 97, 2, 326, 327], .6)]
-VOIMA = {"hymy": 1.05}                                                                 # arka hymy on pieni: ei liioittelua
+VOIMA = dict(hymy=1.05, hymy_hidas=.88, hymy_ujo=.9, katse_alas=1.2, haikeus_poika=1.05, haikeus_hidas=1.1, hymy_pieni=1.3, suru=1.0, viha=1.1)                                                                 # arka hymy on pieni: ei liioittelua
 _d = {}
 
 

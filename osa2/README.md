@@ -25,12 +25,12 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Mitä | Missä | Koko | Säilytys |
 |---|---|---|---|
 | Levytyksen wav ja mittaukset | `build/berglund1970_osa2/` | 288 Mt | pysyvä, tarvitaan ajoitukseen |
-| Vuoden 1950 filmi ja siitä luetut kasvopisteet | `build/osa2/mocap/` | 195 Mt | kunnes kasvot on hyväksytty |
+| Kasvotallenteet (UpStory, BRED, BEAT, videot) ja niistä lasketut lihakset; lähteet `kohtaus1/kasvolahteet.md` | `build/osa2/kasvohaku/`, `build/osa2/mocap/` | noin 100 Mt | pysyvä |
 | 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
 | Heitto liikkeessä 0:04,5–0:10 | `runs/osa2_heitto/` | noin 6 Mt | Nikolle |
 | Pojan kuva ja vertailu maalauksiin | `runs/osa2_poika/` | alle 2 Mt | Nikolle |
-| Kohtaus 1, versio 2 "Leikkikaveri" ja 3 "Jonon viimeinen" | `runs/osa2_kohtaus1/` | 24 Mt | Nikolle |
-| Kohtauksen 1 ruudut (raaka ja maalattu) | `build/osa2/ruudut/` | noin 1,2 Gt | poistetaan, kun Niko on katsonut version 2 |
+| Kohtaus 1, versio 3 "Jonon viimeinen", ja kasvokoe | `runs/osa2_kohtaus1/` | 26 Mt | Nikolle |
+| Kohtauksen 1 ruudut (raaka ja maalattu) | `build/osa2/ruudut/` | noin 1,2 Gt | poistetaan, kun Niko on katsonut version 3 |
 | Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
@@ -50,7 +50,7 @@ bash osa2/kohtaus1/aja.sh "a b c"              # paidat, ruudut ja maalaus, kaks
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py arkki build/osa2/ruudut/arkki.jpg 26 38 .5
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py runs/osa2_kohtaus1/kohtaus1_v2.mp4
 ```
-`maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (laskokset muotoiltu, kangasta ei lasketa; paita housuissa) · `kuvaus.py` renderöijä · `kasvosiirto.py`, `ilmeet.py` ilmeet filmistä · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
+`maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (laskokset muotoiltu, kangasta ei lasketa; paita housuissa) · `kuvaus.py` renderöijä · `kasvokirjasto.py`, `kasvosiirto.py`, `ilmeet.py` oikeiden lasten ilmeet pojan lihaksiksi · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
 
 **Seuraavaksi:** Nikon sanat kohtauksesta 1 (versio 3, `runs/osa2_kohtaus1/`). Sitten kohtaus 2 (muuri) samalla työtavalla: ohjaajat erikseen, liikkeet katsotaan, kartta, raakaversio, maalaus.
 

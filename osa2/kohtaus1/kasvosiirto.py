@@ -1,4 +1,4 @@
-"""Filmin kasvot Kullervon kasvoille. Joka ruudusta poistetaan pään asento, ja noin 95 pisteen siirtymä neutraalista ratkaistaan hänen kasvolihastensa summaksi. Myös katse ja pään liike luetaan filmistä: mitään ilmettä ei koodata.
+"""Kasvopisteet Kullervon lihaksiksi (kutsutaan tiedostosta kasvokirjasto.py; vuoden 1950 filmi ei ole enää käytössä). Joka ruudusta poistetaan pään asento, ja noin 95 pisteen siirtymä neutraalista ratkaistaan hänen kasvolihastensa summaksi. Myös katse ja pään liike luetaan filmistä: mitään ilmettä ei koodata.
 .venv/Scripts/python.exe osa2/kohtaus1/kasvosiirto.py  -> build/osa2/mocap/lihakset.npz"""
 import math
 import pathlib

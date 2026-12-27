@@ -16,11 +16,11 @@ V = {0: (44, 12, 1.0, .012, .35), 2: (24, 8.5, 1.3, .010, .45), 3: (12, 4, 1.6, 
 
 
 def paletti(C, E):
-    L = (C @ np.array([.30, .59, .11], np.float32))[..., None]; h = L + (C - L) * .92; h = .03 + .97 * np.clip(h, 0, 1.2) ** .90; m = (E == 8)[..., None]; h = np.where(m, h * np.array([1.05, .99, .91]), h)
+    L = (C @ np.array([.30, .59, .11], np.float32))[..., None]; h = L + (C - L) * .92; h = .03 + .97 * np.clip(h, 0, 1.2) ** .90; m = (E == 8)[..., None]; h = np.where(m, h * np.array([1.02, .975, .985]), h)
     va = np.clip(1 - L / .40, 0, 1) ** 1.2 * np.where(np.isin(E, (0, 2, 3)), .40, .30)[..., None]; h = h * (1 - va) + va * np.array([.415, .420, .470]) * (.35 + 1.0 * L ** .5)      # varjo on viileää väriä, ei mustaa eikä violettia
     m = (E == 14)[..., None]; h = np.where(m, h * .70 + .30 * L ** .92 * np.array([.98, .97, .97]), h)      # poikanen: untuvan harmaa, vain aavistus lämpöä
     m = (E == 11)[..., None]; h = np.where(m, h * .74 + .26 * hx("#ecd9a0") * (.50 + .75 * L ** .6), h)
-    m = (E == 9)[..., None]; k = (L - L[E == 9].mean()) * .80 + .74 + 1.0 * (L - cv2.GaussianBlur(L[..., 0], (0, 0), 9 * E.shape[1] / 1440)[..., None]) if (E == 9).any() else L; k = np.clip(k, .46, .97); h = np.where(m, k * (np.array([1.02, .985, .89]) * S_(k, .45, .85) + np.array([.97, .945, .90]) * (1 - S_(k, .45, .85))), h)      # paita: valossa kermaa, varjossa lämmintä harmaata, laskokset korostettuna
+    m = (E == 9)[..., None]; ka_ = float(L[E == 9].mean()) if (E == 9).any() else .5; k = (L - ka_) * .80 + float(np.clip(.74 + .60 * (ka_ - .45), .68, .90)) + 1.0 * (L - cv2.GaussianBlur(L[..., 0], (0, 0), 9 * E.shape[1] / 1440)[..., None]) if (E == 9).any() else L; k = np.clip(k, .46, .97); h = np.where(m, k * (np.array([1.02, .985, .89]) * S_(k, .45, .85) + np.array([.97, .945, .90]) * (1 - S_(k, .45, .85))), h)      # paita: valossa kermaa, varjossa lämmintä harmaata, laskokset korostettuna
     m = (E == 4)[..., None]; y = np.linspace(0, 1, E.shape[0], dtype=np.float32)[:, None, None]; h = np.where(m, h * (1 + (np.array([1.035, 1.0, .93]) - 1) * S_(y, .60, 1.0)), h)      # matala vesi lämpimänä ruskeana
     va = S_(L, .60, .98) * (1 - .75 * np.isin(E, (0, 2, 4)))[..., None]; return np.clip(h * (1 + va * (np.array([1.03, 1.0, .92]) - 1)), 0, 1).astype(np.float32)
 

@@ -26,6 +26,8 @@ OTOKSET = {
     "g": dict(t=(38.1, 44.2), liike=("142_01", [(38.0, 38.0), (41.8, 41.8), (44.3, 42.1)]), suunta=150, paikka=P3, ankkuri=42.2, jatko=41.6, katso=[(38.1, 1)], kamera=((8.5, -3.0, 2.00), (7.50, 5.0, .95), 31), kourat=.3, joutsenet=True),
     "h": dict(t=(44.2, 49.0), rantaan=True, liike=("seiso", None), suunta=150, paikka=P3, katso=[(44.2, 1)], kamera=((12.4, 12.6, 2.90), (6.74, 6.94, .24), 50), kourat=.3, joutsenet=True),
     "i": dict(t=(49.0, 53.4), liike=("82_10", [(48.9, .02), (51.3, .60), (53.6, 2.90)]), suunta=60, paikka=P3, kamera=SUURI, kourat=.3, joutsenet=True, koko=(1344, 2100), ajo=[(49.0, .60, .612, .74), (53.4, .59, .60, .80)]),
+    # kasvokoe, ei kuulu kohtaukseen: hymy syntyy, laantuu ja sammuu haikeudeksi
+    "z": dict(t=(0.0, 10.0), liike=("seiso", None), suunta=150, paikka=(2.72, .62), katso=[(0.0, (6.0, 5.5, .7))], kamera=((4.35, 1.35, 1.16), (2.70, .66, 1.10), 62), kourat=.3, ilme=[(0.0, "hymy_hidas", .1), (4.9, "haikeus_poika", .25)]),
 }
 JARJESTYS = "abcdefghi"
 MATKAT = (3.6, 5.3, 6.7, 7.9, 8.8)                                                       # kiven hyppyjen matkat (m)
