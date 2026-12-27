@@ -45,6 +45,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
 
 ## Katselun 6 asiat (27.12. klo 14.4x, versio 3: "Aivan tosi upeata, hienoa työtä")
+**Kaikki alla oleva on versiossa 4** (`runs/elokuva_v4/Kullervo_v4.mp4`, lähetetty 27.12. illalla): Niko katsoo, ja hänen sanansa siitä ovat katselu 7.
 | # | Aika | Kohta | Asia | Tila |
 |---|---|---|---|---|
 | 1 | 3:13 | m14 | myrsky peittää Saanan, joka oli kohtauksen pointti: vähän vähemmän myrskyä | tehty: lumi matalana, Saana näkyy koko otoksen |
