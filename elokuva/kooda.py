@@ -827,7 +827,7 @@ def _poispain(o):
 
 
 class Hiutale:
-    """Yksi lumihiutale laskeutuu kämmenelle ja sulaa pisaraksi: iho on lämmin. Kulkee käden mukana."""
+    """Yksi lumihiutale laskeutuu kämmenelle ja sulaa näkyvistä: iho on lämmin. Kulkee käden mukana. (Pisara näytti mustalta reiältä.)"""
     def __init__(self, o, av, t0, siirto):
         m = N.aine("Hiutale", (.92, .95, 1.0), .25)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (.6, .75, 1, 1)
@@ -848,13 +848,6 @@ class Hiutale:
                     c, s = math.cos(sg * PI / 3), math.sin(sg * PI / 3)
                     tikku(u * r_, u * r_ + np.array([c * u[0] - s * u[1], s * u[0] + c * u[1]]) * .0009, .00012)
         self.h = PY.Q.verkko("hiutale", V, F, m)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.0013)
-        self.p = bpy.context.object
-        v = N.aine("Sulanut pisara", (.75, .82, .90), .04)
-        v.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = .85
-        self.p.data.materials.append(v)
-        for q in self.p.data.polygons:
-            q.use_smooth = True
         self.av, self.t0, self.siirto = av, t0, np.array(siirto, float)
         o.joka(self.paivita)
 
@@ -868,8 +861,8 @@ class Hiutale:
         s = float(1 - S_(a, .45, 1.7))
         R = W[:3, :3]
         L_ = lambda k: Matrix([[*map(float, R[q] * k), float(c[q])] for q in range(3)] + [[0, 0, 0, 1]])
-        self.h.matrix_world, self.p.matrix_world = L_(np.array([1, max(s, .01), max(s, .01)]) * 1.5), L_(np.array([.38, 1, 1]) * max(.01, 1 - s))
-        self.h.hide_render, self.p.hide_render = s < .03 or a < -1.6, s > .97
+        self.h.matrix_world = L_(np.array([1, max(s, .01), max(s, .01)]) * 1.5)
+        self.h.hide_render = s < .03 or a < -1.6
 
 
 def ruhjeet(h):
