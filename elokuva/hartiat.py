@@ -7,8 +7,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-E, KA = Path("build/elokuva"), {"alku": "alku7_hd", "metsa": "metsa3_hd", "harju": "harju_hd", "paluu": "paluu_hd", "koti": "koti_hd"}
-OT = {n: k for k in KA.values() for n, *_ in json.load(open(E / k / "otokset.json"))}
+import levytys as LV
+
+E = Path("build/elokuva")
+KA = {j: f"{LV.LEV}_{j}_luonnos" for j in ("alku", "metsa", "harju", "paluu", "koti")}
+OT = {n: k for k in KA.values() if (E / k / "otokset.json").exists() for n, *_ in json.load(open(E / k / "otokset.json"))}
 R, m, K = {}, int(sys.argv[3]) if len(sys.argv) > 3 else 12, []
 for f in sys.argv[1].split(","):
     for l in open(f, encoding="utf8"):
@@ -26,8 +29,9 @@ for n, l in R.items():
         x = cv2.imread(str(f))
         if x is None:
             continue
-        r = int(max(24, 1.75 * d))
-        cx, cy = int(u * 1920), int(x.shape[0] / 2 - (v - .5) * 960 + .55 * d)
+        m_ = x.shape[1] / 1920                                               # mitat ovat 1920 pisteen leveydelle, ruudut voivat olla pienempiä
+        r = int(max(24 * m_, 1.75 * d * m_))
+        cx, cy = int(u * x.shape[1]), int(x.shape[0] / 2 + (-(v - .5) * 960 + .55 * d) * m_)
         x = cv2.copyMakeBorder(x, r, r, r, r, cv2.BORDER_CONSTANT)[max(0, cy):cy + 2 * r, max(0, cx):cx + 2 * r]
         if min(x.shape[:2]) < 8:
             continue
