@@ -64,7 +64,9 @@ Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `
 
 ## Levytila (Niko 27.12.2026: "mietit, mitä tiedostoja pitää ja mitä hävitetään")
 - **Renderöityä ei säilytetä** (Niko 27.12.2026): "mitään renderöityjä ja muita väliaikaisia tiedostoja ei pidetä, koska ne voidaan aina renderöidä uudestaan koodista." Vedokset ja koekuvat poistetaan heti, kun niitä ei enää tarvita.
-- **Mitä Nikolle tulee, on koodikansiossa** `katsottavaa/`: valmiit videot ja katsottavat kuvat, ei vanhoja välivaiheita. **Omat väliaikaiset** saavat olla C-levyllä (`C:\Users\nikok\Kullervo-ruudut`) sen ajan, kun niitä käytetään.
+- **Kansiorakenne on sama kuin kaikissa Nikon projekteissa** (Heldenleben, Tapiola, Bach, Kokkonen), eikä uusia pääkansioita keksitä:
+  `audio/` äänitteet · `analysis/` kuuntelu ja mittaus · `annotations/` tahdit, cuet, teemat · `models/` mallit · `docs/` suunnitelmat ja loki · `visual/` ja `render/` kuva (Kullervossa Blender-koodi on `elokuva/`, II osa `osa2/`) · `build/` generoitu välidata · **`runs/<versio>/` = versiot ja valmiit videot** · `output/` tilapäiset koekuvat.
+- **Nikolle tuleva on `runs/`-kansiossa:** `runs/elokuva_v1/` (ensimmäinen lopullinen), `runs/elokuva_v2/` (karkea, jonka hän katsoi), `runs/elokuva_v3/` (nyt renderöityvä), `runs/osa2_tyylikoe/`. Kansio `katsottavaa/` oli oma keksintö ja on poistettu (27.12.2026). **Omat väliaikaiset** saavat olla C-levyllä (`C:\Users\nikok\Kullervo-ruudut`) sen ajan, kun niitä käytetään.
 - **Ennen isoa ajoa** lasketaan, paljonko se tuottaa, ja katsotaan vapaa tila. Alle 25 Gt vapaana C-levyllä: siivotaan ensin.
 - **Pysyvää:** koodi, data, valmis video ja viimeisin hyväksytty versio ruuduista. **Väliaikaista:** koekuvat, ohjetiedostot (npz), EXR:t, vanhat kierrokset. Ne poistetaan samassa vaiheessa, kun kohta on päätetty, ei "myöhemmin".
 - **Enintään kaksi kierrosta** ruutuja per jakso: uusin ja edellinen. II osan kansio (`Kullervo-ruudut/osa2`) pysyy alle 10 Gt:n.
