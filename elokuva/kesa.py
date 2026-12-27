@@ -9,7 +9,7 @@ Q = PY.Q
 SAMA = (np.array([2.15, -4.0, 1.55]), np.array([.62, -.6, 1.30]), 33)                   # talven ja kesän yhteinen kuvakulma
 RASTA = np.array([TA.TIPPA_XY[0], TA.TIPPA_XY[1], TA.KAT_Z1 - .160])                      # jääpuikon kärki, josta pisarat lähtevät
 KESAN_AURINKO = math.radians(118)                                                       # matala ilta-aurinko järven yllä vasemmalla: kulma kuten harju_maa.aamu
-ISTUU = (-.30, -1.13)                                                                  # missä hän istuu kesällä: kuistin reunalla, jalat ylimmällä rapulla
+ISTUU = (-.30, -1.31)                                                                  # missä hän istuu kesällä: kuistin reunalla, jalat ylimmällä rapulla
 OVELLA = (.0, -1.0)                                                                   # missä hän seisoo, kun käsi jää ilmaan
 SEISOO = (.02, -.66)                                                                   # missä hän seisoo ovella (sama kuin k01)
 
@@ -308,7 +308,7 @@ def m_tuohi():
     return m
 
 
-def koivu(siemen, H_, mt, ml, tiheys=1.0):
+def koivu(siemen, H_, mt, ml, tiheys=1.0, lehti=(.026, .042)):
     """Rauduskoivu: valkoinen runko, nousevat oksat ja niistä riippuvat ohuet vitsat, joissa hiirenkorvaa isommat lehdet."""
     r = np.random.default_rng(siemen)
     z = np.linspace(-.2, H_, 24)
@@ -329,7 +329,7 @@ def koivu(siemen, H_, mt, ml, tiheys=1.0):
             osat.append(Q.putki("vitsa", T_, .0016, mt, 3))
             q = r.uniform(.12, 1.0, int(26 * lv) + 5)
             L.append(np.stack([np.interp(q * 6, range(7), T_[:, c]) for c in range(3)], 1) + r.normal(0, .012, (len(q), 3)))
-    V, F, K_ = _lehdet(np.concatenate(L), r)
+    V, F, K_ = _lehdet(np.concatenate(L), r, lehti)
     osat.append(Q.verkko("lehdet", V, F, ml, dict(k=K_)))
     return HM._liita(f"koivu{siemen}", osat)
 
@@ -352,6 +352,14 @@ def riippa(kohta, mt, ml, siemen=5, n=9, pit=.75, suunta=(1, 0)):
     V, F, K_ = _lehdet(P, r, (.030, .046))
     osat.append(Q.verkko("lehdet", V, F, ml, dict(k=K_)))
     return HM._liita(f"riippa{siemen}", osat)
+
+
+def aurinkoon(x, y, H_, korkeus=11.0):
+    """Onko puu ilta-auringon ja kuistin tai pihan välissä: silloin se jätetään pois. Aurinko matalalla on koko kesäkuvan valo; kun kuuset varjostivat sen, kohtaus oli harmaa."""
+    e = np.array([-math.sin(KESAN_AURINKO), math.cos(KESAN_AURINKO)])
+    t, q = x * e[0] + y * e[1], -x * e[1] + y * e[0]                                    # matka aurinkoa kohti, sivulle
+    q = q * (1 if e[0] < 0 else -1) * -1
+    return (t > 1.0) & (q > -8.0) & (q < 11.0) & (H_ + 1.0 > np.maximum(t - 12, 0) * math.tan(math.radians(korkeus)))
 
 
 class Kesakoti:
@@ -377,17 +385,23 @@ class Kesakoti:
         kaukoruoho(self.maa)
         mt, ml = m_tuohi(), m_lehti("Koivunlehti", (.050, .120, .012), (.130, .230, .030), .5, .22)
         self.mt, self.ml = mt, ml
-        P = np.array([q for q in ((-9.5, -7.6, 1.0), (-14.5, -4.5, 1.15), (-19, -10.0, .9), (-24, -3.5, 1.2), (-31, -8, 1.1), (8.6, 2.5, 1.1), (-7.5, 5, 1.2), (12, 7, 1.2))])
+        P = np.array([(-29.0, 8.6, .86), (-33.5, 11.5, .95), (-31.0, 5.6, .78), (-38, 9.0, 1.0), (-36, 15.5, .95), (8.6, 2.5, 1.1), (-7.5, 5, 1.2), (12, 7, 1.2)])      # niin kaukana, että koko puu latvoineen mahtuu kuvaan
+        P = P[~aurinkoon(P[:, 0], P[:, 1], 8 * P[:, 2])]
         if koivut:
-            RA.instanssit("Koivut", np.column_stack([P[:, 0], P[:, 1], self.maa.maa(P[:, 0], P[:, 1]) - .05]), P[:, 2], np.arange(len(P)) * 2.1, [koivu(3, 8.5, mt, ml), koivu(8, 7.2, mt, ml)], .02)
+            RA.instanssit("Koivut", np.column_stack([P[:, 0], P[:, 1], self.maa.maa(P[:, 0], P[:, 1]) - .05]), P[:, 2], np.arange(len(P)) * 2.1, [koivu(3, 8.5, mt, ml, 1.7, (.040, .066)), koivu(8, 7.2, mt, ml, 1.7, (.040, .066))], .02)
         if jarvi:
             mv = m_vesi(o)
             HM._ruudukko("jarvi_lahi", np.arange(-160, 161, 4.0), np.arange(-170, 20, 4.0), self.maa.JZ, mv, lambda X, Y: {}, None, None)
             HM._ruudukko("jarvi_kauka", np.arange(-7200, 7201, 40.0), np.arange(-7200, 200, 40.0), self.maa.JZ - .02, mv, lambda X, Y: {}, (-158, 158, -168, 18))
             HM.rannat(self.maa)
         if takapuu:
-            R = HM.mannyt(self.maa, alue=(-60, 46, 11, 60), tiheys=.022, siemen=5, vapaa=1.5, lisat=[(-27, 6, .9), (-34, 3, 1.0), (-39, 8, .95), (-22, 11, 1.0)])
-            HM.istuta(R, harva=2)
+            # samat kuuset samoilla paikoilla kuin talvipihalla (kotipiha.Koti): maahan asti tuuheat, nyt vihreinä. Mäntyjen paljaat rungot näyttivät kepeiltä, koska latvat jäivät kuvan ulkopuolelle.
+            R = ME.kuuset(self.maa, alue=(-62, 46, 9, 62), tiheys=.075, siemen=6, vapaa=1.0, lisat=[(-12.5, 7, 12.5), (13.5, 6, 13), (17.0, 1.0, 10.5), (20.5, -6, 11)])
+            d_ = np.hypot(R[:, 0] - 1.6, R[:, 1] + 2.7)
+            ka = np.degrees(np.arctan2(R[:, 1] + 2.7, R[:, 0] - 1.6)) % 360                       # suunta kesäkuvan kamerasta (p14k): kaistale talon vasemmalla puolella
+            R = R[~aurinkoon(R[:, 0], R[:, 1], R[:, 3]) & ~((ka > 150) & (ka < 178) & (d_ < 40))]
+            R[:, 2] = self.maa.maa(R[:, 0], R[:, 1]) - .15
+            ME.ei_pudotusta(o, self.maa, R, kesa=True)
 
     def _eteinen(self):
         """Avoimen oven takana oikea eteinen: lankkulattia, paneeliseinät ja perällä ikkuna, josta tulee iltavaloa."""
@@ -425,7 +439,7 @@ class IsanVarjo:
     """Oviaukosta lankeava lämmin valo ja siinä ihmisen varjo avoimella ovella, hänen selkänsä takana: pystyssä, ihmisen kokoinen. Ihminen kävelee eteisessä valon suuntaa pitkin kynnykselle oikein askelin; kamera ei näe häntä, valo näkee.
     Siksi varjo ei liu'u sivulta, vaan nousee paikallaan ja tarkentuu sitä mukaa kuin hän tulee lähemmäs.
     voima(t) = valon kirkkaus. het = askelten hetket (None = ei ketään, pelkkä valo)."""
-    SEISOO = (-.02, -.03)
+    SEISOO = (-.02, -.17)                                                                 # niin edessä, että varjo mahtuu kokonaan ovilevylle: (-.03) toinen käsi osui levyn reunaan ja katkesi (Niko 27.12.2026)
 
     def __init__(self, o, h, ta, voima, het=None):
         d = VALO_SUUNTA / np.linalg.norm(VALO_SUUNTA)
@@ -503,12 +517,12 @@ def p14(o):
     las = np.array([TA.TIPPA_XY[0], TA.TIPPA_XY[1], .0])
     y = lambda t: float(S_(t, o.t0 + .16, o.t0 + 1.55))
     ka = lambda t: float(M.pehmea(t, o.t0 + 1.0, o.t1 + 2.5))
-    o.kamera(lambda t, i: (k + np.array([-.62, .80, -.02]) * ka(t), las + (g + np.array([-.46, 0, .0]) * ka(t) - las) * y(t), f), 4.0, lambda t, i: las * (1 - y(t)) + np.array([-.1, -1.2, 1.3]) * y(t), keinu=.12)
+    o.kamera(lambda t, i: (k + np.array([-.62, .80, -.02]) * ka(t), las + (g + np.array([-.62, -.10, -.17]) * ka(t) - las) * y(t), f), 4.0, lambda t, i: las * (1 - y(t)) + np.array([-.1, -1.2, 1.3]) * y(t), keinu=.12)
 
 
 def p14y(o):
     """Keskirekisteri täyttyy: sama hetki eteisestä, ovesta ulos. Hän istuu portailla selin, liina liikkuu tuulessa, ja järvi on ilta-auringossa. Tästä samasta paikasta toinen katsoo häntä koodassa."""
-    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .55 + .30 * math.sin((t - o.t0) * .9), koivut=False, takapuu=False, valotus=1.0, putoava=.45)
+    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .55 + .30 * math.sin((t - o.t0) * .9), valotus=1.0, putoava=.45)
     h = mies(o, 1)
     e = kesalla(o, h, .02 * np.sin((o.t - o.t0) * .8))
     e.katso(keho((-2.5, -9.0, .8)), .45)
@@ -520,11 +534,14 @@ def p14y(o):
     o.kamera(lambda t, i: (np.array([.74, 2.25 - .65 * u(t), LAT + 1.36]), np.array([-.02, -.55, LAT + .98 - .02 * u(t)]), 29), 5.0, lambda t, i: P[min(i, len(P) - 1)], keinu=.10)
 
 
-def kesalla(o, h, keinu):
-    """Hän istuu kesäisen kuistin reunalla, jalat ylimmällä rapulla."""
-    x, y = ISTUU
-    z = LAT - TA.NOUSU
-    return istuu(o, h, ISTUU, 0.0, {"L": (x + .15, y - .43, z), "R": (x - .14, y - .41, z)}, selka=(-.10, .16), keinu=keinu)
+KESAN_ISTUMA = ("14_31", 3.4, 6.4)                                                     # sama ihminen kuin pysäkin penkillä; 13_04:n kyynärvarret jäivät Kullervon paksumpien reisien yläpuolelle koholle
+
+
+def kesalla(o, h, keinu=None):
+    """Hän istuu kesäisen kuistin reunalla: asento ja elo ovat oikean ihmisen tallenteesta sellaisinaan (14_31). Jalat ovat toisella rapulla, koska tallenteen istuin on yhtä korkea. Laskettu asento (jalat ylimmällä rapulla, kämmenet polvilla) näytti hiipparilta (Niko 27.12.2026).
+    Sama musiikin hetki antaa aina saman asennon, joten se jatkuu leikkausten yli. keinu: ei enää käytössä, tallenteen oma liike riittää."""
+    nimi, a, b = KESAN_ISTUMA
+    return AS.istuva(o, h, nimi, [(T("syke") - 1, a), (T("syke_leimahdus") + 1, b)], ISTUU, 0.0, LAT, LAT - 2 * TA.NOUSU, kohta=4.5)
 
 
 def keinunta(o, a, b):
@@ -550,7 +567,7 @@ def istunta(o, h):
 def p14k(o):
     """Dis ja D: hän keinuu hiljaa, sävel eteen, sävel taakse, niin kuin itkuvirren laulaja. Oviaukosta tulee valo avoimelle ovelle hänen selkänsä taakse, ja siihen nousee isän varjo: askel askeleelta lähemmäs, seisova ihminen. Aallolla varjon käsi laskeutuu hänen olalleen. Hän ei käänny: silmät sulkeutuvat, suupieli pehmenee."""
     hu, aa, le = T("syke_huokaus"), T("syke_aalto"), T("syke_leimahdus")
-    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .35 + .30 * float(S_(t, aa - .4, aa + .8)), jarvi=False, takapuu=False, koivut=False, pisara=.62, valotus=1.15, putoava=.45)      # taustalla vain nurmi ja taivas: paljaat rungot olivat rumia (Niko)
+    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .35 + .30 * float(S_(t, aa - .4, aa + .8)), jarvi=False, takapuu=True, koivut=True, pisara=.62, valotus=1.15, putoava=.45)      # taustalla tuuheat kuuset ja koivut (Niko: "puut pitää tehdä hyvin, ei semmoisia keppejä")
     h = mies(o, 2)
     e = istunta(o, h)
     e.katso(keho(ALAS), .60)
@@ -568,11 +585,11 @@ def p14k(o):
     k, g = KUVA_K
     P = o.sile(h.P["head"], .3)
     jarvesta(o, h, 34)
-    o.kamera(lambda t, i: (k + np.array([-.16, .10, -.03]) * u(t), g, 32), 4.0, lambda t, i: P[min(i, len(P) - 1)], keinu=.12)
+    o.kamera(lambda t, i: (k + np.array([-.16, .10, -.03]) * u(t), g, 26.5), 4.0, lambda t, i: P[min(i, len(P) - 1)], keinu=.12)
 
 
 OVILEVY_X = -.45                                                                       # avoimen oven sisäpinta
-KUVA_K = (np.array([1.62, -2.72, LAT + 1.20]), np.array([-.36, -.80, LAT + .87]))      # hän etuviistosta, ovilevy takana melkein kohtisuorassa
+KUVA_K = (np.array([1.62, -2.95, LAT + 1.12]), np.array([-.38, -.90, LAT + .80]))      # hän etuviistosta, ovilevy takana melkein kohtisuorassa
 ALAS = (.45, -4.2, LAT + .35)                                                          # mihin hän katsoo keinuessaan: ruohoon portaiden edessä
 
 
@@ -591,7 +608,7 @@ def OVEN_VALO(t):
 
 def p14l(o):
     """Nopea nousu, joka katkeaa: hän seisoo jo avoimen oven edessä, ja kamera ryntää hänen takaansa kohti valoa. Hän itse ei liiku: liike on kameran ja musiikin. Ovella ei ole enää ketään."""
-    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .65 + .5 * float(S_(t, o.t0, o.t1)), takapuu=False, koivut=False, jarvi=False, putoava=.45)
+    ko = Kesakoti(o, tippa=lyonteja(o.t0, o.t1 + .6), veto=lambda t: .65 + .5 * float(S_(t, o.t0, o.t1)), takapuu=True, koivut=True, jarvi=False, putoava=.45)
     h = mies(o, 2)
     e = _oven_edessa(o, h, ko.maa)
     h.tuulessa((.6, 1.0), .16)

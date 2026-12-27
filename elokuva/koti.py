@@ -98,21 +98,15 @@ def pielella(e, p, z, w, x=None):
 
 
 def p07c(o):
-    """Ennen kuin laulu kirkastuu C-duuriin: hänen kämmenellään on vanha avain. Vain käsi ja avain, hän katsoo sitä."""
+    """Ennen kuin laulu kirkastuu C-duuriin: hänen kämmenellään on vanha avain. Vain käsi ja avain, hän katsoo sitä. Sama kuva palaa lopussa kuutamossa (k10b)."""
     ko = Koti(o, metsa=False, jarvi=False)
     h = mies(o, 2)
-    pl = ko.ta.kohdat["peitelevy"]
-    e = ME.seisoo(o, h, ko.maa, 1.96, (-.34, -.44), a=1.4 + o.t0 - T("laulu_kaantyy"), nop=.3, rauha=.7, syv=-.012)
-    koh = keho(pl + np.array([-.185, -.17, .01])) + np.column_stack([0 * o.t, .012 * S_(o.t, o.t0, o.t1), 0 * o.t])
-    e.kasi("L", koh, np.ones(e.n), kyynar=np.array([-.3, -.9, .25]), kammen=(np.array([.97, .02, -.05]), np.array([.02, 1.0, .22])), akselilla=True)
-    e.katso(koh, .9)
-    DE.nayttele(o, h, e, (.24, .3), kangas=False)
-    avain(o, h, "L", siirto=(0, 0, .006))
-    valaise(o, h, 5, 14)
-    t = N.valo(o.s, (1.1, -1.7, LAT + 1.9), tuple(pl), 11, .30, (1.0, .74, .48), "Avaimen valo")
-    t.visible_glossy = False
-    kasi = o.sile((h.P["wrist.L"] + h.P["finger3-1.L"]) / 2 + [.02, 0, .02], .5)
-    o.kamera(lambda q, i: (pl + np.array([-.08, -1.38, .50]), kasi[min(i, len(kasi) - 1)], 92), 4.0, lambda q, i: kasi[min(i, len(kasi) - 1)], keinu=.2)
+    e = ME.seisoo(o, h, ko.maa, PI, (.05, -1.02), a=1.4 + o.t0 - T("laulu_kaantyy"), nop=.3, rauha=.7, syv=-.012)
+    av, kes, maa_ = avainkuva(o, h, e, "L", PI)
+    k = kes[0]
+    t = N.valo(o.s, tuple(k + maa_([.55, -.30, .75])), tuple(k), 9, .22, (1.0, .74, .48), "Avaimen valo")      # kuistin lamppu sivulta ylhäältä: avaimen varjo jää kämmeneen sen alle
+    v = N.valo(o.s, tuple(k + maa_([-.9, -.5, .5])), tuple(k), 3.0, .9, (.62, .76, 1.0), "Taivaan sini")
+    t.visible_glossy = v.visible_glossy = False
 
 
 def p07d(o):

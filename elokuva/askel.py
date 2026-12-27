@@ -152,6 +152,66 @@ class Tallenne(M.Esitys):
         self.kadet_irti()
 
 
+def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None):
+    """Istuva ihminen tallenteesta sellaisenaan: selkä, pää, kädet ja jalkojen asento ovat oikean ihmisen (Niko 27.12.2026: asennot motion capturesta, ei koodata). Laskettu istuminen näytti hiipparilta ja sormet kynsiltä.
+    kartta = [(musiikin hetki, tallenteen hetki)]. paikka = (x, y) lantio, suunta 0 = -y, istuin = istuinpinnan korkeus, lattia = korkeus, jolla kengät ovat. Vain korkeus sovitetaan paikkaan: lantio istuimelle ja pohjat lattialle.
+    Hyviä pätkiä (CMU): 13_04 4,5-6,7 matala istuin, kyynärvarret reisillä, kädet roikkuvat · 14_31 3,0-6,5 sama ryhdikkäämpänä · 13_05 18,5-23,5 kädet yhdessä (menevät toistensa läpi) · 82_05 maassa: 8,0-9,6 käsi kasvoilla, 9,8-10,8 käsi putoaa, 11-12,6 kyynärvarret polvilla."""
+    a = kartta[0][1] if kohta is None else kohta
+    p = M.Esitys(h.luut, tallenne, [(0.0, 0.0), (1000.0, 1000.0)], np.linspace(a - .3, a + .3, 7), lukitse=False, kierto_alku=0.0)
+    f = p.G["spine05"] @ np.array([0, 0, 1.0])
+    psi = float(np.arctan2(f[:, 0].mean(), f[:, 2].mean()))
+    P = p.P()
+    lon0 = (P["upperleg01.L"] + P["upperleg01.R"]).mean(0) / 2
+    e = M.Esitys(h.luut, tallenne, kartta, o.t, lukitse=False, kierto_alku=psi, suunta=suunta, rauha=.12)
+    P = e.P()
+    lon = (P["upperleg01.L"] + P["upperleg01.R"]) / 2
+    e.L = e.L + np.array([paikka[0], istuin + (.088 if istuin - lattia > .15 else min(.115, float(lon0[1]) + .015) - .045), -paikka[1]]) - lon.mean(0)
+    P, z = e.P(), lattia + h.luut["foot.L"]["paa"][1] + .004
+    for q in "LR":
+        n0 = P[f"foot.{q}"].mean(0)
+        g = e.G[f"foot.{q}"] @ np.array([0, 0, 1.0])
+        k = float(np.arctan2(g[:, 0].mean(), g[:, 2].mean()))
+        for l in e.G:
+            if l == f"foot.{q}" or (l.startswith("toe") and l.endswith(f".{q}")):
+                e.G[l] = np.tile(M.Ry(np.array(k)), (e.n, 1, 1))
+        e._kaksi(f"upperleg01.{q}", f"lowerleg01.{q}", f"foot.{q}", [f"upperleg01.{q}", f"upperleg02.{q}"], [f"lowerleg01.{q}", f"lowerleg02.{q}"], [], np.tile([n0[0], z, n0[2]], (e.n, 1)), np.ones(e.n), e.G[f"upperleg01.{q}"] @ np.array([0, 0, 1.0]))
+    e._hengita()
+    _reisien_paalle(e)
+    return e
+
+
+def _reisien_paalle(e, reisi=(.092, .072), saari=.060, hiha=.046, kasi=.026):
+    """Kullervon reidet ovat paksummat kuin tallenteen ihmisen: kyynärvarsi, joka hänellä lepäsi reidellä, meni reiden sisään. Koko käsivarsi kiertyy olkapäästä ylös juuri sen verran, että se lepää reiden päällä. Kulma on sama koko otoksen, joten liike on tallenteen."""
+    P = e.P()
+    x = P["upperarm01.L"] - P["upperarm01.R"]
+    x = x * [1, 0, 1]
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    u = np.linspace(0, 1, 9)[None, :, None]
+    jana = lambda a, b: a[:, None] * (1 - u) + b[:, None] * u
+    jalat = []
+    for q in "LR":
+        jalat += [(jana(P[f"upperleg01.{q}"], P[f"lowerleg01.{q}"]), reisi[0] + (reisi[1] - reisi[0]) * u[0, :, 0]), (jana(P[f"lowerleg01.{q}"], P[f"foot.{q}"]), np.full(9, saari))]
+    ketju = ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist")
+    for q in "LR":
+        alku = {f"{l}.{q}": e.G[f"{l}.{q}"].copy() for l in ketju}
+        for aste in np.arange(0, 31, 1.5):
+            R = M.kierto_akselista(x, np.full(e.n, -np.radians(aste)))                          # eteen ja ylös
+            for l, g in alku.items():
+                e.G[l] = R @ g
+            Q = e.P()
+            f0 = e.luut[f"finger3-1.{q}"]["paa"] - e.luut[f"wrist.{q}"]["paa"]
+            karki = Q[f"wrist.{q}"] + np.einsum("nij,j->ni", e.G[f"wrist.{q}"], f0) * 1.5
+            vara = 9.0
+            for a, b, r in ((Q[f"lowerarm01.{q}"], Q[f"wrist.{q}"], hiha), (Q[f"wrist.{q}"], karki, kasi)):
+                A = jana(a, b)
+                for J, rj in jalat:
+                    d = np.linalg.norm(A[:, :, None] - J[:, None], axis=3) - rj[None, None] - r
+                    vara = min(vara, float(np.percentile(d.min((1, 2)), 3)))
+            if vara > -.004:
+                break
+        M.VIESTIT.append(f"ISTUU {q}: käsivarsi {aste:.0f} astetta ylös, vara reiteen {1000 * vara:.0f} mm")
+
+
 class Kaanto(M.Esitys):
     """Kääntyminen paikallaan OIKEASTA liiketallenteesta. Korvaa kaannos-listan: pienet askeleet paikallaan olivat töpöttelyä, "ei kukaan ihminen käänny noin" (Niko 27.12.2026).
     paikka = missä hän seisoo ennen kääntymistä (maailman x, y), su0 -> su1 suunnat (0 = -y), t0 = hetki, jolloin katse lähtee, nop 1 = tallenteen vauhti (koko kääntyminen noin 2,2 s, siitä vartalo 1,1 s), .8 = väsynyt.

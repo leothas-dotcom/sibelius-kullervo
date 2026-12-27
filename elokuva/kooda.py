@@ -671,17 +671,12 @@ def k07(o):
 
 # ---------- ovella ----------
 
-def ovea_vasten(o, h, painuu=0.0):
-    """Hän istuu kuistilla selkä suljettua ovea vasten, polvet koukussa ja kengät lankuilla (sama istunta kuin kesällä, kesa.istuu). Ei polvistumista: siinä polvet jäivät ilmaan ja hartiat nousivat korviin (Niko 27.12.2026).
-    painuu (n) 0..1 = pää ja hartiat vajoavat huokauksella muutaman sentin."""
-    import kesa
-    e = kesa.istuu(o, h, ISTUU, -.06, {"L": (ISTUU[0] + .17, -.94, LAT), "R": (ISTUU[0] - .16, -.82, LAT)}, selka=(-.30, .24), a=1.3)
-    q = np.broadcast_to(np.asarray(painuu, float), (e.n,))
-    e.kaanna({"spine03": .3, "spine02": .6, "spine01": 1.0, "clavicle.L": 1.0, "clavicle.R": 1.0, "neck01": 1.3, "neck02": 1.7, "neck03": 2.0, "head": 2.3}, M.kierto_akselista(np.tile([1.0, 0, 0], (e.n, 1)), .14 * q))
-    return e
+def ovea_vasten(o, h, kartta):
+    """Hän istuu kuistilla selkä suljettua ovea vasten, kengät lankuilla: oikea ihminen istuu maassa (CMU 82_05, ks. askel.istuva). kartta = [(musiikin hetki, tallenteen hetki)]: ennen 9,6 käsi on kasvoilla, 9,8-10,8 se putoaa, 11-12,6 kyynärvarret ovat polvilla."""
+    return AS.istuva(o, h, "82_05", kartta, ISTUU, -.06, LAT, LAT, kohta=11.0)
 
 
-ISTUU = (.24, -.25)                                                                    # oven oikealla puolella: valojuovasta jää näkyviin se puoli, jossa toinen seisoo
+ISTUU = (.24, -.19)                                                                    # oven oikealla puolella: valojuovasta jää näkyviin se puoli, jossa toinen seisoo
 
 
 def huokaus(o, h, t, n=240, voima=1.0):
@@ -744,11 +739,11 @@ def k08(o):
 
 
 def k08b(o):
-    """Ensimmäinen sointu: aikaa on kulunut. Hän istuu kuistilla selkä ovea vasten, silmät auki. Huokauksella pää painuu, ja huuru lähtee."""
+    """Ensimmäinen sointu: aikaa on kulunut. Hän istuu kuistilla selkä ovea vasten, silmät auki. Käsi on kasvoilla; huokauksella se putoaa, ja huuru lähtee."""
     h1 = T("loppuhuokaus_1")
     ko = Koti(o, metsa=False, jarvi=False, iskut=iskut_oveen(), railon_valo=.0, murtuu="poissa", kuu=.8, valotus=1.15)
     h = mies(o, 2)
-    e = ovea_vasten(o, h, S_(o.t, h1 - .05, h1 + 1.6))
+    e = ovea_vasten(o, h, [(h1 - 4.0, 8.4), (h1 - .05, 9.75), (h1 + 1.15, 10.8), (h1 + 9.0, 12.0)])            # käsi on kasvoilla ja putoaa huokauksella: ele on tallenteen ihmisen
     kohta = keho((.9, -3.4, LAT - .2))
     e.katso(kohta, .45)
     e.katse(kohta, .9)
@@ -778,7 +773,7 @@ def k09(o):
     """Toinen sointu: kynnys lattian tasalta. Hän istuu selin oveen, ja hänen takanaan, oven toisella puolella, seisoo joku: valojuovassa on yksi leveä varjo. Hän ei näe sitä. Huokauksella se lähtee, kerran ja kokonaan, ja jäljelle jää pelkkä valo."""
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.45)
     h = mies(o, 2)
-    e = ovea_vasten(o, h, 1.0)
+    e = ovea_vasten(o, h, [(o.t0 - 1, 11.0), (o.t1 + 1, 12.4)])
     DE.nayttele(o, h, e, .3, kangas=False)
     Valojuova(o, lambda t: .75, varjo_kynnyksella(tasan(alukkeet("loppuhuokaus_2"), 2)[0], 1.3))
     a = DE.seuraa(o, h, (-1.6, -1.4, 1.6), (0, 0, .3), 14, .9, (.50, .66, 1.0), "Kuutamo")
@@ -793,7 +788,7 @@ def k10(o):
     hk = T("loppuhuokaus_3")
     ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=True, kuu=.50, valotus=1.05)
     h = mies(o, 1)
-    e = ovea_vasten(o, h, 1.0)
+    e = ovea_vasten(o, h, [(o.t0 - 1, 11.0), (o.t1 + 1, 12.4)])
     DE.nayttele(o, h, e, .3, kangas=False)
     pp = ko.ta.pala_paikka()
     pala_lumeen(ko, .016)
@@ -890,66 +885,21 @@ def ruhjeet(h):
 
 
 def k10b(o):
-    """Loppukuvio: hänen olkansa yli kämmenelle. Siinä on vanha avain, joka ei sovi enää mihinkään. Käsi vapisee vähän. Lumihiutale laskeutuu iholle ja sulaa. Sormet alkavat sulkeutua avaimen yli pikkusormesta alkaen ja ovat perillä näppäyksellä, peukalo viimeisenä; avaimen rengas jää näkyviin. Puristus kiristyy vielä. Vasta sitten käsi kääntyy hiukan, ja rikki lyödyt rystyset näkyvät."""
+    """Loppukuvio: hän katsoo kämmenellään vanhaa avainta, joka ei sovi enää mihinkään. Sama kuva kuin ovella (p07c), nyt kuutamossa. Käsi vapisee vähän. Näppäyksellä lumihiutale on laskeutunut iholle, ja se sulaa. Seuraavassa kuvassa hän jo kävelee, avain nyrkissä."""
     n1 = T("loppu_nappays_1")
     ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.46, valotus=1.05, lumipeite=True)
     h = mies(o, 2)
-    e = AS.Askellus(o, h, lumi(o, ko), _lahto(), kumara=.05, a=2.2, nop=.15, rauha=.9)
+    e = ME.seisoo(o, h, ko.maa, POIS, PIHALLA, a=1.3, nop=.25, rauha=.8, syv=.0)
     t = o.t
-    ki = n1 + .06                                                                        # nyrkki on kiinni
-    pu = S_(t, n1, n1 + .9)                                                                # puristus kiristyy vielä, ja vapina sen mukana
-    vap = (1 + .9 * pu) * .0011 * np.sin(t * 2 * PI * 7.3) * (.6 + .4 * np.sin(t * 1.7)) + .0007 * np.sin(t * 2 * PI * 9.1 + 1)      # fysiologinen vapina 7-9 Hz, alle kaksi milliä
-    e.kammenelle("R", 0.0, 1.0, korkeus=(-.235 + vap + .006 * np.sin(t * 2 * PI / 4.2) - .012 * S_(t, n1 - 1.3, ki) + .004 * pu)[:, None], eteen=.31, sisaan=.13, kallista=12.0)
-    P = e.P()
-    ak = P["wrist.R"] - P["lowerarm01.R"]
-    e.kaanna({"lowerarm02.R": .55, "wrist.R": 1.0}, M.kierto_akselista(ak, -KAANTO * S_(t, ki + .10, ki + 1.7)))
-    ka = P["wrist.R"] + np.array([.06, 0, .1])
-    e.katso(ka, .62)
-    e.katse(ka, 1.0)
-    elo = lambda q: .17 + .030 * math.sin(q * .9) + .018 * math.sin(q * 2.3 + 1) + .008 * math.sin(q * 41)      # sormet elävät
-    DE.nayttele(o, h, e, (.35, elo), kangas=False)
-    pur = lambda q: .95 + .05 * float(S_(q, n1 + .05, n1 + .9)) + .006 * math.sin(q * 46) * float(S_(q, n1 + .2, n1 + .9))
-    nyrkki_kiinni(h, o, lambda q, s: pur(q) * float(S_(q, n1 - .72, n1 + .06) if s == 1 else S_(q, n1 - 1.48 + .15 * (5 - s), n1 - .50 + .15 * (5 - s))))      # pikkusormi ensin, peukalo viimeisenä; perillä näppäyksellä
-    ruhjeet(h)
-    av = avain(o, h, siirto=AVAIN[0], kiinni=lambda q: .20 * float(S_(q, n1 - 1.4, n1 - .5)), kulma=AVAIN[1])      # poikittain kämmenen kuopassa sormien tyven alla: sormet sulkeutuvat varren yli, ja rengas jää pikkusormen puolelta näkyviin
-    for q in av.children:
-        q.scale = (AVAIN[2],) * 3
-    Hiutale(o, av, o.t0 + .20 * (n1 - o.t0), AVAIN[3])
-
-    def liuku(t, i):                                                                      # sulkeutuvat sormet vetävät avaimen tyviensä alle: varsi on nyrkin sisällä, rengas tulee ulos pikkusormen puolelta
-        from mathutils import Matrix
-        w = float(S_(t, n1 - 1.35, n1 - .35))
-        if w < 1e-4:
-            return
-        P1, P2, W0 = (h.P[f"{q}.R"][min(i, len(h.P["wrist.R"]) - 1)] for q in ("finger2-1", "finger5-1", "wrist"))
-        ny = lambda q: q / np.linalg.norm(q)
-        kes_ = (P1 + P2) / 2
-        pit = ny(kes_ - W0)
-        siv = ny(P1 - P2 - pit * ((P1 - P2) @ pit))
-        nor = np.cross(siv, pit)
-        c = W0 * .30 + kes_ * .70 + np.column_stack([pit, siv, nor]) @ NYRKISSA
-        a = av.matrix_world.copy()
-        b = Matrix([[*map(float, q), 0] for q in np.column_stack([nor, -siv, np.cross(nor, -siv)])] + [[0, 0, 0, 1]])
-        ro = a.to_quaternion().slerp(b.to_quaternion(), w)
-        av.matrix_world = Matrix.Translation(a.translation.lerp(type(a.translation)(c), w)) @ ro.to_matrix().to_4x4()
-    o.joka(liuku)
-    W, F1 = h.P["wrist.R"], h.P["finger3-1.R"]
-    va = N.valo(o.s, (0, 0, 2), (0, 0, 1), 8, 1.0, (.80, .87, 1.0), "Kuu avaimessa")       # iso valo: pienestä sormien varjot näyttivät lialta sormenpäissä
-    va.visible_glossy = False
-    kes = lambda i: (W[min(i, len(W) - 1)] + F1[min(i, len(F1) - 1)]) / 2
-    ks = o.sile((W + F1) / 2, .8)
-    o.joka(lambda t, i: (setattr(va, "location", tuple(kes(i) + [-.75, .10, .85])), N.kohti(va, tuple(kes(i)))))
-    a = DE.seuraa(o, h, (-2.2, -1.0, 1.8), (0, 0, 1.3), 18, 1.4, (.74, .83, 1.0), "Kuutamo")
-    AL.vain(o, (va, a), [*h.osat, *av.children])
+    vap = .0011 * np.sin(t * 2 * PI * 7.3) * (.6 + .4 * np.sin(t * 1.7)) + .0007 * np.sin(t * 2 * PI * 9.1 + 1)      # fysiologinen vapina 7-9 Hz, alle kaksi milliä
+    av, kes, maa_ = avainkuva(o, h, e, "R", POIS, vap)
+    Hiutale(o, av, n1 - .45, ju_iholla[av.name](.030, .021) + [.0006, 0, 0])
+    k = kes[0]
+    va = N.valo(o.s, tuple(k + maa_([-.75, -.05, .80])), tuple(k), 7, .45, (.74, .84, 1.0), "Kuu avaimessa")
+    vb = N.valo(o.s, tuple(k + maa_([1.0, .35, .55])), tuple(k), 5, 1.0, (.58, .72, 1.0), "Hangen heijaste")
+    va.visible_glossy = vb.visible_glossy = False
+    AL.vain(o, (va, vb), [*h.osat, *av.children])
     DE._ei_heijastu(o)
-    jaljet(o, ko, e)
-    k = o.sile(h.P["head"], 1.6)
-    o.kamera(lambda t, i: (k[min(i, len(k) - 1)] + np.array([-.26, .04 - .05 * S_(t, o.t0, o.t1), .10]), ks[min(i, len(ks) - 1)] + np.array([.0, -.042, .0]), 50), 3.2, lambda t, i: kes(i), keinu=.2)
-
-
-KAANTO = .45                                                                           # nyrkin kääntö sulkeutumisen jälkeen (rad): rystyset näkyviin, ranne ei väänny ympäri
-AVAIN = ((.0110, -.0330, .004), (.978, .21), .80, (.001, -.026, .030))                     # avaimen siirto kämmenellä, suunta, koko; hiutaleen paikka avaimesta
-NYRKISSA = np.array([.022, -.053, .016])                                               # renkaan paikka kiinni olevassa nyrkissä: (sormia kohti, etusormea kohti, kämmenestä ulos), mitattu ihon poikkileikkauksista
 
 
 def k11(o):

@@ -125,7 +125,47 @@ class Esitys:
             self.lukitse_jalat(liike)
 
         if rauha and lukitse and liike in SEISOVAT:
+            self._jalat_maahan()
             self._elava()
+
+    def _jalat_maahan(self, ulos=.6):
+        """Seisoo haarallaan ja vähän etukenossa niin kuin tallenteessa 77_02: se asento on hahmon olemus eikä sitä muuteta (Niko 27.12.2026: "sehän oli se koko olemus"). Vain jalkaterät: pohjat tasan maahan, varpaat vain vähän ulospäin (ulos = osuus tallenteen kulmasta)."""
+        n, P = self.n, self.P()
+        f = self.G["spine05"] @ np.array([0, 0, 1.0])
+        su = float(np.arctan2(f[:, 0].mean(), f[:, 2].mean()))
+        nil = {p: P[f"foot.{p}"] * [1, 0, 1] + [0, self.luut[f"foot.{p}"]["paa"][1], 0] for p in "LR"}
+        for p in "LR":
+            z = self.G[f"foot.{p}"] @ np.array([0, 0, 1.0])
+            k = np.arctan2(z[:, 0], z[:, 2]) - su
+            k = float(np.median((k + np.pi) % (2 * np.pi) - np.pi)) * ulos
+            J = np.tile(Ry(np.array(su + k)), (n, 1, 1))
+            for l in self.G:
+                if l == f"foot.{p}" or (l.startswith("toe") and l.endswith(f".{p}")):
+                    self.G[l] = J.copy()
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil[p], np.ones(n), self.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+
+    def nollaa(self):
+        """Seisovan tallenteen nollaus suoraan seisontaan. CMU:n tallenteissa polvet ovat 14-28 astetta koukussa kaikilla kuudella mitatulla ihmisellä, vaikka he vain seisovat, ja lantio on 10 cm nilkkojen edessä: mittalaitteen nollakohta on väärä, ja Kullervo näytti apinalta (Niko 27.12.2026).
+        Liiketutkimuksessa sama korjataan mittaamalla ensin suora seisonta. Vain jalat ja lantion paikka muuttuvat; vartalo, pää, kädet ja liike ovat tallenteesta. Käytetään otoksissa, joissa hän seisoo rauhassa, ei haara-asentoon."""
+        n, P = self.n, self.P()
+        f = self.G["spine05"] @ np.array([0, 0, 1.0])
+        su = float(np.arctan2(f[:, 0].mean(), f[:, 2].mean()))
+        ete = np.array([np.sin(su), 0, np.cos(su)])
+        nil = {p: P[f"foot.{p}"].copy() for p in "LR"}
+        lon = (P["upperleg01.L"] + P["upperleg01.R"]) / 2
+        self.L = self.L - ete * (float(((lon - (nil["L"] + nil["R"]) / 2) @ ete).mean()) - .025)
+        P = self.P()
+        oik = np.linalg.norm(P["lowerleg01.L"][0] - P["upperleg01.L"][0]) + np.linalg.norm(P["foot.L"][0] - P["lowerleg01.L"][0])
+        kork = []
+        for p in "LR":
+            d = P[f"upperleg01.{p}"] - nil[p]
+            kork.append(np.sqrt(np.clip((.9955 * oik) ** 2 - d[:, 0] ** 2 - d[:, 2] ** 2, .01, None)) - d[:, 1])
+        k = np.minimum(*kork)
+        self.L[:, 1] += gauss(k, 6.0) if n > 12 else k
+        for p in "LR":
+            z = self.G[f"foot.{p}"] @ np.array([0, 0, 1.0])
+            self._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], nil[p], np.ones(n), z * [1, 0, 1] + ete * .5, tasan=True)
+        return self
 
     def _elava(self, maara=1.0):
         """Seisova ihminen ei ole patsas: paino vaihtuu hitaasti jalalta toiselle (3-6 s), lonkka laskee vapaan jalan puolelta ja hartiat vastaavat, hän hengittää. Jalat pysyvät maassa, liike on vain sivusuunnassa: matka oveen tai seinään ei muutu."""
@@ -454,7 +494,7 @@ class Esitys:
                     s = np.clip(((piste - hip) * r_).sum(1) / (r_ * r_).sum(1), -.15, 1.0)
                     d = piste - hip - s[:, None] * r_
                     lat = (d * ulk).sum(1)
-                    R = .160 - .045 * np.clip(s, 0, 1)
+                    R = .128 - .030 * np.clip(s, 0, 1)                                         # reisi ja kämmenen paksuus; 16 cm työnsi kädet irti kropasta kuin gorillalla (ihmisellä ranne on 13 cm lonkasta)
                     tar = np.sqrt(np.clip(R ** 2 - np.clip((d * d).sum(1) - lat ** 2, 0, None), 0, None)) - lat
                     kul = np.maximum(kul, np.clip(tar, 0, .2) / np.maximum(.25, (A - piste)[:, 1]))
                 root, rin = P["spine05"], P["spine01"]
@@ -462,7 +502,7 @@ class Esitys:
                     piste = kyy + (ran - kyy) * o
                     s = np.clip((piste - root)[:, 1] / (rin - root)[:, 1], -.4, 1.0)
                     d = piste - root - s[:, None] * (rin - root)
-                    tar = .235 * np.sqrt(np.clip(1 - (((d * ete).sum(1) - .05) / .21) ** 2, 0, None)) - (d * ulk).sum(1)
+                    tar = .212 * np.sqrt(np.clip(1 - (((d * ete).sum(1) - .05) / .21) ** 2, 0, None)) - (d * ulk).sum(1)
                     kul = np.maximum(kul, np.clip(tar, 0, .2) / np.maximum(.2, (A - piste)[:, 1]))
                 if kul.max() < .002:
                     break
@@ -863,3 +903,24 @@ def polvistu(e, su, tR, tL, t, askel=None, istuu=0.0):
         e.kaanna({l: 1.0 for l in luut}, R)
         e.kaanna({l: .35 for l in e.G if l.startswith("toe") and l.endswith(p)}, R)
     return e
+
+
+SELKA = ("root", "pelvis.L", "pelvis.R", "spine05", "spine04", "spine03", "spine02", "spine01", "clavicle.L", "clavicle.R", "shoulder01.L", "shoulder01.R", "neck01", "neck02", "neck03", "head")
+
+
+def kumarrus(luut, liike, ajat):
+    """Selän liike oikeasta tallenteesta: {luu: kumarrus eteen (rad)} tallenteen hetkillä ajat (s). Nikamat eivät liiku yhtä aikaa: noustessa lantio lähtee ensin ja pää tulee viimeisenä, laskeutuessa selkä painuu ja oikenee taas."""
+    G, _, _ = K.siirra(liike, luut, np.asarray(ajat, float) * 120 + 1)
+    f = G["root"] @ np.array([0, 0, 1.0])
+    f[:, 1] = 0
+    f /= np.linalg.norm(f, axis=1, keepdims=True)
+    ulos = {}
+    for l in SELKA:
+        if l in G:
+            u = G[l] @ np.array([0, 1.0, 0])
+            ulos[l] = np.unwrap(np.arctan2((u * f).sum(1), u[:, 1]))
+    return ulos
+
+
+# Oikeista tallenteista mitatut ajoitukset (sekuntia tallenteessa -> 0..1). Käsin tehdyt käyrät näyttivät töpöttelyltä ja kyykkyyn putoamiselta.
+POLVISTUU = np.array([[.20, 0], [.30, .02], [.40, .05], [.50, .08], [.60, .15], [.70, .23], [.80, .35], [.90, .47], [1.00, .58], [1.10, .64], [1.20, .69], [1.30, .76], [1.40, .85], [1.50, .92], [1.60, .96], [1.80, 1.0]])      # 23_03: lantion lasku, kun mies polvistuu toisen viereen

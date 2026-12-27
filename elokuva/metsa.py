@@ -151,14 +151,14 @@ def m_tykky(vyoryy=False):
     return m
 
 
-def m_havu():
-    """Havut: tumma, kylmä vihreä, kärjissä kuuraa. Puuosa ruskea."""
+def m_havu(kesa=False):
+    """Havut: tumma, kylmä vihreä, kärjissä kuuraa. Puuosa ruskea. kesa: ei kuuraa, uudet vaaleat vuosikasvut."""
     m, s, ul = uusi("Havu")
     P = s.n("ShaderNodeNewGeometry", ulos="Position")
-    vih = s.vari(s.ala(s.kohina(P, 3.0, 4, .6), .3, .7), (.012, .030, .020), (.034, .058, .034))
-    kuura = s.m("MULTIPLY", s.ala(s.kohina(P, 9.0, 4, .7), .46, .66), .55)
-    v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.62, .68, .74)), (.060, .042, .032))
-    v = s.vari(s.m("MULTIPLY", s.attr("puu", "Fac"), -1, raja=True), v, (.80, .84, .90))      # puu < 0: oksalle jäänyt lumi
+    vih = s.vari(s.ala(s.kohina(P, 3.0, 4, .6), .3, .7), *(((.016, .046, .012), (.052, .105, .022)) if kesa else ((.012, .030, .020), (.034, .058, .034))))
+    kuura = s.m("MULTIPLY", s.ala(s.kohina(P, 9.0, 4, .7), .46, .66), .30 if kesa else .55)
+    v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.115, .190, .034) if kesa else (.62, .68, .74)), (.060, .042, .032))
+    v = v if kesa else s.vari(s.m("MULTIPLY", s.attr("puu", "Fac"), -1, raja=True), v, (.80, .84, .90))      # puu < 0: oksalle jäänyt lumi
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .62, "Specular IOR Level": .30})
     mx = s.n("ShaderNodeMixShader", {0: .22, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.10, .16, .07)})})
     usva(s, ul, mx)
@@ -196,7 +196,7 @@ def kuuset(maa, alue=(-75, 75, -45, 170), tiheys=.052, siemen=4, vapaa=2.1, kiel
 
 class Metsa:
     """Kuuset lumineen. pudotus(i) = hetki, jolloin puu i pudottaa lumensa (inf = ei koskaan). Ennen: valkoinen tykkykuusi. Jälkeen: tumma kuusi, ja lumi on putoavina paakkuina ja pölynä."""
-    def __init__(self, o, maa, P, pudotus=None, lahella=34.0, kamera=(0, 0), poly_n=9000, siemen=2, tuuli=(.35, .15), kesto=6.0, tiheys=1.15, vokseli=.22):
+    def __init__(self, o, maa, P, pudotus=None, lahella=34.0, kamera=(0, 0), poly_n=9000, siemen=2, tuuli=(.35, .15), kesto=6.0, tiheys=1.15, vokseli=.22, kesa=False):
         self.kesto, self.tiheys, self.vokseli = kesto, tiheys, vokseli
         self.o, self.maa, self.P = o, maa, P
         z = np.load(PUU)
@@ -208,7 +208,7 @@ class Metsa:
         ko = P[:, 3] / KORK
         vy = bool((np.isfinite(self.tp) & (self.tp > o.t0 - 2)).any())
         self.ml, self.mv = m_tykky(), m_tykky(True) if vy else None
-        self.mh = m_havu()
+        self.mh = m_havu(kesa)
         self.lumet = []
         for k in range(6):
             j = np.flatnonzero(self.laji == k)
@@ -545,7 +545,7 @@ def seisoo(o, h, maa, suunta, paikka=(0, 0), a=.8, nop=.4, rauha=.5, syv=None):
     """Hän seisoo hangessa: jalat ovat painuneet lumeen. Jäällä ja tiellä ei painuta."""
     syv = (.20 if getattr(maa, "uppo", 0) else 0.0) if syv is None else syv
     e = TU.maahan(M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * nop)], o.t, suunta=suunta, paikka=(paikka[0], -paikka[1]), rauha=rauha), maa, vara=syv)
-    e.rennot(suunta)
+    e.kadet_irti()                                                                        # kädet roikkuvat niin kuin tallenteen ihmisellä; laskettu asento (rennot) näytti gorillalta (Niko 27.12.2026)
     _tukka(o, h)
     if getattr(o, "hanki", None) and syv > .05:
         o.hanki.lisaa(HK.kengat(h, e, len(o.t)))
@@ -588,8 +588,8 @@ def aukion_metsa(o, maa, P, keskus=(0, 0), sade=AUKIO):
     return Metsa(o, maa, P, np.where(aukiolla(P, keskus, sade), -np.inf, np.inf))
 
 
-def ei_pudotusta(o, maa, P, paljaana=False):
-    return Metsa(o, maa, P, np.full(len(P), -np.inf if paljaana else np.inf))
+def ei_pudotusta(o, maa, P, paljaana=False, kesa=False):
+    return Metsa(o, maa, P, np.full(len(P), -np.inf if paljaana or kesa else np.inf), kesa=kesa)
 
 
 def m01(o):

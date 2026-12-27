@@ -513,6 +513,133 @@ def avain(o, h, p="R", siirto=(0, 0, 0), kiinni=lambda t: 0.0, kulma=(.82, .57),
     return ju
 
 
+def kuppi(h, o, p="R", koukku=.34, yhdessa=1.0, peukalo=.35):
+    """Rento kämmen, jolla lepää jotain (malli: valokuva vanhasta avaimesta kämmenellä): sormet vierekkäin ja loivasti koukussa, pikkusormi enemmän, peukalo levossa sivulla. Kutsutaan nayttele-kutsun jälkeen."""
+    from mathutils import Quaternion
+    a, j, m = h.arm.animation_data.action, h.luut, 1 if p == "L" else -1
+    sivu = j[f"finger2-1.{p}"]["paa"] - j[f"finger5-1.{p}"]["paa"]
+    f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
+    nor = np.cross(sivu, f0) * -m
+    q = lambda ak, kul, n: Quaternion([math.cos(kul / 2), *map(float, math.sin(kul / 2) * (h.lepo[n].T @ (H.C @ (ak / np.linalg.norm(ak)))))])
+    for s in range(1, 6):
+        for k in range(1, 4):
+            n = f"finger{s}-{k}.{p}"
+            if s == 1:                                                                     # peukalo: kääntyy kämmenen reunan viereen, kärki sormien suuntaan
+                r = q(np.array([0, -m * 1.0, .45]), m * math.radians(peukalo * (26, 14, 10)[k - 1]), n) @ q(nor, m * math.radians(-peukalo * (34, 6, 2)[k - 1]), n)
+            else:
+                r = q(sivu, -m * math.radians(koukku * (46, 62, 40)[k - 1] * (.72, .88, 1.05, 1.25)[s - 2]), n)
+                if k == 1:
+                    r = r @ q(nor, m * math.radians(yhdessa * {2: -10.5, 3: 0, 4: 7.0, 5: 13.0}[s]), n)
+            polku = f'pose.bones["{n}"].rotation_quaternion'
+            for c in [a.fcurves.find(polku, index=i) for i in range(4)]:
+                if c is not None:
+                    a.fcurves.remove(c)
+            h.arm.pose.bones[n].rotation_mode = "QUATERNION"
+            h._kayra(a, polku, np.asarray(o.ruudut)[:1], np.array([list(r)]))
+
+
+ju_iholla = {}                                                                        # avaimen nimi -> iholla(): mihin hiutale laskeutuu
+
+
+def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=1.0):
+    """Vanha avain lepää kämmenellä painovoiman mukaan: rengas kämmenen kuopassa, kärki sormien tyvellä. Paikka lasketaan ihon oikeasta pinnasta: avain lasketaan ylhäältä, kunnes se koskettaa, joten se ei leiju eikä uppoa.
+    rengas, karki = (osuus ranteesta keskisormen tyveen, siirto peukaloon päin m). Käsi ei saa muuttaa sormiensa asentoa tämän jälkeen: avain kulkee ranteen mukana."""
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+    m = N.aine("Vanha avain", (.46, .35, .23), .34, .9)
+    a = np.linspace(0, 2 * PI, 24)
+    osat = [PY.Q.putki("avaimen rengas", [(.0, .0125 * math.cos(q), .0125 * math.sin(q)) for q in a], .0023, m, 12),
+            PY.Q.putki("avaimen varsi", [(0, -.0125, 0), (0, -.018, 0), (0, -.030, 0), (0, -.064, 0)], [.0030, .0036, .0027, .0024], m, 14),
+            PY.Q.laatikot("avaimen lehti", [(0, -.057, .0080), (0, -.0485, .0060)], [(.0028, .0050, .013), (.0028, .0042, .009)], m, viiste=.0006)]
+    ju = PY._tyhja("avain")
+    for q in osat:
+        q.parent = ju
+    o.s.frame_set(int(o.ruudut[0]))
+    dg = bpy.context.evaluated_depsgraph_get()
+    ob = h.ob.evaluated_get(dg)
+    me = ob.to_mesh()
+    v = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", v)
+    M_ = np.array(ob.matrix_world)
+    V = v.reshape(-1, 3) @ M_[:3, :3].T + M_[:3, 3]
+    W, K3 = h.P[f"wrist.{p}"][0], h.P[f"finger3-1.{p}"][0]
+    lah = np.linalg.norm(V - (W + K3) / 2, axis=1) < .19
+    F = [tuple(q.vertices) for q in me.polygons if lah[q.vertices[0]]]
+    pinta = BVHTree.FromPolygons([tuple(q) for q in V], F)
+    ob.to_mesh_clear()
+    pit = (K3 - W)
+    siv = h.P[f"finger2-1.{p}"][0] - h.P[f"finger5-1.{p}"][0]
+    siv = siv / np.linalg.norm(siv)
+    yl = np.array([0, 0, 1.0])
+
+    def osuu(x):                                                                           # ihon korkeus pisteen x alla (kämmen on ylöspäin)
+        q = pinta.ray_cast(Vector((float(x[0]), float(x[1]), float(x[2]) + .08)), Vector((0, 0, -1)))[0]
+        return float(q[2]) if q is not None else -9.0
+    A, B = W + pit * rengas[0] + siv * rengas[1], W + pit * karki[0] + siv * karki[1]
+    d = B - A
+    d[2] = 0
+    d /= np.linalg.norm(d)
+    n = np.array([-d[1], d[0], 0])
+    ux = np.linspace(-.0125, .064, 26) * koko                                               # näytteet avaimen pituudelta ja renkaan leveydeltä
+    piste = lambda u: A + d * u
+    r = np.array([max(osuu(piste(u) + n * w) for w in ((-.0125, -.006, 0, .006, .0125) if u < .0126 else (-.002, .002)) ) for u in ux]) + .0024 * koko
+    # suora, joka lepää kahden korkeimman tukipisteen varassa: painopiste (varren alussa) niiden välissä
+    parhaat = None
+    for i in range(len(ux)):
+        for k in range(i + 4, len(ux)):
+            if ux[i] < .018 * koko < ux[k]:
+                su = r[i] + (ux - ux[i]) * (r[k] - r[i]) / (ux[k] - ux[i])
+                yli = float((r - su).max())
+                if yli < .0004:
+                    ko = r[i] + (.018 * koko - ux[i]) * (r[k] - r[i]) / (ux[k] - ux[i])
+                    if parhaat is None or ko < parhaat[0]:
+                        parhaat = (ko, i, k)
+    _, i, k = parhaat if parhaat else (0, 0, len(ux) - 1)
+    kal = (r[k] - r[i]) / (ux[k] - ux[i])
+    lin = d + yl * kal
+    lin /= np.linalg.norm(lin)
+    z = np.cross(n, lin)
+    c = np.array([*A[:2], r[i] - ux[i] * kal])
+    M.VIESTIT.append(f"AVAIN: tukipisteet {ux[i] * 1000:.0f} ja {ux[k] * 1000:.0f} mm, kallistus {math.degrees(math.atan(kal)):.0f} astetta")
+    R0 = np.column_stack([z if z[2] > 0 else -z, -lin, np.cross(z if z[2] > 0 else -z, -lin)]) * koko      # x = kämmenestä ulos, -y = varren suunta, lehti sivulla
+    G0 = h.Gb[f"wrist.{p}"][0]
+    c_, R_ = G0.T @ (c - W), G0.T @ R0
+
+    def iholla(pit_, siv_):                                                                # pisteen (matka renkaasta kärkeä kohti, sivulle) paikka ihon pinnalla avaimen akseleissa
+        w = c + R0 @ np.array([0, -pit_, siv_]) / koko
+        w[2] = osuu(w)
+        return R0.T @ (w - c) / koko ** 2
+    ju_iholla[ju.name] = iholla
+
+    def f(t, i_):
+        q = min(i_, len(h.P[f"wrist.{p}"]) - 1)
+        G = h.Gb[f"wrist.{p}"][q]
+        R, x = G @ R_, h.P[f"wrist.{p}"][q] + G @ c_
+        ju.matrix_world = Matrix([[*map(float, R[b]), float(x[b])] for b in range(3)] + [[0, 0, 0, 1]])
+    o.joka(f)
+    return ju
+
+
+def avainkuva(o, h, e, p, su, vapina=0.0):
+    """Hän katsoo avainta kämmenellään: sama ote ja sama kuva kahdesti elokuvassa (p07c lampun valossa ovella, k10b kuutamossa pihalla). Kutsutaan esityksen e jälkeen; hoitaa asennon, vaatteet, avaimen ja kameran. Palauttaa (avain, kämmenen keskikohta (n, 3)).
+    Mitat haettu koestudiossa 27.12. valokuvan mukaan: kämmen melkein vaakasuorassa, sormet yhdessä loivassa kupissa, avain lepää kahden tukipisteen varassa."""
+    m = 1 if p == "L" else -1
+    e.kammenelle(p, su, 1.0, korkeus=(-.24 + np.asarray(vapina) + 0 * o.t)[:, None], eteen=.32, sisaan=.10, kaanto=38, kallista=3.0)
+    ka = e.P()[f"wrist.{p}"] + np.array([math.sin(su) * .05, .06, math.cos(su) * .05])
+    e.katso(ka, .75)
+    e.katse(ka, 1.0)
+    DE.nayttele(o, h, e, (.35, .2) if p == "R" else (.2, .35), kangas=False)
+    kuppi(h, o, p, .50, 1.7, .5)
+    av = avain_kammenella(o, h, p)
+    kes = o.sile((h.P[f"wrist.{p}"] + h.P[f"finger3-1.{p}"]) / 2, .6)
+    c, s = math.cos(su), math.sin(su)
+    maailmaan = lambda v: np.array([c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]])       # vektori hänen suunnassaan (0 = -y): x = hänen vasemmalleen
+    u = lambda t: float(M.pehmea(t, o.t0 - 1.0, o.t1 + 1.0))
+    q = lambda i: kes[min(i, len(kes) - 1)]
+    o.kamera(lambda t, i: (q(i) + maailmaan(np.array([m * .03, -.33, .55]) * (1.06 - .12 * u(t))), q(i) + maailmaan([-m * .012, -.012, .012]), 80), 5.6, lambda t, i: q(i) + np.array([0, 0, .012]), keinu=.12)
+    return av, kes, maailmaan
+
+
 def pihalta(o, het, rev=None, luisu=None, **k):
     """Laajakuva pihalta: iso musta talo, pieni mies kuistin lampun alla, taivas. het = [(hetki, voima)]."""
     het = [q if isinstance(q, (tuple, list)) else (q, 1.0) for q in het]

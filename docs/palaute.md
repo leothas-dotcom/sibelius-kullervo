@@ -15,6 +15,8 @@ Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu kosk
 
 Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja vasta sitten sama muihin kohtiin. **Enintään yksi korjaus.** Jos se ei riitä, tapa on väärä: valitaan kohdan 5 yksinkertaisempi ratkaisu eikä hiota.
 
+**Korjataan vain se, mistä Niko huomautti** (27.12. aamuyö). "Kädet näyttävät gorillamaisilta" tarkoittaa käsiä, ei koko asentoa. Jos korjaus näyttää vaativan jonkin muun muuttamista, se jätetään rauhaan ja Nikolle sanotaan yksi lause. Ei kiirettä: yksi asia kerrallaan, katsotaan isona oikeassa kohtauksessa, vasta sitten seuraava.
+
 ## Toistuvat asiat ja tapa, joka toimii
 | Asia | Katselut | Näin se tehdään oikein |
 |---|---|---|
@@ -24,6 +26,8 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 | tavallinen seisova ihminen lampun edessä. Varjo ei kurota, ei veny eikä kosketa |
+| Istuminen | 5 | `askel.istuva` + tallenne: 14_31 (penkki, portaat), 82_05 (maassa). Tuki mitataan: `KUVA=1 mittaa.py` tulostaa TUKI-rivit (istuin, kengät, selkä mm pinnasta) |
+| Seisominen rauhassa | 5 | tallenne 113_16 ja `.nollaa()`: CMU-tallenteissa polvet ovat seistessä 14–28 astetta koukussa, nollakohta on väärä. Haara-asento (77_02) jää muualle |
 | Mikään ei mene läpi | 2 4 5 | asento valitaan niin, että väliin jää ilmaa; ei korjata jälkikäteen senteillä |
 | Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
 | Pyörän vauhti | 1 2 4 5 | yksi nopeuskäyrä koko ajolle (`ajo.py`), musiikki näkyy railoissa ja kamerassa |
@@ -32,7 +36,8 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kuva osuu musiikkiin | 1 2 4 5 | hetki datasta nimellä; ele osuu iskuun, ei ala siitä |
 | Pysäkin kyltti ja muut oikeat esineet | 2 4 5 | oikea kuva viereen ennen mallintamista |
 | Puut | 1 4 5 | samat puut kuin kehutuissa kuvissa (lumiset kuuset, harju); jos ei ole, puu jätetään kuvasta |
-| Villapaita | 1 2 3 4 | nykyinen neule, ei muutoksia |
+| Villapaita | 1 2 3 4 5 | nykyinen neule poimuineen ja väljyyksineen, ei muutoksia. Sileä versio oli "muovipussi" |
+| Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
 
@@ -44,40 +49,47 @@ Tilat: **tehty** = korjattu, Niko ei ole vielä nähnyt · **tekeillä** · **te
 | 1 | koko elokuva | karkea tyyli on lopullinen tyyli | tehty (päätös) |
 | 2 | koko elokuva | tukka blondimmaksi, ei punertava | tehty |
 | 3 | koko elokuva | Bournemouth 1970: joka isku, trioli ja paisutus tarkistettu äänestä | tehty |
-| 4 | a02c–a08 | pyörällä on massa: tasainen kiihdytys | tehty, viimeistely kesken (alamäki a05, poljin iskuille) |
-| 5 | m12–m13 | lumimyrskyä enemmän jo noin 2:55 alkaen | tekeillä |
-| 6 | m16 | porot toistensa läpi ("ei se mitään") | tekeillä |
-| 7 | y02–y07, v01 | pysäkkikyltti: levy tolpan päästä sivulle, matala letterbox | tekeillä |
-| 8 | y08 | pöllön lähtö: katse ja ylävartalo ensin, ei töpöttelyä | tekeillä |
-| 9 | y18 | polvistuminen: ei outoa askelta eikä terävää kyykkyä | tekeillä |
-| 10 | y19b | kädet nousevat kuin demonilla | tekeillä |
+| 4 | a02c–a08 | pyörällä on massa: tasainen kiihdytys | tehty |
+| 5 | m12–m13 | lumimyrskyä enemmän jo noin 2:55 alkaen | tehty: lumi seuraa musiikin voimaa jo ennen kasvua |
+| 6 | m16 | porot toistensa läpi ("ei se mitään") | tehty: rungot eivät mene toistensa läpi |
+| 7 | y02–y07, v01 | pysäkkikyltti: levy tolpan päästä sivulle, matala letterbox | tehty: lippukilpi 80 x 34 cm, oikean merkin mukaan |
+| 8 | y08 | pöllön lähtö: katse ja ylävartalo ensin, ei töpöttelyä | tehty: lähtö tallenteesta, yksi askel |
+| 9 | y18 | polvistuminen: ei outoa askelta eikä terävää kyykkyä | tehty: vajoaminen tallenteen rytmissä |
+| 10 | y19b | kädet nousevat kuin demonilla | tehty: kädet jäävät reisille, yksi syvä henkäys |
 | 11 | y20–y20b | vedenrenkaat täsmälleen pizzicatoihin | tehty datassa, liikkeessä katsomatta |
-| 12 | v01 | kääntyminen pysäkillä | tekemättä |
-| 13 | p03–p05 | ensin matka, ÄIJÖLÄ vasta perillä | tekemättä |
-| 14 | p04 | kodin ikoni pois kartalta | tekemättä |
-| 15 | p05 | piirrettyä taloa ei näytetä oikean talon päällä | tekemättä |
-| 16 | p06–p07 | kävely kotiin metsäkohtauksen tavalla | tekemättä (tapa valmiina: `kotipiha.kavelee`) |
-| 17 | p07c–p07d | avain: hän vain katsoo sitä, oikea ote | tekemättä |
-| 18 | p08–p10 | käsien ja koputuksen tarkkuus | tekemättä |
+| 12 | v01 | kääntyminen pysäkillä | tehty: jalat paikallaan, katse seuraa bussia |
+| 13 | p03–p05 | ensin matka, ÄIJÖLÄ vasta lopussa: kartalla kuluu yö ja päivä → p04b bussin sisältä auringonlasku järven yllä, näyttö SEURAAVA ÄIJÖLÄ → perillä sininen hämärä, ei kylttejä | tehty |
+| 14 | p04 | kodin ikoni pois kartalta | tehty |
+| 15 | p05 | piirrettyä taloa ei näytetä oikean talon päällä | tehty |
+| 16 | p06–p07 | kävely kotiin metsäkohtauksen tavalla | tehty: metsän kävely |
+| 17 | p07c, k10b | avain: hän vain katsoo sitä, oikea ote | tehty: `kotipiha.avainkuva` (koestudio valokuvan mukaan), sama kuva ovella ja lopussa |
+| 18 | p08–p10 | käsien ja koputuksen tarkkuus | tehty: käsi nousee ihmisen vauhdilla, hän seisoo kauempana ovesta |
 | 19 | p10–p12 | lyönnit oveen orkesterin sykkeeseen | tehty datassa, liikkeessä katsomatta |
-| 20 | p13–p14 | takauma alkaa siitä, missä oboe ja viulu alkavat (`syke`) | tekemättä |
-| 21 | p14l | liian nopeat liikkeet siirtymässä nuoruuteen | tekemättä |
-| 22 | p14, p14k | kesän taustapuut rumat, ruoho hyvä | tekemättä |
-| 23 | p14k | isän varjo: ei alien-kättä, varjo ei kosketa häntä | tekemättä |
-| 24 | k06 | kääntyminen koodassa | tekemättä (tallenne valmiina: `askel.Kaanto`) |
-| 25 | k07 | kääntyminen, kun isän varjo tulee | tekemättä (sama) |
-| 26 | k08–k10 | kyyry: hartiat korvissa | tekemättä |
-| 27 | k08b–k10 | polvet ilmassa (mitattu 2–3 cm) | tekemättä |
-| 28 | k08b–k10 | leijuu, liian lähellä ovea | tekemättä |
-| 29 | k11 | lopun kävely hiippailua | tekemättä |
+| 20 | p13–p14 | takauma alkaa siitä, missä oboe ja viulu alkavat (`syke`) | tehty: alkaa ensimmäisestä näppäyksestä |
+| 21 | p14l | liian nopeat liikkeet siirtymässä nuoruuteen | tehty: kamera liikkuu, ei hän |
+| 22 | p14, p14k | kesän taustapuut rumat, ruoho hyvä: puut tehdään hyvin, niitä ei oteta pois | tehty: tuuheat koivut ja kuuset 35–60 m päässä, latvat kuvassa, auringon linja vapaana |
+| 23 | p14k | isän varjo: ei alien-kättä, ei kosketa; käsi ei saa katketa | tehty: tallenteen ihminen, koko varjo mahtuu ovelle |
+| 30 | p14–p14k | istuu portailla kuin hiippari, kädet polvilla | tehty: tallenne 14_31 (`askel.istuva`), istuin mitattu pintaan |
+| 31 | v01b, p01, p05 | bussin ikkunat kuin akvaario | tehty: samat penkit kuin sisäkuvassa, tummat lasit, ei vaahtoa alareunassa |
+| 32 | kaikki | käsien asennot gorillamaiset | tehty: roikkuvat kädet tallenteesta sellaisinaan, sormet rentoina |
+| 33 | p05 | "pieni apina" bussia vasten; bussi ajaa päälle | tehty: tallenne 113_16 nollattuna suoraan seisontaan (`liike.nollaa`), 1,7 m bussista |
+| 34 | y02–y04c, k08b–k10 | istuminen laskettua: sormet kynsinä, leijui 2–4 cm | tehty: 14_31 penkillä, 82_05 ovea vasten; mitattu 0–5 mm pinnasta |
+| 24 | k06 | kääntyminen koodassa | tehty: hän on jo pihalla, kävelee ja pysähtyy (tallenne 91_10) |
+| 25 | k07 | kääntyminen, kun isän varjo tulee | tehty: sama tallenne kääntyy ja lähtee kohti ovea |
+| 26 | k08–k10 | kyyry: hartiat korvissa | tehty: ei polvistu, vaan istuu selkä ovea vasten |
+| 27 | k08b–k10 | polvet ilmassa (mitattu 2–3 cm) | tehty (sama) |
+| 28 | k08b–k10 | leijuu, liian lähellä ovea | tehty (sama) |
+| 29 | k11 | lopun kävely hiippailua | tehty: metsän kävely |
 
-## Samat viat muualla (mittari löysi, Niko ei ole maininnut)
-y13, y14, y21 konekävely · y10, p14b, p14c töpöttelevä kääntyminen · a05 alamäessä vauhti muuttuu äkisti · y11 hän pysähtyy juoksusta yhdessä hetkessä · uusilla ajoilla pienet läpimenot: y18 käsivarsi reiteen 18 mm, y19 sormet, y16b ja y18b otsalamppu, p07d käsivarsi, p12 kämmen päähän 14 mm, k06 sormet, v01b kenkä. Kaikki tekemättä.
+## Samat viat muualla (Niko ei ole maininnut)
+Korjattu samalla tavalla: tiekävelyt y13, y14 ja y21 tallenteesta · y10 ja y22 ilman astelua, ja kämmen silmien yltä pois (ei onnistunut neljällä yrityksellä) · k01 ei enää käänny ennen leikkausta · p14b ja p14c ilman kääntymistä.
 
 ## Tätä ei saa rikkoa (Niko kehunut)
 Alku 0:00–0:16 · hymy ja nousu huipulle 1:06 · fermaatti tien päässä · porokohtaus m03–m09: kävely ja kädet · riekko · porot juoksevat kaukana · sutiminen · pöllö · bussin ohiajo ja katoaminen, hänen reaktionsa · tuuban valot · lumi tien yli ja tähdet triangelilla (lempikohta) · huuto · auringon tulo · bussi harjulla · talon piirtäminen huuruun · lumi putoaa kuusista, valot sammuvat, tähdet · kesän ruoho · nousu ja kiinni oleva ovi osuvat musiikkiin · oven hakkaaminen, hengitys ja voima, joka hajottaa maailman · epäselvyys siitä, kumpi sulkee oven · lopun ikkunavalo.
 
 ## Yksi nopea tarkistus korjauksen jälkeen (ei kierroksia)
+**Asennot ja kädet isona ennen renderöintiä:** `NOPEA=1 KUVA=1 ELOKUVA=koti ./elokuva/aja.sh mittaa.py <kansio> 900 kaikki`, sitten `python elokuva/kadet.py <kansio> ark.jpg 2`: joka otoksen vartalo ja molemmat kädet kohtauksen kameran suunnasta, ja lokissa TUKI-rivit: istuuko ja seisooko hän pinnalla.
+
 `tarkistus.py <uusi> <edellinen>` kertoo yhden asian: **muuttuiko mikään kohtaus, jonka ei pitänyt muuttua.** Jos muuttui, muutos perutaan. Listan muut rivit ovat vihjeitä siitä, missä otoksessa sama vika voi olla; niitä ei jahdata tyhjäksi. `koko.py` merkitsee videon nimeen TARKISTAMATTA, jos tätä ei ole ajettu.
 
 Mittarin koe 27.12.: karkeasta 2 löytyivät kaikki 13 otosta, joiden liikkeestä Niko huomautti. Rajat on viritetty samaan versioon. Hartioita, sormia, varjoja, puita ja tarinaa se ei näe.

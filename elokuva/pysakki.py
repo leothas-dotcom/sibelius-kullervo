@@ -652,7 +652,7 @@ class Bussi:
         """Etuoven kaksi lehteä: ensin ulos kyljestä, sitten kumpikin omalle puolelleen. Kiinni ollessa ovi on kyljen pinnassa (_m_kori)."""
         ke, la = N.aine("Oven kehys", (.012, .013, .015), .35), uusi("Oven lasi")
         m, s, ul = la
-        s.t.links.new(s.n("ShaderNodeMixShader", {0: s.m("MULTIPLY", s.n("ShaderNodeFresnel", {"IOR": 1.45}), .8), 1: s.n("ShaderNodeBsdfTransparent", {"Color": (.62, .68, .70)}), 2: s.n("ShaderNodeBsdfGlossy", {"Roughness": .04})}).outputs[0], ul.inputs[0])
+        s.t.links.new(s.n("ShaderNodeMixShader", {0: s.m("MULTIPLY", s.n("ShaderNodeFresnel", {"IOR": 1.45}), .8), 1: s.n("ShaderNodeBsdfTransparent", {"Color": (.44, .47, .48)}), 2: s.n("ShaderNodeBsdfGlossy", {"Roughness": .04})}).outputs[0], ul.inputs[0])
         ulos, L, z0, z1, kor = [], .60, .40, 2.44, self.isa
         for sg in (-1, 1):
             c = (z0 + z1) / 2
@@ -724,8 +724,8 @@ class Bussi:
         loska = TAI(loska, J_(pera, s.ala(s.m("ADD", lk, s.m("MULTIPLY", s.m("SUBTRACT", 1.45, z), .42)), .42, .86), .80), s.m("MULTIPLY", s.ala(z, 2.98, 3.03), .9))
         b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": s.vari(loska, maali, (.56, .60, .67)), "Roughness": s.m("ADD", .28, s.m("MULTIPLY", loska, .45)), "Coat Weight": s.m("SUBTRACT", .8, s.m("MULTIPLY", loska, .8)), "Coat Roughness": .06})
         fre = s.n("ShaderNodeFresnel", {"IOR": 1.52})
-        lasi = s.n("ShaderNodeMixShader", {0: fre, 1: s.n("ShaderNodeBsdfTransparent", {"Color": s.vari(keula, (.50, .55, .57), (.72, .77, .79))}), 2: s.n("ShaderNodeBsdfGlossy", {"Roughness": .03})})
-        hu = J_(lasia, s.ala(s.m("ADD", lk, s.m("MULTIPLY", s.m("SUBTRACT", 1.5, z), .30)), .56, .86), .55)                                                                            # huurretta lasien alareunassa
+        lasi = s.n("ShaderNodeMixShader", {0: fre, 1: s.n("ShaderNodeBsdfTransparent", {"Color": s.vari(keula, (.31, .33, .34), (.60, .64, .65))}), 2: s.n("ShaderNodeBsdfGlossy", {"Roughness": .03})})
+        hu = J_(lasia, s.ala(z, 1.25, .98), .10)                                                                            # ohut tasainen huuru lasien alareunassa; läikikäs huurre näytti vaahdolta
         lasi = s.n("ShaderNodeMixShader", {0: hu, 1: lasi, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.7, .75, .8)})})
         x_ = s.n("ShaderNodeMixShader", {0: lasia, 1: b, 2: lasi})
         # valot pinnassa: kapeat LED-nauhat
@@ -742,25 +742,36 @@ class Bussi:
 
     def _sisus(self, sisa):
         o, ulos = self.o, []
-        lat, har, kan, kel = N.aine("Bussin lattia", (.055, .058, .065), .6), N.aine("Bussin seina", (.42, .43, .44), .6), N.aine("Istuin", (.018, .10, .16), .85), N.aine("Tanko", (.80, .42, .03), .35)
+        lat, har, kel = N.aine("Bussin lattia", (.055, .058, .065), .6), N.aine("Bussin seina", (.42, .43, .44), .6), N.aine("Tanko", (.80, .42, .03), .35)
         ulos += [Q.laatikot("b_lattia", [(-.1, 0, .32)], [(11.4, 2.40, .06)], lat), Q.laatikot("b_katto", [(-.35, 0, 2.60)], [(10.8, 2.30, .05)], har), Q.laatikot("b_perä", [(-5.55, 0, 1.4)], [(.5, 2.35, 2.2)], har),
                  Q.laatikot("b_alusta", [(0, 0, .30)], [(11.0, 1.55, .20)], N.aine("Alusta", (.006, .006, .007), .9))]
-        led = Q.m_valo("Sisavalo", (.86, .94, 1.0), 5.0 * sisa)
+        led = Q.m_valo("Sisavalo", (1.0, .90, .76), 5.0 * sisa)
         ulos += [Q.laatikot("b_led", [(-.3, y, 2.568) for y in (-.62, .62)], [(10.2, .07, .012)], led)]
-        ist, nojat = [], []
+        # penkit ovat samat kuin bussin sisäkohtauksessa (huurulasi.BussinSisus): tumma kuvioitu plyysi, musta kuori, keltainen kädensija. Turkoosit tasaväriset laatikot näyttivät lasin läpi akvaariolta.
+        import huurulasi as HL
+        ply, kuori = HL._m_kangas(), HL._m_muovi("Tumma muovi", (.030, .032, .036), .45, .4)
+        ist, noj, kuo, jal, kah = [], [], [], [], []
         for x in np.arange(-4.7, 3.0, .80):
             for y in (-.92, -.49, .49, .92):
                 if y < 0 and abs(x - .30) < 1.0:                                                            # oven kohta vapaana
                     continue
-                kor = .12 if x < -1.6 else 0.0
-                ist.append((x, y, .80 + kor)); nojat.append((x - .20, y, 1.16 + kor))
-        ulos += [Q.laatikot("b_istuimet", ist, [(.42, .39, .09)], kan, viiste=.035), Q.laatikot("b_nojat", nojat, [(.075, .39, .68)], kan, viiste=.033), Q.laatikot("b_istuinjalat", [(x, y, z - .25) for x, y, z in ist], [(.08, .08, .42)], lat)]
+                L = .35 + (.12 if x < -1.6 else 0.0)
+                ist.append(HL._pehmuste((x + .10, y, L + .425), (.44, .41, .10), .042, painuma=.014))
+                noj.append(HL._pehmuste((x - .195, y, L + .80), (.080, .41, .66), .038, kaari=.022))
+                kuo.append(HL._pehmuste((x - .232, y, L + .78), (.040, .415, .69), .018, kaari=.022))
+                jal.append((x + .06, y, L + .19))
+                if abs(y) < .6:
+                    s_ = np.sign(y)
+                    kah.append([(x - .285, y - s_ * .19, L + 1.02), (x - .285, y - s_ * .20, L + 1.14), (x - .285, y - s_ * .10, L + 1.185), (x - .285, y + s_ * .03, L + 1.17), (x - .285, y + s_ * .06, L + 1.10)])
+        ulos += [HL._yhdessa("b_istuimet", ist, ply), HL._yhdessa("b_nojat", noj, ply), HL._yhdessa("b_nojat_kuoret", kuo, kuori), Q.laatikot("b_istuinjalat", jal, [(.05, .28, .38)], kuori, viiste=.012)]
+        ulos += [Q.putki(f"b_nojat_kahva{k}", q, .0125, kel, 10) for k, q in enumerate(kah)]
+        ulos += [Q.laatikot("b_linjakotelo", [(float(self._nokka(2.62)) - .24, 0, 2.62)], [(.02, 1.75, .32)], kuori)]                                                        # linjakilven tausta: numerot eivät näy peilikuvana bussin läpi
         for k, (x, y) in enumerate([(3.6, -.62), (3.6, .62), (1.2, -.62), (-.6, -.62), (1.2, .30), (-2.2, .30), (-2.2, -.30), (4.9, .5)]):
             ulos += [Q.putki(f"b_tanko{k}", [(x, y, .35), (x, y, 1.4), (x, y, 2.57)], .017, kel, 10)]
         ulos += [Q.putki(f"b_kaide{y}", [(-4.8, y, 2.18), (0, y, 2.18), (4.6, y, 2.18)], .015, kel, 10) for y in (-.34, .34)]
         self.sisavalot = []
         for x in (-3.8, -.3, 3.2):
-            v = N.valo(o.s, (x, 0, 2.52), (x, 0, 0), 46 * sisa, 1.0, (.86, .93, 1.0), "Bussin sisavalo")
+            v = N.valo(o.s, (x, 0, 2.52), (x, 0, 0), 85 * sisa, 1.0, (1.0, .90, .76), "Bussin sisavalo")
             v.data.shape, v.data.size, v.data.size_y, v.parent, v.visible_glossy = "RECTANGLE", 3.2, 1.4, self.isa, False
             v.data.volume_factor = 0
             self.sisavalot.append(v)

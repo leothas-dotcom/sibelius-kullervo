@@ -713,7 +713,7 @@ class Ihminen:
         et = m_("SQRT", m_("ADD", m_("MULTIPLY", dx, dx), m_("MULTIPLY", dy, dy)))
         puoli = m_("ADD", m_("MULTIPLY", m_("SIGN", x[0]), 4.0), m_("MULTIPLY", m_("SIGN", x[2]), 9.0))
         f3 = poimu(m_("MULTIPLY", ka, 3.6), m_("MULTIPLY", et, 5.0), puoli, 21.0)
-        a_ka = m_("MULTIPLY", m_("MULTIPLY", ala(et, .035, .10), ala(et, .12, .26, 1.0, 0.0)), .0100)
+        a_ka = m_("MULTIPLY", m_("MULTIPLY", ala(et, .035, .10), ala(et, .12, .26, 1.0, 0.0)), m_("ADD", .0030, m_("MULTIPLY", .0055, ala(x[2], .0, -.05))))                 # rinnassa vain 3 mm: syvemmät säteittäiset vedot piirsivät rintaan pussit (Niko 27.12.2026); selässä ennallaan
         a_ka = m_("MULTIPLY", a_ka, m_("MULTIPLY", ala(ax, .01, .07), ala(m_("ABSOLUTE", x[2]), .01, .05)))      # puolikkaiden rajalla nolla: muuten keskelle rintaa repeää kuoppa
         f4 = poimu(m_("MULTIPLY", r[0], 1.5), m_("MULTIPLY", r[1], 1.5), m_("MULTIPLY", m_("ADD", ay, m_("MULTIPLY", r[0], .02)), 15.0), 31.0)
         a_he = m_("MULTIPLY", kumpu(ay, self._helma_y / ko + .13, .13), .0110)
@@ -1476,7 +1476,8 @@ class Ihminen:
             e = np.array([k(x) for x in t]) if callable(k) else np.full(len(t), float(k))
             oh = np.asarray(ohjattu.get(p, np.zeros(1)), float)                              # vapaana roikkuva käsi on puoliksi koukussa; ohjattu käsi (ote, kasi) pysyy niin kuin otos määrää
             oh = np.concatenate([np.full(max(0, len(e) - len(oh)), oh[0]), oh])[-len(e):]
-            vapaa = np.maximum(e, .50)
+            pu = np.clip((e - .45) / .20, 0, 1)
+            vapaa = e * pu * pu * (3 - 2 * pu) + .20 * (1 - pu * pu * (3 - 2 * pu))                 # rento käsi roikkuu lähes auki (mallin sormissa on lepoasennossa jo 20 asteen taive); nyrkki vain, kun otos pyytää sitä
             e = e + (vapaa - e) * (1 - oh)
             harvat = slice(None) if callable(k) or np.ptp(e) > 1e-6 else slice(0, 1)
             m = 1 if p == "L" else -1
@@ -1490,7 +1491,7 @@ class Ihminen:
                     ak = sivu if s > 1 else np.array([0, -m * 1.0, .45])
                     ak = self.lepo[n].T @ (C @ (ak / np.linalg.norm(ak)))
                     if s > 1:
-                        k_ = -m * np.radians(e * (78 if o == 2 else 60) * M.sormien_porras(e, s))
+                        k_ = -m * np.radians(e * (78 if o == 2 else 60) * M.sormien_porras(e, s) * (1 + (1 - oh) * np.clip((.62 - e) / .12, 0, 1) * (-.22, .22, -.36)[o - 1]))      # vapaa käsi: loiva kaari, jossa keskinivel taipuu eniten ja kärki vähiten, ei puolinyrkki
                     else:
                         k_ = m * np.radians(e * (10 if o == 1 else 32))
                     kv = np.stack([np.cos(k_ / 2), *(np.sin(k_ / 2) * ak[i] for i in range(3))], 1)
@@ -1498,7 +1499,7 @@ class Ihminen:
                         rv = np.array(PEUKALO[o - 1]) * [1, m, m]
                         rv = self.lepo[n].T @ (C @ rv)
                         x = np.clip((e - .55) / .40, 0, 1)
-                        x = np.maximum(x, .34 + .22 * np.clip((e - .30) / .20, 0, 1)) if not getattr(self, "harallaan", False) else x      # rento käsi: peukalo etusormen vieressä, ei pihtiotteessa sitä vastapäätä; litteälläkin kämmenellä se on lähellä
+                        x = np.maximum(x, .34 + .22 * np.clip((np.maximum(e, .48 * (1 - oh)) - .30) / .20, 0, 1)) if not getattr(self, "harallaan", False) else x      # rento käsi: peukalo etusormen vieressä, ei pihtiotteessa sitä vastapäätä; litteälläkin kämmenellä se on lähellä
                         x = (x * x * (3 - 2 * x))[:, None]
                         rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
                         ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9

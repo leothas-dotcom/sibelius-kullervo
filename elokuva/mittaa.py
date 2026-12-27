@@ -67,6 +67,9 @@ if os.environ.get("NOPEA"):                                  # rakennetaan vain 
         return g
     keho.lue_vaate = kerran(keho.lue_vaate, lambda kansio, v, painot: (str(kansio), len(v), round(float(v.sum()), 4)))
     talo.palan_lento = kerran(talo.palan_lento, lambda *x, **k: str((x, k)))
+if os.environ.get("KUVA"):                                   # kangas lasketaan ruutu ruudulta: hyppivillä ruuduilla paita ja pää irtosivat toisistaan, vaikka oikeassa kuvassa ne ovat paikallaan
+    import demo
+    demo.nayttele = (lambda f: lambda o, h, e, kourat=.3, kangas=True, rulla=34: f(o, h, e, kourat, False, rulla))(demo.nayttele)
 LAPI, t_otos = [], [0.0]
 if os.environ.get("ELOKUVA") == "alku":                       # puut, ruoko ja kivet eivät vaikuta mittaukseen
     import ranta
@@ -145,6 +148,84 @@ def asennot(n, o):
         print(f"ASENNOT {n} {getattr(h, 'nimi', '')} {k} ruutua", file=loki)
 
 
+def tuki(n, o, h, i, nay):
+    """Koskettaako hän sitä, minkä päällä on: vartalon ja kenkien alin kohta sen pinnan yläpuolella, joka on suoraan alla (mm; + leijuu, - uppoaa). Istuessa mitataan pakarat ja jalat, seistessä kengät. Selän edestä mitataan matka oveen tai selkänojaan."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get(); P = {k: np.asarray(v)[min(i, len(v) - 1)] for k, v in h.P.items()}
+    pi = lambda q: np.array([tuple(q.matrix_world @ v.co) for v in q.evaluated_get(dg).data.vertices])
+    housut, kengat, neule = (np.concatenate([pi(q) for q in h.vaatteet if s_ in q.name]) for s_ in ("housut", "kengat", "neule"))
+    hip = (P["upperleg01.L"] + P["upperleg01.R"]) / 2; YM = []
+    for q in bpy.data.objects:
+        if q.type != "MESH" or q in nay or not q.data.polygons or any(s_ in q.name for s_ in ("aukon_varjostin", "Sukulainen", "kartta", "taivas", "pilvi", "usva", "sumu", "ilma")): continue
+        b = np.array([tuple(q.matrix_world @ Vector(c)) for c in q.bound_box]); a0, a1 = b.min(0), b.max(0)
+        if (a0[:2] < hip[:2] + .9).all() and (a1[:2] > hip[:2] - .9).all() and a0[2] < hip[2] + .3 and a1[2] > hip[2] - 1.3 and len(q.data.polygons) < 400000:
+            try: YM.append((q.name, BVHTree.FromObject(q, dg), q.matrix_world.inverted(), q.matrix_world.copy()))
+            except Exception: pass
+    def pinta(x, ylos=.22):                                                                # korkein ympäristön pinta pisteen x alla
+        k = (-99.0, "")
+        for nimi, t, mi, m in YM:
+            d = (mi.to_3x3() @ Vector((0, 0, -1))).normalized(); r = t.ray_cast(mi @ Vector((float(x[0]), float(x[1]), float(x[2]) + ylos)), d)
+            if r[0] is not None:
+                z = float((m @ r[0])[2])
+                if z > k[0]: k = (z, nimi)
+        return k
+    ulos_ = []
+    polvi = np.degrees(np.arccos(np.clip(np.dot(P["lowerleg01.L"] - P["upperleg01.L"], P["foot.L"] - P["lowerleg01.L"]) / np.linalg.norm(P["lowerleg01.L"] - P["upperleg01.L"]) / np.linalg.norm(P["foot.L"] - P["lowerleg01.L"]), -1, 1)))
+    istuu = polvi > 60 and abs(P["upperleg01.L"][2] - P["lowerleg01.L"][2]) < .32
+    if istuu:
+        for p in "LR":
+            r_ = P[f"upperleg01.{p}"]; m_ = housut[np.linalg.norm(housut[:, :2] - r_[:2], axis=1) < .07]
+            if len(m_):
+                x = m_[m_[:, 2].argmin()]; z, nimi = pinta(x)
+                for dx, dy in ((.03, 0), (-.03, 0), (0, .03), (0, -.03)):                    # penkin rimojen välissä säde menisi läpi lattiaan
+                    z, nimi = max((z, nimi), pinta(x + [dx, dy, 0]))
+                if z > -50: ulos_.append(f"istuin.{p} {1000 * (x[2] - z):+.0f} ({nimi})")
+    for p in "LR":
+        m_ = kengat[np.linalg.norm(kengat[:, :2] - P[f"foot.{p}"][:2], axis=1) < .20]; m_ = m_[np.linalg.norm(m_[:, :2] - P[f"foot.{p}"][:2], axis=1) <= np.linalg.norm(m_[:, :2] - P["foot.R" if p == "L" else "foot.L"][:2], axis=1)]
+        if len(m_):
+            x = m_[m_[:, 2].argmin()]; z, nimi = pinta(x, .12)
+            if z > -50: ulos_.append(f"kenkä.{p} {1000 * (x[2] - z):+.0f} ({nimi})")
+    if istuu:
+        f = P["lowerleg01.L"] + P["lowerleg01.R"] - 2 * hip; f[2] = 0; f /= np.linalg.norm(f); sel = neule[(neule[:, 2] > hip[2] + .1) & (neule[:, 2] < hip[2] + .5)]; x = sel[(sel @ f).argmin()]; k = 9.0
+        for nimi, t, mi, m in YM:
+            d = (mi.to_3x3() @ Vector((-f).tolist())).normalized(); r = t.ray_cast(mi @ Vector((x + f * .25).tolist()), d)
+            if r[0] is not None: k = min(k, float(np.linalg.norm(np.array(m @ r[0]) - x - f * .25)) - .25)
+        if k < 1: ulos_.append(f"selkä {1000 * k:+.0f}")
+    print(f"TUKI {n} {o.t[i]:.1f} {'istuu' if istuu else 'seisoo'} | " + " | ".join(ulos_), file=loki)
+
+
+def kuvat(n, o):
+    """KUVA=1: hänen vartalonsa ja molemmat kätensä lähikuvina joka otoksesta kohtauksen kameran suunnasta (ulos/<otos>_<0 koko, 1 vasen, 2 oikea käsi>_<nro>_<hetki>.png), ilman ympäristöä ja muutamassa sekunnissa. Niko 27.12.2026: "onko käsien asennot kunnossa muissakin kuvissa?" Katsotaan isona ennen renderöintiä (kadet.py kokoaa arkit)."""
+    from mathutils import Matrix
+    s, kam = o.s, o.kam; h = next((q for q in tehdyt if hasattr(q, "P") and getattr(q, "nimi", "") != "Sukulainen"), None)
+    if h is None: return
+    nay = {h.ob, *h.vaatteet, *h.osat, *(pyorat[-1].osat if pyorat else ())}; ju = bpy.data.objects.get("avain"); nay |= set(ju.children) if ju else set()
+    for q in s.objects: q.hide_render = q not in nay
+    h.ob.color = (.86, .56, .42, 1)
+    for q in h.osat:
+        if q is not h.ob: q.color = (.25, .42, .62, 1) if q in h.vaatteet else (.72, .62, .40, 1)
+    s.render.engine = "BLENDER_WORKBENCH"; d = s.display.shading; d.light, d.color_type, d.show_cavity, d.show_shadows = "STUDIO", "OBJECT", True, True
+    s.render.use_motion_blur = False; s.render.film_transparent = False; s.view_settings.view_transform = "Standard"; s.world = None; s.render.image_settings.file_format = "PNG"
+    ca = bpy.data.cameras.new("tarkistus"); ko = bpy.data.objects.new("tarkistus", ca); s.collection.objects.link(ko); ca.type = "ORTHO"; ca.clip_start = .01
+    ajat = [min(o.n - 1, int(o.n * q)) for q in ((.04, .35, .65, .96) if o.n > 30 else (.1, .8))]
+    for j_, i in enumerate(ajat):
+        s.frame_set(int(o.ruudut[i]))
+        for fn_ in o.paivitykset:
+            try: fn_(o.t[i], i)
+            except Exception: pass
+        bpy.context.view_layer.update(); X = np.array(kam.matrix_world); P = {k: np.asarray(v)[min(i, len(v) - 1)] for k, v in h.P.items()}
+        for q in s.objects:
+            if q not in nay: q.hide_render = True
+        try: tuki(n, o, h, i, nay)
+        except Exception as ex: print("TUKI", n, "ei mitattu", repr(ex)[:120], file=loki)
+        for r_, (koh, lev) in enumerate((((P["head"] + (P["foot.L"] + P["foot.R"]) / 2) / 2 + [0, 0, .06], 2.05), (P["wrist.L"] * .45 + P["finger3-1.L"] * .55, .34), (P["wrist.R"] * .45 + P["finger3-1.R"] * .55, .34))):
+            su = koh - X[:3, 3]; su = su / np.linalg.norm(su); xx = np.cross(su, [0, 0, 1.0]); xx = xx / (np.linalg.norm(xx) + 1e-9); yy = np.cross(xx, su); m = np.column_stack([xx, yy, -su])
+            ko.matrix_world = Matrix([[*map(float, m[b]), float((koh - su * (3.0 if lev > 1 else .45))[b])] for b in range(3)] + [[0, 0, 0, 1]]); ca.ortho_scale = lev; s.camera = ko
+            s.render.resolution_x = s.render.resolution_y = 330; s.render.filepath = str(ulos / f"{n}_{r_}_{j_}_{o.t[i]:.1f}.png"); bpy.ops.render.render(write_still=True)
+    print("KUVA", n, file=loki)
+
+
 if os.environ.get("ASENNOT"):
     import levytys
     (ulos / "jalki.txt").write_text(levytys.jalki() if hasattr(levytys, "jalki") else "vanha")                    # millä koodilla liike on tehty
@@ -158,6 +239,8 @@ for n, t0, t1, fn in O.otokset()[J1 - 1::J2]:
             import cProfile, io, pstats
             pr = cProfile.Profile(); pr.runcall(fn, o); b = io.StringIO(); pstats.Stats(pr, stream=b).sort_stats("cumtime").print_stats(60); print(b.getvalue(), file=loki); continue
         fn(o)
+        if os.environ.get("KUVA"):
+            kuvat(n, o); continue
         if os.environ.get("ASENNOT"):
             asennot(n, o); continue
         e0 = getattr(o, "esirulla", (1, 0))[0]

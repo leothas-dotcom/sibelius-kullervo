@@ -8,6 +8,7 @@ import numpy as np
 from mathutils import Matrix
 
 import alku as AL
+import askel as AS
 import demo as DE
 import hahmo as H
 import harju as HA
@@ -201,19 +202,13 @@ def p03b(o):
 
 
 def p04(o):
-    """Laajennus, sama siltateema kuin alussa mutta leveänä: valopiste kulkee kartalla saaresta toiseen, vaaran ympäri ja kohti pohjoista. Tähdet kiertyvät, yö kuluu. Teema hidastuu, ja piste sen mukana. Kamera laskeutuu järven rantaan, ja sinne piirtyy neljäsosa neljäsosalta se talo, jonka hän piirsi lasiin."""
+    """Laajennus, sama siltateema kuin alussa mutta leveänä: valopiste kulkee kartalla saaresta toiseen, vaaran ympäri ja kohti pohjoista. Tähdet kiertyvät, yö kuluu ja tähdet sammuvat: tulee päivä. Kun teema laskeutuu, ollaan taas bussissa (p04b)."""
     o.valotus = .1
     SA.musta(o)
     with SA.kotikartta():
         k = SA.Kartta(o, **SA.KARTTA_KOTI)
         SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Tahtikaaret(o, SA.kotikierto, lambda t: 1.0, SA.NAPA)
-        lk = T("laajennus_laskee")
-
-        def ranta(t, i):                                                                      # perillä käyrät tihenevät ja järvi erottuu maasta
-            u = float(S_(t, lk, lk + .7 * (o.t1 - lk)))
-            DE._saada(k.m, "teho", SA.kotivalo(t) * (1 + .5 * u)); DE._saada(k.m, "hieno", .24 + .5 * u); DE._saada(k.m, "vesi", .012 + .010 * u)
-        o.joka(ranta)
+        SA.Tahtikaaret(o, SA.kotikierto, lambda t: 1.0 - .96 * float(S_(t, o.t0 + .50 * (o.t1 - o.t0), o.t1 - .4)), SA.NAPA)      # yö kuluu ja vaihtuu päiväksi: tähdet sammuvat ennen seuraavaa iltaa (p04b)
         C, K, mm = SA.kotilento()(o)
     o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
 
@@ -276,32 +271,83 @@ def _kotikuuset(o, maa, C, G):
     ME.ei_pudotusta(o, maa, P)
 
 
-def _pysakin_nimi(o, maa, C0, x=4.55, y=-1.55):
-    """Perillä: pysäkin keltainen kilpi ja sen alla nimi ÄIJÖLÄ. Vasta tässä katsoja lukee, minne hän on matkalla. Palauttaa materiaalien nimet."""
-    z = float(maa(x, y))
-    su = math.atan2(C0[1] - y, C0[0] - x) + PI / 2                                             # kilpi katsoo kameraan
-    k = PY.Merkki(o, (x, y, z), su - PI / 2, puoli=-1)
-    sin, val = N.aine("Nimikilven sininen", (.010, .045, .16), .4), N.aine("Nimikilven valkoinen", (.82, .84, .86), .5)
-    W = np.array([math.cos(su), math.sin(su), 0]); nn = np.array([math.cos(su - PI / 2), math.sin(su - PI / 2), 0]); c = np.array([x, y, z + 1.86]) + nn * .050
-    suora = lambda w, h_, d, m_, nimi: Q.verkko(nimi, [tuple(c + W * a * w / 2 + np.array([0, 0, b * h_ / 2]) + nn * d) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], m_)
-    ob = [suora(.62, .20, .0, val, "nimikilpi"), suora(.60, .18, .002, sin, "nimikilpi_pohja")]
-    f = bpy.data.curves.new("nimi", "FONT")
-    f.body, f.size, f.align_x, f.align_y, f.extrude = "ÄIJÖLÄ", .150, "CENTER", "CENTER", .0006
-    t_ = bpy.data.objects.new("nimikilpi_teksti", f)
-    o.s.collection.objects.link(t_)
-    f.materials.append(val)
-    t_.matrix_world = Matrix([[W[i], (0, 0, 1)[i], nn[i], (c + nn * .004)[i]] for i in range(3)] + [[0, 0, 0, 1]])
-    v = N.valo(o.s, tuple(c + nn * 1.6 + [0, 0, 1.1]), tuple(c + [0, 0, .25]), 16, .5, (.70, .80, 1.0), "Kuu kilvessä")
-    v.visible_glossy = False
-    return {q.name for ob_ in [*k.osat, *ob, t_] if hasattr(ob_, "data") for q in ob_.data.materials if q}
+ISOT = dict(A="..XXXX.. .XX..XX. XX....XX XX....XX XXXXXXXX XXXXXXXX XX....XX XX....XX XX....XX", O="..XXXX.. .XX..XX. XX....XX XX....XX XX....XX XX....XX XX....XX .XX..XX. ..XXXX..", I="XX " * 9,
+            J="......XX ......XX ......XX ......XX ......XX XX....XX XX....XX .XX..XX. ..XXXX..", L="XX...... " * 7 + "XXXXXXXX XXXXXXXX")
+
+
+def _seuraava(bus, ts):
+    """Näytön toinen sivu: SEURAAVA pienellä ja himmeämpänä, ÄIJÖLÄ isona. Pisteet ovat irti kirjaimesta, joten Ä ja Ö lukevat kaukaakin."""
+    A, x = np.zeros((bus.RIV, bus.SAR), np.float32), 3
+    p = PY.pisteet("SEURAAVA")
+    A[0:7, 3:3 + p.shape[1]] = .26 * p
+    for c in "ÄIJÖLÄ":
+        k = np.array([[q == "X" for q in r] for r in ISOT[{"Ä": "A", "Ö": "O"}.get(c, c)].split()], np.float32)
+        A[11:20, x:x + k.shape[1]] = k
+        if c in "ÄÖ":
+            A[8:10, x + 1:x + 3] = A[8:10, x + 5:x + 7] = 1
+        x += k.shape[1] + 2
+    vanha = bus.taulu.sis
+    bus.taulu.sis = lambda t: A if t >= ts else vanha(t)
+
+
+def _naytto_lahemmas(bus, dx):
+    """Näyttö roikkuu käytävän päällä pari penkkiriviä lähempänä: nimi on tämän otoksen asia."""
+    for q in [*bus.osat, bus.taulu.ob, *(q for q in bpy.data.objects if q.type == "FONT" and bus.m_kt.name in q.data.materials)]:
+        if q.name.startswith(("s_naytto", "s_nayton", "s_kilpi", "pisteet", "teksti")):
+            q.location.x -= dx
+    bus.naytto_paikka = bus.naytto_paikka - (bus.M((dx, 0, 0)) - bus.M((0, 0, 0)))
+
+
+class Iltajarvi:
+    """Auringonlasku järven yllä bussin ikkunasta (matkaan on mennyt yö ja päivä): aurinko matalalla vastarannan yllä, sulavaa jäätä, ja rannan petäjät kulkevat ohi. suunta = auringon suunta ajosuunnasta vasemmalle (rad)."""
+    def __init__(self, o, suunta=.72, korkeus=3.0, vauhti=13.0, valotus=-.45, siemen=5):
+        HM.aamu(o, korkeus=korkeus, aurinko=1.5, suunta=suunta - PI / 2, valotus=valotus, usva=1 / 5200.0, taivas=.34)
+        m = HM.m_jaa()
+        aj = lambda X, Y_: dict(ranta=np.full(X.shape, 60.0))
+        HM._ruudukko("jarvi_lahi", np.arange(-120, 400, 2.0), np.arange(9, 300, 2.0), -1.7, m, aj)
+        HM._ruudukko("jarvi_kauka", np.arange(-3000, 5001, 40.0), np.arange(-3000, 5001, 40.0), -1.75, m, aj, (-118, 398, 9, 298))
+        Q.taso("penkka", -120, 400, -14, 9.5, -.42, Q.m_yks("Penkan lumi", (.42, .46, .54), .85))
+        r = np.random.default_rng(siemen)
+        a = np.linspace(-.6, PI + .6, 2600)
+        k = 11 + 5 * np.sin(a * 9 + 1) + 3 * np.sin(a * 23) + r.uniform(0, 3.4, len(a))
+        V = np.vstack([np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), 0 * a - 2]), np.column_stack([1150 * np.cos(a), 1150 * np.sin(a), k])])
+        i, n = np.arange(len(a) - 1), len(a)
+        Q.verkko("vastaranta", V, np.stack([i, i + 1, i + n + 1, i + n], 1), N.aine("Vastaranta", (.030, .026, .030), 1.0))
+        P = np.column_stack([np.arange(17) * 15.0 - 40 + r.uniform(-5, 5, 17), 6.5 + r.exponential(1.6, 17), np.full(17, -.5), r.uniform(.5, .8, 17)])
+        q = HM.istuta(P, 2, siemen)
+        for b in ([q] if hasattr(q, "location") else list(q)):
+            a_ = tuple(b.location)
+            o.joka(lambda t, i, b=b, a_=a_: setattr(b, "location", (a_[0] - vauhti * (t - o.t0), a_[1], a_[2])))
+
+
+def p04b(o):
+    """Teema laskeutuu, matka on ohi: sama kuva bussin sisältä kuin illalla (p03), mutta nyt on seuraava ilta: aurinko laskee järven yllä ja valo osuu häneen. Näyttö vaihtuu tahdin alussa, SEURAAVA ÄIJÖLÄ, ja seuraavalla tahdilla pysäytysvalo syttyy. Hän nostaa katseensa näyttöön (Nikon järjestys 27.12.2026: ensin matka kartalla, sitten vasta määränpää)."""
+    Iltajarvi(o)
+    b = [q for q in (tahti(j) for j in range(360, 376)) if o.t0 + 1.2 < q < o.t1]
+    ts, tn = b[0], b[1]
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.14), stop=lambda t: float(S_(t, tn - .02, tn + .06)), teksti=("7 KOLI", ""), sisa=1.0, muut_huuru=.10)
+    _seuraava(bus, ts)
+    _naytto_lahemmas(bus, .95)
+    h = mies(o, 1)
+    e = HL.istu_ikkunaan(o, h, bus, kaanny=.45)
+    sylissa(e)
+    n = S_(o.t, ts + .25, ts + 1.2)[:, None]
+    ka = PY._kohde(bus.lasi.M((.2, 2.0, -.05))) * (1 - n) + PY._kohde(bus.naytto_paikka) * n
+    e.katso(ka, .8)
+    e.katse(ka, 1.0)
+    DE.nayttele(o, h, e, .12, kangas=False)
+    k, g = bus.M((-.78, -.86, 1.74)), bus.M((.62, .36, 1.68))
+    P = h.P["head"]
+    q = lambda i: float(n[min(i, len(n) - 1), 0])
+    o.kamera(lambda t, i: (k + (g - k) * .10 * S_(t, o.t0 - .5, o.t1 + .5), g + [0, 0, .10 * S_(t, ts, o.t1)], 22 + 2 * S_(t, ts, o.t1)), 5.6, lambda t, i: P[min(i, len(P) - 1)] * (1 - q(i)) + bus.naytto_paikka * q(i), keinu=.4)
 
 
 def p05(o):
-    """Silta huilulla: huilun ryöpyllä rengas tekee kartasta oikean talviyön. Tienvarsi, ja pysäkin kilvessä lukee ÄIJÖLÄ. Hän on noussut bussista. Bussi lähtee ja vie piirroksen, talo jää. Edessä vanha postilaatikko, KALERVO. Hän seisoo tiellä ja katsoo valaistua ikkunaa."""
+    """Silta huilulla: perillä. Tienvarsi ja vanha postilaatikko, KALERVO. Hän on noussut bussista, bussi lähtee, ja sen takaa paljastuu talo rannassa. Ei kylttejä: määränpää luki jo bussin näytössä (Niko 27.12.2026)."""
     HM.yo(o, usva=1 / 2600.0, kuu=.8, taivas=1.3)
     hu, lah, lop = T("silta_huilu"), tahti(373.5), o.t1                                    # bussi lähtee puolinuotilla: piirros ehtii olla talon päällä
     C0, C1 = np.array([7.4, -5.6, 1.62]), np.array([7.25, -5.45, 1.62])
-    G, pk, mk = np.array([-29.0, 9.6]), np.array([5.92, -3.48]), np.array([3.62, -2.35])
+    G, pk, mk = np.array([-29.0, 9.6]), np.array([5.92, -3.48]), np.array([4.62, -2.95])
     alkup = HM.Harju
     HM.Harju = Kotiranta
     Kotiranta.hanki = [(*G, 19.0), (-29.0, 26.0, 17.0), (-28.0, 45.0, 20.0)]
@@ -334,7 +380,7 @@ def p05(o):
     kam = lambda t: C0 + (C1 - C0) * S_(t, o.t0 - 1, o.t1 + 1)
     # hän
     h = mies(o, 1)
-    e = ME.seisoo(o, h, maa, -1.95, mk, a=1.2, nop=.3, rauha=.8, syv=0.0)
+    e = AS.Tallenne(o, h, maa, "113_16", [(o.t0, .1), (o.t1, 5.7)], tuple(mk), -1.95, 1.0).nollaa()      # oikea ihminen seisoo rauhassa ja odottaa; 1,7 metriä bussin kyljestä
     n = S_(o.t, lah + .9, lah + 2.2)[:, None]
     ohi = np.array([keho((float(ra(t)[0]), max(y(t), -1.0) - 1.0, 1.9)) for t in o.t])
     ka = ohi * (1 - n) + keho(talo(X, TA.PAATY[0], 1.9)) * n
@@ -345,28 +391,15 @@ def p05(o):
     omat = {q.name for ob in [*bus.osat, *bus.isa.children_recursive, *h.osat] if ob.type == "MESH" for q in ob.data.materials if q}      # bussi, hän ja laatikko kulkivat kartan läpi: ne ovat oikeita koko ajan
     ju_, te = TA.postilaatikko(o, (*pk, float(maa(*pk)) - .02), math.atan2(C0[0] - pk[0], pk[1] - C0[1]) + .10)
     omat |= {q.name for ob in [ju_, *ju_.children_recursive] if ob.type == "MESH" for q in ob.data.materials if q}
-    omat |= _pysakin_nimi(o, maa, C0)
     v = N.valo(o.s, tuple(np.array([*pk, 0]) + [-.2, -1.5, 2.3]), tuple(te), 9, .5, (.62, .76, 1.0), "Kuu laatikolla")
     v.visible_glossy = False
     b = DE.seuraa(o, h, (2.6, 1.4, 2.8), (0, 0, 1.2), 60, 1.2, (.48, .64, 1.0), "Kuutamo")
     AL.vain(o, (b,), h.osat)
     DE._ei_heijastu(o)
-    # kartta samasta maasta, ja rengas, joka tekee siitä oikean
-    gx, gy = np.arange(-90, 70, .5), np.arange(-60, 130, .5)
-    gX, gY = np.meshgrid(gx, gy, indexing="ij")
-    ren = [hu + q * (lah - hu) / 2.3 for q in (0, .10, .25, .42, .60, .85, 1.1)], np.log([2.2, 3.2, 6, 16, 90, 1500, 9000])
-    R = lambda t: math.exp(float(M.pchip(*ren, np.array([min(max(t, hu), ren[0][-1])]))[0]))
-    with SA.toinen_maa((gx, gy, np.maximum(maa(gX, gY) - maa.JZ, 0)), np.zeros((2, 2))):
-        k = SA.Kartta(o, valit=(.5, 2.5, .25), lahi=(30, 8), kantama=160, ruutu=12.5, pohja=(.15, .4), rantatie=False, hieno=.3, lampo=24.0, dz=maa.JZ - .15)
-        ik = talo(X, TA.PAATY[0], 1.9)
-        SA.Pisteet(o, lambda x, y: 0 * x + ik[2], 1, lambda t: ik[None, :2], lambda t: np.array([3.2 * float(1 - S_(R(t), 30, 120))]), (1.0, .56, .20), 22.0, korkeus=0, nimi="Ikkunapiste")
-        o.joka(lambda t, i: DE._saada(k.m, "teho", 2.0))
-        SA.pyyhi(o, (1.55, -3.0), R, k, "sisalla", lambda t: (.8 + 2.0 * math.exp(-max(0, t - hu) / .5)) * float(1 - S_(R(t), 200, 3000)), ohita=tuple(omat))
-    SA.taivas_pois(o, lambda t: 1 - float(S_(math.log(R(t)), math.log(8), math.log(300))))
     o.kamera(lambda t, i: (kam(t), np.array([-6.0, 3.45, 1.22]), 32), None, keinu=.25)
 
 
-LISTA = [("p01", T("T_kertaus"), p01), ("p01b", T("T_kaari"), p01b), ("p02", T("T_syoksy"), p02), ("p02b", T("T_basso_askeltaa"), p02b), ("p03", T("T_paisutus"), p03), ("p03b", T("lautanen_3"), p03b), ("p04", T("laajennus"), p04), ("p05", T("silta_huilu"), p05)]
+LISTA = [("p01", T("T_kertaus"), p01), ("p01b", T("T_kaari"), p01b), ("p02", T("T_syoksy"), p02), ("p02b", T("T_basso_askeltaa"), p02b), ("p03", T("T_paisutus"), p03), ("p03b", T("lautanen_3"), p03b), ("p04", T("laajennus"), p04), ("p04b", T("laajennus_laskee"), p04b), ("p05", T("silta_huilu"), p05)]
 LOPPU = T("laulu")
 
 
