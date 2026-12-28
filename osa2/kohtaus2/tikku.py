@@ -207,6 +207,22 @@ def esteet(maa):
     return E
 
 
+class Kosketus:
+    """Käsi vartaloa, reisiä ja päätä vasten sekä tuppi lonkkaa ja käsiä vasten koko ehjästä pinnasta (mm, miinus = sisällä; vaatteen 12 mm mukana). Sama mittaus otoksille (valit) ja paljaille tallenteille (tallenteet)."""
+    NM = ("pää", "vartalo", "reisi", "jalka")
+    def __init__(self, pk):
+        W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); W /= W.sum(1, keepdims=True); y = pk.v[:, 1]; ry = lambda *a: W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(a)]].sum(1); f = J / "build/osa2/poika/tuppi.npz"; self.pk, self.tu = pk, np.load(f)["v"][::2] - pk.luut["root"]["paa"] if f.exists() else None
+        self.kasi = {q: np.flatnonzero(ry("wrist." + q, "finger", "metacarpal") * (pk.v[:, 0] * (1 if q == "L" else -1) > 0) > .5) for q in "LR"}; self.kasiv = ry("wrist", "finger", "metacarpal", "lowerarm", "upperarm", "shoulder", "clavicle") > .25; self.runko = np.flatnonzero(~self.kasiv); self.osa = np.where(y >= 1.08, 0, np.where(y > .72, 1, np.where(y > .38, 2, 3))); self.tul = {}
+    def _mitta(self, v, nn, p, ma, luokka, ko, nimet, t):
+        dk, jk = cKDTree(v[ma]).query(p, k=9); jk = ma[jk]; dd, jj = dk[:, 0], jk[:, 0]; sis = (((p[:, None] - v[jk]) * nn[jk]).sum(-1) < 0).mean(1) > .6; d = (np.where(sis, -dd, dd) - ko[jj]) * 1000; lu = luokka[jj]      # sisällä vain, jos useimmat lähikärjet sanovat niin: yksi korvan tai suun sisäpinnan kärki käänsi etumerkin
+        for k in np.unique(lu): self.tul[nimet[k]] = min(self.tul.get(nimet[k], (1e9, 0)), (float(d[lu == k].min()), t))
+    def lisaa(self, e, i, v, juuri, t):
+        nn = self.pk._normaali(v)
+        if self.tu is not None: self._mitta(v, nn, (self.tu @ e.G["root"][i].T + juuri) @ C.T, np.arange(len(v)), self.kasiv.astype(int), np.where(self.kasiv, 0.0, .008), ("tuppi-lonkka", "tuppi-käsi"), t)
+        for p in "LR": self._mitta(v, nn, v[self.kasi[p]], self.runko, self.osa, np.where(self.osa == 0, 0.0, .012), [f"käsi{p}-{q}" for q in self.NM], t)
+    def viat(self, raja=-4): return {n: x for n, x in self.tul.items() if x[0] < raja}
+
+
 def valit(nimet):
     """Meneekö hän minkään läpi: oikea keho joka toisesta ruudusta puita, kiviä ja maata vasten. Tukan paksuus 35 mm ja vaatteen 12 mm lasketaan mukaan. Ajetaan aina ennen renderöintiä (Niko 28.12.2026: mikään ei mene toisen asian läpi)."""
     pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True; f = J / "build/osa2/poika/tuppi.npz"; tu = np.load(f)["v"][::2] if f.exists() else None; ala = (pk.v[:, 1] > .40) & (pk.v[:, 1] < .86) & (np.abs(pk.v[:, 0]) < .19); kasi = pk.v[:, 1] < 0; W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); kasi = W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("wrist", "finger", "metacarpal", "lowerarm"))]].sum(1) > .5
@@ -215,7 +231,7 @@ def valit(nimet):
         if k1:
             from unittest.mock import MagicMock; [sys.modules.setdefault(x, MagicMock()) for x in ("bpy", "bmesh", "mathutils", "mathutils.bvhtree")]      # maan muoto lasketaan ilman Blenderiä
             sys.path.insert(0, str(J / "osa2/koe")); import liikkeet as L1, otokset as O1
-        q = (O1 if k1 else OT).OTOKSET[ni]; maa_ = (lambda x, y: L1.maa(x, y)) if k1 else (lambda x, y: OT.korkeus(q["maa"], x, y)); a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = L1.esitys(q, o, h, lambda k, t: (*O1.rata(ni, k)(t)[:2], .7)) if k1 else LI.esitys(ni, o, h); E = [] if k1 else esteet(q["maa"]); lah, maassa, tup = (9.0, "-", 0.0), (9.0, 0.0), (9.0, 0.0, ""); syva = (9.0, 0.0)
+        q = (O1 if k1 else OT).OTOKSET[ni]; maa_ = (lambda x, y: L1.maa(x, y)) if k1 else (lambda x, y: OT.korkeus(q["maa"], x, y)); a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = L1.esitys(q, o, h, lambda k, t: (*O1.rata(ni, k)(t)[:2], .7)) if k1 else LI.esitys(ni, o, h); E = [] if k1 else esteet(q["maa"]); lah, maassa, tup = (9.0, "-", 0.0), (9.0, 0.0), (9.0, 0.0, ""); syva = (9.0, 0.0); KO = Kosketus(pk); juuri = e.P()["root"]
         for i in range(0, e.n, 2):
             if o.t[i] < a - .01: continue
             v = pk.karjet(e, i)
@@ -223,16 +239,23 @@ def valit(nimet):
                 if abs(v[:, 0].mean() - x) > 1.6 or abs(v[:, 1].mean() - y) > 1.6: continue
                 z = v[:, 2] - float(maa_(x, y)); d = np.hypot(v[:, 0] - x, v[:, 1] - y) - r * (1 + .30 * np.exp(-np.maximum(z, 0) / .22) * (z1 > 9)) - paksu; d = np.where(z < z1, d, 9.0)
                 if d.min() < lah[0]: lah = (float(d.min()), nm, float(o.t[i]))
-            if tu is not None and i % 4 == 0:                                             # puukon tuppi lonkkaa ja käsiä vasten (tuppi seuraa lantiota)
-                G, P0 = e.G["root"][i], e.P()["root"][i] if i == 0 or "PR" not in locals() or PR[0] is not e else PR[1][i]
-                if "PR" not in locals() or PR[0] is not e: PR = (e, e.P()["root"])
-                q_ = ((tu - pk.luut["root"]["paa"]) @ G.T + PR[1][i]) @ C.T; nn = pk._normaali(v)
-                for ma, ko, nm in ((ala & ~kasi, .008, "lonkka"), (kasi, .0, "käsi")): dd, jj = cKDTree(v[ma]).query(q_); sg = ((q_ - v[ma][jj]) * nn[ma][jj]).sum(1); dd = np.where(sg < 0, -dd, dd) - ko; tup = min(tup, (float(dd.min()), float(o.t[i]), nm))
+            if i % 4 == 0: KO.lisaa(e, i, v, juuri[i], float(o.t[i]))
             po = np.asarray(maa_(v[:, 0], v[:, 1])); g_ = v[:, 2] - po
             if k1: ve = po < -.06; syva = min(syva, (float(g_[ve].min()), float(o.t[i]))) if ve.any() else syva; g_ = np.where(ve, 9.0, g_)      # veden alla pehmeä hiekkapohja antaa periksi: enintään 6 cm
             maassa = min(maassa, (float(g_.min()), float(o.t[i])))
-        ok = lah[0] > .015 and maassa[0] > -.022 and tup[0] > -.004 and syva[0] > -.06; kaikki &= ok; print(f"{ni}: lähin este {lah[1]} " + (f"{1000 * lah[0]:.0f} mm ({lah[2]:.2f})" if lah[0] < 9 else "kaukana") + (f", hiekkapohjassa {1000 * syva[0]:.0f} mm ({syva[1]:.2f})" if syva[0] < 9 else "") + f", syvin kohta maassa {1000 * maassa[0]:.0f} mm ({maassa[1]:.2f}), tuppi: {tup[2]} {1000 * tup[0]:.0f} mm ({tup[1]:.2f})" + ("" if ok else "   <-- MENEE LÄPI"))
+        ok = lah[0] > .015 and maassa[0] > -.022 and not KO.viat() and syva[0] > -.06; kaikki &= ok; print(f"{ni}: lähin este {lah[1]} " + (f"{1000 * lah[0]:.0f} mm ({lah[2]:.2f})" if lah[0] < 9 else "kaukana") + (f", hiekkapohjassa {1000 * syva[0]:.0f} mm ({syva[1]:.2f})" if syva[0] < 9 else "") + f", syvin kohta maassa {1000 * maassa[0]:.0f} mm ({maassa[1]:.2f}), " + ("; ".join(f"{n} {d:.0f} mm ({h:.2f})" for n, (d, h) in KO.viat().items()) or "kädet ja tuppi irti") + ("" if ok else "   <-- MENEE LÄPI"))
     print("kaikki irti" if kaikki else "KORJATTAVAA"); return kaikki
+
+
+def tallenteet(kohtaus=None, osa="1/1", koko=.86, lista=None):
+    """Kohtausten 5-14 tallenteet (osa2/liikkeet_5_14.py) hänen omalla kehollaan, kädet moottorin väistöllä niin kuin otoksissa (liikkeet.kadet). Ilman paikkaa: maa ja esteet mitataan otoksesta (valit)."""
+    s = importlib.util.spec_from_file_location("l514", J / "osa2/liikkeet_5_14.py"); L = importlib.util.module_from_spec(s); s.loader.exec_module(L); pk = Poika(); a_, b_ = map(int, osa.split("/"))
+    for k, aika, mita, nimi, t0, t1, peili, _ in lista or [r for r in L.LIIKKEET if kohtaus is None or r[0] == int(kohtaus)][a_ - 1::b_]:
+        t = np.arange(t0, t1 + .001, 1 / 24); pit = len(K.lue_bvh(nimi)["R"]) / 120 - .03; e = M.Esitys(pk.luut, nimi, [(0.0, 0.0), (1e3, 1e3)], np.clip(t, .01, pit), lukitse=False, kierto_alku=0.0)
+        if peili: F = np.diag([-1.0, 1, 1]); vv = lambda l: l[:-1] + {"L": "R", "R": "L"}[l[-1]] if l[-2:] in (".L", ".R") else l; e.G = {vv(l): F @ g @ F for l, g in e.G.items()}; e.L = e.L * [-1, 1, 1]
+        LI.kadet(e, float(koko)); P = e.P()["root"]; KO = Kosketus(pk)
+        for i in range(0, e.n, 2): KO.lisaa(e, i, pk.karjet(e, i), P[i], float(t[i]))
+        d, n = min((d, n) for n, (d, h) in KO.tul.items()); print(f"{k:2d} {aika:10s} {nimi} {t0}-{t1} {mita[:44]:44s} | " + ("; ".join(f"{n} {d:.0f} mm @{h:.2f}" for n, (d, h) in KO.viat().items()) or f"ok, lähin {n} {d:.0f} mm"), flush=True)
 
 
 REITIT = dict(L=(53.2, 53.7, 54.1, 54.55, 55.0, 55.5, 57.3), P=(76.4, 78.4, 78.8, 79.2, 79.6, 81.4, 81.8, 82.3, 82.8, 84.4, 84.8, 85.3, 85.8, 86.6), K=(86.6, 89.3), T=(89.3, 89.9, 90.6, 93.1, 94.2), U=(94.2, 95.0, 98.9, 99.5, 100.0, 100.3, 100.7, 100.95, 101.2, 101.9, 102.3, 103.1, 103.6, 104.7, 105.1, 105.7), O=(105.7, 106.2, 106.7, 108.1), W=(108.1, 109.5, 111.3), V=(111.3, 114.5))
@@ -248,6 +271,8 @@ def reitit():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); a = sys.argv[1:]
     if a[0] == "valit": sys.exit(0 if valit(a[1]) else 1)
+    if a[0] == "koe": tallenteet(lista=[(0, "koe", "", *(x.split("@")[0], *map(float, x.split("@")[1].split(":"))), False, "") for x in a[1:]]); sys.exit()      # koe 113_08@7.4:11.4 ...: minkä tahansa tallenteen mittaus
+    if a[0] == "tallenteet": tallenteet(*(None if x == "-" else x for x in a[1:])); sys.exit()
     if a[0] == "tarkista": tarkista(a[1] if len(a) > 1 else "LPKTUOV")
     elif a[0] == "reitit": reitit()
     elif a[0] == "kartta": kartta(a[1], a[2])
