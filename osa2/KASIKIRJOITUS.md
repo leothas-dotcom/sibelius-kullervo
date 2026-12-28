@@ -88,15 +88,15 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Hän huohottaa, ja hartiat laskevat. Täällä mikään ei saa häntä kiinni.
 
-**2:41** Mäen alla on pieni kultainen lahti, ja siellä on kaksi valkoista pistettä ja yksi harmaa. Joutsenet ovat uineet niemen ympäri.
+**2:41** Laulu himmenee, ja hän näkee mäen alla pienen kultaisen lahden. Siellä on kaksi valkoista pistettä ja yksi harmaa. Joutsenet ovat uineet niemen ympäri! 2:43 hän huutaa ja vilkuttaa. Ne eivät kuule. 2:46 hän lähtee juoksemaan suoraan alas niiden luo.
 
-**2:49** Hän huutaa ja vilkuttaa niille koko voimallaan. Se on sama melodia kuin silloin, kun hän vilkutti rannalla. Ne eivät kuule.
+**2:49** Kovin kohta. Kaukaa näkyy iso kultainen rinne ja pieni poika, joka tulee sitä alas aivan liian lujaa. Hän ei pysty enää pysähtymään. Jalat pettävät, ja hän katoaa pitkään heinään, johon painuu leveä ura alas kuusten alle asti.
 
-**2:52** Musiikki kirkastuu, ja hän ryntää suoraan alas niiden luo. Kaukaa näkyy iso kultainen rinne ja pieni poika, joka tulee sitä alas aivan liian lujaa. 2:55 jalat eivät pysy mukana, ja hän katoaa pitkään heinään. 2:56 rinne on tyhjä.
+**2:52** Musiikki kirkastuu duuriksi. Hän makaa selällään ja hengittää. Mitään ei mennyt poikki, ja hetken häntä naurattaa. 2:56 orkesteri sammuu, ja hän katsoo ympärilleen. Hän ei tunne paikkaa.
 
 ## 6. Sama kanto (2:57–4:12)
 
-**2:57** Hän makaa sammalella kuusikossa mustan kannon vieressä. Täällä on jo hämärää. 3:05 hän nousee, ja polveen sattuu. 3:14 hänen takanaan risahtaa kahdesti, ja hän pelästyy hirveä ja juoksee syvemmälle. 3:19 hän pysähtyy: joka puolella on samanlaisia runkoja.
+**2:57** Kuusikossa on jo hämärää, ja vieressä on iso musta kanto. 3:05 hän nousee, ja polveen sattuu. 3:14 hänen takanaan risahtaa kahdesti, ja hän pelästyy hirveä ja juoksee syvemmälle. 3:19 hän pysähtyy: joka puolella on samanlaisia runkoja.
 
 **3:27** Hän lähtee kävelemään oikealle ja katoaa kuvasta. Hetken päästä hän tulee vasemmalta takaisin saman kannon luo. 3:36 uudestaan. 3:42 juosten. 3:46 melodia katkeaa, ja hän seisoo taas kannon edessä.
 
