@@ -1,1749 +1,1769 @@
 {
-"huom": "Kuunneltu äänestä 27.12.2026 kolmella tavalla ja yhdistetty; esiintymiä ei ole vielä tarkistettu toiseen kertaan. Partituuria ei käytetty.",
-"teemat": [
-{
-"nimi": "Viisikko",
-"tuntomerkki": "Pitkä ääni (noin 1 s) ja heti perään viisi lyhyttä lyöntiä samalla sävelellä, sitten tyhjää tai vastaus. Lyöntien väli on 0,13–0,16 s, purkauksissa 0,19–0,20 s. Kulkee yleensä pareittain peräkkäisissä tahdeissa. Sama rytmi muuttaa luonnettaan: hiljainen kehto, koko orkesterin isku, torvikutsu, raskas purkaus.",
-"varmuus": "varma",
-"todiste": "Viisi lyöntiä laskettu voiman noususta paljaissa kohdissa: 0:06, 5:57, 6:27, 6:30, 6:33, 8:35, 8:38, 9:44, 9:46, 11:43, 11:53. Yhdistämisessä katsottu uudestaan kuvista a.png, d.png, e.png, f.png, h.png, z1.png ja z2.png Hiljaisissa kohdissa parin pitkä ääni näkyy selvästi, mutta lyöntien lukumäärä ei aina.",
-"esiintymat": [
-{
-"alku": 2.58,
-"loppu": 4.45,
-"huom": "HILJAINEN KEHTO, jouset. Viisi alkaa 3.72. Parin 1."
-},
-{
-"alku": 5.64,
-"loppu": 7.35,
-"huom": "Hiljainen, parin 2. Lyönnit 6.60, 6.77, 6.90, 7.05, 7.15"
-},
-{
-"alku": 14.46,
-"loppu": 16.2,
-"huom": "Hiljainen, viisi alkaa 15.54. Parin 1., sointu hankaavampi"
-},
-{
-"alku": 17.48,
-"loppu": 19.15,
-"huom": "Hiljainen, viisi alkaa 18.46. Parin 2., heikompi"
-},
-{
-"alku": 38.35,
-"loppu": 40,
-"huom": "Hiljainen, viisi alkaa 39.30. Pitkä ääni selvä, lyönnit heikkoja. Vahvistettu parin ja sitä seuraavan vastauksen perusteella; todennäköinen"
-},
-{
-"alku": 41.28,
-"loppu": 42.95,
-"huom": "Hiljainen, viisi alkaa 42.27. Edellisen pari, lyönnit vähän selvemmät"
-},
-{
-"alku": 88.43,
-"loppu": 90.05,
-"huom": "Jouset paljaina, viisi alkaa 89.35; selvä. Parin 1."
-},
-{
-"alku": 91.3,
-"loppu": 92.95,
-"huom": "Jouset paljaina, viisi alkaa 92.30; selvä. Parin 2."
-},
-{
-"alku": 100.12,
-"loppu": 101.8,
-"huom": "Hiljainen ja matalammalla (E), viisi alkaa 101.09; selvä. Parin 1."
-},
-{
-"alku": 102.96,
-"loppu": 104.55,
-"huom": "Hiljainen (E), viisi alkaa 103.88; selvä. Parin 2."
-},
-{
-"alku": 163.75,
-"loppu": 165.35,
-"huom": "Korkealla (Gis) täyden orkesterin sisällä, viisi alkaa 164.69. Näkyy sykkeenä sointikuvassa; todennäköinen"
-},
-{
-"alku": 166.42,
-"loppu": 168,
-"huom": "Edellisen pari, viisi alkaa 167.33; todennäköinen"
-},
-{
-"alku": 334.89,
-"loppu": 336.7,
-"huom": "KOKO ORKESTERI hiljaisuudesta. Viisi alkaa noin 335.95; lyönnit peittyvät, lukumäärä epävarma"
-},
-{
-"alku": 336.89,
-"loppu": 337.7,
-"huom": "VASTAUS samassa tahdissa: toinen ryhmä lyö omat viisi, väli 0,155 s. Heikommin erottuva"
-},
-{
-"alku": 337.8,
-"loppu": 339.5,
-"huom": "Koko orkesteri, viisi alkaa 338.80"
-},
-{
-"alku": 339.65,
-"loppu": 340.5,
-"huom": "Vastaus, selvin: viisi pistettä 339.68, 339.86, 340.01, 340.16, 340.34"
-},
-{
-"alku": 343.33,
-"loppu": 345.05,
-"huom": "Viisi alkaa 344.27 matalammalla, melodian alla; todennäköinen"
-},
-{
-"alku": 345.19,
-"loppu": 346,
-"huom": "Mahdollinen vastaus Fis-sävelellä, väli 0,165 s; epävarma"
-},
-{
-"alku": 346.24,
-"loppu": 348,
-"huom": "Koko orkesteri, viisi alkaa 347.27"
-},
-{
-"alku": 348.2,
-"loppu": 349.05,
-"huom": "Vastaus, väli 0,15 s; sulautuu seuraavaan pitkään ääneen"
-},
-{
-"alku": 349.11,
-"loppu": 350.8,
-"huom": "Koko orkesteri, viisi alkaa 350.05"
-},
-{
-"alku": 350.95,
-"loppu": 351.75,
-"huom": "Vastaus, selvä; viimeinen varma vastaus"
-},
-{
-"alku": 354.69,
-"loppu": 356.45,
-"huom": "Viisi alkaa 355.63, väli 0,16 s; todennäköinen"
-},
-{
-"alku": 356.63,
-"loppu": 357.45,
-"huom": "Mahdollinen vastaus nousevan juoksun alla; epävarma"
-},
-{
-"alku": 357.59,
-"loppu": 359.3,
-"huom": "ISKUT ALKAVAT: ensimmäinen täysin paljas iskuviisikko, viisi alkaa 358.51. Parin 1."
-},
-{
-"alku": 360.32,
-"loppu": 362,
-"huom": "Isku, viisi alkaa 361.21. Parin 2."
-},
-{
-"alku": 368.38,
-"loppu": 370.05,
-"huom": "Isku, viisi alkaa 369.27. Kuuden ketju alkaa"
-},
-{
-"alku": 371.02,
-"loppu": 372.65,
-"huom": "Isku, viisi alkaa 371.92. Ketjun 2."
-},
-{
-"alku": 373.64,
-"loppu": 375.25,
-"huom": "Isku, viisi alkaa 374.51. Ketjun 3."
-},
-{
-"alku": 376.23,
-"loppu": 377.85,
-"huom": "Isku, viisi alkaa 377.10. Ketjun 4."
-},
-{
-"alku": 378.86,
-"loppu": 380.5,
-"huom": "Isku, viisi alkaa 379.74. Ketjun 5."
-},
-{
-"alku": 381.51,
-"loppu": 383.15,
-"huom": "Isku, viisi alkaa 382.40. Ketjun 6."
-},
-{
-"alku": 386.83,
-"loppu": 388.5,
-"huom": "Iskut 387.73, 387.89, 388.03, 388.19, 388.35. Kolmen ketjun 1."
-},
-{
-"alku": 389.56,
-"loppu": 391.3,
-"huom": "Iskut 390.51, 390.67, 390.82, 390.97, 391.13. Ketjun 2."
-},
-{
-"alku": 392.32,
-"loppu": 394.05,
-"huom": "Iskut 393.24, 393.41, 393.55, 393.71, 393.86. Ketjun 3."
-},
-{
-"alku": 400.5,
-"loppu": 402.15,
-"huom": "Isku pitkän nousevan juoksun perästä, viisi alkaa 401.39. Viimeisen parin 1."
-},
-{
-"alku": 403.24,
-"loppu": 405,
-"huom": "Isku, viisi alkaa 404.20. Viimeisen parin 2. Seuraava pitkä sointu 406.05 jää ilman viittä"
-},
-{
-"alku": 503.09,
-"loppu": 504.9,
-"huom": "Nousu alkaa matalan aallon yllä, viisi alkaa noin 504.17; osin peittynyt, lukumäärä epävarma"
-},
-{
-"alku": 506,
-"loppu": 507.75,
-"huom": "Viisi alkaa 507.00; todennäköinen"
-},
-{
-"alku": 508.86,
-"loppu": 510.55,
-"huom": "Sävel nousee, viisi alkaa noin 509.8; todennäköinen, lukumäärä epävarma"
-},
-{
-"alku": 511.69,
-"loppu": 513.35,
-"huom": "Viisi alkaa 512.60; todennäköinen"
-},
-{
-"alku": 514.51,
-"loppu": 516.2,
-"huom": "Koko orkesteri, viisi paljasta iskua 515.43 alkaen; varma"
-},
-{
-"alku": 517.29,
-"loppu": 519.05,
-"huom": "Iskut 518.27, 518.44, 518.59, 518.74, 518.90; sarjan kovin"
-},
-{
-"alku": 583.87,
-"loppu": 585.4,
-"huom": "KUTSU keskellä luontoa: torvimainen Gis, lyönnit 584.70, 584.84, 584.98, 585.12, 585.25. Samalla toinen ääni putoaa ja jää soimaan. Parin 1."
-},
-{
-"alku": 586.26,
-"loppu": 587.8,
-"huom": "Kutsu alempaa: lyönnit 587.10, 587.24, 587.39, 587.54, 587.66. Parin 2."
-},
-{
-"alku": 593.72,
-"loppu": 595.2,
-"huom": "Kutsun vastaus heikompana: 594.52, 594.65, 594.78, 594.92, 595.05. Parin 1."
-},
-{
-"alku": 596.21,
-"loppu": 597.65,
-"huom": "Kutsun vastaus, viisi alkaa 597.00; hiljaisin. Parin 2."
-},
-{
-"alku": 702.85,
-"loppu": 705.5,
-"huom": "PURKAUS, fff ja hidas: viisi raskasta iskua 704.43 alkaen, väli 0,19 s, sitten hiljaisuus"
-},
-{
-"alku": 712.69,
-"loppu": 715.4,
-"huom": "Purkaus toisen kerran, vielä vähän kovempi: 714.29 alkaen, väli 0,20 s"
-},
-{
-"alku": 723.5,
-"loppu": 725.5,
-"huom": "KEHTO PALAA hiljaa, viisi alkaa 724.70, väli 0,155 s; selvä. Parin 1."
-},
-{
-"alku": 726.86,
-"loppu": 728.8,
-"huom": "Viisi alkaa 728.01, hitaampi kuin alussa; selvä. Parin 2."
-},
-{
-"alku": 736.45,
-"loppu": 738.25,
-"huom": "Hiljainen, viisi alkaa 737.54. Parin 1.; todennäköinen"
-},
-{
-"alku": 739.65,
-"loppu": 741.4,
-"huom": "Hiljainen, viisi alkaa noin 740.7. Pitkä ääni selvä, lyönnit heikkoja; pari ja vastaus tukevat; todennäköinen"
-},
-{
-"alku": 761.2,
-"loppu": 763.05,
-"huom": "Hyvin hiljaa, viisi alkaa noin 762.32. Sama paikka kuin 0:38. Parin 1.; todennäköinen"
-},
-{
-"alku": 764.5,
-"loppu": 766.3,
-"huom": "LISÄTTY yhdistämisessä: edellisen pari, sama pitkä ääni selvästi näkyvissä, lyönnit noin 765.49 alkaen lähes kadonneina. Vastaus seuraa 767.6 kuten 0:44; lyöntien lukumäärä epävarma"
-}
-]
-},
-{
-"nimi": "Loitsu",
-"tuntomerkki": "Ahdas, junnaava sävelmä: viisi tasaista neljäsosaa (yksi alempi, kolme samaa ylempää, paluu alas), väli 0,45–0,48 s, sitten kaksi nopeampaa säveltä ja pitkä ääni. Siis hidas viisikko, noin kolme kertaa lyöntiviisikkoa hitaampi. Koko lause noin 5,7 s; toinen ääni vastaa usein puolivälissä. Ajat alla koskevat viittä neljäsosaa.",
-"varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi saman sävelmän toisistaan riippumatta (mallihaku 0,69–0,86). Tarkistettu kuvista b.png, c.png ja g.png",
-"esiintymat": [
-{
-"alku": 53.4,
-"loppu": 55.85,
-"huom": "1. LOITSU, hiljaa, jouset; basso näppäilee alla"
-},
-{
-"alku": 59.4,
-"loppu": 61.7,
-"huom": "Sama uudestaan"
-},
-{
-"alku": 65.1,
-"loppu": 67.5,
-"huom": "Sävelen ylempänä; jatko tihenee ja nousee 76,3:een asti"
-},
-{
-"alku": 114.3,
-"loppu": 116.7,
-"huom": "2. LOITSU, sävelaskelta matalammalla, kudos täyteläisempi; nyt aihe alkaa joka tahdissa"
-},
-{
-"alku": 117.1,
-"loppu": 119.5,
-"huom": "Ylempi ääni vastaa"
-},
-{
-"alku": 119.9,
-"loppu": 122.3,
-"huom": "Matala ääni uudestaan, teräviä naksuja päällä"
-},
-{
-"alku": 122.6,
-"loppu": 125,
-"huom": "Ylempi ääni vastaa"
-},
-{
-"alku": 125.4,
-"loppu": 127.7,
-"huom": "Sävel nousee"
-},
-{
-"alku": 128.1,
-"loppu": 130.4,
-"huom": "Vahvistuu"
-},
-{
-"alku": 133.1,
-"loppu": 135.4,
-"huom": "Äänet alkavat limittyä; todennäköinen"
-},
-{
-"alku": 138.7,
-"loppu": 141,
-"huom": "Todennäköinen; tämän jälkeen aihe hajoaa nousuiksi 152,6:een asti"
-},
-{
-"alku": 440.2,
-"loppu": 442.7,
-"huom": "3. LOITSU: muunnos, matala jyrinä alla. Yhteys alkuun muodosta, ei samoista sävelistä. Alku peittyy, voi alkaa vasta 440.7"
-},
-{
-"alku": 443.1,
-"loppu": 445.4,
-"huom": "Toinen ääni"
-},
-{
-"alku": 445.9,
-"loppu": 448.2,
-"huom": "Ensimmäinen ääni; toistot lähes sidottuja"
-},
-{
-"alku": 448.75,
-"loppu": 451,
-"huom": "Toinen ääni"
-},
-{
-"alku": 451.55,
-"loppu": 453.9,
-"huom": "Jatkuu"
-},
-{
-"alku": 454.35,
-"loppu": 456.7,
-"huom": "Uusi ylä-ääni mukaan"
-},
-{
-"alku": 459.2,
-"loppu": 461.5,
-"huom": "Matalampi ääni vastaa"
-},
-{
-"alku": 464.8,
-"loppu": 467.4,
-"huom": "Todennäköinen; sen jälkeen äänet limittyvät 473,5:een"
-},
-{
-"alku": 521.04,
-"loppu": 523.3,
-"huom": "Vaskien viisi tasaista iskua kovan viisikkoparin perässä. Kuuntelijat eri mieltä: rytmi täsmää, sävelkulku ei. Epävarma sukulainen"
-},
-{
-"alku": 617.1,
-"loppu": 619.5,
-"huom": "4. LOITSU tyynen Fis-pohjan päällä; erittäin selvä"
-},
-{
-"alku": 622.8,
-"loppu": 625.2,
-"huom": "Toinen ääni hiljempaa"
-},
-{
-"alku": 628.55,
-"loppu": 630.9,
-"huom": "Selvä"
-},
-{
-"alku": 634.2,
-"loppu": 636.5,
-"huom": "Hiljaisempi vastaus, sävel nousee"
-},
-{
-"alku": 639.75,
-"loppu": 642.15,
-"huom": "Vahvempi"
-},
-{
-"alku": 645.4,
-"loppu": 647.7,
-"huom": "Nousee askeleen"
-},
-{
-"alku": 650.97,
-"loppu": 653.25,
-"huom": "Iskut 650.97, 651.40, 651.93, 652.38, 652.84"
-},
-{
-"alku": 656.6,
-"loppu": 659.05,
-"huom": "Iskut 656.60, 657.16, 657.65, 658.14, 658.65; kasvaa"
-},
-{
-"alku": 659.57,
-"loppu": 662,
-"huom": "Tihenee joka tahtiin ja kasvaa huippuun, joka katkeaa 673.1"
-},
-{
-"alku": 676,
-"loppu": 680.4,
-"huom": "Katkoksen jälkeen täydellä voimalla, laveampana"
-},
-{
-"alku": 688.9,
-"loppu": 692.3,
-"huom": "Trillien keskellä, voima laskee; viisi ei varmistu, toistoja voi olla enemmän"
-},
-{
-"alku": 692.3,
-"loppu": 694.95,
-"huom": "Hidastunut, väli noin 0,55 s, hiipuu"
-},
-{
-"alku": 696.7,
-"loppu": 700.4,
-"huom": "Viimeinen, jää Fis-sävelelle ennen purkausta"
-}
-]
-},
-{
-"nimi": "Laskeva laulu",
-"tuntomerkki": "Pitkä kehtolaulu ylä-äänessä: lähtee ylhäältä, laskee, hypähtää takaisin ylös ja laskee taas alemmas. Sävelet noin 1–1,5 s, koko laulu noin 12 s.",
-"varmuus": "varma",
-"todiste": "Sama sävelkulku mallihaussa eri korkeuksilta (0,53–0,72) ja luettu kuvista. Tarkistettu alut kuvista a.png, b.png ja h.png",
-"esiintymat": [
-{
-"alku": 26.3,
-"loppu": 38.2,
-"huom": "Ensimmäinen kerta, voimakas jousisointi"
-},
-{
-"alku": 76.4,
-"loppu": 88.4,
-"huom": "Oktaavia ylempänä, basson ryöpyt alla"
-},
-{
-"alku": 152.8,
-"loppu": 164,
-"huom": "Sävelaskelta ylempänä, hyvin voimakas, matala aalto velloo alla"
-},
-{
-"alku": 491.8,
-"loppu": 503.3,
-"huom": "Suurta terssiä ylempänä kuin alussa, täysi orkesteri, sama aalto alla"
-},
-{
-"alku": 749,
-"loppu": 761,
-"huom": "Paluu alkuperäiseltä korkeudelta, hiljempaa ja vähän hitaammin"
-}
-]
-},
-{
-"nimi": "Laskeva vastaus",
-"tuntomerkki": "Viisikkoparin perään tuleva lyhyt lause: pitkä sävel, pudotus ja vielä askel alas pitkälle äänelle (Gis–E–D). Outo ja painava. Kesto 3–5 s, pitemmässä muodossa vielä kaksi säveltä.",
-"varmuus": "varma",
-"todiste": "Mallihaku 0,61–0,77. Tulee lähes aina samassa paikassa: noin 5,5–6,5 s viisikkoparin alusta. Tarkistettu kuvista a.png, d.png, h.png, q.png ja z2.png",
-"esiintymat": [
-{
-"alku": 8.5,
-"loppu": 11.6,
-"huom": "Ensimmäinen, hiljainen. Toinen kuuntelija piti tätä viisikon kaikuna; kuvassa näkyy selvä Gis–E–D, joten se on vastaus"
-},
-{
-"alku": 20.5,
-"loppu": 23.5,
-"huom": "Sama uudestaan, myös tämä oli merkitty kaiuksi"
-},
-{
-"alku": 44.3,
-"loppu": 49.8,
-"huom": "Pitempi muoto"
-},
-{
-"alku": 94.2,
-"loppu": 97.2,
-"huom": "Lähes yksin, siksi hyvin selvä"
-},
-{
-"alku": 105.7,
-"loppu": 109,
-"huom": "LISÄTTY yhdistämisessä: sävelaskelta matalammalla, samassa paikassa matalamman viisikkoparin perässä; todennäköinen"
-},
-{
-"alku": 169.1,
-"loppu": 171.8,
-"huom": "Sävelaskelta ylempänä, hyvin voimakas; tiheä kudos, todennäköinen"
-},
-{
-"alku": 188.6,
-"loppu": 192.5,
-"huom": "Hyvin hiljaa, ilman edeltävää viisikkoparia"
-},
-{
-"alku": 340.7,
-"loppu": 343.4,
-"huom": "Orkesterin huutojen jälkeen, välisävel mukana"
-},
-{
-"alku": 351.9,
-"loppu": 354.7,
-"huom": "Sama voimakkaampana"
-},
-{
-"alku": 730.1,
-"loppu": 733.4,
-"huom": "Paluu alun korkeudella, hiljaa"
-},
-{
-"alku": 742.9,
-"loppu": 746,
-"huom": "Sama uudestaan"
-},
-{
-"alku": 767.6,
-"loppu": 772.9,
-"huom": "Pitempi muoto kuten 0:44; viimeinen"
-}
-]
-},
-{
-"nimi": "Huuto",
-"tuntomerkki": "Yksi korkea, kirkas, paikallaan pysyvä ääni noin 1–1,4 s loitsun lauseen loppuäänen päällä, usein perässä nopea syöksy alas. Toistuu noin 5,6 s välein.",
-"varmuus": "varma",
-"todiste": "Suora kirkas viiva muun kudoksen yläpuolella. Kiistanalaiset kohdat katsottu uudestaan kuvista b.png, c.png ja g.png",
-"esiintymat": [
-{
-"alku": 57.4,
-"loppu": 59.4,
-"huom": "C6, syöksy alas noin 58.6"
-},
-{
-"alku": 63,
-"loppu": 65.1,
-"huom": "C6, syöksy 64.4"
-},
-{
-"alku": 68.8,
-"loppu": 70.7,
-"huom": "C6, syöksy 70.1"
-},
-{
-"alku": 118,
-"loppu": 119,
-"huom": "B5, pehmeämpi, ei syöksyä. Yksi kuuntelija ei erottanut, kuvassa selvä kirkastuva ääni"
-},
-{
-"alku": 123.3,
-"loppu": 124.7,
-"huom": "B5, sama tarkistettu kuvasta"
-},
-{
-"alku": 128.9,
-"loppu": 130.4,
-"huom": "B5, taittuu alas"
-},
-{
-"alku": 146.1,
-"loppu": 147.7,
-"huom": "A5, yksittäinen, sarjan ulkopuolella; todennäköinen"
-},
-{
-"alku": 444.1,
-"loppu": 445.8,
-"huom": "Fis5, paksu ja voimakas, perässä laskeva pyrähdys"
-},
-{
-"alku": 449.7,
-"loppu": 451.4,
-"huom": "Fis5, sama"
-},
-{
-"alku": 455.3,
-"loppu": 457,
-"huom": "Fis5, sama"
-},
-{
-"alku": 621,
-"loppu": 622.1,
-"huom": "Fis5 ja oktaavi, ohut, ei syöksyä. Toinen kuuntelija epäili yläsäveleksi; ääni alkaa ja loppuu terävästi, joten se soitetaan. Kuuden sarja alkaa"
-},
-{
-"alku": 626.7,
-"loppu": 627.8,
-"huom": "Sarjan 2., ohut"
-},
-{
-"alku": 632.1,
-"loppu": 633.3,
-"huom": "Sarjan 3."
-},
-{
-"alku": 637.9,
-"loppu": 638.9,
-"huom": "Sarjan 4."
-},
-{
-"alku": 643.5,
-"loppu": 644.6,
-"huom": "Sarjan 5."
-},
-{
-"alku": 649.1,
-"loppu": 650.2,
-"huom": "Sarjan 6."
-},
-{
-"alku": 666.9,
-"loppu": 669.1,
-"huom": "Fis6, kovin ja korkein, koko orkesterin päällä; syöksy palaa 668.1. Pian sen jälkeen kaikki katkeaa"
-}
-]
-},
-{
-"nimi": "Isku ja katkos",
-"tuntomerkki": "Koko orkesteri lyö täydellä voimalla ja lopettaa kerralla. Jäljelle jää salin kaiku tai yksi ainoa ääni.",
-"varmuus": "varma",
-"todiste": "Voimakäyrän pudotukset mitattu (30 dB noin 1,2 sekunnissa kolmessa viimeisessä). Kuvat ja s11.png sekä yhdista/i.png.",
-"esiintymat": [
-{
-"alku": 406.05,
-"loppu": 407.4,
-"huom": "Viimeinen isku, orkesteri loppuu, korkeat viulut jäävät"
-},
-{
-"alku": 524,
-"loppu": 527.5,
-"huom": "Vaskien jälkeen pudotus; matala Fis jää"
-},
-{
-"alku": 673.1,
-"loppu": 676,
-"huom": "Loitsun huippu katkeaa kokonaan; soitto jatkuu täydellä voimalla 676.0"
-},
-{
-"alku": 702.85,
-"loppu": 708.3,
-"huom": "Purkaus 1: iskut 702.9 ja 704.4, katkos 705.3, kaiku ja hiljaisuus"
-},
-{
-"alku": 712.65,
-"loppu": 718.3,
-"huom": "Purkaus 2: iskut 712.65 ja 714.3, katkos 715.2; osan jyrkin ja kovin"
-}
-]
-},
-{
-"nimi": "Yksinäinen sointu",
-"tuntomerkki": "Muu orkesteri vaikenee ja muutama puhallin pitää sointua 4–5,5 s. Neljässä kohdassa kolmen soinnun ele: sointu, naapurisointu, sama sointu takaisin ja jää soimaan.",
-"varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kolmen soinnun ele mallihaussa 0,74–0,76. Kuvat ja eleet/s11.png. Soitinta ei voi varmistaa.",
-"esiintymat": [
-{
-"alku": 179.8,
-"loppu": 183.2,
-"huom": "Yksi sointu, vaski- tai torvisointi, hiipuu"
-},
-{
-"alku": 197.3,
-"loppu": 202.8,
-"huom": "Kolmen soinnun ele, täysin yksin, torvimainen; perässä kiertävä sävelmä"
-},
-{
-"alku": 239.9,
-"loppu": 245,
-"huom": "Kolmen soinnun ele, tummempi. Parin 1."
-},
-{
-"alku": 246,
-"loppu": 251.9,
-"huom": "Kolmen soinnun ele, valoisampi. Parin 2., johtaa paimeneen"
-},
-{
-"alku": 328.3,
-"loppu": 333.8,
-"huom": "Yksi korkea puupuhallinsointu, sitten tyhjää ja orkesterin räjähdys"
-},
-{
-"alku": 708.4,
-"loppu": 712.2,
-"huom": "Hiljaa 1. purkauksen jälkeen"
-},
-{
-"alku": 718.35,
-"loppu": 722.7,
-"huom": "Lähes sama 2. purkauksen jälkeen"
-},
-{
-"alku": 776.9,
-"loppu": 783,
-"huom": "Kolmen soinnun ele kuten 3:17, nyt matala Fis alla; perässä taas kiertävä sävelmä"
-}
-]
-},
-{
-"nimi": "Paimensävelmä",
-"tuntomerkki": "Kevyt puupuhallinaihe: pitkä sävel ja viisi keinuvaa säveltä alas (D–C–D–C–B), noin 1,1 s. Perässä usein hyppy ylös ja trilli.",
-"varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa luki samat sävelet; 5:03 mallihaussa 0,74. Katsottu uudestaan kuvasta",
-"esiintymat": [
-{
-"alku": 254,
-"loppu": 262.2,
-"huom": "Klarinettimainen, sama kuvio kahdesti (254.0 ja 257.0), sitten hyppy ja trilli"
-},
-{
-"alku": 276.3,
-"loppu": 283,
-"huom": "Lyhennettynä, trilli jo 279.2"
-},
-{
-"alku": 303.8,
-"loppu": 308.4,
-"huom": "Kirkkaampana riemun huipulla"
-},
-{
-"alku": 528.1,
-"loppu": 533,
-"huom": "Toinen paimen: suurta terssiä matalammalta ja tummempi; alku sama, jatko eroaa"
-},
-{
-"alku": 554.9,
-"loppu": 560,
-"huom": "Toinen paimen: B–As–B–As–Ges, häntä kahdesti, sitten hyppy ja trilli"
-}
-]
-},
-{
-"nimi": "Kiertävä sävelmä",
-"tuntomerkki": "Hiljainen, sidottu sävelmä liikkumattoman matalan Fis-äänen päällä: nousee pikkuaskelin, palaa, hypähtää ja huokaa puolisävelen alas (Cis–D–E–Cis–E–G–Fis). Lause 5–6 s, jakso noin 25 s.",
-"varmuus": "varma",
-"todiste": "Mallihaku 0,79–0,80, sävelet samat rinnakkain kuvassa",
-"esiintymat": [
-{
-"alku": 203.5,
-"loppu": 227.4,
-"huom": "Hiljaa keskirekisterissä; huokaukset 208.7, 220.5 ja 223.8. Edellä kolmen soinnun ele"
-},
-{
-"alku": 783.4,
-"loppu": 809.8,
-"huom": "Sama lähes sävelestä säveleen, 5–8 % hitaammin; huokaukset 789.1, 801.7 ja 805.3. Johtaa loppusointuihin"
-}
-]
-},
-{
-"nimi": "Trilli",
-"tuntomerkki": "Korkea ääni värisee tiheästi kahden sävelen välillä. Paimenessa sitä edeltää kaksi lyhyttä nousevaa ääntä kuin linnulla; lopulla se muuttuu uhkaavaksi.",
-"varmuus": "varma",
-"todiste": "Sahalaita sointikuvassa. Myös 11:20–11:32 trillit näkyvät leveinä värisevinä nauhoina kuvissa q.png ja g.png Että uhkaavat trillit ovat samaa lintua, on tulkinta.",
-"esiintymat": [
-{
-"alku": 260,
-"loppu": 262.2,
-"huom": "Hyppy ja trilli, trilli alkaa 260.7"
-},
-{
-"alku": 278.6,
-"loppu": 283,
-"huom": "Hyppy ja pitempi trilli"
-},
-{
-"alku": 306.5,
-"loppu": 308.4,
-"huom": "Hyppy ja trilli, trilli 306.9"
-},
-{
-"alku": 557.4,
-"loppu": 560,
-"huom": "Korkeammalla, trilli alkaa noin 558.1"
-},
-{
-"alku": 598.6,
-"loppu": 606.1,
-"huom": "Hyvin korkealla ja lähes yksin, 7 s; lopussa pyrähdys ylös"
-},
-{
-"alku": 680.4,
-"loppu": 682.5,
-"huom": "Uhkaava, korkea, koko orkesterin päällä"
-},
-{
-"alku": 683.7,
-"loppu": 685.7,
-"huom": "Uhkaava, matalammalla"
-},
-{
-"alku": 686.8,
-"loppu": 688.9,
-"huom": "Uhkaava, sama ele; aika tarkennettu kuvasta"
-},
-{
-"alku": 690.05,
-"loppu": 692.1,
-"huom": "Uhkaava, viimeinen"
-}
-]
-},
-{
-"nimi": "Kiepahdus",
-"tuntomerkki": "Korkealla pysyvästä äänestä nopea pieni kieppi alas, alle sekunti. Huilumainen; jää lopulta yksin.",
-"varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi samat kohdat; kiepit näkyvät vinoina viivoina kuvissa f.png ja z3.png",
-"esiintymat": [
-{
-"alku": 313.2,
-"loppu": 315.2,
-"huom": "Pitkä ääni, kiepit noin 314.0 ja 314.95, soinnun päällä"
-},
-{
-"alku": 318.6,
-"loppu": 320.8,
-"huom": "Paimensävelmän alku hidastuneena, kieppi noin 319.4 ja uudestaan 320.3; sointu ohenee"
-},
-{
-"alku": 324,
-"loppu": 326.6,
-"huom": "Kiepit 324.0 ja 324.9 lähes yksin, ääni jää tyhjään ja sammuu"
-},
-{
-"alku": 555.7,
-"loppu": 557,
-"huom": "Toinen paimen: häntä kahdesti, noin 555.8 ja 556.6, matalammalta; todennäköinen"
-}
-]
-},
-{
-"nimi": "Matala aalto",
-"tuntomerkki": "Matalat jouset juoksevat kaarena ylös ja alas kerran tahdissa (noin 2,8 s) täyden orkesterin alla. Molemmilla kerroilla sen aloittavat limittäiset nousevat juoksut.",
-"varmuus": "varma",
-"todiste": "Siniaaltomaiset kaaret kuvissa ja z_aalto2.png; nousut kuvissa yhdista/b.png ja q.png.",
-"esiintymat": [
-{
-"alku": 152.7,
-"loppu": 176.5,
-"huom": "Noin yhdeksän kaarta, huiput 154.3, 157.1, 160.1, 162.6, 165.1, 168.0, 170.6, 172.6, 175.3. Nousut alkavat noin 145. Hiipuu"
-},
-{
-"alku": 491.7,
-"loppu": 514.3,
-"huom": "Noin kahdeksan kaarta, huiput 493.7, 496.5, 499.1, 502.0, 504.8, 507.6, 510.4, 513.6. Nousut alkavat noin 484.7. Kovempi, törmää iskuihin 514.5"
-}
-]
-},
-{
-"nimi": "Yksin jäävä linja",
-"tuntomerkki": "Kaikki muu lakkaa ja korkea linja laskeutuu yksin hitaasti alas. Alla ei ole mitään. Perästä alkaa molemmilla kerroilla loitsu.",
-"varmuus": "todennäköinen",
-"todiste": "Alarekisteri musta linjan alla: Sama ele ja paikka muodossa, mutta eri sävelet.",
-"esiintymat": [
-{
-"alku": 407,
-"loppu": 440.2,
-"huom": "Viulut laskeutuvat noin 421:een, sitten harva sointu seisoo paikallaan ja hiljenee; loitsu 3 alkaa"
-},
-{
-"alku": 606.1,
-"loppu": 614.1,
-"huom": "Lyhyempi ja nopeampi, kaksiääninen; loitsu 4 alkaa"
-}
-]
-},
-{
-"nimi": "Sekunnin hiljaisuus",
-"tuntomerkki": "Kaikki vaikenee, vain sali kuuluu. Lähes joka kerta noin sekunnin mittainen.",
-"varmuus": "varma",
-"todiste": "Taso mitattu alle +4 dB:n, kun huiput ovat noin 50 dB. Kuvat s04.png, s05.png, s11.png ja s13.png.",
-"esiintymat": [
-{
-"alku": 202.7,
-"loppu": 203.4,
-"huom": "0,7 s, soinnun ja kiertävän sävelmän välissä"
-},
-{
-"alku": 244.9,
-"loppu": 246,
-"huom": "1,1 s, kahden soinnun välissä"
-},
-{
-"alku": 251,
-"loppu": 252.2,
-"huom": "1,2 s, ennen paimenta"
-},
-{
-"alku": 327,
-"loppu": 328.3,
-"huom": "1,2 s, kiepahduksen jälkeen"
-},
-{
-"alku": 333.9,
-"loppu": 334.8,
-"huom": "0,9 s, sitten koko orkesteri"
-},
-{
-"alku": 674.9,
-"loppu": 675.95,
-"huom": "1,1 s, katkoksen kaiun jälkeen"
-},
-{
-"alku": 707.3,
-"loppu": 708.3,
-"huom": "1,0 s, 1. purkauksen jälkeen"
-},
-{
-"alku": 717.3,
-"loppu": 718.3,
-"huom": "1,1 s, 2. purkauksen jälkeen"
-},
-{
-"alku": 722.7,
-"loppu": 723.4,
-"huom": "0,7 s, ennen kehdon paluuta"
-},
-{
-"alku": 815.7,
-"loppu": 816.5,
-"huom": "0,8 s, loppusointujen välissä"
-},
-{
-"alku": 821.9,
-"loppu": 822.8,
-"huom": "0,9 s, loppusointujen välissä"
-},
-{
-"alku": 825.8,
-"loppu": 826.3,
-"huom": "0,4 s, vajaa"
-},
-{
-"alku": 829.3,
-"loppu": 830.2,
-"huom": "1,0 s, ennen viimeistä sointua"
-},
-{
-"alku": 834.3,
-"loppu": 842.5,
-"huom": "Viimeisen soinnun jälkeen äänitteen loppuun"
-}
-]
-},
-{
-"nimi": "Viisi loppusointua",
-"tuntomerkki": "Sama H-sointu paisuu tyhjästä ja vaipuu takaisin kuin hengitys, viisi kertaa. Määrä on sama kuin viisikossa, mutta yhteys on tulkinta.",
-"varmuus": "varma",
-"todiste": "Viisi paisutusta ja neljä taukoa: Kuuntelijoiden alkuajoista (0,3–0,7 s ero) valittu tasomittaukseen perustuvat.",
-"esiintymat": [
-{
-"alku": 809.8,
-"loppu": 815.7,
-"huom": "Hiljaisin; alku liukuu edellisestä sävelmästä, toinen kuuntelija merkitsi 810.5"
-},
-{
-"alku": 816.4,
-"loppu": 821.9,
-"huom": "Vähän vahvempi; pehmeä alku, korva voi kuulla sen vasta 817.0"
-},
-{
-"alku": 822.7,
-"loppu": 825.8,
-"huom": "Lyhyempi"
-},
-{
-"alku": 826.3,
-"loppu": 829.3,
-"huom": "Lyhyt"
-},
-{
-"alku": 830.2,
-"loppu": 834.3,
-"huom": "Viimeinen, matala H vahvimmillaan, sammuu"
-}
-]
-},
-{
-"nimi": "Kehdon keinu",
-"tuntomerkki": "Basson hidas kahden äänen keinu (H ja Fis), noin 1 s välein, kolme keinahdusta tahdissa. Välillä pelkistyy kahdeksi matalaksi askeleeksi tai yhdeksi syväksi ääneksi tahdissa.",
-"varmuus": "todennäköinen",
-"todiste": "Jaksollisuus 0,98 / 1,97 / 2,96 s; askelparit näkyvät kuvissa ja yhdista/q.png. Kahden matalan askeleen liittäminen tähän on yhdistäjän ratkaisu: samat sävelet ja sama tahti.",
-"esiintymat": [
-{
-"alku": 2.5,
-"loppu": 26,
-"huom": "Väli 0,98 s, viisikoiden alla"
-},
-{
-"alku": 28.3,
-"loppu": 38.1,
-"huom": "Harvenee: syvä H kerran tahdissa (28.6, 31.3, 34.2, 37.1)"
-},
-{
-"alku": 90.15,
-"loppu": 91.7,
-"huom": "Kaksi matalaa askelta yksin"
-},
-{
-"alku": 93.1,
-"loppu": 94.3,
-"huom": "Kaksi askelta yksin"
-},
-{
-"alku": 96,
-"loppu": 97.3,
-"huom": "Kaksi askelta laulun alla"
-},
-{
-"alku": 98.9,
-"loppu": 100,
-"huom": "Kaksi askelta, muuttuu jatkuvaksi liikkeeksi"
-},
-{
-"alku": 723.4,
-"loppu": 750,
-"huom": "Palaa hitaampana, noin 1,1 s"
-},
-{
-"alku": 751,
-"loppu": 761,
-"huom": "Syvä H kerran tahdissa (751.2, 754.2, 757.1, 760.3) kuten alussa"
-}
-]
-},
-{
-"nimi": "Loitsun askel",
-"tuntomerkki": "Basson tasainen lyhyt kävely loitsun alla, askel noin 0,93 s välein. Lauseen lopussa kolme raskasta syvää ääntä. Myöhemmin askel muuttuu jyskeeksi.",
-"varmuus": "varma",
-"todiste": "Kaksi kuuntelijaa löysi saman kuvion; mallihaku 0,73–0,75. Kuva ja yhdista/b.png. Myöhempien kohtien yhteys on tulkinta.",
-"esiintymat": [
-{
-"alku": 53.2,
-"loppu": 76,
-"huom": "Syvät kolmen äänen ryhmät alkavat 56.3, 62.1 ja 67.8, noin sekunti ennen huutoa"
-},
-{
-"alku": 113.8,
-"loppu": 152.6,
-"huom": "Tuhdimpi, sävelaskelta matalammalla; syvät ryhmät noin 117, 122.6 ja 128. Loppupuolella rytmi hämärtyy"
-},
-{
-"alku": 440.2,
-"loppu": 491.5,
-"huom": "Muunnos: levoton matala jyrinä kävelyn paikalla; todennäköinen"
-},
-{
-"alku": 614.1,
-"loppu": 662,
-"huom": "Muunnos: tasainen syke 0,47 s välein, kasvaa jyskeeksi; todennäköinen"
-}
-]
-},
-{
-"nimi": "Matala ryöppy",
-"tuntomerkki": "Bassojen ja sellojen lyhyt, sakea juoksu alhaalta, noin sekunti, joka työntää seuraavan äänen liikkeelle.",
-"varmuus": "varma",
-"todiste": "Tumma läikkä matalassa rekisterissä juuri ennen kirkastumista: ja z_purk.png, myös yhdista/d.png. Yksittäisiä säveliä ei erota.",
-"esiintymat": [
-{
-"alku": 26.3,
-"loppu": 27,
-"huom": "Pehmeä, laulun alku"
-},
-{
-"alku": 78.3,
-"loppu": 79.6,
-"huom": "Neljän sarja alkaa laulun alla"
-},
-{
-"alku": 81.3,
-"loppu": 82.6,
-"huom": "Toinen"
-},
-{
-"alku": 84.2,
-"loppu": 85.6,
-"huom": "Kolmas"
-},
-{
-"alku": 87.2,
-"loppu": 88.2,
-"huom": "Neljäs, heikompi"
-},
-{
-"alku": 334.8,
-"loppu": 336,
-"huom": "Hiljaisuudesta voimalla orkesterin huutoon"
-},
-{
-"alku": 337.9,
-"loppu": 338.9,
-"huom": "Nostaa toisen huudon"
-},
-{
-"alku": 346.2,
-"loppu": 347.3,
-"huom": "Nostaa huudon"
-},
-{
-"alku": 349.1,
-"loppu": 350.1,
-"huom": "Nostaa huudon"
-}
-]
-},
-{
-"nimi": "Luonnon solina",
-"tuntomerkki": "Kahden sävelen nopea tasainen keinunta keskirekisterissä paimenen alla, ääniä noin 0,19–0,20 s välein. Tausta, ei melodia.",
-"varmuus": "varma",
-"todiste": "Helminauhamainen kuvio ja jaksollisuus 0,19/0,38 s: ja z_murina2.png. Mitattu, ettei se ryhmity viisikoiksi.",
-"esiintymat": [
-{
-"alku": 263,
-"loppu": 267.5,
-"huom": "Lyhyt, hiljaa"
-},
-{
-"alku": 278.5,
-"loppu": 283.2,
-"huom": "Selvempi"
-},
-{
-"alku": 284.5,
-"loppu": 302,
-"huom": "Pisin ensimmäisessä paimenessa, kasvaa riemuun"
-},
-{
-"alku": 308,
-"loppu": 313.3,
-"huom": "Rauhoittuu"
-},
-{
-"alku": 529,
-"loppu": 559,
-"huom": "Toinen paimen, matalampi ja sumeampi"
-},
-{
-"alku": 560,
-"loppu": 598.5,
-"huom": "Sakea kudos, jatkuu kutsuviisikoiden alla"
-}
-]
-},
-{
-"nimi": "Liikkumaton Fis",
-"tuntomerkki": "Matala Fis soi pohjalla taukoamatta, vaikka kaikki yläpuolella vaihtuu. Lopussa se asettuu H-sävelelle.",
-"varmuus": "varma",
-"todiste": "Yhtenäinen viiva 92 Hz:n kohdalla, yli 9 dB naapurisävelten yläpuolella: s06.png, s08.png, s10.png ja s12.png.",
-"esiintymat": [
-{
-"alku": 2.5,
-"loppu": 26.3,
-"huom": "Alun kehto, vuorottelee H:n kanssa"
-},
-{
-"alku": 38.1,
-"loppu": 51.3,
-"huom": "Palaa laulun jälkeen, katkeaa hetkeksi 44–45"
-},
-{
-"alku": 183.5,
-"loppu": 197.2,
-"huom": "Kuiskauksen alla"
-},
-{
-"alku": 203.1,
-"loppu": 227.6,
-"huom": "Kiertävän sävelmän alla"
-},
-{
-"alku": 355.6,
-"loppu": 407.1,
-"huom": "Iskuviisikoiden alla 51 s, katkeaa viimeiseen iskuun"
-},
-{
-"alku": 513.7,
-"loppu": 542.8,
-"huom": "Iskuista paimenen puolelle, ei katkea muun orkesterin mukana"
-},
-{
-"alku": 614.1,
-"loppu": 662.7,
-"huom": "Neljännen loitsun alla; pohjan siirtyminen H:lle 11:03 aloittaa huipun"
-},
-{
-"alku": 723.4,
-"loppu": 767.8,
-"huom": "Kehdon paluu, pieni katko 743, välissä syviä H-ääniä"
-},
-{
-"alku": 768.8,
-"loppu": 808.6,
-"huom": "Viimeinen, 40 s; sitten pohja on H"
-}
-]
-}
-],
-"lahteet": [
-{
-"teema": "Kehtolaulu, joka kasvaa väkivaltaiseksi",
-"kuka": "Sibelius-klubin nimetön kirjoittaja; siteeraa Sibeliusta",
-"mita_sanotaan": "Jouset aloittavat kehtolauluaiheen, jonka rauhoittava rytmi muuttuu myöhemmin väkivaltaiseksi. Sibelius itse kutsui osaa kehtolauluksi, joka \"varioimalla viedään nousuun\". Huipulla kehtolaulun tunnelmasta ei ole enää jälkeä.",
-"url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
-"kohta": "alku ja nousu osan sisällä; ei tarkkaa kohtaa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Kolme aihetta: kehtolaulu, runolaulu, paimenkohtaus",
-"kuka": "Erkki Salmenhaara, Sibelius-klubin sivun mukaan",
-"mita_sanotaan": "Osa rakentuu kolmesta aiheesta: kehtolaulu, runolauluteema ja paimenkohtauksen teema. Sibelius muuntelee niitä rytmisesti ja melodisesti runolaulajan tapaan ja sekoittaa niiden aineksia, joten rajat ovat epäselvät.",
-"url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
-"kohta": "koko osa",
-"luettu": "toissijainen"
-},
-{
-"teema": "Paluu: kehtolaulu kolmesti, paimen kahdesti",
-"kuka": "Erik Tawaststjerna, Sibelius-klubin sivun mukaan (kirjainten selitys aiemmasta muistiosta)",
-"mita_sanotaan": "Muoto on A-B-A'-B'-A'': kehtolaulu soi kolmesti ja kevyempi paimenjakso kahdesti, aina muuttuneena.",
-"url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
-"kohta": "koko osa",
-"luettu": "toissijainen"
-},
-{
-"teema": "Kevätuhrimainen rytminen kohta",
-"kuka": "Erkki Salmenhaara, Sibelius-klubin sivun mukaan",
-"mita_sanotaan": "Yksi kohta muistuttaa hätkähdyttävästi Stravinskyn Kevätuhria.",
-"url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
-"kohta": "lähde ei kerro, mikä kohta",
-"luettu": "toissijainen"
-},
-{
-"teema": "Aiheen itsepintainen toisto ja pakanallinen rytmi",
-"kuka": "Veijo Murtomäki, Ondinen levyvihko ODE 1122-5",
-"mita_sanotaan": "Osa on idylli, jossa on kehtolaulun ja paimenessaolon luonteet, runsaasti puupuhallinsooloja sekä pakanallista rytmiikkaa ja aiheiden toistoa, joka ennakoi Stravinskyn venäläistä kautta 20 vuotta etukäteen. Suomenkielinen lähde, joka nimeää juuri toiston osan tunnusmerkiksi.",
-"url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
-"kohta": "osa yleisesti",
-"luettu": "itse luettu"
-},
-{
-"teema": "Avausaihe ja itku (Larin Paraske)",
-"kuka": "Veijo Murtomäki, Ondinen levyvihko ODE 1122-5",
-"mita_sanotaan": "Osan avausaihe periytyy siitä, mitä Sibelius kuuli loppuvuodesta 1891 Porvoossa inkeriläisten itkuvirsien taitajalta Larin Paraskelta.",
-"url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
-"kohta": "osan avaus",
-"luettu": "itse luettu"
-},
-{
-"teema": "Avausaihe ja Paraske: vastakanta",
-"kuka": "Olli Heikkinen, FMQ 2015",
-"mita_sanotaan": "Väitteelle, että Paraske antoi aiheen II osan teemaan, ei ole todisteita. Käynnin muistiinpanoja ei ole säilynyt. Sibelius sanoi myöhemmin huomanneensa, että Paraske venytti sanojen viimeistä tavua.",
-"url": "https://fmq.fi/articles/8220-utterly-finnish-peculiarly-original",
-"kohta": "II osan teema",
-"luettu": "itse luettu"
-},
-{
-"teema": "Linnut, kaiku kallioista, paimentorvi",
-"kuka": "Olli Heikkinen kuvaa vuoden 1892 kirjoittelua, FMQ 2015",
-"mita_sanotaan": "Aikalaiset kuulivat Kullervossa kesäpäivän lintujen viserrystä, kaikua kallioista ja paimenen torven. Lähde ei sido näitä II osaan.",
-"url": "https://fmq.fi/articles/8220-utterly-finnish-peculiarly-original",
-"kohta": "teos yleensä, osaa ei nimetty",
-"luettu": "toissijainen"
-},
-{
-"teema": "Kehtolaulu, leikki luonnossa, voimien koettelu",
-"kuka": "Oskar Merikanto, Päivälehti 30.4.1892",
-"mita_sanotaan": "Ensin kuullaan kehtolaulu, sitten poika leikkii ulkona honkien huminassa ja lintujen laulussa, lopuksi hän koettelee voimiaan ja vierittelee suuria kiviä. Ainoa aikalainen, joka näkee osassa kolme kuvaa peräkkäin.",
-"url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/579470?page=3",
-"kohta": "kolme vaihetta järjestyksessä, ei tarkkoja kohtia",
-"luettu": "toissijainen"
-},
-{
-"teema": "Synkkä kehtolaulu ja sen perässä surullinen teema",
-"kuka": "Karl Fredrik Wasenius (Bis), Hufvudstadsbladet 29.4.1892, ruotsiksi",
-"mita_sanotaan": "Kehtolaulun vakavuus ja kaiho hätkähdyttävät. Sitä seuraava teema vahvistaa kehittelyssään ajatusta tästä alkavasta surullisesta elämäntarinasta. Myytin yksityiskohtia hän ei usko musiikista löytyvän.",
-"url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/722511?page=2",
-"kohta": "alku ja sitä seuraava teema",
-"luettu": "toissijainen"
-},
-{
-"teema": "Kehtolaulu säveltäjän omana sanana (vaggsång)",
-"kuka": "Jean Sibelius, kirje Ainolle, 29.12.1891 (ajoitus osin epävarma), ruotsiksi",
-"mita_sanotaan": "Sibelius kertoo alkavansa seuraavana päivänä työstää kehtolaulua yksityiskohtia myöten. Hän käyttää siis itse sanaa vaggsång. Nuottiluonnosta ei käytetty tässä.",
-"url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
-"kohta": "osan pääteema",
-"luettu": "toissijainen"
-},
-{
-"teema": "Kehtolaulu Sibeliuksen toistuvana lajina",
-"kuka": "Ilkka Oramo, Musiikin historiaa (Sibelius-Akatemia); tekijä päätelty sivuston muista artikkeleista",
-"mita_sanotaan": "F-duuri-sonaatin toisen osan teema on kehtolaulu, ja samanlaisia tavataan myös Kullervossa ja ensimmäisessä sinfoniassa.",
-"url": "https://muhi.uniarts.fi/sonaatteja-luonnekappaleita-ja-kamarimusiikkia/",
-"kohta": "ei nimeä osaa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Keveä lapsuus, joka raskautuu",
-"kuka": "Räihälä, Ondinen levyvihko ODE 1338-5, suomenkielinen teksti",
-"mita_sanotaan": "II osa on orkesterinkäytöltään sinfonian loistokkain. Alun kevyt lapsuuden tunnelma raskautuu, kun Kullervo kohtaa vastoinkäymisiä ja petetään. Teemat ovat Sibeliuksen omia, eivät aitoja kansansävelmiä.",
-"url": "https://eclassical.textalk.se/shop/17115/art46/5044546-cd5b63-761195133859.pdf",
-"kohta": "koko osan kaari",
-"luettu": "itse luettu"
-},
-{
-"teema": "Pysähdykset ja tauot, lopun nousu",
-"kuka": "Kari Pitkänen, Kulttuuritoimitus 4.9.2026 (Tampere Filharmonia, Matthew Halls)",
-"mita_sanotaan": "Nuoruus-osassa musiikki lähes pysähtyi ja soitto taukosi, mikä antoi nuoren miehen kasvulle tilaa. Osan loppu nousi myrskyn tavoin kohti varsinaista tarinaa. Huomaa: muut lähteet kuvaavat lopun vaimenevaksi, joten kohta on tarkistettava äänestä.",
-"url": "https://kulttuuritoimitus.fi/kritiikit/kritiikit-konsertit/ronski-kullervo-starttasi-filharmonian-syyskauden-aika-uniikki-kokemus-kommentoi-nuori-konserttivieras/",
-"kohta": "tauot osan sisällä; nousu osan lopussa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Kuvaelmat, joita samat aiheet sitovat",
-"kuka": "Ville Komppa, Amfion 23.10.2010",
-"mita_sanotaan": "Kaksi ensimmäistä osaa koostuvat ikään kuin joukosta kuvaelmia, joiden välillä on temaattisia yhteyksiä. Rakenne on enemmän fantasia kuin sinfonia.",
-"url": "https://www.amfion.fi/2010/10/",
-"kohta": "I ja II osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Viisi iskua: kalevalasävelmän perustyyppi",
-"kuka": "Ilkka Oramo, Musiikin historiaa (Sibelius-Akatemia)",
-"mita_sanotaan": "Suomen ja Karjalan runosävelmän perustyyppi on viisi-iskuinen. Se on ilmeisesti syntynyt neli-iskuisesta niin, että kaksi viimeistä säveltä ovat pidentyneet; Väisäsen mukaan laulaja sai näin aikaa hengittää. Taustaa: artikkeli ei puhu Kullervosta, ja viisi iskua on eri asia kuin viiden sävelen kvintoli.",
-"url": "https://muhi.uniarts.fi/kalevalamitta-ja-kalevalasavelma/",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Viisi iskua ja loputon muuntelu",
-"kuka": "Senni Timonen, Karjalan Sivistysseura",
-"mita_sanotaan": "Viisi-iskuinen kalevalasävelmä on karjalais-suomalaisen alueen yleisin rytmityyppi. Sävelmät ovat lyhyitä ja suppeita perusteemoja, joita laulaja muuntelee. Kehtolaulujen myötä runomitta juurtui jo pieneen lapseen. Loitsut esitettiin yleensä puheenomaisesti. Taustaa, ei Kullervosta.",
-"url": "https://www.karjalansivistysseura.fi/verkkoaineistot/karjalatietoa/kulttuuri/runolaulu/",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Viisi-iskuiset runosävelmät Sibeliuksen omassa selonteossa",
-"kuka": "Ilkka Oramo, kommentaari Sibeliuksen Karjalan-matkasta",
-"mita_sanotaan": "Kesällä 1892, Kullervon jälkeen, Sibelius kirjasi Karjalassa viisi-iskuisia sävelmiä ja kuvasi laulamista teemaksi muunnelmineen. Itkuvirressä jälkisäe kertaa esisäkeen hieman muunneltuna. Porkan mukaan itkuvirsi päättyy nyyhkytykseen.",
-"url": "https://muhi.uniarts.fi/runosavelmien-jaljilla-2/",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Itkun merkit: hyppy ylös, vähittäinen lasku, kuuluva hengitys",
-"kuka": "Jari Eerola, Musiikin suunta 2019; viittaa Nenolaan 1981 ja Rüüteliin 2000",
-"mita_sanotaan": "Itkuvirren sävelmä on suppea ja laskee. Säe alkaa usein nopealla hypyllä ylös ja valuu sitten alas. Sama lyhyt säe toistuu koko ajan, ja säkeen lopussa kuuluu hengenveto. Taustaa: kukaan ei sano II osan teeman olevan itku.",
-"url": "https://musiikinsuunta.fi/2019/01/itkuvirren-tietokoneavusteinen-analyysi",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Huokaus ja nyyhkäys laskevan sävelmän osana",
-"kuka": "Emmi Kuittinen, Musiikin suunta 1/2024",
-"mita_sanotaan": "Itkuvirren tunnistaa laskevasta sävelmästä, ja surua ilmaistaan myös huokauksilla ja nyyhkäyksillä. Taustaa, ei Kullervosta.",
-"url": "https://musiikinsuunta.fi/2024/1-2024-46-vuosikerta/nakokulmia-mita-itkuvirret-ovat-2/",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Paraske, itkuvirsi ja arkaainen sävel",
-"kuka": "Juha T. Koskinen, Yle Teema",
-"mita_sanotaan": "Paraske esitti Sibeliukselle laajimman itkuvirtensä, jonka hän oli tehnyt kuolleelle miehelleen. Sibelius ei lainannut sävelmiä suoraan, vaan kansanmusiikki vaikuttaa syvemmällä. II osaa ei nimetä.",
-"url": "http://vintti.yle.fi/yle.fi/sininenlaulu/yle.fi/teema/sininenlaulu/artikkeli.php-id=137.htm",
-"kohta": "teos yleensä",
-"luettu": "itse luettu"
-},
-{
-"teema": "Vanhan runolaulun piirteet tyylin pohjana",
-"kuka": "Ilkka Oramo, Sinfonisen runon nousukausi",
-"mita_sanotaan": "Kullervon uusi tyyli perustuu modaalisen runolaulun vanhoihin piirteisiin. II osaa ei käsitellä erikseen.",
-"url": "https://muhi.uniarts.fi/suomi_kultakausi6/",
-"kohta": "teos yleensä",
-"luettu": "itse luettu"
-},
-{
-"teema": "Yhtymäkohdat vanhoihin runosävelmiin mollissa",
-"kuka": "A. O. Väisänen, Kalevalaseuran artikkelin mukaan",
-"mita_sanotaan": "Teoksessa on runsaasti yhtymäkohtia vanhaan kalevalaiseen kansanmusiikkiin, eniten molliteemoissa, mutta ei suoria lainoja.",
-"url": "https://kaku.kalevalaseura.fi/jean-sibelius-ja-kalevala/",
-"kohta": "teos yleensä",
-"luettu": "toissijainen"
-},
-{
-"teema": "Englannintorven runoaihe, jota toistetaan hypnoottisesti",
-"kuka": "Ercsey-Ravasz 2024 (englanniksi), aiemman muistion kautta",
-"mita_sanotaan": "Englannintorvi soittaa yksin karjalaissävyisen runoaiheen, joka pyörii kolmen sävelen piirissä. Muut puupuhaltimet, käyrätorvi ja viulut toistavat sitä lähes hypnoottisesti. Lähteessä on nuottiesimerkkejä, joten aihe pitää varmistaa äänestä.",
-"url": "https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/download/7269/7048/13751",
-"kohta": "osan keskivaiheilla; paikannettava äänestä",
-"luettu": "toissijainen"
-},
-{
-"teema": "Koko orkesterin huudahdukset toistetuilla sävelillä",
-"kuka": "Andrew Barnett / BIS-622 ja Ionarts 2008 (englanniksi), aiemman muistion kautta; muistio ei erottele, kumpi sanoo mitäkin",
-"mita_sanotaan": "Viulujen epätoivoinen, laskeva aihe katkaisee laulun, ja koko orkesterin huudahdukset toistetuilla sävelillä katkaisevat sykkeen. Lähin löytynyt maininta toistuvien sävelten ryppäästä.",
-"url": "https://eclassical.textalk.se/shop/17115/art30/4931830-16e924-BIS-622-24_booklet_x.pdf",
-"kohta": "ensimmäisen kehtolaulujakson aikana, ei tarkkaa kohtaa",
-"luettu": "toissijainen"
-},
-{
-"teema": "Änkyttävät vaskikuviot ja fanfaarit",
-"kuka": "R. Barnett, MusicWeb 6/2008, Segerstamin levystä (englanniksi), aiemman muistion kautta",
-"mita_sanotaan": "Paluussa ja nousussa vasket soittavat änkyttäviä kuvioita. Muut arvostelijat mainitsevat saman nousun vaskifanfaarit ja useat huiput.",
-"url": "http://www.musicweb-international.com/classrev/2008/june08/sibelius_Kullervo_ODE11225.htm",
-"kohta": "Segerstamin levyllä 7:13; Berglund 1970 laskennallisesti noin 6:07, ei mitattu",
-"luettu": "toissijainen"
-},
-{
-"teema": "Lopun kaksinpuhelu: armoton vaski, hiljaiset jouset",
-"kuka": "MusicWeb 11/2019, Lintun levystä (englanniksi), aiemman muistion kautta",
-"mita_sanotaan": "Lopussa armottomat vaskisoinnut vuorottelevat hiljaisten, miettivien jousten kanssa, ja musiikki vaimenee.",
-"url": "http://musicweb-international.com/classrev/2019/Nov/Sibelius_Kullervo_ODE13385.htm",
-"kohta": "noin kaksi viimeistä minuuttia",
-"luettu": "toissijainen"
-},
-{
-"teema": "Säe, jonka kaksi viimeistä tavua painavat yhtä paljon",
-"kuka": "Catherine Madsen, University of Alaska Fairbanks (englanniksi)",
-"mita_sanotaan": "Neljään merkitty kalevalasäe lauletaan usein viiteen, ja kaksi viimeistä tavua saavat yhtä suuren painon. Tästä syntyy runolaulun loitsumainen vaikutus. Taustaa, ei Sibeliuksesta.",
-"url": "https://www.uaf.edu/music/cms/finnish-four-beat-line.php",
-"kohta": "yleinen, ei II osasta",
-"luettu": "itse luettu"
-},
-{
-"teema": "Viiden sävelen toistoaihe (pitkä + viisi lyhyttä)",
-"mita_sanotaan": "Ainoa lähde, joka laskee sävelet: pääaiheen kohdalle on kirjattu \"Half note followed by five eighth notes\", eli yksi pitkä ja viisi lyhyttä. Rivi on luonnoksen kirjoittajan omissa muistiinpanoissa Tawaststjerna-viitteiden välissä, ilman omaa viitettä. Kukaan ei käytä sanaa kvintoli.",
-"kuka": "Wikipedia-käyttäjä Silence of Järvenpää (artikkeliluonnos)",
-"url": "https://en.wikipedia.org/wiki/User:Silence_of_Järvenpää/Work_(k)",
-"kohta": "pääaihe A, ei tarkempaa kohtaa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Toistettu sävel sykkeenä (osan avaus)",
-"mita_sanotaan": "Kehtolaulujaksossa on kolme aihetta, joista ensimmäinen on tärkein: pelkkä rytminen syke yhdellä sävelellä (fis) sellojen ja bassojen keinuvan urkupisteen päällä. Jo ensimmäisessä kertauksessa se saa kitkasävelen (g fis:ää vasten). Sama aihe palaa kaikissa kehtolaulujaksoissa muunneltuna.",
-"kuka": "Thomas Peattie, tutkielma 1996 (jaksojako Eero Tarastin mukaan)",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "tahdit 1-8; kertaus t. 5; A-jakso palaa mm. t. 26, 53, 121, 169, 256",
-"luettu": "itse luettu"
-},
-{
-"teema": "Itsepintainen ostinato, joka lopulta jyrähtää",
-"mita_sanotaan": "Hidas, tumma osa, jossa hautova ostinatokuvio kulkee suuren osan matkaa; huipulla koko orkesteri jyräyttää saman kuvion. Tukee suoraan ajatusta, että hiljainen toistoaihe ja huipun iskut ovat sama teema.",
-"kuka": "Off the Beaten Staff -blogi, 11.12.2019",
-"url": "https://offthebeatenstaff.blogspot.com/2019/",
-"kohta": "läpi osan, huippu",
-"luettu": "vain hakuote"
-},
-{
-"teema": "Toistettujen sävelten huudahdukset",
-"mita_sanotaan": "Osalla on hitaasti sykkivä tasaisuus, jonka koko orkesterin huudahdukset ajoittain katkaisevat. Huudahdukset on tehty toistetuista sävelistä.",
-"kuka": "Ionarts-blogi 2008",
-"url": "https://ionarts.blogspot.com/2008/07/kullervo.html",
-"kohta": "useita kertoja, ei aikaa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Uhkaava, messuava rytmi",
-"mita_sanotaan": "Kuulija kuvaa pahaenteistä, loitsumaista rytmiä, joka jäi verenkiertoon niin, että hän herää yöllä siihen. Sibelius vääntää samasta rytmistä yhä uusia muunnelmia. Osa puhuu hänelle raadannasta ja murtuneista hengistä.",
-"kuka": "Song of the Lark -blogi, Minnesotan konsertti 2016",
-"url": "https://songofthelarkblog.com/2016/02/13/review-kullervo-minnesota-orchestra/",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Pakkomielteinen toistokuvio ja huokaus",
-"mita_sanotaan": "Alussa on pakkomielteisesti toistuva kuvio, johon kuuluu palaava trioli, ja jouset tuntuvat huokaavan.",
-"kuka": "musicOMH, Davis/LSO-arvostelu",
-"url": "https://www.musicomh.com/classical/reviews-classical/sibelius-kullervo",
-"kohta": "osan alku",
-"luettu": "itse luettu"
-},
-{
-"teema": "Syke, joka palaa hälytyksen jälkeen",
-"mita_sanotaan": "Syke virtaa vahvana, ja pisteelliset rytmit työntävät eteenpäin. Voimakkaat soinnut hälyttävät, mutta syke palaa hiljaa ja määrätietoisesti. (Sydämenlyöntivertaus samassa arvostelussa koskee I osaa, ei tätä.)",
-"kuka": "Opera Today / Classical Iconoclast 2019, Dausgaardin levy",
-"url": "https://classical-iconoclast.blogspot.com/2019/05/sibelius-kullervo-revitalized-thomas.html",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Askel, joka ei hellitä",
-"mita_sanotaan": "Pääajatus on synkkä ja kulkee eteenpäin hellittämättä; tumma väri ja dissonanssit aavistavat Kullervon kohtalon ja sankarin mitan. Muoto kehtolaulu kolmesti, vaaleampi jakso kahdesti.",
-"kuka": "Erik Tawaststjerna",
-"url": "https://en.wikipedia.org/wiki/User:Silence_of_Järvenpää/Work_(k)",
-"kohta": "teema A",
-"luettu": "toissijainen"
-},
-{
-"teema": "Kehtolaulun aihe, joka muuttuu väkivaltaiseksi",
-"mita_sanotaan": "Jouset soittavat ensin kehtolauluaiheen, jonka tyynnyttävä rytmi muuttuu myöhemmin väkivaltaiseksi. Salmenhaara erottaa kolme teemaa: kehtolaulun, runolaulun ja paimenen. Sibelius muuntelee ja yhdistelee niitä runolaulajan tapaan.",
-"kuka": "Sibelius-klubi; kolmijako Erkki Salmenhaaran (toissijainen)",
-"url": "https://sibelius.klubi.fi/english/musiikki/ork_kullervo.htm",
-"kohta": "alku ja huiput",
-"luettu": "itse luettu"
-},
-{
-"teema": "Kehtolaulun muunnelmat, joiden tunne kasvaa",
-"mita_sanotaan": "Sibelius itse kutsui osaa Tawaststjernan mukaan kehtolauluksi muunnelmin, joiden tunnelataus kasvaa. Useat aiheet muistuttavat vahvasti runolaulua, ja vastakohtana on pastoraalisempi musiikki. Osa ei seuraa Kalevalan juonta.",
-"kuka": "Andrew Barnett, BIS-1215-vihko 2000",
-"url": "https://eclassical.textalk.se/shop/art13/BIS-1215_booklet_x.pdf-9c408b.pdf",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Alkuteeman muodonmuutos huipulla",
-"mita_sanotaan": "Osa kertoo kovaonnisesta lapsuudesta ja sankarillisen päättäväisyyden kasvusta. Selvimmin sen kuulee, kun ankara alkuteema muuttuu huipulla. Mukana on Tšaikovskin kaikuja.",
-"kuka": "LSO Live -vihko (Stephen Johnson)",
-"url": "https://eclassical.textalk.se/shop/17115/art36/4944136-e4b2c9-822231119128.pdf",
-"kohta": "huippu",
-"luettu": "itse luettu"
-},
-{
-"teema": "Loitsu- eli runoteema",
-"mita_sanotaan": "Yhden tahdin mittainen aihe lausutaan aina useita kertoja peräkkäin, joka kerta vähän muunneltuna, kuten loitsussa. Jakso palaa neljästi ja kiihtyy: esiintymiä 4, 12, 12 ja 18. Ensin puolet ykkösviuluista ja kakkosviulut sellojen pizzicaton päällä, sitten oktaavia ylempää ja alttoviulujen kanssa. Kolmannella kerralla aihe kulkee kaanonissa kahden iskun välein.",
-"kuka": "Thomas Peattie 1996; nimi loitsu Eero Tarastilta (toissijainen)",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "t. 18, 39, 157 ja 224 alkaen",
-"luettu": "itse luettu"
-},
-{
-"teema": "Loitsu- eli runoteema",
-"mita_sanotaan": "Ahtaan sävelalan karjalainen aihe alkaa englannintorvella; muut puupuhaltimet toistavat sitä lähes hypnoottisesti, myöhemmin myös käyrätorvi ja viulut.",
-"kuka": "Ercsey-Ravasz 2024, Studia UBB Musica",
-"url": "https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/download/7269/7048/13751",
-"kohta": "t. 157 alkaen",
-"luettu": "itse luettu"
-},
-{
-"teema": "Itkuvirren jälki avausaiheessa",
-"mita_sanotaan": "Osan avausaihe on peräisin Larin Paraskelta, joka tunnettiin itkuvirsistään. Väite on kiistanalainen: repossa jo oleva Heikkisen artikkeli sanoo, ettei lainasta ole todisteita.",
-"kuka": "Veijo Murtomäki, Ondine ODE 1122-5",
-"url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
-"kohta": "osan alku",
-"luettu": "itse luettu"
-},
-{
-"teema": "Pakanalliset rytmit ja toistot sekä paimenidylli",
-"mita_sanotaan": "Idyllinen kehtolaulu, jossa on paimentunnelmaa ja paljon puupuhallinsooloja. Rytmit ja toistot ovat pakanallisia ja ennakoivat Stravinskyn venäläistä kautta 20 vuotta etukäteen. Sama teksti on vihkossa saksaksi ja ranskaksi.",
-"kuka": "Veijo Murtomäki, Ondine ODE 1122-5",
-"url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Paimenteema (pastoraali)",
-"mita_sanotaan": "Vastakohtajakso C alkaa jyrkästi: sävellaji hyppää B-miksolyydiseen ja jousisointi vaihtuu puhaltimiin. Se päättyy yhtä äkkiä puhaltimien pidettyyn sointuun. Toisella kerralla siirtymä on pehmeä ja sävellaji fis-miksolyydinen (Fis).",
-"kuka": "Thomas Peattie 1996; nimi Pastorale Eero Tarastilta",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "harjoituskirjain H alkaen; toinen kerta t. 188",
-"luettu": "itse luettu"
-},
-{
-"teema": "Paimenteema (pastoraali)",
-"mita_sanotaan": "Alku on koskettavan surullinen, ja pastoraaliset välisoitot erottuvat siitä voimakkaina vastakohtina, joissa puupuhaltimet saavat luonnetta.",
-"kuka": "ClassicsToday, Spano/Atlanta",
-"url": "https://www.classicstoday.com/review/review-13232",
-"kohta": "alku ja välisoitot",
-"luettu": "itse luettu"
-},
-{
-"teema": "Vilkastuminen ja puupuhaltimet",
-"mita_sanotaan": "Tempo nousee Lintun levyllä kohdassa 4:43, ja vilkas jakso kestää 6:08 asti (levyn kesto 15:18). Arvostelija pitää osaa episodimaisena.",
-"kuka": "John Quinn, MusicWeb 11/2019",
-"url": "http://musicweb-international.com/classrev/2019/Nov/Sibelius_Kullervo_ODE13385.htm",
-"kohta": "4:43-6:08 Lintun levyllä",
-"luettu": "itse luettu"
-},
-{
-"teema": "Klarinetin soolo",
-"mita_sanotaan": "Osa alkaa suloisena kehtolauluna, josta nousee kaunis klarinettisoolo.",
-"kuka": "Bachtrack, Dausgaard, Glasgow 2018 (ilmeisesti David Smythe)",
-"url": "https://bachtrack.com/review-sibelius-dausgaard-juntunen-bbc-scottish-symphony-orchestra-city-halls-glasgow-may-2018",
-"kohta": "alkupuoli",
-"luettu": "vain hakuote"
-},
-{
-"teema": "Klarinetin linja ja matalan vasken soinnut",
-"mita_sanotaan": "Matalan vasken sointukuviot tuovat mieleen myöhemmät sinfoniat, ja klarinetin pitkät linjat keskustelevat jousten ja muun orkesterin kanssa.",
-"kuka": "Opera Today 2010, Rasilaisen levy",
-"url": "http://www.operatoday.com/content/2010/08/jean_sibelius_k.php",
-"kohta": "ei kerrota",
-"luettu": "itse luettu"
-},
-{
-"teema": "Änkyttävä vaski",
-"mita_sanotaan": "Vaskien änkyttävät kuviot ovat tällä levyllä tavallista vakaampia ja järkähtämättömämpiä.",
-"kuka": "Rob Barnett, MusicWeb 6/2008, Segerstam",
-"url": "http://www.musicweb-international.com/classrev/2008/june08/sibelius_Kullervo_ODE11225.htm",
-"kohta": "7:13 Segerstamin levyllä (kesto 16:33)",
-"luettu": "itse luettu"
-},
-{
-"teema": "Sekstolisäestys",
-"mita_sanotaan": "Kapellimestaria moititaan siitä, että säestyksen sekstolit on artikuloitu niin terävästi, että ne melkein peittävät melodian; huiput taas jäävät liian pieniksi. Huom. arvostelija kuulee kuusi säveltä ryhmässä, ei viittä.",
-"kuka": "ClassicsToday, Dausgaard (kirjoittajan nimi ei näkynyt otteessa)",
-"url": "https://www.classicstoday.com/?p=47719",
-"kohta": "säestys, kohtaa ei kerrota",
-"luettu": "itse luettu"
-},
-{
-"teema": "Traagiset väliintulot pääteeman päällä",
-"mita_sanotaan": "Hellittämätön pohjavire; yksinkertainen tunnusaihe kasvaa myrskyisiksi teemoiksi, ja pääteeman yli lyödään traagisia väliintuloja.",
-"kuka": "MusicWeb 9/2007, Paavo Järvi",
-"url": "https://musicweb-international.com/classRev/2007/Sept07/Sibelius_Kullervo_3913632.htm",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Huippujen sarja ja vaskifanfaarit",
-"mita_sanotaan": "Osan keskellä on sarja kaikuvia huippuja ja valittavia vaskifanfaareja, joita seuraa hiljaisempi, suomalaiseen maisemaan liittyvä musiikki.",
-"kuka": "George Grella, New York Classical Review 2019",
-"url": "https://newyorkclassicalreview.com/2019/02/slack-orchestra-uneven-conducting-make-for-mixed-rewards-from-oratorio-society/",
-"kohta": "osan keskivaihe",
-"luettu": "itse luettu"
-},
-{
-"teema": "Huippu, jonka yllä trumpetit",
-"mita_sanotaan": "Musiikki rakentuu väistämättömään huippuun, jonka yllä trumpetit loistavat.",
-"kuka": "Classical Source 2006, Davis",
-"url": "https://www.classicalsource.com/cd/kullervo/",
-"kohta": "huippu",
-"luettu": "itse luettu"
-},
-{
-"teema": "Äkkipysähdys ja kehtolaulun purkaus",
-"mita_sanotaan": "Viimeinen loitsujakso kiihtyy ja pysähtyy yllättäen. Sitten kuusi nopeaa lausumaa vie kehtolauluteeman äkilliseen purkaukseen koko orkesterilla, toinen purkaus seuraa, ja heti perään palaa alun hiljainen kehtolaulu. Jyrkkä rinnastus on osan suurin vaikutus.",
-"kuka": "Thomas Peattie 1996",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "t. 224 alkaen 32 tahtia; purkaus neljä tahtia ennen harjoituskirjainta O",
-"luettu": "itse luettu"
-},
-{
-"teema": "Lopun vaski ja hiljaiset jouset vuorotellen",
-"mita_sanotaan": "Lopussa leppymättömät vaskisoinnut vuorottelevat mietteliäiden, hiljaisten jousten kanssa.",
-"kuka": "Lawrence A. Johnson, Chicago Classical Review 2011",
-"url": "https://chicagoclassicalreview.com/2011/07/sibeliuss-kullervo-given-a-rousing-performance-by-lintu-grant-park-orchestra/",
-"kohta": "osan loppu",
-"luettu": "itse luettu"
-},
-{
-"teema": "Lopun vaskikutsut",
-"mita_sanotaan": "Osan lopun läpitunkevat vaskikutsut joutuivat kamppailemaan Royal Albert Hallin akustiikan kanssa.",
-"kuka": "Hakukoneen kooste, ilmeisesti Bachtrack, Proms 2015, Oramo (Mark Pullinger)",
-"url": "https://bachtrack.com/review-prom-58-kullervo-oramo-bbcso-polytech-august-2015",
-"kohta": "osan loppu",
-"luettu": "vain hakuote"
-},
-{
-"teema": "Loppu: kehtolaulu palaa varjostettuna",
-"mita_sanotaan": "Alun kehtolaulu toistuu lähes sellaisenaan, mutta sen lopun alla on hyvin hiljainen, uhkaava patarummun tremolo, jonka kirjoittaja kuulee aavistuksena Kullervon kohtalosta.",
-"kuka": "Thomas Peattie 1996",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "t. 256 alkaen",
-"luettu": "itse luettu"
-},
-{
-"teema": "Viisi viimeistä sointua",
-"mita_sanotaan": "Viimeisissä tahdeissa h-mollisointu toistuu viisi kertaa, luja mutta lempeä päätös. Viisi lyöntiä palaa siis kirjaimellisesti lopussa; yhteys alun viiteen toistoon on oma huomioni, ei Peattien.",
-"kuka": "Thomas Peattie 1996",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "viimeiset tahdit",
-"luettu": "itse luettu"
-},
-{
-"teema": "Loppu: pehmeä kuin vauvaa pitelisi",
-"mita_sanotaan": "Osan päätös on pehmeä ja hellä; orkesterin pitäisi tuntua käsittelevän jotain lämmintä ja kallista, kuin vauvaa.",
-"kuka": "George Grella, New York Classical Review 2019",
-"url": "https://newyorkclassicalreview.com/2019/02/slack-orchestra-uneven-conducting-make-for-mixed-rewards-from-oratorio-society/",
-"kohta": "osan loppu",
-"luettu": "itse luettu"
-},
-{
-"teema": "Laajeneva fraasi, joka katkaisee ajan kulun",
-"mita_sanotaan": "Ensimmäisen kehtolaulujakson päätöksestä otettu aihe palaa myöhemmin keskeyttämään musiikin kulun; siitä kasvava melodia ei ehdi loppuun, koska harmonia väistää. Toisen kehtolaulujakson lopun laajeneva kuvio kuullaan vielä aivan osan lopussa.",
-"kuka": "Thomas Peattie 1996",
-"url": "https://doi.org/10.11575/PRISM/23672",
-"kohta": "kaksi tahtia ennen harjoituskirjainta G; osan loppu",
-"luettu": "itse luettu"
-},
-{
-"teema": "Kehtolaulu, jossa väijyy väkivalta",
-"mita_sanotaan": "Osa on kehtolaulu, jonka sisällä väijyy aggressio. Samassa ohjelmassa Lotta Wennäkoski kertoo rakentaneensa Zelo-teoksensa keinuvan toisen osan tämän kehtolauluaiheen sukulaisaiheesta: aihe on siis säveltäjänkin korvassa osan tunnus.",
-"kuka": "Andrew Mellor ja Lotta Wennäkoski, LPO:n ohjelma 25.3.2026",
-"url": "https://lpo.org.uk/wp-content/uploads/2025/04/LPO-programme-25-Mar-2026-WEB.pdf",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-},
-{
-"teema": "Suloisuus synkkenee",
-"mita_sanotaan": "Loisteliaimmin soitinnettu osa: alun suloinen lapsuus synkkenee, kun Kullervo kohtaa vastoinkäymisen toisensa jälkeen ja petetään.",
-"kuka": "Räihälä, Ondine ODE 1338-5 (Lintu)",
-"url": "https://eclassical.textalk.se/shop/17115/art46/5044546-cd5b63-761195133859.pdf",
-"kohta": "osan kaari",
-"luettu": "itse luettu"
-},
-{
-"teema": "Pohjasyke pitää osan koossa",
-"mita_sanotaan": "Osa oli konsertin vahvin: hienovaraisesti tasapainotettu, ja alla kulkeva syke pidettiin koko ajan yllä.",
-"kuka": "David Karlin, Bachtrack 2017, Rouvali/Göteborg",
-"url": "https://bachtrack.com/review-kullervo-santtu-matias-rouvali-sibelius-gothenburg-symphony-september-2017",
-"kohta": "koko osa",
-"luettu": "vain hakuote"
-},
-{
-"teema": "Kehtolaulu ja duurin/mollin sekoitus",
-"mita_sanotaan": "Saksankielinen Wikipedia mainitsee rondomaisuuden sekä H-duurin ja h-mollin kolmisointujen sekoittumisen; ranskankielinen kutsuu osaa rauhalliseksi ja melankoliseksi lauluksi tai kehtolauluksi. Edellisen url on tässä.",
-"kuka": "Wikipedia (de; myös fr)",
-"url": "https://de.wikipedia.org/wiki/Kullervo_(Sibelius)",
-"kohta": "koko osa",
-"luettu": "itse luettu"
-}
-]
+ "huom": "Kuunneltu äänestä 27.12.2026 kolmella tavalla ja yhdistetty. Toinen tarkistus 28.12.2026: tarinan kannalta tärkeät teemat ja viisikot mitattu uudestaan. Partituuria ei käytetty.",
+ "teemat": [
+  {
+   "nimi": "Viisikko",
+   "tuntomerkki": "Pitkä ääni (noin 1 s) ja heti perään viisi lyhyttä lyöntiä samalla sävelellä, sitten tyhjää tai vastaus. Lyöntien väli on 0,13–0,16 s, purkauksissa 0,19–0,20 s. Kulkee yleensä pareittain peräkkäisissä tahdeissa. Sama rytmi muuttaa luonnettaan: hiljainen kehto, koko orkesterin isku, torvikutsu, raskas purkaus.",
+   "varmuus": "varma",
+   "todiste": "Viisi lyöntiä laskettu voiman noususta paljaissa kohdissa: 0:06, 5:57, 6:27, 6:30, 6:33, 8:35, 8:38, 9:44, 9:46, 11:43, 11:53. Yhdistämisessä katsottu uudestaan kuvista a.png, d.png, e.png, f.png, h.png, z1.png ja z2.png Hiljaisissa kohdissa parin pitkä ääni näkyy selvästi, mutta lyöntien lukumäärä ei aina.",
+   "esiintymat": [
+    {
+     "alku": 2.58,
+     "loppu": 4.45,
+     "huom": "HILJAINEN KEHTO, jouset. Viisi alkaa 3.72. Parin 1."
+    },
+    {
+     "alku": 5.64,
+     "loppu": 7.35,
+     "huom": "Hiljainen, parin 2. Lyönnit 6.60, 6.77, 6.90, 7.05, 7.15"
+    },
+    {
+     "alku": 14.46,
+     "loppu": 16.2,
+     "huom": "Hiljainen, viisi alkaa 15.54. Parin 1., sointu hankaavampi"
+    },
+    {
+     "alku": 17.48,
+     "loppu": 19.15,
+     "huom": "Hiljainen, viisi alkaa 18.46. Parin 2., heikompi"
+    },
+    {
+     "alku": 38.35,
+     "loppu": 40,
+     "huom": "Hiljainen, viisi alkaa 39.30. Pitkä ääni selvä, lyönnit heikkoja. Vahvistettu parin ja sitä seuraavan vastauksen perusteella; todennäköinen"
+    },
+    {
+     "alku": 41.28,
+     "loppu": 42.95,
+     "huom": "Hiljainen, viisi alkaa 42.27. Edellisen pari, lyönnit vähän selvemmät"
+    },
+    {
+     "alku": 88.43,
+     "loppu": 90.05,
+     "huom": "Jouset paljaina, viisi alkaa 89.35; selvä. Parin 1."
+    },
+    {
+     "alku": 91.3,
+     "loppu": 92.95,
+     "huom": "Jouset paljaina, viisi alkaa 92.30; selvä. Parin 2."
+    },
+    {
+     "alku": 100.12,
+     "loppu": 101.8,
+     "huom": "Hiljainen ja matalammalla (E), viisi alkaa 101.09; selvä. Parin 1."
+    },
+    {
+     "alku": 102.96,
+     "loppu": 104.55,
+     "huom": "Hiljainen (E), viisi alkaa 103.88; selvä. Parin 2."
+    },
+    {
+     "alku": 163.75,
+     "loppu": 165.35,
+     "huom": "Korkealla (Gis) täyden orkesterin sisällä, viisi alkaa 164.69. Näkyy sykkeenä sointikuvassa; todennäköinen"
+    },
+    {
+     "alku": 166.42,
+     "loppu": 168,
+     "huom": "Edellisen pari, viisi alkaa 167.33; todennäköinen"
+    },
+    {
+     "alku": 334.89,
+     "loppu": 336.7,
+     "huom": "KOKO ORKESTERI hiljaisuudesta. Viisi alkaa noin 335.95; lyönnit peittyvät, lukumäärä epävarma"
+    },
+    {
+     "alku": 336.89,
+     "loppu": 337.7,
+     "huom": "VASTAUS samassa tahdissa: toinen ryhmä lyö omat viisi, väli 0,155 s. Heikommin erottuva"
+    },
+    {
+     "alku": 337.8,
+     "loppu": 339.5,
+     "huom": "Koko orkesteri, viisi alkaa 338.80"
+    },
+    {
+     "alku": 339.65,
+     "loppu": 340.5,
+     "huom": "Vastaus, selvin: viisi pistettä 339.68, 339.86, 340.01, 340.16, 340.34"
+    },
+    {
+     "alku": 343.33,
+     "loppu": 345.05,
+     "huom": "Viisi alkaa 344.27 matalammalla, melodian alla; todennäköinen"
+    },
+    {
+     "alku": 345.19,
+     "loppu": 346,
+     "huom": "Mahdollinen vastaus Fis-sävelellä, väli 0,165 s; epävarma"
+    },
+    {
+     "alku": 346.24,
+     "loppu": 348,
+     "huom": "Koko orkesteri, viisi alkaa 347.27"
+    },
+    {
+     "alku": 348.2,
+     "loppu": 349.05,
+     "huom": "Vastaus, väli 0,15 s; sulautuu seuraavaan pitkään ääneen"
+    },
+    {
+     "alku": 349.11,
+     "loppu": 350.8,
+     "huom": "Koko orkesteri, viisi alkaa 350.05"
+    },
+    {
+     "alku": 350.95,
+     "loppu": 351.75,
+     "huom": "Vastaus, selvä; viimeinen varma vastaus"
+    },
+    {
+     "alku": 354.69,
+     "loppu": 356.45,
+     "huom": "Viisi alkaa 355.63, väli 0,16 s; todennäköinen"
+    },
+    {
+     "alku": 356.63,
+     "loppu": 357.45,
+     "huom": "Mahdollinen vastaus nousevan juoksun alla; epävarma"
+    },
+    {
+     "alku": 357.59,
+     "loppu": 359.3,
+     "huom": "ISKUT ALKAVAT: ensimmäinen täysin paljas iskuviisikko, viisi alkaa 358.51. Parin 1."
+    },
+    {
+     "alku": 360.32,
+     "loppu": 362,
+     "huom": "Isku, viisi alkaa 361.21. Parin 2."
+    },
+    {
+     "alku": 368.38,
+     "loppu": 370.05,
+     "huom": "Isku, viisi alkaa 369.27. Kuuden ketju alkaa"
+    },
+    {
+     "alku": 371.02,
+     "loppu": 372.65,
+     "huom": "Isku, viisi alkaa 371.92. Ketjun 2."
+    },
+    {
+     "alku": 373.64,
+     "loppu": 375.25,
+     "huom": "Isku, viisi alkaa 374.51. Ketjun 3."
+    },
+    {
+     "alku": 376.23,
+     "loppu": 377.85,
+     "huom": "Isku, viisi alkaa 377.10. Ketjun 4."
+    },
+    {
+     "alku": 378.86,
+     "loppu": 380.5,
+     "huom": "Isku, viisi alkaa 379.74. Ketjun 5."
+    },
+    {
+     "alku": 381.51,
+     "loppu": 383.15,
+     "huom": "Isku, viisi alkaa 382.40. Ketjun 6."
+    },
+    {
+     "alku": 386.83,
+     "loppu": 388.5,
+     "huom": "Iskut 387.73, 387.89, 388.03, 388.19, 388.35. Kolmen ketjun 1."
+    },
+    {
+     "alku": 389.56,
+     "loppu": 391.3,
+     "huom": "Iskut 390.51, 390.67, 390.82, 390.97, 391.13. Ketjun 2."
+    },
+    {
+     "alku": 392.32,
+     "loppu": 394.05,
+     "huom": "Iskut 393.24, 393.41, 393.55, 393.71, 393.86. Ketjun 3."
+    },
+    {
+     "alku": 400.5,
+     "loppu": 402.15,
+     "huom": "Isku pitkän nousevan juoksun perästä, viisi alkaa 401.39. Viimeisen parin 1."
+    },
+    {
+     "alku": 403.24,
+     "loppu": 405,
+     "huom": "Isku, viisi alkaa 404.20. Viimeisen parin 2. Seuraava pitkä sointu 406.05 jää ilman viittä"
+    },
+    {
+     "alku": 503.09,
+     "loppu": 504.9,
+     "huom": "Nousu alkaa matalan aallon yllä, viisi alkaa noin 504.17; osin peittynyt, lukumäärä epävarma"
+    },
+    {
+     "alku": 506,
+     "loppu": 507.75,
+     "huom": "Viisi alkaa 507.00; todennäköinen"
+    },
+    {
+     "alku": 508.86,
+     "loppu": 510.55,
+     "huom": "Sävel nousee, viisi alkaa noin 509.8; todennäköinen, lukumäärä epävarma"
+    },
+    {
+     "alku": 511.69,
+     "loppu": 513.35,
+     "huom": "Viisi alkaa 512.60; todennäköinen"
+    },
+    {
+     "alku": 514.51,
+     "loppu": 516.2,
+     "huom": "Koko orkesteri, viisi paljasta iskua 515.43 alkaen; varma"
+    },
+    {
+     "alku": 517.29,
+     "loppu": 519.05,
+     "huom": "Iskut 518.27, 518.44, 518.59, 518.74, 518.90; sarjan kovin"
+    },
+    {
+     "alku": 583.87,
+     "loppu": 585.4,
+     "huom": "KUTSU keskellä luontoa: torvimainen Gis, lyönnit 584.70, 584.84, 584.98, 585.12, 585.25. Samalla toinen ääni putoaa ja jää soimaan. Parin 1."
+    },
+    {
+     "alku": 586.26,
+     "loppu": 587.8,
+     "huom": "Kutsu alempaa: lyönnit 587.10, 587.24, 587.39, 587.54, 587.66. Parin 2."
+    },
+    {
+     "alku": 593.72,
+     "loppu": 595.2,
+     "huom": "Kutsun vastaus heikompana: 594.52, 594.65, 594.78, 594.92, 595.05. Parin 1."
+    },
+    {
+     "alku": 596.21,
+     "loppu": 597.65,
+     "huom": "Kutsun vastaus, viisi alkaa 597.00; hiljaisin. Parin 2."
+    },
+    {
+     "alku": 702.85,
+     "loppu": 705.5,
+     "huom": "PURKAUS, fff ja hidas: viisi raskasta iskua 704.43 alkaen, väli 0,19 s, sitten hiljaisuus"
+    },
+    {
+     "alku": 712.69,
+     "loppu": 715.4,
+     "huom": "Purkaus toisen kerran, vielä vähän kovempi: 714.29 alkaen, väli 0,20 s"
+    },
+    {
+     "alku": 723.5,
+     "loppu": 725.5,
+     "huom": "KEHTO PALAA hiljaa, viisi alkaa 724.70, väli 0,155 s; selvä. Parin 1."
+    },
+    {
+     "alku": 726.86,
+     "loppu": 728.8,
+     "huom": "Viisi alkaa 728.01, hitaampi kuin alussa; selvä. Parin 2."
+    },
+    {
+     "alku": 736.45,
+     "loppu": 738.25,
+     "huom": "Hiljainen, viisi alkaa 737.54. Parin 1.; todennäköinen"
+    },
+    {
+     "alku": 739.65,
+     "loppu": 741.4,
+     "huom": "Hiljainen, viisi alkaa noin 740.7. Pitkä ääni selvä, lyönnit heikkoja; pari ja vastaus tukevat; todennäköinen"
+    },
+    {
+     "alku": 761.2,
+     "loppu": 763.05,
+     "huom": "Hyvin hiljaa, viisi alkaa noin 762.32. Sama paikka kuin 0:38. Parin 1.; todennäköinen"
+    },
+    {
+     "alku": 764.5,
+     "loppu": 766.3,
+     "huom": "LISÄTTY yhdistämisessä: edellisen pari, sama pitkä ääni selvästi näkyvissä, lyönnit noin 765.49 alkaen lähes kadonneina. Vastaus seuraa 767.6 kuten 0:44; lyöntien lukumäärä epävarma"
+    }
+   ]
+  },
+  {
+   "nimi": "Loitsu",
+   "tuntomerkki": "Ahdas, junnaava sävelmä: viisi tasaista neljäsosaa (yksi alempi, kolme samaa ylempää, paluu alas), väli 0,45–0,48 s, sitten kaksi nopeampaa säveltä ja pitkä ääni. Siis hidas viisikko, noin kolme kertaa lyöntiviisikkoa hitaampi. Koko lause noin 5,7 s; toinen ääni vastaa usein puolivälissä. Ajat alla koskevat viittä neljäsosaa.",
+   "varmuus": "varma",
+   "todiste": "Kaksi kuuntelijaa löysi saman sävelmän toisistaan riippumatta (mallihaku 0,69–0,86). Tarkistettu kuvista b.png, c.png ja g.png",
+   "esiintymat": [
+    {
+     "alku": 53.4,
+     "loppu": 55.85,
+     "huom": "1. LOITSU, hiljaa, jouset; basso näppäilee alla"
+    },
+    {
+     "alku": 59.4,
+     "loppu": 61.7,
+     "huom": "Sama uudestaan"
+    },
+    {
+     "alku": 65.1,
+     "loppu": 67.5,
+     "huom": "Sävelen ylempänä; jatko tihenee ja nousee 76,3:een asti"
+    },
+    {
+     "alku": 114.3,
+     "loppu": 116.7,
+     "huom": "2. LOITSU, sävelaskelta matalammalla, kudos täyteläisempi; nyt aihe alkaa joka tahdissa"
+    },
+    {
+     "alku": 117.1,
+     "loppu": 119.5,
+     "huom": "Ylempi ääni vastaa"
+    },
+    {
+     "alku": 119.9,
+     "loppu": 122.3,
+     "huom": "Matala ääni uudestaan, teräviä naksuja päällä"
+    },
+    {
+     "alku": 122.6,
+     "loppu": 125,
+     "huom": "Ylempi ääni vastaa"
+    },
+    {
+     "alku": 125.4,
+     "loppu": 127.7,
+     "huom": "Sävel nousee"
+    },
+    {
+     "alku": 128.1,
+     "loppu": 130.4,
+     "huom": "Vahvistuu"
+    },
+    {
+     "alku": 133.1,
+     "loppu": 135.4,
+     "huom": "Äänet alkavat limittyä; todennäköinen"
+    },
+    {
+     "alku": 138.7,
+     "loppu": 141,
+     "huom": "Todennäköinen; tämän jälkeen aihe hajoaa nousuiksi 152,6:een asti"
+    },
+    {
+     "alku": 440.2,
+     "loppu": 442.7,
+     "huom": "3. LOITSU: muunnos, matala jyrinä alla. Yhteys alkuun muodosta, ei samoista sävelistä. Alku peittyy, voi alkaa vasta 440.7"
+    },
+    {
+     "alku": 443.1,
+     "loppu": 445.4,
+     "huom": "Toinen ääni"
+    },
+    {
+     "alku": 445.9,
+     "loppu": 448.2,
+     "huom": "Ensimmäinen ääni; toistot lähes sidottuja"
+    },
+    {
+     "alku": 448.75,
+     "loppu": 451,
+     "huom": "Toinen ääni"
+    },
+    {
+     "alku": 451.55,
+     "loppu": 453.9,
+     "huom": "Jatkuu"
+    },
+    {
+     "alku": 454.35,
+     "loppu": 456.7,
+     "huom": "Uusi ylä-ääni mukaan"
+    },
+    {
+     "alku": 459.2,
+     "loppu": 461.5,
+     "huom": "Matalampi ääni vastaa"
+    },
+    {
+     "alku": 464.8,
+     "loppu": 467.4,
+     "huom": "Todennäköinen; sen jälkeen äänet limittyvät 473,5:een"
+    },
+    {
+     "alku": 521.04,
+     "loppu": 523.3,
+     "huom": "Vaskien viisi tasaista iskua kovan viisikkoparin perässä. Kuuntelijat eri mieltä: rytmi täsmää, sävelkulku ei. Epävarma sukulainen"
+    },
+    {
+     "alku": 617.1,
+     "loppu": 619.5,
+     "huom": "4. LOITSU tyynen Fis-pohjan päällä; erittäin selvä"
+    },
+    {
+     "alku": 622.8,
+     "loppu": 625.2,
+     "huom": "Toinen ääni hiljempaa"
+    },
+    {
+     "alku": 628.55,
+     "loppu": 630.9,
+     "huom": "Selvä"
+    },
+    {
+     "alku": 634.2,
+     "loppu": 636.5,
+     "huom": "Hiljaisempi vastaus, sävel nousee"
+    },
+    {
+     "alku": 639.75,
+     "loppu": 642.15,
+     "huom": "Vahvempi"
+    },
+    {
+     "alku": 645.4,
+     "loppu": 647.7,
+     "huom": "Nousee askeleen"
+    },
+    {
+     "alku": 650.97,
+     "loppu": 653.25,
+     "huom": "Iskut 650.97, 651.40, 651.93, 652.38, 652.84"
+    },
+    {
+     "alku": 656.6,
+     "loppu": 659.05,
+     "huom": "Iskut 656.60, 657.16, 657.65, 658.14, 658.65; kasvaa"
+    },
+    {
+     "alku": 659.57,
+     "loppu": 662,
+     "huom": "Tihenee joka tahtiin ja kasvaa huippuun, joka katkeaa 673.1"
+    },
+    {
+     "alku": 676,
+     "loppu": 680.4,
+     "huom": "Katkoksen jälkeen täydellä voimalla, laveampana"
+    },
+    {
+     "alku": 688.9,
+     "loppu": 692.3,
+     "huom": "Trillien keskellä, voima laskee; viisi ei varmistu, toistoja voi olla enemmän"
+    },
+    {
+     "alku": 692.3,
+     "loppu": 694.95,
+     "huom": "Hidastunut, väli noin 0,55 s, hiipuu"
+    },
+    {
+     "alku": 696.7,
+     "loppu": 700.4,
+     "huom": "Viimeinen, jää Fis-sävelelle ennen purkausta"
+    }
+   ]
+  },
+  {
+   "nimi": "Laskeva laulu",
+   "tuntomerkki": "Pitkä kehtolaulu ylä-äänessä: lähtee ylhäältä, laskee, hypähtää takaisin ylös ja laskee taas alemmas. Sävelet noin 1–1,5 s, koko laulu noin 12 s.",
+   "varmuus": "varma",
+   "todiste": "Sama sävelkulku mallihaussa eri korkeuksilta (0,53–0,72) ja luettu kuvista. Tarkistettu alut kuvista a.png, b.png ja h.png",
+   "esiintymat": [
+    {
+     "alku": 26.3,
+     "loppu": 38.2,
+     "huom": "Ensimmäinen kerta, voimakas jousisointi"
+    },
+    {
+     "alku": 76.4,
+     "loppu": 88.4,
+     "huom": "Oktaavia ylempänä, basson ryöpyt alla"
+    },
+    {
+     "alku": 152.8,
+     "loppu": 164,
+     "huom": "Sävelaskelta ylempänä, hyvin voimakas, matala aalto velloo alla"
+    },
+    {
+     "alku": 491.8,
+     "loppu": 503.3,
+     "huom": "Suurta terssiä ylempänä kuin alussa, täysi orkesteri, sama aalto alla"
+    },
+    {
+     "alku": 749.3,
+     "loppu": 761,
+     "huom": "Paluu alkuperäiseltä korkeudelta, hiljempaa ja vähän hitaammin"
+    }
+   ]
+  },
+  {
+   "nimi": "Laskeva vastaus",
+   "tuntomerkki": "Viisikkoparin perään tuleva lyhyt lause: pitkä sävel, pudotus ja vielä askel alas pitkälle äänelle (Gis–E–D). Outo ja painava. Kesto 3–5 s, pitemmässä muodossa vielä kaksi säveltä.",
+   "varmuus": "varma",
+   "todiste": "Mallihaku 0,61–0,77. Tulee lähes aina samassa paikassa: noin 5,5–6,5 s viisikkoparin alusta. Tarkistettu kuvista a.png, d.png, h.png, q.png ja z2.png",
+   "esiintymat": [
+    {
+     "alku": 8.5,
+     "loppu": 11.6,
+     "huom": "Ensimmäinen, hiljainen. Toinen kuuntelija piti tätä viisikon kaikuna; kuvassa näkyy selvä Gis–E–D, joten se on vastaus"
+    },
+    {
+     "alku": 20.5,
+     "loppu": 23.5,
+     "huom": "Sama uudestaan, myös tämä oli merkitty kaiuksi"
+    },
+    {
+     "alku": 44.3,
+     "loppu": 49.8,
+     "huom": "Pitempi muoto"
+    },
+    {
+     "alku": 94.2,
+     "loppu": 97.2,
+     "huom": "Lähes yksin, siksi hyvin selvä"
+    },
+    {
+     "alku": 105.7,
+     "loppu": 109,
+     "huom": "LISÄTTY yhdistämisessä: sävelaskelta matalammalla, samassa paikassa matalamman viisikkoparin perässä; todennäköinen"
+    },
+    {
+     "alku": 169.1,
+     "loppu": 171.8,
+     "huom": "Sävelaskelta ylempänä, hyvin voimakas; tiheä kudos, todennäköinen"
+    },
+    {
+     "alku": 188.6,
+     "loppu": 192.5,
+     "huom": "Hyvin hiljaa, ilman edeltävää viisikkoparia"
+    },
+    {
+     "alku": 340.55,
+     "loppu": 343.3,
+     "huom": "Orkesterin huutojen jälkeen, välisävel mukana"
+    },
+    {
+     "alku": 351.9,
+     "loppu": 354.7,
+     "huom": "Sama voimakkaampana"
+    },
+    {
+     "alku": 730.1,
+     "loppu": 733.4,
+     "huom": "Paluu alun korkeudella, hiljaa"
+    },
+    {
+     "alku": 742.9,
+     "loppu": 746,
+     "huom": "Sama uudestaan"
+    },
+    {
+     "alku": 767.6,
+     "loppu": 772.9,
+     "huom": "Pitempi muoto kuten 0:44; viimeinen"
+    }
+   ]
+  },
+  {
+   "nimi": "Huuto",
+   "tuntomerkki": "Yksi korkea, kirkas, paikallaan pysyvä ääni noin 1–1,4 s loitsun lauseen loppuäänen päällä, usein perässä nopea syöksy alas. Toistuu noin 5,6 s välein.",
+   "varmuus": "varma",
+   "todiste": "Suora kirkas viiva muun kudoksen yläpuolella. Kiistanalaiset kohdat katsottu uudestaan kuvista b.png, c.png ja g.png",
+   "esiintymat": [
+    {
+     "alku": 57.4,
+     "loppu": 59.4,
+     "huom": "C6, syöksy alas noin 58.6"
+    },
+    {
+     "alku": 63,
+     "loppu": 65.1,
+     "huom": "C6, syöksy 64.4"
+    },
+    {
+     "alku": 68.8,
+     "loppu": 70.7,
+     "huom": "C6, syöksy 70.1"
+    },
+    {
+     "alku": 118,
+     "loppu": 119,
+     "huom": "B5, pehmeämpi, ei syöksyä. Yksi kuuntelija ei erottanut, kuvassa selvä kirkastuva ääni"
+    },
+    {
+     "alku": 123.3,
+     "loppu": 124.7,
+     "huom": "B5, sama tarkistettu kuvasta"
+    },
+    {
+     "alku": 128.9,
+     "loppu": 130.4,
+     "huom": "B5, taittuu alas"
+    },
+    {
+     "alku": 146.1,
+     "loppu": 147.7,
+     "huom": "A5, yksittäinen, sarjan ulkopuolella; todennäköinen"
+    },
+    {
+     "alku": 444.1,
+     "loppu": 445.8,
+     "huom": "Fis5, paksu ja voimakas, perässä laskeva pyrähdys"
+    },
+    {
+     "alku": 449.7,
+     "loppu": 451.4,
+     "huom": "Fis5, sama"
+    },
+    {
+     "alku": 455.3,
+     "loppu": 457,
+     "huom": "Fis5, sama"
+    },
+    {
+     "alku": 621,
+     "loppu": 622.1,
+     "huom": "Fis5 ja oktaavi, ohut, ei syöksyä. Toinen kuuntelija epäili yläsäveleksi; ääni alkaa ja loppuu terävästi, joten se soitetaan. Kuuden sarja alkaa"
+    },
+    {
+     "alku": 626.7,
+     "loppu": 627.8,
+     "huom": "Sarjan 2., ohut"
+    },
+    {
+     "alku": 632.1,
+     "loppu": 633.3,
+     "huom": "Sarjan 3."
+    },
+    {
+     "alku": 637.9,
+     "loppu": 638.9,
+     "huom": "Sarjan 4."
+    },
+    {
+     "alku": 643.5,
+     "loppu": 644.6,
+     "huom": "Sarjan 5."
+    },
+    {
+     "alku": 649.1,
+     "loppu": 650.2,
+     "huom": "Sarjan 6."
+    },
+    {
+     "alku": 666.9,
+     "loppu": 669.1,
+     "huom": "Fis6, kovin ja korkein, koko orkesterin päällä; syöksy palaa 668.1. Pian sen jälkeen kaikki katkeaa"
+    }
+   ]
+  },
+  {
+   "nimi": "Isku ja katkos",
+   "tuntomerkki": "Koko orkesteri lyö täydellä voimalla ja lopettaa kerralla. Jäljelle jää salin kaiku tai yksi ainoa ääni.",
+   "varmuus": "varma",
+   "todiste": "Voimakäyrän pudotukset mitattu (30 dB noin 1,2 sekunnissa kolmessa viimeisessä). Kuvat ja s11.png sekä yhdista/i.png.",
+   "esiintymat": [
+    {
+     "alku": 406.05,
+     "loppu": 407.4,
+     "huom": "Viimeinen isku, orkesteri loppuu, korkeat viulut jäävät"
+    },
+    {
+     "alku": 523.77,
+     "loppu": 527.5,
+     "huom": "Vaskien jälkeen pudotus; matala Fis jää"
+    },
+    {
+     "alku": 672.55,
+     "loppu": 676,
+     "huom": "Loitsun huippu katkeaa kokonaan; soitto jatkuu täydellä voimalla 676.0"
+    },
+    {
+     "alku": 702.85,
+     "loppu": 708.3,
+     "huom": "Purkaus 1: iskut 702.9 ja 704.4, katkos 705.3, kaiku ja hiljaisuus"
+    },
+    {
+     "alku": 712.65,
+     "loppu": 718.3,
+     "huom": "Purkaus 2: iskut 712.65 ja 714.3, katkos 715.2; osan jyrkin ja kovin"
+    }
+   ]
+  },
+  {
+   "nimi": "Yksinäinen sointu",
+   "tuntomerkki": "Muu orkesteri vaikenee ja muutama puhallin pitää sointua 4–5,5 s. Neljässä kohdassa kolmen soinnun ele: sointu, naapurisointu, sama sointu takaisin ja jää soimaan.",
+   "varmuus": "varma",
+   "todiste": "Kaksi kuuntelijaa löysi samat kohdat; kolmen soinnun ele mallihaussa 0,74–0,76. Kuvat ja eleet/s11.png. Soitinta ei voi varmistaa.",
+   "esiintymat": [
+    {
+     "alku": 179.8,
+     "loppu": 183.2,
+     "huom": "Yksi sointu, vaski- tai torvisointi, hiipuu"
+    },
+    {
+     "alku": 197.3,
+     "loppu": 202.8,
+     "huom": "Kolmen soinnun ele, täysin yksin, torvimainen; perässä kiertävä sävelmä"
+    },
+    {
+     "alku": 239.9,
+     "loppu": 245,
+     "huom": "Kolmen soinnun ele, tummempi. Parin 1."
+    },
+    {
+     "alku": 246,
+     "loppu": 251,
+     "huom": "Kolmen soinnun ele, valoisampi. Parin 2., johtaa paimeneen"
+    },
+    {
+     "alku": 328.3,
+     "loppu": 333.8,
+     "huom": "Yksi korkea puupuhallinsointu, sitten tyhjää ja orkesterin räjähdys"
+    },
+    {
+     "alku": 708.4,
+     "loppu": 712.2,
+     "huom": "Hiljaa 1. purkauksen jälkeen"
+    },
+    {
+     "alku": 718.35,
+     "loppu": 722.7,
+     "huom": "Lähes sama 2. purkauksen jälkeen"
+    },
+    {
+     "alku": 776.9,
+     "loppu": 783,
+     "huom": "Kolmen soinnun ele kuten 3:17, nyt matala Fis alla; perässä taas kiertävä sävelmä"
+    }
+   ]
+  },
+  {
+   "nimi": "Paimensävelmä",
+   "tuntomerkki": "Kevyt puupuhallinaihe: pitkä sävel ja viisi keinuvaa säveltä alas (D–C–D–C–B), noin 1,1 s. Perässä usein hyppy ylös ja trilli.",
+   "varmuus": "varma",
+   "todiste": "Kaksi kuuntelijaa luki samat sävelet; 5:03 mallihaussa 0,74. Katsottu uudestaan kuvasta",
+   "esiintymat": [
+    {
+     "alku": 254,
+     "loppu": 262.2,
+     "huom": "Klarinettimainen, sama kuvio kahdesti (254.0 ja 257.0), sitten hyppy ja trilli"
+    },
+    {
+     "alku": 276.3,
+     "loppu": 283,
+     "huom": "Lyhennettynä, trilli jo 279.2"
+    },
+    {
+     "alku": 303.8,
+     "loppu": 308.4,
+     "huom": "Kirkkaampana riemun huipulla"
+    },
+    {
+     "alku": 318.6,
+     "loppu": 320.8,
+     "huom": "Puuttuu paimensävelmän esiintymistä, on vain Kiepahduksen alla. Huilu soittaa 318.59 alkaen D6-C-D-C-B-As leveänä eli melkein koko aiheen. Ensimmäisen paimenen "
+    },
+    {
+     "alku": 528.1,
+     "loppu": 533,
+     "huom": "Toinen paimen: suurta terssiä matalammalta ja tummempi; alku sama, jatko eroaa"
+    },
+    {
+     "alku": 554.9,
+     "loppu": 560,
+     "huom": "Toinen paimen: B–As–B–As–Ges, häntä kahdesti, sitten hyppy ja trilli"
+    }
+   ]
+  },
+  {
+   "nimi": "Kiertävä sävelmä",
+   "tuntomerkki": "Hiljainen, sidottu sävelmä liikkumattoman matalan Fis-äänen päällä: nousee pikkuaskelin, palaa, hypähtää ja huokaa puolisävelen alas (Cis–D–E–Cis–E–G–Fis). Lause 5–6 s, jakso noin 25 s.",
+   "varmuus": "varma",
+   "todiste": "Mallihaku 0,79–0,80, sävelet samat rinnakkain kuvassa",
+   "esiintymat": [
+    {
+     "alku": 203.5,
+     "loppu": 227.4,
+     "huom": "Hiljaa keskirekisterissä; huokaukset 208.7, 220.5 ja 223.8. Edellä kolmen soinnun ele"
+    },
+    {
+     "alku": 783.4,
+     "loppu": 809.8,
+     "huom": "Sama lähes sävelestä säveleen, 5–8 % hitaammin; huokaukset 789.1, 801.7 ja 805.3. Johtaa loppusointuihin"
+    }
+   ]
+  },
+  {
+   "nimi": "Trilli",
+   "tuntomerkki": "Korkea ääni värisee tiheästi kahden sävelen välillä. Paimenessa sitä edeltää kaksi lyhyttä nousevaa ääntä kuin linnulla; lopulla se muuttuu uhkaavaksi.",
+   "varmuus": "varma",
+   "todiste": "Sahalaita sointikuvassa. Myös 11:20–11:32 trillit näkyvät leveinä värisevinä nauhoina kuvissa q.png ja g.png Että uhkaavat trillit ovat samaa lintua, on tulkinta.",
+   "esiintymat": [
+    {
+     "alku": 260,
+     "loppu": 262.2,
+     "huom": "Hyppy ja trilli, trilli alkaa 260.7"
+    },
+    {
+     "alku": 278.6,
+     "loppu": 283,
+     "huom": "Hyppy ja pitempi trilli"
+    },
+    {
+     "alku": 306.5,
+     "loppu": 308.4,
+     "huom": "Hyppy ja trilli, trilli 306.9"
+    },
+    {
+     "alku": 384.4,
+     "loppu": 394.9,
+     "huom": "Puuttuu luettelosta. Yläreunassa Fis6 ja G6 värisevät yhtenäisenä nauhana huokauksen ja kolmen iskuviisikon yli (kohtaus 8, 6:24-6:35). Sama uhkaava trilli koko"
+    },
+    {
+     "alku": 557.4,
+     "loppu": 560,
+     "huom": "Korkeammalla, trilli alkaa noin 558.1"
+    },
+    {
+     "alku": 598.6,
+     "loppu": 606.1,
+     "huom": "Hyvin korkealla ja lähes yksin, 7 s; lopussa pyrähdys ylös"
+    },
+    {
+     "alku": 680.4,
+     "loppu": 682.5,
+     "huom": "Uhkaava, korkea, koko orkesterin päällä"
+    },
+    {
+     "alku": 683.7,
+     "loppu": 685.7,
+     "huom": "Uhkaava, matalammalla"
+    },
+    {
+     "alku": 686.8,
+     "loppu": 688.9,
+     "huom": "Uhkaava, sama ele; aika tarkennettu kuvasta"
+    },
+    {
+     "alku": 690.05,
+     "loppu": 692.1,
+     "huom": "Uhkaava, viimeinen"
+    }
+   ]
+  },
+  {
+   "nimi": "Kiepahdus",
+   "tuntomerkki": "Korkealla pysyvästä äänestä nopea pieni kieppi alas, alle sekunti. Huilumainen; jää lopulta yksin.",
+   "varmuus": "varma",
+   "todiste": "Kaksi kuuntelijaa löysi samat kohdat; kiepit näkyvät vinoina viivoina kuvissa f.png ja z3.png",
+   "esiintymat": [
+    {
+     "alku": 313.2,
+     "loppu": 315.2,
+     "huom": "Pitkä ääni, kiepit noin 314.0 ja 314.95, soinnun päällä"
+    },
+    {
+     "alku": 318.6,
+     "loppu": 320.8,
+     "huom": "Paimensävelmän alku hidastuneena, kieppi noin 319.4 ja uudestaan 320.3; sointu ohenee"
+    },
+    {
+     "alku": 324,
+     "loppu": 326.6,
+     "huom": "Kiepit 324.0 ja 324.9 lähes yksin, ääni jää tyhjään ja sammuu"
+    },
+    {
+     "alku": 555.7,
+     "loppu": 557,
+     "huom": "Toinen paimen: häntä kahdesti, noin 555.8 ja 556.6, matalammalta; todennäköinen"
+    }
+   ]
+  },
+  {
+   "nimi": "Matala aalto",
+   "tuntomerkki": "Matalat jouset juoksevat kaarena ylös ja alas kerran tahdissa (noin 2,8 s) täyden orkesterin alla. Molemmilla kerroilla sen aloittavat limittäiset nousevat juoksut.",
+   "varmuus": "varma",
+   "todiste": "Siniaaltomaiset kaaret kuvissa ja z_aalto2.png; nousut kuvissa yhdista/b.png ja q.png.",
+   "esiintymat": [
+    {
+     "alku": 152.7,
+     "loppu": 176.5,
+     "huom": "Noin yhdeksän kaarta, huiput 154.3, 157.1, 160.1, 162.6, 165.1, 168.0, 170.6, 172.6, 175.3. Nousut alkavat noin 145. Hiipuu"
+    },
+    {
+     "alku": 491.7,
+     "loppu": 514.3,
+     "huom": "Noin kahdeksan kaarta, huiput 493.7, 496.5, 499.1, 502.0, 504.8, 507.6, 510.4, 513.6. Nousut alkavat noin 484.7. Kovempi, törmää iskuihin 514.5"
+    }
+   ]
+  },
+  {
+   "nimi": "Yksin jäävä linja",
+   "tuntomerkki": "Kaikki muu lakkaa ja korkea linja laskeutuu yksin hitaasti alas. Alla ei ole mitään. Perästä alkaa molemmilla kerroilla loitsu.",
+   "varmuus": "todennäköinen",
+   "todiste": "Alarekisteri musta linjan alla: Sama ele ja paikka muodossa, mutta eri sävelet.",
+   "esiintymat": [
+    {
+     "alku": 407,
+     "loppu": 440.2,
+     "huom": "Viulut laskeutuvat noin 421:een, sitten harva sointu seisoo paikallaan ja hiljenee; loitsu 3 alkaa"
+    },
+    {
+     "alku": 606.1,
+     "loppu": 614.1,
+     "huom": "Lyhyempi ja nopeampi, kaksiääninen; loitsu 4 alkaa"
+    }
+   ]
+  },
+  {
+   "nimi": "Sekunnin hiljaisuus",
+   "tuntomerkki": "Kaikki vaikenee, vain sali kuuluu. Lähes joka kerta noin sekunnin mittainen.",
+   "varmuus": "varma",
+   "todiste": "Taso mitattu alle +4 dB:n, kun huiput ovat noin 50 dB. Kuvat s04.png, s05.png, s11.png ja s13.png.",
+   "esiintymat": [
+    {
+     "alku": 202.7,
+     "loppu": 203.4,
+     "huom": "0,7 s, soinnun ja kiertävän sävelmän välissä"
+    },
+    {
+     "alku": 244.9,
+     "loppu": 246,
+     "huom": "1,1 s, kahden soinnun välissä"
+    },
+    {
+     "alku": 251,
+     "loppu": 252.2,
+     "huom": "1,2 s, ennen paimenta"
+    },
+    {
+     "alku": 327,
+     "loppu": 328.3,
+     "huom": "1,2 s, kiepahduksen jälkeen"
+    },
+    {
+     "alku": 333.9,
+     "loppu": 334.8,
+     "huom": "0,9 s, sitten koko orkesteri"
+    },
+    {
+     "alku": 674.9,
+     "loppu": 675.95,
+     "huom": "1,1 s, katkoksen kaiun jälkeen"
+    },
+    {
+     "alku": 707.3,
+     "loppu": 708.3,
+     "huom": "1,0 s, 1. purkauksen jälkeen"
+    },
+    {
+     "alku": 717.3,
+     "loppu": 718.3,
+     "huom": "1,1 s, 2. purkauksen jälkeen"
+    },
+    {
+     "alku": 722.7,
+     "loppu": 723.4,
+     "huom": "0,7 s, ennen kehdon paluuta"
+    },
+    {
+     "alku": 815.7,
+     "loppu": 816.5,
+     "huom": "0,8 s, loppusointujen välissä"
+    },
+    {
+     "alku": 821.9,
+     "loppu": 822.8,
+     "huom": "0,9 s, loppusointujen välissä"
+    },
+    {
+     "alku": 825.8,
+     "loppu": 826.3,
+     "huom": "0,4 s, vajaa"
+    },
+    {
+     "alku": 829.3,
+     "loppu": 830.2,
+     "huom": "1,0 s, ennen viimeistä sointua"
+    },
+    {
+     "alku": 834.3,
+     "loppu": 842.5,
+     "huom": "Viimeisen soinnun jälkeen äänitteen loppuun"
+    }
+   ]
+  },
+  {
+   "nimi": "Viisi loppusointua",
+   "tuntomerkki": "Sama H-sointu paisuu tyhjästä ja vaipuu takaisin kuin hengitys, viisi kertaa. Määrä on sama kuin viisikossa, mutta yhteys on tulkinta.",
+   "varmuus": "varma",
+   "todiste": "Viisi paisutusta ja neljä taukoa: Kuuntelijoiden alkuajoista (0,3–0,7 s ero) valittu tasomittaukseen perustuvat.",
+   "esiintymat": [
+    {
+     "alku": 809.8,
+     "loppu": 815.7,
+     "huom": "Hiljaisin; alku liukuu edellisestä sävelmästä, toinen kuuntelija merkitsi 810.5"
+    },
+    {
+     "alku": 816.4,
+     "loppu": 821.9,
+     "huom": "Vähän vahvempi; pehmeä alku, korva voi kuulla sen vasta 817.0"
+    },
+    {
+     "alku": 822.7,
+     "loppu": 825.8,
+     "huom": "Lyhyempi"
+    },
+    {
+     "alku": 826.3,
+     "loppu": 829.3,
+     "huom": "Lyhyt"
+    },
+    {
+     "alku": 830.2,
+     "loppu": 834.3,
+     "huom": "Viimeinen, matala H vahvimmillaan, sammuu"
+    }
+   ]
+  },
+  {
+   "nimi": "Kehdon keinu",
+   "tuntomerkki": "Basson hidas kahden äänen keinu (H ja Fis), noin 1 s välein, kolme keinahdusta tahdissa. Välillä pelkistyy kahdeksi matalaksi askeleeksi tai yhdeksi syväksi ääneksi tahdissa.",
+   "varmuus": "todennäköinen",
+   "todiste": "Jaksollisuus 0,98 / 1,97 / 2,96 s; askelparit näkyvät kuvissa ja yhdista/q.png. Kahden matalan askeleen liittäminen tähän on yhdistäjän ratkaisu: samat sävelet ja sama tahti.",
+   "esiintymat": [
+    {
+     "alku": 2.5,
+     "loppu": 26,
+     "huom": "Väli 0,98 s, viisikoiden alla"
+    },
+    {
+     "alku": 28.3,
+     "loppu": 38.1,
+     "huom": "Harvenee: syvä H kerran tahdissa (28.6, 31.3, 34.2, 37.1)"
+    },
+    {
+     "alku": 90.15,
+     "loppu": 91.7,
+     "huom": "Kaksi matalaa askelta yksin"
+    },
+    {
+     "alku": 93.1,
+     "loppu": 94.3,
+     "huom": "Kaksi askelta yksin"
+    },
+    {
+     "alku": 96,
+     "loppu": 97.3,
+     "huom": "Kaksi askelta laulun alla"
+    },
+    {
+     "alku": 98.9,
+     "loppu": 100,
+     "huom": "Kaksi askelta, muuttuu jatkuvaksi liikkeeksi"
+    },
+    {
+     "alku": 723.4,
+     "loppu": 750,
+     "huom": "Palaa hitaampana, noin 1,1 s"
+    },
+    {
+     "alku": 751,
+     "loppu": 761,
+     "huom": "Syvä H kerran tahdissa (751.2, 754.2, 757.1, 760.3) kuten alussa"
+    }
+   ]
+  },
+  {
+   "nimi": "Loitsun askel",
+   "tuntomerkki": "Basson tasainen lyhyt kävely loitsun alla, askel noin 0,93 s välein. Lauseen lopussa kolme raskasta syvää ääntä. Myöhemmin askel muuttuu jyskeeksi.",
+   "varmuus": "varma",
+   "todiste": "Kaksi kuuntelijaa löysi saman kuvion; mallihaku 0,73–0,75. Kuva ja yhdista/b.png. Myöhempien kohtien yhteys on tulkinta.",
+   "esiintymat": [
+    {
+     "alku": 53.2,
+     "loppu": 76,
+     "huom": "Syvät kolmen äänen ryhmät alkavat 56.3, 62.1 ja 67.8, noin sekunti ennen huutoa"
+    },
+    {
+     "alku": 113.8,
+     "loppu": 152.6,
+     "huom": "Tuhdimpi, sävelaskelta matalammalla; syvät ryhmät noin 117, 122.6 ja 128. Loppupuolella rytmi hämärtyy"
+    },
+    {
+     "alku": 440.2,
+     "loppu": 491.5,
+     "huom": "Muunnos: levoton matala jyrinä kävelyn paikalla; todennäköinen"
+    },
+    {
+     "alku": 614.1,
+     "loppu": 662,
+     "huom": "Muunnos: tasainen syke 0,47 s välein, kasvaa jyskeeksi; todennäköinen"
+    }
+   ]
+  },
+  {
+   "nimi": "Matala ryöppy",
+   "tuntomerkki": "Bassojen ja sellojen lyhyt, sakea juoksu alhaalta, noin sekunti, joka työntää seuraavan äänen liikkeelle.",
+   "varmuus": "varma",
+   "todiste": "Tumma läikkä matalassa rekisterissä juuri ennen kirkastumista: ja z_purk.png, myös yhdista/d.png. Yksittäisiä säveliä ei erota.",
+   "esiintymat": [
+    {
+     "alku": 26.3,
+     "loppu": 27,
+     "huom": "Pehmeä, laulun alku"
+    },
+    {
+     "alku": 28.2,
+     "loppu": 29,
+     "huom": "Puuttuu luettelosta. Kontrabassojen H1 tulee sisään lyhyen sakean juoksun kanssa ensimmäisen laulun alla (kohtaus 1, 0:28). Pehmeämpi kuin 78-87 s:n ryöpyt; tod"
+    },
+    {
+     "alku": 78.3,
+     "loppu": 79.6,
+     "huom": "Neljän sarja alkaa laulun alla"
+    },
+    {
+     "alku": 81.3,
+     "loppu": 82.6,
+     "huom": "Toinen"
+    },
+    {
+     "alku": 84.2,
+     "loppu": 85.6,
+     "huom": "Kolmas"
+    },
+    {
+     "alku": 87.2,
+     "loppu": 88.2,
+     "huom": "Neljäs, heikompi"
+    },
+    {
+     "alku": 334.8,
+     "loppu": 336,
+     "huom": "Hiljaisuudesta voimalla orkesterin huutoon"
+    },
+    {
+     "alku": 337.9,
+     "loppu": 338.9,
+     "huom": "Nostaa toisen huudon"
+    },
+    {
+     "alku": 346.2,
+     "loppu": 347.3,
+     "huom": "Nostaa huudon"
+    },
+    {
+     "alku": 349.1,
+     "loppu": 350.1,
+     "huom": "Nostaa huudon"
+    },
+    {
+     "alku": 748.2,
+     "loppu": 749.6,
+     "huom": "Puuttuu luettelosta. Sakea bassojen ja sellojen juoksu nousee ja sysää paluulaulun liikkeelle samalla tavalla kuin 26.3 alun laulun. Näkyy kuvassa selvästi, ja "
+    }
+   ]
+  },
+  {
+   "nimi": "Luonnon solina",
+   "tuntomerkki": "Kahden sävelen nopea tasainen keinunta keskirekisterissä paimenen alla, ääniä noin 0,19–0,20 s välein. Tausta, ei melodia.",
+   "varmuus": "varma",
+   "todiste": "Helminauhamainen kuvio ja jaksollisuus 0,19/0,38 s: ja z_murina2.png. Mitattu, ettei se ryhmity viisikoiksi.",
+   "esiintymat": [
+    {
+     "alku": 263,
+     "loppu": 267.5,
+     "huom": "Lyhyt, hiljaa"
+    },
+    {
+     "alku": 278.5,
+     "loppu": 283.2,
+     "huom": "Selvempi"
+    },
+    {
+     "alku": 284.5,
+     "loppu": 302,
+     "huom": "Pisin ensimmäisessä paimenessa, kasvaa riemuun"
+    },
+    {
+     "alku": 308,
+     "loppu": 313.3,
+     "huom": "Rauhoittuu"
+    },
+    {
+     "alku": 529,
+     "loppu": 559,
+     "huom": "Toinen paimen, matalampi ja sumeampi"
+    },
+    {
+     "alku": 560,
+     "loppu": 598.5,
+     "huom": "Sakea kudos, jatkuu kutsuviisikoiden alla"
+    }
+   ]
+  },
+  {
+   "nimi": "Liikkumaton Fis",
+   "tuntomerkki": "Matala Fis soi pohjalla taukoamatta, vaikka kaikki yläpuolella vaihtuu. Lopussa se asettuu H-sävelelle.",
+   "varmuus": "varma",
+   "todiste": "Yhtenäinen viiva 92 Hz:n kohdalla, yli 9 dB naapurisävelten yläpuolella: s06.png, s08.png, s10.png ja s12.png.",
+   "esiintymat": [
+    {
+     "alku": 2.5,
+     "loppu": 26.3,
+     "huom": "Alun kehto, vuorottelee H:n kanssa"
+    },
+    {
+     "alku": 38.1,
+     "loppu": 51.3,
+     "huom": "Palaa laulun jälkeen, katkeaa hetkeksi 44–45"
+    },
+    {
+     "alku": 183.5,
+     "loppu": 197.2,
+     "huom": "Kuiskauksen alla"
+    },
+    {
+     "alku": 203.1,
+     "loppu": 227.6,
+     "huom": "Kiertävän sävelmän alla"
+    },
+    {
+     "alku": 355.6,
+     "loppu": 407.1,
+     "huom": "Iskuviisikoiden alla 51 s, katkeaa viimeiseen iskuun"
+    },
+    {
+     "alku": 513.7,
+     "loppu": 542.8,
+     "huom": "Iskuista paimenen puolelle, ei katkea muun orkesterin mukana"
+    },
+    {
+     "alku": 614.1,
+     "loppu": 662.7,
+     "huom": "Neljännen loitsun alla; pohjan siirtyminen H:lle 11:03 aloittaa huipun"
+    },
+    {
+     "alku": 723.4,
+     "loppu": 767.8,
+     "huom": "Kehdon paluu, pieni katko 743, välissä syviä H-ääniä"
+    },
+    {
+     "alku": 768.8,
+     "loppu": 808.6,
+     "huom": "Viimeinen, 40 s; sitten pohja on H"
+    }
+   ]
+  }
+ ],
+ "lahteet": [
+  {
+   "teema": "Kehtolaulu, joka kasvaa väkivaltaiseksi",
+   "kuka": "Sibelius-klubin nimetön kirjoittaja; siteeraa Sibeliusta",
+   "mita_sanotaan": "Jouset aloittavat kehtolauluaiheen, jonka rauhoittava rytmi muuttuu myöhemmin väkivaltaiseksi. Sibelius itse kutsui osaa kehtolauluksi, joka \"varioimalla viedään nousuun\". Huipulla kehtolaulun tunnelmasta ei ole enää jälkeä.",
+   "url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
+   "kohta": "alku ja nousu osan sisällä; ei tarkkaa kohtaa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Kolme aihetta: kehtolaulu, runolaulu, paimenkohtaus",
+   "kuka": "Erkki Salmenhaara, Sibelius-klubin sivun mukaan",
+   "mita_sanotaan": "Osa rakentuu kolmesta aiheesta: kehtolaulu, runolauluteema ja paimenkohtauksen teema. Sibelius muuntelee niitä rytmisesti ja melodisesti runolaulajan tapaan ja sekoittaa niiden aineksia, joten rajat ovat epäselvät.",
+   "url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
+   "kohta": "koko osa",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Paluu: kehtolaulu kolmesti, paimen kahdesti",
+   "kuka": "Erik Tawaststjerna, Sibelius-klubin sivun mukaan (kirjainten selitys aiemmasta muistiosta)",
+   "mita_sanotaan": "Muoto on A-B-A'-B'-A'': kehtolaulu soi kolmesti ja kevyempi paimenjakso kahdesti, aina muuttuneena.",
+   "url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
+   "kohta": "koko osa",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Kevätuhrimainen rytminen kohta",
+   "kuka": "Erkki Salmenhaara, Sibelius-klubin sivun mukaan",
+   "mita_sanotaan": "Yksi kohta muistuttaa hätkähdyttävästi Stravinskyn Kevätuhria.",
+   "url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
+   "kohta": "lähde ei kerro, mikä kohta",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Aiheen itsepintainen toisto ja pakanallinen rytmi",
+   "kuka": "Veijo Murtomäki, Ondinen levyvihko ODE 1122-5",
+   "mita_sanotaan": "Osa on idylli, jossa on kehtolaulun ja paimenessaolon luonteet, runsaasti puupuhallinsooloja sekä pakanallista rytmiikkaa ja aiheiden toistoa, joka ennakoi Stravinskyn venäläistä kautta 20 vuotta etukäteen. Suomenkielinen lähde, joka nimeää juuri toiston osan tunnusmerkiksi.",
+   "url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
+   "kohta": "osa yleisesti",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Avausaihe ja itku (Larin Paraske)",
+   "kuka": "Veijo Murtomäki, Ondinen levyvihko ODE 1122-5",
+   "mita_sanotaan": "Osan avausaihe periytyy siitä, mitä Sibelius kuuli loppuvuodesta 1891 Porvoossa inkeriläisten itkuvirsien taitajalta Larin Paraskelta.",
+   "url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
+   "kohta": "osan avaus",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Avausaihe ja Paraske: vastakanta",
+   "kuka": "Olli Heikkinen, FMQ 2015",
+   "mita_sanotaan": "Väitteelle, että Paraske antoi aiheen II osan teemaan, ei ole todisteita. Käynnin muistiinpanoja ei ole säilynyt. Sibelius sanoi myöhemmin huomanneensa, että Paraske venytti sanojen viimeistä tavua.",
+   "url": "https://fmq.fi/articles/8220-utterly-finnish-peculiarly-original",
+   "kohta": "II osan teema",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Linnut, kaiku kallioista, paimentorvi",
+   "kuka": "Olli Heikkinen kuvaa vuoden 1892 kirjoittelua, FMQ 2015",
+   "mita_sanotaan": "Aikalaiset kuulivat Kullervossa kesäpäivän lintujen viserrystä, kaikua kallioista ja paimenen torven. Lähde ei sido näitä II osaan.",
+   "url": "https://fmq.fi/articles/8220-utterly-finnish-peculiarly-original",
+   "kohta": "teos yleensä, osaa ei nimetty",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Kehtolaulu, leikki luonnossa, voimien koettelu",
+   "kuka": "Oskar Merikanto, Päivälehti 30.4.1892",
+   "mita_sanotaan": "Ensin kuullaan kehtolaulu, sitten poika leikkii ulkona honkien huminassa ja lintujen laulussa, lopuksi hän koettelee voimiaan ja vierittelee suuria kiviä. Ainoa aikalainen, joka näkee osassa kolme kuvaa peräkkäin.",
+   "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/579470?page=3",
+   "kohta": "kolme vaihetta järjestyksessä, ei tarkkoja kohtia",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Synkkä kehtolaulu ja sen perässä surullinen teema",
+   "kuka": "Karl Fredrik Wasenius (Bis), Hufvudstadsbladet 29.4.1892, ruotsiksi",
+   "mita_sanotaan": "Kehtolaulun vakavuus ja kaiho hätkähdyttävät. Sitä seuraava teema vahvistaa kehittelyssään ajatusta tästä alkavasta surullisesta elämäntarinasta. Myytin yksityiskohtia hän ei usko musiikista löytyvän.",
+   "url": "https://digi.kansalliskirjasto.fi/sanomalehti/binding/722511?page=2",
+   "kohta": "alku ja sitä seuraava teema",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Kehtolaulu säveltäjän omana sanana (vaggsång)",
+   "kuka": "Jean Sibelius, kirje Ainolle, 29.12.1891 (ajoitus osin epävarma), ruotsiksi",
+   "mita_sanotaan": "Sibelius kertoo alkavansa seuraavana päivänä työstää kehtolaulua yksityiskohtia myöten. Hän käyttää siis itse sanaa vaggsång. Nuottiluonnosta ei käytetty tässä.",
+   "url": "https://sibelius.klubi.fi/suomi/musiikki/ork_kullervo.htm",
+   "kohta": "osan pääteema",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Kehtolaulu Sibeliuksen toistuvana lajina",
+   "kuka": "Ilkka Oramo, Musiikin historiaa (Sibelius-Akatemia); tekijä päätelty sivuston muista artikkeleista",
+   "mita_sanotaan": "F-duuri-sonaatin toisen osan teema on kehtolaulu, ja samanlaisia tavataan myös Kullervossa ja ensimmäisessä sinfoniassa.",
+   "url": "https://muhi.uniarts.fi/sonaatteja-luonnekappaleita-ja-kamarimusiikkia/",
+   "kohta": "ei nimeä osaa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Keveä lapsuus, joka raskautuu",
+   "kuka": "Räihälä, Ondinen levyvihko ODE 1338-5, suomenkielinen teksti",
+   "mita_sanotaan": "II osa on orkesterinkäytöltään sinfonian loistokkain. Alun kevyt lapsuuden tunnelma raskautuu, kun Kullervo kohtaa vastoinkäymisiä ja petetään. Teemat ovat Sibeliuksen omia, eivät aitoja kansansävelmiä.",
+   "url": "https://eclassical.textalk.se/shop/17115/art46/5044546-cd5b63-761195133859.pdf",
+   "kohta": "koko osan kaari",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Pysähdykset ja tauot, lopun nousu",
+   "kuka": "Kari Pitkänen, Kulttuuritoimitus 4.9.2026 (Tampere Filharmonia, Matthew Halls)",
+   "mita_sanotaan": "Nuoruus-osassa musiikki lähes pysähtyi ja soitto taukosi, mikä antoi nuoren miehen kasvulle tilaa. Osan loppu nousi myrskyn tavoin kohti varsinaista tarinaa. Huomaa: muut lähteet kuvaavat lopun vaimenevaksi, joten kohta on tarkistettava äänestä.",
+   "url": "https://kulttuuritoimitus.fi/kritiikit/kritiikit-konsertit/ronski-kullervo-starttasi-filharmonian-syyskauden-aika-uniikki-kokemus-kommentoi-nuori-konserttivieras/",
+   "kohta": "tauot osan sisällä; nousu osan lopussa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Kuvaelmat, joita samat aiheet sitovat",
+   "kuka": "Ville Komppa, Amfion 23.10.2010",
+   "mita_sanotaan": "Kaksi ensimmäistä osaa koostuvat ikään kuin joukosta kuvaelmia, joiden välillä on temaattisia yhteyksiä. Rakenne on enemmän fantasia kuin sinfonia.",
+   "url": "https://www.amfion.fi/2010/10/",
+   "kohta": "I ja II osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Viisi iskua: kalevalasävelmän perustyyppi",
+   "kuka": "Ilkka Oramo, Musiikin historiaa (Sibelius-Akatemia)",
+   "mita_sanotaan": "Suomen ja Karjalan runosävelmän perustyyppi on viisi-iskuinen. Se on ilmeisesti syntynyt neli-iskuisesta niin, että kaksi viimeistä säveltä ovat pidentyneet; Väisäsen mukaan laulaja sai näin aikaa hengittää. Taustaa: artikkeli ei puhu Kullervosta, ja viisi iskua on eri asia kuin viiden sävelen kvintoli.",
+   "url": "https://muhi.uniarts.fi/kalevalamitta-ja-kalevalasavelma/",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Viisi iskua ja loputon muuntelu",
+   "kuka": "Senni Timonen, Karjalan Sivistysseura",
+   "mita_sanotaan": "Viisi-iskuinen kalevalasävelmä on karjalais-suomalaisen alueen yleisin rytmityyppi. Sävelmät ovat lyhyitä ja suppeita perusteemoja, joita laulaja muuntelee. Kehtolaulujen myötä runomitta juurtui jo pieneen lapseen. Loitsut esitettiin yleensä puheenomaisesti. Taustaa, ei Kullervosta.",
+   "url": "https://www.karjalansivistysseura.fi/verkkoaineistot/karjalatietoa/kulttuuri/runolaulu/",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Viisi-iskuiset runosävelmät Sibeliuksen omassa selonteossa",
+   "kuka": "Ilkka Oramo, kommentaari Sibeliuksen Karjalan-matkasta",
+   "mita_sanotaan": "Kesällä 1892, Kullervon jälkeen, Sibelius kirjasi Karjalassa viisi-iskuisia sävelmiä ja kuvasi laulamista teemaksi muunnelmineen. Itkuvirressä jälkisäe kertaa esisäkeen hieman muunneltuna. Porkan mukaan itkuvirsi päättyy nyyhkytykseen.",
+   "url": "https://muhi.uniarts.fi/runosavelmien-jaljilla-2/",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Itkun merkit: hyppy ylös, vähittäinen lasku, kuuluva hengitys",
+   "kuka": "Jari Eerola, Musiikin suunta 2019; viittaa Nenolaan 1981 ja Rüüteliin 2000",
+   "mita_sanotaan": "Itkuvirren sävelmä on suppea ja laskee. Säe alkaa usein nopealla hypyllä ylös ja valuu sitten alas. Sama lyhyt säe toistuu koko ajan, ja säkeen lopussa kuuluu hengenveto. Taustaa: kukaan ei sano II osan teeman olevan itku.",
+   "url": "https://musiikinsuunta.fi/2019/01/itkuvirren-tietokoneavusteinen-analyysi",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Huokaus ja nyyhkäys laskevan sävelmän osana",
+   "kuka": "Emmi Kuittinen, Musiikin suunta 1/2024",
+   "mita_sanotaan": "Itkuvirren tunnistaa laskevasta sävelmästä, ja surua ilmaistaan myös huokauksilla ja nyyhkäyksillä. Taustaa, ei Kullervosta.",
+   "url": "https://musiikinsuunta.fi/2024/1-2024-46-vuosikerta/nakokulmia-mita-itkuvirret-ovat-2/",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Paraske, itkuvirsi ja arkaainen sävel",
+   "kuka": "Juha T. Koskinen, Yle Teema",
+   "mita_sanotaan": "Paraske esitti Sibeliukselle laajimman itkuvirtensä, jonka hän oli tehnyt kuolleelle miehelleen. Sibelius ei lainannut sävelmiä suoraan, vaan kansanmusiikki vaikuttaa syvemmällä. II osaa ei nimetä.",
+   "url": "http://vintti.yle.fi/yle.fi/sininenlaulu/yle.fi/teema/sininenlaulu/artikkeli.php-id=137.htm",
+   "kohta": "teos yleensä",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Vanhan runolaulun piirteet tyylin pohjana",
+   "kuka": "Ilkka Oramo, Sinfonisen runon nousukausi",
+   "mita_sanotaan": "Kullervon uusi tyyli perustuu modaalisen runolaulun vanhoihin piirteisiin. II osaa ei käsitellä erikseen.",
+   "url": "https://muhi.uniarts.fi/suomi_kultakausi6/",
+   "kohta": "teos yleensä",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Yhtymäkohdat vanhoihin runosävelmiin mollissa",
+   "kuka": "A. O. Väisänen, Kalevalaseuran artikkelin mukaan",
+   "mita_sanotaan": "Teoksessa on runsaasti yhtymäkohtia vanhaan kalevalaiseen kansanmusiikkiin, eniten molliteemoissa, mutta ei suoria lainoja.",
+   "url": "https://kaku.kalevalaseura.fi/jean-sibelius-ja-kalevala/",
+   "kohta": "teos yleensä",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Englannintorven runoaihe, jota toistetaan hypnoottisesti",
+   "kuka": "Ercsey-Ravasz 2024 (englanniksi), aiemman muistion kautta",
+   "mita_sanotaan": "Englannintorvi soittaa yksin karjalaissävyisen runoaiheen, joka pyörii kolmen sävelen piirissä. Muut puupuhaltimet, käyrätorvi ja viulut toistavat sitä lähes hypnoottisesti. Lähteessä on nuottiesimerkkejä, joten aihe pitää varmistaa äänestä.",
+   "url": "https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/download/7269/7048/13751",
+   "kohta": "osan keskivaiheilla; paikannettava äänestä",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Koko orkesterin huudahdukset toistetuilla sävelillä",
+   "kuka": "Andrew Barnett / BIS-622 ja Ionarts 2008 (englanniksi), aiemman muistion kautta; muistio ei erottele, kumpi sanoo mitäkin",
+   "mita_sanotaan": "Viulujen epätoivoinen, laskeva aihe katkaisee laulun, ja koko orkesterin huudahdukset toistetuilla sävelillä katkaisevat sykkeen. Lähin löytynyt maininta toistuvien sävelten ryppäästä.",
+   "url": "https://eclassical.textalk.se/shop/17115/art30/4931830-16e924-BIS-622-24_booklet_x.pdf",
+   "kohta": "ensimmäisen kehtolaulujakson aikana, ei tarkkaa kohtaa",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Änkyttävät vaskikuviot ja fanfaarit",
+   "kuka": "R. Barnett, MusicWeb 6/2008, Segerstamin levystä (englanniksi), aiemman muistion kautta",
+   "mita_sanotaan": "Paluussa ja nousussa vasket soittavat änkyttäviä kuvioita. Muut arvostelijat mainitsevat saman nousun vaskifanfaarit ja useat huiput.",
+   "url": "http://www.musicweb-international.com/classrev/2008/june08/sibelius_Kullervo_ODE11225.htm",
+   "kohta": "Segerstamin levyllä 7:13; Berglund 1970 laskennallisesti noin 6:07, ei mitattu",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Lopun kaksinpuhelu: armoton vaski, hiljaiset jouset",
+   "kuka": "MusicWeb 11/2019, Lintun levystä (englanniksi), aiemman muistion kautta",
+   "mita_sanotaan": "Lopussa armottomat vaskisoinnut vuorottelevat hiljaisten, miettivien jousten kanssa, ja musiikki vaimenee.",
+   "url": "http://musicweb-international.com/classrev/2019/Nov/Sibelius_Kullervo_ODE13385.htm",
+   "kohta": "noin kaksi viimeistä minuuttia",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Säe, jonka kaksi viimeistä tavua painavat yhtä paljon",
+   "kuka": "Catherine Madsen, University of Alaska Fairbanks (englanniksi)",
+   "mita_sanotaan": "Neljään merkitty kalevalasäe lauletaan usein viiteen, ja kaksi viimeistä tavua saavat yhtä suuren painon. Tästä syntyy runolaulun loitsumainen vaikutus. Taustaa, ei Sibeliuksesta.",
+   "url": "https://www.uaf.edu/music/cms/finnish-four-beat-line.php",
+   "kohta": "yleinen, ei II osasta",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Viiden sävelen toistoaihe (pitkä + viisi lyhyttä)",
+   "mita_sanotaan": "Ainoa lähde, joka laskee sävelet: pääaiheen kohdalle on kirjattu \"Half note followed by five eighth notes\", eli yksi pitkä ja viisi lyhyttä. Rivi on luonnoksen kirjoittajan omissa muistiinpanoissa Tawaststjerna-viitteiden välissä, ilman omaa viitettä. Kukaan ei käytä sanaa kvintoli.",
+   "kuka": "Wikipedia-käyttäjä Silence of Järvenpää (artikkeliluonnos)",
+   "url": "https://en.wikipedia.org/wiki/User:Silence_of_Järvenpää/Work_(k)",
+   "kohta": "pääaihe A, ei tarkempaa kohtaa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Toistettu sävel sykkeenä (osan avaus)",
+   "mita_sanotaan": "Kehtolaulujaksossa on kolme aihetta, joista ensimmäinen on tärkein: pelkkä rytminen syke yhdellä sävelellä (fis) sellojen ja bassojen keinuvan urkupisteen päällä. Jo ensimmäisessä kertauksessa se saa kitkasävelen (g fis:ää vasten). Sama aihe palaa kaikissa kehtolaulujaksoissa muunneltuna.",
+   "kuka": "Thomas Peattie, tutkielma 1996 (jaksojako Eero Tarastin mukaan)",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "tahdit 1-8; kertaus t. 5; A-jakso palaa mm. t. 26, 53, 121, 169, 256",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Itsepintainen ostinato, joka lopulta jyrähtää",
+   "mita_sanotaan": "Hidas, tumma osa, jossa hautova ostinatokuvio kulkee suuren osan matkaa; huipulla koko orkesteri jyräyttää saman kuvion. Tukee suoraan ajatusta, että hiljainen toistoaihe ja huipun iskut ovat sama teema.",
+   "kuka": "Off the Beaten Staff -blogi, 11.12.2019",
+   "url": "https://offthebeatenstaff.blogspot.com/2019/",
+   "kohta": "läpi osan, huippu",
+   "luettu": "vain hakuote"
+  },
+  {
+   "teema": "Toistettujen sävelten huudahdukset",
+   "mita_sanotaan": "Osalla on hitaasti sykkivä tasaisuus, jonka koko orkesterin huudahdukset ajoittain katkaisevat. Huudahdukset on tehty toistetuista sävelistä.",
+   "kuka": "Ionarts-blogi 2008",
+   "url": "https://ionarts.blogspot.com/2008/07/kullervo.html",
+   "kohta": "useita kertoja, ei aikaa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Uhkaava, messuava rytmi",
+   "mita_sanotaan": "Kuulija kuvaa pahaenteistä, loitsumaista rytmiä, joka jäi verenkiertoon niin, että hän herää yöllä siihen. Sibelius vääntää samasta rytmistä yhä uusia muunnelmia. Osa puhuu hänelle raadannasta ja murtuneista hengistä.",
+   "kuka": "Song of the Lark -blogi, Minnesotan konsertti 2016",
+   "url": "https://songofthelarkblog.com/2016/02/13/review-kullervo-minnesota-orchestra/",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Pakkomielteinen toistokuvio ja huokaus",
+   "mita_sanotaan": "Alussa on pakkomielteisesti toistuva kuvio, johon kuuluu palaava trioli, ja jouset tuntuvat huokaavan.",
+   "kuka": "musicOMH, Davis/LSO-arvostelu",
+   "url": "https://www.musicomh.com/classical/reviews-classical/sibelius-kullervo",
+   "kohta": "osan alku",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Syke, joka palaa hälytyksen jälkeen",
+   "mita_sanotaan": "Syke virtaa vahvana, ja pisteelliset rytmit työntävät eteenpäin. Voimakkaat soinnut hälyttävät, mutta syke palaa hiljaa ja määrätietoisesti. (Sydämenlyöntivertaus samassa arvostelussa koskee I osaa, ei tätä.)",
+   "kuka": "Opera Today / Classical Iconoclast 2019, Dausgaardin levy",
+   "url": "https://classical-iconoclast.blogspot.com/2019/05/sibelius-kullervo-revitalized-thomas.html",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Askel, joka ei hellitä",
+   "mita_sanotaan": "Pääajatus on synkkä ja kulkee eteenpäin hellittämättä; tumma väri ja dissonanssit aavistavat Kullervon kohtalon ja sankarin mitan. Muoto kehtolaulu kolmesti, vaaleampi jakso kahdesti.",
+   "kuka": "Erik Tawaststjerna",
+   "url": "https://en.wikipedia.org/wiki/User:Silence_of_Järvenpää/Work_(k)",
+   "kohta": "teema A",
+   "luettu": "toissijainen"
+  },
+  {
+   "teema": "Kehtolaulun aihe, joka muuttuu väkivaltaiseksi",
+   "mita_sanotaan": "Jouset soittavat ensin kehtolauluaiheen, jonka tyynnyttävä rytmi muuttuu myöhemmin väkivaltaiseksi. Salmenhaara erottaa kolme teemaa: kehtolaulun, runolaulun ja paimenen. Sibelius muuntelee ja yhdistelee niitä runolaulajan tapaan.",
+   "kuka": "Sibelius-klubi; kolmijako Erkki Salmenhaaran (toissijainen)",
+   "url": "https://sibelius.klubi.fi/english/musiikki/ork_kullervo.htm",
+   "kohta": "alku ja huiput",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Kehtolaulun muunnelmat, joiden tunne kasvaa",
+   "mita_sanotaan": "Sibelius itse kutsui osaa Tawaststjernan mukaan kehtolauluksi muunnelmin, joiden tunnelataus kasvaa. Useat aiheet muistuttavat vahvasti runolaulua, ja vastakohtana on pastoraalisempi musiikki. Osa ei seuraa Kalevalan juonta.",
+   "kuka": "Andrew Barnett, BIS-1215-vihko 2000",
+   "url": "https://eclassical.textalk.se/shop/art13/BIS-1215_booklet_x.pdf-9c408b.pdf",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Alkuteeman muodonmuutos huipulla",
+   "mita_sanotaan": "Osa kertoo kovaonnisesta lapsuudesta ja sankarillisen päättäväisyyden kasvusta. Selvimmin sen kuulee, kun ankara alkuteema muuttuu huipulla. Mukana on Tšaikovskin kaikuja.",
+   "kuka": "LSO Live -vihko (Stephen Johnson)",
+   "url": "https://eclassical.textalk.se/shop/17115/art36/4944136-e4b2c9-822231119128.pdf",
+   "kohta": "huippu",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Loitsu- eli runoteema",
+   "mita_sanotaan": "Yhden tahdin mittainen aihe lausutaan aina useita kertoja peräkkäin, joka kerta vähän muunneltuna, kuten loitsussa. Jakso palaa neljästi ja kiihtyy: esiintymiä 4, 12, 12 ja 18. Ensin puolet ykkösviuluista ja kakkosviulut sellojen pizzicaton päällä, sitten oktaavia ylempää ja alttoviulujen kanssa. Kolmannella kerralla aihe kulkee kaanonissa kahden iskun välein.",
+   "kuka": "Thomas Peattie 1996; nimi loitsu Eero Tarastilta (toissijainen)",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "t. 18, 39, 157 ja 224 alkaen",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Loitsu- eli runoteema",
+   "mita_sanotaan": "Ahtaan sävelalan karjalainen aihe alkaa englannintorvella; muut puupuhaltimet toistavat sitä lähes hypnoottisesti, myöhemmin myös käyrätorvi ja viulut.",
+   "kuka": "Ercsey-Ravasz 2024, Studia UBB Musica",
+   "url": "https://studia.reviste.ubbcluj.ro/index.php/subbmusica/article/download/7269/7048/13751",
+   "kohta": "t. 157 alkaen",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Itkuvirren jälki avausaiheessa",
+   "mita_sanotaan": "Osan avausaihe on peräisin Larin Paraskelta, joka tunnettiin itkuvirsistään. Väite on kiistanalainen: repossa jo oleva Heikkisen artikkeli sanoo, ettei lainasta ole todisteita.",
+   "kuka": "Veijo Murtomäki, Ondine ODE 1122-5",
+   "url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
+   "kohta": "osan alku",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Pakanalliset rytmit ja toistot sekä paimenidylli",
+   "mita_sanotaan": "Idyllinen kehtolaulu, jossa on paimentunnelmaa ja paljon puupuhallinsooloja. Rytmit ja toistot ovat pakanallisia ja ennakoivat Stravinskyn venäläistä kautta 20 vuotta etukäteen. Sama teksti on vihkossa saksaksi ja ranskaksi.",
+   "kuka": "Veijo Murtomäki, Ondine ODE 1122-5",
+   "url": "https://eclassical.textalk.se/shop/17115/art41/4950441-494234-761195112250.pdf",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Paimenteema (pastoraali)",
+   "mita_sanotaan": "Vastakohtajakso C alkaa jyrkästi: sävellaji hyppää B-miksolyydiseen ja jousisointi vaihtuu puhaltimiin. Se päättyy yhtä äkkiä puhaltimien pidettyyn sointuun. Toisella kerralla siirtymä on pehmeä ja sävellaji fis-miksolyydinen (Fis).",
+   "kuka": "Thomas Peattie 1996; nimi Pastorale Eero Tarastilta",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "harjoituskirjain H alkaen; toinen kerta t. 188",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Paimenteema (pastoraali)",
+   "mita_sanotaan": "Alku on koskettavan surullinen, ja pastoraaliset välisoitot erottuvat siitä voimakkaina vastakohtina, joissa puupuhaltimet saavat luonnetta.",
+   "kuka": "ClassicsToday, Spano/Atlanta",
+   "url": "https://www.classicstoday.com/review/review-13232",
+   "kohta": "alku ja välisoitot",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Vilkastuminen ja puupuhaltimet",
+   "mita_sanotaan": "Tempo nousee Lintun levyllä kohdassa 4:43, ja vilkas jakso kestää 6:08 asti (levyn kesto 15:18). Arvostelija pitää osaa episodimaisena.",
+   "kuka": "John Quinn, MusicWeb 11/2019",
+   "url": "http://musicweb-international.com/classrev/2019/Nov/Sibelius_Kullervo_ODE13385.htm",
+   "kohta": "4:43-6:08 Lintun levyllä",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Klarinetin soolo",
+   "mita_sanotaan": "Osa alkaa suloisena kehtolauluna, josta nousee kaunis klarinettisoolo.",
+   "kuka": "Bachtrack, Dausgaard, Glasgow 2018 (ilmeisesti David Smythe)",
+   "url": "https://bachtrack.com/review-sibelius-dausgaard-juntunen-bbc-scottish-symphony-orchestra-city-halls-glasgow-may-2018",
+   "kohta": "alkupuoli",
+   "luettu": "vain hakuote"
+  },
+  {
+   "teema": "Klarinetin linja ja matalan vasken soinnut",
+   "mita_sanotaan": "Matalan vasken sointukuviot tuovat mieleen myöhemmät sinfoniat, ja klarinetin pitkät linjat keskustelevat jousten ja muun orkesterin kanssa.",
+   "kuka": "Opera Today 2010, Rasilaisen levy",
+   "url": "http://www.operatoday.com/content/2010/08/jean_sibelius_k.php",
+   "kohta": "ei kerrota",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Änkyttävä vaski",
+   "mita_sanotaan": "Vaskien änkyttävät kuviot ovat tällä levyllä tavallista vakaampia ja järkähtämättömämpiä.",
+   "kuka": "Rob Barnett, MusicWeb 6/2008, Segerstam",
+   "url": "http://www.musicweb-international.com/classrev/2008/june08/sibelius_Kullervo_ODE11225.htm",
+   "kohta": "7:13 Segerstamin levyllä (kesto 16:33)",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Sekstolisäestys",
+   "mita_sanotaan": "Kapellimestaria moititaan siitä, että säestyksen sekstolit on artikuloitu niin terävästi, että ne melkein peittävät melodian; huiput taas jäävät liian pieniksi. Huom. arvostelija kuulee kuusi säveltä ryhmässä, ei viittä.",
+   "kuka": "ClassicsToday, Dausgaard (kirjoittajan nimi ei näkynyt otteessa)",
+   "url": "https://www.classicstoday.com/?p=47719",
+   "kohta": "säestys, kohtaa ei kerrota",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Traagiset väliintulot pääteeman päällä",
+   "mita_sanotaan": "Hellittämätön pohjavire; yksinkertainen tunnusaihe kasvaa myrskyisiksi teemoiksi, ja pääteeman yli lyödään traagisia väliintuloja.",
+   "kuka": "MusicWeb 9/2007, Paavo Järvi",
+   "url": "https://musicweb-international.com/classRev/2007/Sept07/Sibelius_Kullervo_3913632.htm",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Huippujen sarja ja vaskifanfaarit",
+   "mita_sanotaan": "Osan keskellä on sarja kaikuvia huippuja ja valittavia vaskifanfaareja, joita seuraa hiljaisempi, suomalaiseen maisemaan liittyvä musiikki.",
+   "kuka": "George Grella, New York Classical Review 2019",
+   "url": "https://newyorkclassicalreview.com/2019/02/slack-orchestra-uneven-conducting-make-for-mixed-rewards-from-oratorio-society/",
+   "kohta": "osan keskivaihe",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Huippu, jonka yllä trumpetit",
+   "mita_sanotaan": "Musiikki rakentuu väistämättömään huippuun, jonka yllä trumpetit loistavat.",
+   "kuka": "Classical Source 2006, Davis",
+   "url": "https://www.classicalsource.com/cd/kullervo/",
+   "kohta": "huippu",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Äkkipysähdys ja kehtolaulun purkaus",
+   "mita_sanotaan": "Viimeinen loitsujakso kiihtyy ja pysähtyy yllättäen. Sitten kuusi nopeaa lausumaa vie kehtolauluteeman äkilliseen purkaukseen koko orkesterilla, toinen purkaus seuraa, ja heti perään palaa alun hiljainen kehtolaulu. Jyrkkä rinnastus on osan suurin vaikutus.",
+   "kuka": "Thomas Peattie 1996",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "t. 224 alkaen 32 tahtia; purkaus neljä tahtia ennen harjoituskirjainta O",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Lopun vaski ja hiljaiset jouset vuorotellen",
+   "mita_sanotaan": "Lopussa leppymättömät vaskisoinnut vuorottelevat mietteliäiden, hiljaisten jousten kanssa.",
+   "kuka": "Lawrence A. Johnson, Chicago Classical Review 2011",
+   "url": "https://chicagoclassicalreview.com/2011/07/sibeliuss-kullervo-given-a-rousing-performance-by-lintu-grant-park-orchestra/",
+   "kohta": "osan loppu",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Lopun vaskikutsut",
+   "mita_sanotaan": "Osan lopun läpitunkevat vaskikutsut joutuivat kamppailemaan Royal Albert Hallin akustiikan kanssa.",
+   "kuka": "Hakukoneen kooste, ilmeisesti Bachtrack, Proms 2015, Oramo (Mark Pullinger)",
+   "url": "https://bachtrack.com/review-prom-58-kullervo-oramo-bbcso-polytech-august-2015",
+   "kohta": "osan loppu",
+   "luettu": "vain hakuote"
+  },
+  {
+   "teema": "Loppu: kehtolaulu palaa varjostettuna",
+   "mita_sanotaan": "Alun kehtolaulu toistuu lähes sellaisenaan, mutta sen lopun alla on hyvin hiljainen, uhkaava patarummun tremolo, jonka kirjoittaja kuulee aavistuksena Kullervon kohtalosta.",
+   "kuka": "Thomas Peattie 1996",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "t. 256 alkaen",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Viisi viimeistä sointua",
+   "mita_sanotaan": "Viimeisissä tahdeissa h-mollisointu toistuu viisi kertaa, luja mutta lempeä päätös. Viisi lyöntiä palaa siis kirjaimellisesti lopussa; yhteys alun viiteen toistoon on oma huomioni, ei Peattien.",
+   "kuka": "Thomas Peattie 1996",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "viimeiset tahdit",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Loppu: pehmeä kuin vauvaa pitelisi",
+   "mita_sanotaan": "Osan päätös on pehmeä ja hellä; orkesterin pitäisi tuntua käsittelevän jotain lämmintä ja kallista, kuin vauvaa.",
+   "kuka": "George Grella, New York Classical Review 2019",
+   "url": "https://newyorkclassicalreview.com/2019/02/slack-orchestra-uneven-conducting-make-for-mixed-rewards-from-oratorio-society/",
+   "kohta": "osan loppu",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Laajeneva fraasi, joka katkaisee ajan kulun",
+   "mita_sanotaan": "Ensimmäisen kehtolaulujakson päätöksestä otettu aihe palaa myöhemmin keskeyttämään musiikin kulun; siitä kasvava melodia ei ehdi loppuun, koska harmonia väistää. Toisen kehtolaulujakson lopun laajeneva kuvio kuullaan vielä aivan osan lopussa.",
+   "kuka": "Thomas Peattie 1996",
+   "url": "https://doi.org/10.11575/PRISM/23672",
+   "kohta": "kaksi tahtia ennen harjoituskirjainta G; osan loppu",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Kehtolaulu, jossa väijyy väkivalta",
+   "mita_sanotaan": "Osa on kehtolaulu, jonka sisällä väijyy aggressio. Samassa ohjelmassa Lotta Wennäkoski kertoo rakentaneensa Zelo-teoksensa keinuvan toisen osan tämän kehtolauluaiheen sukulaisaiheesta: aihe on siis säveltäjänkin korvassa osan tunnus.",
+   "kuka": "Andrew Mellor ja Lotta Wennäkoski, LPO:n ohjelma 25.3.2026",
+   "url": "https://lpo.org.uk/wp-content/uploads/2025/04/LPO-programme-25-Mar-2026-WEB.pdf",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Suloisuus synkkenee",
+   "mita_sanotaan": "Loisteliaimmin soitinnettu osa: alun suloinen lapsuus synkkenee, kun Kullervo kohtaa vastoinkäymisen toisensa jälkeen ja petetään.",
+   "kuka": "Räihälä, Ondine ODE 1338-5 (Lintu)",
+   "url": "https://eclassical.textalk.se/shop/17115/art46/5044546-cd5b63-761195133859.pdf",
+   "kohta": "osan kaari",
+   "luettu": "itse luettu"
+  },
+  {
+   "teema": "Pohjasyke pitää osan koossa",
+   "mita_sanotaan": "Osa oli konsertin vahvin: hienovaraisesti tasapainotettu, ja alla kulkeva syke pidettiin koko ajan yllä.",
+   "kuka": "David Karlin, Bachtrack 2017, Rouvali/Göteborg",
+   "url": "https://bachtrack.com/review-kullervo-santtu-matias-rouvali-sibelius-gothenburg-symphony-september-2017",
+   "kohta": "koko osa",
+   "luettu": "vain hakuote"
+  },
+  {
+   "teema": "Kehtolaulu ja duurin/mollin sekoitus",
+   "mita_sanotaan": "Saksankielinen Wikipedia mainitsee rondomaisuuden sekä H-duurin ja h-mollin kolmisointujen sekoittumisen; ranskankielinen kutsuu osaa rauhalliseksi ja melankoliseksi lauluksi tai kehtolauluksi. Edellisen url on tässä.",
+   "kuka": "Wikipedia (de; myös fr)",
+   "url": "https://de.wikipedia.org/wiki/Kullervo_(Sibelius)",
+   "kohta": "koko osa",
+   "luettu": "itse luettu"
+  }
+ ]
 }

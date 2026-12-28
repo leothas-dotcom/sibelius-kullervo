@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-D = Path(__file__).resolve().parent; E = json.load(open(D / "tapahtumat.json", encoding="utf8"))["tapahtumat"]; aika = lambda t: f"{int(t) // 60}:{t % 60:04.1f}".replace(".", ",")
+D = Path(__file__).resolve().parent; _t = json.load(open(D / "tapahtumat.json", encoding="utf8")); E, KOH = _t["tapahtumat"], _t["kohtaukset"]; CUET = json.load(open(D / "cuet.json", encoding="utf8"))["cuet"]; aika = lambda t: f"{int(t) // 60}:{t % 60:04.1f}".replace(".", ",")
 JAKSOT = [
     (0, 53.2, "Kehto 1", "Laulu lapselle, mutta sen sisällä on koko ajan pieni hankaus: G painaa Fis:ää vasten ja antaa sitten periksi. Pohja on Fis:n varassa, joten koti (H) ei ole vielä alla. Se tulee vasta 0:28, kun laulu on jo alkanut."),
     (53.2, 76.4, "Loitsu 1", "Kaikki ahtautuu muutaman sävelen ympärille, basso askeltaa näppäillen. Kolme kertaa yksi korkea ääni syttyy yksin ja syöksyy alas."),
@@ -20,13 +20,27 @@ JAKSOT = [
     (723.3, 842.5, "Kehto 6", "Alku palaa samoilla sävelillä, mutta vastauksen paikalla keinuu vain basso. Pitkä Fis, jonka varassa koko osa on odottanut, purkautuu H:lle vasta 13:30. Viisi sointua hengittää, eikä yhdessäkään ole aksenttia."),
 ]
 tx = lambda s: re.sub(r"(?<![\d:,.])([1-8]?\d{2}(?:\.\d+)?)(?=:n|:stä|:ää|:tä|:een|:llä|:lla| palaa| toist| uudest|$|[ ,;.)])(?! ?(?:Hz|hert|desib|dB|s\b|sek|%|millis))", lambda m: aika(float(m[1])) if 60 <= float(m[1]) < 842.5 and "." in m[1] else m[1], s)
-o = ["# II osa, Kullervon nuoruus: kuunteluopas", "", "Berglund / Bournemouth 1970, 14:02. **Kolmas versio 27.12.2026:** koko levytys kuunneltu 10 sekunnin paloina äänestä mitattujen kuvien avulla (`kuuntele.py`), " + f"{len(E)} tapahtumaa. Partituuria ei ole käytetty. Tämä sivu on generoitu (`opas.py`); täydellinen luettelo yksityiskohtineen on `tapahtumat.json`, toistuvat teemat `teemat.json`.", "",
+o = ["# II osa, Kullervon nuoruus: kuunteluopas", "", "Berglund / Bournemouth 1970, 14:02. **Neljäs versio 28.12.2026:** koko levytys kuunneltu kahteen kertaan 10 sekunnin paloina äänestä mitattujen kuvien avulla (`kuuntele.py`), ja jokainen aika verrattu äänen alkuun (`hetki.py`, tyypillinen ero 0,04 s). Luettelossa on " + f"{len(E)} tapahtumaa. Partituuria ei ole käytetty. Tämä sivu on generoitu (`opas.py`); täydellinen luettelo yksityiskohtineen on `tapahtumat.json`, toistuvat teemat `teemat.json`.", "",
      "**Merkit:** **lihavoitu** = jokainen salissa huomaa · tavallinen = muusikko huomaa · (?) = epävarma tai todennäköinen. Soittimet ovat arvioita, koska kone erottaa puhaltimet heikosti. Levyn noin 50 hertsin hurina (G1) kuuluu läpi koko osan eikä ole soittoa.", "",
      "## Mitä koko osassa tapahtuu", "1. **Heti ensimmäisessä soinnussa G hankaa Fis:ää vasten.** Samat kaksi säveltä hankaavat osan kovimmassa iskussa 11:43 ja aivan lopussa 13:25.", "2. **Basso soi pitkään Fis:llä, noin kolmanneksen koko ajasta.** Vasta 13:30 se siirtyy H:lle, ja silloin osa kuulostaa ensi kertaa loppuun soitetulta.", "3. **Kolmen sävelen melodia Gis–E–D soi 0:08 hyvin hiljaa.** 2:49 sama melodia tulee koko orkesterilla.", "4. **Klarinetin tanssimelodia alkaa kaksi kertaa, 4:14 ja 8:48.** Kummallakin kerralla orkesteri on iskenyt juuri ennen sitä.", "5. **Kolme melodiaa katkeaa ennen loppuaan:** 3:46, 11:13 ja 13:27.", "6. **Viulujen laulu soi viisi kertaa eri tavalla:** 0:26 tummana, 1:16 oktaavia korkeammalta, 2:33 ja 8:11 täydellä orkesterilla, 12:29 ohuena.", ""]
+def ajoiksi(x):
+    """Sekunnit minuuteiksi: "57,35 s, 63,1 s ja 68,8 s" -> "0:57,4, 1:03,1 ja 1:08,8"."""
+    return re.sub(r"\b(\d{1,3})(?:[.,](\d+))?(?= s\b|, \d{1,3}[.,]\d+ (?:s|ja)\b| ja \d{1,3}[.,]\d+ s\b)( s)?", lambda q: aika(float(f"{q[1]}.{q[2] or 0}")), x)
+
+
+NIMI = {int(k): v for k, v in re.findall(r"^## (\d+)\. (.+?) \(", (D.parent / "KASIKIRJOITUS.md").read_text(encoding="utf8"), re.M)}; tarina = {}
+for c in CUET: tarina.setdefault(c["tapahtuma"], []).append(c)
+teko = lambda c: re.sub(r"^\W+", "", c["teko"]).split(". ")[0].rstrip(" ,.:")
 for a, b, n, t in JAKSOT:
-    R = [e for e in E if a - .05 <= e["t"] < b - .05]; o += [f"## {aika(a)[:-2]}–{aika(b)[:-2]} {n}", t, "", f"*{len(R)} tapahtumaa, tässä {sum(e['paino'] >= 2 for e in R)}.*", ""]
+    R = [e for e in E if a - .05 <= e["t"] < b - .05]; o += [f"## {aika(a)[:-2]}–{aika(b)[:-2]} {n}", t, ""]
+    for k in KOH:
+        if a - .3 <= k["alku"] < b - .3: o += [f"**Mitä korva kuulee, kun kohta alkaa {aika(k['alku'])[:-2]}.** {ajoiksi(k['kuulokuva'])}", ""] + [f"- *{ajoiksi(x)}*" for x in k["tuntomerkit"]] + [""]
+    o += [f"*{len(R)} tapahtumaa, tässä {sum(e['paino'] >= 2 or e['id'] in tarina for e in R)}. ▶ = tarinan hetki (kohtaus ja teko).*", ""]
     for e in R:
-        if e["paino"] < 2: continue
-        m = tx(e["mita"].strip()); so = (e.get("soitin") or "").strip(); su = tx((e.get("suhde") or "").strip()); o.append(f"- {aika(e['t'])} " + (f"**{m}**" if e["paino"] == 3 else m) + (f" *{so}*" if so else "") + (f" · {su}" if su else "") + ("" if e["varmuus"] == "varma" else " (?)"))
+        if e["paino"] < 2 and e["id"] not in tarina: continue
+        m = tx(e["mita"].strip()); so = (e.get("soitin") or "").strip(); su = tx((e.get("suhde") or "").strip()); o.append(f"- {aika(e['t'])} " + (f"**{m}**" if e["paino"] == 3 else m) + (f" *{so}*" if so else "") + (f" · {su}" if su else "") + ("" if e["varmuus"] == "varma" else " (?)") + "".join(f" ▶ **{c['kohtaus']}:** {teko(c)}" for c in tarina.get(e["id"], [])))
     o.append("")
+o += ["## Tarinan hetket ja musiikki", "Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `cuet.py` vertaa sen käsikseen, tapahtumiin ja ääneen.", ""]
+import cuet
+for k, v in NIMI.items(): o += [f"**{k}. {v}:** " + "".join(f"\n- {aika(cuet.aika_cuelle(c))} {teko(c)[:1].lower() + teko(c)[1:]}" for c in CUET if c["kohtaus"] == k), ""]
 open(D / "kuunteluopas.md", "w", encoding="utf8", newline="\n").write("\n".join(o)); print(len(o), "riviä", sum(len(x) for x in o) // 1000, "kt")

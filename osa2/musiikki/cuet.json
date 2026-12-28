@@ -1,0 +1,1526 @@
+{
+ "huom": "Juonen hetket musiikista (28.12.2026). Aika tulee aina tapahtumasta (tapahtumat.json: id), ei tästä. kasis = miten hetki lukee käsiksessä. kohta = alku, loppu tai sekunteja tapahtuman alusta. Käyttö ja tarkistus: cuet.py.",
+ "cuet": [
+  {
+   "nimi": "nimi_ja_lasku",
+   "kohtaus": 1,
+   "kasis": "0:00",
+   "tapahtuma": "0.00a",
+   "kohta": "alku",
+   "teko": "Hiljaista. Elokuvan nimi taivaalla. Jouset alkavat, ja kamera laskeutuu pilvistä rannalle. Kullervo kahlaa yksin matalassa vedessä.",
+   "huomio": "Hiljaisuus 0:00-0:02. Jouset alkavat 2,5 s (0.02a): kameran lasku pilvistä alkaa siitä."
+  },
+  {
+   "nimi": "paaskyt_yli",
+   "kohtaus": 1,
+   "kasis": "0:08",
+   "tapahtuma": "0.08a",
+   "kohta": "alku",
+   "teko": "Ensimmäinen pieni melodia, kolme säveltä alaspäin. Kaksi pääskyä lentää veden yli aivan hänen läheltään, ja toinen hipaisee pintaa. Hän pysähtyy katsomaan.",
+   "huomio": "Gis4 alkaa 8,5 s, E4 on lyhyt, pitkä D4 noin 9,6 s: siivenkosketus sopii D:hen."
+  },
+  {
+   "nimi": "heittaa_kiven",
+   "kohtaus": 1,
+   "kasis": "0:14",
+   "tapahtuma": "0.14a",
+   "kohta": "alku",
+   "teko": "Hän yrittää samaa kivellä ja heittää.",
+   "huomio": "Heitto lähtee pitkällä äänellä 14,4 s. Viisi lyhyttä säveltä tulevat vasta 15,52 / 15,65 / 15,79 / 15,92 / 16,06 s (uusi:1): kiven kosketukset osuvat niihin."
+  },
+  {
+   "nimi": "kivi_hyppii",
+   "kohtaus": 1,
+   "kasis": "0:15",
+   "tapahtuma": "0.15a",
+   "kohta": "alku",
+   "teko": "viisi lyhyttä säveltä, ja kivi hyppää joka sävelellä, joka kerta vähän lyhyemmän matkan.",
+   "huomio": ""
+  },
+  {
+   "nimi": "joutsenet_tulevat",
+   "kohtaus": 1,
+   "kasis": "0:17",
+   "tapahtuma": "0.17a",
+   "kohta": "alku",
+   "teko": "Joutsenperhe kuulee loiskeen: emo, isä ja harmaa poikanen. Ne luulevat saavansa leipää ja uivat luokse. Hän seisoo aivan paikallaan, ettei pelästyttäisi niitä.",
+   "huomio": "Avaustahti neljännen kerran. Loiskeeseen vastaa jo matala vastaus 16,4 s (0.16a), jos joutsenten pään halutaan kääntyvän ensin."
+  },
+  {
+   "nimi": "emo_kurottaa",
+   "kohtaus": 1,
+   "kasis": "0:24",
+   "tapahtuma": "0.23a",
+   "kohta": 1.0,
+   "teko": "ne ovat kahden metrin päässä, ja emo kurottaa kaulaansa.",
+   "huomio": "Lauseen viisi toistoa alkavat noin 24,4 s, hiljainen kohta juuri ennen paisutusta."
+  },
+  {
+   "nimi": "askel_ja_kasi",
+   "kohtaus": 1,
+   "kasis": "0:25",
+   "tapahtuma": "0.25a",
+   "kohta": "alku",
+   "teko": "Koko orkesteri paisuu sekunnissa. Hän ei malta enää, vaan astuu askeleen ja ojentaa kätensä. Sellot syöksyvät ylös, ja joutsenet alkavat kääntyä.",
+   "huomio": "Paisutus lähtee 25,3-25,5 s. Matalien jousten syöksy ylös, johon joutsenten käännös kuuluu, on 26,2 s (0.26a)."
+  },
+  {
+   "nimi": "joutsenet_lipuvat_pois",
+   "kohtaus": 1,
+   "kasis": "0:26",
+   "tapahtuma": "0.26b",
+   "kohta": "alku",
+   "teko": "Viulut alkavat laulaa. Joutsenet lipuvat rauhallisesti pois. Hän seisoo vielä pari sekuntia käsi ojossa.",
+   "huomio": "Viulujen pitkä H4 alkaa 26,4 s."
+  },
+  {
+   "nimi": "lahtee_peraan",
+   "kohtaus": 1,
+   "kasis": "0:28",
+   "tapahtuma": "0.28a",
+   "kohta": "alku",
+   "teko": "Kontrabassot tulevat mukaan. Hän laskee kätensä ja lähtee kahlaamaan perään, jonon viimeisenä, muutaman metrin päässä poikasesta.",
+   "huomio": "Kontrabassojen H1."
+  },
+  {
+   "nimi": "vesi_liian_syvaa",
+   "kohtaus": 1,
+   "kasis": "0:36",
+   "tapahtuma": "0.35a",
+   "kohta": 0.5,
+   "teko": "Laulu hiljenee. Vesi alkaa olla hänelle liian syvää, ja hän pysähtyy. Joutsenet uivat eteenpäin.",
+   "huomio": "Hiljeneminen alkaa 35,5 s ja kuuluu selvästi 36,0 s alkaen, pohja 38,2 s."
+  },
+  {
+   "nimi": "kasvot_odottaa",
+   "kohtaus": 1,
+   "kasis": "0:40",
+   "tapahtuma": "0.40a",
+   "kohta": "alku",
+   "teko": "Hänen kasvonsa läheltä. Hän katsoo, kääntyvätkö ne vielä.",
+   "huomio": "Matala vastaus paisuu 40,1 s; avaustahti palaa 41,2 s."
+  },
+  {
+   "nimi": "vilkutus",
+   "kohtaus": 1,
+   "kasis": "0:44",
+   "tapahtuma": "0.44a",
+   "kohta": "alku",
+   "teko": "Sama kolmen sävelen melodia, joka soi, kun pääskyt tulivat. Hän vilkuttaa. Poikanen katsoo taakseen, mutta lähtee sitten muiden perään. Hän laskee kätensä.",
+   "huomio": "Sama laskeva lause kuin 0:08. Pitkä D4 alkaa noin 45,3 s ja kestää 47,2 s:iin: siinä on aikaa poikasen katseelle ja käden laskulle."
+  },
+  {
+   "nimi": "rantaan_kahlaus",
+   "kohtaus": 1,
+   "kasis": "0:49",
+   "tapahtuma": "0.49a",
+   "kohta": "alku",
+   "teko": "Hän kahlaa rantaan.",
+   "huomio": ""
+  },
+  {
+   "nimi": "pilvi_auringon_eteen",
+   "kohtaus": 1,
+   "kasis": "0:51",
+   "tapahtuma": "0.51a",
+   "kohta": "alku",
+   "teko": "musiikkiin tulee outo, synkkä sointu, ja pilvi menee auringon eteen. Hän lähtee polkua pitkin metsään.",
+   "huomio": ""
+  },
+  {
+   "nimi": "laskee_kuusella",
+   "kohtaus": 2,
+   "kasis": "0:53",
+   "tapahtuma": "0.53a",
+   "kohta": "alku",
+   "teko": "Basso näppäilee tasaisesti. Hän seisoo ison kuusen edessä kasvot runkoon päin, silmät kiinni, ja laskee: pieni nyökkäys joka näppäyksellä. Näemme hänet läheltä sivulta.",
+   "huomio": "Näppäily alkaa hyvin hiljaa 53,2 s, noin 0,45 s välein. Kuusen kylki selvimmin E3-näppäyksissä noin 54,05, 55,0 ja 55,9 s."
+  },
+  {
+   "nimi": "huuto_1",
+   "kohtaus": 2,
+   "kasis": "0:57",
+   "tapahtuma": "0.57a",
+   "kohta": "alku",
+   "teko": "Yksi viulu soi todella korkealla. Hän kääntyy ja huutaa metsään: täältä tullaan! Kun viulut syöksyvät alas, pääskyt lähtevät puista ja lentävät järvelle.",
+   "huomio": "Korkea C6 syttyy 57,35 s. Syöksy alas, jolla pääskyt lähtevät, on 58,5 s (0.58a). Soi viuluryhmä, ei varmasti yksi viulu."
+  },
+  {
+   "nimi": "lahtee_etsimaan",
+   "kohtaus": 2,
+   "kasis": "0:59",
+   "tapahtuma": "0.59a",
+   "kohta": "alku",
+   "teko": "Hän lähtee etsimään ja kuuntelee. Kukaan ei liiku eikä naura missään.",
+   "huomio": "Sävelmä alkaa toisen kerran, voimakkaampana."
+  },
+  {
+   "nimi": "huuto_2",
+   "kohtaus": 2,
+   "kasis": "1:03",
+   "tapahtuma": "1.02b",
+   "kohta": 0.3,
+   "teko": "Toinen huuto, pitempi: missä te olette? Lisää pääskyjä lähtee.",
+   "huomio": "Viulut nousevat H5:n kautta (62,8 s) ja C6 on perillä 63,1 s. Ääni on pitempi kuin ensimmäinen, mutta ei mitattavasti kovempi: huudosta mieluummin pitempi. Syöksy alas ja pääskyt 64,35 s (1.04a)."
+  },
+  {
+   "nimi": "ison_puun_taakse",
+   "kohtaus": 2,
+   "kasis": "1:05",
+   "tapahtuma": "1.05a",
+   "kohta": "alku",
+   "teko": "Yhden ison puun takana on hyvä piilopaikka. Hän hiipii sen luo ja katsoo taakse. Siellä ei ole ketään.",
+   "huomio": "Sävelmä askelta ylempänä, basso samea."
+  },
+  {
+   "nimi": "huuto_3_jaa_huutamatta",
+   "kohtaus": 2,
+   "kasis": "1:08",
+   "tapahtuma": "1.08a",
+   "kohta": "alku",
+   "teko": "Viulu soi kolmannen kerran. Hän ei enää huuda. Syöksy kuivuu kesken: vain yksi pääsky lähtee, ja hän katsoo sen perään.",
+   "huomio": ""
+  },
+  {
+   "nimi": "heina_liikkuu",
+   "kohtaus": 2,
+   "kasis": "1:10",
+   "tapahtuma": "1.10a",
+   "kohta": "alku",
+   "teko": "Puiden välistä näkyy niitty, ja siellä heinä liikkuu. Joku on siellä piilossa!",
+   "huomio": "D-E-D-E heiluu edestakaisin 70,5 s alkaen: heinän liike samaan heiluntaan."
+  },
+  {
+   "nimi": "kolme_tonaisya",
+   "kohtaus": 2,
+   "kasis": "1:11",
+   "tapahtuma": "1.11a",
+   "kohta": "alku",
+   "teko": "Kolme tönäisyä orkesterissa, jokainen kovempi. Hän ryntää sinne.",
+   "huomio": "Työntöjen huiput 71,1, 71,5 ja 71,9 s, jokainen edellistä kovempi."
+  },
+  {
+   "nimi": "ulos_niitylle",
+   "kohtaus": 2,
+   "kasis": "1:15",
+   "tapahtuma": "1.15a",
+   "kohta": "alku",
+   "teko": "Viulut kiipeävät yksin ylös, ja hän juoksee ulos niitylle.",
+   "huomio": "Viulut kiipeävät 75,3-76,4 s ja päätyvät suoraan lauluun: hän on niityllä 76,4 s."
+  },
+  {
+   "nimi": "niitty_aukeaa",
+   "kohtaus": 3,
+   "kasis": "1:16",
+   "tapahtuma": "1.16a",
+   "kohta": "alku",
+   "teko": "Sama laulu kuin joutsenten kohdalla, nyt oktaavia korkeammalta. Aurinko paistaa. Polun vieressä on kivi ja sen päällä lauta, ja heinässä on tikkuja: siinä on joskus leikitty. Hän ei vielä huomaa sitä, koska etsii juoksijaa.",
+   "huomio": "Laulu oktaavia korkeammalta."
+  },
+  {
+   "nimi": "ura_1",
+   "kohtaus": 3,
+   "kasis": "1:18",
+   "tapahtuma": "1.18a",
+   "kohta": "alku",
+   "teko": "",
+   "huomio": "Basson syöksy ylös 78,2-79,4 s."
+  },
+  {
+   "nimi": "ura_2",
+   "kohtaus": 3,
+   "kasis": "1:21",
+   "tapahtuma": "1.21a",
+   "kohta": "alku",
+   "teko": "ja",
+   "huomio": "81,2-82,5 s."
+  },
+  {
+   "nimi": "ura_3",
+   "kohtaus": 3,
+   "kasis": "1:24",
+   "tapahtuma": "1.24a",
+   "kohta": "alku",
+   "teko": "Kolme kertaa basso syöksyy ylös, ja joka kerta heinään painuu kapea ura, joka juoksee poispäin. Hän juoksee sen perään niin kovaa kuin pääsee. Kun hän saa sen kiinni, heinä nousee takaisin pystyyn, eikä siellä ole ketään.",
+   "huomio": "84,2-85,6 s."
+  },
+  {
+   "nimi": "ura_jaa_kesken",
+   "kohtaus": 3,
+   "kasis": "1:27",
+   "tapahtuma": "1.27a",
+   "kohta": "alku",
+   "teko": "Neljäs kerta jää kesken. Heinä liikahtaa ja pysähtyy. Niitty näkyy ylhäältä, ja heinässä on yhdet jäljet, hänen omansa.",
+   "huomio": "Neljäs syöksy humahtaa 87,1 s ja vaipuu 88,4 s:iin mennessä."
+  },
+  {
+   "nimi": "viisi_tikkua_1",
+   "kohtaus": 4,
+   "kasis": "1:29",
+   "tapahtuma": "1.29a",
+   "kohta": "alku",
+   "teko": "Hän on palannut laudan luo. Viisi nopeaa säveltä: viisi tikkua kopsahtaa riviin.",
+   "huomio": "Tikut 89,34 / 89,48 / 89,62 / 89,76 / 89,90 s. Pitkä ääni ennen niitä alkaa 88,4 s (1.28a): siinä hän ehtii laudan luo."
+  },
+  {
+   "nimi": "viisi_tikkua_2",
+   "kohtaus": 4,
+   "kasis": "1:32",
+   "tapahtuma": "1.32a",
+   "kohta": "alku",
+   "teko": "toiset viisi. Sitten puoli sekuntia aivan hiljaista. Jos peli on valmiina, ehkä joku tulee.",
+   "huomio": "Tikut 92,29 / 92,43 / 92,56 / 92,70 / 92,83 s. Välissä on vielä kaksi näppäystä 93,1 ja 93,5 s; puolen sekunnin tyhjyys on vasta 93,7-94,2 s (1.33a)."
+  },
+  {
+   "nimi": "katsoo_ymparilleen",
+   "kohtaus": 4,
+   "kasis": "1:34",
+   "tapahtuma": "1.34a",
+   "kohta": "alku",
+   "teko": "Viulu soittaa melkein yksin saman melodian kuin silloin, kun hän vilkutti. Hän katsoo yhteen suuntaan ja sitten toiseen. Ketään ei näy.",
+   "huomio": "Sama laskeva lause kuin 0:08 ja 0:44. Pitkä D4 noin 96,2 s: pään käännös toiseen suuntaan."
+  },
+  {
+   "nimi": "polkaisee_laudan",
+   "kohtaus": 4,
+   "kasis": "1:40",
+   "tapahtuma": "1.40a",
+   "kohta": "alku",
+   "teko": "Basso lähtee kävelemään. Hän polkaisee laudan itse ja juoksee ison männyn taakse. Viisi tikkua putoaa maahan. Viisi jää männyn oksille.",
+   "huomio": "Basson Cis2 lähtee 100,0 s: polkaisu siihen. Viisi putoavaa tikkua viiden toiston kohdalle 101,07-101,65 s."
+  },
+  {
+   "nimi": "kurkistaa",
+   "kohtaus": 4,
+   "kasis": "1:42",
+   "tapahtuma": "1.42a",
+   "kohta": "alku",
+   "teko": "Yksi ääni ylhäältä. Hän kurkistaa hitaasti puun takaa ja katsoo. Loputkin tikut putoavat oksilta. Kukaan ei tule keräämään niitä.",
+   "huomio": "Yksinäinen G 102,0-102,9 s. Loput viisi tikkua seuraavien toistojen kohdalle 103,87-104,41 s."
+  },
+  {
+   "nimi": "heina_liikkuu_kaukana",
+   "kohtaus": 4,
+   "kasis": "1:44",
+   "tapahtuma": "1.44a",
+   "kohta": "alku",
+   "teko": "Toinen ääni ylhäältä. Kaukana niityllä heinä alkaa liikkua. Hän vetäytyy puun taakse.",
+   "huomio": ""
+  },
+  {
+   "nimi": "ura_kaantyy_kohti",
+   "kohtaus": 4,
+   "kasis": "1:45",
+   "tapahtuma": "1.45a",
+   "kohta": "alku",
+   "teko": "Musiikki vaihtuu duuriin, ja ura kääntyy suoraan häntä kohti. Joku etsii häntä! Hän ei liiku.",
+   "huomio": ""
+  },
+  {
+   "nimi": "ura_ohi_metsaan",
+   "kohtaus": 4,
+   "kasis": "1:46",
+   "tapahtuma": "1.46a",
+   "kohta": "alku",
+   "teko": "duuri vaihtuu molliksi, ja ura menee puun ohi metsään. Heinä nousee pystyyn. Ei ketään.",
+   "huomio": ""
+  },
+  {
+   "nimi": "katse_tikkuihin",
+   "kohtaus": 4,
+   "kasis": "1:48",
+   "tapahtuma": "1.45a",
+   "kohta": 2.9,
+   "teko": "Hänen kasvonsa puun takaa. Hän katsoo niitylle. Sitten katse laskee tikkuihin ja jää siihen.",
+   "huomio": "Pitkän E4:n alla C4 laskee H3:een noin 108,6 s: se on katseen lasku. Ylä-äänet haihtuvat 109,6 s (1.49a)."
+  },
+  {
+   "nimi": "valkoinen_paita",
+   "kohtaus": 4,
+   "kasis": "1:51",
+   "tapahtuma": "1.51a",
+   "kohta": "alku",
+   "teko": "Basso jää yksin. Tikut ovat heinässä, ja puun takana näkyy vähän valkoista paitaa. Hän ei tule pois. Jos hän tulee, peli on ohi.",
+   "huomio": "Basso jää yksin 111,3 s, isku 112,35 s ja leveä Gis 113,1 s."
+  },
+  {
+   "nimi": "matala_junnaus",
+   "kohtaus": 5,
+   "kasis": "1:54",
+   "tapahtuma": "1.54a",
+   "kohta": "alku",
+   "teko": "Hän on yhä ison männyn takana, ja musiikki junnaa matalana.",
+   "huomio": ""
+  },
+  {
+   "nimi": "naksut_1",
+   "kohtaus": 5,
+   "kasis": "1:55",
+   "tapahtuma": "1.55a",
+   "kohta": "alku",
+   "teko": "metsässä naksahtaa kaksi kertaa, kuin joku astuisi oksan päälle. Joku tulee sittenkin! Hänen naamansa kirkastuu.",
+   "huomio": ""
+  },
+  {
+   "nimi": "naksut_2",
+   "kohtaus": 5,
+   "kasis": "2:00",
+   "tapahtuma": "2.00a",
+   "kohta": "alku",
+   "teko": "Kaksi naksahdusta uudestaan, lähempää. Hän on aivan hiljaa, ettei paljastuisi.",
+   "huomio": "Naksut 120,72 ja 121,19. Vahvimmat kolmesta parista, mutta ero ensimmäiseen on pieni: lähempää-vaikutelma on tehtävä kuvassa."
+  },
+  {
+   "nimi": "naksut_3_kaantyy",
+   "kohtaus": 5,
+   "kasis": "2:06",
+   "tapahtuma": "2.06a",
+   "kohta": "alku",
+   "teko": "kolmannen kerran. Hän ei malta enää, vaan kääntyy katsomaan.",
+   "huomio": "Naksut 126,22 ja 126,68. Jälkimmäinen on selvästi pehmeämpi kuin aiemmissa pareissa. Matala ääni on samalla noussut askeleen ylemmäs (B:ltä C:lle)."
+  },
+  {
+   "nimi": "koivu_painuu",
+   "kohtaus": 5,
+   "kasis": "2:10",
+   "tapahtuma": "2.10a",
+   "kohta": "alku",
+   "teko": "Nuori koivu metsän reunassa painuu sivuun.",
+   "huomio": "Viulujen putous alas alkaa noin 130,3 ja kestää vajaan sekunnin."
+  },
+  {
+   "nimi": "hirvi_seisoo",
+   "kohtaus": 5,
+   "kasis": "2:11",
+   "tapahtuma": "2.11a",
+   "kohta": "alku",
+   "teko": "musiikki putoaa melkein tyhjään. Kuusten välissä seisoo hirvi, iso ja tumma, aivan liikkumatta, ja katsoo häntä. Seitsemän sekuntia kumpikaan ei liiku.",
+   "huomio": "Voima putoaa noin 131,2. Seitsemän sekunnin liikkumattomuus on basson keinunta 2.11b (131,2-138,2). Täysin paikallaan musiikki ei ole: viulu liikkuu yllä 133,2 alkaen."
+  },
+  {
+   "nimi": "hirvi_karkuun",
+   "kohtaus": 5,
+   "kasis": "2:18",
+   "tapahtuma": "2.18a",
+   "kohta": "alku",
+   "teko": "Kumea näppäys, ja hän säntää karkuun. Hän juoksee tyhjän laudan ohi, ja tikut ovat heinässä hujan hajan. Kotiin päin ei pääse, joten hän juoksee ylös kalliomäkeä, missä on valoisaa. Neljä pyrähdystä, ja kolmen aikana näemme, mitä hänen takanaan on",
+   "huomio": "Kumea mutta hiljainen näppäys 138,1. Se erottuu matalan sävynsä vuoksi, ei voimallaan."
+  },
+  {
+   "nimi": "pyrahdys_1",
+   "kohtaus": 5,
+   "kasis": "2:22",
+   "tapahtuma": "2.22b",
+   "kohta": "alku",
+   "teko": "koivu heiluu vielä",
+   "huomio": "Ensimmäinen juoksu ylös alkaa 142,4 ja toistuu heti noin 143,4: tässä pyrähdyksessä on kaksi lähtöä."
+  },
+  {
+   "nimi": "pyrahdys_2",
+   "kohtaus": 5,
+   "kasis": "2:25",
+   "tapahtuma": "2.25a",
+   "kohta": "alku",
+   "teko": "metsän reuna on jo kauempana",
+   "huomio": "Juoksu lähtee oktaavia alempaa 145,2."
+  },
+  {
+   "nimi": "pyrahdys_3",
+   "kohtaus": 5,
+   "kasis": "2:28",
+   "tapahtuma": "2.28a",
+   "kohta": "alku",
+   "teko": "siellä on enää tummaa metsää.",
+   "huomio": "Kolmas juoksu alkaa 148,8, nyt kahdessa oktaavissa."
+  },
+  {
+   "nimi": "pyrahdys_4_juoksee",
+   "kohtaus": 5,
+   "kasis": "2:30",
+   "tapahtuma": "2.30a",
+   "kohta": "alku",
+   "teko": "hän vain juoksee.",
+   "huomio": "Neljäs juoksu alkaa aivan sekunnin rajalla (mitattu 149,96) ja kiipeää palaamatta alas."
+  },
+  {
+   "nimi": "kallio_jarvimaa_aukeaa",
+   "kohtaus": 5,
+   "kasis": "2:32",
+   "tapahtuma": "2.32a",
+   "kohta": "alku",
+   "teko": "Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Alhaalla rannassa on mökki: nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki. Hän seisoo ja hengittää, ja isän puukko välähtää vyöllä auringossa. Täällä mikään ei saa häntä kiinni.",
+   "huomio": "Basso avautuu 152,6 ja täysi sointi on paikalla noin 152,8-153,0."
+  },
+  {
+   "nimi": "katsoo_taakseen",
+   "kohtaus": 5,
+   "kasis": "2:41",
+   "tapahtuma": "2.41a",
+   "kohta": "alku",
+   "teko": "Laulu himmenee, ja hän katsoo taakseen. Hirveä ei näy, vain metsää, ja kaukana sen takana kodin katto. Hän pääsi karkuun!",
+   "huomio": "2:41 alkaa pitkä E4, jonka alku vielä hieman paisuu. Varsinainen himmeneminen kuuluu sävelen aikana, selvimmin noin 162,8 (2.42a)."
+  },
+  {
+   "nimi": "alkaa_naurattaa",
+   "kohtaus": 5,
+   "kasis": "2:43",
+   "tapahtuma": "2.43a",
+   "kohta": "alku",
+   "teko": "häntä alkaa naurattaa. Edessä on pitkä kultainen heinärinne alas rantaan, ja",
+   "huomio": "Selvä aluke 163,73: hankaus purkautuu Cis-duurin valoon."
+  },
+  {
+   "nimi": "lahtee_makea_alas",
+   "kohtaus": 5,
+   "kasis": "2:46",
+   "tapahtuma": "2.46a",
+   "kohta": "alku",
+   "teko": "hän lähtee juoksemaan sitä alas kädet levällään kuin lentokone, ihan vain siksi, että se on ihanaa.",
+   "huomio": "Sama ele uudestaan ja vahvempana, selvä aluke 166,37."
+  },
+  {
+   "nimi": "kaatuu_puukko_lentaa",
+   "kohtaus": 5,
+   "kasis": "2:49",
+   "tapahtuma": "2.49a",
+   "kohta": "alku",
+   "teko": "Kovin kohta. Kaukaa näkyy iso kultainen rinne ja pieni poika, joka tulee sitä alas aivan liian lujaa. Hän ei pysty enää pysähtymään. Jalat pettävät, ja hän katoaa pitkään heinään. Samalla jokin välähtää ilmassa: puukko lentää tupesta.",
+   "huomio": "Kohtauksen kovin huippu (-23,3 dB) ja jyrkin nousu. Sen huippu on noin 169,45, puoli sekuntia alukkeen (169,02) jälkeen. Orkesterin avaus 2:34 on lähes yhtä kova (-23,7 dB), mutta siellä ei ole tällaista iskua."
+  },
+  {
+   "nimi": "makaa_duuri",
+   "kohtaus": 5,
+   "kasis": "2:52",
+   "tapahtuma": "2.52b",
+   "kohta": "alku",
+   "teko": "Musiikki kirkastuu duuriksi. Hän makaa selällään ja hengittää. Mitään ei mennyt poikki, ja häntä naurattaa. Hän nousee istumaan.",
+   "huomio": "E vaihtuu Eis:ksi 172,9, aivan sekunnin lopussa."
+  },
+  {
+   "nimi": "tuppi_tyhja",
+   "kohtaus": 5,
+   "kasis": "2:56",
+   "tapahtuma": "2.56a",
+   "kohta": "alku",
+   "teko": "orkesteri sammuu. Hän katsoo vyötään, ja nauru loppuu. Tuppi on tyhjä.",
+   "huomio": "Orkesteri ohenee vähitellen noin 174,9 alkaen, ja 176,0 sammuminen on selvä. Se on häipyminen, ei katkaisu."
+  },
+  {
+   "nimi": "puukko_poissa",
+   "kohtaus": 6,
+   "kasis": "2:57",
+   "tapahtuma": "2.57b",
+   "kohta": "alku",
+   "teko": "Isän puukko on poissa. Se on ainoa asia, jonka hän on isältään saanut.",
+   "huomio": "Käyrätorvien uusi sointi astuu esiin 177,4-177,5 kaiun läpi."
+  },
+  {
+   "nimi": "nousee_katsoo_ymparilleen",
+   "kohtaus": 6,
+   "kasis": "3:05",
+   "tapahtuma": "3.05a",
+   "kohta": "alku",
+   "teko": "hän nousee ja katsoo ympärilleen.",
+   "huomio": "Viulujen G4 nykäisee noin 185,95 ja putoaa Fis:lle: hiljaisen kohdan selvin aluke."
+  },
+  {
+   "nimi": "yksi_sointu_iso_rinne",
+   "kohtaus": 6,
+   "kasis": "3:19",
+   "tapahtuma": "3.19a",
+   "kohta": "alku",
+   "teko": "yksi sointu jää soimaan yksin: iso rinne, täynnä samanlaista heinää, yksi iso kivi ja pieni poika. Mistä sitä voi edes alkaa etsiä?",
+   "huomio": "Sointu palaa 199,3 ja seisoo yksin noin 202,5:een."
+  },
+  {
+   "nimi": "kulkee_heinan_lapi",
+   "kohtaus": 6,
+   "kasis": "3:27",
+   "tapahtuma": "3.27a",
+   "kohta": "alku",
+   "teko": "Hän kulkee heinän läpi katse maassa. Ei mitään.",
+   "huomio": "Lause alkaa Cis:ltä 207,2. Sävelmä itse alkaa jo 3:23 (3.23b), ja 3:27 on sen toinen puolikas."
+  },
+  {
+   "nimi": "aloittaa_alusta",
+   "kohtaus": 6,
+   "kasis": "3:30",
+   "tapahtuma": "3.30a",
+   "kohta": "alku",
+   "teko": "hän kääntyy ja aloittaa alusta.",
+   "huomio": "Samat askeleet Cis-D-E alkavat uudestaan 210,8."
+  },
+  {
+   "nimi": "kolmas_yritys",
+   "kohtaus": 6,
+   "kasis": "3:36",
+   "tapahtuma": "3.36a",
+   "kohta": "alku",
+   "teko": "kolmannen kerran.",
+   "huomio": "Kolmas alku pitää paikkansa, mutta musiikki ei nopeudu tässä: lause alkaa pitkällä Cis:llä. Sävelmä tiivistyy vasta 3:42, joten nopeampi liike sopisi paremmin sinne."
+  },
+  {
+   "nimi": "juoksee_ympari_rinnetta",
+   "kohtaus": 6,
+   "kasis": "3:42",
+   "tapahtuma": "3.42a",
+   "kohta": "alku",
+   "teko": "melodia tiivistyy, ja hän juoksee ympäri rinnettä, ja heinä kaatuu hänen jaloissaan joka suuntaan.",
+   "huomio": "Lause tiivistyy ja jouset täyttävät soinnin. Huippu on G:n ja Fis:n kohdalla noin 223,7."
+  },
+  {
+   "nimi": "melodia_katkeaa_pysahtyy",
+   "kohtaus": 6,
+   "kasis": "3:46",
+   "tapahtuma": "3.46a",
+   "kohta": "alku",
+   "teko": "melodia katkeaa kesken, ja hän pysähtyy. Koko rinne on tallattu, eikä puukkoa ole.",
+   "huomio": "Viides yritys alkaa 225,0, hiipuu 226,2 alkaen ja jää viimeiseen E:hen 226,7. Pysähdys kuuluu tähän säveleeseen."
+  },
+  {
+   "nimi": "istuu_kivelle",
+   "kohtaus": 6,
+   "kasis": "3:47",
+   "tapahtuma": "3.47a",
+   "kohta": "alku",
+   "teko": "Hän istuu kivelle keskelle tallattua heinää, pää painuksissa. Aurinko laskee, ja rannan kuusten varjo nousee rinnettä ylös hänen ylitseen. Kohta on niin hämärää, ettei mitään enää näe.",
+   "huomio": "Basso laskee Fis:ltä E:lle 227,4."
+  },
+  {
+   "nimi": "valahdys_1",
+   "kohtaus": 6,
+   "kasis": "3:59",
+   "tapahtuma": "3.59b",
+   "kohta": "alku",
+   "teko": "Yksi auringonsäde pääsee kahden kuusen välistä ja osuu heinään, ja siellä välähtää jotain. Hän nostaa päänsä.",
+   "huomio": "Puhallinsointu alkaa 239,89 ja nousee hiljaisuudesta noin 12 dB. Hetki on aivan sekunnin lopussa."
+  },
+  {
+   "nimi": "valo_katoaa",
+   "kohtaus": 6,
+   "kasis": "4:04",
+   "tapahtuma": "4.04a",
+   "kohta": "alku",
+   "teko": "aurinko siirtyy rungon taakse, ja se on poissa.",
+   "huomio": "Sointu irtoaa noin 244,6, ja tyhjää on 245,0 alkaen."
+  },
+  {
+   "nimi": "valahdys_2",
+   "kohtaus": 6,
+   "kasis": "4:06",
+   "tapahtuma": "4.06a",
+   "kohta": "alku",
+   "teko": "se välähtää uudestaan, heikommin. Hän nousee ja kävelee sitä kohti katse koko ajan samassa kohdassa.",
+   "huomio": "Sama ele alkaa 246,04 säveltä alempaa ja noin 3 dB hiljempaa."
+  },
+  {
+   "nimi": "kumartuu_hiljaisuus",
+   "kohtaus": 6,
+   "kasis": "4:11",
+   "tapahtuma": "4.11a",
+   "kohta": "alku",
+   "teko": "hän kumartuu sen ylle. Aivan hiljaista.",
+   "huomio": "Sointu on hävinnyt noin 251,0, ja hiljaisuus kestää noin 252,0:een."
+  },
+  {
+   "nimi": "puukko_loytyi_ponnahdus",
+   "kohtaus": 7,
+   "kasis": "4:12",
+   "tapahtuma": "4.12a",
+   "kohta": "alku",
+   "teko": "Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan.",
+   "huomio": "Ponnahdus kuuluu voiman hyppäykseen 252,2, ei ensimmäiseen haamuun 252,0. Tapahtuman aika on korjattu samalla."
+  },
+  {
+   "nimi": "klarinetti_alkaa_juoksu",
+   "kohtaus": 7,
+   "kasis": "4:14",
+   "tapahtuma": "4.14a",
+   "kohta": "alku",
+   "teko": "klarinetti alkaa tanssia, ja hän juoksee rinnettä alas.",
+   "huomio": "Klarinetin ensimmäinen D5 alkaa 254,0."
+  },
+  {
+   "nimi": "tumma_sointu_tuppi",
+   "kohtaus": 7,
+   "kasis": "4:23",
+   "tapahtuma": "4.23a",
+   "kohta": "alku",
+   "teko": "Tumma sointu käväisee melodian alla. Tuppi läheltä: sen suu repesi, kun hän kaatui, ja puukko hölskyy siinä joka askeleella. Me näemme sen, hän ei.",
+   "huomio": "Es-molli 263,0, B-pohja jatkuu alla. Sama sointu käy uudestaan 265,1 (4.25a)."
+  },
+  {
+   "nimi": "rannalle_aurinkoon",
+   "kohtaus": 7,
+   "kasis": "4:27",
+   "tapahtuma": "4.27a",
+   "kohta": "alku",
+   "teko": "Hän tulee kuusten varjosta rannalle, täyteen ilta-aurinkoon.",
+   "huomio": "Basso vaihtaa B:ltä G:lle ja G-duuri syttyy 267,5. Selvin värinvaihto koko kohtauksessa."
+  },
+  {
+   "nimi": "tanssi_uudestaan_vedenraja",
+   "kohtaus": 7,
+   "kasis": "4:36",
+   "tapahtuma": "4.36a",
+   "kohta": "alku",
+   "teko": "klarinetin tanssi alkaa uudestaan, ja hän juoksee rantaa pitkin aivan veden rajassa.",
+   "huomio": "Klarinetin sävelmä palaa 276,3, ja basso liukuu samalla takaisin B:lle."
+  },
+  {
+   "nimi": "torvet_ukkospilvi",
+   "kohtaus": 7,
+   "kasis": "4:43",
+   "tapahtuma": "4.43a",
+   "kohta": "alku",
+   "teko": "Torvet soittavat saman tumman soinnun. Puukko on noussut tupesta jo puoliväliin, ja hänen takanaan kohoaa tummansininen ukkospilvi.",
+   "huomio": "Sama es-molli kuin 4:23, nyt pitkinä ääninä Es4 ja Ges4. Sointi sopii käyrätorviin, mutta koneen soitinarvio ei vahvista niitä."
+  },
+  {
+   "nimi": "sarkalle_juoksu",
+   "kohtaus": 7,
+   "kasis": "4:45",
+   "tapahtuma": "4.45a",
+   "kohta": "alku",
+   "teko": "hän juoksee matalaa hiekkasärkkää ulos järvelle, vettä nilkoissa, niin että pisarat lentävät. Hän menee kauemmas kuin on koskaan mennyt.",
+   "huomio": "Tasainen terävä syke alkaa 285,4, lyönti noin 0,19 s:n välein: pisarat voi ajoittaa siihen."
+  },
+  {
+   "nimi": "hyppy_yksi",
+   "kohtaus": 7,
+   "kasis": "4:57",
+   "tapahtuma": "4.57a",
+   "kohta": "alku",
+   "teko": "Kolme isoa hyppyä suoraan juoksusta, kädet levällään. Joka hypyllä puukko nousee vähän.",
+   "huomio": "Hypyt: 1) 297,5, 2) 298,07 (uusi tapahtuma 721), 3) 299,0 (4.59a). Voima on huipussaan 297,8, 298,2 ja 299,1. Kahden ensimmäisen väli on vain 0,6 s, joten niiden pitää olla nopeita loikkia."
+  },
+  {
+   "nimi": "hyppy_korkein",
+   "kohtaus": 7,
+   "kasis": "4:59",
+   "tapahtuma": "4.59a",
+   "kohta": "alku",
+   "teko": "viimeinen ja korkein hyppy, ja",
+   "huomio": "Kohtauksen kovin kohta: F6 alkaa 299,0, voima huipussaan noin 299,1."
+  },
+  {
+   "nimi": "puukko_ilmassa",
+   "kohtaus": 7,
+   "kasis": "5:00",
+   "tapahtuma": "5.00b",
+   "kohta": "alku",
+   "teko": "puukko on ilmassa hänen vieressään. Se putoaa särkän reunan yli syvään veteen.",
+   "huomio": "Toinen pitkä F6 alkaa tasan 300,0. Se oli vain mainittu tapahtuman 4.59a sisällä, joten lisäsin sen omaksi tapahtumaksi. Putoaminen veteen osuu riemun sulamiseen 300,5 alkaen (5.00a)."
+  },
+  {
+   "nimi": "basso_haviaa_tyhja_tuppi",
+   "kohtaus": 7,
+   "kasis": "5:03",
+   "tapahtuma": "5.03a",
+   "kohta": "alku",
+   "teko": "Basso häviää melodian alta. Hän katsoo vyötään ja näkee revenneen tupen. Vesi on kirkasta, ja puukko näkyy pohjalla.",
+   "huomio": "Basso alkaa hiipua 303,6 ja on kokonaan poissa 304,1–304,6. Katse vyölle ehtii siis juuri tyhjään kohtaan."
+  },
+  {
+   "nimi": "kahlaa_syvemmalle",
+   "kohtaus": 7,
+   "kasis": "5:12",
+   "tapahtuma": "5.12a",
+   "kohta": "alku",
+   "teko": "hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.",
+   "huomio": "Solina vaimenee ja lakkaa 312,4–313,3. Hiljainen muutos: kuulijalle selvempi on huilun D6 heti perään 313,2 (5.13a), ja siihen sopii hetki, jolloin vesi on rinnassa."
+  },
+  {
+   "nimi": "pilvi_peittaa_auringon",
+   "kohtaus": 7,
+   "kasis": "5:21",
+   "tapahtuma": "5.21a",
+   "kohta": "alku",
+   "teko": "Ukkospilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy.",
+   "huomio": "Basso putoaa Cis2:lle 321,2–321,3 liukuen, ei iskuna: valo saa hävitä vähitellen."
+  },
+  {
+   "nimi": "salama_pohja_nakyy",
+   "kohtaus": 7,
+   "kasis": "5:28",
+   "tapahtuma": "5.28a",
+   "kohta": "alku",
+   "teko": "salama: hetken pohja näkyy, ja puukko on siellä.",
+   "huomio": "Puupuhaltimet iskevät tyhjästä 328,3, noin 25 dB kerralla. Sointu jää soimaan viideksi sekunniksi."
+  },
+  {
+   "nimi": "hiljaisuus_ennen_ukkosta",
+   "kohtaus": 7,
+   "kasis": "5:33",
+   "tapahtuma": "5.33a",
+   "kohta": "alku",
+   "teko": "aivan hiljaista. Hän ei liiku, ja renkaat hänen ympärillään tyyntyvät.",
+   "huomio": "Sointu päästetään irti 333,3, ja täysin hiljaista on noin 333,7–334,8."
+  },
+  {
+   "nimi": "ukkonen_ensimmainen_sukellus",
+   "kohtaus": 8,
+   "kasis": "5:34",
+   "tapahtuma": "5.34a",
+   "kohta": "alku",
+   "teko": "Ukkonen jyrähtää, ja hän sukeltaa suoraan puukkoa kohti. Näkyvissä on vain renkaita.",
+   "huomio": "Matala jyrinä herää 334,7, varsinainen isku on 334,9. Kova isku viiden lyönnin kanssa tulee 336,0 (5.36a)."
+  },
+  {
+   "nimi": "paa_pintaan_ei_mitaan",
+   "kohtaus": 8,
+   "kasis": "5:40",
+   "tapahtuma": "5.40b",
+   "kohta": "alku",
+   "teko": "pää nousee pintaan. Ei mitään.",
+   "huomio": "Laskeva vastaus Gis–Fis–D alkaa 340,55, kun iskut loppuvat."
+  },
+  {
+   "nimi": "huuto_yksi_salama",
+   "kohtaus": 8,
+   "kasis": "5:47",
+   "tapahtuma": "5.47a",
+   "kohta": "alku",
+   "teko": "orkesteri huutaa, ja salama näyttää saman pohjan kuin äsken. Puukko häämöttää vielä, mutta sen ympärillä pöllyää muta, jonka hän potki irti.",
+   "huomio": "Isku 347,2, sen sisällä viisi lyöntiä 347,26–347,82."
+  },
+  {
+   "nimi": "huuto_kaksi_sukellus",
+   "kohtaus": 8,
+   "kasis": "5:50",
+   "tapahtuma": "5.50a",
+   "kohta": "alku",
+   "teko": "toinen huuto, ja hän sukeltaa uudestaan, kovempaa.",
+   "huomio": "Isku 350,0, viisi lyöntiä 350,04–350,62. Yhtä kova kuin edellinen, vain puoli desibeliä enemmän."
+  },
+  {
+   "nimi": "basso_lukittuu_aallokko",
+   "kohtaus": 8,
+   "kasis": "5:57",
+   "tapahtuma": "5.57b",
+   "kohta": "alku",
+   "teko": "Basso lukittuu yhteen säveleen, ja iskut kovenevat. Tuuli nostaa aallokon.",
+   "huomio": "Fis lukittuu 357,6. Iskut kovenevat siitä vähitellen 6:21:een asti (huiput noin -20 dB:stä -15 dB:iin), joten aallokon pitää kasvaa, ei alkaa isona."
+  },
+  {
+   "nimi": "salama_muta",
+   "kohtaus": 8,
+   "kasis": "6:00",
+   "tapahtuma": "6.00a",
+   "kohta": "alku",
+   "teko": "salama: muta on levinnyt, eikä pohjaa enää näy.",
+   "huomio": "Isku 360,3."
+  },
+  {
+   "nimi": "paa_pintaan_samea",
+   "kohtaus": 8,
+   "kasis": "6:03",
+   "tapahtuma": "6.03b",
+   "kohta": "alku",
+   "teko": "pää nousee sameasta vedestä.",
+   "huomio": "Pitkät laskevat äänet B–Gis–E alkavat 363,0. Sama tehtävä kuin laskevalla vastauksella 5:40, jolloin pää nousi ensimmäisen kerran. Räikeä sointu 6.03a tulee samalla hetkellä."
+  },
+  {
+   "nimi": "kolmas_sukellus",
+   "kohtaus": 8,
+   "kasis": "6:08",
+   "tapahtuma": "6.08a",
+   "kohta": "alku",
+   "teko": "kolmas sukellus, kaikkein rajuin ja pisin. Iskut jatkuvat, ja näemme pelkkää ruskeaa vettä.",
+   "huomio": "Isku 368,4 kolmen sekunnin nousun päätteeksi. Seuraavat isot iskut: 371,0, 373,6, 376,2, 378,9 (selvästi kovempi) ja 381,5."
+  },
+  {
+   "nimi": "vasket_huokaus_pintaan",
+   "kohtaus": 8,
+   "kasis": "6:24",
+   "tapahtuma": "6.24a",
+   "kohta": "alku",
+   "teko": "Vasket huokaavat, ja hän nousee pintaan. Hän ei jaksa enää sukeltaa.",
+   "huomio": "E alkaa 384,2 ja laskee Dis:lle 385,1: laskussa hän antaa periksi."
+  },
+  {
+   "nimi": "aalto_kasvoihin_1",
+   "kohtaus": 8,
+   "kasis": "6:26",
+   "tapahtuma": "6.26a",
+   "kohta": "alku",
+   "teko": "",
+   "huomio": "Isku 386,8. Kolmesta aallosta hiljaisin, huippu noin -15,6 dB."
+  },
+  {
+   "nimi": "aalto_kasvoihin_2",
+   "kohtaus": 8,
+   "kasis": "6:29",
+   "tapahtuma": "6.29a",
+   "kohta": "alku",
+   "teko": "ja",
+   "huomio": "Isku 389,6, huippu noin -14,5 dB. Terävä, koska juuri ennen voima notkahtaa."
+  },
+  {
+   "nimi": "aalto_kasvoihin_3",
+   "kohtaus": 8,
+   "kasis": "6:32",
+   "tapahtuma": "6.32a",
+   "kohta": "alku",
+   "teko": "isku, ja joka iskulla aalto lyö häntä kasvoihin, aina vähän isompi.",
+   "huomio": "Isku 392,3, huippu noin -14,2 dB. Käsiksen \"aina vähän isompi\" pitää paikkansa, mutta ero on pieni."
+  },
+  {
+   "nimi": "nelja_pitkaa_savelta",
+   "kohtaus": 8,
+   "kasis": "6:35",
+   "tapahtuma": "6.35a",
+   "kohta": "alku",
+   "teko": "neljä pitkää säveltä. Hän katsoo ympärilleen. Ranta on tyhjä.",
+   "huomio": "Sävelet A 395,1, Gis 396,0, E 396,8 ja Fis 397,8: neljä katsetta voi osua niihin."
+  },
+  {
+   "nimi": "viulut_kiipeavat_aalto_nousee",
+   "kohtaus": 8,
+   "kasis": "6:39",
+   "tapahtuma": "6.39a",
+   "kohta": "alku",
+   "teko": "Viulut kiipeävät, ja hänen takanaan nousee iso aalto.",
+   "huomio": "Nousu alkaa hiljaa 399,0 ja on ylimmillään juuri ennen iskua 400,5: aallolla on puolitoista sekuntia aikaa nousta."
+  },
+  {
+   "nimi": "kovin_isku_aalto_yli",
+   "kohtaus": 8,
+   "kasis": "6:40",
+   "tapahtuma": "6.40a",
+   "kohta": "alku",
+   "teko": "kovin isku, ja aalto menee hänen päänsä yli.",
+   "huomio": "Mitattu: kohtauksen kovin isku, huippu -11,9 dB. Alkaa 400,5, voima huipussaan 401,1."
+  },
+  {
+   "nimi": "aalto_yli_toinen",
+   "kohtaus": 8,
+   "kasis": "6:43",
+   "tapahtuma": "6.43a",
+   "kohta": "alku",
+   "teko": "toinen.",
+   "huomio": "Isku 403,2, vajaat 2 dB edellistä hiljaisempi. Viisi lyöntiä vasta 404,2."
+  },
+  {
+   "nimi": "viimeinen_isku_katkeaa",
+   "kohtaus": 8,
+   "kasis": "6:46",
+   "tapahtuma": "6.46a",
+   "kohta": "alku",
+   "teko": "viimeinen isku, ja kaikki katkeaa. Hän seisoo särkällä matalassa vedessä, minne aalto hänet heitti.",
+   "huomio": "Isku 406,0. Orkesteri päästää irti noin 406,5 (6.46b), ja kaiku on poissa noin 407,5. Viisi lyöntiä jää tällä kertaa tulematta."
+  },
+  {
+   "nimi": "korkea_aani_kahlaa_rantaan",
+   "kohtaus": 8,
+   "kasis": "6:47",
+   "tapahtuma": "6.47a",
+   "kohta": "alku",
+   "teko": "Yksi korkea ääni jää soimaan. Hän kahlaa rantaan pää painuksissa.",
+   "huomio": "Viulujen A5 paljastuu kaiun alta 407,0 ja kestää 414,2:een. Alkua ei kuule omana iskuna."
+  },
+  {
+   "nimi": "itkee_selin",
+   "kohtaus": 8,
+   "kasis": "6:52",
+   "tapahtuma": "6.52a",
+   "kohta": "alku",
+   "teko": "hän seisoo vesirajassa selkä meihin päin, pienenä ison järven edessä, ja itkee. Ensimmäisen kerran.",
+   "huomio": "Alempi viuluääni lähtee laskemaan askel kerrallaan 412,4. A5 päästää irti 414,2: siinä voi olla nyyhkäys tai hengenveto."
+  },
+  {
+   "nimi": "tyyni_jarvi_mokin_ikkuna",
+   "kohtaus": 8,
+   "kasis": "7:03",
+   "tapahtuma": "7.03a",
+   "kohta": "alku",
+   "teko": "Aurinko on laskenut, ja järvi on tyyntynyt. Vesi tippuu hänen tukastaan, ja märkä paita on liimautunut selkään. Hän kääntyy, ja niityn takana palaa mökin ikkuna. Siellä on joku!",
+   "huomio": "F-duuri kirkastuu 423,3. C5 liittyy 424,4 ja täydentää soinnun: ikkunan valo sopii siihen, jos kääntyminen alkaa soinnun alusta."
+  },
+  {
+   "nimi": "lahtee_valoa_kohti",
+   "kohtaus": 9,
+   "kasis": "7:20",
+   "tapahtuma": "7.20a",
+   "kohta": "alku",
+   "teko": "Hän lähtee märkänä valoa kohti.",
+   "huomio": "7:20 alkaa hiljainen värinä ja melodian lause, ei vielä huuto. Kolme huutoa ovat 444,06, 449,66 ja 455,31 eli täsmälleen hetket 7:24, 7:29 ja 7:35. Huuto on yksi kirkas Fis5 (noin -35 dB), ei koko orkesteri: sana \"orkesteri huutaa\" on käsiksessä liian iso."
+  },
+  {
+   "nimi": "huuto_1_ei_mitaan",
+   "kohtaus": 9,
+   "kasis": "7:24",
+   "tapahtuma": "7.24a",
+   "kohta": "alku",
+   "teko": "korkea, kirkas huuto. Ei mitään.",
+   "huomio": "Ensimmäinen huuto 444,06, kestää 1,1 s."
+  },
+  {
+   "nimi": "huuto_2_auton_valot_syttyvat",
+   "kohtaus": 9,
+   "kasis": "7:29",
+   "tapahtuma": "7.29a",
+   "kohta": "alku",
+   "teko": "toinen huuto: ikkuna pimenee, ja pihalla syttyy kaksi auton valoa.",
+   "huomio": "Toinen huuto 449,66. Se oli tähän asti vain mainintana tapahtumassa 7.28a, joka alkaa jo sekuntia aiemmin (448,7)."
+  },
+  {
+   "nimi": "huuto_3_valot_pyyhkaisevat",
+   "kohtaus": 9,
+   "kasis": "7:35",
+   "tapahtuma": "7.35a",
+   "kohta": "alku",
+   "teko": "kolmas ja kovin: valot pyyhkäisevät hänen ylitseen eivätkä pysähdy.",
+   "huomio": "Kolmas ja vahvin huuto 455,31. Tapahtuma 7.34a alkaa sekuntia aiemmin, joten sitä ei pidä käyttää tähän."
+  },
+  {
+   "nimi": "valot_puiden_valissa",
+   "kohtaus": 9,
+   "kasis": "7:49",
+   "tapahtuma": "7.49a",
+   "kohta": "alku",
+   "teko": "Auton valot vilkkuvat puiden välissä. Tie kiertää niityn.",
+   "huomio": "Voima putoaa sekunnissa noin 10 dB, ja pohjan juoksutus jää paljaaksi. Itse vilkkumisen tahti tulee pohjan aalloista (7.25b, noin puolen sekunnin välein); laskeva lause alkaa vasta 470,5."
+  },
+  {
+   "nimi": "paattaa_oikaista",
+   "kohtaus": 9,
+   "kasis": "8:02",
+   "tapahtuma": "8.02a",
+   "kohta": "alku",
+   "teko": "hän päättää oikaista ja ehtiä auton eteen.",
+   "huomio": "Paisutus lähtee kuopasta 482,4 ja on huipussaan 485,1. Ensimmäinen nousujuoksu 484,7 sopii juoksun alkuun."
+  },
+  {
+   "nimi": "juoksu_heinan_lapi",
+   "kohtaus": 9,
+   "kasis": "8:11",
+   "tapahtuma": "8.11b",
+   "kohta": "alku",
+   "teko": "koko orkesteri, ja hän juoksee heinän läpi niin lujaa kuin pääsee.",
+   "huomio": "Pohja on poissa 491,2-491,6, sitten täysi sointi syöksyy sisään 491,6. Voimakkain kohta tämä ei ole: iskut 8:34 ja 8:37 ovat noin 8 dB kovempia."
+  },
+  {
+   "nimi": "auto_kaantyy_mutkassa",
+   "kohtaus": 9,
+   "kasis": "8:33",
+   "tapahtuma": "8.33a",
+   "kohta": "alku",
+   "teko": "Hän on melkein tiellä. Auto kääntyy mutkassa, ja sen valot pyyhkäisevät niityn yli.",
+   "huomio": "Tämä on hengenveto ennen iskua: sointi vajoaa, ei kasva. Valon pyyhkäisyllä on 0,95 s aikaa ennen iskua 514,5."
+  },
+  {
+   "nimi": "valo_osuu_lautaan",
+   "kohtaus": 9,
+   "kasis": "8:34",
+   "tapahtuma": "8.34a",
+   "kohta": "alku",
+   "teko": "ne osuvat lautaan, ja hän pysähtyy kesken juoksun. Viidellä nopealla lyönnillä valo kulkee lautaa pitkin ja näyttää viisi tikkua rivissä.",
+   "huomio": "Valo osuu ja hän pysähtyy iskulla 514,50. Viisi tikkua tulevat omasta tapahtumastaan 8.35a, lyönnit äänestä 515,44 / 515,59 / 515,73 / 515,88 / 516,02. Viisikkotiedostossa samat lyönnit alkavat 515,583 eli noin 0,15 s myöhässä: tiedosto pitää korjata."
+  },
+  {
+   "nimi": "valo_laudan_toinen_paa",
+   "kohtaus": 9,
+   "kasis": "8:37",
+   "tapahtuma": "8.37a",
+   "kohta": "alku",
+   "teko": "vielä kovempi isku, ja",
+   "huomio": ""
+  },
+  {
+   "nimi": "toiset_viisi_tikkua",
+   "kohtaus": 9,
+   "kasis": "8:38",
+   "tapahtuma": "8.38a",
+   "kohta": "alku",
+   "teko": "toiset viisi. Joku on kerännyt ne heinästä.",
+   "huomio": "Lyönnit äänestä 518,27 / 518,43 / 518,58 / 518,74 / 518,89. Viisikkotiedosto (518,432) on noin 0,16 s myöhässä. Näitä edeltää kohtauksen kovin isku 517,29 (8.37a), jolla käsiksessä ei ole tekoa."
+  },
+  {
+   "nimi": "niitty_ylhaalta_toiset_jaljet",
+   "kohtaus": 9,
+   "kasis": "8:41",
+   "tapahtuma": "8.41a",
+   "kohta": "alku",
+   "teko": "Sama kuva ylhäältä kuin 1:27. Silloin heinässä oli vain hänen omat jälkensä. Nyt siinä on toiset, jotka tulevat mökin pihasta laudalle, kiertävät männyn ja palaavat pihaan. Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi hirveä karkuun.",
+   "huomio": "Sointu tummuu h-molliksi 521,04. Vaskien sointu itse alkaa sekuntia aiemmin, 520,08."
+  },
+  {
+   "nimi": "viimeinen_tomays_takavalot",
+   "kohtaus": 9,
+   "kasis": "8:43",
+   "tapahtuma": "8.43a",
+   "kohta": "alku",
+   "teko": "viimeinen tömäys. Hän kääntyy, ja auton punaiset takavalot katoavat metsään. Jos hän ei olisi pysähtynyt, hän olisi ehtinyt.",
+   "huomio": "Tömäys 523,75. Takavalojen katoamiselle sopii 8.44a: orkesteri putoaa pois 524,2 alkaen runsaassa sekunnissa."
+  },
+  {
+   "nimi": "kodin_ikkuna_klarinetti_alkaa",
+   "kohtaus": 10,
+   "kasis": "8:48",
+   "tapahtuma": "8.48a",
+   "kohta": "alku",
+   "teko": "Mustan metsän takana kaukana palaa yksi pieni ikkuna: koti. Klarinetti alkaa, ja hän lähtee kävelemään sitä kohti.",
+   "huomio": "Selvä aluke 528,08."
+  },
+  {
+   "nimi": "pysahtyy_ja_kaantyy_takaisin",
+   "kohtaus": 10,
+   "kasis": "8:57",
+   "tapahtuma": "8.57a",
+   "kohta": "alku",
+   "teko": "melodia vaikenee, ja sointu tummuu. Hän pysähtyy ja katsoo vyötään. Ilman isän puukkoa hän ei mene kotiin. Hän kääntyy takaisin.",
+   "huomio": "Melodia loppuu ja h-mollisointu tulee samalla hetkellä 537,8."
+  },
+  {
+   "nimi": "lamppu_syttyy",
+   "kohtaus": 10,
+   "kasis": "9:02",
+   "tapahtuma": "9.02a",
+   "kohta": "alku",
+   "teko": "Hän tulee mökin pihaan, ja lamppu syttyy hänen askeleestaan. Hän jää seisomaan. Valossa on tyhjä piha, mustat ikkunat ja auton renkaanjäljet.",
+   "huomio": "Selvä aluke 542,79: basso liukuu alas, ja samalla ylärekisteri kirkastuu (9.02b). Kirkastuminen on se, joka sytyttää lampun."
+  },
+  {
+   "nimi": "lamppu_sammuu",
+   "kohtaus": 10,
+   "kasis": "9:12",
+   "tapahtuma": "9.12a",
+   "kohta": "alku",
+   "teko": "lamppu sammuu itsestään. Nyt on aivan pimeää, ja rannassa näkyy punainen hehku.",
+   "huomio": "552,47: sointu ja basso palaavat siihen, mitä soi ennen lampun syttymistä."
+  },
+  {
+   "nimi": "nuotio_ja_joutsenet",
+   "kohtaus": 10,
+   "kasis": "9:20",
+   "tapahtuma": "9.20a",
+   "kohta": "alku",
+   "teko": "Se on mökkiläisten nuotio, ja sen vieressä on tukki, jolla he ovat istuneet. Nuotion vierestä alkaa valli kuivaa viimevuotista ruokoa, jonka kevään tulva on jättänyt ylös rannalle. Se jatkuu ruovikkoon asti. Siellä nukkuu joutsenperhe, sama kuin alussa. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu tukille lämmittelemään.",
+   "huomio": "Ei iskua: melodia on poissa ja sointi hiljenee kahdessa sekunnissa, hiljaisin kohta noin 562."
+  },
+  {
+   "nimi": "hiillos_hehkuu_kivi_nakyy",
+   "kohtaus": 10,
+   "kasis": "9:44",
+   "tapahtuma": "9.44a",
+   "kohta": "alku",
+   "teko": "Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Pohja tulee näkyviin, ja siellä kiiltää jotain, niin kuin heinässä. Hän nostaa päänsä. Se on vain kivi.",
+   "huomio": "Torven pudotus ja viisi lyöntiä 584,69 / 584,84 / 584,98 / 585,12 / noin 585,27. Hehkun kasvu kuuluu jo ennen tätä, 583,6-584,4 (9.42a), joten hiillos voi alkaa kirkastua siinä ja kivi näkyä 584,7."
+  },
+  {
+   "nimi": "hiillos_himmenee",
+   "kohtaus": 10,
+   "kasis": "9:48",
+   "tapahtuma": "9.48a",
+   "kohta": "alku",
+   "teko": "hiillos himmenee, ja kivi katoaa mustaan veteen.",
+   "huomio": "Torvi vajoaa 588,2, pohjalla 588,75. Huomaa: jo 589,62 syttyy korkea E6, ja se soi vahvana neljä sekuntia, joten pimeä hetki on vain runsaan sekunnin mittainen."
+  },
+  {
+   "nimi": "hiillos_hehkuu_uudestaan",
+   "kohtaus": 10,
+   "kasis": "9:53",
+   "tapahtuma": "9.53a",
+   "kohta": "alku",
+   "teko": "hiillos hehkuu uudestaan, ja kivi näkyy taas.",
+   "huomio": ""
+  },
+  {
+   "nimi": "katsoo_sarkalle_ja_nousee",
+   "kohtaus": 10,
+   "kasis": "9:58",
+   "tapahtuma": "9.58b",
+   "kohta": "alku",
+   "teko": "hän katsoo särkälle päin, sinne, minne puukko putosi, ja nousee.",
+   "huomio": "E6 syttyy lähes hiljaisuudesta 598,62, trilli alkaa noin 598,9."
+  },
+  {
+   "nimi": "hiillos_alkaa_hiipua",
+   "kohtaus": 10,
+   "kasis": "10:00",
+   "tapahtuma": "10.00a",
+   "kohta": "alku",
+   "teko": "Basso häviää, ja hiillos alkaa hiipua.",
+   "huomio": "Basso häviää liukuen noin 600,0-600,6, ei iskulla. Muu sointi kasvaa vielä 605:een asti trillin mukana: hiipuminen seuraa bassoa, ei kokonaisvoimaa."
+  },
+  {
+   "nimi": "viimeiset_punaiset_pisteet",
+   "kohtaus": 10,
+   "kasis": "10:06",
+   "tapahtuma": "10.06a",
+   "kohta": "alku",
+   "teko": "viulut jäävät yksin, ja jäljellä on enää muutama punainen piste. Kuivaa ruokoa on aivan hänen jalkojensa edessä.",
+   "huomio": "606,28: puupuhaltimet ovat poissa ja viulut jäävät yksin."
+  },
+  {
+   "nimi": "potku_1_pieni",
+   "kohtaus": 11,
+   "kasis": "10:17",
+   "tapahtuma": "10.17a",
+   "kohta": "alku",
+   "teko": "Hän potkaisee ruokoa hiillokselle ja katsoo heti veteen. Pohja näkyy pari metriä: pelkkää hiekkaa.",
+   "huomio": "Loitsun ensimmäinen sävel (E4) alkaa 617.09. Voima on jo Fis4:llä 617.6: siinä liekin sopii nousta."
+  },
+  {
+   "nimi": "ruoko_palanut_loppuun",
+   "kohtaus": 11,
+   "kasis": "10:33",
+   "tapahtuma": "10.33a",
+   "kohta": "alku",
+   "teko": "ruoko on palanut loppuun, ja vesi on taas musta.",
+   "huomio": "Täysi sointi putoaa sekunnissa pelkkään Fis-pohjaan. Tummeneminen kestää 633.0-634.1, ei tapahdu yhdellä iskulla."
+  },
+  {
+   "nimi": "potku_2_isompi_kasa",
+   "kohtaus": 11,
+   "kasis": "10:39",
+   "tapahtuma": "10.39a",
+   "kohta": "alku",
+   "teko": "isompi kasa. Nyt pohja näkyy särkälle asti, mutta sen takana on yhä mustaa. Emo herää valoon ja vie muut syvemmälle ruokojen sisään. Hän ei huomaa sitä, koska katsoo vain pohjaa.",
+   "huomio": "Mitattu aluke 639.77. Toistosävel G täytenä: selvästi kovempi kuin hiljainen vastaus 634.16."
+  },
+  {
+   "nimi": "potku_3_valli_kaatuu",
+   "kohtaus": 11,
+   "kasis": "10:45",
+   "tapahtuma": "10.45a",
+   "kohta": "alku",
+   "teko": "Hän potkaisee koko voimallaan, ja ruokovallin pää kaatuu tuleen.",
+   "huomio": "Aluke 645.36 (G4), perillä uudella portaalla A4:llä 645.85, ja ensimmäinen voimahuippu on 646.0. Potku lauseen alkuun, valli tuleen A:lla."
+  },
+  {
+   "nimi": "tuli_isompi_kuin_han",
+   "kohtaus": 11,
+   "kasis": "11:02",
+   "tapahtuma": "11.02a",
+   "kohta": "alku",
+   "teko": "tuli on paljon isompi kuin hän, ja koko lahti on oranssi. Hän kahlaa särkän reunalle ja katsoo alas.",
+   "huomio": "Basso siirtyy Fis:ltä H:lle, ja koko orkesteri on perillä. Se on siirtymä täyden soinnin sisällä, ei erillinen isku."
+  },
+  {
+   "nimi": "puukko_valahtaa",
+   "kohtaus": 11,
+   "kasis": "11:07",
+   "tapahtuma": "11.06a",
+   "kohta": "alku",
+   "teko": "pohjalla välähtää. Siellä se on!",
+   "huomio": ""
+  },
+  {
+   "nimi": "liekki_lahtee_vallia_pitkin",
+   "kohtaus": 11,
+   "kasis": "11:08",
+   "tapahtuma": "11.08a",
+   "kohta": "alku",
+   "teko": "Hänen selkänsä takana matala liekki lähtee kulkemaan vallia pitkin ruovikkoa kohti. Me näemme sen, hän ei.",
+   "huomio": "Syöksy alkaa 668.05 ja kestää alle sekunnin; huippu 668.21. Liekin lähtö juoksun alkuun."
+  },
+  {
+   "nimi": "kasa_romahtaa",
+   "kohtaus": 11,
+   "kasis": "11:12",
+   "tapahtuma": "11.12a",
+   "kohta": "alku",
+   "teko": "kasa romahtaa.",
+   "huomio": "Viimeinen isku 672.55 ennen katkosta. Romahdus ehtii sammua 673.1-674.8 kaiun mukana."
+  },
+  {
+   "nimi": "vesi_musta_hiljaa",
+   "kohtaus": 11,
+   "kasis": "11:14",
+   "tapahtuma": "11.14a",
+   "kohta": "alku",
+   "teko": "vesi on musta, on aivan hiljaista, ja puukko katoaa näkyvistä.",
+   "huomio": "Kaiku on kuollut 674.8. Täyttä hiljaisuutta 1,2 s, paluu 676.0."
+  },
+  {
+   "nimi": "valo_palaa_vaarasta_suunnasta",
+   "kohtaus": 11,
+   "kasis": "11:16",
+   "tapahtuma": "11.16a",
+   "kohta": "alku",
+   "teko": "Valo palaa, ja puukko välähtää taas, aivan hänen edessään. Yksi sukellus riittäisi. Mutta valo tulee väärästä suunnasta. Hän kääntyy: ruovikko palaa, sieltä, minne joutsenet menivät.",
+   "huomio": "Terävä isku tyhjästä tasan 676.00. Loitsun jatko 676.6 sopii kääntymisen alkuun."
+  },
+  {
+   "nimi": "jattaa_puukon_ja_juoksee",
+   "kohtaus": 11,
+   "kasis": "11:20",
+   "tapahtuma": "11.20b",
+   "kohta": "alku",
+   "teko": "hän jättää puukon ja juoksee.",
+   "huomio": "Ensimmäinen korkea trilli syttyy 680.37."
+  },
+  {
+   "nimi": "tuli_etenee_portaittain",
+   "kohtaus": 11,
+   "kasis": "11:22",
+   "tapahtuma": "11.22a",
+   "kohta": "alku",
+   "teko": "Basso laskee porras kerrallaan, ja joka portaalla tuli ottaa uuden kaistaleen. Ruokojen välissä näkyy valkoista.",
+   "huomio": "Ensimmäinen porras H-G. Seuraavat portaat: E 685.6 (11.25a), D noin 688.95 (11.28a) ja C 695.5 (11.35a). Tulen kaistaleet näihin neljään; kolmannen ja neljännen välissä on yli kuusi sekuntia."
+  },
+  {
+   "nimi": "huitoo_joutsenia_pois",
+   "kohtaus": 11,
+   "kasis": "11:30",
+   "tapahtuma": "11.30b",
+   "kohta": "alku",
+   "teko": "hän huitoo koko voimallaan, että ne lähtisivät.",
+   "huomio": "Viimeinen trilli sammuu ja sointi ohenee: se on joutsenten vetäytyminen, ei huitominen. Voimakkaan eleen luonteva hetki on viimeinen huippu 690.74 (11.30b) tai Fis4:n nousu 693.3-694.1 (11.33a)."
+  },
+  {
+   "nimi": "joutsenet_vetaytyvat",
+   "kohtaus": 11,
+   "kasis": "11:32",
+   "tapahtuma": "11.32a",
+   "kohta": "alku",
+   "teko": "ne pelkäävät häntä ja vetäytyvät syvemmälle.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kuumuus_pysayttaa",
+   "kohtaus": 11,
+   "kasis": "11:36",
+   "tapahtuma": "11.36a",
+   "kohta": "alku",
+   "teko": "hän ei pääse kuumuudelta lähemmäs.",
+   "huomio": "Sointu C-Fis jää seisomaan paikalleen eikä purkaudu. Asettuu vähitellen 695.9-696.2, ei iskua."
+  },
+  {
+   "nimi": "viimeinen_tupsu_jaljella",
+   "kohtaus": 11,
+   "kasis": "11:40",
+   "tapahtuma": "11.40a",
+   "kohta": "alku",
+   "teko": "jäljellä on enää yksi tupsu, ja siellä näkyy vielä valkoista.",
+   "huomio": "Melodiasta on jäljellä yksi sävel, Fis4. Alku on pehmeä."
+  },
+  {
+   "nimi": "isku_1_tupsu_leimahtaa",
+   "kohtaus": 12,
+   "kasis": "11:42",
+   "tapahtuma": "11.42b",
+   "kohta": "alku",
+   "teko": "Isku. Viimeinen tupsu leimahtaa.",
+   "huomio": "Isku tarkasti 702.86. Koko osan kovin kohta. Viisi lyöntiä 704.42-705.2 (11.44a) jäävät käsiksessä ilman tekoa, vaikka jokainen salissa kuulee ne."
+  },
+  {
+   "nimi": "viisi_kortta_kaatuu",
+   "kohtaus": 12,
+   "kasis": "11:44",
+   "tapahtuma": "11.44a",
+   "kohta": "alku",
+   "teko": "viisi raskasta lyöntiä, ja viisi palavaa kortta kaatuu veteen.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kaksi_joutsenta_savusta",
+   "kohtaus": 12,
+   "kasis": "11:48",
+   "tapahtuma": "11.48a",
+   "kohta": "alku",
+   "teko": "savusta ui kaksi valkoista lintua. Niiden perässä on tyhjää vettä.",
+   "huomio": "Puupuhaltimien hiljainen sointu alkaa 708.36 ja soi 712.0 asti."
+  },
+  {
+   "nimi": "isku_2_auton_valot",
+   "kohtaus": 12,
+   "kasis": "11:52",
+   "tapahtuma": "11.52b",
+   "kohta": "alku",
+   "teko": "Auton valot osuvat savuun. Iso tuli on näkynyt kauas, ja joku kääntyi takaisin, juuri niin kuin hän koko illan halusi. Hänen kätensä alkaa nousta. Sitten hän katsoo palaneita ruokoja, ja käsi putoaa.",
+   "huomio": "Isku tarkasti 712.68: valot siihen. Käsi saa nousta pitkän soinnun ja viiden lyönnin aikana (714.26-715.1, 11.54a) ja pudota kaiun mukana 715.3 alkaen (11.55a)."
+  },
+  {
+   "nimi": "kahlaa_pimeaan",
+   "kohtaus": 12,
+   "kasis": "11:58",
+   "tapahtuma": "11.58a",
+   "kohta": "alku",
+   "teko": "hän kahlaa hiljaa valosta pimeään.",
+   "huomio": "Hiljainen sointu palaa 718.36 ja hiipuu 722.1 alkaen. Sitä ennen 1,4 s hiljaisuutta."
+  },
+  {
+   "nimi": "mannyn_takana",
+   "kohtaus": 13,
+   "kasis": "12:03",
+   "tapahtuma": "12.03a",
+   "kohta": "alku",
+   "teko": "Hän on männyn takana, samassa paikassa kuin piilosilla. Paita on nyt musta noesta.",
+   "huomio": "Matala Fis ja H nousevat tyhjästä 723.4, ja viulujen pitkä ääni tulee perään 723.65 (12.03b). Kehto palaa, joten sama paikka kuin piilosilla on perusteltu."
+  },
+  {
+   "nimi": "valo_niityn_yli",
+   "kohtaus": 13,
+   "kasis": "12:10",
+   "tapahtuma": "12.10a",
+   "kohta": "alku",
+   "teko": "taskulampun valo kulkee niityn yli puolelta toiselle.",
+   "huomio": "Laskeva vastaus on noin neljän sekunnin kaari: Gis4 730.2, pudotus D4:lle 731.2, voimakkaimmillaan 733.0. Valon pyyhkäisy voi seurata sitä."
+  },
+  {
+   "nimi": "valo_osuu_lautaan_k13",
+   "kohtaus": 13,
+   "kasis": "12:16",
+   "tapahtuma": "12.16a",
+   "kohta": "alku",
+   "teko": "se osuu lautaan ja pysähtyy: kymmenen tikkua on yhä rivissä.",
+   "huomio": "Kehdon pitkä ääni G4 alkaa ja jää soimaan: pysähdys sopii."
+  },
+  {
+   "nimi": "valo_kohti_mantya",
+   "kohtaus": 13,
+   "kasis": "12:22",
+   "tapahtuma": "12.22b",
+   "kohta": "alku",
+   "teko": "valo lähtee laudalta mäntyä kohti, samaa reittiä kuin illan jäljet. Joku etsii häntä oikeasti.",
+   "huomio": "Laskeva vastaus toisen kerran, alla bassojen ryöppy (12.22a)."
+  },
+  {
+   "nimi": "valo_mantyyn",
+   "kohtaus": 13,
+   "kasis": "12:29",
+   "tapahtuma": "12.29a",
+   "kohta": "alku",
+   "teko": "Valo nousee mäntyyn. Kaarna hehkuu, ja valo tulee rungon molemmin puolin hänen ohitseen. Tarvittaisiin yksi askel. Hän ei ota sitä.",
+   "huomio": "H4 puhkeaa 749.3. Kohtauksen kovin kohta on 749.5–752.8; laulu hypähtää H4:lle uudestaan 752.1."
+  },
+  {
+   "nimi": "valo_kaantyy_pois",
+   "kohtaus": 13,
+   "kasis": "12:47",
+   "tapahtuma": "12.47b",
+   "kohta": "alku",
+   "teko": "valo kääntyy pois.",
+   "huomio": "Viimeinen laskeva vastaus. Se vahvistuu aluksi, joten kääntyminen on liike eikä sammuminen."
+  },
+  {
+   "nimi": "yksi_askel",
+   "kohtaus": 13,
+   "kasis": "12:50",
+   "tapahtuma": "12.50b",
+   "kohta": "alku",
+   "teko": "Nyt hän ottaa sen askeleen, mutta vain yhden. Puoliksi puun takana hän katsoo valon perään.",
+   "huomio": "Lause jatkuu, vaikka sen piti loppua: E4 alkaa 770.9 heti bassosyöksyn jälkeen."
+  },
+  {
+   "nimi": "auton_valot_mantyyn",
+   "kohtaus": 13,
+   "kasis": "12:59",
+   "tapahtuma": "12.59a",
+   "kohta": "alku",
+   "teko": "auto kääntyy, ja valot pyyhkäisevät mäntyyn. Hän on jo puun takana.",
+   "huomio": "Soinnun paluu on pehmeä, ei isku: se kasvaa noin puoli sekuntia. Valon pitää tulla yhtä pehmeästi."
+  },
+  {
+   "nimi": "pimeaa",
+   "kohtaus": 13,
+   "kasis": "13:03",
+   "tapahtuma": "13.02a",
+   "kohta": "loppu",
+   "teko": "on pimeää.",
+   "huomio": "Sointu haihtuu 782.3–783.3, ja hiljaisin kohta on 783.3. Valo himmenee soinnun mukana ja on poissa 13:03."
+  },
+  {
+   "nimi": "aamu_ranta",
+   "kohtaus": 14,
+   "kasis": "13:04",
+   "tapahtuma": "13.04a",
+   "kohta": "alku",
+   "teko": "Sama ranta ja sama kuva kuin alussa. Hän seisoo nokisena särkän reunalla, siinä, mistä hän yöllä juoksi. Hän ei katso veteen vaan palaneisiin ruokoihin. Kaukana ui kaksi joutsenta.",
+   "huomio": "Kiertävä sävelmä alkaa Cis4:stä kvintteineen."
+  },
+  {
+   "nimi": "poikanen_esiin",
+   "kohtaus": 14,
+   "kasis": "13:09",
+   "tapahtuma": "13.08a",
+   "kohta": 0.55,
+   "teko": "mustien korsien välistä tulee harmaa poikanen. Se on elossa.",
+   "huomio": "Tapahtuma alkaa E4:stä 788.6; hypähdys ylös G4:lle on 789.15 eli 13:09, ja huokaus Fis4:lle tulee noin 789.7."
+  },
+  {
+   "nimi": "poikanen_ui_eteen",
+   "kohtaus": 14,
+   "kasis": "13:20",
+   "tapahtuma": "13.20a",
+   "kohta": "alku",
+   "teko": "Se ui muiden perään, ja hän seisoo sen tiellä. Se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan.",
+   "huomio": "Säe nousee Cis4 800.2, E4 801.3, G4 801.9 ja huokaa Fis4:lle 802.5. Poikasen pysähdys sopii tuohon huokaukseen."
+  },
+  {
+   "nimi": "musiikki_paisuu",
+   "kohtaus": 14,
+   "kasis": "13:23",
+   "tapahtuma": "13.23a",
+   "kohta": "alku",
+   "teko": "musiikki paisuu, ja",
+   "huomio": "Cis–Gis paisuu 803.3–804.3."
+  },
+  {
+   "nimi": "kasi_nousee",
+   "kohtaus": 14,
+   "kasis": "13:24",
+   "tapahtuma": "13.24a",
+   "kohta": "alku",
+   "teko": "hänen kätensä alkaa nousta niin kuin alussa.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kasi_pysahtyy",
+   "kohtaus": 14,
+   "kasis": "13:26",
+   "tapahtuma": "13.26a",
+   "kohta": "alku",
+   "teko": "melodia putoaa takaisin alas, ja käsi pysähtyy. Hän katsoo sitä: se on musta noesta. Hän laskee sen ja ottaa kaksi askelta taaksepäin.",
+   "huomio": ""
+  },
+  {
+   "nimi": "loppusointu_1",
+   "kohtaus": 14,
+   "kasis": "13:30",
+   "tapahtuma": "13.30a",
+   "kohta": "alku",
+   "teko": "Ensimmäinen loppusointu. Tie on auki, ja poikanen ui hänen ohitseen muiden luo.",
+   "huomio": "Sointu hiipii esiin ilman aluketta; täyteen se tulee vasta noin 812.9."
+  },
+  {
+   "nimi": "loppusointu_2_katse_alas",
+   "kohtaus": 14,
+   "kasis": "13:36",
+   "tapahtuma": "13.36a",
+   "kohta": "alku",
+   "teko": "toinen sointu, ja hän katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan.",
+   "huomio": ""
+  },
+  {
+   "nimi": "loppusointu_3_sukellus",
+   "kohtaus": 14,
+   "kasis": "13:42",
+   "tapahtuma": "13.42a",
+   "kohta": "alku",
+   "teko": "kolmas sointu. Hän painuu veteen yhden kerran, aivan hiljaa. Näkyvissä on vain renkaita, ja nekin tyyntyvät.",
+   "huomio": "Sointu soi 822.8–825.8, ja seuraava alkaa jo 826.2: sukellukseen on noin kolme ja puoli sekuntia."
+  },
+  {
+   "nimi": "loppusointu_4_nousee",
+   "kohtaus": 14,
+   "kasis": "13:46",
+   "tapahtuma": "13.46a",
+   "kohta": "alku",
+   "teko": "Neljäs sointu, ja hän nousee hitaasti pystyyn. Puukko on tupessa, ja siitä tippuu vettä.",
+   "huomio": "Huippu vasta 827.7–828.2: hidas nousu pystyyn sopii."
+  },
+  {
+   "nimi": "loppusointu_5_aurinko",
+   "kohtaus": 14,
+   "kasis": "13:50",
+   "tapahtuma": "13.50a",
+   "kohta": "alku",
+   "teko": "Viimeinen sointu syttyy alhaalta ylös, ja aurinko nousee metsän takaa. Järvellä on kolme lintua, ja yksi poika kävelee rantaa pitkin kotiin päin. Hän ei juokse.",
+   "huomio": "Alhaalta ylös pitää paikkansa: H1, H2 ja Fis3 kuuluvat ensin (830.2–830.8), H4 on kirkkaimmillaan vasta 831.6–831.9."
+  }
+ ]
+}

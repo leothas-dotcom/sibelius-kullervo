@@ -1216,7 +1216,7 @@
   {
    "kohtaus": 9,
    "alku_s": 497.4,
-   "loppu_s": 501.7,
+   "loppu_s": 503.05,
    "aihe": "Hän juoksee niin lujaa kuin pääsee.",
    "mita_nakyy": "Edestä: hän tulee suoraan meitä kohti, tukka märkänä otsalla, suu auki. Heinä lyö vyötärölle. Hän katsoo kameran ohi vasemmalle, missä auto on.",
    "kuvakoko": "puolikuva",
@@ -1227,7 +1227,7 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 501.7,
+   "alku_s": 503.05,
    "loppu_s": 506,
    "aihe": "Auto on melkein metsän reunassa.",
    "mita_nakyy": "Valokeilat runkojen välissä läheltä. Ne pyörivät usvassa kuin pinnat pyörässä ja leikkaavat heinikon. Viidellä lyönnillä viisi runkoa vilahtaa valon editse. Lopussa valo tulee ulos metsästä niitylle.",
@@ -1359,7 +1359,7 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 527,
+   "alku_s": 528.08,
    "loppu_s": 529.68,
    "aihe": "Koti on olemassa, mutta hyvin kaukana.",
    "mita_nakyy": "Musta metsän reuna ja kapea aukko, ja sen päässä yksi pieni keltainen ikkuna. Punaiset takavalot ovat poissa. Häntä ei näy.",
@@ -1839,7 +1839,7 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 702,
+   "alku_s": 702.8,
    "loppu_s": 705.4,
    "aihe": "Viimeinen ruokotupsu leimahtaa, ja siellä oli vielä valkoista.",
    "mita_nakyy": "Vedestä nouseva yksinäinen ruokotupsu, ympärillä jo hiiltyneitä korsia. Tupsun sisällä häämöttää vähän valkoista. 702,0-702,8 kuva on melkein paikallaan ja liekit matalalla. Iskulla 702,8 koko tupsu leimahtaa, ja valkoinen katoaa valoon. Viidellä lyönnillä (704,4 alkaen, 0,19 s välein) kaatuu viisi palavaa kortta, yksi lyönnillä.",
@@ -2188,7 +2188,7 @@
   {
    "kohtaus": 14,
    "alku_s": 810,
-   "loppu_s": 816.5,
+   "loppu_s": 816.4,
    "aihe": "Poikanen ui hänen ohitseen muiden luo.",
    "mita_nakyy": "Tie on auki. Poikanen ui aivan hänen editseen särkän reunaa pitkin aukkoon, jossa kaksi joutsenta odottaa. Kamera lähtee poikasen mukaan, ja hän jää kuvan vasempaan reunaan ja siitä pois noin 814. Lopussa on kolme lintua yhdessä.",
    "kuvakoko": "yleiskuva",
@@ -2199,7 +2199,7 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 816.5,
+   "alku_s": 816.4,
    "loppu_s": 821.9,
    "aihe": "Puukko on ollut siinä koko ajan.",
    "mita_nakyy": "Hänen olkapäänsä takaa. Pää painuu, ja kamera jatkaa hänen katseensa suuntaan hänen ohitseen veden ylle. Kirkkaan veden pohjassa, mudan päällä, lepää isän puukko. Hän on poissa kuvasta noin 818,8. Aivan lopussa kuvan reunasta tulee yksi matala rengas: hän on astunut veteen.",
@@ -2212,7 +2212,7 @@
   {
    "kohtaus": 14,
    "alku_s": 821.9,
-   "loppu_s": 826.3,
+   "loppu_s": 826.2,
    "aihe": "Hän painuu veteen yhden kerran, aivan hiljaa.",
    "mita_nakyy": "Hän seisoo hartioita myöten vedessä selin meihin. Soinnulla pää laskee tasaisesti pinnan alle, ilman roisketta. Jäljelle jäävät renkaat, jotka leviävät ja tyyntyvät.",
    "kuvakoko": "kokokuva",
@@ -2223,7 +2223,7 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 826.3,
+   "alku_s": 826.2,
    "loppu_s": 830.2,
    "aihe": "Hän nousee, ja puukko on taas tupessa.",
    "mita_nakyy": "Hän on kumarassa vedessä ja nousee pystyyn. Vyö nousee pinnan yläpuolelle, ja tupessa on puukko, josta tippuu vettä. Noki on huuhtoutunut paidasta melkein pois. Hän seisoo. Kädet jäävät veteen.",
