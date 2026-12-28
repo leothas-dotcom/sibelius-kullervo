@@ -106,11 +106,17 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 ## 7. Riemu (4:12–5:34)
 
-**4:12** Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan. 4:14 klarinetti alkaa tanssia, ja hän juoksee rinteen alas rantaan. 4:27 hän tulee kuusten varjosta rannalle, täyteen ilta-aurinkoon.
+**4:12** Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan. 4:14 klarinetti alkaa tanssia, ja hän juoksee rinnettä alas.
 
-**4:43** Me näemme hänen takanaan tummansinisen ukkospilven, hän ei. 4:45 hän juoksee matalaa hiekkasärkkää ulos järvelle, vettä nilkoissa, niin että pisarat lentävät. Hän menee kauemmas kuin on koskaan mennyt. 4:57 kolme isoa hyppyä suoraan juoksusta, kädet levällään. 4:59 viimeinen ja korkein.
+**4:23** Tumma sointu käväisee melodian alla. Tuppi läheltä: sen suu repesi, kun hän kaatui, ja puukko hölskyy siinä joka askeleella. Me näemme sen, hän ei.
 
-**5:00** Hypyssä puukko lentää taas tupesta ja putoaa särkän viereen syvään veteen. 5:03 basso häviää melodian alta. Hän tietää heti, mitä kävi: hän katsoo vyötään. Vesi on kirkasta, ja puukko näkyy pohjalla. 5:12 hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.
+**4:27** Hän tulee kuusten varjosta rannalle, täyteen ilta-aurinkoon. 4:36 klarinetin tanssi alkaa uudestaan, ja hän juoksee rantaa pitkin aivan veden rajassa.
+
+**4:43** Torvet soittavat saman tumman soinnun. Puukko on noussut tupesta jo puoliväliin, ja hänen takanaan kohoaa tummansininen ukkospilvi. 4:45 hän juoksee matalaa hiekkasärkkää ulos järvelle, vettä nilkoissa, niin että pisarat lentävät. Hän menee kauemmas kuin on koskaan mennyt.
+
+**4:57** Kolme isoa hyppyä suoraan juoksusta, kädet levällään. Joka hypyllä puukko nousee vähän. 4:59 viimeinen ja korkein hyppy, ja 5:00 puukko on ilmassa hänen vieressään. Se putoaa särkän reunan yli syvään veteen.
+
+**5:03** Basso häviää melodian alta. Hän katsoo vyötään ja näkee revenneen tupen. Jos hän olisi katsonut sitä kerran, puukko olisi vielä siinä. Vesi on kirkasta, ja puukko näkyy pohjalla. 5:12 hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.
 
 **5:21** Ukkospilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy. 5:28 salama: hetken pohja näkyy, ja puukko on siellä. 5:33 aivan hiljaista. Hän ei liiku, ja renkaat hänen ympärillään tyyntyvät.
 
