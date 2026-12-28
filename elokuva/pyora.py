@@ -1,5 +1,6 @@
 """Polkupyörä: kaikki mitat ajo.py:stä. Rakenne: juuri (paikka, suunta, kallistus) -> runko, ohjaus (haarukka, etupyörä, tanko, lamppu), takapyörä, kampi, polkimet, ketju."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -10,6 +11,8 @@ import liike as M
 import paikat as Q
 from nayttamo import C
 from solmut import uusi
+
+TARKKA = os.environ.get("TARKKA") == "1"                                                    # 4K-renderöinti; muuten kaikki ennallaan
 
 
 def _aine(nimi, vari, karheus, metalli=0.0, lakka=0.0, kohouma=0.0, taaj=900):
@@ -80,6 +83,23 @@ def _laatikko(kes, puolet, R=np.eye(3), viiste=0):
     return K_ @ R.T + kes, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
 
 
+def _levy(yz, x, paks):
+    """Tasainen levy: ääriviiva (y, z) ja paksuus sivusuunnassa."""
+    n = len(yz)
+    V = np.concatenate([np.column_stack([np.full(n, x + s * paks / 2), yz]) for s in (-1, 1)])
+    return V, [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+
+
+def _lenkki(jako=.0127):
+    """4K: oikea ketjun lenkki: kaksi kahdeksikon muotoista kylkilevyä, tapit molemmissa päissä ja rulla niiden välissä. Laatikot näyttivät lähikuvassa palikoilta."""
+    r, c, a = .0042, jako / 2, np.linspace(-1.95, 1.95, 11)
+    paa = np.column_stack([r * np.sin(a), c + r * np.cos(a)])
+    yz = np.vstack([paa, [[.0029, 0]], paa[::-1] * [1, -1], [[-.0029, 0]]])
+    O = [_levy(yz, sx * .0032, .0010) for sx in (1, -1)]
+    O += [_putki([[-.0044, 0, z], [.0044, 0, z]], .0019, 10) for z in (c, -c)]
+    return _kasaa(O + [_putki([[-.0021, 0, c], [.0021, 0, c]], .0038, 14)])
+
+
 def _rengas(R, r, x=0.0, n=96, sivuja=14, litis=1.0):
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     V, F = _putki(np.stack([np.full(n, x), R * np.cos(a), R * np.sin(a)], 1), r, sivuja, True)
@@ -103,6 +123,27 @@ def _kaarilevy(R, a0, a1, lev, n=60, kaari=.012):
     return V, F
 
 
+def _kuori(P):
+    """Pisteiden kupera kuori vastapäivään: indeksit."""
+    I = sorted(range(len(P)), key=lambda i: tuple(P[i]))
+    r = []
+    for J in (I, I[::-1]):
+        q = []
+        for i in J:
+            while len(q) > 1 and np.cross(P[q[-1]] - P[q[-2]], P[i] - P[q[-1]]) <= 0:
+                q.pop()
+            q.append(i)
+        r += q[:-1]
+    return r
+
+
+def lenkin_suunta(p):
+    """Ketjun lenkkien suunnat paikoista. 4K: naapurien välinen suunta, jolloin lenkkien päät osuvat mutkassakin samaan tappiin."""
+    if TARKKA:
+        return np.vstack([p[1:2] - p[:1], p[2:] - p[:-2], p[-1:] - p[-2:-1]])
+    return np.vstack([p[1:] - p[:-1], p[-1:] - p[-2:-1]])
+
+
 class Pyora:
     def __init__(self, mitat, vari=(.30, .012, .010)):
         self.m = m = mitat
@@ -123,11 +164,19 @@ class Pyora:
         for sg in (1, -1):
             O.append(_putki(_kayra3([A.KESKIO + [sg * .020, 0, -.016], A.KESKIO + [sg * .034, .012, -.16], A.TAKA + [sg * .058, 0, .015]], 8), np.interp(np.linspace(0, 1, 17), [0, 1], [.0098, .0068])))
             O.append(_putki(_kayra3([KL + [sg * .013, 0, 0], KL * .55 + A.TAKA * .45 + [sg * .040, .02, 0], A.TAKA + [sg * .058, .010, .003]], 8), .0066))
-            O.append(_laatikko(A.TAKA + [sg * .058, .0, .004], [.0028, .017, .020]))
+            if TARKKA:                                                                      # takahaarukan pää: pyöristetty levy akselin ympärillä, ja akselissa mutteri
+                yz = np.concatenate([np.array(k_) + r_ * np.column_stack([np.cos(q_), np.sin(q_)]) for k_, r_ in (((0, 0), .0150), ((.013, .007), .0085), ((.0, .021), .0080)) for q_ in [np.linspace(0, 2 * np.pi, 40, endpoint=False)]])
+                yz = yz[_kuori(yz)]
+                v_, f_ = _levy(yz + A.TAKA[1:], A.TAKA[0] + sg * .058, .0056)
+                O.append((v_, f_))
+            else:
+                O.append(_laatikko(A.TAKA + [sg * .058, .0, .004], [.0028, .017, .020]))
         self._osa("runko", _kasaa(O), A_["maali"], self.juuri)
         # helat: muhvit, satulatolppa, keskiön laakerit
         O = [_putki([sat(.560), sat(np.linalg.norm(m.satula - A.KESKIO) - .045)], .0125), _putki([sat(.560), sat(.606)], .0172), _putki([ak(.722), ak(.734)], .0205), _putki([ak(.880), ak(.894)], .0205)]
         O += [_putki([A.TAKA + [-.072, 0, 0], A.TAKA + [.072, 0, 0]], .0055), _putki([A.KESKIO + [-.062, 0, 0], A.KESKIO + [.062, 0, 0]], .009)]
+        if TARKKA:
+            O += [_putki([A.TAKA + [sg * .0608, 0, 0], A.TAKA + [sg * x_, 0, 0]], r_, n_) for sg in (1, -1) for x_, r_, n_ in ((.0622, .0112, 24), (.0690, .0092, 6))]
         self._osa("helat", _kasaa(O), A_["kromi"], self.juuri)
         self._satula(A_)
         # --- ohjaus ---
@@ -332,6 +381,9 @@ class Pyora:
         F = []
         for k in range(self.kn * 3):
             F += [tuple(q + 8 * k for q in t) for t in _laatikko([0, 0, 0], [1, 1, 1])[1]]
+        if TARKKA:
+            U, F1 = _lenkki()
+            self.kl, F = np.asarray(U), [tuple(q + len(U) * k for q in t) for k in range(self.kn) for t in F1]
         self.ketju = self._osa("ketju", (self._ketjun_paikat(0.0), F), A_["musta"], self.juuri)
 
     def _ketjun_paikat(self, siirto, irto=0.0, maa=.012):
@@ -416,8 +468,7 @@ class Pyora:
             j = min((t_ - hetki) / dt / 8, len(X) - 1.001)
             i = int(j)
             q = X[i] * (1 - j + i) + X[i + 1] * (j - i)
-            e = np.vstack([q[1:] - q[:-1], q[-1:] - q[-2:-1]])
-            return q, e
+            return q, lenkin_suunta(q)
         self.ketju_poikki, self.ketju_X = paikat, X
         return X
 

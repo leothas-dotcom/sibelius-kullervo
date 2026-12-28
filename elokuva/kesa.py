@@ -299,6 +299,36 @@ def _lehdet(P, r, koko=(.026, .042), roikkuu=.75):
     return V.reshape(-1, 3), np.arange(n * 4).reshape(n, 4), np.repeat(r.random(n), 4)
 
 
+def _oikeat_lehdet(P, kanta, r, koko, roikkuu=.75):
+    """4K (TARKKA=1): lähioksan koivunlehdet oikean muotoisina. Sama arvonta kuin _lehdet, joten lehdet ovat samoissa paikoissa ja asennoissa, mutta niissä on suippo kärki, sahalaita ja keskisuoni, jota pitkin lehti on taittunut, ja ruoti, joka alkaa vitsasta (kanta).
+    Vinoneliö oli 4K-lähikuvassa paperinpala, joka leijui vitsan vieressä."""
+    n = len(P)
+    a, L = r.uniform(0, 6.283, n), r.uniform(*koko, n)
+    e = np.stack([np.cos(a), np.sin(a), -r.uniform(.2, 1.6, n) * roikkuu], 1)
+    e /= np.linalg.norm(e, axis=1, keepdims=True)
+    s = np.cross(e, r.normal(0, 1, (n, 3)) + [0, 0, 1.2])
+    s /= np.linalg.norm(s, axis=1, keepdims=True)
+    v, c = np.cross(s, e), P + e * L[:, None] * .25
+    v *= np.sign(v[:, 2:] + 1e-9)                                                        # yläpinta ylöspäin: puolikkaat nousevat keskisuonesta ja kärki kaartuu alas
+    u = np.linspace(0, 1, 27)
+    w = np.interp(u, (0, .03, .10, .19, .28, .38, .50, .62, .74, .85, .94, 1), (.006, .10, .27, .385, .42, .395, .315, .225, .145, .080, .030, .003))
+    ham = (np.arange(27) % 2 == 1) & (u > .10) & (u < .97)                              # sahalaidan hampaat osoittavat kärkeen päin
+    w, uh = w * np.where(ham, 1.06, .93), u + .020 * ham
+    fi, ka = r.uniform(.18, .50, n)[:, None], r.uniform(.04, .26, n)[:, None]            # taitto keskisuonta pitkin (rad), kärjen kaari
+    V = []
+    for sg, x in ((-1, uh), (0, u), (1, uh)):
+        ww = w[None] * L[:, None] * abs(sg)
+        V.append(c[:, None] + e[:, None] * (x[None] * L[:, None] * 1.1)[..., None] + s[:, None] * (sg * ww * np.cos(fi))[..., None] + v[:, None] * (ww * np.sin(fi) - ka * L[:, None] * x[None] ** 2)[..., None])
+    V = np.stack(V, 1).reshape(-1, 3)                                                    # lehti, reuna/suoni/reuna, u
+    i = np.arange(26)
+    F = np.concatenate([np.stack([i + q * 27, i + 1 + q * 27, i + 1 + (q + 1) * 27, i + (q + 1) * 27], 1) for q in (0, 1)])
+    F = (F[None] + (np.arange(n) * 81)[:, None, None]).reshape(-1, 4)
+    k = r.random(n)[:, None, None] * .80 + np.array([.0, .22, .0])[None, :, None] + np.zeros((1, 1, 27))
+    lv = .00055
+    R = np.stack([np.stack([kanta - d * lv, kanta + d * lv, c + e * .001 + d * lv, c + e * .001 - d * lv], 1) for d in (s, v)], 1).reshape(-1, 3)      # ruoti: kaksi ristikkäistä kaistaletta
+    return np.concatenate([V, R]), np.concatenate([F, np.arange(len(R)).reshape(-1, 4) + len(V)]), np.concatenate([k.ravel(), np.full(len(R), .55)])
+
+
 def m_tuohi():
     m, s, ul = uusi("Tuohi")
     P = s.n("ShaderNodeTexCoord", ulos="Object")
@@ -342,18 +372,20 @@ def riippa(kohta, mt, ml, siemen=5, n=9, pit=.75, suunta=(1, 0)):
     r, t = np.random.default_rng(siemen), np.linspace(0, 1, 12)
     e = np.array([*suunta, 0.0]) / np.hypot(*suunta)
     B = np.asarray(kohta, float) + e * (1.35 * t)[:, None] - np.array([0, 0, 1.0]) * (.34 * t ** 2)[:, None]
-    osat, L = [Q.putki("riippaoksa", B, .006 * (1.2 - t), mt, 6)], []
+    osat, L, K0 = [Q.putki("riippaoksa", B, .006 * (1.2 - t), mt, 6)], [], []
+    vitsa = N.aine("Koivun vitsa", (.052, .028, .018), .5) if H.TARKKA else mt             # vitsa on ohut ja punaruskea, vain runko on valkoinen
     for w in range(n):
         i = 1 + 10 * (w + r.random()) / n
         b, lv = np.array([np.interp(i, range(12), B[:, c]) for c in range(3)]), pit * r.uniform(.45, 1.0)
         g = np.linspace(0, 1, 9)
         T_ = b + (r.normal(0, .16, 3) * [1, 1, 0] + e * .10) * np.sqrt(g)[:, None] - np.array([0, 0, lv]) * (g ** 1.2)[:, None]
-        osat.append(Q.putki("vitsa", T_, .0013, mt, 5))
+        osat.append(Q.putki("vitsa", T_, np.linspace(.0013, .0006, 9) if H.TARKKA else .0013, vitsa, 5))
         q = np.linspace(.10, 1, int(30 * lv) + 4) + r.normal(0, .01, int(30 * lv) + 4)
-        L.append(np.stack([np.interp(q * 8, range(9), T_[:, c]) for c in range(3)], 1) + r.normal(0, .004, (len(q), 3)))
+        K0.append(np.stack([np.interp(q * 8, range(9), T_[:, c]) for c in range(3)], 1))
+        L.append(K0[-1] + r.normal(0, .004, (len(q), 3)))
     P = np.concatenate(L)
-    V, F, K_ = _lehdet(P, r, (.030, .046))
-    osat.append(Q.verkko("lehdet", V, F, ml, dict(k=K_)))
+    V, F, K_ = _oikeat_lehdet(P, np.concatenate(K0), r, (.030, .046)) if H.TARKKA else _lehdet(P, r, (.030, .046))
+    osat.append(Q.verkko("lehdet", V, F, ml, dict(k=K_), silea=H.TARKKA))
     return HM._liita(f"riippa{siemen}", osat)
 
 

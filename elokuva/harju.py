@@ -1795,6 +1795,72 @@ def y20b(o):
     o.kamera(lambda t, i: (np.array([-.25 + .20 * S_(t, o.t0, o.t1), -1.65, .50]), np.array([.0, 1.15, 0.0]), 31), None, keinu=.2)
 
 
+def _joutsen_tarkka(kaanto):
+    """4K: laulujoutsenen muoto. Venemäinen runko, sen päällä kaksi laskostettua siipeä, joiden kärjet ovat pyrstön päällä, kiilamainen pyrstö, tyvestä paksu suora kaula ja kiilapää. kaanto (rad) = pään kääntö sivulle, jotta nokka näkyy.
+    Pienessä kuvassa riitti soikea runko ja putki; 4K:ssa ne näyttivät munalta ja kepiltä. x eteen, y vasemmalle, z ylös. Palauttaa (kärjet, tahot, {tumma, kelta})."""
+    k = lambda T, n: np.column_stack([M.pchip(np.array(T[0], float), np.array(q, float), np.linspace(T[0][0], T[0][-1], n)) for q in T])
+    X = [-.50, -.46, -.40, -.32, -.20, -.05, .10, .22, .31, .375, .41]
+    W_ = [.012, .045, .085, .130, .170, .188, .182, .158, .118, .070, .016]
+    YL = [.200, .207, .216, .232, .252, .262, .254, .234, .210, .186, .165]
+    AL_ = [.185, .150, .105, .060, .020, .000, .000, .010, .035, .070, .125]
+    f = [lambda x, q=q: np.interp(x, *k([X, q], 120).T) for q in (W_, YL, AL_)]
+
+    def runko(x, a):
+        """Pinta kohdassa x, kulma a: 0 = vasen kylki, pi/2 = selkä."""
+        w, y, l = (g(x) for g in f)
+        c = l + .46 * (y - l)
+        s = np.sin(a)
+        return np.stack([x + 0 * a, w * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** .86, c + np.where(s > 0, (y - c) * np.abs(s) ** .92, (c - l) * -np.abs(s))], -1)
+    V, F, D, Y_, n0 = [], [], [], [], 0
+
+    def verkko(P, umpi, tumma=0.0, kelta=0.0):
+        """P (n, m, 3): rivit. umpi: rivin päät kiinni toisissaan."""
+        nonlocal n0
+        n, m = P.shape[:2]
+        i, j = np.meshgrid(np.arange(n - 1), np.arange(m if umpi else m - 1), indexing="ij")
+        i, j, j2 = i.ravel(), j.ravel(), (j.ravel() + 1) % m
+        F.append(np.stack([i * m + j, i * m + j2, (i + 1) * m + j2, (i + 1) * m + j], 1) + n0)
+        V.append(P.reshape(-1, 3))
+        for L_, q in ((D, tumma), (Y_, kelta)):
+            L_.append(np.repeat(np.broadcast_to(np.asarray(q, float), (n,)), m))
+        n0 += n * m
+    a = np.linspace(0, 2 * PI, 40, endpoint=False)
+    verkko(np.array([runko(np.full(40, x), a) for x in np.r_[np.linspace(-.50, .30, 44), np.linspace(.31, .41, 14)]]), True)
+    # siivet: kuori rungon päällä, alareunassa porras, kärki pyrstön päällä
+    s, t = np.meshgrid(np.linspace(0, 1, 70), np.r_[np.linspace(0, 1, 26), 1.0], indexing="ij")
+    x = .285 - .80 * s
+    ala = .30 + 1.05 * (1 - S_(s, .0, .22)) + .92 * S_(s, .52, 1.0)                                # siiven alareunan kulma kyljellä
+    ku = PI / 2 - .045 - (PI / 2 - .045 - np.minimum(ala, 1.48)) * t
+    for sg in (1, -1):
+        p = runko(np.maximum(x, -.47), ku)
+        n_ = np.stack([0 * ku, np.cos(ku), np.sin(ku)], -1)
+        sulat = .0035 * (np.floor(t * 3.999) - t * 4 + 1) * (t < 1) + .0016 * np.sin(s * 95 + t * 9)          # sulkarivit: matala porras rivin lopussa
+        d = (.013 + .024 * np.sin(PI * np.clip(t * .88 + .06, 0, 1)) * np.sin(PI * np.clip(s * .92 + .04, 0, 1)) ** .7 + sulat) * S_(s, 0, .10) * (.12 + .88 * S_(t, 0, .17))                      # siipien väliin jää loiva vako, ei mustaa rakoa
+        p = p + n_ * d[..., None]
+        u = S_(s, .80, 1.0)[..., None]                                                         # kärki kapenee pyrstön päälle
+        karki = np.stack([x, .026 + .016 * t, .222 + .012 * (1 - t)], -1)
+        p = p * (1 - u) + karki * u
+        p[:, -1] = p[:, -2] - n_[:, -2] * (d[:, -2] + .004)[:, None] * [1, 1, 1]
+        verkko(p * [1, sg, 1], False)
+    # pyrstö
+    T_ = k([[-.62, -.60, -.55, -.48, -.40], [.012, .030, .046, .058, .064], [.218, .217, .212, .204, .192], [.0025, .004, .006, .009, .014]], 14)
+    verkko(np.array([np.stack([np.full(40, q[0]), q[1] * np.cos(a), q[2] + q[3] * np.sin(a)], -1) for q in T_]), True)
+    # kaula ja pää: (x, z, säde)
+    K_ = np.array([(.200, .110, .100), (.284, .172, .096), (.317, .246, .078), (.322, .330, .059), (.313, .425, .048), (.303, .520, .043), (.299, .605, .041), (.304, .672, .042), (.324, .722, .046), (.362, .748, .047), (.402, .744, .039), (.438, .730, .028), (.478, .715, .0195), (.520, .702, .0150), (.548, .696, .0085), (.553, .695, .0015)])
+    q_ = np.linspace(0, len(K_) - 1, 90)
+    C_ = np.column_stack([M.pchip(np.arange(len(K_), dtype=float), K_[:, j], q_) for j in range(3)])
+    e = np.gradient(C_[:, :2], axis=0)
+    e /= np.linalg.norm(e, axis=1, keepdims=True)
+    litea = np.interp(q_, [0, 8, 11, 12, 15], [1, .92, .86, 1.05, 1.25])                               # nokka on leveä ja matala
+    kork = np.interp(q_, [0, 11, 12, 15], [1, 1, .82, .55])
+    P = np.array([np.stack([c[0] - g[1] * c[2] * h_ * np.sin(a), c[2] * l_ * np.cos(a), c[1] + g[0] * c[2] * h_ * np.sin(a)], -1) for c, g, l_, h_ in zip(C_, e, litea, kork)])
+    v = kaanto * S_(q_, 3.0, 8.5)[:, None]                                                          # pää kääntyy kaulan ympäri vähitellen
+    dx, dy = P[..., 0] - .302, P[..., 1]
+    P[..., 0], P[..., 1] = .302 + dx * np.cos(v) - dy * np.sin(v), dx * np.sin(v) + dy * np.cos(v)
+    verkko(P, True, S_(q_, 12.5, 12.9), S_(q_, 10.75, 11.15))
+    return np.concatenate(V), np.concatenate(F), dict(vari=np.concatenate(D), kelta=np.concatenate(Y_))
+
+
 class Joutsenet:
     """Laulujoutsenet kaukana tulvavedessä: valkoinen runko, pysty kaula, keltamusta nokka. linnut [(x, y, suunta, vauhti m/s)]. Ne lipuvat hiljaa, ja kaula elää."""
     def __init__(self, o, linnut, z, siemen=2):
@@ -1803,6 +1869,13 @@ class Joutsenet:
         va = s.attr("vari", "Fac")
         b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": s.vari(va, (.86, .85, .82), (.03, .025, .02)), "Roughness": .7, "Subsurface Weight": .25, "Subsurface Radius": (.05, .04, .03)})
         s.t.links.new(b.outputs[0], ul.inputs[0])
+        if H.TARKKA:
+            s.kiinni(b.inputs["Base Color"], s.vari(va, s.vari(s.attr("kelta", "Fac"), (.86, .85, .82), (.78, .44, .03)), (.03, .025, .02)))
+            self.obs = [PY.Q.verkko("joutsen", *_joutsen_tarkka(ka)[:2], m, _joutsen_tarkka(ka)[2], silea=True) for _, ka in zip(linnut, (.85, -.55, .3, -.9))]
+            for ob in self.obs:
+                ob.scale = (1.08,) * 3
+            o.joka(self.paivita)
+            return
         # runko: soikeat poikkileikkaukset perästä rintaan (x eteen); (x, z keski, leveys, korkeus)
         R = [(-.56, .17, .012, .010), (-.50, .165, .05, .030), (-.38, .15, .125, .085), (-.20, .135, .185, .145), (.02, .125, .205, .170), (.22, .115, .185, .160), (.36, .125, .130, .125), (.44, .15, .070, .080), (.47, .17, .02, .025)]
         K_ = [(.38, .20, .062), (.425, .30, .048), (.42, .42, .040), (.395, .54, .036), (.39, .65, .035), (.415, .735, .037), (.455, .775, .042), (.50, .775, .040), (.535, .755, .026), (.575, .738, .017), (.60, .728, .008)]

@@ -117,7 +117,16 @@ def maa_verkot(maa, x0, x1, y0, y1, tark=.05, jako=3):
             cx, cy = X.ravel()[F].mean(1), Y.ravel()[F].mean(1)
             F = F[~((cx > pois[0]) & (cx < pois[1]) & (cy > pois[2]) & (cy < pois[3]))]
         return Q.verkko(nimi, np.stack([X, Y, maa(X, Y)], -1).reshape(-1, 3), F, m, dict(tie=maa.tieosuus(X, Y).ravel()), silea=True)
-    NYKY.hanki = HK.Puuteri(NYKY, maa, m, x0, x1, y0, y1, min(tark, .055), jako)
+    NYKY.hanki = la = HK.Puuteri(NYKY, maa, m, x0, x1, y0, y1, min(tark, .055), jako)
+    if os.environ.get("TARKKA") == "1":
+        # 4K: harvan ja tiheän hangen limitys jätti niiden väliin mustia rakoja (ohuita "risuja" lumella). Nyt harva hanki alkaa täsmälleen tiheän reunasta ja on reunan lähellä 20 cm:n ruuduissa
+        def viivat(a, b, c, d):
+            return np.r_[np.arange(a, c - 6.4, .8), np.linspace(c - 6, c, 31)[:-1], np.linspace(c, d, int(round((d - c) / .2)) + 1), np.linspace(d, d + 6, 31)[1:], np.arange(d + 6.8, b, .8)]
+        a, b, c, d = la.X[0, 0], la.X[-1, 0], la.Y[0, 0], la.Y[0, -1]
+        xs, ys = viivat(-170, 170.1, a, b), viivat(-70, 420.1, c, d)
+        la.kehys = xs, ys
+        ruudukko("hanki", xs, ys, (a, b, c, d))
+        return m
     ruudukko("hanki", np.arange(-170, 170.1, .8), np.arange(-70, 420.1, .8), (x0 + .8, x1 - .8, y0 + .8, y1 - .8))
     return m
 
@@ -158,7 +167,11 @@ def m_havu(kesa=False):
     P = s.n("ShaderNodeNewGeometry", ulos="Position")
     vih = s.vari(s.ala(s.kohina(P, 3.0, 4, .6), .3, .7), *(((.016, .046, .012), (.052, .105, .022)) if kesa else ((.012, .030, .020), (.034, .058, .034))))
     kuura = s.m("MULTIPLY", s.ala(s.kohina(P, 9.0, 4, .7), .46, .66), .30 if kesa else .55)
-    v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.115, .190, .034) if kesa else (.62, .68, .74)), (.060, .042, .032))
+    puu = (.060, .042, .032)
+    if os.environ.get("TARKKA") == "1":                                                      # 4K: rungossa näkyy kaarnan pystyjuova, ei tasainen ruskea putki
+        ka = s.kohina(s.v("MULTIPLY", P, (17, 17, 3.2)), 1.0, 5, .66)
+        puu = s.vari(s.ala(ka, .36, .64), (.024, .017, .014), (.098, .072, .056))
+    v = s.vari(s.attr("puu", "Fac"), s.vari(kuura, vih, (.115, .190, .034) if kesa else (.62, .68, .74)), puu)
     v = v if kesa else s.vari(s.m("MULTIPLY", s.attr("puu", "Fac"), -1, raja=True), v, (.80, .84, .90))      # puu < 0: oksalle jäänyt lumi
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .62, "Specular IOR Level": .30})
     mx = s.n("ShaderNodeMixShader", {0: .22, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": (.10, .16, .07)})})
@@ -208,6 +221,17 @@ def _neulasiksi(H, K, siemen, m=5):
     return np.concatenate([H[~ha], N_]).astype(np.float32), np.concatenate([np.repeat(kt[~ha], 3), np.repeat(kt[ha], 3 * m)]).astype(np.float32)
 
 
+def _rungotta(me):
+    """Poistaa puumallista rungon pinnat (aineen nimessä "trunk"); oksat ja neulaset jäävät."""
+    import bmesh
+    k = {i for i, a in enumerate(me.materials) if "trunk" in a.name}
+    b = bmesh.new()
+    b.from_mesh(me)
+    bmesh.ops.delete(b, geom=[f for f in b.faces if f.material_index in k], context="FACES")
+    b.to_mesh(me)
+    b.free()
+
+
 class Metsa:
     """Kuuset lumineen. pudotus(i) = hetki, jolloin puu i pudottaa lumensa (inf = ei koskaan). Ennen: valkoinen tykkykuusi. Jälkeen: tumma kuusi, ja lumi on putoavina paakkuina ja pölynä."""
     def __init__(self, o, maa, P, pudotus=None, lahella=34.0, kamera=(0, 0), poly_n=9000, siemen=2, tuuli=(.35, .15), kesto=6.0, tiheys=1.15, vokseli=.22, kesa=False):
@@ -249,6 +273,8 @@ class Metsa:
             print("kuusi", q.name, "keski", ke.round(2), "latva", la.round(2), "leveys", (w / h).round(3))
             V *= np.array([1.30 / KORK / (w / h), 1.30 / KORK / (w / h), .975]) / h          # havujen kärjet pistävät lumityynyjen välistä
             q.data.vertices.foreach_set("co", V.ravel())
+            if os.environ.get("TARKKA") == "1":                                              # 4K: mallin oma runko on kymmenen senttiä sivussa havujen rungosta, joten puulla oli kaksi runkoa vierekkäin ja toinen näkyi mustana raitana
+                _rungotta(q.data)
             q.data.update()
         RA.instanssit("Puut paljaat", P[:, :3], P[:, 3], self.kierto, obs, .0)
         self.pa = None
@@ -1734,7 +1760,7 @@ def m20b(o):
     p = PY.Pyora(m)
     p.dynamo = 0
     p.katkaise(k, t, e.kampi, up)
-    p.lenkin_vyotaro = .55
+    p.lenkin_vyotaro = .94 if PY.TARKKA else .55
     p.ketju.data.materials[0] = PY._aine("Ketju lahella", (.035, .032, .030), .42, .6)
     putoava = p.ketju_poikki
 
@@ -1748,7 +1774,7 @@ def m20b(o):
         X = po[0].copy()
         d = np.hypot(X[:, 2:3] + dx - c[:, 0], X[:, 0:1] - c[:, 1])
         X[:, 1] = np.maximum(X[:, 1], M.gauss(np.maximum(np.where(d < .025, c[:, 2], -9).max(1), c[d.argmin(1), 2])[:, None], 1.5)[:, 0] + up + .003)
-        return X, np.vstack([X[1:] - X[:-1], X[-1:] - X[-2:-1]])
+        return X, PY.lenkin_suunta(X)
     p.ketju_poikki = lumella
     p.esita(o, e, o.ruudut)
     jl = HK.pyoran_jaljet(e.X, e.B, e.ohjaus)

@@ -1,6 +1,7 @@
 """Harjusaari Pielisellä: kapea metsäinen harju järven keskellä, sen päällä luminen tie, reunassa laituri. Tie kulkee +x-suuntaan, järvi ja Koli ovat +y-puolella (vasemmalla ajosuuntaan nähden).
 Kaikki korkeudet samasta funktiosta (korkeus), joten renkaat, puut ja kivet osuvat maahan."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -9,6 +10,7 @@ import paikat as Q
 from solmut import uusi
 from jarvi import usvalla
 
+TARKKA = os.environ.get("TARKKA") == "1"                                                    # 4K-renderöinti; muuten kaikki ennallaan
 X0, X1 = -130.0, 600.0
 LAITURI_X, LAITURI_Z = 0.0, .66
 S = lambda t, a, b: (lambda x: x * x * (3 - 2 * x))(np.clip((np.asarray(t, float) - a) / (b - a), 0, 1))
@@ -93,9 +95,13 @@ def m_lumi():
 def maa(x0, x1, tark=.09, y0=-30.0, y1=2.0):
     """Tarkka kaistale kuvan kohdalla ja karkea loppusaari."""
     m = m_lumi()
-    def ruudukko(nimi, xs, ys, pois=None):
+    def ruudukko(nimi, xs, ys, pois=None, kehys=None):
         X, Y = np.meshgrid(xs, ys, indexing="ij")
         Z, T = korkeus(X, Y)
+        if kehys is not None:                                                             # reuna kulkee ympäröivän verkon särmää pitkin
+            for i in (0, -1):
+                Z[i] = np.interp(ys, kehys[1], korkeus(np.full(len(kehys[1]), xs[i]), kehys[1])[0])
+                Z[:, i] = np.interp(xs, kehys[0], korkeus(kehys[0], np.full(len(kehys[0]), ys[i]))[0])
         n, k = X.shape
         a = np.arange(n * k).reshape(n, k)
         F = np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4)
@@ -105,6 +111,11 @@ def maa(x0, x1, tark=.09, y0=-30.0, y1=2.0):
             cx, cy = X.ravel()[F].mean(1), Y.ravel()[F].mean(1)
             ok &= ~((cx > pois[0]) & (cx < pois[1]) & (cy > pois[2]) & (cy < pois[3]))
         return Q.verkko(nimi, np.stack([X, Y, Z], -1).reshape(-1, 3), F[ok], m, dict(tie=T.ravel()), silea=True)
+    if os.environ.get("TARKKA") == "1":                                                    # 4K: tarkan ja karkean maan limitys jätti tien pintaan mustia rakoja; nyt karkea alkaa täsmälleen tarkan reunasta (sama korjaus kuin metsa.maa_verkot)
+        xs, ys = np.arange(x0, x1 + tark, tark), np.arange(y0, y1 + tark, tark)
+        viivat = lambda a, b, c, d: np.r_[np.arange(a, c - 4.4, .6), np.linspace(c - 4, c, 27)[:-1], np.linspace(c, d, int(round((d - c) / .15)) + 1), np.linspace(d, d + 4, 27)[1:], np.arange(d + 4.6, b, .6)]
+        XS, YS = viivat(X0, X1 + .6, xs[0], xs[-1]), viivat(-88, 6, ys[0], ys[-1])
+        return ruudukko("ranta_tarkka", xs, ys, None, (XS, YS)), ruudukko("ranta", XS, YS, (xs[0], xs[-1], ys[0], ys[-1])), m
     a = ruudukko("ranta_tarkka", np.arange(x0, x1 + tark, tark), np.arange(y0, y1 + tark, tark))
     b = ruudukko("ranta", np.arange(X0, X1 + .6, .6), np.arange(-88, 6, .6), (x0 + .6, x1 - .6, y0 + .6, y1 - .6))
     return a, b, m
@@ -213,6 +224,29 @@ def puusto(x0, x1, siemen=3, tiheys=.040, raja=4.6):
     return out
 
 
+def _royhy(V, F, K_, c0, kall, r, pit=.23, n=125):
+    """4K: ruo'on röyhy on taipunut töyhtö, jossa on satakunta ohutta haaraa. Yhdeksän suorakaidetta näytti lähellä palikoilta tikussa."""
+    su, w0 = r.uniform(0, 6.283), r.uniform(.05, .11)                                     # kumpaan suuntaan töyhtö nuokkuu ja kuinka paljon
+    no = np.array([math.cos(su), math.sin(su), 0.0])
+    akseli = lambda t: c0 + np.array([kall[0], kall[1], 1.0]) * pit * (t - .42) + no * w0 * np.maximum(t - .15, 0) ** 1.8 - np.array([0, 0, .03]) * np.maximum(t - .55, 0) ** 2
+    def haara(a, d, l, w, k):
+        """Kapeneva kaari pisteestä a suuntaan d, kärki painuu."""
+        s = np.cross(d, r.normal(0, 1, 3))
+        s /= np.linalg.norm(s) + 1e-9
+        n0, P = len(V), [a + d * l * t - np.array([0, 0, l * .45 * t * t]) for t in (0, .5, 1.0)]
+        for q_, x in zip((1.0, .8, .12), P):
+            V.extend([x - s * w * q_, x + s * w * q_])
+            K_.extend([k, k])
+        F.extend([[n0, n0 + 1, n0 + 3, n0 + 2], [n0 + 2, n0 + 3, n0 + 5, n0 + 4]])
+    for t in np.linspace(0, .94, 9):                                                          # töyhdön ranka
+        haara(akseli(t), (akseli(t + .11) - akseli(t)) / np.linalg.norm(akseli(t + .11) - akseli(t)), pit * .12, .0013, .4)
+    for t in np.sort(r.uniform(.0, 1.0, n)) ** .9:
+        yl = akseli(t + .05) - akseli(t)
+        yl /= np.linalg.norm(yl)
+        d = yl * r.uniform(.75, 1.25) + no * r.uniform(.05, .65) + r.normal(0, .30, 3) * [1, 1, .3]
+        haara(akseli(t), d / np.linalg.norm(d), (.080 * (1.05 - t) + .022) * r.uniform(.55, 1.15), r.uniform(.0009, .0017), r.uniform(.6, 1.0))
+
+
 def ruovikko(x0, x1, siemen=5):
     """Järviruoko jään reunassa: kellertävät korret ja röyhyt."""
     r = np.random.default_rng(siemen)
@@ -220,7 +254,7 @@ def ruovikko(x0, x1, siemen=5):
     k = s.attr("k", "Fac")
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": s.vari(k, (.30, .20, .085), (.42, .30, .17)), "Roughness": .8, "Subsurface Weight": .1})
     usvalla(s, ul, b)
-    obs = []
+    obs, r2 = [], np.random.default_rng(siemen + 900)                                       # oma arvonta röyhyille: korret pysyvät paikoillaan
     for q in range(4):
         V, F, K_ = [], [], []
         for _ in range(26):
@@ -240,10 +274,14 @@ def ruovikko(x0, x1, siemen=5):
                 e = c0 + np.array([kall[0], kall[1], 1]) * .16 * (t - .5)
                 su = r.normal(0, 1, 3) * [1, 1, .3]
                 su = su / np.linalg.norm(su) * .05 * (1.1 - t)
+                if TARKKA:
+                    continue
                 n0 = len(V)
                 V += [e, e + su + [0, 0, .015], e + su * .9 + [0, 0, .03], e + [0, 0, .022]]
                 K_ += [1] * 4
                 F.append([n0, n0 + 1, n0 + 2, n0 + 3])
+            if TARKKA:
+                _royhy(V, F, K_, c0, kall, r2)
         obs.append(Q.verkko(f"ruoko{q}", np.array(V), np.array(F), m, dict(k=np.array(K_, float))))
     n = int((x1 - x0) * 2.4)
     x = r.uniform(x0, x1, n)

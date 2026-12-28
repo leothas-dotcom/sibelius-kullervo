@@ -15,6 +15,12 @@ import tunturi as TU
 S_ = M.pehmea
 
 
+def viivat(a, b, c, d, harva, tihea, lev=6.0):
+    """Harvan ruudukon viivat a..b, jotka tihenevät välille c..d ja sen reunoille: harva maa voi silloin alkaa täsmälleen tarkan maan reunasta."""
+    n = int(round(lev / tihea)) + 1
+    return np.r_[np.arange(a, c - lev - harva / 2, harva), np.linspace(c - lev, c, n)[:-1], np.linspace(c, d, int(round((d - c) / tihea)) + 1), np.linspace(d, d + lev, n)[1:], np.arange(d + lev + harva, b, harva)]
+
+
 class Hanki:
     """Tarkka hanki kuvan kohdalla. painajat: funktioita i -> [(x, y, z, sade_eteen, sade_sivulle, suunta)] (jalkapohjan alapinta). Painaumat kertyvät ruutu ruudulta."""
     def __init__(self, o, maa, mat, x0, x1, y0, y1, tark=.045, reuna=.045):
@@ -28,9 +34,18 @@ class Hanki:
         F = np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4)
         self.co = np.stack([self.X, self.Y, self.Z0], -1).astype(np.float32)
         self.ob = Q.verkko("hanki_lahi", self.co.reshape(-1, 3), F, mat, dict(tie=maa.tieosuus(self.X, self.Y).ravel()) if hasattr(maa, "tieosuus") else None, silea=True)
-        self.painajat, self.vanhat = [], []
+        self.painajat, self.vanhat, self.kehys = [], [], False
         self._alusta()
         o.joka(self.paivita)
+
+    def reunaan(self, maa, xs, ys):
+        """4K: tarkan maan reuna kulkee ympäröivän ruudukon viivoilla (xs, ys), joten väliin ei jää rakoa."""
+        x, y = self.X[:, 0], self.Y[0]
+        for i in (0, -1):
+            self.Z0[i] = np.interp(y, ys, np.asarray(maa(np.full(len(ys), x[i]), ys), float))
+            self.Z0[:, i] = np.interp(x, xs, np.asarray(maa(xs, np.full(len(xs), y[i])), float))
+        self.kehys = True
+        self._alusta()
 
     def _alusta(self):
         self.P, self.R, self.i = self.Z0.copy(), np.zeros_like(self.Z0), -1
@@ -76,6 +91,9 @@ class Hanki:
         self.i = max(i, self.i)
         painunut = np.clip((self.Z0 - self.P) / .05, 0, 1)
         self.co[..., 2] = self.P + self.R * (1 - painunut)
+        if self.kehys:
+            for i in (0, -1):
+                self.co[i, :, 2], self.co[:, i, 2] = self.Z0[i], self.Z0[:, i]
         self.ob.data.vertices.foreach_set("co", self.co.ravel())
         self.ob.data.update()
 
@@ -90,6 +108,7 @@ class Puuteri:
         self.X, self.Y = np.meshgrid(np.arange(x0, x1 + tark, tark), np.arange(y0, y1 + tark, tark), indexing="ij")
         self.dk, self.d = tark, tark / jako
         self.painajat, self.vanhat, self.i, self.I = [], [], -1, None
+        self.kehys, self.reunat = None, None                                                 # kehys = (xs, ys): ympäröivän hangen viivat. Silloin reuna kulkee täsmälleen sen särmää pitkin, eikä väliin jää rakoa (metsa.maa_verkot)
         self.ob = bpy.data.objects.new("hanki_lahi", bpy.data.meshes.new("hanki_lahi"))
         bpy.context.scene.collection.objects.link(self.ob)
         o.joka(self.paivita)
@@ -148,6 +167,13 @@ class Puuteri:
         self.sauma = [np.concatenate(q) for q in zip(*S)]
         self.x, self.y = self.x0 + i * self.d, self.y0 + j * self.d
         self.Z00 = np.asarray(self.maa(self.x, self.y), float)
+        if self.kehys is not None:
+            xs, ys = self.kehys
+            for r, u, v, rivi in ((i == 0, self.y, ys, lambda w: self.maa(np.full(len(w), self.x0), w)), (i == n * f, self.y, ys, lambda w: self.maa(np.full(len(w), self.x0 + n * f * self.d), w)),
+                                  (j == 0, self.x, xs, lambda w: self.maa(w, np.full(len(w), self.y0))), (j == k * f, self.x, xs, lambda w: self.maa(w, np.full(len(w), self.y0 + k * f * self.d)))):
+                w = v[(v > u.min() - 1) & (v < u.max() + 1)]
+                self.Z00[r] = np.interp(u[r], w, np.asarray(rivi(w), float))
+            self.reunat = np.flatnonzero((i == 0) | (i == n * f) | (j == 0) | (j == k * f))
         self.n1, self.n2 = RA.kohina(self.x, self.y, .085, 2, 5), RA.kohina(self.x, self.y, .03, 2, 9)
         self.co = np.stack([self.x, self.y, self.Z00], -1).astype(np.float32)
         ob = Q.verkko("hanki_lahi", self.co, F, self.mat, dict(tie=self.maa.tieosuus(self.x, self.y)) if hasattr(self.maa, "tieosuus") else None, silea=True)
@@ -284,6 +310,8 @@ class Puuteri:
         z = self.P + nousu
         h, a, b, w = self.sauma
         z[h] = z[a] * (1 - w) + z[b] * w
+        if self.reunat is not None:                                                         # jälki ei paina reunaa irti ympäröivästä hangesta
+            z[self.reunat] = self.Z00[self.reunat]
         self.co[:, 2] = z
         self.ob.data.vertices.foreach_set("co", self.co.ravel())
         self.ob.data.update()

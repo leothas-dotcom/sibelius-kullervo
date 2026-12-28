@@ -59,10 +59,17 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | 8 | 2:22, 2:42 | m08, m09c (ja m09b) | itse löydetty: hän seisoo tai kävelee umpihangessa, eikä takana ole jälkiä | tehty: alussa toinen jalka on kesken askelen ilmassa, ja siitä laskettu jälki jäi hangen yläpuolelle (`hanki.polku_takana` laskee nyt siitä, mihin jalka astuu); aukiolla hänen ja lauman jäljet puoliksi lumen peitossa |
 | 9 | 8:45, 9:03 | p03, p04b | itse löydetty: bussissa käsi leijuu 3–5 cm polven yllä | tehty: sama ote kuin pysäkin penkillä (`liike.ote` "kammen"), väli mitattu housujen pintaan |
 | 10 | 5:36 | y11b (ja 4:34 y05) | itse löydetty: pysäkin takana lumikasa näyttää valkoiselta putkelta | tehty: `pysakki.kinos`, korkein lasia vasten ja laskee loivasti maahan |
+| 11 | 1:48–3:50, 6:20–8:10 | metsäotokset (m02, m03, m03b, m06, m08, m09, m11, m12, m19, m20) ja penger (y15b, y19, y20b, y22b) | itse löydetty: lumella, penkassa ja tiellä ohuita mustia viiruja, sillä tiheän ja harvan maan väliin jäi rako | tehty: harva maa alkaa täsmälleen tiheän reunasta (`metsa.maa_verkot`, `hanki.Puuteri.kehys`, `hanki.Hanki.reunaan`, `harju_maa.verkot`) |
+| 12 | 2:14–2:56 | m07, m08, m09, m11, m12 | itse löydetty: lumensa pudottaneen kuusen rungossa musta raita, koska puumallilla oli kaksi runkoa vierekkäin | tehty: yksi runko, jossa on kaarna (`metsa._rungotta`) |
+| 13 | 0:26–1:25 | a02b, a04, a05, a06b, a07, a08 | itse löydetty: ruokojen röyhyt olivat palikoita ja tien pinnassa oli musta rako | tehty: oikeat töyhdöt (`ranta._royhy`), tien pinta raoton (`ranta.maa`) |
+| 14 | 3:50, 0:34, 0:53 | m20b, a02c, a06 | itse löydetty: ketjun lenkit ja takahaarukan pää olivat laatikoita | tehty: kahdeksikon muotoiset lenkit, tapit ja rullat (`pyora._lenkki`), pyöristetty haarukanpää ja mutteri |
+| 15 | 7:35 | y21 | itse löydetty: joutsenet olivat muna ja keppi | tehty: laulujoutsenen runko, laskostetut siivet, kaula ja keltamusta nokka; pää kääntyy (`harju._joutsen_tarkka`) |
+| 16 | 11:13 | p14 | itse löydetty: lähioksan koivunlehdet olivat neliöitä ja irti vitsasta | tehty: lehden oikea muoto ja ruoti (`kesa._oikeat_lehdet`) |
+| 17 | 9:46, 13:35 | p07c, k10b | itse löydetty: avaimen renkaassa näkyi kulmia ja sauma | tehty: sileä rengas (`kotipiha._rengaspinta`) |
 
-**Kaikki 123 otosta käyty läpi esine kerrallaan (28.12. klo 4):** mihin mikin koskee, pysyisikö se pystyssä, mistä se on tullut. Löydöt ovat riveillä 7–10; muissa ei huomautettavaa.
+**Kaikki 123 otosta käyty läpi kahdesti (28.12. klo 4 ja klo 8).** Ensimmäisellä kierroksella katsoin, mihin mikin koskee ja pysyisikö se pystyssä (rivit 7–10). Arkki oli pieni, joten en nähnyt muotoja. Toisella kierroksella jokainen kuva oli koko ruudun levyinen, ja silloin löytyivät rivit 11–17: kaikki asioita, jotka 960 pisteen kuvassa olivat alle neljän pisteen kokoisia. Korjaukset ovat vain 4K-ajossa (`TARKKA=1`).
 
-**Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä.
+**Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä · **4K-koekuva katsotaan täydessä leveydessä, ei arkilta:** neljän kuvan arkilla palikat, raot ja kaksoisrunko eivät näkyneet · kun yhdessä kuvassa on geometriavika, sama funktio katsotaan heti kaikista muistakin otoksista, joissa sitä käytetään.
 
 ## Katselun 7 asiat (27.12. klo 18.2x, versio 4: "Nyt ollaan jo tosi lähellä")
 | # | Aika | Kohta | Asia | Tila |

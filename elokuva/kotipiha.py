@@ -548,6 +548,14 @@ def kuppi(h, o, p="R", koukku=.34, yhdessa=1.0, peukalo=.35):
 ju_iholla = {}                                                                        # avaimen nimi -> iholla(): mihin hiutale laskeutuu
 
 
+def _rengaspinta(nimi, R, r, m, n=120, k=24):
+    """Umpinainen sileä rengas tasossa yz."""
+    a, b = np.meshgrid(np.linspace(0, 2 * PI, n, endpoint=False), np.linspace(0, 2 * PI, k, endpoint=False), indexing="ij")
+    V = np.stack([r * np.sin(b), (R + r * np.cos(b)) * np.cos(a), (R + r * np.cos(b)) * np.sin(a)], -1).reshape(-1, 3)
+    i, j = (q.ravel() for q in np.meshgrid(np.arange(n), np.arange(k), indexing="ij"))
+    return PY.Q.verkko(nimi, V, np.stack([i * k + j, i * k + (j + 1) % k, (i + 1) % n * k + (j + 1) % k, (i + 1) % n * k + j], 1), m, silea=True)
+
+
 def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=1.0):
     """Vanha avain lepää kämmenellä painovoiman mukaan: rengas kämmenen kuopassa, kärki sormien tyvellä. Paikka lasketaan ihon oikeasta pinnasta: avain lasketaan ylhäältä, kunnes se koskettaa, joten se ei leiju eikä uppoa.
     rengas, karki = (osuus ranteesta keskisormen tyveen, siirto peukaloon päin m). Käsi ei saa muuttaa sormiensa asentoa tämän jälkeen: avain kulkee ranteen mukana."""
@@ -555,8 +563,12 @@ def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=
     from mathutils.bvhtree import BVHTree
     m = N.aine("Vanha avain", (.46, .35, .23), .34, .9)
     a = np.linspace(0, 2 * PI, 24)
-    osat = [PY.Q.putki("avaimen rengas", [(.0, .0125 * math.cos(q), .0125 * math.sin(q)) for q in a], .0023, m, 12),
-            PY.Q.putki("avaimen varsi", [(0, -.0125, 0), (0, -.018, 0), (0, -.030, 0), (0, -.064, 0)], [.0030, .0036, .0027, .0024], m, 14),
+    if H.TARKKA:                                                                          # 4K: renkaassa näkyivät 24 kulmaa ja sauma
+        y_ = np.linspace(-.0125, -.064, 40)
+        pinnat = [_rengaspinta("avaimen rengas", .0125, .0023, m), PY.Q.putki("avaimen varsi", np.column_stack([0 * y_, y_, 0 * y_]), M.pchip([0, .0055, .0175, .0515], [.0030, .0036, .0027, .0024], -.0125 - y_), m, 32)]
+    else:
+        pinnat = [PY.Q.putki("avaimen rengas", [(.0, .0125 * math.cos(q), .0125 * math.sin(q)) for q in a], .0023, m, 12), PY.Q.putki("avaimen varsi", [(0, -.0125, 0), (0, -.018, 0), (0, -.030, 0), (0, -.064, 0)], [.0030, .0036, .0027, .0024], m, 14)]
+    osat = [*pinnat,
             PY.Q.laatikot("avaimen lehti", [(0, -.057, .0080), (0, -.0485, .0060)], [(.0028, .0050, .013), (.0028, .0042, .009)], m, viiste=.0006)]
     ju = PY._tyhja("avain")
     for q in osat:

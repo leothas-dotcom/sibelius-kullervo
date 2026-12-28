@@ -449,7 +449,13 @@ def verkot(o, maa, x0=-7, x1=9, y0=-12, y1=20, tark=.055, kaista=(-140, 200), ka
     r = .8
     lx = maa.kaista(np.array([y0k, y1k]))
     ax, bx = min(lx.min(), 0) - 24, max(lx.max(), 0) + 24
-    _ruudukko("harju_kaista", np.arange(ax, bx, .36), np.arange(y0k, y1k, .45), maa, m, maa.pinta, (x0 + r, x1 - r, y0 + r, y1 - r), vesi)
+    if TARKKA:                                                                         # 4K: tarkan ja harvan maan limitys jätti tiehen ja penkkaan ohuita mustia rakoja
+        a, b, c, d = hk.X[0, 0], hk.X[-1, 0], hk.Y[0, 0], hk.Y[0, -1]
+        xs, ys = HK.viivat(ax, bx, a, b, .36, .12), HK.viivat(y0k, y1k, c, d, .45, .15)
+        hk.reunaan(maa, xs, ys)
+        _ruudukko("harju_kaista", xs, ys, maa, m, maa.pinta, (a, b, c, d), vesi)
+    else:
+        _ruudukko("harju_kaista", np.arange(ax, bx, .36), np.arange(y0k, y1k, .45), maa, m, maa.pinta, (x0 + r, x1 - r, y0 + r, y1 - r), vesi)
     if isinstance(maa, Penger):
         _ruudukko("penger_kaukana", np.arange(-14, 14.1, .7), np.arange(-900, 901, 3.0), maa, m, maa.pinta, (-13, 13, y0k + 3, y1k - 3), vesi)
     else:
