@@ -99,6 +99,18 @@
 
 **Ketju:** heitto houkuttelee linnut → hänen intonsa ajaa ne pois → hän seuraa, kunnes vesi syvenee → ne eivät palaa → hän vilkuttaa → pilvi, metsä: hän etsii jotakuta runkojen takaa → juoksee tuulen perässä → jäljet ovat vain hänen → kokoaa pelin yksin ja menee itse piiloon → kukaan ei tule.
 
+## 4h. Perustelut koko tarinalle (28.12.2026 ilta, VOIMASSA; tarina on KASIKIRJOITUS.md:ssä)
+Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Kysymys ei ole poistokäsky: valinta perustellaan ensin, ja vasta jos perustelu ei kestä, se muutetaan.
+
+**Hirvi (2:10–2:18, kerran).** 1) Musiikki putoaa 2:11 melkein tyhjään, ja basso keinuu seitsemän sekuntia tritonusta: jokin iso seisoo hiljaa. 2) Heinä on liikkunut jo kahdesti turhaan, joten kolmannella kerralla siellä on oikeasti jotain. 3) Se voi tapahtua lapselle elokuun illassa. 4) Se kääntää I osan porokohtauksen: siellä iso Kullervo pelästyttää eläimen, tässä pieni pakenee eläintä, joka ei tee hänelle mitään. 5) Sama toistuu lopussa, kun hän pakenee etsijää. 6) Pakomatkan takia hän ei ole paikalla, kun joku tulee etsimään häntä. Ero poroon: poro oli I osan aihe, jota ei lainata; hirvellä on oma tehtävä, eikä se palaa.
+
+**Isän puukko (Nikon ehdotus).** Runo 33: "Yks' oli veitsi veikkoutta, / yksi rauta rakkautta, / isän saamoa eloa" = tämä veitsi oli ainoa veljeni, tämä rauta ainoa rakkauteni, isän hankkimaa. Kirby: "Nought to love except this iron". Crawford on väärässä: hän tekee siitä äidin suvun muiston. Runossa veitsi katkeaa, hän itkee ensimmäisen kerran, ja vasta sitten tulee viha.
+- *Muiden tulkintoja:* Lönnrot: ainoa omaisilta jäänyt muistokalu. Tolkien antaa veitselle nimen, ja poika piirtää sillä. Sinisalolla katkeaa isän leuku, ja samalla viedään kunnia hyvin tehdystä työstä. Gallen-Kallelan Koru-Kalevalassa on pelkkä haljennut leipä ja puukko, ei ihmistä. Vuoden 2026 elokuvassa katkeaminen tuntui arvostelijasta päälle liimatulta. Löytämissämme kuvissa näkyy viha, mutta ei koskaan itkua sitä ennen.
+- *Oma tulkinta:* isä ei ole paikalla, ja puukko on se, mitä hänestä on. Hän ei menetä esinettä vaan todisteen siitä, että on jonkun lapsi. Siksi hän sukeltaa mustaan veteen ja siksi hän tekee liian ison tulen.
+- *Tehtävä tarinassa:* puukko on syy, miksi hän kastuu, miksi hän sytyttää tulen ja mistä hän luopuu. 11:16 hän valitsee: puukko on kolmen askeleen päässä, ja hän jättää sen ja juoksee joutsenten luo.
+- *Määrä:* viisi hetkeä (vyöllä, putoaa 5:00, välähtää 5:28 ja 11:07, pohjalla 13:36). Se ei ole joka kuvassa.
+- *Musiikki:* riemun huippu 4:59, basso häviää melodian alta 5:03,7, tummin sointu 5:21, kirkas sointu ilman bassoa 5:28,3, iskut 5:34–6:46 ovat sukelluksia, yksin jäävä korkea ääni 6:47, kirkkain huippu 11:07, täysi hiljaisuus 11:14,8.
+
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**
 
