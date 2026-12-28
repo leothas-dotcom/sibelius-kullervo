@@ -102,11 +102,11 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **3:47** Hän istuu maahan eikä tee mitään. 3:59 yhden rungon kylkeen osuu kultaista valoa, joka lainehtii. Sellaista tulee vain vedestä. 4:04 se katoaa, 4:06 se palaa heikompana. Hän nousee ja kävelee sitä kohti.
 
-## 7. Hippaa (4:12–5:34)
+## 7. Rinnakkain (4:12–5:34)
 
-**4:12** Hän työntyy oksien läpi, ja kaikki on kerralla kultaa: lahti, hiekkaranta ja joutsenet. 4:14 hän kävelee rantaa pitkin, ja harmaa poikanen ui rinnalla. Hän pysähtyy, sekin pysähtyy. 4:27 hän tajuaa: tämä on hippaa! Hän juoksee edestakaisin matalassa vedessä, ja poikanen seuraa.
+**4:12** Hän työntyy oksien läpi, ja kaikki on kerralla kultaa: lahti, hiekkaranta ja joutsenet. 4:14 hän kävelee rantaa pitkin, eikä hän huuda eikä ojenna kättään. Harmaa poikanen lähtee uimaan samaan suuntaan. 4:27 hän katsoo sivulleen: se on siinä yhä. Joku kulkee hänen kanssaan, ensimmäisen kerran.
 
-**4:45** Hän juoksee poikasen perässä pitkää hiekkasärkkää ulos lahdelle. 4:57 kolme isoa hyppyä. 4:59 viimeinen ja korkein. Näin iloinen hän ei ole ollut kertaakaan.
+**4:45** Hän alkaa juosta, ja poikanen pysyy rinnalla. He menevät pitkää hiekkasärkkää ulos lahdelle, hän vedessä nilkkoja myöten ja poikanen vieressä. 4:57 kolme isoa hyppyä. 4:59 viimeinen ja korkein. Näin iloinen hän ei ole ollut kertaakaan.
 
 **5:00** Hypyssä puukko lentää tupesta ja putoaa särkän viereen syvään veteen. 5:03 basso häviää melodian alta. Hän katsoo vyötään: tuppi on tyhjä. Vesi on kirkasta, ja puukko näkyy pohjalla. Se on syvemmällä kuin hän on koskaan käynyt.
 
