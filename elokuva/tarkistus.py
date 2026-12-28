@@ -247,11 +247,11 @@ def ero(A, B):
 # Vain se, mikä ei erotu kuvasta. **Kättä pään tai kasvojen läpi ei hyväksytä koskaan** (28.12.2026: rivi "hän pyyhkii silmäänsä" päästi sormen otsasta läpi, ja Niko huomasi sen). Ennen kuin tähän lisätään rivi, kohta katsotaan 4K-ruudusta läheltä.
 HYVAKSYTYT = {
     ("m*", "kyynärvarsi", "vartalo"): (70, "hiha hipaisee löysää neuletta kävellessä; Niko on kehunut kohtausta"),
-    ("a0*", "sormet", "reisi"): (35, "hän on kuvassa muutaman kuvapisteen kokoinen"),
+    ("a01", "sormet", "reisi"): (35, "hän on kuvassa muutaman kuvapisteen kokoinen"),
     ("*", "sormet", "reisi"): (12, "sormet housunkankaan poimussa, ei erotu kuvasta"), ("y21", "sormet", "reisi"): (22, "kaukokuva: hän on kuvassa muutaman kymmenen kuvapisteen kokoinen"),
     ("k02", "sormet", "reisi"): (40, "käsi on pylvään takana kolme ruutua"),
     ("k02", "kämmen", "reisi"): (12, "sama"),
-    ("p12", "sormet", "pää"): (18, "kaukokuva talosta"),
+    ("p12", "sormet", "pää"): (18, "ei näy: kamera on hänen selkänsä takana ja nyrkki pään toisella puolella; katsottu 4K-ruudusta 28.12."),
     ("p03", "sääri", "s_lammitin"): (12, "yksi ruutu penkin takana, ei näy"),
     ("p10", "kyynärvarsi", "vartalo"): (52, "käsi laskeutuu kylkeä pitkin kaksi ruutua, katsottu"),
     ("y02", "kyynärvarsi", "reisi"): (40, "kaukokuva pysäkistä: hän on 60 kuvapistettä korkea"),
