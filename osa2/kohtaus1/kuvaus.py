@@ -3,7 +3,7 @@ import math, os, pathlib, sys, time, traceback
 J = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe"), str(J / "elokuva")]
 a = sys.argv[sys.argv.index("--") + 1:]; ulos = pathlib.Path(a[0]); ulos.mkdir(parents=True, exist_ok=True); loki = open(ulos / "loki.txt", "w", buffering=1)
 try:
-    import bpy, numpy as np, poika8 as P8, liike as M, piirros, rantavesi as RV, maisema as MS, keho as K, otokset as OT, ilmeet as IL, liikkeet as LI, joutsen as JO, nayttamo as NA; from otos import Otos
+    import bpy, numpy as np, poika8 as P8, liike as M, piirros, rantavesi as RV, maisema as MS, keho as K, otokset as OT, kasvot as IL, liikkeet as LI, joutsen as JO, nayttamo as NA; from otos import Otos
     nimi = a[1]; q = dict(OT.OTOKSET[nimi], **eval(os.environ.get("KOE", "{}"))); T0, T1 = q["t"]; koko = tuple(int(round(x * float(a[2]) / 2)) * 2 for x in q.get("koko", (960, 640)));      # a[2] = kerroin otoksen omaan kokoon
     luonnos = os.environ.get("LUONNOS") == "1"; t0 = time.time(); o = Otos(T0, T1 + .04, 24); n = len(o.ruudut); h = P8.Poika8()
     e = LI.esitys(q, o, h, lambda k, t: (*OT.rata(nimi, k)(t)[:2], .7)); paa = e.P()["head"].copy()
@@ -16,6 +16,8 @@ try:
     if not q.get("poika", True):
         for x in h.osat: x.hide_render = x.hide_viewport = True
     k = MS.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"])
+    if q.get("aurinko"):                                                                  # lähikuvassa aurinko tulee ohuen pilven läpi: (teho, kulma asteina), suunta sama kuin koko kohtauksessa
+        au = next(x for x in bpy.data.objects if x.type == "LIGHT" and x.data.type == "SUN"); au.data.energy *= q["aurinko"][0]; au.data.angle = math.radians(q["aurinko"][1])
     if q.get("heijaste"):                                                                 # järven kimallus valaisee kasvot alhaalta edestä
         c, kohde = q["kamera"][0], (*q["paikka"], 1.05); la = NA.valo(o.s, (c[0] * .75 + kohde[0] * .25 + .35, c[1] * .75 + kohde[1] * .25, .12), kohde, 1.0, 1.4, (1.0, .93, .80), "Heijaste"); la.visible_glossy = False; H_ = q["heijaste"]
         for ru_, t_ in zip(o.ruudut, o.t): la.data.energy = float(np.interp(t_, [x[0] for x in H_], [x[1] for x in H_])); la.data.keyframe_insert("energy", frame=int(ru_))

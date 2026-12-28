@@ -1,5 +1,5 @@
 """Kohtauksen 1 ruudut videoksi äänen kanssa. Jokainen ruutu haetaan musiikin kellosta, joten leikkaukset eivät liu'u. Kamera-ajo on liuku ison taulun yli (otos["ajo"]): siveltimenvedot pysyvät maisemassa kiinni.
-kokoa.py <ulos.mp4> [t0 t1]   |   kokoa.py arkki <kuva.jpg> <t0> <t1> <väli> [leveys]        LAHDE=r: raakaversio ilman maalausta   KOHTAUS=2 pelkkä kohtaus 2, KOHTAUS=12 molemmat yhteen menoon"""
+kokoa.py <ulos.mp4> [t0 t1]   |   kokoa.py arkki <kuva.jpg> <t0> <t1> <väli> [leveys]        kokoa.py tarkista <video.mp4> [alku]   |   LAHDE=r: raakaversio ilman maalausta   KOHTAUS=2 pelkkä kohtaus 2, KOHTAUS=12 molemmat yhteen menoon"""
 import os
 import subprocess
 import sys
@@ -66,7 +66,19 @@ def nimi(im, t):
     a = float(S_(t, q[0], q[1]) * (1 - S_(t, q[2], q[3]))); return (im * (1 - a * _v["nimi"]) + np.array([74, 64, 54]) * a * _v["nimi"]).astype(np.uint8)
 
 
+def tarkista(video, t0):
+    """Valmiista videosta: osuuko jokainen leikkaus otoslistan hetkeen, onko ääni samassa kohdassa kuin levytys, ja puuttuuko ruutuja (musta tai puolikas jono). Hetket musiikin aikaa; t0 = videon alku."""
+    raw = lambda *x: subprocess.run(["ffmpeg", "-v", "error", *x, "-"], capture_output=True).stdout; f = np.frombuffer(raw("-i", video, "-vf", "scale=48:32,format=gray", "-f", "rawvideo"), np.uint8).reshape(-1, 32, 48).astype(np.float32); d = np.abs(np.diff(f, axis=0)).mean((1, 2))
+    for o in OT.JARJESTYS[1:]:
+        a = OT.OTOKSET[o].get("nakyy", OT.OTOKSET[o]["t"][0])
+        if not t0 < a < t0 + len(f) / 24 - .1: continue
+        k = int(round((a - t0) * 24)); j = max(0, k - 8) + int(d[max(0, k - 8):k + 8].argmax()) + 1; print(f"{o}: leikkaus {a:.2f}, videossa {t0 + j / 24:.2f} ({round((j - k) / 24 * 1000):+d} ms), muutos {d[j - 1]:.0f}")
+    print("ruutuja", len(f), "mustia", int((f.mean((1, 2)) < 4).sum()), "| otosten ruudut:", " ".join(f"{o}{len(list((R(o) / (LAHDE + o)).glob('0*.jpg')))}" for o in OT.JARJESTYS))
+    s0 = max(0, t0); x, y = (np.frombuffer(raw(*q, "-ac", "1", "-ar", "8000", "-f", "s16le"), np.int16).astype(np.float32) for q in (("-ss", str(s0 - t0), "-i", video), ("-ss", str(s0), "-t", str(len(f) / 24 - (s0 - t0)), "-i", str(AANI)))); n = min(len(x), len(y)); c = np.fft.irfft(np.fft.rfft(x[:n], 2 * n) * np.conj(np.fft.rfft(y[:n], 2 * n))); j = int(c.argmax()); print("ääni", f"{(j if j < n else j - 2 * n) / 8:+.1f} ms, samankaltaisuus {c.max() / (np.linalg.norm(x[:n]) * np.linalg.norm(y[:n])):.3f}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "tarkista": tarkista(sys.argv[2], -HILJAA if len(sys.argv) < 4 else float(sys.argv[3])); sys.exit()
     if sys.argv[1] == "arkki":
         a, b, v = map(float, sys.argv[3:6]); w = int(sys.argv[6]) if len(sys.argv) > 6 else 480; A = []
         for t in np.arange(a, b, v): o, im = kuva(t); im = cv2.resize(im, (w, w * 2 // 3), interpolation=cv2.INTER_AREA); cv2.putText(im, f"{o} {t:.2f}", (10, 22), 0, .55, (0, 0, 220), 2); A.append(im)
