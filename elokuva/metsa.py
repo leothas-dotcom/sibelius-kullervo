@@ -973,7 +973,8 @@ def m08(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo(o, h, maa, math.pi - .5, (0, 0), rauha=.6)
     e.katso(e.P()["head"] + np.array([1.2, 1.4, -5.0]), .7)
-    o.hanki.jalki(HK.jono([(-6.4, -4.6), (-2.5, -1.7), (-.25, -.12)], maa, .22, .155, .075, .55, .13))   # hänen omat jälkensä vasemmasta alakulmasta hänen luokseen: samalta tasalta tulevat jäljet eivät erottuneet varjossa lainkaan. Lauman jäljet ovat puista pudonneen lumen puoliksi peittämät
+    o.hanki.reuna = .042                                                                    # murtunut lumi jäljen reunalla: ilman sitä jäljet hukkuvat varjossa leijuvaan lumipölyyn
+    o.hanki.jalki(HK.jono([(-6.4, -4.6), (-2.5, -1.7), (-.25, -.12)], maa, .28, .17, .10, .58, .13))    # hänen omat jälkensä vasemmasta alakulmasta hänen luokseen: samalta tasalta tulevat jäljet eivät erottuneet varjossa lainkaan. Lauman jäljet ovat puista pudonneen lumen puoliksi peittämät
     x = np.linspace(-9, 9, 40)
     for j, y0 in enumerate((1.7, 2.3, 2.9, 3.6, 4.4)):
         o.hanki.jalki(HK.laukkajono(np.column_stack([x, y0 + .25 * np.sin(x * .35 + j)]), maa, .10, 30 + j))
@@ -1485,6 +1486,7 @@ def m16(o):
     maa = _aapa(o)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo(o, h, maa, math.pi, (-.9, .4), a=3.4, nop=.6, rauha=.6)
+    o.hanki.jalki(HK.jono(np.column_stack([-.9 + .1 * np.sin(np.linspace(0, 6, 30)), np.linspace(-13, 0, 30)]), maa, .17, .155, .075, .60, .13))      # hän on tullut metsästä samaan tapaan kuin huipulla (m14)
     to = _kaukana(o, maa)
     ke = np.array([[np.mean([q["X"][min(i, len(q["X"]) - 1), 0] for q in to.p]) * .5, -4.5, -48.0] for i in range(len(o.t))])
     e.katso(np.vstack([ke, ke[-1:]])[:e.n], .8)
