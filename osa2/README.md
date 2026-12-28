@@ -10,7 +10,10 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
-| **Käsikirjoitus: mitä pojalle tapahtuu, 0:00–1:54 (lue ensin)** | `KASIKIRJOITUS.md` |
+| **Käsikirjoitus: mitä pojalle tapahtuu, 0:00–14:02 (lue ensin)** | `KASIKIRJOITUS.md` |
+| **Yksi kartta kaikista paikoista** (metreinä, reitit, auringon suunta, ristiriidat nykyiseen koodiin) | `kartta.json` |
+| **Otoslista kohtauksiin 6–14 tekstinä** ja saumojen korjaukset | `otoslista_6_14.json` |
+| Liikkeet ja tallenteet kohtauksiin 5–14 | `liikkeet_5_14.py` |
 | Nikon huomiot ja korjaukset (4g), tyyli ja valo, vanhat luonnokset | `EHDOTUS.md` |
 | Duuri ja molli koko osassa äänestä mitattuna | `musiikki/duuri_molli.json`, `duuri_molli.py` |
 | Tyyli, valo, työtapa (vanhat tarinaluonnokset eivät ole voimassa) | `EHDOTUS.md` |

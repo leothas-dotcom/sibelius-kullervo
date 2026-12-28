@@ -86,9 +86,9 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **2:18** Kumea näppäys, ja hän säntää karkuun. Hän juoksee tyhjän laudan ohi, ja tikut ovat heinässä hujan hajan. Kotiin päin ei pääse, joten hän juoksee ylös kalliomäkeä, missä on valoisaa. Neljä pyrähdystä, ja kolmen aikana näemme, mitä hänen takanaan on: 2:22 koivu heiluu vielä, 2:25 metsän reuna on jo kauempana, 2:28 siellä on enää tummaa metsää. 2:30 hän vain juoksee.
 
-**2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Alhaalla rannassa on mökki: nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki. Kaukana metsän takana on toinen katto, koti. Hän seisoo ja hengittää, ja isän puukko välähtää vyöllä auringossa. Täällä mikään ei saa häntä kiinni.
+**2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Alhaalla rannassa on mökki: nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki. Hän seisoo ja hengittää, ja isän puukko välähtää vyöllä auringossa. Täällä mikään ei saa häntä kiinni.
 
-**2:41** Laulu himmenee, ja hän katsoo taakseen. Hirveä ei näy. Hän pääsi karkuun! 2:43 häntä alkaa naurattaa. Edessä on pitkä kultainen heinärinne alas rantaan, ja 2:46 hän lähtee juoksemaan sitä alas kädet levällään kuin lentokone, ihan vain siksi, että se on ihanaa.
+**2:41** Laulu himmenee, ja hän katsoo taakseen. Hirveä ei näy, vain metsää, ja kaukana sen takana kodin katto. Hän pääsi karkuun! 2:43 häntä alkaa naurattaa. Edessä on pitkä kultainen heinärinne alas rantaan, ja 2:46 hän lähtee juoksemaan sitä alas kädet levällään kuin lentokone, ihan vain siksi, että se on ihanaa.
 
 **2:49** Kovin kohta. Kaukaa näkyy iso kultainen rinne ja pieni poika, joka tulee sitä alas aivan liian lujaa. Hän ei pysty enää pysähtymään. Jalat pettävät, ja hän katoaa pitkään heinään. Samalla jokin välähtää ilmassa: puukko lentää tupesta.
 
@@ -195,4 +195,4 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 **13:50** Viimeinen sointu syttyy alhaalta ylös, ja aurinko nousee metsän takaa. Järvellä on kolme lintua, ja yksi poika kävelee rantaa pitkin kotiin päin. Hän ei juokse.
 
 ---
-*Tarkistettavat ennen rakentamista:* yksi kartta kaikista paikoista: järvi ja ilta-aurinko samalla puolella, koti metsän takana aamuauringon puolella, mökki rannassa niityn takana, nuotio ja ruokovalli ruovikkoon asti, särkkä, lauta tien mutkan lähellä niin, että auton valot osuvat siihen. Särkän syvällä puolella pohja on mutaa, matalassa hiekkaa. Tuli kokeillaan ennen kohtausta 10 ja vedenpinta (sukellus, muta, iso aalto) ennen kohtausta 8. Puukkoa ei oteta käteen missään kuvassa: se on tupessa, ilmassa, heinässä tai pohjalla.
+*Tarkistettavat ennen rakentamista:* kaikki paikat ovat yhdessä kartassa (`kartta.json`), ja otokset luetaan siitä (`otoslista_6_14.json`). Särkän syvällä puolella pohja on mutaa, matalassa hiekkaa. Tuli kokeillaan ennen kohtausta 10 ja vedenpinta (sukellus, muta, iso aalto) ennen kohtausta 8. Puukkoa ei oteta käteen missään kuvassa: se on tupessa, ilmassa, heinässä tai pohjalla.
