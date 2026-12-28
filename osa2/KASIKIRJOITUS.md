@@ -96,11 +96,15 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 ## 6. Sama kanto (2:57–4:12)
 
-**2:57** Kuusikossa on jo hämärää, ja vieressä on iso musta kanto. 3:05 hän nousee, ja polveen sattuu. 3:14 hänen takanaan risahtaa kahdesti, ja hän pelästyy hirveä ja juoksee syvemmälle. 3:19 hän pysähtyy: joka puolella on samanlaisia runkoja.
+**2:57** Kuusikossa on jo hämärää, ja vieressä on iso musta kanto. Ensimmäiseksi hän katsoo vyötään. 3:05 isän puukko on tupessa, ja hän huokaisee.
 
-**3:27** Hän lähtee kävelemään oikealle ja katoaa kuvasta. Hetken päästä hän tulee vasemmalta takaisin saman kannon luo. 3:36 uudestaan. 3:42 juosten. 3:46 melodia katkeaa, ja hän seisoo taas kannon edessä.
+**3:14** Kaksi oksaa heilahtaa hänen takanaan. Hän jähmettyy: onko se hirvi? 3:19 yksi sointu jää soimaan yksin, ja hän kuuntelee. 3:22 aivan hiljaista. Mitään ei tule. Takaisin ylös hän ei uskalla, koska hirvi on siellä.
 
-**3:47** Hän istuu maahan eikä tee mitään. 3:59 yhden rungon kylkeen osuu kultaista valoa, joka lainehtii. Sellaista tulee vain vedestä. 4:04 se katoaa, 4:06 se palaa heikompana. Hän nousee ja kävelee sitä kohti.
+**3:27** Hän lähtee kävelemään oikealle ja katoaa kuvasta. Hetken päästä hän tulee vasemmalta takaisin saman kannon luo. 3:36 hän lähtee uudestaan, nyt nopeammin, ja tulee taas kannolle. 3:42 hän juoksee. 3:46 melodia katkeaa kesken, ja hän seisoo saman kannon edessä.
+
+**3:47** Hän istuu maahan, eikä tee mitään. Ensimmäisen kerran koko elokuvassa hän on aivan paikallaan.
+
+**3:59** Yhden rungon kylkeen osuu kultaista valoa, joka väreilee niin kuin veden heijastus. 4:04 se katoaa. 4:06 se palaa heikompana, ja nyt hän näkee runkojen välissä kimalluksen. Järvi! Hän nousee ja kävelee sitä kohti, eikä juokse. 4:11 hän on viimeisten oksien edessä.
 
 ## 7. Rinnakkain (4:12–5:34)
 
