@@ -9,20 +9,21 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import levy
 
 J = Path(__file__).resolve().parents[2]; SR, H = 22050, 256
 NIMET = "C Cis D Dis E F Fis G Gis A B H".split(); nimi = lambda m: f"{NIMET[int(round(m)) % 12]}{int(round(m)) // 12 - 1}"
 VAL = [("jouset", ("Bowed string instrument", "String section")), ("viulu", ("Violin, fiddle",)), ("sello", ("Cello",)), ("basso", ("Double bass",)), ("näppäily", ("Pizzicato", "Plucked string instrument")), ("huilu", ("Flute",)), ("klarinetti", ("Clarinet",)), ("puupuhaltimet", ("Wind instrument, woodwind instrument",)), ("käyrätorvi", ("French horn",)), ("trumpetti", ("Trumpet",)), ("pasuuna", ("Trombone",)), ("vasket", ("Brass instrument",)), ("patarumpu", ("Timpani", "Drum roll"))]
-_z = np.load(J / "build/berglund1970_osa2/panns_kehykset.npz"); _l = list(_z["luokat"]); Z = np.stack([_z["P"][:, [_l.index(c) for c in cc]].max(1) for _, cc in VAL]); Z = np.clip(Z / (np.percentile(Z, 99.3, axis=1, keepdims=True) + 1e-6), 0, 1)       # kukin soitin omaan huippuunsa verrattuna
+_z = np.load(levy.koonti("panns_kehykset.npz")); _l = list(_z["luokat"]); Z = np.stack([_z["P"][:, [_l.index(c) for c in cc]].max(1) for _, cc in VAL]); Z = np.clip(Z / (np.percentile(Z, 99.3, axis=1, keepdims=True) + 1e-6), 0, 1)       # kukin soitin omaan huippuunsa verrattuna
 
 
 def patka(a, b, ulos=None, out=sys.stdout):
-    v = 1.0; x, _ = librosa.load(J / "build/berglund1970_osa2/soundtrack.wav", sr=SR, offset=max(0, a - v), duration=b - a + 2 * v); t0 = max(0, a - v); B = 36; n = 7 * B
+    v = 1.0; x, _ = librosa.load(levy.aani(), sr=SR, offset=max(0, a - v), duration=b - a + 2 * v); t0 = max(0, a - v); B = 36; n = 7 * B
     C = np.abs(librosa.cqt(x, sr=SR, hop_length=H, fmin=librosa.note_to_hz("C1"), n_bins=n, bins_per_octave=B, sparsity=.01)); D = librosa.amplitude_to_db(C, ref=.05, amin=1e-5, top_db=None); tt = t0 + np.arange(C.shape[1]) * H / SR
     o = np.maximum(D[:, 3:] - D[:, :-3], 0).clip(0, 25)[(D[:, 3:] > np.percentile(D, 55)).any(1)].mean(0); o = np.r_[0, 0, o, 0]; o = o - np.convolve(o, np.ones(41) / 41, 'same'); o = np.maximum(o, 0) / (np.percentile(o, 98) + 1e-6); p = librosa.util.peak_pick(o, pre_max=6, post_max=6, pre_avg=20, post_avg=20, delta=.22, wait=7); r = 20 * np.log10(librosa.feature.rms(y=x, frame_length=2048, hop_length=H)[0] + 1e-7); sc = librosa.feature.spectral_centroid(y=x, sr=SR, hop_length=H)[0]
     S = C[::1]; puoli = np.stack([S[max(0, 3 * k - 1):3 * k + 2].max(0) for k in range(n // 3)]); harm = puoli.copy()
     for q, w in ((12, .5), (19, .33), (24, .25)): harm[:-q] += w * puoli[q:]; harm[q:] -= .55 * w * puoli[:-q]                                             # yläsävelet perussävelelle
-    tahdit = json.load(open(J / "annotations/ajat_berglund1970_osa2.json", encoding="utf8")).get("tahdit", {}); tahdit = {int(k): float(z) for k, z in (tahdit.items() if isinstance(tahdit, dict) else enumerate(tahdit, 1)) if z is not None}
+    tahdit = json.load(open(levy.polku("ajat"), encoding="utf8")).get("tahdit", {}); tahdit = {int(k): float(z) for k, z in (tahdit.items() if isinstance(tahdit, dict) else enumerate(tahdit, 1)) if z is not None}
     print(f"# {a}-{b} s. Alukkeet (aika, voimakkuus suhteessa pätkän huippuihin):"); print(" ".join(f"{tt[i]:.2f}({o[i]:.1f})" for i in p if a <= tt[i] < b)); print("# aika | voima dB | muutos | kirkkaus Hz | basso | korkein selvä | vahvimmat sävelet | tahti | koneen soitinarvio")
     ed = None
     for t in np.arange(a, b, .5):

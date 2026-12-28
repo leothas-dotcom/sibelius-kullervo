@@ -17,6 +17,8 @@ from scipy.spatial import ConvexHull
 
 J = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(J / "osa2/kohtaus2"), str(J / "osa2/kohtaus1"), str(J / "elokuva")]
 import tikku as T
+sys.path.insert(0, str(Path(__file__).resolve().parent / "musiikki"))
+import levy
 
 OT, LI, LE, C = T.OT, T.LI, T.LE, T.C
 HEINA = dict(niitty=(.42, .78), rinne=(.55, .95), maki=(.10, .28), metsa=(.06, .16))      # heinän pituus (m)
@@ -230,7 +232,7 @@ def video(ulos, otokset, w=960, prosesseja=3):
     with Pool(prosesseja) as P: P.map(_tyo, A, chunksize=1)
     lista = kan / "lista.txt"; fr = int(round((T1 - T0) * 12)); alut = np.array([OT.OTOKSET[n]["t"][0] for n in N]); R = []
     for j in range(fr): t = T0 + j / 12; n = N[int(np.searchsorted(alut, t + 1e-6, "right")) - 1]; F = sorted(int(f.stem.split("_")[-1]) for f in kan.glob(f"{n}_*.jpg")) if not R or R[-1][0] != n else R[-1][2]; i = min(F, key=lambda x: abs(x / 24 - (t - OT.OTOKSET[n]["t"][0]))); R.append((n, i, F))
-    lista.write_text("".join(f"file '{n}_{i:05d}.jpg'\nduration {1 / 12:.6f}\n" for n, i, _ in R)); r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-ss", str(T0), "-t", str(T1 - T0), "-i", str(J / "build/berglund1970_osa2/soundtrack.wav"), "-r", "24", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(ulos)]); print(fr, "ruutua", round(T1 - T0, 2), "s, ffmpeg", r.returncode)
+    lista.write_text("".join(f"file '{n}_{i:05d}.jpg'\nduration {1 / 12:.6f}\n" for n, i, _ in R)); r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-ss", str(T0), "-t", str(T1 - T0), "-i", str(levy.aani()), "-r", "24", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(ulos)]); print(fr, "ruutua", round(T1 - T0, 2), "s, ffmpeg", r.returncode)
 
 
 if __name__ == "__main__":

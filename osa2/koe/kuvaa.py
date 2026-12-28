@@ -1,4 +1,6 @@
 """Blenderissä: kuvaa.py -- <uloskansio> <LxK> <näytteet> [ruudut pilkuin | alku:loppu:väli] : kuva + vetojen ohjeet (normaali, liike, esine, syvyys, suunta) joka ruudusta."""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "musiikki"))
+from cuet import cue                                                                      # kaikki ajat musiikista: cuet.json ja tapahtumat.json
 import os, pathlib, sys, time, traceback
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "elokuva"))
 a = sys.argv[sys.argv.index("--") + 1:]; ulos = pathlib.Path(a[0]); ulos.mkdir(parents=True, exist_ok=True)
@@ -8,7 +10,7 @@ try:
     from otos import Otos
     import nayttamo as N, ranta as R0, importlib.util
     sp = importlib.util.spec_from_file_location("kesaranta", pathlib.Path(__file__).with_name("ranta.py")); KR = importlib.util.module_from_spec(sp); sp.loader.exec_module(KR)
-    T0, T1 = 50.2, 61.0
+    T0, T1 = cue("rantaan_kahlaus", 1.2), cue("lahtee_etsimaan", 1.7)
     t = time.time(); o = Otos(T0, T1, 24); KR.nayttamo(o)
     for nimi, fn in (("poika", "lisaa_poika"), ("joutsen", "lisaa_joutsenet")):
         if os.environ.get("ILMAN") and nimi in os.environ["ILMAN"]: continue

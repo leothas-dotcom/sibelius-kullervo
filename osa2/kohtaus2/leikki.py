@@ -19,6 +19,7 @@ KIVI = np.array([.13, .17, LK["kivi"]])                                         
 LOVI, LOVEN_SYV, LOVEN_LEV = -.530 + .046 * np.arange(10), .007, .013                       # kymmenen lovea laudan matalassa päässä: tikut pysyvät rivissä, ja tyhjä rivi näkyy
 OKSA = np.array([.45, -9.0, 5.4])                                                         # hongan alin oksa, johon viisi tikkua jää
 VAIHTO = OT.OTOKSET["T"]["t"][0] - .01                                                     # leikkauksessa K -> T hän on kerännyt tikut ja kääntänyt laudan takaisin
+ENNEN = OT.OTOKSET["P"]["t"][0] - 1.4                                                    # hetki, jolloin heinä on vielä koskematta: jälki alkaa vasta tämän jälkeen
 _T = dict(tikut=[], lauta=None)
 
 
@@ -52,9 +53,9 @@ def jalki(h=None, loki=None):
         t = np.arange(r[0][0], OT.OTOKSET["P"]["t"][1] + .04, 1 / 24); p = LI.esitys("P", types.SimpleNamespace(t=t), h).P()["root"]; X = np.column_stack([p[:, 0], -p[:, 2]]); ka = np.exp(-.5 * (np.arange(-9, 10) / 4) ** 2); X = np.stack([np.convolve(np.pad(X[:, c], 9, "edge"), ka / ka.sum(), "valid") for c in (0, 1)], 1); oma = [0]
         for i in range(1, len(X)):
             if np.hypot(*(X[i] - X[oma[-1]])) > .30: oma.append(i)
-        R = Reitti(np.vstack([alku, X[oma]])); i0 = Reitti(np.vstack([alku, X[oma][:1]])).L; s = np.r_[0, i0 + np.r_[0, np.cumsum(np.hypot(*np.diff(X[oma], axis=0).T))]]; s *= R.L / s[-1]; a = np.r_[75.0, t[oma]]; lahde = "liikkeestä"
+        R = Reitti(np.vstack([alku, X[oma]])); i0 = Reitti(np.vstack([alku, X[oma][:1]])).L; s = np.r_[0, i0 + np.r_[0, np.cumsum(np.hypot(*np.diff(X[oma], axis=0).T))]]; s *= R.L / s[-1]; a = np.r_[ENNEN, t[oma]]; lahde = "liikkeestä"
     except Exception as e:
-        R = Reitti(OT.JALKI); s, a, m = [0.0], [75.0], 0.0
+        R = Reitti(OT.JALKI); s, a, m = [0.0], [ENNEN], 0.0
         for ti, q in r: k = np.flatnonzero(R.s >= m); m = float(R.s[k[np.hypot(*(R.X[k] - q).T).argmin()]]); s.append(max(m, s[-1] + 1e-3)); a.append(ti)
         lahde = f"OT.JALKI ({e})"
     if loki: print("jälki", lahde, f"{R.L:.1f} m", file=loki)
@@ -94,7 +95,7 @@ def heinassa(d, t):
         e = f - s + .8 * (d["viive"][i] / 1.7); g = S_(e, -.60, .25) * (1 - S_(e, .3, 4.6)) - .14 * np.exp(-((e - 5.2) / .8) ** 2); k = np.exp(-1.1 * ((dd - .10 * np.sin(2.6 * s)) / q["lev"]) ** 2) * (1 + .14 * np.cos(5.6 * s)) * S_(s, -.2, 1.0) * (1 if "sammuu" in q else 1 - S_(s, R.L - 2.5, R.L)) * vo; th = 1.15 * g * k * d["oma"][i]
         v = T + np.column_stack([-T[:, 1], T[:, 0]]) * (.6 * np.sign(dd) * S_(np.abs(dd), .05, .6))[:, None]; v /= np.linalg.norm(v, axis=1, keepdims=True); ax[i] += th * v[:, 0]; ay[i] += th * v[:, 1]; va[i] += np.clip(1.15 * g * k, 0, 1); ja[i] = np.maximum(ja[i], .90 * np.clip(g * k, 0, 1))
     i, ai, ydin, reuna, v = d["jalki"]
-    if t > 75.0 and len(i):
+    if t > ENNEN and len(i):
         a = S_(t - ai, -.04, .22); th = a * (JALKI['makaa'] * ydin + JALKI['nojaa'] * reuna * (1 - ydin)); v = v / np.linalg.norm(v, axis=1, keepdims=True); j = d["kaatuu"]; ax[i] = ax[i] * (1 - a * reuna) + j * th * v[:, 0]; ay[i] = ay[i] * (1 - a * reuna) + j * th * v[:, 1]; ja[i] = np.maximum(ja[i], a * JALKI['valo'] * (ydin + JALKI['reunan_valo'] * reuna * (1 - ydin)))
     return ax * d["jaykka"], ay * d["jaykka"], np.clip(va, 0, 1), ja
 

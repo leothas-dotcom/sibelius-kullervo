@@ -1,6 +1,6 @@
 # II osa, Kullervon nuoruus: kuunteluopas
 
-Berglund / Bournemouth 1970, 14:02. **Neljäs versio 28.12.2026:** koko levytys kuunneltu kahteen kertaan 10 sekunnin paloina äänestä mitattujen kuvien avulla (`kuuntele.py`), ja jokainen aika verrattu äänen alkuun (`hetki.py`, tyypillinen ero 0,04 s). Luettelossa on 659 tapahtumaa. Partituuria ei ole käytetty. Tämä sivu on generoitu (`opas.py`); täydellinen luettelo yksityiskohtineen on `tapahtumat.json`, toistuvat teemat `teemat.json`.
+Berglund / Bournemouth SO 1970, 14:02. **Neljäs versio 28.12.2026:** koko levytys kuunneltu kahteen kertaan 10 sekunnin paloina äänestä mitattujen kuvien avulla (`kuuntele.py`), ja jokainen aika verrattu äänen alkuun (`hetki.py`, tyypillinen ero 0,04 s). Luettelossa on 660 tapahtumaa. Partituuria ei ole käytetty. Tämä sivu on generoitu (`opas.py`); täydellinen luettelo yksityiskohtineen on `tapahtumat.json`, toistuvat teemat `teemat.json`.
 
 **Merkit:** **lihavoitu** = jokainen salissa huomaa · tavallinen = muusikko huomaa · (?) = epävarma tai todennäköinen. Soittimet ovat arvioita, koska kone erottaa puhaltimet heikosti. Levyn noin 50 hertsin hurina (G1) kuuluu läpi koko osan eikä ole soittoa.
 
@@ -72,7 +72,7 @@ Kaikki ahtautuu muutaman sävelen ympärille, basso askeltaa näppäillen. Kolme
 - *1:11,1, 1:11,5 ja 1:11,9: kolme työntöä, viimeinen kovin*
 - *1:15,3: basso lakkaa ja viulut nousevat yksin*
 
-*19 tapahtumaa, tässä 14. ▶ = tarinan hetki (kohtaus ja teko).*
+*20 tapahtumaa, tässä 15. ▶ = tarinan hetki (kohtaus ja teko).*
 
 - 0:53,2 **Uusi kudos: basso näppäilee vuorotellen A2:ta ja E3:a tasaisina iskuina, noin 0,45 s välein.** *sellot ja bassot, näppäily* · Kestävä bassopohja vaihtuu askelluksi; a-molli h-mollin tilalle ▶ **2:** Basso näppäilee tasaisesti
 - 0:53,4 **Junnaava sävelmä H–C–C–C–A, sitten nopeammin H–G ja pitkä A, oktaaveissa.** *viulut kahdessa oktaavissa (C4 ja C5)* · Kaikki mahtuu pienen terssin ympärille, laulun leveän kaaren vastakohta
@@ -84,6 +84,7 @@ Kaikki ahtautuu muutaman sävelen ympärille, basso askeltaa näppäillen. Kolme
 - 1:04,3 Toinen syöksy alas C6:sta D4:ään, voima samalla -45 dB:iin. *ensiviulut* · Terävämpi alku kuin ensimmäisellä (kohdan voimakkain aluke 64,40)
 - 1:05,0 Sävelmä siirtyy askeleen ylös: C–D–D–D–H, sitten C ja pitkä A. *viulut, alempi oktaavi D4 nyt johdossa* · Kolmas kerta, ahtaus alkaa paineistua ▶ **2:** Yhden ison puun takana on hyvä piilopaikka
 - 1:08,8 Kolmas C6-huuto ja syöksy, joka häviää jo H4:n paikkeilla tyhjään (-44 dB). *ensiviulut* · Heikompi; tämän jälkeen huutoa ei enää tule ▶ **2:** Viulu soi kolmannen kerran
+- 1:10,0 Kolmannen huudon perässä viulut syöksyvät alas niin kuin kahdella ensimmäisellä kerralla, mutta syöksy kuivuu jo H4:n paikkeilla. *viulut*
 - 1:10,5 Sävelmästä irtoaa kaksi säveltä, ja ne heiluvat edestakaisin: D–E–D–E–D. *keskirekisteri, viulut soinnun G-kielellä ?* · Aihe pilkkoutuu, lauseet katkeavat kesken ▶ **2:** Puiden välistä näkyy niitty, ja siellä heinä liikkuu
 - 1:11,0 **Kolme työntöä peräkkäin, joka kerta kovempi: 71,1, 71,5, 71,9 (-30, -28,5, -27,5 dB).** *jouset* · 16 dB:n nousu edellisestä pohjasta ▶ **2:** Kolme tönäisyä orkesterissa, jokainen kovempi
 - 1:13,0 Sama heiluminen kerrataan: C4–G4, E4–D4, C4–G4 ja nyt A4. *viulut* · Toinen kerta pääsee sävelen pitemmälle

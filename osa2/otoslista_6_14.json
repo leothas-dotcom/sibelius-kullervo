@@ -3,8 +3,12 @@
  "otokset": [
   {
    "kohtaus": 6,
-   "alku_s": 177.4,
-   "loppu_s": 179.8,
+   "alku": {
+    "cue": "puukko_poissa"
+   },
+   "loppu": {
+    "cue": "2.59a"
+   },
    "aihe": "Hän istuu yksin siinä, mihin kaatui, ja puukko on poissa.",
    "mita_nakyy": "Selkä meihin päin, valkoinen paita pitkän heinän keskellä, kaatunut heinä ympärillä, edessä kultainen rinne alas rannan kuusiin. Vasen puoli rajataan niin, ettei puukon paikka (-2,3; 19,8) ole kuvassa.",
    "kuvakoko": "kokokuva",
@@ -15,8 +19,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 179.8,
-   "loppu_s": 183.2,
+   "alku": {
+    "cue": "2.59a"
+   },
+   "loppu": {
+    "cue": "3.03a"
+   },
    "aihe": "Hän tajuaa, mitä on kadonnut.",
    "mita_nakyy": "Kasvot heinän korsien välistä. Naurusta ei ole mitään jäljellä, katse on vyössä. Kädet jäävät kuvan alle.",
    "kuvakoko": "lähikuva",
@@ -27,8 +35,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 183.2,
-   "loppu_s": 185.9,
+   "alku": {
+    "cue": "3.03a"
+   },
+   "loppu": {
+    "cue": "nousee_katsoo_ymparilleen"
+   },
    "aihe": "Hänen silmistään: seinä samanlaisia korsia.",
    "mita_nakyy": "Pelkkää heinää istuvan lapsen silmien korkeudelta. Korret huojuvat hitaasti, eikä niiden välistä näe metriäkään.",
    "kuvakoko": "yksityiskohta",
@@ -39,8 +51,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 185.9,
-   "loppu_s": 189.8,
+   "alku": {
+    "cue": "nousee_katsoo_ymparilleen"
+   },
+   "loppu": {
+    "cue": "3.09a"
+   },
    "aihe": "Hän nousee etsimään.",
    "mita_nakyy": "Hän kampeaa itsensä pystyyn heinästä. Tyhjä tuppi näkyy oikealla lonkalla, kun vartalo oikenee.",
    "kuvakoko": "puolikuva",
@@ -51,8 +67,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 189.8,
-   "loppu_s": 199.3,
+   "alku": {
+    "cue": "3.09a"
+   },
+   "loppu": {
+    "cue": "yksi_sointu_iso_rinne"
+   },
    "aihe": "Hän katsoo koko kierroksen, ja joka suunnassa on samaa heinää.",
    "mita_nakyy": "Hän kääntyy hitaasti ympäri. Kuva alkaa puolikuvasta ja loittonee kokokuvaksi, kunnes heinä täyttää kaiken hänen ympärillään. Taivasta ei näy.",
    "kuvakoko": "kokokuva",
@@ -63,8 +83,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 199.3,
-   "loppu_s": 203.3,
+   "alku": {
+    "cue": "yksi_sointu_iso_rinne"
+   },
+   "loppu": {
+    "cue": "3.23a"
+   },
    "aihe": "Iso rinne, yksi kivi ja pieni poika.",
    "mita_nakyy": "Koko heinärinne ylhäältä: poika pienenä valkoisena täplänä, kivi hänestä alempana, sitten rannan kuuset ja järvi. Vain yksi ura tulee mäeltä. Puukosta ei näy välähdystäkään.",
    "kuvakoko": "yleiskuva",
@@ -75,8 +99,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 203.3,
-   "loppu_s": 207.2,
+   "alku": {
+    "cue": "3.23a"
+   },
+   "loppu": {
+    "cue": "kulkee_heinan_lapi"
+   },
    "aihe": "Hän päättää, mistä aloittaa.",
    "mita_nakyy": "Kasvot. Katse kulkee kaukaa lähelle ja pysähtyy maahan hänen eteensä. Suu on tiukkana.",
    "kuvakoko": "lähikuva",
@@ -87,8 +115,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 207.2,
-   "loppu_s": 213,
+   "alku": {
+    "cue": "kulkee_heinan_lapi"
+   },
+   "loppu": {
+    "cue": "3.33a"
+   },
    "aihe": "Ensimmäinen yritys: hän kulkee katse maassa, ei löydä ja kääntyy.",
    "mita_nakyy": "Hän kahlaa polvia myöten heinässä kuvan poikki oikealle, siis poispäin puukosta. 210,8 hän on kääntymässä ja lähtee takaisin.",
    "kuvakoko": "kokokuva",
@@ -99,8 +131,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 213,
-   "loppu_s": 216.1,
+   "alku": {
+    "cue": "3.33a"
+   },
+   "loppu": {
+    "cue": "kolmas_yritys"
+   },
    "aihe": "Toinen yritys, heinän sisältä nähtynä.",
    "mita_nakyy": "Matalalta korsien välistä: hän tulee meitä kohti pää painuksissa ja katsoo maahan. Korret peittävät jalat ja kädet.",
    "kuvakoko": "puolikuva",
@@ -111,8 +147,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 216.1,
-   "loppu_s": 220.5,
+   "alku": {
+    "cue": "kolmas_yritys"
+   },
+   "loppu": {
+    "cue": "3.40a"
+   },
    "aihe": "Kolmas yritys, nyt hätäisempi.",
    "mita_nakyy": "Hän kävelee nopeasti ja vaihtaa suuntaa. Heinässä näkyy jo kaksi risteävää uraa, ja hän kulkee omien jälkiensä yli.",
    "kuvakoko": "kokokuva",
@@ -123,8 +163,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 220.5,
-   "loppu_s": 222,
+   "alku": {
+    "cue": "3.40a"
+   },
+   "loppu": {
+    "cue": "juoksee_ympari_rinnetta"
+   },
    "aihe": "Aika loppuu: varjo on lähtenyt nousemaan rinnettä.",
    "mita_nakyy": "Kuusten terävälatvainen varjo rinteen alaosassa. Sen reuna liikkuu heinän yli ylöspäin.",
    "kuvakoko": "yleiskuva",
@@ -135,8 +179,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 222,
-   "loppu_s": 225,
+   "alku": {
+    "cue": "juoksee_ympari_rinnetta"
+   },
+   "loppu": {
+    "cue": "3.45a"
+   },
    "aihe": "Hän juoksee sinne tänne, ja heinä kaatuu joka suuntaan.",
    "mita_nakyy": "Ylhäältä: valkoinen paita kiertää rinteellä, ja jokainen askel jättää uuden uran vanhojen päälle. Puukon kohta jää kuvan reunan ulkopuolelle.",
    "kuvakoko": "yleiskuva",
@@ -147,8 +195,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 225,
-   "loppu_s": 227.4,
+   "alku": {
+    "cue": "3.45a"
+   },
+   "loppu": {
+    "cue": "istuu_kivelle"
+   },
    "aihe": "Hän pysähtyy kesken: koko rinne on tallattu eikä puukkoa ole.",
    "mita_nakyy": "Viimeiset juoksuaskeleet, ja hän jää seisomaan hengästyneenä. Takana heinä on kaatunut joka suuntaan.",
    "kuvakoko": "kokokuva",
@@ -159,8 +211,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 227.4,
-   "loppu_s": 233.9,
+   "alku": {
+    "cue": "istuu_kivelle"
+   },
+   "loppu": {
+    "cue": "3.53b"
+   },
    "aihe": "Hän luovuttaa ja istuu kivelle, ja varjo tulee.",
    "mita_nakyy": "Takaa: hän istuu kivelle keskelle tallattua heinää, ja pää painuu. Kuusten varjo nousee rinnettä häntä kohti ja koskee jalkoihin.",
    "kuvakoko": "kokokuva",
@@ -171,8 +227,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 233.9,
-   "loppu_s": 236.7,
+   "alku": {
+    "cue": "3.53b"
+   },
+   "loppu": {
+    "cue": "3.56a"
+   },
    "aihe": "Viimeinen valo lähtee hänestä.",
    "mita_nakyy": "Sivulta hartiat ja painunut pää. Varjon raja nousee paidasta kaulaan ja tukkaan, ja lopulta vain muutama hius hehkuu.",
    "kuvakoko": "lähikuva",
@@ -183,8 +243,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 236.7,
-   "loppu_s": 239.9,
+   "alku": {
+    "cue": "3.56a"
+   },
+   "loppu": {
+    "cue": "valahdys_1"
+   },
    "aihe": "Rinne on hämärä, ja hän on siinä yksin.",
    "mita_nakyy": "Koko tallattu rinne on varjossa, ja hän istuu pienenä kivellä. Vain mäen laki kaukana ylhäällä on vielä kultainen.",
    "kuvakoko": "yleiskuva",
@@ -195,8 +259,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 239.9,
-   "loppu_s": 241.9,
+   "alku": {
+    "cue": "valahdys_1"
+   },
+   "loppu": {
+    "cue": "4.01a"
+   },
    "aihe": "Yksi säde osuu heinään, ja siellä välähtää.",
    "mita_nakyy": "Hämärä heinä, jonka yli piirtyy kapea valojuova. Juovan päässä syttyy pieni kirkas piste.",
    "kuvakoko": "yleiskuva",
@@ -207,8 +275,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 241.9,
-   "loppu_s": 244.6,
+   "alku": {
+    "cue": "4.01a"
+   },
+   "loppu": {
+    "cue": "valo_katoaa"
+   },
    "aihe": "Hän nostaa päänsä ja näkee sen.",
    "mita_nakyy": "Sivulta: pää on alhaalla, sitten se nousee ja katse löytää pisteen kuvan ulkopuolelta. Me näimme sen ennen häntä.",
    "kuvakoko": "puolikuva",
@@ -219,8 +291,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 244.6,
-   "loppu_s": 246,
+   "alku": {
+    "cue": "valo_katoaa"
+   },
+   "loppu": {
+    "cue": "valahdys_2"
+   },
    "aihe": "Se on poissa.",
    "mita_nakyy": "Sama näkymä heinään kuin äsken, mutta juova on sammunut. Pelkkää harmaanvihreää heinää.",
    "kuvakoko": "yleiskuva",
@@ -231,8 +307,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 246,
-   "loppu_s": 247,
+   "alku": {
+    "cue": "valahdys_2"
+   },
+   "loppu": {
+    "cue": "4.07a"
+   },
    "aihe": "Se on puukko.",
    "mita_nakyy": "Heinän sisältä läheltä: messinkihela ja vähän terää korsien välissä. Heikko välähdys kulkee metallin yli.",
    "kuvakoko": "yksityiskohta",
@@ -243,8 +323,12 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 247,
-   "loppu_s": 248.3,
+   "alku": {
+    "cue": "4.07a"
+   },
+   "loppu": {
+    "cue": "4.08a"
+   },
    "aihe": "Hän nousee eikä irrota katsettaan.",
    "mita_nakyy": "Takaa: hän nousee kiveltä ja lähtee heti ylärinteeseen. Kaukana edessä näkyy heikko piste.",
    "kuvakoko": "kokokuva",
@@ -255,8 +339,13 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 248.3,
-   "loppu_s": 250.7,
+   "alku": {
+    "cue": "4.08a"
+   },
+   "loppu": {
+    "cue": "valahdys_2",
+    "siirto": 4.7
+   },
    "aihe": "Hän kävelee pistettä kohti niin kuin se voisi karata.",
    "mita_nakyy": "Hän tulee meitä kohti varovasti. Katse on koko ajan samassa kohdassa kuvan alareunan alapuolella.",
    "kuvakoko": "puolikuva",
@@ -267,8 +356,14 @@
   },
   {
    "kohtaus": 6,
-   "alku_s": 250.7,
-   "loppu_s": 252,
+   "alku": {
+    "cue": "valahdys_2",
+    "siirto": 4.7
+   },
+   "loppu": {
+    "cue": "kumartuu_hiljaisuus",
+    "siirto": 1.0
+   },
    "aihe": "Hän kumartuu sen ylle ja pidättää hengitystään.",
    "mita_nakyy": "Kasvot ja hartiat kumartuvat meitä kohti. Puukko on kuvan alapuolella, ja siitä heijastuva valo osuu leukaan ja poskeen. Käsiä ei näy, mihinkään ei kosketa.",
    "kuvakoko": "lähikuva",
@@ -279,8 +374,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 252,
-   "loppu_s": 254,
+   "alku": {
+    "cue": "kumartuu_hiljaisuus",
+    "siirto": 1.0
+   },
+   "loppu": {
+    "cue": "klarinetti_alkaa_juoksu"
+   },
    "aihe": "Se löytyi: puukko on tupessa, ja hän ponnahtaa ilmaan.",
    "mita_nakyy": "Ensimmäisessä ruudussa tuppi oikealla lonkalla täyttää kuvan, ja puukko on siinä. Samassa hän ponnahtaa, rajaus aukeaa ja koko poika on ilmassa heinän yllä taivasta vasten. Hän putoaa heinän taakse, ja lopuksi näkyy vain heiluva heinä.",
    "kuvakoko": "kokokuva",
@@ -291,8 +391,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 254,
-   "loppu_s": 257,
+   "alku": {
+    "cue": "klarinetti_alkaa_juoksu"
+   },
+   "loppu": {
+    "cue": "4.17a"
+   },
    "aihe": "Hän lähtee juoksemaan, koska ilo ei mahdu paikalleen.",
    "mita_nakyy": "Sivulta: hän syöksyy heinästä juoksuun alamäkeen, kuvassa vasemmalta oikealle. Tallatut urat jäävät taakse.",
    "kuvakoko": "kokokuva",
@@ -303,8 +407,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 257,
-   "loppu_s": 260,
+   "alku": {
+    "cue": "4.17a"
+   },
+   "loppu": {
+    "cue": "4.20a"
+   },
    "aihe": "Pieni poika ja pitkä alamäki, joka on nyt pelkkää huvia.",
    "mita_nakyy": "Laajasti ylhäältä takaa: sama rinne kuin 199,3, mutta nyt hän on jo alhaalla ja menee kovaa. Ura juoksee hänen perässään, järvi hohtaa kuusten takana.",
    "kuvakoko": "yleiskuva",
@@ -315,8 +423,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 260,
-   "loppu_s": 263,
+   "alku": {
+    "cue": "4.20a"
+   },
+   "loppu": {
+    "cue": "tumma_sointu_tuppi"
+   },
    "aihe": "Hän nauraa ääneen.",
    "mita_nakyy": "Hän juoksee meitä kohti, kasvot täynnä naurua ja tukka ilmassa. Trillin alkaessa kaksi pääskyä kaartaa hänen ylitseen.",
    "kuvakoko": "puolikuva",
@@ -327,8 +439,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 263,
-   "loppu_s": 265.1,
+   "alku": {
+    "cue": "tumma_sointu_tuppi"
+   },
+   "loppu": {
+    "cue": "4.25a"
+   },
    "aihe": "Tupen suu on revennyt. Me näemme sen, hän ei.",
    "mita_nakyy": "Tuppi lonkalla juoksun tahdissa. Suun sauma on auki, ja puukko hölskyy siinä joka askeleella. Kädet eivät tule kuvaan.",
    "kuvakoko": "yksityiskohta",
@@ -339,8 +455,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 265.1,
-   "loppu_s": 267.5,
+   "alku": {
+    "cue": "4.25a"
+   },
+   "loppu": {
+    "cue": "tumma_sointu_tuppi",
+    "siirto": 4.5
+   },
    "aihe": "Hän juoksee pimeän kuusikon läpi valoa kohti.",
    "mita_nakyy": "Takaa: tumma poika mustien runkojen välissä, edessä kapea hehkuva aukko rantaan. Aukko suurenee.",
    "kuvakoko": "kokokuva",
@@ -351,8 +472,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 267.5,
-   "loppu_s": 271.1,
+   "alku": {
+    "cue": "tumma_sointu_tuppi",
+    "siirto": 4.5
+   },
+   "loppu": {
+    "cue": "4.31a"
+   },
    "aihe": "Hän tulee varjosta täyteen ilta-aurinkoon.",
    "mita_nakyy": "Järveltä päin: hän syöksyy mustien kuusten välistä rannalle, ja koko poika syttyy kultaiseksi. Hän kaartaa rantaa pitkin särkälle päin, joka on tästä suunnasta kuvassa vasemmalla.",
    "kuvakoko": "kokokuva",
@@ -363,8 +489,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 271.1,
-   "loppu_s": 273,
+   "alku": {
+    "cue": "4.31a"
+   },
+   "loppu": {
+    "cue": "4.33a"
+   },
    "aihe": "Hän juoksee kilpaa oman kuvansa kanssa veden rajassa.",
    "mita_nakyy": "Hän juoksee kuvassa oikealle tummana hahmona kimmeltävää järveä vasten. Märässä hiekassa juoksee hänen heijastuksensa.",
    "kuvakoko": "kokokuva",
@@ -375,8 +505,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 273,
-   "loppu_s": 276.3,
+   "alku": {
+    "cue": "4.33a"
+   },
+   "loppu": {
+    "cue": "tanssi_uudestaan_vedenraja"
+   },
    "aihe": "Tyyni järvi ja hiekkasärkkä, joka vie ulos sen keskelle.",
    "mita_nakyy": "Särkkä kaartuu vaaleana juovana lahden suun poikki, sen vasemmalla puolella tumma syvä vesi. Kukaan ei ole vielä siellä.",
    "kuvakoko": "yleiskuva",
@@ -387,8 +521,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 276.3,
-   "loppu_s": 279.2,
+   "alku": {
+    "cue": "tanssi_uudestaan_vedenraja"
+   },
+   "loppu": {
+    "cue": "4.39a"
+   },
    "aihe": "Hän juoksee aivan veden rajassa, ja vesi vastaa joka askeleeseen.",
    "mita_nakyy": "Vedenpinnan tasalta: hän tulee vinosti meitä kohti ja ohi, ja roiskeet nousevat kuvan etualalle.",
    "kuvakoko": "puolikuva",
@@ -399,8 +537,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 279.2,
-   "loppu_s": 283.1,
+   "alku": {
+    "cue": "4.39a"
+   },
+   "loppu": {
+    "cue": "torvet_ukkospilvi"
+   },
    "aihe": "Koko ranta on hänen.",
    "mita_nakyy": "Korkealta: kaareva rantaviiva, pieni valkoinen poika ja hänen jälkeensä jäävä renkaiden nauha matalassa vedessä.",
    "kuvakoko": "yleiskuva",
@@ -411,8 +553,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 283.1,
-   "loppu_s": 285.4,
+   "alku": {
+    "cue": "torvet_ukkospilvi"
+   },
+   "loppu": {
+    "cue": "sarkalle_juoksu"
+   },
    "aihe": "Kaksi asiaa hänen selkänsä takana: puukko on puoliksi irti ja ukkospilvi nousee.",
    "mita_nakyy": "Vyötärö ja oikea lonkka juoksussa. Puukko on noussut tupesta puoliväliin. Takana, hänen kylkensä vieressä, kohoaa tummansininen pilvi rannan ylle.",
    "kuvakoko": "lähikuva",
@@ -423,8 +569,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 285.4,
-   "loppu_s": 287.5,
+   "alku": {
+    "cue": "sarkalle_juoksu"
+   },
+   "loppu": {
+    "cue": "4.47a"
+   },
    "aihe": "Hän juoksee ulos järvelle.",
    "mita_nakyy": "Takaa: hän lähtee särkkää pitkin vesi nilkoissa. Edessä on pelkkää vettä, pisarat lentävät kahta puolta.",
    "kuvakoko": "kokokuva",
@@ -435,8 +585,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 287.5,
-   "loppu_s": 290,
+   "alku": {
+    "cue": "4.47a"
+   },
+   "loppu": {
+    "cue": "4.50a"
+   },
    "aihe": "Ohut vaalea juova, ja hän on jo sen keskellä.",
    "mita_nakyy": "Suoraan ylhäältä: särkkä kapeana kaarena, toisella puolella vihreää matalaa, toisella musta syvä. Jyrkkä reuna näkyy selvästi, ja hän juoksee aivan sen vieressä.",
    "kuvakoko": "yleiskuva",
@@ -447,8 +601,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 290,
-   "loppu_s": 292.3,
+   "alku": {
+    "cue": "4.50a"
+   },
+   "loppu": {
+    "cue": "4.52a"
+   },
    "aihe": "Vauhti ja pisarat.",
    "mita_nakyy": "Sivulta vedenpinnan tasalta: hän viilettää roiskeverhon läpi kuvassa oikealle. Pisarat ovat isoja ja lähellä, poika niiden takana.",
    "kuvakoko": "puolikuva",
@@ -459,8 +617,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 292.3,
-   "loppu_s": 294.6,
+   "alku": {
+    "cue": "4.52a"
+   },
+   "loppu": {
+    "cue": "4.54a"
+   },
    "aihe": "Hän ei ole koskaan ollut näin onnellinen, eikä katso taakseen.",
    "mita_nakyy": "Edestä: nauravat kasvot, silmät eteenpäin. Hänen takanaan puoli taivasta on jo tummansininen.",
    "kuvakoko": "lähikuva",
@@ -471,8 +633,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 294.6,
-   "loppu_s": 296.3,
+   "alku": {
+    "cue": "4.54a"
+   },
+   "loppu": {
+    "cue": "4.56a"
+   },
    "aihe": "Kauempana kuin hän on koskaan mennyt.",
    "mita_nakyy": "Kaukaa: hän on pieni piste keskellä avointa vettä. Rantaan on matkaa, ja taivas on puoliksi kultainen, puoliksi musta.",
    "kuvakoko": "yleiskuva",
@@ -483,8 +649,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 296.3,
-   "loppu_s": 299,
+   "alku": {
+    "cue": "4.56a"
+   },
+   "loppu": {
+    "cue": "hyppy_korkein"
+   },
    "aihe": "Kaksi isoa hyppyä, ja joka hypyllä puukko nousee.",
    "mita_nakyy": "Sivulta oikea kylki meihin päin: pari juoksuaskelta, hyppy, alas veteen ja heti toinen. Tupessa puukko on ensin puolivälissä, toisen hypyn jälkeen enää kärjestään kiinni.",
    "kuvakoko": "kokokuva",
@@ -495,8 +665,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 299,
-   "loppu_s": 300,
+   "alku": {
+    "cue": "hyppy_korkein"
+   },
+   "loppu": {
+    "cue": "puukko_ilmassa"
+   },
    "aihe": "Korkein hyppy, ja puukko irtoaa.",
    "mita_nakyy": "Alhaalta: hän lentää taivasta vasten. Ylimmässä kohdassa puukko irtoaa tupesta ja nousee hänen selkänsä takaa. Hän putoaa kuvasta alas, puukko jää ilmaan.",
    "kuvakoko": "kokokuva",
@@ -507,8 +681,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 300,
-   "loppu_s": 301.2,
+   "alku": {
+    "cue": "puukko_ilmassa"
+   },
+   "loppu": {
+    "cue": "5.01a",
+    "n": 1
+   },
    "aihe": "Puukko putoaa syvään veteen.",
    "mita_nakyy": "Puukko pyörii alas särkän reunan yli, osuu mustaan veteen ja on poissa. Yksi pieni roiske ja renkaat.",
    "kuvakoko": "yksityiskohta",
@@ -519,8 +698,14 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 301.2,
-   "loppu_s": 303.7,
+   "alku": {
+    "cue": "5.01a",
+    "n": 1
+   },
+   "loppu": {
+    "cue": "puukko_ilmassa",
+    "siirto": 3.7
+   },
    "aihe": "Hän ei ole huomannut mitään.",
    "mita_nakyy": "Hän juoksee viimeiset askeleet särkän päähän, hidastaa ja jää seisomaan hengästyneenä ja tyytyväisenä. Hänen takanaan vedessä leviävät vielä puukon renkaat.",
    "kuvakoko": "kokokuva",
@@ -531,8 +716,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 303.7,
-   "loppu_s": 305.4,
+   "alku": {
+    "cue": "puukko_ilmassa",
+    "siirto": 3.7
+   },
+   "loppu": {
+    "cue": "5.05a"
+   },
    "aihe": "Hän katsoo vyötään.",
    "mita_nakyy": "Hän hengittää, pää painuu, ja hymy pysähtyy kesken.",
    "kuvakoko": "puolikuva",
@@ -543,8 +733,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 305.4,
-   "loppu_s": 306.9,
+   "alku": {
+    "cue": "5.05a"
+   },
+   "loppu": {
+    "cue": "5.06a"
+   },
    "aihe": "Tuppi on tyhjä ja revennyt.",
    "mita_nakyy": "Tuppi läheltä: suu repsottaa auki, siitä tippuu vettä. Taustalla vesi.",
    "kuvakoko": "yksityiskohta",
@@ -555,8 +749,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 306.9,
-   "loppu_s": 308.4,
+   "alku": {
+    "cue": "5.06a"
+   },
+   "loppu": {
+    "cue": "5.08a"
+   },
    "aihe": "Hän ymmärtää, missä se on.",
    "mita_nakyy": "Kasvot. Katse siirtyy vyöstä sivulle veteen ja pysähtyy.",
    "kuvakoko": "lähikuva",
@@ -567,8 +765,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 308.4,
-   "loppu_s": 312.4,
+   "alku": {
+    "cue": "5.08a"
+   },
+   "loppu": {
+    "cue": "kahlaa_syvemmalle"
+   },
    "aihe": "Puukko näkyy pohjalla, aivan selvästi.",
    "mita_nakyy": "Kirkkaan veden läpi: puukko makaa tummalla mudalla, valoverkko liikkuu sen yli. Kaksi kertaa pilven ohut reuna himmentää kuvan ja valo palaa.",
    "kuvakoko": "yksityiskohta",
@@ -579,8 +781,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 312.4,
-   "loppu_s": 315.8,
+   "alku": {
+    "cue": "kahlaa_syvemmalle"
+   },
+   "loppu": {
+    "cue": "5.15a"
+   },
    "aihe": "Hän lähtee hakemaan sitä.",
    "mita_nakyy": "Takaa: hän kahlaa särkän reunan yli, ja vesi nousee reisistä vyötärölle. Jalat ja kädet ovat pinnan alla tai kuvan ulkopuolella.",
    "kuvakoko": "puolikuva",
@@ -591,8 +797,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 315.8,
-   "loppu_s": 318.6,
+   "alku": {
+    "cue": "5.15a"
+   },
+   "loppu": {
+    "cue": "5.18a"
+   },
    "aihe": "Vesi on rinnassa ja kylmää, ja hän jatkaa silti.",
    "mita_nakyy": "Edestä: vain rinta, hartiat ja pää vedenpinnan yllä. Katse on alhaalla vedessä.",
    "kuvakoko": "lähikuva",
@@ -603,8 +813,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 318.6,
-   "loppu_s": 321.2,
+   "alku": {
+    "cue": "5.18a"
+   },
+   "loppu": {
+    "cue": "pilvi_peittaa_auringon"
+   },
    "aihe": "Se on metrin päässä mutta syvemmällä kuin hän yltää.",
    "mita_nakyy": "Ylhäältä takaa: pää ja hartiat vedessä ja hänen edessään kirkkaan veden alla puukko, selvästi syvemmällä. Hän pysähtyy pohjan jyrkkenevään reunaan.",
    "kuvakoko": "kokokuva",
@@ -615,8 +829,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 321.2,
-   "loppu_s": 323.9,
+   "alku": {
+    "cue": "pilvi_peittaa_auringon"
+   },
+   "loppu": {
+    "cue": "5.23a"
+   },
    "aihe": "Pilvi peittää auringon.",
    "mita_nakyy": "Koko lahti: kulta sammuu järveltä vasemmalta oikealle, ja vesi muuttuu mustaksi. Pojan pää on pieni tumma piste.",
    "kuvakoko": "yleiskuva",
@@ -627,8 +845,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 323.9,
-   "loppu_s": 327,
+   "alku": {
+    "cue": "5.23a"
+   },
+   "loppu": {
+    "cue": "5.27a"
+   },
    "aihe": "Puukko katoaa näkyvistä.",
    "mita_nakyy": "Sama näkymä pohjaan kuin 308,4. Puukko häämöttää kahdesti heikosti, sitten pinta on musta ja peilaa vain pilveä.",
    "kuvakoko": "yksityiskohta",
@@ -639,8 +861,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 327,
-   "loppu_s": 328.3,
+   "alku": {
+    "cue": "5.27a"
+   },
+   "loppu": {
+    "cue": "salama_pohja_nakyy"
+   },
    "aihe": "Hän seisoo mustassa vedessä pää alhaalla.",
    "mita_nakyy": "Takaa: märät hartiat ja painunut pää, ympärillä musta tyyni vesi.",
    "kuvakoko": "puolikuva",
@@ -651,8 +877,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 328.3,
-   "loppu_s": 329,
+   "alku": {
+    "cue": "salama_pohja_nakyy"
+   },
+   "loppu": {
+    "cue": "5.29a"
+   },
    "aihe": "Salama: puukko on yhä siellä.",
    "mita_nakyy": "Sama näkymä pohjaan. Yhden iskun ajan kaikki näkyy sinivalkoisena: muta, puukko ja sen terävä varjo. Sitten taas mustaa.",
    "kuvakoko": "yksityiskohta",
@@ -663,8 +893,12 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 329,
-   "loppu_s": 333.3,
+   "alku": {
+    "cue": "5.29a"
+   },
+   "loppu": {
+    "cue": "hiljaisuus_ennen_ukkosta"
+   },
    "aihe": "Hän tietää nyt tarkalleen, missä se on, ja kokoaa rohkeutta.",
    "mita_nakyy": "Kasvot aivan veden yllä, vesi rinnassa. Hän ei liiku eikä irrota katsettaan pinnasta. Hengitys syvenee.",
    "kuvakoko": "lähikuva",
@@ -675,8 +909,13 @@
   },
   {
    "kohtaus": 7,
-   "alku_s": 333.3,
-   "loppu_s": 334.7,
+   "alku": {
+    "cue": "hiljaisuus_ennen_ukkosta"
+   },
+   "loppu": {
+    "cue": "hiljaisuus_ennen_ukkosta",
+    "siirto": 1.4
+   },
    "aihe": "Kaikki pysähtyy ennen kuin hän sukeltaa.",
    "mita_nakyy": "Ylhäältä: tumma pää ja vaaleat hartiat mustan veden keskellä. Viimeiset renkaat hänen ympärillään tyyntyvät.",
    "kuvakoko": "kokokuva",
@@ -687,8 +926,14 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 334.7,
-   "loppu_s": 336,
+   "alku": {
+    "cue": "hiljaisuus_ennen_ukkosta",
+    "siirto": 1.4
+   },
+   "loppu": {
+    "cue": "5.36a",
+    "n": 1
+   },
    "aihe": "Ukkonen jyrähtää, ja hän sukeltaa heti puukkoa kohti.",
    "mita_nakyy": "Hän seisoo rinta vedessä selkä meihin, juuri niin kuin edellinen kuva loppui. Jyrähdyksestä pää ja hartiat painuvat pinnan alle. Paikalle jää yksi rengas.",
    "kuvakoko": "puolikuva",
@@ -699,8 +944,14 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 336,
-   "loppu_s": 340,
+   "alku": {
+    "cue": "5.36a",
+    "n": 1
+   },
+   "loppu": {
+    "cue": "ukkonen_ensimmainen_sukellus",
+    "siirto": 5.11
+   },
    "aihe": "Näkyvissä on vain renkaita: hän on alhaalla.",
    "mita_nakyy": "Tumma vedenpinta läheltä. Viidellä lyönnillä (336,01-336,61) nousee viisi kuplaa, ja jokaisesta lähtee rengas. Toisilla viidellä (338,80-339,34) sama, vähän kauempana. Pohjaa ei näy.",
    "kuvakoko": "yksityiskohta",
@@ -711,8 +962,14 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 340,
-   "loppu_s": 343.4,
+   "alku": {
+    "cue": "ukkonen_ensimmainen_sukellus",
+    "siirto": 5.11
+   },
+   "loppu": {
+    "cue": "paa_pintaan_ei_mitaan",
+    "siirto": 2.85
+   },
    "aihe": "Hän nousee tyhjin toimin.",
    "mita_nakyy": "Pää puhkaisee pinnan aivan kameran edessä, vesi valuu tukasta silmille. Hän hengittää ja katsoo alaspäin veteen. Takana on epätarkka tyhjä särkkä.",
    "kuvakoko": "lähikuva",
@@ -723,8 +980,13 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 343.4,
-   "loppu_s": 347.2,
+   "alku": {
+    "cue": "paa_pintaan_ei_mitaan",
+    "siirto": 2.85
+   },
+   "loppu": {
+    "cue": "huuto_yksi_salama"
+   },
    "aihe": "Pieni pää mustan pilven alla: hän on yksin koko järvellä.",
    "mita_nakyy": "Lahti, matala hiekkasärkkä ja sen takana pää pienenä pisteenä. Pilvi täyttää yli puolet kuvasta. 346,2 tuuli tummentaa veden järveltä päin häntä kohti.",
    "kuvakoko": "yleiskuva",
@@ -735,8 +997,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 347.2,
-   "loppu_s": 350,
+   "alku": {
+    "cue": "huuto_yksi_salama"
+   },
+   "loppu": {
+    "cue": "huuto_kaksi_sukellus"
+   },
    "aihe": "Salama näyttää puukon, mutta hän on itse sotkenut veden.",
    "mita_nakyy": "Sama pohja samasta kulmasta kuin 5:28. Puukko häämöttää, ja sen ympärillä pöllyää muta, jonka hän potki irti. Salama räpsyy viidellä lyönnillä ja sammuu, ja vesi mustuu takaisin.",
    "kuvakoko": "yksityiskohta",
@@ -747,8 +1013,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 350,
-   "loppu_s": 352,
+   "alku": {
+    "cue": "huuto_kaksi_sukellus"
+   },
+   "loppu": {
+    "cue": "5.52a"
+   },
    "aihe": "Hän sukeltaa uudestaan, kovempaa.",
    "mita_nakyy": "Hän iskeytyy pinnan alle, ja vesi roiskuu viitenä pärskeenä. Aallot ovat jo korkeampia. Lopussa pärskeet putoavat tyhjään veteen.",
    "kuvakoko": "kokokuva",
@@ -759,8 +1029,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 352,
-   "loppu_s": 357.6,
+   "alku": {
+    "cue": "5.52a"
+   },
+   "loppu": {
+    "cue": "basso_lukittuu_aallokko"
+   },
    "aihe": "Myrsky tulee, eikä hän tiedä siitä mitään, koska hän on veden alla.",
    "mita_nakyy": "Tyhjä musta järvi. Pilven alareuna laskeutuu, ja kaukaa lähestyy tumma tuulen raja ja sen edessä ensimmäiset vaahtopäät. Häntä ei näy.",
    "kuvakoko": "yleiskuva",
@@ -771,8 +1045,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 357.6,
-   "loppu_s": 360.33,
+   "alku": {
+    "cue": "basso_lukittuu_aallokko"
+   },
+   "loppu": {
+    "cue": "salama_muta"
+   },
    "aihe": "Aallokko nousee iskuista.",
    "mita_nakyy": "Aaltojen välissä, aivan veden pinnassa. Viidellä lyönnillä viisi harjaa murtuu peräkkäin kameraa kohti. Viimeinen peittää taivaanrannan.",
    "kuvakoko": "puolikuva",
@@ -783,8 +1061,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 360.33,
-   "loppu_s": 363,
+   "alku": {
+    "cue": "salama_muta"
+   },
+   "loppu": {
+    "cue": "paa_pintaan_samea"
+   },
    "aihe": "Pohjaa ei enää ole.",
    "mita_nakyy": "Sama pohjakuva kolmannen kerran. Salama syttyy, mutta kuva on pelkkää ruskeaa mutaa. Puukkoa ei näy missään. Valo räpsyy viidesti ja sammuu.",
    "kuvakoko": "yksityiskohta",
@@ -795,8 +1077,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 363,
-   "loppu_s": 365.8,
+   "alku": {
+    "cue": "paa_pintaan_samea"
+   },
+   "loppu": {
+    "cue": "6.05b"
+   },
    "aihe": "Hän nousee sameasta vedestä ja etsii katseellaan kohtaa, jota ei enää erota.",
    "mita_nakyy": "Pää nousee ruskean veden läpi, mutaa poskella ja otsalla. Hän hengittää raskaasti. Aalto keikuttaa pintaa leuan tasalla.",
    "kuvakoko": "lähikuva",
@@ -807,8 +1093,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 365.8,
-   "loppu_s": 368.4,
+   "alku": {
+    "cue": "6.05b"
+   },
+   "loppu": {
+    "cue": "kolmas_sukellus"
+   },
    "aihe": "Aallot kasvavat hänen ympärillään, eikä hän lähde.",
    "mita_nakyy": "Järveltä nähtynä: pieni pää kahden aallon välissä ja takana tumma metsäranta. Kolme aaltoa kulkee hänen ohitseen, jokainen edellistä korkeampi.",
    "kuvakoko": "yleiskuva",
@@ -819,8 +1109,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 368.4,
-   "loppu_s": 371,
+   "alku": {
+    "cue": "kolmas_sukellus"
+   },
+   "loppu": {
+    "cue": "6.11a"
+   },
    "aihe": "Kolmas sukellus on rajuin: hän menee suoraan aallon sisään.",
    "mita_nakyy": "Aalto kohoaa hänen edessään, ja hän painuu sen alle juuri kun se murtuu. Vaahto vyöryy hänen kohtansa yli särkälle, ja viidellä lyönnillä viisi pärskettä osuu hiekkaan.",
    "kuvakoko": "kokokuva",
@@ -831,8 +1125,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 371,
-   "loppu_s": 376.2,
+   "alku": {
+    "cue": "6.11a"
+   },
+   "loppu": {
+    "cue": "6.16a"
+   },
    "aihe": "Pelkkää ruskeaa vettä: missä hän on?",
    "mita_nakyy": "Suoraan ylhäältä ruskea, pyörteilevä vesi täyttää koko kuvan. Viisi kuplaa nousee (371,92-372,50) ja sitten toiset viisi (374,52-375,10), jo harvemmassa ja pienempinä.",
    "kuvakoko": "yksityiskohta",
@@ -843,8 +1141,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 376.2,
-   "loppu_s": 378.85,
+   "alku": {
+    "cue": "6.16a"
+   },
+   "loppu": {
+    "cue": "6.18a"
+   },
    "aihe": "Koko järvi on tyhjä.",
    "mita_nakyy": "Salama valaisee koko lahden: särkkä, vaahtopäät, niemen viisi mäntyä taipuneina tuulessa. Hänen paikallaan on vain vettä.",
    "kuvakoko": "yleiskuva",
@@ -855,8 +1157,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 378.85,
-   "loppu_s": 381.5,
+   "alku": {
+    "cue": "6.18a"
+   },
+   "loppu": {
+    "cue": "6.21a"
+   },
    "aihe": "Aalto lyö yli särkän, jolla hän äsken juoksi.",
    "mita_nakyy": "Iso aalto murtuu särkän reunaan ja pyyhkii hiekan yli. Hiekkasärkkä katoaa veden alle. Viisi lyöntiä vie vaahdon portaittain lahden puolelle.",
    "kuvakoko": "puolikuva",
@@ -867,8 +1173,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 381.5,
-   "loppu_s": 384.2,
+   "alku": {
+    "cue": "6.21a"
+   },
+   "loppu": {
+    "cue": "vasket_huokaus_pintaan"
+   },
    "aihe": "Hän on ollut liian kauan alhaalla.",
    "mita_nakyy": "Ruskea vesi aivan pinnasta. Tuuli vetää siihen juovia. Kuplia ei enää tule. Katsoja odottaa.",
    "kuvakoko": "yksityiskohta",
@@ -879,8 +1189,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 384.2,
-   "loppu_s": 386.8,
+   "alku": {
+    "cue": "vasket_huokaus_pintaan"
+   },
+   "loppu": {
+    "cue": "aalto_kasvoihin_1"
+   },
    "aihe": "Hän nousee eikä jaksa enää.",
    "mita_nakyy": "Pää nousee pintaan. Suu on auki, silmät puoliksi kiinni. Hän ei katso enää alas, vaan vain hengittää.",
    "kuvakoko": "puolikuva",
@@ -891,8 +1205,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 386.8,
-   "loppu_s": 389.54,
+   "alku": {
+    "cue": "aalto_kasvoihin_1"
+   },
+   "loppu": {
+    "cue": "aalto_kasvoihin_2"
+   },
    "aihe": "Ensimmäinen aalto lyö häntä kasvoihin.",
    "mita_nakyy": "Kasvot vasemmalta sivulta. Aalto tulee vasemmalta ja lyö poskeen ja otsaan, tukka liimautuu silmille. Hän ei väistä.",
    "kuvakoko": "lähikuva",
@@ -903,8 +1221,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 389.54,
-   "loppu_s": 392.31,
+   "alku": {
+    "cue": "aalto_kasvoihin_2"
+   },
+   "loppu": {
+    "cue": "aalto_kasvoihin_3"
+   },
    "aihe": "Toinen aalto on häntä korkeampi.",
    "mita_nakyy": "Takaa: pieni märkä pää ja sen edessä nouseva aalto. Se lyö hänen ylitseen hartioille ja jatkaa kameraa kohti. Pää tulee vaahdosta esiin samassa paikassa.",
    "kuvakoko": "kokokuva",
@@ -915,8 +1237,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 392.31,
-   "loppu_s": 395.1,
+   "alku": {
+    "cue": "aalto_kasvoihin_3"
+   },
+   "loppu": {
+    "cue": "nelja_pitkaa_savelta"
+   },
    "aihe": "Kolmas aalto vie melkein koko kuvan.",
    "mita_nakyy": "Edestä järven puolelta. Aalto nousee kameran alta, peittää hänet leukaan, suuhun ja silmiin asti ja laskee taas. Kasvot jäävät näkyviin, uupuneina.",
    "kuvakoko": "lähikuva",
@@ -927,8 +1253,13 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 395.1,
-   "loppu_s": 397.8,
+   "alku": {
+    "cue": "nelja_pitkaa_savelta"
+   },
+   "loppu": {
+    "cue": "nelja_pitkaa_savelta",
+    "n": 3
+   },
    "aihe": "Hän katsoo ympärilleen: voisiko joku auttaa?",
    "mita_nakyy": "Vain pää ja hartiat. Hän kääntyy vedessä järveltä rantaan päin, katse kulkee pitkin rantaviivaa. Aallokko on hetken matalampi.",
    "kuvakoko": "puolikuva",
@@ -939,8 +1270,13 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 397.8,
-   "loppu_s": 399,
+   "alku": {
+    "cue": "nelja_pitkaa_savelta",
+    "n": 3
+   },
+   "loppu": {
+    "cue": "viulut_kiipeavat_aalto_nousee"
+   },
    "aihe": "Ranta on tyhjä.",
    "mita_nakyy": "Mitä hän näkee: tumma ranta, kivet, taipuvat puut. Ei ketään.",
    "kuvakoko": "yleiskuva",
@@ -951,8 +1287,13 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 399,
-   "loppu_s": 401.38,
+   "alku": {
+    "cue": "viulut_kiipeavat_aalto_nousee"
+   },
+   "loppu": {
+    "cue": "kovin_isku_aalto_yli",
+    "siirto": 0.88
+   },
    "aihe": "Hän katsoo rantaan eikä näe, mikä hänen takanaan nousee.",
    "mita_nakyy": "Hänen kasvonsa meihin päin. Takana kohoaa iso aalto, korkeammalle ja korkeammalle. 400,5 se kaatuu hänen päänsä yli, ja kuva täyttyy vaahdosta.",
    "kuvakoko": "puolikuva",
@@ -963,8 +1304,13 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 401.38,
-   "loppu_s": 403.23,
+   "alku": {
+    "cue": "kovin_isku_aalto_yli",
+    "siirto": 0.88
+   },
+   "loppu": {
+    "cue": "aalto_yli_toinen"
+   },
    "aihe": "Hän on vain pieni täplä vaahdossa.",
    "mita_nakyy": "Kaukaa sivulta: valkoinen vaahto ja sen keskellä pää, joka tulee juuri esiin. Seuraava aalto on jo matkalla, ja viidellä lyönnillä se kasvaa.",
    "kuvakoko": "yleiskuva",
@@ -975,8 +1321,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 403.23,
-   "loppu_s": 406,
+   "alku": {
+    "cue": "aalto_yli_toinen"
+   },
+   "loppu": {
+    "cue": "viimeinen_isku_katkeaa"
+   },
    "aihe": "Toinen aalto vie hänet mukanaan.",
    "mita_nakyy": "Aallon takaa nähtynä: leveä tumma selkä vyöryy särkkää kohti ja peittää hänet kokonaan. Murtuessaan se on pelkkää vaahtoa. Häntä ei näy koko kuvassa.",
    "kuvakoko": "kokokuva",
@@ -987,8 +1337,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 406,
-   "loppu_s": 407,
+   "alku": {
+    "cue": "viimeinen_isku_katkeaa"
+   },
+   "loppu": {
+    "cue": "korkea_aani_kahlaa_rantaan"
+   },
    "aihe": "Kaikki katkeaa, ja hän seisoo matalassa vedessä.",
    "mita_nakyy": "Hän seisoo särkällä vesi nilkoissa, paita ja tukka litimärkinä. Vaahto valuu hänen jalkojensa ohi pois. Mikään muu ei liiku.",
    "kuvakoko": "kokokuva",
@@ -999,8 +1353,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 407,
-   "loppu_s": 412.4,
+   "alku": {
+    "cue": "korkea_aani_kahlaa_rantaan"
+   },
+   "loppu": {
+    "cue": "itkee_selin"
+   },
    "aihe": "Hän luovuttaa ja kahlaa rantaa kohti.",
    "mita_nakyy": "Sivulta kaukaa: pieni märkä poika kahlaa lahden poikki pää painuksissa, vesi reisissä. Hänen takanaan on tyhjä särkkä. Jokainen askel jättää vanan.",
    "kuvakoko": "yleiskuva",
@@ -1011,8 +1369,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 412.4,
-   "loppu_s": 418,
+   "alku": {
+    "cue": "itkee_selin"
+   },
+   "loppu": {
+    "cue": "6.58a"
+   },
    "aihe": "Hän itkee, ensimmäisen kerran.",
    "mita_nakyy": "Suoraan takaa ja kaukaa: pieni poika vesirajassa, edessä koko iso järvi. Hartiat nytkähtelevät. Kasvoja ei näytetä.",
    "kuvakoko": "yleiskuva",
@@ -1023,8 +1385,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 418,
-   "loppu_s": 423.3,
+   "alku": {
+    "cue": "6.58a"
+   },
+   "loppu": {
+    "cue": "tyyni_jarvi_mokin_ikkuna"
+   },
    "aihe": "Järvi tyyntyy, ja aurinko laskee.",
    "mita_nakyy": "Rantaviiva läheltä. Aallot tulevat kiville yhä pienempinä, viimeinen jää kesken. Pilvi vetäytyy, ja taivaanrantaan jää kapea punainen kajo.",
    "kuvakoko": "yksityiskohta",
@@ -1035,8 +1401,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 423.3,
-   "loppu_s": 427,
+   "alku": {
+    "cue": "tyyni_jarvi_mokin_ikkuna"
+   },
+   "loppu": {
+    "cue": "7.07a"
+   },
    "aihe": "Hän on lakannut itkemästä ja vain seisoo märkänä.",
    "mita_nakyy": "Selkä läheltä: märkä paita on liimautunut lapaluihin, vesi tippuu tukasta. Hengitys on tasaantunut. Kädet jäävät kuvan alle.",
    "kuvakoko": "lähikuva",
@@ -1047,8 +1417,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 427,
-   "loppu_s": 433.4,
+   "alku": {
+    "cue": "7.07a"
+   },
+   "loppu": {
+    "cue": "7.13a"
+   },
    "aihe": "Hän kääntyy ja näkee jotain.",
    "mita_nakyy": "Hän kääntyy järveltä poispäin, meitä kohti, ja pysähtyy. Katse kiinnittyy johonkin kaukana kameran takana. Hän ei liiku.",
    "kuvakoko": "puolikuva",
@@ -1059,8 +1433,12 @@
   },
   {
    "kohtaus": 8,
-   "alku_s": 433.4,
-   "loppu_s": 440.1,
+   "alku": {
+    "cue": "7.13a"
+   },
+   "loppu": {
+    "cue": "lahtee_valoa_kohti"
+   },
    "aihe": "Mökissä palaa valo: siellä on joku!",
    "mita_nakyy": "Pieni märkä poika takaa. Hänen edessään on pimeä rantaniitty, muutama mänty ja yksi lämmin ikkuna. Ikkunan kuva ulottuu märkään ruohoon.",
    "kuvakoko": "yleiskuva",
@@ -1071,8 +1449,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 440.1,
-   "loppu_s": 444.1,
+   "alku": {
+    "cue": "lahtee_valoa_kohti"
+   },
+   "loppu": {
+    "cue": "huuto_1_ei_mitaan"
+   },
    "aihe": "Hän lähtee kävelemään valoa kohti.",
    "mita_nakyy": "Kokonaan sivulta: litimärkä poika kävelee ruohossa vasemmalta oikealle, katse koko ajan samassa kohdassa. Takana järvi ja kajo.",
    "kuvakoko": "kokokuva",
@@ -1083,8 +1465,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 444.1,
-   "loppu_s": 448.7,
+   "alku": {
+    "cue": "huuto_1_ei_mitaan"
+   },
+   "loppu": {
+    "cue": "7.28a"
+   },
    "aihe": "Ikkunassa ei liiku kukaan.",
    "mita_nakyy": "Mökin ikkuna mäntyjen välistä. Verhoton, keltainen ja tyhjä. Sen edessä heinä liikkuu tuulessa. Mitään ei tapahdu.",
    "kuvakoko": "puolikuva",
@@ -1095,8 +1481,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 448.7,
-   "loppu_s": 454.3,
+   "alku": {
+    "cue": "7.28a"
+   },
+   "loppu": {
+    "cue": "7.34a"
+   },
    "aihe": "Ikkuna pimenee, ja kaksi valoa syttyy pihalle: he lähtevät.",
    "mita_nakyy": "Hänen olkansa ja päänsä takaa, hän on pysähtynyt. 449,7 ikkuna sammuu. Hetken on pimeää. 451,7 pihalla syttyy kaksi auton valoa.",
    "kuvakoko": "puolikuva",
@@ -1107,8 +1497,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 454.3,
-   "loppu_s": 457.3,
+   "alku": {
+    "cue": "7.34a"
+   },
+   "loppu": {
+    "cue": "7.37a"
+   },
    "aihe": "Valot pyyhkäisevät hänen ylitseen eivätkä pysähdy.",
    "mita_nakyy": "Hänen kasvonsa. Valo tulee poskelle, kulkee silmien yli ja lähtee toiselta puolelta. Hetken hän on kirkkaasti näkyvissä, ja sitten on pimeää. Hän ei huuda eikä vilkuta.",
    "kuvakoko": "lähikuva",
@@ -1119,8 +1513,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 457.3,
-   "loppu_s": 462.4,
+   "alku": {
+    "cue": "7.37a"
+   },
+   "loppu": {
+    "cue": "7.42a"
+   },
    "aihe": "Auto lähtee, ja piha jää tyhjäksi.",
    "mita_nakyy": "Auto kiertää pihasta mökin taakse. Valokeila liukuu seinää ja koivunrunkoja pitkin ja katoaa nurkan taakse. Punaiset valot vilahtavat. Mökki on musta.",
    "kuvakoko": "kokokuva",
@@ -1131,8 +1529,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 462.4,
-   "loppu_s": 469.4,
+   "alku": {
+    "cue": "7.42a"
+   },
+   "loppu": {
+    "cue": "valot_puiden_valissa"
+   },
    "aihe": "Tie kiertää koko niityn, ja hän on sen keskellä jäävällä puolella.",
    "mita_nakyy": "Korkealta: edessä alhaalla pieni vaalea poika, sitten musta mökki ja sen takana iso tumma niitty, jota metsä reunustaa. Auton valot tulevat esiin mökin takaa ja kulkevat vasemmalla kohti metsää. Tien kaari näkyy.",
    "kuvakoko": "yleiskuva",
@@ -1143,8 +1545,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 469.4,
-   "loppu_s": 474.3,
+   "alku": {
+    "cue": "valot_puiden_valissa"
+   },
+   "loppu": {
+    "cue": "7.54a"
+   },
    "aihe": "Valot vilkkuvat puiden välissä ja kulkevat pois.",
    "mita_nakyy": "Musta runkorivi. Valo syttyy ja sammuu runkojen välissä, neljä kertaa selvästi, joka kerta kauempana oikealla. Usvaa juurilla.",
    "kuvakoko": "puolikuva",
@@ -1155,8 +1561,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 474.3,
-   "loppu_s": 479.7,
+   "alku": {
+    "cue": "7.54a"
+   },
+   "loppu": {
+    "cue": "7.59a"
+   },
    "aihe": "Hän seuraa valoja katseellaan ja miettii.",
    "mita_nakyy": "Hän edestä, rinnasta ylöspäin. Pää ja hartiat kääntyvät hiljaa valon perässä. Sitten hän jää katsomaan yhteen kohtaan: niityn yli.",
    "kuvakoko": "puolikuva",
@@ -1167,8 +1577,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 479.7,
-   "loppu_s": 484.7,
+   "alku": {
+    "cue": "7.59a"
+   },
+   "loppu": {
+    "cue": "8.04a"
+   },
    "aihe": "Niityn poikki on lyhyempi matka kuin tietä pitkin: hän voi ehtiä.",
    "mita_nakyy": "Mitä hän näkee: pimeä heinä suoraan edessä, sen takana metsän reuna ja tien mutka. Vasemmalta puiden takaa vilkkuu valo, joka on menossa samaan mutkaan. Paisutuksella tuuli painaa heinän niitylle päin.",
    "kuvakoko": "yleiskuva",
@@ -1179,8 +1593,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 484.7,
-   "loppu_s": 487.5,
+   "alku": {
+    "cue": "8.04a"
+   },
+   "loppu": {
+    "cue": "8.07a"
+   },
    "aihe": "Hän lähtee juoksuun.",
    "mita_nakyy": "Sivulta: hän ponnahtaa paikaltaan ja katoaa vyötäröään myöten heinään. Vesi lentää paidasta. Hän juoksee vasemmalta oikealle.",
    "kuvakoko": "kokokuva",
@@ -1191,8 +1609,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 487.5,
-   "loppu_s": 491.6,
+   "alku": {
+    "cue": "8.07a"
+   },
+   "loppu": {
+    "cue": "juoksu_heinan_lapi"
+   },
    "aihe": "Hän juoksee tyhjän pihan ohi eikä katso sitä.",
    "mita_nakyy": "Takaa: hän juoksee poispäin. Vasemmalla ohi liukuvat musta mökki ja paikka, jossa auto äsken seisoi. Heinään jää ura.",
    "kuvakoko": "kokokuva",
@@ -1203,8 +1625,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 491.6,
-   "loppu_s": 497.4,
+   "alku": {
+    "cue": "juoksu_heinan_lapi"
+   },
+   "loppu": {
+    "cue": "8.17a"
+   },
    "aihe": "Kilpajuoksu: poika heinässä ja auto puiden takana.",
    "mita_nakyy": "Korkealta sivulta: koko niitty aukeaa. Pieni valkoinen paita halkoo tummaa heinää, ja takana puiden välissä auton valot kulkevat samaan suuntaan. Heinä aaltoilee isoina hyökyinä.",
    "kuvakoko": "yleiskuva",
@@ -1215,8 +1641,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 497.4,
-   "loppu_s": 503.05,
+   "alku": {
+    "cue": "8.17a"
+   },
+   "loppu": {
+    "cue": "8.23a"
+   },
    "aihe": "Hän juoksee niin lujaa kuin pääsee.",
    "mita_nakyy": "Edestä: hän tulee suoraan meitä kohti, tukka märkänä otsalla, suu auki. Heinä lyö vyötärölle. Hän katsoo kameran ohi vasemmalle, missä auto on.",
    "kuvakoko": "puolikuva",
@@ -1227,8 +1657,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 503.05,
-   "loppu_s": 506,
+   "alku": {
+    "cue": "8.23a"
+   },
+   "loppu": {
+    "cue": "8.25a"
+   },
    "aihe": "Auto on melkein metsän reunassa.",
    "mita_nakyy": "Valokeilat runkojen välissä läheltä. Ne pyörivät usvassa kuin pinnat pyörässä ja leikkaavat heinikon. Viidellä lyönnillä viisi runkoa vilahtaa valon editse. Lopussa valo tulee ulos metsästä niitylle.",
    "kuvakoko": "yksityiskohta",
@@ -1239,8 +1673,13 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 506,
-   "loppu_s": 508.88,
+   "alku": {
+    "cue": "8.25a"
+   },
+   "loppu": {
+    "cue": "8.28a",
+    "siirto": 0.07
+   },
    "aihe": "Hän ei hidasta, vaikka voimat loppuvat.",
    "mita_nakyy": "Sivulta läheltä: hartiat ja pää, heinän latvat viuhuvat ohi. Hengitys höyryää viileässä. Kuva tärähtää viidellä lyönnillä.",
    "kuvakoko": "lähikuva",
@@ -1251,8 +1690,14 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 508.88,
-   "loppu_s": 511.61,
+   "alku": {
+    "cue": "8.28a",
+    "siirto": 0.07
+   },
+   "loppu": {
+    "cue": "8.30c",
+    "siirto": 0.81
+   },
    "aihe": "Tie on enää muutaman kymmenen metrin päässä.",
    "mita_nakyy": "Takaa: hän juoksee kohti tien vaaleaa viivaa. Auton valot tulevat vasemmalta tietä pitkin. Molemmat menevät samaan pisteeseen. Lauta jää pimeään, sitä ei vielä huomaa.",
    "kuvakoko": "kokokuva",
@@ -1263,8 +1708,13 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 511.61,
-   "loppu_s": 514.51,
+   "alku": {
+    "cue": "8.30c",
+    "siirto": 0.81
+   },
+   "loppu": {
+    "cue": "valo_osuu_lautaan"
+   },
    "aihe": "Hän on melkein tiellä ja ehtii auton eteen.",
    "mita_nakyy": "Tieltä nähtynä: hän juoksee heinästä suoraan meitä kohti, silmät auton valoissa. Valo vahvistuu hänen kasvoillaan, ja 513,5 se alkaa kääntyä pois.",
    "kuvakoko": "puolikuva",
@@ -1275,8 +1725,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 514.51,
-   "loppu_s": 515.43,
+   "alku": {
+    "cue": "valo_osuu_lautaan"
+   },
+   "loppu": {
+    "cue": "8.35a"
+   },
    "aihe": "Valo osuu lautaan, ja hän pysähtyy kesken juoksun.",
    "mita_nakyy": "Hän on kuvassa etualalla selin ja jarruttaa. Hänen edessään, kahdeksan metrin päässä, lauta hyppää pimeästä valoon.",
    "kuvakoko": "kokokuva",
@@ -1287,8 +1741,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 515.43,
-   "loppu_s": 517.28,
+   "alku": {
+    "cue": "8.35a"
+   },
+   "loppu": {
+    "cue": "valo_laudan_toinen_paa"
+   },
    "aihe": "Viisi tikkua seisoo rivissä laudalla.",
    "mita_nakyy": "Lauta läheltä matalalta. Valo kulkee sitä pitkin, ja joka lyönnillä yksi tikku syttyy: viisi. Kukaan ei liiku. Sitten valo jää hetkeksi paikalleen ja himmenee.",
    "kuvakoko": "yksityiskohta",
@@ -1299,8 +1757,13 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 517.28,
-   "loppu_s": 518.43,
+   "alku": {
+    "cue": "valo_laudan_toinen_paa"
+   },
+   "loppu": {
+    "cue": "toiset_viisi_tikkua",
+    "n": 2
+   },
    "aihe": "Hän tuijottaa lautaa ja unohtaa auton.",
    "mita_nakyy": "Hän edestä: viimeinen askel, ja hän seisoo paikallaan hengästyneenä. Katse on laudassa. Hänen takanaan tie jää pimeäksi.",
    "kuvakoko": "puolikuva",
@@ -1311,8 +1774,13 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 518.43,
-   "loppu_s": 520.08,
+   "alku": {
+    "cue": "toiset_viisi_tikkua",
+    "n": 2
+   },
+   "loppu": {
+    "cue": "8.40a"
+   },
    "aihe": "Tikkuja on kaikki kymmenen: joku on kerännyt ne heinästä.",
    "mita_nakyy": "Lauta ylhäältä koko pituudeltaan. Viisi tikkua on jo näkyvissä, ja lyönneillä syttyvät toiset viisi. Ympärillä heinä on painunut maahan. Sitten valo lähtee laudalta mäntyyn päin.",
    "kuvakoko": "yksityiskohta",
@@ -1323,8 +1791,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 520.08,
-   "loppu_s": 521.04,
+   "alku": {
+    "cue": "8.40a"
+   },
+   "loppu": {
+    "cue": "niitty_ylhaalta_toiset_jaljet"
+   },
    "aihe": "Hän ymmärtää, että täällä on oltu.",
    "mita_nakyy": "Hänen kasvonsa. Pää painuu, ja katse siirtyy tikuista heinään laudan ympärillä.",
    "kuvakoko": "lähikuva",
@@ -1335,8 +1807,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 521.04,
-   "loppu_s": 523.75,
+   "alku": {
+    "cue": "niitty_ylhaalta_toiset_jaljet"
+   },
+   "loppu": {
+    "cue": "viimeinen_tomays_takavalot"
+   },
    "aihe": "Joku kävi täällä etsimässä häntä, kun hän ei ollut paikalla.",
    "mita_nakyy": "Sama kuva ylhäältä kuin 1:27. Silloin oli vain hänen jälkensä. Nyt mökin pihasta tulee toinen ura laudalle, kiertää männyn ja palaa pihaan. Kamera ei liiku, ja joka iskulla seuraava pala uraa erottuu. Hän seisoo pienenä niityllä.",
    "kuvakoko": "yleiskuva",
@@ -1347,8 +1823,12 @@
   },
   {
    "kohtaus": 9,
-   "alku_s": 523.75,
-   "loppu_s": 528.08,
+   "alku": {
+    "cue": "viimeinen_tomays_takavalot"
+   },
+   "loppu": {
+    "cue": "kodin_ikkuna_klarinetti_alkaa"
+   },
    "aihe": "Hän kääntyy, mutta auto on jo mennyt.",
    "mita_nakyy": "Hän kääntyy laudalta tielle päin ja jää selin meihin. Hänen edessään kaksi punaista valoa menee metsään, vilkahtaa runkojen välissä ja katoaa. Jäljelle jää musta metsä ja hän.",
    "kuvakoko": "kokokuva",
@@ -1359,8 +1839,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 528.08,
-   "loppu_s": 529.68,
+   "alku": {
+    "cue": "kodin_ikkuna_klarinetti_alkaa"
+   },
+   "loppu": {
+    "cue": "8.49a"
+   },
    "aihe": "Koti on olemassa, mutta hyvin kaukana.",
    "mita_nakyy": "Musta metsän reuna ja kapea aukko, ja sen päässä yksi pieni keltainen ikkuna. Punaiset takavalot ovat poissa. Häntä ei näy.",
    "kuvakoko": "yleiskuva",
@@ -1371,8 +1855,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 529.68,
-   "loppu_s": 535.95,
+   "alku": {
+    "cue": "8.49a"
+   },
+   "loppu": {
+    "cue": "8.55a"
+   },
    "aihe": "Hän on menossa kotiin.",
    "mita_nakyy": "Hän kävelee selkä meihin päin heinässä kohti pientä ikkunaa. Märkä paita on tumma ja painava. Ikkuna näkyy hänen oikean olkapäänsä vieressä.",
    "kuvakoko": "kokokuva",
@@ -1383,8 +1871,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 535.95,
-   "loppu_s": 541.2,
+   "alku": {
+    "cue": "8.55a"
+   },
+   "loppu": {
+    "cue": "9.01a"
+   },
    "aihe": "Ilman isän puukkoa hän ei mene kotiin.",
    "mita_nakyy": "Hän tulee pari askelta meitä kohti. 537,8 hän pysähtyy ja pää painuu vyötä kohti. 538,8 hän kääntyy takaisin, ja kesken käännöksen kajo osuu hänen kasvoihinsa. Tuppea ei näytetä läheltä.",
    "kuvakoko": "puolikuva",
@@ -1395,8 +1887,13 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 541.2,
-   "loppu_s": 546.9,
+   "alku": {
+    "cue": "9.01a"
+   },
+   "loppu": {
+    "cue": "lamppu_syttyy",
+    "siirto": 4.11
+   },
    "aihe": "Lamppu syttyy hänelle, mutta piha on tyhjä.",
    "mita_nakyy": "Ensin melkein pimeä piha, johon hän astuu varovasti. 542,8 lamppu syttyy hänen askeleestaan, ja hän jää seisomaan. Valossa on tyhjä piha, mustat ikkunat ja auton renkaanjäljet, jotka tulevat kameran ohi.",
    "kuvakoko": "yleiskuva",
@@ -1407,8 +1904,13 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 546.9,
-   "loppu_s": 551.7,
+   "alku": {
+    "cue": "lamppu_syttyy",
+    "siirto": 4.11
+   },
+   "loppu": {
+    "cue": "9.11a"
+   },
    "aihe": "Hän odottaa, että joku avaisi oven.",
    "mita_nakyy": "Hänen kasvonsa lampun valossa, tukka märkänä. Katse käy yhdessä mustassa ikkunassa ja sitten toisessa. Mitään ei tapahdu.",
    "kuvakoko": "lähikuva",
@@ -1419,8 +1921,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 551.7,
-   "loppu_s": 557.4,
+   "alku": {
+    "cue": "9.11a"
+   },
+   "loppu": {
+    "cue": "9.17b"
+   },
    "aihe": "Valo sammuu, ja kaukana näkyy toinen.",
    "mita_nakyy": "Hän seisoo selkä meihin päin. 552,48 lamppu sammuu itsestään, ja kaikki on mustaa. Kun silmä tottuu, rannassa näkyy pieni punainen hehku. 554,87 hän lähtee kävelemään sitä kohti.",
    "kuvakoko": "kokokuva",
@@ -1431,8 +1937,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 557.4,
-   "loppu_s": 562.3,
+   "alku": {
+    "cue": "9.17b"
+   },
+   "loppu": {
+    "cue": "9.22a"
+   },
    "aihe": "Toisten nuotio, jonka luota kaikki ovat lähteneet.",
    "mita_nakyy": "Koko paikka yhdessä kuvassa: hiillos, tyhjä tukki, siitä lähtevä matala valli kuivaa ruokoa ja vallin päässä ruovikko tyynessä vedessä. Hän tulee kuvaan oikealta selkä meihin päin ja kävelee hiillosta kohti.",
    "kuvakoko": "yleiskuva",
@@ -1443,8 +1953,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 562.3,
-   "loppu_s": 568.6,
+   "alku": {
+    "cue": "9.22a"
+   },
+   "loppu": {
+    "cue": "9.28a"
+   },
    "aihe": "Poikanen tuntee hänet eikä lähde.",
    "mita_nakyy": "Joutsenperhe nukkuu ruokojen reunassa. Harmaa poikanen nostaa päänsä ja katsoo suoraan meihin eli häneen. Se ei lähde. Emo ja isä nukkuvat.",
    "kuvakoko": "puolikuva",
@@ -1455,8 +1969,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 568.6,
-   "loppu_s": 574.12,
+   "alku": {
+    "cue": "9.28a"
+   },
+   "loppu": {
+    "cue": "9.34a"
+   },
    "aihe": "Hän saa olla niiden lähellä, kun on aivan hiljaa.",
    "mita_nakyy": "Hän istuutuu tukille hiilloksen eteen eikä huuda eikä ojenna kättään. Pää painuu. Edessä on hiillos ja sen takana musta lahti.",
    "kuvakoko": "kokokuva",
@@ -1467,8 +1985,13 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 574.12,
-   "loppu_s": 582.6,
+   "alku": {
+    "cue": "9.34a"
+   },
+   "loppu": {
+    "cue": "9.41a",
+    "siirto": 1.19
+   },
    "aihe": "Tuli, kuiva ruoko ja nukkuvat linnut ovat samassa rivissä.",
    "mita_nakyy": "Hiillos aivan läheltä. Kipinöitä nousee yksi kerrallaan. Niiden takana kuiva valli jatkuu ruovikkoon, ja sen päässä on kolme vaaleaa lintua. 579,0 poikanen painaa päänsä takaisin siiven alle.",
    "kuvakoko": "yksityiskohta",
@@ -1479,8 +2002,13 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 582.6,
-   "loppu_s": 587.1,
+   "alku": {
+    "cue": "9.41a",
+    "siirto": 1.19
+   },
+   "loppu": {
+    "cue": "9.47a"
+   },
    "aihe": "Tuli näyttää, mitä pohjalla on.",
    "mita_nakyy": "Hänen olkansa yli: tuulenhenki saa hiilloksen hehkumaan, valo leviää rantaveteen ja hiekkapohja tulee näkyviin. 584,7 vedessä kiiltää jotain, ja hän nostaa päänsä.",
    "kuvakoko": "puolikuva",
@@ -1491,8 +2019,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 587.1,
-   "loppu_s": 596.21,
+   "alku": {
+    "cue": "9.47a"
+   },
+   "loppu": {
+    "cue": "9.56a"
+   },
    "aihe": "Se on vain kivi, mutta tuli näytti sen.",
    "mita_nakyy": "Matala vesi läheltä: kiiltävä asia onkin sileä kivi. 588,2 hiillos himmenee, ja kivi katoaa mustaan veteen. 589,62 mustassa pinnassa näkyy yhden tähden kuva. 594,51 hiillos hehkuu uudestaan, ja kivi on taas siinä.",
    "kuvakoko": "yksityiskohta",
@@ -1503,8 +2035,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 596.21,
-   "loppu_s": 603.7,
+   "alku": {
+    "cue": "9.56a"
+   },
+   "loppu": {
+    "cue": "10.03a"
+   },
    "aihe": "Hän keksii, että tulella voi löytää puukon.",
    "mita_nakyy": "Hän istuu, nostaa päänsä ja kääntää sen vasemmalle särkkää kohti. 598,6 hän nousee seisomaan. Särkkä on musta viiva järvellä. 600,0 alkaen hiilloksen valo hänen ympärillään heikkenee.",
    "kuvakoko": "kokokuva",
@@ -1515,8 +2051,12 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 603.7,
-   "loppu_s": 609.6,
+   "alku": {
+    "cue": "10.03a"
+   },
+   "loppu": {
+    "cue": "10.09a"
+   },
    "aihe": "Tuli on sammumassa juuri, kun hän tarvitsee sitä.",
    "mita_nakyy": "Hiillos läheltä. Se sykkii vielä kerran, 605,5 siitä lähtee viimeinen kipinäparvi, ja 606,3 jäljellä on vain muutama punainen piste. Etualalla on kuivia ruokoja, jotka eivät ole vielä syttyneet.",
    "kuvakoko": "yksityiskohta",
@@ -1527,8 +2067,13 @@
   },
   {
    "kohtaus": 10,
-   "alku_s": 609.6,
-   "loppu_s": 614.05,
+   "alku": {
+    "cue": "10.09a"
+   },
+   "loppu": {
+    "cue": "10.13a",
+    "siirto": 0.6
+   },
    "aihe": "Hän päättää sytyttää tulen uudestaan.",
    "mita_nakyy": "Hänen kasvonsa sivulta, melkein pimeässä. Katse on sammuvissa pisteissä, sitten ruo'oissa jalkojen edessä ja lopuksi järvellä.",
    "kuvakoko": "lähikuva",
@@ -1539,8 +2084,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 614.05,
-   "loppu_s": 617.05,
+   "alku": {
+    "cue": "10.13a",
+    "siirto": 0.6
+   },
+   "loppu": {
+    "cue": "potku_1_pieni"
+   },
    "aihe": "Ensimmäinen potku, vielä pieni.",
    "mita_nakyy": "Maan tasalta sammuvan hiilloksen yli: hänen jalkansa ja kuivat ruo'ot niiden edessä, hän itse tummana ylhäällä. Hän seisoo hetken ja potkaisee. Kuva katkeaa, kun jalka osuu ruokoihin.",
    "kuvakoko": "kokokuva",
@@ -1551,8 +2101,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 617.05,
-   "loppu_s": 622.8,
+   "alku": {
+    "cue": "potku_1_pieni"
+   },
+   "loppu": {
+    "cue": "potku_1_pieni",
+    "siirto": 5.75
+   },
    "aihe": "Valoa riittää vain pariin metriin.",
    "mita_nakyy": "Vesi, ei tulta. Mustaan veteen leviää valo, ja hiekkapohja tulee näkyviin pari metriä rannasta. Pelkkää hiekkaa. Sen takana kaikki on mustaa.",
    "kuvakoko": "yksityiskohta",
@@ -1563,8 +2118,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 622.8,
-   "loppu_s": 628.5,
+   "alku": {
+    "cue": "potku_1_pieni",
+    "siirto": 5.75
+   },
+   "loppu": {
+    "cue": "10.28a"
+   },
    "aihe": "Hän katsoo vain vettä.",
    "mita_nakyy": "Hän seisoo tulen vieressä, ja lämmin valo elää hänen kasvoillaan. Hän ei katso tuleen kertaakaan. Katse kulkee pohjaa pitkin poispäin.",
    "kuvakoko": "puolikuva",
@@ -1575,8 +2135,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 628.5,
-   "loppu_s": 634.15,
+   "alku": {
+    "cue": "10.28a"
+   },
+   "loppu": {
+    "cue": "10.34a"
+   },
    "aihe": "Pieni tuli ja pieni poika ison mustan lahden reunassa.",
    "mita_nakyy": "Koko lahti kaukaa veden yli. Rannassa on pieni liekki ja sen vieressä poika, ja liekistä tulee veteen lyhyt valojuova. 633,0 ruoko on palanut loppuun ja kuva pimenee. Vesi on taas musta.",
    "kuvakoko": "yleiskuva",
@@ -1587,8 +2151,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 634.15,
-   "loppu_s": 639.76,
+   "alku": {
+    "cue": "10.34a"
+   },
+   "loppu": {
+    "cue": "potku_2_isompi_kasa"
+   },
    "aihe": "Hän tarvitsee isomman tulen.",
    "mita_nakyy": "Sivulta: hiillos vasemmalla, hän oikealla ja välissä isompi kasa ruokoa. Hän katsoo mustaa vettä, sitten kasaa, ja potkaisee kovempaa kuin äsken. Kuva katkeaa osumaan.",
    "kuvakoko": "kokokuva",
@@ -1599,8 +2167,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 639.76,
-   "loppu_s": 642.1,
+   "alku": {
+    "cue": "potku_2_isompi_kasa"
+   },
+   "loppu": {
+    "cue": "10.42a"
+   },
    "aihe": "Nyt pohja näkyy särkälle asti.",
    "mita_nakyy": "Vesi, ei tulta. Valo juoksee pohjaa pitkin poispäin rannasta, kunnes hiekkasärkkä tulee näkyviin. Sen takana on yhä mustaa.",
    "kuvakoko": "yleiskuva",
@@ -1611,8 +2183,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 642.1,
-   "loppu_s": 645.33,
+   "alku": {
+    "cue": "10.42a"
+   },
+   "loppu": {
+    "cue": "potku_3_valli_kaatuu"
+   },
    "aihe": "Hän herättää joutsenet eikä huomaa sitä.",
    "mita_nakyy": "Edessä ruokojen välissä emo herää valoon, nostaa kaulansa ja lähtee viemään muita syvemmälle, kameran ohi. Niiden takana kaukana hän seisoo tulen vieressä ja katsoo veteen.",
    "kuvakoko": "puolikuva",
@@ -1623,8 +2199,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 645.33,
-   "loppu_s": 648.13,
+   "alku": {
+    "cue": "potku_3_valli_kaatuu"
+   },
+   "loppu": {
+    "cue": "10.47a",
+    "n": 1
+   },
    "aihe": "Kolmas potku koko voimalla, liian kova.",
    "mita_nakyy": "Hän seisoo ruokovallin pään vieressä, ottaa vauhtia ja potkaisee. Valli on paljon isompi kuin kasa. Kuva katkeaa osumaan.",
    "kuvakoko": "kokokuva",
@@ -1635,8 +2216,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 648.13,
-   "loppu_s": 650.94,
+   "alku": {
+    "cue": "10.47a",
+    "n": 1
+   },
+   "loppu": {
+    "cue": "10.50a"
+   },
    "aihe": "Valo pääsee särkän yli.",
    "mita_nakyy": "Vesi, ei tulta. Särkän hiekka-aallot syttyvät oransseiksi, ja ensimmäisen kerran näkyy jyrkkä reuna, jossa pohja putoaa syvään.",
    "kuvakoko": "yksityiskohta",
@@ -1647,8 +2233,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 650.94,
-   "loppu_s": 656.6,
+   "alku": {
+    "cue": "10.50a"
+   },
+   "loppu": {
+    "cue": "10.56b"
+   },
    "aihe": "Hän kävelee poispäin tulesta, jonka hän itse sytytti.",
    "mita_nakyy": "Hän kahlaa meitä kohti katse vedessä. Hänen takanaan vallin pää on kaatunut tuleen, ja liekit nousevat aaltoina hänen päänsä yläpuolelle. Hän ei käänny katsomaan.",
    "kuvakoko": "kokokuva",
@@ -1659,8 +2249,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 656.6,
-   "loppu_s": 659.6,
+   "alku": {
+    "cue": "10.56b"
+   },
+   "loppu": {
+    "cue": "10.59b"
+   },
    "aihe": "Hän etsii pohjasta eikä näe muuta.",
    "mita_nakyy": "Hän kahlaa sivulta nähtynä, vesi reisissä ja kasvot alaspäin. Vedestä kimpoava valo juoksee hänen kasvoillaan.",
    "kuvakoko": "puolikuva",
@@ -1671,8 +2265,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 659.6,
-   "loppu_s": 662.65,
+   "alku": {
+    "cue": "10.59b"
+   },
+   "loppu": {
+    "cue": "11.01a",
+    "siirto": 1.05
+   },
    "aihe": "Valo kiipeää kohti paikkaa, johon puukko putosi.",
    "mita_nakyy": "Hänen näkemänsä: hiekkapohja liukuu alta särkän reunaa kohti. Kahdella iskulla valo ulottuu reunan yli ensin vähän ja sitten enemmän. Mudan pinta tulee esiin.",
    "kuvakoko": "yksityiskohta",
@@ -1683,8 +2282,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 662.65,
-   "loppu_s": 666.95,
+   "alku": {
+    "cue": "11.01a",
+    "siirto": 1.05
+   },
+   "loppu": {
+    "cue": "puukko_valahtaa"
+   },
    "aihe": "Tuli on paljon isompi kuin hän.",
    "mita_nakyy": "Koko lahti on oranssi. Rannassa on valtava tuli, savu nousee taivaalle, ja särkällä pieni musta poika ottaa viimeiset askeleet reunalle ja katsoo alas.",
    "kuvakoko": "yleiskuva",
@@ -1695,8 +2299,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 666.95,
-   "loppu_s": 668.05,
+   "alku": {
+    "cue": "puukko_valahtaa"
+   },
+   "loppu": {
+    "cue": "liekki_lahtee_vallia_pitkin"
+   },
    "aihe": "Siellä se on!",
    "mita_nakyy": "Puukko pohjalla syvässä vedessä. Terä välähtää kirkkaasti.",
    "kuvakoko": "yksityiskohta",
@@ -1707,8 +2315,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 668.05,
-   "loppu_s": 672.55,
+   "alku": {
+    "cue": "liekki_lahtee_vallia_pitkin"
+   },
+   "loppu": {
+    "cue": "kasa_romahtaa"
+   },
    "aihe": "Me näemme liekin lähtevän, hän ei.",
    "mita_nakyy": "Hän on kuvassa oikealla edestä, katse alhaalla puukossa. Hänen selkänsä takana kaukana rannassa matala liekki irtoaa isosta tulesta ja juoksee vallia pitkin vasemmalle, ruovikkoa kohti.",
    "kuvakoko": "puolikuva",
@@ -1719,8 +2331,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 672.55,
-   "loppu_s": 674.8,
+   "alku": {
+    "cue": "kasa_romahtaa"
+   },
+   "loppu": {
+    "cue": "vesi_musta_hiljaa"
+   },
    "aihe": "Tuli romahtaa.",
    "mita_nakyy": "Iso kasa painuu kasaan yhdellä iskulla ja kipinät lentävät ylös. Valo putoaa. Taaempana matala liekki jatkaa vallia pitkin.",
    "kuvakoko": "kokokuva",
@@ -1731,8 +2347,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 674.8,
-   "loppu_s": 676.6,
+   "alku": {
+    "cue": "vesi_musta_hiljaa"
+   },
+   "loppu": {
+    "cue": "11.16c"
+   },
    "aihe": "Puukko katoaa ja tulee takaisin, mutta valo tulee väärästä suunnasta.",
    "mita_nakyy": "Puukko pohjalla himmenee mustaan, ja sekunnin ajan näkyy pelkkää mustaa vettä. 676,0 valo palaa kerralla ja puukko välähtää aivan edessä. Nyt sen varjo lankeaa eri suuntaan kuin äsken.",
    "kuvakoko": "yksityiskohta",
@@ -1743,8 +2363,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 676.6,
-   "loppu_s": 680.4,
+   "alku": {
+    "cue": "11.16c"
+   },
+   "loppu": {
+    "cue": "jattaa_puukon_ja_juoksee"
+   },
    "aihe": "Hän ymmärtää, mistä valo tulee.",
    "mita_nakyy": "Hän katsoo puukkoa, yksi sukellus riittäisi. Toinen poski on kirkkaan oranssi. 678,0 hän säpsähtää ja kääntyy valoa kohti, ja koko naama tulee valoon.",
    "kuvakoko": "lähikuva",
@@ -1755,8 +2379,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 680.4,
-   "loppu_s": 682.4,
+   "alku": {
+    "cue": "jattaa_puukon_ja_juoksee"
+   },
+   "loppu": {
+    "cue": "tuli_etenee_portaittain"
+   },
    "aihe": "Ruovikko palaa, ja hän jättää puukon.",
    "mita_nakyy": "Hänen selkänsä takaa: ruovikko on liekeissä juuri siinä, minne joutsenet menivät. 681,5 hän ryntää tulta kohti, ja vesi lentää.",
    "kuvakoko": "yleiskuva",
@@ -1767,8 +2395,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 682.4,
-   "loppu_s": 685.6,
+   "alku": {
+    "cue": "tuli_etenee_portaittain"
+   },
+   "loppu": {
+    "cue": "11.25a"
+   },
    "aihe": "Tuli vie ensimmäisen kaistaleen.",
    "mita_nakyy": "Ruovikko läheltä veden tasalta. Yksi kaistale leimahtaa kerralla ja kaatuu mustana veteen. 683,7 savun takana näkyy hetken jotain valkoista.",
    "kuvakoko": "kokokuva",
@@ -1779,8 +2411,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 685.6,
-   "loppu_s": 688.8,
+   "alku": {
+    "cue": "11.25a"
+   },
+   "loppu": {
+    "cue": "tuli_etenee_portaittain",
+    "siirto": 6.4
+   },
    "aihe": "Hän juoksee minkä pääsee, mutta tuli on nopeampi.",
    "mita_nakyy": "Hän juoksee kuvan poikki vasemmalta oikealle vesi roiskuen ja häviää reunan taakse. Roiskeet putoavat, ja 686,8 tuli ottaa kuvan oikeassa reunassa toisen kaistaleen.",
    "kuvakoko": "yleiskuva",
@@ -1791,8 +2428,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 688.8,
-   "loppu_s": 692.1,
+   "alku": {
+    "cue": "tuli_etenee_portaittain",
+    "siirto": 6.4
+   },
+   "loppu": {
+    "cue": "joutsenet_vetaytyvat"
+   },
    "aihe": "Joutsenet ovat loukussa.",
    "mita_nakyy": "Ruokojen välissä valkoinen kaula, toinen, ja välissä harmaa poikanen. Ne painautuvat yhteen. 690,05 kaistale niiden vieressä syttyy.",
    "kuvakoko": "lähikuva",
@@ -1803,8 +2445,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 692.1,
-   "loppu_s": 695.5,
+   "alku": {
+    "cue": "joutsenet_vetaytyvat"
+   },
+   "loppu": {
+    "cue": "11.35a"
+   },
    "aihe": "Hän yrittää pelastaa ne, ja juuri häntä ne pelkäävät.",
    "mita_nakyy": "Hän seisoo vedessä selkä meihin päin tulta vasten. 693,3 hän huitoo, että ne lähtisivät. Valkoiset kaulat vetäytyvät syvemmälle ruokoihin, poispäin hänestä.",
    "kuvakoko": "kokokuva",
@@ -1815,8 +2461,12 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 695.5,
-   "loppu_s": 700.3,
+   "alku": {
+    "cue": "11.35a"
+   },
+   "loppu": {
+    "cue": "viimeinen_tupsu_jaljella"
+   },
    "aihe": "Hän ei pääse lähemmäs.",
    "mita_nakyy": "Hänen kasvonsa edestä. Kuumuus väreilee ilmassa hänen edessään, märkä paita höyryää ja kipinöitä putoaa veteen. Hän ei kestä katsoa suoraan mutta katsoo silti.",
    "kuvakoko": "lähikuva",
@@ -1827,8 +2477,13 @@
   },
   {
    "kohtaus": 11,
-   "alku_s": 700.3,
-   "loppu_s": 702.8,
+   "alku": {
+    "cue": "viimeinen_tupsu_jaljella"
+   },
+   "loppu": {
+    "cue": "viimeinen_tupsu_jaljella",
+    "siirto": 2.5
+   },
    "aihe": "Yksi tupsu on vielä jäljellä.",
    "mita_nakyy": "Palanut, savuava ruovikko mustana. Keskellä on yksi pystyssä oleva tupsu, ja sen sisällä vielä jotain valkoista. Mikään ei liiku paitsi savu. Kuva katkeaa ennen kuin mitään tapahtuu.",
    "kuvakoko": "yleiskuva",
@@ -1839,8 +2494,13 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 702.8,
-   "loppu_s": 705.4,
+   "alku": {
+    "cue": "viimeinen_tupsu_jaljella",
+    "siirto": 2.5
+   },
+   "loppu": {
+    "cue": "11.45a"
+   },
    "aihe": "Viimeinen ruokotupsu leimahtaa, ja siellä oli vielä valkoista.",
    "mita_nakyy": "Vedestä nouseva yksinäinen ruokotupsu, ympärillä jo hiiltyneitä korsia. Tupsun sisällä häämöttää vähän valkoista. 702,0-702,8 kuva on melkein paikallaan ja liekit matalalla. Iskulla 702,8 koko tupsu leimahtaa, ja valkoinen katoaa valoon. Viidellä lyönnillä (704,4 alkaen, 0,19 s välein) kaatuu viisi palavaa kortta, yksi lyönnillä.",
    "kuvakoko": "kokokuva",
@@ -1851,8 +2511,12 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 705.4,
-   "loppu_s": 708.35,
+   "alku": {
+    "cue": "11.45a"
+   },
+   "loppu": {
+    "cue": "kaksi_joutsenta_savusta"
+   },
    "aihe": "Tulen valo kuolee hänen kasvoiltaan, ja hän ymmärtää, mitä teki.",
    "mita_nakyy": "Hänen kasvonsa ja nokinen kaulus. Hän ei liiku. Oranssi valo hiipuu kasvoilta samaa vauhtia kuin salin kaiku, ja hiljaisuudessa 707,0 jäljellä on vain savu ja himmeä punainen reuna poskessa. Yksi ilme: järkytys, joka ei pääse ulos.",
    "kuvakoko": "lähikuva",
@@ -1863,8 +2527,13 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 708.35,
-   "loppu_s": 712.6,
+   "alku": {
+    "cue": "kaksi_joutsenta_savusta"
+   },
+   "loppu": {
+    "cue": "kaksi_joutsenta_savusta",
+    "siirto": 4.25
+   },
    "aihe": "Kaksi joutsenta tulee savusta, kolmatta ei tule.",
    "mita_nakyy": "Harmaa savu veden päällä. Siitä lipuu ulos kaksi valkoista lintua peräkkäin, hitaasti kuvan poikki vasemmalle järvelle päin. Niiden perässä on tyhjää vettä, ja kuva jää katsomaan sitä tyhjää kohtaa. Kun sointu lakkaa 712,0, savun reuna on yhä tyhjä.",
    "kuvakoko": "yleiskuva",
@@ -1875,8 +2544,13 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 712.6,
-   "loppu_s": 714.25,
+   "alku": {
+    "cue": "kaksi_joutsenta_savusta",
+    "siirto": 4.25
+   },
+   "loppu": {
+    "cue": "11.54a"
+   },
    "aihe": "Auton valot iskevät savuun: joku tuli takaisin.",
    "mita_nakyy": "Iskulla koko savu syttyy valkoiseksi kahdesta valokeilasta. Keskellä pieni musta poika vyötäröä myöten vedessä, kasvot valoon päin. Autosta näkyvät vain kaksi kirkasta pistettä pihassa, ei ketään ihmistä.",
    "kuvakoko": "yleiskuva",
@@ -1887,8 +2561,12 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 714.25,
-   "loppu_s": 716.9,
+   "alku": {
+    "cue": "11.54a"
+   },
+   "loppu": {
+    "cue": "11.56a"
+   },
    "aihe": "Hän alkaa nostaa kättään valolle, mutta käsi putoaa.",
    "mita_nakyy": "Hän sivulta, kasvot valossa. Käsi alkaa nousta, niin kuin hän aikoisi vilkuttaa. Hänen takanaan samassa kuvassa seisovat palaneet korret. Pää kääntyy niihin, ja käsi putoaa, kun kaiku kuolee.",
    "kuvakoko": "puolikuva",
@@ -1899,8 +2577,12 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 716.9,
-   "loppu_s": 718.35,
+   "alku": {
+    "cue": "11.56a"
+   },
+   "loppu": {
+    "cue": "kahlaa_pimeaan"
+   },
    "aihe": "Palaneet korret: tämän takia hän ei voi vilkuttaa.",
    "mita_nakyy": "Mustia korren tynkiä vedessä läheltä, yksi untuvahöyhen tyynellä pinnalla. Mikään ei liiku.",
    "kuvakoko": "yksityiskohta",
@@ -1911,8 +2593,12 @@
   },
   {
    "kohtaus": 12,
-   "alku_s": 718.35,
-   "loppu_s": 723.4,
+   "alku": {
+    "cue": "kahlaa_pimeaan"
+   },
+   "loppu": {
+    "cue": "mannyn_takana"
+   },
    "aihe": "Hän perääntyy valosta pimeään, vaikka joku odottaa.",
    "mita_nakyy": "Hän edestä, kädet kyljillä, silmät valossa. Hän seisoo runsaan sekunnin ja ottaa kaksi askelta taaksepäin (719,6-721,4). Valon raja kulkee hänen ylitseen: ensin rinta, sitten kasvot. Soinnun loputtua 722,1 kuvassa on enää valaistu tyhjä vesi ja renkaat.",
    "kuvakoko": "kokokuva",
@@ -1923,8 +2609,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 723.4,
-   "loppu_s": 726.85,
+   "alku": {
+    "cue": "mannyn_takana"
+   },
+   "loppu": {
+    "cue": "12.06a"
+   },
    "aihe": "Sama piilopaikka kuin illalla, nyt yöllä.",
    "mita_nakyy": "Täsmälleen illan viimeinen piiloleikkikuva (1:51): lauta edessä, iso mänty takana. Nyt laudalla on kymmenen tikkua rivissä, ja puun takaa ei näy mitään valkoista, koska paita on musta noesta. Viidellä hiljaisella lyönnillä 724,65 heinänkärjet nytkähtävät tuulessa.",
    "kuvakoko": "yleiskuva",
@@ -1935,8 +2625,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 726.85,
-   "loppu_s": 730.15,
+   "alku": {
+    "cue": "12.06a"
+   },
+   "loppu": {
+    "cue": "valo_niityn_yli"
+   },
    "aihe": "Hän on piilossa, likainen ja aivan hiljaa.",
    "mita_nakyy": "Hän männyn takana, noki kasvoilla ja paidassa, tukka märkänä. Hän hengittää varovasti ja kuuntelee.",
    "kuvakoko": "puolikuva",
@@ -1947,8 +2641,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 730.15,
-   "loppu_s": 736.4,
+   "alku": {
+    "cue": "valo_niityn_yli"
+   },
+   "loppu": {
+    "cue": "valo_osuu_lautaan_k13"
+   },
    "aihe": "Joku kulkee niityllä taskulampun kanssa ja etsii.",
    "mita_nakyy": "Iso musta niitty, takana mökin tumma hahmo. Kaukana kulkee yksi pieni valo, jonka keila pyyhkäisee heinän yli puolelta toiselle. Näemme vain valon ja heinän, emme kantajaa: heinä ja pimeä peittävät hänet.",
    "kuvakoko": "yleiskuva",
@@ -1959,8 +2657,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 736.4,
-   "loppu_s": 742.9,
+   "alku": {
+    "cue": "valo_osuu_lautaan_k13"
+   },
+   "loppu": {
+    "cue": "valo_kohti_mantya"
+   },
    "aihe": "Valo pysähtyy lautaan ja kymmeneen tikkuun.",
    "mita_nakyy": "Lauta läheltä. Valo tulee vasemmalta, kulkee tikulta toiselle ja pysähtyy niin, että kaikki kymmenen ovat valossa. Ne ovat yhä rivissä. Tikkujen varjot liikkuvat laudalla vähän, kun lamppu tulee lähemmäs, ja sitten nekin pysähtyvät.",
    "kuvakoko": "yksityiskohta",
@@ -1971,8 +2673,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 742.9,
-   "loppu_s": 747,
+   "alku": {
+    "cue": "valo_kohti_mantya"
+   },
+   "loppu": {
+    "cue": "12.27a"
+   },
    "aihe": "Valo lähtee samaa jälkeä pitkin kohti mäntyä.",
    "mita_nakyy": "Yläviistosta: heinässä menee vanha tallattu jälki laudalta männylle. Valoläikkä kulkee sitä pitkin puuta kohti. Kuvassa on vain läikkä, ei lamppua eikä kantajaa.",
    "kuvakoko": "yleiskuva",
@@ -1983,8 +2689,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 747,
-   "loppu_s": 749.3,
+   "alku": {
+    "cue": "12.27a"
+   },
+   "loppu": {
+    "cue": "valo_mantyyn"
+   },
    "aihe": "Hän näkee valon tulevan ja pidättää hengitystään.",
    "mita_nakyy": "Puolet hänen kasvoistaan rungon takaa, sama kuva kuin 1:48. Valo kirkastuu kaarnassa hänen vieressään. Silmät ovat auki, hengitys pysähtyy.",
    "kuvakoko": "lähikuva",
@@ -1995,8 +2705,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 749.3,
-   "loppu_s": 752.05,
+   "alku": {
+    "cue": "valo_mantyyn"
+   },
+   "loppu": {
+    "cue": "12.32a"
+   },
    "aihe": "Valo nousee mäntyyn, ja kaarna hehkuu.",
    "mita_nakyy": "Männyn punainen kaarna läheltä. Valo nousee runkoa ylös, ja koko pinta syttyy kuin iltarusko. Ei häntä: juuri tämän takana hän on.",
    "kuvakoko": "yksityiskohta",
@@ -2007,8 +2721,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 752.05,
-   "loppu_s": 756.2,
+   "alku": {
+    "cue": "12.32a"
+   },
+   "loppu": {
+    "cue": "12.36a"
+   },
    "aihe": "Valo tulee puun molemmin puolin hänen ohitseen, eikä hän liiku.",
    "mita_nakyy": "Kohtauksen iso taulu. Metsästä nähtynä musta runko keskellä ja sen varjossa pieni musta poika selin meihin. Kummallakin puolella virtaa kultainen valo usvassa ja heinässä, ja rungon varjo ulottuu meihin asti. Hän mahtuu juuri varjoon.",
    "kuvakoko": "kokokuva",
@@ -2019,8 +2737,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 756.2,
-   "loppu_s": 760,
+   "alku": {
+    "cue": "12.36a"
+   },
+   "loppu": {
+    "cue": "12.40a"
+   },
    "aihe": "Hän haluaisi mennä, mutta ei uskalla.",
    "mita_nakyy": "Kasvot sivulta. Edessä on kaarnan musta reuna ja sen vieressä valojuova. Katse käy valossa ja laskee. Noki poskessa, märät silmät.",
    "kuvakoko": "lähikuva",
@@ -2031,8 +2753,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 760,
-   "loppu_s": 764.5,
+   "alku": {
+    "cue": "12.40a"
+   },
+   "loppu": {
+    "cue": "12.44a"
+   },
    "aihe": "Valoon on yksi askel, ja hän ei ota sitä.",
    "mita_nakyy": "Hänen paljaat jalkansa pimeässä juurella. Puolen metrin päässä neulasten päällä kulkee valon raja. Jalat pysyvät paikallaan. Valo väräjää, kun lamppu odottaa.",
    "kuvakoko": "yksityiskohta",
@@ -2043,8 +2769,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 764.5,
-   "loppu_s": 770.4,
+   "alku": {
+    "cue": "12.44a"
+   },
+   "loppu": {
+    "cue": "12.50a"
+   },
    "aihe": "Valo odottaa vielä vähän ja kääntyy pois.",
    "mita_nakyy": "Kaukaa niityltä: mustassa metsän reunassa yksi valaistu mänty kuin kynttilä. Kolme sekuntia se palaa yksin. 767,3 valo valuu rungolta alas ja kääntyy, ja puu sammuu metsän mustaan.",
    "kuvakoko": "yleiskuva",
@@ -2055,8 +2785,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 770.4,
-   "loppu_s": 772.95,
+   "alku": {
+    "cue": "12.50a"
+   },
+   "loppu": {
+    "cue": "12.52a"
+   },
    "aihe": "Nyt hän ottaa sen yhden askeleen, liian myöhään.",
    "mita_nakyy": "Hän takaviistosta rungon takana. Hän astuu yhden askeleen esiin ja pysähtyy puoliksi puun suojaan. Heinässä hänen edessään on enää valon häntä.",
    "kuvakoko": "kokokuva",
@@ -2067,8 +2801,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 772.95,
-   "loppu_s": 776.9,
+   "alku": {
+    "cue": "12.52a"
+   },
+   "loppu": {
+    "cue": "12.56a"
+   },
    "aihe": "Valo menee pois niityn yli.",
    "mita_nakyy": "Hänen näkemänsä: pieni valo etääntyy heinässä mökkiä kohti, pienenee ja sammuu. Pimeä niitty jää.",
    "kuvakoko": "yleiskuva",
@@ -2079,8 +2817,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 776.9,
-   "loppu_s": 779.1,
+   "alku": {
+    "cue": "12.56a"
+   },
+   "loppu": {
+    "cue": "auton_valot_mantyyn"
+   },
    "aihe": "Hän katsoo valon perään.",
    "mita_nakyy": "Kasvot rungon vieressä, runko peittää toisen hartian. Hän katsoo mökille päin. Toisella soinnulla 777,9 silmiin syttyy kaksi pientä valopistettä: auto pihassa.",
    "kuvakoko": "lähikuva",
@@ -2091,8 +2833,12 @@
   },
   {
    "kohtaus": 13,
-   "alku_s": 779.1,
-   "loppu_s": 784.3,
+   "alku": {
+    "cue": "auton_valot_mantyyn"
+   },
+   "loppu": {
+    "cue": "aamu_ranta"
+   },
    "aihe": "Auton valot pyyhkäisevät mäntyyn, eikä siellä näy ketään.",
    "mita_nakyy": "Tien puolelta: valot kulkevat laudan ja tikkujen yli mäntyyn ja siitä metsän reunaan. Rungon vieressä ei ole ketään. Rungon varjo kiertää heinässä. Valo menee metsään, ja 783,0 on pimeää.",
    "kuvakoko": "kokokuva",
@@ -2103,8 +2849,13 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 784.3,
-   "loppu_s": 788.6,
+   "alku": {
+    "cue": "aamu_ranta"
+   },
+   "loppu": {
+    "cue": "aamu_ranta",
+    "siirto": 4.3
+   },
    "aihe": "Aamu samalla rannalla, ja kaikki on muuttunut.",
    "mita_nakyy": "Alun iso kuva: sama ranta, sama järvi. Oikealla on nyt musta palanut ruovikko, josta nousee vähän savua. Hän seisoo pienenä ja nokisena särkän reunalla kasvot palaneisiin ruokoihin. Kaukana vasemmalla kaksi valkoista joutsenta.",
    "kuvakoko": "yleiskuva",
@@ -2115,8 +2866,13 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 788.6,
-   "loppu_s": 793.8,
+   "alku": {
+    "cue": "aamu_ranta",
+    "siirto": 4.3
+   },
+   "loppu": {
+    "cue": "13.13a"
+   },
    "aihe": "Harmaa poikanen on elossa.",
    "mita_nakyy": "Mustia korsia ja tuhkaa tyynellä vedellä. Korsien välissä liikahtaa jotain harmaata, ja poikanen ui esiin noin 0,7 metriä sekunnissa. Tuhkaan aukeaa kapea puhdas vana.",
    "kuvakoko": "puolikuva",
@@ -2127,8 +2883,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 793.8,
-   "loppu_s": 796,
+   "alku": {
+    "cue": "13.13a"
+   },
+   "loppu": {
+    "cue": "13.16a"
+   },
    "aihe": "Hän näkee sen.",
    "mita_nakyy": "Hänen nokiset kasvonsa. Suu aukeaa vähän, ja hän hengittää ensimmäisen kerran kunnolla. Yksi tunne: helpotus, ei vielä hymyä.",
    "kuvakoko": "lähikuva",
@@ -2139,8 +2899,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 796,
-   "loppu_s": 800.2,
+   "alku": {
+    "cue": "13.16a"
+   },
+   "loppu": {
+    "cue": "poikanen_ui_eteen"
+   },
    "aihe": "Poikanen ui muiden perään, ja hän seisoo sen tiellä.",
    "mita_nakyy": "Matalalta poikasen takaa: harmaa selkä edessä, sen edessä poika särkän reunalla ja hänen takanaan aukko järvelle, jossa kaksi joutsenta odottaa. Poikanen ui suoraan häntä kohti. Hän ei liiku.",
    "kuvakoko": "kokokuva",
@@ -2151,8 +2915,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 800.2,
-   "loppu_s": 803.2,
+   "alku": {
+    "cue": "poikanen_ui_eteen"
+   },
+   "loppu": {
+    "cue": "musiikki_paisuu"
+   },
    "aihe": "Poikanen pysähtyy hänen eteensä lähemmäs kuin kertaakaan.",
    "mita_nakyy": "Poikanen läheltä. Se pysähtyy, kallistaa päätään ja katsoo ylös. Sen takana epätarkkana hänen säärensä vedessä. Untuvassa on vähän tuhkaa.",
    "kuvakoko": "lähikuva",
@@ -2163,8 +2931,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 803.2,
-   "loppu_s": 806.8,
+   "alku": {
+    "cue": "musiikki_paisuu"
+   },
+   "loppu": {
+    "cue": "kasi_pysahtyy"
+   },
    "aihe": "Käsi alkaa nousta niin kuin alussa.",
    "mita_nakyy": "Sama kuva kuin 0:25: hän takaviistosta, lintu edessä. Hän seisoo koko paisutuksen ajan, ja viimeisellä huokauksella käsi alkaa nousta ja pysähtyy puolitiehen. Poikanen ei pakene.",
    "kuvakoko": "kokokuva",
@@ -2175,8 +2947,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 806.8,
-   "loppu_s": 810,
+   "alku": {
+    "cue": "kasi_pysahtyy"
+   },
+   "loppu": {
+    "cue": "loppusointu_1"
+   },
    "aihe": "Käsi on musta, ja hän väistyy itse.",
    "mita_nakyy": "Hän viistosta edestä. Hän katsoo nokista kättään, laskee sen ja ottaa kaksi askelta taaksepäin särkän sisäpuolelle. Poikasen eteen aukeaa vapaa vesi.",
    "kuvakoko": "puolikuva",
@@ -2187,8 +2963,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 810,
-   "loppu_s": 816.4,
+   "alku": {
+    "cue": "loppusointu_1"
+   },
+   "loppu": {
+    "cue": "loppusointu_2_katse_alas"
+   },
    "aihe": "Poikanen ui hänen ohitseen muiden luo.",
    "mita_nakyy": "Tie on auki. Poikanen ui aivan hänen editseen särkän reunaa pitkin aukkoon, jossa kaksi joutsenta odottaa. Kamera lähtee poikasen mukaan, ja hän jää kuvan vasempaan reunaan ja siitä pois noin 814. Lopussa on kolme lintua yhdessä.",
    "kuvakoko": "yleiskuva",
@@ -2199,8 +2979,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 816.4,
-   "loppu_s": 821.9,
+   "alku": {
+    "cue": "loppusointu_2_katse_alas"
+   },
+   "loppu": {
+    "cue": "13.41a"
+   },
    "aihe": "Puukko on ollut siinä koko ajan.",
    "mita_nakyy": "Hänen olkapäänsä takaa. Pää painuu, ja kamera jatkaa hänen katseensa suuntaan hänen ohitseen veden ylle. Kirkkaan veden pohjassa, mudan päällä, lepää isän puukko. Hän on poissa kuvasta noin 818,8. Aivan lopussa kuvan reunasta tulee yksi matala rengas: hän on astunut veteen.",
    "kuvakoko": "puolikuva",
@@ -2211,8 +2995,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 821.9,
-   "loppu_s": 826.2,
+   "alku": {
+    "cue": "13.41a"
+   },
+   "loppu": {
+    "cue": "loppusointu_4_nousee"
+   },
    "aihe": "Hän painuu veteen yhden kerran, aivan hiljaa.",
    "mita_nakyy": "Hän seisoo hartioita myöten vedessä selin meihin. Soinnulla pää laskee tasaisesti pinnan alle, ilman roisketta. Jäljelle jäävät renkaat, jotka leviävät ja tyyntyvät.",
    "kuvakoko": "kokokuva",
@@ -2223,8 +3011,12 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 826.2,
-   "loppu_s": 830.2,
+   "alku": {
+    "cue": "loppusointu_4_nousee"
+   },
+   "loppu": {
+    "cue": "loppusointu_5_aurinko"
+   },
    "aihe": "Hän nousee, ja puukko on taas tupessa.",
    "mita_nakyy": "Hän on kumarassa vedessä ja nousee pystyyn. Vyö nousee pinnan yläpuolelle, ja tupessa on puukko, josta tippuu vettä. Noki on huuhtoutunut paidasta melkein pois. Hän seisoo. Kädet jäävät veteen.",
    "kuvakoko": "puolikuva",
@@ -2235,8 +3027,13 @@
   },
   {
    "kohtaus": 14,
-   "alku_s": 830.2,
-   "loppu_s": 842,
+   "alku": {
+    "cue": "loppusointu_5_aurinko"
+   },
+   "loppu": {
+    "cue": "loppusointu_5_aurinko",
+    "siirto": 11.8
+   },
    "aihe": "Aurinko nousee, ja hän kävelee kotiin.",
    "mita_nakyy": "Kuva syttyy alhaalta ylös: ensin vesi, sitten kolme lintua, ranta ja viimeisenä metsän latvat, joiden takaa aurinko nousee. Kun kamera on noussut rantaan, yksi pieni poika kävelee rantaa pitkin oikealle, puukko vyöllä. Hän ei juokse. 840 hän menee rannan männyn taakse, ja kuva jää: järvi, linnut, aurinko. Nauhan lopussa hidas häivytys.",
    "kuvakoko": "yleiskuva",

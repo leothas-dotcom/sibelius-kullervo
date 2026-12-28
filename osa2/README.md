@@ -9,7 +9,8 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | **Tyylikoe:** `ranta.py` paikka, `hahmot.py` poika ja joutsenet, `kuvaa.py` renderöi ruudut ja ohjeet, `maalari.py` maalaa ne vedoiksi ja ääriviivoiksi | `koe/` |
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 659 tapahtumaa, joilla on pysyvä tunnus ja äänestä mitattu hetki · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py`, `hetki.py` |
-| **Juonen hetket musiikista (cuet):** jokaisella käsiksen ajalla on nimi ja tapahtuma, josta aika tulee. `cuet.T("puukko_ilmassa")` antaa sekunnin | `musiikki/cuet.json`, `cuet.py` |
+| **Levytys valitaan yhdestä paikasta:** `annotations/levytys_osa2.txt`, luetaan `levy.py`:n kautta. Uuden levytyksen ohje on siinä | `musiikki/levy.py` |
+| **Juonen hetket musiikista (cuet):** jokaisella käsiksen ajalla on nimi ja tapahtuma, josta aika tulee. `cue("puukko_ilmassa")` antaa sekunnin | `musiikki/cuet.json`, `cuet.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
 | **Käsikirjoitus: mitä pojalle tapahtuu, 0:00–14:02 (lue ensin)** | `KASIKIRJOITUS.md` |
 | **Yksi kartta kaikista paikoista** (metreinä, reitit, auringon suunta, ristiriidat nykyiseen koodiin) | `kartta.json` |
@@ -56,7 +57,7 @@ Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuunt
 - **Mikään ei mene toisen läpi.** `kohtaus2/tikku.py valit <otokset>` mittaa hänet puita, kiviä ja maata vasten joka toisesta ruudusta ilman Blenderiä. Ajetaan aina ennen renderöintiä. Sama mittaa kädet ja puukon tupen omaa kehoa vasten. Pienet kirjaimet = kohtaus 1.
 - **Jokaisella liikkeellä on tallenne:** luettelo `liikkeet_5_14.py` (kohtaukset 5–14, katsottu ja mitattu 28.12.). Uusi tallenne: `tikku.py koe 140_09@0.6:2.1`. Seisominen on aina `82_08`; `113_16` on olankohautus.
 - **Kädet suoraan tallenteesta tai pois kuvasta.** Eleitä ei keksitä: jos tallennetta ei ole, asia kerrotaan kasvoilla, rajauksella tai leikkauksella.
-- **Aika tulee aina musiikista.** Kun käsis, otos tai musiikin data muuttuu, ajetaan `musiikki/cuet.py`: se vertaa käsiksen jokaista aikaa cueihin, cueita tapahtumiin ja jokaista leikkausta mitattuun ääneen. Uusi hetki lisätään `cuet.json`:iin, sitten `cuet.py teot` ja `opas.py`.
+- **Koodissa ei ole yhtään musiikin aikaa eikä tempoa. Ei yhtä ainutta, ei edes kokeessa** (Niko 23.12. ja 28.12.: "kaikki asiat tulee totta kai niistä cueista"). Hetki kirjoitetaan alusta asti `cue("hirvi_karkuun")`, sen sisäinen lyönti `cue("naksut_2", n=2)` ja liikkeen oma kesto siitä eteenpäin `cue("naksut_2", .23)`; syke tulee tahtikartasta (`puolinuotti(t)`). `cuet.py` kaatuu, jos koodissa on yksikin aika lukuna, ja `kovakoodi.py vaihda` muuttaa luonnoksen luvut cueiksi. Kun käsis, otos tai musiikin data muuttuu, ajetaan `musiikki/cuet.py`: se vertaa käsiksen jokaista aikaa cueihin, cueita tapahtumiin ja jokaista leikkausta mitattuun ääneen. Uusi hetki lisätään `cuet.json`:iin, sitten `cuet.py teot` ja `opas.py`.
 - **Raakaversio ensin, ilman näytönohjainta:** `raaka.py arkki ulos.jpg D1,D2 4` piirtää otokset oikeassa maastossa, heinässä ja valossa, `raaka.py video ulos.mp4 D1,...` kokoaa ne musiikin päälle muutamassa minuutissa. Kuvakoot, paikat ja ajoitus päätetään siitä, ja vasta sitten renderöidään. Samat otostiedot menevät Blenderiin.
 - **Makaava, istuva ja kaatuva** saa pätkäänsä `maassa=True` (tai `(alku, loppu)`): koko keho lepää maan pinnalla rinteen suuntaisesti (`liikkeet.lepaa_maassa`), ei vain jalat.
 - **En jää hinkkaamaan.** Jos asia ei onnistu kahdella yrityksellä, vaihdan kuvakulmaa, leikkaan tai jätän pois. I osassa laiturin läpi mennyt jalka vei neljä tuntia.

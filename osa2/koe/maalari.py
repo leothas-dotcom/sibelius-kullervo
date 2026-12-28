@@ -1,5 +1,7 @@
 """Maalausvaihe: Blender-ruudusta taulu. Halonen = pehmeät vedot ilman ääriviivoja. Gallen-Kallela = kylläinen väri, varjostusviivat ja tumma ääriviiva. Vaihto kulkee kuvan yli musiikin mukana (AIKA).
 .venv/Scripts/python.exe osa2/koe/maalari.py ruudut ulos [i,i,... | alku:loppu:väli] [halonen|gallen]"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "musiikki"))
+from cuet import cue                                                                      # kaikki ajat musiikista: cuet.json ja tapahtumat.json
 import json
 import math
 import os
@@ -11,14 +13,14 @@ import cv2
 import numba as nb
 import numpy as np
 
-T0 = 50.2
+T0 = cue("rantaan_kahlaus", 1.2)
 RUNKO_X = .285                                                                         # rungon keskikohta kuvassa
 LIIKKUVAT = (2, 6, 7, 8, 9, 10, 11, 12)                                                  # pilvi, honka, neulaset, poika (iho, paita, housut, tukka), joutsenet: vedot kulkevat pinnan mukana
 JARJ = [0, 2, 3, 4, 12, 5, 13, 6, 7, 10, 8, 9, 11]                                       # kaukaa lähelle
 hx = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 S_ = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
 # loitsun viisi hidasta ääntä, korkea huuto ja ryöppy alas (mitattu äänestä)
-AIKA = dict(viisi=[53.40, 53.86, 54.33, 54.80, 55.27], huuto=57.36, ryoppy=58.55, loppu=59.25)
+AIKA = dict(viisi=[cue("0.53b"), cue("laskee_kuusella", .66), cue("laskee_kuusella", 1.13), cue("laskee_kuusella", 1.6), cue("laskee_kuusella", 2.07)], huuto=cue("huuto_1"), ryoppy=cue("huuto_1", 1.2), loppu=cue("laskee_kuusella", n=14))
 # id: (Halonen: pituus, leveys, tiheys, sävyvaihtelu, paksuus), (Gallen-Kallela: samat)
 VEDOT = {0: ((36, 9, .9, .010, .22), (60, 12, .9, .006, .05)), 2: ((17, 6.5, 1.2, .018, .70), (18, 4.4, 1.5, .014, .08)), 3: ((9, 3.4, 1.6, .035, .45), (11, 2.2, 2.0, .045, .15)), 4: ((38, 4.2, 1.5, .020, .32), (70, 4.6, 1.5, .012, .05)),
          5: ((24, 6.5, 1.3, .045, .75), (26, 2.8, 1.9, .055, .15)), 6: ((20, 4.6, 1.6, .050, .75), (26, 2.4, 2.4, .070, .15)), 7: ((11, 4.4, 1.8, .045, .70), (10, 2.0, 2.4, .055, .12)), 8: ((6, 2.0, 2.6, .015, .30), (8, 1.4, 2.6, .025, .08)),

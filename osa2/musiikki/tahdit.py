@@ -1,7 +1,7 @@
 r"""II osan tahtikartta äänestä: .venv\Scripts\python.exe osa2\musiikki\tahdit.py [kuvakansio]
 
-Lukee   build/berglund1970_osa2/soundtrack.wav ja osa2/musiikki/runko.json (jaksojen alut: likimääräinen aika ja tahti; tahdit Peattie 1996, s. 43-48)
-Kirjoittaa annotations/ajat_berglund1970_osa2.json (GENEROITU): ankkurit ja tahdit sekunteina.
+Lukee   build/<levytys>/soundtrack.wav ja osa2/musiikki/runko.json (jaksojen alut: likimääräinen aika ja tahti; tahdit Peattie 1996, s. 43-48)
+Kirjoittaa annotations/ajat_<levytys>.json (GENEROITU): ankkurit ja tahdit sekunteina.
 Jaksojen alut tarkennetaan äänen alukkeeseen, ja niiden väliin sovitetaan puolinuotit (3 tahdissa) dynaamisella ohjelmoinnilla: isku osuu alukkeeseen, tempo ei nyi."""
 import json
 import sys
@@ -10,6 +10,7 @@ from pathlib import Path
 import librosa
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+import levy
 
 J = Path(__file__).resolve().parents[2]
 SR, H = 22050, 220
@@ -17,7 +18,7 @@ R = json.load(open(Path(__file__).with_name("runko.json"), encoding="utf8"))
 
 
 def aluke():
-    x, _ = librosa.load(J / "build/berglund1970_osa2/soundtrack.wav", sr=SR, mono=True)
+    x, _ = librosa.load(levy.aani(), sr=SR, mono=True)
     S = np.log1p(60 * librosa.feature.melspectrogram(y=x, sr=SR, n_fft=2048, hop_length=H, n_mels=96, fmin=35, fmax=7000) ** .5)
     d = np.maximum(S[:, 3:] - S[:, :-3], 0).mean(0)
     d = np.r_[0, 0, d, 0]
@@ -70,9 +71,9 @@ if __name__ == "__main__":
                 tahdit[a["tahti"] + j // 3] = round(float(x), 3)
         d = np.diff(t); v = o[(t[1:-1] * f).astype(int)]
         print(f"{a['nimi']:18s} t. {a['tahti']:3d}-{b['tahti']-1:3d}  {int(a['t']//60)}:{a['t']%60:05.2f}  tahti {3*np.mean(d):.2f} s  hajonta {np.std(d)/np.mean(d)*100:.0f} %  iskun aluke / keskiarvo {v.mean()/o[int(a['t']*f):int(b['t']*f)].mean():.1f}")
-    ul = dict(levytys="berglund1970_osa2", nimi="Berglund / Bournemouth SO 1970, II osa", huom="GENEROITU (osa2/musiikki/tahdit.py)", kesto=842.5,
+    ul = dict(levytys=levy.LEV, nimi="Berglund / Bournemouth SO 1970, II osa", huom="GENEROITU (osa2/musiikki/tahdit.py)", kesto=842.5,
               ajat={q["nimi"]: dict(t=round(q["t"], 3), **({"tahti": q["tahti"]} if "tahti" in q else {})) for q in J_}, tahdit=tahdit, puolinuotit=iskut)
-    json.dump(ul, open(J / "annotations/ajat_berglund1970_osa2.json", "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    json.dump(ul, open(levy.polku("ajat"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     if len(sys.argv) > 1:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         O = Path(sys.argv[1]); O.mkdir(parents=True, exist_ok=True)

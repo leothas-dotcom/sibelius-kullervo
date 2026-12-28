@@ -5,9 +5,10 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+import levy
 
 J = Path(__file__).resolve().parents[2]; SR = 11025; N = 8192; NI = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H"]
-x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(J / "build/berglund1970_osa2/soundtrack.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(levy.aani()), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
 w = np.hanning(N); F = np.fft.rfftfreq(N, 1 / SR); midi = np.arange(40, 90); ix = [np.flatnonzero((F > 440 * 2 ** ((m - 69 - .35) / 12)) & (F < 440 * 2 ** ((m - 69 + .35) / 12))) for m in midi]
 T = np.arange(0, len(x) / SR - 1, .25); C = np.zeros((len(T), 12)); V = np.zeros(len(T))
 for i, t in enumerate(T):

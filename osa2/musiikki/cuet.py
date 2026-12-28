@@ -1,14 +1,16 @@
 r"""Juonen hetket musiikista: jokaisella käsiksen hetkellä on nimi ja tapahtuma, josta sen aika tulee.
 cuet.json: nimi, kohtaus, kasis (aika niin kuin se lukee käsiksessä), tapahtuma (tunnus tapahtumat.json:ssa), kohta ("alku", "loppu" tai sekunteja alusta), teko.
-Koodissa: import cuet; cuet.T("puukko_putoaa") -> sekunti. Aikoja ei kirjoiteta koodiin: kun levytys vaihtuu, tapahtumat.json mitataan uudestaan ja kaikki seuraa.
+Koodissa: from cuet import cue; cue("puukko_ilmassa") -> sekunti. Aikoja ei kirjoiteta koodiin: kun levytys vaihtuu, tapahtumat.json mitataan uudestaan ja kaikki seuraa.
 Tarkistus: .venv\Scripts\python.exe osa2\musiikki\cuet.py   (käsis <-> cuet <-> tapahtumat <-> ääni <-> otokset)"""
+import bisect
 import json
 import re
 import sys
 from pathlib import Path
+import levy
 
 D = Path(__file__).resolve().parent; OSA2 = D.parent
-E = {x["id"]: x for x in json.load(open(D / "tapahtumat.json", encoding="utf8"))["tapahtumat"]}
+E = {x["id"]: x for x in json.load(open(levy.mitta("tapahtumat"), encoding="utf8"))["tapahtumat"]}
 CUET = json.load(open(D / "cuet.json", encoding="utf8"))["cuet"] if (D / "cuet.json").exists() else []; _n = {c["nimi"]: c for c in CUET}
 aika = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
 
@@ -22,7 +24,28 @@ def aika_cuelle(c):
     x = E[c["tapahtuma"]]; k = c.get("kohta", "alku"); return round(hetki(x) if k == "alku" else float(x["loppu"]) if k == "loppu" else hetki(x) + float(k), 3)
 
 
-def T(nimi): return aika_cuelle(_n[nimi])
+def cue(nimi, siirto=0.0, n=None):
+    """Hetki musiikista sekunteina: cue("puukko_ilmassa") = juonen hetki, cue("2.21a") = tapahtuma tunnuksella, n = monesko lyönti sen sisällä (1, 2, ...), siirto = liikkeen oma kesto siitä eteenpäin (s)."""
+    c = _n.get(nimi); x = E[c["tapahtuma"] if c else nimi]; t = float(x["lyonnit"][n - 1]) if n else aika_cuelle(c) if c else hetki(x); return round(t + siirto, 3)
+
+
+def puolinuotti(t):
+    """Monesko puolinuotti soi hetkellä t (0 = osan ensimmäinen, murto-osa = kuinka pitkällä se on), tahtikartasta: basson keinu ja muu sykkivä kulkee tästä, ei vakiotempolla."""
+    if not _P: _P.extend(q[0] for q in json.load(open(levy.polku("ajat"), encoding="utf8"))["puolinuotit"])
+    i = max(0, min(len(_P) - 2, bisect.bisect_right(_P, t) - 1)); return i + (t - _P[i]) / (_P[i + 1] - _P[i])
+
+
+_P = []
+
+
+def ruutu(alku, hetki, loppu=False):
+    """Hetken ruutunumero (24/s) otoksen alusta, parilliseen pyöristettynä: maalattu kuva vaihtuu joka toisella ruudulla. loppu=True: väli päättyy vasta tämän jälkeen."""
+    return 2 * round((hetki - alku) * 12) + bool(loppu)
+
+
+def otoslista():
+    """Otoslista kohtauksiin 6-14, hetket sekunteina musiikista: lisää kentät t0 ja t1."""
+    L = json.load(open(OSA2 / "otoslista_6_14.json", encoding="utf8"))["otokset"]; h = lambda v: cue(v["cue"], v.get("siirto", 0.0), v.get("n")); [o.update(t0=h(o["alku"]), t1=h(o["loppu"])) for o in L]; return L
 
 
 def kasiksen_ajat():
@@ -69,14 +92,14 @@ def paivita_teot():
 def leikkaukset(raja=.08):
     """Osuuko jokainen leikkaus mitattuun tapahtumaan: otokset (kohtaukset 1-5) ja otoslista (6-14). Palauttaa myös sattuman osuuden: kuinka suuri osa ajasta on rajan sisällä jostakin tapahtumasta. Jos se on lähellä sataa, testi ei kerro mitään."""
     import importlib.util
-    A = {float(x["t"]) for x in E.values()} | {x["mitattu"]["t"] for x in E.values() if x.get("mitattu")} | {float(x["loppu"]) for x in E.values() if x["paino"] >= 2} | {q["t"] for q in json.load(open(D / "askeleet.json", encoding="utf8"))["nappaykset"]}
-    k = json.load(open(D / "keinu.json", encoding="utf8")); A |= {t for n in ("tritonus", "g1", "valissa", "kello", "tahdit") for t in k[n]}
+    A = {float(x["t"]) for x in E.values()} | {x["mitattu"]["t"] for x in E.values() if x.get("mitattu")} | {float(x["loppu"]) for x in E.values() if x["paino"] >= 2} | {q["t"] for q in json.load(open(levy.mitta("askeleet"), encoding="utf8"))["nappaykset"]}
+    k = json.load(open(levy.mitta("keinu"), encoding="utf8")); A |= {t for n in ("tritonus", "g1", "valissa", "kello", "tahdit") for t in k[n]}
     for x in E.values(): A |= {q for q in (float(z.replace(",", ".")) for z in re.findall(r"(?<![\d:])\d{1,3}[.,]\d{1,2}(?![\d:])", x["mita"])) if x["t"] - .1 <= q <= x["loppu"] + .1}      # tapahtuman sisällä mainitut lyönnit
-    for v in json.load(open(OSA2.parent / "annotations/viisikot_berglund1970_osa2.json", encoding="utf8"))["viisikot"]: A |= set(v["lyonnit"])
+    for v in json.load(open(levy.polku("viisikot"), encoding="utf8"))["viisikot"]: A |= set(v["lyonnit"])
     L = []
     for nimi in ("kohtaus1", "kohtaus2"):
         sys.path.insert(0, str(OSA2 / nimi)); q = importlib.util.spec_from_file_location("o_" + nimi, OSA2 / nimi / "otokset.py"); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); L += [(n, m.OTOKSET[n].get("nakyy", m.OTOKSET[n]["t"][0])) for n in list(m.JARJESTYS) + list(getattr(m, "JARJESTYS5", []))]
-    f = OSA2 / "otoslista_6_14.json"; L += [(f"kohtaus {o['kohtaus']}", o["alku_s"]) for o in json.load(open(f, encoding="utf8"))["otokset"]] if f.exists() else []
+    L += [(f"kohtaus {o['kohtaus']}", o["t0"]) for o in otoslista()]
     B = sorted(A); peitto = sum(min(b + raja, c - raja if c - raja > b + raja else (b + c) / 2) - b + min(raja, (c - b) / 2) for b, c in zip(B, B[1:])) / (B[-1] - B[0])
     return len(L), peitto, [(n, t, round(min((a - t for a in A), key=abs), 2)) for n, t in L if t > .1 and min(abs(a - t) for a in A) > raja]
 
@@ -84,4 +107,7 @@ def leikkaukset(raja=.08):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1:] == ["teot"]: print("tekoja", paivita_teot()); sys.exit()
-    ok = tarkista(); n, pe, V = leikkaukset(); print(f"leikkauksia {n}, irti musiikista {len(V)} (sattumalta osuisi {100 * pe:.0f} %)" + "".join(f"\n - {a} {aika(t)} ({t:.2f} s), lähin tapahtuma {e:+.2f} s" for a, t, e in V)); sys.exit(0 if ok else 1)
+    import kovakoodi
+    ok = tarkista(); n, pe, V = leikkaukset(); O = otoslista(); auk = [(a["kohtaus"], a["t1"], b["t0"]) for a, b in zip(O, O[1:]) if abs(a["t1"] - b["t0"]) > .001]; KO = kovakoodi.etsi()
+    print(f"leikkauksia {n}, irti musiikista {len(V)} (sattumalta osuisi {100 * pe:.0f} %)" + "".join(f"\n - {a} {aika(t)} ({t:.2f} s), lähin tapahtuma {e:+.2f} s" for a, t, e in V)); print(f"otoslistan aukkoja {len(auk)}", auk[:5] or "")
+    [print(f" - {f.name}:{x.lineno} | {r}") for f, x, _, r in KO[:20]]; print(f"kovakoodattuja aikoja {len(KO)}"); sys.exit(0 if ok and not KO and not auk else 1)

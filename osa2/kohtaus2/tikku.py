@@ -261,16 +261,15 @@ def tallenteet(kohtaus=None, osa="1/1", koko=.86, lista=None):
         if peili: F = np.diag([-1.0, 1, 1]); vv = lambda l: l[:-1] + {"L": "R", "R": "L"}[l[-1]] if l[-2:] in (".L", ".R") else l; e.G = {vv(l): F @ g @ F for l, g in e.G.items()}; e.L = e.L * [-1, 1, 1]
         LI.kadet(e, float(koko)); P = e.P()["root"]; KO = Kosketus(pk)
         for i in range(0, e.n, 2): KO.lisaa(e, i, pk.karjet(e, i), P[i], float(t[i]))
-        d, n = min((d, n) for n, (d, h) in KO.tul.items()); print(f"{k:2d} {aika:10s} {nimi} {t0}-{t1} {mita[:44]:44s} | " + ("; ".join(f"{n} {d:.0f} mm @{h:.2f}" for n, (d, h) in KO.viat().items()) or f"ok, lähin {n} {d:.0f} mm"), flush=True)
+        d, n = min((d, n) for n, (d, h) in KO.tul.items()); print(f"{k:2d} " + "{:10s}".format(aika if isinstance(aika, str) else ", ".join(f"{int(q) // 60}:{int(q) % 60:02d}" for q in np.atleast_1d(aika))) + f" {nimi} {t0}-{t1} {mita[:44]:44s} | " + ("; ".join(f"{n} {d:.0f} mm @{h:.2f}" for n, (d, h) in KO.viat().items()) or f"ok, lähin {n} {d:.0f} mm"), flush=True)
 
 
-REITIT = dict(L=(53.2, 53.7, 54.1, 54.55, 55.0, 55.5, 57.3), P=(76.4, 78.4, 78.8, 79.2, 79.6, 81.4, 81.8, 82.3, 82.8, 84.4, 84.8, 85.3, 85.8, 86.6), K=(86.6, 89.3), T=(89.3, 89.9, 90.6, 93.1, 94.2), U=(94.2, 95.0, 98.9, 99.5, 100.0, 100.3, 100.7, 100.95, 101.2, 101.9, 102.3, 103.1, 103.6, 104.7, 105.1, 105.7), O=(105.7, 106.2, 106.7, 108.1), W=(108.1, 109.5, 111.3), V=(111.3, 114.5))
-
-
-def reitit():
-    """Kirjoittaa otokset.py:hyn lantion todelliset reitit ja jäljet (JALKI) liikkeestä: ajetaan aina, kun jonkin otoksen liike muuttuu."""
+def reitit(otokset="LPKTUOWV"):
+    """Kirjoittaa otokset.py:hyn lantion todelliset paikat reitin hetkiin ja jäljet (JALKI) liikkeestä: ajetaan aina, kun jonkin otoksen liike muuttuu. Hetket ovat otoksessa cueina, eikä niihin kosketa."""
+    import re
     f = J / "osa2/kohtaus2/otokset.py"; s = f.read_text(encoding="utf8"); h = types.SimpleNamespace(luut=Poika().luut); paikat = lambda n, t: (lambda P: np.c_[P[:, 0], -P[:, 2]])(LI.esitys(n, types.SimpleNamespace(t=np.array(t, float)), h).P()["root"])
-    for n, ts in REITIT.items(): a = s.index("reitti=[", s.index(f'    "{n}": dict(')); b = s.index(")]", a) + 2; s = s[:a] + "reitti=[" + ", ".join(f"({t}, ({x:.2f}, {y:.2f}))" for t, (x, y) in zip(ts, paikat(n, ts))) + "]" + s[b:]
+    for n in otokset:
+        X = iter(paikat(n, [q[0] for q in OT.OTOKSET[n]["reitti"]])); a = s.index("reitti=[", s.index(f'    "{n}": dict(')); b = s.index("))]", a) + 3; uusi = re.sub(r"(cue\([^()]*\), )\(-?[\d.]+, -?[\d.]+\)", lambda m: m[1] + "({:.2f}, {:.2f})".format(*next(X)), s[a:b]); s = s[:a] + uusi + s[b:]
     X = paikat("P", np.arange(*OT.OTOKSET["P"]["t"], 1 / 24)); o = [X[0]]; [o.append(x) for x in X if np.hypot(*(x - o[-1])) > .8]; a = s.index("JALKI = ["); b = s.index("]", a); f.write_text(s[:a] + "JALKI = [(0, -12.4), " + ", ".join(f"({x:.2f}, {y:.2f})" for x, y in o + [X[-1]]) + s[b:], encoding="utf8", newline="\n")
 
 

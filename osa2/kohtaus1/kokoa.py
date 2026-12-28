@@ -13,13 +13,15 @@ J = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"
 import importlib.util
 import otokset as OT
 from maalari import S_
+sys.path.insert(0, str(J / "osa2/musiikki"))
+import levy
 
 KOHTAUS = os.environ.get("KOHTAUS", "1")
 if "2" in KOHTAUS:                                                                       # kohtauksen 2 otokset ovat isoilla kirjaimilla ja ruudut kansiossa ruudut2
     _s = importlib.util.spec_from_file_location("otokset_2", J / "osa2/kohtaus2/otokset.py"); O2 = importlib.util.module_from_spec(_s); _s.loader.exec_module(O2); OT.OTOKSET = {**OT.OTOKSET, **O2.OTOKSET}
     if KOHTAUS == "2": OT.JARJESTYS, OT.HILJAA, OT.NIMI_AIKA = O2.JARJESTYS, -OT.OTOKSET[O2.JARJESTYS[0]]["t"][0], None
     else: OT.JARJESTYS = OT.JARJESTYS + O2.JARJESTYS
-R = lambda o: J / "build/osa2" / ("ruudut" if o.islower() else "ruudut2"); AANI = J / "build/berglund1970_osa2/soundtrack.wav"; LAHDE = os.environ.get("LAHDE", "m"); W, H = 960, 640; LOPPU = OT.OTOKSET[OT.JARJESTYS[-1]]["t"][1]; HILJAA = getattr(OT, "HILJAA", 0.0); _v = {}
+R = lambda o: J / "build/osa2" / ("ruudut" if o.islower() else "ruudut2"); AANI = levy.aani(); LAHDE = os.environ.get("LAHDE", "m"); W, H = 960, 640; LOPPU = OT.OTOKSET[OT.JARJESTYS[-1]]["t"][1]; HILJAA = getattr(OT, "HILJAA", 0.0); _v = {}
 
 
 def otos(t): return [o for o in OT.JARJESTYS if OT.OTOKSET[o].get("nakyy", OT.OTOKSET[o]["t"][0]) - 1e-6 <= t][-1]      # nakyy = otosta näytetään vasta siitä alkaen

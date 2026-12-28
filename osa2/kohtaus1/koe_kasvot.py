@@ -4,6 +4,8 @@ Blender:  LAITE=CPU bash osa2/yksi.sh ../osa2/kohtaus1/koe_kasvot.py <ulos> <odo
 Python:   koe_kasvot.py <ulos> maalaa [N]     yhdistää maiseman ja pojan ja maalaa  (kuvat <ulos>/<pätkä>/m); tausta on kansiossa <ulos>/../tausta
           koe_kasvot.py <ulos> vertaa        sama liike lähteessä ja pojan valmiissa verkossa samoilla ruuduilla
           koe_kasvot.py <ulos> koosta <arkki.jpg> <nayte.mp4> [riveittäin kuvien numerot]"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "musiikki"))
+from cuet import cue                                                                      # kaikki ajat musiikista: cuet.json ja tapahtumat.json
 import math
 import os
 import pathlib
@@ -12,7 +14,7 @@ import time
 import traceback
 
 J = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe"), str(J / "elokuva")]
-KOKO, OTOS, ALKU = (720, 720), "f", 40.1
+KOKO, OTOS, ALKU = (720, 720), "f", cue("kasvot_odottaa")
 KAMERA = ((2.18, 4.54, 1.03), (2.854, 2.885, 1.047), 242)                                  # otoksen f paikka ja suunta, pidempi polttoväli: kasvot täyttävät kuvan
 KATSO = (3.20, 6.6, .75)                                                                    # mihin hän katsoo: 32 astetta kameran ohi. Otoksessa f kulma on 46 astetta, ja silloin toinen silmä jää nenän taakse ja ilmeestä näkyy puolet
 KORK, SIVU, TEHO, KULMA, HEIJASTE = 26, 50, .75, 9, 4.0                                   # lähikuvan aurinko: korkeus ja kulma kasvojen suunnasta (asteina), teho kohtauksen auringosta, valon koko asteina (pehmeä varjon raja), veden heijaste kasvoihin (sama valo kuin kuvaus.py:n "heijaste")

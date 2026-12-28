@@ -1,5 +1,7 @@
 """Kohtauksen 1 ruudut tauluiksi. Kivi paljastuu vedessä, tuuli kulkee laulussa, valo elää basson mukana.
 maalaus.py <otos> <ruudut> <ulos> <i,i | alku:loppu:väli | kaikki>"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "musiikki"))
+from cuet import cue, puolinuotti                                                                      # kaikki ajat musiikista: cuet.json ja tapahtumat.json
 import math
 import os
 import sys
@@ -130,18 +132,18 @@ def ruutu(o, D, i, raja):
             if len(K): tipat(im, hg, K)
         linnut(im, hg, o, t, kam, W, H); return im
     def savy(x, y, e, r):
-        H = Hk; u = (t - 2.5) / .984; v = np.where(r > .5, u % 2, (u + 1) % 2); r2 = (r * 7919) % 1.0; k = (r2 < .22) * .10 * np.exp(-1.5 * v) * S_(v, 0, .12)       # basson keinu
+        H = Hk; u = puolinuotti(t); v = np.where(r > .5, u % 2, (u + 1) % 2); r2 = (r * 7919) % 1.0; k = (r2 < .22) * .10 * np.exp(-1.5 * v) * S_(v, 0, .12)       # basson keinu
         for tb in AALLOT:                                                                 # laulussa tuuli kulkee veden yli kaukaa lähelle kerran tahdissa
             a = t - tb
             if -.4 < a < 2.2: k = k + (r2 > .35) * .08 * np.exp(-((y / H - (.26 + .34 * a)) / .11) ** 2) * S_(a, -.4, .2)
         return ((e == 4) * k)[:, None] * np.array([1.0, .95, .80])
     def savytys(P, E):                                                                    # värit aukeavat laulussa täyteen kesään ja sammuvat 35,5-38 yläsävelten mukana; 51,3 outo sointu tuo kohtauksen ainoan pilven varjon
-        H, W = E.shape; g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; la = S_(t, LAULU[0] - 1.1, LAULU[0] + .5) * (1 - S_(t, 35.5, 38.1)); k = 1 + .10 * la - .08 * S_(t, 47.3, 51.5); va = np.array([1.0, 1.0, 1.0]) * (1 + .03 * la) + np.array([.014, .006, -.012]) * la + np.array([-.014, -.003, .010]) * S_(t, 36.5, 50.0)
+        H, W = E.shape; g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; la = S_(t, LAULU[0] - 1.1, LAULU[0] + .5) * (1 - S_(t, cue("0.34b", .9), cue("0.38a"))); k = 1 + .10 * la - .08 * S_(t, cue("0.47a"), cue("pilvi_auringon_eteen", .2)); va = np.array([1.0, 1.0, 1.0]) * (1 + .03 * la) + np.array([.014, .006, -.012]) * la + np.array([-.014, -.003, .010]) * S_(t, cue("vesi_liian_syvaa", .5), cue("rantaan_kahlaus", 1))
         k = np.where((E == 8)[..., None], k * (1 - .16 * la), k).astype(np.float32); im = (g + (P - g) * k) * np.where(np.isin(E, (8, 9))[..., None], 1 + (va - 1) * .35, va)      # iho ja paita eivät kellastu
         im = np.where((E == 8)[..., None], np.where(im > .74, .74 + .235 * np.tanh((im - .74) / .235), im), im)      # kirkas iho ei pala puhki
         if OT.OTOKSET[o].get("rantaan"): im = np.clip((im - .56) * 1.16 + .535, 0, 1); g = (im @ np.array([.3, .59, .11], np.float32))[..., None]; im = (g + (im - g) * .84) * np.array([.985, 1.0, 1.03])                  # järveltä rantaan katsottaessa aurinko on selän takana: hiukan lisää kontrastia
-        if t > 51.0:                                                                      # varjo nousee rannalta hänen ylitseen ja pysähtyy: joutsenet jäävät aurinkoon
-            y, x = np.mgrid[0:H, 0:W].astype(np.float32); reuna = 1.02 - .397 * S_(t, 51.1, 52.6) + .004 * np.sin(11 * x / W) + .003 * np.sin(29 * x / W + 1); m = S_(y / H - reuna, -.012, .016) * (E != 0) * (E != 2); im = im * (1 - m[..., None] * np.array([.30, .27, .21]))
+        if t > cue("rantaan_kahlaus", 2):                                                                      # varjo nousee rannalta hänen ylitseen ja pysähtyy: joutsenet jäävät aurinkoon
+            y, x = np.mgrid[0:H, 0:W].astype(np.float32); reuna = 1.02 - .397 * S_(t, cue("rantaan_kahlaus", 2.1), cue("pilvi_auringon_eteen", 1.3)) + .004 * np.sin(11 * x / W) + .003 * np.sin(29 * x / W + 1); m = S_(y / H - reuna, -.012, .016) * (E != 0) * (E != 2); im = im * (1 - m[..., None] * np.array([.30, .27, .21]))
         return im
     az = math.radians(q["aurinko_az"]) if "aurinko_az" in q else AURINKO[0]
     def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, kam, VA.aurinko((-math.sin(az), math.cos(az)), AURINKO[1]), "ranta", t=t)

@@ -1,13 +1,14 @@
 r"""Tarkka hetki äänestä: missä ääni alkaa ja kuinka paljon voima muuttuu.  .venv\Scripts\python.exe osa2\musiikki\hetki.py 402.5 5:47 ...   (sekunteja tai min:s; ikkuna=0.7 muuttaa hakua)
-Piirteet lasketaan kerran (build/berglund1970_osa2/hetki.npz, 5,8 ms:n välein): voima dB ja 48 sävelkaistan nousut. aluke = kohta, jossa nousevien kaistojen voima ylittää puolet matkastaan; terävyys kertoo, onko se isku (yli 1) vai liuku (alle 0,5).
+Piirteet lasketaan kerran (build/<levytys>/hetki.npz, 5,8 ms:n välein): voima dB ja 48 sävelkaistan nousut. aluke = kohta, jossa nousevien kaistojen voima ylittää puolet matkastaan; terävyys kertoo, onko se isku (yli 1) vai liuku (alle 0,5).
 hetket(t, ikkuna) -> [(aika, vahvuus, terävyys ms)], voimat(t) -> dB ennen, jälkeen, huippu."""
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import levy
 
-J = Path(__file__).resolve().parents[2]; F = J / "build/berglund1970_osa2/hetki.npz"; SR, HOP = 22050, 128; DT = HOP / SR
+J = Path(__file__).resolve().parents[2]; F = levy.koonti("hetki.npz"); SR, HOP = 22050, 128; DT = HOP / SR
 _d = {}
 
 
@@ -15,7 +16,7 @@ def piirteet():
     if _d: return _d
     if not F.exists():
         import librosa
-        x, _ = librosa.load(J / "build/berglund1970_osa2/soundtrack.wav", sr=SR); n = 1 + len(x) // HOP; mel = []; ker = librosa.filters.mel(sr=SR, n_fft=1024, n_mels=48, fmin=55, fmax=9000).astype(np.float32)
+        x, _ = librosa.load(levy.aani(), sr=SR); n = 1 + len(x) // HOP; mel = []; ker = librosa.filters.mel(sr=SR, n_fft=1024, n_mels=48, fmin=55, fmax=9000).astype(np.float32)
         for a in range(0, len(x), HOP * 8192): b = x[max(0, a - 512):a + HOP * 8192 + 512]; b = np.pad(b, (512 - min(a, 512), 0)); S = np.abs(librosa.stft(b, n_fft=1024, hop_length=HOP, center=False)) ** 2; mel.append((ker @ S)[:, :8192].astype(np.float32))      # paloina, ettei muisti kulu
         M = np.concatenate(mel, 1)[:, :n]; v = np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(441) / 441, "same"))[::HOP][:M.shape[1]]; np.savez(F, mel=(10 * np.log10(M + 1e-7)).astype(np.float16), voima=(20 * np.log10(v + 1e-6)).astype(np.float32))
     z = np.load(F); m = z["mel"].astype(np.float32); k = np.exp(-.5 * (np.arange(-3, 4) / 1.3) ** 2); k /= k.sum(); m = np.apply_along_axis(lambda r: np.convolve(r, k, "same"), 1, m); L = 5; d = np.zeros_like(m); d[:, L:-L] = m[:, 2 * L:] - m[:, :-2 * L]; lattia = np.percentile(m, 20, axis=1, keepdims=True)

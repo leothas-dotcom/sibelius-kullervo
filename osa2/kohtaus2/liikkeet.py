@@ -16,7 +16,9 @@ import poika8_muoto                                                             
 
 if "k2_otokset" not in sys.modules: _s = importlib.util.spec_from_file_location("k2_otokset", J / "osa2/kohtaus2/otokset.py"); sys.modules["k2_otokset"] = importlib.util.module_from_spec(_s); _s.loader.exec_module(sys.modules["k2_otokset"])
 OT = sys.modules["k2_otokset"]
-ASKELEET = json.load(open(J / "osa2/musiikki/askeleet.json", encoding="utf8"))["nappaykset"]
+sys.path.insert(0, str(J / "osa2/musiikki"))
+import levy
+ASKELEET = levy.lue(levy.mitta("askeleet"))["nappaykset"]
 Z, Y = np.array([0, 0, 1.0]), np.array([0, 1.0, 0])
 _p = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(np.clip((np.asarray(t, float) - a) / (b - a), 0, 1))
 

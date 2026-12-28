@@ -1,5 +1,7 @@
 """Kohtauksen 2 ruudut tauluiksi: auringossa pehmeä Halonen, varjossa Gallen-Kallelan tumma ääriviiva. Viiva syntyy vain sinne, mihin aurinko ei pääse, joten tyyli vaihtuu samassa maailmassa, kun hän kulkee varjosta valoon.
 maalaus.py <otos> <ruudut> <ulos> <i,i | alku:loppu:väli | kaikki>"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "musiikki"))
+from cuet import cue                                                                      # kaikki ajat musiikista: cuet.json ja tapahtumat.json
 import importlib.util
 import math
 import os
@@ -23,7 +25,7 @@ def _lataa(nimi, polku): s = importlib.util.spec_from_file_location(nimi, J / po
 
 OT = _lataa("k2_otokset", "osa2/kohtaus2/otokset.py"); M1 = _lataa("k1_maalaus", "osa2/kohtaus1/maalaus.py")
 AURINKO_TEHO = dict(metsa=3.6 / math.pi, niitty=7.4 / math.pi, maki=7.4 / math.pi)                                                             # maisema.AURINGON_TEHO kohtisuoralla pinnalla "val"-kerroksessa
-LOITSU = [(53.4, .75), (59.3, .90), (65.0, 1.0)]                                          # junnaava sävelmä palaa kovempana: viiva vahvistuu joka kerralla
+LOITSU = [(cue("0.53b"), .75), (cue("lahtee_etsimaan"), .90), (cue("ison_puun_taakse"), 1.0)]                                          # junnaava sävelmä palaa kovempana: viiva vahvistuu joka kerralla
 
 
 def viivan_voima(o, t):
@@ -78,8 +80,8 @@ def varjo(D, i, E, nor, sk, teho):
 
 def ruutu(o, D, i, raja):
     q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; d = np.load(D / f"{i:05d}.npz"); E0 = d["esi"].astype(np.int32); sk = E0.shape[1] / 1440; nor = d["nor"].astype(np.float32) / 127; m, z = varjo(D, i, E0, nor, sk, AURINKO_TEHO[q["maa"]]); vv = 2 ** (-OT.VALOTUS.get(o, 0) / 2.2); v0, v1 = viivan_voima(o, t)
-    valossa = 1.0 if q["maa"] == "niitty" or t > 73.6 else 0.0                                                                         # kuinka valossa hän on renderöidyssä kuvassa (0 metsän varjo, 1 aurinkoläikkä): maalari säätää paidan aina samaan kirkkauteen, joten ero palautetaan
-    if o == "C": valossa = .22 + .78 * float(S_(t, 73.15, 73.85))                          # juostessa rinta kääntyy askelen tahdissa: ruudusta mitattu valo vilkkuisi, joten metsästä niitylle valo vaihtuu kerran
+    valossa = 1.0 if q["maa"] == "niitty" or t > cue("kolme_tonaisya", 2.6) else 0.0                                                                         # kuinka valossa hän on renderöidyssä kuvassa (0 metsän varjo, 1 aurinkoläikkä): maalari säätää paidan aina samaan kirkkauteen, joten ero palautetaan
+    if o == "C": valossa = .22 + .78 * float(S_(t, cue("kolme_tonaisya", 2.15), cue("kolme_tonaisya", 2.85)))                          # juostessa rinta kääntyy askelen tahdissa: ruudusta mitattu valo vilkkuisi, joten metsästä niitylle valo vaihtuu kerran
     elif q["maa"] == "metsa" and (E0 == 9).sum() > 150: valossa = float(np.clip((np.median((cv2.imread(str(D / f"{i:05d}.jpg"))[..., ::-1].astype(np.float32) / 255 @ np.array([.3, .59, .11], np.float32))[E0 == 9]) - .54) / .20, 0, 1))
     def lisa(im, hg, B, E, R):
         V, om = MA.viivat(E, nor, z, sk, i // 8); poika = np.isin(om, (8, 9, 10, 11)); k = V * np.clip(v0 * m + v1 * poika + .55 * (om == 10) + .45 * ((om == 3) & (z < 90)), 0, 1) * np.array([1.0, 0, .75, .8, .6, .85 if q["maa"] == "metsa" else .10, 1, .55, .55, .9, 1, .20, .9, .35 if q["maa"] == "metsa" else .05] + [1] * 6, np.float32)[om]
@@ -93,7 +95,7 @@ def ruutu(o, D, i, raja):
         if (E == 10).any():                                                              # housut: taaempi lahje tummuu etummaisen vieressä, jotta kaksi lahjetta erottuu
             ho = E == 10; e_ = z - tasoita(z, ho, 11 * sk); P = P * (1 - ho * np.clip(e_ / .045, 0, 1) * .55 + ho * np.clip(-e_ / .06, 0, 1) * .10)[..., None].astype(np.float32)
         h_ = np.isin(E, (8, 9, 10, 11))[..., None]; P = P * np.where(h_, vv ** .30, vv).astype(np.float32); g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; a = m[..., None]; im = P * (1 - a) + a * (g + (P - g) * .90) * np.where(h_, np.array([.96, 1.0, 1.04]), np.array([.94, 1.0, 1.05])).astype(np.float32); im = np.where(h_ & (im > .76), .76 + .20 * np.tanh((im - .76) / .20), im)
-        if o == "C" and t < 73.5:
+        if o == "C" and t < cue("kolme_tonaisya", 2.5):
             k_ = 4; pu = cv2.resize(puuska_reunassa(t, maailma(q["kamera"], z, *E.shape)[::k_, ::k_]), E.shape[::-1], interpolation=cv2.INTER_LINEAR)[..., None] * (np.isin(E, (5, 13)) & (maailma(q["kamera"], z, *E.shape)[..., 0] > 9.2))[..., None]; im = im * (1 - .9 * pu) + .9 * pu * np.clip(im * 1.30 + np.array([.25, .24, .16], np.float32), 0, 1)
         if q["maa"] == "niitty": c = pilvi(t, maailma(q["kamera"], z, *E.shape))[..., None] * ~np.isin(E, (0, 2))[..., None]; k_ = .85 + .45 * float(S_(t, OT.PUOLISAVEL - .12, OT.PUOLISAVEL + .25)) if o == "V" else 1.0; im = im * (1 - c * k_ * np.array([.40, .345, .245], np.float32))      # molli: sininen on viimeinen, joka himmenee
         return im

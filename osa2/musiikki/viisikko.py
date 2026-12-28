@@ -1,7 +1,7 @@
 r"""Viiden äänen kuvio (sekstoli, jonka kuudes nuotti on tauko) äänestä: .venv\Scripts\python.exe osa2\musiikki\viisikko.py
 
-Lukee   build/berglund1970_osa2/soundtrack.wav, annotations/ajat_berglund1970_osa2.json
-Kirjoittaa annotations/viisikot_berglund1970_osa2.json (GENEROITU): pitkän äänen alku, viiden lyönnin hetket, soittaja
+Lukee   build/<levytys>/soundtrack.wav, annotations/ajat_<levytys>.json
+Kirjoittaa annotations/viisikot_<levytys>.json (GENEROITU): pitkän äänen alku, viiden lyönnin hetket, soittaja
 Kuvio on toistettu sävel, joten sävelkorkeus ei muutu: haetaan voiman aaltoa, jossa on viisi tasaista huippua ja kuudennen kohdalla kuoppa. Jokainen sointikaista tutkitaan erikseen, koska kuvio on usein yhden soitinryhmän ja muu orkesteri soi sen päällä."""
 import json
 import sys
@@ -11,6 +11,7 @@ import librosa
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import fftconvolve, find_peaks
+import levy
 
 J = Path(__file__).resolve().parents[2]
 SR, H = 22050, 110
@@ -19,7 +20,7 @@ VALIT = np.arange(.135, .235, .005)
 
 
 def kaistat():
-    x, _ = librosa.load(J / "build/berglund1970_osa2/soundtrack.wav", sr=SR, mono=True)
+    x, _ = librosa.load(levy.aani(), sr=SR, mono=True)
     S = librosa.feature.melspectrogram(y=x, sr=SR, n_fft=1024, hop_length=H, n_mels=48, fmin=90, fmax=9000)
     L = gaussian_filter1d(10 * np.log10(S + 1e-7), 2.0, axis=1)
     return L - gaussian_filter1d(L, .30 * F, axis=1)
@@ -48,7 +49,7 @@ def haku(X):
 
 
 if __name__ == "__main__":
-    X = kaistat(); A = json.load(open(J / "annotations/ajat_berglund1970_osa2.json", encoding="utf8"))
+    X = kaistat(); A = json.load(open(levy.polku("ajat"), encoding="utf8"))
     f = librosa.mel_frequencies(50, fmin=90, fmax=9000)[1:-1]
     b, v, k = haku(X); raja = float(sys.argv[1]) if len(sys.argv) > 1 else .62
     p, _ = find_peaks(b, height=raja, distance=int(1.3 * F))
@@ -67,4 +68,4 @@ if __name__ == "__main__":
         t0, vv = (i / F, float(v[i])) if hyva else (viisi, .155)
         ulos.append(dict(pitka=pit, lyonnit=[round(t0 + j * vv, 3) for j in range(5)], kuka=kuka, peruste=per, varmuus=round(float(b[i]), 2)))
     print(f"viisikoita {len(ulos)}, äänestä tarkennettu {sum((q['varmuus'] or 0) > .5 for q in ulos)}, väli keskimäärin {np.mean([q['lyonnit'][1] - q['lyonnit'][0] for q in ulos if (q['varmuus'] or 0) > .5]):.3f} s")
-    json.dump(dict(huom="GENEROITU (osa2/musiikki/viisikko.py): pitkän äänen alku, viiden lyönnin hetket, soittaja, peruste. varmuus alle 0.5 = aika arvioitu tahdista", viisikot=ulos), open(J / "annotations/viisikot_berglund1970_osa2.json", "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    json.dump(dict(huom="GENEROITU (osa2/musiikki/viisikko.py): pitkän äänen alku, viiden lyönnin hetket, soittaja, peruste. varmuus alle 0.5 = aika arvioitu tahdista", viisikot=ulos), open(levy.polku("viisikot"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
