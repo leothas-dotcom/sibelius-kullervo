@@ -21,14 +21,15 @@ KVINTOLIT = [(89.342, 89.482, 89.622, 89.762, 89.902), (92.29, 92.425, 92.56, 92
 NAPPAYKSET = [90.1, 90.5, 93.1, 93.5, 95.95, 98.9]
 VASTAUKSET = [102.0, 104.8]                                                               # yksi ääni ylhäältä: hän kurkistaa
 KUMAHDUKSET = [107.15, 108.1, 109.0]
+PUOLISAVEL = 113.8                                                                       # basso laskee puoli sävelaskelta: viimeinen valo lähtee rungosta (V)
 POTKUT = [53.2, 100.0]
 # leikkipaikka niityn mitoissa
 LAUTA = dict(x=.20, y=-8.00, pituus=1.15, leveys=.17, paksuus=.028, kivi=.17, suunta=0.0)      # keskikohta kiven päällä; tikut -x-päässä, joka on alhaalla, ylhäällä oleva +x-pää potkaistaan
 LASKUPUU = dict(x=2.55, y=-10.05, r=.31, korkeus=15.0)                                     # iso mänty metsän reunassa
 TIKKU = dict(pituus=.26, r=.011)
 TUULET = [                                                                               # kapea puuska juoksee heinässä kuin joku: lähtöhetki, reitti, vauhti m/s, puolileveys m; sammuu = kohta reitillä (0-1), jossa se kuolee
-    dict(t=78.0, reitti=[(.4, -8.5), (-1.6, -4.6), (-3.9, -1.2), (-5.5, 6.0), (-4.0, 22.0)], v=5.2, lev=.75), dict(t=81.0, reitti=[(-3.4, -2.6), (-.6, .2), (3.2, 2.2), (6.5, 8.0), (8.0, 24.0)], v=5.2, lev=.75),
-    dict(t=84.0, reitti=[(2.4, 1.2), (.2, 4.6), (-2.2, 8.4), (-3.0, 24.0)], v=5.2, lev=.75), dict(t=86.9, reitti=[(-1.0, 6.4), (.6, 9.0), (3.0, 13.0)], v=4.0, lev=.75, sammuu=.55),
+    dict(t=78.0, reitti=[(.4, -8.5), (-1.6, -4.6), (-3.9, -1.2), (-5.5, 6.0), (-4.0, 22.0)], v=5.2, lev=1.15), dict(t=81.0, reitti=[(-3.4, -2.6), (-.6, .2), (3.2, 2.2), (6.5, 8.0), (8.0, 24.0)], v=5.2, lev=1.15),
+    dict(t=84.0, reitti=[(2.4, 1.2), (.2, 4.6), (-2.2, 8.4), (-3.0, 24.0)], v=5.2, lev=1.15), dict(t=86.9, reitti=[(-1.0, 6.4), (.6, 9.0), (3.0, 13.0)], v=4.0, lev=1.0, sammuu=.55),
     dict(t=103.84, reitti=[(.5, 9.0), (1.5, 1.0), (2.8, -5.5), (3.35, -9.3), (3.9, -13.5)], v=7.0, lev=1.0)]      # D-duurissa se tulee suoraan hänen piiloaan kohti ja menee a-mollin alkaessa ohi
 PILVI = [(79.0, 80.4), (82.0, 85.2), (86.5, 94.0), (106.7, 200.0)]                          # molli: pilven varjo on hänen kohdallaan (alku, loppu)
 JALKI = [(0, -12.4), (-0.79, -8.42), (-1.05, -7.52), (-1.42, -6.71), (-1.87, -5.84), (-2.23, -5.07), (-2.62, -4.33), (-2.26, -3.56), (-1.63, -3.00), (-0.95, -2.42), (-0.39, -1.82), (-0.03, -1.04), (-0.32, -0.24), (-0.57, 0.56), (-0.77, 1.28)]      # hänen juoksemansa reitti heinässä: ainoat jäljet; otettu otoksen P liikkeestä (ja leikki.py lukee sen siitä suoraan)
@@ -59,7 +60,7 @@ OTOKSET = {
               reitti=[(76.4, (-0.79, -8.42)), (78.4, (-0.82, -8.38)), (78.8, (-1.03, -7.59)), (79.2, (-1.80, -5.97)), (79.6, (-2.42, -4.66)), (81.4, (-2.57, -4.43)), (81.8, (-2.52, -3.80)), (82.3, (-1.58, -2.96)), (82.8, (-0.66, -2.16)), (84.4, (-0.16, -1.63)), (84.8, (-0.11, -0.84)), (85.3, (-0.50, 0.34)), (85.8, (-0.72, 1.00)), (86.6, (-0.78, 1.28))], kamera=((1.3, -15.5, 3.0), (-1.2, 30.0, 4.2), 26), koko=(1440, 960), ajo=[(76.4, .50, .53, .96), (86.6, .50, .55, .80)]),
     "K": dict(t=(86.6, 89.3), maa="niitty", mita="korkealta talon puolelta: iso niitty, tumma metsän reuna, pieni poika keskellä, ja heinässä vain yhdet jäljet, hänen omansa; neljäs puuska kuolee, mikään ei liiku",
               jatkaa="P",
-              reitti=[(86.6, (-0.78, 1.28)), (89.3, (-0.78, 1.25))], kamera=((4.5, 25.5, 15.0), (-.9, -3.2, 0.0), 46), koko=(1344, 896), ajo=[(86.6, .50, .50, .86), (89.3, .50, .50, 1.0)]),
+              reitti=[(86.6, (-0.78, 1.28)), (89.3, (-0.78, 1.25))], kamera=((4.5, 25.5, 15.0), (-.9, -3.2, 0.0), 46), koko=(1680, 1120), ajo=[(86.6, .50, .52, .58), (89.3, .50, .50, .84)]),
     "T": dict(t=(89.3, 94.2), maa="niitty", mita="lauta läheltä, hänen jalkansa sen takana: viisi tikkua kopsahtaa riviin (89,34-89,90), kahdella näppäyksellä (90,1 ja 90,5) kaksi pientä askelta laudan viertä, toiset viisi (92,29-92,83), seuraavilla näppäyksillä (93,1 ja 93,5) hän kääntyy niitylle päin odottamaan; hiljaisuus ja valmis rivi",
               liike=[dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 88.8), suunta=270, polvet=True, paikka=(-.5, -7.2)), dict(tallenne="kavely", mista="142_08", ajat=[89.65, 90.1, 90.5, 90.95], alku=89.85, li=.12, suunta=270, pituus=.5, jakso=5), dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 90.2), alku=90.55, li=.3, suunta=270, polvet=True),
                      dict(tallenne="69_16", peili=True, ajat=[(92.88, 0.02), (93.1, .24), (93.5, .69), (93.85, 1.05), (94.3, 1.5)], alku=92.95, li=.08, suunta=170, oma=(1.4, 1.7), kaarre=(92.9, 93.9))],

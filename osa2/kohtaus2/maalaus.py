@@ -94,7 +94,7 @@ def ruutu(o, D, i, raja):
         if (E == 10).any():                                                              # housut: taaempi lahje tummuu etummaisen vieressä, jotta kaksi lahjetta erottuu
             ho = E == 10; e_ = z - tasoita(z, ho, 11 * sk); P = P * (1 - ho * np.clip(e_ / .045, 0, 1) * .55 + ho * np.clip(-e_ / .06, 0, 1) * .10)[..., None].astype(np.float32)
         h_ = np.isin(E, (8, 9, 10, 11))[..., None]; P = P * np.where(h_, vv ** .30, vv).astype(np.float32); g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; a = m[..., None]; im = P * (1 - a) + a * (g + (P - g) * .90) * np.where(h_, np.array([.96, 1.0, 1.04]), np.array([.94, 1.0, 1.05])).astype(np.float32); im = np.where(h_ & (im > .76), .76 + .20 * np.tanh((im - .76) / .20), im)
-        if q["maa"] == "niitty": c = pilvi(t, maailma(q["kamera"], z, *E.shape))[..., None] * ~np.isin(E, (0, 2))[..., None]; im = im * (1 - c * np.array([.40, .345, .245], np.float32))      # molli: sininen on viimeinen, joka himmenee
+        if q["maa"] == "niitty": c = pilvi(t, maailma(q["kamera"], z, *E.shape))[..., None] * ~np.isin(E, (0, 2))[..., None]; k_ = .85 + .45 * float(S_(t, OT.PUOLISAVEL - .12, OT.PUOLISAVEL + .25)) if o == "V" else 1.0; im = im * (1 - c * k_ * np.array([.40, .345, .245], np.float32))      # molli: sininen on viimeinen, joka himmenee
         return im
     return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys)
 

@@ -234,7 +234,7 @@ def _lauta(KR, Q, lahella):
     """Vanha lauta, origo alapinnan keskellä: loviprofiili pitkin, reunat vähän kuluneet. Kivi sen alla."""
     r = np.random.default_rng(3); L, W, H = LK["pituus"], LK["leveys"], LK["paksuus"]; u = [-L / 2, *np.linspace(-L / 2 + .02, L / 2 - .02, 24)]; u = [x for x in u if min(abs(x - LOVI)) > LOVEN_LEV + .004] + [x for l in LOVI for x in (l - LOVEN_LEV, l, l + LOVEN_LEV)] + [L / 2]; u = np.array(sorted(u)); n = len(u); sy = np.where(np.abs(u[:, None] - LOVI).min(1) < 1e-6, LOVEN_SYV, 0); le = W / 2 + .004 * np.sin(5 * u + 1) + r.normal(0, .0015, n)
     V = np.stack([np.column_stack([u, -le, H - sy]), np.column_stack([u, le, H - sy]), np.column_stack([u, le - .004, 0 * u]), np.column_stack([u, .004 - le, 0 * u])], 1).reshape(-1, 3); F = [[4 * i + a, 4 * i + 4 + a, 4 * i + 4 + (a + 1) % 4, 4 * i + (a + 1) % 4] for i in range(n - 1) for a in range(4)] + [[3, 2, 1, 0], [4 * n - 4, 4 * n - 3, 4 * n - 2, 4 * n - 1]]
-    ob = Q.verkko("lauta", V[np.array(F)].reshape(-1, 3), np.arange(4 * len(F)).reshape(-1, 4), _aine("Vanha lauta", (.215, .200, .180), (.440, .415, .370), (1.2, 26, 26), 1.0), dict(suunta=np.tile([1.0, 0, 0], (4 * len(F), 1)))); KR.aseta_id(ob, "honka" if lahella else "harju")
+    ob = Q.verkko("lauta", V[np.array(F)].reshape(-1, 3), np.arange(4 * len(F)).reshape(-1, 4), _aine("Vanha lauta", (.165, .155, .140), (.345, .325, .290), (1.2, 26, 26), 1.0), dict(suunta=np.tile([1.0, 0, 0], (4 * len(F), 1)))); KR.aseta_id(ob, "honka" if lahella else "harju")
     v0, f0 = KR.pallo(4); u = v0.copy(); ala = 1 - S_(u[:, 2], .35, .80); ko = KR.RA.kohina(v0[:, 0] * 1.5 + 4, v0[:, 1] * 1.5 + v0[:, 2] * 1.3, 1.0, 3, 9)      # laki kantaa laudan, alempana kivi levenee ja on lohkoinen: ei pallo
     v = u * KIVI * (1 + ala[:, None] * np.array([.62, .30, 0]) * (1 + .45 * ko[:, None])) * (1 - .16 * np.abs(ko)[:, None] * ala[:, None]); v[:, 2] = np.where(v[:, 2] > 0, v[:, 2], v[:, 2] * .4); yla = np.array([min((_tuki(b)[1] + math.tan(b) * (x - _tuki(b)[0])) for b in (KULMA, -KULMA)) for x in v[:, 0]]) - .004; v[:, 2] = np.minimum(v[:, 2], np.maximum(yla, 0) + .004 * (np.abs(v[:, 0]) < .02))      # laudan alle jää aina tilaa molemmissa asennoissa
     ki = Q.verkko("laudan kivi", v + [LK["x"], LK["y"], float(OT.korkeus("niitty", LK["x"], LK["y"]))], f0, _aine("Laudan kivi", (.105, .100, .098), (.265, .245, .215), (1, 1, 1), 14.0), dict(suunta=np.cross(v0, [0, 0, 1.0]) + 1e-3), silea=True); KR.aseta_id(ki, "kallio"); return ob
@@ -265,7 +265,7 @@ def laskupuu(o, KR, loki):
 def nayttamo(o, KR, otos, loki):
     """Lauta, kivi, tikut ja laskupuu Blenderiin. Maalarin numerot kokeiltiin (6, 9, 12): kaukaa ja ilmassa tikku on ehyt veto numerolla 6 (honka) ja lauta 3 (harju), lähikuvassa T tikku erottuu laudasta numerolla 12, kun lauta on 6."""
     import paikat as Q
-    _T["lauta"] = _lauta(KR, Q, otos == "T"); _T["lauta"].rotation_mode = "XYZ"; mt = _aine("Kuorittu oksa", (.500, .385, .235), (.830, .720, .510), (2.5, 60, 60), 1.0); _T["tikut"] = [KR.aseta_id(_tikku(KR, Q, q, mt), 12 if otos == "T" else "honka") for q in TIKUT]; laskupuu(o, KR, loki); ajassa(float(o.t[0]))
+    _T["lauta"] = _lauta(KR, Q, otos == "T"); _T["lauta"].rotation_mode = "XYZ"; mt = _aine("Kuorittu oksa", (.640, .520, .340), (.930, .840, .640), (2.5, 60, 60), 1.0); _T["tikut"] = [KR.aseta_id(_tikku(KR, Q, q, mt), 12 if otos == "T" else "honka") for q in TIKUT]; laskupuu(o, KR, loki); ajassa(float(o.t[0]))
 
 
 def ajassa(t):
