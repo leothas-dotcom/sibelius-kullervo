@@ -84,9 +84,9 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **2:10** Nuori koivu metsän reunassa painuu sivuun. 2:11 musiikki putoaa melkein tyhjään. Kuusten välissä seisoo hirvi, iso ja tumma, aivan liikkumatta, ja katsoo häntä. Seitsemän sekuntia kumpikaan ei liiku.
 
-**2:18** Kumea näppäys, ja hän säntää karkuun. Hän juoksee laudan ohi, ja tikut ovat heinässä hujan hajan. Kotiin päin ei pääse, joten hän juoksee ylös kalliomäkeä, missä on valoisaa. Neljä pyrähdystä, ja kolmen aikana näemme, mitä hänen takanaan on: 2:22 koivu heiluu vielä, 2:25 metsän reuna on jo kauempana, 2:28 siellä on enää tummaa metsää. 2:30 hän vain juoksee.
+**2:18** Kumea näppäys, ja hän säntää karkuun. Hän juoksee tyhjän laudan ohi, ja tikut ovat heinässä hujan hajan. Kotiin päin ei pääse, joten hän juoksee ylös kalliomäkeä, missä on valoisaa. Neljä pyrähdystä, ja kolmen aikana näemme, mitä hänen takanaan on: 2:22 koivu heiluu vielä, 2:25 metsän reuna on jo kauempana, 2:28 siellä on enää tummaa metsää. 2:30 hän vain juoksee.
 
-**2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Hän seisoo ja hengittää, ja isän puukko välähtää vyöllä auringossa. Täällä mikään ei saa häntä kiinni.
+**2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Alhaalla rannassa on mökki: nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki. Kaukana metsän takana on toinen katto, koti. Hän seisoo ja hengittää, ja isän puukko välähtää vyöllä auringossa. Täällä mikään ei saa häntä kiinni.
 
 **2:41** Laulu himmenee, ja hän katsoo taakseen. Hirveä ei näy. Hän pääsi karkuun! 2:43 häntä alkaa naurattaa. Edessä on pitkä kultainen heinärinne alas rantaan, ja 2:46 hän lähtee juoksemaan sitä alas kädet levällään kuin lentokone, ihan vain siksi, että se on ihanaa.
 
@@ -102,7 +102,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **3:47** Hän istuu kivelle keskelle tallattua heinää, pää painuksissa. Aurinko laskee, ja rannan kuusten varjo nousee rinnettä ylös hänen ylitseen. Kohta on niin hämärää, ettei mitään enää näe.
 
-**3:59** Viimeinen auringonsäde, joka rinteelle enää yltää, osuu heinään, ja siellä välähtää jotain. Hän nostaa päänsä. 4:04 se on poissa. 4:06 se välähtää uudestaan, heikommin. Hän nousee ja kävelee sitä kohti katse koko ajan samassa kohdassa. 4:11 hän kumartuu sen ylle. Aivan hiljaista.
+**3:59** Yksi auringonsäde pääsee kahden kuusen välistä ja osuu heinään, ja siellä välähtää jotain. Hän nostaa päänsä. 4:04 aurinko siirtyy rungon taakse, ja se on poissa. 4:06 se välähtää uudestaan, heikommin. Hän nousee ja kävelee sitä kohti katse koko ajan samassa kohdassa. 4:11 hän kumartuu sen ylle. Aivan hiljaista.
 
 ## 7. Riemu (4:12–5:34)
 
@@ -122,55 +122,61 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 ## 8. Isän puukko (5:34–7:20)
 
-**5:34** Ukkonen jyrähtää, ja hän painuu pinnan alle. 5:36 näkyvissä on vain renkaita. 5:40 pää nousee pintaan. Ei mitään. Hän sukeltaa uudestaan.
+**5:34** Ukkonen jyrähtää, ja hän sukeltaa suoraan puukkoa kohti. Näkyvissä on vain renkaita. 5:40 pää nousee pintaan. Ei mitään. 5:47 orkesteri huutaa, ja salama näyttää saman pohjan kuin äsken. Puukko häämöttää vielä, mutta sen ympärillä pöllyää muta, jonka hän potki irti. 5:50 toinen huuto, ja hän sukeltaa uudestaan, kovempaa.
 
-**5:57** Basso lukittuu yhteen säveleen, ja iskut kovenevat. Hän sukeltaa aina iskulla, ja joka kerralla hän on alhaalla kauemmin: iskut jatkuvat, ja näemme pelkkää vettä. Tuuli nostaa aallokon, ja salamat näyttävät pienen vaalean pään mustassa vedessä. Hän on vahva eikä osaa lopettaa.
+**5:57** Basso lukittuu yhteen säveleen, ja iskut kovenevat. Tuuli nostaa aallokon. 6:00 salama: muta on levinnyt, eikä pohjaa enää näy. 6:03 pää nousee sameasta vedestä. 6:08 kolmas sukellus, kaikkein rajuin ja pisin. Iskut jatkuvat, ja näemme pelkkää ruskeaa vettä.
 
-**6:35** Neljä pitkää säveltä. Hän on pinnalla ja katsoo ympärilleen. Kukaan ei ole auttamassa. 6:40 kovin isku ja pisin sukellus. Kuvassa on pelkkää vettä. 6:46 hän nousee matalassa pystyyn.
+**6:24** Vasket huokaavat, ja hän nousee pintaan. Hän ei jaksa enää sukeltaa. 6:26, 6:29 ja 6:32 isku, ja joka iskulla aalto lyö häntä kasvoihin, aina vähän isompi. 6:35 neljä pitkää säveltä. Hän katsoo ympärilleen. Ranta on tyhjä.
 
-**6:47** Yksi korkea ääni jää soimaan. Tuppi on tyhjä. Hän kahlaa rantaan pää painuksissa. 6:52 hän seisoo vesirajassa selkä meihin päin, pienenä ison järven edessä, ja itkee. Ensimmäisen kerran.
+**6:39** Viulut kiipeävät, ja hänen takanaan nousee iso aalto. 6:40 kovin isku, ja aalto menee hänen päänsä yli. 6:43 toinen. 6:46 viimeinen isku, ja kaikki katkeaa. Hän seisoo särkällä matalassa vedessä, minne aalto hänet heitti.
 
-**7:03** Aurinko on laskenut. Vesi tippuu hänen tukastaan, ja märkä paita on liimautunut selkään. Hän kääntyy, ja niityn takana palaa mökin ikkuna, ja rannasta nousee ohut savu. Siellä on joku!
+**6:47** Yksi korkea ääni jää soimaan. Hän kahlaa rantaan pää painuksissa. 6:52 hän seisoo vesirajassa selkä meihin päin, pienenä ison järven edessä, ja itkee. Ensimmäisen kerran.
+
+**7:03** Aurinko on laskenut, ja järvi on tyyntynyt. Vesi tippuu hänen tukastaan, ja märkä paita on liimautunut selkään. Hän kääntyy, ja niityn takana palaa mökin ikkuna. Siellä on joku!
 
 ## 9. Joku etsi häntä (7:20–8:47)
 
-**7:20** Hän lähtee märkänä valoa kohti. Kolme huutoa. 7:24 ei mitään. 7:29 ikkuna pimenee ja pihalla syttyy kaksi auton valoa. 7:35 valot pyyhkäisevät hänen ylitseen eivätkä pysähdy.
+**7:20** Hän lähtee märkänä valoa kohti. Orkesteri huutaa kolme kertaa. 7:24 ei mitään. 7:29 ikkuna pimenee, ja pihalla syttyy kaksi auton valoa. 7:35 valot pyyhkäisevät hänen ylitseen eivätkä pysähdy.
 
 **7:49** Auton valot vilkkuvat puiden välissä. Tie kiertää niityn. 8:02 hän päättää oikaista ja ehtiä auton eteen. 8:11 koko orkesteri, ja hän juoksee heinän läpi niin lujaa kuin pääsee.
 
-**8:33** Hän pysähtyy kesken juoksun. 8:34 lauta on kiven päällä, ja viidellä nopealla lyönnillä näemme viisi tikkua rivissä. 8:37 toiset viisi. Joku on kerännyt ne heinästä.
+**8:33** Hän on melkein tiellä. Auto kääntyy mutkassa, ja sen valot pyyhkäisevät niityn yli. 8:34 ne osuvat lautaan, ja hän pysähtyy kesken juoksun. Viidellä nopealla lyönnillä valo kulkee lautaa pitkin ja näyttää viisi tikkua rivissä. 8:38 toiset viisi. Joku on kerännyt ne heinästä.
 
-**8:41** Sama kuva ylhäältä kuin 1:27. Silloin heinässä oli vain hänen omat jälkensä. Nyt siinä on toiset, jotka tulevat tieltä laudalle, kiertävät männyn ja palaavat tielle. Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi hirveä karkuun. 8:43 auton valot katoavat.
+**8:41** Sama kuva ylhäältä kuin 1:27. Silloin heinässä oli vain hänen omat jälkensä. Nyt siinä on toiset, jotka tulevat mökin pihasta laudalle, kiertävät männyn ja palaavat pihaan. Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi hirveä karkuun. 8:43 viimeinen tömäys. Hän kääntyy, ja auton punaiset takavalot katoavat metsään. Jos hän ei olisi pysähtynyt, hän olisi ehtinyt.
 
 ## 10. Lamppu ja hiillos (8:47–10:14)
 
-**8:48** Mustan metsän takana kaukana palaa yksi pieni ikkuna: koti. Hän katsoo metsää, jossa hirvi on, eikä uskalla. Eikä hän voi mennä kotiin ilman puukkoa.
+**8:48** Mustan metsän takana kaukana palaa yksi pieni ikkuna: koti. Klarinetti alkaa, ja hän lähtee kävelemään sitä kohti. 8:57 melodia vaikenee, ja sointu tummuu. Hän pysähtyy ja katsoo vyötään. Ilman isän puukkoa hän ei mene kotiin. Hän kääntyy takaisin.
 
-**9:02** Hän astuu mökin pihaan, ja lamppu syttyy. Joku huomasi hänet! Hän odottaa. 9:12 lamppu sammuu itsestään. Siellä ei ole ketään.
+**9:02** Hän tulee mökin pihaan, ja lamppu syttyy hänen askeleestaan. Hän jää seisomaan. Valossa on tyhjä piha, mustat ikkunat ja auton renkaanjäljet. 9:12 lamppu sammuu itsestään. Nyt on aivan pimeää, ja rannassa näkyy punainen hehku.
 
-**9:20** Rannassa mökkiläisten nuotio hehkuu vielä, ja sen vieressä on tukki, jolla he ovat istuneet. Vieressä alkaa ruovikko, jonka reunassa on kaatunutta vaaleaa viimevuotista ruokoa. Siellä nukkuu joutsenperhe, sama kuin alussa. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu tukille lämmittelemään.
+**9:20** Se on mökkiläisten nuotio, ja sen vieressä on tukki, jolla he ovat istuneet. Nuotion vierestä alkaa valli kuivaa viimevuotista ruokoa, jonka aallot ovat ajaneet rantaan. Se jatkuu ruovikkoon asti. Siellä nukkuu joutsenperhe, sama kuin alussa. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu tukille lämmittelemään.
 
-**9:44** Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Siinä kohdassa pohja näkyy, hiekan jyvät ja kivet. Hän muistaa, miten puukko löytyi heinästä: valo osui siihen, ja se välähti. Hän nostaa päänsä ja katsoo mustaa järveä. 9:58 hän tietää, mitä tekee.
+**9:44** Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Pohja tulee näkyviin, ja siellä kiiltää jotain, niin kuin heinässä. Hän nostaa päänsä. Se on vain kivi. 9:49 hiillos himmenee, ja kivi katoaa mustaan veteen. 9:54 hiillos hehkuu uudestaan, ja kivi näkyy taas. 9:58 hän katsoo särkälle päin, sinne, minne puukko putosi, ja nousee.
+
+**10:00** Basso häviää, ja hiillos alkaa hiipua. 10:06 viulut jäävät yksin, ja jäljellä on enää muutama punainen piste. Kuivaa ruokoa on aivan hänen jalkojensa edessä.
 
 ## 11. Tuli (10:14–11:42)
 
-**10:17** Hän potkaisee kuivaa ruokoa hiillokselle, ja valo leviää vedelle pari metriä. 10:39 isomman kasan. Nyt pohja näkyy särkälle asti. Hänen paitansa alkaa kuivua. Emo herää valoon ja vie muut syvemmälle ruokojen sisään, eikä hän huomaa sitä, koska katsoo vain pohjaa.
+**10:17** Hän potkaisee ruokoa hiillokselle ja katsoo heti veteen. Pohja näkyy pari metriä: pelkkää hiekkaa. 10:33 ruoko on palanut loppuun, ja vesi on taas musta. 10:39 isompi kasa. Nyt pohja näkyy särkälle asti, mutta sen takana on yhä mustaa. Emo herää valoon ja vie muut syvemmälle ruokojen sisään. Hän ei huomaa sitä, koska katsoo vain pohjaa.
 
-**10:45** Hän potkaisee koko voimallaan, ja koko ruokovalli kaatuu tuleen. 11:02 tuli on paljon isompi kuin hän, ja koko lahti on oranssi. Hän kahlaa ulos ja katsoo alas. 11:07 pohjalla välähtää. Siellä se on!
+**10:45** Hän potkaisee koko voimallaan, ja ruokovallin pää kaatuu tuleen. 11:02 tuli on paljon isompi kuin hän, ja koko lahti on oranssi. Hän kahlaa särkän reunalle ja katsoo alas. 11:07 pohjalla välähtää. Siellä se on!
 
-**11:08** Hänen selkänsä takana tuuli vie kipinät ruovikkoon. Me näemme sen, hän ei. 11:12 kasa romahtaa. 11:14 on pimeää ja aivan hiljaista, ja puukko katoaa näkyvistä.
+**11:08** Hänen selkänsä takana matala liekki lähtee kulkemaan vallia pitkin ruovikkoa kohti. Me näemme sen, hän ei. 11:12 kasa romahtaa. 11:14 on pimeää ja aivan hiljaista, ja puukko katoaa näkyvistä.
 
-**11:16** Valo palaa väärästä suunnasta. Hän kääntyy: ruovikko palaa, sieltä, minne joutsenet menivät. Puukko on kolmen askeleen päässä. Hän jättää sen ja juoksee joutsenten luo. Koko illan hän on pelästyttänyt ne vahingossa, ja nyt kun hän huutaa niitä pois, ne eivät tule esiin.
+**11:16** Valo palaa, ja puukko välähtää taas, aivan hänen edessään. Yksi sukellus riittäisi. Mutta valo tulee väärästä suunnasta. Hän kääntyy: ruovikko palaa, sieltä, minne joutsenet menivät. 11:20 hän jättää puukon ja juoksee.
+
+**11:22** Basso laskee porras kerrallaan, ja joka portaalla tuli ottaa uuden kaistaleen. Ruokojen välissä näkyy valkoista. 11:32 hän huitoo, että ne lähtisivät. Ne pelkäävät häntä ja vetäytyvät syvemmälle. 11:36 hän ei pääse kuumuudelta lähemmäs. 11:40 jäljellä on enää yksi tupsu, ja siellä näkyy vielä valkoista.
 
 ## 12. Kaksi iskua (11:42–12:03)
 
-**11:42** Viimeinen tupsu leimahtaa, juuri se, jossa ne olivat. Iso tuli on näkynyt kauas. 11:48 savusta ui kaksi valkoista lintua. Niiden perässä on tyhjää vettä.
+**11:42** Isku. Viimeinen tupsu leimahtaa. 11:48 savusta ui kaksi valkoista lintua. Niiden perässä on tyhjää vettä.
 
-**11:52** Auton valot osuvat savuun. Joku tuli, juuri niin kuin hän halusi. Hänen kätensä alkaa nousta. Sitten hän katsoo palaneita ruokoja, ja käsi putoaa. 11:58 hän kahlaa hiljaa valosta pimeään.
+**11:52** Auton valot osuvat savuun. Iso tuli on näkynyt kauas, ja joku kääntyi takaisin, juuri niin kuin hän koko illan halusi. Hänen kätensä alkaa nousta. Sitten hän katsoo palaneita ruokoja, ja käsi putoaa. 11:58 hän kahlaa hiljaa valosta pimeään.
 
 ## 13. Etsijä (12:03–13:04)
 
-**12:03** Hän on männyn takana, samassa paikassa kuin piilosilla. Paita on nyt musta noesta. 12:10 taskulampun valo kulkee niityn yli puolelta toiselle. Joku etsii häntä oikeasti.
+**12:03** Hän on männyn takana, samassa paikassa kuin piilosilla. Paita on nyt musta noesta. 12:10 taskulampun valo kulkee niityn yli puolelta toiselle. 12:16 se osuu lautaan ja pysähtyy: kymmenen tikkua on yhä rivissä. 12:22 valo lähtee laudalta mäntyä kohti, samaa reittiä kuin illan jäljet. Joku etsii häntä oikeasti.
 
 **12:29** Valo nousee mäntyyn. Kaarna hehkuu, ja valo tulee rungon molemmin puolin hänen ohitseen. Tarvittaisiin yksi askel. Hän ei ota sitä. 12:47 valo kääntyy pois.
 
@@ -178,11 +184,15 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 ## 14. Aamu (13:04–14:02)
 
-**13:04** Sama ranta ja sama kuva kuin alussa. Hän seisoo matalassa vedessä nokisena. Kaukana ui kaksi joutsenta. 13:09 mustien korsien välistä tulee harmaa poikanen. Se on elossa.
+**13:04** Sama ranta ja sama kuva kuin alussa. Hän seisoo nokisena särkän reunalla, siinä, mistä hän yöllä juoksi. Hän ei katso veteen vaan palaneisiin ruokoihin. Kaukana ui kaksi joutsenta. 13:09 mustien korsien välistä tulee harmaa poikanen. Se on elossa.
 
-**13:20** Se tulee aivan hänen eteensä, lähemmäs kuin kertaakaan. 13:23 musiikki paisuu, ja 13:25 hänen kätensä alkaa nousta niin kuin alussa. 13:26 melodia katkeaa, ja käsi pysähtyy. Hän katsoo sitä: se on musta noesta. Hän laskee sen ja ottaa kaksi askelta taaksepäin.
+**13:20** Se ui muiden perään, ja hän seisoo sen tiellä. Se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan. 13:23 musiikki paisuu, ja 13:25 hänen kätensä alkaa nousta niin kuin alussa. 13:26 melodia katkeaa, ja käsi pysähtyy. Hän katsoo sitä: se on musta noesta. Hän laskee sen ja ottaa kaksi askelta taaksepäin.
 
-**13:30** Viisi sointua. Poikanen lähtee rauhassa muiden luo. 13:36 hän katsoo alas. Vesi on tyyni ja kirkas, ja puukko on pohjalla hänen jalkojensa vieressä. Aallot ovat tuoneet sen matalaan. Koko yön hän etsi sitä voimalla ja tulella, ja se näkyy vasta, kun hän seisoo hiljaa. 13:42 poikanen katsoo vielä taakseen. 13:46 hän vilkuttaa sille pienesti, ettei kukaan säikähdä. 13:50 pohjassa on enää puukon painauma hiekassa. Kolme lintua järvellä, yksi poika rannalla, puukko tupessa, josta tippuu vettä, ja aurinko nousee.
+**13:30** Ensimmäinen loppusointu. Tie on auki, ja poikanen ui hänen ohitseen muiden luo. 13:36 toinen sointu, ja hän katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan. 13:42 kolmas sointu. Hän painuu veteen yhden kerran, aivan hiljaa. Näkyvissä on vain renkaita, ja nekin tyyntyvät.
+
+**13:46** Neljäs sointu, ja hän nousee hitaasti pystyyn. Puukko on tupessa, ja siitä tippuu vettä.
+
+**13:50** Viimeinen sointu syttyy alhaalta ylös, ja aurinko nousee metsän takaa. Järvellä on kolme lintua, ja yksi poika kävelee rantaa pitkin kotiin päin. Hän ei juokse.
 
 ---
-*Tarkistettavat ennen rakentamista:* yksi kartta kaikista paikoista (lahti, särkkä, ruovikko, mökki, tie, nuotio, koti). Tulesta tehdään koekuva ennen kohtausta 10: hiillos ja valo kasvoilla, iso tuli kaukaa, palava tupsu veteen heijastuen. Puukkoa ei oteta käteen missään kuvassa: se on tupessa, pohjalla tai poissa. Sukellus kerrotaan pinnalta: loiske, renkaat ja pää, joka nousee.
+*Tarkistettavat ennen rakentamista:* yksi kartta kaikista paikoista: järvi ja ilta-aurinko samalla puolella, koti metsän takana aamuauringon puolella, mökki rannassa niityn takana, nuotio ja ruokovalli ruovikkoon asti, särkkä, lauta tien mutkan lähellä niin, että auton valot osuvat siihen. Särkän syvällä puolella pohja on mutaa, matalassa hiekkaa. Tuli kokeillaan ennen kohtausta 10 ja vedenpinta (sukellus, muta, iso aalto) ennen kohtausta 8. Puukkoa ei oteta käteen missään kuvassa: se on tupessa, ilmassa, heinässä tai pohjalla.
