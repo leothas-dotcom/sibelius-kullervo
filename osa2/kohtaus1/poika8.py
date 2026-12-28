@@ -40,7 +40,14 @@ def tukka(siemen=8, n=17000, m=7):
 def m_pellavatukka():
     """Auringon vaalentama tukka: kuultaa valoa läpi, joten vastavalossa reuna hehkuu."""
     m, s, ulos = PO.uusi("Pellavatukka"); v = s.vari(s.attr("sav", "Fac"), (.93, .74, .44), (1.0, .93, .72)); v = s.vari(s.ala(s.attr("kohta", "Fac"), .0, .35), s.v("MULTIPLY", v, (.80, .72, .62)), v)
-    b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": .5, "Specular IOR Level": .35, "Sheen Weight": .1}); s.t.links.new(s.n("ShaderNodeMixShader", {0: .45, 1: b, 2: s.n("ShaderNodeBsdfTranslucent", {"Color": v})}).outputs[0], ulos.inputs[0]); return m
+    return oikea_hius(m, s, ulos, .075, .50)
+
+
+def oikea_hius(m, s, ulos, melaniini, puna):
+    """Hiuksen valo Blenderin valmiista mallista (Principled Hair, Chiang ym. 2016): valo heijastuu hiuksen pinnasta, kulkee sen läpi ja siroaa hiuksesta toiseen, joten vastavalossa reuna hehkuu omaa väriään. Väri tulee pigmentin määrästä niin kuin oikeasti (vaalea noin 0,1-0,25), ei maalista."""
+    b = s.n("ShaderNodeBsdfHairPrincipled", {}); b = b.node if hasattr(b, "node") else b; b.model, b.parametrization = "CHIANG", "MELANIN"; a = {i.name: i for i in b.inputs}
+    a["Melanin"].default_value, a["Melanin Redness"].default_value, a["Roughness"].default_value, a["Radial Roughness"].default_value, a["Random Color"].default_value, a["Random Roughness"].default_value = melaniini, puna, .32, .45, .35, .15
+    m.node_tree.links.new(b.outputs[0], ulos.inputs[0]); return m
 
 
 def m_paita():
@@ -59,7 +66,13 @@ class Poika8(H.Ihminen):
             else: continue
             ob.data.materials[0] = m; self.materiaalit[ob.name.split("_")[1]] = m
         self.paita = next(o for o in self.vaatteet if o.name.endswith("paita")); self.hius.data.materials[0] = m_pellavatukka(); [setattr(q.inputs['Material'], 'default_value', self.hius.data.materials[0]) for q in self.hius.modifiers['Kayrat'].node_group.nodes if q.bl_idname == 'GeometryNodeSetMaterial']
-        self._rinta_sisaan(); self._kasvojen_pinta(); self.muotoile()
+        self._rinta_sisaan(); self._kasvojen_pinta(); self._kuultava_iho(); self.muotoile()
+
+    def _kuultava_iho(self):
+        """Valo kulkee ihon sisällä (Principled, Subsurface): vastavalossa korvat, sormet ja nenänpää kuultavat punaista, ja varjon raja on pehmeä ja lämmin."""
+        for m in {x for ob in self.osat for x in ob.data.materials if x}:
+            for b in (n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED" and n.inputs["Subsurface Weight"].is_linked):
+                a = b.inputs["Subsurface Weight"].links[0].from_node; [setattr(i, "default_value", .60) for i in a.inputs if not i.is_linked and abs(getattr(i, "default_value", 0) - .16) < 1e-3]
 
     def _kasvojen_pinta(self):
         """Lapsen kasvojen värit (mitattu maalauksista, build/osa2/kasvot2/mittaus): poskissa punaa, ripset vaaleat, silmä kiiltää pehmeästi eikä peilaa aurinkoa tai valkoista paitaa pupillin päälle, maitohampaat vaaleat."""

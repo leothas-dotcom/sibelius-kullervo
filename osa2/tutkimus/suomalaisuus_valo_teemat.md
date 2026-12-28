@@ -70,6 +70,26 @@ Ainoa löytämäni osuva lausunto on lähes päinvastainen kuin muisto (Seura 15
 - **Järnefelt:** savu tekee *Raatajien* tytölle sädekehän, joka pyhittää kovan elämän. Hän ei silti maalannut protestia, sillä hän kannatti kaskeamista [27].
 - **Halonen Kolilla:** "joutsenparvet lensivät joikuen ylitseni pohjoiseen valkoisin siivin (…) Siinä oli kokonainen symfonia" [26]. Suora tuki joutsenille.
 
+### Miten valo toimii kahdessatoista viitemaalauksessa (katsottu ja mitattu 28.12.2026, `viitteet/00–11`)
+| Maalaus | Mistä valo tulee | Mitä se tekee |
+|---|---|---|
+| Edelfelt, Leikkiviä poikia rannalla 1884 | matala aurinko sivulta takaa, kuvan ulkopuolelta | puolet kehosta ruskeassa varjossa, tukan ja olkapään reuna keltainen; kivien varjopuoli lähes musta; vesi vaalea (L 67–79), laineiden etuseinät ruskeat (L 17–35) |
+| Edelfelt, *Lapsen ruumissaatto* 1879 | kirkas taivas ja vesi takana | tummat vaatteet (L 6–10) vasten sinistä vettä; veneen reunasta valon viiru, joka katkeilee vedessä |
+| Halonen, *Poika rannalla* 1891–93 | aurinko takaviistosta | paidan varjo violetti, housut siniset, kivet oranssi ja violetti |
+| Gallen-Kallela, Poika ja varis 1884 | ohut pilvi, ei varjoja | muoto tehdään väreillä: okra, vihreä, roosa |
+| Gallen-Kallela, lehmä vedessä | vastavalo | tumma massa kirkasta vasten, vaaleat ruohot tummaa vasten |
+| Schjerfbeck, lapsi | pehmeä sivuvalo | isot yksinkertaiset muodot, ihon varjo lämmin |
+| Kolme sisäkuvaa | yksi ikkuna tai tuli | 50–80 % kuvasta mustaa, valo vain siinä, mikä on tärkeää |
+| Soldan-Brofeldt, *Poikia luodolla* 1898 | korkea aurinko | kylläinen sininen, lämmin kallio |
+| Rungot ja ruovikko | matala aurinko | harmaanvioletit rungot, oranssi ruovikko |
+| Pilvinen järvi | pilvi | tumma vihreä puumassa vaaleaa vettä vasten, 30 % tummaa |
+
+**Yhteistä:** oikea tumma ja oikea vaalea samassa kuvassa (tummin L 4–12, tummaa noin neljäsosa) · valo lämmin, varjo eri värinen eikä vain tummempi · aurinko harvoin kameran takana · jokin reuna hehkuu. Omissa kuvissa ennen: tummin L 21, valo ja varjo samaa harmaanvihreää.
+
+**Mitä on kirjoitettu:** Petit Palais'n näyttelyn nimi oli *Albert Edelfelt, Lumières de Finlande* (Pariisi, 10.3.–10.7.2022). Lehdistöaineisto nostaa esiin hämärän valon (*Auringonlasku Kaukolan harjulla*, 1889–90). Kirjeessä äidilleen 12.5.1887 Edelfelt valitti, että impressionistien preussinsininen taivas, omenanvihreät maisemat ja violetit varjot "tappavat" viereensä ripustetut säädyllisemmät maalaukset. Halosen näyttelyn aineisto (2025–26) kuvaa pohjoisen valon kirkkautta ja puiden sinertäviä ja violetteja varjoja lumella. Rantapoikien valosta en löytynyt kirjoitettua analyysia: yllä oleva on omaa mittausta.
+
+**Näin aineet vastaavat valoon meillä:** heinä kuultaa kärjistä, tyvi sinivihreä · metsässä valo on läikkinä, muu syvää vihreää, ja läikät lisääntyvät niittyä kohti · männyn runko valossa oranssi, varjossa violetinruskea · vesi: Cycles laskee heijastuksen, taittumisen ja varjon pohjaan, eikä siihen maalata mitään päälle · tukka ja iho päästävät valoa läpi · paidan varjo taivaan sinistä · joutsenen varjo vain hiukan sinistä.
+
 ### Auringon korkeus (laskettu leveysasteesta)
 
 | | Tuusula 60,4° | Koli 63° | Varjo / esineen pituus |

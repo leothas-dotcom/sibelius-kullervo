@@ -74,4 +74,25 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **1:51** Basso jää yksin. Tikut ovat heinässä, ja puun takana näkyy vähän valkoista paitaa. Hän ei tule pois. Jos hän tulee, peli on ohi.
 
-*Jatko 1:54:stä kirjoitetaan, kun tämä on kunnossa.*
+# Koko tarina loppuun asti (ehdotus 28.12.2026, Niko ei ole vielä nähnyt)
+
+Kohdat 1–4 yllä ovat käsikirjoitus. Tämä on jatko lyhyesti; jokainen kohta kirjoitetaan tarkaksi yksi kerrallaan ennen kuin siitä tehdään kuvaa. Yksi asia kulkee läpi koko osan: valo muuttuu iltapäivästä yöhön, tuleen ja aamuun.
+
+**5. Mäelle (1:54–2:57).** Hän odottaa vielä puun takana. Matala ja korkea ääni vuorottelevat, ja hän kääntää päätään aina siihen suuntaan, mistä kuuluu. 2:11 kaikki hiljenee: hän tajuaa, ettei kukaan etsi. Jos häntä ei etsitä, hän menee sinne, missä kaikki näkevät hänet. Neljä nousevaa juoksua: hän juoksee mäkeä ylös neljässä pyrähdyksessä ja vilkaisee joka välissä taakseen. Neljäs ei pysähdy. 2:32 koko orkesteri: hän on ylhäällä, ja alla aukeaa koko järvimaa ilta-auringossa. 2:49 kovin kohta: hän huitoo molemmin käsin ja huutaa. 2:56 orkesteri sammuu. Kukaan ei huuda takaisin.
+
+**6. Varjo tulee maisemaan (2:57–4:12).** Pilvi menee auringon eteen. Valo sammuu ensin kaukaa, sitten järveltä, pelloilta ja viimeisenä hänen tukastaan. Kolme kertaa torvet soittavat kolme sointua, ja jokaisen jälkeen on täysi hiljaisuus. Hän istuu ja kuuntelee. Ei mitään.
+
+**7. Pitkä varjo (4:12–5:34).** 4:12 aurinko pääsee pilven alta aivan matalalla, ja hänen varjonsa ulottuu yhtäkkiä koko rinteen yli niityn toiselle puolelle. Klarinetti aloittaa tanssin. Hän heilauttaa kättään, ja jättiläinen niityllä heilauttaa. Hän hyppää, juoksee, pyörii. 4:59 riemu on huipussaan. Sitten soittimet jäävät pois yksi kerrallaan, aurinko laskee, ja varjo venyy, haalistuu ja katoaa. 5:27 ja 5:33 tyhjää.
+
+**8. Kivet (5:34–7:20).** Koko orkesteri iskee. Hän on rannassa ja heittää kiven järveen täydellä voimalla, ja joka iskulla isomman. Ilta-taivaan peilikuva hajoaa joka kerta. 6:40 kovin isku: loiskeen takaa, ruovikosta, nousevat joutsenet siivilleen. Ne olivat tulleet takaisin, eikä hän ollut nähnyt niitä. 6:47 jää yksi korkea ääni: hän seisoo käsi yhä ylhäällä ja katsoo, kun ne pienenevät taivaalle. Alussa kivi toi ne luokse, nyt kivet ajoivat ne pois.
+
+**9. Kaiku (7:20–8:47).** Yö laskeutuu. Hän huutaa joutsenten perään, ja joku vastaa järven toiselta puolelta. Hän huutaa uudestaan, korkeammalta, ja vastauskin on korkeampi. Hän lähtee juoksemaan rantaa pitkin sitä kohti. 8:34 viisi lyöntiä kahdesti: hän huutaa kaikin voimin, ja kallio lyö hänen oman äänensä takaisin. Se oli hän itse.
+
+**10. Kesäyö (8:47–10:14).** Klarinetin tanssi palaa tummempana. Kuu nousee sumusta, ja varjo tulee takaisin, mutta heikkona, eikä häntä enää tanssita. 9:44 torvi kutsuu, ja hänen päänsä nousee. Toisen kerran kutsu tulee väärästä suunnasta. Hän on märkä ja kylmissään, eikä kukaan tiedä, missä hän on.
+
+**11. Tuli (10:14–11:42).** Hän sytyttää rantaan tulen, jotta joku näkisi hänet. Musiikki nousee kolmessa portaassa, ja tuli kasvaa jokaisella: ensin polven, sitten hänen itsensä korkuiseksi, sitten paljon isommaksi. 11:13 kaikki lakkaa kesken: hän kuuntelee, tuleeko joku. Ei tule. 11:16 lisää puita. Korkeat trillit: kipinöitä nousee yhä ylemmäs, ja basso laskee, kun tuli lähtee kulkemaan heinää pitkin.
+
+**12. Mänty (11:42–12:03): koko osan huipennus.** Täydestä hiljaisuudesta koko orkesteri: iso mänty syttyy kerralla juuresta latvaan. Se on sama puu, jota vasten hän laski ja jonka taakse hän piiloutui. Hiljaisuus, ja hänen kasvonsa tulen valossa. 11:52 toinen isku, osan jyrkin: latva räjähtää kipinöiksi. Hän halusi vain, että joku näkee hänet.
+
+**13. Aamu (12:03–14:02).** Sama ranta ja sama musiikki kuin alussa. Tuhkaa sataa veteen kuin lunta, ja männystä on jäljellä musta runko. Hän seisoo vedessä nokisena eikä heitä kiveä, ei huuda eikä juokse. 12:29 laulu palaa, ja aurinko nousee. 13:04 harmaa poikanen ui esiin yksin. Se tulee lähemmäs kuin kertaakaan ennen, koska hän on hiljaa. 13:30 viisi sointua: he ovat siinä vierekkäin. Valo osuu hänen tukkaansa. Osa loppuu.
+

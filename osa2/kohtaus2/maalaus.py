@@ -15,6 +15,7 @@ J = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"
 import maalaa_kuva as MK
 import maalari as MA
 import taulu as T1
+import valo as VA
 from maalari import S_, hx, sumea
 
 def _lataa(nimi, polku): s = importlib.util.spec_from_file_location(nimi, J / polku); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -96,7 +97,9 @@ def ruutu(o, D, i, raja):
             k_ = 4; pu = cv2.resize(puuska_reunassa(t, maailma(q["kamera"], z, *E.shape)[::k_, ::k_]), E.shape[::-1], interpolation=cv2.INTER_LINEAR)[..., None] * (np.isin(E, (5, 13)) & (maailma(q["kamera"], z, *E.shape)[..., 0] > 9.2))[..., None]; im = im * (1 - .9 * pu) + .9 * pu * np.clip(im * 1.30 + np.array([.25, .24, .16], np.float32), 0, 1)
         if q["maa"] == "niitty": c = pilvi(t, maailma(q["kamera"], z, *E.shape))[..., None] * ~np.isin(E, (0, 2))[..., None]; k_ = .85 + .45 * float(S_(t, OT.PUOLISAVEL - .12, OT.PUOLISAVEL + .25)) if o == "V" else 1.0; im = im * (1 - c * k_ * np.array([.40, .345, .245], np.float32))      # molli: sininen on viimeinen, joka himmenee
         return im
-    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys)
+    jk = np.load(D / "kohdat.npz")["jalka"]; j_ = jk[min(i, len(jk) - 1)].mean(0); vf = D / f"{i:05d}_valo.npz"; val = np.load(vf)["val"].astype(np.float32) if vf.exists() else None
+    def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, q["kamera"], VA.aurinko(q.get("aurinko_suunta", OT.AURINKO[q["maa"]]), OT.KORKEUS), q["maa"], val, AURINKO_TEHO[q["maa"]], z, (j_[0], j_[1]), float(np.interp(t, (53, 60, 68), (.25, .45, 1.0))) if q["maa"] == "metsa" else 0.0, pilvi(t, maailma(q["kamera"], z, *E.shape)) if q["maa"] == "niitty" else None, t, float(j_[2]) - .04)
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None)
 
 
 def tee(a):

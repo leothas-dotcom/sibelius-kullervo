@@ -15,6 +15,7 @@ try:
     if A is not None: IL.avaimet(h, o.ruudut, {l: w[idx] for l, w in A.items()})
     if not q.get("poika", True):
         for x in h.osat: x.hide_render = x.hide_viewport = True
+    if "aurinko_az" in q: RV.AURINKO = (math.radians(q["aurinko_az"]), RV.AURINKO[1])       # lähikuvan valo suunnitellaan kuvaan: aurinko tulee samalta puolelta kuvaa kuin edellisessä, mutta hänen takaansa
     k = MS.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"])
     if q.get("aurinko"):                                                                  # lähikuvassa aurinko tulee ohuen pilven läpi: (teho, kulma asteina), suunta sama kuin koko kohtauksessa
         au = next(x for x in bpy.data.objects if x.type == "LIGHT" and x.data.type == "SUN"); au.data.energy *= q["aurinko"][0]; au.data.angle = math.radians(q["aurinko"][1])
@@ -37,6 +38,7 @@ try:
         for i, (ni, ko, si) in enumerate((("Emo", .98, 1), ("Poikanen", .82, 7), ("Isa", 1.03, 4))):
             j = JO.Joutsen(o, OT.rata(nimi, i), nimi=ni, koko=ko, siemen=si, katse=katse(i), kaari=(.20, .40, .30)[i], paa=(1, 1.06, 1)[i], poikanen=i == 1)
             for x in j.osat[1:]: x.pass_index = 14 if i == 1 else 12
+    MS.vesivalo(o, [x for x in bpy.data.objects if x.type in ("MESH", "CURVES") and x.pass_index in (8, 9, 10, 11, 12, 14)])
     r = None if "heitto" not in q else int(round((q["heitto"][0] - .335 - T0) * 24)); np.savez(ulos / "kohdat.npz", irti=kohdat["nyrkki"][r] if r is not None else np.zeros(3), jalka=kohdat["jalka"], idx=idx)
     alku = 0
     for i in (range(*(int(x) for x in a[4].split(":"))) if len(a) > 4 else [i for x in q.get("ruudut", [(alku, n, 1 if "heitto" in q else 2)]) for i in range(*x)]):

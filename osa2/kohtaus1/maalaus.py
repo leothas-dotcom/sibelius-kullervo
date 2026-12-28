@@ -16,7 +16,10 @@ import maalari as MA
 import otokset as OT
 import otokset1 as O
 import taulu as T
+import valo as VA
 from maalari import S_, hx, kohina
+
+AURINKO = (math.radians(-40), math.radians(16))                                          # sama kuin rantavesi.AURINKO (Blender-moduulia ei voi ladata tässä)
 
 VETO = [None]                                                                           # vedessä olevien vetojen mitta valmiissa kuvassa: renkaat ja pisarat ovat yhtä vahvat, oli taulu kuinka iso tahansa
 LAULU = O.LAULU; AALLOT = O.AALLOT; VASTAUKSET = [q[0] for q in O.VASTAUKSET]
@@ -140,7 +143,9 @@ def ruutu(o, D, i, raja):
         if t > 51.0:                                                                      # varjo nousee rannalta hänen ylitseen ja pysähtyy: joutsenet jäävät aurinkoon
             y, x = np.mgrid[0:H, 0:W].astype(np.float32); reuna = 1.02 - .397 * S_(t, 51.1, 52.6) + .004 * np.sin(11 * x / W) + .003 * np.sin(29 * x / W + 1); m = S_(y / H - reuna, -.012, .016) * (E != 0) * (E != 2); im = im * (1 - m[..., None] * np.array([.30, .27, .21]))
         return im
-    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys)
+    az = math.radians(q["aurinko_az"]) if "aurinko_az" in q else AURINKO[0]
+    def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, kam, VA.aurinko((-math.sin(az), math.cos(az)), AURINKO[1]), "ranta", t=t)
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None)
 
 
 def tee(a):

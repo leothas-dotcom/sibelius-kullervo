@@ -1,6 +1,7 @@
 """Matala rantavesi vastavalossa: pyöreät rantakivet, pohja kuultaa läpi, aurinko matalalla järven päällä (Edelfelt 1884, Halonen 1891)."""
 import importlib.util
 import math
+import os
 import pathlib
 
 import bpy
@@ -12,7 +13,7 @@ from solmut import S, uusi
 
 J = pathlib.Path(__file__).resolve().parents[2]
 KAMERA = ((.10, -4.10, 1.22), (.20, .6, .66), 55)
-AURINKO = (math.radians(-54), math.radians(16))                                          # matala vastavalo oikealta järven yli; maisema.valo ja pilvet lukevat saman
+AURINKO = (math.radians(-40), math.radians(16))                                          # matala vastavalo oikealta järven yli; maisema.valo ja pilvet lukevat saman
 
 
 ISOT = [(-1.95, 1.05, .34), (-2.55, 1.55, .50), (-1.9, 2.0, .20), (-2.9, .2, .45), (-2.2, -.45, .24), (-1.35, -1.55, .17), (5.9, .1, .30), (5.2, -1.3, .27), (-2.6, 2.9, .16)]      # rantakivet (x, y, säde): pojan leikkipaikka x -1..5 on auki
@@ -38,6 +39,34 @@ def pohja_ja_kivet(KR):
         kk = q.kohina(P, 2.2, 4, .6); v = q.vari(q.ala(kk, .36, .64), (.15, .120, .102), (.48, .415, .335)); zz = q.n("ShaderNodeSeparateXYZ", {"Vector": P}, "Z"); return q.vari(q.ala(zz, .0, .045), q.v("MULTIPLY", v, (.42, .38, .36)), v)      # märkä raja vedenpinnassa
     kb = Q.verkko("rantakivet", np.concatenate(V), np.concatenate(F), KR.aine("Rantakivi", kivi, .75, True), dict(suunta=np.concatenate(D)), silea=True); KR.aseta_id(kb, "kallio")
     return ob, kb
+
+
+class Meriaika:
+    """Sama rajapinta kuin solmun aika-arvolla: default_value = sekunnit."""
+    def __init__(self, *m): self.m = m
+    default_value = property(lambda self: self.m[0].time, lambda self, t: [setattr(x, "time", float(t)) for x in self.m])
+
+
+def jarvivesi(KR, kamera, aallonkorkeus=.0115, vare=.0030):
+    """Vesi Blenderin valmiilla aaltomallilla (Ocean-muunnin, Tessendorfin tuuliaallot) ja oikealla vedellä (Glass, taitekerroin 1,333): Cycles laskee heijastuksen, taittumisen ja sen, miten humuspitoinen vesi tummuu syvetessään. Mitään läikkää, juovaa tai kimallusta ei piirretä itse (Niko 28.12.2026).
+    Verkko tihenee kameraa kohti; kaukana, missä laine on kuvapistettä pienempi, sama aallokko on pinnan karheutena. aallonkorkeus = pinnan keskipoikkeama metreinä, vare = lyhyen tuulenväreen (toinen aaltomalli päällä). Palauttaa kappaleen ja ajan säätimen."""
+    cx, cy = kamera[0][0], kamera[0][1]; g = [0.0]
+    while g[-1] < 3300: g.append(g[-1] + max(.032, .0115 * g[-1]))
+    g = np.array(g); a = np.concatenate([-g[:0:-1], g]); xs, ys = cx + a, cy + a; xs, ys = xs[np.abs(xs) < 3000], ys[(ys > -30) & (ys < 3200)]; X, Y = np.meshgrid(xs, ys, indexing="ij"); n, m = X.shape; i = np.arange(n * m, dtype=np.int32).reshape(n, m); F = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
+    mt, q, ul = uusi("Jarvivesi"); r = q.n("ShaderNodeCameraData", ulos="View Distance"); lasi = q.n("ShaderNodeBsdfGlass", {"Color": (1, 1, 1, 1), "IOR": 1.333, "Roughness": q.ala(r, 6, 120, .02, .16)}); lapi = q.n("ShaderNodeBsdfTransparent", {"Color": (.93, .93, .90, 1)}); q.t.links.new(q.n("ShaderNodeMixShader", {0: q.n("ShaderNodeLightPath", ulos="Is Shadow Ray"), 1: lasi, 2: lapi}).outputs[0], ul.inputs[0]); q.t.links.new(q.n("ShaderNodeVolumeAbsorption", {"Color": (.56, .62, .38, 1), "Density": 3.0}).outputs[0], ul.inputs["Volume"])
+    vb = Q.verkko("rantavesi", np.stack([X, Y, 0 * X], -1).reshape(-1, 3), F, mt, silea=True); KR.aseta_id(vb, "vesi"); w = vb.modifiers.new("Aallot", "OCEAN"); w.geometry_mode, w.spatial_size, w.resolution, w.viewport_resolution, w.depth, w.wind_velocity, w.wave_scale_min, w.wave_scale, w.choppiness, w.wave_alignment, w.wave_direction, w.damping, w.random_seed = "DISPLACE", 37, 24, 24, 3.0, 1.75, .01, 1.0, .9, .35, math.radians(250), .25, 4
+    v = vb.modifiers.new("Vare", "OCEAN"); v.geometry_mode, v.spatial_size, v.resolution, v.viewport_resolution, v.depth, v.wind_velocity, v.wave_scale_min, v.wave_scale, v.choppiness, v.wave_alignment, v.wave_direction, v.damping, v.random_seed = "DISPLACE", 11, 20, 20, 3.0, .85, .005, 0.0, .5, .25, math.radians(265), .15, 9
+    lahi = np.ix_(np.abs(xs - cx) < 9, np.abs(ys - cy) < 9)
+    def keskipoikkeama():
+        bpy.context.view_layer.update(); e = vb.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; z = np.empty(len(e.vertices) * 3, np.float32); e.vertices.foreach_get("co", z); return max(float(z[2::3].reshape(n, m)[lahi].std()), 1e-6)
+    k1 = aallonkorkeus / keskipoikkeama(); w.wave_scale, v.wave_scale = 0.0, 1.0; k2 = vare / keskipoikkeama(); w.wave_scale, v.wave_scale = k1, k2; Q.verkko("syvanne", [np.array(p, float) for p in ((-3000, -30, -3.4), (3000, -30, -3.4), (3000, 3200, -3.4), (-3000, 3200, -3.4))], [(0, 1, 2, 3)], KR.aine("Muta", lambda q, P: (.05, .045, .03, 1), .95, True))
+    print("vesi", n * m, "pistettä, korjauskerroin", w.wave_scale, flush=True)
+    if os.environ.get("KAUST") == "1":
+        vb.cycles.is_caustics_caster = True; bpy.data.objects["pohja"].cycles.is_caustics_receiver = True
+        for x in bpy.data.objects:
+            if x.type == "LIGHT": x.data.cycles.is_caustics_light = True
+        q.t.links.new(lasi.outputs[0], ul.inputs[0])
+    return vb, Meriaika(w, v)
 
 
 def vesi(KR):

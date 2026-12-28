@@ -45,9 +45,10 @@ Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`
 ## Näin teen kohtauksen
 1. Kuuntelen kohdan ja luen oppaasta, mitä siinä soi.
 2. Kirjoitan käsikseen, mitä poika tekee ja mitä siitä seuraa. Luen sen läpi: näkeekö joka lauseesta kuvan, ja seuraako kohta edellisestä.
-3. Katson, mitä on jo valmiina (luettelo alla), ja teen vain puuttuvan.
-4. Teen koko kohtauksesta karkean version äänen kanssa ja korjaan sen kerran. Katson leikkaukset ohjaajana: samassa paikassa, samassa säässä, sama suunta.
-5. Maalaan, mittaan ja näytän Nikolle. Hänen huomionsa muuttavat ensin käsistä, sitten kuvia.
+3. Katson, mitä on jo valmiina (luettelo alla), ja teen vain puuttuvan. Puuttuvaan etsin ensin valmiin kirjaston tai Blenderin oman työkalun.
+4. **Valosuunnitelma joka otokselle ennen renderöintiä:** missä aurinko on (kuvassa mieluiten hänen takanaan sivulla), mihin varjo lankeaa, mistä valo kimpoaa kasvoihin, mikä on kuvan tummin ja vaalein kohta. Säännöt: `tutkimus/suomalaisuus_valo_teemat.md` luku 3.
+5. Teen koko kohtauksesta karkean version äänen kanssa ja korjaan sen kerran. Katson leikkaukset ohjaajana: samassa paikassa, samassa säässä, sama suunta.
+6. Maalaan, mittaan ja näytän Nikolle. Hänen huomionsa muuttavat ensin käsistä, sitten kuvia.
 
 ## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)
 Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, mitä ei ole missään muualla. Kaikki muu tulee tästä. Uusi asia lisätään luetteloon samalla hetkellä.
@@ -57,13 +58,15 @@ Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, m
 | Poika: keho, paita, tukka, kasvot, ilmeet | `kohtaus1/poika8.py`, `poika8_muoto.py`, `kasvot.py`, `kasvorigi.py` | `koe/poika.py`, `ilmeet.py`, `kasvosiirto.py` |
 | Haarapääskyt | `kohtaus1/maalaus.py: linnut` (rata listana, jäävät puiden taakse) | poistettu 28.12. |
 | Joutsenperhe | `koe/joutsen.py` | – |
-| Iso mänty (ikihonka) | `koe/ranta.py: honka` (ranta, niitty ja piilopuu) | `metsa.py: manty` on nuori metsämänty |
+| Iso mänty (ikihonka) | `koe/ranta.py: honka` (siemen, korkeus ja oksat vaihtelevat), kaarna `koe/valo.py: kaarna` | `metsa.py: manty` on nuori metsämänty |
 | Metsän kuuset ja aluskasvit | `kohtaus2/metsa.py` | – |
 | Heinäniitty, talo, polku, puuska, jälki | `kohtaus2/niitty.py`, `leikki.py` | `metsa.py: heina` (niityn reuna otoksessa C) |
-| Järvi ja vesi | `kohtaus1/rantavesi.py: vesi` | `metsa.py: jarvi`, `niitty.py: jarvi` (kaukana näkyvä pinta) |
+| Järvi ja vesi | `kohtaus1/rantavesi.py: jarvivesi` = Blenderin Ocean-aallot ja oikea läpikuultava vesi (taitekerroin 1,333, humus tummentaa) | `rantavesi.vesi` (vanha), `metsa.py: jarvi`, `niitty.py: jarvi` (kaukana näkyvä pinta) |
 | Taivas ja kumpupilvet | `kohtaus1/maisema.py: pilvet` | – (niitty käyttää samoja) |
 | Pilven varjo | `kohtaus2/maalaus.py: pilvi` | `kohtaus1/maalaus.py` 51,1 (varjo rannalta) |
-| Aurinko | sama suunta ja lämpö: `maisema.valo` | – |
+| Aurinko | sama suunta ja lämpö: `maisema.valo`; lähikuvassa `aurinko_az` kääntää sen hänen taakseen samalta puolelta kuvaa | – |
+| Valo ihmisessä | tukka `poika8.oikea_hius` (Principled Hair), iho `_kuultava_iho` (Subsurface), veden heijastus kasvoihin `maisema.vesivalo` | – |
+| Valon värit maalarissa | `koe/valo.py: valaise` (joka aineella oma valon ja varjon väri) | – |
 | Maalari: vedot, ääriviiva, roiske, rengas | `koe/maalari.py`, `kohtaus1/maalaa_kuva.py`, `maalaus.py` | – |
 | Renderöinti, kokoaminen, tarkistus | `kuvaus.py`, `kohtaus1/kokoa.py` | – |
 

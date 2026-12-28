@@ -96,6 +96,12 @@ def hillitse(loki):
         for p in k: p.default_value = (*uusi_, 1)
 
 
+def vesivalo(o, kohteet):
+    """Auringon heijastus veden pinnasta hänen kasvoihinsa ja joutseniin alhaalta (Edelfeltin rantakuvien pehmeä alavalo). Cycles laskee suoran valon ja kimmokkeet itse, mutta tämä yksi polku (aurinko - aaltoileva pinta - iho) on sille liian kohinainen, joten se on peilattu aurinko: suunta peilikuva, voima veden heijastuskerroin tässä kulmassa, reuna laineiden verran pehmeä."""
+    c = math.cos(math.pi / 2 - RV.AURINKO[1]); f = .02 + .98 * (1 - c) ** 5; a = N.valo(o.s, (0, 0, -40), (0, 0, 0), 1, 1, (1.0, .84, .62), "Vesivalo"); a.data.type, a.data.energy, a.data.angle = "SUN", AURINGON_TEHO * f, math.radians(24); a.rotation_euler = (math.radians(-90) - RV.AURINKO[1], 0, RV.AURINKO[0]); a.visible_glossy = False
+    ko = bpy.data.collections.new("Vesivalon kohteet"); [ko.objects.link(x) for x in kohteet]; a.light_linking.receiver_collection = ko; a.light_linking.blocker_collection = ko; return a
+
+
 def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera):
     KR, SI = LI.ranta(); s = o.s; r = np.random.default_rng(6); RA = KR.RA; print("siirto", SI, file=loki)
     ennen = set(bpy.data.objects); valo(o); KR.honka(o); KR.kallio(o); KR.harju(o)
@@ -103,7 +109,7 @@ def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera):
         if q.name.split(".")[0] in ("honka", "neulaset", "kallio", "kivet", "kanerva"): q.location.x += SI[0]; q.location.y += SI[1]
         if q.name.split(".")[0] in ("harju", "Kaukomannyt"): q.visible_shadow = False             # vastavalossa vastarannan varjo ei saa yltää järven yli
     pilvet(KR); hillitse(loki)
-    RV.pohja_ja_kivet(KR); vb, aika = RV.vesi(KR)
+    RV.pohja_ja_kivet(KR); vb, aika = RV.jarvivesi(KR, kamera)
     for x, yy, ko, k in ((-9.0, -21.0, 1.25, 1.0), (-3.2, -23.5, 1.1, 2.4), (3.4, -22.0, 1.3, 3.7), (9.5, -20.5, 1.2, 5.0), (-15.5, -19.0, 1.2, .3)):      # metsänreuna rannan takana: näkyy, kun hän katsoo taakseen
         for ni in ("honka", "neulaset"): kopio(KR, ni, x, yy, ko, k, KR.MAA_Z).visible_shadow = False
     # niemi: matala kallio ja muutama mänty
@@ -116,7 +122,7 @@ def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera):
         for ni in ("honka", "neulaset"):
             kopio(KR, ni, x, yy, ko, k, .25)
     # renderi ja maalarin ohjeet
-    N.renderi(s, koko, naytteet, liike=False); s.view_settings.view_transform, s.view_settings.look = "Standard", "None"; N.kamera(s, *kamera); s.camera.data.clip_end, s.camera.data.sensor_fit = 9000, "HORIZONTAL"; vl = s.view_layers[0]; vl.use_pass_normal = vl.use_pass_vector = vl.use_pass_object_index = True; x = vl.aovs.add(); x.name = "suunta"; x.type = "COLOR"
+    N.renderi(s, koko, naytteet, liike=False); s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.glossy_bounces, s.cycles.transmission_bounces = 9, 3, 6, 8; s.view_settings.view_transform, s.view_settings.look = "Standard", "None"; N.kamera(s, *kamera); s.camera.data.clip_end, s.camera.data.sensor_fit = 9000, "HORIZONTAL"; vl = s.view_layers[0]; vl.use_pass_normal = vl.use_pass_vector = vl.use_pass_object_index = True; x = vl.aovs.add(); x.name = "suunta"; x.type = "COLOR"
     s.use_nodes = True; t = s.node_tree; t.nodes.clear(); rl, cp = t.nodes.new("CompositorNodeRLayers"), t.nodes.new("CompositorNodeComposite"); t.links.new(rl.outputs["Image"], cp.inputs[0])
     for pn, ni in (("Normal", "nor"), ("IndexOB", "esi"), ("suunta", "suu")):
         f = t.nodes.new("CompositorNodeOutputFile"); f.base_path = str(ulos); f.format.file_format, f.format.color_depth, f.format.color_mode, f.format.exr_codec = "OPEN_EXR", "16", "RGB", "ZIP"; f.file_slots[0].path = ni + "_"; t.links.new(rl.outputs[pn], f.inputs[0])
