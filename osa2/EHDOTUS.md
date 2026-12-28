@@ -112,7 +112,8 @@ Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Kysymys ei ole pois
 - *Muiden tulkintoja:* Lönnrot: ainoa omaisilta jäänyt muistokalu. Tolkien antaa veitselle nimen, ja poika piirtää sillä. Sinisalolla katkeaa isän leuku, ja samalla viedään kunnia hyvin tehdystä työstä. Gallen-Kallelan Koru-Kalevalassa on pelkkä haljennut leipä ja puukko, ei ihmistä. Vuoden 2026 elokuvassa katkeaminen tuntui arvostelijasta päälle liimatulta. Löytämissämme kuvissa näkyy viha, mutta ei koskaan itkua sitä ennen.
 - *Oma tulkinta:* isä ei ole paikalla, ja puukko on se, mitä hänestä on. Hän ei menetä esinettä vaan todisteen siitä, että on jonkun lapsi. Siksi hän sukeltaa mustaan veteen ja siksi hän tekee liian ison tulen.
 - *Tehtävä tarinassa:* puukko on syy, miksi hän kastuu, miksi hän sytyttää tulen ja mistä hän luopuu. 11:16 hän valitsee: puukko on kolmen askeleen päässä, ja hän jättää sen ja juoksee joutsenten luo.
-- *Määrä:* viisi hetkeä (vyöllä, putoaa 5:00, välähtää 5:28 ja 11:07, pohjalla 13:36). Se ei ole joka kuvassa.
+- *Kaksi menetystä, ja miksi ne eivät ole toistoa:* 2:56 puukko katoaa heinään, ja viimeinen auringonsäde paljastaa sen 4:12. Siitä katsoja oppii, mitä puukko hänelle merkitsee, ja hän oppii, että valo löytää sen. 5:00 se putoaa järveen, eikä valoa enää ole. Siksi hän ensin sukeltaa ja sitten tekee tulen. (Niko 28.12.: vanhassa kohtauksessa 6 hän kiersi kantoa metsässä, eikä hänelle tapahtunut mitään eikä siitä seurannut mitään.)
+- *Määrä:* vyöllä, katoaa 2:56, löytyy 4:12, putoaa 5:00, välähtää 5:28 ja 11:07, pohjalla 13:36. Muissa kuvissa sitä ei korosteta.
 - *Musiikki:* riemun huippu 4:59, basso häviää melodian alta 5:03,7, tummin sointu 5:21, kirkas sointu ilman bassoa 5:28,3, iskut 5:34–6:46 ovat sukelluksia, yksin jäävä korkea ääni 6:47, kirkkain huippu 11:07, täysi hiljaisuus 11:14,8.
 
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
