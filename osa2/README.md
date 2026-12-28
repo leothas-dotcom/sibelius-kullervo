@@ -51,20 +51,31 @@ Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`
 ## Näin kirjoitan käsikirjoituksen (opittu 29.12.2026)
 Ensimmäinen koko käsis näytti valmiilta, ja jokainen aika osui musiikkiin. Silti pojassa ei ollut vihaa, isä oli vain tekstissä, loppu korjasi kaiken, ja kovimmassa kohdassa kuvassa oli pelkkää vettä. Olisin huomannut ne itse näillä kysymyksillä. Ne käydään läpi, kun käsis on kirjoitettu ja ennen kuin mitään rakennetaan.
 
+**0. Tarina ennen kaikkea muuta** (Niko 29.12.). Kaunis kuvasto ei kanna, jos tarinaa ei ole. Ennen ensimmäistäkään kohtausta kirjoitan:
+- *Yhden lauseen,* joka kertoo, mitä hahmolle käy ja mitä hän ei saa tai uskalla. Kuka tahansa ymmärtää sen ja tunnistaa sen omasta elämästään. I osa: hän on matkalla kotiin. II osa: poika hukkaa isänsä puukon eikä uskalla kertoa.
+- *Mitä sillä yritetään välittää,* tavallisin sanoin.
+- *Ketjun:* joka kohtaus alkaa sanalla "siksi". Miksi hän menee sinne, mitä hänelle käy, mitä siitä seuraa seuraavassa? Jos kohtauksen voi ottaa pois eikä mikään muutu, se lähtee. Sää, joka lyö häntä, ei ole tapahtuma, ellei hän mennyt sinne syystä ja ellei siitä jää jälkeä.
+- *Mitä katsoja tietää ennen häntä.* Kun katsoja näkee vahingon ensin, huoleton leikki muuttuu jännittäväksi, ja hoksaus on yhteinen.
+- *Hoksaukselle aikaa.* Musiikki ensin, sitten esine, valo ja mittakaava. Kasvot kantavat yhden tai kaksi tunnetta, eivät monimutkaista ajatusta.
+- Nikon esimerkki on esimerkki. Otan siitä ajatuksen enkä tee siitä suoraan kohtausta.
 **1. Kuka hän on?** Otan esiin Nikon omat sanat ja tutkimuksen (`EHDOTUS.md` luku 1, `tutkimus/`) ja etsin jokaiselle ydinasialle kuvan. Jos asia on vain johdannossa tai omassa perustelussani, se puuttuu.
-**2. Neljä lippua** (Niko 29.12.):
+**2. Sama idea käytetään kerran** (Niko 29.12.). Kun asia on tapahtunut ja katsoja on ymmärtänyt sen, se ei tapahdu uudestaan. Kirjoitan jokaisesta kohtauksesta yhden lauseen: mitä tässä käy hänelle? Jos kaksi lausetta on sama, toinen lähtee kokonaan, vaikka syy, paikka tai valo olisi eri.
+- *Mitä tein väärin:* puukko katosi ensin heinään ja sitten järveen. Yksi katoaminen riitti kertomaan, että se on hänelle tärkeä. Kaksi valoa sammui peräkkäin (kodin ikkuna ja pihalamppu). I osassa avainta katsottiin kädessä kahdesti.
+- *Milloin toisto saa jäädä:* kun se on taiteellisesti tarpeen. Musiikin teema palaa, ja kuva palaa sen mukana muuttuneena ja kertoo jotain uutta: niitty ylhäältä kolmesti (omat jäljet, toinen ura, koko reitti) tai käsi, joka alussa kurottaa ja lopussa pysähtyy. Syy kirjoitetaan `EHDOTUS.md`:n lukuun 4h.
+- *Kun tarkistus liputtaa toiston, se poistetaan.* Sitä ei puolustella eikä pienennetä. Karsin puukon välähdyksiä, vaikka koko toinen katoaminen oli vika.
+**3. Neljä lippua** (Niko 29.12.):
 - *Epäselvä kuvasta.* Riisun käsiksestä kaiken, mikä ei näy, ja annan sen luettavaksi jollekulle, joka ei tiedä tarinasta mitään. Hän kertoo tarinan omin sanoin. Se, mitä hän ei kerro, ei ole kuvassa.
-- *Toistuva.* Lasken, montako kertaa sama esine, valo, katse tai liike tulee. Toisto saa jäädä, jos se muuttuu joka kerralla.
+- *Toistuva.* Lasken, montako kertaa sama esine, valo, katse tai liike tulee. Kohta 2 kertoo, mitä sille tehdään.
 - *Ilman vastinetta musiikissa.* Jokaisella teolla on syy juuri siinä hetkessä. Kuva ei ole kiihkeämpi kuin musiikki.
 - *Musiikista puuttuva.* `musiikki/rinnan.py` luettelee isot hetket, joilla ei ole kuvaa. Jokainen katsotaan.
-**3. Mitä hän tekee kovimmassa kohdassa?** Kun koko orkesteri lyö, poika näkyy ja tekee jotain. Aalto, salama ja auto ovat vastaus hänelle, eivät tapahtuma hänen tilallaan.
-**4. Sama ääni on sama asia, ja se kehittyy.** Teemat luetellaan (`EHDOTUS.md` 4h). Kun teema palaa, sama kuva palaa muuttuneena.
-**5. Lause alkaa, kuva alkaa.** Kuva vaihtuu lauseen ensimmäisestä sävelestä, ei keskeltä. Hiljaisuudessa mikään ei liiku. Hiljaisessa musiikissa yksi asia kerrallaan.
-**6. Miksi hän menee sinne?** Jokaisella suunnanmuutoksella on syy, joka näkyy kuvassa juuri ennen.
-**7. Loppu verrataan viimeisiin sointuihin.** Hiljainen molli ei korjaa kaikkea. Menetyksen pitää maksaa jotain.
-**8. Luonto toimii oikein.** Matkat kartasta, varjo lampun paikasta, vesi ja muta niin kuin oikeasti. Kun valokiila kääntyy, varjo ei liiku, vaan valo.
-**9. Esine ei vaihda paikkaa leikkauksessa.** Kun puukko, tikku tai vaate on seuraavassa kuvassa eri paikassa, katsoja on nähnyt, kuka sen siirsi ja milloin hän ehti (Niko 29.12.: puukko makasi heinässä ja sekunnin päästä se oli tupessa). Jos otetta ei voi näyttää, hän on selin tai heinän takana niin kauan kuin se oikeasti kestää.
-**10. Oma perustelu ei ole todiste.** Olin perustellut puukon neljätoista näyttämistä huolellisesti, ja silti ne tuntuivat kaavalta. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
+**4. Mitä hän tekee kovimmassa kohdassa?** Kun koko orkesteri lyö, poika näkyy ja tekee jotain. Aalto, salama ja auto ovat vastaus hänelle, eivät tapahtuma hänen tilallaan.
+**5. Sama ääni on sama asia, ja se kehittyy.** Teemat luetellaan (`EHDOTUS.md` 4h). Kun teema palaa, sama kuva palaa muuttuneena.
+**6. Lause alkaa, kuva alkaa.** Kuva vaihtuu lauseen ensimmäisestä sävelestä, ei keskeltä. Hiljaisuudessa mikään ei liiku. Hiljaisessa musiikissa yksi asia kerrallaan.
+**7. Miksi hän menee sinne?** Jokaisella suunnanmuutoksella on syy, joka näkyy kuvassa juuri ennen.
+**8. Loppu verrataan viimeisiin sointuihin.** Hiljainen molli ei korjaa kaikkea.
+**9. Luonto toimii oikein.** Matkat kartasta, varjo lampun paikasta, vesi ja muta niin kuin oikeasti. Kun valokiila kääntyy, varjo ei liiku, vaan valo.
+**10. Esine ei vaihda paikkaa leikkauksessa.** Kun puukko, tikku tai vaate on seuraavassa kuvassa eri paikassa, katsoja on nähnyt, kuka sen siirsi ja milloin hän ehti (Niko 29.12.: puukko makasi heinässä ja sekunnin päästä se oli tupessa). Jos otetta ei voi näyttää, hän on selin tai heinän takana niin kauan kuin se oikeasti kestää.
+**11. Oma perustelu ei ole todiste.** Olin perustellut toisen katoamisen huolellisesti, ja silti se oli toistoa. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
 Tämä tehdään kerran, ja viat korjataan kerralla. Lukijoita ei kierrätetä uudestaan ja uudestaan.
 
 ## Näin teen kohtauksen

@@ -52,7 +52,7 @@ Laulu lapselle, mutta sen sisällä on koko ajan pieni hankaus: G painaa Fis:ä�
 - 0:34,1 Laskun keskellä vielä yksi aalto: voima -36:sta -29 dB:iin. *jouset ja basso H1* · Laulun viimeinen nousu ennen hiipumista
 - 0:34,6 Melodia jää junnaamaan Cis4:ään, kurottaa kerran G4:ään (0:35,4) ja vajoaa takaisin Cis:ään. *viulut* · Tritonus G–Cis jää auki
 - 0:35,5 Sammuminen: -32:sta -42 dB:iin lähes kolmessa sekunnissa, yläsävelet katoavat ensin. *jouset* · Paluu alun hiljaisuuteen ▶ **1:** Laulu hiljenee
-- 0:38,1 Basso vaihtuu H1:stä takaisin Fis2:een, ja sen päälle palaa avauksen G/Fis-hankaus. *matalat, viulut* · Alku palaa kuin laulua ei olisi ollut
+- 0:38,1 Basso vaihtuu H1:stä takaisin Fis2:een, ja sen päälle palaa avauksen G/Fis-hankaus. *matalat, viulut* · Alku palaa kuin laulua ei olisi ollut ▶ **1:** alun hankaava sointu palaa, ja näemme veden alle: puukko on liukunut liian isosta tupesta ja painuu järven pohjaan hänen viereensä
 - 0:40,1 Vastaus A3–Cis4 paisuu -40:stä -33 dB:iin. *keskiäänet, torvi ?* · Fis-molliversio (0:16,4), alkuperäinen H-versio ei palaa ▶ **1:** Hänen kasvonsa läheltä
 - 0:44,2 Laskeva lause Gis4–(Fis)–D4 kirkkaan E3:n päällä, D4 venyy tahdin loppuun. *keskiäänet* · Kolmas kerta; bassokin tekee saman E2–G2–Fis2-koukun kuin 0:20,7 ▶ **1:** Sama kolmen sävelen melodia, joka soi, kun pääskyt tulivat
 - 0:47,3 Lause ei palaa kotiin vaan jää dominanttiin: E4 ja Ais4 Fis:n päällä, ylä-ääni valahtaa Cis4:ään. *jouset* · Aiemmin tässä tuli H-duurin purkaus (0:12,4, 0:24,5); nyt se jää puuttumaan
@@ -188,9 +188,9 @@ Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 ja
 - 2:32,6 **Pohja repeää auki: Cis2, Cis3 ja ryöppy ylös, kaikki rekisterit täyttyvät, noin +7 dB.** *koko jousisto ja muuta orkesteria ?* · Kahden ja puolen minuutin suurin purkaus tähän asti ▶ **5:** Koko orkesteri
 - 2:32,7 **Matala aalto velloo Cis2:sta Fis3:n yli ja takaisin, yksi edestakainen kaari tahdissa.** *sellot, bassot ja altot* · 1:18:n yksittäiset ryöpyt ovat kasvaneet yhtenäiseksi aaltoiluksi
 - 2:32,8 **Laulu täydellä äänellä: H4:stä pitkä Cis5, sitten lasku Gis4:ään.** *viulut ja mahdollisesti puhaltimia ?* · Kehtolaulun laulu kolmannen kerran, sävelaskelta korkeammalta
-- 2:35,5 A4 ja A3 soivat kirkkaina ja suorina läpi kohinan, kaksi sekuntia. *viulut, suora ääni voi olla puhallin ?* · Poikkeaa aiemmasta laulusta: sen toinen säe palasi lähtösäveleen, tämä jää A:han (?)
+- 2:35,5 A4 ja A3 soivat kirkkaina ja suorina läpi kohinan, kaksi sekuntia. *viulut, suora ääni voi olla puhallin ?* · Poikkeaa aiemmasta laulusta: sen toinen säe palasi lähtösäveleen, tämä jää A:han (?) ▶ **5:** alhaalla rannassa on mökki
 - 2:36,0 Kumahdus aivan pohjalla (E1:n ympärillä), epämääräinen korkeus. *patarumpu tai bassorumpu ?* · Uusi syvyys: tähän asti alin musiikki oli G1:ssä (?)
-- 2:37,7 Laulu jatkaa Fis4–H4–A4 ja vajoaa E4:ään, päällä H4 ja Cis5 heikosti. *viulut* · Kurotus jää terssin matalammaksi kuin alku (?) ▶ **5:** laulu laskeutuu, ja kuva tulee lähelle: hänen vyöllään on vanha puukko
+- 2:37,7 Laulu jatkaa Fis4–H4–A4 ja vajoaa E4:ään, päällä H4 ja Cis5 heikosti. *viulut* · Kurotus jää terssin matalammaksi kuin alku (?) ▶ **5:** laulu laskeutuu, ja kuva tulee lähemmäs
 - 2:41,0 Pitkä kirkas E4 (yllä A4) A-duurin päällä, kestää kaksi sekuntia ja himmenee. *viulut tai puhallin ?* · Laulun loppusävel; ensi kerroilla loppu jäi auki Cis:ään ▶ **5:** Laulu himmenee, ja hän katsoo taakseen
 - 2:43,7 **A4 hankaa Gis4:ää vasten ja purkautuu, F (Eis) valaisee Cis-duurin: avaussoinnun ele sävelaskelta ylempänä.** *viulut* · Sama hankaus ja purkaus kuin aivan alussa G–Fis, Dis ▶ **5:** häntä alkaa naurattaa: hän pääsi karkuun! Edessä on pitkä kultainen heinärinne alas rantaan, ja
 - 2:44,1 Pohjaksi jäävät avoimet Gis2 ja Cis3, kaikki niiden alla katoaa. *sellot* · Alun kvartti Fis2–H2 kokosävelen ylempänä
@@ -204,24 +204,24 @@ Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 ja
 - 2:52,9 E vaihtuu F:ksi (Eis): cis-molli kirkastuu Cis-duuriksi täydessä soinnissa. *täysi orkesteri* · molli muuttuu duuriksi juuri ennen sammumista ▶ **5:** Molli vaihtuu duuriksi
 - 2:54,1 Kirkas H (H4 ja H5) tulee päälle ja tekee Cis-duurista jännitteisen septimisoinnun. *viulut?* · septimi ei purkaudu, vaan sointu sammuu sen alle ▶ **5:** hän nousee istumaan
 - 2:54,9 Viimeinen aalto laskee samaa reittiä, mutta taso putoaa jo sen aikana noin -32:sta -37 dB:iin. *matalat jouset* · aaltosarjan viimeinen, hiipuva
-- 2:56,0 **Koko kudos ohenee: ylärekisteri sammuu ensin, taso putoaa noin -47 dB:iin.** *koko orkesteri* · noin 17 dB hiljenee kolmessa sekunnissa; suuri laulu on ohi ▶ **5:** orkesteri sammuu
+- 2:56,0 **Koko kudos ohenee: ylärekisteri sammuu ensin, taso putoaa noin -47 dB:iin.** *koko orkesteri* · noin 17 dB hiljenee kolmessa sekunnissa; suuri laulu on ohi ▶ **5:** koko orkesteri sammuu kesken naurun
 - 2:57,3 Syvä Cis2 paisuu yksin pohjalle ja sammuu puolentoista sekunnin jälkeen. *matala vaski tai basso?* · fis-mollin alla väärä sävel pohjana, sointu jää leijumaan
 - 2:57,4 **Uusi pyöreä sointi astuu häipyvän kaiun läpi: Fis–A–Cis, ylhäällä A.** *käyrätorvet? muuta vaskea?* · jouset väistyvät, puhaltimet ottavat puheenvuoron; taso nousee 6–8 dB ▶ **6:** Puhaltimet jäävät yksin
 - 2:58,4 Ylä-ääni laskee A:lta Gis:lle, sointuun jää vain Gis ja Cis ilman terssiä; pieni paisutus noin -36 dB:iin. *käyrätorvet?* · A–Gis on huokaus, ontto purkaus
-- 2:59,8 **Ylä-ääni hyppää Gis:ltä H:lle ja jäljelle jää sointu H–D: Cis-maailma vaihtuu h-molliin ilman valmistusta.** *käyrätorvi- tai vaskisointi?* · osan pääsävellaji palaa kuin kauempaa ▶ **6:** sointu vaihtuu yhtäkkiä molliksi, ja nauru häviää
+- 2:59,8 **Ylä-ääni hyppää Gis:ltä H:lle ja jäljelle jää sointu H–D: Cis-maailma vaihtuu h-molliin ilman valmistusta.** *käyrätorvi- tai vaskisointi?* · osan pääsävellaji palaa kuin kauempaa ▶ **6:** sointu vaihtuu yhtäkkiä molliksi
 - 3:03,2 Jouset hiipivät Fis:llä sammuvan H:n alle, pieni kohouma 183,7 noin -45 dB:iin. *viulut, jouset* · kehdon sävel palaa, viisikon lyöntejä en erota varmasti
 - 3:03,5 Pohjalle asettuvat Fis2 ja H2, jotka vuorotellen vahvistuvat: kehdon keinu kuiskauksena. *sellot ja bassot* · sama pohja kuin osan alussa, paljon hiljempaa
-- 3:05,9 G4 nykäisee ja putoaa heti Fis:lle, joka jää soimaan: kitkaääni ja huokaus, huippu -39 dB. *viulut* · alun hankaava G palaa kuiskauksena; noin 10 dB kovempi kuin ympäristö ▶ **6:** hän nousee
-- 3:08,6 Laskeva vastaus alkaa: Gis4 ja sen alla H, molemmat pitkinä. *viulut ja toinen ääni* · alun vastaus palaa ilman edeltävää kysymystä; noin 9 dB ylös kuiskauksesta ▶ **6:** hän tähyää heinää aivan jalkojensa juuresta
+- 3:05,9 G4 nykäisee ja putoaa heti Fis:lle, joka jää soimaan: kitkaääni ja huokaus, huippu -39 dB. *viulut* · alun hankaava G palaa kuiskauksena; noin 10 dB kovempi kuin ympäristö ▶ **6:** Alun kehtolaulu palaa kuiskauksena, ja näemme sen, mitä hän ei tiedä: järven pohjassa makaa puukko, samassa paikassa kuin alussa
+- 3:08,6 Laskeva vastaus alkaa: Gis4 ja sen alla H, molemmat pitkinä. *viulut ja toinen ääni* · alun vastaus palaa ilman edeltävää kysymystä; noin 9 dB ylös kuiskauksesta ▶ **6:** hän on ponnahtanut pystyyn ja kääntyy ympäri, ensin yhteen suuntaan ja sitten toiseen
 - 3:11,4 Basson toinen ääni siirtyy H:lta Cis:lle: h-mollin tilalle tulee jännite Fis–Cis ja E. *sellot ja bassot* · kääntää kehdon dominantille, joka ei purkaudu
 - 3:14,6 E4 pullahtaa kahdesti esiin (194,7 ja 195,1–195,3), noin -39 dB muuten -48:n hämärässä. *keskirekisteri, epäselvä* · kuin joku yrittäisi puhua
-- 3:17,3 **Puhallinsointu B–E–B irtoaa kudoksesta: tritonus eli Fis-dominantin ydin (Ais–E).** *käyrätorvet?* · kolmen soinnun eleen ensimmäinen; Fis-basso sammuu sen alta vasta noin 198 ▶ **6:** Yksi sointu soi yksin: iso rinne, täynnä samanlaista heinää, yksi iso kivi ja pieni poika
+- 3:17,3 **Puhallinsointu B–E–B irtoaa kudoksesta: tritonus eli Fis-dominantin ydin (Ais–E).** *käyrätorvet?* · kolmen soinnun eleen ensimmäinen; Fis-basso sammuu sen alta vasta noin 198 ▶ **6:** Yksi sointu soi yksin, ja kuva hyppää kauas: valtava rinne, täynnä samanlaista heinää, ja siinä pieni poika
 - 3:18,1 Selvä uusi aluke: sointu siirtyy naapuriin (Cis, E, H ylhäällä), hieman hiljempaa. *käyrätorvet?* · ylä-ääni nousee puoliaskelen B:ltä H:lle
 - 3:19,3 **Sama B–E–B palaa ja jää täysin yksin, tasaisena noin -45 dB:ssä yli kolme sekuntia.** *käyrätorvet?* · kysymys toistetaan, ei vastata ▶ **6:** tuuli lakkaa, ja heinäkin pysähtyy
 - 3:22,5 **Sointu lakkaa, ja noin puolen sekunnin ajan on tyhjää (-65 dB).** *ei kukaan* · ensimmäinen kolmesta lähes samanlaisesta aukosta tässä jaksossa ▶ **6:** aivan hiljaista
 - 3:23,3 Fis asettuu pohjalle, ja sen päällä soivat paikallaan Cis, Fis ja B (Ais). *matalat jouset ja pidettyjä ääniä* · sama dominantti kuin yksinäinen sointu, nyt jousten kannattamana; 24 s liikkumatta
 - 3:23,7 **Sävelmä heräilee: E lyhyenä, Cis, sitten pitkä D ja E.** *keskirekisteri, soitin epävarma* · kiertävän sävelmän 1. lauseen alku, pikkuaskelin ylös ▶ **6:** Jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä
-- 3:27,2 **Lause palaa Cis:lle, nousee E:n kautta G:lle ja huokaa puolisävelen alas pitkälle Fis:lle.** *keskirekisteri* · 1. lauseen kohta, jossa G hankaa Fis-pohjaa vasten; huippu noin -39 dB ▶ **6:** hän pysähtyy: jokin vaalea heinässä! Se on vain kuiva oksa
+- 3:27,2 **Lause palaa Cis:lle, nousee E:n kautta G:lle ja huokaa puolisävelen alas pitkälle Fis:lle.** *keskirekisteri* · 1. lauseen kohta, jossa G hankaa Fis-pohjaa vasten; huippu noin -39 dB
 - 3:30,8 Toinen lause samoin askelin Cis–D–E, E painokkaampi (-40 dB). *keskirekisteri* · kertaa ensimmäistä ▶ **6:** uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös
 - 3:33,0 Lause menee toisin: Cis–E–Fis–E, G jää pois eikä huokausta tule. *keskirekisteri* · odotettu huippu kierretään, taso vajoaa -50 dB:iin
 - 3:36,1 Kolmas lause: pitkä Cis, sitten D ja E, jotka paisuvat noin -41 dB:iin. *keskirekisteri* · sama nousu kolmannen kerran, alku pidempi ▶ **6:** kolmas: hän etsii jo sieltä, missä ei ole edes käynyt
@@ -233,13 +233,13 @@ Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 ja
 - 3:47,4 **Fis-pohja antaa periksi ja laskee E:lle: seisova e-molli, jossa mukana D (E–G–H–D).** *jouset* · 24 sekunnin urkupisteen jälkeen ensimmäinen bassoaskel ▶ **6:** Hän istuu kivelle, pää painuksissa
 - 3:53,9 Basso siirtyy H:lle: H–Fis ja mukana Cis, ilman terssiä, avoin ja viileä. *matalat jouset* · ei kerro, onko duuri vai molli ▶ **6:** sointu vaihtuu, ja varjo on hänen rinnallaan
 - 3:56,7 Pohja laskee A:lle ja sointu täyttyy A-duuriksi (A–Cis–E). *jouset* · kulku Fis–E–H–A; kaksi viimeistä sointua kestävät noin puolet e-mollista ▶ **6:** duurisointu, ja aurinko osuu enää hänen kasvoihinsa
-- 3:59,9 **Tumma puhallinsointu astuu yksin: E ja G, päällä E5 ja D5.** *käyrätorvet tai matala vaski?* · kolmen soinnun ele uudestaan, nyt e-mollin seudulla; 15 dB ylös ▶ **6:** Taas yksi sointu yksin, ja sama kuva rinteestä kuin 3:17
+- 3:59,9 **Tumma puhallinsointu astuu yksin: E ja G, päällä E5 ja D5.** *käyrätorvet tai matala vaski?* · kolmen soinnun ele uudestaan, nyt e-mollin seudulla; 15 dB ylös ▶ **6:** Taas yksi sointu yksin
 - 4:00,8 Naapurisointu E–H, hiljempi ja ontto, notko 241,4 noin -52 dB. *samat puhaltimet* · eleen keskimmäinen; G väistyy
 - 4:01,9 E–G palaa ja seisoo tasaisena noin -43 dB:ssä vajaat kolme sekuntia. *samat puhaltimet* · eleen kolmas, kuten 199,3
-- 4:04,6 **Sointu loppuu nopeasti (yli 15 dB noin puolessa sekunnissa) ja jää sekunnin tyhjä.** *ei kukaan* · pisempi kuin 202,7:n aukko ▶ **6:** aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa
-- 4:06,0 **Sama ele säveltä alempaa ja kevyempänä: D–F, päällä D5.** *puhaltimia, puupuhaltimia mukana?* · d-molli e-mollin perään, 3–4 dB hiljempaa ▶ **6:** sointu uudestaan, heikommin, ja säde palaa himmeämpänä
+- 4:04,6 **Sointu loppuu nopeasti (yli 15 dB noin puolessa sekunnissa) ja jää sekunnin tyhjä.** *ei kukaan* · pisempi kuin 202,7:n aukko ▶ **6:** aivan hiljaista
+- 4:06,0 **Sama ele säveltä alempaa ja kevyempänä: D–F, päällä D5.** *puhaltimia, puupuhaltimia mukana?* · d-molli e-mollin perään, 3–4 dB hiljempaa ▶ **6:** sointu uudestaan, heikommin
 - 4:07,0 Naapurisointu B–D–A: suuri septimi hankaa hiljaa. *samat puhaltimet* · eleen keskimmäinen, ensimmäinen vihje tulevasta B:stä
-- 4:08,3 D–F palaa, päällä D5 ja C5, ja hiipuu -45:stä -58 dB:iin. *samat puhaltimet* · kolmas ja viimeinen kysymys ▶ **6:** hän on perillä ja kyykistyy ottamaan sen
+- 4:08,3 D–F palaa, päällä D5 ja C5, ja hiipuu -45:stä -58 dB:iin. *samat puhaltimet* · kolmas ja viimeinen kysymys ▶ **6:** hän nousee hitaasti seisomaan
 - 4:11,0 **Tyhjää noin sekunti, D4 kuuluu enää haamuna.** *ei kukaan* · kolmas aukko; D jää yhteiseksi säveleksi seuraavaan sointuun ▶ **6:** aivan hiljaista
 
 ## 4:12–5:34 Paimen 1
@@ -254,9 +254,9 @@ Räjähdys tyhjästä uuteen sävellajiin ja nopeampaan tahtiin. Riemu huipentuu
 
 *67 tapahtumaa, tässä 57. ▶ = tarinan hetki (kohtaus ja teko).*
 
-- 4:12,2 **B-pohja räjähtää tyhjästä: B–F–C–D, noin 33 dB alle puolessa sekunnissa, sitten heti hiipuen.** *matalat jouset ja muu orkesteri* · uusi sävellaji ja väri; kvintit ja lisätty C kuin säkkipillin pohja ▶ **7:** Samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä!
+- 4:12,2 **B-pohja räjähtää tyhjästä: B–F–C–D, noin 33 dB alle puolessa sekunnissa, sitten heti hiipuen.** *matalat jouset ja muu orkesteri* · uusi sävellaji ja väri; kvintit ja lisätty C kuin säkkipillin pohja ▶ **7:** Nyt hän tietää! Hän säntää rinnettä alas järvelle
 - 4:12,2 Tahti lyhenee noin 2,9 sekunnista 2,45:een: askel kevenee noin 15 prosenttia. *koko orkesteri* · pysyy paimenen loppuun asti, palaa hitaaksi 334,9
-- 4:14,0 **Paimensävelmä: D5–C–D–C–B, ensimmäinen D pisin, muut lyhyitä keinahduksia.** *klarinetti* · ensimmäinen kirkas soolo koko jaksossa ▶ **7:** klarinetti alkaa tanssia, ja hän juoksee rinnettä alas
+- 4:14,0 **Paimensävelmä: D5–C–D–C–B, ensimmäinen D pisin, muut lyhyitä keinahduksia.** *klarinetti* · ensimmäinen kirkas soolo koko jaksossa ▶ **7:** klarinetti alkaa tanssia, ja hänkin melkein tanssii
 - 4:15,1 Sävelmä putoaa B:ltä yli oktaavin syvälle As3:lle. *klarinetin matala rekisteri* · yllättävä tumma häntä vaalealle aiheelle, As tekee B:stä septimisoinnun
 - 4:15,5 D5 uudestaan ja sen perään painotettu pitkä C (huippu -36 dB). *klarinetti* · kaksi säveltä kuudesta: aihe pysähtyy kesken
 - 4:16,2 Matala nouseva juoksu B3–C–D–F kuin vauhdinotto. *klarinetti, matala rekisteri?* · vie takaisin seuraavaan D:hen 257,05 (?)
@@ -269,15 +269,15 @@ Räjähdys tyhjästä uuteen sävellajiin ja nopeampaan tahtiin. Riemu huipentuu
 - 4:28,1 Matala A3 (268,1) ja sitten laskeva murtosointu G4–E4–Cis4–A3, joka alkaa 268,5 ja uudestaan 269,8. *klarinetin matala rekisteri* · Cis hankaa G–D-pohjaa vasten; kierros noin 1,4 s eli ei osu tahtiin
 - 4:31,1 Vastaus: F–E, sitten kaksi A4:ää, G ja laskeva F–E–D. *klarinetti* · F duurisoinnun yllä kääntää värin takaisin haikeaksi
 - 4:33,0 Korkea D (D5 ja D6) jää pitkänä kellumaan ylös. *huilu tai viulut?* · yläurkupiste G-pohjalle, neljä sekuntia
-- 4:33,3 **A–A–G–F–E oktaavia ylempänä ja kirkkaampana, huippu -36 dB.** *kirkas puupuhallin?* · kaiku klarinetin vastauksesta 271,8 ▶ **7:** sama melodia kajahtaa ylempää, ja kuva aukeaa: koko järvi, ja pieni poika juoksee sen reunaa
-- 4:36,3 **Paimensävelmä D–C–D–C–B ja pudotus As:lle, sitten pelkkä häntä C–B–As uudestaan.** *klarinetti* · aihe palaa alkaen jo G-soinnun päällä, häntä kerrataan ▶ **7:** tanssi alkaa uudestaan, nyt aivan veden rajassa
+- 4:33,3 **A–A–G–F–E oktaavia ylempänä ja kirkkaampana, huippu -36 dB.** *kirkas puupuhallin?* · kaiku klarinetin vastauksesta 271,8 ▶ **7:** sama melodia kajahtaa ylempää, ja kuva aukeaa: matala hiekkasärkkä vie suoraan ulos sinne, mihin hän alussa pysähtyi joutsenten perässä
+- 4:36,3 **Paimensävelmä D–C–D–C–B ja pudotus As:lle, sitten pelkkä häntä C–B–As uudestaan.** *klarinetti* · aihe palaa alkaen jo G-soinnun päällä, häntä kerrataan ▶ **7:** tanssi alkaa uudestaan, ja hän juoksee sitä kohti aivan veden rajassa
 - 4:36,4 Pohja palaa G:ltä B:lle liukuen, ilman iskua. *matalat jouset* · yhdeksän sekunnin poikkeama ohi
 - 4:38,5 F5–G5 ponnahtavat ylös. *puupuhallin tai viulu?* · sama hyppy kuin 260,0, nyt heti hännän perään
 - 4:38,5 Solina palaa, B:n helmet noin 0,38 s:n välein. *jouset?* · tästä se jatkuu kudoksena riemuun asti
 - 4:39,2 Es5-trilli värisee lähes neljä sekuntia ja himmenee. *puupuhallin?* · yli kaksi kertaa pitempi kuin ensimmäinen ▶ **7:** melodia värisee pitkään, ja vesi välkkyy hänen jaloissaan
-- 4:43,1 Pyöreä kaksoisääni Es4–Ges4 astuu esiin, taso +5 dB. *käyrätorvet?* · es-molli, nyt melodiana ▶ **7:** Torvet soittavat saman tumman soinnun
+- 4:43,1 Pyöreä kaksoisääni Es4–Ges4 astuu esiin, taso +5 dB. *käyrätorvet?* · es-molli, nyt melodiana ▶ **7:** Torvet soittavat saman tumman soinnun, ja pilvi on jo iso
 - 4:44,0 Kaksoisääni laskee D–F:lle, mukana As: B-septimisointu. *käyrätorvet?* · tummin väri paimenessa (kirkkaus noin 850 Hz)
-- 4:45,4 **Syke terävöityy: tasaisia lyöntejä noin 0,19 s:n välein, joka lyönti 4–5 dB:n huippuna.** *jouset* · solina muuttuu taustasta moottoriksi ▶ **7:** matalaa hiekkasärkkää pitkin ulos järvelle, vettä nilkoissa, niin että pisarat lentävät
+- 4:45,4 **Syke terävöityy: tasaisia lyöntejä noin 0,19 s:n välein, joka lyönti 4–5 dB:n huippuna.** *jouset* · solina muuttuu taustasta moottoriksi ▶ **7:** hän juoksee särkkää pitkin, vettä nilkoissa, niin että pisarat lentävät
 - 4:45,4 Lopuksi yksi Es4 jää pitkänä ja sammuu solinaan. *käyrätorvi?* · kolmen askeleen huokaus Ges/Es–F/D–Es
 - 4:45,4 Korkeita yksittäisiä pisteitä syttyy sykkeen päälle: G5, C6 (286,05) ja B5. *huilu?* · kuin linnun näykkäisyjä
 - 4:47,5 As5 laskee G5:lle, joka jää pitkäksi yli sykkeen. *korkea puupuhallin?* · pisteet yhdistyvät linjaksi
@@ -286,18 +286,18 @@ Räjähdys tyhjästä uuteen sävellajiin ja nopeampaan tahtiin. Riemu huipentuu
 - 4:54,6 **Korkea riemusävelmä lähtee F6:sta ja putoilee Es–C–B–G–F.** *korkeat puupuhaltimet?* · viisisävelinen kansanlaulumainen kulku, joka on uusi ▶ **7:** Uusi riemukas melodia ylhäältä alas
 - 4:54,6 Es-pohja poistuu, F ja As avaavat soinnun (B–D–F–As) koko leveydeltä. *koko orkesteri* · riemu alkaa; sointi levenee, voima ei vielä kasva
 - 4:56,3 Sama lasku uudestaan: Es–F–C–B–B–G. *korkeat puupuhaltimet?* · varioitu toisto, sointi hetkeksi ohuempi (-40 dB)
-- 4:57,5 **F6 huudahtaa kolmasti, välissä Es, taso ylös noin -31 dB:iin.** *korkeat puupuhaltimet, muutakin mukana* · laskun sijaan jäädään hakkaamaan huippua ▶ **7:** hän hyppää, ja
+- 4:57,5 **F6 huudahtaa kolmasti, välissä Es, taso ylös noin -31 dB:iin.** *korkeat puupuhaltimet, muutakin mukana* · laskun sijaan jäädään hakkaamaan huippua ▶ **7:** hän näkee sen! Kirkkaan veden läpi, järven pohjassa, on puukko
 - 4:58,1 F6:n kolmas huudahdus, voima huipussaan 298,2 (noin -30 dB): toinen kolmesta kasvavasta aallosta (297,8, 298,2 ja 299,1). *korkeat puupuhaltimet*
-- 4:59,0 **Paimenen huippu: F6 (299,1, -28 dB), pudotus C6:lle ja 300,0 uusi pitkä F6.** *koko orkesteri, puupuhaltimet päällä* · koko keskivaiheen kovin ja kirkkain kohta ▶ **7:** uudestaan, korkeammalle kuin kertaakaan
-- 5:00,0 **Toinen pitkä F6 huipun perään, melkein yhtä kova kuin ensimmäinen (noin -29 dB). Sen jälkeen riemu alkaa sulaa.** *korkeat puupuhaltimet, koko orkesteri alla* ▶ **7:** puukko on ilmassa hänen vieressään
+- 4:59,0 **Paimenen huippu: F6 (299,1, -28 dB), pudotus C6:lle ja 300,0 uusi pitkä F6.** *koko orkesteri, puupuhaltimet päällä* · koko keskivaiheen kovin ja kirkkain kohta ▶ **7:** hän hyppää särkän reunalta suoraan veteen, vaatteet päällä
+- 5:00,0 **Toinen pitkä F6 huipun perään, melkein yhtä kova kuin ensimmäinen (noin -29 dB). Sen jälkeen riemu alkaa sulaa.** *korkeat puupuhaltimet, koko orkesteri alla* ▶ **7:** vesi räiskyy korkealle
 - 5:00,5 Riemu sulaa: noin 12 dB pois kahdessa sekunnissa, syke jää alle. *koko orkesteri* · ei katkosta vaan pakkasen haihtuminen
-- 5:03,7 Basso hiipuu alta juuri, kun sävelmä alkaa, ja on kokonaan poissa noin puoli sekuntia (304,1–304,6): soi vain keski- ja ylärekisteri. *matalat jouset pois* · melodia jää hetkeksi ilmaan ▶ **7:** Basso häviää melodian alta
+- 5:03,7 Basso hiipuu alta juuri, kun sävelmä alkaa, ja on kokonaan poissa noin puoli sekuntia (304,1–304,6): soi vain keski- ja ylärekisteri. *matalat jouset pois* · melodia jää hetkeksi ilmaan ▶ **7:** Basso häviää melodian alta, ja pohja häviää hänen jalkojensa alta
 - 5:03,8 **Paimensävelmä D–C–D–C–B–As pohjattomana, kahdessa oktaavissa.** *puupuhaltimia ja viuluja?* · aihe palaa riemun jälkeen; nyt As on oktaavia ylempänä, ei syvällä
-- 5:04,6 B–F-pohja laskeutuu takaisin alle ja paisuu -35 dB:iin. *matalat jouset* · osuu juuri sävelmän viimeiselle äänelle ▶ **7:** basso palaa
+- 5:04,6 B–F-pohja laskeutuu takaisin alle ja paisuu -35 dB:iin. *matalat jouset* · osuu juuri sävelmän viimeiselle äänelle ▶ **7:** basso palaa, ja varpaat löytävät hiekan
 - 5:05,4 D–C pitkinä ja hyppy G5:lle. *puupuhallin* · lyhennetty 255,5:n ja 260,0:n yhdistelmä
 - 5:08,4 Es-mollivarjo käy pohjan päällä kahdesti (308,4 ja 310,8), välissä B kirkastuu. *jouset ja puhaltimia* · sama vuorottelu kuin 263 ja 265, idylli jää epävarmaksi
-- 5:12,4 Solina vaimenee ja lakkaa, helmien tilalle jää liikkumaton sointu B–D–As. *jouset* · moottori sammuu ensi kerran sitten 278,5:n ▶ **7:** vesi on rinnassa, ja hän pysähtyy
-- 5:13,2 **Pitkä D6, sitten C6 ja nopea kiepahdus B–As.** *huilu* · paimensävelmä kutistuneena oktaavia ylempänä ▶ **7:** hän katsoo alas
+- 5:12,4 Solina vaimenee ja lakkaa, helmien tilalle jää liikkumaton sointu B–D–As. *jouset* · moottori sammuu ensi kerran sitten 278,5:n ▶ **7:** hän seisoo varpaillaan ja katsoo alas
+- 5:13,2 **Pitkä D6, sitten C6 ja nopea kiepahdus B–As.** *huilu* · paimensävelmä kutistuneena oktaavia ylempänä
 - 5:14,9 Pelkkä kiepahdus C–B–As uudestaan, As jää soimaan. *huilu* · aiheesta on jäljellä kolme säveltä
 - 5:15,8 **B nousee puoliaskelen H:lle ja alle tulee Dis–Fis: vieras, tumma sointu paisuu noin -36 dB:iin.** *keski- ja matala rekisteri, torvia?* · 63 sekuntia hallinnut B horjahtaa ensi kerran puolisävelen ▶ **7:** Vieras, tumma sointu, ja pilven varjo tulee järven yli
 - 5:17,0 Tumma värisevä sumu kulkee matalan ja keskirekisterin läpi, H painuu takaisin B:lle ja kaikki hiipuu -45 dB:iin. *jousten tremolo?* · kuin pilvi; alla ei enää bassoa
@@ -355,26 +355,26 @@ Koko orkesteri lyö. Fis lukittuu pohjaksi 50 sekunniksi, ja iskut kovenevat por
 - 6:03,0 **Yllätys: korkea F6 ja B4–B5 leikkaavat Fis-pohjaa vasten, räikein sointu tähän asti.** *korkeat puupuhaltimet tai trumpetti?* · ei viisikkoa tässä tahdissa, melodia ottaa paikan ▶ **8:** räikein sointu tähän asti: hän katsoo alas, ja joka puolella on pelkkää sameaa vettä
 - 6:03,0 **Välilaulu laskee pitkin äänin: B4, Gis4 (363,9) ja E4 (364,7).** *ylä- ja keskiäänet* · laskevan vastauksen sukua, B-alulla
 - 6:05,6 Juoksu pyyhkäisee Fis3:sta ylös H4:n tuntumaan, melodia seisoo Fis4:llä. *matalat ja keskijouset?* · ensimmäinen kolmesta peräkkäisestä noususta
-- 6:05,8 **Yläääni kiipeää askelin Cis6, D6 (366,9), Dis6 (367,7), E6 (368,0).** *korkea rekisteri* · kääntää edellisten tahtien laskun nousuksi ▶ **8:** Musiikki kiipeää kolme kertaa, ja hän yrittää silti
+- 6:05,8 **Yläääni kiipeää askelin Cis6, D6 (366,9), Dis6 (367,7), E6 (368,0).** *korkea rekisteri* · kääntää edellisten tahtien laskun nousuksi ▶ **8:** Musiikki kiipeää kolme kertaa, eikä hän lähde
 - 6:06,7 Kaksi uutta nousevaa pyyhkäisyä (366,7 ja 367,4) kasaa kudosta. *keskiäänet* · 365,8:n juoksu tihentyneenä
 - 6:08,4 **Nousu räjähtää: Fis5, A4 ja D4 yhdessä, noin -18,7 dB.** *koko orkesteri, patarumpu* · kuuden iskutahdin ketjun alku ▶ **8:** se lyö, mutta hän pysyy pystyssä
 - 6:09,3 Gis ja A hankaavat vierekkäin D:tä vasten, ja voima valuu 8 dB alas ennen seuraavaa iskua. *keskirekisteri* · hankaus ei purkaudu
 - 6:11,0 **Sama iso sointu uudestaan jyrkemmin alukkein, -20 dB.** *koko orkesteri* · 368,4 toistuu ▶ **8:** seuraava, ja hän horjahtaa
 - 6:13,6 Harmonia siirtyy: H on nyt sekä ylhäällä että bassossa Fis:n päällä, sointu kirkastuu. *koko orkesteri* · yläsävel nousee edellisestä tahdista ▶ **8:** hän joutuu perääntymään
-- 6:16,2 A4, E4 ja E6 vaihtavat värin Fis-molliseptimiksi, huippu -18 dB. *koko orkesteri* · kolmas eri sointu saman basson päällä ▶ **8:** pää käy veden alla
+- 6:16,2 A4, E4 ja E6 vaihtavat värin Fis-molliseptimiksi, huippu -18 dB. *koko orkesteri* · kolmas eri sointu saman basson päällä ▶ **8:** hän on taas siinä, mistä lähti
 - 6:17,8 Äkillinen ohennus: A laskee Gis4:lle ja voima putoaa -28 dB:iin. *kudos* · syvin notko juuri ennen kovinta sysäystä
-- 6:18,9 **Jättimäinen sysäys: Cis5 ja Gis4 leveänä, voima hyppää 12 dB noin -15,5 dB:iin.** *koko orkesteri* · vaihe siirtyy uudelle voimatasolle ▶ **8:** kaikkein isoin isku tähän asti, ja aalto peittää hänet kokonaan
+- 6:18,9 **Jättimäinen sysäys: Cis5 ja Gis4 leveänä, voima hyppää 12 dB noin -15,5 dB:iin.** *koko orkesteri* · vaihe siirtyy uudelle voimatasolle ▶ **8:** kaikkein isoin isku tähän asti, ja aalto kaataa hänet
 - 6:20,0 E5 jää kirkkaana soimaan Cis5:n päälle lyöntien yli ja haipuu. *korkea rekisteri*
 - 6:21,5 Keskellä laulaa Gis4, joka nousee B4:lle (382,3) ja pysyy siinä. *trumpetti tai torvi?* · vastaliike muiden äänten laskulle
 - 6:23,4 F5 pistää B4:n ja Cis:n päälle, sointu kiristyy ja voima hiipuu -26 dB:iin. *korkea rekisteri* · B–F-hankaus kuten 363,0
-- 6:24,2 **Vaskien huokaus: pitkä E4 (E5) valahtaa puolisävelen Dis4:lle (385,1).** *trumpetti ja pasuuna* · tahti ilman viisikkoa, välilaulu ▶ **8:** Vasket huokaavat
+- 6:24,2 **Vaskien huokaus: pitkä E4 (E5) valahtaa puolisävelen Dis4:lle (385,1).** *trumpetti ja pasuuna* · tahti ilman viisikkoa, välilaulu ▶ **8:** Vasket huokaavat, ja hän nousee jaloilleen särkällä
 - 6:24,4 Yläreunassa Fis6 ja G6 värisevät leveänä nauhana kolmen tahdin läpi. *huilut, piccolo tai viulut?* · loppuu kerralla, kun laulu alkaa 395,1
 - 6:25,9 Huokaus jää H4:n ja Fis4:n varaan, A3 säilyy septiminä alla. *ylä-äänet* · odottaa purkausta, joka tulee vain osittain
 - 6:26,8 **Isku Cis5–E4–A3, jonka jälkeen viisi lyöntiä sulautuu tasaiseen -17 dB:n seinään.** *koko orkesteri* · kolmen ketjun alku ▶ **8:** 
 - 6:28,8 Seinä sortuu vajaassa sekunnissa -27 dB:iin, E5 ja A5 jäävät viimeisiksi. *kudos*
 - 6:29,6 **Fis4–Fis5 iskee oktaaveina, alla lyhyt tömähdys H1:n tuntumassa, -15 dB.** *koko orkesteri, matala isku* · sävel nousee Cis:stä Fis:ään ▶ **8:** ja
 - 6:30,8 Lyönneistä paljastuu Dis5: iskujen seassa soi hetken puhdas H-duuri. *ylä-äänet* · muistuma 344:n ja 355:n H-duurista
-- 6:32,3 Sama isku: Fis ja Cis5 avokvinttinä, terssi puuttuu. *koko orkesteri* · 389,6 toistuu ▶ **8:** nyt hän lyö takaisin
+- 6:32,3 Sama isku: Fis ja Cis5 avokvinttinä, terssi puuttuu. *koko orkesteri* · 389,6 toistuu ▶ **8:** hän suuttuu ja potkaisee järveä kolme kertaa niin lujaa kuin pystyy, ja vesi lentää
 - 6:33,3 Dis5 täyttää soinnun taas H-duuriksi, sitten kaikki vaimenee -26 dB:iin. *ylä-äänet* · 390,8 toistuu
 - 6:35,1 **Yllätys: iskujen sijaan leveä laulu neljällä pitkällä äänellä, A4, Gis4 (396,0), E4 (396,8), Fis4 (397,8).** *trumpetti tai torvet?* · laskeva vastaus täydellä voimalla, lopussa nousu takaisin ▶ **8:** koko orkesteri laulaa neljä pitkää säveltä
 - 6:37,8 Laulun päätösääni Fis lepää H-duurisoinnulla, H liittyy bassoon. *koko kudos* · lyhyt purkaus ennen viimeistä paria
@@ -403,7 +403,7 @@ Koko orkesteri lyö. Fis lukittuu pohjaksi 50 sekunniksi, ja iskut kovenevat por
 - 7:12,3 Hiljainen D5 syttyy soinnun sisään ja johtaa C5:lle. *ohut yläääni* · valmistaa F-duurin paluuta
 - 7:13,4 **Osuuden hiljaisin kohta, -54 dB: H3 lakkaa ja melkein mitään ei soi.** *kaikki* · noin 40 dB iskujen huipun alapuolella
 - 7:13,8 F-duuri palaa: C5 esiin ensin, sitten A4 ja F5 (434,6). *jouset?* · 423,3 hiljempana ja toisessa järjestyksessä ▶ **8:** duuri palaa, ja hän nousee
-- 7:16,9 **H palaa kahdessa oktaavissa ja yläääni nousee Fis5:lle, vaikka F4 soi alla: jäytävä F–Fis-riitasointu.** *puhaltimet tai jouset?* · 427,0 varioituna, nyt ylöspäin ▶ **8:** sointu happanee, ja hän jää vielä seisomaan
+- 7:16,9 **H palaa kahdessa oktaavissa ja yläääni nousee Fis5:lle, vaikka F4 soi alla: jäytävä F–Fis-riitasointu.** *puhaltimet tai jouset?* · 427,0 varioituna, nyt ylöspäin ▶ **8:** sointu happanee, ja hän jää seisomaan
 
 ## 7:20–8:11 Loitsu 3
 Kysymys ja vastaus, alla levoton vesi. Huippusävel nousee joka lauseessa: E, Fis, Gis.
@@ -417,10 +417,10 @@ Kysymys ja vastaus, alla levoton vesi. Huippusävel nousee joka lauseessa: E, Fi
 
 *36 tapahtumaa, tässä 35. ▶ = tarinan hetki (kohtaus ja teko).*
 
-- 7:20,1 **Riitasointu katkeaa ja sen tilalle syttyy rakeinen värinä E3:n ja Gis3:n välille.** *altot tai sellot, tremolo?* · loitsu 3 alkaa, Gis3 pysyy 490:een asti ▶ **9:** Hän lähtee märkänä valoa kohti
+- 7:20,1 **Riitasointu katkeaa ja sen tilalle syttyy rakeinen värinä E3:n ja Gis3:n välille.** *altot tai sellot, tremolo?* · loitsu 3 alkaa, Gis3 pysyy 490:een asti ▶ **9:** Hän lähtee kuitenkin valoa kohti, märkänä ja kylmissään
 - 7:20,2 **Loitsun lause vahvoin yläsävelin: lyhyt D, pitkä sykkivä E (440,7), D (442,2), C (442,85), päätös A:lle.** *englannintorvi tai altto?* · palaa lähes samana 445,9
 - 7:23,1 **Toinen ääni vastaa: A4, toistuva H4 (443,6–445,0) ja paluu A4:lle, D ja E soivat kvintteinä alla.** *trumpetti ja klarinetti?* · alempi, kolme ylempää, paluu alas; vastaa 440,2:een
-- 7:24,1 **Kirkas liikkumaton Fis5 huutaa vastauksen päälle, voima +5 dB.** *trumpetti?* · palaa 449,7 ja 455,3 ▶ **9:** hän huutaa, niin kuin metsässä
+- 7:24,1 **Kirkas liikkumaton Fis5 huutaa vastauksen päälle, voima +5 dB.** *trumpetti?* · palaa 449,7 ja 455,3 ▶ **9:** hän huutaa
 - 7:25,4 Huuto ryöppyää nopeana kuviona C5:n tienoilta alas C4:lle. *huudon soitin tai viulut?* · kuten 451,1 ja 456,7
 - 7:25,8 **Pohjalle alkaa levoton juoksutus D2:n ja H2:n välillä, aallot noin puolen sekunnin välein.** *sellot ja bassot* · sakeuttaa kaiken loitsun loppuun asti ▶ **9:** hän alkaa juosta
 - 7:25,9 Lause toisen kerran: pitkä E (446,4), D (447,8), C (448,5) ja A. *englannintorvi tai altto?* · 440,2 uudestaan, nyt basson yllä
@@ -496,7 +496,7 @@ Laulu hyökynä. Iskut katkaisevat sen, vasket vaihtavat soinnun, ja 8:44 koko o
 ## 8:47–10:14 Paimen 2
 Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe matalampana ja tummempana. 9:44 torvikutsu, jonka toinen kerta on väärässä sävellajissa. Seitsemän sekunnin trilli jää ilman pohjaa.
 
-*76 tapahtumaa, tässä 61. ▶ = tarinan hetki (kohtaus ja teko).*
+*76 tapahtumaa, tässä 62. ▶ = tarinan hetki (kohtaus ja teko).*
 
 - 8:48,1 **Paimen alkaa: vähän pitempi B4, perään lyhyitä H:n, B:n ja Cisin keinahduksia.** *klarinetti?* · paimensävelmä palaa matalampana ja tummempana ▶ **10:** Klarinetti alkaa
 - 8:49,7 Paimen aloittaa saman B4:n uudestaan, voimakkaammin (-37 dB). *klarinetti?* · kertaa 8:48,1:n, lause ei jatku vielä
@@ -505,18 +505,19 @@ Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe mata
 - 8:52,9 Yksi ääni pysähtyy Fis5:lle puoleksitoista sekunniksi, ja muu keinuu sen alla. *puupuhallin tai viulu?* · ensimmäinen levähdys paimenen lauseissa
 - 8:54,5 Uusi yritys: C5 ja Cis6 yhtä aikaa, nykäisy ylös 5 dB:n kuopasta, sitten E5–Dis5–Cis5 alas. *kaksi puupuhallinta?* · lause lyhenee, vuorottelu tihenee (?)
 - 8:56,0 **Korkein ääni kiepahtaa Fis6–E6–Fis6–E6 ja laskeutuu Dis6:lle: paimen on noussut oktaaveja ylös.** *klarinetti ja muita puupuhaltimia* · kolmas ja korkein porras saman aiheen nousussa ▶ **10:** klarinetti nousee korkeimmalle, ja hän on jo polun suulla
-- 8:57,8 Paimen vaikenee, ja sointu vaihtuu kerralla: Fis-basson päällä H ja D, h-molli. *jouset?* · dominantti yrittää purkautua, mutta basso ei liiku ▶ **10:** melodia vaikenee, sointu tummuu, ja ikkuna sammuu
+- 8:57,8 Paimen vaikenee, ja sointu vaihtuu kerralla: Fis-basson päällä H ja D, h-molli. *jouset?* · dominantti yrittää purkautua, mutta basso ei liiku ▶ **10:** melodia vaikenee, sointu tummuu, ja hän pysähtyy
+- 9:00,4 H–D kolahtaa toisen kerran, vain vähäksi aikaa. *keskirekisteri* · toistaa 8:57,8:n heikompana ▶ **10:** ikkuna sammuu
 - 9:01,2 Pelkkää taustaa ilman melodiaa: B4 ja H4 vuorottelevat, E4 jää yksin soimaan. *keskiäänet* · tyhjä hetki ennen soinnunvaihtoa ▶ **10:** hän kääntyy ja lähtee toisia jälkiä pitkin mökille päin
-- 9:02,8 **Basso liukuu Fis2:lta Dis2:lle, ja sointi muuttuu Es–G–B–Des-soinnuksi.** *matalat jouset, basso* · 28 sekunnin Fis-pohja irtoaa, pieni terssi alas ▶ **10:** Basso siirtyy, ja mökin pihalla syttyy lamppu hänen askeleestaan, ensin himmeänä
+- 9:02,8 **Basso liukuu Fis2:lta Dis2:lle, ja sointi muuttuu Es–G–B–Des-soinnuksi.** *matalat jouset, basso* · 28 sekunnin Fis-pohja irtoaa, pieni terssi alas ▶ **10:** Basso siirtyy
 - 9:02,8 Väri kirkastuu hiljaa: ylös syttyy D6 ja B5, vaikka voima pysyy -43 dB:ssä. *jouset, kone kuulee myös basson* · sama tausta toisessa valossa
-- 9:06,9 Melodia herää: D6 ja B5, pieni pudotus A5:lle, voima +5 dB. *klarinetti?* · päättää neljän sekunnin melodiattoman kohdan ▶ **10:** klarinetti herää, ja hän astuu valoon ja katsoo ikkunasta toiseen
+- 9:06,9 Melodia herää: D6 ja B5, pieni pudotus A5:lle, voima +5 dB. *klarinetti?* · päättää neljän sekunnin melodiattoman kohdan ▶ **10:** klarinetti herää, ja hän kulkee pihan läpi
 - 9:07,6 Kiepit kipuavat B5:stä Cis6:n ja D6:n kautta F6:lle. *puupuhaltimia* · vastaa 8:55,9:n korkeaa huippua Es-soinnussa
 - 9:08,8 Alempi ääni laulaa B4–Cis5–C5 ja nousee B5:n kanssa oktaaviksi. *klarinetti?* · paimen ottaa vuoron alempaa (?)
 - 9:10,0 Kirkas F5 seisoo puoli sekuntia: soinnun nooni, ei purkaudu heti. *puupuhallin, vaski?* · kieputuksen pysäyttävä sävel
 - 9:10,5 Nopea kiepahdus alas: Dis5–Cis5–C5–Cis5. *sama puupuhallin* · purkaa edellisen pitkän F:n
-- 9:11,7 **Yksinäinen puhdas Cis6 kaukana muiden yläpuolella.** *huilu?* · kutsu, johon ei vielä vastata ▶ **10:** yksi korkea ääni aivan yksin, ja hän odottaa
-- 9:12,5 Basso nousee takaisin Fis2:lle, ja Fis–B–Cis–E palaa; B4 pitää yhteyden sointujen välillä. *matalat jouset* · Es-retki oli kymmenen sekuntia, nyt kotona ▶ **10:** lamppu sammuu itsestään
-- 9:14,9 **Paimen palaa ylempää: B5 ja sen päällä Cis6, terävä aluke.** *klarinetti* · 8:48,1:n aihe oktaavia ylempänä ▶ **10:** klarinetti alkaa ylempää, ja pimeässä näkyy rannassa punainen piste
+- 9:11,7 **Yksinäinen puhdas Cis6 kaukana muiden yläpuolella.** *huilu?* · kutsu, johon ei vielä vastata ▶ **10:** yksi korkea ääni aivan yksin, ja rannassa näkyy punainen piste
+- 9:12,5 Basso nousee takaisin Fis2:lle, ja Fis–B–Cis–E palaa; B4 pitää yhteyden sointujen välillä. *matalat jouset* · Es-retki oli kymmenen sekuntia, nyt kotona
+- 9:14,9 **Paimen palaa ylempää: B5 ja sen päällä Cis6, terävä aluke.** *klarinetti* · 8:48,1:n aihe oktaavia ylempänä ▶ **10:** klarinetti alkaa ylempää, ja hän lähtee sitä kohti, koska hän palelee
 - 9:15,5 Häntä putoaa Gis5–Fis5–E5. *puupuhallin* · paimenen lause taittuu alas
 - 9:16,5 Sama häntä Gis5–Fis5–E5 uudestaan, hiljempaa. *puupuhallin* · kaiku edellisestä
 - 9:17,3 Samalla alarekisteri täyttyy sameaksi, D3 ja H2 kohisevat, ja basso alkaa vajota Fisiltä. *matalat jouset* · kevyt pohja vaihtuu sakeaksi
@@ -527,7 +528,7 @@ Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe mata
 - 9:20,0 Pohjana sumea matto Fis2–H2–Cis3, jossa yksittäiset äänet eivät enää erotu. *matalat jouset, tremolo tai nopea kuvio?* · sakeampi kuin ensimmäinen paimenjakso
 - 9:22,3 Pehmeä Fis4 paisuu hämärästä ja vetäytyy: +9 dB ja takaisin. *torvi tai alttoääni?* · uuden, hitaan sisämelodian ensimmäinen sävel
 - 9:24,4 Lyhyt Gis4 ja siitä pitkä Fis4, joka kantaa lähes kaksi sekuntia. *torvi tai alttoääni?* · 9:22,3:n sävel saa etusävelen
-- 9:28,6 Sisämelodia nousee hitaasti Dis4–E4–Fis4 ja jää Fisille. *viulut tai altot* · kokoaa aiemmat irtosävelet yhdeksi lauseeksi ▶ **10:** hän istuu lämmittelemään
+- 9:28,6 Sisämelodia nousee hitaasti Dis4–E4–Fis4 ja jää Fisille. *viulut tai altot* · kokoaa aiemmat irtosävelet yhdeksi lauseeksi ▶ **10:** hän istuu lämmittelemään märissä vaatteissaan
 - 9:31,7 Basso siirtyy selvästi Cis2:lle runsaaksi sekunniksi. *kontrabassot* · dominantin dominantti käväisee
 - 9:34,1 **Kirkas Gis5 napsahtaa, ja sen alle aukeaa H3–E4–Gis4: E-duuri H-pohjalla.** *puupuhaltimet ja jouset?* · ensimmäinen kunnon valonvaihdos yli 15 sekuntiin ▶ **10:** sointu kirkastuu, ja vallin päässä, ruovikon reunassa, näkyy jotain vaaleaa: joutsenperhe nukkuu siellä, sama kuin alussa
 - 9:34,8 Hyppelevä linja: Cis6–H5–Fis5–Gis5–Cis5–E5, irtonaisia pisteitä. *huilu tai klarinetti?* · uusi, kulmikas aihe paimenen kierteiden sijaan
@@ -537,12 +538,12 @@ Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe mata
 - 9:42,6 **Gis4 nousee esiin kudoksen sisältä; varsinainen paisutus on nopea, 583,6–584,4 noin -43 dB:stä -31 dB:iin.** *viulu ensin, sitten torvi?* · kutsun pitkä alkuääni, ei iskua vaan paisutus
 - 9:44,7 **Kutsu putoaa kvartin Gis4–Dis4, ja samalla viisi nopeaa lyöntiä sykkii.** *käyrätorvi* · kehdon viisikko tunkeutuu luontoon ▶ **10:** Torvi kutsuu, ja tuulenhenki nostaa hiilloksesta pienen liekin
 - 9:45,8 Dis4 taittuu Cis4:lle, ja ääni häviää. *käyrätorvi* · kutsun häntä, puuttuu alkuosan viisikoista
-- 9:46,3 **Kutsu toistuu puolisävelaskelta alempaa G4:ltä, ja alla soi yllättäen C-duuri C–E–G.** *käyrätorvi, matalat puhaltimet?* · vieras sävellaji Fis-pohjan päällä ▶ **10:** sama kutsu vieraassa sävellajissa: se on vain kivi
+- 9:46,3 **Kutsu toistuu puolisävelaskelta alempaa G4:ltä, ja alla soi yllättäen C-duuri C–E–G.** *käyrätorvi, matalat puhaltimet?* · vieras sävellaji Fis-pohjan päällä ▶ **10:** sama kutsu vieraassa sävellajissa, ja hän nostaa päänsä
 - 9:47,1 **Pudotus G4–D4, bassossa G2: sointu avautuu G–D-kvintiksi, viisikko sykkii alla.** *käyrätorvi* · sama kvarttiputous kuin 9:44,7
 - 9:48,2 D4 vajoaa Cis4:lle, ja kaikki hupenee -45 dB:iin. *käyrätorvi* · molemmat kutsut päätyvät samaan Cisiin ▶ **10:** liekki sammuu, ja vesi on taas musta
 - 9:49,6 **Korkea E6 syttyy ja pysyy neljä sekuntia liikkumatta, E5 kaksintaa.** *huilu tai viulut?* · kattosävel, joka ei välitä alla olevista soinnuista ▶ **10:** yksi korkea ääni seisoo paikallaan, ja hän tuijottaa vettä liikkumatta
 - 9:51,1 Sisä-ääni nousee E4–Fis4 ja lepää; basso käväisee Cis2:lla. *alttoääni, bassot* · palauttaa 562–571:n Fis-melodian
-- 9:53,7 E6 katkeaa, ja kutsun vastaus tulee H3:lla ja Cisillä, pehmeänä. *puhaltimia?* · vastaa 9:43,9:n kutsuun kaukaa ▶ **10:** hän katsoo särkälle päin, sinne, minne puukko putosi
+- 9:53,7 E6 katkeaa, ja kutsun vastaus tulee H3:lla ja Cisillä, pehmeänä. *puhaltimia?* · vastaa 9:43,9:n kutsuun kaukaa ▶ **10:** hän katsoo särkälle päin, sinne, missä puukko on
 - 9:54,5 Viisi hentoa lyöntiä, ja Fis4 jää soimaan; voima valuu 6 dB. *puhaltimia?* · kutsun kaiku, vain varjo
 - 9:56,2 Kaiku toisen kerran: Cis4 vaihtuu Fis4:ksi, viisi lyöntiä alkaa 9:57,0 ja melkein katoaa. *torvi?* · hiljaisin koko kutsujen sarjasta
 - 9:58,1 E4 yksin ja -48 dB: luonto lähes sammuu. *torvi?* · solina päättyy tähän
@@ -586,7 +587,7 @@ Minuutin nousu kolmella portaalla: Fis, G, A. 11:13 se katkaistaan kesken lausee
 - 10:36,0 E4–Fis4, lyhyt A4 ja pitkä E4: häntä tummemmalla värillä. *torvi?* · vaskiväri palaa vastaukseen
 - 10:39,8 **Fis4–G4–G4–G4–E4 oktaavin täyteisenä, D5 kirkkaana.** *jouset ja puhaltimia?* · vahvistaa 634:n, 10 dB kovempi ▶ **11:** isompi kasa
 - 10:42,1 Fis4–A4 ja pitkä E4–H4; huuto Fis5 alkaa 10:43,5, ja sisällä E vaihtuu D:ksi. *jouset* · huuto 5, voima ei enää putoa niin alas ▶ **11:** emo herää valoon ja vie muut syvemmälle ruokojen sisään
-- 10:45,3 **Toistosävel nousee taas: G4–A4–A4–A4, A3 oktaavina alla.** *jouset* · kolmas porras Fis–G–A ▶ **11:** Sävelmä nousee taas portaan ylemmäs, ja nyt hän ei enää katso veteen
+- 10:45,3 **Toistosävel nousee taas: G4–A4–A4–A4, A3 oktaavina alla.** *jouset* · kolmas porras Fis–G–A ▶ **11:** Sävelmä nousee taas portaan ylemmäs, ja hän suuttuu
 - 10:47,2 Fis4, D5–G ja lyhyt A4, sitten terävä isku E4–H4:lle 10:48,1. *jouset, matalia?* · häntä saa ensi kerran aksentin
 - 10:49,1 Fis5-huuto Fis7:ään asti kirkkaana, alla D4. *viulut tai puupuhallin?* · huuto 6, sarjan viimeinen tällä korkeudella
 - 10:50,9 **G4–A4–A4–A4–Fis4, joka A oma 7 dB:n aaltonsa.** *jouset ja puhaltimia?* · sama porras kuin 645, raskaampi ▶ **11:** uudestaan, kovempaa
@@ -613,16 +614,16 @@ Minuutin nousu kolmella portaalla: Fis, G, A. 11:13 se katkaistaan kesken lausee
 - 11:20,0 Matala H (H2, ilman alinta oktaavia) kantaa koko orkesterin sointia liikkumatta. *matalat vasket ja jouset ?* · lähtöpiste basson pitkälle laskulle, joka päättyy samaan H:hon 11:42,9
 - 11:20,4 **Kirkas trilli leimahtaa ylimmäksi Fis6–G6:n korkeudelle ja sama väreily soi oktaavia alempana.** *korkeat puupuhaltimet ?* · ensimmäinen neljästä uhkaavasta trillistä, korkein ▶ **11:** hän jättää puukon ja juoksee
 - 11:21,0 Trillin alla A4 hallitsee keskiääntä leveänä ja itsepäisenä. *jouset ?* · loitsun jatkoa katkoksen jälkeen (?)
-- 11:22,4 **Basso putoaa H:sta G:hen, ja sointu tummuu kerralla, vaikka H jää soimaan sen päälle.** *matalat vasket ja bassot ?* · laskun ensimmäinen askel ▶ **11:** basso putoaa, särkän reuna sortuu hänen jäljiltään, ja hiekka vyöryy puukon päälle
+- 11:22,4 **Basso putoaa H:sta G:hen, ja sointu tummuu kerralla, vaikka H jää soimaan sen päälle.** *matalat vasket ja bassot ?* · laskun ensimmäinen askel ▶ **11:** Basso putoaa portaan, ja tuli ottaa uuden kaistaleen
 - 11:22,5 Trilli lakkaa ja tilalle jää suora, pitkä H5. *korkeat puupuhaltimet ?* · suora ääni kahden trillin välissä
 - 11:23,2 D5 välähtää esiin, ja voima käy hetkeksi noin -17,5 dB:ssä kuopan (-23 dB) jälkeen. *keskirekisteri, ?*
-- 11:23,7 **Trilli syttyy uudestaan, nyt H5–Cis6.** *korkeat puupuhaltimet ?* · palaa matalammalla kuin 11:20,4 ▶ **11:** Korkea väreily: kipinät lentävät uusiin korsiin
-- 11:25,6 **Basso laskee G:stä E:hen, ja E soi oktaavina (E2 ja E3).** *matalat vasket ja bassot ?* · laskun toinen askel, taas noin 3 s edellisestä ▶ **11:** basso laskee portaan, ja tuli ottaa uuden kaistaleen
+- 11:23,7 **Trilli syttyy uudestaan, nyt H5–Cis6.** *korkeat puupuhaltimet ?* · palaa matalammalla kuin 11:20,4 ▶ **11:** korkea väreily: kipinät lentävät uusiin korsiin
+- 11:25,6 **Basso laskee G:stä E:hen, ja E soi oktaavina (E2 ja E3).** *matalat vasket ja bassot ?* · laskun toinen askel, taas noin 3 s edellisestä ▶ **11:** seuraava porras ja seuraava kaistale
 - 11:25,7 Ylin ääni nousee D6:een ja pysyy siinä: ylälinja on kiivennyt H–Cis–D juuri, kun basso laskee. *korkeat puupuhaltimet ?* · vastaliike bassoa vasten
 - 11:26,1 Sointi vajoaa -24 dB:iin ja ponnahtaa heti takaisin -18 dB:iin. *koko orkesteri* · sama hengitys kuin 11:22,9 ja 11:29,0, noin 3 s:n välein
 - 11:26,8 **Kolmas trilli alkaa D6:n tuntumasta ja vajoaa Cis6:een ja H5:een.** *korkeat puupuhaltimet ?* · varioitu: trilli ei enää nouse vaan painuu ▶ **11:** taas kipinät, ja
 - 11:27,0 Sisä-ääni tekee saman laskun: D4 pitkänä, sitten Cis4. *keskirekisteri, jouset tai torvet ?* · kaksintaa ylälinjan laskun kaksi oktaavia alempana (?)
-- 11:29,0 **Basso laskeutuu D:lle ja jää siihen yli kuudeksi sekunniksi.** *matalat vasket ja bassot ?* · laskun kolmas askel; tahti pitenee, aiemmat askeleet kestivät 3 s ▶ **11:** seuraava kaistale
+- 11:29,0 **Basso laskeutuu D:lle ja jää siihen yli kuudeksi sekunniksi.** *matalat vasket ja bassot ?* · laskun kolmas askel; tahti pitenee, aiemmat askeleet kestivät 3 s ▶ **11:** vielä yksi
 - 11:29,0 **Loitsu palaa kirkkaasti Fis4:llä, ja Fis5 kaksintaa sitä oktaavia ylempänä.** *trumpetti ? tai jouset* · loitsun junnaava sävel taas kuultavissa trillien pauhun jälkeen ▶ **11:** hän on perillä, ja savun keskellä näkyy valkoista
 - 11:30,0 **Viimeinen trilli H5–Cis6 iskee terävällä alukkeella.** *korkeat puupuhaltimet ?* · neljäs ja viimeinen; sen jälkeen ylärekisteri tyhjenee ▶ **11:** hän huitoo linnuille koko voimallaan, että ne lähtisivät
 - 11:30,7 Jakson viimeinen huippu, noin -17 dB, trillin sisällä; tästä alkaa pitkä hiipuminen. *koko orkesteri* · 12 sekunnissa voima putoaa yli 25 dB
@@ -749,10 +750,10 @@ Alku palaa samoilla sävelillä, mutta vastauksen paikalla keinuu vain basso. Pi
 - 13:41,9 Hiljaisuus 1,0 s, pohja -62 dB. *–* · pitempi kuin edellinen
 - 13:42,8 **LOPPUSOINTU 3 nousee jyrkemmin, -40 dB:iin 13:44,0, ja kestää vain kolme sekuntia.** *jouset* · viidestä voimakkain, puolet lyhyempi kuin kaksi ensimmäistä ▶ **14:** kolmas sointu
 - 13:45,9 Vain 0,4 s hiljaa: kaiku ei ehdi kadota. *–* · väli puolittuu, soinnut tulevat lähemmäs toisiaan
-- 13:46,2 **LOPPUSOINTU 4 nousee hitaammin, huippu vasta 827.7–13:48,2, ja loppuu jyrkästi.** *jouset, matalat vahvimmillaan ?* · sama sointu, painopiste siirtynyt loppuun ▶ **14:** Neljäs sointu, ja hän nousee hitaasti pystyyn
+- 13:46,2 **LOPPUSOINTU 4 nousee hitaammin, huippu vasta 827.7–13:48,2, ja loppuu jyrkästi.** *jouset, matalat vahvimmillaan ?* · sama sointu, painopiste siirtynyt loppuun ▶ **14:** Neljäs sointu, ja hän nousee hitaasti pystyyn, selkä meihin päin
 - 13:49,3 Hiljaisuus 1,0 s ennen viimeistä. *–*
-- 13:50,2 **LOPPUSOINTU 5: matala H1–H2 edellä, H4 vasta sen perässä, yksi kaari -40 dB:iin 13:51,8 ja alas.** *jouset* · viimeinen; syttyy alhaalta ylös ▶ **14:** Viimeinen sointu syttyy alhaalta ylös
-- 13:53,4 **Sointu sammuu ylhäältä alas, viimeisenä kuuluvat Fis3 ja H2.** *jouset* · ei aksenttia, ei iskua: osa vain lakkaa ▶ **14:** sointu sammuu, ja hän lähtee kävelemään metsään päin, kotiin
+- 13:50,2 **LOPPUSOINTU 5: matala H1–H2 edellä, H4 vasta sen perässä, yksi kaari -40 dB:iin 13:51,8 ja alas.** *jouset* · viimeinen; syttyy alhaalta ylös ▶ **14:** Viimeinen sointu syttyy alhaalta ylös: aurinko nousee, ja valo leviää järven yli kolmeen lintuun
+- 13:53,4 **Sointu sammuu ylhäältä alas, viimeisenä kuuluvat Fis3 ja H2.** *jouset* · ei aksenttia, ei iskua: osa vain lakkaa ▶ **14:** sointu sammuu
 - 13:54,8 Yli seitsemän sekuntia salia ja nauhakohinaa (-60 dB); matala G on tallenteen huminaa, ei musiikkia. *–* · osan pisin hiljaisuus
 
 ## Tarinan hetket ja musiikki
@@ -769,6 +770,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 0:26,4 viulut alkavat laulaa
 - 0:28,2 kontrabassot tulevat mukaan
 - 0:36,0 laulu hiljenee
+- 0:38,1 alun hankaava sointu palaa, ja näemme veden alle: puukko on liukunut liian isosta tupesta ja painuu järven pohjaan hänen viereensä
 - 0:40,1 hänen kasvonsa läheltä
 - 0:44,2 sama kolmen sävelen melodia, joka soi, kun pääskyt tulivat
 - 0:49,0 hän kahlaa rantaan
@@ -819,7 +821,8 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 2:28,8 siellä on enää tummaa metsää
 - 2:30,0 hän vain juoksee
 - 2:32,6 koko orkesteri
-- 2:37,7 laulu laskeutuu, ja kuva tulee lähelle: hänen vyöllään on vanha puukko
+- 2:35,5 alhaalla rannassa on mökki
+- 2:37,7 laulu laskeutuu, ja kuva tulee lähemmäs
 - 2:41,0 laulu himmenee, ja hän katsoo taakseen
 - 2:43,7 häntä alkaa naurattaa: hän pääsi karkuun! Edessä on pitkä kultainen heinärinne alas rantaan, ja
 - 2:46,4 hän lähtee juoksemaan sitä alas kädet levällään kuin lentokone
@@ -827,18 +830,17 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 2:49,0 kovin kohta
 - 2:52,9 molli vaihtuu duuriksi
 - 2:54,1 hän nousee istumaan
-- 2:56,0 orkesteri sammuu
+- 2:56,0 koko orkesteri sammuu kesken naurun
 
-**6. Tyhjä tuppi:** 
+**6. Väärästä paikasta:** 
 - 2:57,4 puhaltimet jäävät yksin
-- 2:59,8 sointu vaihtuu yhtäkkiä molliksi, ja nauru häviää
-- 3:05,9 hän nousee
-- 3:08,6 hän tähyää heinää aivan jalkojensa juuresta
-- 3:17,3 yksi sointu soi yksin: iso rinne, täynnä samanlaista heinää, yksi iso kivi ja pieni poika
+- 2:59,8 sointu vaihtuu yhtäkkiä molliksi
+- 3:05,9 alun kehtolaulu palaa kuiskauksena, ja näemme sen, mitä hän ei tiedä: järven pohjassa makaa puukko, samassa paikassa kuin alussa
+- 3:08,6 hän on ponnahtanut pystyyn ja kääntyy ympäri, ensin yhteen suuntaan ja sitten toiseen
+- 3:17,3 yksi sointu soi yksin, ja kuva hyppää kauas: valtava rinne, täynnä samanlaista heinää, ja siinä pieni poika
 - 3:19,3 tuuli lakkaa, ja heinäkin pysähtyy
 - 3:22,5 aivan hiljaista
 - 3:23,7 jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä
-- 3:27,2 hän pysähtyy: jokin vaalea heinässä! Se on vain kuiva oksa
 - 3:30,8 uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös
 - 3:36,1 kolmas: hän etsii jo sieltä, missä ei ole edes käynyt
 - 3:40,5 askeleet tihenevät, ja
@@ -847,31 +849,30 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 3:47,4 hän istuu kivelle, pää painuksissa
 - 3:53,9 sointu vaihtuu, ja varjo on hänen rinnallaan
 - 3:56,7 duurisointu, ja aurinko osuu enää hänen kasvoihinsa
-- 3:59,9 taas yksi sointu yksin, ja sama kuva rinteestä kuin 3:17
-- 4:04,6 aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa
-- 4:06,0 sointu uudestaan, heikommin, ja säde palaa himmeämpänä
-- 4:08,3 hän on perillä ja kyykistyy ottamaan sen
+- 3:59,9 taas yksi sointu yksin
+- 4:04,6 aivan hiljaista
+- 4:06,0 sointu uudestaan, heikommin
+- 4:08,3 hän nousee hitaasti seisomaan
 - 4:11,0 aivan hiljaista
 
-**7. Riemu:** 
-- 4:12,2 samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä!
-- 4:14,0 klarinetti alkaa tanssia, ja hän juoksee rinnettä alas
+**7. Järvelle:** 
+- 4:12,2 nyt hän tietää! Hän säntää rinnettä alas järvelle
+- 4:14,0 klarinetti alkaa tanssia, ja hänkin melkein tanssii
 - 4:20,6 melodia hypähtää ylös ja jää värisemään, ja alhaalla järvi välkkyy auringossa
 - 4:23,0 tumma sointu käväisee melodian alla
 - 4:27,6 hän tulee kuusten varjosta rannalle, täyteen ilta-aurinkoon
-- 4:33,3 sama melodia kajahtaa ylempää, ja kuva aukeaa: koko järvi, ja pieni poika juoksee sen reunaa
-- 4:36,3 tanssi alkaa uudestaan, nyt aivan veden rajassa
+- 4:33,3 sama melodia kajahtaa ylempää, ja kuva aukeaa: matala hiekkasärkkä vie suoraan ulos sinne, mihin hän alussa pysähtyi joutsenten perässä
+- 4:36,3 tanssi alkaa uudestaan, ja hän juoksee sitä kohti aivan veden rajassa
 - 4:39,2 melodia värisee pitkään, ja vesi välkkyy hänen jaloissaan
-- 4:43,1 torvet soittavat saman tumman soinnun
-- 4:45,4 matalaa hiekkasärkkää pitkin ulos järvelle, vettä nilkoissa, niin että pisarat lentävät
+- 4:43,1 torvet soittavat saman tumman soinnun, ja pilvi on jo iso
+- 4:45,4 hän juoksee särkkää pitkin, vettä nilkoissa, niin että pisarat lentävät
 - 4:54,6 uusi riemukas melodia ylhäältä alas
-- 4:57,5 hän hyppää, ja
-- 4:59,0 uudestaan, korkeammalle kuin kertaakaan
-- 5:00,0 puukko on ilmassa hänen vieressään
-- 5:03,8 basso häviää melodian alta
-- 5:04,6 basso palaa
-- 5:12,4 vesi on rinnassa, ja hän pysähtyy
-- 5:13,2 hän katsoo alas
+- 4:57,5 hän näkee sen! Kirkkaan veden läpi, järven pohjassa, on puukko
+- 4:59,0 hän hyppää särkän reunalta suoraan veteen, vaatteet päällä
+- 5:00,0 vesi räiskyy korkealle
+- 5:03,8 basso häviää melodian alta, ja pohja häviää hänen jalkojensa alta
+- 5:04,6 basso palaa, ja varpaat löytävät hiekan
+- 5:12,4 hän seisoo varpaillaan ja katsoo alas
 - 5:15,8 vieras, tumma sointu, ja pilven varjo tulee järven yli
 - 5:18,6 tuttu melodia palaa vielä kerran, ja aurinko osuu hänen kasvoihinsa
 - 5:21,2 pilvi peittää auringon
@@ -880,7 +881,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 5:28,3 yksi kova, kirkas sointu
 - 5:33,3 aivan hiljaista
 
-**8. Järvi lyö:** 
+**8. Ukkonen:** 
 - 5:34,9 ukkonen jyrähtää, ja hän sukeltaa
 - 5:36,0 ja
 - 5:38,8 kaksi iskua: hän potkii itseään kohti pohjaa, ja vesi roiskuu hänen jaloistaan
@@ -891,16 +892,16 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 5:57,6 basso lukittuu yhteen säveleen, ja iskut alkavat
 - 6:00,3 salama valaisee hänen kasvonsa
 - 6:03,0 räikein sointu tähän asti: hän katsoo alas, ja joka puolella on pelkkää sameaa vettä
-- 6:05,8 musiikki kiipeää kolme kertaa, ja hän yrittää silti
+- 6:05,8 musiikki kiipeää kolme kertaa, eikä hän lähde
 - 6:08,4 se lyö, mutta hän pysyy pystyssä
 - 6:11,0 seuraava, ja hän horjahtaa
 - 6:13,6 hän joutuu perääntymään
-- 6:16,2 pää käy veden alla
-- 6:18,9 kaikkein isoin isku tähän asti, ja aalto peittää hänet kokonaan
-- 6:24,2 vasket huokaavat
+- 6:16,2 hän on taas siinä, mistä lähti
+- 6:18,9 kaikkein isoin isku tähän asti, ja aalto kaataa hänet
+- 6:24,2 vasket huokaavat, ja hän nousee jaloilleen särkällä
 - 6:26,8 
 - 6:29,6 ja
-- 6:32,3 nyt hän lyö takaisin
+- 6:32,3 hän suuttuu ja potkaisee järveä kolme kertaa niin lujaa kuin pystyy, ja vesi lentää
 - 6:35,1 koko orkesteri laulaa neljä pitkää säveltä
 - 6:39,0 viulut kiipeävät, ja hänen takanaan nousee iso aalto
 - 6:40,5 kovin isku, ja aalto kaatuu hänen päälleen
@@ -911,11 +912,11 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 7:03,3 hiljainen duurisointu
 - 7:08,1 sointu paisuu yhtäkkiä, ja hän kääntyy: rannan takana palaa mökin ikkuna
 - 7:13,8 duuri palaa, ja hän nousee
-- 7:16,9 sointu happanee, ja hän jää vielä seisomaan
+- 7:16,9 sointu happanee, ja hän jää seisomaan
 
-**9. Joku etsi häntä:** 
-- 7:20,1 hän lähtee märkänä valoa kohti
-- 7:24,1 hän huutaa, niin kuin metsässä
+**9. Hän pyytää apua:** 
+- 7:20,1 hän lähtee kuitenkin valoa kohti, märkänä ja kylmissään
+- 7:24,1 hän huutaa
 - 7:25,8 hän alkaa juosta
 - 7:29,7 hän huutaa uudestaan
 - 7:31,0 ikkuna pimenee, ja pihalla syttyy kaksi auton valoa
@@ -942,26 +943,26 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 8:43,8 viimeinen tömäys, ja hän kääntyy
 - 8:44,2 orkesteri putoaa pois
 
-**10. Kaksi valoa sammuu:** 
+**10. Koti ja hiillos:** 
 - 8:48,1 klarinetti alkaa
 - 8:56,0 klarinetti nousee korkeimmalle, ja hän on jo polun suulla
-- 8:57,8 melodia vaikenee, sointu tummuu, ja ikkuna sammuu
+- 8:57,8 melodia vaikenee, sointu tummuu, ja hän pysähtyy
+- 9:00,4 ikkuna sammuu
 - 9:01,2 hän kääntyy ja lähtee toisia jälkiä pitkin mökille päin
-- 9:02,8 basso siirtyy, ja mökin pihalla syttyy lamppu hänen askeleestaan, ensin himmeänä
-- 9:06,8 klarinetti herää, ja hän astuu valoon ja katsoo ikkunasta toiseen
-- 9:11,7 yksi korkea ääni aivan yksin, ja hän odottaa
-- 9:12,5 lamppu sammuu itsestään
-- 9:14,9 klarinetti alkaa ylempää, ja pimeässä näkyy rannassa punainen piste
+- 9:02,8 basso siirtyy
+- 9:06,8 klarinetti herää, ja hän kulkee pihan läpi
+- 9:11,7 yksi korkea ääni aivan yksin, ja rannassa näkyy punainen piste
+- 9:14,9 klarinetti alkaa ylempää, ja hän lähtee sitä kohti, koska hän palelee
 - 9:17,4 se hyppää vielä ylemmäs, ja hän näkee koko hiilloksen
 - 9:20,0 melodia loppuu, ja hän on perillä
-- 9:28,6 hän istuu lämmittelemään
+- 9:28,6 hän istuu lämmittelemään märissä vaatteissaan
 - 9:34,1 sointu kirkastuu, ja vallin päässä, ruovikon reunassa, näkyy jotain vaaleaa: joutsenperhe nukkuu siellä, sama kuin alussa
 - 9:39,0 poikanen nostaa päänsä ja katsoo häntä
 - 9:44,7 torvi kutsuu, ja tuulenhenki nostaa hiilloksesta pienen liekin
-- 9:46,3 sama kutsu vieraassa sävellajissa: se on vain kivi
+- 9:46,3 sama kutsu vieraassa sävellajissa, ja hän nostaa päänsä
 - 9:48,2 liekki sammuu, ja vesi on taas musta
 - 9:49,6 yksi korkea ääni seisoo paikallaan, ja hän tuijottaa vettä liikkumatta
-- 9:53,7 hän katsoo särkälle päin, sinne, minne puukko putosi
+- 9:53,7 hän katsoo särkälle päin, sinne, missä puukko on
 - 9:58,6 korkea ääni alkaa väristä, hiilloksen valo värisee vedessä, ja hän nousee
 - 10:00,0 basso häviää, mutta soinnut kiipeävät, ja hiillos kirkastuu viimeisen kerran
 - 10:06,3 viulut jäävät yksin, ja jäljellä on enää muutama punainen piste
@@ -972,7 +973,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 10:33,0 ruoko on palanut loppuun, ja vesi on taas musta
 - 10:39,8 isompi kasa
 - 10:42,1 emo herää valoon ja vie muut syvemmälle ruokojen sisään
-- 10:45,4 sävelmä nousee taas portaan ylemmäs, ja nyt hän ei enää katso veteen
+- 10:45,4 sävelmä nousee taas portaan ylemmäs, ja hän suuttuu
 - 10:51,0 uudestaan, kovempaa
 - 10:56,6 uudestaan
 - 10:59,1 potkut tulevat yhtä kyytiä, ja koko ruokovallin pää kaatuu tuleen
@@ -984,11 +985,11 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 11:14,8 pelkkää mustaa vettä, ja aivan hiljaista
 - 11:16,0 orkesteri iskee takaisin, ja vesi valaistuu uudestaan
 - 11:20,4 hän jättää puukon ja juoksee
-- 11:22,4 basso putoaa, särkän reuna sortuu hänen jäljiltään, ja hiekka vyöryy puukon päälle
+- 11:22,4 basso putoaa portaan, ja tuli ottaa uuden kaistaleen
 - 11:23,7 korkea väreily: kipinät lentävät uusiin korsiin
-- 11:25,6 basso laskee portaan, ja tuli ottaa uuden kaistaleen
+- 11:25,6 seuraava porras ja seuraava kaistale
 - 11:26,8 taas kipinät, ja
-- 11:29,0 seuraava kaistale
+- 11:29,0 vielä yksi
 - 11:29,0 hän on perillä, ja savun keskellä näkyy valkoista
 - 11:30,0 hän huitoo linnuille koko voimallaan, että ne lähtisivät
 - 11:32,1 ne pelkäävät häntä ja vetäytyvät syvemmälle
@@ -1034,6 +1035,6 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 13:30,0 ensimmäinen loppusointu
 - 13:36,4 toinen sointu
 - 13:42,8 kolmas sointu
-- 13:46,2 neljäs sointu, ja hän nousee hitaasti pystyyn
-- 13:50,2 viimeinen sointu syttyy alhaalta ylös
-- 13:53,4 sointu sammuu, ja hän lähtee kävelemään metsään päin, kotiin
+- 13:46,2 neljäs sointu, ja hän nousee hitaasti pystyyn, selkä meihin päin
+- 13:50,2 viimeinen sointu syttyy alhaalta ylös: aurinko nousee, ja valo leviää järven yli kolmeen lintuun
+- 13:53,4 sointu sammuu
