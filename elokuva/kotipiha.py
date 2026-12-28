@@ -556,11 +556,8 @@ def _rengaspinta(nimi, R, r, m, n=120, k=24):
     return PY.Q.verkko(nimi, V, np.stack([i * k + j, i * k + (j + 1) % k, (i + 1) % n * k + (j + 1) % k, (i + 1) % n * k + j], 1), m, silea=True)
 
 
-def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=1.0):
-    """Vanha avain lepää kämmenellä painovoiman mukaan: rengas kämmenen kuopassa, kärki sormien tyvellä. Paikka lasketaan ihon oikeasta pinnasta: avain lasketaan ylhäältä, kunnes se koskettaa, joten se ei leiju eikä uppoa.
-    rengas, karki = (osuus ranteesta keskisormen tyveen, siirto peukaloon päin m). Käsi ei saa muuttaa sormiensa asentoa tämän jälkeen: avain kulkee ranteen mukana."""
-    from mathutils import Matrix, Vector
-    from mathutils.bvhtree import BVHTree
+def _avaimen_osat():
+    """Vanha rauta-avain omissa akseleissaan: renkaan keskikohta origossa, varsi -y-suuntaan, avain litteänä tasossa yz. Sama esine kämmenellä ovella ja lopussa nimilaudan päällä."""
     m = N.aine("Vanha avain", (.46, .35, .23), .34, .9)
     a = np.linspace(0, 2 * PI, 24)
     if H.TARKKA:                                                                          # 4K: renkaassa näkyivät 24 kulmaa ja sauma
@@ -573,6 +570,32 @@ def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=
     ju = PY._tyhja("avain")
     for q in osat:
         q.parent = ju
+    return ju
+
+
+def avain_pinnalla(paikka, yl, suunta):
+    """Avain makaa tasolla: paikka = renkaan keskikohta pinnalla, yl = pinnan normaali, suunta = mihin varsi osoittaa. Se lepää varren paksunnoksen (3,6 mm) ja kärjen (2,4 mm) varassa niin kuin oikea avain, joten rengas on pari millimetriä irti pinnasta."""
+    from mathutils import Matrix
+    ju, yl, d = _avaimen_osat(), np.array(yl, float), np.array(suunta, float)
+    yl /= np.linalg.norm(yl)
+    d -= yl * (d @ yl)
+    d /= np.linalg.norm(d)
+    kal = (.0024 - .0036) / (.064 - .018)
+    lin = (d + yl * kal) / math.hypot(1, kal)
+    ulos = yl - lin * (lin @ yl)
+    ulos /= np.linalg.norm(ulos)
+    c = np.array(paikka, float) + yl * (.0036 - .018 * kal)
+    R = np.column_stack([ulos, -lin, np.cross(ulos, -lin)])
+    ju.matrix_world = Matrix([[*map(float, R[k]), float(c[k])] for k in range(3)] + [[0, 0, 0, 1]])
+    return ju
+
+
+def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=1.0):
+    """Vanha avain lepää kämmenellä painovoiman mukaan: rengas kämmenen kuopassa, kärki sormien tyvellä. Paikka lasketaan ihon oikeasta pinnasta: avain lasketaan ylhäältä, kunnes se koskettaa, joten se ei leiju eikä uppoa.
+    rengas, karki = (osuus ranteesta keskisormen tyveen, siirto peukaloon päin m). Käsi ei saa muuttaa sormiensa asentoa tämän jälkeen: avain kulkee ranteen mukana."""
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+    ju = _avaimen_osat()
     o.s.frame_set(int(o.ruudut[0]))
     dg = bpy.context.evaluated_depsgraph_get()
     ob = h.ob.evaluated_get(dg)
@@ -640,7 +663,7 @@ def avain_kammenella(o, h, p="R", rengas=(.50, -.004), karki=(1.02, .006), koko=
 
 
 def avainkuva(o, h, e, p, su, vapina=0.0):
-    """Hän katsoo avainta kämmenellään: sama ote ja sama kuva kahdesti elokuvassa (p07c lampun valossa ovella, k10b kuutamossa pihalla). Kutsutaan esityksen e jälkeen; hoitaa asennon, vaatteet, avaimen ja kameran. Palauttaa (avain, kämmenen keskikohta (n, 3)).
+    """Hän katsoo avainta kämmenellään (p07c, lampun valossa ovella; vain kerran elokuvassa, Niko, katselu 10). Kutsutaan esityksen e jälkeen; hoitaa asennon, vaatteet, avaimen ja kameran. Palauttaa (avain, kämmenen keskikohta (n, 3)).
     Mitat haettu koestudiossa 27.12. valokuvan mukaan: kämmen melkein vaakasuorassa, sormet yhdessä loivassa kupissa, avain lepää kahden tukipisteen varassa."""
     m = 1 if p == "L" else -1
     e.kammenelle(p, su, 1.0, korkeus=(-.24 + np.asarray(vapina) + 0 * o.t)[:, None], eteen=.32, sisaan=.10, kaanto=38, kallista=3.0)

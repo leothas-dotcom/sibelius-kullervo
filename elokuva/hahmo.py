@@ -1737,3 +1737,40 @@ def kaula_kauluksen_alle(h, syv=.007):
         for a in ob.data.shape_keys.key_blocks:
             a.data.foreach_set("co", (lue(a.data) + siirto).ravel())
     M.VIESTIT.append(f"kaula kauluksen alla: {int((w > .5).sum())} kärkeä, reuna {reuna.min() * 100:.1f}..{reuna.max() * 100:.1f} cm kaulan juuresta")
+
+
+def kantapaa_kengassa(h, taite=(-.180, -.120), nilkka=(.098, .155)):
+    """Otoksiin, joissa nilkka on jyrkässä kulmassa ja kengät näkyvät (y18, y18b, y19): vaatteen omissa painoissa kengän kantaosasta puolet seurasi säärtä ja neljännes varpaita, joten kenkä venyi kumina ja sukan kantapää irtosi siitä. Tässä kenkä seuraa jalkaterää ja taipuu vain päkiästä (taite: eteen, m), ja sukka seuraa jalkaterää kengän reunaan asti ja vasta siitä ylöspäin säärtä (nilkka: korkeus, m).
+    Kutsutaan ennen esitystä; muiden otosten kengät pysyvät ennallaan."""
+    pe = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    ob = next(q for q in h.vaatteet if q.name.endswith("kengat"))
+    from mathutils.bvhtree import BVHTree
+    me, n = ob.data, len(ob.data.vertices)
+    co = np.empty(n * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3) / h.ko
+    osa = np.arange(n)                                                                    # irralliset kappaleet: kaksi kenkää ja kaksi sukkaa
+    r = np.array([tuple(e.vertices) for e in me.edges])
+    while True:
+        q = osa.copy()
+        np.minimum.at(q, r[:, 0], osa[r[:, 1]])
+        np.minimum.at(q, r[:, 1], osa[r[:, 0]])
+        q = q[q]
+        if (q == osa).all():
+            break
+        osa = q
+    sukka = np.zeros(n, bool)
+    for k in np.unique(osa):
+        sukka[osa == k] = co[osa == k, 2].max() > .15                                      # sukan varsi nousee nilkan yli
+    puu = BVHTree.FromPolygons((co * h.ko).tolist(), [tuple(q.vertices) for q in me.polygons if not sukka[q.vertices[0]]])
+    for i in np.flatnonzero(sukka & (co[:, 1] > 0) & (co[:, 2] > .05) & (co[:, 2] < .096)):      # sukan kantapää kiinni kantaosaan: väliä jää 1,5 mm
+        x, _, _, d = puu.find_nearest(Vector((co[i] * h.ko).tolist()))
+        me.vertices[i].co += (x - me.vertices[i].co) * (max(0.0, 1 - .0015 / max(d, 1e-6)) * float(pe(co[i, 1], 0, .015)) * float(pe(co[i, 2], .05, .062)))
+    ob.vertex_groups.clear()
+    for p, puoli in (("L", co[:, 0] > 0), ("R", co[:, 0] < 0)):
+        saari = pe(co[:, 2], *nilkka) * sukka
+        varvas = (1 - pe(co[:, 1], *taite)) * ~sukka
+        for l, w in ((f"foot.{p}", 1 - saari - varvas), (f"lowerleg02.{p}", saari), (f"toe5-1.{p}", varvas)):
+            g = ob.vertex_groups.new(name=l)
+            for i in np.flatnonzero(puoli & (w > .001)):
+                g.add([int(i)], float(w[i]), "REPLACE")

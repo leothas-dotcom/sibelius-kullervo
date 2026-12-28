@@ -1,6 +1,7 @@
 """Kooda ja loppu ovella. Otokset ajetaan jaksona ELOKUVA=koti.
 Kaari: hän lyö ja kiroaa, taivas vastaa · hän rikkoo oman nimensä irti · ovi aukeaa ilman iskua, isän varjo asettuu hänen varjonsa viereen, ja ovi suljetaan · polvet pettävät · hän lähtee, eikä näe, että ikkunaan syttyy valo."""
 from kotipiha import *
+import takki as TK
 from otos import LV
 
 
@@ -566,17 +567,30 @@ def lukko_loppu(t):
 SEISOO = (-.28, -4.20)                                                                 # tässä hän pysähtyy pihalla: portaat ja nimilauta ovat jääneet taakse, ja valokaistan toinen puoli jää tyhjäksi
 
 
+PYSAHTYY = (SEISOO[0], SEISOO[1] - .82)                                                 # tähän hän pysähtyy k06:ssa: kun kamera nostaa katseensa nimestä, ensimmäinen askel on jo lumella rappusten edessä
+
+
+def basson_askeleet(o, h, maa):
+    """k06: rappuset hän on tullut alas sillä aikaa, kun katsotaan hänen nimeään. Sitten hän kävelee pihalle, joka toinen kanta basson säveleen, ja pysähtyy neljännellä.
+    Sama ihminen kuin metsän kävelyssä, jota Niko kehui (CMU 104_02): 104_35 on hänen hidas kävelynsä, ja se loppuu rauhalliseen seisomiseen, nilkat 33 cm toisistaan. Tallenne sellaisenaan, jalkoja ei levitetä.
+    (91_10 astuu melkein samalle viivalle, 1-7 cm, ja kun sen jalkoja levitettiin kesken askelen, sääri heilahti polvesta sivulle: "ne jalat menee niin kuin spagettia", Niko, katselu 10.)"""
+    b = BASSO
+    kannat = [(b[0], 2.30), (b[1], 4.62), ((b[1] + b[2]) / 2, 5.39), (b[2], 6.20), ((b[2] + b[3]) / 2, 6.97), (b[3], 7.77), (F_, 8.35), (F_ + 4, 8.90)]
+    e = AS.Tallenne(o, h, lambda x, y: 0 * np.asarray(x, float), "104_35", kannat, PYSAHTYY, 0.0, 8.6, kumara=.10, haara=lambda q: 0.0)
+    e.lukitse_jalat("104_35")                                                              # sama lukitus kuin metsän kävelyssä: tukijalka on maassa 0-2 mm:n tarkkuudella (ilman sitä se nousi 3-5 cm, koska Kullervon jalat ovat eri mittaiset kuin tallenteen ihmisen)
+    e.kadet_irti()
+    AS.kadet_irti_reisista(e, 3.5)
+    return TU.maahan(e, maa, vara=.015)
+
+
 def _pois_ovelta(o, h, maa):
-    """k06 ja k07 ovat sama oikea ihminen samasta tallenteesta (CMU 91_10): hän kävelee väsyneenä pois, pysähtyy, kääntyy takaisin, seisoo ja lähtee kohti ovea.
-    Kannat osuvat bassoon; kääntyminen lähtee, kun toinen varjo tulee lumelle (HU_F[1])."""
-    b, (h1, h2, h3, h4, h5) = BASSO, HU_F
-    # hän pysähtyy tallenteen kohtaan 12,70-12,90, jossa molemmat jalat ovat maassa. 12,45-12,60 oli kesken askeleen: vasen jalka leijui 5 cm lumen yllä koko seisomisen ajan (Niko, katselu 6)
-    if o.t0 < F_:
-        kartta = [(b[2] - .93, 9.79), (b[2], 10.75), (b[2] + (b[3] - b[2]) / 2, 11.75), (b[3], 12.70), (F_ + 4, 12.82)]
-    else:
-        kartta = [(o.t0 - .1, 12.80), (h2 + .10, 12.90), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
+    """k07 yhdestä tallenteesta (CMU 91_10): hän seisoo, kääntyy takaisin ja lähtee kohti ovea. Kääntyminen lähtee, kun toinen varjo tulee lumelle (HU_F[1])."""
+    h1, h2, h3, h4, h5 = HU_F
+    # hän seisoo tallenteen kohdassa 12,70-12,90, jossa molemmat jalat ovat maassa. 12,45-12,60 oli kesken askeleen: vasen jalka leijui 5 cm lumen yllä koko seisomisen ajan (Niko, katselu 6)
+    kartta = [(o.t0 - .1, 12.80), (h2 + .10, 12.90), (h2 + 2.40, 14.90), (h4 + .95, 16.25), (KARMI + .1, 19.20)]
     haara = lambda b_: (.140 * float(S_(b_, 11.0, 11.6)) + .030 * float(S_(b_, 14.2, 14.8))) * float(1 - S_(b_, 16.3, 17.2))      # viimeiset askeleet, kääntyminen ja seisominen hänen omassa haara-asennossaan: nilkat 39 cm ja polvet 30 cm toisistaan niin kuin tallenteessa 77_02 (tämän tallenteen ihminen seisoo jalat yhdessä)
-    return AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.80, kumara=.10, haara=haara)
+    e = AS.Tallenne(o, h, maa, "91_10", kartta, SEISOO, 0.0, 12.80, kumara=.10, haara=haara)
+    return AS.kadet_irti_reisista(e, 4.5)
 
 
 def lahdon_jaljet():
@@ -590,34 +604,38 @@ def paluun_jaljet():
 
 
 def k06(o):
-    """Basso kävelee kohti kotisäveltä: pala putoaa lumeen kameran eteen, KULLERVO ylöspäin. Hän kääntyy selin oveen ja tulee raput alas basson askelin. F-duurissa, ilman iskua, ovi aukeaa hänen selkänsä takana, ja valo menee hänen ylitseen lumelle."""
+    """Basso kävelee kohti kotisäveltä: pala putoaa lumeen kameran eteen, KULLERVO ylöspäin. Kun katse nousee nimestä, hän on jo pihalla ja kävelee sen ohi basson askelin. F-duurissa, ilman iskua, ovi aukeaa hänen selkänsä takana, ja valo menee hänen ylitseen lumelle."""
     b = BASSO
     d0, P0_, _q = TA.palan_lento(**TA.PALA_ALKU)
     lev = int(np.flatnonzero(np.linalg.norm(P0_ - P0_[-1], axis=1) > .03).max()) + 1       # laudan lento on ohi tässä askeleessa
     tm = b[0] - d0 * lev                                                                  # ja se osuu lumeen otoksen ensimmäisellä iskulla
     ko = palava_koti(o, .35, iskut=iskut_oveen(), railon_valo=railon_valo, murtuu=tm, lumipeite=True, auki=avautuu, oven_valo=lambda t: .22 * float(S_(t, F_ - .30, F_ + .10)), lukko=lukko_loppu, kuu=.60, valotus=1.05)
     h = mies(o, 1)
-    e = _pois_ovelta(o, h, lumi(o, ko))
+    e = basson_askeleet(o, h, lumi(o, ko))
     pp = ko.ta.pala_paikka()
-    alas = .55 + .45 * S_(o.t, b[2] - .2, b[2] + .8) * (1 - S_(o.t, b[3], b[3] + .8))      # hän vilkaisee nimeään, kun menee sen ohi, ja katsoo sitten maahan
-    alas = alas * (1 - S_(o.t, F_ + .15, F_ + 1.0))                                         # valo nostaa katseen
-    e.katso(keho(pp) * alas[:, None] + (e.P()["head"] + kehoon_suunta(e.suunta, 4.0, -.35)) * (1 - alas)[:, None], .70 * np.maximum(alas, S_(o.t, F_ + .1, F_ + .8)))
+    nimi = S_(o.t, b[1] - .4, b[1] + .1) * (1 - S_(o.t, b[1] + .85, b[2] + .10))              # hän vilkaisee nimeään, kun kulkee sen ohi, mutta ei käänny sen perään
+    ylos = S_(o.t, F_ + .15, F_ + 1.0)                                                      # sitten katse on lumessa hänen edessään, kunnes valo nostaa sen
+    paa = e.P()["head"]
+    ete = lambda w, k: paa + kehoon_suunta(e.suunta, w, k)
+    e.katso(keho(pp) * nimi[:, None] + (ete(1.7, -1.30) * (1 - ylos)[:, None] + ete(4.0, -.35) * ylos[:, None]) * (1 - nimi)[:, None], .62 * nimi + (.55 * (1 - ylos) + .70 * ylos) * (1 - nimi))
     DE.nayttele(o, h, e, .45, kangas=False)
     a = DE.seuraa(o, h, (2.4, 3.0, 2.6), (0, 0, 1.2), 50, 1.2, (.50, .66, 1.0), "Kuutamo")
     c = DE.seuraa(o, h, (-1.2, -3.0, 1.9), (0, 0, 1.2), 26, 1.4, (.55, .70, 1.0), "Hangen heijaste")
     AL.vain(o, (a, c), h.osat)
     mitta = pala_lumeen(ko)                                                                # lento päättyi hangen yläpuolelle: viimeiset sentit lumen pintaan asti
-    kavelyn_jaljet(o, ko, h, lahdon_jaljet()[:2])
+    kavelyn_jaljet(o, ko, h)
+    pois = {q: q.hide_render for q in h.osat}
+    o.joka(lambda t, i: [setattr(q, "hide_render", x or t < b[1] - .34) for q, x in pois.items()])      # ennen ensimmäistä askelta lumelle hän on vielä rappusilla kuvan ulkopuolella
     tl = b[0] + .03
     o.joka(lambda t, i: (setattr(mitta, "hide_render", t < tl - .03), setattr(ko.ta.pala, "hide_render", t >= tl - .03)))      # osuessaan lauta asettuu lumen pinnan mukaan
     t_ = N.valo(o.s, tuple(pp + [-.9, -1.3, 1.5]), tuple(pp), 16, .5, (.55, .70, 1.0), "Kuu nimeen")
     t_.visible_glossy = False
     AL.vain(o, (t_,), [mitta, *[q for q in o.s.objects if q.type == "MESH" and q.name.split(".")[0] in ("piha", "ymparys", "jaljet")]])      # nimen lamppu ei osu häneen, kun hän kävelee sen ohi
-    z, zg = (lambda t: float(S_(t, b[0] + 1.35, b[0] + 3.3))), (lambda t: float(S_(t, b[0] + 1.25, b[0] + 2.2)))      # katse nousee edellä, jotta hän on kuvassa kokonaan, kun kääntyy
+    z, zg = (lambda t: float(S_(t, b[1] - .42, b[1] + 1.70))), (lambda t: float(S_(t, b[1] - .52, b[1] + .55)))      # nimi luetaan ensin rauhassa; katse nousee basson toisella sävelellä, ensin jalat, sitten hän
     o.joka(lambda t, i: setattr(t_.data, "energy", 34 - 20 * z(t)))                        # nimi luetaan ensin, sitten kuva hämärtyy yöksi
     DE._ei_heijastu(o)
     varjovalo(o, lambda t: 5200 * float(S_(t, F_ - .22, F_ + .06)), hahmot=[*h.osat, mitta], ovi=ko.ta)
-    k, g = np.array([-1.0, -7.7, .98]), np.array([-.02, 0, 1.20])
+    k, g = np.array([-1.0, -8.52, .98]), np.array([-.02, 0, 1.20])
     k0, g0 = pp + np.array([-.02, -.42, .50]), pp + np.array([-.03, .19, .02])               # ensin nimi läheltä, sitten kamera perääntyy ja ovi tulee näkyviin
     hq = h.P["head"]
     o.kamera(lambda t, i: (k0 + (k - k0) * z(t), g0 + (g - g0) * zg(t), 36 - 11 * z(t)), 5.0, lambda t, i: pp * (1 - z(t)) + hq[min(i, len(hq) - 1)] * z(t), keinu=.2)
@@ -665,18 +683,22 @@ def sulkeutuu(t):
     return 1 - min(1.0, max(0.0, (t - VETO + .02) / (KARMI - VETO + .02)) ** 1.35)
 
 
-ISA = (.19, .17)                                                                      # isä pysähtyy kynnykselle tähän: häntä ei näytetä, vain hänen varjonsa
+ISA = (.05, .17)                                                                      # isä pysähtyy kynnykselle tähän: häntä ei näytetä, vain hänen varjonsa
+ISAN_LAMPPU = (-.50, 7.8, 4.10)                                                         # eteisen perällä vähän sivussa: valokaista kääntyy Kullervon viereen, ja koko isä mahtuu siihen reunoineen
 
 
 def isan_varjo(o):
-    """Isä tulee eteisen perältä lampun suunnasta ovelle, viisi askelta. Kamera ei näe häntä, mutta valo näkee: lähellä lamppua varjo on suuri ja pehmeä, ovella ihmisen muotoinen. Se pysähtyy kerran eikä liu'u."""
+    """Isä tulee eteisen perältä lampun suunnasta ovelle ja pysähtyy: iso, tuttu mies talvitakissa ja rukkasissa (takki.py). Kamera ei näe häntä, mutta valo näkee. Varjoa ei muotoilla: vaatteet, lamppu ja kävely ovat oikeat, sama tallenne kuin kesäillan varjossa (kesa.IsanVarjo), jonka Niko hyväksyi.
+    (Ennen varjon heitti neuleinen hahmo: kädet roikkuivat irti kyljistä ja sormet venyivät lumella piikeiksi: "alien kädet", Niko, katselu 10.)"""
     h2 = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
-    e2 = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_35", [(HU_F[1] - 3.1, 4.9), (HU_F[1], 7.95), (KARMI + 2, 8.12)], ISA, 0.0, 7.95, kumara=.02)      # oikea ihminen kävelee ovelle ja pysähtyy; kädet riippuvat
+    e2 = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [(HU_F[1] - 3.1, 9.6), (HU_F[1], 12.70), (KARMI + 2, 12.84)], ISA, 0.0, 12.80, haara=lambda b: .16 * float(S_(b, 11.8, 12.4)))
+    TK.kasivarret_kylkiin(e2, ISAN_ILMA)
     DE.nayttele(o, h2, e2, .3, kangas=False)
-    for q in h2.osat:
-        for a in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission"):
-            setattr(q, a, False)
+    TK.pue(o, h2, e2)                                                                      # h2.osat on nyt se, mikä varjostaa
     return h2, e2
+
+
+ISAN_ILMA = -.050                                                                        # hihat viisi senttiä topatun takin kyljen sisällä: varjossa ei ole rakoa eikä käsi erotu piikkinä
 
 
 def k07(o):
@@ -702,11 +724,11 @@ def k07(o):
     h2_, e2 = isan_varjo(o)
     kavelyn_jaljet(o, ko, h, lahdon_jaljet())
     palaa = lambda t: float(t < KARMI + .02)
-    va_ = varjovalo(o, lambda t: 7600 * palaa(t), hahmot=[*h2_.osat, *h.osat, pala], ovi=ko.ta)
-    va_.data.shadow_soft_size = .10
+    va_ = varjovalo(o, lambda t: 7600 * palaa(t), ISAN_LAMPPU, hahmot=[*h2_.osat, *h.osat, pala], ovi=ko.ta)
+    va_.data.shadow_soft_size = .06
     for q in h.osat:
         va_.light_linking.receiver_collection.objects.unlink(q)
-    ka_ = varjovalo(o, lambda t: (2100 - 900 * float(S_(t, h3 + .8, h5 + .5))) * palaa(t), hahmot=[*h2_.osat, *h.osat], vain=h.osat, ovi=ko.ta)
+    ka_ = varjovalo(o, lambda t: (2100 - 900 * float(S_(t, h3 + .8, h5 + .5))) * palaa(t), ISAN_LAMPPU, hahmot=[*h2_.osat, *h.osat], vain=h.osat, ovi=ko.ta)
     ka_.data.shadow_soft_size = .30                                                      # isän varjon reuna on hänen kasvoillaan pehmeä
     b = DE.seuraa(o, h, (1.7, -1.9, 2.4), (0, 0, 1.5), 60, .8, (.48, .66, 1.0), "Kuun reuna")
     c = DE.seuraa(o, h, (.5, 2.4, 2.1), (0, 0, 1.45), 7, 1.4, (.62, .74, 1.0), "Taivaan kajo")
@@ -719,18 +741,28 @@ def k07(o):
     def kam(t, i):
         i = min(i, len(k) - 1)
         p = P2[i]
-        return np.array([.10 - .04 * nou(t), p[1] + .20, LAT + 1.66 - .06 * nou(t)]), k[i] + np.array([.18 * (1 - nou(t)), 0, -.62 * (1 - nou(t)) - .22 * alas_(t) + .0]), 24 + 6 * float(S_(t, h2, h3)) + 38 * nou(t)
+        return np.array([.10 - .04 * nou(t), p[1] + .20, LAT + 1.66 - .06 * nou(t)]), k[i] + np.array([.18 * (1 - nou(t)), 0, -.62 * (1 - nou(t)) - .30 * alas_(t) + .0]), 24 + 6 * float(S_(t, h2, h3)) + 38 * nou(t)
     o.kamera(kam, 3.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([0, .09, .03]), keinu=.35)
     o.joka(lambda t, i: setattr(o.s.view_settings, "exposure", o.valotus - 6.5 * float(S_(t, (VETO + KARMI) / 2, KARMI)) - 10.0 * float(t > KARMI)))      # valo loppuu oven mukana; ovi on kiinni: pimeää
 
 
 # ---------- ovella ----------
 
-def ovea_vasten(o, h, kartta):
-    """Hän istuu kuistilla selkä suljettua ovea vasten, kengät lankuilla: oikea ihminen istuu maassa (CMU 82_05, ks. askel.istuva). kartta = [(musiikin hetki, tallenteen hetki)]: ennen 9,6 käsi on kasvoilla, 9,8-10,8 se putoaa, 11-12,6 kyynärvarret ovat polvilla."""
-    return AS.istuva(o, h, "82_05", kartta, ISTUU, -.06, LAT, LAT, kohta=11.0)
+def ovea_vasten(o, h, al=1.0):
+    """Hän istuu kuistilla suljetun oven edessä, polvet koukussa ja kyynärvarret rentoina niiden yli: oikea ihminen istuu maassa (CMU 82_05, 11,7-12,4 s, ks. askel.istuva). Kädet eivät koske mihinkään eivätkä tee mitään; vain pää ja katse kertovat.
+    al (n,) tai luku: 0 = hän vahtii oikealle alas, sinne missä valo tulee oven alta lankuille, 1 = hän on painanut päänsä. (Ennen tässä oli saman tallenteen käsi kasvoilla: sormi meni otsasta läpi, eikä eleellä ollut syytä; Niko, katselu 10.)"""
+    e = AS.istuva(o, h, "82_05", [(o.t0 - .3, 11.72), ((o.t0 + o.t1) / 2, 12.32), (o.t1 + .3, 11.80)], ISTUU, -.06, LAT, LAT, kohta=12.0, reisille=False)
+    AS._reisien_paalle(e, hiha=.058)                                                       # sentti lisää ilmaa hihan ja säären väliin: 0 läpimenoa mitattuna hänen omasta kehostaan (sovitus.py)
+    al = np.broadcast_to(np.asarray(al, float), (len(o.t),))
+    if al.min() < 1:
+        e.katso(keho((.10, -2.2, LAT + .55)), 1 - al)                                         # tallenteen ihminen katsoo vasemmalle: ensin suoraan eteen, sitten valoon
+        e.katso(keho((-.80, -.62, LAT + .02)), 1 - al)
+    e.katso(keho((.17, -.95, LAT - .30)), .95 * al)
+    e.katse(keho(VALO_LANKUILLA) * (1 - al)[:, None] + keho((.17, -.80, LAT)) * al[:, None], 1.0)
+    return e
 
 
+VALO_LANKUILLA = (-.44, -.24, LAT + .01)                                               # hänen oikealla puolellaan: tähän valo lankeaa oven alta
 ISTUU = (.24, -.19)                                                                    # oven oikealla puolella: valojuovasta jää näkyviin se puoli, jossa toinen seisoo
 
 
@@ -794,32 +826,34 @@ def k08(o):
 
 
 def k08b(o):
-    """Ensimmäinen sointu: aikaa on kulunut. Hän istuu kuistilla selkä ovea vasten, silmät auki. Käsi on kasvoilla; huokauksella se putoaa, ja huuru lähtee."""
+    """Ensimmäinen sointu: aikaa on kulunut. Hän istuu suljetun oven edessä ja vahtii oven alta tulevaa valoa: tuleeko joku. Kukaan ei tule. Huokauksella hän luovuttaa: katse irtoaa valosta, pää kääntyy pois ja painuu, ja huuru lähtee.
+    Vasta tauossa, kun hän ei enää katso, joku astuu valoon oven toisella puolella. Me näemme sen, hän ei."""
     h1 = T("loppuhuokaus_1")
     ko = Koti(o, metsa=False, jarvi=False, iskut=iskut_oveen(), railon_valo=.0, murtuu="poissa", kuu=.8, valotus=1.15)
     h = mies(o, 2)
-    e = ovea_vasten(o, h, [(h1 - 4.0, 8.4), (h1 - .05, 9.75), (h1 + 1.15, 10.8), (h1 + 9.0, 12.0)])            # käsi on kasvoilla ja putoaa huokauksella: ele on tallenteen ihmisen
-    kohta = keho((.9, -3.4, LAT - .2))
-    e.katso(kohta, .45)
-    e.katse(kohta, .9)
+    al = S_(o.t, h1 - .05, h1 + 1.9)
+    e = ovea_vasten(o, h, al)
     DE.nayttele(o, h, e, .3, kangas=False)
-    h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .75 + .20 * float(S_(t, h1, h1 + 1.2)), "kiinni": SILMAT * float(S_(t, h1 + .7, h1 + 1.5))}, raapays=False)
+    h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .55 + .40 * float(S_(t, h1, h1 + 1.4)), "toivo": .55 * float(1 - S_(t, h1 - .3, h1 + .9)), "kiinni": SILMAT * float(S_(t, h1 + .9, h1 + 1.8))}, raapays=False)
     luomet(h)
     huokaus(o, h, h1 + .1, voima=1.0)
-    Valojuova(o, lambda t: .75, varjo_kynnyksella(9e9))
-    a = DE.seuraa(o, h, (2.6, -3.4, 2.4), (0, 0, .5), 70, 1.2, (.48, .64, 1.0), "Kuutamo")
-    b = DE.seuraa(o, h, (-2.2, -1.0, 1.35), (0, 0, .62), 46, .7, (.46, .62, 1.0), "Kuun reuna")
-    AL.vain(o, (a, b), h.osat)
+    tulee = .5 * (T("tauko_1") + o.t1) - .55                                                   # tauon keskellä
+    Valojuova(o, lambda t: .75, varjo_kynnyksella(9e9, tulo=tulee))
+    a = DE.seuraa(o, h, (-2.5, -3.2, 2.2), (0, 0, .55), 84, 1.2, (.48, .64, 1.0), "Kuutamo")
+    b = DE.seuraa(o, h, (2.1, -.9, 1.35), (0, 0, .62), 42, .7, (.46, .62, 1.0), "Kuun reuna")
+    c = N.valo(o.s, (-.36, -.10, LAT + .03), (.20, -.50, LAT + .66), 4.2, .22, KULTA, "Valo lankuilta")      # oven alta tuleva valo heijastuu lankuista hänen kasvoilleen
+    c.visible_glossy = False
+    AL.vain(o, (a, b, c), h.osat)
     DE._ei_heijastu(o)
     u = lambda t: float(S_(t, o.t0 - 1, o.t1 + 1))
     k = o.sile(h.P["head"], 1.2)
-    o.kamera(lambda t, i: (np.array([1.62 - .22 * u(t), -2.75 + .30 * u(t), LAT + .95]), k[min(i, len(k) - 1)] + np.array([-.06, .05, -.20]), 40), 3.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.12)
+    o.kamera(lambda t, i: (np.array([-1.34 + .10 * u(t), -2.36 + .22 * u(t), LAT + .56]), np.array([.03, -.30, LAT + .43]) + .25 * (k[min(i, len(k) - 1)] - k[0]), 46), 3.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)], keinu=.12)
 
 
-def varjo_kynnyksella(lahto, kesto=1.1):
-    """Yksi leveä varjo valojuovan näkyvän osan keskellä, paikallaan alusta asti. Hetkellä lahto hän astuu ovelta pois: varjo haalistuu paikaltaan kerran ja kokonaan. (Valojuova siirtäisi häipyvää varjoa sivulle; siirto kumotaan tässä.)"""
+def varjo_kynnyksella(lahto, kesto=1.1, tulo=-9e9):
+    """Yksi leveä varjo valojuovan näkyvän osan keskellä. Hetkellä tulo joku astuu ovelle (oletus: hän on ollut siinä alusta asti), hetkellä lahto hän astuu pois: varjo tummuu ja haalistuu paikallaan, kerran ja kokonaan. (Valojuova siirtäisi häipyvää varjoa sivulle; siirto kumotaan tässä.)"""
     def f(t):
-        w = float(1 - S_(t, lahto, lahto + kesto))
+        w = float(1 - S_(t, lahto, lahto + kesto)) * float(S_(t, tulo, tulo + .75))
         return [(x + .09 * (1 - w), w) for x in (-.285, -.165)]
     return f
 
@@ -828,7 +862,7 @@ def k09(o):
     """Toinen sointu: kynnys lattian tasalta. Hän istuu selin oveen, ja hänen takanaan, oven toisella puolella, seisoo joku: valojuovassa on yksi leveä varjo. Hän ei näe sitä. Huokauksella se lähtee, kerran ja kokonaan, ja jäljelle jää pelkkä valo."""
     ko = Koti(o, metsa=False, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.45)
     h = mies(o, 2)
-    e = ovea_vasten(o, h, [(o.t0 - 1, 11.0), (o.t1 + 1, 12.4)])
+    e = ovea_vasten(o, h)
     DE.nayttele(o, h, e, .3, kangas=False)
     Valojuova(o, lambda t: .75, varjo_kynnyksella(tasan(alukkeet("loppuhuokaus_2"), 2)[0], 1.3))
     a = DE.seuraa(o, h, (-1.6, -1.4, 1.6), (0, 0, .3), 14, .9, (.50, .66, 1.0), "Kuutamo")
@@ -843,7 +877,7 @@ def k10(o):
     hk = T("loppuhuokaus_3")
     ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", lumipeite=True, kuu=.50, valotus=1.05)
     h = mies(o, 1)
-    e = ovea_vasten(o, h, [(o.t0 - 1, 11.0), (o.t1 + 1, 12.4)])
+    e = ovea_vasten(o, h)
     DE.nayttele(o, h, e, .3, kangas=False)
     pp = ko.ta.pala_paikka()
     pala_lumeen(ko, .016)
@@ -859,12 +893,12 @@ def k10(o):
 
 # ---------- lähtö ----------
 
-PIHALLA = (-1.0, -6.2)                                                                 # tässä hän katsoo avainta
+PIHALLA = (-1.0, -6.2)                                                                 # tästä hän lähtee
 
 
 def _lahto():
-    """Hän on lähtenyt ovelta: raput alas ja laudan ohi pihalle. Askelten hetket ovat ennen loppukuviota, joten kuvissa näkyvät vain jäljet."""
-    P_ = [(-.10, -1.18), *[(-.14, r) for r in ASKELMA[::-1]], *AS.polku([(-.16, -2.45), (-.55, -4.2), PIHALLA], 7)]
+    """Hän on lähtenyt ovelta: raput alas, nimilaudan luo, johon hän jätti avaimen, ja siitä pihalle. Askelten hetket ovat ennen loppukuviota, joten kuvissa näkyvät vain jäljet."""
+    P_ = [(-.10, -1.18), *[(-.10, r) for r in ASKELMA[::-1]], *AS.polku([(-.04, -2.45), (.12, -3.30), (-.42, -4.6), PIHALLA], 8)]
     t1 = T("loppukuvio") - 2.5
     return AS.askeleet((-.10, -.80), 0.0, [*P_, (*PIHALLA, 0.0)], t1 - .8 * np.arange(len(P_) + 1)[::-1])
 
@@ -882,8 +916,8 @@ def _poispain(o):
 
 
 class Hiutale:
-    """Yksi lumihiutale laskeutuu kämmenelle ja sulaa näkyvistä: iho on lämmin. Kulkee käden mukana. (Pisara näytti mustalta reiältä.)"""
-    def __init__(self, o, av, t0, siirto):
+    """Yksi lumihiutale laskeutuu avaimelle hetkellä t0 ja jää siihen: rauta on kylmä. siirto = kohta avaimen akseleissa, koko = kerroin (1 = 5 mm)."""
+    def __init__(self, o, av, t0, siirto, koko=2.2):
         m = N.aine("Hiutale", (.92, .95, 1.0), .25)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (.6, .75, 1, 1)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .12
@@ -903,7 +937,7 @@ class Hiutale:
                     c, s = math.cos(sg * PI / 3), math.sin(sg * PI / 3)
                     tikku(u * r_, u * r_ + np.array([c * u[0] - s * u[1], s * u[0] + c * u[1]]) * .0009, .00012)
         self.h = PY.Q.verkko("hiutale", V, F, m)
-        self.av, self.t0, self.siirto = av, t0, np.array(siirto, float)
+        self.av, self.t0, self.siirto, self.koko = av, t0, np.array(siirto, float), koko
         o.joka(self.paivita)
 
     def paivita(self, t, i):
@@ -913,11 +947,10 @@ class Hiutale:
         c = W[:3, 3] + W[:3, :3] @ self.siirto                                            # siirto avaimen akseleissa: x = kämmenestä ulos
         y = max(0.0, -a) * .16                                                            # leijuu alas käden päälle
         c = c + np.array([.05 * math.sin(a * 2.1) * min(1, y * 14), .03 * math.sin(a * 1.4 + 1) * min(1, y * 14), y])
-        s = float(1 - S_(a, .45, 1.7))
         R = W[:3, :3]
         L_ = lambda k: Matrix([[*map(float, R[q] * k), float(c[q])] for q in range(3)] + [[0, 0, 0, 1]])
-        self.h.matrix_world = L_(np.array([1, max(s, .01), max(s, .01)]) * 1.5)
-        self.h.hide_render = s < .03 or a < -1.6
+        self.h.matrix_world = L_(self.koko)
+        self.h.hide_render = a < -2.4
 
 
 def ruhjeet(h):
@@ -933,25 +966,30 @@ def ruhjeet(h):
 
 
 def k10b(o):
-    """Loppukuvio: hän katsoo kämmenellään vanhaa avainta, joka ei sovi enää mihinkään. Sama kuva kuin ovella (p07c), nyt kuutamossa. Käsi vapisee vähän. Näppäyksellä lumihiutale on laskeutunut iholle, ja se sulaa. Seuraavassa kuvassa hän jo kävelee, avain nyrkissä."""
-    n1 = T("loppu_nappays_1")
-    ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.46, valotus=1.05, lumipeite=True)
-    h = mies(o, 2)
-    e = ME.seisoo(o, h, ko.maa, POIS, PIHALLA, a=1.3, nop=.25, rauha=.8, syv=.0)
-    t = o.t
-    vap = .0011 * np.sin(t * 2 * PI * 7.3) * (.6 + .4 * np.sin(t * 1.7)) + .0007 * np.sin(t * 2 * PI * 9.1 + 1)      # fysiologinen vapina 7-9 Hz, alle kaksi milliä
-    av, kes, maa_ = avainkuva(o, h, e, "R", POIS, vap)
-    Hiutale(o, av, n1 - .45, ju_iholla[av.name](.030, .021) + [.0006, 0, 0])
-    k = kes[0]
-    va = N.valo(o.s, tuple(k + maa_([-.75, -.05, .80])), tuple(k), 7, .45, (.74, .84, 1.0), "Kuu avaimessa")
-    vb = N.valo(o.s, tuple(k + maa_([1.0, .35, .55])), tuple(k), 5, 1.0, (.58, .72, 1.0), "Hangen heijaste")
-    va.visible_glossy = vb.visible_glossy = False
-    AL.vain(o, (va, vb), [*h.osat, *av.children])
+    """Loppukuvio: nimilauta lumessa niin kuin k06:n alussa, mutta nyt sen päällä on vanha avain. Hän on jättänyt molemmat, avaimen ja nimensä, ja jäljet vievät laudan vierestä pois. Häntä ei näytetä: teko kerrotaan jäljestään.
+    Kuun valo nousee ja laskee sävelen mukana (E, Fis, G, Fis, E), ja ensimmäisellä näppäyksellä lumihiutale laskeutuu avaimelle. (Avainta kämmenellä katsotaan vain kerran, ovella: "miksi tuota avainta katsotaan niin kuin kahdesti?", Niko, katselu 10.)"""
+    n1, n2 = T("loppu_nappays_1"), T("loppu_nappays_2")
+    ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.50, valotus=1.05, lumipeite=True)
+    q = pala_lumeen(ko, .016)
+    W = np.array(q.matrix_world)
+    lev, yl, pit = W[:3, 0], -W[:3, 1], W[:3, 2]                                          # laudan leveys, ylöspäin, pituus nimen puoleen päähän
+    pinta = lambda x, z: W[:3, 3] + yl * TA.PIELI_P / 2 + lev * x + pit * z
+    av = avain_pinnalla(pinta(-.020, .062), yl, lev * .52 - pit)
+    Hiutale(o, av, n1, [.0042, -.0215, .0006])
+    jaljet(o, ko, None, lahdon_jaljet(), paluun_jaljet(), askelten_jaljet(_lahto()))
+    c = pinta(0, .070)
+    v = N.valo(o.s, tuple(c + [-.95, -.55, .80]), tuple(c), 20, .30, (.62, .76, 1.0), "Kuu nimeen")
+    w = N.valo(o.s, tuple(c + [.60, .95, .45]), tuple(c), 5, .25, (.70, .80, 1.0), "Reuna avaimeen")
+    v.visible_glossy = False
+    kaari = lambda t: float(S_(t, o.t0 - .3, n1) * (1 - S_(t, n1 + .4, n2 + .3)))              # sävel nousee ja palaa
+    o.joka(lambda t, i: (setattr(v.data, "energy", 13 + 13 * kaari(t)), setattr(w.data, "energy", 3 + 4 * kaari(t))))
     DE._ei_heijastu(o)
+    u = lambda t: float(S_(t, o.t0 - 1.5, o.t1 + 1.5))
+    o.kamera(lambda t, i: (c + np.array([-.10, -.46, .50]) * (1.06 - .12 * u(t)), c + [-.055, -.010, 0], 42), 4.0, lambda t, i: c, keinu=.06)
 
 
 def k11(o):
-    """Toinen näppäys: hän kävelee pois talolta viistosti kameran ohi, pää painuksissa, avain nyrkissä. Viimeisellä soinnulla ikkunaan hänen takanaan syttyy valo. Hän ei näe sitä. Yö tummuu soinnun mukana, ja hiljaisuudessa palaa enää ikkuna. Sitten sekin sammuu."""
+    """Toinen näppäys: hän kävelee pois talolta viistosti kameran ohi, pää painuksissa, kädet tyhjinä. Viimeisellä soinnulla ikkunaan hänen takanaan syttyy valo. Hän ei näe sitä. Yö tummuu soinnun mukana, ja hiljaisuudessa palaa enää ikkuna. Sitten sekin sammuu."""
     n2, vi, lo = T("loppu_nappays_2"), T("viimeinen"), T("viimeinen", True)
     ko = Koti(o, iskut=iskut_oveen(), railon_valo=0.0, murtuu="poissa", kuu=.50, valotus=1.05, lumipeite=True)
     h = mies(o, 2)
@@ -961,7 +999,6 @@ def k11(o):
     e.katso(maa_, .62)
     e.katse(maa_, 1.0)
     DE.nayttele(o, h, e, (.5, .93), kangas=False)
-    nyrkki_kiinni(h, o, lambda q, s: 1.0)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": 1.0, "vakava": .3})
     ruhjeet(h)
     HU.Huuru(o, h, vali=2.6, voima=.5)

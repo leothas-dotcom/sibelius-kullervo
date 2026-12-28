@@ -448,20 +448,26 @@ def taivas_pois(o, maara):
 
 class Tahtikaaret:
     """Tähtitaivas kartan yllä: jokainen tähti piirtää taivaannavan ympäri kaarta niin kuin yön yli valotetussa kuvassa. Tunnit kuluvat. kierto(t) = kuljettu kulma (rad), voima(t) 0..1, napa = suunta (atsimuutti, korkeus).
-        suunta: -1 = oikea kierto pohjoisnavan ympäri (etelään päin katsottaessa vasemmalta oikealle, pohjoiseen päin vastapäivään), ranta = korkeus (sin), jolla tähdet syttyvät horisontin yllä, pisin = vanan pituus (rad)."""
-    def __init__(self, o, kierto, voima, napa, n=1500, R=14000.0, leveys=.00060, siemen=8, suunta=1, ranta=(.015, .12), teho=.55, pisin=1.55):
+        suunta: -1 = oikea kierto pohjoisnavan ympäri (etelään päin katsottaessa vasemmalta oikealle, pohjoiseen päin vastapäivään), ranta = korkeus (sin), jolla tähdet syttyvät horisontin yllä, pisin = vanan pituus (rad),
+        kansi = kuinka laajalta navan ympäriltä tähtiä on (1 - cos kulma), napatahti = kirkas tähti melkein navassa: se pysyy paikallaan, kun muut kiertävät."""
+    def __init__(self, o, kierto, voima, napa, n=1500, R=14000.0, leveys=.00060, siemen=8, suunta=1, ranta=(.015, .12), teho=.55, pisin=1.55, kansi=1.62, napatahti=False):
         from mathutils import Matrix, Vector
         self.o, self.kierto, self.voima, r, m_ = o, kierto, voima, np.random.default_rng(siemen), 40
         self.suunta, self.teho, self.pisin = suunta, teho, pisin
         a = np.array([math.cos(napa[0]) * math.cos(napa[1]), math.sin(napa[0]) * math.cos(napa[1]), math.sin(napa[1])])
         self.Q0 = Vector((0, 0, 1)).rotation_difference(Vector(a)).to_matrix()
-        th, ph = np.arccos(1 - r.random(n) * 1.62), r.uniform(0, 2 * np.pi, n)
+        th, ph = np.arccos(1 - r.random(n) * kansi), r.uniform(0, 2 * np.pi, n)
         u = np.linspace(0, 1, m_)                                                          # 0 = tähti nyt, 1 = 1,6 rad sitten
         f = ph[:, None] - suunta * 1.6 * u[None]
         w = leveys * np.clip(r.lognormal(-.35, .6, n), .5, 2.4)
+        if napatahti:
+            th[0], w[0] = .0045, leveys * 5.0
         V = np.stack([np.stack([np.sin(th + q * w)[:, None] * np.cos(f), np.sin(th + q * w)[:, None] * np.sin(f), np.broadcast_to(np.cos(th + q * w)[:, None], f.shape)], -1) for q in (-1, 1)], 2) * R
         i = (np.arange(n)[:, None] * m_ + np.arange(m_ - 1)).ravel() * 2
-        kirkas = np.repeat(np.clip(r.lognormal(-.6, .8, n), .15, 3.0), m_ * 2)
+        ki = np.clip(r.lognormal(-.6, .8, n), .15, 3.0)
+        if napatahti:
+            ki[0] = 11.0
+        kirkas = np.repeat(ki, m_ * 2)
         m, s, ul = uusi("Tahtikaari")
         ik, pi = s.m("MULTIPLY", s.attr("ika", "Fac"), 1.6), s.arvo("pituus", .02)
         hanta = s.m("SUBTRACT", 1, s.m("DIVIDE", ik, pi), raja=True)
@@ -627,10 +633,10 @@ def kotikierto(t):
     return float(M.pchip(np.array([x[0] - 1.5, *x]), np.array([0, .12, .42, .78, 1.45]), np.array([min(max(t, x[0] - 1.5), x[-1])]))[0])
 
 
-# Harjun näyttämön +y on oikeassa maailmassa kaakko (harju/pohja.npz: su = 133 astetta) ja etelä on atsimuutissa ETELA. Kamera katsoo melkein etelään, joten tähdet nousevat vasemmalta ja laskevat oikealle: myötäpäivään.
-ETELA = math.radians(43)
+# **Tähdet kiertävät MYÖTÄPÄIVÄÄN: nousevat vasemmalta, kulkevat yli ja laskevat oikealle.** Niko on sanonut tämän kahdesti (katselu 6 ja 28.12.2026 klo 17.2x: "Miksi sä yrität koko ajan laittaa nyt pyörimään vastapäivää?"): suuntaa ei muuteta.
+# Kaaren muoto on ympyrän kaari (Niko, katselu 10: "nyt se on tuommoinen laakea (...) pitäisikö se olla enemmän niin kuin ympyrän kaari?"): kiertokeskus on edessä siinä suunnassa, mihin reitti vie, joten tähdet nousevat ja laskevat ympyröinä sen ympäri. Ennen keskus oli kaukana horisontin alla ja kaaret laakeita.
 KATSE = math.radians(60)
-NAPA = (ETELA + math.pi, math.radians(62))                                             # pohjantähti selän takana, Suomen korkeudella
+NAPA = (math.radians(61.0), math.radians(6.0))                                         # keskellä paikallaan pysyvä Pohjantähti vähän taivaanrannan yläpuolella (Niko 28.12.2026: "voisiko pohjantähti olla vähän korkeammalla horisontissa?")
 
 
 # ---------- maailma ja taivas täyteen ----------

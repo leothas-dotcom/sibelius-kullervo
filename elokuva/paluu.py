@@ -222,7 +222,7 @@ def _kartalla(o):
         k = SA.Kartta(o, **SA.KARTTA_KOTI)
         SA.kartan_jatke(k)
         SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Tahtikaaret(o, SA.kotikierto, lambda t: .55 + .45 * float(S_(t, tl + 1.0, T("laajennus"))), SA.NAPA, n=2800, suunta=-1, ranta=(-.028, -.012), teho=.85, pisin=.50)
+        SA.Tahtikaaret(o, SA.kotikierto, lambda t: .55 + .45 * float(S_(t, tl + 1.0, T("laajennus"))), SA.NAPA, n=2300, suunta=1, ranta=(-.028, -.012), teho=.85, pisin=.80, kansi=.55, napatahti=True)
         o.joka(lambda t, i: DE._saada(k.m, "teho", SA.kotivalo(t) + 3.0 * math.exp(-max(t - tl, 0) / .5)))      # käyrät välähtävät lautasella, johon leikataan
         C, K, mm = SA.kotilento()(o)
     o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)
@@ -234,7 +234,7 @@ def p03b(o):
 
 
 def p04(o):
-    """Laajennus, sama siltateema kuin alussa mutta leveänä: tähdet kiertävät vasemmalta oikealle niin kuin etelätaivaalla, ja aika kuluu. Kun teema laskeutuu, on ilta ja ollaan taas bussissa (p04b)."""
+    """Laajennus, sama siltateema kuin alussa mutta leveänä: tähdet kiertävät Pohjantähteä ympyröinä myötäpäivään: nousevat vasemmalta ja laskevat oikealle, ja aika kuluu. Kun teema laskeutuu, on ilta ja ollaan taas bussissa (p04b)."""
     _kartalla(o)
 
 
@@ -389,6 +389,7 @@ def p05(o):
     ka = ohi * (1 - n) + keho(talo(X, TA.PAATY[0], 1.9)) * n
     e.katso(np.vstack([ka, ka[-1:]])[: e.n], .8)
     e.kadet_irti()
+    AS.kadet_irti_reisista(e, 4.5)
     DE.nayttele(o, h, e, .3, kangas=False)
     HA.HU.Huuru(o, h, vali=2.2, voima=1.4)
     omat = {q.name for ob in [*bus.osat, *bus.isa.children_recursive, *h.osat] if ob.type == "MESH" for q in ob.data.materials if q}      # bussi, hän ja laatikko kulkivat kartan läpi: ne ovat oikeita koko ajan

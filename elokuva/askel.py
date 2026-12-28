@@ -389,6 +389,14 @@ class Kaanto(M.Esitys):
         self.kadet_irti()
 
 
+def kadet_irti_reisista(e, aste):
+    """Kullervon reidet ovat paksummat kuin tallenteen ihmisen: käsivarret aukeavat olkapäästä muutaman asteen, etteivät sormet mene reisien läpi. Muuten liike on tallenteen."""
+    z = e.G["spine05"] @ np.array([0, 0, 1.0])
+    for p, sg in (("L", 1), ("R", -1)):
+        e.kaanna({f"{l}.{p}": 1 for l in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist")}, M.kierto_akselista(z, np.full(e.n, sg * math.radians(aste))))
+    return e
+
+
 def _lukko(koh, G, maassa, luut, p):
     """Tukijalan päkiä pysyy paikallaan niin kauan kuin jalka on maassa: nilkka kiertää päkiää."""
     v = luut[f"toe2-1.{p}"]["paa"] - luut[f"foot.{p}"]["paa"]

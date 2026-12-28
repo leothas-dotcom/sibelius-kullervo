@@ -1338,6 +1338,44 @@ def polvillaan(o, h, maa, su, a1, tR, tL, istuu, noja, paikka=(0, 0), paa=0.0, s
     return e
 
 
+def kengat_tiessa(e, h):
+    """Kengät tiehen asennossa polvillaan (y18, y18b, y19; Niko 28.12.2026: "eikä jalat ole niin kuin maassa kunnolla"). _polville nosti jalan sen verran kuin väärin painotettu kenkä venyi; kun kenkä on jäykkä (H.kantapaa_kengassa), nosto otetaan pois.
+    Polvillaan polvi ja päkiän paikka pysyvät, ja nilkka asettuu niiden väliin: vain säären ja jalkaterän kulma muuttuu. Etummainen jalka laskeutuu koko pohjalleen, ja polvi joustaa sen verran. Varpaiden luut ovat jo tien suuntaiset."""
+    H.kantapaa_kengassa(h)
+    X, j = np.array([1.0, 0, 0]), e.luut
+    for p in "LR":
+        nosto, tp = e.koholla[p]
+        P, taite = e.P(), j[f"toe5-1.{p}"]["paa"]                                             # kenkä taipuu pikkuvarpaan tyven kohdalta: siitä eteen se on litteänä tiessä
+        f, k, g = P[f"foot.{p}"], P[f"lowerleg01.{p}"], e.G[f"foot.{p}"]
+        sivu = g @ X
+        maali = P[f"toe2-1.{p}"] + e.G[f"toe2-1.{p}"] @ (taite - j[f"toe2-1.{p}"]["paa"]) - np.array([0, 1.0, 0]) * nosto[:, None]      # taite lepokorkeudelleen tiestä
+        v, d = g @ (j[f"foot.{p}"]["paa"] - taite), maali - k
+        tasoon = lambda a: a - sivu * (a * sivu).sum(1, keepdims=True)                        # jalkaterä kääntyy vain sivuakselinsa ympäri: ratkaistaan siinä tasossa
+        vt, dt = tasoon(v), tasoon(d)
+        lj, D = np.linalg.norm(vt, axis=1), np.linalg.norm(dt, axis=1)
+        ls = np.sqrt(((f - k) ** 2).sum(1) - ((d + v) * sivu).sum(1) ** 2)                    # säären pituus tasossa
+        u = dt / D[:, None]
+        c = np.clip((ls ** 2 - lj ** 2 + D ** 2) / (2 * D), -ls, ls)                          # nilkka polven ja päkiän välissä, kantapää ylhäällä
+        y = np.cross(sivu, u)
+        y *= np.sign((vt * y).sum(1, keepdims=True))
+        n1 = u * (c - D)[:, None] + y * np.sqrt(np.clip(ls ** 2 - c ** 2, 0, None))[:, None]  # taitteesta nilkkaan
+        ku = lambda a: np.arctan2((np.cross(vt, a) * sivu).sum(1), (vt * a).sum(1))           # jalkaterän lisäkulma sivuakselin ympäri
+        R = M.kierto_akselista(sivu, ku(n1) * S_(tp, .0, .35))
+        e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], maali + np.einsum("nij,nj->ni", R, v), np.ones(e.n), (k - P[f"upperleg01.{p}"]) * 9, tasan=True)
+        e.G[f"foot.{p}"] = R @ g
+        e.kaanna({f"toe{q}-1.{p}": 1.0 for q in range(1, 6)}, M.kierto_akselista(sivu, np.radians(9.0) * S_(tp, .0, .35)))      # kengän kärki kaartuu lepoasennossa ylöspäin: paino painaa sen litteäksi
+        for _ in range(5):                                                                 # polvi menee varpaiden yli: kantapää nousee päkiän ympäri juuri sen verran, ettei nilkka taivu yli ihmisen rajan
+            P, g = e.P(), e.G[f"foot.{p}"]
+            s_ = P[f"lowerleg01.{p}"] - P[f"foot.{p}"]
+            ku_ = np.degrees(np.arccos(np.clip(((g @ np.array([0, 0, 1.0])) * s_).sum(1) / np.linalg.norm(s_, axis=1), -1, 1)))
+            vaje = M.gauss(np.clip(NILKKA - ku_, 0, None), 2.5) * (1 - S_(tp, .60, 1.0))
+            if vaje.max() < .4:
+                break
+            R, pak = M.kierto_akselista(g @ X, np.radians(vaje)), P[f"toe2-1.{p}"]
+            e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], pak + np.einsum("nij,nj->ni", R, P[f"foot.{p}"] - pak), np.ones(e.n), (P[f"lowerleg01.{p}"] - P[f"upperleg01.{p}"]) * 9, tasan=True)
+            e.G[f"foot.{p}"] = R @ g
+
+
 def _iskukohta(e, su, i=-1):
     """Missä nyrkki ja tukikäsi osuvat tiehen: hartioista suoraan alas ja vähän eteen. Kehon akseleissa (nyrkki R, kämmen L)."""
     F, S = M.Ry(np.array(su)) @ np.array([0, 0, 1.0]), M.Ry(np.array(su)) @ np.array([1.0, 0, 0])
@@ -1347,6 +1385,10 @@ def _iskukohta(e, su, i=-1):
 
 
 LANTIO = ("root", "pelvis.L", "pelvis.R")
+
+
+KANTA_YLOS = 1.30                                                                       # polvillaan jalkaterä on melkein pystyssä ja kantapää varpaiden yläpuolella. Loivempi (.84) taittoi nilkan 29 asteeseen: "ei taida kenenkään ihmisen nilkka taipua tommoseen asentoon" (Niko 28.12.2026)
+NILKKA = 55.0                                                                           # säären ja kengän pohjan pienin kulma asteina: ihminen pääsee syvässä kyykyssä noin 50 asteeseen
 
 
 def _polville(e, su, maa, a1, tR, tL, istuu, P0, askel=.69, levea=0.0):
@@ -1364,12 +1406,14 @@ def _polville(e, su, maa, a1, tR, tL, istuu, P0, askel=.69, levea=0.0):
     lon = (P["upperleg01.L"] + P["upperleg01.R"]) / 2
     kaar = lambda w: np.sin(PI * np.clip(w, 0, 1))
     pk = {p: P0[f"toe2-1.{p}"] for p in "LR"}                                             # päkiä
-    kul, polvi = {"R": .84 * tR, "L": .84 * tL}, .043 - .011 * tL
+    kul, polvi = {"R": KANTA_YLOS * S_(tR, 0, .80), "L": KANTA_YLOS * S_(tL, 0, .70)}, .043 - .003 * tL      # kantapää nousee ennen kuin polvi osuu maahan
     L0 = pk["L"] + F * (askel * a1)[:, None] + S * (levea * a1)[:, None]
     L1 = pk["R"] + S * (((pk["L"] - pk["R"]) @ S) * 1.15)[:, None]
     pk["L"] = L0 * (1 - tL)[:, None] + L1 * tL[:, None] + Y * (.07 * kaar(a1) + .05 * kaar(tL))[:, None]
     for p, w in (("R", .012 + .005 * tR), ("L", .012 * tR + .005 * tL)):                # ajourassa tie on senttiä matalammalla kuin lantion kohdalla
-        pk[p] = pk[p] + Y * (maan(pk[p]) - maan(P0["root"]) + .004 + w)[:, None]                          # ja nilkan taipuessa kengän kärki painuu sentin
+        ko_ = maan(pk[p]) - maan(P0["root"]) + .004 + w
+        pk[p] = pk[p] + Y * ko_[:, None]                                                    # ja nilkan taipuessa kengän kärki painuu sentin
+        e.koholla = {**getattr(e, "koholla", {}), p: (ko_, tR if p == "R" else tL)}          # kengat_tiessa ottaa tämän takaisin
     nil = {}
     for p in "LR":
         v = P0[f"foot.{p}"] - P0[f"toe2-1.{p}"]
@@ -1472,8 +1516,8 @@ def y18(o):
     wo = S_(o.t, s2 + .35 * (s3 - s2), s3 + .15)
     e.rennot(su, {"L": 0.0, "R": .30 * S_(kl, .5, 1.3)}, w=S_(kl, .25, .7) * irti)
     e.kadet_irti(w=S_(kl, .25, .7) * irti)
-    _reidelle(e, su, "L", wv * irti, i=i2, osuus=.80, sisaan=.03 - .11 * (1 - wv), irti=.132)
-    ir = .140 + .035 * S_(o.t, s2, s2 + .5) * (1 - S_(o.t, s3 + .2, s3 + 1.0))                  # reisi liikkuu käden alla: käsi kevenee siksi aikaa
+    _reidelle(e, su, "L", wv * irti, i=i2, osuus=.80, sisaan=.03 - .11 * (1 - wv), irti=.157)
+    ir = .151 + .026 * S_(o.t, s2, s2 + .5) * (1 - S_(o.t, s3 + .2, s3 + 1.0))                  # reisi liikkuu käden alla: käsi kevenee siksi aikaa
     _reidelle(e, su, "L", S_(o.t, s2, s3) * irti, sisaan=.015, irti=ir)
     _reidelle(e, su, "R", wo * irti, irti=ir)
     nyr[1], kam_[1] = (float(maa(q[0], -q[2])) + NYRKKI_PINTAAN for q in (nyr, kam_))
@@ -1481,6 +1525,7 @@ def y18(o):
     ylos = S_(o.t, c3 + 1.35 * q3, c3 + 2.75 * q3)                                             # oikea nyrkki nousee: neljäs sointu tulee
     e.ote("L", "syrja", kam_, (0, 1, 0), etaisyys=.10 * (1 - wl), w=wl, sormet=F, kallistus=-24)
     e.ote("R", "syrja", nyr, (0, 1, 0), etaisyys=.10 * (1 - wr) + .26 * ylos, w=wr, sormet=F, kallistus=60 * ylos - 24)
+    kengat_tiessa(e, h)
     DE.nayttele(o, h, e, (lambda t: float(np.interp(t, o.t, .5 - .38 * wv + .88 * wl)), lambda t: float(np.interp(t, o.t, .5 - .38 * wo + .98 * wr))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .4 + .5 * S_(t, c2, c3), "viha": .35 * (1 - S_(t, c1, c2)) + .55 * S_(t, c3 + 1.2 * q3, o.t1)})
     hy = HU.Huuru(o, h, vali=1.7, voima=.35)
@@ -1553,6 +1598,7 @@ def y18b(o):
     e.ote("R", "syrja", nyr, (0, 1, 0), etaisyys=d, w=1.0, sormet=F, kallistus=60 * d / .26 - 24)
     e.katso(np.tile(nyr, (e.n, 1)), .25)
     e.katse(np.tile(nyr, (e.n, 1)), 1.0)
+    kengat_tiessa(e, h)
     DE.nayttele(o, h, e, (1.0, 1.1))
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .85 - .5 * float(S_(t, a[-1], o.t1)), "suru": .45 + .5 * float(S_(t, a[-1] - vali, o.t1))}, raapays=False)
     ol = PY.Otsalamppu(o, h, sytytys=lambda t: 1.0 if t < a[-1] - .5 / N.FPS else .5 * math.exp(-(t - a[-1]) / .05), teho=620, aito=True, alas=6)
@@ -1695,6 +1741,7 @@ def y19(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e, su, kou = _auringossa(o, h, maa, t, T("pizzicatot"))
     tukka_tuulessa(o, h, (.4, -1.0), lambda q: .30 * math.exp(-(q - t) / 1.6) + .08)
+    kengat_tiessa(e, h)
     DE.nayttele(o, h, e, kou)
     PY.Otsalamppu(o, h, sytytys=0.0)
     HU.Huuru(o, h, aurinko=HUURU_VALO, vali=2.2, voima=1.6)

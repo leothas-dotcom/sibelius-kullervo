@@ -2,7 +2,7 @@
 
 Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **10** = 28.12. klo 16.4x (versio 5, 4K, koko: "Melkein ollaan valmiita") · **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -34,6 +34,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Pysähtyminen tallenteessa | 6 | aikaa saa venyttää vain kohdassa, jossa **molemmat jalat ovat maassa**: tarkista tallenteesta ennen käyttöä (91_10: 12,70–12,90 ja 15,25–16,35; ei 12,45–12,60). Paikallaan oleva jalka lasketaan tasaiseksi (`askel.Tallenne(haara=...)`), ja kengän korkeus mitataan: `TUKI=12 NOPEA=1 KUVA=1 mittaa.py` |
 | Mikään ei mene läpi | 2 4 5 6 | **mitataan ennen kuin mitään näytetään:** `sovitus.py` näyttää ja mittaa asennon hänen oikealla vaatteisella kehollaan ilman Blenderiä, `mittaa.py` (NOPEA=1, ei ASENNOT) mittaa jokaisen ruudun, ja `tarkistus.py lapi` kertoo, onko kaikki mitattu nykyisestä koodista. `koko.py` ei anna videolle puhdasta nimeä ilman sitä. Tikku-ukko tai arvattu säde ei ole mittaus |
 | Kartta (korkeuskäyrät) | 1 2 4 6 | aina sama musta kartta kuin 1:24:ssä (`saumat.s02`): turkoosit käyrät, kultainen reitti kuvan reunaan asti, ei järveä, ei aurinkoa, ei päivää, reitti kulkee maalla. Karttaan leikataan suoraan. Ajan kulun kertovat vain koko taivaan täyttävät tähdet |
+| Tähtien suunta | 6 10 | **myötäpäivään: nousevat vasemmalta, laskevat oikealle.** Suuntaa ei muuteta mistään syystä, ei myöskään silloin, kun kaaren muotoa tai kuvakulmaa muutetaan |
 | Liian nopea liike | 3 4 5 | tallenteen oma vauhti. Jos aika ei riitä, liikettä lyhennetään tai leikataan, ei nopeuteta |
 | Pyörän vauhti | 1 2 4 5 | yksi nopeuskäyrä koko ajolle (`ajo.py`), musiikki näkyy railoissa ja kamerassa |
 | Myrsky ja sää | 1 4 5 | yksi voimakäyrä yli leikkausten, alkaa ennen huippua |
@@ -46,6 +47,20 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 10 asiat (28.12. klo 16.4x, versio 5: "Melkein ollaan valmiita tämän projektin kanssa", "erittäin hyvää työtä")
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | 12:41 | k06 | kävely rappusia alas: jalat kuin spagettia, ei aidon näköinen | tehty, pätkä lähetetty klo 17.26 tallenteen rinnalla: CMU 104_35 "slow walk", sama ihminen kuin metsäkävelyssä, sellaisenaan ja sama jalan lukitus (`kooda.basson_askeleet`). Rappuset jäävät kuvan ulkopuolelle: hän tulee ne alas, kun katsotaan hänen nimeään |
+| 2 | 12:52 | k07 | isän varjolla lumessa alien-kädet; mieti ensin, miltä isän varjon pitää näyttää | tehty: iso, tuttu mies talvitakissa ja rukkasissa, vaatteet oikeana geometriana (`takki.py`), sama kävely kuin hyväksytyssä kesän varjossa |
+| 3 | 13:09 | k08b | sormi menee otsasta läpi; mitä hän tekee ja miksi? Yksi idea, joka näkyy hyvin | tehty: **hän vahtii oven alta tulevaa valoa.** Huokauksella hän luovuttaa ja painaa päänsä, ja vasta sitten valoon astuu joku. Kädet eivät tee mitään eivätkä koske mihinkään |
+| 4 | 13:36 | k10b | avainta katsotaan kahdesti; lopun viimeistely kuntoon | tehty: hän on jättänyt avaimen nimilaudan päälle lumeen; näppäyksellä lumihiutale laskeutuu avaimelle, sitten hän kävelee pois kädet tyhjinä |
+| 5 | 13:47 | k11 | ikkunaan syttyvä valo ja näkymä taloon | **hyväksytty** ("Se minusta näyttää kauniilta") |
+| 6 | 7:18 | y19–y20 | käsien nosto luonnollinen loppuun asti | tarkistettu ruutu ruudulta: lasku jatkuu leikkauksen yli ja kädet ovat kyljillä vajaassa kahdessa sekunnissa |
+| 7 | 7:00 | y18 | kyykistyessä sukat menevät väärin eivätkä jalat ole kunnolla maassa; muuten hyvä. Välikuvasta klo 17.2x: "ei taida kenenkään ihmisen nilkka taipua tommoseen asentoon" | tehty: kantapää pysyy kengässä (`hahmo.kantapaa_kengassa`), kengän kärki litteänä tiessä, kantapää korkealla varpaiden yläpuolella ja nilkan kulma aina yli 55 astetta (`harju.kengat_tiessa`, `NILKKA`) |
+| 8 | 8:50 | p03b, p04 | tähtien kaari on laakea: pitäisikö sen olla ympyrän kaari? **Suunta pysyy myötäpäivään** (Niko klo 17.2x: "Mä oon kerran sanonut tästä jo") | tehty, pätkä lähetetty klo 17.18 ("C'est ça"): ympyrän kaaret myötäpäivään. Klo 17.2x: Pohjantähti vähän korkeammalle taivaanrannan yläpuolelle (`saumat.NAPA`, 6 astetta) |
+
+**Opit (katselu 10):** kun yksi asia muutetaan, jo päätetty pysyy: tähtien suunta kääntyi, vaikka vain kaaren muotoa pyydettiin · tallennetta ei "korjata" sen jälkeen, kun se on valittu: 91_10 astui samalle viivalle, ja sen jalkojen levittäminen teki spagetin. Vaihdetaan tallennetta (`build/elokuva/liike/`, haku pysähdyksistä) · eleellä pitää olla syy, joka näkyy seuraavassa kuvassa: hän katsoo valoa, ja seuraava kuva on se valo · nivelkulmat mitataan ihmisen rajoja vasten, ei vain kosketusta · apurin tulos katsotaan samalla silmällä kuin oma: nilkan 29 astetta meni apurilta läpi, koska siltä pyydettiin vain kosketusta.
 
 ## Katselun 9 asiat (28.12. klo 14.1x)
 | # | Aika | Kohta | Asia | Tila |
