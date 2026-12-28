@@ -95,6 +95,7 @@ OTOKSET = {
               jatkaa="W",
               reitti=[(111.3, (3.13, -10.61)), (114.5, (3.19, -10.56))], kamera=((-1.55, -5.75, .62), (1.9, -10.0, .80), 36), koko=(1248, 832), ajo=[(111.3, .50, .50, .98), (114.5, .51, .49, .88)]),
 }
+OTOKSET["Z"] = dict(t=(96.0, 97.0), maa="niitty", mita="koekuva: puukko vyöllä läheltä", liike=[dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 96.0), suunta=0, polvet=True, paikka=(-.8, 1.3))], katso=[(96.0, None, 0)], hengitys=[(96.0, 1.0, 1.2)], reitti=[(96.0, (-.8, 1.3)), (97.0, (-.8, 1.3))], kamera=((-1.75, 2.25, 1.02), (-.86, 1.36, .74), 62), koko=(1152, 768), ajo=[(96.0, .5, .5, 1.0), (97.0, .5, .5, 1.0)])
 OTOKSET["X"] = dict(t=(152.6, 154.0), maa="maki", mita="koekuva: näkymä laelta", liike=[dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 152.6), suunta=180, polvet=True, paikka=(.4, 1.2))], katso=[(152.6, None, 0)], hengitys=[(152.6, 1.0, 1.2)], reitti=[(152.6, (.4, 1.2)), (154.0, (.4, 1.2))], kamera=((.9, -5.2, 1.75), (.2, 10.0, .15), 27), koko=(1536, 1024), ajo=[(152.6, .5, .5, 1.0), (154.0, .5, .5, 1.0)])
 JARJESTYS = "NABCPKTUOWV"                                                              # L (sama tikkupeli jo alussa) jäi pois 28.12.: Niko, tikut vain kerran ja varjosta varjoon. Tieto säilyy, koska leikki.py laskee siitä, mihin tikut ovat aiemmin pudonneet
 VALOTUS = dict(L=-.45, K=-.40, U=-.45, V=-.35)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, ja maalari nostaa maiseman takaisin

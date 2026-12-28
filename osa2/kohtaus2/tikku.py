@@ -209,18 +209,29 @@ def esteet(maa):
 
 def valit(nimet):
     """Meneekö hän minkään läpi: oikea keho joka toisesta ruudusta puita, kiviä ja maata vasten. Tukan paksuus 35 mm ja vaatteen 12 mm lasketaan mukaan. Ajetaan aina ennen renderöintiä (Niko 28.12.2026: mikään ei mene toisen asian läpi)."""
-    pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True
+    pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True; f = J / "build/osa2/poika/tuppi.npz"; tu = np.load(f)["v"][::2] if f.exists() else None; ala = (pk.v[:, 1] > .40) & (pk.v[:, 1] < .86) & (np.abs(pk.v[:, 0]) < .19); kasi = pk.v[:, 1] < 0; W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); kasi = W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("wrist", "finger", "metacarpal", "lowerarm"))]].sum(1) > .5
     for ni in nimet:
-        q = OT.OTOKSET[ni]; a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = LI.esitys(ni, o, h); E = esteet(q["maa"]); lah, maassa = (9.0, "-", 0.0), (9.0, 0.0)
+        k1 = ni.islower()                                                                 # pienet kirjaimet = kohtaus 1, sama mittaus rannalla
+        if k1:
+            from unittest.mock import MagicMock; [sys.modules.setdefault(x, MagicMock()) for x in ("bpy", "bmesh", "mathutils", "mathutils.bvhtree")]      # maan muoto lasketaan ilman Blenderiä
+            sys.path.insert(0, str(J / "osa2/koe")); import liikkeet as L1, otokset as O1
+        q = (O1 if k1 else OT).OTOKSET[ni]; maa_ = (lambda x, y: L1.maa(x, y)) if k1 else (lambda x, y: OT.korkeus(q["maa"], x, y)); a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = L1.esitys(q, o, h, lambda k, t: (*O1.rata(ni, k)(t)[:2], .7)) if k1 else LI.esitys(ni, o, h); E = [] if k1 else esteet(q["maa"]); lah, maassa, tup = (9.0, "-", 0.0), (9.0, 0.0), (9.0, 0.0, ""); syva = (9.0, 0.0)
         for i in range(0, e.n, 2):
             if o.t[i] < a - .01: continue
             v = pk.karjet(e, i)
             for nm, x, y, r, z1 in E:
                 if abs(v[:, 0].mean() - x) > 1.6 or abs(v[:, 1].mean() - y) > 1.6: continue
-                z = v[:, 2] - float(OT.korkeus(q["maa"], x, y)); d = np.hypot(v[:, 0] - x, v[:, 1] - y) - r * (1 + .30 * np.exp(-np.maximum(z, 0) / .22) * (z1 > 9)) - paksu; d = np.where(z < z1, d, 9.0)
+                z = v[:, 2] - float(maa_(x, y)); d = np.hypot(v[:, 0] - x, v[:, 1] - y) - r * (1 + .30 * np.exp(-np.maximum(z, 0) / .22) * (z1 > 9)) - paksu; d = np.where(z < z1, d, 9.0)
                 if d.min() < lah[0]: lah = (float(d.min()), nm, float(o.t[i]))
-            g = (v[:, 2] - np.asarray(OT.korkeus(q["maa"], v[:, 0], v[:, 1]))).min(); maassa = min(maassa, (float(g), float(o.t[i])))
-        ok = lah[0] > .015 and maassa[0] > -.022; kaikki &= ok; print(f"{ni}: lähin este {lah[1]} " + (f"{1000 * lah[0]:.0f} mm ({lah[2]:.2f})" if lah[0] < 9 else "kaukana") + f", syvin kohta maassa {1000 * maassa[0]:.0f} mm ({maassa[1]:.2f})" + ("" if ok else "   <-- MENEE LÄPI"))
+            if tu is not None and i % 4 == 0:                                             # puukon tuppi lonkkaa ja käsiä vasten (tuppi seuraa lantiota)
+                G, P0 = e.G["root"][i], e.P()["root"][i] if i == 0 or "PR" not in locals() or PR[0] is not e else PR[1][i]
+                if "PR" not in locals() or PR[0] is not e: PR = (e, e.P()["root"])
+                q_ = ((tu - pk.luut["root"]["paa"]) @ G.T + PR[1][i]) @ C.T; nn = pk._normaali(v)
+                for ma, ko, nm in ((ala & ~kasi, .008, "lonkka"), (kasi, .0, "käsi")): dd, jj = cKDTree(v[ma]).query(q_); sg = ((q_ - v[ma][jj]) * nn[ma][jj]).sum(1); dd = np.where(sg < 0, -dd, dd) - ko; tup = min(tup, (float(dd.min()), float(o.t[i]), nm))
+            po = np.asarray(maa_(v[:, 0], v[:, 1])); g_ = v[:, 2] - po
+            if k1: ve = po < -.06; syva = min(syva, (float(g_[ve].min()), float(o.t[i]))) if ve.any() else syva; g_ = np.where(ve, 9.0, g_)      # veden alla pehmeä hiekkapohja antaa periksi: enintään 6 cm
+            maassa = min(maassa, (float(g_.min()), float(o.t[i])))
+        ok = lah[0] > .015 and maassa[0] > -.022 and tup[0] > -.004 and syva[0] > -.06; kaikki &= ok; print(f"{ni}: lähin este {lah[1]} " + (f"{1000 * lah[0]:.0f} mm ({lah[2]:.2f})" if lah[0] < 9 else "kaukana") + (f", hiekkapohjassa {1000 * syva[0]:.0f} mm ({syva[1]:.2f})" if syva[0] < 9 else "") + f", syvin kohta maassa {1000 * maassa[0]:.0f} mm ({maassa[1]:.2f}), tuppi: {tup[2]} {1000 * tup[0]:.0f} mm ({tup[1]:.2f})" + ("" if ok else "   <-- MENEE LÄPI"))
     print("kaikki irti" if kaikki else "KORJATTAVAA"); return kaikki
 
 

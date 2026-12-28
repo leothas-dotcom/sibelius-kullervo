@@ -30,7 +30,7 @@ Kullervo on kahdeksan. On elokuun viimeinen viikonloppu, ja mökkiläiset pakkaa
 
 Joutsenet lähtivät. Hän menee metsään ja alkaa leikkiä piilosta, vaikka ketään muita ei ole. Metsässä hän on etsijä, eikä kukaan ole piilossa. Kohtauksessa 4 hän on itse piilossa, eikä kukaan etsi.
 
-**0:53** Basso näppäilee tasaisesti. Hän seisoo ison kuusen edessä kasvot runkoa vasten ja laskee, yksi luku joka näppäyksellä. Näemme hänet takaa.
+**0:53** Basso näppäilee tasaisesti. Hän seisoo ison kuusen edessä kasvot runkoon päin, silmät kiinni, ja laskee: pieni nyökkäys joka näppäyksellä. Näemme hänet läheltä sivulta.
 
 **0:57** Yksi viulu soi todella korkealla. Hän kääntyy ja huutaa metsään: täältä tullaan! Kun viulut syöksyvät alas, pääskyt lähtevät puista ja lentävät järvelle.
 
