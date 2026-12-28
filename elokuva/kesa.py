@@ -810,7 +810,7 @@ def p14c(o):
     e = _oven_edessa(o, h, ko.maa)                                                       # hän seisoo samassa kohdassa kuin edellisessä kuvassa, kasvot oveen
     nojaa(e, .06 - .02 * S_(o.t, o.t0 + .5 * (k - o.t0), k))
     ylos = S_(o.t, o.t0 + .44 * (k - o.t0), o.t0 + .74 * (k - o.t0))
-    for p, x, z, w, v in (("R", .235, 1.55, ylos, .27), ("L", -.27, 1.57, S_(o.t, o.t0 + .62 * (k - o.t0), o.t0 + .88 * (k - o.t0)), .23)):      # nyrkit jäävät koholle samaan asentoon, josta kooda.k01 lyö
+    for p, x, z, w, v in (("R", .268, 1.55, ylos, .27), ("L", -.27, 1.57, S_(o.t, o.t0 + .62 * (k - o.t0), o.t0 + .88 * (k - o.t0)), .23)):      # nyrkit jäävät koholle samaan asentoon, josta kooda.k01 lyö
         hakkaa_nyrkilla(e, p, x, z, [k], w, v)
     DE.nayttele(o, h, e, lambda t: .3 + .65 * float(S_(t, o.t0 + .40 * (k - o.t0), o.t0 + .62 * (k - o.t0))), kangas=False)
     a = DE.seuraa(o, h, (2.2, -3.0, 2.4), (0, 0, 1.4), 70, 1.2, (.50, .66, 1.0), "Kuutamo")
