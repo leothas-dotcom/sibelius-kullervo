@@ -32,7 +32,7 @@
 4. Vain kohtauksia, jotka osataan. Karkea liikkuva versio äänen kanssa heti, ei luonnosten sarjaa.
 5. Tekijä päättää ja näyttää. Jos idea ei toimi, se sanotaan ja vaihdetaan.
 
-**Käsikirjoitus ja toimintatavat ovat nyt sivulla `KASIKIRJOITUS.md` (28.12. klo 15). Alla oleva 2b on sen vanhempi muoto.**
+**Käsikirjoitus: `KASIKIRJOITUS.md`. Työtapa: `README.md`, "Näin teen kohtauksen". Alla oleva 2b on vanha.**
 
 ## 2b. Työtapa (päätetty 28.12.2026 yöllä, I osan lokista 23.–24.12.; voimassa koko II osassa)
 **Mikä muuttui, kun I osa alkoi toimia.** 23.12. klo 15 asti oli tehty noin 29 ideaa, taustatutkimuksia ja raateja, eikä mikään liikkunut. Klo 15.26 yksi tekijä alkoi alusta, teki **yhden minuutin kunnolla** ja sai ensimmäisen "wau". Siitä jatkettiin: iskut mitatusta datasta, draama mitattiin (aalto = hän yrittää, hiljaisuus = mitä jäi), jokaiselle kohtaukselle **yhden lauseen pointti** ("hän haluaa lähelle, astuu askeleen liikaa, kaikki pakenee"), luettelo siitä, mitä kuvassa saa olla, viat moottoriin eikä kuviin, ja liikkuva video äänen kanssa samana yönä.

@@ -66,24 +66,6 @@ def nimi(im, t):
     a = float(S_(t, q[0], q[1]) * (1 - S_(t, q[2], q[3]))); return (im * (1 - a * _v["nimi"]) + np.array([74, 64, 54]) * a * _v["nimi"]).astype(np.uint8)
 
 
-def kasis():
-    """Portti: jokaisella otoksella on rivi käsikirjoituksessa (KASIKIRJOITUS.md), sama alkuhetki ja kaikki ruudut täynnä, ja valo jatkuu leikkauksen yli. Palauttaa puutteet."""
-    R_ = {}; V = []
-    for r in (J / "osa2/KASIKIRJOITUS.md").read_text(encoding="utf8").split("## Käsis", 1)[1].split("\n## ", 1)[0].splitlines():
-        x = [q.strip() for q in r.strip().strip("|").split("|")]
-        if len(x) == 7 and len(x[0]) == 1: R_[x[0]] = x
-    ed = None
-    for o in OT.JARJESTYS:
-        t = OT.OTOKSET[o].get("nakyy", OT.OTOKSET[o]["t"][0]); x = R_.get(o)
-        if x is None: V.append(f"{o}: ei riviä käsiksessä"); ed = None; continue
-        if abs(float(x[1]) - t) > .05: V.append(f"{o}: käsis {x[1]}, otoslista {t}")
-        if not all(x): V.append(f"{o}: tyhjä ruutu")
-        alku, loppu = ("varjo" if x[5].startswith("varjo") else "aurinko"), ("varjo" if "varjoon" in x[5] or x[5].endswith("varjo") else "aurinko")
-        if ed and ed[1] != alku and not ed[2]: V.append(f"{ed[0]} -> {o}: valo vaihtuu leikkauksessa ({ed[1]} -> {alku}), sano syy käsiksessä")
-        ed = (o, loppu, "valo:" in x[4])
-    return V
-
-
 def tarkista(video, t0):
     """Valmiista videosta: osuuko jokainen leikkaus otoslistan hetkeen, onko ääni samassa kohdassa kuin levytys, ja puuttuuko ruutuja (musta tai puolikas jono). Hetket musiikin aikaa; t0 = videon alku."""
     raw = lambda *x: subprocess.run(["ffmpeg", "-v", "error", *x, "-"], capture_output=True).stdout; f = np.frombuffer(raw("-i", video, "-vf", "scale=48:32,format=gray", "-f", "rawvideo"), np.uint8).reshape(-1, 32, 48).astype(np.float32); d = np.abs(np.diff(f, axis=0)).mean((1, 2))
@@ -96,9 +78,6 @@ def tarkista(video, t0):
 
 
 if __name__ == "__main__":
-    PUUTE = kasis(); print("käsis kunnossa" if not PUUTE else "KÄSIS: " + " · ".join(PUUTE))
-    if sys.argv[1] == "kasis": sys.exit()
-    if PUUTE and sys.argv[1].endswith(".mp4"): sys.argv[1] = sys.argv[1][:-4] + "_EI_KASISTA.mp4"
     if sys.argv[1] == "tarkista": tarkista(sys.argv[2], -HILJAA if len(sys.argv) < 4 else float(sys.argv[3])); sys.exit()
     if sys.argv[1] == "arkki":
         a, b, v = map(float, sys.argv[3:6]); w = int(sys.argv[6]) if len(sys.argv) > 6 else 480; A = []

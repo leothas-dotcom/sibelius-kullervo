@@ -5,12 +5,12 @@ Berglund / Bournemouth 1970, 14:02. **Kolmas versio 27.12.2026:** koko levytys k
 **Merkit:** **lihavoitu** = jokainen salissa huomaa · tavallinen = muusikko huomaa · (?) = epävarma tai todennäköinen. Soittimet ovat arvioita, koska kone erottaa puhaltimet heikosti. Levyn noin 50 hertsin hurina (G1) kuuluu läpi koko osan eikä ole soittoa.
 
 ## Mitä koko osassa tapahtuu
-1. **Kehtolaulussa on alusta asti pieni hankaus:** G Fis:ää vasten. Sama G on purkausten sisällä 11:43 ja viimeisissä huokauksissa 13:25. Osan kovin ja hiljaisin hetki on tehty samasta aineesta.
-2. **Koko osa odottaa kotia.** Matala Fis on pohjana kolmanneksen ajasta, ja se purkautuu H:lle kunnolla vasta aivan lopussa, 13:30.
-3. **Hiljaisin ele kasvaa kovimmaksi:** laskeva lause 0:08,5 kuiskataan ja 2:49 se on täysi orkesteri.
-4. **Luonto alkaa väkivallan kaiusta:** molemmat paimenet syttyvät siitä, mihin edellinen jäi.
-5. **Asiat jäävät kesken:** kiertävä sävelmä 3:46, nousu 11:13, viimeinen kierros 13:27. Vastaukset hiipuvat, ja lopussa niitä ei enää kuulu selvästi.
-6. **Mikään ei palaa samana.** Laulu on tumma (0:26), loistava (1:16), hyökyvä (2:33 ja 8:11) ja lopuksi hauras (12:29).
+1. **Heti ensimmäisessä soinnussa G hankaa Fis:ää vasten.** Samat kaksi säveltä hankaavat osan kovimmassa iskussa 11:43 ja aivan lopussa 13:25.
+2. **Basso soi pitkään Fis:llä, noin kolmanneksen koko ajasta.** Vasta 13:30 se siirtyy H:lle, ja silloin osa kuulostaa ensi kertaa loppuun soitetulta.
+3. **Kolmen sävelen melodia Gis–E–D soi 0:08 hyvin hiljaa.** 2:49 sama melodia tulee koko orkesterilla.
+4. **Klarinetin tanssimelodia alkaa kaksi kertaa, 4:14 ja 8:48.** Kummallakin kerralla orkesteri on iskenyt juuri ennen sitä.
+5. **Kolme melodiaa katkeaa ennen loppuaan:** 3:46, 11:13 ja 13:27.
+6. **Viulujen laulu soi viisi kertaa eri tavalla:** 0:26 tummana, 1:16 oktaavia korkeammalta, 2:33 ja 8:11 täydellä orkesterilla, 12:29 ohuena.
 
 ## 0:00–0:53 Kehto 1
 Laulu lapselle, mutta sen sisällä on koko ajan pieni hankaus: G painaa Fis:ää vasten ja antaa sitten periksi. Pohja on Fis:n varassa, joten koti (H) ei ole vielä alla. Se tulee vasta 0:28, kun laulu on jo alkanut.

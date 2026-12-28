@@ -10,7 +10,7 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
-| **KÄSIKIRJOITUS: tarina yhdellä lauseella, musiikin runko, käsis otos otokselta ja toimintatavat (lue ensin, ainoa voimassa oleva)** | `KASIKIRJOITUS.md` |
+| **Käsikirjoitus: mitä pojalle tapahtuu, 0:00–1:54 (lue ensin)** | `KASIKIRJOITUS.md` |
 | Nikon huomiot ja korjaukset (4g), tyyli ja valo, vanhat luonnokset | `EHDOTUS.md` |
 | Duuri ja molli koko osassa äänestä mitattuna | `musiikki/duuri_molli.json`, `duuri_molli.py` |
 | Tyyli, valo, työtapa (vanhat tarinaluonnokset eivät ole voimassa) | `EHDOTUS.md` |
@@ -41,6 +41,13 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
 Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`, poistetaan, kun video on koottu.
+
+## Näin teen kohtauksen
+1. Kuuntelen kohdan ja luen oppaasta, mitä siinä soi.
+2. Kirjoitan käsikseen, mitä poika tekee ja mitä siitä seuraa. Luen sen läpi: näkeekö joka lauseesta kuvan, ja seuraako kohta edellisestä.
+3. Katson, mitä on jo valmiina (luettelo alla), ja teen vain puuttuvan.
+4. Teen koko kohtauksesta karkean version äänen kanssa ja korjaan sen kerran. Katson leikkaukset ohjaajana: samassa paikassa, samassa säässä, sama suunta.
+5. Maalaan, mittaan ja näytän Nikolle. Hänen huomionsa muuttavat ensin käsistä, sitten kuvia.
 
 ## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)
 Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, mitä ei ole missään muualla. Kaikki muu tulee tästä. Uusi asia lisätään luetteloon samalla hetkellä.
