@@ -77,6 +77,26 @@
 
 **Uutta rakennettavaa kolme asiaa:** lauta ja tikut, jälki heinässä, linnut (maalarin vetoina kuin kohtauksen 1 pääskyset). **Vaikein, kokeillaan ensin:** ymmärtääkö K-kuvasta, että jälkiä on vain yhdet.
 
+## 4g. Nikon katselu 28.12. klo 14 (kohtaukset 1 ja 2 yhdessä) ja ohjaus sen jälkeen (VOIMASSA)
+**Hyvää, ei kosketa:** maalaus kokonaan ("just se, mitä toivoin"), alun maisema, pääskyt ja niiden vedenrenkaat, juoksu, pelto ja askeleet pellossa, tikut laudalla kohdassa 1:29.
+
+| # | Kohta | Mitä Niko tarkoitti | Miten korjataan |
+|---|---|---|---|
+| 1 | 0:15 | kivi hidastuu vedessä, joten hyppyjen välin pitää lyhentyä | samat viisi säveltä tasaisin välein, matkat 2,6 · 1,7 · 1,05 · 0,6 m, matalampi hyppy ja pienempi rengas joka kerta |
+| 2 | 0:17–0:31 | hän vain kokee asioita. Joutsenten pitäisi tulla hänen luokseen uteliaina, ja hänen tekonsa saa ne kääntymään | loiske houkuttelee perheen hänen luokseen, ja se pysähtyy parin metrin päähän. Hän seisoo hiljaa. **25,3 koko orkesteri paisuu sekunnissa: hän ei malta, astuu ja kurottaa kättä kohti.** 26,2 matala ryöppy: linnut kääntyvät pois. Into ajoi ne pois, ja siksi hän kävelee perään |
+| 3 | joutsenet | muistuttavat flamingoa | valokuvien mitat: vartalo pitempi ja matalampi, kaula paksumpi, sileä valkoinen reuna. Itse löydetty: vanavesi näytti narulta lintujen välissä |
+| 4 | 0:40 | ilme on karmiva, tunne ei välity | tunne on yksi: **pettymys, joka tulee hiljaa** (ne eivät palaa). Ei hampaita, ei levälleen avattuja silmiä. Kasvot sivulta tai viistosti, yksinkertaiset maalatut muodot (Gallen-Kallela, Schjerfbeck), pää laskee vähän |
+| 5 | 0:44–0:49 | kädet tärisevät ja menevät paidan läpi; hän voisi tehdä jotain, vaikka vilkuttaa, oikeasta tallenteesta | hän vilkuttaa joutsenille: käsi nousee lauseen alusta (44,2), poikanen katsoo taakseen, kääntyy 46,5, ja käsi laskee, kun lause ei palaa kotiin (47,3) |
+| 6 | 0:53 | varjosta ei voi mennä aurinkoon; tikut tulevat kahdesti | **otos L pois.** Varjo järvellä → sama pilvi → varjoisa metsä (otos A kokonaan 53,2 alkaen). Tikut nähdään ensi kerran vasta 1:29 |
+| 7 | metsän linnut | samat kauniit pääskyt kuin alussa, ei uusia | kohtauksen 1 `linnut` sellaisenaan huudoille |
+| 8 | 0:59–1:10 | eikö hän etsi jotain? | hän katsoo kahden rungon taakse. Kukaan ei ole siellä |
+| 9 | 1:15 | kamera kulkee oikealle, sitten yhtäkkiä ylös, ja seuraava kuva on oikealla | kamera jatkaa samaan suuntaan oikealle, niitty aukeaa. **Sääntö koko osaan: kameran suunta jatkuu leikkauksen yli** |
+| 10 | 1:42–1:46 | pää liikkuu liian nopeasti; hän voisi vain kurkistaa puun takaa | yksi hidas kurkistus: 102,0 esiin, 104,8 takaisin |
+| 11 | loppu | lähikuva: kukaan ei tullut etsimään | uusi otos **W** 108,1–111,3: kasvot puolittain rungon takana, hän katsoo, odottaa, katse laskee. O päättyy 108,1 |
+| 12 | yleisesti | jotkut liikkeet liian nopeita | jokainen tallenne omassa vauhdissaan (enintään 1,1-kertainen), mitataan koko listasta |
+
+**Ketju:** heitto houkuttelee linnut → hänen intonsa ajaa ne pois → hän seuraa, kunnes vesi syvenee → ne eivät palaa → hän vilkuttaa → pilvi, metsä: hän etsii jotakuta runkojen takaa → juoksee tuulen perässä → jäljet ovat vain hänen → kokoaa pelin yksin ja menee itse piiloon → kukaan ei tule.
+
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**
 

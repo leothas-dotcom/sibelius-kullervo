@@ -32,7 +32,7 @@ OTOKSET = {
     "z": dict(t=(0.0, 10.0), liike=("seiso", None), suunta=150, paikka=(2.72, .62), katso=[(0.0, (6.0, 5.5, .7))], kamera=((4.35, 1.35, 1.16), (2.70, .66, 1.10), 62), kourat=.3, ilme=[(0.0, "toivo_hymy_syntyy", 1.0), (4.9, "sammuu_kaukaisuus", 2.4)]),
 }
 JARJESTYS = "abcdefgh"
-MATKAT = (3.6, 5.3, 6.7, 7.9, 8.8)                                                       # kiven hyppyjen matkat (m)
+MATKAT = (3.2, 5.8, 7.5, 8.55, 9.15)                                                      # kiven hyppyjen matkat (m): vesi jarruttaa, joten väli lyhenee joka hypyllä 2,6 - 1,7 - 1,05 - 0,6 (Niko 28.12.)
 
 # koko perhe kulkee YHTÄ reittiä koko kohtauksen ajan, joten lintu ei hyppää leikkauksessa: vasemmalta ulapalta hänen eteensä, rantaa pitkin ja ulos selälle. Järjestys emo, isä, poikanen; hän tulee viimeisenä
 REITTI = [(-11.5, 9.6), (-9.0, 8.1), (-6.4, 6.5), (-3.9, 5.1), (-1.7, 3.75), (-.1, 2.55), (1.15, 1.80), (2.25, 1.85), (3.10, 2.60), (3.75, 3.95), (4.40, 5.80), (5.20, 8.20), (6.20, 11.1), (7.40, 14.6), (8.70, 18.8), (9.70, 23.5)]

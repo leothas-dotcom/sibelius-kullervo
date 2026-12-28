@@ -1,6 +1,7 @@
 """Kohtaus 2, "Kymmenen tikkua" (0:53,2-1:54,5): yksi poika, ei muita ihmisiä. Teema on yksinäisyys. Perustelut ja taulukko: osa2/EHDOTUS.md luvut 2b ja 4f.
 Hän haluaa leikkiä piilosta, leikkii sitä yksin niin kuin muita olisi, ja jää lopulta itse piiloon odottamaan, että joku etsisi.
-Kymmenen tikkua laudalla: kiven päällä on lauta kuin keinu ja sen matalalla päällä kymmenen tikkua rivissä. Joku potkaisee ylhäällä olevaa päätä, tikut lentävät, muut juoksevat piiloon, ja etsijä laskee puuta vasten ja lähtee etsimään.
+Kymmenen tikkua laudalla: kiven päällä on lauta kuin keinu ja sen matalalla päällä kymmenen tikkua rivissä. Joku potkaisee ylhäällä olevaa päätä, tikut lentävät, muut juoksevat piiloon, ja etsijä lähtee etsimään.
+Kamera kulkee vasemmalta oikealle leikkausten yli (Niko 28.12.). Järjestys ja perustelut: EHDOTUS.md luku 4g.
 
 KAKSI PAIKKAA, kummallakin omat metrinsä, z ylös, polun pinta noin 0:
   metsä  (A, B, C): poika kulkee +x suuntaan pitkin polkua y = 0; järvi on +y puolella; metsä loppuu ja niitty alkaa, kun x > 8,5. Otosten A ja B ruudut on maalattu 27.12.: niiden tietoja ei muuteta.
@@ -42,15 +43,15 @@ OTOKSET = {
                      dict(tallenne="16_33", suorista=.04, ajat=[(55.03, 1.03), (55.43, 1.71), (56.0, 2.3)], alku=55.08, li=.08, suunta=36), dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 55.8), alku=56.0, li=.3, suunta=36, polvet=True)],
               ankkuri=(53.32, "R", (.68, -7.98)), alusta=[(53.2, 53.80, "R", .064, -17)], katso=[(54.6, (2.80, -10.40, .72), .85, 1.0)],
               reitti=[(53.2, (0.25, -7.74)), (53.7, (0.92, -7.98)), (54.1, (1.31, -8.22)), (54.55, (1.57, -8.67)), (55.0, (1.91, -9.10)), (55.5, (2.10, -9.37)), (57.3, (2.14, -9.38))], kamera=_LEIKKI, koko=(1344, 896), ajo=[(53.2, .50, .50, .92), (57.3, .56, .50, .84)]),
-    "A": dict(t=(53.2, 59.3), nakyy=57.3, maa="metsa", mita="kävelee rannasta metsän varjoon kohti kameraa, askel joka näppäyksellä; auringossa 57,3-58,5; katoaa lähellä olevan rungon taakse 59,2",
+    "A": dict(t=(53.2, 59.3), maa="metsa", mita="järven varjosta suoraan varjoisaan metsään: kävelee rannasta kohti kameraa, askel joka näppäyksellä; huudolla auringossa 57,3-58,5; katoaa lähellä olevan rungon taakse 59,2",
               suunta=90, liike=("kavely", "142_08", 53.1, 59.4, .78, 5), nolla=(("kavely", .06), -.06), kadet=.76, ankkuri=(59.25, (-.35, 0)), jaloista=False,
               reitti=[(53.2, -6.9), (59.3, -.3)], kamera=((2.3, -1.15, 1.20), (-6.0, .55, 1.02), 34), koko=(1248, 832), ajo=[(53.2, .50, .50, .98), (59.3, .50, .49, .84)]),
-    "B": dict(t=(59.3, 70.6), maa="metsa", mita="yksi pitkä otos sivulta: seisoo auringossa toisen huudon ajan, jatkaa hitaammin, vilkaisee sivulle ja pysähtyy kahden mustan rungon väliin",
+    "B": dict(t=(59.3, 70.6), maa="metsa", mita="yksi pitkä otos sivulta: hän etsii jotakuta: katsoo yhden rungon taakse, siellä ei ole ketään; toisella huudolla pääskyt lehahtavat; katsoo toisen rungon taakse; kolmannella huudolla yksi pääsky, ja hän jää seisomaan",
               suunta=90, liike=[("91_18", [(57.6, 0.0), (77.6, 20.0)], False, 0)], nolla=(("kavely", 59.3, 59.9), 0.0), ankkuri=(59.3, (-.12, 0)),
               reitti=[(59.3, -.15), (70.6, 3.63)], kamera=((1.9, -6.6, 1.45), (1.9, 3.0, 1.16), 30), koko=(1440, 960), ajo=[(59.3, .43, .53, .80), (70.6, .55, .53, .76)]),
-    "C": dict(t=(70.6, 76.4), maa="metsa", mita="juoksee: kolme työntöä ovat kolme ensimmäistä juoksuaskelta, 74,35 ja 74,8 hidastavat askeleet jo valon puolella; 75,3 seisoo auringossa, ja kuva nousee latvoihin",
+    "C": dict(t=(70.6, 76.4), maa="metsa", mita="juoksee: kolme työntöä ovat kolme ensimmäistä juoksuaskelta, 74,35 ja 74,8 hidastavat askeleet jo valon puolella; 75,3 seisoo auringossa, ja kamera jatkaa oikealle, niin että niitty aukeaa hänen edellään",
               suunta=90, liike=[("104_08", [(69.88, 0.0), (72.31, 2.49)], False, 0), ("104_09", [(72.31, .29), (73.21, 1.19)], True, .10), ("104_09", [(73.21, .35), (74.35, 1.51), (74.80, 1.91), (75.8, 2.88), (99, 2.89)], True, .10)], ankkuri=(70.6, (3.55, .15)),
-              reitti=[(70.6, 3.67), (75.2, 11.45)], kamera=((7.95, -6.2, 1.45), (7.95, 3.0, 1.95), 22), koko=(2016, 1344), ajo=[(70.6, .24, .60, .46), (71.6, .33, .60, .46), (74.8, .72, .60, .46), (75.3, .73, .59, .47), (76.4, .74, .33, .52)]),
+              reitti=[(70.6, 3.67), (75.2, 11.45)], kamera=((7.95, -6.2, 1.45), (7.95, 3.0, 1.95), 17.11), koko=(2592, 1344), ajo=[(70.6, .298, .60, .358), (71.6, .368, .60, .358), (74.8, .665, .60, .358), (75.3, .705, .60, .360), (76.4, .775, .60, .366)]),
     "P": dict(t=(76.4, 86.6), maa="niitty", mita="seisoo auringossa ja hengästyneenä nauraa; tuuli juoksee heinässä kuin joku, ja hän juoksee sen perässä kolmesti (ryöpyt 78,4, 81,4, 84,4), aina pysähtyen: siellä ei ollut ketään",
               liike=[dict(tallenne="104_09", ajat=[(75.8, 2.88), (99, 2.89)], peili=True, suunta=180, oma=(2.6, 2.88), paikka=(-.80, -8.45)), dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 76.6), alku=77.2, li=.5, suunta=180, polvet=True), dict(tallenne="143_03", ajat=[(78.4, 1.10), (79.3, 2.0)], alku=78.25, li=.15, suunta=205, kaarre=(78.2, 79.0)), dict(tallenne="143_02", ajat=[(79.11, .243), (80.55, 1.683)], alku=79.11, li=.05, suunta=205),
                      dict(tallenne="40_10", ajat=[(80.1, 2.2), (81.5, 3.6)], alku=80.2, li=.2, suunta=205, oma=(.1, .6)), dict(tallenne="143_03", ajat=[(81.4, 1.10), (82.3, 2.0)], alku=81.35, li=.15, suunta=133, kaarre=(81.3, 82.0)), dict(tallenne="127_21", ajat=[(81.677, .027), (83.45, 1.80)], alku=81.68, li=.06, suunta=133),
@@ -72,14 +73,17 @@ OTOKSET = {
                      dict(tallenne="74_11", ajat=[(103.7, 0.0), (104.69, 1.0), (105.24, 1.55), (105.79, 1.0), (106.6, .2)], alku=103.85, li=.15, suunta=216, oma=(.02, .8), irti=(103.6, 104.1), paikka=(2.96, -10.78))],
               ankkuri=(100.15, "R", (.68, -7.98)), alusta=[(100.0, 100.32, "R", .064, -17)],
               reitti=[(94.2, (-1.11, -7.52)), (95.0, (-1.12, -7.55)), (98.9, (-1.09, -7.56)), (99.5, (-0.70, -7.35)), (100.0, (0.23, -7.78)), (100.3, (0.79, -7.99)), (100.7, (2.29, -8.91)), (100.95, (3.04, -9.66)), (101.2, (3.10, -10.27)), (101.9, (3.09, -10.66)), (102.3, (3.25, -10.50)), (103.1, (3.08, -10.67)), (103.6, (3.10, -10.68)), (104.7, (2.89, -10.77)), (105.1, (2.63, -10.92)), (105.7, (2.78, -10.82))], kamera=_LEIKKI, koko=(1344, 896), ajo=[(94.2, .47, .50, .80), (99.0, .47, .50, .80), (101.5, .54, .50, .90), (105.7, .56, .50, .86)]),
-    "O": dict(t=(105.7, 111.3), maa="niitty", mita="puun takaa niitylle: hän painautuu runkoa vasten ja pidättää naurua, puuska tulee heinää pitkin suoraan häntä kohti kuin joku etsisi; 106,7 se oli vain tuuli, menee ohi metsään; kumahduksilla hän katsoo sen perään, sitten niitylle, eikä siellä ole ketään",
+    "O": dict(t=(105.7, 108.1), maa="niitty", mita="puun takaa niitylle: hän painautuu runkoa vasten ja pidättää naurua, puuska tulee heinää pitkin suoraan häntä kohti kuin joku etsisi; 106,7 se oli vain tuuli, menee ohi metsään; kumahduksilla hän katsoo sen perään, sitten niitylle, eikä siellä ole ketään",
               jatkaa="U", liike=[dict(tallenne="40_10", ajat=("seisoo", .2, 3.9, 106.7), alku=106.6, li=.2, suunta=216, oma=(.1, .6))], katso=[(105.9, (.8, -5.5, .8), .7), (107.15, ("puuska", 4), .9), (108.1, (0, -4, .8), .9)],
-              reitti=[(105.7, (2.78, -10.82)), (106.2, (2.95, -10.73)), (106.7, (2.96, -10.77)), (111.3, (2.96, -10.77))], kamera=((4.35, -14.1, 1.50), (.9, -4.5, .40), 34), koko=(1344, 896), ajo=[(105.7, .50, .50, .95), (111.3, .50, .50, 1.0)]),
-    "V": dict(t=(111.3, 114.5), maa="niitty", mita="pilven varjossa: tyhjä lauta ja hajallaan olevat tikut edessä, takana puu, jonka takaa näkyy vielä vähän valkoista paitaa; hän on yhä piilossa",
+              reitti=[(105.7, (2.78, -10.82)), (106.2, (2.95, -10.73)), (106.7, (2.96, -10.77)), (111.3, (2.96, -10.77))], kamera=((4.35, -14.1, 1.50), (.9, -4.5, .40), 34), koko=(1344, 896), ajo=[(105.7, .50, .50, .95), (108.1, .50, .50, .98)]),
+    "W": dict(t=(108.1, 111.3), maa="niitty", mita="lähikuva niityn puolelta: puolet kasvoista rungon takaa; hän katsoo, odottaa, katse laskee: kukaan ei tullut etsimään",
               jatkaa="O",
+              reitti=[(108.1, (2.96, -10.77)), (111.3, (2.96, -10.77))], kamera=((1.75, -8.35, 1.22), (2.95, -10.60, 1.12), 70), koko=(1344, 896), ajo=[(108.1, .50, .50, 1.0), (111.3, .50, .50, .94)]),
+    "V": dict(t=(111.3, 114.5), maa="niitty", mita="pilven varjossa: tyhjä lauta ja hajallaan olevat tikut edessä, takana puu, jonka takaa näkyy vielä vähän valkoista paitaa; hän on yhä piilossa",
+              jatkaa="W",
               reitti=[(111.3, (2.96, -10.77)), (114.5, (2.97, -10.78))], kamera=((-1.55, -5.75, .62), (1.9, -10.0, .80), 36), koko=(1248, 832), ajo=[(111.3, .50, .50, .98), (114.5, .51, .49, .88)]),
 }
-JARJESTYS = "LABCPKTUOV"
+JARJESTYS = "ABCPKTUOWV"                                                              # L (sama tikkupeli jo alussa) jäi pois 28.12.: Niko, tikut vain kerran ja varjosta varjoon. Tieto säilyy, koska leikki.py laskee siitä, mihin tikut ovat aiemmin pudonneet
 VALOTUS = dict(L=-.45, K=-.40, U=-.45, V=-.35)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, ja maalari nostaa maiseman takaisin
 # linnut maalataan (maalaus.py): otos -> parvet. lahto = latva ja kaarto = missä parvi kääntyy syöksyyn, taulun osina (0-1); n = lintuja; hetket huudosta: syttyy, syöksy, pohjalla
 LINNUT = {"A": [dict(huuto=0, lahto=(.350, .30), kaarto=(.435, .19), pohja=(.405, .60), n=9)], "B": [dict(huuto=1, lahto=(.350, .30), kaarto=(.395, .225), pohja=(.375, .50), n=10), dict(huuto=2, lahto=(.355, .27), kaarto=(.39, .21), pohja=(.41, .36), n=1)]}
