@@ -88,7 +88,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **2:32** Koko orkesteri. Hän tulee puiden varjosta kalliolle täyteen ilta-aurinkoon, ja koko järvimaa aukeaa. Hän huohottaa, ja hartiat laskevat. Täällä mikään ei saa häntä kiinni.
 
-**2:41** Laulu himmenee, ja hän näkee mäen alla pienen kultaisen lahden. Siellä on kaksi valkoista pistettä ja yksi harmaa. Joutsenet ovat uineet niemen ympäri! 2:43 hän huutaa ja vilkuttaa. Ne eivät kuule. 2:46 hän lähtee juoksemaan suoraan alas niiden luo.
+**2:41** Laulu himmenee, ja hän katsoo taakseen. Hirveä ei näy. Hän pääsi karkuun! 2:43 häntä alkaa naurattaa. Edessä on pitkä kultainen heinärinne alas rantaan, ja 2:46 hän lähtee juoksemaan sitä alas, ihan vain siksi, että se on ihanaa.
 
 **2:49** Kovin kohta. Kaukaa näkyy iso kultainen rinne ja pieni poika, joka tulee sitä alas aivan liian lujaa. Hän ei pysty enää pysähtymään. Jalat pettävät, ja hän katoaa pitkään heinään. Samalla jokin välähtää ilmassa: puukko lentää tupesta.
 
@@ -104,15 +104,15 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **3:59** Viimeinen auringonsäde osuu heinään, ja siellä välähtää jotain. Hän nostaa päänsä. 4:04 se on poissa. 4:06 se välähtää uudestaan, heikommin. 4:11 hän kumartuu sen ylle. Aivan hiljaista.
 
-## 7. Rinnakkain (4:12–5:34)
+## 7. Riemu (4:12–5:34)
 
-**4:12** Se löytyi! Hän ponnahtaa pystyyn, ja puukko on taas tupessa. Hän juoksee riemuissaan rinteen alas rantaan, ja siellä ovat joutsenet. 4:14 hän kävelee rantaa pitkin, eikä hän huuda eikä ojenna kättään. Harmaa poikanen lähtee uimaan samaan suuntaan. 4:27 hän katsoo sivulleen: se on siinä yhä. Joku kulkee hänen kanssaan, ensimmäisen kerran.
+**4:12** Se löytyi! Hän ponnahtaa pystyyn, ja puukko on taas tupessa. 4:14 klarinetti alkaa tanssia, ja hän juoksee rinteen alas rantaan. 4:27 hän tulee rinteen varjosta täyteen ilta-aurinkoon.
 
-**4:45** Hän alkaa juosta, ja poikanen pysyy rinnalla. He menevät pitkää hiekkasärkkää ulos lahdelle, hän vedessä nilkkoja myöten ja poikanen vieressä. 4:57 kolme isoa hyppyä. 4:59 viimeinen ja korkein. Näin iloinen hän ei ole ollut kertaakaan.
+**4:43** Me näemme hänen takanaan tummansinisen ukkospilven, hän ei. 4:45 hän juoksee matalaa hiekkasärkkää ulos järvelle, vettä nilkoissa, niin että pisarat lentävät. Hän menee kauemmas kuin on koskaan mennyt. 4:57 kolme isoa hyppyä. 4:59 viimeinen ja korkein.
 
-**5:00** Hypyssä puukko lentää taas tupesta ja putoaa nyt särkän viereen syvään veteen. 5:03 basso häviää melodian alta. Hän tietää heti, mitä kävi: hän katsoo vyötään. Vesi on kirkasta, ja puukko näkyy pohjalla. Se on syvemmällä kuin hän on koskaan käynyt.
+**5:00** Hypyssä puukko lentää taas tupesta ja putoaa särkän viereen syvään veteen. 5:03 basso häviää melodian alta. Hän tietää heti, mitä kävi: hän katsoo vyötään. Vesi on kirkasta, ja puukko näkyy pohjalla. 5:12 hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.
 
-**5:15** Emo kutsuu, ja joutsenet uivat ruovikkoon, jonka reunassa on kaatunutta vaaleaa viimevuotista ruokoa. 5:21 ukkospilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy. 5:28 salama: hetken pohja näkyy, ja puukko on siellä. 5:33 aivan hiljaista. Hän vetää henkeä.
+**5:21** Ukkospilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy. 5:28 salama: hetken pohja näkyy, ja puukko on siellä. 5:33 aivan hiljaista. Hän vetää henkeä.
 
 ## 8. Isän puukko (5:34–7:20)
 
@@ -142,7 +142,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **9:02** Hän astuu mökin pihaan, ja lamppu syttyy. Joku huomasi hänet! Hän odottaa. 9:12 lamppu sammuu itsestään. Siellä ei ole ketään.
 
-**9:20** Rannassa mökkiläisten nuotio hehkuu vielä. Vieressä alkaa ruovikko, ja joutsenet nukkuvat sen reunassa. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu hiilloksen ääreen lämmittelemään.
+**9:20** Rannassa mökkiläisten nuotio hehkuu vielä. Vieressä alkaa ruovikko, jonka reunassa on kaatunutta vaaleaa viimevuotista ruokoa. Siellä nukkuu joutsenperhe, sama kuin aamulla. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu hiilloksen ääreen lämmittelemään.
 
 **9:44** Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Siinä kohdassa pohja näkyy, hiekan jyvät ja kivet. Hän muistaa, miten puukko löytyi heinästä: valo osui siihen, ja se välähti. Hän nostaa päänsä ja katsoo mustaa järveä. 9:58 hän tietää, mitä tekee.
 
