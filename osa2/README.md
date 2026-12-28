@@ -10,7 +10,8 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
-| **Käsikirjoitus: teema, tarina ja kaikki kohtaukset** (odottaa Nikon mielipidettä) | `KASIKIRJOITUS.md` |
+| **Suunta, työtapa ja kohtaus 2 (voimassa 28.12.: teema yksinäisyys, yksi hahmo, yksi kohtaus kerrallaan)** | `EHDOTUS.md` luvut 2a, 2b ja 4f |
+| Hylätty pitkä käsikirjoitus (vain musiikkihavaintojen lähde) | `KASIKIRJOITUS.md` |
 | Duuri ja molli koko osassa äänestä mitattuna | `musiikki/duuri_molli.json`, `duuri_molli.py` |
 | Tyyli, valo, työtapa (vanhat tarinaluonnokset eivät ole voimassa) | `EHDOTUS.md` |
 | Sibelius, vuoden 1892 arvostelut, tutkijat (osan kulku luvussa 1 on vanhentunut) | `tutkimus/musiikki_ja_aikalaiset.md` |
@@ -54,7 +55,16 @@ bash osa2/kohtaus1/aja.sh "a b c"              # paidat, ruudut ja maalaus, kaks
 ```
 `maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (laskokset muotoiltu, kangasta ei lasketa; paita housuissa) · `kuvaus.py` renderöijä · `kasvokirjasto.py`, `kasvosiirto.py`, `ilmeet.py` oikeiden lasten ilmeet pojan lihaksiksi · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
 
-**Seuraavaksi:** Nikon sanat kohtauksesta 1 (versio 4, `runs/osa2_kohtaus1/`). Kohtaus 2 "Ohi" (EHDOTUS 4c) on rakenteilla kansiossa `kohtaus2/`: varjo ja liikkeet, metsä, niitty, raakaversio, maalaus.
+**Kohtaus 2, "Kymmenen tikkua" (0:53,2–1:54,5), `osa2/kohtaus2/`:** hän leikkii kymmentä tikkua laudalla yksin niin kuin muita olisi, ja jää lopulta itse piiloon odottamaan, että joku etsisi. Kaikki ohjataan tiedostosta `otokset.py` (otokset L A B C P K T U O V). `liikkeet.py` liike tallenteista · `tikku.py` tikku-ukko ja mittaukset ilman Blenderiä · `metsa.py`, `niitty.py` paikat · `leikki.py` lauta, tikut, puuskat, jälki heinässä · `maalaus.py` maalari, linnut huudoilla ja pilven varjo mollissa.
+```
+.venv/Scripts/python.exe osa2/kohtaus2/tikku.py tarkista LPKTUOV                                  # aina, kun liike muuttuu; ensin: tikku.py reitit
+LAITE=CPU LUONNOS=1 bash osa2/yksi.sh ../osa2/kohtaus2/kuvaus.py build/osa2/ruudut2/rP 2400 P .5 6 0:999:4      # raakaversio, yksi Blender kerrallaan
+bash osa2/kohtaus2/yo.sh "L P K T U O V C"                                                          # täysi koko ja maalaus perässä
+KOHTAUS=2 LAHDE=r .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py <ulos.mp4>                       # KOHTAUS=12 = molemmat kohtaukset
+```
+**Kasvot:** `kohtaus1/kasvorigi.py` ja `kasvot.py`: 52 ilmemuotoa (MakeHuman Faceunits, CC0), joita ajaa oikean ihmisen ilme videolta mitattuna; lepokasvo korjattu 9-vuotiaan pojan mittoihin. Lähteet `kohtaus1/kasvolahteet.md`.
+
+**Seuraavaksi:** kohtauksen 2 raakaversio äänen kanssa, yksi korjaus, maalaus; kohtauksen 1 lähikuvaan uudet kasvot (versio 5).
 
 **Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
 
