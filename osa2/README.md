@@ -42,6 +42,26 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 
 Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`, poistetaan, kun video on koottu.
 
+## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)
+Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, mitä ei ole missään muualla. Kaikki muu tulee tästä. Uusi asia lisätään luetteloon samalla hetkellä.
+
+| Asia | Yksi ja ainoa paikka | Kaksoiskappale, jota ei enää käytetä uuteen |
+|---|---|---|
+| Poika: keho, paita, tukka, kasvot, ilmeet | `kohtaus1/poika8.py`, `poika8_muoto.py`, `kasvot.py`, `kasvorigi.py` | `koe/poika.py`, `ilmeet.py`, `kasvosiirto.py` |
+| Haarapääskyt | `kohtaus1/maalaus.py: linnut` (rata listana, jäävät puiden taakse) | poistettu 28.12. |
+| Joutsenperhe | `koe/joutsen.py` | – |
+| Iso mänty (ikihonka) | `koe/ranta.py: honka` (ranta, niitty ja piilopuu) | `metsa.py: manty` on nuori metsämänty |
+| Metsän kuuset ja aluskasvit | `kohtaus2/metsa.py` | – |
+| Heinäniitty, talo, polku, puuska, jälki | `kohtaus2/niitty.py`, `leikki.py` | `metsa.py: heina` (niityn reuna otoksessa C) |
+| Järvi ja vesi | `kohtaus1/rantavesi.py: vesi` | `metsa.py: jarvi`, `niitty.py: jarvi` (kaukana näkyvä pinta) |
+| Taivas ja kumpupilvet | `kohtaus1/maisema.py: pilvet` | – (niitty käyttää samoja) |
+| Pilven varjo | `kohtaus2/maalaus.py: pilvi` | `kohtaus1/maalaus.py` 51,1 (varjo rannalta) |
+| Aurinko | sama suunta ja lämpö: `maisema.valo` | – |
+| Maalari: vedot, ääriviiva, roiske, rengas | `koe/maalari.py`, `kohtaus1/maalaa_kuva.py`, `maalaus.py` | – |
+| Renderöinti, kokoaminen, tarkistus | `kuvaus.py`, `kohtaus1/kokoa.py` | – |
+
+**Jatkuvuus, tarkistetaan jokaisesta leikkauksesta ennen renderöintiä:** sama paikka ja saman näköinen kasvusto · valo ja sää jatkuvat · kameran suunta jatkuu · hän jatkaa samasta asennosta ja samasta syystä · mikään ei tapahdu kahdesti.
+
 **Kokeen ajo:**
 ```
 BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
