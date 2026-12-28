@@ -3,7 +3,7 @@ Kesäpäivä. Poika kahlaa rannassa yksin, pysähtyy ja heittää kiven. Renkaid
 Kun laulu sammuu, vesi syvenee, hän pysähtyy ja jono jatkaa. Poikanen katsoo kerran taakseen. Hän jää, ja lähtee kotiin päin.
 Kolme tekoa: heittää, kävelee mukana, jää. Kävely on koko kohtauksessa samaa tallennetta 142_01 (seisoo, lähtee, kävelee, pysähtyy neljä kertaa). Yksi lähikuva, jossa hymy sammuu.
 liike = (tallenne, [(musiikin hetki, tallenteen hetki)...]) tai ("kavely", [askelten hetket]) tai ("seiso", None); suunta asteina (90 = oikealle, 180 = järvelle, 0 = rantaan); paikka = jalkojen paikka hetkellä "ankkuri" (oletus otoksen alku); jatko = hetki, josta alkaen hän seisoo
-katso = [(hetki, kohde)]: kohde (x, y, z) tai joutsenen numero; heijaste = [(hetki, teho)]: auringon heijastus vedestä; poika=False: hän ei ole kuvassa; ajo = rajaus ison taulun yli [(hetki, keskikohta x, y, leveys)] taulun osina."""
+katso = [(hetki, kohde)]: kohde (x, y, z) tai joutsenen numero; heijaste = [(hetki, teho)]: auringon heijastus vedestä; aurinko = (teho, kulma): lähikuvan pehmeämpi aurinko; poika=False: hän ei ole kuvassa; ajo = rajaus ison taulun yli [(hetki, keskikohta x, y, leveys)] taulun osina."""
 import math
 
 import otokset1 as O
@@ -25,11 +25,11 @@ OTOKSET = {
     # yksi lähtö: hän kävelee mukana, vesi syvenee, hän pysähtyy ja jono jatkaa (Niko: "se 1 kerta riittää")
     "e": dict(t=(31.3, 40.1), liike=("142_01", [(31.2, 6.65), (36.6, 12.05), (40.2, 12.2)]), suunta=138, paikka=P2, jatko=36.6, katso=[(31.3, 1)], kamera=((6.6, -4.3, 1.75), (3.3, 3.4, .95), 26), kourat=.3, joutsenet=True, koko=(1728, 864), ajo=[(31.3, .36, .53, .56), (37.4, .47, .52, .56), (40.1, .50, .51, .62)]),
     # ainoa lähikuva: hymy sammuu, kun alun musiikki palaa (oikea 9-vuotias, UpStory)
-    "f": dict(t=(40.1, 44.2), liike=("seiso", None), suunta=152, paikka=P3, katso=[(40.1, (4.6, 6.6, .7))], kamera=((2.18, 4.54, 1.03), (2.79, 2.86, .94), 62), kourat=.3, ilme=[(40.1, "haikeus_poika", .05)], koko=(1152, 768), ajo=[(40.1, .47, .425, .85), (44.2, .46, .415, .79)]),
+    "f": dict(t=(40.1, 44.2), liike=("seiso", None), suunta=152, paikka=P3, katso=[(40.1, (4.6, 6.6, .7))], kamera=((2.18, 4.54, 1.03), (2.79, 2.86, .94), 62), kourat=.3, ilme=[(40.1, "sammuu_kaukaisuus", 2.4)], aurinko=(.60, 9), heijaste=[(40.1, 3.0)], koko=(1152, 768), ajo=[(40.1, .47, .425, .85), (44.2, .46, .415, .79)]),
     "g": dict(t=(44.2, 49.0), rantaan=True, liike=("seiso", None), suunta=150, paikka=P3, katso=[(44.2, 1)], kamera=((8.6, 13.4, 2.50), (3.6, 6.0, .60), 42), kourat=.3, joutsenet=True),
     "h": dict(t=(49.0, 53.4), liike=("82_10", [(48.9, .02), (51.3, .60), (53.6, 2.90)]), suunta=60, paikka=P3, kamera=SUURI, kourat=.3, joutsenet=True, koko=(1344, 2100), ajo=[(49.0, .55, .612, .74), (53.4, .54, .60, .80)]),
     # kasvokoe, ei kuulu kohtaukseen: hymy syntyy, laantuu ja sammuu haikeudeksi
-    "z": dict(t=(0.0, 10.0), liike=("seiso", None), suunta=150, paikka=(2.72, .62), katso=[(0.0, (6.0, 5.5, .7))], kamera=((4.35, 1.35, 1.16), (2.70, .66, 1.10), 62), kourat=.3, ilme=[(0.0, "hymy_hidas", .1), (4.9, "haikeus_poika", .25)]),
+    "z": dict(t=(0.0, 10.0), liike=("seiso", None), suunta=150, paikka=(2.72, .62), katso=[(0.0, (6.0, 5.5, .7))], kamera=((4.35, 1.35, 1.16), (2.70, .66, 1.10), 62), kourat=.3, ilme=[(0.0, "toivo_hymy_syntyy", 1.0), (4.9, "sammuu_kaukaisuus", 2.4)]),
 }
 JARJESTYS = "abcdefgh"
 MATKAT = (3.6, 5.3, 6.7, 7.9, 8.8)                                                       # kiven hyppyjen matkat (m)

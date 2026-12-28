@@ -17,6 +17,7 @@ import poika as PO
 C, NIMI = H.C, "poika8"
 import poika8_muoto                                                                  # noqa: E402,F401
 LAHJE, HIHA, VYO = .235, .62, .795                                                        # lahkeen suu (osuus pituudesta), hihan pituus (osuus käsivarresta), housujen vyötärö (m lepoasennossa)
+KULMAT = "eyebrows/eyebrow001/eyebrow001"
 AKSELI = .012                                                                             # vartalon pystyakselin syvyys (m)
 H.ASUT[NIMI] = dict(H.ASUT["lapsi"], reppu=0, lahje=-9, vaatteet=[("sarkahousut", H.VAATE / "pants01_cc0/clothes/toigo_wool_pants", "Pants_wool.png", None, {}), ("paita", H.VAATE / "shirts02_ccby/clothes/elvs_male_boho_top1", "bohotop1.png", None, {})])
 
@@ -30,7 +31,10 @@ def tukka(siemen=8, n=17000, m=7):
     tupsu = np.argmin(((juuri[:, None] - juuri[r.integers(0, len(juuri), 420)][None]) ** 2).sum(-1), 1); hajo = r.normal(0, .52, (420, 3))[tupsu] + r.normal(0, .16, (len(juuri), 3)); kork = np.clip((juuri[:, 1] - juuri[:, 1].min()) / np.ptp(juuri[:, 1]), 0, 1)
     reuna = np.clip((kork - .10) / .35, 0, 1); pit = (.004 + .026 * reuna) * r.uniform(.6, 1.25, 420)[tupsu] * r.uniform(.8, 1.2, len(juuri)); d = nor * .46 + kampa * .80 + hajo * .50; d /= np.linalg.norm(d, axis=1, keepdims=True); P = [juuri - nor * .001]
     for k in range(1, m): d = d + kampa * .16 - nor * .10; d /= np.linalg.norm(d, axis=1, keepdims=True); P.append(P[-1] + d * (pit / (m - 1))[:, None])
-    np.savez(f, S=np.stack(P, 1).astype(np.float32), sav=np.clip(.5 * r.random(420)[tupsu] + .5 * r.random(len(juuri)), 0, 1).astype(np.float32))
+    S, sav = np.stack(P, 1), np.clip(.5 * r.random(420)[tupsu] + .5 * r.random(len(juuri)), 0, 1); x, y, z = np.abs(juuri[:, 0]), juuri[:, 1], juuri[:, 2]
+    yla = (y >= 1.278) & (z > .012) & (z < .074); al = S[..., 1].min(1); ra = np.where(z > .056, 1.262, 1.273) + .013 * r.random(420)[tupsu] + .004 * r.random(len(juuri)); k_ = np.where(yla & (al < ra), np.clip((y - ra) / np.maximum(y - al, 1e-4), .2, 1), 1.0); S = S[:, :1] + (S - S[:, :1]) * k_[:, None, None]      # korvan yllä tukka ulottuu korvan yläreunaan muttei sen päälle
+    korvalla = (x > .0724) & (y < 1.278) & (z > .010) | ((np.abs(S[..., 0]) > .062) & (S[..., 1] > 1.222) & (S[..., 1] < 1.267) & (S[..., 2] > .018) & (S[..., 2] < .062)).any(1); S, sav = S[~korvalla], sav[~korvalla]      # yksikään hius ei kasva korvassa eikä valu sen päälle (mitattu korvan paikasta)
+    np.savez(f, S=S.astype(np.float32), sav=sav.astype(np.float32))
 
 
 def m_pellavatukka():
@@ -55,7 +59,23 @@ class Poika8(H.Ihminen):
             else: continue
             ob.data.materials[0] = m; self.materiaalit[ob.name.split("_")[1]] = m
         self.paita = next(o for o in self.vaatteet if o.name.endswith("paita")); self.hius.data.materials[0] = m_pellavatukka(); [setattr(q.inputs['Material'], 'default_value', self.hius.data.materials[0]) for q in self.hius.modifiers['Kayrat'].node_group.nodes if q.bl_idname == 'GeometryNodeSetMaterial']
-        self._rinta_sisaan(); self.muotoile()
+        self._rinta_sisaan(); self._kasvojen_pinta(); self.muotoile()
+
+    def _kasvojen_pinta(self):
+        """Lapsen kasvojen värit (mitattu maalauksista, build/osa2/kasvot2/mittaus): poskissa punaa, ripset vaaleat, silmä kiiltää pehmeästi eikä peilaa aurinkoa tai valkoista paitaa pupillin päälle, maitohampaat vaaleat."""
+        o = {q.name.split("_")[-1]: q for q in self.vaatteet}; me = self.ob.data; v = self.v[self.kay]; co = np.zeros(len(v), np.float32); me.attributes["puna"].data.foreach_get("value", co)
+        pu = np.exp(-(((np.abs(v[:, 0]) - .041) / .022) ** 2 + ((v[:, 1] - 1.235) / .018) ** 2 + ((v[:, 2] - .125) / .040) ** 2)); me.attributes["puna"].data.foreach_set("value", np.maximum(co, 2.3 * pu).astype(np.float32))
+        b = next(n for n in o["silmat"].data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Coat Weight"].default_value, b.inputs["Specular IOR Level"].default_value, b.inputs["Roughness"].default_value = 0.0, .06, .30
+        nt = b.id_data; tx = next(n for n in nt.nodes if n.type == "TEX_IMAGE"); ero, mk, kir, vaa, sek = (nt.nodes.new(x) for x in ("ShaderNodeSeparateColor", "ShaderNodeMath", "ShaderNodeVectorMath", "ShaderNodeVectorMath", "ShaderNodeMix")); mk.operation, vaa.operation, kir.operation, sek.data_type = "MULTIPLY_ADD", "MULTIPLY_ADD", "MULTIPLY", "RGBA"      # iiris vaaleansiniseksi (kuvan iiris on tumma turkoosi, ja kaukaa silmä näytti tyhjältä): mustuainen erottuu iiriksestä
+        vah = nt.nodes.new("ShaderNodeMath"); vah.operation = "SUBTRACT"; nt.links.new(tx.outputs["Color"], ero.inputs[0]); nt.links.new(ero.outputs[2], vah.inputs[0]); nt.links.new(ero.outputs[0], vah.inputs[1]); nt.links.new(vah.outputs[0], mk.inputs[0]); mk.inputs[1].default_value, mk.inputs[2].default_value, mk.use_clamp = 9.0, -.12, True
+        nt.links.new(tx.outputs["Color"], kir.inputs[0]); kir.inputs[1].default_value = (.74, .75, .78); nt.links.new(tx.outputs["Color"], vaa.inputs[0]); vaa.inputs[1].default_value, vaa.inputs[2].default_value = (.82, .80, .77), (.052, .058, .062); nt.links.new(mk.outputs[0], sek.inputs["Factor"]); nt.links.new(kir.outputs[0], sek.inputs[6]); nt.links.new(vaa.outputs[0], sek.inputs[7]); nt.links.new(sek.outputs[2], b.inputs["Base Color"])
+        for ni, k, va, pe in (("ripset", "eyelashes/eyelashes01/eyelashes01.png", (.16, .085, .045), .80), ("kulmat", KULMAT + ".png", (.40, .275, .150), .72)):
+            m = H.m_karva(H.SYS / k, va); nt = m.node_tree; mx = next(n for n in nt.nodes if n.type == "MIX_SHADER"); so = mx.inputs[0].links[0].from_socket; mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = pe; nt.links.new(so, mu.inputs[0]); nt.links.new(mu.outputs[0], mx.inputs[0]); o[ni].data.materials[0] = m
+        m, sl, ulos = H.uusi("Maitohampaat"); t = sl.n("ShaderNodeTexImage", {"Vector": sl.n("ShaderNodeUVMap", ulos="UV")}, None); t.image = H.kuva(H.SYS / "teeth/teeth_base/teeth.png"); b = sl.n("ShaderNodeBsdfPrincipled", {"Base Color": sl.v("MULTIPLY", t.outputs["Color"], (1.45, 1.36, 1.20)), "Roughness": .38}); sl.t.links.new(b.outputs[0], ulos.inputs[0]); o["hampaat"].data.materials[0] = m      # ikenet punaiset, hampaat maidonvalkoiset: yksivärinen valkoinen kaari näytti tekohampailta
+        m = H.m_kiilto("Lapsen kieli", (.44, .14, .12), .55); b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (.50, .15, .12, 1), .05; o["kieli"].data.materials[0] = m
+
+    def _ilmeet(self, k):
+        self.kasvo_osat = [(ob, H.SYS / KULMAT.rpartition("/")[0] if ob.name.endswith("kulmat") else ka) for ob, ka in self.kasvo_osat]; super()._ilmeet(k)
 
     def _rinta_sisaan(self):
         """Pääntiessä näkyvä rinta sentin syvemmälle: käden noustessa iho ei tule paidan läpi halkion vierestä."""
@@ -81,6 +101,7 @@ class Poika8(H.Ihminen):
 
     def _osa(self, nimi, q, mat, tarkkuus):
         kor = self.v[:K.VARTALO_N, 1].max()
+        if nimi == "kulmat": q = K.lue_vaate(H.SYS / KULMAT.rpartition("/")[0], self.v, self.painot)      # pehmeät, leveät lapsen kulmat: eyebrow010:n terävä kaari näytti äreältä
         if nimi.endswith("housut"):
             H.Ihminen._lyhenna(q, LAHJE * kor); y = q["v"][:, 1]; n = self._normaalit(q); x = np.clip((LAHJE * kor + .30 - y) / .30, 0, 1); kaari = np.clip((LAHJE * kor + .045 - y) / .012, 0, 1)
             z = q["v"][:, 2]; u = np.clip((y - .52) / .08, 0, 1) * np.clip((.80 - y) / .05, 0, 1) * (z < -.050); q["v"][:, 2] = z * (1 - u) + (-.050 + (z + .050) * .55) * u      # housut roikkuvat istuinlihasten yli eivätkä nuole niitä

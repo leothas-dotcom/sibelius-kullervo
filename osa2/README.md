@@ -32,8 +32,11 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | 12 viitemaalausta lapsista ja rannasta (artvee.com, vapaa aineisto) | `build/osa2/viitteet/` | 3 Mt | pysyvä malli pojalle |
 | Heitto liikkeessä 0:04,5–0:10 | `runs/osa2_heitto/` | noin 6 Mt | Nikolle |
 | Pojan kuva ja vertailu maalauksiin | `runs/osa2_poika/` | alle 2 Mt | Nikolle |
-| Kohtaus 1, versiot 3 ja 4 "Jonon viimeinen", ja kasvokoe | `runs/osa2_kohtaus1/` | 26 Mt | Nikolle |
-| Kohtauksen 1 maalatut ruudut (kohtausten 1 ja 2 yhteiseen videoon) | `build/osa2/ruudut/` | noin 0,4 Gt | poistetaan, kun Niko on katsonut kohtaukset 1 ja 2 yhdessä |
+| Kohtaus 1, versiot 3, 4 ja 5 "Jonon viimeinen", ja kasvokoe | `runs/osa2_kohtaus1/` | 26 Mt | Nikolle |
+| Kohtauksen 2 videot ja kohtaukset 1 ja 2 yhdessä | `runs/osa2_kohtaus2/` | noin 90 Mt | Nikolle |
+| Kohtauksen 2 ruudut (k = renderöidyt, m = maalatut) | `build/osa2/ruudut2/` | noin 7,5 Gt | poistetaan, kun Niko on katsonut kohtauksen 2 |
+| Kasvojen rigi ja liikekaappaukset | `build/osa2/kasvot2/` | noin 0,1 Gt | pysyvä |
+| Kohtauksen 1 maalatut ruudut ja lähikuvan renderöinti (`kf`) | `build/osa2/ruudut/` | noin 0,4 Gt | poistetaan, kun Niko on katsonut kohtaukset 1 ja 2 yhdessä |
 | Tyylikokeen video | `runs/osa2_tyylikoe/` | 12 Mt | Nikolle |
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
@@ -62,9 +65,10 @@ LAITE=CPU LUONNOS=1 bash osa2/yksi.sh ../osa2/kohtaus2/kuvaus.py build/osa2/ruud
 bash osa2/kohtaus2/yo.sh "L P K T U O V C"                                                          # täysi koko ja maalaus perässä
 KOHTAUS=2 LAHDE=r .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py <ulos.mp4>                       # KOHTAUS=12 = molemmat kohtaukset
 ```
-**Kasvot:** `kohtaus1/kasvorigi.py` ja `kasvot.py`: 52 ilmemuotoa (MakeHuman Faceunits, CC0), joita ajaa oikean ihmisen ilme videolta mitattuna; lepokasvo korjattu 9-vuotiaan pojan mittoihin. Lähteet `kohtaus1/kasvolahteet.md`.
+**Kasvot (28.12.):** `kohtaus1/kasvot.py` + `kasvorigi.py`: 52 ARKit-ilmemuotoa, joita ajaa oikean ihmisen ilme videolta mitattuna (`build/osa2/kasvot2/liike/`, 17 tallennetta; lähteet ja lisenssit `kohtaus1/kasvolahteet.md` ja kansion `lahteet.md`). Otokseen `ilme=[(musiikin hetki, "sammuu_kaukaisuus", tallenteen hetki)]`; lähikuvassa `aurinko=(.60, 9)` ja `heijaste`, muuten matala aurinko polttaa puolet kasvoista. Käsin tehdyt muodot (`ilmeet.py`, `kasvosiirto.py`) eivät toimineet: hymy jäi suuhun. Kansiosta `build/osa2/kasvot2` ei saa poistaa: arkit52.npz, arkit52_ict.npz, liike, mittaus, haku, rigi.
 
-**Seuraavaksi:** kohtauksen 2 raakaversio äänen kanssa, yksi korjaus, maalaus; kohtauksen 1 lähikuvaan uudet kasvot (versio 5).
+**Seuraavaksi:** Nikon sanat videosta `runs/osa2_kohtaus2/kohtaukset_1_ja_2.mp4` (kohtaus 1 versio 5 = uudet kasvot lähikuvassa, kohtaus 2 versio 1). Sitten kohtaus 3 samalla työtavalla (EHDOTUS 2b): ensin kuunteluopas kohdasta 1:54, yksi hahmo, yksinkertainen idea.
+**Opit 28.12.:** `kohtaus1/maalaus.py` ohittaa valmiit ruudut, joten uudet maalataan omaan kansioon ja vaihdetaan · valmis video katsotaan aina itse videosta, ei ruuduista · maalarin valo ei saa seurata ruudun mitattua kirkkautta, kun hän juoksee: paita vilkkui · karkea versio prosessorilla (.5, 6 näytettä) kesti 25 min ja näytti jo kaiken olennaisen · `kokoa.py tarkista <video>` mittaa leikkaukset ja äänen.
 
 **Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
 

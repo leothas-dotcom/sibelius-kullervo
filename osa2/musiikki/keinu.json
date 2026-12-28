@@ -1,0 +1,17 @@
+{
+ "huom": "Basson keinun kääntöpisteet äänestä (Berglund / Bournemouth 1970, II osa), mitattu 27.12.2026 (osa2/kohtaus3/tarkistus.py keinu). Lyönnin hetki = sävelen voima on noussut puoleen huipustaan kapealla kaistalla.\ntritonus = Cis2:n lyönnit; G1 soi täsmälleen niiden välissä (g1). Cis-G on 0,46 s ja Cis-Cis 0,92 s: vene on laita alhaalla jokaisella Cis:llä ja menee suoran kautta jokaisella G:llä. Koko heilahdus edestakaisin kestää 1,85 s, mikä on suunnilleen 4,5 metrin soutuveneen oma keinunta (arvio 1,5-2 s); jos jokainen sävel olisi kääntöpiste, vene tärisisi 0,9 sekunnin jaksossa.\nvalissa = basson E2-lyönnit 138,6-141,3: keinu ei katkea tritonuksen ja kellon välissä. kello = Fis3-näppäykset, joka toinen oikealle, joka toinen vasemmalle.\ntahdit = aallon pohja (tahdin alku) ja huippu (tahdin keskikohta) vuorotellen: kaari haettu sointikuvasta kosinina, josta seisovat sävelet on poistettu; nousun ja laskun arvio erikseen, ja väli tasoitettu niin, että peräkkäiset puolikkaat eivät nyi. mitattu = ennen tasoitusta.\nvarmuus: varma = lyönti nousee vähintään 20 dB, tai kaaren kaksi arviota ovat enintään 0,25 s päässä toisistaan; todennäköinen = 12-20 dB tai 0,25-0,6 s (aalto viipyy pohjalla, hetki on viipymisen keskellä); epävarma = ei erotu, hetki on naapurien väli.\ntahtikartan (ajat_berglund1970_osa2.json) puolinuotit ovat 149,5-151,8 noin 0,1-0,5 s myöhässä: kello käy tasaisesti 0,90 s ja vasta viimeinen isku ennen 152,8 venyy 1,5 sekuntiin.",
+ "tritonus": [131.29, 132.24, 133.19, 134.03, 134.94, 135.86, 136.84, 137.74],
+ "valissa": [138.61, 139.5, 140.42, 141.34],
+ "kello": [142.25, 143.14, 144.05, 144.97, 145.85, 146.79, 147.69, 148.59, 149.5, 150.4, 151.3],
+ "tahdit": [153.0, 154.23, 155.66, 157.01, 158.34, 159.6, 160.96, 162.32, 163.73, 165.14, 166.54, 167.89, 169.23, 170.52, 171.84, 173.24, 174.65, 175.94],
+ "g1": [131.81, 132.75, 133.61, 134.51, 135.44, 136.37, 137.28],
+ "mitattu": {
+  "tahdit": [153.06, 154.07, 155.69, 157.0, 158.44, 159.54, 161.02, 162.29, 163.79, 165.12, 166.62, 167.88, 169.3, 170.51, 171.81, 173.21, 174.74, 175.91]
+ },
+ "varmuus": {
+  "tritonus": ["varma", "epävarma", "varma", "todennäköinen", "varma", "varma", "varma", "varma"],
+  "valissa": ["varma", "varma", "varma", "varma"],
+  "kello": ["varma", "varma", "varma", "varma", "varma", "todennäköinen", "varma", "varma", "varma", "varma", "todennäköinen"],
+  "tahdit": ["todennäköinen", "todennäköinen", "varma", "varma", "todennäköinen", "varma", "todennäköinen", "todennäköinen", "epävarma", "varma", "epävarma", "varma", "epävarma", "varma", "todennäköinen", "todennäköinen", "todennäköinen", "todennäköinen"]
+ }
+}
