@@ -73,6 +73,9 @@ def tarkista():
     for q in on: 
         if q not in {(k, a) for k, a, _ in K}: V.append(f"cue {on[q][0]['nimi']}: hetkeä {q[1]} ei ole käsiksen kohtauksessa {q[0]}")
     if len(_n) != len(CUET): V.append("kahdella cuella on sama nimi")
+    for p in sorted(OSA2.rglob("*.py")):                                                    # nimi, jota ei enää ole: käsis muuttui, mutta koodi jäi vanhaan
+        if {"kohtaus3", "hylatyt"} & set(p.parts): continue
+        V += [f"{p.name}: tuntematon cue {n}" for n in sorted({m for l in p.read_text(encoding="utf8").split("\n") if '"""' not in l and "Koodissa:" not in l for m in re.findall(r'\bcue\("([^"]+)"', l)}) if n not in _n and n not in E and n != "nimi" and "{" not in n]
     print(f"käsiksessä {len(K)} hetkeä, cueita {len(CUET)}, tapahtumia {len(E)}"); [print(" -", v) for v in V]; print("KAIKKI OSUU" if not V else f"{len(V)} korjattavaa"); return not V
 
 

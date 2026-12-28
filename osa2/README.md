@@ -10,6 +10,7 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 659 tapahtumaa, joilla on pysyvä tunnus ja äänestä mitattu hetki · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py`, `hetki.py` |
 | **Levytys valitaan yhdestä paikasta:** `annotations/levytys_osa2.txt`, luetaan `levy.py`:n kautta. Uuden levytyksen ohje on siinä | `musiikki/levy.py` |
+| **Käsis ja musiikki rinnakkain:** kohtaus kerrallaan mitä soi ja mitä näkyy, ja isot hetket ilman kuvaa | `musiikki/rinnan.py` |
 | **Juonen hetket musiikista (cuet):** jokaisella käsiksen ajalla on nimi ja tapahtuma, josta aika tulee. `cue("puukko_ilmassa")` antaa sekunnin | `musiikki/cuet.json`, `cuet.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
 | **Käsikirjoitus: mitä pojalle tapahtuu, 0:00–14:02 (lue ensin)** | `KASIKIRJOITUS.md` |
@@ -46,6 +47,24 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Koodi: tyylikoe / kohtaus 1 (kesken) | `osa2/koe/`, `osa2/kohtaus1/` | pieni | gitissä |
 
 Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`, poistetaan, kun video on koottu.
+
+## Näin kirjoitan käsikirjoituksen (opittu 29.12.2026)
+Ensimmäinen koko käsis näytti valmiilta, ja jokainen aika osui musiikkiin. Silti pojassa ei ollut vihaa, isä oli vain tekstissä, loppu korjasi kaiken, ja kovimmassa kohdassa kuvassa oli pelkkää vettä. Olisin huomannut ne itse näillä kysymyksillä. Ne käydään läpi, kun käsis on kirjoitettu ja ennen kuin mitään rakennetaan.
+
+**1. Kuka hän on?** Otan esiin Nikon omat sanat ja tutkimuksen (`EHDOTUS.md` luku 1, `tutkimus/`) ja etsin jokaiselle ydinasialle kuvan. Jos asia on vain johdannossa tai omassa perustelussani, se puuttuu.
+**2. Neljä lippua** (Niko 29.12.):
+- *Epäselvä kuvasta.* Riisun käsiksestä kaiken, mikä ei näy, ja annan sen luettavaksi jollekulle, joka ei tiedä tarinasta mitään. Hän kertoo tarinan omin sanoin. Se, mitä hän ei kerro, ei ole kuvassa.
+- *Toistuva.* Lasken, montako kertaa sama esine, valo, katse tai liike tulee. Toisto saa jäädä, jos se muuttuu joka kerralla.
+- *Ilman vastinetta musiikissa.* Jokaisella teolla on syy juuri siinä hetkessä. Kuva ei ole kiihkeämpi kuin musiikki.
+- *Musiikista puuttuva.* `musiikki/rinnan.py` luettelee isot hetket, joilla ei ole kuvaa. Jokainen katsotaan.
+**3. Mitä hän tekee kovimmassa kohdassa?** Kun koko orkesteri lyö, poika näkyy ja tekee jotain. Aalto, salama ja auto ovat vastaus hänelle, eivät tapahtuma hänen tilallaan.
+**4. Sama ääni on sama asia, ja se kehittyy.** Teemat luetellaan (`EHDOTUS.md` 4h). Kun teema palaa, sama kuva palaa muuttuneena.
+**5. Lause alkaa, kuva alkaa.** Kuva vaihtuu lauseen ensimmäisestä sävelestä, ei keskeltä. Hiljaisuudessa mikään ei liiku. Hiljaisessa musiikissa yksi asia kerrallaan.
+**6. Miksi hän menee sinne?** Jokaisella suunnanmuutoksella on syy, joka näkyy kuvassa juuri ennen.
+**7. Loppu verrataan viimeisiin sointuihin.** Hiljainen molli ei korjaa kaikkea. Menetyksen pitää maksaa jotain.
+**8. Luonto toimii oikein.** Matkat kartasta, varjo lampun paikasta, vesi ja muta niin kuin oikeasti. Kun valokiila kääntyy, varjo ei liiku, vaan valo.
+**9. Oma perustelu ei ole todiste.** Olin perustellut puukon neljätoista näyttämistä huolellisesti, ja silti ne tuntuivat kaavalta. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
+Tämä tehdään kerran, ja viat korjataan kerralla. Lukijoita ei kierrätetä uudestaan ja uudestaan.
 
 ## Näin teen kohtauksen
 Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuuntelu → käsis → kuvat. Nämä ovat tapoja, eivät portteja: mikään ei pysäytä työtä, mutta näitä mietitään oikeasti.

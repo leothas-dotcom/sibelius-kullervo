@@ -99,7 +99,7 @@
 
 **Ketju:** heitto houkuttelee linnut → hänen intonsa ajaa ne pois → hän seuraa, kunnes vesi syvenee → ne eivät palaa → hän vilkuttaa → pilvi, metsä: hän etsii jotakuta runkojen takaa → juoksee tuulen perässä → jäljet ovat vain hänen → kokoaa pelin yksin ja menee itse piiloon → kukaan ei tule.
 
-## 4h. Perustelut koko tarinalle (28.12.2026 ilta, VOIMASSA; tarina on KASIKIRJOITUS.md:ssä)
+## 4h. Perustelut koko tarinalle (päivitetty 29.12.2026, VOIMASSA; tarina on KASIKIRJOITUS.md:ssä)
 Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Kysymys ei ole poistokäsky: valinta perustellaan ensin, ja vasta jos perustelu ei kestä, se muutetaan.
 
 **Hirvi (2:10–2:18, kerran).** 1) Musiikki putoaa 2:11 melkein tyhjään, ja basso keinuu seitsemän sekuntia tritonusta: jokin iso seisoo hiljaa. 2) Heinä on liikkunut jo kahdesti turhaan, joten kolmannella kerralla siellä on oikeasti jotain. 3) Se voi tapahtua lapselle elokuun illassa. 4) Se kääntää I osan porokohtauksen: siellä iso Kullervo pelästyttää eläimen, tässä pieni pakenee eläintä, joka ei tee hänelle mitään. 5) Sama toistuu lopussa, kun hän pakenee etsijää. 6) Pakomatkan takia hän ei ole paikalla, kun joku tulee etsimään häntä. Ero poroon: poro oli I osan aihe, jota ei lainata; hirvellä on oma tehtävä, eikä se palaa.
@@ -111,13 +111,30 @@ Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Kysymys ei ole pois
 **Isän puukko (Nikon ehdotus).** Runo 33: "Yks' oli veitsi veikkoutta, / yksi rauta rakkautta, / isän saamoa eloa" = tämä veitsi oli ainoa veljeni, tämä rauta ainoa rakkauteni, isän hankkimaa. Kirby: "Nought to love except this iron". Crawford on väärässä: hän tekee siitä äidin suvun muiston. Runossa veitsi katkeaa, hän itkee ensimmäisen kerran, ja vasta sitten tulee viha.
 - *Muiden tulkintoja:* Lönnrot: ainoa omaisilta jäänyt muistokalu. Tolkien antaa veitselle nimen, ja poika piirtää sillä. Sinisalolla katkeaa isän leuku, ja samalla viedään kunnia hyvin tehdystä työstä. Gallen-Kallelan Koru-Kalevalassa on pelkkä haljennut leipä ja puukko, ei ihmistä. Vuoden 2026 elokuvassa katkeaminen tuntui arvostelijasta päälle liimatulta. Löytämissämme kuvissa näkyy viha, mutta ei koskaan itkua sitä ennen.
 - *Oma tulkinta:* isä ei ole paikalla, ja puukko on se, mitä hänestä on. Hän ei menetä esinettä vaan todisteen siitä, että on jonkun lapsi. Siksi hän sukeltaa mustaan veteen ja siksi hän tekee liian ison tulen.
-- *Tehtävä tarinassa:* puukko on syy, miksi hän kastuu, miksi hän sytyttää tulen ja mistä hän luopuu. 11:16 hän valitsee: puukko on kolmen askeleen päässä, ja hän jättää sen ja juoksee joutsenten luo.
-- *Kaksi menetystä, ja miksi ne eivät ole toistoa:* 2:56 puukko katoaa heinään, ja viimeinen auringonsäde paljastaa sen 4:12. Siitä katsoja oppii, mitä puukko hänelle merkitsee, ja hän oppii, että valo löytää sen. 5:00 se putoaa järveen, eikä valoa enää ole. Siksi hän ensin sukeltaa ja sitten tekee tulen. (Niko 28.12.: vanhassa kohtauksessa 6 hän kiersi kantoa metsässä, eikä hänelle tapahtunut mitään eikä siitä seurannut mitään.)
-- *Miksi toinen katoaminen ei ole sama kuin ensimmäinen:* kohtauksessa 5 se on vahinko, josta kukaan ei tiedä. Kohtauksessa 7 katsoja näkee repeytyneen tupen jo 4:23 ja puoliksi nousseen puukon 4:43, molemmilla kerroilla es-mollisoinnun kohdalla, ja odottaa, milloin se putoaa. Hän itse on liian iloinen katsoakseen. Siksi se on tällä kertaa hänen oma syynsä, ja siksi hän ei pysty lopettamaan sukeltamista.
-- *Määrä:* välähtää vyöllä 2:32, katoaa 2:56, löytyy 4:12, tuppi on revennyt 4:23, puoliksi ulkona 4:43, putoaa 5:00, näkyy pohjalla 5:28, peittyy mutaan 5:47 ja 6:00, välähtää 11:07 ja 11:16, on paikallaan 13:36, tupessa 13:46. Muissa kuvissa sitä ei korosteta.
-- *Hän etsii sitä kolmella tavalla:* voimalla (5:34, muta peittää sen), tulella (10:17, tuli melkein tappaa poikasen) ja lopulta hiljaa (13:42, yksi sukellus riittää).
-- *Mitä hylättiin 28.12. ja miksi:* aallot tuovat puukon matalaan (teräs ei kulje aalloissa), vilkutus lopussa (joka soinnulla vain yksi asia), ikkunan valon himmeneminen (mökki on nähty jo mäeltä), hirvi syynä olla menemättä kotiin (yksi syy riittää: tuppi on tyhjä).
-- *Musiikki:* riemun huippu 4:59, basso häviää melodian alta 5:03,7, tummin sointu 5:21, kirkas sointu ilman bassoa 5:28,3, iskut 5:34–6:46 ovat sukelluksia, yksin jäävä korkea ääni 6:47, kirkkain huippu 11:07, täysi hiljaisuus 11:14,8.
+- *Tehtävä tarinassa:* puukko on syy, miksi hän kastuu, miksi hän sytyttää tulen ja mistä hän luopuu. 11:16 hän valitsee: yksi sukellus riittäisi, ja hän juoksee joutsenten luo.
+- *Katsoja näkee, kenen se on (29.12.):* tuppi on tehty isolle miehelle ja siinä lukee KALERVO (2:37, laulun laskeutuessa). Sama nimi on 8:44 postilaatikossa, josta lähtee polku kotiin. Ennen isä oli vain käsiksen tekstissä, eikä yksikään kuva kertonut siitä.
+- *Se ei tule takaisin (29.12.):* kun hän lähtee joutsenten luo, särkän reuna sortuu ja hiekka peittää puukon, juuri kun basso putoaa 11:22. Aamulla hän sukeltaa kerran, ja tuppi on tyhjä. Loppusoinnut ovat hiljaista h-mollia, ja osa vain lakkaa: vanha loppu, jossa kaikki korjaantui, oli musiikkia valoisampi. Runossakin menetys on lopullinen, ja I osan aikuisella ei ole puukkoa. Hinta: ajatus, että hiljainen sukellus palkitaan, jäi pois. Hiljaisuuden palkinto on poikanen, joka ui ohi.
+- *Kaksi menetystä:* ensimmäinen (2:49) opettaa, mitä puukko merkitsee ja että valo löytää sen. Toinen (5:00) on seuraus revenneestä tupesta, jonka katsoja näki 4:23.
+- *Määrä:* 2:37 tupessa, 2:49 lentää, 3:59 ja 4:06 välähtää heinässä, 4:23 tuppi repeää, 5:00 ilmassa, 5:04–5:13 pohjalla, 5:28 kalevantulissa, 5:50 katoaa sameaan veteen, 11:07 välähtää, 11:16–11:22 edessä ja hiekan alle. Pois jäivät välähdykset 2:32, 4:43, 5:18, 5:47, 13:36 ja 13:46: kaikille lukijoille se alkoi tuntua kaavalta.
+
+**Viha (29.12.).** Vanhassa käsiksessä hän ei suuttunut kertaakaan, vaikka äkkipikaisuus oli Nikon ensimmäisiä sanoja Kullervosta. Nyt se tulee kahdesti, samalla eleellä. 6:26–6:32 hän potkaisee järveä kolme kertaa orkesterin iskuihin, eikä järvelle tapahdu mitään. 10:45–10:59 hän potkii ruokoa tuleen samalla tavalla, eikä katso enää veteen. Tuli vastaa. Siksi palo on hänen syytään, ja siksi hän ei uskalla tulla esiin 12:29. Järjestys on yritys, suuttuminen järvelle, itku, ja lopulta viha, josta seuraa jotain. Sen jälkeen tulee häpeä.
+
+**Kylmä koti (29.12.).** 8:57 sointu yrittää kotisävellajiin (h-molli), mutta basso ei liiku ja purkaus peruuntuu. Kuvassa kodin ikkuna sammuu, kun hän katsoo sitä. Siitä katsoja ymmärtää, miksi kukaan ei kaipaa häntä eikä hän mene kotiin.
+
+**Kehtolaulu ilman kehtoa (29.12.).** Kun alku palaa 12:03, alun torvien vastaus jää pois ja vain matala keinu soi. Hän keinuttaa itseään männyn takana, koska kukaan muu ei tee sitä. Oikea tallenne (82_05), jakso 2,75 sekuntia, melkein sama kuin tahti.
+
+**Sama ääni on sama asia, ja se muuttuu:**
+| Ääni | Kuvassa |
+|---|---|
+| Huuto (korkea, paikallaan) | hän huutaa: 0:57 ja 1:03 metsään, 7:24–7:35 mökille; 11:07 kirkkain on välähdys pohjalla |
+| Trilli | valo, joka väreilee: 4:20 aurinko järvessä, 4:39 vesi jaloissa, 9:58 hiilloksen valo vedessä, 11:23 ja 11:26 kipinät |
+| Laskeva laulu | jokin kaunis, joka on lähellä ja menee pois: 0:26 joutsenet, 1:16 niitty, 2:32 järvimaa, 8:11 auton valot, 12:29 valo männyssä |
+| Yksinäinen sointu | yksi asia näkyy hetken, eikä mikään muu liiku: 3:17 tyhjä rinne, 3:59 ja 4:06 välähdys, 5:28 pohja, 11:48 kaksi lintua, 11:58 hän samassa savussa, 12:56 auton valot |
+| Kiertävä sävelmä | hän etsii: 3:23 puukkoa rinteestä, 13:04 poikasta korsien välistä |
+| Viisi lyöntiä | viisi samanlaista: kiven hypyt, tikut, 8:35 tikut valossa, 11:44 palavat korret, 11:54 mustat korret |
+| Niitty ylhäältä | 1:28 omat jäljet, 2:41 toinen ura alkaa, 8:41 koko reitti |
+
+**Pois jätetyt liput ja miksi (29.12.):** kohtausten 1–4 toistot (0:59, 1:34, heinän urat) ovat hyväksyttyjä, ja basso soittaa samat ryöpyt kolmesti · hirvi ei palaa, koska sen tehtävä on viedä hänet pois etsijän tieltä · työ ja kelpaaminen jäävät pois, koska orjatarina on rajattu pois · talvi jää pois, koska tarina on yksi ilta, yö ja aamu ja I osa on jo talvea · viisi hiljaista lyöntiä 12:04 ei saa kuvaa: hän on paikallaan, ja liike alkaa vasta bassosta.
 
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**
