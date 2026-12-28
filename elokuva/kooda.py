@@ -978,11 +978,11 @@ def k10b(o):
     Hiutale(o, av, n1, [.0042, -.0215, .0006])
     jaljet(o, ko, None, lahdon_jaljet(), paluun_jaljet(), askelten_jaljet(_lahto()))
     c = pinta(0, .070)
-    v = N.valo(o.s, tuple(c + [-.95, -.55, .80]), tuple(c), 20, .30, (.62, .76, 1.0), "Kuu nimeen")
+    v = N.valo(o.s, tuple(c + [-.95, -.55, .80]), tuple(c), 20, .30, (.52, .68, 1.0), "Kuu nimeen")
     w = N.valo(o.s, tuple(c + [.60, .95, .45]), tuple(c), 5, .25, (.70, .80, 1.0), "Reuna avaimeen")
     v.visible_glossy = False
     kaari = lambda t: float(S_(t, o.t0 - .3, n1) * (1 - S_(t, n1 + .4, n2 + .3)))              # sävel nousee ja palaa
-    o.joka(lambda t, i: (setattr(v.data, "energy", 13 + 13 * kaari(t)), setattr(w.data, "energy", 3 + 4 * kaari(t))))
+    o.joka(lambda t, i: (setattr(v.data, "energy", 4.2 + 4.6 * kaari(t)), setattr(w.data, "energy", 2.0 + 3.0 * kaari(t))))
     DE._ei_heijastu(o)
     u = lambda t: float(S_(t, o.t0 - 1.5, o.t1 + 1.5))
     o.kamera(lambda t, i: (c + np.array([-.10, -.46, .50]) * (1.06 - .12 * u(t)), c + [-.055, -.010, 0], 42), 4.0, lambda t, i: c, keinu=.06)
