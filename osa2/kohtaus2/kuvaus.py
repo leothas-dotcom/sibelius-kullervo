@@ -27,16 +27,19 @@ def talteen(ulos, koko, nimi):
 
 
 try:
-    import bpy, numpy as np, poika8 as P8, piirros, rantavesi as RV, ilmeet as IL; from otos import Otos
+    import bpy, numpy as np, poika8 as P8, piirros, rantavesi as RV, kasvot as IL, nayttamo as NA; from otos import Otos
     OT, LI = lataa("otokset"), lataa("liikkeet"); nimi = a[1]; q = dict(OT.OTOKSET[nimi], **eval(os.environ.get("KOE", "{}"))); T0, T1 = q["t"]; koko = tuple(int(round(x * float(a[2]) / 2)) * 2 for x in q["koko"]); MA = lataa(q["maa"])
     luonnos = os.environ.get("LUONNOS") == "1"; t0 = time.time(); o = Otos(T0, T1 + .04, 24); n = len(o.ruudut); h = P8.Poika8(); e = LI.esitys(nimi, o, h)
     mitat = [e.P()[l] for l in ("head", "wrist.L", "wrist.R", "lowerarm01.L", "lowerarm01.R", "foot.L", "foot.R")] + [e.G["head"][:, :, 2] * .25]; A = None
     if "ilme" in q: A, lisa = IL.kasvoille(h, e, o.t, q["ilme"]); mitat.append(lisa)
-    idx = piirros.pida(np.concatenate(mitat, 1), 2, 6, .03); m0, m1 = 46, 2; h.esirulla(e, m0); toi = np.r_[np.arange(m0), np.full(m1, m0), np.arange(m0, m0 + n)]; e.G, e.L, e.n, m0 = {l: g[toi] for l, g in e.G.items()}, e.L[toi], len(toi), m0 + m1; e.t = e.t[-1] - (e.t[-1] - e.t[-2]) * np.arange(e.n)[::-1]
+    idx = piirros.pida(np.concatenate(mitat, 1), 2, 6, q.get("kynnys", .03)); m0, m1 = 46, 2; h.esirulla(e, m0); toi = np.r_[np.arange(m0), np.full(m1, m0), np.arange(m0, m0 + n)]; e.G, e.L, e.n, m0 = {l: g[toi] for l, g in e.G.items()}, e.L[toi], len(toi), m0 + m1; e.t = e.t[-1] - (e.t[-1] - e.t[-2]) * np.arange(e.n)[::-1]
     jj = np.r_[np.arange(m0), m0 + idx]; f0 = int(o.ruudut[0]); ru = np.arange(f0 - m0, f0 + n); h.esita(e, ru, kourat=q.get("kourat", .3)); o.s.frame_start = int(ru[0]); print("piirroksia", len(set(idx[::2])), "/", n // 2, file=loki)
     nak = not luonnos; nak and h.laske_paita(int(ru[0]), int(ru[-1]), J / f"build/osa2/poika/paita_{nimi}2.npy", loki, liike_alku=f0); P8.numerot(h); jalka = np.stack([h.P["foot.L"][m0:], h.P["foot.R"][m0:]], 1); e.G, e.L = {l: g[jj] for l, g in e.G.items()}, e.L[jj]; h.esita(e, ru, kourat=q.get("kourat", .3))
     if A is not None: IL.avaimet(h, o.ruudut, {l: w[idx] for l, w in A.items()})
-    k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos); o.s.view_settings.exposure = OT.VALOTUS.get(nimi, 0); np.savez(ulos / "kohdat.npz", jalka=jalka, idx=idx)
+    k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos)
+    if q.get("aurinko"): au = next(x for x in bpy.data.objects if x.type == "LIGHT" and x.data.type == "SUN"); au.data.energy *= q["aurinko"][0]; au.data.angle = math.radians(q["aurinko"][1])      # lähikuva: pehmeä valo
+    if q.get("heijaste"): c, kohde = q["kamera"][:2]; la = NA.valo(o.s, (c[0] + .5, c[1] + .3, c[2] + .7), kohde, q["heijaste"][0][1], 1.4, (.93, .97, 1.0), "Heijaste"); la.visible_glossy = False
+    o.s.view_settings.exposure = OT.VALOTUS.get(nimi, 0); np.savez(ulos / "kohdat.npz", jalka=jalka, idx=idx)
     for i in (range(*(int(x) for x in a[4].split(":"))) if len(a) > 4 else [i for x in q.get("ruudut", [(0, n, 2)]) for i in range(*x)]):
         if i >= n or (ulos / f"{i:05d}_valo.npz").exists(): continue
         o.s.frame_set(f0 + i); nak and h.aseta_paita(int(idx[i])); t = T0 + i / 24

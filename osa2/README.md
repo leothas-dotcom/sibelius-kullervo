@@ -78,8 +78,8 @@ BMAX=4 ./elokuva/aja.sh ../osa2/koe/kuvaa.py <ruudut> 560 1440x960 16 0:259:2
 **Kohtaus 1, "Jonon viimeinen" (0:00–0:53,4), `osa2/kohtaus1/`:** kaikki ohjataan tiedostosta `otokset.py` (yhdeksän otosta a–i: tallenne, paikka, kamera, joutsenten yhteinen reitti `REITTI`, pääskyset, kamera-ajo). Järjestys: kartta → raakaversio → maalaus.
 ```
 BMAX=4 ./elokuva/aja.sh ../osa2/kohtaus1/kartta.py build/osa2/ruudut/kartta 200                   # reitit; sitten sama tiedosto: kartta.py piirra <kansio> <kuva>
-bash osa2/kohtaus1/aja.sh "a b c" luonnos      # raakaversio ilman maalausta; LAHDE=k kokoa.py
-bash osa2/kohtaus1/aja.sh "a b c"              # paidat, ruudut ja maalaus, kaksi rinnakkain
+bash osa2/aja.sh "c d A B" luonnos              # raakaversio ilman maalausta (LAHDE=r kokoa.py); pienet = kohtaus 1, isot = kohtaus 2
+JONOT=2 bash osa2/aja.sh "c d A B"              # täysi koko ja maalaus; muuttuneen otoksen k- ja m-kansiot poistetaan ensin
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py arkki build/osa2/ruudut/arkki.jpg 26 38 .5
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py runs/osa2_kohtaus1/kohtaus1_v2.mp4
 ```
@@ -89,7 +89,7 @@ bash osa2/kohtaus1/aja.sh "a b c"              # paidat, ruudut ja maalaus, kaks
 ```
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py tarkista LPKTUOV                                  # aina, kun liike muuttuu; ensin: tikku.py reitit
 LAITE=CPU LUONNOS=1 bash osa2/yksi.sh ../osa2/kohtaus2/kuvaus.py build/osa2/ruudut2/rP 2400 P .5 6 0:999:4      # raakaversio, yksi Blender kerrallaan
-bash osa2/kohtaus2/yo.sh "L P K T U O V C"                                                          # täysi koko ja maalaus perässä
+bash osa2/aja.sh "A B C P K T U O W V"                                                              # sama ajo molemmille kohtauksille
 KOHTAUS=2 LAHDE=r .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py <ulos.mp4>                       # KOHTAUS=12 = molemmat kohtaukset
 ```
 **Kasvot (28.12.):** `kohtaus1/kasvot.py` + `kasvorigi.py`: 52 ARKit-ilmemuotoa, joita ajaa oikean ihmisen ilme videolta mitattuna (`build/osa2/kasvot2/liike/`, 17 tallennetta; lähteet ja lisenssit `kohtaus1/kasvolahteet.md` ja kansion `lahteet.md`). Otokseen `ilme=[(musiikin hetki, "sammuu_kaukaisuus", tallenteen hetki)]`; lähikuvassa `aurinko=(.60, 9)` ja `heijaste`, muuten matala aurinko polttaa puolet kasvoista. Käsin tehdyt muodot (`ilmeet.py`, `kasvosiirto.py`) eivät toimineet: hymy jäi suuhun. Kansiosta `build/osa2/kasvot2` ei saa poistaa: arkit52.npz, arkit52_ict.npz, liike, mittaus, haku, rigi.

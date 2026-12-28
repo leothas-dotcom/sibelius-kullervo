@@ -4,7 +4,7 @@
     j = JO.Joutsen(o, lambda t: (-2 + .25 * t, 12.0, -math.pi / 2))          # rata(t) -> (x, y, suunta); 0 = +y, kasvaa vastapäivään, -pi/2 = +x
     p = JO.Joutsen(o, rata, nimi="Poikanen", koko=.88, kaari=.5, paa=1.06, poikanen=True)      # harmaanruskea, vaalean punertava nokka, lyhyempi ja paksumpi kaula
 
-Origo on vesirajassa rungon keskellä. Paikallinen akselisto: y eteen, x oikea, z ylös. koko=1: pituus vedessä 1,10 m ja päälaki .68 m. Kaikki liike on avainruutuina luurangossa (Vector-passi toimii)."""
+Origo on vesirajassa rungon keskellä. Paikallinen akselisto: y eteen, x oikea, z ylös. koko=1: pituus vedessä 1,19 m ja päälaki .71 m. rata.kurotus(t), jos on: kaula + = kurottaa eteen, - = säpsähtää taakse. Kaikki liike on avainruutuina luurangossa (Vector-passi toimii)."""
 import math
 import pathlib
 import sys
@@ -18,14 +18,15 @@ import liike as M  # noqa: E402
 import paikat as Q  # noqa: E402
 from solmut import uusi  # noqa: E402
 
-# mitat valokuvasta sivulta: rungon pituus = 1,10. Runko: y, puolileveys, yläreuna, alareuna (siipien alla, pyrstö näkyy)
-_R = np.array([[-.645, .000, .063, .057], [-.625, .040, .070, .048], [-.565, .078, .084, .026], [-.480, .110, .096, -.008], [-.360, .168, .136, -.055], [-.200, .212, .188, -.090], [-.050, .224, .208, -.112],
-               [.080, .208, .188, -.118], [.190, .164, .146, -.112], [.280, .118, .080, -.104], [.370, .080, .020, -.095], [.430, .040, -.020, -.075], [.450, .000, -.045, -.055]])
+# mitat siluetista viidestä valokuvasta (28.12.2026), osuuksina pituudesta vesirajassa: päälaki .52-.74, selkä .19-.24, kaula sivulta tyvessä .11-.16, keskellä .065-.10, pää ja nokka .27-.29; vartalo takaa .57 x päälaen korkeus
+# Runko: y, puolileveys, yläreuna, alareuna (siipien alla, pyrstö näkyy)
+_R = np.array([[-.735, .000, .066, .058], [-.715, .046, .076, .046], [-.650, .086, .098, .022], [-.550, .116, .118, -.012], [-.415, .158, .152, -.055], [-.240, .192, .196, -.090], [-.070, .202, .212, -.112],
+               [.075, .192, .200, -.118], [.190, .160, .172, -.112], [.280, .124, .128, -.104], [.370, .090, .060, -.095], [.440, .052, .000, -.080], [.475, .000, -.040, -.055]])
 # siipien ulkopinta: selän korkein kohta on rungon keskellä, kärjet jäävät koholle pyrstön päälle
-_S = np.array([[-.560, .040, .090, .060], [-.505, .085, .106, .030], [-.410, .150, .136, -.010], [-.300, .196, .172, -.050], [-.190, .219, .206, -.080], [-.080, .226, .222, -.100], [.020, .220, .217, -.110], [.110, .199, .194, -.110], [.190, .166, .156, -.105], [.260, .125, .104, -.100]])
-# kaula: y, z, säde eteen ja taakse, säde sivulle
-_KA = np.array([[.335, -.085, .085, .080], [.362, -.020, .096, .088], [.362, .050, .092, .084], [.350, .110, .080, .073], [.335, .166, .0665, .0610], [.3245, .215, .0575, .0520], [.3175, .265, .0515, .0450], [.3135, .330, .0480, .0410],
-                [.3105, .398, .0470, .0395], [.309, .460, .0475, .0395], [.308, .520, .0480, .0405], [.312, .565, .0470, .0420], [.320, .600, .040, .040]])
+_S = np.array([[-.640, .052, .104, .058], [-.580, .092, .122, .030], [-.470, .143, .152, -.010], [-.345, .178, .184, -.050], [-.225, .198, .213, -.080], [-.100, .205, .227, -.100], [.015, .200, .224, -.110], [.110, .184, .206, -.110], [.190, .160, .178, -.105], [.265, .126, .134, -.100]])
+# kaula: y, z, säde eteen ja taakse, säde sivulle. Leveä tyvi nousee rinnasta kartiona, ja niska jatkuu päälaeksi ilman kaulusta
+_KA = np.array([[.335, -.085, .095, .088], [.374, -.020, .112, .100], [.372, .050, .110, .097], [.354, .110, .100, .087], [.336, .166, .0880, .0760], [.3240, .215, .0770, .0660], [.3160, .265, .0685, .0585], [.3120, .330, .0615, .0525],
+                [.3100, .398, .0580, .0490], [.309, .460, .0560, .0475], [.308, .520, .0555, .0475], [.311, .565, .0550, .0490], [.320, .605, .048, .047]])
 # pään höyhenpeite ja nokka: y, puolileveys, ylä, ala
 PAA = np.array([0, .300, .620])
 _P = np.array([[.2580, .000, .600, .590], [.263, .024, .628, .560], [.273, .037, .647, .540], [.290, .0465, .6635, .531], [.314, .0530, .6780, .530], [.340, .0550, .6845, .535], [.362, .0535, .6830, .542], [.382, .0490, .674, .549],
@@ -33,8 +34,9 @@ _P = np.array([[.2580, .000, .600, .590], [.263, .024, .628, .560], [.273, .037,
 _N = np.array([[.395, .0300, .6540, .5630], [.415, .0362, .6440, .5645], [.435, .0345, .6325, .5655], [.455, .0320, .6210, .5660], [.475, .0302, .6095, .5655], [.495, .0293, .5985, .5645], [.512, .0293, .5890, .5630], [.527, .0285, .5805, .5610],
                [.538, .0255, .5740, .5590], [.546, .0170, .5680, .5570], [.5505, .000, .5610, .5580]])
 SILMA = np.array([.0445, .370, .634])
+PAAN_KOKO = 1.16                                                                         # pää nokkineen suhteessa runkoon (nivelestä), valokuvien mukaan
 _LUUT = [("Runko", .02, .13), ("Kaula1", .13, .25), ("Kaula2", .25, .36), ("Kaula3", .36, .46), ("Kaula4", .46, .555), ("Paa", .555, .68)]
-KAULA0, KAULA1, LYHYT = .10, .53, .88                                                    # poikasen kaula: tällä välillä korkeudet puristuvat LYHYT-kertaisiksi
+KAULA0, KAULA1, LYHYT = .10, .53, 1.0                                                    # poikasen kaula: tällä välillä korkeudet puristuvat LYHYT-kertaisiksi
 
 
 def _lyhenna(z, poikanen):
@@ -131,9 +133,9 @@ def _hoyhen(nimi, poikanen):
         vari = s.vari(s.m("MULTIPLY", s.ala(r, .0118, .0138, 1, 0), s.m("GREATER_THAN", X, .02)), vari, (.44, .39, .335))      # ohut vaalea silmärengas
         paljas = s.vari(s.ala(Y, .40, .47), (.78, .56, .34), (.82, .47, .39))                                             # tyvi kellertävä, edempänä punertava
     else:
-        vari = s.vari(s.ala(juova, .36, .64), (.715, .715, .70), (.80, .80, .785))
-        vari = s.vari(s.ala(Z, .28, .64), vari, (.775, .735, .655))
-        paljas = (.90, .53, .035)
+        vari = s.vari(s.ala(juova, .36, .64), (.755, .765, .775), (.83, .84, .845))
+        vari = s.vari(s.ala(Z, .28, .64), vari, (.82, .815, .79))
+        paljas = (.84, .49, .05)
     vari = s.vari(nokka, vari, s.vari(musta, paljas, (.018, .016, .017)))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": vari, "Roughness": s.ala(nokka, 0, 1, .75, .38), "Specular IOR Level": .3})
     s.kiinni(ul.inputs[0], b)
@@ -189,8 +191,8 @@ class Joutsen:
         self.o, self.nimi, sc = o, nimi, o.s
         self.poikanen = poikanen
         mat = bpy.data.materials.get("Joutsenpoika" if poikanen else "Joutsen") or (m_untuva() if poikanen else m_valkea())
-        keho = _sulata(*_yhdista([_umpi(_R, 100, 64), _kaula(1.08 if poikanen else 1.0), _umpi(_P, 80, 40)]), _nokka(), mat)
-        siivet = Q.verkko("joutsen_siivet", *_yhdista([_siipi(p, .245, -.520, .05, 1.50, 5, .22) for p in (1, -1)]), mat, silea=True)      # yksi sileä siipi puolellaan; porrastettu peitinhöyhen näytti tikkaukselta
+        keho = _sulata(*_yhdista([_umpi(_R, 100, 64), _kaula(1.0), _umpi(_P, 80, 40)]), _nokka(), mat)
+        siivet = Q.verkko("joutsen_siivet", *_yhdista([_siipi(p, .250, -.600, .05, 1.50, 5, .22) for p in (1, -1)]), mat, silea=True)      # yksi sileä siipi puolellaan; porrastettu peitinhöyhen näytti tikkaukselta
         ms = bpy.data.materials.get("Joutsensilma") or self._silma()
         silmat = []
         for p in (-1, 1):
@@ -205,7 +207,7 @@ class Joutsen:
             ob.name = f"{nimi}_{ob.name.split('_')[1].split('.')[0]}"
         luu.scale = (koko,) * 3
         self.kaari = kaari                                                                # 0..1: 0 = suora ja valpas, 1 = rento, hieman taakse nojaava
-        luu.pose.bones["Paa"].scale = (paa,) * 3                                          # pää suhteessa runkoon: poikasella 1.0-1.1, ei enempää
+        luu.pose.bones["Paa"].scale = (paa * PAAN_KOKO,) * 3                                          # pää suhteessa runkoon: poikasella 1.0-1.1, ei enempää
         self._liike(o, luu, rata, siemen, katse, vesi)
 
     @staticmethod
@@ -239,7 +241,7 @@ class Joutsen:
             r = np.array([q[1] for q in _LUUT[1:]])                                              # nivelten korkeudet
             le = np.array([.10, .11, .10, .09, .05])
             K = np.stack([M.pehmea(c[:, 2], a - w / 2, a + w / 2) for a, w in zip(r, le)], 1)
-            K *= M.pehmea(c[:, 1], .20, .270)[:, None] ** (c[:, 2:3] < .30)                      # selkä ei seuraa kaulaa
+            K *= M.pehmea(c[:, 1], .175, .240)[:, None] ** (c[:, 2:3] < .30)                      # selkä ei seuraa kaulaa
             K = np.maximum(K, (M.pehmea(c[:, 1], .355, .39) * (c[:, 2] > .50))[:, None])          # nokka ja posket kulkevat kokonaan pään mukana
             K = np.concatenate([np.ones((len(c), 1)), K, np.zeros((len(c), 1))], 1)
             W = np.clip(K[:, :-1] - K[:, 1:], 0, 1)
@@ -272,6 +274,7 @@ class Joutsen:
         kei = .0035 * np.sin(1.75 * t + f[0]) + .0018 * np.sin(2.9 * t + f[1])                   # laineella keinuminen
         nyok = .008 * np.sin(1.75 * t + f[0] + 1.2) + .004 * np.sin(1.1 * t + f[2])
         kall = .010 * np.sin(1.25 * t + f[3])
+        ku = np.array([getattr(rata, "kurotus", lambda q: 0.0)(q) for q in t], float)            # kurotus eteen (+) tai säpsähdys taakse (-); pää pysyy vaakasuorassa
         if katse:
             a = np.array([(list(np.atleast_1d(katse(q))) + [0.0])[:2] for q in t], float)
         else:
@@ -296,7 +299,7 @@ class Joutsen:
         # pystyluun akselit: X = oikea, Y = ylös (kierto), Z = taakse
         for n, kn, kk, ks, py in (("Kaula1", .45, .00, .4, .4), ("Kaula2", .35, .08, .3, .3), ("Kaula3", .20, .16, .2, .2), ("Kaula4", .0, .22, .1, .1), ("Paa", -.9, .54, -.7, -.8)):
             luu.pose.bones[n].rotation_mode = "XYZ"
-            ny = self.kaari * {"Kaula1": S_KAARI[0], "Kaula2": S_KAARI[1], "Kaula3": S_KAARI[2], "Kaula4": S_KAARI[3], "Paa": S_KAARI[4]}[n] - noja * kn - (a[:, 1] if n == "Paa" else 0) - (nyok * .8 if n == "Kaula1" else 0)
+            ny = self.kaari * {"Kaula1": S_KAARI[0], "Kaula2": S_KAARI[1], "Kaula3": S_KAARI[2], "Kaula4": S_KAARI[3], "Paa": S_KAARI[4]}[n] - noja * kn - (a[:, 1] if n == "Paa" else 0) - (nyok * .8 if n == "Kaula1" else 0) - ku * {"Kaula1": .30, "Kaula2": .24, "Kaula3": .10, "Kaula4": .0, "Paa": -.56}[n]
             kayra(f'pose.bones["{n}"].rotation_euler', np.stack([ny, a[:, 0] * kk, sivu * ks], 1))
         luu.animation_data.action = A
         if len(A.slots):

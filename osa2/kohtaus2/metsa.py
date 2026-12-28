@@ -225,6 +225,7 @@ def puut(loki):
     E = [kopio(*p) for p in P]; tummat = [c[0] + (x - c[0]) * (y - c[1]) / -c[1] for n, x, y, _ in ETU if n == "B" for c in [OT.OTOKSET["B"]["kamera"][0]]]
     for p, b in zip(P, E):
         if p[0] == "etu" and any(abs(p[1] - x) < 1e-6 for x in tummat): b[0].color = (.42, .42, .46, 1)      # kaksi mustaa runkoa
+    kopio("etu", 3.55, 1.05, 1.0, .6)                                                       # B: runko, jonka taakse hän katsoo
     _otos["A"] = kopio("etu", A_RUNKO[0], A_RUNKO[1], A_RUNKO[2] / .15, .6, "vain_A"); _reuna_kuvaan(_otos["A"], M["etu"][0])
     for q in V.values():
         for b in q:

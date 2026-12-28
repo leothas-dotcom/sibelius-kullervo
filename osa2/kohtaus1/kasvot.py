@@ -171,10 +171,23 @@ def sovita_silmat(W, liike, t, yaw):
     W = W.copy(); W[:, ix] = w0 + (x - w0) * luota[:, None]; return W
 
 
+# Surulliset lapset (28.12.2026, Niko: ilme oli karmiva). Pojan lepokasvo on tehty hymyyn: silmät ovat normia isommat ja suupielet ylhäällä (LEPO: mouth-angles-up), joten samat arvot näyttivät tuijotukselta ja pieneltä hymyltä. Näissä pätkissä lepotaso on tavallisen lapsen:
+# yläluomi peittää iiriksen yläreunan 1-2 mm, alaluomi koskettaa iiriksen alareunaa, huulten linja on suora ja kulmakarvan kaari loivempi (korkea kaari näytti hämmästykseltä). Mitattu pojan rigistä (kasvot.py luomet), ei muutu ajassa; kaikki liike on tallenteesta
+SURULLISET = {"pettyy_laskee_katseen", "odotus_paa_painuu", "haikea_nojaa", "huoli_katsoo"}
+SURU_LEPO = {"eyeBlink": .24, "eyeSquint": .22, "mouthFrown": .50, "browOuterUp": -.45, "browDown": .10}
+
+
+def _surun_lepo(W):
+    for n, a in SURU_LEPO.items():
+        for p in ("Left", "Right"): i = KR.NIMET.index(n + p); W[:, i] = a + (1 - a) * W[:, i]
+    return W
+
+
 def tallenne(nimi):
     """Pätkä: ajat, 52 arvoa rigin järjestyksessä, pään kulmat ja katse asteina (kääntö ja sivu + = hänen vasempaansa, nyökkäys ja pysty + = ylös, kallistus + = päälaki hänen oikealleen), ihmisen oma perusasento vähennettynä. Etuliite ~ = peilikuva."""
     if nimi not in _d:
         n = nimi.lstrip("~"); q = np.load(LIIKE / f"{VANHAT.get(n, n)}.npz", allow_pickle=True); N = [str(x) for x in q["nimet"]]; W = np.zeros((len(q["aika"]), len(KR.NIMET))); W[:, [KR.NIMET.index(x) for x in N if x in KR.NIMET]] = q["arvot"][:, [i for i, x in enumerate(N) if x in KR.NIMET]]; kul, kat = q["paa_kulmat"] - q["paa_perus"], q["katse"] - q["katse_perus"]; W = _lahempi(W, kul[:, 0], q["aika"]); W = sovita_suu(W, q["pisteliike"].astype(float), q["aika"], kul[:, 0], n in TASO_ARVOISTA); W = sovita_silmat(W, q["pisteliike"].astype(float), q["aika"], kul[:, 0])
+        if n in SURULLISET: W = _surun_lepo(W)
         if nimi[0] == "~": W = W[:, [KR.NIMET.index(x.replace("Left", "#").replace("Right", "Left").replace("#", "Right")) for x in KR.NIMET]]; kul, kat = kul * [-1, 1, -1], kat * [-1, 1]
         _d[nimi] = q["aika"].astype(float), W, kul.astype(float), kat.astype(float)
     return _d[nimi]
@@ -193,7 +206,7 @@ def tila(t, jaksot):
 
 def painot(rigi, W, kat):
     """Tallenteen arvot rigin painoiksi: katse asteina silmämunaan ja luomiin."""
-    s, y, a = KATSE_YLI; return rigi.katseeksi(np.clip(W, 0, 1), (s * np.tanh(kat[0] / s), a * np.tanh(-kat[1] / a) if kat[1] < 0 else -y * np.tanh(kat[1] / y)))
+    s, y, a = KATSE_YLI; return rigi.katseeksi(np.clip(W, -.6, 1), (s * np.tanh(kat[0] / s), a * np.tanh(-kat[1] / a) if kat[1] < 0 else -y * np.tanh(kat[1] / y)))
 
 
 def paan_kierto(kul):
@@ -211,6 +224,7 @@ def _suunta(H, ajat):
 # ---------- rajapinta kuvaus.py:lle (samat nimet kuin ilmeet.py) ----------
 def kasvoille(h, e, ajat, jaksot):
     """Pään liike esitykseen e. Palauttaa A = {ARKit-nimi tai katse_x/katse_y: (n,)} ja mitan piirrosten valintaan."""
+    import poika8; poika8.lahikuva(h)                                                      # tukka ja kaulus lähikuvaan
     X = [tila(t, jaksot) for t in ajat]; W, kul, kat = (np.array([x[i] for x in X]) for i in range(3)); H0 = e.G["head"].copy(); H1 = _suunta(H0, ajat)
     e.kaanna({"neck02": .3, "neck03": .5, "head": 1.0}, H1 @ paan_kierto(kul) @ np.transpose(H0, (0, 2, 1)))
     A = {n: W[:, i] for i, n in enumerate(KR.NIMET)}; A.update(katse_x=kat[:, 0], katse_y=kat[:, 1]); paino = np.where([n.startswith("eyeBlink") for n in KR.NIMET], .5, .3); return A, np.concatenate([W * paino, np.radians(kul) * .8, np.radians(kat) * .5], 1)
@@ -251,7 +265,7 @@ def avaimet(h, ruudut, A):
 
 
 def viivat(h, o, koko):
-    """Kasvojen tarkat kohdat maalarille kuvan pisteinä: rivit (laji, x, y, mm pisteinä, paino). Lajit 0 ja 1 = silmäaukot (luomien reunat renkaana), 2 = huulten väli (ylä- ja alahuulen sisäreuna renkaana), 3 ja 4 = silmien valopisteet. Maalari (maalaa_kuva.py) pitää niissä renderin terävyyden.
+    """Kasvojen tarkat kohdat maalarille kuvan pisteinä: rivit (laji, x, y, mm pisteinä, paino; silmissä ja suussa paino 0 = jää kasvon taakse piiloon). Lajit 0 ja 1 = silmäaukot (luomien reunat renkaana), 2 = huulten väli (ylä- ja alahuulen sisäreuna renkaana), 3 ja 4 = silmien valopisteet. Maalari (maalaa_kuva.py) pitää niissä renderin terävyyden.
     Valopiste lasketaan niin kuin se syntyy: auringon (tai sen puuttuessa kirkkaan taivaan) heijastus sarveiskalvon pallosta kameraan, joten se pysyy paikallaan, kun silmä kääntyy, ja katoaa luomen alle."""
     import bpy
     from bpy_extras.object_utils import world_to_camera_view as wc
@@ -269,7 +283,12 @@ def viivat(h, o, koko):
             if L is None: continue
             nn = L / np.linalg.norm(L) + V; nn /= np.linalg.norm(nn)
             if nn @ f > .60: q = wc(o.s, o.s.camera, __import__("mathutils").Vector(kes + f * .47 * sa + nn * .60 * sa)); R.append([3 + k, q.x * koko[0], (1 - q.y) * koko[1], mm, pa]); break
-    e2.to_mesh_clear(); su = r["suuK"]; co = np.array([P(i) for i in su]); S = r["suuS"] @ co; R += [[2, *q, mm] for q in np.concatenate([S[r["suuY"][:, 0]], S[r["suuA"][::-1, 0]]])]; ev.to_mesh_clear(); return np.array([[*x, 1.0][:5] for x in R], np.float32)
+    e2.to_mesh_clear(); su = r["suuK"]; co = np.array([P(i) for i in su]); S = r["suuS"] @ co; R += [[2, *q, mm] for q in np.concatenate([S[r["suuY"][:, 0]], S[r["suuA"][::-1, 0]]])]; NA = {}
+    for k, ii in ((0, np.unique(r["ylaSLeft"])), (1, np.unique(r["ylaSRight"])), (2, su[np.argsort(np.abs(r["suuS"]).sum(0))[-24:]])):      # näkyvyys: säde kamerasta pisteeseen; osuuko mikään ensin
+        o_, n_ = o.s.camera.matrix_world.translation, 0
+        for i in ii: w_ = mw @ me.vertices[ix[int(i)]].co; d_ = w_ - o_; L_ = d_.length; osui, x_, *_ = o.s.ray_cast(bpy.context.evaluated_depsgraph_get(), o_, d_ / L_, distance=max(L_ - .006, .01)); n_ += not osui
+        NA[k] = float(n_ > .25 * len(ii))
+    ev.to_mesh_clear(); return np.array([([*x, NA[int(x[0])]] if x[0] < 3 else [*x, 1.0])[:5] for x in R], np.float32)
 
 
 def pisteet(h):

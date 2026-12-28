@@ -241,5 +241,41 @@ class Poika8(H.Ihminen):
     def aseta_paita(self, i): self.paita.data.vertices.foreach_set("co", self.muodot[i].astype(np.float32).ravel()); self.paita.data.update()
 
 
+RAJA = np.array([(.060, 1.300), (.0635, 1.262), (.0655, 1.246), (.074, 1.247), (.081, 1.262), (.089, 1.277), (.100, 1.290), (.111, 1.303), (.118, 1.322), (.112, 1.345), (.060, 1.345)])      # pulisongin ja ohimon hiusraja sivulta (syvyys z, korkeus y), mitattu Edelfeltin rantapojista korvan ja silmän suhteen
+NISKA = np.array([(.030, 1.290), (.030, 1.262), (.024, 1.236), (.010, 1.226), (-.020, 1.223), (-.060, 1.228), (-.060, 1.290)])
+
+
+def _sisalla(z, y, Q):
+    s = np.zeros(len(z), bool)
+    for (a, b), (c, d) in zip(Q, np.roll(Q, -1, 0)): s ^= ((b > y) != (d > y)) & (z < (c - a) * (y - b) / (d - b + 1e-12) + a)
+    return s
+
+
+def lahitukka(S, v, tahot, siemen=21):
+    """Lähikuvan tukka (n, 7, 3) kehon lepoasennossa: päänahan hiukset lyhenevät ja makaavat päätä myöten, ja osa päälaen tiheästä tukasta istutetaan ohimolle, pulisonkiin ja niskaan, joista juuret puuttuivat kokonaan (ohimo oli paljas, ja tukka loppui suoraan viivaan kuin peruukki). Palauttaa uuden tukan ja istutettujen numerot."""
+    r = np.random.default_rng(siemen); S = S.astype(float).copy(); j = S[:, 0]; n = len(j); kes = np.array([0, 1.29, .045]); T = v[tahot]; T = T[(T[:, :, 1].min(1) > 1.21) & (T[:, :, 1].max(1) < 1.36)]; no = np.cross(T[:, 2] - T[:, 0], T[:, 3] - T[:, 1]); al = .5 * np.linalg.norm(no, axis=1); no /= 2 * al[:, None] + 1e-12; c = T.mean(1); no *= np.sign((no * (c - kes)).sum(1))[:, None]
+    ok = ((no * (c - kes)).sum(1) > 0) & (np.abs(c[:, 0]) < .0755); T, no, al = T[ok], no[ok], al[ok]; k = r.choice(len(T), 60000, p=al / al.sum()); u, w = r.random((2, 60000, 1)); q = (T[k, 0] * (1 - u) + T[k, 1] * u) * (1 - w) + (T[k, 3] * (1 - u) + T[k, 2] * u) * w; nq = no[k]; x, y, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]
+    kohina = .0035 * r.normal(0, 1, (2, len(q))); sivu = (x > .045) & _sisalla(z + kohina[0], y + kohina[1], RAJA); taka = _sisalla(z + kohina[0], y + kohina[1], NISKA) & ~((x > .058) & (z > .008)); hyva = np.flatnonzero((sivu | taka) & ((nq[:, 0] * np.sign(q[:, 0]) > .45) | taka))
+    ylin = np.flatnonzero(j[:, 1] > 1.275); m = min(3300, len(hyva), len(ylin) // 4); hyva = r.permutation(hyva)[:m]; ist = r.permutation(ylin)[:m]; q, nq, siv = q[hyva], nq[hyva], sivu[hyva]
+    al_ = np.where(siv[:, None], np.array([0, -1.0, 0]) + np.clip((q[:, 2:3] - .070) / .03, -.3, 1) * np.array([0, .1, -.55]), np.array([0, -1.0, .10]) - .25 * q * [1, 0, 0] / .05); al_ = al_ + r.normal(0, .17, (m, 3)); al_ -= nq * (al_ * nq).sum(1, keepdims=True); al_ /= np.linalg.norm(al_, axis=1, keepdims=True); reuna = np.where(siv, np.clip((q[:, 1] - np.interp(q[:, 2], RAJA[2:9, 0], RAJA[2:9, 1])) / .022, 0, 1), np.clip((q[:, 1] - 1.226) / .03, 0, 1)); pit = (.0055 + .0125 * reuna) * r.uniform(.7, 1.25, m)
+    t = np.linspace(0, 1, 7)[None, :, None]; uusi = q[:, None] + (al_[:, None] * t + nq[:, None] * (.0004 + .13 * t * (1 - .35 * t))) * pit[:, None, None]
+    nor = j - kes; nor /= np.linalg.norm(nor, axis=1, keepdims=True); K_ = j[r.integers(0, n, 520)]; tu = np.concatenate([np.argmin(((j[i:i + 2000, None] - K_[None]) ** 2).sum(-1), 1) for i in range(0, n, 2000)]); ra = lambda a, b: r.uniform(a, b, 520)[tu]; etu = np.clip((j[:, 2] - .078) / .025, 0, 1); ala = np.clip((1.300 - j[:, 1]) / .05, 0, 1) * (1 - etu)
+    pi_ = ((.86 - .30 * ala) * ra(.74, 1.20) * (1 - etu) + ra(.66, 1.22) * etu) * r.uniform(.85, 1.12, n); D = (S - S[:, :1]) * pi_[:, None, None]; ulos = (D * nor[:, None]).sum(-1, keepdims=True); D = D - nor[:, None] * ulos * (.30 + .35 * ala - .12 * etu)[:, None, None]      # tukka makaa päätä vasten, ei kupuna sen ympärillä
+    sivu = np.cross(nor, D[:, -1]); sivu /= np.linalg.norm(sivu, axis=1, keepdims=True) + 1e-9; D = D + (sivu * ra(-.0085, .0085)[:, None] * (1 - .5 * ala)[:, None] + nor * (ra(0, 1) ** 4 * .0065 * (1 - ala))[:, None])[:, None] * t ** 1.4; S = j[:, None] + D; S[ist] = uusi; return S, ist
+
+
+def lahikuva(h, siemen=21):
+    """Vain kasvojen lähikuvissa (kutsuu kasvot.kasvoille): 1) tukka lahitukka-funktiosta, ja päänahka sävyttyy uusien juurien alla. 2) Paidan kauluksesta lähtee poimuja hartioille ja rintaan, sillä kaukaa mitoitettu hartia on lähikuvassa sileä kuin kipsi."""
+    me = h.hius.data; co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); d = K.lue_keho(NIMI); v = d["v"][:K.VARTALO_N]; ta = d["tahot"]; ta = ta[(ta < K.VARTALO_N).all(1)]; S, ist = lahitukka((co.reshape(-1, 3) @ C).reshape(-1, 7, 3), v, ta, siemen); me.vertices.foreach_set("co", (S.reshape(-1, 3) @ C.T).astype(np.float32).ravel()); me.update()
+    ix = (ist[:, None] * 7 + np.arange(7)).ravel().tolist(); [g.remove(ix) for g in h.hius.vertex_groups if g.name != "hius0"]; h.hius.vertex_groups["hius0"].add(ix, 1.0, "REPLACE"); q = S[ist, 0]; a = h.ob.data.attributes["paanahka"]; x = np.empty(len(a.data), np.float32); a.data.foreach_get("value", x); vv = h.v[h.kay]; pa = np.flatnonzero(vv[:, 1] > 1.21); x *= .72; x[pa] = np.maximum(x[pa], [.60 * min(1.0, float((((q - p) ** 2).sum(1) < .006 ** 2).sum()) / 14) for p in vv[pa]]); a.data.foreach_set("value", x)      # pellavapään päänahka on vaaleampi kuin ruskean tukan
+    ob = h.paita; me = ob.data; n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", co); no = np.empty(n * 3, np.float32); me.vertices.foreach_get("normal", no); v = co.reshape(-1, 3).astype(float) @ C; nk = h.luut["neck01"]["paa"]; x, zz = v[:, 0], v[:, 2] - nk[2]; ka = np.hypot(x, zz); f = np.arctan2(x, zz); yla = v[ka < .075, 1].max(); m = np.hypot(ka - .050, np.maximum(yla - v[:, 1], 0) * .9); L = []; r = np.random.default_rng(4)      # f = kulma kaulan ympäri (0 = edessä), m = matka kauluksesta
+    for a in np.arange(16, 180, 27.0):
+        for si in (1, -1): b = si * (a + r.uniform(-6, 6)); L.append((math.radians(b) * .09, .012, math.radians(b + r.uniform(-16, 16)) * .09, r.uniform(.090, .165), r.uniform(.0030, .0055), r.uniform(.0110, .0160), True))
+    d = sum(h._taitteet(f * .09 + q, m, L) for q in (-.18 * math.pi, 0, .18 * math.pi)) * np.clip((m - .010) / .012, 0, 1) * np.clip((.17 - m) / .04, 0, 1); E = np.empty(len(me.edges) * 2, np.int64); me.edges.foreach_get("vertices", E); E = E.reshape(-1, 2); aste = np.maximum(np.bincount(E.ravel(), minlength=n), 1)
+    for _ in range(3): d = d + .6 * ((np.bincount(E[:, 0], d[E[:, 1]], n) + np.bincount(E[:, 1], d[E[:, 0]], n)) / aste - d)
+    d = np.maximum(d, -.0016); me.vertices.foreach_set("co", (co.reshape(-1, 3) + no.reshape(-1, 3) * d[:, None]).astype(np.float32).ravel()); me.update()
+    if "laskos" in me.attributes: q = np.empty(n, np.float32); me.attributes["laskos"].data.foreach_get("value", q); me.attributes["laskos"].data.foreach_set("value", (q + np.clip(-d, 0, .0016) * .5).astype(np.float32))
+
+
 def numerot(h):
     for q in h.osat: q.pass_index = 9 if q.name.endswith("paita") else 10 if q.name.endswith("housut") else 11 if q.name.endswith("hius") else 8

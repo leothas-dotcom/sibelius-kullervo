@@ -1,6 +1,6 @@
 """Kohtauksen 2 liike: yksi poika. Asennot tulevat tallenteista sellaisinaan; täällä ne vain asetetaan aikaan (otokset.py: liike), paikkaan ja maan pinnalle, ja pää kääntyy katsomaan sitä, mitä otoksessa lukee.
 esitys(nimi, o, h) = pojan liike; toimii myös ilman Blenderiä: o tarvitsee vain hetket o.t ja h luuston h.luut (tikku.py piirtää ja mittaa).
-A, B, C: Ketju ja PojanKavely (maalattu, ei muuteta). L, P, K, T, U, O, V: Reitti. Otos, jolla on jatkaa = "P", kuuluu samaan yhtäjaksoiseen liikkeeseen kuin P: liike lasketaan koko matkalta ja otokseen leikataan siitä pala, joten asento, paikka ja askel jatkuvat leikkauksen yli."""
+A, C: Ketju ja PojanKavely (maalattu, ei muuteta). B, L, P, K, T, U, O, W, V: Reitti (liike = lista sanakirjoja). Otos, jolla on jatkaa = "P", kuuluu samaan yhtäjaksoiseen liikkeeseen kuin P: liike lasketaan koko matkalta ja otokseen leikataan siitä pala, joten asento, paikka ja askel jatkuvat leikkauksen yli."""
 import importlib.util
 import json
 import math
@@ -93,7 +93,7 @@ def nollaus(e, polvet=True, nosto=0.0, osa=None):
 # ---------- niityn otokset L, P, K, T, U, O, V: tallenteen pätkiä peräkkäin reitillä ----------
 
 # Mittalaitteen vakiovirhe tallenteittain: hetket, joina ihminen katsoo suoraan eteensä, ja mihin pää silloin osoittaa (rad ylös). Pää korjataan koko pätkässä saman verran, joten liike jää
-SUORA = {"113_16": (2.3, 5.6, 0.0), "40_10": (.02, .35, 0.0), "40_11": (.02, .35, 0.0), "74_04": (.02, .6, -.10), "74_10": (.2, .9, 0.0), "74_11": (.02, .8, 0.0), "143_03": (.02, .9, 0.0), "143_02": (1.1, 1.65, 0.0), "104_09": (2.4, 2.85, 0.0), "104_57": (2.4, 3.1, 0.0), "127_21": (1.7, 2.2, 0.0), "16_33": (.1, 2.3, 0.0), "91_18": (.02, 1.5, 0.0), "69_16": (.1, 7.5, 0.0)}
+SUORA = {"113_16": (2.3, 5.6, 0.0), "40_10": (.02, .35, 0.0), "40_11": (.02, .35, 0.0), "74_04": (.02, .6, -.10), "74_10": (.2, .9, 0.0), "74_11": (.02, .8, 0.0), "143_03": (.02, .9, 0.0), "143_02": (1.1, 1.65, 0.0), "104_09": (2.4, 2.85, 0.0), "104_57": (2.4, 3.1, 0.0), "127_21": (1.7, 2.2, 0.0), "16_33": (.1, 2.3, 0.0), "91_18": (.02, 1.5, 0.0), "69_16": (.1, 7.5, 0.0), "82_08": (3.2, 8.1, 0.0), "143_25": (.02, .4, 0.0), "23_04": (.15, .7, 0.0), "111_33": (10.2, 12.2, 0.0), "142_01": (7.0, 11.0, -.05)}
 _tieto = {}
 _suunta = lambda g: np.arctan2((g @ Z)[..., 0], (g @ Z)[..., 2])
 _kulma = lambda x: (x + np.pi) % (2 * np.pi) - np.pi
@@ -110,11 +110,11 @@ def tieto(luut, nimi):
 
 def pala(luut, x, t):
     """Yksi pätkä tallennetta omassa vauhdissaan ja omassa suunnassaan (0 = +z): (esitys, {jalka: onko maassa}).
-    x: tallenne · ajat = [(musiikki, tallenne), ...] tai ("seisoo", a, b, alku) = pätkä a-b edestakaisin · peili · oma = (a, b): tallenteen hetket, joiden välillä rinta osoittaa pätkän suuntaan (muuten kulkusuunta) · polvet = seisovan mittalaitevirhe pois · suorista = sama kävelevälle: lantio näin paljon (m) taakse ja ylös."""
+    x: tallenne · ajat = [(musiikki, tallenne), ...] tai ("seisoo", a, b, alku) = pätkä a-b edestakaisin · peili · oma = (a, b): tallenteen hetket, joiden välillä rinta osoittaa pätkän suuntaan (muuten kulkusuunta) · polvet = seisovan mittalaitevirhe pois · suorista = sama kävelevälle: lantio näin paljon (m) taakse ja ylös · rauha = paikallaan seisovan mittauskohinan tasoitus (s)."""
     nimi, ka = x["tallenne"], x["ajat"]; T = tieto(luut, nimi); pit = T["t"][-1]
     if ka[0] == "seisoo": _, a, b, al = ka; u = ((t - al) / (b - a)) % 2; tb, vali = a + (b - a) * np.where(u > 1, 2 - u, u), (a, b)
     else: q = np.array(ka, float); jyrkkyys = np.diff(q[:, 1]) / np.diff(q[:, 0]); tb = np.interp(t, q[:, 0], q[:, 1]) + np.minimum(t - q[0, 0], 0) * jyrkkyys[0] + np.maximum(t - q[-1, 0], 0) * jyrkkyys[-1]; vali = (q[:, 1].min(), q[:, 1].max())
-    tb = np.clip(tb, .01, pit); e = M.Esitys(luut, nimi, [(0.0, 0.0), (1e3, 1e3)], tb, lukitse=False, kierto_alku=0.0); e.t = np.asarray(t, float); P = e.P(); ma = {p: np.interp(tb, T["t"], T["ma"][p].astype(float)) > .5 for p in "LR"}
+    tb = np.clip(tb, .01, pit); e = M.Esitys(luut, nimi, [(0.0, 0.0), (1e3, 1e3)], tb, lukitse=False, kierto_alku=0.0, rauha=x.get("rauha", 0) if len(t) > 12 else 0); e.t = np.asarray(t, float); P = e.P(); ma = {p: np.interp(tb, T["t"], T["ma"][p].astype(float)) > .5 for p in "LR"}
     for p in "LR": nilkka(e, p, P[f"foot.{p}"] - np.array([0, T["virhe"][p], 0]))
     e.kaanna({"neck02": .3, "neck03": .5, "head": 1.0}, e.G["head"] @ T["paa"] @ np.transpose(e.G["head"], (0, 2, 1)))
     if x.get("oma") or ka[0] == "seisoo": u = M.Esitys(luut, nimi, [(0.0, 0.0), (1e3, 1e3)], np.linspace(*x.get("oma", vali), 24), lukitse=False, kierto_alku=0.0); d = (u.G["spine05"] @ Z).mean(0)
@@ -172,7 +172,7 @@ class Reitti(M.Esitys):
         """Jokainen askel paikalleen: kun jalka on maassa, varpaan tyvi pysyy yhdessä kohdassa ja pohja maan pinnassa. Askelten välissä korjaus liukuu edellisestä seuraavaan, joten jalka ei nykäise. alusta = [(alku, loppu, jalka, korkeus, kallistus)]: jalka on laudan päällä."""
         for t0, t1, p, _, kulma in alusta:                                                  # jalkaterä laudan kallistukseen niin pitkäksi aikaa kuin se painaa lautaa
             R = M.kierto_akselista(np.tile(Z, (self.n, 1)), math.radians(kulma) * _p(t0 + .03, t0 + .09, self.t) * (1 - _p(t1 - .10, t1, self.t))); self.G.update({l: R @ g for l, g in self.G.items() if l == f"foot.{p}" or l.startswith("toe") and l.endswith("." + p)})
-        n = self.n; P = self.P(); kor = lambda v: np.asarray(OT.korkeus(self.maa, v[..., 0], -v[..., 2]), float) - OT.JALKA; il = {p: self._ilmaa(P, p) for p in "LR"}; self.tuet = {}; c, g = np.full(n, np.nan), np.full(n, np.nan)
+        n = self.n; P = self.P(); kor = lambda v: np.asarray(self.maa(v[..., 0], -v[..., 2]) if callable(self.maa) else OT.korkeus(self.maa, v[..., 0], -v[..., 2]), float) - OT.JALKA; il = {p: self._ilmaa(P, p) for p in "LR"}; self.tuet = {}; c, g = np.full(n, np.nan), np.full(n, np.nan)
         def silta(x): ok = np.flatnonzero(np.isfinite(x)); return np.interp(np.arange(n), ok, x[ok]) if len(ok) else np.zeros(n)
         for p in "LR":
             o, v = [], P[f"toe2-1.{p}"]
@@ -248,7 +248,7 @@ def _niitylla(nimi, t, luut):
 def esitys(nimi, o, h):
     """Pojan liike otoksessa nimi (OT.OTOKSET[nimi]["liike"])."""
     q = OT.OTOKSET[nimi]; t = np.asarray(o.t, float)
-    if q["maa"] == "niitty": return _niitylla(nimi, t, h.luut)
+    if q["maa"] == "niitty" or isinstance(q["liike"][0], dict): return _niitylla(nimi, t, h.luut)
     su = math.radians(q["suunta"]); T0, T1 = float(t[0]), float(t[-1])
     if q["liike"][0] == "kavely":                                                        # jokainen kannan osuma basson näppäykseen
         _, nimi_, a, b, pit, jakso = q["liike"]; is_ = [x["t"] for x in ASKELEET if a < x["t"] < b]; e = PojanKavely(h.luut, nimi_, is_, t, suunta=su, askelia=4, pituus=pit, kumara=q.get("kumara", .02), siemen=3, vasen_ensin=q.get("vasen", False), jakso=jakso)

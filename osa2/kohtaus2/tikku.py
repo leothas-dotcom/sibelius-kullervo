@@ -1,7 +1,7 @@
 """Kohtauksen 2 liike ilman Blenderiä: poika oikealla kehollaan kohtauksen kamerasta puun, laudan ja tikkujen kanssa, ja mittaukset. Katsotaan ja mitataan aina ennen renderöintiä.
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py arkki ulos.jpg P [n] [alku loppu] [leveys]    otos kuvasarjana kamerasta; useampi otos: LP; rajaus on kamera-ajon rajaus (RAJAUS=0: koko taulu)
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py kartta ulos.jpg LPKTUOV                       reitit ylhäältä
-.venv/Scripts/python.exe osa2/kohtaus2/tikku.py tarkista LPKTUOV                              jalat, askelten hetket, potkut, läpimenot, rajaus, piilossa pysyminen ja saumat
+.venv/Scripts/python.exe osa2/kohtaus2/tikku.py tarkista BPKTUOWV                             jalat, askelten hetket, potkut, läpimenot, rajaus, piilossa pysyminen ja saumat
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py reitit                                        kirjoittaa reitit ja jäljet otokset.py:hyn todellisesta liikkeestä; aina kun liike muuttuu"""
 import importlib.util
 import math
@@ -167,7 +167,7 @@ def nakyvyys(nimi, pk, e, i):
     k = Kuva(nimi, 1000); v = pk.karjet(e, i); p = OT.LASKUPUU; c = np.array([p["x"], p["y"]]) - k.c[:2]; D = np.linalg.norm(c); c = c / D; s = np.array([c[1], -c[0]]); d = v[:, :2] - k.c[:2]; syv, siv = d @ c, d @ s / np.maximum(d @ c, .1); raja = np.tan(np.arcsin(p["r"] / D)); vapaa = (np.abs(siv) > raja) | (syv < D); paita = (v[:, 2] > .72) & (v[:, 2] < 1.08) & vapaa; return float(vapaa.mean()), float((np.abs(siv[paita]) - raja).max() * np.median(syv)) if paita.any() else 0.0, float(np.sign(siv[vapaa].mean())) if vapaa.any() else 0.0, float(vapaa[pk.osat["kasvo"]].mean())
 
 
-def tarkista(nimet="LPKTUOV"):
+def tarkista(nimet="BPKTUOWV"):
     pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); v0 = pk.v; W = np.zeros((len(v0), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); osuus = lambda *a: W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(a)]].sum(1); kasi = {p: np.flatnonzero((W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("wrist", "metacarpal", "finger", "lowerarm02")) and l.endswith("." + p)]].sum(1) > .6))[::4] for p in "LR"}; saari = {p: np.flatnonzero(W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("lowerleg", "foot", "toe")) and l.endswith("." + p)]].sum(1) > .6)[::3] for p in "LR"}; runko = np.flatnonzero(osuus("spine", "pelvis", "upperleg", "root") > .7); edell = None
     for nimi in nimet:
         q = OT.OTOKSET[nimi]; o = otos(nimi); e = LI.esitys(nimi, o, h); P = e.P(); r, n = np.stack([P["root"][:, 0], -P["root"][:, 2]], 1), e.n; su = np.degrees(LI._suunta(e.G["spine05"])) % 360; v = np.linalg.norm(np.gradient(r, axis=0), axis=1) * 24
@@ -188,14 +188,14 @@ def tarkista(nimet="LPKTUOV"):
         k = Kuva(nimi, 1000); ulk, na = [], []
         for i in range(0, n, 4):
             u, z = k.uv(pk.karjet(e, i)[::9]); u = u / [k.w, k.h]; c = ajo(nimi, o.t[i]); f = (u - c[:2]) / [c[2], c[2] * (k.w * 2 / 3) / k.h] + .5; ulk.append(((f[:, 0] < 0) | (f[:, 0] > 1) | (f[:, 1] < 0) | (f[:, 1] > 1)).mean())
-            if nimi in "UOV": na.append((round(float(o.t[i]), 1), *nakyvyys(nimi, pk, e, i)))
+            if nimi in "UOWV": na.append((round(float(o.t[i]), 1), *nakyvyys(nimi, pk, e, i)))
         print(f"  rajauksen ulkopuolella enintään {100 * max(ulk):.0f} % (keskimäärin {100 * np.mean(ulk):.0f} %)")
         if na: print("  näkyy rungon takaa (% kehosta, kasvoista):", " ".join(f"{a}:{100 * b:.0f},{100 * d:.0f}{'o' if s > 0 else 'v'}" for a, b, c, s, d in na), "| paitaa näkyvissä lopussa", f"{100 * na[-1][2]:.0f} cm")
         if q.get("jatkaa") and edell is not None and edell[0] == q["jatkaa"]: P0 = edell[1]; print(f"  sauma {edell[0]} -> {nimi}: nivelet siirtyvät enintään {1000 * max(np.linalg.norm(P[l][0] - P0[l]) for l in P):.0f} mm")
         edell = (nimi, {l: P[l][-1] for l in P})
 
 
-REITIT = dict(L=(53.2, 53.7, 54.1, 54.55, 55.0, 55.5, 57.3), P=(76.4, 78.4, 78.8, 79.2, 79.6, 81.4, 81.8, 82.3, 82.8, 84.4, 84.8, 85.3, 85.8, 86.6), K=(86.6, 89.3), T=(89.3, 89.9, 90.6, 93.1, 94.2), U=(94.2, 95.0, 98.9, 99.5, 100.0, 100.3, 100.7, 100.95, 101.2, 101.9, 102.3, 103.1, 103.6, 104.7, 105.1, 105.7), O=(105.7, 106.2, 106.7, 111.3), V=(111.3, 114.5))
+REITIT = dict(L=(53.2, 53.7, 54.1, 54.55, 55.0, 55.5, 57.3), P=(76.4, 78.4, 78.8, 79.2, 79.6, 81.4, 81.8, 82.3, 82.8, 84.4, 84.8, 85.3, 85.8, 86.6), K=(86.6, 89.3), T=(89.3, 89.9, 90.6, 93.1, 94.2), U=(94.2, 95.0, 98.9, 99.5, 100.0, 100.3, 100.7, 100.95, 101.2, 101.9, 102.3, 103.1, 103.6, 104.7, 105.1, 105.7), O=(105.7, 106.2, 106.7, 108.1), W=(108.1, 109.5, 111.3), V=(111.3, 114.5))
 
 
 def reitit():

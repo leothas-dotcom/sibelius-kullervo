@@ -38,6 +38,15 @@ def pilvi(t, X):
     return m.astype(np.float32)
 
 
+def puuska_reunassa(t, X):
+    """0-1: kuinka paljon puuska vaalentaa heinää maailman pisteissä X, kun se juoksee metsän reunasta niitylle (OT.PUUSKA_REUNASSA). Sama muoto ja vauhti kuin niityn puuskilla (leikki.heinassa)."""
+    q = OT.PUUSKA_REUNASSA; u = t - q["t"]
+    if not -.1 < u < 6: return np.zeros(X.shape[:-1], np.float32)
+    P = np.array(q["reitti"], float); l = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; g = np.linspace(0, l[-1], 60); R = np.stack([np.interp(g, l, P[:, j]) for j in (0, 1)], 1); d2 = np.full(X.shape[:-1], 1e9, np.float32); s = np.zeros_like(d2)
+    for r, a in zip(R, g): e = ((X - r) ** 2).sum(-1).astype(np.float32); m = e < d2; d2[m] = e[m]; s[m] = a
+    e = q["v"] * u - s; return (S_(e, -.60, .25) * (1 - S_(e, .3, 4.6)) * np.exp(-1.1 * d2 / q["lev"] ** 2)).astype(np.float32)
+
+
 def maailma(kam, z, H, W):
     """Kuvan pisteiden paikka maassa syvyyskerroksesta (z = etäisyys kameran suunnassa)."""
     p, k, mm = np.array(kam[0], float), np.array(kam[1], float), kam[2]; f = (k - p) / np.linalg.norm(k - p); o = np.cross(f, [0, 0, 1.0]); o /= np.linalg.norm(o); y = np.cross(o, f); s_ = mm / 36 * W
@@ -83,6 +92,8 @@ def ruutu(o, D, i, raja):
         if (E == 10).any():                                                              # housut: taaempi lahje tummuu etummaisen vieressä, jotta kaksi lahjetta erottuu
             ho = E == 10; e_ = z - tasoita(z, ho, 11 * sk); P = P * (1 - ho * np.clip(e_ / .045, 0, 1) * .55 + ho * np.clip(-e_ / .06, 0, 1) * .10)[..., None].astype(np.float32)
         h_ = np.isin(E, (8, 9, 10, 11))[..., None]; P = P * np.where(h_, vv ** .30, vv).astype(np.float32); g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; a = m[..., None]; im = P * (1 - a) + a * (g + (P - g) * .90) * np.where(h_, np.array([.96, 1.0, 1.04]), np.array([.94, 1.0, 1.05])).astype(np.float32); im = np.where(h_ & (im > .76), .76 + .20 * np.tanh((im - .76) / .20), im)
+        if o == "C" and t < 73.5:
+            k_ = 4; pu = cv2.resize(puuska_reunassa(t, maailma(q["kamera"], z, *E.shape)[::k_, ::k_]), E.shape[::-1], interpolation=cv2.INTER_LINEAR)[..., None] * (np.isin(E, (5, 13)) & (maailma(q["kamera"], z, *E.shape)[..., 0] > 9.2))[..., None]; im = im * (1 - .9 * pu) + .9 * pu * np.clip(im * 1.30 + np.array([.25, .24, .16], np.float32), 0, 1)
         if q["maa"] == "niitty": c = pilvi(t, maailma(q["kamera"], z, *E.shape))[..., None] * ~np.isin(E, (0, 2))[..., None]; k_ = .85 + .45 * float(S_(t, OT.PUOLISAVEL - .12, OT.PUOLISAVEL + .25)) if o == "V" else 1.0; im = im * (1 - c * k_ * np.array([.40, .345, .245], np.float32))      # molli: sininen on viimeinen, joka himmenee
         return im
     return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys)
