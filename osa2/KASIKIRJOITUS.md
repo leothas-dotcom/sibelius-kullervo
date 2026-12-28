@@ -116,7 +116,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **4:57** Kolme isoa hyppyä suoraan juoksusta, kädet levällään. Joka hypyllä puukko nousee vähän. 4:59 viimeinen ja korkein hyppy, ja 5:00 puukko on ilmassa hänen vieressään. Se putoaa särkän reunan yli syvään veteen.
 
-**5:03** Basso häviää melodian alta. Hän katsoo vyötään ja näkee revenneen tupen. Jos hän olisi katsonut sitä kerran, puukko olisi vielä siinä. Vesi on kirkasta, ja puukko näkyy pohjalla. 5:12 hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.
+**5:03** Basso häviää melodian alta. Hän katsoo vyötään ja näkee revenneen tupen. Vesi on kirkasta, ja puukko näkyy pohjalla. 5:12 hän kahlaa sitä kohti, kunnes vesi on rinnassa. Se on syvemmällä kuin hän yltää.
 
 **5:21** Ukkospilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy. 5:28 salama: hetken pohja näkyy, ja puukko on siellä. 5:33 aivan hiljaista. Hän ei liiku, ja renkaat hänen ympärillään tyyntyvät.
 
@@ -150,9 +150,9 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **9:02** Hän tulee mökin pihaan, ja lamppu syttyy hänen askeleestaan. Hän jää seisomaan. Valossa on tyhjä piha, mustat ikkunat ja auton renkaanjäljet. 9:12 lamppu sammuu itsestään. Nyt on aivan pimeää, ja rannassa näkyy punainen hehku.
 
-**9:20** Se on mökkiläisten nuotio, ja sen vieressä on tukki, jolla he ovat istuneet. Nuotion vierestä alkaa valli kuivaa viimevuotista ruokoa, jonka aallot ovat ajaneet rantaan. Se jatkuu ruovikkoon asti. Siellä nukkuu joutsenperhe, sama kuin alussa. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu tukille lämmittelemään.
+**9:20** Se on mökkiläisten nuotio, ja sen vieressä on tukki, jolla he ovat istuneet. Nuotion vierestä alkaa valli kuivaa viimevuotista ruokoa, jonka kevään tulva on jättänyt ylös rannalle. Se jatkuu ruovikkoon asti. Siellä nukkuu joutsenperhe, sama kuin alussa. Hän ei huuda eikä ojenna kättään. Poikanen nostaa päänsä, katsoo häntä eikä lähde. Hän istuu tukille lämmittelemään.
 
-**9:44** Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Pohja tulee näkyviin, ja siellä kiiltää jotain, niin kuin heinässä. Hän nostaa päänsä. Se on vain kivi. 9:49 hiillos himmenee, ja kivi katoaa mustaan veteen. 9:54 hiillos hehkuu uudestaan, ja kivi näkyy taas. 9:58 hän katsoo särkälle päin, sinne, minne puukko putosi, ja nousee.
+**9:44** Tuulenhenki saa hiilloksen hehkumaan, ja valo osuu rantaveteen. Pohja tulee näkyviin, ja siellä kiiltää jotain, niin kuin heinässä. Hän nostaa päänsä. Se on vain kivi. 9:48 hiillos himmenee, ja kivi katoaa mustaan veteen. 9:54 hiillos hehkuu uudestaan, ja kivi näkyy taas. 9:58 hän katsoo särkälle päin, sinne, minne puukko putosi, ja nousee.
 
 **10:00** Basso häviää, ja hiillos alkaa hiipua. 10:06 viulut jäävät yksin, ja jäljellä on enää muutama punainen piste. Kuivaa ruokoa on aivan hänen jalkojensa edessä.
 
@@ -162,7 +162,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **10:45** Hän potkaisee koko voimallaan, ja ruokovallin pää kaatuu tuleen. 11:02 tuli on paljon isompi kuin hän, ja koko lahti on oranssi. Hän kahlaa särkän reunalle ja katsoo alas. 11:07 pohjalla välähtää. Siellä se on!
 
-**11:08** Hänen selkänsä takana matala liekki lähtee kulkemaan vallia pitkin ruovikkoa kohti. Me näemme sen, hän ei. 11:12 kasa romahtaa. 11:14 on pimeää ja aivan hiljaista, ja puukko katoaa näkyvistä.
+**11:08** Hänen selkänsä takana matala liekki lähtee kulkemaan vallia pitkin ruovikkoa kohti. Me näemme sen, hän ei. 11:12 kasa romahtaa. 11:14 vesi on musta, on aivan hiljaista, ja puukko katoaa näkyvistä.
 
 **11:16** Valo palaa, ja puukko välähtää taas, aivan hänen edessään. Yksi sukellus riittäisi. Mutta valo tulee väärästä suunnasta. Hän kääntyy: ruovikko palaa, sieltä, minne joutsenet menivät. 11:20 hän jättää puukon ja juoksee.
 
