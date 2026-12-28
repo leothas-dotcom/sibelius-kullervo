@@ -1,5 +1,5 @@
-"""Kohtauksen 2 niitty ja koti, otokset D-H: kesäniitty illalla, tallattu polku, harmaa hirsitalo kumpareella vastavalossa ja kuusimetsän reuna, josta poika tuli. Paikat, aurinko ja kamerat tulevat tiedostosta otokset.py.
-nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera) = sama rajapinta kuin kohtaus1/maisema.py. ajassa(t) joka ruudussa: tuulen aallot heinässä (OT.RYOPYT) ja pilvien hidas ajelehtiminen.
+"""Kohtauksen 2 niitty ja koti, kaikki otokset, joiden maa on niitty: kesäniitty illalla, tallattu polku, harmaa hirsitalo kumpareella vastavalossa ja kuusimetsän reuna, josta poika tuli. Paikat, aurinko ja kamerat tulevat tiedostosta otokset.py.
+nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera) = sama rajapinta kuin kohtaus1/maisema.py. ajassa(t) joka ruudussa: tuulenpuuskat ja juoksujälki heinässä, tikut ja lauta (kaikki leikki.py) ja pilvien hidas ajelehtiminen.
 Talon varjo on oikea varjo: harja on suora viiva korkeudella HARJA_Z, ja sen reuna osuu polulla kohtaan OT.TALO["reuna"]. Aurinko on pieni (AURINGON_KOKO), jotta reuna pysyy terävänä 34 metrin päässä.
 Heinä on tuppaina: jokainen tupas on instanssi, jonka kallistus ja vaaleus lasketaan numpyllä, joten verkkoja ei lasketa uudestaan. Kuuset ovat I osan lumeton kuusi (elokuva/tykky.py, build/elokuva/puut/tykky.npz)."""
 import importlib.util
@@ -19,16 +19,17 @@ import rantavesi as RV
 from solmut import uusi
 
 if "k2_otokset" not in sys.modules: _s = importlib.util.spec_from_file_location("k2_otokset", J / "osa2/kohtaus2/otokset.py"); sys.modules["k2_otokset"] = importlib.util.module_from_spec(_s); _s.loader.exec_module(sys.modules["k2_otokset"])
-OT = sys.modules["k2_otokset"]
+if "k2_leikki" not in sys.modules: _s = importlib.util.spec_from_file_location("k2_leikki", J / "osa2/kohtaus2/leikki.py"); sys.modules["k2_leikki"] = importlib.util.module_from_spec(_s); _s.loader.exec_module(sys.modules["k2_leikki"])
+OT, LE = sys.modules["k2_otokset"], sys.modules["k2_leikki"]
 AZ = -math.atan2(*OT.AURINKO["niitty"])                                                    # auringon suunta (0 = +y), sama merkki kuin rantavesi.AURINKO
 HARJA_Z = (OT.TALO["y"] - OT.TALO["reuna"]) * math.tan(OT.KORKEUS)                         # noin 6 m niityn tason yläpuolella
 AURINGON_KOKO, AURINGON_VARI = math.radians(.14), (1.0, .79, .52)
 VESI_Z, KIERTO = -1.15, math.radians(54)                                                 # järven pinta · kohtauksen 1 maailma käännettynä niin, että sen aurinko on täällä suoraan edessä: sama järvi ja sama harju jäävät vasemmalle
 TALO_X, PIIPPU_X = (-8.6, 4.6), -7.6                                                       # piippu on niin sivulla, ettei sen varjo näy otoksessa E: siellä se näytti toiselta ihmiseltä
-ALKU, NOPEUS = -9.5, 9.0                                                                  # tuulen aalto lähtee D-kuvan alareunasta
 VAALEA = (.76, .74, .50)                                                                # heinän nurja puoli tuulessa
+OLKI, JALJEN_HEHKU = (.80, .70, .37), .34                                               # kaatunut olki: vaalea, ja hehku pitää sen vaaleana myös pystyn heinän varjossa
 UTU = (.66, .665, .60)
-_T = dict(nurmet=[])
+_T = dict(nurmet=[], umpeen=0.0)                                                         # umpeen: otoksessa K vanha polku on ruohon peitossa, jotta heinässä on vain yhdet jäljet
 S_ = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 
 
@@ -38,12 +39,12 @@ def maa(x, y):
 
 
 def heinan_korkeus(x, y):
-    """Metriä: niityllä 30-40 cm, polulla ja sen reunoilla lyhyttä, talon pihapiirissä matalaa (varjon reuna ja miehen varjo piirtyvät lyhyelle ruoholle suorina)."""
-    d = OT.polku("niitty", x, y); return .035 + (.33 * (1 - .60 * S_(y, 4.0, 13.5)) + .05 * S_(y, 26, 40) - .14 * S_(-y, 11, 15)) * S_(d, .34, 1.25)
+    """Metriä: niityllä 30-40 cm, polulla ja sen reunoilla lyhyttä, talon pihapiirissä matalaa (talon varjon reuna piirtyy lyhyelle ruoholle suorana), laudan ympärillä tallattua ruohoa (leikkipaikka)."""
+    d = OT.polku("niitty", x, y); return .035 + (.33 * (1 - .60 * S_(y, 4.0, 13.5)) + .05 * S_(y, 26, 40) - .14 * S_(-y, 11, 15)) * np.maximum(S_(d, .34, 1.25), _T["umpeen"]) * (1 - .82 * LE.leikkipaikka(x, y))
 
 
 def nakyy(x, y, vara=.10):
-    """Näkyykö maan kohta jossakin otoksista D-H (heinää kasvatetaan vain sinne)."""
+    """Näkyykö maan kohta jossakin niityn otoksista (heinää kasvatetaan vain sinne)."""
     P = np.stack([x, y, maa(x, y) + .15], -1); ok = np.zeros(len(P), bool)
     for q in OT.OTOKSET.values():
         if q["maa"] != "niitty": continue
@@ -54,11 +55,13 @@ def nakyy(x, y, vara=.10):
 
 # ---------- aineet ----------
 
-def aine(nimi, vari, kuulto=0.0, utu=0.0, karheus=.9, kuultovari=(1.22, 1.18, .78), pystyssa=0.0):
+def aine(nimi, vari, kuulto=0.0, utu=0.0, karheus=.9, kuultovari=(1.22, 1.18, .78), pystyssa=0.0, hehku=None):
     """Mattapinta. kuulto = osuus, joka läpäisee valon (heinä ja lehdet hehkuvat vastavalossa); utu = ilman harmaus 160 metrin päässä. Vetojen suunta (attribuutti suunta) kääntyy instanssin mukana.
+    hehku(q) = kuinka paljon pinta näkyy omalla värillään myös varjossa (kaatunut heinä K-kuvassa).
     pystyssa = ruohoinen maa: matala aurinko osuu pystyihin korsiin eikä vaakasuoraan pintaan, joten pinnan normaali kallistuu aurinkoon. Siksi varjo piirtyy maahan selvästi."""
     mt, q, ul = uusi(nimi); P = q.n("ShaderNodeNewGeometry", ulos="Position"); v = vari(q, P); b = q.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": karheus, "Specular IOR Level": .12, "Normal": q.v("NORMALIZE", q.v("ADD", q.n("ShaderNodeNewGeometry", ulos="Normal"), (-math.sin(AZ) * pystyssa, math.cos(AZ) * pystyssa, 0))) if pystyssa else None}).outputs[0]
     if kuulto: b = q.n("ShaderNodeMixShader", {0: kuulto, 1: b, 2: q.n("ShaderNodeBsdfTranslucent", {"Color": q.v("MULTIPLY", v, kuultovari)})}).outputs[0]
+    if hehku: b = q.n("ShaderNodeAddShader", {0: b, 1: q.n("ShaderNodeEmission", {"Color": v, "Strength": hehku(q)})}).outputs[0]
     if utu: b = q.n("ShaderNodeMixShader", {0: q.ala(q.n("ShaderNodeCameraData", ulos="View Distance"), 25, 170, 0, utu), 1: b, 2: q.n("ShaderNodeEmission", {"Color": UTU})}).outputs[0]
     q.t.links.new(b, ul.inputs[0]); a = mt.node_tree.nodes.new("ShaderNodeOutputAOV"); a.aov_name = "suunta"; q.t.links.new(q.n("ShaderNodeVectorTransform", {"Vector": q.attr("suunta")}, vector_type="VECTOR", convert_from="OBJECT", convert_to="WORLD").outputs[0], a.inputs["Color"]); return mt
 
@@ -67,11 +70,11 @@ def tupaksen(q, nimi): return q.n("ShaderNodeAttribute", ulos="Fac", attribute_n
 
 
 def m_heina():
-    """Kullanvihreä: tyvi varjoinen, varsi vihreä, latvus kultainen. savy = laikku niityllä, vaal = tuulen aalto."""
+    """Kullanvihreä: tyvi varjoinen, varsi vihreä, latvus kultainen. savy = laikku niityllä, vaal = tuulen puuska, jalki = kaatunut heinä: makaava olki on vaalea koko pituudeltaan."""
     def vari(q, P):
         k, s = q.attr("k", "Fac"), tupaksen(q, "savy"); v = q.vari(q.ala(k, .0, .60), (.120, .138, .062), q.vari(s, (.215, .250, .100), (.345, .330, .150))); v = q.vari(q.ala(k, .55, 1.05), v, q.vari(s, (.385, .385, .185), (.590, .495, .280)))
-        return q.vari(q.m("MULTIPLY", tupaksen(q, "vaal"), q.ala(k, .15, .85)), v, VAALEA)
-    return aine("Heina", vari, .44)
+        v = q.vari(q.m("MULTIPLY", tupaksen(q, "vaal"), q.ala(k, .15, .85)), v, VAALEA); return q.vari(tupaksen(q, "jalki"), v, OLKI)
+    return aine("Heina", vari, .44, hehku=lambda q: q.m("MULTIPLY", tupaksen(q, "jalki"), JALJEN_HEHKU))
 
 
 # ---------- kappaleiden palat ----------
@@ -105,9 +108,9 @@ def royhyt(r, n, sade):
 def istuta(KR, nimi, P, koko, r, obs, numero, savy=None, jaykka=1.0, kall=.05):
     """Instanssit pisteisiin; muistaa kunkin tupaksen paikan, jotta ajassa(t) voi taivuttaa sen."""
     ki = r.uniform(0, 6.283, len(P)); ob = KR.RA.instanssit(nimi, P, koko, ki, obs, 0); x0, y0 = r.normal(0, kall, (2, len(P)))
-    for k in ("savy", "vaal"): ob.data.attributes.new(k, "FLOAT", "POINT")
+    for k in ("savy", "vaal", "jalki"): ob.data.attributes.new(k, "FLOAT", "POINT")
     ob.data.attributes["savy"].data.foreach_set("value", np.asarray(np.zeros(len(P)) if savy is None else savy, np.float32)); [KR.aseta_id(q, numero) for q in [ob, *obs]]
-    _T["nurmet"].append(dict(ob=ob, x=P[:, 0], y=P[:, 1], ki=ki, x0=x0, y0=y0, jaykka=jaykka, viive=1.7 * KR.RA.kohina(P[:, 0], P[:, 1] * .2, 7.0, 2, 3), oma=r.uniform(.8, 1.2, len(P)))); return ob
+    _T["nurmet"].append(dict(ob=ob, x=P[:, 0], y=P[:, 1], ki=ki, x0=x0, y0=y0, jaykka=jaykka, kaatuu=1 / max(jaykka, .5), viive=1.7 * KR.RA.kohina(P[:, 0], P[:, 1], 1.3, 2, 3), oma=r.uniform(.8, 1.2, len(P)))); return ob
 
 
 # ---------- niitty ----------
@@ -115,7 +118,7 @@ def istuta(KR, nimi, P, koko, r, obs, numero, savy=None, jaykka=1.0, kall=.05):
 def maaverkko(KR):
     """Maa: polun ympärillä tiheä, kauempana harva. Polku on tallattua kuivaa ruohoa ja multaa."""
     RA = KR.RA; ax = lambda *v: np.concatenate([np.arange(a, b, d) for a, b, d in v]); X, Y = np.meshgrid(ax((-150, -56, 4), (-56, -16, 1.2), (-16, -2.4, .4), (-2.4, 2.4, .08), (2.4, 16, .4), (16, 110, 1.6)), ax((-60, -21, 1.2), (-21, 17, .11), (17, 60, .5), (60, 190, 2.5)), indexing="ij"); n, m = X.shape; i = np.arange(n * m).reshape(n, m)
-    d = OT.polku("niitty", X, Y); w = np.clip(1.15 - d / .42 + .30 * RA.kohina(X, Y, .5, 3, 4), 0, 1); Z = maa(X, Y) + .012 * RA.kohina(X, Y, .35, 3, 9) * (d < 3)
+    d = OT.polku("niitty", X, Y); w = np.clip(1.15 - d / .42 + .30 * RA.kohina(X, Y, .5, 3, 4), 0, 1) * (1 - _T["umpeen"]); Z = maa(X, Y) + .012 * RA.kohina(X, Y, .35, 3, 9) * (d < 3)
     def vari(q, P):
         k, w = q.kohina(P, 1.1, 4, .6), q.attr("tallattu", "Fac"); v = q.vari(q.ala(q.kohina(P, .16, 3, .55), .35, .65), (.140, .160, .066), (.230, .222, .100)); v = q.vari(q.ala(k, .35, .70, 0, .5), v, (.300, .265, .135)); v = q.vari(q.attr("alla", "Fac"), v, (.115, .120, .060)); return q.vari(w, v, q.vari(q.ala(q.kohina(P, 3.4, 4, .65), .36, .62), (.165, .155, .085), (.310, .262, .165)))
     ob = Q.verkko("niityn maa", np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), aine("Niityn maa", vari, utu=.16, pystyssa=.34), dict(tallattu=w.ravel(), alla=np.clip(np.where(nakyy(X.ravel(), Y.ravel()) & (Y.ravel() < 30), 1.15 * (heinan_korkeus(X, Y).ravel() - .10) / .26, 0) + .7 * S_(-Y.ravel(), 12, 19), 0, 1), suunta=np.stack([.35 * np.sin(X * 2 + Y), 0 * X + 1, 0 * X], -1).reshape(-1, 3)), silea=True); return KR.aseta_id(ob, "kallio")
@@ -125,14 +128,14 @@ def heinikko(KR, loki):
     r = np.random.default_rng(21); RA = KR.RA; mt = m_heina(); _T["nurmet"].clear()
     heinat = lambda ni, n, sade, lev: [Q.verkko(f"{ni}{j}", *(lambda q: (q[0], q[1], mt, q[2]))(liita([korret(r, n, sade, lev), royhyt(r, n // (5 if j % 3 else 3), sade)]))) for j in range(8)]
     n = 92 * 68 * 30; x, y = r.uniform(-46, 46, n), r.uniform(-20, 48, n); ti = 6.5 + 23.5 * (1 - S_(np.abs(x), 6, 15)) * (1 - S_(y, 11, 21)) * (1 - S_(-y, 9, 13)); ok = r.random(n) < ti / 30; x, y, ti = x[ok], y[ok], 1 - ti[ok] / 30      # lähellä tiheä, kauempana harvempia ja isompia tuppaita
-    d = OT.polku("niitty", x, y); talo = (x > TALO_X[0] - .6) & (x < TALO_X[1] + .6) & (np.abs(y - OT.TALO["y"]) < 4); ok = nakyy(x, y) & (d > .40) & (x > -43) & ~talo & (r.random(len(x)) < .25 + .75 * S_(d, .4, 1.0)); x, y, ti = x[ok], y[ok], ti[ok]
+    d = OT.polku("niitty", x, y); talo = (x > TALO_X[0] - .6) & (x < TALO_X[1] + .6) & (np.abs(y - OT.TALO["y"]) < 4); ok = nakyy(x, y) & ((d > .40) | (_T["umpeen"] > 0)) & (x > -43) & ~talo & (r.random(len(x)) < np.maximum(.25 + .75 * S_(d, .4, 1.0), _T["umpeen"])); x, y, ti = x[ok], y[ok], ti[ok]
     la = RA.kohina(x, y, 5.5, 3, 12); ko = heinan_korkeus(x, y) * (1 + .22 * la) * r.uniform(.82, 1.18, len(x)) * (1 + .30 * ti); sa = np.clip(.5 + .75 * RA.kohina(x, y, 9.0, 3, 31) + r.normal(0, .14, len(x)), 0, 1); n1 = len(x); P = np.column_stack([x, y, maa(x, y) - .01]); [istuta(KR, ni, P[m], ko[m], r, obs, "kallio", sa[m], 1.0, .07) for ni, m, obs in (("Niitty", ti < .5, heinat("heina", 34, .30, .0125)), ("Kaukoniitty", ti >= .5, heinat("kaukoheina", 90, .80, .020)))]
     # matala ruoho tuppaiden alla talon puolella ja polun reunoissa: maa ei paista läpi
-    mallit = [Q.verkko(f"nurmi{j}", *(lambda q: (q[0], q[1], mt, q[2]))(korret(r, 22, 1.5, .034, (.5, 1.0), (.2, .9)))) for j in range(5)]; n = 56000; x, y = r.uniform(-12, 12, n), r.uniform(-20, 24, n); d = OT.polku("niitty", x, y); w = np.maximum(S_(y, 5, 11), 1 - S_(d, .9, 2.0)); ok = nakyy(x, y) & (d > .42) & (r.random(n) < w); x, y = x[ok], y[ok]
+    mallit = [Q.verkko(f"nurmi{j}", *(lambda q: (q[0], q[1], mt, q[2]))(korret(r, 22, 1.5, .034, (.5, 1.0), (.2, .9)))) for j in range(5)]; n = 56000; x, y = r.uniform(-12, 12, n), r.uniform(-20, 24, n); d = OT.polku("niitty", x, y); w = np.maximum(np.maximum(S_(y, 5, 11), 1 - S_(d, .9, 2.0)), LE.leikkipaikka(x, y)); w = np.maximum(w, _T["umpeen"] * (d < 1.2)); ok = nakyy(x, y) & ((d > .42) | (_T["umpeen"] > 0)) & (r.random(n) < w); x, y = x[ok], y[ok]
     sa = np.clip(.45 + .75 * RA.kohina(x, y, 9.0, 3, 31) + r.normal(0, .14, len(x)), 0, 1); istuta(KR, "Nurmi", np.column_stack([x, y, maa(x, y) - .005]), np.minimum(heinan_korkeus(x, y), .15) * r.uniform(.55, .95, len(x)), r, mallit, "kanerva", sa, .6, .08); n1 += len(x)
     # polku: lyhyt tallattu ruoho, keskellä harvinta; varpaat ja varjon kärki näkyvät
     mallit = [Q.verkko(f"polkuruoho{j}", *(lambda q: (q[0], q[1], mt, q[2]))(korret(r, 16, 1.7, .055, (.45, 1.0), (.3, 1.1)))) for j in range(5)]
-    n = 30000; y = r.uniform(-20, 34, n); x = r.normal(0, .42, n); d = OT.polku("niitty", x, y); ok = nakyy(x, y) & (r.random(n) < .10 + .90 * S_(d, .10, .42)); x, y, d = x[ok], y[ok], d[ok]; istuta(KR, "Polkuruoho", np.column_stack([x, y, maa(x, y) - .004]), (.030 + .055 * S_(d, .2, .55)) * r.uniform(.6, 1.3, len(x)), r, mallit, "kallio", r.uniform(.3, 1, len(x)), .25, .1); n2 = len(x)
+    n = 30000; y = r.uniform(-20, 34, n); x = r.normal(0, .42, n); d = OT.polku("niitty", x, y); ok = nakyy(x, y) & (r.random(n) < (.10 + .90 * S_(d, .10, .42)) * (1 - _T["umpeen"])); x, y, d = x[ok], y[ok], d[ok]; istuta(KR, "Polkuruoho", np.column_stack([x, y, maa(x, y) - .004]), (.030 + .055 * S_(d, .2, .55)) * r.uniform(.6, 1.3, len(x)), r, mallit, "kallio", r.uniform(.3, 1, len(x)), .25, .1); n2 = len(x)
     # päivänkakkarat ja puna-apila laikkuina
     def kvari(q, P): l = q.attr("k", "Fac"); v = q.vari(q.ala(l, .5, .6), (.10, .14, .035), (.80, .79, .72)); v = q.vari(q.ala(l, 1.5, 1.6), v, (.66, .43, .06)); return q.vari(q.ala(l, 2.5, 2.6), v, (.40, .20, .24))
     mk = aine("Niitynkukat", kvari, .25, kuultovari=(1.0, 1.0, .95)); v0, f0 = KR.pallo(1); kakkara, apila = [], []
@@ -147,19 +150,13 @@ def heinikko(KR, loki):
 
 
 def ajassa(t):
-    """Tuuli: jokaisesta basson ryöpystä lähtee aalto, joka kulkee heinän yli taloa kohti; heinä taipuu poispäin ja vaalenee. Neljäs tyrehtyy puolitiehen. Otoksissa E-H heinä seisoo lähes liikkumatta."""
+    """Joka ruudussa: kapeat puuskat juoksevat heinässä kuin joku, jälki painuu hänen perässään ja jää, muuten heinä elää vain vähän (leikki.heinassa). Sitten lauta ja tikut, ja pilvet ajelehtivat."""
     for d in _T["nurmet"]:
-        x, y, w = d["x"], d["y"], np.zeros(len(d["x"]))
-        for j, t0 in enumerate(OT.RYOPYT):
-            a = t - t0
-            if not 0 <= a < 7.5: continue
-            e = ALKU + NOPEUS * a + d["viive"] - y; q = np.exp(-(e / np.where(e < 0, 1.3, 2.3)) ** 2) - .22 * np.exp(-((e - 5.0) / 1.8) ** 2)      # harja noin 4 m, sen perässä pieni takaisinheilahdus
-            w += q * ((1 - S_(y, -1.0, 6.0)) * float(1 - S_(a, .75, 1.28)) if j == 3 else 1.0) * min(1.0, .35 + a / .5)
-        lepo = .022 if t < OT.OTOKSET["P"]["t"][1] else .005; b = lepo * np.sin(2.1 * t + .55 * x + .35 * y) + lepo * .6 * np.sin(3.4 * t - .8 * x + 1.3 * y); ta, si = -(w * .52 * d["oma"] + b) * d["jaykka"], (.10 * w * np.sin(3 * x) + .7 * b) * d["jaykka"]; c, s = np.cos(d["ki"]), np.sin(d["ki"])
-        uusi_ = np.stack([d["x0"] + ta * c + si * s, d["y0"] - ta * s + si * c, np.clip(w, 0, 1.1) * .92]).astype(np.float32)
+        ax, ay, va, ja = LE.heinassa(d, t); c, s = np.cos(d["ki"]), np.sin(d["ki"]); uusi_ = np.stack([d["x0"] - ay * c + ax * s, d["y0"] + ay * s + ax * c, va, ja]).astype(np.float32)      # kallistus suuntaan (ax, ay) = kierto akselin (-ay, ax) ympäri, tupaksen omissa akseleissa
         if "nyt" in d and np.abs(uusi_ - d["nyt"]).max() < .005: continue                 # alle parin millimetrin liikettä ei viedä Blenderiin: tyynellä niityllä instansseja ei rakenneta joka ruudussa uudestaan
-        for k, v in zip(("kax", "kay", "vaal"), uusi_): d["ob"].data.attributes[k].data.foreach_set("value", v)
+        for k, v in zip(("kax", "kay", "vaal", "jalki"), uusi_): d["ob"].data.attributes[k].data.foreach_set("value", v)
         d["ob"].data.update(); d["nyt"] = uusi_
+    LE.ajassa(t)
     if "pilvet" in bpy.data.objects: MS.pilvet_nousevat(t)
 
 
@@ -262,9 +259,14 @@ def jarvi(o, KR):
     vb, aika = RV.vesi(KR); vb.location.z = VESI_Z; return aika
 
 
+def otos(t, kamera):
+    """Otoksen nimi kamerasta; kun kahdella on sama kamera, hetki ratkaisee."""
+    ni = [k for k, q in OT.OTOKSET.items() if q["maa"] == "niitty" and q["kamera"] == kamera]; return min(ni, key=lambda k: abs(np.clip(t, *OT.OTOKSET[k]["t"]) - t), default=None)
+
+
 def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera):
     KR, _ = LI.ranta(); s = o.s; taivas(o, KR); aika = jarvi(o, KR); vanhat, MS.SAVYT = MS.SAVYT, tuple(q for q in MS.SAVYT if q[0] in bpy.data.materials); MS.hillitse(loki); MS.SAVYT = vanhat
-    maaverkko(KR); heinikko(KR, loki); koti(KR); metsa(KR, loki); lehtipuut(KR, loki)
+    ni = otos(float(o.t[0]), kamera); _T["umpeen"] = .80 if ni == "K" else 0.0; LE.JALKI.update(valo=1.0 if ni == "K" else .40, linssi=ni in ("L", "U")); LE.jalki(h, loki); maaverkko(KR); heinikko(KR, loki); koti(KR); metsa(KR, loki); lehtipuut(KR, loki); LE.nayttamo(o, KR, ni, loki)
     N.renderi(s, koko, naytteet, liike=False); s.view_settings.view_transform, s.view_settings.look = "Standard", "None"; N.kamera(s, *kamera); s.camera.data.clip_end, s.camera.data.sensor_fit = 9000, "HORIZONTAL"; vl = s.view_layers[0]; vl.use_pass_normal = vl.use_pass_vector = vl.use_pass_object_index = True; x = vl.aovs.add(); x.name = "suunta"; x.type = "COLOR"
     s.use_nodes = True; t = s.node_tree; t.nodes.clear(); rl, cp = t.nodes.new("CompositorNodeRLayers"), t.nodes.new("CompositorNodeComposite"); t.links.new(rl.outputs["Image"], cp.inputs[0])
     for pn, ni in (("Normal", "nor"), ("IndexOB", "esi"), ("suunta", "suu")):
