@@ -871,7 +871,7 @@
    "kasis": "5:00",
    "tapahtuma": "5.00b",
    "kohta": "alku",
-   "teko": "puukko on ilmassa hänen vieressään. Se putoaa särkän reunan yli syvään veteen.",
+   "teko": "puukko on ilmassa hänen vieressään. Hypyssä se lensi revenneestä tupesta. Se putoaa särkän reunan yli syvään veteen ja painuu järven pohjaan.",
    "huomio": "Toinen pitkä F6 alkaa tasan 300,0. Se oli vain mainittu tapahtuman 4.59a sisällä, joten lisäsin sen omaksi tapahtumaksi. Putoaminen veteen osuu riemun sulamiseen 300,5 alkaen (5.00a)."
   },
   {
@@ -889,7 +889,7 @@
    "kasis": "5:04",
    "tapahtuma": "5.04a",
    "kohta": "alku",
-   "teko": "basso palaa. Vesi on kirkasta, ja puukko näkyy pohjalla. Hän kahlaa sitä kohti.",
+   "teko": "basso palaa. Vesi on kirkasta, ja hän näkee puukon järven pohjassa. Hän kahlaa sitä kohti.",
    "huomio": ""
   },
   {
@@ -907,7 +907,7 @@
    "kasis": "5:13",
    "tapahtuma": "5.13a",
    "kohta": "alku",
-   "teko": "hän katsoo alas. Puukko on vielä paljon syvemmällä.",
+   "teko": "hän katsoo alas. Puukko on paljon syvemmällä kuin hän yltää.",
    "huomio": ""
   },
   {
@@ -934,7 +934,7 @@
    "kasis": "5:21",
    "tapahtuma": "5.21a",
    "kohta": "alku",
-   "teko": "pilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy.",
+   "teko": "pilvi peittää auringon. Vesi muuttuu mustaksi, eikä pohjaa enää näy, eikä siis puukkoakaan.",
    "huomio": "Basso putoaa Cis2:lle 321,2–321,3 liukuen, ei iskuna: valo saa hävitä vähitellen."
   },
   {
@@ -961,7 +961,7 @@
    "kasis": "5:28",
    "tapahtuma": "5.28a",
    "kohta": "alku",
-   "teko": "Yksi kova, kirkas sointu. Pilven sisällä välkkyvät kalevantulet, ukkosta ei vielä kuulu, ja pohja tulee näkyviin. Puukko on siellä. Valo värisee niin kauan kuin sointu soi.",
+   "teko": "Yksi kova, kirkas sointu. Pilven sisällä välkkyvät kalevantulet, ukkosta ei vielä kuulu. Niiden valossa järven pohja tulee hetkeksi näkyviin, ja puukko makaa yhä samassa paikassa. Valo värisee niin kauan kuin sointu soi.",
    "huomio": "Puupuhaltimet iskevät tyhjästä 328,3, noin 25 dB kerralla. Sointu jää soimaan viideksi sekunniksi."
   },
   {
@@ -1024,7 +1024,7 @@
    "kasis": "5:50",
    "tapahtuma": "5.50a",
    "kohta": "alku",
-   "teko": "toinen huuto ja salama: pohja näkyy, mutta hän on potkinut sen sekaisin. Vesi samenee mudasta, eikä puukkoa enää erota.",
+   "teko": "toinen huuto ja salama: hän on potkinut pohjan mudan irti, ja vesi samenee. Puukko on yhä pohjassa, mutta sitä ei enää erota.",
    "huomio": ""
   },
   {
@@ -1798,7 +1798,7 @@
    "kasis": "11:07",
    "tapahtuma": "11.06a",
    "kohta": "alku",
-   "teko": "koko osan kirkkain huuto, ja pohjalla välähtää. Siellä se on!",
+   "teko": "koko osan kirkkain huuto, ja järven pohjassa välähtää. Puukko on yhä siinä, mihin se illalla putosi!",
    "huomio": ""
   },
   {
@@ -2230,7 +2230,7 @@
    "kasis": "13:36",
    "tapahtuma": "13.36a",
    "kohta": "alku",
-   "teko": "toinen sointu. Hän on särkän reunalla ja katsoo alas. Vesi on tyyni ja kirkas. Siinä, missä puukko oli, on sileää hiekkaa.",
+   "teko": "toinen sointu. Hän on särkän reunalla ja katsoo alas. Vesi on tyyni ja kirkas. Puukkoa ei näy. Hiekka vyöryi yöllä sen päälle, ja paikalla on pelkkää sileää hiekkaa.",
    "huomio": ""
   },
   {

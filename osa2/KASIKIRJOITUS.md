@@ -116,19 +116,19 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **4:43** Torvet soittavat saman tumman soinnun. Hänen takanaan metsän yli nousee tummansininen ukkospilvi. Hän vilkaisee sitä ja juoksee silti. 4:45 matalaa hiekkasärkkää pitkin ulos järvelle, vettä nilkoissa, niin että pisarat lentävät.
 
-**4:54** Uusi riemukas melodia ylhäältä alas. Kuva aukeaa: järvi on joka puolella, ja hän juoksee sen keskellä kädet levällään. 4:57 hän hyppää, ja 4:59 uudestaan, korkeammalle kuin kertaakaan. 5:00 puukko on ilmassa hänen vieressään. Se putoaa särkän reunan yli syvään veteen.
+**4:54** Uusi riemukas melodia ylhäältä alas. Kuva aukeaa: järvi on joka puolella, ja hän juoksee sen keskellä kädet levällään. 4:57 hän hyppää, ja 4:59 uudestaan, korkeammalle kuin kertaakaan. 5:00 puukko on ilmassa hänen vieressään. Hypyssä se lensi revenneestä tupesta. Se putoaa särkän reunan yli syvään veteen ja painuu järven pohjaan.
 
-**5:03** Basso häviää melodian alta. Hän pysähtyy ja katsoo vyötään: tuppi on tyhjä ja sen suu revennyt. 5:04 basso palaa. Vesi on kirkasta, ja puukko näkyy pohjalla. Hän kahlaa sitä kohti. 5:12 vesi on rinnassa, ja hän pysähtyy. 5:13 hän katsoo alas. Puukko on vielä paljon syvemmällä.
+**5:03** Basso häviää melodian alta. Hän pysähtyy ja katsoo vyötään: tuppi on tyhjä ja sen suu revennyt. 5:04 basso palaa. Vesi on kirkasta, ja hän näkee puukon järven pohjassa. Hän kahlaa sitä kohti. 5:12 vesi on rinnassa, ja hän pysähtyy. 5:13 hän katsoo alas. Puukko on paljon syvemmällä kuin hän yltää.
 
-**5:15** Vieras, tumma sointu, ja pilven varjo tulee järven yli. 5:18 tuttu melodia palaa vielä kerran, ja aurinko osuu hänen kasvoihinsa. 5:21 pilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy. 5:23 kaukana järvellä sammuu viimeinen valoläikkä. 5:27 aivan hiljaista.
+**5:15** Vieras, tumma sointu, ja pilven varjo tulee järven yli. 5:18 tuttu melodia palaa vielä kerran, ja aurinko osuu hänen kasvoihinsa. 5:21 pilvi peittää auringon. Vesi muuttuu mustaksi, eikä pohjaa enää näy, eikä siis puukkoakaan. 5:23 kaukana järvellä sammuu viimeinen valoläikkä. 5:27 aivan hiljaista.
 
-**5:28** Yksi kova, kirkas sointu. Pilven sisällä välkkyvät kalevantulet, ukkosta ei vielä kuulu, ja pohja tulee näkyviin. Puukko on siellä. Valo värisee niin kauan kuin sointu soi. 5:33 aivan hiljaista. Hän ei liiku.
+**5:28** Yksi kova, kirkas sointu. Pilven sisällä välkkyvät kalevantulet, ukkosta ei vielä kuulu. Niiden valossa järven pohja tulee hetkeksi näkyviin, ja puukko makaa yhä samassa paikassa. Valo värisee niin kauan kuin sointu soi. 5:33 aivan hiljaista. Hän ei liiku.
 
 ## 8. Järvi lyö (5:34–7:20)
 
 **5:34** Ukkonen jyrähtää, ja hän sukeltaa. 5:36 ja 5:38 kaksi iskua: hän potkii itseään kohti pohjaa, ja vesi roiskuu hänen jaloistaan. 5:40 pää nousee pintaan. Ei mitään.
 
-**5:47** Orkesteri huutaa, ja hän sukeltaa uudestaan, kovempaa. 5:50 toinen huuto ja salama: pohja näkyy, mutta hän on potkinut sen sekaisin. Vesi samenee mudasta, eikä puukkoa enää erota. 5:52 pää nousee pintaan, ja hän haukkoo henkeä.
+**5:47** Orkesteri huutaa, ja hän sukeltaa uudestaan, kovempaa. 5:50 toinen huuto ja salama: hän on potkinut pohjan mudan irti, ja vesi samenee. Puukko on yhä pohjassa, mutta sitä ei enää erota. 5:52 pää nousee pintaan, ja hän haukkoo henkeä.
 
 **5:57** Basso lukittuu yhteen säveleen, ja iskut alkavat. Tuuli nostaa aallokon. 6:00 salama valaisee hänen kasvonsa. 6:03 räikein sointu tähän asti: hän katsoo alas, ja joka puolella on pelkkää sameaa vettä.
 
@@ -172,7 +172,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **10:45** Sävelmä nousee taas portaan ylemmäs, ja nyt hän ei enää katso veteen. Hän potkaisee ruokoa tuleen samalla tavalla kuin hän potki järveä. 10:51 uudestaan, kovempaa. 10:56 uudestaan. 10:59 potkut tulevat yhtä kyytiä, ja koko ruokovallin pää kaatuu tuleen. 11:02 basso vaihtuu, ja hän pysähtyy. Tuli on paljon isompi kuin hän. Koko lahti on oranssi, ja valo yltää särkän yli.
 
-**11:05** Nyt hän on jo särkän reunalla ja katsoo alas. Vesi on tyyntynyt ja kirkastunut. 11:07 koko osan kirkkain huuto, ja pohjalla välähtää. Siellä se on!
+**11:05** Nyt hän on jo särkän reunalla ja katsoo alas. Vesi on tyyntynyt ja kirkastunut. 11:07 koko osan kirkkain huuto, ja järven pohjassa välähtää. Puukko on yhä siinä, mihin se illalla putosi!
 
 **11:08** Hänen selkänsä takana pieni liekki lähtee kulkemaan vallia pitkin ja katoaa korsien taakse, ruovikkoa kohti. Me näemme sen, hän ei. 11:12 kasa romahtaa, ja sen heijastus sammuu. 11:14 pelkkää mustaa vettä, ja aivan hiljaista.
 
@@ -204,7 +204,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **13:20** Se haluaa muiden luo, ja hän seisoo ainoassa aukossa. Se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan. 13:23 musiikki paisuu, ja 13:24 hänen kätensä alkaa nousta niin kuin alussa. 13:26 melodia putoaa takaisin alas, ja käsi pysähtyy. Se on musta noesta. 13:28 basso päästää irti. Hän laskee kätensä ja ottaa kaksi askelta taaksepäin.
 
-**13:30** Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo. 13:36 toinen sointu. Hän on särkän reunalla ja katsoo alas. Vesi on tyyni ja kirkas. Siinä, missä puukko oli, on sileää hiekkaa. 13:42 kolmas sointu. Hän painuu veteen yhden kerran, aivan hiljaa. Näkyvissä on vain renkaita.
+**13:30** Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo. 13:36 toinen sointu. Hän on särkän reunalla ja katsoo alas. Vesi on tyyni ja kirkas. Puukkoa ei näy. Hiekka vyöryi yöllä sen päälle, ja paikalla on pelkkää sileää hiekkaa. 13:42 kolmas sointu. Hän painuu veteen yhden kerran, aivan hiljaa. Näkyvissä on vain renkaita.
 
 **13:46** Neljäs sointu, ja hän nousee hitaasti pystyyn. Noki on melkein poissa. Vesi valuu tupesta. Se on tyhjä.
 

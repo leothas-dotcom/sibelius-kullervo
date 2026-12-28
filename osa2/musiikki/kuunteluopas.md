@@ -339,7 +339,7 @@ Koko orkesteri lyö. Fis lukittuu pohjaksi 50 sekunniksi, ja iskut kovenevat por
 - 5:47,2 **Huuto: Gis4, E4 ja kirkas Dis5 iskevät yhtä aikaa, voima hyppää noin 12 dB.** *koko orkesteri* · toistuu 350,0 ▶ **8:** Orkesteri huutaa, ja hän sukeltaa uudestaan, kovempaa
 - 5:48,2 Toinen ryhmä vastaa nopeilla lyönneillä soinnulla E–B–E, ja Fis-basso palaa heti alle. *torvi/vaski?* · vastaus edelliseen huutoon
 - 5:49,1 Ryöppy nousee uudestaan leveämpänä, ja sen päällä soivat G4, G5 ja Cis6 vieraana sointuna. *matalat jouset, yläpuolella puhaltimia?* · kuten 346,2, sakeampi
-- 5:50,0 **Huuto tulee uudestaan: Gis4–E4–Dis5, noin -22 dB, sitten nopea pudotus.** *koko orkesteri* · 347,2 toistuu ▶ **8:** toinen huuto ja salama: pohja näkyy, mutta hän on potkinut sen sekaisin
+- 5:50,0 **Huuto tulee uudestaan: Gis4–E4–Dis5, noin -22 dB, sitten nopea pudotus.** *koko orkesteri* · 347,2 toistuu ▶ **8:** toinen huuto ja salama: hän on potkinut pohjan mudan irti, ja vesi samenee
 - 5:50,9 Vastaus E–B–E neljästi tai viidesti sykähtäen; viimeinen kerta tällä soinnulla. *vastausryhmä* · kuten 348,2, tämän jälkeen katoaa
 - 5:51,9 Yläreuna tyhjenee ja kudos ohenee: vain Gis4, E4 ja Fis-basso, -34 dB. *jouset* · hengähdys ennen laulun toista kertaa
 - 5:52,0 **Laskeva vastaus toisen kerran: Gis4, sitten E ja Fis yhdessä (352,8), ja D4 (353,7).** *viulut?* · 340,5 uudestaan, voima kasvaa -34:stä -25 dB:iin ▶ **8:** pää nousee pintaan, ja hän haukkoo henkeä
@@ -600,7 +600,7 @@ Minuutin nousu kolmella portaalla: Fis, G, A. 11:13 se katkaistaan kesken lausee
 - 11:02,8 **Fis5 ja Fis6 loitsun kattona, keskellä Fis–Gis–A hankaa H-pohjaa vasten.** *koko orkesteri* · perille tullaan, mutta sointu ei purkaudu
 - 11:03,3 Keskirekisteri huojuu Gis4–A4–Fis4 tiheänä kohinana. *jousitremoloa ja torvia?* · syke on sulanut jatkuvaksi vapinaksi (?)
 - 11:05,0 Melodia taittuu Fis5–E5–D5–E5, voima antaa hetkeksi periksi 4 dB. *viulut?* · kierto E–D–E kuten vaskilla 520–523 ▶ **11:** Nyt hän on jo särkän reunalla ja katsoo alas
-- 11:07,0 **Fis6 ja Cis7 leikkaavat koko orkesterin läpi, kirkkaus hyppää 1500:sta 2600 Hz:iin.** *viulut ja huilut?* · huudon kovin ja korkein muoto ▶ **11:** koko osan kirkkain huuto, ja pohjalla välähtää
+- 11:07,0 **Fis6 ja Cis7 leikkaavat koko orkesterin läpi, kirkkaus hyppää 1500:sta 2600 Hz:iin.** *viulut ja huilut?* · huudon kovin ja korkein muoto ▶ **11:** koko osan kirkkain huuto, ja järven pohjassa välähtää
 - 11:08,0 **Syöksy alas Fis6:lta Cis6:n ohi, ja samalla toinen juoksu nousee sitä vastaan; huippu -14 dB.** *viulut ja puupuhaltimet?* · syöksy palaa ensimmäisestä loitsusta, nyt ristiin ▶ **11:** Hänen selkänsä takana pieni liekki lähtee kulkemaan vallia pitkin ja katoaa korsien taakse, ruovikkoa kohti
 - 11:09,8 Fis uudestaan kolmessa oktaavissa, mutta ylin loiste on poissa. *koko orkesteri* · kertaa huudon matalampana
 - 11:11,2 **E kolmessa oktaavissa, Fis ja Cis: loitsun häntä levenee.** *koko orkesteri, vaskia?* · valmistaa viimeisen iskun
@@ -886,7 +886,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 5:38,8 kaksi iskua: hän potkii itseään kohti pohjaa, ja vesi roiskuu hänen jaloistaan
 - 5:40,6 pää nousee pintaan
 - 5:47,2 orkesteri huutaa, ja hän sukeltaa uudestaan, kovempaa
-- 5:50,0 toinen huuto ja salama: pohja näkyy, mutta hän on potkinut sen sekaisin
+- 5:50,0 toinen huuto ja salama: hän on potkinut pohjan mudan irti, ja vesi samenee
 - 5:52,0 pää nousee pintaan, ja hän haukkoo henkeä
 - 5:57,6 basso lukittuu yhteen säveleen, ja iskut alkavat
 - 6:00,3 salama valaisee hänen kasvonsa
@@ -978,7 +978,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 10:59,1 potkut tulevat yhtä kyytiä, ja koko ruokovallin pää kaatuu tuleen
 - 11:02,8 basso vaihtuu, ja hän pysähtyy
 - 11:05,0 nyt hän on jo särkän reunalla ja katsoo alas
-- 11:07,0 koko osan kirkkain huuto, ja pohjalla välähtää
+- 11:07,0 koko osan kirkkain huuto, ja järven pohjassa välähtää
 - 11:08,0 hänen selkänsä takana pieni liekki lähtee kulkemaan vallia pitkin ja katoaa korsien taakse, ruovikkoa kohti
 - 11:12,5 kasa romahtaa, ja sen heijastus sammuu
 - 11:14,8 pelkkää mustaa vettä, ja aivan hiljaista
