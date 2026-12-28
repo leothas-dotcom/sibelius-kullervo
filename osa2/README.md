@@ -49,6 +49,8 @@ Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuunt
 - **Valo päätetään kuvan mukana:** missä aurinko on, mihin varjo lankeaa, mistä valo kimpoaa kasvoihin (`tutkimus/suomalaisuus_valo_teemat.md` luku 3).
 - **Käytän sitä, mitä on jo tehty** (luettelo alla), sitten valmista kirjastoa, ja omaa koodia vasta viimeisenä.
 - **Katson valmista kuvaa niin kuin vieras:** mitä siinä on ja miltä se tuntuu? Jos jokin näyttää oudolta (sieni, joka on käpy), se lähtee pois.
+- **Mikään ei mene toisen läpi.** `kohtaus2/tikku.py valit <otokset>` mittaa hänet puita, kiviä ja maata vasten joka toisesta ruudusta ilman Blenderiä. Ajetaan aina ennen renderöintiä.
+- **Kädet suoraan tallenteesta tai pois kuvasta.** Eleitä ei keksitä: jos tallennetta ei ole, asia kerrotaan kasvoilla, rajauksella tai leikkauksella.
 - **En jää hinkkaamaan.** Jos asia ei onnistu kahdella yrityksellä, vaihdan kuvakulmaa, leikkaan tai jätän pois. I osassa laiturin läpi mennyt jalka vei neljä tuntia.
 
 ## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)

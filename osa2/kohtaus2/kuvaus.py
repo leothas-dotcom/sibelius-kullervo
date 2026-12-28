@@ -35,6 +35,7 @@ try:
     idx = piirros.pida(np.concatenate(mitat, 1), 2, 6, q.get("kynnys", .03)); m0, m1 = 46, 2; h.esirulla(e, m0); toi = np.r_[np.arange(m0), np.full(m1, m0), np.arange(m0, m0 + n)]; e.G, e.L, e.n, m0 = {l: g[toi] for l, g in e.G.items()}, e.L[toi], len(toi), m0 + m1; e.t = e.t[-1] - (e.t[-1] - e.t[-2]) * np.arange(e.n)[::-1]
     jj = np.r_[np.arange(m0), m0 + idx]; f0 = int(o.ruudut[0]); ru = np.arange(f0 - m0, f0 + n); h.esita(e, ru, kourat=q.get("kourat", .3)); o.s.frame_start = int(ru[0]); print("piirroksia", len(set(idx[::2])), "/", n // 2, file=loki)
     nak = not luonnos; nak and h.laske_paita(int(ru[0]), int(ru[-1]), J / f"build/osa2/poika/paita_{nimi}2.npy", loki, liike_alku=f0); P8.numerot(h); jalka = np.stack([h.P["foot.L"][m0:], h.P["foot.R"][m0:]], 1); e.G, e.L = {l: g[jj] for l, g in e.G.items()}, e.L[jj]; h.esita(e, ru, kourat=q.get("kourat", .3))
+    if A is not None and q.get("silmat_kiinni"): A["eyeBlinkLeft"][:] = A["eyeBlinkRight"][:] = 1.0
     if A is not None: IL.avaimet(h, o.ruudut, {l: w[idx] for l, w in A.items()})
     k = MA.nayttamo(o, h, None, koko, int(a[3]), ulos, loki, q["kamera"]); ohjeet(o.s, ulos)
     if q.get("aurinko"): au = next(x for x in bpy.data.objects if x.type == "LIGHT" and x.data.type == "SUN"); au.data.energy *= q["aurinko"][0]; au.data.angle = math.radians(q["aurinko"][1])      # lähikuva: pehmeä valo

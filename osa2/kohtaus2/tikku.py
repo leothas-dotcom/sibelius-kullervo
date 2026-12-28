@@ -195,6 +195,35 @@ def tarkista(nimet="BPKTUOWV"):
         edell = (nimi, {l: P[l][-1] for l in P})
 
 
+def esteet(maa):
+    """Rungot ja kivet, joiden läpi hän ei saa mennä: (nimi, x, y, säde, korkein kohta). Metsän puut luetaan viimeisestä renderöinnistä (puut.npz)."""
+    E = []
+    if maa == "metsa":
+        f = sorted((J / "build/osa2/ruudut2").glob("*/puut.npz"), key=lambda q: q.stat().st_mtime)
+        if f: d = np.load(f[-1]); E += [(str(l), x, y, (.024 if str(l).startswith("nare") else .15) * k * 1.10, 99) for l, (x, y, k) in zip(d["laji"], d["xy"])]
+        E += [("laskukuusi", -2.75, 1.02, .15 * 1.55 * 1.10, 99), ("katsomispuu", 3.55, 1.05, .15 * 1.10, 99)]
+    if maa == "niitty": q = OT.LASKUPUU; E.append(("piilopuu", q["x"], q["y"], q["r"], 99))
+    if maa == "maki": q = OT.KELO; E.append(("mäen mänty", q["x"], q["y"], q["r"] * 1.15, 99)); E += [("kivi", x, y, r, h) for x, y, r, h in getattr(OT, "MAEN_KIVET", ())]
+    return E
+
+
+def valit(nimet):
+    """Meneekö hän minkään läpi: oikea keho joka toisesta ruudusta puita, kiviä ja maata vasten. Tukan paksuus 35 mm ja vaatteen 12 mm lasketaan mukaan. Ajetaan aina ennen renderöintiä (Niko 28.12.2026: mikään ei mene toisen asian läpi)."""
+    pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True
+    for ni in nimet:
+        q = OT.OTOKSET[ni]; a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = LI.esitys(ni, o, h); E = esteet(q["maa"]); lah, maassa = (9.0, "-", 0.0), (9.0, 0.0)
+        for i in range(0, e.n, 2):
+            if o.t[i] < a - .01: continue
+            v = pk.karjet(e, i)
+            for nm, x, y, r, z1 in E:
+                if abs(v[:, 0].mean() - x) > 1.6 or abs(v[:, 1].mean() - y) > 1.6: continue
+                z = v[:, 2] - float(OT.korkeus(q["maa"], x, y)); d = np.hypot(v[:, 0] - x, v[:, 1] - y) - r * (1 + .30 * np.exp(-np.maximum(z, 0) / .22) * (z1 > 9)) - paksu; d = np.where(z < z1, d, 9.0)
+                if d.min() < lah[0]: lah = (float(d.min()), nm, float(o.t[i]))
+            g = (v[:, 2] - np.asarray(OT.korkeus(q["maa"], v[:, 0], v[:, 1]))).min(); maassa = min(maassa, (float(g), float(o.t[i])))
+        ok = lah[0] > .015 and maassa[0] > -.022; kaikki &= ok; print(f"{ni}: lähin este {lah[1]} " + (f"{1000 * lah[0]:.0f} mm ({lah[2]:.2f})" if lah[0] < 9 else "kaukana") + f", syvin kohta maassa {1000 * maassa[0]:.0f} mm ({maassa[1]:.2f})" + ("" if ok else "   <-- MENEE LÄPI"))
+    print("kaikki irti" if kaikki else "KORJATTAVAA"); return kaikki
+
+
 REITIT = dict(L=(53.2, 53.7, 54.1, 54.55, 55.0, 55.5, 57.3), P=(76.4, 78.4, 78.8, 79.2, 79.6, 81.4, 81.8, 82.3, 82.8, 84.4, 84.8, 85.3, 85.8, 86.6), K=(86.6, 89.3), T=(89.3, 89.9, 90.6, 93.1, 94.2), U=(94.2, 95.0, 98.9, 99.5, 100.0, 100.3, 100.7, 100.95, 101.2, 101.9, 102.3, 103.1, 103.6, 104.7, 105.1, 105.7), O=(105.7, 106.2, 106.7, 108.1), W=(108.1, 109.5, 111.3), V=(111.3, 114.5))
 
 
@@ -207,6 +236,7 @@ def reitit():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); a = sys.argv[1:]
+    if a[0] == "valit": sys.exit(0 if valit(a[1]) else 1)
     if a[0] == "tarkista": tarkista(a[1] if len(a) > 1 else "LPKTUOV")
     elif a[0] == "reitit": reitit()
     elif a[0] == "kartta": kartta(a[1], a[2])
