@@ -323,6 +323,18 @@ def _tasavalein(S, m):
     return out, L
 
 
+def otsa_puhtaaksi(S, raja=7):
+    """Yksinäinen hius otsan iholla näytti lähikuvassa arvelta (4K, 28.12.2026): sen paikalle tulee kopio viereisestä hiuksesta, joka kulkee muiden mukana. Palauttaa jokaiselle hiukselle, kenen muodon se saa."""
+    n, m = S.shape[:2]
+    e = (S[..., 2] > .105) & (S[..., 1] > 1.63) & (S[..., 1] < 1.718) & (np.abs(S[..., 0]) < .065)
+    oma = np.repeat(np.arange(n), m)
+    yksin = np.array([len(set(oma[q])) <= 3 for q in cKDTree(S.reshape(-1, 3)).query_ball_point(S[e], .004)])
+    maara = np.bincount(np.argwhere(e)[yksin, 0], minlength=n)
+    kenen, hyvat, pois = np.arange(n), np.flatnonzero(maara == 0), np.flatnonzero(maara >= raja)
+    kenen[pois] = hyvat[cKDTree(S[hyvat, 0]).query(S[pois, 0])[1]]
+    return kenen
+
+
 def tee_oikea(lahde="models/ct2hair/Blowout.bin", suora=.55, sekaisin=.018, taakse=-4.0, m=18, siemen=4, ala=1.462):
     """Oikea tukka hius hiukselta (Niko 28.12.2026: "ei comb overia (...) joku valmis miehen pitkän tukan malli, joka sopii Gallen-Kallelan tyyliin").
     Lähde: CT2Hair, aitohiustukka "Blowout" tietokonetomografiasta (Shen ym. 2023, Meta, CC BY-NC 4.0, github.com/facebookresearch/CT2Hair). Malli muodolle: Kullervon kirous (1899): jakaus keskellä, otsa auki, isot loivat suortuvat, latvat ulospäin, vähän sekaisin.
@@ -383,7 +395,8 @@ def tee_oikea(lahde="models/ct2hair/Blowout.bin", suora=.55, sekaisin=.018, taak
     pi = np.concatenate([S[:, int(m * .35)], S[:, int(m * .7)], S[:, -1] * .7], 1)
     tu = cKDTree(pi[r.choice(n, 620, replace=False)]).query(pi)[1]                             # tupsut: sävy ja valoon kääntyminen
     sav = np.clip((.70 * r.random(620)[tu] + .30 * r.random(n)) * (.55 + .45 * kerros), 0, 1)
-    np.savez(tied, S=S.astype(np.float32), sav=sav.astype(np.float32), vap=vap.astype(np.float32), kal=r.normal(0, 1, (620, 3))[tu].astype(np.float32), kulma=kulma)
+    kal, o = r.normal(0, 1, (620, 3))[tu], otsa_puhtaaksi(S)
+    np.savez(tied, S=S[o].astype(np.float32), sav=sav[o].astype(np.float32), vap=vap[o].astype(np.float32), kal=kal[o].astype(np.float32), kulma=kulma)
     print("oikea tukka", S.shape, "pituus", np.percentile(L, [5, 50, 95]).round(3), "alin", np.percentile(S[..., 1].min(1), [1, 50]).round(3))
 
 
