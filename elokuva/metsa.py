@@ -867,7 +867,7 @@ def m06(o):
     e.kaanna({"spine03": .5, "spine02": .8, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .7, "neck02": .5, "neck03": .3, "head": .2}, M.kierto_akselista(ax, -.10 * n1))
     e.kasi("R", P0["upperarm01.R"] + np.array([.51, -.09, .04]) + np.array([-.13, .03, 0]) * n1[:, None], .95, kyynar=np.array([-.1, -.8, .5]), kammen=((1.0, .12, 0), (0, -1.0, .15)))
     e.katso(np.tile([2.4, 1.35, 0], (e.n, 1)), .5)
-    o.hanki.jalki(HK.jono([(-6, 0), (-.25, 0)], maa, .25, .155, .075, .55, .13))
+    o.hanki.jalki(HK.jono([(-6, -3.4), (-2.3, -1.3), (-.25, -.06)], maa, .25, .155, .075, .55, .13))   # samaa reittiä kuin m08:ssa: vasemmasta alakulmasta
     DE.nayttele(o, h, e, .10)
     pa = [(TU.PORO_X + .05, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (4.0, 4.6, -1.2, 120, .9), (8.2, 1.2, 1.4, 205, 1.0), (9.6, 3.8, .6, 20, .97)]
     to = TU.Tokka(o, maa, pa, pako=(t - .02, np.array([-1.5, -1.2]), 7.8), kamera=(0, -6), turkki=4, karvaa=40000)
@@ -973,7 +973,7 @@ def m08(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo(o, h, maa, math.pi - .5, (0, 0), rauha=.6)
     e.katso(e.P()["head"] + np.array([1.2, 1.4, -5.0]), .7)
-    o.hanki.jalki(HK.jono([(-6, 0), (-.30, 0)], maa, .17, .155, .075, .55, .13))                 # hänen omat jälkensä vasemmalta (sama tulosuunta kuin m06) ja lauman jäljet, puista pudonneen lumen puoliksi peittäminä
+    o.hanki.jalki(HK.jono([(-6.4, -4.6), (-2.5, -1.7), (-.25, -.12)], maa, .22, .155, .075, .55, .13))   # hänen omat jälkensä vasemmasta alakulmasta hänen luokseen: samalta tasalta tulevat jäljet eivät erottuneet varjossa lainkaan. Lauman jäljet ovat puista pudonneen lumen puoliksi peittämät
     x = np.linspace(-9, 9, 40)
     for j, y0 in enumerate((1.7, 2.3, 2.9, 3.6, 4.4)):
         o.hanki.jalki(HK.laukkajono(np.column_stack([x, y0 + .25 * np.sin(x * .35 + j)]), maa, .10, 30 + j))

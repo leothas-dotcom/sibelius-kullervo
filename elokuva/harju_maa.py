@@ -271,6 +271,8 @@ class Penger(Harju):
         e, n = d["o"][0] + x * d["ri"][0] + y * d["su"][0], d["o"][1] + x * d["ri"][1] + y * d["su"][1]
         a, b = (e - d["kx"][0]) / 10, (n - d["ky"][0]) / 10
         h, s = _bilin(d["kz"], a, b), _bilin(d["ksd"], a, b)
+        if TARKKA:
+            return h, np.minimum(s, np.maximum((np.abs(x) - 420) * .5, -60))                         # 4K: saaren pää laskee loivasti veteen, ei katkea pystysuoraan
         return h, np.where(np.abs(x) < 420, np.minimum(s, -60), s)                                   # saaret penkereen vierestä pois: selkä on aava
 
     def __call__(self, x, y):
@@ -457,7 +459,10 @@ def verkot(o, maa, x0=-7, x1=9, y0=-12, y1=20, tark=.055, kaista=(-140, 200), ka
     else:
         _ruudukko("harju_kaista", np.arange(ax, bx, .36), np.arange(y0k, y1k, .45), maa, m, maa.pinta, (x0 + r, x1 - r, y0 + r, y1 - r), vesi)
     if isinstance(maa, Penger):
-        _ruudukko("penger_kaukana", np.arange(-14, 14.1, .7), np.arange(-900, 901, 3.0), maa, m, maa.pinta, (-13, 13, y0k + 3, y1k - 3), vesi)
+        ys = np.arange(-900, 901, 3.0)
+        if TARKKA:                                                                     # 4K: tie jatkuu vastarantaan asti; 900 metrin kohdalla se loppui järveen
+            ys = np.concatenate([np.arange(-5700, -900, 12.0), ys, np.arange(912, 5701, 12.0)])
+        _ruudukko("penger_kaukana", np.arange(-14, 14.1, .7), ys, maa, m, maa.pinta, (-13, 13, y0k + 3, y1k - 3), vesi)
     else:
         _ruudukko("harju_iso", np.arange(-320, 320, 2.5), np.arange(-895, 1095, 2.5), maa, m, maa.pinta, (ax + 3, bx - 3, y0k + 3, y1k - 3), vesi)
     if kaukana:
@@ -545,7 +550,7 @@ def rannat(maa, alue=None, sade=6200, puut=3200, siemen=3):
         reuna = np.hypot(x, y) > sade * .9                                                      # aineiston ulkopuolella horisontin sulkee matala ranta
         return np.where(sis, h, 14.0), np.where(sis & ~reuna, s, 60.0)
     h, s = kart(X, Y)
-    lahella = (np.abs(X) < 300) & (Y > -870) & (Y < 1070) if not isinstance(maa, Penger) else np.abs(X) < 200
+    lahella = (np.abs(X) < 300) & (Y > -870) & (Y < 1070) if not isinstance(maa, Penger) else np.abs(X) < (0 if TARKKA else 200)      # 4K: vastaranta on ehjä myös tien suunnassa, ei pystysuoraan katkaistu
     latvus = (8.0 + 4.0 * r.random(X.shape)) * S_(s, 8, 45)
     Z = np.where(s > 0, h * S_(s, 0, 30) + latvus, -2.5) + maa.JZ
     n, k = X.shape
