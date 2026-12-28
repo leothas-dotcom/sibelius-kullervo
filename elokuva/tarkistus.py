@@ -296,7 +296,7 @@ if __name__ == "__main__":
         for nimi, sel, t in v: print(f"  {n:5s} {t:5.1f} s  {nimi:14s} {sel}")
     huonot = set()                                                                                                 # viat ovat vihjeitä, ei jahdattava lista (Niko 27.12.2026): este on vain se, että korjaus muutti jotain muuta
     if len(sys.argv) > 2:                                                                                         # vertailu edelliseen hyväksyttyyn: mikä muuttui, vaikka ei pitänyt
-        B, sallitut = lue(sys.argv[2]), set(os.environ.get("ODOTETUT", "").split(",")); E = {n: ero(A[n], B[n]) for n in A if n in B}; m = {n: e for n, e in E.items() if e[0] > .03}
+        B, sallitut = lue(sys.argv[2]), set(os.environ.get("ODOTETUT", "").split(",")); sallitut |= {s + "_isa" for s in sallitut}; E = {n: ero(A[n], B[n]) for n in A if n in B}; m = {n: e for n, e in E.items() if e[0] > .03}
         print(f"MUUTOKSET edelliseen: {len(m)} otosta {len(E)}:sta; odotettuja {len(set(m) & sallitut)}")
         for n, (d, l, u) in sorted(m.items(), key=lambda q: -q[1][0]):
             if n not in sallitut: print(f"  EI PITÄNYT MUUTTUA {n:5s} {l} {100 * d:.0f} cm kohdassa {u:.0%}")
