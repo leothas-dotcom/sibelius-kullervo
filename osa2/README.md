@@ -63,7 +63,8 @@ Ensimmäinen koko käsis näytti valmiilta, ja jokainen aika osui musiikkiin. Si
 **6. Miksi hän menee sinne?** Jokaisella suunnanmuutoksella on syy, joka näkyy kuvassa juuri ennen.
 **7. Loppu verrataan viimeisiin sointuihin.** Hiljainen molli ei korjaa kaikkea. Menetyksen pitää maksaa jotain.
 **8. Luonto toimii oikein.** Matkat kartasta, varjo lampun paikasta, vesi ja muta niin kuin oikeasti. Kun valokiila kääntyy, varjo ei liiku, vaan valo.
-**9. Oma perustelu ei ole todiste.** Olin perustellut puukon neljätoista näyttämistä huolellisesti, ja silti ne tuntuivat kaavalta. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
+**9. Esine ei vaihda paikkaa leikkauksessa.** Kun puukko, tikku tai vaate on seuraavassa kuvassa eri paikassa, katsoja on nähnyt, kuka sen siirsi ja milloin hän ehti (Niko 29.12.: puukko makasi heinässä ja sekunnin päästä se oli tupessa). Jos otetta ei voi näyttää, hän on selin tai heinän takana niin kauan kuin se oikeasti kestää.
+**10. Oma perustelu ei ole todiste.** Olin perustellut puukon neljätoista näyttämistä huolellisesti, ja silti ne tuntuivat kaavalta. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
 Tämä tehdään kerran, ja viat korjataan kerralla. Lukijoita ei kierrätetä uudestaan ja uudestaan.
 
 ## Näin teen kohtauksen

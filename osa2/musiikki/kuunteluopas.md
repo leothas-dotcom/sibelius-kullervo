@@ -237,9 +237,9 @@ Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 ja
 - 4:00,8 Naapurisointu E–H, hiljempi ja ontto, notko 241,4 noin -52 dB. *samat puhaltimet* · eleen keskimmäinen; G väistyy
 - 4:01,9 E–G palaa ja seisoo tasaisena noin -43 dB:ssä vajaat kolme sekuntia. *samat puhaltimet* · eleen kolmas, kuten 199,3
 - 4:04,6 **Sointu loppuu nopeasti (yli 15 dB noin puolessa sekunnissa) ja jää sekunnin tyhjä.** *ei kukaan* · pisempi kuin 202,7:n aukko ▶ **6:** aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa
-- 4:06,0 **Sama ele säveltä alempaa ja kevyempänä: D–F, päällä D5.** *puhaltimia, puupuhaltimia mukana?* · d-molli e-mollin perään, 3–4 dB hiljempaa ▶ **6:** sointu uudestaan, heikommin, ja sama kohta välähtää himmeämmin
+- 4:06,0 **Sama ele säveltä alempaa ja kevyempänä: D–F, päällä D5.** *puhaltimia, puupuhaltimia mukana?* · d-molli e-mollin perään, 3–4 dB hiljempaa ▶ **6:** sointu uudestaan, heikommin, ja säde palaa himmeämpänä
 - 4:07,0 Naapurisointu B–D–A: suuri septimi hankaa hiljaa. *samat puhaltimet* · eleen keskimmäinen, ensimmäinen vihje tulevasta B:stä
-- 4:08,3 D–F palaa, päällä D5 ja C5, ja hiipuu -45:stä -58 dB:iin. *samat puhaltimet* · kolmas ja viimeinen kysymys ▶ **6:** hän kumartuu
+- 4:08,3 D–F palaa, päällä D5 ja C5, ja hiipuu -45:stä -58 dB:iin. *samat puhaltimet* · kolmas ja viimeinen kysymys ▶ **6:** hän on perillä ja kyykistyy ottamaan sen
 - 4:11,0 **Tyhjää noin sekunti, D4 kuuluu enää haamuna.** *ei kukaan* · kolmas aukko; D jää yhteiseksi säveleksi seuraavaan sointuun ▶ **6:** aivan hiljaista
 
 ## 4:12–5:34 Paimen 1
@@ -254,7 +254,7 @@ Räjähdys tyhjästä uuteen sävellajiin ja nopeampaan tahtiin. Riemu huipentuu
 
 *67 tapahtumaa, tässä 57. ▶ = tarinan hetki (kohtaus ja teko).*
 
-- 4:12,2 **B-pohja räjähtää tyhjästä: B–F–C–D, noin 33 dB alle puolessa sekunnissa, sitten heti hiipuen.** *matalat jouset ja muu orkesteri* · uusi sävellaji ja väri; kvintit ja lisätty C kuin säkkipillin pohja ▶ **7:** Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan
+- 4:12,2 **B-pohja räjähtää tyhjästä: B–F–C–D, noin 33 dB alle puolessa sekunnissa, sitten heti hiipuen.** *matalat jouset ja muu orkesteri* · uusi sävellaji ja väri; kvintit ja lisätty C kuin säkkipillin pohja ▶ **7:** Samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä!
 - 4:12,2 Tahti lyhenee noin 2,9 sekunnista 2,45:een: askel kevenee noin 15 prosenttia. *koko orkesteri* · pysyy paimenen loppuun asti, palaa hitaaksi 334,9
 - 4:14,0 **Paimensävelmä: D5–C–D–C–B, ensimmäinen D pisin, muut lyhyitä keinahduksia.** *klarinetti* · ensimmäinen kirkas soolo koko jaksossa ▶ **7:** klarinetti alkaa tanssia, ja hän juoksee rinnettä alas
 - 4:15,1 Sävelmä putoaa B:ltä yli oktaavin syvälle As3:lle. *klarinetin matala rekisteri* · yllättävä tumma häntä vaalealle aiheelle, As tekee B:stä septimisoinnun
@@ -849,12 +849,12 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 3:56,7 duurisointu, ja aurinko osuu enää hänen kasvoihinsa
 - 3:59,9 taas yksi sointu yksin, ja sama kuva rinteestä kuin 3:17
 - 4:04,6 aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa
-- 4:06,0 sointu uudestaan, heikommin, ja sama kohta välähtää himmeämmin
-- 4:08,3 hän kumartuu
+- 4:06,0 sointu uudestaan, heikommin, ja säde palaa himmeämpänä
+- 4:08,3 hän on perillä ja kyykistyy ottamaan sen
 - 4:11,0 aivan hiljaista
 
 **7. Riemu:** 
-- 4:12,2 se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan
+- 4:12,2 samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä!
 - 4:14,0 klarinetti alkaa tanssia, ja hän juoksee rinnettä alas
 - 4:20,6 melodia hypähtää ylös ja jää värisemään, ja alhaalla järvi välkkyy auringossa
 - 4:23,0 tumma sointu käväisee melodian alla

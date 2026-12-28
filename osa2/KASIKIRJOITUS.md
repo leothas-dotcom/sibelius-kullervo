@@ -104,11 +104,11 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **3:47** Hän istuu kivelle, pää painuksissa. Aurinko laskee, ja rannan kuusten varjo on jo kiven juuressa. 3:53 sointu vaihtuu, ja varjo on hänen rinnallaan. 3:56 duurisointu, ja aurinko osuu enää hänen kasvoihinsa. Sitten sekin sammuu.
 
-**3:59** Taas yksi sointu yksin, ja sama kuva rinteestä kuin 3:17. Nyt kahden kuusen välistä pääsee yksi auringonsäde heinään, ja siellä välähtää. Hän nostaa päänsä. 4:04 aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa. Hän on jo jaloillaan. 4:06 sointu uudestaan, heikommin, ja sama kohta välähtää himmeämmin. Hän kävelee sitä kohti katse koko ajan siinä. 4:08 hän kumartuu. 4:11 aivan hiljaista.
+**3:59** Taas yksi sointu yksin, ja sama kuva rinteestä kuin 3:17. Nyt kahden kuusen välistä pääsee yksi auringonsäde heinään, ja siellä välähtää. Hän nostaa päänsä. 4:04 aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa. Hän on jo jaloillaan ja lähtee sinne. 4:06 sointu uudestaan, heikommin, ja säde palaa himmeämpänä. Nyt näemme sen läheltä: puukko on siinä, heinän juurella. 4:08 hän on perillä ja kyykistyy ottamaan sen. Näemme hänet takaa, ja heinä yltää hänen hartioihinsa. 4:11 aivan hiljaista. Hän on yhä kyykyssä ja työntää puukon takaisin tuppeen.
 
 ## 7. Riemu (4:12–5:34)
 
-**4:12** Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan. 4:14 klarinetti alkaa tanssia, ja hän juoksee rinnettä alas. 4:20 melodia hypähtää ylös ja jää värisemään, ja alhaalla järvi välkkyy auringossa.
+**4:12** Samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä! 4:14 klarinetti alkaa tanssia, ja hän juoksee rinnettä alas. 4:20 melodia hypähtää ylös ja jää värisemään, ja alhaalla järvi välkkyy auringossa.
 
 **4:23** Tumma sointu käväisee melodian alla. Tuppi läheltä: sen suu repesi, kun hän kaatui, ja puukko hölskyy siinä joka askeleella. Me näemme sen, hän ei.
 
@@ -211,4 +211,4 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 **13:50** Viimeinen sointu syttyy alhaalta ylös. Kuva koko järvestä: aurinko nousee metsän takaa, ja valo leviää veden yli kolmeen lintuun. Ranta on vielä varjossa, ja siellä seisoo yksi poika. 13:53 sointu sammuu, ja hän lähtee kävelemään metsään päin, kotiin. Hän ei juokse.
 
 ---
-*Tarkistettavat ennen rakentamista:* kaikki paikat ovat yhdessä kartassa (`kartta.json`), ja otokset luetaan siitä (`otoslista_6_14.json`). Särkän syvällä puolella pohja on mutaa, matalassa hiekkaa. Tuli kokeillaan ennen kohtausta 10 ja vedenpinta (sukellus, muta, iso aalto) ennen kohtausta 8. Puukkoa ei oteta käteen missään kuvassa: se on tupessa, ilmassa, heinässä tai pohjalla. Viimeisen kerran se näkyy särkän reunalla ennen kuin hiekka peittää sen (11:22).
+*Tarkistettavat ennen rakentamista:* kaikki paikat ovat yhdessä kartassa (`kartta.json`), ja otokset luetaan siitä (`otoslista_6_14.json`). Särkän syvällä puolella pohja on mutaa, matalassa hiekkaa. Tuli kokeillaan ennen kohtausta 10 ja vedenpinta (sukellus, muta, iso aalto) ennen kohtausta 8. Otetta puukosta ei näytetä: 4:08 hän on selin meihin ja heinä peittää kädet, ja muualla puukko on tupessa, ilmassa, heinässä tai pohjalla. Viimeisen kerran se näkyy särkän reunalla ennen kuin hiekka peittää sen (11:22).

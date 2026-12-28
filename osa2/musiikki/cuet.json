@@ -718,7 +718,7 @@
    "kasis": "4:04",
    "tapahtuma": "4.04a",
    "kohta": "alku",
-   "teko": "aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa. Hän on jo jaloillaan.",
+   "teko": "aivan hiljaista: aurinko siirtyi rungon taakse, ja välähdys on poissa. Hän on jo jaloillaan ja lähtee sinne.",
    "huomio": "Sointu irtoaa noin 244,6, ja tyhjää on 245,0 alkaen."
   },
   {
@@ -727,34 +727,34 @@
    "kasis": "4:06",
    "tapahtuma": "4.06a",
    "kohta": "alku",
-   "teko": "sointu uudestaan, heikommin, ja sama kohta välähtää himmeämmin. Hän kävelee sitä kohti katse koko ajan siinä.",
+   "teko": "sointu uudestaan, heikommin, ja säde palaa himmeämpänä. Nyt näemme sen läheltä: puukko on siinä, heinän juurella.",
    "huomio": "Sama ele alkaa 246,04 säveltä alempaa ja noin 3 dB hiljempaa."
   },
   {
-   "nimi": "kumartuu",
+   "nimi": "kyykistyy_ottamaan",
    "kohtaus": 6,
    "kasis": "4:08",
    "tapahtuma": "4.08a",
    "kohta": "alku",
-   "teko": "hän kumartuu.",
+   "teko": "hän on perillä ja kyykistyy ottamaan sen. Näemme hänet takaa, ja heinä yltää hänen hartioihinsa.",
    "huomio": ""
   },
   {
-   "nimi": "kumartuu_hiljaisuus",
+   "nimi": "hiljaa_heinassa",
    "kohtaus": 6,
    "kasis": "4:11",
    "tapahtuma": "4.11a",
    "kohta": "alku",
-   "teko": "aivan hiljaista.",
+   "teko": "aivan hiljaista. Hän on yhä kyykyssä ja työntää puukon takaisin tuppeen.",
    "huomio": "Sointu on hävinnyt noin 251,0, ja hiljaisuus kestää noin 252,0:een."
   },
   {
-   "nimi": "puukko_loytyi_ponnahdus",
+   "nimi": "ponnahtaa_puukko_vyolla",
    "kohtaus": 7,
    "kasis": "4:12",
    "tapahtuma": "4.12a",
    "kohta": "alku",
-   "teko": "Se löytyi! Puukko on taas tupessa, ja hän ponnahtaa heinästä ilmaan.",
+   "teko": "Samassa kuvassa hän ponnahtaa heinästä ilmaan, ja puukko on taas vyöllä!",
    "huomio": "Ponnahdus kuuluu voiman hyppäykseen 252,2, ei ensimmäiseen haamuun 252,0. Tapahtuman aika on korjattu samalla."
   },
   {
