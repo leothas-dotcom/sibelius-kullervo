@@ -10,8 +10,8 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 | Kokeen alku ja loppu rinnakkain | `naytteet/tyylikoe.jpg` |
 | **Tarkka kuuntelu:** 645 tapahtumaa · opas niistä · työkalut | `musiikki/tapahtumat.json` · `kuunteluopas.md` · `opas.py`, `kuuntele.py` |
 | Musiikki ja tyyli yhtenä kuvana | `naytteet/musiikki_ja_tyyli.jpg` |
-| **Suunta, työtapa ja kohtaus 2 (voimassa 28.12.: teema yksinäisyys, yksi hahmo, yksi kohtaus kerrallaan)** | `EHDOTUS.md` luvut 2a, 2b ja 4f |
-| Hylätty pitkä käsikirjoitus (vain musiikkihavaintojen lähde) | `KASIKIRJOITUS.md` |
+| **KÄSIKIRJOITUS: tarina yhdellä lauseella, musiikin runko, käsis otos otokselta ja toimintatavat (lue ensin, ainoa voimassa oleva)** | `KASIKIRJOITUS.md` |
+| Nikon huomiot ja korjaukset (4g), tyyli ja valo, vanhat luonnokset | `EHDOTUS.md` |
 | Duuri ja molli koko osassa äänestä mitattuna | `musiikki/duuri_molli.json`, `duuri_molli.py` |
 | Tyyli, valo, työtapa (vanhat tarinaluonnokset eivät ole voimassa) | `EHDOTUS.md` |
 | Sibelius, vuoden 1892 arvostelut, tutkijat (osan kulku luvussa 1 on vanhentunut) | `tutkimus/musiikki_ja_aikalaiset.md` |
@@ -90,6 +90,6 @@ KOHTAUS=2 LAHDE=r .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py <ulos.mp4>    
 **Seuraavaksi:** Nikon sanat videosta `runs/osa2_kohtaus2/kohtaukset_1_ja_2.mp4` (kohtaus 1 versio 5 = uudet kasvot lähikuvassa, kohtaus 2 versio 1). Sitten kohtaus 3 samalla työtavalla (EHDOTUS 2b): ensin kuunteluopas kohdasta 1:54, yksi hahmo, yksinkertainen idea.
 **Opit 28.12.:** `kohtaus1/maalaus.py` ohittaa valmiit ruudut, joten uudet maalataan omaan kansioon ja vaihdetaan · valmis video katsotaan aina itse videosta, ei ruuduista · maalarin valo ei saa seurata ruudun mitattua kirkkautta, kun hän juoksee: paita vilkkui · karkea versio prosessorilla (.5, 6 näytettä) kesti 25 min ja näytti jo kaiken olennaisen · `kokoa.py tarkista <video>` mittaa leikkaukset ja äänen.
 
-**Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/README.md` ja `osa2/EHDOTUS.md`. Tee README:n seuraava askel."
+**Aloituslause uuteen sessioon:** "Jatka Kullervon II osaa. Lue `docs/NIKO.md`, `osa2/KASIKIRJOITUS.md` ja `osa2/README.md`. Tee README:n seuraava askel."
 
 I osan muistioihin löytyi viisi korjausta: `tutkimus/musiikki_ja_aikalaiset.md`, luku 6 loppu. Niitä ei ole viety I osan tiedostoihin, koska toinen istunto työstää niitä.
