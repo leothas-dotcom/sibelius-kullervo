@@ -46,7 +46,7 @@ def tipat(im, hg, S):
 def tapahtumat(o, D):
     """Renkaat vedessä [(hetki, x, y, koko, voima, elinaika)] ja roiskeet [(hetki, x, y, koko)]. Vesi reagoi AINA, kun jalka liikkuu siinä (Niko 27.12.2026): sääri työntää pientä aaltoa joka piirroksessa, jalan osuma pintaan rengastaa ja roiskahtaa, nousu tiputtaa."""
     k = np.load(D / "kohdat.npz"); q = OT.OTOKSET[o]; R, S = [], []; A = k["jalka"]; tt = q["t"][0] + np.arange(len(A)) / 24
-    if "heitto" in q: R = [(t, x, y, 1.0 - .07 * j, 1.0, 2.6) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]; S = [(t, x, y, .50 - .04 * j) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]
+    if "heitto" in q: R = [(t, x, y, 1.0 * .84 ** j, 1.0 - .06 * j, 2.6) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]; S = [(t, x, y, .52 * .80 ** j) for j, (t, x, y) in enumerate(OT.pomput(o, k["irti"]))]
     for _, P in getattr(OT, "LINNUT", {}).get(o, ()):                                    # pääsky hipaisee pintaa
         R += [(t, x, y, .34, .8, 2.0) for t, x, y, z in P if z < .09]; S += [(t, x, y, .10) for t, x, y, z in P if z < .09]
     if not q.get("poika", True): return k["irti"], R, S
@@ -64,10 +64,10 @@ def tapahtumat(o, D):
     return k["irti"], R, S
 
 
-def linnut(im, hg, o, t, kam, W, H):
+def linnut(im, hg, o, t, kam, W, H, lista=None, este=None):
     """Haarapääskyt muutamana siveltimen vetona: runko, taakse kaartuvat siivet ja haarapyrstö. Siivet lyövät noustessa ja ovat levällään liidossa; asento vaihtuu joka piirroksessa."""
     sk = W / 1440; tumma, vaalea = hx("#2a3342"), hx("#e9dfcf"); U = []
-    for si, P in getattr(OT, "LINNUT", {}).get(o, ()):
+    for si, P in getattr(OT, "LINNUT", {}).get(o, ()) if lista is None else lista:         # lista ja este(x, y, etäisyys): kohtauksen 2 metsä käyttää samoja lintuja, ja ne jäävät runkojen taakse
         T_ = np.array([q[0] for q in P], float)
         if not T_[0] + .07 <= t <= T_[-1] - .07: continue
         f = lambda a: np.array([float(OT._pchip(T_, [q[j] for q in P], np.array([np.clip(a, T_[0], T_[-1])]))[0]) for j in (1, 2, 3)]); c, e = f(t), f(t + .06) - f(t - .06); vz = e[2] / .12; e = e / (np.linalg.norm(e) + 1e-6); sivu = np.cross(e, [0, 0, 1.0]); sivu /= np.linalg.norm(sivu) + 1e-6; kaarre = f(t + .15) - 2 * c + f(t - .15); kal = np.clip(kaarre @ sivu * 9, -.9, .9); ylos = np.cross(sivu, e); sivu, ylos = sivu * math.cos(kal) + ylos * math.sin(kal), ylos * math.cos(kal) - sivu * math.sin(kal)
@@ -80,7 +80,7 @@ def linnut(im, hg, o, t, kam, W, H):
             vali(c - e * .055, c - e * .135 + g * sivu * .022, .008, tumma, .9)
         for a, b, w, va, al in Q:
             (p0, p1), z = T.kuvaan(kam, np.array([a, b]), W, H)
-            if not np.isfinite([*p0, *p1]).all(): continue
+            if not np.isfinite([*p0, *p1]).all() or (este is not None and este(*((p0 + p1) / 2), z[0])): continue
             d = p1 - p0; mit = W * kam[2] / 36 / z[0]; U.append([*((p0 + p1) / 2), math.atan2(d[1], d[0]), np.hypot(*d) * .58 + .3 * sk, 0, max(w * mit, 1.1 * sk), 0, *va, al])
     if U: tipat(im, hg, np.array(U, np.float32))
 
@@ -111,15 +111,15 @@ def ruutu(o, D, i, raja):
     def lisa(im, hg, B, E, R):
         H, W = E.shape; sk = W / 1440; S = sum((rengas(kam, t, tb, x, y, W, H, ko, vo, 3 + j, el) for j, (tb, x, y, ko, vo, el) in enumerate(TA) if 0 <= t - tb <= el), []); K = []
         for j in range(len(joutsenet)):                                                   # vana: linnun oikeaa kulkureittiä pitkin aukeavat pienet laineet
-            ta = np.linspace(.22, 2.4, 26); Q_ = np.array([OT.rata(o, j)(t - a) for a in ta]); v_ = np.gradient(Q_[:, :2], axis=0) / -(ta[1] - ta[0]); vv = np.hypot(*v_.T); no = np.stack([-v_[:, 1], v_[:, 0]], 1) / (vv[:, None] + 1e-6)
+            ta = np.linspace(.16, 1.15, 16); ha = np.modf(np.sin((np.arange(16) + 31 * j) * 12.9898) * 43758.5453)[0] % 1 > .40; Q_ = np.array([OT.rata(o, j)(t - a) for a in ta]); v_ = np.gradient(Q_[:, :2], axis=0) / -(ta[1] - ta[0]); vv = np.hypot(*v_.T); no = np.stack([-v_[:, 1], v_[:, 0]], 1) / (vv[:, None] + 1e-6)
             for g in (-1, 1):
-                X = np.column_stack([Q_[:, :2] + g * no * (.10 + .26 * ta * np.minimum(vv, 1))[:, None], 0 * ta]); p, z = T.kuvaan(kam, X, W, H); d = np.gradient(p, axis=0); L = np.linalg.norm(d, axis=1) * .55; S.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, 1.9 * sk * np.clip(8 / z, .45, 1.6), 0 * L, np.tile(hx("#f2f2ec" if g > 0 else "#5d6a70"), (26, 1)), .55 * np.clip((vv - .12) / .5, 0, 1) * (1 - ta / 2.5), np.full(26, .4), np.arange(26) + 31 * j]))
+                X = np.column_stack([Q_[:, :2] + g * no * (.13 + .30 * ta * np.minimum(vv, 1))[:, None], 0 * ta]); p, z = T.kuvaan(kam, X, W, H); d = np.gradient(p, axis=0); L = np.linalg.norm(d, axis=1) * .42; S.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, 1.9 * sk * np.clip(8 / z, .45, 1.6), 0 * L, np.tile(hx("#f2f2ec" if g > 0 else "#5d6a70"), (16, 1)), ha * .42 * np.clip((vv - .12) / .5, 0, 1) * (1 - ta / 1.2), np.full(16, .4), np.arange(16) + 31 * j]))
         if S:
             S = np.concatenate(S).astype(np.float32); S = S[np.isfinite(S).all(1)]; S = S[(S[:, 0] > 1) & (S[:, 1] > 1) & (S[:, 0] < W - 2) & (S[:, 1] < H - 2)]; b, a = S[:, 1].astype(int), S[:, 0].astype(int); S = S[(E[b, a] == 4) & (True if R is None else R[b, a] < t)]; ed = im.copy(); tipat(im, hg, S); im = np.where((E == 4)[..., None], im, ed)
         if "heitto" in q:
             PO = OT.pomput(o, irti); ku = lambda x: T.kuvaan(kam, x, W, H)[0]
-            for (ta, xa, ya), (tb, xb, yb) in zip(PO[:-1], PO[1:]):                        # kivi on ollut nyrkissä: se nähdään vasta vedessä
-                if ta <= t < tb: u = (t - ta) / (tb - ta); f = lambda u: (xa + (xb - xa) * u, ya + (yb - ya) * u, 4 * u * (1 - u) * .26); p0, p1 = ku([f(max(0, u - .3)), f(u)]); d = p1 - p0; L = max(3.2 * sk, np.hypot(*d) * .22); K.append([*((p0 + p1) / 2), math.atan2(d[1], d[0]), L, L, 3.0 * sk, 0, *hx("#4a4540"), .85, .5, 5])
+            for j_, ((ta, xa, ya), (tb, xb, yb)) in enumerate(zip(PO[:-1], PO[1:])):                        # kivi on ollut nyrkissä: se nähdään vasta vedessä
+                if ta <= t < tb: u = (t - ta) / (tb - ta); f = lambda u: (xa + (xb - xa) * u, ya + (yb - ya) * u, 4 * u * (1 - u) * .34 * .66 ** j_); p0, p1 = ku([f(max(0, u - .3)), f(u)]); d = p1 - p0; L = max(3.2 * sk, np.hypot(*d) * .22); K.append([*((p0 + p1) / 2), math.atan2(d[1], d[0]), L, L, 3.0 * sk, 0, *hx("#4a4540"), .85, .5, 5])
             if K: ed = im.copy(); MA.maalaa(im, hg, np.array(K, np.float32), B); im = np.where(np.isin(E, (0, 3, 4))[..., None], im, ed)
         este = lambda a, b, d: np.isin(E[b, a], (8, 9, 10, 11)) & (d > oma + .05); K = sum((roiske(kam, t, tb, x, y, ko, W, H, 3 + j, este) for j, (tb, x, y, ko) in enumerate(RO)), [])
         if K:

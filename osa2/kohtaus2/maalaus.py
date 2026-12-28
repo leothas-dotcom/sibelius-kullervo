@@ -14,6 +14,7 @@ import numpy as np
 J = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe")]
 import maalaa_kuva as MK
 import maalari as MA
+import taulu as T1
 from maalari import S_, hx, sumea
 
 def _lataa(nimi, polku): s = importlib.util.spec_from_file_location(nimi, J / polku); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -44,24 +45,11 @@ def maailma(kam, z, H, W):
 
 
 def linnut(im, hg, o, t, z):
-    """Huudolla parvi lehahtaa latvasta ja nousee, syöksyllä se kaartaa alas ja katoaa puiden taakse (OT.LINNUT, OT.HUUDOT). Jokaisella linnulla on oma ratansa ja siiveniskunsa; vain se, mikä on yli 13 metrin päässä, jää niiden taakse."""
-    H, W = im.shape[:2]; tumma, vaalea = hx("#23282c"), hx("#8d8f8a"); U = []
-    for q in OT.LINNUT.get(o, ()):
-        a, b, c = OT.HUUDOT[q["huuto"]]; r = np.random.default_rng(41 + q["huuto"])
-        for k in range(q["n"]):
-            vi, sx, sy, ko, va = r.uniform(0, .22), r.normal(0, .036), r.normal(0, .036), r.uniform(.8, 1.2), r.uniform(0, 6); P0, P1, P2 = (np.array(x) for x in (q["lahto"], q["kaarto"], q["pohja"])); P0, P1, P2 = P0 + [sx * .7, sy * .7], P1 + [sx * 1.6, sy], P2 + [sx * .8, sy * 1.2]
-            def rata(t_):
-                u = np.clip((t_ - a - vi * .6) / (b - a), 0, 1); w = np.clip((t_ - b - vi) / (c - b + .12), 0, 1.35); n1 = P0 + (P1 - P0) * (1 - (1 - u) ** 2) + np.array([.022 * math.sin(5 * u + va), -.030 * math.sin(math.pi * u)]) * [1, 1]
-                return n1 if w <= 0 else P1 + (P2 - P1) * w ** 1.25 + np.array([.05 * math.sin(math.pi * min(w, 1)), -.012 * math.sin(math.pi * min(w, 1))])
-            if t < a + vi * .6 or t > c + .30 + vi: continue
-            p, e = rata(t) * [W, H], (rata(t + .04) - rata(t - .04)) * [W, H]; L = float(np.hypot(*e)); e = e / L if L > .4 else np.array([1.0, -.2]); no = np.array([-e[1], e[0]]); no = no if no[1] < 0 else -no; s_ = W * .0185 * ko; syoksy = t > b + vi; lyo = math.sin(2 * math.pi * 7.5 * t + va) if not syoksy else -.55
-            Q = [(p - e * s_ * .55, p + e * s_ * .55, s_ * .34, tumma)]
-            for g in (-1, 1):
-                kar = p + no * s_ * (.95 * lyo + .10) + e * s_ * (-.25 if not syoksy else -.75) + e * g * s_ * .28; Q += [(p + e * s_ * .12, (p + kar) / 2 + no * s_ * .10, s_ * .26, tumma), ((p + kar) / 2 + no * s_ * .10, kar, s_ * .15, tumma)]
-            for x, y, w_, v_ in Q:
-                d = y - x; U.append([*((x + y) / 2), math.atan2(d[1], d[0]), np.hypot(*d) * .56 + .4, 0, max(w_, 1.3), 0, *v_, .93])
-    if not U: return im
-    ed = im.copy(); M1.tipat(im, hg, np.array(U, np.float32)); kauk = cv2.GaussianBlur((z > 13).astype(np.float32), (0, 0), .8)[..., None]; return ed * (1 - kauk) + im * kauk
+    """Samat haarapääskyt kuin kohtauksen 1 alussa (Niko 28.12.): huudolla ne lehahtavat latvasta, liitävät ylimmän äänen ajan ja syöksyvät alas viulujen mukana. OT.LINNUT antaa radat kuvan osina ja metreinä kamerasta; ne jäävät runkojen ja oksien taakse."""
+    H, W = im.shape[:2]; kam = OT.OTOKSET[o]["kamera"]; p, oi, yl, f = T1.kanta(kam); s_ = kam[2] / 36 * W; L = []
+    for si, P in OT.LINNUT.get(o, ()): L.append((si, [(a, *(p + d * (f + (u - .5) * W / s_ * oi - (v - .5) * H / s_ * yl))) for a, u, v, d in P]))
+    def este(x, y, d): x, y = int(x), int(y); return not (0 <= x < W and 0 <= y < H) or z[y, x] < d - .25
+    M1.linnut(im, hg, o, t, kam, W, H, L, este); return im
 
 
 def tasoita(x, m, s):
