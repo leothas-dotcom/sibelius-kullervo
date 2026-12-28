@@ -151,14 +151,14 @@ def hirvi_verkko(kaanto):
 class Otos:
     """Yksi otos: pysyvä maisema piirretään kerran, poika, hirvi ja koivu joka ruudulla sen päälle samaan syvyyteen."""
     def __init__(self, nimi, pk, leveys=960):
-        q = self.q = OT.OTOKSET[nimi]; self.nimi, self.pk = nimi, pk; W, H = q.get("koko", (1248, 832)); aj = np.array(q.get("ajo", [(0, .5, .5, 1.0)]), float); self.w = int(leveys / aj[:, 3].min()); self.w = min(self.w, 1900); self.h = int(self.w * H / W); self.k = Kamera(q["kamera"], self.w, self.h); self.o = T.otos(nimi); self.maa = q["maa"]; self.au = aurinko(self.maa)
+        q = self.q = OT.OTOKSET[nimi]; self.nimi, self.pk = nimi, pk; W, H = q.get("koko", (1248, 832)); aj = np.array(q.get("ajo", [(0, .5, .5, 1.0)]), float); self.w = int(leveys / aj[:, 3].min()); self.w = min(self.w, 1360); self.h = int(self.w * H / W); self.k = Kamera(q["kamera"], self.w, self.h); self.o = T.otos(nimi); self.maa = q["maa"]; self.au = aurinko(self.maa)
         self.e = LI.esitys(nimi, self.o, types.SimpleNamespace(luut=pk.luut)) if q.get("poika", True) else None; self.P = self.e.P()["root"] if self.e is not None else None
         kes = np.array([np.median(self.P[:, 0]), -np.median(self.P[:, 2])]) if self.e is not None else np.array(q["kamera"][1][:2], float); V, K, B, KB, self.jarvi = maailma(self.maa, kes, self.k, q.get("lako", ()))
         if q.get("ura") and self.e is not None: R = np.stack([self.P[::2, 0], -self.P[::2, 2]], 1); from scipy.spatial import cKDTree as KD; d, j = KD(R).query(B[:, 0, :2]); self.uh = np.where(d < .30, self.o.t[::2][j], 1e9); self.UB, self.UK = B[self.uh < 1e8], KB[self.uh < 1e8]; self.uh = self.uh[self.uh < 1e8]; B, KB = B[d >= .30], KB[d >= .30]
         else: self.UB = None
         a, d = valaise(V, K, self.au); ab = KB * .62 * [1.05, 1.0, .95]; db = KB * [.62, .80, 1.0] * .42; self.vs = Varjo(self.au, np.array([*kes, float(OT.korkeus(self.maa, *kes))]), 22, 2200); lah = np.hypot(*(V[:, :, :2].mean(1) - kes).T) < 45; self.vs.lisaa(V[lah]); self.vs.lisaa(B)
         self.Z0 = np.full((self.h, self.w), 1e-7); A, D = np.zeros((self.h, self.w, 3)), np.zeros((self.h, self.w, 3)); Z2 = self.Z0.copy(); X, XC = np.concatenate([V, B]), (np.concatenate([a, ab]), np.concatenate([d, db])); self.k.piirra(X, XC[0], self.Z0, A); self.k.piirra(X, XC[1], Z2, D); self.A0, self.D0 = A, D; self.PP = self.k.paikat(self.Z0); self.D0 = D * np.where(self.vs.testi(self.PP), 0, 1)[..., None]
-        yy = (self.PP - self.k.c); yy = yy / np.linalg.norm(yy, axis=-1, keepdims=True); s = yy @ self.au; kor = np.clip(yy[..., 2], 0, 1); self.taivas = np.array([214, 206, 186]) * (1 - kor[..., None] * .9) + np.array([176, 150, 118]) * kor[..., None] * .9 + np.clip((s - .90) / .10, 0, 1)[..., None] ** 2 * np.array([60, 110, 150]); self.ulkona = self.Z0 < 1e-5; self.utu = 1 - np.exp(-(1 / np.maximum(self.Z0, 1e-6)) / 900)[..., None]
+        yy = (self.PP - self.k.c); yy = yy / np.linalg.norm(yy, axis=-1, keepdims=True); s = yy @ self.au; kor = np.clip(yy[..., 2], 0, 1); self.taivas = np.array([214, 206, 186]) * (1 - kor[..., None] * .9) + np.array([176, 150, 118]) * kor[..., None] * .9 + np.clip((s - .90) / .10, 0, 1)[..., None] ** 2 * np.array([60, 110, 150]); self.ulkona = self.Z0 < 1e-5; self.utu = (1 - np.exp(-(1 / np.maximum(self.Z0, 1e-6)) / 900))[..., None].astype(np.float32); self.taivas, self.PP, self.A0, self.D0 = (q.astype(np.float32) for q in (self.taivas, self.PP, self.A0, self.D0))
 
     def liikkuvat(self, i):
         t = float(self.o.t[i]); q = self.q; V, K = [], []
@@ -166,6 +166,8 @@ class Otos:
             v = self.pk.karjet(self.e, i); V.append(v[self.pk.F]); K.append(T.VARIT[self.pk.vari]); tu, pu = tuppi_verkko(); G = self.e.G["root"][i]; f = lambda x: ((x - self.pk.luut["root"]["paa"]) @ G.T + self.P[i]) @ C.T; V.append(f(tu)); K.append(np.tile([40, 56, 84], (len(tu), 1)))
             if q.get("tuppi") != "tyhja" and t < q.get("irti", 1e9): V.append(f(pu)); K.append(np.tile([90, 170, 215], (len(pu), 1)))
         if "hirvi" in q: (x, y), su, ka = q["hirvi"]; hv, hk = hirvi_verkko(ka); a = math.radians(su); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); V.append(hv @ R.T + [x, y, float(OT.korkeus(self.maa, x, y)) - .03]); K.append(hk)
+        if "lento" in q and q["lento"][0] <= t <= q["lento"][1]:                          # puukko lentää kaaressa ja välähtelee
+            t0, t1, a, b, h = q["lento"]; u = (t - t0) / (t1 - t0); x, y = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u; z = float(OT.korkeus(self.maa, x, y)) + a[2] * (1 - u) + 4 * h * u * (1 - u); w = 17 * t; s = np.array([.2 * math.sin(w), math.cos(w), math.sin(w)]) * .17; v = np.array([0, -math.sin(w), math.cos(w)]) * .045; c = np.array([x, y, z]); V.append(np.array([[c - s, c + v, c + s], [c - s, c - v, c + s]])); K.append(np.tile([230, 250, 255] if math.sin(2 * w) > -.2 else [90, 170, 215], (2, 1)) * 1.6)
         if "koivu" in q:
             x, y, liike = q["koivu"]; L = np.array(liike, float); b = float(np.interp(t, L[:, 0], L[:, 1])); z = float(OT.korkeus(self.maa, x, y))
             for j in range(5): h0, h1 = j * .62, (j + 1) * .62; s = lambda h: b * (h / 3.1) ** 1.35; p = lierio(x + s(h0), y, z + h0, .035 - .005 * j, .62, (222, 226, 228), 7, .030 - .005 * j, (s(h1) - s(h0), 0)); V.append(p[0]); K.append(p[1]); [(V.append(u[0]), K.append(u[1])) for u in [pallo(x + s(h1) + .22 * math.cos(2.4 * j + n), y + .22 * math.sin(2.4 * j + n), z + h1, .30 - .03 * j, (64, 150, 128), .20, 6) for n in (0, 2.1, 4.2)] if j > 0]
@@ -180,7 +182,7 @@ class Otos:
         return (np.concatenate(V), np.concatenate(K).astype(float)) if V else (np.zeros((0, 3, 3)), np.zeros((0, 3)))
 
     def ruutu(self, i, leveys=960, rajaa=True):
-        t = float(self.o.t[i]); V, K = self.liikkuvat(i); Z, A, D = self.Z0.copy(), self.A0.copy(), self.D0.copy()
+        t = float(self.o.t[i]); V, K = self.liikkuvat(i); Z, A, D = self.Z0.copy(), self.A0.astype(float), self.D0.astype(float)
         if len(V):
             a, d = valaise(V, K, self.au); kes = V[: len(self.pk.F)].reshape(-1, 3).mean(0) if self.e is not None else V.reshape(-1, 3).mean(0); va = Varjo(self.au, kes, 9, 1300); va.lisaa(V); Z1, Z2 = Z.copy(), Z.copy(); self.k.piirra(V, a, Z1, A); D1 = np.full_like(D, -1.0); self.k.piirra(V, d, Z2, D1); uusi = D1[..., 0] >= 0; PP = np.where(uusi[..., None], self.k.paikat(Z1), self.PP); lah = np.linalg.norm(PP - kes, axis=-1) < 40; s = np.zeros(uusi.shape, bool); s[lah] = va.testi(PP[lah] + self.au * .05); s[uusi] |= self.vs.testi(PP[uusi] + self.au * .10); D = np.where(uusi[..., None], D1, D) * np.where(s, 0, 1)[..., None]; Z = Z1
         I = A + D * 1.25; utu = np.where(Z > self.Z0 * 1.0001, 0, 1)[..., None] * self.utu; I = I * (1 - utu) + self.taivas * utu; I = np.where((self.ulkona & (Z <= self.Z0))[..., None], self.taivas, I); I = np.clip(I, 0, 255).astype(np.uint8)
@@ -188,8 +190,22 @@ class Otos:
         return cv2.resize(I, (leveys, leveys * 2 // 3), interpolation=cv2.INTER_AREA)
 
 
+def vapaa_muisti():
+    """Vapaa keskusmuisti (Gt) Windowsilta."""
+    import ctypes
+    class M_(ctypes.Structure): _fields_ = [("n", ctypes.c_ulong), ("k", ctypes.c_ulong)] + [(q, ctypes.c_ulonglong) for q in "abcdefg"]
+    x = M_(); x.n = ctypes.sizeof(M_); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(x)); return x.b / 2 ** 30
+
+
+def _vaisto():
+    """Renderöinnillä on etusija: matala prioriteetti, ja uusi pala alkaa vasta, kun muistia on vapaana 5 Gt (28.12.2026: kuusi laskijaa vei muistin ja katkaisi kaksi 4K-otosta)."""
+    import ctypes, time
+    ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+    while vapaa_muisti() < 5: time.sleep(5)
+
+
 def _tyo(a):
-    nimi, ii, w, kan = a; cv2.setNumThreads(1); s = Otos(nimi, T.Poika(), w)
+    nimi, ii, w, kan = a; cv2.setNumThreads(1); _vaisto(); s = Otos(nimi, T.Poika(), w)
     for i in ii: im = s.ruutu(i, w); cv2.imwrite(f"{kan}/{nimi}_{i:05d}.jpg", im, [1, 90])
     return len(ii)
 
@@ -198,19 +214,20 @@ def nimet(x): return x.split(",") if "," in x or x in OT.OTOKSET else list(x)
 
 
 def arkki(ulos, otokset, n=8, t0=-1e9, t1=1e9, w=480, sar=4):
-    pk, R = T.Poika(), []
+    _vaisto(); pk, R = T.Poika(), []
     for nimi in nimet(otokset):
         s = Otos(nimi, pk, w * 2); a, b = np.searchsorted(s.o.t, [max(t0, s.o.t[0]) - 1e-6, min(t1, s.o.t[-1]) - 1e-6])
         for i in np.unique(np.linspace(a, min(b, len(s.o.t) - 1), int(n)).astype(int)): im = s.ruutu(i, w); cv2.putText(im, f"{nimi} {s.o.t[i]:.2f}", (8, 20), 0, .55, (0, 0, 0), 3, cv2.LINE_AA); cv2.putText(im, f"{nimi} {s.o.t[i]:.2f}", (8, 20), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); R.append(im)
     R += [R[0] * 0 + 255] * (-len(R) % sar); cv2.imwrite(ulos, np.vstack([np.hstack(R[j:j + sar]) for j in range(0, len(R), sar)]), [1, 88])
 
 
-def video(ulos, otokset, w=960, prosesseja=6):
+def video(ulos, otokset, w=960, prosesseja=3):
     """12 kuvaa sekunnissa niin kuin maalatussakin. Kunkin otoksen ruudut näkyvät sen alusta seuraavan otoksen alkuun."""
     from multiprocessing import Pool
     N = nimet(otokset); kan = J / "build/osa2/raaka"; kan.mkdir(parents=True, exist_ok=True); [f.unlink() for n in N for f in kan.glob(f"{n}_*.jpg")]; A = []; T0, T1 = OT.OTOKSET[N[0]]["t"][0], OT.OTOKSET[N[-1]]["t"][1]
     for n in N: k = len(T.otos(n).t); p = np.arange(0, k, 2); m = max(1, len(p) // 26); A += [(n, [int(x) for x in q], int(w), str(kan)) for q in np.array_split(p, m)]
-    with Pool(int(prosesseja)) as P: P.map(_tyo, A, chunksize=1)
+    prosesseja = int(np.clip((vapaa_muisti() - 6) / 1.2, 1, min(int(prosesseja), 3))); print("laskijoita", prosesseja, flush=True)
+    with Pool(prosesseja) as P: P.map(_tyo, A, chunksize=1)
     lista = kan / "lista.txt"; fr = int(round((T1 - T0) * 12)); alut = np.array([OT.OTOKSET[n]["t"][0] for n in N]); R = []
     for j in range(fr): t = T0 + j / 12; n = N[int(np.searchsorted(alut, t + 1e-6, "right")) - 1]; F = sorted(int(f.stem.split("_")[-1]) for f in kan.glob(f"{n}_*.jpg")) if not R or R[-1][0] != n else R[-1][2]; i = min(F, key=lambda x: abs(x / 24 - (t - OT.OTOKSET[n]["t"][0]))); R.append((n, i, F))
     lista.write_text("".join(f"file '{n}_{i:05d}.jpg'\nduration {1 / 12:.6f}\n" for n, i, _ in R)); r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-ss", str(T0), "-t", str(T1 - T0), "-i", str(J / "build/berglund1970_osa2/soundtrack.wav"), "-r", "24", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(ulos)]); print(fr, "ruutua", round(T1 - T0, 2), "s, ffmpeg", r.returncode)

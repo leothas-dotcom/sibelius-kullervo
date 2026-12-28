@@ -29,11 +29,12 @@ LAUTA = dict(x=.20, y=-8.00, pituus=1.15, leveys=.17, paksuus=.028, kivi=.17, su
 KELO = dict(x=-3.1, y=3.0, r=.24, korkeus=6.4, siemen=11)                                   # mäen mänty: sama ikihonka, matalampi ja tuulen taivuttama
 LASKUPUU = dict(x=2.55, y=-10.05, r=.31, korkeus=15.0)                                     # iso mänty metsän reunassa
 TIKKU = dict(pituus=.26, r=.011)
+PUUKKO_HEINASSA = (-2.3, 19.8)                                                           # tähän puukko putoaa heinärinteellä (D18), ja tästä se löytyy kohtauksessa 6
 KIVI = dict(x=-4.5, y=30.0, r=.55, h=.36)                                                  # heinärinteen kivi, jolle hän istuu kohtauksessa 6: h = istuimen korkeus
 MAEN_KIVET = tuple((x, y, r * 1.25, .6 * r) for x, y, r in ((-4.6, 2.2, .75), (-5.8, .4, .5), (4.9, 1.6, .55), (6.6, -1.2, .8), (-3.4, 5.6, .35), (3.2, 6.6, .42), (-6.5, -9.0, .7), (4.2, -13.0, .6), (-3.8, -18.5, .55)))      # samat kuin maki.laki
 HIRVI = dict(x=5.6, y=-17.2, suunta=-125, kaanto=-34.0)                                     # hirven paikka metsän reunassa: kylki poikaan päin, pää häntä kohti
-KOIVU = dict(x=4.1, y=-14.9)                                                               # nuori koivu, joka painuu sivuun juuri ennen kuin hirvi näkyy
-AUKOT = ((5.6, -17.2, 2.7), (4.6, -15.0, 1.9), (3.8, -13.2, 1.5))                          # tästä puuttuvat metsän reunan kuuset: aukko hirven ja männyn välissä
+KOIVU = dict(x=4.55, y=-14.9)                                                               # nuori koivu, joka painuu sivuun juuri ennen kuin hirvi näkyy
+AUKOT = ((5.6, -17.2, 2.7), (4.6, -15.0, 2.3), (3.8, -13.2, 2.4))                          # tästä puuttuvat metsän reunan kuuset: aukko hirven ja männyn välissä
 TUULET = [                                                                               # kapea puuska juoksee heinässä kuin joku: lähtöhetki, reitti, vauhti m/s, puolileveys m; sammuu = kohta reitillä (0-1), jossa se kuolee
     dict(t=78.0, reitti=[(.4, -8.5), (-1.6, -4.6), (-3.9, -1.2), (-5.5, 6.0), (-4.0, 22.0)], v=5.2, lev=1.15), dict(t=81.0, reitti=[(-3.4, -2.6), (-.6, .2), (3.2, 2.2), (6.5, 8.0), (8.0, 24.0)], v=5.2, lev=1.15),
     dict(t=84.0, reitti=[(2.4, 1.2), (.2, 4.6), (-2.2, 8.4), (-3.0, 24.0)], v=5.2, lev=1.15), dict(t=86.9, reitti=[(-1.0, 6.4), (.6, 9.0), (3.0, 13.0)], v=4.0, lev=1.0, sammuu=.55),
