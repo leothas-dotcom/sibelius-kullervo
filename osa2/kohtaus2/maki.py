@@ -88,7 +88,7 @@ def laki(KR, loki):
     try: KR.honka(_ILMAN, siemen=q["siemen"], korkeus=q["korkeus"])
     finally: KR.HONKA.update(vanhat[0]); KR.maa = vanhat[1]
     mt = NI.aine("Kuusi", lambda q_, P: q_.vari(q_.attr("puu", "Fac"), q_.vari(q_.ala(q_.kohina(P, .9, 3, .6), .3, .7), (.027, .046, .028), (.064, .086, .041)), (.036, .034, .029)), utu=.10, karheus=1.0); P = []
-    x, y = r.uniform(-58, 58, 5200), r.uniform(-58, 85, 5200); sivu = (np.abs(x) > 7.5 + .10 * np.abs(y + 14)) & (y < -3); alas = (y > 16) & (maa(x, y) < -9.5); ok = sivu | alas; x, y = x[ok], y[ok]; o = []
+    x, y = r.uniform(-58, 58, 5200), r.uniform(-58, 85, 5200); sivu = (np.abs(x) > 7.5 + .10 * np.abs(y + 14)) & (y < -3); alas = (y > 16) & (maa(x, y) < -9.5); taka = (y < -41) & (np.abs(x) < 40); ok = sivu | alas | taka; x, y = x[ok], y[ok]; o = []
     for a in range(len(x)):
         if all((x[a] - x[b]) ** 2 + (y[a] - y[b]) ** 2 > 2.1 ** 2 for b in o[-900:]): o.append(a)
     x, y = x[o], y[o]; NI.kuuset(KR, r, np.column_stack([x, y, maa(x, y) - .2]), r.uniform(1.0, 1.7, len(x)) * np.where(y > 10, .80, 1.0), "Metsanreuna", mt, "neulaset"); print("kuusia", len(x), file=loki)

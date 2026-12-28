@@ -52,6 +52,8 @@ Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuunt
 - **Mikään ei mene toisen läpi.** `kohtaus2/tikku.py valit <otokset>` mittaa hänet puita, kiviä ja maata vasten joka toisesta ruudusta ilman Blenderiä. Ajetaan aina ennen renderöintiä. Sama mittaa kädet ja puukon tupen omaa kehoa vasten. Pienet kirjaimet = kohtaus 1.
 - **Jokaisella liikkeellä on tallenne:** luettelo `liikkeet_5_14.py` (kohtaukset 5–14, katsottu ja mitattu 28.12.). Uusi tallenne: `tikku.py koe 140_09@0.6:2.1`. Seisominen on aina `82_08`; `113_16` on olankohautus.
 - **Kädet suoraan tallenteesta tai pois kuvasta.** Eleitä ei keksitä: jos tallennetta ei ole, asia kerrotaan kasvoilla, rajauksella tai leikkauksella.
+- **Raakaversio ensin, ilman näytönohjainta:** `raaka.py arkki ulos.jpg D1,D2 4` piirtää otokset oikeassa maastossa, heinässä ja valossa, `raaka.py video ulos.mp4 D1,...` kokoaa ne musiikin päälle muutamassa minuutissa. Kuvakoot, paikat ja ajoitus päätetään siitä, ja vasta sitten renderöidään. Samat otostiedot menevät Blenderiin.
+- **Makaava, istuva ja kaatuva** saa pätkäänsä `maassa=True` (tai `(alku, loppu)`): koko keho lepää maan pinnalla rinteen suuntaisesti (`liikkeet.lepaa_maassa`), ei vain jalat.
 - **En jää hinkkaamaan.** Jos asia ei onnistu kahdella yrityksellä, vaihdan kuvakulmaa, leikkaan tai jätän pois. I osassa laiturin läpi mennyt jalka vei neljä tuntia.
 
 ## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)
@@ -66,6 +68,10 @@ Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, m
 | Metsän kuuset ja aluskasvit | `kohtaus2/metsa.py` | – |
 | Heinäniitty, talo, polku, puuska, jälki | `kohtaus2/niitty.py`, `leikki.py` | `metsa.py: heina` (niityn reuna otoksessa C) |
 | Järvi ja vesi | `kohtaus1/rantavesi.py: jarvivesi` = Blenderin Ocean-aallot ja oikea läpikuultava vesi (taitekerroin 1,333, humus tummentaa) | `rantavesi.vesi` (vanha), `metsa.py: jarvi`, `niitty.py: jarvi` (kaukana näkyvä pinta) |
+| Isän puukko, tuppi ja vyö | `kohtaus1/poika8.py: _puukko_vyolle` (`h.puukko` ja `h.hela` piilotetaan, kun tuppi on tyhjä) | – |
+| Hirvi | `koe/hirvi.py` (seisoo paikallaan, vain pää kääntyy); paikka `kohtaus2/otokset.py: HIRVI` | – |
+| Mäen laki ja järvimaa | `kohtaus2/maki.py` | – |
+| Heinärinne alas rantaan | muoto `kohtaus2/otokset.py: korkeus("rinne")`, kivi `KIVI`; Blender-näyttämö tekemättä | – |
 | Taivas ja kumpupilvet | `kohtaus1/maisema.py: pilvet` | – (niitty käyttää samoja) |
 | Pilven varjo | `kohtaus2/maalaus.py: pilvi` | `kohtaus1/maalaus.py` 51,1 (varjo rannalta) |
 | Aurinko | sama suunta ja lämpö: `maisema.valo`; lähikuvassa `aurinko_az` kääntää sen hänen taakseen samalta puolelta kuvaa | – |
@@ -92,6 +98,8 @@ JONOT=2 bash osa2/aja.sh "c d A B"              # täysi koko ja maalaus; muuttu
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py runs/osa2_kohtaus1/kohtaus1_v2.mp4
 ```
 `maisema.py` paikka (tyylikokeen ranta: honka, kanerva, järvi, harju, kumpupilvet; lisäksi niemi ja metsänreuna) · `rantavesi.py` hiekkapohja, kivet, vesi · `liikkeet.py` pojan liike tallenteesta rannalle · `kartta.py` reitit ylhäältä · `poika8.py` + `poika8_muoto.py` vartalo ja paita (laskokset muotoiltu, kangasta ei lasketa; paita housuissa) · `kuvaus.py` renderöijä · `kasvokirjasto.py`, `kasvosiirto.py`, `ilmeet.py` oikeiden lasten ilmeet pojan lihaksiksi · `otokset1.py` soitetut tapahtumat datasta · `maalaa_kuva.py` yksi ruutu tauluksi, `maalaus.py` otos (renkaat, roiskeet, tuuli, valo) · `kokoa.py` video, nimi ja kamera-ajo ison taulun yli. Kiveä ei näytetä kädessä.
+
+**Kohtaus 5, "Hirvi ja mäki" (1:54–2:57), `osa2/kohtaus5/`:** 22 otosta (D1–D21) neljässä tiedostossa: `a_metsa`, `b_nousu`, `c_laki`, `d_rinne`. Ne lisätään itsestään kohtauksen 2 luetteloon. Lisäkentät `hirvi`, `koivu`, `lako`, `ura`, `tuppi`, `irti` osaa vasta `raaka.py`; Blender-puoli tehdään, kun raakaversio on hyvä.
 
 **Kohtaus 2, "Kymmenen tikkua" (0:53,2–1:54,5), `osa2/kohtaus2/`:** hän leikkii kymmentä tikkua laudalla yksin niin kuin muita olisi, ja jää lopulta itse piiloon odottamaan, että joku etsisi. Kaikki ohjataan tiedostosta `otokset.py` (otokset L A B C P K T U O V). `liikkeet.py` liike tallenteista · `tikku.py` tikku-ukko ja mittaukset ilman Blenderiä · `metsa.py`, `niitty.py` paikat · `leikki.py` lauta, tikut, puuskat, jälki heinässä · `maalaus.py` maalari, linnut huudoilla ja pilven varjo mollissa.
 ```

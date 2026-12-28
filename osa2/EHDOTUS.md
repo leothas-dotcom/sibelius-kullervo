@@ -106,7 +106,7 @@ Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Kysymys ei ole pois
 
 *Hirvi ja Kalevala:* Kullervon runoissa ei ole hirveä (Hiiden hirvi on Lemminkäisen, runo 13). Yhteys on metsä: runossa 33 aikuinen Kullervo komentaa sudet ja karhut, ja runossa 34 hänen kotinsa on korvessa. Lapsena metsä on vielä häntä suurempi. Tämä on oma tulkintamme.
 
-**Joutsenet ovat vain alussa ja lopussa** (Niko 28.12.: keskellä ne olivat toistoa). Aamulla hän ojentaa kätensä, ja ne lähtevät. Yöllä poikanen jää, koska hän on hiljaa. Tuli uhkaa niitä, ja aamulla hän ei enää ojenna kättään. Mäellä ja rannalla niillä ei ollut tehtävää: siellä asiaa vie puukko.
+**Joutsenet ovat vain alussa ja lopussa** (Niko 28.12.: keskellä ne olivat toistoa). Alussa hän ojentaa kätensä, ja ne lähtevät. Yöllä poikanen jää, koska hän on hiljaa. Tuli uhkaa niitä, ja aamulla hän ei enää ojenna kättään. Mäellä ja rannalla niillä ei ollut tehtävää: siellä asiaa vie puukko.
 
 **Isän puukko (Nikon ehdotus).** Runo 33: "Yks' oli veitsi veikkoutta, / yksi rauta rakkautta, / isän saamoa eloa" = tämä veitsi oli ainoa veljeni, tämä rauta ainoa rakkauteni, isän hankkimaa. Kirby: "Nought to love except this iron". Crawford on väärässä: hän tekee siitä äidin suvun muiston. Runossa veitsi katkeaa, hän itkee ensimmäisen kerran, ja vasta sitten tulee viha.
 - *Muiden tulkintoja:* Lönnrot: ainoa omaisilta jäänyt muistokalu. Tolkien antaa veitselle nimen, ja poika piirtää sillä. Sinisalolla katkeaa isän leuku, ja samalla viedään kunnia hyvin tehdystä työstä. Gallen-Kallelan Koru-Kalevalassa on pelkkä haljennut leipä ja puukko, ei ihmistä. Vuoden 2026 elokuvassa katkeaminen tuntui arvostelijasta päälle liimatulta. Löytämissämme kuvissa näkyy viha, mutta ei koskaan itkua sitä ennen.

@@ -11,7 +11,7 @@ import math
 
 HILJAA = 0.0
 KORKEUS = math.radians(10)                                                               # auringon korkeus
-AURINKO = dict(metsa=(math.sin(math.radians(54)), math.cos(math.radians(54))), niitty=(0.0, 1.0), maki=(math.sin(math.radians(14)), math.cos(math.radians(14))))      # vaakasuunta aurinkoon päin kummassakin paikassa
+AURINKO = dict(metsa=(math.sin(math.radians(54)), math.cos(math.radians(54))), niitty=(0.0, 1.0), maki=(math.sin(math.radians(14)), math.cos(math.radians(14))), rinne=(math.sin(math.radians(14)), math.cos(math.radians(14))))      # vaakasuunta aurinkoon päin kummassakin paikassa
 JALKA = .002                                                                             # jalkapohjan korkeus maasta
 TALO = dict(y=50.0, harja=5.98, reuna=16.1)
 # mitatut hetket (osa2/musiikki/tapahtumat.json, askeleet.json, viisikot_berglund1970_osa2.json)
@@ -29,6 +29,11 @@ LAUTA = dict(x=.20, y=-8.00, pituus=1.15, leveys=.17, paksuus=.028, kivi=.17, su
 KELO = dict(x=-3.1, y=3.0, r=.24, korkeus=6.4, siemen=11)                                   # mäen mänty: sama ikihonka, matalampi ja tuulen taivuttama
 LASKUPUU = dict(x=2.55, y=-10.05, r=.31, korkeus=15.0)                                     # iso mänty metsän reunassa
 TIKKU = dict(pituus=.26, r=.011)
+KIVI = dict(x=-4.5, y=30.0, r=.55, h=.36)                                                  # heinärinteen kivi, jolle hän istuu kohtauksessa 6: h = istuimen korkeus
+MAEN_KIVET = tuple((x, y, r * 1.25, .6 * r) for x, y, r in ((-4.6, 2.2, .75), (-5.8, .4, .5), (4.9, 1.6, .55), (6.6, -1.2, .8), (-3.4, 5.6, .35), (3.2, 6.6, .42), (-6.5, -9.0, .7), (4.2, -13.0, .6), (-3.8, -18.5, .55)))      # samat kuin maki.laki
+HIRVI = dict(x=5.6, y=-17.2, suunta=-125, kaanto=-34.0)                                     # hirven paikka metsän reunassa: kylki poikaan päin, pää häntä kohti
+KOIVU = dict(x=4.1, y=-14.9)                                                               # nuori koivu, joka painuu sivuun juuri ennen kuin hirvi näkyy
+AUKOT = ((5.6, -17.2, 2.7), (4.6, -15.0, 1.9), (3.8, -13.2, 1.5))                          # tästä puuttuvat metsän reunan kuuset: aukko hirven ja männyn välissä
 TUULET = [                                                                               # kapea puuska juoksee heinässä kuin joku: lähtöhetki, reitti, vauhti m/s, puolileveys m; sammuu = kohta reitillä (0-1), jossa se kuolee
     dict(t=78.0, reitti=[(.4, -8.5), (-1.6, -4.6), (-3.9, -1.2), (-5.5, 6.0), (-4.0, 22.0)], v=5.2, lev=1.15), dict(t=81.0, reitti=[(-3.4, -2.6), (-.6, .2), (3.2, 2.2), (6.5, 8.0), (8.0, 24.0)], v=5.2, lev=1.15),
     dict(t=84.0, reitti=[(2.4, 1.2), (.2, 4.6), (-2.2, 8.4), (-3.0, 24.0)], v=5.2, lev=1.15), dict(t=86.9, reitti=[(-1.0, 6.4), (.6, 9.0), (3.0, 13.0)], v=4.0, lev=1.0, sammuu=.55),
@@ -115,6 +120,7 @@ def polku(maa, x, y):
     """Etäisyys polun keskiviivasta (m): polku mutkittelee vain muutaman kymmenen senttiä."""
     import numpy as np
     x, y = np.asarray(x, float), np.asarray(y, float)
+    if maa == "rinne": return np.full(np.broadcast(x, y).shape, 3.0)                       # ei polkua: pelkkää heinää
     if maa == "maki": return np.abs(x - .5 * np.sin(.16 * y) * np.clip(-y / 8, 0, 1))
     return np.abs(y - .10 * np.sin(.55 * x)) if maa == "metsa" else np.abs(x - .12 * np.sin(.31 * y) * np.clip(np.abs(y) / 4, 0, 1))
 
@@ -124,10 +130,23 @@ def korkeus(maa, x, y):
     import numpy as np
     x, y = np.asarray(x, float), np.asarray(y, float); d = np.clip((polku(maa, x, y) - .45) / 1.6, 0, 1); d = d * d * (3 - 2 * d); k = .5 * np.sin(1.1 * x + .7 * y) + .3 * np.sin(2.3 * y - .8 * x + 1.7) + .2 * np.sin(3.1 * x + 2.2 * y + .6)
     if maa == "maki":                                                                     # ylämäki etelästä (17 prosenttia), tasainen laki, pohjoisreunalla jyrkkä pudotus metsän ylle
-        p = lambda u: np.where(u > 0, u * u / (u + 3.0), 0); return -.17 * p(-y - 2.5) - .85 * p(y - 5.5) - .05 * p(np.abs(x) - 6) - .0 + (.16 * np.sin(.55 * x + .3 * y) * np.sin(.41 * y - .2 * x + 1) + .06 * np.sin(1.3 * x + 1.7 * y)) * np.clip(polku(maa, x, y) / 2.5, .12, 1)
+        p = lambda u: np.maximum(u, 0) ** 2 / (np.maximum(u, 0) + 3.0); return -.17 * p(-y - 2.5) - .85 * p(y - 5.5) - .05 * p(np.abs(x) - 6) - .0 + (.16 * np.sin(.55 * x + .3 * y) * np.sin(.41 * y - .2 * x + 1) + .06 * np.sin(1.3 * x + 1.7 * y)) * np.clip(polku(maa, x, y) / 2.5, .12, 1)
+    if maa == "rinne":                                                                    # pitkä heinärinne mäen laelta alas rantaan (+y): 17 prosenttia, y = 100 on järven ranta
+        p = lambda u: np.maximum(u, 0) ** 2 / (np.maximum(u, 0) + 4.0); return -.17 * (p(y) - p(y - 98)) + .10 * np.sin(.21 * x + .13 * y) * np.sin(.17 * y - .11 * x + 1) + .02 * k
     if maa == "metsa": u = np.clip((y - 6) / 8, 0, 1); w = np.clip((-x - 7) / 6, 0, 1); return .13 * d * (1 + k) * np.clip((9.5 - x) / 3, .15, 1) - .9 * u * u * (3 - 2 * u) - .9 * w * w * (3 - 2 * w)
     u = np.clip((y - 24) / 20, 0, 1); return .05 * d * k + 1.6 * u * u * (3 - 2 * u)
 
+
+
+def _lisaa():
+    """Muiden kohtausten otokset samaan luetteloon: osa2/kohtaus5/*.py (nimet D1, D2, ...). JARJESTYS5 on kohtauksen 5 järjestys."""
+    import importlib.util, pathlib
+    K5 = {}
+    for f in sorted((pathlib.Path(__file__).resolve().parents[1] / "kohtaus5").glob("[a-z]*.py")): s = importlib.util.spec_from_file_location("k5_" + f.stem, f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); K5.update(m.OTOKSET)
+    OTOKSET.update(K5); return sorted(K5, key=lambda n: K5[n]["t"][0])
+
+
+JARJESTYS5 = _lisaa()
 
 if __name__ == "__main__":
     for o in JARJESTYS: q = OTOKSET[o]; print(o, q.get("nakyy", q["t"][0]), "-", q["t"][1], q["maa"], "|", q["mita"][:110])
