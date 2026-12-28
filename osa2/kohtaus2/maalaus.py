@@ -99,7 +99,7 @@ def ruutu(o, D, i, raja):
         return im
     jk = np.load(D / "kohdat.npz")["jalka"]; j_ = jk[min(i, len(jk) - 1)].mean(0); vf = D / f"{i:05d}_valo.npz"; val = np.load(vf)["val"].astype(np.float32) if vf.exists() else None
     niityn = maailma(q["kamera"], z, *z.shape)[..., 0] > 8.6                             # metsäkuvissa niitty alkaa tästä
-    def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, q["kamera"], VA.aurinko(q.get("aurinko_suunta", OT.AURINKO[q["maa"]]), OT.KORKEUS), q["maa"], val, AURINKO_TEHO[q["maa"]], z, (j_[0], j_[1]), float(np.interp(t, (53, 60, 68), (.25, .45, 1.0))) if q["maa"] == "metsa" else 0.0, pilvi(t, maailma(q["kamera"], z, *E.shape)) if q["maa"] == "niitty" else None, t, float(j_[2]) - .04)
+    def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, q["kamera"], VA.aurinko(q.get("aurinko_suunta", OT.AURINKO[q["maa"]]), OT.KORKEUS), q["maa"], val, AURINKO_TEHO[q["maa"]], z, (j_[0], j_[1]), float(np.interp(t, (53, 60, 68), (.55, .60, 1.0))) if q["maa"] == "metsa" else 0.0, pilvi(t, maailma(q["kamera"], z, *E.shape)) if q["maa"] == "niitty" else None, t, float(j_[2]) - .04)
     return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, [((5, 13), "niitty", None if q["maa"] == "niitty" else niityn), ((5, 13), "lehdet", np.zeros(z.shape, bool) if q["maa"] == "niitty" else ~niityn), ((6,), "runko", None), ((7,), "havu", None), ((4,), "vesi", None), ((0,), "taivas", None)], 19 / np.maximum(z, .5))
 
 

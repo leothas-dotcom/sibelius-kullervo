@@ -26,23 +26,25 @@ Kullervo on kahdeksan. On kesäpäivä, eikä ulkona ole ketään, kenen kanssa 
 
 **0:49** Pilvi tulee auringon eteen, ja musiikkiin tulee outo, synkkä sointu. Hän kahlaa rantaan ja lähtee polkua pitkin metsään.
 
-## 2. Missä kaikki on? (0:53–1:16)
+## 2. Piilosilla yksin (0:53–1:16)
 
-**0:53** Basso näppäilee tasaisesti, ja viulut kiertävät samaa muutamaa säveltä. Hän kävelee kuusien alla, askel joka näppäyksellä. Metsässä on hämärää.
+Joutsenet lähtivät. Hän menee metsään ja alkaa leikkiä piilosta, vaikka ketään muita ei ole. Metsässä hän on etsijä, eikä kukaan ole piilossa. Kohtauksessa 4 hän on itse piilossa, eikä kukaan etsi.
 
-**0:57** Hän pysähtyy. Yksi viulu soi todella korkealla, ja hän huutaa: missä kaikki on? Kun viulut syöksyvät alas, hänen takanaan pääskyt lähtevät puista ja syöksyvät järvelle.
+**0:53** Basso näppäilee tasaisesti. Hän seisoo ison kuusen edessä kasvot runkoa vasten ja laskee, yksi luku joka näppäyksellä. Näemme hänet takaa.
 
-**0:59** Kukaan ei vastaa. Hän kävelee eteenpäin ja kuuntelee.
+**0:57** Yksi viulu soi todella korkealla. Hän kääntyy ja huutaa metsään: täältä tullaan! Kun viulut syöksyvät alas, pääskyt lähtevät puista ja lentävät järvelle.
 
-**1:03** Toinen huuto, kovempi ja pitempi. Lisää pääskyjä lähtee.
+**0:59** Hän lähtee etsimään ja kuuntelee. Kukaan ei liiku eikä naura missään.
 
-**1:05** Yhden ison puun kohdalla hän hidastaa ja katsoo sen taakse. Siellä ei ole ketään.
+**1:03** Toinen huuto, kovempi: missä te olette? Lisää pääskyjä lähtee.
 
-**1:09** Viulu soi korkealla kolmannen kerran, heikosti. Hän ei enää huuda. Yksi pääsky lähtee, ja hän katsoo sen perään.
+**1:05** Yhden ison puun takana on hyvä piilopaikka. Hän hiipii sen luo ja katsoo taakse. Siellä ei ole ketään.
 
-**1:10** Musiikki jää heilumaan kahden sävelen väliin. Puiden välistä näkyy aurinkoinen niitty, ja siellä heinä liikkuu, aivan kuin joku juoksisi siinä.
+**1:09** Viulu soi kolmannen kerran, heikosti. Hän ei enää huuda. Yksi pääsky lähtee, ja hän katsoo sen perään.
 
-**1:11** Kolme tönäisyä orkesterissa, jokainen kovempi. Hän ryntää perään.
+**1:10** Puiden välistä näkyy niitty, ja siellä heinä liikkuu. Joku on siellä piilossa!
+
+**1:11** Kolme tönäisyä orkesterissa, jokainen kovempi. Hän ryntää sinne.
 
 **1:15** Viulut kiipeävät yksin ylös, ja hän juoksee ulos niitylle.
 
@@ -74,7 +76,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **1:51** Basso jää yksin. Tikut ovat heinässä, ja puun takana näkyy vähän valkoista paitaa. Hän ei tule pois. Jos hän tulee, peli on ohi.
 
-## 5. Mäelle (1:54–2:57), luonnos 28.12.
+## 5. Mäelle (1:54–2:57)
 
 **1:54** Matala, tumma sävelmä. Hän on yhä puun takana, ja vähän valkoista paitaa näkyy. Kaksi terävää näppäystä: metsässä raksahtaa. Hän kääntää päänsä sinne.
 

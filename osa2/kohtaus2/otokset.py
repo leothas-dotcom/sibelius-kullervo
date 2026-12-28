@@ -44,7 +44,10 @@ OTOKSET = {
                      dict(tallenne="16_33", suorista=.04, ajat=[(55.03, 1.03), (55.43, 1.71), (56.0, 2.3)], alku=55.08, li=.08, suunta=36), dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 55.8), alku=56.0, li=.3, suunta=36, polvet=True)],
               ankkuri=(53.32, "R", (.68, -7.98)), alusta=[(53.2, 53.80, "R", .064, -17)], katso=[(54.6, (2.80, -10.40, .72), .85, 1.0)],
               reitti=[(53.2, (0.25, -7.74)), (53.7, (0.92, -7.98)), (54.1, (1.31, -8.22)), (54.55, (1.57, -8.67)), (55.0, (1.91, -9.10)), (55.5, (2.10, -9.37)), (57.3, (2.14, -9.38))], kamera=_LEIKKI, koko=(1344, 896), ajo=[(53.2, .50, .50, .92), (57.3, .56, .50, .84)]),
-    "A": dict(t=(53.2, 59.3), maa="metsa", mita="järven varjosta varjoisaan metsään: kävelee kohti kameraa, askel joka näppäyksellä; 57,3 pysähtyy valoläikkään ja huutaa: missä kaikki on? Hänen takanaan pääskyt lähtevät puista ja syöksyvät järvelle; kukaan ei vastaa",
+    "N": dict(t=(53.2, 57.25), maa="metsa", mita="sivulta: hän seisoo ison kuusen edessä kasvot käsissä ja laskee, niin kuin piilosen etsijä (takaa kuvattuna asennon voisi ymmärtää väärin); puiden välissä järvi",
+              liike=[dict(tallenne="79_72", ajat=("seisoo", .55, 1.75, 53.2), suunta=180, polvet=True, paikka=(-2.75, .41))], katso=[(53.2, None, 0)], hengitys=[(53.2, 1.0, 1.2)],
+              reitti=[(53.2, -2.75), (57.25, -2.75)], kamera=((.95, -.75, 1.12), (-2.70, .66, .92), 47), koko=(1248, 832), ajo=[(53.2, .50, .50, .98), (57.25, .49, .47, .84)]),
+    "A": dict(t=(53.2, 59.3), nakyy=57.25, ruudut=[(96, 148, 2)], maa="metsa", mita="hän on kääntynyt puulta metsään päin (57,25 leikkaus) ja huutaa valoläikässä: täältä tullaan! Hänen takanaan pääskyt lähtevät puista ja syöksyvät järvelle; kukaan ei vastaa",
               kadet=.86, liike=[dict(tallenne="kavely", mista="142_08", ajat=[52.81, 53.24, 53.66, 54.08, 54.55, 55.03, 55.48, 55.92, 56.43, 56.93], suunta=90, pituus=.78, jakso=5, paikka=(-6.95, 0)), dict(tallenne="82_08", ajat=("seisoo", 3.4, 7.9, 57.2), alku=57.3, li=.4, suunta=92, polvet=True, rauha=.15)],
               katso=[(53.2, (3.0, -.2, 1.1), .5), (57.0, (1.4, .5, 5.0), 1.0, .5), (58.7, (3.0, 1.6, 1.6), .8, .9)], hengitys=[(53.2, 1.0, 1.2), (56.8, 2.2, 1.7), (58.6, 1.2, 1.2)],
               reitti=[(53.2, -6.9), (59.3, -2.0)], kamera=((2.3, -1.15, 1.20), (-6.0, .55, 1.02), 34), ilme=[(53.2, "tyyni", 0.0), (57.35, "toivo_ilahtuu", .75), (58.75, "kuuntelee", 2.6)], koko=(1248, 832), ajo=[(53.2, .50, .50, .98), (59.3, .50, .49, .84)]),
@@ -92,7 +95,7 @@ OTOKSET = {
               jatkaa="W",
               reitti=[(111.3, (3.13, -10.61)), (114.5, (3.19, -10.56))], kamera=((-1.55, -5.75, .62), (1.9, -10.0, .80), 36), koko=(1248, 832), ajo=[(111.3, .50, .50, .98), (114.5, .51, .49, .88)]),
 }
-JARJESTYS = "ABCPKTUOWV"                                                              # L (sama tikkupeli jo alussa) jäi pois 28.12.: Niko, tikut vain kerran ja varjosta varjoon. Tieto säilyy, koska leikki.py laskee siitä, mihin tikut ovat aiemmin pudonneet
+JARJESTYS = "NABCPKTUOWV"                                                              # L (sama tikkupeli jo alussa) jäi pois 28.12.: Niko, tikut vain kerran ja varjosta varjoon. Tieto säilyy, koska leikki.py laskee siitä, mihin tikut ovat aiemmin pudonneet
 VALOTUS = dict(L=-.45, K=-.40, U=-.45, V=-.35)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, ja maalari nostaa maiseman takaisin
 # haarapääskyt, samat kuin kohtauksen 1 alussa: otos -> [(siemen, [(hetki, x, y, etäisyys kamerasta m)])], x ja y taulun osina. Huuto: syttyy (lehahdus latvasta), soi (liito ylhäällä), syöksyy (alas veden yli)
 def _parvi(huuto, n, latva, kaarto, pohja, siemen):

@@ -43,12 +43,13 @@ Aloitettu 25.12.2026. **Vaihe 27.12.2026: tyylikoe 0:50–1:01 on tehty (`koe/`)
 Muualla koneella II osalla ei ole tiedostoja. Uudet ruudut: `build/osa2/ruudut/`, poistetaan, kun video on koottu.
 
 ## Näin teen kohtauksen
-1. Kuuntelen kohdan ja luen oppaasta, mitä siinä soi.
-2. Kirjoitan käsikseen, mitä poika tekee ja mitä siitä seuraa. Luen sen läpi: näkeekö joka lauseesta kuvan, ja seuraako kohta edellisestä.
-3. Katson, mitä on jo valmiina (luettelo alla), ja teen vain puuttuvan. Puuttuvaan etsin ensin valmiin kirjaston tai Blenderin oman työkalun.
-4. **Valosuunnitelma joka otokselle ennen renderöintiä:** missä aurinko on (kuvassa mieluiten hänen takanaan sivulla), mihin varjo lankeaa, mistä valo kimpoaa kasvoihin, mikä on kuvan tummin ja vaalein kohta. Säännöt: `tutkimus/suomalaisuus_valo_teemat.md` luku 3.
-5. Teen koko kohtauksesta karkean version äänen kanssa ja korjaan sen kerran. Katson leikkaukset ohjaajana: samassa paikassa, samassa säässä, sama suunta.
-6. Maalaan, mittaan ja näytän Nikolle. Hänen huomionsa muuttavat ensin käsistä, sitten kuvia.
+Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuuntelu → käsis → kuvat. Nämä ovat tapoja, eivät portteja: mikään ei pysäytä työtä, mutta näitä mietitään oikeasti.
+- **Ennen kuin teen kuvaa, sanon yhdellä tavallisella lauseella, mitä hän tekee ja miksi.** Jos lausetta ei löydy käsiksestä, kirjoitan sen sinne ensin. Jos lause ei aukea ihmiselle, joka ei tiedä tarinasta mitään, idea on huono.
+- **Jokainen kuva on taulu:** yksi aihe ja yksi tunne. Pelkkä kävely ei ole aihe.
+- **Valo päätetään kuvan mukana:** missä aurinko on, mihin varjo lankeaa, mistä valo kimpoaa kasvoihin (`tutkimus/suomalaisuus_valo_teemat.md` luku 3).
+- **Käytän sitä, mitä on jo tehty** (luettelo alla), sitten valmista kirjastoa, ja omaa koodia vasta viimeisenä.
+- **Katson valmista kuvaa niin kuin vieras:** mitä siinä on ja miltä se tuntuu? Jos jokin näyttää oudolta (sieni, joka on käpy), se lähtee pois.
+- **En jää hinkkaamaan.** Jos asia ei onnistu kahdella yrityksellä, vaihdan kuvakulmaa, leikkaan tai jätän pois. I osassa laiturin läpi mennyt jalka vei neljä tuntia.
 
 ## Yhteiset assetit (globaalit: katso tästä ENNEN kuin teet mitään uutta)
 Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, mitä ei ole missään muualla. Kaikki muu tulee tästä. Uusi asia lisätään luetteloon samalla hetkellä.
