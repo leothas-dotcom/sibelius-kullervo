@@ -136,7 +136,12 @@ def sylissa(e):
     ete = (P["lowerleg01.R"] - P["upperleg01.R"])[0] * [1, 0, 1]
     ete /= np.linalg.norm(ete)
     siv = np.cross(y, ete)                                                               # hänen vasemmalleen
-    e.kasi("R", P["lowerleg01.R"] * .62 + P["upperleg01.R"] * .38 + y * .135 - siv * .02, 1.0, kyynar=-siv * .8 - y * .5 - ete * .3, kammen=(ete + siv * .25, -y))
+    r, po = P["upperleg01.R"], P["lowerleg01.R"]                                          # sama ote kuin pysäkin penkillä (pysakki.istuu): kämmen lepää reiden pintaa pitkin. Vaakasuora käsi leijui polven yllä (28.12.2026)
+    u = (po - r).mean(0)
+    u /= np.linalg.norm(u)
+    nv = y - u * (y @ u) + siv * .12
+    nv /= np.linalg.norm(nv)
+    e.ote("R", "kammen", r + (po - r) * .74 + nv * .129 - siv * .004, nv, sormet=u + siv * .16, nojaa=True, kourat=.16, kyynar=-siv * .32 - y * .92 - ete * .25)
     f = e.G["wrist.L"][0] @ (e.luut["finger3-1.L"]["paa"] - e.luut["wrist.L"]["paa"]) * [1, 0, 1]
     e.kasi("L", P["wrist.L"] + y * .030, 1.0, kammen=(f, -y))
 

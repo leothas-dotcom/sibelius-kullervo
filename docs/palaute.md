@@ -56,6 +56,11 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | 5 | – | lähikuvat | itse löydetty: päälaen suortuvat risteilivät kuin tikut (vain 4K) | tehty: suortuvaksi vain hius, joka kulkee naapuriensa suuntaan |
 | 6 | 12:12 | k02 | itse löydetty: huudossa ihoa pilkisti kauluksen reunan yli, ja lentävä tukka näytti 4K:ssa huovalta | tehty: `kaula_kauluksen_alle`, ja tukka suortuvina ilman liike-epäterävyyttä kahdeksalla näytteellä |
 | 7 | 0:34, 0:53 | a02c, a03, a05, a06 (ja a07, a08) | itse löydetty 4K-kuvasta: ajaessa renkaat olivat hetkittäin 5 mm irti tiestä, ja lähikuvassa varjon ja renkaan väliin jäi rako | tehty: tien pienet kuopat tasoitettu renkaiden kohdalta (`ranta.korkeus`), rengas painuu 3 mm lumeen joka ruudulla; `mittaa.py` vertaa rakoa nyt kameran etäisyyteen |
+| 8 | 2:22, 2:42 | m08, m09c (ja m09b) | itse löydetty: hän seisoo tai kävelee umpihangessa, eikä takana ole jälkiä | tehty: alussa toinen jalka on kesken askelen ilmassa, ja siitä laskettu jälki jäi hangen yläpuolelle (`hanki.polku_takana` laskee nyt siitä, mihin jalka astuu); aukiolla hänen ja lauman jäljet puoliksi lumen peitossa |
+| 9 | 8:45, 9:03 | p03, p04b | itse löydetty: bussissa käsi leijuu 3–5 cm polven yllä | tehty: sama ote kuin pysäkin penkillä (`liike.ote` "kammen"), väli mitattu housujen pintaan |
+| 10 | 5:36 | y11b (ja 4:34 y05) | itse löydetty: pysäkin takana lumikasa näyttää valkoiselta putkelta | tehty: `pysakki.kinos`, korkein lasia vasten ja laskee loivasti maahan |
+
+**Kaikki 123 otosta käyty läpi esine kerrallaan (28.12. klo 4):** mihin mikin koskee, pysyisikö se pystyssä, mistä se on tullut. Löydöt ovat riveillä 7–10; muissa ei huomautettavaa.
 
 **Opit:** hänen jalkansa ja kätensä mitattiin joka ruudulta, mutta esineitä ei kukaan ollut mitannut: mittari kertoo vain sen, mitä siltä kysytään · katsoin näytekuvan isona ja huomasin hiukset, en pyörää: kuva katsotaan esine kerrallaan, ei yleissilmäyksellä.
 

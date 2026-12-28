@@ -568,7 +568,7 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, takana=True, poyhy=1.0,
     e = HK.kahlaa(o, h, maa, askeleet, suunta, paikka, syv=syv, **k)
     _tukka(o, h)
     if takana:
-        o.hanki.jalki(HK.polku_takana(e, suunta, syv))
+        o.hanki.jalki(HK.polku_takana(e, suunta, syv, maa=maa))
     o.hanki.lisaa(HK.kengat(h, e, len(o.t)))
     if poyhy:
         HK.poyhy(o, e, askeleet, maa, poyhy)
@@ -947,6 +947,10 @@ def m08(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo(o, h, maa, math.pi - .5, (0, 0), rauha=.6)
     e.katso(e.P()["head"] + np.array([1.2, 1.4, -5.0]), .7)
+    o.hanki.jalki(HK.jono([(-6, 0), (-.30, 0)], maa, .17, .155, .075, .55, .13))                 # hänen omat jälkensä vasemmalta (sama tulosuunta kuin m06) ja lauman jäljet, puista pudonneen lumen puoliksi peittäminä
+    x = np.linspace(-9, 9, 40)
+    for j, y0 in enumerate((1.7, 2.3, 2.9, 3.6, 4.4)):
+        o.hanki.jalki(HK.laukkajono(np.column_stack([x, y0 + .25 * np.sin(x * .35 + j)]), maa, .10, 30 + j))
     DE.nayttele(o, h, e, .2, kangas=False)
     HU.Huuru(o, h, voima=1.3)
     valaise(o, h, 300, 30)

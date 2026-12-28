@@ -165,6 +165,26 @@ def lumipatja(nimi, x0, x1, y0, y1, z, paks, mat, tark=.02, yli=.03, kinos=.35, 
     return Q.verkko(nimi, V, np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4), mat, silea=True)
 
 
+def kinos(nimi, x0, x1, y0, lev, kork, pohja, mat, tark=.03, siemen=0):
+    """Kinos seinän vieressä: korkein seinää vasten, laskee loivasti maahan, reuna ja päät epäsäännölliset. pohja(x, y) = maan pinta. (Tasapaksu patja näytti pysäkin takana lumiputkelta, 28.12.2026.)"""
+    import ranta as RA
+    u = lambda q: (lambda k: k * k * (3 - 2 * k))(np.clip(q, 0, 1))
+    xs, ys = np.arange(x0 - .3, x1 + .3 + tark, tark), np.arange(y0, y0 + lev * 1.45 + tark, tark)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    ko = lambda k, n=2, j=0: RA.kohina(xs + 3.7 * siemen, 0 * xs + j, k, n, 7)
+    paa = u((xs - x0 + .3) / (.55 + .2 * ko(.5, 1, 4))) * u((x1 + .3 - xs) / (.75 + .2 * ko(.5, 1, 9)))
+    w = lev * (.92 + .30 * ko(.95) + .10 * ko(.22, 2, 3)) * (.35 + .65 * paa)
+    q = np.clip((Y - y0) / w[:, None], 0, 1)
+    h = (kork * (.90 + .28 * ko(1.2, 2, 6)) * paa)[:, None] * (1 - q) ** 1.5 * (1 + .55 * q)
+    h = h + np.minimum(h, .02) * (.5 * RA.kohina(X + siemen, Y, .17, 2, 5) + .25 * RA.kohina(X, Y + siemen, .06, 1, 2))
+    gx, gy = np.linspace(xs[0], xs[-1], 15), np.linspace(ys[0], ys[-1], 5)                             # maan pinta harvasta ruudukosta: tasainen piennar
+    Z = np.array([[pohja(a_, b_) for b_ in gy] for a_ in gx])
+    Z = np.array([np.interp(xs, gx, Z[:, j]) for j in range(5)]).T
+    Z = np.array([np.interp(ys, gy, r) for r in Z])
+    a = np.arange(X.size).reshape(X.shape)
+    return Q.verkko(nimi, np.stack([X, Y, Z - .02 + h], -1).reshape(-1, 3), np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4), mat, silea=True)
+
+
 class Lumisade(ME.Kiteet):
     """Rauhallinen lumisade: hiutale näkyy vain, kun lamppu, ajovalo tai otsalamppu osuu siihen (oma = aavistus kajoa pimeässä)."""
     def __init__(self, o, keski, ala, n=5000, koko=.0034, putoa=.75, tuuli=(-.18, .08), oma=.010, siemen=5):
@@ -471,7 +491,7 @@ class Pysakki:
         for n_, x, s_ in (("vasen", X[0], 5), ("oikea", X[-1], 6)):
             self.lasit[n_] = Huurrelasi(o, (x, (yt + ye) / 2, lz), (yt - ye - a - .012, lk), math.pi / 2, huurre=huurre, sulat=sulat.get(n_, ()), siemen=s_, nimi=f"lasi_{n_}", isa=self.isa)
         # lunta lasien alareunalla ulkopuolella ja laatalla
-        osat += [lumipatja("alalumi", -L / 2 + .02, L / 2 - .02, yt + .035, yt + .42, self.maa_z(0, yt + .2) - .03, .30 - self.maa_z(0, yt + .2), lu, kinos=-.35, siemen=2)]
+        osat += [kinos("alalumi", -L / 2 + .02, L / 2 - .02, yt + .030, .78, .40, self.maa_z, lu, siemen=2)]
         osat += [lumipatja("laatan_lumi", -L / 2 - .2, L / 2 + .2, -S / 2 - .20, -S / 2 + .42, z0 - .006, .016, lu, yli=.0, kinos=.6, siemen=3)]
         # penkki: rimat, sivulle jätetty paikka roskikselle
         self.istuin_z = z0 + .46
