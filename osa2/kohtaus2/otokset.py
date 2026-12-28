@@ -11,7 +11,7 @@ import math
 
 HILJAA = 0.0
 KORKEUS = math.radians(10)                                                               # auringon korkeus
-AURINKO = dict(metsa=(math.sin(math.radians(54)), math.cos(math.radians(54))), niitty=(0.0, 1.0))      # vaakasuunta aurinkoon päin kummassakin paikassa
+AURINKO = dict(metsa=(math.sin(math.radians(54)), math.cos(math.radians(54))), niitty=(0.0, 1.0), maki=(math.sin(math.radians(14)), math.cos(math.radians(14))))      # vaakasuunta aurinkoon päin kummassakin paikassa
 JALKA = .002                                                                             # jalkapohjan korkeus maasta
 TALO = dict(y=50.0, harja=5.98, reuna=16.1)
 # mitatut hetket (osa2/musiikki/tapahtumat.json, askeleet.json, viisikot_berglund1970_osa2.json)
@@ -26,6 +26,7 @@ PUOLISAVEL = 113.8                                                              
 POTKUT = [53.2, 100.0]
 # leikkipaikka niityn mitoissa
 LAUTA = dict(x=.20, y=-8.00, pituus=1.15, leveys=.17, paksuus=.028, kivi=.17, suunta=0.0)      # keskikohta kiven päällä; tikut -x-päässä, joka on alhaalla, ylhäällä oleva +x-pää potkaistaan
+KELO = dict(x=-3.1, y=3.0, r=.24, korkeus=6.4, siemen=11)                                   # mäen mänty: sama ikihonka, matalampi ja tuulen taivuttama
 LASKUPUU = dict(x=2.55, y=-10.05, r=.31, korkeus=15.0)                                     # iso mänty metsän reunassa
 TIKKU = dict(pituus=.26, r=.011)
 TUULET = [                                                                               # kapea puuska juoksee heinässä kuin joku: lähtöhetki, reitti, vauhti m/s, puolileveys m; sammuu = kohta reitillä (0-1), jossa se kuolee
@@ -95,6 +96,7 @@ OTOKSET = {
               jatkaa="W",
               reitti=[(111.3, (3.13, -10.61)), (114.5, (3.19, -10.56))], kamera=((-1.55, -5.75, .62), (1.9, -10.0, .80), 36), koko=(1248, 832), ajo=[(111.3, .50, .50, .98), (114.5, .51, .49, .88)]),
 }
+OTOKSET["X"] = dict(t=(152.6, 154.0), maa="maki", mita="koekuva: näkymä laelta", liike=[dict(tallenne="113_16", ajat=("seisoo", 2.3, 5.6, 152.6), suunta=180, polvet=True, paikka=(.4, 1.2))], katso=[(152.6, None, 0)], hengitys=[(152.6, 1.0, 1.2)], reitti=[(152.6, (.4, 1.2)), (154.0, (.4, 1.2))], kamera=((.9, -5.2, 1.75), (.2, 10.0, .15), 27), koko=(1536, 1024), ajo=[(152.6, .5, .5, 1.0), (154.0, .5, .5, 1.0)])
 JARJESTYS = "NABCPKTUOWV"                                                              # L (sama tikkupeli jo alussa) jäi pois 28.12.: Niko, tikut vain kerran ja varjosta varjoon. Tieto säilyy, koska leikki.py laskee siitä, mihin tikut ovat aiemmin pudonneet
 VALOTUS = dict(L=-.45, K=-.40, U=-.45, V=-.35)                                               # aurinko paistaa suoraan hänen kasvoilleen: kuva otetaan tummempana, ja maalari nostaa maiseman takaisin
 # haarapääskyt, samat kuin kohtauksen 1 alussa: otos -> [(siemen, [(hetki, x, y, etäisyys kamerasta m)])], x ja y taulun osina. Huuto: syttyy (lehahdus latvasta), soi (liito ylhäällä), syöksyy (alas veden yli)
@@ -112,13 +114,17 @@ LINNUT = {"A": _parvi(0, 3, (.50, .30, 10.5), (.425, .17, 7.6), (.31, .60, 5.2),
 def polku(maa, x, y):
     """Etäisyys polun keskiviivasta (m): polku mutkittelee vain muutaman kymmenen senttiä."""
     import numpy as np
-    x, y = np.asarray(x, float), np.asarray(y, float); return np.abs(y - .10 * np.sin(.55 * x)) if maa == "metsa" else np.abs(x - .12 * np.sin(.31 * y) * np.clip(np.abs(y) / 4, 0, 1))
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    if maa == "maki": return np.abs(x - .5 * np.sin(.16 * y) * np.clip(-y / 8, 0, 1))
+    return np.abs(y - .10 * np.sin(.55 * x)) if maa == "metsa" else np.abs(x - .12 * np.sin(.31 * y) * np.clip(np.abs(y) / 4, 0, 1))
 
 
 def korkeus(maa, x, y):
     """Maan pinta (m) ilman Blenderiä: sama funktio jaloille, maaverkolle, puille ja heinälle. Polku on tasainen, sivuilla matalia kumpuja; talo on matalalla kumpareella."""
     import numpy as np
     x, y = np.asarray(x, float), np.asarray(y, float); d = np.clip((polku(maa, x, y) - .45) / 1.6, 0, 1); d = d * d * (3 - 2 * d); k = .5 * np.sin(1.1 * x + .7 * y) + .3 * np.sin(2.3 * y - .8 * x + 1.7) + .2 * np.sin(3.1 * x + 2.2 * y + .6)
+    if maa == "maki":                                                                     # ylämäki etelästä (17 prosenttia), tasainen laki, pohjoisreunalla jyrkkä pudotus metsän ylle
+        p = lambda u: np.where(u > 0, u * u / (u + 3.0), 0); return -.17 * p(-y - 2.5) - .85 * p(y - 5.5) - .05 * p(np.abs(x) - 6) - .0 + (.16 * np.sin(.55 * x + .3 * y) * np.sin(.41 * y - .2 * x + 1) + .06 * np.sin(1.3 * x + 1.7 * y)) * np.clip(polku(maa, x, y) / 2.5, .12, 1)
     if maa == "metsa": u = np.clip((y - 6) / 8, 0, 1); w = np.clip((-x - 7) / 6, 0, 1); return .13 * d * (1 + k) * np.clip((9.5 - x) / 3, .15, 1) - .9 * u * u * (3 - 2 * u) - .9 * w * w * (3 - 2 * w)
     u = np.clip((y - 24) / 20, 0, 1); return .05 * d * k + 1.6 * u * u * (3 - 2 * u)
 

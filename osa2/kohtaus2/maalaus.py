@@ -22,7 +22,7 @@ def _lataa(nimi, polku): s = importlib.util.spec_from_file_location(nimi, J / po
 
 
 OT = _lataa("k2_otokset", "osa2/kohtaus2/otokset.py"); M1 = _lataa("k1_maalaus", "osa2/kohtaus1/maalaus.py")
-AURINKO_TEHO = dict(metsa=3.6 / math.pi, niitty=7.4 / math.pi)                                                             # maisema.AURINGON_TEHO kohtisuoralla pinnalla "val"-kerroksessa
+AURINKO_TEHO = dict(metsa=3.6 / math.pi, niitty=7.4 / math.pi, maki=7.4 / math.pi)                                                             # maisema.AURINGON_TEHO kohtisuoralla pinnalla "val"-kerroksessa
 LOITSU = [(53.4, .75), (59.3, .90), (65.0, 1.0)]                                          # junnaava sävelmä palaa kovempana: viiva vahvistuu joka kerralla
 
 
@@ -100,7 +100,7 @@ def ruutu(o, D, i, raja):
     jk = np.load(D / "kohdat.npz")["jalka"]; j_ = jk[min(i, len(jk) - 1)].mean(0); vf = D / f"{i:05d}_valo.npz"; val = np.load(vf)["val"].astype(np.float32) if vf.exists() else None
     niityn = maailma(q["kamera"], z, *z.shape)[..., 0] > 8.6                             # metsäkuvissa niitty alkaa tästä
     def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, q["kamera"], VA.aurinko(q.get("aurinko_suunta", OT.AURINKO[q["maa"]]), OT.KORKEUS), q["maa"], val, AURINKO_TEHO[q["maa"]], z, (j_[0], j_[1]), float(np.interp(t, (53, 60, 68), (.55, .60, 1.0))) if q["maa"] == "metsa" else 0.0, pilvi(t, maailma(q["kamera"], z, *E.shape)) if q["maa"] == "niitty" else None, t, float(j_[2]) - .04)
-    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, [((5, 13), "niitty", None if q["maa"] == "niitty" else niityn), ((5, 13), "lehdet", np.zeros(z.shape, bool) if q["maa"] == "niitty" else ~niityn), ((6,), "runko", None), ((7,), "havu", None), ((4,), "vesi", None), ((0,), "taivas", None)], 19 / np.maximum(z, .5))
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, ([((5,), "kivi", None), ((13,), "niitty", None), ((3,), "havu", None)] if q["maa"] == "maki" else [((5, 13), "niitty", None if q["maa"] == "niitty" else niityn), ((5, 13), "lehdet", np.zeros(z.shape, bool) if q["maa"] == "niitty" else ~niityn)]) + [ ((6,), "runko", None), ((7,), "havu", None), ((4,), "vesi", None), ((0,), "taivas", None)], 19 / np.maximum(z, .5))
 
 
 def tee(a):

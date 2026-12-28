@@ -14,7 +14,7 @@ AINE = {0: ((1.02, 1.0, .97), (1, 1, 1), 1.10), 2: ((1.05, 1.0, .94), (.93, .95,
         5: ((1.06, 1.02, .97), (.74, .78, .98), 1.0), 6: ((1.08, .98, .86), (.74, .68, .82), 1.06), 7: ((1.07, 1.04, .86), (.64, .82, .86), 1.18), 8: ((1.08, 1.0, .92), (1.06, .96, .90), 1.0), 9: ((1.06, 1.0, .90), (.82, .86, 1.0), 1.0),
         10: ((1.10, 1.0, .88), (.66, .70, .92), 1.35), 11: ((1.20, 1.12, .90), (.90, .82, .70), .84), 12: ((1.05, 1.0, .91), (.90, .93, 1.0), 1.0), 13: ((1.04, 1.01, .98), (.66, .80, .82), .90), 14: ((1.08, 1.0, .90), (.78, .76, .84), 1.15)}
 # paikka: (musta taso, joka vedetään alas; varjon syvyys; heinä = onko maa (5) heinää)
-PAIKKA = dict(ranta=(.085, .95, False), metsa=(.020, .98, False), niitty=(.030, .93, True))
+PAIKKA = dict(ranta=(.085, .95, False), metsa=(.020, .98, False), niitty=(.030, .93, True), maki=(.030, .95, False))
 _t = {n: np.array([AINE.get(e, ((1, 1, 1), (1, 1, 1), 1.2))[k] for e in range(20)], np.float32) for k, n in enumerate(("valo", "varjo", "sat"))}
 _t["varjo"] = _t["varjo"] + (1 - _t["varjo"]) * .30                                      # kesällä koko taivas valaisee varjon (Niko 28.12.2026: jyrkät varjot eivät näyttäneet kesältä)
 
@@ -69,5 +69,5 @@ def valaise(P, C, E, nor, kam, s, paikka, val=None, teho=1.0, z=None, jalat=None
     tv = (e == 0)[..., None] * S_(D[..., 2], .02, .42)[..., None] * (1 - .55 * bl[..., None] ** 2); P = P * (1 + tv * (np.array([.84, .95, 1.03], np.float32) - 1))
     if pilvi is not None: reuna, kuulto = reuna * (1 - pilvi), kuulto * (1 - pilvi)
     P = P + reuna[..., None] * np.array([.42, .33, .17], np.float32) + kuulto[..., None] * P * np.array([.30, .26, .10], np.float32); L = (P @ g)[..., None]; P = L + (P - L) * _t["sat"][e][..., None]; kir = np.maximum(P.max(-1, keepdims=True), 1e-3); P = np.where(kir > .86, P * (.86 + .12 * np.tanh((kir - .86) / .12)) / kir, P)
-    kehra = (e == 0)[..., None] * S_(C.min(-1), .93, .985)[..., None]; P = P * (1 - kehra) + kehra * np.array([1.0, .985, .92], np.float32)      # auringon kehrä pysyy kuvan kirkkaimpana
+    kehra = (np.isin(e, (0, 2)) & (C[..., 0] > .985))[..., None] * S_(C.min(-1), .86, .90)[..., None]; P = P * (1 - kehra) + kehra * np.array([1.0, .985, .92], np.float32)      # auringon kehrä pysyy kuvan kirkkaimpana
     return np.clip(P, 0, 1).astype(np.float32)
