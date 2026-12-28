@@ -50,12 +50,13 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 ## Katselun 9 asiat (28.12. klo 14.1x)
 | # | Aika | Kohta | Asia | Tila |
 |---|---|---|---|---|
-| 1 | koko elokuva | kaikki, joissa hän näkyy | tukka kuin *Kullervon kirouksessa*: ei yli kammattu, vaan vähän mihin suuntaan sattuu; mieluummin valmis miehen pitkän tukan malli | tekeillä: oikea tukka sovitettu, vertailukuva lähetetty klo 14.30, renderöidään yön yli |
-| 2 | 7:15–7:21 | y19, y19b | käsien nosto auringossa näyttää haukotukselta: kädet sivuille ylös ja vähän eteen, kämmenet kohti taivasta; tavallinen käsien nosto, ei joogaliike | tehty, testikuva lähetetty klo 15.40: `harju.tervehdys`, käsivarret tallenteesta 144_32 |
+| 1 | koko elokuva | kaikki, joissa hän näkyy | tukka kuin *Kullervon kirouksessa*: ei yli kammattu, vaan vähän mihin suuntaan sattuu; mieluummin valmis miehen pitkän tukan malli | oikea tukka sovitettu, vertailukuva lähetetty klo 14.30; koko elokuva renderöidään sillä yön yli (versio 6) |
+| 2 | 7:15–7:21 | y19, y19b | käsien nosto auringossa näyttää haukotukselta: kädet sivuille ylös ja vähän eteen, kämmenet kohti taivasta; tavallinen käsien nosto, ei joogaliike | tehty: asento hyväksytty testikuvasta ("just tuollaista asentoa mä toivon"), liikkuva pätkä lähetetty klo 16.06: `harju.tervehdys`, käsivarret tallenteesta 144_32 |
 | 3 | 7:15, 7:20 | y19, y20 | hän nousee kahdesti seisomaan | tehty: lätäkkökuvassa hän jo seisoo ja laskee kätensä, liike jatkuu yli leikkauksen |
 | 4 | 7:16–7:21 | y19–y20 | kädet eivät saa jäädä ilmaan; ele sopii musiikkiin, sitten leikataan | tehty: auki soinnun soidessa, laskeutuvat sen hiipuessa, leikkaus ensimmäiseen näppäykseen (`tervehdyksen_ajat`) |
 | 5 | 3:16 | m14 | itse löydetty: lumiverho katosi yhdessä ruudussa, kun kamera peruutti sen läpi | tehty: verho ohenee vähitellen (`tuisku.Lumiverho`, `metsa.pyry`) |
 | 6 | 7:18 | y19b | itse löydetty: kauluksen reunasta pilkisti ihoa takakenossa | tehty: `hahmo.kaula_kauluksen_alle` |
+| 7 | 7:16–8:05 | y19, y19b, y20, y22, v01, v01b | itse löydetty: hengityshuurun harva reuna jätti kirkkaalle taivaalle tummia pisteitä (vain 4K) | tehty: aamuauringossa huuru vain lisää valoa eikä peitä mitään (`huuru.Huuru(aurinko=)`) |
 
 **Opit:** kehoon ja vaatteisiin haettiin valmis malli heti, mutta tukkaa laskettiin itse kolmesti. Valmis oikea malli etsitään aina ensin, myös hiuksille · tallenteen nimi kertoo, miltä se näyttää: "Stretch and yawn" on haukotus, vaikka kädet nousevat · ele ja leikkaus suunnitellaan yhdessä musiikin kaaren kanssa: lähtö, auki, lasku, ja vasta sitten leikkaus.
 
