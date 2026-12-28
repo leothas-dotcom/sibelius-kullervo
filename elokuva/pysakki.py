@@ -893,7 +893,7 @@ class Otsalamppu:
         Z = lambda q, r: (.10 - r * np.cos(q)) * .12
         if nauha:
             R = iho + .0035 + .0045 * (1 - np.exp(-(a / .7) ** 2))                                       # otsalla ihoa vasten, muualla ohut hiuskerros alla
-            R = R - (R - iho + .004) * M.pehmea(np.abs(a), 1.0, 1.7)                                     # korvien takana nauha jää kokonaan tukan alle: päälaella se näytti mustalta raolta
+            R = R - (R - iho + .005) * M.pehmea(np.abs(a), .62, 1.15)                                    # ohimolta taakse nauha on kokonaan tukan alla: hiusten välistä pilkistävä pätkä näytti mustalta raolta
             self._paina_hiukset(h, kes, a, iho, R, Z)
         P = []
         for dr, dz in ((0, -.0095), (.0020, -.0095), (.0020, .0095), (0, .0095)):

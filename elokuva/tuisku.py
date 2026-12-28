@@ -105,7 +105,7 @@ class Lumiverho:
         if mies is not None and "root" in mies.P:
             r_ = np.asarray(mies.P["root"][min(i, len(mies.P["root"]) - 1)], float)
             ed = float((r_ - c) @ e)
-            al = np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]) * np.where(self.d < ed + .4, .30, 1.0), 4)
+            al = np.repeat(np.interp(np.log(self.d), np.log([3, 6, 50]), [.34, .52, .80]) * (.30 + .70 * S_(self.d - ed, -.2, 1.0)), 4)
             self.ob.data.attributes["al"].data.foreach_set("value", al.astype(np.float32))
             self.ob.data.update()
         nn = self.m.node_tree.nodes

@@ -99,7 +99,7 @@ def _kehita(x, f, vuoro=threading.Lock()):
         return (y.permute(1, 2, 0) * 255 + .5).to(torch.uint8).cpu().numpy()[..., ::-1]
 
 
-@lru_cache(64)
+@lru_cache(64 if W <= 1920 else 24)
 def lue(f):
     x = cv2.imread(str(f))
     if KEHITA:
@@ -155,14 +155,19 @@ if __name__ == "__main__":
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{max(0, t0)}", "-t", f"{kesto}", "-i", str(LV.aani()), "-map", "0:v", "-map", "1:a",
                           "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", os.environ.get("CRF", "20"), "-preset", os.environ.get("ESIASETUS", "veryfast"), "-pix_fmt", "yuv420p",
                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", os.environ.get("AANI", "256k"), "-af", (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + f"afade=t=out:st={kesto - .35:.3f}:d=0.35", "-t", f"{kesto}", "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
-    with ThreadPoolExecutor(8) as ex:                                        # luetaan etukäteen, mutta enintään 48 ruutua muistissa
+    def putkeen(x):                                                              # megatavu kerrallaan: 22 Mt:n kirjoitus putkeen kaatui, kun keskusmuisti oli vähissä (28.12.2026)
+        b = memoryview(np.ascontiguousarray(x)).cast("B")
+        for k in range(0, len(b), 1 << 20):
+            p.stdin.write(b[k:k + (1 << 20)])
+    eteen = 48 if W <= 1920 else 20
+    with ThreadPoolExecutor(8) as ex:                                        # luetaan etukäteen, mutta enintään 48 ruutua muistissa (4K: 20)
         jono = []
         for q in ty:
             jono.append(ex.submit(kuva, q))
-            if len(jono) >= 48:
-                p.stdin.write(jono.pop(0).result().tobytes())
+            if len(jono) >= eteen:
+                putkeen(jono.pop(0).result())
         for x in jono:
-            p.stdin.write(x.result().tobytes())
+            putkeen(x.result())
     p.stdin.close()
     if p.wait():
         sys.exit("ffmpeg kaatui")

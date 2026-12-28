@@ -1,5 +1,6 @@
-"""Kultaiset hiukset: suortuvat lepoasennossa. Lasketaan kerran projektin Pythonilla -> build/elokuva/keho/hius.npz."""
+"""Kullervon tukka: suortuvat lepoasennossa. Lasketaan kerran projektin Pythonilla -> build/elokuva/keho/hius_<muoto>.npz. Aikuisen tukka on oikea, aitohiuksista mitattu malli (tee_oikea), jonka lähdetiedosto on kansiossa models/ct2hair/."""
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 import keho as K
 
@@ -268,11 +269,130 @@ def tee_pitka(n=30000, m=14, siemen=4, ng=520, ylaraja=1.503):
     print("pitkä tukka", S.shape, "pituus", np.percentile(ark[:, -1], [5, 50, 95]).round(3), "alin", np.percentile(S[..., 1].min(1), [1, 50]).round(3))
 
 
+def lue_ct(tiedosto, m=32):
+    """CT2Hair-suortuvat (Shen ym. 2023): n, sitten joka hiukselle pisteiden määrä ja 7 lukua pisteelle (x, y, z millimetreinä, x ylös). Palauttaa tasavälisinä (n, m, 3)."""
+    a = np.fromfile(tiedosto, np.int32)
+    x, i, S, s = a.view(np.float32), 1, [], np.linspace(0, 1, m)
+    for _ in range(int(a[0])):
+        k = int(a[i])
+        q = x[i + 1:i + 1 + 7 * k].reshape(k, 7)[:, :3].astype(float)
+        i += 1 + 7 * k
+        if k >= 5 and np.isfinite(q).all():
+            d = np.r_[0, np.linalg.norm(np.diff(q, axis=0), axis=1).cumsum()]
+            if d[-1] > 5:
+                S.append(np.stack([np.interp(s * d[-1], d, q[:, c]) for c in range(3)], 1))
+    return np.array(S)
+
+
+def _asento(R0, A):
+    """Vieraan tukan juuret R0 (mm, x ylös) meidän päänahkaan A (m): lähimmät pisteet molempiin suuntiin, 24 alkusuuntaa. Palauttaa muunnoksen (3x3, siirto)."""
+    r = np.random.default_rng(0)
+    P, Q = R0[r.choice(len(R0), 6000, replace=False)] / 1000, A[r.choice(len(A), 6000, replace=False)]
+    tq, par, u = cKDTree(Q), None, np.array([1.0, 0, 0])
+    for th in np.radians(np.arange(0, 360, 15)):
+        f = np.array([0, np.cos(th), np.sin(th)])
+        T = np.stack([np.cross(u, f), u, f])
+        b = Q.mean(0) - (P @ T.T).mean(0)
+        for _ in range(60):
+            Y = P @ T.T + b
+            (d1, i1), (d2, i2) = tq.query(Y), cKDTree(Y).query(Q)
+            a, q, w = np.concatenate([P, P[i2]]), np.concatenate([Q[i1], Q]), np.concatenate([1 / (d1 + .004), 1 / (d2 + .004)])[:, None]
+            w /= w.sum()
+            ca, cq = (a * w).sum(0), (q * w).sum(0)
+            U, S, Vt = np.linalg.svd(((a - ca) * w).T @ (q - cq))
+            D = np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))])
+            ko = float(np.clip(np.trace(np.diag(S) @ D) / ((a - ca) ** 2 * w).sum(), .82, 1.18))
+            T = ko * Vt.T @ D @ U.T
+            b = cq - T @ ca
+        Y = P @ T.T + b
+        e = (tq.query(Y)[0] ** 2).mean() ** .5 + (cKDTree(Y).query(Q)[0] ** 2).mean() ** .5
+        if par is None or e < par[0]:
+            par = (e, T, b)
+    return par[1:]
+
+
+def _tasavalein(S, m):
+    d = np.concatenate([np.zeros((len(S), 1)), np.linalg.norm(np.diff(S, axis=1), axis=2).cumsum(1)], 1)
+    L, out, r = d[:, -1], np.empty((len(S), m, 3)), np.arange(len(S))
+    for j in range(m):
+        t = L * j / (m - 1)
+        h = np.clip((d < t[:, None]).sum(1), 1, S.shape[1] - 1)
+        a, b = d[r, h - 1], d[r, h]
+        u = np.clip((t - a) / np.maximum(b - a, 1e-9), 0, 1)[:, None]
+        out[:, j] = S[r, h - 1] * (1 - u) + S[r, h] * u
+    return out, L
+
+
+def tee_oikea(lahde="models/ct2hair/Blowout.bin", suora=.55, sekaisin=.018, taakse=-4.0, m=18, siemen=4, ala=1.462):
+    """Oikea tukka hius hiukselta (Niko 28.12.2026: "ei comb overia (...) joku valmis miehen pitkän tukan malli, joka sopii Gallen-Kallelan tyyliin").
+    Lähde: CT2Hair, aitohiustukka "Blowout" tietokonetomografiasta (Shen ym. 2023, Meta, CC BY-NC 4.0, github.com/facebookresearch/CT2Hair). Malli muodolle: Kullervon kirous (1899): jakaus keskellä, otsa auki, isot loivat suortuvat, latvat ulospäin, vähän sekaisin.
+    Juuret ovat samat kuin tee_pitka-tukassa. suora = kiharan loivennus, sekaisin = tupsujen poikkeama (m), taakse = kallistus asteina."""
+    r, tied = np.random.default_rng(siemen), K.KEHO / "hius_aikuinen.npz"
+    vanha = np.load(tied)
+    juuri, kulma = vanha["S"][:, 0].astype(float), vanha["kulma"]
+    n = len(juuri)
+    k, v, luut, tri, fn, nr, w, _ = _pohja("aikuinen")
+    vh, nh = v[:K.VARTALO_N], nr[:K.VARTALO_N]
+    puu, pk = cKDTree(vh), vh[(vh[:, 1] > 1.6) & (np.abs(vh[:, 0]) < .1)]
+    C = np.array([0, vh[:, 1].max() - .105, (pk[:, 2].min() + pk[:, 2].max()) / 2 - .012])
+    pe = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    Q = lue_ct(lahde)
+    T, b = _asento(Q[:, 0], juuri)
+    a_ = np.radians(taakse)
+    Q = ((Q / 1000) @ T.T + b - C) @ np.array([[1, 0, 0], [0, np.cos(a_), np.sin(a_)], [0, -np.sin(a_), np.cos(a_)]]).T + C
+    Q = Q[np.linalg.norm(np.diff(Q, axis=1), axis=2).sum(1) > .05]                             # lyhyet alushiukset pois
+    d, i = cKDTree(Q[:, 0]).query(juuri, k=5)
+    p = 1 / (d + .002)
+    q = Q[i[np.arange(n), ((p / p.sum(1, keepdims=True)).cumsum(1) > r.random((n, 1))).argmax(1)]]
+    S = q + (juuri - q[:, 0])[:, None]
+    s, loiva = np.linspace(0, 1, S.shape[1]), S.copy()
+    for _ in range(60):
+        loiva[:, 1:-1] = .5 * loiva[:, 1:-1] + .25 * (loiva[:, :-2] + loiva[:, 2:])
+    S = S * (1 - suora) + loiva * suora
+    # kasvot auki: hiukset siirtyvät silmien ja poskien edestä sivuun ja ohimolta silmän taakse, joten ilme näkyy myös sivulta. Muutama ohut suortuva saa jäädä
+    puoli = np.where(S[:, 8:24, 0].mean(1) > 0, 1.0, -1.0)
+    h = (np.floor(q[:, 20] / .022).astype(np.int64) * [73856093, 19349663, 83492791]).sum(1) & 0xFFFFFFFF
+    vapaa = (((h ^ (h >> 13)) * 0x45D9F3B) & 0xFFFF) / 0xFFFF < .035
+    x, y, z = S[..., 0], S[..., 1], S[..., 2]
+    lev = np.interp(y, [1.48, 1.53, 1.58, 1.625, 1.655, 1.69, 1.72], [.050, .060, .066, .064, .052, .026, 0.0]) * np.where(vapaa, .62, 1.0)[:, None]
+    dx = np.maximum(lev - x * puoli[:, None], 0) * pe(z, C[2] + .030, C[2] + .062)
+    S[..., 0] += gaussian_filter1d(dx, 2.2, axis=1, mode="nearest") * pe(s, 0, .16) * puoli[:, None]
+    zr = np.interp(y, [1.48, 1.53, 1.56, 1.59, 1.62, 1.64, 1.66, 1.68, 1.70], [.088, .090, .094, .098, .103, .110, .128, .150, .30]) + (np.where(puoli < 0, .010, 0) + np.where(vapaa, .022, 0) + r.normal(0, .004, n))[:, None]
+    S[..., 2] -= gaussian_filter1d(np.maximum(S[..., 2] - zr, 0), 2.0, axis=1, mode="nearest") * pe(s, 0, .14)
+    # sekaisin: tupsut kääntyvät hieman eri suuntiin, vierekkäiset hiukset yhdessä
+    fa, ks, mi = r.uniform(0, 6.283, (3, 3)), np.array([[95, 40, 20], [-30, 80, 60], [50, -55, 85.0]]), S[:, 14].copy()
+    for c in range(3):
+        S[..., c] += sekaisin * np.sin(mi @ ks[c] + fa[c, 0])[:, None] * pe(s, .15, 1.0) * [1.0, .5, .8][c]
+    # ei pään, korvien eikä kaulan sisään: koko loppuhius siirtyy mukana, joten suortuva ei taitu
+    kerros = r.random(n) * .7 + .3 * pe(juuri[:, 1], C[1] - .02, C[1] + .09)
+    for _ in range(3):
+        siir = np.zeros((n, 3))
+        for j in range(1, S.shape[1]):
+            S[:, j] += siir
+            dd, ii = puu.query(S[:, j])
+            var = (.0015 + .0085 * kerros) * min(1, j / 5) + pe(-S[:, j, 1], -1.535, -1.505) * .013
+            t = np.where(dd < .05, np.clip(var - ((S[:, j] - vh[ii]) * nh[ii]).sum(1), 0, .03), 0)[:, None] * nh[ii]
+            S[:, j] += t
+            siir = siir * .80 + t * .80
+    yli = S[..., 1] < (ala + r.normal(0, .010, n))[:, None]                                    # latvat eivät mene olkapäiden alle
+    loppu = np.maximum(np.where(yli.any(1), yli.argmax(1), S.shape[1]), 6)
+    for j in np.unique(loppu[loppu < S.shape[1]]):
+        S[loppu == j] = _tasavalein(S[loppu == j][:, :j], S.shape[1])[0]
+    S, L = _tasavalein(S, m)
+    vap = np.clip((np.linspace(0, 1, m) * L[:, None] - .045) / .20, 0, 1)
+    pi = np.concatenate([S[:, int(m * .35)], S[:, int(m * .7)], S[:, -1] * .7], 1)
+    tu = cKDTree(pi[r.choice(n, 620, replace=False)]).query(pi)[1]                             # tupsut: sävy ja valoon kääntyminen
+    sav = np.clip((.70 * r.random(620)[tu] + .30 * r.random(n)) * (.55 + .45 * kerros), 0, 1)
+    np.savez(tied, S=S.astype(np.float32), sav=sav.astype(np.float32), vap=vap.astype(np.float32), kal=r.normal(0, 1, (620, 3))[tu].astype(np.float32), kulma=kulma)
+    print("oikea tukka", S.shape, "pituus", np.percentile(L, [5, 50, 95]).round(3), "alin", np.percentile(S[..., 1].min(1), [1, 50]).round(3))
+
+
 if __name__ == "__main__":
     import sys
     m_ = sys.argv[1:] or ["aikuinen", "lapsi"]
     if "aikuinen" in m_:
         tee("aikuinen", n=2000, m=11)                 # kulmakarvat
-        tee_pitka()
+        tee_pitka()                                    # juuret
+        tee_oikea()
     if "lapsi" in m_:
         tee("lapsi", n=15000, siemen=6)

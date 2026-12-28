@@ -202,7 +202,7 @@ def pyora_maassa(o, p, ruudut):
                     z = q.z - 7e-4
             maa = getattr(getattr(o, "hanki", None), "maa", None)
             if not valit and maa is not None:                                                  # lumi rakentuu vasta kuvassa: silloin verrataan maan korkeusfunktioon
-                valit.append(float(c[2]) - float(np.asarray(maa(float(c[0]), float(c[1])), float).ravel()[0]))
+                valit += [float(c[2]) - float(q) for q in np.asarray(maa(np.array([float(c[0])]), np.array([float(c[1])])), float).ravel()[:1]]
             kp = np.asarray(o.kP[i], float) if getattr(o, "kP", None) is not None else c + 9.0
             ulos.append((osa, i, min(valit) if valit else None, float(np.linalg.norm(kp - np.asarray(c, float)))))            # viimeisenä etäisyys kameraan: lähikuvassa näkyy jo 5 mm
     for q in piilossa:

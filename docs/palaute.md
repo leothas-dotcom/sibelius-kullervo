@@ -2,7 +2,7 @@
 
 Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -23,7 +23,8 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kävely: marssi, hiihto, hiippailu | 1 3 4 5 | tallenne. Lumessa `metsa.kahlaa` (m03, m04, m12), tiellä `harju.tiella` (y15), pihalla `kotipiha.kavelee`. Ei `Askellus`-kävelyä |
 | Kääntyminen, töpöttely | 4 5 | tallenne `askel.Kaanto`; pieni käännös: katse ja pää, jalat paikallaan. Tai leikkaus, jolloin hän on jo kääntynyt |
 | Käsien asennot | 1 2 3 4 5 | kädet roikkuvat rentoina, ellei niillä ole tehtävää. Tehtävään rigin `ote`: `rystyt`, `syrja`, `kammen`. Malli valokuvasta, toinen käsi ei koskaan samassa tahdissa |
-| Käsien nosto ilmaan | 5 | tallenne sellaisenaan: `tallennehaku.py nosto`, valinta tikku-ukosta, sitten `harju.tallenteesta` (ylävartalo tallenteesta, jalat kohtauksesta). Jos hyvää tallennetta ei löydy, käsiä ei nosteta |
+| Leikkaus kesken eleen | 9 | sama ele jatkuu leikkauksen yli samalla kellolla (`tervehdyksen_ajat`): mitään ei tehdä kahdesti. Jokaisesta leikkausparista kysytään, missä asennossa edellinen kuva loppui |
+| Käsien nosto ilmaan | 5 9 | tallenne sellaisenaan: `tallennehaku.py nosto`, valinta tikku-ukosta, sitten `harju.tallenteesta` (ylävartalo tallenteesta, jalat kohtauksesta). Jos hyvää tallennetta ei löydy, käsiä ei nosteta |
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
 | Avain ja muut esineet kädessä | 2 4 5 | esine on kädessä jo kuvan alkaessa, hän vain katsoo sitä |
 | Isän varjo | 2 3 4 5 6 | **varjoa ei muotoilla, se lasketaan niin kuin se syntyy** (`kesa.IsanVarjo`): lamppu kaukana suoraan hänen takanaan, hän kävelee tallenteen mukaan ovea kohti. Silloin varjo tulee oviaukosta ensin isona ja pehmeänä, nousee ja terävöityy joka askeleella, ja kädet ovat kyljillä itsestään. Viisto valo jättää käden roikkumaan ("slerssi"), litistetty hahmo liukuu ("Slenderman"). Koko tulo piirretään ensin 0,1 s välein ilman Blenderiä. Varjo ei kurota, ei veny eikä kosketa |
@@ -41,9 +42,22 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Pysäkin kyltti ja muut oikeat esineet | 2 4 5 | oikea kuva viereen ennen mallintamista |
 | Puut | 1 4 5 | samat puut kuin kehutuissa kuvissa (lumiset kuuset, harju); jos ei ole, puu jätetään kuvasta |
 | Villapaita | 1 2 3 4 5 | nykyinen neule poimuineen ja väljyyksineen, ei muutoksia. Sileä versio oli "muovipussi" |
+| Tukka | 1 4 5 9 | **oikea tukka, ei laskettu:** aitohiuksista mitattu malli (CT2Hair), joka on sovitettu hänen päähänsä Kullervon kirouksen mukaan (`hius.py`). Jakaus keskellä, otsa auki, suortuvat eri suuntiin, silmät näkyvät myös sivulta. Ei yli kammattua |
 | Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 9 asiat (28.12. klo 14.1x)
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | koko elokuva | kaikki, joissa hän näkyy | tukka kuin *Kullervon kirouksessa*: ei yli kammattu, vaan vähän mihin suuntaan sattuu; mieluummin valmis miehen pitkän tukan malli | tekeillä: oikea tukka sovitettu, vertailukuva lähetetty klo 14.30, renderöidään yön yli |
+| 2 | 7:15–7:21 | y19, y19b | käsien nosto auringossa näyttää haukotukselta: kädet sivuille ylös ja vähän eteen, kämmenet kohti taivasta; tavallinen käsien nosto, ei joogaliike | tehty, testikuva lähetetty klo 15.40: `harju.tervehdys`, käsivarret tallenteesta 144_32 |
+| 3 | 7:15, 7:20 | y19, y20 | hän nousee kahdesti seisomaan | tehty: lätäkkökuvassa hän jo seisoo ja laskee kätensä, liike jatkuu yli leikkauksen |
+| 4 | 7:16–7:21 | y19–y20 | kädet eivät saa jäädä ilmaan; ele sopii musiikkiin, sitten leikataan | tehty: auki soinnun soidessa, laskeutuvat sen hiipuessa, leikkaus ensimmäiseen näppäykseen (`tervehdyksen_ajat`) |
+| 5 | 3:16 | m14 | itse löydetty: lumiverho katosi yhdessä ruudussa, kun kamera peruutti sen läpi | tehty: verho ohenee vähitellen (`tuisku.Lumiverho`, `metsa.pyry`) |
+| 6 | 7:18 | y19b | itse löydetty: kauluksen reunasta pilkisti ihoa takakenossa | tehty: `hahmo.kaula_kauluksen_alle` |
+
+**Opit:** kehoon ja vaatteisiin haettiin valmis malli heti, mutta tukkaa laskettiin itse kolmesti. Valmis oikea malli etsitään aina ensin, myös hiuksille · tallenteen nimi kertoo, miltä se näyttää: "Stretch and yawn" on haukotus, vaikka kädet nousevat · ele ja leikkaus suunnitellaan yhdessä musiikin kaaren kanssa: lähtö, auki, lasku, ja vasta sitten leikkaus.
 
 ## Katselun 8 asiat (28.12. klo 0.1x–0.3x, 4K-näytekuvat)
 | # | Aika | Kohta | Asia | Tila |

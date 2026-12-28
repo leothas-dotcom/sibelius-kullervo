@@ -6,7 +6,8 @@ import paikat as Q
 from solmut import uusi
 
 
-def _aine(vari, valo):
+def _aine(vari, valo, aurinko=0.0):
+    """aurinko > 0: huuru kirkasta taivasta vasten. Se vain lisää valoa, joten pinta ei arvota sädettä: 2 näytteellä harva reuna jätti taivaalle tummia pisteitä (4K, 28.12.2026)."""
     m, s, ul = uusi("Huuru")
     p = s.n("ShaderNodeTexCoord", ulos="Object")
     oi = s.n("ShaderNodeObjectInfo")
@@ -14,6 +15,9 @@ def _aine(vari, valo):
     k = s.kohina(s.v("ADD", s.v("SCALE", p, sk=1.0), s.v("SCALE", (17.0, 31.0, 7.0), sk=oi.outputs["Random"])), 1.5, 5, .62)
     f = s.m("MULTIPLY", s.m("SUBTRACT", 1, s.ala(s.m("ADD", r, s.m("MULTIPLY", s.m("SUBTRACT", k, .5), 1.5)), .05, .95)), s.m("SUBTRACT", 1, s.ala(r, .70, 1.0)))
     f = s.m("MULTIPLY", f, oi.outputs["Alpha"])
+    if aurinko:
+        s.t.links.new(s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeBsdfTransparent"), 1: s.n("ShaderNodeEmission", {"Color": (1.0, .90, .76), "Strength": s.m("MULTIPLY", f, aurinko)})}).outputs[0], ul.inputs[0])
+        return m
     e = s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeEmission", {"Color": vari, "Strength": valo}), 1: s.n("ShaderNodeBsdfTranslucent", {"Color": (.55, .58, .62)})})
     mx = s.n("ShaderNodeMixShader", {0: f, 1: s.n("ShaderNodeBsdfTransparent"), 2: e})
     s.t.links.new(mx.outputs[0], ul.inputs[0])
@@ -21,7 +25,7 @@ def _aine(vari, valo):
 
 
 class Huuru:
-    def __init__(self, o, h, vali=2.7, voima=1.0, vari=(.50, .56, .70), valo=.17, tuuli=(.05, .04, .02), siemen=2, kesto=2.0, kerralla=7):
+    def __init__(self, o, h, vali=2.7, voima=1.0, vari=(.50, .56, .70), valo=.17, tuuli=(.05, .04, .02), siemen=2, kesto=2.0, kerralla=7, aurinko=0.0):
         from hahmo import Ihminen
         r = np.random.default_rng(siemen)
         n = len(o.t)
@@ -31,7 +35,7 @@ class Huuru:
         su = su + ete * .035
         dt = 1 / o.fps if hasattr(o, "fps") else 1 / 24
         nop = np.gradient(su, dt, axis=0) if n > 2 else np.zeros_like(su)
-        m, self.obs = _aine(vari, valo), []
+        m, self.obs = _aine(vari, valo, aurinko), []
         vau = float(np.linalg.norm(nop, axis=1).mean())                              # liikkeessä pilvet niin tiheään, että ne sulavat yhdeksi vanaksi
         askel = .13 if vau < 1 else min(.13, .11 / vau)
         if vau >= 1:

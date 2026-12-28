@@ -177,7 +177,7 @@ def m_iho(tie, muoto, kam=None):
         v = s.vari(s.m("MULTIPLY", pu, .70), v, s.v("MULTIPLY", v, (1.0, .60, .53)))
         v = s.vari(s.m("MULTIPLY", poi, .62), v, s.v("MULTIPLY", v, (.80, .46, .38)))
         ker = s.m("SUBTRACT", s.m("MULTIPLY", s.m("MULTIPLY", kv.outputs[2], kw), .16), poi)
-    v = s.vari(s.m("MULTIPLY", s.attr("paanahka", "Fac"), .88), v, (.150, .080, .024))
+    v = s.vari(s.m("MULTIPLY", s.attr("paanahka", "Fac"), .88), v, (.245, .170, .095))
     pm = s.m("MULTIPLY", s.ala(s.m("ADD", s.kohina(p, 9, 7, .65), s.m("MULTIPLY", s.kohina(p, 60, 4), .3)), .50, .78), po)
     v = s.vari(s.m("MULTIPLY", pm, .8), v, (.33, .32, .31))
     huo = s.m("ADD", s.kohina(p, 900, 2, .6), s.m("MULTIPLY", s.kohina(p, 260, 3, .6), .6))
@@ -1701,3 +1701,39 @@ class Ihminen:
                     ed = tav
                     R[i] = self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo
                 talteen(f"hius{t}_{k}", R)
+
+
+def kaula_kauluksen_alle(h, syv=.007):
+    """Otoksiin, joissa pää on takakenossa (k02 huuto, y19b kädet aurinkoa kohti): kaulan etuosa pullistui kauluksen reunan yli pieneksi ihonväriseksi läpäksi (erottuu 4K:ssa). Kauluksen kohdalla kaulan ihoa vedetään sisäänpäin; reunan yläpuolella mikään ei muutu."""
+    pe = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    ob, j = h.ob, h.luut
+    ne = next(q for q in h.vaatteet if q.name.endswith("neule"))
+
+    def lue(kohde):
+        co = np.empty(len(kohde) * 3, np.float32)
+        kohde.foreach_get("co", co)
+        return co.reshape(-1, 3)
+    al, yl = (C @ np.asarray(j[l]["paa"], float) for l in ("neck01", "head"))
+    ak = (yl - al) / np.linalg.norm(yl - al)
+    et = C @ np.array([0, 0, 1.0])
+    et = et - ak * (et @ ak)
+    et /= np.linalg.norm(et)
+    si = np.cross(ak, et)
+
+    def osat(P):
+        t = (P - al) @ ak
+        r = P - al - t[:, None] * ak
+        return t, r, np.linalg.norm(r, axis=1), (np.arctan2(r @ si, r @ et) / (2 * np.pi) * 32).astype(int) % 32
+    tn, _, dn, kn = osat(lue(ne.data.vertices))
+    lahi = (dn < .10) & (tn > -.08) & (tn < .16)
+    reuna = np.array([tn[lahi & (kn == q)].max() if (lahi & (kn == q)).any() else np.nan for q in range(32)])
+    reuna = np.where(np.isnan(reuna), np.nanmedian(reuna), reuna)
+    V = lue(ob.data.vertices)
+    tv, rv, dv, kv = osat(V)
+    w = pe(reuna[kv] + .008 - tv, 0, .014) * pe(tv - reuna[kv] + .10, 0, .03) * (dv < .105)
+    siirto = (-rv / np.maximum(dv, 1e-6)[:, None] * (syv * w)[:, None]).astype(np.float32)
+    ob.data.vertices.foreach_set("co", (V + siirto).ravel())
+    if ob.data.shape_keys:                                                                # ilmeet ovat muotoavaimia: sama siirto kaikkiin
+        for a in ob.data.shape_keys.key_blocks:
+            a.data.foreach_set("co", (lue(a.data) + siirto).ravel())
+    M.VIESTIT.append(f"kaula kauluksen alla: {int((w > .5).sum())} kärkeä, reuna {reuna.min() * 100:.1f}..{reuna.max() * 100:.1f} cm kaulan juuresta")

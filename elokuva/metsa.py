@@ -1398,7 +1398,7 @@ def pyry(o, maa, kam, tuuli, verho=1.0, n=60000, valo=.30, peite=lambda t: 1.0, 
                 a = L.ob.data.attributes["al"].data
                 q = np.empty(len(a), np.float32)
                 a.foreach_get("value", q)
-                a.foreach_set("value", q * np.repeat(np.where(L.d < ed + .4, edessa, 1.0), 4).astype(np.float32))
+                a.foreach_set("value", q * np.repeat(edessa + (1 - edessa) * S_(L.d - ed, -.2, 1.0), 4).astype(np.float32))
                 L.ob.data.update()
             o.joka(ohenna)
         if ylhaalla < 1:
