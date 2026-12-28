@@ -460,14 +460,17 @@ class Tahtikaaret:
         u = np.linspace(0, 1, m_)                                                          # 0 = tähti nyt, 1 = 1,6 rad sitten
         f = ph[:, None] - suunta * 1.6 * u[None]
         w = leveys * np.clip(r.lognormal(-.35, .6, n), .5, 2.4)
-        if napatahti:
-            th[0], w[0] = .0045, leveys * 5.0
         V = np.stack([np.stack([np.sin(th + q * w)[:, None] * np.cos(f), np.sin(th + q * w)[:, None] * np.sin(f), np.broadcast_to(np.cos(th + q * w)[:, None], f.shape)], -1) for q in (-1, 1)], 2) * R
         i = (np.arange(n)[:, None] * m_ + np.arange(m_ - 1)).ravel() * 2
         ki = np.clip(r.lognormal(-.6, .8, n), .15, 3.0)
-        if napatahti:
-            ki[0] = 11.0
-        kirkas = np.repeat(ki, m_ * 2)
+        kirkas, ika = np.repeat(ki, m_ * 2), np.tile(np.repeat(u, 2), n)
+        V, F = V.reshape(-1, 3), np.stack([i, i + 1, i + 3, i + 2], -1)
+        if napatahti:                                                                      # Pohjantähti on pyöreä kiekko: navan vieressä kaari on niin lyhyt, että siitä tulisi 4K:ssa kolmio (28.12.2026)
+            sa, te, q = np.array([0, .0012, .0019, .0027, .0065]), np.array([11.0, 11.0, 2.0, .15, 0]), np.arange(32) * np.pi / 16
+            K = np.stack([.0045 + sa[:, None] * np.cos(q), sa[:, None] * np.sin(q), np.ones((5, 32))], -1).reshape(-1, 3) * R
+            g, l = np.meshgrid(np.arange(4), np.arange(32), indexing="ij")
+            G = np.stack([g * 32 + l, g * 32 + (l + 1) % 32, g * 32 + 32 + (l + 1) % 32, g * 32 + 32 + l], -1).reshape(-1, 4) + len(V)
+            V, F, kirkas, ika = np.vstack([V, K]), np.vstack([F, G]), np.concatenate([kirkas, np.repeat(te, 32)]), np.concatenate([ika, np.zeros(160)])
         m, s, ul = uusi("Tahtikaari")
         ik, pi = s.m("MULTIPLY", s.attr("ika", "Fac"), 1.6), s.arvo("pituus", .02)
         hanta = s.m("SUBTRACT", 1, s.m("DIVIDE", ik, pi), raja=True)
@@ -475,7 +478,7 @@ class Tahtikaaret:
         e = s.n("ShaderNodeEmission", {"Color": (.72, .84, 1.0), "Strength": s.m("MULTIPLY", s.m("MULTIPLY", s.m("MULTIPLY", s.m("MULTIPLY", hanta, kork), s.attr("kirkas", "Fac")), s.m("ADD", .30, s.m("MULTIPLY", s.ala(ik, .012, .004), 1.6))), s.arvo("teho", 0))})
         s.t.links.new(s.n("ShaderNodeAddShader", {0: s.n("ShaderNodeBsdfTransparent"), 1: e}).outputs[0], ul.inputs[0])
         self.m = m
-        self.ob = Q.verkko("tahtikaaret", V.reshape(-1, 3), np.stack([i, i + 1, i + 3, i + 2], -1), m, dict(ika=np.tile(np.repeat(u, 2), n), kirkas=kirkas))
+        self.ob = Q.verkko("tahtikaaret", V, F, m, dict(ika=ika, kirkas=kirkas))
         self.ob.visible_shadow = self.ob.visible_diffuse = self.ob.visible_glossy = False
         o.joka(self.paivita)
 
