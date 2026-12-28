@@ -52,7 +52,8 @@ def korkeus(x, y, hieno=True):
     h = h + (.34 + .16 * kohina(x, y, 3.1, 2, 3)) * np.exp(-((ad - 2.25) / .36) ** 2)
     h = h - .022 * np.exp(-((ad - .62) / .13) ** 2) * tie
     if hieno:
-        h = h + (1 - tie) * (.10 * kohina(x, y, 1.7, 3, 7) + .030 * kohina(x, y, .42, 2, 9)) + tie * .007 * kohina(x, y * 3, .5, 2, 11)
+        ura = np.exp(-(d / .17) ** 2)                                                       # tästä pyörä kulkee: renkaiden tallaama kohta on tasainen ja rengas painuu siihen 3 mm (pienet kuopat jättivät renkaan 5 mm ilmaan, Niko 28.12.2026)
+        h = h + (1 - tie) * (.10 * kohina(x, y, 1.7, 3, 7) + .030 * kohina(x, y, .42, 2, 9)) + tie * (.007 * kohina(x, y * 3, .5, 2, 11) * (1 - ura) + .003 * ura)
     # laiturin kohdalla penkka on tallattu
     lx = np.exp(-((x - LAITURI_X) / 1.3) ** 2)
     h = np.where((d > .5) & (d < 8), h * (1 - lx) + np.minimum(h, z - (z - LAITURI_Z + .05) * S(d, 1.6, 6.0)) * lx, h)

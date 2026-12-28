@@ -168,7 +168,7 @@ MAAT = ("hanki", "harju_", "penger", "ranta_tarkka", "laiturilumi")
 
 
 def pyora_maassa(o, p, ruudut):
-    """Renkaiden ja seisontatuen alin kohta oikeaan maan verkkoon nähden: [(osa, ruutu, m)], + = ilmassa, - = maan sisässä.
+    """Renkaiden ja seisontatuen alin kohta oikeaan maan verkkoon nähden: [(osa, ruutu, m, etäisyys kameraan m)], + = ilmassa, - = maan sisässä.
     Niko huomasi 28.12.2026, että pyörä leijui pysäkillä: 8 cm. Mikään mittari ei ollut katsonut esineen ja maan väliä."""
     s, ulos = o.s, []
     osat = {"takarengas": p.taka.children_recursive, "eturengas": p.etu.children_recursive, "seisontatuki": [q for q in p.osat if q.name.startswith("seisontatuki")]}
@@ -203,7 +203,8 @@ def pyora_maassa(o, p, ruudut):
             maa = getattr(getattr(o, "hanki", None), "maa", None)
             if not valit and maa is not None:                                                  # lumi rakentuu vasta kuvassa: silloin verrataan maan korkeusfunktioon
                 valit.append(float(c[2]) - float(np.asarray(maa(float(c[0]), float(c[1])), float).ravel()[0]))
-            ulos.append((osa, i, min(valit) if valit else None))
+            kp = np.asarray(o.kP[i], float) if getattr(o, "kP", None) is not None else c + 9.0
+            ulos.append((osa, i, min(valit) if valit else None, float(np.linalg.norm(kp - np.asarray(c, float)))))            # viimeisenä etäisyys kameraan: lähikuvassa näkyy jo 5 mm
     for q in piilossa:
         q.hide_viewport = True
     return ulos

@@ -127,9 +127,9 @@ def lapi(n, o):
                 LAPI.append((True, m.kuvassa(p, i), d, n, i, a_, b_, i, i, d, ko(p), 1))
         print(f"MITTA {n}: {o.n} ruutua, kapselit {t1 - t:.1f} s, tarkistus {time.time() - t1:.1f} s, epäilyjä {sum(len(Lp.jaksot(q)) for q in V.values())}, neuleen väljyys kyljessä {1000 * m.k.valjyys:.0f} ja hihassa {1000 * m.k.hiha:.0f} mm, maa {type(m.maa).__name__}, rakennus {t - m.t_alku:.1f} s", file=loki)
     for p in pyorat:                                                                        # onko pyörä maassa: renkaat ja seisontatuki oikeaa maan verkkoa vasten (Niko 28.12.2026)
-        G = Lp.pyora_maassa(o, p, sorted({int(o.n * q) for q in (.02, .5, .97)}))
-        print("PYÖRÄ", n, " ".join(f"{a_} {i}: {'EI MAATA' if g is None else f'{1000 * g:+.0f} mm'}" for a_, i, g in G), file=loki)
-        LAPI.extend((True, True, g, n, i, f"pyörän {a_}", "ilmassa", i, i, g, None, 1) for a_, i, g in G if g is not None and g > .012)
+        G = Lp.pyora_maassa(o, p, sorted({int(o.n * q) for q in np.linspace(.02, .97, 9)}))
+        print("PYÖRÄ", n, " ".join(f"{a_} {i}: {'EI MAATA' if g is None else f'{1000 * g:+.0f} mm'}" for a_, i, g, _ in G), file=loki)
+        LAPI.extend((True, True, g, n, i, f"pyörän {a_}", "ilmassa", i, i, g, None, 1) for a_, i, g, et in G if g is not None and (g > .012 or g > .0015 * et))                # vika myös, jos rako näkyy kuvassa: 1,5 mm kameran etäisyyden metriä kohti (4K:ssa noin 9 pistettä)
 
 
 
