@@ -145,7 +145,7 @@ def ruutu(o, D, i, raja):
         return im
     az = math.radians(q["aurinko_az"]) if "aurinko_az" in q else AURINKO[0]
     def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, kam, VA.aurinko((-math.sin(az), math.cos(az)), AURINKO[1]), "ranta", t=t)
-    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None)
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, [((5,), "kivi", None), ((6,), "runko", None), ((4,), "vesi", None), ((0,), "taivas", None)])
 
 
 def tee(a):

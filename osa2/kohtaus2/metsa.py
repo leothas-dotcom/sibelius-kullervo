@@ -26,7 +26,7 @@ OT = _lataa("otokset"); KR = LI1.ranta()[0]; RA = KR.RA
 AUKOT = [(-2.42, -.90, 1.0), (.95, 1.56, 1.0), (3.12, 3.38, .40)]                          # valokaistat polulla (x0, x1, voima). Mitattu pojan liikkeestä (liikkeet.py): vartalon keskikohta on 57,3 kohdassa -2,39 ja 58,5 kohdassa -1,07 · seisoo 62,8-64,3 kohdassa 1,12-1,32 · 68,8 kohdassa 3,24, 69,9 kohdassa 3,59 ja jää 3,67:ään, joka on taas varjossa. Vartalo peittää noin 0,26 m kumpaankin suuntaan
 AU, TAN = OT.AURINKO["metsa"], math.tan(OT.KORKEUS)
 SISA_X, SISA_Y = 7.5, 11.8                                                                # latvusto on näillä tasoilla; reunapuut jäävät sen ulkopuolelle aurinkoon
-VEDENPINTA, AURINGON_TEHO, KAJO, KIMMO = -.80, 3.8, 1.75, 60.0
+VEDENPINTA, AURINGON_TEHO, KAJO, KIMMO = -.80, 3.6, 2.2, 60.0
 A_RUNKO = (1.30, -.64, .115, .660)                                                        # runko, jonka taakse poika katoaa 59,2: x, y, paksuus ja missä kohdassa kuvaa (0..1) sen vasen reuna on; vain otoksessa A
 ETU = [("B", -.19, -3.30, .13), ("B", 2.55, -1.90, .15), ("B", 4.60, -1.90, .17), ("C", 6.45, -2.70, .10), ("C", 7.65, -2.30, .15), ("C", 8.80, -3.20, .09)]      # etualan rungot: otos, mitä polun kohtaa runko peittää kamerasta katsottuna, y ja paksuus. B: hän pysähtyy kahden mustan väliin; C: ohi vilisevät, eivät työntöjen 71,1-71,9 kohdalla
 LANSI = [(-10.3, -1.62, 1.1), (-9.1, 1.60, .95)]                                             # alaoksaiset kuuset polun kahta puolta rannassa: latvat sulkeutuvat polun yli
@@ -275,7 +275,7 @@ def valo(o):
     w = bpy.data.worlds.new("Metsan ilta"); o.s.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); w.cycles.sampling_method = "NONE"; k = S(w.node_tree); ul = w.node_tree.nodes.new("ShaderNodeOutputWorld"); g = k.n("ShaderNodeTexCoord", ulos="Generated"); z = k.n("ShaderNodeSeparateXYZ", {"Vector": g}, "Z"); au = k.v("DOT_PRODUCT", g, (*AU, 0))
     v = k.vari(k.ala(z, .0, .24), (.74, .69, .57), k.vari(k.ala(z, .12, .78), (.56, .63, .65), (.40, .52, .60))); hu = k.kohina(k.v("MULTIPLY", g, (1.0, 1.0, 5.0)), 2.4, 5, .6); v = k.vari(k.m("MULTIPLY", k.ala(hu, .46, .72), k.ala(z, .02, .16, 0, .55)), v, (.78, .75, .68)); v = k.vari(k.m("MULTIPLY", k.ala(au, .30, 1.0, 0, .9), k.ala(z, .05, .65, 1.0, 0)), v, (.92, .80, .58)); lp = k.n("ShaderNodeLightPath")
     kajo = k.vari(k.ala(k.v("DOT_PRODUCT", g, (.35, .85, .45)), -.8, .9), (.42, .51, .49), (.98, 1.10, 1.02)); a = k.n("ShaderNodeBackground", {"Color": kajo, "Strength": KAJO}); b = k.n("ShaderNodeBackground", {"Color": v, "Strength": .92}); k.t.links.new(k.n("ShaderNodeMixShader", {0: lp.outputs["Is Diffuse Ray"], 1: b.outputs[0], 2: a.outputs[0]}).outputs[0], ul.inputs[0])
-    s = N.valo(o.s, (0, 0, 40), (0, 0, 0), 1, 1, (1.0, .77, .48), "Aurinko"); s.data.type, s.data.energy, s.data.angle = "SUN", AURINGON_TEHO, math.radians(1.0); s.rotation_euler = (math.radians(-90) + OT.KORKEUS, 0, math.atan2(-AU[0], AU[1])); return s
+    s = N.valo(o.s, (0, 0, 40), (0, 0, 0), 1, 1, (1.0, .77, .48), "Aurinko"); s.data.type, s.data.energy, s.data.angle = "SUN", AURINGON_TEHO, math.radians(2.6); s.rotation_euler = (math.radians(-90) + OT.KORKEUS, 0, math.atan2(-AU[0], AU[1])); return s
 
 
 def latvusto(ruutu=.035, korkea=11.0):

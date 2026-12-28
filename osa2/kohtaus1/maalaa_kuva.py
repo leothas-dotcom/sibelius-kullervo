@@ -84,7 +84,19 @@ def ilmassa(P, E, sk):
     g = np.array([.30, .59, .11], np.float32); L, Ly = (P @ g)[..., None], (y @ g)[..., None]; ka = float(np.median(L[h_])) if h_.any() else .5; a = (.06 + .22 * (1 - S_(L, ka - .22, ka + .16))) * h_[..., None]; return np.clip(P * (1 - a) + a * (y / np.maximum(Ly, .05)) * L, 0, 1).astype(np.float32)
 
 
-def maalaa(D, nimi="raaka", ohjeet="ohjeet", lisa=None, savy=None, yks_raja=None, synty=None, t=0.0, savytys=None, valo=None):
+# Siveltimet aineittain. Mitattu kahdestatoista viitemaalauksesta 28.12.2026 (tutkimus/suomalaisuus_valo_teemat.md, "Siveltimenvedot"): niitty on lyhyitä läiskiä sekaisin, vesi vaakaa, runko pitkää pystyä, lehdet pieniä täpliä, kivi muodon mukaan. Pitkä ohut korsi vain aivan lähellä.
+# Kolme kierrosta: (puolipituus, puolileveys, värin pehmennys, peitto, tiheys, suunnan hajonta rad, vaakavetojen osuus). kaksi = sävyero siveltimen reunojen välillä, vaihtelu = sävyn arvonta suhteessa V-taulukkoon
+SIVEL = dict(
+    niitty=dict(vedot=((19, 11, 10.0, .95, 1, .55, .55), (10, 5.8, 5.5, .86, 1, .75, .50), (16, 1.4, 1.0, .70, "lahi", .32, 0)), kaksi=.14, vaihtelu=1.15),
+    lehdet=dict(vedot=((17, 10, 5.0, .92, 1, .8, .2), (8.5, 4.6, 1.8, .85, 1, 1.0, .1), (5.5, 2.4, .9, .80, 1, 1.0, 0)), kaksi=.20, vaihtelu=1.1),
+    havu=dict(vedot=((21, 10.5, 6.0, .92, 1, .35, 0), (11, 5.0, 2.4, .80, 1, .5, 0), (8, 2.0, 1.0, .70, .6, .5, 0)), kaksi=.18, vaihtelu=.9),
+    runko=dict(vedot=((40, 9.5, 4.0, .92, 1, .07, 0), (27, 5.5, 1.8, .80, 1, .10, 0), (15, 1.8, .9, .70, .35, .12, 0)), kaksi=.17, vaihtelu=.9),
+    kivi=dict(vedot=((27, 10.5, 3.5, .92, 1, .22, 0), (16, 6.0, 1.6, .85, 1, .30, 0), (9, 2.4, .9, .75, .7, .3, 0)), kaksi=.17, vaihtelu=.9),
+    vesi=dict(vedot=((23, 7.0, 2.4, .92, 1, .15, 0), (15, 5.0, 1.4, .88, 1, .20, 0), (9, 2.8, .9, .85, 1, .22, 0)), kaksi=.10, vaihtelu=1.0),
+    taivas=dict(vedot=((46, 17, 5.0, .75, 1, .45, 0), (28, 10, 3.0, .45, 1, .55, 0), (12, 5, 2.0, .30, .3, .5, 0)), kaksi=.035, vaihtelu=1.5))
+
+
+def maalaa(D, nimi="raaka", ohjeet="ohjeet", lisa=None, savy=None, yks_raja=None, synty=None, t=0.0, savytys=None, valo=None, pinnat=None, mitta=None):
     """Taulu yhdestä ruudusta. Vetojen paikat ja arvonnat ovat samat joka ruudussa, joten lepäävä kuva ei elä. savy(x, y, e, r) -> lisävalo vedoille, lisa(im, hg, B, E, K) -> renkaat ja kivi vetojen päälle."""
     C = cv2.imread(str(D / f"{nimi}.jpg"))[..., ::-1].astype(np.float32) / 255; d = np.load(D / f"{ohjeet}.npz"); E = d["esi"].astype(np.int32); lahi = (E == 8).mean() > .025 or ((E == 6).mean() > .20 and (D / f"{nimi}_viivat.npy").exists() and float(np.load(D / "kamera.npz")["mm"]) > 60); k = cv2.morphologyEx((E == 11).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); E[(k > 0) & (E == 8) & (not lahi)] = 11      # kaukaa päänahka on tukkaa, lähikuvassa hiukset saavat harveta otsalle
     H, W = E.shape; sk = W / 1440; ka = np.load(D / "kamera.npz"); _, oi, yl, _ = T.kanta((ka["p"], ka["k"], ka["mm"])); MA.kamera = lambda: (oi, yl); K, B = MA.kangas(H, W, sk), MA.harjakset(); A = MA.suunnat(np.where(E == 14, 12, E), d["nor"].astype(np.float32) / 127, d["suu"].astype(np.float32) / 127, sk); P = paletti(C, E); P = P if valo is None else valo(P, C, E, d["nor"].astype(np.float32) / 127); P = P if savytys is None else np.clip(savytys(P, E), 0, 1).astype(np.float32); ta = tarkat(D, nimi, H, W) if lahi else None; puu = ta is not None and (E == 6).mean() > .20; P = kilpikaarna(P, E, sk) if puu and valo is None else P; P0 = P if ta is None else lapsen_iho(P, E); P0 = np.where((E == 8)[..., None], np.clip(P0 * np.array([1.13, 1.05, .99], np.float32), 0, 1), P0).astype(np.float32) if puu else P0
@@ -96,14 +108,29 @@ def maalaa(D, nimi="raaka", ohjeet="ohjeet", lisa=None, savy=None, yks_raja=None
     for q, a in V.items(): TT[q] = a
     if ta is not None:                                                                    # lähikuva: poski, otsa ja kaula näkyvillä siveltimenvedoilla kuin muu taulu, mutta vedot pienenevät ja renderin piirto säilyy siellä, missä kasvossa on muotoa (kulmat, luomet, nenä, huulet, hymypoimut)
         TT[8], TT[11], TT[9] = LAHI_IHO, LAHI_TUKKA, LAHI_PAITA; d8 = np.abs(P - cv2.GaussianBlur(P, (0, 0), 14 * sk)).mean(-1) * (E == 8); d8 = np.clip(sumea(d8.astype(np.float32), 4 * sk) / .020 - .15, 0, 1)
+    hm = np.isin(E, (8, 9, 10, 11, 12, 14)); tark = np.exp(-(cv2.distanceTransform((~hm).astype(np.uint8), cv2.DIST_L2, 3) / (.15 * W)) ** 2).astype(np.float32) if hm.sum() > 40 else np.full((H, W), .45, np.float32)      # katseen paikka (Niko 28.12.2026, vanhojen mestarien tapa): hahmon ja sen, mitä hän tekee, ympärillä on yksityiskohtia, kauempana leveää ja suttuista
+    if mitta is not None: tark = np.maximum(tark, .55 * S_(mitta, 1.0, 2.2).astype(np.float32))
+    PI = []
+    for ryhma, ni, alue in (pinnat or []):                                                # (numerot, sivellin, alue tai None)
+        mk = (np.isin(E, ryhma) & (True if alue is None else alue)).astype(np.uint8); mk = (cv2.morphologyEx(mk, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(7 * sk) + 1,) * 2)) if ni == "runko" else mk).astype(np.float32)      # tikku ja lauta eivät ole runkoja
+        if mk.sum() > 300: PI.append((SIVEL[ni], mk > 0, [cv2.GaussianBlur(P * mk[..., None], (0, 0), k[2] * sk) / np.maximum(cv2.GaussianBlur(mk, (0, 0), k[2] * sk), 1e-3)[..., None] for k in SIVEL[ni]["vedot"]]))
     jar = np.zeros(20); jar[T.JARJ] = np.arange(len(T.JARJ))
     for ker, (n, ko) in enumerate(((.05, 1.7), (.11, 1.0), (.20, .58))):                    # iso, keski, pieni: pienet vedot vain sinne, missä kuvassa on yksityiskohtia
         N = int(n * 1440 * 960); x, y = r0.uniform(1, W - 2, N), r0.uniform(1, H - 2, N); u, g = r0.random((N, 6)), r0.normal(0, 1, (N, 7)); xi, yi = x.astype(int), y.astype(int); e = E[yi, xi]; p = TT[e]; hahmo = np.isin(e, (8, 9, 10, 11, 12, 14))
         ok = u[:, 0] < p[:, 2] / 2.8 * (1 if ker < 2 else np.clip(.15 + yks[yi, xi] * 1.3 + .5 * hahmo, 0, 1)); ok = ok if R is None else ok & (R[yi, xi] + .22 * (u[:, 5] - .4) < t); x, y, xi, yi, e, p, u, g = (q[ok] for q in (x, y, xi, yi, e, p, u, g)); m = len(x)
         L = p[:, 0] * sk * ko * (.7 + .6 * u[:, 1]); w = np.minimum(p[:, 1] * sk * ko * (.75 + .5 * u[:, 2]), di[yi, xi] * .9 + .9 * sk); L = L * np.clip(1.25 - .7 * yks[yi, xi], .45, 1.2); pi_ = 1.0 if ta is None else np.where(e == 8, np.clip(1.1 - .95 * d8[yi, xi], .22, 1), 1.0); L, w = L * pi_, w * pi_; L = np.where(np.isin(e, (8, 9, 10, 12, 14)), np.minimum(L, di[yi, xi] * 1.6 + 2.5 * sk), L); an = A[yi, xi] + .13 * g[:, 0] + np.where(u[:, 3] > .5, 0, np.pi)
-        U = MA.ulottuvuus(E, x.astype(np.float32), y.astype(np.float32), an.astype(np.float32), L.astype(np.float32), e.astype(np.int64)); c = Pg[yi, xi] * .6 + P[yi, xi] * .4; c = c + p[:, 3:4] * (.8 * g[:, 1:2] + .35 * g[:, 2:5])
+        pk, ha, kaksi, vk = np.full(m, .90), np.ones(m), np.zeros(m), []
+        for si_, mk_, B_ in PI:
+            q = mk_[yi, xi] & (True if ta is None else (e != 6)); a_, b_, _, pe, ti, hj, va_ = si_["vedot"][ker]; mi = np.ones(q.sum()) if mitta is None else np.clip(mitta[yi[q], xi[q]], .50, 1.35); uq, gq = u[q], g[q]
+            if ti == "lahi": ti = np.clip((mitta[yi[q], xi[q]] - 1.5) * .08, 0, .08) if mitta is not None else 0.0; mi = np.clip(mi * 1.2, .8, 1.9)
+            L[q] = a_ * sk * mi * (.65 + .7 * uq[:, 1]); w[q] = np.maximum(np.minimum(b_ * sk * np.sqrt(mi) * (.7 + .6 * uq[:, 2]), di[yi[q], xi[q]] * .9 + .9 * sk), .8); pk[q] = pe * (uq[:, 4] < ti); ha[q] = si_["vaihtelu"] * (.6 if ker == 0 else 1); kaksi[q] = si_["kaksi"]
+            an[q] = np.where((uq[:, 5] * 7.31) % 1 < va_, .12 * gq[:, 6], A[yi[q], xi[q]]) + hj * gq[:, 0] + np.where(uq[:, 3] > .5, 0, np.pi); vk.append((q, B_[ker][yi[q], xi[q]]))
+        tf = np.where(np.isin(e, (8, 9, 10, 11, 12, 14)), 1.0, tark[yi, xi]); su_ = 1 + .50 * (1 - tf); L, w = L * su_, np.minimum(w * su_, di[yi, xi] * .9 + .9 * sk).clip(.8); pk = pk * (1 if ker < 2 else u[:, 4] < .20 + .85 * tf)
+        U = MA.ulottuvuus(E, x.astype(np.float32), y.astype(np.float32), an.astype(np.float32), L.astype(np.float32), e.astype(np.int64)); c = Pg[yi, xi] * .6 + P[yi, xi] * .4
+        for (q, cc), (_, _, B_) in zip(vk, PI): ks = (.60 * (1 - tf[q]) * (ker > 0))[:, None]; c[q] = cc * (1 - ks) + ks * B_[0][yi[q], xi[q]]
+        c = c + (p[:, 3] * ha)[:, None] * (.8 * g[:, 1:2] + .35 * g[:, 2:5])
         if savy is not None: c = c + savy(x, y, e, u[:, 4])
-        o = np.argsort(jar[e], kind="stable"); S = np.column_stack([x, y, an, U[:, 0], U[:, 1], w, .06 * g[:, 5] * L, np.clip(c, 0, 1), np.full(m, .90), p[:, 4], np.floor(u[:, 5] * 9973)]).astype(np.float32)[o]; MA.maalaa(im, hg, S, B)
+        o = np.argsort(jar[e], kind="stable"); S = np.column_stack([x, y, an, U[:, 0], U[:, 1], w, .06 * g[:, 5] * L, np.clip(c, 0, 1), pk, p[:, 4], np.floor(u[:, 5] * 9973) + np.where(kaksi > 0, np.clip(.5 + kaksi / 1.6 * np.where(u[:, 0] * 97 % 1 < .5, -1, 1) * (.5 + u[:, 1]), .02, .98), 0)]).astype(np.float32)[o]; MA.maalaa(im, hg, S, B)
     m = sumea((E == 8).astype(np.float32), .8 * sk)[..., None] * ((.70 if ta is None else .04 + .50 * d8[..., None]) if lahi else .55) * (1.0 if R is None else (R < t)[..., None]); m = m if ta is None else np.maximum(m, .20 * cv2.GaussianBlur((E == 9).astype(np.float32), (0, 0), .8)[..., None]); m = np.maximum(m, .45 * (E == 6)[..., None]) if puu else m; im = (im * (1 - m) + m * P).astype(np.float32)                    # kasvojen ja käsien piirteet säilyvät; kun silmät ja suu tunnetaan, sileä iho on maalattua ja tarkkuus jää piirteisiin
     if ta is not None:                                                                    # silmät ja huulten väli tarkkoina: katse kantaa ilmeen. Mustuainen syvenee, iiris jää vaaleaksi, valopiste on siveltimen täplä, suun sisus on tummanpunainen eikä musta
         mm = ta[3]; Lu = (C @ np.array([.30, .59, .11], np.float32))[..., None]; iho = (E == 8)[..., None]; si, su = ta[0] * iho * .92, ta[1] * iho * .85; r_ = max(1, int(round(.45 * mm))); tu_ = cv2.GaussianBlur(cv2.erode(P0, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2)), (0, 0), max(.6, .35 * mm)); la_ = cv2.GaussianBlur(P0, (0, 0), 4.5 * mm); Lt, Ll = (tu_ @ np.array([.30, .59, .11], np.float32))[..., None], (la_ @ np.array([.30, .59, .11], np.float32))[..., None]; va = np.clip((Ll - Lt - .10) / .22, 0, 1)

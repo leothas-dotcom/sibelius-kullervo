@@ -90,6 +90,26 @@ Ainoa löytämäni osuva lausunto on lähes päinvastainen kuin muisto (Seura 15
 
 **Näin aineet vastaavat valoon meillä:** heinä kuultaa kärjistä, tyvi sinivihreä · metsässä valo on läikkinä, muu syvää vihreää, ja läikät lisääntyvät niittyä kohti · männyn runko valossa oranssi, varjossa violetinruskea · vesi: Cycles laskee heijastuksen, taittumisen ja varjon pohjaan, eikä siihen maalata mitään päälle · tukka ja iho päästävät valoa läpi · paidan varjo taivaan sinistä · joutsenen varjo vain hiukan sinistä.
 
+### Siveltimenvedot: millä vedolla mikäkin on tehty (mitattu 28.12.2026, `vetomitta.py`)
+Pituus ja leveys promilleina kuvan leveydestä. Yhtenäisyys 0–1: 1 = kaikki vedot samaan suuntaan.
+
+| Aine | Malli | Pituus × leveys | Yhtenäisyys | Miltä se näyttää | Meidän sivellin (`maalaa_kuva.SIVEL`) |
+|---|---|---|---|---|---|
+| Niitty | Gallen-Kallela, *Poika ja varis* | 12–15 × 7 | 0,28 | lyhyitä pehmeitä läiskiä sekaisin, puolet melkein vaakaan, vähän eroa sävyissä | `niitty`; ohuita korsia vain aivan lähellä |
+| Yksittäiset ruohot | Gallen-Kallela, *Lehmä ja poika*; ruovikko | 10 × 4,5 | 0,36 | ohut kuiva veto ylös vaalean pinnan päällä | `niitty`, kolmas kierros |
+| Vesi | Edelfelt 1884 | 22–26 × 5–6 | 0,62 | vaakaan, päistä kapenevia, isot pinnat sulavat yhteen | `vesi` |
+| Runko | Järnefelt, rantapuut | 40 × 10 | 0,47 | pitkiä vetoja runkoa pitkin | `runko` |
+| Lehdet | rantamaisema (kuva 10) | 9 × 4 | 0,27 | pieniä täpliä, iso ero valon ja varjon välillä | `lehdet`, `havu` |
+| Kivi | Halonen, Edelfelt | 22–29 × 7–9 | 0,37–0,58 | leveitä vetoja kiven muodon mukaan | `kivi` |
+| Taivas | Edelfelt 1884 | 34 × 12 | 0,19 | isoja pehmeitä vetoja, melkein ilman eroa | `taivas` |
+| Paita | Halonen | 27 × 5 | 0,47 | laskoksen suuntaan | V-taulukko, 9 |
+| Iho | Schjerfbeck, Edelfelt | 23 × 8–9 | 0,29–0,51 | sulaa yhteen, muodon ympäri | V-taulukko, 8 |
+
+- **Kaksi maalia samassa siveltimessä:** vedon toinen reuna on vaaleampi ja lämpimämpi, toinen tummempi ja viileämpi. Käytössä kaikessa muussa kuin ihossa.
+- **Katseen paikka:** tarkat pienet vedot tulevat Kullervoon ja hänen ympärilleen, ja kauempana vedot suurenevat ja sävyt sulavat. Se ohjaa silmää niin kuin vanhoilla mestareilla.
+- **Virheet, joita ei toisteta:** kaikkialla samankokoisia läiskiä suurella kontrastilla (näytti laatikoilta) ja kaikkialla pitkiä viivoja (niityn yhtenäisyys oli 0,80, kun mallissa se on 0,28).
+- **Kesän valo:** aurinko on kuin iso pehmeä lamppu (4 astetta, niityllä 1,3) ja taivas valaisee varjot (1,3-kertaisena). Varjojen reuna on pehmeä, eikä varjo ole musta.
+
 ### Auringon korkeus (laskettu leveysasteesta)
 
 | | Tuusula 60,4° | Koli 63° | Varjo / esineen pituus |

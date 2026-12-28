@@ -42,9 +42,11 @@ def pohja_ja_kivet(KR):
 
 
 class Meriaika:
-    """Sama rajapinta kuin solmun aika-arvolla: default_value = sekunnit."""
+    """Sama rajapinta kuin solmun aika-arvolla: default_value = sekunnit. Aallot kulkevat hitaammin kuin luonnossa, jotta siveltimenvedot ehtivät levätä (mitattu: täysi vauhti muutti vettä kaksi kertaa enemmän kuin hyväksytty vedos)."""
+    HIDAS = (.60, .38)
+
     def __init__(self, *m): self.m = m
-    default_value = property(lambda self: self.m[0].time, lambda self, t: [setattr(x, "time", float(t)) for x in self.m])
+    default_value = property(lambda self: self.m[0].time, lambda self, t: [setattr(x, "time", float(t) * k) for x, k in zip(self.m, self.HIDAS)])
 
 
 def jarvivesi(KR, kamera, aallonkorkeus=.0115, vare=.0030):

@@ -1,6 +1,6 @@
 """Kohtauksen 2 niitty ja koti, kaikki otokset, joiden maa on niitty: kesäniitty illalla, tallattu polku, harmaa hirsitalo kumpareella vastavalossa ja kuusimetsän reuna, josta poika tuli. Paikat, aurinko ja kamerat tulevat tiedostosta otokset.py.
 nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera) = sama rajapinta kuin kohtaus1/maisema.py. ajassa(t) joka ruudussa: tuulenpuuskat ja juoksujälki heinässä, tikut ja lauta (kaikki leikki.py) ja pilvien hidas ajelehtiminen.
-Talon varjo on oikea varjo: harja on suora viiva korkeudella HARJA_Z, ja sen reuna osuu polulla kohtaan OT.TALO["reuna"]. Aurinko on pieni (AURINGON_KOKO), jotta reuna pysyy terävänä 34 metrin päässä.
+Talon varjo on oikea varjo: harja on suora viiva korkeudella HARJA_Z, ja sen reuna osuu polulla kohtaan OT.TALO["reuna"]. Aurinko on kesäisen pehmeä (AURINGON_KOKO), joten talon varjon reuna on polulla noin 0,8 metriä leveä.
 Heinä on tuppaina: jokainen tupas on instanssi, jonka kallistus ja vaaleus lasketaan numpyllä, joten verkkoja ei lasketa uudestaan. Kuuset ovat I osan lumeton kuusi (elokuva/tykky.py, build/elokuva/puut/tykky.npz)."""
 import importlib.util
 import math
@@ -23,7 +23,7 @@ if "k2_leikki" not in sys.modules: _s = importlib.util.spec_from_file_location("
 OT, LE = sys.modules["k2_otokset"], sys.modules["k2_leikki"]
 AZ = -math.atan2(*OT.AURINKO["niitty"])                                                    # auringon suunta (0 = +y), sama merkki kuin rantavesi.AURINKO
 HARJA_Z = (OT.TALO["y"] - OT.TALO["reuna"]) * math.tan(OT.KORKEUS)                         # noin 6 m niityn tason yläpuolella
-AURINGON_KOKO, AURINGON_VARI = math.radians(.14), (1.0, .79, .52)
+AURINGON_KOKO, AURINGON_VARI = math.radians(1.3), (1.0, .79, .52)
 VESI_Z, KIERTO = -1.15, math.radians(54)                                                 # järven pinta · kohtauksen 1 maailma käännettynä niin, että sen aurinko on täällä suoraan edessä: sama järvi ja sama harju jäävät vasemmalle
 TALO_X, PIIPPU_X = (-8.6, 4.6), -7.6                                                       # piippu on niin sivulla, ettei sen varjo näy otoksessa E: siellä se näytti toiselta ihmiseltä
 VAALEA = (.76, .74, .50)                                                                # heinän nurja puoli tuulessa

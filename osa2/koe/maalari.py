@@ -34,19 +34,22 @@ def harjakset(n=64, m=96, siemen=1899):
 
 @nb.njit(fastmath=True, cache=True)
 def maalaa(im, hg, S, B):
-    """Vedot järjestyksessä: x, y, kulma, pituus eteen, pituus taakse, leveys, kaari, r, g, b, peitto, paksuus, siemen."""
+    """Vedot järjestyksessä: x, y, kulma, pituus eteen, pituus taakse, leveys, kaari, r, g, b, peitto, paksuus, siemen (desimaaliosa .01-.99 = kaksi sävyä samassa siveltimessä, .5 = tasainen)."""
     H, W, _ = im.shape
     for q in range(S.shape[0]):
         x, y, an, Lp, Lm, w, cur, r, g, b, al, imp, sd_ = S[q]
         if al <= .01:
             continue
-        c, s, sd = math.cos(an), math.sin(an), int(sd_); R = max(Lp, Lm) + w + abs(cur) + 2
+        c, s, sd = math.cos(an), math.sin(an), int(sd_); kk = (sd_ - sd - .5) * 1.6 if sd_ - sd > .01 else 0.; R = max(Lp, Lm) + w + abs(cur) + 2
         for j in range(max(0, int(y - R)), min(H, int(y + R) + 2)):
             for i in range(max(0, int(x - R)), min(W, int(x + R) + 2)):
                 dx, dy = i - x, j - y; a_ = dx * c + dy * s; u = a_ / (Lp if a_ > 0 else Lm)
                 if u < -1.05 or u > 1.05:
                     continue
-                v = (-dx * s + dy * c - cur * (u * u - .33)) / w
+                v = -dx * s + dy * c - cur * (u * u - .33)
+                if v < -w or v > w:
+                    continue
+                v = v / (w * (1 - .50 * u * u))
                 if v < -1. or v > 1.:
                     continue
                 k = (v + 1) * 47.4; k0 = int(k); f = k - k0; h = B[sd % 64, k0] * (1 - f) + B[sd % 64, min(k0 + 1, 95)] * f
@@ -59,7 +62,8 @@ def maalaa(im, hg, S, B):
                 if a <= .01:
                     continue
                 t = .95 + .10 * h
-                im[j, i, 0] = im[j, i, 0] * (1 - a) + a * r * t; im[j, i, 1] = im[j, i, 1] * (1 - a) + a * g * t; im[j, i, 2] = im[j, i, 2] * (1 - a) + a * b * t
+                q0 = kk * v; q1, q2, q3 = t * (1 + 1.15 * q0), t * (1 + q0), t * (1 + .70 * q0)      # kahta maalia samassa siveltimessä: toinen reuna vaalea ja lämmin, toinen tumma ja viileä
+                im[j, i, 0] = im[j, i, 0] * (1 - a) + a * r * q1; im[j, i, 1] = im[j, i, 1] * (1 - a) + a * g * q2; im[j, i, 2] = im[j, i, 2] * (1 - a) + a * b * q3
                 hg[j, i] = hg[j, i] * (1 - .8 * a) + a * imp * (.35 + h * .8)
 
 

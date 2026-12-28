@@ -16,7 +16,8 @@ J = pathlib.Path(__file__).resolve().parents[2]
 POIKA = (1.3, None)                                                                      # x kokeen mitoissa; y haetaan rantaviivasta
 # värit mitattu Edelfeltin maalauksista 1879 ja 1884 ja ensimmäisestä vedoksesta (Lab: taivas L 82-88 C 2-8, vesi C alle 6, metsä L 37-41 C 5-8); luvut lineaarisia
 TAIVAS_RANTA, TAIVAS_KESKI, TAIVAS_LAKI, TAIVAS_HUNTU, TAIVAS_AURINKO = (.70, .70, .64), (.53, .63, .68), (.395, .525, .605), (.74, .75, .73), (.87, .81, .68)
-PILVI_VARJO, PILVI_KESKI, PILVI_VALO, AURINGON_TEHO = (.50, .515, .53), (.66, .67, .665), (.97, .92, .81), 8.5
+PILVI_VARJO, PILVI_KESKI, PILVI_VALO, AURINGON_TEHO = (.50, .515, .53), (.66, .67, .665), (.97, .92, .81), 7.4
+AURINGON_KOKO, TAIVAAN_VALO = math.radians(4.0), 1.30                                     # kesäinen auer: aurinko on kuin iso pehmeä lamppu ja koko taivas valaisee varjot (Niko 28.12.2026)
 SAVYT = (("Harju", (.20, .34, .52), (.22, .30, .36)), ("Harju", (.018, .050, .046), (.030, .048, .046)), ("Harju", (.070, .115, .055), (.075, .100, .062)), ("Neulaset", (.215, .285, .085), (.190, .215, .088)), ("Neulaset", (.022, .058, .036), (.028, .048, .034)),
          ("Honka", (.72, .29, .085), (.50, .265, .135)), ("Honka", (.36, .105, .030), (.27, .120, .065)), ("Kanerva", (.43, .16, .27), (.36, .165, .22)),
          ("Kallio", (.33, .27, .27), (.170, .160, .155)), ("Kallio", (.62, .53, .43), (.320, .292, .250)), ("Kallio", (.21, .22, .085), (.135, .145, .080)), ("Kivi", (.24, .20, .23), (.150, .140, .140)), ("Kivi", (.58, .47, .39), (.340, .305, .260)))
@@ -85,8 +86,8 @@ def valo(o):
     """Pohjoinen ilta: matala lämmin aurinko viistosti vastassa järven takana (RV.AURINKO), hopeinen taivas, jossa auringon puoli on kermaa ja laki vaalean hopeansininen."""
     w = bpy.data.worlds.new("Pohjoinen ilta"); o.s.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); k = S(w.node_tree); ul = w.node_tree.nodes.new("ShaderNodeOutputWorld"); g = k.n("ShaderNodeTexCoord", ulos="Generated"); z = k.n("ShaderNodeSeparateXYZ", {"Vector": g}, "Z"); az = RV.AURINKO[0]
     v = k.vari(k.ala(z, .0, .24), TAIVAS_RANTA, k.vari(k.ala(z, .12, .78), TAIVAS_KESKI, TAIVAS_LAKI)); hu = k.kohina(k.v("MULTIPLY", g, (1.0, 1.0, 5.0)), 2.4, 5, .6); v = k.vari(k.m("MULTIPLY", k.ala(hu, .46, .72), k.ala(z, .02, .16, 0, .55)), v, TAIVAS_HUNTU)
-    v = k.vari(k.m("MULTIPLY", k.ala(k.v("DOT_PRODUCT", g, (-math.sin(az), math.cos(az), 0)), .35, 1.0, 0, .85), k.ala(z, .05, .60, 1.0, 0)), v, TAIVAS_AURINKO); k.t.links.new(k.n("ShaderNodeBackground", {"Color": v, "Strength": 1.0}).outputs[0], ul.inputs[0])
-    a = N.valo(o.s, (0, 0, 40), (0, 0, 0), 1, 1, (1.0, .80, .54), "Aurinko"); a.data.type, a.data.energy, a.data.angle = "SUN", AURINGON_TEHO, math.radians(1.6); a.rotation_euler = (math.radians(-90) + RV.AURINKO[1], 0, az); return a
+    v = k.vari(k.m("MULTIPLY", k.ala(k.v("DOT_PRODUCT", g, (-math.sin(az), math.cos(az), 0)), .35, 1.0, 0, .85), k.ala(z, .05, .60, 1.0, 0)), v, TAIVAS_AURINKO); lp = k.n("ShaderNodeLightPath"); nak = k.m("MAXIMUM", lp.outputs["Is Camera Ray"], lp.outputs["Is Glossy Ray"]); k.t.links.new(k.n("ShaderNodeBackground", {"Color": v, "Strength": k.ala(nak, 0, 1, TAIVAAN_VALO, 1.0)}).outputs[0], ul.inputs[0])
+    a = N.valo(o.s, (0, 0, 40), (0, 0, 0), 1, 1, (1.0, .80, .54), "Aurinko"); a.data.type, a.data.energy, a.data.angle = "SUN", AURINGON_TEHO, AURINGON_KOKO; a.rotation_euler = (math.radians(-90) + RV.AURINKO[1], 0, az); return a
 
 
 def hillitse(loki):

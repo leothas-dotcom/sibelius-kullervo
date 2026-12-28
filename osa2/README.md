@@ -67,6 +67,7 @@ Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, m
 | Aurinko | sama suunta ja lämpö: `maisema.valo`; lähikuvassa `aurinko_az` kääntää sen hänen taakseen samalta puolelta kuvaa | – |
 | Valo ihmisessä | tukka `poika8.oikea_hius` (Principled Hair), iho `_kuultava_iho` (Subsurface), veden heijastus kasvoihin `maisema.vesivalo` | – |
 | Valon värit maalarissa | `koe/valo.py: valaise` (joka aineella oma valon ja varjon väri) | – |
+| Siveltimet | `kohtaus1/maalaa_kuva.py: SIVEL` (joka aineella oma mitattu veto, tarkkuus hahmon ympärillä) | – |
 | Maalari: vedot, ääriviiva, roiske, rengas | `koe/maalari.py`, `kohtaus1/maalaa_kuva.py`, `maalaus.py` | – |
 | Renderöinti, kokoaminen, tarkistus | `kuvaus.py`, `kohtaus1/kokoa.py` | – |
 

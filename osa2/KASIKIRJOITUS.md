@@ -74,6 +74,26 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **1:51** Basso jää yksin. Tikut ovat heinässä, ja puun takana näkyy vähän valkoista paitaa. Hän ei tule pois. Jos hän tulee, peli on ohi.
 
+## 5. Mäelle (1:54–2:57), luonnos 28.12.
+
+**1:54** Matala, tumma sävelmä. Hän on yhä puun takana, ja vähän valkoista paitaa näkyy. Kaksi terävää näppäystä: metsässä raksahtaa. Hän kääntää päänsä sinne.
+
+**1:57** Korkeampi ääni vastaa. Hän katsoo toiseen suuntaan, niitylle. Matala ääni uudestaan ja kaksi raksahdusta (2:00), korkea vastaa (2:02). Hän kuuntelee kuin kaksi ihmistä puhuisi jossain lähellä. Ketään ei näy.
+
+**2:11** Musiikki putoaa melkein tyhjään. Hän tulee puun takaa esiin. Tikut ovat heinässä niin kuin ne putosivat. Kukaan ei ole edes aloittanut etsimistä.
+
+**2:13** Yksi viulu hakee säveltä. Hän katsoo taloon, polulle ja järvelle, yhteen kerrallaan. 2:18 kumea näppäys: hän huomaa kalliomäen metsän reunan takana. Sieltä näkee kaikkialle, ja kaikki näkevät sinne.
+
+**2:22** Neljä nousevaa juoksua. Joka juoksulla hän juoksee pätkän mäkeä ylös ja pysähtyy katsomaan taakseen: 2:22, 2:25, 2:29. Neljäs (2:30) ei enää palaa alas, eikä hänkään pysähdy.
+
+**2:32** Koko orkesteri. Kamera tulee hänen mukanaan mäen yli, ja koko järvimaa aukeaa ilta-auringossa: saaret, selät, metsät sinisinä kaukana, ja matala valo kaiken yli. Basso velloo kerran tahdissa, ja samassa tahdissa valon ja varjon aallot kulkevat maiseman poikki kohti häntä. Hän seisoo hiljaa. Tukka hehkuu vastavalossa.
+
+**2:49** Kovin kohta. Hän huutaa ja huitoo molemmin käsin: täällä minä olen!
+
+**2:54** Orkesteri hiljenee. Kädet laskeutuvat. Kaukana järvellä kimaltaa, mutta mikään ei liiku. Pilven reuna koskettaa aurinkoa.
+
+*Valo:* aurinko on järven takana vähän oikealla, noin kahdeksan astetta korkealla. Mäkeä juostessa hän on puiden varjossa ja vain latvat ovat valossa, niin että 2:32 aukeaa täyteen valoon. Malli: Edelfelt, Auringonlasku Kaukolan harjulla. *Valmiina:* mänty, pilvet, vesi, poika, juoksu ja huuto. *Puuttuu:* kalliomäki ja kaukomaisema (oikea korkeusmalli, kuten I osan Punkaharju).
+
 # Koko tarina loppuun asti (ehdotus 28.12.2026, Niko ei ole vielä nähnyt)
 
 Kohdat 1–4 yllä ovat käsikirjoitus. Tämä on jatko lyhyesti; jokainen kohta kirjoitetaan tarkaksi yksi kerrallaan ennen kuin siitä tehdään kuvaa. Yksi asia kulkee läpi koko osan: valo muuttuu iltapäivästä yöhön, tuleen ja aamuun.
