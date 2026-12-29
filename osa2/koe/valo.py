@@ -12,7 +12,7 @@ from maalari import S_, kohina, sumea
 # aine: (valon kerroin rgb, varjon kerroin rgb, värin voimistus). Numerot ranta.ID: 0 taivas 2 pilvi 3 harju 4 vesi 5 maa ja heinä 6 runko 7 neulaset 8 iho 9 paita 10 housut 11 tukka 12 joutsen 13 korret 14 poikanen
 AINE = {0: ((1.02, 1.0, .97), (1, 1, 1), 1.10), 2: ((1.05, 1.0, .94), (.93, .95, 1.06), 1.12), 3: ((1.02, 1.0, .95), (.88, .95, 1.12), 1.45), 4: ((1.06, 1.06, 1.06), (.66, .72, .86), 1.12),
         5: ((1.06, 1.02, .97), (.74, .78, .98), 1.0), 6: ((1.08, .98, .86), (.74, .68, .82), 1.06), 7: ((1.07, 1.04, .86), (.64, .82, .86), 1.18), 8: ((1.08, 1.0, .92), (1.06, .96, .90), 1.0), 9: ((1.06, 1.0, .90), (.82, .86, 1.0), 1.0),
-        10: ((1.10, 1.0, .88), (.66, .70, .92), 1.35), 11: ((1.20, 1.12, .90), (.90, .82, .70), .84), 12: ((1.05, 1.0, .91), (.90, .93, 1.0), 1.0), 13: ((1.04, 1.01, .98), (.66, .80, .82), .90), 14: ((1.08, 1.0, .90), (.78, .76, .84), 1.15)}
+        10: ((1.10, 1.0, .88), (.66, .70, .92), 1.35), 11: ((1.20, 1.12, .90), (.90, .82, .70), .84), 12: ((1.05, 1.0, .91), (.90, .93, 1.0), 1.0), 13: ((1.04, 1.01, .98), (.66, .80, .82), .90), 14: ((1.08, 1.0, .90), (.78, .76, .84), 1.15), 16: ((1.22, 1.08, .90), (1.22, 1.08, .96), 1.18), 17: ((1.25, 1.08, .72), (1.20, 1.04, .72), 1.35)}
 # paikka: (musta taso, joka vedetään alas; varjon syvyys; heinä = onko maa (5) heinää)
 PAIKKA = dict(ranta=(.085, .95, False), metsa=(.020, .98, False), niitty=(.030, .93, True), maki=(.030, .95, False))
 _t = {n: np.array([AINE.get(e, ((1, 1, 1), (1, 1, 1), 1.2))[k] for e in range(20)], np.float32) for k, n in enumerate(("valo", "varjo", "sat"))}
@@ -29,7 +29,7 @@ def aurinko(vaaka, korkeus): v = np.array([*vaaka, 0.0]) / np.hypot(*vaaka); ret
 
 def heittovarjo(kam, E, D, s, jalat, z=0.0):
     """Pojan varjo maahan tai matalan veden pohjaan: sama ääriviiva kuin kuvassa, venytettynä auringosta poispäin. jalat = kantapäiden keskikohta (x, y) maailmassa. 0-1."""
-    H, W = E.shape; hahmo = np.isin(E, (8, 9, 10, 11)).astype(np.float32)
+    H, W = E.shape; hahmo = np.isin(E, T.HAHMO).astype(np.float32)
     if hahmo.sum() < 60 or s[2] <= .02: return np.zeros((H, W), np.float32)
     p = np.array(kam[0], float); t = (z - p[2]) / np.minimum(D[..., 2], -1e-4); X = p[0] + t * D[..., 0] - jalat[0]; Y = p[1] + t * D[..., 1] - jalat[1]; h = -s[:2] / np.hypot(*s[:2]); a, b = X * h[0] + Y * h[1], -X * h[1] + Y * h[0]; kork = a * s[2] / np.hypot(*s[:2])
     o = T.kanta(kam)[1]; puoli = np.sign(-h[1] * o[0] + h[0] * o[1]) or 1.0; J = np.array([[*jalat, z + kk] for kk in (0.0, 1.0)], float); (q0, q1), zz = T.kuvaan(kam, J, W, H); m = abs(q1[1] - q0[1]); u = (q0[0] + puoli * b * m).astype(np.float32); v = (q0[1] - kork * m).astype(np.float32); ok = (a > -.05) & (kork < 1.7) & (D[..., 2] < -.004) & np.isin(E, (4, 5, 13))
@@ -63,9 +63,9 @@ def valaise(P, C, E, nor, kam, s, paikka, val=None, teho=1.0, z=None, jalat=None
         p = np.array(kam[0], float); f = T.kanta(kam)[3]; et = z / np.maximum(D @ f.astype(np.float32), .05); X = p + et[..., None] * D; h_ = s[:2] / np.hypot(*s[:2]); a = X[..., :2] @ h_ - X[..., 2] * np.hypot(*s[:2]) / s[2]; b = -X[..., 0] * h_[1] + X[..., 1] * h_[0]
         n = np.sin(2.1 * b + .6 * np.sin(.5 * a)) + .8 * np.sin(3.7 * b + 1.3 + .5 * np.sin(.31 * a + 2)) + .9 * np.sin(.55 * a + 1.2 * np.sin(.9 * b)); la = (S_(n, 1.10, 1.65) * np.isin(e, (5, 6, 7, 13)) * S_(et, 40, 22) * np.where(e == 6, S_(ns, -.10, .35), 1) * laikut).astype(np.float32); lit = np.maximum(lit, la); P = P * (1 + 1.9 * la[..., None])
     if paikka == "niitty" and (e == 6).sum() > 400 and z is not None: f = T.kanta(kam)[3].astype(np.float32); r6 = e == 6; P = P.copy(); P[r6] = kaarna(P[r6], nor[r6], np.array(kam[0], float) + (z[r6] / np.maximum(D[r6] @ f, .05))[:, None] * D[r6], voima=.45 if kam[2] > 60 else 1.0)
-    L = P @ g; mu = musta * np.where(e == 8, .45, np.where(e == 11, .3, np.where(e == 4, .22, 1))); Lu = np.where(taivas, np.clip((L - musta * .35) / (1 - musta * .35), 0, 1), np.clip((L - mu) / (1 - mu), 0, 1) ** .96); P = P * (np.maximum(Lu, .012) / np.maximum(L, .02))[..., None]
+    L = P @ g; mu = musta * np.where(e == 8, .45, np.where(np.isin(e, (11, 16, 17)), .3, np.where(e == 4, .22, 1))); Lu = np.where(taivas, np.clip((L - musta * .35) / (1 - musta * .35), 0, 1), np.clip((L - mu) / (1 - mu), 0, 1) ** .96); P = P * (np.maximum(Lu, .012) / np.maximum(L, .02))[..., None]
     k = lit[..., None]; va_ = _t["varjo"][e] * np.where(taivas, 1, syva)[..., None]; P = P * (k * _t["valo"][e] * 1.06 + (1 - k) * va_) * (1 - .38 * va[..., None] * np.array([1.0, .92, .72], np.float32))
-    reuna = (1 + .9 * (e == 11)) * S_(1 - nv, .50, .92) * S_(ns, -.25, .35) * bl * np.isin(e, (6, 8, 9, 10, 11, 12, 14)); kuulto = bl ** 2 * S_(L, .20, .50) * (e == 13) * lit                       # vastavalon reuna, ja heinä joka päästää valon läpi
+    reuna = (1 + .9 * (e == 11)) * S_(1 - nv, .50, .92) * S_(ns, -.25, .35) * bl * np.isin(e, (6, *T.HAHMO, 12, 14)); kuulto = bl ** 2 * S_(L, .20, .50) * (e == 13) * lit                       # vastavalon reuna, ja heinä joka päästää valon läpi
     tv = (e == 0)[..., None] * S_(D[..., 2], .02, .42)[..., None] * (1 - .55 * bl[..., None] ** 2); P = P * (1 + tv * (np.array([.84, .95, 1.03], np.float32) - 1))
     if pilvi is not None: reuna, kuulto = reuna * (1 - pilvi), kuulto * (1 - pilvi)
     P = P + reuna[..., None] * np.array([.42, .33, .17], np.float32) + kuulto[..., None] * P * np.array([.30, .26, .10], np.float32); L = (P @ g)[..., None]; P = L + (P - L) * _t["sat"][e][..., None]; kir = np.maximum(P.max(-1, keepdims=True), 1e-3); P = np.where(kir > .86, P * (.86 + .12 * np.tanh((kir - .86) / .12)) / kir, P)

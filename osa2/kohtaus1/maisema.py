@@ -103,12 +103,21 @@ def vesivalo(o, kohteet):
     ko = bpy.data.collections.new("Vesivalon kohteet"); [ko.objects.link(x) for x in kohteet]; a.light_linking.receiver_collection = ko; a.light_linking.blocker_collection = ko; return a
 
 
-def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera):
+def lisametsa(KR):
+    """Sama vastarannan metsä oikealle siihen suuntaan, jota alkuperäinen kuva ei näe (otos k katsoo rantaa pitkin): ilman tätä metsä loppui pystysuoraan reunaan."""
+    r = np.random.default_rng(28); y = 200 + 1700 * r.random(60000) ** 1.3; x = y * .85 + 40 + r.random(60000) * (y * 2.4 + 300); h, sd = KR._harju["kart"](x, y); ok = (sd > 4) & ((sd < 90) | (r.random(len(x)) < .5)) & (x < 2150); x, y, h, sd = (q[ok] for q in (x, y, h, sd))
+    mallit = []
+    for q in KR._harju["mallit"]: k = bpy.data.objects.new(q.name + "_lisa", q.data); bpy.context.scene.collection.objects.link(k); k.pass_index = q.pass_index; mallit.append(k)
+    mt = KR.RA.instanssit("Lisametsa", np.column_stack([x, y, h * np.clip(sd / 25, 0, 1) - .5]), np.clip(r.normal(18, 3.8, len(x)), 9, 27), r.uniform(0, 6.28, len(x)), mallit, .03); KR.aseta_id(mt, "harju"); mt.visible_shadow = False; print("lisämetsä", len(x), "puuta", flush=True)
+
+
+def nayttamo(o, h, ruutu, koko, naytteet, ulos, loki, kamera, metsaa=False):
     KR, SI = LI.ranta(); s = o.s; r = np.random.default_rng(6); RA = KR.RA; print("siirto", SI, file=loki)
     ennen = set(bpy.data.objects); valo(o); KR.honka(o); KR.kallio(o); KR.harju(o)
     for q in set(bpy.data.objects) - ennen:
         if q.name.split(".")[0] in ("honka", "neulaset", "kallio", "kivet", "kanerva"): q.location.x += SI[0]; q.location.y += SI[1]
         if q.name.split(".")[0] in ("harju", "Kaukomannyt"): q.visible_shadow = False             # vastavalossa vastarannan varjo ei saa yltää järven yli
+    if metsaa: lisametsa(KR)
     pilvet(KR); hillitse(loki)
     RV.pohja_ja_kivet(KR); vb, aika = RV.jarvivesi(KR, kamera)
     for x, yy, ko, k in ((-9.0, -21.0, 1.25, 1.0), (-3.2, -23.5, 1.1, 2.4), (3.4, -22.0, 1.3, 3.7), (9.5, -20.5, 1.2, 5.0), (-15.5, -19.0, 1.2, .3)):      # metsänreuna rannan takana: näkyy, kun hän katsoo taakseen

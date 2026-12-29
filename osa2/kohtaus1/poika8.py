@@ -13,6 +13,8 @@ import hahmo as H
 import keho as K
 import liike as M
 import poika as PO
+import puukko as PU
+import solmut
 
 C, NIMI = H.C, "poika8"
 import poika8_muoto                                                                  # noqa: E402,F401
@@ -69,30 +71,52 @@ class Poika8(H.Ihminen):
         self._rinta_sisaan(); self._kasvojen_pinta(); self._kuultava_iho(); self.muotoile(); self._puukko_vyolle()
 
     def _puukko_vyolle(self):
-        """Isän puukko: nahkavyö, tuppi oikealla takana lonkan päällä ja visakoivuinen kahva messinkihelalla (käsis 28.12.2026). Tuppi seuraa lantiota jäykkänä, vyö housuja. Paikka lasketaan housujen pinnasta niin, ettei tuppi mene lonkan läpi.
-        self.tuppi ja self.puukko ovat eri kappaleita: kun puukko on kadoksissa, puukko piilotetaan ja tyhjä tuppi jää."""
+        """Nahkavyö housujen vyötäröllä, ja siitä riippuu isän puukko (malli, paikka ja heilunta: puukko.py). Vyö taipuu housujen mukana. Kun puukko on kadoksissa, kahva ja hela ovat piilossa ja tyhjä tuppi jää (tyhjenna)."""
         import paikat as Q
         ob = next(o for o in self.vaatteet if o.name.endswith("housut")); n = len(ob.data.vertices); co = np.empty(n * 3, np.float32); ob.data.vertices.foreach_get("co", co); v = co.reshape(-1, 3).astype(float) @ C; ku, r = np.arctan2(v[:, 0], v[:, 2] - AKSELI), np.hypot(v[:, 0], v[:, 2] - AKSELI)
         def sade(k, y, dk=.14, dy=.014): q = (np.abs((ku - k + np.pi) % (2 * np.pi) - np.pi) < dk) & (np.abs(v[:, 1] - y) < dy); return float(r[q].max()) if q.any() else np.nan
-        def aine(nimi, vari, karheus, metalli=0.0): mt, q, ul = PO.uusi(nimi); b = q.n("ShaderNodeBsdfPrincipled", {"Base Color": vari(q), "Roughness": karheus, "Metallic": metalli, "Specular IOR Level": .3}); q.t.links.new(b.outputs[0], ul.inputs[0]); return mt
-        P_ = lambda q: q.n("ShaderNodeTexCoord", ulos="Object"); nahka = aine("Vyönahka", lambda q: q.vari(q.ala(q.kohina(P_(q), 46, 4, .6), .3, .7), (.050, .034, .025), (.112, .074, .050)), .62); visa = aine("Visakoivu", lambda q: q.vari(q.ala(q.kohina(P_(q), 70, 4, .7), .42, .60), (.60, .37, .155), (.33, .165, .060)), .42); messinki = aine("Messinki", lambda q: q.vari(0.0, (.55, .38, .13), (.55, .38, .13)), .34, .9)
-        def kiinni(o, luu=None):
-            if luu: g = o.vertex_groups.new(name=luu); g.add(range(len(o.data.vertices)), 1.0, "REPLACE")
-            else:                                                                            # vyö taipuu housujen mukana: painot lähimmästä housujen kärjestä
-                c = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", c); c = c.reshape(-1, 3) @ C; ryhmat = {g.index: g.name for g in ob.vertex_groups}
-                for i, x in enumerate(c):
-                    for g in ob.data.vertices[int(((v - x) ** 2).sum(1).argmin())].groups: ni = ryhmat[g.group]; (o.vertex_groups.get(ni) or o.vertex_groups.new(name=ni)).add([i], g.weight, "REPLACE")
-            self._luuta_pitkin(o, 0); o.modifiers["Luusto"].use_deform_preserve_volume = False; self.osat.append(o); return o
-        yv, m_ = VYO - .016, 72; k = np.linspace(-np.pi, np.pi, m_, endpoint=False); R = np.array([np.nanmax([sade(a, yv), sade(a, yv - .012)]) for a in k]); R = np.where(np.isfinite(R), R, np.nanmedian(R)); R = (np.roll(R, 1) + 2 * R + np.roll(R, -1)) / 4 + .0045
-        V = np.concatenate([np.stack([(R + dr) * np.sin(k), np.full(m_, yv + dy), (R + dr) * np.cos(k) + AKSELI], 1) for dr, dy in ((0, -.011), (.0028, -.010), (.0028, .010), (0, .011), (-.003, 0))]); i = np.arange(m_); F = np.concatenate([np.stack([a * m_ + i, a * m_ + (i + 1) % m_, b * m_ + (i + 1) % m_, b * m_ + i], 1) for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 0))])
-        kiinni(Q.verkko(f"{self.nimi}_vyo", V @ C.T, F, nahka, silea=True))
-        a = -math.radians(124); ulos = np.array([math.sin(a), 0, math.cos(a)]); sivu = np.array([math.cos(a), 0, -math.sin(a)]); ys = np.linspace(yv, yv - .170, 12); rs = np.array([np.nanmax([sade(a, y, .30), sade(a, y - .01, .30)]) for y in ys]); r0 = sade(a, yv, .2) + .013; kalt = max(float(np.nanmax((rs + .0135 - r0)[2:] / (yv - ys)[2:])), .10)      # kallistuu ulospäin juuri sen verran, että lonkka jää alle
-        kes = np.array([0, 0, AKSELI]); alas = np.array([0, -1.0, 0]) + ulos * kalt - sivu * .10 * np.sign(a) * -1; alas /= np.linalg.norm(alas); u2 = ulos - alas * (ulos @ alas); u2 /= np.linalg.norm(u2); s2 = np.cross(alas, u2); p0 = kes + ulos * r0 + np.array([0, yv, 0])
-        def putki(asemat, sivuja=16): W = np.concatenate([p0 + alas * t + (np.cos(x := np.linspace(0, 2 * np.pi, sivuja, endpoint=False)))[:, None] * s2 * l + np.sin(x)[:, None] * u2 * w for t, l, w in asemat]); j = np.arange(sivuja); f = np.concatenate([np.stack([q * sivuja + j, q * sivuja + (j + 1) % sivuja, (q + 1) * sivuja + (j + 1) % sivuja, (q + 1) * sivuja + j], 1) for q in range(len(asemat) - 1)]); return W, f
-        W1, F1 = putki([(.046, .0002, .0002), (.046, .0125, .0085), (.050, .0140, .0095), (.054, .0132, .0088), (.090, .0118, .0078), (.125, .0098, .0064), (.146, .0070, .0050), (.156, .0040, .0036), (.158, .0002, .0002)]); W2, F2 = putki([(-.004, .0090, .0028), (.012, .0060, .0024), (.030, .0060, .0024), (.050, .0090, .0040)]); W2 = W2 - u2 * .0065
-        self.tuppi = kiinni(Q.verkko(f"{self.nimi}_tuppi", np.concatenate([W1, W2]) @ C.T, np.concatenate([F1, F2 + len(W1)]), nahka, silea=True), "root")
-        W3, F3 = putki([(-.020, .0002, .0002), (-.020, .0082, .0070), (-.016, .0100, .0084), (.004, .0094, .0080), (.024, .0104, .0086), (.038, .0094, .0080), (.044, .0088, .0076)]); W4, F4 = putki([(.040, .0096, .0084), (.048, .0096, .0084), (.048, .0002, .0002)])
-        self.puukko = kiinni(Q.verkko(f"{self.nimi}_puukko", W3 @ C.T, F3, visa, silea=True), "root"); self.hela = kiinni(Q.verkko(f"{self.nimi}_hela", W4 @ C.T, F4, messinki, silea=True), "root"); (J / "build/osa2/poika").mkdir(parents=True, exist_ok=True); np.savez(J / "build/osa2/poika/tuppi.npz", v=np.concatenate([W1, W3, W4]), vyo=V); print("puukko: tuppi kallistuu", round(math.degrees(math.atan(kalt)), 1), "astetta, kärki korkeudella", round(float((p0 + alas * .158)[1]), 3))
+        nahka, q, ul = PO.uusi("Vyönahka"); b = q.n("ShaderNodeBsdfPrincipled", {"Base Color": q.vari(q.ala(q.kohina(q.n("ShaderNodeTexCoord", ulos="Object"), 46, 4, .6), .3, .7), (.050, .034, .025), (.112, .074, .050)), "Roughness": .62, "Specular IOR Level": .3}); q.t.links.new(b.outputs[0], ul.inputs[0])
+        ryhmat = {g.index: g.name for g in ob.vertex_groups}; painot = lambda i: [(ryhmat[g.group], g.weight) for g in ob.data.vertices[int(i)].groups if ryhmat[g.group] in self.luut]
+        yv, m_ = VYO - .014, 96; k = np.linspace(-np.pi, np.pi, m_, endpoint=False); dk_ = np.angle(np.exp(1j * (ku[None] - k[:, None]))); w = np.exp(-(dk_ / .055) ** 2 - ((v[:, 1] - yv) / .009) ** 2) + 1e-12; R = np.maximum((w * r).sum(1) / w.sum(1), np.array([np.nan_to_num(sade(a, yv, .045, .008), nan=0) for a in k]) - .0010); R = (np.roll(R, 1) + 2 * R + np.roll(R, -1)) / 4 + .0014      # vyö lepää tiukasti housujen päällä: säde mitataan pinnasta samasta suunnasta
+        V = np.concatenate([np.stack([(R + dr) * np.sin(k), np.full(m_, yv + dy), (R + dr) * np.cos(k) + AKSELI], 1) for dr, dy in ((0, -.0095), (.0024, -.0088), (.0028, 0), (.0024, .0088), (0, .0095))]); i = np.arange(m_); F = np.concatenate([np.stack([a * m_ + i, a * m_ + (i + 1) % m_, b * m_ + (i + 1) % m_, b * m_ + i], 1) for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 0))])
+        vo = Q.verkko(f"{self.nimi}_vyo", V @ C.T, F, nahka, silea=True)
+        for i_, x in enumerate(V):                                                         # painot lähimmästä housujen kärjestä
+            for ni, w in painot(((v - x) ** 2).sum(1).argmin()): (vo.vertex_groups.get(ni) or vo.vertex_groups.new(name=ni)).add([i_], w, "REPLACE")
+        self._luuta_pitkin(vo, 0); vo.modifiers["Luusto"].use_deform_preserve_volume = False; self.osat.append(vo)
+        a = PU.KULMA; ulos = np.array([math.sin(a), 0, math.cos(a)]); p0 = np.array([0, yv, AKSELI]) + ulos * (float(np.interp(a, k, R)) + .0028); self._kiinni = p0, ulos, painot(((v - p0) ** 2).sum(1).argmin()); lon = np.flatnonzero((v[:, 1] > .42) & (v[:, 1] < VYO) & (v[:, 0] < .03)); nimet = list(self.luut); W = np.zeros((len(lon), len(nimet)))
+        for m, i_ in enumerate(lon):
+            for ni, w in painot(i_): W[m, nimet.index(ni)] = w
+        j_ = np.argsort(-W, 1)[:, :5]; w_ = np.take_along_axis(W, j_, 1); self._lonkka = v[lon], j_, w_ / (w_.sum(1, keepdims=True) + 1e-9), nimet; U = PU.kappaleet(self.nimi, ("tuppi", "kahva", "hela")); self.tuppi, self.kahva, self.hela = U["tuppi"], U["kahva"], U["hela"]; self.osat += list(U.values()); self.heilu = self._paita_m0 = None
+
+    def _tuppi_lonkalla(self):
+        """Joka ruudulta maailmassa: kiinnityskohta vyöllä, suunnat ulos ja alas sekä housujen kärjet oikean lonkan ja reiden seudulta (samoilla luupainoilla kuin housut)."""
+        p0, ulos, painot = self._kiinni; b = lambda x: C @ np.asarray(x, float); luu = {l: b(d["paa"]) for l, d in self.luut.items()}; su = sum(w for _, w in painot); p = sum(w / su * (np.einsum("nij,j->ni", self.Gb[l], b(p0) - luu[l]) + self.P[l]) for l, w in painot); G = self.Gb["root"]; v, j, w, nimet = self._lonkka; k = sorted({int(q) for q in j[w > 1e-4]}); V = np.zeros((len(p), len(v), 3), np.float32)
+        for q in k: l = nimet[q]; pa = (w * (j == q)).sum(1); m = np.flatnonzero(pa > 1e-4); V[:, m] += (pa[m][None, :, None] * (np.einsum("nij,mj->nmi", self.Gb[l], v[m] @ C.T - luu[l]) + self.P[l][:, None])).astype(np.float32)
+        return p, np.einsum("nij,j->ni", G, b(ulos)), np.einsum("nij,j->ni", G, b([0, -1.0, 0])), V
+
+    def esita(self, e, ruudut, kourat=.3, pidot=None):
+        """Kuin hahmon esita, ja tuppi heiluu vyöllä omalla painollaan. pidot = piirrosten numerot: heilunta lasketaan jatkuvasta liikkeestä (ensimmäinen kutsu) ja pidetään samoilla ruuduilla kuin asento (toinen kutsu)."""
+        super().esita(e, ruudut, kourat)
+        if not hasattr(self, "tuppi") or len(ruudut) < 9: return                           # paidan muotoilu rakennusvaiheessa
+        if pidot is None or self.heilu is None: L = self._tuppi_lonkalla(); R, osuu = PU.heilunta(*L); self.heilu, pidot = (R, L[0]), None; ku = np.degrees(np.arccos(np.clip(-R[:, 2, 1], -1, 1))); print(f"tuppi: kallistuu {np.median(ku):.0f} astetta, enintään {ku.max():.0f}, lepää lonkalla {100 * (osuu > 0).mean():.0f} % ajasta", flush=True)
+        R, p = self.heilu if pidot is None else (self.heilu[0][pidot], self.heilu[1][pidot]); PU.aseta((self.tuppi, self.kahva, self.hela), ruudut, R, p)
+
+    def tyhjenna(self, ruudut, t, alkaen):
+        """Tuppi on tyhjä hetkestä alkaen (True = koko otoksen): kahva ja messinki pois."""
+        for ob in (self.kahva, self.hela):
+            for f, x in zip(ruudut, t): ob.hide_render = bool(alkaen is True or x >= alkaen); ob.keyframe_insert("hide_render", frame=int(f))
+
+    def kastu(self, ruudut, t, alkaen):
+        """Vyötäröä myöten märkä hetkestä alkaen: housut, vyö ja tuppi tummuvat ja kiiltävät, paidan helma harmaantuu ja kaulusta kohti kuivuu."""
+        for ni in ("Sarka", "Vyönahka", "Tuppinahka", "Pellava"):
+            for m in (x for ob in self.osat for x in ob.data.materials if x and x.name.split(".")[0] == ni):
+                nt = m.node_tree
+                if "marka" in nt.nodes: continue
+                s = solmut.S(nt); a = nt.nodes.new("ShaderNodeValue"); a.name = "marka"; k = a.outputs[0]; k = s.m("MULTIPLY", k, s.ala(s.n("ShaderNodeSeparateXYZ", {"Vector": s.attr("lepo")}, "Y"), VYO + .045, VYO + .115, 1, 0)) if ni == "Pellava" else k
+                for b in [x for x in nt.nodes if x.type in ("BSDF_PRINCIPLED", "BSDF_TRANSLUCENT")]:
+                    i = b.inputs["Base Color" if b.type == "BSDF_PRINCIPLED" else "Color"]; v = i.links[0].from_socket if i.is_linked else tuple(i.default_value)[:3]; nt.links.new(s.vari(k, v, s.v("MULTIPLY", v, (.74, .74, .73) if ni == "Pellava" else (.78, .74, .71) if ni == "Tuppinahka" else (.50, .48, .47))), i)
+                    if b.type == "BSDF_PRINCIPLED": nt.links.new(s.ala(k, 0, 1, b.inputs["Roughness"].default_value if not b.inputs["Roughness"].is_linked else .5, .34), b.inputs["Roughness"]); nt.links.new(s.ala(k, 0, 1, b.inputs["Specular IOR Level"].default_value, .5), b.inputs["Specular IOR Level"])
+                for f, x in zip(ruudut, t): a.outputs[0].default_value = float(alkaen is True or x >= alkaen); a.outputs[0].keyframe_insert("default_value", frame=int(f))
 
     def _kuultava_iho(self):
         """Valo kulkee ihon sisällä (Principled, Subsurface): vastavalossa korvat, sormet ja nenänpää kuultavat punaista, ja varjon raja on pehmeä ja lämmin."""
@@ -257,7 +281,7 @@ class Poika8(H.Ihminen):
     # ----- rajapinta kuvaus.py:lle -----
     def laske_paita(self, alku, loppu, talteen=None, loki=None, liike_alku=None):
         """Paidan muoto joka ruudulta luuston mukana. Kangasta ei lasketa eikä tiedostoa lueta, joten muoto vastaa aina juuri tätä liikettä. Ilman liike_alkua viimeinen muoto jää voimaan."""
-        muodot = []
+        muodot = []; self._paita_m0 = (loppu if liike_alku is None else liike_alku) - alku
         for f in range(alku if liike_alku is None else liike_alku, loppu + 1):
             if liike_alku is None and f < loppu: continue
             bpy.context.scene.frame_set(f); muodot.append(self._muoto())
@@ -277,7 +301,12 @@ class Poika8(H.Ihminen):
             if q.name != "Pehmennys": ob.modifiers.remove(q)
         ob.parent = None; ob.matrix_world = PO.H.Matrix.Identity(4); ob.modifiers["Pehmennys"].show_viewport = True; self.aseta_paita(0)
 
-    def aseta_paita(self, i): self.paita.data.vertices.foreach_set("co", self.muodot[i].astype(np.float32).ravel()); self.paita.data.update()
+    def aseta_paita(self, i): self.paita.data.vertices.foreach_set("co", self._kahvan_alle(self.muodot[i], i).astype(np.float32).ravel()); self.paita.data.update()
+
+    def _kahvan_alle(self, V, i):
+        """Puukon kahva painaa vyön yli pussittavaa paitaa sisään, ettei kangas tule kahvan läpi."""
+        if self._paita_m0 is None or self.heilu is None or self._paita_m0 + i >= len(self.heilu[0]): return V
+        R, p = self.heilu[0][self._paita_m0 + i], self.heilu[1][self._paita_m0 + i]; q = (V - p) @ R; x, z = q[:, 0] / .0165, (q[:, 2] - PU.AKS) / .0135; m = (q[:, 1] > -.030) & (q[:, 1] < .060) & (np.abs(x) < 1) & (q[:, 2] > -.03) & (z < 1.3); tausta = PU.AKS - .0135 * np.sqrt(np.clip(1 - x * x, 0, 1)); d = np.where(m, np.minimum(tausta - q[:, 2], 0), 0) * np.clip((q[:, 1] + .030) / .018, 0, 1); return V + d[:, None] * R[:, 2]
 
 
 RAJA = np.array([(.060, 1.300), (.0635, 1.262), (.0655, 1.246), (.074, 1.247), (.081, 1.262), (.089, 1.277), (.100, 1.290), (.111, 1.303), (.118, 1.322), (.112, 1.345), (.060, 1.345)])      # pulisongin ja ohimon hiusraja sivulta (syvyys z, korkeus y), mitattu Edelfeltin rantapojista korvan ja silmän suhteen
@@ -316,5 +345,8 @@ def lahikuva(h, siemen=21):
     if "laskos" in me.attributes: q = np.empty(n, np.float32); me.attributes["laskos"].data.foreach_get("value", q); me.attributes["laskos"].data.foreach_set("value", (q + np.clip(-d, 0, .0016) * .5).astype(np.float32))
 
 
+HAHMO = (8, 9, 10, 11, PU.NUMERO, PU.HELA)                                                         # samat kuin taulu.HAHMO, jota ei voi ladata Blenderissä
+
+
 def numerot(h):
-    for q in h.osat: q.pass_index = 9 if q.name.endswith("paita") else 10 if q.name.endswith(("housut", "vyo", "tuppi", "puukko", "hela")) else 11 if q.name.endswith("hius") else 8
+    for q in h.osat: q.pass_index = 9 if q.name.endswith("paita") else PU.HELA if q.name.endswith("hela") else PU.NUMERO if q.name.endswith(("tuppi", "kahva")) else 10 if q.name.endswith(("housut", "vyo")) else 11 if q.name.endswith("hius") else 8

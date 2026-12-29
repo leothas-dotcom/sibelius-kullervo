@@ -4,7 +4,8 @@ import numpy as np
 
 from maalari import hx, sumea
 
-JARJ = [0, 2, 3, 4, 12, 14, 5, 13, 6, 7, 10, 8, 15, 9, 11]                                # kaukaa lähelle; 12 joutsenet, 14 poikanen
+JARJ = [0, 2, 3, 4, 12, 14, 5, 13, 6, 7, 10, 16, 17, 8, 15, 9, 11]                            # kaukaa lähelle; 12 joutsenet, 14 poikanen, 16 puukko ja tuppi, 17 messinkihela
+HAHMO = (8, 9, 10, 11, 16, 17)                                                                # poika: iho, paita, housut, tukka, puukko
 
 
 def kanta(k):

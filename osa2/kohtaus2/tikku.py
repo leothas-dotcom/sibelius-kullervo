@@ -23,6 +23,7 @@ def lataa(nimi):
     return sys.modules["k2_" + nimi]
 
 
+import puukko as PU                                                                       # noqa: E402
 LI = lataa("liikkeet"); OT, K, M, LE = LI.OT, LI.K, LI.M, lataa("leikki"); C = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]]); COS, SIN = math.cos(OT.KORKEUS), math.sin(OT.KORKEUS); PALJE = .012      # vaatteen paksuus
 VARIT = np.array([(70, 72, 84), (205, 222, 232), (120, 190, 225), (150, 185, 225)], float)
 
@@ -47,6 +48,17 @@ class Poika:
     def karjet(self, e, i):
         G = K.taydenna(self.luut, {l: g[i:i + 1] for l, g in e.G.items()}, 1); P = K.nivelet(self.luut, G, e.L[i:i + 1]); R = np.stack([G[l][0] for l in self.nimet]); T = np.stack([P[l][0] - G[l][0] @ self.luut[l]["paa"] for l in self.nimet])
         return (np.einsum("nk,nkab,nb->na", self.w, R[self.j], self.v) + np.einsum("nk,nka->na", self.w, T[self.j])) @ C.T
+
+
+    def tuppi(self, e):
+        """Isän puukko vyöllä koko liikkeen ajan niin kuin Blenderissä (puukko.heilunta): kehykset ja kiinnityskohdat. Housut = kehon pinta + 11 mm."""
+        if not hasattr(self, "_vyo"):
+            v, a = self.v, PU.KULMA; W = np.zeros((len(v), len(self.nimet)), np.float32); np.put_along_axis(W, self.j, self.w, 1); kasi = W[:, [i for i, l in enumerate(self.nimet) if l.startswith(("wrist", "finger", "metacarpal", "lowerarm", "upperarm"))]].sum(1) > .3; y0, ak = .779, .012; ku, r = np.arctan2(v[:, 0], v[:, 2] - ak), np.hypot(v[:, 0], v[:, 2] - ak); u = np.array([math.sin(a), 0, math.cos(a)]); m = (np.abs(np.angle(np.exp(1j * (ku - a)))) < .12) & (np.abs(v[:, 1] - y0) < .015) & ~kasi; al = np.flatnonzero((v[:, 1] > .40) & (v[:, 1] < .86) & (v[:, 0] < .02) & ~kasi); self._vyo = np.array([0, y0, ak]) + u * (float(r[m].max()) + .0115) - self.luut["root"]["paa"], u, al, v[al] + self._normaali(v)[al] * .011
+        p0, u, al, vr = self._vyo; G = K.taydenna(self.luut, dict(e.G), e.n); P = K.nivelet(self.luut, G, e.L); V = np.zeros((e.n, len(al), 3)); R = G["root"]
+        for q, l in enumerate(self.nimet):
+            pa = (self.w[al] * (self.j[al] == q)).sum(1); m = np.flatnonzero(pa > 1e-4)
+            if len(m): V[:, m] += pa[m][None, :, None] * (np.einsum("nij,mj->nmi", G[l], vr[m] - self.luut[l]["paa"]) + P[l][:, None])
+        p = (np.einsum("nij,j->ni", R, p0) + P["root"]) @ C.T; return PU.heilunta(p, np.einsum("nij,j->ni", R, u) @ C.T, np.einsum("nij,j->ni", R, np.array([0, -1.0, 0])) @ C.T, V @ C.T)[0], p
 
 
 def otos(nimi, fps=24): q = OT.OTOKSET[nimi]; return types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * fps)) + 1) / fps)
@@ -213,21 +225,24 @@ class Kosketus:
     """Käsi vartaloa, reisiä ja päätä vasten sekä tuppi lonkkaa ja käsiä vasten koko ehjästä pinnasta (mm, miinus = sisällä; vaatteen 12 mm mukana). Sama mittaus otoksille (valit) ja paljaille tallenteille (tallenteet)."""
     NM = ("pää", "vartalo", "reisi", "jalka")
     def __init__(self, pk):
-        W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); W /= W.sum(1, keepdims=True); y = pk.v[:, 1]; ry = lambda *a: W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(a)]].sum(1); f = J / "build/osa2/poika/tuppi.npz"; self.pk, self.tu = pk, np.load(f)["v"][::2] - pk.luut["root"]["paa"] if f.exists() else None
+        W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); W /= W.sum(1, keepdims=True); y = pk.v[:, 1]; ry = lambda *a: W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(a)]].sum(1); self.pk, X = pk, PU.muoto(); self.tu = np.concatenate([X["tuppi"][0][15 * 32::5], X["kahva"][0][::5], X["hela"][0][:320:4]])
         self.kasi = {q: np.flatnonzero(ry("wrist." + q, "finger", "metacarpal") * (pk.v[:, 0] * (1 if q == "L" else -1) > 0) > .5) for q in "LR"}; self.kasiv = ry("wrist", "finger", "metacarpal", "lowerarm", "upperarm", "shoulder", "clavicle") > .25; self.runko = np.flatnonzero(~self.kasiv); self.osa = np.where(y >= 1.08, 0, np.where(y > .72, 1, np.where(y > .38, 2, 3))); self.tul = {}
     def _mitta(self, v, nn, p, ma, luokka, ko, nimet, t):
         dk, jk = cKDTree(v[ma]).query(p, k=9); jk = ma[jk]; dd, jj = dk[:, 0], jk[:, 0]; sis = (((p[:, None] - v[jk]) * nn[jk]).sum(-1) < 0).mean(1) > .6; d = (np.where(sis, -dd, dd) - ko[jj]) * 1000; lu = luokka[jj]      # sisällä vain, jos useimmat lähikärjet sanovat niin: yksi korvan tai suun sisäpinnan kärki käänsi etumerkin
         for k in np.unique(lu): self.tul[nimet[k]] = min(self.tul.get(nimet[k], (1e9, 0)), (float(d[lu == k].min()), t))
+    def tuppi(self, e, i):
+        """Puukon ja tupen pinnan pisteet ruudussa i."""
+        if getattr(self, "_e", None) is not e: self._e, self._h = e, self.pk.tuppi(e)
+        return self.tu @ self._h[0][i].T + self._h[1][i]
     def lisaa(self, e, i, v, juuri, t):
-        nn = self.pk._normaali(v)
-        if self.tu is not None: self._mitta(v, nn, (self.tu @ e.G["root"][i].T + juuri) @ C.T, np.arange(len(v)), self.kasiv.astype(int), np.where(self.kasiv, 0.0, .008), ("tuppi-lonkka", "tuppi-käsi"), t)
+        nn = self.pk._normaali(v); self._mitta(v, nn, self.tuppi(e, i), np.arange(len(v)), self.kasiv.astype(int), np.where(self.kasiv, 0.0, .008), ("tuppi-lonkka", "tuppi-käsi"), t)
         for p in "LR": self._mitta(v, nn, v[self.kasi[p]], self.runko, self.osa, np.where(self.osa == 0, 0.0, .012), [f"käsi{p}-{q}" for q in self.NM], t)
     def viat(self, raja=-4): return {n: x for n, x in self.tul.items() if x[0] < raja}
 
 
 def valit(nimet):
     """Meneekö hän minkään läpi: oikea keho joka toisesta ruudusta puita, kiviä ja maata vasten. Tukan paksuus 35 mm ja vaatteen 12 mm lasketaan mukaan. Ajetaan aina ennen renderöintiä (Niko 28.12.2026: mikään ei mene toisen asian läpi)."""
-    pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True; f = J / "build/osa2/poika/tuppi.npz"; tu = np.load(f)["v"][::2] if f.exists() else None; ala = (pk.v[:, 1] > .40) & (pk.v[:, 1] < .86) & (np.abs(pk.v[:, 0]) < .19); kasi = pk.v[:, 1] < 0; W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); kasi = W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("wrist", "finger", "metacarpal", "lowerarm"))]].sum(1) > .5
+    pk = Poika(); h = types.SimpleNamespace(luut=pk.luut); paksu = np.where(pk.v[:, 1] > 1.24, .035, PALJE); kaikki = True; ala = (pk.v[:, 1] > .40) & (pk.v[:, 1] < .86) & (np.abs(pk.v[:, 0]) < .19); kasi = pk.v[:, 1] < 0; W = np.zeros((len(pk.v), len(pk.nimet)), np.float32); np.put_along_axis(W, pk.j, pk.w, 1); kasi = W[:, [i for i, l in enumerate(pk.nimet) if l.startswith(("wrist", "finger", "metacarpal", "lowerarm"))]].sum(1) > .5
     for ni in (nimet.split(",") if "," in nimet or nimet in OT.OTOKSET else nimet):
         k1 = ni.islower()                                                                 # pienet kirjaimet = kohtaus 1, sama mittaus rannalla
         if k1:
@@ -238,6 +253,7 @@ def valit(nimet):
         maa_ = (lambda x, y: L1.maa(x, y)) if k1 else (lambda x, y: OT.korkeus(q["maa"], x, y)); a, b = q.get("nakyy", q["t"][0]), q["t"][1]; o = types.SimpleNamespace(t=q["t"][0] + np.arange(int(round((q["t"][1] - q["t"][0]) * 24)) + 1) / 24); e = L1.esitys(q, o, h, lambda k, t: (*O1.rata(ni, k)(t)[:2], .7)) if k1 else LI.esitys(ni, o, h); E = [] if k1 else esteet(q["maa"]); lah, maassa, tup = (9.0, "-", 0.0), (9.0, 0.0), (9.0, 0.0, ""); syva = (9.0, 0.0); KO = Kosketus(pk); juuri = e.P()["root"]
         for i in range(0, e.n, 2):
             if o.t[i] < a - .01: continue
+            if k1 and q.get("kuoppa"): L1.RV.SORTUMA = O1.SORTUMA if o.t[i] > q["kuoppa"][0] - .15 else 0.0
             v = pk.karjet(e, i)
             for nm, x, y, r, z1 in E:
                 if abs(v[:, 0].mean() - x) > 1.6 or abs(v[:, 1].mean() - y) > 1.6: continue
@@ -245,7 +261,7 @@ def valit(nimet):
                 if d.min() < lah[0]: lah = (float(d.min()), nm, float(o.t[i]))
             if i % 4 == 0:
                 KO.lisaa(e, i, v, juuri[i], float(o.t[i]))
-                if KO.tu is not None: w_ = (KO.tu @ e.G["root"][i].T + juuri[i]) @ C.T; KO.tul["tuppi-maa"] = min(KO.tul.get("tuppi-maa", (1e9, 0)), (float((w_[:, 2] - np.asarray(maa_(w_[:, 0], w_[:, 1]))).min()) * 1000 + 18, float(o.t[i])))      # heinä ja sammal antavat 18 mm periksi
+                w_ = KO.tuppi(e, i); KO.tul["tuppi-maa"] = min(KO.tul.get("tuppi-maa", (1e9, 0)), (float((w_[:, 2] - np.asarray(maa_(w_[:, 0], w_[:, 1]))).min()) * 1000 + 18, float(o.t[i])))      # heinä ja sammal antavat 18 mm periksi
             po = np.asarray(maa_(v[:, 0], v[:, 1])); g_ = v[:, 2] - po
             if k1: ve = po < -.06; syva = min(syva, (float(g_[ve].min()), float(o.t[i]))) if ve.any() else syva; g_ = np.where(ve, 9.0, g_)      # veden alla pehmeä hiekkapohja antaa periksi: enintään 6 cm
             maassa = min(maassa, (float(g_.min()), float(o.t[i])))

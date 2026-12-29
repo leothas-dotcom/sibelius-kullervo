@@ -61,7 +61,13 @@ def kasi(e, h, t, p, nimi, ajat, pois):
 
 
 def esitys(q, o, h, linnut=None):
-    """linnut(k, t) -> (x, y, z) joutsenen pää, jos hän katsoo lintua."""
+    """linnut(k, t) -> (x, y, z) joutsenen pää, jos hän katsoo lintua. kuoppa = (hetki, jalka, syvyys): pohja loppuu juuri sen askelen alta. Askelen paikka haetaan ensin tasaisella pohjalla, ja reuna tulee sen eteen (rantavesi.KUOPPA, sama pohja Blenderissä)."""
+    if q.get("kuoppa"):
+        t0, p, syv = q["kuoppa"]; RV.KUOPPA, RV.SORTUMA = None, 0.0; P = _esitys(q, o, h, linnut).P(); i = int(np.argmin(np.abs(np.asarray(o.t) - t0))); v, a = P[f"toe2-1.{p}"][i], P["root"][max(i - 24, 0)]; k = math.atan2(v[0] - a[0], v[2] - a[2]); RV.KUOPPA = (float(v[0] - .17 * math.sin(k)), float(-v[2] + .17 * math.cos(k)), math.degrees(k), syv)
+    return _esitys(q, o, h, linnut)
+
+
+def _esitys(q, o, h, linnut):
     nimi, ka = q["liike"]; su = math.radians(q["suunta"]); T0 = q["t"][0]
     if nimi == "palat": e = reitilla(q, o, h)
     elif nimi == "seiso": e = seiso(o, h, su)
@@ -86,6 +92,7 @@ def esitys(q, o, h, linnut=None):
         Q, W = np.zeros((e.n, 3)), np.zeros(e.n)
         for a, kohde, *ke in q["katso"]:                                                  # kolmas luku: kuinka kauan katse siirtyy (s)
             u = np.clip((np.asarray(o.t) - a) / (ke[0] if ke else .45), 0, 1); u = (u * u * (3 - 2 * u))[:, None] if a > T0 + .01 else (np.asarray(o.t) >= a - 1)[:, None].astype(float)
+            if kohde is None: W = W * (1 - u[:, 0]); continue                                  # pää niin kuin tallenteessa
             c = np.array([linnut(kohde, t) if isinstance(kohde, int) else kohde for t in o.t], float); c = np.stack([c[:, 0], c[:, 2], -c[:, 1]], 1); Q, W = Q * (1 - u) + c * u, np.maximum(W, u[:, 0])
         e.katso(Q, .85 * W)
     return e

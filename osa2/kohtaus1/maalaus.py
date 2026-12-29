@@ -14,6 +14,7 @@ import numpy as np
 
 J = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(J / "osa2/kohtaus1"), str(J / "osa2/koe")]
 import maalaa_kuva as MK
+import jarvenpohja as JP
 import maalari as MA
 import otokset as OT
 import otokset1 as O
@@ -32,6 +33,7 @@ def rengas(kam, t, tb, x, y, W, H, koko, voima, s0, ela=2.6):
     a = t - tb; R = []; sk = VETO[0] or W / 1440
     if a < 0 or a > ela: return R
     al = voima * (1 - S_(a, .13 * ela, ela))
+    if koko > 1.2: al = al * (1 - S_((.12 + 1.05 * a ** .70) * koko, 1.1, 2.2))                 # humpsahduksen iso rengas sulaa aallokkoon parin metrin päässä
     for q, (vari, le) in enumerate((("#f1f2ec", 1.0), ("#56636a", .88))):
         r = (.12 + 1.05 * a ** .70) * le * koko; n = int(16 + 62 * r); f = np.linspace(0, 2 * np.pi, n, endpoint=False) + .4 * s0; u = (np.sin(np.arange(n) * 12.9898 + 7 * s0 + q) * 43758.5453) % 1.0; rr = r * (1 + .025 * np.sin(5 * f + s0) + .018 * (u - .5)); P = lambda f: T.kuvaan(kam, np.stack([x + rr * np.cos(f), y + rr * np.sin(f), 0 * f], 1), W, H); (p, z), (p2, _) = P(f), P(f + .05); d = p2 - p
         L = np.linalg.norm(d, axis=1) * (np.pi / n) / .05 * (.7 + .6 * u); w = (2.0 if q == 0 else 2.2) * sk * np.clip(8 / z, .45, 1.7) * (.7 + .6 * u); vo = np.clip(.45 + .40 * np.sin(2 * f + 1.7 * s0) + .30 * np.sin(5 * f + s0), .05, 1); R.append(np.column_stack([p, np.arctan2(d[:, 1], d[:, 0]), L, L, w, 0 * L, np.tile(hx(vari), (n, 1)), (.72 if q == 0 else .66) * al * vo, np.full(n, .45), (97 * s0 + np.arange(n)) % 997]))
@@ -109,6 +111,12 @@ def roiske(kam, t, t0, x, y, koko, W, H, s0, este):
     S = np.column_stack([p, r.normal(0, .12, n), L, L, w, 0 * L, np.where((r.random(n) < .6)[:, None], hx("#f3f3ec"), hx("#b9cfde")), np.clip(.75 * (1 - a / 1.45), 0, 1) * r.uniform(.5, 1, n), np.full(n, .5), (s0 * 77 + np.arange(n)) % 997])[ok]; U.insert(0, S[~este(S[:, 0].astype(int), S[:, 1].astype(int), d[ok])]); return U
 
 
+def _raaka(D, i, _m={}):
+    """Renderöity kuva ennen maalausta (0-1)."""
+    if _m.get("k") != (str(D), i): _m.update(k=(str(D), i), c=cv2.imread(str(D / f"{i:05d}.jpg"))[..., ::-1].astype(np.float32) / 255)
+    return _m["c"]
+
+
 def ruutu(o, D, i, raja):
     q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; irti, TA, RO = tapahtumat(o, D); kam = q["kamera"]; joutsenet = [OT.rata(o, k)(t) for k in range(3)] if q.get("joutsenet") else []; ed_ = [OT.rata(o, k)(t - .5) for k in range(3)] if joutsenet else []; vauhti = [math.hypot(a[0] - b[0], a[1] - b[1]) * 2 for a, b in zip(joutsenet, ed_)]
     jalat = np.load(D / "kohdat.npz")["jalka"]; oma = np.linalg.norm(np.array([*jalat[min(i, len(jalat) - 1)].mean(0)[:2], .6]) - np.array(kam[0])); Hk, Wk = np.load(D / f"{i:05d}.npz")["esi"].shape
@@ -126,10 +134,12 @@ def ruutu(o, D, i, raja):
             for j_, ((ta, xa, ya), (tb, xb, yb)) in enumerate(zip(PO[:-1], PO[1:])):                        # kivi on ollut nyrkissä: se nähdään vasta vedessä
                 if ta <= t < tb: u = (t - ta) / (tb - ta); f = lambda u: (xa + (xb - xa) * u, ya + (yb - ya) * u, 4 * u * (1 - u) * .34 * .66 ** j_); p0, p1 = ku([f(max(0, u - .3)), f(u)]); d = p1 - p0; L = max(3.2 * sk, np.hypot(*d) * .22); K.append([*((p0 + p1) / 2), math.atan2(d[1], d[0]), L, L, 3.0 * sk, 0, *hx("#4a4540"), .85, .5, 5])
             if K: ed = im.copy(); MA.maalaa(im, hg, np.array(K, np.float32), B); im = np.where(np.isin(E, (0, 3, 4))[..., None], im, ed)
-        este = lambda a, b, d: np.isin(E[b, a], (8, 9, 10, 11)) & (d > oma + .05); K = sum((roiske(kam, t, tb, x, y, ko, W, H, 3 + j, este) for j, (tb, x, y, ko) in enumerate(RO)), [])
+        este = lambda a, b, d: np.isin(E[b, a], T.HAHMO) & (d > oma + .05); K = sum((roiske(kam, t, tb, x, y, ko, W, H, 3 + j, este) for j, (tb, x, y, ko) in enumerate(RO)), [])
         if K:
             K = np.concatenate(K).astype(np.float32)
             if len(K): tipat(im, hg, K)
+        ki = E == 17                                                                      # messinkihela kiiltää joka kuvassa: vaalea töpäys sen kirkkaimmassa kohdassa. Siitä puukon tunnistaa, ja kiilto puuttuu, kun tuppi on tyhjä
+        if ki.sum() > 1: C_ = cv2.GaussianBlur(_raaka(D, i) @ np.array([.3, .59, .11], np.float32), (0, 0), .8) * ki; b, a = np.unravel_index(int(C_.argmax()), C_.shape); r = max(1.15 * sk, .20 * math.sqrt(ki.sum())); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); m = (.92 * np.exp(-(((xx - a) / (1.5 * r)) ** 2 + ((yy - b) / r) ** 2) ** 1.5))[..., None] * cv2.GaussianBlur(ki.astype(np.float32), (0, 0), .9)[..., None].clip(0, .5) * 2; im = im * (1 - m) + m * np.array([1.0, .94, .66], np.float32)
         linnut(im, hg, o, t, kam, W, H); return im
     def savy(x, y, e, r):
         H = Hk; u = puolinuotti(t); v = np.where(r > .5, u % 2, (u + 1) % 2); r2 = (r * 7919) % 1.0; k = (r2 < .22) * .10 * np.exp(-1.5 * v) * S_(v, 0, .12)       # basson keinu
@@ -140,6 +150,7 @@ def ruutu(o, D, i, raja):
     def savytys(P, E):                                                                    # värit aukeavat laulussa täyteen kesään ja sammuvat 35,5-38 yläsävelten mukana; 51,3 outo sointu tuo kohtauksen ainoan pilven varjon
         H, W = E.shape; g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; la = S_(t, LAULU[0] - 1.1, LAULU[0] + .5) * (1 - S_(t, cue("0.34b", .9), cue("0.38a"))); k = 1 + .10 * la - .08 * S_(t, cue("0.47a"), cue("pilvi_auringon_eteen", .2)); va = np.array([1.0, 1.0, 1.0]) * (1 + .03 * la) + np.array([.014, .006, -.012]) * la + np.array([-.014, -.003, .010]) * S_(t, cue("vesi_liian_syvaa", .5), cue("rantaan_kahlaus", 1))
         k = np.where((E == 8)[..., None], k * (1 - .16 * la), k).astype(np.float32); im = (g + (P - g) * k) * np.where(np.isin(E, (8, 9))[..., None], 1 + (va - 1) * .35, va)      # iho ja paita eivät kellastu
+        if q.get("housut"): g = (im @ np.array([.3, .59, .11], np.float32))[..., None]; im = np.where((E == 10)[..., None], (g + (im - g) * .45) * q["housut"] * np.array([1.05, 1.0, .97]) + np.array([.032, .028, .025]), im)      # läheltä tumman kankaan sävyt saavat erottua
         im = np.where((E == 8)[..., None], np.where(im > .74, .74 + .235 * np.tanh((im - .74) / .235), im), im)      # kirkas iho ei pala puhki
         if OT.OTOKSET[o].get("rantaan"): im = np.clip((im - .56) * 1.16 + .535, 0, 1); g = (im @ np.array([.3, .59, .11], np.float32))[..., None]; im = (g + (im - g) * .84) * np.array([.985, 1.0, 1.03])                  # järveltä rantaan katsottaessa aurinko on selän takana: hiukan lisää kontrastia
         if t > cue("rantaan_kahlaus", 2):                                                                      # varjo nousee rannalta hänen ylitseen ja pysähtyy: joutsenet jäävät aurinkoon
@@ -147,11 +158,25 @@ def ruutu(o, D, i, raja):
         return im
     az = math.radians(q["aurinko_az"]) if "aurinko_az" in q else AURINKO[0]
     def valo(P, C, E, nor): return VA.valaise(P, C, E, nor, kam, VA.aurinko((-math.sin(az), math.cos(az)), AURINKO[1]), "ranta", t=t)
-    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, [((5,), "kivi", None), ((6,), "runko", None), ((4,), "vesi", None), ((0,), "taivas", None)])
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, savy, raja[0], None, t, savytys, valo if os.environ.get("VALO") != "0" else None, [((5,), "kivi", None), ((6,), "runko", None), ((4,), "vesi", None), ((0,), "taivas", None)], vedot=q.get("vedot"))
+
+
+def pohjaruutu(o, D, i, raja):
+    """Kuva veden alta (jarvenpohja.py). Valo lankeaa pinnasta leveinä, tuskin näkyvinä säteinä, ja kun puukon kärki osuu pohjaan, siitä nousee pieni hiekkapilvi, joka vajoaa takaisin."""
+    q = OT.OTOKSET[o]; t = q["t"][0] + i / 24; kam = q["kamera"]
+    def savytys(P, E):
+        H, W = E.shape; y, x = np.mgrid[0:H, 0:W].astype(np.float32); x, y = x / W, y / W; u = x * math.cos(.62) + y * math.sin(.62); v = -x * math.sin(.62) + y * math.cos(.62); s = sum(a * np.sin(f * u + p + w * t) for a, f, p, w in ((.5, 17, 1.0, .35), (.35, 29, 2.2, -.28), (.25, 47, .3, .5))); s = np.clip(s, 0, 1) * S_(v, .55, -.35) * S_(x, .25, .95); k = np.where(E == 0, .16, np.where(E == 5, .05, 0)) * s; P = P + k[..., None] * np.array([1.0, .97, .62], np.float32) * (.35 + P)
+        g = (P @ np.array([.3, .59, .11], np.float32))[..., None]; r = np.hypot(x - .5, (y - H / W / 2) * 1.2); P = g + (P - g) * np.where(np.isin(E, (16, 17)), 1.20, 1.06)[..., None]; P = np.clip((P - .42) * 1.20 + .40, 0, 1); sy = S_(x + .35 * (H / W - y), .55, 1.15) * np.isin(E, (0, 5, 7)); return P * (1 - .24 * S_(r, .30, .68))[..., None] * (1 - sy[..., None] * np.array([.24, .13, .20], np.float32))      # syvän puoli tummuu vihreäksi
+    def lisa(im, hg, B, E, R):
+        H, W = E.shape; a = t - q["osuu"]
+        if not 0 < a < 2.6: return im
+        r = np.random.default_rng(17); n = 150; f = r.uniform(0, 2 * np.pi, n); v = r.random(n); no = JP.normaali(*JP.KOHTA); ti = np.array([JP.N_[0], JP.N_[1], 0]) * .115; e = 1 - math.exp(-2.4 * a); d = (.015 + .13 * v ** .6 * e); X = JP.K + ti + np.stack([d * np.cos(f), d * np.sin(f) * .8, .004 + .085 * e * (1 - v) * np.exp(-.35 * a)], 1) + np.array([0, 0, 1.0]) * (d * np.cos(f) * JP.N_[0] + d * np.sin(f) * .8 * JP.N_[1])[:, None] * -JP.RINNE; p, z = T.kuvaan(kam, X, W, H); m = W * kam[2] / 36 / z; w = np.clip((.010 + .030 * v * e) * m, 2, 60); al = .20 * S_(a, 0, .18) * (1 - S_(a, .9, 2.6)) * (1 - .55 * v); L = w * r.uniform(1.0, 1.7, n)
+        S = np.column_stack([p, r.normal(-.4, .5, n), L, L, w, 0 * L, np.where((r.random(n) < .5)[:, None], hx("#d8c8a0"), hx("#bba87e")), al]).astype(np.float32); ed = im.copy(); tipat(im, hg, S[np.isfinite(S).all(1)]); return np.where(np.isin(E, (16, 17))[..., None], .45 * im + .55 * ed, im)
+    return MK.maalaa(D, f"{i:05d}", f"{i:05d}", lisa, None, raja[0], None, t, savytys, None, [((5,), "hiekka", None), ((7,), "vesikasvi", None), ((0,), "syvyys", None)], vedot={16: (12, 3.0, 2.8, .010, .5), 17: (8, 2.6, 2.8, .010, .5)})
 
 
 def tee(a):
-    o, D, U, i, raja = a; im = ruutu(o, D, i, raja); cv2.imwrite(str(U / f"{i:05d}.jpg"), (im[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95]); return i
+    o, D, U, i, raja = a; im = (pohjaruutu if OT.OTOKSET[o].get("vedenalla") else ruutu)(o, D, i, raja); cv2.imwrite(str(U / f"{i:05d}.jpg"), (im[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95]); return i
 
 
 if __name__ == "__main__":

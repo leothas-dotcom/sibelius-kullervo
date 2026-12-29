@@ -16,7 +16,7 @@ import numpy as np
 T0 = cue("rantaan_kahlaus", 1.2)
 RUNKO_X = .285                                                                         # rungon keskikohta kuvassa
 LIIKKUVAT = (2, 6, 7, 8, 9, 10, 11, 12)                                                  # pilvi, honka, neulaset, poika (iho, paita, housut, tukka), joutsenet: vedot kulkevat pinnan mukana
-JARJ = [0, 2, 3, 4, 12, 5, 13, 6, 7, 10, 8, 9, 11]                                       # kaukaa lähelle
+JARJ = [0, 2, 3, 4, 12, 5, 13, 6, 7, 10, 16, 17, 8, 9, 11]                                       # kaukaa lähelle
 hx = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 S_ = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
 # loitsun viisi hidasta ääntä, korkea huuto ja ryöppy alas (mitattu äänestä)
@@ -118,7 +118,7 @@ def suunnat(E, nor, suu, sk):
     for i in (3, 5, 6, 7, 13): v[E == i] = d[E == i]
     for i in (2, 8, 12): v[E == i] = ym[E == i]
     v[E == 4] = (1, 0); v[E == 0] = (.95, -.30)
-    for i in (9, 10, 11): v[E == i] = (ym * .5 + np.array([0, 1.0]) * np.sign(ym[..., 1:2] + 1e-6))[E == i]
+    for i in (9, 10, 11, 16, 17): v[E == i] = (ym * .5 + np.array([0, 1.0]) * np.sign(ym[..., 1:2] + 1e-6))[E == i]
     v /= np.linalg.norm(v, axis=-1, keepdims=True) + 1e-6; a = np.arctan2(v[..., 1], v[..., 0]); c, s = sumea(np.cos(2 * a).astype(np.float32), 2.2 * sk), sumea(np.sin(2 * a).astype(np.float32), 2.2 * sk)
     a = .5 * np.arctan2(s, c); return a + .22 * kohina(H, W, 46 * sk, 5) * np.isin(E, (0, 5, 7, 13)) + .035 * kohina(H, W, 60 * sk, 6)
 
@@ -154,7 +154,7 @@ def viivat(E, nor, z, sk, vaihe):
     pa = .5 + .5 * np.tanh(kohina(H, W, 70 * sk, 9))
     ohut = lambda q, w: S_(sumea(vir(q), .85 * w) * 2.6 * w, .30, .85)
     v = ohut(e, 1.5 * sk) * (1 - pa) + ohut(e, 2.7 * sk) * pa
-    k = np.ones((int(7 * sk) | 1,) * 2, np.uint8); om = cv2.dilate(oma.astype(np.uint8), k); hah = sumea(np.isin(om, (8, 9, 10, 11, 12)).astype(np.float32), 1.5 * sk)      # hahmoilla ohut viiva
+    k = np.ones((int(7 * sk) | 1,) * 2, np.uint8); om = cv2.dilate(oma.astype(np.uint8), k); hah = sumea(np.isin(om, (8, 9, 10, 11, 12, 16, 17)).astype(np.float32), 1.5 * sk)      # hahmoilla ohut viiva
     v = v * (1 - hah) + ohut(e, 1.05 * sk) * hah; v2 = ohut(sis, .95 * sk) * (.55 + .35 * pa) * (1 - .45 * hah)
     v = v * (1 - .95 * sumea(kan.astype(np.float32), 3 * sk) * np.isin(om, (4, 5, 13, 0, 3)))
     return np.maximum(v, v2).astype(np.float32), om

@@ -19,13 +19,29 @@ AURINKO = (math.radians(-40), math.radians(16))                                 
 ISOT = [(-1.95, 1.05, .34), (-2.55, 1.55, .50), (-1.9, 2.0, .20), (-2.9, .2, .45), (-2.2, -.45, .24), (-1.35, -1.55, .17), (5.9, .1, .30), (5.2, -1.3, .27), (-2.6, 2.9, .16)]      # rantakivet (x, y, säde): pojan leikkipaikka x -1..5 on auki
 
 
-def pohja(x, y): return -.10 + .035 * np.sin(x * 1.3 + y) + np.where(y < -1.1, (-1.1 - y) * .15, 0) - np.clip(y - .8, 0, 40) * .055
+KUOPPA, SORTUMA = None, 0.0                                                              # (x, y, suunta asteina, syvyys): paikka, jossa pohja loppuu askelen alta (otos e, käsis 0:36). Hiekkareuna sortuu hänen painostaan: se siirtyy SORTUMA metriä taaksepäin
+
+
+def pohja(x, y):
+    z = -.10 + .035 * np.sin(x * 1.3 + y) + np.where(y < -1.1, (-1.1 - y) * .15, 0) - np.clip(y - .8, 0, 40) * .055
+    if KUOPPA is None: return z
+    x0, y0, k, syv = KUOPPA; k = math.radians(k); a, b = SORTUMA + (x - x0) * math.sin(k) - (y - y0) * math.cos(k), (x - x0) * math.cos(k) + (y - y0) * math.sin(k); u = np.clip((a + .06) / .12, 0, 1) * np.clip((2.3 - a) / .9, 0, 1) * np.clip((1.5 - np.abs(b)) / .8, 0, 1); return z - syv * u * u * (3 - 2 * u)
+
+
+def sortuu(maara):
+    """Hiekkapohja uuteen muotoon, kun reuna sortuu."""
+    global SORTUMA
+    if maara == SORTUMA: return
+    vanha = _pohja["z"]; SORTUMA = maara; uusi = pohja(_pohja["X"], _pohja["Y"]); _pohja["z"] = uusi; me = bpy.data.objects["pohja"].data; co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); co[2::3] += (uusi - vanha).ravel(); me.vertices.foreach_set("co", co); me.update()
+
+
+_pohja = {}
 
 
 def pohja_ja_kivet(KR):
     """Hiekkapohja, isot rantakivet ja pikkukivet vedenrajassa."""
     RA = KR.RA; r = np.random.default_rng(4)
-    ax = lambda a, b, c, d: np.concatenate([np.arange(a, b, .6), np.arange(b, c, .07), np.arange(c, d, .6)]); X, Y = np.meshgrid(ax(-70, -9, 9, 70), ax(-12, -6, 16, 60), indexing="ij"); Z = pohja(X, Y) + .012 * RA.kohina(X, Y, .5, 3, 3); n, m = X.shape; i = np.arange(n * m).reshape(n, m); F = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
+    ax = lambda a, b, c, d: np.concatenate([np.arange(a, b, .6), np.arange(b, c, .07), np.arange(c, d, .6)]); X, Y = np.meshgrid(ax(-70, -9, 9, 70), ax(-12, -6, 16, 60), indexing="ij"); _pohja.update(X=X, Y=Y, z=pohja(X, Y)); Z = _pohja["z"] + .012 * RA.kohina(X, Y, .5, 3, 3); n, m = X.shape; i = np.arange(n * m).reshape(n, m); F = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
     ob = Q.verkko("pohja", np.stack([X, Y, Z], -1).reshape(-1, 3), F, KR.aine("Hiekka", lambda q, P: q.vari(q.ala(q.kohina(P, 3.2, 4, .6), .35, .65), (.26, .18, .095), (.56, .435, .275)), .95, True), dict(suunta=np.tile([1.0, 0, 0], (n * m, 1))), silea=True); KR.aseta_id(ob, "vesi")
     v0, f0 = KR.pallo(3); V, F, D, c = [], [], [], 0
     pienet = []

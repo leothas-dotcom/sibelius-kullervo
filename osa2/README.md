@@ -1,12 +1,12 @@
 # Kullervo, II osa "Kullervon nuoruus": tästä aloitetaan
 
-**Tila 29.12.2026.** Koko käsis (0:00–14:02) on kirjoitettu ja sidottu musiikkiin, ja Niko pitää tarinasta. Tyyli on hyväksytty. **Koko osan raakaversio on ohjattu koodiin** (jokaisen kuvan kamera, liike, valo ja iskut), ja jokainen kuva on katsottu koekuvina. Koekuvat Nikolle: `runs/osa2_raaka/`. **Ruutujen laskenta on tauolla,** koska I osan uusi renderi menee edelle (Niko 29.12.). Osa ruuduista on valmiina kansiossa `build/osa2/raaka/`; niitä ei poisteta.
+**Tila 29.12.2026 ilta.** Rakennetaan **yksi kohtaus kerrallaan** maalattuna, niin kuin I osa tehtiin (Niko). Työn alla on **kohtaus 1**. Isän puukko on nyt 3D-mallissa ja heiluu vyöllä, ja käsiksen kolme puuttunutta hetkeä ovat koodissa ja maalattuina koekuvina: 0:28 puukko läheltä takaa, 0:36 humpsahdus, 0:38 puukko järven pohjaan. Koekuvat Nikolle: `runs/osa2_kohtaus1/koekuvat_puukko/`. Kohtausta ei ole ajettu videoksi. Tyyli, maisema, valo ja Kullervo ovat hyväksytyt eikä niihin kosketa.
 
 **Seuraavaksi:**
-1. Kun I osan renderi on valmis tai Niko antaa luvan: `python osa2/raaka_otokset.py ruudut k1,k2,k3,k4,k5,k6,k7,k8,k9,k10,k11,k12,k13,k14 6 960 1` laskee vain puuttuvat ruudut (prosessorilla, ei Blenderiä, noin 40 min), sitten `video runs/osa2_raaka/raaka_v1.mp4`.
-2. Video katsotaan kerran liikkeessä, korjataan kerran ja lähetetään Nikolle (puhelinversio alle 30 MiB).
-3. Nikon sanat `KUVA.md` lukuun 7, korjaukset tiedostoon `raaka_otokset.py`; vain muuttuneet kuvat ajetaan uudestaan.
-4. Sen jälkeen maalattu versio kohtaus kerrallaan (`KUVA.md` luku 8). Blenderillä ei ajeta mitään ennen kuin Niko antaa luvan.
+1. Nikon sanat koekuvista `KUVA.md` lukuun 7. Korjataan vain se, mistä hän huomauttaa.
+2. Kun Niko antaa luvan ja I osan ajot ovat valmiit: kohtaus 1 kokonaan (`aja.sh "a b c k d e p f g h"`), video ja `kokoa.py tarkista`.
+3. Kun kohtaus 1 on hyväksytty: kohtaus 2 samalla tavalla.
+4. **Loppupuolen tarina (kohtaukset 7–14) on auki.** Niko ei pidä siitä, että järvi syttyy palamaan, eikä tikkujen toisesta kerrasta. Ne ovat tekijän keksimiä, eikä kuunteluoppaassa kuulla tulta. Tarina sovitaan hänen kanssaan ennen kuin niistä tehdään yhtään kuvaa.
 
 ## Luen nämä, tässä järjestyksessä
 1. `../docs/NIKO.md`, luku "II osa": mitä Niko haluaa. Voittaa kaiken.
@@ -73,7 +73,8 @@ Muuta ei tarvitse lukea ennen työtä.
 **Poika**
 | Tiedosto | Mikä se on |
 |---|---|
-| `kohtaus1/poika8.py` · `kohtaus1/poika8_muoto.py` · `kohtaus1/poika8_kasvot.npz` · `koe/poika.py` | keho, vaatteet, tukka, puukko; mitat; lepokasvo; pohja |
+| `kohtaus1/poika8.py` · `kohtaus1/poika8_muoto.py` · `kohtaus1/poika8_kasvot.npz` · `koe/poika.py` | keho, vaatteet, tukka, vyö; mitat; lepokasvo; pohja |
+| `kohtaus1/puukko.py` | isän puukko, tuppi ja kannin: malli, paikka vyöllä, heilunta |
 | `kohtaus1/kasvot.py` · `kohtaus1/kasvorigi.py` · `kohtaus1/kasvokuva.py` | kasvot ja ilmeet oikean ihmisen liikkeestä |
 | `kohtaus1/kasvokoodi/` | tarvitaan vain, jos kasvot tai ilmeet lasketaan uudestaan |
 | `kohtaus1/koe_kasvot.py` · `kohtaus1/rigikoe.py` | kasvojen tarkistuskuvat |
@@ -85,6 +86,7 @@ Muuta ei tarvitse lukea ennen työtä.
 | Tiedosto | Mikä se on |
 |---|---|
 | `koe/ranta.py` · `kohtaus1/maisema.py` · `kohtaus1/rantavesi.py` | honka ja järvi; alun ranta, pilvet ja valo; vesi |
+| `kohtaus1/jarvenpohja.py` | järven pohja, johon puukko putoaa: rinne, vesikasvit, valoverkko, kamera |
 | `koe/joutsen.py` · `koe/hirvi.py` | eläimet |
 | `kohtaus2/metsa.py` · `kohtaus2/niitty.py` · `kohtaus2/leikki.py` · `kohtaus2/maki.py` | kuusikko; niitty ja mökki; lauta, tikut ja jäljet; mäen laki |
 | `koe/maalari.py` · `koe/valo.py` · `kohtaus1/maalaa_kuva.py` · `kohtaus1/taulu.py` | vedot, valon värit, siveltimet, apurit |
@@ -93,12 +95,9 @@ Muuta ei tarvitse lukea ennen työtä.
 **Kohtaukset ja ajaminen** (kansion numero ei ole aina käsiksen numero)
 | Tiedosto | Mikä se on |
 |---|---|
-| `kohtaus1/otokset.py` · `kohtaus1/otokset1.py` · `kohtaus1/kartta.py` | käsiksen kohtaus 1, otokset a–h; soitetut hetket; reitit ylhäältä |
+| `kohtaus1/otokset.py` · `kohtaus1/otokset1.py` · `kohtaus1/kartta.py` | käsiksen kohtaus 1, otokset a b c k d e p f g h; soitetut hetket; reitit ylhäältä |
 | `kohtaus2/otokset.py` | käsiksen kohtaukset 2–4, otokset N A B C P K T U O W V |
 | `kohtaus5/a_metsa.py` · `kohtaus5/b_nousu.py` · `kohtaus5/c_laki.py` · `kohtaus5/d_rinne.py` | käsiksen kohtaus 5, otokset D1–D20. Kansion jokainen tiedosto latautuu itsestään, joten siellä ei pidetä kokeiluja |
-| `raaka_otokset.py` | **raakaversion ohjaus, koko osa:** joka kuvan liike, suunta, roiskeet, vaahto, ilme; ajaa arkit, ruudut ja videon |
-| `raaka_kartta.py` | raakaversion maailma: `kartta.json` maastona, vesi, taivas, tuli, savu, auto, ruovikko, linnut, valot. Kaikki muuttuva on ajan funktio |
-| `raaka.py` | niiden piirtopohja: kolmiot, puut, hirvi, lauta |
 | `kohtaus1/kuvaus.py` · `kohtaus2/kuvaus.py` | renderöinti Blenderissä |
 | `kohtaus1/kokoa.py` | video, arkit ja videon tarkistus kohtauksille 1–4 |
 | `aja.sh` · `yksi.sh` | koko ajo · yksi Blender kerrallaan |
@@ -116,19 +115,17 @@ Muuta ei tarvitse lukea ennen työtä.
 **Ei käytössä**
 | Tiedosto | Mikä se on |
 |---|---|
-| `vanhat/` | ehdotukset 1 ja 2, puunukke, venekohtaus, vanha kasvoketju, tyylikokeen ajot, näytteet, yhdistetyt muistiot |
+| `vanhat/` | ehdotukset 1 ja 2, puunukke, venekohtaus, vanha kasvoketju, tyylikokeen ajot, näytteet, yhdistetyt muistiot, koko osan karkea versio (`raaka/`, hylätty 29.12.) |
 
 ## Levyllä muualla
 | Missä | Mitä | Säilytys |
 |---|---|---|
 | `build/berglund1970_osa2/` | levytyksen ääni ja piirteet | pysyvä |
 | `build/osa2/kasvot2/` | kasvojen muodot ja liikkeet, 194 Mt | pysyvä |
-| `build/osa2/poika/tuppi.npz` | tupen muoto mittauksia varten | pysyvä |
-| `build/osa2/raaka/` | raakaversion valmiit ruudut, laskenta kesken | kunnes video on koottu ja Niko on nähnyt sen |
 | `build/osa2/viitteet/` | viitemaalaukset ja valokuvat | pysyvä |
 | `build/osa2/kasvohaku/`, `build/osa2/mocap/` | vain uuden ilmeen hakuun, 94 Mt | kunnes kasvot ovat lopulliset |
 | `build/elokuva/`: keho, liike, vaate, porot, harju, maasto, puut | I osan data, jota II osakin lukee | ei poisteta I osan siivouksessa |
 | `build/osa2/`: kaikki muu | koekuvia ja välivaiheita, syntyvät uudestaan | saa poistaa, kun mikään ei ole ajossa |
-| `runs/osa2_*` | videot Nikolle. Raakaversion koekuvat ja myöhemmin video: `osa2_raaka/`. Viimeisin maalattu, jonka Niko on katsonut: `osa2_kohtaus2/kohtaukset_1_ja_2.mp4` | pysyvä |
+| `runs/osa2_*` | videot ja koekuvat Nikolle. Viimeisin maalattu video, jonka Niko on katsonut: `osa2_kohtaus2/kohtaukset_1_ja_2.mp4`; hyväksytty valo `osa2_valo/vedos_2.jpg` | pysyvä |
 
 **Aloituslause uuteen istuntoon:** "Jatka Kullervon II osaa. Lue `osa2/README.md` ja tee sen seuraava askel."

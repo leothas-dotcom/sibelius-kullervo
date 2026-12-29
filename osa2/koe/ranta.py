@@ -188,6 +188,9 @@ def vesi(o):
     return ob
 
 
+_harju = {}                                                                               # kart = maaston korkeus ja etäisyys rantaan, mallit = kaukomännyt: maisema.lisametsa jatkaa samaa metsää
+
+
 def harju(o, paikka=(-560.0, -330.0), suunta=math.radians(46), korotus=3.2):
     """Punkaharjun oikea maasto lounaisrannalta katsottuna, metsä päällä. paikka ja suunta harjun omassa kartassa (harju_maa.py)."""
     d = np.load(JUURI / "build/elokuva/harju/pohja.npz"); ca, sa = math.cos(suunta), math.sin(suunta)
@@ -197,7 +200,7 @@ def harju(o, paikka=(-560.0, -330.0), suunta=math.radians(46), korotus=3.2):
         a, b = np.clip((e - d["kx"][0]) / 10, 0, d["kz"].shape[0] - 1.01), np.clip((n - d["ky"][0]) / 10, 0, d["kz"].shape[1] - 1.01); i, j = a.astype(int), b.astype(int); a, b = a - i, b - j
         f = lambda A: (A[i, j] * (1 - a) + A[i + 1, j] * a) * (1 - b) + (A[i, j + 1] * (1 - a) + A[i + 1, j + 1] * a) * b
         return f(d["kz"]) * korotus, f(d["ksd"])
-    X, Y = np.meshgrid(np.arange(-2200, 2201, 14.0), np.arange(260, 3000, 14.0), indexing="ij"); h, sd = kart(X, Y); n, k = X.shape
+    X, Y = np.meshgrid(np.arange(-2200, 2201, 14.0), np.arange(260, 3000, 14.0), indexing="ij"); h, sd = kart(X, Y); n, k = X.shape; _harju["kart"] = kart
     a = np.arange(n * k).reshape(n, k); F = np.stack([a[:-1, :-1], a[1:, :-1], a[1:, 1:], a[:-1, 1:]], -1).reshape(-1, 4); ok = (sd.ravel()[F] > 0).any(1)
     def vari(s, P):
         cd = s.n("ShaderNodeCameraData", ulos="View Distance"); v = s.vari(s.ala(s.kohina(P, .035, 4, .6), .35, .65), (.018, .050, .046), (.070, .115, .055))
@@ -213,7 +216,7 @@ def harju(o, paikka=(-560.0, -330.0), suunta=math.radians(46), korotus=3.2):
             u = j / 4; v = v0 * [.17 * (1.1 - .6 * abs(u - .35)), .17, .12] * r.uniform(.8, 1.2, 3) + [r.normal(0, .03), 0, .45 + .47 * u]; V.append(v); F.append(f0 + n0); n0 += len(v)
         V.append(np.array([[-.012, 0, 0], [.012, 0, 0], [0, 0, .7]])); F.append(np.array([[n0, n0 + 1, n0 + 2]])); V, F = np.concatenate(V), np.concatenate(F)
         mallit.append(aseta_id(Q.verkko(f"kaukomanty{q}", V, F, m, dict(suunta=np.tile([0, 0, 1.0], (len(V), 1)))), "harju"))
-    mt = RA.instanssit("Kaukomannyt", np.column_stack([x, y, h * np.clip(sd / 25, 0, 1) - .5]), np.clip(r.normal(19, 3.5, len(x)), 11, 28), r.uniform(0, 6.28, len(x)), mallit, .03); aseta_id(mt, "harju")
+    _harju["mallit"] = mallit; mt = RA.instanssit("Kaukomannyt", np.column_stack([x, y, h * np.clip(sd / 25, 0, 1) - .5]), np.clip(r.normal(19, 3.5, len(x)), 11, 28), r.uniform(0, 6.28, len(x)), mallit, .03); aseta_id(mt, "harju")
     return ob
 
 
