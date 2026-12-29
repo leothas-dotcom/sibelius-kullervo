@@ -10227,7 +10227,7 @@
   {
    "t": 676.6,
    "loppu": 679.9,
-   "mita": "Loitsu leveämpänä: Fis–Gis–Fis ja häntä E:lle, aallot noin sekunnin välein.",
+   "mita": "Loitsu leveämpänä: Fis–Gis–Fis ja häntä E:lle, aallot noin sekunnin välein, toinen 677.65.",
    "laji": "melodia",
    "soitin": "jouset",
    "paino": 3,
@@ -10240,7 +10240,10 @@
     "nousu_ms": 75,
     "ennen_db": -23.1,
     "jalkeen_db": -18.9
-   }
+   },
+   "lyonnit": [
+    677.65
+   ]
   },
   {
    "t": 680,
@@ -12354,7 +12357,7 @@
    "t": 812.7,
    "loppu": 814.3,
    "laji": "voima",
-   "mita": "Sointu hengittää sisältä kahdesti: huippu 812.9, notkahdus 813.2 ja uusi aalto 814.",
+   "mita": "Sointu hengittää sisältä kahdesti: huippu 812.9, notkahdus 813.2 ja uusi aalto 814.0.",
    "soitin": "jouset",
    "suhde": "",
    "paino": 1,
@@ -12369,7 +12372,8 @@
    },
    "lyonnit": [
     812.9,
-    813.2
+    813.2,
+    814.0
    ]
   },
   {

@@ -1,11 +1,11 @@
 # Kullervo, II osa "Kullervon nuoruus": tästä aloitetaan
 
-**Tila 29.12.2026.** Koko käsis (0:00–14:02) on kirjoitettu ja sidottu musiikkiin, ja Niko pitää tarinasta. Tyyli on hyväksytty. Kohtaukset 1–4 on koodattu ja Niko on nähnyt niistä version, mutta uusi tarina vaatii niihin muutoksia. Kohtauksesta 5 on raakaversio. Kohtauksille 6–14 ei ole vielä kuvaluetteloa eikä koodia.
+**Tila 29.12.2026.** Koko käsis (0:00–14:02) on kirjoitettu ja sidottu musiikkiin, ja Niko pitää tarinasta. Tyyli on hyväksytty. Kohtaukset 1–4 on koodattu ja Niko on nähnyt niistä version, mutta uusi tarina vaatii niihin muutoksia. Kohtauksesta 5 on raakaversio. Kohtauksille 6–14 on kuvaluettelo (168 kuvaa), mutta ei vielä koodia.
 
 **Seuraavaksi:**
-1. Kuvaluettelo kohtauksiin 6–14 käsiksestä tiedostoon `otoslista_6_14.json`. Jokaisella kuvalla on kentät `kohtaus`, `alku`, `loppu`, `aihe`, `mita_nakyy`, `kuvakoko`, `kamera_missa_ja_minne`, `valo`, `liike` ja `musiikki`. Alku ja loppu ovat muotoa `{"cue": "nimi"}`, tarvittaessa `siirto` tai `n`, ja kuva alkaa siitä, mihin edellinen loppui. Paikat ovat `kartta.json`:ssa ja liikkeet `liikkeet_5_14.py`:ssä. Lopuksi ajetaan `cuet.py`.
-2. Kohtausten 1–5 muutokset koodiin (`KUVA.md` luku 8).
-3. Raakaversio musiikin päälle (`raaka.py`). Blenderillä ei ajeta mitään ennen kuin Niko antaa luvan.
+1. Kohtausten 1–5 muutokset koodiin (`KUVA.md` luku 8).
+2. Kohtaukset 6–14 kuvaluettelosta raakaversioksi musiikin päälle (`raaka.py`), kohtaus kerrallaan. Ennen kutakin luetaan luettelon kohta `korjaukset`.
+3. Blenderillä ei ajeta mitään ennen kuin Niko antaa luvan.
 
 ## Luen nämä, tässä järjestyksessä
 1. `../docs/NIKO.md`, luku "II osa": mitä Niko haluaa. Voittaa kaiken.
@@ -48,7 +48,7 @@ Muuta ei tarvitse lukea ennen työtä.
 | `KUVA.md` | tyyli, valo, työtapa, assetit, Nikon huomiot, komennot, lisenssit |
 | `kartta.json` | kaikki paikat metreinä, reitit, auringon suunta. Ihmisen luettavaksi |
 | `liikkeet_5_14.py` | kohtausten 5–14 liikkeet ja tallenteet, mitattu |
-| `otoslista_6_14.json` | kohtausten 6–14 kuvaluettelo, **vielä tyhjä**. Malliksi vanhat 160 kuvaa, joista paikat ja kamerat kelpaavat osin kohtauksissa 8–13: `git show d6209f9:osa2/otoslista_6_14.json` |
+| `otoslista_6_14.json` | kohtausten 6–14 kuvaluettelo, 168 kuvaa. Kentät: `alku` ja `loppu` (`{"cue": "nimi"}`, tarvittaessa `siirto` tai `n`; kuva alkaa siitä, mihin edellinen loppui), `aihe`, `mita_nakyy`, `kuvakoko`, `kamera_missa_ja_minne`, `kamera` (paikka, kohti, mm kartan metreinä), `poika` (paikka tai tyhjä), `valo`, `liike`, `musiikki` |
 
 **Musiikki** (partituuria ei käytetä, vain ääntä)
 | Tiedosto | Mikä se on |

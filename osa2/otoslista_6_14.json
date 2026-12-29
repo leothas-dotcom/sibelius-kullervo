@@ -1,7 +1,5470 @@
 {
- "huom": "Tyhjä 29.12.2026, koska tarina kirjoitettiin uudestaan. Kuvaluettelo kohtauksiin 6-14 tehdään nykyisestä käsiksestä. Kentät ja malli: osa2/README.md, Seuraavaksi.",
- "otokset": [],
- "korjaukset": [],
+ "huom": "Kuvaluettelo kohtauksiin 6-14 (29.12.2026), 168 kuvaa nykyisestä käsiksestä. Hetket ovat cueja, paikat kartan metreinä. Kamerat on laskettu kartasta, ei vielä nähty kuvina: raakaversio ratkaisee.",
+ "otokset": [
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "tuppi_kalervo"
+   },
+   "loppu": {
+    "cue": "varjo_liukuu_rinteen_yli"
+   },
+   "aihe": "Tuppi on tyhjä, ja siinä on isän nimi: nyt hän tietää, mitä on hukannut.",
+   "mita_nakyy": "Tyhjä nahkatuppi hänen oikealla lonkallaan, heinänkorsia ympärillä. Tupen suu on auki, ja nahkaan on poltettu KALERVO. Huokauksella tuppi heilahtaa kylkeä vasten ja asettuu (tuppi_heilahtaa). Kädet ja kasvot eivät näy, eikä vielä näy vesikasvia, joka on tupen takana vyön välissä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen oikealla puolellaan vähän takana, 0,35 m maasta, katsoo lonkalla olevaan tuppeen. Rajaus liukuu hitaasti tupen suulta nimen kohdalle.",
+   "kamera": {
+    "paikka": [
+     -67.7,
+     32,
+     14.1
+    ],
+    "kohti": [
+     -68.4,
+     32.3,
+     13.9
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -68.6,
+    32.4
+   ],
+   "valo": "Ilta-aurinko järveltä edestä oikealta, korkeus noin 6 astetta: se paistaa heinän läpi ja osuu nahkaan viistosti, niin että poltetut kirjaimet jäävät tummiksi. Varjo lankeaa ylärinteeseen.",
+   "liike": "114_11, 0,0-2,4 (istuu maassa eikä liiku); tuppi heilahtaa omana kappaleenaan",
+   "musiikki": "Jouset väistyvät ja puhaltimet jäävät yksin (2.57b): yksi uusi sointi, yksi esine. Ylä-äänen huokaus (2.58a) heilauttaa tuppea."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "varjo_liukuu_rinteen_yli"
+   },
+   "loppu": {
+    "cue": "puukko_jarven_pohjassa"
+   },
+   "aihe": "Pilven varjo menee hänen ylitseen, ja kulta häviää rinteestä.",
+   "mita_nakyy": "Hän istuu heinässä selin meihin, ja hänen edessään rinne laskee kohti kuusia ja järveä. Varjon reuna nousee alhaalta rinnettä pitkin, kulkee hänen ylitseen ja jatkaa meitä kohti. Kun sointu ohenee (3.01a), koko heinä on harmaanvihreää. Hän ei liiku.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takanaan ylempänä rinteessä, 2 m maasta, katsoo alamäkeen hänen ylitseen. Rajaus pysyy lähes paikallaan ja väljenee hyvin vähän.",
+   "kamera": {
+    "paikka": [
+     -68.5,
+     25.8,
+     16.7
+    ],
+    "kohti": [
+     -70.8,
+     43.2,
+     12.1
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -68.6,
+    32.4
+   ],
+   "valo": "Aurinko edessä vähän oikealla, noin 6 astetta, ja kumpupilvi liukuu sen eteen. Alussa heinän latvat ja hänen tukkansa reuna hehkuvat, lopussa valo tulee vain taivaalta. Alhaalla järvi jää valoon.",
+   "liike": "114_11, 2,4-3,6 ja viimeinen asento pysyy (takaa, istuu liikkumatta)",
+   "musiikki": "Sointu vaihtuu yhtäkkiä h-molliksi (2.59a), ja juuri silloin varjo lähtee rinteelle. Pidetty sointu ohenee, kun kulta häviää."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "puukko_jarven_pohjassa"
+   },
+   "loppu": {
+    "cue": "katsoo_hitaasti_taakseen"
+   },
+   "aihe": "Puukko on järven pohjassa, ja vain me tiedämme sen.",
+   "mita_nakyy": "Sama kuva pohjasta kuin alussa: puukko makaa vesikasvien vieressä, visakahva ja messinkihela meihin päin. Vidat huojuvat vain vähän. Yksi laine kulkee yli, puukko keinahtaa kerran ja asettuu samaan paikkaan (puukko_keinahtaa).",
+   "kuvakoko": "yksityiskohta",
+   "kamera_missa_ja_minne": "Veden alla, sama kamera kuin aina: katsoo pohjarinnettä alas puukkoon, joka on kuvan keskellä. Ei liuku.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Matala ilta-aurinko järven pinnan läpi vinosti järven puolelta: vesi on kullanvihreää ja himmeämpää kuin alussa. Hela kiiltää heikosti, ja vitojen varjo lankeaa rantaan päin.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Alun kehtolaulu palaa kuiskauksena (3.03b), joten sama kuva palaa. Hankaava sävel nykäisee ja putoaa (3.05a): puukko keinahtaa."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "katsoo_hitaasti_taakseen"
+   },
+   "loppu": {
+    "cue": "kaksi_epavarmaa_askelta"
+   },
+   "aihe": "Hän seisoo ja katsoo, mistä oikein juoksi, eikä ole varma.",
+   "mita_nakyy": "Hän seisoo heinässä kasvot meihin päin, vyötäröstä ylöspäin. Hän kääntyy hitaasti katsomaan ylös rinteeseen, josta juoksi alas. Sitten hän kääntyy toiseen suuntaan (kaantyy_toiseen_suuntaan). Suu on kiinni, ja ilme on hiljainen ja mietteliäs.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Hänen edessään alempana rinteessä, rinnan korkeudella, katsoo ylämäkeen häneen. Rajaus liukuu vähän hänen katseensa suuntaan.",
+   "kamera": {
+    "paikka": [
+     -71.5,
+     34.8,
+     14.3
+    ],
+    "kohti": [
+     -68.6,
+     32.4,
+     14.6
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -68.6,
+    32.4
+   ],
+   "valo": "Rinne on pilven varjossa: pehmeä viileä taivaan valo kaikkialta. Taivaanranta järven yllä kameran takana antaa kasvoihin vähän lämpöä. Varjo on hänen allaan epäterävä.",
+   "liike": "69_16, 0,0-2,7 (katsoo taakseen) ja 2,7-6,0 (kääntyy toiseen suuntaan) samana jatkuvana liikkeenä. Nousu seisomaan jäi pohjakuvan taakse",
+   "musiikki": "Alun laskeva vastaus tulee ilman kysymystä (3.08a), ja hän katsoo taakseen. Basso siirtyy (3.11a), ja hän kääntyy."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "kaksi_epavarmaa_askelta"
+   },
+   "loppu": {
+    "cue": "yksi_sointu_iso_rinne"
+   },
+   "aihe": "Hän lähtee, mutta ei tiedä minne.",
+   "mita_nakyy": "Kokokuva sivulta: hän ottaa kaksi askelta alamäkeen heinässä, joka ulottuu polviin, ja pysähtyy. Tuppi roikkuu tyhjänä lonkalla. Hänen takanaan heinä jatkuu loivasti rinteen reunaan, ja kaukana alhaalla on lahti.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rinteen poikki sivulta, 1,3 m maasta, katsoo häneen ja lahden suuntaan. Rajaus seuraa kahta askelta vasemmalle ja pysähtyy hänen kanssaan.",
+   "kamera": {
+    "paikka": [
+     -73.2,
+     30.2,
+     15.1
+    ],
+    "kohti": [
+     -68.7,
+     32.7,
+     14.3
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -68.6,
+    32.4
+   ],
+   "valo": "Yhä pilven varjo: tasainen viileä taivaan valo. Lahden vesi taustalla on vaaleampi kuin rinne, joten hän erottuu sitä vasten.",
+   "liike": "91_18, 2,5-4,5 (kaksi epävarmaa askelta ja pysähdys), viimeinen asento pysyy loppuun; heinä polviin",
+   "musiikki": "Yksi sävel pullahtaa kahdesti esiin (3.14a): kaksi askelta. Sitten se häviää, ja hän seisoo."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "yksi_sointu_iso_rinne"
+   },
+   "loppu": {
+    "cue": "alkaa_etsia"
+   },
+   "aihe": "Rinne on valtava, ja puukko voi olla missä vain.",
+   "mita_nakyy": "Koko heinärinne ylhäältä: samanlaista heinää kuusiin asti, ja keskellä pieni poika, joka ei liiku. Heinä aaltoilee tuulessa. Tuuli lakkaa, ja aallot pysähtyvät (tuuli_lakkaa). Hiljaisuudessa kuvassa ei liiku mikään (hiljaisuus_rinteella).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Korkealla mäen laen sivulla, 12 m maan yläpuolella, katsoo vinosti alas rinteeseen ja kuusiin. Ei liuku.",
+   "kamera": {
+    "paikka": [
+     -48.5,
+     9.6,
+     28.3
+    ],
+    "kohti": [
+     -73.2,
+     42.6,
+     11.8
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -68.7,
+    33.6
+   ],
+   "valo": "Aurinko on pilven takana kuvan oikean reunan ulkopuolella. Rinne on viileässä varjossa, ja vain kaukainen järvi hohtaa. Hän erottuu vaaleana tukkana ja paitana.",
+   "liike": "82_08, 3,4-7,9 (seisoo) ja viimeinen asento pysyy hiljaisuuden läpi; kaukana pieni",
+   "musiikki": "Yksi puhallinsointu jää yksin (3.17a): kuva hyppää kauas. Sama sointu palaa liikkumattomana (3.19a), ja sen jälkeen tulee tauko (3.22a)."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "alkaa_etsia"
+   },
+   "loppu": {
+    "cue": "aloittaa_alusta"
+   },
+   "aihe": "Hän etsii siitä, mihin kaatui, mutta siinä ei ole mitään.",
+   "mita_nakyy": "Hän kulkee katse maassa lakoontuneen kohdan ympärillä, jossa äsken makasi. Matala valo palaa hitaasti heinän latvoihin. Kun melodia huokaa (hartiat_painuvat), hän pysähtyy ja hartiat painuvat. Sitten hän kääntyy ylämäkeen.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen alapuolellaan rinteessä, 1,4 m maasta, katsoo rinteen poikki. Rajaus liukuu hitaasti oikealle hänen mukanaan ja tiivistyy vähän, kun hän pysähtyy.",
+   "kamera": {
+    "paikka": [
+     -73.8,
+     34.7,
+     14.5
+    ],
+    "kohti": [
+     -68.4,
+     32.7,
+     14.1
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -68.7,
+    33.6
+   ],
+   "valo": "Aurinko tulee pilven reunan alta järven puolelta vasemmalta takaviistosta, noin 5 astetta. Se osuu heinän latvoihin ja hänen kylkeensä, ja pitkä varjo lankeaa ylärinteeseen.",
+   "liike": "142_05, 10,0-17,1 (etsii katse maassa; tallenteen pysähdys osuu cueen hartiat_painuvat); heinä polviin",
+   "musiikki": "Jouset alkavat kiertää pientä sävelmää (3.23b): hän alkaa etsiä. Huokaus (3.27a) on hetki, jolloin paikka osoittautuu tyhjäksi."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "aloittaa_alusta"
+   },
+   "loppu": {
+    "cue": "kolmas_yritys"
+   },
+   "aihe": "Hän aloittaa alusta ja seuraa omaa jälkeään takaisin ylös.",
+   "mita_nakyy": "Hänen juoksunsa ura kulkee heinässä meitä kohti. Hän tulee sitä pitkin hitaasti ylämäkeen, pää alhaalla, ja katsoo uran kumpaakin reunaa. Hän kasvaa kuvassa. Kun huokausta ei tulekaan (3.33a), hän vain jatkaa.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Ylempänä uran vieressä, vajaan metrin korkeudella heinän reunassa, katsoo alamäkeen häntä vastaan. Rajaus tiivistyy hitaasti kokokuvasta puolikuvaan.",
+   "kamera": {
+    "paikka": [
+     -68,
+     22.8,
+     16.1
+    ],
+    "kohti": [
+     -68,
+     31.6,
+     14.4
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -68.2,
+    31.7
+   ],
+   "valo": "Vastavalo: aurinko järven yllä hänen takanaan vähän oikealla, noin 5 astetta. Tukan ja hartioiden reuna hehkuu, kasvot ovat pehmeässä varjossa, ja hänen varjonsa ulottuu uraa pitkin meille päin.",
+   "liike": "91_18, 3,2-8,5 (kulkee epävarmasti eteenpäin); heinä polviin, rajaus lopussa vyötäröstä ylöspäin",
+   "musiikki": "Sama lause alkaa alusta (3.30a), joten hänkin aloittaa alusta. Lause menee toisin eikä huipennu."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "kolmas_yritys"
+   },
+   "loppu": {
+    "cue": "marjakori_pensaassa"
+   },
+   "aihe": "Hän etsii jo metsän reunasta, missä ei ole edes käynyt.",
+   "mita_nakyy": "Heinärinteen laita: vasemmalla ja edessä tumma metsä, sen juurella vadelmapensaita. Hän kulkee reunaa pitkin katse maassa, askel jo nopeampi. Heinässä hänen edessään ei ole mitään jälkeä, vain hänen takanaan on uusi ura.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rinteellä hänen takanaan sivulla, 1,6 m maasta, katsoo metsän reunaan. Rajaus seuraa häntä hitaasti kohti pensaita.",
+   "kamera": {
+    "paikka": [
+     -85.6,
+     50.9,
+     11.5
+    ],
+    "kohti": [
+     -93.7,
+     52.5,
+     9.9
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -91.8,
+    51.2
+   ],
+   "valo": "Aurinko järveltä oikealta, noin 5 astetta: heinän latvat ja hänen oikea kylkensä valossa, metsä edessä sinivihreässä varjossa. Hänen varjonsa lankeaa ylämäkeen vasemmalle.",
+   "liike": "142_14, 1,7-4,8 (kolmas kerta, askel tihenee); heinä polviin",
+   "musiikki": "Sama nousu kolmannen kerran, alku pidempi ja hiljempi (3.36a). Leikkaus vie hänet väärään paikkaan."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "marjakori_pensaassa"
+   },
+   "loppu": {
+    "cue": "juoksee_ympari_rinnetta"
+   },
+   "aihe": "Hän löytää jonkun muun kadonneen asian: marjakorin, jota kukaan ei ole hakenut.",
+   "mita_nakyy": "Etualalla pieni harmaantunut tuohikori, jonka pohjan ja laidan läpi vadelmapensas on kasvanut. Muutama kypsä marja roikkuu sen yllä. Hän seisoo taustalla parin metrin päässä ja katsoo sitä. Kun soinnin voima alkaa kasvaa (askeleet_tihenevat), hän peruuttaa silmät korissa poispäin.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Kuusten aukossa pensaan takana, 0,9 m maasta, katsoo korin yli häneen ja valoisalle rinteelle. Ei liuku: kori pysyy isona, ja hän pienenee sen takana.",
+   "kamera": {
+    "paikka": [
+     -97.6,
+     49.4,
+     10.6
+    ],
+    "kohti": [
+     -95.4,
+     52.4,
+     9.8
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -94.4,
+    53.8
+   ],
+   "valo": "Matala aurinko järveltä edestä vasemmalta, juuri kuvan reunan ulkopuolella: marjat ja korin reuna kuultavat, korin sisus on tumma. Hänen toinen poskensa ja tukkansa reuna ovat valossa.",
+   "liike": "82_08, 3,4-4,7 (seisoo ja katsoo), sitten 40_11, 6,0-7,5 (perääntyy); jalat ja vaihto jäävät pensaan taakse",
+   "musiikki": "Melodia huokaa hiljempaa kuin ensin (3.39a): kori. Jouset täyttyvät (3.40a), ja hän lähtee siitä."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "juoksee_ympari_rinnetta"
+   },
+   "loppu": {
+    "cue": "3.45a"
+   },
+   "aihe": "Hän ei enää etsi, hän juoksee hädissään.",
+   "mita_nakyy": "Hän juoksee kuvan poikki vasemmalta oikealle ja kaartaa heinässä, joka heilahtaa hänen kintereillään. Pää kääntyy maahan. Hänen edessään on jo vanhempia uria, joiden yli hän juoksee.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rinteellä hänen yläpuolellaan, 1,4 m maasta, katsoo alamäkeen kohti kuusia. Rajaus liukuu nopeasti oikealle hänen vauhdissaan.",
+   "kamera": {
+    "paikka": [
+     -66.9,
+     29.8,
+     15.5
+    ],
+    "kohti": [
+     -70.5,
+     37.6,
+     13.3
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -73.5,
+    35.6
+   ],
+   "valo": "Vastavalo: aurinko kuusten latvojen tasalla oikealla, noin 4 astetta. Heinän kärjet ja hänen reunansa hehkuvat, ja varjo lankeaa meitä kohti.",
+   "liike": "139_12, 0,9-3,9 (juoksee ympäri rinnettä)",
+   "musiikki": "Sävelmä tiivistyy, ja huokaus on kovin tähän asti (3.42a): kävely muuttuu juoksuksi."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "3.45a"
+   },
+   "loppu": {
+    "cue": "istuu_kivelle"
+   },
+   "aihe": "Heinä on kaadettu ristiin rastiin, eikä puukkoa ole.",
+   "mita_nakyy": "Suoraan ylhäältä: rinne on täynnä hänen uriaan, jotka risteilevät joka suuntaan. Hän juoksee vielä viimeisen kaaren ja pysähtyy kesken (melodia_katkeaa_pysahtyy). Kivi näkyy hänen vieressään kuvan reunalla.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "16 m rinteen yläpuolella, katsoo melkein suoraan alas. Rajaus väljenee vähän, niin että uria näkyy joka puolella.",
+   "kamera": {
+    "paikka": [
+     -70.1,
+     34.1,
+     29.3
+    ],
+    "kohti": [
+     -71.3,
+     39,
+     12.5
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -69.3,
+    38.4
+   ],
+   "valo": "Aurinko järveltä kuvan yläreunan suunnasta, noin 4 astetta: jokaisella uralla on valoisa ja tumma reuna, ja hänen pitkä varjonsa osoittaa kuvassa alaspäin. Kuusten varjo peittää jo kuvan yläreunan.",
+   "liike": "139_12, 3,9-6,3 (juoksu ja pysähdys)",
+   "musiikki": "Viides yritys menettää voimansa (3.45a) ja katkeaa viimeiseen säveleen (3.46a). Hän pysähtyy siihen."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "istuu_kivelle"
+   },
+   "loppu": {
+    "cue": "varjo_rinnalla"
+   },
+   "aihe": "Hän luovuttaa ja istuu, ja ilta laskeutuu hänen eteensä.",
+   "mita_nakyy": "Hän istuu kivelle selin meihin, ja pää painuu. Edessä ovat rannan kuuset, ja aurinko painuu niiden latvojen taakse. Kuusten pitkä varjo on noussut rinnettä pitkin kiven juureen asti ja hiipii vielä vähän lähemmäs.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takanaan vasemmalla, 1,5 m maasta, katsoo hänen ohitseen alamäkeen kuusiin ja aurinkoon. Rajaus liukuu hyvin hitaasti alas kohti varjon reunaa.",
+   "kamera": {
+    "paikka": [
+     -77.3,
+     36.4,
+     14.1
+    ],
+    "kohti": [
+     -75.6,
+     42.6,
+     12.6
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -75.6,
+    42
+   ],
+   "valo": "Aurinko suoraan edessä kuusten latvoissa, noin 4 astetta: hänen tukkansa ja hartiansa hehkuvat, selkä on lämpimässä varjossa. Kiven juuri ja kaikki sen alapuolella on viileänsinistä.",
+   "liike": "143_18, 0,4-1,7 (istuu kivelle), sitten 22_03, 1,2-5,0 edestakaisin omassa vauhdissa (istuu pää painuksissa); takaa",
+   "musiikki": "Basso antaa periksi ensimmäisen kerran pitkään aikaan (3.47a): hän istuu. Pelkkä sointu hengittää, eikä kuvassa tapahdu muuta."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "varjo_rinnalla"
+   },
+   "loppu": {
+    "cue": "vesikasvi_tupessa"
+   },
+   "aihe": "Viimeinen aurinko on hänen kasvoissaan, ja sitten sekin menee.",
+   "mita_nakyy": "Hän istuu pää painuksissa, sivulta rinnasta ylöspäin. Varjon reuna on hänen rinnallaan. Duurisoinnulla aurinko osuu enää hänen kasvoihinsa (aurinko_kasvoissa), ja kun jouset sammuvat (3.59a), varjo nousee otsan yli ja kasvot jäävät viileiksi.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalla puolellaan vähän edessä, painuneen pään korkeudella, katsoo rinteen poikki. Rajaus liukuu rinnasta kasvoihin varjon reunan mukana.",
+   "kamera": {
+    "paikka": [
+     -77.7,
+     42.9,
+     12.7
+    ],
+    "kohti": [
+     -75.7,
+     42.2,
+     12.7
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -75.6,
+    42
+   ],
+   "valo": "Aurinko kuusten latvojen välistä kuvan vasemmalta, noin 3 astetta: osuu kasvojen etupuolelle. Varjon reuna nousee pehmeänä alhaalta ylös. Taustan rinne on jo varjossa.",
+   "liike": "22_03, 1,2-5,0 edestakaisin omassa vauhdissa (istuu pää painuksissa)",
+   "musiikki": "Kolme sointua ja kolme varjon paikkaa: avoin sointu (3.53b) rinta, A-duuri (3.56a) kasvot, jousten sammuminen (3.59a) kokonaan varjossa."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "vesikasvi_tupessa"
+   },
+   "loppu": {
+    "cue": "jarvi_valkkyy_alhaalla"
+   },
+   "aihe": "Tupen takana on vesikasvi: puukko ei ole heinässä.",
+   "mita_nakyy": "Tuppi on kääntynyt esiin, ja sen toisella puolella vyön välissä on märkä vihreä vesikasvi, sama vita kuin järven pohjassa. Tuppi keinahtaa vielä vähän ja asettuu (4.00a). Sitten kuva on aivan paikallaan, myös hiljaisuudessa (valo_katoaa). Kättä ei näy.",
+   "kuvakoko": "yksityiskohta",
+   "kamera_missa_ja_minne": "Hänen takanaan oikealla lonkan korkeudella, katsoo tuppeen läheltä. Rajaus tiivistyy hitaasti nahasta vesikasviin ja pysähtyy ennen hiljaisuutta.",
+   "kamera": {
+    "paikka": [
+     -74.7,
+     41.4,
+     12.5
+    ],
+    "kohti": [
+     -75.4,
+     41.9,
+     12.3
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -75.6,
+    42
+   ],
+   "valo": "Kivi on kuusten varjossa: vaalea taivas järven yllä valaisee nahan viistosti edestä. Vita on kuvan ainoa kirkas vihreä. Varjo on sinertävä ja pehmeä.",
+   "liike": "22_03, 1,2-5,0 (istuu ja katsoo vyötään); kuvassa vain lonkka ja tuppi, tuppi liikkuu omana kappaleenaan",
+   "musiikki": "Puhallinsointu astuu yksin esiin (3.59b): yksi asia näkyy, eikä mikään muu liiku. Tauko (4.04a) pitää saman kuvan, jotta katsoja ehtii ymmärtää."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "jarvi_valkkyy_alhaalla"
+   },
+   "loppu": {
+    "cue": "nousee_hitaasti"
+   },
+   "aihe": "Hän nostaa päänsä ja näkee järven.",
+   "mita_nakyy": "Hänen selkänsä ja päänsä läheltä takaa. Pää nousee, ja kuusten aukosta hänen edessään näkyy järvi, joka on yhä auringossa. Kaikki hänen ympärillään on varjossa.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Hänen takanaan ylempänä, 1,7 m maasta, katsoo hänen olkansa ohi alas kuusten aukkoon ja järvelle. Rajaus nousee vähän hänen päänsä mukana.",
+   "kamera": {
+    "paikka": [
+     -75.9,
+     38.6,
+     14
+    ],
+    "kohti": [
+     -78.5,
+     59.8,
+     9.1
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -75.6,
+    42
+   ],
+   "valo": "Aurinko on kuusten takana oikealla. Järvi hohtaa kultaisena aukossa, ja siitä tulee ohut lämmin reuna hänen tukkaansa. Rinne on viileässä varjossa.",
+   "liike": "22_03, 5,0-6,2 (nostaa päänsä), viimeinen asento pysyy; poikki ennen kohtaa 6,3",
+   "musiikki": "Sama soinnun ele säveltä alempaa ja kevyemmin (4.06a). Taas yksi asia näkyy: järvi."
+  },
+  {
+   "kohtaus": 6,
+   "alku": {
+    "cue": "nousee_hitaasti"
+   },
+   "loppu": {
+    "cue": "tietaa_santaa_jarvelle"
+   },
+   "aihe": "Hän nousee seisomaan ja jää katsomaan järvelle.",
+   "mita_nakyy": "Pieni hahmo ja kivi keskellä sotkettua heinää, takana tumma metsän reuna. Hän nousee hitaasti ja jää seisomaan kasvot järvelle päin. Kun sointu loppuu (hiljaa_heinassa), mikään ei liiku, ei hän eikä heinä.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rinteellä hänen takanaan oikealla vajaan kahdeksan metrin päässä, 1,2 m maasta. Rajaus pysyy paikallaan.",
+   "kamera": {
+    "paikka": [
+     -68.6,
+     38.6,
+     13.8
+    ],
+    "kohti": [
+     -76.2,
+     42.3,
+     12.6
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -75.6,
+    42
+   ],
+   "valo": "Koko rinne on kuusten varjossa. Vaalea iltataivas oikealla järven yllä osuu hänen kasvojensa puolelle, metsä takana on lähes musta.",
+   "liike": "143_18, 2,5-3,4 (nousee kiveltä, takaviistosta), sitten 82_08, 3,4-6,4 (seisoo); hiljaisuudessa asento pysyy",
+   "musiikki": "Kolmas ja viimeinen kysyvä sointu hiipuu (4.08a), ja tauossa (4.11a) kaikki pysähtyy juuri ennen räjähdystä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "tietaa_santaa_jarvelle"
+   },
+   "loppu": {
+    "cue": "klarinetti_alkaa_juoksu"
+   },
+   "aihe": "Nyt hän tietää, ja hän säntää.",
+   "mita_nakyy": "Aivan hänen takaansa: hän syöksyy kiveltä alamäkeen kohti kuusten aukkoa ja järveä. Heinä lyö auki hänen edessään. Tuppi heiluu tyhjänä lonkalla.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Kiven yläpuolella hänen takanaan, 1,3 m maasta, katsoo alamäkeen. Rajaus nykäisee vähän eteenpäin hänen lähtönsä mukana.",
+   "kamera": {
+    "paikka": [
+     -73.5,
+     38.9,
+     13.7
+    ],
+    "kohti": [
+     -78.7,
+     51.5,
+     10.4
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -75.7,
+    42.3
+   ],
+   "valo": "Rinne varjossa, järvi kuusten aukossa kirkkaana edessä. Hän on tumma hahmo valoa vasten, ja aurinko on kuusten takana oikealla.",
+   "liike": "104_53, 0,7-2,4 (säntää karkuun, tässä järvelle), viimeinen asento pysyy leikkaukseen; takaa",
+   "musiikki": "Uusi sävellaji räjähtää tyhjästä (4.12a): kuva vaihtuu ja hän on liikkeessä samalla iskulla."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "klarinetti_alkaa_juoksu"
+   },
+   "loppu": {
+    "cue": "4.18a"
+   },
+   "aihe": "Hän hyppelee alas kevyesti: kohta puukko on taas vyöllä.",
+   "mita_nakyy": "Hän tulee rinnettä alas meitä kohti kevyin askelin ja kasvaa kuvassa. Kasvoissa on helpotus. Hänen takanaan jää ylös varjoinen rinne, ja vain mäen laki ja sen mänty ovat vielä auringossa. Lopuksi hän juoksee ohitsemme kuvan vasemmasta reunasta.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Alempana rinteessä hänen reittinsä vieressä, 1,2 m maasta, katsoo ylämäkeen häntä vastaan. Rajaus liukuu vasemmalle hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -86.5,
+     71.2,
+     7.8
+    ],
+    "kohti": [
+     -79.4,
+     59.6,
+     10.4
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -77.9,
+    49.7
+   ],
+   "valo": "Rinne on kuusten varjossa, ja vaalea taivas järven yllä valaisee hänet edestä pehmeästi. Aurinko osuu enää mäen lakeen ja kumpupilviin, jotka ovat kullanvärisiä.",
+   "liike": "104_08, 0,8-2,7 (lähtee juoksuun), sitten 143_01, 0,0-0,9 kiertona; heinä peittää jalkaterät",
+   "musiikki": "Klarinetin tanssi alkaa (4.14a). Juoksu lähtee sen ensimmäisestä sävelestä, ja matala vauhdinotto (4.16a) tuo hänet lähemmäs."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "4.18a"
+   },
+   "loppu": {
+    "cue": "pilven_reuna"
+   },
+   "aihe": "Järvi välkkyy hänen edessään, ja hän juoksee suoraan sitä kohti.",
+   "mita_nakyy": "Hän juoksee meistä poispäin loppurinnettä kohti kuusten aukkoa ja pienenee. Heinään jää suora uusi ura. Kun melodia hypähtää ylös ja jää värisemään (4.20a, jarvi_valkkyy), järvi aukossa alkaa välkkyä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Hänen takanaan 6 m rinteen yläpuolella, katsoo alamäkeen kuusiin ja järvelle. Rajaus liukuu hitaasti heinästä ylös, kunnes järvi on kuvan keskellä.",
+   "kamera": {
+    "paikka": [
+     -78,
+     57.9,
+     15.1
+    ],
+    "kohti": [
+     -88.2,
+     105.9,
+     1.8
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -80.9,
+    71.1
+   ],
+   "valo": "Aurinko järven yllä kuvan oikean reunan tuntumassa, noin 3 astetta. Vesi on kuvan kirkkain kohta, ja kuusten rungot ja rinne ovat tummia sitä vasten.",
+   "liike": "143_01, 0,0-0,9 kiertona, pienenä takaa; heinä peittää jalkaterät",
+   "musiikki": "Sävelmän laskeva häntä uudestaan (4.18a), hyppy ylös (4.20a) ja trilli (4.20b): trilli on valo vedessä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pilven_reuna"
+   },
+   "loppu": {
+    "cue": "rannalle_aurinkoon"
+   },
+   "aihe": "Metsän takaa nousee ukkospilvi, eikä hän ole nähnyt sitä.",
+   "mita_nakyy": "Hän juoksee kuusten varjossa meitä kohti ja vilahtelee runkojen välissä. Hänen takanaan metsän yläpuolella kuvan oikealla puolella näkyy tummansinisen pilven reuna. Se nousee hiukan, kun tumma sointu tulee toisen kerran (4.25a). Hän katsoo vain eteensä.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rantavedessä metrin pinnan yläpuolella, katsoo takaisin rantaan, kuusiin ja metsän yli. Rajaus liukuu oikealle hänen mukanaan, niin että pilvi tulee kunnolla kuvaan.",
+   "kamera": {
+    "paikka": [
+     -80,
+     115.1,
+     -0.1
+    ],
+    "kohti": [
+     -89.9,
+     101.3,
+     4.5
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -84.3,
+    90.3
+   ],
+   "valo": "Matala aurinko järveltä kameran takaa oikealta, noin 3 astetta: rantaheinä ja kuusten uloimmat oksat ovat kullassa, mutta hän on vielä niiden varjossa. Pilvi on lyijynsininen.",
+   "liike": "143_01, 0,0-0,9 kiertona, runkojen välissä kaukaa",
+   "musiikki": "Tumma sointu käväisee melodian alla (4.23a) ja uudestaan (4.25a). Se on pilvi, joka näkyy ensimmäisen kerran."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "rannalle_aurinkoon"
+   },
+   "loppu": {
+    "cue": "sarkka_nakyy"
+   },
+   "aihe": "Hän tulee varjosta täyteen ilta-aurinkoon.",
+   "mita_nakyy": "Hän juoksee mustien kuusten alta rannalle ja syttyy kerralla kultaiseksi. Hän kaartaa rantaviivaa pitkin meitä kohti pysähtymättä ja kasvaa kuvassa. Matalikko hänen vieressään kimaltaa.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Matalassa vedessä rannan edessä, metrin pinnan yläpuolella, katsoo rantaa pitkin takaisin häntä vastaan. Rajaus liukuu vähän vasemmalle hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -73,
+     102.5,
+     -0.2
+    ],
+    "kohti": [
+     -84,
+     108,
+     0
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -88.2,
+    111
+   ],
+   "valo": "Aurinko järveltä kuvan oikealta, noin 3 astetta: toinen puoli hänestä on täydessä valossa. Varjo lankeaa rannan yli kuusiin päin, ja kuuset ovat tumma tausta.",
+   "liike": "143_01, 0,0-0,9 kiertona (juoksee rannalla)",
+   "musiikki": "Pohja hypähtää, ja G-duuri syttyy yhdellä iskulla (4.27a): sama isku vie hänet valoon."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "sarkka_nakyy"
+   },
+   "loppu": {
+    "cue": "tanssi_uudestaan_vedenraja"
+   },
+   "aihe": "Hän näkee, mistä pääsee yli: hiekkasärkkä vie suoraan alun rantaan.",
+   "mita_nakyy": "Koko lahti korkealta: edessä pieni juokseva poika rannalla, hänen edessään särkkä kapeana vaaleana kaarena lahden suun poikki. Vastarannalla näkyy alun ranta mäntyineen ja mökin suunta. Rantaa pitkin matka on pitkä, särkkää pitkin suora.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Järven yllä 10 m pinnasta, katsoo hänen takaansa särkän ja lahden yli alun rantaan. Rajaus liukuu hänestä särkkää pitkin vastarannalle.",
+   "kamera": {
+    "paikka": [
+     -92,
+     128,
+     9
+    ],
+    "kohti": [
+     -54,
+     90,
+     -1
+    ],
+    "mm": 26
+   },
+   "poika": [
+    -78,
+    104
+   ],
+   "valo": "Matala aurinko järveltä vasemmalta takaa, noin 3 astetta: särkkä, vastarannan männyt ja hän ovat kultaisia. Pitkät varjot lankeavat maalle päin.",
+   "liike": "143_01, 0,0-0,9 kiertona, hyvin pienenä",
+   "musiikki": "Sama melodia kajahtaa oktaavia ylempää (4.33b), ja kuva aukeaa ylhäältä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "tanssi_uudestaan_vedenraja"
+   },
+   "loppu": {
+    "cue": "vesi_valkkyy"
+   },
+   "aihe": "Hän juoksee aivan veden rajassa ja katsoo koko ajan veteen.",
+   "mita_nakyy": "Matalalta veden pinnasta: hän tulee meitä kohti vesirajaa pitkin, ja pisarat lentävät jaloista. Pää on kääntynyt veteen päin. Kun melodia ponnahtaa ylös (4.38a), hän on jo puolikuvassa.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Rantavedessä 0,25 m pinnan yläpuolella, katsoo rantaa pitkin häntä vastaan. Rajaus tiivistyy hänen lähestyessään ja liukuu vasemmalle.",
+   "kamera": {
+    "paikka": [
+     -62,
+     93,
+     -0.9
+    ],
+    "kohti": [
+     -71,
+     96.1,
+     -0.5
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -73.5,
+    99
+   ],
+   "valo": "Aurinko järveltä kuvan oikealta, noin 3 astetta: kasvojen veden puoli ja pisarat hehkuvat. Vedestä kimpoaa liikkuvaa valoa leuan alle.",
+   "liike": "16_35, 0,0-1,3 kiertona (juoksee matalassa vedessä, roiskeet peittävät jalat)",
+   "musiikki": "Paimensävelmä alkaa uudestaan (4.36a), ja juoksu jatkuu sen mukana aivan lähellä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "vesi_valkkyy"
+   },
+   "loppu": {
+    "cue": "torvet_ukkospilvi"
+   },
+   "aihe": "Pinta häikäisee niin, ettei pohjaa näy.",
+   "mita_nakyy": "Mitä hän näkee: veden pinta täynnä auringon välkettä. Välke tihenee trillin alkaessa ja harvenee sen himmetessä. Yhdessäkään kohdassa ei näe pohjaan. Muutama hänen nostattamansa pisara putoaa etualalle.",
+   "kuvakoko": "yksityiskohta",
+   "kamera_missa_ja_minne": "Vesirajassa hänen silmiensä korkeudella, katsoo viistosti alas veteen kohti aurinkoa. Rajaus liukuu vettä pitkin hänen juoksunsa vauhtia.",
+   "kamera": {
+    "paikka": [
+     -66,
+     91.5,
+     0.1
+    ],
+    "kohti": [
+     -64,
+     97,
+     -1.15
+    ],
+    "mm": 40
+   },
+   "poika": null,
+   "valo": "Aurinko suoraan vastassa vähän kuvan yläpuolella, noin 3 astetta: auringonsilta rikkoutuu pieniin kultaisiin paloihin, ja aaltojen varjopuoli on sinivioletti.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Trilli värisee melkein neljä sekuntia (4.39a), yli kaksi kertaa pitempään kuin ensimmäinen. Trilli on valo vedessä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "torvet_ukkospilvi"
+   },
+   "loppu": {
+    "cue": "sarkalle_juoksu"
+   },
+   "aihe": "Pilvi on jo iso. Hän vilkaisee sitä ja juoksee silti.",
+   "mita_nakyy": "Ukkospilvi täyttää puolet taivaasta mäen alarinteen metsän yllä. Pieni kultainen poika juoksee sen edessä rantaa pitkin särkän tyvelle. Kun sointu laskee (4.44a), hänen päänsä kääntyy hetkeksi olan yli pilveen päin. Vauhti ei hidastu.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Lahden puolella särkän tyven edessä, 1,3 m pinnan yläpuolella, katsoo takaisin rantaan ja pilveen. Rajaus liukuu vasemmalle hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -52,
+     88,
+     0.2
+    ],
+    "kohti": [
+     -62,
+     86.2,
+     1.2
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -63.8,
+    87.9
+   ],
+   "valo": "Aurinko järveltä oikealta takaa, noin 2 astetta: hän ja rantahiekka loistavat lyijynsinistä pilveä vasten. Varjo lankeaa vasemmalle metsään päin.",
+   "liike": "143_01, 0,0-0,9, sitten 16_45, 0,0-1,05 (vilkaisu olan yli kesken juoksun); pienenä",
+   "musiikki": "Torvet soittavat tumman soinnun nyt melodiana (4.43a, 4.44a): sama pilvi kuin äsken, mutta suurena."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "sarkalle_juoksu"
+   },
+   "loppu": {
+    "cue": "4.50a"
+   },
+   "aihe": "Hän juoksee ulos järvelle särkkää pitkin.",
+   "mita_nakyy": "Hän juoksee aivan edestämme poispäin, vettä nilkoissa, ja pisarat lentävät joka askeleella. Särkkä kaartuu hänen edessään vaaleana veden alla. Vasemmalla on avoin järvi, oikealla lahti.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Särkän tyvellä rannassa hänen takanaan, 1,4 m pinnan yläpuolella, katsoo särkkää pitkin. Rajaus tiivistyy hitaasti hänen peräänsä.",
+   "kamera": {
+    "paikka": [
+     -62,
+     81.5,
+     0.3
+    ],
+    "kohti": [
+     -51,
+     93.7,
+     -0.8
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -60,
+    84
+   ],
+   "valo": "Aurinko edessä vasemmalla kuvan reunassa, noin 2 astetta: roiskeet hehkuvat valoa vasten, ja matala vesi särkän päällä peilaa taivaan. Hänen varjonsa lankeaa oikealle meihin päin.",
+   "liike": "16_35, 0,0-1,3 kiertona (roiskeet peittävät jalat); takaa",
+   "musiikki": "Syke terävöityy tasaisiksi lyönneiksi (4.45a): askeleet vedessä. Korkeat yksittäiset pisteet (4.45c) ovat pisaroita."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "4.50a"
+   },
+   "loppu": {
+    "cue": "kolme_harppausta"
+   },
+   "aihe": "Hän juoksee, katse vedessä ja pilvi selän takana.",
+   "mita_nakyy": "Hän tulee meitä kohti särkkää pitkin, ja kasvot ovat kääntyneet viistosti alas veteen. Toinen puoli kasvoista on auringossa. Koko tausta on tumma pilvi. Hän ei katso taakseen.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Särkän kaaren päällä hänen edessään, metrin pinnan yläpuolella, katsoo takaisin mäelle päin pitkällä polttovälillä. Rajaus pitää hänet puolikuvassa ja liukuu oikealle.",
+   "kamera": {
+    "paikka": [
+     -35,
+     92.6,
+     -0.2
+    ],
+    "kohti": [
+     -45,
+     94.9,
+     -0.3
+    ],
+    "mm": 75
+   },
+   "poika": [
+    -48.3,
+    93.9
+   ],
+   "valo": "Aurinko järveltä kuvan oikealta, noin 2 astetta: posken ja tukan toinen puoli kultaa, toinen puoli saa sinistä pilveltä ja vedestä.",
+   "liike": "16_35, 0,0-1,3 kiertona, vyötäröstä ylöspäin",
+   "musiikki": "Matalampi ääni vastaa, ja voima hyppää (4.50a). Kuva tulee lähelle samalla hetkellä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "kolme_harppausta"
+   },
+   "loppu": {
+    "cue": "pohjassa_valahtaa"
+   },
+   "aihe": "Särkässä on syvempi kohta, ja vesi räiskähtää joka iskulla.",
+   "mita_nakyy": "Sivulta valoa vasten: hän on tumma hahmo, joka juoksee särkän syvemmän kohdan yli. Jokaisella kolmesta iskusta vesi räiskähtää korkealle hänen ympärillään, vasemmalta oikealle. Roiskeiden välissä vesi on tummempaa kuin muualla särkällä.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Lahden puolella noin yhdeksän metrin päässä, puoli metriä pinnasta, katsoo särkän yli järvelle. Rajaus liukuu oikealle hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -43,
+     86,
+     -0.7
+    ],
+    "kohti": [
+     -37.6,
+     94,
+     -0.2
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -41.2,
+    95
+   ],
+   "valo": "Aurinko vastassa järven yllä vähän vasemmalla keskeltä, noin 2 astetta: roiskeet kultaisia, hänen reunansa hehkuu, ja varjo lankeaa vettä pitkin meitä kohti.",
+   "liike": "16_35, 0,0-1,3 kiertona (juoksee vedessä) siluettina; roiskeet osuvat iskuihin ja peittävät jalat",
+   "musiikki": "Sama korkea sävel iskee kolmesti (4.52a): kolme harppausta ja kolme roisketta."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pohjassa_valahtaa"
+   },
+   "loppu": {
+    "cue": "nakee_puukon"
+   },
+   "aihe": "Pohjassa välähtää jokin, ja hän juoksee sitä kohti keskellä järveä.",
+   "mita_nakyy": "Alun rannan yltä: kuvan alaosassa veden alla välähtää yksi kirkas piste särkän pään edessä. Rajaus aukeaa, ja näkyy, että vettä on joka puolella ja pieni poika juoksee särkkää pitkin sen keskellä. Kun melodia laskee toisen kerran (4.56a), piste välähtää uudestaan ja hän on jo lähempänä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Alun rannan yllä 9 m pinnasta, katsoo järvelle särkän yli. Rajaus alkaa välähdyksestä ja väljenee koko järveen.",
+   "kamera": {
+    "paikka": [
+     -12,
+     70,
+     8
+    ],
+    "kohti": [
+     -24,
+     90.8,
+     -1
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -34.7,
+    91.1
+   ],
+   "valo": "Aurinko järveltä oikealta kuvan ulkopuolelta, noin 2 astetta: särkkä ja vedenpinta kultaa, varjot kohti meitä vasemmalle. Pilvi on vasemmalla mäen yllä. Messinkihela heijastaa auringon.",
+   "liike": "16_35, 0,0-1,3 kiertona, pienenä; roiskeet peittävät jalat",
+   "musiikki": "Uusi riemukas melodia ylhäältä alas (4.54a) avaa kuvan, ja sointi levenee samalla (4.54b)."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "nakee_puukon"
+   },
+   "loppu": {
+    "cue": "hyppaa_veteen"
+   },
+   "aihe": "Se on puukko!",
+   "mita_nakyy": "Sama kuva pohjasta: puukko vitojen vieressä, mutta nyt kirkkaassa valossa. Hela ja terä välähtävät jokaisella kolmesta huudahduksesta (nakee_puukon, 4.58b, 4.58a). Puukko ei liiku.",
+   "kuvakoko": "yksityiskohta",
+   "kamera_missa_ja_minne": "Veden alla, sama kamera kuin aina, puukko kuvan keskellä. Ei liuku.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Matala aurinko järven puolelta pinnan läpi: valojuovat juoksevat pohjan yli, ja vesi on kirkkaan kullanvihreää. Kirkkain pohjakuva ennen loppua.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Korkein sävel huudahtaa kerta toisensa jälkeen (4.57a, 4.58b, 4.58a), ja jokainen huuto on välähdys."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "hyppaa_veteen"
+   },
+   "loppu": {
+    "cue": "vesi_raiskyy"
+   },
+   "aihe": "Hän hyppää suoraan veteen vaatteet päällä.",
+   "mita_nakyy": "Sivulta: hän ponnistaa särkän reunalta ja on koko ajan ilmassa järven ja taivaan välissä. Paita ja tuppi lentävät mukana. Kuva katkeaa juuri, kun hän osuu veteen.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rannan puolella matalassa vedessä, puoli metriä pinnasta, katsoo särkän päähän ja järvelle. Rajaus liukuu vähän oikealle hypyn mukana.",
+   "kamera": {
+    "paikka": [
+     -23.5,
+     76,
+     -0.6
+    ],
+    "kohti": [
+     -20.6,
+     83.3,
+     -0.1
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -21.4,
+    83.6
+   ],
+   "valo": "Aurinko suoraan vastassa järven yllä, noin 2 astetta: hän on tumma hahmo, jolla on kultainen reuna. Varjo juoksee vettä pitkin meitä kohti.",
+   "liike": "49_04, 1,1-2,05 (hyppää särkän reunalta), sivulta",
+   "musiikki": "Keskivaiheen kovin ja kirkkain kohta (4.59a): hyppy."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "vesi_raiskyy"
+   },
+   "loppu": {
+    "cue": "pohja_haviaa_jaloista"
+   },
+   "aihe": "Vesi räiskyy korkealle, ja hän on perillä.",
+   "mita_nakyy": "Valtava roiske nousee kuvan yläreunaan asti ja putoaa kultaisina pisaroina. Kun riemu sulaa (5.00a), pisarat harvenevat, ja niiden takaa näkyy hänen päänsä ja hartiansa vedessä. Renkaat leviävät hänestä meitä kohti. Taustalla näkyvät särkkä ja tumma pilvi.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Alun rannan hiekalla, 1,5 m pinnan yläpuolella, katsoo veteen ja järvelle. Rajaus laskeutuu roiskeen huipulta hitaasti veteen.",
+   "kamera": {
+    "paikka": [
+     -14,
+     78,
+     0.4
+    ],
+    "kohti": [
+     -19.8,
+     83.1,
+     0.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -20,
+    83.1
+   ],
+   "valo": "Aurinko järveltä oikealta, noin 2 astetta: roiske hehkuu tummaa pilveä vasten. Renkaiden harjat ovat kultaa ja pohjat sinisiä.",
+   "liike": "laskeutuminen on roiske; sen takana 82_08, 3,4-7,2 (seisoo vedessä, vain pää ja hartiat näkyvät)",
+   "musiikki": "Toinen pitkä huippusävel (5.00b) nostaa veden, ja riemun sulaminen (5.00a) tyynnyttää sen."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pohja_haviaa_jaloista"
+   },
+   "loppu": {
+    "cue": "5.08a"
+   },
+   "aihe": "Pohja häviää, ja sitten vesi on hänellä leuassa.",
+   "mita_nakyy": "Hänen päänsä sivulta aivan vedenpinnassa. Hän vajoaa äkkiä suuta myöten, kun basso häviää, ja nousee takaisin, kun varpaat löytävät rinteen (vesi_leuassa). Sitten hän seisoo hiljaa ja katsoo eteensä alas, vesi leuassa. Märkä tukka on otsalla, ja valo värisee pinnassa hänen ympärillään (5.06a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Rannan puolella kahden metrin päässä, 0,2 m pinnan yläpuolella, katsoo häneen ja järvelle. Rajaus pysyy hänen kasvoissaan.",
+   "kamera": {
+    "paikka": [
+     -19.2,
+     81,
+     -0.95
+    ],
+    "kohti": [
+     -19.7,
+     83,
+     -0.95
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Aurinko järven yllä kuvan oikealta takaviistosta, noin 2 astetta: tukan ja nenän reuna hehkuu, ja vedestä kimpoaa valoa posken alapuolelle. Posken varjo on lämmin.",
+   "liike": "82_08, 3,4-7,9 (seisoo vedessä, vain pää näkyy); vajoaminen on koko kehon siirto alas ja ylös, vesi peittää muun",
+   "musiikki": "Basso katoaa melodian alta (5.03a), ja pohja katoaa jalkojen alta. Basso palaa (5.04a), ja hän saa jalansijan."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "5.08a"
+   },
+   "loppu": {
+    "cue": "pohja_nakyy_selvasti"
+   },
+   "aihe": "Pieni pää isossa välkkyvässä vedessä, ja pilvi on jo lähellä.",
+   "mita_nakyy": "Vettä joka puolella, keskellä vain hänen päänsä. Väreily hänen ympärillään tasoittuu hitaasti. Särkän ja mäen yllä pilvi täyttää taivaan. Hän odottaa liikkumatta, että vesi tyyntyy.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rantavedessä nuotiopaikan edessä, 0,6 m pinnan yläpuolella, katsoo hänen ylitseen särkälle, mäelle ja pilveen. Rajaus laskeutuu hyvin hitaasti pilvestä veteen.",
+   "kamera": {
+    "paikka": [
+     -9,
+     84.5,
+     -0.5
+    ],
+    "kohti": [
+     -20,
+     83.4,
+     1.6
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Aurinko järveltä oikealta kuvan ulkopuolelta, noin 2 astetta: vesi ja särkkä kultaa, pilvi tummansininen. Hänen päänsä erottuu vaaleana pilven heijastusta vasten.",
+   "liike": "82_08, 3,4-7,4 (seisoo vedessä), vain pää näkyy",
+   "musiikki": "Tumma sointu käy pohjan päällä kahdesti (5.08a), ja solina alkaa vaimentua: pilvi lähestyy ja vesi tyyntyy."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pohja_nakyy_selvasti"
+   },
+   "loppu": {
+    "cue": "pilven_varjo"
+   },
+   "aihe": "Puukko näkyy selvästi, mutta hänen jalkansa ei yllä siihen.",
+   "mita_nakyy": "Hänen silmistään suoraan alas: vesi on aivan kirkasta ja tyyntä, ja syvällä pohjassa makaa puukko vitojen vieressä. Pitkällä sävelellä (ei_ylla_puukkoon) hänen paljas jalkansa laskeutuu puukkoa kohti ja jää yli puolen metrin päähän. Sitten jalka nousee takaisin (5.14a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen silmiensä paikalta veden pinnan yltä suoraan alas. Rajaus tiivistyy hyvin hitaasti puukkoon ja pysähtyy, kun jalka pysähtyy.",
+   "kamera": {
+    "paikka": [
+     -19.75,
+     83.0,
+     -0.75
+    ],
+    "kohti": [
+     -19.25,
+     82.45,
+     -2.8
+    ],
+    "mm": 28
+   },
+   "poika": null,
+   "valo": "Matala aurinko järven puolelta pinnan läpi: tasainen kullanvihreä valo, valojuovat melkein paikallaan. Jalan varjo käy pohjalla mutta ei osu puukkoon.",
+   "liike": "82_08 (seisova asento): koko keho laskeutuu vähän ja nousee, kuvassa vain sääri ja jalkaterä; omaa jalan elettä ei tehdä",
+   "musiikki": "Solina lakkaa (5.12a): vesi on tyyni. Pitkä korkea sävel ja nopea kiepahdus (5.13a): jalka alas, ei yllä, takaisin."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pilven_varjo"
+   },
+   "loppu": {
+    "cue": "vetaa_henkea"
+   },
+   "aihe": "Pilven varjo tulee järven yli häntä kohti.",
+   "mita_nakyy": "Järvi, niemi harvoine mäntyineen ja vasemmalla hänen päänsä vedessä. Vasemmalta mäen puolelta liukuu veden yli jyrkkä tumma raja, ja kulta sammuu sen edeltä. Raja pysähtyy juuri ennen häntä, kun sointu hiipuu (5.17a).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Alun rannan yllä 5 m pinnasta, katsoo järvelle niemen suuntaan. Rajaus liukuu hitaasti vasemmalle varjoa vastaan.",
+   "kamera": {
+    "paikka": [
+     -14,
+     76,
+     4
+    ],
+    "kohti": [
+     -19,
+     95,
+     -1
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Aurinko oikealla matalalla niemen vieressä, 2 astetta, ja pilven reuna on melkein sen kohdalla. Oikea puoli järveä on kultainen, vasen lyijynharmaa.",
+   "liike": "82_08, 3,4-6,2 (seisoo vedessä), pienenä, vain pää näkyy",
+   "musiikki": "Vieras, tumma sointu paisuu (5.15a), ja tumma sumu kulkee läpi (5.17a): varjo lähtee ja liukuu sen mukana."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "vetaa_henkea"
+   },
+   "loppu": {
+    "cue": "pilvi_peittaa_auringon"
+   },
+   "aihe": "Aurinko osuu häneen vielä kerran, ja hän vetää henkeä.",
+   "mita_nakyy": "Hänen kasvonsa läheltä, vesi leuassa. Valo syttyy poskeen, kun tuttu melodia palaa. Hän katsoo alas eteensä, ja hartiat nousevat juuri pinnan rajaan, kun hän vetää henkeä nenän kautta. Suu on kiinni, ilme on päättäväinen.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen edessään vajaan kahden metrin päässä, 0,25 m pinnan yläpuolella, katsoo häneen ja järvelle. Rajaus tiivistyy vähän hengityksen aikana.",
+   "kamera": {
+    "paikka": [
+     -18.3,
+     82.2,
+     -0.9
+    ],
+    "kohti": [
+     -19.7,
+     83,
+     -0.95
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Aurinko pilven raosta järveltä kuvan oikealta, 2 astetta: lämmin valo märässä poskessa ja tukassa. Tausta on tumma vesi ja pilvi.",
+   "liike": "82_08, 3,4-6,0 (seisoo) ja hengitys, joka nostaa hartioita; vain pää ja hartiat näkyvät",
+   "musiikki": "Melkein koko paimensävelmä palaa vielä kerran (5.18a), ja aurinko palaa sen mukana."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "pilvi_peittaa_auringon"
+   },
+   "loppu": {
+    "cue": "viimeinen_valolaikka"
+   },
+   "aihe": "Vesi muuttuu mustaksi, eikä puukkoa enää näy.",
+   "mita_nakyy": "Hänen takaansa ja vähän ylhäältä: hänen päänsä etualalla ja vesi hänen edessään, jossa puukko vielä kuultaa pohjasta. Pilvi peittää auringon, ja vesi tummuu reunoilta puukkoa kohti, kunnes pinta on musta. Hän painaa päätään ja yrittää nähdä (5.22a).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Särkän pään vieressä hänen takanaan, 1,7 m pinnan yläpuolella, katsoo viistosti alas veteen hänen ylitseen. Rajaus tiivistyy hitaasti kohtaan, jossa puukko oli.",
+   "kamera": {
+    "paikka": [
+     -21.6,
+     84.3,
+     0.6
+    ],
+    "kohti": [
+     -19.4,
+     82.6,
+     -1.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Aurinko sammuu pilven taakse vasemmalla. Jäljelle jää lyijynharmaa taivaan valo, joka heijastuu pinnasta eikä pääse pohjaan. Iho jää kuvan ainoaksi lämpimäksi asiaksi.",
+   "liike": "40_11, 3,0-4,0 (seisoo vedessä pää alhaalla), takaa, viimeinen asento pysyy",
+   "musiikki": "Basso putoaa väärään sävellajiin, jakson tummin sointu (5.21a): aurinko menee juuri siihen."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "viimeinen_valolaikka"
+   },
+   "loppu": {
+    "cue": "salama_pohja_nakyy"
+   },
+   "aihe": "Kaukana järvellä sammuu viimeinen valo, ja hän jää pimeään veteen.",
+   "mita_nakyy": "Hänen päänsä tummana etualalla, takana musta järvi. Aivan kaukana vedessä on yksi kultainen läikkä. Se kutistuu kiepahdusten aikana (5.23a, 5.24a) ja sammuu, kun viimeinen sävel häviää (5.25a). Hiljaisuudessa mikään ei liiku (hiljaisuus_ennen_salamaa).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rannan puolella matalassa vedessä, 0,75 m pinnan yläpuolella, katsoo hänen ohitseen särkän yli avoimelle järvelle. Rajaus pysyy paikallaan.",
+   "kamera": {
+    "paikka": [
+     -17.5,
+     80,
+     -0.4
+    ],
+    "kohti": [
+     -24.5,
+     87.5,
+     -0.6
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -19.7,
+    83
+   ],
+   "valo": "Ainoa valo on auringon läikkä pilven reunan alta kaukana järvellä vasemmalla. Sen jälkeen jää vain harmaa juova taivaanrantaan, ja hän on sitä vasten tumma hahmo.",
+   "liike": "82_08, 3,4-7,8 (seisoo vedessä), takaa, vain pää näkyy",
+   "musiikki": "Korkea kiepahdus lähes tyhjässä (5.23a), ja viimeinen sävel sammuu (5.25a): valoläikkä sammuu sen kanssa. Tauko (5.27a) on tyhjä."
+  },
+  {
+   "kohtaus": 7,
+   "alku": {
+    "cue": "salama_pohja_nakyy"
+   },
+   "loppu": {
+    "cue": "ukkonen_ensimmainen_sukellus"
+   },
+   "aihe": "Kalevantulissa pohja näkyy hetken: puukko on yhä siinä.",
+   "mita_nakyy": "Sama kuva pohjasta. Se syttyy pimeästä kylmänvalkoisena, ja puukko makaa samassa paikassa vitojen vieressä. Valo värisee niin kauan kuin sointu soi (5.29a). Kun sointu loppuu (hiljaisuus_ennen_ukkosta), pohja vajoaa pimeään, eikä mikään liiku.",
+   "kuvakoko": "yksityiskohta",
+   "kamera_missa_ja_minne": "Veden alla, sama kamera kuin aina, puukko kuvan keskellä. Ei liuku.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Kalevantulet pilven sisällä suoraan ylhäältä: kylmä, pehmeä valo ilman salamaviirua. Hela välähtää valkoisena, ja vitojen varjo on lyhyt ja epäterävä niiden alla.",
+   "liike": "ei häntä kuvassa: hän seisoo vieressä, ja jalat jäävät kuvan yläreunan ulkopuolelle",
+   "musiikki": "Yksi kova, kirkas sointu ilman bassoa (5.28a): yksi asia näkyy. Se huojuu (5.29a) ja loppuu, ja tauko (5.33a) on pimeä."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "ukkonen_ensimmainen_sukellus"
+   },
+   "loppu": {
+    "cue": "paa_pintaan_ei_mitaan"
+   },
+   "aihe": "Ukkonen jyrähtää, ja hän painuu silti pinnan alle puukkoa hakemaan.",
+   "mita_nakyy": "Hänen takaraivonsa ja hartiansa mustassa vedessä. Jyrähdyksellä (5.34a) hän painuu pinnan alle, ja paikalle jää rengas. Kaksi kertaa vesi räiskyy potkuista samassa kohdassa (potku_pohjaan_1 ja potku_pohjaan_2), ja niiden välissä pinta melkein sulkeutuu (5.36b).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Takaviistosta rannan puolelta matalan veden yltä, 5 m hänestä. Kamera ei liiku, rajaus liukuu hyvin hitaasti lähemmäs räiskettä.",
+   "kamera": {
+    "paikka": [
+     -23.6,
+     78.8,
+     0.1
+    ],
+    "kohti": [
+     -20.4,
+     82.6,
+     -1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Salama pilvessä järven yllä hänen vasemmalta puoleltaan (suunta 320): valkaisee roiskeet ja märän tukan vasemman reunan. Muuten vain pilven alta jäänyt harmaansininen kajo.",
+   "liike": "16_09, 1,6-2,2 (painuu pinnan alle); potkut ovat pelkkiä roiskeita, jalat eivät näy",
+   "musiikki": "Matala ryöppy repäisee koko orkesterin mukaan (5.34a), ja iskut 5.36a ja 5.38a ovat potkut. Sama kuva pysyy, koska kaikki on yhtä sukellusta."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "paa_pintaan_ei_mitaan"
+   },
+   "loppu": {
+    "cue": "5.43a"
+   },
+   "aihe": "Hän nousee pintaan, eikä löytänyt mitään.",
+   "mita_nakyy": "Pää nousee vedestä, tukka liimautuneena otsaan. Hän katsoo eteensä veteen, ja laskevalla sävelmällä (5.40b) katse jää siihen. Mitään ei ole.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Vastakkaiselta puolelta kuin äsken, veden rajasta hänen oikealta etuviistoltaan. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -18.6,
+     85,
+     -0.85
+    ],
+    "kohti": [
+     -20.4,
+     82.6,
+     -0.95
+    ],
+    "mm": 70
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Taivaan harmaansininen kajo pilven raosta järven yltä (suunta 320) osuu oikeaan poskeen ja otsan veteen; toinen puoli kasvoista jää varjoon, joka on yhä lämmin.",
+   "liike": "111_06, 9,5-10,4 (pää nousee pintaan), sen jälkeen pää pysyy viimeisessä asennossa ja vesi liikkuu",
+   "musiikki": "Iskut loppuvat ja laskeva sävelmä alkaa pitkällä sävelellä (5.40b): kuva vaihtuu siihen."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "5.43a"
+   },
+   "loppu": {
+    "cue": "huuto_yksi_sukellus"
+   },
+   "aihe": "Pieni pää ison mustan pilven alla: hän kerää henkeä ja aikoo yrittää uudestaan.",
+   "mita_nakyy": "Musta pilvi täyttää kaksi kolmasosaa kuvasta, ja vedessä on pieni vaalea pää. Duurisoinnulla (5.44a) kapea vaalea raita pilven alla kirkastuu hetkeksi. Matala ryöppy (5.46a) tuo ensimmäisen tuulenpuuskan veden yli häntä kohti.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Alun rannalta silmän korkeudelta järvelle. Rajaus liukuu hitaasti alaspäin pilvestä häneen.",
+   "kamera": {
+    "paikka": [
+     -11,
+     71,
+     1.4
+    ],
+    "kohti": [
+     -20.6,
+     83.5,
+     0.5
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Vaalea raita pilven alla järven takana (suunta 320) tekee veteen himmeän sillan, jota vasten pää on tumma. Ranta edessä on varjossa.",
+   "liike": "82_08, 3,4-7,9; vain pää näkyy",
+   "musiikki": "Sävelmä päättyy ja sointu kääntyy e-molliin ja siitä H-duuriin (5.43a, 5.44a): hengähdys, ja kuva aukeaa."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "huuto_yksi_sukellus"
+   },
+   "loppu": {
+    "cue": "huuto_kaksi_muta"
+   },
+   "aihe": "Hän sukeltaa uudestaan, kovempaa kuin äsken.",
+   "mita_nakyy": "Orkesterin huudolla hän painuu alas yhdellä kertaa, ja vesi lentää korkealle. Vastauslyönneillä (5.48a) roiskeet tulevat peräkkäin, ja veden pinnalle nousee ruskeaa (5.49a).",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Oikealta sivulta hiukan veden yläpuolelta, 5 m hänestä. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -16.2,
+     84.6,
+     -0.3
+    ],
+    "kohti": [
+     -20.4,
+     82.6,
+     -0.9
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Vaalea raita järven yllä kuvan oikealla puolella (suunta 320) valaisee roiskeet sivusta. Taustalla mäen musta metsä, jota vasten valkoinen vesi erottuu.",
+   "liike": "16_09, 1,6-2,2; sen jälkeen vain roiskeet",
+   "musiikki": "Koko orkesteri iskee yhtä aikaa, voima hyppää 12 dB (5.47a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "huuto_kaksi_muta"
+   },
+   "loppu": {
+    "cue": "paa_pintaan_haukkoo"
+   },
+   "aihe": "Hän on potkinut mudan irti ja peittää puukon itse.",
+   "mita_nakyy": "Järven pohjan yhteinen kuva: puukko keskellä vitojen vieressä. Toisella huudolla salama valaisee sen selvästi, ja samalla vasemmalta työntyy paksu mutapilvi. Lyöntien aikana (5.50b) muta kulkee puukon yli ja peittää sen, viimeisenä messinkihelan.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Järven pohjan yhteinen kamera pinnan alla, täsmälleen sama kuin muulloin. Paikallaan, ei liukua.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Yksi salama pinnan läpi ylhäältä järven puolelta: kylmän vihreä valo osuu puukkoon ja vitoihin, helassa yksi piste. Muta sammuttaa valon.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Sama huuto toisen kerran, sitten nopea pudotus (5.50a) ja sykkivä vastaus (5.50b). Salama on isku, muta on pudotus."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "paa_pintaan_haukkoo"
+   },
+   "loppu": {
+    "cue": "basso_lukittuu_aallokko"
+   },
+   "aihe": "Hän haukkoo henkeä samean veden keskellä.",
+   "mita_nakyy": "Pää nousee pintaan, ja hän vetää henkeä. Vesi hänen ympärillään on ruskeaa. Laskeva sävelmä kulkee toisen kerran (5.52a), ja duurilla (5.55a) hengitys tasaantuu. Nopealla nousulla (5.56a) tuuli tarttuu märkään tukkaan.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalta puoleltaan veden rajasta; ensimmäinen nousu nähtiin toiselta puolelta. Rajaus liukuu hyvin hitaasti lähemmäs.",
+   "kamera": {
+    "paikka": [
+     -22.6,
+     80.6,
+     -0.8
+    ],
+    "kohti": [
+     -20.4,
+     82.6,
+     -0.95
+    ],
+    "mm": 70
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Vaalea raita järven yllä (suunta 320) kuvan vasemmasta reunasta: valoreuna nenässä, huulissa ja tukassa. Mutainen vesi ei heijasta valoa takaisin.",
+   "liike": "111_06, 9,5-10,4; sen jälkeen pää pysyy ja hengitys näkyy vedessä",
+   "musiikki": "Kudos ohenee (5.51a) ja laskeva vastaus tulee toisen kerran (5.52a). Pitkä kuva, koska musiikki hengähtää ennen iskuja."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "basso_lukittuu_aallokko"
+   },
+   "loppu": {
+    "cue": "salama_kasvoihin"
+   },
+   "aihe": "Tuuli nostaa aallokon, ja nyt pitäisi lähteä rantaan.",
+   "mita_nakyy": "Tummat aallot kulkevat kuvan poikki etualalta rantaa kohti, ja hän on niiden keskellä pienenä. Hänen takanaan on lähellä tyhjä ranta ja kauempana pimeä mökki. Aallot kasvavat tasaisesti, ja ne työntävät häntä rantaan päin.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Järven puolelta särkän takaa veden yltä kohti alun rantaa. Rajaus liukuu hitaasti alas vettä kohti.",
+   "kamera": {
+    "paikka": [
+     -25.5,
+     92,
+     1.2
+    ],
+    "kohti": [
+     -20.4,
+     81.5,
+     -0.8
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Vaalea raita järven yllä kameran vasemmalta takaviistosta osuu aaltojen selkiin; niiden etupuolet rantaan päin ovat mustat. Ranta ja mökki ovat pilven varjossa.",
+   "liike": "82_08, 3,4-7,9; vesi hartioissa",
+   "musiikki": "Basso lukittuu yhteen säveleen ja iskut alkavat (5.57b, 5.57a): aallokko alkaa siitä ja jatkuu kohtauksen kovimpaan kohtaan asti."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "salama_kasvoihin"
+   },
+   "loppu": {
+    "cue": "pelkkaa_sameaa"
+   },
+   "aihe": "Salama valaisee hänen kasvonsa: hän etsii yhä.",
+   "mita_nakyy": "Hänen kasvonsa aaltojen välissä. Iskulla salama valaisee ne valkoisiksi, ja valo sammuu lyöntien myötä (6.01a). Hän ei katso salamaa eikä rantaa vaan vettä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Järven puolelta edestä viistosti silmien korkeudelta, pitkällä polttovälillä. Paikallaan, laineet käyvät kuvan alareunassa.",
+   "kamera": {
+    "paikka": [
+     -17.7,
+     85.2,
+     -0.5
+    ],
+    "kohti": [
+     -20.4,
+     82.6,
+     -0.85
+    ],
+    "mm": 85
+   },
+   "poika": [
+    -20.4,
+    82.6
+   ],
+   "valo": "Salama järven yllä (suunta 320) kuvan oikealta: toinen poski kirkas, toinen sinisessä varjossa. Tausta on mäen musta metsä.",
+   "liike": "40_11, 3,0-4,0, pää alhaalla; rajaus hartioista ylös",
+   "musiikki": "Seuraava pitkä isku on 5 dB kovempi ja kirkkaampi (6.00a): salama on siinä."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "pelkkaa_sameaa"
+   },
+   "loppu": {
+    "cue": "ei_lahde_rantaan"
+   },
+   "aihe": "Hän katsoo alas, ja joka puolella on pelkkää sameaa vettä.",
+   "mita_nakyy": "Suoraan ylhäältä: vaalea tukka ja hartiat keskellä ruskeaa vettä, joka leviää kuvan reunoihin asti. Aallot ovat työntäneet häntä pari metriä rantaan päin. Laskevan sävelmän aikana (6.03b) hänen päänsä painuu.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Suoraan hänen yläpuoleltaan alas, vajaan kuuden metrin korkeudelta. Rajaus liukuu hitaasti ulospäin, ja sameaa on joka puolella.",
+   "kamera": {
+    "paikka": [
+     -18.8,
+     80.6,
+     4.5
+    ],
+    "kohti": [
+     -18.5,
+     81.3,
+     -1.15
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -18.6,
+    81.2
+   ],
+   "valo": "Pilven harmaa valo ylhäältä. Yksi välke salamasta osuu aaltojen harjoihin järven puolella, vesi hänen ympärillään ei päästä valoa läpi.",
+   "liike": "40_11, 3,0-4,0 (katsoo alas veteen)",
+   "musiikki": "Räikein sointu tähän asti (6.03a): kuva hyppää ylös ja näyttää koko vahingon."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "ei_lahde_rantaan"
+   },
+   "loppu": {
+    "cue": "aalto_lyo_1"
+   },
+   "aihe": "Hän ei lähde, vaan kahlaa takaisin samaan paikkaan, ja aalto kasvaa hänen edessään.",
+   "mita_nakyy": "Hänen selkänsä, vesi rinnassa. Hän kahlaa poispäin meistä, ja hänen edessään nousee aalto. Se kasvaa portaittain sävelten mukana (6.05b, 6.06b), kunnes sen harja on hänen päänsä yläpuolella.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa rannan puolelta veden yltä, katse järvelle. Rajaus liukuu hiukan ylöspäin aallon harjan mukana.",
+   "kamera": {
+    "paikka": [
+     -15.6,
+     78.9,
+     0.3
+    ],
+    "kohti": [
+     -20,
+     82.4,
+     -0.6
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -18.2,
+    80.9
+   ],
+   "valo": "Vastavalo: vaalea raita järven yllä (suunta 320) kuultaa aallon ohuen harjan läpi vihreänä. Hänen selkänsä on tumma, ja tukan reuna hehkuu.",
+   "liike": "142_01, 2,0-4,6 (kahlaa aaltoja vastaan)",
+   "musiikki": "Yläääni kiipeää askelin ja juoksut nousevat kolme kertaa (6.05a, 6.05b, 6.06b): aalto nousee niiden mukana."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "aalto_lyo_1"
+   },
+   "loppu": {
+    "cue": "aalto_lyo_2"
+   },
+   "aihe": "Aalto lyö, mutta hän pysyy pystyssä.",
+   "mita_nakyy": "Iskulla aalto murtuu hänen rintaansa vasten, ja vaahto peittää hänet hetkeksi. Kun voima valuu pois (6.09a), hän on yhä pystyssä samassa kohdassa ja jatkaa eteenpäin.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalta puoleltaan matalalta; aalto tulee kuvan vasemmalta. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -21,
+     79.2,
+     -0.5
+    ],
+    "kohti": [
+     -19,
+     81.6,
+     -0.6
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -19,
+    81.6
+   ],
+   "valo": "Vaalea raita järven yllä kuvan vasemmalla puolella: kirkas reuna rinnassa ja kasvoissa, vaahto on kuvan vaalein kohta, ja varjo jää hänen selkäpuolelleen.",
+   "liike": "142_01, 4,6-7,2; vaahto peittää osuman hetken",
+   "musiikki": "Nousu räjähtää isoksi soinnuksi (6.08a), jonka voima valuu heti alas (6.09a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "aalto_lyo_2"
+   },
+   "loppu": {
+    "cue": "aalto_lyo_3"
+   },
+   "aihe": "Seuraava aalto on kovempi, ja hän horjahtaa.",
+   "mita_nakyy": "Aallon harja kulkee etualalta häntä päin ja lyö iskulla. Hän horjahtaa taaksepäin, vesi vyötäröllä (6.11b). Kohotahdilla (6.13a) seuraava harja nousee jo kuvan alareunaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Järven puolelta edestä aallon harjan yltä. Rajaus liukuu vähän alas aallon mukana.",
+   "kamera": {
+    "paikka": [
+     -23.8,
+     85.6,
+     0.5
+    ],
+    "kohti": [
+     -19.2,
+     81.7,
+     -0.7
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -19.2,
+    81.7
+   ],
+   "valo": "Vaalea raita järven yllä kameran takaa vasemmalta osuu suoraan häneen: vaalea poika tummaa rantaa vasten. Aallon rantapuoli on musta.",
+   "liike": "40_11, 6,0-7,8 (horjahtaa ja perääntyy)",
+   "musiikki": "Sama iso sointu uudestaan jyrkemmin (6.11a), ja sen sisältä syöksyy kuvio alas (6.11b): horjahdus."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "aalto_lyo_3"
+   },
+   "loppu": {
+    "cue": "aalto_heittaa_matalaan"
+   },
+   "aihe": "Hän joutuu perääntymään, kunnes on taas siinä, mistä lähti.",
+   "mita_nakyy": "Koko lahden suu: aallot vyöryvät kuvassa vasemmalta oikealle, ja kolmas työntää hänet taaksepäin askel askeleelta. Soinnun vaihtuessa (takaisin_lahtopaikassa) hän seisoo täsmälleen siinä, mistä lähti. Voima putoaa hetkeksi (6.17a), ja kuvan vasemmassa reunassa nousee vielä isompi aalto.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rantaniityn reunasta silmän korkeudelta, 10 m hänestä. Rajaus liukuu hitaasti vasemmalle tulevaa aaltoa kohti.",
+   "kamera": {
+    "paikka": [
+     -24.5,
+     73.5,
+     1.6
+    ],
+    "kohti": [
+     -19.8,
+     82,
+     -0.6
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -18.9,
+    81.5
+   ],
+   "valo": "Vaalea raita järven yllä kuvan vasemmalla: aaltojen harjat hehkuvat, ja niiden varjo lankeaa hänen päälleen ennen kuin vesi osuu.",
+   "liike": "40_11, 6,0-7,8 (perääntyy), sitten 82_08, 3,4-7,9",
+   "musiikki": "Kaksi uutta sointua saman basson päällä (6.13b, 6.16a) ja syvä notko ennen kovinta sysäystä (6.17a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "aalto_heittaa_matalaan"
+   },
+   "loppu": {
+    "cue": "vasket_huokaus_nousee"
+   },
+   "aihe": "Isoin aalto tähän asti vie hänet pois puukon luota.",
+   "mita_nakyy": "Jättimäinen aalto kaatuu iskulla hänen päälleen, ja hän häviää valkoiseen. Vaahto vyöryy rantaa kohti ja leviää matalaan. Kun vesi valuu takaisin (6.21a), matalassa rantavedessä on hänen tumma selkänsä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Alun rannalta järvelle, viistosti rantaviivaa pitkin. Rajaus liukuu vaahdon mukana lähemmäs rantaa.",
+   "kamera": {
+    "paikka": [
+     -14.5,
+     74.5,
+     1.3
+    ],
+    "kohti": [
+     -19.0,
+     80.0,
+     -0.9
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -18.2,
+    80.9
+   ],
+   "valo": "Vastavalo järven yltä: aallon harja kuultaa vihreänä juuri ennen iskua, sitten vaahto on ainoa kirkas asia. Ranta jää tummaksi.",
+   "liike": "ei liikettä näkyvissä: aalto peittää hänet, lopussa liikkumaton selkä matalassa",
+   "musiikki": "Jättimäinen sysäys (6.18a), soiva sävel hiipuu (6.20a), ja voima putoaa vähitellen (6.23a): isku, vaahto, valuva vesi samassa kuvassa."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "vasket_huokaus_nousee"
+   },
+   "loppu": {
+    "cue": "potkaisee_jarvea_1"
+   },
+   "aihe": "Hän on kammennut itsensä pystyyn, ja vesi valuu hänestä.",
+   "mita_nakyy": "Hän suoristuu matalassa rantavedessä, vesi valuu paidasta ja tukasta. Vaskien huokauksella (6.24a) hartiat painuvat. Kuvan lopussa ne nousevat taas, ja paino siirtyy toiselle jalalle: hän on vihainen.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Takaviistosta hänen vasemmalta puoleltaan vesirajan yltä, katse järvelle. Rajaus nousee vähän hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -23.0,
+     76.2,
+     0.2
+    ],
+    "kohti": [
+     -19.4,
+     78.6,
+     -0.5
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita järven yllä kuvan vasemmalla: valoreuna hänen kyljessään ja valuvassa vedessä. Varjo jää kuvan oikealle, matalaan veteen.",
+   "liike": "143_18, 2,5-3,4 (nousee jaloilleen); lopussa 143_24 alusta 0,8:sta, potkun vauhti ennen osumaa",
+   "musiikki": "Tahti ilman iskuja: pitkä sävel valahtaa puolisävelen (6.24a). Hartiat painuvat sen mukana."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "potkaisee_jarvea_1"
+   },
+   "loppu": {
+    "cue": "potkaisee_jarvea_2"
+   },
+   "aihe": "Nyt hän lyö takaisin: ensimmäinen potku järveen.",
+   "mita_nakyy": "Kuva alkaa roiskeesta: vesi lentää iskulla kohti kameraa, ja sen takana on hänen vihainen hahmonsa. Kun seinä sortuu (6.28a), pisarat putoavat, ja hän ottaa jo uutta vauhtia.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Järven puolelta edestä matalalta, lähellä veden pintaa. Paikallaan, pisarat lentävät kameran ohi.",
+   "kamera": {
+    "paikka": [
+     -21.6,
+     82.8,
+     -0.7
+    ],
+    "kohti": [
+     -19.4,
+     78.4,
+     -0.6
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita järven yllä kameran takaa oikealta: hän ja pisarat ovat vaaleat mustaa rantaa vasten.",
+   "liike": "143_24, 0,8-1,8; leikkaus osuman hetkellä, jalka on roiskeen takana. Lopussa 74_04 alkaa",
+   "musiikki": "Isku ja sen jälkeen tasainen seinä (6.26a), joka sortuu vajaassa sekunnissa (6.28a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "potkaisee_jarvea_2"
+   },
+   "loppu": {
+    "cue": "potkaisee_jarvea_3"
+   },
+   "aihe": "Toinen potku on niin kova kuin hän pystyy.",
+   "mita_nakyy": "Vesi lentää iskulla korkeaksi viuhkaksi järvelle päin, pidemmälle kuin äsken. Hetken puhtaan duurin aikana (6.30a) pisarat ovat ilmassa ja kiiltävät. Hän melkein kaatuu omasta vauhdistaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalta takasivultaan rannan yltä, 6 m päästä. Paikallaan, tilaa jätetty vasemmalle, minne vesi lentää.",
+   "kamera": {
+    "paikka": [
+     -22.6,
+     73.3,
+     0.6
+    ],
+    "kohti": [
+     -19.6,
+     78.6,
+     -0.4
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita järven yllä kuvan vasemmalla kuultaa vesiviuhkan läpi. Hän on puoliksi siluetti.",
+   "liike": "74_04, 0,6-1,5; leikkaus osuman hetkellä",
+   "musiikki": "Isku oktaaveina ja tömähdys alhaalla (6.29a), sitten iskujen seasta paljastuva H-duuri (6.30a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "potkaisee_jarvea_3"
+   },
+   "loppu": {
+    "cue": "nelja_pitkaa_savelta"
+   },
+   "aihe": "Kolmannen potkun jälkeen viha loppuu, eikä mikään ole muuttunut.",
+   "mita_nakyy": "Viimeinen roiske putoaa hänen edessään iskulla. Sen takaa tulevat esiin kasvot: suu kiinni, katse järvessä. Soinnun vaimetessa (6.33a) hän hengittää raskaasti ja kääntää katseensa sivuun.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Järven puolelta hänen silmiensä korkeudelta, hartioista ylöspäin. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -22.4,
+     81.6,
+     -0.1
+    ],
+    "kohti": [
+     -19.4,
+     78.4,
+     0.0
+    ],
+    "mm": 85
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita järven yllä kameran takaa osuu kasvoihin ja pisaroihin. Tausta on pilven varjossa oleva ranta.",
+   "liike": "143_24, 1,3-1,8 osumasta eteenpäin; rajaus ei näytä jalkaa",
+   "musiikki": "Sama isku kolmannen kerran (6.32a), duuri täyttyy ja kaikki vaimenee (6.33a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "nelja_pitkaa_savelta"
+   },
+   "loppu": {
+    "cue": "viulut_kiipeavat_aalto_nousee"
+   },
+   "aihe": "Koko järvi, tyhjä ranta ja pieni poika: kukaan ei tiedä, että hän on siellä.",
+   "mita_nakyy": "Kuva aukeaa. Järvi on musta, särkkä kaartuu sen poikki, ranta on tyhjä ja mökki sen takana pimeä. Neljän pitkän sävelen aikana hän kääntyy hitaasti järveltä rantaan päin, ja viimeisellä soinnulla (6.37a) hän on kasvot rantaan.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Korkealta järven puolelta, 30 m hänestä. Rajaus liukuu hitaasti ulospäin, ja hän pienenee.",
+   "kamera": {
+    "paikka": [
+     -36.0,
+     103.0,
+     11.0
+    ],
+    "kohti": [
+     -22.0,
+     77.0,
+     -1.0
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita on kameran takana oikealla ja piirtää särkän ja aaltojen harjat ohuina viivoina. Ranta ja mökki ovat tummansinisiä, yhtään lamppua ei pala.",
+   "liike": "69_16, 0,0-3,9 omassa vauhdissa: puoli kierrosta järveltä rantaan päin",
+   "musiikki": "Iskujen sijaan leveä laulu, neljä pitkää säveltä koko orkesterilla (6.35a): ainoa kuva, jossa mikään ei lyö."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "viulut_kiipeavat_aalto_nousee"
+   },
+   "loppu": {
+    "cue": "kovin_isku_aalto_yli"
+   },
+   "aihe": "Hän katsoo rantaan eikä näe aaltoa, joka nousee hänen takanaan.",
+   "mita_nakyy": "Hän on kasvot meihin, märkä ja väsynyt. Hänen takanaan nousee musta aalto viulujen mukana, kunnes se peittää vaalean raidan taivaalta.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Rannan puolelta matalalta, katse järvelle. Rajaus liukuu ylös aallon harjan mukana.",
+   "kamera": {
+    "paikka": [
+     -17.4,
+     75.4,
+     0.2
+    ],
+    "kohti": [
+     -19.4,
+     78.6,
+     -0.1
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vastavalo: vaalea raita järven yllä hänen takanaan reunustaa tukan. Aalto syö valon alhaalta ylös, ja hän tummuu.",
+   "liike": "82_08, 3,4-4,9 (seisoo)",
+   "musiikki": "Nousuasteikko kiipeää yksin yhä ylemmäs (6.39a): aalto on se nousu."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "kovin_isku_aalto_yli"
+   },
+   "loppu": {
+    "cue": "vaahto_tayttaa_kuvan"
+   },
+   "aihe": "Aalto kaatuu hänen päälleen, ja häntä ei enää näy.",
+   "mita_nakyy": "Kohtauksen kovimmalla iskulla aalto kaatuu hänen ylitseen koko painollaan ja vyöryy rantaan (6.42a). Toisella iskulla (aalto_yli_toinen) tulee toinen aalto: kuvassa on pelkkää vettä, häntä ei näy missään.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Sivulta rantakallion yltä; aalto kulkee kuvassa vasemmalta oikealle. Rajaus liukuu hitaasti oikealle vyöryvän veden mukana.",
+   "kamera": {
+    "paikka": [
+     -27.2,
+     74.6,
+     1.8
+    ],
+    "kohti": [
+     -19.8,
+     79.6,
+     -0.6
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -19.4,
+    78.4
+   ],
+   "valo": "Vaalea raita järven yllä kuvan vasemmalla kuultaa kaatuvan harjan läpi. Toisella iskulla salama samasta suunnasta valkaisee koko veden.",
+   "liike": "82_08 iskuun asti; sen jälkeen hän on veden peitossa",
+   "musiikki": "Kovin isku (6.40a) ja sama sointu uudestaan (6.43a). Sama kuva pysyy, jotta katsoja ehtii etsiä häntä."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "vaahto_tayttaa_kuvan"
+   },
+   "loppu": {
+    "cue": "itkee_selin"
+   },
+   "aihe": "Vaahto vetäytyy, ja hän seisoo vesirajassa läpimärkänä eikä liiku.",
+   "mita_nakyy": "Viimeisellä iskulla aalto lyö rantaan, ja valkoinen vaahto täyttää koko kuvan. Kun kaikki katkeaa ja yksi korkea ääni jää (rannassa_lapimarkana), vaahto valuu takaisin ja paljastaa hänet selin. Tyhjä tuppi on vyöllä, eikä mikään muu kuin vesi liiku.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rannalta suoraan hänen takaansa järvelle. Rajaus ei liiku.",
+   "kamera": {
+    "paikka": [
+     -17.6,
+     71.6,
+     1.3
+    ],
+    "kohti": [
+     -20.3,
+     77.2,
+     -0.3
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -20.3,
+    77.2
+   ],
+   "valo": "Vaalea raita järven yllä hänen edessään: hän on tumma hahmo, jonka tukassa ja hartioissa on märkä valoreuna. Vaahto himmenee valkoisesta siniseen.",
+   "liike": "82_08, 3,4-7,9 (seisoo selin); alussa vaahto peittää hänet",
+   "musiikki": "Viimeinen isku (6.46a), kaikki alempi katkeaa (6.46b) ja korkea A jää yksin (6.47a). Valoisa hetki 6.50a näkyy vain vedessä."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "itkee_selin"
+   },
+   "loppu": {
+    "cue": "6.56a"
+   },
+   "aihe": "Hänen päänsä painuu, ja hän itkee yksin ison järven edessä.",
+   "mita_nakyy": "Hän on pieni ja selin, edessään koko järvi. Toisen äänen laskiessa askel kerrallaan pää painuu ja hartiat nytkähtävät. Aallot hänen edessään mataloituvat.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Sama suunta kuin äsken mutta paljon kauempaa, 14 m hänen takaansa rantaniityltä. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -14.2,
+     64.5,
+     2.2
+    ],
+    "kohti": [
+     -20.3,
+     77.2,
+     0
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -20.3,
+    77.2
+   ],
+   "valo": "Vaalea raita järven yllä edessä, muuten viileä ja tumma ranta. Hänen varjonsa ei erotu, vain ääriviiva.",
+   "liike": "79_72, 0,7-4,3 (seisoo ja itkee), vain kerran",
+   "musiikki": "Alaääni laskee askel askeleelta (6.52a), ja voima putoaa (6.54a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "6.56a"
+   },
+   "loppu": {
+    "cue": "tyyni_jarvi"
+   },
+   "aihe": "Ukkonen menee ohi, ja järvi tyyntyy.",
+   "mita_nakyy": "Vesi läheltä rantakivien välistä. Viimeiset laineet madaltuvat, ja pilven reuna väistyy taivaanrannasta. Sen alta jää näkyviin punertava kajo, joka himmenee äänten sammuessa (7.00a). Vesi on kuvan lopussa sileä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Matalalta vesirajasta järven ja taivaanrannan suuntaan. Rajaus nousee hyvin hitaasti vedestä taivaaseen.",
+   "kamera": {
+    "paikka": [
+     -18.6,
+     76.2,
+     -0.8
+    ],
+    "kohti": [
+     -13,
+     91.6,
+     -0.5
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Auringonlaskun kajo suunnassa 20: himmeä punertava juova veden pinnassa, muu sinistä. Aurinko itse on jo laskenut.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Leijuva sointu, joka ei purkaudu (6.56a), etsivä yläääni (6.58a) ja hidas sammuminen (7.00a): kuvassakin vain sammuu."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "tyyni_jarvi"
+   },
+   "loppu": {
+    "cue": "sapsahtaa_ja_kaantyy"
+   },
+   "aihe": "Hän istuu märkänä rannalla ja tärisee kylmästä.",
+   "mita_nakyy": "Hän istuu rantakallion suojassa märissä vaatteissaan, kasvot järvelle. Vesi on aivan tyyni. Hän tärisee vähän, ja huokauksella (7.06a) hartiat laskevat. Matalan soinnun tullessa (7.07a) mikään muu ei liiku.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Takaviistosta hänen vasemmalta puoleltaan, istuvan korkeudelta, järvelle. Rajaus liukuu hyvin hitaasti lähemmäs.",
+   "kamera": {
+    "paikka": [
+     -21.8,
+     71.4,
+     0.6
+    ],
+    "kohti": [
+     -20.4,
+     75.6,
+     -0.2
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -20.4,
+    75.6
+   ],
+   "valo": "Auringonlaskun kajo suunnassa 20 hänen takanaan kuvassa: ohut lämmin reuna tukassa ja kallion laidassa. Varjopuoli on sininen, iho silti lämmin.",
+   "liike": "82_05, 7,0-11,8 (istuu; oma pieni huojunta), tärinä hyvin pienenä paidassa",
+   "musiikki": "Ensimmäinen puhdas duuri iskujen jälkeen, hyvin hiljaa (7.03a)."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "sapsahtaa_ja_kaantyy"
+   },
+   "loppu": {
+    "cue": "sapsahtaa_ja_kaantyy",
+    "siirto": 1.1
+   },
+   "aihe": "Hän säpsähtää ja nostaa päänsä.",
+   "mita_nakyy": "Hänen kasvonsa polvien yläpuolella. Kun sointu paisuu yhtäkkiä, pää nousee ja katse lähtee sivulle, kohti jotain hänen takanaan.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Järven puolelta hänen edestään, istuvan silmien korkeudelta. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -19,
+     78,
+     0.1
+    ],
+    "kohti": [
+     -20.4,
+     75.6,
+     -0.05
+    ],
+    "mm": 70
+   },
+   "poika": [
+    -20.4,
+    75.6
+   ],
+   "valo": "Kajo järveltä suunnasta 20 osuu pehmeästi kasvoihin ja märkään otsaan. Kallio takana on tumma.",
+   "liike": "22_03, 5,0-6,2 (nostaa päänsä), sitten pää pysyy; kääntyminen jää leikkaukseen",
+   "musiikki": "Sointu paisuu 12 dB puolessa sekunnissa (7.08a) ja vajoaa. Leikkaus seuraavaan heikompaan henkäykseen saman soinnun sisällä."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "sapsahtaa_ja_kaantyy",
+    "siirto": 1.1
+   },
+   "loppu": {
+    "cue": "valo_tyhjaan_tuppeen"
+   },
+   "aihe": "Mökin ikkunaan syttyy valo: siellä on joku, jolta voisi pyytää apua.",
+   "mita_nakyy": "Hän istuu selin meihin ja katsoo mökkiä, joka on aivan pimeä. Kun musiikki on melkein vaiennut (ikkunaan_syttyy_valo), mökin ikkunaan syttyy pieni keltainen valo. Duurin palatessa (7.13b) hän nousee seisomaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Vesirajasta hänen takaansa mökkiä kohti; ikkuna on hänestä vasemmalla, pihan auto jää kuvan ulkopuolelle. Rajaus liukuu hyvin hitaasti ikkunaa kohti.",
+   "kamera": {
+    "paikka": [
+     -22.6,
+     80.6,
+     -0.2
+    ],
+    "kohti": [
+     -17,
+     72.3,
+     0.5
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -20.4,
+    75.6
+   ],
+   "valo": "Aluksi vain kajo järveltä kameran takaa. Sitten mökin ikkuna: kuvan ainoa lämmin lamppu, ohut keltainen reuna hänen kyljessään, ja varjo lankeaa meitä kohti.",
+   "liike": "113_08, 11,5-15,2 (nousee istumasta seisomaan), alkaa cuesta ikkunaan_syttyy_valo; sitä ennen istuu liikkumatta",
+   "musiikki": "Osuuden hiljaisin kohta (7.13a), ja sen jälkeen F-duuri palaa sävel kerrallaan (7.13b): valo syttyy hiljaisuuteen."
+  },
+  {
+   "kohtaus": 8,
+   "alku": {
+    "cue": "valo_tyhjaan_tuppeen"
+   },
+   "loppu": {
+    "cue": "lahtee_valoa_kohti"
+   },
+   "aihe": "Ikkunan valo osuu tyhjään tuppeen, ja hän muistaa, että silloin pitäisi kertoa.",
+   "mita_nakyy": "Hänen vyötärönsä ja lonkkansa. Iso märkä tuppi on tyhjä, ja ikkunan valo osuu sen suuhun ja nimeen KALERVO. Hän oli jo lähdössä mutta seisoo nyt paikallaan, ja tupesta tippuu vettä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen oikealta takasivultaan vyön korkeudelta. Kädet jäävät rajauksen ulkopuolelle. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -20.95,
+     74.1,
+     0.1
+    ],
+    "kohti": [
+     -20.35,
+     75.5,
+     0
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -20.4,
+    75.6
+   ],
+   "valo": "Mökin ikkuna suunnassa 149, kuvan oikealta: himmeä keltainen valo tupen etureunaan ja märkään kankaaseen. Tausta on tumma järvi.",
+   "liike": "82_08, 3,4-6,6 (seisoo), rajaus vyötäröllä",
+   "musiikki": "Sointu happanee: yläääni nousee ja hankaa alla olevaa säveltä vasten (7.16b)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "lahtee_valoa_kohti"
+   },
+   "loppu": {
+    "cue": "alkaa_juosta"
+   },
+   "aihe": "Hän lähtee kuitenkin valoa kohti ja huutaa apua.",
+   "mita_nakyy": "Hän kävelee rannasta meitä kohti, märkänä ja kylmissään, ja ikkunan valo vahvistuu hänen kasvoillaan. Vastausäänen jälkeen hän huutaa (huuto_1_ei_mitaan). Mitään ei tapahdu, ja hän jää kuuntelemaan askeleen ajaksi (7.25a).",
+   "kuvakoko": "kokokuva, lopussa puolikuva",
+   "kamera_missa_ja_minne": "Mökin puolelta rantaniityltä häntä kohti, takana lahti ja särkkä. Kamera seisoo, ja hän tulee lähemmäs.",
+   "kamera": {
+    "paikka": [
+     -14.6,
+     66.2,
+     0.9
+    ],
+    "kohti": [
+     -20,
+     74.5,
+     0.5
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -20.4,
+    75.6
+   ],
+   "valo": "Mökin ikkuna kameran takana vasemmalla: himmeä keltainen valo toiseen poskeen ja paidan etupuolelle, varjo hänen taakseen rantaan. Takana kajon sininen järvi.",
+   "liike": "91_13, 3,6-9,3 (kävelee); huuto vain kasvoissa, suu aukeaa kerran",
+   "musiikki": "Riitasointu katkeaa värinäksi (7.20a), ja loitsun lause alkaa (7.20b). Kirkas paikallaan pysyvä sävel on huuto (7.24a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "alkaa_juosta"
+   },
+   "loppu": {
+    "cue": "huuto_2_mokille"
+   },
+   "aihe": "Kukaan ei vastaa, ja hän alkaa juosta.",
+   "mita_nakyy": "Hän juoksee poispäin meistä rantaniittyä ylös, ja ikkuna palaa hänen edessään. Heinä heilahtaa jalkojen tieltä basson aalloissa.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa rannasta mökkiä kohti; hän on vasemmalla, ikkuna keskellä. Kamera seisoo, hän pienenee.",
+   "kamera": {
+    "paikka": [
+     -20.8,
+     74.6,
+     0.9
+    ],
+    "kohti": [
+     -14.4,
+     64.4,
+     1
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -17.6,
+    71
+   ],
+   "valo": "Mökin ikkuna edessä: hän on tumma hahmo sitä vasten, ja keltainen valo kulkee heinän kärjissä meitä kohti.",
+   "liike": "104_08, 0,8-2,7 (lähtee juoksuun), sitten 35_17, 0,0-1,35 toistuvana",
+   "musiikki": "Pohjalle alkaa levoton juoksutus (7.25b), ja lause tulee toisen kerran (7.25c)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "huuto_2_mokille"
+   },
+   "loppu": {
+    "cue": "huuto_3_valot_haneen"
+   },
+   "aihe": "Hän huutaa uudestaan, mutta ikkuna pimenee ja auton valot syttyvät: he ovat lähdössä.",
+   "mita_nakyy": "Hän on pysähtynyt niitylle huutamaan, ja mökki on hänen edessään. Ryöpyllä (ikkuna_pimenee_auton_valot) ikkuna pimenee, ja pihalla syttyy kaksi valoa, toinen kirkas ja toinen kellertävä. Kun kolmas lause nousee (7.31b), valot alkavat liikkua.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rannan reunasta hänen sivultaan: hän vasemmalla, ikkuna keskellä, piha oikealla. Rajaus liukuu hitaasti oikealle ikkunasta autoon.",
+   "kamera": {
+    "paikka": [
+     -25.5,
+     70,
+     1.4
+    ],
+    "kohti": [
+     -11.9,
+     55.4,
+     1.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -15.3,
+    64
+   ],
+   "valo": "Ensin mökin ikkuna, sitten auton ajovalot pihassa (-14; 46): kaksi keilaa kohti järveä, heinä hehkuu niiden edessä, ja hänen varjonsa lankeaa rantaan.",
+   "liike": "104_56, 0,3-2,7 (pysähtyy), sitten 82_08, 3,4-6,6",
+   "musiikki": "Toinen huuto (7.29a), ja ryöppy alas (7.31a) sammuttaa ikkunan. Nouseva lause (7.31b) on lähtevä auto."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "huuto_3_valot_haneen"
+   },
+   "loppu": {
+    "cue": "7.37a"
+   },
+   "aihe": "Valot kääntyvät suoraan häneen ja menevät ohi.",
+   "mita_nakyy": "Kolmas ja terävin huuto. Valot osuvat suoraan hänen kasvoihinsa, ja nyt hänet pitäisi nähdä. Seuraavalla ryöpyllä (valot_ohi) valo pyyhkäisee posken yli pois, ja hän jää pimeään.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Auton suunnasta, vähän valokeilan sivusta, silmien korkeudelta. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -13.9,
+     60.6,
+     1
+    ],
+    "kohti": [
+     -15.2,
+     63.6,
+     0.95
+    ],
+    "mm": 75
+   },
+   "poika": [
+    -15.2,
+    63.6
+   ],
+   "valo": "Auton ajovalot kameran vierestä: kirkas etuvalo, hän siristää, ja takana on musta lahti. Valo liukuu kasvoista kuvan reunaan ja sammuu niistä.",
+   "liike": "82_08, 3,4-5,4 (seisoo); huuto vain kasvoissa",
+   "musiikki": "Terävin huuto (7.35a) ja kolmas ryöppy alas (7.36a), jonka jälkeen huudot loppuvat."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "7.37a"
+   },
+   "loppu": {
+    "cue": "auto_mokin_taakse"
+   },
+   "aihe": "Auto lähtee, ja hän juoksee perään.",
+   "mita_nakyy": "Ajovalot kulkevat hänen editseen ja kääntyvät mökin rannanpuoleiselle tielle. Hän lähtee juoksuun niiden perään. Musiikin himmetessä (7.42a) auto on jo kaukana ja takavalot ovat pienet.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rantaniityltä hänen takaansa pihan ja tien suuntaan. Rajaus liukuu vasemmalle auton mukana.",
+   "kamera": {
+    "paikka": [
+     -22.5,
+     68.5,
+     1.5
+    ],
+    "kohti": [
+     -11.4,
+     64,
+     1.1
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -15.2,
+    63.6
+   ],
+   "valo": "Auton valot kulkevat oikealta vasemmalle: ne valaisevat heinän ja mökin seinän vuorotellen, ja hän näkyy tummana niiden edessä. Muualla vain taivaan sininen kajo.",
+   "liike": "104_08, 0,8-2,7 (lähtee juoksuun), sitten 35_17, 0,0-1,35 toistuvana",
+   "musiikki": "Kysymys ja vastaus sulautuvat (7.37a), ja kudos himmenee ja ohenee (7.42a) auton etääntyessä."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "auto_mokin_taakse"
+   },
+   "loppu": {
+    "cue": "tie_kiertaa_niityn"
+   },
+   "aihe": "Hän ehtii pihan reunaan juuri, kun auto katoaa mökin taakse.",
+   "mita_nakyy": "Hän tulee pihan reunaan ja pysähtyy. Melodian huippusävelellä (7.45a) valot katoavat mökin nurkan taakse, ja seinä jää mustaksi. Tuttu sävelmä kiertää vielä (7.46a), ja hän tuijottaa nurkkaa.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Pihan reunasta hänen takasivultaan; hän vasemmalla, mökin nurkka oikealla. Kamera ei liiku.",
+   "kamera": {
+    "paikka": [
+     -24,
+     46,
+     1.3
+    ],
+    "kohti": [
+     -8.7,
+     58.9,
+     1.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -20,
+    52
+   ],
+   "valo": "Auton valot mökin takana: hetken hehku nurkan ympärillä ja puiden latvoissa, sitten vain yötaivas. Hän jää siluetiksi.",
+   "liike": "104_56, 0,3-2,7 (pysähtyy kesken juoksun), sitten 82_08",
+   "musiikki": "Melodia murtautuu ylimmälle sävelelleen (7.45a): valot katoavat siihen."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "tie_kiertaa_niityn"
+   },
+   "loppu": {
+    "cue": "seisoo"
+   },
+   "aihe": "Tie kiertää koko niityn, mutta suoraan yli on paljon lyhyempi matka: hän voi vielä ehtiä.",
+   "mita_nakyy": "Ylhäältä näkyy koko niitty. Tie kiertää sen metsän kautta, ja auton valot vilkkuvat puiden välissä. Hän on pieni hahmo pihan reunassa. Laskevan lauseen aikana (7.50a) valot kulkevat pois päin, ja nousulla (7.53a) ne kääntyvät niityn toiselle puolelle, kohti mutkaa.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Korkealta rannan yltä niityn suuntaan. Rajaus liukuu ison taulun yli tietä pitkin: pihasta metsän kautta mutkaan ja lopuksi suoraan niityn yli takaisin häneen.",
+   "kamera": {
+    "paikka": [
+     -34,
+     92,
+     22
+    ],
+    "kohti": [
+     13,
+     25,
+     0
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -20,
+    52
+   ],
+   "valo": "Auton valot metsätiellä ovat ainoa lamppu: ne vilkkuvat runkojen välistä ja piirtävät pitkiä runkojen varjoja niityn reunaan. Niitty on tasaisen sininen.",
+   "liike": "82_08, hyvin pienenä",
+   "musiikki": "Voima vajoaa, ja matala jyrinä jää paljaaksi (7.49a). Pitkä laskeva lause ja sen vastaliike (7.50a, 7.53a) antavat aikaa lukea tien."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "seisoo"
+   },
+   "loppu": {
+    "cue": "lahtee_niitylle"
+   },
+   "aihe": "Hän seisoo ja katsoo niityn yli: siitä pääsisi.",
+   "mita_nakyy": "Hän on kasvot niitylle, märkä tukka otsalla. Yksi sävel seisoo, ja hänkin seisoo. Loitsun hännän aikana (8.01a) katse siirtyy metsän reunaa pitkin mutkaan päin, ja kaukainen valo käy hänen kasvoillaan.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Niityltä hänen edestään, takana lahti ja mäen musta kylki. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -18.4,
+     49.6,
+     1
+    ],
+    "kohti": [
+     -20,
+     52,
+     0.95
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -20,
+    52
+   ],
+   "valo": "Auton valot metsästä kameran takaa vasemmalta: heikko, puiden pilkkoma välke hänen poskellaan. Takana yötaivaan kajo lahdessa.",
+   "liike": "82_08, 3,4-6,1 (seisoo)",
+   "musiikki": "D seisoo lähes yksin puolitoista sekuntia (7.59a): mikään ei liiku ennen paisutusta."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "lahtee_niitylle"
+   },
+   "loppu": {
+    "cue": "valot_metsassa_1"
+   },
+   "aihe": "Hän lähtee juoksemaan niityn poikki ehtiäkseen auton eteen.",
+   "mita_nakyy": "Paisutuksella hän lähtee liikkeelle, poispäin meistä heinään. Ensimmäisellä nousujuoksulla (poika_juoksee_1) hän on täydessä vauhdissa, ja heinä sulkeutuu hänen takanaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa pihan reunasta niityn yli mutkan suuntaan. Rajaus liukuu vähän hänen peräänsä.",
+   "kamera": {
+    "paikka": [
+     -22,
+     56.5,
+     1.3
+    ],
+    "kohti": [
+     -11,
+     38.9,
+     0.8
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -20,
+    52
+   ],
+   "valo": "Yötaivaan kajo järveltä kameran takaa: vaalea paita erottuu heinästä. Auton valot vilahtavat puiden takana kuvan vasemmassa reunassa.",
+   "liike": "104_53, 0,7-2,4 (lähtee juoksuun), sitten 35_17, 0,0-1,4",
+   "musiikki": "Voima kasvaa 17 dB alle kolmessa sekunnissa (8.02a), töytäisyt alkavat (8.03a), ja nousujuoksu lähtee (8.04a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "valot_metsassa_1"
+   },
+   "loppu": {
+    "cue": "poika_juoksee_2"
+   },
+   "aihe": "Auto kulkee metsässä samaan paikkaan kuin hän.",
+   "mita_nakyy": "Tumma metsän reuna. Kaksi valoa, kirkas ja kellertävä, kulkevat runkojen takana vasemmalta oikealle ja sammuvat ja syttyvät jokaisen rungon kohdalla.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Niityltä pitkällä polttovälillä metsätielle. Rajaus liukuu oikealle valojen mukana.",
+   "kamera": {
+    "paikka": [
+     22,
+     34,
+     1.3
+    ],
+    "kohti": [
+     55,
+     36,
+     1.2
+    ],
+    "mm": 100
+   },
+   "poika": null,
+   "valo": "Auton ajovalot runkojen takana: kirkkaat raot, mustat rungot ja pitkät varjot niitylle meitä kohti.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Oktaavia alempi ryhmä vastaa pojan juoksuun samalla nousulla (8.05a): poika on ylempi, auto alempi."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "poika_juoksee_2"
+   },
+   "loppu": {
+    "cue": "valot_metsassa_2"
+   },
+   "aihe": "Hän juoksee samaan suuntaan kuin auto.",
+   "mita_nakyy": "Hän juoksee kuvan poikki vasemmalta oikealle, heinä vyötärölle asti. Katse on kiinni mutkassa.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Lahden puolelta hänen sivultaan. Kamera seisoo, rajaus liukuu oikealle hänen rinnallaan.",
+   "kamera": {
+    "paikka": [
+     -21.8,
+     42.8,
+     0.9
+    ],
+    "kohti": [
+     -17.2,
+     45,
+     0.9
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -17.2,
+    45
+   ],
+   "valo": "Yötaivaan kajo järveltä kuvan vasemmalta: ohut reuna tukassa ja selässä. Taustan metsän reunassa hehkuu auton valo.",
+   "liike": "35_17, 0,0-1,1 (juoksee)",
+   "musiikki": "Ylempi ryhmä nousee taas (8.07a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "valot_metsassa_2"
+   },
+   "loppu": {
+    "cue": "juoksu_heinan_lapi"
+   },
+   "aihe": "Auto on edennyt pidemmälle, ja puut harvenevat.",
+   "mita_nakyy": "Valot kulkevat runkojen takana lähempänä niityn reunaa kuin äsken. Kun juoksut pysähtyvät yhteen sointuun (8.10a), yksi leveä keila pääsee puiden välistä heinään. Pohjan vaietessa (8.11a) iso kuusi peittää valot.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Niityn keskeltä metsätielle, eri kohtaan ja lähempää kuin äsken. Rajaus liukuu oikealle.",
+   "kamera": {
+    "paikka": [
+     30,
+     14,
+     1.1
+    ],
+    "kohti": [
+     56,
+     20,
+     1.2
+    ],
+    "mm": 85
+   },
+   "poika": null,
+   "valo": "Auton ajovalot puiden takana, vasemmalta oikealle; valokeila tekee heinän kärjistä vaaleita juovia, ja runkojen varjot pyyhkivät niitä.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Alempi nousu kirkkaampana (8.08a), sointu pysähtyy (8.10a), ja jyrinä vaikenee hetkeksi (8.11a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "juoksu_heinan_lapi"
+   },
+   "loppu": {
+    "cue": "lahempana_1"
+   },
+   "aihe": "Pieni poika juoksee aaltoilevan heinän läpi, ja auto kiertää kaukana metsän reunassa.",
+   "mita_nakyy": "Koko niitty aaltoilee tuulessa basson isojen kaarien tahdissa (8.11c). Hän juoksee sen läpi vasemmalta, ja oikeassa reunassa auton valot kulkevat samaan suuntaan. Heidän välissään on koko niitty.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Lahden perukan puolelta kahdeksan metrin korkeudelta niityn yli. Rajaus liukuu hitaasti oikealle hänen kulkusuuntaansa.",
+   "kamera": {
+    "paikka": [
+     -30,
+     14,
+     8
+    ],
+    "kohti": [
+     -1,
+     33.6,
+     0.5
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -13.8,
+    38
+   ],
+   "valo": "Yötaivaan kajo järveltä kuvan vasemmalta hopeoi heinän aallot, ja niiden pohjat ovat tummia. Auton valot oikeassa reunassa ovat ainoa lämmin väri.",
+   "liike": "35_17, 0,0-1,4 toistuvana, pienenä",
+   "musiikki": "Sama laulu kuin kalliolla syöksyy sisään täydellä orkesterilla (8.11b): kuva aukeaa niin kuin siellä."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "lahempana_1"
+   },
+   "loppu": {
+    "cue": "lahempana_2"
+   },
+   "aihe": "Hän juoksee niin lujaa kuin pääsee.",
+   "mita_nakyy": "Hän tulee heinän läpi suoraan meitä kohti, ensin koko kuvassa ja lopussa rinnasta ylöspäin. Laulun noustessa heinä painuu hänen ympärillään, ja pitkän sävelen aikana (8.20a) hän on aivan lähellä.",
+   "kuvakoko": "kokokuva, lopussa puolikuva",
+   "kamera_missa_ja_minne": "Niityltä hänen edestään, pitkällä polttovälillä heinän korkeudelta. Kamera seisoo, hän tulee kohti; takana musta mökki ja järven kajo.",
+   "kamera": {
+    "paikka": [
+     -1.6,
+     14.4,
+     0.9
+    ],
+    "kohti": [
+     -9,
+     28.5,
+     0.9
+    ],
+    "mm": 85
+   },
+   "poika": [
+    -9,
+    28.5
+   ],
+   "valo": "Yötaivaan kajo järveltä hänen takaansa: reuna tukassa ja hartioissa, heinän kärjet kuultavat. Lopussa auton valo käväisee poskella kuvan vasemmalta puolelta.",
+   "liike": "35_17, 0,0-1,4 toistuvana",
+   "musiikki": "Laulun toinen kaari lähtee ylempää (8.17a) ja asettuu pitkälle sävelelle (8.20a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "lahempana_2"
+   },
+   "loppu": {
+    "cue": "lahempana_3"
+   },
+   "aihe": "Auton valot tulevat ulos metsästä.",
+   "mita_nakyy": "Metsän reuna hehkuu sisältäpäin, ja paisutuksen huipulla (8.23a) kaksi valoa tulee puiden välistä niitylle. Toisella nousulla (8.25a) ne kasvavat kuvassa, ja tien varren heinä muuttuu kullanväriseksi.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Niityltä tien vierestä metsän aukkoon päin. Kamera seisoo, rajaus liukuu oikealle auton mukana.",
+   "kamera": {
+    "paikka": [
+     27,
+     8,
+     0.9
+    ],
+    "kohti": [
+     47,
+     10,
+     1.2
+    ],
+    "mm": 60
+   },
+   "poika": null,
+   "valo": "Auton ajovalot (kirkas ja kellertävä) tulevat vastaan: heinä hehkuu niiden edessä, ja korsien varjot kääntyvät meitä kohti. Metsä jää mustaksi.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Laulu nousee uudestaan ja matala aalto sen alla (8.23a), sitten sama kovempana (8.25a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "lahempana_3"
+   },
+   "loppu": {
+    "cue": "valo_osuu_lautaan"
+   },
+   "aihe": "Hän ja auto ovat menossa samaan pisteeseen, ja hän on melkein perillä.",
+   "mita_nakyy": "Hän juoksee poispäin meistä mutkaa kohti, ja vasemmalta tulevat auton valot samaan paikkaan. Väli pienenee koko kuvan ajan. Hengenvedolla (auto_kaantyy_mutkassa) auto tulee mutkassa häntä kohti, ja häneltä puuttuu enää muutama askel.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Niityltä hänen takaansa, laajalla kuvalla: hän oikealla, auto vasemmalla. Kamera seisoo, rajaus liukuu hitaasti lähemmäs mutkaa.",
+   "kamera": {
+    "paikka": [
+     -3.2,
+     17,
+     1.6
+    ],
+    "kohti": [
+     8.5,
+     2,
+     0.7
+    ],
+    "mm": 28
+   },
+   "poika": [
+    1,
+    8.5
+   ],
+   "valo": "Auton ajovalot vasemmalta tieltä: hänen pitkä varjonsa kulkee heinässä kuvan oikealle ja lyhenee, kun auto lähestyy.",
+   "liike": "35_17, 0,0-1,4 toistuvana, viimeiseksi 104_56 alkaa",
+   "musiikki": "Kolmas nousu, oktaavi päällä (8.28a), sama sävel kirkastuu (8.31a), ja sointi vajoaa kuoppaan ennen iskua (8.33a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "valo_osuu_lautaan"
+   },
+   "loppu": {
+    "cue": "8.35a"
+   },
+   "aihe": "Valot osuvat lautaan, ja hän pysähtyy kesken juoksun.",
+   "mita_nakyy": "Iskulla auton valo leikkaa pimeän ja osuu niityllä olevaan lautaan. Hän jarruttaa kesken askelen, pää kääntyneenä lautaan päin.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Tien puolelta niitylle: hän etualalla oikealla, valaistu lauta keskellä, iso mänty vasemmalla. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     10.5,
+     0,
+     1.3
+    ],
+    "kohti": [
+     0.5,
+     -7,
+     0.3
+    ],
+    "mm": 40
+   },
+   "poika": [
+    6,
+    -2
+   ],
+   "valo": "Auton kirkas ajovalo mutkasta kameran vasemmalta puolelta: lauta hehkuu, sen varjo lankeaa poispäin meistä, ja hänen kylkensä saa kirkkaan reunan.",
+   "liike": "104_56, 0,3-1,3 (pysähtyy kesken juoksun)",
+   "musiikki": "Koko orkesteri lyö, ja juoksu lakkaa kuin seinään (8.34a, 8.34b)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "8.35a"
+   },
+   "loppu": {
+    "cue": "valo_laudan_toinen_paa"
+   },
+   "aihe": "Laudalla on viisi tikkua siistissä rivissä, vaikka ne jäivät heinään.",
+   "mita_nakyy": "Lauta läheltä. Valo kulkee sitä pitkin, ja jokaisella viidestä nopeasta lyönnistä yksi tikku tulee esiin pimeästä. Sitten valo liukuu ohi (8.36a), ja tikut häviävät varjoon.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Sama kamera kuin leikin tikkukuvassa: matalalta laudan päästä. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     0.62,
+     -9.55,
+     0.74
+    ],
+    "kohti": [
+     -0.3,
+     -7.9,
+     0.16
+    ],
+    "mm": 48
+   },
+   "poika": null,
+   "valo": "Auton kirkas ajovalo oikealta (+x) matalalta: jokainen tikku saa valoreunan ja pitkän varjon lautaan. Laudan toinen pää jää pimeään.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Viisi nopeaa lyöntiä paljaina (8.35a) ja yläpään katkeaminen (8.36a): viisi tikkua, sitten pimeä."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "valo_laudan_toinen_paa"
+   },
+   "loppu": {
+    "cue": "auto_ajaa_selan_takaa"
+   },
+   "aihe": "Toisessa päässä ovat toiset viisi: joku on kerännyt ne heinästä.",
+   "mita_nakyy": "Kovemmalla iskulla valo iskee laudan toiseen päähän. Viidellä lyönnillä (toiset_viisi_tikkua) näkyvät toiset viisi tikkua, yhtä tarkasti riviin aseteltuina, ja heinä laudan vieressä on tallattu. Soinnin pudotessa (8.39a) valo alkaa liukua pois.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Ylhäältä viistosti laudan toiselta puolelta, niin että laudan toinen pää ja tallattu heinä näkyvät. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     1,
+     -6.4,
+     1.9
+    ],
+    "kohti": [
+     0.1,
+     -8,
+     0.15
+    ],
+    "mm": 50
+   },
+   "poika": null,
+   "valo": "Auton toinen, kellertävä ajovalo oikealta (+x): lämpimämpi valo kuin äsken, tikkujen varjot kääntyvät laudalla auton kääntyessä.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Sama isku kovempana ja kirkkaampana (8.37a), toiset viisi lyöntiä (8.38a) ja pudotus (8.39a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "auto_ajaa_selan_takaa"
+   },
+   "loppu": {
+    "cue": "niitty_ylhaalta_toiset_jaljet"
+   },
+   "aihe": "Hän katsoo lautaa, ja auto ajaa hänen selkänsä takaa ohi.",
+   "mita_nakyy": "Hän seisoo sivuttain ja katsoo lautaa eikä huomaa muuta. Vaskien iskulla auton valot kulkevat hänen takanaan kuvan poikki, vasemmalta oikealle.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Niityltä hänen sivultaan tielle päin. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     1.5,
+     -1.3,
+     1.1
+    ],
+    "kohti": [
+     6,
+     -2,
+     1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    6,
+    -2
+   ],
+   "valo": "Auton ajovalot hänen takanaan: hän on hetken tumma siluetti kirkasta valoa vasten, sitten reuna siirtyy selästä niskaan ja sammuu.",
+   "liike": "40_10, 1,6-2,6 (katsoo tikkuja)",
+   "musiikki": "Vaski-isku uudella soinnulla (8.40a). Lyhyt kuva, koska auto ei odota."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "niitty_ylhaalta_toiset_jaljet"
+   },
+   "loppu": {
+    "cue": "viimeinen_tomays"
+   },
+   "aihe": "Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi karkuun.",
+   "mita_nakyy": "Niitty ylhäältä kolmannen kerran. Hänen omien jälkiensä vieressä on toinen ura: se tulee kuvan alareunasta mökin pihan suunnasta laudalle, kiertää männyn ja palaa. Tasaisilla iskuilla (8.41b) katse kulkee uraa pitkin, ja yläääni nousee takaisin (8.42a), kun ura kääntyy pihaan päin.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Yhteinen kamera niityn yltä, täsmälleen sama kuin leikin jälkeen ja mäellä. Kamera ja rajaus eivät liiku.",
+   "kamera": {
+    "paikka": [
+     2,
+     42,
+     38
+    ],
+    "kohti": [
+     0.2,
+     -8,
+     0
+    ],
+    "mm": 28
+   },
+   "poika": [
+    6,
+    -2
+   ],
+   "valo": "Auton valot mutkasta metsään päin, matalalta heinän yli: painettu ura on tumma juova, ja sen reunaheinät saavat valoa. Muu niitty on yötaivaan sininen.",
+   "liike": "82_08, 3,4-6,1, hyvin pienenä",
+   "musiikki": "Tasaiset iskut noin puolen sekunnin välein (8.41b), kun sointu tummuu molliksi (8.41a): iskut ovat askeleita."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "viimeinen_tomays"
+   },
+   "loppu": {
+    "cue": "laatikko_ruostunut_kiinni"
+   },
+   "aihe": "Hän kääntyy, mutta auto on jo menossa.",
+   "mita_nakyy": "Viimeisellä tömäyksellä hän kääntyy tielle päin. Orkesterin pudotessa pois (postilaatikko_takavaloissa) takavalot värjäävät metsän reunan punaiseksi, ja punaisessa seisoo vanha postilaatikko.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Niityltä hänen takaansa mutkan ja metsän reunan suuntaan: hän keskeltä oikealla, laatikko ja takavalot vasemmalla. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     3.5,
+     4,
+     1.3
+    ],
+    "kohti": [
+     12.5,
+     -10,
+     0.9
+    ],
+    "mm": 40
+   },
+   "poika": [
+    6,
+    -2
+   ],
+   "valo": "Auton takavalot metsätiellä (19; -14): punainen valo rungoissa, heinässä ja laatikon kyljessä, hänen varjonsa meitä kohti.",
+   "liike": "69_16, 0,0-1,2 (kääntyy)",
+   "musiikki": "Viimeinen tömäys jää auki (8.43a), ja koko orkesteri putoaa pois runsaassa sekunnissa (8.44a)."
+  },
+  {
+   "kohtaus": 9,
+   "alku": {
+    "cue": "laatikko_ruostunut_kiinni"
+   },
+   "loppu": {
+    "cue": "kodin_ikkuna_klarinetti_alkaa"
+   },
+   "aihe": "Postilaatikossa on sama nimi kuin tupessa, ja kansi on ruostunut kiinni.",
+   "mita_nakyy": "Vanha postilaatikko läheltä: nimi KALERVO, ruosteessa kiinni oleva kansi ja horsma, joka on kasvanut laatikon yli. Punainen valo himmenee hiljaisen soinnun aikana ja katoaa, ja laatikko jää yötaivaan siniseen.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Tien puolelta viistosti laatikon nimikylkeen, takana metsän reuna. Rajaus liukuu hitaasti nimestä kanteen.",
+   "kamera": {
+    "paikka": [
+     16.9,
+     -10.1,
+     1.25
+    ],
+    "kohti": [
+     14.5,
+     -11.5,
+     1.15
+    ],
+    "mm": 60
+   },
+   "poika": null,
+   "valo": "Auton takavalot metsätieltä kuvan vasemmalta puolelta: punainen sivuvalo nostaa ruosteen ja kirjaimet esiin, horsman varjo liukuu nimen yli. Lopussa vain sininen kajo.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Kaiun alta paljastuu hiljainen sointu, joka on soinut siellä koko ajan (8.45a), ja tausta alkaa vuorotella tuskin kuuluvasti (8.45b)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "kodin_ikkuna_klarinetti_alkaa"
+   },
+   "loppu": {
+    "cue": "polun_suulla"
+   },
+   "aihe": "Polun toisessa päässä palaa pieni ikkuna: siellä hän asuu, ja hän lähtee sitä kohti.",
+   "mita_nakyy": "Postilaatikon vierestä lähtee suora polku mustan metsän läpi, ja sen päässä on yksi pieni keltainen piste. Hän kävelee oikealta laatikon luo ja sen ohi polun suulle. Klarinetin toistaessa alkunsa (8.49a) ja vastatessa ylempää (8.50a) hän vain kulkee ja katsoo valoa.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Niityltä hänen takaansa polun suuntaan: ikkuna vasemmalla, laatikko keskellä. Rajaus liukuu hitaasti ikkunaa kohti.",
+   "kamera": {
+    "paikka": [
+     11.9,
+     -1,
+     1.4
+    ],
+    "kohti": [
+     14,
+     -12.8,
+     1.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    10.6,
+    -7
+   ],
+   "valo": "Talon ikkuna metsän takana (suunta 161) on kuvan ainoa lämmin asia, pieni piste ja ohut juova polun pinnassa. Muu on sinistä yötä, ja hän on tumma hahmo.",
+   "liike": "91_13, 3,6-10,0 ja alusta jatkaen (kävelee), takaa",
+   "musiikki": "Klarinetti alkaa hiljaa (8.48a) ja toistaa alkunsa (8.49a): pitkä rauhallinen kuva."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "polun_suulla"
+   },
+   "loppu": {
+    "cue": "varjo_ikkunassa"
+   },
+   "aihe": "Hän ottaa jo muutaman juoksuaskeleen kotiin päin.",
+   "mita_nakyy": "Hän tulee polun suulta meitä kohti, ja kävely vaihtuu muutamaksi juoksuaskeleeksi klarinetin korkeimmalla kohdalla. Postilaatikko jää hänen taakseen. Kuvan lopussa hän jarruttaa.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Polulta talon suunnasta häntä kohti, takana niityn vaaleampi aukko. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     18.3,
+     -20.8,
+     1.1
+    ],
+    "kohti": [
+     14.9,
+     -11.4,
+     0.9
+    ],
+    "mm": 60
+   },
+   "poika": [
+    14.9,
+    -11.4
+   ],
+   "valo": "Talon ikkuna kaukaa kameran takaa: hyvin heikko lämmin sävy kasvoissa. Takana niityn sininen kajo piirtää hänen ääriviivansa.",
+   "liike": "104_08, 0,8-1,9 (lähtee juoksuun), sitten 104_56 alkaa",
+   "musiikki": "Korkein ääni kiepahtaa ja laskeutuu (8.55a): paimenen kolmas ja ylin porras."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "varjo_ikkunassa"
+   },
+   "loppu": {
+    "cue": "varjo_tulee_takaisin"
+   },
+   "aihe": "Iso varjo täyttää ikkunan, ja hän pysähtyy kuin seinään.",
+   "mita_nakyy": "Ikkuna sellaisena kuin hän sen näkee: keltainen ruutu mustassa seinässä oksien välissä. Soinnun tummuessa iso leveä varjo täyttää sen kerralla. Kun sointu keinahtaa takaisin (varjo_menee_ohi), varjo menee ohi, ja ikkuna on taas kirkas ja tyhjä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen katseensa suunnasta polkua pitkin, mutta 24 m päästä talosta, jotta varjon muoto erottuu. Kamera ja rajaus eivät liiku.",
+   "kamera": {
+    "paikka": [
+     62.2,
+     -152.3,
+     1.5
+    ],
+    "kohti": [
+     70,
+     -175,
+     1.8
+    ],
+    "mm": 100
+   },
+   "poika": null,
+   "valo": "Lamppu huoneessa varjon takana: lämmin ruutu, josta valo lankeaa vähän pihan heinään. Varjo sammuttaa myös tuon valon maasta.",
+   "liike": "ei häntä kuvassa; hänen pysähdyksensä (104_56) osuu leikkaukseen",
+   "musiikki": "Klarinetti vaikenee ja sointu vaihtuu kerralla molliksi (8.57a), sitten keinahtaa takaisin (8.58a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "varjo_tulee_takaisin"
+   },
+   "loppu": {
+    "cue": "kodin_ikkuna_sammuu",
+    "siirto": 0.6
+   },
+   "aihe": "Varjo tulee takaisin ja jää, ja hän vetäytyy postilaatikon taakse.",
+   "mita_nakyy": "Hän seisoo polun suulla selin meihin. Kaukainen ikkuna tummenee taas, eikä valo enää palaa. Hän perääntyy muutaman askelen laatikon taakse. Kun yksi ääni jää yksin (kodin_ikkuna_sammuu), pisteestä häviää viimeinenkin valo.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Niityn reunasta hänen takaansa polkua pitkin: ikkuna vasemmalla, laatikko keskellä, hän sen vieressä oikealla. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     13.4,
+     -6.4,
+     1.4
+    ],
+    "kohti": [
+     14.4,
+     -11.3,
+     1.1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    14.6,
+    -12.4
+   ],
+   "valo": "Talon ikkuna polun päässä: piste himmenee puoleen varjosta ja sammuu sitten. Sen jälkeen vain yötaivaan sininen valo kameran takaa laatikon kannessa ja hänen selässään.",
+   "liike": "40_11, 6,0-7,4 (perääntyy)",
+   "musiikki": "Tumma sointu kolahtaa toisen kerran (9.00a), ja sen jälkeen jää pelkkä tausta ja yksi ääni (9.01a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "kodin_ikkuna_sammuu",
+    "siirto": 0.6
+   },
+   "loppu": {
+    "cue": "tyhja_piha"
+   },
+   "aihe": "Kukaan ei huutanut häntä, ja hän värisee kylmästä.",
+   "mita_nakyy": "Hän on postilaatikon takana, pää kääntymässä pois talosta. Kaukana hänen takanaan niityn yli näkyy musta mökki, ja sen takaa rannasta nousee yhä ohut vaalea savu.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Polulta talon puolelta häntä ja niittyä kohti; laatikko peittää osan hänestä, savu nousee hänen oikealla puolellaan. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     16,
+     -14.6,
+     1.1
+    ],
+    "kohti": [
+     14.3,
+     -10.8,
+     1.1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    13.8,
+    -10.8
+   ],
+   "valo": "Yötaivaan kajo järven yltä hänen takaansa: tukan reuna ja savu ovat vaaleat, kasvot varjossa. Ikkunaa ei enää ole.",
+   "liike": "69_16, 0,0-1,0 (kääntyy takaisin)",
+   "musiikki": "Yksi ääni jää yksin (9.01a), ja ikkuna sammuu sen alussa edellisessä kuvassa. Leikkaus vasta, kun pimeys on ehtinyt näkyä."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "tyhja_piha"
+   },
+   "loppu": {
+    "cue": "kulkee_pihan_lapi"
+   },
+   "aihe": "Mökin piha on tyhjä.",
+   "mita_nakyy": "Avoin piha, maassa auton renkaanjäljet, vasemmalla mökin musta pääty. Värin vaaletessa (9.02b) pihan hiekka erottuu, ja hän tulee pimeästä niityn puolelta pihan reunaan.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Pihan järvenpuoleisesta reunasta metsän ja niityn suuntaan, vähän yläviistosta. Rajaus liukuu hyvin hitaasti renkaanjälkiä pitkin häntä kohti.",
+   "kamera": {
+    "paikka": [
+     -17,
+     53,
+     2
+    ],
+    "kohti": [
+     -11.5,
+     44.2,
+     0.8
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -11.5,
+    38.5
+   ],
+   "valo": "Yötaivaan kajo järven yltä kameran takaa: vaalea hiekka, renkaanjäljet tummina uurteina. Mökin pääty ja metsä jäävät mustiksi.",
+   "liike": "91_18, 2,5-6,5 (kulkee varovasti)",
+   "musiikki": "Basso liukuu alas ja sointi vaalenee, vaikka voima ei kasva (9.02a, 9.02b): sama yö toisessa valossa."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "kulkee_pihan_lapi"
+   },
+   "loppu": {
+    "cue": "punainen_piste"
+   },
+   "aihe": "Hän kulkee lukitun mökin ohi, eikä siellä ole ketään.",
+   "mita_nakyy": "Hän kulkee mökin edestä, katse ikkunoissa. Niissä on pelkkä yötaivas, ja ovessa on lukko. Klarinetin pysähtyessä yhteen kirkkaaseen säveleen (9.10a) hän hidastaa ja jatkaa sitten nurkan ohi järvelle päin.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Niityn reunasta mökin seinän suuntaan: hän edessä, ovi ja ikkunat hänen takanaan. Rajaus liukuu vasemmalle hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -17.5,
+     41,
+     1.4
+    ],
+    "kohti": [
+     -9,
+     45.5,
+     1.3
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -13,
+    42.5
+   ],
+   "valo": "Yötaivaan kajo järven yltä kuvan vasemmalta: ikkunaruuduissa taivaan sininen, seinä musta, hänen kasvojensa järven puoli vaalea.",
+   "liike": "91_18, 2,5-7,4 (kulkee pihan läpi)",
+   "musiikki": "Klarinetti herää (9.06a), kiepit nousevat (9.07a) ja pysähtyvät yhteen säveleen (9.10a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "punainen_piste"
+   },
+   "loppu": {
+    "cue": "nakee_hiilloksen"
+   },
+   "aihe": "Rannassa näkyy punainen piste, ja hän lähtee sitä kohti.",
+   "mita_nakyy": "Hän seisoo selin mökin nurkan luona, ja edessä on pimeä ranta. Yksinäisellä korkealla äänellä rannassa erottuu yksi punainen piste. Kun klarinetti alkaa ylempää (lahtee_hehkua_kohti), hän lähtee kävelemään sitä kohti.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa pihasta järvelle: hän vasemmalla, piste oikealla mökin nurkan vieressä. Rajaus liukuu hitaasti pistettä kohti.",
+   "kamera": {
+    "paikka": [
+     -11.4,
+     42.4,
+     1.5
+    ],
+    "kohti": [
+     -11.6,
+     48.4,
+     1.2
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -12.6,
+    47
+   ],
+   "valo": "Hiillos rannassa (suunta 5) on yksi punainen piste, joka ei vielä valaise mitään. Hän on siluetti järven himmeää kajoa vasten.",
+   "liike": "82_08, 3,4-6,6 (seisoo), sitten 91_13, 3,6-6,1 (kävelee)",
+   "musiikki": "Yksi puhdas sävel kaukana muiden yläpuolella (9.11a), hiljenevä odotus (9.13a) ja klarinetti ylempää (9.14a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "nakee_hiilloksen"
+   },
+   "loppu": {
+    "cue": "perilla_hiilloksella"
+   },
+   "aihe": "Hän näkee koko hiilloksen: siellä on lämmintä.",
+   "mita_nakyy": "Rantaniityn reunalta näkyy koko hiillos: punainen kehä kivien keskellä, tukki sen vieressä ja ohut savu. Hän kävelee sitä kohti, ja punainen heijastuu jo rannan märkiin kiviin.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Hänen takaansa rantaniityltä alas nuotiolle; hän vasemmalla, hiillos oikealla. Kamera seisoo.",
+   "kamera": {
+    "paikka": [
+     -10.5,
+     66,
+     1.7
+    ],
+    "kohti": [
+     -8,
+     82,
+     0.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -10.4,
+    73.5
+   ],
+   "valo": "Hiillos nuotiossa (-7,5; 82,3): matala punainen valo tukin kylkeen ja lähimpiin kiviin. Hänen varjonsa jää meihin päin, vesi takana on tumma.",
+   "liike": "91_13, 3,6-6,2 (kävelee rantaan)",
+   "musiikki": "Hyppy vielä ylemmäs, voima nousee (9.17b) ja matala kohina täyttää pohjan (9.17a): kuva aukeaa."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "perilla_hiilloksella"
+   },
+   "loppu": {
+    "cue": "istuu_tukille"
+   },
+   "aihe": "Hän on perillä toisten nuotiolla, josta kaikki ovat lähteneet.",
+   "mita_nakyy": "Hiillos hehkuu, ja sen vieressä on tukki, jolla mökkiläiset ovat istuneet. Hän tulee oikealta ja pysähtyy hiilloksen luo. Pehmeän sävelen paisuessa (9.22a) hehku vahvistuu vähän ja valaisee kuivan ruokovallin, joka alkaa nuotion vierestä. Toisella (9.24a) hän siirtyy tukin eteen.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rannasta vähän yläviistosta: tukki, hiillos ja vallin pää samassa kuvassa. Rajaus liukuu hitaasti hänestä vallia pitkin ja takaisin.",
+   "kamera": {
+    "paikka": [
+     -13.5,
+     79,
+     2.2
+    ],
+    "kohti": [
+     -6.8,
+     83.5,
+     0.2
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -7.9,
+    79.6
+   ],
+   "valo": "Hiillos: punaoranssi valo alhaalta hänen sääriinsä ja paitaansa, vallin ensimmäisiin korsiin ja tukkiin. Varjot lankeavat siitä ulospäin joka suuntaan.",
+   "liike": "91_13, 3,6-6,6 (kävelee), sitten 82_08, 3,4-7,9 (seisoo)",
+   "musiikki": "Melodia loppuu ja vain tasainen syke jää (9.20a). Kaksi pehmeää sisäsäveltä (9.22a, 9.24a) hengittävät hiilloksessa."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "istuu_tukille"
+   },
+   "loppu": {
+    "cue": "joutsenet_nukkuvat"
+   },
+   "aihe": "Hän istuu lämmittelemään märissä vaatteissaan.",
+   "mita_nakyy": "Hän laskeutuu tukille hiilloksen taakse, kasvot tuleen ja veteen päin. Paidasta alkaa nousta vähän höyryä. Vasemmalla lähtee valli kuivaa ruokoa, vaaleaa ja rapeaa. Basson siirtyessä (9.31a) hän painuu lähemmäs lämpöä.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Vesirajasta hiilloksen yli hänen kasvojensa suuntaan; vallin pää kuvan vasemmassa reunassa, takana pimeä niitty. Rajaus liukuu hyvin hitaasti lähemmäs.",
+   "kamera": {
+    "paikka": [
+     -9.6,
+     84.4,
+     0.9
+    ],
+    "kohti": [
+     -6.6,
+     81.5,
+     0.5
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -6.4,
+    81.1
+   ],
+   "valo": "Hiillos etualalla: punaoranssi valo alhaalta leukaan, poskiin ja polviin. Selkä on yön sinisessä, ja varjo lankeaa hänen takanaan niittyyn.",
+   "liike": "143_18, 0,6-1,7 (istuu tukille), sitten 22_03, 1,2-5,0 edestakaisin omassa vauhdissa",
+   "musiikki": "Sisämelodia nousee hitaasti ja jää paikalleen (9.28a), sitten jakson hiljaisin pohja (9.33a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "joutsenet_nukkuvat"
+   },
+   "loppu": {
+    "cue": "poikanen_katsoo"
+   },
+   "aihe": "Hän ei olekaan yksin: joutsenperhe nukkuu aivan lähellä.",
+   "mita_nakyy": "Hiilloksen ja ruokovallin yli näkyy ruovikon reuna. Soinnun kirkastuessa siellä erottuu kolme vaaleaa muotoa: kaksi isoa ja yksi harmaa, kaulat siiven alla. Hyppelevän sävelmän aikana (9.34b) vesi niiden ympärillä välähtelee.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Matalalta hiilloksen takaa vallia pitkin ruovikon suuntaan; hän jää juuri kuvan oikean reunan ulkopuolelle. Rajaus liukuu hitaasti hiilloksesta lintuihin.",
+   "kamera": {
+    "paikka": [
+     -9.6,
+     79,
+     0.7
+    ],
+    "kohti": [
+     0,
+     95,
+     0.2
+    ],
+    "mm": 50
+   },
+   "poika": null,
+   "valo": "Yötaivaan kajo järven yllä ruovikon takana: linnut erottuvat vaaleina sitä vasten. Hiillos etualalla valaisee vain vallin alkupään, ei lintuja.",
+   "liike": "ei häntä kuvassa; linnut nukkuvat",
+   "musiikki": "Kirkas sävel napsahtaa, ja sen alle aukeaa duuri (9.34a): ensimmäinen valon vaihtuminen pitkään aikaan."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "poikanen_katsoo"
+   },
+   "loppu": {
+    "cue": "liekki_nousee"
+   },
+   "aihe": "Poikanen katsoo häntä eikä lähde.",
+   "mita_nakyy": "Harmaa poikanen vanhempiensa välissä läheltä. Kun yksi sävel soi monessa oktaavissa, se nostaa päänsä ja katsoo suoraan meihin, siis häneen. Hän ei huuda eikä ojenna kättään, eikä poikanen lähde (9.41a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen katseensa suunnasta vallin rannanpuolelta pitkällä polttovälillä lintuihin. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -5,
+     86.5,
+     1
+    ],
+    "kohti": [
+     0,
+     95,
+     -0.3
+    ],
+    "mm": 85
+   },
+   "poika": null,
+   "valo": "Yötaivaan kajo lintujen takaa: vaalea reuna höyhenissä, ja poikasen silmässä yksi pieni valopiste. Korret ovat tummia.",
+   "liike": "ei häntä kuvassa; poikanen nostaa päänsä kerran",
+   "musiikki": "Yksi sävel soi kerralla neljässä oktaavissa, ja syke pysähtyy hetkeksi (9.39a). Sama pehmeämmin (9.41a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "liekki_nousee"
+   },
+   "loppu": {
+    "cue": "pohja_nakyy"
+   },
+   "aihe": "Tuulenhenki nostaa hiilloksesta liekin, ja hän nostaa päänsä.",
+   "mita_nakyy": "Hän istuu oikealla, hiillos keskellä, tumma vesi vasemmalla. Torven paisuessa hiilloksesta nousee liekki. Kun kutsu putoaa (valo_rantaveteen), liekki lepattaa ja valo osuu rantaveteen. Toisella kutsulla (liekki_leimahtaa) se leimahtaa uudestaan, ja hän nostaa päänsä vettä kohti.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalta sivultaan matalalta rannalta, niin että hän, tuli ja vesi ovat samassa kuvassa. Rajaus liukuu hitaasti vasemmalle vettä kohti.",
+   "kamera": {
+    "paikka": [
+     -9,
+     77.6,
+     0.9
+    ],
+    "kohti": [
+     -8.2,
+     82.1,
+     0.3
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -6.4,
+    81.1
+   ],
+   "valo": "Liekki nuotiossa: lämmin valo nousee hänen kasvoihinsa ja kulkee rannan yli veteen. Hänen varjonsa kasvaa hänen taakseen ja painuu takaisin.",
+   "liike": "22_03, 1,2-6,2 (istuu ja nostaa päänsä kohdassa 5,0-6,2, cuesta liekki_leimahtaa)",
+   "musiikki": "Torven ääni paisuu (9.42a), kutsu putoaa kvartin (9.44a) ja toistuu vieraassa sävellajissa (9.46a): liekki on kutsu."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "pohja_nakyy"
+   },
+   "loppu": {
+    "cue": "tuijottaa_vetta"
+   },
+   "aihe": "Tuli näyttää järven pohjan, ja sitten se sammuu.",
+   "mita_nakyy": "Rantavesi läheltä. Liekin valo menee pinnan läpi, ja hiekkapohja kivineen tulee näkyviin parin metrin matkalta. Liekin sammuessa (hiillos_himmenee) pohja häviää rantaa kohti, ja vesi on taas musta. Pintaan jää yksi punainen piste (9.48b).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Vesirajan yltä viistosti alas järvelle, puukon suuntaan. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -9.6,
+     82.6,
+     1.1
+    ],
+    "kohti": [
+     -12.2,
+     82.6,
+     -1.2
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Liekki kameran takana nuotiossa: lämmin valo pinnan läpi hiekkaan, kivien varjot poispäin meistä. Sammuessaan se jättää vain hiilloksen punaisen heijastuksen.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Kutsun pudotus avautuu tyhjäksi kvintiksi (9.47a), ja kaikki hupenee (9.48a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "tuijottaa_vetta"
+   },
+   "loppu": {
+    "cue": "katsoo_sarkalle"
+   },
+   "aihe": "Hän tuijottaa mustaa vettä: tuli näytti pohjan.",
+   "mita_nakyy": "Hänen kasvonsa läheltä, viistosti sivulta. Katse on vedessä, eikä hän liiku, niin kuin korkea äänikään ei liiku. Vain hiilloksen hehku elää hänen poskellaan (9.51a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen vasemmalta puoleltaan istuvan silmien korkeudelta, hartioista ylöspäin. Paikallaan.",
+   "kamera": {
+    "paikka": [
+     -8.2,
+     80.4,
+     0.95
+    ],
+    "kohti": [
+     -6.4,
+     81.1,
+     0.95
+    ],
+    "mm": 70
+   },
+   "poika": [
+    -6.4,
+    81.1
+   ],
+   "valo": "Hiillos alhaalla kuvan vasemmalla: punainen valo leuan alle ja poskeen, silmissä pieni hehku. Takaraivo sulaa sinimustaan niittyyn.",
+   "liike": "22_03, 6,2 pidettynä (pää ylhäällä); vain hengitys",
+   "musiikki": "Korkea E syttyy ja pysyy neljä sekuntia liikkumatta (9.49b)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "katsoo_sarkalle"
+   },
+   "loppu": {
+    "cue": "hiillos_kirkastuu"
+   },
+   "aihe": "Hän katsoo sinne, missä puukko on, ja nousee.",
+   "mita_nakyy": "Hänen takaansa näkyy koko tumma vesi särkän päähän asti; puukko on siellä, vasemmalla edessä. Hiljaisimmassa kohdassa (9.58a) mikään ei liiku. Kun korkea ääni alkaa väristä (nousee_tukilta), hiilloksen valo värisee vedessä pitkänä juovana, ja hän nousee.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Hänen takaviistostaan tukin takaa järvelle: hän oikealla, avoin vesi vasemmalla. Rajaus liukuu hyvin hitaasti veteen päin.",
+   "kamera": {
+    "paikka": [
+     -3.2,
+     79.3,
+     1.7
+    ],
+    "kohti": [
+     -10.5,
+     82.5,
+     0.1
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -6.4,
+    81.1
+   ],
+   "valo": "Hiillos hänen edessään: hän on siluetti, jolla on punainen reuna, ja veden pinnassa on punainen juova. Särkän pää erottuu vain yötaivaan kajoa vasten.",
+   "liike": "22_03, 1,2-5,0 (istuu), sitten 143_18, 2,5-3,4 (nousee tukilta), takaa",
+   "musiikki": "Vastaus kaukaa ja hennot lyönnit (9.53a, 9.54a), lähes hiljaista (9.58a), ja värinä alkaa (9.58b)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "hiillos_kirkastuu"
+   },
+   "loppu": {
+    "cue": "viimeiset_punaiset_pisteet"
+   },
+   "aihe": "Hiillos kirkastuu viimeisen kerran ja näyttää kuivan ruo'on aivan hänen jalkojensa edessä.",
+   "mita_nakyy": "Hiillos läheltä, sen takana ruokovallin pää, oikeassa reunassa hänen märät lahkeensa. Hiillos kirkastuu porras portaalta sointujen mukana (10.01a, 10.02b). Kirkkaimmillaan (valo_kuivaan_ruokoon) valo osuu kuivaan ruokoon, ja joka korsi erottuu. Värinän pysähtyessä (10.05a) hehku alkaa heti painua.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Maan rajasta rannan puolelta hiilloksen yli vallin päähän. Rajaus liukuu hitaasti hiilloksesta ruokoon.",
+   "kamera": {
+    "paikka": [
+     -9.6,
+     81,
+     0.5
+    ],
+    "kohti": [
+     -6.9,
+     82.6,
+     0.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -6.5,
+    81.3
+   ],
+   "valo": "Hiillos: punaisesta oranssiin, valo kulkee maata pitkin vallin tyveen ja nousee korsia ylös. Korsien varjot lankeavat vallin sisään ja hänen varjonsa niittyyn.",
+   "liike": "82_08, 3,4-7,9 (seisoo), vain sääret kuvassa",
+   "musiikki": "Basso häviää, ja soinnut kiipeävät värinän alla (10.00a, 10.01a, 10.02b), kunnes kaikki tiivistyy yhteen säveleen (10.03a)."
+  },
+  {
+   "kohtaus": 10,
+   "alku": {
+    "cue": "viimeiset_punaiset_pisteet"
+   },
+   "loppu": {
+    "cue": "10.14a"
+   },
+   "aihe": "Tuli on melkein sammunut, ja hän seisoo pimeässä sen vieressä.",
+   "mita_nakyy": "Veden yltä näkyy pimeä ranta, muutama punainen piste ja niiden vieressä hänen tumma hahmonsa. Pisteet heijastuvat tyyneen veteen. Laskevan sävelmän aikana (10.09a, 10.11a) ne vähenevät yksi kerrallaan, mutta hän ei lähde.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Järven puolelta matalalta veden yltä rantaan; vasemmalla ruokovallin musta reuna, takana niitty ja mökki tummina. Rajaus liukuu hyvin hitaasti lähemmäs pisteitä.",
+   "kamera": {
+    "paikka": [
+     -16.5,
+     87.5,
+     -0.2
+    ],
+    "kohti": [
+     -7,
+     82,
+     0.4
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -6.5,
+    81.3
+   ],
+   "valo": "Hiilloksen viimeiset punaiset pisteet ja niiden heijastus vedessä. Yötaivaan kajo kameran takaa antaa hänen kasvoilleen ja paidalleen vain himmeän sinisen.",
+   "liike": "82_08, 3,4-7,9 edestakaisin omassa vauhdissa (seisoo)",
+   "musiikki": "Viulut jäävät yksin tyhjän pohjan päälle (10.06a), viimeinen kurotus ylös (10.08a), ja linja jää kiinni yhteen säveleen (10.13a) ennen kuin basso palaa."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "10.14a"
+   },
+   "loppu": {
+    "cue": "potku_1_pieni"
+   },
+   "aihe": "Hän saa ajatuksen: ruoko voisi palaa. Hän potkaisee sitä varovasti.",
+   "mita_nakyy": "Edessä matalalla hiilloksen viimeiset punaiset pisteet, niiden takana kuivaa ruokoa ja hänen säärensä, ylempänä hän itse tummana. Hän seisoo hetken paikallaan tasaisen askeleen alkaessa (10.14b) ja potkaisee. Kuva katkeaa, kun jalka osuu ruokoon (potku_1_pieni).",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hiilloksen ja veden välistä maan rajasta, katsoo hiilloksen yli häneen ja vähän ylös. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -8.7,
+     83.6,
+     -0.55
+    ],
+    "kohti": [
+     -6.5,
+     81.4,
+     0
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -6.5,
+    81.4
+   ],
+   "valo": "Hiillos (-7,5; 82,3) edestä alhaalta: muutama piste punaa sääret ja ruo'on kärjet. Varjo lankeaa hänen taakseen heinään, ylävartalo on melkein musta yötaivasta vasten.",
+   "liike": "82_08, 3,4-5,85 s; 143_24, 3,6-4,05 s (osuma tallenteen kohdassa 4,05)",
+   "musiikki": "Basso palaa, ja sen sisällä alkaa tasainen askel: jotain on lähdössä liikkeelle. Kuva vaihtuu siitä, ja potku osuu loitsun ensimmäiseen säveleen."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "potku_1_pieni"
+   },
+   "loppu": {
+    "cue": "pohja_nakyy_hiekkaa"
+   },
+   "aihe": "Ruoko syttyy, mutta hän ei katso tulta vaan heti vettä: näkyykö puukko?",
+   "mita_nakyy": "Pieni liekki nousee ruo'osta kuvan vasemmassa reunassa. Hän seisoo sivuttain ja katsoo sen yli mustaan veteen. Liekki kasvaa lauseen painolla (10.19a), hiipuu vähän, kun toinen ääni vastaa hiljempaa (10.22a), ja kasvaa taas (10.25a). Hän ei liiku.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Rantahiekalta hänen vasemmalta puoleltaan, rinnan korkeudelta. Hän on kuvan oikealla puolella, liekki ja vesi vasemmalla. Rajaus liukuu hyvin hitaasti hänestä vasemmalle, kohti sitä, mitä hän katsoo.",
+   "kamera": {
+    "paikka": [
+     -10.6,
+     80.2,
+     0.15
+    ],
+    "kohti": [
+     -6.95,
+     81.85,
+     0.1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -6.5,
+    81.4
+   ],
+   "valo": "Pieni ruokotuli edestä alhaalta: leuka, nenä ja paidan etumus lämpiävät, selkä on musta. Valo vahvistuu ja heikkenee liekin mukana, takana on tumma niitty.",
+   "liike": "143_24, 4,05-4,5 s (jalka palaa liekin takana); 82_08, 3,4-7,9 s, edestakaisin omassa vauhdissaan",
+   "musiikki": "Loitsu alkaa matalana ja toistuu: sama pitkä kuva, jossa vain liekki muuttuu. Korkea ääni syttyy päälle (10.21a), ja hänen kasvonsa kirkastuvat."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "pohja_nakyy_hiekkaa"
+   },
+   "loppu": {
+    "cue": "tyontaa_isompaa_kasaa"
+   },
+   "aihe": "Pohja tulee näkyviin, mutta siinä on pelkkää hiekkaa, ja sitten valo loppuu.",
+   "mita_nakyy": "Hänen silmistään katsottuna: rantavesi aukeaa kullanruskeana, ja pari metriä pohjaa näkyy, hiekan aallot ja muutama pikkukivi. Sen takana on musta raja. Liekki on korkeimmillaan pitkällä sävelellä (10.31a), sitten kaikki sammuu kerralla mustaksi (ruoko_palanut_loppuun).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen silmiensä korkeudelta veden rajasta, katsoo viistosti alas matalaan veteen. Rajaus liukuu hitaasti ulospäin valon rajaa kohti ja pysähtyy siihen.",
+   "kamera": {
+    "paikka": [
+     -9,
+     84,
+     0.2
+    ],
+    "kohti": [
+     -10.7,
+     86.1,
+     -1.6
+    ],
+    "mm": 32
+   },
+   "poika": null,
+   "valo": "Ruokotuli kameran takaa läheltä. Valo yltää pohjalla vain pari metriä, ja sen reuna on pehmeä. Sammumisen jälkeen vedessä on vain yötaivaan himmeä kajo.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Loitsu palaa täydempänä, ja veteen syttyy valo. Kasvu katkeaa yllättäen yhdessä sekunnissa (10.33a), ja vesi on heti musta."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "tyontaa_isompaa_kasaa"
+   },
+   "loppu": {
+    "cue": "potku_2_isompi_kasa"
+   },
+   "aihe": "Liekki oli liian pieni, joten hän tekee isomman.",
+   "mita_nakyy": "Hän on kääntynyt ruokovalliin päin. Hän työntää jalallaan ruokoa kasaan, ja kasa kasvaa hänen edessään polviin asti (10.36a). Kun ylhäällä soi taas korkea ääni (10.37a), hän ottaa vauhtia, ja kuva katkeaa osumaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Niityn puolelta hänen takaansa, vyötärön korkeudelta. Hiillos on kuvassa vasemmalla, valli jatkuu oikealle, takana musta vesi. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -4.2,
+     79.6,
+     0.45
+    ],
+    "kohti": [
+     -6.4,
+     82.4,
+     -0.15
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -5.9,
+    82.3
+   ],
+   "valo": "Hehkuva hiillos vasemmalta matalalta: housunlahkeet ja kasan kylki punertavat. Hänen varjonsa lankeaa oikealle vallin yli.",
+   "liike": "143_24, 3,6-4,5 s kahdesti omassa vauhdissaan (työntö jalalla, ruoko peittää jalkaterän); 82_08, 3,4-6,5 s; 143_24, 0,8-1,32 s (osuma tallenteen kohdassa 1,32)",
+   "musiikki": "Hiljainen vastaus lähtee ensi kertaa ylempää: hän yrittää uudestaan, nyt enemmän. Kuva alkaa vastauksen ensimmäisestä sävelestä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "potku_2_isompi_kasa"
+   },
+   "loppu": {
+    "cue": "emo_heraa"
+   },
+   "aihe": "Valo juoksee pohjaa pitkin melkein puukolle asti, ja hän saa toivoa.",
+   "mita_nakyy": "Matala lahti rannasta katsottuna. Lämmin valo leviää veden alla ulospäin sävel säveleltä: hiekkaa, kiviä, vesikasveja. Se pysähtyy pari metriä ennen jyrkänteen reunaa, ja siitä eteenpäin vesi on mustaa.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Rannasta tulen vierestä, pään korkeudelta, katsoo vettä pitkin syvän reunalle ja särkän päähän. Rajaus liukuu valon reunan mukana ulospäin ja pysähtyy sen kanssa.",
+   "kamera": {
+    "paikka": [
+     -9.3,
+     84.4,
+     0.6
+    ],
+    "kohti": [
+     -18.8,
+     83.2,
+     -1.4
+    ],
+    "mm": 28
+   },
+   "poika": null,
+   "valo": "Isompi tuli kameran takaa vasemmalta. Valon reuna kulkee pohjalla noin kahdeksan metriä, sen takana on kylmä musta vesi.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Loitsu soi oktaavin täyteisenä ja paljon kovempana kuin äsken: liekki leimahtaa, ja valo pääsee heti pitkälle."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "emo_heraa"
+   },
+   "loppu": {
+    "cue": "viha_potku_1"
+   },
+   "aihe": "Hänen tulensa herättää joutsenet, eikä hän huomaa sitä.",
+   "mita_nakyy": "Ruovikon sisältä: emo nostaa päänsä, kääntyy pois valosta ja ui syvemmälle ruokojen sisään, isä ja harmaa poikanen perässä. Kaukana korsien välissä hän on pieni tumma hahmo tulen vieressä ja katsoo vettä. Aivan lopussa hän kääntyy tuleen päin ja ottaa vauhtia.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Ruokojen sisältä läheltä veden pintaa, lintujen yli nuotiolle. Linnut edessä, hän taustalla vähän keskeltä oikealle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     1.2,
+     99.2,
+     -0.4
+    ],
+    "kohti": [
+     -2,
+     91,
+     -0.3
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -5.9,
+    82.5
+   ],
+   "valo": "Nuotion tuli kaukaa lintujen takaa: höyhenten reunat ovat oranssit, ruo'ot ovat mustia viivoja, ja valo tulee ohuena raitana vettä pitkin.",
+   "liike": "82_08, 3,4-6,0 s; 74_04, 0,6-1,33 s (osuma tallenteen kohdassa 1,33), kaukana",
+   "musiikki": "Sointi hiljenee, mutta ei enää yhtä alas kuin ennen. Pitkä sävel ja korkea ääni sen päällä: jotain muutakin on herännyt."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "viha_potku_1"
+   },
+   "loppu": {
+    "cue": "viha_potku_2"
+   },
+   "aihe": "Hän suuttuu. Mikään ei riitä, eikä kukaan auta.",
+   "mita_nakyy": "Tulen takaa: potkaistu ruoko lentää liekkeihin, ja tuli hulahtaa vyötärön korkeuteen. Hän seisoo sen edessä, hengittää raskaasti ja katsoo tuleen, ei veteen. Terävällä iskulla (10.47a) tuli räiskähtää, korkean äänen aikana (10.49a) hän ottaa uuden vauhdin, ja kuva katkeaa osumaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Tulen toiselta puolelta matalalta, liekkien yli häneen. Hän potkii kameraa kohti. Rajaus tiivistyy hitaasti koko vartalosta vyötäröstä ylöspäin.",
+   "kamera": {
+    "paikka": [
+     -9.6,
+     80.9,
+     -0.2
+    ],
+    "kohti": [
+     -5.6,
+     83.4,
+     0.1
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -5.6,
+    83.4
+   ],
+   "valo": "Nuotion tuli suoraan edestä alhaalta: hän on kirkas ja kova, kaikki hänen takanaan on mustaa. Varjo nousee vallia pitkin hänen takanaan.",
+   "liike": "74_04, 1,33-1,5 s (liekin takana); 82_08, 3,4-7,8 s; 74_04 peilattuna, 0,6-1,33 s (osuma)",
+   "musiikki": "Toistosävel nousee portaan ylemmäs, ja potku osuu siihen. Sama tapa potkia kuin järvellä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "viha_potku_2"
+   },
+   "loppu": {
+    "cue": "viha_potku_3"
+   },
+   "aihe": "Uudestaan, kovempaa: hän ei enää muista, miksi aloitti.",
+   "mita_nakyy": "Sivulta: liekit ja kipinät täyttävät kuvan oikean reunan, ja hän seisoo niiden vieressä, takanaan pimeä niitty. Jokaisella raskaalla sävelellä liekki nousee. Hän ei liiku ennen kuin uusi ääni tunkee päälle (10.56a), ja silloin jalka lähtee taas.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Veden rajasta hänen sivultaan, rinnan korkeudelta. Hän katsoo kuvassa oikealle tuleen. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -7.4,
+     86.4,
+     -0.05
+    ],
+    "kohti": [
+     -5.9,
+     83.2,
+     0.1
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -5.6,
+    83.4
+   ],
+   "valo": "Nuotion tuli kuvan oikealta: kasvot ja rinta oranssit, selkä musta. Niityllä hänen takanaan huojuu iso varjo.",
+   "liike": "74_04 peilattuna, 1,33-1,5 s; 82_08, 3,4-7,9 s; 74_04, 0,6-1,33 s (osuma)",
+   "musiikki": "Sama porras kuin äsken, mutta raskaampi, ja häntä jää soimaan hiipumatta (10.53a): sama teko, enemmän voimaa."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "viha_potku_3"
+   },
+   "loppu": {
+    "cue": "valli_kaatuu"
+   },
+   "aihe": "Kolmas kerta: enää jalat, ruoko ja tuli.",
+   "mita_nakyy": "Maan rajassa: ruoko lentää jalan edestä kuvan ohi tuleen, ja kuivia korsia vyöryy vallista lisää hänen sääriensä ympärille. Hän potkaisee heti uudestaan, ja kuva katkeaa osumaan (valli_kaatuu).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Tulen vierestä maan tasalta hänen sääriinsä ja vallin juureen, vain polvista alas. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -7.6,
+     83.7,
+     -0.55
+    ],
+    "kohti": [
+     -5.6,
+     83.4,
+     -0.35
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -5.6,
+    83.4
+   ],
+   "valo": "Tuli läheltä kameran vierestä oikealta: sääret ja korret kirkkaina, terävät varjot juoksevat vallia pitkin poispäin.",
+   "liike": "74_04, 1,33-1,5 s; 82_08, 3,4-5,0 s; 74_04 peilattuna, 0,6-1,33 s (osuma), vain sääret",
+   "musiikki": "Koko kudos on nyt mukana. Kuva on lyhyt ja lähellä, koska lauseet alkavat mennä toistensa päälle."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "valli_kaatuu"
+   },
+   "loppu": {
+    "cue": "tuli_isompi_kuin_han"
+   },
+   "aihe": "Potkut tulevat yhtä kyytiä, ja koko vallin pää kaatuu tuleen.",
+   "mita_nakyy": "Koko hahmo vedeltä: hän potkaisee kahdesti peräkkäin, ja vallin pää kallistuu ja romahtaa liekkeihin (10.59b). Tuli nousee hänen päänsä yli. Sävelten syöksyessä ylös (11.01a) kipinät lentävät kuvan yläreunan yli.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Vedeltä rantaan päin, vyötärön korkeudelta. Tuli keskellä oikealla, hän keskellä vasemmalla ja valli hänestä vasemmalle. Rajaus liukuu liekin mukana ylöspäin.",
+   "kamera": {
+    "paikka": [
+     -13.5,
+     86.5,
+     -0.1
+    ],
+    "kohti": [
+     -6.2,
+     83.2,
+     0.5
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -5.6,
+    83.4
+   ],
+   "valo": "Nuotion tuli kasvaa kuvan ainoaksi valoksi, ja sen heijastus tulee vettä pitkin kameraan asti. Hän on siluetti sitä vasten.",
+   "liike": "74_04, 1,33-1,5 s ja 0,6-1,5 s, sitten peilattuna 0,6-1,5 s, peräkkäin; 82_08, 3,4-5,0 s",
+   "musiikki": "Häntä ahtautuu puoleen aikaan, ja kiire alkaa: kaksi potkua yhteen menoon. Nopea ryöppy ylös vie kipinät ylös."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "tuli_isompi_kuin_han"
+   },
+   "loppu": {
+    "cue": "syvan_reunalla"
+   },
+   "aihe": "Hän pysähtyy: tuli on paljon isompi kuin hän.",
+   "mita_nakyy": "Koko lahti on oranssi. Hän on pieni tumma hahmo korkean tulen vieressä ja kääntää päänsä veteen päin. Kaukana metsän takana mökin oikealla puolella kaksi pientä valoa pysähtyy. Valon reuna yltää vedessä syvän reunalle asti (11.03a).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Särkältä korkealta lahden yli. Tuli ja hän vasemmalla, mökin tumma hahmo keskellä, kaukaiset valot oikealla. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -36,
+     92,
+     2.4
+    ],
+    "kohti": [
+     -14.8,
+     75.4,
+     -0.2
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -5.2,
+    83.6
+   ],
+   "valo": "Rannan tuli on ainoa iso valo: leveä kultainen silta veden yli, savu hehkuu alhaalta. Kauempana kaksi pistettä puiden välissä.",
+   "liike": "82_08, 3,4-4,4 s; 40_11, 9,4-10,4 s (pää ja hartiat kääntyvät), pienenä",
+   "musiikki": "Basso siirtyy vihdoin pitkän odotuksen jälkeen: kuva hyppää lähimmästä kaukaisimpaan, ja nähdään, mitä hän sai aikaan."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "syvan_reunalla"
+   },
+   "loppu": {
+    "cue": "puukko_valahtaa"
+   },
+   "aihe": "Hän on juossut syvän reunalle, samaan paikkaan, missä hän alussa humpsahti veteen.",
+   "mita_nakyy": "Hän pysähtyy jyrkänteen reunalle ja katsoo alas. Vesi on tyyntynyt, viimeiset renkaat hänen jaloistaan sammuvat. Hänen edessään vesi on kirkasta ja kultaista.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rannalta hänen takaansa vasemmalta, silmien korkeudelta, katsoo hänen ylitseen syvään veteen. Rajaus liukuu hitaasti alas veteen, sinne minne hän katsoo.",
+   "kamera": {
+    "paikka": [
+     -15.6,
+     78.2,
+     0.4
+    ],
+    "kohti": [
+     -17.6,
+     81.2,
+     -0.7
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Iso tuli (-7,5; 82,3) oikealta takaa: hiusten reuna, oikea olkapää ja kylki hehkuvat, ja pitkä varjo lankeaa vedelle vasemmalle.",
+   "liike": "40_10, 1,6-3,0 s, sitten loppuasento paikallaan",
+   "musiikki": "Melodia taittuu alas ja voima antaa hetkeksi periksi: hän pysähtyy. Juoksu nuotiolta jää leikkaukseen."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "puukko_valahtaa"
+   },
+   "loppu": {
+    "cue": "kipinaryoppy"
+   },
+   "aihe": "Siellä se on! Puukko on yhä siinä.",
+   "mita_nakyy": "Järven pohja, sama kuva kuin aina ennenkin, nyt tulen valossa: vidat, muta ja puukko keskellä. Messinkihela välähtää kerran kirkkaana huudon mukana.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Pohjakuva, sama kamera joka kerta: pinnan alla (-20,3; 81,0; -1,75), katsoo viistosti alas puukkoon (-19,2; 82,4; -2,8), 35 mm, puukko keskellä vitojen vieressä. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Rannan iso tuli veden läpi kuvan oikealta (suunta 90). Hela on kuvan kirkkain kohta, vitojen varjot osoittavat vasemmalle.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Koko osan kirkkain huuto leikkaa orkesterin läpi, ja hela välähtää juuri siihen."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "kipinaryoppy"
+   },
+   "loppu": {
+    "cue": "liekki_lahtee_vallia_pitkin"
+   },
+   "aihe": "Hän näkee puukon, ja hänen selkänsä takana lentää iso kipinäryöppy.",
+   "mita_nakyy": "Hän seisoo vedessä ja katsoo alas puukkoon, eikä mikään muu kiinnosta häntä. Valon heijastus putoaa hänen kasvoiltaan alas veteen, ja samaan aikaan hänen takanaan kipinät syöksyvät ylös (kipinaryoppy). Ne kääntyvät tuulessa vasemmalle, ruovikkoa kohti (11.09a).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Vedeltä matalalta hänen edestään sivulta, suoraan tuleen päin. Hän keskellä kuvan alaosassa, tuli ja kipinät hänen takanaan. Rajaus liukuu kipinöiden mukana ylös.",
+   "kamera": {
+    "paikka": [
+     -21.2,
+     80.4,
+     -0.4
+    ],
+    "kohti": [
+     -17,
+     80.9,
+     -0.2
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Iso tuli suoraan hänen takaansa: kultainen reuna hiuksissa ja hartioissa. Kasvoihin osuu vain valon heijastus vedestä alhaalta.",
+   "liike": "40_10, tallenteen loppuasento 3,0 s (katsoo alas), ei liiku",
+   "musiikki": "Kaksi juoksua syöksyy vastakkain, toinen alas ja toinen ylös: valo alas veteen, kipinät ylös taivaalle."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "liekki_lahtee_vallia_pitkin"
+   },
+   "loppu": {
+    "cue": "vesi_musta_hiljaa"
+   },
+   "aihe": "Me näemme liekin lähtevän joutsenia kohti. Hän ei näe.",
+   "mita_nakyy": "Yksi kipinä putoaa valliin, ja pieni liekki lähtee juoksemaan kuivaa ruokoa pitkin kuvan oikeaan reunaan ja siitä ulos ruovikkoa kohti. Vasemmalla kaukana hän seisoo selin ja katsoo vettä. Kovalla iskulla iso kasa romahtaa ja sen heijastus vedessä sammuu (kasa_romahtaa), ja kaiussa ranta pimenee (11.13a).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Niityn puolelta tulen ja vallin yli veteen, rinnan korkeudelta. Hän kuvan vasemmassa reunassa, kasa keskellä vasemmalla, valli oikealla. Rajaus liukuu ensin liekin mukana oikealle ja pysähtyy, kun kasa romahtaa.",
+   "kamera": {
+    "paikka": [
+     -0.6,
+     81,
+     0.5
+    ],
+    "kohti": [
+     -6,
+     83.63,
+     -0.4
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Kasan iso tuli keskeltä, sen takana kultainen vesi. Pieni liekki valaisee vallia kohta kerrallaan. Romahduksen jälkeen jää punaista hiillosta ja musta vesi.",
+   "liike": "40_10, loppuasento paikallaan (katsoo alas), pienenä",
+   "musiikki": "Huuto toistuu matalampana ilman loistetta: vaara lähtee liikkeelle huomaamatta. Viimeinen isku jää kesken, ja kasa romahtaa siihen."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "vesi_musta_hiljaa"
+   },
+   "loppu": {
+    "cue": "11.16c",
+    "n": 1
+   },
+   "aihe": "Puukko katoaa pimeään ja tulee takaisin, mutta valo tulee väärästä suunnasta.",
+   "mita_nakyy": "Sama pohja aivan mustana, eikä mikään liiku. Orkesterin iskussa valo palaa (valo_palaa_vaarasta_suunnasta), ja puukko on siinä, aivan edessä, yhden sukelluksen päässä. Vitojen varjot osoittavat nyt toiseen suuntaan kuin äsken, kohti kameraa.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Pohjakuva, sama kamera joka kerta: pinnan alla (-20,3; 81,0; -1,75), katsoo viistosti alas puukkoon (-19,2; 82,4; -2,8), 35 mm, puukko keskellä vitojen vieressä. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Ensin ei mitään valoa. Iskulla palava ruovikko (0; 97) lähes edestä, vähän oikealta (suunta 53): äsken valo tuli suoraan oikealta.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Hiljaisuudessa kuva on musta. Isku tuo valon takaisin, ja leikkaus tulee loitsun seuraavalla aallolla, noin sekunnin päässä edellisestä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "11.16c",
+    "n": 1
+   },
+   "loppu": {
+    "cue": "jattaa_puukon_ja_juoksee"
+   },
+   "aihe": "Yksi sukellus riittäisi, mutta hän huomaa, mistä valo tulee.",
+   "mita_nakyy": "Hän katsoo vielä alas puukkoon, ja oranssi valo osuu hänen toiseen poskeensa. Hän säpsähtää ja kääntyy valoon päin, ja koko kasvot syttyvät. Yksi tunne: säikähdys.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Syvän veden puolelta hänen edestään, rinnasta ylöspäin. Kun hän kääntyy, hän katsoo kuvassa vasemmalle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -17,
+     83.9,
+     0
+    ],
+    "kohti": [
+     -17.3,
+     80.8,
+     -0.5
+    ],
+    "mm": 60
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Palava ruovikko kuvan vasemmalta (suunta 47 hänestä): ensin poski, käännöksen jälkeen koko kasvot. Toinen puoli jää yön siniseen.",
+   "liike": "82_08, 3,4-4,6 s; 142_16, 1,5-2,8 s, loppuasento paikallaan",
+   "musiikki": "Loitsu soi leveämpänä, noin aalto sekunnissa: hänellä on hetki aikaa ymmärtää."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "jattaa_puukon_ja_juoksee"
+   },
+   "loppu": {
+    "cue": "tuli_etenee_1"
+   },
+   "aihe": "Ruovikko palaa, sieltä minne joutsenet menivät. Hän jättää puukon ja juoksee.",
+   "mita_nakyy": "Hänen takaansa: edessä koko ruovikon reuna on tulessa, ja hän lähtee juoksemaan vedessä suoraan sitä kohti. Vesi roiskuu molemmin puolin, ja pisarat syttyvät oransseiksi.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rantavedestä hänen takaansa, silmien korkeudelta, ruovikolle päin. Hän juoksee kuvan keskeltä poispäin. Rajaus tiivistyy hitaasti hänen mukanaan.",
+   "kamera": {
+    "paikka": [
+     -20,
+     78,
+     0.35
+    ],
+    "kohti": [
+     -15.8,
+     82.3,
+     -0.4
+    ],
+    "mm": 30
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Palava ruovikko edestä, noin 24 metrin päässä. Hän on musta hahmo sitä vasten, ja hänen varjonsa tulee vettä pitkin kameraa kohti.",
+   "liike": "143_02, 0,0-0,9 s, kaksi kertaa peräkkäin, roiskeet peittävät jalat ja liitoksen",
+   "musiikki": "Korkea trilli leimahtaa ylimmäksi: tuli näkyy ensimmäisen kerran kokonaan, ja hän lähtee samalla hetkellä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "tuli_etenee_1"
+   },
+   "loppu": {
+    "cue": "tuli_etenee_2"
+   },
+   "aihe": "Tuli ottaa ruovikkoa kaistale kerrallaan, eikä mikään pysäytä sitä.",
+   "mita_nakyy": "Ruovikko läheltä vettä: basson pudotessa kokonainen kaistale korsia syttyy kerralla. Trillin alkaessa kipinät lentävät siitä oikealle pimeisiin korsiin (kipinat_1), ja siellä täällä syttyy uusia pisteitä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Lahdelta veden rajasta ruovikon reunaan, tuli kulkee vasemmalta oikealle. Rajaus liukuu kipinöiden mukana oikealle.",
+   "kamera": {
+    "paikka": [
+     -9,
+     97,
+     -0.5
+    ],
+    "kohti": [
+     2,
+     103,
+     0.6
+    ],
+    "mm": 40
+   },
+   "poika": null,
+   "valo": "Palava ruovikko edestä, kaksinkertaisena vedessä. Savu on alhaalta oranssi ja ylhäältä musta.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Basso putoaa portaan, ja tuli ottaa kaistaleen. Korkea väreily on kipinöitä niin kuin se on koko ajan ollut valoa."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "tuli_etenee_2"
+   },
+   "loppu": {
+    "cue": "tuli_etenee_3"
+   },
+   "aihe": "Hän juoksee minkä pääsee, mutta tuli on nopeampi.",
+   "mita_nakyy": "Lahdelta: hän juoksee matalassa vedessä oikealta vasemmalle ruovikkoa kohti, pienenä. Vasemmalla syttyy seuraava kaistale heti basson laskiessa, ja uudet kipinät ajavat hänen edelleen (kipinat_2). Takana rannalla valli hehkuu punaisena viivana.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Lahdelta matalalta rantaan päin. Hän kulkee kuvassa oikealta vasemmalle, ruovikko on vasemmassa reunassa. Rajaus liukuu hänen mukanaan vasemmalle.",
+   "kamera": {
+    "paikka": [
+     -19,
+     96.5,
+     0.2
+    ],
+    "kohti": [
+     -5.3,
+     90.4,
+     -0.3
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -12,
+    88
+   ],
+   "valo": "Palava ruovikko kuvan vasemmalta: hänen etupuolensa ja roiskeet ovat oransseja, selkä musta. Vedessä on pitkä oranssi raita.",
+   "liike": "143_02, 0,0-0,9 s toistuvasti, kaukaa, roiskeet peittävät jalat ja liitokset",
+   "musiikki": "Toinen porras bassossa ja kolmas väreily: sama kuin äsken, mutta nyt hän on kuvassa välissä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "tuli_etenee_3"
+   },
+   "loppu": {
+    "cue": "huitoo_joutsenia_pois"
+   },
+   "aihe": "Savun keskellä on valkoista: linnut ovat yhä siellä.",
+   "mita_nakyy": "Palavien korsien välistä savun läpi: valkoinen kaula ja selkä, toinen valkoinen sen takana, ja sitten savu peittää ne taas (valkoista_savussa). Kolmas kaistale syttyy niiden takana.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen silmiensä paikalta ruovikon suulta, korsien välistä lintuihin. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -3.6,
+     96.4,
+     -0.2
+    ],
+    "kohti": [
+     -0.8,
+     99.2,
+     -0.8
+    ],
+    "mm": 85
+   },
+   "poika": null,
+   "valo": "Palava ruovikko lintujen takaa oikealta: höyhenet ovat puoliksi oransseja, puoliksi savun harmaita.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Basso laskeutuu ja jää paikalleen, ja loitsu palaa kirkkaana: hän on perillä ja näkee ne."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "huitoo_joutsenia_pois"
+   },
+   "loppu": {
+    "cue": "kuumuus_pysayttaa"
+   },
+   "aihe": "Hän yrittää ajaa linnut turvaan, mutta juuri häntä ne pelkäävät.",
+   "mita_nakyy": "Hän on ruovikon suulla ja huitoo koko voimallaan, kerran, tulta vasten. Kaksi valkoista lintua säpsähtää ja kääntyy hänestä poispäin (joutsenet_vetaytyvat). Ne uivat syvemmälle savuun, ja hän jää seisomaan.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Lahden puolelta hänen takaviistostaan, silmien korkeudelta. Hän oikealla, linnut keskellä vasemmalla korsien aukossa. Rajaus liukuu hitaasti hänestä lintuihin.",
+   "kamera": {
+    "paikka": [
+     -8,
+     94.6,
+     0.15
+    ],
+    "kohti": [
+     -3.9,
+     96.6,
+     -0.4
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Palava ruovikko edestä: hän on kokonaan siluetti, ja käsien ääriviiva näkyy liekkejä vasten. Vesi hänen ympärillään on kuparinvärinen.",
+   "liike": "143_25, 3,2-4,6 s (vain kerran); 82_08, 3,4-7,9 s",
+   "musiikki": "Viimeinen trilli iskee terävästi, ja hän huitoo siihen. Kun trilli sammuu, linnut vetäytyvät, ja musiikki alkaa hiljetä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "kuumuus_pysayttaa"
+   },
+   "loppu": {
+    "cue": "viimeinen_tupsu_jaljella"
+   },
+   "aihe": "Kuumuus pysäyttää hänet. Hän ei voi muuta kuin katsoa.",
+   "mita_nakyy": "Hänen kasvonsa hartioista ylöspäin, noki poskessa, silmissä kaksi liekkiä. Hän ei pääse lähemmäs eikä käänny pois. Valo hänen kasvoillaan hiipuu tasaisesti, kun ruovikko palaa loppuun (11.37a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Tulen puolelta suoraan hänen kasvoihinsa. Rajaus lähenee hyvin hitaasti.",
+   "kamera": {
+    "paikka": [
+     -1.9,
+     97.6,
+     -0.15
+    ],
+    "kohti": [
+     -4,
+     96,
+     -0.55
+    ],
+    "mm": 65
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Palava ruovikko suoraan edestä. Se himmenee koko ajan, ja varjot nousevat kasvoille alhaalta. Takana on musta lahti.",
+   "liike": "82_08, 3,4-7,9 s; ilme pysyy yhtenä",
+   "musiikki": "Sointu jää auki eikä purkaudu, ja sama sävel toistuu yhä hiljempaa: mitään ei ole enää tehtävissä."
+  },
+  {
+   "kohtaus": 11,
+   "alku": {
+    "cue": "viimeinen_tupsu_jaljella"
+   },
+   "loppu": {
+    "cue": "isku_1_tupsu_leimahtaa"
+   },
+   "aihe": "Kaikki muu on palanut, ja viimeisen tupsun takana näkyy vielä valkoista.",
+   "mita_nakyy": "Hän seisoo hiipuvien korsien edessä. Aivan hänen edessään on yksi palamaton tupsu, ja sen takana erottuu valkoista. Hän ei liiku. Kun ylä-äänet katoavat (11.41a), viimeisetkin liekit laskevat pisteiksi.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa vasemmalta, silmien korkeudelta. Hän oikealla, tupsu (-1,5; 98,6) keskellä vasemmalla. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -8.6,
+     94,
+     0.1
+    ],
+    "kohti": [
+     -3,
+     96.8,
+     -0.3
+    ],
+    "mm": 45
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Hiipuvat korret ympärillä punaisina pisteinä. Tupsu on tumma niiden keskellä, ja valkoinen erottuu juuri ja juuri.",
+   "liike": "82_08, 3,4-5,96 s",
+   "musiikki": "Loitsusta on jäljellä yksi sävel, ja kuvassa on jäljellä yksi tupsu. Sitten on melkein hiljaista."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "isku_1_tupsu_leimahtaa"
+   },
+   "loppu": {
+    "cue": "viisi_kortta_kaatuu"
+   },
+   "aihe": "Viimeinen tupsu leimahtaa aivan hänen edessään, ja hän kaatuu.",
+   "mita_nakyy": "Kuva on hetken pelkkää valoa. Siitä erottuu hänen musta hahmonsa, joka kaatuu selälleen nokiseen veteen. Roiske peittää hänet, ja valo alkaa hellittää (11.43a).",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Lahden puolelta sivulta: tupsu vasemmalla, hän keskellä oikealla, ja hän kaatuu kuvassa oikealle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -6.8,
+     98.8,
+     -0.1
+    ],
+    "kohti": [
+     -3.4,
+     97.3,
+     -0.6
+    ],
+    "mm": 28
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Leimahtava tupsu vasemmalta: kaikki on valkoista ja keltaista, hän ja vesi mustia. Varjo lentää hänen taakseen veden yli.",
+   "liike": "82_08, 5,96-6,2 s; 90_18, 0,6-1,3 s, sitten hän on roiskeen peitossa",
+   "musiikki": "Koko orkesteri iskee tyhjästä. Mikään ei valmista siihen, joten kuvakin vaihtuu suoraan valkoiseen."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "viisi_kortta_kaatuu"
+   },
+   "loppu": {
+    "cue": "11.45a"
+   },
+   "aihe": "Viisi palavaa kortta katkeaa, yksi joka lyönnillä.",
+   "mita_nakyy": "Viisi palavaa kortta seisoo vedessä vierekkäin. Jokaisella lyönnillä yksi katkeaa ja sammuu veteen, vasemmalta oikealle. Viimeisen jälkeen vedessä on enää hiiltyneitä pätkiä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Veden rajasta hänen etupuoleltaan viiteen korteen (-1,9; 96,9). Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -3.6,
+     96.6,
+     -0.8
+    ],
+    "kohti": [
+     -1.9,
+     96.95,
+     -0.55
+    ],
+    "mm": 28
+   },
+   "poika": null,
+   "valo": "Palavat korret itse, kaksinkertaisina vedessä. Jokaisella katkeamisella kuva pimenee viidenneksen.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Viisi raskasta lyöntiä, sama määrä kuin kiven hypyissä ja tikuissa: yksi korsi jokaiselle."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "11.45a"
+   },
+   "loppu": {
+    "cue": "kaksi_joutsenta_savusta"
+   },
+   "aihe": "Valo kuolee hänen kasvoiltaan, ja jää aivan hiljaista.",
+   "mita_nakyy": "Hän nousee vedestä istumaan kaiun kuollessa, vesi vyötäröllä, tukka ja paita nokisina. Sitten mikään ei liiku (hiljaisuus_1). Hän katsoo savuun.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Lahden puolelta hänen vasemmalta sivultaan, istuvan silmien korkeudelta. Hän katsoo kuvassa vasemmalle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -6.2,
+     97.6,
+     -0.6
+    ],
+    "kohti": [
+     -4.9,
+     95.1,
+     -0.75
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -4.9,
+    95.1
+   ],
+   "valo": "Sammuvat korret vasemmalta edestä: punainen reuna nenässä ja otsassa, joka himmenee melkein mustaksi. Selän puoli on musta.",
+   "liike": "140_09, 0,0-2,1 s, sitten tallenteen loppuasento paikallaan",
+   "musiikki": "Orkesteri katkeaa, ja sali kaikuu: liike loppuu kaiun mukana, ja hiljaisuudessa kuva seisoo."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "kaksi_joutsenta_savusta"
+   },
+   "loppu": {
+    "cue": "isku_2_auton_valot"
+   },
+   "aihe": "Savusta ui kaksi lintua. Kolmatta ei tule.",
+   "mita_nakyy": "Harmaa savuseinä veden yllä. Kaksi valkoista joutsenta liukuu siitä esiin ja ui hiljaa kuvan halki ulos. Niiden perässä on tyhjää vettä, ja kuva jää katsomaan sitä. Kun sointu lakkaa (11.52a), vesi on aivan tyyni.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Savukuva: ruovikon suulta savun reunaan ja selälle päin, rinnan korkeudelta. Kamera ei seuraa lintuja. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -4.4,
+     96.6,
+     -0.15
+    ],
+    "kohti": [
+     -7.4,
+     105.6,
+     -0.6
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Hiipuvien korsien hiillos oikealta, matala ja punertava. Linnut ovat kuvan ainoa vaalea asia savua vasten.",
+   "liike": "ei häntä kuvassa (hän nousee jaloilleen tämän kuvan aikana)",
+   "musiikki": "Yksinäinen, suora sointu vieraasta sävellajista: yksi asia näkyy, eikä mikään muu liiku."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "isku_2_auton_valot"
+   },
+   "loppu": {
+    "cue": "viisi_mustaa_kortta"
+   },
+   "aihe": "Joku tuli takaisin auttamaan, juuri niin kuin hän illalla pyysi.",
+   "mita_nakyy": "Savu hänen edessään muuttuu kerralla valkoiseksi. Sen takana on kaksi valoa, toinen kirkas ja toinen kellertävä: sama auto, jonka perään hän juoksi. Hän on musta hahmo valkoista vasten, ja hänen kätensä nousee valoa kohti.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Hänen takaansa vasemmalta savun läpi mökin pihaan (-14; 46) päin. Hän oikealla, valot keskellä vasemmalla. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -2.2,
+     99.2,
+     0.2
+    ],
+    "kohti": [
+     -5.5,
+     90.1,
+     -0.2
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Auton ajovalot suoraan vastaan savun läpi, kylmänvalkoinen ja kellertävä. Hänen varjonsa tulee savussa kameraa kohti.",
+   "liike": "56_02, 15,7-16,6 s (käsi nousee) ja jää ylös",
+   "musiikki": "Toinen isku täydestä hiljaisuudesta: valo syttyy samalla hetkellä koko kuvaan."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "viisi_mustaa_kortta"
+   },
+   "loppu": {
+    "cue": "kasi_vajoaa"
+   },
+   "aihe": "Valossa seisoo viisi mustaa kortta.",
+   "mita_nakyy": "Viisi hiiltynyttä kortta seisoo vedessä valkoista savua vasten. Valokiila kääntyy ja osuu niihin yksi kerrallaan, uusi musta korsi joka lyönnillä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Veden rajasta viiteen korteen (-6,4; 96,6) hänen sivullaan. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -4.6,
+     98.6,
+     -0.8
+    ],
+    "kohti": [
+     -6.4,
+     96.6,
+     -0.5
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Auton ajovalot kuvan vasemmalta savun läpi, kiila liikkuu oikealle. Korsien varjot kiertyvät veden pinnalla.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Taas viisi lyöntiä, yhtä kovina. Äsken jokainen kaatoi korren, nyt jokainen näyttää yhden, joka jäi."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "kasi_vajoaa"
+   },
+   "loppu": {
+    "cue": "kahlaa_pimeaan"
+   },
+   "aihe": "Hän näkee oman kätensä, ja se vajoaa valon mukana.",
+   "mita_nakyy": "Hän seisoo sivuttain käsi ylhäällä valoa kohti, ja se on kyynärpäähän asti musta noesta. Valo pyyhkäisee pois, ja käsi vajoaa sen mukana alas. Sitten on pimeää, eikä hän liiku (hiljaisuus_2).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Ruovikon puolelta hänen sivultaan, vyötäröstä ylöspäin. Hän katsoo kuvassa vasemmalle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -0.8,
+     96.2,
+     0.05
+    ],
+    "kohti": [
+     -4,
+     96,
+     -0.55
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Auton ajovalot vasemmalta: musta käsi valkoista savua vasten, posken reuna valkoinen. Valo liukuu pois ja jättää vain korsien himmeän punan.",
+   "liike": "56_02, 16,6-18,2 s (käsi vajoaa), sitten loppuasento paikallaan",
+   "musiikki": "Kaiku kuolee ylhäältä alas, ja käsi laskee sen mukana. Pisin hiljaisuus on pimeä ja liikkumaton."
+  },
+  {
+   "kohtaus": 12,
+   "alku": {
+    "cue": "kahlaa_pimeaan"
+   },
+   "loppu": {
+    "cue": "mannyn_takana"
+   },
+   "aihe": "Hän väistää valoa ja kahlaa savuun yksin.",
+   "mita_nakyy": "Täsmälleen sama kuva kuin silloin, kun linnut tulivat savusta. Nyt hän kahlaa selin meistä poispäin, savu sulkeutuu hänen taakseen, ja hänen peräänsä jää tyhjää vettä. Soinnun loputtua (12.02a) mikään ei liiku.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Savukuva, sama kamera kuin linnuilla: ruovikon suulta savun reunaan. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -4.4,
+     96.6,
+     -0.15
+    ],
+    "kohti": [
+     -7.4,
+     105.6,
+     -0.6
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -5,
+    98.8
+   ],
+   "valo": "Korsien hiillos oikealta, vielä himmeämpi kuin linnuilla. Auton valo ei yllä tänne, savu on sinisenharmaa.",
+   "liike": "142_01, 2,0-6,5 s, vesi polvien yläpuolella, savu peittää lopun",
+   "musiikki": "Sama vieras sointu kuin linnuilla, siis sama kuva. Kääntyminen jää leikkaukseen."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "mannyn_takana"
+   },
+   "loppu": {
+    "cue": "keinuttaa_itseaan"
+   },
+   "aihe": "Sama piilopaikka kuin illalla, nyt yöllä.",
+   "mita_nakyy": "Lauta ja tikut heinässä, takana iso mänty ja musta metsä, sama kuva kuin leikin lopussa. Rungon takaa pilkistää vähän vaaleaa, nokista paitaa. Mikään ei liiku.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Kohtauksen 4 viimeisen kuvan kamera, täsmälleen sama: laudan luota männylle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -1.55,
+     -5.75,
+     0.62
+    ],
+    "kohti": [
+     1.9,
+     -10,
+     0.8
+    ],
+    "mm": 36
+   },
+   "poika": null,
+   "valo": "Kesäyön himmeä kajo järven yltä (suunta 20) kameran takaa: sinertävää heinän kärjissä ja tikuissa, metsä melkein musta.",
+   "liike": "ei häntä kuvassa (hän istuu puun takana, vain paidan reuna)",
+   "musiikki": "Alun kehtolaulu alkaa uudestaan kuiskaten, joten kuvakin on tuttu paikka. Viisi hiljaista lyöntiä (12.04a) kuuluu, mutta tikut pysyvät paikallaan."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "keinuttaa_itseaan"
+   },
+   "loppu": {
+    "cue": "12.11a"
+   },
+   "aihe": "Hän istuu yksin maassa ja keinuttaa itseään, kunnes niitylle tulee valo.",
+   "mita_nakyy": "Hän istuu männyn takana märkänä ja nokisena ja keinuu eteen ja taakse, hyvin vähän. Kukaan ei vastaa, vain matala keinu soi. Niityn heinissä hänen takanaan käy valon häivä, ja hän lakkaa keinumasta (valo_niityn_yli).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Metsän puolelta istuvan silmien korkeudelta: runko vasemmalla, yöllinen niitty hänen takanaan. Hän katsoo kuvassa vasemmalle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     2.6,
+     -13.1,
+     0.75
+    ],
+    "kohti": [
+     3,
+     -10.6,
+     0.6
+    ],
+    "mm": 50
+   },
+   "poika": [
+    3.1,
+    -10.6
+   ],
+   "valo": "Yötaivaan kajo niityltä: tumma hahmo, ohut sininen reuna nenässä ja märässä tukassa. Taskulampun valo koskee vain kaukaista heinää.",
+   "liike": "82_05, 7,0-11,45 s omassa vauhdissaan, sitten loppuasento paikallaan",
+   "musiikki": "Alussa torvet vastasivat tässä kohdassa. Nyt jää pelkkä matala keinu, ja hän keinuu sen kanssa. Laskeva vastaus tuo valon."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "12.11a"
+   },
+   "loppu": {
+    "cue": "valo_osuu_lautaan_k13"
+   },
+   "aihe": "Joku kulkee pimeällä niityllä taskulampun kanssa ja etsii.",
+   "mita_nakyy": "Taskulampun valo lähtee tien mutkasta ja kulkee heinikon yli oikealta vasemmalle. Se pysähtyy, pyyhkii sivulle ja jatkaa. Kantajaa ei näy, vain valo ja sen vaalentama heinä.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Männyn vierestä istuvan pojan silmien korkeudelta niityn yli mutkaan. Rajaus liukuu valon mukana vasemmalle.",
+   "kamera": {
+    "paikka": [
+     3.9,
+     -11.8,
+     0.8
+    ],
+    "kohti": [
+     11.7,
+     -1.8,
+     0.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Taskulamppu: lämmin kapea keila, joka osoittaa maahan. Heinä loistaa läpi, muu niitty on sinimusta.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Laulu putoaa ja paisuu (12.12a), ja valo tulee sen mukana lähemmäs. Hetken sointi on melkein valoisa (12.14a)."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "valo_osuu_lautaan_k13"
+   },
+   "loppu": {
+    "cue": "valo_kohti_mantya"
+   },
+   "aihe": "Valo löytää laudan ja pysähtyy: joku katsoo hänen leikkiään.",
+   "mita_nakyy": "Kymmenen tikkua on yhä rivissä laudalla. Valo tulee oikealta, osuu niihin ja pysähtyy, ja tikkujen varjot lankeavat vierekkäin heinään. Valo viipyy siinä eikä kiirehdi (12.19a).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Metsän puolelta laudan päähän ja tikkuihin, matalalta. Lamppu ja kantaja jäävät kuvan yläreunan ulkopuolelle. Rajaus lähenee hyvin hitaasti.",
+   "kamera": {
+    "paikka": [
+     -0.9,
+     -9.3,
+     0.42
+    ],
+    "kohti": [
+     0.05,
+     -8,
+     0.1
+    ],
+    "mm": 45
+   },
+   "poika": null,
+   "valo": "Taskulamppu niityn puolelta viistosti vastaan: tikut hehkuvat reunoiltaan, ja varjot tulevat kameraa kohti.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Kehto palaa selvempänä, ja tyhjään kohtaan tulee nyt vastaava ääni (12.18a): joku on paikalla."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "valo_kohti_mantya"
+   },
+   "loppu": {
+    "cue": "valo_mantyyn"
+   },
+   "aihe": "Valo lähtee laudalta suoraan hänen piiloaan kohti.",
+   "mita_nakyy": "Yläviistosta: painunut heinä kulkee laudalta männylle, illan jälki. Valo lähtee sitä pitkin askel kerrallaan ja pysähtyy hetkeksi, kun sointi ohenee (12.26a). Musiikin kasvaessa (12.27a) se tulee rungon juurelle.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Laudan yläpuolelta heinän yli männyn juurelle. Etsijä jää kuvan vasemman reunan ulkopuolelle. Rajaus liukuu valon mukana oikealle.",
+   "kamera": {
+    "paikka": [
+     -3.5,
+     -5.5,
+     6.5
+    ],
+    "kohti": [
+     1.8,
+     -9.2,
+     0
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Taskulamppu matalalta vasemmalta: painunut heinä kiiltää, ja pysty heinä heittää pitkän varjon mäntyä kohti.",
+   "liike": "ei häntä kuvassa (runko ja oksat peittävät hänet)",
+   "musiikki": "Vastaus toisen kerran, voimakkaampana ja matalan ryöpyn kantamana: valo lähtee liikkeelle siitä."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "valo_mantyyn"
+   },
+   "loppu": {
+    "cue": "kallistuu_valoon"
+   },
+   "aihe": "Valo tuo kaarnasta esiin hänen vanhat piirroksensa: hän on istunut täällä yksin ennenkin.",
+   "mita_nakyy": "Valo nousee runkoa pitkin, ja viistossa valossa kaarnaan ilmestyvät raaputetut ukot, miekkoja ja keihäitä, kokonainen sotajoukko rivissä. Laulun laskiessa (12.30a) valo leviää rungon reunojen yli sen molemmin puolin.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Niityn puolelta suoraan runkoon. Rajaus liukuu valon mukana hitaasti ylöspäin ukkojen yli.",
+   "kamera": {
+    "paikka": [
+     1.3,
+     -8.5,
+     1
+    ],
+    "kohti": [
+     2.55,
+     -10.05,
+     1.2
+    ],
+    "mm": 50
+   },
+   "poika": null,
+   "valo": "Taskulamppu viistosti kaarnaa pitkin laudan suunnasta: jokainen viilto saa terävän varjon. Yön lämpimin valo.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Laskeva laulu aukeaa viimeisen kerran, ja tämä on paluun voimakkain hetki: jotain kaunista on aivan lähellä."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "kallistuu_valoon"
+   },
+   "loppu": {
+    "cue": "12.36a"
+   },
+   "aihe": "Tarvittaisiin yksi askel, ja joku löytäisi hänet.",
+   "mita_nakyy": "Hän istuu mustana rungon takana, ja valo tulee puun molemmin puolin hänen ohitseen. Hän kallistuu sitä kohti kuin alkaisi nousta, ja kultainen reuna osuu otsaan ja tukkaan. Hän jää siihen, puoliksi matkalla.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Metsästä rungon varjon linjalta, istuvan silmien korkeudelta. Runko keskellä, hän sen edessä. Rajaus lähenee hyvin hitaasti.",
+   "kamera": {
+    "paikka": [
+     6,
+     -13.1,
+     0.95
+    ],
+    "kohti": [
+     2.55,
+     -10.05,
+     0.9
+    ],
+    "mm": 35
+   },
+   "poika": [
+    3.1,
+    -10.6
+   ],
+   "valo": "Taskulamppu laudan luota, kamerasta katsottuna rungon takaa: puun varjo on tumma kiila, jonka sisällä hän on.",
+   "liike": "82_05, 13,6-14,8 s, sitten loppuasento paikallaan",
+   "musiikki": "Laulu hypähtää takaisin huipulleen, ja hän kallistuu siihen. Kun laulu alkaa vajota (12.33a), hän ei pääse pidemmälle."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "12.36a"
+   },
+   "loppu": {
+    "cue": "painuu_takaisin"
+   },
+   "aihe": "Valo osuu tyhjään tuppeen ja nokiseen käteen. Silloin pitäisi kertoa kaikki.",
+   "mita_nakyy": "Hänen vyönsä läheltä: tyhjä tuppi, jossa lukee KALERVO, ja sen vieressä käsi, joka on musta noesta. Rungon reunan ohi tuleva valo on molempien päällä. Mikään ei liiku.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen etupuoleltaan matalalta vyön korkeudelle, vain lantio ja käsivarsi kuvassa. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     1.9,
+     -11.5,
+     0.5
+    ],
+    "kohti": [
+     3.1,
+     -10.6,
+     0.42
+    ],
+    "mm": 70
+   },
+   "poika": [
+    3.1,
+    -10.6
+   ],
+   "valo": "Taskulamppu rungon reunan ohi laudan suunnasta: kapea kultainen raita vyön ja käden yli, muu jää varjoon.",
+   "liike": "82_05, kohta 14,8 paikallaan (käsi niin kuin tallenteessa)",
+   "musiikki": "Laulu painuu matalimpaan kohtaansa. Kuva vaihtuu siihen, mikä pitää hänet paikallaan."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "painuu_takaisin"
+   },
+   "loppu": {
+    "cue": "valo_kaantyy_pois"
+   },
+   "aihe": "Hän ei uskalla. Hän painuu takaisin ja keinuu viimeisen kerran.",
+   "mita_nakyy": "Hänen kasvonsa sivulta: hän painuu takaisin rungon varjoon, ja kultainen reuna katoaa nenästä ja otsasta. Hän on aivan hiljaa, kun valo viipyy puun toisella puolella. Kun matala keinu jää yksin, hän alkaa taas keinua (keinuu_viimeisen_kerran).",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Metsän puolelta hänen kasvoihinsa sivulta. Hän katsoo kuvassa vasemmalle. Rajaus paikallaan, yksi pitkä kuva.",
+   "kamera": {
+    "paikka": [
+     2.9,
+     -13.4,
+     0.75
+    ],
+    "kohti": [
+     3.05,
+     -10.6,
+     0.72
+    ],
+    "mm": 85
+   },
+   "poika": [
+    3.1,
+    -10.6
+   ],
+   "valo": "Taskulamppu niityltä: hän itse on varjossa, ja kaarnasta ja heinästä heijastuu pehmeä kulta nenään ja poskeen.",
+   "liike": "82_05 takaperin 14,8-9,6 s omassa vauhdissaan (ensin takaisin, sitten hiljainen huojunta), cuesta keinuu_viimeisen_kerran etuperin 9,6-13,8 s",
+   "musiikki": "Laulun häntä jää auki eikä pääse perille. Kehtolaulu soi viimeisen kerran koko osassa (12.44a), joten kuva saa kestää."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "valo_kaantyy_pois"
+   },
+   "loppu": {
+    "cue": "yksi_askel"
+   },
+   "aihe": "Etsijä luovuttaa, ja valo kääntyy pois.",
+   "mita_nakyy": "Niityn laidasta: mänty on yön ainoa lämmin asia. Valo irtoaa rungosta, kiertyy heinään ja lähtee kohti tien mutkaa, ja puu sammuu mustaksi (12.49a).",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Niityn vasemmasta laidasta heinän sisältä männylle ja metsän reunaan. Etuheinä peittää lampun ja kantajan. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -16,
+     6,
+     1
+    ],
+    "kohti": [
+     2.5,
+     -10,
+     4
+    ],
+    "mm": 50
+   },
+   "poika": null,
+   "valo": "Taskulamppu männyssä matalalta. Kun se kääntyy, jää vain yötaivaan kajo ja metsän musta reuna.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Viimeinen vastaus, työnnettynä liikkeelle matalalla ryöpyllä: laskeva laulu vie taas jotain kaunista pois."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "yksi_askel"
+   },
+   "loppu": {
+    "cue": "auton_valot_mutkassa"
+   },
+   "aihe": "Nyt hän nousee ja ottaa sen askeleen, mutta liian myöhään.",
+   "mita_nakyy": "Hänen takaansa rungon varjossa: hän nousee seisomaan, ja niityllä valo on jo kaukana ja pieni. Hän astuu puoliksi esiin rungon vasemmalta puolelta ja pysähtyy. Valo katoaa, ja sointi hiipuu (12.52a).",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Metsästä hänen takaansa, seisovan rinnan korkeudelta niitylle. Hän liikkuu kuvassa oikealta vasemmalle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     3.6,
+     -13.4,
+     1.35
+    ],
+    "kohti": [
+     2.4,
+     -10.5,
+     0.8
+    ],
+    "mm": 32
+   },
+   "poika": [
+    3.1,
+    -10.6
+   ],
+   "valo": "Poistuva taskulamppu niityllä: himmeä kulta heinässä, hän siluettina. Lopussa vain yötaivaan kajo.",
+   "liike": "113_08, 11,5-14,9 s (nousee); 83_33, 0,9-2,7 s cuesta yksi_askel siirrolla 3,4 (astuu esiin); loppuasento paikallaan",
+   "musiikki": "Lause ei lopukaan, vaan jatkaa vielä yhdellä pitkällä sävelellä: hän ottaa askeleen siihen. Sitten kehto sammuu."
+  },
+  {
+   "kohtaus": 13,
+   "alku": {
+    "cue": "auton_valot_mutkassa"
+   },
+   "loppu": {
+    "cue": "aamu_ranta"
+   },
+   "aihe": "Auton valot syttyvät, eikä kukaan katso sinne, missä hän seisoo.",
+   "mita_nakyy": "Hän seisoo puoliksi puun takana, ja tien mutkassa syttyy kaksi valoa, toinen kirkas ja toinen kellertävä. Hän ei liiku. Ensimmäisen soinnun palatessa valot kääntyvät poispäin (valot_poispain), pyyhkäisevät metsän reunaa ja katoavat puihin. Jäljelle jää pimeä (pimeaa).",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Metsäpolun suulta hänen takaviistostaan niityn yli mutkaan. Hän vasemmalla, auto (18; -4) oikealla. Rajaus paikallaan koko pitkän kuvan ajan.",
+   "kamera": {
+    "paikka": [
+     0,
+     -12.5,
+     1.1
+    ],
+    "kohti": [
+     10,
+     -5.8,
+     0.95
+    ],
+    "mm": 35
+   },
+   "poika": [
+    2,
+    -10.6
+   ],
+   "valo": "Auton ajovalot mutkasta oikealta: ohut valkoinen reuna poskessa, olkapäässä ja männyn kyljessä. Kun valot kääntyvät, varjot pyörähtävät kerran, ja sitten on mustaa.",
+   "liike": "82_08, 3,4-7,9 s, edestakaisin omassa vauhdissaan (seisoo)",
+   "musiikki": "Yksinäinen sointu, naapurisointu ja sama sointu uudestaan: valot syttyvät, odottavat ja lähtevät. Yksi kuva, koska ele on yksi."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "aamu_ranta"
+   },
+   "loppu": {
+    "cue": "kaksi_joutsenta_kaukana"
+   },
+   "aihe": "Sama ranta kuin alussa, mutta ruovikko on musta.",
+   "mita_nakyy": "Aamun järvi, niemi ja männyt niin kuin elokuvan alussa, tyyni vesi ja ohut usva. Oikealla ruovikko on mustia korsia. Hän seisoo niiden edessä vedessä pienenä ja katsoo niitä yksi kerrallaan, paita noessa.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Alun ison kuvan paikka, korkeus ja linssi. Suunta on käännetty oikealle, jotta ruovikon suu tulee kuvaan. Rajaus liukuu hitaasti niemestä ruovikkoon.",
+   "kamera": {
+    "paikka": [
+     -9.2,
+     67.1,
+     4.45
+    ],
+    "kohti": [
+     -12,
+     101,
+     3.6
+    ],
+    "mm": 25
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Aamutaivas ennen auringonnousua, kirkkain metsän takana (suunta 160) kameran selän puolella: pehmeä kalpea valo, ei varjoja, mustat korret terävinä vettä vasten.",
+   "liike": "82_08, 3,4-7,7 s (seisoo kasvot korsiin, vesi polvien yläpuolella)",
+   "musiikki": "Sama kiertävä sävelmä, joka soi, kun hän etsi puukkoa rinteestä. Hän etsii taas, nyt korsista."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "kaksi_joutsenta_kaukana"
+   },
+   "loppu": {
+    "cue": "jotain_harmaata"
+   },
+   "aihe": "Kaukana ui kaksi joutsenta. Kolmas puuttuu, ja hän etsii sitä.",
+   "mita_nakyy": "Hän seisoo sivuttain vasemmalla, nokinen ja väsynyt, ja hänen katseensa kulkee mustissa korsissa. Hänen selkänsä takana kaukana järvellä ui kaksi pientä valkoista lintua. Hän ei käänny katsomaan niitä.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Ruovikon puolelta hänen edestään sivulta, rinnan korkeudelta, selälle päin. Hän vasemmalla, linnut (-45; 103) kaukana oikealla. Rajaus liukuu hyvin hitaasti hänestä lintuihin.",
+   "kamera": {
+    "paikka": [
+     -1.8,
+     97.4,
+     -0.1
+    ],
+    "kohti": [
+     -4.9,
+     96.7,
+     -0.45
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Aamutaivas metsän takaa (suunta 160) kuvan vasemmalta: kalpea reuna poskessa ja hartiassa. Järvi hänen takanaan on kuvan vaalein kohta.",
+   "liike": "82_08, 3,4-7,9 s (seisoo), katse kulkee korresta toiseen",
+   "musiikki": "Hypähdys ylös ja huokaus alas: jotain kaunista on kaukana. Kuva vaihtuu hypähdykseen, ja toinen säe (13.10a) jatkaa etsimistä."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "jotain_harmaata"
+   },
+   "loppu": {
+    "cue": "poikanen_eteen"
+   },
+   "aihe": "Mustien korsien välissä liikkuu jotain harmaata.",
+   "mita_nakyy": "Mustia korsia tyynessä vedessä. Niiden takana jokin harmaa liikahtaa, ja vedessä kulkee pieni rengas. Se katoaa korsien taakse, ja kun sävelmä lähtee vielä kerran nousuun (13.16a), se näkyy uudestaan lähempänä.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Hänen vierestään veden rajasta korsien väliin. Rajaus lähenee hyvin hitaasti.",
+   "kamera": {
+    "paikka": [
+     -2.6,
+     95.4,
+     -0.8
+    ],
+    "kohti": [
+     1,
+     100.5,
+     -0.7
+    ],
+    "mm": 60
+   },
+   "poika": null,
+   "valo": "Aamutaivas metsän takaa kameran takaa oikealta: mustat korret, vaalea vesi, ja harmaa on kuvan ainoa pehmeä kohta.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Vastauksesta puuttuu huokaus, ja lause on ohuempi: kuvassakin on vain vihje. Kolmas nousu tuo sen lähemmäs."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "poikanen_eteen"
+   },
+   "loppu": {
+    "cue": "musiikki_paisuu"
+   },
+   "aihe": "Poikanen on elossa, ja se pysähtyy aivan hänen eteensä.",
+   "mita_nakyy": "Harmaa poikanen ui korsien välistä esiin ja pysähtyy noin metrin päähän hänestä, koska hän seisoo ainoassa aukossa. Sen untuvassa on tuhkaa. Sen takana hänen jalkansa ovat vedessä, eivätkä ne liiku.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Veden pinnasta sivulta: poikanen oikealla lähellä, hän vasemmalla vyötäröstä alas. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -1.6,
+     94.6,
+     -0.85
+    ],
+    "kohti": [
+     -3.3,
+     96.8,
+     -0.75
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Aamutaivas metsän takaa kameran takaa: poikasen selkä ja vesi vaaleat, hänen märät housunsa tummat.",
+   "liike": "82_08, 3,4-6,4 s (seisoo, kuvassa vyötäröstä alas)",
+   "musiikki": "Huokaus palaa sävelmään, ja poikanen tulee sen mukana. Kaikki on pientä ja hiljaista."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "musiikki_paisuu"
+   },
+   "loppu": {
+    "cue": "kasi_pysahtyy"
+   },
+   "aihe": "Hän yrittää samaa kuin alussa: käsi nousee lintua kohti.",
+   "mita_nakyy": "Sama kuva kuin alussa joutsenten luona, nyt aamulla ja mustan ruovikon edessä. Hän seisoo selin viistossa, ja poikanen on hänen edessään. Hänen kätensä nousee (kasi_nousee) ja on huokauksen ajan aivan lähellä lintua, eikä kumpikaan liiku (kasi_lahella_lintua).",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Alun joutsenkuvan kamera samalla etäisyydellä ja kulmalla häneen nähden, hänen takaviistostaan. Rajaus paikallaan niin kuin silloinkin.",
+   "kamera": {
+    "paikka": [
+     -5.6,
+     90.6,
+     1
+    ],
+    "kohti": [
+     -1.6,
+     98.1,
+     -0.1
+    ],
+    "mm": 27
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Aamutaivas metsän takaa kameran takaa: viileä ja tasainen valo. Alussa sama kuva kylpi auringossa.",
+   "liike": "82_08, 3,4-5,2 s; cuesta kasi_nousee siirrolla 0,6 tallenne 23_04, 0,04-0,58 s, sitten loppuasento paikallaan",
+   "musiikki": "Ainoa todellinen paisutus koko sävelmässä, ja käsi nousee, kun nousu tihenee. Sama ele kuin alussa, mutta nyt lintu ei lähde."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "kasi_pysahtyy"
+   },
+   "loppu": {
+    "cue": "loppusointu_1"
+   },
+   "aihe": "Käsi on musta noesta. Hän laskee sen ja väistyy itse.",
+   "mita_nakyy": "Hänen edestään sivulta: käsi on pysähtynyt ilmaan, musta vaaleaa vettä vasten. Kun basso päästää irti (kaksi_askelta_taakse), hän laskee kätensä ja lähtee astumaan taaksepäin. Poikanen odottaa oikealla. Toinen askel jää leikkaukseen.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Rannan puolelta hänen edestään viistosta, polvista ylöspäin. Hän vasemmalla, poikanen oikealla. Käsi pysyy pienenä kuvassa. Rajaus liukuu hieman vasemmalle hänen askeltensa mukana.",
+   "kamera": {
+    "paikka": [
+     -0.9,
+     95.7,
+     0
+    ],
+    "kohti": [
+     -4,
+     96.75,
+     -0.55
+    ],
+    "mm": 32
+   },
+   "poika": [
+    -4,
+    96
+   ],
+   "valo": "Aamutaivas metsän takaa (suunta 160) vasemmalta takaa: kalpea valo kasvoissa, käsivarsi mustana ilman yhtään kiiltoa.",
+   "liike": "23_04, loppuasento 0,58 s paikallaan niin kuin edellisen kuvan lopussa; cuesta kaksi_askelta_taakse sama tallenne takaperin 0,58-0,04 s (käsi laskee), sitten 40_11, 6,0-7,8 s (perääntyy)",
+   "musiikki": "Sävelmä putoaa takaisin alkuunsa ja jää kesken: käsi pysähtyy. Pitkä matala ääni sammuu, ja hän astuu taakse."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "loppusointu_1"
+   },
+   "loppu": {
+    "cue": "13.32a",
+    "n": 3
+   },
+   "aihe": "Aukko on vapaa, ja poikanen ui muiden luo.",
+   "mita_nakyy": "Mustien korsien välistä järvelle: poikanen ui aivan hänen ohitseen avoveteen, ja sen perään jää yksi vana. Kaukana kaksi valkoista lintua kääntyy ja tulee sitä vastaan. Hän seisoo vasemmalla liikkumatta ja katsoo.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Palaneen ruovikon sisältä matalalta järvelle. Korret etualalla sivuilla, hän vasemmalla, linnut keskeltä oikealle. Rajaus liukuu hitaasti poikasen mukana ulospäin.",
+   "kamera": {
+    "paikka": [
+     0.5,
+     99,
+     -0.4
+    ],
+    "kohti": [
+     -13,
+     94.1,
+     -0.6
+    ],
+    "mm": 30
+   },
+   "poika": [
+    -5,
+    95.1
+   ],
+   "valo": "Aamutaivas metsän takaa (suunta 160) vasemmalta: järvi on kuvan vaalein kohta, korret ja hän tummia.",
+   "liike": "82_08, 3,4-7,9 s ja takaisin omassa vauhdissaan (seisoo)",
+   "musiikki": "Ensimmäinen loppusointu: pitkä jännite purkautuu, ja tie on auki. Sointu hengittää kahdesti (13.32a), eikä mitään muuta tarvita."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "13.32a",
+    "n": 3
+   },
+   "loppu": {
+    "cue": "puukko_kirkkaassa_vedessa"
+   },
+   "aihe": "Hän on syvän reunalla ja katsoo alas.",
+   "mita_nakyy": "Hän seisoo vedessä samassa paikassa kuin yöllä, nyt aamulla ja aivan yksin. Pää painuu, ja hän katsoo jalkojensa eteen. Vesi on niin tyyni, että hänen kuvansa on siinä ehjänä.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Vedeltä hänen vasemmalta puoleltaan, rinnan korkeudelta. Hän katsoo kuvassa vasemmalle alas. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -20,
+     79.6,
+     -0.05
+    ],
+    "kohti": [
+     -17.3,
+     80.8,
+     -0.35
+    ],
+    "mm": 50
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Aamutaivas metsän takaa (suunta 160) kuvan oikealta: kalpea reuna niskassa ja poskessa, kasvoihin heijastuu vaaleaa vedestä.",
+   "liike": "113_16, 0,5-1,6 s (vain pään painuminen), loppuasento paikallaan",
+   "musiikki": "Sointu hengittää vielä kerran (13.32a) ja vaikenee: hiljaisuudessa (13.35a) hän vain katsoo alas."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "puukko_kirkkaassa_vedessa"
+   },
+   "loppu": {
+    "cue": "loppusointu_3_sukellus"
+   },
+   "aihe": "Puukko on siinä, missä se on ollut koko ajan.",
+   "mita_nakyy": "Järven pohja, sama kuva viimeisen kerran, nyt aamun valossa: kirkas vesi, vidat liikkumatta ja puukko niiden vieressä. Hela kiiltää vain vähän. Hiljaisuudessa (13.41a) mikään ei liiku.",
+   "kuvakoko": "lähikuva",
+   "kamera_missa_ja_minne": "Pohjakuva, sama kamera joka kerta: pinnan alla (-20,3; 81,0; -1,75), katsoo viistosti alas puukkoon (-19,2; 82,4; -2,8), 35 mm, puukko keskellä vitojen vieressä. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -20.3,
+     81,
+     -1.75
+    ],
+    "kohti": [
+     -19.2,
+     82.4,
+     -2.8
+    ],
+    "mm": 35
+   },
+   "poika": null,
+   "valo": "Aamutaivas tasaisesti pinnan läpi ylhäältä, vihertävän harmaata ja kirkasta. Ei yhtään terävää varjoa, koko pohja näkyy kerralla.",
+   "liike": "ei häntä kuvassa",
+   "musiikki": "Toinen loppusointu alkaa (13.36a), ja juuri silloin näemme puukon. Sointu paisuu ja aaltoilee, sitten hiljaisuus (13.41a)."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "loppusointu_3_sukellus"
+   },
+   "loppu": {
+    "cue": "nousee_puukko_vyolla"
+   },
+   "aihe": "Hän painuu kokonaan veden alle, ilman roisketta.",
+   "mita_nakyy": "Rannalta hänen selkänsä ja vaalea vesi. Hän painuu soinnun mukana alas, hartiat, niska, pää, ja vesi sulkeutuu. Näkyvissä on vain renkaita, jotka leviävät tyynellä pinnalla.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Rannalta hänen takaansa vähän yläviistosta, selälle päin. Rajaus paikallaan, renkaat ehtivät kuvan reunoihin.",
+   "kamera": {
+    "paikka": [
+     -16.4,
+     76.6,
+     1.1
+    ],
+    "kohti": [
+     -17.4,
+     81.3,
+     -1
+    ],
+    "mm": 40
+   },
+   "poika": [
+    -17.3,
+    80.8
+   ],
+   "valo": "Aamutaivas metsän takaa (suunta 160) kameran takaa: paidan selkä kalpea, vesi hopeinen, renkaat tummina ja vaaleina viivoina.",
+   "liike": "113_08 takaperin, 13,2-12,0 s (painuu), pää jää pinnan alle",
+   "musiikki": "Kolmas loppusointu nousee jyrkästi ja on lyhyin: yksi teko, yhdellä kertaa."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "nousee_puukko_vyolla"
+   },
+   "loppu": {
+    "cue": "loppusointu_5_aurinko"
+   },
+   "aihe": "Hän nousee vedestä, ja isän puukko on vyöllä.",
+   "mita_nakyy": "Pari metriä sivummalla matalassa hän nousee hitaasti pystyyn, selkä meihin päin. Vesi valuu paidasta, ja noki on lähtenyt: niska ja käsivarret ovat puhtaat. Soinnun huipulla vyö nousee pinnan yli, ja siinä on puukko, messinkihela tupen suulla. Hiljaisuudessa (13.49a) vain pisarat putoavat.",
+   "kuvakoko": "puolikuva",
+   "kamera_missa_ja_minne": "Vedeltä hänen takaansa, hänen kasvonsa ovat rantaan päin. Vyö nousee kuvan keskelle. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -18.6,
+     85.2,
+     -0.35
+    ],
+    "kohti": [
+     -15.8,
+     82.2,
+     -0.6
+    ],
+    "mm": 45
+   },
+   "poika": [
+    -15.8,
+    82.2
+   ],
+   "valo": "Kalpea aamutaivas kameran takaa järven yltä: valkoinen märkä paita, hela saa yhden himmeän kiillon. Edessä ranta ja metsä ovat varjossa.",
+   "liike": "113_08, 12,0-13,75 s (nousee selin), sitten loppuasento paikallaan; käsivarret tallenteesta",
+   "musiikki": "Neljäs loppusointu kasvaa hitaasti, ja painopiste on lopussa: puukko tulee näkyviin vasta siinä."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "loppusointu_5_aurinko"
+   },
+   "loppu": {
+    "cue": "kavelee_kotiin"
+   },
+   "aihe": "Aamuvalo yltää kolmeen lintuun, mutta ei häneen.",
+   "mita_nakyy": "Edessä ovat palaneet mustat korret. Niiden takana lahdella ui kolme lintua, kaksi valkoista ja harmaa, ja valo nousee veden rajasta niihin asti. Kauempana rannassa hän seisoo vedessä varjossa, pienenä, samassa kuvassa.",
+   "kuvakoko": "yleiskuva",
+   "kamera_missa_ja_minne": "Palaneen ruovikon länsireunasta korsien välistä lahdelle ja rantaan. Linnut (-16; 95) oikealla, hän vasemmalla kauempana. Rajaus paikallaan.",
+   "kamera": {
+    "paikka": [
+     -3.5,
+     104.5,
+     -0.25
+    ],
+    "kohti": [
+     -16,
+     88.5,
+     -0.7
+    ],
+    "mm": 35
+   },
+   "poika": [
+    -15.8,
+    82.2
+   ],
+   "valo": "Aurinko nousee metsän takaa (suunta 160) kuvan vasemman reunan ulkopuolelta: kalpea kulta osuu lintuihin ja veteen, mutta metsän ja mökin pitkä varjo peittää rannan ja hänet.",
+   "liike": "82_08, 3,4-6,6 s (seisoo selin), pienenä",
+   "musiikki": "Viimeinen sointu syttyy alhaalta ylös, ja valo nousee samalla tavalla: ensin vesi, sitten linnut."
+  },
+  {
+   "kohtaus": 14,
+   "alku": {
+    "cue": "kavelee_kotiin"
+   },
+   "loppu": {
+    "cue": "kavelee_kotiin",
+    "siirto": 8
+   },
+   "aihe": "Hän kävelee taloon, ja kaikki näyttää siltä kuin mitään ei olisi tapahtunut.",
+   "mita_nakyy": "Hän kävelee postilaatikon ohi varjoisalle polulle, meistä poispäin, valkoisessa paidassa, puukko vyöllä. Laatikon kyljessä lukee KALERVO. Hän pienenee puiden väliin eikä katso taakseen. Soinnun jälkeen on hiljaista (13.54a), ja vain hän liikkuu.",
+   "kuvakoko": "kokokuva",
+   "kamera_missa_ja_minne": "Tien mutkan luota hänen takaansa, rinnan korkeudelta polkua pitkin metsään. Postilaatikko (14,5; -11,5) keskellä oikealla, hän siitä vasemmalle. Rajaus tiivistyy hyvin hitaasti polkuun.",
+   "kamera": {
+    "paikka": [
+     13,
+     -5.5,
+     1.35
+    ],
+    "kohti": [
+     15.6,
+     -13,
+     0.8
+    ],
+    "mm": 35
+   },
+   "poika": [
+    14.9,
+    -9.8
+   ],
+   "valo": "Aurinko on vielä metsän takana suoraan edessä (suunta 160): latvojen välissä kalpeaa valoa, polku ja hän tasaisessa varjossa. Paita on kuvan vaalein kohta.",
+   "liike": "91_13, 3,6-10,0 s, sitten sama tallenne jatkuu kaukana puiden välissä",
+   "musiikki": "Viimeinen sointu sammuu ilman iskua, ja osa vain lakkaa. Kuva jatkuu hiljaisuuteen hänen askeltensa verran."
+  }
+ ],
+ "korjaukset": [
+  "Pohjakuva on aina sama kamera (-20,3; 81,0; -1,75). Tehdään ensin kohtaukseen 1 (0:38), muut ovat samaa kuvaa eri valossa.",
+  "Kohtaus 1 ja 7-14: uusi järven pohja (sisäpuoli 0,5-0,7 m, jyrkkä reuna, syvä puoli 1,7 m) ennen kuin hän voi humpsahtaa, uida, painua veden alle tai seistä reisiä myöten.",
+  "Kohtaus 6: pilven varjo tulee rinteelle 2:59 ja menee ohi 3:23. Rannan kuusiin aukko noin (-82; 92).",
+  "Kohtaukset 7-9: sama lyhyt juoksutallenne kiertää monessa kuvassa. Kierron sauma katsotaan tikku-ukkona ennen raakaversiota.",
+  "Kohtaus 8: aallot tulevat järveltä suunnasta 320 rantaa kohti. Nuotio ei saa näkyä ennen 9:11.",
+  "Kohtaus 9: pihan kolme koivua pois, ja männyt (-13; 55) ja (-7; 57) pois ikkunan edestä. Auton ajolinja mutkassa mitataan: ensin kirkas valo laudalle, sitten kellertävä.",
+  "Kohtaus 10: varjo ikkunassa näytetään kerran 24 metrin päästä. Kauempaa 9:00 se on vain valon himmeneminen.",
+  "Kohtaus 11: ruo'on työntö kasaan (143_24, 3,6-4,5 kahdesti) katsotaan tikku-ukkona; ruoko peittää jalkaterän.",
+  "Kohtaus 12: katkeavat korret (-1,9; 96,9) ja mustina seisovat (-6,4; 96,6) ovat eri korsia.",
+  "Kohtaus 13: rungon ja hänen välinsä mitataan 12:32-12:56."
+ ],
  "vaikeimmat": [
   "Vesi: hyppy, sukellus, muta ja iso aalto (kohtaukset 7-8)",
   "Tuli: ruokovalli ja ruovikko (kohtaukset 11-12)",

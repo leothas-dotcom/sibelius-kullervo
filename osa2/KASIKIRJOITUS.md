@@ -104,7 +104,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **3:17** Yksi sointu soi yksin, ja kuva hyppää kauas: valtava rinne, täynnä samanlaista heinää, ja siinä pieni poika. Hän luulee, että puukko lensi heinään, kun hän kaatui. 3:19 tuuli lakkaa, ja heinäkin pysähtyy. 3:22 aivan hiljaista.
 
-**3:23** Jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä. Ensin aivan siitä, mihin hän kaatui. 3:27 melodia huokaa: siinä ei ole mitään, ja hänen hartiansa painuvat. 3:30 uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös. 3:36 kolmas: hän etsii jo metsän reunasta, missä ei ole edes käynyt. 3:39 melodia huokaa taas, ja hän löytää jotain muuta: vadelmapensaassa on pieni harmaa tuohikori, ja pensas on kasvanut sen läpi. Joku lapsi on kauan sitten lähtenyt marjaan, eikä kukaan ole hakenut koria pois. 3:40 hän peruuttaa siitä, askeleet tihenevät, ja 3:42 hän juoksee. 3:46 melodia katkeaa kesken, ja hän pysähtyy. Heinä on kaadettu ristiin rastiin, eikä puukkoa ole.
+**3:23** Jouset alkavat kiertää samaa pientä melodiaa. Pilvi on mennyt ohi, aurinko palaa heinään, ja hän alkaa etsiä. Ensin aivan siitä, mihin hän kaatui. 3:27 melodia huokaa: siinä ei ole mitään, ja hänen hartiansa painuvat. 3:30 uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös. 3:36 kolmas: hän etsii jo metsän reunasta, missä ei ole edes käynyt. 3:39 melodia huokaa taas, ja hän löytää jotain muuta: vadelmapensaassa on pieni harmaa tuohikori, ja pensas on kasvanut sen läpi. Joku lapsi on kauan sitten lähtenyt marjaan, eikä kukaan ole hakenut koria pois. 3:40 hän peruuttaa siitä, askeleet tihenevät, ja 3:42 hän juoksee. 3:46 melodia katkeaa kesken, ja hän pysähtyy. Heinä on kaadettu ristiin rastiin, eikä puukkoa ole.
 
 **3:47** Hän istuu kivelle, pää painuksissa. Aurinko painuu rannan kuusten taakse, ja niiden varjo on jo kiven juuressa. 3:53 sointu vaihtuu, ja varjo on hänen rinnallaan. 3:56 duurisointu, ja aurinko osuu enää hänen kasvoihinsa. Sitten varjo nousee hänenkin ylitseen.
 
@@ -118,7 +118,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **4:27** Hän tulee kuusten varjosta rannalle, täyteen ilta-aurinkoon. 4:33 sama melodia kajahtaa ylempää, ja kuva aukeaa: hän on lahden toisella puolella, ja vastapäätä on alun ranta mäntyineen. Ympäri on pitkä matka, mutta hiekkasärkkä vie suoraan sinne, missä hän humpsahti veteen. 4:36 tanssi alkaa uudestaan, ja hän juoksee sitä kohti aivan veden rajassa. Hän katsoo koko ajan veteen. 4:39 melodia värisee pitkään, ja välkkyvä pinta häikäisee. Pohjaa ei näy.
 
-**4:43** Torvet soittavat saman tumman soinnun, ja pilvi on jo iso. Hän vilkaisee sitä ja juoksee silti, koska kohta on pimeää. 4:45 hän juoksee särkkää pitkin, vettä nilkoissa, niin että pisarat lentävät. 4:52 kolme iskua ja kolme isoa harppausta syvemmän kohdan yli.
+**4:43** Torvet soittavat saman tumman soinnun, ja pilvi on jo iso. Hän vilkaisee sitä ja juoksee silti, koska kohta on pimeää. 4:45 hän juoksee särkkää pitkin, vettä nilkoissa, niin että pisarat lentävät. 4:52 särkässä on syvempi kohta: kolme iskua, ja joka iskulla vesi räiskähtää korkealle hänen ympärillään.
 
 **4:54** Uusi riemukas melodia ylhäältä alas. Järven pohjassa hänen edessään välähtää jokin auringossa, ja kuva aukeaa: järvi on joka puolella, ja hän juoksee sen keskellä. 4:57 se on puukko! 4:59 hän hyppää särkän reunalta suoraan veteen, vaatteet päällä. 5:00 vesi räiskyy korkealle.
 
@@ -136,7 +136,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **5:57** Basso lukittuu yhteen säveleen, ja iskut alkavat. Tuuli nostaa aallokon. Nyt pitäisi lähteä rantaan. 6:00 salama valaisee hänen kasvonsa. 6:03 räikein sointu tähän asti: hän katsoo alas, ja joka puolella on pelkkää sameaa vettä.
 
-**6:05** Musiikki kiipeää kolme kertaa, eikä hän lähde. Hän yrittää takaisin samaan paikkaan, ja aalto kasvaa hänen edessään. 6:08 se lyö, mutta hän pysyy pystyssä. 6:11 seuraava, ja hän horjahtaa. 6:13 hän joutuu perääntymään. 6:16 hän on taas siinä, mistä lähti. 6:18 kaikkein isoin isku tähän asti, ja aalto heittää hänet särkälle, pois puukon luota.
+**6:05** Musiikki kiipeää kolme kertaa, eikä hän lähde. Hän yrittää takaisin samaan paikkaan, ja aalto kasvaa hänen edessään. 6:08 se lyö, mutta hän pysyy pystyssä. 6:11 seuraava, ja hän horjahtaa. 6:13 hän joutuu perääntymään. 6:16 hän on taas siinä, mistä lähti. 6:18 kaikkein isoin isku tähän asti, ja aalto heittää hänet matalaan rantaveteen, pois puukon luota.
 
 **6:24** Vasket huokaavat. Hän on kammennut itsensä pystyyn, vesi valuu hänestä, ja hartiat painuvat. 6:26, 6:29 ja 6:32 hän suuttuu ja potkaisee järveä kolme kertaa niin lujaa kuin pystyy, ja vesi lentää. 6:35 koko orkesteri laulaa neljä pitkää säveltä. Kuva aukeaa: koko järvi, tyhjä ranta ja keskellä pieni poika, joka kääntyy hitaasti ympäri. Kukaan ei tiedä, että hän on siellä.
 
@@ -208,7 +208,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **13:20** Poikanen tulee esiin. Se on elossa! Se haluaa muiden luo, mutta hän seisoo ainoassa aukossa, ja se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan. 13:23 musiikki paisuu, ja 13:24 hänen kätensä alkaa nousta niin kuin alussa. 13:25 melodia huokaa pitkään, ja käsi on aivan lähellä lintua. Kumpikaan ei liiku. 13:26 melodia putoaa takaisin alas, ja käsi pysähtyy. Se on musta noesta. 13:28 basso päästää irti. Hän laskee kätensä ja ottaa kaksi askelta taaksepäin.
 
-**13:30** Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo. 13:36 toinen sointu. Hän on syvän reunalla ja katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan. 13:42 kolmas sointu nousee jyrkästi, ja hän painuu sen mukana kokonaan veden alle, ilman roisketta. Näkyvissä on vain renkaita.
+**13:30** Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo. Sitten hän on taas syvän reunalla ja katsoo alas. 13:36 toinen sointu: vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan. 13:42 kolmas sointu nousee jyrkästi, ja hän painuu sen mukana kokonaan veden alle, ilman roisketta. Näkyvissä on vain renkaita.
 
 **13:46** Neljäs sointu kasvaa hitaasti, ja hän nousee matalammassa pystyyn, selkä meihin päin. Noki on lähtenyt vedessä. Soinnun huipulla vyö nousee pinnan yli, ja siinä on isän puukko.
 
@@ -276,7 +276,7 @@ Runot 31–33 ovat hänen lapsuutensa (Niko 29.12.). Ruudulla kaikki on viatonta
 - **Joutsenet** ovat vain alussa, yöllä nukkumassa ja lopussa.
 
 ### Mitä toistetaan ja mitä jätettiin pois
-**Saa toistua, koska kuva palaa muuttuneena:** järven pohja eri valossa (alku, kuiskaus, kalevantulet, tuli, aamu) · niitty ylhäältä kolmesti, joka kerralla uusi tieto · potku järveen ja potku tuleen · piilossa saman männyn takana leikissä ja tosissaan, välissä postilaatikon takana talon mieheltä.
+**Saa toistua, koska kuva palaa muuttuneena:** järven pohja samasta kamerasta, joka kerralla uusi tieto (0:38 putoaa, 3:03 on yhä siellä, 4:57 hän näkee sen, 5:28 kalevantulissa, 5:50 muta peittää, 11:07 tulen valossa, 11:16 valo väärästä suunnasta, 13:38 aamulla) · niitty ylhäältä kolmesti, joka kerralla uusi tieto · potku järveen ja potku tuleen · piilossa saman männyn takana leikissä ja tosissaan, välissä postilaatikon takana talon mieheltä.
 
 **Jätetty pois, ei oteta takaisin:** toinen katoaminen · puukon katkeaminen myrskyssä · pihalamppu, vastarannan valot ja kiiltävä kivi · nimi UNTAMO postilaatikossa (Niko 24.12.: "se ei voi olla molemmat") · palaneen talon rauniot (I osassa talo on pystyssä) · lyönti tai huuto talossa · poro, pyörä, bussi ja muut I osan aiheet.
 

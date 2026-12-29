@@ -682,7 +682,7 @@
    "kasis": "3:23",
    "tapahtuma": "3.23b",
    "kohta": "alku",
-   "teko": "Jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä. Ensin aivan siitä, mihin hän kaatui.",
+   "teko": "Jouset alkavat kiertää samaa pientä melodiaa. Pilvi on mennyt ohi, aurinko palaa heinään, ja hän alkaa etsiä. Ensin aivan siitä, mihin hän kaatui.",
    "huomio": ""
   },
   {
@@ -916,7 +916,7 @@
    "kasis": "4:52",
    "tapahtuma": "4.52a",
    "kohta": "alku",
-   "teko": "kolme iskua ja kolme isoa harppausta syvemmän kohdan yli.",
+   "teko": "särkässä on syvempi kohta: kolme iskua, ja joka iskulla vesi räiskähtää korkealle hänen ympärillään.",
    "huomio": ""
   },
   {
@@ -1190,12 +1190,12 @@
    "huomio": ""
   },
   {
-   "nimi": "aalto_heittaa_sarkalle",
+   "nimi": "aalto_heittaa_matalaan",
    "kohtaus": 8,
    "kasis": "6:18",
    "tapahtuma": "6.18a",
    "kohta": "alku",
-   "teko": "kaikkein isoin isku tähän asti, ja aalto heittää hänet särkälle, pois puukon luota.",
+   "teko": "kaikkein isoin isku tähän asti, ja aalto heittää hänet matalaan rantaveteen, pois puukon luota.",
    "huomio": ""
   },
   {
@@ -2374,7 +2374,7 @@
    "kasis": "13:30",
    "tapahtuma": "13.30a",
    "kohta": "alku",
-   "teko": "Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo.",
+   "teko": "Ensimmäinen loppusointu. Aukko on vapaa, ja poikanen ui hänen ohitseen muiden luo. Sitten hän on taas syvän reunalla ja katsoo alas.",
    "huomio": "Sointu hiipii esiin ilman aluketta; täyteen se tulee vasta noin 812.9."
   },
   {
@@ -2383,7 +2383,7 @@
    "kasis": "13:36",
    "tapahtuma": "13.36a",
    "kohta": "alku",
-   "teko": "toinen sointu. Hän on syvän reunalla ja katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan.",
+   "teko": "toinen sointu: vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan.",
    "huomio": ""
   },
   {
