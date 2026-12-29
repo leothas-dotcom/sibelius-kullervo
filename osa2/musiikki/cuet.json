@@ -43,8 +43,17 @@
    "kasis": "0:17",
    "tapahtuma": "0.17a",
    "kohta": "alku",
-   "teko": "Joutsenperhe kuulee loiskeen: emo, isä ja harmaa poikanen. Ne luulevat saavansa leipää ja uivat luokse. Hän seisoo aivan paikallaan, ettei pelästyttäisi niitä.",
+   "teko": "Joutsenperhe kuulee loiskeen: emo, isä ja harmaa poikanen. Ne luulevat saavansa leipää ja uivat luokse.",
    "huomio": "Avaustahti neljännen kerran. Loiskeeseen vastaa jo matala vastaus 16,4 s (0.16a), jos joutsenten pään halutaan kääntyvän ensin."
+  },
+  {
+   "nimi": "joutsenet_kohti_poikaa",
+   "kohtaus": 1,
+   "kasis": "0:20",
+   "tapahtuma": "0.20a",
+   "kohta": "alku",
+   "teko": "sama pieni melodia uudestaan, ja ne tulevat suoraan häntä kohti. Hän seisoo aivan paikallaan, ettei pelästyttäisi niitä.",
+   "huomio": ""
   },
   {
    "nimi": "emo_kurottaa",
@@ -79,7 +88,7 @@
    "kasis": "0:28",
    "tapahtuma": "0.28a",
    "kohta": "alku",
-   "teko": "Kontrabassot tulevat mukaan. Hän laskee kätensä ja lähtee kahlaamaan perään, jonon viimeisenä, muutaman metrin päässä poikasesta.",
+   "teko": "Kontrabassot tulevat mukaan. Hän laskee kätensä ja lähtee kahlaamaan perään. Kamera on aivan hänen takanaan: puukko heiluu lonkalla isossa tupessa, ja messinkihela kiiltää. Hän on jonon viimeinen, muutaman metrin päässä poikasesta.",
    "huomio": "Kontrabassojen H1."
   },
   {
@@ -88,7 +97,7 @@
    "kasis": "0:36",
    "tapahtuma": "0.35a",
    "kohta": 0.5,
-   "teko": "Laulu hiljenee. Vesi alkaa olla hänelle liian syvää, ja hän pysähtyy. Joutsenet uivat eteenpäin.",
+   "teko": "Laulu hiljenee. Pohja loppuu askelen alta, ja hän humpsahtaa vyötäröä myöten veteen. Hän astuu heti takaisin matalaan ja jää siihen. Joutsenet uivat eteenpäin.",
    "huomio": "Hiljeneminen alkaa 35,5 s ja kuuluu selvästi 36,0 s alkaen, pohja 38,2 s."
   },
   {
@@ -97,7 +106,7 @@
    "kasis": "0:38",
    "tapahtuma": "0.38a",
    "kohta": "alku",
-   "teko": "alun hankaava sointu palaa, ja näemme veden alle: puukko on liukunut liian isosta tupesta ja painuu järven pohjaan hänen viereensä.",
+   "teko": "alun hankaava sointu palaa, ja näemme veden alle: vesi nosti puukon löysästä tupesta, ja nyt se vajoaa hitaasti rinnettä alas ja asettuu järven pohjaan vesikasvien viereen.",
    "huomio": ""
   },
   {
@@ -439,7 +448,7 @@
    "kasis": "2:22",
    "tapahtuma": "2.22b",
    "kohta": "alku",
-   "teko": "musiikki lähtee ylös, ja hän kääntyy ja juoksee. Hirvi seisoo polulla, joten hän juoksee toiseen suuntaan, kalliomäkeä ylös, missä on valoisaa. Neljä pyrähdystä, ja kolmen aikana näemme, mitä hänen takanaan on: ensin koivu heiluu vielä",
+   "teko": "musiikki lähtee ylös, ja hän kääntyy ja juoksee. Hirvi seisoo polulla, joten hän juoksee toiseen suuntaan, kalliomäkeä ylös, missä on valoisaa. Neljä pyrähdystä, joka kerralla valoisampaan, ja kolmen aikana näemme, mitä hänen takanaan on: ensin koivu heiluu vielä",
    "huomio": "Ensimmäinen juoksu ylös alkaa 142,4 ja toistuu heti noin 143,4: tässä pyrähdyksessä on kaksi lähtöä."
   },
   {
@@ -484,7 +493,7 @@
    "kasis": "2:35",
    "tapahtuma": "2.35a",
    "kohta": "alku",
-   "teko": "alhaalla rannassa on mökki. Nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki.",
+   "teko": "alhaalla lahden toisella puolella on mökki, ja lahden suulla näkyy vaalea hiekkasärkkä. Nuotiosta nousee savu, ja pihalla seisoo auto takaluukku auki.",
    "huomio": ""
   },
   {
@@ -574,8 +583,17 @@
    "kasis": "2:57",
    "tapahtuma": "2.57b",
    "kohta": "alku",
-   "teko": "Puhaltimet jäävät yksin. Tuppi läheltä: se on tyhjä. Nahkaan on poltettu isän nimi, KALERVO, ja suusta roikkuu vihreä vesikasvi.",
+   "teko": "Puhaltimet jäävät yksin. Tuppi läheltä: se on tyhjä. Nahkaan on poltettu isän nimi, KALERVO.",
    "huomio": "Käyrätorvien uusi sointi astuu esiin 177,4-177,5 kaiun läpi."
+  },
+  {
+   "nimi": "tuppi_heilahtaa",
+   "kohtaus": 6,
+   "kasis": "2:58",
+   "tapahtuma": "2.58a",
+   "kohta": "alku",
+   "teko": "ylin ääni huokaa, ja tuppi heilahtaa kylkeä vasten.",
+   "huomio": ""
   },
   {
    "nimi": "varjo_liukuu_rinteen_yli",
@@ -589,19 +607,46 @@
   {
    "nimi": "puukko_jarven_pohjassa",
    "kohtaus": 6,
-   "kasis": "3:05",
-   "tapahtuma": "3.05a",
+   "kasis": "3:03",
+   "tapahtuma": "3.03b",
    "kohta": "alku",
    "teko": "Alun kehtolaulu palaa kuiskauksena, ja näemme sen, mitä hän ei tiedä: järven pohjassa makaa puukko, samassa paikassa kuin alussa.",
    "huomio": ""
   },
   {
-   "nimi": "pystyyn_ja_ympari",
+   "nimi": "puukko_keinahtaa",
+   "kohtaus": 6,
+   "kasis": "3:05",
+   "tapahtuma": "3.05a",
+   "kohta": "alku",
+   "teko": "se keinahtaa kerran ja asettuu.",
+   "huomio": ""
+  },
+  {
+   "nimi": "katsoo_hitaasti_taakseen",
    "kohtaus": 6,
    "kasis": "3:08",
    "tapahtuma": "3.08a",
    "kohta": "alku",
-   "teko": "hän on ponnahtanut pystyyn ja kääntyy ympäri, ensin yhteen suuntaan ja sitten toiseen.",
+   "teko": "hän seisoo jo ja katsoo hitaasti taakseen, sinne, mistä juoksi.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kaantyy_toiseen_suuntaan",
+   "kohtaus": 6,
+   "kasis": "3:11",
+   "tapahtuma": "3.11a",
+   "kohta": "alku",
+   "teko": "hän kääntyy toiseen suuntaan.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kaksi_epavarmaa_askelta",
+   "kohtaus": 6,
+   "kasis": "3:14",
+   "tapahtuma": "3.14a",
+   "kohta": "alku",
+   "teko": "hän ottaa kaksi epävarmaa askelta ja pysähtyy.",
    "huomio": ""
   },
   {
@@ -638,6 +683,15 @@
    "tapahtuma": "3.23b",
    "kohta": "alku",
    "teko": "Jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä. Ensin aivan siitä, mihin hän kaatui.",
+   "huomio": ""
+  },
+  {
+   "nimi": "hartiat_painuvat",
+   "kohtaus": 6,
+   "kasis": "3:27",
+   "tapahtuma": "3.27a",
+   "kohta": "alku",
+   "teko": "melodia huokaa: siinä ei ole mitään, ja hänen hartiansa painuvat.",
    "huomio": ""
   },
   {
@@ -691,7 +745,7 @@
    "kasis": "3:47",
    "tapahtuma": "3.47a",
    "kohta": "alku",
-   "teko": "Hän istuu kivelle, pää painuksissa. Aurinko laskee, ja rannan kuusten varjo on jo kiven juuressa.",
+   "teko": "Hän istuu kivelle, pää painuksissa. Aurinko painuu rannan kuusten taakse, ja niiden varjo on jo kiven juuressa.",
    "huomio": "Basso laskee Fis:ltä E:lle 227,4."
   },
   {
@@ -709,7 +763,7 @@
    "kasis": "3:56",
    "tapahtuma": "3.56a",
    "kohta": "alku",
-   "teko": "duurisointu, ja aurinko osuu enää hänen kasvoihinsa. Sitten sekin sammuu.",
+   "teko": "duurisointu, ja aurinko osuu enää hänen kasvoihinsa. Sitten varjo nousee hänenkin ylitseen.",
    "huomio": ""
   },
   {
@@ -718,7 +772,7 @@
    "kasis": "3:59",
    "tapahtuma": "3.59b",
    "kohta": "alku",
-   "teko": "Taas yksi sointu yksin. Hän katsoo tyhjää tuppea ja näkee sen suussa vihreän vesikasvin.",
+   "teko": "Taas yksi sointu yksin. Hän kääntää tuppea esiin, ja sen toisella puolella, vyön välissä, on vihreä vesikasvi.",
    "huomio": ""
   },
   {
@@ -736,7 +790,7 @@
    "kasis": "4:06",
    "tapahtuma": "4.06a",
    "kohta": "alku",
-   "teko": "sointu uudestaan, heikommin. Hän nostaa katseensa, ja alhaalla järvi välkkyy viimeisessä valossa.",
+   "teko": "sointu uudestaan, heikommin. Hän nostaa katseensa, ja alhaalla järvi on yhä auringossa.",
    "huomio": ""
   },
   {
@@ -772,7 +826,7 @@
    "kasis": "4:14",
    "tapahtuma": "4.14a",
    "kohta": "alku",
-   "teko": "klarinetti alkaa tanssia, ja hänkin melkein tanssii. Jos hän ehtii ennen pimeää, kenenkään ei tarvitse tietää, että puukko oli hukassa.",
+   "teko": "klarinetti alkaa tanssia, ja hän hyppelee kevyesti niin kuin lapsi, jolta putosi kivi sydämeltä. Kohta puukko on taas vyöllä, eikä kenenkään tarvitse tietää.",
    "huomio": "Klarinetin ensimmäinen D5 alkaa 254,0."
   },
   {
@@ -808,7 +862,7 @@
    "kasis": "4:33",
    "tapahtuma": "4.33b",
    "kohta": "alku",
-   "teko": "sama melodia kajahtaa ylempää, ja kuva aukeaa: matala hiekkasärkkä vie suoraan ulos sinne, mihin hän alussa pysähtyi joutsenten perässä.",
+   "teko": "sama melodia kajahtaa ylempää, ja kuva aukeaa: hän on lahden toisella puolella, ja vastapäätä on alun ranta mäntyineen. Ympäri on pitkä matka, mutta hiekkasärkkä vie suoraan sinne, missä hän humpsahti veteen.",
    "huomio": ""
   },
   {
@@ -817,7 +871,7 @@
    "kasis": "4:36",
    "tapahtuma": "4.36a",
    "kohta": "alku",
-   "teko": "tanssi alkaa uudestaan, ja hän juoksee sitä kohti aivan veden rajassa.",
+   "teko": "tanssi alkaa uudestaan, ja hän juoksee sitä kohti aivan veden rajassa. Hän katsoo koko ajan veteen.",
    "huomio": "Klarinetin sävelmä palaa 276,3, ja basso liukuu samalla takaisin B:lle."
   },
   {
@@ -826,7 +880,7 @@
    "kasis": "4:39",
    "tapahtuma": "4.39a",
    "kohta": "alku",
-   "teko": "melodia värisee pitkään, ja vesi välkkyy hänen jaloissaan.",
+   "teko": "melodia värisee pitkään, ja välkkyvä pinta häikäisee. Pohjaa ei näy.",
    "huomio": ""
   },
   {
@@ -848,12 +902,21 @@
    "huomio": "Tasainen terävä syke alkaa 285,4, lyönti noin 0,19 s:n välein: pisarat voi ajoittaa siihen."
   },
   {
-   "nimi": "riemu_kuva_aukeaa",
+   "nimi": "kolme_harppausta",
+   "kohtaus": 7,
+   "kasis": "4:52",
+   "tapahtuma": "4.52a",
+   "kohta": "alku",
+   "teko": "kolme iskua ja kolme isoa harppausta syvemmän kohdan yli.",
+   "huomio": ""
+  },
+  {
+   "nimi": "pohjassa_valahtaa",
    "kohtaus": 7,
    "kasis": "4:54",
    "tapahtuma": "4.54a",
    "kohta": "alku",
-   "teko": "Uusi riemukas melodia ylhäältä alas. Kuva aukeaa: järvi on joka puolella, ja hän juoksee sen keskellä.",
+   "teko": "Uusi riemukas melodia ylhäältä alas. Järven pohjassa hänen edessään välähtää jokin auringossa, ja kuva aukeaa: järvi on joka puolella, ja hän juoksee sen keskellä.",
    "huomio": ""
   },
   {
@@ -862,7 +925,7 @@
    "kasis": "4:57",
    "tapahtuma": "4.57a",
    "kohta": "alku",
-   "teko": "hän näkee sen! Kirkkaan veden läpi, järven pohjassa, on puukko.",
+   "teko": "se on puukko!",
    "huomio": ""
   },
   {
@@ -898,16 +961,25 @@
    "kasis": "5:04",
    "tapahtuma": "5.04a",
    "kohta": "alku",
-   "teko": "basso palaa, ja varpaat löytävät hiekan. Vesi on hänellä leuassa.",
+   "teko": "basso palaa, ja varpaat löytävät rinteen. Vesi on hänellä leuassa.",
+   "huomio": ""
+  },
+  {
+   "nimi": "pohja_nakyy_selvasti",
+   "kohtaus": 7,
+   "kasis": "5:12",
+   "tapahtuma": "5.12a",
+   "kohta": "alku",
+   "teko": "väreily tyyntyy, ja pohja näkyy selvästi.",
    "huomio": ""
   },
   {
    "nimi": "ei_ylla_puukkoon",
    "kohtaus": 7,
-   "kasis": "5:12",
-   "tapahtuma": "5.12a",
+   "kasis": "5:13",
+   "tapahtuma": "5.13a",
    "kohta": "alku",
-   "teko": "hän seisoo varpaillaan ja katsoo alas. Puukko on syvemmällä kuin hän yltää.",
+   "teko": "hän kurottaa jalallaan alas eikä yllä. Pitää sukeltaa.",
    "huomio": ""
   },
   {
@@ -920,12 +992,12 @@
    "huomio": ""
   },
   {
-   "nimi": "aurinko_kasvoissa_viimeisen_kerran",
+   "nimi": "vetaa_henkea",
    "kohtaus": 7,
    "kasis": "5:18",
    "tapahtuma": "5.18a",
    "kohta": "alku",
-   "teko": "tuttu melodia palaa vielä kerran, ja aurinko osuu hänen kasvoihinsa.",
+   "teko": "tuttu melodia palaa vielä kerran, aurinko osuu häneen, ja hän vetää henkeä sukeltaakseen.",
    "huomio": ""
   },
   {
@@ -934,7 +1006,7 @@
    "kasis": "5:21",
    "tapahtuma": "5.21a",
    "kohta": "alku",
-   "teko": "pilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy.",
+   "teko": "juuri silloin pilvi peittää auringon. Vesi muuttuu mustaksi, eikä puukkoa enää näy.",
    "huomio": "Basso putoaa Cis2:lle 321,2–321,3 liukuen, ei iskuna: valo saa hävitä vähitellen."
   },
   {
@@ -979,7 +1051,7 @@
    "kasis": "5:34",
    "tapahtuma": "5.34a",
    "kohta": "alku",
-   "teko": "Ukkonen jyrähtää, ja hän sukeltaa.",
+   "teko": "Ukkonen jyrähtää, ja hän painuu silti pinnan alle.",
    "huomio": "Matala jyrinä herää 334,7, varsinainen isku on 334,9. Kova isku viiden lyönnin kanssa tulee 336,0 (5.36a)."
   },
   {
@@ -997,7 +1069,7 @@
    "kasis": "5:38",
    "tapahtuma": "5.38a",
    "kohta": "alku",
-   "teko": "kaksi iskua: hän potkii itseään kohti pohjaa, ja vesi roiskuu hänen jaloistaan.",
+   "teko": "kaksi iskua, ja vesi räiskyy hänen potkuistaan.",
    "huomio": ""
   },
   {
@@ -1109,12 +1181,12 @@
    "huomio": ""
   },
   {
-   "nimi": "aalto_kaataa",
+   "nimi": "aalto_heittaa_sarkalle",
    "kohtaus": 8,
    "kasis": "6:18",
    "tapahtuma": "6.18a",
    "kohta": "alku",
-   "teko": "kaikkein isoin isku tähän asti, ja aalto kaataa hänet.",
+   "teko": "kaikkein isoin isku tähän asti, ja aalto heittää hänet särkälle, pois puukon luota.",
    "huomio": ""
   },
   {
@@ -1123,7 +1195,7 @@
    "kasis": "6:24",
    "tapahtuma": "6.24a",
    "kohta": "alku",
-   "teko": "Vasket huokaavat, ja hän nousee jaloilleen särkällä.",
+   "teko": "Vasket huokaavat. Hän on kammennut itsensä pystyyn, vesi valuu hänestä, ja hartiat painuvat.",
    "huomio": ""
   },
   {
@@ -1190,13 +1262,13 @@
    "huomio": "Isku 403,2, vajaat 2 dB edellistä hiljaisempi. Viisi lyöntiä vasta 404,2."
   },
   {
-   "nimi": "viimeinen_isku_katkeaa",
+   "nimi": "vaahto_tayttaa_kuvan",
    "kohtaus": 8,
    "kasis": "6:46",
    "tapahtuma": "6.46a",
    "kohta": "alku",
-   "teko": "viimeinen isku, ja kaikki katkeaa.",
-   "huomio": "Isku 406,0. Orkesteri päästää irti noin 406,5 (6.46b), ja kaiku on poissa noin 407,5. Viisi lyöntiä jää tällä kertaa tulematta."
+   "teko": "viimeinen isku: aalto lyö rantaan, ja valkoinen vaahto täyttää koko kuvan.",
+   "huomio": ""
   },
   {
    "nimi": "rannassa_lapimarkana",
@@ -1204,7 +1276,7 @@
    "kasis": "6:47",
    "tapahtuma": "6.47a",
    "kohta": "alku",
-   "teko": "Yksi korkea ääni jää soimaan. Vesi valuu pois. Aalto heitti hänet rantaan. Hän seisoo vesirajassa selkä meihin päin, läpimärkänä, eikä liiku.",
+   "teko": "Yksi korkea ääni jää soimaan. Vaahto vetäytyy, ja poika seisoo vesirajassa selkä meihin päin, läpimärkänä, eikä liiku.",
    "huomio": ""
   },
   {
@@ -1222,34 +1294,34 @@
    "kasis": "7:03",
    "tapahtuma": "7.03a",
    "kohta": "alku",
-   "teko": "Hiljainen duurisointu. Aurinko on laskenut, ja järvi on tyyntynyt. Hän istuu rannalla märissä vaatteissaan ja tärisee kylmästä. Puukko on yhä järvessä, eikä hän jaksa enää.",
+   "teko": "Hiljainen duurisointu. Aurinko on laskenut, ja järvi on tyyntynyt. Hän istuu rantakallion suojassa märissä vaatteissaan ja tärisee kylmästä. Puukko on yhä järvessä.",
    "huomio": ""
   },
   {
-   "nimi": "kaantyy_mokin_ikkuna",
+   "nimi": "sapsahtaa_ja_kaantyy",
    "kohtaus": 8,
    "kasis": "7:08",
    "tapahtuma": "7.08a",
    "kohta": "alku",
-   "teko": "sointu paisuu yhtäkkiä, ja hän kääntyy: rannan takana palaa mökin ikkuna.",
+   "teko": "sointu paisuu yhtäkkiä, ja hän säpsähtää ja kääntyy. Mökki on rannan takana pimeänä.",
    "huomio": ""
   },
   {
-   "nimi": "joku_jolta_pyytaa_apua",
+   "nimi": "ikkunaan_syttyy_valo",
    "kohtaus": 8,
    "kasis": "7:13",
-   "tapahtuma": "7.13b",
+   "tapahtuma": "7.13a",
    "kohta": "alku",
-   "teko": "duuri palaa, ja hän nousee. Siellä on joku, jolta voisi pyytää apua.",
+   "teko": "aivan hiljaista, sitten duuri palaa, ja mökin ikkunaan syttyy valo. Siellä on joku, jolta voisi pyytää apua! Hän nousee.",
    "huomio": ""
   },
   {
-   "nimi": "epailee",
+   "nimi": "valo_tyhjaan_tuppeen",
    "kohtaus": 8,
    "kasis": "7:16",
    "tapahtuma": "7.16b",
    "kohta": "alku",
-   "teko": "sointu happanee, ja hän jää seisomaan. Silloin pitäisi kertoa.",
+   "teko": "sointu happanee. Ikkunan valo osuu tyhjään tuppeen, ja hän pysähtyy. Silloin pitäisi kertoa.",
    "huomio": ""
   },
   {
@@ -1429,7 +1501,7 @@
    "kasis": "8:33",
    "tapahtuma": "8.33a",
    "kohta": "alku",
-   "teko": "Hän on melkein tiellä. Auto kääntyy mutkassa.",
+   "teko": "Hän on melkein tiellä, ja auto tulee häntä kohti samassa kuvassa. Vielä muutama askel.",
    "huomio": "Tämä on hengenveto ennen iskua: sointi vajoaa, ei kasva. Valon pyyhkäisyllä on 0,95 s aikaa ennen iskua 514,5."
   },
   {
@@ -1460,12 +1532,12 @@
    "huomio": "Lyönnit äänestä 518,27 / 518,43 / 518,58 / 518,74 / 518,89. Viisikkotiedosto (518,432) on noin 0,16 s myöhässä. Näitä edeltää kohtauksen kovin isku 517,29 (8.37a), jolla käsiksessä ei ole tekoa."
   },
   {
-   "nimi": "kasvot_valossa",
+   "nimi": "auto_ajaa_selan_takaa",
    "kohtaus": 9,
    "kasis": "8:40",
    "tapahtuma": "8.40a",
    "kohta": "alku",
-   "teko": "vaskien isku: hänen kasvonsa valossa. Joku on etsinyt häntä.",
+   "teko": "vaskien isku: hän seisoo ja katsoo lautaa, ja auto ajaa hänen selkänsä takaa ohi.",
    "huomio": ""
   },
   {
@@ -1474,7 +1546,7 @@
    "kasis": "8:41",
    "tapahtuma": "8.41a",
    "kohta": "alku",
-   "teko": "Sama kuva ylhäältä kolmannen kerran. Ensin heinässä oli vain hänen omat jälkensä. Nyt siinä on toiset, ja tasaiset iskut kulkevat niitä pitkin: mökin pihasta laudalle, männyn ympäri ja takaisin pihaan. Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi hirveä karkuun. Jos hän ei olisi pysähtynyt katsomaan, hän olisi ehtinyt auton luo.",
+   "teko": "Sama kuva ylhäältä kolmannen kerran. Ensin heinässä oli vain hänen omat jälkensä. Nyt siinä on toiset, ja tasaiset iskut kulkevat niitä pitkin: mökin pihasta laudalle, männyn ympäri ja takaisin pihaan. Joku tuli leikkimään ja etsi häntä sillä aikaa, kun hän juoksi hirveä karkuun.",
    "huomio": "Sointu tummuu h-molliksi 521,04. Vaskien sointu itse alkaa sekuntia aiemmin, 520,08."
   },
   {
@@ -1510,7 +1582,7 @@
    "kasis": "8:55",
    "tapahtuma": "8.55a",
    "kohta": "alku",
-   "teko": "klarinetti nousee korkeimmalle, ja hän on jo polun suulla.",
+   "teko": "klarinetti nousee korkeimmalle, ja polun suulla hän ottaa jo muutaman juoksuaskeleen.",
    "huomio": ""
   },
   {
@@ -1525,19 +1597,10 @@
   {
    "nimi": "kodin_ikkuna_sammuu",
    "kohtaus": 10,
-   "kasis": "9:00",
-   "tapahtuma": "9.00a",
-   "kohta": "alku",
-   "teko": "ikkuna sammuu. Kukaan ei lähtenyt etsimään häntä.",
-   "huomio": ""
-  },
-  {
-   "nimi": "kaantyy_jaljille",
-   "kohtaus": 10,
    "kasis": "9:01",
    "tapahtuma": "9.01a",
    "kohta": "alku",
-   "teko": "hän kääntyy ja lähtee toisia jälkiä pitkin mökille päin.",
+   "teko": "yksi ääni jää yksin, ja ikkuna sammuu. Kukaan ei lähtenyt etsimään häntä. Hän värisee kylmästä, ja mökin rannasta nousee yhä ohut savu.",
    "huomio": ""
   },
   {
@@ -1546,7 +1609,7 @@
    "kasis": "9:02",
    "tapahtuma": "9.02a",
    "kohta": "alku",
-   "teko": "Basso siirtyy. Mökin piha on tyhjä: mustat ikkunat, ovi lukossa ja maassa auton renkaanjäljet.",
+   "teko": "Basso siirtyy, ja sointi vaalenee. Hän tulee pimeästä metsästä mökin avoimelle pihalle. Se on tyhjä: ovi lukossa, maassa auton renkaanjäljet ja ikkunoissa pelkkä yötaivas.",
    "huomio": ""
   },
   {
@@ -1573,7 +1636,7 @@
    "kasis": "9:14",
    "tapahtuma": "9.14a",
    "kohta": "alku",
-   "teko": "klarinetti alkaa ylempää, ja hän lähtee sitä kohti, koska hän palelee.",
+   "teko": "klarinetti alkaa ylempää, ja hän lähtee sitä kohti.",
    "huomio": ""
   },
   {
@@ -1622,21 +1685,39 @@
    "huomio": ""
   },
   {
-   "nimi": "liekki_nayttaa_pohjan",
+   "nimi": "liekki_nousee",
+   "kohtaus": 10,
+   "kasis": "9:42",
+   "tapahtuma": "9.42a",
+   "kohta": "alku",
+   "teko": "Torven ääni paisuu, ja tuulenhenki nostaa hiilloksesta liekin sen mukana.",
+   "huomio": ""
+  },
+  {
+   "nimi": "valo_rantaveteen",
    "kohtaus": 10,
    "kasis": "9:44",
    "tapahtuma": "9.44a",
    "kohta": "alku",
-   "teko": "Torvi kutsuu, ja tuulenhenki nostaa hiilloksesta pienen liekin. Rantavesi valaistuu, ja pohja tulee näkyviin.",
+   "teko": "kutsu putoaa, liekki lepattaa, ja valo osuu rantaveteen.",
    "huomio": ""
   },
   {
-   "nimi": "nostaa_paansa",
+   "nimi": "liekki_leimahtaa",
    "kohtaus": 10,
    "kasis": "9:46",
    "tapahtuma": "9.46a",
    "kohta": "alku",
-   "teko": "sama kutsu vieraassa sävellajissa, ja hän nostaa päänsä.",
+   "teko": "sama kutsu vieraassa sävellajissa. Liekki leimahtaa uudestaan, ja hän nostaa päänsä.",
+   "huomio": ""
+  },
+  {
+   "nimi": "pohja_nakyy",
+   "kohtaus": 10,
+   "kasis": "9:47",
+   "tapahtuma": "9.47a",
+   "kohta": "alku",
+   "teko": "pohja tulee näkyviin!",
    "huomio": ""
   },
   {
@@ -1654,7 +1735,7 @@
    "kasis": "9:49",
    "tapahtuma": "9.49b",
    "kohta": "alku",
-   "teko": "yksi korkea ääni seisoo paikallaan, ja hän tuijottaa vettä liikkumatta. Valossa pohja näkyy!",
+   "teko": "yksi korkea ääni seisoo paikallaan, ja hän tuijottaa vettä liikkumatta.",
    "huomio": ""
   },
   {
@@ -1663,7 +1744,7 @@
    "kasis": "9:53",
    "tapahtuma": "9.53a",
    "kohta": "alku",
-   "teko": "hän katsoo särkälle päin, sinne, missä puukko on.",
+   "teko": "hän katsoo sinne, missä puukko on.",
    "huomio": ""
   },
   {
@@ -1685,12 +1766,21 @@
    "huomio": ""
   },
   {
+   "nimi": "valo_kuivaan_ruokoon",
+   "kohtaus": 10,
+   "kasis": "10:03",
+   "tapahtuma": "10.03a",
+   "kohta": "alku",
+   "teko": "se on kirkkaimmillaan, ja valo osuu kuivaan ruokoon aivan hänen jalkojensa edessä.",
+   "huomio": ""
+  },
+  {
    "nimi": "viimeiset_punaiset_pisteet",
    "kohtaus": 10,
    "kasis": "10:06",
    "tapahtuma": "10.06a",
    "kohta": "alku",
-   "teko": "viulut jäävät yksin, ja jäljellä on enää muutama punainen piste. Kuivaa ruokoa on aivan hänen jalkojensa edessä.",
+   "teko": "viulut jäävät yksin, ja jäljellä on enää muutama punainen piste.",
    "huomio": "606,28: puupuhaltimet ovat poissa ja viulut jäävät yksin."
   },
   {
@@ -1721,12 +1811,21 @@
    "huomio": "Täysi sointi putoaa sekunnissa pelkkään Fis-pohjaan. Tummeneminen kestää 633.0-634.1, ei tapahdu yhdellä iskulla."
   },
   {
+   "nimi": "tyontaa_isompaa_kasaa",
+   "kohtaus": 11,
+   "kasis": "10:34",
+   "tapahtuma": "10.34a",
+   "kohta": "alku",
+   "teko": "hän kääntyy ruokovalliin päin ja työntää jalallaan kokoon isompaa kasaa.",
+   "huomio": ""
+  },
+  {
    "nimi": "potku_2_isompi_kasa",
    "kohtaus": 11,
    "kasis": "10:39",
    "tapahtuma": "10.39a",
    "kohta": "alku",
-   "teko": "isompi kasa. Nyt pohja näkyy jo pitkälle, mutta ei vielä puukolle asti.",
+   "teko": "se menee tuleen. Nyt pohja näkyy jo pitkälle, mutta ei vielä puukolle asti.",
    "huomio": "Mitattu aluke 639.77. Toistosävel G täytenä: selvästi kovempi kuin hiljainen vastaus 634.16."
   },
   {
@@ -1780,16 +1879,16 @@
    "kasis": "11:02",
    "tapahtuma": "11.02a",
    "kohta": "alku",
-   "teko": "basso vaihtuu, ja hän pysähtyy. Tuli on paljon isompi kuin hän. Koko lahti on oranssi, ja valo yltää särkän yli.",
+   "teko": "basso vaihtuu, ja hän pysähtyy. Tuli on paljon isompi kuin hän, ja koko lahti on oranssi. Kaukana metsän takana kaksi pientä valoa pysähtyy. Hän kääntää päänsä: valo yltää nyt puukolle asti.",
    "huomio": "Basso siirtyy Fis:ltä H:lle, ja koko orkesteri on perillä. Se on siirtymä täyden soinnin sisällä, ei erillinen isku."
   },
   {
-   "nimi": "sarkan_reunalla",
+   "nimi": "syvan_reunalla",
    "kohtaus": 11,
    "kasis": "11:05",
    "tapahtuma": "11.05a",
    "kohta": "alku",
-   "teko": "Nyt hän on jo särkän reunalla ja katsoo alas. Vesi on tyyntynyt ja kirkastunut.",
+   "teko": "Hän on juossut syvän reunalle, samaan paikkaan, missä hän alussa humpsahti veteen. Vesi on tyyntynyt ja kirkastunut.",
    "huomio": ""
   },
   {
@@ -1798,17 +1897,26 @@
    "kasis": "11:07",
    "tapahtuma": "11.06a",
    "kohta": "alku",
-   "teko": "koko osan kirkkain huuto, ja järven pohjassa välähtää. Puukko on yhä siinä, mihin se illalla putosi!",
+   "teko": "koko osan kirkkain huuto, ja järven pohjassa välähtää messinkihela. Puukko on yhä siinä!",
+   "huomio": ""
+  },
+  {
+   "nimi": "kipinaryoppy",
+   "kohtaus": 11,
+   "kasis": "11:08",
+   "tapahtuma": "11.08a",
+   "kohta": "alku",
+   "teko": "Kaksi juoksua syöksyy orkesterissa vastakkain: valo putoaa veden läpi puukkoon, ja hänen selkänsä takana iso kipinäryöppy lentää ylös.",
    "huomio": ""
   },
   {
    "nimi": "liekki_lahtee_vallia_pitkin",
    "kohtaus": 11,
-   "kasis": "11:08",
-   "tapahtuma": "11.08a",
+   "kasis": "11:09",
+   "tapahtuma": "11.09b",
    "kohta": "alku",
-   "teko": "Hänen selkänsä takana pieni liekki lähtee kulkemaan vallia pitkin ja katoaa korsien taakse, ruovikkoa kohti. Me näemme sen, hän ei.",
-   "huomio": "Syöksy alkaa 668.05 ja kestää alle sekunnin; huippu 668.21. Liekin lähtö juoksun alkuun."
+   "teko": "yksi kipinä sytyttää ruokovallin, ja pieni liekki lähtee ruovikkoa kohti. Me näemme sen, hän ei.",
+   "huomio": ""
   },
   {
    "nimi": "kasa_romahtaa",
@@ -1978,7 +2086,7 @@
    "kasis": "11:52",
    "tapahtuma": "11.52b",
    "kohta": "alku",
-   "teko": "Toinen isku, ja kaikki on valkoista: auton valot osuvat suoraan häneen. Iso tuli on näkynyt kauas, ja joku kääntyi takaisin auttamaan. Juuri sitä hän illalla pyysi.",
+   "teko": "Toinen isku. Savu hänen edessään muuttuu kerralla valkoiseksi: sen takana ovat auton valot. Kaukana metsän takana tuli nähtiin, ja joku tuli takaisin auttamaan. Juuri sitä hän illalla pyysi. Hänen kätensä nousee valoa kohti, ja se on musta noesta.",
    "huomio": "Isku tarkasti 712.68: valot siihen. Käsi saa nousta pitkän soinnun ja viiden lyönnin aikana (714.26-715.1, 11.54a) ja pudota kaiun mukana 715.3 alkaen (11.55a)."
   },
   {
@@ -1987,25 +2095,25 @@
    "kasis": "11:54",
    "tapahtuma": "11.54a",
    "kohta": "alku",
-   "teko": "taas viisi lyöntiä: auto kääntyy, ja valo kulkee palaneiden korsien yli niin kuin se kulki lautaa pitkin. Viisi mustaa kortta, yksi joka lyönnillä.",
+   "teko": "taas viisi lyöntiä, ja valossa seisoo viisi mustaa kortta.",
    "huomio": ""
   },
   {
-   "nimi": "kasi_nousee_kaiussa",
+   "nimi": "kasi_vajoaa",
    "kohtaus": 12,
    "kasis": "11:55",
    "tapahtuma": "11.55a",
    "kohta": "alku",
-   "teko": "kaiussa hänen kätensä alkaa nousta. Se on musta noesta.",
+   "teko": "kaiku kuolee, valo pyyhkäisee pois, ja käsi vajoaa sen mukana.",
    "huomio": ""
   },
   {
-   "nimi": "kasi_putoaa",
+   "nimi": "hiljaisuus_2",
    "kohtaus": 12,
    "kasis": "11:56",
    "tapahtuma": "11.56a",
    "kohta": "alku",
-   "teko": "hiljaisuudessa se putoaa.",
+   "teko": "aivan hiljaista.",
    "huomio": ""
   },
   {
@@ -2014,7 +2122,7 @@
    "kasis": "11:58",
    "tapahtuma": "11.58a",
    "kohta": "alku",
-   "teko": "sama sointu ja sama kuva kuin silloin, kun linnut tulivat savusta. Nyt hän kahlaa savuun yksin, ja hänen peräänsä jää tyhjää vettä.",
+   "teko": "sama sointu ja sama kuva kuin silloin, kun linnut tulivat savusta. Nyt hän väistää valoa ja kahlaa savuun yksin, ja hänen peräänsä jää tyhjää vettä.",
    "huomio": "Hiljainen sointu palaa 718.36 ja hiipuu 722.1 alkaen. Sitä ennen 1,4 s hiljaisuutta."
   },
   {
@@ -2077,7 +2185,7 @@
    "kasis": "12:32",
    "tapahtuma": "12.32a",
    "kohta": "alku",
-   "teko": "hän kallistuu sitä kohti. Tarvittaisiin yksi askel. Silloin pitäisi kertoa kaikki: puukko, tuli ja poikanen.",
+   "teko": "hän kallistuu sitä kohti. Tarvittaisiin yksi askel. Valo osuu tyhjään tuppeen ja nokiseen käteen. Silloin pitäisi kertoa kaikki: puukko, tuli ja poikanen.",
    "huomio": ""
   },
   {
@@ -2162,22 +2270,22 @@
    "huomio": ""
   },
   {
-   "nimi": "poikanen_esiin",
+   "nimi": "jotain_harmaata",
    "kohtaus": 14,
    "kasis": "13:13",
    "tapahtuma": "13.13a",
    "kohta": "alku",
-   "teko": "korsien välistä tulee harmaa poikanen. Se on elossa.",
+   "teko": "mustien korsien välissä liikkuu jotain harmaata.",
    "huomio": ""
   },
   {
-   "nimi": "poikanen_ui_eteen",
+   "nimi": "poikanen_eteen",
    "kohtaus": 14,
    "kasis": "13:20",
    "tapahtuma": "13.20a",
    "kohta": "alku",
-   "teko": "Se haluaa muiden luo, ja hän seisoo ainoassa aukossa. Se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan.",
-   "huomio": "Säe nousee Cis4 800.2, E4 801.3, G4 801.9 ja huokaa Fis4:lle 802.5. Poikasen pysähdys sopii tuohon huokaukseen."
+   "teko": "Poikanen tulee esiin. Se on elossa! Se haluaa muiden luo, mutta hän seisoo ainoassa aukossa, ja se pysähtyy aivan hänen eteensä, lähemmäs kuin kertaakaan.",
+   "huomio": ""
   },
   {
    "nimi": "musiikki_paisuu",
@@ -2195,6 +2303,15 @@
    "tapahtuma": "13.24a",
    "kohta": "alku",
    "teko": "hänen kätensä alkaa nousta niin kuin alussa.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kasi_lahella_lintua",
+   "kohtaus": 14,
+   "kasis": "13:25",
+   "tapahtuma": "13.25a",
+   "kohta": "alku",
+   "teko": "melodia huokaa pitkään, ja käsi on aivan lähellä lintua. Kumpikaan ei liiku.",
    "huomio": ""
   },
   {
@@ -2230,7 +2347,7 @@
    "kasis": "13:36",
    "tapahtuma": "13.36a",
    "kohta": "alku",
-   "teko": "toinen sointu. Hän on särkän reunalla ja katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan.",
+   "teko": "toinen sointu. Hän on syvän reunalla ja katsoo alas. Vesi on tyyni ja kirkas, ja puukko on siinä, missä se on ollut koko ajan.",
    "huomio": ""
   },
   {
@@ -2239,7 +2356,7 @@
    "kasis": "13:42",
    "tapahtuma": "13.42a",
    "kohta": "alku",
-   "teko": "kolmas sointu. Hän painuu veteen yhden kerran, aivan hiljaa. Näkyvissä on vain renkaita.",
+   "teko": "kolmas sointu nousee jyrkästi, ja hän painuu sen mukana kokonaan veden alle, ilman roisketta. Näkyvissä on vain renkaita.",
    "huomio": ""
   },
   {
@@ -2248,7 +2365,7 @@
    "kasis": "13:46",
    "tapahtuma": "13.46a",
    "kohta": "alku",
-   "teko": "Neljäs sointu, ja hän nousee hitaasti pystyyn, selkä meihin päin. Noki on lähtenyt vedessä, ja vyöllä on isän puukko.",
+   "teko": "Neljäs sointu kasvaa hitaasti, ja hän nousee matalammassa pystyyn, selkä meihin päin. Noki on lähtenyt vedessä. Soinnun huipulla vyö nousee pinnan yli, ja siinä on isän puukko.",
    "huomio": ""
   },
   {
@@ -2257,7 +2374,7 @@
    "kasis": "13:50",
    "tapahtuma": "13.50a",
    "kohta": "alku",
-   "teko": "Viimeinen sointu syttyy alhaalta ylös: aurinko nousee, ja valo leviää järven yli kolmeen lintuun.",
+   "teko": "Viimeinen sointu syttyy alhaalta ylös, ja kalpea aamuvalo nousee veden rajasta kolmeen lintuun asti. Edessä ovat palaneet mustat korret. Hän on samassa kuvassa varjossa, eikä valo yllä häneen.",
    "huomio": "Alhaalta ylös pitää paikkansa: H1, H2 ja Fis3 kuuluvat ensin (830.2–830.8), H4 on kirkkaimmillaan vasta 831.6–831.9."
   },
   {
@@ -2266,7 +2383,7 @@
    "kasis": "13:53",
    "tapahtuma": "13.53a",
    "kohta": "alku",
-   "teko": "sointu sammuu. Varjoisalla polulla, postilaatikon ohi, hän kävelee kotiin. Kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa koskaan tietää.",
+   "teko": "sointu sammuu. Postilaatikon ohi, varjoisaa polkua, hän kävelee kotiin valkoisessa paidassa, puukko vyöllä. Kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa koskaan tietää.",
    "huomio": ""
   }
  ]
