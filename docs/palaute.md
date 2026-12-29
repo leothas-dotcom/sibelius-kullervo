@@ -49,7 +49,7 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
 
 ## Katselun 11 asiat (29.12. klo 0.4x–1.5x, 4K-pätkät: "Tämä on kuitenkin tunteellisesti tärkein kohta saada oikein")
-**Kaikki alla oleva ja katselujen 9 ja 10 korjaukset ovat versiossa 6** (`runs/elokuva_v6/Kullervo_4K.mp4`, lähetetty 29.12. klo 14.3x): Niko katsoo, ja hänen sanansa siitä ovat katselu 12.
+**Kaikki alla oleva ja katselujen 9 ja 10 korjaukset ovat versiossa 6** (`runs/elokuva_v6/Kullervo_4K.mp4`, lähetetty 29.12. klo 14.1x): Niko katsoo, ja hänen sanansa siitä ovat katselu 12.
 
 | # | Aika | Kohta | Asia | Tila |
 |---|---|---|---|---|
