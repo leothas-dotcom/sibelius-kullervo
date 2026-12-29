@@ -85,6 +85,8 @@ Jokainen asia tehdään kerran ja käytetään joka kohtauksessa. Se saa vaihdel
 | Untamon talo | tekemättä | näkyy vain ikkunana polun päässä 8:48–9:01 |
 | Särkkä, syvä reuna, ruovikko, tuli, savu | tekemättä | kokeillaan ennen kohtauksia 7 ja 10 |
 
+**Itse mallinnetut:** puukko ja tuppi, ahvenvidat, joutsenet, hongat, pilvet ja paidan laskokset. Nikon sääntö 29.12. (I osan villapaidasta): valmis malli ennen omaa koodia, eikä sitä paikata koodilla; vaatteen laskokset vain kangaslaskennasta. Hyväksyttyihin ei kosketa pyytämättä, mutta uuteen asiaan haetaan ensin valmis. Levyllä ei ole valmista puukkoa eikä vesikasvia, ja lataamiseen kysytään lupa.
+
 ## 7. Nikon huomiot
 **Katselu 29.12. ilta, karkeat koekuvat koko osasta: hylätty.** Maisema ja Kullervo olivat eri näköiset kuin yhdessä tehdyissä kuvissa. Kohtaukseen 1 piti lisätä vain puukko. Hyväksytty näkö on videossa `runs/osa2_kohtaus2/kohtaukset_1_ja_2.mp4` ja valokokeessa `runs/osa2_valo/vedos_2.jpg`; jokainen uusi kuva verrataan niihin.
 
