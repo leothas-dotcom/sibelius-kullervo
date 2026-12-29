@@ -649,6 +649,9 @@ class Pikamittari:
             for m in q.modifiers:
                 if m.type == "CLOTH":
                     m.show_viewport = False                                              # kangas laskettaisiin alusta asti: asento ratkaisee, ei laskos
+        for m in h.ob.modifiers:
+            if m.name.startswith("Kaista"):
+                m.show_viewport = False                                                  # ranteen jatke hihassa vaihtaa kärkien järjestystä ruudusta toiseen: osien nimet menisivät sekaisin
         laj = {q.name.split("_", 1)[1]: q for q in [h.ob, *h.vaatteet]}
         laj = {a: q for a, q in laj.items() if a in ("keho", "neule", "huppari", "housut", "kengat")}
         for q in laj.values():
