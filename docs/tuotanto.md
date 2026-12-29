@@ -3209,3 +3209,4 @@ Tarkistus 27.12.: koko levytys mitattu tiedostosta ja katsottu läpi sointikuvin
 > (29.12. ilta) Niko antoi valintaikkunassa luvan: "Ota koekuvat nyt", yksi kuva kerrallaan I osan rinnalla; koko kohtausta ei ajeta.
 > (29.12. ilta, käsiksestä) "Korjataan käsistä sillä tavalla, että siellä ei ole enää tällaisia epäloogisuuksia. Tulen sytyttäminen ei millään tavalla auta puukon löytämiseen, eikä tikkuja tarvitse näyttää uudelleen. Mitä hän sitten tekee koko leffan ajan?"
 > (29.12. klo 22.5x, uudesta tarinasta) "Tarina kelpaa. Kohtaukset tehdään tämän mukaan yksi kerrallaan. Kuvia ei vielä ajeta"
+> (29.12. klo 23, isän kuvasta) "Ei kai nyt kukaan jätä ruoan viereen kuvaa isästä. Sitä voidaan vaikka näyttää sieltä kodin sisään seinältä jotenkin nopeasti."

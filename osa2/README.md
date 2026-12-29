@@ -2,7 +2,7 @@
 
 **Tila 29.12.2026 ilta.** Rakennetaan **yksi kohtaus kerrallaan** maalattuna, niin kuin I osa tehtiin (Niko). Työn alla on **kohtaus 1**. Isän puukko on nyt 3D-mallissa ja heiluu vyöllä, ja käsiksen kolme puuttunutta hetkeä ovat koodissa ja maalattuina koekuvina: 0:28 puukko läheltä takaa, 0:36 humpsahdus, 0:38 puukko järven pohjaan. Koekuvat Nikolle: `runs/osa2_kohtaus1/koekuvat_puukko/`. Kohtausta ei ole ajettu videoksi. Tyyli, maisema, valo ja Kullervo ovat hyväksytyt eikä niihin kosketa.
 
-**Tarina on kirjoitettu uusiksi 29.12. ilta** Nikon pyynnöstä ("Mitä hän sitten tekee koko leffan ajan?"). Tuli, tikkujen toinen kerta, naapurin mökki, auto ja Untamon varjo ovat poissa. Päivällä poika leikkii, illalla etsii puukkoa, yöllä häntä etsitään, aamulla hän saa puukon. Käsis, 266 hetkeä, kartta, liikkeet ja kuvaluettelo (kohtaukset 6–8) ovat samaa tarinaa. **Niko hyväksyi sen samana iltana** ("Tarina kelpaa"), joten sitä ei muuteta omin päin.
+**Tarina on kirjoitettu uusiksi 29.12. ilta** Nikon pyynnöstä ("Mitä hän sitten tekee koko leffan ajan?"). Tuli, tikkujen toinen kerta, naapurin mökki, auto ja Untamon varjo ovat poissa. Päivällä poika leikkii, illalla etsii puukkoa, yöllä häntä etsitään, aamulla hän saa puukon. Käsis, 267 hetkeä, kartta, liikkeet ja kuvaluettelo (kohtaukset 6–8) ovat samaa tarinaa. **Niko hyväksyi sen samana iltana** ("Tarina kelpaa"), joten sitä ei muuteta omin päin.
 
 **Seuraavaksi:**
 1. Nikon sanat koekuvista `KUVA.md` lukuun 7. Korjataan vain se, mistä hän huomauttaa.
@@ -60,7 +60,7 @@ Muuta ei tarvitse lukea ennen työtä.
 |---|---|
 | `musiikki/kuunteluopas.md` | mitä soi, luettavassa muodossa. Koneen tekemä, ei muokata käsin |
 | `musiikki/tapahtumat.json` | 660 kuultua tapahtumaa ja niiden mitatut hetket. **Alkuperäinen kuuntelu, jota ei voi tehdä uudestaan koodilla** |
-| `musiikki/cuet.json` | käsiksen 266 hetkeä: nimi ja tapahtuma, josta aika tulee |
+| `musiikki/cuet.json` | käsiksen 267 hetkeä: nimi ja tapahtuma, josta aika tulee |
 | `musiikki/cuet.py` | antaa ajan nimellä ja tarkistaa kaiken: käsis, cuet, leikkaukset, tiedostoluettelo |
 | `musiikki/levy.py` | mikä levytys soi (`annotations/levytys_osa2.txt`); ohje uudelle levytykselle |
 | `musiikki/rinnan.py` | käsis ja musiikki rinnakkain, isot hetket ilman kuvaa |

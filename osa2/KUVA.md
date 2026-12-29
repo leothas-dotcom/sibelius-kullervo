@@ -84,7 +84,7 @@ Jokainen asia tehdään kerran ja käytetään joka kohtauksessa. Se saa vaihdel
 | Postilaatikko | malli I osasta: `elokuva/talo.py: postilaatikko` | vain nimi KALERVO; pihan reunassa 8:57 |
 | Etsijän taskulamppu | tekemättä | 7:20–13:53. Kantaja ei näy: kameraan päin häikäisy, lähellä vain valo rungoissa ja heinässä. Lamppu nousee joka huudolla. Kiertävät runkojen varjot kokeillaan lyhyellä pätkällä ennen kohtausta 9, ettei maalaus vilku |
 | Tuuhea kuusi, oksat maassa | tekemättä | 7:45–8:02, poika istuu sen alla |
-| Kodin huone ikkunan läpi ja isän valokuva | tekemättä | 9:17–10:06: pöytä, lasi maitoa, lautanen, kokonainen leipä. Valokuvassa I osan aikuinen Kullervo ison männyn vieressä, kasvoista ei saa selvää, puukko vyöllä |
+| Kodin huone ikkunan läpi ja isän valokuva | tekemättä | 9:17–10:06: pöydällä lasi maitoa, lautanen, kokonainen leipä. Valokuva on peräseinällä kaukana pöydästä ja näkyy läheltä vain 9:34–9:36: I osan aikuinen Kullervo ison männyn vieressä, puukko vyöllä keskellä kuvaa, kasvoista ei saa selvää |
 | Hengityksen huuru | malli I osasta: `elokuva/huuru.py` | 8:43 hirvi, 10 poika, 12:44 kaksi huurua männyn eri puolilla |
 | Silkkiuikku | tekemättä | 4:54, pieni siluetti kaukana selällä |
 | Särkkä, syvä reuna, muta, iso aalto | tekemättä | kokeillaan ennen kohtausta 7 |

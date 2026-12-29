@@ -162,7 +162,7 @@ Kymmenen tikkua laudalla on piilosta. Yksi polkaisee laudan, ja tikut lentävät
 
 **9:02** Basso siirtyy, ja sointi vaalenee. Hän tulee pihalle, ja ikkunasta lankeaa keltainen valo ruohikolle. 9:06 klarinetti herää, ja hän hiipii lähemmäs. 9:11 yksi korkea ääni aivan yksin: ikkunan takana palaa lamppu. 9:14 hän tulee valon reunaan asti, ja 9:17 hän näkee sisään.
 
-**9:20** Melodia loppuu, ja hän seisoo paikallaan. Huone on tyhjä. Pöydällä on lasi maitoa, yksi lautanen ja kokonainen leipä, jota kukaan ei ole leikannut. Ne on jätetty hänelle. 9:28 hidas melodia nousee, ja hänen katseensa siirtyy pöydästä seinälle. 9:34 sointu kirkastuu: seinällä on vanha valokuva. Mies seisoo ison männyn vieressä. Kasvoista ei saa selvää, mutta vyöllä hänellä on tämä sama puukko. 9:39 pitkä ääni, ja ikkunan valo osuu pojan vyöhön. Siinä on sama tuppi, ja se on tyhjä.
+**9:20** Melodia loppuu, ja hän seisoo paikallaan. Huone on tyhjä. Pöydällä on lasi maitoa, yksi lautanen ja kokonainen leipä, jota kukaan ei ole leikannut. Ne on jätetty hänelle. 9:28 hidas melodia nousee, ja hänen katseensa kulkee pöydän yli huoneen perälle. 9:34 sointu kirkastuu: peräseinällä on vanha valokuva, ja se näkyy läheltä vain pari sekuntia. Mies seisoo ison männyn vieressä, ja vyöllä hänellä on tämä sama puukko. 9:36 pojan oma vyö ikkunan valossa: siinä on sama tuppi, ja se on tyhjä. 9:39 pitkä ääni, ja näemme hänen kasvonsa.
 
 **9:42** Torven ääni paisuu. 9:44 kutsu putoaa: kaukana mäellä lamppu nousee, ja hän kääntää päänsä. Joku huutaa häntä taas. 9:46 sama kutsu vieraassa sävellajissa, ja hän katsoo ovea. Se on raollaan, kolmen askelen päässä. 9:49 yksi korkea ääni seisoo paikallaan, eikä hän liiku. 9:53 ja 9:56 kutsusta kuuluu enää kaiku. 9:58 korkea ääni alkaa väristä, ja yöperhoset lepattavat ikkunan valossa.
 
@@ -228,7 +228,7 @@ Jos kohtaus ei ole tässä ketjussa, se lähtee.
 5. **Siksi** hän juoksee järvelle, vaikka ukkonen nousee. Hän on aivan puukon vieressä eikä näe sitä. Hän sukeltaa ja nostaa itse mudan sen päälle. Myrsky heittää hänet rantaan.
 6. Kotiin syttyy valo, mutta tuppi on tyhjä (7:16). **Siksi** hän ei mene, ja joku lähtee etsimään häntä. Hän pakenee, koska silloin pitäisi kertoa.
 7. Etsijä seuraa heinässä uraa, ja sen päässä on hirvi. **Siksi** hän lähtee etsimään muualta, ja koti jää tyhjäksi.
-8. Ikkunasta hän näkee ruoan, joka on jätetty hänelle, ja kuvan isästä, jolla on sama puukko. Hänen oma tuppensa on tyhjä (9:39). **Siksi** hän ei mene sisään, vaan hakemaan puukkoa yöllä yksin.
+8. Ikkunasta hän näkee ruoan, joka on jätetty hänelle, ja peräseinällä kuvan isästä, jolla on sama puukko. Hänen oma tuppensa on tyhjä (9:36). **Siksi** hän ei mene sisään, vaan hakemaan puukkoa yöllä yksin.
 9. Pohja pettää, hän huutaa, ja joku kuulee. Kun hän on jo luovuttanut, hän astuu puukon terään (11:42). Nyt hän tietää, missä se on. Samassa lamppu tulee rantaan, ja **siksi** hän joutuu jättämään sen.
 10. Etsijä seuraa märkiä jälkiä männylle. Hän tietää, että poika on siinä, istuu puun toiselle puolelle ja odottaa. Tarvittaisiin yksi askel, mutta tuppi on tyhjä, ja puukon saa aamulla itsekin. **Siksi** poika ei tule esiin (12:32–12:47 on koko osan ratkaisu).
 11. Aamulla hän on oppinut varomaan terää. **Siksi** hän seisoo aivan paikallaan ja odottaa valoa, ja siksi poikanen tulee hänen luokseen. Hän saa puukon ja kävelee kotiin lampun ohi, joka on jätetty hänelle. Jäljelle jää jalanjälki, josta hän ei tiedä.
@@ -272,7 +272,7 @@ Runot 31–33 ovat hänen lapsuutensa (Niko 29.12.). Ruudulla kaikki on viatonta
 - järven pohja samasta kamerasta, joka kerralla uusi tieto: 0:38 puukko putoaa · 3:03 kasvien väliin · 5:12 varpaat ja terä · 5:28 kalevantulissa · 5:38 mudan alle · 10:56 terä pistää mudasta esiin · 11:48 veri · 11:58 lampun valossa · 13:36 aamulla
 - paikat kerran päivällä ja kerran yöllä: metsä ja sama kuusi, niitty ja sama laulu, hirvi, mänty, ranta
 - kolme yritystä järvessä, joka kerta eri syystä: illalla myrsky estää, yöllä pimeä ja lamppu, aamulla vesi on kirkas
-- valo osuu tyhjään tuppeen kolmesti: 7:16 kaukaa, 9:39 isän kuvan jälkeen, 12:32 lampusta. Joka kerralla hän vetäytyy pimeään. Siitä katsoja ymmärtää, mitä hän pelkää: ei lamppua vaan sitä, että tuppi nähdään.
+- valo osuu tyhjään tuppeen kolmesti: 7:16 kaukaa, 9:36 isän kuvan jälkeen, 12:32 lampusta. Joka kerralla hän vetäytyy pimeään. Siitä katsoja ymmärtää, mitä hän pelkää: ei lamppua vaan sitä, että tuppi nähdään.
 
 **Jätetty pois, ei oteta takaisin:** tuli, hiillos ja palava ruovikko · kymmenen tikkua toisen kerran · naapurin mökki, auto ja joku, joka kävi leikkimässä · setä Untamo ja varjo ikkunassa (KALERVO-nimen takia varjoa luulisi isäksi) · marjakori · kaarnaan raaputetut ukot · toinen katoaminen ja tupen heittäminen järveen · se, että hän näkee puukon jo illalla (silloin hänellä ei olisi enää mitään tekemistä) · puukon katkeaminen · poro, pyörä, bussi ja muut I osan aiheet.
 
@@ -302,6 +302,6 @@ Muutoksen jälkeen ajetaan `musiikki/cuet.py teot`, `cuet.py`, `rinnan.py` ja `o
 - **Etsijän valo on taskulamppu:** kantaja jää häikäisyn taakse pimeään. Lähellä näytetään vain valo rungoissa ja heinässä, ei lamppua. Männyllä hänet kertoo valo, joka laskeutuu maan rajaan ja keinuu, ja toinen hengityksen huuru. Runko peittää lampun.
 - **Kylmä yö näkyy hengityksestä** jo ennen mäntyä: hirvi 8:43 ja poika kotipihalla.
 - **Vesi kokeillaan ennen kohtausta 7:** hyppy, painuminen pinnan alle, muta ja iso aalto. Aallon osumaa poikaan ei näytetä, vaan kuva täyttyy vaahdosta.
-- **Valokuva** on oma lähikuvansa: I osan aikuinen Kullervo ison männyn vieressä, haalistunut, kasvot muutamalla vedolla.
+- **Valokuva** riippuu huoneen peräseinällä, ei ruoan vieressä, ja vilahtaa läheltä vain 9:34–9:36 (Niko 29.12.: "kodin sisään seinältä jotenkin nopeasti"). Siinä on I osan aikuinen Kullervo ison männyn vieressä, haalistunut, kasvot muutamalla vedolla. Puukko on keskellä kuvaa, jotta sen ehtii nähdä.
 - **Postilaatikko** on sama kuin I osassa (8:08), ja siinä lukee vain KALERVO (Niko 24.12.: ei molempia nimiä).
 - **Ontuminen:** oikeat tallenteet ovat 77_19–77_24, mutta niitä ei ole levyllä. Ne ladataan vain Nikon luvalla. Muuten hän kävelee tavallisesti, ja jalanjälki kertoo saman.

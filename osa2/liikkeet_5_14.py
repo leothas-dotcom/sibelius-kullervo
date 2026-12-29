@@ -75,7 +75,7 @@ LIIKKEET = [
     (10, cue("postilaatikko_kalervo"), "pysähtyy", "104_56", .75, 2.7, False, "laatikko edessä, hän tulee kuvan reunaan"),
     (10, cue("vilkaisee_taakseen"), "kääntyy katsomaan taakseen", "69_16", 0.0, 2.7, False, "yksi kuva: hän ja kaukana häviävä lamppu"),
     (10, (cue("tulee_pihalle"), cue("hiipii_lahemmas")), "hiipii pihan yli", "91_18", 2.5, 9.0, False, "takaviistosta, ikkunan valo ruohikolla"),
-    (10, (cue("tyhja_huone_leipa"), cue("ei_liiku")), "seisoo ikkunan edessä", S, 3.4, 7.9, False, "kuva vaihtuu katseen mukaan: hän selin, pöytä, valokuva, vyö, lamppu, ovi, kasvot"),
+    (10, (cue("tyhja_huone_leipa"), cue("ei_liiku")), "seisoo ikkunan edessä", S, 3.4, 7.9, False, "kuva vaihtuu katseen mukaan: hän selin, pöytä, peräseinän valokuva nopeasti, vyö, kasvot, lamppu, ovi"),
     (10, cue("kutsu_maelta"), "kääntää päänsä", "40_11", 9.4, 10.4, False, "rinnasta ylöspäin"),
     (10, cue("alkaa_peraantya"), "perääntyy valosta", "40_11", 6.0, 7.8, False, "edestä: valon reuna kulkee kasvojen yli"),
     (11, (cue("kahlaa_yolla_jarveen"), cue("etsii_jaloilla"), cue("vesi_vyotarolla")), "kahlaa hitaasti", "142_01", 2.0, 11.3, False, "takaa ja sivulta, vesi nousee; alusta loppuun yhtä matkaa"),

@@ -1708,7 +1708,7 @@
    "kasis": "9:28",
    "tapahtuma": "9.28a",
    "kohta": "alku",
-   "teko": "hidas melodia nousee, ja hänen katseensa siirtyy pöydästä seinälle.",
+   "teko": "hidas melodia nousee, ja hänen katseensa kulkee pöydän yli huoneen perälle.",
    "huomio": ""
   },
   {
@@ -1717,16 +1717,25 @@
    "kasis": "9:34",
    "tapahtuma": "9.34a",
    "kohta": "alku",
-   "teko": "sointu kirkastuu: seinällä on vanha valokuva. Mies seisoo ison männyn vieressä. Kasvoista ei saa selvää, mutta vyöllä hänellä on tämä sama puukko.",
-   "huomio": ""
+   "teko": "sointu kirkastuu: peräseinällä on vanha valokuva, ja se näkyy läheltä vain pari sekuntia. Mies seisoo ison männyn vieressä, ja vyöllä hänellä on tämä sama puukko.",
+   "huomio": "Valokuva läheltä 574,11-576,37 eli 2,3 s: seuraava leikkaus on 9.36a."
   },
   {
    "nimi": "tuppi_tyhja_valossa",
    "kohtaus": 10,
+   "kasis": "9:36",
+   "tapahtuma": "9.36a",
+   "kohta": "alku",
+   "teko": "pojan oma vyö ikkunan valossa: siinä on sama tuppi, ja se on tyhjä.",
+   "huomio": ""
+  },
+  {
+   "nimi": "kasvot_ikkunan_valossa",
+   "kohtaus": 10,
    "kasis": "9:39",
    "tapahtuma": "9.39a",
    "kohta": "alku",
-   "teko": "pitkä ääni, ja ikkunan valo osuu pojan vyöhön. Siinä on sama tuppi, ja se on tyhjä.",
+   "teko": "pitkä ääni, ja näemme hänen kasvonsa.",
    "huomio": ""
   },
   {
