@@ -47,7 +47,7 @@ niitty 12–15 x 7, 0,28 (lyhyitä läiskiä sekaisin) · ruohonkorsi 10 x 4,5, 
 4. **Liike tallenteesta, omassa vauhdissaan.** Luettelo `liikkeet_5_14.py`. Uusi kokeillaan: `tikku.py koe 140_09@0.6:2.1`. Seisominen on aina `82_08`, ei `113_16`, vaikka `docs/palaute.md` neuvoo sen I osaan: se on olankohautus ja näytti käsien tärinältä. Makaava, istuva ja kaatuva saa merkinnän `maassa=True`.
 5. **Mikään ei mene läpi:** `tikku.py valit <otokset>` mittaa hänet puita, kiviä, maata ja omaa kehoa vasten ennen renderöintiä.
 6. **Koodissa ei ole yhtään musiikin aikaa.** Hetki on `cue("hirvi_karkuun")`, sen sisäinen lyönti `cue("naksut_2", n=2)` ja liikkeen oma kesto siitä eteenpäin `cue("naksut_2", .23)`. `cuet.py` kaatuu, jos koodissa on yksikin aika lukuna.
-7. **Raakaversio ensin** (`raaka.py`), koko kohtaus musiikin päällä. Kuvakoot, paikat ja ajoitus päätetään siitä.
+7. **Raakaversio ensin** (`raaka_otokset.py`), koko kohtaus musiikin päällä. Kuvakoot, paikat ja ajoitus päätetään siitä.
 8. **Renderöinti ja maalaus vasta, kun Niko on antanut luvan.** Valmis video katsotaan aina itse videosta, ei ruuduista: `kokoa.py tarkista <video>`.
 9. **Yksi korjaus.** Jos se ei riitä, vaihdan kuvakulmaa, leikkaan tai jätän pois.
 
@@ -102,24 +102,20 @@ Jokainen asia tehdään kerran ja käytetään joka kohtauksessa. Se saa vaihdel
 | 1:48 | loppuun lähikuva | kasvot rungon takaa: kukaan ei tullut |
 | koko osa | jotkut liikkeet liian nopeita | tallenteet omassa vauhdissaan |
 
-## 8. Mitä koodista on vielä muutettava uuden käsiksen takia
-Kohtausten 1–4 ruutuja ei ole enää tallessa, vain videot. Muuttunut otos renderöidään ja maalataan uudestaan.
-| Otos | Muutos |
+## 8. Raakaversiosta maalattuun
+Raakaversio (`raaka_otokset.py`, `raaka_kartta.py`) on koko osan malli: kamera, paikka, liike, valon suunta ja ajoitus. Maalattu versio tehdään sen mukaan, eikä uutta keksitä. Kohtausten 1–4 maalattuja ruutuja ei ole tallessa, vain videot. Muuttunut otos renderöidään ja maalataan uudestaan.
+| Otos | Mitä Blender-koodista puuttuu (raakaversiossa valmiina) |
 |---|---|
-| d 0:28 | uusi kuva aivan hänen takaansa: puukko lonkalla isossa tupessa, messinkihela kiiltää; sitten nykyinen yleiskuva |
-| e 0:36 | hän humpsahtaa vyötäröä myöten ja astuu heti takaisin; pohjaan jyrkkä reuna |
-| uusi 0:38 | veden alta: puukko vajoaa rinnettä ja asettuu vesikasvien viereen |
-| f, g, h 0:40–0:53 | tuppi tyhjä, housut märät; 0:49 hän kahlaa rantaan ja lähtee polkua kohti |
-| tyhjä tuppi 0:38 alkaen | otoksiin f–V ja D1–D18 `tuppi="tyhja"` (nyt vain D19–D21). Kentän lukee vasta `raaka.py`: kumpaankin `kuvaus.py`:hyn lisätään `h.puukko` ja `h.hela` piiloon |
+| e 0:36, uusi 0:38 | hän humpsahtaa, pohjaan jyrkkä reuna; puukko vajoaa pohjaan (`pohja1`) |
+| f, g, h 0:40–0:53 | tuppi tyhjä, housut märät |
+| tyhjä tuppi 0:38 alkaen | kumpaankin `kuvaus.py`:hyn `h.puukko` ja `h.hela` piiloon |
 | N–V 0:53–1:54 | 1:16 lauta ja heinässä olevat tikut saavat näkyä; muuten ennallaan |
-| pilvi | `kohtaus2/otokset.py: PILVI`: viimeinen väli päättyy 1:54, ei 3:17, muuten kohtaus 5 jää varjoon. Rinteelle oma väli cuesta `varjo_liukuu_rinteen_yli` (2:59) |
-| D6, D6b 2:18 | hän perääntyy silmät hirvessä, juoksu alkaa vasta 2:22 |
-| D14 2:35 | mökki, savu, auto ja särkkä alhaalla; tekstin kiiltävä puukko vaihtuu tyhjäksi tupeksi |
-| uusi 2:41 | niitty ylhäältä samasta kamerasta kuin K, toinen ura mökiltä laudalle |
-| D17–D18 2:48 | leikkaus kaukokuvaan jo cuesta `liian_lujaa` (2:48); puukon lento pois (`irti`, `lento`) |
-| D20–D21 2:56 | nauru loppuu 2:56; tuppi läheltä ja KALERVO vasta 2:57 |
-| kohtaus 5 Blenderissä | **tekemättä:** `hirvi`, `koivu`, `lako`, `ura`, `tuppi` ja `poika=False` toimivat vasta raakaversiossa, näyttämö `rinne` puuttuu, eikä `kokoa.py` lue luetteloa `JARJESTYS5` |
-| maasto | `kartta.json` voittaa koodin: järvi mäeltä noin −17,5 m, särkkä, mökin piha, ruovikko, kodin ikkuna (luettelo kartan kohdassa `ristiriidat_nykyiseen_koodiin`) |
+| pilvi | `kohtaus2/otokset.py: PILVI`: viimeinen väli päättyy 1:54, ei 3:17. Rinteelle oma väli cuesta `varjo_liukuu_rinteen_yli` |
+| kohtaus 5 | `hirvi`, `koivu`, `lako`, `ura` ja `poika=False` puuttuvat, samoin näyttämö `rinne`; `kokoa.py` ei lue luetteloa `JARJESTYS5` |
+| kohtaukset 6–14 | koko näyttämö: maasto kartasta, yövalot, tuli, aallot, ruovikko, auto |
+| maasto | `kartta.json` voittaa koodin (luettelo kartan kohdassa `ristiriidat_nykyiseen_koodiin`) |
+
+**Raakaversion rajat, joita ei korjata siinä:** kasvoissa on vain silmät, kulmat ja suu; tukka on suuntaa antava; vaatteet eivät liehu; kädet ovat tallenteen kädet ilman sormien elettä.
 
 ## 9. Komennot (Git Bash, projektin juuresta)
 ```
@@ -127,7 +123,9 @@ Kohtausten 1–4 ruutuja ei ole enää tallessa, vain videot. Muuttunut otos ren
 .venv/Scripts/python.exe osa2/musiikki/cuet.py teot && .venv/Scripts/python.exe osa2/musiikki/rinnan.py      # käsis muuttui
 (cd osa2/musiikki && PYTHONIOENCODING=utf-8 ../../.venv/Scripts/python.exe opas.py)      # kuunteluopas uudestaan
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py valit D1,D2          # läpimenot; tallenteet 10 = kohtauksen liikkeet; koe 26_09@0.9:2.4
-.venv/Scripts/python.exe osa2/raaka.py arkki ulos.jpg D1,D2 4        # raakaversio kuvina; video ulos.mp4 D1,... = musiikin päällä
+.venv/Scripts/python.exe osa2/raaka_otokset.py arkki ulos.jpg k7 3        # raakaversio kuvina: kohtaus k7 tai kuvat 17,D14,a; kolme hetkeä joka kuvasta
+.venv/Scripts/python.exe osa2/raaka_otokset.py ruudut k7,D14 6 960         # ruudut kuudella laskijalla (koko osa noin 40 min); perään 1 = vain puuttuvat
+.venv/Scripts/python.exe osa2/raaka_otokset.py video ulos.mp4 960 20       # kaikki ruudut ja ääni yhteen
 .venv/Scripts/python.exe osa2/kohtaus2/tikku.py reitit && .venv/Scripts/python.exe osa2/kohtaus2/tikku.py tarkista BPKTUOWV      # kun kohtausten 2–4 liike muuttuu: jäljet heinässä
 # Nikon lupa ensin, myös luonnokseen:
 bash osa2/aja.sh "c d A B" luonnos                                   # karkea Blenderillä; ilman sanaa luonnos täysi koko ja maalaus
@@ -135,7 +133,7 @@ LAITE=CPU LUONNOS=1 bash osa2/yksi.sh ../osa2/kohtaus2/kuvaus.py build/osa2/ruud
 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py arkki ulos.jpg 26 38 .5      # valmiit ruudut arkkina
 KOHTAUS=12 .venv/Scripts/python.exe osa2/kohtaus1/kokoa.py <ulos.mp4>        # video; LAHDE=r karkeasta, tarkista <video> mittaa leikkaukset ja äänen
 ```
-Pienet kirjaimet ovat kohtaus 1 ja N–W kohtaukset 2–4. D1–D21 (kohtaus 5) toimivat vasta `tikku.py`:ssä ja `raaka.py`:ssä. `maalaus.py` ohittaa valmiit ruudut, joten muuttuneen otoksen kansiot poistetaan ensin. Metsäotoksen läpimenomittaus tarvitsee puiden paikat, jotka syntyvät metsän renderöinnissä (`ruudut2/*/puut.npz`).
+Pienet kirjaimet ovat kohtaus 1 ja N–W kohtaukset 2–4. D1–D20 (kohtaus 5) toimivat vasta `tikku.py`:ssä ja raakaversiossa. `maalaus.py` ohittaa valmiit ruudut, joten muuttuneen otoksen kansiot poistetaan ensin. Metsäotoksen läpimenomittaus tarvitsee puiden paikat, jotka syntyvät metsän renderöinnissä (`ruudut2/*/puut.npz`).
 
 ## 10. Lopputekstit ja lisenssit
 **Pakolliset:**

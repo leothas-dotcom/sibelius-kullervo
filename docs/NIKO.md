@@ -65,7 +65,7 @@ Koottu 29.12.2026. Kaikki tässä on voimassa. Tiedostot ja tila: `osa2/README.m
 - **Liike ja ilmeet läpipiirretään oikeasta ihmisestä** niin kuin Disney teki, omassa vauhdissaan, ja jokainen piirros pysyy paikallaan muutaman ruudun. Ilme välittää yhden selvän tunteen, muuten kauempaa tai sivulta.
 - **Joutsenet kuuluvat mukaan, mutta vain alkuun ja loppuun** (yö ruovikossa ja aamu). Kiuru kuuluu pellolle, joutsen ja silkkiuikku järvelle. Ikihonkien humina, harju ja nousevat kumpupilvet niin kuin *Kullervon kirouksessa*.
 - **Toive, jota ei ole vielä käytetty:** Halosen lumi ja kesän vaihtuminen talveksi. II osa on yksi elokuun yö, joten lumi säästyy III osaan, jossa Kullervo runossakin ajaa reellä.
-- **Työtapa:** koko tarina kirjoitetaan ensin, sitten rakennetaan yksi kohtaus kerrallaan. Niko antaa suunnan, tekijä päättää yksityiskohdat ja löytää viat itse. Ei renderöidä ennen kuin Niko antaa luvan. Dokumentteja on vähän, ja jokaisesta näkee, onko se käytössä (29.12.).
+- **Työtapa:** koko tarina kirjoitetaan ensin, sitten koko 14 minuuttia karkeana musiikin päälle alusta loppuun (Niko valitsi tämän 29.12.), ja vasta sen jälkeen maalattu versio kohtaus kerrallaan. Niko antaa suunnan, tekijä päättää yksityiskohdat ja löytää viat itse. Ei renderöidä ennen kuin Niko antaa luvan. Dokumentteja on vähän, ja jokaisesta näkee, onko se käytössä (29.12.).
 
 ## Elokuva yhdellä lauseella (I osa)
 **Niko on hyväksynyt tämän 22.12. ("On, kirjoita käsis", "Se sopii mulle"):** Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.
