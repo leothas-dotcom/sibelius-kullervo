@@ -962,6 +962,28 @@ def pohjat(e, maa):
     return e
 
 
+def kengat_tiehen(e, maa, vara=.011):
+    """Sellaisenaan-kävelijän kengät tien pintaan: pohja on tasan, kun jalka on paikallaan (tallenteen nilkassa on muutaman asteen vakiovirhe), ja ponnistavan jalan nilkka nousee juuri sen verran, ettei päkiä painu tiehen (sama tapa kuin liike.lukitse_jalat). Lumessa tätä ei tarvita."""
+    j, fps = e.luut, 1 / np.median(np.diff(e.t))
+    mz = lambda q: np.asarray(maa(q[:, 0], -q[:, 2]), float)
+    kul = np.clip((M.gauss(np.linalg.norm(np.gradient(e.L[:, [0, 2]], axis=0), axis=1) * fps, .15 * fps) - .10) / .30, 0, 1)      # 0 = seisoo, 1 = kävelee
+    for p in "LR":
+        P, G, y0, y1 = e.P(), e.G[f"foot.{p}"], j[f"foot.{p}"]["paa"][1], j[f"toe2-1.{p}"]["paa"][1]
+        ka, pk = P[f"foot.{p}"] + G @ np.array([0, -y0, -.05]), P[f"toe2-1.{p}"] + G @ np.array([0, -y1, 0])
+        zk, zp = ka[:, 1] - mz(ka), pk[:, 1] - mz(pk)
+        m = (np.linalg.norm(np.gradient(pk[:, [0, 2]], axis=0), axis=1) * fps < .12) & (zk < vara + .02) & (kul > .8)
+        d = float(np.median(np.arctan2(zk - zp, np.linalg.norm((pk - ka)[:, [0, 2]], axis=1))[m])) if m.any() else 0.0
+        R = M.kierto_akselista(G @ np.array([1.0, 0, 0]), -d * kul)
+        for l in e.G:
+            if l == f"foot.{p}" or (l.startswith("toe") and l.endswith(f".{p}")):
+                e.G[l] = R @ e.G[l]
+        P = e.P()
+        c = np.clip(vara + .012 * np.clip(zk / .15, 0, 1) + y1 + mz(P[f"toe2-1.{p}"]) - P[f"toe2-1.{p}"][:, 1], 0, None)      # kanta ylhäällä kengän kärki kääntyy alaspäin: vähän enemmän
+        c = np.maximum(c, M.gauss(c, 1.2))
+        e._kaksi(f"upperleg01.{p}", f"lowerleg01.{p}", f"foot.{p}", [f"upperleg01.{p}", f"upperleg02.{p}"], [f"lowerleg01.{p}", f"lowerleg02.{p}"], [], P[f"foot.{p}"] + np.stack([0 * c, c, 0 * c], 1), np.ones(e.n), e.G[f"upperleg01.{p}"] @ np.array([0, 0, 1.0]))
+    return e
+
+
 def tiella(o, h, maa, x, y, askeleet, pituus=.95, kumara=.12, suunta=PI, liike="104_02"):
     b = [q for q in askeleet if o.t0 - 3 < q < o.t1 + 3]
     e = TU.maahan(M.Kavely(h.luut, liike, b, o.t, suunta=suunta, paikka=(x, -y), kumara=kumara, siemen=3, askelia=4, pituus=pituus), maa, vara=0)
@@ -1017,7 +1039,8 @@ def y14(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     b = [q for q in TU.puolet() if tk + 1.5 < q < o.t1 + 2]
     p = lambda j: (float(maa.kaista(yl - 4.4 + .60 * j)) + .75, yl - 4.4 + .60 * j)
-    e = AS.Tallenne(o, h, maa, "91_35", [(o.t0 - .1, 1.70), (b[0] - .60, 3.05), (b[0], 3.71), (b[0] + 1.21, 4.92), (b[0] + 3.21, 6.92)], p(0), PI, 2.0, kumara=.10)      # oikea ihminen: seisoo ja lähtee kävelemään, ensimmäinen kanta puolinuotille
+    e = kengat_tiehen(AS.Sellaisenaan(o, h, maa, "91_35", 0.0, p(0), PI, 2.0, vara=-.011, jaksot=[(b[0] - 1.41, 2.30, 9.0)]), maa)      # oikea ihminen omassa vauhdissaan: seisoo ja lähtee kävelemään, ensimmäinen kanta puolinuotille (tallenteessa 3,71 s). Lukitut jalat jäivät ryhdin suoristuttua 1-3 cm märän tien yläpuolelle (näkyi heijastuksesta)
+    e.kadet_irti()
     lah = tk + .05
     r = rata_pisteista([tuple(pp), (xl - 2.4, yl + 2.4, pp[2] + .2), (float(maa.kaista(yl + 10)) + .3, yl + 10, pp[2] - 1.6), (float(maa.kaista(yl + 30)), yl + 30, pp[2] - 2.6), (float(maa.kaista(yl + 90)), yl + 90, pp[2] - 1.5)], lahto=lah, v=7.0)
     ka = np.array([keho(r(t - .2) + [0, 0, .3]) for t in o.t])
@@ -1230,6 +1253,7 @@ def y16(o):
     e.kadet_irti()
     tukka_tuulessa(o, h, (3.0, -9.0), lambda q: .15 + 1.7 * myrsky(q))
     DE.nayttele(o, h, e, lambda q: .5 + .5 * S_(q, t - 1.5, t - .3))
+    H.kaula_kauluksen_alle(h)                                                             # huudossa kaulan jänteet pistivät kauluksen reunan yli
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": .25 + .6 * S_(q, t - 2.5, t), "huuto": float(np.interp(q, o.t, n)), "suru": .5 * S_(q, t + 1.6, o.t1)}, raapays=False)
     ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=700, aito=True, alas=31)
     Y.kylmavalo(o, h, 260, 50)
