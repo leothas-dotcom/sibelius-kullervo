@@ -1707,7 +1707,7 @@ class Ihminen:
 
 def iho_hihan_alta(h):
     """Käsivarren iho hihan alla jätetään piirtämättä (jokaisessa kangasotoksessa, demo.nayttele). Kangas lasketaan kokonaisille ruuduille, mutta iholla on liike-epäterävyys: kun kädet lentävät ylös, iho ehti kahdessa ruudussa hihan ulkopuolelle. Hihansuun alle jää sentti ihoa, ja ranne on siinä hiukan ohuempi: 3,5 sentin kaistale kuulsi hihan läpi, kun käsi heilahti (4K, 29.12.2026).
-    h.ranne_syvalle = True ennen esitystä: otokset, joissa kamera näkee hihan sisään (y18, y18b, m08b). Sentin kaistale loppui silloin näkyviin ja hihansuussa oli musta aukko."""
+    h.ranne_syvalle = True ennen esitystä: otokset, joissa kamera näkee hihan sisään (a04 ja muu pyöräily, y02b, y18, y18b, m08b, m09b). Sentin kaistale loppui silloin näkyviin ja hihansuussa oli musta aukko."""
     ob, j = h.ob, h.luut
     if ob.vertex_groups.get("_hihan_alla"):
         return
@@ -1746,8 +1746,8 @@ def iho_hihan_alta(h):
         for i in np.flatnonzero(x > 0): gp.add([int(i)], float(x[i]), "REPLACE")
         m = ob.modifiers.new(f"Kaista {p}", "MASK")
         m.vertex_group, m.invert_vertex_group, m.use_smooth = gp.name, True, True
-        P = np.asarray(h.P[f"wrist.{p}"], float)
-        v = np.linalg.norm(np.gradient(P, axis=0), axis=1)                                    # m ruudussa
+        P = np.asarray(h.P[f"wrist.{p}"], float) - np.asarray(h.P["root"], float)
+        v = np.linalg.norm(np.gradient(P, axis=0), axis=1)                                    # m ruudussa vartaloon nähden: koko hahmon kulku (myös pyörällä) sumentaa hihan samalla tavalla kuin käden
         for i, y in enumerate((.006 + .059 * np.clip((.030 - v) / .015, 0, 1)) / (KAISTA + .010)):
             m.threshold = float(y)
             m.keyframe_insert("threshold", frame=i + .5)

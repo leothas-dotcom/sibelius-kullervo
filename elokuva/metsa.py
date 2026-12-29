@@ -1124,6 +1124,7 @@ def m09b(o):
     ka = e.P()["head"] + np.array([.10, -.62, -3.0])
     e.katso(ka, .6)
     e.katse(ka, 1.0)
+    h.ranne_syvalle = True
     DE.nayttele(o, h, e, .6)
     h.ilmeile(o.ruudut, o.t, lambda q: {"viha": .42, "suru": .45, "vakava": .4}, raapays=False)
     HU.Huuru(o, h, vali=1.4, voima=1.6)

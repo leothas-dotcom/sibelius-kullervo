@@ -72,7 +72,7 @@ def pyoraile(o, x_alku, iskut, tarkkuus=1, kangas=True, ilme=None, katso=None, v
         e.katse(P, 1.0)
     p = PY.Pyora(e.m)
     p.esita(o, e, o.ruudut)                                                             # ennen kankaan esirullaa, joka pidentää esitystä
-    h.ajossa = True
+    h.ajossa = h.ranne_syvalle = True
     DE.nayttele(o, h, e, .3, kangas, 34)
     if ilme:
         h.ilmeile(o.ruudut, o.t, ilme)

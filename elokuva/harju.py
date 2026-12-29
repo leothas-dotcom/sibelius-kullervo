@@ -254,6 +254,7 @@ def y02b(o):
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e = istumassa(o, h, ps, rauha=1.0)
     HL.kaantyy(e, -.85)
+    h.ranne_syvalle = True
     HL.piirtaa(o, h, e, g, paino=lambda t: float(S_(t, o.t0 - .3, o.t0 + .9) * (1 - S_(t, th + .1, th + 1.1))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .65, "ilo": .35 * float(S_(t, o.t0 + 1, tp) * (1 - S_(t, th, th + 1.4))), "suru": .55 * float(S_(t, th + .4, th + 1.9))})
     PY.Otsalamppu(o, h, sytytys=0.0, kireys=78)
