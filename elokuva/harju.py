@@ -1763,7 +1763,7 @@ def y19(o):
     aamuvalo(o, h)
     o.joka(lambda q, i: setattr(o.s.view_settings, "exposure", o.valotus + 2.6 * math.exp(-max(q - t, 0) / .45)))
     c0, c1 = np.array([-.62, -2.10, .92]), np.array([-.85, -2.60, 1.10])                   # lähellä hänen takanaan: selkä ja pää nousevat valoa vasten
-    o.kamera(lambda q, i: (c0 + (c1 - c0) * S_(q, t - .3, o.t1 + 1.0), np.array([2.2, 40, 2.6]), 25), None, keinu=.3)
+    o.kamera(lambda q, i: (c0 + (c1 - c0) * S_(q, t - .3, o.t1 + 1.0), np.array([2.2, 40, 3.75]), 25), None, keinu=.3)      # kuvan alareuna polvitaipeiden yläpuolella: lahkeiden suut jäävät kuvan ulkopuolelle
 
 
 def y19b(o):
