@@ -144,7 +144,7 @@ def piirra(e, i, kamera, kohde, mm=40, koko=(420, 420)):
 
 def sovita_kasi(e, i, p, toive, paino=(.3, 1, 6, 3), kosketa=True, varo_toista=True):
     """Yhden ruudun käsivarsi puolelle p: toive = (olkavarsi alas, sivulle, kyynärvarsi alas, sivulle) asteina. Hakee lähimmän asennon, jossa mikään ei mene läpi ja kyynärvarsi lepää (4 mm ilmaa).
-    Palauttaa (kulmat, pahin läpimeno m, kyynärpää, ranne) kehon akseleissa; kosketuskohta viedään moottoriin (askel.POLVILLA)."""
+    Palauttaa (kulmat, pahin läpimeno m, kyynärpää, ranne) kehon akseleissa; kosketuskohta viedään moottoriin (askel.kasivarret_lepaamaan)."""
     from scipy.optimize import minimize
     _lataa()
     sg, v = (1, "R") if p == "L" else (-1, "L")
@@ -257,7 +257,7 @@ def tallenne(ulos, nimi, a, b, istuin=None, lattia=0.0, n=6):
     t = np.linspace(a, b, max(n, int((b - a) * 12)))
     o = types.SimpleNamespace(t=t, t0=a, t1=b)
     if istuin is not None:
-        e = AS.istuva(o, hahmo, nimi, [(a, a), (b, b)], (0, 0), 0.0, istuin, lattia, kohta=(a + b) / 2, reisille=False)
+        e = AS.istuva(o, hahmo, nimi, [(a, a), (b, b)], (0, 0), 0.0, istuin, lattia, kohta=(a + b) / 2)
     else:
         e = M.Esitys(luut, nimi, [(a, a), (b, b)], t, lukitse=False)
     nayta(taulu(e, range(0, e.n, 2)), .004)

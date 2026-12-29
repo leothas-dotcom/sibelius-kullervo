@@ -565,6 +565,9 @@ def keho_(P):
 
 # ---------- otokset ----------
 
+YO_HUURU = .42                                                                          # yön hengityshuuru: tasainen usva, ei kimalletta (huuru.py)
+
+
 def putoamisaika(z):
     return math.sqrt(2 * (RASTA[2] - .010 - z) / 9.81)
 
@@ -577,7 +580,7 @@ def p14(o):
     e.katso(keho((-2.5, -6.5, .9)), .6)
     e.katse(keho((-2.5, -6.5, .9)), .8)
     h.tuulessa((.6, 1.0), .10)
-    DE.nayttele(o, h, e, .14, kangas=False)
+    DE.nayttele(o, h, e, .32)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .7})
     jarvesta(o, h, 30)
     riippa((3.05, -2.05, 2.30), ko.mt, ko.ml, 5, 9, .50, (-1, -.10))
@@ -595,49 +598,49 @@ def p14y(o):
     e = kesalla(o, h)
     e.katso(keho((-2.5, -9.0, .8)), .45)
     h.tuulessa((.6, 1.0), .14)
-    DE.nayttele(o, h, e, .14, kangas=False)
+    DE.nayttele(o, h, e, .32)
     IsanVarjo(o, h, ko.ta, lambda t: 1.6)
     u = lambda t: float(M.pehmea(t, o.t0 - 1.5, o.t1 + 1.5))
     P = o.sile(h.P["head"], .8)
     o.kamera(lambda t, i: (np.array([.74, 2.25 - .65 * u(t), LAT + 1.36]), np.array([-.02, -.55, LAT + .98 - .02 * u(t)]), 29), 5.0, lambda t, i: P[min(i, len(P) - 1)], keinu=.10)
 
 
-KESAN_ISTUMA = ("13_05", 19.2, 23.2)                                                    # hän istuu kyynärpäät reisillä, kädet riippuvat polvien välissä. 14_31:n kyynärvarret leijuivat reisien päällä, ja kolme sekuntia oli venytetty puoleen minuuttiin: patsas (Niko, katselu 6). 13_04:n kädet penkillä vetivät hartiat taakse
-VAIPUU, SUORANA = 18.62, 18.18                                                         # sama tallenne takaperin: kyynärpäät irtoavat polvilta ja selkä suoristuu (0,7 s) = hän hätkähtää
+KESAN_ISTUMA = ("13_04", 5.0, 6.5)                                                      # hän istuu jalat haarallaan, kyynärvarret reisillä ja kädet rentoina: oikea ihminen lepää. 13_05:n käsivarret riippuivat ilmassa polvien edessä ja huojuivat (Niko, katselu 12: "kädet ei lepää jaloilla niin kuin rennosti")
+LEPO = 5.6                                                                             # tallenteen hetki, jossa kädet lepäävät: siihen ne jäävät koko kohtauksen ajaksi
+VAIPUU, SUORANA = 6.55, 6.84                                                           # sama tallenne eteenpäin: selkä suoristuu puolessa sekunnissa = hän hätkähtää
+OIKAISU = 21                                                                           # näin paljon pystymmässä hänen vartalonsa on kuin tallenteen ihmisellä: rapuilla polvet ovat ylempänä kuin jakkaralla
+KESAN_KADET = {"L": ((55.7, 50.4, -9.3, -26.2), (44.4, 71.7, -1.8, -27.6), 28), "R": ((51.6, 57.1, -4.2, -31.9), (51.9, 71.0, -0.5, -33.5), 21)}      # askel.kasivarret_lepaamaan: pienin muutos tallenteeseen, jolla kyynärvarret ja kädet lepäävät hänen jaloillaan (1-2 mm housujen oikeasta pinnasta)
 
 
 def istuman_kartta():
-    """[(musiikin hetki, tallenteen hetki)]: hän istuu tallenteen omassa vauhdissa edestakaisin samaa neljän sekunnin pätkää, vaipuu muistoonsa, kun isä on ovella, ja havahtuu suoraksi sillä hetkellä, kun maailma vaihtuu talveksi (p14b)."""
+    """[(musiikin hetki, tallenteen hetki)]: hän istuu tallenteen omassa vauhdissa edestakaisin samaa lepäävää pätkää, vaipuu muistoonsa, kun isä on ovella, ja havahtuu suoraksi sillä hetkellä, kun maailma vaihtuu talveksi (p14b)."""
     a, b = KESAN_ISTUMA[1:]
     t, k, L = T("syke") - 1, 0, []
     while t < T("syke_aalto") - 1.5:
         L.append((t, (a, b)[k % 2]))
-        t += (4.9, 5.6, 4.5, 6.1)[k % 4]
+        t += (2.1, 2.6, 1.9, 2.9)[k % 4]
         k += 1
     oh, va = T("syke_ohenee"), T("syke_viimeinen_aani")
-    L += [(T("syke_aalto") - .2, a + .4), (T("syke_leimahdus") + .3, VAIPUU + .15), (oh + .12, VAIPUU), (oh + .82, SUORANA + .03), (oh + 1.25, SUORANA), (oh + 2.15, VAIPUU - .16), (oh + 4.8, VAIPUU), (va + 3, a + .3)]      # kädet palaavat polville ennen kuin hän katsoo olkansa yli
+    L += [(T("syke_aalto") - .2, a + .4), (T("syke_leimahdus") + .3, VAIPUU - .15), (oh + .12, VAIPUU), (oh + .50, SUORANA), (oh + 1.25, SUORANA + .01), (oh + 2.6, VAIPUU + .12), (oh + 4.8, VAIPUU), (va + 3, a + .3)]
     return L
 
 
-OIKAISU = 28                                                                           # näin paljon ylempänä hänen vartalonsa on kuin tallenteen ihmisellä: hänen polvensa ovat matalalla rapulla lantion korkeudella, tallenteessa jakkaran korkeudella
+def _istuma(o, h, kartta):
+    e = AS.istuva(o, h, KESAN_ISTUMA[0], kartta, ISTUU, 0.0, LAT, LAT - 2 * TA.NOUSU, kohta=LEPO)
+    k = e.P()["foot.L"] + [0, 0, .058]                                                      # vasen kenkä kuusi senttiä eteenpäin: kanta oli ylemmän rapun sisällä
+    e._kaksi("upperleg01.L", "lowerleg01.L", "foot.L", ["upperleg01.L", "upperleg02.L"], ["lowerleg01.L", "lowerleg02.L"], [], k, np.ones(e.n), e.G["upperleg01.L"] @ np.array([0, 0, 1.0]))
+    AS.oikaise(e, OIKAISU)
+    AS.rennot_hartiat(e, h)
+    return AS.kasivarret_lepaamaan(e, KESAN_KADET)
 
 
 def kesalla(o, h, kaanny=None):
-    """Hän istuu kuistin reunalla, jalat toisella rapulla: asento ja elo ovat oikean ihmisen tallenteesta, ja vain mittasuhteet sovitetaan. Kyynärvarret lepäävät polvilla ja ranteet ovat löysästi ristissä (AS.kasivarret_polvilla, mitattu hänen omasta kehostaan).
-    Sama musiikin hetki antaa aina saman asennon, joten se jatkuu leikkausten yli, myös kesästä talveen. kaanny(e) = vartalon käännös, joka tehdään ennen kuin kädet lasketaan polville."""
-    ta, a, _ = KESAN_ISTUMA
-    istuu_ = lambda kartta: AS.istuva(o, h, ta, kartta, ISTUU, 0.0, LAT, LAT - 2 * TA.NOUSU, kohta=21.0, reisille=False)
-    e, kadet = istuu_(istuman_kartta()), istuu_([(t, max(b, a)) for t, b in istuman_kartta()])      # säpsähdyksessä tallenteen kädet irtoavat toisistaan: silloin vain vartalo liikkuu, käsien asento on rauhallisesta kohdasta
-    for p in "LR":
-        R = e.G[f"shoulder01.{p}"] @ np.swapaxes(kadet.G[f"shoulder01.{p}"], 1, 2)
-        for l in e.G:
-            if l.endswith("." + p) and l.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")):
-                e.G[l] = R @ kadet.G[l]
-    AS.oikaise(e, OIKAISU)
-    ennen = {l: g.copy() for l, g in e.G.items()}, e.P()
+    """Hän istuu kuistin reunalla, jalat toisella rapulla: asento ja elo ovat oikean ihmisen tallenteesta, hartiat alhaalla ja kyynärvarret reisillä. Kädet lepäävät paikallaan, vaikka hartiat elävät, hän säpsähtää tai kääntyy katsomaan ovea.
+    Sama musiikin hetki antaa aina saman asennon, joten se jatkuu leikkausten yli, myös kesästä talveen. kaanny(e) = vartalon käännös, joka tehdään ennen kuin kädet jäävät reisille."""
+    e = _istuma(o, h, istuman_kartta())
     if kaanny:
         kaanny(e)
-    return AS.kasivarret_polvilla(e, elo=.8 * S_(e.tb, 18.55, 19.2), ennen=ennen)
+    return AS.kadet_lepaavat(e, _istuma(AS.hetkessa(o.t[0]), h, [(o.t[0] - 1, LEPO), (o.t[0] + 1, LEPO)]))
 
 
 # Kameran paikka hänen päästään: kesän viimeinen ja talven ensimmäinen kuva ovat sama kuva
@@ -653,7 +656,7 @@ def p14k(o):
     e.katso(keho(ALAS), .45 * (1 - S_(o.t, aa - .2, aa + 1.2)))
     e.katse(keho(ALAS), 1.0)
     h.tuulessa((.6, 1.0), .10)
-    DE.nayttele(o, h, e, .14, kangas=False)
+    DE.nayttele(o, h, e, .32)
     kii = lambda t: float(S_(t, aa + .10, aa + .85))
     import kooda
     kooda.luomet(h)                                                                       # suljettu luomi on poskea vaalea, ei tumma aukko
@@ -716,16 +719,16 @@ def p14b(o):
     alas = S_(o.t, oh + 4.9, va)
     ov = keho((.30, -.02, LAT + 1.40))
     kat = S_(o.t, oh + 1.6, oh + 2.7) * (1 - S_(o.t, oh + 4.9, va + .2))
-    e.katso(ov * kat[:, None] + keho(ALAS) * (1 - kat)[:, None], .42 * kat + .55 * alas)
-    e.katse(ov, S_(o.t, oh + 1.35, oh + 1.6) * (1 - alas))
-    DE.nayttele(o, h, e, .14, kangas=False)
+    e.katso(keho((.30, -.02, LAT + .92)) * kat[:, None] + keho(ALAS) * (1 - kat)[:, None], .60 * kat + .55 * alas)                    # ovi on 158 astetta hänen takanaan: pää kääntyy olan yli niin pitkälle kuin istuva ihminen kääntyy
+    e.katse(ov, .60 * S_(o.t, oh + 1.35, oh + 1.6) * (1 - alas))                              # silmät vain vähän päätä pidemmälle: äärimmilleen käännettynä näkyi pelkkä valkuainen
+    DE.nayttele(o, h, e, .32)
     import kooda
     kooda.luomet(h)
     au = lambda t: float(S_(t, oh + .16, oh + .34))                                        # silmät aukeavat
     sa = lambda t: float(S_(t, oh + .16, oh + .45) * (1 - S_(t, oh + 2.8, oh + 5.0)))      # säpsähdys
-    h.ilmeile(o.ruudut, o.t, lambda t: {"kiinni": .96 * (1 - au(t)), "hellyys": 1.0 - .85 * float(S_(t, oh + .3, oh + 1.2)), "ilo": .55 * (1 - au(t)), "tarkkana": 1.15 * sa(t), "toivo": .55 * float(S_(t, oh + 1.6, oh + 2.8) * (1 - S_(t, oh + 4.0, oh + 5.6))), "suru": .80 * float(S_(t, oh + 4.2, va))}, raapays=False)
-    HU.Huuru(o, h, vali=2.7, voima=1.1)
-    a = DE.seuraa(o, h, (1.7, -2.6, 1.6), (0, 0, .75), 34, 1.2, (.50, .66, 1.0), "Kuutamo")
+    h.ilmeile(o.ruudut, o.t, lambda t: {"kiinni": .96 * (1 - au(t)), "hellyys": 1.0 - .85 * float(S_(t, oh + .3, oh + 1.2)), "ilo": .55 * (1 - au(t)), "tarkkana": 1.15 * sa(t), "toivo": .24 * float(S_(t, oh + 1.6, oh + 2.8) * (1 - S_(t, oh + 4.0, oh + 5.6))), "suru": .80 * float(S_(t, oh + 4.2, va))}, raapays=False)
+    HU.Huuru(o, h, vali=2.7, voima=1.1, yo=YO_HUURU)
+    a = DE.seuraa(o, h, (1.7, -2.6, 2.9), (0, 0, .80), 46, 1.2, (.50, .66, 1.0), "Kuutamo")          # kuu paistaa ylhäältä: vaakatasosta tullut valo jätti otsaan harmaan läiskän, kun hän katsoo ylös ovelle
     b = DE.seuraa(o, h, (-2.4, -1.6, 1.2), (0, 0, .7), 26, 1.4, (.46, .62, 1.0), "Lumen heijaste")
     AL.vain(o, (a, b), h.osat)
     N.valo(o.s, (-1.8, -3.6, 3.4), (.3, 0, LAT + 1.3), 130, 1.2, (.50, .66, 1.0), "Kuu oveen")
@@ -747,7 +750,7 @@ def p14d(o):
     e.katse(ov * (1 - alh)[:, None] + lu * alh[:, None], .9)
     DE.nayttele(o, h, e, .12, kangas=False)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .72, "hellyys": .15})
-    HU.Huuru(o, h, vali=2.7, voima=1.1)
+    HU.Huuru(o, h, vali=2.7, voima=1.1, yo=YO_HUURU)
     a = DE.seuraa(o, h, (-1.6, -3.0, 2.6), (0, 0, 1.4), 22, 1.2, (.50, .66, 1.0), "Kuutamo")
     b = DE.seuraa(o, h, (2.8, -2.2, 2.0), (0, 0, 1.5), 44, 1.2, (.46, .62, 1.0), "Lumen heijaste")
     AL.vain(o, (a, b), h.osat)

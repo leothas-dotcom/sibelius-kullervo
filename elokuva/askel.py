@@ -254,9 +254,9 @@ class Sellaisenaan(M.Esitys):
         self.suunta = np.unwrap(np.arctan2(f[:, 0], f[:, 2]))
 
 
-def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None, reisille=True):
+def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None):
     """Istuva ihminen tallenteesta sellaisenaan: selkä, pää, kädet ja jalkojen asento ovat oikean ihmisen (Niko 27.12.2026: asennot motion capturesta, ei koodata). Laskettu istuminen näytti hiipparilta ja sormet kynsiltä.
-    kartta = [(musiikin hetki, tallenteen hetki)]. paikka = (x, y) lantio, suunta 0 = -y, istuin = istuinpinnan korkeus, lattia = korkeus, jolla kengät ovat. Vain korkeus sovitetaan paikkaan: lantio istuimelle ja pohjat lattialle.
+    kartta = [(musiikin hetki, tallenteen hetki)]. paikka = (x, y) lantio, suunta 0 = -y, istuin = istuinpinnan korkeus, lattia = korkeus, jolla kengät ovat. Vain korkeus sovitetaan paikkaan: lantio istuimelle ja pohjat lattialle. Kädet jäävät niin kuin tallenteessa: jalkojen päälle ne laskee kasivarret_lepaamaan.
     Hyviä pätkiä (CMU): 13_04 4,5-6,7 matala istuin, kyynärvarret reisillä, kädet roikkuvat · 14_31 3,0-6,5 sama ryhdikkäämpänä · 13_05 18,5-23,5 kädet yhdessä (menevät toistensa läpi) · 82_05 maassa: 8,0-9,6 käsi kasvoilla, 9,8-10,8 käsi putoaa, 11-12,6 kyynärvarret polvilla."""
     a = kartta[0][1] if kohta is None else kohta
     p = M.Esitys(h.luut, tallenne, [(0.0, 0.0), (1000.0, 1000.0)], np.linspace(a - .3, a + .3, 7), lukitse=False, kierto_alku=0.0)
@@ -278,17 +278,9 @@ def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None, r
                 e.G[l] = np.tile(M.Ry(np.array(k)), (e.n, 1, 1))
         e._kaksi(f"upperleg01.{q}", f"lowerleg01.{q}", f"foot.{q}", [f"upperleg01.{q}", f"upperleg02.{q}"], [f"lowerleg01.{q}", f"lowerleg02.{q}"], [], np.tile([n0[0], z, n0[2]], (e.n, 1)), np.ones(e.n), e.G[f"upperleg01.{q}"] @ np.array([0, 0, 1.0]))
     e._hengita()
-    if reisille:                                                                          # False: tallenteen kädet ovat istuimella eivätkä reisillä
-        _reisien_paalle(e)
     return e
 
 
-# Kyynärvarret polvilla, ranteet löysästi ristissä: haettu Kullervon omasta vaatteisesta kehosta (sovitus.py), ei arvattu. kohta = missä kyynärvarren akseli kulkee polven yli (polven akseleissa: reittä pitkin, ylös, sivulle; m),
-# suunta = kyynärvarren suunta (sivulle, ylös, eteen), liuku = matka kyynärpäästä siihen kohtaan
-POLVILLA = {
-    "L": dict(kohta=[-.0329, .1453, .0483], suunta=[-0.7065, -0.0656, 0.7047], liuku=.056),
-    "R": dict(kohta=[-.0267, .0815, -.1159], suunta=[0.2995, -0.628, 0.7182], liuku=.102)}
-RANNE0 = np.array([-.002, .245, .118])                                                 # tallenteen 13_05 ranteiden keskipaikka polvien keskeltä, kun vartalo on oikaistu 28 astetta (19,2-23,2 s)
 SELKA = {"spine05": .40, "spine04": .65, "spine03": .85, "neck01": .9, "neck02": .7, "neck03": .5, "head": .25}
 
 
@@ -304,77 +296,93 @@ def oikaise(e, aste):
     return e
 
 
-def kasivarret_polvilla(e, V=POLVILLA, elo=.8, raja=.045, ennen=None):
-    """Kyynärvarret lepäävät polvien päällä ja kädet riippuvat vapaina niiden edessä. Kosketuskohta pysyy polvessa joka ruudulla, ja kyynärpää liukuu sen verran kuin olkapää liikkuu, joten mikään ei mene läpi eikä leiju.
-    elo (luku tai joka ruudulle oma) = kuinka paljon tallenteen käsien liikkeestä jää (enintään raja metriä): kädet liikkuvat yhdessä, eivät toistensa läpi. Kutsutaan viimeisenä, vartalon käännösten jälkeen; ennen = (G, P) ennen käännöstä: kädet lepäävät paikallaan, vaikka hartiat kääntyvät."""
-    P, y = e.P(), np.array([0, 1.0, 0])
-    var = sum(P[f"wrist.{p}"] - P[f"lowerleg01.{p}"] for p in "LR") / 2 - RANNE0
-    var = var * np.broadcast_to(np.asarray(elo, float), (e.n,))[:, None]
-    var = var * (np.tanh(np.linalg.norm(var, axis=1) / raja) * raja / (np.linalg.norm(var, axis=1) + 1e-9))[:, None]
-    for p in "LR":
-        H_, K_, S, E0, W0 = (P[f"{l}.{p}"] for l in ("upperleg01", "lowerleg01", "upperarm01", "lowerarm01", "wrist"))
-        t = K_ - H_
-        t = t / np.linalg.norm(t, axis=1, keepdims=True)
-        n = y - t * (t @ y)[:, None]
-        n /= np.linalg.norm(n, axis=1, keepdims=True)
-        c = V[p]["kohta"]
-        X = K_ + t * c[0] + n * c[1] + np.cross(t, n) * c[2]
-        l1, l2 = np.linalg.norm(E0 - S, axis=1), np.linalg.norm(W0 - E0, axis=1)
-        f = np.array(V[p]["suunta"]) * (l2 - V[p]["liuku"])[:, None] + var
-        f /= np.linalg.norm(f, axis=1, keepdims=True)
-        d = X - S
-        m = np.linalg.norm(d, axis=1)                                                     # olkavarsi yltää vain, jos kyynärvarren linja kulkee tarpeeksi läheltä olkapäätä: muuten kyynärvarsi kääntyy pehmeästi kohti sitä
-        d1 = d / m[:, None]
-        si = f - d1 * (f * d1).sum(1)[:, None]
-        ku, yl = np.arctan2(np.linalg.norm(si, axis=1), (f * d1).sum(1)), np.arcsin(np.clip(.97 * l1 / m, 0, 1))
-        ku = ku - .05 * np.logaddexp(0, (ku - yl) / .05 + 1)
-        f = d1 * np.cos(ku)[:, None] + si / np.linalg.norm(si, axis=1, keepdims=True) * np.sin(ku)[:, None]
-        b = (d * f).sum(1)
-        j = np.sqrt(np.maximum(b * b - (d * d).sum(1) + l1 ** 2, 0))                      # |X - s f - S| = olkavarren pituus
-        s = b - j                                                                         # kyynärpää on kosketuskohdan takana
-        E = X - s[:, None] * f
-        R1 = M.suunta_kierto(E0 - S, E - S)
-        G, Q = ennen or (e.G, P)
-        d = Q[f"wrist.{p}"] - Q[f"lowerarm01.{p}"]
-        R2 = M.suunta_kierto(d, f)
-        for l in e.G:
-            if l.endswith("." + p) and l.startswith("upperarm"):
-                e.G[l] = R1 @ e.G[l]
-            elif l.endswith("." + p) and l.startswith(("lowerarm", "wrist", "finger", "metacarpal")):
-                e.G[l] = R2 @ G[l]
+def rennot_hartiat(e, h):
+    """Hartiat laskeutuvat alas ja pää nousee vaakatasoon: solisluun, olkapään, niskan ja pään asento selkään nähden rennolta istujalta (RENTO) hänen omassa vauhdissaan. Selkä, käsivarsien suunta ja kädet jäävät tallenteesta e.
+    Kun ihminen nojaa painonsa käsiin, hartiat nousevat; Kullervolla se näytti siltä, että ne ovat korvissa (Niko, katselu 12)."""
+    n, a, b = RENTO
+    x = M.Esitys(h.luut, n, edestakaisin(e.t, a, b, 3.1), e.t, lukitse=False, rauha=.12)
+    G, X = K.taydenna(h.luut, e.G, e.n), K.taydenna(h.luut, x.G, x.n)
+    for l in ("neck01", "neck02", "neck03", "head", *(f"{q}.{p}" for p in "LR" for q in ("clavicle", "shoulder01"))):
+        v = h.luut[l]["vanh"]
+        e.G[l] = G[l] = G[v] @ np.swapaxes(X[v], 1, 2) @ X[l]
     return e
 
 
-def _reisien_paalle(e, reisi=(.092, .072), saari=.060, hiha=.046, kasi=.026):
-    """Kullervon reidet ovat paksummat kuin tallenteen ihmisen: kyynärvarsi, joka hänellä lepäsi reidellä, meni reiden sisään. Koko käsivarsi kiertyy olkapäästä ylös juuri sen verran, että se lepää reiden päällä. Kulma on sama koko otoksen, joten liike on tallenteen."""
-    P = e.P()
-    x = P["upperarm01.L"] - P["upperarm01.R"]
-    x = x * [1, 0, 1]
-    x /= np.linalg.norm(x, axis=1, keepdims=True)
-    u = np.linspace(0, 1, 9)[None, :, None]
-    jana = lambda a, b: a[:, None] * (1 - u) + b[:, None] * u
-    jalat = []
-    for q in "LR":
-        jalat += [(jana(P[f"upperleg01.{q}"], P[f"lowerleg01.{q}"]), reisi[0] + (reisi[1] - reisi[0]) * u[0, :, 0]), (jana(P[f"lowerleg01.{q}"], P[f"foot.{q}"]), np.full(9, saari))]
-    ketju = ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02", "wrist")
-    for q in "LR":
-        alku = {f"{l}.{q}": e.G[f"{l}.{q}"].copy() for l in ketju}
-        for aste in np.arange(0, 31, 1.5):
-            R = M.kierto_akselista(x, np.full(e.n, -np.radians(aste)))                          # eteen ja ylös
-            for l, g in alku.items():
-                e.G[l] = R @ g
-            Q = e.P()
-            f0 = e.luut[f"finger3-1.{q}"]["paa"] - e.luut[f"wrist.{q}"]["paa"]
-            karki = Q[f"wrist.{q}"] + np.einsum("nij,j->ni", e.G[f"wrist.{q}"], f0) * 1.5
-            vara = 9.0
-            for a, b, r in ((Q[f"lowerarm01.{q}"], Q[f"wrist.{q}"], hiha), (Q[f"wrist.{q}"], karki, kasi)):
-                A = jana(a, b)
-                for J, rj in jalat:
-                    d = np.linalg.norm(A[:, :, None] - J[:, None], axis=3) - rj[None, None] - r
-                    vara = min(vara, float(np.percentile(d.min((1, 2)), 3)))
-            if vara > -.004:
-                break
-        M.VIESTIT.append(f"ISTUU {q}: käsivarsi {aste:.0f} astetta ylös, vara reiteen {1000 * vara:.0f} mm")
+RENTO = ("14_31", 4.0, 5.2)                                                            # rento istuja (CMU): sama ihminen kuin bussipysäkin penkillä
+
+
+def edestakaisin(t, a, b, kesto):
+    """[(musiikin hetki, tallenteen hetki)]: tallenteen pätkä a-b edestakaisin, yksi suunta kesto sekuntia. Hetket tulevat musiikin omasta kellosta, joten liike jatkuu samana leikkausten yli."""
+    k0, k1 = int(np.floor(t[0] / kesto)) - 1, int(np.ceil(t[-1] / kesto)) + 1
+    return [(k * kesto, (a, b)[k % 2]) for k in range(k0, k1 + 1)]
+
+
+def rento_vartalo(e, h, aste=0.0, hetki=None):
+    """Selkä, niska ja hartiat rennolta istujalta tallenteen omassa vauhdissa: olkapäät 13 cm niskan tyven alapuolella niin kuin seistessä. Maassa istuvalla (82_05) ne olivat 1 cm eli korvissa (Niko, katselu 12). Käsivarsien suunta jää tallenteesta e.
+    aste = selkä näin paljon pystympään, hetki = pysäytetty tallenteen hetki (lepoasento, johon kädet jäävät: kadet_lepaavat)."""
+    n, a, b = RENTO
+    kartta = edestakaisin(e.t, a, b, 3.1) if hetki is None else [(e.t[0] - 1, hetki), (e.t[-1] + 1, hetki)]
+    x = M.Esitys(h.luut, n, kartta, e.t, lukitse=False, kierto_alku=0.0, rauha=.12)
+    f = lambda G: float(np.arctan2(G[:, 0, 2].mean(), G[:, 2, 2].mean()))
+    Y = M.Ry(np.array(f(e.G["root"]) - f(x.G["root"])))
+    for l in e.G:
+        if l.startswith(("spine", "neck", "head", "clavicle", "shoulder")):
+            e.G[l] = Y @ x.G[l]
+    kadet = {l: g.copy() for l, g in e.G.items() if l.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal"))}
+    oikaise(e, aste)
+    if hetki is None:
+        e._hengita()
+    e.G.update(kadet)
+    return e
+
+
+def _suunta(alas, sivulle, sg):
+    """Yksikkösuunta kehon akseleissa: alas ja sivulle (astetta), ihminen katsoo +z. sg = 1 vasen, -1 oikea."""
+    a, b = math.radians(alas), math.radians(sivulle)
+    return np.array([[math.cos(a) * math.sin(b) * sg, -math.sin(a), math.cos(a) * math.cos(b)]])
+
+
+def kasivarret_lepaamaan(e, kulmat):
+    """Käsivarret tallenteen asennosta siihen lähimpään asentoon, jossa kyynärvarsi ja käsi lepäävät jalan päällä: Kullervon mitat ovat eri kuin tallenteen ihmisen. Kierto on sama koko otoksen, joten liike on tallenteen.
+    kulmat = {"L": (tallenteen suunta, sovitettu suunta, ranne)}: olkavarsi alas ja sivulle, kyynärvarsi alas ja sivulle (astetta); ranne = käsi roikkuu näin monta astetta alaspäin kyynärvarresta niin kuin rento käsi.
+    Haettu housujen oikeasta pinnasta Blenderissä (muokkaimineen), ei arvattu: sovitus.py:n karkeat reidet ovat 2-3 cm liian paksut, ja niitä vasten sovitetut kädet jäivät leijumaan (29.12.2026)."""
+    for p, (a, b, ranne) in kulmat.items():
+        su = lambda x, y, sg=1 if p == "L" else -1: _suunta(x, y, sg)
+        R1 = M.suunta_kierto(su(*a[:2]), su(*b[:2]))[0]
+        R2 = M.suunta_kierto(su(*a[2:]) @ R1.T, su(*b[2:]))[0] @ R1
+        u = su(*b[2:])[0]
+        R3 = M.kierto_akselista(np.cross(u, [0, -1.0, 0])[None], np.array([math.radians(ranne)]))[0]
+        for l in e.G:
+            if l.endswith("." + p) and l.startswith("upperarm"):
+                e.G[l] = R1 @ e.G[l]
+            elif l.endswith("." + p) and l.startswith("lowerarm"):
+                e.G[l] = R2 @ e.G[l]
+            elif l.endswith("." + p) and l.startswith(("wrist", "finger", "metacarpal")):
+                e.G[l] = R3 @ R2 @ e.G[l]
+    return e
+
+
+def kadet_lepaavat(e, lepo, puolet="LR"):
+    """Kädet pysyvät siinä, missä ne lepäävät (lepo = sama asento yhdellä hetkellä), vaikka hartiat elävät, hän säpsähtää tai vartalo kääntyy: ranne ja sormet paikallaan, kyynärpää antaa periksi. Lepäävä käsi, joka liukuu tai nousee, näyttää huitomiselta (Niko, katselu 12)."""
+    for l in e.G:                                                                            # istuvan lantio ja jalat ovat paikallaan: ennen ne asettuivat joka otoksessa sentin eri kohtaan, ja lepäävä käsi oli toisessa ilmassa ja toisessa housujen sisällä
+        if l.startswith(("root", "pelvis", "upperleg", "lowerleg", "foot", "toe")):
+            e.G[l] = np.repeat(lepo.G[l][:1], e.n, 0)
+    e.L = np.repeat(lepo.L[:1], e.n, 0)
+    R = lepo.P()
+    for p in puolet:
+        S, E, W = (R[f"{l}.{p}"][0] for l in ("upperarm01", "lowerarm01", "wrist"))
+        k = E - (S + W) / 2
+        e._kaksi(f"upperarm01.{p}", f"lowerarm01.{p}", f"wrist.{p}", [f"upperarm01.{p}", f"upperarm02.{p}"], [f"lowerarm01.{p}", f"lowerarm02.{p}"], [], np.tile(W, (e.n, 1)), np.ones(e.n), np.tile(k / np.linalg.norm(k), (e.n, 1)), tasan=True)
+        for l in e.G:
+            if l.endswith("." + p) and l.startswith(("wrist", "finger", "metacarpal")):
+                e.G[l] = np.repeat(lepo.G[l][:1], e.n, 0)
+    return e
+
+
+def hetkessa(t):
+    """Kolme ruutua samaa hetkeä: lepoasennon laskemiseen."""
+    import types
+    return types.SimpleNamespace(t=t + np.arange(3) / 24, t0=t, t1=t + .1, n=3)
 
 
 def _tallenne_haarallaan(self, jal, maassa, p, haara):

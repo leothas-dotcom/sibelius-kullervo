@@ -49,7 +49,7 @@ if __name__ == "__main__":
     VIDEO, U, V = sys.argv[1], Path(sys.argv[2]), set(sys.argv[3:])
     U.mkdir(parents=True, exist_ok=True)
     A = {Path(f).stem: f for f in sorted(glob.glob(str(B / "asennot/*/*/*.npz")), key=os.path.getmtime)}                                  # uusin mittaus voittaa
-    O = [(n, j, x, len(range(0, round((y - x) * 24), 2))) for j in JAKSOT for n, x, y in json.load(open(B / f"{LEV}_{j}_filmi/otokset.json")) if not V or n in V]
+    O = [(n, j, x, len(range(0, round((y - x) * 24), 2))) for j in JAKSOT for n, x, y in json.load(open(B / f"{LEV}_{j}_4k/otokset.json")) if not V or n in V]
     with ThreadPoolExecutor(4) as ex:
         T = [q for q in ex.map(otos, O) if q]
     for k, a in enumerate(range(0, len(T), 12)):

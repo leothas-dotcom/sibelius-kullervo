@@ -331,9 +331,25 @@ class Pollo:
         pi = _sek(.040, .052, vat) * r.uniform(.85, 1.2, n) * _sek(1.0, .8, S_(P[:, 1], .26, .33))
         J_.kortit("keho", P - Nn * .002, D, Nn, pi, pi * .27, r, c, 5, 3, nosto=.17 + .05 * vat + r.normal(0, .03, n), kaarre=.30, vi=_sek(.35, .85, vat) * (r.random(n) < .75), ra=_sek(.62, .38, vat), tih=520.0, fr=.80)
 
+        ju = [V[:, 1], np.repeat(P[:, 1], 15)]                                           # joka pisteen höyhenen juuri kehon akselilla, niskan kiertoa varten
         # untuva: ohuet haituvat pehmentävät ääriviivan
         i = r.choice(n, int(7000 * ti), p=(lambda x: x / x.sum())(_sek(.5, 1.2, vat) * (1.02 - S_(P[:, 1], .24, .31))))
         J_.kortit("keho", P[i] + r.normal(0, .004, (len(i), 3)), D[i] + r.normal(0, .28, (len(i), 3)), Nn[i], pi[i] * r.uniform(.5, .9, len(i)), .00015, r, c[i], 4, 2, nosto=.30 + r.normal(0, .10, len(i)), kaarre=.45, fr=0.0, lap=.3)
+        self.juuri = np.concatenate([*ju, np.repeat(P[i, 1], 8)])
+
+    def _niska(self, kierto):
+        """Keho, kun pää on kääntynyt kierto rad: pöllön kaula on höyhenpuvun sisällä, joten höyhenet liukuvat kehon pintaa pitkin mukana, täysi kierto pään tasalla ja nolla hartioissa. Jokainen höyhen kiertyy kokonaisena juurensa mukana ja kallistuu hieman kierteen suuntaan. Kun pää on suorassa, keho on täsmälleen ennallaan."""
+        V = self.rest[self.ix["keho"]]
+        if abs(kierto) < 1e-6:
+            return V
+        u, a, b = self.juuri, .19, .335
+        x = np.clip((u - a) / (b - a), 0, 1)
+        vino = np.clip(kierto * 6 * x * (1 - x) / (b - a) * .5, -5.0, 5.0)                # rad metrillä: kallistus enintään noin 27 astetta, ettei höyhen veny
+        k = kierto * x * x * (3 - 2 * x) + vino * (V[:, 1] - u)
+        s, c, rx, rd = np.sin(k), np.cos(k), np.maximum(_rx(u), .01), np.maximum(_rd(u), .01)
+        p, q = V[:, 0] / rx, V[:, 2] / rd
+        t = 1 + .09 * min(abs(kierto) / .9, 1.0) * (1 - .75 * float(S_(abs(kierto), .9, 1.7))) * S_(u, .235, .315)                     # kääntyneen kaulan höyhenet pöyhistyvät naamakehän alle, joten pään reuna ei jää irti kehosta
+        return np.stack([(p * c - q * s) * rx * t, V[:, 1], (q * c + p * s) * rd * t], 1)
 
     def _paa(self, ti):
         J_, r = self.j, self.r
@@ -614,7 +630,7 @@ class Pollo:
         keho = lambda V: lon + k * ((V - [0, LONKKA_U, LONKKA_D]) @ Bk)
         out = np.empty_like(self.rest)
         ix = self.ix
-        out[ix["keho"]] = keho(self.rest[ix["keho"]])
+        out[ix["keho"]] = keho(self._niska(q.get("paa", (0, 0, 0))[0]))
         w = self._siipi(lev, isku, laaj)
         n = len(self.w["q"])
         for a, s in (("vas", 1), ("oik", -1)):

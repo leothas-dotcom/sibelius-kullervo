@@ -143,7 +143,7 @@ def sylissa(e):
     nv /= np.linalg.norm(nv)
     e.ote("R", "kammen", r + (po - r) * .74 + nv * .129 - siv * .004, nv, sormet=u + siv * .16, nojaa=True, kourat=.16, kyynar=-siv * .32 - y * .92 - ete * .25)
     f = e.G["wrist.L"][0] @ (e.luut["finger3-1.L"]["paa"] - e.luut["wrist.L"]["paa"]) * [1, 0, 1]
-    e.kasi("L", P["wrist.L"] + y * .030, 1.0, kammen=(f, -y))
+    e.kasi("L", P["wrist.L"] - y * .018, 1.0, kammen=(f, -y))                              # housujen oikeasta pinnasta mitattuna käsi jäi 5 cm ilmaan (29.12.2026)
 
 
 def p02(o):
@@ -222,7 +222,7 @@ def _kartalla(o):
         k = SA.Kartta(o, **SA.KARTTA_KOTI)
         SA.kartan_jatke(k)
         SA.Reitti(o, SA.kotimatkalla, alku=SA.kotialku(), helmet=SA.kotihelmet())
-        SA.Tahtikaaret(o, SA.kotikierto, lambda t: .55 + .45 * float(S_(t, tl + 1.0, T("laajennus"))), SA.NAPA, n=2300, suunta=1, ranta=(-.028, -.012), teho=.85, pisin=.80, kansi=.55, napatahti=True)
+        SA.Tahtikaaret(o, SA.kotikierto, lambda t: .55 + .45 * float(S_(t, tl + 1.0, T("laajennus"))), SA.NAPA, n=2300, suunta=1, R=50000.0, ranta=(-.060, -.055), teho=.85, pisin=.80, kansi=.55, napatahti=True)
         o.joka(lambda t, i: DE._saada(k.m, "teho", SA.kotivalo(t) + 3.0 * math.exp(-max(t - tl, 0) / .5)))      # käyrät välähtävät lautasella, johon leikataan
         C, K, mm = SA.kotilento()(o)
     o.kamera(lambda t, i: (C[i], K[i], mm[i]), None, keinu=0)

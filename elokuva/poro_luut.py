@@ -33,7 +33,7 @@ try:
     for n, h in zip(nim, ulos["s_lepo"]): print("stag", n, h.round(2).tolist(), file=loki)
     arm.animation_data_create()
     for t in arm.animation_data.nla_tracks: t.mute = True
-    for l in ("Gallop", "Walk", "Eating", "Idle"):
+    for l in ("Gallop", "Walk", "Eating", "Idle", "Idle_HitReact_Left", "Gallop_Jump"):
         a = bpy.data.actions[l]; arm.animation_data.action = a
         if len(a.slots): arm.animation_data.action_slot = a.slots[0]
         q = np.arange(a.frame_range[0], a.frame_range[1] + .01, .5 if l != "Eating" else 2); X = []

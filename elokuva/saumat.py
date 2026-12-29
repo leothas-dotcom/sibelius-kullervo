@@ -206,6 +206,8 @@ class Kartta:
 
 class Reitti:
     """Valopiste tiellä ja sen jättämä reitti: helmi jokaisella kahdeksasosalla, ohut viiva niiden välissä. matka(t) = piste tiellä (m); valmis = koko reitti on jo piirretty; helmet = helmien hetket; dz = kartan korkeus näyttämöllä; esiin(t) 0..1 = piste ja reitti syttyvät."""
+    VIIVA = 60000
+
     def __init__(self, o, matka, valmis=False, alku=-1.0, helmet=None, dz=0.0, esiin=None):
         import pinta as PP
         self.o, self.matka, self.valmis, self.alku = o, matka, valmis, alku                    # alku: reitti piirtyy vasta tästä kohdasta (m)
@@ -213,14 +215,11 @@ class Reitti:
         he = np.asarray(HELMET if helmet is None else helmet)
         hs = matka(he)
         pit = 2.0 * (len(tie()) - 1)
-        vi = np.r_[np.arange(0, 900, .2), np.arange(900, pit - 150, .5 if os.environ.get("TARKKA") == "1" else 1.5), np.arange(pit - 150, pit, .2)]        # päissä kamera on lähellä: siellä viiva on tiheämpi
-        self.s = np.r_[vi, hs]
-        self.t = np.r_[np.full(len(vi), -1e9), he]
-        self.P = paikka(self.s) + self.dz
-        self.h = np.r_[np.zeros(len(vi)), np.ones(len(he))]
+        self.s, self.t, self.P = hs, he, paikka(hs) + self.dz                               # helmet
+        self.vs = np.arange(0, pit, 2.0)                                                   # viivan pisteet ladotaan joka ruudulla tälle radalle
         self.tie = paikka(2.0 * np.arange(len(tie()))) + self.dz                          # talteen: renderoinnin aikana toinen_maa ei ole enää voimassa
         self.obs = []
-        for nimi, te, n in (("Reitti", 3.0, len(self.s)), ("Piste", 26.0, 1)):
+        for nimi, te, n in (("Reitti", 3.0, self.VIIVA + len(hs)), ("Piste", 26.0, 1)):
             m, s, ul = uusi(nimi)
             s.t.links.new(s.n("ShaderNodeEmission", {"Color": (1.0, .62, .25) if nimi == "Reitti" else (1.0, .84, .62), "Strength": s.arvo("teho", te)}).outputs[0], ul.inputs[0])
             me = bpy.data.meshes.new(nimi)
@@ -234,14 +233,31 @@ class Reitti:
 
     def paivita(self, t, i):
         c = np.array(self.o.kam.location)
-        d = np.linalg.norm(self.P - c, axis=1)
-        q = self.P + np.column_stack([0 * d, 0 * d, np.minimum(7, .4 + d * .012)])
-        raja = 1e9 if self.valmis else self.matka(t)
-        k = float(self.esiin(t)) * np.maximum(.10, d * .00085) * (1 + 1.4 * self.h) * (self.s <= raja) * (self.s >= self.alku) * (1 + 1.6 * self.h * np.exp(-np.clip(t - self.t, 0, 99) / .22))
+        R = np.array(self.o.kam.rotation_quaternion.to_matrix())
+        esiin = float(self.esiin(t))
+        nosta = lambda P, d: P + np.column_stack([0 * d, 0 * d, np.minimum(7, .4 + d * .012)])
+        koht = lambda s: np.column_stack([np.interp(s / 2.0, np.arange(len(self.tie)), self.tie[:, a]) for a in range(3)])
         p = np.array([np.interp(self.matka(t) / 2.0, np.arange(len(self.tie)), self.tie[:, c]) for c in range(3)])
         pd = np.linalg.norm(p - c)
         p = p + [0, 0, min(9, .5 + pd * .014)]
-        for ob, co, kk in ((self.obs[0], q, k), (self.obs[1], p[None], np.array([max(.15, pd * .0042)]) * float(self.esiin(t)))):
+        pr = max(.15, pd * .0042)
+        # viiva: pisteitä sitä tiheämmässä, mitä lähempänä kameraa ollaan, joten se on joka kohdassa yhtä leveä ja ehjä
+        a, b = max(0.0, self.alku), float(self.vs[-1] if self.valmis else self.matka(t))
+        g = np.linspace(a, max(b, a + 1e-3), 6000)
+        w = 1 / np.maximum(np.linalg.norm(koht(g) - c, axis=1), 1.0)
+        u = np.r_[0, np.cumsum((w[1:] + w[:-1]) / 2)]
+        v = koht(np.interp(np.linspace(0, u[-1], self.VIIVA), u, g))
+        dv, dh = np.linalg.norm(v - c, axis=1), np.linalg.norm(self.P - c, axis=1)
+        v, q = nosta(v, dv), nosta(self.P, dh)
+        # helmi kasvaa viivasta esiin vasta, kun valopiste on siitä selvästi irti: muuten ne sulavat yhteen soikeaksi
+        yks = lambda x: (x - c) / np.linalg.norm(x - c, axis=-1, keepdims=True)
+        vali = np.linalg.norm(yks(q) - yks(p), axis=1) / (pr / np.linalg.norm(p - c))
+        kh = dh * .00085 * (1 + 1.4 * S_(vali, 2.6, 5.0) * (1 + 2.0 * np.exp(-np.clip(t - self.t, 0, 99) / .22))) * (self.s <= b) * (self.s >= self.alku)
+        q, k = np.vstack([v, q]), np.r_[dv * .00085, kh] * esiin
+        for ob, co, kk in ((self.obs[0], q, k), (self.obs[1], p[None], np.array([pr]) * esiin)):
+            if ob.parent is None:                                                          # reitti ja piste kulkevat kameran mukana sulkimen ajan: liike-epäterävyys ei venytä pistettä soikeaksi (katselu 12: "siittiö")
+                ob.parent = self.o.kam
+            co = (co - c) @ R
             ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
             ob.data.attributes["koko"].data.foreach_set("value", kk.astype(np.float32))
             ob.data.update(); ob.update_tag()
@@ -448,6 +464,7 @@ def taivas_pois(o, maara):
 
 class Tahtikaaret:
     """Tähtitaivas kartan yllä: jokainen tähti piirtää taivaannavan ympäri kaarta niin kuin yön yli valotetussa kuvassa. Tunnit kuluvat. kierto(t) = kuljettu kulma (rad), voima(t) 0..1, napa = suunta (atsimuutti, korkeus).
+        R = tähtien etäisyys: sen on oltava suurempi kuin kartan kaukaisin reuna, jolloin maasto itse peittää tähdet täsmälleen näkyvään taivaanrantaan asti (14 km oli kartan reunaa lähempänä, ja tähdet paistoivat maaston läpi).
         suunta: -1 = oikea kierto pohjoisnavan ympäri (etelään päin katsottaessa vasemmalta oikealle, pohjoiseen päin vastapäivään), ranta = korkeus (sin), jolla tähdet syttyvät horisontin yllä, pisin = vanan pituus (rad),
         kansi = kuinka laajalta navan ympäriltä tähtiä on (1 - cos kulma), napatahti = kirkas tähti melkein navassa: se pysyy paikallaan, kun muut kiertävät."""
     def __init__(self, o, kierto, voima, napa, n=1500, R=14000.0, leveys=.00060, siemen=8, suunta=1, ranta=(.015, .12), teho=.55, pisin=1.55, kansi=1.62, napatahti=False):
@@ -639,7 +656,7 @@ def kotikierto(t):
 # **Tähdet kiertävät MYÖTÄPÄIVÄÄN: nousevat vasemmalta, kulkevat yli ja laskevat oikealle.** Niko on sanonut tämän kahdesti (katselu 6 ja 28.12.2026 klo 17.2x: "Miksi sä yrität koko ajan laittaa nyt pyörimään vastapäivää?"): suuntaa ei muuteta.
 # Kaaren muoto on ympyrän kaari (Niko, katselu 10: "nyt se on tuommoinen laakea (...) pitäisikö se olla enemmän niin kuin ympyrän kaari?"): kiertokeskus on edessä siinä suunnassa, mihin reitti vie, joten tähdet nousevat ja laskevat ympyröinä sen ympäri. Ennen keskus oli kaukana horisontin alla ja kaaret laakeita.
 KATSE = math.radians(60)
-NAPA = (math.radians(61.0), math.radians(6.0))                                         # keskellä paikallaan pysyvä Pohjantähti vähän taivaanrannan yläpuolella (Niko 28.12.2026: "voisiko pohjantähti olla vähän korkeammalla horisontissa?")
+NAPA = (math.radians(61.0), math.radians(4.0))                                         # keskellä paikallaan pysyvä Pohjantähti vähän taivaanrannan yläpuolella (Niko 28.12.2026: "voisiko pohjantähti olla vähän korkeammalla horisontissa?"; katselu 12: "vähän matalammalla", kun se oli 6 astetta)
 
 
 # ---------- maailma ja taivas täyteen ----------

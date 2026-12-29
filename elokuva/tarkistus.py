@@ -248,11 +248,11 @@ def ero(A, B):
 HYVAKSYTYT = {
     ("m*", "kyynärvarsi", "vartalo"): (70, "hiha hipaisee löysää neuletta kävellessä; Niko on kehunut kohtausta"),
     ("a01", "sormet", "reisi"): (35, "hän on kuvassa muutaman kuvapisteen kokoinen"),
-    ("*", "sormet", "reisi"): (12, "sormet housunkankaan poimussa, ei erotu kuvasta"), ("y21", "sormet", "reisi"): (22, "kaukokuva: hän on kuvassa muutaman kymmenen kuvapisteen kokoinen"),
+    ("*", "sormet", "reisi"): (12, "sormet housunkankaan poimussa, ei erotu kuvasta"), ("p14*", "sormet", "sääri"): (8, "lepäävän käden sormenpäät housunkankaan poimussa"), ("y21", "sormet", "reisi"): (22, "kaukokuva: hän on kuvassa muutaman kymmenen kuvapisteen kokoinen"),
     ("k02", "sormet", "reisi"): (40, "käsi on pylvään takana kolme ruutua"),
     ("k02", "kämmen", "reisi"): (12, "sama"),
     ("p12", "sormet", "pää"): (18, "ei näy: kamera on hänen selkänsä takana ja nyrkki pään toisella puolella; katsottu 4K-ruudusta 28.12."),
-    ("p03", "sääri", "s_lammitin"): (12, "yksi ruutu penkin takana, ei näy"),
+    ("p03", "sääri", "s_lammitin"): (14, "yksi ruutu penkin takana, ei näy"),
     ("p10", "kyynärvarsi", "vartalo"): (52, "käsi laskeutuu kylkeä pitkin kaksi ruutua, katsottu"),
     ("y02", "kyynärvarsi", "reisi"): (40, "kaukokuva pysäkistä: hän on 60 kuvapistettä korkea"),
     ("y17", "kyynärvarsi", "vartalo"): (52, "kolme ruutua kuvan reunassa selin"),
@@ -282,7 +282,7 @@ def lapimenot(otokset, jalki):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["lapi"]:                                                                                  # python elokuva/tarkistus.py lapi: läpimenojen tila koko elokuvasta
         sys.path.insert(0, str(Path(__file__).parent)); import levytys as LV
-        O = [(q[0], j) for j in ("alku", "metsa", "harju", "paluu", "koti") for q in json.load(open(f"build/elokuva/{LV.LEV}_{j}_luonnos/otokset.json"))]
+        O = [(q[0], j) for j in ("alku", "metsa", "harju", "paluu", "koti") for q in json.load(open(f"build/elokuva/{LV.LEV}_{j}_4k/otokset.json"))]
         pu, vi = lapimenot(O, LV.jalki)
         print(f"LÄPIMENOT: {len(O)} otosta, mittaamatta nykyisestä koodista {len(pu)}: {' '.join(pu)}")
         for n, a, b, mm, i, e0, e1 in vi: print(f"  LÄPI {n} {a} -> {b} {mm} mm, ruudut {e0}-{e1}, pahin {i}")

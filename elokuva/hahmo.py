@@ -36,7 +36,7 @@ ASUT = {
 
 ASUT["jaa"] = dict(ASUT["aikuinen"], huivi=False, reppu=0, lahje=.165, vaatteet=[
     ASUT["aikuinen"]["vaatteet"][0],
-    ("neule", VAATE / "shirts02_ccby/clothes/mindfront_knitted_sweater_01", None, None, dict(savy=(1, 1, 1), pohja=(.016, .054, .108), karheus=.95, untuva=.35, alue=(.10, .52), kohouma=2.2)),
+    ("neule", VAATE / "shirts02_ccby/clothes/mindfront_knitted_sweater_01", None, None, dict(savy=(.032, .125, .29), karheus=.95, untuva=.05, kohouma=1.0, rosoa=0)),
     ASUT["aikuinen"]["vaatteet"][2],
 ])
 
@@ -216,8 +216,8 @@ def m_kiilto(nimi, vari, karheus):
     return m
 
 
-def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, pohja=None, alue=(.0, .12), kohouma=1.3):
-    """Kangas kuvasta. sukka: tämän korkeuden (m, lepoasento) yläpuolella pinta värjätään siniseksi villaksi. Säädöt: marka, polya."""
+def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, pohja=None, alue=(.0, .12), kohouma=1.3, rosoa=.35):
+    """Kangas kuvasta. rosoa = oma hieno karheus kuvan oman pinnan päällä; valmiilla neuleella 0. sukka: tämän korkeuden (m, lepoasento) yläpuolella pinta värjätään siniseksi villaksi. Säädöt: marka, polya."""
     m, s, ulos = uusi(nimi)
     uv = s.n("ShaderNodeUVMap", ulos="UV")
     p = s.attr("lepo")
@@ -247,7 +247,7 @@ def m_vaate(nimi, diff, nor, savy=(1, 1, 1), karheus=.9, untuva=.2, sukka=None, 
     nurja = s.n("ShaderNodeNewGeometry", ulos="Backfacing")                          # hihan sisäpuoli on varjossa eikä kiillä nukkaa: muuten hihansuu näyttää valkoiselta
     v = s.vari(nurja, v, s.v("MULTIPLY", v, (.22, .22, .25)))
     b = s.n("ShaderNodeBsdfPrincipled", {"Base Color": v, "Roughness": s.m("SUBTRACT", karheus, s.m("MULTIPLY", ma, .45)), "Specular IOR Level": s.m("ADD", .22, s.m("MULTIPLY", ma, .3)),
-                                         "Sheen Weight": s.m("MULTIPLY", untuva, s.m("SUBTRACT", 1, nurja)), "Sheen Roughness": .45, "Normal": s.kuoppa(hieno, .35, .0016, n0)})
+                                         "Sheen Weight": s.m("MULTIPLY", untuva, s.m("SUBTRACT", 1, nurja)), "Sheen Roughness": .45, "Normal": s.kuoppa(hieno, rosoa, .0016, n0) if rosoa else n0})
     s.t.links.new(b.outputs[0], ulos.inputs[0])
     return m
 
@@ -522,6 +522,9 @@ class Ihminen:
         k = K.lue_keho(muoto)
         self.v = k["v"].astype(float)
         self.ko = self.v[:K.VARTALO_N, 1].max() / 1.747
+        # Kullervon villapaita on valmis neule täysin sellaisenaan (Mindfront, Knitted Sweater 01): oma muoto, oma pinta ja Blenderin kangaslaskenta. **Siihen ei lisätä omia kerroksia** (Niko 29.12.2026): levennys, piirretyt poimut, oma helma ja oma kaulus
+        # pilasivat sen viikoksi. Jos paita ei kelpaa, vaihdetaan malli. Vanhat kerrokset jäävät vain isän varjolle, joka on hyväksytty eikä saa muuttua, ja lapselle (II osa).
+        self.valmis_neule = muoto == "aikuinen" and self.nimi != "Sukulainen"
         self.luut, self.painot = K.lue_luusto(self.v)
         self._luusto()
         asu = ASUT[asu or muoto]
@@ -536,15 +539,17 @@ class Ihminen:
                 n = None
             q = K.lue_vaate(kansio, self.v, self.painot)
             if nimi_ == "housut":
-                self._lyhenna(q, asu["lahje"])
-                self._leikkaa(q, lambda c: c[:, 1] < self.luut["spine05"]["paa"][1] + .045 * self.ko)
+                self._lyhenna(q, asu["lahje"], self.valmis_neule)
+                if not self.valmis_neule:                                                    # Kullervolla on valmiit housut kokonaisina: katkaistu ja kuristettu vyötärö näytti kuminauhalta heti, kun paita oli oikean mittainen (Niko 29.12.2026)
+                    self._leikkaa(q, lambda c: c[:, 1] < self.luut["spine05"]["paa"][1] + .045 * self.ko)
                 yy = q["v"][:, 1] / self.ko                          # vyötärö kapenee neuleen alla: kangas ja housut eivät voi osua toisiinsa
                 x = np.clip((yy - .885) / .07, 0, 1)
-                q["v"] = q["v"] - self._normaalit(q) * (.022 * self.ko * x * x * (3 - 2 * x))[:, None]
+                q["v"] = q["v"] - self._normaalit(q) * ((.008 if self.valmis_neule else .022) * self.ko * x * x * (3 - 2 * x))[:, None]      # valmis malli on vyötäröllä sentin irti ihosta: 8 mm tuo sen iholle, ja paita mahtuu päälle
             if nimi_ == "huppari":
                 nk = self.luut["neck01"]["paa"]
                 self._leikkaa(q, lambda c: (c[:, 1] < nk[1] + .022 * self.ko - .30 * np.clip(c[:, 2] - nk[2], 0, .1)) & (np.linalg.norm((c - nk)[:, [0, 2]], axis=1) + 9 * (c[:, 1] < nk[1] - .10 * self.ko) > .062 * self.ko))
-            if nimi_ == "neule":
+            valmis = nimi_ == "neule" and self.valmis_neule
+            if nimi_ == "neule" and not valmis:
                 yy = q["v"][:, 1] / self.ko
                 y0 = yy.min()
                 q["v"][:, 1] -= asu.get("helma", .070) * self.ko * np.clip((y0 + .16 - yy) / .16, 0, 1) * (np.abs(q["v"][:, 0]) < .30 * self.ko)      # helma pidemmäksi, vyötärö varmasti peittoon
@@ -557,8 +562,9 @@ class Ihminen:
                 self._kaulus(q)
                 piilo |= set(np.flatnonzero(self._kauluksen_alla(q) > .024 * self.ko).tolist())
                 self._neulekuvio(q)
-
-            m = m_neule(f"{self.nimi}_neule", **({"pohja": om["pohja"]} if "pohja" in om else {})) if nimi_ == "neule" else m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
+            elif valmis:                                                                      # paitaan ei kosketa: vain iho jätetään sen alta pois. Kun kädet nousivat, hartian iho tuli kauluksen alta neuleen läpi (p10, 29.12.2026)
+                piilo |= set(np.flatnonzero(self._kauluksen_alla(q) > .010 * self.ko).tolist())      # ja kaulus väistää kaulaa vain siinä, missä iho muuten tulisi sen läpi (Kaulus-muokkain): pään painuessa niskaa pilkisti neliönä (y17)
+            m = m_neule(f"{self.nimi}_neule", **({"pohja": om["pohja"]} if "pohja" in om else {})) if nimi_ == "neule" and not valmis else m_vaate(f"{self.nimi}_{nimi_}", Path(kansio) / d, Path(kansio) / n if n else None, **om)
             self.materiaalit[nimi_] = m
             self.vaatteet.append(self._osa(nimi_, q, m, tarkkuus))
         self.pohja = max(0.0, -min(q.min() for q in [np.array([v.co.z for v in o.data.vertices]) for o in self.vaatteet]))
@@ -570,6 +576,18 @@ class Ihminen:
             while "Pehmennys" in ne.modifiers and ne.modifiers.find("Kaulus") > ne.modifiers.find("Pehmennys"):
                 with bpy.context.temp_override(object=ne):
                     bpy.ops.object.modifier_move_up(modifier="Kaulus")
+        hs = next((o for o in self.vaatteet if o.name.endswith("_housut")), None)
+        if ne and hs and self.valmis_neule:                                              # helma väistää housuja samalla tavalla: polvillaan ja istuessa vyötärö tuli helman läpi (y19b). Muualla paita on ennallaan
+            co = np.array([v.co for v in ne.data.vertices]) / self.ko
+            x = np.clip((co[np.abs(co[:, 0]) < .25, 2].min() + .15 - co[:, 2]) / .05, 0, 1) * (np.abs(co[:, 0]) < .25)
+            g_ = ne.vertex_groups.new(name="_helma")
+            for i in np.flatnonzero(x > .01):
+                g_.add([int(i)], float(x[i]), "REPLACE")
+            w = ne.modifiers.new("Helma", "SHRINKWRAP")
+            w.target, w.wrap_method, w.wrap_mode, w.offset, w.vertex_group = hs, "NEAREST_SURFACEPOINT", "OUTSIDE", .006, "_helma"
+            while "Pehmennys" in ne.modifiers and ne.modifiers.find("Helma") > ne.modifiers.find("Pehmennys"):
+                with bpy.context.temp_override(object=ne):
+                    bpy.ops.object.modifier_move_up(modifier="Helma")
         for nimi_, kansio, m in (("silmat", SYS / "eyes/high-poly", m_silma(SYS / "eyes/materials" / asu["silma"])),
                                  ("hampaat", SYS / "teeth/teeth_base", m_kiilto("Hampaat", (.27, .235, .185), .45)),
                                  ("kieli", SYS / "tongue/tongue01", m_kiilto("Kieli", (.35, .10, .09), .3)),
@@ -967,8 +985,15 @@ class Ihminen:
         q["F"] = [[int(u[a]) for a in f] for f in q["F"]]
 
     @staticmethod
-    def _lyhenna(q, y):
-        """Lahkeet poikki korkeudelta y (lepoasento): alapuoliset tahot pois, reuna suoraksi."""
+    def _lyhenna(q, y, saareen=False):
+        """Lahkeet poikki korkeudelta y (lepoasento): alapuoliset tahot pois, reuna suoraksi. saareen: lahkeen suu seuraa säärtä. Ennen se jäi kiinni jalkaterään, ja kun nilkka taipui, lahje venyi piikiksi (29.12.2026)."""
+        if saareen:
+            v, ala = q["v"], np.flatnonzero(q["v"][:, 1] < y)
+            yla = np.flatnonzero(q["v"][:, 1] >= y)
+            for i in ala:
+                sama = yla[(np.sign(v[yla, 0]) == np.sign(v[i, 0])) & (v[yla, 1] < y + .25)]
+                k = sama[np.argmin(np.hypot(v[sama, 0] - v[i, 0], v[sama, 2] - v[i, 2]) + .5 * (v[sama, 1] - y))]
+                q["j"][i], q["w"][i] = q["j"][k], q["w"][k]
         ok = [i for i, f in enumerate(q["F"]) if q["v"][f, 1].max() > y]
         q["F"], q["FU"] = [q["F"][i] for i in ok], [q["FU"][i] for i in ok]
         q["v"][:, 1] = np.maximum(q["v"][:, 1], y)
@@ -1095,8 +1120,10 @@ class Ihminen:
                 while ob.modifiers.find("Laskos") > ob.modifiers.find("Luusto") + 1:
                     with bpy.context.temp_override(object=ob):
                         bpy.ops.object.modifier_move_up(modifier="Laskos")
-            if self.muoto == "aikuinen":
+            if self.muoto == "aikuinen" and not self.valmis_neule:
                 self._poimut(ob)
+            elif self.valmis_neule:
+                self.neule, self._koukku_id = ob, []
         return ob
 
     def _keho(self, k, asu, piilo, tarkkuus):
@@ -1210,7 +1237,7 @@ class Ihminen:
         nr = np.empty(len(v) * 3, np.float32)
         me.vertices.foreach_get("normal", nr)
         y = v[:, 1] / self.ko
-        paks = np.interp(y, [.0, .55, .72, .90, 1.02, 1.2, 1.5], [.012, .013, .020, .014, .012, .004, .002])
+        paks = np.interp(y, [.0, .55, .72, .90, 1.02, 1.2, 1.5], [.012, .013, .006, .004, .007, .004, .002] if self.valmis_neule else [.012, .013, .020, .014, .012, .004, .002])
         me.vertices.foreach_set("co", (v @ C.T + nr.reshape(-1, 3) * paks[:, None]).astype(np.float32).ravel())
         tor = bpy.data.objects.new(self.nimi + "_tormays", me)
         bpy.context.scene.collection.objects.link(tor)
@@ -1244,7 +1271,7 @@ class Ihminen:
         pin = np.maximum(pin, np.clip((x_ - x0) / .055, 0, 1))
         # vartalo seuraa kehoa pehmeästi ja helma tiukemmin: neule elää mutta ei nouse eikä jätä vyötäröä paljaaksi
         zh = co[:, 2] / self.ko
-        pin = np.maximum(pin, np.interp(zh, [zh.min() + .02, zh.min() + .14], [.62, .34]))
+        pin = np.maximum(pin, np.interp(zh, [zh.min() + .02, zh.min() + .14], [float(q) for q in __import__('os').environ.get('HELMA', '.92,.34').split(',')] if self.valmis_neule else [.62, .34]))
         g = takki.vertex_groups.new(name="_kiinni")
         for i in np.flatnonzero(pin > .01):
             g.add([int(i)], float(pin[i]), "REPLACE")
@@ -1253,7 +1280,7 @@ class Ihminen:
             with bpy.context.temp_override(object=takki):
                 bpy.ops.object.modifier_move_up(modifier="Kangas")
         c = m.settings
-        c.quality, c.mass, c.air_damping = laatu, .35, 1.5
+        c.quality, c.mass, c.air_damping = laatu, .35, .3 if self.valmis_neule else 1.5             # iso ilmanvastus jättää kankaan kävelijästä jälkeen ja vääntää sen vinoon
         c.tension_stiffness, c.compression_stiffness = 22, 9
         c.shear_stiffness, c.bending_stiffness = 6, .35
         c.tension_damping = c.compression_damping = c.shear_damping = 12

@@ -142,6 +142,7 @@ def a01(o):
     ka = np.tile(e.P()["head"].mean(0) + np.array([.3, .30, -9.0]), (o.n + 1, 1))              # katse Kolille, kameraa kohti
     e.katso(ka, .6)
     e.katse(ka, 1.0)
+    iltatuuli(o, h)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35, "vakava": .4})
     pyora_laiturilla(o, o.laituri[1] - 5.2)
@@ -208,6 +209,13 @@ def a01(o):
     nimi(o, NIMI, (o.t0 - 2.0, o.t0 - 1.0), (tahti(4) + .2, ta - .05))
 
 
+def iltatuuli(o, h):
+    """Kevyt iltatuuli järveltä laiturille (a01, a02, a02b): sama suunta, sama voima ja samat puuskat, jotka jatkuvat leikkausten yli, koska niiden kello on musiikki eikä otoksen alku. Kutsutaan ennen esitystä."""
+    h.tuulessa((.45, -1.0), .42, puuska=.8)
+    puuskat = h.tuuli
+    h.tuuli = lambda s: puuskat(np.asarray(s, float) + o.t0)
+
+
 def seisoo_laiturilla(o, h, kesto=None, x=.05, rauha=.35):
     y0, y1 = getattr(o, "laituri", None) or (float(RA.tie_y(0)) + 5.0, float(RA.tie_y(0)) + 20.0)
     o.laituri = (y0, y1)
@@ -249,6 +257,7 @@ def a02(o):
     ka = P["head"] + np.array([.5, .05, -5.0]) * (1 - n1[:, None]) + np.array([-2.6, -.9, -4.0]) * n1[:, None]
     e.katso(ka, .7)
     e.katse(ka, 1.0)
+    iltatuuli(o, h)                                                                      # tukka elää: ilman tuulta se oli jäykkä (Niko, katselu 12)
     DE.nayttele(o, h, e, .35)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .45, "vakava": .35})
     jarvi(o, [PAINOT[0]] * 3, [-9, -17, -28], hehku=1.5)
@@ -270,6 +279,7 @@ def a02b(o):
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo_laiturilla(o, h, x=-.15)
     AS.kadet_irti_reisista(e, 3.0)                                                         # sormet painuivat 2 cm housuihin (mitattu 29.12.2026)
+    iltatuuli(o, h)
     DE.nayttele(o, h, e, .35, kangas=False)
     jarvi(o, [PAINOT[0], PAINOT[1], PAINOT[1], PAINOT[2], PAINOT[2], isku(19, 20), isku(19, 20)], [-9, 9, -16, -5, 16, -14, 4], hehku=2.0)
     y0, y1 = o.laituri

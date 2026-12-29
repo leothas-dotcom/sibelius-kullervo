@@ -78,9 +78,18 @@ def valaise(o, h, ps=None, lampusta=60, kuu=26, sivu=1):
     return a, b
 
 
-def istumassa(o, h, ps, a=.8, rauha=1.0):
-    """Hän istuu pysäkin penkillä: oikean ihmisen tallenne 14_31 hitaasti eteenpäin läpi koko pysäkkikohtauksen, joten asento jatkuu leikkausten yli."""
-    return AS.istuva(o, h, "14_31", [(T("muisto_huilu") - 1, 3.4), (T("askellus") + 1, 6.4)], KOTI, -PI / 2, ps.istuin_z, .10, kohta=4.5)
+PENKIN_KADET = {"L": ((81.6, 19.3, 8.8, -104.9), (67.2, 6.2, 11.4, -99.8), 26), "R": ((82.5, -146.2, 2.5, 70.9), (70.0, 167.1, 10.6, 72.5), 32)}      # askel.kasivarret_lepaamaan: kyynärvarret ja kädet lepäävät jaloilla (1 mm housujen oikeasta pinnasta)
+
+
+def istumassa(o, h, ps, kaanny=None, puolet="LR"):
+    """Hän istuu pysäkin penkillä: oikean ihmisen tallenne 14_31 hitaasti eteenpäin läpi koko pysäkkikohtauksen, joten asento jatkuu leikkausten yli.
+    kaanny(e) = katse ja vartalon käännös, jotka tehdään ennen kuin kädet jäävät jaloille: muuten kädet nousivat niiden mukana ilmaan (29.12.2026). puolet = mitkä kädet lepäävät."""
+    def penkki(o_, kartta):
+        return AS.kasivarret_lepaamaan(AS.istuva(o_, h, "14_31", kartta, KOTI, -PI / 2, ps.istuin_z, .10, kohta=4.5), PENKIN_KADET)
+    e = penkki(o, [(T("muisto_huilu") - 1, 3.4), (T("askellus") + 1, 6.4)])
+    if kaanny:
+        kaanny(e)
+    return AS.kadet_lepaavat(e, penkki(AS.hetkessa(o.t[0]), [(o.t[0] - 1, 4.5), (o.t[0] + 1, 4.5)]), puolet)
 
 
 def seisoo(o, h, maa, suunta, paikka=(0, 0), a=1.2, nop=.3, rauha=.7, siemen=3):
@@ -252,8 +261,7 @@ def y02b(o):
     kk = (KOTI[0] - keski[0] - .02, 1.38 - keski[2])
     g = HL.Huurulasi(o, tuple(keski), (float(p1[0] - p0[0]), float(p1[2] - p0[2])), kulma, huuru=.05, hengitys=[(o.t0 - .2, kk, .25, 60)], piirros=vi, haihtuu=(tahti(166), o.t1 - tahti(166) - .15, .50), sakeus=.17)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    e = istumassa(o, h, ps, rauha=1.0)
-    HL.kaantyy(e, -.85)
+    e = istumassa(o, h, ps, lambda e: HL.kaantyy(e, -.85, reidelle=False), "L")
     h.ranne_syvalle = True
     HL.piirtaa(o, h, e, g, paino=lambda t: float(S_(t, o.t0 - .3, o.t0 + .9) * (1 - S_(t, th + .1, th + 1.1))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .65, "ilo": .35 * float(S_(t, o.t0 + 1, tp) * (1 - S_(t, th, th + 1.4))), "suru": .55 * float(S_(t, th + .4, th + 1.9))})
@@ -303,8 +311,7 @@ def y02(o):
     """Huilu yksin: täysi pimeys, jossa pysäkin lamppu herää ja räntä alkaa näkyä valossa. Oboe: valossa on pysäkki, ja hän istuu penkillä, otsalamppu sammuneena; pyörä nojaa katokseen. Sommittelu kuin laiturilla alussa, mutta lamppu on auringon tilalla ja märkä tie järven tilalla."""
     maa, ps = pysakilla(o, (-1.4, -12.0), lahi=(-7, 9, -13, 16), linjat=[((-1.4, -12.0), (3.6, 4), 2.6)], lamppu=syttyva)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = istumassa(o, h, ps)
-    e.katso(keho((-6, 4, 1.0)), .5)
+    e = istumassa(o, h, ps, lambda e: e.katso(keho((-6, 4, 1.0)), .5))
     DE.nayttele(o, h, e, .35, kangas=False)
     HU.Huuru(o, h, vali=2.6, voima=1.3)
     PY.Otsalamppu(o, h, sytytys=0.0)
@@ -318,9 +325,8 @@ def y03(o):
     tv = T("viulut_hiipivat")
     maa, ps = pysakilla(o, (3.6, -.6), lahi=(-3, 11, -5, 10), katos=16.0, pyora=False)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    e = istumassa(o, h, ps, rauha=1.2)
     ka = keho((-3.0, -1.2, 1.0))
-    e.katso(ka, .6)
+    e = istumassa(o, h, ps, lambda e: e.katso(ka, .6))
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .45, "hellyys": .35})
@@ -350,10 +356,9 @@ def y04(o):
     t1, t2 = _kaanon()
     maa, ps = pysakilla(o, (2.7, -2.2), lahi=(-4, 9, -6, 11), katos=15.0, pyora=False)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    e = istumassa(o, h, ps, rauha=1.2)
     n = S_(o.t, t1, t1 + 1.5)[:, None]
     ka = keho((-3.0, -.8, 1.1)) * (1 - n) + keho((*MERKKI, 2.75)) * n
-    e.katso(ka, .85)
+    e = istumassa(o, h, ps, lambda e: e.katso(ka, .85))
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .35 * (1 - S_(t, t1, t1 + 2)), "hellyys": .3 + .3 * S_(t, t1 + 1, t1 + 3)})
@@ -380,9 +385,8 @@ def y04c(o):
     """Sellot nousevat laulamaan: sama profiili kuin alussa, nyt lampun valossa. Pieni hymy."""
     maa, ps = pysakilla(o, (4.1, -.7), lahi=(-3, 10, -5, 8), katos=15.0, pyora=False)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
-    e = istumassa(o, h, ps, rauha=1.2)
     ka = keho((*MERKKI, 2.75))
-    e.katso(ka, .85)
+    e = istumassa(o, h, ps, lambda e: e.katso(ka, .85))
     e.katse(ka, 1.0)
     DE.nayttele(o, h, e, .3)
     for q in h.osat:                                                                    # pää ylös kallellaan: kurkun iho puski neuleen läpi pilkkuna kauluksen alta
@@ -949,7 +953,7 @@ def syttyy(t0, sammuu=None):
     return lambda t: 0.0 if t < t0 - .5 / N.FPS else (float(np.interp(t - t0, [0, .08, .45, 1.2], [1.25, 1.25, .95, 1])) * (1.0 if sammuu is None else float(1 - S_(t, sammuu, sammuu + .25))))
 
 
-HITAAT = [236, 237.5, 238, 239, 240, 241.5]                                              # hitaan teeman kuusi säveltä (C B As G B F) toisella kerralla; kohdat tarkistettu sointikuvasta, hetket tulevat tahtien ajoista
+HITAAT = [236, 237.5, 238, 239, 240, 241, 241.5]                                         # hitaan teeman seitsemän säveltä (C B As G B B F) toisella kerralla: tahdin 241 alussa B soitetaan uudestaan (mitattu 29.12.2026: B3, B4 ja basson Es vaimenevat ja alkavat yhtä aikaa, myös Spanon levyllä); hetket tulevat tahtien ajoista
 
 
 def pohjat(e, maa):
@@ -1049,7 +1053,17 @@ def y14(o):
     DE.nayttele(o, h, e, .3)
     HU.Huuru(o, h, vali=2.0, voima=1.4)
     valokeila(o, h, teho=600, alas=18)
-    pol = PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.2, paa=lambda t: ((1 - S_(t, lah - .3, lah)) * .1, .5 * (1 - S_(t, lah - .3, lah)), .25 * S_(t, o.t0 + .7, o.t0 + 1.2) * (1 - S_(t, lah - .5, lah)))), kiilto=(xl - 1.5, yl - 3, pp[2] - 3))
+    paa_ = lambda t: (-.95 + 1.05 * float(S_(t, o.t0 + .7, o.t0 + 1.05)), .30 * float(S_(t, o.t0 + .7, o.t0 + 1.05)), 0.0)       # katsoo tietä pitkin, kääntää päänsä häneen yhdellä nopealla liikkeellä ja pysähtyy; ei kallistu
+    pol = PO.Pollo(o, PO.lentaa(r, o.t0, o.t1, lahto=lah, suunta_alku=-.2, paa=paa_), kiilto=(xl - 1.5, yl - 3, pp[2] - 3))
+    lento = pol.tila
+
+    def tila(t):
+        d = lento(t)
+        a, ny, _ = d["paa"]
+        n = float(S_(t, lah - .62, lah - .27))                                          # lähtiessä pää kääntyy ensin lentosuuntaan, ja keho kääntyy sen alle
+        a = (a - .2) * (1 - n) - 1.75 * n - d["suunta"]
+        return dict(d, paa=(a * (1 - float(S_(t, lah + .1, lah + .4))), ny * (1 - n), 0.0))
+    pol.tila = tila
     a = DE.seuraa(o, h, (1.6, 2.2, 3.4), (0, 0, 1.4), 60, .5, PY.LAMMIN, "Lampusta")
     AL.vain(o, (a,), h.osat)
     q = N.valo(o.s, (xl - 2.2, yl - 2.6, pp[2] + .4), tuple(pp + [0, 0, .35]), 150, .5, PY.LAMMIN, "Pollon valo")
@@ -1239,6 +1253,15 @@ def y15b(o):
     o.kamera(kam, None, keinu=.25)
 
 
+H.ILMEET["raivo"] = H._LR("eye-*-opened-up", .55) + [("nose-compression", .45)]      # vihan lisä koko kasvoihin (y16): nenänvarsi rypyssä, yläluomi auki kulman alla niin, että silmät näkyvät. Leuka kiristyy jo ilmeessä "viha"; huulia ei lisätä, ettei suun sisäpinta tule posken läpi
+
+
+def katse_kauas(e, suunta, seuraa=.65):
+    """Molemmat silmät samaan suuntaan kaukaisuuteen (kehon akselit). seuraa = kuinka paljon katse kulkee kasvojen mukana: kolmen metrin päässä paikallaan oleva kohde jätti silmät käännetyn ja painuneen pään nurkkiin (sivulle 19, ylös 24 astetta), ja ne näyttivät kieroilta."""
+    k = np.tile(np.asarray(suunta, float) / np.linalg.norm(suunta), (e.n, 1)) * (1 - seuraa) + seuraa * (e.G["head"] @ np.array([0, 0, 1.0]))
+    e.katse(e.P()["head"] + 60 * k / np.linalg.norm(k, axis=1, keepdims=True), 1.0)
+
+
 def y16(o):
     """Kolmas purkaus: tuuli kasvaa. Hän nojaa siihen ja vetää henkeä koko nousun; huippusävelellä hän huutaa sitä päin. Horisontti näkyy vielä: täysi myrsky tulee vasta lautasella."""
     t = T("purkaus_3_huippu")
@@ -1250,12 +1273,12 @@ def y16(o):
     no = S_(o.t, o.t0 - .5, t - .6) * (1 - .4 * S_(o.t, t + 1.0, o.t1))
     e.kaanna({"spine05": .3, "spine04": .5, "spine03": .7, "spine02": .85, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": .8, "neck02": .7, "neck03": .6, "head": .4}, M.kierto_akselista(ax, .22 * no))
     n = Y.huuto(o, h, e, t, su)
-    e.katse(e.P()["head"] + (M.Ry(np.array(su)) @ np.array([0, .9, 3.0])), 1.0)
+    katse_kauas(e, M.Ry(np.array(su)) @ np.array([0, .9, 3.0]))
     e.kadet_irti()
     tukka_tuulessa(o, h, (3.0, -9.0), lambda q: .15 + 1.7 * myrsky(q))
     DE.nayttele(o, h, e, lambda q: .5 + .5 * S_(q, t - 1.5, t - .3))
     H.kaula_kauluksen_alle(h)                                                             # huudossa kaulan jänteet pistivät kauluksen reunan yli
-    h.ilmeile(o.ruudut, o.t, lambda q: {"viha": .25 + .6 * S_(q, t - 2.5, t), "huuto": float(np.interp(q, o.t, n)), "suru": .5 * S_(q, t + 1.6, o.t1)}, raapays=False)
+    h.ilmeile(o.ruudut, o.t, lambda q: {"viha": .25 + .6 * S_(q, t - 2.5, t), "huuto": float(np.interp(q, o.t, n)), "raivo": float(S_(q, t - 2.5, t) * (1 - S_(q, t + 1.6, o.t1))), "suru": .5 * S_(q, t + 1.6, o.t1)}, raapays=False)
     ol = PY.Otsalamppu(o, h, sytytys=1.0, teho=700, aito=True, alas=31)
     Y.kylmavalo(o, h, 260, 50)
     k = o.sile(h.P["head"], 1.2)

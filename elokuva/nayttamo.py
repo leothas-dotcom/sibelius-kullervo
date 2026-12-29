@@ -47,6 +47,12 @@ def renderi(s, koko=(1920, 1080), nayte=64, liike=True, suljin=0.5):
     c.caustics_reflective = False
     c.caustics_refractive = False
     c.sample_clamp_indirect = 6
+    if os.environ.get("HUIPPU") == "1":                         # vertailuvedos parhaalla laadulla (Niko 29.12.2026): puhdas valo, ei karkean tyylin elävää kohinaa. Elokuvan ajoihin ei vaikuta
+        c.adaptive_threshold, c.denoiser, c.denoising_prefilter = .008, "OPENIMAGEDENOISE", "ACCURATE"
+        c.denoising_use_gpu = c.device == "GPU"
+        c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 10, 5, 6, 10
+        c.volume_step_rate, c.volume_max_steps, c.transparent_max_bounces = 1.0, 512, 64
+        c.sample_clamp_indirect = 12
     s.render.use_persistent_data = True
     for m in bpy.data.materials:                                  # hehkuvat pinnat (usva, käyrät, kiteet) näkyvät mutta eivät valaise: muuten jokainen puu olisi valonlähde ja ruutu maksaisi yli sekunnin turhaan
         m.cycles.emission_sampling = "NONE"

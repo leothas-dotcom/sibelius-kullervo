@@ -729,18 +729,24 @@ def k07(o):
 
 # ---------- ovella ----------
 
+LOPUN_KADET = {"L": ((30.1, 19.8, 28.4, -39.8), (9.4, 29.8, 21.6, -33.5), 22), "R": ((28.7, 30.6, 34.1, -44.0), (1.5, 40.9, 19.5, -36.9), 23)}      # askel.kasivarret_lepaamaan: kyynärvarret lepäävät polvien päällä (0-2 mm housujen oikeasta pinnasta), kädet roikkuvat niiden yli
+
+
 def ovea_vasten(o, h, al=1.0):
     """Hän istuu kuistilla suljetun oven edessä, polvet koukussa ja kyynärvarret rentoina niiden yli: oikea ihminen istuu maassa (CMU 82_05, 11,7-12,4 s, ks. askel.istuva). Kädet eivät koske mihinkään eivätkä tee mitään; vain pää ja katse kertovat.
     al (n,) tai luku: 0 = hän vahtii oikealle alas, sinne missä valo tulee oven alta lankuille, 1 = hän on painanut päänsä. (Ennen tässä oli saman tallenteen käsi kasvoilla: sormi meni otsasta läpi, eikä eleellä ollut syytä; Niko, katselu 10.)"""
-    e = AS.istuva(o, h, "82_05", [(o.t0 - .3, 11.72), ((o.t0 + o.t1) / 2, 12.32), (o.t1 + .3, 11.80)], ISTUU, -.06, LAT, LAT, kohta=12.0, reisille=False)
-    AS._reisien_paalle(e, hiha=.058)                                                       # sentti lisää ilmaa hihan ja säären väliin: 0 läpimenoa mitattuna hänen omasta kehostaan (sovitus.py)
+    def istuu(o, kartta, hetki=None):
+        e = AS.istuva(o, h, "82_05", kartta, ISTUU, -.06, LAT, LAT, kohta=12.0)
+        AS.rento_vartalo(e, h, 22, hetki)                                                  # selkä ovea vasten ja hartiat alhaalla: tallenteen ihminen istui kasassa, hartiat korvissa ja reidet 12 cm vartalon sisällä (Niko, katselu 12)
+        return AS.kasivarret_lepaamaan(e, LOPUN_KADET)
+    e = istuu(o, AS.edestakaisin(o.t, 11.80, 12.25, 3.7))
     al = np.broadcast_to(np.asarray(al, float), (len(o.t),))
     if al.min() < 1:
         e.katso(keho((.10, -2.2, LAT + .55)), 1 - al)                                         # tallenteen ihminen katsoo vasemmalle: ensin suoraan eteen, sitten valoon
-        e.katso(keho((-.80, -.62, LAT + .02)), 1 - al)
+        e.katso(keho((-.85, -.85, LAT + .34)), .85 * (1 - al))                             # pää kääntyy valoon, silmät tekevät lopun: alemmas katsoessa leuka painui olkapäähän
     e.katso(keho((.17, -.95, LAT - .30)), .95 * al)
     e.katse(keho(VALO_LANKUILLA) * (1 - al)[:, None] + keho((.17, -.80, LAT)) * al[:, None], 1.0)
-    return e
+    return AS.kadet_lepaavat(e, istuu(AS.hetkessa(o.t[0]), [(o.t[0] - 1, 12.0), (o.t[0] + 1, 12.0)], 4.5))
 
 
 VALO_LANKUILLA = (-.44, -.24, LAT + .01)                                               # hänen oikealla puolellaan: tähän valo lankeaa oven alta
