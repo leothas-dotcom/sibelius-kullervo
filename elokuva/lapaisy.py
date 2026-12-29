@@ -754,7 +754,7 @@ def esineet_lahella(m, ruudut, raja_mm=6.0):
 
 def avaimen_pisteet(o, ju):
     """Avaimen (tai muun kädessä olevan esineen) pinnan pisteet joka ruudussa: sama päivitys kuin renderissä."""
-    f = [q for q in o.paivitykset if getattr(q, "__qualname__", "") == "avain.<locals>.f"]
+    f = [q for q in o.paivitykset if getattr(q, "__qualname__", "") in ("avain.<locals>.f", "avain_kammenella.<locals>.f")]
     osat = [q for q in ju.children if q.type == "MESH"]
     V = np.concatenate([np.array([v.co for v in q.data.vertices]) @ np.array(q.matrix_basis)[:3, :3].T + np.array(q.matrix_basis)[:3, 3] for q in osat])
 

@@ -601,6 +601,14 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, takana=True, poyhy=1.0,
     return e
 
 
+def paa_painuksissa(e, h, liike):
+    """Suru: niska ja pää suoraan tallenteesta ilman ryhdin korjausta, vartalo pysyy ryhdikkäänä. Ryhti nosti pään pystyyn, ja alas suunnattu katse jäi tuijottamaan (m19, m19b; Niko oli hyväksynyt painuneen pään versiossa 5)."""
+    for l, a in M.K.nollakohta(liike, h.luut).items():
+        if l.startswith(("neck", "head")):
+            e.G[l] = e.G[l] @ M.K._rx(-a)
+    return e
+
+
 def valotie(x, y, w=2.6, L=48, kulma=None):
     """Puuton linja auringon suuntaan: aurinko osuu tähän kohtaan ja varjot näkyvät."""
     k = AUR if kulma is None else kulma
@@ -1627,7 +1635,7 @@ def m19(o):
     ei_pudotusta(o, maa, P)
     o.hanki.jalki(HK.jono(np.column_stack([.05 + .10 * np.sin(np.linspace(0, 7, 40)), np.linspace(-8, 16, 40)]), maa, .24, .155, .075, .62, .13))
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = kahlaa(o, h, maa, TU.puolet(1), 0.0, (0, 4.2), kumara=.28)
+    e = paa_painuksissa(kahlaa(o, h, maa, TU.puolet(1), 0.0, (0, 4.2), kumara=.28), h, "104_02")
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .8})
     HU.Huuru(o, h, vali=2.1, voima=1.5)
@@ -1649,7 +1657,7 @@ def m19b(o):
     ei_pudotusta(o, maa, P)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     su = -.45
-    e = seisoo(o, h, maa, su, (0, 0), a=2.2, rauha=.9)
+    e = paa_painuksissa(seisoo(o, h, maa, su, (0, 0), a=2.2, rauha=.9), h, "77_02")
     hu = [T("huokaus_a"), T("huokaus_b")]
     n = sum(S_(o.t, t - .28, t) * np.exp(-np.clip(o.t - t, 0, None) / .9) for t in hu)
     va = sum(S_(o.t, t, t + 1.0) for t in hu) * .5

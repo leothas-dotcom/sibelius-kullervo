@@ -114,6 +114,10 @@ def lapi(n, o):
                 d2, p = m.tarkista(a_, b_, i) if os.environ.get("TARKKA", "1") == "1" else (d, None)
                 LAPI.append((d2 > m.raja(a_, b_), ku, d2, n, i, a_, b_, e0, e1, d, None if p is None else ko(p), kpl))
         r5 = sorted({int(o.n * q) for q in (.05, .5, .95)})
+        for i in sorted({int(o.n * q) for q in np.linspace(.02, .97, 9)}) if ju else ():      # esine pysyy kädessä: läpimenomittari ei huomannut, kun avain irtosi kämmeneltä ja leijui (29.12.2026)
+            p_ = Lp.avaimen_pisteet(o, ju)(o.t[i], i)
+            d = 0 if p_ is None else min(float(np.linalg.norm(p_ - (h.P[f"wrist.{p}"][i] + h.P[f"finger3-1.{p}"][i]) / 2, axis=1).min()) for p in "LR")
+            if d > .05: LAPI.append((True, True, d, n, i, "avain", "irti kämmenestä", i, i, d, None, 1))
         if pyorat and n not in ("a01", "a02", "a02b"):                                     # pyörä kolmesta ruudusta: kädet kahvoissa, jalat polkimilla
             for i in r5:
                 m._oikeat(i)
@@ -156,7 +160,9 @@ def asennot(n, o):
         maa = maat.get(id(h.luut), maat.get("harju"))
         try: M_ = np.asarray(maa(P[..., 0].ravel().astype(float), P[..., 1].ravel().astype(float)), float).reshape(P.shape[:2]) if maa is not None else np.full(P.shape[:2], np.nan)
         except Exception: M_ = np.full(P.shape[:2], np.nan)
-        np.savez_compressed(ulos / f"{n}{'' if getattr(h, 'nimi', '') != 'Sukulainen' else '_isa'}.npz", luut=np.array(L), P=P, maa=M_.astype(np.float32), kuvassa=ku, t=np.asarray(o.t[:k], float), koko=(np.abs(q[..., 2]) / KL[:k, None]).astype(np.float32), py=np.array(PY[:k], np.float32), kam=KM[:k].astype(np.float32), laskettu=keksitty.get(o, 0))
+        G_ = lambda l: np.asarray(h.Gb[l])[-len(h.P[l]):][:k]; e_ = np.array([0, -1.0, 0]); s_ = np.einsum("nji,nj->ni", G_("head"), G_("eye.L") @ e_) if "eye.L" in h.Gb else np.tile(e_, (k, 1))      # pää: kallistus vaakatasosta; katse: silmä päähän nähden (ylös, sivulle), astetta
+        KA = np.degrees(np.stack([np.arcsin((G_("head") @ e_)[:, 2]), np.arcsin(np.clip(s_[:, 2], -1, 1)), np.arctan2(s_[:, 0], -s_[:, 1])], 1)).astype(np.float32)
+        np.savez_compressed(ulos / f"{n}{'' if getattr(h, 'nimi', '') != 'Sukulainen' else '_isa'}.npz", katse=KA, luut=np.array(L), P=P, maa=M_.astype(np.float32), kuvassa=ku, t=np.asarray(o.t[:k], float), koko=(np.abs(q[..., 2]) / KL[:k, None]).astype(np.float32), py=np.array(PY[:k], np.float32), kam=KM[:k].astype(np.float32), laskettu=keksitty.get(o, 0))
         print(f"ASENNOT {n} {getattr(h, 'nimi', '')} {k} ruutua", file=loki)
 
 

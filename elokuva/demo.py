@@ -61,8 +61,10 @@ def nayttele(o, h, e, kourat=.3, kangas=True, rulla=34):
         h.esita(e, r, kourat)
         h.kangas(int(r[0]), int(r[-1]), 6)
         o.esirulla = (int(r[0]), 0)
-        for k in h.P:
-            h.P[k] = h.P[k][rulla:]
+        for q in (h.P, h.Gb):                                                               # myös kierrot: muuten avain, hengitys ja tukka lukivat ne 34 ruutua väärästä hetkestä (29.12.2026: avain irtosi kämmeneltä)
+            for k in q:
+                q[k] = q[k][rulla:]
+        h.f0 += rulla
         h.kaikki_f0 = float(r[0])
         H.iho_hihan_alta(h)
     else:
