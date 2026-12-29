@@ -2,7 +2,7 @@
 
 Tämä on I osan ainoa lista. II osan huomiot kirjoitetaan tiedostoon `osa2/KUVA.md`, luku 7; kuusi kysymystä alla koskevat molempia osia. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
-Katselut: **10** = 28.12. klo 16.4x (versio 5, 4K, koko: "Melkein ollaan valmiita") · **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
+Katselut: **11** = 29.12. klo 0.4x–1.5x (4K-pätkät 12:41–loppu ja 6:33–7:56; lopun kävely) · **10** = 28.12. klo 16.4x (versio 5, 4K, koko: "Melkein ollaan valmiita") · **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 
 ## Ennen kuin rakennan mitään (Niko 27.12.: "korjataan ne virheet ennen kuin ne syntyy")
 Katsojakierroksia ei tehdä: ne löytävät joka kerta uutta, eikä se lopu koskaan. Laatu syntyy näistä kuudesta kysymyksestä, ja niihin vastataan **ennen** ensimmäistä koodiriviä:
@@ -20,9 +20,9 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 ## Toistuvat asiat ja tapa, joka toimii
 | Asia | Katselut | Näin se tehdään oikein |
 |---|---|---|
-| Kävely: marssi, hiihto, hiippailu | 1 3 4 5 | tallenne. Lumessa `metsa.kahlaa` (m03, m04, m12), tiellä `harju.tiella` (y15), pihalla `kotipiha.kavelee`. Ei `Askellus`-kävelyä |
+| Kävely: marssi, hiihto, hiippailu | 1 3 4 5 10 11 | **tallenne valitaan sen oman vauhdin mukaan ja soitetaan 1:1; askelia ei venytetä musiikkiin, päätetään vain, mistä kohdasta se alkaa.** Lumessa `metsa.kahlaa` (m03, m04, m12), tiellä `harju.tiella` (y15), pihalla `kotipiha.kavelee_maata` (104_35 hidas, 91_10 väsynyt). Kävely, joka päättyy pysähdykseen: `askel.Sellaisenaan` (k06), jossa niveliin ei kosketa lainkaan. Ei `Askellus`-kävelyä |
 | Kääntyminen, töpöttely | 4 5 | tallenne `askel.Kaanto`; pieni käännös: katse ja pää, jalat paikallaan. Tai leikkaus, jolloin hän on jo kääntynyt |
-| Käsien asennot | 1 2 3 4 5 | kädet roikkuvat rentoina, ellei niillä ole tehtävää. Tehtävään rigin `ote`: `rystyt`, `syrja`, `kammen`. Malli valokuvasta, toinen käsi ei koskaan samassa tahdissa |
+| Käsien asennot ja koko | 1 2 3 4 5 11 | kädet roikkuvat rentoina, ellei niillä ole tehtävää: kämmen reittä vasten (edestä näkyy käden kapea sivu), sormet vierekkäin, peukalo etusormen vieressä. Käden mitat ovat ihmisen (`keho.KASI`), ja käsivarret roikkuvat hänen omien kylkiensä vieressä (`keho.KYLKI`). Tehtävään rigin `ote`: `rystyt`, `syrja`, `kammen`. Malli valokuvasta, toinen käsi ei koskaan samassa tahdissa |
 | Leikkaus kesken eleen | 9 | sama ele jatkuu leikkauksen yli samalla kellolla (`tervehdyksen_ajat`): mitään ei tehdä kahdesti. Jokaisesta leikkausparista kysytään, missä asennossa edellinen kuva loppui |
 | Käsien nosto ilmaan | 5 9 | tallenne sellaisenaan: `tallennehaku.py nosto`, valinta tikku-ukosta, sitten `harju.tallenteesta` (ylävartalo tallenteesta, jalat kohtauksesta). Jos hyvää tallennetta ei löydy, käsiä ei nosteta |
 | Kyykky ja polvistuminen | 2 4 5 | tallenne alusta loppuun, polvi lasketaan pintaan. Jos vauhti ei osu musiikkiin, leikataan |
@@ -42,11 +42,26 @@ Sen jälkeen: tehdään yksi, katsotaan se kerran liikkeessä äänen kanssa, ja
 | Kuva osuu musiikkiin | 1 2 4 5 | hetki datasta nimellä; ele osuu iskuun, ei ala siitä |
 | Pysäkin kyltti ja muut oikeat esineet | 2 4 5 | oikea kuva viereen ennen mallintamista |
 | Puut | 1 4 5 | samat puut kuin kehutuissa kuvissa (lumiset kuuset, harju); jos ei ole, puu jätetään kuvasta |
-| Villapaita | 1 2 3 4 5 | nykyinen neule poimuineen ja väljyyksineen, ei muutoksia. Sileä versio oli "muovipussi" |
+| Villapaita | 1 2 3 4 5 11 | nykyinen neule poimuineen ja väljyyksineen, ei muutoksia, **ja aina kankaana** (`DE.nayttele`): jäykkä kuori oli "muovipussi" ja "ilmapallo" |
 | Tukka | 1 4 5 9 | **oikea tukka, ei laskettu:** aitohiuksista mitattu malli (CT2Hair), joka on sovitettu hänen päähänsä Kullervon kirouksen mukaan (`hius.py`). Jakaus keskellä, otsa auki, suortuvat eri suuntiin, silmät näkyvät myös sivulta. Ei yli kammattua |
-| Seisoma-asento | 5 | haara-asento tallenteesta 77_02 on hahmon olemus: ei kavenneta eikä suoristeta. Pohjat tasan maassa (`liike._jalat_maahan`) |
+| Seisoma-asento ja ryhti | 5 11 | **ryhdikäs nuori mies:** jalat harallaan niin kuin tallenteessa 77_02, mutta polvet suorina, lantio jalkojen päällä, vatsa sisällä, hartiat ja pää luonnollisesti. Tulee moottorista (`keho.nollakohta`): saman ihmisen rauhallinen seisominen on nolla. Tarkistetaan aina myös **sivulta**: `LAHI=spine03,5.0,90` |
 | Hän hyppää paikasta toiseen | 3 4 | seuraava otos alkaa edellisen loppuasennosta |
 | Ilme | 3 4 | rauhallinen kasvo; huipulla vähintään 2,5 s |
+
+## Katselun 11 asiat (29.12. klo 0.4x–1.5x, 4K-pätkät: "Tämä on kuitenkin tunteellisesti tärkein kohta saada oikein")
+| # | Aika | Kohta | Asia | Tila |
+|---|---|---|---|---|
+| 1 | 12:43 | k06 | Kullervo näyttää ilmapallolta, kun hän kävelee ulos | tehty: paita oli tässä jäykkä kuori (versiosta 3 asti), nyt kangasta niin kuin kotiin kävellessä |
+| 2 | 12:43 | k06 | kävely kuin "joku alieni olisi ottanut Kullervon valtaansa", hiippailua | tehty: CMU 104_35 "SlowWalk" 1:1, niveliin ei kosketa (`askel.Sellaisenaan`). Oma vikani: olin venyttänyt askeleet basson säveliin (viimeinen viidesosavauhtiin), lukinnut jalat (polvi nykäisi 5 → 48 astetta) ja kääntänyt käsiä |
+| 3 | koko elokuva | ryhti | hartiat takana, vatsa eteen työnnetty: "zombie", "ankka"; pitää olla ryhdikäs nuori mies | tehty moottoriin: tallenteiden nollakohta korjattu saman ihmisen seisonnasta; lantio oli 13–20 cm nilkkojen edessä ja polvet 20–30 astetta koukussa |
+| 4 | koko elokuva | kädet | "3 kertaa liian isot", "enemmän niinku orankilta" | tehty: rystysten leveys 13,5 → ihmisen mitta, kämmen reittä vasten (kämmenselkä osoitti eteen), sormet vierekkäin |
+| 5 | koko elokuva | paita | miksi se ei ole sama joka kohtauksessa | tehty: malli oli sama, mutta kolmasosassa kohtauksista se laskettiin jäykkänä; nyt aina kankaana |
+| 6 | 12:52 | k07 | isän varjo: "Älä koske siihen isän varjoon" | ei muutettu: isän hahmo ohittaa uuden nollakohdan (`keho.ilman_nollakohtaa`), mitattu ennallaan |
+| 7 | 12:47, 9:15, 13:47 | k06, p06, p07, y21, k11 | itse löydetty (riippumaton katselija k06:sta): viimeinen askel näytti sivuaskeleelta | tehty moottoriin: tallenteiden ihmiset ovat kapeampia tai leveämpiä kuin hän, joten samoilla kulmilla askeleet menivät 22–34 cm leveiksi (104_35) tai ristiin (91_10, 1–9 cm). Nyt askelleveys on kaikissa kävelyissä 8–18 cm (`keho.ASKELLEVEYS`), ja viimeinen askel tuo hänet haara-asentoon (nilkat 34–39 cm, sama k06:n lopussa ja k07:n alussa). Samasta syystä keho huojui k06:ssa 14–17 cm askelta kohti, tallenteen ihmisellä 4–10 cm: nyt 6–9 cm (`askel.Sellaisenaan.HUOJUNTA`) |
+| 8 | 5:36–6:33 | y13–y17 | itse löydetty: kun ryhti suoristui, pää nousi 18–32 astetta ja otsalampun valo osui taivaanrantaan, ei enää tiehen | tehty: lamppu osoittaa saman verran alemmas (`alas=`) |
+| 9 | 6:55–7:18 | y18, y18b, y19, y19b | itse löydetty: uusi ryhti muutti myös hyväksyttyjä asentoja (jäähän lyöminen, auringon tervehdys) | tehty: ne ovat ennallaan (`keho.ilman_nollakohtaa`); y18 kävelee ryhdikkäänä ja painuu samaan kumaraan kuin ennen |
+
+**Opit (katselu 11):** hahmoa ei saa katsoa vain edestä: sivulta vatsa ja lantio paljastuivat heti · ihmisen mitat (käsi, polvet, lantio) verrataan taulukkoon, ei silmään · nollakohdan virhe oli kirjattu tähän listaan jo 27.12., mutta korjattu vain yhteen kohtaukseen: moottorin vika korjataan heti kaikkialta · tallenne ei ole "sellaisenaan", jos sen aikaa, jalkoja tai käsiä muuttaa. · **kun yhteistä ryhtiä muutetaan, jokainen kohtaus katsotaan vanhan rinnalla:** siinä näkyivät otsalampun valo ja auringon tervehdyksen pää, jotka eivät olisi näkyneet uudesta kuvasta yksin.
 
 ## Katselun 10 asiat (28.12. klo 16.4x, versio 5: "Melkein ollaan valmiita tämän projektin kanssa", "erittäin hyvää työtä")
 | # | Aika | Kohta | Asia | Tila |

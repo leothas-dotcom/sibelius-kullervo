@@ -70,6 +70,9 @@ def suunta_kierto(a, b):
     return kierto_akselista(np.where(s[..., None] > 1e-9, v, np.array([1.0, 0, 0])), np.arctan2(s, (a * b).sum(-1)))
 
 
+SUORA = .9982                                                                          # seisovan ihmisen polvi: jalan pituus lonkasta nilkkaan suoraksi venytetystä, noin 7 astetta taivetta
+
+
 class Esitys:
     def __init__(self, luut, liike, kartta, t, suorista=0.0, suunta=0.0, paikka=(0, 0), nopeus=1.0, lattialle=True, lukitse=True, kierto_alku=None, rauha=0.0):
         """liike: BVH:n nimi. kartta: [(musiikin s, liikkeen s), ...]. t: ruutujen musiikkiajat.
@@ -134,6 +137,15 @@ class Esitys:
         f = self.G["spine05"] @ np.array([0, 0, 1.0])
         su = float(np.arctan2(f[:, 0].mean(), f[:, 2].mean()))
         nil = {p: P[f"foot.{p}"] * [1, 0, 1] + [0, self.luut[f"foot.{p}"]["paa"][1], 0] for p in "LR"}
+        # hän seisoo suorassa: lantio nousee niin korkealle, että suoremman jalan polvi taipuu vain muutaman asteen (ennen polvet jäivät 15-28 asteen koukkuun: "ankka", Niko 29.12.2026)
+        oik = np.linalg.norm(P["lowerleg01.L"][0] - P["upperleg01.L"][0]) + np.linalg.norm(P["foot.L"][0] - P["lowerleg01.L"][0])
+        vali = np.median(nil["L"] - nil["R"], 0) * [1, 0, 1]                                    # paino melkein tasan molemmilla jaloilla: tallenteessa toinen polvi jäi 25 asteen koukkuun, koska lantio oli toisen jalan päällä
+        lon = np.median((P["upperleg01.L"] + P["upperleg01.R"]) / 2 - nil["R"], 0)
+        siirto = vali * (.5 - float(lon @ vali) / float(vali @ vali)) * .75
+        self.L = self.L + siirto
+        P = self.P()
+        k = np.min([np.sqrt(np.clip((SUORA * oik) ** 2 - d[:, 0] ** 2 - d[:, 2] ** 2, .01, None)) - d[:, 1] for d in (P[f"upperleg01.{p}"] - nil[p] for p in "LR")], 0)
+        self.L[:, 1] += gauss(k, 6.0) if n > 12 else k
         for p in "LR":
             z = self.G[f"foot.{p}"] @ np.array([0, 0, 1.0])
             k = np.arctan2(z[:, 0], z[:, 2]) - su
@@ -782,6 +794,9 @@ def _askelikko(liike, luut, askelia=4):
     return sorted(out, key=lambda x: x[0])
 
 
+KUMARA = .45                                                                          # kuinka paljon otosten pyytämästä kumarruksesta jää: luvut on annettu ennen nollakohtaa, kun selkä nojasi taakse. Myrskyssä hän nojaa yhä tuuleen, tyynessä hän on ryhdikäs (Niko 29.12.2026)
+
+
 class Kavely(Esitys):
     """Loputon suora kävely tallenteen parhaasta neljän askeleen jaksosta. Kannat osuvat hetkiin iskut."""
     N = 160
@@ -851,7 +866,7 @@ class Kavely(Esitys):
         h = lambda j, o: np.sin(self.t * o + fa[j]) * .6 + np.sin(self.t * o * 2.3 + fa[j + 1]) * .4
         self.kaanna({"spine03": .3, "spine02": .6, "spine01": 1, "neck02": 1, "head": 1.2, "clavicle.L": 1, "clavicle.R": 1}, kierto_akselista(np.stack([h(0, .5), h(2, .37), 0 * self.t], 1) + 1e-9, .030 * np.ones(self.n)))
         ax = np.tile([1.0, 0, 0], (self.n, 1))
-        self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, kierto_akselista(ax, np.full(self.n, kumara)))
+        self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, kierto_akselista(ax, np.full(self.n, kumara * KUMARA)))
         S = Ry(np.array(suunta))
         for l in self.G:
             self.G[l] = S @ self.G[l]

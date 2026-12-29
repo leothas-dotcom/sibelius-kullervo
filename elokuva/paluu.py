@@ -389,7 +389,6 @@ def p05(o):
     ka = ohi * (1 - n) + keho(talo(X, TA.PAATY[0], 1.9)) * n
     e.katso(np.vstack([ka, ka[-1:]])[: e.n], .8)
     e.kadet_irti()
-    AS.kadet_irti_reisista(e, 4.5)
     DE.nayttele(o, h, e, .3, kangas=False)
     HA.HU.Huuru(o, h, vali=2.2, voima=1.4)
     omat = {q.name for ob in [*bus.osat, *bus.isa.children_recursive, *h.osat] if ob.type == "MESH" for q in ob.data.materials if q}      # bussi, hän ja laatikko kulkivat kartan läpi: ne ovat oikeita koko ajan

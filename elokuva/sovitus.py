@@ -126,6 +126,7 @@ def piirra(e, i, kamera, kohde, mm=40, koko=(420, 420)):
     y, X, V = np.cross(s, f), [], []
     for laji, v, j, w, F in D["verkot"]:
         p = np.einsum("nk,nkab,nb->na", w, R[i][j], v) + np.einsum("nk,nka->na", w, T[i][j])
+        F = F[(np.linalg.norm(p[F] - p[np.roll(F, 1, 1)], axis=2).max(1) < .34) & (w.sum(1) > .5)[F].all(1)]                       # kehon apupisteet, joilla ei ole luuta, eivät kuulu kuvaan
         X.append(p[F]); V.append(np.tile(np.array(VARI[laji], float), (len(F), 1)))
     X, V = np.concatenate(X), np.concatenate(V)
     n = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])

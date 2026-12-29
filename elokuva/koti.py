@@ -1,16 +1,17 @@
 """Koti: piha ja raput, avain, koputus ja hakkaaminen (laulu - katko). Paikka ja teot kotipiha.py:ssä; kesämuisto kesa.py, finaali kooda.py. Jakson koko lista on tässä: ELOKUVA=koti."""
+import keho as K
 from kotipiha import *
 
 
 # ---------- piha ----------
 
 TULOSUUNTA = .36 + PI                                                                  # suora reitti tieltä portaille
-TULO_ALKU, PORTAILLE = np.array([5.25, -15.7]), np.array([.95, -4.4])                    # missä hän on p06:n ja p07:n alussa
+TULO_ALKU, PORTAILLE = np.array([5.25, -15.7]), np.array([1.09, -4.77])                    # missä hän on p06:n ja p07:n alussa
 
 
 def _askeleet(o):
-    """Kannan osumat kahden otoksen yli: sama askelväli kuin harjutiellä (0,72 s), laulun alusta."""
-    return T("laulu") + .10 + .72 * np.arange(-4, int((o.t1 - T("laulu")) / .72) + 5)
+    """Kannan osumat kahden otoksen yli: tallenteen oma askelväli, laulun alusta."""
+    return T("laulu") + .10 + KAVELY_VALI * np.arange(-4, int((o.t1 - T("laulu")) / KAVELY_VALI) + 5)
 
 
 def p06(o):
@@ -34,7 +35,7 @@ def p07(o):
     """Laulu nousee: hän on jo lähellä, viimeiset askeleet valoa kohti. Kuistilta nähtynä: lumi, järvi ja hänen kasvonsa, joihin ikkunan valo osuu."""
     ko = Koti(o)
     h = mies(o, 2)
-    e = kavelee_maata(o, h, ko, PORTAILLE, TULOSUUNTA, _askeleet(o), pituus=.78)
+    e = kavelee_maata(o, h, ko, PORTAILLE, TULOSUUNTA, _askeleet(o))
     e.katso(keho((.1, .4, LAT + 1.3)), .7)
     DE.nayttele(o, h, e, .3)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .5, "suru": .3})
@@ -100,7 +101,8 @@ def pielella(e, p, z, w, x=None):
 def p07c(o):
     """Ennen kuin laulu kirkastuu C-duuriin: hänen kämmenellään on vanha avain. Vain käsi ja avain, hän katsoo sitä. Sama kuva palaa lopussa kuutamossa (k10b)."""
     ko = Koti(o, metsa=False, jarvi=False)
-    h = mies(o, 2)
+    with K.mallin_kadet():
+        h = mies(o, 2)
     e = ME.seisoo(o, h, ko.maa, PI, (.05, -1.02), a=1.4 + o.t0 - T("laulu_kaantyy"), nop=.3, rauha=.7, syv=-.012)
     av, kes, maa_ = avainkuva(o, h, e, "L", PI)
     k = kes[0]

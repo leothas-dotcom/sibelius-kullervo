@@ -1,6 +1,7 @@
 """Syke: talviyön pisara, kesämuisto ja osan hiljaisin kohta (syke - kooda). Otokset ajetaan jaksona ELOKUVA=koti.
 Elokuvan sydän: hän muistaa paikan ehjänä, ja siitä raivo saa syyn. Kesä ja talvi ovat sama kuisti, sama mies ja sama pisara; vain valo, maali ja ovi vaihtuvat.
 Isää ei näytetä: vain hänen varjonsa, joka tulee oviaukosta valon mukana, niin kuin se tulee uudestaan koodan lopussa."""
+import keho as K
 import ranta as RA
 from kotipiha import *
 from solmut import uusi
@@ -503,7 +504,8 @@ class IsanVarjo:
         if het:                                                                            # oikea ihminen tallenteesta: kävelee ovelle ja pysähtyy
             h2 = self.h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Sukulainen")
             kannat = [8.88, 9.79, 10.75, 11.75, 12.70][-len(het):]                           # tallenteen kannat: neljä askelta ja viimeinen jalka viereen; 12,70-12,84 molemmat jalat ovat maassa (12,50 oli kesken askeleen)
-            e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.84)], self.SEISOO, self.KATSE, 12.80, peili=True, haara=lambda b: .08 * float(S_(b, 11.8, 12.4)))
+            with K.ilman_nollakohtaa():
+                e = AS.Tallenne(o, h2, lambda a, b: 0 * np.asarray(a, float) + LAT, "91_10", [*zip(het, kannat), (het[-1] + 30, 12.84)], self.SEISOO, self.KATSE, 12.80, peili=True, haara=lambda b: .08 * float(S_(b, 11.8, 12.4)))
             DE.nayttele(o, h2, e, .5, kangas=False)
             h2.osat.remove(h2.hius)
             h2.hius.hide_render = True

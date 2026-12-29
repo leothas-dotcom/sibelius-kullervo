@@ -1041,7 +1041,7 @@ def _ryntaa(o, h, maa, askeleet, loppu, ts, syv=.22, **k):
     """Kiivas kahlaus tokan perään (+y), joka pysähtyy hetkellä ts kohtaan loppu. Jäljet painuvat lopullisesta liikkeestä."""
     su = math.pi
     e = HK.kahlaa(o, h, maa, askeleet, su, (0, 0), syv=syv, **k)
-    s = TU.maahan(M.Esitys(h.luut, "77_02", [(o.t0, 1.0), (o.t1, 1.0 + (o.t1 - o.t0) * .3)], o.t, suunta=su, paikka=(0, 0), rauha=.6).suorista(su), maa, vara=syv)
+    s = TU.maahan(M.Esitys(h.luut, "77_02", [(o.t0, 1.0), (o.t1, 1.0 + (o.t1 - o.t0) * .3)], o.t, suunta=su, paikka=(0, 0), rauha=.6), maa, vara=syv)
     w = 1 - S_(o.t, ts - .55, ts + .15)
     kor = lambda q: np.asarray(maa(q.L[:, 0], -q.L[:, 2]), float)
     y = (e.L[:, 1] - kor(e)) * w + (s.L[:, 1] - kor(s)) * (1 - w)
@@ -1185,7 +1185,7 @@ def m11(o):
     I = [T("isku_3"), v[0][0] if v else T("isku_3") + .7, v[-1][0] if len(v) > 1 else T("isku_3") + 1.9]
     maa, P = _aukio(o, (-6, 9, -7, 11), [(-3.7, .6, 3.0)], [((-3.7, .6), (6, .6), 2.8), valotie(0, 0, 2.6)], [(5.8, 3.8, 12), (6.2, -3.6, 12), (7.4, .6, 11.5)])
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
-    e = seisoo(o, h, maa, math.pi, (0, 0), a=1.6, nop=.45, rauha=.6, syv=.22).suorista(math.pi, 7.5)
+    e = seisoo(o, h, maa, math.pi, (0, 0), a=1.6, nop=.45, rauha=.6, syv=.22)
     y = np.linspace(1.2, 40, 40)
     for x0, f in ((-1.0, 0), (-.2, 2), (.7, 4), (1.5, 1)):                                   # tokan jäljet vievät pois
         o.hanki.jalki(HK.jono(np.column_stack([x0 + .22 * np.sin(y * .3 + f), y]), maa, .16))

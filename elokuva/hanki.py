@@ -484,9 +484,10 @@ def kahlaa(o, h, maa, askeleet, suunta, paikka, syv=.25, liike="104_02", askelia
         tav = np.tile(ete * .94 - np.array([0, .34, 0]), (n, 1))                             # ilmassa jalkaterä lähes vaakaan: pohja ei näy taakse
         ku = np.arccos(np.clip((f * tav).sum(1), -1, 1)) * .75 * nosto[q]
         e.kaanna({f"foot.{q}": 1.0}, M.kierto_akselista(np.cross(f, tav), ku))
-    # kädet tasapainona: vähän irti kyljistä
+    # kädet tasapainona: vähän irti kyljistä. Uudessa ryhdissä käsivarret ovat jo kylkien vieressä (keho.KYLKI), joten lisää tarvitaan vain, kun jalka nousee
+    vanha = 1.0 if M.K.ilman_nollakohtaa.pois else 0.0
     for q, sg in (("L", 1), ("R", -1)):
-        e.kaanna({f"upperarm01.{q}": 1, f"upperarm02.{q}": 1, f"lowerarm01.{q}": .6, f"lowerarm02.{q}": .6, f"wrist.{q}": .5}, M.kierto_akselista(np.tile(ete, (n, 1)), sg * (.035 + .055 * M.gauss(nosto["R" if q == "L" else "L"], 3)) * tyo))
+        e.kaanna({f"upperarm01.{q}": 1, f"upperarm02.{q}": 1, f"lowerarm01.{q}": .6, f"lowerarm02.{q}": .6, f"wrist.{q}": .5}, M.kierto_akselista(np.tile(ete, (n, 1)), sg * (.035 * vanha + (.030 + .025 * vanha) * M.gauss(nosto["R" if q == "L" else "L"], 3)) * tyo))
     e.kadet_irti()                                                                        # polvi nousee hangesta käden korkeudelle: käsi väistää
     e.nosto, e.syv = nosto, syv
     # aiemmat askeleet: jälki tulee kuvaan jostakin

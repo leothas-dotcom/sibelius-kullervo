@@ -421,8 +421,12 @@ def kavelee(o, h, ko, paikka, suunta, hetket, pituus=.80, kumara=.18, syva=1.5, 
     return e
 
 
-def kavelee_maata(o, h, ko, paikka, suunta, hetket, pituus=.85, kumara=.12, liike="104_02"):
-    """Tavallinen kävely pihalla, jossa lunta on vain ohuelti: täsmälleen sama tapa ja tallenne kuin harjutiellä (harju.tiella, y13 ja y15), jota Niko kehui. Umpihangen kahlaus (kavelee) näytti täällä vaivalloiselta (Niko 27.12.2026, katselu 6)."""
+KAVELY_VALI = .80                                                                      # tallenteen 104_35 oma askelväli (s): kävelyä ei soviteta musiikin iskuihin (Niko 29.12.2026)
+
+
+def kavelee_maata(o, h, ko, paikka, suunta, hetket, pituus=1.0, kumara=.06, liike="104_35"):
+    """Tavallinen, ryhdikäs hidas kävely omassa vauhdissaan (CMU 104_35 "SlowWalk", 0,83 m/s; liike="91_10" = väsynyt, 0,51 m/s ja askelväli 1,03 s). Tallenteessa 104_02 polvet ovat tukiaskelessakin 30-40 asteen koukussa: hangessa se on oikein, pihalla se näytti hiippailulta.
+    """
     import harju as HA
     e = HA.tiella(o, h, lumi(o, ko, .5), paikka[0], paikka[1], hetket, pituus=pituus, kumara=kumara, suunta=suunta, liike=liike)
     return e.kadet_irti()

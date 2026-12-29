@@ -512,6 +512,7 @@ NYRKKI = {(1, 1): (0.278, -0.037, -0.007), (1, 2): (0.487, 0.281, 0.328), (1, 3)
           (3, 1): (0.522, -0.698, -0.914), (3, 2): (0.555, -0.645, -0.833), (3, 3): (0.255, -0.298, -0.414),
           (4, 1): (0.363, -0.572, -0.971), (4, 2): (0.444, -0.524, -0.931), (4, 3): (0.222, -0.264, -0.564),
           (5, 1): (0.233, -0.328, -0.896), (5, 2): (0.302, -0.363, -0.899), (5, 3): (0.234, -0.283, -0.762)}      # kiinni puristettu nyrkki luiden mitoista (sormi, nivel): kiertovektorit lepoasennosta, vasen käsi. Sormet vierekkäin, kärjet kämmenessä, peukalo päällä
+VIERESSA = {1: -20.0, 2: -17.5, 4: 10.0, 5: 17.5}                                         # rento käsi: tyvinivelten kierto kämmenen tasossa, jolla sormet ovat vierekkäin ja peukalo etusormen vieressä (astetta; mitattu mallin lepoasennosta)
 PEUKALO = ((.252, .332, .257), (.307, -.171, .047), (.276, .115, .164))      # nyrkin peukalo: kiertovektorit nivelittäin (vasen, lepoasennon akselit)
 
 
@@ -1597,11 +1598,12 @@ class Ihminen:
                         rv = ak[None] * k_[:, None] * (1 - x) + rv[None] * x
                         ku = np.linalg.norm(rv, axis=1, keepdims=True) + 1e-9
                         kv = np.concatenate([np.cos(ku / 2), np.sin(ku / 2) * rv / ku], 1)
-                    if o == 1 and s in (2, 4, 5):                  # rento käsi: sormet ovat vierekkäin, eivät harallaan niin kuin mallin lepoasennossa
+                    if o == 1 and s in (1, 2, 4, 5):               # rento käsi: sormet ovat vierekkäin, eivät harallaan niin kuin mallin lepoasennossa
                         f0 = j[f"finger3-1.{p}"]["paa"] - j[f"wrist.{p}"]["paa"]
                         nk = np.cross(sivu, f0) * -m
                         nk = self.lepo[n].T @ (C @ (nk / np.linalg.norm(nk)))
-                        ad = 0 * e if getattr(self, "harallaan", False) else m * np.radians({2: -10.5, 4: 6.5, 5: 11.0}[s]) * (1 - .35 * np.clip(e / .8, 0, 1)) / 2      # mitattu lepoasennosta: sormet harottavat 14, 10 ja 8 astetta
+                        va = (1 - oh) * np.clip((.70 - e) / .20, 0, 1)                      # vapaana roikkuva käsi: sormet kiinni toisissaan ja peukalo etusormen kyljessä niin kuin levossa olevalla kädellä (Niko 29.12.2026: "3 kertaa liian isot"; harottava käsi näyttää isolta)
+                        ad = 0 * e if getattr(self, "harallaan", False) else m * np.radians({1: 0.0, 2: -10.5, 4: 6.5, 5: 11.0}[s] * (1 - va) + VIERESSA[s] * va) * (1 - .35 * np.clip(e / .8, 0, 1)) / 2      # mitattu lepoasennosta: sormet harottavat 14, 10 ja 8 astetta
                         w2, v2 = np.cos(ad), np.sin(ad)[:, None] * nk
                         w1, v1 = kv[:, 0], kv[:, 1:]
                         kv = np.column_stack([w1 * w2 - (v1 * v2).sum(1), w1[:, None] * v2 + w2[:, None] * v1 + np.cross(v1, v2)])
@@ -1701,6 +1703,40 @@ class Ihminen:
                     ed = tav
                     R[i] = self.hius_lepo.T @ np.array(q.to_matrix()) @ self.hius_lepo
                 talteen(f"hius{t}_{k}", R)
+
+
+def iho_hihan_alta(h):
+    """Käsivarren iho hihan alla jätetään piirtämättä (jokaisessa kangasotoksessa, demo.nayttele). Kangas lasketaan kokonaisille ruuduille, mutta iholla on liike-epäterävyys: kun kädet lentävät ylös, iho ehti kahdessa ruudussa hihan ulkopuolelle. Hihansuun alle jää sentti ihoa, ja ranne on siinä hiukan ohuempi: 3,5 sentin kaistale kuulsi hihan läpi, kun käsi heilahti (4K, 29.12.2026)."""
+    ob, j = h.ob, h.luut
+    if ob.vertex_groups.get("_hihan_alla"):
+        return
+    co = np.empty(len(ob.data.vertices) * 3, np.float32)
+    ob.data.vertices.foreach_get("co", co)
+    co, alla = co.reshape(-1, 3), np.zeros(len(ob.data.vertices), bool)
+    alku = co.copy()
+    for p in "LR":
+        W, E, S = (C @ np.asarray(j[f"{l}.{p}"]["paa"], float) for l in ("wrist", "lowerarm01", "upperarm01"))
+        for a, b, x0, x1, r in ((W, E, .010, 1.0, .075), (E, S, 0.0, .80, .095)):          # kyynärvarsi sentin ranteesta kyynärpäähän, olkavarsi melkein hartiaan
+            L = np.linalg.norm(b - a)
+            t = (co - a) @ (b - a) / L
+            alla |= (t > x0) & (t < x1 * L) & (np.linalg.norm(co - a - t[:, None] * (b - a) / L, axis=1) < r)
+        L = np.linalg.norm(E - W)                                                             # ranne ohenee hihansuun kohdalta 14 % ja palaa kämmeneen mennessä omaan paksuuteensa
+        t = (co - W) @ (E - W) / L
+        r = co - W - t[:, None] * (E - W) / L
+        w = np.clip((t + .022) / .020, 0, 1) * (np.linalg.norm(r, axis=1) < .075) * (t < .30)
+        co -= (.14 * w * w * (3 - 2 * w))[:, None] * r
+    for avain in ([ob.data.shape_keys.key_blocks] if ob.data.shape_keys else []):
+        for q in avain:
+            v = np.empty(len(co) * 3, np.float32)
+            q.data.foreach_get("co", v)
+            q.data.foreach_set("co", (v + (co - alku).ravel()).astype(np.float32))
+    ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
+    ob.data.update()
+    g = ob.vertex_groups.new(name="_hihan_alla")
+    g.add([int(i) for i in np.flatnonzero(alla)], 1.0, "REPLACE")
+    m = ob.modifiers.new("Hihan alla", "MASK")
+    m.vertex_group, m.invert_vertex_group = "_hihan_alla", True
+    M.VIESTIT.append(f"hihan alla {int(alla.sum())} / {len(alla)} kärkeä, korkein {co[alla][:, 2].max():.2f} m, lähin pää {np.abs(co[alla][:, 0]).min():.2f} m keskiviivasta")
 
 
 def kaula_kauluksen_alle(h, syv=.007):

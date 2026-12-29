@@ -1,5 +1,6 @@
 """Näytösdemo, kooda 10:54,5-12:05: Kullervo Pielisen mustalla jäällä. Vain sellaista, minkä kone laskee itse oikein: ei otteita, ei esineitä käsissä."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -53,6 +54,7 @@ def nayttele(o, h, e, kourat=.3, kangas=True, rulla=34):
     """Liike ja kangas. Kankaan esirulla ajetaan ennen otoksen alkua (ruudut 1-rulla .. 0)."""
     if getattr(h, "nimi", "") != "Sukulainen":
         o.mies = h
+        kangas = True                                                                       # paita on joka kohtauksessa samaa kangasta: jäykkänä se näytti ilmapallolta (Niko 29.12.2026: "miksi se ei ole sama kuin kaikissa muissa kohtauksissa?")
     if kangas:
         h.esirulla(e, rulla)
         r = np.arange(1 - rulla, o.n + 2)
@@ -62,6 +64,7 @@ def nayttele(o, h, e, kourat=.3, kangas=True, rulla=34):
         for k in h.P:
             h.P[k] = h.P[k][rulla:]
         h.kaikki_f0 = float(r[0])
+        H.iho_hihan_alta(h)
     else:
         h.esita(e, o.ruudut, kourat)
     return h

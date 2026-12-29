@@ -43,12 +43,34 @@ def _kapea(v):
     return v
 
 
+KASI = (.94, .85, .88)                   # käden pituus, leveys ja paksuus mallin omasta
+
+
+def _kadet(v):
+    """Kädet ihmisen kokoisiksi: lihaksikkaan mallin rystyset olivat 7,3 cm leveät (etu- ja pikkusormen tyvinivelten väli; miehellä 6,2-6,4) ja käsi 20 cm pitkä (hänen pituisellaan 18,9), "3 kertaa liian isot" (Niko 29.12.2026).
+    Koko käsi pienenee ranteesta eteenpäin, myös sormien nivelet, joten otteet lasketaan oikean kokoiselle kädelle."""
+    s = json.load(open(KEHO / "default.mhskel"))
+    niv = lambda n: v[np.array(s["joints"][s["bones"][n]["head"]])].mean(0)
+    v = v.copy()
+    for p, m in (("L", 1), ("R", -1)):
+        r, f, e = niv(f"wrist.{p}"), niv(f"finger3-1.{p}") - niv(f"wrist.{p}"), niv(f"finger2-1.{p}") - niv(f"finger5-1.{p}")
+        f = f / np.linalg.norm(f)
+        e = e - f * (e @ f)
+        e = e / np.linalg.norm(e)
+        A = np.stack([f, e, np.cross(f, e)])
+        q = (v - r) @ A.T
+        w = np.clip((q[:, 0] + .012) / .045, 0, 1) * (v[:, 0] * m > 0) * (np.linalg.norm(v - r, axis=1) < .30)
+        w = (w * w * (3 - 2 * w))[:, None]
+        v += w * ((q * np.array(KASI)) @ A + r - v)
+    return v
+
+
 def lue_keho(muoto="aikuinen"):
     f = KEHO / f"keho_{muoto}.npz"
     if f.exists():
         d = np.load(f, allow_pickle=False)
         d = {k: d[k] for k in d.files}
-        return dict(d, v=_kapea(d["v"])) if muoto == "aikuinen" else d
+        return dict(d, v=(_kapea(d["v"]) if mallin_kadet.pois else _kadet(_kapea(d["v"])))) if muoto == "aikuinen" else d
     v, vt, tahot, tahot_uv, ryhma, nyky = [], [], [], [], [], ""
     for r in open(KEHO / "base.obj"):
         if r.startswith("v "):
@@ -252,6 +274,131 @@ def pienin_kierto(a, b):
 OLKA = [.26, .68]          # solisluun ja olkapään osuus käsivarren kierrosta
 
 
+# ---------- seisonnan nollakohta ----------
+# Mittalaitteen nollakohta on CMU:n tallenteissa vinossa: kun ihminen vain seisoo, hänen lantionsa on 9-20 cm nilkkojen edessä, jalat kaatuvat taaksepäin, selkä ja pää nojaavat taakse ja kädet ovat reisien edessä.
+# Sellaisenaan se teki Kullervosta kumaran, vatsa edellä kulkevan ("zombie", "ankka", "orankilta", Niko 29.12.2026). Liiketutkimuksessa sama korjataan mittaamalla ensin suora seisonta: saman ihmisen rauhallinen seisominen on nolla,
+# ja sen on oltava mallin oma suora seisonta. Vakiokulmat luuta kohti koko tallenteeseen: liike itse ei muutu lainkaan. Vain sivulta katsottuna; haara-asento ja jalkaterien suunta ovat tallenteesta.
+SEISONTA = {"104": ("104_35", (.1, .7), (8.5, 8.88)), "91": ("91_10", (.2, 1.2), (15.7, 16.2)), "77": ("77_02", (.8, 3.2)), "113": ("113_16", (1.9, 3.0))}      # koehenkilö: missä hän seisoo rauhassa (tallenne, jaksot s)
+SEISOO = {"olkavarsi": -2.0, "kyynarvarsi": 13.0, "vartalo": .0, "jalat": -4.0, "kammen": 8.0}          # rennosti seisova ihminen, astetta eteen pystystä: käsivarret, vartalo ja jalat (lonkka 4-5 cm nilkan edessä niin kuin oikeassa luotisuorassa; selkä ja pää mallin lepoasennosta). kammen: kämmen osoittaa reiteen, näin monta astetta taaksepäin; edestä näkyy käden kapea sivu ja peukalo
+KAVELY = {"104_02": (1.5, 6.0), "91_19": (1.0, 5.0), "91_35": (1.0, 5.0)}                  # nämä ihmiset katsoivat kävellessään jalkoihinsa (pää 10-27 astetta alhaalla, rinta kumarassa): selän ja pään keskiasento ryhdikkääksi, askelten liike jää
+RYHDIKAS = {"spine04": 0, "spine03": 1, "spine02": 2, "spine01": 2, "neck01": 3, "neck02": 4, "neck03": 4, "head": 2}      # rauhallisesti kävelevä nuori mies: rinta vähän edellä, katse eteenpäin (astetta pystystä eteen)
+JALAT = {"104_02": -6.5}                                                                  # metsän ja harjutien kävely, jota Niko kehui: polvien liike täsmälleen ennallaan, koko jalka kääntyy saman verran, jotta lantio kulkee jalkojen päällä (oli 11 cm niiden edessä)
+ASKELLEVEYS = {"104_35": (3.4, 7.15, 7.75), "91": (-3.6, 1e9, 2e9)}                   # jalkojen vakiokulma edestä katsottuna, astetta sisään, ja tallenteen hetket, joiden välissä se häviää: samoilla kulmilla Kullervon leveämpi lantio vei askeleet 22-34 cm leveiksi (104_35, viimeinen askel näytti sivuaskeleelta) ja toisen ihmisen askeleet menivät ristiin (91_10, 1-9 cm). Nyt kummankin askelleveys on 8-18 cm niin kuin oikealla kävelijällä. Viimeinen askel tuo hänet omaan haara-asentoonsa
+_NOLLA = {}
+
+
+class mallin_kadet:
+    """with K.mallin_kadet(): h = mies(o, 2) = käsi mallin omassa koossa. Vain avaimen lähikuva (koti.p07c): kuppi ja avaimen tukipisteet on haettu sille kädelle valokuvan mukaan, eikä lähikuvassa ole vertailukohtaa."""
+    pois = False
+
+    def __enter__(self):
+        mallin_kadet.pois = True
+
+    def __exit__(self, *x):
+        mallin_kadet.pois = False
+
+
+class ilman_nollakohtaa:
+    """with K.ilman_nollakohtaa(): ... = tallenne niin kuin ennen nollakohtaa. Isän varjo (kooda.isan_varjo, kesa.IsanVarjo): Niko 29.12.2026: "Älä koske siihen isän varjoon"."""
+    pois = False
+
+    def __enter__(self):
+        ilman_nollakohtaa.pois = True
+
+    def __exit__(self, *x):
+        ilman_nollakohtaa.pois = False
+
+
+def _kulma(G, d, ylos=False):
+    """Luun suunnan d kulma pystystä kulkusuuntaan sivulta katsottuna, astetta (n,)."""
+    f = np.asarray([g @ np.array([0, 0, 1.0]) for g in G["spine05"]])
+    f = np.stack([f[:, 0], 0 * f[:, 0], f[:, 2]], 1)
+    f /= np.linalg.norm(f, axis=1, keepdims=True)
+    v = lambda l: G[l] @ d
+    return lambda l: np.degrees(np.arctan2((v(l) * f).sum(1), v(l)[:, 1] * (1 if ylos else -1)))
+
+
+def nollakohta(nimi, luut):
+    """{luu: astetta} = kierto luun oman sivuakselin ympäri, joka tekee tämän koehenkilön rauhallisesta seisomisesta mallin suoran seisonnan."""
+    h = nimi.split("_")[0]
+    if ilman_nollakohtaa.pois or h not in SEISONTA or luut["head"]["paa"][1] < 1.45:                                 # vain Kullervo aikuisena; muille koehenkilöille ei ole seisontaa
+        return {}
+    if nimi in KAVELY:
+        av = (nimi, round(float(luut["head"]["paa"][1]), 4))
+        if av not in _NOLLA:
+            _NOLLA[av] = dict(nollakohta(f"{h}_kaikki", luut))
+            G, _, _ = siirra(nimi, luut, np.arange(*KAVELY[nimi], .04) * 120 + 1, lattialle=False)
+            if nimi in JALAT:
+                _NOLLA[av] = {l: JALAT[nimi] if l.startswith(("upperleg", "lowerleg")) else 0.0 if l.startswith("foot") else q for l, q in _NOLLA[av].items()}
+            _NOLLA[av].update({l: _NOLLA[av].get(l, 0.0) + a - float(np.median(_kulma(G, np.array([0, 1.0, 0]), True)(l))) for l, a in RYHDIKAS.items() if l in G})
+        return _NOLLA[av]
+    av = (h, round(float(luut["head"]["paa"][1]), 4))
+    if av not in _NOLLA:
+        n0, *jaksot = SEISONTA[h]
+        _NOLLA[av] = {}
+        G, _, _ = siirra(n0, luut, np.concatenate([np.linspace(a, b, 20) for a, b in jaksot]) * 120 + 1, lattialle=False)
+        pys, sei, D = np.array([0, 1.0, 0]), {}, {}
+        P0 = {l: luut[l]["paa"] for l in luut}
+        for osa, (x, y) in {"upperleg": ("upperleg01", "lowerleg01"), "lowerleg": ("lowerleg01", "foot"), "upperarm": ("upperarm01", "lowerarm01"), "lowerarm": ("lowerarm01", "wrist")}.items():
+            k = []
+            for p in "LR":
+                d = P0[f"{y}.{p}"] - P0[f"{x}.{p}"]
+                k.append(np.median(_kulma(G, d)(f"{x}.{p}")) - (np.degrees(np.arctan2(d[2], -d[1])) + SEISOO["jalat"] if "leg" in osa else {"upperarm": SEISOO["olkavarsi"], "lowerarm": SEISOO["kyynarvarsi"]}[osa]))
+            D[osa] = float(np.mean(k))                                                   # molemmat puolet samalla kulmalla: ihmisen oma epäsymmetria jää
+        r = {}
+        for p in "LR":
+            r.update({f"{o}0{i}.{p}": D[o] for o in ("upperleg", "lowerleg", "upperarm", "lowerarm") for i in (1, 2)})
+            r[f"wrist.{p}"] = D["lowerarm"]
+        jalka = float(np.mean([np.median(np.degrees(np.arctan2((G[f"foot.{p}"] @ np.array([0, 0, 1.0]))[:, 1], np.linalg.norm((G[f"foot.{p}"] @ np.array([0, 0, 1.0]))[:, [0, 2]], axis=1)))) for p in "LR"]))
+        r["foot.L"] = r["foot.R"] = jalka                                                    # pohja tasan
+        for l in ("root", "pelvis.L", "pelvis.R", "spine05", "spine04", "spine03", "spine02", "spine01", "neck01", "neck02", "neck03", "head"):      # selkä ja pää: mallin oma ryhti
+            if l in G:
+                r[l] = -float(np.median(_kulma(G, pys, True)(l))) + SEISOO["vartalo"]
+        x = G["spine05"] @ np.array([1.0, 0, 0])                                                # lantio suoraan myös edestä: 77_02:ssa toinen lonkka oli 2 cm alempana, ja se polvi jäi 25 asteen koukkuun
+        r["lantio"] = -.85 * float(np.median(np.degrees(np.arcsin(x[:, 1]))))
+        # kämmen reittä vasten: tallenteen ranne on luotu merkeistä, joista kämmenen suunta ei selviä, ja kämmenselkä jäi osoittamaan eteen ("orankilta")
+        z = np.median(G["spine05"] @ np.array([0, 0, 1.0]), 0) * [1, 0, 1]
+        z /= np.linalg.norm(z)
+        for p, m in (("L", 1), ("R", -1)):
+            f0, n0 = kammen(luut, p)
+            W = np.array([g @ _rx(r[f"wrist.{p}"]) for g in G[f"wrist.{p}"]])
+            sis = -m * np.cross([0, 1.0, 0], z)                                              # keskiviivaa kohti
+            k = np.arange(-150, 151)
+            ero = []
+            for q in k:
+                v = np.median(W @ (_akselin_ympari(f0[None], np.radians([float(q)]))[0] @ n0), 0)
+                ero.append((np.degrees(np.arctan2(-(v @ z), v @ sis)) - SEISOO["kammen"] + 180) % 360 - 180)
+            r[f"kammen.{p}"] = float(k[np.argmin(np.abs(ero))])
+        _NOLLA[av] = r
+    return _NOLLA[av]
+
+
+def kammen(luut, p):
+    """Käden pituussuunta ja kämmenen suunta lepoasennossa (yksikkövektorit)."""
+    P = {l: luut[f"{l}.{p}"]["paa"] for l in ("wrist", "finger3-1", "finger2-1", "finger5-1")}
+    f = P["finger3-1"] - P["wrist"]
+    f = f / np.linalg.norm(f)
+    s = P["finger2-1"] - P["finger5-1"]
+    n = np.cross(f, s) * (1 if p == "L" else -1)
+    return f, n / np.linalg.norm(n)
+
+
+KYLKI = (9.0, 7.0)                                                                      # olkavarren ja kyynärvarren avaus sivulle, astetta
+
+
+def _akselin_ympari(z, a):
+    """Kierrot (n, 3, 3) akselien z (n, 3) ympäri kulmilla a (n,)."""
+    z = z / np.linalg.norm(z, axis=1, keepdims=True)
+    o = np.zeros(len(z))
+    X = np.stack([np.stack([o, -z[:, 2], z[:, 1]], 1), np.stack([z[:, 2], o, -z[:, 0]], 1), np.stack([-z[:, 1], z[:, 0], o], 1)], 1)
+    return np.eye(3) + np.sin(a)[:, None, None] * X + (1 - np.cos(a))[:, None, None] * (X @ X)
+
+
+def _rx(a):
+    c, s = np.cos(np.radians(a)), np.sin(np.radians(a))
+    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+
+
 def siirra(nimi, luut, ruudut, lattialle=True):
     """ruudut: BVH-ruutujen (liukuluku) lista. Palauttaa {luu: G[n, 3, 3]} = kierto lepoasennosta (maailma) ja lantion paikan [n, 3] metreinä."""
     b = lue_bvh(nimi)
@@ -278,6 +425,41 @@ def siirra(nimi, luut, ruudut, lattialle=True):
         osa, _, puoli = luu.partition(".")
         k = f"{osa.rstrip('0123456789')}.{puoli}"
         G[luu] = D @ kohd[k] if k in kohd else D
+    for l, a in nollakohta(nimi, luut).items():                                            # sama ihminen seisoo suorassa: vakiokulma luuta kohti
+        if l in G:
+            G[l] = G[l] @ _rx(a)
+    k = nollakohta(nimi, luut).get("lantio")
+    if k:
+        for l in ("root", "pelvis.L", "pelvis.R", "spine05"):
+            G[l] = G[l] @ _akselin_ympari(np.array([[0, 0, 1.0]]), np.radians([k]))[0]
+    k = None if ilman_nollakohtaa.pois or luut["head"]["paa"][1] < 1.45 else ASKELLEVEYS.get(nimi, ASKELLEVEYS.get(nimi.split("_")[0]))
+    if k:                                                                                  # koko jalka lonkasta: polven ja nilkan liike ei muutu, pohja pysyy tasan
+        u = np.clip(((r - 1) / b["fps"] - k[1]) / (k[2] - k[1]), 0, 1)
+        k = k[0] * (1 - u * u * (3 - 2 * u))
+        z = G["spine05"] @ np.array([0, 0, 1.0])
+        z = z * [1, 0, 1]
+        for p, m in (("L", 1), ("R", -1)):
+            R = _akselin_ympari(z, np.radians(-m * k))
+            for l in G:
+                if l.startswith(("upperleg", "lowerleg")) and l.endswith(f".{p}"):
+                    G[l] = R @ G[l]
+    for p in "LR":
+        k = nollakohta(nimi, luut).get(f"kammen.{p}")
+        if k:                                                                              # ranne kiertyy niin kuin ihmisellä: puolet kyynärvarressa
+            f0 = kammen(luut, p)[0]
+            e0 = luut[f"wrist.{p}"]["paa"] - luut[f"lowerarm01.{p}"]["paa"]
+            G[f"wrist.{p}"] = G[f"wrist.{p}"] @ _akselin_ympari(f0[None], np.radians([k]))[0]
+            G[f"lowerarm02.{p}"] = G[f"lowerarm02.{p}"] @ _akselin_ympari(e0[None], np.radians([k * .5]))[0]
+    if nollakohta(nimi, luut):                                                              # käsivarret roikkuvat hänen omien kylkiensä vieressä: hän on tallenteen ihmistä leveämpi, ja paita päällä. Sama kulma koko ajan, ylhäällä olevaan käteen ei kosketa
+        z = G["spine05"] @ np.array([0, 0, 1.0])
+        for p, m in (("L", 1), ("R", -1)):
+            d = luut[f"lowerarm01.{p}"]["paa"] - luut[f"upperarm01.{p}"]["paa"]
+            u = np.clip(-(G[f"upperarm01.{p}"] @ (d / np.linalg.norm(d)))[:, 1], 0, 1)
+            for osa, k in (("upperarm", KYLKI[0]), ("lowerarm", KYLKI[1]), ("wrist", KYLKI[1])):
+                R = _akselin_ympari(z, np.radians(m * k) * u)
+                for l in G:
+                    if l.startswith(osa) and l.endswith(f".{p}"):
+                        G[l] = R @ G[l]
     # pehmennetään taitteita: välinikamat ja kiertyvä kyynärvarsi
     def puolivali(A, B, t=.5):
         U, _, Vt = np.linalg.svd(A * (1 - t) + B * t)
@@ -302,7 +484,7 @@ _LATTIA = {}
 
 def lattia(nimi, luut):
     """Kuinka paljon lantiota lasketaan, jotta liikkeen alin varvas on lattialla: mitataan kehon omista nivelistä siirron jälkeen."""
-    av = (nimi, round(float(luut["head"]["paa"][1]), 4))
+    av = (nimi, round(float(luut["head"]["paa"][1]), 4), ilman_nollakohtaa.pois)
     if av not in _LATTIA:
         n = len(lue_bvh(nimi)["R"])
         G, H, _ = siirra(nimi, luut, np.arange(1, n - 1, max(1, n // 250)), lattialle=False)

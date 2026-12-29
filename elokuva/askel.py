@@ -151,13 +151,107 @@ class Tallenne(M.Esitys):
             self.G.update(f)
         if kumara is not None and np.any(kumara):
             ax = np.einsum("nij,j->ni", self.G["spine05"], np.array([1.0, 0, 0]))
-            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.broadcast_to(np.asarray(kumara, float), (self.n,))))
+            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.broadcast_to(np.asarray(kumara, float) * M.KUMARA, (self.n,))))
         if elo and len(t) > 6:                                                                                    # kun aika on venytetty seisomiseen, hengitys ja pieni painonvaihto jatkuvat
             hidas = np.clip(1 - np.gradient(tb) * fps / .7, 0, 1)
             self._hengita(M.gauss(hidas, .3 * fps) * elo)
         fs = M.gauss((self.G["spine05"] @ np.array([0, 0, 1.0])), 3.0) if len(t) > 6 else self.G["spine05"] @ np.array([0, 0, 1.0])
         self.suunta = np.unwrap(np.arctan2(fs[:, 0], fs[:, 2]))
         self.kadet_irti()
+
+
+class Sellaisenaan(M.Esitys):
+    """Oikea kävely luu luulta sellaisenaan ja omassa vauhdissaan: aikaa ei venytetä, eikä yhteenkään niveleen kosketa. Kone laskee vain, mitä rataa keho kulkee, jotta kenkä, joka on maassa, pysyy paikallaan (vieriminen kannalta varpaille) ja maan pinnassa.
+    Syy (Niko 29.12.2026, k06: "joku alieni olisi ottanut Kullervon valtaansa ja liikuttaa sen jalkoja"): jalkojen lukitus IK:lla jätti seisovan polven 20 asteen koukkuun ja nykäisi sitä askelten välissä 5 -> 48 astetta, ja venytetty aika teki pysähdyksestä hidastetun.
+    alku = musiikin hetki, jolloin tallenne on kohdassa 0 (ainoa asia, joka valitaan musiikin mukaan). kohta = tallenteen hetki, jolloin hän on paikassa (x, y) ja katsoo suuntaan (0 = -y). seisoo = tallenteen hetki, jolloin hän on pysähtynyt: siitä eteenpäin aika hidastuu, hän jää siihen seisomaan ja hengittää."""
+    HZ = 120
+    HUOJUNTA = {"104_35": (.044, .434, 7.15, 7.75)}                                        # nilkan etäisyys kehon keskiviivasta: a + b * tallenteen etäisyys (m); häviää viimeisen askeleen aikana. Sama kulma leveämmällä lantiolla heilutti kehoa 14-17 cm askelta kohti, tallenteen ihmisellä 4-10 cm: "ankka"
+
+    @staticmethod
+    def _jalat_sivulle(G, z, kul):
+        """Jalat kiertyvät lonkasta sivusuunnassa: kul = {"L": (n,), "R": (n,)} rad sisäänpäin, z (n, 3) kulkusuunta. Jalkaterä pysyy tasan, polvi ei muutu."""
+        for q, m in (("L", 1), ("R", -1)):
+            R = M.kierto_akselista(z, -m * kul[q])
+            for l in G:
+                if l.startswith(("upperleg", "lowerleg")) and l.endswith(f".{q}"):
+                    G[l] = R @ G[l]
+
+    def _huojunta(self, K_, x, a, b, h0, h1):
+        f = M.gauss(K_.G["spine05"] @ np.array([0, 0, 1.0]), .5 * self.HZ) * [1, 0, 1]
+        z = f / np.linalg.norm(f, axis=1, keepdims=True)
+        siv, P, kul = np.stack([z[:, 2], 0 * x, -z[:, 0]], 1), K_.P(), {}                      # siv = vasemmalle
+        u = np.clip((x - h0) / (h1 - h0), 0, 1)
+        w = 1 - u * u * (3 - 2 * u)
+        for q, m in (("L", 1), ("R", -1)):
+            nil, lon = P[f"foot.{q}"], P[f"upperleg01.{q}"]
+            d, s = ((nil - P["root"]) * siv).sum(1) * m, ((nil - lon) * siv).sum(1) * m
+            Lv = lon[:, 1] - nil[:, 1]
+            kul[q] = np.arctan(s / Lv) - np.arctan((s + (a + b * d - d) * w) / Lv)
+        self._jalat_sivulle(K_.G, z, kul)
+        return z, kul
+
+    def __init__(self, o, h, maa, liike, alku, paikka, suunta, kohta, seisoo=None, vara=.02, elo=1.0, jaksot=None):
+        """jaksot = [(musiikin hetki, tallenteen alku, tallenteen loppu), ...]: pätkät 1:1 tästä hetkestä alkaen, ja niiden välissä hän seisoo siinä, mihin pysähtyi (sama tallenne, aika lähes seis). Käytä vain, kun hän tallenteessakin seisoo pätkien rajoilla."""
+        t, j = np.asarray(o.t, float), h.luut
+        tb = t - alku
+        if jaksot:
+            x = np.arange(t[0] - .1, t[-1] + .1, .01)
+            v = np.zeros(len(x))
+            for m, a, b in jaksot:
+                v = np.maximum(v, np.clip((x - m) / .25 + .5, 0, 1) * np.clip((m + b - a - x) / .25 + .5, 0, 1))
+            tb = jaksot[0][1] + np.cumsum(.01 * v * v * (3 - 2 * v))
+            tb = np.interp(t, x, tb - np.interp(jaksot[0][0], x, tb) + jaksot[0][1] + .02 * (x - jaksot[0][0]) * 0)
+        if seisoo is not None:
+            u = np.arange(0, max(float(tb.max()) - seisoo, 0) + .02, .01)
+            q = np.clip(u / .5, 0, 1)
+            tb = np.where(tb > seisoo, seisoo + np.interp(tb - seisoo, u, np.cumsum(.01 * (1 - .97 * q * q * (3 - 2 * q)))), tb)
+        self.luut, self.t, self.n, self.tb = j, t, len(t), tb
+        # koko pätkä tiheästi: rata lasketaan 120 kertaa sekunnissa, ruudut poimitaan siitä
+        x = np.arange(min(tb.min(), kohta) - .3, max(tb.max(), kohta) + .3, 1 / self.HZ)
+        K_ = M.Esitys(j, liike, [(0.0, 0.0), (1000.0, 1000.0)], x, lukitse=False, kierto_alku=0.0)
+        e = K_.G["spine05"] @ np.array([0, 0, 1.0])
+        m = np.abs(x - kohta) < .4
+        R = M.Ry(np.array(suunta - float(np.arctan2(e[m, 0].mean(), e[m, 2].mean()))))
+        K_.G = {l: R @ g for l, g in K_.G.items()}
+        K_.L = K_.L * 0
+        ka_ = self._huojunta(K_, x, *self.HUOJUNTA[liike]) if liike in self.HUOJUNTA and not K.ilman_nollakohtaa.pois else None
+        P, G_ = K_.P(), K.taydenna(j, K_.G, len(x))
+        # mikä kohta kengästä on maassa, luetaan tallenteesta itsestään: siellä se on paikallaan (kanta iskussa, sitten koko pohja, lopuksi päkiä)
+        b = K.lue_bvh(liike)
+        ix = {q: k for k, q in enumerate(b["nimet"])}
+        kok = np.linalg.norm(j["upperleg01.L"]["paa"] - j["lowerleg01.L"]["paa"]) + np.linalg.norm(j["lowerleg01.L"]["paa"] - j["foot.L"]["paa"])
+        B0 = b["P"][0]
+        kok /= np.linalg.norm(B0[ix["LeftUpLeg"]] - B0[ix["LeftLeg"]]) + np.linalg.norm(B0[ix["LeftLeg"]] - B0[ix["LeftFoot"]])
+        r = np.clip(x * b["fps"] + 1, 1, len(b["P"]) - 1.001)
+        S, w = [], []
+        for p, puoli in (("L", "Left"), ("R", "Right")):
+            nil, pak = j[f"foot.{p}"]["paa"], j[f"toe2-1.{p}"]["paa"]
+            for luu, juuri, k in (("Foot", "foot", np.array([0, -nil[1], -.045])), ("ToeBase", "toe2-1", np.array([0, -pak[1], 0]))):
+                q = np.stack([np.interp(r, np.arange(len(b["P"])), b["P"][:, ix[puoli + luu], c]) for c in range(3)], 1) * kok
+                vq = np.linalg.norm(np.gradient(M.gauss(q, .02 * self.HZ), axis=0), axis=1) * self.HZ
+                S.append(P[f"{juuri}.{p}"] + G_[f"foot.{p}"] @ k)
+                w.append(np.clip((.42 - vq) / .30, 0, 1))
+        S, w = np.stack(S, 1), M.gauss(np.stack(w, 1), .015 * self.HZ) + 1e-6                        # (hetki, kohta, 3) lantion suhteen: kanta ja päkiä, vasen ja oikea
+        w /= w.sum(1, keepdims=True)
+        y = S[..., 1]
+        v = -(np.gradient(S, axis=0) * w[..., None]).sum(1)                                  # keho kulkee niin, että maassa oleva kohta pysyy paikallaan
+        L = np.cumsum(M.gauss(v, .02 * self.HZ), 0) * [1, 0, 1]
+        i0 = int(np.argmin(np.abs(x - kohta)))
+        L += np.array([paikka[0], 0, -paikka[1]]) - L[i0]
+        mz = np.asarray(maa((L[:, None, 0] + S[..., 0]).ravel(), -(L[:, None, 2] + S[..., 2]).ravel()), float).reshape(y.shape)
+        L[:, 1] = M.gauss(((mz - y) * w).sum(1), .05 * self.HZ) - vara
+        ota = lambda A: np.stack([np.interp(tb, x, A[:, k]) for k in range(A.shape[1])], 1)
+        self.L = ota(L)
+        E = M.Esitys(j, liike, [(0.0, 0.0), (1000.0, 1000.0)], tb, lukitse=False, kierto_alku=0.0)
+        self.G = {l: R @ g for l, g in E.G.items()}
+        if ka_ is not None:
+            self._jalat_sivulle(self.G, ota(ka_[0]), {q: np.interp(tb, x, v) for q, v in ka_[1].items()})
+        self.maassa = {p: np.interp(tb, x, w[:, 2 * k:2 * k + 2].sum(1)) for k, p in enumerate("LR")}
+        if elo and self.n > 6:
+            fps = 1 / np.median(np.diff(t))
+            self._hengita(M.gauss(np.clip(1 - np.gradient(tb) * fps / .7, 0, 1), .3 * fps) * elo)
+        f = M.gauss(self.G["spine05"] @ np.array([0, 0, 1.0]), 3.0) if self.n > 6 else self.G["spine05"] @ np.array([0, 0, 1.0])
+        self.suunta = np.unwrap(np.arctan2(f[:, 0], f[:, 2]))
 
 
 def istuva(o, h, tallenne, kartta, paikka, suunta, istuin, lattia, kohta=None, reisille=True):
@@ -383,7 +477,7 @@ class Kaanto(M.Esitys):
                     self.G[l] = R @ K_.G[l]
         if kumara:
             ax = np.einsum("nij,j->ni", self.G["spine05"], np.array([1.0, 0, 0]))
-            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.full(self.n, kumara)))
+            self.kaanna({"spine03": .4, "spine02": .7, "spine01": 1, "clavicle.L": 1, "clavicle.R": 1, "shoulder01.L": 1, "shoulder01.R": 1, "neck01": 1.2, "neck02": 1.4, "neck03": 1.5, "head": 1.6}, M.kierto_akselista(ax, np.full(self.n, kumara * M.KUMARA)))
         self.suunta = np.interp(t, [t0, t1], [0, 1]) * 0 + su0 + d * q
         self.t0, self.t1 = t0, t1
         self.kadet_irti()
@@ -479,7 +573,7 @@ class Askellus(M.Esitys):
         lumi = lambda x, y: float(np.asarray(maa.painuma(np.array([x]), np.array([y]))).ravel()[0]) if hasattr(maa, "painuma") else (float(painuu(x, y)) if painuu else 0.0)
         self.nilkka, self.pakia = J("foot.L")[1], J("toe2-1.L")[1]
         # --- ylävartalo: seisova tallenne, ja kävelevä tallenne samassa tahdissa kuin askeleet
-        s = M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * nop)], t, rauha=rauha).suorista(0.0, 2.5)
+        s = M.Esitys(h.luut, "77_02", [(o.t0, a), (o.t1, a + (o.t1 - o.t0) * nop)], t, rauha=rauha)
         W = np.zeros(n)
         if ts:
             eka = M.askeleet(self.TALLENNE)[M._askelikko(self.TALLENNE, h.luut, 4)[0][1]][1]       # kumpi jalka osuu jakson alussa
