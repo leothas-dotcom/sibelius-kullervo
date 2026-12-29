@@ -14,7 +14,13 @@ def Rx(a):
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 
 
-def siirra(nimi, voima=1.0, kaula=1.0):
+def Ry(a):
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+def kulmat(nimi, voima=1.0, kaula=1.0):
+    """Jokaisen luun kääntymä lepoasennosta sivulta katsottuna (rad) ja rungon nousu (m)."""
     S, S0 = L["s_" + nimi][:, :, 0], L["s_lepo"][:, 0]
     kul = lambda X, a, b: np.unwrap(np.arctan2(X[..., sn[b], 2] - X[..., sn[a], 2], X[..., sn[b], 1] - X[..., sn[a], 1]))
     def ero(a, b):                                                    # luun kääntymä sivulta katsottuna
@@ -29,8 +35,13 @@ def siirra(nimi, voima=1.0, kaula=1.0):
     ka = ero("Neck1", "Head") * kaula
     for k, w in ((1, .35), (2, .65), (3, 1.0), (4, 1.0)):
         A[f"neck0{k}"] = vart * (1 - w) + ka * w
-    n = len(S)
-    nosto = (S[:, sn["Torso"], 2] - S0[sn["Torso"], 2]) * (31.0 / 2.0)
+    return A, (S[:, sn["Torso"], 2] - S0[sn["Torso"], 2]) * (31.0 / 2.0)
+
+
+def siirra(nimi, voima=1.0, kaula=1.0):
+    """Liike poron luille."""
+    A, nosto = kulmat(nimi, voima, kaula)
+    n = len(nosto)
     ulos = np.zeros((n, *V0.shape), np.float32)
     kav = []
     for t in range(n):
@@ -51,139 +62,111 @@ def siirra(nimi, voima=1.0, kaula=1.0):
     return ulos, float(np.median(vy[maassa]))
 
 
-# ---------- säikähdys ----------
-# Niko 29.12.2026: "pikkasen säpsähtää sillä tavalla, että sen etujalat vähän nousee ilmaan, mutta sittenhän se menee takaisin maahan ja sitten kääntyy". Ei loikkaa: valmiin hypyn lento näytti leijumiselta.
-# Asennot ovat valmiista animaatioista (Quaternius, CC0): HitReact = pää nykäisee ylös ja paino siirtyy taakse, Gallop_Jumpin alku = etujalat koukkuun ja takajalat ponnistavat, Gallop = laukka. Itse lasketaan vain kääntyminen ja se, että sorkat ovat maassa.
-
 _s = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 _kello = lambda x, a, b, c, d: _s(x, a, b) * (1 - _s(x, c, d))
-NOUSU = (.05, .17, .20, .36)                                              # s: etujalat irti, ylhäällä, alaspäin, takaisin maassa
-KOUKKU, KALLISTUS = .34, .115                                             # etujalkojen koukistus (osuus kohti hypyn alkua) ja etupään nousu (rad): sorkat käyvät noin 20 cm ilmassa
-PONNISTUS, IRTI, LAUKKA = .44, .66, .78                                   # s: toinen painuminen ja ponnistus uuteen suuntaan, takasorkat irtoavat, laukan taulu jatkaa
-MATALA = .30                                                              # kuinka paljon etupään noususta jää ponnistukseen
-KAANNOS = (.42, .56, .95, 1.35)                                           # kääntymisen kiihdytys, tasainen vauhti ja hidastus: vasta, kun etujalat ovat käyneet maassa
 
 
-def Rz(a):
-    c, s = np.cos(a), np.sin(a)
-    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+# ---------- pääporon malli ----------
+
+def _kierto(A, B, w):
+    """Nivelten kierrot A:sta B:hen, kukin osuudella w."""
+    D = np.einsum("nba,nbc->nac", A, B)
+    k = np.stack([D[:, 2, 1] - D[:, 1, 2], D[:, 0, 2] - D[:, 2, 0], D[:, 1, 0] - D[:, 0, 1]], 1)
+    s = np.linalg.norm(k, axis=1)
+    a, k = np.arctan2(s, np.trace(D, axis1=1, axis2=2) - 1) * w, k / np.maximum(s, 1e-9)[:, None]
+    K = np.zeros_like(D)
+    K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -k[:, 2], k[:, 1], k[:, 2], -k[:, 0], -k[:, 1], k[:, 0]
+    return A @ (np.eye(3) + np.sin(a)[:, None, None] * K + (1 - np.cos(a))[:, None, None] * K @ K)
 
 
-def _vali(A, B, u):
-    """Kierto A:sta B:hen osuudella u."""
-    D_ = A.T @ B
-    k = np.array([D_[2, 1] - D_[1, 2], D_[0, 2] - D_[2, 0], D_[1, 0] - D_[0, 1]])
-    s = np.linalg.norm(k)
-    if s < 1e-9:
-        return A
-    k, a = k / s, np.arctan2(s, np.trace(D_) - 1) * u
-    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
-    return A @ (np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K)
+class Malli:
+    """Pääporon valmis malli (Mint, "Caribou"): verkko, painot, luut ja liikkeet numeroina. Asento = (nivelten kierrot, lantion paikka); pää on -y:ssä ja mitat metrejä niin kuin tunturi.Tokassa. Pinta ja väri: paaporo.py."""
+    def __init__(self):
+        z = np.load(D / "caribou.npz")
+        _, i, inv = np.unique(np.round(z["V0"], 5), axis=0, return_index=True, return_inverse=True)            # UV-saumojen kaksoiskärjet yhteen
+        self.V0, self.W, self.F, self.UV = z["V0"][i].astype(float), z["W"][i].astype(float), inv.ravel()[z["F"]].astype(np.int32), z["UV"]
+        self.luut, self.p, self.van = [str(x) for x in z["luut"]], z["paa"], z["vanh"]
+        self.kl = {}
+        for k in z.files:
+            if k.startswith("R_"):
+                R = z[k].astype(float)
+                self.kl[k[2:]] = (np.stack([R[:, j] if v < 0 else np.swapaxes(R[:, v], 1, 2) @ R[:, j] for j, v in enumerate(self.van)], 1), z["X_" + k[2:]][:, 0].astype(float))
+        x, y, zz = self.V0.T
+        kallo = (_s(-y, .43, .55) * _s(zz, .80, .90))[:, None]                                       # kallo on jäykkä: mallin painoissa kuono taipui kaulan mukana (pään osuus vain 0,6) ja silmän iho venyi
+        self.W = self.W * (1 - kallo) + np.eye(len(self.luut))[self.luut.index("Head")] * kallo
+        self._vartalon_painot()
+        self.sorkka = [np.flatnonzero((zz < .05) & (np.sign(x) == a) & ((y < .2) == etu)) for etu in (True, False) for a in (1, -1)]
+        self.osa = lambda *n: np.array([float(any(q in l for q in n)) for l in self.luut])
+        self.ylavartalo, self.etujalat = self.osa("Spine", "Chest", "Neck", "Head"), self.osa("Front")
+        E = np.unique(np.sort(np.concatenate([self.F[:, [0, 1]], self.F[:, [1, 2]], self.F[:, [2, 0]]]), 1), axis=0)
+        self.E, self.aste = E, np.bincount(E.ravel(), minlength=len(self.V0))[:, None]
+        self.pehmea = np.clip(1 - self.W @ self.osa("Head", "Foot", "Toes"), 0, 1)[:, None]                 # kyljet ja lavat: ryppyjen silitys (delta mush)
+        self.ero = self.V0 - self._silita(self.V0)
+        self.turpa = int(self.V0[:, 1].argmin())
 
+    def _vartalon_painot(self):
+        """Kylki ja vatsa kuuluvat vartaloon: mallin painoissa ne seurasivat reittä, sääriä ja häntää, joten juoksussa kylki painui kuopalle. Jalan luu vaikuttaa vain oman reitensä kohdalla."""
+        ix, W, (x, y, z) = self.luut.index, self.W, self.V0.T
+        pois = np.zeros(len(W))
+        for etu in ("Front", "Hind"):
+            for sg, puoli in ((1, "Left"), (-1, "Right")):
+                u, l, f, t = (ix(etu + puoli + n) for n in ("UpperLeg", "LowerLeg", "Foot", "Toes"))
+                a, b = self.p[u][1:], self.p[l][1:]
+                q = np.column_stack([y, z])
+                k = np.clip((q - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+                d = np.linalg.norm(q - a - k[:, None] * (b - a), axis=1)                        # etäisyys reisiluusta sivulta katsottuna
+                ylos = _s(z, b[1] + .02, b[1] + .12)                                            # sääri ei vaikuta polven yläpuolelle
+                for n in (l, f, t):
+                    W[:, u] += W[:, n] * ylos
+                    W[:, n] *= 1 - ylos
+                g = _s(d, .11, .23) * _s(z, b[1] - .04, b[1] + .04) + (np.sign(x) != sg) * (np.abs(x) > .04)
+                g = np.clip(g, 0, 1)
+                pois += W[:, u] * g
+                W[:, u] *= 1 - g
+        for n in ("Tail1", "Tail2", "Tail3"):
+            g = 1 - _s(y, .60, .68)
+            pois += W[:, ix(n)] * g
+            W[:, ix(n)] *= 1 - g
+        lan, rin = _s(y, .22, .52), 1 - _s(y, -.08, .20)
+        for n, w in (("Hips", lan), ("Chest", rin), ("Spine", 1 - lan - rin)):
+            W[:, ix(n)] += pois * np.clip(w, 0, 1)
+        self.W = W / W.sum(1, keepdims=True)
 
-class Luusto:
-    """Poron luut metreinä samassa mitassa kuin tunturi.Tokka: verkon asennosta luiden kierrot ja takaisin."""
-    def __init__(self, mitta, ka):
-        self.V0, self.p, self.W, self.van = V0 / mitta - ka, paa / mitta - ka, W, van
-        self.sovita_ = [np.flatnonzero(W[:, j] > .6) if (W[:, j] > .6).sum() > 5 else np.flatnonzero(W[:, j] > .15) for j in range(len(pn))]
-        self.jalat = [[ix(f"{a}_{p}_{n}") for n in ("hip", "knee", "ankle", "toe")] for a in "FB" for p in "LR"]
-        self.sorkka = [np.flatnonzero((W[:, j[3]] + W[:, j[2]] > .5) & (self.V0[:, 2] < .07)) for j in self.jalat]
+    def _silita(self, q, n=22):
+        a, b = self.E.T
+        for _ in range(n):
+            q = .5 * q + .5 * np.stack([np.bincount(a, q[b, k], len(q)) + np.bincount(b, q[a, k], len(q)) for k in range(3)], 1) / self.aste
+        return q
 
-    def sovita(self, v):
-        R, X = np.tile(np.eye(3), (len(pn), 1, 1)), np.zeros((len(pn), 3))
-        for j, q in enumerate(self.sovita_):
-            if len(q) < 4:
-                j2 = self.van[j]
-                R[j], X[j] = (R[j2], X[j2] + R[j2] @ (self.p[j] - self.p[j2])) if j2 >= 0 else (np.eye(3), self.p[j])
-                continue
-            w = self.W[q, j][:, None]
-            a, b = (self.V0[q] * w).sum(0) / w.sum(), (v[q] * w).sum(0) / w.sum()
-            U, _, Vt = np.linalg.svd(((self.V0[q] - a) * w).T @ (v[q] - b))
-            R[j] = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
-            X[j] = b + R[j] @ (self.p[j] - a)
-        return R, X
+    def asento(self, nimi, t):
+        """Mallin oma liike hetkellä t (s), 48 näytettä sekunnissa."""
+        R, X = self.kl[nimi]
+        f = min(max(t * 48, 0), len(R) - 1.001)
+        k = int(f)
+        return _kierto(R[k], R[k + 1], np.full(len(self.luut), f - k)), X[k] + (X[k + 1] - X[k]) * (f - k)
 
-    def verkko(self, R, X):
-        return sum(self.W[:, j:j + 1] * ((self.V0 - self.p[j]) @ R[j].T + X[j]) for j in range(len(pn)) if self.W[:, j].any())
+    def valissa(self, a, b, w):
+        """Asento a:n ja b:n välissä nivel kerrallaan; w = luku tai osuus joka luulle."""
+        w = np.broadcast_to(np.asarray(w, float), (len(self.luut),))
+        return _kierto(a[0], b[0], w), a[1] + (b[1] - a[1]) * w[0]
 
-    def valissa(self, A, B, w):
-        """Asento verkkojen A ja B välissä nivel kerrallaan, joten pää ja jalat pysyvät mitoissaan."""
-        (RA, XA), (RB, XB) = self.sovita(A), self.sovita(B)
-        R, X = np.zeros_like(RA), np.zeros_like(XA)
-        for j in range(len(pn)):
-            v = self.van[j]
-            R[j], X[j] = (_vali(RA[j], RB[j], w), XA[j] + (XB[j] - XA[j]) * w) if v < 0 else (R[v] @ _vali(RA[v].T @ RA[j], RB[v].T @ RB[j], w), X[v] + R[v] @ (self.p[j] - self.p[v]))
-        return self.verkko(R, X) + (A - self.verkko(RA, XA)) * (1 - w) + (B - self.verkko(RB, XB)) * w
+    def paalle(self, a, nimi, t):
+        """Liike asennon a päälle: jokainen nivel kääntyy saman verran kuin liikkeessä sen alusta."""
+        (R0, X0), (R, X) = self.asento(nimi, 0), self.asento(nimi, t)
+        return a[0] @ np.swapaxes(R0, 1, 2) @ R, a[1] + X - X0
 
-
-class Saikahdys:
-    """Yhden poron säikähdys seisovasta asennosta laukkaan: rata(u) = paikka, kulma, vauhti sekä laukan vaihe, pituus ja kaarre; verkko(u) = asento, u = sekunteja säikähdyksestä."""
-    def __init__(self, L, klipit, seisoo, laukka, x0, a0, a2, koko, kav, vau, askel, kesto):
-        """klipit: (HitReact, Gallop_Jump) verkkoina 48 näytettä sekunnissa; seisoo: verkko, josta lähdetään; laukka(vaihe, pituus, kaarre) = laukan taulu; kav = Tokan kavennus sivusuunnassa; vau = pakenevan vauhti, m/s; askel = laukka-askelen pituus, m."""
-        self.L, self.sap, self.hyp, self.seisoo = L, *klipit, seisoo
-        dt = .01
-        u = self.u = np.arange(0, max(kesto, LAUKKA) + 2 * dt, dt)
-        k0, k1, k2, k3 = KAANNOS
-        om = _s(u, k0, k1) * (1 - _s(u, k2, k3))
-        osa = lambda x: np.r_[0, np.cumsum((x[1:] + x[:-1]) / 2)] * dt
-        koko_om = (k1 - k0) / 2 + (k2 - k1) + (k3 - k2) / 2
-        om = om * (a2 - a0) / koko_om                                                          # tasainen kulmanopeus: massalla on hitaus
-        self.A = a0 + osa(om)
-        self.V = 2.3 + (vau - 2.3) * _s(u, IRTI, IRTI + 1.1)                                       # vauhti ponnistuksen jälkeen
-        self.g = np.clip(np.sqrt(np.clip(self.V / (askel * koko * 2.9), .4, 1.6)), .60, None)
-        ph = osa(self.V / (askel * koko * self.g))
-        self.ph = ph - np.interp(LAUKKA, u, ph)
-        self.K = np.clip(om / (self.V / (askel * koko * self.g)), -1.3, 1.3)                      # kaarre askelta kohti: tukisorkka pysyy paikallaan, vaikka keho kääntyy
-        self.g0 = laukka(0.0, float(np.interp(LAUKKA, u, self.g)), float(np.interp(LAUKKA, u, self.K)))
-        n = int(np.searchsorted(u, IRTI))
-        taka = np.array([np.mean([v[s].mean(0) for s in L.sorkka[2:]], 0) for v in map(self.verkko, u[:n + 1])]) * [kav * koko, koko, 0]
-        X = np.zeros((len(u), 2))
-        napa = np.asarray(x0, float) + (Rz(a0) @ taka[0])[:2]
-        for i in range(n + 1):                                                                 # takasorkat maassa: keho kulkee niiden varassa
-            X[i] = napa - (Rz(self.A[i]) @ taka[i])[:2]
-        w = _s(u, IRTI, IRTI + .12)[:, None]
-        V = (X[n] - X[n - 4]) / (4 * dt) * (1 - w) + np.stack([np.sin(self.A), -np.cos(self.A)], 1) * self.V[:, None] * w
-        for i in range(n + 1, len(u)):
-            X[i] = X[i - 1] + (V[i] + V[i - 1]) / 2 * dt
-        self.X, self.v = X, np.where(u < IRTI, 0, self.V)
-
-    def rata(self, u):
-        f = lambda a: float(np.interp(u, self.u, a))
-        return [f(self.X[:, 0]), f(self.X[:, 1])], f(self.A), f(self.v), f(self.ph), f(self.g), f(self.K)
-
-    @staticmethod
-    def _nayte(C, t):
-        f = min(max(t * 48, 0), len(C) - 1.001)
-        return C[int(f)] * (1 - f % 1) + C[int(f) + 1] * (f % 1)
-
-    def _maahan(self, v):
-        return v - [0, 0, min(v[s][:, 2].min() for s in self.L.sorkka)]
-
-    def _kallista(self, v, a):
-        """Koko eläin kallistuu jäykkänä takasorkkiensa ympäri: a > 0 = etupää nousee."""
-        n = np.mean([v[s].mean(0) for s in self.L.sorkka[2:]], 0)
-        return (v - n) @ Rx(-a).T + n
-
-    def verkko(self, u):
-        k = float(_kello(u, *NOUSU))
-        v = self._maahan(self._nayte(self.sap, u))
-        if u < .12:
-            v = self._maahan(self.L.valissa(self.seisoo, v, float(_s(u, -.02, .12))))
-        if k > 0:                                                                              # säpsähdys: etujalat koukistuvat ja käyvät ilmassa, takajalat pysyvät maassa
-            v = self._maahan(self._kallista(self.L.valissa(v, self._nayte(self.hyp, .31), KOUKKU * k), KALLISTUS * k))
-        w = float(_s(u, PONNISTUS - .06, PONNISTUS + .06))
-        if w > 0:                                                                              # ponnistus uuteen suuntaan: hypyn alku ennen kuin takasorkat irtoavat
-            h = self._nayte(self.hyp, .20 + max(u - PONNISTUS, 0))
-            kh = np.array([h[self.L.sovita_[ix(n)]].mean(0) for n in ("F_L_hip", "F_R_hip", "B_L_hip", "B_R_hip")])
-            d = kh[:2].mean(0) - kh[2:].mean(0)
-            v = v * (1 - w) + self._maahan(self._kallista(h, -(1 - MATALA) * max(np.arctan2(d[2], -d[1]), 0))) * w
-        w = float(_s(u, LAUKKA - .12, LAUKKA))
-        return v * (1 - w) + self.g0 * w
+    def verkko(self, a):
+        R, X = np.empty((len(self.luut), 3, 3)), np.empty((len(self.luut), 3))
+        for j, v in enumerate(self.van):
+            R[j], X[j] = (a[0][j], a[1]) if v < 0 else (R[v] @ a[0][j], X[v] + R[v] @ (self.p[j] - self.p[v]))
+        M = np.tensordot(self.W, R, (1, 0))
+        q = np.einsum("vab,vb->va", M, self.V0) + self.W @ (X - np.einsum("jab,jb->ja", R, self.p))
+        return q + self.pehmea * (self._silita(q) + np.einsum("vab,vb->va", M, self.ero) - q)
 
 
 if __name__ == "__main__":
     out = {}
-    for n, nimi, k in (("laukka", "Gallop", .8), ("kavely", "Walk", 1.0), ("laidun", "Eating", 1.15), ("sapsahdys", "Idle_HitReact_Left", 1.0), ("hyppy", "Gallop_Jump", 1.0)):
+    for n, nimi, k in (("laukka", "Gallop", .8), ("kavely", "Walk", 1.0), ("laidun", "Eating", 1.15)):
         V, v = siirra(nimi, kaula=k)
         out[n], out[n + "_v"] = V, v / 40.0                             # metriä mallin puoliruutua kohti, sama mitta kuin tunturi.Tokka
         print(n, V.shape, "tukijalan vauhti %.3f m / näyte" % (v / 40))

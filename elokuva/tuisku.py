@@ -897,15 +897,15 @@ def y15(o):
     o.kamera(lambda t, i: (np.array([-1.7 + .3 * S_(t, o.t0, o.t1), -4.9 + .5 * S_(t, o.t0, o.t1), 1.45]), np.array([.35, 3, 1.35]), 33), 5.6, lambda t, i: np.array([.4, 2.0, 1.1]), keinu=.25)
 
 
-def kavelija(o, maa, reitti, het, perille, karvaa=60000, kamera=(-1, -4), a0=None):
-    """Yksi poro kävelee reittiä pitkin ja pysähtyy hetkeen perille."""
+def kavelija(o, maa, reitti, het, perille, karvaa=60000, kamera=(-1, -4), a0=None, paa=None):
+    """Yksi poro kävelee reittiä pitkin ja pysähtyy hetkeen perille. paa=0: se on isosarvinen pääporo."""
     ra = np.asarray(reitti, float)
     L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(ra, axis=0).T))])
     u = np.clip((o.t - o.t0 + .8) / (perille - o.t0 + .8), 0, 1)
     s = L[-1] * (1 - (1 - u) ** 1.25)
     x, y = np.interp(s, L, ra[:, 0]), np.interp(s, L, ra[:, 1])
     x, y = M.gauss(x, 14), M.gauss(y, 14)
-    to = TU.Tokka(o, maa, [(x[0], y[0], 0, 268, 1.02)], laukka=(1.0, het), kamera=kamera, turkki=1, karvaa=karvaa)
+    to = TU.Tokka(o, maa, [(x[0], y[0], 0, 268, 1.02)], laukka=(1.0, het), kamera=kamera, turkki=1, karvaa=karvaa, paa=paa)
     zl = np.load(J.D / "porot" / "poro_liike.npz")["kavely"][:56]
     z = np.load(J.D / "porot" / "poro.npz")
     to.La = zl[np.round(np.linspace(0, 55, 24)).astype(int)] / TU.MITTA - np.array([z["V"][..., 0].mean(), z["V"][..., 1].mean(), 0]) / TU.MITTA
@@ -916,7 +916,8 @@ def kavelija(o, maa, reitti, het, perille, karvaa=60000, kamera=(-1, -4), a0=Non
     an = np.where(v > .05, an, an[np.flatnonzero(v > .05)[-1]] if (v > .05).any() else 0)
     q["X"], q["A"], q["v"] = np.column_stack([x, y]), M.gauss(an, 10), v
     q["w"] = S_(v, .06, .5)
-    q["ph"] = s / 1.15                                                                       # askel tulee matkasta: kaviot eivät liu'u
+    import paaporo
+    q["ph"] = np.r_[0, np.cumsum(np.hypot(*np.diff(np.column_stack([x, y]), axis=0).T))] / (1.15 if paa is None else paaporo.KAVELY * q["s"])                                # askel tulee matkasta: kaviot eivät liu'u
     o.joka(to.paivita)
     return to
 

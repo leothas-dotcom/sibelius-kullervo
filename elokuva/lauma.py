@@ -1,77 +1,12 @@
-"""Laukkaava porolauma: askel, joka ei liu'u, ja lauma, jossa jokainen juoksee itse, väistää muita ja kiertää puut.
+"""Laukkaava porolauma: jokainen poro juoksee tallenteen laukkaa omassa vauhdissaan (juoksu.py), väistää muita ja kiertää puut kääntymällä. Mitään ei työnnetä sivuun eikä askelta venytetä.
 Pelkkää numpyä: radat lasketaan etukäteen koko otokselle. Mittaus ilman renderöintiä: ./elokuva/aja.sh lauma.py build/elokuva/lauma_mit 200 m07,m16,m16b"""
 import math
 
 import numpy as np
 
-ASKEL = 2.6                                                                          # laukka-askelen pituus täysikokoisella porolla, m
-TUKI = 4.0                                                                           # tukivaiheen puolikas, laukan 24 näytteestä
 S_ = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 kulma = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
 suunta = lambda a: np.stack([np.sin(a), -np.cos(a)], -1)                               # mallissa pää on -y:ssä
-
-
-# ---------- askel ----------
-
-def jalat(lepo):
-    """Neljän jalan sorkat (verteksit) ja painot, joilla korjaus kulkee sorkasta ylös kylkeen. lepo: seisova asento, sorkat korkeudella 0."""
-    x, y, z = lepo.T
-    out = []
-    for sx in (-1, 1):
-        for etu in (True, False):
-            m = (np.sign(x) == sx) & ((y < .3) == etu)
-            out.append((np.flatnonzero(m & (z < .07)), m * np.clip((.75 - z) / .63, 0, 1) * np.clip(np.abs(x) / .08, 0, 1)))
-    return out
-
-
-def _tuki(L, s):
-    """Tukivaiheen keskikohta näytteinä: sorkka on matalalla ja kulkee taaksepäin."""
-    y, z = L[:, s, 1].mean(1), L[:, s, 2].min(1)
-    w = np.maximum(np.roll(y, -1) - np.roll(y, 1), 0) * np.exp(-(z - z.min()) / .04)
-    return (np.angle((w * np.exp(2j * np.pi * np.arange(24) / 24)).sum()) / 2 / np.pi * 24) % 24
-
-
-def luonnollinen(L, lepo):
-    """Tallenteen oma askelpituus: tukisorkkien keskivauhti kertaa koko askel."""
-    v = []
-    for s, _ in jalat(lepo):
-        k, y = _tuki(L, s), L[:, s, 1].mean(1)
-        j = np.arange(-3, 4) + int(round(k))
-        v.append(np.polyfit(np.arange(7), y[j % 24], 1)[0])
-    return float(np.mean(v)) * 24
-
-
-def _heilahdus(u, e):
-    """Tukivaiheen korjaus e (näytteinä u) jatkettuna heilahduksen yli: palaa pehmeästi seuraavaan tukeen. Palauttaa korjauksen ja heilahduksen osuuden 0..1."""
-    j, f, m = np.argsort(u), np.interp, 24 - 2 * TUKI
-    es, us = e[j], u[j]
-    a, b = f(-TUKI, us, es), f(TUKI, us, es)
-    da, db = .3 * (f(-TUKI + 1, us, es) - a), .3 * (b - f(TUKI - 1, us, es))                # osa kulmasta riittää, muuten jalka heilahtaa yli
-    q = np.clip(np.where(u > 0, u - TUKI, u + 24 - TUKI) / m, 0, 1)
-    h = (2 * q**3 - 3 * q**2 + 1) * b + (q**3 - 2 * q**2 + q) * m * db + (3 * q**2 - 2 * q**3) * a + (q**3 - q**2) * m * da
-    return np.where(np.abs(u) <= TUKI, e, h), np.where(np.abs(u) <= TUKI, 0, q)
-
-
-def askel(L, lepo, pituus=ASKEL, kierto=0.0):
-    """Laukan 24 asentoa niin, että tukisorkka pysyy maassa paikallaan, kun poro kulkee pituus metriä ja kääntyy kierto radiaania askelta kohti."""
-    L, c = L.copy(), pituus / 24
-    for s, w in jalat(lepo):
-        k0, y, z = _tuki(L, s), L[:, s, 1].mean(1), L[:, s, 2].min(1)
-        xs = L[:, s, 0].mean()
-        u = (np.arange(24) - k0 + 12) % 24 - 12                                        # näytteitä tukivaiheen keskeltä
-        yk = np.interp(k0, np.arange(25), np.r_[y, y[0]])
-        L[:, :, 0] += _heilahdus(u, kierto / 24 * u * yk)[0][:, None] * w                # kaarteessa jalat astuvat ristiin
-        L[:, :, 1] += _heilahdus(u, yk + (c - kierto / 24 * xs) * u - y)[0][:, None] * w
-        h, q = _heilahdus(u, -z)
-        nos = np.maximum(np.sin(np.pi * q), 0)
-        L[:, :, 2] += np.where(q > 0, np.maximum(h, .03 * nos - z) + .12 * nos ** .5, h)[:, None] * w      # heilahtava sorkka nousee hangesta
-    return L
-
-
-def taulut(L, lepo):
-    """Asennot, joista mikä tahansa askel saadaan summana: perusaskel, lisä pituudelle (g - 1) ja lisä kaarteelle (rad / askel)."""
-    a = askel(L, lepo)
-    return a, (askel(L, lepo, ASKEL * 1.2) - a) / .2, askel(L, lepo, kierto=1.0) - a
 
 
 # ---------- lauma ----------
@@ -133,7 +68,6 @@ def aukot(puut, y0, x0, x1, syva=11.0, silma=None):
 
 
 RUNKO = (-1.0, .56, .42)                                                               # rungon keskiviiva perästä turpaan ja kahden kyljen yhteinen paksuus, m
-VALI, TYONTO, JARRU = .50, 7.0, .6                                                                # tätä lähempänä kyljet työntyvät erilleen, m ja 1/s
 
 
 def rungot(X, A, s):
@@ -148,18 +82,19 @@ def rungot(X, A, s):
     return dm - RUNKO[2] + np.eye(len(X)) * 99, N_
 
 
-def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
-    """Lauman radat. t: ruutujen hetket; pa: lähtöpaikat; sykkeet: hetket, joille laukka-askel osuu; saikky = (hetki, aukot): johtaja säikähtää ja säikähdys leviää.
-    Palauttaa joka porolle X, A, v, ph (askelia), K (kallistus), ts (oma säikähdyshetki)."""
+def juokse(t, pa, puut=None, saikky=None, siemen=5, pito=0.0):
+    """Lauman radat. t: ruutujen hetket; pa: lähtöpaikat; saikky = (hetki, aukot): johtaja säikähtää ja säikähdys leviää.
+    Vauhti tulee jokaisen omasta tallenteesta, ja kääntyessä keho kiertyy maassa olevan sorkan varassa. Palauttaa joka porolle X, A, v, liike, u (aika omassa tallenteessaan) ja ts (oma säikähdyshetki)."""
+    import juoksu as JU
     r, n, p = np.random.default_rng(siemen), len(pa), 4
     dt = (t[1] - t[0]) / p
     tt = t[0] + dt * np.arange((len(t) - 1) * p + 1)
-    syk = np.gradient(np.interp(tt, sykkeet, np.arange(len(sykkeet))), dt)                 # askelia sekunnissa
-    syk = np.clip(syk, .9 * np.median(syk[:len(syk) // 3]), 1.08 * np.median(syk[:len(syk) // 3]))      # fermaatin venyttämä tahti ei hidasta laukkaa
-    k = max(int(.15 / dt), 1)
-    syk = np.convolve(np.pad(syk, k, "edge"), np.ones(2 * k + 1) / (2 * k + 1), "valid")
     X, A, s = np.array([q[:2] for q in pa], float), np.array([q[2] for q in pa], float), np.array([q[4] for q in pa])
-    v, om, X0 = ASKEL * s * syk[0], np.zeros(n), X.copy()
+    li = [JU.Liike(JU.data(), "vanha", None, JU.KIERROT[r.integers(len(JU.KIERROT))] + ("P" if r.random() < .5 else ""), int(r.integers(200))) for _ in range(n)]
+    oh = [q.ohjattu(k) for q, k in zip(li, s)]
+    f0 = r.uniform(0, 60, n)
+    om, X0 = np.zeros(n), X.copy()
+    v = np.array([np.hypot(*o[:, :2].mean(0)) for o in oh])
     ts, maali, vai = np.full(n, 1e9), np.zeros((n, 2, 2)), np.zeros(n, int)
     if saikky:
         joht = int(np.argmax(X[:, 0] + .25 * X[:, 1]))
@@ -174,9 +109,9 @@ def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
             kuorma[j] += 1
             a, b, va = saikky[1][j]
             maali[i] = np.array([a, b]) + [r.uniform(-1, 1) * min(va, 1.4), 0]
-    kaar, rohk, vir = r.uniform(1.3, 2.1, n), r.uniform(1.12, 1.38, n), r.uniform(0, 6.28, (n, 2))      # oma kaarre, oma vauhti, oma mutkittelu
+    kaar, vir = r.uniform(1.3, 2.1, n), r.uniform(0, 6.28, (n, 2))                         # oma kaarre ja oma mutkittelu
     R = vara(puut) if puut is not None else None
-    ulos = [X.copy()]
+    Xt, At, vt = [X.copy()], [A.copy()], [v.copy()]
     for j in range(1, len(tt)):
         q = tt[j]
         h, sv = suunta(A), np.stack([np.cos(A), np.sin(A)], -1)                             # eteen ja sivulle (kulman kasvun puolelle)
@@ -191,10 +126,8 @@ def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
             toivo = toivo + w * kulma(pa_ - toivo)
         D = X[None] - X[:, None]                                                           # i -> j
         et, si = (D * h[:, None]).sum(-1), (D * sv[:, None]).sum(-1)
-        ell = np.sqrt((et / 2.7) ** 2 + (si / 1.35) ** 2) + np.eye(n) * 9
-        lah = np.clip(1.45 - ell, 0, 1)
-        vaisto = -(np.sign(si) * lah * 1.1).sum(1)
-        esta = (np.clip(1.4 - ell, 0, 1) * (et > .4) * (np.abs(si) < 1.0)).max(1)            # joku on aivan edessä: hidastaa
+        ell = np.sqrt((et / 3.0) ** 2 + (si / 1.55) ** 2) + np.eye(n) * 9
+        vaisto = -(np.sign(si) * np.clip(1.5 - ell, 0, 1) * 1.2).sum(1)
         if puut is not None:
             Q = puut[None, :, :2] - X[:, None]
             qe, qs = (Q * h[:, None]).sum(-1), (Q * sv[:, None]).sum(-1)
@@ -203,50 +136,24 @@ def juokse(t, pa, sykkeet, puut=None, saikky=None, siemen=5, pito=0.0):
             b = pai.argmax(1)
             i_ = np.arange(n)
             vaisto = vaisto - np.where(qs[i_, b] >= 0, 1, -1) * pai[i_, b] * 3.2
-        dr, Nr = rungot(X, A, s)
-        jono = (np.clip((1.6 - dr) / 1.6, 0, 1) * np.clip(-(Nr * h[:, None]).sum(-1), 0, 1)).max(1) * w        # aukossa takana tuleva antaa edellä menevälle tilaa
         oma = np.clip(3.2 * kulma(toivo - A) + 1.6 * vaisto, -kaar, kaar)
         om += (oma - om) * min(dt / .13, 1)
         A = A + om * dt
-        vt = ASKEL * s * syk[j] * (1 + w * (rohk - 1)) * (1 - .25 * esta) * (1 - JARRU * jono) * (1 - .10 * np.abs(om) / 2.1)
-        v += np.clip(vt - v, -9 * dt, 6 * dt)
-        X = X + suunta(A) * v[:, None] * dt
-        d = np.hypot(D[..., 0], D[..., 1]) + np.eye(n) * 99                                 # viimeinen vara: kylki kylkeä vasten siirtyy sivuun
-        X = X - (np.where(ell < .92, (.92 - ell) * 2.2, 0)[..., None] * D / d[..., None]).sum(1) * dt * 3
-        X = X - (np.maximum(1.30 - d, 0)[..., None] * D / d[..., None]).sum(1) * min(10 * dt, .4)
-        dr, Nr = rungot(X, A, s)                                                           # rungot eivät mene toistensa läpi: kylki työntää kylkeä sivulle ennen kosketusta
-        X = X + (np.maximum(VALI - dr, 0)[..., None] * Nr).sum(1) * min(TYONTO * dt, .5)
-        if puut is not None:
-            Q = X[:, None] - puut[None, :, :2]
-            d = np.hypot(Q[..., 0], Q[..., 1])
-            X = X + (np.maximum(R + .25 - d, 0) / d)[..., None].clip(0, .5).__mul__(Q).sum(1) * min(12 * dt, 1)
-        ulos.append(X.copy())
-    X = np.array(ulos)
-    m = int(.10 / dt)                                                                    # pieni tasoitus, sitten suunta ja vauhti kuljetusta matkasta
-    ker = np.hanning(2 * m + 3)[1:-1]
-    ker /= ker.sum()
-    jat = np.concatenate([X[:1] - (X[1:2] - X[:1]) * np.arange(m, 0, -1)[:, None, None], X, X[-1:] + (X[-1:] - X[-2:-1]) * np.arange(1, m + 1)[:, None, None]])
-    X = np.stack([[np.convolve(jat[:, i, a], ker, "valid") for a in (0, 1)] for i in range(n)]).transpose(2, 0, 1)
-    V = np.gradient(X, dt, axis=0)
-    vv, AA = np.hypot(V[..., 0], V[..., 1]), np.unwrap(np.arctan2(V[..., 0], -V[..., 1]), axis=0)
-    v0 = ASKEL * s * syk[:, None]
-    g = np.sqrt(np.clip(vv / v0, .5, 1.6))                                                 # kiihtyessä askel pitenee ja tihenee yhtä aikaa
-    rate = vv / (ASKEL * s * g)
-    ph = np.vstack([np.zeros(n), np.cumsum((rate[1:] + rate[:-1]) / 2 * dt, 0)])
-    ph += float(np.interp(tt[0], sykkeet, np.arange(len(sykkeet)))) % 1 + r.normal(0, .13, n)     # askel osuu neljäsosille, jokainen vähän omalla tavallaan
-    kie = np.clip(np.gradient(AA, dt, axis=0) / np.maximum(rate, .5), -1, 1)                   # kääntyy näin paljon askelta kohti
-    K = np.clip(.45 * np.arctan(vv * np.gradient(AA, dt, axis=0) / 9.81), -.30, .30)
-    m = max(int(.08 / dt), 1)
-    K = np.stack([np.convolve(np.pad(K[:, i], m, "edge"), np.ones(2 * m + 1) / (2 * m + 1), "valid") for i in range(n)], 1)
-    return [dict(X=X[::p, i], A=AA[::p, i], v=vv[::p, i], ph=ph[::p, i], g=g[::p, i], K=K[::p, i], kie=kie[::p, i], ts=ts[i]) for i in range(n)]
+        o = np.array([k[int(f + (q - t[0]) * JU.FPS) % len(k)] for k, f in zip(oh, f0)])
+        u = o[:, :2] - om[:, None] * np.stack([-o[:, 3], o[:, 2]], 1)                       # kääntyy tukisorkan varassa
+        V = np.stack([np.cos(A) * u[:, 0] - np.sin(A) * u[:, 1], np.sin(A) * u[:, 0] + np.cos(A) * u[:, 1]], 1)
+        X = X + V * dt
+        Xt.append(X.copy()), At.append(A.copy()), vt.append(np.hypot(*V.T))
+    Xt, At, vt = np.array(Xt)[::p], np.array(At)[::p], np.array(vt)[::p]
+    return [dict(X=Xt[:, i], A=At[:, i], v=vt[:, i], liike=li[i], u=f0[i] / JU.FPS + t - t[0], ts=ts[i]) for i in range(n)]
 
 
 # ---------- mittaus ----------
 
-def mittaa(t, rad, koot, puut, L=None, lepo=None, silma=np.array([.4, -5.5])):
-    """Luvut: puut, välit, tukisorkan liuku, kääntymisen alun hajonta."""
+def mittaa(t, rad, koot, puut, silma=np.array([.4, -5.5])):
+    """Luvut: puut, välit, kääntymisen alun hajonta."""
     X = np.stack([q["X"] for q in rad], 1)
-    out, raja = {}, .012                                                                 # sorkka on maassa, kun se on alle 12 mm pohjasta
+    out = {}
     if puut is not None:
         d = np.hypot(X[:, :, None, 0] - puut[:, 0], X[:, :, None, 1] - puut[:, 1])
         out["puuhun m"], out["oksiin m"] = float(d.min()), float((d - .155 * puut[:, 3]).min())
@@ -255,7 +162,6 @@ def mittaa(t, rad, koot, puut, L=None, lepo=None, silma=np.array([.4, -5.5])):
     dr = np.stack([rungot(q, a, np.asarray(koot, float))[0] for q, a in zip(X, np.stack([q["A"] for q in rad], 1))])
     out["runkojen väli m"], out["pareja läpi"], out["pariruutuja läpi"] = round(float(dr.min()), 2), int((dr < 0).any(0).sum() // 2), int((dr < 0).sum() // 2)
     out["vauhti m/s"] = [round(float(q), 1) for q in np.percentile([q["v"] for q in rad], (5, 50, 95))]
-    out["askelia/s"] = round(float(np.median([np.diff(q["ph"]).mean() / (t[1] - t[0]) for q in rad])), 2)
     alku = []
     for q in rad:
         if q["ts"] < 1e8:
@@ -267,22 +173,6 @@ def mittaa(t, rad, koot, puut, L=None, lepo=None, silma=np.array([.4, -5.5])):
         out["metsässä lopussa"] = round(float((X[-1, :, 1] > 65).mean()), 2)
         out["puiden takana lopussa"] = round(float(piilossa(X[-1], puut, silma).mean()), 2)
         out["kääntymisen alut s"], out["kääntyviä"] = round(float(np.ptp(alku)), 2), len(alku)
-    if L is not None:
-        liu, tt = [], np.arange(t[0], t[-1], 1 / 240)
-        sor = [s for s, _ in jalat(lepo)]
-        for q, s in zip(rad, koot):
-            f = lambda k: np.interp(tt, t, q[k])
-            A, ph, g = f("A"), f("ph") % 1 * 24, f("g")
-            xy = np.stack([np.interp(tt, t, q["X"][:, a]) for a in (0, 1)], -1)
-            i, u = ph.astype(int) % 24, (ph % 1)[:, None]
-            for so in sor:
-                T_ = [np.concatenate([a[:, so].mean(1), (a[:, so, 2].min(1) if a is L[0] else 0 * a[:, 0, 0])[:, None]], 1) for a in L]
-                T_ = [a[i] * (1 - u) + a[(i + 1) % 24] * u for a in T_]
-                c = T_[0] + T_[1] * (g - 1)[:, None] + T_[2] * f("kie")[:, None]
-                w = xy + s * np.stack([c[:, 0] * np.cos(A) - c[:, 1] * np.sin(A), c[:, 0] * np.sin(A) + c[:, 1] * np.cos(A)], -1)
-                no = np.hypot(*np.diff(w, axis=0).T) * 240
-                liu.append(no[c[:-1, 3] < raja])
-        out["liuku p50 p90 m/s"] = [round(float(q), 2) for q in np.percentile(np.concatenate(liu), (50, 90))]
     return out
 
 
@@ -314,7 +204,8 @@ if __name__ == "__main__":                                                      
             o = O.Otos(t0, t1, N.FPS)
             f(o)
             to = muisti["to"]
-            print(n, mittaa(o.t, to.p, [q["s"] for q in to.p], muisti["P"], to.askel, to.lepo), file=loki)
+            np.savez(Path(a[0]) / f"{n}.npz", P=muisti["P"], t=o.t)                              # lauman siemenen haku ilman Blenderiä
+            print(n, mittaa(o.t, to.p, [q["s"] for q in to.p], muisti["P"]), file=loki)
         print("VALMIS", file=loki)
     except Exception:
         print("VIRHE", traceback.format_exc(), file=loki)

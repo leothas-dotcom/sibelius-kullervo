@@ -678,7 +678,7 @@ def m02(o):
     maa_verkot(maa, -10, 10, -4.5, 26)
     P = kuuset(maa, kiellot=[(.9, -3.4, 2.6)], linjat=[((.9, -3.4), (q[0], q[1]), 1.5) for q in POROT_SYVALLA] + [valotie(0, 17, 5.0)], lisat=[(-4.4, 5.6, 11), (4.9, 7.2, 12)])
     ei_pudotusta(o, maa, P)
-    to = TU.Tokka(o, maa, POROT_SYVALLA, kamera=(0, 0), turkki=5, karvaa=22000)
+    to = TU.Tokka(o, maa, POROT_SYVALLA, kamera=(0, 0), turkki=5, karvaa=22000, paa=0)
     o.joka(to.paivita)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo(o, h, maa, math.pi, (-.55, 0), a=1.2, rauha=.6, syv=.02)
@@ -758,7 +758,7 @@ def m03b(o):
     P = kuuset(maa, alue=(-60, 60, -110, 26), kiellot=[(.4, 10.6, 2.6)], linjat=[((.4, 10.6), (0, -7), 1.7), valotie(0, 3, 3.6)], lisat=[(-3.0, -3.4, 12), (3.2, -5.0, 11), (4.6, 0, 9.5), (-4.9, 1.2, 10)])
     ei_pudotusta(o, maa, P)
     pa = [(1.75, 5.3, -.42, 268, 1.0), (-2.05, 4.4, .60, 236, 1.03), (3.6, 1.6, -1.1, 95, .95), (-4.2, 6.8, 1.2, 170, .9)]
-    to = TU.Tokka(o, maa, pa, kamera=(0, 11), turkki=4, karvaa=36000)
+    to = TU.Tokka(o, maa, pa, kamera=(0, 11), turkki=4, karvaa=36000, paa=0, nosto=T("torvi_huippu") - .05)
     o.joka(to.paivita)
     h = H.Ihminen("aikuinen", 2, asu="jaa", nimi="Kullervo")
     e = kahlaa(o, h, maa, TU.puolet(1), math.pi, (0, -4.6))
@@ -770,7 +770,7 @@ def m03b(o):
     e.kasi("R", P0["upperarm01.R"] + np.array([.10, -.16, -.46]), .85 * n1, kyynar=np.array([.5, -.8, .1]), kammen=((0, .10, -1.0), (0, -1.0, -.1)))
     DE.nayttele(o, h, e, .2)
     h.ilmeile(o.ruudut, o.t, lambda t: {"hellyys": .75, "suru": .25})
-    HU.Huuru(o, h, voima=1.4)
+    HU.Huuru(o, h, voima=.6)                                                              # edestä kuvattuna huuru peitti suun
     a = DE.seuraa(o, h, (2.0, 4.6, 2.4), (0, 0, 1.3), 170, 1.6, (1.0, .60, .30), "Kasvovalo")
     b = DE.seuraa(o, h, (-3.0, -3.5, 3.4), (0, 0, 1.2), 200, 2.0, (.50, .68, 1.0), "Taustavalo")
     AL.vain(o, (a, b), h.osat)
@@ -791,8 +791,8 @@ def _kohtaaminen(o, turkki=3, siemen=9):
     valaistus(o, aurinko=8.0, korkeus=13, valotus=.95)
     maa_verkot(maa, -8, 8, -5, 7)
     P = kuuset(maa, alue=(-70, 70, -12, 120), siemen=siemen, kiellot=[(0, -4, 4.4)], linjat=[((0, -5), (0, 3), 3.0), valotie(.6, 0, 3.0)], lisat=[(-5.0, 6.2, 11.5), (-.9, 7.6, 12.5), (4.4, 6.6, 10.5), (8.8, 5.2, 12)])
-    pa = [(TU.PORO_X, 0, -math.pi / 2, 268, 1.02), (6.4, 3.6, 2.0, 60, .95), (-6.8, 4.4, .5, 205, 1.0), (4.1, 5.4, -1.2, 120, .9)]
-    to = TU.Tokka(o, maa, pa, kamera=(1.0, -5.0), turkki=turkki, karvaa=60000)
+    pa = [(TU.PORO_X, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (-6.8, 4.4, .5, 205, 1.0), (5.7, 5.0, -1.2, 120, .9)]      # samat paikat kuin iskulla (m06)
+    to = TU.Tokka(o, maa, pa, kamera=(1.0, -5.0), turkki=turkki, karvaa=60000, paa=0)
     o.joka(to.paivita)
     return maa, P, to
 
@@ -842,11 +842,12 @@ def m05(o):
     DE._ei_heijastu(o)
     for q in ((-3.2, 5.6, 2.6), (2.6, 7.2, 3.0), (5.2, 6.2, 2.0)):                             # valoa taustan puihin
         kulta(o, q, o.t0 - 3, teho=5200, sade=2.2, vaim=60)
-    Pilvet(o, [(t0 + .06 * j, 1.04, 0, 1.13, -.55, .02 * j - .08, -.10, .055, 1.5) for t0 in np.arange(o.t0 + .6, o.t1, 2.1) for j in range(8)], vajoaa=-.05, tiheys=1.3, vokseli=.035, pyorre=.05, tuuli=(0, .05))      # poron hengitys
+    tu = to.p[0]["malli"].turpa() - [.03, 0, .03]
+    Pilvet(o, [(t0 + .06 * j, *tu, -.55, .02 * j - .08, -.10, .055, 1.5) for t0 in np.arange(o.t0 + .6, o.t1, 2.1) for j in range(8)], vajoaa=-.05, tiheys=1.3, vokseli=.035, pyorre=.05, tuuli=(0, .05))      # poron hengitys
 
     def kam(t, i):
         a = S_(t, o.t0 - .5, o.t1 + .5)
-        return np.array([.60, -2.95 + .55 * a, 1.26]), np.array([.62 - .02 * a, 0, 1.26]), 44
+        return np.array([.82, -3.78 + .48 * a, 1.29]), np.array([.85 - .02 * a, 0, 1.29]), 44              # niin kaukaa, että pääporon isot sarvet mahtuvat kuvaan
     Kiteet(o, (.5, 1, 1.6), (3, 3, 1.6), n=700, koko=.0014, putoa=.05, tuuli=(.03, 0))
     o.kamera(kam, 2.4, lambda t, i: np.array([.4, 0, 1.4]), keinu=.2)
 
@@ -865,7 +866,9 @@ def m06(o):
     P = kuuset(maa, alue=(-60, 60, -14, 110), siemen=9, kiellot=[(0, -5, 5.0)], linjat=[((0, -6), (0, 3), 3.6), valotie(.6, 0, 3.0)], lisat=lis)
     d = np.hypot(P[:, 0] - .3, P[:, 1])
     r = np.random.default_rng(8)
-    Metsa(o, maa, P, np.where(aukiolla(P), t + .02 + np.maximum(d - 6, 0) / 22.0 + r.uniform(0, .5, len(P)), np.inf), kamera=(0, -6), lahella=42, poly_n=11000)
+    yla = np.clip((1.05 + .42 * (P[:, 1] + 5.6) - P[:, 2]) / P[:, 3], 0, 1.02)                       # puun korkeus kuvan yläreunan kohdalla (osuutena): vyöry alkaa latvasta, ja se on lähipuissa kuvan yläpuolella
+    ennen = VYORY * np.clip((1.02 - yla) / 1.12, 0, 1)                                           # niin paljon aiemmin, että lumi lähtee kuvan yläreunasta täsmälleen iskulla
+    Metsa(o, maa, P, np.where(aukiolla(P), t - ennen + np.maximum(d - 7.6, 0) / 16.0 + r.uniform(0, .08, len(P)), np.inf), kamera=(0, -6), lahella=42, poly_n=11000)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     su = math.pi / 2
     e = seisoo(o, h, maa, su, (.02, 0), a=1.4 + .27 * (o.t0 - T("pysahdys_2")), nop=.27, rauha=.9, syv=.22)
@@ -877,8 +880,8 @@ def m06(o):
     e.katso(np.tile([2.4, 1.35, 0], (e.n, 1)), .5)
     o.hanki.jalki(HK.jono([(-6, -3.4), (-2.3, -1.3), (-.25, -.06)], maa, .25, .155, .075, .55, .13))   # samaa reittiä kuin m08:ssa: vasemmasta alakulmasta
     DE.nayttele(o, h, e, .10)
-    pa = [(TU.PORO_X + .05, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (4.0, 4.6, -1.2, 120, .9), (8.2, 1.2, 1.4, 205, 1.0), (9.6, 3.8, .6, 20, .97)]
-    to = TU.Tokka(o, maa, pa, pako=(t - .02, np.array([-1.5, -1.2]), 7.8), kamera=(0, -6), turkki=4, karvaa=40000)
+    pa = [(TU.PORO_X + .05, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (5.7, 5.0, -1.2, 120, .9), (8.2, 1.2, 1.4, 205, 1.0), (9.6, 3.8, .6, 20, .97)]
+    to = TU.Tokka(o, maa, pa, pako=(t - .04, [("kaannos", 33, 0), ("ponkaisu", 2, .04), ("kaannos", 14, .10), ("ponkaisu", 0, .04), ("ponkaisu", 80, .20)]), kamera=(0, -6), turkki=4, karvaa=40000, paa=0)
     o.joka(to.paivita)
     kaviopoly(o, to, vali=.06, koko=1.1, vokseli=.07, tiheys=.8)
     valaise(o, h, 330, 44)
@@ -918,10 +921,10 @@ def m07b(o):
     o.kamera(lambda t, i: (k[min(i, len(k) - 1)] + np.array([1.45 - .15 * S_(t, o.t0, o.t1), -1.10, .02]), k[min(i, len(k) - 1)] + np.array([0, 0, -.03]), 46), 2.2, lambda t, i: h.P["head"][min(i, len(h.P["head"]) - 1)] + np.array([.08, -.03, .03]), keinu=.6)
 
 
-def ohi(o, P, n, x0, x1, y0, y1, siemen=3, kork=1.0, kaarre=None, pito=0.0):
-    """Tokka, joka laukkaa +x-suuntaan (lauma.py): yksi laukka-askel neljäsosaa kohti, vauhti tulee askelesta. kaarre = hetki, jolloin johtaja säikähtää ja lauma kaartaa metsän aukkoihin. P: puut, jotka kierretään."""
-    het = [q for q in TU.puolet(4) if o.t0 - 1.5 < q < o.t1 + 1.5]
-    return LA.paikat(n, x0, x1, y0, y1, siemen, kork), dict(sykkeet=het, puut=P, pito=pito, saikky=(kaarre, LA.aukot(P, 64.0, -24, 46, silma=np.array([.4, -5.5]))) if kaarre else None, siemen=8 if kaarre else 5)      # siemen 8: yksikään poro ei mene toisen läpi (lauma.py: pareja läpi 0)
+def ohi(o, P, n, x0, x1, y0, y1, siemen=3, kork=1.0, kaarre=None, pito=0.0, juoksu=1, vain=None):
+    """Tokka, joka laukkaa +x-suuntaan (lauma.py): tallenteen laukka 1:1, vauhti tulee siitä. kaarre = hetki, jolloin johtaja säikähtää ja lauma kaartaa metsän aukkoihin. P: puut, jotka kierretään."""
+    pa = LA.paikat(n, x0, x1, y0, y1, siemen, kork)                                          # siemenet ja vain (mitkä porot jäävät) on haettu niin, ettei kukaan mene toisen eikä oksien läpi (lauma.py mittaa)
+    return [pa[i] for i in vain] if vain else pa, dict(puut=P, pito=pito, saikky=(kaarre, LA.aukot(P, 64.0, -24, 46, silma=np.array([.4, -5.5]))) if kaarre else None, siemen=juoksu)
 
 
 def m07(o):
@@ -937,8 +940,8 @@ def m07(o):
     n = 520
     x, y = r.uniform(-15, 15, n), r.uniform(2.5, 19, n)
     Pilvet(o, np.column_stack([o.t0 - r.uniform(.4, 2.4, n), x, y, maa(x, y) + r.uniform(.3, 7.0, n) * r.uniform(.25, 1, n), r.normal(.3, .3, n), r.normal(0, .25, n), 0 * x, r.uniform(1.0, 2.0, n), r.uniform(5, 11, n)]), vajoaa=r.uniform(.2, .6, n), tiheys=.11, vokseli=.24, tuuli=(.25, .05))
-    pa, la = ohi(o, P, 32, -34, 1, -1.4, 4.0, pito=.05)
-    to = TU.Tokka(o, maa, pa, laukka=la, kamera=(0, -7), turkki=6, karvaa=20000)
+    pa, la = ohi(o, P, 32, -34, 1, -1.4, 4.0, pito=.05, juoksu=1)
+    to = TU.Tokka(o, maa, pa, laukka=la, kamera=(0, -7), turkki=6, karvaa=20000, paa=30)                        # pääporo kulkee lauman mukana kuvan poikki
     o.joka(to.paivita)
     TU.tokan_valo(o, to, (0, -9, 5), (0, 2, .8), 500)
     DE._ei_heijastu(o)
@@ -1240,7 +1243,7 @@ def m12(o):
     """Huokaukset: porojen jäljet vievät ylämäkeen, missä metsä on vielä ehjä. Hän lähtee niiden perään, askel joka näppäyksellä."""
     maa = Maa([(np.array([[0.0, -30.0], [0.0, 90.0]]), 1.7)], [(0, 0, 2.5)], nousu=.13)
     valaistus(o, aurinko=7.4, korkeus=11, valotus=.80)
-    maa_verkot(maa, -5, 5, -6, 16)
+    maa_verkot(maa, -5, 5, -6, 27)                                                          # tarkka hanki poron reitin päähän asti: sen sorkat painuvat lumeen
     P = kuuset(maa, alue=(-70, 70, -14, 130), kiellot=[(.5, -5, 6.5)], linjat=[((.5, -5), (0, 16), 2.0), valotie(0, 2, 2.0, 60), valotie(0, 8, 2.4, 60)], lisat=[(-4.4, 7.4, 11), (4.6, 8.2, 12), (-3.9, 13, 12), (3.8, 15.5, 12.5), (-3.6, 21, 13)])
     Metsa(o, maa, P, np.where(P[:, 1] < 9.0, -np.inf, np.inf))
     y = np.linspace(-9, 70, 60)
@@ -1251,7 +1254,7 @@ def m12(o):
     e = kahlaa(o, h, maa, TU.puolet(1), math.pi, (0, -.6), kumara=.24, takana=False)
     DE.nayttele(o, h, e, .35)
     import tuisku as Y
-    to = Y.kavelija(o, maa, [(-1.2, 17.6), (.9, 18.0), (3.4, 18.6), (7.5, 20.5)], [q for q in TU.puolet(1) if o.t0 - 2 < q < o.t1 + 6], o.t1 + 4.5, kamera=(0, 0), karvaa=30000)      # yksi poro harjalla: se katsoo taakseen ja jatkaa
+    to = Y.kavelija(o, maa, [(.30, 14.6), (.42, 17.5), (.62, 21.0), (1.0, 25.0)], [q for q in TU.puolet(1) if o.t0 - 2 < q < o.t1 + 6], o.t1 + 2.5, kamera=(0, 0), karvaa=30000, paa=0)      # sama isosarvinen puiden välisessä aukossa: se kävelee mäkeä ylös hänen edellään
     TU.tokan_valo(o, to, (-3, 10, 5), (0, 20, .8), 700)
     kulta(o, (1.0, 18.0, .9), o.t0 - 2, teho=12000, sade=3.0, vaim=90)
     HU.Huuru(o, h, vali=2.7, voima=1.4)
@@ -1479,9 +1482,9 @@ def _aapa(o, lahi=(-9, 9, -8, 10), siemen=7, **k):
     return maa
 
 
-def _kaukana(o, maa, n=46, x0=-52, x1=8, y0=42, y1=59, siemen=12, kaarre=None, kamera=(0, -6)):
+def _kaukana(o, maa, n=46, x0=-52, x1=8, y0=42, y1=59, siemen=12, kaarre=None, kamera=(0, -6), **k):
     """Tokka laukkaa aukean poikki vasemmalta oikealle. kaarre = hetki, jolloin johtaja säikähtää, ja säikähdys leviää porosta toiseen."""
-    pa, la = ohi(o, maa.P, n, x0, x1, y0, y1, siemen=siemen, kaarre=kaarre)
+    pa, la = ohi(o, maa.P, n, x0, x1, y0, y1, siemen=siemen, kaarre=kaarre, **k)
     to = TU.Tokka(o, maa, pa, laukka=la, kamera=kamera, turkki=0)
     o.joka(to.paivita)
     kaviopoly(o, to, vali=.16, koko=3.4, vokseli=.24, tiheys=1.5)
@@ -1550,7 +1553,7 @@ def m16b(o):
     b = [q for q in TU.puolet(2)]
     e = kahlaa(o, h, maa, TU.puolet(1), math.pi, (-.3, .2), syv=.24, kumara=.26, pituus=.86)
     DE.nayttele(o, h, e, .25)
-    to = _kaukana(o, maa, n=38, x0=-30, x1=14, y0=49, y1=62.3, siemen=26, kaarre=o.t0 + .45)
+    to = _kaukana(o, maa, n=38, x0=-30, x1=14, y0=43, y1=62.3, siemen=7, juoksu=0, kaarre=o.t0 + .45, vain=[1, 2, 3, 4, 7, 8, 11, 13, 14, 16, 17, 20, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35])
     HU.Huuru(o, h, vali=1.3, voima=1.5)
     valaise(o, h, 480, 40)
     k = o.sile(h.P["root"], 1.2)

@@ -426,11 +426,10 @@ def sorkat(to):
             if not (hk.x0 - 1 < x < hk.X[-1, 0] + 1 and hk.y0 - 1 < y < hk.Y[0, -1] + 1):
                 continue
             w = to.asento(q, i)
-            z = float(to.maa(*q["X"][min(i, len(q["X"]) - 1)]))
-            for r in ryh:
+            for r in (q["malli"].m.sorkka if "malli" in q else ryh):
                 c = w[r]
-                if c[:, 2].min() < z - .01:
-                    m = c.mean(0)
+                m = c.mean(0)
+                if c[:, 2].min() < float(to.maa(m[0], m[1])) - .01:                              # pinta juuri tämän sorkan kohdalla
                     out.append((m[0], m[1], c[:, 2].min(), .085, .070, q["A"][min(i, len(q["A"]) - 1)]))
         return out
 

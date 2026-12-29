@@ -139,9 +139,9 @@ MITTA = 43.0                                                                    
 
 class Tokka:
     """Porot omina verkkoinaan: asennot mallin omasta tallenteesta, turkki lyhyinä karvoina lähimmille. paikat: (x, y, suunta, asento 0..349, koko)."""
-    def __init__(self, o, maa, paikat, karvaa=26000, turkki=4, siemen=5, pako=None, laukka=None, kamera=(0.0, -8.0)):
-        """pako = (hetki, keskus, vauhti): tokka syöksyy pois keskuksesta. laukka = (vauhti, hetket): kaikki laukkaavat koko otoksen, yksi laukka-askel per hetki.
-        laukka = dict(sykkeet, ...): lauma.py laskee radat, ja askel ja vauhti kulkevat yhdessä (kaviot eivät liu'u)."""
+    def __init__(self, o, maa, paikat, karvaa=26000, turkki=4, siemen=5, pako=None, laukka=None, kamera=(0.0, -8.0), paa=None, nosto=None):
+        """paa: tämä yksi poro on isosarvinen pääporo (paaporo.py), muut ovat entisiä poroja (Niko 29. ja 30.12.2026); nosto = hetki, jolloin pääporo nostaa päänsä (None = pää on jo ylhäällä). pako = (hetki, [(jakso, lisäkääntymä, viive), ...]): jokainen säikähtää ja lähtee juoksuun yhtenä liikkeenä (juoksu.py).
+        laukka = dict(puut, ...): lauma.py laskee radat, juoksu tallenteesta. laukka = (vauhti, hetket): vanhat otokset ja pääporon kävely."""
         z = np.load(J.D / "porot" / "poro.npz")
         self.V, self.F, self.o, self.maa = z["V"] * (1.0 / MITTA), z["F"], o, maa               # säkäkorkeus noin 1,05 m
         self.V = self.V - np.array([self.V[..., 0].mean(), self.V[..., 1].mean(), self.V[0, :, 2].min()])
@@ -167,10 +167,13 @@ class Tokka:
         self.p = [dict(x=x, y=y, a=a, k=k, s=s, savy=r.uniform(.62, 1.15)) for x, y, a, k, s in paikat]
         self.m, self.mk = self._aine("Poro", False), self._aine("Karva", True)
         kam = np.array(kamera, float)
+        if paa is not None:
+            import paaporo
+            self.p[paa]["malli"] = paaporo.Paaporo(self, self.p[paa], nosto)
         self._radat(o, z, pako, laukka, r)
         j = np.argsort([np.hypot(q["x"] - kam[0], q["y"] - kam[1]) for q in self.p])
         for n_, i in enumerate(j):
-            self._luo(self.p[i], n_, int(karvaa / (1 + n_ * .4)) if n_ < turkki else 0, r)
+            self.p[i].get("malli", self)._luo(self.p[i], n_, karvaa if "malli" in self.p[i] else int(karvaa / (1 + n_ * .4)) if n_ < turkki else 0, r)
         if getattr(o, "hanki", None):                                                           # painuva lumi: sorkat jättävät jäljet
             import hanki as HK
             HK.poron_jaljet(o, self)
@@ -278,6 +281,10 @@ class Tokka:
             r.append(np.sqrt((q @ e / .0215) ** 2 + (q @ y / .0172) ** 2 + (np.maximum(np.abs(q @ w) - .012, 0) / .012) ** 2))
         return np.minimum(*r)
 
+    def _ihon_korkeus(self, k, a, b):
+        """Ihon korkeus silmän ympärillä silmän suuntaan."""
+        return self.iho[k][0](a, b) @ self.iho[k][1]
+
     def _silman_pinta(self, k):
         return self.sk[k] + float(self.iho[k][1][0]) * self._silman_suunta(k)
 
@@ -319,48 +326,30 @@ class Tokka:
         return m
 
     def _radat(self, o, z, pako, laukka, r):
-        """Jokaisen poron paikka, suunta, liikkeen osuus ja laukan vaihe joka ruudulle."""
-        zl = np.load(J.D / "porot" / "poro_liike.npz")
-        ka = np.array([z["V"][..., 0].mean(), z["V"][..., 1].mean(), 0]) / MITTA
-        self.La = zl["laukka"][:24] / MITTA - ka
+        """Jokaisen poron paikka, suunta ja liike joka ruudulle. Juoksu ja säikähdys: juoksu.py, tallenne 1:1."""
+        import juoksu as JU
+        self.La = np.load(J.D / "porot" / "poro_liike.npz")["laukka"][:24] / MITTA - np.array([z["V"][..., 0].mean(), z["V"][..., 1].mean(), 0]) / MITTA
         t = o.t
         if isinstance(laukka, dict):
             import lauma as LA
-            self.lepo = z["V"][0] / MITTA - ka - [0, 0, z["V"][0, :, 2].min() / MITTA]
-            self.askel = LA.taulut(self.La, self.lepo)
             for q, u in zip(self.p, LA.juokse(t, [(q["x"], q["y"], q["a"], q["k"], q["s"]) for q in self.p], **laukka)):
+                if "malli" in q:                                                            # sama tallenne ja vaihe pääporon omilla luilla
+                    u["liike"].d = lambda k, a: JU.data()[f"paa_{k.rstrip('P')}_{a}"]
                 q.update(u, w=np.ones(len(t)))
             return
-        if pako is not None:
-            import lauma as LA
-            self.lepo = z["V"][0] / MITTA - ka - [0, 0, z["V"][0, :, 2].min() / MITTA]
-            self.askel = LA.taulut(self.La, self.lepo)
-        for q in self.p:
+        for j, q in enumerate(self.p):
             n = len(t)
             q["X"], q["A"], q["w"], q["ph"], q["v"] = np.tile([q["x"], q["y"]], (n, 1)).astype(float), np.full(n, q["a"]), np.zeros(n), np.zeros(n), np.zeros(n)
-            if pako is not None:
-                import poro_liike as PL
-                tp, kes, vau = pako
-                d = np.array([q["x"], q["y"]]) - kes
-                et = np.linalg.norm(d)
-                lahin = min(np.hypot(p["x"] - kes[0], p["y"] - kes[1]) for p in self.p)
-                viive = r.uniform(0, .16)
-                tl = tp + (0 if et <= lahin else .06 + (et - lahin) * .013 + viive)                # lähin säikähtää täsmälleen iskusta, muut sen perässä
-                d = d / (et + 1e-6) + np.array([r.normal(0, .25), .55])                         # poispäin hänestä, yhdessä samaan suuntaan
-                a2 = math.atan2(d[0], -d[1])
-                a2 = q["a"] + float(np.clip((a2 - q["a"] + math.pi) % (2 * math.pi) - math.pi, -2.15, 2.15))
-                vau, i0 = vau * r.uniform(.80, 1.0), float(np.interp(tl, t, np.arange(n)))
-                if not hasattr(self, "luusto"):
-                    self.luusto = PL.Luusto(MITTA, ka + [0, 0, z["V"][0, :, 2].min() / MITTA])
-                    self.raaka = self.V / np.where(self.sarvi[:self.n0], 1, .88)[:, None] ** np.array([1, 0, 0])      # ilman kavennusta
-                    self.kav = np.where(self.sarvi[:self.n0], 1, .88)
-                f = (q["k"] + i0 * .5) % 349
-                seis = self.raaka[int(f)] + (self.raaka[min(int(f) + 1, 349)] - self.raaka[int(f)]) * (f % 1)
-                sa = PL.Saikahdys(self.luusto, [zl[k] / MITTA - ka for k in ("sapsahdys", "hyppy")], seis, self._laukka, (q["x"], q["y"]), q["a"], a2, q["s"], .88, vau, LA.ASKEL, t[-1] - tl)
-                u = t - tl
-                X, A, v, ph, g, K = (np.array(c) for c in zip(*[sa.rata(max(x, 0)) for x in u]))
-                q["X"], q["A"], q["v"], q["w"] = X, A, v, (u >= 0).astype(float)
-                q.update(ph=ph, g=g, K=K, kie=np.zeros(n), ts=tl, sa=sa, u=u)
+            if pako is not None:                                                            # (hetki, joka porolle: jakso, lisäkääntymä asteina, viive)
+                tp, porot = pako
+                jakso, lisa, viive = porot[j]
+                li = JU.Liike(JU.data(), "paa" if "malli" in q else "vanha", jakso, JU.KIERROT[1] if "malli" in q else JU.KIERROT[j % 3])
+                u = t - tp - viive
+                k0 = .30 if jakso.startswith("kaannos") else .05
+                tr, X, A, v = li.rata((q["x"], q["y"]), q["a"], lambda x: math.radians(lisa) * float(S_(x, k0, k0 + 1.25)), q["s"], u[-1])
+                f = lambda a: np.interp(np.maximum(u, 0), tr, a)
+                q["X"], q["A"], q["v"], q["w"] = np.stack([f(X[:, 0]), f(X[:, 1])], 1), f(A), f(v) * (u >= 0), (u >= 0).astype(float)
+                q.update(liike=li, u=u, ts=tp + viive)
                 continue
             elif laukka is not None:
                 vau, het = laukka
@@ -386,44 +375,43 @@ class Tokka:
                 out.append((t0, x, y, float(self.maa(x, y)) + .12, *(h * q["v"][i] * .22 + r.normal(0, .55, 3) + [0, 0, .8]), r.uniform(.16, .34), r.uniform(.8, 1.7), r.uniform(.16, .34)))
         return out
 
-    def _laukka(self, ph, g, K=0.0):
-        f = (ph % 1) * 24
-        k = int(f) % 24
-        return sum(b * (a[k] + (a[(k + 1) % 24] - a[k]) * (f - int(f))) for a, b in zip(self.askel, (1, g - 1, K)))
+    def _maassa(self, v, x, y, su, koko=1.0, vauhti=0.0):
+        """Poro maahan rinteen mukaan (Niko 30.12.2026: "Juokseeko ne porot siinä lumen pinnalla"): neljän sorkan kohdalta mitattu taso, jolle koko eläin asettuu. Ennen korkeus tuli vain keskikohdasta, ja rinteessä sorkat jäivät hangen pinnalle.
+        Sorkat uppoavat hankeen, juostessa syvemmälle."""
+        c, s = math.cos(su), math.sin(su)
+        p = koko * np.array([[a, b] for a in (-.13, .13) for b in (-.20, .56)])                      # sorkkien paikat rungon alla: pää on -y:ssä
+        P = p @ np.array([[c, s], [-s, c]]) + [x, y]
+        g = np.linalg.lstsq(np.column_stack([P - [x, y], np.ones(4)]), np.asarray(self.maa(P[:, 0], P[:, 1]), float), rcond=None)[0]
+        up = getattr(self.maa, "uppo", .05)
+        return np.column_stack([v[:, :2], v[:, 2] + g[2] + (v[:, 0] - x) * g[0] + (v[:, 1] - y) * g[1] - up * (1 + .6 * float(S_(vauhti, .8, 3.5)))])
 
-    def _saikky(self, q, i):
-        """Säikähtävä poro omassa koordinaatistossaan ja maan korkeus sen alla."""
-        import poro_liike as PL
-        u = q["u"][i]
-        v = q["sa"].verkko(u) if u < PL.LAUKKA else self._laukka(q["ph"][i], q["g"][i], q["K"][i])
-        return v * np.column_stack([self.kav, np.ones((len(v), 2))]), float(self.maa(*q["X"][i]))
+    @staticmethod
+    def _juoksee(q, i, seisoo):
+        """Tallenteen asento; säikähdyksen alussa seisova asento vaihtuu siihen 0,16 sekunnissa."""
+        u, v = q["u"][i], q["liike"].verkko(max(q["u"][i], 0))
+        w = float(S_(u, 0, .16)) if q["liike"].na else 1.0
+        return v if w >= 1 else seisoo * (1 - w) + v * w
 
     def asento(self, q, i):
+        if "malli" in q:
+            return q["malli"].asento(q, i)
         i = min(i, len(q["A"]) - 1)
-        if "sa" in q and q["u"][i] >= 0:
-            v, z = self._saikky(q, i)
-            an, (x, y) = q["A"][i], q["X"][i]
-            c, s = math.cos(an), math.sin(an)
-            v = self._paa_mukaan(v, float(S_(q["u"][i], .0, .12) * (1 - .5 * S_(q["u"][i], .5, .9))))
-            return v * q["s"] @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + np.array([x, y, z - getattr(self.maa, 'uppo', .05)])
         t = (q["k"] + i * .5) % 349
         a = int(t)
         v = self.V[a] + (self.V[min(a + 1, 349)] - self.V[a]) * (t - a)
         w = q["w"][i]
-        if w > 0:
-            f = (q["ph"][i] % 1) * 24
-            k = int(f) % 24
-            if "kie" in q:                                                                       # lauma.py: askelen pituus vauhdista, jalat ristiin kaarteessa, kallistus sisäkaarteeseen
-                v = v * (1 - w) + w * sum(b * (a[k] + (a[(k + 1) % 24] - a[k]) * (f - int(f))) for a, b in zip(self.askel, (1, q["g"][i] - 1, q["kie"][i])))
-                r = q["K"][i]
-                v = v @ np.array([[math.cos(r), 0, -math.sin(r)], [0, 1, 0], [math.sin(r), 0, math.cos(r)]])
+        if w > 0 and ("liike" not in q or q["u"][i] >= 0):
+            if "liike" in q:
+                v = self._juoksee(q, i, v)
             else:
+                f = (q["ph"][i] % 1) * 24
+                k = int(f) % 24
                 v = v * (1 - w) + (self.La[k] + (self.La[(k + 1) % 24] - self.La[k]) * (f - int(f))) * w
         an = q["A"][i]
         c, s = math.cos(an), math.sin(an)
-        v = self._paa_mukaan(v) * q["s"] @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+        v = self._paa_mukaan(v, float(S_(q["u"][i], 0, .12) * (1 - .5 * S_(q["u"][i], .5, .9))) if "liike" in q and q["liike"].na else 0.0) * q["s"] @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
         x, y = q["X"][i]
-        return v + np.array([x, y, float(self.maa(x, y)) - getattr(self.maa, 'uppo', .05)])
+        return self._maassa(v + np.array([x, y, 0]), x, y, an, q["s"], q["v"][i])
 
     def _luo(self, q, n, karvaa, r):
         v = self.asento(q, 0)
@@ -450,12 +438,6 @@ class Tokka:
                 u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u)
                 q["kar"] = (f, np.column_stack([1 - u.sum(1), u]), rt.normal(0, .25, (karvaa, 3)), rt.uniform(.6, 1.15, karvaa))
                 savyt = rt.uniform(.75, 1.2, (karvaa, 1))
-            cu = bpy.data.hair_curves.new(f"turkki{n}")
-            cu.add_curves([4] * karvaa)
-            ko = bpy.data.objects.new(f"turkki{n}", cu)
-            bpy.context.scene.collection.objects.link(ko)
-            cu.materials.append(self.mk)
-            cu.attributes.new("radius", "FLOAT", "POINT").data.foreach_set("value", np.tile(np.array([.0016, .0014, .0010, .0002], np.float32) * np.float32(ohut), karvaa))
             L0 = (self.lepo2[f] * q["kar"][1][..., None]).sum(1)                                  # karvan juuri lepoasennossa: väri ja pituus tulevat siitä
             pa_, korv = self._parta(L0), self.onkorva[f].any(1)
             cv = (c[f] * q["kar"][1][..., None]).sum(1)
@@ -465,15 +447,28 @@ class Tokka:
             pit = np.clip(L0[:, 2] / 1.1, .25, 1)
             pit = pit * (1 - .80 * S_(-L0[:, 1], .36, .50) * S_(L0[:, 2], 1.02, 1.12)) * (.24 + .76 * S_(ds, 1.4, 4.2)) * (ds > 1.17)
             q["pit"], q["parta"] = np.where(korv, .34, pit + 2.6 * pa_), pa_
-            cu.attributes.new("vari", "FLOAT_COLOR", "CURVE").data.foreach_set("color", np.column_stack([cv, np.ones(karvaa)]).astype(np.float32).ravel())
-            q["turkki"] = ko
+            q["turkki"] = self._karvaverkko(n, karvaa, cv, ohut)
             self._karvat(q, v)
             self._silmat(q, n)
+
+    def _karvaverkko(self, n, karvaa, vari, ohut):
+        cu = bpy.data.hair_curves.new(f"turkki{n}")
+        cu.add_curves([4] * karvaa)
+        ko = bpy.data.objects.new(f"turkki{n}", cu)
+        bpy.context.scene.collection.objects.link(ko)
+        cu.materials.append(self.mk)
+        cu.attributes.new("radius", "FLOAT", "POINT").data.foreach_set("value", np.tile(np.array([.0016, .0014, .0010, .0002], np.float32) * np.float32(ohut), karvaa))
+        cu.attributes.new("vari", "FLOAT_COLOR", "CURVE").data.foreach_set("color", np.column_stack([vari, np.ones(karvaa)]).astype(np.float32).ravel())
+        return ko
 
     def _parta(self, P):
         """Kaulan parta: pitkä vaalea karva leuan alta rintaan."""
         x, y, z = np.abs(P[:, 0]), -P[:, 1], P[:, 2]
         return S_(y, .16, .37) * S_(z, .50, .80) * (1 - S_(z, 1.02, 1.19)) * (1 - S_(x, .03, .17))
+
+    LUOMI = (.046, .042), (-.0010, .0014, .0026, .0034, .0040, .0038, -.0060)                            # luomirenkaan ulkoreuna ylhäällä ja alhaalla, paksuus sisältä ulos
+    MUNA = 1.25                                                                              # kuinka laaja kupu munasta tehdään (rad)
+    LUOMEN_VARI = (.42, .80), (.058, .047, .040)                                                    # missä musta reuna vaihtuu karvan väriin, ja karvan väri
 
     def _silmat(self, q, n):
         """Silmät valokuvien mukaan (Wikimedia Commons, Rangifer tarandus heads; katsottu 29.12.2026): silmä täyttää koko pyöreän luomiaukon ja on melkein musta, yläosassa on himmeä pehmeäreunainen taivaan kajo ja reunassa aavistus ruskeaa,
@@ -505,7 +500,7 @@ class Tokka:
             K, ker = self.iho[k]
             c0 = self.sk[k] + (float(ker[0]) - SILMA_R + SILMA_ULOS) * w                          # muna syvällä: vain sen kupu näkyy luomien välistä
             pal = lambda r_, th, f_: c0 + np.broadcast_to(r_, th.shape)[..., None] * (np.cos(th)[..., None] * w + np.sin(th)[..., None] * (np.cos(f_)[..., None] * e + np.sin(f_)[..., None] * y))
-            th, ff = np.meshgrid(np.r_[1e-3, np.linspace(.02, 1.25, 72)], np.linspace(0, 2 * math.pi, 96, endpoint=False), indexing="ij")
+            th, ff = np.meshgrid(np.r_[1e-3, np.linspace(.02, self.MUNA, 72)], np.linspace(0, 2 * math.pi, 96, endpoint=False), indexing="ij")
             xn, yn = SILMA_R * np.sin(th) * np.cos(ff) / .0215, SILMA_R * np.sin(th) * np.sin(ff) / .0175
             r_ = np.hypot(xn, yn)
             puut = .26 + .08 * np.sin(4.1 * xn + 1.3 + k) + .03 * np.sin(11.7 * xn + 4.0 * k)            # taivaan kajon alareuna: puiden latvat
@@ -516,17 +511,19 @@ class Tokka:
             # aukko: melkein pyöreä, etunurkka terävämpi; yläluomi varjostaa
             au = 1 / ((np.abs(np.cos(fi)) / .0215) ** 2 + (np.abs(np.sin(fi)) / np.where(np.sin(fi) > 0, .0182, .0162)) ** 2) ** .5 + .0036 * np.exp(-(np.arctan2(np.sin(fi), np.cos(fi)) / .20) ** 2)
             u = np.array([0, .04, .10, .20, .35, .55, .78, 1.0])[:, None]
-            sa_ = au[None] + u * (np.where(np.sin(fi) > 0, .046, .042)[None] - au[None])                          # etäisyys silmän keskeltä pinnan suunnassa
+            sa_ = au[None] + u * (np.where(np.sin(fi) > 0, *self.LUOMI[0])[None] - au[None])                          # etäisyys silmän keskeltä pinnan suunnassa
             ax, ay = sa_ * np.cos(fi), sa_ * np.sin(fi)
             muna = np.sqrt(np.maximum(SILMA_R ** 2 - sa_ ** 2, 0)) - SILMA_R + SILMA_ULOS + float(ker[0])           # munan pinta samassa korkeudessa
-            iho = K(ax, ay) @ ker
+            iho = self._ihon_korkeus(k, ax, ay)
             sek_ = S_(u, 0, .55)
             ko = np.maximum(muna, iho - .004) * (1 - sek_) + iho * sek_
-            ko += np.interp(u, [0, .04, .10, .20, .35, .55, 1.0], [-.0010, .0014, .0026, .0034, .0040, .0038, -.0060])
+            ko += np.interp(u, [0, .04, .10, .20, .35, .55, 1.0], self.LUOMI[1])
             ko += .0030 * np.maximum(np.sin(fi), 0)[None] * np.exp(-((u - .14) / .14) ** 2)                        # yläluomi paksumpi: silmä jää kulmakaaren varjoon
             P, F = rengas(self.sk[k] + ax[..., None] * e + ay[..., None] * y + ko[..., None] * w)
-            tum = S_(np.repeat(u, 48, 1).ravel(), .42, .80)[:, None]                                # luomen reuna on leveä, musta ja karvaton
-            kpl(f"luomi{n}_{k}", P, F, np.array([.014, .010, .009]) * (1 - tum) + np.array([.058, .047, .040]) * q["savy"] * tum, self.mm[1])
+            tum = S_(np.repeat(u, 48, 1).ravel(), *self.LUOMEN_VARI[0])[:, None]                                # luomen reuna on leveä, musta ja karvaton
+            kpl(f"luomi{n}_{k}", P, F, np.array([.014, .010, .009]) * (1 - tum) + np.array(self.LUOMEN_VARI[1]) * q["savy"] * tum, self.mm[1])
+            if "malli" in q:                                                                    # pääporon mallissa on omat sieraimet
+                continue
             sg = 1 - 2 * k                                                                      # sierain: tumma pilkku turvan sivussa
             th, ff = np.meshgrid(np.linspace(1e-3, math.pi, 12), fi[::3], indexing="ij")
             S0 = np.stack([np.cos(th) * .006, np.sin(th) * np.cos(ff) * .013, np.sin(th) * np.sin(ff) * .0085], -1)
@@ -594,12 +591,13 @@ class Tokka:
     def paivita(self, t, i):
         self.i = i
         for q in self.p:
-            v = self.asento(q, i)
+            v, m = self.asento(q, i), q.get("malli", self)
+            m.i = i
             q["ob"].data.vertices.foreach_set("co", v.astype(np.float32).ravel())
             q["ob"].data.update()
             if "kar" in q:
-                self._karvat(q, v)
-                self._silmat_paikoilleen(q, v)
+                m._karvat(q, v)
+                m._silmat_paikoilleen(q, v)
 
 
 # ---------- tuisku ----------

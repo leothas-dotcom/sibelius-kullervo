@@ -90,12 +90,12 @@ def valitse(n, i, m, ka):
 
 
 def _kehita(x, f, vuoro=threading.Lock()):
-    """Ruutu filmikehityksen läpi samoilla sävyillä kuin filmi.py; yksi kerrallaan, jotta näytönohjaimen muisti riittää."""
+    """Ruutu filmikehityksen läpi samoilla sävyillä kuin filmi.py; yksi kerrallaan, jotta näytönohjaimen muisti riittää. Laskettu väliruutu (valiruudut.py) saa saman rakeen kuin edellinen kuvattu: maalausjälki elää yhtä rauhallisesti kuin ennen."""
     import torch
     import filmi
     with vuoro:
         y = torch.from_numpy(x[..., ::-1].copy()).to(filmi.L).permute(2, 0, 1)[None].float() / 255
-        y = filmi.kehita(y, filmi.ilmeet(f.parent.name, 0), [zlib.crc32(f"{f.parent.name}{f.stem}".encode()) % 2 ** 31])[0]
+        y = filmi.kehita(y, filmi.ilmeet(f.parent.name, 0), [zlib.crc32(f"{f.parent.name}{int(f.stem) // 2 * 2:05d}".encode()) % 2 ** 31])[0]
         return (y.permute(1, 2, 0) * 255 + .5).to(torch.uint8).cpu().numpy()[..., ::-1]
 
 
