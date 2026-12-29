@@ -528,12 +528,12 @@ Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe mata
 - 9:20,0 Pohjana sumea matto Fis2–H2–Cis3, jossa yksittäiset äänet eivät enää erotu. *matalat jouset, tremolo tai nopea kuvio?* · sakeampi kuin ensimmäinen paimenjakso
 - 9:22,3 Pehmeä Fis4 paisuu hämärästä ja vetäytyy: +9 dB ja takaisin. *torvi tai alttoääni?* · uuden, hitaan sisämelodian ensimmäinen sävel
 - 9:24,4 Lyhyt Gis4 ja siitä pitkä Fis4, joka kantaa lähes kaksi sekuntia. *torvi tai alttoääni?* · 9:22,3:n sävel saa etusävelen
-- 9:28,6 Sisämelodia nousee hitaasti Dis4–E4–Fis4 ja jää Fisille. *viulut tai altot* · kokoaa aiemmat irtosävelet yhdeksi lauseeksi ▶ **10:** hidas melodia nousee, ja hänen katseensa kulkee pöydän yli huoneen perälle
+- 9:28,6 Sisämelodia nousee hitaasti Dis4–E4–Fis4 ja jää Fisille. *viulut tai altot* · kokoaa aiemmat irtosävelet yhdeksi lauseeksi ▶ **10:** hidas melodia nousee, ja hänen katseensa siirtyy seinälle
 - 9:31,7 Basso siirtyy selvästi Cis2:lle runsaaksi sekunniksi. *kontrabassot* · dominantin dominantti käväisee
-- 9:34,1 **Kirkas Gis5 napsahtaa, ja sen alle aukeaa H3–E4–Gis4: E-duuri H-pohjalla.** *puupuhaltimet ja jouset?* · ensimmäinen kunnon valonvaihdos yli 15 sekuntiin ▶ **10:** sointu kirkastuu: peräseinällä on vanha valokuva, ja se näkyy läheltä vain pari sekuntia
+- 9:34,1 **Kirkas Gis5 napsahtaa, ja sen alle aukeaa H3–E4–Gis4: E-duuri H-pohjalla.** *puupuhaltimet ja jouset?* · ensimmäinen kunnon valonvaihdos yli 15 sekuntiin ▶ **10:** sointu kirkastuu: seinällä on vanha valokuva isästä
 - 9:34,8 Hyppelevä linja: Cis6–H5–Fis5–Gis5–Cis5–E5, irtonaisia pisteitä. *huilu tai klarinetti?* · uusi, kulmikas aihe paimenen kierteiden sijaan
-- 9:36,4 Hyppely kertautuu: Cis6, B5 kahdesti, sitten Fis5 kahdesti; alla sama H–E–Gis. *huilu tai klarinetti?* · varioi 9:34,7:ää, laajempi pudotus ▶ **10:** pojan oma vyö ikkunan valossa: siinä on sama tuppi, ja se on tyhjä
-- 9:39,0 Cis soi kerralla neljässä oktaavissa (Cis2–Cis5) Fisin kanssa, +7 dB. *jouset ja torvia?* · syke pysähtyy hetkeksi pitkään ääneen ▶ **10:** pitkä ääni, ja näemme hänen kasvonsa
+- 9:36,4 Hyppely kertautuu: Cis6, B5 kahdesti, sitten Fis5 kahdesti; alla sama H–E–Gis. *huilu tai klarinetti?* · varioi 9:34,7:ää, laajempi pudotus
+- 9:39,0 Cis soi kerralla neljässä oktaavissa (Cis2–Cis5) Fisin kanssa, +7 dB. *jouset ja torvia?* · syke pysähtyy hetkeksi pitkään ääneen ▶ **10:** pitkä ääni, ja ikkunan valo osuu pojan omaan vyöhön
 - 9:41,4 Cis2 ja Cis4 palaavat pehmeämmin, ja melodia lepää Cisillä. *kontrabassot ja keskiääni* · toistaa 9:39,0:n heikompana
 - 9:42,6 **Gis4 nousee esiin kudoksen sisältä; varsinainen paisutus on nopea, 583,6–584,4 noin -43 dB:stä -31 dB:iin.** *viulu ensin, sitten torvi?* · kutsun pitkä alkuääni, ei iskua vaan paisutus ▶ **10:** Torven ääni paisuu
 - 9:44,7 **Kutsu putoaa kvartin Gis4–Dis4, ja samalla viisi nopeaa lyöntiä sykkii.** *käyrätorvi* · kehdon viisikko tunkeutuu luontoon ▶ **10:** kutsu putoaa: kaukana mäellä lamppu nousee, ja hän kääntää päänsä
@@ -967,10 +967,9 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 9:14,9 hän tulee valon reunaan asti, ja
 - 9:17,4 hän näkee sisään
 - 9:20,0 melodia loppuu, ja hän seisoo paikallaan
-- 9:28,6 hidas melodia nousee, ja hänen katseensa kulkee pöydän yli huoneen perälle
-- 9:34,1 sointu kirkastuu: peräseinällä on vanha valokuva, ja se näkyy läheltä vain pari sekuntia
-- 9:36,4 pojan oma vyö ikkunan valossa: siinä on sama tuppi, ja se on tyhjä
-- 9:39,0 pitkä ääni, ja näemme hänen kasvonsa
+- 9:28,6 hidas melodia nousee, ja hänen katseensa siirtyy seinälle
+- 9:34,1 sointu kirkastuu: seinällä on vanha valokuva isästä
+- 9:39,0 pitkä ääni, ja ikkunan valo osuu pojan omaan vyöhön
 - 9:42,8 torven ääni paisuu
 - 9:44,7 kutsu putoaa: kaukana mäellä lamppu nousee, ja hän kääntää päänsä
 - 9:46,3 sama kutsu vieraassa sävellajissa, ja hän katsoo ovea
