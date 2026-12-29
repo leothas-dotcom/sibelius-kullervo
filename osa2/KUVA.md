@@ -121,7 +121,7 @@ Kohtausten 1–4 maalattuja ruutuja ei ole tallessa, vain videot. Muuttunut otos
 | N–V 1:16–1:54 | 1:16 lauta ja heinässä olevat tikut saavat näkyä |
 | pilvi | `kohtaus2/otokset.py: PILVI`: viimeinen väli päättyy 1:54, ei 3:17. Rinteelle oma väli cuesta `varjo_liukuu_rinteen_yli` |
 | kohtaus 5 | `hirvi`, `koivu`, `lako`, `ura` ja `poika=False` puuttuvat, samoin näyttämö `rinne`; `kokoa.py` ei lue luetteloa `JARJESTYS5` |
-| kohtaukset 9–14 | uusi tarina 29.12. ilta. Kuvia ei tehdä, ennen kuin Niko on sanonut siitä jotain; kuvaluettelo tehdään, kun kohtaus on vuorossa |
+| kohtaukset 9–14 | tarina hyväksytty 29.12.; kuvaluettelo ja koodi tehdään, kun kohtaus on vuorossa |
 | maasto | `kartta.json` voittaa koodin (luettelo kartan kohdassa `ristiriidat_nykyiseen_koodiin`) |
 
 ## 9. Komennot (Git Bash, projektin juuresta)

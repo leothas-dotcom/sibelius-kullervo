@@ -2,13 +2,15 @@
 
 **Tila 29.12.2026 ilta.** Rakennetaan **yksi kohtaus kerrallaan** maalattuna, niin kuin I osa tehtiin (Niko). Työn alla on **kohtaus 1**. Isän puukko on nyt 3D-mallissa ja heiluu vyöllä, ja käsiksen kolme puuttunutta hetkeä ovat koodissa ja maalattuina koekuvina: 0:28 puukko läheltä takaa, 0:36 humpsahdus, 0:38 puukko järven pohjaan. Koekuvat Nikolle: `runs/osa2_kohtaus1/koekuvat_puukko/`. Kohtausta ei ole ajettu videoksi. Tyyli, maisema, valo ja Kullervo ovat hyväksytyt eikä niihin kosketa.
 
-**Tarina on kirjoitettu uusiksi 29.12. ilta** Nikon pyynnöstä ("Mitä hän sitten tekee koko leffan ajan?"). Tuli, tikkujen toinen kerta, naapurin mökki, auto ja Untamon varjo ovat poissa. Päivällä poika leikkii, illalla etsii puukkoa, yöllä häntä etsitään, aamulla hän saa puukon. Käsis, 266 hetkeä, kartta, liikkeet ja kuvaluettelo (kohtaukset 6–8) ovat samaa tarinaa.
+**Tarina on kirjoitettu uusiksi 29.12. ilta** Nikon pyynnöstä ("Mitä hän sitten tekee koko leffan ajan?"). Tuli, tikkujen toinen kerta, naapurin mökki, auto ja Untamon varjo ovat poissa. Päivällä poika leikkii, illalla etsii puukkoa, yöllä häntä etsitään, aamulla hän saa puukon. Käsis, 266 hetkeä, kartta, liikkeet ja kuvaluettelo (kohtaukset 6–8) ovat samaa tarinaa. **Niko hyväksyi sen samana iltana** ("Tarina kelpaa"), joten sitä ei muuteta omin päin.
 
 **Seuraavaksi:**
 1. Nikon sanat koekuvista `KUVA.md` lukuun 7. Korjataan vain se, mistä hän huomauttaa.
 2. Kun Niko antaa luvan ja I osan ajot ovat valmiit: kohtaus 1 kokonaan (`aja.sh "a b c k d e p f g h"`), video ja `kokoa.py tarkista`.
 3. Kun kohtaus 1 on hyväksytty: kohtaus 2 samalla tavalla.
-4. **Nikon sanat uudesta tarinasta.** Hän ei ole vielä nähnyt sitä. Uutta siinä ovat isän valokuva (9:34), terään astuminen (11:42), etsijä männyn toisella puolella (12:38) ja jalanjälki (13:53). Jos hän muuttaa jotain, käsis korjataan ensin. Kohtauksista 9–14 ei tehdä kuvia ennen sitä.
+4. Muut kohtaukset järjestyksessä, yksi kerrallaan. Ennen kohtausta 7 kokeillaan vesi (hyppy, painuminen, muta, iso aalto) ja ennen kohtausta 9 taskulampun valo metsässä.
+
+Kuvia ei ajeta ilman Nikon lupaa (hän sanoi 29.12. illalla: ei vielä).
 
 ## Luen nämä, tässä järjestyksessä
 1. `../docs/NIKO.md`, luku "II osa": mitä Niko haluaa. Voittaa kaiken.
