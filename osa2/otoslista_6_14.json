@@ -1,5 +1,5 @@
 {
- "huom": "Tyhjä 29.12.2026: tarina kirjoitettiin uudestaan (puukko järveen 0:38). Kuvaluettelo kohtauksiin 6-14 tehdään uudesta käsiksestä, kun Niko on lukenut sen. Vanhat 160 kuvaa ovat gitissä: git show d6209f9:osa2/otoslista_6_14.json; niistä kelpaavat paikat ja kamerat kohtauksissa 8-13.",
+ "huom": "Tyhjä 29.12.2026, koska tarina kirjoitettiin uudestaan. Kuvaluettelo kohtauksiin 6-14 tehdään nykyisestä käsiksestä. Kentät ja malli: osa2/README.md, Seuraavaksi.",
  "otokset": [],
  "korjaukset": [],
  "vaikeimmat": [

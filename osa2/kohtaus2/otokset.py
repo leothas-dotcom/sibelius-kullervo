@@ -1,7 +1,7 @@
-"""Kohtaus 2, "Kymmenen tikkua" (0:53,2-1:54,5): yksi poika, ei muita ihmisiä. Teema on yksinäisyys. Perustelut ja taulukko: osa2/EHDOTUS.md luvut 2b ja 4f.
+"""Kohtaus 2, "Kymmenen tikkua" (0:53,2-1:54,5): yksi poika, ei muita ihmisiä. Teema on yksinäisyys. Perustelut ja taulukko: osa2/KASIKIRJOITUS.md (kohtaukset 2-4).
 Hän haluaa leikkiä piilosta, leikkii sitä yksin niin kuin muita olisi, ja jää lopulta itse piiloon odottamaan, että joku etsisi.
 Kymmenen tikkua laudalla: kiven päällä on lauta kuin keinu ja sen matalalla päällä kymmenen tikkua rivissä. Joku potkaisee ylhäällä olevaa päätä, tikut lentävät, muut juoksevat piiloon, ja etsijä lähtee etsimään.
-Kamera kulkee vasemmalta oikealle leikkausten yli (Niko 28.12.). Järjestys ja perustelut: EHDOTUS.md luku 4g.
+Kamera kulkee vasemmalta oikealle leikkausten yli (Niko 28.12.). Järjestys ja perustelut: osa2/KUVA.md, "Nikon huomiot".
 
 KAKSI PAIKKAA, kummallakin omat metrinsä, z ylös, polun pinta noin 0:
   metsä  (A, B, C): poika kulkee +x suuntaan pitkin polkua y = 0; järvi on +y puolella; metsä loppuu ja niitty alkaa, kun x > 8,5. Otosten A ja B ruudut on maalattu 27.12.: niiden tietoja ei muuteta.

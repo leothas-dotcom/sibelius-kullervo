@@ -1,5 +1,7 @@
 # Kullervon lapsuus ja nuoruus taiteessa: mitä on tehty, mikä on kulunutta, mikä on tekemättä
 
+> **Taustaa, ei ohjeita.** Tarina on tiedostossa `../KASIKIRJOITUS.md` ja kuvan tekeminen tiedostossa `../KUVA.md`. Jos tämä on niiden kanssa ristiriidassa, ne voittavat.
+
 Tutkija 25.12.2026, II osaa "Kullervon nuoruus" varten (runot 31–33). Pohjana `docs/tutkimus/sakeet.md`, `varit_kuvasto.md` ja `hahmot.md`; niissä jo olevaa ei toisteta.
 
 **Merkinnät:** [n] = lähde lopussa, luettu itse. **(nähty)** = katsoin kuvan itse. **(epävarma)** = heikko lähde tai pelkkä hakutiivistelmä. **[päätelmä]** = oma johtopäätökseni. "En löytänyt" ei tarkoita, ettei teosta ole: Finnaa, Kansallisgallerian hakua ja monia tutkimuksia ei saanut auki koneella (ks. Aukot).
@@ -82,6 +84,8 @@ Itäranta ja Auster: yhteyttä Kullervoon en löytänyt.
 
 ## 5. Mikä on kulunutta, mikä on tekemättä
 
+*Korjaus:* kiintymykseen perustuvaa tutkimusta on (Siltala 2016, Kaunisvaara 2013, Dawson 2024), ja Leino toi lapsuuden näyttämölle 1911 (`runot_suomi_englanti.md` luku 8).
+
 **Kulunutta (vältä tai käännä)**
 | Kuva | Miksi |
 |---|---|
@@ -93,16 +97,7 @@ Itäranta ja Auster: yhteyttä Kullervoon en löytänyt.
 | Kyberpunk, neulat, veri | Kurkijärvi, Makkonen |
 | Sininen nainen ja lumottu mies II osassa | Saarinen 2015 |
 
-**Tekemättä (en löytänyt yhtään; kaikki [päätelmä], ellei viitettä)**
-| Kuva | Säe / lähtökohta | Miksi se on vahva |
-|---|---|---|
-| **1. Itku veitsen jälkeen** | "katselevi veitsyttänsä, / itse päätyi itkemähän" [1] | Löytämäni kuvat näyttävät vihan, yksikään ei surua sitä ennen. Tässä on koko *miksi*. |
-| **2. Kolme tappoyritystä lapsen silmin** | tynnyrissä hän onkii ja mittaa merta, roviolla kohentaa hiiliä, puussa piirtää | Hän ei pelasta itseään vaan *leikkii*. Aikuisten murhayritys on lapselle paikka tehdä jotain käsillään. Julma ja kevyt yhtä aikaa. |
-| **3. Kuvat puussa alkavat elää** | "Koko puu kuvia täynnä" (31) | Blomstedt ja Palsa pysäyttivät hetken. Animaatio voi näyttää, *mitä* poika piirtää: hän ei ole nähnyt isäänsä eikä sotaa, mutta piirtää miehet ja miekat. Perintö ennen muistoa. |
-| **4. Sama veitsi molemmissa** | Kalevalassa "piikkonen", Tolkienilla isän veitsi [22] | Käsi, joka piirtää, menettää välineensä leivässä. Sen jälkeen hän ei enää piirrä vaan kutsuu susia. Yhdistää runot 31 ja 33 yhdeksi liikkeeksi ilman selitystä. |
-| **5. Leipä ilman ihmistä** | Koru-Kalevalan loppukuva [12] | Hiljaisuus toimii paremmin kuin huuto. |
-| **6. Orja, joka käy katsomassa** | "Laittoi orjan katsomahan" (31) [1] | Joku näki lapsen puussa ja meni kertomaan. Todistaja, joka ei tee mitään, on 2027:n kuva. Vaatii toisen ihmisen kuvaan, mikä on ristiriidassa Nikon säännön kanssa. |
-| **7. Pilatut työt samana eleenä** | lapsi, kaski, aita, puinti (31) | Kuvataiteesta en löytänyt yhtään. Sopii muunnelmiin, jos II osa on kehtolaulu ja sen muunnelmat, kuten Wikipedia sanoo [45]; tarkistettava partituurista. |
+**Tekemättä (en löytänyt yhtään kuvaa):** itku veitsen jälkeen · surmayritykset lapsen silmin (hän onkii, kohentaa hiiliä ja piirtää) · puun kuvat, jotka elävät · leipä ilman ihmistä. Meillä näistä on viite vain männyn ukoissa.
 
 **Varoituksia**
 - Hirtetty lapsi on nykykuvana hyvin raskas. Blomstedt ratkaisi sen jättämällä köyden pois; Palsa teki hahmosta aikuisen.

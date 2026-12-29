@@ -1,0 +1,665 @@
+{
+ "kooste": {
+  "ydin": "Kohtaus 3, \"Vene\". Mies meni ohi, joten poika lähtee sinne, minne joutsenetkin menivät: järvelle. Hän nousee talon rantaveneeseen, joka lepää keulastaan hiekalla, ja alkaa keinuttaa sitä jalalta toiselle. Vene on hänen kehtonsa, ja hän keinuttaa sitä itse. Kun laulu aukeaa täydellä äänellä (2:32,6), vene irtoaa rannasta, ja koko järvi, aurinko ja koti keinuvat hänen ympärillään, yksi kaari tahdissa niin kuin basson aalto. Hän on onnellisempi kuin kertaakaan tähän asti ja huitoo kotiin molemmin käsin (2:49): katsokaa! Kukaan ei tule ulos. Kun orkesteri sammuu, hän huomaa, että ranta on kaukana. Vene kantaa hänet kesäyön yli vieraalle rannalle, eikä kukaan hae häntä. Aamulla hän kävelee itse metsään.\n\nRunko on tarinaohjaajan: hän keinuttaa, menee liian pitkälle, kukaan ei tule, hän on ulkona yön ja lähtee. Kivi, jyrkänne, vesipatsas ja murskautuva vene jäävät pois, koska vene riittää kaikkeen. Elokuvaohjaajalta tulee kesäyö yhtenä otoksena ja musiikkiohjaajalta se, että kiertävä sävelmä on nukahtava lapsi.\n\nJako: luonteva sauma on 2:57,4, kun jouset väistyvät ja puhaltimet alkavat. 3a \"Vene\" on 1:57-2:57 ja 3b \"Yö vesillä\" 2:57-4:12. Se on silti yksi kohtaus samassa veneessä. Rakentaa voi kahdessa osassa.",
+  "nain_katsoja_nakee_sen": "Poika seisoo polulla kasvot kovina, näkee järven kimaltavan ja kävelee vihaisena heinän läpi rantaan, jossa on talon vene. Seuraavassa kuvassa hän seisoo veneessä, ja se keinahtaa hänen allaan: basso heiluu kahden sävelen väliä, ja hän jähmettyy. Sitten hän alkaa itse keinuttaa, joka juoksulla enemmän, ja me näemme sen, mitä hän ei näe: keula luistaa hiekalta. Kun laulu tulee täydellä äänellä, vene irtoaa, ja koko järvi ja aurinko keinuvat hänen ympärillään tahdin mittaisina kaarina. Hän nauttii ja huitoo kotiin, orkesterin kovimmalla hetkellä molemmin käsin, mutta savu vain nousee piipusta ja ovi pysyy kiinni. Musiikki sammuu, keinunta lakkaa, ja hänen ja rannan välissä on leveä kaistale vettä. Tulee yö: vene kääntyy hitaasti, hän kääntää päätään, jotta näkisi kodin, ja kun sävelmä katkeaa viidennellä kerralla kesken, hän on nukahtanut. Aamulla vene kolahtaa vieraaseen rantaan, hän katsoo kerran taakseen kotiin päin ja kävelee metsään, ja sitten räjähtää valo.",
+  "teot": [
+   "1. Hän lähtee polulta rantaan ja nousee talon veneeseen (1:57-2:18), koska mies ei nähnyt häntä ja järvi kimaltaa. Seuraus: vene keinahtaa, ja ensimmäisen kerran koko iltana jokin vastaa hänelle.",
+   "2. Hän keinuttaa venettä yhä kovempaa ja huitoo kotiin (2:18-2:57), koska se on ihanaa ja hän haluaa, että joku katsoo. Seuraus: hänen oma voimansa irrottaa veneen, ja hän huomaa sen vasta, kun ranta on kaukana.",
+   "3. Hän on yön vesillä, katsoo kotiin kunnes nukahtaa ja kävelee aamulla vieraalta rannalta metsään (2:57-4:12), koska kukaan ei hakenut. Seuraus: hän ei enää odota, vaan lähtee itse."
+  ],
+  "otokset": [
+   {
+    "alku": 117,
+    "loppu": 125.4,
+    "mita_soi": "117,0 ylempi ääni vastaa, 117,9 kolme kirkasta aluketta 0,47 s välein. 119,4 matala ääni palaa tukevammin, naksut 120,73 ja 121,19 ovat jakson terävimmät. 122,4 ylempi vastaa, alla kolme leveää basson keinahdusta 122,7, 123,7 ja 124,5.",
+    "mita_tapahtuu": "Poika seisoo polulla. Kolmella kirkkaalla alukkeella järvi välähtää kolme kertaa auringossa, ja hän kääntyy sitä kohti. Matalalla äänellä hän astuu polulta suoraan heinään ja lähtee rantaan. Rinteen alla näkyy vene, pieni ja tumma kimallusta vasten.",
+    "miksi": "Mies meni ohi. Joutsenetkin menivät järvelle, eikä hän silloin päässyt perään. Vene näytetään heti, jottei se tule tyhjästä.",
+    "kuva": "Laaja kuva hänen takaansa, kamera paikallaan. Poika edessä, heinärinne laskee järveen, vene kuvan yläkolmanneksessa. Hän pienenee.",
+    "pojan_liike": "Seisoo (113_16), neljänneskäännös vasemmalle 69_16 kohdasta 0,0-1,2, pää ensin (moottorin katso). Sitten kiukkuinen kävely 91_17 kohdasta 2,0 alkaen. Askelväli 0,41 s hidastetaan 0,46-0,50 sekuntiin, jotta kannat osuvat naksuihin. Tallenteessa on kävelyä 3,9 s, loput samaa askelparia toistaen niin kuin kohtauksen 2 otoksessa A. Kädet kyljillä: tallenteessa kyynärpäät ovat koukussa, ja se saa näyttää kiukulta mutta ei marssilta.",
+    "ilme": "Ei näy. Edellinen kuva päättyi kovaan katseeseen, ja se riittää.",
+    "paikka_ja_valo": "Valmis niitty ja polku. Aurinko 10-8 astetta, sama kuin kohtauksessa 2: ilta ei liiku. Tumma ääriviiva, koska loitsu soi."
+   },
+   {
+    "alku": 125.4,
+    "loppu": 131.2,
+    "mita_soi": "125,4 matala ääni nousee askeleen, naksut 126,2 ja 126,7. 127,8 ylempi seuraa, 128,9 aukeaa korkea säihke. 130,2 kaikki valuu alas.",
+    "mita_tapahtuu": "Rannalta päin: vene edessä suurena, keula hiekalla ja perä kellumassa. Kaksi airoa makaa hiekalla veneen vieressä. Poika tulee heinästä kohti meitä ja astuu naksuilla hiekalle. Säihkeellä auringon kimallus vedestä leikkii veneen kyljessä. Kun kaikki valuu alas, hän tulee alas viimeisen törmän veneen viereen.",
+    "miksi": "Katsoja näkee kaksi asiaa, joita myöhemmin tarvitaan: venettä pitää paikallaan vain hiekka, ja airot jäävät rantaan.",
+    "kuva": "Matala yleiskuva veneen perän yli rantaan, kamera paikallaan. Leikkaus menee matkan yli samaan kulkusuuntaan.",
+    "pojan_liike": "Sama kävely 91_17. Törmä on loiva, joten jalat lasketaan maan pintaan niin kuin niityllä.",
+    "ilme": "Kova, päättäväinen, pienenä kuvassa.",
+    "paikka_ja_valo": "Uusi pala: kotiranta niityn alla, hiekkaa ja muutama kivi kohtauksen 1 aineksista. Aurinko kuvassa vasemmalta."
+   },
+   {
+    "alku": 131.2,
+    "loppu": 142.2,
+    "mita_soi": "131,2 yhtäkkiä lähes tyhjää, 15 dB pois. Basso keinuu tritonusta Cis-G seitsemän sekuntia, noin 0,9 s suuntaansa. 133,2 viulu etsii yksin. 136,2 kaksi säveltä heiluu ja kasvaa. 138,0 kumea näppäys, jännitys laukeaa. 138,6 kaksi ääntä limittyy.",
+    "mita_tapahtuu": "Hän seisoo veneessä, ja lattia pettää: vene keinahtaa hänen allaan basson tahdissa. Hän jähmettyy ja katsoo jalkoihinsa. Viulun etsiessä hän katsoo vettä kummallakin puolella. 136,2 hän siirtää itse painoaan, ja vene vastaa. 138,0 hän tajuaa, että hän teki sen, ja tekee sen uudestaan.",
+    "miksi": "Veneeseen astumista ei näytetä: leikkaus osuu hetkeen, jolla musiikilta lähtee pohja. Mies ei vastannut hänelle, vene vastaa.",
+    "kuva": "Puolikuva polvista ylös veneen perän puolelta, takana ranta ja metsän reuna. Vene pysyy kuvassa paikallaan ja maisema hänen takanaan kallistuu, aluksi vain 1-2 astetta.",
+    "pojan_liike": "77_02: 0,0-1,5 s hän seisoo melkein liikkumatta (edestakaisin 136,2:een asti), sitten kohdasta 2,5 eteenpäin paino siirtyy jalalta toiselle. Mitattu lantiosta: suunta vaihtuu 0,75-1,0 s välein ja siirtymä kasvaa 3 sentistä 15:een. Se on melkein valmiiksi basson keinunta. Hän pysyy pystyssä, vene kallistuu hänen allaan.",
+    "ilme": "Kova katse vaihtuu tarkaksi ja rauhalliseksi, katse alas (katse_alas). Lopussa suupielissä vasta aavistus.",
+    "paikka_ja_valo": "Veneessä kotirannassa, aurinko sivulta."
+   },
+   {
+    "alku": 142.2,
+    "loppu": 152.6,
+    "mita_soi": "Fis-näppäys lyö 0,9 s välein kuin kello. Juoksut ylös 142,4 (heti perään toinen, sävelen pitemmälle), 145,2, 148,8 ja 150,0, ja viimeinen ei enää palaa alas. 151,4 isku, jännittynyt johtosointu.",
+    "mita_tapahtuu": "Rannalta, keulan vierestä: jokainen näppäys on yksi kallistuksen kääntöpiste, ja jokaisella juoksulla vene kallistuu enemmän (2, 3, 5, 6, 8 astetta). Samalla keula luistaa hiekassa: ensin sormen leveyden, sitten kämmenen, viimeisellä juoksulla yhtä mittaa. 151,4 se irtoaa. Vesi täyttää uran, ja airot jäävät hiekalle.",
+    "miksi": "Me näemme sen, mitä hän ei näe. Hänen oma voimansa irrottaa veneen.",
+    "kuva": "Matala, paikallaan pysyvä kuva keulasta. Hiekka ja keula edessä terävinä, poika niiden yläpuolella auringossa. Yksi otos.",
+    "pojan_liike": "77_02 kohdasta 2,5-7,5, kääntöpisteet sovitettuina näppäyksiin, edestakaisin. Vartalo pysyy pystyssä. Jalat seuraavat veneen lattiaa, ja 8 asteen kallistus nostaa niitä vain noin 2 cm.",
+    "ilme": "Kasvot pieninä ja vastavalossa, innostus näkyy koko kehosta.",
+    "paikka_ja_valo": "Kotiranta. Renkaat leviävät veneen kyljestä joka kallistuksella. Viimeinen kuva, jossa on loitsun ääriviiva."
+   },
+   {
+    "alku": 152.6,
+    "loppu": 157.6,
+    "mita_soi": "152,6 pohja repeää auki, laulu täydellä äänellä. Matala aalto velloo Cis2:sta Fis3:n yli ja takaisin, yksi edestakainen kaari tahdissa. 155,5 suora, kirkas A.",
+    "mita_tapahtuu": "VAU-HETKI. Vene kelluu vapaana, ja koko maailma aukeaa kerralla: järvi, auringon tie vedessä suoraan häneen, harju, kumpupilvet ja oikealla koti kumpareellaan. Kaikki tämä keinuu hitaasti puolelta toiselle tahdin mittaisina kaarina, ja poika seisoo keskellä.",
+    "miksi": "Tähän koko alku on johtanut. Kehtolaulussa ei ole ollut kehtoa, ja nyt hän keinuttaa sitä itse, koko järven kokoisena.",
+    "kuva": "Laaja kuva hänen takaansa (noin 24 mm), pohkeista ylös, veneen laidat alareunassa. Vene pysyy paikallaan ja maisema kallistuu noin 4 astetta kumpaankin suuntaan, kaari noin 2,9 s.",
+    "pojan_liike": "77_02 tai 113_16 omassa vauhdissaan. Hän seisoo pystyssä ja kallistuu veneeseen nähden hiukan, joten hän ei ole patsas. Kädet vapaina, eivät levällään.",
+    "ilme": "Selkä kameraan, valo tukan ja paidan reunassa.",
+    "paikka_ja_valo": "Ääriviivat sulavat pois yhdellä kertaa, ja kuva on kokonaan Halosen pehmeää valoa. Aurinko noin 8 astetta, kuvan vasemmassa kolmanneksessa. Valo ei muutu, vain maalaustapa ja näkymä."
+   },
+   {
+    "alku": 157.6,
+    "loppu": 163.7,
+    "mita_soi": "157,7 laulun toinen säe Fis-H-A ja vajoaminen E:lle. 159,1 aalto harvenee. 161,0 pitkä kirkas E kaksi sekuntia.",
+    "mita_tapahtuu": "Hänen kasvonsa suoraan auringossa. Hymy syntyy ja on osan suurin. Maisema keinuu hänen takanaan yhä. Pitkällä E:llä hän kääntää päänsä kotiin päin.",
+    "miksi": "Ilo on nähtävä hänessä kunnolla ennen kuin mitään muuta tapahtuu. Hän katsoo kotiin, koska haluaa, että joku näkisi.",
+    "kuva": "Lähikuva edestä, hartioista ylös, 6 sekuntia.",
+    "pojan_liike": "Seisoo, tuuli tukassa ja paidassa. Pää kääntyy lopussa moottorin katso-toiminnolla.",
+    "ilme": "hymy_pieni (UpStory, aito hymy kaverille), suu kiinni. Hymyn sammumista ei näytetä, koska se on nähty kohtauksissa 1 ja 2.",
+    "paikka_ja_valo": "Veneessä, aurinko edestä, takana järven tumma etelänpuoli."
+   },
+   {
+    "alku": 163.7,
+    "loppu": 177.4,
+    "mita_soi": "163,7 osan aivan ensimmäinen hankaus palaa. 166,4 sama kovempana. 168,1 vetäytyminen. 169,0 alun hiljaisin ele täydellä orkesterilla, jakson kovin hetki. 172,9 molli vaihtuu duuriksi. 174,9 viimeinen aalto laskee. 176,0 kaikki ohenee.",
+    "mita_tapahtuu": "Yksi pitkä otos. Hän katsoo kotiin päin. 166,4 käsi nousee, ja vilkutus suurenee koko käsivarren liikkeeksi. 169,0 molemmat kädet ovat ylhäällä: katsokaa! 170,5 ne laskevat, ja hän jää katsomaan. Savu nousee piipusta suoraan ylös ja ovi on kiinni. Duurissa kaikki on kauneimmillaan, eikä kukaan tule. Viimeisen aallon jälkeen vene lakkaa keinumasta. Hän katsoo alas ja sitten rantaan: välissä on leveä kaistale vettä.",
+    "miksi": "Alun ele on ollut koko ajan maailman vastaus hänelle. Nyt hän huutaa sen itse koko keholla, eikä kukaan vastaa. Samalla vene on ajautunut koko ajan.",
+    "kuva": "Kuva järveltä hänen takaansa, kamera paikallaan. Koti pysyy samassa kohdassa, poika ja vene tulevat hitaasti lähemmäs meitä, ja veden kaistale heidän takanaan levenee. Ei leikkausta huipulla.",
+    "pojan_liike": "143_25 tallenteen omassa vauhdissa. Mitattu: käsi on pään korkeudella 0,75 s ja molemmat ylhäällä 3,35 s kohdalla, väli 2,6 s, ja musiikissa 166,4:stä 169,0:aan on täsmälleen 2,6 s. Kädet laskevat noin 170,4. Jalat pysyvät paikallaan koko tallenteen. Sen jälkeen seisoo (113_16), pää laskee.",
+    "ilme": "Ei näy. Kädet, niiden laskeutuminen ja pysähtynyt selkä kertovat.",
+    "paikka_ja_valo": "Järvi ja koti 60-80 metrin päässä, aurinko vasemmalta kuvan ulkopuolelta. Maisema keinuu yhä vähemmän, ja 176,0 se on tyyni."
+   },
+   {
+    "alku": 177.4,
+    "loppu": 188.6,
+    "mita_soi": "177,4 uusi pyöreä puhallinsointi, jouset väistyvät. 178,4 huokaus A-Gis. 179,8 sävellaji vaihtuu h-molliin. 183,5 kehdon keinu kuiskauksena. 185,9 nykäisy ja huokaus.",
+    "mita_tapahtuu": "Aika on kulunut: aurinko koskettaa metsän reunaa, ja vene on pieni piste suurella selällä. H-mollissa auringon viimeinen reuna katoaa. Vene keinuu enää aavistuksen. Huokauksella hän istuutuu.",
+    "miksi": "Kukaan ei tullut koko iltana. Istuutuminen tarkoittaa, että hän ei enää huido.",
+    "kuva": "Osan suurin yleiskuva yläviistosta, ison maalauksen yli hyvin hitaasti lähemmäs. Koti, laskeva aurinko ja vene samassa kuvassa.",
+    "pojan_liike": "Seisoo, sitten istuutuu 14_31 kohdasta 10,0-11,8 (matala jakkara, käyttämättä käsiä lattiaan). Pienenä, veneen laita peittää jalat ja kädet.",
+    "ilme": "Ei erotu.",
+    "paikka_ja_valo": "Ilta noin puolitoista tuntia myöhemmin. Aurinko 0 astetta, laskettu 27 astetta oikealle siitä, missä se oli huipulla. Vesi tyynenä peilinä. Ei varjoja auringon laskettua."
+   },
+   {
+    "alku": 188.6,
+    "loppu": 197.3,
+    "mita_soi": "188,6 laskeva vastaus hyvin hiljaa, hajoaa ilman loppua. 191,4 basso siirtyy jännitteeseen, joka ei purkaudu. 194,7 ja 195,1 yksi sävel pullahtaa kahdesti esiin.",
+    "mita_tapahtuu": "Hänen kasvonsa. Hän katsoo kotiin. Kala käy pinnassa kahdesti veneen vieressä, kaksi rengasta. Hänen silmänsä käyvät siinä ja palaavat kotiin.",
+    "miksi": "Tässä näemme, että hän ymmärtää tilanteensa. Kala on yön ainoa ääni, eikä se ole apu.",
+    "kuva": "Lähikuva edestä, hartioista ylös, kamera paikallaan. Tausta liukuu aavistuksen, koska vene elää.",
+    "pojan_liike": "Istuu (14_31 kohta 3,2-6,2, liikkuu vähän). Vain silmät ja pää liikkuvat.",
+    "ilme": "haikeus_hidas alusta asti, lopussa pieni suru. Suu kiinni, ei huutoa eikä itkua.",
+    "paikka_ja_valo": "Heti auringonlaskun jälkeen, taivas on ainoa lamppu. Poski lämmin hehkun puolelta, muu viileää."
+   },
+   {
+    "alku": 197.3,
+    "loppu": 227.4,
+    "mita_soi": "197,3 kolme puhallinsointua, viimeinen (199,3) yksin yli kolme sekuntia. 202,5 puoli sekuntia tyhjää. 203,3 Fis pohjalle 24 sekunniksi. Kiertävä sävelmä viisi kertaa: 203,7, 210,8, 216,1, 222,0 ja 225,0. Huokaus G-Fis tulee 1., 3. ja 4. lauseessa, kovin 223,7. Toisesta se puuttuu, viides katkeaa kesken.",
+    "mita_tapahtuu": "Kesäyö yhtenä otoksena. Kysyvän soinnun ajan mikään ei liiku: poika veneessä selin, oikealla kaukana koti ja sen ohut savu. Kun sointu lakkaa, savukin loppuu: siellä mentiin nukkumaan. Sitten vene alkaa hitaasti kääntyä. Jokaisella huokauksella hän kääntää päänsä niin, että näkee taas kodin. Neljännellä hänen pitää katsoa jo olkansa yli. Viidennellä vene kääntyy, mutta hän ei enää: pää painuu.",
+    "miksi": "Sävelmä kiertää ja yrittää uudestaan, ja hän tekee samaa. Siksi hän kääntyy pois kodista ilman, että päättää sitä vielä itse.",
+    "kuva": "Laaja kuva pohjoiseen (noin 22 mm), kamera täysin paikallaan 30 sekuntia. Vene keskellä, koti oikealla. Hehku siirtyy taivaanrantaa pitkin vasemmalta oikealle, ja 223,7 se on hänen päänsä takana.",
+    "pojan_liike": "Alavartalo 14_31, pään painuminen 22_03 kohdasta 0,6-1,1 (vain pää, niska ja selkä). Katse kotiin on moottorin katso kiinteään pisteeseen, joten pää kääntyy itsestään, kun vene kääntyy. Vene noin 100 astetta 24 sekunnissa.",
+    "ilme": "Aluksi ei näy, lopussa sivuprofiili, silmät kiinni.",
+    "paikka_ja_valo": "Järven selkä. Juhannuksen aurinko käy vain 4 astetta taivaanrannan alla, ja laskun ja nousun väli on 61 astetta, joten koko yö mahtuu yhteen kuvaan. Taivas kermaa ja ruusua, vesi sen väristä. Ensimmäinen usva lopussa."
+   },
+   {
+    "alku": 227.4,
+    "loppu": 239.9,
+    "mita_soi": "227,4 pohja laskee E:lle, e-molli hengittää laineina 228,6, 231,0 ja 232,5. 233,9 avoin, viileä sointu. 236,7 A-duuri, 238,0 A syttyy sen keskelle. 239,0 jouset sammuvat.",
+    "mita_tapahtuu": "Aamuyön usva. Rantaa ei näy, on vain vene ja nukkuva poika, ja usva tihenee ja ohenee soinnun laineissa. Avoimella soinnulla etualan veteen ilmestyy kuusten peilikuva: ranta, joka ei ole koti. A-duurissa usva lämpenee, ja vene liukuu kohti meitä.",
+    "miksi": "Hiljaisin kohta saa olla pelkkää lepoa. Maatuuli on kuljettanut veneen yön aikana järven yli.",
+    "kuva": "Matala kuva vieraalta rannalta järvelle, kamera paikallaan. Vene kasvaa kuvassa hitaasti. 12 sekuntia.",
+    "pojan_liike": "Istuu pää painuksissa (22_03 kohta 1,2-4,8 omassa vauhdissaan edestakaisin, alavartalo 14_31). Vain hengitys.",
+    "ilme": "Silmät kiinni, tukka otsalla.",
+    "paikka_ja_valo": "Usva, ei varjoja. Aurinko nousee kodin puolelta hänen takaansa, mutta pysyy usvassa: valo lämpenee, kiekkoa ei näy."
+   },
+   {
+    "alku": 239.9,
+    "loppu": 246,
+    "mita_soi": "239,9 tumma puhallinsointu astuu yksin, 240,8 naapurisointu, 241,9 sama sointu seisoo vajaat kolme sekuntia. 244,6 se loppuu nopeasti, ja jää yli sekunnin tyhjä.",
+    "mita_tapahtuu": "Soinnulla köli osuu pohjaan, ja vene pysähtyy pienellä nykäyksellä. Hän nostaa päänsä. 241,9 hän katsoo olkansa yli järvelle: koti on vain pieni tumma kohta valossa, eikä sieltä tule ketään. Kun sointu katkeaa, täydessä hiljaisuudessa, hän kääntää kasvonsa metsään päin.",
+    "miksi": "Tämä on kohtauksen käänne, ja hän tekee sen itse. Poikanen katsoi kerran taakseen ja lähti, nyt hän tekee samoin.",
+    "kuva": "Puolilähikuva rannalta, kamera paikallaan. Vain yksi pään käännös ja takaisin.",
+    "pojan_liike": "Pää nousee 22_03 kohdasta 4,9-6,1 (ei pitemmälle: sen jälkeen käsi nousee kasvoille). Katse taakse moottorin katso-toiminnolla, vain pää ja hartiat.",
+    "ilme": "Unesta suoraan rauhalliseen katseeseen (haikeuden loppu). Ei surua eikä vihaa.",
+    "paikka_ja_valo": "Metsäranta kohtauksen 2 kuusista. Lämmin reunavalo takaa, kasvot viileässä varjossa."
+   },
+   {
+    "alku": 246,
+    "loppu": 252,
+    "mita_soi": "246,0 sama ele säveltä alempaa ja kevyempänä, 247,0 hiljainen hankaus, 248,3 viimeinen sointu hiipuu. 251,0 sekunti tyhjää.",
+    "mita_tapahtuu": "Hän kävelee poispäin meistä kuusten väliin. Tyhjä vene keinahtaa etualalla kerran ja asettuu. 250,7 häntä ei enää erota rungoista. Viimeinen sekunti on tyhjä, tumma metsä ja liikkumaton vene.",
+    "miksi": "Kukaan ei hakenut, joten hän menee itse. Metsän pimeys peittää samalla vuodet ennen seuraavaa kuvaa.",
+    "kuva": "Järven puolelta veneen keulan yli metsään, kamera paikallaan. Kuusien aukko on kuvan keskellä.",
+    "pojan_liike": "Tavallinen rauhallinen kävely 142_08, jo tuttu kohtauksen 2 metsästä. Nousu ja veneestä astuminen jäävät leikkaukseen. Miehen kävelyä 104_02 ei käytetä: se säästetään 11:16:een.",
+    "ilme": "Ei näy, eikä hän käänny.",
+    "paikka_ja_valo": "Vieras metsäranta aamulla. Ranta vaalea usvassa, metsä tumma. Ei pitkää varjoa: se säästetään 11:53:een."
+   }
+  ],
+  "jatko": "Koska hän vei talon veneen eikä kukaan halunnut häntä takaisin pihaan, hän jää sille puolelle järveä metsälaitumen paimeneksi: 4:12 aurinko räjähtää samaan metsään, joka sekuntia aiemmin oli tyhjä ja pimeä, ja hän tulee puiden välistä noin 12-vuotiaana. Rangaistus onkin vapaus, ja kun heikoin vasikka jää jälkeen ja katsoo häntä, hän pysähtyy odottamaan, koska häntä ei odottanut kukaan.",
+  "rakennettavaa": [
+   "UUTTA, vene: perinteinen puinen soutuvene, noin 4,5 m pitkä ja 1,25 m leveä, tervattu, limisaumainen, matala tuhto. Oikea valokuva ja maalaus viereen ennen mallintamista. Kaksi airoa hiekalla.",
+   "UUTTA, vene vedessä: veden pintaan tehdään veneen muotoinen aukko, joka seuraa venettä, muuten järvi näkyy veneen sisällä. Kyljestä lähtevät renkaat kallistusten mukaan samalla renkaalla kuin kohtauksessa 1 (maalaus.py).",
+   "UUTTA, kotiranta niityn alle: pätkä hiekkaa ja muutama kivi. Kohtauksen 1 hiekkapohja ja kivet (rantavesi.py) siirretään niityn rantaviivalle x noin -45. Heinää on nyt vain siellä, missä kohtauksen 2 kamerat katsoivat, joten sitä kasvatetaan lisää rantaan päin.",
+   "UUTTA, kuvan kallistus kokoamisessa: kamera seisoo, vene kallistuu renderissä, ja valmis maalaus käännetään takaisin veneen verran. Silloin vene pysyy paikallaan ja koko taulu keinuu sen ympärillä ehjänä. kokoa.py siirtää ja suurentaa kuvaa jo, kulma on siihen pieni lisäys. Taulu tehdään 10-20 prosenttia isompana.",
+   "UUTTA, kesäyön taivas, jossa hehku siirtyy, ja aamuyön usva. Valmista usvaa ei II osan koodissa ole.",
+   "UUTTA, vieras metsäranta: kohtauksen 2 kuuset (metsa.py) vesirajaan. Vain kaksi kamerasuuntaa.",
+   "MITATTAVA ENSIN: Fis-näppäysten tarkat hetket 142,2-151,3, basson keinun kääntöpisteet 131,2-138,2 ja tahtien rajat 152,6-177. Luettelossa on vain väli 0,9 s, ja askeleet.json loppuu kohtaan 70,7. Kallistusta ei ajoiteta arviolla.",
+   "UUTTA, liikkeen liitos: 14_31 (istuminen matalalla) ja 22_03 (pään painuminen ja nousu) yhteen. 22_03:n istuin on veneeseen liian korkea, lantio pojan mitoissa noin 58 cm, joten siitä otetaan vain pää, niska ja selkä. Sama tapa kuin I osassa: ylävartalo tallenteesta, jalat kohtauksesta.",
+   "VALMISTA: niitty, polku ja talo, järvi, harju ja kumpupilvet, kuuset, aurinko, tuuli heinässä, renkaat ja kimallus, tyylin vaihto ääriviivasta pehmeään, pojan vartalo ja paita, ilmeet hymy_pieni, haikeus_hidas ja katse_alas, liikkeet 113_16, 69_16, 91_17, 77_02, 143_25, 14_31, 22_03 ja 142_08 (kaikki jo koneella).",
+   "Jos aikaa puuttuu, pudotetaan tässä järjestyksessä: kalan renkaat, airot, usvan laineet. Vene, keinuva maisema ja kääntyvä vene yöllä ovat välttämättömät."
+  ],
+  "kokeile_ensin": "Riskialttein on keinuva maisema 2:32,6. Kymmenen sekuntia raakana musiikin päällä, 2:29-2:39: vene rannassa, irtoaminen ja iso kuva hänen takaansa. Rannaksi kelpaa yksinkertainen vesi, harju ja aurinko, mutta veneen, veden aukon ja pojan pitää olla oikeat. Siitä nähdään kerralla kolme asiaa:\n1. Tuntuuko keinunta kehdolta vai merisairaudelta. Kallistusta kokeillaan 3 ja 5 asteella.\n2. Seisooko poika uskottavasti veneessä, joka kallistuu hänen allaan.\n3. Pysyykö vesi veneen ulkopuolella.\n\nJos keinuva maisema ei toimi, horisontti pysyy suorassa ja vene keinuu kuvassa ulkoapäin nähtynä. Tarina ei muutu, vau-hetki vain pienenee.\n\nToinen koe heti perään: yön 30 sekunnin otos pienenä ja nopeana. Näkyykö, että hän yrittää pitää kodin silmissään, ja uskooko silmä, että vene kääntyy oikeaa vauhtia ja taivas nopeutettuna? Jos ei, taivas pysyy paikallaan ja yön kuluminen näytetään leikkauksella usvaan.\n\nHeikoimmat kohdat tarinassa: katsoja voi kysyä, miksi venettä ei ollut sidottu tai miksei hän souda. Siksi keula hiekalla ja airot rannalla näytetään selvästi ennen kuin mitään tapahtuu. Molemmat kädet ylhäällä muistuttaa I osan auringonnousua, mutta tässä hän huitoo jollekin.",
+  "vaarat_vaitteet": [
+   "Musiikkiohjaaja: 2:11 putoaminen \"-36:sta -47 dB:iin puolessatoista sekunnissa\". Luettelossa tässä on 15 dB:n pudotus ja alimmillaan -50 dB. Luvut -36 ja -47 kuuluvat luettelossa kohtaan 0:51,8.",
+   "Musiikkiohjaaja: 2:32,6 \"-31:stä -26 dB:iin\" eli 5 dB. Luettelo sanoo noin +7 dB.",
+   "Musiikkiohjaaja: \"joka lauseen lopussa pää painuu\". Kiertävän sävelmän toisesta lauseesta huokaus puuttuu ja viides katkeaa, joten huokauksia on kolme, ei viisi.",
+   "Tarina- ja elokuvaohjaaja: \"neljä juoksua\". Kohdassa 142,4 on kaksi juoksua peräkkäin (A-H-Cis ja heti A-H-Cis-D), joten nousuja on viisi, vaikka opaskin puhuu neljästä.",
+   "Kumahdukset 2:36,0 ja 2:41,4 ovat luettelossa epävarmoja. Musiikkiohjaaja mainitsee niistä ensimmäisen varmana, ja tarinaohjaaja lyö kiven kallioon ja elokuvaohjaaja tuo varjon kuvaan juuri siinä. Tässä suunnitelmassa mikään ei ole niiden varassa.",
+   "Tarinaohjaaja: 194,7 ja 195,1 miehen kaksi askelta. Luettelossa ne ovat yhden sävelen pehmeitä pullahduksia, eivät iskuja.",
+   "Tarinaohjaaja: \"yksin jäävä sointu on tässä osassa aina se, että joku katsoo\". Se on meidän oma kuvakielen sopimuksemme, ei musiikista mitattu asia.",
+   "Elokuvaohjaaja: pojan varjo on 19 metriä. Se pitää paikkansa paljaalla maalla 4 asteen auringossa. Puolimetrisessä heinässä näkyvä varjo on noin 11 metriä. Sivulta se on alle puolen metrin levyinen viiru, jota ei tunnista ihmiseksi, joten ehdotettu huippukuva ei toimisi.",
+   "Oma luonnoksemme: \"2:33 aurinko nousee ja varjo ulottuu talolle asti\". Laskettu: aurinko nousee lähes 90 astetta oikealle siitä, missä se on kohtauksessa 2, joten niityllä seisovan pojan varjo osoittaa silloin järvelle eikä talolle. Lisäksi yö pitäisi mahduttaa 22 sekuntiin.",
+   "Liikkeet, musiikkiohjaaja: 36_09:ssä ei ole ylämäkeä (74_14:ssä on), 111_06 takaperin kulkee konttauksen kautta, askel on pojalla 0,5 eikä 0,7 m, ja 82_05:ssä kädet ovat irti maasta vain 2,7 s, joten 37 sekunnin istumista siitä ei saa.",
+   "Liikkeet, tarinaohjaaja: 104_28 on koomisen iso harppaus, 111_37 ja 113_27 eivät käy vilkutukseen (143_25 käy), hyppyä taaksepäin portaalle ei löytynyt, ja kiven mukana jäykästi kallistuva poika olisi patsas.",
+   "Liikkeet, elokuvaohjaaja: 17_01 huitoo käsillä, 77_01 ja 77_04 ovat sotilaan kyyristelyä, 111_12 on rikki, 139_16 on punnerrus, 113_21:ssä ei näy hengästymistä, ja 139_12 kulkee 3-4,6 m/s eikä 2,7.",
+   "Liikekatsojan ehdotus käyttää 22_03:a istumiseen toimii vain päälle ja selälle: istuin on siinä korkean jakkaran korkeudella (mitattu lantiosta)."
+  ],
+  "miksi_tama": "1. Musiikki on jo vene. Basso keinuu 2:11 kahden sävelen väliä noin 0,9 s suuntaansa, ja pienen soutuveneen oma keinunta on arvioni mukaan suunnilleen yhtä nopea (1,5-2 s edestakaisin). 2:32,7 se kasvaa aalloksi, jonka kaari on yksi tahti. Orkesterimuusikko kuulee sen heti, eikä mitään tarvitse selittää.\n2. Kehtolaulussa on nyt kehto, eikä sitä tarvitse näyttää. Runossa 31 lasta \"soudetaan\", kun häntä keinutetaan: sana on sama kuin veneen soudussa. Samassa runossa poika pannaan tynnyrissä vesille ja löytyy istumasta aaltojen selässä. Merikanto kuuli tässä osassa 1892 pojan, joka leikkii ulkona ja koettelee voimiaan.\n3. Siksi-ketju on ehjä: mies meni ohi, siksi järvelle. Vene vastaa, siksi hän keinuttaa kovempaa. Siksi se irtoaa, ja koska kukaan ei hae, hän menee itse metsään. Se on koko elokuvan lause: hänen oma voimansa pilaa sen, mistä hän iloitsee, ja hän joutuu lähtemään.\n4. Se ei toista kohtauksia 1 ja 2. Hän ei seuraa ketään, eikä miehen varjoa ole. Kohtauksessa 1 hän ei päässyt syvään veteen, nyt pääsee.\n5. Liikkeet ovat valmiina ja osuvat musiikkiin. Vilkutuksen väli on tallenteessa 2,6 s, sama kuin musiikissa 2:46,4:stä 2:49,0:aan. Painon siirto on lähes basson tahdissa. Veneen laita peittää kädet, polvet ja istuimen, eli juuri ne kohdat, jotka menisivät läpi.\n6. Myöhemmät hetket säästyvät: miehen varjo pysähtyy ensi kerran vasta 5:28, hän kulkee ohi miehen kävelyllä 11:16 ja löytää oman pitkän varjonsa 11:53. Kaikki kolme ehdotusta olisivat käyttäneet jonkin niistä nyt.\n7. Se on Nikon makuun: järvi, kesäyö ja usva. Veneestä hän on sanonut \"koska siinä on joku tunne, siinä tapahtuu jotain\". Vene on vain tässä kohtauksessa, siitä ei tehdä koko osan esinettä.",
+  "hylatyt_ideat": [
+   "Oma pitkä varjo (musiikki, elokuva ja oma luonnos): kohtaus 2 oli jo varjokohtaus, ja löytö kuuluu 11:53:een. Heinässä varjo ei edes näytä ihmiseltä.",
+   "Ovi, joka suljetaan pojan varjon edestä: kaksi väärää tulkintaa on yhtä helppoja (tuuli, tyhjä talo). Lisäksi se veisi terän I osan lopulta, jossa ovi on tärkein hetki.",
+   "Aamulla oven ohi miehen kävelyllä: hyvä ajatus, mutta se on 11:16:n käänne, joka saa näkyä vain kerran.",
+   "Kiikkukivi ja vesipatsas: ytimessä oli paras ajatus eli keinuminen, ja se jäi. Tonnien kivi, jonka lapsi pudottaa, on vaikea uskoa, hypylle ei ole liikettä, ja vesipatsasta ei ole tehty.",
+   "Kivi murskaa veneen: ehjä vene, joka vain ajautuu pois, riittää ja on surullisempi.",
+   "Tallattu heinä ja vihainen juoksu: hyvä syy ja seuraus, mutta juoksu valoisalle niitylle on nähty 1:16:ssa. Katsojan pitäisi tietää, ettei heinää saa tallata, ja ylhäältä kuvattu varjo ei kanna huippua.",
+   "Miehen varjo palaa ja pysähtyy (tarina ja elokuva): kolmas varjo muutamassa minuutissa, ja se söisi 5:28:n.",
+   "Paimenen kontti oven edessä: pitäisi selittää, ja se on uusi esine yhtä kuvaa varten.",
+   "Makaaminen heinässä ja istuminen maassa koko yön: liiketallenteet eivät kanna sitä läheltä. Veneen tuhto kantaa.",
+   "Lapsi juoksee kädet levällään kuin lintu (143_36): kaunis ja vastaisi joutsenia, mutta tallenteessa kädet huitovat. Voi sopia kohtaan 4:59, kun paimenen riemu on huipussaan.",
+   "Joutsenet takaisin yöllä: sama idea toisen kerran.",
+   "Hän huutaa kotiin tai avaa suunsa kahdesti: suun avaaminen näytti jo kerran haukkomiselta. Vilkutus kertoo saman."
+  ]
+ },
+ "tarkistus": {
+  "viat": [
+   {
+    "kohta": "a) Otos 7 (2:43,7-2:57,4), huippu 2:49",
+    "vika": "Kuva luetaan hätämerkiksi eikä ilona. Juuri ennen on näytetty isona, että vene irtoaa ja airot jäävät rantaan. Sitten poika näkyy vain selästä, huitoo kotiin ja vene loittonee. Tallenteessa 143_25 vasen käsi vilkuttaa yksin kohdat 0,75-3,1 s, ja 3,3-4,5 s molemmat kädet heiluvat pään yli kolme kertaa. Se on yleisesti tunnettu avunpyyntö. Katsoja ajattelee \"apua, kukaan ei pelasta\", vaikka tarkoitus on \"katsokaa minua\". Silloin 2:56:n oivallus on myöhässä, ja talon väki näyttää jättävän lapsen hukkumaan.",
+    "korjaus": "Hymy ja vilkutus samaan kuvaan. Otos 6 rajataan vyötäröstä ylös ja jatkuu 168,1:een: hän katsoo kotiin, hymyilee, ja ensimmäinen käsi nousee 166,4 kasvot meihin päin. Leikkaus hänen taakseen tehdään vetäytymisessä 168,1, ei huipulla. Molemmat kädet 169,0 säilyvät. Leveä vesi hänen ja rannan välissä pidetään veneen ja hänen vartalonsa takana piilossa 174,9:ään asti.",
+    "vakavuus": "kaataa"
+   },
+   {
+    "kohta": "a) ja d) Otokset 4-7, ajautuminen (2:31,4-2:57)",
+    "vika": "Vene irtoaa 151,4, ja 176,0 rannan pitäisi olla kaukana. Aikaa on 25 sekuntia. Tuulessa ajautuva vene kulkee arviolta 0,2 m/s eli noin 5 metriä. 20 metriin tarvittaisiin 0,8 m/s, eli soutuvauhti. Viiden metrin päästä katsoja kysyy, miksei hän kahlaa takaisin, koska kohtauksessa 1 hän kahlasi samassa järvessä.",
+    "korjaus": "Lähikuva 157,6-168,1 on aikahyppy, koska siinä ei näy rantaa. Otos 7 alkaa jo 25-30 metrin päästä. Kaistaleen ei tarvitse levetä silmissä: se paljastuu, kun rajaus väljenee 174,9-177,4 ja hän laskee katseensa.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "a) ja d) Otos 4 (2:22,2-2:32,6), kuva keulasta",
+    "vika": "\"Me näemme sen, mitä hän ei näe\" ei toimi, jos hänen kasvonsa näkyvät keulan puolelta. Silloin hän katsoo suoraan irtoavaa keulaa. Lisäksi otoksessa 3 hän katsoo järvelle, joten hän olisi kääntynyt leikkauksessa. Vastavaloa ei myöskään ole: kamera katsoo rannalta järvelle, ja aurinko on siitä 90 astetta oikealla.",
+    "korjaus": "Hän seisoo selin keulaan ja kameraan, kasvot järvelle niin kuin otoksessa 3. Innostus näkyy koko kehosta. Valo tulee kuvan oikealta sivulta.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "d) Otos 7, keinuva maisema",
+    "vika": "Kaksi ohjetta kumoaa toisensa. Kamera on paikallaan järvellä, koti pysyy samassa kohdassa ja vene tulee lähemmäs, eli kamera ei ole veneessä. Silti \"maisema keinuu\". Maisema voi keinua vain, kun kamera on veneen mukana (otokset 3, 5 ja 6).",
+    "korjaus": "Otoksessa 7 horisontti on suorassa, ja vene ja poika keinuvat. Samalla katsoja näkee, että hän on yksin pienessä veneessä.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "d) Otos 1 (1:57,9), järvi välähtää kolme kertaa auringossa",
+    "vika": "Ei ole mahdollista tästä suunnasta. Otokset.py:n mukaan aurinko on suoraan +y eli talon takana, ja järvi on vasemmalla (x alle -45). Auringon kimallus näkyy 10 asteen auringossa vain muutaman asteen kaistana auringon alla. 90 astetta sivussa aallon pitäisi olla lähes pystysuora. Myös \"vene tummana kimallusta vasten\" on siksi väärin.",
+    "korjaus": "Järvi on vaalea taivaan heijastuksesta, ja vene on tumma sitä vasten. Kolmella alukkeella (117,9 alkaen) kolme tuulen viirua juoksee veden yli. Auringon tie vedessä säästyy 2:32,6:een, jossa se on oikealla paikalla.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "d) Tuuli: otokset 6, 7 ja 11",
+    "vika": "Savu nousee suoraan ylös eli on tyyntä, mutta tukka ja paita liehuvat ja vene ajautuu. Lisäksi kohtauksessa 2 heinän aallot kulkevat taloa kohti (niitty.py), siis rannan suuntaan. Sillä tuulella vene kulkisi rantaa pitkin eikä yli vieraalle rannalle.",
+    "korjaus": "Yksi tuuli koko kohtaukseen: savu ja heinä taipuvat niityltä järvelle päin jo otoksissa 1 ja 2, ja sama tuuli vie veneen. Auringon laskettua se heikkenee, ja vene liukuu hiljaa.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "a) ja d) Otos 12 (4:01,9), hän katsoo kotiin päin",
+    "vika": "Koti ei voi näkyä. Usva on niin sakea, ettei auringon kiekkoa eikä rantaa erota (otos 11). Lisäksi vastaranta on tässä maisemassa noin 1,1 km kodista, joten talo olisi noin 20 pistettä leveä täplä. Kukaan ei tunnista sitä kodiksi.",
+    "korjaus": "Hän katsoo taakseen, ja siellä on vain vaaleaa usvaa: kotia ei enää näy. Se on helpompi tehdä ja ymmärtää, eikä muu muutu.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "a) Otos 13 ja jatko 4:12",
+    "vika": "Annettu lähtökohta on, että hänet on lähetetty metsälaitumelle. Kuvissa hän karkaa vahingossa ja kävelee yksin vieraaseen metsään. Selitys \"hän vei veneen, eikä kukaan halunnut häntä takaisin\" ei näy missään. Lisäksi metsä on samat kuuset kuin kohtauksessa 2, kävely on sama 142_08 ja hän katoaa taas runkojen taakse, joten katsoja voi luulla hänen palanneen kotimetsään.",
+    "korjaus": "Vieraan rannan kuusten väliin menee tallattu karjapolku ja pätkä riukuaitaa, ja hän lähtee sitä pitkin. Sama polku ja aita ovat ensimmäisessä kuvassa 4:12. Ranta erottuu kotimetsästä, ja laidun on valmiina.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "c) Otos 9 (3:08,6-3:17,3), lähikuva",
+    "vika": "Kolmas kerta neljässä minuutissa, kun lähikuva päättyy samaan haikeuteen: kohtaus 1 0:40 ja kohtaus 2 1:53 (molemmissa haikeus_poika), ja nyt haikeus_hidas. Niko: \"se 1 kerta riittää\".",
+    "korjaus": "Sama kuva, mutta rauhallinen katse ilman haikeutta. Silmät käyvät renkaissa ja palaavat kotiin. Pieni suru vasta 194,7 jälkeen, koska sitä ei ole vielä nähty.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "a) ja c) Otos 7, \"ovi on kiinni\"",
+    "vika": "Ovea ei erota. Se on 0,9 m leveä, noin 70 metrin päässä, vinossa ja talon varjopuolella, eli noin prosentti kuvan leveydestä. Suljettu ovi, jota kukaan ei avaa, on myös I osan loppu, ja suunnitelma hylkää oven itse samasta syystä.",
+    "korjaus": "Ei nojata oveen. Piha ja polku pysyvät tyhjinä, eikä kukaan tule rantaan. Sen näkee kaukaakin.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "d) Otos 8 (2:57,4-3:08,6), auringonlasku",
+    "vika": "177,4 aurinko koskettaa metsän reunaa ja 179,8 viimeinen reuna katoaa: 2,4 sekuntia. Oikeasti kiekon lasku kestää täällä noin 9 minuuttia, ja samassa otoksessa hän istuutuu tavallista vauhtia. Aikaa edellisestä kuvasta on 8 asteesta laskuun noin 2 tuntia, ei puolitoista.",
+    "korjaus": "Kun kuva alkaa, auringosta on jäljellä enää kapea reuna puiden latvoissa, ja se sammuu 179,8. Aikahyppy tapahtuu leikkauksessa 177,4.",
+    "vakavuus": "korjattava"
+   },
+   {
+    "kohta": "b) Otos 7, \"keinuu yhä vähemmän\"",
+    "vika": "Musiikki tekee päinvastoin. 169,0 on jakson kovin hetki (10 dB ylös), 172,0 matala aalto syöksyy sekunnissa alas ja 173,5 nousee takaisin. Vasta 174,9 alkava aalto on hiipuva.",
+    "korjaus": "Keinunta pysyy isona 174,9:ään asti, suurin heilahdus on 172,0. Se laantuu 174,9-176,0.",
+    "vakavuus": "pieni"
+   },
+   {
+    "kohta": "b) Tauot 3:22,5 ja 4:04,6",
+    "vika": "Kaksi tapahtumaa on pantu täyteen hiljaisuuteen: savu loppuu 202,5 ja hän kääntää kasvonsa metsään 244,6-246,0. Oma sääntö on \"Tauko: mikään ei liiku\" (EHDOTUS 3c), eikä niille ole syytä musiikissa. Savun loppumista ei myöskään näe satojen metrien päästä.",
+    "korjaus": "Savun loppuminen pois. Hiljaisuudessa 244,6-246,0 hän on liikkumatta, pää kääntyy soinnulla 246,0, ja leikkaus kävelyyn on 247,0.",
+    "vakavuus": "pieni"
+   },
+   {
+    "kohta": "c) Molemmat kädet ylhäällä 2:49",
+    "vika": "Sama asento on I osan kahdessa suuressa hetkessä: auringonnousu E-duurissa ja huuto koodassa. Suunnitelma mainitsee vain ensimmäisen.",
+    "korjaus": "Kädet eivät jää ylös, vaan heiluvat tallenteen oman 1,2 sekuntia ja laskevat noin 170,3. Hymy edestä juuri ennen (ensimmäinen kohta) erottaa tämän I osasta.",
+    "vakavuus": "pieni"
+   },
+   {
+    "kohta": "b) Otos 11, \"hiljaisin kohta\"",
+    "vika": "Luettelo ei sano näin. Jakson hiljaisin mitattu kohta on tauko 202,5 (-65 dB). 227,4-239 soi hengittävä sointu, jonka notkot ovat noin -57 ja -58 dB. Muut otosten ajat tarkistin: ne vastaavat luetteloa. Epävarmoja luettelossa ovat basson keinun väli 131,2-138,2 ja 155,5:n suora A (molemmat \"todennäköinen\").",
+    "korjaus": "Kirjoitetaan \"kohta, jossa ei ole melodiaa\". Kuva ei muutu. Basson keinu mitataan ennen kuin veneen kallistus ajoitetaan, niin kuin suunnitelmassa jo lukee.",
+    "vakavuus": "pieni"
+   }
+  ],
+  "kestaa": "Perusajatus kestää: basson keinu on veneen keinu, ja 2:32,7 se kasvaa tahdin mittaiseksi aalloksi. Sen kuulee ja näkee ilman selitystä, eikä se ole kohtauksissa 1 ja 2 eikä I osassa. Syy ja seuraus pitävät: mies meni ohi, vene vastaa, hän keinuttaa kovempaa, vene irtoaa, kukaan ei hae. Musiikin ajat pitävät otoksissa: huokaukset ovat 1., 3. ja 4. lauseessa, viides katkeaa, ja nousuja on viisi.\n\nMyös ison kuvan maantiede toimii laskettuna. 2:32,6 aurinko mahtuu vasempaan kolmannekseen ja koti oikealle (väli noin 45 astetta), ja auringon tie kulkee avovettä pitkin noin 500 metriä harjulle. Kesäyössä aurinko käy 4 astetta taivaanrannan alla, hehku mahtuu yhteen 22 mm:n kuvaan pohjoiseen, ja aurinko nousee vieraalta rannalta katsottuna juuri kodin suunnasta. Noin 1,1 km yössä on uskottava matka ajautuvalle veneelle.\n\nVahvimmat otokset ovat 2:11 (lattia pettää), 2:32,6 (koko järvi keinuu) ja kääntyvä vene yöllä. Viat korjautuvat rajauksella, suunnalla ja leikkauskohdalla, tarinaa ei tarvitse vaihtaa."
+ },
+ "liikkeet": {
+  "tallenteet": [
+   {
+    "teko": "musiikki 1: kääntyy paikallaan ja näkee varjonsa",
+    "tallenne": "69_16",
+    "alku_s": 0,
+    "loppu_s": 3.1,
+    "kuvaus": "Kääntyy vasemmalle kaksi kertaa noin 80 astetta: 0,0–1,1 ja 1,9–3,0, välissä noin 0,8 s seisontaa. Yhteensä noin 165 astetta. Kädet rentoina kyljillä, askeleet pieniä.",
+    "laatu": 4,
+    "huomio": "Puhdas. Pää ei johda käännöstä vaan kulkee vartalon mukana ja katsoo alas, joten katse käännetään ensin moottorin katso-toiminnolla. Yksi neljänneskäännös (0,0–1,2) on luontevin, kaksi peräkkäin alkaa näyttää töpöttelyltä. Arkki a1.jpg. Kaikki arkit ovat kansiossa build/osa2/liikehaku3 (punainen = vasen, sininen = oikea)."
+   },
+   {
+    "teko": "musiikki 1: sama käännös toiseen suuntaan",
+    "tallenne": "69_18",
+    "alku_s": 0.9,
+    "loppu_s": 2.5,
+    "kuvaus": "Kääntyy oikealle noin 75 astetta kahdella pienellä askeleella, kädet kyljillä.",
+    "laatu": 4,
+    "huomio": "Puhdas ja vähän rauhallisempi kuin 69_16. Katse alas, sama korjaus. Arkki a1.jpg."
+   },
+   {
+    "teko": "musiikki 1: kaksi kertaa kaksi askelta karkuun talon varjoa",
+    "tallenne": "36_09",
+    "alku_s": 0.3,
+    "loppu_s": 3.2,
+    "kuvaus": "Pitkä askel, toinen jalka viereen, pieni pysähdys, ja sama uudestaan. Jalat maahan 0,88 ja 1,51, sitten 2,30 ja 2,93. Katsoo koko ajan eteensä maahan, kädet kyljillä.",
+    "laatu": 5,
+    "huomio": "Tämä on valmiiksi se rytmi, jota ohjaaja hakee: kaksi askelta, tauko, kaksi askelta. Askelten väli on 0,63 s, naksuissa 0,46–0,50 s (120,73/121,19 ja 126,2/126,7), eli vauhtia lisää noin 1,3-kertaisesti. Askel on aikuisella 0,66 m, joten pojalla noin 0,5 m, ei 0,7 m. Tallenteessa ei ole ylämäkeä: nilkka nousee vain 4 cm yhdeksässä sekunnissa. Arkki d1.jpg."
+   },
+   {
+    "teko": "musiikki 1, varavaihtoehto: yksi askel ja jalat yhteen",
+    "tallenne": "83_20",
+    "alku_s": 1.2,
+    "loppu_s": 3.5,
+    "kuvaus": "Seisoo, astuu vasemmalla yhden pitkän askeleen (aikuisella 1,0 m) ja tuo oikean viereen. Seisoo ennen ja jälkeen.",
+    "laatu": 4,
+    "huomio": "Hyvin puhdas. Rauhallinen: jalat maahan 2,30 ja 2,98. Arkki b4.jpg. 83_44 (2,4–3,9) on sama oikealla jalalla."
+   },
+   {
+    "teko": "kaikki: seisoo, siirtää painoa, katselee (myös tarina 2: seisoo kivellä)",
+    "tallenne": "77_02",
+    "alku_s": 0,
+    "loppu_s": 7.6,
+    "kuvaus": "Jalat paikallaan haara-asennossa, paino siirtyy puolelta toiselle ja pää kääntyy 20–35 astetta kumpaankin suuntaan. Kädet roikkuvat.",
+    "laatu": 5,
+    "huomio": "Puhdas koko matkalta. 139_02 on täsmälleen sama tallenne. Kiven keinutukseen tämä sopii paremmin kuin jäykkä kallistus, koska paino oikeasti siirtyy jalalta toiselle noin 2–2,5 sekunnin välein. Arkit a3.jpg, b7.jpg ja c2.jpg."
+   },
+   {
+    "teko": "musiikki 1: pää laskee ja nousee valon mukana",
+    "tallenne": "113_16",
+    "alku_s": 0.9,
+    "loppu_s": 2.2,
+    "kuvaus": "Seisoo suorana, pää painuu alas ja nousee, hartioissa pieni kohautus.",
+    "laatu": 4,
+    "huomio": "Puhdas. Pää on vakiokulman verran vinossa, korjataan nollauksella kuten kohtauksessa 2. Kohta 2,25–5,68 on jo käytössä pelkkänä seisomisena. Arkki b7.jpg."
+   },
+   {
+    "teko": "musiikki 2 ja elokuva 2: juoksu valon perässä, suunnan vaihdot",
+    "tallenne": "142_14",
+    "alku_s": 1.6,
+    "loppu_s": 13.2,
+    "kuvaus": "Neljä kiireistä puolijuoksua noin 2,6–2,8 m/s: 1,6–4,0, 4,6–6,8, 7,9–10,0 ja 10,8–13,2. Välissä nopeat täyskäännökset. Kädet matalalla, ei huidontaa.",
+    "laatu": 5,
+    "huomio": "Paras juoksu lapselle: innostunut, vähän kömpelö, ei urheilijan juoksua. Lähtee seisomasta (1,6) ja pysähtyy lopussa niin, että molemmat jalat ovat maassa 12,96–13,79. Käännökset ovat epäsiistimpiä, leikkaa mieluummin niiden kohdalla. Arkit a8.jpg, c2.jpg ja d3.jpg."
+   },
+   {
+    "teko": "musiikki 2 ja elokuva 2: juoksun alku ja pysähdys",
+    "tallenne": "104_08",
+    "alku_s": 0.6,
+    "loppu_s": 2.5,
+    "kuvaus": "Seisoo, nojaa eteen ja lähtee juoksuun.",
+    "laatu": 4,
+    "huomio": "Jo onnistunut kohtauksessa 2. Jatkoksi 104_09 kohdasta 0,3–2,7: juoksu hidastuu ja pysähtyy, molemmat jalat maassa noin 2,4 eteenpäin. Arkit c4.jpg ja d3.jpg."
+   },
+   {
+    "teko": "musiikki 2: nousu kalliolle ja pysähdys laelle",
+    "tallenne": "74_14",
+    "alku_s": 1.1,
+    "loppu_s": 3.6,
+    "kuvaus": "Oikea ylämäkikävely: seisoo, kuusi askelta loivaa rinnettä ylös, jalat yhteen ja seisoo ylhäällä. Katse maassa, lopussa pää nousee.",
+    "laatu": 5,
+    "huomio": "Löydös, jota ohjaajat eivät tunteneet. Rinne noin 12 astetta, nousu aikuisella 0,47 m noin 3,5 metrin matkalla. Kallion pinta muotoillaan rinteen mukaan, ei toisin päin. Askeleet maahan 1,47, 1,88, 2,21, 2,49, 2,80 ja 3,16. Kaksi viimeistä sopivat kohtaan 'kaksi askelta ylöspäin'. Arkki a4.jpg."
+   },
+   {
+    "teko": "musiikki 2 ja tarina 1: jyrkempi nousu kalliolle",
+    "tallenne": "74_16",
+    "alku_s": 0.95,
+    "loppu_s": 3.2,
+    "kuvaus": "Sama kuin 74_14, mutta jyrkempi rinne: polvet nousevat korkeammalle, pysähtyy ylös ja nostaa katseen.",
+    "laatu": 5,
+    "huomio": "Rinne noin 15 astetta, nousu aikuisella 0,62 m. Puhdas. Lopun katseen nosto on hyvä hetki. 74_17 on lähes sama, varalla (mitattu, arkkia ei piirretty). Arkki a4.jpg."
+   },
+   {
+    "teko": "tarina 1: astuu kiven päälle",
+    "tallenne": "83_25",
+    "alku_s": 1.4,
+    "loppu_s": 3.4,
+    "kuvaus": "Seisoo, nostaa vasemman jalan matalalle korokkeelle, nousee ja tuo oikean viereen. Jää seisomaan ylös. Kädet kyljillä koko ajan.",
+    "laatu": 5,
+    "huomio": "Nousu aikuisella 19 cm, pojalla noin 15 cm: kiven pinta täsmälleen siihen korkeuteen. Vasen jalka tuettuna 2,47 ja oikea 3,22. Sivulle astuva 83_02 (0,5–2,0) on toinen vaihtoehto. 83_26 on liioiteltu harppaus, ei käytetä. Arkit a7.jpg ja a4.jpg."
+   },
+   {
+    "teko": "tarina 1: ylittää korkean kiven",
+    "tallenne": "36_01",
+    "alku_s": 1.1,
+    "loppu_s": 3.3,
+    "kuvaus": "Kävellessä astuu korkean esteen päälle ja heti alas toiselle puolelle, kädet eivät koske mihinkään.",
+    "laatu": 3,
+    "huomio": "Askelma on aikuisella noin 42 cm, eli pojallekin yli 30 cm. Hän ei pysähdy ylös, joten kiven päällä seisomiseen tämä ei käy. Arkki a6.jpg."
+   },
+   {
+    "teko": "tarina 2: vilkuttaa talolle, ensin yhdellä ja sitten molemmilla käsillä",
+    "tallenne": "143_25",
+    "alku_s": 0.4,
+    "loppu_s": 5,
+    "kuvaus": "Seisoo tukevasti. Vasen käsi nousee 0,5–0,8, vilkutus suurenee koko käsivarren liikkeeksi 1,5–2,9. Molemmat kädet korkealla 3,3–4,5 ja laskevat kyljille 4,6–4,85.",
+    "laatu": 5,
+    "huomio": "Selvästi paras vilkutus: kasvaa itsestään kohti 'katsokaa nyt'. Yhtä ainoaa vilkutusta varten leikataan ennen kohtaa 3,0. Jalat ovat paikallaan koko ajan. Lopun laskeutuminen on nopea. Oikealle kädelle peilinä. Arkit a5.jpg, a7.jpg ja d3.jpg."
+   },
+   {
+    "teko": "tarina 2 ja elokuva 2: käden nosto kerran",
+    "tallenne": "141_16",
+    "alku_s": 0,
+    "loppu_s": 1.9,
+    "kuvaus": "Oikea käsi nousee nopeasti pään korkeudelle, heilahtaa kaksi kertaa ja laskee.",
+    "laatu": 3,
+    "huomio": "Käsi on hyvä, mutta oikea jalka seisoo varpaillaan. Vain ylävartalo tästä ja jalat toisesta seisovasta tallenteesta (harju.tallenteesta). Nousu 0,3 s on nopea. Arkki a5.jpg."
+   },
+   {
+    "teko": "tarina 2 ja elokuva 2: vilkutus, hylätyt",
+    "tallenne": "113_27",
+    "alku_s": 0.4,
+    "loppu_s": 1.9,
+    "kuvaus": "Pieni vilkutus olkapään korkeudella, toinen jalka kaukana sivulla vinossa.",
+    "laatu": 2,
+    "huomio": "Arka ja kaukaa näkymätön, jalka-asento outo. 111_37 on vielä huonompi: käsi on jo ylhäällä, kun tallenne alkaa. Käytetään 143_25:tä. Arkki a5.jpg."
+   },
+   {
+    "teko": "elokuva 2: molemmat kädet ylös, varjo kasvaa",
+    "tallenne": "113_23",
+    "alku_s": 0.2,
+    "loppu_s": 7,
+    "kuvaus": "Kädet nousevat hitaasti sivujen kautta ylös, ovat ylhäällä 2,5–4,7 ja laskevat rauhassa.",
+    "laatu": 5,
+    "huomio": "Sama nosto, jonka Niko hyväksyi I osan aurinkokohdassa. Ylävartalo tästä. Omassa vauhdissa kestää lähes 7 s. Nopeampaan ilmaan 143_25 kohdasta 3,2–4,85. Arkki b6.jpg."
+   },
+   {
+    "teko": "elokuva 2: leikkii varjollaan täysillä (uusi ehdotus)",
+    "tallenne": "143_36",
+    "alku_s": 0.3,
+    "loppu_s": 5.5,
+    "kuvaus": "Juoksee mutkitellen kädet levällään kuin lentokone tai lintu, kallistuu käännöksissä, pysähtyy ja kädet laskevat kyljille.",
+    "laatu": 4,
+    "huomio": "Kaikista katsotuista eniten lapsen leikkiä, ja varjosta tulee lintu, joka vastaa kohtauksen 1 joutsenia. Pysähdys 5,35 molemmilla jaloilla. Vauhti noin 3,5–4 m/s aikuisen mitoissa. Riski: Niko on kieltänyt käsien huitomisen, joten tämä sopii vain yhteen hetkeen ja kaukaa. Arkki b6.jpg."
+   },
+   {
+    "teko": "elokuva 2: juoksee ympyrää katsoen varjoaan",
+    "tallenne": "139_12",
+    "alku_s": 0.8,
+    "loppu_s": 3.4,
+    "kuvaus": "Lähtee seisomasta ja juoksee tiukan ympyrän, sitten 3,7–6,7 toiseen suuntaan. Katse koko ajan maassa.",
+    "laatu": 3,
+    "huomio": "Katse maassa sopii varjon katsomiseen. Mitattuna 3–4,6 m/s, ei 2,7. Polvet koukussa ja vartalo etukumarassa: aikuisen varovainen juoksu. Vain kaukaa. Arkki a9.jpg."
+   },
+   {
+    "teko": "elokuva 2: juoksu loivaa kaarta kaukana",
+    "tallenne": "143_04",
+    "alku_s": 1.4,
+    "loppu_s": 8.5,
+    "kuvaus": "Juoksee kahdeksikon rennosti ja pysähtyy seisomaan (8,1–8,4).",
+    "laatu": 4,
+    "huomio": "Puhdas mutta nopea, noin 4,5–4,8 m/s aikuisen mitoissa. Sopii, kun hän on kuvassa pieni. Lopun pysähdys 6,9–8,6 on hyvä. Arkit a8.jpg ja a9.jpg."
+   },
+   {
+    "teko": "elokuva 1: suuttuu ja lähtee polulta heinään",
+    "tallenne": "91_17",
+    "alku_s": 2,
+    "loppu_s": 5.9,
+    "kuvaus": "Seisoo ja lähtee nopeaan, määrätietoiseen kävelyyn suoraan eteenpäin (noin 1,9 m/s), pysähtyy. 5,5–6,9 kääntyy ympäri.",
+    "laatu": 4,
+    "huomio": "Paras kiukkuinen kävely ilman huitomista. Askelväli 0,41 s, naksuissa 0,46–0,50 s, eli hidastetaan noin 0,85–0,9-kertaiseksi. Käsivarret heiluvat kyynärpäistä koukussa: valvo, ettei näytä marssilta. Arkki a7.jpg."
+   },
+   {
+    "teko": "elokuva 1: kiukkuinen edestakaisin kävely",
+    "tallenne": "143_29",
+    "alku_s": 0.7,
+    "loppu_s": 8.5,
+    "kuvaus": "Lyhyitä nopeita askeleita (1,6 m/s) edestakaisin, tiukat käännökset, kädet suorina kyljillä. Pysähtyy 8,2–8,5.",
+    "laatu": 4,
+    "huomio": "Levoton ja suuttunut mutta hillitty. Askelväli 0,3 s, joten naksuihin osuu joka toinen askel. Ei suoraa matkaa kahta sekuntia pidempään. Arkki b4.jpg."
+   },
+   {
+    "teko": "elokuva 1: ohjaajan ehdottama vihainen kävely",
+    "tallenne": "17_01",
+    "alku_s": 0,
+    "loppu_s": 4,
+    "kuvaus": "Kävelee pientä kehää, kyynärvarret nyrkissä edessä, kädet lentävät sivuille ja ylös, suunta vaihtuu parin sekunnin välein.",
+    "laatu": 2,
+    "huomio": "Aikuisen teatteria ja juuri sitä käsien huitomista, jonka Niko on kieltänyt. 17_02 on samanlainen, ja siinäkin vain 6,4–7,4 on siisti. Käytetään 91_17:ää tai 143_29:ää. Arkki a2.jpg."
+   },
+   {
+    "teko": "tarina 1: päättäväinen kävely",
+    "tallenne": "82_09",
+    "alku_s": 5.6,
+    "loppu_s": 10.4,
+    "kuvaus": "Seisoo (0–5,6), lähtee tasaiseen ryhdikkääseen kävelyyn noin 1,0–1,1 m/s, katse edessä, kädet rentoina.",
+    "laatu": 5,
+    "huomio": "Puhdas, ei marssia. Askelväli noin 0,7 s, naksuihin nopeutettava noin 1,5-kertaisesti: jos se näyttää kiireiseltä, käytä 82_12:ta (0,0–3,2, askelväli 0,53 s, alkaa kesken askeleen). Arkit d1.jpg ja a7.jpg."
+   },
+   {
+    "teko": "tarina 1: ohjaajan ehdottama tiukka kävely",
+    "tallenne": "104_28",
+    "alku_s": 0.8,
+    "loppu_s": 3.5,
+    "kuvaus": "Valtavia harppauksia yli 2 m/s, vartalo etukenossa.",
+    "laatu": 2,
+    "huomio": "Lapsella koominen. 104_29 on mittausten mukaan samanlainen (arkkia ei piirretty). Arkki a2.jpg."
+   },
+   {
+    "teko": "elokuva 1 ja 3: huomaa jotain, hidastaa ja pysähtyy katsomaan",
+    "tallenne": "82_14",
+    "alku_s": 0.5,
+    "loppu_s": 4.4,
+    "kuvaus": "Kävelee, askeleet hidastuvat, pysähtyy ja kääntyy samalla noin 60 astetta vasemmalle.",
+    "laatu": 4,
+    "huomio": "Luonteva pysähdys, joka alkaa katseesta. Loppuu kohtaan 4,4: sen jälkeen jalka siirtyy ja polvet painuvat koukkuun. Arkki b5.jpg."
+   },
+   {
+    "teko": "elokuva 1: katse taakse",
+    "tallenne": "91_18",
+    "alku_s": 2.4,
+    "loppu_s": 8,
+    "kuvaus": "Etsivä, varovainen kävely, välillä pysähdys (5,2–6,4) ja uusi lähtö.",
+    "laatu": 4,
+    "huomio": "Jo käytössä kohtauksessa 2. Paikallaan tehtävään vilkaisuun 77_02 ja moottorin katso, vain pää ja hartiat. Arkki b7.jpg."
+   },
+   {
+    "teko": "elokuva 1: ohjaajan ehdottama ympärilleen katsominen",
+    "tallenne": "77_04",
+    "alku_s": 3,
+    "loppu_s": 6,
+    "kuvaus": "Sotilas kyyristelee polvet syvällä koukussa ja kiertää vartaloaan puolelta toiselle.",
+    "laatu": 1,
+    "huomio": "Ei lapsen liike. 77_01 on mittausten mukaan vielä syvemmässä kyyryssä (139_01 on sama tallenne, 139_04 sama kuin 77_04). Arkki a3.jpg."
+   },
+   {
+    "teko": "musiikki 3 ja elokuva 3: istuutuu maahan ja käy makuulle",
+    "tallenne": "113_08",
+    "alku_s": 0.8,
+    "loppu_s": 4.3,
+    "kuvaus": "Kyykistyy, oikea käsi maahan (1,8–3,1), istuu noin 2,9 ja laskeutuu selälleen toinen polvi pystyssä. Vartalo kääntyy samalla noin 80 astetta.",
+    "laatu": 4,
+    "huomio": "Puhdas ja vaivaton niin kuin lapsella. Pelkkä istuutuminen on 0,8–3,0. Käsi ottaa tukea maasta: vain pienenä kaukaa tai heinän peitossa. Parempi kuin 111_06 takaperin, joka kulkee konttausasennon kautta. Arkit b1.jpg ja d2.jpg."
+   },
+   {
+    "teko": "elokuva 3: makaa selällään heinässä",
+    "tallenne": "113_08",
+    "alku_s": 4.5,
+    "loppu_s": 9,
+    "kuvaus": "Makaa selällään, toinen polvi pystyssä, melkein liikkumatta.",
+    "laatu": 3,
+    "huomio": "Pää, selkä ja kädet koskevat maahan, joten vain heinän peitossa tai ylhäältä kaukaa. Hengitys lisätään moottorista. Arkki b1.jpg."
+   },
+   {
+    "teko": "elokuva 3: ohjaajan ehdottama makuulle käynti",
+    "tallenne": "111_12",
+    "alku_s": 0.3,
+    "loppu_s": 9,
+    "kuvaus": "Kumartuu, polvi maahan, istuu ja kellahtaa hitaasti selälleen.",
+    "laatu": 1,
+    "huomio": "Tallenne on rikki: vasen polvi painuu maan sisään 3,3–4,0 ja jalka nykäisee 2,46. Käytetään 113_08:aa. Arkki c4.jpg."
+   },
+   {
+    "teko": "kaikki: istuu maassa, kädet polvien ympärillä",
+    "tallenne": "82_05",
+    "alku_s": 10.2,
+    "loppu_s": 12.9,
+    "kuvaus": "Polvet pystyssä, molemmat kyynärvarret polvien päällä, katse 30–45 astetta vasemmalle.",
+    "laatu": 4,
+    "huomio": "Ainoa pidempi kohta, jossa kumpikaan käsi ei ole maassa. Vain 2,7 s, joten 20–40 sekunnin otos vaatii leikkauksia tai muita kohtia samasta tallenteesta. Kyynärvarret mitataan kasivarret_polvilla-tavalla kuten I osassa. Arkki c1.jpg."
+   },
+   {
+    "teko": "kaikki: istuu maassa ja katselee sivuille",
+    "tallenne": "82_05",
+    "alku_s": 1.8,
+    "loppu_s": 6,
+    "kuvaus": "Oikea käsi takana maassa, pää kääntyy hitaasti oikealle 15:stä 60 asteeseen ja palaa.",
+    "laatu": 4,
+    "huomio": "Käsi maassa selän takana: kuvataan edestä tai heinän takaa. Kohdassa 13,5–17,5 sama toisella kädellä ja katse vasemmalle, ja 14,4 vartalo keinahtaa sivulle. Vältä 7,3–9,8: käsi nousee kasvojen viereen. Arkki c1.jpg."
+   },
+   {
+    "teko": "musiikki 3: nukahtaa, pää painuu ja nousee aamulla",
+    "tallenne": "22_03",
+    "alku_s": 0.4,
+    "loppu_s": 6.1,
+    "kuvaus": "Istuu tuolin korkeudella, kädet sylissä. Pää painuu rintaa kohti 0,6–1,1, pysyy alhaalla ja nousee 4,9–6,1.",
+    "laatu": 4,
+    "huomio": "Oikea pään painuminen ja nousu ilman kosketusta kasvoihin. Istuin on korkea, joten sopii portaalle tai kivelle, ei maahan. Maassa istuessa vain pää ja niska tästä ja muu 82_05:stä, mikä on kokeiltava ensin. Kohdan 6,2 jälkeen käsi nousee kasvoille: ei käytetä. Arkit d2.jpg ja b3.jpg."
+   },
+   {
+    "teko": "elokuva 3: nousee maasta seisomaan",
+    "tallenne": "111_07",
+    "alku_s": 12.9,
+    "loppu_s": 14.7,
+    "kuvaus": "Istuu polvet pystyssä, heilauttaa itsensä jaloilleen ja suoristuu, ei konttausta.",
+    "laatu": 4,
+    "huomio": "Vikkelä ja lapselle uskottava. Ennen kohtaa 12,9 vasen käsi on 10–17 cm maan sisällä, joten aloitetaan vasta siitä. Polvet leviävät 13,2–13,6: heinä peittää. Arkit b3.jpg ja d2.jpg."
+   },
+   {
+    "teko": "elokuva 3: nousee makuulta",
+    "tallenne": "113_08",
+    "alku_s": 10.3,
+    "loppu_s": 13.8,
+    "kuvaus": "Nousee selältään istumaan, oikea käsi maasta tukea ottaen kyykkyyn ja ylös.",
+    "laatu": 4,
+    "huomio": "Jatkuu suoraan saman tallenteen makuusta, joten asento ei hyppää. Käsi maassa 11,0–12,6. Ehdotettu 139_16 on punnerrus vatsalta ja 111_06 konttaa: ei kumpaakaan. Arkit b1.jpg ja b2.jpg."
+   },
+   {
+    "teko": "musiikki 3: kävelee aamulla oven ohi miehen kävelyllä",
+    "tallenne": "104_02",
+    "alku_s": 0,
+    "loppu_s": 7.3,
+    "kuvaus": "Tasainen rauhallinen kävely noin 1,1 m/s, viimeiset askeleet 4,94 ja 5,57, sitten seisoo.",
+    "laatu": 5,
+    "huomio": "Sama tallenne kuin miehen varjolla kohtauksessa 2, joten yhteys näkyy itsestään. Lopusta saa myös miehen pysähdyksen tallatun heinän tai laikun kohdalle. Arkki c2.jpg."
+   },
+   {
+    "teko": "tarina 3 ja musiikki 3: kääntyy pois ja lähtee",
+    "tallenne": "82_10",
+    "alku_s": 0.4,
+    "loppu_s": 4.6,
+    "kuvaus": "Seisoo, pää painuu, kääntyy noin 100 astetta oikealle ja lähtee hitaasti, katse maassa.",
+    "laatu": 5,
+    "huomio": "Pää kääntyy ensin ja vartalo seuraa. Erittäin hyvä lähtö suljetulta ovelta. Arkit c4.jpg ja d3.jpg."
+   },
+   {
+    "teko": "tarina 3 ja musiikki 3: seisoo pitkään ja lähtee tavallisesti",
+    "tallenne": "82_08",
+    "alku_s": 4.5,
+    "loppu_s": 11,
+    "kuvaus": "Seisoo hiljaa, ensimmäinen askel 8,9, sitten rento kävely.",
+    "laatu": 5,
+    "huomio": "Seisominen on jo käytössä kohtauksessa 2, nyt sama jatkuu lähtöön ilman liitosta. Arkit b7.jpg ja c4.jpg."
+   },
+   {
+    "teko": "tarina 2: hyppy taaksepäin portaalle",
+    "tallenne": "91_44",
+    "alku_s": 1.1,
+    "loppu_s": 2.3,
+    "kuvaus": "Pieni tasahyppy eteenpäin, ilmassa 1,47–1,94, matka 0,44 m, kädet alhaalla.",
+    "laatu": 2,
+    "huomio": "Eteenpäin hyppynä puhdas ja lapsenomainen (4). Taaksepäin vain takaperin soitettuna, eikä portaan korkeuseroa ole tallenteessa. Suositus: leikkaus, jonka jälkeen hän jo seisoo portaalla. 83_43, 13_11 ja 16_05 ovat isompia vauhtihyppyjä. Arkit a6.jpg ja c2.jpg."
+   }
+  ],
+  "mahdottomat": [
+   "Hyppy taaksepäin portaalle (tarina 2): sopivaa tallennetta ei löytynyt. 81_12 on taaksepäin hyppy korokkeelta alas kädet pystyssä. Ratkaisu: leikkaus, hän seisoo jo portaalla.",
+   "Kivi, joka keinuu jalkojen alla (tarina 2): tallenteissa maa ei liiku. Jäykkänä kallistuva poika on patsas. Ilman kosketusongelmaa toimii se, että poika siirtää painoa (77_02) ja kivi näytetään erikseen tai kaukaa.",
+   "Nojaaminen, kiipeäminen tai käsillä tuen ottaminen kalliosta: vaatii käsikosketuksen. Nousu vain rinnettä kävellen (74_14, 74_16) tai yhdelle matalalle askelmalle (83_25).",
+   "Juoksu ylämäkeen: luettelosta löytyi vain ylämäkikävelyä. Juoksu leikataan rinteen alareunaan ja nousu alkaa 74_14:stä.",
+   "Istuutuminen ja maasta nouseminen lähikuvassa: kaikissa katsotuissa käyttökelpoisissa tallenteissa käsi ottaa tukea maasta jossakin vaiheessa. Vain pienenä kaukaa, heinän peitossa tai leikkauksella.",
+   "Nukahtaminen niin, että pää painuu polville tai käsiin tai hän kaatuu kyljelleen: pää koskettaisi polvia tai käsiä, eikä tallennetta ole. Vain pään painuminen ilman tukea (22_03).",
+   "Makaaminen näkyvissä: selkä, pää ja kädet koskevat maahan ja heinän pitäisi painua. Vain heinän peitossa tai pelkkänä painaumana.",
+   "Hengästyminen, hartiat nousevat kahdesti (elokuva 3): 113_21:n arkissa hän vain seisoo ja kääntelee päätään, hartiat eivät nouse. Hengästymistä ei löytynyt luettelosta. Hengitys tulee moottorista tai kohta jätetään pois.",
+   "Kontin ottaminen selkään tai laskeminen: kosketus. Kontti on selässä jo kuvan alkaessa, kuten ohjaaja ehdottaa.",
+   "Oveen koskeminen, koputus ja oven sulkeminen kädellä: ovi sulkeutuu itse, ja poika on siitä irti.",
+   "Vihainen kävely ilman käsien huitomista valmiina vihatallenteena: 17_01 ja 17_02 huitovat. Kiukku tulee vauhdista ja askelten terävyydestä (91_17, 143_29).",
+   "Yli 20 sekuntia yhtäjaksoista istumista samassa asennossa: 82_05:ssä kädet ovat irti maasta vain 2,7 s kerrallaan. Edestakaisin soitettuna se näyttää pian patsaalta, joten tarvitaan leikkauksia.",
+   "Tekninen huomautus, ei teko: latasin noin 60 uutta tallennetta kansioon build/elokuva/liike (noin 150 Mt). Yritin poistaa niistä hylätyt, mutta turvatarkistus esti poiston, joten mitään ei poistettu. Arkit ja kaksi väliaikaista apuskriptiä (kats.py, ist.py) ovat kansiossa build/osa2/liikehaku3 (noin 11 Mt). Kaikki mitat ovat aikuisen mitoissa (nilkasta päähän noin 1,55 m); pojalla arviolta 0,75–0,8-kertaiset. Läpimenoja ei ole mitattu pojan omalla keholla, vain tikku-ukosta."
+  ]
+ }
+}

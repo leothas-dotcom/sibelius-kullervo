@@ -1,5 +1,7 @@
 # Runot 31–36 suomeksi ja englanniksi: mitä niissä tapahtuu
 
+> **Taustaa, ei ohjeita.** Tarina on tiedostossa `../KASIKIRJOITUS.md` ja kuvan tekeminen tiedostossa `../KUVA.md`. Jos tämä on niiden kanssa ristiriidassa, ne voittavat.
+
 Luettu 27.12.2026 osittain ja **29.12.2026 kokonaan, runot 31–36 suomeksi ja Kirbyn englanniksi** (luku 9). Säenumerot (31:57) on laskettu tekstistä ja täsmäävät Kirbyn numeroihin. Säkeet on kopioitu ja tarkistettu koneella.
 
 **Lähteet:** suomi [Gutenberg 7000](https://www.gutenberg.org/cache/epub/7000/pg7000.txt) (runon 34 alussa painovirhe "Kullero") · Kirby 1907 [33089](https://www.gutenberg.org/cache/epub/33089/pg33089.txt) · Crawford 1888 [5186](https://www.gutenberg.org/cache/epub/5186/pg5186.txt).
@@ -107,18 +109,11 @@ Varmuus: **V** = AK tai L selittää, **P** = päätelmä.
 | **vaaksan varrellisna** 34:187 | 20–25 cm pitkänä: vastasyntyneenä | *span of father* | V |
 | **pahoin-piännät, hyvin-piännät** 34:100, 35:372 | pahoinpitely; sama ivalla | *wrongs* | V |
 
-## 4. Virheet aiemmissa muistioissa
+## 4. Ikä, ja korjauksia tiedostoon `docs/tutkimus/sakeet.md`
 
-**`kalevala_lapsuus.md`**
-1. "Kalevalan oma vastaus (…) on kehto", "Tuuittaja on kehdon keinuttaja". Liian kirjaimellista. *Tuuittaja* = kasvattaja: runo syyttää **kasvatusta** keinuttamisen sanoin. Väinämöisen loppusanat ovat Lönnrotin omat (AK 36, c16).
-2. "Kolmen kuukauden iässä hän lupaa kostaa." Hän toivoo ("Kunpa saisin"). L pitää kohtaa Untamon pelkona.
-3. "Kapalon katketessa Untamolassa ilahdutaan", todisteena hyvästä alusta. Ilo koskee orjan hintaa (31:103–104).
-4. "Katkeruus tulee vasta, kun työ toisensa jälkeen kelpaa kenellekään." Pitäisi olla *ei kelpaa*, eikä ajatuskaan pidä: viha ja kirous tulevat jo ensimmäisessä metsätyössä ennen kuin kukaan moittii sitä (31:269–294).
-5. "Kaski, aita, puinti: hän yrittää täysillä." Kaskessa hän lopettaa 5–8 puun jälkeen. L: hän meni "arvattavasti kokonaan toiseen paikkaan" kuin käskettiin.
-6. "Muut ovat jo syöneet, koirakin." Tarkemmin: hän saa koirien tähteet.
-7. Veitsirivi siteeraa oikein, mutta ei selitä, että veitsi oli isän hankkima eikä antajaa kerrota.
+**Ikä:** runo ei kerro pojan ikää vuosina. Hän syntyy vankeudessa (31:71–86), ja Lönnrot sanoo saman. Runossa 34:185–188 hän luulee, että hänet vietiin kotoa vastasyntyneenä. Meillä hän on kahdeksan.
 
-**`sakeet.md`**
+**Korjaukset**
 1. A1 ja A2.2 "Käsketään soutaa", "Perämies käskee vetää täysillä". Ei käsky vaan vähättely: "et vetäne purtta poikki". L: "Kyllä ei tarvitse peljätä veneen hajoavan". Nuotalla vastaus on suora yllytys (35:50–52). Kysymys oli oikea, vastaukset vääriä.
 2. B2 "merta on melkein vain kaksi kauhallista". *Melkein* = melkoisesti (päätelmä).
 3. B5 ja Poikkeamat: hongat "juurineen revityt". Ei tekstissä. *Kohastansa* = karsimatta, sellaisenaan.
@@ -127,29 +122,7 @@ Varmuus: **V** = AK tai L selittää, **P** = päätelmä.
 
 Muuten siteeraukset ja tapahtumat pitävät. Veronvienti (A1, runo 35) oli jo oikein.
 
-**`EHDOTUS.md`** (runon vastaista, ei välttämättä huonoa elokuvaa)
-
-| Ehdotuksessa | Runossa | Muutos (ehdotus) |
-|---|---|---|
-| Kumpupilvi "ei ole pilvi vaan savu" | Ei pilvi **eikä savu**, vaan miehiä (31:61–63) | Pilvestä erottuu miekkoja. Savu nousee vasta talosta. Kuva kovenee |
-| Joutsenet ovat hänen sukunsa, kotka hajottaa ne, "yksi poikanen jää" | Hajotus on veljesten ero. **Kotiin jäävä poikanen on Untamo** (31:10, 31:15–18) | Kolme poikasta, joista yksi kasvaa tummaksi: tappaja on setä samasta pesueesta |
-| Hän on 5-vuotias, kotona, ja hänet viedään | Ks. alla | Alku ennen syntymää |
-| Kaivertaa isän puukolla talon, joutsenet, miehet: "muistaa kodin" | Piikillä, hirtettynä: miehiä, miekkoja, keihäitä. Kotia hän ei muista | Kuvat ovat arvausta ja uhkaa, eivät muisto. Puukko kädessä on oma lisämme |
-| Kaataa hongan "täydellä voimalla" | Iloitsee kirveestä, hioo sitä päivän, suuttuu, kiroaa kannolta | Näytä ilo, sitten äkkipikaisuus. Kirous "Elköhön vesa venykö" voi tuoda talven |
-| Riemu laitumella | Paimenen työ on hänelle häpeä (33:7–14) | Riemun runollinen paikka on kirves; laitumen riemu on Merikannon |
-| Untamoa ei mainita | Setä, joka tappoi suvun ja kasvattaa pojan | Tarvitaan yksi toistuva hahmo |
-| Sudet ja karhut: hän on "väärässä seurassa" | Hän lumoaa ne itse ja kutsuu torvella | Torvi vaskien paikalle |
-
-**Puuttuu kokonaan:** emännän nauru, valo joka ei osu häneen, ja tieto siitä, että isä ja äiti elävät.
-
-**Viisivuotias?** Runo ei anna yhtään ikää vuosina.
-- *Syntyi vankeudessa:* 31:71–86, ja Lönnrot: "hänen itse vielä syntymättä äitinsä kohdussa vankeuteen viedyksi".
-- *Vietiin kotoa:* 34:185–188 "jonka Untamon urohot / veivät kanssansa kotihin / ison vaaksan varrellisna", mutta sylivauvana. L: "K. ei näy tietävän itsensä vasta Untamolassa syntyneen". Hän siis erehtyy. Kansanrunon yksi henkiin jäänyt poika tukee viemistä, ei muistamista.
-- *Viiden vuoden ikää* ei tue mikään.
-
-**Suositus:** pilvi, miehet ja palo II osan johdantoon ennen hänen syntymäänsä. Kun kehtolaulu alkaa, poika on noin viisi ja **jo Untamon pihassa**. Laulu on kaunis, mutta talo on väärä. Katsoja tietää sen, poika ei. Se on runon "luona kalton kasvattajan" (35:9).
-
-## 5. Dramaattinen ydin: kahdeksan hetkeä
+## 5. Runon vahvimmat hetket (ei kohtausluettelo)
 
 1. **Pilvi onkin miehiä** (31:57–64). Kauniin maiseman sisällä tulee oma veli tappamaan. Todiste: "vasten veljeä omoa" (31:52).
 2. **Hirsipuun kuvat** (31:187–192). Lapsi ei huuda vaan piirtää sodan. "siinä keihä'ät sivulla".
@@ -162,11 +135,11 @@ Muuten siteeraukset ja tapahtumat pitävät. Veronvienti (A1, runo 35) oli jo oi
 
 **Lisäksi lumi kesäksi:** äiti lupaa itkeä, kunnes "lumet itken iljeniksi, / iljenet suliksi maiksi, / sulat maat vihottaviksi" (36:145–147). Runossa vuodenaika vaihtuu äidin itkusta, talvesta kesään. Vuodenajan vaihtava siveltimenveto saa tästä syyn, tosin vastakkaiseen suuntaan.
 
-**Yhtä kohtaa ei pidä kaunistella:** hoitolapsi kuolee (31:223–228). Soutaa-sana yhdistää sen veneeseen (35:14): kahdesti hänen pitää keinuttaa, ja kumpikin hajoaa hänen käsiinsä.
+**Raskain kohta:** hoitolapsi kuolee (31:223–228). Soutaa-sana yhdistää sen veneeseen (35:14): kahdesti hänen pitää keinuttaa, ja kumpikin hajoaa hänen käsiinsä.
 
 ## 6. Mitä ei löytynyt
 - Kuka antoi veitsen ja milloin, mitä äidille tapahtui Untamolassa ja miten vanhemmat pääsivät pakoon. Runo ei kerro.
-- Turusen, Jussilan ja Kaukosen kirjoja en ole avannut: ne tunnetaan tässä vain AK:n kautta. Kuva-aiheiden ikäarviot ja kaikki kohdat "Muutos (ehdotus)" ovat omia ehdotuksia.
+- Turusen, Jussilan ja Kaukosen kirjoja en ole avannut: ne tunnetaan tässä vain AK:n kautta.
 
 ## 8. Lapsuus luettuna uudestaan: kuka näki hänet (27.12.2026 iltapäivä)
 
@@ -242,18 +215,7 @@ Luin runot 31 ja 33–36 kokonaan molemmilla kielillä ja runosta 32 alun ja lop
 
 **Päätelmäni elokuvaan:** 1900-luvun alku kysyi, *ketä vastaan* hän nousee. Meidän aikamme kysyy, *kuka näki hänet*. Runossa näkijöitä on: orja, lintu, varis, emäntä. Kukaan ei auta. Tämä vastaa Nikon kysymykseen onnellisesta maasta ilman yhtään selittävää kuvaa.
 
-### 4. Virheet omissa muistiinpanoissa
-
-1. `sakeet.md` A1: "Kotona kukaan ei tunne häntä. Äiti tuntee." Hän esittäytyy ensin itse (34:183–188). Sama epätarkkuus on `runot_suomi_englanti.md`:n taulukossa.
-2. `runot_suomi_englanti.md`: "Kirby on luotettava yleiskuvaan". Kirby tekee pojasta kolmesti *wicked* juuri itkun ja koston kohdalla. Tämä puuttuu, samoin *entistäni armahampi* ja *likistämähän*.
-3. Sama tiedosto, 31:202 "kuin oman poikansa": liian lempeä yksinään. Heti perään tulevat "orjan töitä" ja lyönti.
-4. Verojen vienti mainitaan, mutta ei sitä, että se onnistui. SKS: "Ainoastaan verojen vieminen onnistuu" ([runo 35](https://editiot.finlit.fi/exist/apps/kalevala/runot/runo_35.xml)).
-5. `sakeet.md` A1: "lupaa kostaa". Hän toivoo. Virhe on korjattu vain toisessa tiedostossa.
-6. `taide_ja_tulkinnat.md`: kiintymykseen perustuvaa tutkimusta "en löytänyt". Sitä on: Siltala, Kaunisvaara ja Dawson.
-7. Sama tiedosto, "Näyttämö ja elokuva ohittavat lapsuuden": Leino 1911 ei ohita. Erkko 1895 ja Leino puuttuvat kokonaan.
-8. `hahmot.md`: lopussa "lasta ei ole vielä kasvatettu kaltoin". Sellaista aikaa runossa ei ole, koska hän syntyy vankeuteen (tiedosto on jo merkitty osin vanhentuneeksi).
-
-### 5. Mitä en voinut varmistaa
+### 4. Mitä en voinut varmistaa
 
 - Siltalan, Kupiaisen, Cygnaeuksen ja van der Hoevenin kirjat: vain toisten kautta.
 - Lönnrotin kirjoitus 1848: vain SKS:n siteeraamana.
@@ -264,7 +226,7 @@ Luin runot 31 ja 33–36 kokonaan molemmilla kielillä ja runosta 32 alun ja lop
 - Suomen lasten nykytilanne ja onnellisuustilastot eivät kuuluneet tähän tehtävään, eikä niistä ole tässä mitään tarkistettua.
 
 ## 9. Koko Kullervo-jakso luettuna osien 3–5 kannalta (29.12.2026)
-Kysymys oli: mitkä lapsuuden asiat (runot 31–33) selittävät sen, mitä tapahtuu runoissa 34–36. Taulukko kuvista on `EHDOTUS.md`:n luvussa 4h.
+Kysymys oli: mitkä lapsuuden asiat (runot 31–33) selittävät sen, mitä tapahtuu runoissa 34–36. Taulukko kuvista on `../KASIKIRJOITUS.md`:n lopussa.
 
 **Uutta verrattuna aiempiin lukuihin**
 - **Runo 32 on lapsuuden kylmin kohta.** Noin 510 säettä emäntä pyytää suojelusta lehmille: "saata karjani kotihin, / etehen hyvän emännän" (32:269–270), "Kotihinne tullaksenne / vaimot valkean tekevät" (32:283–284, Kirby: *And the women fire will kindle*). Paimenesta hän sanoo vain, että jos tämä on kurja, pajusta saa paremman (32:63–66). Poika saa kiven.
@@ -284,3 +246,24 @@ Kysymys oli: mitkä lapsuuden asiat (runot 31–33) selittävät sen, mitä tapa
 | **kaltoin** 35:7 | tylysti, väärin | AK |
 | **sihertää** 36:282 | itkeä hiljaa | AK |
 | "**orja poikana omana**" 31:202 | kuin oman poikansa; Kirbyltä puuttuu | luettu rinnakkain |
+
+## 10. Kehtolaulut Kantelettaressa (toinen kirja; Gutenberg 7078, https://www.gutenberg.org/cache/epub/7078/pg7078.txt)
+- **II:178 "Tuuti lasta tuonelahan"**, kehtolaulu, joka tuudittaa kuolemaan: "Tuuti, tuuti tummaistani, / Tummaisessa tuutusessa, / Tummaisella tuutijalla, / Tummaisen tuvan sisässä! / Tuuti lasta tuonelahan, / Lasta lautojen sylihin, / Alla nurmen nukkumahan, / Maan alla makoamahan". Lopussa Tuonen tuutu on parempi ja Manalan majat avarat.
+- **II:180 "Vara muunne valmennunna"**: äiti tuudittaa ja toivoo pojasta turvaa, mutta laulu varoittaa: "Saatu on surman suupalaksi, / Kovan onnen otteloksi, / Orjaksi osalliselle, / Rahakkaalle raatajaksi; / Vai on sattunut sotahan". Orja ja sotaan lähtijä samassa laulussa muistuttaa Kullervoa (oma tulkinta).
+- Merkitys II osalle: Sibelius kutsui osaa kehtolauluksi (vaggsång, `musiikki_ja_aikalaiset.md` luku 3). Suomalainen kehtolaulu voi olla synkkä. Tämä on tausta, ei kuvaohje.
+
+## 11. Säkeitä sanatarkasti
+**Kertojan tuomio sanatarkasti** (Gutenberg 7000):
+- 35:5-10: "ei saanut älyämähän, / miehen mieltä ottamahan, / kun oli kaltoin kasvateltu, / tuhmin lasna tuuiteltu / luona kalton kasvattajan, / tuon on tuhman tuuittajan."
+- 36:351-358 (Väinämöinen): "Elkötte, etinen kansa, / lasta kaltoin kasvatelko / luona tuhman tuuittajan, / vierahan väsyttelijän! / Lapsi kaltoin kasvattama, / poika tuhmin tuuittama / ei tule älyämähän, / miehen mieltä ottamahan".
+Tuuittaja = kasvattaja, kuvana keinuttaminen. Syy on kasvatuksessa, ei kehdossa.
+
+**Lisää säkeitä** (Gutenberg 7000):
+- Kapalo ja kehto, kolmas päivä: "katkaisi kapalovyönsä" (31:93), "särki liekun lehmuksisen" (31:95).
+- Vesi: "istui aaltojen selässä / vapa vaskinen käessä, / siima silkkinen perässä" (31:132-134): hän onkii.
+- Tuli: "poik' oli porossa polvin, / kypenissä kyynäsvarsin, / hiilikoukkunen käessä" (31:164-166): hän kohentaa hiiliä.
+- Kehto poltetaan: "kätkyen tulella poltti" (31:228).
+- Hinta: "kaksi kattilarania, / kolme koukun puoliskoa, / viisi viikatekulua, / kuusi kuokan kuolioa / miehestä mitättömästä" (31:369-373).
+- Kivi leivässä: "kauran alle, vehnän päälle, / keskelle kiven kutovi" (32:23-24).
+- Kosto: "ajoi kontiot kotihin, / susikarjan kartanolle" (33:145-146); "Kun on kuollet, kuolkosipa" (33:257).
+- Yksin: "mull' on korvessa kotini" (34:51).

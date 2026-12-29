@@ -1,6 +1,6 @@
 # Nikon palaute: jokainen asia, sen tila ja miten se tehdään oikein heti
 
-Tämä on ainoa lista. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
+Tämä on I osan ainoa lista. II osan huomiot kirjoitetaan tiedostoon `osa2/KUVA.md`, luku 7; kuusi kysymystä alla koskevat molempia osia. Lähde on Nikon sanat sanatarkasti (`docs/tuotanto.md`, viisi katselua). Kun Niko huomauttaa jostain, se lisätään tähän samalla hetkellä. Asia on **hyväksytty** vasta, kun Niko on nähnyt sen eikä huomauta siitä.
 
 Katselut: **10** = 28.12. klo 16.4x (versio 5, 4K, koko: "Melkein ollaan valmiita") · **9** = 28.12. klo 14.1x (tukka) · **8** = 28.12. klo 0.1x (4K-näytekuvat: "polkupyörä näyttää leijuvaa ilmassa") · **7** = 27.12. klo 18.2x (versio 4, koko: "Nyt ollaan jo tosi lähellä") · **6** = 27.12. klo 14.4x (versio 3, koko) · **1** = 24.12. klo 2.55 (0:00–3:30) · **2** = 24.12. klo 9–10 (koko) · **3** = 24.12. klo 17.20 · **4** = 25.12. ilta (lopullinen 1) · **5** = 27.12. yö (karkea 2)
 

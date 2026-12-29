@@ -1,6 +1,6 @@
 r"""Juonen hetket musiikista: jokaisella käsiksen hetkellä on nimi ja tapahtuma, josta sen aika tulee.
 cuet.json: nimi, kohtaus, kasis (aika niin kuin se lukee käsiksessä), tapahtuma (tunnus tapahtumat.json:ssa), kohta ("alku", "loppu" tai sekunteja alusta), teko.
-Koodissa: from cuet import cue; cue("puukko_ilmassa") -> sekunti. Aikoja ei kirjoiteta koodiin: kun levytys vaihtuu, tapahtumat.json mitataan uudestaan ja kaikki seuraa.
+Koodissa: from cuet import cue; cue("puukko_jarven_pohjaan") -> sekunti. Aikoja ei kirjoiteta koodiin: kun levytys vaihtuu, tapahtumat.json mitataan uudestaan ja kaikki seuraa.
 Tarkistus: .venv\Scripts\python.exe osa2\musiikki\cuet.py   (käsis <-> cuet <-> tapahtumat <-> ääni <-> otokset)"""
 import bisect
 import json
@@ -25,7 +25,7 @@ def aika_cuelle(c):
 
 
 def cue(nimi, siirto=0.0, n=None):
-    """Hetki musiikista sekunteina: cue("puukko_ilmassa") = juonen hetki, cue("2.21a") = tapahtuma tunnuksella, n = monesko lyönti sen sisällä (1, 2, ...), siirto = liikkeen oma kesto siitä eteenpäin (s)."""
+    """Hetki musiikista sekunteina: cue("puukko_jarven_pohjaan") = juonen hetki, cue("2.21a") = tapahtuma tunnuksella, n = monesko lyönti sen sisällä (1, 2, ...), siirto = liikkeen oma kesto siitä eteenpäin (s)."""
     c = _n.get(nimi); x = E[c["tapahtuma"] if c else nimi]; t = float(x["lyonnit"][n - 1]) if n else aika_cuelle(c) if c else hetki(x); return round(t + siirto, 3)
 
 
@@ -74,7 +74,7 @@ def tarkista():
         if q not in {(k, a) for k, a, _ in K}: V.append(f"cue {on[q][0]['nimi']}: hetkeä {q[1]} ei ole käsiksen kohtauksessa {q[0]}")
     if len(_n) != len(CUET): V.append("kahdella cuella on sama nimi")
     for p in sorted(OSA2.rglob("*.py")):                                                    # nimi, jota ei enää ole: käsis muuttui, mutta koodi jäi vanhaan
-        if {"kohtaus3", "hylatyt"} & set(p.parts): continue
+        if "vanhat" in p.parts: continue
         V += [f"{p.name}: tuntematon cue {n}" for n in sorted({m for l in p.read_text(encoding="utf8").split("\n") if '"""' not in l and "Koodissa:" not in l for m in re.findall(r'\bcue\("([^"]+)"', l)}) if n not in _n and n not in E and n != "nimi" and "{" not in n]
     print(f"käsiksessä {len(K)} hetkeä, cueita {len(CUET)}, tapahtumia {len(E)}"); [print(" -", v) for v in V]; print("KAIKKI OSUU" if not V else f"{len(V)} korjattavaa"); return not V
 
@@ -110,7 +110,7 @@ def leikkaukset(raja=.08):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1:] == ["teot"]: print("tekoja", paivita_teot()); sys.exit()
-    import kovakoodi
+    import kovakoodi; sys.path.insert(0, str(OSA2)); import hakemisto
     ok = tarkista(); n, pe, V = leikkaukset(); O = otoslista(); auk = [(a["kohtaus"], a["t1"], b["t0"]) for a, b in zip(O, O[1:]) if abs(a["t1"] - b["t0"]) > .001]; KO = kovakoodi.etsi()
     print(f"leikkauksia {n}, irti musiikista {len(V)} (sattumalta osuisi {100 * pe:.0f} %)" + "".join(f"\n - {a} {aika(t)} ({t:.2f} s), lähin tapahtuma {e:+.2f} s" for a, t, e in V)); print(f"otoslistan aukkoja {len(auk)}", auk[:5] or "")
-    [print(f" - {f.name}:{x.lineno} | {r}") for f, x, _, r in KO[:20]]; print(f"kovakoodattuja aikoja {len(KO)}"); sys.exit(0 if ok and not KO and not auk else 1)
+    [print(f" - {f.name}:{x.lineno} | {r}") for f, x, _, r in KO[:20]]; print(f"kovakoodattuja aikoja {len(KO)}"); hakemisto.tarkista(); sys.exit(0 if ok and not KO and not auk else 1)

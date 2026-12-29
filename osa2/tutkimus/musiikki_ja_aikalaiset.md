@@ -1,6 +1,10 @@
 # Kullervo op. 7, II osa "Kullervon nuoruus": musiikki, Sibelius ja aikalaiset
 
-Koottu 25.12.2026. [n] = lähde lopussa. **(toissijainen)** = joku muu siteeraa alkulähdettä. **(epävarma)** = yksi heikko lähde. Muu on luettu itse lähteestä. Kalevalan säkeet: `kalevala_lapsuus.md`. Partituuria ei ole luettu ensimmäistä käsikirjoitussivua ja kahta nuottiesimerkkiä lukuun ottamatta, joten taulukon rungon pitää vahvistaa korva tai nuotti.
+> **Taustaa, ei ohjeita.** Tarina on tiedostossa `../KASIKIRJOITUS.md` ja kuvan tekeminen tiedostossa `../KUVA.md`. Jos tämä on niiden kanssa ristiriidassa, ne voittavat.
+
+> **Luvun 1 ajat eivät päde tähän levytykseen:** oikeat hetket ovat tiedostossa `../musiikki/kuunteluopas.md`. Partituuria ei käytetä.
+
+Koottu 25.12.2026. [n] = lähde lopussa. **(toissijainen)** = joku muu siteeraa alkulähdettä. **(epävarma)** = yksi heikko lähde. Muu on luettu itse lähteestä. Kalevalan säkeet: `runot_suomi_englanti.md`. Partituuria ei ole luettu ensimmäistä käsikirjoitussivua ja kahta nuottiesimerkkiä lukuun ottamatta, joten taulukon rungon pitää vahvistaa korva tai nuotti.
 
 ## 1. Osan kulku
 
@@ -107,7 +111,7 @@ Suomeksi: Säveltäjä esittää kehtolaulun, jonka vakavuus ja kaiho ovat hätk
 
 **Yhteenveto.** Kukaan ei jaa osaa kohtauksiin runon mukaan, ja Bis kielsi sen jo 1892. Leirejä on kaksi: *idylli, joka tarvitaan vastapainoksi* (Merikanto, Murtomäki, Grimley) ja *synkkyys, joka on kehdossa alusta asti* (Bis, Tawaststjerna, Barnett). Kumpikin on musiikissa: B on toinen, A toinen.
 
-**Vastaus "miksi"-kysymykseen (oma tulkinta näiden pohjalta):** kosto ei saa omaa teemaansa. Sama kehtolaulu, jota hänelle lauletaan, palaa kahdesti, ja sen toistuva syke muuttuu lyönniksi. Hän ei opi vihaa mistään muualta kuin kehdosta. Luonto lohduttaa kahdesti, mutta ei muuta laulua. Loppu ei ratkaise mitään: vaski ja hiljaiset jouset vain vuorottelevat. Kalevala sanoo saman sanoin ("luona tuhman tuuittajan", ks. `kalevala_lapsuus.md`), mutta yhtään tutkijaa, joka yhdistäisi nämä säkeet II osaan, ei löytynyt.
+**Vastaus "miksi"-kysymykseen (oma tulkinta näiden pohjalta):** kosto ei saa omaa teemaansa. Sama kehtolaulu, jota hänelle lauletaan, palaa kahdesti, ja sen toistuva syke muuttuu lyönniksi. Hän ei opi vihaa mistään muualta kuin kehdosta. Luonto lohduttaa kahdesti, mutta ei muuta laulua. Loppu ei ratkaise mitään: vaski ja hiljaiset jouset vain vuorottelevat. Kalevala sanoo saman sanoin ("luona tuhman tuuittajan", ks. `runot_suomi_englanti.md`), mutta yhtään tutkijaa, joka yhdistäisi nämä säkeet II osaan, ei löytynyt.
 
 ## 6. Aukot
 

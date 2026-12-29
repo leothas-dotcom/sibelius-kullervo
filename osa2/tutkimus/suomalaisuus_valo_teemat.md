@@ -1,5 +1,7 @@
 # Suomalaisuus, pohjoinen valo ja maalausten teemat
 
+> **Taustaa, ei ohjeita.** Tarina on tiedostossa `../KASIKIRJOITUS.md` ja kuvan tekeminen tiedostossa `../KUVA.md`. Jos tämä on niiden kanssa ristiriidassa, ne voittavat.
+
 Koottu 27.12.2026. [n] = lähde lopussa, itse luettu. **(toissijainen)** = joku muu siteeraa. **(epävarma)** = vain hakuote tai heikko lähde. **[päätelmä]** = oma johtopäätös. Suomennokset omia. Ei toista tiedostoja `musiikki_ja_aikalaiset.md`, `taide_ja_tulkinnat.md` ja `runot_suomi_englanti.md`.
 
 ## Tiivistys
@@ -51,12 +53,8 @@ Ainoa löytämäni osuva lausunto on lähes päinvastainen kuin muisto (Seura 15
 | **Puhumattomuus** | Olbertz-Siitonen ja Siitonen 2015: käsitys hiljaisesta suomalaisesta on **akateeminen myytti**, jolta puuttuu näyttö [20] | tutkimus |
 | **Epäonnistumisen pelko** | PISA 2018: suomalaisnuoret pelkäsivät epäonnistumista *vähemmän* kuin OECD-maissa keskimäärin [21, epävarma, vain hakuote] | mittaus, vain koululaiset |
 
-### Ydin elokuvalle [päätelmä]
-1. **Hän ei ole syntynyt pahaksi.** Lönnrot 1848 ja Sallinen 2014 sanovat saman. Siksi osan alussa näkyy ehjä lapsi.
-2. **Työ on hänen tapansa kysyä: kelpaanko?** Käyttäjän "kova työ ja epäonnistumisen pelko" on runossa kysymyksenä "Veänkö väen mukahan" (35). Kuvassa: joka työn jälkeen hän katsoo, näkikö kukaan. Kukaan ei nähnyt.
-3. **Häpeä tulee ennen vihaa.** Järjestys on yritys, nauru, itku, nyrkki. Äkkipikaisuus ei ala tyhjästä.
-4. **Puhumattomuus on meidän aikamme lisä.** Runossa hän puhuu auringolle, veitselle ja äidille. II osassa on pelkkä orkesteri, joten hänen puheensa on soittimissa: englannintorven runoaihe on ainoa kohta, jossa hän sanoo jotain.
-5. **Sisu kääntyy häntä vastaan.** Hän ei osaa lopettaa. Kaskessa honka on jo kaatumassa, mutta isku jatkuu.
+### Mitä tästä jää [päätelmä]
+Hän ei ole syntynyt pahaksi (Lönnrot 1848, Sallinen 2014). Häpeä tulee ennen vihaa: yritys, nauru, itku, nyrkki. Puhumattomuus on meidän aikamme lisä: runossa hän puhuu paljon.
 
 **Varoitus:** "suomalaisen miehen viha" on elokuvien ja kolumnien vakiokuva, ja sitä on jo arvosteltu [18]. Vahvempi on lapsi, joka yrittää.
 
@@ -119,7 +117,7 @@ Pituus ja leveys promilleina kuvan leveydestä. Yhtenäisyys 0–1: 1 = kaikki v
 | Keskipäivä 21.6. | 53° | 50° | 0,8 kertaa |
 | Keskiyö 21.6. | −6° | −3,5° | ei varjoa, taivas valaisee |
 
-Kun aurinko on 5 asteessa, 1,8 metrin mies heittää 20 metrin varjon. Se on heinikkoon lankeava varjo ilman temppua.
+Kun aurinko on 5 asteessa, 1,8 metrin mies heittää 20 metrin varjon. 
 
 ### Mitattu lumi
 Digikuvista (artvee), Lab-värit. L = vaaleus 0–100. Valo = lumialueen kirkkain 15 %, varjo = tummin 15 %; alle L50:n pikselit (puut, kivet) on jätetty pois. Luvut ovat suuntaa antavia, ero valon ja varjon välillä luotettavin.
@@ -147,44 +145,32 @@ Digikuvista (artvee), Lab-värit. L = vaaleus 0–100. Valo = lumialueen kirkkai
 4. **Yksi lämmin asia kylmässä kuvassa:** kuu, liekki, hame, ikkuna. Ei kahta.
 5. **Kaksoisvalo** hämärään: lämmin valo ihmiseen katsojan takaa, viileä taivas edessä.
 
-| Jakso (EHDOTUS) | Aurinko | Valo ja varjo |
-|---|---|---|
-| Johdanto, aamuyö | −4…0° | Ei varjoja. Taivas on ainoa lamppu, vesi `#4b455c`, taivaanraja ruusu |
-| A Kesä | 8–12°, takana | Vastavalo, reunat `#d1c5b0`. Savun kohdalla aurinko laskee 5 asteeseen ja varjot venyvät |
-| B Laidun | 40–50° tai ohut pilvi | Tasainen valo, ei varjoja, `#9e8856`. Ainoa huoleton valo |
-| A¹ Kaski | näkymätön savun takana | Savu on lamppu: valo tulee pojan pään takaa, liekki ainoa lämmin |
-| B¹ Syyslaidun | 15°, sivulta | Pitkä selkeä valo. Itku tapahtuu auringossa, ei sateessa |
-| A² Talvi | 3–6° | Varjot 9–16-kertaiset, `#e5ddd0` / `#939baf` |
-| Viimeiset 2 min | laskenut | Sininen hetki, ero alle 10. Lämmin väri vain joutsenessa tai ihossa |
-
-**Lumi, joka soittaa.** A²:ssa vaskisoinnut ja hiljaiset jouset vuorottelevat. Halosella on lumi kummallekin: vaskilla aurinko tulee esiin ja puiden siniset varjot iskeytyvät hangelle, jousilla pilvi vie varjot ja jää vain harmaa hiljaisuus. Musiikki kytkee auringon.
-
 ## 4. Mitä tarinaa 74 maalausta kertovat
 Kaikki katsottu itse. Nimet ovat artveen. **Kolme korjausta oletuksiin:**
 - ***First Lesson* ei ole veistoa eikä puukkoa.** Mies paikkaa verkkoa ja opettaa letitettyä lasta lukemaan.
 - ***The Fratricide* ei näytä veljiä.** Se on Kantelettaren balladi: äiti pitelee poikansa veristä kättä ja kysyy "Mist' on miekkasi vereen tullut" [28].
 - **Lost-kuvan eksynyt on tyttö.** Hän sopii myös kadonneeksi sisareksi.
 
-| # | Teema | Teos | Hetki ja valo | Elokuvaan |
-|---|---|---|---|---|
-| 1 | **Suvun surma, palanut koti** | Edelfelt, *Study for Burned Village* 1878–79. Aihe nuijasota 1596 [29] | Perhe piilossa kiven takana, vauva sylissä, vanhus nojaa aseeseen. Yksi makaa hangella ja **tähyää joukkoa keihäineen**. Pilvi, likainen lumi `#bbb3a1`, yksi punainen hame | Sama hetki kuin runossa 31: "ne oli Untamon urohot". Taistelua ei näytetä, vaan se, joka katsoo. Punainen vain kerran |
-| 2 | **Orjatyö** | Järnefelt, *Under the Yoke* 1893 | Nokinen lapsi katsoo suoraan meihin. Nimi on Kalevalan säkeestä, ja kuvaan on nähty myös kodin palo ja poltettu kylä [30, toissijainen] | A¹:n avainkuva. **Kaski ja kotipalo samalla sommitelmalla.** Katse kameraan kerran koko osassa |
-| 3 | **Eksynyt** | Gallen-Kallela, *Lost* 1886 | Istuu mustan kannon vieressä, epäluuloinen katse sivulle, tyhjä koura. Syysmetsä L9, paita ainoa valo | Hetki heti kodin jälkeen. Ei itke, vaan ei luota |
-| 4 | **Isä** | Gallen-Kallela, *First Lesson* 1887–89 | Isän käsi kirjalla. Kuvasta 70 % on lähes mustaa, ikkunassa kylmä valo | Kuviteltu muisto kaiverruksessa: hän ei ole nähnyt isäänsä, joten huone jää pimeäksi ja vain kädet näkyvät. **Verkko** on riidan alku (31) |
-| 5 | **Veisto ja puukko** | Soldan-Brofeldt, *Antti Carving a Bark Boat* 1907; Halonen, *Boy on the Shore* | Pää alhaalla, kädet työssä, rannan vastavalo | Isän puukko käytössä ennen kuin se katkeaa. Kädet lähikuvassa englannintorvella |
-| 6 | **Yksin paimenessa** | Gallen-Kallela, *Boy with a Crow* 1884 | Paikatut housut, paljaat jalat, ei horisonttia, ei varjoja | Pieni poika, suuri maa. Sama rajaus palaa itkussa, ja varis on tullut lähemmäs |
-| 7 | **Eläin on ainoa lämmin** | Gallen-Kallela, *Cow and Boy* 1885 | Lehmä täyttää kuvan, poika haaleana takana | Lehmät ovat hänelle perhe. Siksi niiden vaihtaminen susiin on menetys |
-| 8 | **Itku** | Gallen-Kallela, *The Swan of Tuonela* 1904–05 | Alaston selkä kaarella, kasvot käsissä, musta vesi | Itku ilman kasvoja: selkä riittää. Ratkaisee vaikeimman animoitavan |
-| 9 | **Viha** | Gallen-Kallela, *Kullervo Cursing* 1899 | Nyrkki, kirkas päivä, sininen järvi | Vasta itkun jälkeen ja vain hetki |
-| 10 | **Susilauma** | Gallen-Kallela, *Kullervo Herding His Wild Flocks* 1917 | Ruskeaa, luunvalkoisia keloja | Kelojen muodot alkavat näyttää eläimiltä ennen kuin eläimiä on |
-| 11 | **Veljesviha, veri** | Gallen-Kallela, *The Fratricide* 1897 | Punainen tausta, äidin ja pojan kädet | Käsi, jota kukaan ei pitele. Untamon ja Kalervon tarina hänen omissa käsissään |
-| 12 | **Kuoleman saatto** | Edelfelt, *Conveying the Child's Coffin* 1879 | Vene, arkku, lapsi kukka kädessä, **kirkas aurinko** | Suru ei tarvitse harmaata säätä. Vene lipuu kaukaa ohi, ja hän näkee, miten muita surraan |
-| 13 | **Äiti** | Gallen-Kallela, *Lemminkäinen's Mother* 1897 | Musta virta, joutsen, kultasäteet | Emojoutsen katsoo ylös samalla kaulan kulmalla |
-| 14 | **Sisar** | Schjerfbeck, *A Boy Feeding His Little Sister* 1881 | Jaettu lusikka, tumma nurkka | Hellyys, jota hän ei saanut. Voi näkyä kaiverruksena, ei kohtauksena |
-| 15 | **Koti toisella puolella aitaa** | Järnefelt, *Summer Night Moon* 1889 | Polku, veräjä, tummat ikkunat, kuu | "Kotihinsa muut menevät." Suora silta I osan ovelle |
-| 16 | **Luonnon lohtu** | Järnefelt, *Landscape from Koli* 1928; Gallen-Kallela, *Sunset over Lake Ruovesi* | Vanha honka, lämmin runko, avoin sininen | Honka on isän paikalla: ainoa, johon voi nojata |
-| 17 | **Joutsenet** | Liljefors, *Swans in Reeds* 1907, *Evening Landscape* 1902 | Valkoinen mustansinisessä, ruusutaivas | Parvi iltavalossa ennen hajoamista |
-| 18 | **Talven yksinäisyys** | Halonen, *Snow-Covered Pine Saplings* 1899, *Sunlit Winter Landscape* 1911 | Puu painuu lumen alla; pitkät varjot ilman niiden heittäjää | Kesän honka on nyt taimi, joka painuu kuin kumartuva lapsi. Loppukuvassa hangella on yksi varjo |
+| # | Teema | Teos | Hetki ja valo |
+|---|---|---|---|
+| 1 | **Suvun surma, palanut koti** | Edelfelt, *Study for Burned Village* 1878–79. Aihe nuijasota 1596 [29] | Perhe piilossa kiven takana, vauva sylissä, vanhus nojaa aseeseen. Yksi makaa hangella ja **tähyää joukkoa keihäineen**. Pilvi, likainen lumi `#bbb3a1`, yksi punainen hame |
+| 2 | **Orjatyö** | Järnefelt, *Under the Yoke* 1893 | Nokinen lapsi katsoo suoraan meihin. Nimi on Kalevalan säkeestä, ja kuvaan on nähty myös kodin palo ja poltettu kylä [30, toissijainen] |
+| 3 | **Eksynyt** | Gallen-Kallela, *Lost* 1886 | Istuu mustan kannon vieressä, epäluuloinen katse sivulle, tyhjä koura. Syysmetsä L9, paita ainoa valo |
+| 4 | **Isä** | Gallen-Kallela, *First Lesson* 1887–89 | Isän käsi kirjalla. Kuvasta 70 % on lähes mustaa, ikkunassa kylmä valo |
+| 5 | **Veisto ja puukko** | Soldan-Brofeldt, *Antti Carving a Bark Boat* 1907; Halonen, *Boy on the Shore* | Pää alhaalla, kädet työssä, rannan vastavalo |
+| 6 | **Yksin paimenessa** | Gallen-Kallela, *Boy with a Crow* 1884 | Paikatut housut, paljaat jalat, ei horisonttia, ei varjoja |
+| 7 | **Eläin on ainoa lämmin** | Gallen-Kallela, *Cow and Boy* 1885 | Lehmä täyttää kuvan, poika haaleana takana |
+| 8 | **Itku** | Gallen-Kallela, *The Swan of Tuonela* 1904–05 | Alaston selkä kaarella, kasvot käsissä, musta vesi |
+| 9 | **Viha** | Gallen-Kallela, *Kullervo Cursing* 1899 | Nyrkki, kirkas päivä, sininen järvi |
+| 10 | **Susilauma** | Gallen-Kallela, *Kullervo Herding His Wild Flocks* 1917 | Ruskeaa, luunvalkoisia keloja |
+| 11 | **Veljesviha, veri** | Gallen-Kallela, *The Fratricide* 1897 | Punainen tausta, äidin ja pojan kädet |
+| 12 | **Kuoleman saatto** | Edelfelt, *Conveying the Child's Coffin* 1879 | Vene, arkku, lapsi kukka kädessä, **kirkas aurinko** |
+| 13 | **Äiti** | Gallen-Kallela, *Lemminkäinen's Mother* 1897 | Musta virta, joutsen, kultasäteet |
+| 14 | **Sisar** | Schjerfbeck, *A Boy Feeding His Little Sister* 1881 | Jaettu lusikka, tumma nurkka |
+| 15 | **Koti toisella puolella aitaa** | Järnefelt, *Summer Night Moon* 1889 | Polku, veräjä, tummat ikkunat, kuu |
+| 16 | **Luonnon lohtu** | Järnefelt, *Landscape from Koli* 1928; Gallen-Kallela, *Sunset over Lake Ruovesi* | Vanha honka, lämmin runko, avoin sininen |
+| 17 | **Joutsenet** | Liljefors, *Swans in Reeds* 1907, *Evening Landscape* 1902 | Valkoinen mustansinisessä, ruusutaivas |
+| 18 | **Talven yksinäisyys** | Halonen, *Snow-Covered Pine Saplings* 1899, *Sunlit Winter Landscape* 1911 | Puu painuu lumen alla; pitkät varjot ilman niiden heittäjää |
 
 **Huomio:** muut ihmiset vain kaukana, varjoina tai kaiverruksina, koska Kullervo on ainoa hahmo (`docs/NIKO.md`).
 
@@ -198,8 +184,6 @@ Kaikki katsottu itse. Nimet ovat artveen. **Kolme korjausta oletuksiin:**
 - **Naurua hänelle.** Häpeän hetkeä ei ole näissä kuvissa.
 - **Joutsenta lumessa** ja silkkiuikkua ulapalla: Liljeforsin uikku ui rantaheinikossa.
 - **Yöllistä paloa.** Tuli on kaskea tai nuotiota.
-
-Kaksi ensimmäistä ovat elokuvan omia kuvia: niissä ei jäljennetä ketään [päätelmä].
 
 ## 5. Aukot
 - Varnedoen luettelo, Jokisen kirja (Trepo), Ojanperä 2016, Oksasen koko artikkeli ja von Bonsdorffin väitöskirja Halosen väreistä torjuivat koneen. Selaimella ne luultavasti aukeavat.
@@ -240,7 +224,6 @@ Kaksi ensimmäistä ovat elokuvan omia kuvia: niissä ei jäljennetä ketään [
 
 ## Kullervon lapsuus tämän päivän silmin (27.12.2026)
 
-**TEHTÄVÄ B: Kullervon lapsuus tämän päivän silmin**
 
 Merkinnät: **[S]** = luin sivulta tai raportista (verkkosivut haun koneellisena tiivistelmänä). **[H]** = vain hakutuloksen tiivistelmä. **[Y]** = yleistietoni, tarkistamatta.
 
@@ -303,20 +286,6 @@ Merkinnät: **[S]** = luin sivulta tai raportista (verkkosivut haun koneellisena
 
 **Aikakaudesta:** nämä köyhyyden ja lapsuuden kuvat ovat pääosin vuosilta 1879–1903, eivät 1905–1917. Mikkolan mukaan lapsi kuvattiin ennen vuosisadan vaihdetta enimmäkseen ihannoiden, ja realismi toi rinnalle toisenlaisen lapsen. Taiteilijat puhuivat omasta ajastaan asettamalla lapsen katseen tai asennon keskelle kaunista maisemaa.
 
-### Kahdeksan havaintoa, jotka voisivat näkyä kuvana ilman sanoja
-Ne ovat tulkintojani lähteistä, eivät ohjeita. Kaksi tai kolme riittää.
-
-1. **Muut tekevät omaansa, hän vieraille.** Talon lapset lähtevät kesään, hän jää työhön. Kukaan ei ole ilkeä, he vain menevät. (STM 2016:22)
-2. **Valmis työ, eikä kukaan katso.** Hän astuu sivuun, jotta työ näkyisi, ja odottaa. Pitkä varjo kulkee pysähtymättä ohi. (Laurén & Malinen: isä joka harvoin kehui)
-3. **Hinta.** Vaihdossa hän seisoo samassa rivissä kuluneiden työkalujen kanssa ja samassa valossa. (huutolaisuus; runo 31)
-4. **Katse, joka ei ylety lapseen.** Aikuinen katsoo taloa ja karjaa, ei poikaa. Poika avaa suunsa ja sulkee sen. (STM: valvonta ja uskomatta jättäminen)
-5. **Peritty ele.** Poika seisoo tai laskee työkalun kädestään samalla tavalla kuin pitkä varjo aiemmin. Hän ei itse huomaa sitä, katsoja huomaa. Tutkimus sanoo "joskus", joten kerran riittää. (NIH 2017; Laurén & Malinen)
-6. **Hän on oppinut olemaan itkemättä.** Kun jokin menee rikki, kasvot eivät muutu. Kädet pysähtyvät, ja sitten hän jatkaa työtä. Raivo tulee myöhemmin väärässä paikassa. (Näre)
-7. **Kaunis maa, yksi lapsi varjossa.** Koko maisema on kesän valossa ja vain hänen paikkansa jää pilven alle. Tämä on onnellisin maa -ristiriita sanomatta sitä. (UNICEF 2025; Järnefeltin *Kaski*)
-8. **Sama paikka, eri ikä.** Hän palaa samaan paikkaan samassa asennossa vuodesta toiseen. Puu kasvaa, hän kasvaa, vastausta ei tule. (*Father and Daughter*; 5 200 lasta puolet elämästään poissa kotoa)
-
-**Vahvin kokonaisuus: 2 + 5 + 7.** Hän yrittää kelvata työllä, ele on peritty, ja kaikki tapahtuu kauniissa maisemassa. Havainnot 3 ja 4 ovat lähimpänä kirjaimellista, joten niitä kannattaa käyttää varoen.
-
 ### Mitä en voinut tarkistaa
 - Koko maan ahdistuneisuusluvut 2025 ja THL:n oma lastensuojelutilasto. Sivut eivät auenneet.
 - Suomen nuorten sija vuoden 2026 onnellisuusraportissa.
@@ -326,3 +295,89 @@ Ne ovat tulkintojani lähteistä, eivät ohjeita. Kaksi tai kolme riittää.
 - Museoiden omat teostekstit. Myös väite, että *Kasken* tytön vatsa on nälästä turvonnut, jäi vahvistamatta.
 - Suomalaista sanatonta animaatiota lapsen traumasta ei löytynyt.
 - Tutkimusta, joka lukisi Kullervon nimenomaan huutolaislapsena, ei löytynyt. Se ei todista, ettei sitä ole.
+
+## Viitemaalaukset ja linkit
+Haettu 25.12.2026 (artvee.com, vapaa aineisto). Nimet ja vuodet ovat sivuston omia, tarkistamatta museoista. Kuvista otetaan valo, väri, vedot ja sommittelu; niitä ei jäljennetä.
+
+### Lapsi
+- Pekka Halonen: [Boy On The Shore (1891 - 1893)](https://artvee.com/dl/boy-on-the-shore/)
+- Akseli Gallen-Kallela: [Boy With A Crow (1884)](https://artvee.com/dl/boy-with-a-crow/)
+- Akseli Gallen-Kallela: [Lost (1886)](https://artvee.com/dl/lost/)
+- Akseli Gallen-Kallela: [First Lesson (1887 - 1889)](https://artvee.com/dl/first-lesson/)
+- Akseli Gallen-Kallela: [Cow And Boy, 1885 (1907)](https://artvee.com/dl/cow-and-boy-1885/)
+- Albert Edelfelt: [Boys Playing On The Shore (Children Playing On The Shore) (1884)](https://artvee.com/dl/boys-playing-on-the-shore-children-playing-on-the-shore/)
+- Albert Edelfelt: [Conveying The Child’s Coffin (A Child’s Funeral) (1879)](https://artvee.com/dl/conveying-the-childs-coffin-a-childs-funeral/)
+- Albert Edelfelt: [Study For Burned Village (1878 - 1879)](https://artvee.com/dl/study-for-burned-village/)
+- Helene Schjerfbeck: [The Convalescent (1888)](https://artvee.com/dl/the-convalescent-3/)
+- Helene Schjerfbeck: [A Boy Feeding His Little Sister (1881)](https://artvee.com/dl/a-boy-feeding-his-little-sister/)
+- Helene Schjerfbeck: [Flaxen-haired boy](https://artvee.com/dl/flaxen-haired-boy/)
+- Venny Soldan-Brofeldt: [Antti Carving a Bark Boat (1907)](https://artvee.com/dl/antti-carving-a-bark-boat/)
+- Venny Soldan-Brofeldt: [Antti Drawing on Sand (1907)](https://artvee.com/dl/antti-drawing-on-sand/)
+- Venny Soldan-Brofeldt: [Boys on a Skerry (1898)](https://artvee.com/dl/boys-on-a-skerry/)
+
+### Järvi, joutsenet ja uikku
+- Bruno Liljefors: [Swans in Reeds (1907)](https://artvee.com/dl/swans-in-reeds/)
+- Bruno Liljefors: [Grebe (1907)](https://artvee.com/dl/grebe/)
+- Bruno Liljefors: [Wild Geese (1905)](https://artvee.com/dl/wild-geese/)
+- Bruno Liljefors: [Evening Landscape (1902)](https://artvee.com/dl/evening-landscape-5/)
+- Ferdinand von Wright: [In The Islands Off Kuopio (1878)](https://artvee.com/dl/in-the-islands-off-kuopio/)
+- Akseli Gallen-Kallela: [Sunset Over Lake Ruovesi](https://artvee.com/dl/sunset-over-lake-ruovesi/)
+- Akseli Gallen-Kallela: [Lake View In Autumn (1905)](https://artvee.com/dl/lake-view-in-autumn/)
+- Eero Järnefelt: [Lake Shore with Reeds (1905)](https://artvee.com/dl/lake-shore-with-reeds/)
+- Eero Järnefelt: [Summer Night Moon (1889)](https://artvee.com/dl/summer-night-moon/)
+- Eero Järnefelt: [Sunset over a lake (1894)](https://artvee.com/dl/sunset-over-a-lake/)
+- Eero Järnefelt: [Dead Pine in the Water (1898)](https://artvee.com/dl/dead-pine-in-the-water/)
+- Fanny Churberg: [Shore landscape (1870 - 1892)](https://artvee.com/dl/shore-landscape-2/)
+
+### Ikihongat ja kumpupilvet
+- Eero Järnefelt: [Landscape from Koli (1928)](https://artvee.com/dl/landscape-from-koli/)
+- Eero Järnefelt: [Pine Tree in Wilderness (1910 - 1920)](https://artvee.com/dl/pine-tree-in-wilderness/)
+- Eero Järnefelt: [Kalliopetäjä](https://artvee.com/dl/kalliopetaja/)
+- Eero Järnefelt: [Rocky Forest](https://artvee.com/dl/rocky-forest/)
+- Eero Järnefelt: [Forest Landscape (1895)](https://artvee.com/dl/forest-landscape-2/)
+- Akseli Gallen-Kallela: [The Great Black Woodpecker (1893)](https://artvee.com/dl/the-great-black-woodpecker/)
+- Fanny Churberg: [Forest Creek (1877)](https://artvee.com/dl/forest-creek/)
+- Eero Järnefelt: [Cloud Study (1893)](https://artvee.com/dl/cloud-study-21/)
+- Eero Järnefelt: [Clouds (1910 - 1912)](https://artvee.com/dl/clouds-4/)
+- Eero Järnefelt: [Pilvet 1900-luvun alusta (1910 - 1912)](https://artvee.com/dl/pilvet-1900-luvun-alusta/)
+- Eero Järnefelt: [Pilviharjoitelma, rusko (1910)](https://artvee.com/dl/pilviharjoitelma-rusko/)
+- Akseli Gallen-Kallela: [Light Behind The Clouds (1899)](https://artvee.com/dl/light-behind-the-clouds/)
+
+### Halosen lumi
+- Pekka Halonen: [Snow-Covered Pine Saplings (1899)](https://artvee.com/dl/snow-covered-pine-saplings/)
+- Pekka Halonen: [Snow-decked Pine (1919)](https://artvee.com/dl/snow-decked-pine/)
+- Pekka Halonen: [Juniper Tree in Snow (1917)](https://artvee.com/dl/juniper-tree-in-snow/)
+- Pekka Halonen: [Sunlit Winter Lanscape (1911)](https://artvee.com/dl/sunlit-winter-lanscape/)
+- Pekka Halonen: [Winter Landscape, Kinahmi (1923)](https://artvee.com/dl/winter-landscape-kinahmi/)
+- Pekka Halonen: [Winter Landscape, Myllykylä (1896)](https://artvee.com/dl/winter-landscape-myllykyla/)
+- Pekka Halonen: [Winter landscape (1922)](https://artvee.com/dl/winter-landscape-57/)
+- Pekka Halonen: [Washing on the Ice (1900)](https://artvee.com/dl/washing-on-the-ice/)
+- Pekka Halonen: [Day in March (1910)](https://artvee.com/dl/day-in-march/)
+- Pekka Halonen: [The Lynx Hunter (1900)](https://artvee.com/dl/the-lynx-hunter/)
+- Eero Järnefelt: [Trees in Winter (1915)](https://artvee.com/dl/trees-in-winter/)
+- Akseli Gallen-Kallela: [Spring Sun At Konginkangas (1906)](https://artvee.com/dl/spring-sun-at-konginkangas/)
+- Akseli Gallen-Kallela: [Skaters on Lake Ruovesi (1896)](https://artvee.com/dl/skaters-on-lake-ruovesi/)
+
+### Kullervo, kaski ja työ
+- Akseli Gallen-Kallela: [Kullervo Cursing (1899)](https://artvee.com/dl/kullervo-cursing/)
+- Akseli Gallen-Kallela: [Kullervo Herding His Wild Flocks (1917)](https://artvee.com/dl/kullervo-herding-his-wild-flocks/)
+- Akseli Gallen-Kallela: [Kullervo Sets Off For Battle (1901)](https://artvee.com/dl/kullervo-sets-off-for-battle/)
+- Akseli Gallen-Kallela: [Lemminkäinen’s Mother (1897)](https://artvee.com/dl/lemminkainens-mother/)
+- Akseli Gallen-Kallela: [The Lamenting Boat (1906)](https://artvee.com/dl/the-lamenting-boat/)
+- Akseli Gallen-Kallela: [The Fratricide (1897)](https://artvee.com/dl/the-fratricide/)
+- Eero Järnefelt: [Under the Yoke (Burning the Brushwood) (1893)](https://artvee.com/dl/under-the-yoke-burning-the-brushwood/)
+- Eero Järnefelt: [Cows in Turf Smoke, study (1887)](https://artvee.com/dl/cows-in-turf-smoke-study/)
+- Pekka Halonen: [Pioneers In Karelia (1900)](https://artvee.com/dl/pioneers-in-karelia/)
+- Pekka Halonen: [The Kantele Player (1892)](https://artvee.com/dl/the-kantele-player/)
+- Pekka Halonen: [Lumberjacks around a Campfire (1893)](https://artvee.com/dl/lumberjacks-around-a-campfire/)
+
+### Virolaiset sukulaiset
+- Kristjan Raud: [Kalevipoeg kivi viskamas (1935)](https://artvee.com/dl/kalevipoeg-kivi-viskamas/)
+- Kristjan Raud: [Magav Kalevipoeg (1933)](https://artvee.com/dl/magav-kalevipoeg/)
+- Oskar Kallis: [Kalevipoeg kellukesega (between 1914 and 1915)](https://artvee.com/dl/kalevipoeg-kellukesega/)
+- Konrad Mägi: [Vilsandi maastik (between 1913 and 1914)](https://artvee.com/dl/vilsandi-maastik/)
+- Konrad Mägi: [Norra maastik (between 1908 and 1911)](https://artvee.com/dl/norra-maastik/)
+- Konrad Mägi: [Saadjärve maastik (1923)](https://artvee.com/dl/saadjarve-maastik/)
+- Konrad Mägi: [Maastik Võrumaalt (1916 - 1917)](https://artvee.com/dl/maastik-vorumaalt/)
+- Nikolai Triik: [Tõusva nooruse ees (Kompositsioon) (1909)](https://artvee.com/dl/tousva-nooruse-ees-kompositsioon/)
+- Nikolai Triik: [Öine maastik (between 1906 and 1908)](https://artvee.com/dl/oine-maastik/)

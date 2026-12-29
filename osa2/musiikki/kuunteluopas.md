@@ -224,9 +224,9 @@ Laulu täydellä äänellä, alla aalto. Alun hiljaisin ele (0:08) palaa 2:49 ja
 - 3:27,2 **Lause palaa Cis:lle, nousee E:n kautta G:lle ja huokaa puolisävelen alas pitkälle Fis:lle.** *keskirekisteri* · 1. lauseen kohta, jossa G hankaa Fis-pohjaa vasten; huippu noin -39 dB ▶ **6:** melodia huokaa: siinä ei ole mitään, ja hänen hartiansa painuvat
 - 3:30,8 Toinen lause samoin askelin Cis–D–E, E painokkaampi (-40 dB). *keskirekisteri* · kertaa ensimmäistä ▶ **6:** uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös
 - 3:33,0 Lause menee toisin: Cis–E–Fis–E, G jää pois eikä huokausta tule. *keskirekisteri* · odotettu huippu kierretään, taso vajoaa -50 dB:iin
-- 3:36,1 Kolmas lause: pitkä Cis, sitten D ja E, jotka paisuvat noin -41 dB:iin. *keskirekisteri* · sama nousu kolmannen kerran, alku pidempi ▶ **6:** kolmas: hän etsii jo sieltä, missä ei ole edes käynyt
-- 3:39,2 Cis–E–G ja huokaus pitkälle Fis:lle. *keskirekisteri* · G palaa, mutta vain noin -46 dB:llä, hiljempaa kuin 1. lauseessa
-- 3:40,5 Kudokseen tulee lisää jousta, sointi täytyy ja taso nousee -48:sta -37 dB:iin. *jouset* · jakson ainoa pitkä paisutus ▶ **6:** askeleet tihenevät, ja
+- 3:36,1 Kolmas lause: pitkä Cis, sitten D ja E, jotka paisuvat noin -41 dB:iin. *keskirekisteri* · sama nousu kolmannen kerran, alku pidempi ▶ **6:** kolmas: hän etsii jo metsän reunasta, missä ei ole edes käynyt
+- 3:39,2 Cis–E–G ja huokaus pitkälle Fis:lle. *keskirekisteri* · G palaa, mutta vain noin -46 dB:llä, hiljempaa kuin 1. lauseessa ▶ **6:** melodia huokaa taas, ja hän löytää jotain muuta: vadelmapensaassa on pieni harmaa tuohikori, ja pensas on kasvanut sen läpi
+- 3:40,5 Kudokseen tulee lisää jousta, sointi täytyy ja taso nousee -48:sta -37 dB:iin. *jouset* · jakson ainoa pitkä paisutus ▶ **6:** hän peruuttaa siitä, askeleet tihenevät, ja
 - 3:42,0 **Neljäs lause tiivistyy: Cis–D–E lyhyinä ja suoraan G–Fis, ilman paluuta Cis:lle.** *keskirekisteri ja jouset* · sävelmän kovin huokaus 223,7; aiemmat kierrokset johtivat tähän ▶ **6:** hän juoksee
 - 3:45,0 Viides yritys Cis–D–E: voima putoaa 226,2 alkaen, ja lause katkeaa viimeiseen E:hen (226,7). *keskirekisteri* · G ja huokaus puuttuvat, lause jää kesken; -43:sta -52 dB:iin
 - 3:46,7 Viidennen yrityksen viimeinen sävel E: lause jää siihen kesken, eikä G:tä ja huokausta Fis:lle enää tule. *keskirekisteri* ▶ **6:** melodia katkeaa kesken, ja hän pysähtyy
@@ -426,7 +426,7 @@ Kysymys ja vastaus, alla levoton vesi. Huippusävel nousee joka lauseessa: E, Fi
 - 7:25,9 Lause toisen kerran: pitkä E (446,4), D (447,8), C (448,5) ja A. *englannintorvi tai altto?* · 440,2 uudestaan, nyt basson yllä
 - 7:28,7 **Vastaus A4–H4–A4 (450,6), päällä huuto Fis5 449,7–450,7.** *trumpetti ja klarinetti?* · 443,1 toistuu lähes samana
 - 7:29,7 **Toinen huuto: sama kirkas, liikkumaton Fis5 vastauksen päällä.** *trumpetti?* ▶ **9:** hän huutaa uudestaan
-- 7:31,0 Ryöppy alas H4:stä C4:n alle, ja voima laskee 7 dB. *viulut tai puupuhaltimet?* · 445,4 toistuu ▶ **9:** ikkuna pimenee, ja pihalla syttyy kaksi auton valoa
+- 7:31,0 Ryöppy alas H4:stä C4:n alle, ja voima laskee 7 dB. *viulut tai puupuhaltimet?* · 445,4 toistuu ▶ **9:** ikkuna pimenee, ja pihalla syttyy kaksi auton valoa, toinen kirkas ja toinen kellertävä
 - 7:31,7 **Kolmas lause nousee: E vain ohimennen, pitkä Fis (452,0–453,4), sitten D–E–C.** *englannintorvi tai altto?* · huippu askelta ylempänä kuin ennen
 - 7:34,3 **Vastaus alkaa nyt suoraan H4:ltä ja nousee Cis5:lle (455,3), yllä Fis5 0,9 s.** *trumpetti, vaskia?* · varioi 443,1:tä, vastaus nousee samalla kuin kysymys
 - 7:35,3 **Kolmas ja terävin huuto: Fis5 leikkaa päällä, ja alla vastaus nousee samalla Cis5:lle.** *trumpetti, vaskia?* ▶ **9:** hän huutaa kolmannen kerran, ja valot kääntyvät suoraan häneen
@@ -491,12 +491,12 @@ Laulu hyökynä. Iskut katkaisevat sen, vasket vaihtavat soinnun, ja 8:44 koko o
 - 8:42,8 Yläsävel nousee takaisin E:lle H:n ja Fisin päällä, ja sointi alkaa ohentua. *trumpetti?* · kaarros E–D–E sulkeutuu
 - 8:43,8 **Viimeinen tömäys: melodia nousee Fisille, E4 loistaa ja alle tulee B: sointu kääntyy Fis-septimiksi.** *patarumpu ja matalat, vasket väistyvät* · H-sointu vaihtuu dominantiksi, joka jää auki yli kolmeksikymmeneksi sekunniksi ▶ **9:** viimeinen tömäys, ja hän kääntyy
 - 8:44,2 **Koko orkesteri putoaa pois: noin 20 dB runsaassa sekunnissa, ja kirkkaus puolittuu.** *koko orkesteri* · voiman maailma päättyy, luonto alkaa kaiun sisältä ▶ **9:** orkesteri putoaa pois
-- 8:45,0 Kaiun alta paljastuu hiljainen Fis–B–Cis–E, joka on ollut siellä jo iskun aikana. *matalat jouset ja puhaltimet?* · sama sointu kuin iskussa, vain kuori puuttuu
+- 8:45,0 Kaiun alta paljastuu hiljainen Fis–B–Cis–E, joka on ollut siellä jo iskun aikana. *matalat jouset ja puhaltimet?* · sama sointu kuin iskussa, vain kuori puuttuu ▶ **9:** kaiun alta paljastuu hiljainen sointu, joka on soinut siellä koko ajan, ja näemme laatikon läheltä: kansi on ruostunut kiinni, ja horsma on kasvanut sen yli
 
 ## 8:47–10:14 Paimen 2
 Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe matalampana ja tummempana. 9:44 torvikutsu, jonka toinen kerta on väärässä sävellajissa. Seitsemän sekunnin trilli jää ilman pohjaa.
 
-*76 tapahtumaa, tässä 61. ▶ = tarinan hetki (kohtaus ja teko).*
+*76 tapahtumaa, tässä 63. ▶ = tarinan hetki (kohtaus ja teko).*
 
 - 8:48,1 **Paimen alkaa: vähän pitempi B4, perään lyhyitä H:n, B:n ja Cisin keinahduksia.** *klarinetti?* · paimensävelmä palaa matalampana ja tummempana ▶ **10:** Klarinetti alkaa
 - 8:49,7 Paimen aloittaa saman B4:n uudestaan, voimakkaammin (-37 dB). *klarinetti?* · kertaa 8:48,1:n, lause ei jatku vielä
@@ -505,8 +505,10 @@ Luonto alkaa saman soinnun sisältä, johon väkivalta päättyi. Sama aihe mata
 - 8:52,9 Yksi ääni pysähtyy Fis5:lle puoleksitoista sekunniksi, ja muu keinuu sen alla. *puupuhallin tai viulu?* · ensimmäinen levähdys paimenen lauseissa
 - 8:54,5 Uusi yritys: C5 ja Cis6 yhtä aikaa, nykäisy ylös 5 dB:n kuopasta, sitten E5–Dis5–Cis5 alas. *kaksi puupuhallinta?* · lause lyhenee, vuorottelu tihenee (?)
 - 8:56,0 **Korkein ääni kiepahtaa Fis6–E6–Fis6–E6 ja laskeutuu Dis6:lle: paimen on noussut oktaaveja ylös.** *klarinetti ja muita puupuhaltimia* · kolmas ja korkein porras saman aiheen nousussa ▶ **10:** klarinetti nousee korkeimmalle, ja polun suulla hän ottaa jo muutaman juoksuaskeleen
-- 8:57,8 Paimen vaikenee, ja sointu vaihtuu kerralla: Fis-basson päällä H ja D, h-molli. *jouset?* · dominantti yrittää purkautua, mutta basso ei liiku ▶ **10:** melodia vaikenee, sointu tummuu, ja hän pysähtyy
-- 9:01,2 Pelkkää taustaa ilman melodiaa: B4 ja H4 vuorottelevat, E4 jää yksin soimaan. *keskiäänet* · tyhjä hetki ennen soinnunvaihtoa ▶ **10:** yksi ääni jää yksin, ja ikkuna sammuu
+- 8:57,8 Paimen vaikenee, ja sointu vaihtuu kerralla: Fis-basson päällä H ja D, h-molli. *jouset?* · dominantti yrittää purkautua, mutta basso ei liiku ▶ **10:** melodia vaikenee, sointu tummuu kerralla, ja iso varjo täyttää ikkunan
+- 8:58,8 Sointu keinahtaa takaisin Cis–E-äänille; Cis4 hehkuu keskellä. *keskirekisteri* · purkaus perutaan (?) ▶ **10:** sointu keinahtaa takaisin, varjo menee ohi, ja ikkuna on taas kirkas
+- 9:00,4 H–D kolahtaa toisen kerran, vain vähäksi aikaa. *keskirekisteri* · toistaa 8:57,8:n heikompana ▶ **10:** tumma sointu toisen kerran: varjo tulee takaisin ja jää siihen, ja hän vetäytyy postilaatikon taakse
+- 9:01,2 Pelkkää taustaa ilman melodiaa: B4 ja H4 vuorottelevat, E4 jää yksin soimaan. *keskiäänet* · tyhjä hetki ennen soinnunvaihtoa ▶ **10:** yksi ääni jää yksin, ja valo sammuu
 - 9:02,8 **Basso liukuu Fis2:lta Dis2:lle, ja sointi muuttuu Es–G–B–Des-soinnuksi.** *matalat jouset, basso* · 28 sekunnin Fis-pohja irtoaa, pieni terssi alas ▶ **10:** Basso siirtyy, ja sointi vaalenee
 - 9:02,8 Väri kirkastuu hiljaa: ylös syttyy D6 ja B5, vaikka voima pysyy -43 dB:ssä. *jouset, kone kuulee myös basson* · sama tausta toisessa valossa
 - 9:06,9 Melodia herää: D6 ja B5, pieni pudotus A5:lle, voima +5 dB. *klarinetti?* · päättää neljän sekunnin melodiattoman kohdan ▶ **10:** klarinetti herää, ja hän kulkee pihan läpi
@@ -847,8 +849,9 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 3:23,7 jouset alkavat kiertää samaa pientä melodiaa, ja hän alkaa etsiä
 - 3:27,2 melodia huokaa: siinä ei ole mitään, ja hänen hartiansa painuvat
 - 3:30,8 uusi kierros: hän kulkee omaa juoksujälkeään takaisin ylös
-- 3:36,1 kolmas: hän etsii jo sieltä, missä ei ole edes käynyt
-- 3:40,5 askeleet tihenevät, ja
+- 3:36,1 kolmas: hän etsii jo metsän reunasta, missä ei ole edes käynyt
+- 3:39,2 melodia huokaa taas, ja hän löytää jotain muuta: vadelmapensaassa on pieni harmaa tuohikori, ja pensas on kasvanut sen läpi
+- 3:40,5 hän peruuttaa siitä, askeleet tihenevät, ja
 - 3:42,0 hän juoksee
 - 3:46,7 melodia katkeaa kesken, ja hän pysähtyy
 - 3:47,4 hän istuu kivelle, pää painuksissa
@@ -926,7 +929,7 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 7:24,1 hän huutaa
 - 7:25,8 hän alkaa juosta
 - 7:29,7 hän huutaa uudestaan
-- 7:31,0 ikkuna pimenee, ja pihalla syttyy kaksi auton valoa
+- 7:31,0 ikkuna pimenee, ja pihalla syttyy kaksi auton valoa, toinen kirkas ja toinen kellertävä
 - 7:35,3 hän huutaa kolmannen kerran, ja valot kääntyvät suoraan häneen
 - 7:36,2 ne pyyhkäisevät ohi, ja hän jää pimeään
 - 7:45,3 hän on juossut perään ja ehtii pihan reunaan, mutta auto kääntyy juuri mökin taakse
@@ -949,12 +952,15 @@ Jokainen käsiksen aika tulee tästä luettelosta (`cuet.json`), ja tarkistin `c
 - 8:41,0 sama kuva ylhäältä kolmannen kerran
 - 8:43,8 viimeinen tömäys, ja hän kääntyy
 - 8:44,2 orkesteri putoaa pois
+- 8:45,0 kaiun alta paljastuu hiljainen sointu, joka on soinut siellä koko ajan, ja näemme laatikon läheltä: kansi on ruostunut kiinni, ja horsma on kasvanut sen yli
 
 **10. Koti ja hiillos:** 
 - 8:48,1 klarinetti alkaa
 - 8:56,0 klarinetti nousee korkeimmalle, ja polun suulla hän ottaa jo muutaman juoksuaskeleen
-- 8:57,8 melodia vaikenee, sointu tummuu, ja hän pysähtyy
-- 9:01,2 yksi ääni jää yksin, ja ikkuna sammuu
+- 8:57,8 melodia vaikenee, sointu tummuu kerralla, ja iso varjo täyttää ikkunan
+- 8:58,8 sointu keinahtaa takaisin, varjo menee ohi, ja ikkuna on taas kirkas
+- 9:00,4 tumma sointu toisen kerran: varjo tulee takaisin ja jää siihen, ja hän vetäytyy postilaatikon taakse
+- 9:01,2 yksi ääni jää yksin, ja valo sammuu
 - 9:02,8 basso siirtyy, ja sointi vaalenee
 - 9:06,8 klarinetti herää, ja hän kulkee pihan läpi
 - 9:11,7 yksi korkea ääni aivan yksin, ja rannassa näkyy punainen piste

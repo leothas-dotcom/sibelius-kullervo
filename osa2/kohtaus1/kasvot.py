@@ -1,6 +1,6 @@
 """Pojan kasvot: lepokasvo lapsen mittoihin, 52 ARKit-muotoa (ICT-FaceKitin skannatut ilmeet pojan verkossa, kosketukset kasvorigi.py) ja oikean ihmisen kasvojen liike (build/osa2/kasvot2/liike/*.npz, lähteet ja lisenssit lahteet.md). Yhtään ilmettä ei koodata: arvot, räpäytykset, katse ja pään liike ovat tallenteesta samassa vauhdissa.
 
-Käyttö samoin kuin ilmeet.py (kuvaus.py:ssä  import kasvot as IL):
+Käyttö (kuvaus.py:ssä  import kasvot as IL):
     A, lisa = IL.kasvoille(h, e, o.t, [(musiikin hetki, "sammuu_kaukaisuus", tallenteen hetki)])     # pään liike esitykseen e; A = {nimi: (n,)}, lisa = mitta piirrosten valintaan
     IL.avaimet(h, ruudut, A)                                                                          # muotoavaimet: yksi per piirros
 Projektin Pythonilla:  kasvot.py lepo      -> poika8_kasvot.npz (lepokasvon korjaus MakeHumanin CC0-muodoista) ja sen jälkeen rigi ja ICT-muodot uudestaan (kasvorigi.rakenna, ict_muodot -> build/osa2/kasvot2/arkit52_ict.npz); lähtötiedot kansiossa build/osa2/kasvot2"""
@@ -53,7 +53,7 @@ def ict_muodot(ulos=ICT):
     from scipy.interpolate import RBFInterpolator
     from scipy.sparse.linalg import factorized
     from scipy.spatial import cKDTree
-    sys.path.insert(0, str(HAKU / "koodi")); import ratkaise as RA
+    sys.path.insert(0, str(J / "osa2/kohtaus1/kasvokoodi")); import ratkaise as RA
     r = KR.Rigi(); V0, B = RA.pohja(); z, q = np.load(VASTAAVUUS), np.load(HAKU / "ict.npz"); Tz, Bz = z["tri"][:468], z["bar"][:468]; IV, IF, IM, ID, In = q["V"].astype(float), q["F"], q["M"], q["D"].astype(float), [str(x) for x in q["n"]]; n = K.VARTALO_N; ix = r.ix; D = r.d["D"].astype(float); U = D.copy()
     v = r.v + r.siirto({}); P = np.einsum("ij,ijk->ik", Bz, v[Tz]); ok = np.ones(468, bool); ok[RA.REUNA] = False; ok[[152, 10]] = True; w = np.ones(468)
     for _ in range(10): s0, R0, t0 = RA.sovita(V0, P, w * ok + 1e-9); e = np.linalg.norm(s0 * V0 @ R0.T + t0 - P, axis=1) * 1000; w = 1 / (1 + (e / 5) ** 2)
@@ -221,7 +221,7 @@ def _suunta(H, ajat):
     a = np.arctan2((H[:, :, 1] * x).sum(1), (H[:, :, 1] * y).sum(1)).mean() * .5; return np.stack([x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a), f], -1)
 
 
-# ---------- rajapinta kuvaus.py:lle (samat nimet kuin ilmeet.py) ----------
+# ---------- rajapinta kuvaus.py:lle ----------
 def kasvoille(h, e, ajat, jaksot):
     """Pään liike esitykseen e. Palauttaa A = {ARKit-nimi tai katse_x/katse_y: (n,)} ja mitan piirrosten valintaan."""
     import poika8; poika8.lahikuva(h)                                                      # tukka ja kaulus lähikuvaan

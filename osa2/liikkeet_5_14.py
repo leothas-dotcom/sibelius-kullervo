@@ -24,7 +24,7 @@ LIIKKEET = [
     (6, cue("katsoo_hitaasti_taakseen"), "katsoo taakseen", "69_16", 0.0, 2.7, False, "nousu jää järven pohjan kuvan taakse"),
     (6, cue("kaantyy_toiseen_suuntaan"), "kääntyy toiseen suuntaan", "69_16", 2.7, 6.0, False, "sama tallenne jatkuu"),
     (6, cue("kaksi_epavarmaa_askelta"), "ottaa kaksi epävarmaa askelta ja pysähtyy", "91_18", 2.5, 4.5, False, "heinä polviin"),
-    (6, cue("alkaa_etsia"), "etsii katse maassa, kääntyy ja kulkee takaisin", "142_05", 10.0, 19.0, False, "heinä polviin; pysähdys tallenteen kohdassa 13-15 osuu cueen vain_kuiva_oksa"),
+    (6, cue("alkaa_etsia"), "etsii katse maassa, kääntyy ja kulkee takaisin", "142_05", 10.0, 19.0, False, "heinä polviin; pysähdys tallenteen kohdassa 13-15 osuu cueen hartiat_painuvat"),
     (6, cue("kolmas_yritys"), "kolmas kerta, askel tihenee", "142_14", 1.7, 6.1, False, "kiire alkaa cuesta askeleet_tihenevat"),
     (6, cue("juoksee_ympari_rinnetta"), "juoksee ympäri rinnettä", "139_12", .9, 6.5, False, "ylhäältä: jäljet joka suuntaan"),
     (6, cue("melodia_katkeaa_pysahtyy"), "pysähtyy", "139_12", 5.8, 8.0, False, ""),
@@ -92,7 +92,7 @@ LIIKKEET = [
     (14, cue("kasi_nousee", .6), "käsi alkaa nousta niin kuin alussa", "23_04", .04, .58, False, "sama kuvakulma kuin cuessa askel_ja_kasi"),
     (14, cue("kasi_pysahtyy"), "katsoo kättään, laskee sen, kaksi askelta taaksepäin", "40_11", 4.5, 7.8, True, "viistosta edestä, ei lähikuvaa sormista"),
     (14, cue("puukko_kirkkaassa_vedessa"), "katsoo alas", "113_16", .5, 1.6, False, "sitten puukko järven pohjassa"),
-    (14, cue("loppusointu_3_sukellus"), "painuu veteen hiljaa", "113_08", 12.0, 13.2, False, "TAKAPERIN 13,2-12,0; vettä 0,7 m kohdassa (-23,8; 89,4), pää jää noin 10 cm pinnan alle; katsotaan tikku-ukkona"),
-    (14, cue("nousee_puukko_vyolla"), "nousee pystyyn selin", "113_08", 12.0, 13.75, False, "sama paikka kuin painuessa; vyö ja puukko nousevat pinnan yläpuolelle soinnun huipulla"),
+    (14, cue("loppusointu_3_sukellus"), "painuu veteen hiljaa", "113_08", 12.0, 13.2, False, "TAKAPERIN 13,2-12,0; painuu syvän reunalla rannan puolella (-17,3; 80,8), pää jää pinnan alle; katsotaan tikku-ukkona"),
+    (14, cue("nousee_puukko_vyolla"), "nousee pystyyn selin", "113_08", 12.0, 13.75, False, "pari metriä sivummalla matalassa, vesi reisiin; vyö ja puukko nousevat pinnan yläpuolelle soinnun huipulla"),
     (14, cue("kavelee_kotiin"), "kävelee polkua kotiin", "91_13", 3.6, 10.0, False, "takaa, varjossa, postilaatikon ohi"),
 ]

@@ -1,4 +1,4 @@
-"""Kullervo noin kahdeksanvuotiaana. Malli maalauksista (EHDOTUS.md 4a): laiha ja pitkäraajainen, lyhyt vaalennut tukka, polviin kääritty lahje, paljaat jalat.
+"""Kullervo noin kahdeksanvuotiaana. Malli maalauksista (KUVA.md): laiha ja pitkäraajainen, lyhyt vaalennut tukka, polviin kääritty lahje, paljaat jalat.
 Pellavapaita on housuissa niin kuin Halosen Poika rannalla -kuvassa (27.12.2026 asti se oli kankaana laskettu pitkä paita, joka pullisti olkapäät, pussitti takamuksen ja repesi).
 Laskokset muotoillaan kerran, kun hahmo rakennetaan (muotoile, pari sekuntia), ja paita kulkee sen jälkeen luuston mukana kuten housut. Kangasta ei lasketa missään, joten paita ei voi revetä, jäädä jumiin eikä valua käsivarren läpi. Iho paidan ja housujen alla on poistettu."""
 import math

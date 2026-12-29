@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parent; OSA2 = D.parent; sys.path.insert(0, str(D))
-TIEDOSTOT = [f for f in sorted(OSA2.rglob("*.py")) if not {"hylatyt", "kohtaus3", "naytteet", "tutkimus", "__pycache__", "musiikki"} & set(f.parts)] + [D / "opas.py"]
+TIEDOSTOT = [f for f in sorted(OSA2.rglob("*.py")) if not {"vanhat", "kasvokoodi", "tutkimus", "__pycache__", "musiikki"} & set(f.parts)] + [D / "opas.py"]
 KAIKKI, YKSI, EKA, KAKSI = {"t", "kaarre", "vaihto"}, {"nakyy", "alku", "jatko"}, {"katso", "hengitys", "reitti", "ajo", "ilme", "kierto", "heijaste"}, {"alusta"}
 # muut nimetyt aikaluettelot: tiedosto -> nimi -> missä luvut ovat ("kaikki", "eka" = jokaisen rivin ensimmäinen, "t" = vain dict(t=...))
 AJAT = {"HUUDOT": "kaikki", "TYONNOT": "kaikki", "RYOPYT": "kaikki", "KVINTOLIT": "kaikki", "NAPPAYKSET": "kaikki", "VASTAUKSET": "kaikki", "KUMAHDUKSET": "kaikki", "PUOLISAVEL": "kaikki", "POTKUT": "kaikki", "PILVI": "kaikki", "TUULET": "t", "PUUSKA_REUNASSA": "t", "NIMI_AIKA": "kaikki", "AALLOT": "kaikki", "SAAPUU": "eka", "KULKU": "eka", "KAARTO": "eka", "KUROTUS": "eka", "KATSE": "eka", "LINNUT": "eka", "LOITSU": "eka", "VAIHTO": "kaikki", "ALKU": "kaikki", "AIKA": "kaikki", "T0": "kaikki", "T1": "kaikki", "JAKSOT": "kaksi"}
