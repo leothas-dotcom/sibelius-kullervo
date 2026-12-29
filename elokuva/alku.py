@@ -269,6 +269,7 @@ def a02b(o):
     _laituripaikka(o)
     h = H.Ihminen("aikuinen", 1, asu="jaa", nimi="Kullervo")
     e = seisoo_laiturilla(o, h, x=-.15)
+    AS.kadet_irti_reisista(e, 3.0)                                                         # sormet painuivat 2 cm housuihin (mitattu 29.12.2026)
     DE.nayttele(o, h, e, .35, kangas=False)
     jarvi(o, [PAINOT[0], PAINOT[1], PAINOT[1], PAINOT[2], PAINOT[2], isku(19, 20), isku(19, 20)], [-9, 9, -16, -5, 16, -14, 4], hehku=2.0)
     y0, y1 = o.laituri

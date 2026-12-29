@@ -259,6 +259,7 @@ HYVAKSYTYT = {
     ("y18", "kyynärvarsi", "reisi"): (18, "sama"),
     ("*", "pää", "otsa"): (10, "otsalampun nauha on päässä"), ("y16b", "pää", "Sphere"): (8, "otsalampun lasi"),
     ("y1*", "jalkaterä", "sääri"): (15, "kengän reuna hipaisee lahjetta kävellessä"), ("k06", "jalkaterä", "sääri"): (13, "sama"),
+    ("k06", "jalkaterä", "maa"): (70, "kenkä painuu pihan pehmeään lumeen 3-6 cm; katsottu 4K-ruuduista 29.12."), ("k06", "jalkaterä", "rappu"): (180, "ruudut 29-43: hän on vielä piilossa; ruudusta 44 eteenpäin kenkä on askelman päällä, katsottu 4K-ruuduista 29.12."),
     ("*", "jalkaterä", "maa"): (26, "kenkä painuu lumeen"), ("*", "jalkaterä", "lumi"): (300, "kenkä painuu lumeen"),
     ("*", "jalkaterä", "rappu"): (12, "kengän reuna askelmalla")}
 

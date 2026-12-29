@@ -555,7 +555,12 @@ def hidas_kavely(o, h, maa):
     """k06: rappuset hän on tullut alas sillä aikaa, kun katsotaan hänen nimeään. Kun hän tulee näkyviin, hän on jo kävelyssä: hidas kävely, yksi pysähdys, ja siihen hän jää seisomaan. Hän ei lähde uudestaan.
     CMU 104_35 "slow walk" SELLAISENAAN ja omassa vauhdissaan (askel.Sellaisenaan): ei venytystä, ei kumarrusta, ei käsien siirtoa, ei jalkojen lukitusta. Päätetään ainoastaan, mistä kohdasta se alkaa: viimeinen jalka tulee toisen viereen basson neljännellä sävelellä.
     (Niko 29.12.2026: "liiketallenteet täytyy saada osumaan niihin musiikkeihin, eikä niin, että sä muokkaat sen liiketallennetta osumaan musiikkiin". Ennen askeleet oli venytetty basson säveliin, viimeinen neljäsosavauhtiin: "joku alieni olisi ottanut Kullervon valtaansa".)"""
-    return AS.Sellaisenaan(o, h, maa, "104_35", BASSO[3] - 7.77, PYSAHTYY, 0.0, 8.6, seisoo=8.45)      # tallenteen 7,77 s = viimeinen jalka viereen; 8,45 s = molemmat jalat maassa, paino tasan
+    e = AS.Sellaisenaan(o, h, maa, "104_35", BASSO[3] - 7.77, PYSAHTYY, 0.0, 8.6, seisoo=8.45)         # tallenteen 7,77 s = viimeinen jalka viereen; 8,45 s = molemmat jalat maassa, paino tasan
+    u = o.t - BASSO[1]                                                                          # kun hän tulee kuvan reunaan, oikea kenkä nousee juuri alimmalta rappuselta: 10 cm ylemmäs neljän ruudun ajaksi, jotta se on askelman päällä eikä sen sisällä
+    nos = .10 * S_(u, -.58, -.42) * (1 - S_(u, -.29, -.13))
+    P = e.P()
+    e._kaksi("upperleg01.R", "lowerleg01.R", "foot.R", ["upperleg01.R", "upperleg02.R"], ["lowerleg01.R", "lowerleg02.R"], [], P["foot.R"] + np.array([0, 1.0, 0]) * nos[:, None], S_(nos, 0, .002), e.G["upperleg01.R"] @ np.array([0, 0, 1.0]))
+    return e
 
 
 def _pois_ovelta(o, h, maa):
@@ -600,7 +605,7 @@ def k06(o):
     mitta = pala_lumeen(ko)                                                                # lento päättyi hangen yläpuolelle: viimeiset sentit lumen pintaan asti
     kavelyn_jaljet(o, ko, h)
     pois = {q: q.hide_render for q in h.osat}
-    o.joka(lambda t, i: [setattr(q, "hide_render", x or t < b[1] - .34) for q, x in pois.items()])      # ennen ensimmäistä askelta lumelle hän on vielä rappusilla kuvan ulkopuolella
+    o.joka(lambda t, i: [setattr(q, "hide_render", x or t < b[1] - .60) for q, x in pois.items()])      # sitä ennen hän on rappusilla kuvan ulkopuolella; tästä alkaen vasen jalka on jo lumessa, eikä jäljessä ole hetkeäkään ilman jalkaa
     tl = b[0] + .03
     o.joka(lambda t, i: (setattr(mitta, "hide_render", t < tl - .03), setattr(ko.ta.pala, "hide_render", t >= tl - .03)))      # osuessaan lauta asettuu lumen pinnan mukaan
     t_ = N.valo(o.s, tuple(pp + [-.9, -1.3, 1.5]), tuple(pp), 16, .5, (.55, .70, 1.0), "Kuu nimeen")
