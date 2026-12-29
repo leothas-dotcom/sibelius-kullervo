@@ -36,6 +36,9 @@ Luettu 27.12.2026 osittain ja **29.12.2026 kokonaan, runot 31–36 suomeksi ja K
 | 34:163–246 | "eipä tunneta tuvassa" · "ohoh kurja kullansolki!" | *In the room they did not know him* | Äiti tuntee hänet. Vanhin tytär on kadonnut |
 | 35:1–66 | "Veänkö väen mukahan" · "Ei sinusta soutajaksi!" | *Shall I pull with all my efforts* | Hän **kysyy** kahdesti, paljonko voimaa saa käyttää. Perämies vähättelee, nuotanvetäjä yllyttää. Vene ja nuotta hajoavat, isä moittii ja lähettää viemään veroja |
 | 36:59–80 | "En minä sinua itke, / jospa kuulen kuolleheksi" | *For another son I'll rear me* | Isä: saadaan parempi poika. Kullervo: teen isän savesta ja kivestä. Vain äiti itkee |
+| 36:135–138 | "Et älyä äitin mieltä, / arvoa emon syäntä. / Itkenpä minä sinua, / kun sun kuulen kuolleheksi" | | Äidin vastaus samaan kysymykseen (kysymys 129–132) |
+| 36:255–258 | "tupa on tyhjä tultuansa, / autio avattuansa; / ei tulla likistämähän, / käyä kättä antamahan" | *No one forward came to greet him* | Hän palaa sodasta, ja kaikki ovat kuolleet |
+| 36:323–334 | "tokko tuon tekisi mieli / syöä syyllistä lihoa, / viallista verta juoa" · miekka: "Syön lihoa syyttömänki, / juon verta viattomanki" | | Hän kysyy miekaltaan ennen loppuaan (323–326), ja miekka vastaa (330–334). Säenumerot laskettu 1849 laitoksesta |
 
 **Pelko, häpeä, ylpeys.** Sanaa *pelko* ei ole runoissa 31–36: lapsuudessa pelkää Untamo (31:115–116, L). Kullervon varovaisuus on kysymyksessä "Veänkö väen mukahan". Häpeä on naurua ("naisen naurun, piian pilkan", 33:100); AK: naurunalaiseksi joutuminen oli häpeä. Ylpeys kuuluu siinä, mitä hän sanoo työstään: "kaskessa Kalervon poian, / otoksessa oivan miehen" (31:287–288), ja veitsen luona: "sukukuntani kuraksen" (33:238).
 

@@ -44,8 +44,8 @@ def ruutu(alku, hetki, loppu=False):
 
 
 def otoslista():
-    """Otoslista kohtauksiin 6-14, hetket sekunteina musiikista: lisää kentät t0 ja t1."""
-    L = json.load(open(OSA2 / "otoslista_6_14.json", encoding="utf8"))["otokset"]; h = lambda v: cue(v["cue"], v.get("siirto", 0.0), v.get("n")); [o.update(t0=h(o["alku"]), t1=h(o["loppu"])) for o in L]; return L
+    """Otoslista (otoslista.json: vain vuorossa olevat kohtaukset), hetket sekunteina musiikista: lisää kentät t0 ja t1."""
+    L = json.load(open(OSA2 / "otoslista.json", encoding="utf8"))["otokset"]; h = lambda v: cue(v["cue"], v.get("siirto", 0.0), v.get("n")); [o.update(t0=h(o["alku"]), t1=h(o["loppu"])) for o in L]; return L
 
 
 def kasiksen_ajat():
@@ -93,7 +93,7 @@ def paivita_teot():
 
 
 def leikkaukset(raja=.08):
-    """Osuuko jokainen leikkaus mitattuun tapahtumaan: otokset (kohtaukset 1-5) ja otoslista (6-14). Palauttaa myös sattuman osuuden: kuinka suuri osa ajasta on rajan sisällä jostakin tapahtumasta. Jos se on lähellä sataa, testi ei kerro mitään."""
+    """Osuuko jokainen leikkaus mitattuun tapahtumaan: otokset (kohtaukset 1-5) ja otoslista. Palauttaa myös sattuman osuuden: kuinka suuri osa ajasta on rajan sisällä jostakin tapahtumasta. Jos se on lähellä sataa, testi ei kerro mitään."""
     import importlib.util
     A = {float(x["t"]) for x in E.values()} | {x["mitattu"]["t"] for x in E.values() if x.get("mitattu")} | {float(x["loppu"]) for x in E.values() if x["paino"] >= 2} | {q["t"] for q in json.load(open(levy.mitta("askeleet"), encoding="utf8"))["nappaykset"]}
     k = json.load(open(levy.mitta("keinu"), encoding="utf8")); A |= {t for n in ("tritonus", "g1", "valissa", "kello", "tahdit") for t in k[n]}

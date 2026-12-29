@@ -15,7 +15,7 @@ Tarina on `KASIKIRJOITUS.md`:ssä, tiedostot ja tila `README.md`:ssä. Tässä o
 Kysymykset ennen jokaista kuvaa: missä aurinko tai lamppu on, mihin se osuu, mihin varjo lankeaa, mistä valo kimpoaa kasvoihin?
 - Samassa kuvassa on oikea tumma ja oikea vaalea: tummin L 4–12, tummaa noin neljäsosa. Jokin reuna hehkuu. Aurinko on harvoin kameran takana.
 - Valo on lämmin, ja varjo on **eri värinen**, ei vain tummempi. Kesän varjo on pehmeä eikä koskaan musta, koska taivas valaisee sen.
-- Iho pysyy lämpimänä varjossakin. Kylmässä kuvassa on **yksi** lämmin asia: ikkuna, hiillos tai tuli.
+- Iho pysyy lämpimänä varjossakin. Kylmässä kuvassa on **yksi** lämmin asia: kodin ikkuna tai etsijän lamppu.
 - Aineet: heinä kuultaa kärjistä, tyvi on sinivihreä · metsässä valo on läikkinä, ja läikät lisääntyvät niittyä kohti · männyn runko valossa oranssi, varjossa violetinruskea · veden Blender laskee itse, eikä sen päälle maalata · tukka ja iho päästävät valoa läpi · paidan varjo on taivaan sinistä.
 
 **Aurinko elokuun lopussa** (suunnat ja selitykset `kartta.json`, kenttä `aurinko`):
@@ -26,7 +26,8 @@ Kysymykset ennen jokaista kuvaa: missä aurinko tai lamppu on, mihin se osuu, mi
 | 5 | 10–8° | 6–7 | laella suoraan järven yllä |
 | 6 | 6–3° | 10–19 | kuusten varjo nousee rinnettä |
 | 7 | 3–2° | yli 19 | pilvi peittää auringon 5:21 |
-| 8–13 | laskenut | – | yksi lamppu kerrallaan: salama, ikkuna, auton valot, hiillos, tuli, taskulamppu |
+| 8 | laskenut | – | ensin salamat, 7:13 kodin ikkuna |
+| 9–13 | yö | – | melkein täysi kuu: 8:11 matalalla metsän takana, 10:14 alkaen järven yllä. Lisäksi yksi lamppu kerrallaan: kodin ikkuna tai etsijän taskulamppu |
 | 14 | nousee metsän takaa | – | valo yltää lintuihin, ei häneen |
 
 **Värejä maalauksista** (viitteeksi): iltataivas `#d68632`, vesi silloin `#4b455c` · auringonsilta `#e3c87f`, kaukoharju `#31719d` · kumpupilvi valo `#d9cebc`, varjo `#a79c98`, taivas `#5e7fa6` · liekki `#8a5244`, savu `#a8a8a8`, kasvot tulen valossa `#7b5845` · vastavalossa posken varjo `#a17052`, hiusten reuna `#d1c5b0`. Lisää: `tutkimus/suomalaisuus_valo_teemat.md` luku 3.
@@ -72,7 +73,7 @@ Jokainen asia tehdään kerran ja käytetään joka kohtauksessa. Se saa vaihdel
 | Hirvi | `koe/hirvi.py` | seisoo, vain pää kääntyy |
 | Iso mänty ja kaarna | `koe/ranta.py: honka`, `koe/valo.py: kaarna` | nuori metsämänty: `metsa.py: manty` |
 | Kuuset ja aluskasvit | `kohtaus2/metsa.py` | |
-| Niitty, polku, jälki heinässä, lauta, tikut | `kohtaus2/niitty.py`, `leikki.py` | niityn talo on **mökkiläisten mökki**, ei koti |
+| Niitty, polku, jälki heinässä, lauta, tikut | `kohtaus2/niitty.py`, `leikki.py` | niityn talo on **pojan koti**, ainoa talo. Siitä puuttuvat ikkuna rannan puolelle, ovi, porras ja piha |
 | Mäen laki ja järvimaa | `kohtaus2/maki.py` | |
 | Heinärinne | `kohtaus2/otokset.py: korkeus("rinne")` | vain maan muoto, näyttämö tekemättä |
 | Järvi ja vesi | `kohtaus1/rantavesi.py: jarvivesi` | Blenderin aallot; `rantavesi.vesi`, `metsa.jarvi` ja `niitty.jarvi` ovat vain vanhoja otoksia varten |
@@ -80,10 +81,13 @@ Jokainen asia tehdään kerran ja käytetään joka kohtauksessa. Se saa vaihdel
 | Aurinko ja valo | `kohtaus1/maisema.py: valo`, `vesivalo` | |
 | Pilven varjo | `kohtaus2/maalaus.py: pilvi` | |
 | Valon värit, siveltimet, maalari | `koe/valo.py`, `kohtaus1/maalaa_kuva.py`, `koe/maalari.py` | |
-| Postilaatikko | malli I osasta: `elokuva/talo.py: postilaatikko` | vain nimi KALERVO; 8:45 kansi ruostunut kiinni |
-| Auton valot | tekemättä | toinen kirkas, toinen kellertävä: 7:31, 8:34, 11:52, 12:56 |
-| Untamon talo | tekemättä | näkyy vain ikkunana polun päässä 8:48–9:01 |
-| Särkkä, syvä reuna, ruovikko, tuli, savu | tekemättä | kokeillaan ennen kohtauksia 7 ja 10 |
+| Postilaatikko | malli I osasta: `elokuva/talo.py: postilaatikko` | vain nimi KALERVO; pihan reunassa 8:57 |
+| Etsijän taskulamppu | tekemättä | 7:20–13:53. Kantaja ei näy: kameraan päin häikäisy, lähellä vain valo rungoissa ja heinässä. Lamppu nousee joka huudolla. Kiertävät runkojen varjot kokeillaan lyhyellä pätkällä ennen kohtausta 9, ettei maalaus vilku |
+| Tuuhea kuusi, oksat maassa | tekemättä | 7:45–8:02, poika istuu sen alla |
+| Kodin huone ikkunan läpi ja isän valokuva | tekemättä | 9:17–10:06: pöytä, lasi maitoa, lautanen, kokonainen leipä. Valokuvassa I osan aikuinen Kullervo ison männyn vieressä, kasvoista ei saa selvää, puukko vyöllä |
+| Hengityksen huuru | malli I osasta: `elokuva/huuru.py` | 8:43 hirvi, 10 poika, 12:44 kaksi huurua männyn eri puolilla |
+| Silkkiuikku | tekemättä | 4:54, pieni siluetti kaukana selällä |
+| Särkkä, syvä reuna, muta, iso aalto | tekemättä | kokeillaan ennen kohtausta 7 |
 
 **Itse mallinnetut:** puukko ja tuppi, ahvenvidat, joutsenet, hongat, pilvet ja paidan laskokset. Nikon sääntö 29.12. (I osan villapaidasta): valmis malli ennen omaa koodia, eikä sitä paikata koodilla; vaatteen laskokset vain kangaslaskennasta. Hyväksyttyihin ei kosketa pyytämättä, mutta uuteen asiaan haetaan ensin valmis. Levyllä ei ole valmista puukkoa eikä vesikasvia, ja lataamiseen kysytään lupa.
 
@@ -117,7 +121,7 @@ Kohtausten 1–4 maalattuja ruutuja ei ole tallessa, vain videot. Muuttunut otos
 | N–V 1:16–1:54 | 1:16 lauta ja heinässä olevat tikut saavat näkyä |
 | pilvi | `kohtaus2/otokset.py: PILVI`: viimeinen väli päättyy 1:54, ei 3:17. Rinteelle oma väli cuesta `varjo_liukuu_rinteen_yli` |
 | kohtaus 5 | `hirvi`, `koivu`, `lako`, `ura` ja `poika=False` puuttuvat, samoin näyttämö `rinne`; `kokoa.py` ei lue luetteloa `JARJESTYS5` |
-| kohtaukset 7–14 | tarina sovitaan ensin Nikon kanssa |
+| kohtaukset 9–14 | uusi tarina 29.12. ilta. Kuvia ei tehdä, ennen kuin Niko on sanonut siitä jotain; kuvaluettelo tehdään, kun kohtaus on vuorossa |
 | maasto | `kartta.json` voittaa koodin (luettelo kartan kohdassa `ristiriidat_nykyiseen_koodiin`) |
 
 ## 9. Komennot (Git Bash, projektin juuresta)

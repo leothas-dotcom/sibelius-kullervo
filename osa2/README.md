@@ -2,11 +2,13 @@
 
 **Tila 29.12.2026 ilta.** Rakennetaan **yksi kohtaus kerrallaan** maalattuna, niin kuin I osa tehtiin (Niko). Työn alla on **kohtaus 1**. Isän puukko on nyt 3D-mallissa ja heiluu vyöllä, ja käsiksen kolme puuttunutta hetkeä ovat koodissa ja maalattuina koekuvina: 0:28 puukko läheltä takaa, 0:36 humpsahdus, 0:38 puukko järven pohjaan. Koekuvat Nikolle: `runs/osa2_kohtaus1/koekuvat_puukko/`. Kohtausta ei ole ajettu videoksi. Tyyli, maisema, valo ja Kullervo ovat hyväksytyt eikä niihin kosketa.
 
+**Tarina on kirjoitettu uusiksi 29.12. ilta** Nikon pyynnöstä ("Mitä hän sitten tekee koko leffan ajan?"). Tuli, tikkujen toinen kerta, naapurin mökki, auto ja Untamon varjo ovat poissa. Päivällä poika leikkii, illalla etsii puukkoa, yöllä häntä etsitään, aamulla hän saa puukon. Käsis, 266 hetkeä, kartta, liikkeet ja kuvaluettelo (kohtaukset 6–8) ovat samaa tarinaa.
+
 **Seuraavaksi:**
 1. Nikon sanat koekuvista `KUVA.md` lukuun 7. Korjataan vain se, mistä hän huomauttaa.
 2. Kun Niko antaa luvan ja I osan ajot ovat valmiit: kohtaus 1 kokonaan (`aja.sh "a b c k d e p f g h"`), video ja `kokoa.py tarkista`.
 3. Kun kohtaus 1 on hyväksytty: kohtaus 2 samalla tavalla.
-4. **Loppupuolen tarina (kohtaukset 7–14) on auki.** Niko ei pidä siitä, että järvi syttyy palamaan, eikä tikkujen toisesta kerrasta. Ne ovat tekijän keksimiä, eikä kuunteluoppaassa kuulla tulta. Tarina sovitaan hänen kanssaan ennen kuin niistä tehdään yhtään kuvaa.
+4. **Nikon sanat uudesta tarinasta.** Hän ei ole vielä nähnyt sitä. Uutta siinä ovat isän valokuva (9:34), terään astuminen (11:42), etsijä männyn toisella puolella (12:38) ja jalanjälki (13:53). Jos hän muuttaa jotain, käsis korjataan ensin. Kohtauksista 9–14 ei tehdä kuvia ennen sitä.
 
 ## Luen nämä, tässä järjestyksessä
 1. `../docs/NIKO.md`, luku "II osa": mitä Niko haluaa. Voittaa kaiken.
@@ -28,7 +30,7 @@ Muuta ei tarvitse lukea ennen työtä.
 | käsikseen tulee uusi hetki | `musiikki/cuet.json`, sitten `cuet.py teot` ja `cuet.py` |
 | paikka, matka tai auringon suunta | `kartta.json` |
 | liike ja sen tallenne | `liikkeet_5_14.py` |
-| kuvaluettelo | `otoslista_6_14.json` |
+| kuvaluettelo | `otoslista.json` |
 | jokin valmistuu tai seuraava askel vaihtuu | tämän sivun alku |
 | uutta taustatietoa runoista, taiteesta tai Sibeliuksesta | sopiva tiedosto kansiossa `tutkimus/` |
 
@@ -49,14 +51,14 @@ Muuta ei tarvitse lukea ennen työtä.
 | `KUVA.md` | tyyli, valo, työtapa, assetit, Nikon huomiot, komennot, lisenssit |
 | `kartta.json` | kaikki paikat metreinä, reitit, auringon suunta. Ihmisen luettavaksi |
 | `liikkeet_5_14.py` | kohtausten 5–14 liikkeet ja tallenteet, mitattu |
-| `otoslista_6_14.json` | kohtausten 6–14 kuvaluettelo, 168 kuvaa. Kentät: `alku` ja `loppu` (`{"cue": "nimi"}`, tarvittaessa `siirto` tai `n`; kuva alkaa siitä, mihin edellinen loppui), `aihe`, `mita_nakyy`, `kuvakoko`, `kamera_missa_ja_minne`, `kamera` (paikka, kohti, mm kartan metreinä), `poika` (paikka tai tyhjä), `valo`, `liike`, `musiikki` |
+| `otoslista.json` | seuraavaksi vuorossa olevien kohtausten kuvaluettelo: nyt 6–8, 70 kuvaa. Kohtausten 9–14 kuvat tehdään, kun ne ovat vuorossa. Kentät: `alku` ja `loppu` (`{"cue": "nimi"}`, tarvittaessa `siirto` tai `n`; kuva alkaa siitä, mihin edellinen loppui), `aihe`, `mita_nakyy`, `kuvakoko`, `kamera_missa_ja_minne`, `kamera` (paikka, kohti, mm kartan metreinä), `poika` (paikka tai tyhjä), `valo`, `liike`, `musiikki` |
 
 **Musiikki** (partituuria ei käytetä, vain ääntä)
 | Tiedosto | Mikä se on |
 |---|---|
 | `musiikki/kuunteluopas.md` | mitä soi, luettavassa muodossa. Koneen tekemä, ei muokata käsin |
 | `musiikki/tapahtumat.json` | 660 kuultua tapahtumaa ja niiden mitatut hetket. **Alkuperäinen kuuntelu, jota ei voi tehdä uudestaan koodilla** |
-| `musiikki/cuet.json` | käsiksen 269 hetkeä: nimi ja tapahtuma, josta aika tulee |
+| `musiikki/cuet.json` | käsiksen 266 hetkeä: nimi ja tapahtuma, josta aika tulee |
 | `musiikki/cuet.py` | antaa ajan nimellä ja tarkistaa kaiken: käsis, cuet, leikkaukset, tiedostoluettelo |
 | `musiikki/levy.py` | mikä levytys soi (`annotations/levytys_osa2.txt`); ohje uudelle levytykselle |
 | `musiikki/rinnan.py` | käsis ja musiikki rinnakkain, isot hetket ilman kuvaa |
@@ -88,7 +90,7 @@ Muuta ei tarvitse lukea ennen työtä.
 | `koe/ranta.py` · `kohtaus1/maisema.py` · `kohtaus1/rantavesi.py` | honka ja järvi; alun ranta, pilvet ja valo; vesi |
 | `kohtaus1/jarvenpohja.py` | järven pohja, johon puukko putoaa: rinne, vesikasvit, valoverkko, kamera |
 | `koe/joutsen.py` · `koe/hirvi.py` | eläimet |
-| `kohtaus2/metsa.py` · `kohtaus2/niitty.py` · `kohtaus2/leikki.py` · `kohtaus2/maki.py` | kuusikko; niitty ja mökki; lauta, tikut ja jäljet; mäen laki |
+| `kohtaus2/metsa.py` · `kohtaus2/niitty.py` · `kohtaus2/leikki.py` · `kohtaus2/maki.py` | kuusikko; niitty ja koti; lauta, tikut ja jäljet; mäen laki |
 | `koe/maalari.py` · `koe/valo.py` · `kohtaus1/maalaa_kuva.py` · `kohtaus1/taulu.py` | vedot, valon värit, siveltimet, apurit |
 | `kohtaus1/maalaus.py` · `kohtaus2/maalaus.py` | kohtauksen ruudut tauluiksi |
 

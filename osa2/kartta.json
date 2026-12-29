@@ -1,33 +1,33 @@
 {
  "huom": "II osan yksi kartta: laskettu, ei kokeiltu kuvassa.",
- "koordinaatisto": "Niityn metrit (kohtaus2/otokset.py): origo on polulla, LAUTA (0,2; -8,0), LASKUPUU (2,55; -10,05). +y = järvelle ja ilta-aurinkoon, -y = metsään, kotiin ja aamuaurinkoon, -x = mäelle, +x = tien puolelle. Kompassissa +y on noin länsi ja +x noin pohjoinen (elokuun loppu, 62. leveysaste). Kulmat: 0 = +y, kasvaa kohti +x:ää. z = 0 niityn polulla, järven pinta -1,15, mäen laki +16,3.\n\nOMAT MITAT, JOTKA KÄÄNNETÄÄN TÄHÄN KARTTAAN (kierto vastapäivään ylhäältä):\n- Alun ranta (kohtaus 1): X = -20 + 0,766x - 0,643y, Y = 77 + 0,643x + 0,766y (kierto 40).\n- Mäki ja rinne: X = -64 + 0,970x - 0,242y, Y = 14 + 0,242x + 0,970y (kierto 14). Molemmilla sama origo: mäen laki (-64, 14).\n- Metsä A, B, C: X = -5,0 + 0,588x - 0,809y, Y = -19,3 + 0,809x + 0,588y (kierto 54). Metsän x = 8,5 on silloin niityn polun pää (0; -12,4).\nNäillä kierroilla aurinko on samassa suunnassa (0) kaikissa kohtauksissa 1-5.\n\nYLEISKUVA: Edessä (+y) on järvi. Vasemmalla on kalliomäki, jonka heinärinne laskee järveen. Mäen ja niityn välissä on lahti, jonka kapea perukka ulottuu etelään. Oikealla lahden rannassa on mökki, ja mökin takana (-y) niitty. Niityn takana ovat metsä, pelto ja koti. Tie kiertää niityn oikealta. Särkkä lähtee mäen puolelta ja kaartuu lahden suun poikki nuotion eteen.\n\nMitat on laskettu, ei kokeiltu kuvassa. Kohdat, joissa koodin nykyiset luvut säilyvät: lauta, mänty, hirvi, koivu, niityn polku, talon paikka, kivi ja puukon putoamispaikka rinteellä.",
+ "koordinaatisto": "Niityn metrit (kohtaus2/otokset.py): origo on polulla, LAUTA (0,2; -8,0), LASKUPUU (2,55; -10,05). +y = järvelle ja ilta-aurinkoon, -y = metsään ja aamuaurinkoon, -x = mäelle, +x = niityn metsäiselle reunalle. Kompassissa +y on noin länsi ja +x noin pohjoinen (elokuun loppu, 62. leveysaste). Kulmat: 0 = +y, kasvaa kohti +x:ää. z = 0 niityn polulla, järven pinta -1,15, mäen laki +16,3.\n\nOMAT MITAT, JOTKA KÄÄNNETÄÄN TÄHÄN KARTTAAN (kierto vastapäivään ylhäältä):\n- Alun ranta (kohtaus 1): X = -20 + 0,766x - 0,643y, Y = 77 + 0,643x + 0,766y (kierto 40).\n- Mäki ja rinne: X = -64 + 0,970x - 0,242y, Y = 14 + 0,242x + 0,970y (kierto 14). Molemmilla sama origo: mäen laki (-64, 14).\n- Metsä A, B, C: X = -5,0 + 0,588x - 0,809y, Y = -19,3 + 0,809x + 0,588y (kierto 54). Metsän x = 8,5 on silloin niityn polun pää (0; -12,4).\nNäillä kierroilla aurinko on samassa suunnassa (0) kaikissa kohtauksissa 1-5.\n\nYLEISKUVA: Edessä (+y) on järvi. Vasemmalla on kalliomäki, jonka heinärinne laskee järveen. Mäen ja niityn välissä on lahti, jonka kapea perukka ulottuu etelään. Oikealla lahden rannassa on koti, ja kodin takana (-y) niitty. Niityn takana ovat metsä, pelto ja koti. Tie kiertää niityn oikealta. Särkkä lähtee mäen puolelta ja kaartuu lahden suun poikki alun rannan eteen.\n\nMitat on laskettu, ei kokeiltu kuvassa. Kohdat, joissa koodin nykyiset luvut säilyvät: lauta, mänty, hirvi, koivu, niityn polku, talon paikka, kivi ja puukon putoamispaikka rinteellä.",
  "paikat": [
   {
    "nimi": "Lauta (LAUTA)",
    "x": 0.2,
    "y": -8,
-   "huomio": "Ennallaan. Tien mutkasta 18 m, männystä 3 m, mökin pihasta 56 m. 29.12.: niitty ylhäältä samasta kamerasta kolme kertaa: 1:28 vain hänen jälkensä, 2:41 toinen ura pihasta lautaa kohti, 8:41 koko reitti."
+   "huomio": "Männystä 3 m, kodin pihasta 56 m. Lauta ja tikut näkyvät vain kohtauksissa 3-5."
   },
   {
    "nimi": "Iso mänty (LASKUPUU)",
    "x": 2.55,
    "y": -10.05,
-   "huomio": "Ennallaan. Piilopaikka (3,1; -10,6) on suojassa niityltä ja laudalta tulevalta lampulta (12:22-12:47), mutta ei mutkasta tulevilta auton valoilta. Siksi 12:50 hän astuu esiin rungon vasemmalle puolelle, noin (2,0; -10,6), ja on siinä valmiiksi suojassa 12:59. 29.12.: niityn puolella kaarnassa raaputettuja ukkoja, miekkoja ja keihäitä; ne erottuvat vain taskulampun viistossa valossa 12:29."
+   "huomio": "Piilopaikka (3,1; -10,6) on suojassa niityltä tulevalta valolta. Sama mänty on isän valokuvassa (9:34). 12:29-12:47: poika istuu rungon metsän puolella, etsijä niityn puolella, selkä samaa runkoa vasten; kamera sivulta (+x), runko keskellä kuvaa. 12:50 hän astuu esiin rungon vasemmalle puolelle, noin (2,0; -10,6)."
   },
   {
    "nimi": "Niitty",
    "x": 5,
    "y": 18,
-   "huomio": "Noin x -30...50, y -12...45, tasainen, z 0...1,6. Metsä rajaa sen takana (y alle -12,6) ja oikealla (x noin 50), lahden perukka vasemmalla (x noin -36)."
+   "huomio": "Noin x -30...50, y -12...45, tasainen, z 0...1,6. Metsä rajaa sen takana (y alle -12,6) ja oikealla (x noin 50), lahden perukka vasemmalla (x noin -36). Koti on järven puoleisessa laidassa."
   },
   {
    "nimi": "Metsän reuna",
    "x": 0,
    "y": -12.6,
-   "huomio": "Ennallaan. Polun aukko kohdassa (0; -12,4). Metsävyö on noin y -13...-75, sen takana on kodin pelto."
+   "huomio": "Ennallaan. Polun aukko kohdassa (0; -12,4): siitä hän juoksee niitylle päivällä 1:15 ja yöllä 8:11."
   },
   {
-   "nimi": "Hirven paikka (HIRVI)",
+   "nimi": "Hirven paikka päivällä (HIRVI)",
    "x": 5.6,
    "y": -17.2,
    "huomio": "Ennallaan. Hirvi seisoo omassa aukossaan metsän reunassa, laudan luota suunnassa 159, ja tukkii polun metsään päin. Siksi hän juoksee mäelle."
@@ -39,46 +39,22 @@
    "huomio": "Ennallaan."
   },
   {
-   "nimi": "Untamon talo metsän takana (hän asuu siellä)",
-   "x": 70,
-   "y": -175,
-   "huomio": "Laudalta 181 m. Näkyy vain 8:48-9:01 ikkunana polun päässä; ikkunassa liikkuu varjo 8:57-9:01. Kuvataan pitkällä polttovälillä puiden välistä, postilaatikolta noin 170 m."
-  },
-  {
-   "nimi": "Kotipolku",
-   "x": 17,
-   "y": -45,
-   "huomio": "Lähtee postilaatikon (14,5; -11,5) vierestä suorana taloon (70; -175), suunta noin 161. Aukon pitää jatkua suorana metsän läpi, muuten ikkuna ei näy 8:48. Hän pysähtyy polun suulle 8:57 ja vetäytyy 9:00 laatikon taakse. Hirvi seisoo omassa aukossaan (5,6; -17,2)."
-  },
-  {
-   "nimi": "Mökki (TALO)",
+   "nimi": "Koti (TALO)",
    "x": -2,
    "y": 50,
-   "huomio": "Nykyisen talon paikka, x -8,6...4,6. Talo on nyt mökki, ei koti. Savu nousee nuotiosta, ei piipusta. Ikkuna, joka syttyy 7:13 ja pimenee 7:31, on länsipäädyssä tai järven puolella."
+   "huomio": "x -8,6...4,6. Ainoa talo. Päivällä tyhjä: piipusta ei nouse savua. Tarvitaan kaksi ikkunaa samaan huoneeseen: järven puolella tai vasemmassa päädyssä (-8,6; 50), joka näkyy rannalle 7:13, ja niityn puolella (-6,6; 47), jolle hän hiipii 9:02-10:00. Ovi ja porras niityn puolella ikkunan vieressä, kolmen askelen päässä siitä. Yöllä ovi on raollaan. Lamppu portaalla 13:53."
   },
   {
-   "nimi": "Mökin piha ja auto",
-   "x": -14,
-   "y": 46,
-   "huomio": "Vasemman (mäen puoleisen) päädyn edessä, joten auto ja takaluukku näkyvät laelta (59 m). Auton keula järvelle päin: valot pyyhkäisevät hänen ylitseen rannassa 7:35 ja osuvat savuun 11:52 samasta paikasta."
-  },
-  {
-   "nimi": "Tie",
-   "x": 57,
-   "y": 22,
-   "huomio": "Piha (-14; 46) - (-12; 60) - mökin takaa (8; 63) - (32; 60) - metsän sisässä (54; 46), (57; 22), (46; 6) - ulos niitylle (30; 0) - mutka - metsään (19; -14), (27; -30), (40; -55). Pihasta mutkaan 158 m. Puiden välissä se kulkee x 50-58, siellä valot vilkkuvat 7:49."
-  },
-  {
-   "nimi": "Tien mutka",
-   "x": 18,
-   "y": -4,
-   "huomio": "Auto tulee suunnasta (30; 0) valot suoraan lautaa kohti ja kääntyy vasemmalle metsään: valo kulkee laudan yli, sitten männyn, sitten metsän reunan. Mänty ei ole laudan edessä: valo ohittaa sen yli 2 m:n päästä. Hän pysähtyy noin kohtaan (6; -2): laudasta 8 m, mutkasta 12 m. 29.12.: etsijän auto jätetään tähän (12:03 jälkeen). Taskulamppu tulee 12:10 täältä ja palaa 12:47 tänne, 12:56 auton valot syttyvät tässä."
+   "nimi": "Kotipiha",
+   "x": -6,
+   "y": 43,
+   "huomio": "Talon niityn puolella. 7:20 lamppu tulee ovesta pihalle. Pihan kolme koivua (-13; 52), (-16; 47), (-12; 57) eivät saa olla ikkunan edessä rannalta katsottuna."
   },
   {
    "nimi": "Kalliomäen laki",
    "x": -64,
    "y": 14,
-   "huomio": "Mäen ja rinteen yhteinen origo, z +16,3. Laelta katsottuna: aurinko suunta 0-3, särkän pää 29 (85 m), nuotio 40 (89 m), piha 57 (59 m), mökki 60 (72 m). Aurinko ja mökki mahtuvat samaan kuvaan 28-30 mm:llä, kun kamera katsoo noin suuntaan 30."
+   "huomio": "Mäen ja rinteen yhteinen origo, z +16,3. Laelta katsottuna: aurinko suunta 0-3, särkän pää 29 (85 m), piha 63 (65 m), koti 60 (72 m). Aurinko ja koti mahtuvat samaan kuvaan 28-30 mm:llä, kun kamera katsoo noin suuntaan 30."
   },
   {
    "nimi": "Nousun alku",
@@ -103,12 +79,6 @@
    "x": -68.6,
    "y": 32.4,
    "huomio": "Rinteen mitoissa (0; 19), ennallaan."
-  },
-  {
-   "nimi": "Marjakori",
-   "x": -95.9,
-   "y": 51.4,
-   "huomio": "Uusi 29.12.: rinteen mitoissa (-22; 44), vadelmapensas mäen juurella metsän reunassa, kaatumispaikasta noin 33 m. 3:36-3:40. Pieni harmaantunut tuohikori, jonka läpi pensas on kasvanut; hän ei koske siihen."
   },
   {
    "nimi": "Kivi rinteellä (KIVI)",
@@ -138,91 +108,67 @@
    "nimi": "Särkkä",
    "x": -43,
    "y": 96,
-   "huomio": "46 m pitkä kaari (-60; 84) - (-53; 92) - (-43; 96) - (-36; 92) - (-30; 88) - (-26,5; 87) - (-21,4; 83,6), leveys 2-3 m, vettä 10-15 cm, hiekkaa. Matala puoli on lahden ja nuotion puolella: hiekkaa, vettä 0,5-0,7 m. Syvä puoli on järven puolella: jyrkkä reuna, 1,7-2 m, mutaa."
+   "huomio": "46 m pitkä kaari (-60; 84) - (-53; 92) - (-43; 96) - (-36; 92) - (-30; 88) - (-26,5; 87) - (-21,4; 83,6), leveys 2-3 m, vettä 10-15 cm, hiekkaa. Matala puoli on lahden puolella: hiekkaa, vettä 0,5-0,7 m. Syvä puoli on järven puolella: jyrkkä reuna, 1,7-2 m, mutaa."
   },
   {
    "nimi": "Särkän pää",
    "x": -21.4,
    "y": 83.6,
-   "huomio": "29.12.: särkkä päättyy syvän reunaan, 2,5 m puukosta. Hän hyppää tästä 4:59. 11:05 ja 13:36 hän seisoo rannan puolella, ks. Syvän reuna."
+   "huomio": "Särkkä päättyy syvän reunaan, 2,5 m puukosta. Hän hyppää tästä 4:59 ja saa jalansijan rinteestä puukon vierestä, (-19,65; 82,4)."
   },
   {
    "nimi": "Puukko pohjalla",
    "x": -19.2,
    "y": 82.4,
-   "huomio": "29.12.: puukko putoaa tähän 0:38, kun hän pysähtyy joutsenten perässä kohtaan (-19,7; 81,0), alun rannan mitoissa (2,8; 2,9). Pohja laskee siinä jyrkästi 1,7 metriin. Sama kuva pohjasta 0:38, 3:05, 5:28, 11:07 ja 13:36, eri valossa."
+   "huomio": "Rinteessä 1,25 m syvällä (z -2,4), 1,4 m reunasta järvelle päin, niin kuin kohtauksen 1 pohjakuvassa (jarvenpohja.py: KOHTA). Kun hän seisoo sen kohdalla varpaillaan, vesi on leuassa. Rannan puoli on 0,2 m, puukon takana rinne putoaa 1,7 metriin. Sama kuva pohjasta 0:38, 3:03, 5:12, 5:28, 5:36, 10:56, 11:48, 11:58 ja 13:36, eri valossa."
   },
   {
    "nimi": "Alun ranta",
    "x": -20.3,
    "y": 76.9,
-   "huomio": "Kohtauksen 1 heittopaikka (-0,32; 0,15). Kameran SUURI paikka on (-9; 67). Rantakallio ja mänty jäävät vasemmalle."
+   "huomio": "Kohtauksen 1 heittopaikka (-0,32; 0,15). Kameran SUURI paikka on (-9; 67). Rantakallio ja mänty jäävät vasemmalle. Kodista 30 m, puiden takana."
   },
   {
    "nimi": "Lahti ja perukka",
    "x": -38,
    "y": 70,
-   "huomio": "Lahti on särkän ja mökin rannan välissä. Perukka jatkuu mäen ja niityn välissä etelään: oikea ranta (-31; 67), (-36; 50), (-36; 25), kärki (-39; 6), vasen ranta (-46; 10), (-50; 30), (-55; 50), (-60; 70). Leveys 8-20 m. Perukka on se järvi, joka näkyy metsästä ja niityn vasemmassa reunassa."
+   "huomio": "Lahti on särkän ja kotirannan välissä. Perukka jatkuu mäen ja niityn välissä etelään: oikea ranta (-31; 67), (-36; 50), (-36; 25), kärki (-39; 6), vasen ranta (-46; 10), (-50; 30), (-55; 50), (-60; 70). Leveys 8-20 m. Perukka on se järvi, joka näkyy metsästä ja niityn vasemmassa reunassa."
   },
   {
    "nimi": "Niemi ja sen männyt",
    "x": -25,
    "y": 111,
-   "huomio": "Kohtauksen 1 niemi: kärki (-29; 102), tyvi (-20; 120). Särkän pään ja niemen välissä on noin 10 m syvää vettä: joutsenten ainoa reitti ruovikosta järvelle. Vain viisi harvaa mäntyä, jotta matala aurinko paistaa runkojen välistä särkälle."
-  },
-  {
-   "nimi": "Nuotio",
-   "x": -7.5,
-   "y": 82.3,
-   "huomio": "Alun rannan mitoissa (13; -4), noin 3 m vedestä, alun ison kuvan oikean reunan ulkopuolella. Pihasta 37 m, näköyhteys mökin kulman ohi on vapaa."
-  },
-  {
-   "nimi": "Tukki",
-   "x": -6.4,
-   "y": 81.1,
-   "huomio": "Nuotion maanpuolella, 1,6 m tulesta: hän istuu kasvot tuleen, veteen ja särkälle päin. Selän takana ovat mökki ja niitty."
-  },
-  {
-   "nimi": "Ruokovalli",
-   "x": -2.2,
-   "y": 88.7,
-   "huomio": "14 m, (-6,7; 83,2) - (2,2; 94,1), rantatörmää pitkin nuotiolta ruovikkoon. Tuli kulkee sen 11:08-11:16, noin 1,8 m/s, joten tuuli puhaltaa lahdelta ruovikkoon päin (+x)."
-  },
-  {
-   "nimi": "Ruovikko",
-   "x": 3,
-   "y": 104.1,
-   "huomio": "Lahden itäinen poukama niemen takana, noin 14 x 14 m: (2; 94), (13; 103), (4; 114), (-6; 104). Joutsenten yöpaikka. 29.12.: joutsenten yöpaikka on lähireunassa noin (0; 95), 14 m nuotiosta: linnut näkyvät 9:34 vaaleina taivaan kajoa vasten, hiillos ei valaise niitä."
+   "huomio": "Kohtauksen 1 niemi: kärki (-29; 102), tyvi (-20; 120). Särkän pään ja niemen välissä on noin 10 m syvää vettä. Niemen takaa joutsenet uivat esiin 13:08. Vain viisi harvaa mäntyä, jotta matala aurinko paistaa runkojen välistä särkälle."
   },
   {
    "nimi": "Polku rannasta metsään",
    "x": -31,
    "y": 27,
-   "huomio": "(-21; 72), (-27; 60), (-31; 40), (-31; 15), (-27; -8), (-18; -24), (-9; -25), (0; -12,4), yhteensä 125 m kapeassa metsäkaistassa perukan ja niityn välissä. Piilosilla-otos N on kohdassa (-7; -21)."
+   "huomio": "(-21; 72), (-27; 60), (-31; 40), (-31; 15), (-27; -8), (-18; -24), (-9; -25), (0; -12,4), yhteensä 125 m kapeassa metsäkaistassa perukan ja niityn välissä. Piilosilla-otos N on kohdassa (-7; -21). Kotipihalta mäelle (9:44) kaistassa on aukko tai matalaa lepikkoä kohdassa (-31; 31), muuten puut peittävät lampun."
   },
   {
    "nimi": "Postilaatikko (KALERVO)",
-   "x": 14.5,
-   "y": -11.5,
-   "huomio": "Uusi 29.12.: metsän reunassa mutkan vieressä, kotipolun suulla; polku kotiin lähtee tästä. Nimi on tielle päin olevassa kyljessä. Luetaan 8:44 auton takavalojen punaisessa valossa, 8:48 sama laatikko tummana. Malli I osan postilaatikosta (p05), ilman UNTAMO-tarraa. 29.12.: sama malli kuin I osassa (elokuva/talo.py: postilaatikko), vain KALERVO. 8:45 läheltä: kansi ruostunut kiinni, horsma kasvanut yli."
-  },
-  {
-   "nimi": "Ruovikon suu",
-   "x": -4.0,
-   "y": 96.0,
-   "huomio": "Uusi 29.12.: hän on tässä 11:29-11:58 ja 13:04-13:30. Ainoa aukko palaneiden korsien välissä: 13:13 poikanen lähtee korsien välistä 6-7 m päästä ja pysähtyy 13:20 hänen eteensä. Pihan auton valot (-14; 46) osuvat häneen vapaasti, 51 m. Viisi mustaa kortta seisoo hänestä 1,5-3 m sivulla niin, että kääntyvä valokiila osuu niihin yksi kerrallaan 11:54. Pohja on kaatumiskohdassa 11:42 noin 0,3 m syvällä, muualla 0,5 m."
-  },
-  {
-   "nimi": "Pihan reuna 7:45-8:02",
-   "x": -20.0,
-   "y": 52.0,
-   "huomio": "Uusi 29.12.: tähän asti hän juoksee auton perään, seisoo 7:59 ja lähtee 8:02 niityn yli mutkaa kohti (6; -2), noin 60 m."
+   "x": -7,
+   "y": 37,
+   "huomio": "Pihan reunassa niityn puolella, noin 10 m ikkunasta. Sama malli kuin I osassa (elokuva/talo.py: postilaatikko), vain nimi KALERVO. Näkyy 8:57."
   },
   {
    "nimi": "Syvän reuna rannan puolella",
-   "x": -17.3,
-   "y": 80.8,
-   "huomio": "29.12.: tässä hän seisoo 11:05-11:20 ja 13:36-13:42. Puukko 2,5 m edessä, tuli 10 m takana. 13:46 hän nousee pari metriä sivummalla matalassa, vesi reisiin."
+   "x": -19.7,
+   "y": 81.0,
+   "huomio": "Hiekkareuna, josta rinne alkaa (0:36). Yöllä hän kahlaa tästä rinnettä alas 10:34-11:05, joka askel 15-20 cm syvemmälle. Aamulla 13:04-13:42 hän seisoo askelen puukosta rantaan päin, noin (-19,4; 81,8), vesi vyötäröllä."
+  },
+  {
+   "nimi": "Laskukuusi ja tuuhea kuusi",
+   "x": -7,
+   "y": -21,
+   "huomio": "Iso kuusi, jota vasten hän laskee 0:53, ja sen vieressä tuuhea nuorempi kuusi, jonka oksat ulottuvat maahan: sen alle hän heittäytyy 7:45. Niityn aukkoon (0; -12,4) 11 m."
+  },
+  {
+   "nimi": "Hirven paikka yöllä",
+   "x": -14,
+   "y": 22,
+   "huomio": "8:17-8:47 korkeassa heinässä, kotipihalta 23 m. Musta vaaleaa länsitaivasta vasten, kun kamera katsoo järvelle päin."
   }
  ],
  "reitit": [
@@ -232,43 +178,38 @@
   "4:12-4:27 kivi - rinteen ranta: 70 m alamäkeä, 15 s, noin 4,7 m/s. Sopii. Hän tulee kuusten varjosta kohdassa, jossa vettä on vielä 5-10 m päässä.",
   "4:27-4:45 rantaviivaa särkän tyvelle: 40-50 m, 18 s, 2,5-3 m/s, hän ei pysähdy. 4:33 laaja kuva järveltä, 4:43 pilvi, ja 4:45 hän on särkän tyvellä.",
   "4:45-5:00 särkkä: 46 m vedessä ja kolme hyppyä, 15 s, noin 3 m/s. Sopii.",
-  "3:30-3:46 kaatumispaikka - ylös - metsän reunan vadelmapensas (33 m, leikkaus 3:36) - takaisin kivelle 22 m juosten.",
-  "5:04-5:21 hän seisoo rinteessä noin metrin päässä puukosta, vesi leuassa. 5:13 jalka ei yllä.",
-  "6:18 aallot tulevat järveltä (suunnasta 320) ja heittävät hänet matalaan rantaveteen (-19,4; 78,4), 4 m puukosta. Siinä hän potkii järveä 6:26-6:32. 6:46 leikkaus on vaahdossa: hän seisoo vesirajassa (-20,3; 77,2). 7:03 hän istuu rantakallion suojassa.",
-  "7:20-8:02 ranta - pihan reuna (-20; 52): 25 m. Hän kävelee 7:20, juoksee 7:25 alkaen, jää valoihin 7:35 ja juoksee auton perään. 7:45 pihan reunassa, seisoo 7:59.",
-  "8:02-8:33 pihan reuna - niityn poikki melkein mutkaan (6; -2): noin 60 m. 8:04-8:08 vuorotellen hän ja valot, 8:11-8:33 noin 2,5-3,5 m/s heinässä. Sopii.",
-  "7:35-8:33 auto pihasta mutkaan: 158 m, 58 s. Pihasta metsään noin 15 km/h, metsässä 5-6 km/h: hidastus jää kuviin, joissa autoa ei näy.",
-  "8:41 toiset jäljet: piha (-14; 46) - lauta - männyn ympäri - takaisin pihaan, noin 57 m suuntaansa.",
-  "8:48-8:57 laudan luota postilaatikolle (14,5; -11,5): 14 m, kävellen. Sopii täpärästi. 9:00 hän vetäytyy laatikon taakse.",
-  "9:01-9:02 metsän reuna - mökin piha: 60 m. Leikkaus: 9:02 kuva alkaa tyhjästä pihasta.",
-  "9:17-9:20 piha - nuotio: 37 m. Leikkaus: 9:17 hän näkee hiilloksen, 9:20 hän on perillä.",
-  "11:02-11:05 nuotio - syvän reuna rannan puolella: 10 m kahlaten. Leikkaus koko lahteen 11:02, ja 11:05 hän on perillä.",
-  "11:20-11:29 syvän reuna - ruovikon suu (-4; 96): 20 m vedessä. Näytetään ensimmäiset askeleet, sitten tuli ja kipinät 11:23-11:28, ja 11:29 hän on perillä.",
-  "11:58-12:03 lahti - mänty: noin 95 m. Leikkaus tarvitaan.",
-  "12:10-12:29 taskulamppu: tien mutka - lauta 18 m, lauta - mänty 3 m. Etsijästä näkyy vain valo.",
-  "13:13-13:36 poikanen: korsien välistä ruovikon suulle hänen eteensä 6-7 m (13:13-13:20), ohi 13:30 järvelle muiden luo. 13:36 leikkaus: hän on syvän reunalla rannan puolella.",
-  "13:36-13:54 syvän reuna - ranta - metsäpolku: 13:46 hän nousee pari metriä sivummalla matalassa, 13:53 leikkaus polulle.",
-  "12:47-12:56 taskulamppu - tien mutka: 18 m, auto odottaa siinä.",
-  "Kaukaiset valot 11:02: auto pysähtyy tielle metsän taakse, noin (40; -55), ja kääntyy takaisin. Särkältä (-36; 92) ne näkyvät mökin oikealta puolelta runkojen välistä."
+  "3:30-3:46 kaatumispaikka - ylös - metsän reuna (33 m, leikkaus 3:36) - takaisin kivelle 22 m juosten.",
+  "5:04-5:33 hän seisoo rinteessä (-19,65; 82,4), puukosta 0,4 m sivussa, vesi leuassa.",
+  "6:18 aallot tulevat järveltä (suunnasta 320) ja heittävät hänet matalaan rantaveteen (-19,4; 78,4), 4 m puukosta. Siinä hän potkii järveä 6:26-6:32. 6:46 leikkaus on vaahdossa: hän seisoo vesirajassa (-20,3; 77,2). 7:03 hän istuu rantakallion suojassa (-20,4; 75,6).",
+  "7:25-7:45 poika: ranta - metsäpolku 35 m (7:25-7:36), sitten leikkaus syvemmälle metsään: kuusen alla (-7; -21) 7:45.",
+  "8:04-8:34 poika: kuusi - polun aukko (0; -12,4) 11 m - kaartaen niityn halki hirvelle (-14; 22), noin 60 m, 2,5-3 m/s heinässä.",
+  "7:20-8:43 lamppu: ovi - piha - rannan reuna (-18; 66) 7:25 - metsäpolku - kuusen luona 7:59 - niityn aukko 8:23 - uraa pitkin hirven eteen (-11; 17) 8:37 - perääntyy 8:41.",
+  "8:45-9:17 poika: hirven luota pihan reunaan 17 m (8:57 postilaatikko), ikkunalle 10 m. 8:47 välissä kuluu aikaa.",
+  "8:48-9:44 lamppu: niitty - perukan eteläpää (-39; 0) - mäen laki (-64; 14), noin 110 m. 9:01 se häviää perukan puiden taakse. 9:44-10:49 laella, 10:53 rinteen puolelle.",
+  "10:00-10:14 poika: piha - ranta 36 m. Aikaa kuluu paljon: kuu on siirtynyt järven ylle.",
+  "10:17-11:05 poika: ranta (-20; 79) - reuna (-19,7; 81) - rinnettä alas 2 m puukon ohi. 11:22-11:42 samaa reittiä takaisin ylös puukolle.",
+  "11:25-11:52 lamppu: mäen laki - perukan pää - piha (-14; 46), 85 m juosten, 27 s, noin 3 m/s. Pihalta valo yltää puukolle (37 m).",
+  "11:58-12:03 poika: pimeässä vettä pitkin rantakallion taakse ja männylle, 95 m. Leikkaus, aikaa kuluu.",
+  "12:10-12:29 lamppu: ranta - piha - niityllä (-12; 4) - pysähtyy (-3; -2) 12:16 - mänty 12:29, poikaan nähden niityn puolella. 12:47-13:02 mänty - niityn reuna (-9; -8) 12:56 - metsän reunan taakse (-12; -12,6).",
+  "13:08-13:50 joutsenet: niemen takaa (-27; 104) - poikanen pojan eteen (-19,3; 83,0) 13:20 - 13:42 takaisin emon luo (-23; 93) 13:50.",
+  "13:53 poika: ovelle portaan lampun ohi, 5 m."
  ],
- "aurinko": "Suunta on kartan kulma (0 = +y, kasvaa kohti +x:ää). Laskettu elokuun lopulle 62. leveysasteelle: laskiessaan aurinko siirtyy oikealle noin 2 astetta jokaista korkeusastetta kohti.\n- Kohtaukset 1-4: suunta 0, korkeus 10 astetta (kohtaus 1 on maalattu 16 asteella, ero ei näy). Varjot lankeavat kohti metsää.\n- Kohtaus 5: suunta 0-3, korkeus 10-8. Laelle tultaessa aurinko on suoraan järven yllä, rinteen mitoissa 14 astetta oikealla niin kuin koodissa jo on.\n- Kohtaus 6: suunta 8 - 15, korkeus 6 - 3. Kuusten varjo nousee rinnettä ylös ja ohittaa kiven. Kivi jää varjoon 3:58, ja alhaalla järvi on yhä auringossa.\n- Kohtaus 7: suunta 15-18, korkeus 3-2. Rannalla ja särkällä valo tulee järveltä matalalta; niemen harvat rungot eivät saa peittää sitä. Pilvi nousee mäen alarinteen metsän takaa (suunta noin -90, leveä) ja leviää auringon eteen 5:21.\n- Kohtaus 8: pilvi, valona salamat. 7:03 aurinko on laskenut suuntaan 20, ja sinne jää kajo. Sitten yksi valo: mökin ikkuna, suunta 145 rannasta.\n- Kohtaus 9: auton valot, ensin pihasta järvelle, sitten tieltä. 8:34 ne tulevat laudalle oikealta (+x). Lopuksi takavalot metsässä.\n- Kohtaus 10: talon ikkuna suunnassa 161 (sammuu 9:01) ja hiillos nuotiolla.\n- Kohtaukset 11-12: tuli nuotiolta. Särkällä valo tulee hänen takaansa, ja palava ruovikko valaisee hänet oikealta. Auton valot tulevat pihasta (-14; 46) savuun.\n- Kohtaus 13: taskulamppu laudan suunnasta, auton valot mutkasta oikealta.\n- Kohtaus 14: aurinko nousee suunnassa 160 eli metsän ja kodin takaa. Alun kuvassa (SUURI katsoo järvelle) se on kameran takana: pehmeä valo osuu häneen ja linnun rintaan edestä. Loppukuva 13:50 on palaneen ruovikon länsireunasta (-3,5; 104,5) korsien välistä lahdelle: linnut (-16; 95) auringossa, hän (-15,8; 82,2) kauempana metsän ja mökin varjossa. Aurinko jää juuri kuvan vasemman reunan ulkopuolelle, ja se on puiden latvoissa, kun se on noin 8 asteessa.",
+ "aurinko": "Suunta on kartan kulma (0 = +y, kasvaa kohti +x:ää). Laskettu elokuun lopulle 62. leveysasteelle: laskiessaan aurinko siirtyy oikealle noin 2 astetta jokaista korkeusastetta kohti.\n- Kohtaukset 1-4: suunta 0, korkeus 10 astetta (kohtaus 1 on maalattu 16 asteella, ero ei näy). Varjot lankeavat kohti metsää.\n- Kohtaus 5: suunta 0-3, korkeus 10-8. Laelle tultaessa aurinko on suoraan järven yllä, rinteen mitoissa 14 astetta oikealla niin kuin koodissa jo on.\n- Kohtaus 6: suunta 8 - 15, korkeus 6 - 3. Kuusten varjo nousee rinnettä ylös ja ohittaa kiven. Kivi jää varjoon 3:58, ja alhaalla järvi on yhä auringossa.\n- Kohtaus 7: suunta 15-18, korkeus 3-2. Rannalla ja särkällä valo tulee järveltä matalalta; niemen harvat rungot eivät saa peittää sitä. Pilvi nousee mäen alarinteen metsän takaa (suunta noin -90, leveä) ja leviää auringon eteen 5:21.\n- Kohtaus 8: pilvi, valona salamat. 7:03 aurinko on laskenut suuntaan 20, ja sinne jää kajo. Sitten yksi valo: kodin ikkuna, suunta 145 rannasta.\n- Kuu (melkein täysi, elokuun loppu, 62. leveysaste; laskettu): kello 22.30 korkeus noin 11 astetta, suunta 233 eli metsän takana. Kello 3-4 korkeus 14-10 astetta, suunta 300-314 eli järven yllä, alun rannalta katsottuna vasemmalla. Kuun silta näkyy siis rannasta vasta aamuyöllä.\n- Kohtaus 9 (noin 22.30): taivas on vielä vaalea luoteessa järven yllä (suunta noin 48), ja kuu nousee metsän latvojen takaa. Hirvi kuvataan vaaleaa taivasta vasten. Kuvan kirkkain valo on taskulamppu.\n- Kohtaus 10: kodin ikkuna, ja kaukana mäellä lamppu pihalta suunnassa 243, 13 asteen korkeudella.\n- Kohtaukset 11-12 (noin 3.30): kuu järven yllä, sen silta vedessä; 11:52 taskulamppu pihan suunnasta (172) eli hänen selkänsä takaa rannalta.\n- Kohtaus 13: taskulamppu männyn takana niityn puolella. Kuu on matalalla järven yllä (noin 7 astetta, suunta 320) ja menee pilveen 13:02.\n- Kohtaus 14: aurinko nousee suunnassa 160 eli metsän ja kodin takaa. Alun kuvassa (SUURI katsoo järvelle) se on kameran takana. Metsän varjo peittää rannan: valo osuu ensin kauas järvelle, ja sen raja liukuu rantaa kohti. 13:50 linnut (-23; 93) ovat valossa ja poika (-19; 81) varjossa.",
  "ristiriidat_nykyiseen_koodiin": [
   "kohtaus2/otokset.py AURINKO: mäellä ja rinteellä aurinko on 14 astetta sivussa, niityllä 0, vaikka välissä on vain 15 sekuntia. Lukua ei muuteta, vaan mäki ja rinne asetetaan karttaan 14 astetta käännettyinä.",
   "kohtaus2/otokset.py korkeus('maki') ja korkeus('rinne'): sama laki, kaksi eri maastoa. Mäessä on y 5,5:n jälkeen jyrkänne (z -19, kun y = 30, ja -78, kun y = 100), rinteessä loiva heinä (-4,5 ja -16,3). Jyrkänteen tilalle tulee rinne, jotta kallio ja heinärinne ovat samassa kuvassa.",
-  "kohtaus2/otokset.py korkeus('rinne'): rinne on äärettömän leveä ja ranta suora viiva y = 100. Oikealla (x' yli 20) pitää olla lahti jo y' 67:stä alkaen, ja vasemmalla rinne loppuu metsään. D18 katsoo sivulta juuri sinne: taustalla kuuluu näkyä lahti ja mökki.",
+  "kohtaus2/otokset.py korkeus('rinne'): rinne on äärettömän leveä ja ranta suora viiva y = 100. Oikealla (x' yli 20) pitää olla lahti jo y' 67:stä alkaen, ja vasemmalla rinne loppuu metsään. D18 katsoo sivulta juuri sinne: taustalla kuuluu näkyä lahti ja koti.",
   "kohtaus2/maki.py: järvi on 92 m laen alapuolella, rinteessä ja tässä kartassa noin 17,5 m. raaka.py:ssä on samat kaksi eri lukua. JARVI_Z muutetaan noin -17,5:een ja kaukomaan korotus tarkistetaan sen mukaan.",
-  "kohtaus2/maki.py: laen alla on kuusimetsä (y yli 16) ja kaukomaa alkaa 90 m:stä. Puuttuvat heinärinne, lahti, särkkä, mökki, nuotion savu, auto, ja niitty. Lähimaa otetaan kartasta, oikea korkeusmalli jää vasta järven takaisille saarille.",
+  "kohtaus2/maki.py: laen alla on kuusimetsä (y yli 16) ja kaukomaa alkaa 90 m:stä. Puuttuvat heinärinne, lahti, särkkä, koti ja niitty. Lähimaa otetaan kartasta, oikea korkeusmalli jää vasta järven takaisille saarille.",
   "kohtaus2/maki.py, mäen nousu: nousun alku on vain 4,4 m lakea alempana eli 12 m niityn yläpuolella. Piilotettu 51 m matka nousee loput. D9 ja D11 katsovat suoraan alas polkua, mutta niityn metsän reuna ja koivu ovat mäen mitoissa suunnassa (59; -45), alhaalla oikealla. Otoksen kamera käännetään tai kuvaan jää vain mäen oma metsä.",
-  "kohtaus2/niitty.py jarvi() ja maa(): järvi on pelkästään vasemmalla (rantaviiva x noin -45) eikä talon takana. Kartassa vasemmalla on vain 8-20 m leveä perukka, sen takana mäki, ja iso järvi on edessä mökin takana.",
-  "kohtaus2/niitty.py metsa(): kaukometsä kulkee talon takana (-40; 124) - (0; 113) - (47; 92). Siinä kohdassa ovat ruovikko, niemi ja järvi. Oikean reunan metsä (x noin 50) sopii ja siitä tulee tien metsä.",
+  "kohtaus2/niitty.py jarvi() ja maa(): järvi on pelkästään vasemmalla (rantaviiva x noin -45) eikä talon takana. Kartassa vasemmalla on vain 8-20 m leveä perukka, sen takana mäki, ja iso järvi on edessä kodin takana.",
+  "kohtaus2/niitty.py metsa(): kaukometsä kulkee talon takana (-40; 124) - (0; 113) - (47; 92). Siinä kohdassa ovat niemi ja järvi. Oikean reunan metsä (x noin 50) sopii.",
   "kohtaus2/niitty.py: mäkeä ei ole lainkaan. Otoksen P kuvaan se ei tule (laki on 66 astetta vasemmalla, kuvan reuna 38), mutta D6b katsoo suoraan sitä kohti: siihen tarvitaan mäen hahmo taustalle.",
-  "kohtaus2/niitty.py talo: koodissa talo on koti, käsiksessä mökki. Ikkunat ovat vain niityn puolella, joten järven puolelle tai länsipäätyyn tarvitaan ikkuna. Auto, piha ja tie puuttuvat, ja kolme koivua (-13; 52), (-16; 47) ja (-12; 57) seisoo pihan ja tien kohdalla. Oikea koti puuttuu kokonaan.",
+  "kohtaus2/niitty.py talo: ikkunat ovat vain niityn puolella. Tarvitaan ikkuna, joka näkyy rannalle, ovi ja porras niityn puolelle, piha ja postilaatikko. Kolme koivua (-13; 52), (-16; 47) ja (-12; 57) seisoo ikkunan ja rannan välissä.",
   "kohtaus2/niitty.py KIERTO 54 ja kohtaus1/rantavesi.py AURINKO -40: kohtauksen 1 aurinkoa on siirretty kierron tekemisen jälkeen. Rannan oikea kierto on nyt 40, metsän 54.",
   "kohtaus2/metsa.py ja otokset A ja B (maalattu): järvi on 10-14 m polusta vasemmalla. Kartassa siellä on ensin metsää ja niityn kulma, ja perukka on noin 44 m päässä. Ero ei näy katsojalle. Järven suunta on oikea.",
-  "kohtaus1/maisema.py: rannan takana on metsänreuna (viisi mäntyä kohdissa (-20; 53)...(1; 67)), ja kartassa siinä ovat rantaniitty ja mökki. Männyt jäävät mökin pihapuiksi. Kohtauksessa 8 ikkuna näkyy niiden välistä, joten puut (-13; 55) ja (-7; 57) eivät saa olla ikkunan edessä.",
-  "kohtaus1/maisema.py: nuotio, tukki, ruokovalli ja ruovikko puuttuvat. Ne on sijoitettu ison alkukuvan oikean reunan ulkopuolelle, joten maalattuja ruutuja ei tarvitse muuttaa. Kohtauksessa 14 kamera kääntyy oikealle, ja palanut ruovikko tulee kuvaan.",
-  "kohtaus1/rantavesi.py pohja(): pohja laskee tasaisesti 5,5 cm metrillä, särkkää ei ole. Kohdassa, jossa vesi on 'liian syvää' (2,8; 2,9), sitä on vain noin 20 cm, särkän kohdalla noin 65 cm. Uusi pohja kohtauksiin 1 ja 7-14: sisäpuoli 0,5-0,7 m, särkkä 0,12 m, ulkoreuna jyrkkä 1,7-2 m ja mutaa.",
-  "kohtaus1/otokset.py otos h: hän lähtee rannasta kuvassa oikealle, kartalla mökin rantaa kohti, mutta metsään polku menee vasemmalta. Kuva saa jäädä: polku kääntyy kuvan ulkopuolella, ja 0:53 on leikkaus.",
-  "Käsis 13, 12:59: auton valot tulevat mutkasta oikealta juuri siihen kohtaan, jossa hän piiloutuu lampulta. Tarina ei muutu, mutta hänen pitää olla silloin rungon vasemmalla puolella (2,0; -10,6), ja tikku-ukon mittaus rungosta tehdään siihen paikkaan."
+  "kohtaus1/maisema.py: rannan takana on metsänreuna (viisi mäntyä kohdissa (-20; 53)...(1; 67)), ja kartassa siinä on koti. Männyt jäävät pihapuiksi. Kohtauksessa 8 ikkuna näkyy niiden välistä, joten puut (-13; 55) ja (-7; 57) eivät saa olla ikkunan edessä.",
+  "kohtaus1/rantavesi.py pohja(): pohja laskee tasaisesti 5,5 cm metrillä, särkkää ei ole. Kohtauksessa 1 on nyt kuoppa (rantavesi.KUOPPA) ja oma pohjakuva (jarvenpohja.py). Kohtauksiin 7-14 tarvitaan sama rinne koko rantaan: matala 0,2 m, puukko 1,25 m, syvä 1,7 m, ja särkkä 0,12 m.",
+  "kohtaus1/otokset.py otos h: hän lähtee rannasta kuvassa oikealle, kartalla kotirantaa kohti, mutta metsään polku menee vasemmalta. Kuva saa jäädä: polku kääntyy kuvan ulkopuolella, ja 0:53 on leikkaus."
  ]
 }
