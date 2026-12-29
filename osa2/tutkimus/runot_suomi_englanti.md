@@ -1,6 +1,6 @@
 # Runot 31–36 suomeksi ja englanniksi: mitä niissä tapahtuu
 
-Luettu 27.12.2026: runot 31, 33 ja 34 kokonaan, 32 alku ja loppu (väli 33–542 on karjaloitsua, silmäilty), 35–36 lapsuutta valaisevilta osin. Säenumerot (31:57) on laskettu tekstistä ja täsmäävät Kirbyn numeroihin. Säkeet on kopioitu ja tarkistettu koneella.
+Luettu 27.12.2026 osittain ja **29.12.2026 kokonaan, runot 31–36 suomeksi ja Kirbyn englanniksi** (luku 9). Säenumerot (31:57) on laskettu tekstistä ja täsmäävät Kirbyn numeroihin. Säkeet on kopioitu ja tarkistettu koneella.
 
 **Lähteet:** suomi [Gutenberg 7000](https://www.gutenberg.org/cache/epub/7000/pg7000.txt) (runon 34 alussa painovirhe "Kullero") · Kirby 1907 [33089](https://www.gutenberg.org/cache/epub/33089/pg33089.txt) · Crawford 1888 [5186](https://www.gutenberg.org/cache/epub/5186/pg5186.txt).
 **AK** = [Avoin Kalevala](https://editiot.finlit.fi/exist/apps/kalevala/runot/runo_31.xml) (SKS), sananselitykset ja kommentaarit; ne nojaavat Turuseen 1979 ja Jussilaan 2009. **L** = Lönnrotin oma selitys, AK:n siteeraamana. Kotuksen sanakirjat eivät auenneet (403).
@@ -262,3 +262,25 @@ Luin runot 31 ja 33–36 kokonaan molemmilla kielillä ja runosta 32 alun ja lop
 - Runon 32 loitsuosa (n. 33–480): ei luettu nyt.
 - Runo ei kerro pojan ikää, veitsen antajaa eikä sitä, miten äiti pääsi pois Untamolasta.
 - Suomen lasten nykytilanne ja onnellisuustilastot eivät kuuluneet tähän tehtävään, eikä niistä ole tässä mitään tarkistettua.
+
+## 9. Koko Kullervo-jakso luettuna osien 3–5 kannalta (29.12.2026)
+Kysymys oli: mitkä lapsuuden asiat (runot 31–33) selittävät sen, mitä tapahtuu runoissa 34–36. Taulukko kuvista on `EHDOTUS.md`:n luvussa 4h.
+
+**Uutta verrattuna aiempiin lukuihin**
+- **Runo 32 on lapsuuden kylmin kohta.** Noin 510 säettä emäntä pyytää suojelusta lehmille: "saata karjani kotihin, / etehen hyvän emännän" (32:269–270), "Kotihinne tullaksenne / vaimot valkean tekevät" (32:283–284, Kirby: *And the women fire will kindle*). Paimenesta hän sanoo vain, että jos tämä on kurja, pajusta saa paremman (32:63–66). Poika saa kiven.
+- **Piiloutuminen.** Äiti: "Onpa suurta Suomen nientä (…) piillä miehen pillojansa, / hävetä pahoja töitä" (35:351–354, *For a man to hide from evil*). AK: *piillä* = piiloutua. Kullervo: "Enkä lähe piilemähän, / en, paha, pakenemahan" (35:361–362). Kirbyn *a wicked outcast* on hänen lisäyksensä: suomeksi "minä paha en pakene".
+- **Molemmat huutavat samalta mäeltä.** Äiti huutaa tytärtä (34:231–246), tytär kotia (35:231–240), ja metsä vastaa kummallekin samoin sanoin: "Elä huua". He eivät koskaan kuulleet toisiaan.
+- **Sisko katosi lapsena:** "Ennen lasna ollessani / emon ehtoisen eloilla" (35:217–218). AK: *vaapukka* = vadelma. "alle vaaran" = mäen juurelle.
+- **Nimet kysytään liian myöhään:** vasta aamulla (35:189–216).
+- **Kiukaan kivet ja pihlaja** (36:249–250) jäävät **Untamon** talosta, eivät Kalervon. Kalervon talo "tasoittivat tantereksi" (31:70, *Like a level field they made it*).
+
+**Sanat, jotka olisi voinut ymmärtää väärin**
+| Sana | Merkitys | Lähde |
+|---|---|---|
+| "tule ei päivä **polvenensa**" 34:69 | ei koskaan, ei polvien kohdalle | AK |
+| **kirjoittaa, piikkonen, kirjoitus** 31:187–190 | piirtää, piikki tai naula, piirustus | AK |
+| **tinarinta** 35:134 | tyttö, jolla on tinakoriste rinnassa | AK |
+| **kana, lintu** 34:215–216 | hellittelynimi tytölle, ei lintu | AK |
+| **kaltoin** 35:7 | tylysti, väärin | AK |
+| **sihertää** 36:282 | itkeä hiljaa | AK |
+| "**orja poikana omana**" 31:202 | kuin oman poikansa; Kirbyltä puuttuu | luettu rinnakkain |

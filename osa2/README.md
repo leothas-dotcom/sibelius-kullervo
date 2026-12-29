@@ -77,6 +77,8 @@ Ensimmäinen koko käsis näytti valmiilta, ja jokainen aika osui musiikkiin. Si
 **10. Esine ei vaihda paikkaa leikkauksessa.** Kun puukko, tikku tai vaate on seuraavassa kuvassa eri paikassa, katsoja on nähnyt, kuka sen siirsi ja milloin hän ehti (Niko 29.12.: puukko makasi heinässä ja sekunnin päästä se oli tupessa). Jos otetta ei voi näyttää, hän on selin tai heinän takana niin kauan kuin se oikeasti kestää.
 **11. Oma perustelu ei ole todiste.** Olin perustellut toisen katoamisen huolellisesti, ja silti se oli toistoa. Jos kolme lukijaa sanoo saman, he ovat oikeassa.
 Tämä tehdään kerran, ja viat korjataan kerralla. Lukijoita ei kierrätetä uudestaan ja uudestaan.
+12. **Uusi esine tai nimi haetaan ensin Nikon sanoista** (`grep` tiedostoon `docs/tuotanto.md`): onko hän jo nähnyt sen ja mitä hän sanoi. 29.12. tarra UNTAMO oli jo käsiksessä, kunnes löytyi, että hän oli torjunut sen 24.12.
+13. **II osa pohjustaa osat III–V** viattomilla kuvilla, joita ei selitetä. Perustelu on taulukossa `EHDOTUS.md` 4h. Yksi asia näkyy kerran.
 
 ## Näin teen kohtauksen
 Niko antaa suunnan, ja minä pidän huolen yksityiskohdista. Järjestys on kuuntelu → käsis → kuvat. Nämä ovat tapoja, eivät portteja: mikään ei pysäytä työtä, mutta näitä mietitään oikeasti.
@@ -106,6 +108,8 @@ Kohtauksen omassa kansiossa saa olla vain otoslista, liikkeiden valinta ja se, m
 | Heinäniitty, talo, polku, puuska, jälki | `kohtaus2/niitty.py`, `leikki.py` | `metsa.py: heina` (niityn reuna otoksessa C) |
 | Järvi ja vesi | `kohtaus1/rantavesi.py: jarvivesi` = Blenderin Ocean-aallot ja oikea läpikuultava vesi (taitekerroin 1,333, humus tummentaa) | `rantavesi.vesi` (vanha), `metsa.py: jarvi`, `niitty.py: jarvi` (kaukana näkyvä pinta) |
 | Isän puukko, tuppi ja vyö | `kohtaus1/poika8.py: _puukko_vyolle` (`h.puukko` ja `h.hela` piilotetaan, kun tuppi on tyhjä) | – |
+| Postilaatikko (vain KALERVO) | malli I osasta, `elokuva/talo.py: postilaatikko`; 8:45 kansi ruostunut kiinni | nimeä UNTAMO ei käytetä missään (Niko 24.12.) |
+| Mökin auto | tekemättä; näkyvissä vain valot, toinen kirkas ja toinen kellertävä: 7:31, 8:34, 11:52, 12:56 | – |
 | Hirvi | `koe/hirvi.py` (seisoo paikallaan, vain pää kääntyy); paikka `kohtaus2/otokset.py: HIRVI` | – |
 | Mäen laki ja järvimaa | `kohtaus2/maki.py` | – |
 | Heinärinne alas rantaan | muoto `kohtaus2/otokset.py: korkeus("rinne")`, kivi `KIVI`; Blender-näyttämö tekemättä | – |

@@ -709,8 +709,17 @@
    "kasis": "3:36",
    "tapahtuma": "3.36a",
    "kohta": "alku",
-   "teko": "kolmas: hän etsii jo sieltä, missä ei ole edes käynyt.",
+   "teko": "kolmas: hän etsii jo metsän reunasta, missä ei ole edes käynyt.",
    "huomio": "Kolmas alku pitää paikkansa, mutta musiikki ei nopeudu tässä: lause alkaa pitkällä Cis:llä. Sävelmä tiivistyy vasta 3:42, joten nopeampi liike sopisi paremmin sinne."
+  },
+  {
+   "nimi": "marjakori_pensaassa",
+   "kohtaus": 6,
+   "kasis": "3:39",
+   "tapahtuma": "3.39a",
+   "kohta": "alku",
+   "teko": "melodia huokaa taas, ja hän löytää jotain muuta: vadelmapensaassa on pieni harmaa tuohikori, ja pensas on kasvanut sen läpi. Joku lapsi on kauan sitten lähtenyt marjaan, eikä kukaan ole hakenut koria pois.",
+   "huomio": ""
   },
   {
    "nimi": "askeleet_tihenevat",
@@ -718,7 +727,7 @@
    "kasis": "3:40",
    "tapahtuma": "3.40a",
    "kohta": "alku",
-   "teko": "askeleet tihenevät, ja",
+   "teko": "hän peruuttaa siitä, askeleet tihenevät, ja",
    "huomio": ""
   },
   {
@@ -1366,7 +1375,7 @@
    "kasis": "7:31",
    "tapahtuma": "7.31a",
    "kohta": "alku",
-   "teko": "ikkuna pimenee, ja pihalla syttyy kaksi auton valoa.",
+   "teko": "ikkuna pimenee, ja pihalla syttyy kaksi auton valoa, toinen kirkas ja toinen kellertävä.",
    "huomio": ""
   },
   {
@@ -1564,7 +1573,16 @@
    "kasis": "8:44",
    "tapahtuma": "8.44a",
    "kohta": "alku",
-   "teko": "orkesteri putoaa pois. Auton takavalot valaisevat punaisella metsän reunan ja vanhan postilaatikon, jossa lukee KALERVO, sama nimi kuin tupessa. Sitten ne katoavat metsään.",
+   "teko": "orkesteri putoaa pois. Auton takavalot valaisevat punaisella metsän reunan ja vanhan postilaatikon, jossa lukee KALERVO, sama nimi kuin tupessa.",
+   "huomio": ""
+  },
+  {
+   "nimi": "laatikko_ruostunut_kiinni",
+   "kohtaus": 9,
+   "kasis": "8:45",
+   "tapahtuma": "8.45a",
+   "kohta": "alku",
+   "teko": "kaiun alta paljastuu hiljainen sointu, joka on soinut siellä koko ajan, ja näemme laatikon läheltä: kansi on ruostunut kiinni, ja horsma on kasvanut sen yli. Kalervolle ei ole tullut postia vuosiin. Sitten valot katoavat metsään.",
    "huomio": ""
   },
   {
@@ -1573,7 +1591,7 @@
    "kasis": "8:48",
    "tapahtuma": "8.48a",
    "kohta": "alku",
-   "teko": "Klarinetti alkaa. Postilaatikon vierestä lähtee polku metsään, ja sen toisessa päässä palaa yksi pieni ikkuna. Se on koti. Hän lähtee sitä kohti.",
+   "teko": "Klarinetti alkaa. Postilaatikon vierestä lähtee polku metsään, ja sen toisessa päässä palaa yksi pieni ikkuna. Siellä hän asuu. Hän lähtee sitä kohti.",
    "huomio": "Selvä aluke 528,08."
   },
   {
@@ -1586,12 +1604,30 @@
    "huomio": ""
   },
   {
-   "nimi": "pysahtyy_katsoo_tuppea",
+   "nimi": "varjo_ikkunassa",
    "kohtaus": 10,
    "kasis": "8:57",
    "tapahtuma": "8.57a",
    "kohta": "alku",
-   "teko": "melodia vaikenee, sointu tummuu, ja hän pysähtyy. Hän katsoo tyhjää tuppea. Ilman isän puukkoa hän ei mene kotiin.",
+   "teko": "melodia vaikenee, sointu tummuu kerralla, ja iso varjo täyttää ikkunan. Hän pysähtyy kuin seinään.",
+   "huomio": ""
+  },
+  {
+   "nimi": "varjo_menee_ohi",
+   "kohtaus": 10,
+   "kasis": "8:58",
+   "tapahtuma": "8.58a",
+   "kohta": "alku",
+   "teko": "sointu keinahtaa takaisin, varjo menee ohi, ja ikkuna on taas kirkas.",
+   "huomio": ""
+  },
+  {
+   "nimi": "varjo_tulee_takaisin",
+   "kohtaus": 10,
+   "kasis": "9:00",
+   "tapahtuma": "9.00a",
+   "kohta": "alku",
+   "teko": "tumma sointu toisen kerran: varjo tulee takaisin ja jää siihen, ja hän vetäytyy postilaatikon taakse.",
    "huomio": ""
   },
   {
@@ -1600,7 +1636,7 @@
    "kasis": "9:01",
    "tapahtuma": "9.01a",
    "kohta": "alku",
-   "teko": "yksi ääni jää yksin, ja ikkuna sammuu. Kukaan ei lähtenyt etsimään häntä. Hän värisee kylmästä, ja mökin rannasta nousee yhä ohut savu.",
+   "teko": "yksi ääni jää yksin, ja valo sammuu. Kukaan ei tullut ovelle eikä huutanut häntä. Hän värisee kylmästä, ja mökin rannasta nousee yhä ohut savu.",
    "huomio": ""
   },
   {
@@ -2086,7 +2122,7 @@
    "kasis": "11:52",
    "tapahtuma": "11.52b",
    "kohta": "alku",
-   "teko": "Toinen isku. Savu hänen edessään muuttuu kerralla valkoiseksi: sen takana ovat auton valot. Kaukana metsän takana tuli nähtiin, ja joku tuli takaisin auttamaan. Juuri sitä hän illalla pyysi. Hänen kätensä nousee valoa kohti, ja se on musta noesta.",
+   "teko": "Toinen isku. Savu hänen edessään muuttuu kerralla valkoiseksi: sen takana ovat auton valot, toinen kirkas ja toinen kellertävä. Se on sama auto, jonka perään hän juoksi. Siellä nähtiin tuli, ja joku tuli takaisin auttamaan. Juuri sitä hän illalla pyysi. Hänen kätensä nousee valoa kohti, ja se on kyynärpäähän asti musta noesta.",
    "huomio": "Isku tarkasti 712.68: valot siihen. Käsi saa nousta pitkän soinnun ja viiden lyönnin aikana (714.26-715.1, 11.54a) ja pudota kaiun mukana 715.3 alkaen (11.55a)."
   },
   {
@@ -2176,7 +2212,7 @@
    "kasis": "12:29",
    "tapahtuma": "12.29a",
    "kohta": "alku",
-   "teko": "Laulu aukeaa viimeisen kerran, ja valo nousee mäntyyn. Kaarna hehkuu, ja valo tulee rungon molemmin puolin hänen ohitseen.",
+   "teko": "Laulu aukeaa viimeisen kerran, ja valo nousee mäntyyn. Viistossa valossa kaarnasta tulevat esiin raaputetut ukot miekkoineen ja keihäineen: hän on istunut täällä yksin ennenkin. Kokonainen sotajoukko, ja sen takana pieni poika. Valo tulee rungon molemmin puolin hänen ohitseen.",
    "huomio": "H4 puhkeaa 749.3. Kohtauksen kovin kohta on 749.5–752.8; laulu hypähtää H4:lle uudestaan 752.1."
   },
   {
@@ -2383,7 +2419,7 @@
    "kasis": "13:53",
    "tapahtuma": "13.53a",
    "kohta": "alku",
-   "teko": "sointu sammuu. Postilaatikon ohi, varjoisaa polkua, hän kävelee kotiin valkoisessa paidassa, puukko vyöllä. Kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa koskaan tietää.",
+   "teko": "sointu sammuu. Postilaatikon ohi, varjoisaa polkua, hän kävelee taloon valkoisessa paidassa, puukko vyöllä. Kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa koskaan tietää.",
    "huomio": ""
   }
  ]

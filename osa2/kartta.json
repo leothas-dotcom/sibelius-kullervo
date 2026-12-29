@@ -12,7 +12,7 @@
    "nimi": "Iso mänty (LASKUPUU)",
    "x": 2.55,
    "y": -10.05,
-   "huomio": "Ennallaan. Piilopaikka (3,1; -10,6) on suojassa niityltä ja laudalta tulevalta lampulta (12:22-12:47), mutta ei mutkasta tulevilta auton valoilta. Siksi 12:50 hän astuu esiin rungon vasemmalle puolelle, noin (2,0; -10,6), ja on siinä valmiiksi suojassa 12:59."
+   "huomio": "Ennallaan. Piilopaikka (3,1; -10,6) on suojassa niityltä ja laudalta tulevalta lampulta (12:22-12:47), mutta ei mutkasta tulevilta auton valoilta. Siksi 12:50 hän astuu esiin rungon vasemmalle puolelle, noin (2,0; -10,6), ja on siinä valmiiksi suojassa 12:59. 29.12.: niityn puolella kaarnassa raaputettuja ukkoja, miekkoja ja keihäitä; ne erottuvat vain taskulampun viistossa valossa 12:29."
   },
   {
    "nimi": "Niitty",
@@ -39,10 +39,10 @@
    "huomio": "Ennallaan."
   },
   {
-   "nimi": "Koti metsän takana",
+   "nimi": "Untamon talo metsän takana (hän asuu siellä)",
    "x": 70,
    "y": -175,
-   "huomio": "Laudalta 181 m. Maa noin +11 m, harja noin +17 m, jotta katto näkyy laelta (232 m) metsän latvojen yli. Laelta suunta on 145 astetta eli melkein selän takana: katto ei mahdu samaan kuvaan järven kanssa. Se näytetään 2:41, kun hän katsoo taakseen: tyhjä metsän reuna ja kaukana katto. Yöllä ikkuna näkyy kotipolun suoraa aukkoa pitkin."
+   "huomio": "Laudalta 181 m. Maa noin +11 m, harja noin +17 m, jotta katto näkyy laelta (232 m) metsän latvojen yli. Laelta suunta on 145 astetta eli melkein selän takana: katto ei mahdu samaan kuvaan järven kanssa. Se näytetään 2:41, kun hän katsoo taakseen: tyhjä metsän reuna ja kaukana katto. Yöllä ikkuna näkyy kotipolun suoraa aukkoa pitkin. 29.12.: ikkunassa liikkuu varjo 8:57-9:01; kuvataan pitkällä polttovälillä puiden välistä, matkaa postilaatikolta noin 170 m."
   },
   {
    "nimi": "Kotipolku",
@@ -105,10 +105,10 @@
    "huomio": "Rinteen mitoissa (0; 19), ennallaan."
   },
   {
-   "nimi": "Puukko heinässä",
-   "x": -71,
-   "y": 32.7,
-   "huomio": "Rinteen mitoissa (-2,3; 19,8), ennallaan. Rantaan 80 m."
+   "nimi": "Marjakori",
+   "x": -95.9,
+   "y": 51.4,
+   "huomio": "Uusi 29.12.: rinteen mitoissa (-22; 44), vadelmapensas mäen juurella metsän reunassa, kaatumispaikasta noin 33 m. 3:36-3:40. Pieni harmaantunut tuohikori, jonka läpi pensas on kasvanut; hän ei koske siihen."
   },
   {
    "nimi": "Kivi rinteellä (KIVI)",
@@ -144,7 +144,7 @@
    "nimi": "Särkän pää",
    "x": -21.4,
    "y": 83.6,
-   "huomio": "29.12.: särkkä päättyy syvän reunaan, 2,5 m puukosta. Hän hyppää tästä 4:59, seisoo tässä 11:05-11:20 ja 13:36. Mäen puolelta rantaa pitkin matka lahden ympäri olisi yli 150 m, särkkää pitkin 43 m: siksi hän juoksee sitä. Nuotiolta tähän 14 m matalassa."
+   "huomio": "29.12.: särkkä päättyy syvän reunaan, 2,5 m puukosta. Hän hyppää tästä 4:59. 11:05 ja 13:36 hän seisoo rannan puolella, ks. Syvän reuna."
   },
   {
    "nimi": "Puukko pohjalla",
@@ -204,7 +204,7 @@
    "nimi": "Postilaatikko (KALERVO)",
    "x": 14.5,
    "y": -11.5,
-   "huomio": "Uusi 29.12.: metsän reunassa mutkan vieressä, kotipolun suulla; polku kotiin lähtee tästä. Nimi on tielle päin olevassa kyljessä. Luetaan 8:44 auton takavalojen punaisessa valossa, 8:48 sama laatikko tummana. Malli I osan postilaatikosta (p05), ilman UNTAMO-tarraa."
+   "huomio": "Uusi 29.12.: metsän reunassa mutkan vieressä, kotipolun suulla; polku kotiin lähtee tästä. Nimi on tielle päin olevassa kyljessä. Luetaan 8:44 auton takavalojen punaisessa valossa, 8:48 sama laatikko tummana. Malli I osan postilaatikosta (p05), ilman UNTAMO-tarraa. 29.12.: sama malli kuin I osassa (elokuva/talo.py: postilaatikko), vain KALERVO. 8:45 läheltä: kansi ruostunut kiinni, horsma kasvanut yli."
   },
   {
    "nimi": "Ruovikon suu",
@@ -217,25 +217,32 @@
    "x": -20.0,
    "y": 52.0,
    "huomio": "Uusi 29.12.: tähän asti hän juoksee auton perään, seisoo 7:59 ja lähtee 8:02 niityn yli mutkaa kohti (6; -2), noin 60 m."
+  },
+  {
+   "nimi": "Syvän reuna rannan puolella",
+   "x": -17.3,
+   "y": 80.8,
+   "huomio": "29.12.: tässä hän seisoo 11:05-11:20 ja 13:36-13:42. Puukko 2,5 m edessä, tuli 10 m takana. 13:46 hän nousee pari metriä sivummalla matalassa, vesi reisiin."
   }
  ],
  "reitit": [
   "0:49-1:16 ranta - metsä - niitty: 125 m, kävellen 2 minuuttia. Leikkaus 0:53 hyppää suoraan metsään, joten matkaa ei näytetä.",
   "2:18-2:32 mänty - laudan ohi - mäen laki: 9 + 51 + 31 = 91 m. 2:18-2:22 hän vain perääntyy laudan ohi, juoksu alkaa 2:22: leikkaukset 2:22, 2:25 ja 2:28 hyppäävät eteenpäin mäkeä ylös.",
   "2:46-2:50 laki - kaatumispaikka: 15-19 m, sopii.",
-  "4:12-4:27 puukko - rinteen ranta: 80 m alamäkeä, 15 s, noin 5,3 m/s. Sopii täpärästi. Hän tulee kuusten varjosta kohdassa, jossa vettä on vielä 5-10 m päässä.",
+  "4:12-4:27 kivi - rinteen ranta: 70 m alamäkeä, 15 s, noin 4,7 m/s. Sopii. Hän tulee kuusten varjosta kohdassa, jossa vettä on vielä 5-10 m päässä.",
   "4:27-4:45 rantaviivaa särkän tyvelle: 40-50 m, 18 s, 2,5-3 m/s, hän ei pysähdy. 4:33 laaja kuva järveltä, 4:43 pilvi, ja 4:45 hän on särkän tyvellä.",
   "4:45-5:00 särkkä: 43 m vedessä ja kolme hyppyä, 15 s, noin 3 m/s. Sopii.",
-  "5:12 särkän reunalta puukkoa kohti: 1,5 m, vesi rinnassa, puukko vielä metrin päässä ja syvemmällä.",
-  "6:47-7:03 särkkä - ranta: 12 m kahlaten, leikkaus itkun jälkeen. 7:03 hän istuu jo rannalla.",
+  "3:30-3:46 kaatumispaikka - ylös - metsän reunan vadelmapensas (33 m, leikkaus 3:36) - takaisin kivelle 22 m juosten.",
+  "5:04-5:21 hän seisoo rinteessä noin metrin päässä puukosta, vesi leuassa. 5:13 jalka ei yllä.",
+  "6:18 aalto heittää hänet särkälle, 6:46 rantaan: 12 m, leikkaus on vaahdossa. 7:03 hän istuu rantakallion suojassa.",
   "7:20-8:02 ranta - pihan reuna (-20; 52): 25 m. Hän kävelee 7:20, juoksee 7:25 alkaen, jää valoihin 7:35 ja juoksee auton perään. 7:45 pihan reunassa, seisoo 7:59.",
   "8:02-8:33 pihan reuna - niityn poikki melkein mutkaan (6; -2): noin 60 m. 8:04-8:08 vuorotellen hän ja valot, 8:11-8:33 noin 2,5-3,5 m/s heinässä. Sopii.",
   "7:35-8:33 auto pihasta mutkaan: 158 m, 58 s. Pihasta metsään noin 15 km/h, metsässä 5-6 km/h: hidastus jää kuviin, joissa autoa ei näy.",
   "8:41 toiset jäljet: piha (-14; 46) - lauta - männyn ympäri - takaisin pihaan, noin 57 m suuntaansa.",
-  "8:48-8:57 laudan luota postilaatikolle (14,5; -11,5): 14 m, kävellen. Sopii täpärästi.",
-  "9:01-9:02 metsän reuna - mökin piha: 60 m. Leikkaus: 9:02 kuva alkaa syttyvästä lampusta.",
+  "8:48-8:57 laudan luota postilaatikolle (14,5; -11,5): 14 m, kävellen. Sopii täpärästi. 9:00 hän vetäytyy laatikon taakse.",
+  "9:01-9:02 metsän reuna - mökin piha: 60 m. Leikkaus: 9:02 kuva alkaa tyhjästä pihasta.",
   "9:17-9:20 piha - nuotio: 37 m. Leikkaus: 9:17 hän näkee hiilloksen, 9:20 hän on perillä.",
-  "11:02-11:05 nuotio - särkän pää: 17 m kahlaten. Leikkaus koko lahteen ilman häntä 11:02, ja 11:05 hän on jo perillä.",
+  "11:02-11:05 nuotio - syvän reuna rannan puolella: 10 m kahlaten. Leikkaus koko lahteen 11:02, ja 11:05 hän on perillä.",
   "11:20-11:29 särkän pää - ruovikon suu (-4; 96): 21 m vedessä. Näytetään ensimmäiset askeleet, sitten tuli ja kipinät 11:23-11:28, ja 11:29 hän on perillä.",
   "11:58-12:03 lahti - mänty: noin 95 m. Leikkaus tarvitaan.",
   "12:10-12:29 taskulamppu: tien mutka - lauta 18 m, lauta - mänty 3 m. Etsijästä näkyy vain valo.",

@@ -100,7 +100,7 @@
 **Ketju:** heitto houkuttelee linnut → hänen intonsa ajaa ne pois → hän seuraa, kunnes vesi syvenee → ne eivät palaa → hän vilkuttaa → pilvi, metsä: hän etsii jotakuta runkojen takaa → juoksee tuulen perässä → jäljet ovat vain hänen → kokoaa pelin yksin ja menee itse piiloon → kukaan ei tule.
 
 ## 4h. Tarina, teema ja perustelut (kirjoitettu uudestaan 29.12.2026, VOIMASSA; käsis on KASIKIRJOITUS.md)
-**Tarina:** poika hukkaa isänsä puukon eikä uskalla kertoa siitä kenellekään.
+**Tarina:** poika hukkaa isänsä puukon eikä uskalla kertoa siitä kenellekään, koska siinä talossa, jossa hän asuu, kukaan ei ole hänen puolellaan.
 **Mitä yritetään välittää:** jokainen muistaa lapsuudesta, miltä tuntuu, kun on hukannut jotain tärkeää eikä uskalla mennä kotiin. Kun asian kantaa yksin, pieni vahinko kasvaa isoksi. Siitä tulee mies, joka ei osaa pyytää apua. I osassa sama mies seisoo kotioven takana ja lähtee sanomatta mitään.
 **Mikä kantaa 14 minuuttia:** löytääkö hän puukon ennen kuin on mentävä kotiin, ja kertooko hän kenellekään. Katsoja tietää koko ajan enemmän kuin hän: puukko on järvessä.
 
@@ -112,10 +112,10 @@
 5. Hän etsii väärästä paikasta, kunnes aurinko laskee. Vesikasvi tupessa kertoo totuuden (3:59). **Siksi** hän juoksee järvelle, vaikka ukkonen nousee: pian on pimeää.
 6. Hän näkee puukon, hyppää veteen vaatteet päällä ja potkii itse mudan sen päälle. Myrsky heittää hänet rantaan. **Siksi** hän on läpimärkä, kylmissään ja ilman puukkoa.
 7. **Siksi** hän lähtee kerran pyytämään apua, mökille. Hän pysähtyy katsomaan tikkuja, jotka joku on kerännyt, ja **siksi** hän myöhästyy autosta.
-8. Kotiin hän ei mene ilman puukkoa (8:57). **Siksi** hän päätyy palelevana mökin hiillokselle ja huomaa, että valo näyttää järven pohjan.
+8. Talon ikkunan täyttää iso varjo, ja valo sammuu (8:57–9:01). Sinne hän ei uskalla, varsinkaan ilman puukkoa. **Siksi** hän päätyy palelevana mökin hiillokselle ja huomaa, että valo näyttää järven pohjan.
 9. **Siksi** hän tekee tulen. Se ei riitä, hän suuttuu, ja tuli karkaa. Puukko näkyy vihdoin, mutta hän jättää sen ja juoksee joutsenten luo.
 10. Savusta tulee kaksi lintua, ei kolmea. Juuri silloin apu tulee. **Siksi** hän piiloutuu: nyt kerrottavaa on liikaa (12:29 on koko osan ratkaisu).
-11. Aamulla poikanen elää, puukko löytyy yhdellä sukelluksella ja noki lähtee vedessä. Hän menee kotiin, ja kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa tietää. Loppu ei korjaa asiaa vaan peittää sen, ja siksi se sopii hiljaiseen h-molliin.
+11. Aamulla poikanen elää, puukko löytyy yhdellä sukelluksella ja noki lähtee vedessä. Hän palaa taloon, ja kaikki näyttää siltä kuin mitään ei olisi tapahtunut. Kukaan ei saa tietää. Loppu ei korjaa asiaa vaan peittää sen, ja siksi se sopii hiljaiseen h-molliin.
 
 Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Jos kohtaus ei ole ketjussa, se lähtee.
 
@@ -144,8 +144,29 @@ Kun Niko kysyy, miksi jokin on mukana, vastaus on täällä. Jos kohtaus ei ole 
 | Yksinäinen sointu | yksi asia näkyy, eikä mikään muu liiku: pieni poika rinteellä, vesikasvi, järvi, pohja kalevantulissa, kaksi lintua |
 | Viisi lyöntiä | viisi samanlaista: kiven hypyt, tikut, tikut valossa, palavat korret, mustat korret |
 
-**Toistot, jotka jäävät, ja miksi:** järven pohja samassa kuvassa eri valossa (alku, kuiskaus, kalevantulet, tuli, aamu): se on koko tarinan kysymys · niitty ylhäältä kolmesti, joka kerralla uusi tieto · potku järveen ja potku tuleen: järvelle ei käy mitään, tulesta seuraa kaikki · piilosta leikissä ja tosissaan saman männyn takana.
-**Poistetut (29.12.):** toinen katoaminen, puukon katkeaminen myrskyssä, pihalamppu, vastarannan valot, kiiltävä kivi.
+**Toistot, jotka jäävät, ja miksi:** järven pohja samassa kuvassa eri valossa (alku, kuiskaus, kalevantulet, tuli, aamu): se on koko tarinan kysymys · niitty ylhäältä kolmesti, joka kerralla uusi tieto · potku järveen ja potku tuleen: järvelle ei käy mitään, tulesta seuraa kaikki · piilosta leikissä ja tosissaan saman männyn takana, välissä postilaatikon takana talon mieheltä (9:00).
+**Poistetut (29.12.):** toinen katoaminen, puukon katkeaminen myrskyssä, pihalamppu, vastarannan valot, kiiltävä kivi, katse tuppeen polulla (8:57, nyt varjo ikkunassa).
+
+**Onko tämä Kullervon tarina? (Niko 29.12.: "onko tämä nyt oikeasti kullervon tarina vai joku tarina pojasta, joka hävittää puukkonsa")** On. Runot 31–33 ovat hänen lapsuutensa (Niko), ja ne luettiin 29.12. kokonaan suomeksi ja Kirbyn englanniksi. Ruudulla kaikki on viatonta: kukaan ei sano nimeä Untamo, eikä mitään selitetä. Kalevalan tuntija tunnistaa, muille se on pojan tarina.
+
+| Runossa | Meillä | Mitä se pohjustaa |
+|---|---|---|
+| Joutsenparvi, jonka lintu hajottaa (31:1–10) | 0:17 ja 11:48 joutsenperhe | suku, joka hajoaa |
+| Untamo yrittää surmata pojan **vedellä, tulella ja puulla**, tässä järjestyksessä (31:121–192) | aalto (6:18–6:46), palava ruovikko (11:20–11:55), mänty (12:03–12:50). Käsi on noessa kyynärpäähän asti: "poik' oli porossa polvin, kypenissä kyynäsvarsin" | hän selviää aina, eikä kukaan ole vieressä |
+| Hän piirtää naulalla puuhun miehet, miekat ja keihäät (31:187–192). Lönnrot: "sotahaluisen mielensä osotteeksi" | 12:29 taskulampun valo tuo ukot esiin kaarnasta | **IV osa,** sotaan lähtö |
+| Untamon lupaus: vyö tai "korvalle kolahus" (31:211–212) | 8:57–9:01 iso varjo ikkunassa, ja hän menee piiloon. Mitään muuta ei näytetä | **IV osa:** miksi hän vihaa Untamoa |
+| Hän saa hoitaakseen lapsen, joka kuolee, ja hän polttaa kehdon (31:223–228) | 11:09 hän polttaa vahingossa joutsenten yöpaikan; poikanen jää henkiin | **III osa:** hän satuttaa juuri sitä, mitä haluaa lähelleen |
+| Emäntä pyytää satojen säkeiden ajan lehmiä kotiin ("Kotihinne tullaksenne / vaimot valkean tekevät", 32:283–284) ja antaa pojalle kiven leivässä | 9:01 ikkuna sammuu, kun hän on polulla | **IV osa:** "itketkö sinä minua", isä, veli ja sisar eivät itke (36:59–114) |
+| Hän istuu päivärinteessä, ja aurinko menee "kuusikolle" (33:15–40) | 3:47–3:58 | valo, joka ei jää häneen |
+| Isän veitsi, ainoa rakkaus, ja ensimmäinen itku (33:81–94) | puukko, 6:52 itku | **V osa:** miekka, jolta hän kysyy (36:319–334) |
+| "Päivä pääskyille tulevi (…) ei minulle milloinkana" (34:65–70) | 13:50 valo yltää lintuihin, ei häneen | koko loppu |
+| Sisko lähti marjaan, eksyi ja huusi, eikä kukaan kuullut (34:211–246, 35:217–240) | 3:39 vanha marjakori, jonka läpi vadelmapensas on kasvanut. Hän ei tiedä, kenen se on. Lisäksi hän itse huutaa metsässä, eikä kukaan vastaa | **III osa:** hän ei tunne siskoaan, koska kukaan ei ole kertonut, että sellainen on |
+| Äiti neuvoo piiloon pahojen töiden kanssa, Kullervo: "Enkä lähe piilemähän" (35:345–362) | koko osa on piilosta: leikissä, talon mieheltä ja lopuksi auttajalta | **III ja IV osa:** lapsena hän meni piiloon eikä kertonut. Aikuisena hän ei enää mene, vaan lähtee sotaan |
+| Paikka, jossa ei kasva mitään (36:305–318) | 13:50 palaneet mustat korret | **V osa:** hän palaa paikkaan, jonka on itse tuhonnut |
+
+**Trauma yhdellä lauseella:** hän oppii sinä yönä, että paha, minkä hän tekee vahingossa, ei tule koskaan ilmi, jos hän on hiljaa. Siksi III osassa he kysyvät toistensa nimet vasta, kun on liian myöhäistä (35:189–216).
+
+**Jätettiin pois ja miksi:** nimi UNTAMO postilaatikossa (Niko 24.12.: "se ei voi olla molemmat", "hierottu katsojan naamaan") · palaneen talon rauniot (I osassa talo on pystyssä; kiukaan kivet ja pihlaja ovat runossa Untamon talosta, 36:249–250) · lyönti tai huuto talossa · kivi leivässä (vasta myöhemmin, Niko 29.12.).
 
 ## 2. Teema: kuka näki hänet? (tekijän ehdotus 27.12., Nikon ajatusten, runojen ja musiikin päälle)
 **Kaunein maa maailmassa, ja siinä lapsi, jota kukaan ei katso.**
