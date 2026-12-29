@@ -1553,6 +1553,7 @@ def y18(o):
     e.ote("L", "syrja", kam_, (0, 1, 0), etaisyys=.10 * (1 - wl), w=wl, sormet=F, kallistus=-24)
     e.ote("R", "syrja", nyr, (0, 1, 0), etaisyys=.10 * (1 - wr) + .26 * ylos, w=wr, sormet=F, kallistus=60 * ylos - 24)
     kengat_tiessa(e, h)
+    h.ranne_syvalle = True
     DE.nayttele(o, h, e, (lambda t: float(np.interp(t, o.t, .5 - .38 * wv + .88 * wl)), lambda t: float(np.interp(t, o.t, .5 - .38 * wo + .98 * wr))))
     h.ilmeile(o.ruudut, o.t, lambda t: {"suru": .4 + .5 * S_(t, c2, c3), "viha": .35 * (1 - S_(t, c1, c2)) + .55 * S_(t, c3 + 1.2 * q3, o.t1)})
     hy = HU.Huuru(o, h, vali=1.7, voima=.35)
@@ -1627,6 +1628,7 @@ def y18b(o):
     e.katso(np.tile(nyr, (e.n, 1)), .25)
     e.katse(np.tile(nyr, (e.n, 1)), 1.0)
     kengat_tiessa(e, h)
+    h.ranne_syvalle = True
     DE.nayttele(o, h, e, (1.0, 1.1))
     h.ilmeile(o.ruudut, o.t, lambda t: {"viha": .85 - .5 * float(S_(t, a[-1], o.t1)), "suru": .45 + .5 * float(S_(t, a[-1] - vali, o.t1))}, raapays=False)
     ol = PY.Otsalamppu(o, h, sytytys=lambda t: 1.0 if t < a[-1] - .5 / N.FPS else .5 * math.exp(-(t - a[-1]) / .05), teho=620, aito=True, alas=6)

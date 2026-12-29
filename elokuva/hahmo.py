@@ -1706,10 +1706,12 @@ class Ihminen:
 
 
 def iho_hihan_alta(h):
-    """Käsivarren iho hihan alla jätetään piirtämättä (jokaisessa kangasotoksessa, demo.nayttele). Kangas lasketaan kokonaisille ruuduille, mutta iholla on liike-epäterävyys: kun kädet lentävät ylös, iho ehti kahdessa ruudussa hihan ulkopuolelle. Hihansuun alle jää sentti ihoa, ja ranne on siinä hiukan ohuempi: 3,5 sentin kaistale kuulsi hihan läpi, kun käsi heilahti (4K, 29.12.2026)."""
+    """Käsivarren iho hihan alla jätetään piirtämättä (jokaisessa kangasotoksessa, demo.nayttele). Kangas lasketaan kokonaisille ruuduille, mutta iholla on liike-epäterävyys: kun kädet lentävät ylös, iho ehti kahdessa ruudussa hihan ulkopuolelle. Hihansuun alle jää sentti ihoa, ja ranne on siinä hiukan ohuempi: 3,5 sentin kaistale kuulsi hihan läpi, kun käsi heilahti (4K, 29.12.2026).
+    h.ranne_syvalle = True ennen esitystä: otokset, joissa kamera näkee hihan sisään (y18, y18b, m08b). Sentin kaistale loppui silloin näkyviin ja hihansuussa oli musta aukko."""
     ob, j = h.ob, h.luut
     if ob.vertex_groups.get("_hihan_alla"):
         return
+    syv, kaista, KAISTA = getattr(h, "ranne_syvalle", False), {}, .060
     co = np.empty(len(ob.data.vertices) * 3, np.float32)
     ob.data.vertices.foreach_get("co", co)
     co, alla = co.reshape(-1, 3), np.zeros(len(ob.data.vertices), bool)
@@ -1723,8 +1725,11 @@ def iho_hihan_alta(h):
         L = np.linalg.norm(E - W)                                                             # ranne ohenee hihansuun kohdalta 14 % ja palaa kämmeneen mennessä omaan paksuuteensa
         t = (co - W) @ (E - W) / L
         r = co - W - t[:, None] * (E - W) / L
-        w = np.clip((t + .022) / .020, 0, 1) * (np.linalg.norm(r, axis=1) < .075) * (t < .30)
-        co -= (.14 * w * w * (3 - 2 * w))[:, None] * r
+        lah = (np.linalg.norm(r, axis=1) < .075) * (t < .30)
+        w = np.clip((t if syv else t + .022) / (.045 if syv else .020), 0, 1) * lah              # syvälle näkyvä ranne ohenee vasta hihan sisällä
+        co -= ((.30 if syv else .14) * w * w * (3 - 2 * w))[:, None] * r
+        if syv:
+            kaista[p] = np.where((t > -.010) & lah & (t < KAISTA), np.clip((t + .010) / (KAISTA + .010), .01, 1), 0)
     for avain in ([ob.data.shape_keys.key_blocks] if ob.data.shape_keys else []):
         for q in avain:
             v = np.empty(len(co) * 3, np.float32)
@@ -1732,6 +1737,23 @@ def iho_hihan_alta(h):
             q.data.foreach_set("co", (v + (co - alku).ravel()).astype(np.float32))
     ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
     ob.data.update()
+    if syv:                                                                                   # hihan nurja puoli on samaa lankaa: varjossa tummansininen, ei musta
+        for q in [q for m in h.neule.data.materials if m and m.node_tree for q in m.node_tree.nodes if q.type == "VECT_MATH" and q.operation == "MULTIPLY"]:
+            if np.allclose(q.inputs[1].default_value[:], (.22, .22, .25), atol=1e-4): q.inputs[1].default_value = (.85, .85, .90)
+    for p, x in kaista.items():                                                               # ranteen kaistale hihan sisällä: 6,5 cm hihansuusta, kun käsi on rauhassa, ja puoli senttiä, kun se lentää. Leikkauskohta vaihtuu vain ruutujen välissä, joten liike-epäterävyys säilyy
+        alla &= ~(x > 0)
+        gp = ob.vertex_groups.new(name=f"_kaista_{p}")
+        for i in np.flatnonzero(x > 0): gp.add([int(i)], float(x[i]), "REPLACE")
+        m = ob.modifiers.new(f"Kaista {p}", "MASK")
+        m.vertex_group, m.invert_vertex_group, m.use_smooth = gp.name, True, True
+        P = np.asarray(h.P[f"wrist.{p}"], float)
+        v = np.linalg.norm(np.gradient(P, axis=0), axis=1)                                    # m ruudussa
+        for i, y in enumerate((.006 + .059 * np.clip((.030 - v) / .015, 0, 1)) / (KAISTA + .010)):
+            m.threshold = float(y)
+            m.keyframe_insert("threshold", frame=i + .5)
+        for c in ob.animation_data.action.fcurves:
+            if c.data_path == f'modifiers["{m.name}"].threshold':
+                for k in c.keyframe_points: k.interpolation = "CONSTANT"
     g = ob.vertex_groups.new(name="_hihan_alla")
     g.add([int(i) for i in np.flatnonzero(alla)], 1.0, "REPLACE")
     m = ob.modifiers.new("Hihan alla", "MASK")

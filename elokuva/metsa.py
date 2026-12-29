@@ -1004,6 +1004,7 @@ def m08b(o):
     ka = ka[-1] + (ka - ka[-1]) * (.15 + .85 * n1[:, None]) + R @ np.array([0, .10, .10])      # pää odottaa kättä sen tulevassa paikassa: leuka ei painu kaulukseen
     e.katso(ka, .55)
     e.katse(P1["wrist.R"] * n1[:, None] + ka * (1 - n1[:, None]), 1.0)
+    h.ranne_syvalle = True
     DE.nayttele(o, h, e, lambda t: .12 + .5 * S_(t, o.t1 - 1.4, o.t1))
     h.ilmeile(o.ruudut, o.t, lambda t: {"hapea": .8, "suru": .55})
     HU.Huuru(o, h, voima=1.1)
