@@ -11,8 +11,9 @@ import numpy as np
 D = Path(__file__).resolve().parent.parent / "build" / "elokuva" / "porot"
 FPS, KOKO = 60, 1.96                                                      # tallenteen tahti; poron ja koiran jalan pituuden suhde
 # nimi: tallenne, alku ja loppu (s). kierros = laukka, joka jatkuu saumatta omasta samasta vaiheestaan
-JAKSOT = dict(kaannos=("D1_047z_KAN01_002", 10.98, 13.55), ponkaisu=("D1_061_KAN01_001", 28.72, 29.47),
+JAKSOT = dict(nousu=("D1_055_KAN01_001", 103.50, 104.46), kaannos=("D1_047z_KAN01_002", 10.98, 13.55), ponkaisu=("D1_061_KAN01_001", 28.72, 29.47),
               laukka1=("D1_010_KAN01_002", .10, 2.45), laukka2=("D1_010_KAN01_003", .75, 3.10), laukka3=("D1_010_KAN01_001", 7.05, 9.20))
+LIITOS = dict(saikky=("nousu", "kaannos", 3, 13))                             # nousee takajaloilleen ja laskeutuu suoraan käännökseen ja laukkaan: toisen alkuruutu, yhteiset ruudut
 KIERROT = ("laukka1", "laukka2", "laukka3")
 _s = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 
@@ -238,6 +239,18 @@ def _kierros(q):
     return out
 
 
+def _liitos(a, b, alku, m):
+    """Kaksi tallennetta peräkkäin: b alkaa jo, kun a:n etujalat laskeutuvat, joten väliin ei jää pysähdystä."""
+    out, u = {}, _s((np.arange(m) + 1) / (m + 1), 0, 1)
+    for k in ("V", "S", "w", "vf", "su"):
+        x, y = np.asarray(a[k], float), np.asarray(b[k], float)[alku:]
+        if k == "su":
+            y = y - y[0] + x[-m]
+        q = u.reshape(-1, *[1] * (x.ndim - 1))
+        out[k] = np.concatenate([x[:-m], x[-m:] * (1 - q) + y[:m] * q, y[m:]]).astype(np.float32)
+    return out
+
+
 class Liike:
     """Yhden poron liike hetkestä 0 (s): jaksot peräkkäin ja lopuksi laukka niin pitkään kuin tarvitaan. lisa(t) = ohjaus (rad): kääntyy tallennetta enemmän tai vähemmän, tukisorkan varassa."""
     def __init__(self, data, malli, alku, kierros, vaihe=None):
@@ -309,6 +322,7 @@ def data():
 def tee():
     out = {}
     for m, r in (("vanha", vanha()), ("paa", paaporo())):
+        jo = {}
         for n in JAKSOT:
             for pe in ((False, True) if n not in KIERROT or m == "vanha" else (False,)):
                 q = jakso(r, n, pe)
@@ -316,8 +330,13 @@ def tee():
                     q = _kierros(q)
                 v = np.hypot(*q["vf"].T)
                 print(m, n, "peilattuna" if pe else "", f"{len(q['su']) / FPS:.2f} s, vauhti {v.min():.1f}-{v.max():.1f} m/s, kääntyy {math.degrees(q['su'][-1]):.0f} astetta, matalin kohta {100 * q['V'][..., 2].min(1).min():.0f}..{100 * q['V'][..., 2].min(1).max():.0f} cm")
+                jo[n, pe] = q
                 for k, x in q.items():
                     out[f"{m}_{n}{'P' if pe else ''}_{k}"] = np.asarray(x, np.float32)
+        for n, (a, b, alku, ma) in LIITOS.items():
+            for pe in (False, True):
+                for k, x in _liitos(jo[a, pe], jo[b, pe], alku, ma).items():
+                    out[f"{m}_{n}{'P' if pe else ''}_{k}"] = x
     np.savez(D / "juoksu.npz", **out)
 
 

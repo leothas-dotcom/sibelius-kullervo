@@ -881,7 +881,7 @@ def m06(o):
     o.hanki.jalki(HK.jono([(-6, -3.4), (-2.3, -1.3), (-.25, -.06)], maa, .25, .155, .075, .55, .13))   # samaa reittiä kuin m08:ssa: vasemmasta alakulmasta
     DE.nayttele(o, h, e, .10)
     pa = [(TU.PORO_X + .05, 0, -math.pi / 2, 268, 1.02), (6.4, 3.0, 2.0, 60, .95), (5.7, 5.0, -1.2, 120, .9), (8.2, 1.2, 1.4, 205, 1.0), (9.6, 3.8, .6, 20, .97)]
-    to = TU.Tokka(o, maa, pa, pako=(t - .04, [("kaannos", 33, 0), ("ponkaisu", 2, .04), ("kaannos", 14, .10), ("ponkaisu", 0, .04), ("ponkaisu", 80, .20)]), kamera=(0, -6), turkki=4, karvaa=40000, paa=0)
+    to = TU.Tokka(o, maa, pa, pako=(t - .04, [("saikky", 33, 0), ("ponkaisu", 2, .04), ("kaannos", 14, .10), ("ponkaisu", 0, .04), ("ponkaisu", 80, .20)]), kamera=(0, -6), turkki=4, karvaa=40000, paa=0)
     o.joka(to.paivita)
     kaviopoly(o, to, vali=.06, koko=1.1, vokseli=.07, tiheys=.8)
     valaise(o, h, 330, 44)

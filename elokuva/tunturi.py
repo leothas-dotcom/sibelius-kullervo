@@ -345,8 +345,8 @@ class Tokka:
                 jakso, lisa, viive = porot[j]
                 li = JU.Liike(JU.data(), "paa" if "malli" in q else "vanha", jakso, JU.KIERROT[1] if "malli" in q else JU.KIERROT[j % 3])
                 u = t - tp - viive
-                k0 = .30 if jakso.startswith("kaannos") else .05
-                tr, X, A, v = li.rata((q["x"], q["y"]), q["a"], lambda x: math.radians(lisa) * float(S_(x, k0, k0 + 1.25)), q["s"], u[-1])
+                k0, k1 = (.95, .70) if jakso.startswith("saikky") else (.30 if jakso.startswith("kaannos") else .05, 1.25)      # takajaloillaan se ei käänny: ohjaus vasta, kun etujalat ovat maassa
+                tr, X, A, v = li.rata((q["x"], q["y"]), q["a"], lambda x: math.radians(lisa) * float(S_(x, k0, k0 + k1)), q["s"], u[-1])
                 f = lambda a: np.interp(np.maximum(u, 0), tr, a)
                 q["X"], q["A"], q["v"], q["w"] = np.stack([f(X[:, 0]), f(X[:, 1])], 1), f(A), f(v) * (u >= 0), (u >= 0).astype(float)
                 q.update(liike=li, u=u, ts=tp + viive)
