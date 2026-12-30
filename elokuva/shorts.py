@@ -2,8 +2,8 @@
 Ajat tulevat nimistä (annotations/, elokuvan otoslista), ei lukuina. Musiikki soi leikkaamatta tai pätkittäin ('jaksot'), ja kuva leikataan sen iskuihin.
 
     python elokuva/ilman_blenderia.py                    otoslista build/shorts/otokset.json (kerran)
-    python elokuva/shorts.py arkki tuuba [poro ...]      koekuvat build/shorts/ark/
-    python elokuva/shorts.py tee tuuba [poro ...]        valmis video runs/shorts_v2/ (noin 1 min)
+    python elokuva/shorts.py arkki kosketus [hiljaa ...]      koekuvat build/shorts/ark/
+    python elokuva/shorts.py tee kosketus [hiljaa ...]        valmis video runs/shorts_v3/ (noin 1 min)
 Ruudun turva-alueet puhelimessa: teksti y 230-1450, alhaalla enintään 870 pistettä leveä (oikeassa reunassa ovat YouTuben napit)."""
 import json
 import math
@@ -22,7 +22,7 @@ import levytys as LV
 
 W, H, FPS = 1080, 1920, 24
 FILMI, ALKU = "runs/elokuva_v7/Kullervo_4K.mp4", .75                                  # videon aika = musiikin aika + .75
-VANHA, ULOS, TYO = Path("build/shorts/vanha/patkat"), Path("runs/shorts_v2"), Path("build/shorts")
+VANHA, ULOS, TYO = Path("build/shorts/vanha/patkat"), Path("runs/shorts_v3"), Path("build/shorts")
 A, I_, O = LV.data("ajat"), LV.data("iskut"), json.load(open(TYO / "otokset.json"))
 VALKO, KELTA = (255, 252, 244), (255, 214, 64)
 
@@ -124,7 +124,9 @@ def tekstikuva(rivit, y, koko):
         dm.text(q, t, font=f, fill=255)
         dc.text(q, t, font=f, fill=v, stroke_width=2, stroke_fill=v)
     va = np.maximum(np.asarray(m.filter(ImageFilter.GaussianBlur(7)), np.float32) * 1.7, np.asarray(m.filter(ImageFilter.GaussianBlur(26)), np.float32) * 1.9)
-    return np.asarray(m, np.float32)[..., None] / 255, np.asarray(c, np.float32)[..., ::-1].copy(), np.clip(va / 255, 0, 1)[..., None]
+    r = np.flatnonzero(va.max(1) > .5)                                                 # lasketaan vain riveille, joilla tekstiä tai sen varjoa on
+    q = slice(int(r[0]), int(r[-1]) + 1)
+    return q, np.asarray(m, np.float32)[q, :, None] / 255, np.asarray(c, np.float32)[q, :, ::-1].copy(), np.clip(va[q] / 255, 0, 1)[..., None]
 
 
 class Teksti:
@@ -132,24 +134,26 @@ class Teksti:
         self.a, self.b, self.rivit, self.y, self.koko, self.nousu = a, b, tuple(rivit.split("\n")), y, koko, nousu
 
     def paalle(self, x, t):
-        p = float(S_(t, self.a, self.a + self.nousu) * (1 - S_(t, self.b - .16, self.b))) if self.nousu else float(self.a <= t < self.b)
+        p = float((S_(t, self.a, self.a + self.nousu) if self.nousu else t >= self.a) * (1 - S_(t, self.b - .16, self.b)))
         if p <= 0:
             return x
-        m, c, v = tekstikuva(self.rivit, self.y, self.koko)
-        x = x * (1 - .62 * v * p)
-        return x * (1 - m * p) + c * m * p
+        q, m, c, v = tekstikuva(self.rivit, self.y, self.koko)
+        x = x if x.flags.writeable else x.copy()
+        x[q] = np.clip(x[q] * (1 - .62 * v * p) * (1 - m * p) + c * m * p, 0, 255).astype(np.uint8)
+        return x
 
 
 # ---------- ääni ----------
 
 def aani(jaksot, loppuhaive):
-    """Jaksot peräkkäin levyn omasta tiedostosta. Jakso = (alku, loppu, vahvistus dB, alkuhäive s, loppuhäive s). Vain tasainen vahvistus, ei puristusta."""
+    """Jaksot peräkkäin levyn omasta tiedostosta. Jakso = (alku, loppu, vahvistus dB, alkuhäive s, loppuhäive s). Ei puristusta: vahvistus on tasainen tai liukuu hitaasti (alku dB, loppu dB)."""
     out = []
     for a, b, db, h0, h1 in jaksot:
         n = round((b - a) * FPS) * 2000                                               # 48000 / 24: jakso on täysiä ruutuja
         r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(a, 0):.6f}", "-i", str(LV.aani()), "-t", f"{n / 48000 + .05:.6f}", "-f", "f32le", "-ac", "2", "-ar", "48000", "-"], capture_output=True).stdout
         x = np.frombuffer(r, np.float32).reshape(-1, 2)[:n].copy()
-        x = np.vstack([x, np.zeros((n - len(x), 2), np.float32)]) * 10 ** (db / 20)
+        g = np.linspace(*db, n) if isinstance(db, tuple) else np.full(n, float(db))
+        x = np.vstack([x, np.zeros((n - len(x), 2), np.float32)]) * (10 ** (g / 20))[:, None].astype(np.float32)
         for h, s in ((h0, slice(None)), (h1, slice(None, None, -1))):
             k = int(h * 48000)
             if k:
@@ -160,8 +164,8 @@ def aani(jaksot, loppuhaive):
     if k:
         x[-k:] *= (np.cos(np.linspace(0, math.pi / 2, k)) ** 1.5)[:, None]
     hu = np.abs(x).max()
-    if hu > .89:                                                                       # huippu -1 dB, jotta pakkaus ei leikkaa
-        x *= .89 / hu
+    if hu > .84:                                                                       # huippu -1,5 dB, jotta pakkaus ei leikkaa
+        x *= .84 / hu
     return x, 20 * math.log10(max(hu, 1e-9))
 
 
@@ -177,7 +181,7 @@ class Short:
         self.tekstit = []
         for j, t in tekstit:
             s = self.alku[j] - jaksot[j][0]
-            t.a, t.b = t.a + s, t.b + s
+            t.a, t.b = t.a + s, min(t.b + s, self.alku[j + 1] - .02 if j + 1 < len(self.n) else 1e9)        # teksti ei jatku sauman yli
             self.tekstit.append(t)
 
     def leikkaukset(self):
@@ -198,7 +202,7 @@ class Short:
         for q in self.tekstit:
             x = q.paalle(x, t)
         m = 1 - S_(t, self.N / FPS - self.musta, self.N / FPS - .02) if self.musta else 1
-        return np.clip(np.asarray(x, np.float32) * m, 0, 255).astype(np.uint8)
+        return x if m >= 1 else np.clip(np.asarray(x, np.float32) * m, 0, 255).astype(np.uint8)
 
     def arkki(self, vali=.75, sar=10):
         L = self.leikkaukset()
@@ -243,56 +247,60 @@ class Short:
 
 
 # ---------- aiheet ----------
-# Toinen sarja (Niko 30.12.2026: "nämä nykyiset pois, uudet paremmat sisään"). Yksi soitin, yksi ilmiö, yksi otos: orkesteri liikuttaa Suomen talvea.
-# Ei tekotapaa, ei tekoälyä, ei kasvoja lähellä, ei loppukorttia. Ensimmäisessä ruudussa tapahtuu jo jotain. Ensimmäinen sarja (S1-S4) on gitissä: 4a816e9.
+# Kolmas sarja (Niko 30.12.2026: "eihän nuo shortsit nyt yhtään selitä tuota juttua", "sen pitää jotenkin herättää mielenkiintoa"). Jokainen kertoo tuntemattomalle, kuka hän on,
+# mitä hän haluaa ja mikä menee vikaan, ja jättää yhden kysymyksen auki. Ei soittimen nimeä asiana, ei tekotapaa. Yksi lause kuvaa kohti, leikkaus orkesterin iskuun.
+# Aiemmat sarjat ovat gitissä: 4a816e9 (tekotapa) ja 9da989f (tuuba, jää, poro, pisarat).
+AKS = [(q["t"], q["voima01"]) for q in LV.data("tapahtumat")["aksentit"]]
 
-def rauha(a, b, rivit, y=330, koko=84, nousu=.25):
+
+def isku(t, sade=.30):
+    """Vahvin äänestä mitattu aksentti hetken t lähellä."""
+    return max((q for q in AKS if abs(q[0] - t) < sade), key=lambda q: q[1], default=(t, 0))[0]
+
+
+def kortti(a, b, rivit, y=330, koko=96, nousu=.18):
     return Teksti(a, b, rivit, y=y, koko=koko, nousu=nousu)
 
 
-def tuuba():
-    """Tuuban jokainen sävel sytyttää katulampun, ja viimeiselle laskeutuu pöllö."""
-    a, b = T("c_teema_taysi") - .10, otos("y14") + 4.3
-    K = [Kuva(a, .55), Kuva(otos("y14"), .60)]
-    X = [(0, rauha(a - .1, a + 3.4, "Every note\nlights a lamp.", y=1130, nousu=0)), (0, rauha(a + 4.6, otos("y14") - .1, "Wait for the owl.", y=1130))]
-    return Short("tuuba", [(a, b, 8, .03, 0)], [K], X, loppuhaive=.8, musta=0)
+def kosketus():
+    """Kaikki, mihin hän koskee, menee rikki: metsä, järvi, kotiovi ja lopulta oma nimi. Koodan iskut ja huokaukset; saumat haettu äänestä (sama sointi)."""
+    L, S, H, T2 = isku(T("kooda")), T("kooda_lasku"), A["ajat"]["kooda_huokaukset"]["alukkeet"], T("kooda_2")
+    p3, p4, p5 = (isku(S + q) for q in (5.28, 6.25, 7.25))                                # laskun raskaat askeleet
+    basso, metsa, I2, I3 = T("kooda_basso_laskee"), isku(T("isku_h")), isku(T("kooda_kohotahti")), isku(T("kooda_oktaavi"))
+    a, s1, s2, s3, s4, s5, s6, b = L - .60, isku(T("kooda_patarumpu")) - .15, p4 - .14, H[0] + 1.94, T2 - .97, basso - 1.85, basso - .34, basso + 2.9
+    lauta, lumeen, hilja = T("kooda_askeleet") - .98, basso - 2.54, p5 + 1.24             # hilja = tauko ennen huokauksia: avain kämmenellä
+    K1 = [Kuva(a, .53, kohta=otos("m05", True) - .60), Kuva(L, .525, kohta=metsa), Kuva(L + otos("m07") - metsa, .53, kohta=otos("m07")), Kuva(I2, .28, kohta=T("teema_huippu") + 2.33), Kuva(I3, .42, kohta=T("huippu_laskee") - .25)]
+    K2 = [Kuva(s2, .33, kohta=otos("p05", True) - 1.22), Kuva(p5, .50, kohta=otos("p06") + 6.9), Kuva(hilja, .52, kohta=otos("p07c") + .3), Kuva(H[0] - .05, (.56, .60), kohta=otos("p07d") + 1.30, liuku=(.1, .9)), Kuva(H[0] + .98, .53, kohta=otos("p09l") + 1.1)]
+    K3 = [Kuva(s4, .50, kohta=p3 - .97), Kuva(lauta, .60), Kuva(lumeen, .50, kohta=otos("k06"))]
+    K4 = [Kuva(s6, .50, kohta=otos("k06") + s5 - lumeen), Kuva(basso, .56, kohta=T("loppu_nappays_1") - 1.7)]
+    X = [(0, kortti(a - .1, L + 1.62, "Everything he touches\nbreaks.", y=370, koko=108, nousu=0)), (0, kortti(L + otos("m07") - metsa + .03, I2 - .03, "The forest.", koko=104, nousu=.06)), (0, kortti(I2 + .03, s1, "The lake.", koko=104, nousu=.06)),
+         (1, kortti(s2 + .05, hilja - .05, "He only wants\nto go home.", nousu=.1)), (1, kortti(hilja + .04, H[0] - .08, "He still has the key.", y=250, nousu=.1)), (1, kortti(H[0], s3, "They changed the lock.", y=1390, nousu=.1)),
+         (2, kortti(T2 - .55, lauta - .03, "So he breaks the door.", y=1390, nousu=.1)), (2, kortti(lauta + .05, lumeen - .02, "And his own name.", y=1390, nousu=.1)), (3, kortti(basso + .3, 1e9, "An old Finnish legend,\nin 2027.", y=1390, koko=80))]
+    return Short("kosketus", [(a, s1, 0, .05, .012), (s2, s3, 0, .012, .015), (s4, s5, 0, .015, .015), (s6, b, 0, .015, 0)], [K1, K2, K3, K4], X, loppuhaive=.8, musta=0)
 
 
-def poro():
-    """Yksi isku: lumi putoaa kuusista, poro nousee takajaloilleen ja koko lauma lähtee."""
-    a, b = T("isku_h") - .75, otos("m07b") - .02
-    K = [Kuva(a, .655), Kuva(otos("m07"), .52)]
-    X = [(0, rauha(a - .1, T("isku_h"), "One hit\nfrom the orchestra.", y=330, nousu=0)), (0, rauha(otos("m07") + .5, 1e9, "And the whole\nforest runs.", y=330))]
-    return Short("poro", [(a, b, 6, .05, 0)], [K], X, loppuhaive=.5, musta=0)
+def hiljaa():
+    """Yksi liian kova koputus, ja ovi menee rikki niin kuin kaikki muukin. Siksi hän koputtaa omaan kotioveensa aivan hiljaa. Joku on kotona, ja valo sammuu."""
+    L, k = isku(T("kooda")), LV.data("iskut")["kutsut"][14][0]                            # 15. kutsu: patarumpu koputtaa yksin
+    a, s1, s2, s4 = k - 1.52, k - .11, isku(T("kooda_kohotahti")) - .02, T("kaari_2_e") + .62
+    I1 = L + 1.42
+    s3, varjo, pimea = k + 2.05, T("kaari_2_e") + 1.85, T("kaari_2_e") + 3.45
+    b = pimea + 2.60                                                                      # kuva k10 loppuu tähän
+    K = [[Kuva(a, .50)], [Kuva(L, .50, kohta=isku(T("kooda_lasku") + 5.28) - .02), Kuva(I1, .60, kohta=T("kooda_askeleet") - .42)], [Kuva(s1, .50)], [Kuva(s4, .62, kohta=otos("p07b") + .3), Kuva(varjo, .42), Kuva(pimea, .50, kohta=T("loppuhuokaus_3") - 1.08)]]
+    X = [(0, kortti(a - .1, s1, "One hard knock\nand the door breaks.", y=1380, koko=104, nousu=0)), (1, kortti(I1 - .02, s2, "Like everything\nhe touches.", y=1390, koko=104, nousu=.06)), (2, kortti(s1 + .03, s3, "So he knocks\nvery, very softly.", y=1380, koko=104, nousu=.08)),
+         (3, kortti(s4 + .03, varjo - .05, "This is his own home.", y=1390, nousu=.08)), (3, kortti(varjo + .05, pimea - .05, "Somebody is home.")), (3, kortti(pimea + .1, 1e9, "They turn off the light.", y=250))]
+    return Short("hiljaa", [(a, s1, 2, .04, .012), (L - .012, s2, 0, .004, .03), (s1, s3, 3, .012, .03), (s4, b, 2, .03, 0)], K, X, loppuhaive=.6, musta=0)
 
 
-def jaa():
-    """Kiihkeä huippu: jään railot soivat jousten ja vaskien mukana, kunnes koko järvi on valossa."""
-    a, b = T("teema_huippu") - .04, T("silta_patarumpu") - 1.55
-    X = [(0, rauha(a - .1, a + 3.6, "Watch the ice\nfollow the orchestra.", y=330, nousu=0))]
-    return Short("jaa", [(a, b, 0, .02, 0)], [[Kuva(a, .28)]], X, loppuhaive=.5, musta=0)
-
-
-def ovi():
-    """Hän hakkaa kotiovea orkesterin iskuihin. Katkolla valot sammuvat, ja vasta silloin kerrotaan miksi kukaan ei avaa."""
-    a, kr, b = otos("p12"), T("lautanen_4"), otos("p12", True) - .10
-    ulos, sisaan = kr + 1.50, T("katko") - 3.08                                    # pauhun sisällä samaa sointia: sauma haettu äänestä (sointi ja alukkeet), 12 ms:n häive
-    X = [(0, rauha(a - .1, a + 4.0, "He walked across Finland\nto get home.", y=1385, nousu=0)), (1, rauha(T("katko") + .12, 1e9, "They changed the lock.", y=560, nousu=.12))]
-    return Short("ovi", [(a, ulos, 0, .02, .012), (sisaan, b, 0, .012, 0)], [[Kuva(a, .47)], [Kuva(sisaan, .47)]], X, loppuhaive=.8, musta=0)
-
-
-def pisarat():
-    """Jokainen näpätty sävel on pisara peilityynessä vedessä."""
-    a, b = T("pizzicatot_yksin") - .02, otos("y20b", True) - .02
-    X = [(0, rauha(a - .1, a + 4.0, "Every plucked string\nis a drop of water.", y=1330, nousu=0))]
-    return Short("pisarat", [(a, b, 14, .02, 0)], [[Kuva(a, .50)]], X, loppuhaive=.8, musta=0)
-
-
-def triangeli():
-    """Lumimyrsky lakkaa triangeliin, ja tähdet syttyvät."""
-    a, b = T("O_juoksu") - .02, otos("y15b", True) - .3
-    X = [(0, rauha(a - .1, a + 3.9, "One small bell\nstops the storm.", y=1330, nousu=0))]
-    return Short("triangeli", [(a, b, 5, .03, 0)], [[Kuva(a, .60)]], X, loppuhaive=1.0, musta=0)
+def varjo():
+    """Hän hakkaa ovea, kukaan ei avaa. Silloin ovi aukeaa hänen selkänsä takana, isän varjo tulee lumelle, ja loppuiskulla ovi on taas kiinni."""
+    a, s1, s2, s3 = T("huippu_h") - .05, T("juoksu_huipulle") + 5.04, T("katko") - .57, T("katko") + .95
+    s4, s5, s6, b = T("F_duuri") - .05, T("F_huokaukset") + 2.17, T("loppuisku") - .10, T("loppuisku") + 2.5
+    lukko, k7 = isku(a + 1.60, .25), otos("k07")
+    K = [[Kuva(a, .47), Kuva(lukko, (.54, .60), kohta=otos("p07d") + .85, liuku=(.3, 1.5))], [Kuva(s2, .47)], [Kuva(s4, (.50, .46), kohta=k7, liuku=(.4, 3.0))], [Kuva(s6, .46, kohta=k7 + s5 - s4), Kuva(T("loppuisku"), .50, kohta=otos("k08") + 1.9)]]
+    X = [(0, kortti(a - .1, lukko - .02, "He came home.", y=250, koko=108, nousu=0)), (0, kortti(lukko + .04, s1, "They changed the lock.", y=1390, nousu=.1)), (1, kortti(T("katko") + .02, 1e9, "Nobody opens.", y=330, nousu=.08)),
+         (2, kortti(s4 + .08, s4 + 1.85, "Then the door opens.", y=250, nousu=.1)), (2, kortti(s4 + 1.95, 1e9, "It is his father.", y=250, nousu=.1)), (3, kortti(T("loppuisku") + .08, 1e9, "And closes again.", y=250, nousu=.08))]
+    return Short("varjo", [(a, s1, 3, .03, .012), (s2, s3, 3, .012, .02), (s4, s5, 4, .02, .012), (s6, b, 3, .012, 0)], K, X, loppuhaive=.3, musta=0)
 
 
 if __name__ == "__main__":

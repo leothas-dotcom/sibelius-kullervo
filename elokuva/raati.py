@@ -5,10 +5,11 @@ Raatilainen näkee aidon näköisen YouTube-ruudun: seitsemän oikeaa kilpailija
         paketit.json: {"a": {"kuva": "F:/.../x.jpg", "en": "otsikko", "fi": "...", "ja": "..."}}
     Workflow(scriptPath="elokuva/raati.js", args={"dir": "F:/.../build/raati/syotteet", "packs": ["a"], "ketka": ["maija", ...]})
     python elokuva/raati.py tulos <workflown tulostiedosto>          klikkaukset ja perustelut
-    python elokuva/raati.py liuska tuuba                             Shortsin sekunnit liuskana (elokuva/shorts.py:n nimi) pyyhkäisytestiin
+    python elokuva/raati.py liuska runs/shorts_v3/hiljaa.mp4 [nimi=polku.mp4 ...]   valmis Short liuskana build/raati/liuskat/<nimi>.jpg
 
 Pyyhkäisytesti: sama raati.js, args={"laji": "shorts", "dir": "F:/.../build/raati/liuskat", "shorts": {"tuuba": ["12.9 s", "mitä kuuluu", "otsikko"], ...}, "ketka": [...]}.
 Mukaan aina jokin vanha, jonka oikea luku tiedetään. Kalibrointi 30.12.2026: vanha pikkukuva oikeasti 0,8 % -> raati 0/10; vanhat Shortsit oikeasti 15-23 % jäi -> raati 0-62 %, loppuun 0 %.
+Shorteista luetaan ensin, osaako katsoja kertoa jutun ja mitä hän haluaa tietää, vasta sitten sekunnit: tuuban katsoi yli 2 s 24/26, mutta kukaan ei olisi avannut elokuvaa.
 Raati on tekoäly, ei yleisö: se löytää vian ja järjestyksen, ei oikeaa prosenttia. Raadissa istuvat ne, joille video on tehty."""
 import html
 import json
@@ -185,10 +186,10 @@ def tulos(tiedosto):
         L = {}
         for x in r:
             for s in x["shorts"]:
-                L.setdefault(x["order"][s["number"] - 1], []).append((x["k"], s["leaves_at"], s["open_film"], s["why"]))
+                L.setdefault(x["order"][s["number"] - 1], []).append((x["k"], s["leaves_at"], s["open_film"], s["why"], s.get("what_was_it_about", ""), s.get("want_to_know", ""), s.get("weakest", "")))
         for n, q in sorted(L.items(), key=lambda a: -sum(b[1] > 2 for b in a[1]) / len(a[1])):
             print(f"== {n}: yli 2 s {sum(b[1] > 2 for b in q)}/{len(q)}, loppuun {sum(b[1] >= 90 for b in q)}, avaisi elokuvan {sum(b[2] for b in q)}")
-            print("\n".join(f"   {b[0]:8s}{b[1]:5.1f}  {b[3]}" for b in q))
+            print("\n".join(f"   {b[0]:8s}{b[1]:5.1f}{' AVAA' if b[2] else ''}  KERTOI: {b[4]} | HALUAA TIETÄÄ: {b[5]} | {b[3]} | HEIKOIN: {b[6]}" for b in q))
         return
     for p in dict.fromkeys(x["pack"] for x in r):
         q = [(x, chr(64 + RAATI[x["k"]][2])) for x in r if x["pack"] == p and "first" in x]
@@ -197,27 +198,28 @@ def tulos(tiedosto):
         print("\n".join(f"   {'1' if x['first'] == k else '2' if x['second'] == k else '-'} {x['k']:8s} {y['i_think_it_is']} || {y['gut']}" for (x, k), y in zip(q, o)))
 
 
-def liuska(n, ajat=(0, .35, .7, 1, 1.5, 2, 2.6, 3.3, 4.2, 5.2, 6.5, 8, 10, 12, 14, 17)):
-    sys.path.insert(0, "elokuva")
+def liuska(video, n=None):
+    """Valmiista videosta liuska: ensimmäinen rivi = ensimmäiset 3,3 s, sitten kuva noin 1,1 s välein loppuun asti, jotta jokainen teksti näkyy."""
     import cv2
     import numpy as np
-    import shorts
-    s, F = getattr(shorts, n)(), {}
-    K = {min(round(t * 24), s.N - 1): t for t in ajat if t <= s.N / 24}
-    for k0, m, q in s.leikkaukset():
-        o = [k for k in K if k0 <= k < k0 + m]
-        for i, x in enumerate(q.ruudut(max(o) - k0 + 1) if o else ()):
-            if k0 + i in K:
-                F[K[k0 + i]] = cv2.resize(s.viimeistele(x, k0 + i), (234, 416), interpolation=cv2.INTER_AREA)
+    n = n or os.path.splitext(os.path.basename(video))[0]
+    W, H = 200, 356
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+    F = np.frombuffer(r, np.uint8).reshape(-1, H, W, 3)
+    fps = 24
+    kesto = len(F) / fps
+    ajat = [0, .4, .8, 1.2, 1.7, 2.2, 2.7, 3.3]
+    m = max(8, int(np.ceil((kesto - 3.4) / 1.1 / 8)) * 8)
+    ajat += list(np.linspace(3.3, kesto - .08, m + 1)[1:])
     I = []
     for t in ajat:
-        y = F.get(t, np.full((416, 234, 3), 18, np.uint8)).copy()
-        cv2.putText(y, f"{t:.1f}s", (5, 19), 0, .58, (0, 0, 0), 4)
-        cv2.putText(y, f"{t:.1f}s", (5, 19), 0, .58, (255, 255, 255), 1, cv2.LINE_AA)
+        y = F[min(int(t * fps), len(F) - 1)].copy()
+        cv2.putText(y, f"{t:.1f}s", (5, 17), 0, .52, (0, 0, 0), 4)
+        cv2.putText(y, f"{t:.1f}s", (5, 17), 0, .52, (255, 255, 255), 1, cv2.LINE_AA)
         I.append(cv2.copyMakeBorder(y, 3, 3, 3, 3, cv2.BORDER_CONSTANT, value=(18, 18, 18)))
     os.makedirs(f"{J}/liuskat", exist_ok=True)
-    cv2.imwrite(f"{J}/liuskat/{n}.jpg", cv2.vconcat([cv2.hconcat(I[:8]), cv2.hconcat(I[8:])]), [1, 88])
-    print(n, f"{s.N / 24:.1f} s")
+    cv2.imwrite(f"{J}/liuskat/{n}.jpg", cv2.vconcat([cv2.hconcat(I[q:q + 8]) for q in range(0, len(I), 8)]), [1, 88])
+    print(n, f"{kesto:.1f} s, {len(I)} kuvaa")
 
 
 if __name__ == "__main__":
@@ -226,4 +228,5 @@ if __name__ == "__main__":
     elif sys.argv[1] == "tulos":
         tulos(sys.argv[2])
     else:
-        liuska(sys.argv[2])
+        for v in sys.argv[2:]:
+            liuska(*v.split("=")[::-1])

@@ -56,8 +56,11 @@ const S2 = {
       leaves_at: { type: 'number', description: 'the second at which your thumb flicks it away; 99 if you watch it to the end' },
       replay: { type: 'boolean', description: 'would you let it loop at least once more' },
       open_film: { type: 'boolean', description: 'would you tap the small link to the full 14-minute film' },
+      what_was_it_about: { type: 'string', description: 'max 24 words, exactly as you would tell a friend afterwards: who, what does he want, what goes wrong. If you did not get it, say honestly that you did not get it' },
+      want_to_know: { type: 'string', description: 'max 14 words: the question it left in your head, or "nothing"' },
       why: { type: 'string', description: 'max 22 words, as this person: what kept you or made you leave' },
-    }, required: ['number', 'leaves_at', 'replay', 'open_film', 'why'] } },
+      weakest: { type: 'string', description: 'max 16 words: the moment, picture or line that felt weak, fake, confusing or dull, with its second' },
+    }, required: ['number', 'leaves_at', 'replay', 'open_film', 'what_was_it_about', 'want_to_know', 'why', 'weakest'] } },
   },
   required: ['shorts'],
 }
@@ -75,11 +78,11 @@ WHO YOU ARE: ${IHMISET[k]}
 
 You are in the YouTube Shorts feed on your phone, sound on. Every Short starts by itself; one flick of the thumb and it is gone. On a normal evening you flick away about seven of ten before the second second is over, usually without knowing why. You owe these videos nothing.
 
-Below are the next Shorts in your feed, in this order. For each one you get a picture strip: frames from the video with the time stamp of each frame (the first row is the first 3.3 seconds, the second row the rest), and a description of the sound. Open ALL the pictures with the Read tool in one go (parallel calls), then go through them in order as if they were playing. The first frame and the first second decide almost everything.
+Below are the next Shorts in your feed, in this order. For each one you get a picture strip: frames from the video with the time stamp of each frame (the first row is the first 3.3 seconds, the rows below are the rest), and a description of the sound. Open ALL the pictures with the Read tool in one go (parallel calls), then go through them in order as if they were playing. The first frame and the first second decide almost everything.
 
 ${list}
 
-For each Short say honestly at which second this person's thumb would flick it away (for example 0.6, 1.4, 3, 8) or 99 if it is watched to the end. Do not be kind. Do not open other files and do not search for anything. Answer only through the structured output.`, k, S2).then(r => ({ k, order, ...r }))
+For each Short say honestly at which second this person's thumb would flick it away (for example 0.6, 1.4, 3, 8) or 99 if it is watched to the end. Then say what it was about, using only what you saw before you left, and what you would still like to know. Pretty pictures without a point are a "did not get it". Do not be kind. Do not open other files and do not search for anything. Answer only through the structured output.`, k, S2).then(r => ({ k, order, ...r }))
   }))).filter(Boolean)
 }
 return (await parallel(args.packs.flatMap(pack => ketka.map(k => () => kysy(`You are going to be one specific person for a few minutes, not an assistant and not an analyst.
