@@ -4,6 +4,7 @@ Ajat tulevat nimistä (annotations/, elokuvan otoslista), ei lukuina. Musiikki s
     python elokuva/ilman_blenderia.py                    otoslista build/shorts/otokset.json (kerran)
     python elokuva/shorts.py arkki kosketus [hiljaa ...]      koekuvat build/shorts/ark/
     python elokuva/shorts.py tee kosketus [hiljaa ...]        valmis video runs/shorts_v3/ (noin 1 min)
+    python elokuva/shorts.py sauma kooda_patarumpu:.5 kooda_lasku+5.2:.4     mistä mihin musiikin voi hypätä: sointi ja voima jatkuvat (alle .4 on hyvä)
 Ruudun turva-alueet puhelimessa: teksti y 230-1450, alhaalla enintään 870 pistettä leveä (oikeassa reunassa ovat YouTuben napit)."""
 import json
 import math
@@ -169,6 +170,34 @@ def aani(jaksot, loppuhaive):
     return x, 20 * math.log10(max(hu, 1e-9))
 
 
+def sauma(mista, mihin, sr=22050, h=256):
+    """Hetki = nimi[+siirto]:haarukka. Tulostaa parhaat hypyt siirtoina nimistä: sama sointi (kroma) ja voima 0,35 s sauman molemmin puolin."""
+    def hetki(q):
+        q, d = q.split(":")
+        n, _, e = q.partition("+")
+        return n, T(n) + float(e or 0), float(d)
+
+    def piirteet(a, b):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(a, 0):.4f}", "-i", str(LV.aani()), "-t", f"{b - a:.4f}", "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True).stdout
+        x, w, f = np.frombuffer(r, np.float32), np.hanning(4096), np.fft.rfftfreq(4096, 1 / sr)
+        ok = (f > 60) & (f < 4000)
+        pc, C, V = np.round(12 * np.log2(f[ok] / 440)).astype(int) % 12, [], []
+        for i in range((len(x) - 4096) // h):
+            m = np.abs(np.fft.rfft(x[i * h:i * h + 4096] * w))[ok]
+            c = np.bincount(pc, m, 12)
+            C.append(c / (np.linalg.norm(c) + 1e-9))
+            V.append(np.log(m[:600].reshape(-1, 20).mean(1) + 1e-4))
+        return np.array(C), np.array(V), a + (np.arange(len(C)) * h + 2048) / sr
+    (n1, a, da), (n2, b, db) = hetki(mista), hetki(mihin)
+    (C1, V1, t1), (C2, V2, t2) = piirteet(a - da - .6, a + da + .6), piirteet(b - db - .6, b + db + .6)
+    k, L = int(.35 * sr / h), []
+    for i in np.flatnonzero(abs(t1 - a) <= da):
+        for j in np.flatnonzero(abs(t2 - b) <= db):
+            L.append((sum(1 - C1[i + u] @ C2[j + u] + .02 * np.abs(V1[i + u] - V2[j + u]).mean() for u in (-k, -k // 2, 0, k // 2, k)), t1[i] - T(n1), t2[j] - T(n2)))
+    for e, x, y in sorted(L)[:240:60]:
+        print(f"{e:.2f}  {n1} {x:+.2f}  ->  {n2} {y:+.2f}")
+
+
 # ---------- kokoaminen ----------
 
 class Short:
@@ -305,6 +334,9 @@ def varjo():
 
 if __name__ == "__main__":
     tila, nimet = sys.argv[1], sys.argv[2:]
+    if tila == "sauma":
+        sauma(*nimet)
+        nimet = []
     for n in nimet:
         s = globals()[n]()
         s.arkki() if tila == "arkki" else s.tee()
