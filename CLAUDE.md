@@ -83,6 +83,7 @@ Blender 4.5 ajetaan aina käynnistimen kautta (skriptit hoitavat sen). Python: `
 - **Pysyvää:** koodi, data, valmis video ja viimeisin hyväksytty versio ruuduista. **Väliaikaista:** koekuvat, ohjetiedostot (npz), EXR:t, vanhat kierrokset. Ne poistetaan samassa vaiheessa, kun kohta on päätetty, ei "myöhemmin".
 - **Enintään kaksi kierrosta** ruutuja per jakso: uusin ja edellinen. II osan välidata (`build/osa2`) pysyy alle 10 Gt:n, ja sen sisältö on kirjattu `osa2/README.md`:hen.
 - Toisen istunnon tai vanhan version kansiota ei poisteta kysymättä: ensin luettelo ja koot Nikolle.
+- **Siivottu 30.12.2026** (20 Gt). I osasta jäi tarkoituksella: version 7 ruudut `build/elokuva/berglund1970_*_4k*` (16 Gt, viimeisin hyväksytty), toisen videon aineisto `build/thumb/arkisto*` ja `output/versio7/*.mp4`, ja kaikki koekansioiden skriptit pakattuna `runs/elokuva_v7/tyoskriptit.zip`. Jäädytetyissä koodikopioissa on linkkejä oikeisiin kansioihin (`audio`, `models`, `build`): ne irrotetaan komennolla `cmd /c rmdir` ennen kuin kopio poistetaan.
 
 ## Git ja lähteet
 - Haara `main`. Commit ja `git push origin main` jokaisen tarkastetun vaiheen jälkeen, kumpikin omana komentonaan (Nikon pysyvä lupa 7.12.2026). Ei force-pushia.
