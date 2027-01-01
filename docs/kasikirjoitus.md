@@ -7,7 +7,7 @@ Kullervolle on sanottu, ettei kukaan enää etsi häntä. Eräänä iltana hän 
 
 **Häntä on odotettu kaksitoista vuotta. Hän ei malta odottaa kymmentä sekuntia.**
 
-Se on sama asia joka kohtauksessa. Kun hän ryntää, kaikki pakenee: porot, bussi, äiti, ovi. Kun hän kääntää selkänsä tai istuu paikalleen, kaikki tulee luo: vasa, joutsenet, bussi, ovenkahva. Katsoja oppii sen metsässä ja joutuu sitten katsomaan, miten hän unohtaa sen ovella.
+Se on sama asia joka kohtauksessa. Ensin hän yrittää hiljaa. Kun vastausta ei tule heti, hän panee koko voimansa, ja silloin kaikki pakenee tai hajoaa: ketju, porot, ovi. Kun hän lakkaa yrittämästä, kaikki tulee luo: vasa, joutsenet, bussi, ovenkahva. Runossa 35 hän kysyy sitä itse isän veneessä: "Veänkö väen mukahan, / souan tarmoni takoa", vedänkö koko voimalla? Katsoja oppii sen metsässä ja joutuu sitten katsomaan, miten käy ovella.
 
 ## Käsikirjoitus
 **0:00** Hiljaista. Bussikatoksen lasi iltaruskossa, läheltä. Siihen on teipattu papereita päällekkäin, alimmat kellastuneita. Päällimmäinen on aivan valkoinen, ja sen päällä on huivipäisen naisen varjo. 0:03 varjo liukuu pois, ja paperi jää näkyviin: KADONNUT. Kuvassa pieni poika seisoo punaisen mökin portaalla kädet levällään. Hänellä on keltainen tukka ja siniset sukat, ja hänen vieressään on pienet punaiset saappaat. KULLERVO, 8 v. 0:04 matalat jouset alkavat keinua, ja lasissa pyyhkäisee lähtevän bussin valo.
@@ -30,7 +30,7 @@ Se on sama asia joka kohtauksessa. Kun hän ryntää, kaikki pakenee: porot, bus
 
 **3:30** Laukka katkeaa kesken, ja lauma on poissa. Huilu ja fagotti soittavat kaukana toisistaan. Syvällä laaksossa matelee bussi valoineen, ja se on nyt hänen takanaan: hän on edellä. 3:38 sellot laulavat lämpimästi, ja hän laskeutuu hämärässä tielle. 3:47 orkesteri nikottelee seitsemän kertaa, ja lumisen pysäkin näyttötaulu räpsähtää seitsemän kertaa. 3:51 siihen jää palamaan ÄIJÖLÄ 12 MIN.
 
-**3:54** Kolme muistoa, kukin yhdellä soittimella. Yö ja räntää. Pysäkin lasissa on vain vanhoja, kellastuneita papereita: tämän vuoden paperia ei ole vielä tuotu. Huilu: hän katsoo omaa paperiaan, joka on penkillä hänen vieressään. 4:00 oboe soittaa torven laulun: kuvassa pojan takana on vihreä ovi, ja ovella isän pitkä varjo. 4:04 klarinetti: hän piirtää sormella huurteeseen saman talon. Sitten hän istuu ja odottaa.
+**3:54** Kolme muistoa, kukin yhdellä soittimella. Yö ja räntää. Pysäkin lasissa on vain vanhoja, kellastuneita papereita: tämän vuoden paperia ei ole vielä tuotu. Huilu: hän katsoo omaa paperiaan, joka on penkillä hänen vieressään. 4:00 oboe soittaa torven laulun: kuvassa pojan takana on vihreä ovi, ja ovella isän pitkä varjo. 4:04 klarinetti: hän piirtää sormella huurteeseen saman talon ja koputtaa sen oveen. Ensin liian kovaa, niin että lumi valahtaa katoksen katolta. Hän säpsähtää ja koputtaa uudestaan, aivan hiljaa. Sitten hän istuu ja odottaa.
 
 **4:20** Jouset matkivat toisiaan hiljaa. Pöllö laskeutuu pysäkkimerkin päälle. Paperi rapisee tuulessa, ja pöllön pää kääntyy joka rapinalla. Hän on aivan paikallaan ja hymyilee. 4:35 alla hiipii kaksi näppäiltyä askelta: bussi on tulossa. Sen penkillä on pino valkoisia papereita ja teippirulla, ja ikkunassa on huivipäinen varjo. 4:43 yksi sävel hakkaa, ja taulussa on 6 MIN. 4:47 paperi liukuu penkiltä lumelle ja kahisee siinä kuin hiiri. 4:55 sävel hakkaa taas: 3 MIN.
 
@@ -54,7 +54,7 @@ Se on sama asia joka kohtauksessa. Kun hän ryntää, kaikki pakenee: porot, bus
 
 **9:16** Torven yksinäinen laulu palaa kaikilla jousilla, lämpimänä ja lähellä. Sama punainen mökki kuin kuvassa, ja yksi ikkuna palaa. Hän kävelee pihan yli. 9:27 portaalla seisoo vierekkäin kahdet saappaat: isot miehen saappaat ja ne samat pienet punaiset kuin kuvassa. Lumi on lakaistu niiden ympäriltä. 9:35 hän laskee oman kenkänsä niiden viereen. Se on yhtä iso kuin isot saappaat. Ovenpieleen on lapsen korkeudelle kaiverrettu KULLERVO.
 
-**9:52** Pitkä paisutus. 10:02 patarumpu lyö kolme lyöntiä, ja hän koputtaa kolme kertaa, varovasti. Rumpu toistaa kutsuaan, ja hän odottaa. 10:16 oven alta näkyy, että raskaat askeleet tulevat ja pysähtyvät. 10:24 hän astuu taakse ja levittää kätensä niin kuin poika kuvassa. 10:27 ovikameran yökuva, ylhäältä ja harmaana: iso mies kädet levällään, silmät hehkuvat valkoisina. TUNTEMATON. 10:31 sointu tummuu, ja kuva sammuu. Ikkunat pimenevät yksi kerrallaan. 10:38 rumpu on melkein yksin, ja hän koputtaa vielä kerran, aivan hiljaa.
+**9:52** Pitkä paisutus. 10:02 patarumpu lyö kolme lyöntiä, ja hän koputtaa kolme kertaa, yhtä hiljaa kuin harjoitteli. Rumpu toistaa kutsuaan, ja hän odottaa. 10:16 oven alta näkyy, että raskaat askeleet tulevat ja pysähtyvät. 10:24 hän astuu taakse ja levittää kätensä niin kuin poika kuvassa. 10:27 ovikameran yökuva, ylhäältä ja harmaana: iso mies kädet levällään, silmät hehkuvat valkoisina. TUNTEMATON. 10:31 sointu tummuu, ja kuva sammuu. Ikkunat pimenevät yksi kerrallaan. 10:38 rumpu on melkein yksin, ja hän koputtaa vielä kerran, aivan hiljaa.
 
 **10:43** Kutsu muuttuu jyrinäksi, ja hän hakkaa ovea molemmin nyrkein. Pienet saappaat ovat siirtyneet portaan reunalle. Hän ei katso alas. 11:00 lautanen, ja lumi vyöryy katolta. Viimeinenkin valo sammuu.
 
@@ -64,9 +64,9 @@ Se on sama asia joka kohtauksessa. Kun hän ryntää, kaikki pakenee: porot, bus
 
 **12:10** Kooda. Koko orkesteri tulee täydestä hiljaisuudesta, ja hänen teemansa on jättiläinen. Hän ponkaisee ylös, kääntyy ja lyö ovea samalla liikkeellä. Kahva ponnahtaa takaisin, ja lamppu sammuu. 12:14 revontulet syttyvät. 12:27 hän huutaa taivaalle ja lyö uudestaan. 12:35 koko osan kovin kohta: ovi halkeaa, ja lauta, jossa on hänen nimensä, putoaa. Pienet saappaat ovat lumessa. 12:41 basso alkaa laskea, ja vasta nyt hän näkee ne.
 
-**12:45** Hän kävelee pihalle selkä taloon päin. 12:49 tulee outo, lämmin duuri. Ovi aukeaa hänen takanaan, ja valo lankeaa lumelle. Hänen varjonsa viereen tulee toinen, pitkä miehen varjo, samanlainen kuin isän varjo kuvassa. Ne seisovat vierekkäin. 12:55 hän kääntyy, levittää kätensä ja syöksyy sitä kohti. 13:02 kolme lyöntiä, ja ovi lyödään kiinni hänen edestään.
+**12:45** Hän kävelee pihalle selkä taloon päin. 12:49 tulee outo, lämmin duuri. Haljennut ovi aukeaa hänen takanaan, ja valo lankeaa lumelle. Hänen varjonsa viereen tulee toinen, pitkä miehen varjo, samanlainen kuin isän varjo kuvassa. Ne seisovat vierekkäin. 12:55 hän kääntyy, levittää kätensä ja syöksyy sitä kohti. 13:02 kolme lyöntiä, ja ovi lyödään kiinni hänen edestään.
 
-**13:03** Viisi sekuntia täyttä hiljaisuutta. Hän seisoo suljetun oven edessä kädet yhä levällään. 13:08 ensimmäinen sointu ja huokaus: kädet laskeutuvat. 13:18 toinen, hiljempaa: valo oven alla sammuu, ja hän polvistuu kaatuneiden saappaiden viereen. 13:29 kolmas, melkein kuulumattomissa: pienet saappaat seisovat taas portaalla pystyssä, isojen vieressä. Hän lähtee.
+**13:03** Viisi sekuntia täyttä hiljaisuutta. Hän seisoo suljetun oven edessä kädet yhä levällään. 13:08 ensimmäinen sointu ja huokaus: kädet laskeutuvat. 13:18 toinen, hiljempaa: valo oven alla sammuu. Hänen nyrkkinsä nousee vielä kerran, pysähtyy ja aukeaa. Hän polvistuu kaatuneiden saappaiden viereen. 13:29 kolmas, melkein kuulumattomissa: pienet saappaat seisovat taas portaalla pystyssä, isojen vieressä. Hän lähtee.
 
 **13:36** Viimeinen pieni lause. Hän kävelee tietä pois. 13:43 yksi näppäys, ja hänen takanaan ikkunaan syttyy valo. Siinä on huivipäinen varjo. Hän ei käänny.
 
@@ -87,13 +87,14 @@ Isää ei enää mainita.
 - Hän syöksyy. **Siksi** ovi sulkeutuu.
 
 ## Miksi välitämme hänestä
-Joku on valehdellut hänelle, ja me näemme sen ensimmäisenä (0:22) · hän seisoo kuin pikkupoika vasan edessä (2:04) · hän näkee heti, mitä teki, ja korjaa sen (2:21–3:14) · hän istuu kiltisti penkillä ja odottaa (4:20) · hän harjoittelee hymyä, jotta hänet tunnettaisiin (8:20) · hänen kenkänsä on isän kokoinen, ja saappaat odottavat lasta (9:35) · hän tekee ovella kaiken oikein (10:24) · kädet, jotka rikkovat kaiken, nostavat kaksi pientä saapasta pystyyn, eikä kukaan näe sitä (13:29).
+Joku on valehdellut hänelle, ja me näemme sen ensimmäisenä (0:22) · hän seisoo kuin pikkupoika vasan edessä (2:04) · hän näkee heti, mitä teki, ja korjaa sen (2:21–3:14) · hän harjoittelee koputtamista piirrettyyn oveen ja istuu sitten kiltisti odottamaan (4:04) · hän harjoittelee hymyä, jotta hänet tunnettaisiin (8:20) · hänen kenkänsä on isän kokoinen, ja saappaat odottavat lasta (9:35) · hän tekee ovella kaiken oikein (10:24) · kädet, jotka rikkovat kaiken, nostavat kaksi pientä saapasta pystyyn, eikä kukaan näe sitä (13:29).
 
 ## Kalevala
 - **Ilmoituksen tuntomerkit ovat Kalevalan oma lause.** Runoissa 31–36 hänet esitellään yhä uudestaan: "Kullervo, Kalervon poika, sinisukka äijön lapsi, hivus keltainen, korea." Se kuulostaa katoamisilmoitukselta, ja nyt se on sellainen.
 - Runo 34, uutinen: "Ei ole surmattu sukusi (...) On sulla iso elossa, maammo maille tervehenä." = *Isä ja äiti odottavat.*
 - Runo 34, tie: "Lapin laajalla rajalla", "vaara vastahan tulevi". Saana on reitin varrella runossakin.
-- Runo 34, ilta: "Kotihinsa muut menevät." Runo 34, aamu: "Päivä pääskyille tulevi (...) ei minulle milloinkana." Kerran se tulee hänellekin (7:14).
+- Runot 31 ja 35, liika voima: "työnsä tuhmin turmelevi", "souan tarmoni takoa" = ketju, porot, ovi.
+- Runo 34, aamu: "Päivä pääskyille tulevi (...) ei minulle milloinkana." Kerran se tulee hänellekin (7:14).
 - Runo 34, ovi: "eipä tunneta tuvassa" = TUNTEMATON.
 - Runo 34, äiti etsi kadonnutta lastaan, "etsin päivän, tuosta toisen", ja huusi mäeltä: "Tule jo, tyttöni, kotihin!" = paperi joka pysäkillä.
 - Runo 36: "ei tulla likistämähän" eli kukaan ei tule halaamaan = levitetyt kädet suljetun oven edessä.
@@ -115,6 +116,8 @@ Vuosi 2027: itseajava bussi pysähtyy vain sille, joka odottaa paikallaan. Lampu
 **Uutta noin viisi minuuttia:** ilmoitus ja huivipäinen varjo · vasa · paperi pöllön kynsissä · pysäkki vastarannalla · isot ja pienet saappaat · ovikameran kuva · lamppu, joka kulkee ikkunasta toiseen, ja kahva (kahva on talon koodissa valmiina) · viimeinen paperi.
 
 **Pois jää:** alun 38 sekuntia eli nimi, järven piirtyminen kartasta ja laituri (Niko on kehunut niitä) · avain ja peitelevy · kävely takaisin pyörälle tunturin jälkeen; ketju katkeaa jo aiemmin · istuminen oven edessä lopun soinnuilla.
+
+**Nikon päätettävä:** ilmoituksessa on valokuva kahdeksanvuotiaasta, vaikka lapsuutta ei ole tarkoitus näyttää tässä osassa. Se on sama poika kuin II osassa. Ilman lasta: kuvassa porras, punaiset saappaat ja ovella kaksi varjoa, iso ja pieni, pieni kädet levällään.
 
 ## Neljä koekuvaa ennen kuin mitään muuta rakennetaan
 Koko tarina seisoo näiden varassa. Jos jokin ei onnistu, tarinaa muutetaan ennen kuin yhtään kohtausta tehdään.

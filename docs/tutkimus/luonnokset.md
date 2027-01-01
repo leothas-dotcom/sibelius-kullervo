@@ -26,6 +26,13 @@ Luku nimen perässä on Lumiukko-pisteet sadasta. Järjestys on kaikkien arvioij
 20. **Isä elää** (Opus, 59). Pienin muutos: uusi alku ja muutama väliin tuleva kuva. *Paras:* halvin tehdä. *Aukko:* ohuin.
 21. **Avain pohjoisessa** (Opus, 50). Alkaa ovelta, ja avain haetaan tunturilta. *Paras:* ovi heti alussa. *Aukko:* matka on ympyrä kuin pelissä.
 
+## Kehitysversiot voittajasta
+Voittajaa kehitettiin kolmella tavalla toisistaan tietämättä, ja rinnalla kehitettiin toiseksi vahvinta ideaa, omaa hautakiveä. Jokaisesta jäi jotain lopulliseen:
+- **Fable:** kun hän ei saa heti vastausta, hän lisää voimaa; hän harjoittelee koputtamista; papereissa puhuu äiti. Omassa lopussaan hän painaa kämmenensä huurteiseen lasiin lapsen nimen päälle.
+- **Opus:** paperin tuoja on juuri lähteneessä bussissa, ja matka on takaa-ajo; tunturi on oikotie; nainen seisoo vastarannan pysäkillä; kotipysäkin paperit on revitty.
+- **Tuottaja:** vasa kulkee hänen jäljissään; pöllö vie paperin; levitetyt kädet; ovikameran kuva viimeisessä paperissa; kahva painuu hänen selkänsä takana.
+- **Opus, hautakivi ("Kaksi kättä"):** hän painaa kämmenensä oman hautakivensä huurteeseen pienen kädenjäljen viereen, ja lopussa kaksi jälkeä on kotiovessa. Paras varalle jäänyt tarina.
+
 ## Mitä ränkkäys opetti
 - Neljätoista luonnosta oli sama elokuva: puhelin syttyy laiturilla, siinä lukee "isä elää", avain on kämmenellä. Katsojat kyllästyivät kolmannen jälkeen. Erottuivat ne, joissa uutinen on **esine tai paikka**: ilmoitus, hautakivi, pyörä.
 - Jokainen kirjoittaja nimesi itse saman heikon kohdan: porot ja pöllö.
