@@ -38,3 +38,15 @@ Voittajaa kehitettiin kolmella tavalla toisistaan tietämättä, ja rinnalla keh
 - Jokainen kirjoittaja nimesi itse saman heikon kohdan: porot ja pöllö.
 - Melkein kaikissa ovi pysyi kiinni ilman syytä, ja silloin isä oli vain julma. Voittajassa oven ymmärtää molemmilta puolilta.
 - Arvioijat ovat koneita. He huomaavat, ymmärtääkö tarinan pelkistä kuvista, mutta eivät osaa ennustaa, montako ihmistä jää katsomaan: Shortseissa he lupasivat yli 90 prosenttia, ja oikea luku oli 17–23.
+
+## Toinen kierros 2.1.2027: kuusi tarinaa samasta väärästä lähtökohdasta
+Niko kysyi, miten näytetään kuvin, että hän etsii itseään. Ohjaaja ymmärsi sen kirjaimellisesti (mies etsii maastosta kadonnutta poikaa, joka on hän itse) ja antoi saman idean kaikille kirjoittajille, ja siksi kaikki kuusi ovat sama elokuva. Niko: itsensä etsiminen ei ole sitä, että on hukassa, ja ideoita pitää olla kaksikymmentä erilaista. Katoamisilmoitus saa olla niistä yksi. Tarinat kokonaan: `luonnokset.json`, `kadonnut_poika_2_1`.
+Kuvia, joista voi olla hyötyä muissakin tarinoissa:
+- Kotiovi ei aukea, koska äiti on ulkona häntä etsimässä ("Etsijä", "Pienet jäljet").
+- Kun hän luulee, että viimeinenkin valo sammui, lamppu onkin matkalla ovelle (ohjaajan versio).
+- Aikuisen kämmen painuu huurteeseen pienen vihreän kädenjäljen päälle ("Etsijä").
+- Tyhjä potkukelkan istuin, jossa hän lopulta istuu itse ("Paikka kelkassa").
+- Hän näkee oman muistoilmoituksensa ja lähtee kertomaan, että on elossa ("Elossa").
+- Iso mies, joka haluaa auttaa, pelottaa: naisen valo sammuu, kun hän juoksee sitä kohti.
+- Näppäyksillä sulaa jäästä nimi kirjain kerrallaan (7:20).
+- Toinen huuto (6:47) on kaiku ensimmäisestä: vain hänen oma äänensä vastaa.

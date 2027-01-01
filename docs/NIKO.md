@@ -56,7 +56,16 @@ Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hie
 - Joka kohdassa kysytään: miksi meidän pitäisi välittää tästä hahmosta?
 - Mittana on Lumiukko-elokuva, mutta siitä ei oteta yhtään aihetta. Aiheet tulevat Kalevalasta, ja hän on yhä vuoden 2027 Kullervo.
 - I osa istuttaa asioita, jotka lunastetaan osissa II–V. Tarinan kaari seuraa musiikin kaarta.
-- Työtapa ja uusi käsis (ehdotus): `docs/kasikirjoitus.md`.
+- Työtapa: `docs/kasikirjoitus.md`, aineisto yhdessä paikassa: `docs/tutkimus/tarinan_pohja.md`.
+
+**Hän etsii itseään (Niko 2.1.2027, I osan uuden tarinan ydin).**
+- Se ei tarkoita, että hän on hukassa, kadonnut tai etsii jotain maastosta. Nuori mies ei vielä tiedä, kuka hän on, kenen poika hän on, mihin hän pystyy ja minne hän kuuluu. Tarinan tehtävä on kertoa se **kuvan keinoin**, koko 14 minuutin ajan, ja niin, että näkee, miksi hän käy juuri niissä paikoissa.
+- **Kaksikymmentä oikeasti erilaista ideaa, ja niistä valitaan paras.** Yhteen ei takerruta eikä kaikille kirjoittajille anneta samaa ideaa. "Tule kotiin" (katoamisilmoitukset) on hänestä vahva, mutta se on yksi ideoista, ei pohja.
+- **Ei tekstityksiä.** Alkuun saa tulla muutama lause muutaman sekunnin ajan yleiskuvan päälle, tyyliin "tämä on Kullervon tarina Kalevalasta vuonna 2027".
+- **Neljä vaikeutta:** tarina sovitetaan valmiiseen musiikkiin · Kalevala näytetään nykyajan linssin läpi niin, että jokainen ymmärtää · tämä on ensimmäinen osa viidestä, jotain jää auki, mutta 14 minuuttia on ehjä · jokainen kohtaus on kuin taulu, postikorttimaisema.
+- **Kolme budjettia rinnakkain:** nykyiset kohtaukset uudessa järjestyksessä ja pieniä lisäyksiä · samat paikat ja mallit, uudet tapahtumat ja järjestys · kokonaan alusta. Jokaisesta kuvakäsikirjoitus. Puuttuvat kuvat saa luonnostella nopeasti, kunhan niissä on järkeä. Maalausmainen pinta kuuluu vain II osaan.
+- Syyt ovat päivänselviä kaikenikäisille, tunsi katsoja Kalevalan tai nykytaiteen tai ei. Jokainen kohtaus vie tarinaa eteenpäin ja näyttää hänestä uutta: tämä on johdanto viiteen osaan. Kalevala-viittauksia enemmän, hienovaraisesti, niin että ne paljastuvat osissa II–V.
+- **Julkaisu:** tekoäly ja tekeminen kerrotaan Shortseissa (making of), joita tehdään monenlaisia eri katsojille: tekniikka, Berglundin levytys ja Bournemouth, Sibelius ja teos, jota ei saanut esittää, Kalevalan tulkinnat eri aikoina. Ne herättävät kiinnostuksen, ja elokuva pitää katsojan tarinallaan. Tarkistetut faktat: `docs/tutkimus/shorts_faktat.md`.
 
 ## II osa, Kullervon nuoruus
 Koottu 29.12.2026. Kaikki tässä on voimassa. Tiedostot ja tila: `osa2/README.md`.

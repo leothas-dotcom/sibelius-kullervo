@@ -1,6 +1,6 @@
 # Tule kotiin: I osan uusi käsikirjoitus
 
-**Tila: ehdotus Nikolle 2.1.2027. Mitään ei rakenneta eikä renderöidä, ennen kuin hän on hyväksynyt tarinan.** Julkaistun version 7 käsikirjoitus on `docs/VISIO.md`. Kaikki 21 luonnosta järjestyksessä: `docs/tutkimus/luonnokset.md`. Ajat ovat elokuvan aikaa (musiikki + 0,75 s, Berglund 1970). Koodissa ne haetaan nimillä, ei lukuina.
+**Tila 2.1.2027: yksi idea muiden joukossa, ei pohja.** Niko piti tätä vahvana, mutta ei vielä niin hyvänä, että ihmiset katsoisivat sen pelkän juonen takia. Uusi versio kirjoitetaan alusta: kaksikymmentä erilaista ideaa siitä, miten hän etsii itseään, ja paras niistä (`docs/NIKO.md`, "Hän etsii itseään"). Aineisto: `docs/tutkimus/tarinan_pohja.md`. Julkaistun version 7 käsikirjoitus on `docs/VISIO.md`. Aiemmat luonnokset: `docs/tutkimus/luonnokset.md`. Ajat ovat elokuvan aikaa (musiikki + 0,75 s, Berglund 1970). Koodissa ne haetaan nimillä, ei lukuina.
 
 ## Tarina lyhyesti
 Kullervolle on sanottu, ettei kukaan enää etsi häntä. Eräänä iltana hän näkee bussipysäkin lasissa katoamisilmoituksen itsestään kahdeksanvuotiaana: *Tule kotiin. Isä ja äiti odottavat.* Paperi on teipattu lasiin juuri äsken, ja sen tuoja on bussissa, jonka perävalot vielä näkyvät. Kullervo lähtee perään. Koko yön kaksi ihmistä etsii toisiaan ja menee toistensa ohi. Kun hän lopulta seisoo kotiovella, siellä odotetaan pientä poikaa, ja ovikamerassa näkyy iso vieras mies.
