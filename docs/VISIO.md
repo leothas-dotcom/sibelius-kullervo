@@ -1,5 +1,7 @@
 # VISIO: Kullervo 2027, I osa
 
+**Tämä on 30.12.2026 julkaistun version 7 käsikirjoitus ja työtapa.** Tarina uusitaan (Niko 1.1.2027): uusi ehdotus on `docs/kasikirjoitus.md`. Kuvan tekemisen ohjeet alla ovat yhä voimassa.
+
 Tämä kertoo, miten elokuva tehdään nyt. Nikon toiveet ovat sivulla `docs/NIKO.md` ja voittavat. Käsikirjoitus kirjoitettiin uudestaan 23.12.2026 illalla mitatun musiikin päälle (`analysis/draama.py` → `annotations/draama_kullervo1.json`), kun Niko sanoi: "sä suunnittelet sen kokonaisen elokuvan ja ne tavat, miten se elokuva syntyy."
 
 ## Yksi lause

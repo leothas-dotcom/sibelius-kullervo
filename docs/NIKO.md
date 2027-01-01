@@ -50,6 +50,14 @@ Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hie
 
 **Koko elokuvaan (Niko 23.12. klo 20, "Sinä vedät tästä nyt eteenpäin"):** muitakin kohtauksia kuin jää · Lapin maisemat ja **porot** · **tuiskuavaa lunta** · korkeuskäyriä vähän lisää · Kullervo 2027 -teema säilyy · mobiili-istunnon ideoista saa ottaa, mikä näyttää hienolta. Kaari on `docs/VISIO.md`:ssä.
 
+**Tarina ymmärretään ilman ääntä (Niko 1.1.2027, koskee jokaista osaa).** Versio 7 on hieno mutta sekava: katsojat eivät tienneet, kuka mies on, mitä hän haluaa ja minne hän on menossa. Siitä tehdään nyt oikea lyhytelokuva, ei tekniikan esittelyä ("halpa reitti").
+- Ensimmäisen puolen minuutin aikana kuvasta selviää, kuka hän on, mitä hän haluaa ja miksi juuri nyt. Alussa saa olla yleiskuva ja pieni alkuteksti.
+- Jokaisella kohtauksella on pointti, ja siitä seuraa seuraava. Porot ja pöllö ovat osa tarinaa tai ne jätetään pois. Katsoja tietää, miksi hän suuttuu ja miksi hän huutaa.
+- Joka kohdassa kysytään: miksi meidän pitäisi välittää tästä hahmosta?
+- Mittana on Lumiukko-elokuva, mutta siitä ei oteta yhtään aihetta. Aiheet tulevat Kalevalasta, ja hän on yhä vuoden 2027 Kullervo.
+- I osa istuttaa asioita, jotka lunastetaan osissa II–V. Tarinan kaari seuraa musiikin kaarta.
+- Työtapa ja uusi käsis (ehdotus): `docs/kasikirjoitus.md`.
+
 ## II osa, Kullervon nuoruus
 Koottu 29.12.2026. Kaikki tässä on voimassa. Tiedostot ja tila: `osa2/README.md`.
 - **Oma, erilainen video,** joka eroaa I osasta selvästi: liikkuva maalaus kansallisromanttiseen tapaan (Gallen-Kallela, Halonen, Edelfelt, Järnefelt). Tyyli on hyväksytty: "liikkuva maalaus", juuri se, mitä hän toivoi. Valmis koodi saa auttaa, mutta se ei saa näkyä. I osan aiheita (poro, pyörä, bussi) ei käytetä. Ainoa yhteinen esine on postilaatikko, ja siinä lukee vain KALERVO, ei molempia nimiä.
