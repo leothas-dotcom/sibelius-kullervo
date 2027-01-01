@@ -108,7 +108,7 @@ Vuosi 2027: itseajava bussi pysähtyy vain sille, joka odottaa paikallaan. Lampu
 - **III osa:** sisarkin on kadonnut. Alun ja lopun lasissa on muiden papereiden alla, puoliksi peitossa, tytön kuva ja marjakori. Kullervo ei katso sitä. Katsoja muistaa sen, kun hän tapaa tytön.
 - **IV osa:** hän saa tietää, kuka oven sulki, ja lähtee sotaan. Kolmastoista paperi on yhä pysäkillä.
 - **V osa:** sama porras, pienet saappaat, eikä kukaan lakaise. Ikkuna on pimeä.
-- Tekijälle, ei katsojalle: Untamo on repinyt paperit kotipysäkiltä (9:05) niin kuin hän raaputti nimen postilaatikosta. Postilaatikko KALERVO näkyy raaputettuna pihan reunassa.
+- Tekijälle, ei katsojalle: Untamo on repinyt paperit kotipysäkiltä (9:05) niin kuin hän raaputti nimen postilaatikosta. Postilaatikko KALERVO näkyy raaputettuna pihan reunassa. Jos kotiranta näkyy, iso mänty on musta ja haljennut (II osa 6:40). Pojan kuva on alkukesältä ennen II osan elokuuta, ja varjo ovella on isän, joka otti kuvan.
 
 ## Mikä säilyy, mikä on uutta, mikä jää pois
 **Säilyy noin yhdeksän minuuttia,** melkein kaikki kehutut kuvat: pyöräily ja halkeileva jää, kartta, lumimetsä ja lumen putoaminen, riekko, tunturi ja lauman laukka, pöllö ja valokeila, bussin lähtö, syttyvät lamput, penger ja tähdet, huuto, aurinko ja avoimet kädet, joutsenet, bussi harjulla ja piirretty talo, mökki, koputus ja hakkaaminen, kesä ja isän varjo, revontulet ja halkeava ovi, miehen varjo lumella, ikkunan valo lopussa.

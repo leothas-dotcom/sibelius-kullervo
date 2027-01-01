@@ -2,7 +2,7 @@
 
 Niko pyysi: "kirjoitan vaikka tyyliin 20 luonnosta siitä tarinasta (...) ja ränkkää se (...) verrattuna vaikka siihen lumiukko-tarinaan." Viisitoista kirjoitti Opus, viisi Fable ja yhden tuottaja. Jokaisella oli eri lähtökysymys, eikä kukaan nähnyt muiden töitä. Arvioijat saivat ne nimettöminä ja sekoitettuina: kolme katsojaa, jotka näkivät vain ensimmäisen minuutin, kaksi dramaturgia, jotka vertasivat Lumiukkoon kymmenellä kysymyksellä (Lumiukko itse saisi noin 90), Kalevalan tutkija, kapellimestari, sarjan pääkirjoittaja, tuottaja, tavallinen katsoja ja Fable ohjaajana.
 
-Luku nimen perässä on Lumiukko-pisteet sadasta. Järjestys on kaikkien arvioijien yhteinen. Jatkoon menneestä tarinasta tehtiin `docs/kasikirjoitus.md`.
+Luku nimen perässä on Lumiukko-pisteet sadasta. Järjestys on kaikkien arvioijien yhteinen. Jatkoon menneestä tarinasta tehtiin `docs/kasikirjoitus.md`. Kaikki luonnokset ja kehitysversiot kokonaan, kohtaus kohtaukselta: `luonnokset.json`.
 
 1. **Tule kotiin** (Fable, 73). Bussipysäkin lasissa on kaksitoista katoamisilmoitusta päällekkäin, yksi joka vuodelta. Niissä etsitään häntä itseään kahdeksanvuotiaana. Hän lähtee kotiin, mutta siellä odotetaan lasta, ja ovikamerassa näkyy iso vieras mies. *Paras kuva:* pienet lapsen saappaat portaalla, lumi pyyhitty ympäriltä. *Aukko:* porot ja pöllö ovat sivupolkuja.
 2. **Kaksi ristiä** (Opus, 70). Hän on surrut isäänsä ristillä kaksitoista vuotta ja kuulee isän elävän. Kotipihalla on risti, jossa on hänen oma nimensä, ja hän kaataa sen raivoissaan. *Paras:* hän kävelee oman ristinsä ohi eikä huomaa sitä. *Aukko:* ei selviä, miksi ovea ei avata.
