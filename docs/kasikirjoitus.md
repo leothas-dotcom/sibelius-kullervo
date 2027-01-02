@@ -79,7 +79,7 @@ Suomi on esineissä, ja pieni englanti on niiden alla. Alussa on kaksi lausetta,
 | Uusi ilmoitus lopussa | uusi kuva hiljaisuuteen | Kertoo, että he tajusivat, kuka hän oli. Jättää auki, palaako hän: siitä alkavat osat II–V. |
 
 ## Mitä katsojat ymmärsivät (testit 2.1.2027)
-Katsojat näkivät vain elokuvan kuvat ja ajan, ei selityksiä eikä musiikkia.
+Koekatsojat ovat tekoälyagentteja, joille annettiin rooli, eivät oikeita ihmisiä. He näkivät vain elokuvan kuvat ja ajan, ei selityksiä eikä musiikkia. Testi kertoo, ymmärtääkö tarinan, ei sitä, jääkö oikea ihminen katsomaan.
 
 **Testi 1, kahdeksan katsojaa** (lapsi, teini Brasiliasta, opiskelija Japanista, sairaanhoitaja Yhdysvalloista, suomalainen muusikko, brittiläinen konserteissa kävijä, leikkaaja, kuvaussihteeri): kaikki kertoivat tarinan oikein alusta loppuun. Kuka hän on ja mitä hän haluaa, selvisi kohdassa 0:14–0:17. Vahvimmat kohdat: TUNTEMATON, avain ja vaihdettu lukko, viimeinen ilmoitus. Viisi kuudesta tavallisesta katsojasta olisi lähtenyt kolmen minuutin kohdalla metsässä. Epäselvää oli, missä hän oli ollut, missä koti on kartalla, miksi bussimatka kestää päivän ja miksi hän huutaa.
 
