@@ -175,13 +175,14 @@ def lumeta(m, raja=.35, maara=1.0):
             s.kiinni(p, s.vari(k, v, arvo))
 
 
-def _puumallit(nimi, valinta=None):
+def _puumallit(nimi, valinta=None, lumi=True):
     import re
     k = re.compile(valinta) if valinta else None
     obs = [o for o in Q.malli(nimi, objektit=(lambda q: bool(k.search(q))) if k else None) if o.type == "MESH"]
     for o in obs:
         for m in o.data.materials:
-            lumeta(m)
+            if lumi:                                                                        # kesäkuvissa oksilla ei ole lunta
+                lumeta(m)
     return obs
 
 

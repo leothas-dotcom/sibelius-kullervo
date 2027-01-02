@@ -1,5 +1,5 @@
 """Katoamisilmoitukset (versio 8, "Tule kotiin"): vanha, jonka hän löytää alussa, ja uusi, joka on lopussa samassa seinässä. Sama pohja, sama paikka joka sanalla: vain kuva, ikä ja viimeinen rivi vaihtuvat.
-paperit.py vanha pojan_kuva.jpg   |   paperit.py uusi ovikameran_kuva.jpg      -> models/paperit/vanha.png, uusi.png (vaaka-A4, 300 dpi)
+paperit.py vanha models/paperit/lahde_poika.png   |   paperit.py uusi models/paperit/lahde_ovikamera.png   |   paperit.py vanha_en models/paperit/lahde_poika.png (vain pikkukuvaan)      -> models/paperit/vanha.png, uusi.png (vaaka-A4, 300 dpi)
 Kalevalan tuntomerkit (runo 31): "sinisukka äijön lapsi, hivus keltainen korea". Kylä on Äijölä, ja isä on Kalervo."""
 import sys
 from pathlib import Path
@@ -157,5 +157,4 @@ if __name__ == "__main__":
         x = tuore(pohja(valokuva(f, *KUVA), ("20 vuotta", "20 years old"), [("Kävi ovellamme.", "Came to our door."), tuntomerkit],
                         ("Löysimme avaimesi. Emme tunteneet sinua.", "COME HOME. We found your key. We did not recognise you."), "Isä ja äiti, Äijölä, bussi 7"))
     x.save(D / f"{laji}.png")
-    x.resize((W // 3, H // 3), Image.LANCZOS).save(JUURI / "build" / "v8" / "koe" / f"paperi_{laji}.jpg", quality=92)
     print("tehty", D / f"{laji}.png")

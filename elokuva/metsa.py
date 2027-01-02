@@ -260,7 +260,7 @@ class Metsa:
                 H, K_ = _neulasiksi(H, K_, 40 + k)
             hv = Q.verkko(f"havut{k}", H.reshape(-1, 3), np.arange(len(H) * 3).reshape(-1, 3), self.mh, dict(puu=K_))
             RA.instanssit(f"Havut{k}", P[j, :3], ko[j], self.kierto[j], [hv])
-        obs = RA._puumallit("fir_tree_01", r"^fir_tree_01_[a-z]_LOD1$")
+        obs = RA._puumallit("fir_tree_01", r"^fir_tree_01_[a-z]_LOD1$", lumi=not kesa)
         for q in obs:
             V = np.empty(len(q.data.vertices) * 3, np.float32)
             q.data.vertices.foreach_get("co", V)
