@@ -153,7 +153,7 @@ def leikkauslista():
 def aanisuodin(hilj):
     """Ääni: hiljaisuus alkuun, ja nauhan kohina häivytetään lopussa, ettei se katkea kuuluvasti."""
     kesto = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(LV.aani())], capture_output=True, text=True).stdout)
-    return f"afade=t=out:st={kesto - 3.5:.3f}:d=3.4," + (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + "apad"
+    return f"afade=t=in:d=0.4,afade=t=out:st={kesto - 3.5:.3f}:d=3.4," + (f"adelay={round(hilj * 48000)}S:all=1," if hilj else "") + "apad"
 
 
 def kokoa_osissa(ulos, n, T0, LOPPU, P):
@@ -255,12 +255,16 @@ if __name__ == "__main__":
         sys.exit(puhelimeen(sys.argv[2], sys.argv[3]))
     ulos, a, b = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 0.0, float(sys.argv[3]) if len(sys.argv) > 3 else L.LOPPU - T0
     n0, n1 = round(a * FPS), round(b * FPS)
+    if os.environ.get("KOODEKKI") == "nvenc":                                                    # 4K: näytönohjain pakkaa; prosessorilla koko elokuva veisi yli tunnin
+        pakkaus = ["-c:v", "h264_nvenc", "-preset", "p7", "-tune", "hq", "-rc", "vbr", "-cq", os.environ.get("CRF", "17"), "-b:v", "0", "-maxrate", "110M", "-bufsize", "220M", "-profile:v", "high", "-bf", "3", "-g", "48"]
+    else:
+        pakkaus = ["-c:v", "libx264", "-crf", os.environ.get("CRF", "21"), "-preset", os.environ.get("ESIASETUS", "veryfast")]
     hilj = max(0.0, -T0 - a)                                                                     # hiljaisuus ennen levyn alkua
     af = aanisuodin(hilj) if a + T0 <= 0 else "apad"
     aania = [] if os.environ.get("VAINKUVA") else ["-ss", f"{max(0.0, a + T0):.4f}", "-i", str(LV.aani())]
     koodi = [] if not aania else ["-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", os.environ.get("AANI", "192k"), "-af", af]
     q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *aania, "-t", f"{(n1 - n0) / FPS:.4f}",
-                          "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", os.environ.get("CRF", "21"), "-preset", os.environ.get("ESIASETUS", "veryfast"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                          "-vf", "scale=out_color_matrix=bt709:out_range=tv", *pakkaus, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                           *koodi, "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
 
     def putkeen(x):

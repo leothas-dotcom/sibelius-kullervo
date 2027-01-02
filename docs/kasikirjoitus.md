@@ -18,7 +18,7 @@ Ajat ovat elokuvan aikaa. Lihavoitu **keino** kertoo, millä kuvalla asia kerrot
 
 **0:18 Laituri.** Siksi hän menee laiturin päähän, niin lähelle kuin pääsee. Hän katsoo järven yli, ja siellä on sama punainen talo, nyt lumisena, ja ikkunassa palaa valo. *Keino: katse, kohde, katse.* Hän on tulossa jään yli, mutta jää halkeaa hänen edestään. Yli ei pääse.
 
-**0:34 Järven ympäri.** Siksi hän ottaa pyörän ja lähtee kiertämään. Jään takana näkyy kodin valo. *Keino: määränpää näkyvissä, eikä se tule lähemmäs.* Ilta tummuu, ja pyörän lamppu jää ainoaksi valoksi.
+**0:34 Järven ympäri.** Siksi hän ottaa pyörän ja lähtee kiertämään. Jään takana näkyy kodin valo. *Keino: määränpää näkyvissä, eikä se tule lähemmäs.* Pyöräily on samalla elokuvan alkutekstit: nimet tulevat pääteeman fraasien mukana, ja teeman huipulla, kun koko järvi näkyy, kuvan yllä lukee TULE KOTIIN. Ilta tummuu, ja pyörän lamppu jää ainoaksi valoksi.
 
 **1:24 Kartta.** Kartalla on kaksi valoa: lämmin on koti, valkoinen on hän. Hän ajaa yön yli, ja koti jää taakse. Hän on menossa väärään suuntaan. *Keino: katsoja näkee kaukaa sen, mitä hän ei tiedä.*
 
@@ -61,7 +61,7 @@ Ajat ovat elokuvan aikaa. Lihavoitu **keino** kertoo, millä kuvalla asia kerrot
 **13:50 Uusi ilmoitus.** Hiljaista. Sama seinä kuin alussa. KADONNUT. KULLERVO, 20 vuotta. Kävi ovellamme. TULE KOTIIN. Löysimme avaimesi. Emme tunteneet sinua. *Keino: alun kuva palaa ja kääntyy.*
 
 ## Ruudulla luettavaa
-Suomi on esineissä, ja pieni englanti on niiden alla. Alussa on kaksi lausetta elokuvan päällä, sen jälkeen ei yhtään. Ilmoituksen alaosassa lukee *Kalervo, Äijölä, bussi 7*, joten pysäkin ÄIJÖLÄ ja postilaatikon KALERVO ovat osumia siihen paperiin. Kalevalan tuntija saa omansa: "sinisukka äijön lapsi, hivus keltainen korea", ja runossa 34 Kullervo saa kuulla, että vanhemmat elävät, ja lähtee kotiin.
+Suomi on esineissä, ja pieni englanti on niiden alla. Alussa on kaksi lausetta, pyöräilyn päällä alkutekstit, sen jälkeen ei yhtään. Ilmoituksen alaosassa lukee *Kalervo, Äijölä, bussi 7*, joten pysäkin ÄIJÖLÄ ja postilaatikon KALERVO ovat osumia siihen paperiin. Kalevalan tuntija saa omansa: "sinisukka äijön lapsi, hivus keltainen korea", ja runossa 34 Kullervo saa kuulla, että vanhemmat elävät, ja lähtee kotiin.
 
 ## Päätökset ja perustelut
 | Asia | Päätös | Miksi |
@@ -78,9 +78,13 @@ Suomi on esineissä, ja pieni englanti on niiden alla. Alussa on kaksi lausetta 
 | Ovikamera | vanhan kuvan päällä | Ilman sitä ei tiedä, miksi ovea ei avata, ja vanhemmat näyttävät julmilta. |
 | Uusi ilmoitus lopussa | uusi kuva hiljaisuuteen | Kertoo, että he tajusivat, kuka hän oli. Jättää auki, palaako hän: siitä alkavat osat II–V. |
 
-## Mitä katsojat ymmärsivät (testi 2.1.2027)
-Kahdeksan katsojaa näki vain elokuvan kuvat ja ajan: lapsi, teini Brasiliasta, opiskelija Japanista, sairaanhoitaja Yhdysvalloista, suomalainen muusikko, brittiläinen konserteissa kävijä, leikkaaja ja kuvaussihteeri.
-- **Kaikki kahdeksan** osasivat kertoa koko tarinan oikein alusta loppuun. Kuka hän on ja mitä hän haluaa, selvisi kohdassa 0:14–0:17.
-- Vahvimmat kohdat kaikilla: TUNTEMATON (10:30), avain ja vaihdettu lukko, viimeinen ilmoitus. Ovelta (9:16) eteenpäin kukaan ei olisi lähtenyt.
-- Epäselvää oli: missä hän oli kaksitoista vuotta · missä koti on kartalla · miksi bussimatka alkaa aamulla ja päättyy illalla · miksi hän huutaa juuri silloin. Nämä on korjattu yllä.
-- Pitkältä tuntuivat pyöräily, metsä porojen paon jälkeen ja yön kävely. Katsojat näkivät pysäytyskuvia ilman musiikkia, joten rytmin ratkaisee vasta Niko. Pyöräilyyn tuli lähikuva ja metsään valinta.
+## Mitä katsojat ymmärsivät (testit 2.1.2027)
+Katsojat näkivät vain elokuvan kuvat ja ajan, ei selityksiä eikä musiikkia.
+
+**Testi 1, kahdeksan katsojaa** (lapsi, teini Brasiliasta, opiskelija Japanista, sairaanhoitaja Yhdysvalloista, suomalainen muusikko, brittiläinen konserteissa kävijä, leikkaaja, kuvaussihteeri): kaikki kertoivat tarinan oikein alusta loppuun. Kuka hän on ja mitä hän haluaa, selvisi kohdassa 0:14–0:17. Vahvimmat kohdat: TUNTEMATON, avain ja vaihdettu lukko, viimeinen ilmoitus. Viisi kuudesta tavallisesta katsojasta olisi lähtenyt kolmen minuutin kohdalla metsässä. Epäselvää oli, missä hän oli ollut, missä koti on kartalla, miksi bussimatka kestää päivän ja miksi hän huutaa.
+
+**Korjaukset:** alkuteksti "Hän kasvoi vieraiden luona" · kodin valo kartoille · metsään valinta · kello bussiin · valo sammuu ennen huutoa.
+
+**Testi 2, kolme uutta katsojaa** (13-vuotias saksalainen, intialainen insinööri, eläkeläinen Kuopiosta): kaikki kertoivat tarinan oikein ja ymmärsivät nyt myös kartat, metsän valinnan ja bussimatkan. Metsässä ei enää lähdetty. Jäljellä oli pyöräily: se tuntui pitkältä, ja 13-vuotias olisi lähtenyt siinä. Siksi siihen tulivat alkutekstit ja kuva siitä, mitä hän katsoo.
+
+Kaikissa vastauksissa epäselvää oli, aukesiko ovi lopussa oikeasti. Pysäytyskuvista puuttui juuri se hetki, jossa ovi sulkeutuu hänen edestään. Liikkuvassa kuvassa se näkyy, joten sitä ei muutettu. Rytmin ja tunteen ratkaisee Niko.

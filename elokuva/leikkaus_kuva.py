@@ -21,14 +21,14 @@ def s01(x, a, b):
 
 @lru_cache(64)
 def tekstikuva(W, H, rivit, varjo=.55):
-    """(peite, varjo) 0..1. rivit: ((teksti, kirjasin, koko / H, y / H, harvennus), ...), y = rivin keskikohta, keskitetty."""
+    """(peite, varjo) 0..1. rivit: ((teksti, kirjasin, koko / H, y / H, harvennus[, x / W, tasaus]), ...), y = rivin keskikohta; tasaus "v" = alkaa x:stä, "o" = päättyy x:ään, muuten keskitetty."""
     x = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(x)
-    for s, nimi, koko, y, vali in rivit:
+    for s, nimi, koko, y, vali, *muu in rivit:
         f = fontti(nimi, max(8, int(koko * H)))
         va = vali * koko * H
         L = sum(d.textlength(c, font=f) + va for c in s) - va
-        px = (W - L) / 2
+        px = (W - L) / 2 if not muu else muu[0] * W - (L if muu[1] == "o" else 0)
         for c in s:
             d.text((px, y * H), c, font=f, fill=255, anchor="lm")
             px += d.textlength(c, font=f) + va
@@ -56,6 +56,12 @@ def lause(suomi, englanti, y=.80):
 def kaksi_rivia(s1, s2, e1, e2, y=.60):
     """Pidempi lause kahdella rivillä: suomi isona, englanti sen alla."""
     return ((s1, "segoeui.ttf", .070, y, .006), (s2, "segoeui.ttf", .070, y + .092, .006), (e1, "segoeui.ttf", .050, y + .200, .008), (e2, "segoeui.ttf", .050, y + .268, .008))
+
+
+def nimet(iso, pieni, x, tasaus, y=.27, yla=None, koko=.056, vali=.20):
+    """Alkutekstit pyöräilyn päällä: nimi harvennettuna, sen alla pieni rivi; x ja tasaus sen mukaan, kummalla puolella kuvaa on tyhjää."""
+    r = [(iso, "segoeui.ttf", koko, y, vali, x, tasaus), (pieni, "segoeui.ttf", .042, y + .078, .05, x, tasaus)]
+    return tuple(([(yla, "segoeui.ttf", .036, y - .068, .05, x, tasaus)] if yla else []) + r)
 
 
 NIMI = (("KULLERVO", "segoeuil.ttf", .150, .150, .52), ("Jean Sibelius, op. 7   ·   I Johdanto", "segoeuil.ttf", .042, .268, .12))

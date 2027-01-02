@@ -16,8 +16,7 @@ def otos(alku, n, **k):
 al, kl, ok, la, ob = T("alku"), T("teema_klarinetti"), T("teema_oktaavi"), T("klarinetti_laskee"), T("teema_oboet")
 vaihda(NOLLA, al, [otos(NOLLA, "t02", syy="kadonnut poika, koti ja avain kaulassa")])
 paalle("a01", teksti(al + .35, kl - .95, KU.kaksi_rivia("Kun Kullervo oli kahdeksan, hän lähti peuran perään", "metsään eikä löytänyt kotiin.", "When Kullervo was eight, he followed a deer", "into the forest and never found his way home.", .58), 1.25),
-       teksti(kl - .90, tahti(7) - .15, KU.kaksi_rivia("Hän kasvoi vieraiden luona.", "Kaksitoista vuotta myöhemmin…", "He grew up among strangers.", "Twelve years later…", .58), 1.25),
-       teksti(al + .2, kl - .85, (("Kullervon tarina Kalevalasta vuonna 2027   ·   Kullervo, from the Kalevala, in 2027", "segoeuil.ttf", .040, .315, .04),), .5))
+       teksti(kl - .90, tahti(7) - .15, KU.kaksi_rivia("Hän kasvoi vieraiden luona.", "Kaksitoista vuotta myöhemmin…", "He grew up among strangers.", "Twelve years later…", .58), 1.25))
 vaihda(tahti(7), A("a02"), [otos(tahti(7), "t03", syy="hän on löytänyt ilmoituksen, ja poika kuvassa on hän"), otos(tahti(8.5), "t02b", kohta=A("t02b") + 1.5, syy="TULE KOTIIN. Isä ja äiti odottavat."),
                             otos(la, "a01", kohta=la, syy="siksi hän menee laiturin päähän: kamera tulee järven yli hänen luokseen")])
 ko, ta = A("a02b"), tahti(17)
@@ -29,6 +28,13 @@ for n in ("a03", "a07"):
     paalle(n, valo(n, koko=1.2))
 paalle("a08", valo("a08", koko=.9))
 vaihda(A("a07"), A("a08"), [otos(A("a07"), "a07", rajaus=((.17, .13, .46), (0, 0, 1.0)), paalle=(valo("a07", koko=1.2),), syy="läheltä: hän katsoo järven yli")])
+vaihda(A("a06b"), A("a07"), [otos(A("a06b"), "a08", kohta=A("a08") + 3.2, rajaus=((.0, .17, .47), (.015, .165, .45)), paalle=(valo("a08", koko=.9),), syy="mihin hän katsoo: valo on yhä järven takana")])
+# alkutekstit pääteeman fraaseilla; huipulla elokuvan nimi
+paalle("a03", teksti(tahti(24), tahti(27) - .35, KU.nimet("KALEVALA", "vuonna 2027 / in the year 2027", .945, "o", .255, "Kullervon tarina / The story of Kullervo"), 1.1, .6))
+paalle("a04", teksti(tahti(27) + .35, tahti(30) - .45, KU.nimet("JEAN SIBELIUS", "Kullervo, op. 7", .055, "v", .25, "Musiikki / Music"), 1.1, .6))
+paalle("a05", teksti(tahti(30) + .15, tahti(32) - .25, KU.nimet("BOURNEMOUTH SYMPHONY ORCHESTRA", "Paavo Berglund, 1970", .055, "v", .15, None, .048, .12), 1.1, .45))
+paalle("a07", teksti(tahti(37) + .8, tahti(41), KU.nimet("NIKO KILPI", "", .945, "o", .25, "Idea ja ohjaus / Idea and direction"), 1.1, .6))
+paalle("a08", teksti(T("teema_huippu"), T("huippu_laskee") + .9, (("TULE KOTIIN", "segoeui.ttf", .135, .175, .34), ("COME HOME", "segoeui.ttf", .060, .300, .40)), 1.0, .7))
 paalle("s02", valo("s02", lambda t: KU.s01(t, T("silta") + 1.2, T("silta") + 2.4), 1.5, 0))                # kartalla sama valo jää taakse: hän ajaa kotoa poispäin
 
 # ---------- 3. metsä: sama virhe kuin pienenä ----------
@@ -59,6 +65,7 @@ vaihda(A("y12b"), A("y13"), [otos(A("y12b"), "y12b", rajaus=((0, 0, 1.0), (.22, 
 p1, p2 = T("purkaus_1"), T("purkaus_2")
 pv = lambda t: (1 - .6 * KU.s01(t, p1, p1 + .5) * (1 - KU.s01(t, p1 + .9, p1 + 1.8))) * (1 - KU.s01(t, p2 + .1, p2 + 1.0))      # ensimmäinen puuska himmentää, toinen sammuttaa; huuto tulee vasta sen jälkeen
 paalle("y15", valo("y15", pv, 2.6))
+vaihda(A("y15b"), tahti(259), [otos(A("y15b"), "y15b", rajaus=((.37, .03, .42), (0, 0, 1.0)), syy="läheltä ja sitten kauas: hän on yksin")])
 
 # ---------- 5. bussi: uni kodista ----------
 paalle("p03b", valo("p03b", koko=lambda t: 1.3 + .9 * KU.s01(t, A("p03b"), B("p03b")), juova=0))            # nyt valo on edessä
