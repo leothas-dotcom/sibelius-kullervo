@@ -1,6 +1,7 @@
 """YouTuben pikkukuvat valmiista 4K-elokuvasta (Niko 30.12.2026). Ei Blenderiä: ruutu, rajaus, filmimäinen valo, nimi kuten elokuvan alussa.
     python elokuva/ilman_blenderia.py    otoslista (kerran)
     python elokuva/pikkukuvat.py         runs/thumbnail_v2/1_koti.jpg, 2_aamu.jpg, 3_jaa.jpg
+    LEVEYS=3840 python elokuva/pikkukuvat.py v8      version 8: runs/elokuva_v8/1_ilmoitus.jpg, 2_tuntematon.jpg, 3_koti.jpg
 Opit raadista: 3D-kasvot näyttävät lastenanimaatiolta tai tekoälyltä, joten hän näkyy pienenä ja takaa. Hehkuva ikkuna, jäljet, aito rajaus ilman sileää kattoa.
 Nimi on kuvassa ja tarina otsikossa, ei samaa kahdesti."""
 import os
@@ -12,7 +13,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, "elokuva")
-from shorts import ALKU, FILMI, T, otos
+if sys.argv[1:] != ["v8"]:
+    from shorts import ALKU, FILMI, T, otos
 
 W, H, ULOS = 2560, 1440, "runs/thumbnail_v2"
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -75,7 +77,28 @@ def jaa():
     return nimi(tumma(filmi(ruutu(T("huippu_laskee") + 1.09, 0, 0, 3412), 1.12, .94, 1.05, .16, .018, 1.14, .25), 1 - yy / 440, .35), 64, 186, 58)
 
 
-if __name__ == "__main__":
+def versio8():
+    """Version 8 pikkukuvat suoraan leikkauksesta (LEVEYS=3840): 1 hän ja hänen oma ilmoituksensa (kotiin.juliste, oma kuva), 2 ovikamera, 3 koti järven takana. Teksti on kuvassa itsessään, ei sen päällä."""
+    import leikkaus as K
+    import leikkaus_kuva as KU
+    KU.KAMERA.update(ovi="", kuka="KULLERVO, 8", iso="UNKNOWN", pieni="TUNTEMATON", ei=("No match", "Ei sama henkilö"))
+    P, _ = K.leikkauslista()
+
+    def kohta(s, x0, y0, lev):
+        t = s + P[0].alku
+        im = Image.fromarray(K.ruutu(next(p for p in reversed(P) if t >= p.alku - 1e-6), t)[..., ::-1])
+        return im.crop((x0, y0, x0 + lev, y0 + round(lev * 9 / 16))).resize((W, H), Image.LANCZOS)
+    os.makedirs("runs/elokuva_v8", exist_ok=True)
+    j = sorted(K.Path("build/elokuva/kotiin_juliste/juliste").glob("*.jpg"))
+    if j:
+        filmi(Image.open(j[0]).convert("RGB").resize((W, H), Image.LANCZOS), .95, 1.02, 1.03, .10, .016, 1.12, .46).save("runs/elokuva_v8/1_ilmoitus.jpg", quality=91, subsampling=0)
+    filmi(kohta(630.6, 427, 0, 3413), .84, 1.02, 1.0, .10, .010, 1.12, .24).save("runs/elokuva_v8/2_tuntematon.jpg", quality=91, subsampling=0)
+    filmi(kohta(30.3, 560, 230, 2600), 1.25, .92, 1.0, .36, .018, 1.10, .26).save("runs/elokuva_v8/3_koti.jpg", quality=91, subsampling=0)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["v8"]:
+    versio8()
+elif __name__ == "__main__":
     os.makedirs(ULOS, exist_ok=True)
     for n, f in (("1_koti", koti), ("2_aamu", aamu), ("3_jaa", jaa)):
         f().save(f"{ULOS}/{n}.jpg", quality=91, subsampling=0)

@@ -40,10 +40,10 @@ VAJOAA = 1.24                                                                   
 # ---------- apurit ----------
 
 def rivit(t):
-    """Näyttötaulu kertoo ajan: 3 min, 2 min, 1 min; bussin mentyä 58 min."""
+    """Näyttötaulu: minne bussi menee (ÄIJÖLÄ = koti, sama nimi kuin ilmoituksessa) ja milloin: 3 min, 2 min, 1 min; bussin mentyä seuraava lähtee vasta aamulla."""
     if t >= T("isku_fis") + .9:
-        return "7 KOLI", "58 MIN"
-    return "7 KOLI", "3 MIN" if t < T("K_kaanon") else "2 MIN" if t < T("hakkaus") else "1 MIN"
+        return "ÄIJÖLÄ", "06:50"
+    return "ÄIJÖLÄ", "3 MIN" if t < T("K_kaanon") else "2 MIN" if t < T("hakkaus") else "1 MIN"
 
 
 def hakkaa(t):

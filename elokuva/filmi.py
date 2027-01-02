@@ -24,7 +24,12 @@ ILMEET = {
 }
 
 
+UUDET = {"t02": "ilta", "t02b": "ilta", "t03": "ilta", "t05": "ilta", "t01": "ilta", "t04": "ilta", "t08": "ilta", "t07": "metsa", "t07b": "metsa", "t09": "metsa", "t06": "metsa", "t12": "yo", "t13": "aamu", "t14": "aamu", "t15a": "aamu", "t15n": "jaa", "t15": "jaa", "t15b": "jaa", "t15c": "jaa", "t15d": "jaa", "t16": "jaa"}      # version 8 uudet kuvat (kotiin.py): sama sävy kuin viereisissä vanhoissa
+
+
 def ilme(n):
+    if n in UUDET:
+        return UUDET[n]
     if n[0] == "s" or n in ("p03b", "p04"):
         return "kartta"
     if n in ("y19", "y20", "y20b", "y21", "y22", "v01", "v01b", "p01", "p01b", "p02", "p02b", "p03", "p14", "p14k"):                   # aurinko ja kesämuisto

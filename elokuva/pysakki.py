@@ -398,7 +398,7 @@ class Naytto:
     """Kaksipuolinen pistenäyttö. rivit(t) -> ("7 KOLI", "3 MIN"); piste(t) = vilkkuvan pisteen kirkkaus 0..1. x = leveys, katsotaan suunnista -y ja +y."""
     SAR, RIV = 39, 21
 
-    def __init__(self, o, keski, kulma=0.0, rivit=("7 KOLI", "3 MIN"), piste=0.0, teho=5.0, vali=.0118, valaisee=.5):
+    def __init__(self, o, keski, kulma=0.0, rivit=("ÄIJÖLÄ", "3 MIN"), piste=0.0, teho=5.0, vali=.0118, valaisee=.5):
         self.rivit, self.piste = ajassa(rivit), ajassa(piste)
         L, K_ = (self.SAR + 5) * vali, (self.RIV + 5) * vali
         self.isa = _tyhja("naytto", keski, kulma)
@@ -458,7 +458,7 @@ class Pysakki:
     sulat: {"taka0" | "taka1" | "taka2" | "vasen" | "oikea": [sulat]} (ks. Huurrelasi). lampun_teho(t) 0..1."""
     L, S, K_ = 3.6, 1.5, 2.40
 
-    def __init__(self, o, paikka=PAIKKA, suunta=SUUNTA, sulat=None, huurre=.85, lampun_teho=1.0, rivit=("7 KOLI", "3 MIN"), piste=0.0, lampun_valo=2600, katosvalo=9.0, lamppu=(-2.55, -1.05), merkki=(-4.1, -1.15), maa=None):
+    def __init__(self, o, paikka=PAIKKA, suunta=SUUNTA, sulat=None, huurre=.85, lampun_teho=1.0, rivit=("ÄIJÖLÄ", "3 MIN"), piste=0.0, lampun_valo=2600, katosvalo=9.0, lamppu=(-2.55, -1.05), merkki=(-4.1, -1.15), maa=None):
         self.o, self.M, self.paikka, self.suunta, sulat = o, _maail(paikka, suunta), np.asarray(paikka, float), suunta, sulat or {}
         self.isa = _tyhja("pysakki", paikka, suunta)
         self.maa_z = lambda x, y: 0.0 if maa is None else float(np.asarray(maa(*self.M((x, y, 0))[:2]), float))      # maan pinta: tie on pysäkillä 5 cm laatan nollakohdan alapuolella, ja lumikasat leijuivat (28.12.2026)
@@ -606,7 +606,7 @@ class Bussi:
     AKS = (3.35, -2.75)
     OVI_X = 4.55                                                                                         # etuoven keskikohta, oikea kylki (-y)
 
-    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 KOLI", maa=None, kaukaa=None, keinu=1.0, ovi=None):
+    def __init__(self, o, rata, teho=1500, sisa=1.0, poly=1.0, linja="7 ÄIJÖLÄ", maa=None, kaukaa=None, keinu=1.0, ovi=None):
         self.o = o
         f = lambda t: (lambda q: (q[0], q[1], 0.0, q[2]) if len(q) == 3 else tuple(q))(tuple(float(x) for x in rata(t)))
         self.rata = f
@@ -619,7 +619,7 @@ class Bussi:
         if ovi is not None:
             self.osat += self._ovi(ajassa(ovi))
         self.osat.append(Q.laatikot("b_pohja", [(4.95, 0, .235), (.30, 0, .225), (-4.7, 0, .235)], [(1.75, 2.16, .17), (4.6, 2.20, .19), (2.1, 2.16, .17)], N.aine("Bussin pohja", (.012, .013, .015), .8), viiste=.03))      # alustan helma: ilman sitä bussi näytti leijuvan
-        v = Pistetaulu(o, 9, 40, .026, lambda t: self._linja(linja), teho=6.0, paikka=(self._nokka(2.62) - .16, 0, 2.62), kulma=math.pi / 2, koko=.40)
+        v = Pistetaulu(o, 9, 40, .026, lambda t: self._linja(linja if pisteet(linja).shape[1] <= 38 else linja.split(" ", 1)[1]), teho=6.0, paikka=(self._nokka(2.62) - .16, 0, 2.62), kulma=math.pi / 2, koko=.40)
         w = Pistetaulu(o, 9, 11 if len(linja.split()[0]) > 1 else 7, .030, lambda t: np.pad(pisteet(linja.split()[0]), 1), teho=5.0, paikka=(-5.985, 0, 2.30), kulma=-math.pi / 2, koko=.40)      # linjan numero perässä
         self.osat += [v.ob, w.ob]
         self.ajovalot, self.takavalot = [], []

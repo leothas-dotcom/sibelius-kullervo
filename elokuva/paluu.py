@@ -150,7 +150,7 @@ def p02(o):
     """Toinen lause, basso askeltaa: ulkoa ikkunan läpi, sama aamu. Hänen kasvonsa huuruisen lasin takana, rannan puut kulkevat heijastuksena yli. Hän piirtää saman talon kuin pysäkillä, viiva tahtia kohti."""
     aamujarvi(o, puolet=(1, -1), valotus=.15)
     vi = HL.talo_viivat(VIIVAT, HL.talo_kulmat((-.06, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.2, teksti=("7 KOLI", ""))
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.2, teksti=("7", ""))
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus)
     s = HL.Osoittava(h, bus.lasi)
@@ -177,7 +177,7 @@ def p02b(o):
     """Viulut kuiskaavat: sisältä. Aamuaurinko paistaa järven yli, piirros on melkein valmis, ja maisema kulkee sen läpi. Käsi laskee syliin."""
     aamujarvi(o, puolet=(1, -1), valotus=.15)
     vi = HL.talo_viivat(VIIVAT, HL.talo_kulmat((-.02, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.0, teksti=("7 KOLI", ""))
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.80, piirros=vi, sakeus=.0), sisa=2.0, teksti=("7", ""))
     h = mies(o, 1)
     e = HL.istu_ikkunaan(o, h, bus, kaanny=.60)
     sylissa(e)
@@ -193,7 +193,7 @@ def p03(o):
     """Paisutus: sisällä. Hän on ainoa matkustaja, piirros on jo haihtumassa, ja aamuaurinko on järven yllä. Hän katsoo talostaan ikkunan taakse, ja kamera perääntyy käytävää pitkin musiikin kasvaessa. Näytössä on vain linja: määränpäätä ei kerrota ennen kuin ollaan perillä (Niko 27.12.2026)."""
     aamujarvi(o, aurinko_kuvassa=True)
     vi = HL.talo_viivat(np.linspace(o.t0 - 6, o.t0 - 1.2, 8), HL.talo_kulmat((.10, -.04)))
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 KOLI", ""), sisa=1.7, muut_huuru=.16)
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.9, piirros=vi), stop=0.0, teksti=("7 ÄIJÖLÄ", "07:20"), sisa=1.7, muut_huuru=.16)
     h = mies(o, 1)
     q = Q.laatikot("s_matto", [(1.45, .80, bus.LATTIA + .004)], [(1.1, .80, .006)], N.aine("Lattiamatto", (.006, .006, .007), .9))      # aurinko osuu lattiaan penkkien raossa: kirkas läikkä veisi katseen
     q.parent = bus.isa
@@ -328,7 +328,7 @@ def p04b(o):
     iltajarvi(o)
     b = [q for q in (tahti(j) for j in range(360, 376)) if o.t0 + 1.2 < q < o.t1]
     ts, tn = b[0], b[1]
-    bus = HL.BussinSisus(o, lasi=dict(huuru=.14), stop=lambda t: float(S_(t, tn - .02, tn + .06)), teksti=("7 KOLI", ""), sisa=1.0, muut_huuru=.10)
+    bus = HL.BussinSisus(o, lasi=dict(huuru=.14), stop=lambda t: float(S_(t, tn - .02, tn + .06)), teksti=("7 ÄIJÖLÄ", "18:20"), sisa=1.0, muut_huuru=.10)          # aamusta iltaan: kello kertoo, että päivä on kulunut
     _seuraava(bus, ts)
     _naytto_lahemmas(bus, .95)
     h = mies(o, 1)
