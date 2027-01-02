@@ -255,6 +255,7 @@ if __name__ == "__main__":
         sys.exit(puhelimeen(sys.argv[2], sys.argv[3]))
     ulos, a, b = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 0.0, float(sys.argv[3]) if len(sys.argv) > 3 else L.LOPPU - T0
     n0, n1 = round(a * FPS), round(b * FPS)
+    pieni = [] if not os.environ.get("PIENI") else ["-map", "0:v", "-vf", "scale=960:480:flags=area:out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", os.environ["PIENI"]]      # samalla pieni kopio puhelinversiota varten
     if os.environ.get("KOODEKKI") == "nvenc":                                                    # 4K: näytönohjain pakkaa; prosessorilla koko elokuva veisi yli tunnin
         pakkaus = ["-c:v", "h264_nvenc", "-preset", "p7", "-tune", "hq", "-rc", "vbr", "-cq", os.environ.get("CRF", "17"), "-b:v", "0", "-maxrate", "110M", "-bufsize", "220M", "-profile:v", "high", "-bf", "3", "-g", "48"]
     else:
@@ -265,7 +266,7 @@ if __name__ == "__main__":
     koodi = [] if not aania else ["-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", os.environ.get("AANI", "192k"), "-af", af]
     q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *aania, "-t", f"{(n1 - n0) / FPS:.4f}",
                           "-vf", "scale=out_color_matrix=bt709:out_range=tv", *pakkaus, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                          *koodi, "-movflags", "+faststart", ulos], stdin=subprocess.PIPE)
+                          *koodi, "-movflags", "+faststart", ulos, *pieni], stdin=subprocess.PIPE)
 
     def putkeen(x):
         m = memoryview(np.ascontiguousarray(x)).cast("B")

@@ -69,7 +69,7 @@ vaihda(A("y15b"), tahti(259), [otos(A("y15b"), "y15b", rajaus=((.37, .03, .42), 
 
 # ---------- 5. bussi: uni kodista ----------
 paalle("p03b", valo("p03b", koko=lambda t: 1.3 + .9 * KU.s01(t, A("p03b"), B("p03b")), juova=0))            # nyt valo on edessä
-vaihda(T("laajennus"), A("p04b"), [otos(T("laajennus"), "t14", kohta=B("t14") - (A("p04b") - T("laajennus")) * 1.2, vauhti=1.2, savy=KESA, syy="mitä hän toivoo: kesä ja avoin ovi")])
+vaihda(T("laajennus"), A("p04b"), [otos(T("laajennus"), "t14", kohta=B("t14") - (A("p04b") - T("laajennus")), savy=KESA, syy="mitä hän toivoo: kesä ja avoin ovi")])
 
 # ---------- 6. ovi: nimi, isän varjo, avain ja vaihdettu lukko ----------
 na, lk = T("laulu_nousu"), T("laulu_kaantyy")

@@ -10,13 +10,13 @@ Poika katosi kahdeksanvuotiaana. Kaksitoista vuotta myöhemmin hän löytää il
 - **Ensimmäinen ja viimeinen kuva:** sama seinä, sama ilmoitus. Ensin pieni poika, lopussa hän itse.
 
 ## Mitä näkyy ja miksi
-Ajat ovat elokuvan aikaa. Lihavoitu **keino** kertoo, millä kuvalla asia kerrotaan. Sama keino ei toistu.
+Ajat ovat elokuvan aikaa. *Keino* kertoo, millä kuvalla asia kerrotaan. Sama keino ei toistu.
 
 **0:00 Ilmoitus.** Hiljaista. Valokuva: pieni keltatukkainen poika punaisen talon edessä kädet levällään, avain narussa kaulassa. Kuva laajenee, ja sen yllä lukee KADONNUT. *Keino: kuva laajenee ja muuttaa merkityksensä.* Musiikki alkaa, ja alkuteksti kertoo lopun: kun Kullervo oli kahdeksan, hän lähti peuran perään metsään eikä löytänyt kotiin. Hän kasvoi vieraiden luona. Kaksitoista vuotta myöhemmin…
 
 **0:13 Hän löytää ilmoituksen.** Nuori mies seisoo saman ilmoituksen edessä. Sama keltainen tukka. Alimmalla rivillä lukee TULE KOTIIN. Isä ja äiti odottavat. Nyt tietää, kuka hän on ja mitä hän haluaa. *Keino: kaksi ikää samassa kuvassa.*
 
-**0:18 Laituri.** Siksi hän menee laiturin päähän, niin lähelle kuin pääsee. Hän katsoo järven yli, ja siellä on sama punainen talo, nyt lumisena, ja ikkunassa palaa valo. *Keino: katse, kohde, katse.* Hän on tulossa jään yli, mutta jää halkeaa hänen edestään. Yli ei pääse.
+**0:18 Laituri.** Siksi hän menee laiturin päähän, niin lähelle kuin pääsee. Hän katsoo järven yli, ja siellä on sama punainen talo, nyt lumisena, ja ikkunassa palaa valo. *Keino: katse, kohde, katse.* Lyhin tie olisi jään yli, mutta jää halkeaa hänen edestään.
 
 **0:34 Järven ympäri.** Siksi hän ottaa pyörän ja lähtee kiertämään. Jään takana näkyy kodin valo. *Keino: määränpää näkyvissä, eikä se tule lähemmäs.* Pyöräily on samalla elokuvan alkutekstit: nimet tulevat pääteeman fraasien mukana, ja teeman huipulla, kun koko järvi näkyy, kuvan yllä lukee TULE KOTIIN. Ilta tummuu, ja pyörän lamppu jää ainoaksi valoksi.
 
