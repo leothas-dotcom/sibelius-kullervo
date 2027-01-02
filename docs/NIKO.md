@@ -1,75 +1,75 @@
-# Mitä Niko haluaa
+# Mitä Niko haluaa ja miten työ tehdään
 
-Yksi sivu, koottu 23.12.2026, täydennetty 24.12., lukemalla kaikki hänen sanansa projektin alusta. Lue tämä ennen kuin ehdotat tai teet mitään. Kun Niko sanoo jotain pysyvää, se lisätään tähän samalla hetkellä, ja vanha kohta korjataan. Sivu ei saa kasvaa yli kahden ruudun.
+Tämä sivu voittaa kaiken muun. Projektissa on **neljä tiedostoa**, eikä uusia tehdä: tämä sivu (toiveet ja työtavat), `kasikirjoitus.md` (elokuva), `kuunteluopas.md` (musiikki) ja `tuotanto.md` (loki: Nikon sanat sanatarkasti). `tutkimus/` on lähteitä, `hylatyt/` arkisto. II osalla on omansa kansiossa `osa2/`. Kun Niko sanoo jotain pysyvää, se lisätään tähän listaan samalla hetkellä; uusi viesti lisää tai muuttaa riviä, se ei koskaan korvaa listaa.
 
-## Ohje yhdessä lauseessa (Niko 23.12. klo 15.26)
-**Kullervo 2027. Musiikki johtaa. Niin hieno kuin mahdollista.** Tekijä päättää itse, miten: ei kysytä Nikolta ohjausta, ei tehdä monen tunnin korjauskierroksia. Mikä menee rikki, jätetään pois.
+## Kehys: neljä asiaa, jotka ovat koko ajan esillä
+1. **Tarina sovitetaan valmiiseen musiikkiin.**
+2. **Kalevala nykyajan linssin läpi** niin, että jokainen ymmärtää, mitä kuvassa tapahtuu ja miksi.
+3. **Ensimmäinen osa viidestä**, mutta 14 minuuttia on ehjä.
+4. **Jokainen kohtaus on kuin taulu.**
 
-Musiikin on **näyttävä kuvassa koko ajan** (Niko 23.12. klo 16.21): uusi soitin tuo uutta, jousten paisutus ja aksentit näkyvät. Ajoitus tarkistetaan valmiista videosta: jos otos puuttuu, kaikki sen jälkeen on väärässä kohdassa.
+## Työtavat (2.1.2027, tehty lokin 695 000 merkistä: samat virheet, 5–21 kertaa kukin)
+Vanhat työtavat olivat lauseita, ja ne sai ohittaa huomaamatta. Näistä jokaisesta jää jälki, jonka Niko näkee. Jos jälkeä ei ole, työtapaa ei käytetty.
 
-**Iskut tulevat JSON-datasta, eivät koodista** (Niko 23.12. klo 20): nauhoitus voi vaihtua, ja kuvan on seurattava. Joka isku ja polkaisu on saatava näkyviin, mutta jää väreilee rauhallisesti.
+| # | Työtapa | Minkä virheen se estää | Mistä Niko näkee sen |
+|---|---|---|---|
+| 1 | **Seinä.** Koko elokuva kuvina ylhäältä alas, ennen kuin mitään leikataan: kuva, mitä soi, mitä hän tekee löytääkseen itsensä, mitä siitä seuraa. Tyhjä kohta näkyy tyhjänä. Leikkauslista kirjoitetaan seinästä | yksi idea vie kaiken huomion (21 kertaa) · hiotaan ennen kuin kokonaisuus on olemassa (10) | seinä tulee puhelimeen kuvana ennen leikkausta |
+| 2 | **Jokaiselle kohtaukselle omat ideansa.** Monta aidosti erilaista vastausta samaan kysymykseen, tekijät eivät näe toistensa ideoita. Valinta vasta, kun kaikki ovat vierekkäin | ideoita pyydettiin aina koko elokuvalle, joten yksi voitti kaiken | jokaisen kohtauksen alla on valittu tapa ja kaksi muuta: "ota toinen" riittää |
+| 3 | **Toistolaskuri.** Kone laskee leikkauslistasta, montako kertaa jokainen esine, kyltti, valo ja keino näkyy. Kerran esiin, korkeintaan kerran takaisin muuttuneena | kodin valo 9 otoksessa, ilmoitus 5 kertaa, postikortti 11 kohtauksessa | luvut tulevat jokaisen version mukana |
+| 4 | **Pyynnöt kellonajalla.** Alla olevan listan jokaiseen riviin merkitään kohta, jossa pyyntö näkyy, tai "ei vielä" | uusin viesti syrjäyttää vanhat (17); nimen kaiverrus 1,6 s | lista tulee version mukana, puutteet kerrotaan itse |
+| 5 | **Kuva todistaa, ei teksti.** Jos kuvasta ei näe, miksi seuraava asia tapahtuu, kohtaus korjataan, kunnes näkee. Huonolle valinnalle ei kirjoiteta perustelua, virhe sanotaan ääneen ja korjataan (Niko 2.1.) | selitys keksitään jälkikäteen (17) | kohtauksen alla lukee vain, mitä kuvassa näkyy |
+| 6 | **Sana käännetään ihmisen elämäksi.** Mitä tämä tarkoittaa ihmisen elämässä, mitä se ei tarkoita, missä kohdassa Kullervon tarinaa se on. Taustatarinan jokainen väite on runosta, tai se merkitään keksityksi | sanonta otetaan kirjaimellisesti (10); peuran perään eksynyt poika | merkki "runo 34" tai "keksitty" |
+| 7 | **Yksi kartta ja kello.** Oikea Suomi: missä kukin kohtaus on, kilometrit, kulkutapa, vuorokausi, vuodenaika | koti vastarannalla, kun käydään Saanalla | kartta, jossa kohtaukset ovat numeroina |
+| 8 | **Pienet palat, 4K viimeisenä.** Seinä → yksi kohtaus kerrallaan valmiiksi → koko elokuva pienenä → vasta Nikon kyllän jälkeen iso. Ulkopuolinen vertaa sen kerran pyyntölistaan ja laskuriin | sama pää keksii, leikkaa ja hyväksyy yöllä yksin (19) · sama elokuva uudessa kuoressa (6) | viestissä lukee, mitkä palat ovat valmiita ja paljonko muuttui |
 
-**Tekijä vie loppuun itse, ei kysy** (Niko 23.12. klo 21.40): tekijä suunnittelee koko elokuvan ja tavat, joilla se syntyy, toimivan kritiikkiluupin ja toimivat käytännöt. Nikolle saa näyttää, häneltä ei kysytä, mitä tehdään; hän huutelee väliin, jos suunta on väärä. Samalla hän sanoi:
-- **"Musiikki ohjaa kuvaa, ja jos ei se musiikissa tapahdu, se ei ole perusteltu."** Musiikin draama katsotaan tarkasti analysaattorin cueista.
-- Tunteellinen, Sibeliuksen musiikin luonteeseen sopiva ja musiikkia kunnioittava lopputulos.
-- Vain kohtauksia, jotka tekijä osaa oikeasti toteuttaa niin, että ne näyttävät hyvältä.
-- **Ei tyhjää:** ensimmäiset porokuvat olivat "tosi tyhjä (...) käytännössä ei ollut muuta kuin tyhjyyttä ja taustalla tuo Saana".
-- **Korkeuskäyrät** ovat hienot, mutta niillä on oltava sääntö: "jossakin siirtymissä ne voisi näkyä (...) taas mennään digitaalisen maailman kautta uuteen maailmaan". Kohtauksen keskellä ne näyttivät oudoilta.
-- **Lumi on oikeaa lunta** (klo 23.40): jalka uppoaa hankeen, kävely on raskasta, hänestä ja poroista jää jäljet ja varjot, eikä paksussa lumessa ajeta pyörällä. Pyörä kulkee vain auratulla tiellä tai jäällä.
-- **Kuvan laatu kuin GTA 6** (24.12. klo 0.15): valot, varjot, hiukkaset, heijastukset. Mutta **tyylikkäästi**: "mä en halua, että kaikki kimaltaa (...) vaan että niiden täytyy nimenomaan olla siitä musiikista tulleita juttuja". Pohja on rauhallinen, tehoste on musiikin ele.
-- Joka kohtauksella on pointti: mitä hän tekee ja mitä se kertoo hänestä.
-- Ei jättiläisiä. Mobiili-istunnon tulos oli "aika ala-arvosta", Blender-linja jatkuu.
+**Kun mieleen tulee uusi idea kesken työn,** se kirjoitetaan seinän reunaan, ei elokuvaan. **Kun Niko moittii yksityiskohtaa,** korjataan se, eikä vaihdeta koko asiaa. **Kun hän kehuu,** se ei ole lukko mutta se on vaatimus uudellekin ratkaisulle. **Tekijä päättää itse, miten;** Niko antaa suunnan. Kavennus kerrotaan hänelle ennen työtä, ei sen jälkeen.
 
-**Video 0:00–3:30 (Niko 24.12. klo 2.55): "just semmoinen tasonnosto, mitä mä oon odottanut", "ollaan tosi lähellä jo".** Pysyvät ohjeet siitä:
-- **Kartan maasto ei elä.** Korkeus ei muutu, vain perspektiivi. Reitti kulkee kuin oikea tie, korkeuskäyriä myötäillen. Karttajakson lopussa maailma muuttuu oikeaksi samalla efektillä kuin alussa, juuri kun soitin alkaa (klarinetti 0:16, torvi 1:34).
-- **Railojen valo aaltoilee fraasin kaarena** kuin jousen veto, ei tahdissa 1-2-3-4.
-- **Sama kuvamuoto** koko elokuvassa.
-- **Hillitty mies:** ei jalan tömäytystä, ei marssia, ei käsien huitomista, ei lumen heittelyä. Poro säikähtää itse, ja se on sydäntä särkevämpää. Kädet luonnollisina.
-- **Lumi putoaa, neulaset jäävät.** Ei haruksia, ei liian pitkiä oksia.
-- **Myrsky nousee vähitellen** musiikin mukana, ei yhdessä ruudussa. Porot juoksevat kaukana. Pyörä lähtee liikkeelle raskaasti.
-- **Tuottaja arvioi, ei vain rakenna** (klo 3.10–3.14): Nikon ehdotus suhteutetaan musiikkiin mitatusti, ja jos se ei toimi, se sanotaan suoraan ja ehdotetaan muuta.
-- **Uusi paikka ja uusi asia joka jaksossa,** ei samoja ideoita uudestaan (pyörä, porot, metsä). 3:30–7:07: Punkaharju, bussipysäkki, pöllö, vastatuuli. Musiikin palatessa kuva palaa **muuttuneena**. Aika kuluu talvesta kevääseen.
-- **Myrsky kuuluu mukaan** (24.12. aamuyöllä): 2:58 metsänrajalla ja 5:29–6:28 takatalvena penkereellä.
-- **Loppu on ovella, ei jäidenlähtöä** (sanottu kahdesti). Bussissa hän ei saa vain istua. Finaalissa saa käyttää kaikkia keinoja, musiikki sanelee.
-- **Kartta on aina samannäköinen** (27.12. klo 15.2x): musta, turkoosit käyrät, kultainen reitti, joka kulkee maalla. Ei järveä, aurinkoa eikä päivää kartalle. Aika kuluu tähdistä, jotka kiertävät **myötäpäivään** (vasemmalta oikealle, sanottu kahdesti) ympyrän kaarina, ja kun hän on perillä, on ilta: "Kyllä ihmiset sen ymmärtää." Bussimatkan aikana vuorokausi vaihtuu vain kerran.
-- **Teolla on seuraus hänelle** (klo 3.25): poron säikähdys on malliesimerkki. Pelkkä hieno kuva on "mahtailua". Loppu: hän löytää kotinsa, mutta hänet käännytetään; orpous ja itsesääli näkyvät; kaikki jää auki seuraaville osille ("kauhea cliffhangeri").
-- **Koko elokuva katsottu (24.12. klo 9–10): "aivan upeata työtä", "todella koskettava".** Pysyvästi siitä: kartta vain siltateeman aikana (1:24 ja 8:53), puissa ei käyriä · lumi ei palaa puihin · mikään ei ilmesty käteen tai katoa siitä: vaikea kohta ratkaistaan leikkauksella · kädet luonnollisina joka kuvassa, koputus rystysillä · oven alla vain varjo · hän ei katoa kuvasta kesken kohtauksen · lopullinen korkealla laadulla, ei tyylikokeita.
-- **Kritiikki koskee yksityiskohtaa, ei ideaa** (klo 10.16): korjataan vika, ei vaihdeta koko asiaa. Yhtä tehostetta yksi, ei kolmea ("mieti mikä on oikea määrä").
-- **Karkean version 2 jälkeen (klo 17.20):** huipulla ilmeen on ehdittävä näkyä · askeleen pituus = kuljettu matka · hän ei hyppää paikasta toiseen kuvien välissä · käsi näkyy aina kiinni ruumiissa · piirtäminen on hidasta kuin oikealla sormella · oikeat jäljet ja varjot lumessa · **revontulia enemmän, koko taivas**.
-- **Lopullisen 1 jälkeen (25.12. ilta), pysyvästi:** korjaukset tehdään **Berglundin levytykseen**, koska siinä on soitettu "oikein" · sininen villapaita pysyy (vaihto liian iso riski), pahimmat kohdat korjataan · **kesäkohtaus**: hän muistaa paikan ehjänä, siitä raivo saa syyn · revontulet vasta koodassa · Äijölään kunnon ajan ja paikan siirtymä: ulos karttaan ja alas järven rantaan · suomalais-ugrilaisuus näkyviin 2027-hengessä · **levytys: Berglund / Helsinki 1985, äijö soittaa siinä** · tukka kuin levyn kannen Kullervolla (*Kullervon kirous*): pidempi, heilahtaa liikkeestä, jakaus keskellä ja suortuvat vähän mihin suuntaan sattuu, ei yli kammattu; valmis oikea malli ennen omaa (28.12.) · mikään ei mene läpi: käsi jalasta, polvi kuistista, pää ovesta, avain sormesta, ja **tekijä löytää nämä itse** · kävely kuin metsässä (raskas, oikea), ei hiihtoa · ilme ei saa olla "urpo" · yleismaisemakuvia lisää · keltainen suomalainen pysäkkikyltti · **loppu on tärkein**: varjo tulee luonnollisesti ja kerran, kädet elävät, aikaa enemmän.
-- **Karkean version 2 katselu (27.12.), pysyvästi:** **lopullinen tyyli = karkea tyyli** (960x480, 8 näytettä, joka toinen ruutu, rae; kuvatahtia ei muuteta, vahvistettu 27.12. aamulla: "maalauksellisempi"): se "tärisee niin kuin piirretyssä elokuvassa" ja on koskettavampi kuin terävä. Kumoaa vanhan toiveen terävästä lopullisesta · tukka blondi, ei punertava · **liike ensin valmiista liiketallenteista:** kävely, kääntyminen, polvistuminen, eleet; se mikä toimii yhdessä kohtauksessa, tehdään muissakin samalla tavalla; itse tehtyä ei hylätä lähtökohtaisesti, mutta siihen ryhdytään vain, jos laadusta ollaan oikeasti varmoja · **ei katsojakierroksia:** ne löytävät aina uutta ja siitä tulee ikuinen luuppi; virhe estetään ennen kuin se syntyy, ja jo toiminutta tapaa toistetaan (`docs/palaute.md`) · **massalla on hitaus:** pyörä ja muu kulkeva kiihtyy ja hidastuu tasaisesti, musiikin nousu ei saa nykäistä vauhtia · hän kääntyy katseella ja ylävartalolla, ei töpöttele paikallaan · veden renkaat täsmälleen pizzicatoihin · levytys Bournemouth 1970.
-- **Kuunteluopas → käsikirjoitus → kuvat (Niko 28.12.).** Käsis kirjoitetaan niin kuin ihminen kertoisi elokuvan toiselle: mitä kuuluu ja mitä poika silloin tekee, aikajärjestyksessä. Jokaisesta lauseesta pitää nähdä kuva. Ei taulukkoa, jossa on vakiokenttiä, ei mietelauseita eikä selityksiä siitä, mitä kohta merkitsee. I osan käsis (`docs/VISIO.md`) on malli. II osan käsis: `osa2/KASIKIRJOITUS.md`. Nikon esimerkki sovitetaan musiikin kohtaan ennen kuin siitä tehdään kuva.
-- **Käsis liputetaan ennen kuin mitään rakennetaan (Niko 29.12.):** mitä katsoja ei ymmärrä pelkästä kuvasta, mikä toistuu, millä ei ole vastinetta musiikissa ja mikä musiikissa puuttuu käsiksestä. Tekijän pitää huomata nämä itse. Esitutkimuksen ja hänen omien sanojensa ydinasiat (viha, isä, kehtolaulu, koti) näkyvät kuvassa eivätkä vain tekstissä. Korjaukset sidotaan musiikin tapahtumiin. Tapa: `osa2/KASIKIRJOITUS.md`, "Kun käsistä muutetaan". **Sama idea käytetään kerran, koko teoksessa:** puukko katoaa kerran ja löytyy kerran, avainta katsotaan kerran. Toisto jää vain, jos se on taiteellisesti tarpeen, eli kuva palaa teeman mukana muuttuneena.
-- **Assetit ovat globaaleja, eivät kohtauskohtaisia (Niko 28.12., koskee koko teosta, molempia osia):** lintu, puu, järvi, heinä, pilvi, poika, valo ja kameran tapa tehdään kerran ja käytetään joka kohtauksessa samana. Kahteen kertaan tehty rikkoo tarinan jatkuvuuden ja kuluttaa Nikon krediittejä turhaan. Ennen kuin mitään tehdään, katsotaan luettelosta (II osa: `osa2/KUVA.md`, "Yhteiset assetit"), onko se jo olemassa. Jos on, sitä parannetaan yhdessä paikassa. Jokaisesta kohtauksesta kysytään: onko tämä sama maailma, sama sää ja sama hetki kuin edellisessä kuvassa.
-- **Jokainen kuva on taulu (Niko 28.12.):** sillä on aihe ja tunne, jonka katsoja näkee heti: miksi hän on siellä ja mitä hän tekee. Vastaus on konkreettinen teko, ei "valo tavoittaa hänet". Uusi idea kirjoitetaan ensin käsikseen tavallisin sanoin. **Niko antaa suunnan, tekijä on hereillä yksityiskohdista.** **Joka kohtauksessa jotain tapahtuu hänelle ja muuttaa häntä:** pelkkä pilvi auringon edessä tai kaunis näkymä ei ole tapahtuma. **Kädet** ovat suoraan tallenteesta tai ne rajataan pois kuvasta. **Mikään ei mene toisen läpi:** mitataan ennen renderöintiä. Ei jäykkiä sääntöjä tai estoja, jotka pysäyttävät työn, eikä yhden vian hinkkaamista tuntikausia.
-- **Valmis kirjasto ennen omaa koodia (Niko 28.12.):** jos joku on jo ratkaissut, miten jokin lasketaan (vesi, hiukset, iho, tuli, liike), käytetään sitä. Itse laskettu vesi näytti levältä; Blenderin aaltomalli onnistui heti. Assetti saa vaihdella (jokainen puu on eri näköinen), mutta sitä ei rakenneta uudestaan.
-- **Tason nosto (Niko 27.12.), koskee jokaista uutta videota:** 1) tarina on uskottava ja tunteellinen · 2) yksi tunnistettava tyyli läpi videon · 3) musiikki saa vielä enemmän kunniaa: taitteet löytyvät ja näkyvät kauniisti · 4) Blender + liiketallenteet + **aidot ilmeet** (hämmästys, ilo, suru, raivo), ja hahmo reagoi maailmaan uskottavasti. **Ei hienoja asioita peräkkäin:** jokaisella tapahtumalla on tunteellinen seuraus hänelle (pöllö → myöhästyy bussista → kävelee aamun koittoon). Jää, joka murtuu eikä hänelle käy mitään, on huono esimerkki. **Päähahmolle tapahtuu asioita, jotka herättävät tunteita katsojassa,** ja yksi johtaa toiseen ("ja siitä syystä..."). Ajattelutapa, ei kaava: pilvet ja tunnelma saavat vain olla. Koko osalla on kaari, joka huipentuu loppua kohden.
-- Lempikohtia: tuisku tien yli ja tähdet triangelilla ("Chef's Kiss"), bussi harjulla, pöllö, fermaatti tien päässä, valo syttyy ikkunaan; Saana näkyy, huuru suusta, poron lähestyminen, tie päättyy lumeen, pyörä sutii hangessa.
+## I osan pyynnöt (voimassa)
+**Tarina**
+1. Hän etsii itseään koko elokuvan ajan: kuka olen, kenen poika olen, mihin pystyn, minne kuulun. Se näkyy **tekoina**, joka paikassa eri tavalla. Hän ei ole eksyksissä eikä etsi mitään maastosta.
+2. Lähtökohta on "Tule kotiin".
+3. Taustatarina on Kullervon oma: setä hävitti kodin ja möi hänet. Ei keksittyä eksymistä.
+4. Katsoja tietää koko ajan, minne hän on matkalla ja miksi. Koti on kaukana, ja mittasuhteet pitävät: Koli, Saana ja Punkaharju ovat satojen kilometrien päässä toisistaan.
+5. Puolessa minuutissa kuvasta selviää, kuka hän on, mitä hän haluaa ja miksi juuri nyt.
+6. Jokaisella paikalla on syy, jonka näkee tuntematta Kalevalaa tai Kolia.
+7. Jokainen kohtaus johtuu edellisestä: "siksi" tai "mutta", ei "ja sitten".
+8. On selvää, miksi hän lähestyy poroja, miksi hän lähtee pöllön perään, miksi hän suuttuu ja miksi hän huutaa.
+9. Nimen kaiverrus oven pieleen on kunnon kohtaus: nimi on juuri kaiverrettu, isä huomaa ja suuttuu. Yhtä vahva tunteellinen syy muihinkin kohtauksiin.
+10. Katsoja oppii, millainen Kullervo on: herkkä, leikkisä, väkevä, äkkipikainen, ja rikkoo sen, mihin koskee.
+11. Kullervo elää vuotta 2027. Kalevalan tuntija saa pieniä iloja, joita ei selitetä. Osille II–V istutetaan jotain.
+12. Loppu on ovella: hän löytää kotinsa, häntä ei tunneta, ikkunaan syttyy valo. Katsoja ymmärtää, miksi ovi ei aukea.
+13. Kuka tahansa haluaa nähdä, mitä seuraavaksi tapahtuu, ja välittää hänestä.
 
-Alku 0:00–1:06 Blenderillä on Nikon mielestä upea ("Wau tuo alku on tosi hieno!"). Se säilyy. Ennen musiikkia pari sekuntia hiljaisuutta, josta nimi nousee.
+**Kerronta**
+14. Kokonaan uudelleen leikattu: kohtauksella on uusi tehtävä, paikka tai kulma. Ei sama elokuva lisäteksteillä.
+15. Valmiita kohtauksia ja lavasteita ei tehdä uudestaan eikä heitetä pois, vaan niitä käytetään uudella tavalla.
+16. Jokaisella kohtauksella on oma keino, ja keino käytetään kerran. Kylttiä, esinettä tai lisäkuvaa ei näytetä monta kertaa.
+17. Muiston erottaa heti nykyhetkestä, ja sen laukaisee edellinen kuva. Teosta näytetään jälki ja reaktio.
+18. Alussa saa olla muutama lause. Sen jälkeen ei selittävää tekstiä kuvan päällä; muut kielet YouTuben tekstitykseen.
+19. Kartta on musta, käyrät turkoosit, reitti kultainen. Siinä ei ole mitään, mistä katsoja kysyy "mikä tuo on". Se kertoo, mistä mennään minne ja paljonko aikaa kului. Tähdet kiertävät myötäpäivään.
+20. Hitaassakin kuvassa tapahtuu jotain. Hän tekee koko ajan jotain, ja eleellä on syy. Tunne näkyy, ja huipulla ilme ehtii näkyä (vähintään 2,5 s).
+21. Tehoste tehdään yhtä hyvin kuin muu elokuva, tai sitä ei tehdä. Yhtä tehostetta yksi, ei kolmea.
 
-**Koko elokuvaan (Niko 23.12. klo 20, "Sinä vedät tästä nyt eteenpäin"):** muitakin kohtauksia kuin jää · Lapin maisemat ja **porot** · **tuiskuavaa lunta** · korkeuskäyriä vähän lisää · Kullervo 2027 -teema säilyy · mobiili-istunnon ideoista saa ottaa, mikä näyttää hienolta. Kaari on `docs/VISIO.md`:ssä.
+**Musiikki**
+22. Kun musiikissa alkaa uutta, kuvassa alkaa uutta. Tarinan kaari on musiikin kaari. Iskut, koputukset, askeleet ja paisutukset osuvat mitattuun hetkeen datasta, ei koodiin kirjoitettuna.
+23. Kun teema palaa, paikka palaa muuttuneena. Musiikin draama perustelee kuvan: mitä ei tapahdu musiikissa, ei ole perusteltua.
 
-**Tarina ymmärretään ilman ääntä (Niko 1.1.2027, koskee jokaista osaa).** Versio 7 on hieno mutta sekava: katsojat eivät tienneet, kuka mies on, mitä hän haluaa ja minne hän on menossa. Siitä tehdään nyt oikea lyhytelokuva, ei tekniikan esittelyä ("halpa reitti").
-- Ensimmäisen puolen minuutin aikana kuvasta selviää, kuka hän on, mitä hän haluaa ja miksi juuri nyt. Alussa saa olla yleiskuva ja pieni alkuteksti.
-- Jokaisella kohtauksella on pointti, ja siitä seuraa seuraava. Porot ja pöllö ovat osa tarinaa tai ne jätetään pois. Katsoja tietää, miksi hän suuttuu ja miksi hän huutaa.
-- Joka kohdassa kysytään: miksi meidän pitäisi välittää tästä hahmosta?
-- Mittana on Lumiukko-elokuva, mutta siitä ei oteta yhtään aihetta. Aiheet tulevat Kalevalasta, ja hän on yhä vuoden 2027 Kullervo.
-- I osa istuttaa asioita, jotka lunastetaan osissa II–V. Tarinan kaari seuraa musiikin kaarta.
-- Työtapa: `docs/lyhytelokuva.md`, aineisto yhdessä paikassa: `docs/tutkimus/tarinan_pohja.md`.
+**Kuva ja hahmo**
+24. Jokainen kohtaus on suomalainen postikorttimaisema, jolla on aihe ja tunne. Ei tyhjää, ei kimalletta.
+25. Kullervo on ainoa ihminen. Muista varjo, jälki, kuva tai valo.
+26. Mikään ei mene toisen läpi. Liike tulee oikean ihmisen tai eläimen tallenteesta 1:1. Käsiin ja asentoihin ei kosketa. Karkea, maalauksellinen tyyli säilyy.
+27. Isän varjoon ei kosketa. Hyväksyttyä ei rikota.
+28. Mitään ei julkaista ennen kuin Niko on katsonut. Levytyksen oikeudet eivät ole hänellä, ja se mainitaan. Tekeminen kerrotaan Shortseissa.
 
-**Versio 8: nykyinen elokuva leikataan uusiksi (Niko 2.1.2027 klo 1.3x–3.1x).**
-- Tavoite hänen sanoillaan: "sellainen elokuva, missä on näitä kauniita kohtauksia, mitä me ollaan tehty, mutta katsoja ymmärtää, mitä siinä tapahtuu", "minkä tahansa ikäinen" ja taustainen, ja "siinä on tunteellisesti jotain latausta".
-- **Ei uutta elokuvaa.** Valmista työtä ei jätetä pois, vaan kohtaukselle etsitään syy. Keinot: järjestys, leikkaus, rajaus, kamera, valo, alkutekstit ja muutama takauma, jonka erottaa heti nykyhetkestä. Ei uusia asentoja eikä käsiä.
-- **Jokaisella kohtauksella on oma syy ja oma keino.** Sama temppu ei toistu. Välikuva kelpaa vain, jos katsoja tietää heti, miksi se tuli ("Pyöräilyn keskellä näkyy koti (...) Mitä ihmettä sä nyt teet?").
-- **Näytetään teon jälki ja reaktio, ei tekoa:** nimi on juuri kaiverrettu, ja isän varjo tulee sen päälle.
-- Miksi laituri, miksi jää ei kanna, minne bussi menee, mikä paikka tämä on: vastaus näkyy kuvasta sillekin, joka ei tunne Kalevalaa eikä Kolia. Kalevalan tuntija saa pienen ilon ("Äijölä").
-- **Ei tekstityksiä kuvan päälle.** Alkuun saa tulla muutama lause. Muut kielet YouTuben tekstitykseen.
-- Lause, josta ei näe kuvaa, ei ole käsikirjoitusta ("Tuossa ei ole mitään sisältöä"). Kerrotaan konkreettinen keino.
-- Jos Niko sanoo ajatuksen, tekijä päättää ja perustelee: mitä tämä kertoo katsojalle, ja jos se lähtee, mikä kertoo saman paremmin.
-- **Neljä vaikeutta:** tarina sovitetaan valmiiseen musiikkiin · Kalevala nykyajan linssin läpi niin, että jokainen ymmärtää · ensimmäinen osa viidestä, mutta 14 minuuttia on ehjä · jokainen kohtaus on kuin taulu, postikorttimaisema.
-- **Hän etsii itseään** tarkoittaa, ettei nuori mies tiedä, kuka hän on, kenen poika hän on, mihin hän pystyy ja minne hän kuuluu. Ei maastossa etsimistä. Kun ideoita pyydetään, ne ovat oikeasti erilaisia, eikä yhteen takerruta.
-- **Julkaisu:** tekoäly ja tekeminen kerrotaan Shortseissa (making of), joita tehdään monenlaisia eri katsojille: tekniikka, Berglundin levytys ja Bournemouth, Sibelius ja teos, jonka hän pani syrjään, Kalevalan tulkinnat eri aikoina. Ne herättävät kiinnostuksen, ja elokuva pitää katsojan tarinallaan. Tarkistetut faktat: `docs/tutkimus/shorts_faktat.md`. Mitään ei julkaista ennen kuin Niko on katsonut.
+## Mistä hän on pitänyt (nämä eivät saa huonontua)
+Alku 0:00–0:16 ja Koli, johon laskeudutaan kartalta ("Wau") · iltaruskon järvi ja railot, jotka soivat · poron säikähdys: hän tavoittelee ja menettää · porot laukkaavat kaukana · riekko · pysäkki, pöllö ja lätäkön heijastus · bussi, joka ajaa ohi · lamput, jotka syttyvät tuuban säveliin · tuisku tien yli ja tähdet triangelilla ("Chef's Kiss") · huuto · aurinko ja avoimet kädet · hän matkii joutsenia ja kokee olevansa yksi niistä · talon piirtäminen huuruun · bussi harjulla · siirtymä kesään · koputukset ja ilmeet · hajoava ovi ja revontulet · isän varjo · kääntyminen pihalla · ikkuna, johon syttyy valo ("Se minusta näyttää kauniilta").
+**Hänen omia ideoitaan, joita ei ole vielä käytetty:** hän on pitkään tutkinut karttaa löytääkseen kotinsa · ovi katsotaan oven puolelta, kun joku yrittää sisään · takauma, jossa asiat hajoavat hänen käsissään · suomalais-ugrilaisuus näkyviin · Kalevalan asioille (kivi leivässä) nykyaikainen vastine · määränpää näkyy kaukana · viedään tarina överiksi: mitä kaikkea hänelle voisi tapahtua.
+
+## Mitä on kokeiltu koko elokuvan kantavana ideana ja miksi se kaatui
+Postikortti (kädessä joka kuvassa) · lumisadepallo (vanhat kohtaukset ja kimallus) · vene · valo, jonka luona ei ole ketään · kuvajainen ystävänä · some ja keikkatyö · pelkkä pyöräily · tyhjä tunturi · jättiläinen · isän valokuvat joka paikassa (sama temppu viisi kertaa) · kadonneen pojan etsiminen maastosta · ilmoitus ja kodin valo joka paikassa (versio 8). **Yhteinen syy: Nikon sanasta tai omasta ideasta tehtiin esine, ja se venytettiin koko elokuvaan.**
+
+## Nikon tapa puhua ja päättää
+Vastaa suomeksi, lyhyesti, muusikon sanoilla, ilman mietelauseita ja tekniikkaa. Hän sanelee puhelimeen ja näkee myös komentojen kuvaukset: ne tarinan kielellä. Ajatus on suunta, ei käsky eikä rakennusaine; kysymys ei ole poistokäsky. Kun lauseen voi ymmärtää kahdella tavalla, valitaan se, joka muuttaa vähiten hyväksyttyä. Ennen kuin mitään rakennetaan, katsotaan, onko se jo olemassa (valmis kohtaus, malli, kirjasto, tallenne).
 
 ## II osa, Kullervon nuoruus
 Koottu 29.12.2026. Kaikki tässä on voimassa. Tiedostot ja tila: `osa2/README.md`.
@@ -90,41 +90,3 @@ Koottu 29.12.2026. Kaikki tässä on voimassa. Tiedostot ja tila: `osa2/README.m
 - **Työtapa (Niko 29.12. ilta):** yksi kohtaus kerrallaan niin kuin I osassa. Ykköskohtaus maalataan valmiiksi ja näytetään, sitten vasta kakkoskohtaus. **Käsikirjoitus on se, minkä mukaan mennään:** siitä ei poiketa eikä sitä karsita omin päin. Hyväksyttyyn maisemaan, valoon ja Kullervoon ei kosketa. Pyydetty lisäys tehdään 3D-malliin niin, että se oikeasti on siinä, ei kuvan päälle. Karkeaa versiota ei näytetä: siitä ei saa selvää, ja se näyttää eri elokuvalta.
 - **Koko osan tarina on hyväksytty (Niko 29.12. ilta: "Tarina kelpaa").** Se on `osa2/KASIKIRJOITUS.md`, ja kohtaukset tehdään sen mukaan yksi kerrallaan. Mukana hyväksyttiin isän valokuva, terään astuminen yöllä (11:42), etsijä männyn toisella puolella (12:38) ja jalanjälki lopussa (13:53). Tuli, palava järvi ja tikkujen toinen näyttäminen olivat hänestä huonoa tarinaa, eikä niitä oteta takaisin.
 - **Renderöinti:** I osalla on etusija koneeseen. II osasta saa ottaa yksittäisiä maalattuja koekuvia, yksi kerrallaan (lupa 29.12.). Kokonaista kohtausta ei ajeta ilman lupaa. Niko antaa suunnan, tekijä päättää yksityiskohdat ja löytää viat itse. Dokumentteja on vähän, ja jokaisesta näkee, onko se käytössä.
-
-## Elokuva yhdellä lauseella (I osa)
-**Niko on hyväksynyt tämän 22.12. ("On, kirjoita käsis", "Se sopii mulle"):** Kullervo 2027 on nuori mies, joka kulkee Suomen läpi ja etsii paikkaansa. Joka paikassa hän yrittää, hänen oma voimansa pilaa sen, ja hän joutuu lähtemään.
-
-## Mitä hän on pyytänyt koko ajan
-1. **Osa 1 esittelee Kullervon.** Millainen mies hän on, hänen eri puolensa: herkkä ja vihainen, väkevä, leikkisä. "osassa 1 esitellä kullervo hahmona" ja "hänelle pitää tapahtua jotain siinä tarinassa".
-2. **Kullervo 2027.** Ihminen on sama kuin Kalevalassa, maailma ympärillä on muuttunut. "maailma on muuttunut". Puhelin ja tekoäly, uhat ja mahdollisuudet, näkyvät metaforana ja hienovaraisesti. "älä aliarvioi sitä katsojaa".
-3. **Musiikki on juoni.** Ensin katsotaan oppaasta, mitä soi, sitten mietitään, mitä tapahtuu. Kun musiikissa alkaa uutta, kuvassa alkaa uutta. Iskut, taitteet ja soitinryhmät näkyvät. "sen juonen pitää olla se musiikki".
-4. **Kohtaus johtuu edellisestä.** Alku, haaste, loppu, ja jotain on pelissä. "jollakin teolla pitää olla joku seuraus".
-5. **Tunne näkyy**, ja katsoja ymmärtää sen ilman selitystä.
-6. **Hän tekee koko ajan jotain**, ja jokaisella eleellä on syy. Tauonkin aikana tapahtuu jotain. Maisemakohdissa hänen ei tarvitse olla kuvassa.
-7. **Suomen luonto kauneimmillaan**, elävänä: usva, veden kimallus, valo puissa, joutsenet, revontulet. Samoihin paikkoihin palataan muuttuneina niin kuin teemat palaavat.
-8. **Vau-hetkiä**, jotka pysäyttävät ja osuvat musiikin käänteeseen, esimerkiksi koko värimaailma vaihtuu kerralla. Sibeliuksen nuoruus, into ja uhka.
-9. **Uskottava, ei koominen.** Asiat liikkuvat, koskettavat ja valaistuvat niin kuin oikeasti: pyörä on maassa, nojaa tukijalkaansa, ja ajetulle lumitielle jää jälki (28.12.). Mitä ei osata tehdä hyvin, sitä ei tehdä. "jos et pysty tekemään sitä, niin älä tee".
-10. **Kullervo on ainoa hahmo.** Porot ovat mukana, koska Niko pyysi ne.
-
-## Mistä hän on pitänyt
-Harjun pyöräily · laituri · pysäkin sade ja valo · saunan tunnelma · joutsenet · halot ja vene, "koska siinä on joku tunne, siinä tapahtuu jotain" · raskaat askeleet lumessa · huuto · revontulet · Kullervon ilmeet · punainen särkyminen koodassa · digitaalinen Koli · tiekuva, jossa taivas näkyy (0:40, "Upeaa!") · korkeuskäyrät ("se on hieno"). Hänen lempiversioitaan ovat olleet matka Suomen läpi (7.12.: "tosi hyvä introduction") ja "Katso" (22.12.: "alkaa olla jo ihan vahva idea"), jossa Kullervo näyttää kauneutta eikä kukaan vastaa, mutta raivoon vastataan. Siihen hänellä oli yksi korjaus: pidä fokus Kullervossa, älä somessa tai yksinäisyydessä.
-
-## Mitä on kokeiltu ja miksi se kaatui
-| Idea | Miksi kaatui |
-|---|---|
-| Postikortit | kortti oli koko ajan kädessä, ja hän vain katseli |
-| Lumisadepallo | vanhat kohtaukset, joiden päälle liimattiin kimalletta |
-| Vene bussissa ja metsässä | mahdoton tilanne |
-| Valo, jonka luona ei ole ketään | esine langan paikalla: "Ei se nyt ole yhdistävä lanka" |
-| Kuvajainen ystävänä | keksitty ystävä, irrallisia kohtauksia |
-| Saari, Kärki, Uudenvuodenilta | ei 2027:n ongelmaa · keikkatyö ei ole Kullervo · talo ei toiminut |
-| Pelkkä pyöräily järven ympäri | ei kanna 12 minuuttia |
-| Tyhjä tunturi ja käyrät Saanan päällä (23.12.) | ei muuta kuin tyhjyyttä; käyrät väärässä paikassa |
-| Jättiläinen, valoparvi (mobiili-istunto) | "ei ehkä mitään jättiläisiä" |
-| Valo jäällä, Kantaako se, Maa vastaa (23.12.) | tarina keksittiin ensin tai ilman vuotta 2027; mukana taas valo, kuvajainen ja yksinäisyys, jotka oli jo hylätty |
-
-## Virhe, joka on tehty joka kerta
-Niko sanoo ajatuksen, ja siitä tehdään **esine**, joka venytetään koko elokuvaksi: kortti, pallo, vene, valo, jää. Kun esine ei kanna, kaikki heitetään pois ja aloitetaan alusta. Hänen sanansa ovat suunta, eivät rakennusaine. Kritiikki ei ole kielto eikä kehu ole lukitus. **Sama virhe II osassa (27.12.):** viiden äänen aiheesta tehtiin kaiken avain (kivet, viillot, ikkunat). Niko: "Sun täytyy aina miettiä (...) balanssia (...) milloin jotakin on tarpeeksi ja milloin jotakin on liian vähän." Yksi löytö saa näkyä muutaman kerran, ei koko ajan. **Jokaisella piirretyllä asialla on lähtökohta siinä, mitä musiikissa kuuluu (27.12.):** syy haetaan mitatusta luettelosta ennen kuin asia piirretään, eikä selitystä keksitä jälkikäteen ("älä hallusinoi"). Koriste ilman syytä jätetään pois. Kysymys ei ole poistokäsky: ensin vastataan. **Suunta on aina musiikki → tunne → teko → kuva,** ei valmis kuva, jolle haetaan perusteluja. **Hän tekee koko ajan jotain** ("Seisooko hän siinä minuutin paikallaan?"). **Se ohjataan elokuvana:** esittelykuva (yläviistosta yleiskuvaan), yleis-, koko-, puoli- ja lähikuvat vuorotellen, ja valitaan helpoin tapa, joka näyttää siltä, mitä halutaan. **Tekijä keksii itse työtavan,** eikä Niko ohjaa vedos vedokselta (I osassa niitä tuli noin 25): usea agentti suunnittelee, liikkeet katsotaan ennen kuin ne luvataan, raakaversio liikkeessä musiikin päällä ennen maalaamista.
-
-## Ennen kuin mitään näytetään Nikolle
-Vastaa jokaiseen kymmeneen kohtaan yhdellä lauseella: missä se näkyy? Jos johonkin ei ole vastausta tai idea on yllä olevassa taulukossa, sitä ei näytetä. Uutta perusideaa ei keksitä, vaan hyväksyttyä parannetaan.
